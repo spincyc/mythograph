@@ -330,6 +330,18 @@ test("site build produces lean lazy-loaded multi-file output cleanly", (t) => {
   assert.equal(manifest.worlds.length, 2);
   assert.ok(fs.existsSync(path.join(siteDir, "data/sound.json")));
   assert.ok(fs.existsSync(path.join(siteDir, "data/search.json")));
+
+  // Verify lazy world hydration preserves star-chart styles (never overwrites with land styles!)
+  const starSite = path.join(dir, "star-site");
+  run(["tools/build.js", "banished", "sun-eater", "--site", starSite]);
+  const starManifest = JSON.parse(fs.readFileSync(path.join(starSite, "data/manifest.json"), "utf8"));
+  const seManifest = starManifest.worlds.find((w) => w.id === "sun-eater");
+  const sePayload = JSON.parse(fs.readFileSync(path.join(starSite, "data/sun-eater.json"), "utf8"));
+  assert.equal(seManifest.geography.chart, "stars");
+  assert.equal(sePayload.styles, undefined, "lazy world payload must not embed stale styles");
+  assert.equal(starManifest.styles.stars.parchment.star, true);
+  const appJs = fs.readFileSync(path.join(starSite, "app.js"), "utf8");
+  assert.doesNotMatch(appJs, /hydrateWorld\(await resp\.json\(\)\)/, "must merge lazy payload into item before hydrating styles");
 });
 
 test("curved boundaries, lake-before-peaks z-order, zoom details, and area-within-area routing", (t) => {

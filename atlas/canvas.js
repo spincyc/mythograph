@@ -1172,7 +1172,8 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
 
   function renderBasePlate(canvas, data, styleId, reliefImg, opts = {}) {
     const c = data.styles[styleId];
-    const geom = map.prepareWorld(data);
+    const isStar = !!(c.star || data.geography?.chart === "stars");
+    const geom = map.prepareWorld(data, isStar);
     const w = opts.width || 2800;
     const h = opts.height || 1920;
     const box = opts.box || world;
@@ -1188,7 +1189,7 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     ctx.scale(sx, sy);
     ctx.translate(-box[0], -box[1]);
     const view = [box[0], box[1], box[0] + box[2], box[1] + box[3]];
-    if (c.star) drawSkyBase(ctx, c, data, geom, view, opts);
+    if (isStar) drawSkyBase(ctx, c, data, geom, view, opts);
     else drawLandBase(ctx, c, data, geom, view, reliefImg, opts);
     ctx.restore();
   }

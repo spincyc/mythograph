@@ -39,8 +39,9 @@
     if (!item._url) return hydrateWorld(item);
     if (worldDataCache.has(item.id)) return worldDataCache.get(item.id);
     const resp = await fetch(item._url);
-    const full = hydrateWorld(await resp.json());
+    const full = await resp.json();
     Object.assign(item, full);
+    hydrateWorld(item);
     delete item._url;
     worldDataCache.set(item.id, item);
     return item;
