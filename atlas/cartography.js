@@ -40,8 +40,10 @@ const Cartography = ((base, labels, ornament, sky, symbols, terrain) => {
     const geom = prepareWorld(data, c.star);
     const background = c.star ? sky(c, data.geography, geom, data) : terrain(c, data, marks, geom);
     const terrainLayer = group(attrs, background + separators(c, data.geography.panels));
-    const labelsAt = (box, scale) => group(attrs, labels(c, data.places, box, scale));
-    const labelsLayout = (box, scale) => labels.layout(c, data.places, box, scale);
+    const labelsAt = (box, scale) =>
+      group(attrs, labels(c, data.places, box, scale, { roads: geom.roadGeoms, lanes: geom.laneGeoms }));
+    const labelsLayout = (box, scale, opts) =>
+      labels.layout(c, data.places, box, scale, { roads: geom.roadGeoms, lanes: geom.laneGeoms, ...opts });
     const usesCartographer = /\bCartographer\b/.test(c.font.face);
     let cachedLabels = null;
     return {

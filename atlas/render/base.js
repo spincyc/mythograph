@@ -76,12 +76,48 @@ const AtlasBase = (() => {
     return { dist: Math.sqrt(bestD2), x: bx, y: by };
   }
 
-  // Deterministic organic midpoint subdivision with bounded displacement to
-  // avoid spikes and self-intersections while preserving original survey vertices.
-  function organicPoints(points, rand, jag, closed = true, minLen = 4.2) {
-    if (points.length < 2) return points;
-    const out = [];
+  function chaikin(points, closed = true, ratio = 0.24) {
     const n = points.length;
+    if (n < 3) return points;
+    const out = [];
+    if (!closed) out.push(points[0]);
+    const count = closed ? n : n - 1;
+    for (let i = 0; i < count; i++) {
+      const a = points[i], b = points[(i + 1) % n];
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      // Skip oversplitting very tight segments so fine inlets stay crisp
+      if (len < 2.2) {
+        out.push(a);
+        continue;
+      }
+      out.push([a[0] + (b[0] - a[0]) * ratio, a[1] + (b[1] - a[1]) * ratio]);
+      out.push([a[0] + (b[0] - a[0]) * (1 - ratio), a[1] + (b[1] - a[1]) * (1 - ratio)]);
+    }
+    if (!closed) out.push(points[n - 1]);
+    return out;
+  }
+
+  // Multi-octave organic coastal/island/lake/river curve generator:
+  // 1) Chaikin corner rounding breaks polygonal blockiness on continents & islands;
+  // 2) Multi-scale bounded fractal midpoint displacement adds natural coves, rocky headlands & inlets;
+  // 3) Laplacian softening ensures fluid organic pen strokes with zero self-intersections.
+  function organicPoints(points, rand, jag, closed = true, minLen = 3.2) {
+    if (points.length < 2) return points;
+    // Pre-round coarse polygon corners (breaks blocky islands & sharp bays while keeping silhouette faithful).
+    let basePts = points;
+    if (closed && points.length >= 3) {
+      const box = polyBox(points);
+      const span = Math.max(box[2] - box[0], box[3] - box[1]);
+      basePts = chaikin(points, true, 0.23);
+      if (span < 130 || points.length < 24) {
+        basePts = chaikin(basePts, true, 0.22);
+      }
+    } else if (!closed && points.length >= 4) {
+      basePts = chaikin(points, false, 0.2);
+    }
+
+    const out = [];
+    const n = basePts.length;
     const segCount = closed ? n : n - 1;
     const minSq = minLen * minLen;
 
@@ -93,35 +129,32 @@ const AtlasBase = (() => {
         return;
       }
       const len = Math.sqrt(d2);
-      // Taper jitter down on short segments and deep recursion to prevent razor loops.
-      const damp = Math.min(1, len / 18) * (depth === 0 ? 0.72 : Math.pow(0.68, depth));
+      // Keep natural organic crags on small islands instead of damping them flat!
+      const damp = Math.min(1, 0.38 + len / 14) * (depth === 0 ? 0.82 : Math.pow(0.68, depth));
       const off = (rand() - 0.5) * jag * damp;
       const maxOff = limit / (len || 1);
       const clamped = Math.max(-maxOff, Math.min(maxOff, off));
       const mid = [(a[0] + b[0]) * 0.5 - dy * clamped, (a[1] + b[1]) * 0.5 + dx * clamped];
-      subdivide(a, mid, depth + 1, Math.min(limit, len * 0.22));
-      subdivide(mid, b, depth + 1, Math.min(limit, len * 0.22));
+      subdivide(a, mid, depth + 1, Math.min(limit, len * 0.24));
+      subdivide(mid, b, depth + 1, Math.min(limit, len * 0.24));
     }
 
-    out.push(points[0]);
+    out.push(basePts[0]);
     for (let i = 0; i < segCount; i++) {
-      const a = points[i], b = points[(i + 1) % n];
+      const a = basePts[i], b = basePts[(i + 1) % n];
       const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      // Limit lateral displacement to a safe fraction of edge length (preventing self-crossing on tight bays).
-      const prev = points[(i - 1 + n) % n];
-      const next = points[(i + 2) % n];
+      const prev = basePts[(i - 1 + n) % n];
+      const next = basePts[(i + 2) % n];
       const adj = Math.min(
         len,
         i > 0 || closed ? Math.hypot(a[0] - prev[0], a[1] - prev[1]) : len,
         i + 2 < n || closed ? Math.hypot(next[0] - b[0], next[1] - b[1]) : len,
       );
-      const safeCap = Math.min(14, Math.max(0.8, Math.min(len * 0.22, adj * 0.32)));
+      const safeCap = Math.min(11, Math.max(0.45, Math.min(len * 0.24, adj * 0.34)));
       subdivide(a, b, 0, safeCap);
     }
     if (closed && out.length > 1) out.pop();
 
-    // Gentle Laplacian corner softening on subdivided points only (skipping original anchor vertices
-    // approximately via gentle weight) for natural pen-drawn organic coastlines without jagged kinks.
     const m = out.length;
     if (m < 5) return out;
     const smooth = new Array(m);
@@ -134,8 +167,8 @@ const AtlasBase = (() => {
       const curr = out[i];
       const next = out[(i + 1) % m];
       smooth[i] = [
-        curr[0] * 0.64 + (prev[0] + next[0]) * 0.18,
-        curr[1] * 0.64 + (prev[1] + next[1]) * 0.18,
+        curr[0] * 0.6 + (prev[0] + next[0]) * 0.2,
+        curr[1] * 0.6 + (prev[1] + next[1]) * 0.2,
       ];
     }
     return smooth;
@@ -146,6 +179,27 @@ const AtlasBase = (() => {
     let d = "M" + coords(points[0]);
     for (let i = 1; i < points.length; i++) d += "L" + coords(points[i]);
     return closed ? d + "Z" : d;
+  }
+
+  // Smooth C1 quadratic midpoint path (eliminates straight polygon facets even at deep zoom!).
+  function smoothPolyPath(points, closed = true) {
+    const n = points.length;
+    if (n < 3) return pointsToPath(points, closed);
+    if (closed) {
+      const m0 = [(points[n - 1][0] + points[0][0]) * 0.5, (points[n - 1][1] + points[0][1]) * 0.5];
+      let d = "M" + coords(m0);
+      for (let i = 0; i < n; i++) {
+        const p = points[i], q = points[(i + 1) % n];
+        d += "Q" + coords(p) + " " + coords([(p[0] + q[0]) * 0.5, (p[1] + q[1]) * 0.5]);
+      }
+      return d + "Z";
+    }
+    let d = "M" + coords(points[0]);
+    for (let i = 1; i < n - 1; i++) {
+      const p = points[i], q = points[i + 1];
+      d += "Q" + coords(p) + " " + coords([(p[0] + q[0]) * 0.5, (p[1] + q[1]) * 0.5]);
+    }
+    return d + "L" + coords(points[n - 1]);
   }
 
   // Exact symmetric centripetal Catmull-Rom spline converted to Cubic Beziers.
@@ -193,6 +247,17 @@ const AtlasBase = (() => {
       d += "C" + coords(c1) + " " + coords(c2) + " " + coords(p2);
     }
     return closed ? d + "Z" : d;
+  }
+
+  // Smooth natural boundary spline: detects closed loops (like Wall of Nessus or Canopy ring)
+  // and applies centripetal Catmull-Rom cubic curves so boundaries never look polygonal.
+  function boundaryCurve(points) {
+    if (!points || points.length < 2) return { cubics: [], closed: false, d: "" };
+    const first = points[0], last = points[points.length - 1];
+    const isClosed = points.length >= 4 && Math.hypot(first[0] - last[0], first[1] - last[1]) < 14;
+    const pts = isClosed && Math.hypot(first[0] - last[0], first[1] - last[1]) < 2 ? points.slice(0, -1) : points;
+    const cubics = catmullRomCubics(pts, isClosed, 0.5);
+    return { cubics, closed: isClosed, d: cubicsToPath(cubics, isClosed) };
   }
 
   function evalCubic(c, t) {
@@ -268,10 +333,13 @@ const AtlasBase = (() => {
     contains,
     distToSegSq,
     closestOnPoly,
+    chaikin,
     organicPoints,
     pointsToPath,
+    smoothPolyPath,
     catmullRomCubics,
     cubicsToPath,
+    boundaryCurve,
     evalCubic,
     sampleCubics,
     panelCells,

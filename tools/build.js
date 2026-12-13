@@ -108,6 +108,9 @@ function buildSearchRows(worlds) {
     for (const name of Object.keys(item.places.settlements)) {
       if (!visited.has(name)) rows.push([item.id, name, "Landmark"]);
     }
+    for (const name of Object.keys(item.places.details || {})) {
+      if (!visited.has(name) && !Object.hasOwn(item.places.settlements, name)) rows.push([item.id, name, "Detail"]);
+    }
   }
   return rows;
 }

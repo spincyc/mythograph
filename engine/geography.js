@@ -44,7 +44,7 @@ function geometry(spec, file, origin = file) {
     stars = chart === "stars";
   expect(stars || chart === "land", at + ".chart", "expected land or stars");
   const allowed = stars
-    ? ["core", "arms", "scale"]
+    ? ["core", "arms", "scale", "lanes"]
     : ["compass", "cartouche", "boundaries", "panels", "ships", "symbolScale", "climate", "scale"];
   record(g, at, ["chart", "sources", "note", "allEstimated", ...allowed]);
   const geography = {
@@ -53,6 +53,21 @@ function geometry(spec, file, origin = file) {
     note: g.note === undefined ? "" : string(g.note, at + ".note"),
     allEstimated: boolean(g.allEstimated ?? false, at + ".allEstimated"),
   };
+  if (Object.hasOwn(g, "lanes")) {
+    geography.lanes = list(g.lanes, at + ".lanes").map((item, i) => {
+      const loc = at + ".lanes[" + i + "]";
+      if (Array.isArray(item)) return { points: line(item, loc, 2, false), kind: "hyperlane", minZoom: 1.5 };
+      record(item, loc, ["name", "points", "kind", "minZoom"]);
+      const kind = item.kind === undefined ? "hyperlane" : string(item.kind, loc + ".kind");
+      expect(["hyperlane", "corridor"].includes(kind), loc + ".kind", "invalid lane kind " + kind);
+      return {
+        ...(item.name !== undefined ? { name: string(item.name, loc + ".name") } : {}),
+        points: line(item.points, loc + ".points", 2, false),
+        kind,
+        minZoom: item.minZoom === undefined ? (kind === "hyperlane" ? 1.45 : 2.1) : number(item.minZoom, loc + ".minZoom", 1, 16),
+      };
+    });
+  }
   if (Object.hasOwn(g, "climate")) {
     const climate = string(g.climate, at + ".climate");
     expect(["north", "south", "bipolar", "none"].includes(climate), at + ".climate", "invalid climate " + climate);
@@ -110,13 +125,35 @@ function geometry(spec, file, origin = file) {
         visit(name, value, label + "." + name);
     });
   }
-  const land = { coast: [], lakes: [], rivers: [], ridges: [], forests: [] };
+  const land = { coast: [], lakes: [], rivers: [], ridges: [], forests: [], roads: [] };
+  const roadKinds = ["highway", "road", "track"];
   parts("land", Object.keys(land), (key, arr, label) => {
+    expect(!stars || !arr.length, label, "terrain cannot appear on a star chart");
+    if (key === "roads") {
+      list(arr, label).forEach((v, i) => {
+        const loc = label + "[" + i + "]";
+        if (Array.isArray(v)) {
+          land.roads.push({ points: line(v, loc, 2, true), kind: "road", minZoom: 1.8 });
+        } else {
+          record(v, loc, ["name", "points", "kind", "minZoom"]);
+          const kind = v.kind === undefined ? "road" : string(v.kind, loc + ".kind");
+          expect(roadKinds.includes(kind), loc + ".kind", "invalid road kind " + kind);
+          const defZoom = kind === "highway" ? 1.35 : kind === "road" ? 2.0 : 2.8;
+          land.roads.push({
+            ...(v.name !== undefined ? { name: string(v.name, loc + ".name") } : {}),
+            points: line(v.points, loc + ".points", 2, true),
+            kind,
+            minZoom: v.minZoom === undefined ? defZoom : number(v.minZoom, loc + ".minZoom", 1, 16),
+          });
+        }
+      });
+      return;
+    }
     const min = key === "rivers" || key === "ridges" ? 2 : 3;
     list(arr, label).forEach((v, i) => land[key].push(line(v, label + "[" + i + "]", min)));
-    expect(!stars || !arr.length, label, "terrain cannot appear on a star chart");
   });
-  const places = { settlements: {}, estimates: {}, regions: {}, titles: {} };
+  const places = { settlements: {}, estimates: {}, regions: {}, titles: {}, details: {}, within: {} };
+  const detailKinds = ["town", "village", "fort", "ruin", "port", "bridge", "pass", "landmark", "station"];
   const hasStop = (name) => Object.hasOwn(places.settlements, name) || Object.hasOwn(places.estimates, name);
   parts("places", Object.keys(places), (key, items, label) => {
     for (const [name, input] of Object.entries(record(items, label))) {
@@ -127,6 +164,27 @@ function geometry(spec, file, origin = file) {
       else if (key === "estimates") {
         expect(!hasStop(name), loc, "ambiguous stop");
         v = vertex(v, loc);
+      } else if (key === "within") {
+        v = string(v, loc);
+      } else if (key === "details") {
+        if (Array.isArray(v)) {
+          list(v, loc, 2, 4);
+          const xy = vertex(v.slice(0, 2), loc);
+          const mz = v.length >= 3 ? number(v[2], loc + "[2]", 1, 16) : 2.0;
+          const kind = v.length === 4 ? string(v[3], loc + "[3]") : "landmark";
+          expect(detailKinds.includes(kind), loc + "[3]", "invalid detail kind " + kind);
+          v = [xy[0], xy[1], mz, kind];
+        } else {
+          record(v, loc, ["at", "minZoom", "kind", "offset"]);
+          const xy = vertex(v.at, loc + ".at");
+          const mz = v.minZoom === undefined ? 2.0 : number(v.minZoom, loc + ".minZoom", 1, 16);
+          const kind = v.kind === undefined ? "landmark" : string(v.kind, loc + ".kind");
+          expect(detailKinds.includes(kind), loc + ".kind", "invalid detail kind " + kind);
+          const off = v.offset === undefined ? null : list(v.offset, loc + ".offset", 2, 2);
+          v = off
+            ? [xy[0], xy[1], mz, kind, number(off[0], loc + ".offset[0]", -200, 200), number(off[1], loc + ".offset[1]", -200, 200)]
+            : [xy[0], xy[1], mz, kind];
+        }
       } else {
         const town = key === "settlements";
         if (town) expect(!hasStop(name), loc, "ambiguous stop");
@@ -155,6 +213,12 @@ function geometry(spec, file, origin = file) {
       places[key][name] = v;
     }
   });
+  for (const [child, parent] of Object.entries(places.within)) {
+    const loc = origin + ".places.within." + child;
+    expect(hasStop(child), loc, "unknown child stop " + child);
+    expect(hasStop(parent), loc, "unknown parent area " + parent);
+    expect(child !== parent, loc, "stop cannot be within itself");
+  }
   const [paths, pathAt] = document(file, spec.passages ?? [], origin + ".passages");
   const selectors = new Set();
   const passageModes = ["land", "sea", "river", "air", "portal", "starship"];

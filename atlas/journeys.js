@@ -242,7 +242,67 @@ const Journeys = ((map, labelsMod) => {
     return baseDash.map((n) => n * unit);
   }
 
-  // Compute full geometric layout for legs, chevrons, pins, and conflict-free badges.
+  // Landmark-within-landmark containment check (explicit places.within + automatic forest/region containment).
+  // Prevents artificial back-and-forth shuttle lines when a route alternates between an enclosing
+  // forest/region/city (e.g. "Forn Forest") and a specific landmark inside it (e.g. "Drassil").
+  function isContainedIn(data, child, area) {
+    if (!child || !area || child === area) return false;
+    const within = data.places?.within;
+    if (within) {
+      let cur = child;
+      for (let hops = 0; hops < 6 && Object.hasOwn(within, cur); hops++) {
+        cur = within[cur];
+        if (cur === area) return true;
+      }
+    }
+    // Automatic geometric containment fallback when area is an estimated region/forest/plain
+    if (!Object.hasOwn(data.places?.estimates || {}, area)) return false;
+    const title = data.places?.titles?.[area];
+    const region = data.places?.regions?.[area];
+    const areaKind = title?.[4];
+    const isAreaLabel =
+      !!region || areaKind === "forest" || areaKind === "region" || areaKind === "plain" || areaKind === "range";
+    if (!isAreaLabel) return false;
+
+    const pChild = position(data, child);
+    const pArea = position(data, area);
+    const dist = Math.hypot(pChild[0] - pArea[0], pChild[1] - pArea[1]);
+    if (dist > 135) return false;
+    if (region) {
+      const [rx, ry, rw, rh] = region;
+      return pChild[0] >= rx && pChild[0] <= rx + rw && pChild[1] >= ry && pChild[1] <= ry + rh;
+    }
+    if (areaKind === "forest" && data.land?.forests?.length) {
+      const geom = map.prepareWorld ? map.prepareWorld(data) : null;
+      const polys = geom?.forestPolys || data.land.forests;
+      const boxes = geom?.forestBoxes || null;
+      for (let i = 0; i < polys.length; i++) {
+        const box = boxes ? boxes[i] : undefined;
+        const cIn = contains(polys[i], pChild[0], pChild[1], box) || map.closestOnPoly(polys[i], pChild[0], pChild[1], true).dist <= 16;
+        const aIn = contains(polys[i], pArea[0], pArea[1], box) || map.closestOnPoly(polys[i], pArea[0], pArea[1], true).dist <= 18;
+        if (cIn && aIn) return true;
+      }
+    }
+    return dist <= 62;
+  }
+
+  function formatVisitNumbers(nums) {
+    const sorted = [...new Set(nums)].sort((a, b) => a - b);
+    if (sorted.length === 1) return String(sorted[0]);
+    // Collapse contiguous runs (e.g. [9, 10, 11] -> "9–11") for clean readability
+    let contiguous = true;
+    for (let i = 1; i < sorted.length; i++) {
+      if (sorted[i] !== sorted[i - 1] + 1) {
+        contiguous = false;
+        break;
+      }
+    }
+    if (contiguous && sorted.length >= 2) return sorted[0] + "–" + sorted[sorted.length - 1];
+    if (sorted.length === 2) return sorted[0] + "·" + sorted[1];
+    return sorted[0] + "×" + sorted.length;
+  }
+
+  // Compute full geometric layout for legs, chevrons, presence rings, pins, and conflict-free badges.
   // Shared identically by SVG overlay/sheet export AND live 60fps Canvas2D renderer!
   function compute(data, routes, c, unit, options = {}) {
     const active = options.active ?? -1;
@@ -252,21 +312,112 @@ const Journeys = ((map, labelsMod) => {
     const labelScale = options.labelScale ?? Math.min(1, (data.layout?.printLabelBase ?? 0.25) + box[2] / 1250);
     const badgeMode = options.badgeMode || (routes.length === 1 && !options.forceLetters ? "numbers" : "letters");
 
-    // 1. Gather all legs and group by shared undirected corridor for parallel lane separation.
+    // 1. Resolve area-within-area containment & gather effective legs without artificial back/forth shuttles.
     const rawLegs = [];
     const corridors = new Map();
+    const presenceRingMap = new Map(); // key: `${child}||${area}||${ri}`
+    const absorbedVisits = new Map(); // area -> Map<child, Array<{routeIdx, stopIdx, route}>>
+    const absorbedByRoute = routes.map((r) => new Array(r.stops.length).fill(null));
+    const standaloneStops = new Set();
+
     routes.forEach((route, ri) => {
       const stops = route.stops;
-      for (let si = 0; si < stops.length - 1; si++) {
-        const a = stops[si], b = stops[si + 1];
+      const fullStops = route.fullStops || stops;
+      const L = stops.length;
+      const absorbedInto = absorbedByRoute[ri];
+
+      for (let si = 0; si < L; si++) {
+        const cur = stops[si];
+        // Find nearest distinct neighbor before and after (peek into fullStops for smooth step-by-step scrubbing!)
+        let prevDiff = null;
+        for (let k = si - 1; k >= 0; k--) {
+          if (stops[k] !== cur) {
+            prevDiff = stops[k];
+            break;
+          }
+        }
+        let nextDiff = null;
+        for (let k = si + 1; k < L; k++) {
+          if (stops[k] !== cur) {
+            nextDiff = stops[k];
+            break;
+          }
+        }
+        if (!nextDiff && fullStops.length > L) {
+          for (let k = L; k < fullStops.length; k++) {
+            if (fullStops[k] !== cur) {
+              // Only peek ahead if the very next unrevealed stop is a child inside cur
+              if (isContainedIn(data, fullStops[k], cur)) nextDiff = fullStops[k];
+              break;
+            }
+          }
+        }
+
+        const prevIn = !!(prevDiff && isContainedIn(data, prevDiff, cur));
+        const nextIn = !!(nextDiff && isContainedIn(data, nextDiff, cur) && stops.includes(nextDiff));
+        if (prevIn && nextIn) {
+          // When bridging two children inside the same enclosing area, attach to the closer child!
+          const pCur = position(data, cur);
+          const pPrev = position(data, prevDiff);
+          const pNext = position(data, nextDiff);
+          const dPrev = Math.hypot(pPrev[0] - pCur[0], pPrev[1] - pCur[1]);
+          const dNext = Math.hypot(pNext[0] - pCur[0], pNext[1] - pCur[1]);
+          absorbedInto[si] = dNext <= dPrev ? nextDiff : prevDiff;
+        } else if (prevIn) {
+          absorbedInto[si] = prevDiff;
+        } else if (nextIn) {
+          absorbedInto[si] = nextDiff;
+        }
+      }
+
+      // Build plotted stop list (non-absorbed stops) and collect presence rings for absorbed area visits
+      const plotted = [];
+      for (let si = 0; si < L; si++) {
+        const cur = stops[si];
+        const anchor = absorbedInto[si];
+        if (anchor) {
+          if (!absorbedVisits.has(cur)) absorbedVisits.set(cur, new Map());
+          const byChild = absorbedVisits.get(cur);
+          if (!byChild.has(anchor)) byChild.set(anchor, []);
+          byChild.get(anchor).push({ routeIdx: ri, stopIdx: si, route });
+
+          const ringKey = `${anchor}||${cur}||${ri}`;
+          const pos = position(data, anchor);
+          const existing = presenceRingMap.get(ringKey);
+          const isActiveStep = ri === activeRoute && si === active;
+          if (existing) {
+            existing.stopIndices.push(si);
+            if (isActiveStep) existing.chosen = true;
+          } else {
+            presenceRingMap.set(ringKey, {
+              x: pos[0],
+              y: pos[1],
+              r: 14.5 * unit,
+              area: cur,
+              child: anchor,
+              routeIdx: ri,
+              stroke: route.color || color(ri, c),
+              stopIndices: [si],
+              chosen: isActiveStep,
+            });
+          }
+        } else {
+          standaloneStops.add(cur);
+          plotted.push({ name: cur, stopIdx: si });
+        }
+      }
+
+      for (let pi = 0; pi < plotted.length - 1; pi++) {
+        const aObj = plotted[pi], bObj = plotted[pi + 1];
+        const a = aObj.name, b = bObj.name;
         if (a === b) continue;
         const info = segmentInfo(data, a, b, route.name);
         const { key, canonFwd } = corridorKey(a, b, info.points);
-        const chosen = ri === activeRoute && si + 1 === active;
+        const chosen = ri === activeRoute && active > aObj.stopIdx && active <= bObj.stopIdx;
         const entry = {
           routeIdx: ri,
           route,
-          legIdx: si,
+          legIdx: bObj.stopIdx - 1,
           from: a,
           to: b,
           mode: info.mode,
@@ -282,6 +433,8 @@ const Journeys = ((map, labelsMod) => {
         corridors.get(key).push(entry);
       }
     });
+
+    const presenceRings = [...presenceRingMap.values()];
 
     // 2. Compute true normal-offset paths & chevrons for every leg (preserving return trips!).
     const basePitch = Math.max(data.journeys.offset, data.journeys.width + 1.8) * unit;
@@ -329,26 +482,48 @@ const Journeys = ((map, labelsMod) => {
     }
     renderedLegs.sort((a, b) => (a.isTrunk ? -1 : 0) - (b.isTrunk ? -1 : 0) || (a.chosen ? 1 : 0) - (b.chosen ? 1 : 0));
 
-    // 3. Build per-stop visit summary (supports single-route 1..N visit pills AND multi-route color pips).
+    // 3. Build per-stop visit summary (single-route merges absorbed area visits into child's presence ring;
+    //    multi-route/letter export anchors absorbed area letter badge neatly to the presence ring rim!).
     const stopNames = keys(routes);
+    const mergeAreasIntoChild = badgeMode === "numbers" && routes.length === 1;
     const visitMap = new Map();
+    const fullyAbsorbedAreas = new Map(); // area -> primary child anchor
+
     for (const name of stopNames) {
+      if (!standaloneStops.has(name) && absorbedVisits.has(name)) {
+        const children = [...absorbedVisits.get(name).keys()];
+        if (children.length) fullyAbsorbedAreas.set(name, children[0]);
+      }
+    }
+
+    for (const name of stopNames) {
+      if (mergeAreasIntoChild && fullyAbsorbedAreas.has(name)) continue;
+      const anchorChild = !mergeAreasIntoChild ? fullyAbsorbedAreas.get(name) : null;
+      const basePos = position(data, anchorChild || name);
       visitMap.set(name, {
         name,
-        pos: position(data, name),
+        pos: basePos,
         approx: estimated(data, name),
         visits: [],
         routeSet: new Set(),
         isOrigin: false,
         isDest: false,
+        absorbedAreas: new Set(),
+        isRingAnchored: !!anchorChild,
+        ringRadius: anchorChild ? 14.5 * unit : 0,
       });
     }
+
     routes.forEach((route, ri) => {
       route.stops.forEach((name, si) => {
-        const info = visitMap.get(name);
+        const perVisitAnchor = absorbedByRoute[ri]?.[si] || null;
+        const absorbedChild = mergeAreasIntoChild ? perVisitAnchor : null;
+        const targetName = absorbedChild && visitMap.has(absorbedChild) ? absorbedChild : name;
+        const info = visitMap.get(targetName);
         if (!info) return;
-        info.visits.push({ routeIdx: ri, stopIdx: si, route });
+        info.visits.push({ routeIdx: ri, stopIdx: si, route, stopName: name });
         info.routeSet.add(ri);
+        if (absorbedChild && targetName === absorbedChild) info.absorbedAreas.add(name);
         if (si === 0) info.isOrigin = true;
         if (si === route.stops.length - 1 && route.stops.length > 1) info.isDest = true;
       });
@@ -379,15 +554,13 @@ const Journeys = ((map, labelsMod) => {
     for (const s of stopList) {
       const [x, y] = s.pos;
       const id = allNames.indexOf(s.name);
-      const chosen = activeStopName === s.name;
-      // Label text inside badge: 1-based numbers for single-route (with return indicator), letters for multi-route.
+      const chosen = activeStopName === s.name || s.absorbedAreas.has(activeStopName);
+      // Label text inside badge: 1-based numbers/ranges for single-route, letters for multi-route/export.
       let badgeLabel;
       let pillWidth = r * 2;
       if (badgeMode === "numbers" && routes.length === 1) {
         const nums = s.visits.map((v) => v.stopIdx + 1);
-        if (nums.length === 1) badgeLabel = String(nums[0]);
-        else if (nums.length === 2) badgeLabel = nums[0] + "·" + nums[1];
-        else badgeLabel = nums[0] + "×" + nums.length;
+        badgeLabel = formatVisitNumbers(nums);
         if (badgeLabel.length >= 3) pillWidth = Math.max(r * 2, r * (1.28 + badgeLabel.length * 0.44));
       } else {
         badgeLabel = letter(id >= 0 ? id : 0);
@@ -407,10 +580,11 @@ const Journeys = ((map, labelsMod) => {
       const minY = clampBox[1] + halfH + 3 * unit, maxY = clampBox[1] + clampBox[3] - halfH - 3 * unit;
 
       // Scored candidate search across 5 radii × 16 angles (never teleports 118px away or leaves frame!).
-      let bestU = Math.min(maxX, Math.max(minX, x + 1.9 * r));
+      const extraR = s.isRingAnchored ? s.ringRadius * 0.72 : 0;
+      let bestU = Math.min(maxX, Math.max(minX, x + 1.9 * r + extraR));
       let bestV = Math.min(maxY, Math.max(minY, y - 1.5 * r));
       let bestScore = Infinity;
-      const radii = [1.85 * r, 2.55 * r, 3.35 * r, 4.25 * r, 5.2 * r];
+      const radii = [1.85 * r + extraR, 2.55 * r + extraR, 3.35 * r + extraR, 4.25 * r + extraR, 5.2 * r + extraR];
 
       outer: for (let ri = 0; ri < radii.length; ri++) {
         const dist = radii[ri];
@@ -466,10 +640,21 @@ const Journeys = ((map, labelsMod) => {
             ? "#182c3f"
             : "#1c2422";
 
+      // If this badge is anchored to a presence ring (multi-route/letter mode), start leader cleanly on the ring rim!
+      let anchorX = x, anchorY = y;
+      if (s.isRingAnchored) {
+        const dx = bestU - x, dy = bestV - y;
+        const d = Math.hypot(dx, dy) || 1;
+        anchorX = round(x + (dx / d) * s.ringRadius);
+        anchorY = round(y + (dy / d) * s.ringRadius);
+      }
+
       placedBadges.push({
         name: s.name,
         x,
         y,
+        anchorX,
+        anchorY,
         u: bestU,
         v: bestV,
         r,
@@ -484,16 +669,30 @@ const Journeys = ((map, labelsMod) => {
         routeColors,
         isOrigin: s.isOrigin,
         isDest: s.isDest,
+        isRingAnchored: s.isRingAnchored,
+        absorbedAreas: [...s.absorbedAreas],
         visits: s.visits,
       });
     }
 
-    return { legs: renderedLegs, badges: placedBadges, activeColor };
+    return { legs: renderedLegs, presenceRings, badges: placedBadges, activeColor };
   }
 
   function renderSVG(layout, c, unit) {
     const haloColor = c.dark ? c.paper : "#ffffff";
     let linework = "";
+
+    // Soft dashed area-presence rings around contained landmarks (replaces artificial back/forth shuttles!).
+    for (const pr of layout.presenceRings || []) {
+      linework +=
+        circle(pr.x, pr.y, pr.r, `fill="${pr.stroke}" fill-opacity="${pr.chosen ? 0.14 : 0.08}" stroke="${haloColor}" stroke-width="${round(3.2 * unit)}" opacity=".72"`) +
+        circle(
+          pr.x,
+          pr.y,
+          pr.r,
+          `fill="none" stroke="${pr.stroke}" stroke-width="${round((pr.chosen ? 2.1 : 1.45) * unit)}" stroke-dasharray="${round(3.8 * unit)} ${round(2.8 * unit)}" opacity="${pr.chosen ? 0.95 : 0.78}"`,
+        );
+    }
 
     for (const leg of layout.legs) {
       const dashAttr = leg.dash ? `stroke-dasharray="${leg.dash.map(round).join(" ")}"` : "";
@@ -519,31 +718,34 @@ const Journeys = ((map, labelsMod) => {
     const textDark = c.dark ? "#091725" : "#ffffff";
 
     for (const b of layout.badges) {
-      const lead = `M${round(b.x)},${round(b.y)}L${round(b.u)},${round(b.v)}`;
+      const lx = b.anchorX ?? b.x, ly = b.anchorY ?? b.y;
+      const lead = `M${round(lx)},${round(ly)}L${round(b.u)},${round(b.v)}`;
       const strokeEdge = c.dark ? "#eef4fa" : "#18201e";
       leaders +=
         path(lead, `stroke="${haloColor}" stroke-width="${round(unit * 2.8)}" opacity=".9"`) +
         path(lead, `stroke="${strokeEdge}" stroke-width="${round(unit * 1.15)}" opacity=".85"`);
 
-      // Distinct origin (double open ring) & destination (target ring) stop pins.
-      if (b.isOrigin && !b.isDest) {
-        pins +=
-          circle(b.x, b.y, unit * 4.5, `fill="${haloColor}" stroke="${b.routeColors[0]}" stroke-width="${round(1.6 * unit)}"`) +
-          circle(b.x, b.y, unit * 1.8, `fill="${b.routeColors[0]}"`);
-      } else if (b.isDest) {
-        pins +=
-          circle(b.x, b.y, unit * 4.8, `fill="${b.routeColors[0]}" stroke="${haloColor}" stroke-width="${round(1.6 * unit)}"`) +
-          circle(b.x, b.y, unit * 1.7, `fill="${haloColor}"`);
-      } else {
-        pins += circle(
-          b.x,
-          b.y,
-          unit * 3.1,
-          `fill="${b.approx ? haloColor : b.fill}" stroke="${b.approx ? b.fill : haloColor}" stroke-width="${round(1.35 * unit)}"`,
-        );
+      // Distinct origin (double open ring) & destination (target ring) stop pins (skip duplicate pin for ring-anchored area badges).
+      if (!b.isRingAnchored) {
+        if (b.isOrigin && !b.isDest) {
+          pins +=
+            circle(b.x, b.y, unit * 4.5, `fill="${haloColor}" stroke="${b.routeColors[0]}" stroke-width="${round(1.6 * unit)}"`) +
+            circle(b.x, b.y, unit * 1.8, `fill="${b.routeColors[0]}"`);
+        } else if (b.isDest) {
+          pins +=
+            circle(b.x, b.y, unit * 4.8, `fill="${b.routeColors[0]}" stroke="${haloColor}" stroke-width="${round(1.6 * unit)}"`) +
+            circle(b.x, b.y, unit * 1.7, `fill="${haloColor}"`);
+        } else {
+          pins += circle(
+            b.x,
+            b.y,
+            unit * 3.1,
+            `fill="${b.approx ? haloColor : b.fill}" stroke="${b.approx ? b.fill : haloColor}" stroke-width="${round(1.35 * unit)}"`,
+          );
+        }
       }
 
-      if (b.chosen) {
+      if (b.chosen && !b.isRingAnchored) {
         const ringColor = c.dark ? "#ffffff" : b.activeColor;
         pins +=
           circle(b.x, b.y, unit * 10.5, `fill="none" stroke="${haloColor}" stroke-width="${round(unit * 3.6)}" opacity=".85"`) +
@@ -697,6 +899,7 @@ const Journeys = ((map, labelsMod) => {
 
   return {
     estimated,
+    isContainedIn,
     sheet,
     position,
     segmentInfo,

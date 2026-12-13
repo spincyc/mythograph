@@ -74,6 +74,7 @@
   // Layer toggles
   const layerOpts = {
     labels: true,
+    details: true,
     terrain: true,
     routes: true,
     chevrons: true,
@@ -189,7 +190,7 @@
     if (!data || !style) return;
     const c = data.styles[style];
     const reliefBmp = c.usesRelief && activeRelief.worldId === data.id ? activeRelief.bitmap : null;
-    const nextKey = [data.id, style, layerOpts.terrain ? 1 : 0, reliefBmp ? 1 : 0].join("|");
+    const nextKey = [data.id, style, layerOpts.terrain ? 1 : 0, layerOpts.details ? 1 : 0, reliefBmp ? 1 : 0].join("|");
     if (plateKey === nextKey) return;
     if (c.usesRelief && !reliefBmp && (data.relief || data._reliefUrl)) {
       ensureReliefBitmap(data);
@@ -197,7 +198,9 @@
     renderer.renderBasePlate(plateCanvas, data, style, reliefBmp, {
       width: 2800,
       height: 1920,
+      zoomRatio: 1,
       terrainDetail: layerOpts.terrain,
+      showDetails: layerOpts.details,
     });
     plateKey = nextKey;
     sharpBox = null;
@@ -208,21 +211,22 @@
       .map((r, idx) => ({ r, idx }))
       .filter(({ r }) => !r.hidden)
       .map(({ r, idx }) => {
-        if (current < 0) return { ...r, _origIdx: idx };
+        if (current < 0) return { ...r, fullStops: r.stops, _origIdx: idx };
         if (syncAll) {
           const mainLen = Math.max(1, (routes[activeRoute]?.stops.length || 1) - 1);
           const frac = current / mainLen;
           const stopEnd = Math.min(r.stops.length, Math.max(1, Math.round(frac * (r.stops.length - 1)) + 1));
-          return { ...r, stops: r.stops.slice(0, stopEnd), _origIdx: idx };
+          return { ...r, stops: r.stops.slice(0, stopEnd), fullStops: r.stops, _origIdx: idx };
         }
-        if (idx === activeRoute) return { ...r, stops: r.stops.slice(0, current + 1), _origIdx: idx };
-        return { ...r, _origIdx: idx };
+        if (idx === activeRoute) return { ...r, stops: r.stops.slice(0, current + 1), fullStops: r.stops, _origIdx: idx };
+        return { ...r, fullStops: r.stops, _origIdx: idx };
       });
   }
 
   function renderSharpBase() {
     sharpenTimer = 0;
-    if (!data || !style || scale <= 2.25 || anim) return;
+    const zoomRatio = Math.max(1, scale / Math.max(1e-4, fitted));
+    if (!data || !style || zoomRatio <= 1.2 || anim) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const c = data.styles[style];
     const reliefBmp = c.usesRelief && activeRelief.worldId === data.id ? activeRelief.bitmap : null;
@@ -230,7 +234,9 @@
       width: baseCanvas.width,
       height: baseCanvas.height,
       box: [-x / scale, -y / scale, viewW / scale, viewH / scale],
+      zoomRatio,
       terrainDetail: layerOpts.terrain,
+      showDetails: layerOpts.details,
     });
     // Mask any pixels outside the [0..1400, 0..960] world bounds cleanly.
     const bctx = baseCanvas.getContext("2d");
@@ -271,6 +277,7 @@
     const dpr = Math.min(2, window.devicePixelRatio || 1);
 
     // 1. Base map layer (single fast GPU drawImage blit unless already vector-sharpened at exact transform)
+    const zoomRatio = Math.max(1, scale / Math.max(1e-4, fitted));
     const isSharpValid = sharpBox && sharpBox.x === x && sharpBox.y === y && sharpBox.scale === scale && sharpBox.key === plateKey;
     const baseTx = `${x.toFixed(2)}|${y.toFixed(2)}|${scale.toFixed(5)}|${plateKey}|${baseCanvas.width}x${baseCanvas.height}`;
     if (!isSharpValid && lastBaseTransform !== baseTx) {
@@ -286,22 +293,31 @@
       bctx.strokeRect(x - 0.5, y - 0.5, width + 1, height + 1);
       bctx.restore();
       lastBaseTransform = baseTx;
-      if (scale > 2.25 && !anim) {
+      if (zoomRatio > 1.2 && !anim) {
         clearTimeout(sharpenTimer);
-        sharpenTimer = setTimeout(renderSharpBase, 140);
+        sharpenTimer = setTimeout(renderSharpBase, 85);
       } else {
         clearTimeout(sharpenTimer);
       }
     }
 
-    // 2. Dynamic crisp vector overlay layer (labels, markers, bundled routes, chevrons, badges)
+    // 2. Dynamic crisp vector overlay layer (labels, progressive zoom details, bundled routes, chevrons, badges)
     const c = data.styles[style];
     const factor = clamp(Math.round(16 / scale) / 16, 0.12, 1.45);
     const labelScale = clamp(Math.round((data.layout.interactiveLabelBase + factor * 0.84) * 14) / 14, 0.18, 1);
+    const zoomBucket = Math.round(zoomRatio * 10) / 10;
 
-    const lblKey = [data.id, style, labelScale, layerOpts.labels ? 1 : 0].join("|");
+    const lblKey = [data.id, style, labelScale, zoomBucket, layerOpts.labels ? 1 : 0, layerOpts.details ? 1 : 0].join("|");
     if (lastLabelKey !== lblKey) {
-      lastLabelLayout = layerOpts.labels ? labelsMod.layout(c, data.places, world, labelScale) : null;
+      const geom = map.prepareWorld(data, c.star);
+      lastLabelLayout = layerOpts.labels
+        ? labelsMod.layout(c, data.places, world, labelScale, {
+            zoomRatio,
+            showDetails: layerOpts.details,
+            roads: geom.roadGeoms,
+            lanes: geom.laneGeoms,
+          })
+        : null;
       lastLabelKey = lblKey;
     }
 
@@ -355,6 +371,7 @@
         viewBox,
         labelScale,
         hoveredHit?.kind === "settlement" ? hoveredHit.settlement.name : null,
+        hoveredHit?.kind === "detail" ? hoveredHit.detail.name : null,
       );
     }
     if (lastJourneyLayout) {
@@ -1121,6 +1138,7 @@
   });
   for (const [id, prop] of [
     ["togLabels", "labels"],
+    ["togDetails", "details"],
     ["togTerrain", "terrain"],
     ["togRoutes", "routes"],
     ["togChevrons", "chevrons"],
@@ -1138,18 +1156,21 @@
   // Anchored stop callout
   function openCallout(badge) {
     const name = badge.name;
+    const matchNames = new Set([name, ...(badge.absorbedAreas || [])]);
     const c = data.styles[style];
     const list = routes
       .flatMap((r, i) =>
         r.stops.map((stop, j) => {
-          if (stop !== name) return "";
+          if (!matchNames.has(stop)) return "";
           if (current >= 0 && !syncAll && i === activeRoute && j > current) return "";
           const col = r.color || trips.color(i, c);
-          return `<button data-route="${i}" data-index="${j}" style="--route:${esc(col)}"><span class="vdot"></span><span>${esc(r.name)} · Stop ${j + 1}</span></button>`;
+          const extra = stop !== name ? ` (${stop})` : "";
+          return `<button data-route="${i}" data-index="${j}" style="--route:${esc(col)}"><span class="vdot"></span><span>${esc(r.name)} · Stop ${j + 1}${esc(extra)}</span></button>`;
         }),
       )
       .join("");
-    $("visitName").textContent = name + (trips.estimated(data, name) ? " · est." : "");
+    const areaSuffix = badge.absorbedAreas?.length ? " · within " + badge.absorbedAreas.join(", ") : "";
+    $("visitName").textContent = name + areaSuffix + (trips.estimated(data, name) ? " · est." : "");
     $("visits").innerHTML = list || "<p class='muted-meta'>No visible visits at current step.</p>";
     const el = $("callout");
     el.hidden = false;
@@ -1189,13 +1210,29 @@
     if (hit.kind === "stop") {
       const b = hit.badge;
       const visitors = [...new Set(b.visits.map((v) => v.route.name))].join(", ");
-      tip.innerHTML = `<strong>${esc(b.name)}${b.approx ? " · est." : ""}</strong><small>${esc(visitors)} (click for stops)</small>`;
+      const withinTxt = b.absorbedAreas?.length ? " · in " + b.absorbedAreas.join(", ") : "";
+      tip.innerHTML = `<strong>${esc(b.name)}${esc(withinTxt)}${b.approx ? " · est." : ""}</strong><small>${esc(visitors)} (click for stops)</small>`;
     } else if (hit.kind === "leg") {
       const l = hit.leg;
       tip.innerHTML = `<strong>${esc(l.route.name)}</strong><small>${esc(l.from)} → ${esc(l.to)}${l.mode !== "land" ? " · " + l.mode : ""}</small>`;
     } else if (hit.kind === "settlement") {
       const s = hit.settlement;
       tip.innerHTML = `<strong>${esc(s.name)}</strong><small>${s.fort ? (data.geography.chart === "stars" ? "Charted system" : "Major stronghold") : "Settlement / landmark"}</small>`;
+    } else if (hit.kind === "detail") {
+      const d = hit.detail;
+      const labels = {
+        town: "Local town",
+        village: "Village",
+        fort: "Outpost / fort",
+        ruin: "Ruins",
+        port: "Harbour / port",
+        bridge: "Bridge / crossing",
+        pass: "Mountain pass",
+        landmark: "Landmark",
+        station: "Waystation / outpost",
+        estimate: "Approximate landmark",
+      };
+      tip.innerHTML = `<strong>${esc(d.name)}</strong><small>${labels[d.kind] || "Detail landmark"}</small>`;
     }
     tip.hidden = false;
     tip.style.left = clamp(px + 14, 10, viewW - 250) + "px";
@@ -1221,8 +1258,8 @@
       if (!data || main.hidden) return;
       const wx = (p.x - x) / scale, wy = (p.y - y) / scale;
       const hit = renderer.hitTest(wx, wy, scale, lastLabelLayout, lastJourneyLayout, layerOpts.badges);
-      const prevKey = hoveredHit ? hoveredHit.kind + (hoveredHit.badge?.name || hoveredHit.settlement?.name || hoveredHit.leg?.routeIdx) : "";
-      const nextKey = hit ? hit.kind + (hit.badge?.name || hit.settlement?.name || hit.leg?.routeIdx) : "";
+      const prevKey = hoveredHit ? hoveredHit.kind + (hoveredHit.badge?.name || hoveredHit.settlement?.name || hoveredHit.detail?.name || hoveredHit.leg?.routeIdx) : "";
+      const nextKey = hit ? hit.kind + (hit.badge?.name || hit.settlement?.name || hit.detail?.name || hit.leg?.routeIdx) : "";
       hoveredHit = hit;
       updateTooltip(p.x, p.y, hit);
       if (prevKey !== nextKey) schedule();
@@ -1471,6 +1508,9 @@
       for (const name of Object.keys(item.places.settlements)) {
         if (!visited.has(name)) add(item, name, "Landmark");
       }
+      for (const name of Object.keys(item.places.details || {})) {
+        if (!visited.has(name) && !Object.hasOwn(item.places.settlements, name)) add(item, name, "Detail");
+      }
     }
     return index;
   }
@@ -1573,9 +1613,13 @@
     if (hit.type === "Region") {
       $("area").value = hit.label;
       $("area").onchange();
-    } else if (hit.type === "Landmark") {
-      const [a, y0] = trips.position(data, hit.label);
-      frame = clampBoxToWorldAndPanel([a - 95, y0 - 65, 190, 130], [a, y0]);
+    } else if (hit.type === "Landmark" || hit.type === "Detail") {
+      const dEntry = data.places.details?.[hit.label];
+      const pt = dEntry ? (Array.isArray(dEntry) ? dEntry.slice(0, 2) : dEntry.at) : trips.position(data, hit.label);
+      const [a, y0] = pt;
+      const spanX = hit.type === "Detail" ? 72 : 95;
+      const spanY = hit.type === "Detail" ? 48 : 65;
+      frame = clampBoxToWorldAndPanel([a - spanX, y0 - spanY, spanX * 2, spanY * 2], [a, y0]);
       fit(frame, true);
     } else if (b) {
       previousName = r?.name || "";

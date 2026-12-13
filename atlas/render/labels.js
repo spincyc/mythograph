@@ -41,13 +41,48 @@ const AtlasLabels = ((base) => {
     return h > 0 ? w * h : 0;
   }
 
-  // Compute exact label layout with OBB/AABB collision avoidance.
+  // Detail landmark miniature markers for zoomed SVG crops & parity with Canvas2D.
+  function detailMarker(c, x, y, kind) {
+    if (c.star) {
+      return (
+        circle(x, y, 2.7, `fill="${c.paper}" stroke="${c.trim}" stroke-width=".75"`) +
+        circle(x, y, 1.25, `fill="${c.trim}"`)
+      );
+    }
+    if (kind === "fort") {
+      return `<rect x="${round(x - 2.6)}" y="${round(y - 2.6)}" width="5.2" height="5.2" fill="${c.paper}" stroke="${c.pen}" stroke-width=".95"/>` +
+        circle(x, y, 1.1, `fill="${c.trim}"`);
+    }
+    if (kind === "ruin") {
+      return circle(x, y, 2.5, `fill="${c.paper}" stroke="${c.trim}" stroke-width=".95" stroke-dasharray="1.8 1.2"`);
+    }
+    if (kind === "port") {
+      return circle(x, y, 2.6, `fill="${c.water}" stroke="${c.paper}" stroke-width="1.1"`);
+    }
+    if (kind === "bridge" || kind === "pass") {
+      return `<path d="M${round(x - 3.2)},${round(y - 1.8)}L${round(x + 3.2)},${round(y + 1.8)}M${round(x - 3.2)},${round(y + 1.8)}L${round(x + 3.2)},${round(y - 1.8)}" stroke="${c.pen}" stroke-width="1.05" stroke-linecap="round"/>`;
+    }
+    if (kind === "estimate") {
+      return circle(x, y, 2.1, `fill="${c.paper}" stroke="${c.pen}" stroke-width=".8" stroke-dasharray="1.5 1.2" opacity=".82"`);
+    }
+    if (kind === "town") {
+      return (
+        circle(x, y, 2.9, `fill="${c.paper}" stroke="${c.pen}" stroke-width="1.05"`) +
+        circle(x, y, 1.25, `fill="${c.pen}"`)
+      );
+    }
+    return circle(x, y, 2.2, `fill="${c.pen}" stroke="${c.paper}" stroke-width="1.1" opacity=".88"`);
+  }
+
+  // Compute exact label layout with OBB/AABB collision avoidance and progressive zoom detail reveal.
   // Shared by SVG labels, Canvas2D live renderer, and Journeys badge collision blocker.
-  function layout(c, places, box = world, scale = 1) {
+  function layout(c, places, box = world, scale = 1, opts = {}) {
     const [left, top, w, h] = box;
     const right = left + w, bottom = top + h;
     const pad = c.layers.frame && box === world ? 14 : 3;
     const fitsBox = (b) => b[0] >= left + pad && b[2] <= right - pad && b[1] >= top + pad && b[3] <= bottom - pad;
+    const zoomRatio = opts.zoomRatio ?? 1;
+    const showDetails = opts.showDetails === true && zoomRatio >= 1.25;
 
     const placedTitles = [];
     const titleBoxes = [];
@@ -184,15 +219,197 @@ const AtlasLabels = ((base) => {
       });
     }
 
+    // Progressive zoom-revealed local towns, villages, forts, ruins, ports, bridges, passes & deep-zoom estimates!
+    const placedDetails = [];
+    const placedRoads = [];
+    if (showDetails) {
+      const detailCandidates = [];
+      const seenDetail = new Set(Object.keys(places.settlements || {}));
+      const kindRank = { town: 0, fort: 1, port: 2, station: 2, village: 3, bridge: 4, pass: 4, ruin: 5, landmark: 5, estimate: 6 };
+
+      for (const [name, raw] of Object.entries(places.details || {})) {
+        const entry = Array.isArray(raw)
+          ? { at: [raw[0], raw[1]], minZoom: raw[2] ?? 1.8, kind: raw[3] || "town", offset: [7, 3] }
+          : raw;
+        if (!entry?.at || zoomRatio < (entry.minZoom ?? 1.8)) continue;
+        const [dx, dy] = entry.at;
+        if (dx < left + pad || dx > right - pad || dy < top + pad || dy > bottom - pad) continue;
+        seenDetail.add(name);
+        detailCandidates.push({
+          name,
+          x: dx,
+          y: dy,
+          minZoom: entry.minZoom ?? 1.8,
+          kind: entry.kind || "town",
+          offset: entry.offset || [7, 3],
+          rank: kindRank[entry.kind || "town"] ?? 5,
+        });
+      }
+
+      // At deeper regional zoom (>= 2.15x), also surface non-regional estimate landmarks cleanly.
+      if (zoomRatio >= 2.15 && places.estimates) {
+        const parentAreas = new Set(Object.values(places.within || {}));
+        const regionNames = new Set(Object.keys(places.regions || {}));
+        const titleNames = new Set(Object.keys(places.titles || {}));
+        for (const [name, coords] of Object.entries(places.estimates)) {
+          if (seenDetail.has(name) || parentAreas.has(name) || regionNames.has(name) || titleNames.has(name)) continue;
+          const [ex, ey] = coords;
+          if (ex < left + pad || ex > right - pad || ey < top + pad || ey > bottom - pad) continue;
+          detailCandidates.push({
+            name,
+            x: ex,
+            y: ey,
+            minZoom: 2.15,
+            kind: "estimate",
+            offset: [6.5, 3],
+            rank: 6,
+          });
+        }
+      }
+
+      detailCandidates.sort((a, b) => a.minZoom - b.minZoom || a.rank - b.rank || (a.name < b.name ? -1 : 1));
+      const detailBoxes = [];
+
+      for (const d of detailCandidates) {
+        // Avoid dropping a detail dot directly on top of an existing primary settlement marker
+        const dRad = 3.6 * scale;
+        const dmBox = [d.x - dRad, d.y - dRad, d.x + dRad, d.y + dRad];
+        let dotCrowded = false;
+        for (let j = 0; j < markerBoxes.length; j++) {
+          if (overlapArea(dmBox, markerBoxes[j]) > 0) {
+            dotCrowded = true;
+            break;
+          }
+        }
+        if (dotCrowded) continue;
+
+        const alpha = Math.min(1, 0.22 + (zoomRatio - d.minZoom) / 0.55);
+        const majorDetail = d.kind === "town" || d.kind === "fort" || d.kind === "port" || d.kind === "station";
+        const fontSize = (majorDetail ? 10.2 : 9.0) * c.font.placeScale;
+        const italic = d.kind === "ruin" || d.kind === "landmark" || d.kind === "pass" || d.kind === "estimate";
+        const estW = d.name.length * fontSize * (italic ? 0.45 : 0.48);
+        const estH = fontSize * 0.92;
+
+        let chosen = null;
+        if (c.layers.names) {
+          const cands = [d.offset, [7, 3], [-7, 3], [0, -7], [0, 11], [7, -6], [-7, -6]];
+          let bestScore = Infinity;
+          for (let ci = 0; ci < cands.length; ci++) {
+            const [ox, oy] = cands[ci];
+            const anchor = ox < 0 ? "end" : ox > 0 ? "start" : "middle";
+            const x0 = d.x + ox * scale - (anchor === "end" ? estW * scale : anchor === "middle" ? (estW * scale) / 2 : 0);
+            const y0 = d.y + (oy - fontSize * 0.78) * scale;
+            const lb = [x0, y0, x0 + estW * scale, y0 + estH * scale];
+            if (!fitsBox(lb)) continue;
+            let score = ci === 0 ? 0 : 8 + ci * 2;
+            for (let j = 0; j < labelBoxes.length; j++) {
+              const ov = overlapArea(lb, labelBoxes[j]);
+              if (ov > 0) score += 260 + ov * 5;
+            }
+            for (let j = 0; j < detailBoxes.length; j++) {
+              const ov = overlapArea(lb, detailBoxes[j]);
+              if (ov > 0) score += 220 + ov * 5;
+            }
+            for (let j = 0; j < markerBoxes.length; j++) {
+              const ov = overlapArea(lb, markerBoxes[j]);
+              if (ov > 0) score += 200 + ov * 4;
+            }
+            for (let j = 0; j < titleBoxes.length; j++) {
+              const ov = overlapArea(lb, titleBoxes[j]);
+              if (ov > 0) score += 90 + ov * 2;
+            }
+            if (score < bestScore) {
+              bestScore = score;
+              chosen = { ox, oy, anchor, fontSize, italic, lb, score };
+            }
+            if (score === 0) break;
+          }
+          // Only stamp detail label if it avoids colliding with primary settlements and fellow detail labels!
+          if (chosen && chosen.score < 110) {
+            detailBoxes.push(chosen.lb);
+            markerBoxes.push(dmBox);
+          } else {
+            chosen = null;
+          }
+        }
+        // Only surface an estimate when its label has room; always show explicit authored details (dot + label if clean)
+        if (d.kind === "estimate" && !chosen) continue;
+        placedDetails.push({
+          name: d.name,
+          x: d.x,
+          y: d.y,
+          kind: d.kind,
+          minZoom: d.minZoom,
+          alpha,
+          label: chosen,
+        });
+      }
+
+      // Road & hyperlane inline italic labels revealed once zoomed past road threshold
+      const pathList = [
+        ...(opts.roads || []).map((r) => ({ ...r, isLane: false })),
+        ...(opts.lanes || []).map((l) => ({ ...l, isLane: true })),
+      ];
+      for (const r of pathList) {
+        const threshold = (r.minZoom ?? 1.8) + 0.35;
+        if (!r.name || !r.midPt || zoomRatio < threshold) continue;
+        const [rx, ry] = r.midPt;
+        if (rx < left + pad || rx > right - pad || ry < top + pad || ry > bottom - pad) continue;
+        const fontSize = (r.kind === "highway" || r.kind === "hyperlane" ? 9.4 : 8.4) * c.font.placeScale;
+        const rad = ((r.angle || 0) * Math.PI) / 180;
+        const halfW = r.name.length * fontSize * 0.24 * scale;
+        const halfH = fontSize * 0.55 * scale;
+        const bx = Math.abs(Math.cos(rad)) * halfW + Math.abs(Math.sin(rad)) * halfH;
+        const by = Math.abs(Math.sin(rad)) * halfW + Math.abs(Math.cos(rad)) * halfH;
+        const lb = [rx - bx, ry - by, rx + bx, ry + by];
+        if (!fitsBox(lb)) continue;
+        let blocked = false;
+        for (let j = 0; j < labelBoxes.length; j++) {
+          if (overlapArea(lb, labelBoxes[j]) > 0) {
+            blocked = true;
+            break;
+          }
+        }
+        if (!blocked) {
+          for (let j = 0; j < detailBoxes.length; j++) {
+            if (overlapArea(lb, detailBoxes[j]) > 0) {
+              blocked = true;
+              break;
+            }
+          }
+        }
+        if (blocked) continue;
+        detailBoxes.push(lb);
+        placedRoads.push({
+          name: r.name,
+          x: rx,
+          y: ry,
+          angle: r.angle || 0,
+          kind: r.kind,
+          isLane: r.isLane,
+          fontSize,
+          alpha: Math.min(0.88, 0.25 + (zoomRatio - threshold) / 0.6),
+        });
+      }
+    }
+
     return {
       titles: placedTitles,
       settlements: placedSettlements,
+      details: placedDetails,
+      roads: placedRoads,
       boxes: { titles: titleBoxes, labels: labelBoxes, markers: markerBoxes },
     };
   }
 
-  function lettering(c, places, box = world, scale = 1) {
-    const placed = layout(c, places, box, scale);
+  function lettering(c, places, box = world, scale = 1, opts = {}) {
+    const inferredZoom = box === world ? 1 : Math.max(1, world[2] / Math.max(1, box[2]));
+    const placed = layout(c, places, box, scale, {
+      zoomRatio: opts.zoomRatio ?? inferredZoom,
+      showDetails: opts.showDetails ?? inferredZoom >= 1.7,
+      roads: opts.roads,
+      lanes: opts.lanes,
+    });
     let content = "";
     for (const t of placed.titles) {
       const { st } = t;
@@ -204,6 +421,26 @@ const AtlasLabels = ((base) => {
     }
     if (!c.layers.markers && !c.layers.names) return content;
     const halo = `paint-order="stroke" stroke="${c.paper}" stroke-width="3.0" stroke-opacity="${c.ink ? 0.98 : 0.85}"`;
+    for (const d of placed.details) {
+      let mark = c.layers.markers ? detailMarker(c, d.x, d.y, d.kind) : "";
+      if (d.label) {
+        const fs = d.label.italic ? ' font-style="italic"' : "";
+        const fill = d.kind === "ruin" || d.kind === "pass" ? c.trim : c.pen;
+        mark += text(
+          d.name,
+          d.x + d.label.ox,
+          d.y + d.label.oy,
+          d.label.fontSize,
+          `text-anchor="${d.label.anchor}" fill="${fill}"${fs} ${halo}`,
+        );
+      }
+      if (mark) {
+        content += group(
+          `opacity="${round(d.alpha)}" transform="translate(${round(d.x)} ${round(d.y)}) scale(${round(scale)}) translate(${round(-d.x)} ${round(-d.y)})"`,
+          mark,
+        );
+      }
+    }
     for (const s of placed.settlements) {
       let mark = c.layers.markers ? marker(c, s.x, s.y, s.fort) : "";
       if (s.label) {
@@ -224,6 +461,7 @@ const AtlasLabels = ((base) => {
 
   lettering.layout = layout;
   lettering.marker = marker;
+  lettering.detailMarker = detailMarker;
   return lettering;
 })(typeof module !== "undefined" ? require("./base") : AtlasBase);
 if (typeof module !== "undefined") module.exports = AtlasLabels;

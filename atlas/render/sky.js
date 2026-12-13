@@ -54,7 +54,26 @@ const AtlasSky = ((base) => {
       coreStars.push([round(cx + Math.cos(angle) * dist), round(cy + Math.sin(angle) * dist)]);
     }
 
-    return { armSplines, scatter, armStars, coreStars, normal };
+    // Smooth cubic-spline galactic trade hyperlanes revealed progressively on zoom.
+    const laneGeoms = (geo.lanes || []).map((l) => {
+      const cubics = catmullRomCubics(l.points, false, 0.5);
+      const samples = sampleCubics(cubics, 10);
+      const mid = samples.length ? samples[Math.floor(samples.length / 2)] : null;
+      let angle = mid ? (Math.atan2(mid.ty, mid.tx) * 180) / Math.PI : 0;
+      if (angle > 90) angle -= 180;
+      else if (angle < -90) angle += 180;
+      return {
+        name: l.name || "",
+        kind: l.kind || "hyperlane",
+        minZoom: l.minZoom ?? 1.45,
+        cubics,
+        d: cubicsToPath(cubics, false),
+        midPt: mid ? [mid.x, mid.y] : null,
+        angle,
+      };
+    });
+
+    return { armSplines, laneGeoms, scatter, armStars, coreStars, normal };
   }
 
   function dotPath(points) {

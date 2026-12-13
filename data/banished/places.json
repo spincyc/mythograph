@@ -1,126 +1,958 @@
 {
   "settlements": {
-    "Murias": [284, 252, 0, 16, 1],
-    "Dun Taras": [137, 369, 0, 15, 1],
-    "Dun Vaner": [216, 358, 0, 16, 1],
-    "Dun Cadlas": [359, 422, 0, -17, 1],
-    "Dun Carreg": [228, 545, -11, -9, 1],
-    "Badun": [321, 536, 0, 13],
-    "Uthandun": [361, 498, 0, -17, 1],
-    "Dun Crin": [239, 632, 0, 15, 1],
-    "Dun Bagul": [498, 712, 0, -17, 1],
-    "Tarba": [589, 680, 0, -10],
-    "Nardus": [654, 738, 0, -10],
-    "Dun Kellen": [557, 411, 0, -17, 1],
-    "Gramm’s Hold": [628, 342, -9, -3],
-    "Mikil": [630, 516, -11, -3, 1],
-    "Drassil": [730, 380, 11, -3, 1],
-    "Haldis": [824, 455, 9, 4],
-    "Brikan": [689, 498, 10, 1],
-    "Halstat": [758, 517, 10, 4],
-    "Taur": [888, 559, 10, 4],
-    "Jerolin": [736, 631, 0, 16, 1],
-    "Ultas": [949, 588, 0, -11],
-    "Balara": [948, 693, 0, -11],
-    "Ripa": [945, 742, -10, -4],
-    "Telassar": [1164, 789, 0, 16, 1]
+    "Murias": [
+      284,
+      252,
+      0,
+      16,
+      1
+    ],
+    "Dun Taras": [
+      137,
+      369,
+      0,
+      15,
+      1
+    ],
+    "Dun Vaner": [
+      216,
+      358,
+      0,
+      16,
+      1
+    ],
+    "Dun Cadlas": [
+      359,
+      422,
+      0,
+      -17,
+      1
+    ],
+    "Dun Carreg": [
+      228,
+      545,
+      -11,
+      -9,
+      1
+    ],
+    "Badun": [
+      321,
+      536,
+      0,
+      13
+    ],
+    "Uthandun": [
+      361,
+      498,
+      0,
+      -17,
+      1
+    ],
+    "Dun Crin": [
+      239,
+      632,
+      0,
+      15,
+      1
+    ],
+    "Dun Bagul": [
+      498,
+      712,
+      0,
+      -17,
+      1
+    ],
+    "Tarba": [
+      589,
+      680,
+      0,
+      -10
+    ],
+    "Nardus": [
+      654,
+      738,
+      0,
+      -10
+    ],
+    "Dun Kellen": [
+      557,
+      411,
+      0,
+      -17,
+      1
+    ],
+    "Gramm\u2019s Hold": [
+      628,
+      342,
+      -9,
+      -3
+    ],
+    "Mikil": [
+      630,
+      516,
+      -11,
+      -3,
+      1
+    ],
+    "Drassil": [
+      730,
+      380,
+      11,
+      -3,
+      1
+    ],
+    "Haldis": [
+      824,
+      455,
+      9,
+      4
+    ],
+    "Brikan": [
+      689,
+      498,
+      10,
+      1
+    ],
+    "Halstat": [
+      758,
+      517,
+      10,
+      4
+    ],
+    "Taur": [
+      888,
+      559,
+      10,
+      4
+    ],
+    "Jerolin": [
+      736,
+      631,
+      0,
+      16,
+      1
+    ],
+    "Ultas": [
+      949,
+      588,
+      0,
+      -11
+    ],
+    "Balara": [
+      948,
+      693,
+      0,
+      -11
+    ],
+    "Ripa": [
+      945,
+      742,
+      -10,
+      -4
+    ],
+    "Telassar": [
+      1164,
+      789,
+      0,
+      16,
+      1
+    ]
   },
   "regions": {
-    "Domhain": [25, 177, 275, 269],
-    "Benoth": [136, 26, 281, 317],
-    "Cambren": [48, 316, 319, 262],
-    "Narvon": [221, 254, 265, 254],
-    "Ardan": [100, 446, 408, 256],
-    "Carnutan": [291, 483, 449, 331],
-    "Isiltir": [382, 290, 355, 302],
-    "Jotunheim": [571, 44, 476, 242],
-    "Forn Forest": [553, 203, 539, 415],
-    "Arcona": [890, 133, 479, 483],
-    "Helveth": [622, 453, 423, 200],
-    "Tenebral": [599, 546, 470, 267],
-    "Tarbesh": [1022, 523, 317, 419],
-    "The Three Islands": [482, 697, 617, 237],
-    "Nerin": [737, 743, 246, 185],
-    "Panos": [493, 761, 217, 179],
-    "Pelset": [920, 718, 184, 170],
-    "Baglun Forest": [122, 523, 218, 134],
-    "Darkwood": [266, 421, 224, 156],
-    "The Bone Fells": [563, 35, 433, 183],
-    "Tethys Sea": [858, 546, 395, 390],
-    "Agullas Mountains": [524, 456, 547, 282],
-    "Kavala Mountains": [920, 99, 443, 205],
-    "Bairg Mountains": [637, 422, 327, 151]
+    "Domhain": [
+      25,
+      177,
+      275,
+      269
+    ],
+    "Benoth": [
+      136,
+      26,
+      281,
+      317
+    ],
+    "Cambren": [
+      48,
+      316,
+      319,
+      262
+    ],
+    "Narvon": [
+      221,
+      254,
+      265,
+      254
+    ],
+    "Ardan": [
+      100,
+      446,
+      408,
+      256
+    ],
+    "Carnutan": [
+      291,
+      483,
+      449,
+      331
+    ],
+    "Isiltir": [
+      382,
+      290,
+      355,
+      302
+    ],
+    "Jotunheim": [
+      571,
+      44,
+      476,
+      242
+    ],
+    "Forn Forest": [
+      553,
+      203,
+      539,
+      415
+    ],
+    "Arcona": [
+      890,
+      133,
+      479,
+      483
+    ],
+    "Helveth": [
+      622,
+      453,
+      423,
+      200
+    ],
+    "Tenebral": [
+      599,
+      546,
+      470,
+      267
+    ],
+    "Tarbesh": [
+      1022,
+      523,
+      317,
+      419
+    ],
+    "The Three Islands": [
+      482,
+      697,
+      617,
+      237
+    ],
+    "Nerin": [
+      737,
+      743,
+      246,
+      185
+    ],
+    "Panos": [
+      493,
+      761,
+      217,
+      179
+    ],
+    "Pelset": [
+      920,
+      718,
+      184,
+      170
+    ],
+    "Baglun Forest": [
+      122,
+      523,
+      218,
+      134
+    ],
+    "Darkwood": [
+      266,
+      421,
+      224,
+      156
+    ],
+    "The Bone Fells": [
+      563,
+      35,
+      433,
+      183
+    ],
+    "Tethys Sea": [
+      858,
+      546,
+      395,
+      390
+    ],
+    "Agullas Mountains": [
+      524,
+      456,
+      547,
+      282
+    ],
+    "Kavala Mountains": [
+      920,
+      99,
+      443,
+      205
+    ],
+    "Bairg Mountains": [
+      637,
+      422,
+      327,
+      151
+    ]
   },
   "titles": {
-    "Domhain": [134, 279, -29, 18],
-    "Benoth": [261, 191, -6, 17],
-    "Cambren": [229, 462, -48, 21],
-    "Narvon": [345, 353, 49, 17],
-    "Ardan": [372, 576, -19, 21],
-    "Carnutan": [490, 656, -27, 23],
-    "Isiltir": [547, 465, -3, 24],
-    "Jotunheim": [785, 166, 7, 23],
-    "Arcona": [1086, 404, 39, 30],
-    "Helveth": [782, 567, -7, 23],
-    "Tenebral": [821, 663, -7, 20],
-    "Tarbesh": [1154, 706, -70, 21],
-    "Panos": [598, 851, 19, 14],
-    "Nerin": [858, 835, -2, 16],
-    "Pelset": [1010, 805, -54, 14],
-    "Forn Forest": [817, 414, -3, 21, "forest"],
-    "Baglun Forest": [232, 591, -5, 12, "forest"],
-    "Darkwood": [396, 528, -15, 12, "forest"],
-    "The Bone Fells": [791, 91, 6, 16, "range"],
-    "Agullas Mountains": [838, 626, -3, 14, "range"],
-    "Kavala Mountains": [1155, 175, 3, 15, "range"],
-    "Bairg Mountains": [847, 488, -8, 12, "range"],
-    "Tethys Sea": [1059, 724, -49, 18, "sea"],
-    "River Tarin": [286, 567, 7, 10, "river"],
-    "River Rhenus": [586, 426, -11, 10, "river"],
-    "River Afren": [504, 498, 22, 10, "river"],
-    "River Rhetta": [1150, 588, 12, 10, "river"],
-    "Kletva": [988, 324, 0, 10, "sea"]
+    "Domhain": [
+      134,
+      279,
+      -29,
+      18
+    ],
+    "Benoth": [
+      261,
+      191,
+      -6,
+      17
+    ],
+    "Cambren": [
+      229,
+      462,
+      -48,
+      21
+    ],
+    "Narvon": [
+      345,
+      353,
+      49,
+      17
+    ],
+    "Ardan": [
+      372,
+      576,
+      -19,
+      21
+    ],
+    "Carnutan": [
+      490,
+      656,
+      -27,
+      23
+    ],
+    "Isiltir": [
+      547,
+      465,
+      -3,
+      24
+    ],
+    "Jotunheim": [
+      785,
+      166,
+      7,
+      23
+    ],
+    "Arcona": [
+      1086,
+      404,
+      39,
+      30
+    ],
+    "Helveth": [
+      782,
+      567,
+      -7,
+      23
+    ],
+    "Tenebral": [
+      821,
+      663,
+      -7,
+      20
+    ],
+    "Tarbesh": [
+      1154,
+      706,
+      -70,
+      21
+    ],
+    "Panos": [
+      598,
+      851,
+      19,
+      14
+    ],
+    "Nerin": [
+      858,
+      835,
+      -2,
+      16
+    ],
+    "Pelset": [
+      1010,
+      805,
+      -54,
+      14
+    ],
+    "Forn Forest": [
+      817,
+      414,
+      -3,
+      21,
+      "forest"
+    ],
+    "Baglun Forest": [
+      232,
+      591,
+      -5,
+      12,
+      "forest"
+    ],
+    "Darkwood": [
+      396,
+      528,
+      -15,
+      12,
+      "forest"
+    ],
+    "The Bone Fells": [
+      791,
+      91,
+      6,
+      16,
+      "range"
+    ],
+    "Agullas Mountains": [
+      838,
+      626,
+      -3,
+      14,
+      "range"
+    ],
+    "Kavala Mountains": [
+      1155,
+      175,
+      3,
+      15,
+      "range"
+    ],
+    "Bairg Mountains": [
+      847,
+      488,
+      -8,
+      12,
+      "range"
+    ],
+    "Tethys Sea": [
+      1059,
+      724,
+      -49,
+      18,
+      "sea"
+    ],
+    "River Tarin": [
+      286,
+      567,
+      7,
+      10,
+      "river"
+    ],
+    "River Rhenus": [
+      586,
+      426,
+      -11,
+      10,
+      "river"
+    ],
+    "River Afren": [
+      504,
+      498,
+      22,
+      10,
+      "river"
+    ],
+    "River Rhetta": [
+      1150,
+      588,
+      12,
+      10,
+      "river"
+    ],
+    "Kletva": [
+      988,
+      324,
+      0,
+      10,
+      "sea"
+    ]
   },
   "estimates": {
-    "Havan": [212, 546],
-    "Darol’s Hold": [248, 550],
-    "Oathstone": [224, 570],
-    "Morcant’s Tower": [223, 608],
-    "Ardan marshes": [273, 641],
-    "Ardan coast": [162, 631],
-    "Cambren coast": [131, 506],
-    "Domhain coast": [69, 370],
-    "Cambren–Domhain pass": [174, 402],
-    "Domhain foothills": [181, 346],
-    "River Afren": [396, 497],
-    "River Rhenus": [678, 477],
-    "Desolation": [543, 375],
-    "Drassil Plain": [725, 396],
-    "Draig Tunnels": [747, 372],
-    "Gundul’s Camp": [710, 445],
-    "Forn’s Edge": [654, 353],
-    "Kletva": [986, 346],
-    "Forn Forest": [753, 397],
-    "Baglun Forest": [204, 589],
-    "Darkwood": [384, 512],
-    "Domhain": [156, 310],
-    "Benoth": [248, 240],
-    "Cambren": [205, 470],
-    "Ardan": [288, 540],
-    "Narvon": [331, 392],
-    "Carnutan": [473, 705],
-    "Isiltir": [568, 481],
-    "Jotunheim": [799, 185],
-    "Arcona": [1054, 391],
-    "Helveth": [800, 566],
-    "Tenebral": [808, 678],
-    "Tarbesh": [1150, 757],
-    "Panos": [594, 849],
-    "Pelset": [1011, 801],
-    "Nerin": [848, 816],
-    "Agullas Mountains": [747, 604],
-    "Tenebral shipyards": [926, 756],
-    "Giantsway (Ardan)": [299, 524],
-    "Kavala Mountains": [1155, 200]
+    "Havan": [
+      212,
+      546
+    ],
+    "Darol\u2019s Hold": [
+      248,
+      550
+    ],
+    "Oathstone": [
+      224,
+      570
+    ],
+    "Morcant\u2019s Tower": [
+      223,
+      608
+    ],
+    "Ardan marshes": [
+      273,
+      641
+    ],
+    "Ardan coast": [
+      162,
+      631
+    ],
+    "Cambren coast": [
+      131,
+      506
+    ],
+    "Domhain coast": [
+      69,
+      370
+    ],
+    "Cambren\u2013Domhain pass": [
+      174,
+      402
+    ],
+    "Domhain foothills": [
+      181,
+      346
+    ],
+    "River Afren": [
+      396,
+      497
+    ],
+    "River Rhenus": [
+      678,
+      477
+    ],
+    "Desolation": [
+      543,
+      375
+    ],
+    "Drassil Plain": [
+      725,
+      396
+    ],
+    "Draig Tunnels": [
+      747,
+      372
+    ],
+    "Gundul\u2019s Camp": [
+      710,
+      445
+    ],
+    "Forn\u2019s Edge": [
+      654,
+      353
+    ],
+    "Kletva": [
+      986,
+      346
+    ],
+    "Forn Forest": [
+      753,
+      397
+    ],
+    "Baglun Forest": [
+      204,
+      589
+    ],
+    "Darkwood": [
+      384,
+      512
+    ],
+    "Domhain": [
+      156,
+      310
+    ],
+    "Benoth": [
+      248,
+      240
+    ],
+    "Cambren": [
+      205,
+      470
+    ],
+    "Ardan": [
+      288,
+      540
+    ],
+    "Narvon": [
+      331,
+      392
+    ],
+    "Carnutan": [
+      473,
+      705
+    ],
+    "Isiltir": [
+      568,
+      481
+    ],
+    "Jotunheim": [
+      799,
+      185
+    ],
+    "Arcona": [
+      1054,
+      391
+    ],
+    "Helveth": [
+      800,
+      566
+    ],
+    "Tenebral": [
+      808,
+      678
+    ],
+    "Tarbesh": [
+      1150,
+      757
+    ],
+    "Panos": [
+      594,
+      849
+    ],
+    "Pelset": [
+      1011,
+      801
+    ],
+    "Nerin": [
+      848,
+      816
+    ],
+    "Agullas Mountains": [
+      747,
+      604
+    ],
+    "Tenebral shipyards": [
+      926,
+      756
+    ],
+    "Giantsway (Ardan)": [
+      299,
+      524
+    ],
+    "Kavala Mountains": [
+      1155,
+      200
+    ]
+  },
+  "within": {
+    "Drassil": "Forn Forest",
+    "Drassil Plain": "Forn Forest",
+    "Draig Tunnels": "Forn Forest",
+    "Haldis": "Forn Forest",
+    "Gundul\u2019s Camp": "Forn Forest",
+    "Forn\u2019s Edge": "Forn Forest",
+    "Gramm\u2019s Hold": "Forn Forest",
+    "Oathstone": "Baglun Forest",
+    "Uthandun": "Darkwood",
+    "Telassar": "Tarbesh",
+    "Dun Bagul": "Carnutan",
+    "Tarba": "Carnutan",
+    "Nardus": "Carnutan",
+    "Murias": "Benoth",
+    "Dun Taras": "Domhain",
+    "Domhain foothills": "Domhain",
+    "Domhain coast": "Domhain",
+    "Cambren coast": "Cambren",
+    "Dun Cadlas": "Narvon",
+    "Dun Carreg": "Ardan",
+    "Badun": "Ardan",
+    "Havan": "Ardan",
+    "Darol\u2019s Hold": "Ardan",
+    "Dun Crin": "Ardan",
+    "Ardan marshes": "Ardan",
+    "Ardan coast": "Ardan",
+    "Giantsway (Ardan)": "Ardan",
+    "Dun Kellen": "Isiltir",
+    "Mikil": "Isiltir",
+    "Brikan": "Isiltir",
+    "Halstat": "Helveth",
+    "Taur": "Helveth",
+    "Ultas": "Helveth",
+    "Jerolin": "Tenebral",
+    "Balara": "Tenebral",
+    "Ripa": "Tenebral",
+    "Tenebral shipyards": "Tenebral",
+    "Kletva": "Arcona"
+  },
+  "details": {
+    "Taras Haven": {
+      "at": [
+        94,
+        368
+      ],
+      "minZoom": 2.4,
+      "kind": "port"
+    },
+    "Benoth Watch": {
+      "at": [
+        228,
+        198
+      ],
+      "minZoom": 2.6,
+      "kind": "fort"
+    },
+    "Murias Quay": {
+      "at": [
+        303,
+        250
+      ],
+      "minZoom": 2.8,
+      "kind": "port"
+    },
+    "Domhain Cairns": {
+      "at": [
+        156,
+        286
+      ],
+      "minZoom": 2.7,
+      "kind": "ruin"
+    },
+    "Cambren Ford": {
+      "at": [
+        255,
+        444
+      ],
+      "minZoom": 2.4,
+      "kind": "bridge"
+    },
+    "Narvon Tor": {
+      "at": [
+        338,
+        355
+      ],
+      "minZoom": 2.5,
+      "kind": "fort"
+    },
+    "Redstone Keep": {
+      "at": [
+        272,
+        405
+      ],
+      "minZoom": 2.7,
+      "kind": "fort"
+    },
+    "Cambren Haven": {
+      "at": [
+        156,
+        488
+      ],
+      "minZoom": 2.6,
+      "kind": "port"
+    },
+    "Tarin Bridge": {
+      "at": [
+        279,
+        551
+      ],
+      "minZoom": 2.3,
+      "kind": "bridge"
+    },
+    "Afren Crossing": {
+      "at": [
+        414,
+        496
+      ],
+      "minZoom": 2.2,
+      "kind": "bridge"
+    },
+    "Ardan Watch": {
+      "at": [
+        375,
+        588
+      ],
+      "minZoom": 2.6,
+      "kind": "fort"
+    },
+    "Carnutan Reach": {
+      "at": [
+        442,
+        654
+      ],
+      "minZoom": 2.5,
+      "kind": "town"
+    },
+    "Bagul Wharf": {
+      "at": [
+        484,
+        756
+      ],
+      "minZoom": 2.6,
+      "kind": "port"
+    },
+    "Nardus Cove": {
+      "at": [
+        690,
+        774
+      ],
+      "minZoom": 2.6,
+      "kind": "port"
+    },
+    "Rhenus Ford": {
+      "at": [
+        604,
+        398
+      ],
+      "minZoom": 2.3,
+      "kind": "bridge"
+    },
+    "Kellen Haven": {
+      "at": [
+        520,
+        408
+      ],
+      "minZoom": 2.5,
+      "kind": "port"
+    },
+    "Isiltir Tor": {
+      "at": [
+        558,
+        514
+      ],
+      "minZoom": 2.6,
+      "kind": "ruin"
+    },
+    "Giant\u2019s Crag": {
+      "at": [
+        766,
+        152
+      ],
+      "minZoom": 2.4,
+      "kind": "landmark"
+    },
+    "Bone Fells Pass": {
+      "at": [
+        820,
+        128
+      ],
+      "minZoom": 2.5,
+      "kind": "pass"
+    },
+    "Jotun Landing": {
+      "at": [
+        905,
+        195
+      ],
+      "minZoom": 2.7,
+      "kind": "port"
+    },
+    "Bairg Pass": {
+      "at": [
+        794,
+        496
+      ],
+      "minZoom": 2.3,
+      "kind": "pass"
+    },
+    "Agullas Gap": {
+      "at": [
+        742,
+        594
+      ],
+      "minZoom": 2.2,
+      "kind": "pass"
+    },
+    "Helveth Mill": {
+      "at": [
+        826,
+        542
+      ],
+      "minZoom": 2.8,
+      "kind": "village"
+    },
+    "Jerolin Quay": {
+      "at": [
+        748,
+        728
+      ],
+      "minZoom": 2.4,
+      "kind": "port"
+    },
+    "Tenebral Watch": {
+      "at": [
+        848,
+        636
+      ],
+      "minZoom": 2.6,
+      "kind": "fort"
+    },
+    "Arcona Steading": {
+      "at": [
+        1092,
+        344
+      ],
+      "minZoom": 2.6,
+      "kind": "village"
+    },
+    "Kavala Pass": {
+      "at": [
+        1098,
+        206
+      ],
+      "minZoom": 2.5,
+      "kind": "pass"
+    },
+    "Rhetta Ford": {
+      "at": [
+        1154,
+        591
+      ],
+      "minZoom": 2.4,
+      "kind": "bridge"
+    },
+    "Telassar Gate": {
+      "at": [
+        1172,
+        766
+      ],
+      "minZoom": 2.4,
+      "kind": "pass"
+    },
+    "Tarbesh Haven": {
+      "at": [
+        1108,
+        845
+      ],
+      "minZoom": 2.5,
+      "kind": "port"
+    },
+    "Panos Harbor": {
+      "at": [
+        612,
+        836
+      ],
+      "minZoom": 2.6,
+      "kind": "port"
+    },
+    "Nerin Haven": {
+      "at": [
+        878,
+        834
+      ],
+      "minZoom": 2.6,
+      "kind": "port"
+    },
+    "Pelset Watch": {
+      "at": [
+        1014,
+        782
+      ],
+      "minZoom": 2.7,
+      "kind": "fort"
+    }
   }
 }

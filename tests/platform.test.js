@@ -331,3 +331,150 @@ test("site build produces lean lazy-loaded multi-file output cleanly", (t) => {
   assert.ok(fs.existsSync(path.join(siteDir, "data/sound.json")));
   assert.ok(fs.existsSync(path.join(siteDir, "data/search.json")));
 });
+
+test("curved boundaries, lake-before-peaks z-order, zoom details, and area-within-area routing", (t) => {
+  const { read } = fixture(t);
+  const labelsMod = require("../atlas/render/labels");
+  const world = read({
+    geography: {
+      boundaries: [
+        [
+          [300, 300],
+          [420, 260],
+          [540, 320],
+          [420, 380],
+          [300, 300],
+        ],
+      ],
+    },
+    land: {
+      coast: [
+        [
+          [100, 100],
+          [900, 100],
+          [900, 700],
+          [100, 700],
+        ],
+      ],
+      lakes: [
+        [
+          [480, 420],
+          [540, 420],
+          [540, 470],
+          [480, 470],
+        ],
+      ],
+      ridges: [
+        [
+          [440, 445],
+          [580, 445],
+        ],
+      ],
+      forests: [
+        [
+          [660, 320],
+          [800, 320],
+          [800, 440],
+          [660, 440],
+        ],
+      ],
+      roads: [
+        {
+          name: "King's Road",
+          kind: "highway",
+          minZoom: 1.5,
+          points: [
+            [200, 400],
+            [400, 380],
+            [700, 380],
+          ],
+        },
+      ],
+    },
+    places: {
+      settlements: {
+        WestHold: [220, 400, 0, -10, 1],
+        Drassil: [720, 375, 0, -10, 1],
+      },
+      estimates: {
+        FornForest: [760, 395],
+        EastTown: [850, 400],
+      },
+      details: {
+        Millford: { at: [380, 375], minZoom: 1.8, kind: "town" },
+        OldBridge: { at: [560, 380], minZoom: 2.2, kind: "bridge" },
+      },
+      within: {
+        Drassil: "FornForest",
+      },
+    },
+    books: [
+      {
+        title: "Saga",
+        routes: [
+          { name: "Hero", stops: ["WestHold", "FornForest", "Drassil", "FornForest"] },
+          { name: "Scout", stops: ["WestHold", "FornForest", "EastTown"] },
+        ],
+      },
+    ],
+  });
+
+  const c = Object.values(world.styles)[0];
+  const geom = map.prepareWorld(world);
+
+  // 1. Curved boundaries use cubic Bezier curves and detect closed loops cleanly
+  assert.equal(geom.boundaryCurves.length, 1);
+  assert.equal(geom.boundaryCurves[0].closed, true);
+  assert.match(geom.boundaryCurves[0].d, /C/);
+
+  // 2. Multi-LOD peaks respect strict lake clearance (no peak overlaps lake interior)
+  for (const [px, py] of geom.peaks) {
+    assert.equal(map.contains(geom.lakePolys[0], px, py, geom.lakeBoxes[0]), false, "peak must not land inside lake");
+  }
+  assert.ok(geom.peaks.some((p) => p[4] === 1), "LOD 1 regional sub-peaks generated");
+  assert.ok(geom.peaks.some((p) => p[4] === 2), "LOD 2 close-up crags generated");
+
+  // 3. SVG mainland draws lakes BEFORE peaks so lakes never clip mountain summits
+  const p = map.plate({ ...world, assets: { font: "", grain: "" } }, Object.keys(world.styles)[0]);
+  const lakePos = p.ground.indexOf(geom.lakePath);
+  const firstPeakPos = p.ground.indexOf('href="#peak');
+  assert.ok(lakePos > 0 && firstPeakPos > lakePos, "lakes must render before mountain peaks");
+
+  // 4. Area-within-area containment eliminates artificial back/forth between Drassil and FornForest!
+  assert.equal(journeys.isContainedIn(world, "Drassil", "FornForest"), true);
+  const heroLayout = journeys.compute(world, [world.books[0].routes[0]], c, 1);
+  assert.equal(heroLayout.legs.length, 1, "Hero should have 1 direct leg WestHold -> Drassil with zero back/forth");
+  assert.equal(heroLayout.legs[0].from, "WestHold");
+  assert.equal(heroLayout.legs[0].to, "Drassil");
+  assert.equal(heroLayout.presenceRings.length, 1, "FornForest renders as a soft dashed presence ring around Drassil");
+  assert.equal(heroLayout.presenceRings[0].area, "FornForest");
+  assert.equal(heroLayout.presenceRings[0].child, "Drassil");
+  const drassilBadge = heroLayout.badges.find((b) => b.name === "Drassil");
+  assert.equal(drassilBadge.label, "2–4", "single-route badge merges contiguous area+child stops cleanly");
+
+  // 5. Passing through FornForest WITHOUT visiting Drassil preserves both normal legs
+  const scoutLayout = journeys.compute(world, [world.books[0].routes[1]], c, 1);
+  assert.equal(scoutLayout.legs.length, 2);
+  assert.equal(scoutLayout.presenceRings.length, 0);
+
+  // 6. Progressive zoom details stay hidden at 1x overview and emerge cleanly when zoomed in
+  const overview = labelsMod.layout(c, world.places, map.world, 1, { zoomRatio: 1, showDetails: true, roads: geom.roadGeoms });
+  assert.equal(overview.details.length, 0);
+  assert.equal(overview.roads.length, 0);
+  const zoomed = labelsMod.layout(c, world.places, map.world, 0.45, { zoomRatio: 2.5, showDetails: true, roads: geom.roadGeoms });
+  assert.ok(zoomed.details.some((d) => d.name === "Millford"), "town detail appears at 2.5x zoom");
+  assert.ok(zoomed.details.some((d) => d.name === "OldBridge"), "bridge detail appears at 2.5x zoom");
+  assert.ok(zoomed.roads.some((r) => r.name === "King's Road"), "road label appears at 2.5x zoom");
+
+  // 7. Schema validation rejects invalid places.within references
+  assert.throws(
+    () =>
+      read({
+        places: {
+          settlements: { A: [100, 100] },
+          within: { A: "MissingArea" },
+        },
+      }),
+    /unknown parent area/,
+  );
+});
