@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Banished Lands · The Faithful and the Fallen</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="compass" viewBox="0 0 48 48">
+    <g stroke="currentColor" fill="none"><circle cx="24" cy="24" r="17.8"/><circle cx="24" cy="24" r="15.6"/>
+      <path d="M10 10l28 28M38 10L10 38"/><path d="M24 1l4.5 18.5L47 24l-18.5 4.5L24 47l-4.5-18.5L1 24l18.5-4.5Z" fill="#173534"/></g>
+    <path d="M24 1v23l4.5-4.5ZM47 24H24l4.5 4.5ZM24 47V24l-4.5 4.5ZM1 24h23l-4.5-4.5Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-5-4-10-2v14q6-2 10 2 4-4 10-2V4q-5-2-10 2v14"/></symbol>
+  <symbol id="fit" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</svg>
+<header>
+  <svg class="brand" aria-hidden="true"><use href="#compass"/></svg>
+  <h1>The Banished Lands</h1>
+  <div class="series">The Faithful and the Fallen</div>
+  <button id="guide" aria-label="Atlas notes"><svg><use href="#book"/></svg><span>Atlas notes</span></button>
+  <button id="export"><svg><use href="#download"/></svg>Export<span> map</span></button>
+</header>
+<main>
+  <aside>
+    <section class="geography">
+      <h2>Map style</h2>
+      <div id="styles"></div>
+      <label for="area">Region</label>
+      <div class="select-wrap"><svg><use href="#pin"/></svg><select id="area"></select></div>
+    </section>
+    <section id="travel">
+      <div class="row"><h2>Journeys</h2><button id="clear" class="quiet" hidden>Clear routes</button></div>
+      <div id="books"></div>
+      <p id="warning">Choose a book to see its travelers. Routes and notes contain spoilers through that volume.</p>
+      <div id="picker" hidden>
+        <div class="row"><label for="person">Traveler or group</label><button class="quiet" id="compare">+ Compare</button></div>
+        <select id="person"></select>
+        <div id="extra" hidden><label for="other">Compare with</label><select id="other"></select></div>
+      </div>
+    </section>
+    <section id="record" hidden></section>
+    <section id="key">
+      <h2>Map key</h2>
+      <div class="key-row"><span class="keep">♜</span>Major stronghold</div>
+      <div class="key-row"><span class="dot"></span>Settlement or landmark</div>
+      <div class="key-row"><span class="est">A</span>Approximate stop</div>
+      <div class="key-row"><span class="dash"></span>Estimated connection</div>
+    </section>
+  </aside>
+  <div id="stage">
+    <div id="viewport" tabindex="0" role="region" aria-label="Map. Drag to pan, scroll or pinch to zoom. Arrow keys pan, plus and minus zoom, Home resets.">
+      <div id="surface">
+        <img id="base" draggable="false" alt="Map of the Banished Lands">
+        <svg id="overlay" viewBox="0 0 1400 960" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div id="legend"></div>
+      <div class="zoom">
+        <button id="out" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+        <output id="percent">100%</output>
+        <button id="in" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+        <button id="reset" title="Fit selection (Home)" aria-label="Fit selection"><svg><use href="#fit"/></svg></button>
+      </div>
+    </div>
+  </div>
+</main>
+<dialog id="info">
+  <button class="close" aria-label="Close notes"><svg><use href="#cross"/></svg></button>
+  <h3>Atlas notes</h3>
+  <p>An unofficial reader’s atlas of John Gwynne’s four novels. Drag to pan and scroll or pinch to zoom. With the map focused, use the arrow keys, + and −. Home fits the current selection.</p>
+  <h4>Reading a journey</h4>
+  <p>Pick a book and a traveler. Click a stop to revisit the scene on the map. A letter always identifies the same place in the selected routes. Repeated letters mark return visits.</p>
+  <p>Solid badges identify printed landmarks. Open, dashed badges indicate estimated locations, including regional sightings. Lines connect reported stops in story order. Their geometry is illustrative. One pin means only one location was documented.</p>
+  <h4>Geography and sources</h4>
+  <p>Geography follows the relative positions in Fred van Deelen’s <a href="https://cdn.waterstones.com/special/pdf/9780230758469.pdf#page=8" target="_blank" rel="noopener">map in the Tor preview of <i>Valour</i></a>. Coast detail, terrain heights, forests and route bends are interpretations. The world extends beyond the northern and eastern edges.</p>
+  <p>Chapter summaries, reviews and publisher previews vary in detail. This collection covers documented journeys and selected companions, with gaps for some characters and intermediate stops. Notes and references accompany each selection. Source links may reveal later events.</p>
+  <div id="limits"></div>
+</dialog>
+<dialog id="save">
+  <button class="close" aria-label="Close export"><svg><use href="#cross"/></svg></button>
+  <h3>Export map</h3>
+  <p id="description"></p>
+  <label for="framing">Area to include</label><select id="framing"></select>
+  <label for="format">Image format</label>
+  <select id="format">
+    <option value="svg">SVG · scalable, 8,400 px long edge</option>
+    <option value="8400">PNG · 8,400 px long edge</option>
+    <option value="4096">PNG · 4,096 px long edge</option>
+  </select>
+  <button id="saveFile"><svg><use href="#download"/></svg>Download</button>
+  <p id="status" role="status"></p>
+</dialog>
+<script>const atlasData=/* DATA */;</script>
+<script>/* LOGIC */</script>
+</body></html>
