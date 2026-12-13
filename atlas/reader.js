@@ -665,7 +665,7 @@
     const subject = mode === "region" ? $("area").value : mode === "view" ? "Detail" : "";
     const title =
       [book?.title, subject, partial ? "Stop " + (current + 1) : ""].filter(Boolean).join(" · ") || data.name;
-    const filename = [title, ...routes.map((r) => r.name), map.stylesFor(data)[style]]
+    const filename = [atlasData.title, title, ...routes.map((r) => r.name), map.stylesFor(data)[style]]
       .join("-")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-");

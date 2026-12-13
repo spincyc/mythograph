@@ -17,6 +17,8 @@ def check(reader, folder):
     hashes = json.loads(subprocess.check_output(["node", "tools/export.js", "--hash", *flags]))
     reader.goto(html.resolve().as_uri())
     expect(reader).to_have_title("The Coast Pilot")
+    expect(reader.locator('meta[name="generator"]')).to_have_attribute("content", "Mythograph")
+    expect(reader.locator("#back")).to_have_text("The Coast Pilot")
     expect(reader.locator("#categories button")).to_have_count(3)
     reader.locator(".folio").first.click()
     expect(reader.locator("#regions")).to_be_hidden()
@@ -33,6 +35,7 @@ def check(reader, folder):
     with reader.expect_download() as result:
         reader.click("#saveFile")
     raw = result.value.path().read_bytes()
+    assert result.value.suggested_filename.startswith("the-coast-pilot-")
     assert hashlib.sha256(raw).hexdigest() == hashes["sound/indigo/world.svg"]
     reader.click("#save .close")
     reader.select_option("#volume", "0")

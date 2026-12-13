@@ -791,6 +791,19 @@ a {
   width: 35px;
   height: 35px;
 }
+#back span {
+  font: 700 21px var(--display);
+  max-width: 18vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#info .credit {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
 #sequence {
   margin-bottom: 14px;
 }
@@ -910,6 +923,9 @@ a {
   #back .brand {
     height: 29px;
     width: 29px;
+  }
+  #back span {
+    display: none;
   }
   .folio-details {
     padding: 13px 15px 15px;

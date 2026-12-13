@@ -7,7 +7,7 @@ function cli(name, run) {
         ? { out: { type: "string" } }
         : {};
   const usage =
-    "node tools/" +
+    "Mythograph · " + name + "\n\nnode tools/" +
     name +
     ".js " +
     (name === "export" ? "[DIRECTORY | --plan | --hash] " : name === "build" ? "[--out FILE] " : "") +

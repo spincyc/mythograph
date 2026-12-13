@@ -1,4 +1,4 @@
-# Map specifications
+# Mythograph map specifications
 
 Start with [Heron Island](../examples/island.json). It is a complete, standalone version 1 map. Run the following command from the repository root, then open `.scratch/island.html`.
 

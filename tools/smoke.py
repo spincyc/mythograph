@@ -1,4 +1,4 @@
-"""Open the built atlas in offline Chromium and exercise the reader and exports."""
+"""Exercise a Mythograph reader and its exports in offline Chromium."""
 from pathlib import Path
 import shutil
 import struct
@@ -16,6 +16,8 @@ def download(page, mode, framing):
         page.click("#saveFile")
     file = pending.value
     assert file.failure() is None
+    if page.evaluate("atlasData.title") == "Mythograph":
+        assert file.suggested_filename.startswith("mythograph-")
     if mode == "svg":
         root = ET.parse(file.path()).getroot()
         assert max(int(root.get(k)) for k in ("width", "height")) == page.evaluate("atlasData.sizes[0]")
@@ -158,7 +160,7 @@ def mobile(page):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--atlas", type=Path, default=Path("atlas.html"))
+    parser.add_argument("--atlas", type=Path, default=Path("mythograph.html"))
     parser.add_argument("partitions", nargs="*", help="comma-separated card indices, or mobile for the stock collection")
     args = parser.parse_args()
     html = args.atlas.resolve().as_uri()

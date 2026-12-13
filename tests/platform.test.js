@@ -129,6 +129,21 @@ test("map text stays data even with script closers or template placeholders", (t
   assert.equal(html.match(/<\/script>/g).length, 2);
 });
 
+test("Mythograph embeds its identity and escapes custom titles before scripts run", (t) => {
+  const { dir, write } = fixture(t);
+  const spec = write(base);
+  const standard = renderHTML(library({ spec }));
+  assert.ok(standard.includes("<title>Mythograph</title>"));
+  assert.ok(standard.includes('name="generator" content="Mythograph"'));
+  assert.ok(standard.includes('href="data:image/svg+xml,%3Csvg'));
+  write({ title: "Tide & </title> /* DATA */", subtitle: '"<Bay>"' }, "atlas.json");
+  const custom = renderHTML(library({ spec, engine: dir }));
+  assert.ok(custom.includes("<title>Tide &amp; &lt;/title&gt; /* DATA */</title>"));
+  assert.ok(custom.includes('name="description" content="&quot;&lt;Bay&gt;&quot;"'));
+  const head = custom.slice(0, custom.indexOf("</head>"));
+  assert.equal(head.match(/<\/title>/g).length, 1);
+});
+
 test("invalid specs report the input field before rendering", (t) => {
   const { read, write } = fixture(t);
   const route = { name: "Skipper", stops: ["Pier"] };

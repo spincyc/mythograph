@@ -1,12 +1,16 @@
-# The Fantasy Atlas
+# Mythograph
 
-Open [atlas.html](atlas.html) in a browser. The file contains the entire reader, artwork, fonts, journey data and source index. You can copy it to another computer and use it offline. Following a reference opens an external site.
+**[Explore Mythograph](https://spincyc.github.io/mythograph/)** · [Download the offline reader](https://github.com/spincyc/mythograph/raw/refs/heads/main/mythograph.html) · [Try the example atlas](https://spincyc.github.io/mythograph/examples/)
+
+Mythograph is an interactive atlas of imagined worlds. Trace a character's journey book by book, compare two travelers or export a high-resolution map. The same engine turns your own JSON maps into standalone atlases.
+
+For offline use, open [mythograph.html](mythograph.html) in a browser. That file contains the reader, artwork, fonts, journey data and source index. Following a reference opens an external site.
 
 To create a map, try the [small example atlas](examples/atlas.html) and follow the [map specification guide](docs/maps.md). [Style definitions](docs/styles.md) apply across maps.
 
 **Spoilers** appear when you search or select a volume. The first view of each world shows its geography with no journeys selected. The slider reveals the route in stages, but the accompanying text covers the whole book.
 
-[![Library of six fantasy settings](docs/library.jpg)](atlas.html)
+[![Mythograph library of six fantasy and science fantasy settings](docs/library.jpg)](https://spincyc.github.io/mythograph/)
 
 ## Finding your way
 
@@ -129,9 +133,15 @@ python tools/smoke.py
 python tools/verify.py
 ```
 
-The HTML builder, checker, SVG exporter, packaging and verification accept `--spec FILE`, `--engine DIR` and optional map IDs. With no IDs the full input collection is selected. The HTML builder defaults to `atlas.html`. Packaging and verification default to `maps/` and accept `--out DIR`. Use a separate output directory for a custom engine. Packaging stages one map's uncompressed sheets at a time under `.scratch/` and publishes the selected bundles together. Use a destination on the same filesystem and allow several gigabytes of temporary space for the larger sets.
+The HTML builder, checker, SVG exporter, packaging and verification accept `--spec FILE`, `--engine DIR` and optional map IDs. With no IDs the full input collection is selected. The HTML builder defaults to `mythograph.html`. Packaging and verification default to `maps/` and accept `--out DIR`. Use a separate output directory for a custom engine. Packaging stages one map's uncompressed sheets at a time under `.scratch/` and publishes the selected bundles together. Use a destination on the same filesystem and allow several gigabytes of temporary space for the larger sets.
 
 `tools/check.js` validates referenced locations, sources, rosters, geometry, crops, names and export paths, and samples every style. Assessing the accuracy of each source requires editorial review. The browser tests cover offline exploration and downloads. Verification streams each archive and compares the SHA-256 of every SVG against a fresh render. It also checks the packaged world image formats, dimensions and integrity.
+
+### Publishing to GitHub Pages
+
+The [Pages workflow](.github/workflows/pages.yml) tests the engine, checks both collections and builds two standalone pages from source. Pull requests run these checks. A successful push to `main` deploys the library at the project root and *The Coast Pilot* under `examples/`. The [Actions tab](https://github.com/spincyc/mythograph/actions/workflows/pages.yml) also lets you redeploy `main` manually.
+
+For a fork, select **GitHub Actions** in **Settings → Pages → Build and deployment**. Only the two generated readers go into the site. Keep the offline copies in the repository current by running `node tools/build.js` and the [example build](#build-your-own-atlas) with `--out examples/atlas.html` when their inputs change.
 
 ### Reproducibility
 

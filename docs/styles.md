@@ -1,4 +1,4 @@
-# Adding a style
+# Adding a style to Mythograph
 
 A style is one JSON file. The build reads [engine/styles/](../engine/styles/) in filename order. An external engine's `styles/` directory can append options to this list. Maps supply the chart type and geometry. The same style applies to every map of that chart type.
 
