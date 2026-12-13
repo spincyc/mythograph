@@ -48,20 +48,64 @@
     <div class="hero">
       <div class="hero-copy">
         <div class="kicker"></div>
-        <h1>Choose a world</h1>
+        <h1>Atlas catalogue</h1>
       </div>
       <div class="hero-tools">
-        <button id="heroSearch" class="hero-search" type="button">
-          <svg><use href="#search"/></svg>
-          <span>Search travelers, groups, books, places…</span>
-          <kbd>Ctrl K</kbd>
-        </button>
-        <div id="categories" aria-label="Filter collection">
-          <button aria-pressed="true">All worlds</button>
+        <div class="hero-search-row">
+          <div class="catalog-filter-wrap">
+            <svg><use href="#search"/></svg>
+            <input id="catalogFilter" type="search" placeholder="Filter worlds, authors, regions…" aria-label="Filter worlds in catalogue">
+          </div>
+          <button id="heroSearch" class="hero-search" type="button" title="Search across all travelers, books and places">
+            <span>All journeys</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+        </div>
+        <div class="catalog-controls">
+          <div id="categories" aria-label="Filter collection">
+            <button aria-pressed="true">All worlds</button>
+          </div>
+          <div class="catalog-right">
+            <div id="chartFilters" class="chart-filters" aria-label="Filter by chart type" hidden></div>
+            <select id="catalogSort" class="catalog-sort" aria-label="Sort catalogue">
+              <option value="curated">Curated</option>
+              <option value="title">Title A–Z</option>
+              <option value="author">Author</option>
+              <option value="volumes">Most volumes</option>
+              <option value="entries">Most journeys</option>
+            </select>
+            <div id="viewMode" class="view-toggle" role="group" aria-label="Catalogue layout">
+              <button data-mode="index" aria-pressed="true" title="Scalable index with live plate preview">Index</button>
+              <button data-mode="plates" aria-pressed="false" title="Compact visual plate grid">Plates</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-    <div id="shelves"></div>
+    <div id="catalogShell" class="catalog-shell">
+      <div id="shelves" class="shelves-index"></div>
+      <aside id="spotlight" class="spotlight" aria-label="Selected atlas preview">
+        <div class="spot-plate">
+          <canvas id="spotCanvas" width="640" height="360"></canvas>
+          <div id="spotStyles" class="spot-styles" role="group" aria-label="Preview map style"></div>
+        </div>
+        <div class="spot-body">
+          <div class="spot-eyebrow">
+            <span id="spotCategory"></span>
+            <span id="spotChart" class="spot-chart-tag"></span>
+          </div>
+          <h2 id="spotTitle"></h2>
+          <p id="spotAuthor" class="spot-author"></p>
+          <p id="spotNote" class="spot-note"></p>
+          <div id="spotSeries" class="spot-series"></div>
+          <div id="spotStats" class="spot-stats"></div>
+          <button id="spotOpen" class="spot-open" type="button">
+            <span>Open atlas</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </aside>
+    </div>
   </div>
 </div>
 

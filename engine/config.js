@@ -5,11 +5,11 @@ const { loadStyles } = require("./styles");
 
 function profile(base, extra, at) {
   const dimensions = ["padding", "minWidth", "minHeight"];
-  const scales = ["interactiveLabelBase", "printLabelBase"];
+  const scales = ["interactiveLabelBase", "printLabelBase", "minFactor", "minLabelScale"];
   record(extra, at, [...dimensions, ...scales, "local"]);
   const value = { ...base, ...extra };
   for (const key of dimensions) number(value[key], at + "." + key, 1, 1400);
-  for (const key of scales) number(value[key], at + "." + key, 0, 1);
+  for (const key of scales) if (value[key] !== undefined) number(value[key], at + "." + key, 0, 1);
   if (value.local) {
     const keys = [...dimensions, "below"];
     record(value.local, at + ".local", keys);

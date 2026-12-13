@@ -10,11 +10,12 @@ To create a map, try the [small example atlas](examples/atlas.html) and follow t
 
 **Spoilers** appear when you search or select a volume. The first view of each world shows its geography with no journeys selected. The slider reveals the route in stages, but the accompanying text covers the whole book.
 
-[![Mythograph library of six fantasy and science fantasy settings](docs/library.jpg)](https://spincyc.github.io/mythograph/)
+[![Mythograph library of eighteen literary, fantasy, historical, and science-fiction worlds](docs/library.jpg)](https://spincyc.github.io/mythograph/)
 
 ## Finding your way
 
-- **Search** the library or open world (`Ctrl+K` or `/`) for a traveler, group, book, region or place. Try *Corban*, *Darujhistan* or *Matachin Tower*. A visit opens the first occurrence of that place in the chosen itinerary.
+- **Browse & filter the catalogue**: Scan all eighteen worlds in the master-detail **Index** or switch to **Plates** view. Filter live by title, author, series, category, or chart mode (**Land**, **Urban Survey**, **Orbital & Star**, **Elevation**), sort by curated order, title, author, volumes, or journeys, and preview styles right inside the live spotlight plate.
+- **Search** the library or open world (`Ctrl+K` or `/`) for a traveler, group, book, region or place. Try *Corban*, *Darujhistan*, *Leopold Bloom*, *Senlin*, *Darrow*, or *First Vestibule*. A visit opens the first occurrence of that place in the chosen itinerary.
 - **Explore** edge-to-edge by dragging, scrolling or pinching at 60 FPS. Double-click to zoom. Focus the map to pan with the arrow keys, zoom with `+` or `−`, toggle the explorer drawer with `B`, toggle layers from the header, and fit the selection with `Home`. Switch styles without losing your position.
 - **Follow** a traveler or group through a volume. Hover any settlement, route leg or stop badge for instant context, and click a stop to see every visit. Play/pause (`Space`) or step (`[` / `]`) through the route, or toggle **Full route**. Parallel lanes separate along shared corridors and return trips with directional arrows, ringed origins and destination pins.
 - **Overlay & Expand Groups**: Overlay up to **8 journeys** simultaneously from the searchable roster (`+`), toggle **Sync all** to scrub them together, or click **Expand** on any group to display its shared trunk alongside converging and diverging member branches. The **Follow** list links matching names across every volume and series on the map.
@@ -24,30 +25,42 @@ To create a map, try the [small example atlas](examples/atlas.html) and follow t
 
 ## Collection
 
-The atlas covers 56 volumes across six collections, with 165 regional views. An entry counts an individual or group in one volume. A person can appear in several volumes or have distinct entries for different periods. Of 2,895 entries, 1,798 have multiple stops and 1,097 have one documented location. The 9,045 visits include returns.
+The atlas covers 123 volumes across eighteen collections (twenty map sets), with 335 regional views. An entry counts an individual or group in one volume. A person can appear in several volumes or have distinct entries for different periods. Of 4,575 entries, 3,314 have multiple stops and 1,261 have one documented location. The 16,374 visits include returns.
 
-| Map set | Volumes | Regions | Entries | Groups included | Single locations | SVG sheets |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [The Faithful and the Fallen](maps/banished/) | 4 | 24 | 450 | 92 | 107 | 1,425 |
-| [The Lord of the Rings](maps/middle-earth/) | 3 | 46 | 282 | 56 | 83 | 987 |
-| [Malazan world](maps/malazan/) | 23 | 22 | 1,390 | 221 | 559 | 4,239 |
-| [Malazan · Kurald Galain](maps/kharkanas/) | 2 | 10 | 116 | 17 | 38 | 381 |
-| [Malazan · Bauchelain and Korbal Broach](maps/necromancers/) | 7 | 6 | 128 | 16 | 37 | 405 |
-| [Coldfire and prequels](maps/coldfire/) | 5 | 23 | 134 | 41 | 70 | 474 |
-| [The Sun Eater](maps/sun-eater/) | 7 | 24 | 233 | 53 | 112 | 774 |
-| [The Book of the New Sun and coda](maps/urth/) | 5 | 10 | 162 | 33 | 91 | 519 |
-| **Total** | **56** | **165** | **2,895** | **529** | **1,097** | **9,204** |
+| Map set | Chart | Volumes | Regions | Entries | Groups included | Single locations | SVG sheets |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [The Lord of the Rings](maps/middle-earth/) | Land | 3 | 46 | 282 | 56 | 83 | 987 |
+| [A Song of Ice and Fire](maps/asoiaf/) | Land | 5 | 21 | 219 | 40 | 40 | 723 |
+| [The Realm of the Elderlings](maps/elderlings/) | Land | 16 | 20 | 356 | 81 | 66 | 1,131 |
+| [The Faithful and the Fallen](maps/banished/) | Land | 4 | 24 | 450 | 92 | 107 | 1,425 |
+| [Malazan world](maps/malazan/) | Land | 23 | 22 | 1,390 | 221 | 559 | 4,239 |
+| [Malazan · Kurald Galain](maps/kharkanas/) | Land | 2 | 10 | 116 | 17 | 38 | 381 |
+| [Malazan · Bauchelain and Korbal Broach](maps/necromancers/) | Land | 7 | 6 | 128 | 16 | 37 | 405 |
+| [The Second Apocalypse](maps/second-apocalypse/) | Land | 7 | 18 | 204 | 42 | 12 | 669 |
+| [The Chronicles of Thomas Covenant](maps/covenant/) | Land | 10 | 19 | 238 | 50 | 6 | 774 |
+| [The Books of Babel](maps/babel/) | Elevation | 4 | 12 | 111 | 24 | 4 | 372 |
+| [Piranesi](maps/piranesi/) | Elevation | 1 | 11 | 20 | 5 | 2 | 96 |
+| [Little, Big](maps/little-big/) | Land (Infundibular) | 6 | 12 | 88 | 19 | 3 | 303 |
+| [Between Two Fires](maps/between-two-fires/) | Land (1348 France) | 1 | 12 | 31 | 6 | 5 | 132 |
+| [Coldfire and prequels](maps/coldfire/) | Land | 5 | 23 | 134 | 41 | 70 | 474 |
+| [Red Rising](maps/red-rising/) | Orbital | 6 | 11 | 219 | 38 | 11 | 693 |
+| [The Sun Eater](maps/sun-eater/) | Star Chart | 7 | 24 | 233 | 53 | 112 | 774 |
+| [The Book of the New Sun and coda](maps/urth/) | Land | 5 | 10 | 162 | 33 | 91 | 519 |
+| [Ulysses](maps/ulysses/) | Urban Survey (1904) | 6 | 9 | 54 | 7 | 9 | 192 |
+| [The Cemetery of Forgotten Books](maps/zafon/) | Urban Survey (1917–60s) | 4 | 14 | 106 | 20 | 0 | 363 |
+| [Pirate Freedom](maps/pirate-freedom/) | Land (Caribbean) | 1 | 11 | 34 | 9 | 6 | 138 |
+| **Total** | | **123** | **335** | **4,575** | **870** | **1,261** | **14,790** |
 
-The **Series** menu under Malazan switches among the ten *Book of the Fallen* novels, six *Novels of the Malazan Empire*, four *Path to Ascendancy* books, three *Tales of Witness*, two *Kharkanas* novels and seven novellas. This is the publication coverage used on 13 December 2026. The ancient setting has its own geography. The novellas use six independent diagrams. Distance and direction across panel boundaries have no meaning.
+The **Series** menu under Malazan switches among the ten *Book of the Fallen* novels, six *Novels of the Malazan Empire*, four *Path to Ascendancy* books, three *Tales of Witness*, two *Kharkanas* novels and seven novellas. Similarly, **The Realm of the Elderlings** switches across all five cycles (16 novels), **The Chronicles of Thomas Covenant** across all three Chronicles (10 novels), **The Second Apocalypse** across *The Prince of Nothing* and *The Aspect-Emperor* (7 novels), **Red Rising** across the original and sequel series (6 novels through *Light Bringer*), and **Coldfire** between the main trilogy and prequels. **A Song of Ice and Fire** strictly follows the five published novels (*A Game of Thrones* through *A Dance with Dragons*) with zero adaptation-only plotlines. This is the publication coverage used on 13 December 2026.
 
-Under Coldfire, the main trilogy begins with *Black Sun Rising*. The prequel selection covers *Nightborn* and *Dominion*. The prequels use the trilogy's landmark names.
+### Beyond continental fantasy
 
-### Science fantasy
+Mythograph extends the same interactive explorer, playback, comparison and export engine across four distinct cartographic projections:
 
-The two science fantasy collections use the same search, comparison, playback and export tools. They use different conventions for place and time.
-
-- **The Sun Eater** covers the seven main novels. The chart uses 173 objects, including 35 large markers positioned from the [Galactic Map](https://www.suneater.wiki/books/index-of-worlds/page/galactic-map). Secondary positions use the [index of worlds](https://www.suneater.wiki/books/helpful-links/page/index-of-worlds) and journey context. Bodies in a system are separated to make them legible. Distances, apparent intersections and straight lines cannot establish flight paths or elapsed time. The entries distinguish established dates, intervening campaigns, recollections and lived time when evidence permits. Unlocated ships and battles stay in the notes.
-- **The Book of the New Sun** covers the four original books. Choose the coda from **Series** for *The Urth of the New Sun*. Severian's visits in different eras have separate itineraries. The map uses pre-flood geography across eras. The river reconstruction follows [Lexicon Urthus](https://www.siriusfiction.com/lexicon.html), with the disagreement over the Fons described in Atlas notes. The chart omits Yesod, interstellar passages, Madregot and the new geography of Ushas.
+- **Architectural Elevations (`elevation` — Folio, Blueprint, Ink):** **The Books of Babel** renders a vertical cutaway of the 64-Ringdom Tower of Babel with airships, lift shafts and elevation rulers; **Piranesi** renders an 18th-century Piranesian cross-section of the three-tiered House (cloud-filled Upper Halls, sculpted Middle Statue Halls receding along a logarithmic Western Gallery Vista to `∞`, and wave-hatched Imprisoned Ocean Lower Halls) alongside a 2D eight-axis planimetric compass and Modern Britain threshold panel.
+- **Historical Urban Surveys (`land` with `survey: true`, `layout: "urban"`):** **Ulysses** plots Bloomsday atop a conformal 1:1 1904 Ordnance Survey of Dublin with progressive 3-tier zoom addresses, canals, Liffey bridges, railways and tramways; **The Cemetery of Forgotten Books** plots Zafón's four novels across a pre-1992 1917–1960s Barcelona survey paired with right-hand insets for Paris, Puigcerdà and Madrid.
+- **Inverted-Scale & Historical Land Cartography:** **Little, Big** visualizes John Drinkwater's *Infundibulum* (*"the farther in you go, the bigger it gets"*) on a continuous plate where Manhattan is dwarfed by five-winged Edgewood House and the expanding Larger Interior of Faerie; **Between Two Fires** maps 1348 Black Death France; **Pirate Freedom** maps the 17th-century Caribbean and Spanish Main.
+- **Orbital & Galactic Charts (`stars` — Starlight, Survey, Ink):** **Red Rising** renders a heliocentric Solar System with planetary orbits, rocky asteroid/Kuiper belts, moons and ringed giants across six novels; **The Sun Eater** charts 173 worlds across the Settled Galaxy; **The Book of the New Sun** reconstructs pre-flood Urth following [Lexicon Urthus](https://www.siriusfiction.com/lexicon.html).
 
 ## Evidence and uncertainty
 
@@ -59,7 +72,7 @@ Public previews, chapter guides, rereads, fan indexes, reviews and reader report
 
 ## Map files
 
-Every [map folder](maps/) contains three 8,400 × 5,760 images and a compressed archive of self-contained SVGs. Land sheets come in parchment, shaded relief and ink. The galactic chart comes in starlight, survey and ink. Each archive includes the base sheets, all regional crops and one sheet per entry per style. The caption on a journey sheet gives the ordered stops.
+Every [map folder](maps/) contains three 8,400 × 5,760 images and a compressed archive of self-contained SVGs. Land and urban-survey sheets come in parchment, shaded relief and ink; orbital and star charts come in starlight, survey and ink; architectural elevations come in folio, blueprint and ink. Each archive includes the base sheets, all regional crops and one sheet per entry per style. The caption on a journey sheet gives the ordered stops.
 
 For a single image, the reader's export button is the simplest option. Extracting an entire archive can take several gigabytes because each SVG carries its own background. To list sheets and extract only Corban's parchment map from *Malice* with GNU tar and Zstandard, run
 

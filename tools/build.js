@@ -166,6 +166,7 @@ function buildSite(data, dir) {
       _bookCount: bookCount,
       _entryCount: entryCount,
       _regionCount: Object.keys(w.places.regions).length,
+      _series: [...new Set(w.books.map((b) => b.series))],
       _url: `data/${w.id}.json`,
       ...(reliefUrl ? { _reliefUrl: reliefUrl } : {}),
     });

@@ -108,6 +108,24 @@ test("sky layers preserve the positions of the remaining stars", (t) => {
   assert.deepEqual(arm, all.slice(-arm.length));
 });
 
+test("elevation styles inherit cleanly and respect layer toggles", (t) => {
+  const { write, load } = overrides(t);
+  write("sepia", {
+    id: "sepia",
+    extends: first,
+    elevation: {
+      label: "Sepia Draft",
+      palette: { stone: "#e0c898" },
+      layers: { clouds: false, vessels: false, grid: false },
+    },
+  });
+  const loaded = load();
+  assert.equal(loaded.elevation.sepia.elevation, true);
+  assert.equal(loaded.elevation.sepia.stone, "#e0c898");
+  assert.equal(loaded.elevation.sepia.layers.clouds, false);
+  assert.equal(loaded.elevation.sepia.layers.structures, true);
+});
+
 test("raster styles use paper for flat terrain", () => {
   const id = Object.keys(styles.land).find((k) => styles.land[k].usesRelief);
   const p = render(styles.land, id);

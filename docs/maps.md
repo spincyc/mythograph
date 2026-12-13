@@ -50,7 +50,7 @@ The reader derives book controls, group filters, comparisons, the search index, 
 | `name` | The map name, displayed inside the reader |
 | `title`, `author`, `category` | Library card metadata. Title defaults to name. Category defaults to the engine setting. |
 | `preview` | Crop for the card and style samples. Defaults to the entire grid. |
-| `layout` | An optional named framing profile. The default engine supplies `standard` and `dense`. |
+| `layout` | An optional named framing profile. The default engine supplies `standard`, `dense` and `urban`. |
 | `anchors` | A dictionary of names to coordinate pairs |
 | `geography` | A chart description, or a path to a JSON document containing one |
 | `land`, `places` | An object, a JSON path, or an ordered array mixing both |
@@ -70,8 +70,9 @@ For `land`, shape lists from successive fragments append in order. For `places`,
 A point is `[x,y]` on a 1,400 × 960 design grid. The origin is at the upper left. A box is `[left,top,width,height]` inside that grid with both dimensions at least 1. The grid is independent of image resolution. Shape vertices can extend up to 1,400 units beyond the frame for clipping. Location points, route bends and boxes stay inside. Point references are strings naming an anchor. Anchors themselves are literal coordinate pairs.
 
 - `geography.chart` defaults to `land`. Optional `note` and `sources` supply the geography notes and HTTP or HTTPS links. Set `allEstimated` to true when every location is approximate.
-- On land, `compass` and `cartouche` are points. `ships` contains `[x,y]` or `[x,y,scale]` tuples. `symbolScale` scales hills and trees. `climate` sets the relief latitude profile (`north` default, `south`, `bipolar`, or `none`). Optional `scale` supplies `{ "label": "200 mi", "width": 110 }` for an engraved scale bar. `boundaries` contains polylines. Panel diagrams can supply increasing separator positions such as `"panels":{"x":[466,933],"y":[480]}`. Define the panel boxes in `places.regions` for route fitting.
-- On a `stars` chart, provide a `core` point and optionally `arms`, an array of polylines. Settlements represent systems and other charted objects. Use the same names for journey stops. A star chart accepts no nonempty land features. See [the Settled Galaxy](../data/sun-eater/geography.json).
+- On `land`, `compass` and `cartouche` are points. `ships` contains `[x,y]` or `[x,y,scale]` tuples. `symbolScale` scales hills and trees. `climate` sets the relief latitude profile (`north` default, `south`, `bipolar`, or `none`). Set `survey` to `true` for real-world or urban survey maps (preserves exact straight coastlines/quays/squares, suppresses fantasy meadow grass and pine stamping, and uses civic markers). Optional `scale` supplies `{ "label": "200 mi", "width": 110 }` for an engraved scale bar. `boundaries` contains polylines. Panel diagrams can supply increasing separator positions such as `"panels":{"x":[466,933],"y":[480]}`. Define the panel boxes in `places.regions` for route fitting.
+- On a `stars` chart, provide a `core` point and optionally `arms` (polylines), `lanes` (hyperlane/corridor splines), `orbits` (planetary, lunar, or zone orbital ellipses), `belts` (annular debris/asteroid bands), and `bodies` (rendered celestial spheres and ringed worlds). Settlements represent systems, worlds and other charted objects. Use the same names for journey stops. A star chart accepts no nonempty land features. See [the Settled Galaxy](../data/sun-eater/geography.json).
+- On an `elevation` chart (vertical architectural cross-sections, towers, or stacked tiers), provide optional `horizon` (sky/ground y-coordinate), `axis` (vertical altitude ruler with labeled ticks), `strata` (horizontal zone/tier bands with optional `left`/`right` panel bounds), `structures` (crisp un-subdivided architectural polygons with `kind` and optional `hatch`, including `horizontal`, `diagonal`, `cross`, `brick`, and `wave`), `lines` (decks, walls, shafts, cables, canals, rails), `clouds` (optional `foreground: true` for interior mist in front of vaults), `vessels` (airships), `cartouche`, `scale`, and `panels`. An elevation chart accepts no nonempty land features.
 
 ### Terrain and labels
 
@@ -81,9 +82,11 @@ Land features are arrays of shapes. Polygons use at least three vertices and clo
 | --- | --- |
 | `land.coast`, `land.lakes`, `land.forests` | Arrays of polygons |
 | `land.rivers`, `land.ridges` | Arrays of polylines. These two fields also drive relief shading. |
-| `places.settlements` | Name to a point, an anchor, or `{"at":[x,y],"offset":[dx,dy],"major":true}`. Offset defaults to [9,4]. Negative horizontal offsets place text to the left. The compact form is `[x,y,dx,dy]` with an optional final 1 for major sites. |
+| `land.roads` | Array of polylines or `{ "points", "kind", "minZoom", "name" }`. Kinds are `highway`, `road`, `track`, `avenue`, `street`, `lane`, `rail`, `tram`, and `canal`. |
+| `land.blocks` | Optional array of urban district, civic footprint, or cemetery polygons `{ "points", "kind", "hatch", "minZoom" }`. |
+| `places.settlements` | Name to a point, an anchor, or `{"at":[x,y],"offset":[dx,dy],"major":true,"minZoom":1}`. Offset defaults to [9,4]. Negative horizontal offsets place text to the left. Optional `minZoom` hides lower-tier addresses until zoomed in. The compact form is `[x,y,dx,dy]` with optional major (`0`/`1`) and `minZoom`. |
 | `places.estimates` | Name to a point or anchor. These sites receive dashed badges on journeys. |
-| `places.titles` | Name to a point, an anchor, or `{"at":[x,y],"angle":0,"size":18,"kind":"sea"}`. Angle, size and kind are optional. The compact form is `[x,y,angle,size]` with an optional final kind. Kinds are `river`, `sea`, `forest`, `range`, `plain`, `polity`, `arm`, `nebula` and `region`. Omit kind for a political or general heading. |
+| `places.titles` | Name to a point, an anchor, or `{"at":[x,y],"angle":0,"size":18,"kind":"sea"}`. Angle, size and kind are optional. The compact form is `[x,y,angle,size]` with an optional final kind. Kinds are `river`, `sea`, `forest`, `range`, `plain`, `polity`, `arm`, `nebula`, `region`, `tier` and `chamber`. Omit kind for a political or general heading. |
 | `places.regions` | Name to a box. The reader generates a region menu and the exporter creates a sheet for each region and style. |
 
 ### Journeys and sources

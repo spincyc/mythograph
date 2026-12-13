@@ -1,0 +1,631 @@
+{
+  "chart": "stars",
+  "allEstimated": true,
+  "core": [
+    78,
+    480
+  ],
+  "arms": [],
+  "orbits": [
+    {
+      "name": "Inner Solar Orbit",
+      "r": 126,
+      "kind": "planet"
+    },
+    {
+      "name": "Mercury Orbit",
+      "r": 200,
+      "kind": "planet"
+    },
+    {
+      "name": "Venus Orbit",
+      "r": 295,
+      "kind": "planet"
+    },
+    {
+      "name": "Earth–Luna Orbit",
+      "r": 408,
+      "kind": "planet"
+    },
+    {
+      "name": "Mars Orbit",
+      "r": 512,
+      "kind": "planet"
+    },
+    {
+      "name": "Core–Rim Frontier",
+      "r": 683,
+      "kind": "zone"
+    },
+    {
+      "name": "Jupiter Orbit (Ilium)",
+      "r": 905,
+      "kind": "planet"
+    },
+    {
+      "name": "Saturn Orbit",
+      "r": 1085,
+      "kind": "planet"
+    },
+    {
+      "name": "Uranus Orbit",
+      "r": 1160,
+      "kind": "planet"
+    },
+    {
+      "name": "Neptune Orbit",
+      "r": 1215,
+      "kind": "planet"
+    },
+    {
+      "name": "Pluto Orbit",
+      "r": 1286,
+      "kind": "planet"
+    },
+    {
+      "name": "Luna Orbit",
+      "center": [
+        435,
+        678
+      ],
+      "r": 86,
+      "kind": "moon"
+    },
+    {
+      "name": "Phobos Orbit",
+      "center": [
+        541,
+        260
+      ],
+      "r": 58,
+      "kind": "moon"
+    },
+    {
+      "name": "Deimos Orbit",
+      "center": [
+        541,
+        260
+      ],
+      "r": 92,
+      "kind": "moon"
+    },
+    {
+      "name": "Io Orbit",
+      "center": [
+        963,
+        292
+      ],
+      "r": 68,
+      "kind": "moon"
+    },
+    {
+      "name": "Europa Orbit",
+      "center": [
+        963,
+        292
+      ],
+      "r": 104,
+      "kind": "moon"
+    },
+    {
+      "name": "Ganymede Orbit",
+      "center": [
+        963,
+        292
+      ],
+      "r": 140,
+      "kind": "moon"
+    },
+    {
+      "name": "Callisto Orbit",
+      "center": [
+        963,
+        292
+      ],
+      "r": 172,
+      "kind": "moon"
+    },
+    {
+      "name": "Kalyke Orbit",
+      "center": [
+        963,
+        292
+      ],
+      "r": 196,
+      "kind": "moon",
+      "minZoom": 1.75
+    },
+    {
+      "name": "Rhea Orbit",
+      "center": [
+        1131,
+        742
+      ],
+      "r": 74,
+      "kind": "moon"
+    },
+    {
+      "name": "Titan Orbit",
+      "center": [
+        1131,
+        742
+      ],
+      "r": 104,
+      "kind": "moon"
+    }
+  ],
+  "belts": [
+    {
+      "name": "The Asteroid Belt",
+      "center": [
+        78,
+        480
+      ],
+      "inner": 650,
+      "outer": 716,
+      "density": 1.35
+    },
+    {
+      "name": "The Kuiper Belt",
+      "center": [
+        78,
+        480
+      ],
+      "inner": 1254,
+      "outer": 1318,
+      "density": 1.15
+    }
+  ],
+  "bodies": [
+    {
+      "name": "Sol",
+      "at": [
+        78,
+        480
+      ],
+      "r": 28,
+      "kind": "star",
+      "tint": "#f7c454"
+    },
+    {
+      "name": "Mercury",
+      "at": [
+        212,
+        331
+      ],
+      "r": 11,
+      "kind": "terrestrial",
+      "tint": "#c79a6b"
+    },
+    {
+      "name": "Venus",
+      "at": [
+        247,
+        722
+      ],
+      "r": 14,
+      "kind": "terrestrial",
+      "tint": "#deb066"
+    },
+    {
+      "name": "Earth",
+      "at": [
+        435,
+        678
+      ],
+      "r": 15,
+      "kind": "terrestrial",
+      "tint": "#4b8ec4"
+    },
+    {
+      "name": "Luna",
+      "at": [
+        495,
+        616
+      ],
+      "r": 8,
+      "kind": "moon",
+      "tint": "#c8ced6"
+    },
+    {
+      "name": "Mars",
+      "at": [
+        541,
+        260
+      ],
+      "r": 20,
+      "kind": "terrestrial",
+      "tint": "#c9543a"
+    },
+    {
+      "name": "Phobos",
+      "at": [
+        593,
+        285
+      ],
+      "r": 5,
+      "kind": "moon",
+      "tint": "#a89b8e"
+    },
+    {
+      "name": "Deimos",
+      "at": [
+        617,
+        209
+      ],
+      "r": 4,
+      "kind": "moon",
+      "tint": "#9a8f84"
+    },
+    {
+      "name": "Ceres",
+      "at": [
+        681,
+        159
+      ],
+      "r": 7,
+      "kind": "dwarf",
+      "tint": "#9b958b"
+    },
+    {
+      "name": "Jupiter",
+      "at": [
+        963,
+        292
+      ],
+      "r": 32,
+      "kind": "gas",
+      "tint": "#d4a26e"
+    },
+    {
+      "name": "Io",
+      "at": [
+        909,
+        333
+      ],
+      "r": 9,
+      "kind": "moon",
+      "tint": "#d6b656"
+    },
+    {
+      "name": "Europa",
+      "at": [
+        999,
+        390
+      ],
+      "r": 8.5,
+      "kind": "moon",
+      "tint": "#b5cfd9"
+    },
+    {
+      "name": "Ganymede",
+      "at": [
+        869,
+        188
+      ],
+      "r": 10,
+      "kind": "moon",
+      "tint": "#a69a88"
+    },
+    {
+      "name": "Callisto",
+      "at": [
+        1069,
+        156
+      ],
+      "r": 8,
+      "kind": "moon",
+      "tint": "#7d766e"
+    },
+    {
+      "name": "Saturn",
+      "at": [
+        1131,
+        742
+      ],
+      "r": 24,
+      "kind": "ringed",
+      "tint": "#ddc48a",
+      "rings": {
+        "rx": 56,
+        "ry": 15,
+        "angle": -18
+      }
+    },
+    {
+      "name": "Titan",
+      "at": [
+        1043,
+        797
+      ],
+      "r": 9,
+      "kind": "moon",
+      "tint": "#d4a85d"
+    },
+    {
+      "name": "Uranus",
+      "at": [
+        1204,
+        199
+      ],
+      "r": 16,
+      "kind": "ice",
+      "tint": "#7ec8d4"
+    },
+    {
+      "name": "Neptune",
+      "at": [
+        1293,
+        501
+      ],
+      "r": 16,
+      "kind": "ice",
+      "tint": "#4f7ac4"
+    },
+    {
+      "name": "Pluto",
+      "at": [
+        1311,
+        115
+      ],
+      "r": 7,
+      "kind": "dwarf",
+      "tint": "#b9a89a"
+    }
+  ],
+  "lanes": [
+    {
+      "name": "Inner Core Solar Lane",
+      "kind": "hyperlane",
+      "minZoom": 1.35,
+      "points": [
+        [
+          129,
+          365
+        ],
+        [
+          212,
+          331
+        ],
+        [
+          272,
+          520
+        ],
+        [
+          247,
+          722
+        ],
+        [
+          435,
+          678
+        ],
+        [
+          495,
+          616
+        ]
+      ]
+    },
+    {
+      "name": "Luna–Mars Spine",
+      "kind": "hyperlane",
+      "minZoom": 1.35,
+      "points": [
+        [
+          495,
+          616
+        ],
+        [
+          560,
+          445
+        ],
+        [
+          593,
+          285
+        ],
+        [
+          541,
+          260
+        ]
+      ]
+    },
+    {
+      "name": "Core–Belt Transit",
+      "kind": "hyperlane",
+      "minZoom": 1.4,
+      "points": [
+        [
+          541,
+          260
+        ],
+        [
+          593,
+          285
+        ],
+        [
+          722,
+          458
+        ],
+        [
+          728,
+          300
+        ],
+        [
+          681,
+          159
+        ]
+      ]
+    },
+    {
+      "name": "Belt Smuggler's Arc",
+      "kind": "corridor",
+      "minZoom": 1.85,
+      "points": [
+        [
+          681,
+          159
+        ],
+        [
+          728,
+          300
+        ],
+        [
+          722,
+          458
+        ],
+        [
+          742,
+          548
+        ],
+        [
+          748,
+          635
+        ],
+        [
+          695,
+          822
+        ]
+      ]
+    },
+    {
+      "name": "Core–Rim Ilium Crossing",
+      "kind": "hyperlane",
+      "minZoom": 1.35,
+      "points": [
+        [
+          593,
+          285
+        ],
+        [
+          722,
+          458
+        ],
+        [
+          877,
+          468
+        ],
+        [
+          909,
+          333
+        ],
+        [
+          963,
+          292
+        ]
+      ]
+    },
+    {
+      "name": "Jovian Orbital Circuit",
+      "kind": "corridor",
+      "minZoom": 1.85,
+      "points": [
+        [
+          869,
+          188
+        ],
+        [
+          856,
+          265
+        ],
+        [
+          909,
+          333
+        ],
+        [
+          999,
+          390
+        ],
+        [
+          1065,
+          290
+        ],
+        [
+          1069,
+          156
+        ]
+      ]
+    },
+    {
+      "name": "Saturn–Rim Long Haul",
+      "kind": "hyperlane",
+      "minZoom": 1.45,
+      "points": [
+        [
+          963,
+          292
+        ],
+        [
+          999,
+          390
+        ],
+        [
+          1072,
+          565
+        ],
+        [
+          1131,
+          742
+        ],
+        [
+          1202,
+          535
+        ],
+        [
+          1293,
+          501
+        ]
+      ]
+    },
+    {
+      "name": "Outer Rim Frontier Run",
+      "kind": "corridor",
+      "minZoom": 1.9,
+      "points": [
+        [
+          1069,
+          156
+        ],
+        [
+          1204,
+          199
+        ],
+        [
+          1311,
+          115
+        ],
+        [
+          1325,
+          310
+        ],
+        [
+          1293,
+          501
+        ],
+        [
+          1311,
+          845
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Red_Rising",
+    "https://en.wikipedia.org/wiki/Golden_Son",
+    "https://en.wikipedia.org/wiki/Morning_Star_(Brown_novel)",
+    "https://en.wikipedia.org/wiki/Iron_Gold",
+    "https://en.wikipedia.org/wiki/Dark_Age_(novel)",
+    "https://en.wikipedia.org/wiki/Light_Bringer_(novel)",
+    "https://www.piercebrown.com/",
+    "https://red-rising.fandom.com/wiki/Solar_System",
+    "https://red-rising.fandom.com/wiki/Timeline",
+    "https://red-rising.fandom.com/wiki/The_Core",
+    "https://red-rising.fandom.com/wiki/The_Rim",
+    "https://red-rising.fandom.com/wiki/Mars",
+    "https://red-rising.fandom.com/wiki/The_Institute",
+    "https://red-rising.fandom.com/wiki/Luna",
+    "https://red-rising.fandom.com/wiki/Mercury",
+    "https://red-rising.fandom.com/wiki/Venus",
+    "https://red-rising.fandom.com/wiki/Jupiter",
+    "https://red-rising.fandom.com/wiki/Saturn"
+  ],
+  "note": "Heliocentric orbital schematic of the Solar System across the six published Red Rising novels (736–755 PCE; Book 7, Red God, remains unpublished as of December 2026). Planets and major moons sit on concentric orbital arcs not to astronomical scale. Planetary surface theaters—including Mars's cities and the Martian Institute valley, Luna's districts, Mercury's Helios campaign, and the moons of Ilium—are spread into readable clusters around their parent bodies for journey clarity. Read lines as sequences of stops; distances and transit times cannot be measured directly here."
+}

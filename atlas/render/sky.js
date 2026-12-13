@@ -73,7 +73,112 @@ const AtlasSky = ((base) => {
       };
     });
 
-    return { armSplines, laneGeoms, scatter, armStars, coreStars, normal };
+    // Optional heliocentric/orbital geometry (only computed when supplied — leaves spiral galaxies untouched!).
+    const orbits = geo.orbits || [];
+    const belts = geo.belts || [];
+    const bodies = geo.bodies || [];
+    const beltDots = [[], []]; // [fine dust, larger asteroids]
+    if (belts.length) {
+      const beltRand = random(4289);
+      for (const b of belts) {
+        const [bx, by] = b.center || geo.core;
+        const midR = (b.inner + b.outer) * 0.5;
+        const halfW = (b.outer - b.inner) * 0.5;
+        const aspect = b.aspect ?? 1;
+        const rot = ((b.angle || 0) * Math.PI) / 180;
+        const cosR = Math.cos(rot), sinR = Math.sin(rot);
+        const count = Math.round(Math.min(1800, Math.max(180, midR * 1.45 * (b.density ?? 1))));
+        for (let i = 0; i < count; i++) {
+          const ang = beltRand() * Math.PI * 2;
+          const radial = (beltRand() + beltRand() + beltRand() - 1.5) / 1.5; // peaked near belt center
+          const r = midR + radial * halfW;
+          const lx = Math.cos(ang) * r;
+          const ly = Math.sin(ang) * r * aspect;
+          const px = round(bx + lx * cosR - ly * sinR);
+          const py = round(by + lx * sinR + ly * cosR);
+          if (px < 12 || px > 1388 || py < 12 || py > 948) continue;
+          if (beltRand() < 0.78) beltDots[0].push([px, py]);
+          else beltDots[1].push([px, py]);
+        }
+      }
+    }
+
+    return { armSplines, laneGeoms, scatter, armStars, coreStars, normal, orbits, belts, beltDots, bodies };
+  }
+
+  function ellipseTag(cx, cy, rx, ry, angle, attrs) {
+    const rot = angle ? ` transform="rotate(${round(angle)} ${round(cx)} ${round(cy)})"` : "";
+    return `<ellipse cx="${round(cx)}" cy="${round(cy)}" rx="${round(rx)}" ry="${round(ry)}"${rot} ${attrs}/>`;
+  }
+
+  function bodySVG(c, b) {
+    const [bx, by] = b.at;
+    const r = b.r;
+    const ink = !!c.ink;
+    const dark = !!c.dark;
+    const fill = ink ? "#ffffff" : b.tint || (b.kind === "star" ? c.core : b.kind === "ice" ? c.water : b.kind === "gas" ? c.trim : c.dust);
+    const rim = ink ? c.pen : dark ? "#f6e8c8" : c.pen;
+
+    if (b.kind === "star") {
+      const rays = ink
+        ? repeat(16, (i) =>
+            path(
+              `M${round(bx)} ${round(by - r * 1.25)}v${round(-r * (i % 2 ? 0.55 : 0.95))}`,
+              `transform="rotate(${i * 22.5} ${round(bx)} ${round(by)})" stroke="${c.pen}" stroke-width="${i % 2 ? ".6" : "1.0"}" opacity=".75"`,
+            ),
+          )
+        : "";
+      return group(
+        "",
+        (!ink ? circle(bx, by, r * 2.8, `fill="${fill}" opacity="${dark ? 0.16 : 0.22}"`) : "") +
+          (!ink ? circle(bx, by, r * 1.65, `fill="${fill}" opacity="${dark ? 0.34 : 0.38}"`) : "") +
+          rays +
+          circle(bx, by, r, `fill="${ink ? "#fff" : fill}" stroke="${rim}" stroke-width="${ink ? 1.4 : 0.9}"`) +
+          (!ink ? circle(bx - r * 0.22, by - r * 0.22, r * 0.45, `fill="#fff9e6" opacity=".68"`) : circle(bx, by, r * 0.42, `fill="none" stroke="${c.pen}" stroke-width=".6" stroke-dasharray="2 2"`)),
+      );
+    }
+
+    const ring = b.rings || (b.kind === "ringed" ? { rx: r * 2.15, ry: r * 0.62, angle: -18 } : null);
+    const ringArc = (front) => {
+      if (!ring) return "";
+      const { rx, ry, angle } = ring;
+      const sweep = front ? 1 : 0;
+      const d = `M${round(-rx)},0A${round(rx)},${round(ry)} 0 0 ${sweep} ${round(rx)},0`;
+      const stroke = ink ? c.pen : dark ? "#ecd59a" : c.trim;
+      return group(
+        `transform="translate(${round(bx)} ${round(by)}) rotate(${round(angle || 0)})" fill="none"`,
+        path(d, `stroke="${stroke}" stroke-width="${round(Math.max(1.8, r * 0.22))}" opacity="${ink ? 0.72 : 0.65}"`) +
+          path(d, `stroke="${c.paper}" stroke-width="${round(Math.max(0.6, r * 0.06))}" opacity="${ink ? 0.85 : 0.45}"`),
+      );
+    };
+
+    // Limb shading crescent + optional gas-giant latitude bands
+    const bands =
+      b.kind === "gas" || b.kind === "ringed"
+        ? [-0.42, 0.05, 0.45]
+            .map((f) => {
+              const dy = r * f;
+              const hw = Math.sqrt(Math.max(0, r * r - dy * dy)) * 0.94;
+              return path(
+                `M${round(bx - hw)},${round(by + dy)}Q${round(bx)},${round(by + dy + r * 0.1)} ${round(bx + hw)},${round(by + dy)}`,
+                `fill="none" stroke="${ink ? c.pen : c.paper}" stroke-width="${round(Math.max(0.7, r * 0.09))}" opacity="${ink ? 0.42 : 0.26}"`,
+              );
+            })
+            .join("")
+        : "";
+    const shadow = path(
+      `M${round(bx + r * 0.18)},${round(by - r * 0.98)}A${round(r)},${round(r)} 0 0 1 ${round(bx - r * 0.82)},${round(by + r * 0.57)}A${round(r * 0.85)},${round(r * 0.96)} 0 0 0 ${round(bx + r * 0.18)},${round(by - r * 0.98)}Z`,
+      `fill="${ink ? "#d0d0d0" : "#050d16"}" opacity="${ink ? 0.75 : dark ? 0.38 : 0.22}"`,
+    );
+
+    return (
+      ringArc(false) +
+      circle(bx, by, r, `fill="${fill}" stroke="${rim}" stroke-width="${r >= 10 ? 1.1 : 0.8}"`) +
+      bands +
+      shadow +
+      (!ink ? circle(bx - r * 0.28, by - r * 0.28, r * 0.28, `fill="#ffffff" opacity="${dark ? 0.22 : 0.3}"`) : "") +
+      ringArc(true)
+    );
   }
 
   function dotPath(points) {
@@ -100,11 +205,69 @@ const AtlasSky = ((base) => {
       `<radialGradient id="coreInner"><stop stop-color="${dark ? "#fff7df" : "#fff9e8"}" stop-opacity="${dark ? 0.92 : 0.85}"/><stop offset=".35" stop-color="${c.core}" stop-opacity="${dark ? 0.65 : 0.55}"/><stop offset="1" stop-color="${c.core}" stop-opacity="0"/></radialGradient>` +
       "</defs>";
 
-    const grid = group(
-      `stroke="${dust}" stroke-width=".5" opacity="${dark ? 0.22 : 0.26}" fill="none"`,
-      repeat(14, (i) => circle(x, y, 70 * (i + 1), i % 2 ? 'stroke-dasharray="2 5"' : 'stroke-dasharray="1 4" opacity=".6"')) +
-        repeat(24, (i) => path(`M${x} ${y}v1650`, `transform="rotate(${i * 15} ${x} ${y})"`)),
-    );
+    const hasOrbits = geom.orbits && geom.orbits.length > 0;
+    const hasStarBody = geom.bodies && geom.bodies.some((b) => b.kind === "star");
+
+    const grid = hasOrbits
+      ? group(
+          `stroke="${dust}" stroke-width=".45" opacity="${dark ? 0.16 : 0.2}" fill="none"`,
+          repeat(24, (i) => path(`M${x} ${y}v1850`, `transform="rotate(${i * 15} ${x} ${y})"`)),
+        )
+      : group(
+          `stroke="${dust}" stroke-width=".5" opacity="${dark ? 0.22 : 0.26}" fill="none"`,
+          repeat(14, (i) => circle(x, y, 70 * (i + 1), i % 2 ? 'stroke-dasharray="2 5"' : 'stroke-dasharray="1 4" opacity=".6"')) +
+            repeat(24, (i) => path(`M${x} ${y}v1650`, `transform="rotate(${i * 15} ${x} ${y})"`)),
+        );
+
+    const orbitLayer =
+      layers.grid && hasOrbits
+        ? group(
+            'fill="none"',
+            geom.orbits
+              .filter((o) => (o.minZoom ?? 1) <= 1.6)
+              .map((o) => {
+                const [ox, oy] = o.center;
+                if (o.kind === "zone") {
+                  return ellipseTag(ox, oy, o.rx, o.ry, o.angle, `stroke="${c.trim}" stroke-width="1.05" stroke-dasharray="7 5" opacity="${dark ? 0.48 : 0.52}"`);
+                }
+                if (o.kind === "moon") {
+                  return ellipseTag(ox, oy, o.rx, o.ry, o.angle, `stroke="${dust}" stroke-width=".65" stroke-dasharray="2.5 2.5" opacity="${dark ? 0.36 : 0.4}"`);
+                }
+                return ellipseTag(ox, oy, o.rx, o.ry, o.angle, `stroke="${dust}" stroke-width=".85" opacity="${dark ? 0.36 : 0.42}"`);
+              })
+              .join(""),
+          )
+        : "";
+
+    const beltLayer =
+      geom.belts && geom.belts.length
+        ? group(
+            'fill="none" stroke-linecap="round"',
+            (layers.clouds
+              ? geom.belts
+                  .map((b) => {
+                    const [bx, by] = b.center || geo.core;
+                    const mid = (b.inner + b.outer) * 0.5;
+                    const w = b.outer - b.inner;
+                    return ellipseTag(
+                      bx,
+                      by,
+                      mid,
+                      mid * (b.aspect ?? 1),
+                      b.angle,
+                      `stroke="${c.ink ? dust : cloud}" stroke-width="${round(w)}" opacity="${c.ink ? 0.05 : dark ? 0.065 : 0.09}"`,
+                    );
+                  })
+                  .join("")
+              : "") +
+              (layers.scatter && geom.beltDots[0].length
+                ? path(dotPath(geom.beltDots[0]), `stroke="${dust}" stroke-width=".95" opacity="${c.ink ? 0.42 : dark ? 0.52 : 0.45}"`)
+                : "") +
+              (layers.scatter && geom.beltDots[1].length
+                ? path(dotPath(geom.beltDots[1]), `stroke="${c.ink ? c.pen : c.trim}" stroke-width="1.65" opacity="${c.ink ? 0.55 : dark ? 0.68 : 0.52}"`)
+                : ""),
+          )
+        : "";
 
     const scatterLayer = layers.scatter
       ? group(
@@ -145,16 +308,22 @@ const AtlasSky = ((base) => {
         )
       : "";
 
-    const disk = layers.core
-      ? group(
-          "",
-          circle(x, y, 185, 'fill="url(#coreOuter)"') +
-            path(dotPath(geom.coreStars), `fill="none" stroke="${c.ink ? dust : c.core}" stroke-width="1.2" stroke-linecap="round" opacity="${dark ? 0.62 : 0.45}"`) +
-            circle(x, y, 52, 'fill="url(#coreInner)"') +
-            circle(x, y, 22, `stroke="${c.trim}" fill="none" stroke-width=".65" stroke-dasharray="3 3" opacity=".65"`) +
-            circle(x, y, 5.5, `fill="${dark ? "#fff9eb" : c.pen}" opacity=".9"`),
-        )
-      : "";
+    const disk =
+      layers.core && !hasStarBody
+        ? group(
+            "",
+            circle(x, y, 185, 'fill="url(#coreOuter)"') +
+              path(dotPath(geom.coreStars), `fill="none" stroke="${c.ink ? dust : c.core}" stroke-width="1.2" stroke-linecap="round" opacity="${dark ? 0.62 : 0.45}"`) +
+              circle(x, y, 52, 'fill="url(#coreInner)"') +
+              circle(x, y, 22, `stroke="${c.trim}" fill="none" stroke-width=".65" stroke-dasharray="3 3" opacity=".65"`) +
+              circle(x, y, 5.5, `fill="${dark ? "#fff9eb" : c.pen}" opacity=".9"`),
+          )
+        : "";
+
+    const bodyLayer =
+      geom.bodies && geom.bodies.length
+        ? group("", geom.bodies.map((b) => bodySVG(c, b)).join(""))
+        : "";
 
     // Sleek astronomical frame & title plaque (so star charts have a refined cartographic identity!).
     const frame = layers.frame
@@ -181,7 +350,7 @@ const AtlasSky = ((base) => {
           )
         : "";
 
-    return defs + rect(...world, 'fill="url(#skyBg)"') + (layers.grid ? grid : "") + scatterLayer + cloudLayer + armLayer + disk + frame + plaque;
+    return defs + rect(...world, 'fill="url(#skyBg)"') + (layers.grid ? grid : "") + orbitLayer + scatterLayer + beltLayer + cloudLayer + armLayer + disk + bodyLayer + frame + plaque;
   }
 
   galaxy.prepare = prepare;

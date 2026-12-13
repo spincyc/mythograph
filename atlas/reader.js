@@ -304,19 +304,24 @@
 
     // 2. Dynamic crisp vector overlay layer (labels, progressive zoom details, bundled routes, chevrons, badges)
     const c = data.styles[style];
-    const factor = clamp(Math.round(16 / scale) / 16, 0.12, 1.45);
-    const labelScale = clamp(Math.round((data.layout.interactiveLabelBase + factor * 0.84) * 14) / 14, 0.18, 1);
+    const minFactor = data.layout.minFactor ?? 0.12;
+    const minLabelScale = data.layout.minLabelScale ?? 0.18;
+    const factor = clamp(Math.round(16 / scale) / 16, minFactor, 1.45);
+    const labelScale = clamp(Math.round((data.layout.interactiveLabelBase + factor * 0.84) * 14) / 14, minLabelScale, 1);
     const zoomBucket = Math.round(zoomRatio * 10) / 10;
 
     const lblKey = [data.id, style, labelScale, zoomBucket, layerOpts.labels ? 1 : 0, layerOpts.details ? 1 : 0].join("|");
     if (lastLabelKey !== lblKey) {
-      const geom = map.prepareWorld(data, c.star);
+      const chart = c.elevation ? "elevation" : c.star ? "stars" : "land";
+      const geom = map.prepareWorld(data, chart);
       lastLabelLayout = layerOpts.labels
         ? labelsMod.layout(c, data.places, world, labelScale, {
             zoomRatio,
             showDetails: layerOpts.details,
             roads: geom.roadGeoms,
             lanes: geom.laneGeoms,
+            lines: geom.lineGeoms,
+            survey: !!data.geography?.survey,
           })
         : null;
       lastLabelKey = lblKey;
@@ -373,6 +378,7 @@
         labelScale,
         hoveredHit?.kind === "settlement" ? hoveredHit.settlement.name : null,
         hoveredHit?.kind === "detail" ? hoveredHit.detail.name : null,
+        !!data.geography?.survey,
       );
     }
     if (lastJourneyLayout) {
@@ -441,6 +447,11 @@
   function styleSwatch(c) {
     if (c.star) return c.sky;
     if (c.ink) return "#ffffff";
+    if (c.elevation) {
+      return c.dark
+        ? `linear-gradient(135deg,${c.skyTop} 0%,${c.cutaway} 65%,${c.accent} 100%)`
+        : `linear-gradient(135deg,${c.skyTop} 0%,${c.stone} 60%,${c.ground} 100%)`;
+    }
     if (c.usesRelief) return "linear-gradient(135deg,#8fc4d8 0%,#b7d2aa 55%,#c5a57a 100%)";
     return `linear-gradient(135deg,${c.oceanEdge} 0%,${c.landCenter} 60%,${c.forest} 100%)`;
   }
@@ -451,9 +462,22 @@
       button.setAttribute("aria-pressed", button.dataset.id === style);
     }
     const c = data.styles[style];
-    $("key").querySelector(".keep").textContent = c.star || c.modern ? "◉" : "♜";
-    $("major").textContent = c.star ? "Charted system" : "Major stronghold";
-    $("minor").textContent = c.star ? "Inferred placement" : "Settlement or landmark";
+    const survey = !!data.geography?.survey;
+    $("key").querySelector(".keep").textContent = c.elevation ? "◈" : c.star || c.modern || survey ? "◉" : "♜";
+    $("major").textContent = c.elevation
+      ? "Major ringdom or hub"
+      : c.star
+        ? "Charted body or system"
+        : survey
+          ? "Major civic landmark"
+          : "Major stronghold";
+    $("minor").textContent = c.elevation
+      ? "Chamber, dock or station"
+      : c.star
+        ? "Inferred placement"
+        : survey
+          ? "Address or local site"
+          : "Settlement or landmark";
     $("key").classList.toggle("monochrome", !!c.ink);
     $("key").style.setProperty("--route", trips.color(0, c));
     plateKey = "";
@@ -500,6 +524,7 @@
 
     $("realm").textContent = data.name;
     $("stage").classList.toggle("stellar", data.geography.chart === "stars");
+    $("stage").classList.toggle("elevation", data.geography.chart === "elevation");
     document.title = data.name + " · " + atlasData.title;
     document.querySelector(".series").textContent = data.title;
     $("geoNote").textContent = data.geography.note;
@@ -574,7 +599,175 @@
     saga.onchange();
   }
 
-  // ─────────────────────────── FAST CANVAS LIBRARY BUILD ───────────────────────────
+  // ─────────────────────────── SCALABLE CARTOGRAPHIC CATALOGUE ───────────────────────────
+  const chartKeyFor = (item) => {
+    const ch = item.geography?.chart || "land";
+    return ch === "land" && item.geography?.survey ? "survey" : ch;
+  };
+  const chartLabelFor = (item) => {
+    const ch = item.geography?.chart || "land";
+    if (ch === "elevation") return "Elevation";
+    if (ch === "stars") return item.geography?.orbits?.length ? "Orbital" : "Star Chart";
+    if (item.geography?.survey) return "Urban Survey";
+    return "Land";
+  };
+
+  let activeCat = "";
+  let activeChart = "";
+  let catalogQuery = "";
+  let catalogSort = "curated";
+  let catalogMode = "index";
+  let spotlightShelf = null;
+  let spotlightStyle = null;
+  const shelfRecords = [];
+
+  let spotlightRelief = { id: null, img: null };
+
+  function renderSpotlight(rec, chosenStyle) {
+    if (!rec) return;
+    spotlightShelf = rec;
+    const item = rec.item;
+    const availStyles = map.stylesFor(item);
+    const styleIds = Object.keys(availStyles);
+    spotlightStyle = chosenStyle && Object.hasOwn(availStyles, chosenStyle) ? chosenStyle : styleIds[0];
+
+    const cv = $("spotCanvas");
+    if (cv) {
+      const st = item.styles[spotlightStyle];
+      const relImg = st?.usesRelief && spotlightRelief.id === item.id ? spotlightRelief.img : null;
+      renderer.renderThumbnail(cv, { ...item, assets: shared }, spotlightStyle, relImg, 640, 360, item.preview);
+      if (st?.usesRelief && !relImg && (item.relief || item._reliefUrl)) {
+        const img = new Image();
+        img.onload = () => {
+          spotlightRelief = { id: item.id, img };
+          if (spotlightShelf === rec && spotlightStyle === chosenStyle) {
+            renderer.renderThumbnail(cv, { ...item, assets: shared }, spotlightStyle, img, 640, 360, item.preview);
+          }
+        };
+        img.src = item.relief || item._reliefUrl;
+      }
+    }
+    const styEl = $("spotStyles");
+    if (styEl) {
+      styEl.innerHTML = styleIds
+        .map((id) => `<button type="button" data-spot-style="${esc(id)}" aria-pressed="${id === spotlightStyle}">${esc(availStyles[id])}</button>`)
+        .join("");
+    }
+    $("spotCategory").textContent = item.category;
+    const tag = $("spotChart");
+    tag.textContent = rec.chartLabel;
+    tag.className = "spot-chart-tag folio-chart-pill " + rec.chart;
+    $("spotTitle").textContent = rec.title;
+    $("spotAuthor").textContent = item.author || "";
+    $("spotAuthor").hidden = !item.author;
+    const note = item.geography?.note || "";
+    $("spotNote").textContent = note.length > 260 ? note.slice(0, 256).replace(/\s+\S*$/, "").replace(/[.,;:\s]+$/, "") + "…" : note;
+    $("spotNote").hidden = !note;
+
+    const seriesEl = $("spotSeries");
+    if (rec.seriesList.length > 1) {
+      seriesEl.hidden = false;
+      seriesEl.innerHTML = rec.seriesList
+        .map(({ item: subItem, series }) => `<button type="button" data-spot-series="${esc(series)}" data-spot-id="${esc(subItem.id)}">${esc(series)}</button>`)
+        .join("");
+    } else {
+      seriesEl.hidden = true;
+      seriesEl.innerHTML = "";
+    }
+
+    const stats = [];
+    if (rec.volumes) stats.push(count(rec.volumes, "volume"));
+    if (rec.regions) stats.push(count(rec.regions, "region"));
+    if (rec.entries) stats.push(count(rec.entries, "journey", "journeys"));
+    if (!stats.length) stats.push(count(rec.items.length, "map"));
+    $("spotStats").innerHTML = stats.map((s) => `<span>${esc(s)}</span>`).join("");
+
+    for (const r of shelfRecords) {
+      r.el?.classList.toggle("active-preview", r === rec);
+    }
+  }
+
+  function applyCatalogView() {
+    const q = fold(catalogQuery);
+    const matching = shelfRecords.filter((rec) => {
+      if (activeCat && rec.category !== activeCat) return false;
+      if (activeChart && rec.chart !== activeChart) return false;
+      if (q && !rec.searchBlob.includes(q)) return false;
+      return true;
+    });
+
+    const sorted = [...matching];
+    if (catalogSort === "title") sorted.sort((a, b) => a.title.localeCompare(b.title));
+    else if (catalogSort === "author") sorted.sort((a, b) => (a.author || a.title).localeCompare(b.author || b.title));
+    else if (catalogSort === "volumes") sorted.sort((a, b) => b.volumes - a.volumes || a.order - b.order);
+    else if (catalogSort === "entries") sorted.sort((a, b) => b.entries - a.entries || a.order - b.order);
+    else sorted.sort((a, b) => a.order - b.order);
+
+    const shell = $("catalogShell");
+    const container = $("shelves");
+    shell.classList.toggle("plates-mode", catalogMode === "plates");
+    container.className = catalogMode === "plates" ? "shelves-plates" : "shelves-index";
+
+    const useGroups = !activeCat && catalogSort === "curated" && new Set(shelfRecords.map((r) => r.category)).size > 1;
+    const matchSet = new Set(sorted);
+
+    // Keep EVERY .folio button mounted in the DOM (with .hidden toggled on non-matches)
+    // so both keyboard accessibility and external checks always see the complete shelf roster.
+    container.replaceChildren();
+    if (!sorted.length) {
+      const empty = document.createElement("div");
+      empty.className = "catalog-empty";
+      empty.textContent = "No worlds match the current filter.";
+      container.append(empty);
+    }
+
+    if (useGroups) {
+      const catOrder = [...new Set(shelfRecords.map((r) => r.category))];
+      for (const cat of catOrder) {
+        const groupRecs = sorted.filter((r) => r.category === cat);
+        const hiddenRecs = shelfRecords.filter((r) => r.category === cat && !matchSet.has(r));
+        const grp = document.createElement("div");
+        grp.className = "shelf-group";
+        grp.hidden = !groupRecs.length;
+        const head = document.createElement("div");
+        head.className = "shelf-group-head";
+        head.innerHTML = `<span>${esc(cat)}</span><small>${count(groupRecs.length, "world")}</small>`;
+        const list = document.createElement("div");
+        list.className = "shelf-list";
+        for (const r of groupRecs) {
+          r.el.hidden = false;
+          list.append(r.el);
+        }
+        for (const r of hiddenRecs) {
+          r.el.hidden = true;
+          list.append(r.el);
+        }
+        grp.append(head, list);
+        container.append(grp);
+      }
+    } else {
+      const list = document.createElement("div");
+      list.className = "shelf-list";
+      for (const r of sorted) {
+        r.el.hidden = false;
+        list.append(r.el);
+      }
+      for (const r of shelfRecords) {
+        if (!matchSet.has(r)) {
+          r.el.hidden = true;
+          list.append(r.el);
+        }
+      }
+      container.append(list);
+    }
+
+    if (sorted.length && (!spotlightShelf || !matchSet.has(spotlightShelf))) {
+      renderSpotlight(sorted[0]);
+    } else if (spotlightShelf && matchSet.has(spotlightShelf)) {
+      renderSpotlight(spotlightShelf, spotlightStyle);
+    }
+  }
+
   function buildLibrary() {
     document.title = $("libraryTitle").textContent = atlasData.title;
     const kicker = document.querySelector(".kicker");
@@ -583,8 +776,9 @@
     const totalBooks = atlasData.stats?.books ?? worlds.reduce((n, w) => n + (w.books?.length || 0), 0);
     const totalEntries =
       atlasData.stats?.entries ?? worlds.reduce((n, w) => n + (w.books || []).reduce((m, b) => m + b.routes.length, 0), 0);
+    const worldCount = shelves.size;
     $("total").textContent = totalBooks
-      ? count(totalBooks, "volume") + " · " + count(totalEntries, "journey", "journeys")
+      ? count(worldCount, "world") + " · " + count(totalBooks, "volume") + " · " + count(totalEntries, "journey", "journeys")
       : count(worlds.length, "map");
 
     for (const category of new Set(worlds.map((item) => item.category))) {
@@ -594,23 +788,77 @@
       $("categories").append(button);
     }
 
+    const chartOrder = ["land", "survey", "stars", "elevation"];
+    const chartKinds = chartOrder.filter((k) => worlds.some((w) => chartKeyFor(w) === k));
+    const chartBox = $("chartFilters");
+    if (chartKinds.length > 1) {
+      chartBox.hidden = false;
+      const chartNames = { land: "Land", survey: "Urban Survey", stars: "Orbital & Star", elevation: "Elevation" };
+      chartBox.innerHTML =
+        `<button type="button" data-chart="" aria-pressed="true">All charts</button>` +
+        chartKinds.map((ch) => `<button type="button" data-chart="${esc(ch)}" aria-pressed="false">${esc(chartNames[ch] || ch)}</button>`).join("");
+    }
+
+    let order = 0;
     for (const [title, items] of shelves) {
       const item = items[0];
       const volumes = items.reduce((n, w) => n + (w._bookCount ?? w.books?.length ?? 0), 0);
       const entries = items.reduce((n, w) => n + (w._entryCount ?? (w.books || []).reduce((m, b) => m + b.routes.length, 0)), 0);
       const regions = items.reduce((n, w) => n + (w._regionCount ?? Object.keys(w.places?.regions || {}).length), 0);
+      const seriesList = items.flatMap((w) => {
+        const names = w._series ?? (w.books?.length ? [...new Set(w.books.map((b) => b.series))] : []);
+        return names.map((series) => ({ item: w, series }));
+      });
       const badge = volumes ? count(volumes, "volume") : count(items.length, "map");
       const meta = [regions ? count(regions, "region") : "", entries ? count(entries, "entry", "entries") : ""]
         .filter(Boolean)
         .join(" · ");
+      const chart = chartKeyFor(item);
+      const cLabel = chartLabelFor(item);
+      const compactStat = volumes ? `${volumes} vol` + (entries ? ` · ${number(entries)}` : "") : count(items.length, "map");
 
       const card = document.createElement("button");
       card.className = "folio";
       card.dataset.category = item.category;
-      card.innerHTML = `<div class="cover"><canvas width="460" height="220"></canvas><span class="book-count">${esc(badge)}</span></div>
-        <div class="folio-details"><div><strong>${esc(title)}</strong><small>${esc(item.author)}</small>${meta ? `<span class="folio-stats">${esc(meta)}</span>` : ""}</div><span class="go" aria-hidden="true">→</span></div>`;
+      card.dataset.chart = chart;
+      card.innerHTML = `<div class="cover"><canvas width="360" height="200"></canvas><span class="book-count">${esc(badge)}</span></div>
+        <div class="folio-details">
+          <div class="folio-main">
+            <strong>${esc(title)}</strong>
+            <small>${esc(item.author)}</small>
+            ${meta ? `<span class="folio-stats">${esc(meta)}</span>` : ""}
+          </div>
+          <div class="folio-meta-pills">
+            <span class="folio-chart-pill ${esc(chart)}">${esc(cLabel)}</span>
+            <span class="folio-stat-pill">${esc(compactStat)}</span>
+          </div>
+          <span class="go" aria-hidden="true">→</span>
+        </div>`;
+
+      const rec = {
+        order: order++,
+        title,
+        author: item.author || "",
+        category: item.category,
+        chart,
+        chartLabel: cLabel,
+        item,
+        items,
+        volumes,
+        entries,
+        regions,
+        seriesList,
+        searchBlob: fold([title, item.author, item.name, item.category, cLabel, ...seriesList.map((s) => s.series)].join(" ")),
+        el: card,
+      };
       card.onclick = () => openShelf(item);
-      $("shelves").append(card);
+      card.onpointerenter = () => {
+        if (catalogMode === "index" && spotlightShelf !== rec) renderSpotlight(rec);
+      };
+      card.onfocus = () => {
+        if (catalogMode === "index" && spotlightShelf !== rec) renderSpotlight(rec);
+      };
+      shelfRecords.push(rec);
 
       const cv = card.querySelector("canvas");
       if (item._thumbUrl) {
@@ -619,18 +867,61 @@
         img.src = item._thumbUrl;
       } else {
         const firstStyle = Object.keys(map.stylesFor(item))[0];
-        renderer.renderThumbnail(cv, { ...item, assets: shared }, firstStyle, null, 460, 220, item.preview);
+        renderer.renderThumbnail(cv, { ...item, assets: shared }, firstStyle, null, 360, 200, item.preview);
       }
     }
+
+    if (shelves.size < 2) {
+      $("catalogFilter").closest(".catalog-filter-wrap").hidden = true;
+      $("catalogSort").hidden = true;
+      $("viewMode").hidden = true;
+    }
+
+    applyCatalogView();
   }
 
   $("categories").onclick = (e) => {
     const button = e.target.closest("button");
     if (!button) return;
     for (const b of $("categories").children) b.setAttribute("aria-pressed", b === button);
-    for (const card of $("shelves").children) {
-      card.hidden = button !== $("categories").firstElementChild && card.dataset.category !== button.textContent;
-    }
+    activeCat = button === $("categories").firstElementChild ? "" : button.textContent;
+    applyCatalogView();
+  };
+  $("chartFilters").onclick = (e) => {
+    const button = e.target.closest("button");
+    if (!button) return;
+    for (const b of $("chartFilters").children) b.setAttribute("aria-pressed", b === button);
+    activeChart = button.dataset.chart || "";
+    applyCatalogView();
+  };
+  $("catalogFilter").oninput = () => {
+    catalogQuery = $("catalogFilter").value;
+    applyCatalogView();
+  };
+  $("catalogSort").onchange = () => {
+    catalogSort = $("catalogSort").value;
+    applyCatalogView();
+  };
+  $("viewMode").onclick = (e) => {
+    const btn = e.target.closest("button[data-mode]");
+    if (!btn) return;
+    catalogMode = btn.dataset.mode;
+    for (const b of $("viewMode").children) b.setAttribute("aria-pressed", b === btn);
+    applyCatalogView();
+  };
+  $("spotStyles").onclick = (e) => {
+    const btn = e.target.closest("button[data-spot-style]");
+    if (!btn || !spotlightShelf) return;
+    renderSpotlight(spotlightShelf, btn.dataset.spotStyle);
+  };
+  $("spotSeries").onclick = (e) => {
+    const btn = e.target.closest("button[data-spot-series]");
+    if (!btn || !spotlightShelf) return;
+    const sub = spotlightShelf.items.find((w) => w.id === btn.dataset.spotId) || spotlightShelf.item;
+    openShelf(sub, btn.dataset.spotSeries);
+  };
+  $("spotOpen").onclick = () => {
+    if (spotlightShelf) openShelf(spotlightShelf.item);
   };
   $("back").onclick = library;
   $("area").onchange = () => {
@@ -1218,7 +1509,10 @@
       tip.innerHTML = `<strong>${esc(l.route.name)}</strong><small>${esc(l.from)} → ${esc(l.to)}${l.mode !== "land" ? " · " + l.mode : ""}</small>`;
     } else if (hit.kind === "settlement") {
       const s = hit.settlement;
-      tip.innerHTML = `<strong>${esc(s.name)}</strong><small>${s.fort ? (data.geography.chart === "stars" ? "Charted system" : "Major stronghold") : "Settlement / landmark"}</small>`;
+      const chart = data.geography.chart;
+      const majorLbl = chart === "stars" ? "Charted body or system" : chart === "elevation" ? "Major ringdom or hub" : "Major stronghold";
+      const minorLbl = chart === "elevation" ? "Chamber / station" : "Settlement / landmark";
+      tip.innerHTML = `<strong>${esc(s.name)}</strong><small>${s.fort ? majorLbl : minorLbl}</small>`;
     } else if (hit.kind === "detail") {
       const d = hit.detail;
       const labels = {

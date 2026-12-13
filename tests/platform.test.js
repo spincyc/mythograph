@@ -490,3 +490,195 @@ test("curved boundaries, lake-before-peaks z-order, zoom details, and area-withi
     /unknown parent area/,
   );
 });
+
+test("orbital stars extensions (orbits, belts, bodies) validate and render cleanly", (t) => {
+  const { read, dir, write } = fixture(t);
+  const rawGeo = {
+    chart: "stars",
+    core: [200, 480],
+    orbits: [
+      140,
+      { rx: 280, ry: 240, kind: "planet", name: "Mars Orbit" },
+      { center: [480, 480], r: 32, kind: "moon" },
+      { r: 420, kind: "zone", name: "Core Frontier" },
+    ],
+    belts: [{ inner: 360, outer: 400, density: 0.5, name: "Asteroid Belt" }],
+    bodies: [
+      { at: [200, 480], r: 22, kind: "star", tint: "#f7c85c" },
+      { at: [480, 480], r: 10, kind: "terrestrial", tint: "#c45b3e" },
+      { at: [640, 440], r: 14, kind: "ringed", tint: "#d9bd82", rings: { rx: 28, ry: 8, angle: -18 } },
+    ],
+  };
+  const system = read({
+    geography: rawGeo,
+    places: {
+      settlements: { Sol: [200, 480, 0, -28, 1], Mars: [480, 480, 12, 4, 1], Saturn: [640, 440, 14, 4, 1] },
+      estimates: { Phobos: [512, 480] },
+      within: { Phobos: "Mars" },
+    },
+    books: [{ title: "Orbit", routes: [{ name: "Fleet", stops: ["Mars", "Phobos", "Saturn"] }] }],
+  });
+  for (const styleId of Object.keys(system.styles)) {
+    const p = map.plate({ ...system, assets: { font: "", grain: "" } }, styleId);
+    assert.match(p.ground, /<ellipse /);
+    assert.doesNotMatch(p.ground, /="(?:NaN|undefined|Infinity)"/);
+    // Star body replaces massive galactic core glow
+    assert.doesNotMatch(p.ground, /url\(#coreOuter\)/);
+  }
+  // Validation catches malformed orbits / bodies / belts
+  assert.throws(() => read({ geography: { chart: "stars", core: [200, 480], orbits: [{ kind: "bad", r: 50 }] } }), /invalid orbit kind/);
+  assert.throws(() => read({ geography: { chart: "stars", core: [200, 480], belts: [{ inner: 200, outer: 150 }] } }), /outer/);
+  assert.throws(() => read({ geography: { chart: "stars", core: [200, 480], bodies: [{ at: [200, 480], r: 10, kind: "comet" }] } }), /invalid body kind/);
+  // Site build preserves orbital data cleanly
+  const siteDir = path.join(dir, "orbital-site");
+  run(["tools/build.js", "--spec", write({ ...base, geography: rawGeo, places: { settlements: { Mars: [480, 480] } } }), "--site", siteDir]);
+  const manifest = JSON.parse(fs.readFileSync(path.join(siteDir, "data/manifest.json"), "utf8"));
+  assert.equal(manifest.worlds[0].geography.orbits.length, 4);
+  assert.equal(manifest.worlds[0].geography.bodies.length, 3);
+});
+
+test("elevation cross-section charts compile, render across all three styles, and build lazy sites", (t) => {
+  const { read, dir, write } = fixture(t);
+  const specObj = {
+    ...base,
+    id: "spire",
+    name: "The Great Spire",
+    geography: {
+      chart: "elevation",
+      allEstimated: true,
+      horizon: 860,
+      cartouche: [1180, 120],
+      axis: {
+        x: 90,
+        top: 100,
+        bottom: 860,
+        label: "Elevation",
+        ticks: [
+          { y: 860, label: "Base" },
+          { y: 500, label: "Mid-Tier" },
+          { y: 140, label: "Crown" },
+        ],
+      },
+      strata: [
+        { top: 100, bottom: 480, left: 14, right: 1000, kind: "sky", label: "Upper Air" },
+        { top: 480, bottom: 860, left: 14, right: 1000, kind: "tier", label: "Lower Tiers" },
+      ],
+      structures: [
+        { points: [[460, 860], [940, 860], [900, 520], [500, 520]], kind: "foundation", hatch: "brick" },
+        { points: [[520, 520], [880, 520], [840, 160], [560, 160]], kind: "cutaway", hatch: "none" },
+        { points: [[580, 480], [820, 480], [810, 455], [700, 446], [590, 455]], kind: "water", hatch: "wave" },
+      ],
+      lines: [
+        { points: [[500, 520], [900, 520]], kind: "deck", weight: 2.4 },
+        { points: [[700, 840], [700, 180]], kind: "shaft", name: "Central Lift" },
+        { points: [[860, 320], [1040, 290]], kind: "cable" },
+      ],
+      clouds: [[240, 260, 1.1], { at: [700, 240], scale: 0.8, foreground: true }],
+      vessels: [[1040, 290, 0.85]],
+    },
+    places: {
+      settlements: {
+        "Base Gate": [700, 840, 12, 4, 1],
+        "Mid Hall": [700, 500, 12, 4, 1],
+        "Crown Dock": [850, 240, 12, 4],
+      },
+      titles: {
+        "LOWER TIER": [700, 680, 0, 18, "tier"],
+        "Grand Cistern": [700, 468, 0, 13, "chamber"],
+      },
+      regions: {
+        "Mid Tier": [440, 420, 520, 220],
+      },
+    },
+    passages: [
+      { from: "Base Gate", to: "Mid Hall", via: [[700, 680]], mode: "portal" },
+      { from: "Mid Hall", to: "Crown Dock", via: [[920, 380]], mode: "air" },
+    ],
+    books: [{ title: "Ascent", routes: [{ name: "Climber", stops: ["Base Gate", "Mid Hall", "Crown Dock"] }] }],
+  };
+  const world = read(specObj);
+  assert.deepEqual(Object.keys(world.styles), ["parchment", "relief", "ink"]);
+  assert.equal(world.styles.parchment.label, "Folio");
+  assert.equal(world.styles.relief.label, "Blueprint");
+  assert.equal(world.styles.relief.dark, true);
+  assert.equal(world.styles.ink.label, "Ink");
+  for (const styleId of Object.keys(world.styles)) {
+    const data = { ...world, assets: { font: "", grain: "" } };
+    const p = map.plate(data, styleId);
+    assert.match(p.ground, /hatchBrick/);
+    assert.match(p.ground, /hatchWave/);
+    assert.match(p.ground, /elevWaterClip2/);
+    if (world.styles[styleId].layers.strata) assert.match(p.ground, /M14,100H1000/);
+    if (world.styles[styleId].layers.clouds) {
+      assert.ok(p.ground.indexOf("translate(700 240)") > p.ground.indexOf("elevWaterClip2"), "foreground cloud renders after structures");
+    }
+    assert.match(p.ground, /ARCHITECTURAL SCHEMATIC/);
+    assert.doesNotMatch(p.terrainLayer, /ARCHITECTURAL SCHEMATIC/, "regional terrainLayer must omit full-plate cartouche");
+    const sheet = journeys.sheet(data, p, world.places.regions["Mid Tier"], "Mid Tier", [], 1600);
+    assert.doesNotMatch(sheet, /="(?:NaN|undefined|Infinity)"/);
+    assert.doesNotMatch(sheet, /ARCHITECTURAL SCHEMATIC/, "regional crop must exclude plate cartouche");
+  }
+  // Terrain arrays are forbidden on elevation charts
+  assert.throws(
+    () => read({ geography: { chart: "elevation" }, land: { coast: [[[0, 0], [100, 0], [50, 100]]] } }),
+    /terrain cannot appear on a elevation chart/,
+  );
+  // Site build hydrates elevation styles cleanly
+  const elevSite = path.join(dir, "elev-site");
+  run(["tools/build.js", "--spec", write(specObj), "--site", elevSite]);
+  const manifest = JSON.parse(fs.readFileSync(path.join(elevSite, "data/manifest.json"), "utf8"));
+  assert.equal(manifest.worlds[0].geography.chart, "elevation");
+  assert.equal(manifest.styles.elevation.parchment.elevation, true);
+  assert.equal(manifest.styles.elevation.relief.label, "Blueprint");
+});
+
+test("survey urban mode preserves crisp geometry, renders blocks/streets/rails/canals, and filters tiered settlements", (t) => {
+  const { read } = fixture(t);
+  const labelsMod = require("../atlas/render/labels");
+  const city = read({
+    layout: "urban",
+    geography: {
+      survey: true,
+      scale: { label: "1 MILE", width: 100 },
+    },
+    land: {
+      coast: [[[50, 50], [900, 50], [900, 800], [50, 800]]],
+      forests: [[[150, 150], [280, 150], [280, 260], [150, 260]]],
+      blocks: [
+        { points: [[320, 200], [640, 200], [640, 520], [320, 520]], kind: "district", hatch: "diagonal" },
+        { points: [[440, 320], [490, 320], [490, 360], [440, 360]], kind: "civic" },
+      ],
+      roads: [
+        { name: "Main Avenue", kind: "avenue", points: [[300, 350], [680, 350]] },
+        { name: "Central Street", kind: "street", minZoom: 2.2, points: [[480, 180], [480, 560]] },
+        { name: "Coastal Line", kind: "rail", points: [[200, 620], [820, 620]] },
+        { name: "Grand Canal", kind: "canal", points: [[250, 520], [720, 520]] },
+        { name: "Tramway", kind: "tram", points: [[340, 240], [620, 460]] },
+      ],
+    },
+    places: {
+      settlements: {
+        "City Center": { at: [480, 350], major: true },
+        "Side Pub": { at: [495, 362], minZoom: 3.0 },
+      },
+    },
+    books: [{ title: "Day", routes: [{ name: "Walker", stops: ["City Center", "Side Pub"] }] }],
+  });
+  assert.equal(city.layout.minFactor, 0.045);
+  const geom = map.prepareWorld(city);
+  assert.equal(geom.survey, true);
+  assert.equal(geom.coastPolys[0].length, 4, "survey coasts must skip fractal subdivision");
+  assert.equal(geom.grass.length, 0, "survey maps must suppress fantasy meadow grass");
+  assert.equal(geom.trees.length, 0, "survey maps must suppress fantasy pine stamping");
+  assert.equal(geom.blockGeoms.length, 2);
+
+  const c = Object.values(city.styles)[0];
+  const p = map.plate({ ...city, assets: { font: "", grain: "" } }, Object.keys(city.styles)[0]);
+  assert.match(p.ground, /blkDiag/);
+  assert.doesNotMatch(p.labels, /href="#keep"/, "survey civic landmarks must not use medieval keeps");
+
+  const overview = labelsMod.layout(c, city.places, map.world, 1, { zoomRatio: 1, survey: true });
+  assert.equal(overview.settlements.length, 1, "minZoom 3.0 settlement hidden at 1x overview");
+  const deep = labelsMod.layout(c, city.places, map.world, 0.2, { zoomRatio: 3.5, survey: true });
+  assert.equal(deep.settlements.length, 2, "minZoom 3.0 settlement revealed at 3.5x zoom");
+});

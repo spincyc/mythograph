@@ -59,6 +59,17 @@ const schemas = {
     palette: { ...palette, ...fields("sky cloud dust core", color) },
     layers: { ...layers, ...fields("grid scatter clouds arms core", boolean) },
   },
+  elevation: {
+    ...common,
+    palette: {
+      ...palette,
+      ...fields("skyTop skyBottom ground stone stoneShade cutaway interior accent cloud grid fade", color),
+    },
+    layers: {
+      ...layers,
+      ...fields("sky strata grid structures hatch lines clouds vessels axis cartouche texture", boolean),
+    },
+  },
 };
 
 // Merge only declared fields. Arrays replace their parent value and false is a real override.
@@ -84,16 +95,16 @@ function loadStyles(directory = path.join(__dirname, "styles"), baseDir = null) 
       .filter((f) => f.endsWith(".json"))
       .sort()) {
       const source = path.join(dir, file);
-      const spec = record(readJSON(source), source, ["id", "extends", "land", "stars"]);
+      const spec = record(readJSON(source), source, ["id", "extends", "land", "stars", "elevation"]);
       expect(id(spec.id), source, "invalid style id");
       expect(!specs.has(spec.id), source, "duplicate style id " + spec.id);
       if ("extends" in spec) expect(id(spec.extends), source, "invalid parent id");
-      expect("land" in spec || "stars" in spec, source, "missing chart");
+      expect("land" in spec || "stars" in spec || "elevation" in spec, source, "missing chart");
       specs.set(spec.id, { ...spec, source });
     }
   }
 
-  const styles = { land: {}, stars: {} };
+  const styles = { land: {}, stars: {}, elevation: {} };
   for (const [chart, schema] of Object.entries(schemas)) {
     const cache = new Map();
     const labels = new Set();
@@ -118,6 +129,7 @@ function loadStyles(directory = path.join(__dirname, "styles"), baseDir = null) 
         ...style,
         ...palette,
         star: chart === "stars",
+        elevation: chart === "elevation",
         usesRelief: style.base === "raster",
       };
     }

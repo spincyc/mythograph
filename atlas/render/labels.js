@@ -1,14 +1,26 @@
 const AtlasLabels = ((base) => {
   const { circle, group, round, text, use, world } = base;
 
-  function marker(c, x, y, fort) {
+  function marker(c, x, y, fort, survey = false) {
     if (c.star)
       return (
         circle(x, y, fort ? 6.2 : 3.8, `fill="${c.paper}" stroke="${c.pen}" stroke-width="${fort ? 1.05 : 0.8}"`) +
         (fort ? circle(x, y, 4.1, `fill="none" stroke="${c.trim}" stroke-width=".6" opacity=".7"`) : "") +
         circle(x, y, fort ? 3.2 : 2.1, `fill="${fort ? c.trim : c.pen}"`)
       );
-    if (fort && !c.modern) return use("keep", x, y, 0.88);
+    if (c.elevation) {
+      if (fort) {
+        return (
+          `<path d="M${round(x)},${round(y - 6.8)}L${round(x + 6.8)},${round(y)}L${round(x)},${round(y + 6.8)}L${round(x - 6.8)},${round(y)}Z" fill="${c.paper}" stroke="${c.pen}" stroke-width="1.25"/>` +
+          circle(x, y, 2.5, `fill="${c.trim}"`)
+        );
+      }
+      return (
+        circle(x, y, 3.6, `fill="${c.paper}" stroke="${c.pen}" stroke-width="1.15"`) +
+        circle(x, y, 1.5, `fill="${c.pen}"`)
+      );
+    }
+    if (fort && !c.modern && !survey) return use("keep", x, y, 0.88);
     return (
       circle(x, y, fort ? 5.1 : 3.3, `stroke="${c.paper}" stroke-width="1.5" fill="${c.pen}"`) +
       (fort ? circle(x, y, 1.85, `fill="${c.paper}"`) : "")
@@ -17,16 +29,16 @@ const AtlasLabels = ((base) => {
 
   function titleStyle(c, kind, size, scale) {
     const isItalic =
-      kind === "river" || kind === "sea" || kind === "forest" || kind === "range" || kind === "nebula" || kind === "plain";
-    const upper = !kind || kind === "polity" || kind === "arm" || kind === "region";
+      kind === "river" || kind === "sea" || kind === "forest" || kind === "range" || kind === "nebula" || kind === "plain" || kind === "chamber";
+    const upper = !kind || kind === "polity" || kind === "arm" || kind === "region" || kind === "tier";
     let fill = c.pen;
     if (kind === "river" || kind === "sea" || kind === "arm") fill = c.water;
     else if (kind === "forest" || kind === "nebula") fill = c.green;
-    else if (kind === "range" || kind === "plain" || kind === "region") fill = c.trim;
-    else if (kind === "polity" && c.star) fill = c.trim;
+    else if (kind === "range" || kind === "plain" || kind === "region" || kind === "tier") fill = c.trim;
+    else if (kind === "polity" && (c.star || c.elevation)) fill = c.trim;
 
-    const fontSize = size * scale * c.font.titleScale * (kind === "polity" ? 1.02 : kind === "region" ? 0.92 : 1);
-    const tracking = upper ? fontSize * (kind === "arm" ? 0.16 : 0.115) : fontSize * 0.04;
+    const fontSize = size * scale * c.font.titleScale * (kind === "polity" ? 1.02 : kind === "region" || kind === "tier" ? 0.92 : 1);
+    const tracking = upper ? fontSize * (kind === "arm" || kind === "tier" ? 0.16 : 0.115) : fontSize * 0.04;
     // Soft translucent ocean-blended halo for sea labels (eliminates jarring flat sea halo boxes).
     const haloColor = kind === "sea" ? (c.ink ? c.paper : c.oceanCenter || c.sea) : c.paper;
     const haloOpacity = kind === "sea" ? (c.ink ? 0.95 : 0.56) : c.ink ? 0.98 : 0.84;
@@ -82,6 +94,7 @@ const AtlasLabels = ((base) => {
     const pad = c.layers.frame && box === world ? 14 : 3;
     const fitsBox = (b) => b[0] >= left + pad && b[2] <= right - pad && b[1] >= top + pad && b[3] <= bottom - pad;
     const zoomRatio = opts.zoomRatio ?? 1;
+    const survey = !!opts.survey;
     const showDetails = opts.showDetails === true && zoomRatio >= 1.25;
 
     const placedTitles = [];
@@ -118,10 +131,11 @@ const AtlasLabels = ((base) => {
     // Reserve all visible markers first so labels avoid stamping over neighboring town dots.
     const visibleEntries = [];
     for (const [name, tuple] of entries) {
-      const [x, y, dx, dy, fort] = tuple;
+      const [x, y, dx, dy, fort, minZoom] = tuple;
+      if (minZoom && minZoom > 1 && zoomRatio < minZoom) continue;
       if (x - 8 * scale < left || x + 8 * scale > right || y - 13 * scale < top || y + 13 * scale > bottom) continue;
       const r = (fort ? 6.5 : 4.2) * scale;
-      const mBox = [x - r, y - (fort && !c.modern && !c.star ? 14 * scale : r), x + r, y + r];
+      const mBox = [x - r, y - (fort && !c.modern && !c.star && !c.elevation && !survey ? 14 * scale : r), x + r, y + r];
       markerBoxes.push(mBox);
       visibleEntries.push({ name, x, y, dx, dy, fort: !!fort, mBox });
     }
@@ -144,7 +158,7 @@ const AtlasLabels = ((base) => {
         const fallbacks = [
           [9, 4],
           [-9, 4],
-          [0, fort && !c.modern && !c.star ? -17 : -9],
+          [0, fort && !c.modern && !c.star && !c.elevation && !survey ? -17 : -9],
           [0, 14],
           [9, -7],
           [-9, -7],
@@ -345,10 +359,11 @@ const AtlasLabels = ((base) => {
         });
       }
 
-      // Road & hyperlane inline italic labels revealed once zoomed past road threshold
+      // Road, hyperlane & architectural line inline italic labels revealed on zoom
       const pathList = [
         ...(opts.roads || []).map((r) => ({ ...r, isLane: false })),
         ...(opts.lanes || []).map((l) => ({ ...l, isLane: true })),
+        ...(opts.lines || []).filter((l) => l.name).map((l) => ({ ...l, isLane: true })),
       ];
       for (const r of pathList) {
         const threshold = (r.minZoom ?? 1.8) + 0.35;
@@ -404,11 +419,14 @@ const AtlasLabels = ((base) => {
 
   function lettering(c, places, box = world, scale = 1, opts = {}) {
     const inferredZoom = box === world ? 1 : Math.max(1, world[2] / Math.max(1, box[2]));
+    const survey = !!opts.survey;
     const placed = layout(c, places, box, scale, {
       zoomRatio: opts.zoomRatio ?? inferredZoom,
       showDetails: opts.showDetails ?? inferredZoom >= 1.7,
       roads: opts.roads,
       lanes: opts.lanes,
+      lines: opts.lines,
+      survey,
     });
     let content = "";
     for (const t of placed.titles) {
@@ -442,7 +460,7 @@ const AtlasLabels = ((base) => {
       }
     }
     for (const s of placed.settlements) {
-      let mark = c.layers.markers ? marker(c, s.x, s.y, s.fort) : "";
+      let mark = c.layers.markers ? marker(c, s.x, s.y, s.fort, survey) : "";
       if (s.label) {
         mark += text(
           s.name,

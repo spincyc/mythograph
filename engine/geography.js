@@ -26,6 +26,11 @@ function sources(urls, at) {
   });
 }
 
+const colorPattern = /^(?:black|#[0-9a-f]{3}(?:[0-9a-f]{3})?)$/i;
+function color(v, at) {
+  expect(typeof v === "string" && colorPattern.test(v), at, "expected a hex color");
+  return v;
+}
 function geometry(spec, file, origin = file) {
   const anchors = record(spec.anchors ?? {}, origin + ".anchors");
   for (const [k, v] of Object.entries(anchors)) point(v, origin + ".anchors." + k, true);
@@ -41,11 +46,14 @@ function geometry(spec, file, origin = file) {
   }
   const [g, at] = document(file, spec.geography ?? {}, origin + ".geography");
   const chart = g?.chart ?? "land",
-    stars = chart === "stars";
-  expect(stars || chart === "land", at + ".chart", "expected land or stars");
+    stars = chart === "stars",
+    elevation = chart === "elevation";
+  expect(stars || elevation || chart === "land", at + ".chart", "expected land, stars or elevation");
   const allowed = stars
-    ? ["core", "arms", "scale", "lanes"]
-    : ["compass", "cartouche", "boundaries", "panels", "ships", "symbolScale", "climate", "scale"];
+    ? ["core", "arms", "scale", "lanes", "orbits", "belts", "bodies"]
+    : elevation
+      ? ["cartouche", "scale", "panels", "horizon", "axis", "strata", "structures", "lines", "clouds", "vessels"]
+      : ["compass", "cartouche", "boundaries", "panels", "ships", "symbolScale", "climate", "scale", "survey"];
   record(g, at, ["chart", "sources", "note", "allEstimated", ...allowed]);
   const geography = {
     chart,
@@ -73,6 +81,9 @@ function geometry(spec, file, origin = file) {
     expect(["north", "south", "bipolar", "none"].includes(climate), at + ".climate", "invalid climate " + climate);
     geography.climate = climate;
   }
+  if (Object.hasOwn(g, "survey")) {
+    geography.survey = boolean(g.survey, at + ".survey");
+  }
   if (Object.hasOwn(g, "scale")) {
     record(g.scale, at + ".scale", ["label", "units", "width"]);
     geography.scale = {
@@ -82,13 +93,195 @@ function geometry(spec, file, origin = file) {
     };
   }
   for (const key of ["compass", "cartouche", "core"])
-    if (Object.hasOwn(g, key) || (key === "core" && stars)) geography[key] = vertex(g[key], at + "." + key);
+    if (Object.hasOwn(g, key) || (key === "core" && stars)) geography[key] = vertex(g[key], at + "." + key, key === "core");
   for (const key of ["boundaries", "arms"])
     if (Object.hasOwn(g, key) || (key === "arms" && stars)) {
       geography[key] = list(g[key] ?? [], at + "." + key).map((v, i) =>
         line(v, at + "." + key + "[" + i + "]"),
       );
     }
+  if (Object.hasOwn(g, "orbits")) {
+    geography.orbits = list(g.orbits, at + ".orbits").map((item, i) => {
+      const loc = at + ".orbits[" + i + "]";
+      if (typeof item === "number") {
+        const r = number(item, loc, 1, 2400);
+        return { center: geography.core, rx: r, ry: r, angle: 0, kind: "planet", minZoom: 1 };
+      }
+      record(item, loc, ["center", "r", "rx", "ry", "angle", "name", "kind", "minZoom"]);
+      const center = Object.hasOwn(item, "center") ? vertex(item.center, loc + ".center", true) : geography.core;
+      let rx, ry;
+      if (Object.hasOwn(item, "r")) {
+        rx = ry = number(item.r, loc + ".r", 1, 2400);
+      } else {
+        rx = number(item.rx, loc + ".rx", 1, 2400);
+        ry = number(item.ry, loc + ".ry", 1, 2400);
+      }
+      const kind = item.kind === undefined ? "planet" : string(item.kind, loc + ".kind");
+      expect(["planet", "moon", "zone"].includes(kind), loc + ".kind", "invalid orbit kind " + kind);
+      return {
+        center,
+        rx,
+        ry,
+        angle: item.angle === undefined ? 0 : number(item.angle, loc + ".angle", -180, 180),
+        kind,
+        minZoom: item.minZoom === undefined ? 1 : number(item.minZoom, loc + ".minZoom", 1, 16),
+        ...(item.name !== undefined ? { name: string(item.name, loc + ".name") } : {}),
+      };
+    });
+  }
+  if (Object.hasOwn(g, "belts")) {
+    geography.belts = list(g.belts, at + ".belts").map((item, i) => {
+      const loc = at + ".belts[" + i + "]";
+      record(item, loc, ["center", "inner", "outer", "aspect", "angle", "density", "name"]);
+      const center = Object.hasOwn(item, "center") ? vertex(item.center, loc + ".center", true) : geography.core;
+      const inner = number(item.inner, loc + ".inner", 1, 2400);
+      const outer = number(item.outer, loc + ".outer", inner + 1, 2500);
+      return {
+        center,
+        inner,
+        outer,
+        aspect: item.aspect === undefined ? 1 : number(item.aspect, loc + ".aspect", 0.15, 4),
+        angle: item.angle === undefined ? 0 : number(item.angle, loc + ".angle", -180, 180),
+        density: item.density === undefined ? 1 : number(item.density, loc + ".density", 0.1, 4),
+        ...(item.name !== undefined ? { name: string(item.name, loc + ".name") } : {}),
+      };
+    });
+  }
+  if (Object.hasOwn(g, "bodies")) {
+    const bodyKinds = ["star", "terrestrial", "gas", "ringed", "ice", "moon", "dwarf"];
+    geography.bodies = list(g.bodies, at + ".bodies").map((item, i) => {
+      const loc = at + ".bodies[" + i + "]";
+      record(item, loc, ["at", "r", "kind", "tint", "rings", "name"]);
+      const atPt = vertex(item.at, loc + ".at", true);
+      const r = number(item.r, loc + ".r", 1, 180);
+      const kind = item.kind === undefined ? "terrestrial" : string(item.kind, loc + ".kind");
+      expect(bodyKinds.includes(kind), loc + ".kind", "invalid body kind " + kind);
+      let rings;
+      if (Object.hasOwn(item, "rings")) {
+        record(item.rings, loc + ".rings", ["rx", "ry", "angle"]);
+        rings = {
+          rx: number(item.rings.rx, loc + ".rings.rx", r * 1.1, 360),
+          ry: number(item.rings.ry, loc + ".rings.ry", 1, 180),
+          angle: item.rings.angle === undefined ? -16 : number(item.rings.angle, loc + ".rings.angle", -180, 180),
+        };
+      }
+      return {
+        at: atPt,
+        r,
+        kind,
+        ...(item.tint !== undefined ? { tint: color(item.tint, loc + ".tint") } : {}),
+        ...(rings ? { rings } : {}),
+        ...(item.name !== undefined ? { name: string(item.name, loc + ".name") } : {}),
+      };
+    });
+  }
+  if (Object.hasOwn(g, "horizon")) {
+    geography.horizon = number(g.horizon, at + ".horizon", 0, HEIGHT);
+  }
+  if (Object.hasOwn(g, "axis")) {
+    const loc = at + ".axis";
+    record(g.axis, loc, ["x", "top", "bottom", "label", "ticks"]);
+    const ax = number(g.axis.x, loc + ".x", 10, WIDTH - 10);
+    const top = number(g.axis.top, loc + ".top", 10, HEIGHT - 20);
+    const bottom = number(g.axis.bottom, loc + ".bottom", top + 10, HEIGHT - 10);
+    const ticks = Object.hasOwn(g.axis, "ticks")
+      ? list(g.axis.ticks, loc + ".ticks").map((t, i) => {
+          const tLoc = loc + ".ticks[" + i + "]";
+          record(t, tLoc, ["y", "label"]);
+          return { y: number(t.y, tLoc + ".y", 0, HEIGHT), label: string(t.label, tLoc + ".label") };
+        })
+      : [];
+    geography.axis = {
+      x: ax,
+      top,
+      bottom,
+      ticks,
+      ...(g.axis.label !== undefined ? { label: string(g.axis.label, loc + ".label") } : {}),
+    };
+  }
+  if (Object.hasOwn(g, "strata")) {
+    const strataKinds = ["sky", "cloud", "tier", "ground", "subterranean"];
+    geography.strata = list(g.strata, at + ".strata").map((item, i) => {
+      const loc = at + ".strata[" + i + "]";
+      record(item, loc, ["top", "bottom", "left", "right", "label", "kind", "tint"]);
+      const top = number(item.top, loc + ".top", 0, HEIGHT - 1);
+      const bottom = number(item.bottom, loc + ".bottom", top + 1, HEIGHT);
+      const left = item.left !== undefined ? number(item.left, loc + ".left", 0, WIDTH - 1) : undefined;
+      const right = item.right !== undefined ? number(item.right, loc + ".right", (left ?? 0) + 1, WIDTH) : undefined;
+      const kind = item.kind === undefined ? "tier" : string(item.kind, loc + ".kind");
+      expect(strataKinds.includes(kind), loc + ".kind", "invalid strata kind " + kind);
+      return {
+        top,
+        bottom,
+        kind,
+        ...(left !== undefined ? { left } : {}),
+        ...(right !== undefined ? { right } : {}),
+        ...(item.label !== undefined ? { label: string(item.label, loc + ".label") } : {}),
+        ...(item.tint !== undefined ? { tint: color(item.tint, loc + ".tint") } : {}),
+      };
+    });
+  }
+  if (Object.hasOwn(g, "structures")) {
+    const structKinds = ["masonry", "cutaway", "interior", "roof", "foundation", "water", "glass", "metal", "scaffold"];
+    const hatchKinds = ["none", "horizontal", "diagonal", "cross", "brick", "wave"];
+    geography.structures = list(g.structures, at + ".structures").map((item, i) => {
+      const loc = at + ".structures[" + i + "]";
+      record(item, loc, ["points", "kind", "hatch", "tint"]);
+      const kind = item.kind === undefined ? "masonry" : string(item.kind, loc + ".kind");
+      expect(structKinds.includes(kind), loc + ".kind", "invalid structure kind " + kind);
+      const hatch = item.hatch === undefined ? "none" : string(item.hatch, loc + ".hatch");
+      expect(hatchKinds.includes(hatch), loc + ".hatch", "invalid hatch kind " + hatch);
+      return {
+        points: line(item.points, loc + ".points", 3, true),
+        kind,
+        hatch,
+        ...(item.tint !== undefined ? { tint: color(item.tint, loc + ".tint") } : {}),
+      };
+    });
+  }
+  if (Object.hasOwn(g, "lines")) {
+    const lineKinds = ["wall", "deck", "shaft", "cable", "canal", "rail", "guide"];
+    geography.lines = list(g.lines, at + ".lines").map((item, i) => {
+      const loc = at + ".lines[" + i + "]";
+      if (Array.isArray(item)) return { points: line(item, loc, 2, true), kind: "wall", minZoom: 1 };
+      record(item, loc, ["points", "kind", "weight", "minZoom", "name"]);
+      const kind = item.kind === undefined ? "wall" : string(item.kind, loc + ".kind");
+      expect(lineKinds.includes(kind), loc + ".kind", "invalid line kind " + kind);
+      return {
+        points: line(item.points, loc + ".points", 2, true),
+        kind,
+        minZoom: item.minZoom === undefined ? 1 : number(item.minZoom, loc + ".minZoom", 1, 16),
+        ...(item.weight !== undefined ? { weight: number(item.weight, loc + ".weight", 0.2, 12) } : {}),
+        ...(item.name !== undefined ? { name: string(item.name, loc + ".name") } : {}),
+      };
+    });
+  }
+  if (Object.hasOwn(g, "clouds")) {
+    geography.clouds = list(g.clouds, at + ".clouds").map((v, i) => {
+      const loc = at + ".clouds[" + i + "]";
+      if (Array.isArray(v)) {
+        list(v, loc, 2, 4);
+        const pt = point(v.slice(0, 2), loc);
+        const s = v.length >= 3 ? number(v[2], loc + "[2]", 0.2, 5) : 1;
+        const fg = v.length === 4 ? boolean(v[3], loc + "[3]") : false;
+        return fg ? [pt[0], pt[1], s, 1] : [pt[0], pt[1], s];
+      }
+      record(v, loc, ["at", "scale", "foreground"]);
+      const pt = vertex(v.at, loc + ".at");
+      const s = v.scale === undefined ? 1 : number(v.scale, loc + ".scale", 0.2, 5);
+      const fg = v.foreground === undefined ? false : boolean(v.foreground, loc + ".foreground");
+      return fg ? [pt[0], pt[1], s, 1] : [pt[0], pt[1], s];
+    });
+  }
+  if (Object.hasOwn(g, "vessels")) {
+    geography.vessels = list(g.vessels, at + ".vessels").map((v, i) => {
+      const loc = at + ".vessels[" + i + "]";
+      list(v, loc, 2, 3);
+      point(v.slice(0, 2), loc);
+      if (v.length === 3) number(v[2], loc, 0.1, 5);
+      return v;
+    });
+  }
   if (Object.hasOwn(g, "symbolScale"))
     geography.symbolScale = number(g.symbolScale, at + ".symbolScale", 0.01, 10);
   if (Object.hasOwn(g, "ships"))
@@ -125,10 +318,40 @@ function geometry(spec, file, origin = file) {
         visit(name, value, label + "." + name);
     });
   }
-  const land = { coast: [], lakes: [], rivers: [], ridges: [], forests: [], roads: [] };
-  const roadKinds = ["highway", "road", "track"];
+  const land = { coast: [], lakes: [], rivers: [], ridges: [], forests: [], roads: [], blocks: [] };
+  const roadKinds = ["highway", "road", "track", "avenue", "street", "lane", "rail", "tram", "canal"];
+  const blockKinds = ["district", "civic", "cemetery"];
+  const blockHatches = ["none", "diagonal", "cross", "horizontal"];
   parts("land", Object.keys(land), (key, arr, label) => {
-    expect(!stars || !arr.length, label, "terrain cannot appear on a star chart");
+    expect((!stars && !elevation) || !arr.length, label, "terrain cannot appear on a " + chart + " chart");
+    if (key === "blocks") {
+      list(arr, label).forEach((v, i) => {
+        const loc = label + "[" + i + "]";
+        if (Array.isArray(v)) {
+          land.blocks.push({ points: line(v, loc, 3, true), kind: "district", hatch: "diagonal", minZoom: 1 });
+        } else {
+          record(v, loc, ["points", "kind", "hatch", "minZoom"]);
+          const kind = v.kind === undefined ? "district" : string(v.kind, loc + ".kind");
+          expect(blockKinds.includes(kind), loc + ".kind", "invalid block kind " + kind);
+          const hatch =
+            v.hatch === undefined
+              ? kind === "civic"
+                ? "none"
+                : kind === "cemetery"
+                  ? "cross"
+                  : "diagonal"
+              : string(v.hatch, loc + ".hatch");
+          expect(blockHatches.includes(hatch), loc + ".hatch", "invalid block hatch " + hatch);
+          land.blocks.push({
+            points: line(v.points, loc + ".points", 3, true),
+            kind,
+            hatch,
+            minZoom: v.minZoom === undefined ? 1 : number(v.minZoom, loc + ".minZoom", 1, 16),
+          });
+        }
+      });
+      return;
+    }
     if (key === "roads") {
       list(arr, label).forEach((v, i) => {
         const loc = label + "[" + i + "]";
@@ -138,7 +361,18 @@ function geometry(spec, file, origin = file) {
           record(v, loc, ["name", "points", "kind", "minZoom"]);
           const kind = v.kind === undefined ? "road" : string(v.kind, loc + ".kind");
           expect(roadKinds.includes(kind), loc + ".kind", "invalid road kind " + kind);
-          const defZoom = kind === "highway" ? 1.35 : kind === "road" ? 2.0 : 2.8;
+          const defZoom =
+            kind === "avenue" || kind === "rail" || kind === "canal"
+              ? 1.0
+              : kind === "highway"
+                ? 1.35
+                : kind === "tram"
+                  ? 1.8
+                  : kind === "road" || kind === "street"
+                    ? 2.0
+                    : kind === "lane"
+                      ? 3.2
+                      : 2.8;
           land.roads.push({
             ...(v.name !== undefined ? { name: string(v.name, loc + ".name") } : {}),
             points: line(v.points, loc + ".points", 2, true),
@@ -190,25 +424,28 @@ function geometry(spec, file, origin = file) {
         if (town) expect(!hasStop(name), loc, "ambiguous stop");
         if (typeof v === "string" || (Array.isArray(v) && v.length === 2)) v = { at: v };
         if (!Array.isArray(v)) {
-          record(v, loc, town ? ["at", "offset", "major"] : ["at", "angle", "size", "kind"]);
+          record(v, loc, town ? ["at", "offset", "major", "minZoom"] : ["at", "angle", "size", "kind"]);
           const xy = vertex(v.at, loc + ".at");
           if (town) {
             const offset = list(v.offset ?? [9, 4], loc + ".offset", 2, 2);
-            v = [...xy, ...offset, ...(boolean(v.major ?? false, loc + ".major") ? [1] : [])];
+            const maj = boolean(v.major ?? false, loc + ".major") ? 1 : 0;
+            const mz = v.minZoom === undefined ? 1 : number(v.minZoom, loc + ".minZoom", 1, 16);
+            v = mz > 1 ? [...xy, ...offset, maj, mz] : [...xy, ...offset, ...(maj ? [1] : [])];
           } else v = [...xy, v.angle ?? 0, v.size ?? 18, ...(Object.hasOwn(v, "kind") ? [v.kind] : [])];
         }
-        list(v, loc, 4, 5);
+        list(v, loc, 4, town ? 6 : 5);
         point(v.slice(0, 2), loc);
         number(v[2], loc, -1400, 1400);
         number(v[3], loc, town ? -960 : 0.1, 960);
-        if (v.length === 5)
+        if (v.length >= 5)
           expect(
             town
               ? [0, 1].includes(v[4])
-              : ["river", "sea", "range", "forest", "polity", "arm", "nebula", "region", "plain"].includes(v[4]),
+              : ["river", "sea", "range", "forest", "polity", "arm", "nebula", "region", "plain", "tier", "chamber"].includes(v[4]),
             loc,
             "invalid marker or title type",
           );
+        if (town && v.length === 6) number(v[5], loc + "[5]", 1, 16);
       }
       places[key][name] = v;
     }

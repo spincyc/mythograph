@@ -120,23 +120,26 @@ const AtlasTerrain = ((base) => {
       return pts.map(([x, y]) => [Math.min(x1, Math.max(x0, x)), Math.min(y1, Math.max(y0, y))]);
     }
 
+    const survey = !!geo.survey;
     const coastPolys = hasCoast
-      ? land.coast.map((p) => clampToPanel(organicPoints(p, coastRand, 0.28, true, 3.2), p))
+      ? survey
+        ? land.coast.map((p) => clampToPanel(p, p))
+        : land.coast.map((p) => clampToPanel(organicPoints(p, coastRand, 0.28, true, 3.2), p))
       : [];
     const coastBoxes = coastPolys.map(polyBox);
     const coastPath = hasCoast
-      ? coastPolys.map((p) => smoothPolyPath(p, true)).join("")
+      ? coastPolys.map((p) => (survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("")
       : "M-100,-100H1500V1060H-100Z";
 
     const lakeRand = random(5113);
-    const lakePolys = land.lakes.map((p) => organicPoints(p, lakeRand, 0.22, true, 3.2));
+    const lakePolys = survey ? land.lakes : land.lakes.map((p) => organicPoints(p, lakeRand, 0.22, true, 3.2));
     const lakeBoxes = lakePolys.map(polyBox);
-    const lakePath = lakePolys.map((p) => smoothPolyPath(p, true)).join("");
+    const lakePath = lakePolys.map((p) => (survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("");
 
     const riverRand = random(6197);
     const riverGeoms = land.rivers.map((raw) => {
-      const pts = organicPoints(raw, riverRand, 0.16, false, 3.4);
-      if (pts.length >= 2 && hasCoast) {
+      const pts = survey ? raw.slice() : organicPoints(raw, riverRand, 0.16, false, 3.4);
+      if (!survey && pts.length >= 2 && hasCoast) {
         const end = pts[pts.length - 1], prev = pts[pts.length - 2];
         if (insideAny(coastPolys, coastBoxes, end[0], end[1])) {
           const snapped = snapEndpoint(end, prev, coastPolys, coastBoxes, lakePolys, lakeBoxes);
@@ -149,27 +152,48 @@ const AtlasTerrain = ((base) => {
     });
 
     const forestRand = random(37);
-    const forestPolys = land.forests.map((p) => organicPoints(p, forestRand, 0.24, true, 3.8));
+    const forestPolys = survey ? land.forests : land.forests.map((p) => organicPoints(p, forestRand, 0.24, true, 3.8));
     const forestBoxes = forestPolys.map(polyBox);
 
-    // Smooth curved Catmull-Rom boundaries (replaces straight polygonal M...L... lines!).
+    const blockGeoms = (land.blocks || []).map((b) => ({
+      ...b,
+      d: pointsToPath(b.points, true),
+      box: polyBox(b.points),
+    }));
+
+    // Smooth curved Catmull-Rom boundaries (or crisp straight polylines on survey maps).
     const boundaryCurves = (geo.boundaries || []).map(boundaryCurve).filter((b) => b.cubics.length);
 
-    // Smooth curved Catmull-Rom cartographic roads (progressively revealed when zooming in!).
+    // Cartographic roads: smooth cubic splines for fantasy trails, crisp straight surveyed polylines for urban streets/rails/canals.
+    const urbanRoadSet = new Set(["avenue", "street", "lane", "rail", "tram", "canal"]);
     const roadGeoms = (land.roads || []).map((r) => {
-      const cubics = catmullRomCubics(r.points, false, 0.5);
-      const samples = sampleCubics(cubics, 8);
-      const mid = samples.length ? samples[Math.floor(samples.length / 2)] : null;
-      let angle = mid ? (Math.atan2(mid.ty, mid.tx) * 180) / Math.PI : 0;
+      const kind = r.kind || "road";
+      const straight = survey || urbanRoadSet.has(kind);
+      const cubics = straight ? [] : catmullRomCubics(r.points, false, 0.5);
+      let midPt = null, angle = 0;
+      if (straight) {
+        const pts = r.points;
+        const mi = Math.floor(pts.length / 2);
+        const a = pts[Math.max(0, mi - 1)], b = pts[Math.min(pts.length - 1, mi)];
+        midPt = [(a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5];
+        angle = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+      } else {
+        const samples = sampleCubics(cubics, 8);
+        const mid = samples.length ? samples[Math.floor(samples.length / 2)] : null;
+        midPt = mid ? [mid.x, mid.y] : null;
+        angle = mid ? (Math.atan2(mid.ty, mid.tx) * 180) / Math.PI : 0;
+      }
       if (angle > 90) angle -= 180;
       else if (angle < -90) angle += 180;
       return {
         name: r.name || "",
-        kind: r.kind || "road",
+        kind,
         minZoom: r.minZoom ?? 1.8,
+        straight,
+        points: r.points,
         cubics,
-        d: cubicsToPath(cubics, false),
-        midPt: mid ? [mid.x, mid.y] : null,
+        d: straight ? pointsToPath(r.points, false) : cubicsToPath(cubics, false),
+        midPt,
         angle,
       };
     });
@@ -246,7 +270,7 @@ const AtlasTerrain = ((base) => {
     }
     peaks.sort((a, b) => a[1] - b[1]);
 
-    // Multi-LOD tree stamping tested against actual organic forest polygons minus lakes & outside coast.
+    // Multi-LOD tree stamping (skipped on surveyed urban maps so city parks render cleanly).
     // Each tree: [x, y, size, kind, lod]
     const treeRand = random(3803);
     const treeMult = Math.sqrt(scale);
@@ -263,25 +287,27 @@ const AtlasTerrain = ((base) => {
       trees.push([tx, ty, sz, kind, lod]);
     }
 
-    for (let fi = 0; fi < forestPolys.length; fi++) {
-      const poly = forestPolys[fi], box = forestBoxes[fi];
-      for (let y = box[1]; y < box[3]; y += stepY) {
-        for (let x = box[0]; x < box[2]; x += stepX) {
-          const tx = x + treeRand() * stepX * 1.1;
-          const ty = y + treeRand() * stepY * 0.92;
-          if (treeRand() >= 0.14) {
-            pushTree(tx, ty, (0.48 + treeRand() * 0.5) * treeMult, Math.floor(treeRand() * 8), 0, poly, box);
-          }
-          // LOD 1 understory infill tree revealed when zoomed in!
-          if (treeRand() < 0.65) {
-            const ux = x + (0.45 + treeRand() * 0.8) * stepX;
-            const uy = y + (0.45 + treeRand() * 0.8) * stepY;
-            pushTree(ux, uy, (0.4 + treeRand() * 0.42) * treeMult, Math.floor(treeRand() * 8), 1, poly, box);
+    if (!survey) {
+      for (let fi = 0; fi < forestPolys.length; fi++) {
+        const poly = forestPolys[fi], box = forestBoxes[fi];
+        for (let y = box[1]; y < box[3]; y += stepY) {
+          for (let x = box[0]; x < box[2]; x += stepX) {
+            const tx = x + treeRand() * stepX * 1.1;
+            const ty = y + treeRand() * stepY * 0.92;
+            if (treeRand() >= 0.14) {
+              pushTree(tx, ty, (0.48 + treeRand() * 0.5) * treeMult, Math.floor(treeRand() * 8), 0, poly, box);
+            }
+            // LOD 1 understory infill tree revealed when zoomed in!
+            if (treeRand() < 0.65) {
+              const ux = x + (0.45 + treeRand() * 0.8) * stepX;
+              const uy = y + (0.45 + treeRand() * 0.8) * stepY;
+              pushTree(ux, uy, (0.4 + treeRand() * 0.42) * treeMult, Math.floor(treeRand() * 8), 1, poly, box);
+            }
           }
         }
       }
+      trees.sort((a, b) => a[1] - b[1]);
     }
-    trees.sort((a, b) => a[1] - b[1]);
 
     // Culled ocean waves (strictly in open sea outside coast buffer, 0 on inland maps).
     const waveRand = random(1091);
@@ -296,19 +322,22 @@ const AtlasTerrain = ((base) => {
       }
     }
 
-    // Culled grass tufts (strictly on open plains inside coast, outside lakes/forests).
+    // Culled grass tufts (skipped on surveyed urban maps so streets & city blocks stay crisp).
     const grassRand = random(2083);
     const grass = [];
-    for (let i = 0; i < 1400; i++) {
-      const gx = grassRand() * 1370 + 15, gy = grassRand() * 930 + 15;
-      const gs = 0.22 + grassRand() * 0.52;
-      if (hasCoast && !insideAny(coastPolys, coastBoxes, gx, gy)) continue;
-      if (insideAny(lakePolys, lakeBoxes, gx, gy)) continue;
-      if (insideAny(forestPolys, forestBoxes, gx, gy)) continue;
-      grass.push([gx, gy, gs]);
+    if (!survey) {
+      for (let i = 0; i < 1400; i++) {
+        const gx = grassRand() * 1370 + 15, gy = grassRand() * 930 + 15;
+        const gs = 0.22 + grassRand() * 0.52;
+        if (hasCoast && !insideAny(coastPolys, coastBoxes, gx, gy)) continue;
+        if (insideAny(lakePolys, lakeBoxes, gx, gy)) continue;
+        if (insideAny(forestPolys, forestBoxes, gx, gy)) continue;
+        grass.push([gx, gy, gs]);
+      }
     }
 
     return {
+      survey,
       hasCoast,
       coastPolys,
       coastBoxes,
@@ -319,6 +348,7 @@ const AtlasTerrain = ((base) => {
       riverGeoms,
       forestPolys,
       forestBoxes,
+      blockGeoms,
       boundaryCurves,
       roadGeoms,
       peaks,
@@ -354,15 +384,20 @@ const AtlasTerrain = ((base) => {
     return d;
   }
 
-  function definitions(c, assets, symbols, coastPath, panels) {
+  function definitions(c, assets, symbols, coastPath, panels, hasBlocks) {
     const fade = c.fade || "#6a4726";
     const cells = panelCells(panels);
     const panelClips = cells ? cells.map((box, i) => `<clipPath id="panel${i}">${rect(...box)}</clipPath>`).join("") : "";
+    const blockDefs = hasBlocks
+      ? `<pattern id="blkDiag" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 3.5H7" stroke="${c.pen}" stroke-width=".55" opacity="${c.ink ? 0.22 : 0.14}"/></pattern>` +
+        `<pattern id="blkCross" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0L7 7M7 0L0 7" stroke="${c.pen}" stroke-width=".45" opacity="${c.ink ? 0.2 : 0.13}"/></pattern>` +
+        `<pattern id="blkHoriz" width="7" height="5" patternUnits="userSpaceOnUse"><path d="M0 2.5H7" stroke="${c.pen}" stroke-width=".5" opacity="${c.ink ? 0.2 : 0.13}"/></pattern>`
+      : "";
     return `<defs>
       ${symbols}
       ${path(coastPath, 'id="land"')}
       <clipPath id="clipLand"><use href="#land"/></clipPath>
-      ${panelClips}
+      ${panelClips}${blockDefs}
       <radialGradient id="landTint"><stop stop-color="${c.landCenter}"/><stop offset=".78" stop-color="${c.landMiddle}"/><stop offset="1" stop-color="${c.landEdge}"/></radialGradient>
       <radialGradient id="ocean" cx=".47" cy=".45" r=".76"><stop stop-color="${c.oceanCenter}"/><stop offset="1" stop-color="${c.oceanEdge}"/></radialGradient>
       <radialGradient id="fade"><stop offset=".68" stop-color="${fade}" stop-opacity="0"/><stop offset="1" stop-color="${fade}" stop-opacity=".26"/></radialGradient>
@@ -455,15 +490,73 @@ const AtlasTerrain = ((base) => {
     return body;
   }
 
+  function blocksMarkup(c, geom) {
+    if (!geom.blockGeoms?.length) return "";
+    let out = "";
+    for (const b of geom.blockGeoms) {
+      if (b.minZoom > 1.5) continue;
+      const fill =
+        b.kind === "civic"
+          ? c.ink
+            ? "#d4d4d4"
+            : c.shadow || c.trim
+          : b.kind === "cemetery"
+            ? c.ink
+              ? "#efefef"
+              : c.forest
+            : c.ink
+              ? "#f3f3f3"
+              : c.wash || c.landEdge;
+      const fillOp = b.kind === "civic" ? (c.ink ? 0.9 : 0.44) : b.kind === "cemetery" ? 0.22 : c.ink ? 0.85 : 0.24;
+      const stroke = b.kind === "civic" ? c.pen : c.trim;
+      const sw = b.kind === "civic" ? 0.7 : 0.45;
+      out += path(b.d, `fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}" stroke-opacity="${b.kind === "civic" ? 0.72 : 0.35}"`);
+      if (b.hatch && b.hatch !== "none") {
+        const pat = b.hatch === "cross" ? "blkCross" : b.hatch === "horizontal" ? "blkHoriz" : "blkDiag";
+        out += path(b.d, `fill="url(#${pat})" stroke="none"`);
+      }
+    }
+    return out;
+  }
+
   function roadsMarkup(c, geom) {
     if (!geom.roadGeoms.length) return "";
+    let out = "";
     const hw = geom.roadGeoms.filter((r) => r.kind === "highway").map((r) => r.d).join("");
-    if (!hw) return "";
-    return group(
-      'fill="none" stroke-linecap="round" stroke-linejoin="round"',
-      path(hw, `stroke="${c.paper}" stroke-width="2.1" opacity=".42"`) +
-        path(hw, `stroke="${c.trim}" stroke-width=".95" stroke-dasharray="4 3" opacity=".48"`),
-    );
+    if (hw) {
+      out +=
+        path(hw, `stroke="${c.paper}" stroke-width="2.1" opacity=".42"`) +
+        path(hw, `stroke="${c.trim}" stroke-width=".95" stroke-dasharray="4 3" opacity=".48"`);
+    }
+    const canals = geom.roadGeoms.filter((r) => r.kind === "canal").map((r) => r.d).join("");
+    if (canals) {
+      out +=
+        path(canals, `stroke="${c.water}" stroke-width="2.6" opacity=".88"`) +
+        path(canals, `stroke="${c.ink ? "#ffffff" : c.sea}" stroke-width="1.25"`);
+    }
+    const avenues = geom.roadGeoms.filter((r) => r.kind === "avenue").map((r) => r.d).join("");
+    if (avenues) {
+      out +=
+        path(avenues, `stroke="${c.pen}" stroke-width="2.15" opacity="${c.ink ? 0.72 : 0.56}"`) +
+        path(avenues, `stroke="${c.ink ? "#ffffff" : c.paper}" stroke-width="1.15"`);
+    }
+    const streets = geom.roadGeoms.filter((r) => r.kind === "street" && r.minZoom <= 2.2).map((r) => r.d).join("");
+    if (streets) {
+      out +=
+        path(streets, `stroke="${c.pen}" stroke-width="1.05" opacity="${c.ink ? 0.48 : 0.38}"`) +
+        path(streets, `stroke="${c.ink ? "#ffffff" : c.paper}" stroke-width=".45" opacity=".75"`);
+    }
+    const trams = geom.roadGeoms.filter((r) => r.kind === "tram" && r.minZoom <= 2.0).map((r) => r.d).join("");
+    if (trams) {
+      out += path(trams, `stroke="${c.ink ? c.pen : c.water}" stroke-width=".75" stroke-dasharray="3 2.5" opacity=".68"`);
+    }
+    const rails = geom.roadGeoms.filter((r) => r.kind === "rail").map((r) => r.d).join("");
+    if (rails) {
+      out +=
+        path(rails, `stroke="${c.pen}" stroke-width="1.05" opacity=".82"`) +
+        path(rails, `stroke="${c.pen}" stroke-width="2.8" stroke-dasharray="1 4.2" opacity=".62"`);
+    }
+    return out ? group('fill="none" stroke-linecap="round" stroke-linejoin="round"', out) : "";
   }
 
   function mainland(c, data, geom) {
@@ -479,9 +572,14 @@ const AtlasTerrain = ((base) => {
     if (layers.grass && geom.grass.length) {
       body += path(grassBatchPath(geom.grass), `fill="none" stroke="${c.green}" stroke-width=".55" opacity=".46"`);
     }
+    if (geom.blockGeoms?.length) body += blocksMarkup(c, geom);
     if (layers.forest && geom.forestPolys.length) {
-      const fPath = geom.forestPolys.map((p) => smoothPolyPath(p, true)).join("");
-      if (c.modern) {
+      const fPath = geom.forestPolys.map((p) => (geom.survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("");
+      if (geom.survey) {
+        body +=
+          path(fPath, `fill="${c.ink ? "#eaeaea" : c.forest}" opacity="${c.ink ? 0.72 : 0.38}"`) +
+          path(fPath, `fill="none" stroke="${c.ink ? c.pen : c.green}" stroke-width=".7" opacity=".65" stroke-linejoin="round"`);
+      } else if (c.modern) {
         body +=
           path(fPath, `fill="${c.forest}" opacity=".24"`) +
           path(fPath, `fill="none" stroke="${c.forest}" stroke-width="4.5" opacity=".16" stroke-linejoin="round"`);
@@ -515,7 +613,7 @@ const AtlasTerrain = ((base) => {
     const { layers, weights } = c;
     const geom = precomputed || prepare(data);
 
-    let body = definitions(c, assets, symbols, geom.coastPath, geo.panels);
+    let body = definitions(c, assets, symbols, geom.coastPath, geo.panels, !!(geom.blockGeoms && geom.blockGeoms.length));
     let surface = ocean(c, geo, geom) + shoreline(c, geom) + mainland(c, data, geom);
     if (layers.boundaries && geom.boundaryCurves.length) {
       let bPaths = "";
