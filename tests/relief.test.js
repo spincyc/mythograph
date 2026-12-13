@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+const { createHash } = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
@@ -7,6 +8,10 @@ const land = require("../data/urth/land.json");
 
 const root = path.join(__dirname, "..");
 const stock = fs.readFileSync(path.join(root, "assets/urth.jpg"));
+// Keep failures small. A byte-by-byte assertion diff for a multi-megabyte
+// Buffer can exhaust a CI runner before it reports the mismatch.
+const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const stockHash = sha256(stock);
 const offline = { python: "no-python-for-this-test" };
 const missingPython = /Install requirements\.txt and set PYTHON/;
 
@@ -23,7 +28,7 @@ function fixture(t) {
 
 test("flat land needs no raster, and vector layers do not invalidate terrain", () => {
   assert.equal(getRelief({ ridges: [], rivers: [] }, offline), null);
-  assert.deepEqual(getRelief({ rivers: land.rivers, ridges: land.ridges }, offline), stock);
+  assert.equal(sha256(getRelief({ rivers: land.rivers, ridges: land.ridges }, offline)), stockHash);
 });
 
 test("cached relief requires matching geometry, renderer and JPEG bytes", (t) => {
@@ -33,7 +38,7 @@ test("cached relief requires matching geometry, renderer and JPEG bytes", (t) =>
   fs.writeFileSync(image, stock.subarray(0, 32));
   assert.throws(() => render(land, offline), missingPython);
   fs.writeFileSync(image, stock);
-  assert.deepEqual(render(land, offline), stock);
+  assert.equal(sha256(render(land, offline)), stockHash);
   for (const layer of ["ridges", "rivers"]) {
     const changed = structuredClone(land);
     changed[layer][0][0][0] += 1;
@@ -54,18 +59,24 @@ test(
     skip: !process.env.PYTHON && "Set PYTHON to an interpreter with requirements.txt installed",
   },
   (t) => {
+    // The reference JPEG was rendered with NumPy's x86-64-v3 math kernels.
+    // Avoid different rounding on runners that also support AVX-512.
+    if (process.arch === "x64" && !Object.hasOwn(process.env, "NPY_DISABLE_CPU_FEATURES")) {
+      process.env.NPY_DISABLE_CPU_FEATURES = "X86_V4,AVX512_ICL,AVX512_SPR";
+      t.after(() => delete process.env.NPY_DISABLE_CPU_FEATURES);
+    }
     const { dir, render } = fixture(t);
     const cacheDir = path.join(dir, "generated");
     const bytes = render(land, { cacheDir });
-    assert.deepEqual(bytes, stock);
-    assert.deepEqual(render(land, { cacheDir, ...offline }), bytes);
+    assert.equal(sha256(bytes), stockHash);
+    assert.equal(sha256(render(land, { cacheDir, ...offline })), stockHash);
     const file = fs.readdirSync(cacheDir).find((file) => file.endsWith(".jpg"));
     fs.writeFileSync(path.join(cacheDir, file), "corrupt");
     assert.throws(() => render(land, { cacheDir, ...offline }), missingPython);
     fs.writeFileSync(path.join(dir, "assets/urth.jpg"), stock);
     assert.throws(() => render(land, { cacheDir, rebuild: true, ...offline }), missingPython);
-    assert.deepEqual(render(land, { cacheDir, rebuild: true }), bytes);
+    assert.equal(sha256(render(land, { cacheDir, rebuild: true })), stockHash);
     fs.unlinkSync(path.join(dir, "assets/urth.jpg"));
-    assert.deepEqual(render(land, { cacheDir, ...offline }), bytes);
+    assert.equal(sha256(render(land, { cacheDir, ...offline })), stockHash);
   },
 );
