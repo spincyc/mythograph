@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Banished Lands · The Faithful and the Fallen</title>
+<title>The Fantasy Atlas</title>
 <style>/* STYLES */</style>
 </head>
 <body>
@@ -13,6 +13,7 @@
       <path d="M10 10l28 28M38 10L10 38"/><path d="M24 1l4.5 18.5L47 24l-18.5 4.5L24 47l-4.5-18.5L1 24l18.5-4.5Z" fill="#173534"/></g>
     <path d="M24 1v23l4.5-4.5ZM47 24H24l4.5 4.5ZM24 47V24l-4.5 4.5ZM1 24h23l-4.5-4.5Z" fill="currentColor"/>
   </symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
   <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
   <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-5-4-10-2v14q6-2 10 2 4-4 10-2V4q-5-2-10 2v14"/></symbol>
   <symbol id="fit" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
@@ -21,14 +22,28 @@
   <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
   <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
 </svg>
-<header>
-  <svg class="brand" aria-hidden="true"><use href="#compass"/></svg>
-  <h1>The Banished Lands</h1>
-  <div class="series">The Faithful and the Fallen</div>
+<div id="library">
+  <div class="library-top"><svg aria-hidden="true"><use href="#compass"/></svg>The Fantasy Atlas<span id="total"></span><button id="searchAll"><svg><use href="#search"/></svg>Search</button></div>
+  <div class="library-body">
+    <div class="kicker">The map collection</div>
+    <div class="library-heading">
+      <h1>Choose a world</h1>
+      <div id="categories" aria-label="Filter collection">
+        <button aria-pressed="true">All worlds</button><button aria-pressed="false">Fantasy</button><button aria-pressed="false">Science fantasy</button>
+      </div>
+    </div>
+    <div id="shelves"></div>
+  </div>
+</div>
+<header hidden>
+  <button id="back" title="Return to library" aria-label="Return to library"><svg class="brand" aria-hidden="true"><use href="#compass"/></svg>Library</button>
+  <h1 id="realm"></h1>
+  <div class="series"></div>
+  <button id="searchWorld" aria-label="Search this collection"><svg><use href="#search"/></svg><span>Search</span></button>
   <button id="guide" aria-label="Atlas notes"><svg><use href="#book"/></svg><span>Atlas notes</span></button>
   <button id="export"><svg><use href="#download"/></svg>Export<span> map</span></button>
 </header>
-<main>
+<main hidden>
   <aside>
     <section class="geography">
       <h2>Map style</h2>
@@ -38,19 +53,32 @@
     </section>
     <section id="travel">
       <div class="row"><h2>Journeys</h2><button id="clear" class="quiet" hidden>Clear routes</button></div>
+      <div id="sequence" hidden><label for="saga">Series</label><select id="saga"></select></div>
       <div id="books"></div>
       <p id="warning">Choose a book to see its travelers. Routes and notes contain spoilers through that volume.</p>
       <div id="picker" hidden>
         <div class="row"><label for="person">Traveler or group</label><button class="quiet" id="compare">+ Compare</button></div>
+        <div class="types" id="types">
+          <button data-kind="all">All</button><button data-kind="people">Individuals</button><button data-kind="groups">Groups</button>
+        </div>
         <select id="person"></select>
         <div id="extra" hidden><label for="other">Compare with</label><select id="other"></select></div>
       </div>
     </section>
+    <section id="progress" hidden>
+      <div class="row"><h2 id="currentStop">Journey</h2><button id="whole" class="quiet">Full route</button></div>
+      <div class="timeline">
+        <button id="prev" aria-label="Previous stop">‹</button><input id="step" type="range" aria-label="Journey progress" min="1" value="1">
+        <button id="next" aria-label="Next stop">›</button>
+      </div>
+      <div id="place" aria-live="polite"></div>
+    </section>
+    <div id="follow" hidden></div>
     <section id="record" hidden></section>
     <section id="key">
       <h2>Map key</h2>
-      <div class="key-row"><span class="keep">♜</span>Major stronghold</div>
-      <div class="key-row"><span class="dot"></span>Settlement or landmark</div>
+      <div class="key-row"><span class="keep">♜</span><span id="major">Major stronghold</span></div>
+      <div class="key-row"><span class="dot"></span><span id="minor">Settlement or landmark</span></div>
       <div class="key-row"><span class="est">A</span>Approximate stop</div>
       <div class="key-row"><span class="dash"></span>Estimated connection</div>
     </section>
@@ -61,6 +89,11 @@
         <img id="base" draggable="false" alt="Map of the Banished Lands">
         <svg id="overlay" viewBox="0 0 1400 960" aria-hidden="true"></svg>
       </div>
+    </div>
+    <div id="callout" hidden>
+      <button id="hideVisit" aria-label="Close visits"><svg><use href="#cross"/></svg></button>
+      <h4 id="visitName"></h4>
+      <div id="visits"></div>
     </div>
     <div class="toolbar">
       <div id="legend"></div>
@@ -73,15 +106,24 @@
     </div>
   </div>
 </main>
+<dialog id="finder" aria-labelledby="findHeading">
+  <button class="close" aria-label="Close search"><svg><use href="#cross"/></svg></button>
+  <h3 id="findHeading">Search the atlas</h3>
+  <p id="findNote">Results may contain spoilers.</p>
+  <input type="search" autocomplete="off" id="query" aria-label="Search books, travelers, groups and places" placeholder="Book, traveler, group or place" autofocus>
+  <div id="matches"></div>
+</dialog>
 <dialog id="info">
   <button class="close" aria-label="Close notes"><svg><use href="#cross"/></svg></button>
   <h3>Atlas notes</h3>
-  <p>An unofficial reader’s atlas of John Gwynne’s four novels. Drag to pan and scroll or pinch to zoom. With the map focused, use the arrow keys, + and −. Home fits the current selection.</p>
+  <p>An unofficial reader’s atlas. Choose a world from the library and a region or book from the sidebar. Drag to pan and scroll or pinch to zoom. With the map focused, use the arrow keys, + and −. Home fits the current selection.</p>
   <h4>Reading a journey</h4>
-  <p>Pick a book and a traveler. Click a stop to revisit the scene on the map. A letter always identifies the same place in the selected routes. Repeated letters mark return visits.</p>
-  <p>Solid badges identify printed landmarks. Open, dashed badges indicate estimated locations, including regional sightings. Lines connect reported stops in story order. Their geometry is illustrative. One pin means only one location was documented.</p>
+  <p>Pick a book and a traveler. Click a stop to revisit the scene on the map, or tap a letter on the map to see recorded visits. Use the slider to reveal one leg at a time. A letter always identifies the same place in the selected routes. Repeated letters mark return visits.</p>
+  <p>Use the book links under a journey to follow a traveler between volumes. Solid badges identify mapped landmarks. Open, dashed badges indicate estimated locations, including regional sightings. Lines connect reported stops in story order. Their geometry is illustrative. One pin means only one location was documented.</p>
   <h4>Geography and sources</h4>
-  <p>Geography follows the relative positions in Fred van Deelen’s <a href="https://cdn.waterstones.com/special/pdf/9780230758469.pdf#page=8" target="_blank" rel="noopener">map in the Tor preview of <i>Valour</i></a>. Coast detail, terrain heights, forests and route bends are interpretations. The world extends beyond the northern and eastern edges.</p>
+  <p id="geoNote"></p>
+  <div id="geoLinks"></div>
+  <p>Terrain heights, small-scale coastline detail and route bends are illustrative. A group roster includes participants who may join or leave along the way.</p>
   <p>Chapter summaries, reviews and publisher previews vary in detail. This collection covers documented journeys and selected companions, with gaps for some characters and intermediate stops. Notes and references accompany each selection. Source links may reveal later events.</p>
   <div id="limits"></div>
 </dialog>
@@ -89,6 +131,9 @@
   <button class="close" aria-label="Close export"><svg><use href="#cross"/></svg></button>
   <h3>Export map</h3>
   <p id="description"></p>
+  <div id="partial" hidden><label for="scope">Progress</label><select id="scope">
+    <option value="part">Through the current stop</option><option value="all">Complete itinerary</option>
+  </select></div>
   <label for="framing">Area to include</label><select id="framing"></select>
   <label for="format">Image format</label>
   <select id="format">
