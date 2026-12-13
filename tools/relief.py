@@ -6,6 +6,7 @@ JPEG to land and draws the rivers, forests and labels above it.
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -34,6 +35,9 @@ def distance(lines):
     draw = ImageDraw.Draw(mask)
     for line in lines:
         draw.line([(x + PAD, y + PAD) for x, y in line], fill=0)
+    # With no pixels to measure from, EDT would invent a feature near (0, 0).
+    if mask.getextrema()[0] == 1:
+        return np.full(mask.size[::-1], WIDTH + HEIGHT, dtype=np.float32)
     return distance_transform_edt(mask).astype(np.float32)
 
 
@@ -151,14 +155,19 @@ def paint(z, strength, rng):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("data", type=Path)
-    parser.add_argument("output", type=Path)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Omit both paths to read JSON on stdin and write JPEG to stdout.",
+    )
+    parser.add_argument("data", type=Path, nargs="?")
+    parser.add_argument("output", type=Path, nargs="?")
     args = parser.parse_args()
+    if bool(args.data) != bool(args.output):
+        parser.error("supply both paths or neither")
     rng = np.random.default_rng(2026)
-    data = json.loads(args.data.read_text(encoding="utf-8"))
+    data = json.loads(args.data.read_bytes()) if args.data else json.load(sys.stdin.buffer)
     image = paint(*terrain(data, rng), rng)
-    image.save(args.output, "JPEG", optimize=True, quality=79)
+    image.save(args.output or sys.stdout.buffer, "JPEG", optimize=True, quality=79)
 
 
 if __name__ == "__main__":

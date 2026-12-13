@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "sound",
+  "name": "The Glass Sound",
+  "category": "Coastal charts",
+  "title": "The Lantern Voyage",
+  "author": "Atlas example",
+  "preview": [300,185,730,420],
+  "anchors": {
+    "west": [388,376], "east": [871,478], "light": [744,691],
+    "shoal": [620,482]
+  },
+  "geography": {
+    "compass": [627,144], "cartouche": [285,756],
+    "ships": [[1250,760,0.8]],
+    "note": "The two headlands guard a shallow channel. The ferry passes the shoal to the south."
+  },
+  "land": ["shores.json", { "forests": [[[160,313],[290,231],[355,312],[282,414],[196,417]]] }],
+  "places": [
+    { "settlements": {
+      "Ember Quay": {"at":"west", "major":true, "offset":[0,-22]},
+      "Salt Gate": {"at":"east", "major":true, "offset":[5,-19]},
+      "Last Light": "light"
+    }},
+    { "titles": {
+        "Glass Sound": {"at":[627,343], "angle":-17, "size":25, "kind":"sea"},
+        "Marsh Wood": {"at":[260,335],"kind":"forest"}
+      },
+      "regions":{"West headland":[100,110,456,424], "East headland":[765,181,549,485]}
+    }
+  ],
+  "passages":[{"from":"Ember Quay","to":"Salt Gate","via":[[463,455],"shoal",[709,512]]}],
+  "books":[
+    { "title":"The Crossing",
+      "routes":[
+        {"name":"Marin","stops":["Ember Quay","Salt Gate","Last Light"]},
+        {"name":"Eda","stops":["Ember Quay","Salt Gate","Ember Quay"]},
+        {"name":"Ferry crew","members":["Marin","Eda"],"stops":["Ember Quay","Salt Gate"]}
+      ]
+    }
+  ]
+}

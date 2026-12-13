@@ -1,12 +1,15 @@
 const Journeys = ((map) => {
   const { round, coords, circle, path, group, rect, text, world } = map;
-  const colors = ["#a8202e", "#164bba", "#6a238c"];
   const letter = (i) => (i >= 26 ? letter(Math.floor(i / 26) - 1) : "") + String.fromCharCode(65 + (i % 26));
-  const estimated = (data, name) => !!data.geography.allEstimated || name in data.places.estimates;
-  const color = (i, c) =>
-    c.dark ? ["#ffc667", "#51dad9"][i] : c.ink ? ["#050505", "#4a4a4a", "#707070"][i] : colors[i];
+  const estimated = (data, name) =>
+    !!data.geography.allEstimated || Object.hasOwn(data.places.estimates, name);
+  const color = (i, c) => c.routes[i % c.routes.length];
   function position(data, name) {
-    const p = data.places.settlements[name] || data.places.estimates[name];
+    const p = Object.hasOwn(data.places.settlements, name)
+      ? data.places.settlements[name]
+      : Object.hasOwn(data.places.estimates, name)
+        ? data.places.estimates[name]
+        : null;
     if (!p) throw new Error("Unknown stop " + name);
     return p.slice(0, 2);
   }
@@ -37,13 +40,14 @@ const Journeys = ((map) => {
       );
       if (panel) return panel;
     }
-    const local = data.id === "malazan" && Math.max(w, h) < 85;
-    const pad = Math.max(local ? 14 : 36, Math.max(w, h) * 0.095);
-    const width = Math.min(1400, Math.max(local ? 74 : 176, w + pad * 2, (h + pad * 2) * 1.1));
-    const height = Math.min(960, Math.max(local ? 52 : 120, h + pad * 2, width * 0.58));
+    const local = data.layout.local;
+    const framing = local && Math.max(w, h) < local.below ? local : data.layout;
+    const pad = Math.max(framing.padding, Math.max(w, h) * 0.095);
+    const width = Math.min(world[2], Math.max(framing.minWidth, w + pad * 2, (h + pad * 2) * 1.1));
+    const height = Math.min(world[3], Math.max(framing.minHeight, h + pad * 2, width * 0.58));
     return [
-      Math.min(1400 - width, Math.max(0, left + (w - width) / 2)),
-      Math.min(960 - height, Math.max(0, top + (h - height) / 2)),
+      Math.min(world[2] - width, Math.max(0, left + (w - width) / 2)),
+      Math.min(world[3] - height, Math.max(0, top + (h - height) / 2)),
       width,
       height,
     ].map(round);
@@ -62,7 +66,7 @@ const Journeys = ((map) => {
   }
   // Reserve the town labels first, then search outwards for a free badge position.
   function markers(data, names, unit, c, selection, allNames) {
-    const r = 9.3 * unit,
+    const r = data.journeys.badgeRadius * unit,
       blocked = [];
     const labelScale = Math.min(1, unit + 0.16);
     for (const [name, [x, y, dx, dy, fort]] of Object.entries(data.places.settlements)) {
@@ -132,11 +136,10 @@ const Journeys = ((map) => {
           chosen = i === activeRoute && index + 1 === active;
         if (!chosen && (seen.has(d) || seen.has(smooth([...points].reverse())))) return;
         seen.add(d);
-        const offset = routes.length > 1 ? (i - (routes.length - 1) / 2) * 3.6 * unit : 0;
+        const offset = routes.length > 1 ? (i - (routes.length - 1) / 2) * data.journeys.offset * unit : 0;
         const style = `fill="none" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 ${offset})"`;
-        const width = (chosen ? 4.6 : 3.2) * unit;
-        const dash = [8, 3, 1.5][i] * unit,
-          gap = [4, 4, 5][i] * unit;
+        const width = (chosen ? data.journeys.selectedWidth : data.journeys.width) * unit;
+        const [dash, gap] = data.journeys.dashes[i % data.journeys.dashes.length].map((n) => n * unit);
         const trace =
           path(d, `stroke="${c.dark ? c.paper : "white"}" stroke-width="${width + 2 * unit}" opacity=".93"`) +
           path(d, `stroke="${color(i, c)}" stroke-width="${width}" stroke-dasharray="${dash} ${gap}"`);
@@ -160,9 +163,8 @@ const Journeys = ((map) => {
     }
     return rows;
   }
-  function caption(data, box, c, title, routes) {
-    const [x, y, w, h] = box,
-      names = keys(routes);
+  function caption(data, box, c, title, routes, names) {
+    const [x, y, w, h] = box;
     let body =
       text(title, 25, 36, Math.min(25, Math.floor(990 / title.length)), 'font-weight="700"') +
       text(data.name.toUpperCase(), 975, 33, 13, 'text-anchor="end" letter-spacing="2.4"');
@@ -196,14 +198,14 @@ const Journeys = ((map) => {
       ),
     };
   }
-  function sheet(data, p, box, title, routes = [], size = 8400) {
+  function sheet(data, p, box, title, routes = [], size = 8400, names = keys(routes)) {
     const unit = Math.min(1.12, Math.max(0.078, Math.max(box[2], box[3]) / 1100));
-    const { linework, badges } = overlay(data, routes, p.c, unit);
+    const { linework, badges } = overlay(data, routes, p.c, unit, -1, 0, names);
     const full = box.every((n, i) => world[i] === n) && !routes.length;
-    const footer = full ? { height: 0, body: "" } : caption(data, box, p.c, title, routes);
+    const footer = full ? { height: 0, body: "" } : caption(data, box, p.c, title, routes, names);
     const print = [...box];
     print[3] += footer.height;
-    const scale = Math.min(1, (data.id === "malazan" ? 0.12 : 0.27) + box[2] / 1250);
+    const scale = Math.min(1, data.layout.printLabelBase + box[2] / 1250);
     const art = full ? p.ground + p.labels : p.terrainLayer + linework + p.labelsAt(box, scale) + badges;
     const body =
       `<defs><clipPath id="frame">${rect(...box)}</clipPath></defs>` +

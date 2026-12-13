@@ -2,6 +2,8 @@
 
 Open [atlas.html](atlas.html) in a browser. The file contains the entire reader, artwork, fonts, journey data and source index. You can copy it to another computer and use it offline. Following a reference opens an external site.
 
+To create a map, try the [small example atlas](examples/atlas.html) and follow the [map specification guide](docs/maps.md). [Style definitions](docs/styles.md) apply across maps.
+
 **Spoilers** appear when you search or select a volume. The first view of each world shows its geography with no journeys selected. The slider reveals the route in stages, but the accompanying text covers the whole book.
 
 [![Library of six fantasy settings](docs/library.jpg)](atlas.html)
@@ -64,42 +66,75 @@ tar --zstd -xf maps/banished/sheets.tar.zst -C .scratch/example \
   banished/parchment/01-malice/individuals/corban.svg
 ```
 
-## Development
+## Build your own atlas
 
-Run these commands at the repository root. Node.js 26 was used for the build. The JavaScript has no package dependencies. The reader uses browser-native SVG. It requires no server.
+Use Node.js 26 from the repository root. The JavaScript uses only Node built-ins. The stock collection, the two examples and any vector-only atlas build offline with Node alone.
 
 ```sh
+# Start with one small editable JSON map.
+node tools/build.js --spec examples/island.json --out .scratch/island.html
+
+# Add a second map and an engine that supplies a fourth style.
+node tools/build.js --spec examples/collection.json --engine examples/custom-engine --out .scratch/coast.html
+
+# Rebuild just a selection, using the stock engine.
+node tools/build.js urth sun-eater --out .scratch/science.html
+
+# Validate and rebuild the full reader.
 node tools/check.js
 node tools/build.js
 ```
 
-The checker validates coordinates, framed stops, routes, names, rosters, source indices, URL syntax and sample renders. It does not check the truth of each source. To run the offline browser tests, render backgrounds or verify archives, use Python with Playwright, Pillow, NumPy and SciPy, plus Chromium. The scripts detect the chromium executable on PATH and otherwise use Playwright's installation.
+Open the output HTML in a browser. The checked-in [example reader](examples/atlas.html) uses the second command with `--out examples/atlas.html`. Choose *The Lantern Voyage* and switch to **Indigo**. Its [style file](examples/custom-engine/styles/40-indigo.json) inherits parchment and overrides selected fields. Both maps also work with the stock engine.
+
+| To change | Edit |
+| --- | --- |
+| An individual map or its book order | Its manifest, for example [Urth](data/urth/map.json), and the JSON it references |
+| Which maps appear, and in what order | [Collection](data/collection.json) |
+| Reader title, route appearance, export sizes and framing | [Engine settings](engine/atlas.json) or a separate [override directory](examples/custom-engine/) |
+| Colors, symbols, layer visibility, typography and stroke weights | [Style definitions](engine/styles/) |
+| How an element is drawn across all maps | [Rendering modules](atlas/render/) or [journeys](atlas/journeys.js) |
+| How users explore the compiled data | [Reader](atlas/reader.js), [HTML template](atlas/index.html) and [CSS](atlas/reader.css) |
+
+See the [map specification](docs/maps.md) and [style guide](docs/styles.md) for the available fields, examples and extension points. Make changes in the sources and rebuild. Generated HTML and map downloads can be replaced by the tools.
+
+### Terrain, packaging and verification
+
+Use Python for fresh relief shading, browser checks, world images and archive verification. The tested environment uses Python 3.14 and the pinned [requirements](requirements.txt). Packaging uses Bash, GNU tar and Zstandard. Chromium on PATH takes priority over Playwright's installation.
 
 ```sh
 python3 -m venv .scratch/venv
 . .scratch/venv/bin/activate
-python -m pip install playwright pillow numpy scipy
-# Only needed without a system Chromium
+python -m pip install -r requirements.txt
+# If you don't have Chromium on PATH
 python -m playwright install chromium
+export PYTHON=python
+```
+
+The compiler checks the geometry and renderer hashes before reusing the supplied background JPEGs. Changing ridges or rivers generates fresh relief automatically in `.scratch/relief-cache/`. Changing labels, journeys or coastlines can reuse the same relief. A plain chart without rivers or ridges uses the style's paper color for the relief base. The [engine settings](docs/maps.md#engine-settings) can also select only vector styles.
+
+```sh
+# Preview the output plan before rendering thousands of files.
+node tools/export.js --plan
+node tools/export.js .scratch/sheets --spec examples/collection.json --engine examples/custom-engine
+# Build and verify a complete map package.
+tools/package.sh urth
+python tools/verify.py urth
+
+# Test the compiler, deterministic builds and rendering.
+node --test tests/*.test.js
+python tests/example.py
+python tools/smoke.py --atlas examples/atlas.html
 python tools/smoke.py
 python tools/verify.py
 ```
 
-The browser test exercises each series, volume, comparison and member controls, downloads, keyboard input, search and a mobile viewport. Verification streams the compressed archives through Zstandard and compares every SVG against a fresh render using SHA-256. Pass map IDs to verify only those sets. To rebuild an individual set, use
+The HTML builder, checker, SVG exporter, packaging and verification accept `--spec FILE`, `--engine DIR` and optional map IDs. With no IDs the full input collection is selected. The HTML builder defaults to `atlas.html`. Packaging and verification default to `maps/` and accept `--out DIR`. Use a separate output directory for a custom engine. Packaging stages one map's uncompressed sheets at a time under `.scratch/` and publishes the selected bundles together. Use a destination on the same filesystem and allow several gigabytes of temporary space for the larger sets.
 
-```sh
-# Regenerate terrain after changing rivers or ridges. Skip for a star chart.
-python tools/relief.py data/urth/land.json assets/urth.jpg
-node tools/build.js
-# Packaging uses Bash, GNU tar and zstd. It stages one world at a time in .scratch.
-PYTHON=python tools/package.sh urth
-python tools/verify.py urth
-```
+`tools/check.js` validates referenced locations, sources, rosters, geometry, crops, names and export paths, and samples every style. Assessing the accuracy of each source requires editorial review. The browser tests cover offline exploration and downloads. Verification streams each archive and compares the SHA-256 of every SVG against a fresh render. It also checks the packaged world image formats, dimensions and integrity.
 
-### Adding a world
+### Reproducibility
 
-1. Add a map ID to [data/collection.json](data/collection.json). Map sets sharing a title appear under one library card. Give each sequence a distinct series name. The ordered volume keys match exact JSON names or prefixes with zero-padded numeric suffixes.
-2. Create a matching data directory. All geography uses a 1,400 × 960 grid with the origin in the upper left. In **places.json**, settlements use horizontal and vertical coordinates, label offsets and an optional major-site flag. Estimated stops use coordinate pairs. Titles include angle, size and optional feature type. Each region is a left, top, width and height rectangle.
-3. Describe the terrain in **land.json**, and the projection, sources, uncertainty and decorative elements in **geography.json**. Use the existing [Urth](data/urth/) and [galaxy](data/sun-eater/) folders as examples. Optional **passages.json** entries add bends between anchors. Use directed passages for different return paths or names for traveler-specific exceptions. Bends never count as visits.
-4. Each book file contains a title, optional series, source URL array, coverage limits and routes. Each route has a name, ordered stops, note and zero-based source indices in `refs`. Add `members` for a group, including an empty array for an unnamed collective. Use `time` for supported chronology. Split disconnected episodes when joining them would imply a false journey. Stable traveler names allow cross-book navigation.
-5. Build the terrain if applicable, run the checker, rebuild the reader and package the new map ID. Inspect routes at several zoom levels, particularly around shared locations. Update the collection counts and browser tests when adding a library card.
+Map and book order come from explicit arrays. Map sources contain no executable code, paths to background images or style-specific drawing instructions. The compiler expands references, checks the data and attaches independent layout and style settings. Browser downloads and command-line exports share the same SVG renderer. The build embeds no local paths, timestamps or random identifiers. Procedural marks use fixed seeds. Package metadata uses sorted names, fixed modes, timestamps and ownership.
+
+Repeated builds with the same inputs and toolchain should produce identical files. Preserve array and drawing order when editing a specification. For reproducible raster pixels use the same Chromium, system fonts, Python dependencies and platform. The browser may substitute local fonts for unbundled typefaces. Archive compression can vary across Zstandard versions. The supplied JPEGs are caches derived from the specifications and can be regenerated with the terrain renderer.

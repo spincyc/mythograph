@@ -1,0 +1,140 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+const map = require("../atlas/cartography");
+const { loadStyles, slug } = require("../engine/styles");
+
+const defaults = path.join(__dirname, "../engine/styles");
+const styles = loadStyles();
+const [first] = Object.keys(styles.land);
+
+function overrides(t) {
+  const root = path.join(__dirname, "../.scratch/layers");
+  fs.mkdirSync(root, { recursive: true });
+  const dir = fs.mkdtempSync(path.join(root, "styles-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  return {
+    write: (file, spec) => fs.writeFileSync(path.join(dir, file + ".json"), JSON.stringify(spec)),
+    load: () => loadStyles(dir, defaults),
+  };
+}
+
+function render(styles, id) {
+  const data = {
+    name: "The Test",
+    title: "Test",
+    author: "Author",
+    assets: { font: "", grain: "" },
+    relief: null,
+    styles,
+    geography: styles[id].star
+      ? {
+          core: [300, 500],
+          arms: [
+            [
+              [55, 60],
+              [70, 80],
+            ],
+          ],
+        }
+      : { panels: { x: [123, 456], y: [789] }, ships: [[60, 45]] },
+    land: {
+      coast: [
+        [
+          [0, 0],
+          [100, 0],
+          [0, 100],
+        ],
+      ],
+      rivers: [],
+      lakes: [],
+      ridges: [],
+      forests: [],
+    },
+    places: { titles: { Sea: [300, 500, 0, 12, "sea"] }, settlements: { Port: [30, 45, 6, 4] } },
+  };
+  return map.plate(data, id);
+}
+
+test("chart variants merge by id, retaining file order even for forward references", (t) => {
+  const { write, load } = overrides(t);
+  write("b", { id: "base", extends: first, land: { label: "New Base", layers: { waves: false } } });
+  write("a", {
+    id: "dusk",
+    extends: "base",
+    land: {
+      label: "New Dusk",
+      palette: { pen: "#abf" },
+      font: { weight: 400 },
+      weights: { coast: 2.3 },
+      layers: { names: false, ships: false },
+    },
+  });
+  const loaded = load();
+  assert.deepEqual(Object.keys(loaded.land), [...Object.keys(styles.land), "dusk", "base"]);
+  assert.deepEqual(loaded.stars, styles.stars);
+  assert.equal(slug(map.stylesFor({ styles: loaded.land }).dusk), "new-dusk");
+  const p = render(loaded.land, "dusk");
+  assert.equal(p.c, loaded.land.dusk);
+  assert.match(p.ground, /stroke="#abf" stroke-width="2.3"/);
+  assert.match(p.ground, /M123 0V960M456 0V960M0 789H1400/);
+  assert.doesNotMatch(p.ground, /href="#(wave|ship)"/);
+  assert.match(p.labels, /font-weight="400"/);
+  assert.match(p.labels, />Sea</);
+  assert.doesNotMatch(p.labels, />Port</);
+  assert.ok(loaded.land[first].layers.waves);
+  const grass = (svg) => svg.match(/<use href="#grass"[^>]+>/g);
+  const original = grass(render(styles.land, first).terrainLayer);
+  assert.ok(original.length);
+  assert.deepEqual(grass(p.terrainLayer), original);
+  assert.equal(render(load().land, "dusk").ground, p.ground);
+});
+
+test("sky layers preserve the positions of the remaining stars", (t) => {
+  const { write, load } = overrides(t);
+  write("night", {
+    id: "night",
+    extends: first,
+    stars: { label: "Night", layers: { grid: false, scatter: false, clouds: false } },
+  });
+  const p = render(load().stars, "night");
+  assert.ok(p.c.star && !p.c.usesRelief);
+  assert.doesNotMatch(p.ground, /stroke-dasharray|href="#haze"/);
+  const dust = (svg) => svg.match(/<use href="#dust"[^>]+>/g);
+  const arm = dust(p.ground);
+  const all = dust(render(styles.stars, first).ground);
+  assert.ok(arm.length && arm.length < all.length);
+  assert.deepEqual(arm, all.slice(-arm.length));
+});
+
+test("raster styles use paper for flat terrain", () => {
+  const id = Object.keys(styles.land).find((k) => styles.land[k].usesRelief);
+  const p = render(styles.land, id);
+  assert.ok(p.terrainLayer.includes(`width="1400" height="960" fill="${p.c.paper}"`));
+  assert.doesNotMatch(p.terrainLayer, /href="(null|undefined)"/);
+});
+
+test("invalid values, ambiguous outputs and inheritance errors fail during loading", (t) => {
+  const { write, load } = overrides(t);
+  const spec = { id: "new", extends: first, land: { label: "New" } };
+  for (const [key, value] of [
+    ["palette", { pen: 'red" onload="run()' }],
+    ["font", { face: "<script>" }],
+    ["weights", { river: -2 }],
+    ["layers", { waves: 1 }],
+    ["layers", { typo: true }],
+    ["routes", ["#abc"]],
+    ["format", "svg"],
+    ["label", styles.land[first].label],
+  ]) {
+    write("case", { ...spec, land: { label: "New", [key]: value } });
+    assert.throws(load, new RegExp(key === "label" ? "duplicate" : key));
+  }
+  write("case", { ...spec, id: first });
+  assert.throws(load, /duplicate style id/);
+  write("case", { ...spec, extends: "missing" });
+  assert.throws(load, /Unknown parent/);
+  write("case", { ...spec, extends: spec.id });
+  assert.throws(load, /Cyclic/);
+});

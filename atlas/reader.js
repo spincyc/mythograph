@@ -1,19 +1,17 @@
 (() => {
-  const { worlds, shared } = atlasData,
+  const { worlds, shared, sizes } = atlasData,
     map = Cartography,
     trips = Journeys;
   let data,
     cycles = [],
-    series = "",
     kind = "all",
     previousName = "";
   const { esc, world } = map;
   const $ = (id) => document.getElementById(id);
   const view = $("viewport"),
     stage = $("surface");
-  const cache = new Map(),
-    urls = new Map();
-  let style = "parchment",
+  const cache = new Map();
+  let style,
     book = null,
     routes = [],
     current = -1,
@@ -28,12 +26,18 @@
     last = "";
   const urlFor = (svg) => URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const plate = () => cache.get(style);
+  const plate = () => cache.get(style).plate;
   const option = (value, name) => `<option value="${esc(value)}">${esc(name)}</option>`;
+  const number = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const count = (n, unit, plural = unit + "s") => number(n) + " " + (n === 1 ? unit : plural);
+  $("overlay").setAttribute("viewBox", world.join(" "));
+  $("format").innerHTML =
+    option("svg", "SVG · scalable, " + number(sizes[0]) + " px long edge") +
+    sizes.map((size) => option(size, "PNG · " + number(size) + " px long edge")).join("");
   function display() {
     raf = 0;
-    const width = 1400 * scale,
-      height = 960 * scale;
+    const width = world[2] * scale,
+      height = world[3] * scale;
     // Keep at least a strip of map on screen, including after a pinch.
     x = clamp(x, Math.min(0, view.clientWidth * 0.22 - width), view.clientWidth * 0.78);
     y = clamp(y, Math.min(0, view.clientHeight * 0.22 - height), view.clientHeight * 0.78);
@@ -45,7 +49,7 @@
     $("percent").value = Math.round((100 * scale) / fitted) + "%";
     const factor = clamp(Math.round(16 / scale) / 16, 0.12, 1.55);
     const labelScale = clamp(
-      Math.round(((data.id === "malazan" ? 0.09 : 0.23) + factor * 0.84) * 12) / 12,
+      Math.round((data.layout.interactiveLabelBase + factor * 0.84) * 12) / 12,
       0.18,
       1,
     );
@@ -88,7 +92,7 @@
     const pad = view.clientWidth < 620 ? 10 : 21;
     const w = view.clientWidth - 2 * pad,
       h = view.clientHeight - 2 * pad - 42;
-    fitted = Math.min(w / 1400, h / 960);
+    fitted = Math.min(w / world[2], h / world[3]);
     scale = Math.min(w / box[2], h / box[3], 32 * fitted);
     x = pad + w / 2 - (box[0] + box[2] / 2) * scale;
     y = pad + h / 2 - (box[1] + box[3] / 2) * scale;
@@ -102,17 +106,45 @@
     scale = s;
     schedule();
   }
+  // Large style libraries only need artwork for visible previews and the selected map.
+  function preview(button) {
+    const id = button.dataset.id;
+    if (!cache.has(id)) {
+      const plate = map.plate(data, id);
+      const thumb = urlFor(map.svg(plate.terrainLayer, data.preview, plate.font, 270, data.name));
+      button.querySelector("img").src = thumb;
+      cache.set(id, { plate, thumb });
+    }
+    return cache.get(id);
+  }
+  const previews = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting || !target.isConnected) continue;
+        preview(target);
+        previews.unobserve(target);
+      }
+    },
+    { root: document.querySelector("aside") },
+  );
   function setStyle(next) {
     style = next;
-    $("base").src = urls.get(style);
-    $("base").alt = map.stylesFor(data)[style] + " map · " + data.name;
-    for (const button of $("styles").children)
-      button.setAttribute("aria-pressed", button.dataset.id === next);
-    const stars = data.geography.chart === "stars";
-    $("key").querySelector(".keep").textContent = stars || next === "relief" ? "◉" : "♜";
-    $("major").textContent = stars ? "Charted system" : "Major stronghold";
-    $("minor").textContent = stars ? "Inferred placement" : "Settlement or landmark";
-    $("key").classList.toggle("ink", next === "ink");
+    for (const button of $("styles").children) {
+      const active = button.dataset.id === style;
+      button.setAttribute("aria-pressed", active);
+      if (!active) continue;
+      const entry = preview(button);
+      const p = entry.plate;
+      entry.src ??= urlFor(map.svg(p.ground, world, p.font, sizes[0], data.name));
+      $("base").src = entry.src;
+      $("base").alt = button.textContent + " map · " + data.name;
+    }
+    const { star, modern, ink } = plate().c;
+    $("key").querySelector(".keep").textContent = star || modern ? "◉" : "♜";
+    $("major").textContent = star ? "Charted system" : "Major stronghold";
+    $("minor").textContent = star ? "Inferred placement" : "Settlement or landmark";
+    $("key").classList.toggle("monochrome", ink);
+    $("key").style.setProperty("--route", trips.color(0, plate().c));
     renderNotes();
     schedule();
   }
@@ -121,11 +153,12 @@
   function library() {
     $("library").hidden = false;
     header.hidden = main.hidden = true;
-    document.title = "The Fantasy Atlas";
+    document.title = atlasData.title;
     document.querySelector("aside").scrollTop = 0;
   }
   function link(source, index) {
     const url = new URL(source);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return "";
     let title = url.pathname.split("/").filter(Boolean).pop() || "";
     try {
       title = decodeURIComponent(title);
@@ -149,9 +182,12 @@
   }
   function selectWorld(item) {
     data = { ...item, assets: shared };
-    for (const url of urls.values()) URL.revokeObjectURL(url);
+    previews.disconnect();
+    for (const { src, thumb } of cache.values()) {
+      URL.revokeObjectURL(thumb);
+      if (src) URL.revokeObjectURL(src);
+    }
     cache.clear();
-    urls.clear();
     last = "";
     $("styles").replaceChildren();
     $("library").hidden = true;
@@ -159,23 +195,24 @@
     $("realm").textContent = data.name;
     $("stage").classList.toggle("stellar", data.geography.chart === "stars");
     $("stage").classList.toggle("diagram", !!data.geography.panels);
-    document.title = data.name + " · The Fantasy Atlas";
+    document.title = data.name + " · " + atlasData.title;
     document.querySelector(".series").textContent = data.title;
     $("geoNote").textContent = data.geography.note;
+    $("geoNote").hidden = !data.geography.note;
     $("geoLinks").innerHTML = data.geography.sources.map(link).join("");
-    for (const [id, label] of Object.entries(map.stylesFor(data))) {
-      const p = map.plate(data, id);
-      cache.set(id, p);
-      urls.set(id, urlFor(map.svg(p.ground, world, p.font, 8400, data.name)));
-      const thumb = urlFor(map.svg(p.terrainLayer, data.preview, p.font, 270, data.name));
-      urls.set(id + "-sample", thumb);
+    $("geographyNotes").hidden = !data.geography.note && !data.geography.sources.length;
+    const styles = map.stylesFor(data);
+    if (style === undefined || !Object.hasOwn(styles, style)) style = Object.keys(styles)[0];
+    for (const [id, label] of Object.entries(styles)) {
       const button = document.createElement("button");
       button.dataset.id = id;
-      button.innerHTML = `<img alt="" src="${thumb}">${label}`;
+      button.innerHTML = `<img alt="">${esc(label)}`;
       button.onclick = () => setStyle(id);
       $("styles").append(button);
+      previews.observe(button);
     }
     const areas = Object.keys(data.places.regions);
+    $("regions").hidden = !areas.length;
     $("area").innerHTML =
       option("", "All regions") +
       areas
@@ -183,14 +220,13 @@
         .map((name) => option(name, name))
         .join("");
   }
-  function selectSeries(value) {
-    if (value !== series) previousName = "";
-    series = value;
-    const item = worlds.find((w) => w.books.some((b) => b.series === value));
+  function selectSeries({ item, series }) {
+    previousName = "";
     if (item.id !== data?.id || main.hidden) selectWorld(item);
-    cycles = item.books.filter((b) => b.series === value);
+    cycles = item.books.filter((b) => b.series === series);
+    $("travel").hidden = $("journeyNotes").hidden = $("journeyKey").hidden = !cycles.length;
     $("books").replaceChildren();
-    if (item.id === "banished") {
+    if (cycles.length <= 4 && cycles.every((b) => b.title.length <= 8)) {
       cycles.forEach((b, i) => {
         const button = document.createElement("button");
         button.innerHTML = "<b>" + ["I", "II", "III", "IV"][i] + "</b>" + esc(b.title);
@@ -205,30 +241,58 @@
         "</select>";
       $("volume").onchange = () => setBook(cycles[$("volume").value] || null);
     }
-    book = null;
     routes = [];
     setStyle(style);
     setBook(null);
     document.querySelector("aside").scrollTop = 0;
   }
-  function openShelf(title) {
-    const books = worlds.filter((w) => w.title === title).flatMap((w) => w.books);
-    const seriesList = [...new Set(books.map((b) => b.series))];
-    $("saga").innerHTML = seriesList.map((s) => option(s, s)).join("");
-    $("sequence").hidden = seriesList.length === 1;
-    $("saga").onchange = () => selectSeries($("saga").value);
-    selectSeries(seriesList[0]);
+  const shelves = new Map();
+  for (const item of worlds) {
+    if (!shelves.has(item.title)) shelves.set(item.title, []);
+    shelves.get(item.title).push(item);
   }
-  function shelves() {
-    const titles = [...new Set(worlds.map((w) => w.title))];
-    const count = worlds.flatMap((w) => w.books);
-    $("total").textContent =
-      count.length + " volumes  ·  " + count.flatMap((b) => b.routes).length.toLocaleString() + " entries";
-    titles.forEach((title) => {
-      const matches = worlds.filter((w) => w.title === title);
-      const item = matches[0],
-        books = matches.flatMap((w) => w.books);
-      const plate = map.plate({ ...item, assets: shared }, "parchment");
+  function openShelf(target, series = target.books[0]?.series) {
+    const sequences = shelves
+      .get(target.title)
+      .flatMap((item) =>
+        item.books.length
+          ? [...new Set(item.books.map((b) => b.series))].map((series) => ({ item, series }))
+          : [{ item }],
+      );
+    const saga = $("saga");
+    saga.innerHTML = sequences
+      .map(({ item, series }) => option(series ?? item.id, series ?? item.name))
+      .join("");
+    saga.selectedIndex = sequences.findIndex((s) => s.item === target && s.series === series);
+    $("sequence").hidden = sequences.length < 2;
+    $("sequence").querySelector("label").textContent = sequences.every((s) => s.series)
+      ? "Series"
+      : "Map or series";
+    saga.onchange = () => selectSeries(sequences[saga.selectedIndex]);
+    saga.onchange();
+  }
+  function buildLibrary() {
+    document.title = $("libraryTitle").textContent = atlasData.title;
+    const kicker = document.querySelector(".kicker");
+    kicker.textContent = atlasData.subtitle;
+    kicker.hidden = !atlasData.subtitle;
+    const books = worlds.flatMap((w) => w.books);
+    $("total").textContent = books.length
+      ? count(books.length, "volume") +
+        "  ·  " +
+        count(books.flatMap((b) => b.routes).length, "entry", "entries")
+      : count(worlds.length, "map");
+    for (const category of new Set(worlds.map((item) => item.category))) {
+      const button = document.createElement("button");
+      button.textContent = category;
+      button.setAttribute("aria-pressed", "false");
+      $("categories").append(button);
+    }
+    for (const [title, items] of shelves) {
+      const item = items[0];
+      const volumes = items.flatMap((w) => w.books).length;
+      const badge = volumes ? count(volumes, "volume") : count(items.length, "map");
+      const plate = map.plate({ ...item, assets: shared }, Object.keys(map.stylesFor(item))[0]);
       const img = urlFor(
         map.svg(
           plate.terrainLayer + plate.labelsAt(item.preview, 0.92),
@@ -240,12 +304,12 @@
       );
       const card = document.createElement("button");
       card.className = "folio";
-      card.dataset.category = item.category || "Fantasy";
-      card.innerHTML = `<div class="cover"><img alt="" src="${img}"><span class="book-count">${books.length} volumes</span></div>
+      card.dataset.category = item.category;
+      card.innerHTML = `<div class="cover"><img alt="" src="${img}"><span class="book-count">${badge}</span></div>
         <div class="folio-details"><div><strong>${esc(title)}</strong><small>${esc(item.author)}</small></div><span class="go" aria-hidden="true">→</span></div>`;
-      card.onclick = () => openShelf(title);
+      card.onclick = () => openShelf(item);
       $("shelves").append(card);
-    });
+    }
   }
   $("categories").onclick = (e) => {
     const button = e.target.closest("button");
@@ -267,15 +331,14 @@
     );
     const options = (items) =>
       items
-        .sort((a, b) => a.name.localeCompare(b.name))
+        .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
         .map((r) => option(r.name, r.name + (r.stops.length === 1 ? "  ·  1 pin" : "")))
         .join("");
+    const people = options(list.filter((r) => !r.members));
+    const groups = options(list.filter((r) => r.members));
     select.innerHTML =
-      '<optgroup label="Individuals">' +
-      options(list.filter((r) => !r.members)) +
-      '</optgroup><optgroup label="Groups">' +
-      options(list.filter((r) => r.members)) +
-      "</optgroup>";
+      (people ? '<optgroup label="Individuals">' + people + "</optgroup>" : "") +
+      (groups ? '<optgroup label="Groups">' + groups + "</optgroup>" : "");
   }
   function setBook(next) {
     const name = routes[0]?.name || previousName,
@@ -285,14 +348,17 @@
     const lookup = (name) => book.routes.find((r) => r.name === name);
     routes = book ? [lookup(name) || book.routes[0]] : [];
     if ($("volume")) $("volume").value = book ? cycles.indexOf(book) : "";
+    else
+      for (const [i, button] of [...$("books").children].entries())
+        button.setAttribute("aria-pressed", cycles[i] === book);
     if (book && second && lookup(second) && routes[0].name !== second) routes.push(lookup(second));
-    for (const [i, button] of [...$("books").children].entries())
-      button.setAttribute("aria-pressed", cycles[i] === book);
     $("picker").hidden = $("record").hidden = $("clear").hidden = !book;
     $("warning").hidden = $("key").hidden = !!book;
-    $("limits").innerHTML = book ? "<h4>" + esc(book.title) + "</h4><p>" + esc(book.limits) + "</p>" : "";
+    $("limits").innerHTML = book?.limits
+      ? "<h4>" + esc(book.title) + "</h4><p>" + esc(book.limits) + "</p>"
+      : "";
     if (book) {
-      $("types").hidden = !book.routes.some((r) => r.members);
+      $("types").hidden = !book.routes.some((r) => r.members) || !book.routes.some((r) => !r.members);
       $("compare").hidden = book.routes.length < 2;
       populate($("person"));
       $("person").value = routes[0].name;
@@ -337,7 +403,7 @@
   };
   function renderNotes() {
     const names = trips.keys(routes);
-    const css = (i) => `style="--route:${trips.color(i, plate().c)}"`;
+    const css = (i) => `style="--route:${esc(trips.color(i, plate().c))}"`;
     $("legend").innerHTML = routes
       .map((r, i) => `<span class="legend-item" ${css(i)}>${esc(r.name)}</span>`)
       .join("");
@@ -351,14 +417,15 @@
           })
           .join("");
         const refs = r.refs.map((idx) => link(book.sources[idx], idx)).join("");
+        const limits = book.limits ? `<p>${esc(book.limits)}</p>` : "";
         return `<article class="entry" ${css(i)}>
         <h3><span class="line"></span>${esc(r.name)}</h3>
         ${r.members?.length ? "<p class='members'>" + r.members.map((n) => (book.routes.some((t) => t.name === n) ? '<button data-member="' + esc(n) + '">' + esc(n) + "</button>" : esc(n))).join(", ") + "</p>" : ""}
         ${r.time ? `<p class="time-note">${esc(r.time)}</p>` : ""}
-        <p>${esc(r.note)}</p>
+        ${r.note ? `<p>${esc(r.note)}</p>` : ""}
         <p>${r.stops.length > 1 ? "Estimated path · " + r.stops.length + " stops" : "One documented location"}</p>
         <div class="stops">${stops}</div>
-        <details><summary>Sources &amp; coverage</summary><p>${esc(book.limits)}</p>${refs}</details>
+        ${limits || refs ? `<details><summary>Sources &amp; coverage</summary>${limits}${refs}</details>` : ""}
       </article>`;
       })
       .join("");
@@ -555,13 +622,12 @@
     $("framing").innerHTML =
       ($("area").value ? option("region", $("area").value) : "") +
       (routes.length ? option("journey", "Full journey") : "") +
-      option("world", "All regions") +
+      option("world", $("regions").hidden ? "Full map" : "All regions") +
       option("view", "Current view");
     $("save").showModal();
   };
   function crop() {
-    const w = 1400,
-      h = 960;
+    const [, , w, h] = world;
     const a = clamp(-x / scale, 0, w),
       b = clamp(-y / scale, 0, h);
     return [
@@ -606,7 +672,15 @@
     $("saveFile").disabled = true;
     $("status").textContent = "Rendering map…";
     try {
-      const svg = trips.sheet(data, plate(), box, title, selected, Number(format) || 8400);
+      const svg = trips.sheet(
+        data,
+        plate(),
+        box,
+        title,
+        selected,
+        Number(format) || sizes[0],
+        trips.keys(routes),
+      );
       const a = document.createElement("a");
       a.href = format === "svg" ? urlFor(svg) : await png(svg);
       a.download = filename + "." + (format === "svg" ? "svg" : "png");
@@ -633,6 +707,8 @@
     index.push({ item, label, type, b, r, stop, term: fold(label) });
   }
   for (const item of worlds) {
+    add(item, item.name, "Map");
+    if (item.title !== item.name) add(item, item.title, "Collection");
     for (const area of Object.keys(item.places.regions)) add(item, area, "Region");
     const visited = new Set();
     for (const b of item.books) {
@@ -658,7 +734,7 @@
       .filter(
         (hit) =>
           (!filterTitle || hit.item.title === filterTitle) &&
-          (q ? hit.term.includes(q) : hit.type === "Book"),
+          (q ? hit.term.includes(q) : hit.type === "Book" || (!hit.item.books.length && hit.type === "Map")),
       )
       .sort((a, b) => score(a) - score(b));
     listMatches(0);
@@ -703,7 +779,10 @@
   }
   function find() {
     filterTitle = main.hidden ? "" : data.title;
-    $("findNote").textContent = (filterTitle || "All worlds") + " · Results may contain spoilers.";
+    const items = filterTitle ? shelves.get(filterTitle) : worlds;
+    $("findNote").textContent =
+      (filterTitle || "All worlds") +
+      (items.some((item) => item.books.length) ? " · Results may contain spoilers." : "");
     $("query").value = "";
     search();
     $("finder").showModal();
@@ -722,10 +801,7 @@
     if (button.dataset.page !== undefined) return listMatches(+button.dataset.page);
     const { item, b, r, stop, type, label } = matches[button.dataset.hit];
     $("finder").close();
-    if (main.hidden || item.title !== data.title) openShelf(item.title);
-    const target = b?.series || item.books[0].series;
-    $("saga").value = target;
-    selectSeries(target);
+    openShelf(item, b?.series);
     if (type === "Region") {
       $("area").value = label;
       $("area").onchange();
@@ -733,7 +809,7 @@
       const [a, b] = trips.position(data, label);
       frame = [a - 90, b - 65, 180, 130];
       fit();
-    } else {
+    } else if (b) {
       previousName = r?.name || "";
       setBook(b);
       if (stop) showStop(r.stops.indexOf(stop));
@@ -741,5 +817,5 @@
     }
   };
   $("searchAll").onclick = $("searchWorld").onclick = find;
-  shelves();
+  buildLibrary();
 })();

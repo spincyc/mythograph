@@ -21,6 +21,7 @@
 }
 body {
   margin: 0;
+  overflow-wrap: anywhere;
   height: 100vh;
   height: 100dvh;
   display: flex;
@@ -70,6 +71,16 @@ header {
   align-items: center;
   gap: 14px;
   border-bottom: 1px solid #ffffff24;
+}
+#realm,
+.series {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+header button,
+.library-top svg {
+  flex-shrink: 0;
 }
 .brand {
   height: 43px;
@@ -150,9 +161,16 @@ label {
 }
 #styles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
   gap: 10px;
-  margin-bottom: 21px;
+  max-height: 200px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 4px;
+  margin: -4px;
+}
+#regions {
+  margin-top: 21px;
 }
 #styles button {
   padding: 0;
@@ -213,7 +231,7 @@ select:hover {
 }
 #books {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 #books button {
@@ -222,10 +240,13 @@ select:hover {
   border: 1px solid #cecec0;
   background: #fffef9;
   border-radius: 5px;
-  height: 41px;
+  min-height: 41px;
   font: 700 19px var(--display);
   padding-left: 11px;
   gap: 8px;
+}
+#books button:only-child {
+  grid-column: 1/-1;
 }
 #books button:hover {
   border-color: var(--green);
@@ -306,7 +327,7 @@ p {
   font-weight: bold;
 }
 .dash {
-  border-top: 2px dashed #a8202e;
+  border-top: 2px dashed var(--route);
 }
 #record {
   padding-top: 0;
@@ -590,17 +611,20 @@ a {
     height: 38px;
   }
   #styles {
-    margin-bottom: 12px;
+    max-height: 155px;
+  }
+  #regions {
+    margin-top: 12px;
   }
   #books {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(67px, 1fr));
     gap: 5px;
   }
   #books button {
     padding: 0;
     justify-content: center;
     font-size: 17px;
-    height: 34px;
+    min-height: 34px;
   }
   #books b {
     display: none;
@@ -887,12 +911,6 @@ a {
     height: 29px;
     width: 29px;
   }
-  #realm {
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    flex-shrink: 1;
-  }
   .folio-details {
     padding: 13px 15px 15px;
   }
@@ -909,8 +927,9 @@ a {
 }
 #categories {
   display: flex;
+  flex-wrap: wrap;
   border-bottom: 1px solid #ffffff38;
-  gap: 16px;
+  gap: 0 16px;
 }
 #categories button {
   padding: 10px 0;
@@ -930,6 +949,12 @@ a {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
+#shelves .folio:only-child {
+  grid-column: 1/-1;
+}
+#shelves .folio:only-child .cover {
+  height: clamp(180px, 40vh, 400px);
+}
 .cover {
   height: clamp(137px, 19vh, 224px);
 }
@@ -945,7 +970,7 @@ a {
   width: auto;
   text-align: left;
 }
-#key.ink .dash {
+#key.monochrome .dash {
   border-color: #111;
 }
 #follow {
@@ -972,7 +997,7 @@ a {
 }
 @media (max-width: 960px) {
   #shelves {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .library-heading {
     align-items: baseline;
@@ -980,7 +1005,7 @@ a {
 }
 @media (max-width: 720px) {
   #shelves {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
   .library-heading {

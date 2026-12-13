@@ -1,0 +1,44 @@
+{
+  "id": "parchment",
+  "land": {
+    "label": "Parchment",
+    "format": "jpg",
+    "modern": false, "ink": false, "dark": false,
+    "routes": ["#a8202e", "#164bba", "#6a238c"],
+    "font": { "face": "Cartographer, Georgia, serif", "weight": 700, "titleScale": 1, "placeScale": 1 },
+    "palette": {
+      "pen": "#382817", "trim": "#805224", "paper": "#f7e7bc",
+      "sea": "#99babb", "water": "#305969", "green": "#264530",
+      "oceanCenter": "#ced4bc", "oceanEdge": "#76a0a4", "shore": "#fff4d2", "foam": "#f3ecd2",
+      "landCenter": "#ffefc7", "landMiddle": "#eed9a9", "landEdge": "#dec08d",
+      "wash": "#b28446", "forest": "#94a269", "boundary": "#653d54",
+      "peak": "#f9e9bf", "shadow": "#ac8562", "bark": "#394731",
+      "foliage": ["#8a995e", "#628269", "#a2a462", "#7c925c", "#899b6f", "#afaf76"]
+    },
+    "base": "tint",
+    "weights": { "coast": 1.6, "river": 1.3, "boundary": 1.7 },
+    "layers": {
+      "rays": true, "waves": true, "shore": true, "contours": true,
+      "wash": true, "grass": true, "forest": true, "trees": true, "peaks": true,
+      "lakes": true, "rivers": true, "boundaries": true, "coast": true,
+      "texture": true, "ships": true, "compass": true, "cartouche": true, "frame": true,
+      "titles": true, "markers": true, "names": true
+    }
+  },
+  "stars": {
+    "label": "Starlight",
+    "format": "jpg",
+    "modern": false, "ink": false, "dark": true,
+    "routes": ["#ffc667", "#51dad9"],
+    "font": { "face": "Arial, sans-serif", "weight": 700, "titleScale": 0.86, "placeScale": 0.84 },
+    "palette": {
+      "pen": "#f6e6c4", "trim": "#e5be78", "paper": "#0e1e2d",
+      "sea": "#0e1e2d", "water": "#91ced9", "green": "#a9d3c9",
+      "sky": "#091725", "cloud": "#77bcbf", "dust": "#cee3ff", "core": "#f3cc86"
+    },
+    "layers": {
+      "grid": true, "scatter": true, "clouds": true, "arms": true, "core": true,
+      "frame": true, "titles": true, "markers": true, "names": true
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ink",
+  "extends": "parchment",
+  "land": {
+    "label": "Ink",
+    "format": "png",
+    "ink": true,
+    "routes": ["#050505", "#4a4a4a", "#707070"],
+    "palette": {
+      "pen": "#151515", "trim": "#191919", "paper": "#fff",
+      "sea": "#fff", "water": "#333", "green": "#151515",
+      "oceanCenter": "#fff", "oceanEdge": "#fff", "shore": "#222", "foam": "#fff",
+      "boundary": "black", "peak": "#fff", "shadow": "#dadada", "bark": "#151515",
+      "foliage": ["#fff"]
+    },
+    "base": "paper",
+    "layers": { "wash": false, "forest": false, "texture": false }
+  },
+  "stars": {
+    "label": "Ink",
+    "format": "png",
+    "ink": true, "dark": false,
+    "routes": ["#050505", "#4a4a4a", "#707070"],
+    "palette": {
+      "pen": "#151515", "trim": "#191919", "paper": "#fff",
+      "sea": "#fff", "water": "#333", "green": "#151515",
+      "sky": "#fff", "cloud": "#ddd", "dust": "#333", "core": "#aaa"
+    }
+  }
+}

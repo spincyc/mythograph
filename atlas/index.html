@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Fantasy Atlas</title>
+<title>Atlas</title>
 <style>/* STYLES */</style>
 </head>
 <body>
@@ -23,13 +23,13 @@
   <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
 </svg>
 <div id="library">
-  <div class="library-top"><svg aria-hidden="true"><use href="#compass"/></svg>The Fantasy Atlas<span id="total"></span><button id="searchAll"><svg><use href="#search"/></svg>Search</button></div>
+  <div class="library-top"><svg aria-hidden="true"><use href="#compass"/></svg><span id="libraryTitle"></span><span id="total"></span><button id="searchAll"><svg><use href="#search"/></svg>Search</button></div>
   <div class="library-body">
-    <div class="kicker">The map collection</div>
+    <div class="kicker"></div>
     <div class="library-heading">
       <h1>Choose a world</h1>
       <div id="categories" aria-label="Filter collection">
-        <button aria-pressed="true">All worlds</button><button aria-pressed="false">Fantasy</button><button aria-pressed="false">Science fantasy</button>
+        <button aria-pressed="true">All worlds</button>
       </div>
     </div>
     <div id="shelves"></div>
@@ -46,14 +46,16 @@
 <main hidden>
   <aside>
     <section class="geography">
+      <div id="sequence" hidden><label for="saga">Series</label><select id="saga"></select></div>
       <h2>Map style</h2>
       <div id="styles"></div>
-      <label for="area">Region</label>
-      <div class="select-wrap"><svg><use href="#pin"/></svg><select id="area"></select></div>
+      <div id="regions">
+        <label for="area">Region</label>
+        <div class="select-wrap"><svg><use href="#pin"/></svg><select id="area"></select></div>
+      </div>
     </section>
     <section id="travel">
       <div class="row"><h2>Journeys</h2><button id="clear" class="quiet" hidden>Clear routes</button></div>
-      <div id="sequence" hidden><label for="saga">Series</label><select id="saga"></select></div>
       <div id="books"></div>
       <p id="warning">Choose a book to see its travelers. Routes and notes contain spoilers through that volume.</p>
       <div id="picker" hidden>
@@ -79,15 +81,17 @@
       <h2>Map key</h2>
       <div class="key-row"><span class="keep">♜</span><span id="major">Major stronghold</span></div>
       <div class="key-row"><span class="dot"></span><span id="minor">Settlement or landmark</span></div>
-      <div class="key-row"><span class="est">A</span>Approximate stop</div>
-      <div class="key-row"><span class="dash"></span>Estimated connection</div>
+      <div id="journeyKey">
+        <div class="key-row"><span class="est">A</span>Approximate stop</div>
+        <div class="key-row"><span class="dash"></span>Estimated connection</div>
+      </div>
     </section>
   </aside>
   <div id="stage">
     <div id="viewport" tabindex="0" role="region" aria-label="Map. Drag to pan, scroll or pinch to zoom. Arrow keys pan, plus and minus zoom, Home resets.">
       <div id="surface">
-        <img id="base" draggable="false" alt="Map of the Banished Lands">
-        <svg id="overlay" viewBox="0 0 1400 960" aria-hidden="true"></svg>
+        <img id="base" draggable="false" alt="">
+        <svg id="overlay" aria-hidden="true"></svg>
       </div>
     </div>
     <div id="callout" hidden>
@@ -110,21 +114,24 @@
   <button class="close" aria-label="Close search"><svg><use href="#cross"/></svg></button>
   <h3 id="findHeading">Search the atlas</h3>
   <p id="findNote">Results may contain spoilers.</p>
-  <input type="search" autocomplete="off" id="query" aria-label="Search books, travelers, groups and places" placeholder="Book, traveler, group or place" autofocus>
+  <input type="search" autocomplete="off" id="query" aria-label="Search maps, books, travelers, groups and places" placeholder="Map, book, traveler, group or place" autofocus>
   <div id="matches"></div>
 </dialog>
 <dialog id="info">
   <button class="close" aria-label="Close notes"><svg><use href="#cross"/></svg></button>
   <h3>Atlas notes</h3>
-  <p>An unofficial reader’s atlas. Choose a world from the library and a region or book from the sidebar. Drag to pan and scroll or pinch to zoom. With the map focused, use the arrow keys, + and −. Home fits the current selection.</p>
-  <h4>Reading a journey</h4>
-  <p>Pick a book and a traveler. Click a stop to revisit the scene on the map, or tap a letter on the map to see recorded visits. Use the slider to reveal one leg at a time. A letter always identifies the same place in the selected routes. Repeated letters mark return visits.</p>
-  <p>Use the book links under a journey to follow a traveler between volumes. Solid badges identify mapped landmarks. Open, dashed badges indicate estimated locations, including regional sightings. Lines connect reported stops in story order. Their geometry is illustrative. One pin means only one location was documented.</p>
-  <h4>Geography and sources</h4>
-  <p id="geoNote"></p>
-  <div id="geoLinks"></div>
-  <p>Terrain heights, small-scale coastline detail and route bends are illustrative. A group roster includes participants who may join or leave along the way.</p>
-  <p>Chapter summaries, reviews and publisher previews vary in detail. This collection covers documented journeys and selected companions, with gaps for some characters and intermediate stops. Notes and references accompany each selection. Source links may reveal later events.</p>
+  <p>Drag to pan and scroll or pinch to zoom. With the map focused, use the arrow keys, + and −. Home fits the current selection.</p>
+  <div id="journeyNotes">
+    <h4>Reading a journey</h4>
+    <p>Pick a book and a traveler or group. Click a stop to revisit the scene on the map, or tap a letter on the map to see recorded visits. Use the slider to reveal one leg at a time. A letter always identifies the same place in the selected routes. Repeated letters mark return visits.</p>
+    <p>Use the book links under a journey to follow a traveler between volumes. Solid badges identify mapped landmarks. Open, dashed badges indicate estimated locations, including regional sightings. Lines connect reported stops in story order. Their geometry is illustrative. One pin means only one location was documented.</p>
+    <p>A group roster includes participants who may join or leave along the way. Journeys can have gaps. Notes and references may reveal later events.</p>
+  </div>
+  <div id="geographyNotes">
+    <h4>Geography and sources</h4>
+    <p id="geoNote"></p>
+    <div id="geoLinks"></div>
+  </div>
   <div id="limits"></div>
 </dialog>
 <dialog id="save">
@@ -136,11 +143,7 @@
   </select></div>
   <label for="framing">Area to include</label><select id="framing"></select>
   <label for="format">Image format</label>
-  <select id="format">
-    <option value="svg">SVG · scalable, 8,400 px long edge</option>
-    <option value="8400">PNG · 8,400 px long edge</option>
-    <option value="4096">PNG · 4,096 px long edge</option>
-  </select>
+  <select id="format"></select>
   <button id="saveFile"><svg><use href="#download"/></svg>Download</button>
   <p id="status" role="status"></p>
 </dialog>

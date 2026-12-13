@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "title": "The Fantasy Atlas",
+  "subtitle": "The map collection",
+  "defaultCategory": "Fantasy",
+  "sizes": [8400, 4096],
+  "defaultLayout": "standard",
+  "layouts": {
+    "standard": {
+      "interactiveLabelBase": 0.23,
+      "printLabelBase": 0.27,
+      "padding": 36,
+      "minWidth": 176,
+      "minHeight": 120
+    },
+    "dense": {
+      "interactiveLabelBase": 0.09,
+      "printLabelBase": 0.12,
+      "padding": 36,
+      "minWidth": 176,
+      "minHeight": 120,
+      "local": { "below": 85, "padding": 14, "minWidth": 74, "minHeight": 52 }
+    }
+  },
+  "journeys": {
+    "width": 3.2,
+    "selectedWidth": 4.6,
+    "offset": 3.6,
+    "badgeRadius": 9.3,
+    "dashes": [[8, 4], [3, 4], [1.5, 5]]
+  }
+}

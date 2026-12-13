@@ -1,0 +1,113 @@
+# Map specifications
+
+Start with [Heron Island](../examples/island.json). It is a complete, standalone version 1 map. Run the following command from the repository root, then open `.scratch/island.html`.
+
+```sh
+node tools/build.js --spec examples/island.json --out .scratch/island.html
+```
+
+The same command accepts a collection of maps. The [Coast Pilot example](../examples/atlas.html) uses a [collection](../examples/collection.json) and [separate engine settings](../examples/custom-engine/). To see how the layers fit together, edit a coordinate in the [Glass Sound manifest](../examples/sound/map.json), rebuild and open the result.
+
+```sh
+node tools/build.js --spec examples/collection.json --engine examples/custom-engine --out .scratch/coast.html
+```
+
+## One map
+
+Only `version`, `id` and `name` are required. This example uses a reusable harbor position in a coastline and a settlement. Moving the anchor moves both. It also moves the endpoint of any route that visits the town.
+
+```json
+{
+  "version": 1,
+  "id": "haven",
+  "name": "North Haven",
+  "anchors": { "harbor": [860, 440] },
+  "land": {
+    "coast": [[[300, 300], [680, 250], "harbor", [700, 700], [260, 580]]]
+  },
+  "places": {
+    "settlements": {
+      "Haven": { "at": "harbor", "major": true },
+      "The Mill": [430, 370]
+    },
+    "regions": { "Harbor": [615, 290, 450, 300] }
+  },
+  "books": [
+    {
+      "title": "Homecoming",
+      "routes": [{ "name": "Vale", "stops": ["Haven", "The Mill", "Haven"] }]
+    }
+  ]
+}
+```
+
+The reader derives book controls, group filters, comparisons, the search index, style previews and export choices from the compiled data. A map can have no journeys, or just one traveler. Omitted sections use empty defaults. Use UTF-8 JSON with unique keys. Omit optional fields instead of assigning null.
+
+| Map field | Meaning |
+| --- | --- |
+| `version` | The number 1 |
+| `id` | Stable output directory and command-line selector. Start with a lowercase ASCII letter and use lowercase letters, digits and hyphens. |
+| `name` | The map name, displayed inside the reader |
+| `title`, `author`, `category` | Library card metadata. Title defaults to name. Category defaults to the engine setting. |
+| `preview` | Crop for the card and style samples. Defaults to the entire grid. |
+| `layout` | An optional named framing profile. The default engine supplies `standard` and `dense`. |
+| `anchors` | A dictionary of names to coordinate pairs |
+| `geography` | A chart description, or a path to a JSON document containing one |
+| `land`, `places` | An object, a JSON path, or an ordered array mixing both |
+| `passages` | An array of connectors or a JSON path to that array |
+| `books` | An ordered array of volume objects or paths to volume documents |
+
+## Collections and reusable fragments
+
+A collection is an object such as `{"version":1,"maps":["island.json","sound/map.json"]}`. Each entry can also be a complete map object. Paths are relative to the containing document, must end in `.json`, and stay within that document's directory tree. A standalone map directory is portable with its referenced files. Files absent from the manifest have no effect.
+
+The order of `maps` determines the library order. Maps with the same title share a card, use one category and expose separate sequences. The first map supplies the cover and author. Give distinct sequences under a shared title different names. Within a sequence, keep book titles unique.
+
+For `land`, shape lists from successive fragments append in order. For `places`, dictionaries merge by name. Duplicate names within the same dictionary and conflicting settlement and estimated stop names fail the build. A region can share a name with a settlement. See the [shoreline file](../examples/sound/shores.json) used alongside an inline forest in [the manifest](../examples/sound/map.json).
+
+## Coordinates and geography
+
+A point is `[x,y]` on a 1,400 × 960 design grid. The origin is at the upper left. A box is `[left,top,width,height]` inside that grid with both dimensions at least 1. The grid is independent of image resolution. Shape vertices can extend up to 1,400 units beyond the frame for clipping. Location points, route bends and boxes stay inside. Point references are strings naming an anchor. Anchors themselves are literal coordinate pairs.
+
+- `geography.chart` defaults to `land`. Optional `note` and `sources` supply the geography notes and HTTP or HTTPS links. Set `allEstimated` to true when every location is approximate.
+- On land, `compass` and `cartouche` are points. `ships` contains `[x,y]` or `[x,y,scale]` tuples. `symbolScale` scales hills and trees. `boundaries` contains polylines. Panel diagrams can supply increasing separator positions such as `"panels":{"x":[466,933],"y":[480]}`. Define the panel boxes in `places.regions` for route fitting.
+- On a `stars` chart, provide a `core` point and optionally `arms`, an array of polylines. Settlements represent systems and other charted objects. Use the same names for journey stops. A star chart accepts no nonempty land features. See [the Settled Galaxy](../data/sun-eater/geography.json).
+
+### Terrain and labels
+
+Land features are arrays of shapes. Polygons use at least three vertices and close automatically. Polylines use at least two. The renderer clips inland features to the coast. A map with no coastline uses full-sheet land.
+
+| Field | Shape or value |
+| --- | --- |
+| `land.coast`, `land.lakes`, `land.forests` | Arrays of polygons |
+| `land.rivers`, `land.ridges` | Arrays of polylines. These two fields also drive relief shading. |
+| `places.settlements` | Name to a point, an anchor, or `{"at":[x,y],"offset":[dx,dy],"major":true}`. Offset defaults to [9,4]. Negative horizontal offsets place text to the left. The compact form is `[x,y,dx,dy]` with an optional final 1 for major sites. |
+| `places.estimates` | Name to a point or anchor. These sites receive dashed badges on journeys. |
+| `places.titles` | Name to a point, an anchor, or `{"at":[x,y],"angle":0,"size":18,"kind":"sea"}`. Angle, size and kind are optional. The compact form is `[x,y,angle,size]` with an optional final kind. Kinds are `river`, `sea`, `forest` and `range`. Omit kind for a political or general heading. |
+| `places.regions` | Name to a box. The reader generates a region menu and the exporter creates a sheet for each region and style. |
+
+### Journeys and sources
+
+A book has a `title` and a nonempty `routes` array. Optional fields are `series` (defaults to the library title), `limits` (coverage note) and `sources` (web URLs). Give each traveler or group a unique `name` in the book. Match the spelling across volumes for the Follow links.
+
+Every route contains at least one place name in its `stops` array. A stop must name a settlement or estimate. Repeated stops are return visits. Use a single stop when the journey is unknown. Routes may include a `note` and `time` text. When the book lists sources, include a nonempty `refs` array of distinct zero-based source indices on each route. Include `members` for a group, with individual names from the same book. Use an empty array for an unnamed collective.
+
+A passage shapes a segment without adding visits. For example, `{"from":"Haven","to":"The Mill","via":[[720,470],[580,400]]}` bends the connector. It applies in both directions unless `directed` is true. Set `names` to a list of traveler or group names to override the general path only for them. Two definitions for the same direction and selector are ambiguous and rejected.
+
+## Engine settings
+
+The compiler loads [engine/atlas.json](../engine/atlas.json) and the [stock styles](../engine/styles/). An optional `--engine DIR` supplies its own `atlas.json`, additional `styles/*.json`, or both. Settings override defaults by field. Journey settings and each layout inherit unspecified fields. Arrays and a layout's optional `local` block replace the entire inherited value.
+
+| Engine field | Purpose |
+| --- | --- |
+| `title`, `subtitle`, `defaultCategory` | Library text and category fallback |
+| `sizes` | Distinct positive pixel counts up to 16,384. The first sets the SVG and packaged world size. All appear as PNG options. |
+| `styleOrder` | Optional ordered allowlist of style IDs. The first applicable style is initially selected. Every chart in the collection needs at least one applicable style. Omitting the field includes all styles in file order. |
+| `defaultLayout`, `layouts` | Set framing independently of any world name. `padding`, `minWidth` and `minHeight` are in grid units. `printLabelBase` and `interactiveLabelBase` are numbers from 0 to 1. An optional `local` block supplies `below`, `padding`, `minWidth` and `minHeight` for trips whose larger span falls below this threshold. |
+| `journeys` | Set `width`, `selectedWidth`, `offset`, `badgeRadius` and a list of at least two `[dash,gap]` pairs for comparing routes. |
+
+For a vector-only build, put `{"styleOrder":["parchment","ink"]}` in an override directory's `atlas.json`. The compiler skips generating the relief raster if no selected style uses it. To add a style, see [the style guide](styles.md) and the [Indigo example](../examples/custom-engine/styles/40-indigo.json).
+
+## Programmatic use
+
+From Node.js at the repository root, `require("./tools/data").compile({spec, engine, ids})` reads and validates the text documents without producing images. The optional values correspond to the CLI flags. Use `library(options)` to add the shared fonts, paper texture and any required relief rasters. `require("./tools/build").renderHTML(library(options))` returns the offline document. `require("./tools/export").plan(model)` lists the output dimensions, file formats and counts before rendering. All paths and selector arguments belong to the build, leaving the bundled reader independent of the source tree.

@@ -1,0 +1,164 @@
+// Version 1 compiles a standalone map or ordered collection. This is the only
+// code that understands source file structure. It neither renders nor writes.
+const path = require("node:path");
+const { expect, record, list, string, unique, readJSON, document } = require("./validation");
+const { geometry, box, sources } = require("./geography");
+const { loadEngine } = require("./config");
+
+const defaultSpec = path.join(__dirname, "..", "data", "collection.json");
+const idPattern = /^[a-z][a-z0-9-]*$/;
+const version = (obj, at) => expect(obj?.version === 1, at + ".version", "expected map spec version 1");
+function book(source, at, title, places) {
+  record(source, at, ["title", "series", "limits", "sources", "routes"]);
+  const b = {
+    title: string(source.title, at + ".title"),
+    series: string(source.series ?? title, at + ".series"),
+    sources: sources(source.sources ?? [], at + ".sources"),
+    limits: source.limits === undefined ? "" : string(source.limits, at + ".limits"),
+  };
+  b.routes = list(source.routes, at + ".routes", 1).map((route, i) => {
+    const loc = at + ".routes[" + i + "]";
+    record(route, loc, ["name", "stops", "refs", "note", "time", "members"]);
+    const name = string(route.name, loc + ".name");
+    const stops = list(route.stops, loc + ".stops", 1);
+    for (const [j, k] of stops.entries()) {
+      string(k, loc + ".stops[" + j + "]");
+      expect(
+        Object.hasOwn(places.settlements, k) || Object.hasOwn(places.estimates, k),
+        loc + ".stops[" + j + "]",
+        name + " visits unknown stop " + k,
+      );
+    }
+    const refs = unique(list(route.refs ?? [], loc + ".refs", b.sources.length ? 1 : 0), loc + ".refs");
+    for (const index of refs)
+      expect(
+        Number.isInteger(index) && index >= 0 && index < b.sources.length,
+        loc + ".refs",
+        "bad source index " + index,
+      );
+    const entry = {
+      name,
+      stops,
+      note: route.note === undefined ? "" : string(route.note, loc + ".note"),
+      refs,
+    };
+    if (Object.hasOwn(route, "time")) entry.time = string(route.time, loc + ".time");
+    if (Object.hasOwn(route, "members")) {
+      entry.members = unique(
+        list(route.members, loc + ".members").map((m) => string(m, loc + ".members")),
+        loc + ".members",
+      );
+    }
+    return entry;
+  });
+  const people = new Set(b.routes.filter((r) => !r.members).map((r) => r.name));
+  unique(
+    b.routes.map((r) => r.name),
+    at + ".routes",
+  );
+  for (const [i, r] of b.routes.entries())
+    for (const n of r.members || []) {
+      expect(people.has(n), at + ".routes[" + i + "].members", "unknown individual " + n);
+    }
+  return b;
+}
+
+function compileMap(input, at, owner, engine) {
+  record(input, at, [
+    "version",
+    "id",
+    "name",
+    "title",
+    "author",
+    "category",
+    "preview",
+    "layout",
+    "geography",
+    "anchors",
+    "land",
+    "places",
+    "passages",
+    "books",
+  ]);
+  version(input, at);
+  const id = string(input.id, at + ".id");
+  expect(idPattern.test(id), at + ".id", "use lowercase letters, digits and hyphens starting with a letter");
+  const name = string(input.name, at + ".name"),
+    title = string(input.title ?? name, at + ".title");
+  const category = string(input.category ?? engine.defaultCategory, at + ".category");
+  const author = input.author === undefined ? "" : string(input.author, at + ".author");
+  const layout = string(input.layout ?? engine.defaultLayout, at + ".layout");
+  expect(Object.hasOwn(engine.layouts, layout), at + ".layout", "unknown layout " + layout);
+  const preview = box(input.preview ?? [0, 0, 1400, 960], at + ".preview");
+  const shape = geometry(input, owner, at);
+  const books = list(input.books ?? [], at + ".books").map((value, i) => {
+    const [b, loc] = document(owner, value, at + ".books[" + i + "]");
+    return book(b, loc, title, shape.places);
+  });
+  unique(
+    books.map((b) => JSON.stringify([b.series, b.title])),
+    at + ".books",
+  );
+  const travelers = new Set(books.flatMap((b) => b.routes.map((r) => r.name)));
+  for (const [i, p] of shape.passages.entries())
+    for (const n of p.names || []) {
+      expect(travelers.has(n), at + ".passages[" + i + "].names", "unknown traveler " + n);
+    }
+  const styles = engine.styles[shape.geography.chart];
+  expect(Object.keys(styles).length, at, "no styles for " + shape.geography.chart);
+  return {
+    id,
+    name,
+    title,
+    author,
+    category,
+    preview,
+    ...shape,
+    books,
+    styles,
+    layout: engine.layouts[layout],
+    journeys: engine.journeys,
+  };
+}
+
+function compile({ spec = defaultSpec, engine: directory, ids = [] } = {}) {
+  const engine = loadEngine(directory);
+  const file = path.resolve(spec);
+  const root = readJSON(file);
+  version(root, file);
+  const collection = Object.hasOwn(root, "maps");
+  if (collection) record(root, file, ["version", "maps"]);
+  const items = collection ? list(root.maps, file + ".maps", 1) : [root];
+  const maps = items.map((v, i) => {
+    const [source, at] = document(file, v, collection ? file + ".maps[" + i + "]" : file);
+    return { source, at, owner: typeof v === "string" ? at : file };
+  });
+  unique(
+    maps.map((m) => string(m.source?.id, m.at + ".id")),
+    file + ".maps",
+  );
+  unique(ids, "map selection");
+  for (const id of ids)
+    expect(
+      maps.some((m) => m.source.id === id),
+      file,
+      "unknown map " + id,
+    );
+  const selected = ids.length ? ids.map((id) => maps.find((m) => m.source.id === id)) : maps;
+  const worlds = selected.map((m) => compileMap(m.source, m.at, m.owner, engine));
+  const series = new Set(),
+    categories = new Map();
+  for (const w of worlds) {
+    if (categories.has(w.title))
+      expect(categories.get(w.title) === w.category, w.id, "inconsistent category within " + w.title);
+    categories.set(w.title, w.category);
+    for (const name of new Set(w.books.map((b) => b.series))) {
+      const key = JSON.stringify([w.title, name]);
+      expect(!series.has(key), w.id, "duplicate sequence within " + w.title + ": " + name);
+      series.add(key);
+    }
+  }
+  const { title, subtitle, sizes } = engine;
+  return { title, subtitle, sizes, worlds };
+}
+module.exports = { compile, defaultSpec };
