@@ -262,3 +262,72 @@ test("partial comparisons use the letters from the full itinerary in the drawing
   assert.match(sheet, />C<\/text>/);
   assert.match(sheet, />C  Last Light<\/text>/);
 });
+
+test("journeys preserve return trips, separate vertical corridors along normals, and snap near-colocated passages", (t) => {
+  const { read } = fixture(t);
+  const world = read({
+    places: {
+      settlements: {
+        North: [500, 150],
+        NorthDock: [502, 151],
+        South: [500, 750],
+      },
+    },
+    passages: [{ from: "North", to: "South", via: [[540, 450]], mode: "sea" }],
+    books: [
+      {
+        title: "Voyage",
+        routes: [
+          { name: "RoundTrip", stops: ["North", "South", "North"] },
+          { name: "Snapped", stops: ["NorthDock", "South"] },
+          { name: "SubGroup", members: ["RoundTrip"], stops: ["North", "South"] },
+          { name: "SuperGroup", members: ["SubGroup", "Snapped"], stops: ["North", "South"] },
+        ],
+      },
+    ],
+  });
+  const c = Object.values(world.styles)[0];
+  // 1. Return trips must NOT be erased: 2 legs remain and separate laterally along horizontal normal!
+  const rt = journeys.compute(world, [world.books[0].routes[0]], c, 1);
+  assert.equal(rt.legs.length, 2);
+  const mid0 = rt.legs[0].pts[Math.floor(rt.legs[0].pts.length / 2)];
+  const mid1 = rt.legs[1].pts[Math.floor(rt.legs[1].pts.length / 2)];
+  assert.ok(Math.abs(mid0[0] - mid1[0]) > 3, "vertical round-trip lanes must separate horizontally along normals");
+  assert.ok(rt.legs[0].chevrons.length > 0 && rt.legs[1].chevrons.length > 0);
+  // 2. Proximity-snapped passage matching routes NorthDock -> South through [540, 450] with mode=sea
+  const seg = journeys.segmentInfo(world, "NorthDock", "South", "Snapped");
+  assert.equal(seg.mode, "sea");
+  assert.equal(seg.points.length, 3);
+  assert.deepEqual(seg.points[1], [540, 450]);
+  // 3. Reject cyclic nested group memberships
+  assert.throws(
+    () =>
+      read({
+        places: { settlements: { A: [100, 100] } },
+        books: [
+          {
+            title: "Loop",
+            routes: [
+              { name: "G1", members: ["G2"], stops: ["A"] },
+              { name: "G2", members: ["G1"], stops: ["A"] },
+            ],
+          },
+        ],
+      }),
+    /cyclic group membership/,
+  );
+});
+
+test("site build produces lean lazy-loaded multi-file output cleanly", (t) => {
+  const { dir } = fixture(t);
+  const siteDir = path.join(dir, "site");
+  run(["tools/build.js", "--spec", spec, "--engine", engine, "--site", siteDir]);
+  assert.ok(fs.existsSync(path.join(siteDir, "index.html")));
+  assert.ok(fs.existsSync(path.join(siteDir, "app.js")));
+  assert.ok(fs.existsSync(path.join(siteDir, "app.css")));
+  const manifest = JSON.parse(fs.readFileSync(path.join(siteDir, "data/manifest.json"), "utf8"));
+  assert.equal(manifest.title, "The Coast Pilot");
+  assert.equal(manifest.worlds.length, 2);
+  assert.ok(fs.existsSync(path.join(siteDir, "data/sound.json")));
+  assert.ok(fs.existsSync(path.join(siteDir, "data/search.json")));
+});

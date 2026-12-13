@@ -51,15 +51,26 @@ function book(source, at, title, places) {
     }
     return entry;
   });
-  const people = new Set(b.routes.filter((r) => !r.members).map((r) => r.name));
+  const byName = new Map(b.routes.map((r) => [r.name, r]));
   unique(
     b.routes.map((r) => r.name),
     at + ".routes",
   );
   for (const [i, r] of b.routes.entries())
     for (const n of r.members || []) {
-      expect(people.has(n), at + ".routes[" + i + "].members", "unknown individual " + n);
+      expect(byName.has(n), at + ".routes[" + i + "].members", "unknown individual " + n);
+      expect(n !== r.name, at + ".routes[" + i + "].members", "group cannot include itself");
     }
+  // Reject cyclic nested group memberships while allowing sub-groups.
+  const state = new Map();
+  function checkCycle(name, loc) {
+    if (state.get(name) === 2) return;
+    expect(state.get(name) !== 1, loc, "cyclic group membership at " + name);
+    state.set(name, 1);
+    for (const m of byName.get(name)?.members || []) checkCycle(m, loc);
+    state.set(name, 2);
+  }
+  for (const [i, r] of b.routes.entries()) if (r.members) checkCycle(r.name, at + ".routes[" + i + "].members");
   return b;
 }
 

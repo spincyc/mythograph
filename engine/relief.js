@@ -15,7 +15,7 @@ function cacheKey(input) {
   const dependencies = fs
     .readFileSync(path.join(root, "requirements.txt"), "utf8")
     .split(/\r?\n/)
-    .filter((line) => /^(numpy|pillow|scipy)==/i.test(line));
+    .filter((line) => /^(numpy|pillow)==/i.test(line));
   return sha256(JSON.stringify([source, dependencies, input]));
 }
 
@@ -53,11 +53,19 @@ function render(input, python) {
   return stdout;
 }
 
-// Only these two layers reach the rasterizer. Coastlines, lakes and forests
-// are clipped or drawn by the vector renderer after the relief is generated.
-function getRelief({ ridges = [], rivers = [] }, options = {}) {
+// Ridges and rivers drive elevation; optional coastlines, lakes and climate
+// profile shape coastal tapering, basins and polar/subtropical tinting.
+// Forests and vector linework are drawn above the raster by the SVG renderer.
+function getRelief({ ridges = [], rivers = [], coast = [], lakes = [] }, options = {}) {
   if (!ridges.length && !rivers.length) return null;
-  const input = JSON.stringify({ ridges, rivers });
+  const climate = options.climate ?? "north";
+  const input = JSON.stringify({
+    ridges,
+    rivers,
+    ...(coast?.length ? { coast } : {}),
+    ...(lakes?.length ? { lakes } : {}),
+    ...(climate && climate !== "north" ? { climate } : {}),
+  });
   const key = cacheKey(input);
   const cacheDir = options.cacheDir ?? path.join(root, ".scratch", "relief-cache");
   const file = path.join(cacheDir, key + ".jpg");

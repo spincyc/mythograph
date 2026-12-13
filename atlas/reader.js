@@ -1,161 +1,458 @@
-(() => {
-  const { worlds, shared, sizes } = atlasData,
-    map = Cartography,
-    trips = Journeys;
-  let data,
+(async () => {
+  const map = Cartography,
+    labelsMod = AtlasLabels,
+    trips = Journeys,
+    renderer = AtlasCanvas;
+  const { esc, world, panelCells } = map;
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const number = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const count = (n, unit, plural = unit + "s") => number(n) + " " + (n === 1 ? unit : plural);
+  const option = (value, name) => `<option value="${esc(value)}">${esc(name)}</option>`;
+  const urlFor = (svg) => URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
+
+  // Load atlas data from inline JSON tag (standalone offline mode) or manifest fetch (site mode).
+  let atlasData;
+  const dataEl = $("atlas-data");
+  if (dataEl) {
+    atlasData = JSON.parse(dataEl.textContent);
+  } else {
+    const resp = await fetch("data/manifest.json");
+    atlasData = await resp.json();
+  }
+  const fontCSS = $("atlas-fonts")?.textContent || atlasData.shared?.font || "";
+  const shared = { font: fontCSS, grain: atlasData.shared?.grain || "" };
+  const styleBank = atlasData.styles || {};
+  const hydrateWorld = (w) => {
+    if (!w.styles && styleBank[w.geography?.chart || "land"]) {
+      w.styles = styleBank[w.geography?.chart || "land"];
+    }
+    return w;
+  };
+  atlasData.worlds.forEach(hydrateWorld);
+  window.atlasData = atlasData;
+
+  const { worlds, sizes } = atlasData;
+  const worldDataCache = new Map();
+
+  async function ensureWorldLoaded(item) {
+    if (!item._url) return hydrateWorld(item);
+    if (worldDataCache.has(item.id)) return worldDataCache.get(item.id);
+    const resp = await fetch(item._url);
+    const full = hydrateWorld(await resp.json());
+    Object.assign(item, full);
+    delete item._url;
+    worldDataCache.set(item.id, item);
+    return item;
+  }
+
+  // DOM refs
+  const view = $("viewport"),
+    baseCanvas = $("baseCanvas"),
+    overlayCanvas = $("overlayCanvas"),
+    header = document.querySelector("header"),
+    main = document.querySelector("main"),
+    drawer = $("drawer");
+
+  // App state
+  let data = null,
     cycles = [],
     kind = "all",
+    rosterQuery = "",
     previousName = "";
-  const { esc, world } = map;
-  const $ = (id) => document.getElementById(id);
-  const view = $("viewport"),
-    stage = $("surface");
-  const cache = new Map();
-  let style,
+  let style = undefined,
     book = null,
-    routes = [],
+    routes = [], // array of { ...route, hidden?, isTrunk?, isBranch?, parentGroup? }
+    expandedGroup = null,
     current = -1,
+    activeRoute = 0,
+    syncAll = false,
+    followCam = true,
     frame = world,
-    activeRoute = 0;
-  let focused = world;
+    focused = world;
+
+  // Layer toggles
+  const layerOpts = {
+    labels: true,
+    terrain: true,
+    routes: true,
+    chevrons: true,
+    badges: true,
+  };
+
+  // Camera & Canvas render state (60fps!)
   let x = 0,
     y = 0,
     scale = 1,
     fitted = 1,
+    viewW = 1,
+    viewH = 1,
+    viewLeft = 0,
+    viewTop = 0,
     raf = 0,
-    last = "";
-  const urlFor = (svg) => URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const plate = () => cache.get(style).plate;
-  const option = (value, name) => `<option value="${esc(value)}">${esc(name)}</option>`;
-  const number = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-  const count = (n, unit, plural = unit + "s") => number(n) + " " + (n === 1 ? unit : plural);
-  $("overlay").setAttribute("viewBox", world.join(" "));
+    anim = null,
+    sharpenTimer = 0,
+    sharpBox = null,
+    playTimer = 0;
+
+  // Cached offscreen base plate & relief ImageBitmap (bounded single-world memory!)
+  const plateCanvas = document.createElement("canvas");
+  let plateKey = "";
+  let lastBaseTransform = "";
+  let activeRelief = { worldId: null, bitmap: null, loading: null };
+  let lastLabelLayout = null,
+    lastJourneyLayout = null,
+    lastLabelKey = "",
+    lastJourneyKey = "";
+  let hoveredHit = null,
+    hoveredRouteIdx = -1;
+
+  // Format selector for export modal
   $("format").innerHTML =
     option("svg", "SVG · scalable, " + number(sizes[0]) + " px long edge") +
     sizes.map((size) => option(size, "PNG · " + number(size) + " px long edge")).join("");
-  function display() {
+
+  function drawerInsetLeft() {
+    if (window.innerWidth <= 720 || drawer.classList.contains("collapsed") || main.hidden) return 0;
+    return 348;
+  }
+
+  function updateViewMetrics() {
+    const r = view.getBoundingClientRect();
+    viewW = Math.max(1, r.width);
+    viewH = Math.max(1, r.height);
+    viewLeft = r.left;
+    viewTop = r.top;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const pw = Math.max(1, Math.round(viewW * dpr));
+    const ph = Math.max(1, Math.round(viewH * dpr));
+    if (baseCanvas.width !== pw || baseCanvas.height !== ph) {
+      baseCanvas.width = pw;
+      baseCanvas.height = ph;
+    }
+    if (overlayCanvas.width !== pw || overlayCanvas.height !== ph) {
+      overlayCanvas.width = pw;
+      overlayCanvas.height = ph;
+    }
+    sharpBox = null;
+  }
+
+  async function ensureReliefBitmap(worldObj) {
+    if (!worldObj.relief && !worldObj._reliefUrl) return null;
+    if (activeRelief.worldId === worldObj.id && activeRelief.bitmap) return activeRelief.bitmap;
+    if (activeRelief.worldId === worldObj.id && activeRelief.loading) return activeRelief.loading;
+
+    // Release previous world's relief bitmap immediately to keep RAM low.
+    if (activeRelief.bitmap && typeof activeRelief.bitmap.close === "function") {
+      try {
+        activeRelief.bitmap.close();
+      } catch {}
+    }
+    const src = worldObj.relief || worldObj._reliefUrl;
+    const promise = (async () => {
+      try {
+        const res = await fetch(src);
+        const blob = await res.blob();
+        const bmp = await createImageBitmap(blob);
+        if (data?.id === worldObj.id) {
+          activeRelief = { worldId: worldObj.id, bitmap: bmp, loading: null };
+          plateKey = "";
+          sharpBox = null;
+          schedule();
+        } else if (typeof bmp.close === "function") {
+          bmp.close();
+        }
+        return bmp;
+      } catch {
+        // Fallback via HTMLImageElement if createImageBitmap fails
+        return await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            if (data?.id === worldObj.id) {
+              activeRelief = { worldId: worldObj.id, bitmap: img, loading: null };
+              plateKey = "";
+              sharpBox = null;
+              schedule();
+            }
+            resolve(img);
+          };
+          img.onerror = () => resolve(null);
+          img.src = src;
+        });
+      }
+    })();
+    activeRelief = { worldId: worldObj.id, bitmap: null, loading: promise };
+    return promise;
+  }
+
+  function ensureBasePlate() {
+    if (!data || !style) return;
+    const c = data.styles[style];
+    const reliefBmp = c.usesRelief && activeRelief.worldId === data.id ? activeRelief.bitmap : null;
+    const nextKey = [data.id, style, layerOpts.terrain ? 1 : 0, reliefBmp ? 1 : 0].join("|");
+    if (plateKey === nextKey) return;
+    if (c.usesRelief && !reliefBmp && (data.relief || data._reliefUrl)) {
+      ensureReliefBitmap(data);
+    }
+    renderer.renderBasePlate(plateCanvas, data, style, reliefBmp, {
+      width: 2800,
+      height: 1920,
+      terrainDetail: layerOpts.terrain,
+    });
+    plateKey = nextKey;
+    sharpBox = null;
+  }
+
+  function visibleRoutes() {
+    return routes
+      .map((r, idx) => ({ r, idx }))
+      .filter(({ r }) => !r.hidden)
+      .map(({ r, idx }) => {
+        if (current < 0) return { ...r, _origIdx: idx };
+        if (syncAll) {
+          const mainLen = Math.max(1, (routes[activeRoute]?.stops.length || 1) - 1);
+          const frac = current / mainLen;
+          const stopEnd = Math.min(r.stops.length, Math.max(1, Math.round(frac * (r.stops.length - 1)) + 1));
+          return { ...r, stops: r.stops.slice(0, stopEnd), _origIdx: idx };
+        }
+        if (idx === activeRoute) return { ...r, stops: r.stops.slice(0, current + 1), _origIdx: idx };
+        return { ...r, _origIdx: idx };
+      });
+  }
+
+  function renderSharpBase() {
+    sharpenTimer = 0;
+    if (!data || !style || scale <= 2.25 || anim) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const c = data.styles[style];
+    const reliefBmp = c.usesRelief && activeRelief.worldId === data.id ? activeRelief.bitmap : null;
+    renderer.renderBasePlate(baseCanvas, data, style, reliefBmp, {
+      width: baseCanvas.width,
+      height: baseCanvas.height,
+      box: [-x / scale, -y / scale, viewW / scale, viewH / scale],
+      terrainDetail: layerOpts.terrain,
+    });
+    // Mask any pixels outside the [0..1400, 0..960] world bounds cleanly.
+    const bctx = baseCanvas.getContext("2d");
+    bctx.save();
+    bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const w = world[2] * scale, h = world[3] * scale;
+    if (x > 0) bctx.clearRect(0, 0, x, viewH);
+    if (y > 0) bctx.clearRect(0, 0, viewW, y);
+    if (x + w < viewW) bctx.clearRect(x + w, 0, viewW - (x + w), viewH);
+    if (y + h < viewH) bctx.clearRect(0, y + h, viewW, viewH - (y + h));
+    bctx.restore();
+    sharpBox = { x, y, scale, key: plateKey };
+    lastBaseTransform = `${x.toFixed(2)}|${y.toFixed(2)}|${scale.toFixed(5)}|${plateKey}|${baseCanvas.width}x${baseCanvas.height}`;
+  }
+
+  function display(ts) {
     raf = 0;
+    if (!data || !style || main.hidden) return;
+
+    if (anim) {
+      const t = Math.min(1, (ts - anim.t0) / anim.dur);
+      const ease = 1 - Math.pow(1 - t, 3);
+      x = anim.x0 + (anim.x1 - anim.x0) * ease;
+      y = anim.y0 + (anim.y1 - anim.y0) * ease;
+      scale = anim.s0 + (anim.s1 - anim.s0) * ease;
+      if (t >= 1) anim = null;
+      else schedule();
+    }
+
     const width = world[2] * scale,
       height = world[3] * scale;
-    // Keep at least a strip of map on screen, including after a pinch.
-    x = clamp(x, Math.min(0, view.clientWidth * 0.22 - width), view.clientWidth * 0.78);
-    y = clamp(y, Math.min(0, view.clientHeight * 0.22 - height), view.clientHeight * 0.78);
-    Object.assign(stage.style, {
-      transform: "translate3d(" + x + "px," + y + "px,0)",
-      width: width + "px",
-      height: height + "px",
-    });
+    x = clamp(x, Math.min(drawerInsetLeft(), viewW * 0.22 - width), viewW * 0.85);
+    y = clamp(y, Math.min(0, viewH * 0.22 - height), viewH * 0.82);
+
     $("percent").value = Math.round((100 * scale) / fitted) + "%";
-    const factor = clamp(Math.round(16 / scale) / 16, 0.12, 1.55);
-    const labelScale = clamp(
-      Math.round((data.layout.interactiveLabelBase + factor * 0.84) * 12) / 12,
-      0.18,
-      1,
-    );
-    const key = [style, factor, labelScale, routes.map((r) => r.name), current, activeRoute].join("|");
-    if (last !== key) {
-      const p = plate();
-      const shown = routes.map((r, i) =>
-        current >= 0 && activeRoute === i ? { ...r, stops: r.stops.slice(0, current + 1) } : r,
-      );
-      const { linework, badges } = trips.overlay(
-        data,
-        shown,
-        p.c,
-        factor,
-        current,
-        activeRoute,
-        trips.keys(routes),
-      );
-      $("overlay").innerHTML =
-        "<defs>" + p.symbols + "</defs>" + linework + p.labelsAt(world, labelScale) + badges;
-      const names = trips.keys(shown);
-      $("overlay")
-        .lastElementChild.querySelectorAll("text")
-        .forEach((letter, i) => {
-          const badge = letter.previousElementSibling;
-          badge.dataset.stop = names[i];
-          const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
-          title.textContent = names[i];
-          badge.append(title);
-        });
-      last = key;
+
+    ensureBasePlate();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+
+    // 1. Base map layer (single fast GPU drawImage blit unless already vector-sharpened at exact transform)
+    const isSharpValid = sharpBox && sharpBox.x === x && sharpBox.y === y && sharpBox.scale === scale && sharpBox.key === plateKey;
+    const baseTx = `${x.toFixed(2)}|${y.toFixed(2)}|${scale.toFixed(5)}|${plateKey}|${baseCanvas.width}x${baseCanvas.height}`;
+    if (!isSharpValid && lastBaseTransform !== baseTx) {
+      const bctx = baseCanvas.getContext("2d");
+      bctx.save();
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      bctx.clearRect(0, 0, viewW, viewH);
+      bctx.imageSmoothingEnabled = true;
+      bctx.imageSmoothingQuality = "medium";
+      bctx.drawImage(plateCanvas, x, y, width, height);
+      bctx.strokeStyle = "rgba(0, 0, 0, 0.35)";
+      bctx.lineWidth = 1;
+      bctx.strokeRect(x - 0.5, y - 0.5, width + 1, height + 1);
+      bctx.restore();
+      lastBaseTransform = baseTx;
+      if (scale > 2.25 && !anim) {
+        clearTimeout(sharpenTimer);
+        sharpenTimer = setTimeout(renderSharpBase, 140);
+      } else {
+        clearTimeout(sharpenTimer);
+      }
     }
+
+    // 2. Dynamic crisp vector overlay layer (labels, markers, bundled routes, chevrons, badges)
+    const c = data.styles[style];
+    const factor = clamp(Math.round(16 / scale) / 16, 0.12, 1.45);
+    const labelScale = clamp(Math.round((data.layout.interactiveLabelBase + factor * 0.84) * 14) / 14, 0.18, 1);
+
+    const lblKey = [data.id, style, labelScale, layerOpts.labels ? 1 : 0].join("|");
+    if (lastLabelKey !== lblKey) {
+      lastLabelLayout = layerOpts.labels ? labelsMod.layout(c, data.places, world, labelScale) : null;
+      lastLabelKey = lblKey;
+    }
+
+    const shown = layerOpts.routes ? visibleRoutes() : [];
+    const jKey = [
+      data.id,
+      style,
+      factor,
+      labelScale,
+      shown.map((r) => r.name + ":" + r.stops.length + ":" + (r.isTrunk ? "T" : "") + (r.color || "")).join(","),
+      current,
+      activeRoute,
+      syncAll ? 1 : 0,
+    ].join("|");
+    if (lastJourneyKey !== jKey) {
+      const activeVisIdx = shown.findIndex((r) => r._origIdx === activeRoute);
+      lastJourneyLayout = shown.length
+        ? trips.compute(data, shown, c, factor, {
+            active: current,
+            activeRoute: activeVisIdx >= 0 ? activeVisIdx : 0,
+            allNames: trips.keys(routes),
+            box: world,
+            labelScale,
+            badgeMode: routes.length === 1 ? "numbers" : "letters",
+            forceLetters: routes.length > 1,
+          })
+        : null;
+      lastJourneyKey = jKey;
+    }
+
+    const octx = overlayCanvas.getContext("2d");
+    octx.save();
+    octx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    octx.clearRect(0, 0, viewW, viewH);
+    octx.translate(x, y);
+    octx.scale(scale, scale);
+
+    // Clip dynamic overlay neatly to world sheet
+    octx.beginPath();
+    octx.rect(0, 0, world[2], world[3]);
+    octx.clip();
+
+    const viewBox = [clamp(-x / scale, 0, world[2]), clamp(-y / scale, 0, world[3]), clamp((viewW - x) / scale, 0, world[2]), clamp((viewH - y) / scale, 0, world[3])];
+
+    // Draw routes under badges, labels cleanly layered
+    if (lastLabelLayout) {
+      renderer.drawLabelsLayer(
+        octx,
+        c,
+        lastLabelLayout,
+        viewBox,
+        labelScale,
+        hoveredHit?.kind === "settlement" ? hoveredHit.settlement.name : null,
+      );
+    }
+    if (lastJourneyLayout) {
+      renderer.drawJourneysLayer(octx, c, lastJourneyLayout, factor, {
+        showChevrons: layerOpts.chevrons,
+        showBadges: layerOpts.badges,
+        hoveredRoute: hoveredRouteIdx,
+        hoveredStop: hoveredHit?.kind === "stop" ? hoveredHit.badge.name : null,
+      });
+    }
+    octx.restore();
   }
+
   function schedule() {
     if (!raf) raf = requestAnimationFrame(display);
   }
-  function fit(box = frame) {
+
+  function targetFor(box) {
+    const leftInset = drawerInsetLeft();
+    const bottomInset = !$("dock").hidden ? 96 : 24;
+    const pad = viewW < 620 ? 12 : 24;
+    const availW = Math.max(120, viewW - leftInset - 2 * pad);
+    const availH = Math.max(120, viewH - bottomInset - 2 * pad);
+    fitted = Math.min(availW / world[2], availH / world[3]);
+    const s = Math.min(availW / box[2], availH / box[3], 32 * fitted);
+    const tx = leftInset + pad + availW / 2 - (box[0] + box[2] / 2) * s;
+    const ty = pad + availH / 2 - (box[1] + box[3] / 2) * s;
+    return { x: tx, y: ty, scale: s };
+  }
+
+  function fit(box = frame, animate = false) {
     $("callout").hidden = true;
     focused = box;
-    const pad = view.clientWidth < 620 ? 10 : 21;
-    const w = view.clientWidth - 2 * pad,
-      h = view.clientHeight - 2 * pad - 42;
-    fitted = Math.min(w / world[2], h / world[3]);
-    scale = Math.min(w / box[2], h / box[3], 32 * fitted);
-    x = pad + w / 2 - (box[0] + box[2] / 2) * scale;
-    y = pad + h / 2 - (box[1] + box[3] / 2) * scale;
+    const tgt = targetFor(box);
+    if (animate && viewW > 1) {
+      anim = { x0: x, y0: y, s0: scale, x1: tgt.x, y1: tgt.y, s1: tgt.scale, t0: performance.now(), dur: 260 };
+    } else {
+      anim = null;
+      x = tgt.x;
+      y = tgt.y;
+      scale = tgt.scale;
+    }
     schedule();
   }
-  function zoom(factor, u = view.clientWidth / 2, v = view.clientHeight / 2) {
+
+  function zoom(factor, u = (viewW + drawerInsetLeft()) / 2, v = viewH / 2) {
+    anim = null;
     $("callout").hidden = true;
-    const s = clamp(scale * factor, fitted * 0.65, fitted * 44);
+    const s = clamp(scale * factor, fitted * 0.6, fitted * 44);
     x = u - ((u - x) * s) / scale;
     y = v - ((v - y) * s) / scale;
     scale = s;
     schedule();
   }
-  // Large style libraries only need artwork for visible previews and the selected map.
-  function preview(button) {
-    const id = button.dataset.id;
-    if (!cache.has(id)) {
-      const plate = map.plate(data, id);
-      const thumb = urlFor(map.svg(plate.terrainLayer, data.preview, plate.font, 270, data.name));
-      button.querySelector("img").src = thumb;
-      cache.set(id, { plate, thumb });
+
+  function stopPlayback() {
+    if (playTimer) {
+      clearInterval(playTimer);
+      playTimer = 0;
+      $("playBtn").innerHTML = '<svg><use href="#play"/></svg>';
+      $("playBtn").setAttribute("aria-label", "Play journey");
     }
-    return cache.get(id);
   }
-  const previews = new IntersectionObserver(
-    (entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting || !target.isConnected) continue;
-        preview(target);
-        previews.unobserve(target);
-      }
-    },
-    { root: document.querySelector("aside") },
-  );
+
+  // ─────────────────────────── WORLD & STYLE SELECTION ───────────────────────────
+  function styleSwatch(c) {
+    if (c.star) return c.sky;
+    if (c.ink) return "#ffffff";
+    if (c.usesRelief) return "linear-gradient(135deg,#8fc4d8 0%,#b7d2aa 55%,#c5a57a 100%)";
+    return `linear-gradient(135deg,${c.oceanEdge} 0%,${c.landCenter} 60%,${c.forest} 100%)`;
+  }
+
   function setStyle(next) {
     style = next;
     for (const button of $("styles").children) {
-      const active = button.dataset.id === style;
-      button.setAttribute("aria-pressed", active);
-      if (!active) continue;
-      const entry = preview(button);
-      const p = entry.plate;
-      entry.src ??= urlFor(map.svg(p.ground, world, p.font, sizes[0], data.name));
-      $("base").src = entry.src;
-      $("base").alt = button.textContent + " map · " + data.name;
+      button.setAttribute("aria-pressed", button.dataset.id === style);
     }
-    const { star, modern, ink } = plate().c;
-    $("key").querySelector(".keep").textContent = star || modern ? "◉" : "♜";
-    $("major").textContent = star ? "Charted system" : "Major stronghold";
-    $("minor").textContent = star ? "Inferred placement" : "Settlement or landmark";
-    $("key").classList.toggle("monochrome", ink);
-    $("key").style.setProperty("--route", trips.color(0, plate().c));
+    const c = data.styles[style];
+    $("key").querySelector(".keep").textContent = c.star || c.modern ? "◉" : "♜";
+    $("major").textContent = c.star ? "Charted system" : "Major stronghold";
+    $("minor").textContent = c.star ? "Inferred placement" : "Settlement or landmark";
+    $("key").classList.toggle("monochrome", !!c.ink);
+    $("key").style.setProperty("--route", trips.color(0, c));
+    plateKey = "";
+    lastLabelKey = "";
+    lastJourneyKey = "";
+    sharpBox = null;
     renderNotes();
     schedule();
   }
-  const header = document.querySelector("header"),
-    main = document.querySelector("main");
+
   function library() {
+    stopPlayback();
     $("library").hidden = false;
     header.hidden = main.hidden = true;
     document.title = atlasData.title;
-    document.querySelector("aside").scrollTop = 0;
   }
+
   function link(source, index) {
     const url = new URL(source);
     if (url.protocol !== "https:" && url.protocol !== "http:") return "";
@@ -163,63 +460,51 @@
     try {
       title = decodeURIComponent(title);
     } catch {}
-    title = title
-      .replace(/\.html?$/, "")
-      .replace(/[-_]+/g, " ")
-      .trim();
+    title = title.replace(/\.html?$/, "").replace(/[-_]+/g, " ").trim();
     if (title.length > 74) title = title.slice(0, 70) + "…";
     const host = url.hostname.replace("www.", "");
-    return (
-      '<a target="_blank" rel="noopener" href="' +
-      esc(url.href) +
-      '">' +
-      (index + 1) +
-      ". " +
-      esc(host) +
-      (title ? "<span>" + esc(title) + "</span>" : "") +
-      "</a>"
-    );
+    return `<a target="_blank" rel="noopener" href="${esc(url.href)}">${index + 1}. ${esc(host)}${title ? "<span>" + esc(title) + "</span>" : ""}</a>`;
   }
+
   function selectWorld(item) {
+    stopPlayback();
     data = { ...item, assets: shared };
-    previews.disconnect();
-    for (const { src, thumb } of cache.values()) {
-      URL.revokeObjectURL(thumb);
-      if (src) URL.revokeObjectURL(src);
-    }
-    cache.clear();
-    last = "";
-    $("styles").replaceChildren();
+    plateKey = "";
+    lastLabelKey = "";
+    lastJourneyKey = "";
+    sharpBox = null;
+    hoveredHit = null;
+    hoveredRouteIdx = -1;
+    expandedGroup = null;
     $("library").hidden = true;
     header.hidden = main.hidden = false;
+    updateViewMetrics();
+
     $("realm").textContent = data.name;
     $("stage").classList.toggle("stellar", data.geography.chart === "stars");
-    $("stage").classList.toggle("diagram", !!data.geography.panels);
     document.title = data.name + " · " + atlasData.title;
     document.querySelector(".series").textContent = data.title;
     $("geoNote").textContent = data.geography.note;
     $("geoNote").hidden = !data.geography.note;
-    $("geoLinks").innerHTML = data.geography.sources.map(link).join("");
-    $("geographyNotes").hidden = !data.geography.note && !data.geography.sources.length;
+    $("geoLinks").innerHTML = (data.geography.sources || []).map(link).join("");
+    $("geographyNotes").hidden = !data.geography.note && !(data.geography.sources || []).length;
+
     const styles = map.stylesFor(data);
     if (style === undefined || !Object.hasOwn(styles, style)) style = Object.keys(styles)[0];
+    $("styles").replaceChildren();
     for (const [id, label] of Object.entries(styles)) {
       const button = document.createElement("button");
       button.dataset.id = id;
-      button.innerHTML = `<img alt="">${esc(label)}`;
+      button.innerHTML = `<span class="swatch" style="background:${styleSwatch(data.styles[id])}"></span>${esc(label)}`;
       button.onclick = () => setStyle(id);
       $("styles").append(button);
-      previews.observe(button);
     }
+
     const areas = Object.keys(data.places.regions);
     $("regions").hidden = !areas.length;
-    $("area").innerHTML =
-      option("", "All regions") +
-      areas
-        .sort()
-        .map((name) => option(name, name))
-        .join("");
+    $("area").innerHTML = option("", "All regions") + areas.sort().map((name) => option(name, name)).join("");
   }
+
   function selectSeries({ item, series }) {
     previousName = "";
     if (item.id !== data?.id || main.hidden) selectWorld(item);
@@ -242,332 +527,738 @@
       $("volume").onchange = () => setBook(cycles[$("volume").value] || null);
     }
     routes = [];
+    expandedGroup = null;
     setStyle(style);
     setBook(null);
-    document.querySelector("aside").scrollTop = 0;
   }
+
   const shelves = new Map();
   for (const item of worlds) {
     if (!shelves.has(item.title)) shelves.set(item.title, []);
     shelves.get(item.title).push(item);
   }
-  function openShelf(target, series = target.books[0]?.series) {
-    const sequences = shelves
-      .get(target.title)
-      .flatMap((item) =>
-        item.books.length
-          ? [...new Set(item.books.map((b) => b.series))].map((series) => ({ item, series }))
-          : [{ item }],
-      );
+
+  async function openShelf(target, series = target.books?.[0]?.series) {
+    await ensureWorldLoaded(target);
+    const shelfItems = shelves.get(target.title);
+    for (const w of shelfItems) await ensureWorldLoaded(w);
+    const sequences = shelfItems.flatMap((item) =>
+      item.books.length
+        ? [...new Set(item.books.map((b) => b.series))].map((s) => ({ item, series: s }))
+        : [{ item }],
+    );
     const saga = $("saga");
-    saga.innerHTML = sequences
-      .map(({ item, series }) => option(series ?? item.id, series ?? item.name))
-      .join("");
-    saga.selectedIndex = sequences.findIndex((s) => s.item === target && s.series === series);
+    saga.innerHTML = sequences.map(({ item, series: s }) => option(s ?? item.id, s ?? item.name)).join("");
+    const idx = Math.max(0, sequences.findIndex((s) => s.item === target && s.series === (series ?? target.books[0]?.series)));
+    saga.selectedIndex = idx;
     $("sequence").hidden = sequences.length < 2;
-    $("sequence").querySelector("label").textContent = sequences.every((s) => s.series)
-      ? "Series"
-      : "Map or series";
     saga.onchange = () => selectSeries(sequences[saga.selectedIndex]);
     saga.onchange();
   }
+
+  // ─────────────────────────── FAST CANVAS LIBRARY BUILD ───────────────────────────
   function buildLibrary() {
     document.title = $("libraryTitle").textContent = atlasData.title;
     const kicker = document.querySelector(".kicker");
     kicker.textContent = atlasData.subtitle;
     kicker.hidden = !atlasData.subtitle;
-    const books = worlds.flatMap((w) => w.books);
-    $("total").textContent = books.length
-      ? count(books.length, "volume") +
-        "  ·  " +
-        count(books.flatMap((b) => b.routes).length, "entry", "entries")
+    const totalBooks = atlasData.stats?.books ?? worlds.reduce((n, w) => n + (w.books?.length || 0), 0);
+    const totalEntries =
+      atlasData.stats?.entries ?? worlds.reduce((n, w) => n + (w.books || []).reduce((m, b) => m + b.routes.length, 0), 0);
+    $("total").textContent = totalBooks
+      ? count(totalBooks, "volume") + " · " + count(totalEntries, "journey", "journeys")
       : count(worlds.length, "map");
+
     for (const category of new Set(worlds.map((item) => item.category))) {
       const button = document.createElement("button");
       button.textContent = category;
       button.setAttribute("aria-pressed", "false");
       $("categories").append(button);
     }
+
     for (const [title, items] of shelves) {
       const item = items[0];
-      const volumes = items.flatMap((w) => w.books).length;
+      const volumes = items.reduce((n, w) => n + (w._bookCount ?? w.books?.length ?? 0), 0);
+      const entries = items.reduce((n, w) => n + (w._entryCount ?? (w.books || []).reduce((m, b) => m + b.routes.length, 0)), 0);
+      const regions = items.reduce((n, w) => n + (w._regionCount ?? Object.keys(w.places?.regions || {}).length), 0);
       const badge = volumes ? count(volumes, "volume") : count(items.length, "map");
-      const plate = map.plate({ ...item, assets: shared }, Object.keys(map.stylesFor(item))[0]);
-      const img = urlFor(
-        map.svg(
-          plate.terrainLayer + plate.labelsAt(item.preview, 0.92),
-          item.preview,
-          plate.font,
-          1300,
-          item.name,
-        ),
-      );
+      const meta = [regions ? count(regions, "region") : "", entries ? count(entries, "entry", "entries") : ""]
+        .filter(Boolean)
+        .join(" · ");
+
       const card = document.createElement("button");
       card.className = "folio";
       card.dataset.category = item.category;
-      card.innerHTML = `<div class="cover"><img alt="" src="${img}"><span class="book-count">${badge}</span></div>
-        <div class="folio-details"><div><strong>${esc(title)}</strong><small>${esc(item.author)}</small></div><span class="go" aria-hidden="true">→</span></div>`;
+      card.innerHTML = `<div class="cover"><canvas width="460" height="220"></canvas><span class="book-count">${esc(badge)}</span></div>
+        <div class="folio-details"><div><strong>${esc(title)}</strong><small>${esc(item.author)}</small>${meta ? `<span class="folio-stats">${esc(meta)}</span>` : ""}</div><span class="go" aria-hidden="true">→</span></div>`;
       card.onclick = () => openShelf(item);
       $("shelves").append(card);
+
+      const cv = card.querySelector("canvas");
+      if (item._thumbUrl) {
+        const img = new Image();
+        img.onload = () => cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+        img.src = item._thumbUrl;
+      } else {
+        const firstStyle = Object.keys(map.stylesFor(item))[0];
+        renderer.renderThumbnail(cv, { ...item, assets: shared }, firstStyle, null, 460, 220, item.preview);
+      }
     }
   }
+
   $("categories").onclick = (e) => {
     const button = e.target.closest("button");
     if (!button) return;
     for (const b of $("categories").children) b.setAttribute("aria-pressed", b === button);
-    for (const card of $("shelves").children)
-      card.hidden =
-        button !== $("categories").firstElementChild && card.dataset.category !== button.textContent;
+    for (const card of $("shelves").children) {
+      card.hidden = button !== $("categories").firstElementChild && card.dataset.category !== button.textContent;
+    }
   };
   $("back").onclick = library;
   $("area").onchange = () => {
     frame = data.places.regions[$("area").value] || world;
-    fit();
+    fit(frame, true);
   };
-  function populate(select, omit = "") {
-    const list = book.routes.filter(
-      (r) =>
-        r.name !== omit && (select.id === "other" || kind === "all" || (kind === "groups") === !!r.members),
-    );
-    const options = (items) =>
-      items
-        .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
-        .map((r) => option(r.name, r.name + (r.stops.length === 1 ? "  ·  1 pin" : "")))
-        .join("");
-    const people = options(list.filter((r) => !r.members));
-    const groups = options(list.filter((r) => r.members));
-    select.innerHTML =
-      (people ? '<optgroup label="Individuals">' + people + "</optgroup>" : "") +
-      (groups ? '<optgroup label="Groups">' + groups + "</optgroup>" : "");
+
+  // ─────────────────────────── MULTI-ROUTE ROSTER, GROUPS & FOLLOW ───────────────────────────
+  const MAX_ROUTES = 8;
+
+  function assignColors() {
+    if (!data || !style) return;
+    const c = data.styles[style];
+    routes.forEach((r, i) => {
+      r.color = trips.color(i, c);
+    });
   }
-  function setBook(next) {
-    const name = routes[0]?.name || previousName,
-      second = routes[1]?.name;
-    kind = "all";
-    book = next;
-    const lookup = (name) => book.routes.find((r) => r.name === name);
-    routes = book ? [lookup(name) || book.routes[0]] : [];
-    if ($("volume")) $("volume").value = book ? cycles.indexOf(book) : "";
-    else
-      for (const [i, button] of [...$("books").children].entries())
-        button.setAttribute("aria-pressed", cycles[i] === book);
-    if (book && second && lookup(second) && routes[0].name !== second) routes.push(lookup(second));
-    $("picker").hidden = $("record").hidden = $("clear").hidden = !book;
-    $("warning").hidden = $("key").hidden = !!book;
-    $("limits").innerHTML = book?.limits
-      ? "<h4>" + esc(book.title) + "</h4><p>" + esc(book.limits) + "</p>"
-      : "";
-    if (book) {
-      $("types").hidden = !book.routes.some((r) => r.members) || !book.routes.some((r) => !r.members);
-      $("compare").hidden = book.routes.length < 2;
-      populate($("person"));
-      $("person").value = routes[0].name;
-    }
-    refresh();
+
+  function renderRoster() {
+    if (!book) return;
+    const q = fold(rosterQuery);
+    const filtered = book.routes
+      .filter((r) => {
+        if (kind === "people" && r.members) return false;
+        if (kind === "groups" && !r.members) return false;
+        if (q && !fold(r.name).includes(q)) return false;
+        return true;
+      })
+      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+
+    $("rosterCount").textContent = filtered.length + " of " + book.routes.length;
+    const activeNames = new Set(routes.map((r) => r.name));
+    $("roster").innerHTML =
+      filtered
+        .map((r) => {
+          const isAdded = activeNames.has(r.name);
+          const isGroup = Array.isArray(r.members);
+          const meta = r.stops.length === 1 ? "1 pin" : r.stops.length + " stops";
+          return `<div class="roster-item${isAdded ? " selected" : ""}">
+            <button class="roster-pick" data-pick="${esc(r.name)}" title="Show ${esc(r.name)}">
+              <strong>${esc(r.name)}</strong>
+              ${isGroup ? `<span class="roster-badge">${r.members.length ? r.members.length + " grp" : "group"}</span>` : ""}
+              <small>${meta}</small>
+            </button>
+            <button class="roster-add${isAdded ? " added" : ""}" data-toggle="${esc(r.name)}" title="${isAdded ? "Remove from overlay" : "Overlay on map (up to 8)"}">${isAdded ? "✓" : "+"}</button>
+          </div>`;
+        })
+        .join("") || '<div class="roster-empty">No matching travelers or groups.</div>';
   }
-  function refresh() {
-    current = -1;
-    activeRoute = 0;
-    last = "";
-    if (routes[0]) previousName = routes[0].name;
-    for (const b of $("types").children) b.setAttribute("aria-pressed", b.dataset.kind === kind);
-    $("area").value = "";
-    $("extra").hidden = routes.length < 2;
-    $("compare").textContent = routes.length < 2 ? "+ Compare" : "Remove comparison";
-    if (routes[1]) {
-      populate($("other"), routes[0].name);
-      $("other").value = routes[1].name;
-    }
-    renderNotes();
-    progress();
-    const follow = routes.length ? cycles.filter((b) => b.routes.some((r) => r.name === routes[0].name)) : [];
-    $("follow").hidden = follow.length < 2;
-    $("follow").innerHTML =
-      follow.length < 2
-        ? ""
-        : `<details><summary>Follow ${esc(routes[0].name)} across books</summary>` +
-          follow
-            .map(
-              (b) =>
-                `<button data-index="${cycles.indexOf(b)}" aria-pressed="${b === book}">${esc(b.title)}</button>`,
-            )
-            .join("") +
-          "</details>";
-    frame = trips.bounds(data, routes);
-    fit();
-  }
-  $("follow").onclick = (e) => {
-    if (e.target.dataset.index === undefined) return;
-    setBook(cycles[Number(e.target.dataset.index)]);
-    $("follow").querySelector("details").open = true;
-  };
-  function renderNotes() {
-    const names = trips.keys(routes);
-    const css = (i) => `style="--route:${esc(trips.color(i, plate().c))}"`;
-    $("legend").innerHTML = routes
-      .map((r, i) => `<span class="legend-item" ${css(i)}>${esc(r.name)}</span>`)
-      .join("");
-    $("record").innerHTML = routes
+
+  function renderActiveTray() {
+    const has = routes.length > 0;
+    $("activeTray").hidden = !has;
+    $("activeCount").textContent = has ? `(${routes.length}/${MAX_ROUTES})` : "";
+    if (!has) return;
+    const c = data.styles[style];
+    $("routeChips").innerHTML = routes
       .map((r, i) => {
-        const stops = r.stops
-          .map((s, j) => {
-            const approx = trips.estimated(data, s);
-            return `<button data-route="${i}" data-index="${j}" class="${activeRoute === i && current === j ? "selected" : ""}">
-          <b class="${approx ? "approx" : ""}">${trips.letter(names.indexOf(s))}</b>${esc(s)}${approx ? "<small>est.</small>" : ""}</button>`;
-          })
-          .join("");
-        const refs = r.refs.map((idx) => link(book.sources[idx], idx)).join("");
-        const limits = book.limits ? `<p>${esc(book.limits)}</p>` : "";
-        return `<article class="entry" ${css(i)}>
-        <h3><span class="line"></span>${esc(r.name)}</h3>
-        ${r.members?.length ? "<p class='members'>" + r.members.map((n) => (book.routes.some((t) => t.name === n) ? '<button data-member="' + esc(n) + '">' + esc(n) + "</button>" : esc(n))).join(", ") + "</p>" : ""}
-        ${r.time ? `<p class="time-note">${esc(r.time)}</p>` : ""}
-        ${r.note ? `<p>${esc(r.note)}</p>` : ""}
-        <p>${r.stops.length > 1 ? "Estimated path · " + r.stops.length + " stops" : "One documented location"}</p>
-        <div class="stops">${stops}</div>
-        ${limits || refs ? `<details><summary>Sources &amp; coverage</summary>${limits}${refs}</details>` : ""}
-      </article>`;
+        const col = r.color || trips.color(i, c);
+        const canExpand = Array.isArray(r.members) && r.members.length > 0;
+        const isExp = expandedGroup === r.name;
+        return `<div class="route-chip${i === activeRoute ? " active" : ""}${r.hidden ? " muted" : ""}" style="--route:${esc(col)}">
+          <span class="chip-swatch"></span>
+          <button class="chip-name" data-focus-route="${i}" title="Make active route">${esc(r.name)}</button>
+          ${r.isTrunk ? '<span class="chip-tag">trunk</span>' : ""}
+          ${canExpand ? `<button class="chip-act${isExp ? " expanded" : ""}" data-expand="${esc(r.name)}" title="${isExp ? "Collapse group members" : "Expand group into member branches"}"><svg><use href="#branch"/></svg></button>` : ""}
+          <button class="chip-act" data-mute="${i}" title="${r.hidden ? "Show route" : "Hide route"}"><svg><use href="#eye"/></svg></button>
+          <button class="chip-act" data-remove="${i}" title="Remove route"><svg><use href="#cross"/></svg></button>
+        </div>`;
       })
       .join("");
   }
+
+  function expandGroup(groupName) {
+    if (expandedGroup === groupName) {
+      // Collapse back to the group trunk only
+      expandedGroup = null;
+      const trunk = book.routes.find((r) => r.name === groupName);
+      routes = trunk ? [{ ...trunk }] : [];
+      refresh();
+      return;
+    }
+    const grp = book.routes.find((r) => r.name === groupName);
+    if (!grp?.members?.length) return;
+    expandedGroup = groupName;
+    const memberRoutes = grp.members
+      .map((m) => book.routes.find((r) => r.name === m))
+      .filter(Boolean)
+      .slice(0, MAX_ROUTES - 1)
+      .map((m) => ({ ...m, isBranch: true, parentGroup: groupName }));
+    routes = [{ ...grp, isTrunk: true }, ...memberRoutes];
+    syncAll = true;
+    refresh();
+  }
+
+  function setBook(next) {
+    stopPlayback();
+    const keepNames = routes.length ? routes.map((r) => r.name) : previousName ? [previousName] : [];
+    kind = "all";
+    rosterQuery = "";
+    if ($("rosterFilter")) $("rosterFilter").value = "";
+    expandedGroup = null;
+    book = next;
+    const lookup = (name) => book.routes.find((r) => r.name === name);
+    if (book) {
+      const kept = keepNames.map(lookup).filter(Boolean).slice(0, MAX_ROUTES);
+      routes = (kept.length ? kept : [book.routes[0]]).map((r) => ({ ...r }));
+    } else {
+      routes = [];
+    }
+    if ($("volume")) $("volume").value = book ? cycles.indexOf(book) : "";
+    else {
+      for (const [i, button] of [...$("books").children].entries()) {
+        button.setAttribute("aria-pressed", cycles[i] === book);
+      }
+    }
+    $("picker").hidden = $("record").hidden = $("clear").hidden = !book;
+    $("warning").hidden = !!book;
+    $("limits").innerHTML = book?.limits ? "<h4>" + esc(book.title) + "</h4><p>" + esc(book.limits) + "</p>" : "";
+    if (book) {
+      $("types").hidden = !book.routes.some((r) => r.members) || !book.routes.some((r) => !r.members);
+    }
+    refresh();
+  }
+
+  function renderFollow() {
+    const primary = routes[activeRoute] || routes[0];
+    if (!primary || !data) {
+      $("follow").hidden = true;
+      return;
+    }
+    // Cross-series Follow: scan ALL books on this map across every series!
+    const allMatches = data.books.filter((b) => b.routes.some((r) => r.name === primary.name));
+    $("follow").hidden = allMatches.length < 2;
+    if (allMatches.length < 2) {
+      $("follow").innerHTML = "";
+      return;
+    }
+    const bySeries = new Map();
+    for (const b of allMatches) {
+      if (!bySeries.has(b.series)) bySeries.set(b.series, []);
+      bySeries.get(b.series).push(b);
+    }
+    const multiSeries = bySeries.size > 1;
+    let body = "";
+    for (const [ser, list] of bySeries) {
+      if (multiSeries) body += `<div class="follow-series">${esc(ser)}</div>`;
+      body += list
+        .map((b) => `<button data-book-idx="${data.books.indexOf(b)}" aria-pressed="${b === book}">${esc(b.title)}</button>`)
+        .join("");
+    }
+    $("follow").innerHTML = `<details><summary>Follow ${esc(primary.name)} across ${allMatches.length} books</summary>${body}</details>`;
+  }
+
+  function refresh() {
+    stopPlayback();
+    current = -1;
+    if (activeRoute >= routes.length) activeRoute = 0;
+    lastJourneyKey = "";
+    if (routes[0]) previousName = routes[0].name;
+    assignColors();
+    for (const b of $("types").children) b.setAttribute("aria-pressed", b.dataset.kind === kind);
+    $("area").value = "";
+    renderRoster();
+    renderActiveTray();
+    renderFollow();
+    renderNotes();
+    progress();
+    frame = routes.length ? trips.bounds(data, routes) : world;
+    fit(frame, true);
+  }
+
+  function renderNotes() {
+    if (!data || !style) return;
+    const c = data.styles[style];
+    const names = trips.keys(routes);
+    const multi = routes.length > 1;
+
+    $("legend").innerHTML = routes
+      .map((r, i) => {
+        const col = r.color || trips.color(i, c);
+        return `<button class="legend-item${i === activeRoute ? " active" : ""}" data-legend="${i}" style="--route:${esc(col)}">${esc(r.name)}</button>`;
+      })
+      .join("");
+
+    $("record").innerHTML = routes
+      .map((r, i) => {
+        const col = r.color || trips.color(i, c);
+        const stops = r.stops
+          .map((s, j) => {
+            const approx = trips.estimated(data, s);
+            const badgeText = multi ? trips.letter(names.indexOf(s)) : String(j + 1);
+            return `<button data-route="${i}" data-index="${j}" class="${activeRoute === i && current === j ? "selected" : ""}">
+              <b class="${approx ? "approx" : ""}">${badgeText}</b><span>${esc(s)}</span>${approx ? "<small>est.</small>" : ""}</button>`;
+          })
+          .join("");
+        const refs = (r.refs || []).map((idx) => link(book.sources[idx], idx)).join("");
+        const limits = book?.limits ? `<p>${esc(book.limits)}</p>` : "";
+        const isGroup = Array.isArray(r.members);
+        return `<article class="entry" style="--route:${esc(col)}">
+          <div class="entry-head"><span class="line"></span><h3>${esc(r.name)}</h3>${isGroup && !r.members.length ? '<span class="roster-badge">group</span>' : ""}</div>
+          ${r.members?.length ? `<div class="members">${r.members.map((n) => (book.routes.some((t) => t.name === n) ? `<button data-member="${esc(n)}" title="Overlay ${esc(n)}">${esc(n)}</button>` : esc(n))).join("")}</div>` : ""}
+          ${r.time ? `<p class="time-note">${esc(r.time)}</p>` : ""}
+          ${r.note ? `<p>${esc(r.note)}</p>` : ""}
+          <p class="muted-meta">${r.stops.length > 1 ? r.stops.length + " stops · " + (r.stops.length - 1) + " legs" : "One documented location"}</p>
+          <div class="stops">${stops}</div>
+          ${limits || refs ? `<details><summary>Sources &amp; coverage</summary>${limits}${refs}</details>` : ""}
+        </article>`;
+      })
+      .join("");
+  }
+
   function progress() {
     const route = routes[activeRoute];
-    $("progress").hidden = !route || route.stops.length < 2;
+    const hasRoutes = routes.length > 0;
+    const multiStop = route && route.stops.length > 1;
+    $("dock").hidden = !hasRoutes;
+    $("progress").hidden = !multiStop;
+    $("syncAll").hidden = routes.length < 2;
+    $("syncAll").setAttribute("aria-pressed", String(syncAll));
+    $("followCam").setAttribute("aria-pressed", String(followCam));
+    $("whole").setAttribute("aria-pressed", String(current < 0));
     if (!route) return;
     $("step").max = route.stops.length;
     $("step").value = current < 0 ? route.stops.length : current + 1;
     $("currentStop").textContent =
-      current < 0 ? "Journey progress" : "Stop " + (current + 1) + " of " + route.stops.length;
-    $("place").textContent = current < 0 ? "All " + route.stops.length + " stops" : route.stops[current];
+      current < 0
+        ? (routes.length > 1 ? route.name + " · " : "") + "All " + route.stops.length + " stops"
+        : (routes.length > 1 ? route.name + " · " : "") + "Stop " + (current + 1) + " of " + route.stops.length;
+    $("place").textContent = current < 0 ? "Full route" : route.stops[current];
     $("record").querySelector(".selected")?.classList.remove("selected");
-    $("record")
-      .querySelector(`[data-route="${activeRoute}"][data-index="${current}"]`)
-      ?.classList.add("selected");
+    $("record").querySelector(`[data-route="${activeRoute}"][data-index="${current}"]`)?.classList.add("selected");
   }
-  function showStop(index) {
+
+  function clampBoxToWorldAndPanel(box, pt) {
+    let minX = 0, minY = 0, maxX = world[2], maxY = world[3];
+    const cells = panelCells(data.geography.panels);
+    if (cells) {
+      const cell = cells.find(([cx, cy, cw, ch]) => pt[0] >= cx && pt[1] >= cy && pt[0] <= cx + cw && pt[1] <= cy + ch);
+      if (cell) {
+        minX = cell[0];
+        minY = cell[1];
+        maxX = cell[0] + cell[2];
+        maxY = cell[1] + cell[3];
+      }
+    }
+    const w = Math.min(box[2], maxX - minX);
+    const h = Math.min(box[3], maxY - minY);
+    return [clamp(box[0], minX, maxX - w), clamp(box[1], minY, maxY - h), w, h];
+  }
+
+  function showStop(index, panCamera = followCam) {
     const route = routes[activeRoute];
+    if (!route) return;
     if (index < 0 || index >= route.stops.length) {
       current = -1;
-      fit();
+      if (panCamera) fit(frame, true);
+      else schedule();
     } else {
       current = index;
-      const [a, b] = trips.position(data, route.stops[index]);
-      const segment = { ...route, stops: route.stops.slice(Math.max(0, index - 1), index + 1) };
-      fit(index ? trips.bounds(data, [segment]) : [a - 85, b - 57, 170, 114]);
+      if (panCamera) {
+        const pt = trips.position(data, route.stops[index]);
+        if (index === 0) {
+          fit(clampBoxToWorldAndPanel([pt[0] - 95, pt[1] - 64, 190, 128], pt), true);
+        } else {
+          const seg = { ...route, stops: route.stops.slice(index - 1, index + 1) };
+          fit(clampBoxToWorldAndPanel(trips.bounds(data, [seg]), pt), true);
+        }
+      } else {
+        schedule();
+      }
     }
     progress();
   }
-  $("step").oninput = () => showStop(+$("step").value - 1);
-  $("next").onclick = () => showStop(current + 1);
-  $("prev").onclick = () => showStop(current < 0 ? routes[activeRoute].stops.length - 1 : current - 1);
-  $("whole").onclick = () => {
-    $("area").value = "";
-    frame = trips.bounds(data, routes);
-    showStop(-1);
+
+  // Event wiring for drawer, roster, chips, follow, playback
+  $("drawerClose").onclick = () => {
+    drawer.classList.add("collapsed");
+    $("drawerToggle").hidden = false;
+    fit(focused, true);
+  };
+  $("drawerToggle").onclick = () => {
+    drawer.classList.remove("collapsed");
+    $("drawerToggle").hidden = true;
+    fit(focused, true);
+  };
+  $("clear").onclick = () => setBook(null);
+  $("clearRoutes").onclick = () => {
+    routes = [];
+    expandedGroup = null;
+    refresh();
   };
   $("types").onclick = (e) => {
     if (!e.target.dataset.kind) return;
     kind = e.target.dataset.kind;
-    const before = routes[0].name;
-    populate($("person"));
-    if ([...$("person").options].some((o) => o.value === before)) $("person").value = before;
-    $("person").onchange();
+    for (const b of $("types").children) b.setAttribute("aria-pressed", b.dataset.kind === kind);
+    renderRoster();
   };
+  $("rosterFilter").oninput = () => {
+    rosterQuery = $("rosterFilter").value;
+    renderRoster();
+  };
+  $("roster").onclick = (e) => {
+    const pick = e.target.closest("[data-pick]")?.dataset.pick;
+    if (pick) {
+      const next = book.routes.find((r) => r.name === pick);
+      if (!next) return;
+      expandedGroup = null;
+      if (e.shiftKey && routes.length < MAX_ROUTES && !routes.some((r) => r.name === pick)) {
+        routes.push({ ...next });
+        activeRoute = routes.length - 1;
+      } else {
+        routes = [{ ...next }];
+        activeRoute = 0;
+      }
+      refresh();
+      return;
+    }
+    const tog = e.target.closest("[data-toggle]")?.dataset.toggle;
+    if (tog) {
+      const idx = routes.findIndex((r) => r.name === tog);
+      if (idx >= 0) {
+        routes.splice(idx, 1);
+        if (expandedGroup === tog) expandedGroup = null;
+      } else if (routes.length < MAX_ROUTES) {
+        const next = book.routes.find((r) => r.name === tog);
+        if (next) {
+          routes.push({ ...next });
+          activeRoute = routes.length - 1;
+        }
+      }
+      refresh();
+    }
+  };
+
+  $("routeChips").onclick = (e) => {
+    const exp = e.target.closest("[data-expand]")?.dataset.expand;
+    if (exp) return expandGroup(exp);
+    const mute = e.target.closest("[data-mute]")?.dataset.mute;
+    if (mute !== undefined) {
+      routes[+mute].hidden = !routes[+mute].hidden;
+      lastJourneyKey = "";
+      renderActiveTray();
+      schedule();
+      return;
+    }
+    const rem = e.target.closest("[data-remove]")?.dataset.remove;
+    if (rem !== undefined) {
+      const removed = routes.splice(+rem, 1)[0];
+      if (removed?.name === expandedGroup) expandedGroup = null;
+      refresh();
+      return;
+    }
+    const foc = e.target.closest("[data-focus-route]")?.dataset.focusRoute;
+    if (foc !== undefined) {
+      activeRoute = +foc;
+      current = -1;
+      renderActiveTray();
+      renderFollow();
+      renderNotes();
+      progress();
+      schedule();
+    }
+  };
+
+  $("follow").onclick = (e) => {
+    const idx = e.target.dataset.bookIdx;
+    if (idx === undefined) return;
+    const targetBook = data.books[+idx];
+    if (!targetBook) return;
+    const targetSeries = targetBook.series;
+    const primaryName = (routes[activeRoute] || routes[0])?.name || "";
+    if (!cycles.includes(targetBook)) {
+      // Switch active series automatically!
+      const saga = $("saga");
+      for (let i = 0; i < saga.options.length; i++) {
+        if (saga.options[i].value === targetSeries) {
+          saga.selectedIndex = i;
+          saga.onchange();
+          break;
+        }
+      }
+    }
+    previousName = primaryName;
+    setBook(targetBook);
+    $("follow").querySelector("details")?.setAttribute("open", "");
+  };
+
   $("record").onclick = (e) => {
-    const member = e.target.dataset.member;
+    const member = e.target.closest("[data-member]")?.dataset.member;
     if (member) {
-      kind = "all";
-      populate($("person"));
-      $("person").value = member;
-      $("person").onchange();
-      $("picker").scrollIntoView({ block: "nearest" });
+      const next = book.routes.find((r) => r.name === member);
+      if (!next) return;
+      const existing = routes.findIndex((r) => r.name === member);
+      if (existing >= 0) {
+        activeRoute = existing;
+      } else if (routes.length < MAX_ROUTES) {
+        routes.push({ ...next, isBranch: true });
+        activeRoute = routes.length - 1;
+      } else {
+        routes[0] = { ...next };
+        activeRoute = 0;
+      }
+      refresh();
       return;
     }
     const btn = e.target.closest("[data-index]");
     if (!btn) return;
-    activeRoute = Number(btn.dataset.route);
-    showStop(Number(btn.dataset.index));
+    activeRoute = +btn.dataset.route;
+    showStop(+btn.dataset.index, true);
   };
-  $("person").onchange = () => {
-    const next = book.routes.find((r) => r.name === $("person").value);
-    if (next === routes[1]) routes[1] = routes[0];
-    routes[0] = next;
-    refresh();
-  };
-  $("other").onchange = () => {
-    routes[1] = book.routes.find((r) => r.name === $("other").value);
-    refresh();
-  };
-  $("compare").onclick = () => {
-    if (routes.length === 2) routes.pop();
-    else
-      routes.push(
-        book.routes.find((r) => r !== routes[0] && r.stops.length > 1) ||
-          book.routes.find((r) => r !== routes[0]),
-      );
-    refresh();
-  };
-  $("clear").onclick = () => setBook(null);
 
-  function visits(name) {
+  $("legend").onclick = (e) => {
+    const item = e.target.closest("[data-legend]");
+    if (!item) return;
+    activeRoute = +item.dataset.legend;
+    renderActiveTray();
+    renderFollow();
+    renderNotes();
+    progress();
+    schedule();
+  };
+  $("legend").onpointerover = (e) => {
+    const item = e.target.closest("[data-legend]");
+    hoveredRouteIdx = item ? +item.dataset.legend : -1;
+    schedule();
+  };
+  $("legend").onpointerleave = () => {
+    if (hoveredRouteIdx !== -1) {
+      hoveredRouteIdx = -1;
+      schedule();
+    }
+  };
+
+  // Playback dock controls (60fps scrub — never triggers layout reflow!)
+  $("step").oninput = () => {
+    stopPlayback();
+    showStop(+$("step").value - 1, false);
+  };
+  $("step").onchange = () => {
+    if (followCam && current >= 0) showStop(current, true);
+  };
+  $("next").onclick = () => {
+    stopPlayback();
+    showStop(current + 1);
+  };
+  $("prev").onclick = () => {
+    stopPlayback();
+    showStop(current < 0 ? routes[activeRoute].stops.length - 1 : current - 1);
+  };
+  $("whole").onclick = () => {
+    stopPlayback();
+    $("area").value = "";
+    frame = trips.bounds(data, routes);
+    showStop(-1, true);
+  };
+  $("syncAll").onclick = () => {
+    syncAll = !syncAll;
+    lastJourneyKey = "";
+    progress();
+    schedule();
+  };
+  $("followCam").onclick = () => {
+    followCam = !followCam;
+    progress();
+  };
+  $("playBtn").onclick = () => {
+    if (playTimer) return stopPlayback();
+    const route = routes[activeRoute];
+    if (!route || route.stops.length < 2) return;
+    if (current < 0 || current >= route.stops.length - 1) showStop(0);
+    $("playBtn").innerHTML = '<svg><use href="#pause"/></svg>';
+    $("playBtn").setAttribute("aria-label", "Pause journey");
+    playTimer = setInterval(() => {
+      const r = routes[activeRoute];
+      if (!r || current >= r.stops.length - 1) return stopPlayback();
+      showStop(current + 1);
+    }, 1150);
+  };
+
+  // Popovers (Layers & Map Key)
+  function togglePopover(btn, menu) {
+    const open = menu.hidden;
+    $("layersMenu").hidden = true;
+    $("key").hidden = true;
+    $("layersBtn").setAttribute("aria-expanded", "false");
+    $("keyToggle").setAttribute("aria-expanded", "false");
+    menu.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+  }
+  $("layersBtn").onclick = (e) => {
+    e.stopPropagation();
+    togglePopover($("layersBtn"), $("layersMenu"));
+  };
+  $("keyToggle").onclick = (e) => {
+    e.stopPropagation();
+    togglePopover($("keyToggle"), $("key"));
+  };
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".popover-anchor")) {
+      $("layersMenu").hidden = true;
+      $("key").hidden = true;
+      $("layersBtn").setAttribute("aria-expanded", "false");
+      $("keyToggle").setAttribute("aria-expanded", "false");
+    }
+  });
+  for (const [id, prop] of [
+    ["togLabels", "labels"],
+    ["togTerrain", "terrain"],
+    ["togRoutes", "routes"],
+    ["togChevrons", "chevrons"],
+    ["togBadges", "badges"],
+  ]) {
+    $(id).onchange = () => {
+      layerOpts[prop] = $(id).checked;
+      plateKey = "";
+      lastLabelKey = "";
+      lastJourneyKey = "";
+      schedule();
+    };
+  }
+
+  // Anchored stop callout
+  function openCallout(badge) {
+    const name = badge.name;
+    const c = data.styles[style];
     const list = routes
       .flatMap((r, i) =>
-        r.stops.map((stop, j) =>
-          stop === name && (i !== activeRoute || current < 0 || j <= current)
-            ? '<button data-route="' +
-              i +
-              '" data-index="' +
-              j +
-              '">' +
-              esc(r.name) +
-              " · Stop " +
-              (j + 1) +
-              " →</button>"
-            : "",
-        ),
+        r.stops.map((stop, j) => {
+          if (stop !== name) return "";
+          if (current >= 0 && !syncAll && i === activeRoute && j > current) return "";
+          const col = r.color || trips.color(i, c);
+          return `<button data-route="${i}" data-index="${j}" style="--route:${esc(col)}"><span class="vdot"></span><span>${esc(r.name)} · Stop ${j + 1}</span></button>`;
+        }),
       )
       .join("");
     $("visitName").textContent = name + (trips.estimated(data, name) ? " · est." : "");
-    $("visits").innerHTML = list;
-    $("callout").hidden = false;
+    $("visits").innerHTML = list || "<p class='muted-meta'>No visible visits at current step.</p>";
+    const el = $("callout");
+    el.hidden = false;
+    // Anchor cleanly beside the clicked stop pin, clamped inside viewport!
+    const sx = x + badge.x * scale;
+    const sy = y + badge.y * scale;
+    const left = clamp(sx + 16, drawerInsetLeft() + 12, viewW - 280);
+    const top = clamp(sy - 24, 12, viewH - 180);
+    el.style.left = left + "px";
+    el.style.top = top + "px";
   }
   $("hideVisit").onclick = () => ($("callout").hidden = true);
   $("visits").onclick = (e) => {
-    if (e.target.dataset.route === undefined) return;
-    activeRoute = Number(e.target.dataset.route);
-    showStop(Number(e.target.dataset.index));
+    const btn = e.target.closest("[data-route]");
+    if (!btn) return;
+    activeRoute = +btn.dataset.route;
+    showStop(+btn.dataset.index, true);
+    $("callout").hidden = true;
     $("record").querySelector(".selected")?.scrollIntoView({ block: "nearest" });
   };
-  let tap;
+
+  // ─────────────────────────── POINTER PAN/ZOOM + LIVE HOVER HIT-TESTING ───────────────────────────
+  let tap = null;
   const pointers = new Map();
-  const distance = ([a, b]) => Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
-  const center = (ps, k) => (ps[0][k] + ps.at(-1)[k]) / 2;
-  const pointer = (e) => ({
-    x: e.clientX - view.getBoundingClientRect().left,
-    y: e.clientY - view.getBoundingClientRect().top,
-  });
+  const dist2 = ([a, b]) => Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
+  const mid = (ps, k) => (ps[0][k] + ps[ps.length - 1][k]) / 2;
+  const localPtr = (e) => ({ x: e.clientX - viewLeft, y: e.clientY - viewTop });
+
+  function updateTooltip(px, py, hit) {
+    const tip = $("tooltip");
+    if (!hit || pointers.size) {
+      tip.hidden = true;
+      view.classList.remove("pointer");
+      return;
+    }
+    view.classList.add("pointer");
+    if (hit.kind === "stop") {
+      const b = hit.badge;
+      const visitors = [...new Set(b.visits.map((v) => v.route.name))].join(", ");
+      tip.innerHTML = `<strong>${esc(b.name)}${b.approx ? " · est." : ""}</strong><small>${esc(visitors)} (click for stops)</small>`;
+    } else if (hit.kind === "leg") {
+      const l = hit.leg;
+      tip.innerHTML = `<strong>${esc(l.route.name)}</strong><small>${esc(l.from)} → ${esc(l.to)}${l.mode !== "land" ? " · " + l.mode : ""}</small>`;
+    } else if (hit.kind === "settlement") {
+      const s = hit.settlement;
+      tip.innerHTML = `<strong>${esc(s.name)}</strong><small>${s.fort ? (data.geography.chart === "stars" ? "Charted system" : "Major stronghold") : "Settlement / landmark"}</small>`;
+    }
+    tip.hidden = false;
+    tip.style.left = clamp(px + 14, 10, viewW - 250) + "px";
+    tip.style.top = clamp(py - 46, 10, viewH - 64) + "px";
+  }
+
   view.onpointerdown = (e) => {
     if (e.button !== 0 || pointers.size >= 2) return;
+    anim = null;
     $("callout").hidden = true;
-    tap = !pointers.size && e.target.dataset.stop ? { ...pointer(e), name: e.target.dataset.stop } : null;
+    $("tooltip").hidden = true;
+    const p = localPtr(e);
+    const wx = (p.x - x) / scale, wy = (p.y - y) / scale;
+    const hit = !pointers.size ? renderer.hitTest(wx, wy, scale, lastLabelLayout, lastJourneyLayout, layerOpts.badges) : null;
+    tap = { ...p, hit };
     view.setPointerCapture(e.pointerId);
-    pointers.set(e.pointerId, pointer(e));
+    pointers.set(e.pointerId, p);
   };
+
   view.onpointermove = (e) => {
-    if (!pointers.has(e.pointerId)) return;
-    if (tap && distance([tap, pointer(e)]) > 6) tap = null;
+    const p = localPtr(e);
+    if (!pointers.has(e.pointerId)) {
+      if (!data || main.hidden) return;
+      const wx = (p.x - x) / scale, wy = (p.y - y) / scale;
+      const hit = renderer.hitTest(wx, wy, scale, lastLabelLayout, lastJourneyLayout, layerOpts.badges);
+      const prevKey = hoveredHit ? hoveredHit.kind + (hoveredHit.badge?.name || hoveredHit.settlement?.name || hoveredHit.leg?.routeIdx) : "";
+      const nextKey = hit ? hit.kind + (hit.badge?.name || hit.settlement?.name || hit.leg?.routeIdx) : "";
+      hoveredHit = hit;
+      updateTooltip(p.x, p.y, hit);
+      if (prevKey !== nextKey) schedule();
+      return;
+    }
+    if (tap && Math.hypot(tap.x - p.x, tap.y - p.y) > 6) tap = null;
     const before = [...pointers.values()];
-    pointers.set(e.pointerId, pointer(e));
+    pointers.set(e.pointerId, p);
     const after = [...pointers.values()];
-    const u = center(before, "x"),
-      v = center(before, "y");
-    if (before.length === 2) zoom(distance(after) / distance(before), u, v);
-    x += center(after, "x") - u;
-    y += center(after, "y") - v;
+    const u = mid(before, "x"), v = mid(before, "y");
+    if (before.length === 2) zoom(dist2(after) / dist2(before), u, v);
+    x += mid(after, "x") - u;
+    y += mid(after, "y") - v;
     schedule();
   };
+
+  view.onpointerleave = () => {
+    if (hoveredHit) {
+      hoveredHit = null;
+      $("tooltip").hidden = true;
+      view.classList.remove("pointer");
+      schedule();
+    }
+  };
+
   view.onpointerup = (e) => {
-    if (tap && pointers.has(e.pointerId)) visits(tap.name);
+    if (tap && pointers.has(e.pointerId)) {
+      if (tap.hit?.kind === "stop") {
+        openCallout(tap.hit.badge);
+      } else if (tap.hit?.kind === "leg") {
+        activeRoute = tap.hit.leg.route._origIdx ?? tap.hit.leg.routeIdx;
+        showStop(tap.hit.leg.legIdx + 1, false);
+        renderActiveTray();
+        renderNotes();
+      }
+    }
     tap = null;
     pointers.delete(e.pointerId);
   };
@@ -575,41 +1266,81 @@
     tap = null;
     pointers.delete(e.pointerId);
   };
-  view.ondblclick = (e) => zoom(1.8, pointer(e).x, pointer(e).y);
+  view.ondblclick = (e) => {
+    const p = localPtr(e);
+    zoom(1.85, p.x, p.y);
+  };
   view.addEventListener(
     "wheel",
     (e) => {
       e.preventDefault();
-      const p = pointer(e);
-      zoom(Math.exp(clamp(-e.deltaY * (e.deltaMode ? 0.04 : 0.002), -0.8, 0.8)), p.x, p.y);
+      const p = localPtr(e);
+      zoom(Math.exp(clamp(-e.deltaY * (e.deltaMode ? 0.04 : 0.0022), -0.8, 0.8)), p.x, p.y);
     },
     { passive: false },
   );
   $("in").onclick = () => zoom(1.5);
   $("out").onclick = () => zoom(1 / 1.5);
-  $("reset").onclick = () => fit();
-  view.onkeydown = (e) => {
+  $("reset").onclick = () => fit(frame, true);
+
+  // Global keyboard shortcuts
+  window.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      return find();
+    }
+    if (e.target.matches("input, textarea, select") || document.querySelector("dialog[open]")) return;
+    if (e.key === "/") {
+      e.preventDefault();
+      return find();
+    }
+    if (main.hidden) return;
+    if (e.key.toLowerCase() === "b") {
+      e.preventDefault();
+      if (drawer.classList.contains("collapsed")) $("drawerToggle").click();
+      else $("drawerClose").click();
+      return;
+    }
+    if (e.key === " " && routes.length) {
+      e.preventDefault();
+      return $("playBtn").click();
+    }
+    if (e.key === "[" && routes.length) {
+      e.preventDefault();
+      return $("prev").click();
+    }
+    if (e.key === "]" && routes.length) {
+      e.preventDefault();
+      return $("next").click();
+    }
     const f = {
-      ArrowRight: () => (x -= 48),
-      ArrowLeft: () => (x += 48),
-      ArrowUp: () => (y += 48),
-      ArrowDown: () => (y -= 48),
+      ArrowRight: () => (x -= 64),
+      ArrowLeft: () => (x += 64),
+      ArrowUp: () => (y += 64),
+      ArrowDown: () => (y -= 64),
       "+": () => zoom(1.5),
       "=": () => zoom(1.5),
       "-": () => zoom(1 / 1.5),
       Escape: () => ($("callout").hidden = true),
-      Home: () => fit(),
+      Home: () => fit(frame, true),
     }[e.key];
     if (f) {
       e.preventDefault();
+      anim = null;
       f();
       schedule();
     }
-  };
+  });
+
   const observer = new ResizeObserver(() => {
-    if (!main.hidden) fit(focused);
+    if (!main.hidden) {
+      updateViewMetrics();
+      fit(focused, false);
+    }
   });
   observer.observe(view);
+
+  // ─────────────────────────── EXPORT DIALOG ───────────────────────────
   $("guide").onclick = () => $("info").showModal();
   document.querySelectorAll(".close").forEach((b) => (b.onclick = () => b.closest("dialog").close()));
   $("export").onclick = () => {
@@ -626,20 +1357,15 @@
       option("view", "Current view");
     $("save").showModal();
   };
+
   function crop() {
     const [, , w, h] = world;
-    const a = clamp(-x / scale, 0, w),
-      b = clamp(-y / scale, 0, h);
-    return [
-      a,
-      b,
-      clamp((view.clientWidth - x) / scale, 0, w) - a,
-      clamp((view.clientHeight - y) / scale, 0, h) - b,
-    ];
+    const a = clamp(-x / scale, 0, w), b = clamp(-y / scale, 0, h);
+    return [a, b, Math.max(1, clamp((viewW - x) / scale, 0, w) - a), Math.max(1, clamp((viewH - y) / scale, 0, h) - b)];
   }
-  async function png(svg) {
-    const url = urlFor(svg),
-      img = new Image();
+
+  async function pngFromSVG(svg) {
+    const url = urlFor(svg), img = new Image();
     try {
       img.src = url;
       await img.decode();
@@ -654,35 +1380,43 @@
       URL.revokeObjectURL(url);
     }
   }
+
+  async function resolveReliefDataURI(worldObj) {
+    if (worldObj.relief) return worldObj.relief;
+    if (!worldObj._reliefUrl) return null;
+    const resp = await fetch(worldObj._reliefUrl);
+    const blob = await resp.blob();
+    return await new Promise((resolve) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(fr.result);
+      fr.readAsDataURL(blob);
+    });
+  }
+
   $("saveFile").onclick = async () => {
-    const format = $("format").value,
-      mode = $("framing").value;
+    const format = $("format").value, mode = $("framing").value;
     const partial = current >= 0 && $("scope").value === "part";
-    const selected = routes.map((r, i) =>
-      partial && activeRoute === i ? { ...r, stops: r.stops.slice(0, current + 1) } : r,
-    );
+    const selected = routes
+      .filter((r) => !r.hidden)
+      .map((r, i) => (partial && (syncAll || i === activeRoute) ? { ...r, stops: r.stops.slice(0, current + 1) } : r));
     const box = { region: frame, journey: trips.bounds(data, selected), world, view: crop() }[mode];
     const subject = mode === "region" ? $("area").value : mode === "view" ? "Detail" : "";
-    const title =
-      [book?.title, subject, partial ? "Stop " + (current + 1) : ""].filter(Boolean).join(" · ") || data.name;
-    const filename = [atlasData.title, title, ...routes.map((r) => r.name), map.stylesFor(data)[style]]
+    const title = [book?.title, subject, partial ? "Stop " + (current + 1) : ""].filter(Boolean).join(" · ") || data.name;
+    const filename = [atlasData.title, title, ...selected.map((r) => r.name), map.stylesFor(data)[style]]
       .join("-")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-");
     $("saveFile").disabled = true;
     $("status").textContent = "Rendering map…";
     try {
-      const svg = trips.sheet(
-        data,
-        plate(),
-        box,
-        title,
-        selected,
-        Number(format) || sizes[0],
-        trips.keys(routes),
-      );
+      const exportData = { ...data };
+      if (data.styles[style].usesRelief && !exportData.relief && exportData._reliefUrl) {
+        exportData.relief = await resolveReliefDataURI(exportData);
+      }
+      const p = map.plate(exportData, style);
+      const svg = trips.sheet(exportData, p, box, title, selected, Number(format) || sizes[0], trips.keys(routes));
       const a = document.createElement("a");
-      a.href = format === "svg" ? urlFor(svg) : await png(svg);
+      a.href = format === "svg" ? urlFor(svg) : await pngFromSVG(svg);
       a.download = filename + "." + (format === "svg" ? "svg" : "png");
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
@@ -694,7 +1428,8 @@
       $("saveFile").disabled = false;
     }
   };
-  // Index a place once per itinerary. Selecting it opens the first visit.
+
+  // ─────────────────────────── COMMAND-PALETTE SEARCH ───────────────────────────
   const fold = (s) =>
     s
       .toLowerCase()
@@ -702,120 +1437,157 @@
       .replace(/[\u0300-\u036f'’]/g, "")
       .replace(/[-.\s]+/g, " ")
       .trim();
-  const index = [];
-  function add(item, label, type, b = null, r = null, stop = null) {
-    index.push({ item, label, type, b, r, stop, term: fold(label) });
-  }
-  for (const item of worlds) {
-    add(item, item.name, "Map");
-    if (item.title !== item.name) add(item, item.title, "Collection");
-    for (const area of Object.keys(item.places.regions)) add(item, area, "Region");
-    const visited = new Set();
-    for (const b of item.books) {
-      add(item, b.title, "Book", b);
-      for (const r of b.routes) {
-        add(item, r.name, r.members ? "Group" : "Traveler", b, r);
-        for (const stop of new Set(r.stops)) {
-          add(item, stop, "Visit", b, r, stop);
-          visited.add(stop);
+
+  let index = null;
+  async function ensureSearchIndex() {
+    if (index) return index;
+    index = [];
+    if (atlasData._searchUrl) {
+      const resp = await fetch(atlasData._searchUrl);
+      const raw = await resp.json();
+      for (const row of raw) {
+        const item = worlds.find((w) => w.id === row[0]);
+        if (item) index.push({ item, label: row[1], type: row[2], bookTitle: row[3] || null, routeName: row[4] || null, stop: row[5] || null, term: fold(row[1]) });
+      }
+      return index;
+    }
+    const add = (item, label, type, b = null, r = null, stop = null) =>
+      index.push({ item, label, type, b, r, stop, term: fold(label) });
+    for (const item of worlds) {
+      add(item, item.name, "Map");
+      if (item.title !== item.name) add(item, item.title, "Collection");
+      for (const area of Object.keys(item.places.regions)) add(item, area, "Region");
+      const visited = new Set();
+      for (const b of item.books) {
+        add(item, b.title, "Book", b);
+        for (const r of b.routes) {
+          add(item, r.name, r.members ? "Group" : "Traveler", b, r);
+          for (const stop of new Set(r.stops)) {
+            add(item, stop, "Visit", b, r, stop);
+            visited.add(stop);
+          }
         }
       }
+      for (const name of Object.keys(item.places.settlements)) {
+        if (!visited.has(name)) add(item, name, "Landmark");
+      }
     }
-    for (const name of Object.keys(item.places.settlements)) {
-      if (!visited.has(name)) add(item, name, "Landmark");
-    }
+    return index;
   }
+
   let matches = [],
-    filterTitle = "";
-  function search() {
+    filterTitle = "",
+    kbIndex = 0;
+
+  async function search() {
+    const idx = await ensureSearchIndex();
     const q = fold($("query").value);
     const score = (hit) => (hit.term === q ? 0 : hit.term.startsWith(q) ? 2 : 4) + (hit.stop ? 1 : 0);
-    matches = index
+    matches = idx
       .filter(
         (hit) =>
           (!filterTitle || hit.item.title === filterTitle) &&
-          (q ? hit.term.includes(q) : hit.type === "Book" || (!hit.item.books.length && hit.type === "Map")),
+          (q ? hit.term.includes(q) : hit.type === "Book" || (!hit.item.books?.length && !hit.item._bookCount && hit.type === "Map")),
       )
       .sort((a, b) => score(a) - score(b));
+    kbIndex = 0;
     listMatches(0);
   }
+
   function listMatches(start) {
     const end = start + 40;
     $("matches").innerHTML =
       matches
         .slice(start, end)
-        .map(({ item, label, type, b, r, stop }, i) => {
-          const context = [type, stop ? r.name : null, b && type !== "Book" ? b.title : null, item.name]
-            .filter(Boolean)
-            .join(" · ");
-          return (
-            '<button data-hit="' +
-            (start + i) +
-            '"><strong>' +
-            esc(label) +
-            "</strong><small>" +
-            esc(context) +
-            "</small></button>"
-          );
+        .map(({ item, label, type, b, r, bookTitle, routeName, stop }, i) => {
+          const bName = b?.title || bookTitle;
+          const rName = r?.name || routeName;
+          const context = [stop ? rName : null, bName && type !== "Book" ? bName : null, item.name].filter(Boolean).join(" · ");
+          return `<button data-hit="${start + i}" class="${i === 0 ? "kb-active" : ""}">
+            <div><strong>${esc(label)}</strong>${context ? `<small>${esc(context)}</small>` : ""}</div>
+            <span class="hit-kind">${esc(type)}</span>
+          </button>`;
         })
-        .join("") || "<p>No matches. Try a shorter name.</p>";
+        .join("") || '<p class="roster-empty">No matches. Try a shorter name.</p>';
     if (matches.length > 40) {
       $("matches").insertAdjacentHTML(
         "beforeend",
         '<div class="row">' +
-          (start ? '<button data-page="' + (start - 40) + '">← Previous</button>' : "") +
-          "<small>" +
-          (start + 1) +
-          "–" +
-          Math.min(end, matches.length) +
-          " of " +
-          matches.length +
-          "</small>" +
-          (end < matches.length ? '<button data-page="' + end + '">Next →</button>' : "") +
+          (start ? `<button data-page="${start - 40}">← Previous</button>` : "<span></span>") +
+          `<small>${start + 1}–${Math.min(end, matches.length)} of ${matches.length}</small>` +
+          (end < matches.length ? `<button data-page="${end}">Next →</button>` : "<span></span>") +
           "</div>",
       );
     }
     $("matches").scrollTop = 0;
   }
+
   function find() {
-    filterTitle = main.hidden ? "" : data.title;
-    const items = filterTitle ? shelves.get(filterTitle) : worlds;
-    $("findNote").textContent =
-      (filterTitle || "All worlds") +
-      (items.some((item) => item.books.length) ? " · Results may contain spoilers." : "");
+    const inWorld = !main.hidden && data;
+    filterTitle = inWorld ? data.title : "";
+    $("findScope").hidden = !inWorld;
+    if (inWorld) {
+      for (const b of $("findScope").children) b.setAttribute("aria-pressed", b.dataset.scope === "world");
+    }
+    $("findNote").textContent = (filterTitle || "All worlds") + " · Results may contain spoilers.";
     $("query").value = "";
     search();
     $("finder").showModal();
     $("query").focus();
   }
+
+  $("findScope").onclick = (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    for (const b of $("findScope").children) b.setAttribute("aria-pressed", b === btn);
+    filterTitle = btn.dataset.scope === "world" ? data.title : "";
+    $("findNote").textContent = (filterTitle || "All worlds") + " · Results may contain spoilers.";
+    search();
+  };
   $("query").oninput = search;
   $("query").onkeydown = (e) => {
-    if (e.key === "Enter") {
+    const btns = [...$("matches").querySelectorAll("[data-hit]")];
+    if (!btns.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      $("matches").querySelector("[data-hit]")?.click();
+      btns[kbIndex]?.classList.remove("kb-active");
+      kbIndex = (kbIndex + (e.key === "ArrowDown" ? 1 : btns.length - 1)) % btns.length;
+      btns[kbIndex]?.classList.add("kb-active");
+      btns[kbIndex]?.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      (btns[kbIndex] || btns[0])?.click();
     }
   };
-  $("matches").onclick = (e) => {
+  $("matches").onclick = async (e) => {
     const button = e.target.closest("button");
     if (!button) return;
     if (button.dataset.page !== undefined) return listMatches(+button.dataset.page);
-    const { item, b, r, stop, type, label } = matches[button.dataset.hit];
+    const hit = matches[button.dataset.hit];
+    if (!hit) return;
     $("finder").close();
-    openShelf(item, b?.series);
-    if (type === "Region") {
-      $("area").value = label;
+    const loaded = await ensureWorldLoaded(hit.item);
+    const b = hit.b || (hit.bookTitle ? loaded.books.find((x) => x.title === hit.bookTitle) : null);
+    const r = hit.r || (b && hit.routeName ? b.routes.find((x) => x.name === hit.routeName) : null);
+    await openShelf(loaded, b?.series);
+    if (hit.type === "Region") {
+      $("area").value = hit.label;
       $("area").onchange();
-    } else if (type === "Landmark") {
-      const [a, b] = trips.position(data, label);
-      frame = [a - 90, b - 65, 180, 130];
-      fit();
+    } else if (hit.type === "Landmark") {
+      const [a, y0] = trips.position(data, hit.label);
+      frame = clampBoxToWorldAndPanel([a - 95, y0 - 65, 190, 130], [a, y0]);
+      fit(frame, true);
     } else if (b) {
       previousName = r?.name || "";
       setBook(b);
-      if (stop) showStop(r.stops.indexOf(stop));
-      $("travel").scrollIntoView({ block: "nearest" });
+      if (hit.stop && r) {
+        const si = r.stops.indexOf(hit.stop);
+        if (si >= 0) showStop(si, true);
+      }
+      if (drawer.classList.contains("collapsed")) $("drawerToggle").click();
     }
   };
-  $("searchAll").onclick = $("searchWorld").onclick = find;
+
+  $("searchAll").onclick = $("heroSearch").onclick = $("searchWorld").onclick = find;
   buildLibrary();
 })();

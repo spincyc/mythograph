@@ -8,35 +8,58 @@ const Cartography = ((base, labels, ornament, sky, symbols, terrain) => {
 
   function separators(c, panels) {
     if (!panels) return "";
+    const inset = c.layers.frame ? 12 : 0;
+    const x0 = inset, x1 = world[2] - inset, y0 = inset, y1 = world[3] - inset;
     const lines =
-      (panels.x || []).map((x) => `M${x} 0V${world[3]}`).join("") +
-      (panels.y || []).map((y) => `M0 ${y}H${world[2]}`).join("");
+      (panels.x || []).map((x) => `M${x} ${y0}V${y1}`).join("") +
+      (panels.y || []).map((y) => `M${x0} ${y}H${x1}`).join("");
     return group(
       `fill="none" stroke="${c.pen}"`,
       path(lines, `stroke="${c.paper}" stroke-width="10"`) + path(lines, 'stroke-width="1.8"'),
     );
   }
 
+  // Cache prepared geometry per world object so switching styles does not recompute organic coastlines/trees/peaks.
+  const geomCache = new WeakMap();
+  function prepareWorld(data, isStar = data.geography?.chart === "stars") {
+    let cached = geomCache.get(data);
+    if (!cached || cached._star !== !!isStar) {
+      cached = isStar ? sky.prepare(data.geography) : terrain.prepare(data);
+      cached._star = !!isStar;
+      geomCache.set(data, cached);
+    }
+    return cached;
+  }
+
   function plate(data, id) {
     if (!Object.hasOwn(data.styles, id)) throw Error(`Unknown style ${id}`);
     const c = data.styles[id];
     const attrs = `font-family="${c.font.face}" fill="${c.pen}" font-weight="${c.font.weight}" text-anchor="middle" stroke-linejoin="round"`;
-    const marks = c.star ? "" : symbols(c);
-    const background = c.star ? sky(c, data.geography) : terrain(c, data, marks);
+    const needsSymbols = !c.star && (c.layers.trees || c.layers.peaks || c.layers.ships || (!c.modern && c.layers.markers));
+    const marks = needsSymbols ? symbols(c) : "";
+    const geom = prepareWorld(data, c.star);
+    const background = c.star ? sky(c, data.geography, geom, data) : terrain(c, data, marks, geom);
     const terrainLayer = group(attrs, background + separators(c, data.geography.panels));
     const labelsAt = (box, scale) => group(attrs, labels(c, data.places, box, scale));
+    const labelsLayout = (box, scale) => labels.layout(c, data.places, box, scale);
+    const usesCartographer = /\bCartographer\b/.test(c.font.face);
+    let cachedLabels = null;
     return {
       ground: terrainLayer + (c.star ? "" : group(attrs, ornament(c, data))),
       terrainLayer,
       symbols: marks,
-      labels: labelsAt(world, 1),
+      geom,
+      get labels() {
+        return (cachedLabels ??= labelsAt(world, 1));
+      },
       labelsAt,
-      font: data.assets.font,
+      labelsLayout,
+      font: usesCartographer ? data.assets.font : "",
       c,
     };
   }
 
-  return { ...base, stylesFor, plate };
+  return { ...base, stylesFor, plate, prepareWorld };
 })(
   typeof module !== "undefined" ? require("./render/base") : AtlasBase,
   typeof module !== "undefined" ? require("./render/labels") : AtlasLabels,

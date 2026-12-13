@@ -4,13 +4,13 @@ function cli(name, run) {
     name === "export"
       ? { hash: { type: "boolean" }, plan: { type: "boolean" } }
       : name === "build"
-        ? { out: { type: "string" } }
+        ? { out: { type: "string" }, site: { type: "string" } }
         : {};
   const usage =
     "Mythograph · " + name + "\n\nnode tools/" +
     name +
     ".js " +
-    (name === "export" ? "[DIRECTORY | --plan | --hash] " : name === "build" ? "[--out FILE] " : "") +
+    (name === "export" ? "[DIRECTORY | --plan | --hash] " : name === "build" ? "[--out FILE | --site DIR] " : "") +
     "[--spec FILE] [--engine DIR] [MAP_ID ...]";
   try {
     const { values, positionals } = parseArgs({

@@ -14,17 +14,17 @@ To create a map, try the [small example atlas](examples/atlas.html) and follow t
 
 ## Finding your way
 
-- **Search** the library for a traveler, group, book, region or place. Try *Corban*, *Darujhistan* or *Matachin Tower*. Search inside an open collection to narrow the results. A visit opens the first occurrence of that place in the chosen itinerary.
-- **Explore** by dragging, scrolling or pinching. Double-click to zoom. Focus the map to pan with the arrow keys, zoom with + or −, and fit the selection with Home. Switch styles without losing your position.
-- **Follow** a traveler or group through a volume. Tap a letter on the map to see who visited and when. A repeated letter in the list means a return visit. Step through the route or choose **Full route** to see it all.
-- **Compare** two journeys from the same book. Select a stop in either list to control that journey. Open a group member's name to switch to their own entry. The **Follow** list links matching names across books in the selected series.
-- **Export map** saves the whole world, a region, a framed journey or your current view. Choose SVG for scalable linework or PNG at 4,096 or 8,400 pixels on the long edge. During a journey, choose the part already covered or the full itinerary. A large PNG may need substantial browser memory.
+- **Search** the library or open world (`Ctrl+K` or `/`) for a traveler, group, book, region or place. Try *Corban*, *Darujhistan* or *Matachin Tower*. A visit opens the first occurrence of that place in the chosen itinerary.
+- **Explore** edge-to-edge by dragging, scrolling or pinching at 60 FPS. Double-click to zoom. Focus the map to pan with the arrow keys, zoom with `+` or `−`, toggle the explorer drawer with `B`, toggle layers from the header, and fit the selection with `Home`. Switch styles without losing your position.
+- **Follow** a traveler or group through a volume. Hover any settlement, route leg or stop badge for instant context, and click a stop to see every visit. Play/pause (`Space`) or step (`[` / `]`) through the route, or toggle **Full route**. Parallel lanes separate along shared corridors and return trips with directional arrows, ringed origins and destination pins.
+- **Overlay & Expand Groups**: Overlay up to **8 journeys** simultaneously from the searchable roster (`+`), toggle **Sync all** to scrub them together, or click **Expand** on any group to display its shared trunk alongside converging and diverging member branches. The **Follow** list links matching names across every volume and series on the map.
+- **Export map** saves the whole world, a region, a framed journey or your current view. Choose SVG for scalable linework or PNG at 4,096 or 8,400 pixels on the long edge. During a journey, choose the part already covered or the full itinerary.
 
 ![Comparing Corban and Veradis in Malice](docs/journeys.jpg)
 
 ## Collection
 
-The atlas covers 56 volumes across six collections, with 164 regional views. An entry counts an individual or group in one volume. A person can appear in several volumes or have distinct entries for different periods. Of 2,895 entries, 1,798 have multiple stops and 1,097 have one documented location. The 9,045 visits include returns.
+The atlas covers 56 volumes across six collections, with 165 regional views. An entry counts an individual or group in one volume. A person can appear in several volumes or have distinct entries for different periods. Of 2,895 entries, 1,798 have multiple stops and 1,097 have one documented location. The 9,045 visits include returns.
 
 | Map set | Volumes | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -34,9 +34,9 @@ The atlas covers 56 volumes across six collections, with 164 regional views. An 
 | [Malazan · Kurald Galain](maps/kharkanas/) | 2 | 10 | 116 | 17 | 38 | 381 |
 | [Malazan · Bauchelain and Korbal Broach](maps/necromancers/) | 7 | 6 | 128 | 16 | 37 | 405 |
 | [Coldfire and prequels](maps/coldfire/) | 5 | 23 | 134 | 41 | 70 | 474 |
-| [The Sun Eater](maps/sun-eater/) | 7 | 23 | 233 | 53 | 112 | 771 |
+| [The Sun Eater](maps/sun-eater/) | 7 | 24 | 233 | 53 | 112 | 774 |
 | [The Book of the New Sun and coda](maps/urth/) | 5 | 10 | 162 | 33 | 91 | 519 |
-| **Total** | **56** | **164** | **2,895** | **529** | **1,097** | **9,201** |
+| **Total** | **56** | **165** | **2,895** | **529** | **1,097** | **9,204** |
 
 The **Series** menu under Malazan switches among the ten *Book of the Fallen* novels, six *Novels of the Malazan Empire*, four *Path to Ascendancy* books, three *Tales of Witness*, two *Kharkanas* novels and seven novellas. This is the publication coverage used on 13 December 2026. The ancient setting has its own geography. The novellas use six independent diagrams. Distance and direction across panel boundaries have no meaning.
 
@@ -84,9 +84,10 @@ node tools/build.js --spec examples/collection.json --engine examples/custom-eng
 # Rebuild just a selection, using the stock engine.
 node tools/build.js urth sun-eater --out .scratch/science.html
 
-# Validate and rebuild the full reader.
+# Validate and rebuild the offline reader and lazy-loaded web site.
 node tools/check.js
 node tools/build.js
+node tools/build.js --site .scratch/site
 ```
 
 Open the output HTML in a browser. The checked-in [example reader](examples/atlas.html) uses the second command with `--out examples/atlas.html`. Choose *The Lantern Voyage* and switch to **Indigo**. Its [style file](examples/custom-engine/styles/40-indigo.json) inherits parchment and overrides selected fields. Both maps also work with the stock engine.
@@ -97,14 +98,14 @@ Open the output HTML in a browser. The checked-in [example reader](examples/atla
 | Which maps appear, and in what order | [Collection](data/collection.json) |
 | Reader title, route appearance, export sizes and framing | [Engine settings](engine/atlas.json) or a separate [override directory](examples/custom-engine/) |
 | Colors, symbols, layer visibility, typography and stroke weights | [Style definitions](engine/styles/) |
-| How an element is drawn across all maps | [Rendering modules](atlas/render/) or [journeys](atlas/journeys.js) |
+| How an element is drawn across all maps | [Rendering modules](atlas/render/), [Canvas renderer](atlas/canvas.js) or [journeys](atlas/journeys.js) |
 | How users explore the compiled data | [Reader](atlas/reader.js), [HTML template](atlas/index.html) and [CSS](atlas/reader.css) |
 
 See the [map specification](docs/maps.md) and [style guide](docs/styles.md) for the available fields, examples and extension points. Make changes in the sources and rebuild. Generated HTML and map downloads can be replaced by the tools.
 
 ### Terrain, packaging and verification
 
-Use Python for fresh relief shading, browser checks, world images and archive verification. The tested environment uses Python 3.14 and the pinned [requirements](requirements.txt). Packaging uses Bash, GNU tar and Zstandard. Chromium on PATH takes priority over Playwright's installation.
+Use Python (NumPy + Pillow, no SciPy required) for fresh relief shading, world packaging and archive verification. Packaging uses Bash, system Chromium (via tiled CDP capture), GNU tar and Zstandard.
 
 ```sh
 python3 -m venv .scratch/venv

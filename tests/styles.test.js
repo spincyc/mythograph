@@ -78,15 +78,15 @@ test("chart variants merge by id, retaining file order even for forward referenc
   const p = render(loaded.land, "dusk");
   assert.equal(p.c, loaded.land.dusk);
   assert.match(p.ground, /stroke="#abf" stroke-width="2.3"/);
-  assert.match(p.ground, /M123 0V960M456 0V960M0 789H1400/);
+  assert.match(p.ground, /M123 12V948M456 12V948M12 789H1388/);
   assert.doesNotMatch(p.ground, /href="#(wave|ship)"/);
   assert.match(p.labels, /font-weight="400"/);
   assert.match(p.labels, />Sea</);
   assert.doesNotMatch(p.labels, />Port</);
   assert.ok(loaded.land[first].layers.waves);
-  const grass = (svg) => svg.match(/<use href="#grass"[^>]+>/g);
+  const grass = (svg) => svg.match(/<path d="[^"]+" fill="none" stroke="[^"]+" stroke-width="\.55" opacity="\.46"\/>/g);
   const original = grass(render(styles.land, first).terrainLayer);
-  assert.ok(original.length);
+  assert.ok(original && original.length);
   assert.deepEqual(grass(p.terrainLayer), original);
   assert.equal(render(load().land, "dusk").ground, p.ground);
 });
@@ -100,11 +100,11 @@ test("sky layers preserve the positions of the remaining stars", (t) => {
   });
   const p = render(load().stars, "night");
   assert.ok(p.c.star && !p.c.usesRelief);
-  assert.doesNotMatch(p.ground, /stroke-dasharray|href="#haze"/);
-  const dust = (svg) => svg.match(/<use href="#dust"[^>]+>/g);
-  const arm = dust(p.ground);
-  const all = dust(render(styles.stars, first).ground);
-  assert.ok(arm.length && arm.length < all.length);
+  assert.doesNotMatch(p.ground, /stroke-dasharray="2 5"|stroke-width="96"/);
+  const starPaths = (svg) => svg.match(/d="(?:M[0-9.-]+,[0-9.-]+h\.01)+"/g) || [];
+  const arm = starPaths(p.ground);
+  const all = starPaths(render(styles.stars, first).ground);
+  assert.ok(arm.length >= 2 && arm.length < all.length);
   assert.deepEqual(arm, all.slice(-arm.length));
 });
 

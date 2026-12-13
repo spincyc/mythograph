@@ -29,7 +29,6 @@ def check(reader, folder):
     reader.click("#back")
     reader.locator(".folio").last.click()
     expect(reader.locator("#styles button[aria-pressed=true]")).to_have_text("Indigo")
-    reader.locator("#base").evaluate("el=>el.decode()")
     reader.click("#export")
     assert reader.locator("#format option").evaluate_all("o=>o.map(x=>x.value)") == ["svg", "1600", "1024"]
     with reader.expect_download() as result:
@@ -39,7 +38,7 @@ def check(reader, folder):
     assert hashlib.sha256(raw).hexdigest() == hashes["sound/indigo/world.svg"]
     reader.click("#save .close")
     reader.select_option("#volume", "0")
-    reader.click("#compare")
+    reader.locator(".roster-add:not(.added)").first.click()
     reader.click("#next")
     reader.click("#export")
     with reader.expect_download() as result:

@@ -1,82 +1,131 @@
 const AtlasOrnament = ((base) => {
-  const { circle, group, move, path, rect, repeat, text } = base;
+  const { circle, group, move, path, rect, repeat, round, text } = base;
 
   function compass(c, [cx, cy]) {
+    const halo = `paint-order="stroke" stroke="${c.paper}" stroke-width="3" stroke-opacity=".8"`;
     const star = repeat(16, (i) => {
-      const n = i % 4 === 0 ? 62 : i % 2 === 0 ? 43 : 28,
-        a = i % 2 === 0 ? 7 : 3;
+      const n = i % 4 === 0 ? 58 : i % 2 === 0 ? 40 : 25,
+        a = i % 2 === 0 ? 6.5 : 2.8;
       return group(
-        `transform="rotate(${22.5 * i})" stroke-width=".75"`,
-        path(`M0,-${n}L${a},-9L0,0L-${a},-9Z`, `fill="${c.paper}"`) +
-          path(`M0,-${n}L${a},-9L0,0Z`, `fill="${i % 4 === 0 ? c.pen : c.trim}"`),
+        `transform="rotate(${22.5 * i})" stroke-width=".7"`,
+        path(`M0,-${n}L${a},-8.5L0,0L-${a},-8.5Z`, `fill="${c.paper}"`) +
+          path(`M0,-${n}L${a},-8.5L0,0Z`, `fill="${i % 4 === 0 ? c.pen : c.trim}"`),
       );
     });
     const rose =
       group(
         `stroke="${c.pen}" fill="none"`,
-        circle(0, 0, 48, 'stroke-width=".65"') +
-          circle(0, 0, 44, `fill="${c.paper}" stroke-width="1.5"`) +
-          circle(0, 0, 37, 'stroke-width=".55"') +
+        circle(0, 0, 46, 'stroke-width=".6"') +
+          circle(0, 0, 42, `fill="${c.paper}" fill-opacity=".92" stroke-width="1.4"`) +
+          circle(0, 0, 35, 'stroke-width=".55"') +
           repeat(64, (i) =>
             path(
-              `M0,-${i % 4 ? 42 : 44}V-37`,
-              `transform="rotate(${(i * 360) / 64})" stroke-width="${i % 4 ? ".55" : "1.2"}"`,
+              `M0,-${i % 4 ? 40 : 42}V-35`,
+              `transform="rotate(${(i * 360) / 64})" stroke-width="${i % 4 ? ".5" : "1.1"}"`,
             ),
           ) +
           star +
-          circle(0, 0, 9, `fill="${c.paper}"`) +
-          circle(0, 0, 5, `fill="${c.trim}"`),
+          circle(0, 0, 8.5, `fill="${c.paper}"`) +
+          circle(0, 0, 4.5, `fill="${c.trim}"`),
       ) +
-      text("N", 0, -66, 18) +
-      text("S", 0, 78, 16) +
-      text("W", -73, 5, 16) +
-      text("E", 73, 5, 16);
+      text("N", 0, -63, 17, halo) +
+      text("S", 0, 74, 15, halo) +
+      text("W", -70, 5, 15, halo) +
+      text("E", 70, 5, 15, halo);
     if (c.modern)
       return group(
         move(cx, cy),
-        path("M-10,32L0,-29L10,32L0,24Z") + path("M0,-24V22L8,29Z", 'fill="white"') + text("N", 0, -34, 13),
+        path("M-9,28L0,-26L9,28L0,21Z", `fill="${c.pen}"`) +
+          path("M0,-22V19L7,26Z", `fill="${c.paper}"`) +
+          text("N", 0, -31, 12.5, halo),
       );
     return group(move(cx, cy), rose);
   }
-  function cartouche(c, data) {
-    const { compass: rose, cartouche: xy } = data.geography;
+
+  function neatline(c) {
     const ink = `stroke="${c.pen}" fill="none"`,
       gold = `stroke="${c.trim}" fill="none"`;
+    // Mask the 7px outer bleed beyond the neatline cleanly with paper tone.
+    const margin =
+      path(
+        "M0 0H1400V960H0ZM7 7V953H1393V7Z",
+        `fill="${c.paper}" fill-rule="evenodd" stroke="none"`,
+      );
+    // Alternating engraved atlas degree-bar segments along the double border.
+    let ticks = "";
+    for (let x = 14; x < 1386; x += 68) {
+      const w = Math.min(34, 1386 - x);
+      ticks += rect(x, 7.5, w, 4, `fill="${c.pen}" opacity=".22"`) + rect(x, 948.5, w, 4, `fill="${c.pen}" opacity=".22"`);
+    }
+    for (let y = 14; y < 946; y += 64) {
+      const h = Math.min(32, 946 - y);
+      ticks += rect(7.5, y, 4, h, `fill="${c.pen}" opacity=".22"`) + rect(1388.5, y, 4, h, `fill="${c.pen}" opacity=".22"`);
+    }
     const frame =
-      rect(7, 7, 1386, 946, `stroke-width="2" ${ink}`) + rect(12, 12, 1376, 936, `stroke-width=".8" ${ink}`);
+      margin +
+      ticks +
+      rect(7, 7, 1386, 946, `stroke-width="2" ${ink}`) +
+      rect(12, 12, 1376, 936, `stroke-width=".85" ${ink}`);
     const corners = repeat(4, (i) =>
       group(
         `transform="translate(${i % 2 ? 1388 : 12} ${i < 2 ? 12 : 948}) scale(${i % 2 ? -1 : 1} ${i < 2 ? 1 : -1})"`,
-        path("M0 46Q0 20 24 24Q20 0 46 0M0 24L24 0M0 12L12 0", gold) +
-          path("M5 5L16 10L10 16Z", `fill="${c.trim}"`) +
-          circle(23, 23, 3),
+        path("M0 44Q0 19 23 23Q19 0 44 0M0 22L22 0M0 11L11 0", gold) +
+          path("M5 5L15 10L10 15Z", `fill="${c.trim}"`) +
+          circle(22, 22, 2.8, `fill="${c.pen}"`),
       ),
     );
+    return frame + corners;
+  }
+
+  function scaleBar(c, geo) {
+    if (geo.scale) {
+      const w = geo.scale.width || 110;
+      const half = round(w / 2);
+      const q = round(w / 4);
+      return (
+        rect(-half, 0, w, 4.5, `fill="${c.paper}" stroke="${c.pen}" stroke-width=".7"`) +
+        rect(-half, 0, q, 4.5, `fill="${c.pen}"`) +
+        rect(0, 0, q, 4.5, `fill="${c.pen}"`) +
+        text(geo.scale.label, 0, 15, 9.5, `fill="${c.trim}" letter-spacing="1.4"`)
+      );
+    }
+    const note = geo.allEstimated ? "SCHEMATIC · APPROXIMATE POSITIONS" : "ILLUSTRATIVE CARTOGRAPHY";
+    return text(note, 0, 11, 8.8, `fill="${c.trim}" letter-spacing="1.6" opacity=".82"`);
+  }
+
+  function cartouche(c, data) {
+    const { compass: rose, cartouche: xy } = data.geography;
+    const ink = `stroke="${c.pen}" fill="none"`;
     const ornament =
-      path("M-131 0H-15L0 -6L15 0H131M-55 0Q-21 0 -18 6Q-13 12 0 0Q13 12 18 6Q21 0 55 0", ink) +
-      circle(0, 0, 3) +
-      circle(-131, 0, 2) +
-      circle(131, 0, 2);
+      path("M-118 0H-14L0 -5.5L14 0H118M-50 0Q-20 0 -16 5.5Q-11 10 0 0Q11 10 16 5.5Q20 0 50 0", ink) +
+      circle(0, 0, 2.8, `fill="${c.trim}"`) +
+      circle(-118, 0, 1.8) +
+      circle(118, 0, 1.8);
     const name = data.name.replace(/^The /, "");
-    const block =
-      c.layers.cartouche && xy
-        ? group(
-            move(...xy),
-            text(data.name.startsWith("The ") ? "T H E" : "", 0, -24, 14) +
-              text(
-                c.modern ? name.toUpperCase() : name,
-                0,
-                25,
-                Math.min(c.modern ? 32 : 49, Math.round((c.modern ? 510 : 710) / name.length)),
-              ) +
-              group(move(0, 49), ornament) +
-              text(data.title.toUpperCase(), 0, 82, 12, 'letter-spacing="2.2"') +
-              text(data.author, 0, 105, 16, 'font-style="italic"'),
-          )
-        : "";
-    return (
-      (c.layers.compass && rose ? compass(c, rose) : "") + block + (c.layers.frame ? frame + corners : "")
-    );
+    const titleSize = Math.min(c.modern ? 31 : 45, Math.round((c.modern ? 470 : 660) / Math.max(6, name.length)));
+    const boxW = Math.min(340, Math.max(264, name.length * titleSize * 0.62 + 54));
+    const halfW = round(boxW / 2);
+    const hasThe = data.name.startsWith("The ");
+    const halo = `paint-order="stroke" stroke="${c.paper}" stroke-width="3.5" stroke-opacity=".88"`;
+
+    let block = "";
+    if (c.layers.cartouche && xy) {
+      const plaque = c.modern
+        ? ""
+        : rect(-halfW, -44, boxW, 174, `rx="4" fill="${c.paper}" fill-opacity=".86" stroke="${c.pen}" stroke-width="1.2"`) +
+          rect(-halfW + 4, -40, boxW - 8, 166, `rx="2.5" fill="none" stroke="${c.trim}" stroke-width=".65" opacity=".75"`);
+      block = group(
+        move(...xy),
+        plaque +
+          (hasThe ? text("T H E", 0, -21, 12.5, `fill="${c.trim}" letter-spacing="2.5" ${halo}`) : "") +
+          text(c.modern ? name.toUpperCase() : name, 0, 21, titleSize, halo) +
+          group(move(0, 43), ornament) +
+          text(data.title.toUpperCase(), 0, 72, 11.2, `letter-spacing="2.1" ${halo}`) +
+          (data.author ? text(data.author, 0, 93, 15, `font-style="italic" ${halo}`) : "") +
+          group(move(0, 108), scaleBar(c, data.geography)),
+      );
+    }
+    return (c.layers.compass && rose ? compass(c, rose) : "") + block + (c.layers.frame ? neatline(c) : "");
   }
 
   return cartouche;

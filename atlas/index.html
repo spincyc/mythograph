@@ -6,15 +6,16 @@
 <title>/* TITLE */</title>
 <meta name="generator" content="Mythograph">
 <meta name="description" content="/* SUBTITLE */">
-<meta name="theme-color" content="#173534">
+<meta name="theme-color" content="#0f2324">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,/* ICON */">
+<style id="atlas-fonts">/* FONTS */</style>
 <style>/* STYLES */</style>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="compass" viewBox="0 0 48 48">
     <g stroke="currentColor" fill="none"><circle cx="24" cy="24" r="17.8"/><circle cx="24" cy="24" r="15.6"/>
-      <path d="M10 10l28 28M38 10L10 38"/><path d="M24 1l4.5 18.5L47 24l-18.5 4.5L24 47l-4.5-18.5L1 24l18.5-4.5Z" fill="#173534"/></g>
+      <path d="M10 10l28 28M38 10L10 38"/><path d="M24 1l4.5 18.5L47 24l-18.5 4.5L24 47l-4.5-18.5L1 24l18.5-4.5Z" fill="#0f2324"/></g>
     <path d="M24 1v23l4.5-4.5ZM47 24H24l4.5 4.5ZM24 47V24l-4.5 4.5ZM1 24h23l-4.5-4.5Z" fill="currentColor"/>
   </symbol>
   <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
@@ -25,111 +26,235 @@
   <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
   <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
   <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Zm-9 9 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+  <symbol id="panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 5v14l12-7Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7ZM13.5 5H17v14h-3.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M6 12c0 3 12 1 12-3.5"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="info-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4.5M12 8.2v.1"/></symbol>
 </svg>
+
 <div id="library">
-  <div class="library-top"><svg aria-hidden="true"><use href="#compass"/></svg><span id="libraryTitle"></span><span id="total"></span><button id="searchAll"><svg><use href="#search"/></svg>Search</button></div>
+  <div class="library-top">
+    <div class="library-brand">
+      <svg aria-hidden="true"><use href="#compass"/></svg>
+      <span id="libraryTitle"></span>
+    </div>
+    <span id="total"></span>
+    <button id="searchAll" class="pill-btn"><svg><use href="#search"/></svg><span>Search</span><kbd>/</kbd></button>
+  </div>
   <div class="library-body">
-    <div class="kicker"></div>
-    <div class="library-heading">
-      <h1>Choose a world</h1>
-      <div id="categories" aria-label="Filter collection">
-        <button aria-pressed="true">All worlds</button>
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="kicker"></div>
+        <h1>Choose a world</h1>
+      </div>
+      <div class="hero-tools">
+        <button id="heroSearch" class="hero-search" type="button">
+          <svg><use href="#search"/></svg>
+          <span>Search travelers, groups, books, places…</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <div id="categories" aria-label="Filter collection">
+          <button aria-pressed="true">All worlds</button>
+        </div>
       </div>
     </div>
     <div id="shelves"></div>
   </div>
 </div>
+
 <header hidden>
-  <button id="back" title="Return to the /* TITLE */ library" aria-label="Return to the /* TITLE */ library"><svg class="brand" aria-hidden="true"><use href="#compass"/></svg><span>/* TITLE */</span></button>
-  <h1 id="realm"></h1>
-  <div class="series"></div>
-  <button id="searchWorld" aria-label="Search this collection"><svg><use href="#search"/></svg><span>Search</span></button>
-  <button id="guide" aria-label="Atlas notes"><svg><use href="#book"/></svg><span>Atlas notes</span></button>
-  <button id="export"><svg><use href="#download"/></svg>Export<span> map</span></button>
-</header>
-<main hidden>
-  <aside>
-    <section class="geography">
-      <div id="sequence" hidden><label for="saga">Series</label><select id="saga"></select></div>
-      <h2>Map style</h2>
-      <div id="styles"></div>
-      <div id="regions">
-        <label for="area">Region</label>
-        <div class="select-wrap"><svg><use href="#pin"/></svg><select id="area"></select></div>
-      </div>
-    </section>
-    <section id="travel">
-      <div class="row"><h2>Journeys</h2><button id="clear" class="quiet" hidden>Clear routes</button></div>
-      <div id="books"></div>
-      <p id="warning">Choose a book to see its travelers. Routes and notes contain spoilers through that volume.</p>
-      <div id="picker" hidden>
-        <div class="row"><label for="person">Traveler or group</label><button class="quiet" id="compare">+ Compare</button></div>
-        <div class="types" id="types">
-          <button data-kind="all">All</button><button data-kind="people">Individuals</button><button data-kind="groups">Groups</button>
-        </div>
-        <select id="person"></select>
-        <div id="extra" hidden><label for="other">Compare with</label><select id="other"></select></div>
-      </div>
-    </section>
-    <section id="progress" hidden>
-      <div class="row"><h2 id="currentStop">Journey</h2><button id="whole" class="quiet">Full route</button></div>
-      <div class="timeline">
-        <button id="prev" aria-label="Previous stop">‹</button><input id="step" type="range" aria-label="Journey progress" min="1" value="1">
-        <button id="next" aria-label="Next stop">›</button>
-      </div>
-      <div id="place" aria-live="polite"></div>
-    </section>
-    <div id="follow" hidden></div>
-    <section id="record" hidden></section>
-    <section id="key">
-      <h2>Map key</h2>
-      <div class="key-row"><span class="keep">♜</span><span id="major">Major stronghold</span></div>
-      <div class="key-row"><span class="dot"></span><span id="minor">Settlement or landmark</span></div>
-      <div id="journeyKey">
-        <div class="key-row"><span class="est">A</span>Approximate stop</div>
-        <div class="key-row"><span class="dash"></span>Estimated connection</div>
-      </div>
-    </section>
-  </aside>
-  <div id="stage">
-    <div id="viewport" tabindex="0" role="region" aria-label="Map. Drag to pan, scroll or pinch to zoom. Arrow keys pan, plus and minus zoom, Home resets.">
-      <div id="surface">
-        <img id="base" draggable="false" alt="">
-        <svg id="overlay" aria-hidden="true"></svg>
+  <div class="hdr-left">
+    <button id="back" title="Return to the /* TITLE */ library" aria-label="Return to the /* TITLE */ library">
+      <svg class="brand" aria-hidden="true"><use href="#compass"/></svg>
+      <span>/* TITLE */</span>
+    </button>
+    <div class="hdr-title">
+      <h1 id="realm"></h1>
+      <div class="series"></div>
+    </div>
+    <div id="sequence" class="hdr-select" hidden>
+      <select id="saga" aria-label="Series or map"></select>
+    </div>
+    <div id="regions" class="hdr-select" hidden>
+      <svg><use href="#pin"/></svg>
+      <select id="area" aria-label="Jump to region"></select>
+    </div>
+  </div>
+  <div class="hdr-center">
+    <div id="styles" role="group" aria-label="Map style"></div>
+  </div>
+  <div class="hdr-right">
+    <div class="popover-anchor">
+      <button id="layersBtn" class="icon-btn" aria-expanded="false" aria-controls="layersMenu" title="Map layers">
+        <svg><use href="#layers"/></svg><span>Layers</span>
+      </button>
+      <div id="layersMenu" class="popover" hidden>
+        <h4>Display layers</h4>
+        <label class="toggle"><input type="checkbox" id="togLabels" checked><span>Place names &amp; titles</span></label>
+        <label class="toggle"><input type="checkbox" id="togTerrain" checked><span>Illustrated detail &amp; ornaments</span></label>
+        <label class="toggle"><input type="checkbox" id="togRoutes" checked><span>Journey paths</span></label>
+        <label class="toggle"><input type="checkbox" id="togChevrons" checked><span>Direction arrows</span></label>
+        <label class="toggle"><input type="checkbox" id="togBadges" checked><span>Stop badges</span></label>
       </div>
     </div>
+    <button id="searchWorld" class="icon-btn" aria-label="Search this collection" title="Search (Ctrl+K or /)">
+      <svg><use href="#search"/></svg><span>Search</span>
+    </button>
+    <button id="guide" class="icon-btn" aria-label="Atlas notes" title="Atlas notes & shortcuts">
+      <svg><use href="#book"/></svg><span>Notes</span>
+    </button>
+    <button id="export" class="accent-btn">
+      <svg><use href="#download"/></svg><span>Export</span>
+    </button>
+  </div>
+</header>
+
+<main hidden>
+  <div id="stage">
+    <div id="viewport" tabindex="0" role="region" aria-label="Interactive map. Drag to pan, scroll or pinch to zoom. Arrow keys pan, plus and minus zoom, Home resets.">
+      <canvas id="baseCanvas"></canvas>
+      <canvas id="overlayCanvas"></canvas>
+    </div>
+
+    <aside id="drawer" aria-label="Atlas explorer">
+      <div class="drawer-head">
+        <span class="drawer-label">Journeys &amp; Explorer</span>
+        <div class="drawer-head-actions">
+          <button id="clear" class="quiet" hidden>Clear routes</button>
+          <button id="drawerClose" class="mini-icon" title="Collapse explorer (B)" aria-label="Collapse explorer">
+            <svg><use href="#panel"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="drawer-scroll">
+        <section id="travel">
+          <div class="sec-head"><h2>Volume</h2></div>
+          <div id="books"></div>
+          <p id="warning">Choose a volume to trace travelers, compare up to 8 routes, or expand group splits and merges. Routes contain spoilers through that volume.</p>
+
+          <div id="picker" hidden>
+            <div id="activeTray" hidden>
+              <div class="sec-head">
+                <h2>Active routes <span id="activeCount"></span></h2>
+                <button id="clearRoutes" class="quiet">Clear all</button>
+              </div>
+              <div id="routeChips"></div>
+            </div>
+
+            <div class="roster-box">
+              <div class="sec-head">
+                <label for="rosterFilter">Travelers &amp; groups</label>
+                <span id="rosterCount" class="muted-meta"></span>
+              </div>
+              <div class="types" id="types">
+                <button data-kind="all" aria-pressed="true">All</button>
+                <button data-kind="people" aria-pressed="false">Individuals</button>
+                <button data-kind="groups" aria-pressed="false">Groups</button>
+              </div>
+              <div class="filter-wrap">
+                <svg><use href="#search"/></svg>
+                <input id="rosterFilter" type="search" autocomplete="off" placeholder="Filter by name…">
+              </div>
+              <div id="roster" role="listbox" aria-label="Travelers and groups"></div>
+            </div>
+          </div>
+        </section>
+
+        <div id="follow" hidden></div>
+        <section id="record" hidden></section>
+      </div>
+    </aside>
+
+    <button id="drawerToggle" class="float-btn" hidden title="Open explorer (B)" aria-label="Open explorer">
+      <svg><use href="#panel"/></svg><span>Explorer</span>
+    </button>
+
+    <div id="tooltip" hidden role="tooltip"></div>
+
     <div id="callout" hidden>
       <button id="hideVisit" aria-label="Close visits"><svg><use href="#cross"/></svg></button>
       <h4 id="visitName"></h4>
       <div id="visits"></div>
     </div>
-    <div class="toolbar">
-      <div id="legend"></div>
+
+    <div id="dock" hidden>
+      <div class="dock-top">
+        <div id="legend"></div>
+        <div class="dock-toggles">
+          <button id="syncAll" class="dock-pill" aria-pressed="false" hidden title="Step all overlaid routes together">Sync all</button>
+          <button id="followCam" class="dock-pill" aria-pressed="true" title="Smoothly pan to each stop">Follow</button>
+          <button id="whole" class="dock-pill" aria-pressed="true">Full route</button>
+        </div>
+      </div>
+      <div class="dock-scrub" id="progress">
+        <button id="playBtn" class="play-btn" aria-label="Play journey" title="Play / Pause (Space)">
+          <svg><use href="#play"/></svg>
+        </button>
+        <button id="prev" class="step-btn" aria-label="Previous stop" title="Previous stop ([)">‹</button>
+        <div class="scrub-track">
+          <div class="scrub-meta">
+            <span id="currentStop">Journey progress</span>
+            <strong id="place"></strong>
+          </div>
+          <input id="step" type="range" aria-label="Journey progress" min="1" value="1">
+        </div>
+        <button id="next" class="step-btn" aria-label="Next stop" title="Next stop (])">›</button>
+      </div>
+    </div>
+
+    <div class="controls-br">
+      <div class="popover-anchor">
+        <button id="keyToggle" class="float-icon" aria-expanded="false" aria-controls="key" title="Map key">
+          <svg><use href="#info-icon"/></svg>
+        </button>
+        <div id="key" class="popover popover-up" hidden>
+          <h4>Map key</h4>
+          <div class="key-row"><span class="keep">♜</span><span id="major">Major stronghold</span></div>
+          <div class="key-row"><span class="dot"></span><span id="minor">Settlement or landmark</span></div>
+          <div id="journeyKey">
+            <div class="key-row"><span class="pin-origin"></span>Journey origin</div>
+            <div class="key-row"><span class="pin-dest"></span>Journey end</div>
+            <div class="key-row"><span class="est">A</span>Approximate stop</div>
+            <div class="key-row"><span class="dash"></span>Land path (arrows show direction)</div>
+            <div class="key-row"><span class="dash-sea"></span>Sea / river / starship arc</div>
+          </div>
+        </div>
+      </div>
       <div class="zoom">
-        <button id="out" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+        <button id="out" aria-label="Zoom out" title="Zoom out (-)"><svg><use href="#minus"/></svg></button>
         <output id="percent">100%</output>
-        <button id="in" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+        <button id="in" aria-label="Zoom in" title="Zoom in (+)"><svg><use href="#plus"/></svg></button>
         <button id="reset" title="Fit selection (Home)" aria-label="Fit selection"><svg><use href="#fit"/></svg></button>
       </div>
     </div>
   </div>
 </main>
+
 <dialog id="finder" aria-labelledby="findHeading">
   <button class="close" aria-label="Close search"><svg><use href="#cross"/></svg></button>
-  <h3 id="findHeading">Search the atlas</h3>
+  <div class="finder-head">
+    <h3 id="findHeading">Search the atlas</h3>
+    <div id="findScope" class="scope-tabs" hidden>
+      <button data-scope="world" aria-pressed="true">This world</button>
+      <button data-scope="all" aria-pressed="false">All worlds</button>
+    </div>
+  </div>
   <p id="findNote">Results may contain spoilers.</p>
   <input type="search" autocomplete="off" id="query" aria-label="Search maps, books, travelers, groups and places" placeholder="Map, book, traveler, group or place" autofocus>
   <div id="matches"></div>
 </dialog>
+
 <dialog id="info">
   <button class="close" aria-label="Close notes"><svg><use href="#cross"/></svg></button>
   <h3>Atlas notes</h3>
-  <p>Drag to pan and scroll or pinch to zoom. With the map focused, use the arrow keys, + and −. Home fits the current selection.</p>
+  <p>Drag to pan and scroll or pinch to zoom. Keyboard: arrows pan, <kbd>+</kbd>/<kbd>−</kbd> zoom, <kbd>Home</kbd> fits, <kbd>B</kbd> toggles explorer, <kbd>/</kbd> searches, <kbd>Space</kbd> plays/pauses, <kbd>[</kbd>/<kbd>]</kbd> steps stops.</p>
   <div id="journeyNotes">
-    <h4>Reading a journey</h4>
-    <p>Pick a book and a traveler or group. Click a stop to revisit the scene on the map, or tap a letter on the map to see recorded visits. Use the slider to reveal one leg at a time. A letter always identifies the same place in the selected routes. Repeated letters mark return visits.</p>
-    <p>Use the book links under a journey to follow a traveler between volumes. Solid badges identify mapped landmarks. Open, dashed badges indicate estimated locations, including regional sightings. Lines connect reported stops in story order. Their geometry is illustrative. One pin means only one location was documented.</p>
-    <p>A group roster includes participants who may join or leave along the way. Journeys can have gaps. Notes and references may reveal later events.</p>
+    <h4>Reading &amp; comparing journeys</h4>
+    <p>Choose a book, select any traveler or group, and overlay up to 8 journeys simultaneously. Parallel lanes separate along shared roads and return trips without hiding round-trips; arrows show direction, hollow rings mark origins, and ringed dots mark destinations.</p>
+    <p>Click <strong>Expand</strong> on a group to view its shared trunk alongside converging and diverging member branches. Solid badges mark mapped landmarks; dashed badges mark estimated locations.</p>
   </div>
   <div id="geographyNotes">
     <h4>Geography and sources</h4>
@@ -139,6 +264,7 @@
   <div id="limits"></div>
   <p class="credit">Created with <a href="https://github.com/spincyc/mythograph" target="_blank" rel="noopener">Mythograph</a></p>
 </dialog>
+
 <dialog id="save">
   <button class="close" aria-label="Close export"><svg><use href="#cross"/></svg></button>
   <h3>Export map</h3>
@@ -149,9 +275,10 @@
   <label for="framing">Area to include</label><select id="framing"></select>
   <label for="format">Image format</label>
   <select id="format"></select>
-  <button id="saveFile"><svg><use href="#download"/></svg>Download</button>
+  <button id="saveFile" class="accent-btn"><svg><use href="#download"/></svg>Download</button>
   <p id="status" role="status"></p>
 </dialog>
-<script>const atlasData=/* DATA */;</script>
+
+/* DATA_TAG */
 <script>/* LOGIC */</script>
 </body></html>

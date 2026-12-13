@@ -44,6 +44,8 @@ const schemas = {
       ...palette,
       ...fields("oceanCenter oceanEdge shore foam landCenter landMiddle landEdge", color),
       ...fields("wash forest boundary peak shadow bark", color),
+      snow: color,
+      fade: color,
       foliage: colors(1),
     },
     layers: {

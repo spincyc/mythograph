@@ -9,6 +9,11 @@ import tarfile
 import xml.etree.ElementTree as ET
 
 
+MAX_WHITE_BAND = 0.35
+MIN_INK_QUADRANT_NONWHITE = 0.012
+MIN_INK_QUADRANT_DARK = 0.006
+
+
 def plan(description):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("ids", nargs="*", help="map IDs (default: all)")
@@ -40,6 +45,54 @@ def dimensions(svg, size):
     return width, height
 
 
+def verify_pixels(path, is_ink):
+    """Detect dropped compositor tiles or truncated renders in packaged world plates."""
+    import numpy as np
+    from PIL import Image
+
+    with Image.open(path) as image:
+        arr = np.asarray(image.convert("RGB"))
+    h, w, _ = arr.shape
+    if is_ink:
+        nonwhite = (arr[:, :, 0] < 250) | (arr[:, :, 1] < 250) | (arr[:, :, 2] < 250)
+        dark = (arr[:, :, 0] < 180) | (arr[:, :, 1] < 180) | (arr[:, :, 2] < 180)
+        mh, mw = h // 2, w // 2
+        quadrants = {
+            "top-left": (slice(0, mh), slice(0, mw)),
+            "top-right": (slice(0, mh), slice(mw, w)),
+            "bottom-left": (slice(mh, h), slice(0, mw)),
+            "bottom-right": (slice(mh, h), slice(mw, w)),
+        }
+        nw_stats = {k: float(nonwhite[ys, xs].mean()) for k, (ys, xs) in quadrants.items()}
+        dk_stats = {k: float(dark[ys, xs].mean()) for k, (ys, xs) in quadrants.items()}
+        bad = [
+            k for k in quadrants
+            if nw_stats[k] < MIN_INK_QUADRANT_NONWHITE or dk_stats[k] < MIN_INK_QUADRANT_DARK
+        ]
+        if bad:
+            summary = ", ".join(f"{k}=({nw_stats[k]:.2%} non-white, {dk_stats[k]:.2%} dark)" for k in quadrants)
+            raise ValueError(
+                f"{path}: suspected tile-truncation corruption in ink plate "
+                f"(sparse quadrants {', '.join(bad)}: {summary})"
+            )
+    else:
+        white = (arr[:, :, 0] > 250) & (arr[:, :, 1] > 250) & (arr[:, :, 2] > 250)
+        t1, t2, b25 = h // 3, (2 * h) // 3, (3 * h) // 4
+        bands = {
+            "top-third": float(white[:t1].mean()),
+            "middle-third": float(white[t1:t2].mean()),
+            "bottom-third": float(white[t2:].mean()),
+            "bottom-quarter": float(white[b25:].mean()),
+        }
+        bad = [k for k, frac in bands.items() if frac > MAX_WHITE_BAND]
+        if bad:
+            summary = ", ".join(f"{k}={frac:.1%}" for k, frac in bands.items())
+            raise ValueError(
+                f"{path}: suspected tile-truncation corruption "
+                f"(pure-white fraction > {MAX_WHITE_BAND:.0%} in {', '.join(bad)}: {summary})"
+            )
+
+
 def verify(root, options, world):
     from PIL import Image
 
@@ -67,7 +120,8 @@ def verify(root, options, world):
     if hashes:
         raise ValueError(f"{key}: missing sheets {list(hashes)[:3]}")
 
-    expected = {s["folder"] + "." + s["format"] for s in world["styles"]}
+    styles = {s["folder"] + "." + s["format"]: s for s in world["styles"]}
+    expected = set(styles)
     actual = {p.name for p in root.iterdir() if p.suffix in (".jpg", ".png")}
     if actual != expected:
         raise ValueError(f"{key}: missing or unexpected images {sorted(actual ^ expected)}")
@@ -78,6 +132,8 @@ def verify(root, options, world):
             if image.format != Image.registered_extensions()[path.suffix] or image.size != size:
                 raise ValueError(f"{path}: unexpected {image.format} image of size {image.size}")
             image.verify()
+        style = styles[name]
+        verify_pixels(path, is_ink=(style["id"] == "ink" or path.stem == "ink"))
     print(key, count, "sheets verified", flush=True)
 
 

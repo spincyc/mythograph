@@ -4,14 +4,15 @@
   "land": {
     "label": "Relief",
     "modern": true,
-    "font": { "face": "Arial, sans-serif", "weight": 600, "titleScale": 0.86, "placeScale": 0.84 },
+    "font": { "face": "Cartographer, Georgia, serif", "weight": 700, "titleScale": 0.92, "placeScale": 0.88 },
     "palette": {
-      "pen": "#192e32", "trim": "#335b63", "paper": "#f7f7ee",
-      "sea": "#91c7da", "water": "#175d87", "green": "#184e37",
-      "oceanCenter": "#b8e0e9", "oceanEdge": "#81bace", "shore": "#eafcfa", "forest": "#3b8358"
+      "pen": "#16292d", "trim": "#2e5259", "paper": "#f7f7ee",
+      "sea": "#96cadb", "water": "#124c72", "green": "#123b28",
+      "oceanCenter": "#bde3ec", "oceanEdge": "#83bbd0", "shore": "#edfdfa", "forest": "#448a5f",
+      "snow": "#ffffff"
     },
     "base": "raster",
-    "weights": { "coast": 0.85, "river": 1.55 },
+    "weights": { "coast": 0.9, "river": 1.55 },
     "layers": {
       "rays": false, "waves": false, "contours": false, "wash": false, "grass": false,
       "trees": false, "peaks": false, "texture": false, "ships": false, "frame": false
@@ -20,12 +21,12 @@
   "stars": {
     "label": "Survey",
     "modern": true, "dark": false,
-    "routes": ["#a8202e", "#164bba", "#6a238c"],
-    "font": { "weight": 600 },
+    "routes": ["#b52332", "#1652b8", "#0c7c66", "#c4680c", "#742c94", "#a8336e", "#5b6d16", "#236e8a"],
+    "font": { "face": "Cartographer, Georgia, serif", "weight": 700 },
     "palette": {
-      "pen": "#192e32", "trim": "#335b63", "paper": "#f7f7ee",
-      "sea": "#91c7da", "water": "#175d87", "green": "#184e37",
-      "sky": "#e9f2f2", "cloud": "#79b0ba", "dust": "#22536b", "core": "#ecc478"
+      "pen": "#16292d", "trim": "#2e5259", "paper": "#f6f8f6",
+      "sea": "#96cadb", "water": "#124c72", "green": "#123b28",
+      "sky": "#e8f1f2", "cloud": "#73aeb9", "dust": "#1f4e66", "core": "#eab963"
     }
   }
 }

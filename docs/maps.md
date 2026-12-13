@@ -70,7 +70,7 @@ For `land`, shape lists from successive fragments append in order. For `places`,
 A point is `[x,y]` on a 1,400 × 960 design grid. The origin is at the upper left. A box is `[left,top,width,height]` inside that grid with both dimensions at least 1. The grid is independent of image resolution. Shape vertices can extend up to 1,400 units beyond the frame for clipping. Location points, route bends and boxes stay inside. Point references are strings naming an anchor. Anchors themselves are literal coordinate pairs.
 
 - `geography.chart` defaults to `land`. Optional `note` and `sources` supply the geography notes and HTTP or HTTPS links. Set `allEstimated` to true when every location is approximate.
-- On land, `compass` and `cartouche` are points. `ships` contains `[x,y]` or `[x,y,scale]` tuples. `symbolScale` scales hills and trees. `boundaries` contains polylines. Panel diagrams can supply increasing separator positions such as `"panels":{"x":[466,933],"y":[480]}`. Define the panel boxes in `places.regions` for route fitting.
+- On land, `compass` and `cartouche` are points. `ships` contains `[x,y]` or `[x,y,scale]` tuples. `symbolScale` scales hills and trees. `climate` sets the relief latitude profile (`north` default, `south`, `bipolar`, or `none`). Optional `scale` supplies `{ "label": "200 mi", "width": 110 }` for an engraved scale bar. `boundaries` contains polylines. Panel diagrams can supply increasing separator positions such as `"panels":{"x":[466,933],"y":[480]}`. Define the panel boxes in `places.regions` for route fitting.
 - On a `stars` chart, provide a `core` point and optionally `arms`, an array of polylines. Settlements represent systems and other charted objects. Use the same names for journey stops. A star chart accepts no nonempty land features. See [the Settled Galaxy](../data/sun-eater/geography.json).
 
 ### Terrain and labels
@@ -83,16 +83,16 @@ Land features are arrays of shapes. Polygons use at least three vertices and clo
 | `land.rivers`, `land.ridges` | Arrays of polylines. These two fields also drive relief shading. |
 | `places.settlements` | Name to a point, an anchor, or `{"at":[x,y],"offset":[dx,dy],"major":true}`. Offset defaults to [9,4]. Negative horizontal offsets place text to the left. The compact form is `[x,y,dx,dy]` with an optional final 1 for major sites. |
 | `places.estimates` | Name to a point or anchor. These sites receive dashed badges on journeys. |
-| `places.titles` | Name to a point, an anchor, or `{"at":[x,y],"angle":0,"size":18,"kind":"sea"}`. Angle, size and kind are optional. The compact form is `[x,y,angle,size]` with an optional final kind. Kinds are `river`, `sea`, `forest` and `range`. Omit kind for a political or general heading. |
+| `places.titles` | Name to a point, an anchor, or `{"at":[x,y],"angle":0,"size":18,"kind":"sea"}`. Angle, size and kind are optional. The compact form is `[x,y,angle,size]` with an optional final kind. Kinds are `river`, `sea`, `forest`, `range`, `plain`, `polity`, `arm`, `nebula` and `region`. Omit kind for a political or general heading. |
 | `places.regions` | Name to a box. The reader generates a region menu and the exporter creates a sheet for each region and style. |
 
 ### Journeys and sources
 
 A book has a `title` and a nonempty `routes` array. Optional fields are `series` (defaults to the library title), `limits` (coverage note) and `sources` (web URLs). Give each traveler or group a unique `name` in the book. Match the spelling across volumes for the Follow links.
 
-Every route contains at least one place name in its `stops` array. A stop must name a settlement or estimate. Repeated stops are return visits. Use a single stop when the journey is unknown. Routes may include a `note` and `time` text. When the book lists sources, include a nonempty `refs` array of distinct zero-based source indices on each route. Include `members` for a group, with individual names from the same book. Use an empty array for an unnamed collective.
+Every route contains at least one place name in its `stops` array. A stop must name a settlement or estimate. Repeated stops are return visits. Use a single stop when the journey is unknown. Routes may include a `note` and `time` text. When the book lists sources, include a nonempty `refs` array of distinct zero-based source indices on each route. Include `members` for a group, with individual or sub-group names from the same book (cycles are rejected). Use an empty array for an unnamed collective.
 
-A passage shapes a segment without adding visits. For example, `{"from":"Haven","to":"The Mill","via":[[720,470],[580,400]]}` bends the connector. It applies in both directions unless `directed` is true. Set `names` to a list of traveler or group names to override the general path only for them. Two definitions for the same direction and selector are ambiguous and rejected.
+A passage shapes a segment without adding visits. For example, `{"from":"Haven","to":"The Mill","via":[[720,470],[580,400]],"mode":"sea"}` bends the connector and tags its travel mode (`land`, `sea`, `river`, `air`, `portal`, or `starship`). It applies in both directions unless `directed` is true. Set `names` to a list of traveler or group names to override the general path only for them. Two definitions for the same direction and selector are ambiguous and rejected.
 
 ## Engine settings
 

@@ -51,7 +51,7 @@ function loadEngine(directory = __dirname) {
   for (const key of ["width", "selectedWidth", "offset", "badgeRadius"])
     number(journeys[key], file + ".journeys." + key, 0.1, 100);
   for (const dash of list(journeys.dashes, file + ".journeys.dashes", 2)) {
-    list(dash, file + ".journeys.dashes", 2, 2).forEach((n) =>
+    list(dash, file + ".journeys.dashes", 2, 8).forEach((n) =>
       number(n, file + ".journeys.dashes", 0.1, 500),
     );
   }

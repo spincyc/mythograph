@@ -36,8 +36,9 @@ jobs:
           node tools/check.js --spec examples/collection.json --engine examples/custom-engine
       - name: Build the public readers
         run: |
-          node tools/build.js --out _site/index.html
-          node tools/build.js --spec examples/collection.json --engine examples/custom-engine --out _site/examples/index.html
+          node tools/build.js --site _site
+          node tools/build.js --site _site/examples --spec examples/collection.json --engine examples/custom-engine
+          node tools/build.js --out _site/mythograph.html
       - name: Upload the Pages site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

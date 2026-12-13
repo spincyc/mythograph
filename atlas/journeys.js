@@ -1,9 +1,25 @@
-const Journeys = ((map) => {
-  const { round, coords, circle, path, group, rect, text, world } = map;
+const Journeys = ((map, labelsMod) => {
+  const {
+    catmullRomCubics,
+    contains,
+    coords,
+    circle,
+    group,
+    panelCells,
+    path,
+    pointsToPath,
+    rect,
+    round,
+    sampleCubics,
+    text,
+    world,
+  } = map;
+
   const letter = (i) => (i >= 26 ? letter(Math.floor(i / 26) - 1) : "") + String.fromCharCode(65 + (i % 26));
   const estimated = (data, name) =>
     !!data.geography.allEstimated || Object.hasOwn(data.places.estimates, name);
   const color = (i, c) => c.routes[i % c.routes.length];
+
   function position(data, name) {
     const p = Object.hasOwn(data.places.settlements, name)
       ? data.places.settlements[name]
@@ -13,18 +29,93 @@ const Journeys = ((map) => {
     if (!p) throw new Error("Unknown stop " + name);
     return p.slice(0, 2);
   }
-  // Bends only shape a connector. They never become recorded visits.
-  function segment(data, a, b, name) {
-    const relevant = data.passages.filter(
+
+  function findPassage(data, a, b, name) {
+    const passages = data.passages || [];
+    const relevant = passages.filter(
       (p) => (p.from === a && p.to === b) || (!p.directed && p.from === b && p.to === a),
     );
-    const passage = relevant.find((p) => p.names?.includes(name)) || relevant.find((p) => !p.names);
-    const via = passage ? (passage.from === a ? passage.via : [...passage.via].reverse()) : [];
-    return [position(data, a), ...via, position(data, b)];
+    const exact = relevant.find((p) => p.names?.includes(name)) || relevant.find((p) => !p.names);
+    if (exact) return { passage: exact, forward: exact.from === a, snapped: false };
+
+    // Proximity-snapped passage fallback: heals colocated aliases (e.g. Malaz Harbour <-> Malaz City at 1.4u).
+    const pa = position(data, a), pb = position(data, b);
+    if (Math.hypot(pb[0] - pa[0], pb[1] - pa[1]) < 28) return null;
+    let best = null;
+    const maxSnap = 18;
+    for (const p of passages) {
+      if (p.names && !p.names.includes(name)) continue;
+      const pf = position(data, p.from), pt = position(data, p.to);
+      const dFwd = Math.hypot(pa[0] - pf[0], pa[1] - pf[1]) + Math.hypot(pb[0] - pt[0], pb[1] - pt[1]);
+      if (
+        Math.hypot(pa[0] - pf[0], pa[1] - pf[1]) <= maxSnap &&
+        Math.hypot(pb[0] - pt[0], pb[1] - pt[1]) <= maxSnap &&
+        (!best || dFwd < best.score)
+      ) {
+        best = { passage: p, forward: true, snapped: true, score: dFwd };
+      }
+      if (!p.directed) {
+        const dRev = Math.hypot(pa[0] - pt[0], pa[1] - pt[1]) + Math.hypot(pb[0] - pf[0], pb[1] - pf[1]);
+        if (
+          Math.hypot(pa[0] - pt[0], pa[1] - pt[1]) <= maxSnap &&
+          Math.hypot(pb[0] - pf[0], pb[1] - pf[1]) <= maxSnap &&
+          (!best || dRev < best.score)
+        ) {
+          best = { passage: p, forward: false, snapped: true, score: dRev };
+        }
+      }
+    }
+    return best;
   }
+
+  // Bends only shape a connector. They never become recorded visits.
+  function segmentInfo(data, a, b, name) {
+    const match = findPassage(data, a, b, name);
+    const pa = position(data, a), pb = position(data, b);
+    const via = match ? (match.forward ? match.passage.via : [...match.passage.via].reverse()) : [];
+    const points = [pa, ...via, pb];
+    let mode = match?.passage.mode || null;
+    if (!mode) {
+      if (data.geography?.chart === "stars") mode = "starship";
+      else mode = inferLandOrSea(data, points);
+    }
+    return { points, mode, passage: match?.passage || null };
+  }
+
+  function inferLandOrSea(data, points) {
+    if (!data.land?.coast?.length) return "land";
+    const geom = map.prepareWorld ? map.prepareWorld(data) : null;
+    const polys = geom?.coastPolys || data.land.coast;
+    const boxes = geom?.coastBoxes || null;
+    let waterHits = 0, samples = 0;
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1], b = points[i];
+      const steps = Math.max(2, Math.min(8, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 35)));
+      for (let k = 1; k < steps; k++) {
+        const t = k / steps;
+        const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+        let onLand = false;
+        for (let pi = 0; pi < polys.length; pi++) {
+          if (contains(polys[pi], x, y, boxes ? boxes[pi] : undefined)) {
+            onLand = true;
+            break;
+          }
+        }
+        if (!onLand) waterHits++;
+        samples++;
+      }
+    }
+    return samples > 0 && waterHits / samples >= 0.45 ? "sea" : "land";
+  }
+
+  function segment(data, a, b, name) {
+    return segmentInfo(data, a, b, name).points;
+  }
+
   function legs(data, route) {
     return route.stops.slice(1).map((end, i) => segment(data, route.stops[i], end, route.name));
   }
+
   function bounds(data, routes) {
     if (!routes.length) return world;
     const points = routes.flatMap((r) => [position(data, r.stops[0]), ...legs(data, r).flat()]);
@@ -35,8 +126,8 @@ const Journeys = ((map) => {
       w = Math.max(...xs) - left,
       h = Math.max(...ys) - top;
     if (data.geography.panels) {
-      const panel = Object.values(data.places.regions).find(([a, b, w, h]) =>
-        points.every(([x, y]) => x >= a && y >= b && x <= a + w && y <= b + h),
+      const panel = Object.values(data.places.regions).find(([a, b, pw, ph]) =>
+        points.every(([x, y]) => x >= a && y >= b && x <= a + pw && y <= b + ph),
       );
       if (panel) return panel;
     }
@@ -52,167 +143,574 @@ const Journeys = ((map) => {
       height,
     ].map(round);
   }
-  function smooth(points) {
-    let d = "M" + coords(points[0]);
-    for (let j = 1; j < points.length - 1; j++) {
-      const [x, y] = points[j],
-        [u, v] = points[j + 1];
-      d += "Q" + coords([x, y]) + " " + coords([(x + u) / 2, (y + v) / 2]);
+
+  // Symmetric Catmull-Rom curve generation; adds gentle deterministic arch on long 2-point legs.
+  function curveSamples(points, mode) {
+    let pts = points;
+    if (pts.length === 2) {
+      const [a, b] = pts;
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const len = Math.hypot(dx, dy);
+      if (len >= 26 && (mode === "starship" || mode === "sea" || mode === "portal" || mode === "air" || len > 70)) {
+        // Canonical orientation ensures A->B and B->A share the exact same centerline before lane offset.
+        const canonFwd = a[0] < b[0] || (a[0] === b[0] && a[1] <= b[1]);
+        const cx = (a[0] + b[0]) * 0.5, cy = (a[1] + b[1]) * 0.5;
+        let nx = -(canonFwd ? dy : -dy) / len, ny = (canonFwd ? dx : -dx) / len;
+        // Bow gently away from map center for balanced cartographic sweep.
+        const toCenter = (700 - cx) * nx + (480 - cy) * ny;
+        if (toCenter > 0) {
+          nx = -nx;
+          ny = -ny;
+        }
+        const arch = Math.min(mode === "starship" ? 26 : 18, len * (mode === "starship" ? 0.065 : 0.048));
+        pts = [a, [cx + nx * arch, cy + ny * arch], b];
+      }
     }
-    return d + "L" + coords(points.at(-1));
+    const cubics = catmullRomCubics(pts, false, 0.5);
+    return sampleCubics(cubics, 4.5);
   }
+
+  // Offset sampled curve points along true perpendicular normals, tapering smoothly back to stop pins at ends.
+  function offsetCurve(samples, signedOffset, unit) {
+    if (!samples.length) return [];
+    const total = samples[samples.length - 1].s;
+    if (Math.abs(signedOffset) < 0.05 || total < 1e-3) {
+      return samples.map((p) => [p.x, p.y, p.tx, p.ty, p.nx, p.ny, p.s]);
+    }
+    const ramp = Math.min(total * 0.32, 16 * unit);
+    const out = new Array(samples.length);
+    for (let i = 0; i < samples.length; i++) {
+      const p = samples[i];
+      let w = 1;
+      if (ramp > 0.5) {
+        if (p.s < ramp) {
+          const t = p.s / ramp;
+          w = t * t * (3 - 2 * t);
+        } else if (total - p.s < ramp) {
+          const t = (total - p.s) / ramp;
+          w = t * t * (3 - 2 * t);
+        }
+      }
+      const off = signedOffset * w;
+      out[i] = [p.x + p.nx * off, p.y + p.ny * off, p.tx, p.ty, p.nx, p.ny, p.s];
+    }
+    return out;
+  }
+
   function keys(routes) {
     return [...new Set(routes.flatMap((r) => r.stops))];
   }
-  // Reserve the town labels first, then search outwards for a free badge position.
-  function markers(data, names, unit, c, selection, allNames) {
-    const r = data.journeys.badgeRadius * unit,
-      blocked = [];
-    const labelScale = Math.min(1, unit + 0.16);
-    for (const [name, [x, y, dx, dy, fort]] of Object.entries(data.places.settlements)) {
-      const width = name.length * (fort ? 7.5 : 6.6);
-      const x0 = x + dx - (dx < 0 ? width : dx === 0 ? width / 2 : 0);
-      const s = labelScale;
-      blocked.push(
-        [x + (x0 - x) * s, y + (dy - 12) * s, x + (x0 + width - x) * s, y + (dy + 3) * s],
-        [x - 6 * s, y - (fort ? 12 : 4) * s, x + 6 * s, y + 3 * s],
-      );
-    }
-    const points = names.map((s) => position(data, s));
-    points.forEach(([x, y]) => blocked.push([x - 2 * unit, y - 2 * unit, x + 2 * unit, y + 2 * unit]));
-    let leaders = "",
-      badges = "";
-    points.forEach(([x, y], idx) => {
-      let u, v;
-      search: for (let dist = 1.8 * r; dist < 10 * r + 12; dist += 0.8 * r) {
-        for (let i = 0; i < 16; i++) {
-          const t = (Math.PI * (i * 7 - 1)) / 8;
-          u = round(x + dist * Math.cos(t));
-          v = round(y + dist * Math.sin(t));
-          if (!blocked.some(([a, b, k, h]) => u + r > a && v + r > b && u - r < k && v - r < h)) break search;
+
+  function corridorKey(a, b, points) {
+    const canonFwd = a < b || (a === b && points[0][0] <= points[points.length - 1][0]);
+    const p1 = canonFwd ? a : b, p2 = canonFwd ? b : a;
+    const mid = points.length > 2 ? points[Math.floor(points.length / 2)].map((n) => Math.round(n / 4)).join(",") : "";
+    return { key: p1 + "||" + p2 + "||" + mid, canonFwd };
+  }
+
+  function chevronsFor(offsetPts, unit, chosen) {
+    if (offsetPts.length < 3) return [];
+    const total = offsetPts[offsetPts.length - 1][6];
+    const minLen = 22 * unit;
+    if (total < minLen) return [];
+    const spacing = Math.max(46 * unit, 32 * unit);
+    const count = total < spacing * 1.45 ? 1 : Math.min(10, Math.floor((total - 24 * unit) / spacing) + 1);
+    const arrows = [];
+    const size = (chosen ? 4.8 : 3.9) * unit;
+    for (let k = 0; k < count; k++) {
+      const targetS = count === 1 ? total * 0.52 : 18 * unit + ((total - 36 * unit) * (k + 0.5)) / count;
+      let pt = offsetPts[0];
+      for (let i = 1; i < offsetPts.length; i++) {
+        if (offsetPts[i][6] >= targetS) {
+          pt = offsetPts[i];
+          break;
         }
       }
-      blocked.push([u - r * 1.2, v - r * 1.2, u + r * 1.2, v + r * 1.2]);
-      const id = allNames.indexOf(names[idx]);
-      const approx = estimated(data, names[idx]),
-        chosen = selection === names[idx];
-      const fill = chosen && !c.dark ? color(0, c) : "#202220";
-      const lead = `M${x},${y}L${u},${v}`;
-      leaders +=
-        path(lead, `stroke="#fff" stroke-width="${unit * 3}"`) +
-        path(lead, `stroke="#191919" stroke-width="${unit * 1.3}"`) +
-        circle(
-          x,
-          y,
-          round(unit * 2.8),
-          `fill="${approx ? "white" : fill}" stroke="${approx ? fill : "white"}" stroke-width="${1.3 * unit}"`,
-        );
-      badges +=
-        circle(u, v, r + 1.6 * unit, 'fill="white"') +
-        circle(
-          u,
-          v,
-          r,
-          `fill="${approx ? "#fff" : fill}" stroke="${fill}" stroke-width="${1.65 * unit}" ${approx ? `stroke-dasharray="${3 * unit} ${1.8 * unit}"` : ""}`,
-        ) +
-        text(
-          letter(id),
-          u,
-          v + (id > 25 ? 3 : 3.9) * unit,
-          (id > 25 ? 8 : 11) * unit,
-          `fill="${approx ? fill : "#fff"}"`,
-        );
-      if (chosen)
-        badges += circle(x, y, unit * 10, `fill="none" stroke="${fill}" stroke-width="${unit * 2}"`);
-    });
-    return group('font-family="Arial,sans-serif" font-weight="700" text-anchor="middle"', leaders + badges);
+      const [x, y, tx, ty, nx, ny] = pt;
+      const tip = [x + tx * size * 0.75, y + ty * size * 0.75];
+      const leftWing = [x - tx * size * 0.65 + nx * size * 0.68, y - ty * size * 0.65 + ny * size * 0.68];
+      const rightWing = [x - tx * size * 0.65 - nx * size * 0.68, y - ty * size * 0.65 - ny * size * 0.68];
+      arrows.push({ tip, leftWing, rightWing, x, y, tx, ty });
+    }
+    return arrows;
   }
-  function overlay(data, routes, c, unit, active = -1, activeRoute = 0, allNames = keys(routes)) {
-    const lines = [];
-    routes.forEach((route, i) => {
-      const seen = new Set();
-      legs(data, route).forEach((points, index) => {
-        const d = smooth(points),
-          chosen = i === activeRoute && index + 1 === active;
-        if (!chosen && (seen.has(d) || seen.has(smooth([...points].reverse())))) return;
-        seen.add(d);
-        const offset = routes.length > 1 ? (i - (routes.length - 1) / 2) * data.journeys.offset * unit : 0;
-        const style = `fill="none" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 ${offset})"`;
-        const width = (chosen ? data.journeys.selectedWidth : data.journeys.width) * unit;
-        const [dash, gap] = data.journeys.dashes[i % data.journeys.dashes.length].map((n) => n * unit);
-        const trace =
-          path(d, `stroke="${c.dark ? c.paper : "white"}" stroke-width="${width + 2 * unit}" opacity=".93"`) +
-          path(d, `stroke="${color(i, c)}" stroke-width="${width}" stroke-dasharray="${dash} ${gap}"`);
-        lines.push({ chosen, markup: group(style, trace) });
+
+  function dashFor(data, routeIdx, mode, unit) {
+    if (mode === "sea" || mode === "river") return [5.5 * unit, 3.8 * unit, 1.4 * unit, 3.8 * unit];
+    if (mode === "starship" || mode === "portal" || mode === "air") return [2.4 * unit, 4.2 * unit];
+    const baseDash = data.journeys.dashes[routeIdx % data.journeys.dashes.length];
+    return baseDash.map((n) => n * unit);
+  }
+
+  // Compute full geometric layout for legs, chevrons, pins, and conflict-free badges.
+  // Shared identically by SVG overlay/sheet export AND live 60fps Canvas2D renderer!
+  function compute(data, routes, c, unit, options = {}) {
+    const active = options.active ?? -1;
+    const activeRoute = options.activeRoute ?? 0;
+    const allNames = options.allNames || keys(routes);
+    const box = options.box || world;
+    const labelScale = options.labelScale ?? Math.min(1, (data.layout?.printLabelBase ?? 0.25) + box[2] / 1250);
+    const badgeMode = options.badgeMode || (routes.length === 1 && !options.forceLetters ? "numbers" : "letters");
+
+    // 1. Gather all legs and group by shared undirected corridor for parallel lane separation.
+    const rawLegs = [];
+    const corridors = new Map();
+    routes.forEach((route, ri) => {
+      const stops = route.stops;
+      for (let si = 0; si < stops.length - 1; si++) {
+        const a = stops[si], b = stops[si + 1];
+        if (a === b) continue;
+        const info = segmentInfo(data, a, b, route.name);
+        const { key, canonFwd } = corridorKey(a, b, info.points);
+        const chosen = ri === activeRoute && si + 1 === active;
+        const entry = {
+          routeIdx: ri,
+          route,
+          legIdx: si,
+          from: a,
+          to: b,
+          mode: info.mode,
+          points: info.points,
+          canonFwd,
+          corridorKey: key,
+          chosen,
+          isTrunk: !!route.isTrunk,
+          isBranch: !!route.isBranch,
+        };
+        rawLegs.push(entry);
+        if (!corridors.has(key)) corridors.set(key, []);
+        corridors.get(key).push(entry);
+      }
+    });
+
+    // 2. Compute true normal-offset paths & chevrons for every leg (preserving return trips!).
+    const basePitch = Math.max(data.journeys.offset, data.journeys.width + 1.8) * unit;
+    const renderedLegs = [];
+    const legSamplePts = []; // Coarse samples for badge-vs-linework avoidance.
+
+    for (const leg of rawLegs) {
+      const groupLegs = corridors.get(leg.corridorKey);
+      const laneCount = groupLegs.length;
+      const laneIdx = groupLegs.indexOf(leg);
+      // Cap total fan width so 6-8 route expanded groups stay crisp and compact.
+      const pitch = laneCount > 4 ? (basePitch * 3.4) / laneCount : basePitch;
+      const centered = (laneIdx - (laneCount - 1) / 2) * pitch;
+      // Align signed offset to canonical corridor normal so opposing directions separate cleanly!
+      const signedOffset = leg.canonFwd ? centered : -centered;
+
+      const samples = curveSamples(leg.points, leg.mode);
+      const offsetPts = offsetCurve(samples, signedOffset, unit);
+      const width =
+        (leg.chosen
+          ? data.journeys.selectedWidth
+          : leg.isTrunk
+            ? data.journeys.width * 1.32
+            : leg.isBranch
+              ? data.journeys.width * 0.72
+              : data.journeys.width) * unit;
+      const dash = leg.isTrunk ? null : dashFor(data, leg.routeIdx, leg.mode, unit);
+      const stroke = leg.route.color || color(leg.routeIdx, c);
+      const chevrons = chevronsFor(offsetPts, unit, leg.chosen);
+      const pts2d = offsetPts.map((p) => [p[0], p[1]]);
+      const d = pointsToPath(pts2d, false);
+
+      // Collect sparse points along leg for badge collision scoring.
+      for (let i = 2; i < pts2d.length - 2; i += 4) legSamplePts.push(pts2d[i]);
+
+      renderedLegs.push({
+        ...leg,
+        pts: pts2d,
+        d,
+        width,
+        dash,
+        stroke,
+        chevrons,
+      });
+    }
+    renderedLegs.sort((a, b) => (a.isTrunk ? -1 : 0) - (b.isTrunk ? -1 : 0) || (a.chosen ? 1 : 0) - (b.chosen ? 1 : 0));
+
+    // 3. Build per-stop visit summary (supports single-route 1..N visit pills AND multi-route color pips).
+    const stopNames = keys(routes);
+    const visitMap = new Map();
+    for (const name of stopNames) {
+      visitMap.set(name, {
+        name,
+        pos: position(data, name),
+        approx: estimated(data, name),
+        visits: [],
+        routeSet: new Set(),
+        isOrigin: false,
+        isDest: false,
+      });
+    }
+    routes.forEach((route, ri) => {
+      route.stops.forEach((name, si) => {
+        const info = visitMap.get(name);
+        if (!info) return;
+        info.visits.push({ routeIdx: ri, stopIdx: si, route });
+        info.routeSet.add(ri);
+        if (si === 0) info.isOrigin = true;
+        if (si === route.stops.length - 1 && route.stops.length > 1) info.isDest = true;
       });
     });
-    const linework = lines
-      .sort((a, b) => a.chosen - b.chosen)
-      .map((l) => l.markup)
-      .join("");
+
+    // 4. Compute conflict-free badge positions using exact placed settlement labels + titles + linework + box/panel clamp.
+    const r = data.journeys.badgeRadius * unit;
+    const labelLayout = labelsMod ? labelsMod.layout(c, data.places, box, labelScale) : null;
+    const blockedLabels = labelLayout ? labelLayout.boxes.labels : [];
+    const blockedMarkers = labelLayout ? labelLayout.boxes.markers : [];
+    const blockedTitles = labelLayout ? labelLayout.boxes.titles : [];
+    const cells = panelCells(data.geography.panels);
+
+    const stopList = [...visitMap.values()];
+    const placedBadges = [];
+    const placedBoxes = [];
+    const pinBoxes = stopList.map((s) => [s.pos[0] - 3 * unit, s.pos[1] - 3 * unit, s.pos[0] + 3 * unit, s.pos[1] + 3 * unit]);
+    const activeStopName = routes[activeRoute]?.stops[active];
+    const activeColor = routes[activeRoute]?.color || color(activeRoute, c);
+
+    const boxOverlap = (a, b) => {
+      const ow = Math.min(a[2], b[2]) - Math.max(a[0], b[0]);
+      if (ow <= 0) return 0;
+      const oh = Math.min(a[3], b[3]) - Math.max(a[1], b[1]);
+      return oh > 0 ? ow * oh : 0;
+    };
+
+    for (const s of stopList) {
+      const [x, y] = s.pos;
+      const id = allNames.indexOf(s.name);
+      const chosen = activeStopName === s.name;
+      // Label text inside badge: 1-based numbers for single-route (with return indicator), letters for multi-route.
+      let badgeLabel;
+      let pillWidth = r * 2;
+      if (badgeMode === "numbers" && routes.length === 1) {
+        const nums = s.visits.map((v) => v.stopIdx + 1);
+        if (nums.length === 1) badgeLabel = String(nums[0]);
+        else if (nums.length === 2) badgeLabel = nums[0] + "·" + nums[1];
+        else badgeLabel = nums[0] + "×" + nums.length;
+        if (badgeLabel.length >= 3) pillWidth = Math.max(r * 2, r * (1.28 + badgeLabel.length * 0.44));
+      } else {
+        badgeLabel = letter(id >= 0 ? id : 0);
+        if (badgeLabel.length >= 2) pillWidth = r * 2.25;
+      }
+      const halfW = pillWidth * 0.5;
+      const halfH = r;
+
+      // Determine active clamp box (respect panel cell if multi-panel map).
+      let clampBox = box;
+      if (cells) {
+        const cell = cells.find(([cx, cy, cw, ch]) => x >= cx && y >= cy && x <= cx + cw && y <= cy + ch);
+        if (cell) clampBox = cell;
+      }
+      const pad = Math.max(halfW + 3 * unit, 6 * unit);
+      const minX = clampBox[0] + pad, maxX = clampBox[0] + clampBox[2] - pad;
+      const minY = clampBox[1] + halfH + 3 * unit, maxY = clampBox[1] + clampBox[3] - halfH - 3 * unit;
+
+      // Scored candidate search across 5 radii × 16 angles (never teleports 118px away or leaves frame!).
+      let bestU = Math.min(maxX, Math.max(minX, x + 1.9 * r));
+      let bestV = Math.min(maxY, Math.max(minY, y - 1.5 * r));
+      let bestScore = Infinity;
+      const radii = [1.85 * r, 2.55 * r, 3.35 * r, 4.25 * r, 5.2 * r];
+
+      outer: for (let ri = 0; ri < radii.length; ri++) {
+        const dist = radii[ri];
+        for (let ai = 0; ai < 16; ai++) {
+          const ang = (Math.PI * (ai * 7 - 1)) / 8;
+          const u = round(Math.min(maxX, Math.max(minX, x + dist * Math.cos(ang))));
+          const v = round(Math.min(maxY, Math.max(minY, y + dist * Math.sin(ang))));
+          const cand = [u - halfW - unit, v - halfH - unit, u + halfW + unit, v + halfH + unit];
+
+          let score = ri * 14 + Math.hypot(u - x, v - y) * 0.15;
+          for (let j = 0; j < placedBoxes.length; j++) {
+            const ov = boxOverlap(cand, placedBoxes[j]);
+            if (ov > 0) score += 900 + ov * 12;
+          }
+          for (let j = 0; j < blockedLabels.length; j++) {
+            const ov = boxOverlap(cand, blockedLabels[j]);
+            if (ov > 0) score += 260 + ov * 4;
+          }
+          for (let j = 0; j < blockedMarkers.length; j++) {
+            const ov = boxOverlap(cand, blockedMarkers[j]);
+            if (ov > 0) score += 180 + ov * 3;
+          }
+          for (let j = 0; j < pinBoxes.length; j++) {
+            const ov = boxOverlap(cand, pinBoxes[j]);
+            if (ov > 0) score += 320 + ov * 6;
+          }
+          for (let j = 0; j < blockedTitles.length; j++) {
+            const ov = boxOverlap(cand, blockedTitles[j]);
+            if (ov > 0) score += 120 + ov * 1.8;
+          }
+          // Penalize landing directly on active route linework.
+          const padR2 = (Math.max(halfW, halfH) + 2.5 * unit) ** 2;
+          for (let j = 0; j < legSamplePts.length; j++) {
+            const dx = legSamplePts[j][0] - u, dy = legSamplePts[j][1] - v;
+            if (dx * dx + dy * dy < padR2) score += 45;
+          }
+          if (score < bestScore) {
+            bestScore = score;
+            bestU = u;
+            bestV = v;
+          }
+          if (ri === 0 && score < 16) break outer;
+        }
+      }
+
+      placedBoxes.push([bestU - halfW - 1.5 * unit, bestV - halfH - 1.5 * unit, bestU + halfW + 1.5 * unit, bestV + halfH + 1.5 * unit]);
+      const routeColors = [...s.routeSet].map((ri) => routes[ri].color || color(ri, c));
+      const fill = chosen
+        ? activeColor
+        : routes.length === 1
+          ? routeColors[0]
+          : c.dark
+            ? "#182c3f"
+            : "#1c2422";
+
+      placedBadges.push({
+        name: s.name,
+        x,
+        y,
+        u: bestU,
+        v: bestV,
+        r,
+        halfW,
+        halfH,
+        pillWidth,
+        label: badgeLabel,
+        approx: s.approx,
+        chosen,
+        fill,
+        activeColor,
+        routeColors,
+        isOrigin: s.isOrigin,
+        isDest: s.isDest,
+        visits: s.visits,
+      });
+    }
+
+    return { legs: renderedLegs, badges: placedBadges, activeColor };
+  }
+
+  function renderSVG(layout, c, unit) {
+    const haloColor = c.dark ? c.paper : "#ffffff";
+    let linework = "";
+
+    for (const leg of layout.legs) {
+      const dashAttr = leg.dash ? `stroke-dasharray="${leg.dash.map(round).join(" ")}"` : "";
+      const haloW = round(leg.width + (leg.isTrunk ? 3.2 : 2.2) * unit);
+      let piece =
+        path(leg.d, `stroke="${haloColor}" stroke-width="${haloW}" opacity="${c.dark ? 0.85 : 0.92}"`) +
+        path(leg.d, `stroke="${leg.stroke}" stroke-width="${round(leg.width)}" ${dashAttr}`);
+
+      // Directional chevrons along the curve tangent.
+      if (leg.chevrons.length) {
+        let arrowD = "";
+        for (const ch of leg.chevrons) {
+          arrowD += `M${coords(ch.leftWing)}L${coords(ch.tip)}L${coords(ch.rightWing)}`;
+        }
+        piece +=
+          path(arrowD, `stroke="${haloColor}" stroke-width="${round(leg.width + 1.8 * unit)}" opacity=".9"`) +
+          path(arrowD, `stroke="${leg.stroke}" stroke-width="${round(Math.max(1.3 * unit, leg.width * 0.72))}"`);
+      }
+      linework += group('fill="none" stroke-linejoin="round" stroke-linecap="round"', piece);
+    }
+
+    let leaders = "", pins = "", badges = "";
+    const textDark = c.dark ? "#091725" : "#ffffff";
+
+    for (const b of layout.badges) {
+      const lead = `M${round(b.x)},${round(b.y)}L${round(b.u)},${round(b.v)}`;
+      const strokeEdge = c.dark ? "#eef4fa" : "#18201e";
+      leaders +=
+        path(lead, `stroke="${haloColor}" stroke-width="${round(unit * 2.8)}" opacity=".9"`) +
+        path(lead, `stroke="${strokeEdge}" stroke-width="${round(unit * 1.15)}" opacity=".85"`);
+
+      // Distinct origin (double open ring) & destination (target ring) stop pins.
+      if (b.isOrigin && !b.isDest) {
+        pins +=
+          circle(b.x, b.y, unit * 4.5, `fill="${haloColor}" stroke="${b.routeColors[0]}" stroke-width="${round(1.6 * unit)}"`) +
+          circle(b.x, b.y, unit * 1.8, `fill="${b.routeColors[0]}"`);
+      } else if (b.isDest) {
+        pins +=
+          circle(b.x, b.y, unit * 4.8, `fill="${b.routeColors[0]}" stroke="${haloColor}" stroke-width="${round(1.6 * unit)}"`) +
+          circle(b.x, b.y, unit * 1.7, `fill="${haloColor}"`);
+      } else {
+        pins += circle(
+          b.x,
+          b.y,
+          unit * 3.1,
+          `fill="${b.approx ? haloColor : b.fill}" stroke="${b.approx ? b.fill : haloColor}" stroke-width="${round(1.35 * unit)}"`,
+        );
+      }
+
+      if (b.chosen) {
+        const ringColor = c.dark ? "#ffffff" : b.activeColor;
+        pins +=
+          circle(b.x, b.y, unit * 10.5, `fill="none" stroke="${haloColor}" stroke-width="${round(unit * 3.6)}" opacity=".85"`) +
+          circle(b.x, b.y, unit * 10.5, `fill="none" stroke="${ringColor}" stroke-width="${round(unit * 2.0)}"`);
+      }
+
+      // Badge capsule (circle for 1-char, rounded pill for 2+ char visit counts).
+      const bgFill = b.approx ? haloColor : b.fill;
+      const borderColor = b.approx ? b.fill : c.dark ? "#eef4fa" : b.fill;
+      const dashAttr = b.approx ? `stroke-dasharray="${round(2.8 * unit)} ${round(1.8 * unit)}"` : "";
+      const txtFill = b.approx ? (c.dark ? "#f6e8c8" : b.fill) : c.dark && b.chosen ? "#091725" : textDark;
+      const fontSize = (b.label.length > 2 ? 7.6 : b.label.length === 2 ? 8.6 : 10.6) * unit;
+
+      if (b.pillWidth > b.r * 2.05) {
+        const rx = b.halfH;
+        badges +=
+          rect(b.u - b.halfW - 1.5 * unit, b.v - b.halfH - 1.5 * unit, b.pillWidth + 3 * unit, b.r * 2 + 3 * unit, `rx="${round(rx + 1.5 * unit)}" fill="${haloColor}"`) +
+          rect(b.u - b.halfW, b.v - b.halfH, b.pillWidth, b.r * 2, `rx="${round(rx)}" fill="${bgFill}" stroke="${borderColor}" stroke-width="${round(1.6 * unit)}" ${dashAttr}`);
+      } else {
+        badges +=
+          circle(b.u, b.v, b.r + 1.5 * unit, `fill="${haloColor}"`) +
+          circle(b.u, b.v, b.r, `fill="${bgFill}" stroke="${borderColor}" stroke-width="${round(1.6 * unit)}" ${dashAttr}`);
+      }
+      badges += text(b.label, b.u, b.v + fontSize * 0.35, fontSize, `fill="${txtFill}"`);
+
+      // Multi-route colored membership pips below badge when >1 route shares a stop.
+      if (b.routeColors.length > 1) {
+        const pipR = 2.1 * unit;
+        const pipStep = 5.2 * unit;
+        const startX = b.u - ((b.routeColors.length - 1) * pipStep) / 2;
+        const pipY = b.v + b.halfH + 2.5 * unit;
+        for (let k = 0; k < b.routeColors.length; k++) {
+          badges += circle(startX + k * pipStep, pipY, pipR, `fill="${b.routeColors[k]}" stroke="${haloColor}" stroke-width="${round(0.8 * unit)}"`);
+        }
+      }
+    }
+
     return {
       linework,
-      badges: markers(data, keys(routes), unit, c, routes[activeRoute]?.stops[active], allNames),
+      badges: group('font-family="Arial,sans-serif" font-weight="700" text-anchor="middle"', leaders + pins + badges),
     };
   }
+
+  function overlay(data, routes, c, unit, active = -1, activeRoute = 0, allNames = keys(routes), options = {}) {
+    const layout = compute(data, routes, c, unit, {
+      active,
+      activeRoute,
+      allNames,
+      box: options.box || world,
+      labelScale: options.labelScale,
+      badgeMode: options.badgeMode || "letters",
+      forceLetters: options.forceLetters ?? true,
+    });
+    return renderSVG(layout, c, unit);
+  }
+
   function wrap(labels, max) {
     const rows = [];
+    const sep = "   /   ";
     for (const item of labels) {
-      if (!rows.length || rows.at(-1).length + item.length + 5 > max) rows.push(item);
-      else rows[rows.length - 1] += "   /   " + item;
+      if (!rows.length || rows[rows.length - 1].length + sep.length + item.length > max) rows.push(item);
+      else rows[rows.length - 1] += sep + item;
     }
     return rows;
   }
+
   function caption(data, box, c, title, routes, names) {
     const [x, y, w, h] = box;
+    const worldLabel = data.name.toUpperCase();
+    const availTitleW = Math.max(380, 940 - worldLabel.length * 10.5);
+    const titleFont = Math.min(24, Math.max(13, Math.floor(availTitleW / Math.max(1, title.length * 0.56))));
     let body =
-      text(title, 25, 36, Math.min(25, Math.floor(990 / title.length)), 'font-weight="700"') +
-      text(data.name.toUpperCase(), 975, 33, 13, 'text-anchor="end" letter-spacing="2.4"');
-    let height = 55;
+      text(title, 25, 35, titleFont, 'font-weight="700" text-anchor="start"') +
+      text(worldLabel, 975, 33, 12.5, 'text-anchor="end" letter-spacing="2.2"');
+    let height = 56;
+
+    const totalStops = routes.reduce((n, r) => n + r.stops.length, 0);
+    const useTwoCol = totalStops > 28 && routes.length === 1;
+    let hasApprox = false;
+    let hasMultiStop = false;
+
     routes.forEach((route, i) => {
-      const record = route.stops.map(
-        (name) => letter(names.indexOf(name)) + "  " + name + (estimated(data, name) ? " *" : ""),
-      );
-      body += text(route.name, 25, height + 14, 18, `font-weight="bold" fill="${color(i, c)}"`);
-      height += 37;
-      for (const line of wrap(record, 100)) {
-        body += text(line, 25, height, 15);
-        height += 22;
+      if (route.stops.length > 1) hasMultiStop = true;
+      const record = route.stops.map((name) => {
+        const est = estimated(data, name);
+        if (est) hasApprox = true;
+        return letter(names.indexOf(name)) + "  " + name + (est ? " *" : "");
+      });
+      const rColor = route.color || color(i, c);
+      const dash = dashFor(data, i, data.geography?.chart === "stars" ? "starship" : "land", 1);
+      body +=
+        path(
+          `M25,${height + 9}h26`,
+          `stroke="${rColor}" stroke-width="3.2" stroke-dasharray="${dash.map(round).join(" ")}" stroke-linecap="round" fill="none"`,
+        ) + text(route.name, 60, height + 14, 17, `font-weight="bold" fill="${rColor}" text-anchor="start"`);
+      height += 34;
+
+      if (useTwoCol) {
+        const lines = wrap(record, 54);
+        const half = Math.ceil(lines.length / 2);
+        for (let r = 0; r < half; r++) {
+          body += text(lines[r], 25, height, 13.2, 'text-anchor="start"');
+          if (lines[r + half]) body += text(lines[r + half], 512, height, 13.2, 'text-anchor="start"');
+          height += 20;
+        }
+      } else {
+        for (const line of wrap(record, 94)) {
+          body += text(line, 25, height, 14.2, 'text-anchor="start"');
+          height += 21;
+        }
       }
-      height += 5;
+      height += 6;
     });
-    if (routes.length) {
-      body += text(
-        "* Approximate location. Dashed lines link reported stops in reading order. The paths between them are estimates.",
-        25,
-        height + 3,
-        14,
-      );
-      height += 23;
+
+    if (routes.length && (hasApprox || hasMultiStop)) {
+      const notes = [];
+      if (hasApprox) notes.push("* Approximate location.");
+      if (hasMultiStop) notes.push("Lines link reported stops in reading order with arrows showing direction.");
+      body += text(notes.join(" "), 25, height + 3, 13, 'text-anchor="start" opacity=".82"');
+      height += 22;
     }
+
     return {
       height: (height * w) / 1000,
       body: group(
-        `transform="translate(${x} ${y + h}) scale(${w / 1000})" fill="${c.pen}" font-family="Arial, sans-serif"`,
-        rect(0, 0, 1000, height, `fill="${c.paper}"`) + rect(0, 0, 1000, 2) + body,
+        `transform="translate(${round(x)} ${round(y + h)}) scale(${w / 1000})" fill="${c.pen}" font-family="Arial, sans-serif"`,
+        rect(0, 0, 1000, height, `fill="${c.paper}"`) + rect(0, 0, 1000, 2, `fill="${c.pen}"`) + body,
       ),
     };
   }
+
   function sheet(data, p, box, title, routes = [], size = 8400, names = keys(routes)) {
     const unit = Math.min(1.12, Math.max(0.078, Math.max(box[2], box[3]) / 1100));
-    const { linework, badges } = overlay(data, routes, p.c, unit, -1, 0, names);
+    const scale = Math.min(1, data.layout.printLabelBase + Math.max(box[2], box[3] * 1.45) / 1250);
+    const { linework, badges } = overlay(data, routes, p.c, unit, -1, 0, names, {
+      box,
+      labelScale: scale,
+      forceLetters: true,
+    });
     const full = box.every((n, i) => world[i] === n) && !routes.length;
     const footer = full ? { height: 0, body: "" } : caption(data, box, p.c, title, routes, names);
     const print = [...box];
     print[3] += footer.height;
-    const scale = Math.min(1, data.layout.printLabelBase + box[2] / 1250);
     const art = full ? p.ground + p.labels : p.terrainLayer + linework + p.labelsAt(box, scale) + badges;
     const body =
       `<defs><clipPath id="frame">${rect(...box)}</clipPath></defs>` +
       group('clip-path="url(#frame)"', art) +
       footer.body;
-    return map.svg(body, print, p.font, size, title + " · " + routes.map((r) => r.name).join(", "));
+    return map.svg(body, print, p.font, size, title + (routes.length ? " · " + routes.map((r) => r.name).join(", ") : ""));
   }
-  return { estimated, sheet, position, legs, bounds, overlay, keys, letter, color };
-})(typeof module !== "undefined" ? require("./cartography") : Cartography);
+
+  return {
+    estimated,
+    sheet,
+    position,
+    segmentInfo,
+    legs,
+    bounds,
+    compute,
+    overlay,
+    keys,
+    letter,
+    color,
+    dashFor,
+  };
+})(
+  typeof module !== "undefined" ? require("./cartography") : Cartography,
+  typeof module !== "undefined" ? require("./render/labels") : AtlasLabels,
+);
 if (typeof module !== "undefined") module.exports = Journeys;

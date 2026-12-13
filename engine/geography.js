@@ -44,8 +44,8 @@ function geometry(spec, file, origin = file) {
     stars = chart === "stars";
   expect(stars || chart === "land", at + ".chart", "expected land or stars");
   const allowed = stars
-    ? ["core", "arms"]
-    : ["compass", "cartouche", "boundaries", "panels", "ships", "symbolScale"];
+    ? ["core", "arms", "scale"]
+    : ["compass", "cartouche", "boundaries", "panels", "ships", "symbolScale", "climate", "scale"];
   record(g, at, ["chart", "sources", "note", "allEstimated", ...allowed]);
   const geography = {
     chart,
@@ -53,6 +53,19 @@ function geometry(spec, file, origin = file) {
     note: g.note === undefined ? "" : string(g.note, at + ".note"),
     allEstimated: boolean(g.allEstimated ?? false, at + ".allEstimated"),
   };
+  if (Object.hasOwn(g, "climate")) {
+    const climate = string(g.climate, at + ".climate");
+    expect(["north", "south", "bipolar", "none"].includes(climate), at + ".climate", "invalid climate " + climate);
+    geography.climate = climate;
+  }
+  if (Object.hasOwn(g, "scale")) {
+    record(g.scale, at + ".scale", ["label", "units", "width"]);
+    geography.scale = {
+      label: string(g.scale.label, at + ".scale.label"),
+      ...(Object.hasOwn(g.scale, "units") ? { units: string(g.scale.units, at + ".scale.units") } : {}),
+      ...(Object.hasOwn(g.scale, "width") ? { width: number(g.scale.width, at + ".scale.width", 10, 400) } : {}),
+    };
+  }
   for (const key of ["compass", "cartouche", "core"])
     if (Object.hasOwn(g, key) || (key === "core" && stars)) geography[key] = vertex(g[key], at + "." + key);
   for (const key of ["boundaries", "arms"])
@@ -132,7 +145,9 @@ function geometry(spec, file, origin = file) {
         number(v[3], loc, town ? -960 : 0.1, 960);
         if (v.length === 5)
           expect(
-            town ? [0, 1].includes(v[4]) : ["river", "sea", "range", "forest"].includes(v[4]),
+            town
+              ? [0, 1].includes(v[4])
+              : ["river", "sea", "range", "forest", "polity", "arm", "nebula", "region", "plain"].includes(v[4]),
             loc,
             "invalid marker or title type",
           );
@@ -142,12 +157,18 @@ function geometry(spec, file, origin = file) {
   });
   const [paths, pathAt] = document(file, spec.passages ?? [], origin + ".passages");
   const selectors = new Set();
+  const passageModes = ["land", "sea", "river", "air", "portal", "starship"];
   const passages = list(paths, pathAt).map((p, i) => {
     const loc = pathAt + "[" + i + "]";
-    record(p, loc, ["from", "to", "via", "names", "directed"]);
+    record(p, loc, ["from", "to", "via", "names", "directed", "mode"]);
     for (const k of ["from", "to"])
       expect(hasStop(string(p[k], loc + "." + k)), loc + "." + k, "unknown stop " + p[k]);
     const directed = boolean(p.directed ?? false, loc + ".directed");
+    let mode;
+    if (Object.hasOwn(p, "mode")) {
+      mode = string(p.mode, loc + ".mode");
+      expect(passageModes.includes(mode), loc + ".mode", "invalid passage mode " + mode);
+    }
     const names = Object.hasOwn(p, "names")
       ? list(p.names, loc + ".names", 1).map((n) => string(n, loc + ".names"))
       : undefined;
@@ -162,6 +183,7 @@ function geometry(spec, file, origin = file) {
       to: p.to,
       via: line(p.via, loc + ".via", 1, false),
       directed,
+      ...(mode ? { mode } : {}),
       ...(names ? { names } : {}),
     };
   });

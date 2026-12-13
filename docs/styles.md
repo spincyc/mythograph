@@ -47,7 +47,7 @@ Open the resulting file offline. Look for **Dusk** on a land map and **Twilight*
 
 | Field | Purpose |
 | --- | --- |
-| `palette` | Shared colors are `pen`, `trim`, `paper`, `sea`, `water` and `green`. Land adds colors for ocean and land gradients, shores, woods, mountains and boundaries. The six tree symbols cycle through the nonempty `foliage` array. Stars add `sky`, `cloud`, `dust` and `core`. |
+| `palette` | Shared colors are `pen`, `trim`, `paper`, `sea`, `water` and `green`. Land adds colors for ocean and land gradients, shores, woods, mountains (`peak`, `shadow`, `snow`), `fade` vignette, `bark` and `boundary`. The eight tree symbols cycle through the nonempty `foliage` array. Stars add `sky`, `cloud`, `dust` and `core`. |
 | `routes` | An ordered array of at least two colors for comparing journeys. |
 | `font` | `face` is a comma-separated list of unquoted family names. Only Cartographer is bundled. Use a generic fallback for local fonts. `weight` runs from 100 to 900 in hundreds. `titleScale` sizes geographic titles and `placeScale` sizes settlement names. |
 | `base` | Land fills can use the `tint` gradient, solid `paper` or `raster` relief. Flat terrain without a raster uses the paper color. |
