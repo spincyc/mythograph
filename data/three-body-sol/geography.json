@@ -1,0 +1,497 @@
+{
+  "chart": "stars",
+  "allEstimated": true,
+  "core": [
+    78,
+    480
+  ],
+  "arms": [],
+  "orbits": [
+    {
+      "name": "Mercury Orbit",
+      "r": 142,
+      "kind": "planet"
+    },
+    {
+      "name": "Venus Orbit",
+      "r": 222,
+      "kind": "planet"
+    },
+    {
+      "name": "Earth–Luna Orbit",
+      "r": 348,
+      "kind": "planet"
+    },
+    {
+      "name": "Mars Orbit",
+      "r": 468,
+      "kind": "planet"
+    },
+    {
+      "name": "Main Asteroid Belt · Snow Project Zone",
+      "r": 594,
+      "kind": "zone"
+    },
+    {
+      "name": "Jupiter Orbit",
+      "r": 796,
+      "kind": "planet"
+    },
+    {
+      "name": "Saturn Orbit",
+      "r": 954,
+      "kind": "planet"
+    },
+    {
+      "name": "Uranus Orbit",
+      "r": 1052,
+      "kind": "planet"
+    },
+    {
+      "name": "Neptune Orbit",
+      "r": 1126,
+      "kind": "planet"
+    },
+    {
+      "name": "Pluto / Kuiper Edge Orbit",
+      "r": 1178,
+      "kind": "zone"
+    },
+    {
+      "name": "Oort Cloud · Outer Heliocentric Frontier",
+      "r": 1270,
+      "kind": "zone"
+    },
+    {
+      "name": "Luna Orbit",
+      "center": [
+        390,
+        635
+      ],
+      "r": 92,
+      "kind": "moon"
+    },
+    {
+      "name": "Inner Jovian Bunker Shell",
+      "center": [
+        850,
+        287
+      ],
+      "r": 64,
+      "kind": "moon"
+    },
+    {
+      "name": "Outer Jovian Bunker & Halo Ring",
+      "center": [
+        850,
+        287
+      ],
+      "r": 112,
+      "kind": "moon"
+    },
+    {
+      "name": "Titan & Saturn Bunker Ring",
+      "center": [
+        993,
+        751
+      ],
+      "r": 86,
+      "kind": "moon"
+    }
+  ],
+  "belts": [
+    {
+      "name": "Main Asteroid Belt",
+      "center": [
+        78,
+        480
+      ],
+      "inner": 552,
+      "outer": 636,
+      "density": 1.55
+    },
+    {
+      "name": "Oort Cloud",
+      "center": [
+        78,
+        480
+      ],
+      "inner": 1228,
+      "outer": 1314,
+      "density": 1.35
+    }
+  ],
+  "bodies": [
+    {
+      "name": "Sol",
+      "at": [
+        78,
+        480
+      ],
+      "r": 28,
+      "kind": "star",
+      "tint": "#f7c454"
+    },
+    {
+      "name": "Mercury",
+      "at": [
+        217,
+        450
+      ],
+      "r": 9,
+      "kind": "terrestrial",
+      "tint": "#b89574"
+    },
+    {
+      "name": "Venus",
+      "at": [
+        208,
+        300
+      ],
+      "r": 13.5,
+      "kind": "terrestrial",
+      "tint": "#dfb362"
+    },
+    {
+      "name": "Earth",
+      "at": [
+        390,
+        635
+      ],
+      "r": 19,
+      "kind": "terrestrial",
+      "tint": "#3d84c6"
+    },
+    {
+      "name": "Luna",
+      "at": [
+        454,
+        569
+      ],
+      "r": 8.5,
+      "kind": "moon",
+      "tint": "#c8ced6"
+    },
+    {
+      "name": "Mars",
+      "at": [
+        466,
+        218
+      ],
+      "r": 15,
+      "kind": "terrestrial",
+      "tint": "#c9583c"
+    },
+    {
+      "name": "Jupiter",
+      "at": [
+        850,
+        287
+      ],
+      "r": 32,
+      "kind": "gas",
+      "tint": "#d6a06c"
+    },
+    {
+      "name": "Halo City",
+      "at": [
+        952,
+        332
+      ],
+      "r": 5.5,
+      "kind": "ringed",
+      "tint": "#72c9d8",
+      "rings": {
+        "rx": 14,
+        "ry": 5,
+        "angle": -22
+      }
+    },
+    {
+      "name": "Saturn",
+      "at": [
+        993,
+        751
+      ],
+      "r": 24,
+      "kind": "ringed",
+      "tint": "#dfc58b",
+      "rings": {
+        "rx": 56,
+        "ry": 15,
+        "angle": -18
+      }
+    },
+    {
+      "name": "Titan (Saturn Bunker Ring)",
+      "at": [
+        926,
+        697
+      ],
+      "r": 8.5,
+      "kind": "moon",
+      "tint": "#d6a958"
+    },
+    {
+      "name": "Uranus",
+      "at": [
+        1073,
+        138
+      ],
+      "r": 15,
+      "kind": "ringed",
+      "tint": "#82cbd6",
+      "rings": {
+        "rx": 31,
+        "ry": 8.5,
+        "angle": 74
+      }
+    },
+    {
+      "name": "Neptune",
+      "at": [
+        1197,
+        607
+      ],
+      "r": 15,
+      "kind": "ice",
+      "tint": "#4f82d4"
+    },
+    {
+      "name": "Pluto (Earth Civilization Museum)",
+      "at": [
+        1253,
+        398
+      ],
+      "r": 7.5,
+      "kind": "dwarf",
+      "tint": "#c4b6a6"
+    }
+  ],
+  "lanes": [
+    {
+      "name": "Trisolaran Droplet Strike Arc",
+      "kind": "hyperlane",
+      "minZoom": 1.35,
+      "points": [
+        [
+          1238,
+          118
+        ],
+        [
+          1084,
+          144
+        ],
+        [
+          938,
+          178
+        ],
+        [
+          752,
+          266
+        ],
+        [
+          640,
+          324
+        ],
+        [
+          454,
+          569
+        ],
+        [
+          298,
+          588
+        ]
+      ]
+    },
+    {
+      "name": "Solar Fleet & Bunker Transit Spine",
+      "kind": "hyperlane",
+      "minZoom": 1.35,
+      "points": [
+        [
+          390,
+          635
+        ],
+        [
+          454,
+          569
+        ],
+        [
+          466,
+          218
+        ],
+        [
+          640,
+          324
+        ],
+        [
+          768,
+          211
+        ],
+        [
+          850,
+          287
+        ],
+        [
+          952,
+          332
+        ]
+      ]
+    },
+    {
+      "name": "Jovian–Saturnian Bunker Corridor",
+      "kind": "corridor",
+      "minZoom": 1.65,
+      "points": [
+        [
+          850,
+          287
+        ],
+        [
+          818,
+          342
+        ],
+        [
+          872,
+          524
+        ],
+        [
+          926,
+          697
+        ],
+        [
+          993,
+          751
+        ]
+      ]
+    },
+    {
+      "name": "Staircase Sail & Interstellar Escape Axis",
+      "kind": "corridor",
+      "minZoom": 1.55,
+      "points": [
+        [
+          390,
+          635
+        ],
+        [
+          454,
+          569
+        ],
+        [
+          640,
+          324
+        ],
+        [
+          850,
+          287
+        ],
+        [
+          1073,
+          138
+        ],
+        [
+          1292,
+          252
+        ]
+      ]
+    },
+    {
+      "name": "Curvature Propulsion Escape Track (Halo)",
+      "kind": "hyperlane",
+      "minZoom": 1.4,
+      "points": [
+        [
+          952,
+          332
+        ],
+        [
+          1108,
+          364
+        ],
+        [
+          1253,
+          398
+        ],
+        [
+          1324,
+          486
+        ]
+      ]
+    },
+    {
+      "name": "Dual-Vector Foil Flattening Vector",
+      "kind": "corridor",
+      "minZoom": 1.5,
+      "points": [
+        [
+          1284,
+          774
+        ],
+        [
+          1197,
+          607
+        ],
+        [
+          993,
+          751
+        ],
+        [
+          850,
+          287
+        ],
+        [
+          390,
+          635
+        ],
+        [
+          78,
+          480
+        ]
+      ]
+    },
+    {
+      "name": "Red Coast Solar Amplification Beam",
+      "kind": "corridor",
+      "minZoom": 1.8,
+      "points": [
+        [
+          448,
+          742
+        ],
+        [
+          298,
+          588
+        ],
+        [
+          78,
+          480
+        ],
+        [
+          466,
+          218
+        ],
+        [
+          1238,
+          118
+        ]
+      ]
+    }
+  ],
+  "scale": {
+    "label": "Schematic · Heliocentric Orbital Topology (0.4 AU – Oort Cloud)",
+    "units": "AU",
+    "width": 135
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Remembrance_of_Earth%27s_Past",
+    "https://en.wikipedia.org/wiki/The_Three-Body_Problem_(novel)",
+    "https://en.wikipedia.org/wiki/The_Dark_Forest",
+    "https://en.wikipedia.org/wiki/Death%27s_End",
+    "https://en.wikipedia.org/wiki/Dark_forest_hypothesis",
+    "https://en.wikipedia.org/wiki/Oort_cloud",
+    "https://en.wikipedia.org/wiki/Liu_Cixin"
+  ],
+  "note": "Heliocentric orbital chart of the Solar System across all three novels of Cixin Liu's Remembrance of Earth's Past (1967 CE through Bunker Era Year 67 / 2399 CE). Planetary orbits from Mercury through Neptune, Pluto's Earth Civilization Museum, the Main Asteroid Belt, Jovian and Saturnian Bunker Cities, and the Oort Cloud frontier are radially compressed for cartographic clarity rather than astronomical scale. Terrestrial Cold War, Crisis Era, and Post-Deterrence sites are arranged in a readable local theater around Earth; curved passages depict sublight fleet transfers, nuclear-pulse radiation sails, Droplet strikes, curvature-propulsion escape, and the two-dimensional Dual-Vector Foil collapse."
+}

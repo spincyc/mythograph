@@ -255,7 +255,23 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         print("Catalog region filter ('Shire'):", reg_filter)
         assert any("Lord of the Rings" in s for s in reg_filter), reg_filter
 
-        # Test global search (v2 compact search.json, async hydration + O(N) bucketing)
+        # Verify multi-sheet chart-mode filtering surfaces companion sheets (e.g., Elevation -> Solar Cycle / Whorl, Urban Survey -> Foundation / Trantor)
+        chart_filter = eval_js(cdp, sid, """(() => {
+            const clickChart = (ch) => {
+                const btn = document.querySelector(`#chartFilters button[data-chart="${ch}"]`);
+                if (btn) btn.click();
+                return [...document.querySelectorAll('.folio')].filter(f => !f.hidden).map(f => f.querySelector('strong')?.textContent?.trim() || '');
+            };
+            const elev = clickChart('elevation');
+            const survey = clickChart('survey');
+            clickChart('');
+            return { elev, survey };
+        })()""")
+        print("Multi-sheet chart filter check:", {"elevCount": len(chart_filter["elev"]), "surveyCount": len(chart_filter["survey"])})
+        assert "The Solar Cycle" in chart_filter["elev"] and "The Rifters Trilogy" in chart_filter["elev"], chart_filter["elev"]
+        assert "Foundation" in chart_filter["survey"] and "Mrs Dalloway" in chart_filter["survey"], chart_filter["survey"]
+
+        # Test global search (v3 compact search.json, async hydration + O(N) bucketing)
         eval_js(cdp, sid, "document.getElementById('searchAll').click()")
         cdp.pump(0.25)
         eval_js(cdp, sid, """(() => {
@@ -380,14 +396,14 @@ def run_canvas_svg_parity(shot_dir: Path | None = None):
         tdir = Path(td)
         html_path = tdir / "parity.html"
         subprocess.run(
-            ["node", "tools/build.js", "middle-earth", "sun-eater", "ulysses", "babel", "divine-comedy", "expanse", "bas-lag-new-crobuzon", "--vector-only", "--all-levels", "--out", str(html_path)],
+            ["node", "tools/build.js", "middle-earth", "sun-eater", "ulysses", "babel", "divine-comedy", "expanse", "bas-lag-new-crobuzon", "rifters-abyss", "mrs-dalloway", "--vector-only", "--all-levels", "--out", str(html_path)],
             cwd=REPO,
             check=True,
         )
         # Also export world.svg for each chart mode (parchment/starlight/folio)
         svg_dir = tdir / "svgs"
         subprocess.run(
-            ["node", "tools/export.js", str(svg_dir), "middle-earth", "sun-eater", "ulysses", "babel", "divine-comedy", "expanse", "bas-lag-new-crobuzon", "--world-only", "--all-levels"],
+            ["node", "tools/export.js", str(svg_dir), "middle-earth", "sun-eater", "ulysses", "babel", "divine-comedy", "expanse", "bas-lag-new-crobuzon", "rifters-abyss", "mrs-dalloway", "--world-only", "--all-levels"],
             cwd=REPO,
             check=True,
         )
@@ -410,6 +426,8 @@ def run_canvas_svg_parity(shot_dir: Path | None = None):
                 ("divine-comedy", "parchment", "folio"),
                 ("expanse", "parchment", "starlight"),
                 ("bas-lag-new-crobuzon", "parchment", "parchment"),
+                ("rifters-abyss", "parchment", "folio"),
+                ("mrs-dalloway", "parchment", "parchment"),
             ]
             for wid, style_id, folder in cases:
                 # Render Canvas2D plate + labels via AtlasCanvas.exportTiledPNG at 1400x960

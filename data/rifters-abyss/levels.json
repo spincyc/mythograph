@@ -1,0 +1,218 @@
+{
+  "label": "All 10 Abyssal & Station Tiers",
+  "description": "All 10 canonical oceanographic depth strata and pressurized engineering tiers of Beebe Station and the Juan de Fuca Ridge from the North Pacific Surface Support Platform (0 m) down to the Sub-Seafloor Magma Conduit (3,200 m).",
+  "levels": [
+    {
+      "level": 1,
+      "code": "T1",
+      "name": "Surface Support",
+      "canonical": true,
+      "yTop": 100,
+      "yBottom": 155,
+      "xLeft": 465,
+      "xRight": 925,
+      "summary": "North Pacific sea surface (0 m): Grid Authority umbilical rig, bathysphere winches, supply tenders, and containment cutters.",
+      "objects": [
+        {
+          "kind": "crane",
+          "at": [
+            730,
+            132
+          ],
+          "scale": 0.28,
+          "flip": true
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "code": "T2",
+      "name": "Epipelagic",
+      "canonical": true,
+      "yTop": 155,
+      "yBottom": 255,
+      "xLeft": 440,
+      "xRight": 950,
+      "summary": "Sunlight zone (0–200 m): sunlit thermocline crossed by descending bathyspheres, ballast pontoons, and upward tsunami surges.",
+      "objects": [
+        {
+          "kind": "dock",
+          "at": [
+            690,
+            190
+          ],
+          "scale": 0.26
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "code": "T3",
+      "name": "Mesopelagic",
+      "canonical": true,
+      "yTop": 255,
+      "yBottom": 400,
+      "xLeft": 440,
+      "xRight": 950,
+      "summary": "Twilight zone (200–1,000 m): deep scattering layer of bioluminescent fauna and pressurized transit corridor along the main umbilical.",
+      "objects": [
+        {
+          "kind": "observatory",
+          "at": [
+            585,
+            345
+          ],
+          "scale": 0.24
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "code": "T4",
+      "name": "Bathypelagic",
+      "canonical": true,
+      "yTop": 400,
+      "yBottom": 575,
+      "xLeft": 440,
+      "xRight": 950,
+      "summary": "Midnight zone (1,000–2,200 m): absolute darkness, crushing hydrostatic load, and mid-column acoustic relay stations.",
+      "objects": [
+        {
+          "kind": "watchtower",
+          "at": [
+            792,
+            510
+          ],
+          "scale": 0.24
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "code": "T5",
+      "name": "Abyssal Rift Floor",
+      "canonical": true,
+      "yTop": 575,
+      "yBottom": 672,
+      "xLeft": 445,
+      "xRight": 960,
+      "summary": "Abyssopelagic approach (2,200–2,850 m): 300-atmosphere pressure ceiling, rising black-smoker plumes, and sterilization strike altitude.",
+      "objects": [
+        {
+          "kind": "watchtower",
+          "at": [
+            520,
+            648
+          ],
+          "scale": 0.24
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "code": "T6",
+      "name": "Beebe Living Modules",
+      "canonical": true,
+      "yTop": 672,
+      "yBottom": 730,
+      "xLeft": 458,
+      "xRight": 940,
+      "summary": "Upper pressure dome and hab ring: Command Bridge, rifter bunks, mess hall, and Scanlon/Rowan psych evaluation deck.",
+      "objects": [
+        {
+          "kind": "house",
+          "at": [
+            544,
+            728
+          ],
+          "scale": 0.24
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "code": "T7",
+      "name": "Geothermal Power Core",
+      "canonical": true,
+      "yTop": 730,
+      "yBottom": 774,
+      "xLeft": 458,
+      "xRight": 940,
+      "summary": "Central pressurized turbine deck and heat-exchanger manifold tapping Juan de Fuca geothermal steam for the North American Grid.",
+      "objects": [
+        {
+          "kind": "clockwork",
+          "at": [
+            642,
+            768
+          ],
+          "scale": 0.24
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "code": "T8",
+      "name": "Dive Lock & Submersible Bay",
+      "canonical": true,
+      "yTop": 774,
+      "yBottom": 820,
+      "xLeft": 454,
+      "xRight": 945,
+      "summary": "Liquid-breathing equalization lock, moonpool wet-bay, and diveskin staging hangar opening directly onto the 3,000 m seafloor.",
+      "objects": [
+        {
+          "kind": "dock",
+          "at": [
+            512,
+            816
+          ],
+          "scale": 0.26
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "code": "T9",
+      "name": "Channer Vent Field",
+      "canonical": true,
+      "yTop": 820,
+      "yBottom": 878,
+      "xLeft": 470,
+      "xRight": 1012,
+      "summary": "Superheated black-smoker sulfide chimneys and primordial chemoautotrophic habitat where the βehemoth extremophile is discovered.",
+      "objects": [
+        {
+          "kind": "ruin",
+          "at": [
+            980,
+            842
+          ],
+          "scale": 0.24,
+          "flip": true
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "code": "T10",
+      "name": "Sub-Seafloor Conduit",
+      "canonical": true,
+      "yTop": 878,
+      "yBottom": 938,
+      "xLeft": 480,
+      "xRight": 960,
+      "summary": "Fractured basalt crust and sub-seafloor magma chamber (3,100–3,200 m) driving the Juan de Fuca spreading center and geothermal bores.",
+      "objects": [
+        {
+          "kind": "foundry",
+          "at": [
+            705,
+            926
+          ],
+          "scale": 0.26
+        }
+      ]
+    }
+  ]
+}

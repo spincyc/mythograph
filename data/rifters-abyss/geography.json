@@ -1,0 +1,1352 @@
+{
+  "chart": "elevation",
+  "allEstimated": false,
+  "horizon": 155,
+  "cartouche": [
+    1215,
+    62
+  ],
+  "scale": {
+    "label": "BATHYMETRIC SECTION · 0 TO 3,200 M DEPTH"
+  },
+  "note": "Vertical oceanographic and engineering cutaway of the Juan de Fuca Ridge and Beebe Station in Peter Watts's The Rifters Trilogy (Starfish, Maelstrom, and βehemoth). Follows the real bathymetric profile of the Northeast Pacific from the storm-swept sea surface (0 m) down through the epipelagic, mesopelagic, bathypelagic, and abyssopelagic zones to the 3,000-meter hydrothermal spreading center and Cascadia continental slope; fictional placements of Beebe Station's pressurized living modules, Geothermal Turbine Array, Channer Vent bio-sample zone, and covert sterilization epicenter are marked as estimates.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Starfish_(novel)",
+    "https://en.wikipedia.org/wiki/Juan_de_Fuca_Ridge",
+    "https://en.wikipedia.org/wiki/Axial_Seamount",
+    "https://en.wikipedia.org/wiki/Hydrothermal_vent",
+    "https://en.wikipedia.org/wiki/Peter_Watts_(author)",
+    "https://www.rifters.com/"
+  ],
+  "axis": {
+    "x": 48,
+    "top": 44,
+    "bottom": 932,
+    "label": "DEPTH (M)",
+    "ticks": [
+      {
+        "y": 155,
+        "label": "0 M · SEA SURFACE"
+      },
+      {
+        "y": 245,
+        "label": "200 M · EPIPELAGIC"
+      },
+      {
+        "y": 355,
+        "label": "1,000 M · MESOPELAGIC"
+      },
+      {
+        "y": 490,
+        "label": "2,000 M · BATHYPELAGIC"
+      },
+      {
+        "y": 625,
+        "label": "2,600 M · LOWER ABYSS"
+      },
+      {
+        "y": 706,
+        "label": "2,850 M · BEEBE STATION"
+      },
+      {
+        "y": 792,
+        "label": "3,000 M · RIFT FLOOR"
+      },
+      {
+        "y": 850,
+        "label": "3,100 M · CHANNER VENT"
+      },
+      {
+        "y": 916,
+        "label": "3,200 M · BASALT CRUST"
+      }
+    ]
+  },
+  "strata": [
+    {
+      "top": 14,
+      "bottom": 155,
+      "left": 14,
+      "right": 1386,
+      "kind": "sky",
+      "label": "North Pacific Sky & Storm Front",
+      "tint": "#c5dae4"
+    },
+    {
+      "top": 155,
+      "bottom": 255,
+      "left": 14,
+      "right": 1386,
+      "kind": "tier",
+      "label": "Epipelagic Zone · Sunlight (0–200 m)",
+      "tint": "#7ebcd0"
+    },
+    {
+      "top": 255,
+      "bottom": 400,
+      "left": 14,
+      "right": 1386,
+      "kind": "tier",
+      "label": "Mesopelagic Zone · Twilight (200–1,000 m)",
+      "tint": "#4b85a8"
+    },
+    {
+      "top": 400,
+      "bottom": 575,
+      "left": 14,
+      "right": 1386,
+      "kind": "tier",
+      "label": "Bathypelagic Zone · Midnight (1,000–2,200 m)",
+      "tint": "#2a5578"
+    },
+    {
+      "top": 575,
+      "bottom": 760,
+      "left": 14,
+      "right": 1386,
+      "kind": "subterranean",
+      "label": "Abyssopelagic Zone · 300 Atmospheres (2,200–3,000 m)",
+      "tint": "#1c3852"
+    },
+    {
+      "top": 760,
+      "bottom": 878,
+      "left": 14,
+      "right": 1386,
+      "kind": "ground",
+      "label": "Juan de Fuca Ridge · Hydrothermal Rift Floor",
+      "tint": "#4c453e"
+    },
+    {
+      "top": 878,
+      "bottom": 946,
+      "left": 14,
+      "right": 1386,
+      "kind": "subterranean",
+      "label": "Sub-Seafloor Basalt Crust & Magma Conduit",
+      "tint": "#7a4438"
+    }
+  ],
+  "clouds": [
+    [
+      210,
+      68,
+      1.05
+    ],
+    [
+      425,
+      86,
+      0.85
+    ],
+    [
+      835,
+      74,
+      0.92
+    ],
+    [
+      980,
+      108,
+      0.72
+    ]
+  ],
+  "vessels": [
+    {
+      "kind": "ship",
+      "at": [
+        476,
+        152
+      ],
+      "scale": 0.68
+    },
+    {
+      "kind": "ship",
+      "at": [
+        895,
+        152
+      ],
+      "scale": 0.56,
+      "flip": true
+    },
+    {
+      "kind": "skiff",
+      "at": [
+        690,
+        326
+      ],
+      "scale": 0.34
+    },
+    {
+      "kind": "skiff",
+      "at": [
+        535,
+        668
+      ],
+      "scale": 0.36,
+      "flip": true
+    }
+  ],
+  "structures": [
+    {
+      "points": [
+        [
+          14,
+          155
+        ],
+        [
+          1386,
+          155
+        ],
+        [
+          1386,
+          196
+        ],
+        [
+          1335,
+          255
+        ],
+        [
+          14,
+          255
+        ]
+      ],
+      "kind": "water",
+      "hatch": "wave",
+      "tint": "#8ec5d7"
+    },
+    {
+      "points": [
+        [
+          14,
+          255
+        ],
+        [
+          1335,
+          255
+        ],
+        [
+          1215,
+          400
+        ],
+        [
+          14,
+          400
+        ]
+      ],
+      "kind": "glass",
+      "hatch": "none",
+      "tint": "#5b91b0"
+    },
+    {
+      "points": [
+        [
+          14,
+          400
+        ],
+        [
+          1215,
+          400
+        ],
+        [
+          1120,
+          575
+        ],
+        [
+          14,
+          575
+        ]
+      ],
+      "kind": "glass",
+      "hatch": "none",
+      "tint": "#376285"
+    },
+    {
+      "points": [
+        [
+          14,
+          575
+        ],
+        [
+          1120,
+          575
+        ],
+        [
+          1040,
+          752
+        ],
+        [
+          996,
+          826
+        ],
+        [
+          380,
+          826
+        ],
+        [
+          280,
+          722
+        ],
+        [
+          14,
+          648
+        ]
+      ],
+      "kind": "glass",
+      "hatch": "none",
+      "tint": "#23425f"
+    },
+    {
+      "points": [
+        [
+          14,
+          644
+        ],
+        [
+          125,
+          662
+        ],
+        [
+          218,
+          686
+        ],
+        [
+          286,
+          720
+        ],
+        [
+          352,
+          776
+        ],
+        [
+          412,
+          824
+        ],
+        [
+          412,
+          946
+        ],
+        [
+          14,
+          946
+        ]
+      ],
+      "kind": "foundation",
+      "hatch": "cross",
+      "tint": "#5c554e"
+    },
+    {
+      "points": [
+        [
+          1386,
+          192
+        ],
+        [
+          1342,
+          236
+        ],
+        [
+          1285,
+          306
+        ],
+        [
+          1230,
+          376
+        ],
+        [
+          1172,
+          482
+        ],
+        [
+          1120,
+          578
+        ],
+        [
+          1072,
+          696
+        ],
+        [
+          1026,
+          792
+        ],
+        [
+          995,
+          830
+        ],
+        [
+          995,
+          946
+        ],
+        [
+          1386,
+          946
+        ]
+      ],
+      "kind": "foundation",
+      "hatch": "diagonal",
+      "tint": "#696055"
+    },
+    {
+      "points": [
+        [
+          365,
+          822
+        ],
+        [
+          1035,
+          822
+        ],
+        [
+          1035,
+          946
+        ],
+        [
+          365,
+          946
+        ]
+      ],
+      "kind": "foundation",
+      "hatch": "cross",
+      "tint": "#4f4a45"
+    },
+    {
+      "points": [
+        [
+          495,
+          882
+        ],
+        [
+          565,
+          872
+        ],
+        [
+          676,
+          868
+        ],
+        [
+          742,
+          868
+        ],
+        [
+          865,
+          872
+        ],
+        [
+          948,
+          884
+        ],
+        [
+          976,
+          946
+        ],
+        [
+          468,
+          946
+        ]
+      ],
+      "kind": "cutaway",
+      "hatch": "diagonal",
+      "tint": "#964d3b"
+    },
+    {
+      "points": [
+        [
+          682,
+          818
+        ],
+        [
+          728,
+          818
+        ],
+        [
+          738,
+          886
+        ],
+        [
+          672,
+          886
+        ]
+      ],
+      "kind": "cutaway",
+      "hatch": "horizontal",
+      "tint": "#b8684d"
+    },
+    {
+      "points": [
+        [
+          914,
+          822
+        ],
+        [
+          968,
+          822
+        ],
+        [
+          944,
+          892
+        ],
+        [
+          892,
+          892
+        ]
+      ],
+      "kind": "cutaway",
+      "hatch": "horizontal",
+      "tint": "#ab5d44"
+    },
+    {
+      "points": [
+        [
+          616,
+          132
+        ],
+        [
+          784,
+          132
+        ],
+        [
+          784,
+          156
+        ],
+        [
+          616,
+          156
+        ]
+      ],
+      "kind": "metal",
+      "hatch": "horizontal",
+      "tint": "#b4aca0"
+    },
+    {
+      "points": [
+        [
+          650,
+          104
+        ],
+        [
+          750,
+          104
+        ],
+        [
+          750,
+          132
+        ],
+        [
+          650,
+          132
+        ]
+      ],
+      "kind": "cutaway",
+      "hatch": "none",
+      "tint": "#e7dfc9"
+    },
+    {
+      "points": [
+        [
+          624,
+          156
+        ],
+        [
+          644,
+          156
+        ],
+        [
+          644,
+          184
+        ],
+        [
+          624,
+          184
+        ]
+      ],
+      "kind": "scaffold",
+      "hatch": "none"
+    },
+    {
+      "points": [
+        [
+          756,
+          156
+        ],
+        [
+          776,
+          156
+        ],
+        [
+          776,
+          184
+        ],
+        [
+          756,
+          184
+        ]
+      ],
+      "kind": "scaffold",
+      "hatch": "none"
+    },
+    {
+      "points": [
+        [
+          682,
+          156
+        ],
+        [
+          698,
+          156
+        ],
+        [
+          698,
+          668
+        ],
+        [
+          682,
+          668
+        ]
+      ],
+      "kind": "scaffold",
+      "hatch": "none"
+    },
+    {
+      "points": [
+        [
+          930,
+          742
+        ],
+        [
+          920,
+          706
+        ],
+        [
+          914,
+          668
+        ],
+        [
+          928,
+          638
+        ],
+        [
+          952,
+          622
+        ],
+        [
+          980,
+          626
+        ],
+        [
+          1002,
+          646
+        ],
+        [
+          1008,
+          676
+        ],
+        [
+          994,
+          708
+        ],
+        [
+          982,
+          742
+        ]
+      ],
+      "kind": "glass",
+      "hatch": "none",
+      "tint": "#6b6e78"
+    },
+    {
+      "points": [
+        [
+          900,
+          828
+        ],
+        [
+          914,
+          776
+        ],
+        [
+          934,
+          782
+        ],
+        [
+          942,
+          724
+        ],
+        [
+          962,
+          724
+        ],
+        [
+          972,
+          766
+        ],
+        [
+          992,
+          752
+        ],
+        [
+          1012,
+          788
+        ],
+        [
+          1018,
+          830
+        ]
+      ],
+      "kind": "foundation",
+      "hatch": "diagonal",
+      "tint": "#605248"
+    },
+    {
+      "points": [
+        [
+          476,
+          820
+        ],
+        [
+          496,
+          820
+        ],
+        [
+          496,
+          854
+        ],
+        [
+          476,
+          854
+        ]
+      ],
+      "kind": "metal",
+      "hatch": "none",
+      "tint": "#7c8890"
+    },
+    {
+      "points": [
+        [
+          614,
+          820
+        ],
+        [
+          636,
+          820
+        ],
+        [
+          636,
+          856
+        ],
+        [
+          614,
+          856
+        ]
+      ],
+      "kind": "metal",
+      "hatch": "none",
+      "tint": "#7c8890"
+    },
+    {
+      "points": [
+        [
+          758,
+          820
+        ],
+        [
+          780,
+          820
+        ],
+        [
+          780,
+          856
+        ],
+        [
+          758,
+          856
+        ]
+      ],
+      "kind": "metal",
+      "hatch": "none",
+      "tint": "#7c8890"
+    },
+    {
+      "points": [
+        [
+          868,
+          820
+        ],
+        [
+          890,
+          820
+        ],
+        [
+          890,
+          852
+        ],
+        [
+          868,
+          852
+        ]
+      ],
+      "kind": "metal",
+      "hatch": "none",
+      "tint": "#7c8890"
+    },
+    {
+      "points": [
+        [
+          584,
+          716
+        ],
+        [
+          594,
+          684
+        ],
+        [
+          622,
+          668
+        ],
+        [
+          702,
+          668
+        ],
+        [
+          730,
+          684
+        ],
+        [
+          740,
+          716
+        ]
+      ],
+      "kind": "metal",
+      "hatch": "none",
+      "tint": "#8d9fa8"
+    },
+    {
+      "points": [
+        [
+          604,
+          712
+        ],
+        [
+          612,
+          686
+        ],
+        [
+          632,
+          676
+        ],
+        [
+          692,
+          676
+        ],
+        [
+          712,
+          686
+        ],
+        [
+          720,
+          712
+        ]
+      ],
+      "kind": "cutaway",
+      "hatch": "none",
+      "tint": "#efe5cd"
+    },
+    {
+      "points": [
+        [
+          468,
+          716
+        ],
+        [
+          792,
+          716
+        ],
+        [
+          792,
+          768
+        ],
+        [
+          468,
+          768
+        ]
+      ],
+      "kind": "cutaway",
+      "hatch": "none",
+      "tint": "#e8dec5"
+    },
+    {
+      "points": [
+        [
+          478,
+          722
+        ],
+        [
+          608,
+          722
+        ],
+        [
+          608,
+          762
+        ],
+        [
+          478,
+          762
+        ]
+      ],
+      "kind": "interior",
+      "hatch": "none",
+      "tint": "#dfd3b7"
+    },
+    {
+      "points": [
+        [
+          618,
+          722
+        ],
+        [
+          686,
+          722
+        ],
+        [
+          686,
+          762
+        ],
+        [
+          618,
+          762
+        ]
+      ],
+      "kind": "interior",
+      "hatch": "none",
+      "tint": "#e6dabd"
+    },
+    {
+      "points": [
+        [
+          694,
+          722
+        ],
+        [
+          782,
+          722
+        ],
+        [
+          782,
+          762
+        ],
+        [
+          694,
+          762
+        ]
+      ],
+      "kind": "interior",
+      "hatch": "none",
+      "tint": "#dcd4bf"
+    },
+    {
+      "points": [
+        [
+          456,
+          768
+        ],
+        [
+          582,
+          768
+        ],
+        [
+          582,
+          820
+        ],
+        [
+          456,
+          820
+        ]
+      ],
+      "kind": "metal",
+      "hatch": "horizontal",
+      "tint": "#7e939e"
+    },
+    {
+      "points": [
+        [
+          468,
+          786
+        ],
+        [
+          554,
+          786
+        ],
+        [
+          554,
+          818
+        ],
+        [
+          468,
+          818
+        ]
+      ],
+      "kind": "water",
+      "hatch": "wave",
+      "tint": "#5891ab"
+    },
+    {
+      "points": [
+        [
+          584,
+          768
+        ],
+        [
+          792,
+          768
+        ],
+        [
+          792,
+          820
+        ],
+        [
+          584,
+          820
+        ]
+      ],
+      "kind": "metal",
+      "hatch": "cross",
+      "tint": "#9c876e"
+    },
+    {
+      "points": [
+        [
+          610,
+          776
+        ],
+        [
+          766,
+          776
+        ],
+        [
+          766,
+          814
+        ],
+        [
+          610,
+          814
+        ]
+      ],
+      "kind": "interior",
+      "hatch": "none",
+      "tint": "#dfcfb5"
+    },
+    {
+      "points": [
+        [
+          794,
+          742
+        ],
+        [
+          904,
+          742
+        ],
+        [
+          904,
+          820
+        ],
+        [
+          794,
+          820
+        ]
+      ],
+      "kind": "masonry",
+      "hatch": "brick",
+      "tint": "#8f8070"
+    },
+    {
+      "points": [
+        [
+          1218,
+          318
+        ],
+        [
+          1278,
+          318
+        ],
+        [
+          1278,
+          364
+        ],
+        [
+          1218,
+          364
+        ]
+      ],
+      "kind": "metal",
+      "hatch": "horizontal",
+      "tint": "#90999f"
+    }
+  ],
+  "lines": [
+    {
+      "name": "Bathysphere Winch Cable",
+      "kind": "cable",
+      "weight": 1.6,
+      "points": [
+        [
+          690,
+          155
+        ],
+        [
+          690,
+          668
+        ]
+      ]
+    },
+    {
+      "name": "Telemetry Optical Trunk",
+      "kind": "cable",
+      "weight": 1.0,
+      "points": [
+        [
+          702,
+          155
+        ],
+        [
+          702,
+          668
+        ]
+      ]
+    },
+    {
+      "name": "Beebe Pressure Elevator Shaft",
+      "kind": "shaft",
+      "weight": 1.5,
+      "points": [
+        [
+          652,
+          676
+        ],
+        [
+          652,
+          818
+        ]
+      ]
+    },
+    {
+      "name": "Geothermal Intake Bore",
+      "kind": "shaft",
+      "weight": 1.6,
+      "points": [
+        [
+          705,
+          818
+        ],
+        [
+          705,
+          910
+        ]
+      ]
+    },
+    {
+      "name": "Upper Habitat Deck",
+      "kind": "deck",
+      "weight": 2.2,
+      "points": [
+        [
+          468,
+          716
+        ],
+        [
+          792,
+          716
+        ]
+      ]
+    },
+    {
+      "name": "Main Station Bulkhead Deck",
+      "kind": "deck",
+      "weight": 2.4,
+      "points": [
+        [
+          456,
+          768
+        ],
+        [
+          904,
+          768
+        ]
+      ]
+    },
+    {
+      "name": "Rift Floor Anchor Deck",
+      "kind": "deck",
+      "weight": 2.6,
+      "points": [
+        [
+          456,
+          820
+        ],
+        [
+          904,
+          820
+        ]
+      ]
+    },
+    {
+      "name": "High-Voltage Shore Power Cable",
+      "kind": "cable",
+      "weight": 1.8,
+      "points": [
+        [
+          904,
+          780
+        ],
+        [
+          1012,
+          788
+        ],
+        [
+          1078,
+          684
+        ],
+        [
+          1135,
+          558
+        ],
+        [
+          1218,
+          364
+        ],
+        [
+          1278,
+          318
+        ],
+        [
+          1355,
+          216
+        ]
+      ]
+    },
+    {
+      "name": "Channer Fault Fissure",
+      "kind": "guide",
+      "weight": 1.1,
+      "points": [
+        [
+          950,
+          830
+        ],
+        [
+          920,
+          892
+        ],
+        [
+          882,
+          942
+        ]
+      ]
+    },
+    {
+      "name": "Axial Spreading Fault",
+      "kind": "guide",
+      "weight": 1.1,
+      "points": [
+        [
+          590,
+          826
+        ],
+        [
+          566,
+          896
+        ],
+        [
+          548,
+          942
+        ]
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "kind": "crane",
+      "at": [
+        636,
+        132
+      ],
+      "scale": 0.44
+    },
+    {
+      "kind": "lighthouse",
+      "at": [
+        766,
+        132
+      ],
+      "scale": 0.36
+    },
+    {
+      "kind": "dock",
+      "at": [
+        604,
+        155
+      ],
+      "scale": 0.42
+    },
+    {
+      "kind": "observatory",
+      "at": [
+        662,
+        674
+      ],
+      "scale": 0.34
+    },
+    {
+      "kind": "watchtower",
+      "at": [
+        486,
+        716
+      ],
+      "scale": 0.3
+    },
+    {
+      "kind": "bridge",
+      "at": [
+        794,
+        764
+      ],
+      "scale": 0.32
+    },
+    {
+      "kind": "foundry",
+      "at": [
+        686,
+        812
+      ],
+      "scale": 0.36
+    },
+    {
+      "kind": "clockwork",
+      "at": [
+        742,
+        812
+      ],
+      "scale": 0.32
+    },
+    {
+      "kind": "factory",
+      "at": [
+        850,
+        816
+      ],
+      "scale": 0.42
+    },
+    {
+      "kind": "ruin",
+      "at": [
+        952,
+        826
+      ],
+      "scale": 0.34
+    },
+    {
+      "kind": "watchtower",
+      "at": [
+        1248,
+        318
+      ],
+      "scale": 0.38
+    }
+  ]
+}
