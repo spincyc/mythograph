@@ -1039,4 +1039,15 @@ test("SVG parity covers roads/tracks, hyperlanes, road labels, displayOpts, elev
   assert.match(pCanonElev.ground, /III · Upper Realm/);
   assert.doesNotMatch(pCanonElev.ground, /Interpretive reconstruction/);
   assert.doesNotMatch(pCanonElev.ground, /Ringdom/);
+
+  // 6. Long land cartouche titles auto-fit cleanly inside the 340px plaque without shrinking short titles
+  const ornamentMod = require("../atlas/render/ornament");
+  const shortM = ornamentMod.cartoucheMetrics({ modern: false }, { name: "Middle-earth" });
+  const longM = ornamentMod.cartoucheMetrics(
+    { modern: false },
+    { name: "Transatlantic Voyages & The Survey of the Line (1760–1786)" },
+  );
+  assert.equal(shortM.titleSize, 45);
+  assert.ok(longM.boxW <= 340, "cartouche box stays within 340px cap");
+  assert.ok(longM.name.length * longM.titleSize * 0.55 <= longM.boxW - 28, "long cartouche title fits inside plaque");
 });

@@ -166,8 +166,10 @@
         : (() => {
             const name = data.name.replace(/^The /, "");
             const hasThe = data.name.startsWith("The ");
-            const titleSize = Math.min(c.modern ? 31 : 45, Math.round((c.modern ? 470 : 660) / Math.max(6, name.length)));
-            const boxW = Math.min(340, Math.max(264, name.length * titleSize * 0.62 + 54));
+            const rawSize = Math.min(c.modern ? 31 : 45, Math.round((c.modern ? 470 : 660) / Math.max(6, name.length)));
+            const boxW = Math.min(340, Math.max(264, name.length * rawSize * 0.62 + 54));
+            const maxFit = Math.floor((boxW - 28) / Math.max(1, name.length * (c.modern ? 0.65 : 0.55)));
+            const titleSize = Math.max(9, Math.min(rawSize, maxFit));
             return { name, hasThe, titleSize, boxW, halfW: boxW / 2, topY: hasThe ? -44 : -26, boxH: hasThe ? 174 : 156 };
           })();
     const { name, hasThe, titleSize, boxW, halfW, topY, boxH } = m;

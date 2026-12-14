@@ -134,6 +134,11 @@
     }
   }
 
+  function activeItemFor(rec) {
+    if (!rec) return null;
+    return (MR.activeChart && rec.items.find((w) => chartKeyFor(w) === MR.activeChart)) || rec.item;
+  }
+
   function renderSpotlight(rec, chosenStyle) {
     if (!rec) return;
     MR.spotlightShelf = rec;
@@ -142,7 +147,7 @@
     }
     if (!isSpotlightVisible()) return;
 
-    const item = rec.item;
+    const item = activeItemFor(rec);
     MR.hydrateWorld(item);
     const availStyles = item.styles ? map.stylesFor(item) : {};
     const styleIds = Object.keys(availStyles);
@@ -161,8 +166,8 @@
     }
     $("spotCategory").textContent = item.category;
     const tag = $("spotChart");
-    tag.textContent = rec.chartLabel;
-    tag.className = "spot-chart-tag folio-chart-pill " + rec.chart;
+    tag.textContent = chartLabelFor(item);
+    tag.className = "spot-chart-tag folio-chart-pill " + chartKeyFor(item);
     $("spotTitle").textContent = rec.title;
     $("spotAuthor").textContent = item.author || "";
     $("spotAuthor").hidden = !item.author;
@@ -228,7 +233,7 @@
     const q = fold(MR.catalogQuery);
     const matching = MR.shelfRecords.filter((rec) => {
       if (MR.activeCat && rec.category !== MR.activeCat) return false;
-      if (MR.activeChart && rec.chart !== MR.activeChart) return false;
+      if (MR.activeChart && !rec.charts.has(MR.activeChart)) return false;
       if (q && !rec.searchBlob.includes(q)) return false;
       return true;
     });
@@ -442,12 +447,15 @@
           <span class="go" aria-hidden="true">→</span>
         </div>`;
 
+      const charts = new Set(items.map(chartKeyFor));
+      const chartLabels = [...new Set(items.map(chartLabelFor))];
       const rec = {
         order: order++,
         title,
         author: item.author || "",
         category: item.category,
         chart,
+        charts,
         chartLabel: cLabel,
         item,
         items,
@@ -461,7 +469,7 @@
             item.author,
             ...items.map((w) => w.name),
             item.category,
-            cLabel,
+            ...chartLabels,
             ...seriesList.map((s) => s.series),
             ...regionNames,
           ].join(" "),
@@ -471,7 +479,7 @@
         thumbDone: Boolean(item._thumbUrl),
         thumbW: 0,
       };
-      card.onclick = () => MR.openShelf(item);
+      card.onclick = () => MR.openShelf(activeItemFor(rec));
       const queueSpot = () => {
         if (MR.catalogMode !== "index" || MR.spotlightShelf === rec) return;
         MR.pendingSpotlight = rec;
@@ -620,7 +628,7 @@
       MR.openShelf(sub, btn.dataset.spotSeries || null);
     };
     $("spotOpen").onclick = () => {
-      if (MR.spotlightShelf) MR.openShelf(MR.spotlightShelf.item);
+      if (MR.spotlightShelf) MR.openShelf(activeItemFor(MR.spotlightShelf));
     };
   }
 
