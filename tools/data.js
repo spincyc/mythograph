@@ -2,9 +2,31 @@
 // the reusable assets needed for the browser and print renderers.
 const { compile } = require("../engine/spec");
 const { sharedAssets, attachRelief } = require("../engine/assets");
+const { slug } = require("../engine/styles");
+
+function filterCollection(worlds, collection) {
+  if (collection === undefined || collection === null || collection === "") return worlds;
+  const wanted = String(collection).trim();
+  const wantedLower = wanted.toLowerCase();
+  const wantedSlug = slug(wanted);
+  const filtered = worlds.filter(
+    (w) =>
+      w.title === wanted ||
+      w.title.toLowerCase() === wantedLower ||
+      (wantedSlug && slug(w.title) === wantedSlug),
+  );
+  if (!filtered.length) throw new Error("unknown collection " + collection);
+  return filtered;
+}
 
 function library(options = {}) {
   const model = compile(options);
-  return { ...model, shared: sharedAssets(), worlds: model.worlds.map((w) => attachRelief(w, options)) };
+  const worlds = filterCollection(model.worlds, options.collection);
+  const reliefTier = options.vectorOnly ? "none" : (options.reliefTier ?? options.tier);
+  const attached =
+    reliefTier === "none"
+      ? worlds.map((w) => ({ ...w, relief: null }))
+      : worlds.map((w) => attachRelief(w, reliefTier !== undefined ? { ...options, reliefTier } : options));
+  return { ...model, shared: sharedAssets(options), worlds: attached };
 }
-module.exports = { compile, library };
+module.exports = { compile, library, filterCollection };

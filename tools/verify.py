@@ -1,11 +1,12 @@
-"""Compare every archived sheet with a fresh render without extracting to disk."""
+"""Verify packaged world plates and optional archived SVG sheets against fresh renders."""
 import argparse
 import hashlib
 import io
 import json
 from pathlib import Path
-from subprocess import Popen, PIPE, check_output
+from subprocess import Popen, PIPE, check_output, run
 import tarfile
+from tempfile import TemporaryDirectory
 import xml.etree.ElementTree as ET
 
 
@@ -14,25 +15,39 @@ MIN_INK_QUADRANT_NONWHITE = 0.012
 MIN_INK_QUADRANT_DARK = 0.006
 
 
-def plan(description):
+def plan(description, *, allow_with_sheets=False):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("ids", nargs="*", help="map IDs (default: all)")
     parser.add_argument("--spec", metavar="FILE")
     parser.add_argument("--engine", metavar="DIR")
     parser.add_argument("--out", type=Path, default=Path("maps"), metavar="DIR")
+    parser.add_argument("--all-levels", action="store_true", help="enable all elevation levels")
+    if allow_with_sheets:
+        parser.add_argument(
+            "--with-sheets",
+            action="store_true",
+            help="also export and archive all regional and journey SVGs into sheets.tar.zst",
+        )
     args = parser.parse_intermixed_args()
     options = []
     if args.spec is not None:
         options.extend(["--spec", args.spec])
     if args.engine is not None:
         options.extend(["--engine", args.engine])
-    worlds = json.loads(check_output(["node", "tools/export.js", "--plan", *args.ids, *options]))
+    if args.all_levels:
+        options.append("--all-levels")
+    plan_flags = [*options]
+    if allow_with_sheets and not args.with_sheets:
+        plan_flags.append("--world-only")
+    worlds = json.loads(check_output(["node", "tools/export.js", "--plan", *args.ids, *plan_flags]))
     if not worlds:
         parser.error("No maps selected")
     for world in worlds:
         for name in [world["id"], *(s["folder"] for s in world["styles"])]:
             if not name or name == ".." or Path(name).name != name:
                 parser.error(f"Unsafe map or style directory {name!r}")
+    if allow_with_sheets:
+        return args.out, options, worlds, args.with_sheets
     return args.out, options, worlds
 
 
@@ -97,28 +112,42 @@ def verify(root, options, world):
     from PIL import Image
 
     key = world["id"]
-    hashes = json.loads(check_output(["node", "tools/export.js", "--hash", key, *options]))
-    count = len(hashes)
-    if count != world["sheets"]:
-        raise ValueError(f"{key}: expected {world['sheets']} sheets, generated {count}")
+    archive = root / "sheets.tar.zst"
     sizes = {}
-    with Popen(["zstd", "-dc", "--", root / "sheets.tar.zst"], stdout=PIPE) as stream:
-        with tarfile.open(fileobj=stream.stdout, mode="r|", bufsize=1024**2) as tar:
-            for entry in tar:
-                if entry.isdir():
-                    continue
-                if not entry.isfile():
-                    raise ValueError(f"Unexpected archive member: {entry.name}")
-                data = tar.extractfile(entry).read()
-                if hashes.pop(entry.name, None) != hashlib.sha256(data).hexdigest():
-                    raise ValueError(f"Unexpected or changed sheet: {entry.name}")
-                if entry.name.endswith("/world.svg") and entry.name.count("/") == 2:
-                    sizes[entry.name] = dimensions(io.BytesIO(data), world["size"])
-        stream.stdout.read()
-        if stream.wait():
-            raise ValueError(f"{key}: damaged archive")
-    if hashes:
-        raise ValueError(f"{key}: missing sheets {list(hashes)[:3]}")
+    sheet_count = 0
+
+    if archive.is_file():
+        hashes = json.loads(check_output(["node", "tools/export.js", "--hash", key, *options]))
+        sheet_count = len(hashes)
+        if sheet_count != world["sheets"]:
+            raise ValueError(f"{key}: expected {world['sheets']} sheets, generated {sheet_count}")
+        with Popen(["zstd", "-dc", "--", archive], stdout=PIPE) as stream:
+            with tarfile.open(fileobj=stream.stdout, mode="r|", bufsize=1024**2) as tar:
+                for entry in tar:
+                    if entry.isdir():
+                        continue
+                    if not entry.isfile():
+                        raise ValueError(f"Unexpected archive member: {entry.name}")
+                    data = tar.extractfile(entry).read()
+                    if hashes.pop(entry.name, None) != hashlib.sha256(data).hexdigest():
+                        raise ValueError(f"Unexpected or changed sheet: {entry.name}")
+                    if entry.name.endswith("/world.svg") and entry.name.count("/") == 2:
+                        sizes[entry.name] = dimensions(io.BytesIO(data), world["size"])
+            stream.stdout.read()
+            if stream.wait():
+                raise ValueError(f"{key}: damaged archive")
+        if hashes:
+            raise ValueError(f"{key}: missing sheets {list(hashes)[:3]}")
+    else:
+        Path(".scratch").mkdir(exist_ok=True)
+        with TemporaryDirectory(dir=".scratch", prefix="verify-svg.") as tmpdir:
+            tmp = Path(tmpdir)
+            run(["node", "tools/export.js", tmp, key, "--world-only", *options], check=True)
+            for s in world["styles"]:
+                rel = f"{key}/{s['folder']}/world.svg"
+                svg = tmp / rel
+                with svg.open("rb") as file:
+                    sizes[rel] = dimensions(file, world["size"])
 
     styles = {s["folder"] + "." + s["format"]: s for s in world["styles"]}
     expected = set(styles)
@@ -133,8 +162,11 @@ def verify(root, options, world):
                 raise ValueError(f"{path}: unexpected {image.format} image of size {image.size}")
             image.verify()
         style = styles[name]
-        verify_pixels(path, is_ink=(style["id"] == "ink" or path.stem == "ink"))
-    print(key, count, "sheets verified", flush=True)
+        verify_pixels(path, is_ink=bool(style.get("ink", style["id"] == "ink")))
+    if sheet_count:
+        print(key, sheet_count, "sheets verified", flush=True)
+    else:
+        print(key, len(expected), "plates verified", flush=True)
 
 
 if __name__ == "__main__":

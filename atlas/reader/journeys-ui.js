@@ -1,0 +1,925 @@
+// Multi-book volume merging, roster, active routes tray, follow panel, timeline, callout, and playback dock.
+((MR) => {
+  const { trips, esc, world, $, clamp, count, fold, link } = MR;
+
+  function formatIndexRanges(indices) {
+    if (!indices.length) return "";
+    const sorted = [...new Set(indices)].sort((a, b) => a - b);
+    const parts = [];
+    let start = sorted[0],
+      prev = sorted[0];
+    for (let i = 1; i <= sorted.length; i++) {
+      if (i < sorted.length && sorted[i] === prev + 1) {
+        prev = sorted[i];
+      } else {
+        parts.push(start === prev ? "#" + (start + 1) : "#" + (start + 1) + "–" + (prev + 1));
+        if (i < sorted.length) start = prev = sorted[i];
+      }
+    }
+    return parts.join(", ");
+  }
+
+  function buildMergedCatalog(booksList) {
+    if (!booksList.length) return null;
+    const ordered = [...new Set(booksList)].sort((a, b) => {
+      const ia = MR.cycles.indexOf(a),
+        ib = MR.cycles.indexOf(b);
+      return (ia >= 0 ? ia : 999) - (ib >= 0 ? ib : 999);
+    });
+    const isMulti = ordered.length > 1;
+    const title = !isMulti
+      ? ordered[0].title
+      : ordered.length === MR.cycles.length && MR.activeSeries
+        ? `${MR.activeSeries} (${ordered.length} vols)`
+        : `${ordered[0].title} + ${ordered.length - 1} more`;
+
+    const byName = new Map();
+    for (const b of ordered) {
+      const bookIdx = MR.cycles.indexOf(b);
+      const bookNum = bookIdx >= 0 ? bookIdx + 1 : 1;
+      for (const r of b.routes) {
+        if (!byName.has(r.name)) byName.set(r.name, []);
+        byName.get(r.name).push({ book: b, bookIdx, bookNum, route: r });
+      }
+    }
+
+    const mergedRoutes = [];
+    for (const [name, apps] of byName) {
+      const stops = [];
+      const stopBooks = [];
+      const segments = [];
+      const memberSet = new Set();
+      let hasMembers = false;
+
+      for (const { book: b, bookIdx, bookNum, route: r } of apps) {
+        if (Array.isArray(r.members)) {
+          hasMembers = true;
+          for (const m of r.members) memberSet.add(m);
+        }
+        const stopEntries = [];
+        for (let si = 0; si < r.stops.length; si++) {
+          const s = r.stops[si];
+          if (si === 0 && stops.length > 0 && stops[stops.length - 1] === s) {
+            stopEntries.push({ name: s, globalIdx: stops.length - 1, continued: true });
+          } else {
+            const gIdx = stops.length;
+            stops.push(s);
+            stopBooks.push(b);
+            stopEntries.push({ name: s, globalIdx: gIdx, continued: false });
+          }
+        }
+        segments.push({
+          book: b,
+          bookIdx,
+          bookNum,
+          time: r.time || "",
+          note: r.note || "",
+          refs: r.refs || [],
+          sources: b.sources || [],
+          limits: b.limits || "",
+          members: r.members,
+          stopEntries,
+        });
+      }
+
+      const single = apps.length === 1;
+      mergedRoutes.push({
+        name,
+        stops,
+        time: single ? apps[0].route.time || "" : "",
+        note: single ? apps[0].route.note || "" : "",
+        refs: single ? apps[0].route.refs || [] : [],
+        ...(hasMembers ? { members: [...memberSet] } : {}),
+        _books: apps.map((a) => a.book),
+        _bookNums: apps.map((a) => a.bookNum),
+        _segments: segments,
+        _stopBooks: stopBooks,
+        _isMultiBook: apps.length > 1,
+      });
+    }
+
+    return {
+      title,
+      books: ordered,
+      isMulti,
+      routes: mergedRoutes,
+    };
+  }
+
+  function renderBooks() {
+    const booksEl = $("books");
+    const prevScroll = booksEl.scrollTop;
+    const selSet = new Set(MR.selectedBooks);
+    const total = MR.cycles.length;
+    const selCount = MR.selectedBooks.length;
+
+    const countEl = $("bookCount");
+    countEl.classList.toggle("active", selCount > 0);
+    if (!total) countEl.textContent = "";
+    else if (!selCount) countEl.textContent = count(total, "vol", "vols");
+    else if (total === 1) countEl.textContent = "Active";
+    else countEl.textContent = `${selCount} of ${total}`;
+
+    $("booksAll").hidden = total < 2 || selCount === total;
+    $("clear").hidden = selCount === 0;
+    const canCollapse = total > 4 && selCount > 0;
+    if (!canCollapse) MR.booksCollapsed = false;
+    $("booksCollapse").hidden = !canCollapse;
+    $("booksCollapse").textContent = MR.booksCollapsed ? "Edit" : "Hide";
+    $("booksCollapse").setAttribute("aria-expanded", String(!MR.booksCollapsed));
+
+    $("booksPanel").hidden = MR.booksCollapsed;
+    const sumEl = $("booksSummary");
+    sumEl.hidden = !MR.booksCollapsed;
+    if (MR.booksCollapsed) {
+      const shown = MR.selectedBooks.slice(0, 5);
+      const extra = MR.selectedBooks.length - shown.length;
+      sumEl.innerHTML =
+        shown
+          .map((b) => {
+            const bi = MR.cycles.indexOf(b);
+            return `<span class="vol-chip"><b>${bi + 1}</b><span>${esc(b.title)}</span><button type="button" data-vol-remove="${bi}" aria-label="Remove ${esc(b.title)}" title="Remove ${esc(b.title)}"><svg><use href="#cross"/></svg></button></span>`;
+          })
+          .join("") + (extra > 0 ? `<span class="vol-chip"><span>+${extra} more</span></span>` : "");
+    } else {
+      sumEl.innerHTML = "";
+    }
+
+    $("bookFilterWrap").hidden = total <= 8;
+    const q = fold(MR.bookQuery);
+    const padNum = total >= 10;
+    const rows = [];
+    for (let i = 0; i < total; i++) {
+      const b = MR.cycles[i];
+      if (q && !fold(b.title).includes(q) && !String(i + 1).includes(q)) continue;
+      const isSel = selSet.has(b);
+      const numStr = padNum ? String(i + 1).padStart(2, "0") : String(i + 1);
+      const checkBtn =
+        total > 1
+          ? `<button type="button" class="vol-check" role="checkbox" aria-checked="${isSel}" data-book-toggle="${i}" aria-label="${isSel ? "Remove" : "Combine"} ${esc(b.title)}" title="${isSel ? "Uncheck volume" : "Add volume to multi-book selection"}"><span class="vol-box" aria-hidden="true"><svg><use href="#check"/></svg></span></button>`
+          : "";
+      rows.push(`<div class="vol-row${isSel ? " selected" : ""}${total === 1 ? " solo" : ""}" role="listitem" data-book-idx="${i}">
+        ${checkBtn}
+        <button type="button" class="vol-pick" data-book-pick="${i}" aria-pressed="${isSel}" title="${esc(b.title)}">
+          <span class="vol-num">${numStr}</span>
+          <span class="vol-title">${esc(b.title)}</span>
+          <span class="vol-routes">${b.routes.length}</span>
+        </button>
+      </div>`);
+    }
+    booksEl.innerHTML = rows.join("") || '<div class="roster-empty">No matching volumes.</div>';
+    booksEl.scrollTop = prevScroll;
+
+    const hint = $("volHint");
+    if (total <= 1) {
+      hint.hidden = true;
+    } else if (selCount >= 2) {
+      const ranges = formatIndexRanges(MR.selectedBooks.map((b) => MR.cycles.indexOf(b)));
+      hint.hidden = false;
+      hint.className = "vol-hint multi";
+      hint.textContent = `Combining ${selCount} volumes (${ranges}) chronologically`;
+    } else {
+      hint.hidden = false;
+      hint.className = "vol-hint";
+      hint.textContent = "Click title to browse solo · check boxes to combine";
+    }
+  }
+
+  function assignColors() {
+    if (!MR.data || !MR.style) return;
+    const c = MR.data.styles[MR.style];
+    MR.routes.forEach((r, i) => {
+      r.color = trips.color(i, c);
+    });
+  }
+
+  function renderRoster() {
+    if (!MR.mergedCatalog) return;
+    const rosterEl = $("roster");
+    const prevScroll = rosterEl.scrollTop;
+    const q = fold(MR.rosterQuery);
+    const filtered = MR.mergedCatalog.routes
+      .filter((r) => {
+        if (MR.kind === "people" && r.members) return false;
+        if (MR.kind === "groups" && !r.members) return false;
+        if (q && !fold(r.name).includes(q)) return false;
+        return true;
+      })
+      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+
+    $("rosterCount").textContent = filtered.length + " of " + MR.mergedCatalog.routes.length;
+    const activeNames = new Set(MR.routes.map((r) => r.name));
+    rosterEl.innerHTML =
+      filtered
+        .map((r) => {
+          const isAdded = activeNames.has(r.name);
+          const isGroup = Array.isArray(r.members);
+          const meta = r.stops.length === 1 ? "1 pin" : r.stops.length + " stops";
+          const volBadge = MR.mergedCatalog.isMulti
+            ? r._books.length > 1
+              ? `<span class="roster-vols">${r._books.length} vols</span>`
+              : `<span class="roster-bk">Bk ${r._bookNums[0]}</span>`
+            : "";
+          return `<div class="roster-item${isAdded ? " selected" : ""}" role="listitem">
+            <button type="button" class="roster-pick" data-pick="${esc(r.name)}" title="Show ${esc(r.name)}">
+              <strong>${esc(r.name)}</strong>
+              ${isGroup ? `<span class="roster-badge">${r.members.length ? r.members.length + " grp" : "group"}</span>` : ""}
+              ${volBadge}
+              <small>${meta}</small>
+            </button>
+            <button type="button" class="roster-add${isAdded ? " added" : ""}" data-toggle="${esc(r.name)}" aria-label="${isAdded ? "Remove " + esc(r.name) + " from overlay" : "Overlay " + esc(r.name) + " on map"}" title="${isAdded ? "Remove from overlay" : "Overlay on map (up to 8)"}">${isAdded ? "✓" : "+"}</button>
+          </div>`;
+        })
+        .join("") || '<div class="roster-empty">No matching travelers or groups.</div>';
+    rosterEl.scrollTop = prevScroll;
+  }
+
+  function renderActiveTray() {
+    const has = MR.routes.length > 0;
+    $("activeTray").hidden = !has;
+    $("activeCount").textContent = has ? `${MR.routes.length}/${MR.MAX_ROUTES}` : "";
+    if (!has) return;
+    const c = MR.data.styles[MR.style];
+    $("routeChips").innerHTML = MR.routes
+      .map((r, i) => {
+        const col = r.color || trips.color(i, c);
+        const canExpand = Array.isArray(r.members) && r.members.length > 0;
+        const isExp = MR.expandedGroup === r.name;
+        return `<div class="route-chip${i === MR.activeRoute ? " active" : ""}${r.hidden ? " muted" : ""}" style="--route:${esc(col)}">
+          <span class="chip-swatch"></span>
+          <button type="button" class="chip-name" data-focus-route="${i}" title="Make active route">${esc(r.name)}</button>
+          ${r.isTrunk ? '<span class="chip-tag">trunk</span>' : ""}
+          ${canExpand ? `<button type="button" class="chip-act${isExp ? " expanded" : ""}" data-expand="${esc(r.name)}" aria-label="${isExp ? "Collapse " + esc(r.name) + " members" : "Expand " + esc(r.name) + " into member branches"}" title="${isExp ? "Collapse group members" : "Expand group into member branches"}"><svg><use href="#branch"/></svg></button>` : ""}
+          <button type="button" class="chip-act" data-mute="${i}" aria-label="${r.hidden ? "Show " + esc(r.name) : "Hide " + esc(r.name)}" title="${r.hidden ? "Show route" : "Hide route"}"><svg><use href="#eye"/></svg></button>
+          <button type="button" class="chip-act" data-remove="${i}" aria-label="Remove ${esc(r.name)}" title="Remove route"><svg><use href="#cross"/></svg></button>
+        </div>`;
+      })
+      .join("");
+  }
+
+  function expandGroup(groupName) {
+    if (!MR.mergedCatalog) return;
+    if (MR.expandedGroup === groupName) {
+      MR.expandedGroup = null;
+      const trunk = MR.mergedCatalog.routes.find((r) => r.name === groupName);
+      MR.routes = trunk ? [{ ...trunk }] : [];
+      refresh();
+      return;
+    }
+    const grp = MR.mergedCatalog.routes.find((r) => r.name === groupName);
+    if (!grp?.members?.length) return;
+    MR.expandedGroup = groupName;
+    const allMembers = grp.members
+      .map((m) => MR.mergedCatalog.routes.find((r) => r.name === m))
+      .filter(Boolean);
+    const maxMembers = MR.MAX_ROUTES - 1;
+    if (allMembers.length > maxMembers) {
+      MR.showToast(`Showing ${maxMembers} of ${allMembers.length} group members (max ${MR.MAX_ROUTES} routes).`);
+    }
+    const memberRoutes = allMembers
+      .slice(0, maxMembers)
+      .map((m) => ({ ...m, isBranch: true, parentGroup: groupName }));
+    MR.routes = [{ ...grp, isTrunk: true }, ...memberRoutes];
+    MR.syncAll = true;
+    refresh();
+  }
+
+  function setBooks(nextList) {
+    stopPlayback();
+    const keepNames = MR.routes.length ? MR.routes.map((r) => r.name) : MR.previousName ? [MR.previousName] : [];
+    const prevActiveName = MR.routes[MR.activeRoute]?.name || "";
+    MR.expandedGroup = null;
+    MR.selectedBooks = [...new Set((nextList || []).filter(Boolean))].sort(
+      (a, b) => MR.cycles.indexOf(a) - MR.cycles.indexOf(b),
+    );
+    MR.mergedCatalog = buildMergedCatalog(MR.selectedBooks);
+
+    if (MR.mergedCatalog) {
+      const hasGroups = MR.mergedCatalog.routes.some((r) => r.members);
+      const hasPeople = MR.mergedCatalog.routes.some((r) => !r.members);
+      if ((MR.kind === "groups" && !hasGroups) || (MR.kind === "people" && !hasPeople)) MR.kind = "all";
+      if (!keepNames.length) {
+        MR.rosterQuery = "";
+        if ($("rosterFilter")) $("rosterFilter").value = "";
+      }
+      const lookup = (name) => MR.mergedCatalog.routes.find((r) => r.name === name);
+      const kept = [...new Set(keepNames)].map(lookup).filter(Boolean).slice(0, MR.MAX_ROUTES);
+      MR.routes = (kept.length ? kept : [MR.mergedCatalog.routes[0]]).map((r) => ({ ...r }));
+      const nextActiveIdx = MR.routes.findIndex((r) => r.name === prevActiveName);
+      MR.activeRoute = nextActiveIdx >= 0 ? nextActiveIdx : 0;
+    } else {
+      MR.kind = "all";
+      MR.rosterQuery = "";
+      if ($("rosterFilter")) $("rosterFilter").value = "";
+      MR.routes = [];
+      MR.activeRoute = 0;
+    }
+
+    $("picker").hidden = $("record").hidden = !MR.mergedCatalog;
+    $("warning").hidden = !!MR.mergedCatalog;
+    $("limits").innerHTML = MR.selectedBooks
+      .filter((b) => b.limits)
+      .map((b) => "<h4>" + esc(b.title) + "</h4><p>" + esc(b.limits) + "</p>")
+      .join("");
+    if (MR.mergedCatalog) {
+      $("types").hidden =
+        !MR.mergedCatalog.routes.some((r) => r.members) || !MR.mergedCatalog.routes.some((r) => !r.members);
+    }
+    renderBooks();
+    refresh();
+  }
+
+  function setBook(next) {
+    setBooks(next ? [next] : []);
+  }
+
+  function renderFollow() {
+    const primary = MR.routes[MR.activeRoute] || MR.routes[0];
+    if (!primary || !MR.data) {
+      $("follow").hidden = true;
+      return;
+    }
+    const allMatches = [];
+    const mapsToScan = MR.shelfItems.length ? MR.shelfItems : [MR.data];
+    for (const w of mapsToScan) {
+      (w.books || []).forEach((b, bIdx) => {
+        if (b.routes.some((r) => r.name === primary.name)) {
+          allMatches.push({ mapItem: w, book: b, bookIdx: bIdx });
+        }
+      });
+    }
+    $("follow").hidden = allMatches.length < 2;
+    if (allMatches.length < 2) {
+      $("follow").innerHTML = "";
+      return;
+    }
+    const groups = new Map();
+    const multiMap = new Set(allMatches.map((m) => m.mapItem.id)).size > 1;
+    const multiSeries = new Set(allMatches.map((m) => m.book.series)).size > 1;
+    for (const m of allMatches) {
+      const heading = multiMap
+        ? MR.shortMapLabel(m.mapItem) +
+          (multiSeries && new Set(m.mapItem.books.map((b) => b.series)).size > 1 ? " · " + m.book.series : "")
+        : m.book.series;
+      if (!groups.has(heading)) groups.set(heading, []);
+      groups.get(heading).push(m);
+    }
+    const showHeads = groups.size > 1;
+    const selSet = new Set(MR.selectedBooks);
+    let body = "";
+    for (const [heading, list] of groups) {
+      if (showHeads) body += `<div class="follow-series">${esc(heading)}</div>`;
+      body += list
+        .map(
+          (m) =>
+            `<button type="button" data-map-id="${esc(m.mapItem.id)}" data-book-idx="${m.bookIdx}" aria-pressed="${m.mapItem.id === MR.data.id && selSet.has(m.book)}">${esc(m.book.title)}</button>`,
+        )
+        .join("");
+    }
+    $("follow").innerHTML = `<details><summary>Follow ${esc(primary.name)} across ${allMatches.length} appearances</summary>${body}</details>`;
+  }
+
+  function refresh() {
+    stopPlayback();
+    MR.current = -1;
+    if (MR.activeRoute >= MR.routes.length) MR.activeRoute = 0;
+    MR.lastJourneyKey = "";
+    if (MR.routes[0]) MR.previousName = MR.routes[0].name;
+    assignColors();
+    for (const b of $("types").children) b.setAttribute("aria-pressed", String(b.dataset.kind === MR.kind));
+    MR.activeRegion = "";
+    MR.syncRegionsButton();
+    MR.renderRegionsMenu();
+    renderRoster();
+    renderActiveTray();
+    renderFollow();
+    renderNotes();
+    MR.renderDisplayMenu();
+    progress();
+    MR.frame = MR.routes.length ? trips.bounds(MR.data, MR.routes) : world;
+    MR.fit(MR.frame, true);
+    MR.forceCommit = true;
+  }
+
+  function renderNotes() {
+    if (!MR.data || !MR.style) return;
+    const c = MR.data.styles[MR.style];
+    const names = trips.keys(MR.routes);
+    const multi = MR.routes.length > 1;
+    const catalogRoutes = MR.mergedCatalog?.routes || [];
+
+    $("legend").innerHTML = MR.routes
+      .map((r, i) => {
+        const col = r.color || trips.color(i, c);
+        return `<button type="button" class="legend-item${i === MR.activeRoute ? " active" : ""}${r.hidden ? " muted" : ""}" data-legend="${i}" style="--route:${esc(col)}" aria-label="${esc(r.name)}${r.hidden ? " (hidden)" : ""}">${esc(r.name)}</button>`;
+      })
+      .join("");
+
+    const renderStopBtn = (routeIdx, stopName, globalIdx, continued = false) => {
+      const approx = trips.estimated(MR.data, stopName);
+      const badgeText = multi ? trips.letter(names.indexOf(stopName)) : String(globalIdx + 1);
+      const isSel = MR.activeRoute === routeIdx && MR.current === globalIdx && !continued;
+      return `<button type="button" data-route="${routeIdx}" data-index="${globalIdx}"${continued ? ' data-cont="1"' : ""} class="${isSel ? "selected" : ""}">
+        <b class="${approx ? "approx" : ""}">${badgeText}</b><span>${esc(stopName)}</span>${continued ? '<em class="cont-tag">cont.</em>' : ""}${approx ? "<small>est.</small>" : ""}</button>`;
+    };
+
+    $("record").innerHTML = MR.routes
+      .map((r, i) => {
+        const col = r.color || trips.color(i, c);
+        const isGroup = Array.isArray(r.members);
+        const membersHtml = r.members?.length
+          ? `<div class="members">${r.members.map((n) => (catalogRoutes.some((t) => t.name === n) ? `<button type="button" data-member="${esc(n)}" title="Overlay ${esc(n)}">${esc(n)}</button>` : esc(n))).join("")}</div>`
+          : "";
+        const segs = r._segments || [];
+
+        if (segs.length > 1) {
+          const segHtml = segs
+            .map((seg) => {
+              const segStops = seg.stopEntries
+                .map((st) => renderStopBtn(i, st.name, st.globalIdx, st.continued))
+                .join("");
+              const refs = (seg.refs || []).map((idx) => (seg.sources[idx] ? link(seg.sources[idx], idx) : "")).join("");
+              const limits = seg.limits ? `<p>${esc(seg.limits)}</p>` : "";
+              return `<div class="book-seg">
+                <div class="book-seg-head">
+                  <span class="book-seg-num">${seg.bookNum}</span>
+                  <h4>${esc(seg.book.title)}</h4>
+                  ${seg.time ? `<span class="book-seg-time">${esc(seg.time)}</span>` : ""}
+                </div>
+                ${seg.note ? `<p>${esc(seg.note)}</p>` : ""}
+                <div class="stops">${segStops}</div>
+                ${limits || refs ? `<details><summary>Sources &amp; coverage</summary>${limits}${refs}</details>` : ""}
+              </div>`;
+            })
+            .join("");
+
+          return `<article class="entry" style="--route:${esc(col)}">
+            <div class="entry-head">
+              <span class="line"></span>
+              <h3>${esc(r.name)}</h3>
+              ${isGroup && !r.members.length ? '<span class="roster-badge">group</span>' : ""}
+              <span class="entry-vols">${segs.length} vols</span>
+            </div>
+            ${membersHtml}
+            <p class="muted-meta">${r.stops.length > 1 ? r.stops.length + " stops · " + (r.stops.length - 1) + " legs" : "One documented location"} across ${segs.length} volumes</p>
+            ${segHtml}
+          </article>`;
+        }
+
+        const seg = segs[0];
+        const stops = r.stops.map((s, j) => renderStopBtn(i, s, j, false)).join("");
+        const sources = seg?.sources || [];
+        const refs = (seg?.refs || r.refs || []).map((idx) => (sources[idx] ? link(sources[idx], idx) : "")).join("");
+        const limits = seg?.limits ? `<p>${esc(seg.limits)}</p>` : "";
+        const singleBookTag =
+          MR.mergedCatalog?.isMulti && seg
+            ? `<div class="entry-book-tag"><span>Bk ${seg.bookNum} · ${esc(seg.book.title)}</span></div>`
+            : "";
+
+        return `<article class="entry" style="--route:${esc(col)}">
+          <div class="entry-head"><span class="line"></span><h3>${esc(r.name)}</h3>${isGroup && !r.members.length ? '<span class="roster-badge">group</span>' : ""}</div>
+          ${singleBookTag}
+          ${membersHtml}
+          ${r.time ? `<p class="time-note">${esc(r.time)}</p>` : ""}
+          ${r.note ? `<p>${esc(r.note)}</p>` : ""}
+          <p class="muted-meta">${r.stops.length > 1 ? r.stops.length + " stops · " + (r.stops.length - 1) + " legs" : "One documented location"}</p>
+          <div class="stops">${stops}</div>
+          ${limits || refs ? `<details><summary>Sources &amp; coverage</summary>${limits}${refs}</details>` : ""}
+        </article>`;
+      })
+      .join("");
+  }
+
+  function progress() {
+    const route = MR.routes[MR.activeRoute];
+    const hasRoutes = MR.routes.length > 0;
+    const multiStop = route && route.stops.length > 1;
+    $("dock").hidden = !hasRoutes;
+    $("progress").hidden = !multiStop;
+    $("syncAll").hidden = MR.routes.length < 2;
+    $("syncAll").setAttribute("aria-pressed", String(MR.syncAll));
+    $("followCam").setAttribute("aria-pressed", String(MR.followCam));
+    $("whole").setAttribute("aria-pressed", String(MR.current < 0));
+    if (!route) return;
+    $("step").max = route.stops.length;
+    $("step").value = MR.current < 0 ? route.stops.length : MR.current + 1;
+    $("currentStop").textContent =
+      MR.current < 0
+        ? (MR.routes.length > 1 ? route.name + " · " : "") + "All " + route.stops.length + " stops"
+        : (MR.routes.length > 1 ? route.name + " · " : "") + "Stop " + (MR.current + 1) + " of " + route.stops.length;
+    if (MR.current < 0) {
+      $("place").textContent = route._isMultiBook ? `${route._books.length} volumes · Full route` : "Full route";
+    } else {
+      const stopBook = MR.mergedCatalog?.isMulti ? route._stopBooks?.[MR.current] : null;
+      if (stopBook) {
+        $("place").innerHTML = `${esc(route.stops[MR.current])} <span class="place-book">· ${esc(stopBook.title)}</span>`;
+      } else {
+        $("place").textContent = route.stops[MR.current];
+      }
+    }
+    for (const el of $("record").querySelectorAll(".selected")) el.classList.remove("selected");
+    const targetBtn =
+      $("record").querySelector(`[data-route="${MR.activeRoute}"][data-index="${MR.current}"]:not([data-cont])`) ||
+      $("record").querySelector(`[data-route="${MR.activeRoute}"][data-index="${MR.current}"]`);
+    targetBtn?.classList.add("selected");
+  }
+
+  function showStop(index, panCamera = MR.followCam) {
+    const route = MR.routes[MR.activeRoute];
+    if (!route) return;
+    if (index < 0 || index >= route.stops.length) {
+      MR.current = -1;
+      if (panCamera) MR.fit(MR.frame, true);
+      else MR.schedule(true);
+    } else {
+      MR.current = index;
+      if (panCamera) {
+        const pt = trips.position(MR.data, route.stops[index]);
+        if (index === 0) {
+          MR.fit(MR.clampBoxToWorldAndPanel([pt[0] - 95, pt[1] - 64, 190, 128], pt), true);
+        } else {
+          const seg = { ...route, stops: route.stops.slice(index - 1, index + 1) };
+          MR.fit(MR.clampBoxToWorldAndPanel(trips.bounds(MR.data, [seg]), pt), true);
+        }
+      } else {
+        MR.schedule(true);
+      }
+    }
+    MR.forceCommit = true;
+    progress();
+  }
+
+  function stopPlayback() {
+    if (MR.playTimer) {
+      clearInterval(MR.playTimer);
+      MR.playTimer = 0;
+      $("playBtn").innerHTML = '<svg><use href="#play"/></svg>';
+      $("playBtn").setAttribute("aria-label", "Play journey");
+    }
+  }
+
+  function openCallout(badge) {
+    const name = badge.name;
+    const matchNames = new Set([name, ...(badge.absorbedAreas || [])]);
+    const c = MR.data.styles[MR.style];
+    const mainLen = Math.max(1, (MR.routes[MR.activeRoute]?.stops.length || 1) - 1);
+    const list = MR.routes
+      .flatMap((r, i) => {
+        if (r.hidden) return [];
+        let maxStopIdx = r.stops.length - 1;
+        if (MR.current >= 0) {
+          if (MR.syncAll) {
+            const frac = MR.current / mainLen;
+            maxStopIdx = Math.min(r.stops.length - 1, Math.max(0, Math.round(frac * (r.stops.length - 1))));
+          } else if (i === MR.activeRoute) {
+            maxStopIdx = MR.current;
+          }
+        }
+        return r.stops.map((stop, j) => {
+          if (j > maxStopIdx || !matchNames.has(stop)) return "";
+          const col = r.color || trips.color(i, c);
+          const extra = stop !== name ? ` (${stop})` : "";
+          const bkNote = MR.mergedCatalog?.isMulti && r._stopBooks?.[j] ? ` · ${r._stopBooks[j].title}` : "";
+          return `<button type="button" data-route="${i}" data-index="${j}" style="--route:${esc(col)}"><span class="vdot"></span><span>${esc(r.name)} · Stop ${j + 1}${esc(extra)}${esc(bkNote)}</span></button>`;
+        });
+      })
+      .join("");
+    const areaSuffix = badge.absorbedAreas?.length ? " · within " + badge.absorbedAreas.join(", ") : "";
+    $("visitName").textContent = name + areaSuffix + (trips.estimated(MR.data, name) ? " · est." : "");
+    $("visits").innerHTML = list || "<p class='muted-meta'>No visible visits at current step.</p>";
+    const el = $("callout");
+    el.hidden = false;
+    const sx = MR.x + badge.x * MR.scale;
+    const sy = MR.y + badge.y * MR.scale;
+    const cw = el.offsetWidth || 260;
+    const ch = el.offsetHeight || 150;
+    const minLeft = MR.drawerInsetLeft() + 12;
+    const maxLeft = Math.max(minLeft, MR.viewW - cw - 12);
+    const maxTop = Math.max(12, MR.viewH - ch - 12);
+    el.style.left = clamp(sx + 16, minLeft, maxLeft) + "px";
+    el.style.top = clamp(sy - 24, 12, maxTop) + "px";
+  }
+
+  function bindJourneyEvents() {
+    $("drawerClose").onclick = () => {
+      MR.dom.drawer.classList.add("collapsed");
+      $("drawerToggle").hidden = false;
+      MR.fit(MR.focused, true);
+    };
+    $("drawerToggle").onclick = () => {
+      MR.dom.drawer.classList.remove("collapsed");
+      $("drawerToggle").hidden = true;
+      MR.fit(MR.focused, true);
+    };
+
+    $("books").onclick = (e) => {
+      const tog = e.target.closest("[data-book-toggle]");
+      if (tog) {
+        const idx = +tog.dataset.bookToggle;
+        const target = MR.cycles[idx];
+        if (!target) return;
+        MR.lastPickedBookIdx = idx;
+        const next = MR.selectedBooks.includes(target)
+          ? MR.selectedBooks.filter((b) => b !== target)
+          : [...MR.selectedBooks, target];
+        setBooks(next);
+        return;
+      }
+      const pick = e.target.closest("[data-book-pick]");
+      if (pick) {
+        const idx = +pick.dataset.bookPick;
+        const target = MR.cycles[idx];
+        if (!target) return;
+        if (e.shiftKey && MR.lastPickedBookIdx >= 0 && MR.cycles.length > 1) {
+          const lo = Math.min(MR.lastPickedBookIdx, idx),
+            hi = Math.max(MR.lastPickedBookIdx, idx);
+          const range = MR.cycles.slice(lo, hi + 1);
+          setBooks([...MR.selectedBooks, ...range]);
+        } else if ((e.metaKey || e.ctrlKey) && MR.cycles.length > 1) {
+          const next = MR.selectedBooks.includes(target)
+            ? MR.selectedBooks.filter((b) => b !== target)
+            : [...MR.selectedBooks, target];
+          setBooks(next);
+        } else if (MR.selectedBooks.length === 1 && MR.selectedBooks[0] === target) {
+          setBooks([]);
+        } else {
+          setBooks([target]);
+        }
+        MR.lastPickedBookIdx = idx;
+      }
+    };
+    $("booksAll").onclick = () => setBooks([...MR.cycles]);
+    $("clear").onclick = () => {
+      MR.booksCollapsed = false;
+      setBooks([]);
+    };
+    $("booksCollapse").onclick = () => {
+      MR.booksCollapsed = !MR.booksCollapsed;
+      renderBooks();
+    };
+    $("booksSummary").onclick = (e) => {
+      const rem = e.target.closest("[data-vol-remove]");
+      if (rem) {
+        const target = MR.cycles[+rem.dataset.volRemove];
+        setBooks(MR.selectedBooks.filter((b) => b !== target));
+        return;
+      }
+      MR.booksCollapsed = false;
+      renderBooks();
+    };
+    $("bookFilter").oninput = () => {
+      MR.bookQuery = $("bookFilter").value;
+      renderBooks();
+    };
+    $("clearRoutes").onclick = () => {
+      MR.routes = [];
+      MR.expandedGroup = null;
+      refresh();
+    };
+    $("types").onclick = (e) => {
+      if (!e.target.dataset.kind) return;
+      MR.kind = e.target.dataset.kind;
+      for (const b of $("types").children) b.setAttribute("aria-pressed", String(b.dataset.kind === MR.kind));
+      renderRoster();
+    };
+    $("rosterFilter").oninput = () => {
+      MR.rosterQuery = $("rosterFilter").value;
+      renderRoster();
+    };
+    $("roster").onclick = (e) => {
+      if (!MR.mergedCatalog) return;
+      const pick = e.target.closest("[data-pick]")?.dataset.pick;
+      if (pick) {
+        const next = MR.mergedCatalog.routes.find((r) => r.name === pick);
+        if (!next) return;
+        MR.expandedGroup = null;
+        if (e.shiftKey && !MR.routes.some((r) => r.name === pick)) {
+          if (MR.routes.length >= MR.MAX_ROUTES) {
+            MR.showToast(`Maximum ${MR.MAX_ROUTES} overlaid routes reached. Remove one to add another.`);
+            return;
+          }
+          MR.routes.push({ ...next });
+          MR.activeRoute = MR.routes.length - 1;
+        } else {
+          MR.routes = [{ ...next }];
+          MR.activeRoute = 0;
+        }
+        refresh();
+        return;
+      }
+      const tog = e.target.closest("[data-toggle]")?.dataset.toggle;
+      if (tog) {
+        const idx = MR.routes.findIndex((r) => r.name === tog);
+        if (idx >= 0) {
+          MR.routes.splice(idx, 1);
+          if (MR.expandedGroup === tog) MR.expandedGroup = null;
+        } else if (MR.routes.length < MR.MAX_ROUTES) {
+          const next = MR.mergedCatalog.routes.find((r) => r.name === tog);
+          if (next) {
+            MR.routes.push({ ...next });
+            MR.activeRoute = MR.routes.length - 1;
+          }
+        } else {
+          MR.showToast(`Maximum ${MR.MAX_ROUTES} overlaid routes reached. Remove one to add another.`);
+          return;
+        }
+        refresh();
+      }
+    };
+
+    $("routeChips").onclick = (e) => {
+      const exp = e.target.closest("[data-expand]")?.dataset.expand;
+      if (exp) return expandGroup(exp);
+      const mute = e.target.closest("[data-mute]")?.dataset.mute;
+      if (mute !== undefined) {
+        const idx = +mute;
+        if (MR.routes[idx]) {
+          MR.routes[idx].hidden = !MR.routes[idx].hidden;
+          MR.lastJourneyKey = "";
+          renderActiveTray();
+          renderNotes();
+          MR.schedule(true);
+          if (MR.hoveredRouteIdx === idx) MR.drawHover();
+        }
+        return;
+      }
+      const rem = e.target.closest("[data-remove]")?.dataset.remove;
+      if (rem !== undefined) {
+        const removed = MR.routes.splice(+rem, 1)[0];
+        if (removed?.name === MR.expandedGroup) MR.expandedGroup = null;
+        refresh();
+        return;
+      }
+      const foc = e.target.closest("[data-focus-route]")?.dataset.focusRoute;
+      if (foc !== undefined) {
+        MR.activeRoute = +foc;
+        MR.current = -1;
+        renderActiveTray();
+        renderFollow();
+        renderNotes();
+        progress();
+        MR.schedule(true);
+      }
+    };
+
+    $("follow").onclick = (e) => {
+      const btn = e.target.closest("button[data-book-idx]");
+      if (!btn) return;
+      const mapId = btn.dataset.mapId;
+      const idx = +btn.dataset.bookIdx;
+      const targetMap = (MR.shelfItems.length ? MR.shelfItems : [MR.data]).find((w) => w.id === mapId) || MR.data;
+      const targetBook = targetMap?.books?.[idx];
+      if (!targetBook) return;
+      const primaryName = (MR.routes[MR.activeRoute] || MR.routes[0])?.name || "";
+      MR.previousName = primaryName;
+      if (targetMap.id !== MR.data.id) {
+        MR.selectMap(targetMap, targetBook.series, targetBook.title);
+      } else if (!MR.cycles.includes(targetBook)) {
+        MR.selectSeries(targetBook.series, targetBook.title);
+      } else if (e.shiftKey || e.metaKey || e.ctrlKey) {
+        const next = MR.selectedBooks.includes(targetBook)
+          ? MR.selectedBooks.filter((b) => b !== targetBook)
+          : [...MR.selectedBooks, targetBook];
+        setBooks(next);
+      } else {
+        setBook(targetBook);
+      }
+      $("follow").querySelector("details")?.setAttribute("open", "");
+    };
+
+    $("record").onclick = (e) => {
+      const member = e.target.closest("[data-member]")?.dataset.member;
+      if (member && MR.mergedCatalog) {
+        const next = MR.mergedCatalog.routes.find((r) => r.name === member);
+        if (!next) return;
+        const existing = MR.routes.findIndex((r) => r.name === member);
+        if (existing >= 0) {
+          MR.activeRoute = existing;
+        } else if (MR.routes.length < MR.MAX_ROUTES) {
+          MR.routes.push({ ...next, isBranch: true });
+          MR.activeRoute = MR.routes.length - 1;
+        } else {
+          MR.routes[0] = { ...next };
+          MR.activeRoute = 0;
+          MR.showToast(`Limit of ${MR.MAX_ROUTES} routes reached — replaced first route with ${member}.`);
+        }
+        refresh();
+        return;
+      }
+      const btn = e.target.closest("[data-index]");
+      if (!btn) return;
+      const nextRoute = +btn.dataset.route;
+      const changedRoute = nextRoute !== MR.activeRoute;
+      MR.activeRoute = nextRoute;
+      if (changedRoute) {
+        renderActiveTray();
+        renderFollow();
+        renderNotes();
+      }
+      showStop(+btn.dataset.index, true);
+    };
+
+    $("legend").onclick = (e) => {
+      const item = e.target.closest("[data-legend]");
+      if (!item) return;
+      MR.activeRoute = +item.dataset.legend;
+      renderActiveTray();
+      renderFollow();
+      renderNotes();
+      progress();
+      MR.schedule(true);
+    };
+    $("legend").onpointerover = (e) => {
+      const item = e.target.closest("[data-legend]");
+      const nextIdx = item ? +item.dataset.legend : -1;
+      if (nextIdx !== MR.hoveredRouteIdx) {
+        MR.hoveredRouteIdx = nextIdx;
+        MR.drawHover();
+      }
+    };
+    $("legend").onpointerleave = () => {
+      if (MR.hoveredRouteIdx !== -1) {
+        MR.hoveredRouteIdx = -1;
+        MR.drawHover();
+      }
+    };
+
+    $("hideVisit").onclick = () => ($("callout").hidden = true);
+    $("visits").onclick = (e) => {
+      const btn = e.target.closest("[data-route]");
+      if (!btn) return;
+      MR.activeRoute = +btn.dataset.route;
+      renderActiveTray();
+      renderFollow();
+      renderNotes();
+      showStop(+btn.dataset.index, true);
+      $("callout").hidden = true;
+      $("record").querySelector(".selected")?.scrollIntoView({ block: "nearest" });
+    };
+
+    // Playback dock controls
+    $("step").oninput = () => {
+      stopPlayback();
+      showStop(+$("step").value - 1, false);
+    };
+    $("step").onchange = () => {
+      if (MR.followCam && MR.current >= 0) showStop(MR.current, true);
+    };
+    $("next").onclick = () => {
+      stopPlayback();
+      showStop(MR.current + 1);
+    };
+    $("prev").onclick = () => {
+      stopPlayback();
+      const len = MR.routes[MR.activeRoute]?.stops.length || 0;
+      showStop(MR.current < 0 ? len - 1 : MR.current - 1);
+    };
+    $("whole").onclick = () => {
+      stopPlayback();
+      MR.activeRegion = "";
+      MR.syncRegionsButton();
+      MR.renderRegionsMenu();
+      MR.frame = trips.bounds(MR.data, MR.routes);
+      showStop(-1, true);
+    };
+    $("syncAll").onclick = () => {
+      MR.syncAll = !MR.syncAll;
+      MR.lastJourneyKey = "";
+      progress();
+      MR.schedule(true);
+    };
+    $("followCam").onclick = () => {
+      MR.followCam = !MR.followCam;
+      progress();
+    };
+    $("playBtn").onclick = () => {
+      if (MR.playTimer) return stopPlayback();
+      const route = MR.routes[MR.activeRoute];
+      if (!route || route.stops.length < 2) return;
+      if (MR.current < 0 || MR.current >= route.stops.length - 1) showStop(0);
+      $("playBtn").innerHTML = '<svg><use href="#pause"/></svg>';
+      $("playBtn").setAttribute("aria-label", "Pause journey");
+      MR.playTimer = setInterval(() => {
+        const r = MR.routes[MR.activeRoute];
+        if (!r || MR.current >= r.stops.length - 1) return stopPlayback();
+        showStop(MR.current + 1);
+      }, 1150);
+    };
+  }
+
+  MR.buildMergedCatalog = buildMergedCatalog;
+  MR.renderBooks = renderBooks;
+  MR.renderRoster = renderRoster;
+  MR.renderActiveTray = renderActiveTray;
+  MR.expandGroup = expandGroup;
+  MR.setBooks = setBooks;
+  MR.setBook = setBook;
+  MR.renderFollow = renderFollow;
+  MR.refresh = refresh;
+  MR.renderNotes = renderNotes;
+  MR.progress = progress;
+  MR.showStop = showStop;
+  MR.stopPlayback = stopPlayback;
+  MR.openCallout = openCallout;
+  MR.bindJourneyEvents = bindJourneyEvents;
+})(_MR);

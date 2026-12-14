@@ -13,8 +13,9 @@ const journeys = require("../atlas/journeys");
 const hash = (content) => createHash("sha256").update(content).digest("hex");
 const filename = (name) => slug(name) || "item-" + hash(name).slice(0, 12);
 
-function sheets(world) {
+function sheets(world, options = {}) {
   const rows = [{ file: "world.svg", box: map.world, title: world.name }];
+  if (options.worldOnly) return rows;
   for (const [name, box] of Object.entries(world.places.regions)) {
     rows.push({ file: "regions/" + filename(name) + ".svg", box, title: name });
   }
@@ -31,25 +32,32 @@ function sheets(world) {
   );
   return rows;
 }
-function plan(model) {
-  return model.worlds.map((world) => {
-    const styles = Object.entries(world.styles).map(([id, s]) => ({
-      id,
-      folder: slug(s.label),
-      format: s.format,
-    }));
-    return { id: world.id, styles, size: model.sizes[0], sheets: styles.length * sheets(world).length };
-  });
+
+function worldPlan(world, size, rows) {
+  const styles = Object.entries(world.styles).map(([id, s]) => ({
+    id,
+    folder: slug(s.label),
+    format: s.format,
+    ink: Boolean(s.ink),
+  }));
+  return { id: world.id, styles, size, sheets: styles.length * rows.length };
 }
+
+function plan(model, options = {}) {
+  return model.worlds.map((world) => worldPlan(world, model.sizes[0], sheets(world, options)));
+}
+
 function exportMaps(options) {
   const model = compile(options);
-  const plans = plan(model);
+  const rowsByWorld = model.worlds.map((world) => sheets(world, options));
+  const plans = model.worlds.map((world, i) => worldPlan(world, model.sizes[0], rowsByWorld[i]));
   if (options.plan) return console.log(JSON.stringify(plans));
   const assets = sharedAssets(),
     hashes = {};
+  const reliefOpts = { ...options, reliefTier: options.reliefTier ?? "print" };
   for (const [i, world] of model.worlds.entries()) {
-    const data = { ...attachRelief(world, options), assets };
-    const rows = sheets(world);
+    const data = { ...attachRelief(world, reliefOpts), assets };
+    const rows = rowsByWorld[i];
     for (const { id, folder } of plans[i].styles) {
       const p = map.plate(data, id);
       for (const row of rows) {

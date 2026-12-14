@@ -25,8 +25,16 @@ jobs:
         with:
           python-version: '3.14'
           cache: pip
+          cache-dependency-path: requirements-terrain.txt
+      - name: Cache rendered terrain reliefs
+        uses: actions/cache@v4
+        with:
+          path: .scratch/relief-cache
+          key: relief-cache-${{ hashFiles('tools/relief.py', 'requirements-terrain.txt', 'data/**/land.json') }}
+          restore-keys: |
+            relief-cache-
       - name: Install terrain dependencies
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install -r requirements-terrain.txt
       - name: Check the engine and map collections
         env:
           PYTHON: python
@@ -34,11 +42,42 @@ jobs:
           node --test tests/*.test.js
           node tools/check.js
           node tools/check.js --spec examples/collection.json --engine examples/custom-engine
-      - name: Build the public readers
+          python tests/browser_parity.py
+      - name: Build the public static sites
+        env:
+          PYTHON: python
         run: |
           node tools/build.js --site _site
           node tools/build.js --site _site/examples --spec examples/collection.json --engine examples/custom-engine
-          node tools/build.js --out _site/mythograph.html
+      - name: Enforce static site payload budgets
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const sizeOf = (p) => fs.statSync(p).size;
+            const walk = (dir) => {
+              let total = 0;
+              for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, ent.name);
+                total += ent.isDirectory() ? walk(full) : fs.statSync(full).size;
+              }
+              return total;
+            };
+            const checks = [
+              ["_site/index.html", 35 * 1024],
+              ["_site/data/manifest.json", 350 * 1024],
+              ["_site/data/search.json", 1200 * 1024],
+            ];
+            for (const [file, limit] of checks) {
+              const bytes = sizeOf(file);
+              console.log(`${file}: ${(bytes / 1024).toFixed(1)} KB (budget ${(limit / 1024).toFixed(0)} KB)`);
+              if (bytes > limit) throw new Error(`${file} exceeded budget: ${bytes} > ${limit}`);
+            }
+            const totalSite = walk("_site");
+            const siteLimit = 160 * 1024 * 1024;
+            console.log(`_site total: ${(totalSite / (1024 * 1024)).toFixed(2)} MiB (budget ${(siteLimit / (1024 * 1024)).toFixed(0)} MiB)`);
+            if (totalSite > siteLimit) throw new Error(`_site total exceeded budget: ${totalSite} > ${siteLimit}`);
+          '
       - name: Upload the Pages site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

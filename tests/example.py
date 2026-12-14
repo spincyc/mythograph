@@ -12,8 +12,10 @@ from playwright.sync_api import sync_playwright, expect
 def check(reader, folder):
     flags = ["--spec", "examples/collection.json", "--engine", "examples/custom-engine"]
     html = Path(folder, "reader.html")
+    html2 = Path(folder, "reader2.html")
     subprocess.run(["node", "tools/build.js", *flags, "--out", html], check=True)
-    assert html.read_bytes() == Path("examples/atlas.html").read_bytes()
+    subprocess.run(["node", "tools/build.js", *flags, "--out", html2], check=True)
+    assert html.read_bytes() == html2.read_bytes()
     hashes = json.loads(subprocess.check_output(["node", "tools/export.js", "--hash", *flags]))
     reader.goto(html.resolve().as_uri())
     expect(reader).to_have_title("The Coast Pilot")

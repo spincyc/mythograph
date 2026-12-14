@@ -1,9 +1,9 @@
 // Version 1 compiles a standalone map or ordered collection. This is the only
 // code that understands source file structure. It neither renders nor writes.
 const path = require("node:path");
-const { expect, record, list, string, unique, readJSON, document } = require("./validation");
+const { expect, record, list, string, boolean, unique, readJSON, document } = require("./validation");
 const { geometry, box, sources } = require("./geography");
-const { loadEngine } = require("./config");
+const { loadEngine, WORLD_W, WORLD_H } = require("./config");
 
 const defaultSpec = path.join(__dirname, "..", "data", "collection.json");
 const idPattern = /^[a-z][a-z0-9-]*$/;
@@ -74,7 +74,7 @@ function book(source, at, title, places) {
   return b;
 }
 
-function compileMap(input, at, owner, engine) {
+function compileMap(input, at, owner, engine, options = {}) {
   record(input, at, [
     "version",
     "id",
@@ -90,6 +90,8 @@ function compileMap(input, at, owner, engine) {
     "places",
     "passages",
     "books",
+    "levels",
+    "allLevels",
   ]);
   version(input, at);
   const id = string(input.id, at + ".id");
@@ -100,8 +102,11 @@ function compileMap(input, at, owner, engine) {
   const author = input.author === undefined ? "" : string(input.author, at + ".author");
   const layout = string(input.layout ?? engine.defaultLayout, at + ".layout");
   expect(Object.hasOwn(engine.layouts, layout), at + ".layout", "unknown layout " + layout);
-  const preview = box(input.preview ?? [0, 0, 1400, 960], at + ".preview");
-  const shape = geometry(input, owner, at);
+  const preview = box(input.preview ?? [0, 0, WORLD_W, WORLD_H], at + ".preview");
+  const shape = geometry(input, owner, at, {
+    allLevels: options.allLevels,
+    defaultAllLevels: Boolean(engine.elevation?.allLevels),
+  });
   const books = list(input.books ?? [], at + ".books").map((value, i) => {
     const [b, loc] = document(owner, value, at + ".books[" + i + "]");
     return book(b, loc, title, shape.places);
@@ -132,7 +137,8 @@ function compileMap(input, at, owner, engine) {
   };
 }
 
-function compile({ spec = defaultSpec, engine: directory, ids = [] } = {}) {
+function compile({ spec = defaultSpec, engine: directory, ids = [], allLevels } = {}) {
+  if (allLevels !== undefined) boolean(allLevels, "allLevels");
   const engine = loadEngine(directory);
   const file = path.resolve(spec);
   const root = readJSON(file);
@@ -156,7 +162,7 @@ function compile({ spec = defaultSpec, engine: directory, ids = [] } = {}) {
       "unknown map " + id,
     );
   const selected = ids.length ? ids.map((id) => maps.find((m) => m.source.id === id)) : maps;
-  const worlds = selected.map((m) => compileMap(m.source, m.at, m.owner, engine));
+  const worlds = selected.map((m) => compileMap(m.source, m.at, m.owner, engine, { allLevels }));
   const categories = new Map();
   for (const w of worlds) {
     if (categories.has(w.title))

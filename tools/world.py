@@ -1,4 +1,4 @@
-"""Package self-contained SVG sheets and rasterize each world with Chromium."""
+"""Rasterize high-resolution world plates with Chromium (and optionally package sheets.tar.zst)."""
 import base64
 from contextlib import ExitStack
 import fcntl
@@ -254,46 +254,59 @@ class ChromiumCDP:
         self.close()
 
 
-def save_plate(image, dest, fmt):
+def save_plate(image, dest, fmt, is_ink=False):
     if fmt == "jpg":
         image.save(dest, "JPEG", quality=95, optimize=True)
     elif fmt == "png":
-        image.save(dest, "PNG", optimize=True)
+        out_img = image.convert("L") if is_ink else image
+        out_img.save(dest, "PNG", optimize=True)
     else:
         raise ValueError(f"Unsupported image format: {fmt}")
 
 
-def build(browser, temp, dest, options, world):
+def build(browser, temp, dest, options, world, with_sheets=False):
     key = world["id"]
     dest.mkdir(parents=True)
-    run(["node", "tools/export.js", temp, key, *options], check=True)
+    export_cmd = ["node", "tools/export.js", temp, key]
+    if not with_sheets:
+        export_cmd.append("--world-only")
+    export_cmd.extend(options)
+    run(export_cmd, check=True)
     source = temp / key
-    if sum(1 for _ in source.rglob("*.svg")) != world["sheets"]:
+    expected_svgs = world["sheets"] if with_sheets else len(world["styles"])
+    if sum(1 for _ in source.rglob("*.svg")) != expected_svgs:
         raise ValueError(f"{key}: unexpected number of SVG sheets")
     for style in world["styles"]:
         name, fmt = style["folder"], style["format"]
+        is_ink = bool(style.get("ink", style["id"] == "ink"))
         svg = source / name / "world.svg"
         with svg.open("rb") as file:
             width, height = dimensions(file, world["size"])
         image = browser.render_svg(svg, width, height)
-        save_plate(image, dest / f"{name}.{fmt}", fmt)
+        save_plate(image, dest / f"{name}.{fmt}", fmt, is_ink=is_ink)
         print("Rendered", key, name, flush=True)
 
-    # Use a continuous compression window across repeated map layers.
-    archive = dest / "sheets.tar.zst"
-    run([
-        "tar", "--format=gnu", "--sort=name", "--mtime=@0", "--mode=u=rwX,go=rX",
-        "--owner=0", "--group=0", "--numeric-owner", "-I", "zstd -10 -T1 --long=26 -q",
-        "-cf", archive, "-C", temp, "--", key,
-    ], check=True)
-    run(["zstd", "-tq", archive], check=True)
+    if with_sheets:
+        # Use a continuous compression window across repeated map layers.
+        archive = dest / "sheets.tar.zst"
+        run([
+            "tar", "--format=gnu", "--sort=name", "--mtime=@0", "--mode=u=rwX,go=rX",
+            "--owner=0", "--group=0", "--numeric-owner", "-I", "zstd -10 -T0 --long=26 -q",
+            "-cf", archive, "-C", temp, "--", key,
+        ], check=True)
+        run(["zstd", "-tq", archive], check=True)
     shutil.rmtree(source)
 
 
 def retired_images(dest, files):
-    # Keep unrelated files. Retire only images backed by the previous archive.
+    # Keep unrelated files. When a previous sheets archive exists, retire only
+    # images backed by it; in plates-only directories leave unrelated files alone.
     archive = dest / "sheets.tar.zst"
-    if archive.is_symlink() or (any(dest.iterdir()) and not archive.is_file()):
+    if archive.is_symlink():
+        raise ValueError(f"Cannot identify previous output in {dest}")
+    if not archive.exists():
+        return set()
+    if not archive.is_file():
         raise ValueError(f"Cannot identify previous output in {dest}")
     retired = {p.name for p in dest.iterdir() if p.suffix in (".jpg", ".png")} - files
     if retired:
@@ -334,11 +347,11 @@ def publish(staged, output, backup):
 
 
 if __name__ == "__main__":
-    out, flags, maps = plan(__doc__)
+    out, flags, maps, with_sheets = plan(__doc__, allow_with_sheets=True)
     Path(".scratch").mkdir(exist_ok=True)
     with TemporaryDirectory(dir=".scratch", prefix="plates.") as folder:
         root = Path(folder)
         with ChromiumCDP() as browser:
             for item in maps:
-                build(browser, root / "svg", root / "maps" / item["id"], flags, item)
+                build(browser, root / "svg", root / "maps" / item["id"], flags, item, with_sheets=with_sheets)
         publish(root / "maps", out, root / "backup")

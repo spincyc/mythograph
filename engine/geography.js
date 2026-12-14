@@ -1,11 +1,11 @@
 // Convert all geometry to the renderer's fixed design grid. Sources may use
 // named anchors for shared vertices. No references remain in a compiled plate.
 const { expect, record, list, number, boolean, string, document } = require("./validation");
-const WIDTH = 1400,
-  HEIGHT = 960;
+const { WORLD_W: WIDTH, WORLD_H: HEIGHT } = require("./config");
+const objectKindPattern = /^[a-z0-9_-]+$/i;
 function point(v, at, bleed = false) {
   list(v, at, 2, 2);
-  const margin = bleed ? 1400 : 0;
+  const margin = bleed ? WIDTH : 0;
   return [number(v[0], at, -margin, WIDTH + margin), number(v[1], at, -margin, HEIGHT + margin)];
 }
 function box(v, at) {
@@ -31,7 +31,7 @@ function color(v, at) {
   expect(typeof v === "string" && colorPattern.test(v), at, "expected a hex color");
   return v;
 }
-function geometry(spec, file, origin = file) {
+function geometry(spec, file, origin = file, options = {}) {
   const anchors = record(spec.anchors ?? {}, origin + ".anchors");
   for (const [k, v] of Object.entries(anchors)) point(v, origin + ".anchors." + k, true);
   function vertex(v, at, bleed = false) {
@@ -45,6 +45,7 @@ function geometry(spec, file, origin = file) {
     return list(v, at, n).map((p, i) => vertex(p, at + "[" + i + "]", bleed));
   }
   const [g, at] = document(file, spec.geography ?? {}, origin + ".geography");
+  const geoOwner = typeof spec.geography === "string" ? at : file;
   const chart = g?.chart ?? "land",
     stars = chart === "stars",
     elevation = chart === "elevation";
@@ -52,9 +53,31 @@ function geometry(spec, file, origin = file) {
   const allowed = stars
     ? ["core", "arms", "scale", "lanes", "orbits", "belts", "bodies"]
     : elevation
-      ? ["cartouche", "scale", "panels", "horizon", "axis", "strata", "structures", "lines", "clouds", "vessels"]
+      ? [
+          "cartouche",
+          "scale",
+          "panels",
+          "horizon",
+          "axis",
+          "strata",
+          "structures",
+          "lines",
+          "clouds",
+          "vessels",
+          "objects",
+          "levels",
+          "allLevels",
+        ]
       : ["compass", "cartouche", "boundaries", "panels", "ships", "symbolScale", "climate", "scale", "survey"];
   record(g, at, ["chart", "sources", "note", "allEstimated", ...allowed]);
+  if (Object.hasOwn(spec, "allLevels")) {
+    expect(elevation, origin + ".allLevels", "allLevels can only appear on an elevation chart");
+    boolean(spec.allLevels, origin + ".allLevels");
+  }
+  if (Object.hasOwn(spec, "levels")) {
+    expect(elevation, origin + ".levels", "levels can only appear on an elevation chart");
+    expect(!Object.hasOwn(g, "levels"), origin + ".levels", "levels cannot appear in both map and geography");
+  }
   const geography = {
     chart,
     sources: sources(g.sources ?? [], at + ".sources"),
@@ -105,7 +128,7 @@ function geometry(spec, file, origin = file) {
       const loc = at + ".orbits[" + i + "]";
       if (typeof item === "number") {
         const r = number(item, loc, 1, 2400);
-        return { center: geography.core, rx: r, ry: r, angle: 0, kind: "planet", minZoom: 1 };
+        return { center: geography.core, rx: r, ry: r, kind: "planet" };
       }
       record(item, loc, ["center", "r", "rx", "ry", "angle", "name", "kind", "minZoom"]);
       const center = Object.hasOwn(item, "center") ? vertex(item.center, loc + ".center", true) : geography.core;
@@ -118,13 +141,15 @@ function geometry(spec, file, origin = file) {
       }
       const kind = item.kind === undefined ? "planet" : string(item.kind, loc + ".kind");
       expect(["planet", "moon", "zone"].includes(kind), loc + ".kind", "invalid orbit kind " + kind);
+      const angle = item.angle === undefined ? 0 : number(item.angle, loc + ".angle", -180, 180);
+      const minZoom = item.minZoom === undefined ? 1 : number(item.minZoom, loc + ".minZoom", 1, 16);
       return {
         center,
         rx,
         ry,
-        angle: item.angle === undefined ? 0 : number(item.angle, loc + ".angle", -180, 180),
+        ...(angle !== 0 ? { angle } : {}),
         kind,
-        minZoom: item.minZoom === undefined ? 1 : number(item.minZoom, loc + ".minZoom", 1, 16),
+        ...(minZoom !== 1 ? { minZoom } : {}),
         ...(item.name !== undefined ? { name: string(item.name, loc + ".name") } : {}),
       };
     });
@@ -136,12 +161,13 @@ function geometry(spec, file, origin = file) {
       const center = Object.hasOwn(item, "center") ? vertex(item.center, loc + ".center", true) : geography.core;
       const inner = number(item.inner, loc + ".inner", 1, 2400);
       const outer = number(item.outer, loc + ".outer", inner + 1, 2500);
+      const angle = item.angle === undefined ? 0 : number(item.angle, loc + ".angle", -180, 180);
       return {
         center,
         inner,
         outer,
         aspect: item.aspect === undefined ? 1 : number(item.aspect, loc + ".aspect", 0.15, 4),
-        angle: item.angle === undefined ? 0 : number(item.angle, loc + ".angle", -180, 180),
+        ...(angle !== 0 ? { angle } : {}),
         density: item.density === undefined ? 1 : number(item.density, loc + ".density", 0.1, 4),
         ...(item.name !== undefined ? { name: string(item.name, loc + ".name") } : {}),
       };
@@ -221,6 +247,24 @@ function geometry(spec, file, origin = file) {
       };
     });
   }
+  function parseElevationObject(item, loc) {
+    record(item, loc, ["kind", "at", "scale", "flip", "tint", "minZoom", "label"]);
+    const kind = string(item.kind, loc + ".kind");
+    expect(objectKindPattern.test(kind), loc + ".kind", "invalid object kind " + kind);
+    const atPt = vertex(item.at, loc + ".at");
+    const scale = item.scale === undefined ? undefined : number(item.scale, loc + ".scale", 0.05, 6);
+    const flip = item.flip === undefined ? false : boolean(item.flip, loc + ".flip");
+    const minZoom = item.minZoom === undefined ? 1 : number(item.minZoom, loc + ".minZoom", 1, 16);
+    return {
+      kind,
+      at: atPt,
+      ...(scale !== undefined ? { scale } : {}),
+      ...(flip ? { flip: true } : {}),
+      ...(item.tint !== undefined ? { tint: color(item.tint, loc + ".tint") } : {}),
+      ...(minZoom !== 1 ? { minZoom } : {}),
+      ...(item.label !== undefined ? { label: string(item.label, loc + ".label") } : {}),
+    };
+  }
   if (Object.hasOwn(g, "structures")) {
     const structKinds = ["masonry", "cutaway", "interior", "roof", "foundation", "water", "glass", "metal", "scaffold"];
     const hatchKinds = ["none", "horizontal", "diagonal", "cross", "brick", "wave"];
@@ -234,7 +278,7 @@ function geometry(spec, file, origin = file) {
       return {
         points: line(item.points, loc + ".points", 3, true),
         kind,
-        hatch,
+        ...(hatch !== "none" ? { hatch } : {}),
         ...(item.tint !== undefined ? { tint: color(item.tint, loc + ".tint") } : {}),
       };
     });
@@ -243,14 +287,15 @@ function geometry(spec, file, origin = file) {
     const lineKinds = ["wall", "deck", "shaft", "cable", "canal", "rail", "guide"];
     geography.lines = list(g.lines, at + ".lines").map((item, i) => {
       const loc = at + ".lines[" + i + "]";
-      if (Array.isArray(item)) return { points: line(item, loc, 2, true), kind: "wall", minZoom: 1 };
+      if (Array.isArray(item)) return { points: line(item, loc, 2, true), kind: "wall" };
       record(item, loc, ["points", "kind", "weight", "minZoom", "name"]);
       const kind = item.kind === undefined ? "wall" : string(item.kind, loc + ".kind");
       expect(lineKinds.includes(kind), loc + ".kind", "invalid line kind " + kind);
+      const minZoom = item.minZoom === undefined ? 1 : number(item.minZoom, loc + ".minZoom", 1, 16);
       return {
         points: line(item.points, loc + ".points", 2, true),
         kind,
-        minZoom: item.minZoom === undefined ? 1 : number(item.minZoom, loc + ".minZoom", 1, 16),
+        ...(minZoom !== 1 ? { minZoom } : {}),
         ...(item.weight !== undefined ? { weight: number(item.weight, loc + ".weight", 0.2, 12) } : {}),
         ...(item.name !== undefined ? { name: string(item.name, loc + ".name") } : {}),
       };
@@ -276,11 +321,106 @@ function geometry(spec, file, origin = file) {
   if (Object.hasOwn(g, "vessels")) {
     geography.vessels = list(g.vessels, at + ".vessels").map((v, i) => {
       const loc = at + ".vessels[" + i + "]";
-      list(v, loc, 2, 3);
-      point(v.slice(0, 2), loc);
-      if (v.length === 3) number(v[2], loc, 0.1, 5);
-      return v;
+      if (Array.isArray(v)) {
+        list(v, loc, 2, 3);
+        point(v.slice(0, 2), loc);
+        if (v.length === 3) number(v[2], loc, 0.1, 5);
+        return v;
+      }
+      record(v, loc, ["at", "scale", "kind", "flip"]);
+      const atPt = vertex(v.at, loc + ".at");
+      const scale = v.scale === undefined ? undefined : number(v.scale, loc + ".scale", 0.1, 5);
+      let kind;
+      if (v.kind !== undefined) {
+        kind = string(v.kind, loc + ".kind");
+        expect(objectKindPattern.test(kind), loc + ".kind", "invalid vessel kind " + kind);
+      }
+      const flip = v.flip === undefined ? false : boolean(v.flip, loc + ".flip");
+      return {
+        at: atPt,
+        ...(scale !== undefined ? { scale } : {}),
+        ...(kind !== undefined ? { kind } : {}),
+        ...(flip ? { flip: true } : {}),
+      };
     });
+  }
+  if (Object.hasOwn(g, "objects")) {
+    geography.objects = list(g.objects, at + ".objects").map((item, i) =>
+      parseElevationObject(item, at + ".objects[" + i + "]"),
+    );
+  }
+  const hasLevels = Object.hasOwn(g, "levels") || Object.hasOwn(spec, "levels");
+  if (hasLevels) {
+    const [lvlDoc, lvlAt] = Object.hasOwn(g, "levels")
+      ? document(geoOwner, g.levels, at + ".levels")
+      : document(file, spec.levels, origin + ".levels");
+    record(lvlDoc, lvlAt, ["label", "description", "levels"]);
+    geography.levels = {
+      ...(lvlDoc.label !== undefined ? { label: string(lvlDoc.label, lvlAt + ".label") } : {}),
+      ...(lvlDoc.description !== undefined ? { description: string(lvlDoc.description, lvlAt + ".description") } : {}),
+      levels: list(lvlDoc.levels, lvlAt + ".levels", 1).map((entry, i) => {
+        const eLoc = lvlAt + ".levels[" + i + "]";
+        record(entry, eLoc, [
+          "level",
+          "code",
+          "name",
+          "canonical",
+          "yTop",
+          "yBottom",
+          "xLeft",
+          "xRight",
+          "summary",
+          "objects",
+        ]);
+        const level = number(entry.level, eLoc + ".level", -1000, 10000);
+        const name = string(entry.name, eLoc + ".name");
+        const yTop = number(entry.yTop, eLoc + ".yTop", 0, HEIGHT);
+        const yBottom = number(entry.yBottom, eLoc + ".yBottom", yTop, HEIGHT);
+        expect(yBottom > yTop, eLoc + ".yBottom", "expected yBottom > yTop");
+        const xLeft = number(entry.xLeft, eLoc + ".xLeft", 0, WIDTH);
+        const xRight = number(entry.xRight, eLoc + ".xRight", xLeft, WIDTH);
+        expect(xRight > xLeft, eLoc + ".xRight", "expected xRight > xLeft");
+        const canonical = entry.canonical === undefined ? undefined : boolean(entry.canonical, eLoc + ".canonical");
+        const objects =
+          entry.objects === undefined
+            ? undefined
+            : list(entry.objects, eLoc + ".objects").map((o, j) =>
+                parseElevationObject(o, eLoc + ".objects[" + j + "]"),
+              );
+        return {
+          level,
+          ...(entry.code !== undefined ? { code: string(entry.code, eLoc + ".code") } : {}),
+          name,
+          ...(canonical !== undefined ? { canonical } : {}),
+          yTop,
+          yBottom,
+          xLeft,
+          xRight,
+          ...(entry.summary !== undefined ? { summary: string(entry.summary, eLoc + ".summary") } : {}),
+          ...(objects ? { objects } : {}),
+        };
+      }),
+    };
+  }
+  if (elevation) {
+    const geoAllLevels = Object.hasOwn(g, "allLevels") ? boolean(g.allLevels, at + ".allLevels") : undefined;
+    const effectiveAllLevels =
+      options.allLevels !== undefined
+        ? options.allLevels
+        : Object.hasOwn(spec, "allLevels")
+          ? spec.allLevels
+          : geoAllLevels !== undefined
+            ? geoAllLevels
+            : Boolean(options.defaultAllLevels);
+    if (
+      effectiveAllLevels ||
+      hasLevels ||
+      options.allLevels !== undefined ||
+      Object.hasOwn(spec, "allLevels") ||
+      geoAllLevels !== undefined
+    ) {
+      geography.allLevels = Boolean(effectiveAllLevels);
+    }
   }
   if (Object.hasOwn(g, "symbolScale"))
     geography.symbolScale = number(g.symbolScale, at + ".symbolScale", 0.01, 10);
@@ -339,7 +479,7 @@ function geometry(spec, file, origin = file) {
       list(arr, label).forEach((v, i) => {
         const loc = label + "[" + i + "]";
         if (Array.isArray(v)) {
-          land.blocks.push({ points: line(v, loc, 3, true), kind: "district", hatch: "diagonal", minZoom: 1 });
+          land.blocks.push({ points: line(v, loc, 3, true), kind: "district", hatch: "diagonal" });
         } else {
           record(v, loc, ["points", "kind", "hatch", "minZoom"]);
           const kind = v.kind === undefined ? "district" : string(v.kind, loc + ".kind");
@@ -353,11 +493,12 @@ function geometry(spec, file, origin = file) {
                   : "diagonal"
               : string(v.hatch, loc + ".hatch");
           expect(blockHatches.includes(hatch), loc + ".hatch", "invalid block hatch " + hatch);
+          const minZoom = v.minZoom === undefined ? 1 : number(v.minZoom, loc + ".minZoom", 1, 16);
           land.blocks.push({
             points: line(v.points, loc + ".points", 3, true),
             kind,
-            hatch,
-            minZoom: v.minZoom === undefined ? 1 : number(v.minZoom, loc + ".minZoom", 1, 16),
+            ...(hatch !== "none" ? { hatch } : {}),
+            ...(minZoom !== 1 ? { minZoom } : {}),
           });
         }
       });
@@ -453,8 +594,8 @@ function geometry(spec, file, origin = file) {
         }
         list(v, loc, 4, town ? 7 : 5);
         point(v.slice(0, 2), loc);
-        number(v[2], loc, -1400, 1400);
-        number(v[3], loc, town ? -960 : 0.1, 960);
+        number(v[2], loc, -WIDTH, WIDTH);
+        number(v[3], loc, town ? -HEIGHT : 0.1, HEIGHT);
         if (v.length >= 5)
           expect(
             town
@@ -480,6 +621,21 @@ function geometry(spec, file, origin = file) {
     expect(hasStop(child), loc, "unknown child stop " + child);
     expect(hasStop(parent), loc, "unknown parent area " + parent);
     expect(child !== parent, loc, "stop cannot be within itself");
+  }
+  const withinState = new Map();
+  for (const start of Object.keys(places.within)) {
+    if (withinState.get(start) === 2) continue;
+    const trail = [];
+    let cur = start;
+    while (Object.hasOwn(places.within, cur)) {
+      const st = withinState.get(cur);
+      if (st === 2) break;
+      expect(st !== 1, origin + ".places.within." + cur, "cyclic within containment at " + cur);
+      withinState.set(cur, 1);
+      trail.push(cur);
+      cur = places.within[cur];
+    }
+    for (const node of trail) withinState.set(node, 2);
   }
   const [paths, pathAt] = document(file, spec.passages ?? [], origin + ".passages");
   const selectors = new Set();
@@ -508,7 +664,7 @@ function geometry(spec, file, origin = file) {
       from: p.from,
       to: p.to,
       via: line(p.via, loc + ".via", 1, false),
-      directed,
+      ...(directed ? { directed: true } : {}),
       ...(mode ? { mode } : {}),
       ...(names ? { names } : {}),
     };

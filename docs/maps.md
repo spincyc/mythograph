@@ -6,7 +6,7 @@ Start with [Heron Island](../examples/island.json). It is a complete, standalone
 node tools/build.js --spec examples/island.json --out .scratch/island.html
 ```
 
-The same command accepts a collection of maps. The [Coast Pilot example](../examples/atlas.html) uses a [collection](../examples/collection.json) and [separate engine settings](../examples/custom-engine/). To see how the layers fit together, edit a coordinate in the [Glass Sound manifest](../examples/sound/map.json), rebuild and open the result.
+The same command accepts a collection of maps. The Coast Pilot example uses a [collection](../examples/collection.json) and [separate engine settings](../examples/custom-engine/). To see how the layers fit together, edit a coordinate in the [Glass Sound manifest](../examples/sound/map.json), rebuild and open the result.
 
 ```sh
 node tools/build.js --spec examples/collection.json --engine examples/custom-engine --out .scratch/coast.html
@@ -49,13 +49,15 @@ The reader derives book controls, group filters, comparisons, the search index, 
 | `id` | Stable output directory and command-line selector. Start with a lowercase ASCII letter and use lowercase letters, digits and hyphens. |
 | `name` | The map name, displayed inside the reader |
 | `title`, `author`, `category` | Library card metadata. Title defaults to name. Category defaults to the engine setting. |
-| `preview` | Crop for the card and style samples. Defaults to the entire grid. |
+| `preview` | Crop for the card thumbnail and style samples. Defaults to the entire grid. |
 | `layout` | An optional named framing profile. The default engine supplies `standard`, `dense` and `urban`. |
 | `anchors` | A dictionary of names to coordinate pairs |
 | `geography` | A chart description, or a path to a JSON document containing one |
 | `land`, `places` | An object, a JSON path, or an ordered array mixing both |
 | `passages` | An array of connectors or a JSON path to that array |
 | `books` | An ordered array of volume objects or paths to volume documents |
+| `levels` | Optional elevation-only level catalog object or JSON path (cannot appear in both map and `geography`). |
+| `allLevels` | Optional elevation-only boolean enabling all levels in static renders and initial reader state. |
 
 ## Collections and reusable fragments
 
@@ -70,9 +72,19 @@ For `land`, shape lists from successive fragments append in order. For `places`,
 A point is `[x,y]` on a 1,400 × 960 design grid. The origin is at the upper left. A box is `[left,top,width,height]` inside that grid with both dimensions at least 1. The grid is independent of image resolution. Shape vertices can extend up to 1,400 units beyond the frame for clipping. Location points, route bends and boxes stay inside. Point references are strings naming an anchor. Anchors themselves are literal coordinate pairs.
 
 - `geography.chart` defaults to `land`. Optional `note` and `sources` supply the geography notes and HTTP or HTTPS links. Set `allEstimated` to true when every location is approximate.
-- On `land`, `compass` and `cartouche` are points. `ships` contains `[x,y]` or `[x,y,scale]` tuples. `symbolScale` scales hills and trees. `climate` sets the relief latitude profile (`north` default, `south`, `bipolar`, or `none`). Set `survey` to `true` for real-world or urban survey maps (preserves exact straight coastlines/quays/squares, suppresses fantasy meadow grass and pine stamping, and uses civic markers). Optional `scale` supplies `{ "label": "200 mi", "width": 110 }` for an engraved scale bar. `boundaries` contains polylines. Panel diagrams can supply increasing separator positions such as `"panels":{"x":[466,933],"y":[480]}`. Define the panel boxes in `places.regions` for route fitting.
-- On a `stars` chart, provide a `core` point and optionally `arms` (polylines), `lanes` (hyperlane/corridor splines), `orbits` (planetary, lunar, or zone orbital ellipses), `belts` (annular debris/asteroid bands), and `bodies` (rendered celestial spheres and ringed worlds). Settlements represent systems, worlds and other charted objects. Use the same names for journey stops. A star chart accepts no nonempty land features. See [the Settled Galaxy](../data/sun-eater/geography.json).
-- On an `elevation` chart (vertical architectural cross-sections, towers, or stacked tiers), provide optional `horizon` (sky/ground y-coordinate), `axis` (vertical altitude ruler with labeled ticks), `strata` (horizontal zone/tier bands with optional `left`/`right` panel bounds), `structures` (crisp un-subdivided architectural polygons with `kind` and optional `hatch`, including `horizontal`, `diagonal`, `cross`, `brick`, and `wave`), `lines` (decks, walls, shafts, cables, canals, rails), `clouds` (optional `foreground: true` for interior mist in front of vaults), `vessels` (airships), `cartouche`, `scale`, and `panels`. An elevation chart accepts no nonempty land features.
+- On `land`, `compass` and `cartouche` are points. `ships` contains `[x,y]` or `[x,y,scale]` tuples. `symbolScale` scales hills and trees. `climate` sets the relief latitude profile (`north` default, `south`, `bipolar`, or `none`). Set `survey` to `true` for real-world or urban survey maps (preserves exact straight coastlines/quays/squares, suppresses fantasy meadow grass and pine stamping, and uses civic markers). Optional `scale` supplies `{ "label": "200 mi", "units": "mi", "width": 110 }` for an engraved scale bar. `boundaries` contains polylines. Panel diagrams can supply increasing separator positions such as `"panels":{"x":[466,933],"y":[480]}`. Define the panel boxes in `places.regions` for route fitting.
+- On a `stars` chart, provide a `core` point and optionally `arms` (polylines), `lanes` (hyperlane/corridor splines: raw polylines or `{ "points", "kind": "hyperlane"|"corridor", "name", "minZoom" }`), `orbits` (planetary, lunar, or zone orbital ellipses), `belts` (annular debris/asteroid bands), `scale`, and `bodies` (rendered celestial spheres and ringed worlds with `kind` in `star`, `terrestrial`, `gas`, `ringed`, `ice`, `moon`, `dwarf`, plus optional `tint`, `rings`, `name`). Settlements represent systems, worlds and other charted objects. Use the same names for journey stops. A star chart accepts no nonempty land features. See [the Settled Galaxy](../data/sun-eater/geography.json).
+- On an `elevation` chart (vertical architectural cross-sections, towers, or stacked tiers), provide optional:
+  - `horizon` (sky/ground y-coordinate) and `axis` (vertical altitude ruler with labeled `ticks`),
+  - `strata` (horizontal zone/tier bands `{ "top", "bottom", "left?", "right?", "label?", "kind?", "tint?" }` with `kind` in `sky`, `cloud`, `tier`, `ground`, `subterranean`),
+  - `structures` (crisp un-subdivided architectural polygons `{ "points", "kind?", "hatch?", "tint?" }` with `kind` in `masonry`, `cutaway`, `interior`, `roof`, `foundation`, `water`, `glass`, `metal`, `scaffold` and `hatch` in `none`, `horizontal`, `diagonal`, `cross`, `brick`, `wave`),
+  - `lines` (polylines or `{ "points", "kind?", "weight?", "minZoom?", "name?" }` with `kind` in `wall`, `deck`, `shaft`, `cable`, `canal`, `rail`, `guide`),
+  - `clouds` (`[x, y, scale?, foreground?]` or `{ "at", "scale?", "foreground?" }`; `foreground: true` draws mist in front of structures),
+  - `vessels` (either legacy `[x, y, scale?]` tuples or object form `{ "at", "scale?", "kind?", "flip?" }` with `kind` in `dirigible`, `skiff`, `ship`, `locomotive`),
+  - `objects` (declarative architectural and mechanical engravings `{ "kind", "at", "scale?", "flip?", "tint?", "minZoom?", "label?" }`; architectural kinds: `house`, `rowhouse`, `villa`, `palace`, `cathedral`, `rotunda`, `colosseum`, `pavilion`, `bathhouse`, `factory`, `foundry`, `lighthouse`, `watchtower`, `crane`, `dock`, `aqueduct`, `bridge`, `clockwork`, `conservatory`, `statue`, `observatory`, `grove`, `bazaar`, `ruin`, plus vessel kinds `dirigible`, `skiff`, `ship`, `locomotive`),
+  - `levels` (inline object or JSON path: `{ "label?", "description?", "levels": [{ "level", "code?", "name", "canonical?", "yTop", "yBottom", "xLeft", "xRight", "summary?", "objects?" }] }` for stacked multi-tier cutaways such as all 64 Ringdoms of *The Tower of Babel*),
+  - `allLevels` (boolean controlling whether non-canonical/supplementary levels render by default; precedence is CLI `--all-levels` > map `allLevels` > `geography.allLevels` > engine `elevation.allLevels` > `false`),
+  - plus `cartouche`, `scale`, and `panels`. An elevation chart accepts no nonempty land features.
 
 ### Terrain and labels
 
@@ -80,13 +92,16 @@ Land features are arrays of shapes. Polygons use at least three vertices and clo
 
 | Field | Shape or value |
 | --- | --- |
-| `land.coast`, `land.lakes`, `land.forests` | Arrays of polygons |
-| `land.rivers`, `land.ridges` | Arrays of polylines. These two fields also drive relief shading. |
-| `land.roads` | Array of polylines or `{ "points", "kind", "minZoom", "name" }`. Kinds are `highway`, `road`, `track`, `avenue`, `street`, `lane`, `rail`, `tram`, and `canal`. |
+| `land.coast`, `land.lakes`, `land.forests` | Arrays of polygons. `coast` and `lakes` also shape terrain relief tapering and lake basins. |
+| `land.deserts`, `land.marshes` | Arrays of biome polygons. Both shape terrain relief (arid dunes/ocres vs. flattened wetlands) and render vector biome textures. |
+| `land.rivers`, `land.ridges`, `land.hills` | Arrays of polylines. All three drive shaded relief generation (`ridges` alpine spines, `hills` rolling uplands, `rivers` carved valleys). |
+| `land.roads` | Array of polylines or `{ "points", "kind", "minZoom", "name" }`. Kinds are `highway`, `road`, `track`, `avenue`, `street`, `lane`, `rail`, `tram`, `canal`, `wall`, and `sealane`. |
 | `land.blocks` | Optional array of urban district, civic footprint, or cemetery polygons `{ "points", "kind", "hatch", "minZoom" }`. |
-| `places.settlements` | Name to a point, an anchor, or `{"at":[x,y],"offset":[dx,dy],"major":true,"minZoom":1}`. Offset defaults to [9,4]. Negative horizontal offsets place text to the left. Optional `minZoom` hides lower-tier addresses until zoomed in. The compact form is `[x,y,dx,dy]` with optional major (`0`/`1`) and `minZoom`. |
+| `places.settlements` | Name to a point, an anchor, or `{"at":[x,y],"offset":[dx,dy],"major":true,"minZoom":1,"kind":"capital"}`. Offset defaults to `[9,4]`. Negative horizontal offsets place text to the left. Optional `minZoom` hides lower-tier addresses until zoomed in. Optional `kind` selects a semantic emblem (`capital`, `city`, `fortress`, `port`, `ruin`, `temple`, `camp`, `pass`, `battlefield`, `landmark`). The compact tuple form is `[x,y,dx,dy]` with optional `major` (`0`/`1`), `minZoom`, and `kind`. |
 | `places.estimates` | Name to a point or anchor. These sites receive dashed badges on journeys. |
-| `places.titles` | Name to a point, an anchor, or `{"at":[x,y],"angle":0,"size":18,"kind":"sea"}`. Angle, size and kind are optional. The compact form is `[x,y,angle,size]` with an optional final kind. Kinds are `river`, `sea`, `forest`, `range`, `plain`, `polity`, `arm`, `nebula`, `region`, `tier` and `chamber`. Omit kind for a political or general heading. |
+| `places.titles` | Name to a point, an anchor, or `{"at":[x,y],"angle":0,"size":18,"kind":"sea"}`. Angle, size and kind are optional. The compact form is `[x,y,angle,size]` with an optional final kind. Kinds are `river`, `sea`, `forest`, `range`, `plain`, `desert`, `marsh`, `polity`, `arm`, `nebula`, `region`, `tier` and `chamber`. Omit kind for a political or general heading. |
+| `places.details` | Optional dictionary of progressive zoom-gated minor landmarks: `[x, y, minZoom?, kind?]` or `{"at":[x,y],"minZoom":2.0,"kind":"town","offset":[dx,dy]}`. Kinds are `town`, `village`, `fort`, `ruin`, `port`, `bridge`, `pass`, `landmark`, `station`, and `battlefield`. |
+| `places.within` | Optional containment dictionary mapping a child stop name to a parent area stop name (e.g. `{"Drassil":"FornForest"}`). Contiguous visits between parent and child suppress artificial back-and-forth legs and draw a soft dashed presence ring. Cyclic chains are rejected. |
 | `places.regions` | Name to a box. The reader generates a region menu and the exporter creates a sheet for each region and style. |
 
 ### Journeys and sources
@@ -99,18 +114,26 @@ A passage shapes a segment without adding visits. For example, `{"from":"Haven",
 
 ## Engine settings
 
-The compiler loads [engine/atlas.json](../engine/atlas.json) and the [stock styles](../engine/styles/). An optional `--engine DIR` supplies its own `atlas.json`, additional `styles/*.json`, or both. Settings override defaults by field. Journey settings and each layout inherit unspecified fields. Arrays and a layout's optional `local` block replace the entire inherited value.
+The compiler loads [engine/atlas.json](../engine/atlas.json) and the [stock styles](../engine/styles/). An optional `--engine DIR` supplies its own `atlas.json`, additional `styles/*.json`, or both. Settings override defaults by field. Journey settings, elevation settings, and each layout inherit unspecified fields. Arrays and a layout's optional `local` block replace the entire inherited value.
 
 | Engine field | Purpose |
 | --- | --- |
 | `title`, `subtitle`, `defaultCategory` | Library text and category fallback |
 | `sizes` | Distinct positive pixel counts up to 16,384. The first sets the SVG and packaged world size. All appear as PNG options. |
 | `styleOrder` | Optional ordered allowlist of style IDs. The first applicable style is initially selected. Every chart in the collection needs at least one applicable style. Omitting the field includes all styles in file order. |
-| `defaultLayout`, `layouts` | Set framing independently of any world name. `padding`, `minWidth` and `minHeight` are in grid units. `printLabelBase` and `interactiveLabelBase` are numbers from 0 to 1. An optional `local` block supplies `below`, `padding`, `minWidth` and `minHeight` for trips whose larger span falls below this threshold. |
+| `defaultLayout`, `layouts` | Set framing independently of any world name. `padding`, `minWidth` and `minHeight` are in grid units. `interactiveLabelBase`, `printLabelBase`, `minFactor` and `minLabelScale` are numbers from 0 to 1. An optional `local` block supplies `below`, `padding`, `minWidth` and `minHeight` for trips whose larger span falls below this threshold. |
 | `journeys` | Set `width`, `selectedWidth`, `offset`, `badgeRadius` and a list of at least two `[dash,gap]` pairs for comparing routes. |
+| `elevation` | Elevation chart defaults, including `{ "allLevels": false }` (a top-level `allLevels` override is also accepted in custom `atlas.json`). |
 
-For a vector-only build, put `{"styleOrder":["parchment","ink"]}` in an override directory's `atlas.json`. The compiler skips generating the relief raster if no selected style uses it. To add a style, see [the style guide](styles.md) and the [Indigo example](../examples/custom-engine/styles/40-indigo.json).
+For a vector-only build, pass `--vector-only` (or `--no-relief`) to `tools/build.js`, or put `{"styleOrder":["parchment","ink"]}` in an override directory's `atlas.json`. The compiler skips generating relief rasters whenever no selected style uses them or `reliefTier` is `"none"`. To add a style, see [the style guide](styles.md) and the [Indigo example](../examples/custom-engine/styles/40-indigo.json).
 
 ## Programmatic use
 
-From Node.js at the repository root, `require("./tools/data").compile({spec, engine, ids})` reads and validates the text documents without producing images. The optional values correspond to the CLI flags. Use `library(options)` to add the shared fonts, paper texture and any required relief rasters. `require("./tools/build").renderHTML(library(options))` returns the offline document. `require("./tools/export").plan(model)` lists the output dimensions, file formats and counts before rendering. All paths and selector arguments belong to the build, leaving the bundled reader independent of the source tree.
+From Node.js at the repository root:
+
+- `require("./tools/data").compile({ spec, engine, ids, allLevels })` reads and validates the JSON documents without producing images.
+- `require("./tools/data").library({ spec, engine, ids, allLevels, collection, vectorOnly, reliefTier })` adds shared fonts, paper grain, and optional relief rasters (`reliefTier: "web" | "print" | "none"`).
+- `require("./tools/build").renderHTML(library(options), { minify })` returns a standalone offline HTML document; `buildSite(model, dir, options)` emits the lazy-loaded PWA static site (with SVG thumbnails via `renderThumbSVG`, compact v2 search index, external fonts, and dual-tier WebP reliefs).
+- `require("./tools/export").plan(model, { worldOnly })` lists output dimensions, file formats, ink flags, and sheet counts before rendering.
+
+All paths and selector arguments belong to the build, leaving the bundled reader independent of the source tree.

@@ -43,7 +43,8 @@
       <span id="libraryTitle"></span>
     </div>
     <span id="total"></span>
-    <button id="searchAll" class="pill-btn"><svg><use href="#search"/></svg><span>Search</span><kbd>/</kbd></button>
+    <button id="saveOffline" class="pill-btn offline-btn" type="button" hidden title="Cache all worlds for offline reading" aria-label="Save atlas offline"><svg aria-hidden="true"><use href="#download"/></svg><span>Save offline</span></button>
+    <button id="searchAll" class="pill-btn" type="button"><svg aria-hidden="true"><use href="#search"/></svg><span>Search</span><kbd>/</kbd></button>
   </div>
   <div class="library-body">
     <div class="hero">
@@ -87,6 +88,7 @@
       <div id="shelves" class="shelves-index"></div>
       <aside id="spotlight" class="spotlight" aria-label="Selected atlas preview">
         <div class="spot-plate">
+          <img id="spotThumb" class="spot-thumb" alt="" hidden>
           <canvas id="spotCanvas" width="640" height="360"></canvas>
           <div id="spotStyles" class="spot-styles" role="group" aria-label="Preview map style"></div>
         </div>
@@ -126,8 +128,8 @@
   </div>
   <div class="hdr-right">
     <div id="regions" class="popover-anchor" hidden>
-      <button id="regionsBtn" class="icon-btn" type="button" aria-expanded="false" aria-controls="regionsMenu" aria-haspopup="dialog" title="Jump to region">
-        <svg><use href="#pin"/></svg><span id="regionsLabel" class="btn-label">Regions</span><span id="regionsDot" class="btn-dot" hidden></span>
+      <button id="regionsBtn" class="icon-btn" type="button" aria-expanded="false" aria-controls="regionsMenu" aria-haspopup="dialog" aria-label="Jump to region" title="Jump to region">
+        <svg aria-hidden="true"><use href="#pin"/></svg><span id="regionsLabel" class="btn-label">Regions</span><span id="regionsDot" class="btn-dot" hidden></span>
       </button>
       <div id="regionsMenu" class="popover regions-popover" hidden role="dialog" aria-label="Regions">
         <div class="pop-head">
@@ -135,15 +137,15 @@
           <button id="regionsAll" class="quiet" type="button">All regions</button>
         </div>
         <div id="regionFilterWrap" class="filter-wrap pop-filter" hidden>
-          <svg><use href="#search"/></svg>
+          <svg aria-hidden="true"><use href="#search"/></svg>
           <input id="regionFilter" type="search" autocomplete="off" placeholder="Find a region…" aria-label="Filter regions">
         </div>
         <div id="regionsList" class="regions-list" role="listbox" aria-label="Regions"></div>
       </div>
     </div>
     <div class="popover-anchor">
-      <button id="layersBtn" class="icon-btn" type="button" aria-expanded="false" aria-controls="layersMenu" aria-haspopup="dialog" title="Configure display layers">
-        <svg><use href="#layers"/></svg><span class="btn-label">Display</span><span id="layersBadge" class="btn-badge" hidden></span>
+      <button id="layersBtn" class="icon-btn" type="button" aria-expanded="false" aria-controls="layersMenu" aria-haspopup="dialog" aria-label="Configure display layers" title="Configure display layers">
+        <svg aria-hidden="true"><use href="#layers"/></svg><span class="btn-label">Display</span><span id="layersBadge" class="btn-badge" hidden></span><span id="layersDot" class="btn-dot" hidden></span>
       </button>
       <div id="layersMenu" class="popover display-popover" hidden role="dialog" aria-label="Display layers">
         <div class="pop-head">
@@ -155,8 +157,8 @@
       </div>
     </div>
     <div class="popover-anchor">
-      <button id="keyToggle" class="icon-btn" type="button" aria-expanded="false" aria-controls="key" aria-haspopup="dialog" title="Map key">
-        <svg><use href="#info-icon"/></svg><span class="btn-label">Key</span>
+      <button id="keyToggle" class="icon-btn" type="button" aria-expanded="false" aria-controls="key" aria-haspopup="dialog" aria-label="Map key" title="Map key">
+        <svg aria-hidden="true"><use href="#info-icon"/></svg><span class="btn-label">Key</span>
       </button>
       <div id="key" class="popover key-popover" hidden role="dialog" aria-label="Map key">
         <div class="pop-head">
@@ -165,22 +167,22 @@
         <div class="key-row"><span class="keep">♜</span><span id="major">Major stronghold</span></div>
         <div class="key-row"><span class="dot"></span><span id="minor">Settlement or landmark</span></div>
         <div id="journeyKey">
-          <div class="key-row"><span class="pin-origin"></span>Journey origin</div>
-          <div class="key-row"><span class="pin-dest"></span>Journey end</div>
-          <div class="key-row"><span class="est">A</span>Approximate stop</div>
-          <div class="key-row"><span class="dash"></span>Land path (arrows show direction)</div>
-          <div class="key-row"><span class="dash-sea"></span>Sea / river / starship arc</div>
+          <div class="key-row"><span class="pin-origin"></span><span>Journey origin</span></div>
+          <div class="key-row"><span class="pin-dest"></span><span>Journey end</span></div>
+          <div class="key-row"><span class="est">A</span><span>Approximate stop</span></div>
+          <div class="key-row"><span class="dash"></span><span id="keyLandPath">Land path (arrows show direction)</span></div>
+          <div class="key-row"><span class="dash-sea"></span><span id="keyArcPath">Sea / river / starship arc</span></div>
         </div>
       </div>
     </div>
     <button id="searchWorld" class="icon-btn" type="button" aria-label="Search this collection" title="Search (Ctrl+K or /)">
-      <svg><use href="#search"/></svg><span class="btn-label">Search</span>
+      <svg aria-hidden="true"><use href="#search"/></svg><span class="btn-label">Search</span>
     </button>
     <button id="guide" class="icon-btn" type="button" aria-label="Atlas notes" title="Atlas notes & shortcuts">
-      <svg><use href="#book"/></svg><span class="btn-label">Notes</span>
+      <svg aria-hidden="true"><use href="#book"/></svg><span class="btn-label">Notes</span>
     </button>
-    <button id="export" class="accent-btn" type="button">
-      <svg><use href="#download"/></svg><span class="btn-label">Export</span>
+    <button id="export" class="accent-btn" type="button" aria-label="Export map" title="Export map as SVG or PNG">
+      <svg aria-hidden="true"><use href="#download"/></svg><span class="btn-label">Export</span>
     </button>
   </div>
 </header>
@@ -219,6 +221,13 @@
           </div>
           <div id="seriesTabs" class="series-pills" role="tablist"></div>
         </section>
+        <section id="levelsQuick" class="drawer-sec levels-sec" hidden aria-label="Elevation levels">
+          <button id="allLevelsBtn" class="levels-quick-pill" type="button" aria-pressed="false">
+            <span class="levels-pill-dot" aria-hidden="true"></span>
+            <span id="allLevelsLabel">All 64 Ringdoms</span>
+            <small>All levels</small>
+          </button>
+        </section>
         <section id="travel" class="drawer-sec">
           <div class="vol-sec">
             <div class="sec-head">
@@ -232,10 +241,10 @@
             <div id="booksSummary" class="vol-summary" hidden></div>
             <div id="booksPanel" class="vol-panel">
               <div id="bookFilterWrap" class="filter-wrap vol-filter" hidden>
-                <svg><use href="#search"/></svg>
+                <svg aria-hidden="true"><use href="#search"/></svg>
                 <input id="bookFilter" type="search" autocomplete="off" placeholder="Filter volumes…" aria-label="Filter volumes">
               </div>
-              <div id="books" class="vol-list" role="listbox" aria-multiselectable="true" aria-label="Volumes"></div>
+              <div id="books" class="vol-list" role="list" aria-multiselectable="true" aria-label="Volumes"></div>
               <div id="volHint" class="vol-hint" hidden></div>
             </div>
           </div>
@@ -261,10 +270,10 @@
                 <button type="button" data-kind="groups" aria-pressed="false">Groups</button>
               </div>
               <div class="filter-wrap">
-                <svg><use href="#search"/></svg>
+                <svg aria-hidden="true"><use href="#search"/></svg>
                 <input id="rosterFilter" type="search" autocomplete="off" placeholder="Filter by name…">
               </div>
-              <div id="roster" role="listbox" aria-label="Travelers and groups"></div>
+              <div id="roster" role="list" aria-label="Travelers and groups"></div>
             </div>
           </div>
         </section>
@@ -274,14 +283,14 @@
       </div>
     </aside>
 
-    <button id="drawerToggle" class="float-btn" hidden title="Open explorer (B)" aria-label="Open explorer">
-      <svg><use href="#panel"/></svg><span>Explorer</span>
+    <button id="drawerToggle" class="float-btn" type="button" hidden title="Open explorer (B)" aria-label="Open explorer">
+      <svg aria-hidden="true"><use href="#panel"/></svg><span>Explorer</span>
     </button>
 
     <div id="tooltip" hidden role="tooltip"></div>
 
     <div id="callout" hidden>
-      <button id="hideVisit" aria-label="Close visits"><svg><use href="#cross"/></svg></button>
+      <button id="hideVisit" type="button" aria-label="Close visits"><svg aria-hidden="true"><use href="#cross"/></svg></button>
       <h4 id="visitName"></h4>
       <div id="visits"></div>
     </div>
@@ -290,16 +299,16 @@
       <div class="dock-top">
         <div id="legend"></div>
         <div class="dock-toggles">
-          <button id="syncAll" class="dock-pill" aria-pressed="false" hidden title="Step all overlaid routes together">Sync all</button>
-          <button id="followCam" class="dock-pill" aria-pressed="true" title="Smoothly pan to each stop">Follow</button>
-          <button id="whole" class="dock-pill" aria-pressed="true">Full route</button>
+          <button id="syncAll" class="dock-pill" type="button" aria-pressed="false" hidden title="Step all overlaid routes together">Sync all</button>
+          <button id="followCam" class="dock-pill" type="button" aria-pressed="true" title="Smoothly pan to each stop">Follow</button>
+          <button id="whole" class="dock-pill" type="button" aria-pressed="true">Full route</button>
         </div>
       </div>
       <div class="dock-scrub" id="progress">
-        <button id="playBtn" class="play-btn" aria-label="Play journey" title="Play / Pause (Space)">
-          <svg><use href="#play"/></svg>
+        <button id="playBtn" class="play-btn" type="button" aria-label="Play journey" title="Play / Pause (Space)">
+          <svg aria-hidden="true"><use href="#play"/></svg>
         </button>
-        <button id="prev" class="step-btn" aria-label="Previous stop" title="Previous stop ([)">‹</button>
+        <button id="prev" class="step-btn" type="button" aria-label="Previous stop" title="Previous stop ([)">‹</button>
         <div class="scrub-track">
           <div class="scrub-meta">
             <span id="currentStop">Journey progress</span>
@@ -307,7 +316,7 @@
           </div>
           <input id="step" type="range" aria-label="Journey progress" min="1" value="1">
         </div>
-        <button id="next" class="step-btn" aria-label="Next stop" title="Next stop (])">›</button>
+        <button id="next" class="step-btn" type="button" aria-label="Next stop" title="Next stop (])">›</button>
       </div>
     </div>
 
@@ -351,11 +360,14 @@
     <div id="geoLinks"></div>
   </div>
   <div id="limits"></div>
+  <div class="offline-dialog-row">
+    <button id="saveWorldOffline" class="quiet-btn" type="button" hidden><svg aria-hidden="true"><use href="#download"/></svg><span>Save current world offline</span></button>
+  </div>
   <p class="credit">Created with <a href="https://github.com/spincyc/mythograph" target="_blank" rel="noopener">Mythograph</a></p>
 </dialog>
 
 <dialog id="save">
-  <button class="close" aria-label="Close export"><svg><use href="#cross"/></svg></button>
+  <button class="close" type="button" aria-label="Close export"><svg aria-hidden="true"><use href="#cross"/></svg></button>
   <h3>Export map</h3>
   <p id="description"></p>
   <div id="partial" hidden><label for="scope">Progress</label><select id="scope">
@@ -364,9 +376,11 @@
   <label for="framing">Area to include</label><select id="framing"></select>
   <label for="format">Image format</label>
   <select id="format"></select>
-  <button id="saveFile" class="accent-btn"><svg><use href="#download"/></svg>Download</button>
+  <button id="saveFile" class="accent-btn" type="button"><svg aria-hidden="true"><use href="#download"/></svg>Download</button>
   <p id="status" role="status"></p>
 </dialog>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
 
 /* DATA_TAG */
 <script>/* LOGIC */</script>

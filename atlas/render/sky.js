@@ -111,13 +111,71 @@ const AtlasSky = ((base) => {
     return `<ellipse cx="${round(cx)}" cy="${round(cy)}" rx="${round(rx)}" ry="${round(ry)}"${rot} ${attrs}/>`;
   }
 
-  function bodySVG(c, b) {
+  function planetCrescent(bx, by, r, c) {
+    const ink = !!c?.ink;
+    const dark = !!c?.dark;
+    return {
+      d: `M${round(bx + r * 0.18)},${round(by - r * 0.98)}A${round(r)},${round(r)} 0 0 1 ${round(bx - r * 0.82)},${round(by + r * 0.57)}A${round(r * 0.85)},${round(r * 0.96)} 0 0 0 ${round(bx + r * 0.18)},${round(by - r * 0.98)}Z`,
+      fill: ink ? "#d0d0d0" : "#050d16",
+      opacity: ink ? 0.75 : dark ? 0.38 : 0.22,
+    };
+  }
+
+  function cornerBrackets(c) {
+    const out = [];
+    for (let i = 0; i < 4; i++) {
+      const x = i % 2 ? 1387 : 13;
+      const y = i < 2 ? 13 : 947;
+      const sx = i % 2 ? -1 : 1;
+      const sy = i < 2 ? 1 : -1;
+      out.push({
+        x,
+        y,
+        sx,
+        sy,
+        len: 16,
+        d: `M${x} ${y + sy * 16}V${y}H${x + sx * 16}`,
+        stroke: c.trim,
+        width: 1.4,
+        opacity: 0.85,
+      });
+    }
+    return out;
+  }
+
+  function bodyGeometry(c, b) {
     const [bx, by] = b.at;
     const r = b.r;
     const ink = !!c.ink;
     const dark = !!c.dark;
-    const fill = ink ? "#ffffff" : b.tint || (b.kind === "star" ? c.core : b.kind === "ice" ? c.water : b.kind === "gas" ? c.trim : c.dust);
+    const fill = ink
+      ? "#ffffff"
+      : b.tint || (b.kind === "star" ? c.core : b.kind === "ice" ? c.water : b.kind === "gas" ? c.trim : c.dust);
     const rim = ink ? c.pen : dark ? "#f6e8c8" : c.pen;
+    const ring = b.rings || (b.kind === "ringed" ? { rx: r * 2.15, ry: r * 0.62, angle: -18 } : null);
+    const bands =
+      b.kind === "gas" || b.kind === "ringed"
+        ? [-0.42, 0.05, 0.45].map((f) => {
+            const dy = r * f;
+            const hw = Math.sqrt(Math.max(0, r * r - dy * dy)) * 0.94;
+            return {
+              dy,
+              hw,
+              d: `M${round(bx - hw)},${round(by + dy)}Q${round(bx)},${round(by + dy + r * 0.1)} ${round(bx + hw)},${round(by + dy)}`,
+              stroke: ink ? c.pen : c.paper,
+              width: round(Math.max(0.7, r * 0.09)),
+              opacity: ink ? 0.42 : 0.26,
+            };
+          })
+        : [];
+    const crescent = b.kind === "star" ? null : planetCrescent(bx, by, r, c);
+    return { bx, by, r, fill, rim, ring, bands, crescent };
+  }
+
+  function bodySVG(c, b) {
+    const { bx, by, r, fill, rim, ring, bands: bandList, crescent } = bodyGeometry(c, b);
+    const ink = !!c.ink;
+    const dark = !!c.dark;
 
     if (b.kind === "star") {
       const rays = ink
@@ -138,7 +196,6 @@ const AtlasSky = ((base) => {
       );
     }
 
-    const ring = b.rings || (b.kind === "ringed" ? { rx: r * 2.15, ry: r * 0.62, angle: -18 } : null);
     const ringArc = (front) => {
       if (!ring) return "";
       const { rx, ry, angle } = ring;
@@ -152,24 +209,10 @@ const AtlasSky = ((base) => {
       );
     };
 
-    // Limb shading crescent + optional gas-giant latitude bands
-    const bands =
-      b.kind === "gas" || b.kind === "ringed"
-        ? [-0.42, 0.05, 0.45]
-            .map((f) => {
-              const dy = r * f;
-              const hw = Math.sqrt(Math.max(0, r * r - dy * dy)) * 0.94;
-              return path(
-                `M${round(bx - hw)},${round(by + dy)}Q${round(bx)},${round(by + dy + r * 0.1)} ${round(bx + hw)},${round(by + dy)}`,
-                `fill="none" stroke="${ink ? c.pen : c.paper}" stroke-width="${round(Math.max(0.7, r * 0.09))}" opacity="${ink ? 0.42 : 0.26}"`,
-              );
-            })
-            .join("")
-        : "";
-    const shadow = path(
-      `M${round(bx + r * 0.18)},${round(by - r * 0.98)}A${round(r)},${round(r)} 0 0 1 ${round(bx - r * 0.82)},${round(by + r * 0.57)}A${round(r * 0.85)},${round(r * 0.96)} 0 0 0 ${round(bx + r * 0.18)},${round(by - r * 0.98)}Z`,
-      `fill="${ink ? "#d0d0d0" : "#050d16"}" opacity="${ink ? 0.75 : dark ? 0.38 : 0.22}"`,
-    );
+    const bands = bandList
+      .map((bd) => path(bd.d, `fill="none" stroke="${bd.stroke}" stroke-width="${bd.width}" opacity="${bd.opacity}"`))
+      .join("");
+    const shadow = path(crescent.d, `fill="${crescent.fill}" opacity="${crescent.opacity}"`);
 
     return (
       ringArc(false) +
@@ -226,10 +269,18 @@ const AtlasSky = ((base) => {
     return { w, h, cx, ruleInset, titleText, subText, titleSize, titleTrack, subSize, subTrack };
   }
 
-  function galaxy(c, geo, precomputed, data) {
+  function galaxy(c, geo, precomputed, data, opts = {}) {
     const [x, y] = geo.core;
     const { cloud, dark, dust, layers, sky } = c;
     const geom = precomputed || prepare(geo);
+    const disp = opts.displayOpts || opts.display || null;
+    const showTerrain = disp ? disp.terrain !== false : true;
+    const showNetworks = disp ? disp.networks !== false : true;
+    const showGrid = disp ? disp.grid !== false && showNetworks : showNetworks;
+    const showBoundaries = disp ? disp.boundaries !== false : true;
+    const showOrnaments = (disp ? disp.ornaments !== false && disp.ornament !== false : true) && !opts.skipOrnaments;
+    const zoomRatio = opts.zoomRatio ?? 1;
+    const ss = zoomRatio > 1.45 ? 1 / Math.pow(zoomRatio, 0.54) : 1;
 
     const defs =
       "<defs>" +
@@ -245,23 +296,27 @@ const AtlasSky = ((base) => {
     const hasOrbits = geom.orbits && geom.orbits.length > 0;
     const hasStarBody = geom.bodies && geom.bodies.some((b) => b.kind === "star");
 
-    const grid = hasOrbits
-      ? group(
-          `stroke="${dust}" stroke-width=".45" opacity="${dark ? 0.16 : 0.2}" fill="none"`,
-          repeat(24, (i) => path(`M${x} ${y}v1850`, `transform="rotate(${i * 15} ${x} ${y})"`)),
-        )
-      : group(
-          `stroke="${dust}" stroke-width=".5" opacity="${dark ? 0.22 : 0.26}" fill="none"`,
-          repeat(14, (i) => circle(x, y, 70 * (i + 1), i % 2 ? 'stroke-dasharray="2 5"' : 'stroke-dasharray="1 4" opacity=".6"')) +
-            repeat(24, (i) => path(`M${x} ${y}v1650`, `transform="rotate(${i * 15} ${x} ${y})"`)),
-        );
+    const grid =
+      layers.grid && showGrid
+        ? hasOrbits
+          ? group(
+              `stroke="${dust}" stroke-width=".45" opacity="${dark ? 0.16 : 0.2}" fill="none"`,
+              repeat(24, (i) => path(`M${x} ${y}v1850`, `transform="rotate(${i * 15} ${x} ${y})"`)),
+            )
+          : group(
+              `stroke="${dust}" stroke-width=".5" opacity="${dark ? 0.22 : 0.26}" fill="none"`,
+              repeat(14, (i) => circle(x, y, 70 * (i + 1), i % 2 ? 'stroke-dasharray="2 5"' : 'stroke-dasharray="1 4" opacity=".6"')) +
+                repeat(24, (i) => path(`M${x} ${y}v1650`, `transform="rotate(${i * 15} ${x} ${y})"`)),
+            )
+        : "";
 
+    const orbitMaxZ = Math.max(1.6, zoomRatio);
     const orbitLayer =
-      layers.grid && hasOrbits
+      layers.grid && hasOrbits && (showNetworks || showBoundaries)
         ? group(
             'fill="none"',
             geom.orbits
-              .filter((o) => (o.minZoom ?? 1) <= 1.6)
+              .filter((o) => (o.minZoom ?? 1) <= orbitMaxZ && (o.kind === "zone" ? showBoundaries : showNetworks))
               .map((o) => {
                 const [ox, oy] = o.center;
                 if (o.kind === "zone") {
@@ -277,7 +332,7 @@ const AtlasSky = ((base) => {
         : "";
 
     const beltLayer =
-      geom.belts && geom.belts.length
+      showTerrain && geom.belts && geom.belts.length
         ? group(
             'fill="none" stroke-linecap="round"',
             (layers.clouds
@@ -306,47 +361,50 @@ const AtlasSky = ((base) => {
           )
         : "";
 
-    const scatterLayer = layers.scatter
-      ? group(
-          `fill="none" stroke-linecap="round"`,
-          path(dotPath(geom.scatter[0]), `stroke="${dust}" stroke-width=".75" opacity="${dark ? 0.34 : 0.24}"`) +
-            path(dotPath(geom.scatter[1]), `stroke="${dust}" stroke-width="1.25" opacity="${dark ? 0.56 : 0.38}"`) +
-            path(dotPath(geom.scatter[2]), `stroke="${dark ? "#fff1d0" : dust}" stroke-width="1.9" opacity="${dark ? 0.78 : 0.5}"`),
-        )
-      : "";
+    const scatterLayer =
+      layers.scatter && showTerrain
+        ? group(
+            `fill="none" stroke-linecap="round"`,
+            path(dotPath(geom.scatter[0]), `stroke="${dust}" stroke-width=".75" opacity="${dark ? 0.34 : 0.24}"`) +
+              path(dotPath(geom.scatter[1]), `stroke="${dust}" stroke-width="1.25" opacity="${dark ? 0.56 : 0.38}"`) +
+              path(dotPath(geom.scatter[2]), `stroke="${dark ? "#fff1d0" : dust}" stroke-width="1.9" opacity="${dark ? 0.78 : 0.5}"`),
+          )
+        : "";
 
-    // Smooth spline-based galactic arm nebula glow (no blocky circle stamping!).
-    const cloudLayer = layers.clouds
-      ? group(
-          `fill="none" stroke-linecap="round" stroke-linejoin="round"`,
-          geom.armSplines
-            .map(
-              (a) =>
-                path(a.d, `stroke="${cloud}" stroke-width="96" opacity="${dark ? 0.055 : 0.085}"`) +
-                path(a.d, `stroke="${cloud}" stroke-width="48" opacity="${dark ? 0.08 : 0.11}"`) +
-                path(a.d, `stroke="${dark ? "#9fd8de" : cloud}" stroke-width="18" opacity="${dark ? 0.07 : 0.09}"`),
-            )
-            .join(""),
-        )
-      : "";
+    // Smooth spline-based galactic arm nebula glow
+    const cloudLayer =
+      layers.clouds && showTerrain
+        ? group(
+            `fill="none" stroke-linecap="round" stroke-linejoin="round"`,
+            geom.armSplines
+              .map(
+                (a) =>
+                  path(a.d, `stroke="${cloud}" stroke-width="96" opacity="${dark ? 0.055 : 0.085}"`) +
+                  path(a.d, `stroke="${cloud}" stroke-width="48" opacity="${dark ? 0.08 : 0.11}"`) +
+                  path(a.d, `stroke="${dark ? "#9fd8de" : cloud}" stroke-width="18" opacity="${dark ? 0.07 : 0.09}"`),
+              )
+              .join(""),
+          )
+        : "";
 
-    const armLayer = layers.arms
-      ? group(
-          `fill="none" stroke-linecap="round"`,
-          [
-            [geom.armStars[0], dust, ".85", c.ink ? 0.28 : dark ? 0.48 : 0.36],
-            [geom.armStars[1], dark ? "#e8f2ff" : dust, "1.3", c.ink ? 0.38 : dark ? 0.68 : 0.45],
-            [geom.armStars[2], c.ink ? dust : c.core, "1.55", c.ink ? 0.32 : dark ? 0.72 : 0.5],
-            [geom.armStars[3], dark ? "#99d6ff" : c.water, "2.0", c.ink ? 0.42 : dark ? 0.78 : 0.48],
-          ]
-            .filter(([pts]) => pts.length)
-            .map(([pts, col, w, op]) => path(dotPath(pts), `stroke="${col}" stroke-width="${w}" opacity="${op}"`))
-            .join(""),
-        )
-      : "";
+    const armLayer =
+      layers.arms && showTerrain
+        ? group(
+            `fill="none" stroke-linecap="round"`,
+            [
+              [geom.armStars[0], dust, ".85", c.ink ? 0.28 : dark ? 0.48 : 0.36],
+              [geom.armStars[1], dark ? "#e8f2ff" : dust, "1.3", c.ink ? 0.38 : dark ? 0.68 : 0.45],
+              [geom.armStars[2], c.ink ? dust : c.core, "1.55", c.ink ? 0.32 : dark ? 0.72 : 0.5],
+              [geom.armStars[3], dark ? "#99d6ff" : c.water, "2.0", c.ink ? 0.42 : dark ? 0.78 : 0.48],
+            ]
+              .filter(([pts]) => pts.length)
+              .map(([pts, col, w, op]) => path(dotPath(pts), `stroke="${col}" stroke-width="${w}" opacity="${op}"`))
+              .join(""),
+          )
+        : "";
 
     const disk =
-      layers.core && !hasStarBody
+      layers.core && !hasStarBody && showTerrain
         ? group(
             "",
             circle(x, y, 185, 'fill="url(#coreOuter)"') +
@@ -362,21 +420,43 @@ const AtlasSky = ((base) => {
         ? group("", geom.bodies.map((b) => bodySVG(c, b)).join(""))
         : "";
 
-    // Sleek astronomical frame & title plaque (so star charts have a refined cartographic identity!).
-    const frame = layers.frame
-      ? group(
-          `fill="none" stroke="${c.pen}"`,
-          rect(8, 8, 1384, 944, 'stroke-width="1.4" opacity=".65"') +
-            rect(13, 13, 1374, 934, 'stroke-width=".55" opacity=".35"') +
-            repeat(4, (i) => {
-              const tx = i % 2 ? 1387 : 13, ty = i < 2 ? 13 : 947;
-              const sx = i % 2 ? -1 : 1, sy = i < 2 ? 1 : -1;
-              return path(`M${tx} ${ty + sy * 16}V${ty}H${tx + sx * 16}`, `stroke="${c.trim}" stroke-width="1.4" opacity=".85"`);
-            }),
-        )
-      : "";
+    // Galactic hyperlanes & frontier corridors (matches Canvas2D atlas/canvas.js:1317-1341)
+    let laneLayer = "";
+    if (showNetworks && geom.laneGeoms?.length) {
+      let laneBody = "";
+      for (let li = 0; li < geom.laneGeoms.length; li++) {
+        const lane = geom.laneGeoms[li];
+        const minZ = lane.minZoom ?? 1.45;
+        const isMain = lane.kind === "hyperlane";
+        const fade =
+          zoomRatio < minZ
+            ? isMain
+              ? 0.36
+              : 0.24
+            : Math.min(0.85, (isMain ? 0.36 : 0.28) + (zoomRatio - minZ) * 0.65);
+        const stroke = isMain ? c.trim : c.water;
+        const w = round((isMain ? 1.25 : 0.85) * ss);
+        const dash = isMain ? `${round(7 * ss)} ${round(4 * ss)}` : `${round(3 * ss)} ${round(4.2 * ss)}`;
+        const op = round(fade * (dark ? 0.78 : 0.62));
+        laneBody += path(lane.d, `stroke="${stroke}" stroke-width="${w}" stroke-dasharray="${dash}" opacity="${op}"`);
+      }
+      if (laneBody) laneLayer = group('fill="none" stroke-linecap="round" stroke-linejoin="round"', laneBody);
+    }
 
-    const m = layers.frame && data && data.name ? plaqueMetrics(data) : null;
+    // Sleek astronomical frame & title plaque
+    const frame =
+      layers.frame && showOrnaments
+        ? group(
+            `fill="none" stroke="${c.pen}"`,
+            rect(8, 8, 1384, 944, 'stroke-width="1.4" opacity=".65"') +
+              rect(13, 13, 1374, 934, 'stroke-width=".55" opacity=".35"') +
+              cornerBrackets(c)
+                .map((b) => path(b.d, `stroke="${b.stroke}" stroke-width="${b.width}" opacity="${b.opacity}"`))
+                .join(""),
+          )
+        : "";
+
+    const m = layers.frame && showOrnaments && data && data.name ? plaqueMetrics(data) : null;
     const plaque = m
       ? group(
           `transform="translate(26 24)"`,
@@ -387,11 +467,28 @@ const AtlasSky = ((base) => {
         )
       : "";
 
-    return defs + rect(...world, 'fill="url(#skyBg)"') + (layers.grid ? grid : "") + orbitLayer + scatterLayer + beltLayer + cloudLayer + armLayer + disk + bodyLayer + frame + plaque;
+    return (
+      defs +
+      rect(...world, 'fill="url(#skyBg)"') +
+      grid +
+      orbitLayer +
+      scatterLayer +
+      beltLayer +
+      cloudLayer +
+      armLayer +
+      disk +
+      bodyLayer +
+      laneLayer +
+      frame +
+      plaque
+    );
   }
 
   galaxy.prepare = prepare;
   galaxy.plaqueMetrics = plaqueMetrics;
+  galaxy.cornerBrackets = cornerBrackets;
+  galaxy.planetCrescent = planetCrescent;
+  galaxy.bodyGeometry = bodyGeometry;
   return galaxy;
 })(typeof module !== "undefined" ? require("./base") : AtlasBase);
 if (typeof module !== "undefined") module.exports = AtlasSky;

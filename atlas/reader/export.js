@@ -1,0 +1,260 @@
+// SVG & high-resolution PNG export modal with displayOpts parity, HD relief upgrade, and WebKit-safe tiling.
+((MR) => {
+  const { map, trips, renderer, world, $, clamp, number, option, urlFor } = MR;
+
+  function initExportFormats() {
+    const sizes = MR.sizes || [8400];
+    $("format").innerHTML =
+      option("svg", "SVG · scalable, " + number(sizes[0]) + " px long edge") +
+      sizes.map((size) => option(size, "PNG · " + number(size) + " px long edge")).join("");
+  }
+
+  function crop() {
+    const [, , w, h] = world;
+    const leftPx = MR.drawerInsetLeft();
+    const a = clamp((leftPx - MR.x) / MR.scale, 0, w);
+    const b = clamp(-MR.y / MR.scale, 0, h);
+    const right = clamp((MR.viewW - MR.x) / MR.scale, 0, w);
+    const bottom = clamp((MR.viewH - MR.y) / MR.scale, 0, h);
+    return [a, b, Math.max(1, right - a), Math.max(1, bottom - b)];
+  }
+
+  async function pngFromSVG(svg) {
+    const url = urlFor(svg);
+    const img = new Image();
+    let canvas = null;
+    try {
+      img.src = url;
+      await img.decode();
+      canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas 2D context unavailable");
+      ctx.drawImage(img, 0, 0);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+      if (!blob) throw new Error("No PNG produced");
+      return URL.createObjectURL(blob);
+    } finally {
+      if (canvas) {
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  async function fetchBlobAsDataURI(url) {
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error("Relief fetch HTTP " + resp.status);
+    const blob = await resp.blob();
+    return await new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(fr.result);
+      fr.onerror = () => reject(fr.error || new Error("Could not read relief blob"));
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  async function resolveReliefDataURI(worldObj, { preferHd = false } = {}) {
+    if (preferHd && worldObj._reliefHdUrl) {
+      try {
+        return await fetchBlobAsDataURI(worldObj._reliefHdUrl);
+      } catch {
+        // Gracefully fall back to standard relief if HD asset is unavailable/offline
+      }
+    }
+    if (worldObj.relief) return worldObj.relief;
+    if (!worldObj._reliefUrl) return null;
+    try {
+      return await fetchBlobAsDataURI(worldObj._reliefUrl);
+    } catch {
+      return null;
+    }
+  }
+
+  async function runTiledPng(exportData, styleId, opts) {
+    const res = await renderer.exportTiledPNG(exportData, styleId, opts);
+    if (!res) throw new Error("Tiled PNG produced no output");
+    if (typeof res === "string") return { href: res, capped: false };
+    if (res instanceof Blob) return { href: URL.createObjectURL(res), capped: false };
+    if (res.blob instanceof Blob) {
+      return { href: URL.createObjectURL(res.blob), capped: Boolean(res.capped), width: res.width, height: res.height };
+    }
+    if (typeof res.toBlob === "function") {
+      try {
+        const blob = await new Promise((resolve) => res.toBlob(resolve, "image/png"));
+        if (!blob) throw new Error("No PNG produced");
+        return { href: URL.createObjectURL(blob), capped: false };
+      } finally {
+        res.width = 0;
+        res.height = 0;
+      }
+    }
+    throw new Error("Unsupported tiled PNG result");
+  }
+
+  function isSafariOrIOS() {
+    const ua = navigator.userAgent || "";
+    return /iP(ad|hone|od)/.test(ua) || (/AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua));
+  }
+
+  function exportGrainDataURI() {
+    if (MR.shared.grain) return MR.shared.grain;
+    if (typeof renderer.getGrainDataURL === "function") {
+      try {
+        return renderer.getGrainDataURL() || "";
+      } catch {}
+    }
+    if (typeof renderer.getGrainCanvas === "function") {
+      try {
+        return renderer.getGrainCanvas().toDataURL("image/png") || "";
+      } catch {}
+    }
+    return "";
+  }
+
+  function bindExportEvents() {
+    $("guide").onclick = () => {
+      MR.closePopovers(false);
+      $("info").showModal();
+    };
+    document.querySelectorAll(".close").forEach((b) => (b.onclick = () => b.closest("dialog").close()));
+
+    $("export").onclick = () => {
+      MR.closePopovers(false);
+      $("status").textContent = "";
+      $("partial").hidden = MR.current < 0;
+      $("scope").value = "part";
+      const visRoutes = MR.visibleRoutes(true);
+      $("description").textContent = [
+        map.stylesFor(MR.data)[MR.style],
+        MR.mergedCatalog?.title,
+        ...visRoutes.map((r) => r.name),
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      $("framing").innerHTML =
+        (MR.activeRegion ? option("region", MR.activeRegion) : "") +
+        (visRoutes.length ? option("journey", "Full journey") : "") +
+        option("world", $("regions").hidden ? "Full map" : "All regions") +
+        option("view", "Current view");
+      $("save").showModal();
+    };
+
+    $("saveFile").onclick = async () => {
+      const format = $("format").value;
+      const mode = $("framing").value;
+      const partial = MR.current >= 0 && $("scope").value === "part";
+      const selected = MR.visibleRoutes(!partial);
+      const selectedKeys = trips.keys(selected);
+      const box = {
+        region: MR.frame,
+        journey: selected.length ? trips.bounds(MR.data, selected) : world,
+        world,
+        view: crop(),
+      }[mode];
+      const subject = mode === "region" ? MR.activeRegion : mode === "view" ? "Detail" : "";
+      const title =
+        [MR.mergedCatalog?.title, subject, partial ? "Stop " + (MR.current + 1) : ""].filter(Boolean).join(" · ") ||
+        MR.data.name;
+      const filename = [MR.atlasData.title, title, ...selected.map((r) => r.name), map.stylesFor(MR.data)[MR.style]]
+        .join("-")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-");
+      const targetSize = Number(format) || MR.sizes[0];
+      const wantsHd = format === "svg" || targetSize >= 4800;
+
+      $("saveFile").disabled = true;
+      $("status").textContent = "Rendering map…";
+      try {
+        const grain = exportGrainDataURI();
+        const exportData = { ...MR.data, assets: { ...MR.shared, grain } };
+        const styleObj = MR.data.styles[MR.style];
+        if (styleObj.usesRelief && MR.displayOpts.terrain && (exportData._reliefHdUrl || (!exportData.relief && exportData._reliefUrl))) {
+          if (wantsHd && exportData._reliefHdUrl) $("status").textContent = "Loading high-resolution relief…";
+          const relUri = await resolveReliefDataURI(exportData, { preferHd: wantsHd });
+          if (relUri) exportData.relief = relUri;
+          $("status").textContent = "Rendering map…";
+        }
+
+        let href;
+        let tiledMeta = null;
+        const canTiled = typeof renderer.exportTiledPNG === "function";
+        const preferTiled = format !== "svg" && canTiled && isSafariOrIOS() && targetSize > 4096;
+
+        if (preferTiled) {
+          let reliefImg = MR.activeRelief.worldId === MR.data.id ? MR.activeRelief.bitmap : null;
+          if (styleObj.usesRelief && MR.displayOpts.terrain && wantsHd && MR.data._reliefHdUrl && !MR.activeRelief.isHd) {
+            reliefImg = (await MR.ensureReliefBitmap(MR.data, { hd: true })) || reliefImg;
+          }
+          try {
+            tiledMeta = await runTiledPng(exportData, MR.style, {
+              box,
+              size: targetSize,
+              longEdge: targetSize,
+              title,
+              routes: selected,
+              allNames: selectedKeys,
+              displayOpts: MR.displayOpts,
+              reliefImg,
+            });
+            href = tiledMeta.href;
+          } catch {
+            const p = map.plate(exportData, MR.style, { displayOpts: MR.displayOpts });
+            const svg = trips.sheet(exportData, p, box, title, selected, targetSize, selectedKeys, {
+              displayOpts: MR.displayOpts,
+            });
+            href = await pngFromSVG(svg);
+          }
+        } else {
+          const p = map.plate(exportData, MR.style, { displayOpts: MR.displayOpts });
+          const svg = trips.sheet(exportData, p, box, title, selected, targetSize, selectedKeys, {
+            displayOpts: MR.displayOpts,
+          });
+          if (format === "svg") {
+            href = urlFor(svg);
+          } else {
+            try {
+              href = await pngFromSVG(svg);
+            } catch (pngErr) {
+              if (!canTiled) throw pngErr;
+              const reliefImg = MR.activeRelief.worldId === MR.data.id ? MR.activeRelief.bitmap : null;
+              tiledMeta = await runTiledPng(exportData, MR.style, {
+                box,
+                size: targetSize,
+                longEdge: targetSize,
+                title,
+                routes: selected,
+                allNames: selectedKeys,
+                displayOpts: MR.displayOpts,
+                reliefImg,
+              });
+              href = tiledMeta.href;
+            }
+          }
+        }
+
+        const a = document.createElement("a");
+        a.href = href;
+        a.download = filename + "." + (format === "svg" ? "svg" : "png");
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+        $("status").textContent =
+          tiledMeta?.capped && tiledMeta.width && tiledMeta.height
+            ? `Download started (adjusted to ${tiledMeta.width}×${tiledMeta.height} px for this device).`
+            : "Download started.";
+      } catch (error) {
+        console.error(error);
+        $("status").textContent = "This browser could not render the image. Try SVG or a smaller PNG.";
+      } finally {
+        $("saveFile").disabled = false;
+      }
+    };
+  }
+
+  MR.initExportFormats = initExportFormats;
+  MR.crop = crop;
+  MR.resolveReliefDataURI = resolveReliefDataURI;
+  MR.bindExportEvents = bindExportEvents;
+})(_MR);

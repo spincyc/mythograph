@@ -1,11 +1,14 @@
 const AtlasTerrain = ((base) => {
   const {
     boundaryCurve,
+    buildEdgeIndex,
+    buildPolyMask,
     catmullRomCubics,
-    closestOnPoly,
+    closestOnEdgeIndex,
     contains,
     cubicsToPath,
     group,
+    maskTest,
     organicPoints,
     panelCells,
     path,
@@ -21,45 +24,32 @@ const AtlasTerrain = ((base) => {
     world,
   } = base;
 
-  function insideAny(polys, boxes, x, y) {
-    for (let i = 0; i < polys.length; i++) {
-      if (contains(polys[i], x, y, boxes[i])) return true;
+  function snapEndpoint(pt, prev, coastEdgeIdx, lakeEdgeIdx, edgeOut) {
+    let bestDist = Infinity, bestX = 0, bestY = 0, bestPush = 0;
+    if (coastEdgeIdx && closestOnEdgeIndex(coastEdgeIdx, pt[0], pt[1], 13, edgeOut)) {
+      bestDist = Math.sqrt(edgeOut.d2);
+      bestX = edgeOut.qx;
+      bestY = edgeOut.qy;
+      bestPush = 2.5;
     }
-    return false;
-  }
-
-  function nearAnyPoly(polys, boxes, x, y, margin) {
-    for (let i = 0; i < polys.length; i++) {
-      const b = boxes[i];
-      if (x < b[0] - margin || x > b[2] + margin || y < b[1] - margin || y > b[3] + margin) continue;
-      if (closestOnPoly(polys[i], x, y, true).dist <= margin) return true;
+    if (lakeEdgeIdx && closestOnEdgeIndex(lakeEdgeIdx, pt[0], pt[1], 9, edgeOut)) {
+      const d = Math.sqrt(edgeOut.d2);
+      if (d < bestDist) {
+        bestDist = d;
+        bestX = edgeOut.qx;
+        bestY = edgeOut.qy;
+        bestPush = 1.5;
+      }
     }
-    return false;
-  }
-
-  function snapEndpoint(pt, prev, coastPolys, coastBoxes, lakePolys, lakeBoxes) {
-    let best = null;
-    for (let i = 0; i < coastPolys.length; i++) {
-      const b = coastBoxes[i];
-      if (pt[0] < b[0] - 14 || pt[0] > b[2] + 14 || pt[1] < b[1] - 14 || pt[1] > b[3] + 14) continue;
-      const hit = closestOnPoly(coastPolys[i], pt[0], pt[1], true);
-      if (hit.dist <= 13 && (!best || hit.dist < best.dist)) best = { ...hit, push: 2.5 };
-    }
-    for (let i = 0; i < lakePolys.length; i++) {
-      const b = lakeBoxes[i];
-      if (pt[0] < b[0] - 10 || pt[0] > b[2] + 10 || pt[1] < b[1] - 10 || pt[1] > b[3] + 10) continue;
-      const hit = closestOnPoly(lakePolys[i], pt[0], pt[1], true);
-      if (hit.dist <= 9 && (!best || hit.dist < best.dist)) best = { ...hit, push: 1.5 };
-    }
-    if (!best) return null;
-    const dx = best.x - pt[0], dy = best.y - pt[1];
+    if (bestDist === Infinity) return null;
+    const dx = bestX - pt[0], dy = bestY - pt[1];
     const d = Math.hypot(dx, dy);
     if (d < 0.25) {
       const vx = pt[0] - prev[0], vy = pt[1] - prev[1];
       const vl = Math.hypot(vx, vy) || 1;
-      return [pt[0] + (vx / vl) * best.push, pt[1] + (vy / vl) * best.push];
+      return [pt[0] + (vx / vl) * bestPush, pt[1] + (vy / vl) * bestPush];
     }
-    return [best.x + (dx / d) * best.push, best.y + (dy / d) * best.push];
+    return [bestX + (dx / d) * bestPush, bestY + (dy / d) * bestPush];
   }
 
   function polyLength(pts) {
@@ -97,13 +87,244 @@ const AtlasTerrain = ((base) => {
     return parts.map((p) => (p.length >= 2 ? p : null));
   }
 
+  function mergeSortedByY(arrays) {
+    const nonEmpty = arrays.filter((a) => a && a.length);
+    if (!nonEmpty.length) return [];
+    if (nonEmpty.length === 1) return nonEmpty[0];
+    let acc = nonEmpty[0];
+    for (let k = 1; k < nonEmpty.length; k++) {
+      const b = nonEmpty[k];
+      const out = new Array(acc.length + b.length);
+      let i = 0, j = 0, o = 0;
+      while (i < acc.length && j < b.length) {
+        out[o++] = acc[i][1] <= b[j][1] ? acc[i++] : b[j++];
+      }
+      while (i < acc.length) out[o++] = acc[i++];
+      while (j < b.length) out[o++] = b[j++];
+      acc = out;
+    }
+    return acc;
+  }
+
+  function hasBboxOverlap(boxes, idx) {
+    const b = boxes[idx];
+    for (let j = 0; j < boxes.length; j++) {
+      if (j === idx) continue;
+      const o = boxes[j];
+      if (b[0] <= o[2] && b[2] >= o[0] && b[1] <= o[3] && b[3] >= o[1]) return true;
+    }
+    return false;
+  }
+
+  // Generate one deterministic LOD tier of mountain peaks with O(1) bitmask + local edge-index lake clearance.
+  function generatePeaksLod(ridges, scale, lod, hasCoast, coastMask, lakeMask, lakeEdgeIdx, edgeOut) {
+    const seed = lod === 0 ? 70 : lod === 1 ? 701 : 702;
+    const peakRand = random(seed);
+    const out = [];
+    const lakePeakClear = 10.5 * scale;
+
+    function pushPeak(px, py, sz, kind) {
+      if (hasCoast && !maskTest(coastMask, px, py)) return;
+      if (lakeMask) {
+        if (maskTest(lakeMask, px, py)) return;
+        if (maskTest(lakeMask, px, py - 14 * sz)) return;
+        if (closestOnEdgeIndex(lakeEdgeIdx, px, py, lakePeakClear, edgeOut)) return;
+      }
+      out.push([px, py, sz, kind, lod]);
+    }
+
+    const sqrtScale = Math.sqrt(scale);
+    for (let ri = 0; ri < ridges.length; ri++) {
+      const ridge = ridges[ri];
+      for (let i = 1; i < ridge.length; i++) {
+        const a = ridge[i - 1][0], b = ridge[i - 1][1];
+        const dx = ridge[i][0] - a, dy = ridge[i][1] - b;
+        const len = Math.hypot(dx, dy);
+        if (len < 1e-4) continue;
+        const invLen = 1 / len;
+        const nx = -dy * invLen, ny = dx * invLen;
+        const tx = dx * invLen, ty = dy * invLen;
+        const vert = Math.abs(dy) * invLen;
+        const latBoost = 1 + 0.42 * vert;
+        const spaceBoost = 1 + 0.36 * vert;
+
+        if (lod === 0) {
+          // LOD 0: Primary alpine spine + flanking foothills
+          const spacing0 = Math.max(7.8, 10.8 * sqrtScale) * spaceBoost;
+          const count0 = Math.max(1, Math.ceil(len / spacing0));
+          for (let j = 0; j < count0; j++) {
+            const t = (j + 0.28 + peakRand() * 0.44) / count0;
+            const bx = a + dx * t, by = b + dy * t;
+            const spineJitter = ((j % 2 === 0 ? 1 : -1) * 3.8 * vert + (peakRand() - 0.5) * 4.8 * latBoost) * scale;
+            for (let rIdx = 0; rIdx < 3; rIdx++) {
+              const row = rIdx - 1;
+              const flank = row !== 0;
+              const lat = (row * 10.8 * latBoost + (flank ? (peakRand() - 0.5) * 6.0 * latBoost : spineJitter)) * scale;
+              const along = (peakRand() - 0.5) * 6.2 * scale;
+              const sz = (0.72 + 0.48 * peakRand()) * (flank ? 0.55 : 1.0) * scale;
+              const kind = flank ? 6 + Math.floor(peakRand() * 2) : Math.floor(peakRand() * 6);
+              pushPeak(bx + nx * lat + tx * along, by + ny * lat + ty * along, sz, kind);
+            }
+          }
+        } else if (lod === 1) {
+          // LOD 1: Regional interstitial peaks & outer spurs (revealed smoothly at zoom >= 1.6x)
+          const spacing1 = Math.max(5.5, 7.5 * sqrtScale) * spaceBoost;
+          const count1 = Math.max(1, Math.ceil(len / spacing1));
+          const rows1 = [-1.45, -0.45, 0.45, 1.45];
+          for (let j = 0; j < count1; j++) {
+            const t = (j + 0.15 + peakRand() * 0.7) / count1;
+            const bx = a + dx * t, by = b + dy * t;
+            for (let rIdx = 0; rIdx < 4; rIdx++) {
+              const row = rows1[rIdx];
+              const outer = Math.abs(row) > 1;
+              const lat = (row * 10.4 * latBoost + (peakRand() - 0.5) * 4.8 * latBoost) * scale;
+              const along = (peakRand() - 0.5) * 4.4 * scale;
+              const sz = (outer ? 0.48 : 0.72) * (0.8 + 0.38 * peakRand()) * scale;
+              const kind = outer ? 6 + Math.floor(peakRand() * 2) : Math.floor(peakRand() * 6);
+              pushPeak(bx + nx * lat + tx * along, by + ny * lat + ty * along, sz, kind);
+            }
+          }
+        } else {
+          // LOD 2: Local close-up micro-crags & fine valley ridges (revealed at zoom >= 3.2x)
+          const spacing2 = Math.max(4.2, 5.8 * sqrtScale) * spaceBoost;
+          const count2 = Math.max(1, Math.ceil(len / spacing2));
+          for (let j = 0; j < count2; j++) {
+            const t = (j + peakRand()) / count2;
+            const bx = a + dx * t, by = b + dy * t;
+            const lat = (peakRand() - 0.5) * 28 * latBoost * scale;
+            const sz = (0.42 + 0.35 * peakRand()) * scale;
+            const kind = Math.abs(lat) > 9 * scale ? 6 + Math.floor(peakRand() * 2) : Math.floor(peakRand() * 6);
+            pushPeak(bx + nx * lat, by + ny * lat, sz, kind);
+          }
+        }
+      }
+    }
+    out.sort((a, b) => a[1] - b[1]);
+    return out;
+  }
+
+  function clearMaskRows(mask, box, w = 1400, h = 960) {
+    const y0 = Math.max(0, Math.floor(box[1]));
+    const y1 = Math.min(h - 1, Math.ceil(box[3]));
+    if (y0 > y1) return;
+    const b0 = (y0 * w) >>> 3;
+    const b1 = Math.min(mask.length, (((y1 + 1) * w + 7) >>> 3));
+    mask.fill(0, b0, b1);
+  }
+
+  // Generate one deterministic LOD tier of woodland trees using O(1) bitmask checks.
+  function generateTreesLod(forestPolys, forestBoxes, scale, lod, hasCoast, coastMask, lakeMask, lakeEdgeIdx, forestMask, edgeOut) {
+    if (!forestPolys.length) return [];
+    const treeRand = random(lod === 0 ? 3803 : 3804);
+    const treeMult = Math.sqrt(scale);
+    const stepX = Math.max(5.5, 7.2 * treeMult);
+    const stepY = Math.max(4.8, 6.2 * treeMult);
+    const lakeTreeClear = 4.5 * scale;
+    const out = [];
+    let singleMask = null;
+    const singleWrap = [null];
+
+    for (let fi = 0; fi < forestPolys.length; fi++) {
+      const poly = forestPolys[fi], box = forestBoxes[fi];
+      const overlaps = forestBoxes.length > 1 && hasBboxOverlap(forestBoxes, fi);
+      let activeMask = forestMask;
+      if (overlaps) {
+        if (!singleMask) singleMask = new Uint8Array(Math.ceil((1400 * 960) / 8));
+        else clearMaskRows(singleMask, box);
+        singleWrap[0] = poly;
+        buildPolyMask(singleWrap, 1400, 960, singleMask);
+        activeMask = singleMask;
+      }
+      for (let y = box[1]; y < box[3]; y += stepY) {
+        for (let x = box[0]; x < box[2]; x += stepX) {
+          if (lod === 0) {
+            const tx = x + treeRand() * stepX * 1.1;
+            const ty = y + treeRand() * stepY * 0.92;
+            if (treeRand() >= 0.14) {
+              const sz = (0.48 + treeRand() * 0.5) * treeMult;
+              const kind = Math.floor(treeRand() * 8);
+              if (!maskTest(activeMask, tx, ty)) continue;
+              if (hasCoast && !maskTest(coastMask, tx, ty)) continue;
+              if (lakeMask && (maskTest(lakeMask, tx, ty) || closestOnEdgeIndex(lakeEdgeIdx, tx, ty, lakeTreeClear, edgeOut))) continue;
+              out.push([tx, ty, sz, kind, 0]);
+            }
+          } else {
+            if (treeRand() < 0.65) {
+              const ux = x + (0.45 + treeRand() * 0.8) * stepX;
+              const uy = y + (0.45 + treeRand() * 0.8) * stepY;
+              const sz = (0.4 + treeRand() * 0.42) * treeMult;
+              const kind = Math.floor(treeRand() * 8);
+              if (!maskTest(activeMask, ux, uy)) continue;
+              if (hasCoast && !maskTest(coastMask, ux, uy)) continue;
+              if (lakeMask && (maskTest(lakeMask, ux, uy) || closestOnEdgeIndex(lakeEdgeIdx, ux, uy, lakeTreeClear, edgeOut))) continue;
+              out.push([ux, uy, sz, kind, 1]);
+            }
+          }
+        }
+      }
+      if (overlaps) clearMaskRows(singleMask, box);
+    }
+    out.sort((a, b) => a[1] - b[1]);
+    return out;
+  }
+
+  function populateLod(geom, targetLod, lakeMask, lakeEdgeIdx, forestMask, edgeOut) {
+    const input = geom._lodInput;
+    if (!input) return geom;
+    const { ridges, scale, survey } = input;
+    const cur = geom._maxLod ?? 0;
+
+    if (cur < 1 && targetLod >= 1) {
+      geom.peaksByLod[1] = generatePeaksLod(ridges, scale, 1, geom.hasCoast, geom._landMask, lakeMask, lakeEdgeIdx, edgeOut);
+      if (!survey && geom.forestPolys.length) {
+        geom.treesByLod[1] = generateTreesLod(
+          geom.forestPolys,
+          geom.forestBoxes,
+          scale,
+          1,
+          geom.hasCoast,
+          geom._landMask,
+          lakeMask,
+          lakeEdgeIdx,
+          forestMask,
+          edgeOut,
+        );
+      }
+    }
+    if (cur < 2 && targetLod >= 2) {
+      geom.peaksByLod[2] = generatePeaksLod(ridges, scale, 2, geom.hasCoast, geom._landMask, lakeMask, lakeEdgeIdx, edgeOut);
+    }
+
+    geom._maxLod = Math.max(cur, targetLod);
+    geom.peaks = mergeSortedByY(geom.peaksByLod);
+    geom.trees = mergeSortedByY(geom.treesByLod);
+    if (geom._maxLod >= 2) delete geom._lodInput;
+    return geom;
+  }
+
+  // Lazily materialize LOD 1/2 peaks & LOD 1 trees on first zoom-in (no-op when already populated).
+  function ensureLod(geom, targetLod = 2) {
+    if (!geom || !geom._lodInput) return geom;
+    const clamped = Math.min(2, Math.max(0, targetLod | 0));
+    if ((geom._maxLod ?? 2) >= clamped) return geom;
+    const lakeMask = geom.lakePolys?.length ? buildPolyMask(geom.lakePolys) : null;
+    const lakeEdgeIdx = geom.lakePolys?.length ? buildEdgeIndex(geom.lakePolys, 32) : null;
+    const needTrees = (geom._maxLod ?? 0) < 1 && clamped >= 1 && !geom.survey && geom.forestPolys?.length;
+    const forestMask = needTrees ? buildPolyMask(geom.forestPolys) : null;
+    const edgeOut = { d2: 0, qx: 0, qy: 0, t: 0 };
+    return populateLod(geom, clamped, lakeMask, lakeEdgeIdx, forestMask, edgeOut);
+  }
+
   // Precompute all deterministic organic terrain geometry & multi-LOD detail tiers once per world.
-  // Shared identically by SVG export and live scale-adaptive Canvas2D renderer.
-  function prepare(data) {
+  // Uses 1-bit scanline masks + local edge spatial index for ~50-100× faster preparation.
+  // Supports { maxLod: 0 } to defer LOD 1/2 peaks & LOD 1 trees until zoom-in via ensureLod(geom, maxLod).
+  function prepare(data, options = {}) {
     const { land, geography: geo } = data;
+    const targetLod = Math.min(2, Math.max(0, options.maxLod ?? 2));
     const hasCoast = land.coast.length > 0;
     const coastRand = random(7346);
     const cells = panelCells(geo.panels);
+    const edgeOut = { d2: 0, qx: 0, qy: 0, t: 0 };
 
     function clampToPanel(pts, rawPoly) {
       if (!cells || !rawPoly.length) return pts;
@@ -130,19 +351,23 @@ const AtlasTerrain = ((base) => {
     const coastPath = hasCoast
       ? coastPolys.map((p) => (survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("")
       : "M-100,-100H1500V1060H-100Z";
+    const coastMask = hasCoast ? buildPolyMask(coastPolys) : null;
+    const coastEdgeIdx = hasCoast ? buildEdgeIndex(coastPolys, 32) : null;
 
     const lakeRand = random(5113);
     const lakePolys = survey ? land.lakes : land.lakes.map((p) => organicPoints(p, lakeRand, 0.24, true, 3.0, "lake"));
     const lakeBoxes = lakePolys.map(polyBox);
     const lakePath = lakePolys.map((p) => (survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("");
+    const lakeMask = lakePolys.length ? buildPolyMask(lakePolys) : null;
+    const lakeEdgeIdx = lakePolys.length ? buildEdgeIndex(lakePolys, 32) : null;
 
     const riverRand = random(6197);
     const riverGeoms = land.rivers.map((raw) => {
       const pts = survey ? raw.slice() : organicPoints(raw, riverRand, 0.17, false, 3.2, "river");
       if (!survey && pts.length >= 2 && hasCoast) {
         const end = pts[pts.length - 1], prev = pts[pts.length - 2];
-        if (insideAny(coastPolys, coastBoxes, end[0], end[1])) {
-          const snapped = snapEndpoint(end, prev, coastPolys, coastBoxes, lakePolys, lakeBoxes);
+        if (maskTest(coastMask, end[0], end[1])) {
+          const snapped = snapEndpoint(end, prev, coastEdgeIdx, lakeEdgeIdx, edgeOut);
           if (snapped) pts.push(snapped);
         }
       }
@@ -154,6 +379,10 @@ const AtlasTerrain = ((base) => {
     const forestRand = random(37);
     const forestPolys = survey ? land.forests : land.forests.map((p) => organicPoints(p, forestRand, 0.34, true, 3.4, "forest"));
     const forestBoxes = forestPolys.map(polyBox);
+    const forestPath = forestPolys.length
+      ? forestPolys.map((p) => (survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("")
+      : "";
+    const forestMask = forestPolys.length ? buildPolyMask(forestPolys) : null;
 
     const desertRand = random(8819);
     const desertPolys = (land.deserts || []).map((p) =>
@@ -161,6 +390,7 @@ const AtlasTerrain = ((base) => {
     );
     const desertBoxes = desertPolys.map(polyBox);
     const desertPath = desertPolys.map((p) => (survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("");
+    const desertMask = desertPolys.length ? buildPolyMask(desertPolys) : null;
 
     const marshRand = random(9127);
     const marshPolys = (land.marshes || []).map((p) =>
@@ -168,6 +398,7 @@ const AtlasTerrain = ((base) => {
     );
     const marshBoxes = marshPolys.map(polyBox);
     const marshPath = marshPolys.map((p) => (survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("");
+    const marshMask = marshPolys.length ? buildPolyMask(marshPolys) : null;
 
     const blockGeoms = (land.blocks || []).map((b) => ({
       ...b,
@@ -212,231 +443,151 @@ const AtlasTerrain = ((base) => {
       };
     });
 
-    // Multi-LOD normal-oriented mountain ranges with strict lake clearance!
-    // Each peak: [x, y, size, kind, lod] where lod 0 = overview, 1 = regional zoom, 2 = local close-up.
     const scale = geo.symbolScale || 1;
-    const peakRand = random(70);
-    const peaks = [];
-    const lakePeakClear = 10.5 * scale;
+    const sqrtScale = Math.sqrt(scale);
 
-    function pushPeak(px, py, sz, kind, lod) {
-      if (hasCoast && !insideAny(coastPolys, coastBoxes, px, py)) return;
-      // Reject peaks whose base OR summit overlaps or crowds any lake polygon (fixes Tarbesh!).
-      if (insideAny(lakePolys, lakeBoxes, px, py)) return;
-      if (insideAny(lakePolys, lakeBoxes, px, py - 14 * sz)) return;
-      if (nearAnyPoly(lakePolys, lakeBoxes, px, py, lakePeakClear)) return;
-      peaks.push([px, py, sz, kind, lod]);
-    }
+    // LOD 0 peaks (primary spine + flanking foothills); LOD 1/2 populated immediately if targetLod > 0 or lazily via ensureLod().
+    const peaksLod0 = generatePeaksLod(land.ridges, scale, 0, hasCoast, coastMask, lakeMask, lakeEdgeIdx, edgeOut);
 
-    for (const ridge of land.ridges) {
-      for (let i = 1; i < ridge.length; i++) {
-        const [a, b] = ridge[i - 1];
-        const dx = ridge[i][0] - a, dy = ridge[i][1] - b;
-        const len = Math.hypot(dx, dy);
-        if (len < 1e-4) continue;
-        const nx = -dy / len, ny = dx / len;
-        const tx = dx / len, ty = dy / len;
-        // Break vertical N-S pancake/zipper artifacts by widening scatter & spacing along steep vertical segments.
-        const vert = Math.abs(dy) / len;
-        const latBoost = 1 + 0.42 * vert;
-        const spaceBoost = 1 + 0.36 * vert;
-
-        // LOD 0: Primary alpine spine + flanking foothills
-        const spacing0 = Math.max(7.8, 10.8 * Math.sqrt(scale)) * spaceBoost;
-        const count0 = Math.max(1, Math.ceil(len / spacing0));
-        for (let j = 0; j < count0; j++) {
-          const t = (j + 0.28 + peakRand() * 0.44) / count0;
-          const bx = a + dx * t, by = b + dy * t;
-          const spineJitter = ((j % 2 === 0 ? 1 : -1) * 3.8 * vert + (peakRand() - 0.5) * 4.8 * latBoost) * scale;
-          for (const row of [-1, 0, 1]) {
-            const flank = row !== 0;
-            const lat = (row * 10.8 * latBoost + (flank ? (peakRand() - 0.5) * 6.0 * latBoost : spineJitter)) * scale;
-            const along = (peakRand() - 0.5) * 6.2 * scale;
-            const sz = (0.72 + 0.48 * peakRand()) * (flank ? 0.55 : 1.0) * scale;
-            const kind = flank ? 6 + Math.floor(peakRand() * 2) : Math.floor(peakRand() * 6);
-            pushPeak(bx + nx * lat + tx * along, by + ny * lat + ty * along, sz, kind, 0);
-          }
-        }
-
-        // LOD 1: Regional interstitial peaks & outer spurs (revealed smoothly at zoom >= 1.6x!)
-        const spacing1 = Math.max(5.5, 7.5 * Math.sqrt(scale)) * spaceBoost;
-        const count1 = Math.max(1, Math.ceil(len / spacing1));
-        for (let j = 0; j < count1; j++) {
-          const t = (j + 0.15 + peakRand() * 0.7) / count1;
-          const bx = a + dx * t, by = b + dy * t;
-          for (const row of [-1.45, -0.45, 0.45, 1.45]) {
-            const outer = Math.abs(row) > 1;
-            const lat = (row * 10.4 * latBoost + (peakRand() - 0.5) * 4.8 * latBoost) * scale;
-            const along = (peakRand() - 0.5) * 4.4 * scale;
-            const sz = (outer ? 0.48 : 0.72) * (0.8 + 0.38 * peakRand()) * scale;
-            const kind = outer ? 6 + Math.floor(peakRand() * 2) : Math.floor(peakRand() * 6);
-            pushPeak(bx + nx * lat + tx * along, by + ny * lat + ty * along, sz, kind, 1);
-          }
-        }
-
-        // LOD 2: Local close-up micro-crags & fine valley ridges (revealed at zoom >= 3.2x!)
-        const spacing2 = Math.max(4.2, 5.8 * Math.sqrt(scale)) * spaceBoost;
-        const count2 = Math.max(1, Math.ceil(len / spacing2));
-        for (let j = 0; j < count2; j++) {
-          const t = (j + peakRand()) / count2;
-          const bx = a + dx * t, by = b + dy * t;
-          const lat = ((peakRand() - 0.5) * 28 * latBoost) * scale;
-          const sz = (0.42 + 0.35 * peakRand()) * scale;
-          const kind = Math.abs(lat) > 9 * scale ? 6 + Math.floor(peakRand() * 2) : Math.floor(peakRand() * 6);
-          pushPeak(bx + nx * lat, by + ny * lat, sz, kind, 2);
-        }
-      }
-    }
-    peaks.sort((a, b) => a[1] - b[1]);
-
-    // Rolling hills, downs & escarpment hummocks (non-alpine terrain feature!)
+    // Rolling hills, downs & escarpment hummocks (non-alpine terrain feature)
     const hillRand = random(4409);
     const hills = [];
+    const hillLakeClear = 6 * scale;
     for (const hline of land.hills || []) {
       for (let i = 1; i < hline.length; i++) {
-        const [a, b] = hline[i - 1];
+        const a = hline[i - 1][0], b = hline[i - 1][1];
         const dx = hline[i][0] - a, dy = hline[i][1] - b;
         const len = Math.hypot(dx, dy);
         if (len < 1e-4) continue;
-        const nx = -dy / len, ny = dx / len;
-        const tx = dx / len, ty = dy / len;
-        const spacing = Math.max(11, 15 * Math.sqrt(scale));
+        const invLen = 1 / len;
+        const nx = -dy * invLen, ny = dx * invLen;
+        const tx = dx * invLen, ty = dy * invLen;
+        const spacing = Math.max(11, 15 * sqrtScale);
         const cnt = Math.max(1, Math.ceil(len / spacing));
         for (let j = 0; j < cnt; j++) {
           const t = (j + 0.25 + hillRand() * 0.5) / cnt;
           const bx = a + dx * t, by = b + dy * t;
-          for (const row of [-0.9, 0, 0.9]) {
+          for (let rIdx = 0; rIdx < 3; rIdx++) {
+            const row = rIdx === 0 ? -0.9 : rIdx === 1 ? 0 : 0.9;
             const lat = (row * 11 + (hillRand() - 0.5) * 8) * scale;
             const along = (hillRand() - 0.5) * 7 * scale;
             const hx = bx + nx * lat + tx * along;
             const hy = by + ny * lat + ty * along;
-            if (hasCoast && !insideAny(coastPolys, coastBoxes, hx, hy)) continue;
-            if (insideAny(lakePolys, lakeBoxes, hx, hy) || nearAnyPoly(lakePolys, lakeBoxes, hx, hy, 6 * scale)) continue;
-            if (insideAny(forestPolys, forestBoxes, hx, hy)) continue;
-            hills.push([hx, hy, (0.68 + 0.42 * hillRand()) * (row === 0 ? 1 : 0.78) * scale, Math.floor(hillRand() * 4), row === 0 ? 0 : 1]);
+            const sz = (0.68 + 0.42 * hillRand()) * (row === 0 ? 1 : 0.78) * scale;
+            const kind = Math.floor(hillRand() * 4);
+            if (hasCoast && !maskTest(coastMask, hx, hy)) continue;
+            if (lakeMask && (maskTest(lakeMask, hx, hy) || closestOnEdgeIndex(lakeEdgeIdx, hx, hy, hillLakeClear, edgeOut))) continue;
+            if (forestMask && maskTest(forestMask, hx, hy)) continue;
+            hills.push([hx, hy, sz, kind, row === 0 ? 0 : 1]);
           }
         }
       }
     }
     hills.sort((a, b) => a[1] - b[1]);
 
-    // Multi-LOD tree stamping (skipped on surveyed urban maps so city parks render cleanly).
-    // Each tree: [x, y, size, kind, lod]
-    const treeRand = random(3803);
-    const treeMult = Math.sqrt(scale);
-    const stepX = Math.max(5.5, 7.2 * treeMult);
-    const stepY = Math.max(4.8, 6.2 * treeMult);
-    const lakeTreeClear = 4.5 * scale;
-    const trees = [];
+    // LOD 0 trees (skipped on surveyed urban maps so city parks render cleanly)
+    const treesLod0 = !survey
+      ? generateTreesLod(forestPolys, forestBoxes, scale, 0, hasCoast, coastMask, lakeMask, lakeEdgeIdx, forestMask, edgeOut)
+      : [];
 
-    function pushTree(tx, ty, sz, kind, lod, poly, box) {
-      if (!contains(poly, tx, ty, box)) return;
-      if (hasCoast && !insideAny(coastPolys, coastBoxes, tx, ty)) return;
-      if (insideAny(lakePolys, lakeBoxes, tx, ty)) return;
-      if (nearAnyPoly(lakePolys, lakeBoxes, tx, ty, lakeTreeClear)) return;
-      trees.push([tx, ty, sz, kind, lod]);
-    }
-
-    if (!survey) {
-      for (let fi = 0; fi < forestPolys.length; fi++) {
-        const poly = forestPolys[fi], box = forestBoxes[fi];
-        for (let y = box[1]; y < box[3]; y += stepY) {
-          for (let x = box[0]; x < box[2]; x += stepX) {
-            const tx = x + treeRand() * stepX * 1.1;
-            const ty = y + treeRand() * stepY * 0.92;
-            if (treeRand() >= 0.14) {
-              pushTree(tx, ty, (0.48 + treeRand() * 0.5) * treeMult, Math.floor(treeRand() * 8), 0, poly, box);
-            }
-            // LOD 1 understory infill tree revealed when zoomed in!
-            if (treeRand() < 0.65) {
-              const ux = x + (0.45 + treeRand() * 0.8) * stepX;
-              const uy = y + (0.45 + treeRand() * 0.8) * stepY;
-              pushTree(ux, uy, (0.4 + treeRand() * 0.42) * treeMult, Math.floor(treeRand() * 8), 1, poly, box);
-            }
-          }
-        }
-      }
-      trees.sort((a, b) => a[1] - b[1]);
-    }
-
-    // Culled ocean waves (strictly in open sea outside coast buffer, 0 on inland maps).
+    // Culled ocean waves (strictly in open sea outside 18u coast buffer, 0 on inland maps)
     const waveRand = random(1091);
     const waves = [];
     if (hasCoast) {
       for (let i = 0; i < 650; i++) {
         const wx = waveRand() * 1370 + 15, wy = waveRand() * 930 + 15;
         const ws = 0.4 + waveRand() * 0.5;
-        if (insideAny(coastPolys, coastBoxes, wx, wy)) continue;
-        if (nearAnyPoly(coastPolys, coastBoxes, wx, wy, 18)) continue;
+        if (maskTest(coastMask, wx, wy)) continue;
+        if (closestOnEdgeIndex(coastEdgeIdx, wx, wy, 18, edgeOut)) continue;
         waves.push([wx, wy, ws]);
       }
     }
 
-    // Culled grass tufts (skipped on surveyed urban maps and inside deserts/marshes).
+    // Culled grass tufts (skipped on surveyed urban maps and inside deserts/marshes)
     const grassRand = random(2083);
     const grass = [];
     if (!survey) {
       for (let i = 0; i < 1400; i++) {
         const gx = grassRand() * 1370 + 15, gy = grassRand() * 930 + 15;
         const gs = 0.22 + grassRand() * 0.52;
-        if (hasCoast && !insideAny(coastPolys, coastBoxes, gx, gy)) continue;
-        if (insideAny(lakePolys, lakeBoxes, gx, gy)) continue;
-        if (insideAny(forestPolys, forestBoxes, gx, gy)) continue;
-        if (desertPolys.length && insideAny(desertPolys, desertBoxes, gx, gy)) continue;
-        if (marshPolys.length && insideAny(marshPolys, marshBoxes, gx, gy)) continue;
+        if (hasCoast && !maskTest(coastMask, gx, gy)) continue;
+        if (lakeMask && maskTest(lakeMask, gx, gy)) continue;
+        if (forestMask && maskTest(forestMask, gx, gy)) continue;
+        if (desertMask && maskTest(desertMask, gx, gy)) continue;
+        if (marshMask && maskTest(marshMask, gx, gy)) continue;
         grass.push([gx, gy, gs]);
       }
     }
 
-    // Desert sand dunes & stippled erg dots (engraved desert cartography).
+    // Desert sand dunes & stippled erg dots (engraved desert cartography)
     const duneRand = random(6701);
     const dunes = [];
     const sandDots = [];
+    let biomeSingleMask = null;
+    const biomeWrap = [null];
     if (!survey && desertPolys.length) {
-      const dStepX = Math.max(14, 18 * Math.sqrt(scale));
-      const dStepY = Math.max(10, 12.5 * Math.sqrt(scale));
+      const dStepX = Math.max(14, 18 * sqrtScale);
+      const dStepY = Math.max(10, 12.5 * sqrtScale);
       for (let di = 0; di < desertPolys.length; di++) {
         const poly = desertPolys[di], box = desertBoxes[di];
+        const overlaps = desertBoxes.length > 1 && hasBboxOverlap(desertBoxes, di);
+        let activeMask = desertMask;
+        if (overlaps) {
+          if (!biomeSingleMask) biomeSingleMask = new Uint8Array(Math.ceil((1400 * 960) / 8));
+          biomeWrap[0] = poly;
+          buildPolyMask(biomeWrap, 1400, 960, biomeSingleMask);
+          activeMask = biomeSingleMask;
+        }
         for (let y = box[1]; y < box[3]; y += dStepY) {
           for (let x = box[0]; x < box[2]; x += dStepX) {
             const dx = x + duneRand() * dStepX * 0.9;
             const dy = y + duneRand() * dStepY * 0.85;
-            if (!contains(poly, dx, dy, box)) continue;
-            if (hasCoast && !insideAny(coastPolys, coastBoxes, dx, dy)) continue;
-            if (insideAny(lakePolys, lakeBoxes, dx, dy)) continue;
+            if (!maskTest(activeMask, dx, dy)) continue;
+            if (hasCoast && !maskTest(coastMask, dx, dy)) continue;
+            if (lakeMask && maskTest(lakeMask, dx, dy)) continue;
             if (duneRand() < 0.44) {
-              dunes.push([dx, dy, (0.65 + duneRand() * 0.55) * Math.sqrt(scale)]);
+              dunes.push([dx, dy, (0.65 + duneRand() * 0.55) * sqrtScale]);
             } else {
               sandDots.push([dx, dy]);
               if (duneRand() < 0.6) sandDots.push([dx + (duneRand() - 0.5) * 9, dy + (duneRand() - 0.5) * 6]);
             }
           }
         }
+        if (overlaps) clearMaskRows(biomeSingleMask, box);
       }
     }
 
-    // Marsh horizontal water-dashes & reed tufts.
+    // Marsh horizontal water-dashes & reed tufts
     const reedRand = random(7907);
     const reeds = [];
     if (!survey && marshPolys.length) {
-      const mStepX = Math.max(12, 15 * Math.sqrt(scale));
-      const mStepY = Math.max(8, 9.5 * Math.sqrt(scale));
+      const mStepX = Math.max(12, 15 * sqrtScale);
+      const mStepY = Math.max(8, 9.5 * sqrtScale);
       for (let mi = 0; mi < marshPolys.length; mi++) {
         const poly = marshPolys[mi], box = marshBoxes[mi];
+        const overlaps = marshBoxes.length > 1 && hasBboxOverlap(marshBoxes, mi);
+        let activeMask = marshMask;
+        if (overlaps) {
+          if (!biomeSingleMask) biomeSingleMask = new Uint8Array(Math.ceil((1400 * 960) / 8));
+          biomeWrap[0] = poly;
+          buildPolyMask(biomeWrap, 1400, 960, biomeSingleMask);
+          activeMask = biomeSingleMask;
+        }
         for (let y = box[1]; y < box[3]; y += mStepY) {
           for (let x = box[0]; x < box[2]; x += mStepX) {
             const mx = x + reedRand() * mStepX * 0.85;
             const my = y + reedRand() * mStepY * 0.7;
-            if (!contains(poly, mx, my, box)) continue;
-            if (hasCoast && !insideAny(coastPolys, coastBoxes, mx, my)) continue;
-            if (insideAny(lakePolys, lakeBoxes, mx, my)) continue;
-            if (reedRand() < 0.68) reeds.push([mx, my, (0.65 + reedRand() * 0.45) * Math.sqrt(scale)]);
+            if (!maskTest(activeMask, mx, my)) continue;
+            if (hasCoast && !maskTest(coastMask, mx, my)) continue;
+            if (lakeMask && maskTest(lakeMask, mx, my)) continue;
+            if (reedRand() < 0.68) reeds.push([mx, my, (0.65 + reedRand() * 0.45) * sqrtScale]);
           }
         }
+        if (overlaps) clearMaskRows(biomeSingleMask, box);
       }
     }
 
-    return {
+    const geom = {
       survey,
       hasCoast,
       coastPolys,
@@ -448,6 +599,7 @@ const AtlasTerrain = ((base) => {
       riverGeoms,
       forestPolys,
       forestBoxes,
+      forestPath,
       desertPolys,
       desertBoxes,
       desertPath,
@@ -460,12 +612,23 @@ const AtlasTerrain = ((base) => {
       blockGeoms,
       boundaryCurves,
       roadGeoms,
-      peaks,
+      peaksByLod: [peaksLod0, [], []],
+      treesByLod: [treesLod0, []],
+      peaks: peaksLod0,
       hills,
-      trees,
+      trees: treesLod0,
       waves,
       grass,
+      _landMask: coastMask,
+      _maxLod: 0,
+      _lodInput: { ridges: land.ridges, scale, survey },
     };
+
+    if (targetLod > 0) {
+      populateLod(geom, targetLod, lakeMask, lakeEdgeIdx, forestMask, edgeOut);
+    }
+
+    return geom;
   }
 
   function waveBatchPath(waves) {
@@ -551,24 +714,23 @@ const AtlasTerrain = ((base) => {
     </defs>`;
   }
 
-  function ocean(c, geo, geom) {
+  function ocean(c, geo, geom, flags) {
     if (!geom.hasCoast) return "";
     let sea = rect(...world, 'fill="url(#ocean)"');
-    if (c.modern && c.layers.frame) {
-      // Subtle physical-atlas latitude/longitude graticule over open ocean.
+    if (c.modern && c.layers.frame && flags.showGrid) {
       let grid = "";
       for (let x = 140; x < 1400; x += 140) grid += `M${x} 12V948`;
       for (let y = 120; y < 960; y += 120) grid += `M12 ${y}H1388`;
       sea += path(grid, `fill="none" stroke="${c.water}" stroke-width=".45" opacity=".14"`);
     }
-    if (c.layers.rays && geo.compass) {
+    if (c.layers.rays && geo.compass && flags.showTerrain) {
       const [cx, cy] = geo.compass;
       sea += group(
         `stroke="${c.water}" stroke-width=".55" opacity="${c.ink ? 0.1 : 0.22}"`,
         repeat(16, (i) => path(`M${cx} ${cy}v1700`, `transform="rotate(${i * 22.5} ${cx} ${cy})"`)),
       );
     }
-    if (c.layers.waves && geom.waves.length) {
+    if (c.layers.waves && flags.showTerrain && flags.showWater && geom.waves.length) {
       sea += path(
         waveBatchPath(geom.waves),
         `fill="none" stroke="${c.water}" stroke-width="${c.ink ? ".46" : ".56"}" opacity="${c.ink ? ".32" : ".45"}"`,
@@ -577,12 +739,11 @@ const AtlasTerrain = ((base) => {
     return sea;
   }
 
-  function shoreline(c, geom) {
-    if (!geom.hasCoast) return "";
+  function shoreline(c, geom, flags) {
+    if (!geom.hasCoast || !flags.showTerrain || !flags.showWater) return "";
     let out = "";
     if (c.layers.shore && !c.ink) {
       if (c.modern) {
-        // Multi-tier Swiss/Times-Atlas continental shelf bathymetry + whisper-thin isobaths!
         const shelves = [
           [56, "#88bfd5", 0.38, true],
           [38, "#9ecfe1", 0.45, false],
@@ -612,7 +773,6 @@ const AtlasTerrain = ((base) => {
     }
     if (c.layers.contours) {
       if (c.ink) {
-        // Crisp 6-ring copperplate engraved coastal water-lining (progressively tighter & darker toward shore!)
         const rings = [
           [27, 0.16, 1.2],
           [19.5, 0.22, 1.2],
@@ -678,11 +838,17 @@ const AtlasTerrain = ((base) => {
     return body;
   }
 
-  function blocksMarkup(c, geom) {
+  function blocksMarkup(c, geom, zoomRatio = 1, box = null) {
     if (!geom.blockGeoms?.length) return "";
+    const maxMinZ = Math.max(1.5, zoomRatio);
+    const x0 = box ? box[0] - 20 : -Infinity;
+    const y0 = box ? box[1] - 20 : -Infinity;
+    const x1 = box ? box[0] + box[2] + 20 : Infinity;
+    const y1 = box ? box[1] + box[3] + 20 : Infinity;
     let out = "";
     for (const b of geom.blockGeoms) {
-      if (b.minZoom > 1.5) continue;
+      if ((b.minZoom ?? 1) > maxMinZ) continue;
+      if (box && (b.box[2] < x0 || b.box[0] > x1 || b.box[3] < y0 || b.box[1] > y1)) continue;
       const fill =
         b.kind === "civic"
           ? c.ink
@@ -707,53 +873,95 @@ const AtlasTerrain = ((base) => {
     return out;
   }
 
-  function roadsMarkup(c, geom) {
+  function roadsMarkup(c, geom, zoomRatio = 1) {
     if (!geom.roadGeoms.length) return "";
+    const ss = zoomRatio > 1.45 ? 1 / Math.pow(zoomRatio, 0.56) : 1;
     let out = "";
+
     const hw = geom.roadGeoms.filter((r) => r.kind === "highway").map((r) => r.d).join("");
     if (hw) {
+      const rw = 1.35 * ss;
+      const alpha = zoomRatio > 1.45 ? Math.min(0.88, 0.48 + (zoomRatio - 1.45) * 0.32) : 0.48;
       out +=
-        path(hw, `stroke="${c.paper}" stroke-width="2.1" opacity=".42"`) +
-        path(hw, `stroke="${c.trim}" stroke-width=".95" stroke-dasharray="4 3" opacity=".48"`);
+        path(hw, `stroke="${c.paper}" stroke-width="${round(rw + 1.3 * ss)}" opacity="${round(alpha * 0.58)}"`) +
+        path(
+          hw,
+          `stroke="${c.ink ? c.pen : c.trim}" stroke-width="${round(rw)}" stroke-dasharray="${round(6.5 * ss)} ${round(2.8 * ss)}" opacity="${round(alpha)}"`,
+        );
     }
+
+    // Standard fantasy/regional roads (matches Canvas2D atlas/canvas.js:1969-1989)
+    const roads = geom.roadGeoms.filter((r) => r.kind === "road").map((r) => r.d).join("");
+    if (roads) {
+      const rw = 1.02 * ss;
+      const alpha = zoomRatio > 1.45 ? Math.min(0.88, 0.52 + (zoomRatio - 1.45) * 0.32) : 0.52;
+      out +=
+        path(roads, `stroke="${c.paper}" stroke-width="${round(rw + 1.3 * ss)}" opacity="${round(alpha * 0.58)}"`) +
+        path(
+          roads,
+          `stroke="${c.ink ? c.pen : c.bark || c.trim}" stroke-width="${round(rw)}" stroke-dasharray="${round(4.2 * ss)} ${round(3.0 * ss)}" opacity="${round(alpha)}"`,
+        );
+    }
+
+    // Backcountry tracks & trails (matches Canvas2D atlas/canvas.js:1969-1989)
+    const tracks = geom.roadGeoms.filter((r) => r.kind === "track").map((r) => r.d).join("");
+    if (tracks) {
+      const rw = 0.8 * ss;
+      const alpha = zoomRatio > 1.45 ? Math.min(0.82, 0.44 + (zoomRatio - 1.45) * 0.3) : 0.44;
+      out +=
+        path(tracks, `stroke="${c.paper}" stroke-width="${round(rw + 1.3 * ss)}" opacity="${round(alpha * 0.58)}"`) +
+        path(
+          tracks,
+          `stroke="${c.ink ? c.pen : c.bark || c.trim}" stroke-width="${round(rw)}" stroke-dasharray="${round(1.8 * ss)} ${round(3.0 * ss)}" opacity="${round(alpha)}"`,
+        );
+    }
+
     const canals = geom.roadGeoms.filter((r) => r.kind === "canal").map((r) => r.d).join("");
     if (canals) {
       out +=
-        path(canals, `stroke="${c.water}" stroke-width="2.6" opacity=".88"`) +
-        path(canals, `stroke="${c.ink ? "#ffffff" : c.sea}" stroke-width="1.25"`);
+        path(canals, `stroke="${c.water}" stroke-width="${round(2.6 * ss)}" opacity=".88"`) +
+        path(canals, `stroke="${c.ink ? "#ffffff" : c.sea}" stroke-width="${round(1.25 * ss)}"`);
     }
     const avenues = geom.roadGeoms.filter((r) => r.kind === "avenue").map((r) => r.d).join("");
     if (avenues) {
       out +=
-        path(avenues, `stroke="${c.pen}" stroke-width="2.15" opacity="${c.ink ? 0.72 : 0.56}"`) +
-        path(avenues, `stroke="${c.ink ? "#ffffff" : c.paper}" stroke-width="1.15"`);
+        path(avenues, `stroke="${c.pen}" stroke-width="${round(2.15 * ss)}" opacity="${c.ink ? 0.72 : 0.56}"`) +
+        path(avenues, `stroke="${c.ink ? "#ffffff" : c.paper}" stroke-width="${round(1.15 * ss)}"`);
     }
-    const streets = geom.roadGeoms.filter((r) => r.kind === "street" && r.minZoom <= 2.4).map((r) => r.d).join("");
+    const streetMaxZ = Math.max(2.4, zoomRatio);
+    const streets = geom.roadGeoms.filter((r) => r.kind === "street" && r.minZoom <= streetMaxZ).map((r) => r.d).join("");
     if (streets) {
       out +=
-        path(streets, `stroke="${c.pen}" stroke-width=".95" opacity="${c.ink ? 0.45 : 0.34}"`) +
-        path(streets, `stroke="${c.ink ? "#ffffff" : c.paper}" stroke-width=".42" opacity=".75"`);
+        path(streets, `stroke="${c.pen}" stroke-width="${round(0.95 * ss)}" opacity="${c.ink ? 0.45 : 0.34}"`) +
+        path(streets, `stroke="${c.ink ? "#ffffff" : c.paper}" stroke-width="${round(0.42 * ss)}" opacity=".75"`);
     }
-    const lanes = geom.survey ? geom.roadGeoms.filter((r) => r.kind === "lane").map((r) => r.d).join("") : "";
+    const lanes =
+      geom.survey || zoomRatio >= 2.2
+        ? geom.roadGeoms.filter((r) => r.kind === "lane" && (geom.survey || r.minZoom <= zoomRatio)).map((r) => r.d).join("")
+        : "";
     if (lanes) {
-      out += path(lanes, `stroke="${c.pen}" stroke-width=".36" opacity="${c.ink ? 0.28 : 0.22}"`);
+      out += path(lanes, `stroke="${c.pen}" stroke-width="${round(0.36 * ss)}" opacity="${c.ink ? 0.28 : 0.22}"`);
     }
-    const trams = geom.roadGeoms.filter((r) => r.kind === "tram" && r.minZoom <= 2.0).map((r) => r.d).join("");
+    const tramMaxZ = Math.max(2.0, zoomRatio);
+    const trams = geom.roadGeoms.filter((r) => r.kind === "tram" && r.minZoom <= tramMaxZ).map((r) => r.d).join("");
     if (trams) {
-      out += path(trams, `stroke="${c.ink ? c.pen : c.water}" stroke-width=".75" stroke-dasharray="3 2.5" opacity=".68"`);
+      out += path(
+        trams,
+        `stroke="${c.ink ? c.pen : c.water}" stroke-width="${round(0.75 * ss)}" stroke-dasharray="${round(3 * ss)} ${round(2.5 * ss)}" opacity=".68"`,
+      );
     }
     const rails = geom.roadGeoms.filter((r) => r.kind === "rail").map((r) => r.d).join("");
     if (rails) {
       out +=
-        path(rails, `stroke="${c.pen}" stroke-width="1.05" opacity=".82"`) +
-        path(rails, `stroke="${c.pen}" stroke-width="2.8" stroke-dasharray="1 4.2" opacity=".62"`);
+        path(rails, `stroke="${c.pen}" stroke-width="${round(1.05 * ss)}" opacity=".82"`) +
+        path(rails, `stroke="${c.pen}" stroke-width="${round(2.8 * ss)}" stroke-dasharray="${round(1 * ss)} ${round(4.2 * ss)}" opacity=".62"`);
     }
     const walls = geom.roadGeoms.filter((r) => r.kind === "wall").map((r) => r.d).join("");
     if (walls) {
       out +=
-        path(walls, `stroke="${c.paper}" stroke-width="3.6" opacity=".65"`) +
-        path(walls, `stroke="${c.pen}" stroke-width="1.65" opacity=".9"`) +
-        path(walls, `stroke="${c.pen}" stroke-width="4.2" stroke-dasharray="1.5 4.8" opacity=".78"`);
+        path(walls, `stroke="${c.paper}" stroke-width="${round(3.6 * ss)}" opacity=".65"`) +
+        path(walls, `stroke="${c.pen}" stroke-width="${round(1.65 * ss)}" opacity=".9"`) +
+        path(walls, `stroke="${c.pen}" stroke-width="${round(4.2 * ss)}" stroke-dasharray="${round(1.5 * ss)} ${round(4.8 * ss)}" opacity=".78"`);
     }
     return out ? group('fill="none" stroke-linecap="round" stroke-linejoin="round"', out) : "";
   }
@@ -769,7 +977,6 @@ const AtlasTerrain = ((base) => {
 
   function biomesMarkup(c, geom) {
     let out = "";
-    // Arid deserts & wastes: feathered sand wash on Parchment + engraved barchan dunes & sand stipple!
     if (geom.desertPath) {
       if (!c.ink && !c.modern) {
         out +=
@@ -789,7 +996,6 @@ const AtlasTerrain = ((base) => {
         );
       }
     }
-    // Marshes & swamps: damp alluvial wash on Parchment + engraved horizontal water-dashes & reed tufts!
     if (geom.marshPath) {
       if (!c.ink && !c.modern) {
         out +=
@@ -806,79 +1012,113 @@ const AtlasTerrain = ((base) => {
     return out;
   }
 
-  function mainland(c, data, geom) {
+  function renderGlyphUses(items, prefix, maxLod, glyphScale, box, pad) {
+    let out = "";
+    const bx0 = box ? box[0] - pad : -Infinity;
+    const by0 = box ? box[1] - pad : -Infinity;
+    const bx1 = box ? box[0] + box[2] + pad : Infinity;
+    const by1 = box ? box[1] + box[3] + pad : Infinity;
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      if (it[4] > maxLod) continue;
+      const x = it[0], y = it[1];
+      if (box && (x < bx0 || x > bx1 || y < by0 || y > by1)) continue;
+      out += use(prefix + it[3], x, y, it[2] * glyphScale);
+    }
+    return out;
+  }
+
+  function mainland(c, data, geom, flags, box, zoomRatio) {
     const { relief } = data;
     const { layers } = c;
     let body =
-      c.usesRelief && relief
+      c.usesRelief && relief && flags.showTerrain
         ? `<image width="1400" height="960" href="${relief}"/>`
-        : rect(...world, `fill="${c.base === "tint" ? "url(#landTint)" : c.paper}"`);
-    if (layers.wash && geom.hasCoast) {
-      body += use("land", 0, 0, 1, `stroke="${c.wash}" fill="none" stroke-width="13" opacity=".2"`);
-    } else if (c.ink && geom.hasCoast) {
-      body += use("land", 0, 0, 1, `stroke="${c.pen}" fill="none" stroke-width="3.2" opacity=".08"`);
-    }
-    if (layers.grass && geom.grass.length) {
-      body += path(grassBatchPath(geom.grass), `fill="none" stroke="${c.green}" stroke-width=".55" opacity=".46"`);
-    }
-    if (geom.blockGeoms?.length) body += blocksMarkup(c, geom);
-    body += biomesMarkup(c, geom);
-    if (geom.forestPolys.length) {
-      const fPath = geom.forestPolys.map((p) => (geom.survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("");
-      if (layers.forest) {
-        if (geom.survey) {
-          body +=
-            path(fPath, `fill="${c.ink ? "#eaeaea" : c.forest}" opacity="${c.ink ? 0.72 : 0.38}"`) +
-            path(fPath, `fill="none" stroke="${c.ink ? c.pen : c.green}" stroke-width=".7" opacity=".65" stroke-linejoin="round"`);
-        } else if (c.modern) {
-          // Feathered organic woodland canopy tint over Relief — NO harsh green puddle outlines!
-          body +=
-            path(fPath, `fill="${c.forest}" opacity=".14"`) +
-            path(fPath, `fill="none" stroke="${c.forest}" stroke-width="6.5" opacity=".07" stroke-linejoin="round"`) +
-            path(fPath, `fill="none" stroke="${c.forest}" stroke-width="14" opacity=".035" stroke-linejoin="round"`);
-        } else {
-          body +=
-            path(fPath, `fill="${c.forest}" opacity=".36"`) +
-            path(fPath, `fill="none" stroke="${c.forest}" stroke-width="5.5" opacity=".16" stroke-linejoin="round"`);
+        : rect(...world, `fill="${c.base === "tint" || (c.usesRelief && !flags.showTerrain) ? "url(#landTint)" : c.paper}"`);
+    if (flags.showTerrain) {
+      if (layers.wash && geom.hasCoast) {
+        body += use("land", 0, 0, 1, `stroke="${c.wash}" fill="none" stroke-width="13" opacity=".2"`);
+      } else if (c.ink && geom.hasCoast) {
+        body += use("land", 0, 0, 1, `stroke="${c.pen}" fill="none" stroke-width="3.2" opacity=".08"`);
+      }
+      if (layers.grass && geom.grass.length) {
+        body += path(grassBatchPath(geom.grass), `fill="none" stroke="${c.green}" stroke-width=".55" opacity=".46"`);
+      }
+      if (geom.blockGeoms?.length) body += blocksMarkup(c, geom, zoomRatio, box);
+      body += biomesMarkup(c, geom);
+      if (geom.forestPolys.length) {
+        const fPath = geom.forestPath ?? geom.forestPolys.map((p) => (geom.survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("");
+        if (layers.forest) {
+          if (geom.survey) {
+            body +=
+              path(fPath, `fill="${c.ink ? "#eaeaea" : c.forest}" opacity="${c.ink ? 0.72 : 0.38}"`) +
+              path(fPath, `fill="none" stroke="${c.ink ? c.pen : c.green}" stroke-width=".7" opacity=".65" stroke-linejoin="round"`);
+          } else if (c.modern) {
+            body +=
+              path(fPath, `fill="${c.forest}" opacity=".14"`) +
+              path(fPath, `fill="none" stroke="${c.forest}" stroke-width="6.5" opacity=".07" stroke-linejoin="round"`) +
+              path(fPath, `fill="none" stroke="${c.forest}" stroke-width="14" opacity=".035" stroke-linejoin="round"`);
+          } else {
+            body +=
+              path(fPath, `fill="${c.forest}" opacity=".36"`) +
+              path(fPath, `fill="none" stroke="${c.forest}" stroke-width="5.5" opacity=".16" stroke-linejoin="round"`);
+          }
+        } else if (c.ink && !geom.survey) {
+          body += path(fPath, 'fill="url(#inkForest)" stroke="none"');
         }
-      } else if (c.ink && !geom.survey) {
-        // Subtle stippled woodland floor unifies engraved Ink tree clusters.
-        body += path(fPath, 'fill="url(#inkForest)" stroke="none"');
       }
     }
-    // Physical z-order: highways -> rivers -> lakes -> hills -> trees -> peaks!
-    if (geom.roadGeoms.length) body += roadsMarkup(c, geom);
-    if (layers.rivers && geom.riverGeoms.length) body += riversMarkup(c, geom);
-    if (layers.lakes && geom.lakePath) body += lakesMarkup(c, geom);
-    if (layers.peaks && geom.hills?.length) {
-      body += geom.hills
-        .filter((h) => h[4] === 0)
-        .map(([x, y, s, k]) => use("hill" + k, x, y, s))
-        .join("");
-    }
-    if (layers.trees && geom.trees.length) {
-      body += geom.trees
-        .filter((t) => t[4] === 0)
-        .map(([x, y, s, k]) => use("tree" + k, x, y, s))
-        .join("");
-    }
-    if (layers.peaks && geom.peaks.length) {
-      body += geom.peaks
-        .filter((p) => p[4] === 0)
-        .map(([x, y, s, k]) => use("peak" + k, x, y, s))
-        .join("");
+    // Physical z-order: highways/roads -> rivers -> lakes -> hills -> trees -> peaks
+    if (flags.showNetworks && geom.roadGeoms.length) body += roadsMarkup(c, geom, zoomRatio);
+    if (flags.showWater && layers.rivers && geom.riverGeoms.length) body += riversMarkup(c, geom);
+    if (flags.showWater && layers.lakes && geom.lakePath) body += lakesMarkup(c, geom);
+
+    if (flags.showTerrain) {
+      const targetLod = zoomRatio >= 3.0 ? 2 : zoomRatio >= 1.45 ? 1 : 0;
+      if (targetLod > 0 && (geom._maxLod ?? 2) < targetLod) ensureLod(geom, targetLod);
+      const glyphScale = zoomRatio > 1.45 ? 1 / Math.pow(zoomRatio, 0.65) : 1;
+
+      if (layers.peaks && geom.hills?.length) {
+        body += renderGlyphUses(geom.hills, "hill", Math.min(1, targetLod), glyphScale, box, 35);
+      }
+      if (layers.trees && geom.trees.length) {
+        const treeSrc = targetLod === 0 && geom.treesByLod ? geom.treesByLod[0] : geom.trees;
+        body += renderGlyphUses(treeSrc, "tree", Math.min(1, targetLod), glyphScale, box, 26);
+      }
+      if (layers.peaks && geom.peaks.length) {
+        const peakSrc = targetLod === 0 && geom.peaksByLod ? geom.peaksByLod[0] : geom.peaks;
+        body += renderGlyphUses(peakSrc, "peak", targetLod, glyphScale, box, 40);
+      }
     }
     return group('clip-path="url(#clipLand)"', body);
   }
 
-  function terrain(c, data, symbols, precomputed) {
+  function resolveFlags(opts) {
+    const disp = opts?.displayOpts || opts?.display || null;
+    const showTerrain = disp ? disp.terrain !== false : true;
+    const showNetworks = disp ? disp.networks !== false : true;
+    const showBoundaries = disp ? disp.boundaries !== false : true;
+    const showOrnaments = disp ? disp.ornaments !== false && disp.ornament !== false : true;
+    const showGrid = disp ? disp.grid !== false && showOrnaments : showOrnaments;
+    const showWater = disp ? disp.water !== false : true;
+    return { showTerrain, showNetworks, showBoundaries, showOrnaments, showGrid, showWater };
+  }
+
+  function terrain(c, data, symbols, precomputed, opts = {}) {
     const { geography: geo, assets } = data;
     const { layers, weights } = c;
     const geom = precomputed || prepare(data);
+    const flags = resolveFlags(opts);
+    const box = opts.box && opts.box !== world ? opts.box : null;
+    const zoomRatio = opts.zoomRatio ?? (box ? Math.max(1, world[2] / Math.max(1, box[2])) : 1);
 
     let body = definitions(c, assets, symbols, geom.coastPath, geo.panels, !!(geom.blockGeoms && geom.blockGeoms.length));
-    let surface = ocean(c, geo, geom) + shoreline(c, geom) + sealanesMarkup(c, geom) + mainland(c, data, geom);
-    if (layers.boundaries && geom.boundaryCurves.length) {
+    let surface =
+      ocean(c, geo, geom, flags) +
+      shoreline(c, geom, flags) +
+      (flags.showNetworks ? sealanesMarkup(c, geom) : "") +
+      mainland(c, data, geom, flags, box, zoomRatio);
+    if (layers.boundaries && flags.showBoundaries && geom.boundaryCurves.length) {
       let bPaths = "";
       for (const b of geom.boundaryCurves) {
         if (!c.ink) {
@@ -898,7 +1138,7 @@ const AtlasTerrain = ((base) => {
     } else if (layers.texture) {
       surface += rect(...world, 'fill="url(#fade)"');
     }
-    if (layers.ships) {
+    if (layers.ships && flags.showTerrain) {
       for (const args of geo.ships || []) surface += use("ship", ...args);
     }
     body += surface;
@@ -906,6 +1146,7 @@ const AtlasTerrain = ((base) => {
   }
 
   terrain.prepare = prepare;
+  terrain.ensureLod = ensureLod;
   return terrain;
 })(typeof module !== "undefined" ? require("./base") : AtlasBase);
 if (typeof module !== "undefined") module.exports = AtlasTerrain;

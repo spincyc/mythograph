@@ -1,0 +1,1096 @@
+// 60fps Canvas2D compositor, camera physics, DPR watcher, relief loader, and pointer/hover hit-testing.
+((MR) => {
+  const { map, labelsMod, trips, renderer, esc, world, panelCells, $, clamp } = MR;
+
+  function quantizeZoom(z) {
+    let tier = MR.ZOOM_TIERS[0];
+    for (let i = 1; i < MR.ZOOM_TIERS.length; i++) {
+      if (z >= MR.ZOOM_TIERS[i]) tier = MR.ZOOM_TIERS[i];
+      else break;
+    }
+    return tier;
+  }
+
+  function drawerInsetLeft() {
+    if (window.innerWidth <= 720 || MR.dom.drawer.classList.contains("collapsed") || MR.dom.main.hidden) return 0;
+    return 348;
+  }
+
+  function currentDpr() {
+    return Math.min(MR.MAX_DPR, Math.max(1, window.devicePixelRatio || 1));
+  }
+
+  // Detect whether AtlasCanvas.renderBasePlate uses Wave 2 (ctx, data, c, opts) or legacy (canvas, data, styleId, reliefImg, opts).
+  let basePlateUsesCtx = null;
+  function renderPlateToCanvas(cv, dataObj, styleId, reliefBmp, opts) {
+    if (basePlateUsesCtx === null) {
+      const src = typeof renderer.renderBasePlate === "function" ? renderer.renderBasePlate.toString().slice(0, 120) : "";
+      basePlateUsesCtx =
+        /^\s*(?:async\s+)?function\s*\w*\s*\(\s*ctx\b|^\s*\(\s*ctx\b/.test(src) &&
+        !/\(\s*canvas\b/.test(src);
+    }
+    const w = opts.width || 2800;
+    const h = opts.height || 1920;
+    const box = opts.box || world;
+    const zoomRatio = opts.zoomRatio || 1;
+    const disp = opts.displayOpts || opts.display || MR.displayOpts;
+
+    if (basePlateUsesCtx) {
+      if (cv.width !== w || cv.height !== h) {
+        cv.width = w;
+        cv.height = h;
+      }
+      const ctx = cv.getContext("2d");
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const sx = w / box[2],
+        sy = h / box[3];
+      ctx.scale(sx, sy);
+      ctx.translate(-box[0], -box[1]);
+      renderer.renderBasePlate(ctx, dataObj, dataObj.styles[styleId], {
+        width: w,
+        height: h,
+        box,
+        viewBox: [box[0], box[1], box[0] + box[2], box[1] + box[3]],
+        zoomRatio,
+        pxPerWorld: Math.max(sx, sy),
+        reliefImg: reliefBmp,
+        display: disp,
+        displayOpts: disp,
+        skipOrnaments: opts.skipOrnaments,
+      });
+      ctx.restore();
+    } else {
+      renderer.renderBasePlate(cv, dataObj, styleId, reliefBmp, {
+        width: w,
+        height: h,
+        box,
+        zoomRatio,
+        display: disp,
+        displayOpts: disp,
+        skipOrnaments: opts.skipOrnaments,
+      });
+    }
+  }
+
+  function clearPlateCache() {
+    for (const cv of MR.plateCache.values()) {
+      cv.width = 0;
+      cv.height = 0;
+    }
+    MR.plateCache.clear();
+    MR.plateKey = "";
+    MR.sharpBox = null;
+  }
+
+  function releaseActiveRelief() {
+    if (MR.reliefIdleTimer) {
+      clearTimeout(MR.reliefIdleTimer);
+      MR.reliefIdleTimer = 0;
+    }
+    const nextGen = (MR.activeRelief.gen || 0) + 1;
+    if (MR.activeRelief.bitmap && typeof MR.activeRelief.bitmap.close === "function") {
+      try {
+        MR.activeRelief.bitmap.close();
+      } catch {}
+    }
+    MR.activeRelief = { worldId: null, bitmap: null, loading: null, isHd: false, gen: nextGen };
+  }
+
+  function shrinkStageCanvases() {
+    const { baseCanvas, overlayCanvas, hoverCanvas, cameraLayer } = MR.dom;
+    if (baseCanvas) {
+      baseCanvas.width = 0;
+      baseCanvas.height = 0;
+    }
+    if (overlayCanvas) {
+      overlayCanvas.width = 0;
+      overlayCanvas.height = 0;
+    }
+    if (hoverCanvas) {
+      hoverCanvas.width = 0;
+      hoverCanvas.height = 0;
+    }
+    if (cameraLayer) cameraLayer.style.transform = "";
+    MR.rendered.valid = false;
+    MR.sharpBox = null;
+  }
+
+  function updateViewMetrics() {
+    const { view, baseCanvas, overlayCanvas, hoverCanvas } = MR.dom;
+    const r = view.getBoundingClientRect();
+    MR.viewW = Math.max(1, r.width);
+    MR.viewH = Math.max(1, r.height);
+    MR.viewLeft = r.left;
+    MR.viewTop = r.top;
+    const dpr = currentDpr();
+    MR.lastSeenDpr = window.devicePixelRatio || 1;
+    const rawMargin = MR.viewW >= 480 ? Math.min(160, Math.round(Math.min(MR.viewW, MR.viewH) * 0.2)) : 48;
+    // Scale overscan modestly on HiDPI displays so GPU-composited pan headroom stays smooth
+    // while guaranteeing full native 1:1 physical pixel DPR on 4K/5K/6K/Retina monitors.
+    MR.overMargin = MR.viewW >= 480 ? Math.max(96, Math.min(rawMargin, Math.round(240 / Math.max(1, dpr)))) : 48;
+    MR.bufCssW = MR.viewW + MR.overMargin * 2;
+    MR.bufCssH = MR.viewH + MR.overMargin * 2;
+
+    const areaCap = MR.isTouchMobile() ? MR.MAX_AREA_MOBILE : MR.MAX_AREA_DESKTOP;
+    const areaDprBase = Math.sqrt(areaCap / Math.max(1, MR.bufCssW * MR.bufCssH));
+    const areaDprHover = Math.sqrt(areaCap / Math.max(1, MR.viewW * MR.viewH));
+
+    MR.dprBase = Math.min(
+      dpr,
+      MR.MAX_CANVAS_W / Math.max(1, MR.bufCssW),
+      MR.MAX_CANVAS_H / Math.max(1, MR.bufCssH),
+      areaDprBase,
+    );
+    MR.dprHover = Math.min(
+      dpr,
+      MR.MAX_CANVAS_W / Math.max(1, MR.viewW),
+      MR.MAX_CANVAS_H / Math.max(1, MR.viewH),
+      areaDprHover,
+    );
+
+    const bw = Math.max(1, Math.round(MR.bufCssW * MR.dprBase));
+    const bh = Math.max(1, Math.round(MR.bufCssH * MR.dprBase));
+    MR.dprBaseX = bw / MR.bufCssW;
+    MR.dprBaseY = bh / MR.bufCssH;
+    if (baseCanvas.width !== bw || baseCanvas.height !== bh) {
+      baseCanvas.width = bw;
+      baseCanvas.height = bh;
+    }
+    if (overlayCanvas.width !== bw || overlayCanvas.height !== bh) {
+      overlayCanvas.width = bw;
+      overlayCanvas.height = bh;
+    }
+    baseCanvas.dataset.dpr = MR.dprBase.toFixed(3);
+    const posCss = {
+      left: -MR.overMargin + "px",
+      top: -MR.overMargin + "px",
+      width: MR.bufCssW + "px",
+      height: MR.bufCssH + "px",
+    };
+    Object.assign(baseCanvas.style, posCss);
+    Object.assign(overlayCanvas.style, posCss);
+
+    const hw = Math.max(1, Math.round(MR.viewW * MR.dprHover));
+    const hh = Math.max(1, Math.round(MR.viewH * MR.dprHover));
+    MR.dprHoverX = hw / MR.viewW;
+    MR.dprHoverY = hh / MR.viewH;
+    if (hoverCanvas.width !== hw || hoverCanvas.height !== hh) {
+      hoverCanvas.width = hw;
+      hoverCanvas.height = hh;
+    }
+    MR.sharpBox = null;
+    MR.rendered.valid = false;
+    MR.forceCommit = true;
+    if (MR.watchedDpr !== MR.lastSeenDpr) watchDevicePixelRatio();
+  }
+
+  function dataUriToBlob(uri) {
+    const idx = uri.indexOf(";base64,");
+    if (idx < 0) return null;
+    const mime = uri.slice(5, idx) || "image/jpeg";
+    const bin = atob(uri.slice(idx + 8));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: mime });
+  }
+
+  async function ensureReliefBitmap(worldObj, { hd = false } = {}) {
+    if (!worldObj) return null;
+    const wantHd = Boolean(hd && worldObj._reliefHdUrl);
+    const src = wantHd ? worldObj._reliefHdUrl : worldObj.relief || worldObj._reliefUrl;
+    if (!src) return null;
+
+    if (MR.activeRelief.worldId === worldObj.id && MR.activeRelief.bitmap && (!wantHd || MR.activeRelief.isHd)) {
+      return MR.activeRelief.bitmap;
+    }
+    if (
+      MR.activeRelief.worldId === worldObj.id &&
+      MR.activeRelief.loading &&
+      MR.activeRelief.loadingHd === wantHd
+    ) {
+      return MR.activeRelief.loading;
+    }
+
+    const keepOldDuringUpgrade =
+      wantHd && MR.activeRelief.worldId === worldObj.id && MR.activeRelief.bitmap && !MR.activeRelief.isHd;
+    const oldBmp = keepOldDuringUpgrade ? MR.activeRelief.bitmap : null;
+    if (!keepOldDuringUpgrade && MR.activeRelief.bitmap && typeof MR.activeRelief.bitmap.close === "function") {
+      try {
+        MR.activeRelief.bitmap.close();
+      } catch {}
+    }
+
+    const gen = (MR.activeRelief.gen || 0) + 1;
+    const promise = (async () => {
+      try {
+        let blob;
+        if (src.startsWith("data:")) {
+          blob = dataUriToBlob(src);
+        } else {
+          const resp = await fetch(src);
+          if (!resp.ok) throw new Error("Relief HTTP " + resp.status);
+          blob = await resp.blob();
+        }
+        const bmp = await createImageBitmap(blob);
+        if (MR.activeRelief.gen === gen && MR.data?.id === worldObj.id && !MR.dom.main.hidden) {
+          if (oldBmp && oldBmp !== bmp && typeof oldBmp.close === "function") {
+            try {
+              oldBmp.close();
+            } catch {}
+          }
+          MR.activeRelief = { worldId: worldObj.id, bitmap: bmp, loading: null, loadingHd: false, isHd: wantHd, gen };
+          MR.plateKey = "";
+          MR.sharpBox = null;
+          MR.forceCommit = true;
+          schedule(true);
+          return bmp;
+        }
+        if (typeof bmp.close === "function") {
+          try {
+            bmp.close();
+          } catch {}
+        }
+        return null;
+      } catch {
+        // Fallback to HTMLImageElement decode (or preserve standard bitmap if HD fetch failed offline)
+        if (keepOldDuringUpgrade) {
+          if (MR.activeRelief.gen === gen) {
+            MR.activeRelief.loading = null;
+            MR.activeRelief.loadingHd = false;
+          }
+          return oldBmp;
+        }
+        return await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            if (MR.activeRelief.gen === gen && MR.data?.id === worldObj.id && !MR.dom.main.hidden) {
+              MR.activeRelief = { worldId: worldObj.id, bitmap: img, loading: null, loadingHd: false, isHd: wantHd, gen };
+              MR.plateKey = "";
+              MR.sharpBox = null;
+              MR.forceCommit = true;
+              schedule(true);
+              resolve(img);
+            } else {
+              resolve(null);
+            }
+          };
+          img.onerror = () => {
+            if (MR.activeRelief.gen === gen) {
+              MR.activeRelief.loading = null;
+              MR.activeRelief.loadingHd = false;
+            }
+            resolve(null);
+          };
+          img.src = src;
+        });
+      }
+    })();
+
+    MR.activeRelief = {
+      worldId: worldObj.id,
+      bitmap: keepOldDuringUpgrade ? oldBmp : null,
+      loading: promise,
+      loadingHd: wantHd,
+      isHd: false,
+      gen,
+    };
+    return promise;
+  }
+
+  function targetPlateWidth() {
+    const fitCssW = Math.min(MR.viewW, MR.viewH * 1.55);
+    const raw = Math.ceil((fitCssW * MR.dprBase * 1.25) / 256) * 256;
+    const cap = MR.isTouchMobile() ? 3328 : 4864;
+    return clamp(raw, 2560, cap);
+  }
+
+  function computePlateKey(reliefBmp, plateW = targetPlateWidth()) {
+    const relTier = reliefBmp ? (MR.activeRelief.isHd ? 2 : 1) : 0;
+    return [MR.data.id, MR.style, MR.displayBaseMask(), relTier, plateW].join("|");
+  }
+
+  function getBasePlateCanvas() {
+    if (!MR.data || !MR.style) return null;
+    const c = MR.data.styles[MR.style];
+    const wantsRelief = !!(c.usesRelief && MR.displayOpts.terrain && (MR.data.relief || MR.data._reliefUrl));
+    const reliefBmp = wantsRelief && MR.activeRelief.worldId === MR.data.id ? MR.activeRelief.bitmap : null;
+    if (wantsRelief && !reliefBmp) {
+      ensureReliefBitmap(MR.data);
+    }
+    const plateW = targetPlateWidth();
+    const nextKey = computePlateKey(reliefBmp, plateW);
+    MR.plateKey = nextKey;
+    const hit = MR.plateCache.get(nextKey);
+    if (hit) {
+      MR.plateCache.delete(nextKey);
+      MR.plateCache.set(nextKey, hit);
+      return hit;
+    }
+    const plateH = Math.round((plateW * world[3]) / world[2]);
+    const cacheLimit = plateW >= 4096 || MR.isTouchMobile() ? 2 : 3;
+    let cv = null;
+    while (MR.plateCache.size >= cacheLimit) {
+      const oldestKey = MR.plateCache.keys().next().value;
+      const oldCv = MR.plateCache.get(oldestKey);
+      MR.plateCache.delete(oldestKey);
+      if (!cv) cv = oldCv;
+      else if (oldCv) {
+        oldCv.width = 0;
+        oldCv.height = 0;
+      }
+    }
+    if (!cv) cv = document.createElement("canvas");
+    renderPlateToCanvas(cv, MR.data, MR.style, reliefBmp, {
+      width: plateW,
+      height: plateH,
+      zoomRatio: 1,
+      displayOpts: MR.displayOpts,
+    });
+    MR.plateCache.set(nextKey, cv);
+    MR.sharpBox = null;
+    return cv;
+  }
+
+  function visibleRoutes(includeAllStops = false) {
+    return MR.routes
+      .map((r, idx) => ({ r, idx }))
+      .filter(({ r }) => !r.hidden)
+      .map(({ r, idx }) => {
+        if (includeAllStops || MR.current < 0) return { ...r, fullStops: r.stops, _origIdx: idx };
+        if (MR.syncAll) {
+          const mainLen = Math.max(1, (MR.routes[MR.activeRoute]?.stops.length || 1) - 1);
+          const frac = MR.current / mainLen;
+          const stopEnd = Math.min(r.stops.length, Math.max(1, Math.round(frac * (r.stops.length - 1)) + 1));
+          return { ...r, stops: r.stops.slice(0, stopEnd), fullStops: r.stops, _origIdx: idx };
+        }
+        if (idx === MR.activeRoute) return { ...r, stops: r.stops.slice(0, MR.current + 1), fullStops: r.stops, _origIdx: idx };
+        return { ...r, fullStops: r.stops, _origIdx: idx };
+      });
+  }
+
+  function cancelDeferredRender(clearWheel = false) {
+    if (MR.settleTimer) {
+      clearTimeout(MR.settleTimer);
+      MR.settleTimer = 0;
+    }
+    if (MR.sharpenTimer) {
+      clearTimeout(MR.sharpenTimer);
+      MR.sharpenTimer = 0;
+    }
+    if (MR.sharpenIdle && typeof cancelIdleCallback === "function") {
+      cancelIdleCallback(MR.sharpenIdle);
+      MR.sharpenIdle = 0;
+    }
+    if (clearWheel) {
+      if (MR.wheelTimer) {
+        clearTimeout(MR.wheelTimer);
+        MR.wheelTimer = 0;
+      }
+      MR.wheelActive = false;
+    }
+  }
+
+  function needsSharpBase() {
+    if (!MR.data || !MR.style) return false;
+    const zoomRatio = Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
+    if (zoomRatio > 1.05) return true;
+    const hit = MR.plateCache.get(MR.plateKey);
+    const displayPhysW = world[2] * MR.scale * MR.dprBase;
+    return !hit || displayPhysW > hit.width * 1.02;
+  }
+
+  function maybeUpgradeReliefHd() {
+    if (!MR.data || !MR.style || !MR.data._reliefHdUrl) return;
+    const c = MR.data.styles[MR.style];
+    if (!c?.usesRelief || !MR.displayOpts.terrain) return;
+    const zoomRatio = Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
+    if (zoomRatio >= 2.4 && (!MR.activeRelief.isHd || MR.activeRelief.worldId !== MR.data.id)) {
+      ensureReliefBitmap(MR.data, { hd: true });
+    }
+  }
+
+  function queueSettledPasses(afterAnim = false) {
+    cancelDeferredRender(false);
+    if (MR.anim || MR.pointers.size || MR.wheelActive) return;
+    if (
+      !MR.rendered.valid ||
+      MR.rendered.x !== MR.x ||
+      MR.rendered.y !== MR.y ||
+      MR.rendered.scale !== MR.scale ||
+      MR.rendered.lowQual
+    ) {
+      MR.settleTimer = setTimeout(
+        () => {
+          MR.settleTimer = 0;
+          if (!MR.anim && !MR.pointers.size && !MR.wheelActive && !MR.dom.main.hidden) {
+            MR.forceCommit = true;
+            schedule(true);
+          }
+        },
+        afterAnim ? 16 : 90,
+      );
+      return;
+    }
+    maybeUpgradeReliefHd();
+    if (needsSharpBase()) {
+      MR.sharpenTimer = setTimeout(
+        () => {
+          MR.sharpenTimer = 0;
+          const run = () => {
+            MR.sharpenIdle = 0;
+            if (!MR.anim && !MR.pointers.size && !MR.wheelActive && !MR.dom.main.hidden) renderSharpBase();
+          };
+          if (!afterAnim && typeof requestIdleCallback === "function") {
+            MR.sharpenIdle = requestIdleCallback(run, { timeout: 320 });
+          } else {
+            run();
+          }
+        },
+        afterAnim ? 40 : 160,
+      );
+    }
+  }
+
+  function renderSharpBase() {
+    if (!MR.data || !MR.style || !needsSharpBase() || MR.anim || MR.pointers.size || MR.wheelActive) return;
+    maybeUpgradeReliefHd();
+    const zoomRatio = Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
+    if (!MR.rendered.valid || MR.rendered.x !== MR.x || MR.rendered.y !== MR.y || MR.rendered.scale !== MR.scale) {
+      commitFrame(false);
+    }
+    if (
+      MR.sharpBox &&
+      MR.sharpBox.x === MR.rendered.x &&
+      MR.sharpBox.y === MR.rendered.y &&
+      MR.sharpBox.scale === MR.rendered.scale &&
+      MR.sharpBox.key === MR.plateKey
+    ) {
+      return;
+    }
+    const c = MR.data.styles[MR.style];
+    const wantsRelief = !!(c.usesRelief && MR.displayOpts.terrain);
+    const reliefBmp = wantsRelief && MR.activeRelief.worldId === MR.data.id ? MR.activeRelief.bitmap : null;
+    const boxX = (-MR.overMargin - MR.rendered.x) / MR.rendered.scale;
+    const boxY = (-MR.overMargin - MR.rendered.y) / MR.rendered.scale;
+    const boxW = MR.bufCssW / MR.rendered.scale;
+    const boxH = MR.bufCssH / MR.rendered.scale;
+    const { baseCanvas } = MR.dom;
+    renderPlateToCanvas(baseCanvas, MR.data, MR.style, reliefBmp, {
+      width: baseCanvas.width,
+      height: baseCanvas.height,
+      box: [boxX, boxY, boxW, boxH],
+      zoomRatio,
+      displayOpts: MR.displayOpts,
+    });
+    const bctx = baseCanvas.getContext("2d");
+    bctx.save();
+    bctx.setTransform(MR.dprBaseX, 0, 0, MR.dprBaseY, 0, 0);
+    const ox = MR.overMargin + MR.rendered.x,
+      oy = MR.overMargin + MR.rendered.y;
+    const w = world[2] * MR.rendered.scale,
+      h = world[3] * MR.rendered.scale;
+    if (ox > 0) bctx.clearRect(0, 0, ox, MR.bufCssH);
+    if (oy > 0) bctx.clearRect(0, 0, MR.bufCssW, oy);
+    if (ox + w < MR.bufCssW) bctx.clearRect(ox + w, 0, MR.bufCssW - (ox + w), MR.bufCssH);
+    if (oy + h < MR.bufCssH) bctx.clearRect(0, oy + h, MR.bufCssW, MR.bufCssH - (oy + h));
+    bctx.strokeStyle = "rgba(0, 0, 0, 0.35)";
+    bctx.lineWidth = 1;
+    bctx.strokeRect(ox - 0.5, oy - 0.5, w + 1, h + 1);
+    bctx.restore();
+    MR.sharpBox = { x: MR.rendered.x, y: MR.rendered.y, scale: MR.rendered.scale, key: MR.plateKey };
+    baseCanvas.dataset.sharp = "1";
+  }
+
+  let hoverChecksOrigIdx = null;
+  function drawHover() {
+    if (!MR.data || !MR.style || MR.dom.main.hidden) return;
+    const c = MR.data.styles[MR.style];
+    const hoverFn = renderer.renderHoverLayer || renderer.drawHoverLayer;
+    if (typeof hoverFn !== "function") return;
+    if (hoverChecksOrigIdx === null) {
+      hoverChecksOrigIdx = hoverFn.toString().includes("_origIdx");
+    }
+    const jLayout = MR.displayOpts.routes ? MR.lastJourneyLayout : null;
+    let effHoverRoute = -1;
+    if (MR.hoveredRouteIdx >= 0 && jLayout && !MR.routes[MR.hoveredRouteIdx]?.hidden) {
+      if (hoverChecksOrigIdx) {
+        effHoverRoute = MR.hoveredRouteIdx;
+      } else {
+        const matchLeg = jLayout.legs?.find(
+          (leg) => (leg.route?._origIdx ?? leg.routeIdx) === MR.hoveredRouteIdx,
+        );
+        effHoverRoute = matchLeg ? matchLeg.routeIdx : -1;
+      }
+    }
+    hoverFn(
+      MR.dom.hoverCanvas,
+      c,
+      MR.hoveredHit,
+      effHoverRoute,
+      jLayout,
+      { x: MR.x, y: MR.y, scale: MR.scale, dpr: MR.dprHover, dprX: MR.dprHoverX, dprY: MR.dprHoverY },
+      {
+        unit: MR.lastOverlayFactor,
+        labelScale: MR.lastOverlayLabelScale,
+        isSurvey: !!MR.data.geography?.survey,
+        showBadges: MR.displayOpts.badges,
+      },
+    );
+  }
+
+  function commitFrame(allowFastSkipBase = true) {
+    const plateCv = getBasePlateCanvas();
+    if (!plateCv) return;
+    const { baseCanvas, overlayCanvas, cameraLayer } = MR.dom;
+    baseCanvas.dataset.plateWidth = String(plateCv.width);
+    const zoomRatio = Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
+    const width = world[2] * MR.scale,
+      height = world[3] * MR.scale;
+
+    const isSharpValid =
+      allowFastSkipBase &&
+      MR.sharpBox &&
+      MR.sharpBox.x === MR.x &&
+      MR.sharpBox.y === MR.y &&
+      MR.sharpBox.scale === MR.scale &&
+      MR.sharpBox.key === MR.plateKey;
+
+    const isInteractive = !!(MR.anim || MR.pointers.size || MR.wheelActive);
+    if (!isSharpValid) {
+      const bctx = baseCanvas.getContext("2d");
+      bctx.save();
+      bctx.setTransform(MR.dprBaseX, 0, 0, MR.dprBaseY, 0, 0);
+      bctx.clearRect(0, 0, MR.bufCssW, MR.bufCssH);
+      bctx.translate(MR.overMargin, MR.overMargin);
+      bctx.imageSmoothingEnabled = true;
+      bctx.imageSmoothingQuality = isInteractive ? "low" : "high";
+      bctx.drawImage(plateCv, MR.x, MR.y, width, height);
+      bctx.strokeStyle = "rgba(0, 0, 0, 0.35)";
+      bctx.lineWidth = 1;
+      bctx.strokeRect(MR.x - 0.5, MR.y - 0.5, width + 1, height + 1);
+      bctx.restore();
+      MR.sharpBox = null;
+      baseCanvas.dataset.sharp = "0";
+    }
+
+    const c = MR.data.styles[MR.style];
+    const minFactor = MR.data.layout.minFactor ?? 0.12;
+    const minLabelScale = MR.data.layout.minLabelScale ?? 0.18;
+    const zoomTier = quantizeZoom(zoomRatio);
+    const tierScale = Math.max(1e-4, MR.fitted * zoomTier);
+    const effScale = MR.pointers.size || MR.anim || MR.wheelActive ? tierScale : MR.scale;
+    const factor = clamp(Math.round(16 / effScale) / 16, minFactor, 1.45);
+    const labelScale = clamp(
+      Math.round((MR.data.layout.interactiveLabelBase + factor * 0.84) * 14) / 14,
+      minLabelScale,
+      1,
+    );
+    MR.lastOverlayFactor = factor;
+    MR.lastOverlayLabelScale = labelScale;
+
+    const anyLabels = MR.displayOpts.settlements || MR.displayOpts.titles || MR.displayOpts.zoomLandmarks;
+    const lblKey = [
+      MR.data.id,
+      MR.style,
+      labelScale,
+      zoomTier,
+      MR.displayOpts.settlements ? 1 : 0,
+      MR.displayOpts.titles ? 1 : 0,
+      MR.displayOpts.zoomLandmarks ? 1 : 0,
+    ].join("|");
+    if (MR.lastLabelKey !== lblKey) {
+      const chart = c.elevation ? "elevation" : c.star ? "stars" : "land";
+      const geom = map.prepareWorld(MR.data, chart);
+      MR.lastLabelLayout = anyLabels
+        ? labelsMod.layout(c, MR.data.places, world, labelScale, {
+            zoomRatio: zoomTier,
+            showSettlements: MR.displayOpts.settlements,
+            showTitles: MR.displayOpts.titles,
+            showDetails: MR.displayOpts.zoomLandmarks,
+            roads: geom.roadGeoms,
+            lanes: geom.laneGeoms,
+            lines: geom.lineGeoms,
+            peaks: geom.peaks,
+            trees: geom.trees,
+            survey: !!MR.data.geography?.survey,
+          })
+        : null;
+      MR.lastLabelKey = lblKey;
+    }
+
+    const shown = MR.displayOpts.routes ? visibleRoutes() : [];
+    const jKey = [
+      MR.data.id,
+      MR.style,
+      factor,
+      labelScale,
+      shown.map((r) => r.name + ":" + r.stops.length + ":" + (r.isTrunk ? "T" : "") + (r.color || "")).join(","),
+      MR.current,
+      MR.activeRoute,
+      MR.syncAll ? 1 : 0,
+    ].join("|");
+    if (shown.length && MR.lastJourneyKey !== jKey) {
+      const activeVisIdx = shown.findIndex((r) => r._origIdx === MR.activeRoute);
+      MR.lastJourneyLayout = trips.compute(MR.data, shown, c, factor, {
+        active: MR.current,
+        activeRoute: activeVisIdx >= 0 ? activeVisIdx : 0,
+        allNames: trips.keys(MR.routes),
+        box: world,
+        labelScale,
+        labelLayout: MR.lastLabelLayout,
+        badgeMode: MR.routes.length === 1 ? "numbers" : "letters",
+        forceLetters: MR.routes.length > 1,
+        buildSvgPaths: false,
+      });
+      MR.lastJourneyKey = jKey;
+    } else if (!shown.length) {
+      MR.lastJourneyLayout = null;
+      MR.lastJourneyKey = "";
+    }
+
+    const octx = overlayCanvas.getContext("2d");
+    octx.save();
+    octx.setTransform(MR.dprBaseX, 0, 0, MR.dprBaseY, 0, 0);
+    octx.clearRect(0, 0, MR.bufCssW, MR.bufCssH);
+    octx.translate(MR.overMargin + MR.x, MR.overMargin + MR.y);
+    octx.scale(MR.scale, MR.scale);
+    octx.beginPath();
+    octx.rect(0, 0, world[2], world[3]);
+    octx.clip();
+
+    const viewBox = [
+      clamp((-MR.overMargin - MR.x) / MR.scale, 0, world[2]),
+      clamp((-MR.overMargin - MR.y) / MR.scale, 0, world[3]),
+      clamp((MR.viewW + MR.overMargin - MR.x) / MR.scale, 0, world[2]),
+      clamp((MR.viewH + MR.overMargin - MR.y) / MR.scale, 0, world[3]),
+    ];
+
+    if (MR.lastLabelLayout) {
+      renderer.drawLabelsLayer(octx, c, MR.lastLabelLayout, viewBox, labelScale, null, null, !!MR.data.geography?.survey);
+    }
+    if (MR.displayOpts.routes && MR.lastJourneyLayout) {
+      renderer.drawJourneysLayer(octx, c, MR.lastJourneyLayout, factor, {
+        showChevrons: MR.displayOpts.chevrons,
+        showBadges: MR.displayOpts.badges,
+        showPresenceRings: MR.displayOpts.presenceRings,
+        hoveredRoute: -1,
+        hoveredStop: null,
+      });
+    }
+    octx.restore();
+
+    cameraLayer.style.transform = "";
+    MR.rendered = {
+      valid: true,
+      x: MR.x,
+      y: MR.y,
+      scale: MR.scale,
+      plateKey: MR.plateKey,
+      lowQual: isInteractive && !isSharpValid,
+    };
+    MR.forceCommit = false;
+    drawHover();
+  }
+
+  function withinOverscan(relX, relY, relS) {
+    if (Math.abs(Math.log2(relS)) >= 0.55) return false;
+    const leftInBuf = -relX / relS;
+    const topInBuf = -relY / relS;
+    const rightInBuf = (MR.viewW - relX) / relS;
+    const bottomInBuf = (MR.viewH - relY) / relS;
+    const pad = 4;
+    return (
+      leftInBuf >= -MR.overMargin + pad &&
+      topInBuf >= -MR.overMargin + pad &&
+      rightInBuf <= MR.viewW + MR.overMargin - pad &&
+      bottomInBuf <= MR.viewH + MR.overMargin - pad
+    );
+  }
+
+  function display(ts) {
+    MR.raf = 0;
+    if (!MR.data || !MR.style || MR.dom.main.hidden) return;
+    if (Math.abs((window.devicePixelRatio || 1) - MR.lastSeenDpr) > 1e-3) {
+      updateViewMetrics();
+    }
+
+    let justFinishedAnim = false;
+    if (MR.anim) {
+      const t = Math.min(1, (ts - MR.anim.t0) / MR.anim.dur);
+      const ease = 1 - Math.pow(1 - t, 3);
+      MR.x = MR.anim.x0 + (MR.anim.x1 - MR.anim.x0) * ease;
+      MR.y = MR.anim.y0 + (MR.anim.y1 - MR.anim.y0) * ease;
+      MR.scale = MR.anim.s0 + (MR.anim.s1 - MR.anim.s0) * ease;
+      if (t >= 1) {
+        MR.anim = null;
+        justFinishedAnim = true;
+      } else {
+        schedule();
+      }
+    }
+
+    const width = world[2] * MR.scale,
+      height = world[3] * MR.scale;
+    MR.x = clamp(MR.x, Math.min(drawerInsetLeft(), MR.viewW * 0.22 - width), MR.viewW * 0.85);
+    MR.y = clamp(MR.y, Math.min(0, MR.viewH * 0.22 - height), MR.viewH * 0.82);
+
+    $("percent").value = Math.round((100 * MR.scale) / MR.fitted) + "%";
+
+    const c = MR.data.styles[MR.style];
+    const wantsRelief = !!(c.usesRelief && MR.displayOpts.terrain && (MR.data.relief || MR.data._reliefUrl));
+    const reliefBmp = wantsRelief && MR.activeRelief.worldId === MR.data.id ? MR.activeRelief.bitmap : null;
+    const expectedPlateKey = computePlateKey(reliefBmp);
+
+    // 60fps compositor fast path: pure GPU translate3d/scale while inside overscan margin!
+    if (!MR.forceCommit && !justFinishedAnim && MR.rendered.valid && MR.rendered.plateKey === expectedPlateKey) {
+      const relS = MR.scale / MR.rendered.scale;
+      const relX = MR.x - MR.rendered.x * relS;
+      const relY = MR.y - MR.rendered.y * relS;
+      if (withinOverscan(relX, relY, relS)) {
+        MR.dom.cameraLayer.style.transform = `translate3d(${relX.toFixed(2)}px, ${relY.toFixed(2)}px, 0) scale(${relS.toFixed(5)})`;
+        if (MR.hoveredHit || MR.hoveredRouteIdx >= 0) drawHover();
+        queueSettledPasses(false);
+        return;
+      }
+    }
+
+    commitFrame(true);
+    queueSettledPasses(justFinishedAnim);
+  }
+
+  function schedule(commit = false) {
+    if (commit) MR.forceCommit = true;
+    if (!MR.raf) MR.raf = requestAnimationFrame(display);
+  }
+
+  function targetFor(box) {
+    const leftInset = drawerInsetLeft();
+    const mobileDrawerH =
+      window.innerWidth <= 720 && !MR.dom.drawer.classList.contains("collapsed") && !MR.dom.main.hidden
+        ? Math.round(window.innerHeight * 0.43) + 14
+        : 0;
+    const bottomInset = mobileDrawerH + (!$("dock").hidden ? 96 : 24);
+    const pad = MR.viewW < 620 ? 10 : 24;
+    const availW = Math.max(120, MR.viewW - leftInset - 2 * pad);
+    const availH = Math.max(120, MR.viewH - bottomInset - 2 * pad);
+    MR.fitted = Math.min(availW / world[2], availH / world[3]);
+    const s = Math.min(availW / box[2], availH / box[3], 32 * MR.fitted);
+    const tx = leftInset + pad + availW / 2 - (box[0] + box[2] / 2) * s;
+    const ty = pad + availH / 2 - (box[1] + box[3] / 2) * s;
+    return { x: tx, y: ty, scale: s };
+  }
+
+  function fit(box = MR.frame, animate = false) {
+    $("callout").hidden = true;
+    MR.focused = box;
+    const tgt = targetFor(box);
+    const doAnimate = animate && MR.viewW > 1 && !MR.prefersReducedMotion();
+    if (doAnimate) {
+      MR.anim = {
+        x0: MR.x,
+        y0: MR.y,
+        s0: MR.scale,
+        x1: tgt.x,
+        y1: tgt.y,
+        s1: tgt.scale,
+        t0: performance.now(),
+        dur: 260,
+      };
+    } else {
+      MR.anim = null;
+      MR.x = tgt.x;
+      MR.y = tgt.y;
+      MR.scale = tgt.scale;
+    }
+    schedule(!doAnimate);
+  }
+
+  function zoom(factor, u = (MR.viewW + drawerInsetLeft()) / 2, v = MR.viewH / 2) {
+    MR.anim = null;
+    cancelDeferredRender(false);
+    $("callout").hidden = true;
+    const s = clamp(MR.scale * factor, MR.fitted * 0.6, MR.fitted * 44);
+    MR.x = u - ((u - MR.x) * s) / MR.scale;
+    MR.y = v - ((v - MR.y) * s) / MR.scale;
+    MR.scale = s;
+    schedule();
+  }
+
+  function clampBoxToWorldAndPanel(box, pt) {
+    let minX = 0,
+      minY = 0,
+      maxX = world[2],
+      maxY = world[3];
+    const cells = panelCells(MR.data.geography.panels);
+    if (cells) {
+      const cell = cells.find(([cx, cy, cw, ch]) => pt[0] >= cx && pt[1] >= cy && pt[0] <= cx + cw && pt[1] <= cy + ch);
+      if (cell) {
+        minX = cell[0];
+        minY = cell[1];
+        maxX = cell[0] + cell[2];
+        maxY = cell[1] + cell[3];
+      }
+    }
+    const w = Math.min(box[2], maxX - minX);
+    const h = Math.min(box[3], maxY - minY);
+    return [clamp(box[0], minX, maxX - w), clamp(box[1], minY, maxY - h), w, h];
+  }
+
+  // Hover hit-testing & tooltip
+  const dist2 = ([a, b]) => Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
+  const mid = (ps, k) => (ps[0][k] + ps[ps.length - 1][k]) / 2;
+  const localPtr = (e) => ({ x: e.clientX - MR.viewLeft, y: e.clientY - MR.viewTop });
+
+  function hitKey(hit) {
+    if (!hit) return "";
+    if (hit.kind === "stop") return "stop:" + (hit.badge?.name ?? "");
+    if (hit.kind === "leg") {
+      const rIdx = hit.leg?.route?._origIdx ?? hit.leg?.routeIdx ?? "";
+      return "leg:" + rIdx + ":" + (hit.leg?.legIdx ?? "");
+    }
+    if (hit.kind === "settlement") return "settlement:" + (hit.settlement?.name ?? "");
+    if (hit.kind === "detail") return "detail:" + (hit.detail?.name ?? "");
+    return hit.kind;
+  }
+
+  function updateTooltip(px, py, hit, key) {
+    const tip = $("tooltip");
+    if (!hit || MR.pointers.size) {
+      tip.hidden = true;
+      MR.lastTooltipKey = "";
+      MR.dom.view.classList.remove("pointer");
+      return;
+    }
+    MR.dom.view.classList.add("pointer");
+    if (key !== MR.lastTooltipKey) {
+      MR.lastTooltipKey = key;
+      if (hit.kind === "stop") {
+        const b = hit.badge;
+        const visitors = [...new Set(b.visits.map((v) => v.route.name))].join(", ");
+        const withinTxt = b.absorbedAreas?.length ? " · in " + b.absorbedAreas.join(", ") : "";
+        tip.innerHTML = `<strong>${esc(b.name)}${esc(withinTxt)}${b.approx ? " · est." : ""}</strong><small>${esc(visitors)} (click for stops)</small>`;
+      } else if (hit.kind === "leg") {
+        const l = hit.leg;
+        tip.innerHTML = `<strong>${esc(l.route.name)}</strong><small>${esc(l.from)} → ${esc(l.to)}${l.mode !== "land" ? " · " + esc(l.mode) : ""}</small>`;
+      } else if (hit.kind === "settlement") {
+        const s = hit.settlement;
+        const chart = MR.data.geography?.chart || "land";
+        const survey = chart === "land" && !!MR.data.geography?.survey;
+        const majorLbl =
+          chart === "stars"
+            ? "Charted body or system"
+            : chart === "elevation"
+              ? "Major ringdom or hub"
+              : survey
+                ? "Major civic landmark"
+                : "Major stronghold";
+        const minorLbl =
+          chart === "stars"
+            ? "Inferred placement"
+            : chart === "elevation"
+              ? "Chamber / station"
+              : survey
+                ? "Address or local site"
+                : "Settlement / landmark";
+        tip.innerHTML = `<strong>${esc(s.name)}</strong><small>${s.fort ? majorLbl : minorLbl}</small>`;
+      } else if (hit.kind === "detail") {
+        const d = hit.detail;
+        const labels = {
+          town: "Local town",
+          village: "Village",
+          fort: "Outpost / fort",
+          ruin: "Ruins",
+          port: "Harbour / port",
+          bridge: "Bridge / crossing",
+          pass: "Mountain pass",
+          landmark: "Landmark",
+          station: "Waystation / outpost",
+          estimate: "Approximate landmark",
+        };
+        tip.innerHTML = `<strong>${esc(d.name)}</strong><small>${labels[d.kind] || "Detail landmark"}</small>`;
+      }
+    }
+    tip.hidden = false;
+    const tipW = tip.offsetWidth || 240;
+    const tipH = tip.offsetHeight || 48;
+    tip.style.left = clamp(px + 14, 10, Math.max(10, MR.viewW - tipW - 10)) + "px";
+    tip.style.top = clamp(py - tipH - 10, 10, Math.max(10, MR.viewH - tipH - 10)) + "px";
+  }
+
+  function runHoverHit() {
+    MR.hoverRaf = 0;
+    const p = MR.pendingHover;
+    MR.pendingHover = null;
+    if (!p || !MR.data || MR.dom.main.hidden || MR.pointers.size) return;
+    const wx = (p.x - MR.x) / MR.scale,
+      wy = (p.y - MR.y) / MR.scale;
+    const hit = renderer.hitTest(wx, wy, MR.scale, MR.lastLabelLayout, MR.lastJourneyLayout, MR.displayOpts);
+    const prevKey = hitKey(MR.hoveredHit);
+    const nextKey = hitKey(hit);
+    MR.hoveredHit = hit;
+    updateTooltip(p.x, p.y, hit, nextKey);
+    if (prevKey !== nextKey) drawHover();
+  }
+
+  // DPR change monitoring
+  let dprMedia = null;
+  function onDprChange() {
+    watchDevicePixelRatio();
+    if (!MR.dom.main.hidden && MR.data) {
+      updateViewMetrics();
+      schedule(true);
+    } else if (!$("library").hidden) {
+      MR.clearSpotlightCache();
+      if (MR.spotlightShelf) MR.renderSpotlight(MR.spotlightShelf, MR.spotlightStyle);
+      if (MR.resumeThumbPump) MR.resumeThumbPump();
+    }
+  }
+
+  function watchDevicePixelRatio() {
+    if (typeof window.matchMedia !== "function") return;
+    const cur = window.devicePixelRatio || 1;
+    if (dprMedia && MR.watchedDpr === cur) return;
+    if (dprMedia && typeof dprMedia.removeEventListener === "function") {
+      try {
+        dprMedia.removeEventListener("change", onDprChange);
+      } catch {}
+    }
+    MR.watchedDpr = cur;
+    dprMedia = window.matchMedia(`(resolution: ${cur}dppx)`);
+    if (dprMedia && typeof dprMedia.addEventListener === "function") {
+      dprMedia.addEventListener("change", onDprChange, { once: true });
+    }
+  }
+
+  function bindViewportEvents() {
+    const { view } = MR.dom;
+    view.onpointerdown = (e) => {
+      if (e.button !== 0 || MR.pointers.size >= 2) return;
+      MR.anim = null;
+      cancelDeferredRender(true);
+      if (MR.hasOpenPopover()) MR.closePopovers(false);
+      $("callout").hidden = true;
+      $("tooltip").hidden = true;
+      MR.lastTooltipKey = "";
+      const p = localPtr(e);
+      const wx = (p.x - MR.x) / MR.scale,
+        wy = (p.y - MR.y) / MR.scale;
+      const hit = !MR.pointers.size
+        ? renderer.hitTest(wx, wy, MR.scale, MR.lastLabelLayout, MR.lastJourneyLayout, MR.displayOpts)
+        : null;
+      MR.tap = { ...p, hit };
+      view.setPointerCapture(e.pointerId);
+      MR.pointers.set(e.pointerId, p);
+    };
+
+    view.onpointermove = (e) => {
+      const p = localPtr(e);
+      if (!MR.pointers.has(e.pointerId)) {
+        if (!MR.data || MR.dom.main.hidden) return;
+        MR.pendingHover = p;
+        if (!MR.hoverRaf) MR.hoverRaf = requestAnimationFrame(runHoverHit);
+        return;
+      }
+      cancelDeferredRender(false);
+      if (MR.tap && Math.hypot(MR.tap.x - p.x, MR.tap.y - p.y) > 6) MR.tap = null;
+      const before = [...MR.pointers.values()];
+      MR.pointers.set(e.pointerId, p);
+      const after = [...MR.pointers.values()];
+      const u = mid(before, "x"),
+        v = mid(before, "y");
+      if (before.length === 2) zoom(dist2(after) / dist2(before), u, v);
+      MR.x += mid(after, "x") - u;
+      MR.y += mid(after, "y") - v;
+      schedule();
+    };
+
+    view.onpointerleave = () => {
+      MR.pendingHover = null;
+      if (MR.hoveredHit) {
+        MR.hoveredHit = null;
+        $("tooltip").hidden = true;
+        MR.lastTooltipKey = "";
+        view.classList.remove("pointer");
+        drawHover();
+      }
+    };
+
+    view.onpointerup = (e) => {
+      if (MR.tap && MR.pointers.has(e.pointerId)) {
+        if (MR.tap.hit?.kind === "stop") {
+          MR.openCallout(MR.tap.hit.badge);
+        } else if (MR.tap.hit?.kind === "leg") {
+          MR.activeRoute = MR.tap.hit.leg.route._origIdx ?? MR.tap.hit.leg.routeIdx;
+          MR.showStop(MR.tap.hit.leg.legIdx + 1, false);
+          MR.renderActiveTray();
+          MR.renderFollow();
+          MR.renderNotes();
+        }
+      }
+      MR.tap = null;
+      MR.pointers.delete(e.pointerId);
+      if (!MR.pointers.size) queueSettledPasses();
+    };
+
+    view.onlostpointercapture = view.onpointercancel = (e) => {
+      MR.tap = null;
+      MR.pointers.delete(e.pointerId);
+      if (!MR.pointers.size) queueSettledPasses();
+    };
+
+    view.ondblclick = (e) => {
+      const p = localPtr(e);
+      zoom(1.85, p.x, p.y);
+    };
+
+    view.addEventListener(
+      "wheel",
+      (e) => {
+        e.preventDefault();
+        MR.wheelActive = true;
+        const p = localPtr(e);
+        zoom(Math.exp(clamp(-e.deltaY * (e.deltaMode ? 0.04 : 0.0022), -0.8, 0.8)), p.x, p.y);
+        if (MR.wheelTimer) clearTimeout(MR.wheelTimer);
+        MR.wheelTimer = setTimeout(() => {
+          MR.wheelTimer = 0;
+          MR.wheelActive = false;
+          if (!MR.anim && !MR.pointers.size && !MR.dom.main.hidden) queueSettledPasses(false);
+        }, 140);
+      },
+      { passive: false },
+    );
+
+    $("in").onclick = () => zoom(1.5);
+    $("out").onclick = () => zoom(1 / 1.5);
+    $("reset").onclick = () => {
+      if (MR.activeRegion) MR.setRegion("", { fitView: true, close: false });
+      else fit(MR.frame, true);
+    };
+  }
+
+  MR.drawerInsetLeft = drawerInsetLeft;
+  MR.currentDpr = currentDpr;
+  MR.renderPlateToCanvas = renderPlateToCanvas;
+  MR.clearPlateCache = clearPlateCache;
+  MR.releaseActiveRelief = releaseActiveRelief;
+  MR.shrinkStageCanvases = shrinkStageCanvases;
+  MR.updateViewMetrics = updateViewMetrics;
+  MR.ensureReliefBitmap = ensureReliefBitmap;
+  MR.computePlateKey = computePlateKey;
+  MR.visibleRoutes = visibleRoutes;
+  MR.cancelDeferredRender = cancelDeferredRender;
+  MR.needsSharpBase = needsSharpBase;
+  MR.queueSettledPasses = queueSettledPasses;
+  MR.renderSharpBase = renderSharpBase;
+  MR.drawHover = drawHover;
+  MR.commitFrame = commitFrame;
+  MR.schedule = schedule;
+  MR.fit = fit;
+  MR.zoom = zoom;
+  MR.clampBoxToWorldAndPanel = clampBoxToWorldAndPanel;
+  MR.onDprChange = onDprChange;
+  MR.watchDevicePixelRatio = watchDevicePixelRatio;
+  MR.bindViewportEvents = bindViewportEvents;
+})(_MR);

@@ -1,86 +1,35 @@
 const AtlasLabels = ((base) => {
   const { circle, group, round, text, use, world } = base;
 
+  let cachedSymbols = null;
+  function getSymbols() {
+    if (cachedSymbols) return cachedSymbols;
+    if (typeof AtlasSymbols !== "undefined") cachedSymbols = AtlasSymbols;
+    else if (typeof module !== "undefined") cachedSymbols = require("./symbols");
+    return cachedSymbols;
+  }
+
+  const NARROW_CHARS = new Set("ilI1|.,:;'!jtfr()[] /·`");
+  const WIDE_CHARS = new Set("MWmw@#%&QGOD");
+  function estimateTextWidth(str, fontSize, factor = 0.5, tracking = 0) {
+    if (!str) return 0;
+    let units = 0;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (NARROW_CHARS.has(ch)) units += 0.62;
+      else if (WIDE_CHARS.has(ch)) units += 1.32;
+      else if (ch >= "A" && ch <= "Z") units += 1.12;
+      else units += 0.98;
+    }
+    return units * fontSize * factor + Math.max(0, str.length - 1) * tracking;
+  }
+
   function marker(c, x, y, fort, survey = false, kind = "") {
-    if (c.star)
-      return (
-        circle(x, y, fort ? 6.2 : 3.8, `fill="${c.paper}" stroke="${c.pen}" stroke-width="${fort ? 1.05 : 0.8}"`) +
-        (fort ? circle(x, y, 4.1, `fill="none" stroke="${c.trim}" stroke-width=".6" opacity=".7"`) : "") +
-        circle(x, y, fort ? 3.2 : 2.1, `fill="${fort ? c.trim : c.pen}"`)
-      );
-    if (c.elevation) {
-      if (fort) {
-        return (
-          `<path d="M${round(x)},${round(y - 8.2)}L${round(x + 8.2)},${round(y)}L${round(x)},${round(y + 8.2)}L${round(x - 8.2)},${round(y)}Z" fill="${c.paper}" fill-opacity=".92"/>` +
-          `<path d="M${round(x)},${round(y - 6.6)}L${round(x + 6.6)},${round(y)}L${round(x)},${round(y + 6.6)}L${round(x - 6.6)},${round(y)}Z" fill="${c.paper}" stroke="${c.pen}" stroke-width="1.35"/>` +
-          circle(x, y, 2.5, `fill="${c.trim}"`)
-        );
-      }
-      return (
-        circle(x, y, 5.0, `fill="${c.paper}" fill-opacity=".9"`) +
-        circle(x, y, 3.6, `fill="${c.paper}" stroke="${c.pen}" stroke-width="1.2"`) +
-        circle(x, y, 1.5, `fill="${c.pen}"`)
-      );
-    }
-    if (!c.modern && !survey) {
-      if (kind === "capital") return use("capital", x, y, 0.92);
-      if (kind === "fortress") return use("keep", x, y, 0.88);
-      if (kind === "city") return use("cityMark", x, y, fort ? 1.05 : 0.85);
-      if (kind === "port") return use("portMark", x, y, fort ? 1.05 : 0.88);
-      if (kind === "ruin") return use("ruinMark", x, y, fort ? 1.0 : 0.86);
-      if (kind === "temple") return use("templeMark", x, y, fort ? 0.96 : 0.84);
-      if (kind === "camp") return use("campMark", x, y, fort ? 1.0 : 0.85);
-      if (kind === "battlefield") return use("battleMark", x, y, fort ? 1.0 : 0.85);
-      if (kind === "pass") return use("passMark", x, y, fort ? 1.05 : 0.9);
-      if (fort) return use("keep", x, y, 0.88);
-    }
-    if (c.modern && !survey) {
-      if (kind === "capital") {
-        return (
-          circle(x, y, 6.2, `fill="${c.paper}" stroke="${c.pen}" stroke-width="1.35"`) +
-          circle(x, y, 3.6, `fill="none" stroke="${c.trim}" stroke-width=".75"`) +
-          circle(x, y, 1.85, `fill="${c.pen}"`)
-        );
-      }
-      if (kind === "fortress") {
-        return (
-          `<path d="M${round(x)},${round(y - 6.0)}L${round(x + 6.0)},${round(y)}L${round(x)},${round(y + 6.0)}L${round(x - 6.0)},${round(y)}Z" fill="${c.paper}" stroke="${c.pen}" stroke-width="1.3"/>` +
-          circle(x, y, 1.8, `fill="${c.pen}"`)
-        );
-      }
-      if (kind === "port") {
-        return (
-          circle(x, y, fort ? 5.2 : 3.8, `fill="${c.paper}" stroke="${c.water}" stroke-width="1.35"`) +
-          circle(x, y, fort ? 2.1 : 1.5, `fill="${c.water}"`)
-        );
-      }
-      if (kind === "ruin") {
-        return (
-          `<rect x="${round(x - 4.0)}" y="${round(y - 4.0)}" width="8" height="8" fill="${c.paper}" fill-opacity=".85" stroke="${c.trim}" stroke-width="1.1" stroke-dasharray="2.4 1.6"/>` +
-          circle(x, y, 1.2, `fill="${c.trim}"`)
-        );
-      }
-      if (kind === "battlefield") {
-        return (
-          circle(x, y, 5.2, `fill="${c.paper}" fill-opacity=".84"`) +
-          `<path d="M${round(x - 4)},${round(y - 4)}L${round(x + 4)},${round(y + 4)}M${round(x + 4)},${round(y - 4)}L${round(x - 4)},${round(y + 4)}" stroke="${c.pen}" stroke-width="1.35" stroke-linecap="round"/>`
-        );
-      }
-      if (kind === "pass") {
-        return (
-          circle(x, y, 5.0, `fill="${c.paper}" fill-opacity=".82"`) +
-          `<path d="M${round(x - 4.2)},${round(y - 3.6)}Q${round(x - 1)},${round(y)} ${round(x - 4.2)},${round(y + 3.6)}M${round(x + 4.2)},${round(y - 3.6)}Q${round(x + 1)},${round(y)} ${round(x + 4.2)},${round(y + 3.6)}" fill="none" stroke="${c.pen}" stroke-width="1.2" stroke-linecap="round"/>`
-        );
-      }
-      if (kind === "camp") {
-        return `<path d="M${round(x)},${round(y - 5.2)}L${round(x + 5.2)},${round(y + 3.6)}H${round(x - 5.2)}Z" fill="${c.paper}" stroke="${c.pen}" stroke-width="1.2" stroke-linejoin="round"/>`;
-      }
-      if (kind === "temple") {
-        return (
-          circle(x, y, fort ? 5.2 : 4.0, `fill="${c.paper}" stroke="${c.trim}" stroke-width="1.25"`) +
-          `<path d="M${round(x)},${round(y - 2.6)}V${round(y + 2.6)}M${round(x - 2.6)},${round(y)}H${round(x + 2.6)}" stroke="${c.pen}" stroke-width="1.05"/>`
-        );
-      }
+    const sym = getSymbols();
+    if (sym && sym.settlementMarkerCommands && sym.commandsToSVG) {
+      const cmds = sym.settlementMarkerCommands(c, kind, { fort: !!fort, survey: !!survey });
+      if (cmds.defId) return use(cmds.defId, x, y, cmds.scale);
+      return sym.commandsToSVG(cmds, "", x, y);
     }
     return (
       circle(x, y, fort ? 5.2 : 3.3, `stroke="${c.paper}" stroke-width="1.5" fill="${c.pen}"`) +
@@ -200,33 +149,9 @@ const AtlasLabels = ((base) => {
 
   // Detail landmark miniature markers for zoomed SVG crops & parity with Canvas2D.
   function detailMarker(c, x, y, kind) {
-    if (c.star) {
-      return (
-        circle(x, y, 2.7, `fill="${c.paper}" stroke="${c.trim}" stroke-width=".75"`) +
-        circle(x, y, 1.25, `fill="${c.trim}"`)
-      );
-    }
-    if (kind === "fort") {
-      return `<rect x="${round(x - 2.6)}" y="${round(y - 2.6)}" width="5.2" height="5.2" fill="${c.paper}" stroke="${c.pen}" stroke-width=".95"/>` +
-        circle(x, y, 1.1, `fill="${c.trim}"`);
-    }
-    if (kind === "ruin") {
-      return circle(x, y, 2.5, `fill="${c.paper}" stroke="${c.trim}" stroke-width=".95" stroke-dasharray="1.8 1.2"`);
-    }
-    if (kind === "port") {
-      return circle(x, y, 2.6, `fill="${c.water}" stroke="${c.paper}" stroke-width="1.1"`);
-    }
-    if (kind === "bridge" || kind === "pass") {
-      return `<path d="M${round(x - 3.2)},${round(y - 1.8)}L${round(x + 3.2)},${round(y + 1.8)}M${round(x - 3.2)},${round(y + 1.8)}L${round(x + 3.2)},${round(y - 1.8)}" stroke="${c.pen}" stroke-width="1.05" stroke-linecap="round"/>`;
-    }
-    if (kind === "estimate") {
-      return circle(x, y, 2.1, `fill="${c.paper}" stroke="${c.pen}" stroke-width=".8" stroke-dasharray="1.5 1.2" opacity=".82"`);
-    }
-    if (kind === "town") {
-      return (
-        circle(x, y, 2.9, `fill="${c.paper}" stroke="${c.pen}" stroke-width="1.05"`) +
-        circle(x, y, 1.25, `fill="${c.pen}"`)
-      );
+    const sym = getSymbols();
+    if (sym && sym.detailMarkerCommands && sym.commandsToSVG) {
+      return sym.commandsToSVG(sym.detailMarkerCommands(c, kind), "", x, y);
     }
     return circle(x, y, 2.2, `fill="${c.pen}" stroke="${c.paper}" stroke-width="1.1" opacity=".88"`);
   }
@@ -238,11 +163,15 @@ const AtlasLabels = ((base) => {
     const right = left + w, bottom = top + h;
     const pad = c.layers.frame && box === world ? 14 : 3;
     const fitsBox = (b) => b[0] >= left + pad && b[2] <= right - pad && b[1] >= top + pad && b[3] <= bottom - pad;
+    const disp = opts.displayOpts || opts.display || null;
+    const labelsEnabled = disp ? disp.labels !== false : true;
     const zoomRatio = opts.zoomRatio ?? 1;
     const survey = !!opts.survey;
-    const showTitles = opts.showTitles !== false;
-    const showSettlements = opts.showSettlements !== false;
-    const showDetails = opts.showDetails === true && zoomRatio >= 1.25;
+    const showTitles = opts.showTitles ?? (labelsEnabled && (disp ? disp.titles !== false : true));
+    const showSettlements = opts.showSettlements ?? (labelsEnabled && (disp ? disp.settlements !== false : true));
+    const detailsOpt = opts.showDetails !== undefined ? opts.showDetails : labelsEnabled && (disp ? disp.zoomLandmarks !== false : false);
+    const showDetails = detailsOpt === true && zoomRatio >= 1.25;
+    const showRoadLabels = labelsEnabled && (disp ? disp.networks !== false && disp.zoomLandmarks !== false : true);
 
     const placedTitles = [];
     const titleGrid = createBoxGrid();
@@ -254,7 +183,7 @@ const AtlasLabels = ((base) => {
         const st = titleStyle(c, kind, size, scale);
         const display = st.upper ? name.toUpperCase() : name;
         const rad = (angle * Math.PI) / 180;
-        const halfW = (display.length * st.fontSize * (st.upper ? 0.54 : 0.44) + display.length * st.tracking) * 0.5;
+        const halfW = estimateTextWidth(display, st.fontSize, st.upper ? 0.47 : 0.44, st.tracking) * 0.5;
         const halfH = st.fontSize * 0.55;
         const cos = Math.abs(Math.cos(rad)), sin = Math.abs(Math.sin(rad));
         const rx = cos * halfW + sin * halfH;
@@ -329,7 +258,7 @@ const AtlasLabels = ((base) => {
       for (const item of visibleEntries) {
         const { name, x, y, dx, dy, fort, kind, tallIcon, mBox } = item;
         const fontSize = (kind === "capital" ? 15.6 : fort ? 14.8 : 12.2) * c.font.placeScale;
-        const estW = name.length * fontSize * (fort || kind === "capital" ? 0.53 : 0.49);
+        const estW = estimateTextWidth(name, fontSize, fort || kind === "capital" ? 0.54 : 0.50);
         const estH = fontSize * 0.95;
 
         let chosen = null;
@@ -468,7 +397,7 @@ const AtlasLabels = ((base) => {
         const majorDetail = d.kind === "town" || d.kind === "fort" || d.kind === "port" || d.kind === "station";
         const fontSize = (majorDetail ? 10.2 : 9.0) * c.font.placeScale;
         const italic = d.kind === "ruin" || d.kind === "landmark" || d.kind === "pass" || d.kind === "estimate";
-        const estW = d.name.length * fontSize * (italic ? 0.45 : 0.48);
+        const estW = estimateTextWidth(d.name, fontSize, italic ? 0.46 : 0.49);
         const estH = fontSize * 0.92;
 
         let chosen = null;
@@ -515,36 +444,38 @@ const AtlasLabels = ((base) => {
       }
 
       // Road, hyperlane & architectural line inline italic labels revealed on zoom
-      const pathList = [
-        ...(opts.roads || []).map((r) => ({ ...r, isLane: false })),
-        ...(opts.lanes || []).map((l) => ({ ...l, isLane: true })),
-        ...(opts.lines || []).filter((l) => l.name).map((l) => ({ ...l, isLane: true })),
-      ];
-      for (const r of pathList) {
-        const threshold = (r.minZoom ?? 1.8) + 0.35;
-        if (!r.name || !r.midPt || zoomRatio < threshold) continue;
-        const [rx, ry] = r.midPt;
-        if (rx < left + pad || rx > right - pad || ry < top + pad || ry > bottom - pad) continue;
-        const fontSize = (r.kind === "highway" || r.kind === "hyperlane" ? 9.4 : 8.4) * c.font.placeScale;
-        const rad = ((r.angle || 0) * Math.PI) / 180;
-        const halfW = r.name.length * fontSize * 0.24 * scale;
-        const halfH = fontSize * 0.55 * scale;
-        const bx = Math.abs(Math.cos(rad)) * halfW + Math.abs(Math.sin(rad)) * halfH;
-        const by = Math.abs(Math.sin(rad)) * halfW + Math.abs(Math.cos(rad)) * halfH;
-        const lb = [rx - bx, ry - by, rx + bx, ry + by];
-        if (!fitsBox(lb)) continue;
-        if (labelGrid.hasOverlap(lb) || detailGrid.hasOverlap(lb)) continue;
-        detailGrid.add(lb);
-        placedRoads.push({
-          name: r.name,
-          x: rx,
-          y: ry,
-          angle: r.angle || 0,
-          kind: r.kind,
-          isLane: r.isLane,
-          fontSize,
-          alpha: Math.min(0.88, 0.25 + (zoomRatio - threshold) / 0.6),
-        });
+      if (showRoadLabels) {
+        const pathList = [
+          ...(opts.roads || []).map((r) => ({ ...r, isLane: false })),
+          ...(opts.lanes || []).map((l) => ({ ...l, isLane: true })),
+          ...(opts.lines || []).filter((l) => l.name).map((l) => ({ ...l, isLane: true })),
+        ];
+        for (const r of pathList) {
+          const threshold = (r.minZoom ?? 1.8) + 0.35;
+          if (!r.name || !r.midPt || zoomRatio < threshold) continue;
+          const [rx, ry] = r.midPt;
+          if (rx < left + pad || rx > right - pad || ry < top + pad || ry > bottom - pad) continue;
+          const fontSize = (r.kind === "highway" || r.kind === "hyperlane" ? 9.4 : 8.4) * c.font.placeScale;
+          const rad = ((r.angle || 0) * Math.PI) / 180;
+          const halfW = estimateTextWidth(r.name, fontSize, 0.48, 0.5) * 0.5 * scale;
+          const halfH = fontSize * 0.55 * scale;
+          const bx = Math.abs(Math.cos(rad)) * halfW + Math.abs(Math.sin(rad)) * halfH;
+          const by = Math.abs(Math.sin(rad)) * halfW + Math.abs(Math.cos(rad)) * halfH;
+          const lb = [rx - bx, ry - by, rx + bx, ry + by];
+          if (!fitsBox(lb)) continue;
+          if (labelGrid.hasOverlap(lb) || detailGrid.hasOverlap(lb)) continue;
+          detailGrid.add(lb);
+          placedRoads.push({
+            name: r.name,
+            x: rx,
+            y: ry,
+            angle: r.angle || 0,
+            kind: r.kind,
+            isLane: r.isLane,
+            fontSize,
+            alpha: Math.min(0.88, 0.25 + (zoomRatio - threshold) / 0.6),
+          });
+        }
       }
     }
 
@@ -558,19 +489,37 @@ const AtlasLabels = ((base) => {
   }
 
   function lettering(c, places, box = world, scale = 1, opts = {}) {
+    const disp = opts.displayOpts || opts.display || null;
+    if (disp && disp.labels === false) return "";
     const inferredZoom = box === world ? 1 : Math.max(1, world[2] / Math.max(1, box[2]));
     const survey = !!opts.survey;
-    const placed = layout(c, places, box, scale, {
-      zoomRatio: opts.zoomRatio ?? inferredZoom,
-      showDetails: opts.showDetails ?? inferredZoom >= 1.7,
-      roads: opts.roads,
-      lanes: opts.lanes,
-      lines: opts.lines,
-      peaks: opts.peaks,
-      trees: opts.trees,
-      survey,
-    });
+    const placed =
+      opts.labelLayout ||
+      layout(c, places, box, scale, {
+        zoomRatio: opts.zoomRatio ?? inferredZoom,
+        showDetails: opts.showDetails ?? (disp ? disp.zoomLandmarks !== false && inferredZoom >= 1.7 : inferredZoom >= 1.7),
+        displayOpts: disp,
+        roads: opts.roads,
+        lanes: opts.lanes,
+        lines: opts.lines,
+        peaks: opts.peaks,
+        trees: opts.trees,
+        survey,
+      });
     let content = "";
+    // Road, street, hyperlane & architectural-line inline italic labels (matches Canvas2D atlas/canvas.js:3568-3587)
+    if (placed.roads?.length) {
+      const roadHalo = `paint-order="stroke" stroke="${c.paper}" stroke-width="2.8" stroke-opacity="${c.ink ? 0.96 : 0.82}"`;
+      for (const r of placed.roads) {
+        const fill = r.isLane ? c.trim : c.ink ? c.pen : c.bark || c.trim;
+        const rot = r.angle ? ` rotate(${round(r.angle)})` : "";
+        const sc = scale !== 1 ? ` scale(${round(scale)})` : "";
+        content += group(
+          `opacity="${round(r.alpha)}" transform="translate(${round(r.x)} ${round(r.y)})${rot}${sc}"`,
+          text(r.name, 0, -2.6, r.fontSize, `fill="${fill}" font-style="italic" letter-spacing=".5" ${roadHalo}`),
+        );
+      }
+    }
     for (const t of placed.titles) {
       const { st } = t;
       const halo = `paint-order="stroke" stroke="${st.haloColor}" stroke-width="${round(st.haloWidth)}" stroke-opacity="${st.haloOpacity}"`;
@@ -624,6 +573,7 @@ const AtlasLabels = ((base) => {
   lettering.layout = layout;
   lettering.marker = marker;
   lettering.detailMarker = detailMarker;
+  lettering.estimateTextWidth = estimateTextWidth;
   return lettering;
 })(typeof module !== "undefined" ? require("./base") : AtlasBase);
 if (typeof module !== "undefined") module.exports = AtlasLabels;

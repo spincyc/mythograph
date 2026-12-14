@@ -1,0 +1,166 @@
+name: Release Mythograph
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to create or update (required for manual runs)'
+        required: true
+        type: string
+      include_plates:
+        description: 'Also rasterize and upload 8,400x5,760 print plate packs (plates-<id>.tar.zst)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.0'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: requirements-terrain.txt
+      - name: Resolve release tag
+        id: meta
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+      - name: Cache rendered terrain reliefs
+        uses: actions/cache@v4
+        with:
+          path: .scratch/relief-cache
+          key: relief-cache-${{ hashFiles('tools/relief.py', 'requirements-terrain.txt', 'data/**/land.json') }}
+          restore-keys: |
+            relief-cache-
+      - name: Install terrain dependencies and zstd
+        run: |
+          python -m pip install -r requirements-terrain.txt
+          command -v zstd >/dev/null || (sudo apt-get update && sudo apt-get install -y zstd)
+      - name: Verify engine and collection
+        env:
+          PYTHON: python
+        run: |
+          node --test tests/*.test.js
+          node tools/check.js
+      - name: Build vector-only offline reader and per-collection offline bundles
+        env:
+          PYTHON: python
+        run: |
+          mkdir -p dist
+          node tools/build.js --vector-only --out dist/mythograph-vector.html
+          node -e '
+            const { execFileSync } = require("node:child_process");
+            const { compile } = require("./tools/data");
+            const { slug } = require("./engine/styles");
+            const titles = [...new Set(compile().worlds.map((w) => w.title))];
+            for (const title of titles) {
+              const out = `dist/offline-${slug(title)}.html`;
+              console.log(`Building ${out} (${title})...`);
+              execFileSync(process.execPath, ["tools/build.js", "--collection", title, "--out", out], {
+                stdio: "inherit",
+              });
+            }
+          '
+      - name: Package deterministic relief-cache.tar.zst
+        env:
+          PYTHON: python
+        run: |
+          # Ensure both web and print WebP tiers are populated in .scratch/relief-cache
+          node -e '
+            const { compile } = require("./tools/data");
+            const { getReliefAsset } = require("./engine/relief");
+            for (const w of compile().worlds) {
+              getReliefAsset(w, { tier: "web" });
+              getReliefAsset(w, { tier: "print", reliefFormat: "webp" });
+            }
+          '
+          tar --format=gnu --sort=name --mtime=@0 --mode=u=rwX,go=rX \
+            --owner=0 --group=0 --numeric-owner \
+            -I "zstd -10 -T0 -q" \
+            -cf dist/relief-cache.tar.zst -C .scratch relief-cache
+          zstd -tq dist/relief-cache.tar.zst
+          (cd dist && sha256sum relief-cache.tar.zst > relief-cache.tar.zst.sha256)
+          (cd dist && sha256sum mythograph-vector.html offline-*.html relief-cache.tar.zst > SHA256SUMS)
+          ls -lh dist/
+      - name: Publish GitHub Release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Mythograph $TAG" --generate-notes
+          fi
+          gh release upload "$TAG" dist/* --clobber
+
+  plates:
+    needs: release
+    if: ${{ inputs.include_plates == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.0'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: requirements-terrain.txt
+      - name: Restore rendered terrain reliefs
+        uses: actions/cache@v4
+        with:
+          path: .scratch/relief-cache
+          key: relief-cache-${{ hashFiles('tools/relief.py', 'requirements-terrain.txt', 'data/**/land.json') }}
+          restore-keys: |
+            relief-cache-
+      - name: Install terrain dependencies, zstd, and Chromium
+        run: |
+          python -m pip install -r requirements-terrain.txt
+          sudo apt-get update
+          sudo apt-get install -y zstd chromium-browser || sudo apt-get install -y zstd chromium
+      - name: Render and verify 8,400x5,760 print plates (lossless 8-bit ink, no sheets.tar.zst)
+        env:
+          PYTHON: python
+        run: |
+          tools/package.sh --out .scratch/plates
+          python tools/verify.py --out .scratch/plates
+      - name: Archive per-world print plate packs and upload to Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag }}
+        run: |
+          mkdir -p dist-plates
+          for dir in .scratch/plates/*/; do
+            id="$(basename "$dir")"
+            tar --format=gnu --sort=name --mtime=@0 --mode=u=rwX,go=rX \
+              --owner=0 --group=0 --numeric-owner \
+              -I "zstd -10 -T0 -q" \
+              -cf "dist-plates/plates-${id}.tar.zst" -C .scratch/plates -- "$id"
+            zstd -tq "dist-plates/plates-${id}.tar.zst"
+          done
+          gh release upload "$TAG" dist-plates/plates-*.tar.zst --clobber

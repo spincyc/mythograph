@@ -2,15 +2,39 @@ const { parseArgs } = require("node:util");
 function cli(name, run) {
   const extra =
     name === "export"
-      ? { hash: { type: "boolean" }, plan: { type: "boolean" } }
+      ? {
+          hash: { type: "boolean" },
+          plan: { type: "boolean" },
+          "world-only": { type: "boolean" },
+          "all-levels": { type: "boolean" },
+        }
       : name === "build"
-        ? { out: { type: "string" }, site: { type: "string" } }
-        : {};
+        ? {
+            out: { type: "string" },
+            site: { type: "string" },
+            "all-levels": { type: "boolean" },
+            "vector-only": { type: "boolean" },
+            "no-relief": { type: "boolean" },
+            collection: { type: "string" },
+            minify: { type: "boolean" },
+            "no-minify": { type: "boolean" },
+          }
+        : name === "check"
+          ? { "all-levels": { type: "boolean" } }
+          : {};
   const usage =
-    "Mythograph · " + name + "\n\nnode tools/" +
+    "Mythograph · " +
+    name +
+    "\n\nnode tools/" +
     name +
     ".js " +
-    (name === "export" ? "[DIRECTORY | --plan | --hash] " : name === "build" ? "[--out FILE | --site DIR] " : "") +
+    (name === "export"
+      ? "[DIRECTORY | --plan | --hash] [--world-only] [--all-levels] "
+      : name === "build"
+        ? "[--out FILE | --site DIR] [--vector-only] [--collection TITLE] [--all-levels] [--no-minify] "
+        : name === "check"
+          ? "[--all-levels] "
+          : "") +
     "[--spec FILE] [--engine DIR] [MAP_ID ...]";
   try {
     const { values, positionals } = parseArgs({
@@ -19,9 +43,16 @@ function cli(name, run) {
     });
     if (values.help) return console.log(usage);
     if (values.plan && values.hash) throw Error("--plan and --hash are mutually exclusive");
+    if (values.minify && values["no-minify"]) throw Error("--minify and --no-minify are mutually exclusive");
     const out =
       name === "export" && !values.plan && !values.hash ? positionals.shift() || "sheets" : values.out;
-    run({ ...values, ids: positionals, out });
+    const options = { ...values, ids: positionals, out };
+    if (values["all-levels"] !== undefined) options.allLevels = values["all-levels"];
+    if (values["world-only"] !== undefined) options.worldOnly = values["world-only"];
+    if (values["vector-only"] || values["no-relief"]) options.vectorOnly = true;
+    if (values["no-minify"]) options.minify = false;
+    else if (values.minify) options.minify = true;
+    run(options);
   } catch (e) {
     console.error(e.message);
     process.exitCode = 1;

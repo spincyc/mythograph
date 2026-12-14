@@ -1,0 +1,319 @@
+// Command-palette search with v2 compact index support, O(N) 6-tier bucketing, and debounced race-safe queries.
+((MR) => {
+  const { trips, esc, $, fold } = MR;
+
+  const SEARCH_TYPE_CODES = [
+    "Map",
+    "Collection",
+    "Region",
+    "Book",
+    "Traveler",
+    "Group",
+    "Visit",
+    "Landmark",
+    "Detail",
+  ];
+
+  function ensureSearchIndex() {
+    if (MR.searchIndex) return Promise.resolve(MR.searchIndex);
+    if (MR.searchIndexPromise) return MR.searchIndexPromise;
+
+    MR.searchIndexPromise = (async () => {
+      const idx = [];
+      const { atlasData, worlds, worldsById } = MR;
+
+      if (atlasData._searchUrl) {
+        const resp = await fetch(atlasData._searchUrl);
+        if (!resp.ok) throw new Error("Failed to load search index (HTTP " + resp.status + ")");
+        const raw = await resp.json();
+
+        if (raw && !Array.isArray(raw) && raw.v === 2 && Array.isArray(raw.t) && Array.isArray(raw.r)) {
+          const table = raw.t;
+          const rows = raw.r;
+          for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            const wRef = row[0];
+            const item = typeof wRef === "number" ? worlds[wRef] : worldsById.get(wRef);
+            if (!item) continue;
+            const label = table[row[1]] ?? "";
+            const typeCode = row[2];
+            const type = typeof typeCode === "number" ? SEARCH_TYPE_CODES[typeCode] || "Detail" : String(typeCode);
+            const bookTitle = row[3] !== undefined && row[3] !== null && row[3] >= 0 ? table[row[3]] : null;
+            const routeName = row[4] !== undefined && row[4] !== null && row[4] >= 0 ? table[row[4]] : null;
+            const stop =
+              typeCode === 6 || type === "Visit"
+                ? row[5] !== undefined && row[5] !== null && row[5] >= 0
+                  ? table[row[5]]
+                  : label
+                : null;
+            idx.push({ item, label, type, bookTitle, routeName, stop, term: fold(label) });
+          }
+        } else if (Array.isArray(raw)) {
+          // Legacy array-of-arrays format
+          for (let i = 0; i < raw.length; i++) {
+            const row = raw[i];
+            const item = worldsById.get(row[0]);
+            if (!item) continue;
+            const label = row[1] || "";
+            idx.push({
+              item,
+              label,
+              type: row[2],
+              bookTitle: row[3] || null,
+              routeName: row[4] || null,
+              stop: row[5] || null,
+              term: fold(label),
+            });
+          }
+        }
+        MR.searchIndex = idx;
+        return idx;
+      }
+
+      // Standalone offline build: derive index directly from loaded worlds
+      const add = (item, label, type, b = null, r = null, stop = null) =>
+        idx.push({ item, label, type, b, r, stop, term: fold(label) });
+      for (const item of worlds) {
+        add(item, item.name, "Map");
+        if (item.title !== item.name) add(item, item.title, "Collection");
+        for (const area of Object.keys(item.places?.regions || {})) add(item, area, "Region");
+        const visited = new Set();
+        for (const b of item.books || []) {
+          add(item, b.title, "Book", b);
+          for (const r of b.routes) {
+            add(item, r.name, r.members ? "Group" : "Traveler", b, r);
+            for (const stop of new Set(r.stops)) {
+              add(item, stop, "Visit", b, r, stop);
+              visited.add(stop);
+            }
+          }
+        }
+        for (const name of Object.keys(item.places?.settlements || {})) {
+          if (!visited.has(name)) add(item, name, "Landmark");
+        }
+        for (const name of Object.keys(item.places?.details || {})) {
+          if (!visited.has(name) && !Object.hasOwn(item.places?.settlements || {}, name)) {
+            add(item, name, "Detail");
+          }
+        }
+      }
+      MR.searchIndex = idx;
+      return idx;
+    })().catch((err) => {
+      MR.searchIndexPromise = null;
+      throw err;
+    });
+
+    return MR.searchIndexPromise;
+  }
+
+  async function search(token) {
+    const myToken = token !== undefined ? token : ++MR.searchToken;
+    let idx;
+    try {
+      idx = await ensureSearchIndex();
+    } catch (err) {
+      if (myToken !== MR.searchToken) return;
+      console.error(err);
+      $("matches").classList.remove("is-searching");
+      $("matches").innerHTML = '<p class="roster-empty">Could not load search index. Check connection and try again.</p>';
+      return;
+    }
+    if (myToken !== MR.searchToken) return;
+
+    const q = fold($("query").value);
+    const scopeTitle = MR.searchFilterTitle;
+
+    if (!q) {
+      const out = [];
+      for (let i = 0; i < idx.length; i++) {
+        const hit = idx[i];
+        if (scopeTitle && hit.item.title !== scopeTitle) continue;
+        if (hit.type === "Book" || (!hit.item.books?.length && !hit.item._bookCount && hit.type === "Map")) {
+          out.push(hit);
+        }
+      }
+      MR.searchMatches = out;
+    } else {
+      // O(N) 6-tier score bucketing (exact, prefix, substring × non-visit/visit) — zero O(M log M) sort!
+      const buckets = [[], [], [], [], [], []];
+      for (let i = 0; i < idx.length; i++) {
+        const hit = idx[i];
+        if (scopeTitle && hit.item.title !== scopeTitle) continue;
+        const term = hit.term;
+        if (!term.includes(q)) continue;
+        const base = term === q ? 0 : term.startsWith(q) ? 2 : 4;
+        buckets[base + (hit.stop ? 1 : 0)].push(hit);
+      }
+      MR.searchMatches = buckets[0].concat(buckets[1], buckets[2], buckets[3], buckets[4], buckets[5]);
+    }
+
+    $("matches").classList.remove("is-searching");
+    listMatches(0);
+  }
+
+  function listMatches(start) {
+    MR.searchKbIndex = 0;
+    const matches = MR.searchMatches;
+    const end = start + 40;
+    $("matches").innerHTML =
+      matches
+        .slice(start, end)
+        .map(({ item, label, type, b, r, bookTitle, routeName, stop }, i) => {
+          const bName = b?.title || bookTitle;
+          const rName = r?.name || routeName;
+          const context = [stop ? rName : null, bName && type !== "Book" ? bName : null, item.name]
+            .filter(Boolean)
+            .join(" · ");
+          return `<button type="button" class="search-hit${i === 0 ? " kb-active" : ""}" data-hit="${start + i}">
+            <div><strong>${esc(label)}</strong>${context ? `<small>${esc(context)}</small>` : ""}</div>
+            <span class="hit-kind">${esc(type)}</span>
+          </button>`;
+        })
+        .join("") || '<p class="roster-empty">No matches. Try a shorter name.</p>';
+    if (matches.length > 40) {
+      $("matches").insertAdjacentHTML(
+        "beforeend",
+        '<div class="row">' +
+          (start ? `<button type="button" data-page="${start - 40}">← Previous</button>` : "<span></span>") +
+          `<small>${start + 1}–${Math.min(end, matches.length)} of ${matches.length}</small>` +
+          (end < matches.length ? `<button type="button" data-page="${end}">Next →</button>` : "<span></span>") +
+          "</div>",
+      );
+    }
+    $("matches").scrollTop = 0;
+  }
+
+  function find() {
+    MR.closePopovers(false);
+    if (MR.searchTimer) {
+      clearTimeout(MR.searchTimer);
+      MR.searchTimer = 0;
+    }
+    const inWorld = !MR.dom.main.hidden && MR.data;
+    MR.searchFilterTitle = inWorld ? MR.data.title : "";
+    $("findScope").hidden = !inWorld;
+    if (inWorld) {
+      for (const b of $("findScope").children) b.setAttribute("aria-pressed", String(b.dataset.scope === "world"));
+    }
+    $("findNote").textContent = (MR.searchFilterTitle || "All worlds") + " · Results may contain spoilers.";
+    $("query").value = "";
+    search();
+    $("finder").showModal();
+    $("query").focus();
+  }
+
+  function bindSearchEvents() {
+    $("findScope").onclick = (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      for (const b of $("findScope").children) b.setAttribute("aria-pressed", String(b === btn));
+      MR.searchFilterTitle = btn.dataset.scope === "world" ? MR.data.title : "";
+      $("findNote").textContent = (MR.searchFilterTitle || "All worlds") + " · Results may contain spoilers.";
+      if (MR.searchTimer) {
+        clearTimeout(MR.searchTimer);
+        MR.searchTimer = 0;
+      }
+      search();
+    };
+
+    $("query").oninput = () => {
+      if (MR.searchTimer) clearTimeout(MR.searchTimer);
+      const myToken = ++MR.searchToken;
+      // Keep previous list softly visible (zero flicker) while detaching stale data-hit attributes during debounce
+      const matchBox = $("matches");
+      matchBox.classList.add("is-searching");
+      for (const btn of matchBox.querySelectorAll("[data-hit]")) {
+        btn.dataset.staleHit = btn.dataset.hit;
+        btn.removeAttribute("data-hit");
+      }
+      MR.searchTimer = setTimeout(() => {
+        MR.searchTimer = 0;
+        search(myToken);
+      }, 80);
+    };
+
+    $("query").onkeydown = async (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (MR.searchTimer) {
+          clearTimeout(MR.searchTimer);
+          MR.searchTimer = 0;
+          await search(MR.searchToken);
+        }
+        const btns = [...$("matches").querySelectorAll("[data-hit]")];
+        (btns[MR.searchKbIndex] || btns[0])?.click();
+        return;
+      }
+      const btns = [...$("matches").querySelectorAll("[data-hit]")];
+      if (!btns.length) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        btns[MR.searchKbIndex]?.classList.remove("kb-active");
+        MR.searchKbIndex = (MR.searchKbIndex + (e.key === "ArrowDown" ? 1 : btns.length - 1)) % btns.length;
+        btns[MR.searchKbIndex]?.classList.add("kb-active");
+        btns[MR.searchKbIndex]?.scrollIntoView({ block: "nearest" });
+      }
+    };
+
+    $("matches").onclick = async (e) => {
+      const button = e.target.closest("button");
+      if (!button) return;
+      if (button.dataset.page !== undefined) return listMatches(+button.dataset.page);
+      const hitIdx = button.dataset.hit ?? button.dataset.staleHit;
+      const hit = hitIdx !== undefined ? MR.searchMatches[+hitIdx] : null;
+      if (!hit) return;
+      $("finder").close();
+
+      const myNav = ++MR.navToken;
+      let loaded;
+      try {
+        loaded = await MR.ensureWorldLoaded(hit.item);
+      } catch (err) {
+        if (myNav === MR.navToken) {
+          console.error(err);
+          MR.showToast(
+            "Could not load " + (hit.item.name || hit.item.title) + ". Please check your connection and retry.",
+            4200,
+          );
+        }
+        return;
+      }
+      if (myNav !== MR.navToken) return;
+
+      const b = hit.b || (hit.bookTitle ? loaded.books.find((x) => x.title === hit.bookTitle) : null);
+      const r = hit.r || (b && hit.routeName ? b.routes.find((x) => x.name === hit.routeName) : null);
+      const opened = await MR.openShelf(loaded, b?.series);
+      if (!opened) return;
+
+      if (hit.type === "Region") {
+        MR.setRegion(hit.label, { fitView: true, close: true });
+      } else if (hit.type === "Landmark" || hit.type === "Detail") {
+        const dEntry = MR.data.places.details?.[hit.label];
+        const pt = dEntry ? (Array.isArray(dEntry) ? dEntry.slice(0, 2) : dEntry.at) : trips.position(MR.data, hit.label);
+        const [a, y0] = pt;
+        const spanX = hit.type === "Detail" ? 72 : 95;
+        const spanY = hit.type === "Detail" ? 48 : 65;
+        MR.frame = MR.clampBoxToWorldAndPanel([a - spanX, y0 - spanY, spanX * 2, spanY * 2], [a, y0]);
+        MR.fit(MR.frame, true);
+      } else if (b) {
+        MR.previousName = r?.name || "";
+        MR.setBook(b);
+        $("books").querySelector(".vol-row.selected")?.scrollIntoView({ block: "nearest" });
+        if (hit.stop && r) {
+          const si = r.stops.indexOf(hit.stop);
+          if (si >= 0) MR.showStop(si, true);
+        }
+        if (MR.dom.drawer.classList.contains("collapsed")) $("drawerToggle").click();
+      }
+    };
+
+    $("searchAll").onclick = $("heroSearch").onclick = $("searchWorld").onclick = find;
+  }
+
+  MR.ensureSearchIndex = ensureSearchIndex;
+  MR.search = search;
+  MR.listMatches = listMatches;
+  MR.find = find;
+  MR.bindSearchEvents = bindSearchEvents;
+})(_MR);

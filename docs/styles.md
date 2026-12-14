@@ -30,10 +30,10 @@ To try a fourth style, save this as `.scratch/dusk/styles/40-dusk.json` from the
 ```
 
 ```sh
-node tools/build.js --engine .scratch/dusk --out .scratch/dusk.html
+node tools/build.js --engine .scratch/dusk --vector-only --out .scratch/dusk.html
 ```
 
-Open the resulting file offline. Look for **Dusk** on a land map and **Twilight** on the star chart. To ship a new default, put the style in `engine/styles/` and rebuild with `node tools/build.js`. Keep the same ID to carry a reader's selection between chart types.
+Open the resulting file offline. Look for **Dusk** on a land map and **Twilight** on the star chart. To ship a new default, put the style in `engine/styles/` and rebuild with `node tools/build.js --site .scratch/site` (or `--out`). Keep the same ID to carry a reader's selection between chart types.
 
 ## Inheritance and validation
 

@@ -103,4 +103,4 @@ function document(parent, value, at) {
   const file = resolvePart(parent, value, at);
   return [readJSON(file), file];
 }
-module.exports = { expect, record, list, number, string, boolean, unique, readJSON, document };
+module.exports = { expect, record, list, number, string, boolean, unique, readJSON, resolvePart, document };

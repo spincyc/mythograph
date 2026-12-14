@@ -60,13 +60,290 @@ const AtlasBase = (() => {
     return [ex * ex + ey * ey, qx, qy, t];
   }
 
+  // Zero-allocation scalar squared distance from point (px, py) to segment (ax, ay)-(bx, by).
+  function distToSegSqVal(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay;
+    const lenSq = dx * dx + dy * dy;
+    let t = lenSq > 1e-9 ? ((px - ax) * dx + (py - ay) * dy) / lenSq : 0;
+    if (t < 0) t = 0;
+    else if (t > 1) t = 1;
+    const ex = px - (ax + t * dx), ey = py - (ay + t * dy);
+    return ex * ex + ey * ey;
+  }
+
+  // Rasterize an array of polygons into a compact 1-bit Uint8Array (Math.ceil(w*h/8) bytes, ~168 KB for 1400×960)
+  // using exact per-polygon scanline even-odd fill OR'd together (exact union semantics matching insideAny).
+  function buildPolyMask(polys, w = 1400, h = 960, outMask = null) {
+    const mask = outMask || new Uint8Array(Math.ceil((w * h) / 8));
+    if (!polys || !polys.length) return mask;
+
+    const rows = new Array(h);
+    const counts = new Int32Array(h);
+
+    for (let pi = 0; pi < polys.length; pi++) {
+      const poly = polys[pi];
+      const n = poly ? poly.length : 0;
+      if (n < 3) continue;
+
+      let polyMinPy = h;
+      let polyMaxPy = -1;
+
+      for (let i = 0; i < n; i++) {
+        const a = poly[i];
+        const b = poly[(i + 1) % n];
+        let ax = a[0], ay = a[1], bx = b[0], by = b[1];
+        if (ay === by) continue;
+        if (ay > by) {
+          let tx = ax; ax = bx; bx = tx;
+          let ty = ay; ay = by; by = ty;
+        }
+        // Scanlines py whose pixel center sy = py + 0.5 satisfies ay <= sy < by
+        const pyStart = Math.max(0, Math.ceil(ay - 0.5));
+        const pyEnd = Math.min(h - 1, Math.ceil(by - 0.5) - 1);
+        if (pyStart > pyEnd) continue;
+
+        if (pyStart < polyMinPy) polyMinPy = pyStart;
+        if (pyEnd > polyMaxPy) polyMaxPy = pyEnd;
+
+        const invSlope = (bx - ax) / (by - ay);
+        let ix = ax + (pyStart + 0.5 - ay) * invSlope;
+        for (let py = pyStart; py <= pyEnd; py++) {
+          let row = rows[py];
+          if (!row) rows[py] = row = [];
+          const c = counts[py];
+          row[c] = ix;
+          counts[py] = c + 1;
+          ix += invSlope;
+        }
+      }
+
+      if (polyMinPy > polyMaxPy) continue;
+
+      for (let py = polyMinPy; py <= polyMaxPy; py++) {
+        const len = counts[py];
+        if (len < 2) {
+          counts[py] = 0;
+          continue;
+        }
+        const row = rows[py];
+        // Insertion sort is optimal for small per-scanline crossing counts (typically 2-12).
+        for (let i = 1; i < len; i++) {
+          const v = row[i];
+          let j = i - 1;
+          while (j >= 0 && row[j] > v) {
+            row[j + 1] = row[j];
+            j--;
+          }
+          row[j + 1] = v;
+        }
+        const rowBitBase = py * w;
+        for (let i = 0; i + 1 < len; i += 2) {
+          const xL = row[i];
+          const xR = row[i + 1];
+          const pxStart = Math.max(0, Math.ceil(xL - 0.5));
+          const pxEnd = Math.min(w - 1, Math.ceil(xR - 0.5) - 1);
+          if (pxStart > pxEnd) continue;
+
+          const b0 = rowBitBase + pxStart;
+          const b1 = rowBitBase + pxEnd;
+          const byte0 = b0 >>> 3;
+          const byte1 = b1 >>> 3;
+          const startMask = (0xff << (b0 & 7)) & 0xff;
+          const endMask = 0xff >>> (7 - (b1 & 7));
+          if (byte0 === byte1) {
+            mask[byte0] |= startMask & endMask;
+          } else {
+            mask[byte0] |= startMask;
+            for (let bi = byte0 + 1; bi < byte1; bi++) mask[bi] = 0xff;
+            mask[byte1] |= endMask;
+          }
+        }
+        counts[py] = 0;
+      }
+    }
+
+    return mask;
+  }
+
+  // O(1) point-in-polygon bit lookup against a mask produced by buildPolyMask.
+  function maskTest(mask, x, y, w = 1400, h = 960) {
+    if (!mask) return false;
+    const ix = Math.floor(x);
+    const iy = Math.floor(y);
+    if (ix < 0 || ix >= w || iy < 0 || iy >= h) return false;
+    const bit = iy * w + ix;
+    return (mask[bit >>> 3] & (1 << (bit & 7))) !== 0;
+  }
+
+  // Hash closed polygon edges into a uniform flat grid for fast local nearest-edge queries.
+  function buildEdgeIndex(polys, cellSize = 32, w = 1400, h = 960) {
+    const gw = Math.ceil(w / cellSize);
+    const gh = Math.ceil(h / cellSize);
+    let edgeCount = 0;
+    if (polys) {
+      for (let pi = 0; pi < polys.length; pi++) {
+        const n = polys[pi] ? polys[pi].length : 0;
+        if (n >= 2) edgeCount += n;
+      }
+    }
+    const edges = new Float64Array(edgeCount * 4);
+    const cells = new Array(gw * gh);
+    const seen = new Uint32Array(edgeCount);
+    const invCell = 1 / cellSize;
+
+    let ei = 0;
+    if (polys && edgeCount > 0) {
+      for (let pi = 0; pi < polys.length; pi++) {
+        const poly = polys[pi];
+        const n = poly ? poly.length : 0;
+        if (n < 2) continue;
+        for (let i = 0; i < n; i++) {
+          const a = poly[i];
+          const b = poly[(i + 1) % n];
+          const ax = a[0], ay = a[1], bx = b[0], by = b[1];
+          const o = ei << 2;
+          edges[o] = ax;
+          edges[o + 1] = ay;
+          edges[o + 2] = bx;
+          edges[o + 3] = by;
+
+          const minX = ax < bx ? ax : bx;
+          const maxX = ax > bx ? ax : bx;
+          const minY = ay < by ? ay : by;
+          const maxY = ay > by ? ay : by;
+
+          let cx0 = Math.floor(minX * invCell);
+          let cx1 = Math.floor(maxX * invCell);
+          let cy0 = Math.floor(minY * invCell);
+          let cy1 = Math.floor(maxY * invCell);
+          if (cx0 < 0) cx0 = 0; else if (cx0 >= gw) cx0 = gw - 1;
+          if (cx1 < 0) cx1 = 0; else if (cx1 >= gw) cx1 = gw - 1;
+          if (cy0 < 0) cy0 = 0; else if (cy0 >= gh) cy0 = gh - 1;
+          if (cy1 < 0) cy1 = 0; else if (cy1 >= gh) cy1 = gh - 1;
+
+          for (let cy = cy0; cy <= cy1; cy++) {
+            const row = cy * gw;
+            for (let cx = cx0; cx <= cx1; cx++) {
+              const k = row + cx;
+              let bucket = cells[k];
+              if (!bucket) cells[k] = bucket = [];
+              bucket.push(ei);
+            }
+          }
+          ei++;
+        }
+      }
+    }
+
+    return { edges, cells, seen, stamp: 0, edgeCount, cellSize, invCell, gw, gh, w, h };
+  }
+
+  // Find closest edge point within maxDist using only local grid cells; writes { d2, qx, qy, t } into out (zero allocs).
+  // Returns out if an edge within maxDist was found, or null otherwise.
+  function closestOnEdgeIndex(idx, x, y, maxDist = Infinity, out = null) {
+    if (!idx || !idx.edgeCount) {
+      if (out) {
+        out.d2 = Infinity;
+        out.qx = x;
+        out.qy = y;
+        out.t = 0;
+      }
+      return null;
+    }
+
+    const { edges, cells, seen, invCell, gw, gh } = idx;
+    let stamp = (idx.stamp + 1) >>> 0;
+    if (stamp === 0) {
+      seen.fill(0);
+      stamp = 1;
+    }
+    idx.stamp = stamp;
+
+    const finite = maxDist < Infinity;
+    let cx0, cx1, cy0, cy1;
+    if (finite) {
+      cx0 = Math.floor((x - maxDist) * invCell);
+      cx1 = Math.floor((x + maxDist) * invCell);
+      cy0 = Math.floor((y - maxDist) * invCell);
+      cy1 = Math.floor((y + maxDist) * invCell);
+      if (cx0 < 0) cx0 = 0; else if (cx0 >= gw) cx0 = gw - 1;
+      if (cx1 < 0) cx1 = 0; else if (cx1 >= gw) cx1 = gw - 1;
+      if (cy0 < 0) cy0 = 0; else if (cy0 >= gh) cy0 = gh - 1;
+      if (cy1 < 0) cy1 = 0; else if (cy1 >= gh) cy1 = gh - 1;
+    } else {
+      cx0 = 0;
+      cx1 = gw - 1;
+      cy0 = 0;
+      cy1 = gh - 1;
+    }
+
+    let bestD2 = finite ? maxDist * maxDist : Infinity;
+    let bestQx = x, bestQy = y, bestT = 0;
+    let found = false;
+
+    for (let cy = cy0; cy <= cy1; cy++) {
+      const row = cy * gw;
+      for (let cx = cx0; cx <= cx1; cx++) {
+        const bucket = cells[row + cx];
+        if (!bucket) continue;
+        for (let i = 0; i < bucket.length; i++) {
+          const ei = bucket[i];
+          if (seen[ei] === stamp) continue;
+          seen[ei] = stamp;
+
+          const o = ei << 2;
+          const ax = edges[o], ay = edges[o + 1];
+          const dx = edges[o + 2] - ax, dy = edges[o + 3] - ay;
+          const lenSq = dx * dx + dy * dy;
+          let t = lenSq > 1e-9 ? ((x - ax) * dx + (y - ay) * dy) / lenSq : 0;
+          if (t < 0) t = 0;
+          else if (t > 1) t = 1;
+          const qx = ax + t * dx, qy = ay + t * dy;
+          const ex = x - qx, ey = y - qy;
+          const d2 = ex * ex + ey * ey;
+          if (d2 <= bestD2 && (d2 < bestD2 || !found)) {
+            found = true;
+            bestD2 = d2;
+            bestQx = qx;
+            bestQy = qy;
+            bestT = t;
+          }
+        }
+      }
+    }
+
+    if (!found) {
+      if (out) {
+        out.d2 = Infinity;
+        out.qx = x;
+        out.qy = y;
+        out.t = 0;
+      }
+      return null;
+    }
+    const target = out || { d2: 0, qx: 0, qy: 0, t: 0 };
+    target.d2 = bestD2;
+    target.qx = bestQx;
+    target.qy = bestQy;
+    target.t = bestT;
+    return target;
+  }
+
   function closestOnPoly(points, x, y, closed = true) {
     let bestD2 = Infinity, bx = x, by = y;
     const n = points.length;
     const count = closed ? n : n - 1;
     for (let i = 0; i < count; i++) {
       const a = points[i], b = points[(i + 1) % n];
-      const [d2, qx, qy] = distToSegSq(x, y, a[0], a[1], b[0], b[1]);
+      const ax = a[0], ay = a[1];
+      const dx = b[0] - ax, dy = b[1] - ay;
+      const lenSq = dx * dx + dy * dy;
+      let t = lenSq > 1e-9 ? ((x - ax) * dx + (y - ay) * dy) / lenSq : 0;
+      if (t < 0) t = 0;
+      else if (t > 1) t = 1;
+      const qx = ax + t * dx, qy = ay + t * dy;
+      const ex = x - qx, ey = y - qy;
+      const d2 = ex * ex + ey * ey;
       if (d2 < bestD2) {
         bestD2 = d2;
         bx = qx;
@@ -272,20 +549,36 @@ const AtlasBase = (() => {
     const n = points.length;
     if (n < 3) return pointsToPath(points, closed);
     if (closed) {
-      const m0 = [(points[n - 1][0] + points[0][0]) * 0.5, (points[n - 1][1] + points[0][1]) * 0.5];
-      let d = "M" + coords(m0);
+      const last = points[n - 1], first = points[0];
+      let d = "M" + round((last[0] + first[0]) * 0.5) + "," + round((last[1] + first[1]) * 0.5);
       for (let i = 0; i < n; i++) {
-        const p = points[i], q = points[(i + 1) % n];
-        d += "Q" + coords(p) + " " + coords([(p[0] + q[0]) * 0.5, (p[1] + q[1]) * 0.5]);
+        const p = points[i], q = points[i + 1 < n ? i + 1 : 0];
+        d +=
+          "Q" +
+          round(p[0]) +
+          "," +
+          round(p[1]) +
+          " " +
+          round((p[0] + q[0]) * 0.5) +
+          "," +
+          round((p[1] + q[1]) * 0.5);
       }
       return d + "Z";
     }
-    let d = "M" + coords(points[0]);
+    let d = "M" + round(points[0][0]) + "," + round(points[0][1]);
     for (let i = 1; i < n - 1; i++) {
       const p = points[i], q = points[i + 1];
-      d += "Q" + coords(p) + " " + coords([(p[0] + q[0]) * 0.5, (p[1] + q[1]) * 0.5]);
+      d +=
+        "Q" +
+        round(p[0]) +
+        "," +
+        round(p[1]) +
+        " " +
+        round((p[0] + q[0]) * 0.5) +
+        "," +
+        round((p[1] + q[1]) * 0.5);
     }
-    return d + "L" + coords(points[n - 1]);
+    return d + "L" + round(points[n - 1][0]) + "," + round(points[n - 1][1]);
   }
 
   // Exact symmetric centripetal Catmull-Rom spline converted to Cubic Beziers.
@@ -418,7 +711,12 @@ const AtlasBase = (() => {
     polyBox,
     contains,
     distToSegSq,
+    distToSegSqVal,
     closestOnPoly,
+    buildPolyMask,
+    maskTest,
+    buildEdgeIndex,
+    closestOnEdgeIndex,
     chaikin,
     organicPoints,
     pointsToPath,

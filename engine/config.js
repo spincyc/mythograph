@@ -1,19 +1,22 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const { expect, record, list, number, string, unique, readJSON } = require("./validation");
+const { expect, record, list, number, string, boolean, unique, readJSON } = require("./validation");
 const { loadStyles } = require("./styles");
+
+const WORLD_W = 1400;
+const WORLD_H = 960;
 
 function profile(base, extra, at) {
   const dimensions = ["padding", "minWidth", "minHeight"];
   const scales = ["interactiveLabelBase", "printLabelBase", "minFactor", "minLabelScale"];
   record(extra, at, [...dimensions, ...scales, "local"]);
   const value = { ...base, ...extra };
-  for (const key of dimensions) number(value[key], at + "." + key, 1, 1400);
+  for (const key of dimensions) number(value[key], at + "." + key, 1, WORLD_W);
   for (const key of scales) if (value[key] !== undefined) number(value[key], at + "." + key, 0, 1);
   if (value.local) {
     const keys = [...dimensions, "below"];
     record(value.local, at + ".local", keys);
-    for (const key of keys) number(value.local[key], at + ".local." + key, 1, 1400);
+    for (const key of keys) number(value.local[key], at + ".local." + key, 1, WORLD_W);
   } else if (Object.hasOwn(extra, "local")) throw Error(at + ".local: expected a profile");
   return value;
 }
@@ -26,7 +29,7 @@ function loadEngine(directory = __dirname) {
   const builtins = path.join(__dirname, "styles");
   expect(fs.existsSync(file) || fs.existsSync(styleDir), directory, "expected atlas.json or styles/");
   const patch = external && fs.existsSync(file) ? readJSON(file) : {};
-  record(patch, file, [...Object.keys(defaults), "styleOrder"]);
+  record(patch, file, [...Object.keys(defaults), "styleOrder", "allLevels"]);
   const settings = { ...defaults, ...patch };
   expect(settings.version === 1, file, "expected engine version 1");
   for (const key of ["title", "subtitle", "defaultCategory", "defaultLayout"])
@@ -55,6 +58,18 @@ function loadEngine(directory = __dirname) {
       number(n, file + ".journeys.dashes", 0.1, 500),
     );
   }
+  const elevationPatch = Object.hasOwn(patch, "elevation")
+    ? record(patch.elevation, file + ".elevation", Object.keys(defaults.elevation))
+    : {};
+  const topAllLevels = Object.hasOwn(patch, "allLevels")
+    ? boolean(patch.allLevels, file + ".allLevels")
+    : undefined;
+  const elevation = {
+    ...defaults.elevation,
+    ...(topAllLevels !== undefined ? { allLevels: topAllLevels } : {}),
+    ...elevationPatch,
+  };
+  boolean(elevation.allLevels, file + ".elevation.allLevels");
   const styles = external && fs.existsSync(styleDir) ? loadStyles(styleDir, builtins) : loadStyles(builtins);
   // A portable overlay can change the default style or build a smaller
   // library (for example only ink) without touching the map or stock styles.
@@ -74,6 +89,6 @@ function loadEngine(directory = __dirname) {
       );
     }
   }
-  return { ...settings, layouts, journeys, styles };
+  return { ...settings, layouts, journeys, elevation, styles };
 }
-module.exports = { loadEngine };
+module.exports = { loadEngine, WORLD_W, WORLD_H };

@@ -1,5 +1,17 @@
-const AtlasElevation = ((base) => {
+const AtlasElevation = ((base, elevObjs) => {
   const { circle, esc, group, move, path, pointsToPath, polyBox, rect, repeat, round, text, world } = base;
+
+  function normVessel(v) {
+    if (Array.isArray(v)) {
+      return { kind: "dirigible", at: [v[0], v[1]], scale: v[2] ?? 1, flip: false };
+    }
+    return {
+      kind: v.kind || "dirigible",
+      at: v.at,
+      scale: v.scale ?? 1,
+      flip: Boolean(v.flip),
+    };
+  }
 
   function prepare(geo) {
     const structures = (geo.structures || []).map((s) => ({
@@ -27,14 +39,24 @@ const AtlasElevation = ((base) => {
         angle,
       };
     });
+    const objects = (geo.objects || []).map((o) => ({
+      ...o,
+      scale: o.scale ?? 1,
+      flip: Boolean(o.flip),
+      minZoom: o.minZoom ?? 1,
+    }));
     return {
       horizon: geo.horizon ?? 860,
+      cartouche: geo.cartouche || null,
       axis: geo.axis || null,
       strata: geo.strata || [],
       structures,
       lineGeoms,
+      objects,
+      levels: geo.levels || null,
+      allLevels: Boolean(geo.allLevels),
       clouds: geo.clouds || [],
-      vessels: geo.vessels || [],
+      vessels: (geo.vessels || []).map(normVessel),
     };
   }
 
@@ -60,40 +82,201 @@ const AtlasElevation = ((base) => {
     );
   }
 
-  function cloudBank(c, x, y, s = 1) {
-    const fill = c.dark ? c.cloud : c.cloud;
-    const fillOp = c.dark ? 0.14 : c.ink ? 1 : 0.78;
-    const stroke = c.dark ? c.cloud : c.pen;
-    const strokeOp = c.dark ? 0.38 : c.ink ? 0.55 : 0.34;
-    const silhouette =
-      "M-46,6C-50,-2 -40,-10 -29,-8C-24,-20 -8,-24 4,-16C12,-24 30,-20 34,-8C45,-9 52,-1 48,6Z";
-    const etch = "M-38,9H38M-26,12.5H28M-14,16H16";
-    return group(
-      `transform="translate(${round(x)} ${round(y)}) scale(${s.toFixed(2)})"`,
-      path(silhouette, `fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width=".9" stroke-opacity="${strokeOp}"`) +
-        path(etch, `fill="none" stroke="${stroke}" stroke-width=".55" stroke-opacity="${round(strokeOp * 0.75)}"`),
-    );
+  function hatchSpec(c, hatch, isBlock = false) {
+    if (!hatch || hatch === "none") return null;
+    const stroke =
+      hatch === "wave" || hatch === "ripples" || hatch === "inkWater"
+        ? c.water || (c.dark ? c.grid : c.pen)
+        : isBlock || hatch === "inkForest"
+          ? c.pen
+          : c.dark
+            ? c.grid
+            : c.pen;
+    const opacity =
+      hatch === "inkWater"
+        ? 0.25
+        : hatch === "inkForest"
+          ? 0.14
+          : hatch === "ripples"
+            ? 0.34
+            : hatch === "wave"
+              ? c.dark
+                ? 0.34
+                : c.ink
+                  ? 0.28
+                  : 0.3
+              : isBlock
+                ? c.ink
+                  ? 0.14
+                  : 0.085
+                : hatch === "cross"
+                  ? c.dark
+                    ? 0.14
+                    : c.ink
+                      ? 0.12
+                      : 0.085
+                  : hatch === "brick"
+                    ? c.dark
+                      ? 0.17
+                      : c.ink
+                        ? 0.15
+                        : 0.11
+                    : c.dark
+                      ? 0.16
+                      : c.ink
+                        ? 0.14
+                        : 0.1;
+    const dims =
+      hatch === "inkWater"
+        ? [14, 3.6]
+        : hatch === "inkForest"
+          ? [10, 9]
+          : hatch === "ripples"
+            ? [24, 5]
+            : hatch === "horizontal"
+              ? isBlock
+                ? [9, 7]
+                : [10, 8]
+              : hatch === "diagonal"
+                ? isBlock
+                  ? [13, 13]
+                  : [15, 15]
+                : hatch === "cross"
+                  ? isBlock
+                    ? [10, 10]
+                    : [12, 12]
+                  : hatch === "brick"
+                    ? [16, 9]
+                    : [18, 8];
+    const lineWidth =
+      hatch === "wave" ? 0.55 : hatch === "ripples" ? 0.5 : hatch === "inkWater" ? 0.44 : hatch === "cross" ? 0.42 : 0.45;
+    return { hatch, isBlock, dims, stroke, opacity, lineWidth };
   }
 
-  function airship(c, x, y, s = 1) {
-    const hullFill = c.dark ? c.cutaway : c.ink ? "#fff" : c.paper;
-    const trimFill = c.dark ? c.accent : c.ink ? "#222" : c.trim;
-    const stroke = c.pen;
-    return group(
-      `transform="translate(${round(x)} ${round(y)}) scale(${s.toFixed(2)})" stroke="${stroke}" stroke-linejoin="round" stroke-linecap="round"`,
-      // Tail fins
-      path("M-24,-3L-34,-11L-29,-1Z", `fill="${trimFill}" stroke-width=".7"`) +
-        path("M-24,3L-34,10L-29,1Z", `fill="${trimFill}" stroke-width=".7"`) +
-        // Dirigible envelope
-        path("M-28,0C-26,-11 -8,-14 14,-11C25,-9 32,-4 33,0C32,4 25,9 14,11C-8,14 -26,11 -28,0Z", `fill="${hullFill}" stroke-width="1"`) +
-        // Longitudinal seams & ribs
-        path("M-25,-3Q2,-8 29,-2M-25,3Q2,8 29,2M-10,-11.5V11.5M4,-12V12M17,-9.5V9.5", `fill="none" stroke-width=".5" opacity=".65"`) +
-        // Gondola & rigging cables
-        path("M-10,11L-7,19M4,12L4,19M15,10L11,19", `fill="none" stroke-width=".6"`) +
-        path("M-11,19H14L11,24H-8Z", `fill="${trimFill}" stroke-width=".85"`) +
-        // Trailing pennant
-        path("M-33,0L-42,-2.5L-39,0L-42,2.5Z", `fill="${trimFill}" stroke="none"`),
+  function cloudCommands(c) {
+    return elevObjs.cloudCommands(c, 0, 0, 1);
+  }
+
+  function cloudBank(c, x, y, s = 1) {
+    return elevObjs.cloudSVG(c, x, y, s);
+  }
+
+  function airshipCommands(c, kind = "dirigible") {
+    return elevObjs.vesselCommands(c, kind, 0, 0, 1, false);
+  }
+
+  function vesselMarkup(c, v) {
+    return elevObjs.vesselSVG(c, v.kind || "dirigible", v.at[0], v.at[1], v.scale ?? 1, Boolean(v.flip));
+  }
+
+  function computeLevelCallouts(geom, zoomRatio = 1) {
+    const list = geom.levels?.levels;
+    if (!list || !list.length) return [];
+    const callouts = [];
+    // Track outer column staggering for compressed Mid-Tower Ringdoms (R7–R62)
+    const sideCount = [0, 0];
+    for (let i = 0; i < list.length; i++) {
+      const lv = list[i];
+      const midY = (lv.yTop + lv.yBottom) * 0.5;
+      const bandH = Math.max(1, lv.yBottom - lv.yTop);
+      const isTight = bandH < 12;
+      // Large named Ringdoms (R1–R6, R63, R64) already have axis ticks + interior landmarks;
+      // show their outer callout & summary only when zoomed in (>=2.4x) to keep 1x overview clutter-free.
+      const showOuterLabel = isTight || zoomRatio >= 2.4;
+      const side = i % 2 === 0 ? -1 : 1; // -1 = left of tower, +1 = right of tower
+      const colSlot = isTight ? sideCount[side < 0 ? 0 : 1]++ : 0;
+      const edgeX = side < 0 ? lv.xLeft - 18 : lv.xRight + 18;
+      // Stagger dense mid-tower labels into 2 clean outer columns with generous vertical breathing room
+      const stagger = isTight ? (colSlot % 2) * 142 : 0;
+      const labelX = side < 0 ? Math.max(138, edgeX - 20 - stagger) : Math.min(1372, edgeX + 20 + stagger);
+      const fontSize = isTight ? Math.min(5.6, Math.max(4.1, bandH * 1.08)) : Math.min(7.2, Math.max(5.6, bandH * 0.16));
+      const showSummary = Boolean(lv.summary) && zoomRatio >= 3.0;
+      callouts.push({
+        lv,
+        midY,
+        bandH,
+        isTight,
+        side,
+        edgeX,
+        labelX,
+        anchor: side < 0 ? "end" : "start",
+        fontSize,
+        showLabel: showOuterLabel,
+        showSummary,
+      });
+    }
+    return callouts;
+  }
+
+  function levelsMarkup(c, geom, showAllLevels, zoomRatio = 1) {
+    if (!showAllLevels || !geom.levels?.levels?.length) return "";
+    const callouts = computeLevelCallouts(geom, zoomRatio);
+    const halo = `paint-order="stroke" stroke="${c.paper}" stroke-width="${c.ink ? 2.4 : 2.0}" stroke-opacity="${c.ink ? 0.95 : 0.85}"`;
+    let bands = "";
+    let objs = "";
+    let labels = "";
+    for (let i = 0; i < callouts.length; i++) {
+      const { lv, midY, bandH, isTight, side, labelX, anchor, fontSize, showLabel, showSummary } = callouts[i];
+      const w = Math.max(4, lv.xRight - lv.xLeft);
+      if (i % 2 === 1) {
+        bands += rect(
+          lv.xLeft,
+          lv.yTop,
+          w,
+          bandH,
+          `fill="${c.dark ? c.accent : c.stone}" opacity="${c.dark ? 0.065 : c.ink ? 0.045 : 0.09}"`,
+        );
+      }
+      // Crisp Ringdom horizontal deck divider
+      bands += path(
+        `M${round(lv.xLeft)},${round(lv.yTop)}H${round(lv.xRight)}`,
+        `fill="none" stroke="${c.dark ? c.grid : c.pen}" stroke-width="${isTight ? 0.34 : 0.58}" opacity="${isTight ? 0.42 : 0.58}"`,
+      );
+      // Bespoke architectural / interpretive objects inside this Ringdom
+      for (const o of lv.objects || []) {
+        if ((o.minZoom ?? 1) > Math.max(1.35, zoomRatio) && !isTight) continue;
+        objs += elevObjs.objectSVG(c, o);
+      }
+      if (!showLabel) continue;
+      // Architectural leader line + Ringdom code & name (upright = canon, italic + * = interpretive)
+      const tickStart = side < 0 ? lv.xLeft - 14 : lv.xRight + 14;
+      const leaderEnd = side < 0 ? labelX + 3 : labelX - 3;
+      labels += path(
+        `M${round(tickStart)},${round(midY)}H${round(leaderEnd)}`,
+        `fill="none" stroke="${lv.canonical ? (c.dark ? c.accent : c.trim) : c.grid}" stroke-width="${isTight ? 0.35 : 0.5}" stroke-dasharray="${lv.canonical ? "" : "2 1.6"}" opacity="${lv.canonical ? 0.68 : 0.52}"`,
+      );
+      const code = lv.code || "R" + lv.level;
+      const caption = lv.canonical ? `${code} · ${lv.name}` : `${code} · ${lv.name}*`;
+      const fill = lv.canonical ? c.pen : c.dark ? c.grid : c.trim;
+      const styleAttr = lv.canonical ? 'font-weight="600"' : 'font-style="italic"';
+      labels += text(
+        caption,
+        labelX,
+        midY + fontSize * 0.34,
+        fontSize,
+        `text-anchor="${anchor}" fill="${fill}" ${styleAttr} opacity="${lv.canonical ? 0.92 : 0.8}" ${halo}`,
+      );
+      if (showSummary) {
+        labels += text(
+          lv.summary,
+          labelX,
+          midY + fontSize * 1.48,
+          Math.max(2.6, fontSize * 0.74),
+          `text-anchor="${anchor}" fill="${c.trim}" font-style="italic" opacity=".76" ${halo}`,
+        );
+      }
+    }
+    // Discreet architectural footnote neatly positioned below cartouche (zero overlap with subterranean title)
+    const noteX = geom.cartouche ? geom.cartouche[0] : 1215;
+    const noteY = geom.cartouche ? geom.cartouche[1] + 109 : 227;
+    labels += text(
+      "* Interpretive reconstruction of unrecorded Ringdoms",
+      noteX,
+      noteY,
+      7.2,
+      `text-anchor="middle" fill="${c.trim}" font-style="italic" opacity=".84" ${halo}`,
     );
+    return group('class="elev-levels"', bands + objs + labels);
   }
 
   function structureStyle(c, kind, tint) {
@@ -178,10 +361,11 @@ const AtlasElevation = ((base) => {
     return out;
   }
 
-  function linesMarkup(c, lineGeoms) {
+  function linesMarkup(c, lineGeoms, zoomRatio = 1) {
+    const maxMinZ = Math.max(1.35, zoomRatio);
     let out = "";
     for (const l of lineGeoms) {
-      if (l.minZoom > 1.35) continue;
+      if (l.minZoom > maxMinZ) continue;
       const w = l.weight ?? (l.kind === "deck" ? 2.2 : l.kind === "wall" ? 1.5 : l.kind === "canal" ? 2.0 : 1.05);
       if (l.kind === "deck") {
         out +=
@@ -235,10 +419,17 @@ const AtlasElevation = ((base) => {
     return body;
   }
 
-  function elevation(c, geo, precomputed, data) {
+  function elevation(c, geo, precomputed, data, opts = {}) {
     const geom = precomputed || prepare(geo);
     const { layers } = c;
     const hz = geom.horizon;
+    const disp = opts.displayOpts || opts.display || null;
+    const showTerrain = disp ? disp.terrain !== false : true;
+    const showNetworks = disp ? disp.networks !== false : true;
+    const showGrid = disp ? disp.grid !== false && showNetworks : showNetworks;
+    const showBoundaries = disp ? disp.boundaries !== false : true;
+    const showOrnaments = (disp ? disp.ornaments !== false && disp.ornament !== false : true) && !opts.skipOrnaments;
+    const zoomRatio = opts.zoomRatio ?? 1;
 
     const needWave = geom.structures.some((s) => s.hatch === "wave");
     let waterClips = "";
@@ -275,15 +466,17 @@ const AtlasElevation = ((base) => {
     // Crisp architectural groundline + subterranean earth-hatch collar
     const groundBandH = Math.min(26, Math.max(0, 960 - hz));
     if (groundBandH > 2) {
+      if (showTerrain) {
+        backdrop += rect(0, hz, 1400, groundBandH, `fill="url(#hatchDiagonal)" opacity="${c.ink ? 0.55 : 0.42}"`);
+      }
       backdrop +=
-        rect(0, hz, 1400, groundBandH, `fill="url(#hatchDiagonal)" opacity="${c.ink ? 0.55 : 0.42}"`) +
         path(`M0,${round(hz)}H1400`, `stroke="${c.pen}" stroke-width="1.6"`) +
         path(`M0,${round(hz + 3.2)}H1400`, `stroke="${c.pen}" stroke-width=".6" opacity=".65"`);
     }
 
     // 2. Architectural drafting grid
     let gridLayer = "";
-    if (layers.grid) {
+    if (layers.grid && showGrid) {
       let minor = "", major = "";
       for (let gx = 40; gx < 1400; gx += 40) {
         if (gx % 160 === 0) major += `M${gx} 0V960`;
@@ -302,7 +495,7 @@ const AtlasElevation = ((base) => {
 
     // 3. Horizontal strata / Ringdom guide bands
     let strataLayer = "";
-    if (layers.strata && geom.strata.length) {
+    if (layers.strata && showBoundaries && geom.strata.length) {
       geom.strata.forEach((s, idx) => {
         const h = s.bottom - s.top;
         const sx = s.left ?? 14;
@@ -320,7 +513,7 @@ const AtlasElevation = ((base) => {
     // 4. Stylized engraved cloud banks (background)
     let cloudLayer = "";
     let fgCloudLayer = "";
-    if (layers.clouds && geom.clouds.length) {
+    if (layers.clouds && showTerrain && geom.clouds.length) {
       cloudLayer = geom.clouds.filter((cl) => !cl[3]).map(([cx, cy, sc]) => cloudBank(c, cx, cy, sc)).join("");
       fgCloudLayer = geom.clouds.filter((cl) => cl[3]).map(([cx, cy, sc]) => cloudBank(c, cx, cy, sc)).join("");
     }
@@ -334,7 +527,7 @@ const AtlasElevation = ((base) => {
           s.d,
           `fill="${st.fill}" fill-opacity="${st.fillOp}" stroke="${st.stroke}" stroke-width="${st.width}" stroke-linejoin="miter"`,
         );
-        if (layers.hatch) {
+        if (layers.hatch && showTerrain) {
           const patId = hatchPatternId(s.hatch);
           if (patId) {
             structLayer += path(s.d, `fill="url(#${patId})" stroke="none"`);
@@ -343,7 +536,7 @@ const AtlasElevation = ((base) => {
         if (st.doubleEdge) {
           structLayer += path(s.d, `fill="none" stroke="${c.trim}" stroke-width=".65" stroke-dasharray="6 3" opacity=".55"`);
         }
-        if (st.ripples) {
+        if (st.ripples && showTerrain) {
           const [x0, y0, x1, y1] = s.box;
           let rip = "";
           for (let ry = y0 + 4; ry < y1 - 2; ry += 5) {
@@ -357,16 +550,30 @@ const AtlasElevation = ((base) => {
     }
 
     // 6. Crisp architectural linework (decks, shafts, cables, rails, canals)
-    const lineLayer = layers.lines && geom.lineGeoms.length ? linesMarkup(c, geom.lineGeoms) : "";
+    const lineLayer = layers.lines && showNetworks && geom.lineGeoms.length ? linesMarkup(c, geom.lineGeoms, zoomRatio) : "";
+
+    // 6b. Engraved architectural & mechanical objects (houses, palaces, cathedrals, cranes, statues, locomotives...)
+    const maxObjZoom = Math.max(1.35, zoomRatio);
+    const objectLayer =
+      layers.structures && showTerrain && geom.objects.length
+        ? geom.objects
+            .filter((o) => (o.minZoom ?? 1) <= maxObjZoom)
+            .map((o) => elevObjs.objectSVG(c, o))
+            .join("")
+        : "";
+
+    // 6c. Optional full-tower levels layer (e.g. all 64 Ringdoms of the Tower of Babel)
+    const showAllLevels = disp && disp.allLevels !== undefined ? Boolean(disp.allLevels) : Boolean(geom.allLevels);
+    const levelsLayer = layers.structures ? levelsMarkup(c, geom, showAllLevels, zoomRatio) : "";
 
     // 7. Engraved airships / vessels
     const vesselLayer =
-      layers.vessels && geom.vessels.length
-        ? geom.vessels.map(([vx, vy, sc]) => airship(c, vx, vy, sc ?? 1)).join("")
+      layers.vessels && showTerrain && geom.vessels.length
+        ? geom.vessels.map((v) => vesselMarkup(c, v)).join("")
         : "";
 
     // 8. Vertical elevation axis ruler
-    const axisLayer = layers.axis && geom.axis ? axisMarkup(c, geom.axis) : "";
+    const axisLayer = layers.axis && showOrnaments && geom.axis ? axisMarkup(c, geom.axis) : "";
 
     // 9. Paper grain texture (Folio only)
     let texLayer = "";
@@ -376,10 +583,13 @@ const AtlasElevation = ((base) => {
       texLayer = rect(...world, 'fill="url(#elevFade)"');
     }
 
-    return defs + backdrop + gridLayer + strataLayer + cloudLayer + structLayer + fgCloudLayer + lineLayer + vesselLayer + axisLayer + texLayer;
+    return defs + backdrop + gridLayer + strataLayer + cloudLayer + structLayer + fgCloudLayer + lineLayer + objectLayer + levelsLayer + vesselLayer + axisLayer + texLayer;
   }
 
-  function ornament(c, data) {
+  function ornament(c, data, opts = {}) {
+    const disp = opts.displayOpts || opts.display || null;
+    const showOrnaments = (disp ? disp.ornaments !== false && disp.ornament !== false : true) && !opts.skipOrnaments;
+    if (!showOrnaments) return "";
     const geo = data.geography;
     let out = "";
 
@@ -444,6 +654,15 @@ const AtlasElevation = ((base) => {
 
   elevation.prepare = prepare;
   elevation.ornament = ornament;
+  elevation.structureStyle = structureStyle;
+  elevation.cloudCommands = cloudCommands;
+  elevation.airshipCommands = airshipCommands;
+  elevation.hatchSpec = hatchSpec;
+  elevation.computeLevelCallouts = computeLevelCallouts;
+  elevation.normVessel = normVessel;
   return elevation;
-})(typeof module !== "undefined" ? require("./base") : AtlasBase);
+})(
+  typeof module !== "undefined" ? require("./base") : AtlasBase,
+  typeof module !== "undefined" ? require("./elevation-objects") : AtlasElevationObjects,
+);
 if (typeof module !== "undefined") module.exports = AtlasElevation;

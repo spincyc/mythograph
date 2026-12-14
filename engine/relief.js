@@ -8,15 +8,28 @@ const script = path.join(root, "tools", "relief.py");
 const assets = path.join(root, "assets");
 const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 
-// A generated <key>.jpg and its .sha256 supply the key and checksum for a
-// prebuilt manifest entry. Paths and map names never participate in the key.
-function cacheKey(input) {
-  const source = fs.readFileSync(script, "utf8").replaceAll("\r\n", "\n");
-  const dependencies = fs
-    .readFileSync(path.join(root, "requirements.txt"), "utf8")
-    .split(/\r?\n/)
-    .filter((line) => /^(numpy|pillow)==/i.test(line));
-  return sha256(JSON.stringify([source, dependencies, input]));
+// Stat-keyed file memo avoids repeated disk reads and JSON parses across worlds
+// while immediately noticing any mutation, overwrite, or copy-back in tests.
+const fileMemo = new Map();
+
+function readMemoized(file, encoding, parse) {
+  let stat;
+  try {
+    stat = fs.statSync(file);
+  } catch (error) {
+    if (error.code === "ENOENT") {
+      fileMemo.delete(file);
+      return undefined;
+    }
+    throw error;
+  }
+  const stamp = `${stat.ino}:${stat.size}:${stat.mtimeMs}:${stat.ctimeMs}:${encoding || "bin"}`;
+  const hit = fileMemo.get(file);
+  if (hit && hit.stamp === stamp) return hit.value;
+  const raw = fs.readFileSync(file, encoding);
+  const value = parse ? parse(raw) : raw;
+  fileMemo.set(file, { stamp, value });
+  return value;
 }
 
 function read(file, encoding) {
@@ -27,39 +40,45 @@ function read(file, encoding) {
   }
 }
 
-function verified(file, expected) {
-  if (!expected) return;
-  const bytes = read(file);
-  if (bytes && sha256(bytes) === expected) return bytes;
+function readRendererSource() {
+  return readMemoized(script, "utf8", (s) => s.replaceAll("\r\n", "\n"));
 }
 
-function render(input, python) {
-  const { error, status, signal, stdout, stderr } = spawnSync(python, [script], {
-    input,
-    maxBuffer: 32 * 1024 * 1024,
-  });
-  if (error || status !== 0) {
-    const reason = error?.message || stderr.toString().trim() || signal || "exit " + status;
-    throw new Error(
-      "Cannot render relief. Install requirements.txt and set PYTHON to the interpreter.\n" + reason,
-    );
+function readDependencies() {
+  const terrainPins = path.join(root, "requirements-terrain.txt");
+  const pinsFile = fs.existsSync(terrainPins) ? terrainPins : path.join(root, "requirements.txt");
+  return readMemoized(pinsFile, "utf8", (text) =>
+    text.split(/\r?\n/).filter((line) => /^(numpy|pillow)==/i.test(line)),
+  );
+}
+
+function readManifest(manifestPath) {
+  return readMemoized(manifestPath, "utf8", (text) => JSON.parse(text));
+}
+
+function normalizeTarget(target, options = {}) {
+  if (!target || typeof target !== "object") return null;
+  let land = target;
+  let climate = options.climate;
+  if (target.land && typeof target.land === "object") {
+    if (target.styles && !Object.values(target.styles).some((style) => style.usesRelief)) {
+      return null;
+    }
+    land = target.land;
+    if (climate === undefined) climate = target.geography?.climate;
   }
-  if (
-    stdout.length < 4 ||
-    stdout.readUInt16BE() !== 0xffd8 ||
-    stdout.readUInt16BE(stdout.length - 2) !== 0xffd9
-  )
-    throw new Error("The relief renderer did not return a complete JPEG.");
-  return stdout;
-}
-
-// Ridges, hills and rivers drive elevation; optional coastlines, lakes, biomes
-// (deserts, marshes) and climate profile shape coastal tapering, basins and tinting.
-// Forests and vector linework are drawn above the raster by the SVG/Canvas renderers.
-function getRelief({ ridges = [], rivers = [], coast = [], lakes = [], hills = [], deserts = [], marshes = [] }, options = {}) {
+  const {
+    ridges = [],
+    rivers = [],
+    coast = [],
+    lakes = [],
+    hills = [],
+    deserts = [],
+    marshes = [],
+  } = land;
   if (!ridges.length && !rivers.length && !hills.length) return null;
-  const climate = options.climate ?? "north";
-  const input = JSON.stringify({
+  const normClimate = climate ?? "north";
+  return JSON.stringify({
     ridges,
     rivers,
     ...(coast?.length ? { coast } : {}),
@@ -67,24 +86,166 @@ function getRelief({ ridges = [], rivers = [], coast = [], lakes = [], hills = [
     ...(hills?.length ? { hills } : {}),
     ...(deserts?.length ? { deserts } : {}),
     ...(marshes?.length ? { marshes } : {}),
-    ...(climate && climate !== "north" ? { climate } : {}),
+    ...(normClimate && normClimate !== "north" ? { climate: normClimate } : {}),
   });
-  const key = cacheKey(input);
-  const cacheDir = options.cacheDir ?? path.join(root, ".scratch", "relief-cache");
-  const file = path.join(cacheDir, key + ".jpg");
-  if (!options.rebuild) {
-    const manifest = read(path.join(assets, "relief-cache.json"), "utf8");
-    const entry = manifest && JSON.parse(manifest)[key];
-    const stock = entry && verified(path.join(assets, entry.file), entry.sha256);
-    if (stock) return stock;
-    const generated = verified(file, read(file + ".sha256", "utf8")?.trim());
-    if (generated) return generated;
-  }
-  const bytes = render(input, options.python ?? (process.env.PYTHON || "python3"));
-  fs.mkdirSync(cacheDir, { recursive: true });
-  fs.writeFileSync(file, bytes);
-  fs.writeFileSync(file + ".sha256", sha256(bytes) + "\n");
-  return bytes;
 }
 
-module.exports = { getRelief };
+// Paths and map names never participate in the content-addressed cache key.
+function computeKey(input, size) {
+  const source = readRendererSource();
+  const dependencies = readDependencies();
+  const tuple = size && size !== "5600x3840" ? [source, dependencies, input, size] : [source, dependencies, input];
+  return sha256(JSON.stringify(tuple));
+}
+
+function reliefCacheKey(target, options = {}) {
+  const input = normalizeTarget(target, options);
+  if (!input) return null;
+  return computeKey(input, options.size);
+}
+
+function verified(file, expected) {
+  if (!expected) return;
+  const bytes = read(file);
+  if (bytes && sha256(bytes) === expected) return bytes;
+}
+
+function isValidJpeg(bytes) {
+  return (
+    bytes &&
+    bytes.length >= 4 &&
+    bytes.readUInt16BE(0) === 0xffd8 &&
+    bytes.readUInt16BE(bytes.length - 2) === 0xffd9
+  );
+}
+
+function isValidWebp(bytes) {
+  return (
+    bytes &&
+    bytes.length >= 12 &&
+    bytes.subarray(0, 4).toString("ascii") === "RIFF" &&
+    bytes.subarray(8, 12).toString("ascii") === "WEBP"
+  );
+}
+
+function mimeForFile(file, bytes) {
+  if (file.toLowerCase().endsWith(".webp") || isValidWebp(bytes)) return "image/webp";
+  return "image/jpeg";
+}
+
+function assetRecord(key, file, bytes, mime) {
+  const ext = mime === "image/webp" ? "webp" : "jpg";
+  return {
+    key,
+    mime,
+    ext,
+    file,
+    bytes,
+    uri: "data:" + mime + ";base64," + bytes.toString("base64"),
+  };
+}
+
+function renderPair(input, { python, format, webFile, size, webSize }) {
+  const args = [script];
+  if (format === "webp") args.push("--webp");
+  if (size) args.push("--size", size);
+  args.push("--web-out", webFile);
+  if (webSize) args.push("--web-size", webSize);
+  const { error, status, signal, stdout, stderr } = spawnSync(python, args, {
+    input,
+    maxBuffer: 32 * 1024 * 1024,
+  });
+  if (error || status !== 0) {
+    const reason = error?.message || stderr?.toString().trim() || signal || "exit " + status;
+    throw new Error(
+      "Cannot render relief. Install requirements.txt and set PYTHON to the interpreter.\n" + reason,
+    );
+  }
+  if (format === "webp") {
+    if (!isValidWebp(stdout)) throw new Error("The relief renderer did not return a complete WebP.");
+  } else if (!isValidJpeg(stdout)) {
+    throw new Error("The relief renderer did not return a complete JPEG.");
+  }
+  const webBytes = read(webFile);
+  if (!isValidWebp(webBytes)) {
+    throw new Error("The relief renderer did not write a complete web-tier WebP.");
+  }
+  return { printBytes: stdout, webBytes };
+}
+
+// Strict content-hash keyed dual-tier relief resolver.
+// Supports tiers: "print" (5600x3840), "web" (2800x1920 WebP), and "none".
+// Never matches stock assets by world.id alone; manifest lookup requires an exact cacheKey match.
+function getReliefAsset(target, options = {}) {
+  const tier = options.tier ?? options.reliefTier ?? "print";
+  if (tier !== "print" && tier !== "web" && tier !== "none") {
+    throw new Error("Unknown relief tier " + JSON.stringify(tier));
+  }
+  if (tier === "none") return null;
+
+  const format = options.reliefFormat ?? options.format ?? "webp";
+  if (format !== "webp" && format !== "jpg") {
+    throw new Error("Unknown relief format " + JSON.stringify(format));
+  }
+
+  const input = normalizeTarget(target, options);
+  if (!input) return null;
+
+  const key = computeKey(input, options.size);
+  const cacheDir = options.cacheDir ?? path.join(root, ".scratch", "relief-cache");
+  const printFile = path.join(cacheDir, format === "jpg" ? key + ".jpg" : key + "-print.webp");
+  const webFile = path.join(cacheDir, key + "-web.webp");
+  const printMime = format === "webp" ? "image/webp" : "image/jpeg";
+
+  if (!options.rebuild && !options.fresh) {
+    const manifestPath = options.reliefCache ?? path.join(assets, "relief-cache.json");
+    const manifest = readManifest(manifestPath);
+    const entry = manifest && Object.hasOwn(manifest, key) ? manifest[key] : null;
+    if (entry) {
+      const assetsBase = path.dirname(manifestPath);
+      if (tier === "web") {
+        const webpName = entry.webpFile || (entry.file ? entry.file.replace(/\.(?:jpe?g|webp)$/i, ".webp") : null);
+        const stockWeb = webpName && verified(path.join(assetsBase, webpName), entry.webp);
+        if (stockWeb) return assetRecord(key, path.join(assetsBase, webpName), stockWeb, "image/webp");
+      } else {
+        const stockPrint = entry.file && verified(path.join(assetsBase, entry.file), entry.sha256);
+        if (stockPrint) {
+          const full = path.join(assetsBase, entry.file);
+          return assetRecord(key, full, stockPrint, mimeForFile(full, stockPrint));
+        }
+      }
+    }
+
+    if (tier === "web") {
+      const generatedWeb = verified(webFile, read(webFile + ".sha256", "utf8")?.trim());
+      if (generatedWeb) return assetRecord(key, webFile, generatedWeb, "image/webp");
+    } else {
+      const generatedPrint = verified(printFile, read(printFile + ".sha256", "utf8")?.trim());
+      if (generatedPrint) return assetRecord(key, printFile, generatedPrint, printMime);
+    }
+  }
+
+  fs.mkdirSync(cacheDir, { recursive: true });
+  const { printBytes, webBytes } = renderPair(input, {
+    python: options.python ?? (process.env.PYTHON || "python3"),
+    format,
+    webFile,
+    size: options.size,
+    webSize: options.webSize,
+  });
+  fs.writeFileSync(printFile, printBytes);
+  fs.writeFileSync(printFile + ".sha256", sha256(printBytes) + "\n");
+  fs.writeFileSync(webFile + ".sha256", sha256(webBytes) + "\n");
+
+  return tier === "web"
+    ? assetRecord(key, webFile, webBytes, "image/webp")
+    : assetRecord(key, printFile, printBytes, printMime);
+}
+
+// Backward-compatible Buffer API returning raw image bytes (or null when no raster is needed).
+function getRelief(target, options = {}) {
+  const asset = getReliefAsset(target, options);
+  return asset ? asset.bytes : null;
+}
+
+module.exports = { getRelief, getReliefAsset, reliefCacheKey };

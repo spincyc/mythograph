@@ -331,15 +331,27 @@ test("site build produces lean lazy-loaded multi-file output cleanly", (t) => {
   assert.ok(fs.existsSync(path.join(siteDir, "data/sound.json")));
   assert.ok(fs.existsSync(path.join(siteDir, "data/search.json")));
 
-  // Verify lazy world hydration preserves star-chart styles (never overwrites with land styles!)
+  // Verify lazy world hydration preserves star-chart styles and keeps manifest lean!
   const starSite = path.join(dir, "star-site");
-  run(["tools/build.js", "banished", "sun-eater", "--site", starSite]);
+  run(["tools/build.js", "banished", "sun-eater", "--vector-only", "--site", starSite]);
   const starManifest = JSON.parse(fs.readFileSync(path.join(starSite, "data/manifest.json"), "utf8"));
   const seManifest = starManifest.worlds.find((w) => w.id === "sun-eater");
   const sePayload = JSON.parse(fs.readFileSync(path.join(starSite, "data/sun-eater.json"), "utf8"));
-  assert.equal(seManifest.geography.chart, "stars");
+  assert.equal(seManifest.chart, "stars");
+  assert.equal(seManifest.land, undefined, "lean manifest omits heavy world land polygons");
+  assert.equal(seManifest.places, undefined, "lean manifest omits heavy world places");
+  assert.equal(seManifest._thumbUrl, "thumbs/sun-eater.svg");
+  assert.ok(fs.existsSync(path.join(starSite, "thumbs/sun-eater.svg")));
+  assert.ok(fs.existsSync(path.join(starSite, "fonts/fonts.css")));
+  assert.ok(fs.existsSync(path.join(starSite, "fonts/Bold.woff2")));
+  assert.ok(fs.existsSync(path.join(starSite, "sw.js")));
+  assert.ok(fs.existsSync(path.join(starSite, "manifest.webmanifest")));
+  assert.equal(sePayload.geography.chart, "stars");
   assert.equal(sePayload.styles, undefined, "lazy world payload must not embed stale styles");
   assert.equal(starManifest.styles.stars.parchment.star, true);
+  const searchV2 = JSON.parse(fs.readFileSync(path.join(starSite, "data/search.json"), "utf8"));
+  assert.equal(searchV2.v, 2);
+  assert.ok(Array.isArray(searchV2.t) && Array.isArray(searchV2.r));
   const appJs = fs.readFileSync(path.join(starSite, "app.js"), "utf8");
   assert.doesNotMatch(appJs, /hydrateWorld\(await resp\.json\(\)\)/, "must merge lazy payload into item before hydrating styles");
 });
@@ -529,12 +541,15 @@ test("orbital stars extensions (orbits, belts, bodies) validate and render clean
   assert.throws(() => read({ geography: { chart: "stars", core: [200, 480], orbits: [{ kind: "bad", r: 50 }] } }), /invalid orbit kind/);
   assert.throws(() => read({ geography: { chart: "stars", core: [200, 480], belts: [{ inner: 200, outer: 150 }] } }), /outer/);
   assert.throws(() => read({ geography: { chart: "stars", core: [200, 480], bodies: [{ at: [200, 480], r: 10, kind: "comet" }] } }), /invalid body kind/);
-  // Site build preserves orbital data cleanly
+  // Site build preserves orbital data cleanly in lazy world payload and marks orbital in manifest
   const siteDir = path.join(dir, "orbital-site");
   run(["tools/build.js", "--spec", write({ ...base, geography: rawGeo, places: { settlements: { Mars: [480, 480] } } }), "--site", siteDir]);
   const manifest = JSON.parse(fs.readFileSync(path.join(siteDir, "data/manifest.json"), "utf8"));
-  assert.equal(manifest.worlds[0].geography.orbits.length, 4);
-  assert.equal(manifest.worlds[0].geography.bodies.length, 3);
+  const payload = JSON.parse(fs.readFileSync(path.join(siteDir, "data/test.json"), "utf8"));
+  assert.equal(manifest.worlds[0].chart, "stars");
+  assert.equal(manifest.worlds[0].orbital, true);
+  assert.equal(payload.geography.orbits.length, 4);
+  assert.equal(payload.geography.bodies.length, 3);
 });
 
 test("elevation cross-section charts compile, render across all three styles, and build lazy sites", (t) => {
@@ -627,7 +642,9 @@ test("elevation cross-section charts compile, render across all three styles, an
   const elevSite = path.join(dir, "elev-site");
   run(["tools/build.js", "--spec", write(specObj), "--site", elevSite]);
   const manifest = JSON.parse(fs.readFileSync(path.join(elevSite, "data/manifest.json"), "utf8"));
-  assert.equal(manifest.worlds[0].geography.chart, "elevation");
+  const payload = JSON.parse(fs.readFileSync(path.join(elevSite, "data/spire.json"), "utf8"));
+  assert.equal(manifest.worlds[0].chart, "elevation");
+  assert.equal(payload.geography.chart, "elevation");
   assert.equal(manifest.styles.elevation.parchment.elevation, true);
   assert.equal(manifest.styles.elevation.relief.label, "Blueprint");
 });
@@ -856,8 +873,15 @@ test("star-chart title plaques expand dynamically for long names while preservin
 });
 
 test("HiDPI reader and canvas pipeline preserves native 4K/5K sharpness without low-res clamps", () => {
-  const readerSrc = fs.readFileSync(path.join(root, "atlas/reader.js"), "utf8");
-  const canvasSrc = fs.readFileSync(path.join(root, "atlas/canvas.js"), "utf8");
+  const readDir = (sub) =>
+    fs
+      .readdirSync(path.join(root, sub))
+      .filter((f) => f.endsWith(".js"))
+      .sort()
+      .map((f) => fs.readFileSync(path.join(root, sub, f), "utf8"))
+      .join("\n");
+  const readerSrc = readDir("atlas/reader");
+  const canvasSrc = readDir("atlas/canvas");
 
   assert.match(readerSrc, /MAX_DPR\s*=\s*3/, "reader supports up to 3x HiDPI");
   assert.doesNotMatch(readerSrc, /2880\s*\/\s*Math\.max\(1,\s*bufCssW\)/, "legacy 2880px dprBase crush must be removed");
@@ -868,7 +892,7 @@ test("HiDPI reader and canvas pipeline preserves native 4K/5K sharpness without 
   assert.match(readerSrc, /imageSmoothingQuality\s*=\s*"high"/, "reader must blit plates with high-quality filtering");
 
   assert.match(canvasSrc, /const size = 512;/, "paper grain backing tile must use 512px HiDPI resolution");
-  assert.match(canvasSrc, /const TEX_SCALE = 2;/, "baked texture cache must use 2x (2800x1920) resolution");
+  assert.doesNotMatch(canvasSrc, /(?:const|let|var)\s+textureCanvasCache\b/, "redundant 41 MiB baked textureCanvasCache must stay removed");
   assert.match(canvasSrc, /oversample\s*=\s*4/, "glyph sprite atlas must use >=4x HiDPI oversampling");
   assert.match(canvasSrc, /pxPerWorld\s*>\s*4\.2\s*\?\s*8\s*:\s*4/, "hatch pattern tiles must adaptively supersample 4x-8x");
   assert.match(canvasSrc, /plaqueMetrics/, "Canvas2D star chart plaque must share dynamic plaque sizing");
@@ -916,10 +940,79 @@ test("unified reader chrome eliminates raw select dropdowns and enables multi-bo
   assert.match(mainBlock, /id="booksCollapse"/, "Volume header exposes collapse/edit control for long series");
   assert.match(mainBlock, /id="bookFilter"/, "Volume list includes search filter for long series");
 
-  const readerSrc = fs.readFileSync(path.join(root, "atlas/reader.js"), "utf8");
+  const readerSrc = fs
+    .readdirSync(path.join(root, "atlas/reader"))
+    .filter((f) => f.endsWith(".js"))
+    .sort()
+    .map((f) => fs.readFileSync(path.join(root, "atlas/reader", f), "utf8"))
+    .join("\n");
   assert.doesNotMatch(readerSrc, /<select id="volume"/, "legacy native #volume select must be removed");
   assert.match(readerSrc, /function buildMergedCatalog\(/, "reader merges multi-book journeys chronologically");
   assert.match(readerSrc, /function setBooks\(/, "reader supports multi-book selection state");
   assert.match(readerSrc, /function setRegion\(/, "reader drives custom searchable Regions popover");
   assert.match(readerSrc, /data-book-toggle/, "each volume row exposes direct multi-book checkbox toggle");
+});
+
+test("SVG parity covers roads/tracks, hyperlanes, road labels, displayOpts, elevation objects, Babel 64 Ringdoms, and multi-hop within cycles", (t) => {
+  const { read } = fixture(t);
+
+  // 1. Multi-hop within cycle rejected
+  assert.throws(
+    () =>
+      read({
+        places: {
+          settlements: { A: [100, 100], B: [200, 200], C: [300, 300] },
+          within: { A: "B", B: "C", C: "A" },
+        },
+      }),
+    /cyclic within/,
+  );
+
+  // 2. Land SVG renders road & track kinds + inline road labels + honors displayOpts
+  const landWorld = read({
+    land: {
+      coast: [[[100, 100], [1200, 100], [1200, 820], [100, 820]]],
+      roads: [
+        { name: "Old Post Road", kind: "road", minZoom: 1, points: [[200, 300], [600, 300]] },
+        { name: "Smuggler Track", kind: "track", minZoom: 1, points: [[200, 420], [600, 420]] },
+      ],
+    },
+    places: { settlements: { Port: [200, 300, 0, -12, 1], Ford: [600, 300] } },
+    books: [{ title: "Chronicle", routes: [{ name: "Courier", stops: ["Port", "Ford"] }] }],
+  });
+  const landData = { ...landWorld, assets: { font: "", grain: "" } };
+  const pRoad = map.plate(landData, "parchment");
+  assert.match(pRoad.ground, /stroke-dasharray="4\.2 3"/, "SVG must render road kind");
+  assert.match(pRoad.ground, /stroke-dasharray="1\.8 3"/, "SVG must render track kind");
+  const zoomedLabels = pRoad.labelsAt([150, 200, 520, 320], 0.45, { zoomRatio: 2.5, showDetails: true });
+  assert.match(zoomedLabels, /Old Post Road/, "zoomed SVG lettering must render inline road labels");
+  const pNoNet = map.plate(landData, "parchment", { displayOpts: { networks: false, labels: false } });
+  assert.doesNotMatch(pNoNet.ground, /stroke-dasharray="4\.2 3"/, "displayOpts.networks=false hides roads in SVG");
+
+  // 3. Star chart SVG renders hyperlanes
+  const starWorld = read({
+    geography: {
+      chart: "stars",
+      core: [700, 480],
+      lanes: [{ name: "Imperial Lane", kind: "hyperlane", points: [[300, 480], [1000, 480]] }],
+    },
+    places: { settlements: { Alpha: [300, 480], Omega: [1000, 480] } },
+  });
+  const pStar = map.plate({ ...starWorld, assets: { font: "", grain: "" } }, "parchment");
+  assert.match(pStar.ground, /stroke-dasharray="7 4"/, "Star SVG must render hyperlanes");
+
+  // 4. Babel allLevels config option renders all 64 Ringdoms (canon + interpretive) with engraved objects
+  const babelDefault = compile({ ids: ["babel"] }).worlds[0];
+  const babelFull = compile({ ids: ["babel"], allLevels: true }).worlds[0];
+  assert.equal(babelDefault.geography.allLevels, false);
+  assert.equal(babelFull.geography.allLevels, true);
+  assert.equal(babelFull.geography.levels.levels.length, 64);
+  const pBabelDefault = map.plate({ ...babelDefault, assets: { font: "", grain: "" } }, "parchment");
+  const pBabelFull = map.plate({ ...babelFull, assets: { font: "", grain: "" } }, "parchment");
+  assert.doesNotMatch(pBabelDefault.ground, /class="elev-levels"/);
+  assert.match(pBabelFull.ground, /class="elev-levels"/);
+  assert.match(pBabelFull.ground, /R7 · Algez/);
+  assert.match(pBabelFull.ground, /R62 · Arcana Grus/);
+  assert.match(pBabelFull.ground, /Interpretive reconstruction/);
+  assert.doesNotMatch(pBabelFull.ground, /="(?:NaN|undefined|Infinity)"/);
 });

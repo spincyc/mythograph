@@ -8,7 +8,7 @@ const map = require("../atlas/cartography");
 const journeys = require("../atlas/journeys");
 
 function check(options) {
-  const model = library(options);
+  const model = library({ ...options, reliefTier: "none" });
   const outputs = plan(model);
   const totals = [];
   for (const [i, w] of model.worlds.entries()) {
@@ -31,6 +31,14 @@ function check(options) {
         selected = longest ? [longest] : [];
       const svg = journeys.sheet(data, p, journeys.bounds(data, selected), w.name, selected, outputs[i].size);
       expect(!/="(?:NaN|undefined|Infinity)"/.test(svg), w.id + " / " + id, "invalid SVG attribute");
+    }
+    if (w.geography?.levels?.levels?.length && !w.geography.allLevels) {
+      const allData = { ...data, geography: { ...w.geography, allLevels: true } };
+      for (const { id } of outputs[i].styles) {
+        const p = map.plate(allData, id);
+        const svg = journeys.sheet(allData, p, map.world, w.name, [], outputs[i].size);
+        expect(!/="(?:NaN|undefined|Infinity)"/.test(svg), w.id + " / " + id + " (allLevels)", "invalid SVG attribute");
+      }
     }
     totals.push({
       map: w.id,

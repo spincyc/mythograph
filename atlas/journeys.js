@@ -5,6 +5,7 @@ const Journeys = ((map, labelsMod) => {
     coords,
     circle,
     group,
+    maskTest,
     panelCells,
     path,
     pointsToPath,
@@ -14,6 +15,15 @@ const Journeys = ((map, labelsMod) => {
     text,
     world,
   } = map;
+
+  // Precomputed 16 search directions for conflict-free badge placement (computed once at module load).
+  const BADGE_COS = new Float64Array(16);
+  const BADGE_SIN = new Float64Array(16);
+  for (let ai = 0; ai < 16; ai++) {
+    const ang = (Math.PI * (ai * 7 - 1)) / 8;
+    BADGE_COS[ai] = Math.cos(ang);
+    BADGE_SIN[ai] = Math.sin(ang);
+  }
 
   const letter = (i) => (i >= 26 ? letter(Math.floor(i / 26) - 1) : "") + String.fromCharCode(65 + (i % 26));
   const estimated = (data, name) =>
@@ -30,63 +40,144 @@ const Journeys = ((map, labelsMod) => {
     return p.slice(0, 2);
   }
 
-  function findPassage(data, a, b, name) {
+  // Bounded LRU cache (capped at 4 worlds) storing per-world route segments + O(1) passage index.
+  const SEG_CACHE_MAX = 4;
+  const segCache = new Map();
+
+  function clearSegCache() {
+    segCache.clear();
+  }
+
+  function buildPassageIndex(data) {
     const passages = data.passages || [];
-    const relevant = passages.filter(
-      (p) => (p.from === a && p.to === b) || (!p.directed && p.from === b && p.to === a),
-    );
-    const exact = relevant.find((p) => p.names?.includes(name)) || relevant.find((p) => !p.names);
-    if (exact) return { passage: exact, forward: exact.from === a, snapped: false };
+    const byPair = new Map();
+    const coordsList = new Array(passages.length);
+    for (let i = 0; i < passages.length; i++) {
+      const p = passages[i];
+      const fwdKey = p.from + "\0" + p.to;
+      let fwdArr = byPair.get(fwdKey);
+      if (!fwdArr) {
+        fwdArr = [];
+        byPair.set(fwdKey, fwdArr);
+      }
+      fwdArr.push(p);
+      if (!p.directed && p.from !== p.to) {
+        const revKey = p.to + "\0" + p.from;
+        let revArr = byPair.get(revKey);
+        if (!revArr) {
+          revArr = [];
+          byPair.set(revKey, revArr);
+        }
+        revArr.push(p);
+      }
+      const pf = position(data, p.from);
+      const pt = position(data, p.to);
+      coordsList[i] = { passage: p, fx: pf[0], fy: pf[1], tx: pt[0], ty: pt[1] };
+    }
+    return { byPair, coordsList };
+  }
+
+  function getSegCacheEntry(data) {
+    const key = data.places || data;
+    let entry = segCache.get(key);
+    if (entry && entry.passages === data.passages && entry.geography === data.geography) {
+      // Promote to MRU
+      segCache.delete(key);
+      segCache.set(key, entry);
+      return entry;
+    }
+    if (entry) segCache.delete(key);
+    while (segCache.size >= SEG_CACHE_MAX) {
+      const oldestKey = segCache.keys().next().value;
+      segCache.delete(oldestKey);
+    }
+    const { byPair, coordsList } = buildPassageIndex(data);
+    entry = {
+      passages: data.passages,
+      geography: data.geography,
+      segs: new Map(),
+      passageIndex: byPair,
+      passageCoords: coordsList,
+    };
+    segCache.set(key, entry);
+    return entry;
+  }
+
+  function findPassage(data, a, b, name, cacheEntry) {
+    const entry = cacheEntry || getSegCacheEntry(data);
+    const relevant = entry.passageIndex.get(a + "\0" + b);
+    if (relevant && relevant.length) {
+      let exact = null;
+      for (let i = 0; i < relevant.length; i++) {
+        if (relevant[i].names?.includes(name)) {
+          exact = relevant[i];
+          break;
+        }
+      }
+      if (!exact) {
+        for (let i = 0; i < relevant.length; i++) {
+          if (!relevant[i].names) {
+            exact = relevant[i];
+            break;
+          }
+        }
+      }
+      if (exact) return { passage: exact, forward: exact.from === a, snapped: false };
+    }
 
     // Proximity-snapped passage fallback: heals colocated aliases (e.g. Malaz Harbour <-> Malaz City at 1.4u).
+    const coordsList = entry.passageCoords;
+    if (!coordsList.length) return null;
     const pa = position(data, a), pb = position(data, b);
-    if (Math.hypot(pb[0] - pa[0], pb[1] - pa[1]) < 28) return null;
+    const pax = pa[0], pay = pa[1], pbx = pb[0], pby = pb[1];
+    const spanDx = pbx - pax, spanDy = pby - pay;
+    if (spanDx * spanDx + spanDy * spanDy < 784) return null; // 28^2 = 784
+
     let best = null;
-    const maxSnap = 18;
-    for (const p of passages) {
+    const maxSnapSq = 324; // 18^2 = 324
+    for (let i = 0; i < coordsList.length; i++) {
+      const item = coordsList[i];
+      const p = item.passage;
       if (p.names && !p.names.includes(name)) continue;
-      const pf = position(data, p.from), pt = position(data, p.to);
-      const dFwd = Math.hypot(pa[0] - pf[0], pa[1] - pf[1]) + Math.hypot(pb[0] - pt[0], pb[1] - pt[1]);
-      if (
-        Math.hypot(pa[0] - pf[0], pa[1] - pf[1]) <= maxSnap &&
-        Math.hypot(pb[0] - pt[0], pb[1] - pt[1]) <= maxSnap &&
-        (!best || dFwd < best.score)
-      ) {
-        best = { passage: p, forward: true, snapped: true, score: dFwd };
+
+      const dafX = pax - item.fx, dafY = pay - item.fy;
+      const daf2 = dafX * dafX + dafY * dafY;
+      if (daf2 <= maxSnapSq) {
+        const dbtX = pbx - item.tx, dbtY = pby - item.ty;
+        const dbt2 = dbtX * dbtX + dbtY * dbtY;
+        if (dbt2 <= maxSnapSq) {
+          const dFwd = Math.sqrt(daf2) + Math.sqrt(dbt2);
+          if (!best || dFwd < best.score) {
+            best = { passage: p, forward: true, snapped: true, score: dFwd };
+          }
+        }
       }
       if (!p.directed) {
-        const dRev = Math.hypot(pa[0] - pt[0], pa[1] - pt[1]) + Math.hypot(pb[0] - pf[0], pb[1] - pf[1]);
-        if (
-          Math.hypot(pa[0] - pt[0], pa[1] - pt[1]) <= maxSnap &&
-          Math.hypot(pb[0] - pf[0], pb[1] - pf[1]) <= maxSnap &&
-          (!best || dRev < best.score)
-        ) {
-          best = { passage: p, forward: false, snapped: true, score: dRev };
+        const datX = pax - item.tx, datY = pay - item.ty;
+        const dat2 = datX * datX + datY * datY;
+        if (dat2 <= maxSnapSq) {
+          const dbfX = pbx - item.fx, dbfY = pby - item.fy;
+          const dbf2 = dbfX * dbfX + dbfY * dbfY;
+          if (dbf2 <= maxSnapSq) {
+            const dRev = Math.sqrt(dat2) + Math.sqrt(dbf2);
+            if (!best || dRev < best.score) {
+              best = { passage: p, forward: false, snapped: true, score: dRev };
+            }
+          }
         }
       }
     }
     return best;
   }
 
-  // Per-world memoization for route segment geometry & sampled curves (eliminates redundant ray-casts on zoom).
-  const segCache = new WeakMap();
-  function getSegMap(data) {
-    const key = data.places || data;
-    let entry = segCache.get(key);
-    if (!entry || entry.passages !== data.passages || entry.geography !== data.geography) {
-      entry = { passages: data.passages, geography: data.geography, segs: new Map() };
-      segCache.set(key, entry);
-    }
-    return entry.segs;
-  }
-
   // Bends only shape a connector. They never become recorded visits.
-  function segmentInfo(data, a, b, name) {
-    const segs = getSegMap(data);
+  function segmentInfo(data, a, b, name, cacheEntry) {
+    const entry = cacheEntry || getSegCacheEntry(data);
+    const segs = entry.segs;
     const cacheKey = a + "\0" + b + "\0" + (name || "");
     const hit = segs.get(cacheKey);
     if (hit) return hit;
-    const match = findPassage(data, a, b, name);
+    const match = findPassage(data, a, b, name, entry);
     const pa = position(data, a), pb = position(data, b);
     const via = match ? (match.forward ? match.passage.via : [...match.passage.via].reverse()) : [];
     const points = [pa, ...via, pb];
@@ -102,9 +193,10 @@ const Journeys = ((map, labelsMod) => {
 
   function inferLandOrSea(data, points) {
     if (!data.land?.coast?.length) return "land";
-    const geom = map.prepareWorld ? map.prepareWorld(data) : null;
-    const polys = geom?.coastPolys || data.land.coast;
-    const boxes = geom?.coastBoxes || null;
+    const geom = map.prepareWorld ? map.prepareWorld(data, undefined, { maxLod: 0 }) : null;
+    const landMask = geom?._landMask || null;
+    const polys = !landMask ? geom?.coastPolys || data.land.coast : null;
+    const boxes = !landMask ? geom?.coastBoxes || null : null;
     let waterHits = 0, samples = 0;
     for (let i = 1; i < points.length; i++) {
       const a = points[i - 1], b = points[i];
@@ -113,10 +205,14 @@ const Journeys = ((map, labelsMod) => {
         const t = k / steps;
         const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
         let onLand = false;
-        for (let pi = 0; pi < polys.length; pi++) {
-          if (contains(polys[pi], x, y, boxes ? boxes[pi] : undefined)) {
-            onLand = true;
-            break;
+        if (landMask && maskTest) {
+          onLand = maskTest(landMask, x, y);
+        } else {
+          for (let pi = 0; pi < polys.length; pi++) {
+            if (contains(polys[pi], x, y, boxes ? boxes[pi] : undefined)) {
+              onLand = true;
+              break;
+            }
           }
         }
         if (!onLand) waterHits++;
@@ -126,12 +222,13 @@ const Journeys = ((map, labelsMod) => {
     return samples > 0 && waterHits / samples >= 0.45 ? "sea" : "land";
   }
 
-  function segment(data, a, b, name) {
-    return segmentInfo(data, a, b, name).points;
+  function segment(data, a, b, name, cacheEntry) {
+    return segmentInfo(data, a, b, name, cacheEntry).points;
   }
 
   function legs(data, route) {
-    return route.stops.slice(1).map((end, i) => segment(data, route.stops[i], end, route.name));
+    const entry = getSegCacheEntry(data);
+    return route.stops.slice(1).map((end, i) => segment(data, route.stops[i], end, route.name, entry));
   }
 
   function bounds(data, routes) {
@@ -170,11 +267,9 @@ const Journeys = ((map, labelsMod) => {
       const dx = b[0] - a[0], dy = b[1] - a[1];
       const len = Math.hypot(dx, dy);
       if (len >= 26 && (mode === "starship" || mode === "sea" || mode === "portal" || mode === "air" || len > 70)) {
-        // Canonical orientation ensures A->B and B->A share the exact same centerline before lane offset.
         const canonFwd = a[0] < b[0] || (a[0] === b[0] && a[1] <= b[1]);
         const cx = (a[0] + b[0]) * 0.5, cy = (a[1] + b[1]) * 0.5;
         let nx = -(canonFwd ? dy : -dy) / len, ny = (canonFwd ? dx : -dx) / len;
-        // Bow gently away from map center for balanced cartographic sweep.
         const toCenter = (700 - cx) * nx + (480 - cy) * ny;
         if (toCenter > 0) {
           nx = -nx;
@@ -190,14 +285,19 @@ const Journeys = ((map, labelsMod) => {
 
   // Offset sampled curve points along true perpendicular normals, tapering smoothly back to stop pins at ends.
   function offsetCurve(samples, signedOffset, unit) {
-    if (!samples.length) return [];
-    const total = samples[samples.length - 1].s;
+    const n = samples.length;
+    if (!n) return [];
+    const total = samples[n - 1].s;
+    const out = new Array(n);
     if (Math.abs(signedOffset) < 0.05 || total < 1e-3) {
-      return samples.map((p) => [p.x, p.y, p.tx, p.ty, p.nx, p.ny, p.s]);
+      for (let i = 0; i < n; i++) {
+        const p = samples[i];
+        out[i] = [p.x, p.y, p.tx, p.ty, p.nx, p.ny, p.s];
+      }
+      return out;
     }
     const ramp = Math.min(total * 0.32, 16 * unit);
-    const out = new Array(samples.length);
-    for (let i = 0; i < samples.length; i++) {
+    for (let i = 0; i < n; i++) {
       const p = samples[i];
       let w = 1;
       if (ramp > 0.5) {
@@ -226,29 +326,27 @@ const Journeys = ((map, labelsMod) => {
     return { key: p1 + "||" + p2 + "||" + mid, canonFwd };
   }
 
+  // O(samples + count) chevron sampling with monotonic arc-length cursor.
   function chevronsFor(offsetPts, unit, chosen) {
-    if (offsetPts.length < 3) return [];
-    const total = offsetPts[offsetPts.length - 1][6];
+    const n = offsetPts.length;
+    if (n < 3) return [];
+    const total = offsetPts[n - 1][6];
     const minLen = 22 * unit;
     if (total < minLen) return [];
     const spacing = Math.max(46 * unit, 32 * unit);
     const count = total < spacing * 1.45 ? 1 : Math.min(10, Math.floor((total - 24 * unit) / spacing) + 1);
-    const arrows = [];
+    const arrows = new Array(count);
     const size = (chosen ? 4.8 : 3.9) * unit;
+    let cursor = 1;
     for (let k = 0; k < count; k++) {
       const targetS = count === 1 ? total * 0.52 : 18 * unit + ((total - 36 * unit) * (k + 0.5)) / count;
-      let pt = offsetPts[0];
-      for (let i = 1; i < offsetPts.length; i++) {
-        if (offsetPts[i][6] >= targetS) {
-          pt = offsetPts[i];
-          break;
-        }
-      }
-      const [x, y, tx, ty, nx, ny] = pt;
+      while (cursor < n - 1 && offsetPts[cursor][6] < targetS) cursor++;
+      const pt = offsetPts[cursor][6] >= targetS ? offsetPts[cursor] : offsetPts[0];
+      const x = pt[0], y = pt[1], tx = pt[2], ty = pt[3], nx = pt[4], ny = pt[5];
       const tip = [x + tx * size * 0.75, y + ty * size * 0.75];
       const leftWing = [x - tx * size * 0.65 + nx * size * 0.68, y - ty * size * 0.65 + ny * size * 0.68];
       const rightWing = [x - tx * size * 0.65 - nx * size * 0.68, y - ty * size * 0.65 - ny * size * 0.68];
-      arrows.push({ tip, leftWing, rightWing, x, y, tx, ty });
+      arrows[k] = { tip, leftWing, rightWing, x, y, tx, ty };
     }
     return arrows;
   }
@@ -261,8 +359,6 @@ const Journeys = ((map, labelsMod) => {
   }
 
   // Landmark-within-landmark containment check (explicit places.within + automatic forest/region containment).
-  // Prevents artificial back-and-forth shuttle lines when a route alternates between an enclosing
-  // forest/region/city (e.g. "Forn Forest") and a specific landmark inside it (e.g. "Drassil").
   function isContainedIn(data, child, area) {
     if (!child || !area || child === area) return false;
     const within = data.places?.within;
@@ -273,7 +369,6 @@ const Journeys = ((map, labelsMod) => {
         if (cur === area) return true;
       }
     }
-    // Automatic geometric containment fallback when area is an estimated region/forest/plain
     if (!Object.hasOwn(data.places?.estimates || {}, area)) return false;
     const title = data.places?.titles?.[area];
     const region = data.places?.regions?.[area];
@@ -291,7 +386,7 @@ const Journeys = ((map, labelsMod) => {
       return pChild[0] >= rx && pChild[0] <= rx + rw && pChild[1] >= ry && pChild[1] <= ry + rh;
     }
     if (areaKind === "forest" && data.land?.forests?.length) {
-      const geom = map.prepareWorld ? map.prepareWorld(data) : null;
+      const geom = map.prepareWorld ? map.prepareWorld(data, undefined, { maxLod: 0 }) : null;
       const polys = geom?.forestPolys || data.land.forests;
       const boxes = geom?.forestBoxes || null;
       for (let i = 0; i < polys.length; i++) {
@@ -307,7 +402,6 @@ const Journeys = ((map, labelsMod) => {
   function formatVisitNumbers(nums) {
     const sorted = [...new Set(nums)].sort((a, b) => a - b);
     if (sorted.length === 1) return String(sorted[0]);
-    // Collapse contiguous runs (e.g. [9, 10, 11] -> "9–11") for clean readability
     let contiguous = true;
     for (let i = 1; i < sorted.length; i++) {
       if (sorted[i] !== sorted[i - 1] + 1) {
@@ -320,6 +414,88 @@ const Journeys = ((map, labelsMod) => {
     return sorted[0] + "×" + sorted.length;
   }
 
+  // Uniform 32u spatial grid helpers for zero-alloc badge collision scoring.
+  const CELL = 32, GW = 44, GH = 30;
+  const clampG = (v, max) => (v < 0 ? 0 : v >= max ? max - 1 : v);
+
+  function createTaggedBoxGrid(capacity) {
+    const cap = Math.max(1, capacity);
+    const bx0 = new Float64Array(cap);
+    const by0 = new Float64Array(cap);
+    const bx1 = new Float64Array(cap);
+    const by1 = new Float64Array(cap);
+    const bBase = new Float64Array(cap);
+    const bWeight = new Float64Array(cap);
+    const cells = new Array(GW * GH);
+    const seen = new Uint32Array(cap);
+    let count = 0;
+    let stamp = 0;
+
+    function addBox(x0v, y0v, x1v, y1v, base, weight) {
+      const idx = count++;
+      bx0[idx] = x0v;
+      by0[idx] = y0v;
+      bx1[idx] = x1v;
+      by1[idx] = y1v;
+      bBase[idx] = base;
+      bWeight[idx] = weight;
+      const gx0 = clampG(Math.floor(x0v / CELL), GW);
+      const gx1 = clampG(Math.floor(x1v / CELL), GW);
+      const gy0 = clampG(Math.floor(y0v / CELL), GH);
+      const gy1 = clampG(Math.floor(y1v / CELL), GH);
+      for (let cy = gy0; cy <= gy1; cy++) {
+        const row = cy * GW;
+        for (let cx = gx0; cx <= gx1; cx++) {
+          const k = row + cx;
+          let bucket = cells[k];
+          if (!bucket) cells[k] = bucket = [];
+          bucket.push(idx);
+        }
+      }
+    }
+
+    function addList(boxes, base, weight) {
+      if (!boxes) return;
+      for (let i = 0; i < boxes.length; i++) {
+        const b = boxes[i];
+        addBox(b[0], b[1], b[2], b[3], base, weight);
+      }
+    }
+
+    function score(c0, c1, c2, c3) {
+      if (!count) return 0;
+      stamp = (stamp + 1) >>> 0;
+      if (stamp === 0) {
+        seen.fill(0);
+        stamp = 1;
+      }
+      let total = 0;
+      const gx0 = clampG(Math.floor(c0 / CELL), GW);
+      const gx1 = clampG(Math.floor(c2 / CELL), GW);
+      const gy0 = clampG(Math.floor(c1 / CELL), GH);
+      const gy1 = clampG(Math.floor(c3 / CELL), GH);
+      for (let cy = gy0; cy <= gy1; cy++) {
+        const row = cy * GW;
+        for (let cx = gx0; cx <= gx1; cx++) {
+          const bucket = cells[row + cx];
+          if (!bucket) continue;
+          for (let i = 0; i < bucket.length; i++) {
+            const idx = bucket[i];
+            if (seen[idx] === stamp) continue;
+            seen[idx] = stamp;
+            const ow = (c2 < bx1[idx] ? c2 : bx1[idx]) - (c0 > bx0[idx] ? c0 : bx0[idx]);
+            if (ow <= 0) continue;
+            const oh = (c3 < by1[idx] ? c3 : by1[idx]) - (c1 > by0[idx] ? c1 : by0[idx]);
+            if (oh > 0) total += bBase[idx] + ow * oh * bWeight[idx];
+          }
+        }
+      }
+      return total;
+    }
+
+    return { addBox, addList, score };
+  }
+
   // Compute full geometric layout for legs, chevrons, presence rings, pins, and conflict-free badges.
   // Shared identically by SVG overlay/sheet export AND live 60fps Canvas2D renderer!
   function compute(data, routes, c, unit, options = {}) {
@@ -329,12 +505,14 @@ const Journeys = ((map, labelsMod) => {
     const box = options.box || world;
     const labelScale = options.labelScale ?? Math.min(1, (data.layout?.printLabelBase ?? 0.25) + box[2] / 1250);
     const badgeMode = options.badgeMode || (routes.length === 1 && !options.forceLetters ? "numbers" : "letters");
+    const buildSvgPaths = options.buildSvgPaths !== false;
+    const cacheEntry = getSegCacheEntry(data);
 
     // 1. Resolve area-within-area containment & gather effective legs without artificial back/forth shuttles.
     const rawLegs = [];
     const corridors = new Map();
-    const presenceRingMap = new Map(); // key: `${child}||${area}||${ri}`
-    const absorbedVisits = new Map(); // area -> Map<child, Array<{routeIdx, stopIdx, route}>>
+    const presenceRingMap = new Map();
+    const absorbedVisits = new Map();
     const absorbedByRoute = routes.map((r) => new Array(r.stops.length).fill(null));
     const standaloneStops = new Set();
 
@@ -343,38 +521,48 @@ const Journeys = ((map, labelsMod) => {
       const fullStops = route.fullStops || stops;
       const L = stops.length;
       const absorbedInto = absorbedByRoute[ri];
+      const stopSet = new Set(stops);
+
+      // O(L) precomputation of nearest distinct preceding & following stops.
+      const prevDiffArr = new Array(L);
+      let lastDiff = null;
+      for (let si = 0; si < L; si++) {
+        if (si > 0 && stops[si] !== stops[si - 1]) lastDiff = stops[si - 1];
+        prevDiffArr[si] = lastDiff;
+      }
+      const nextDiffArr = new Array(L);
+      let upcomingDiff = null;
+      for (let si = L - 1; si >= 0; si--) {
+        if (si < L - 1 && stops[si] !== stops[si + 1]) upcomingDiff = stops[si + 1];
+        nextDiffArr[si] = upcomingDiff;
+      }
+
+      // Single O(fullStops - L) peek for the trailing stop run when scrubbing step-by-step.
+      let tailPeek = null;
+      if (L > 0 && fullStops.length > L) {
+        const tailStop = stops[L - 1];
+        for (let k = L; k < fullStops.length; k++) {
+          if (fullStops[k] !== tailStop) {
+            // Only peek-absorb when the next unrevealed stop is already revealed earlier in stops
+            // AND is contained inside tailStop (avoids leaking spoilers or dropping visits from visitMap).
+            if (stopSet.has(fullStops[k]) && isContainedIn(data, fullStops[k], tailStop)) {
+              tailPeek = fullStops[k];
+            }
+            break;
+          }
+        }
+      }
 
       for (let si = 0; si < L; si++) {
         const cur = stops[si];
-        // Find nearest distinct neighbor before and after (peek into fullStops for smooth step-by-step scrubbing!)
-        let prevDiff = null;
-        for (let k = si - 1; k >= 0; k--) {
-          if (stops[k] !== cur) {
-            prevDiff = stops[k];
-            break;
-          }
-        }
-        let nextDiff = null;
-        for (let k = si + 1; k < L; k++) {
-          if (stops[k] !== cur) {
-            nextDiff = stops[k];
-            break;
-          }
-        }
-        if (!nextDiff && fullStops.length > L) {
-          for (let k = L; k < fullStops.length; k++) {
-            if (fullStops[k] !== cur) {
-              // Only peek ahead if the very next unrevealed stop is a child inside cur
-              if (isContainedIn(data, fullStops[k], cur)) nextDiff = fullStops[k];
-              break;
-            }
-          }
-        }
+        const prevDiff = prevDiffArr[si];
+        const nextFromStops = nextDiffArr[si];
+        const nextDiff = nextFromStops || tailPeek;
 
         const prevIn = !!(prevDiff && isContainedIn(data, prevDiff, cur));
-        const nextIn = !!(nextDiff && isContainedIn(data, nextDiff, cur) && stops.includes(nextDiff));
+        const nextIn = nextFromStops ? isContainedIn(data, nextFromStops, cur) : !!tailPeek;
+
         if (prevIn && nextIn) {
-          // When bridging two children inside the same enclosing area, attach to the closer child!
           const pCur = position(data, cur);
           const pPrev = position(data, prevDiff);
           const pNext = position(data, nextDiff);
@@ -388,16 +576,23 @@ const Journeys = ((map, labelsMod) => {
         }
       }
 
-      // Build plotted stop list (non-absorbed stops) and collect presence rings for absorbed area visits
+      // Build plotted stop list (non-absorbed stops) and collect presence rings for absorbed area visits.
       const plotted = [];
       for (let si = 0; si < L; si++) {
         const cur = stops[si];
         const anchor = absorbedInto[si];
         if (anchor) {
-          if (!absorbedVisits.has(cur)) absorbedVisits.set(cur, new Map());
-          const byChild = absorbedVisits.get(cur);
-          if (!byChild.has(anchor)) byChild.set(anchor, []);
-          byChild.get(anchor).push({ routeIdx: ri, stopIdx: si, route });
+          let byChild = absorbedVisits.get(cur);
+          if (!byChild) {
+            byChild = new Map();
+            absorbedVisits.set(cur, byChild);
+          }
+          let childList = byChild.get(anchor);
+          if (!childList) {
+            childList = [];
+            byChild.set(anchor, childList);
+          }
+          childList.push({ routeIdx: ri, stopIdx: si, route });
 
           const ringKey = `${anchor}||${cur}||${ri}`;
           const pos = position(data, anchor);
@@ -429,9 +624,14 @@ const Journeys = ((map, labelsMod) => {
         const aObj = plotted[pi], bObj = plotted[pi + 1];
         const a = aObj.name, b = bObj.name;
         if (a === b) continue;
-        const info = segmentInfo(data, a, b, route.name);
+        const info = segmentInfo(data, a, b, route.name, cacheEntry);
         const { key, canonFwd } = corridorKey(a, b, info.points);
         const chosen = ri === activeRoute && active > aObj.stopIdx && active <= bObj.stopIdx;
+        let groupLegs = corridors.get(key);
+        if (!groupLegs) {
+          groupLegs = [];
+          corridors.set(key, groupLegs);
+        }
         const entry = {
           routeIdx: ri,
           route,
@@ -441,6 +641,7 @@ const Journeys = ((map, labelsMod) => {
           mode: info.mode,
           points: info.points,
           _segInfo: info,
+          _laneIdx: groupLegs.length,
           canonFwd,
           corridorKey: key,
           chosen,
@@ -448,29 +649,29 @@ const Journeys = ((map, labelsMod) => {
           isBranch: !!route.isBranch,
         };
         rawLegs.push(entry);
-        if (!corridors.has(key)) corridors.set(key, []);
-        corridors.get(key).push(entry);
+        groupLegs.push(entry);
       }
     });
 
     const presenceRings = [...presenceRingMap.values()];
 
-    // 2. Compute true normal-offset paths & chevrons for every leg (preserving return trips!).
+    // 2. Compute true normal-offset paths, per-leg AABBs & chevrons for every leg (preserving return trips).
     const basePitch = Math.max(data.journeys.offset, data.journeys.width + 1.8) * unit;
-    const renderedLegs = [];
-    const legSamplePts = []; // Coarse samples for badge-vs-linework avoidance.
+    const renderedLegs = new Array(rawLegs.length);
+    const legSamplePts = [];
 
-    for (const leg of rawLegs) {
+    for (let li = 0; li < rawLegs.length; li++) {
+      const leg = rawLegs[li];
       const groupLegs = corridors.get(leg.corridorKey);
       const laneCount = groupLegs.length;
-      const laneIdx = groupLegs.indexOf(leg);
-      // Cap total fan width so 6-8 route expanded groups stay crisp and compact.
+      const laneIdx = leg._laneIdx;
       const pitch = laneCount > 4 ? (basePitch * 3.4) / laneCount : basePitch;
       const centered = (laneIdx - (laneCount - 1) / 2) * pitch;
-      // Align signed offset to canonical corridor normal so opposing directions separate cleanly!
       const signedOffset = leg.canonFwd ? centered : -centered;
 
-      const samples = leg._segInfo?._samples || (leg._segInfo ? (leg._segInfo._samples = curveSamples(leg.points, leg.mode)) : curveSamples(leg.points, leg.mode));
+      const samples =
+        leg._segInfo?._samples ||
+        (leg._segInfo ? (leg._segInfo._samples = curveSamples(leg.points, leg.mode)) : curveSamples(leg.points, leg.mode));
       const offsetPts = offsetCurve(samples, signedOffset, unit);
       const width =
         (leg.chosen
@@ -483,39 +684,54 @@ const Journeys = ((map, labelsMod) => {
       const dash = leg.isTrunk ? null : dashFor(data, leg.routeIdx, leg.mode, unit);
       const stroke = leg.route.color || color(leg.routeIdx, c);
       const chevrons = chevronsFor(offsetPts, unit, leg.chosen);
-      const pts2d = offsetPts.map((p) => [p[0], p[1]]);
-      const d = pointsToPath(pts2d, false);
 
-      // Collect sparse points along leg for badge collision scoring.
-      for (let i = 2; i < pts2d.length - 2; i += 4) legSamplePts.push(pts2d[i]);
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      const ptsLen = offsetPts.length;
+      const pts2d = new Array(ptsLen);
+      for (let i = 0; i < ptsLen; i++) {
+        const px = offsetPts[i][0], py = offsetPts[i][1];
+        pts2d[i] = [px, py];
+        if (px < minX) minX = px;
+        if (py < minY) minY = py;
+        if (px > maxX) maxX = px;
+        if (py > maxY) maxY = py;
+      }
+      const d = buildSvgPaths ? pointsToPath(pts2d, false) : "";
 
-      renderedLegs.push({
+      for (let i = 2; i < ptsLen - 2; i += 4) legSamplePts.push(pts2d[i]);
+
+      renderedLegs[li] = {
         ...leg,
         pts: pts2d,
         d,
+        minX,
+        minY,
+        maxX,
+        maxY,
         width,
         dash,
         stroke,
         chevrons,
-      });
+      };
     }
     renderedLegs.sort((a, b) => (a.isTrunk ? -1 : 0) - (b.isTrunk ? -1 : 0) || (a.chosen ? 1 : 0) - (b.chosen ? 1 : 0));
 
-    // 3. Build per-stop visit summary (single-route merges absorbed area visits into child's presence ring;
-    //    multi-route/letter export anchors absorbed area letter badge neatly to the presence ring rim!).
+    // 3. Build per-stop visit summary.
     const stopNames = keys(routes);
     const mergeAreasIntoChild = badgeMode === "numbers" && routes.length === 1;
     const visitMap = new Map();
-    const fullyAbsorbedAreas = new Map(); // area -> primary child anchor
+    const fullyAbsorbedAreas = new Map();
 
-    for (const name of stopNames) {
+    for (let i = 0; i < stopNames.length; i++) {
+      const name = stopNames[i];
       if (!standaloneStops.has(name) && absorbedVisits.has(name)) {
-        const children = [...absorbedVisits.get(name).keys()];
-        if (children.length) fullyAbsorbedAreas.set(name, children[0]);
+        const firstChild = absorbedVisits.get(name).keys().next().value;
+        if (firstChild) fullyAbsorbedAreas.set(name, firstChild);
       }
     }
 
-    for (const name of stopNames) {
+    for (let i = 0; i < stopNames.length; i++) {
+      const name = stopNames[i];
       if (mergeAreasIntoChild && fullyAbsorbedAreas.has(name)) continue;
       const anchorChild = !mergeAreasIntoChild ? fullyAbsorbedAreas.get(name) : null;
       const basePos = position(data, anchorChild || name);
@@ -534,21 +750,25 @@ const Journeys = ((map, labelsMod) => {
     }
 
     routes.forEach((route, ri) => {
-      route.stops.forEach((name, si) => {
-        const perVisitAnchor = absorbedByRoute[ri]?.[si] || null;
+      const rStops = route.stops;
+      const rLen = rStops.length;
+      const absorbedRow = absorbedByRoute[ri];
+      for (let si = 0; si < rLen; si++) {
+        const name = rStops[si];
+        const perVisitAnchor = absorbedRow ? absorbedRow[si] : null;
         const absorbedChild = mergeAreasIntoChild ? perVisitAnchor : null;
         const targetName = absorbedChild && visitMap.has(absorbedChild) ? absorbedChild : name;
         const info = visitMap.get(targetName);
-        if (!info) return;
+        if (!info) continue;
         info.visits.push({ routeIdx: ri, stopIdx: si, route, stopName: name });
         info.routeSet.add(ri);
         if (absorbedChild && targetName === absorbedChild) info.absorbedAreas.add(name);
         if (si === 0) info.isOrigin = true;
-        if (si === route.stops.length - 1 && route.stops.length > 1) info.isDest = true;
-      });
+        if (si === rLen - 1 && rLen > 1) info.isDest = true;
+      }
     });
 
-    // 4. Compute conflict-free badge positions using exact placed settlement labels + titles + linework + box/panel clamp.
+    // 4. Compute conflict-free badge positions with merged tagged static grid, precomputed sin/cos, zero-alloc scoring.
     const r = data.journeys.badgeRadius * unit;
     const labelLayout =
       options.labelLayout !== undefined
@@ -562,99 +782,48 @@ const Journeys = ((map, labelsMod) => {
     const cells = panelCells(data.geography.panels);
 
     const stopList = [...visitMap.values()];
-    const placedBadges = [];
-    const pinBoxes = stopList.map((s) => [s.pos[0] - 3 * unit, s.pos[1] - 3 * unit, s.pos[0] + 3 * unit, s.pos[1] + 3 * unit]);
+    const placedBadges = new Array(stopList.length);
     const activeStopName = routes[activeRoute]?.stops[active];
     const activeColor = routes[activeRoute]?.color || color(activeRoute, c);
 
-    const boxOverlap = (a, b) => {
-      const ow = Math.min(a[2], b[2]) - Math.max(a[0], b[0]);
-      if (ow <= 0) return 0;
-      const oh = Math.min(a[3], b[3]) - Math.max(a[1], b[1]);
-      return oh > 0 ? ow * oh : 0;
-    };
+    // O(1) name -> global letter index lookup (eliminates O(N^2) allNames.indexOf).
+    const nameIndex = new Map();
+    for (let i = 0; i < allNames.length; i++) nameIndex.set(allNames[i], i);
 
-    // Uniform 32u spatial hash grids for O(1) collision scoring (bit-for-bit identical to linear scan!).
-    const CELL = 32, GW = 44, GH = 30;
-    const clampG = (v, max) => (v < 0 ? 0 : v >= max ? max - 1 : v);
-    const makeBoxGrid = (initial) => {
-      const grid = new Array(GW * GH);
-      const list = [];
-      let seen = new Uint32Array(Math.max(64, (initial?.length || 0) + 32));
-      let stamp = 0;
-      const add = (b) => {
-        const idx = list.length;
-        list.push(b);
-        if (idx >= seen.length) {
-          const next = new Uint32Array(seen.length * 2);
-          next.set(seen);
-          seen = next;
-        }
-        const x0 = clampG(Math.floor(b[0] / CELL), GW), x1 = clampG(Math.floor(b[2] / CELL), GW);
-        const y0 = clampG(Math.floor(b[1] / CELL), GH), y1 = clampG(Math.floor(b[3] / CELL), GH);
-        for (let cy = y0; cy <= y1; cy++) {
-          const row = cy * GW;
-          for (let cx = x0; cx <= x1; cx++) {
-            let bucket = grid[row + cx];
-            if (!bucket) grid[row + cx] = bucket = [];
-            bucket.push(idx);
-          }
-        }
-      };
-      if (initial) for (let i = 0; i < initial.length; i++) add(initial[i]);
-      return {
-        add,
-        score(cand, base, weight) {
-          if (!list.length) return 0;
-          stamp = (stamp + 1) >>> 0;
-          if (stamp === 0) {
-            seen.fill(0);
-            stamp = 1;
-          }
-          let total = 0;
-          const x0 = clampG(Math.floor(cand[0] / CELL), GW), x1 = clampG(Math.floor(cand[2] / CELL), GW);
-          const y0 = clampG(Math.floor(cand[1] / CELL), GH), y1 = clampG(Math.floor(cand[3] / CELL), GH);
-          for (let cy = y0; cy <= y1; cy++) {
-            const row = cy * GW;
-            for (let cx = x0; cx <= x1; cx++) {
-              const bucket = grid[row + cx];
-              if (!bucket) continue;
-              for (let i = 0; i < bucket.length; i++) {
-                const idx = bucket[i];
-                if (seen[idx] === stamp) continue;
-                seen[idx] = stamp;
-                const ov = boxOverlap(cand, list[idx]);
-                if (ov > 0) total += base + ov * weight;
-              }
-            }
-          }
-          return total;
-        },
-      };
-    };
-
-    const placedGrid = makeBoxGrid();
-    const labelGrid = makeBoxGrid(blockedLabels);
-    const markerGrid = makeBoxGrid(blockedMarkers);
-    const pinGrid = makeBoxGrid(pinBoxes);
-    const titleGrid = makeBoxGrid(blockedTitles);
-
-    const legPtCells = new Array(GW * GH);
-    for (let i = 0; i < legSamplePts.length; i++) {
-      const pt = legSamplePts[i];
-      const cx = clampG(Math.floor(pt[0] / CELL), GW);
-      const cy = clampG(Math.floor(pt[1] / CELL), GH);
-      const k = cy * GW + cx;
-      let bucket = legPtCells[k];
-      if (!bucket) legPtCells[k] = bucket = [];
-      bucket.push(pt);
+    const totalStatic = blockedLabels.length + blockedMarkers.length + stopList.length + blockedTitles.length;
+    const staticGrid = createTaggedBoxGrid(totalStatic);
+    staticGrid.addList(blockedLabels, 260, 4);
+    staticGrid.addList(blockedMarkers, 180, 3);
+    staticGrid.addList(blockedTitles, 120, 1.8);
+    const pinPad = 3 * unit;
+    for (let i = 0; i < stopList.length; i++) {
+      const p = stopList[i].pos;
+      staticGrid.addBox(p[0] - pinPad, p[1] - pinPad, p[0] + pinPad, p[1] + pinPad, 320, 6);
     }
 
-    for (const s of stopList) {
-      const [x, y] = s.pos;
-      const id = allNames.indexOf(s.name);
+    const placedGrid = createTaggedBoxGrid(stopList.length);
+
+    const legPtCells = legSamplePts.length ? new Array(GW * GH) : null;
+    if (legPtCells) {
+      for (let i = 0; i < legSamplePts.length; i++) {
+        const pt = legSamplePts[i];
+        const cx = clampG(Math.floor(pt[0] / CELL), GW);
+        const cy = clampG(Math.floor(pt[1] / CELL), GH);
+        const k = cy * GW + cx;
+        let bucket = legPtCells[k];
+        if (!bucket) legPtCells[k] = bucket = [];
+        bucket.push(pt);
+      }
+    }
+
+    const radiiBuf = new Float64Array(5);
+
+    for (let si = 0; si < stopList.length; si++) {
+      const s = stopList[si];
+      const x = s.pos[0], y = s.pos[1];
+      const id = nameIndex.has(s.name) ? nameIndex.get(s.name) : -1;
       const chosen = activeStopName === s.name || s.absorbedAreas.has(activeStopName);
-      // Label text inside badge: 1-based numbers/ranges for single-route, letters for multi-route/export.
+
       let badgeLabel;
       let pillWidth = r * 2;
       if (badgeMode === "numbers" && routes.length === 1) {
@@ -668,43 +837,59 @@ const Journeys = ((map, labelsMod) => {
       const halfW = pillWidth * 0.5;
       const halfH = r;
 
-      // Determine active clamp box (respect panel cell if multi-panel map).
       let clampBox = box;
       if (cells) {
-        const cell = cells.find(([cx, cy, cw, ch]) => x >= cx && y >= cy && x <= cx + cw && y <= cy + ch);
-        if (cell) clampBox = cell;
+        for (let ci = 0; ci < cells.length; ci++) {
+          const cell = cells[ci];
+          if (x >= cell[0] && y >= cell[1] && x <= cell[0] + cell[2] && y <= cell[1] + cell[3]) {
+            clampBox = cell;
+            break;
+          }
+        }
       }
       const pad = Math.max(halfW + 3 * unit, 6 * unit);
       const minX = clampBox[0] + pad, maxX = clampBox[0] + clampBox[2] - pad;
       const minY = clampBox[1] + halfH + 3 * unit, maxY = clampBox[1] + clampBox[3] - halfH - 3 * unit;
 
-      // Scored candidate search across 5 radii × 16 angles (never teleports 118px away or leaves frame!).
       const extraR = s.isRingAnchored ? s.ringRadius * 0.72 : 0;
       let bestU = Math.min(maxX, Math.max(minX, x + 1.9 * r + extraR));
       let bestV = Math.min(maxY, Math.max(minY, y - 1.5 * r));
       let bestScore = Infinity;
-      const radii = [1.85 * r + extraR, 2.55 * r + extraR, 3.35 * r + extraR, 4.25 * r + extraR, 5.2 * r + extraR];
+
+      radiiBuf[0] = 1.85 * r + extraR;
+      radiiBuf[1] = 2.55 * r + extraR;
+      radiiBuf[2] = 3.35 * r + extraR;
+      radiiBuf[3] = 4.25 * r + extraR;
+      radiiBuf[4] = 5.2 * r + extraR;
+
       const padR = Math.max(halfW, halfH) + 2.5 * unit;
       const padR2 = padR * padR;
+      const candHalfW = halfW + unit;
+      const candHalfH = halfH + unit;
 
-      outer: for (let ri = 0; ri < radii.length; ri++) {
-        const dist = radii[ri];
+      outer: for (let ri = 0; ri < 5; ri++) {
+        const dist = radiiBuf[ri];
+        const ringBase = ri * 14;
         for (let ai = 0; ai < 16; ai++) {
-          const ang = (Math.PI * (ai * 7 - 1)) / 8;
-          const u = round(Math.min(maxX, Math.max(minX, x + dist * Math.cos(ang))));
-          const v = round(Math.min(maxY, Math.max(minY, y + dist * Math.sin(ang))));
-          const cand = [u - halfW - unit, v - halfH - unit, u + halfW + unit, v + halfH + unit];
+          const rawU = x + dist * BADGE_COS[ai];
+          const rawV = y + dist * BADGE_SIN[ai];
+          const u = round(rawU < minX ? minX : rawU > maxX ? maxX : rawU);
+          const v = round(rawV < minY ? minY : rawV > maxY ? maxY : rawV);
+          const c0 = u - candHalfW, c1 = v - candHalfH, c2 = u + candHalfW, c3 = v + candHalfH;
 
-          let score = ri * 14 + Math.hypot(u - x, v - y) * 0.15;
-          score += placedGrid.score(cand, 900, 12);
-          score += labelGrid.score(cand, 260, 4);
-          score += markerGrid.score(cand, 180, 3);
-          score += pinGrid.score(cand, 320, 6);
-          score += titleGrid.score(cand, 120, 1.8);
-          // Penalize landing directly on active route linework.
-          if (legSamplePts.length) {
-            const px0 = clampG(Math.floor((u - padR) / CELL), GW), px1 = clampG(Math.floor((u + padR) / CELL), GW);
-            const py0 = clampG(Math.floor((v - padR) / CELL), GH), py1 = clampG(Math.floor((v + padR) / CELL), GH);
+          const baseCost = ringBase + Math.hypot(u - x, v - y) * 0.15;
+          if (baseCost >= bestScore) continue;
+
+          let penalty = placedGrid.score(c0, c1, c2, c3);
+          if (baseCost + penalty >= bestScore) continue;
+          penalty += staticGrid.score(c0, c1, c2, c3);
+          if (baseCost + penalty >= bestScore) continue;
+
+          if (legPtCells) {
+            const px0 = clampG(Math.floor((u - padR) / CELL), GW);
+            const px1 = clampG(Math.floor((u + padR) / CELL), GW);
+            const py0 = clampG(Math.floor((v - padR) / CELL), GH);
+            const py1 = clampG(Math.floor((v + padR) / CELL), GH);
             for (let cy = py0; cy <= py1; cy++) {
               const row = cy * GW;
               for (let cx = px0; cx <= px1; cx++) {
@@ -712,21 +897,25 @@ const Journeys = ((map, labelsMod) => {
                 if (!bucket) continue;
                 for (let j = 0; j < bucket.length; j++) {
                   const dx = bucket[j][0] - u, dy = bucket[j][1] - v;
-                  if (dx * dx + dy * dy < padR2) score += 45;
+                  if (dx * dx + dy * dy < padR2) penalty += 45;
                 }
               }
             }
           }
+
+          const score = baseCost + penalty;
           if (score < bestScore) {
             bestScore = score;
             bestU = u;
             bestV = v;
           }
-          if (ri === 0 && score < 16) break outer;
+          // Early-exit on ANY ring as soon as a clean unobstructed placement (penalty === 0) is found!
+          if (penalty === 0) break outer;
         }
       }
 
-      placedGrid.add([bestU - halfW - 1.5 * unit, bestV - halfH - 1.5 * unit, bestU + halfW + 1.5 * unit, bestV + halfH + 1.5 * unit]);
+      const placedPad = 1.5 * unit;
+      placedGrid.addBox(bestU - halfW - placedPad, bestV - halfH - placedPad, bestU + halfW + placedPad, bestV + halfH + placedPad, 900, 12);
       const routeColors = [...s.routeSet].map((ri) => routes[ri].color || color(ri, c));
       const fill = chosen
         ? activeColor
@@ -736,7 +925,6 @@ const Journeys = ((map, labelsMod) => {
             ? "#182c3f"
             : "#1c2422";
 
-      // If this badge is anchored to a presence ring (multi-route/letter mode), start leader cleanly on the ring rim!
       let anchorX = x, anchorY = y;
       if (s.isRingAnchored) {
         const dx = bestU - x, dy = bestV - y;
@@ -745,7 +933,7 @@ const Journeys = ((map, labelsMod) => {
         anchorY = round(y + (dy / d) * s.ringRadius);
       }
 
-      placedBadges.push({
+      placedBadges[si] = {
         name: s.name,
         x,
         y,
@@ -768,37 +956,43 @@ const Journeys = ((map, labelsMod) => {
         isRingAnchored: s.isRingAnchored,
         absorbedAreas: [...s.absorbedAreas],
         visits: s.visits,
-      });
+      };
     }
 
     return { legs: renderedLegs, presenceRings, badges: placedBadges, activeColor };
   }
 
-  function renderSVG(layout, c, unit) {
+  function renderSVG(layout, c, unit, displayOpts = null) {
+    if (displayOpts && displayOpts.routes === false) return { linework: "", badges: "" };
+    const showPresenceRings = displayOpts ? displayOpts.presenceRings !== false : true;
+    const showChevrons = displayOpts ? displayOpts.chevrons !== false : true;
+    const showBadges = displayOpts ? displayOpts.badges !== false : true;
+
     const haloColor = c.dark ? c.paper : "#ffffff";
     let linework = "";
 
-    // Soft dashed area-presence rings around contained landmarks (replaces artificial back/forth shuttles!).
-    for (const pr of layout.presenceRings || []) {
-      linework +=
-        circle(pr.x, pr.y, pr.r, `fill="${pr.stroke}" fill-opacity="${pr.chosen ? 0.14 : 0.08}" stroke="${haloColor}" stroke-width="${round(3.2 * unit)}" opacity=".72"`) +
-        circle(
-          pr.x,
-          pr.y,
-          pr.r,
-          `fill="none" stroke="${pr.stroke}" stroke-width="${round((pr.chosen ? 2.1 : 1.45) * unit)}" stroke-dasharray="${round(3.8 * unit)} ${round(2.8 * unit)}" opacity="${pr.chosen ? 0.95 : 0.78}"`,
-        );
+    if (showPresenceRings) {
+      for (const pr of layout.presenceRings || []) {
+        linework +=
+          circle(pr.x, pr.y, pr.r, `fill="${pr.stroke}" fill-opacity="${pr.chosen ? 0.14 : 0.08}" stroke="${haloColor}" stroke-width="${round(3.2 * unit)}" opacity=".72"`) +
+          circle(
+            pr.x,
+            pr.y,
+            pr.r,
+            `fill="none" stroke="${pr.stroke}" stroke-width="${round((pr.chosen ? 2.1 : 1.45) * unit)}" stroke-dasharray="${round(3.8 * unit)} ${round(2.8 * unit)}" opacity="${pr.chosen ? 0.95 : 0.78}"`,
+          );
+      }
     }
 
     for (const leg of layout.legs) {
       const dashAttr = leg.dash ? `stroke-dasharray="${leg.dash.map(round).join(" ")}"` : "";
       const haloW = round(leg.width + (leg.isTrunk ? 3.2 : 2.2) * unit);
+      const legD = leg.d || pointsToPath(leg.pts, false);
       let piece =
-        path(leg.d, `stroke="${haloColor}" stroke-width="${haloW}" opacity="${c.dark ? 0.85 : 0.92}"`) +
-        path(leg.d, `stroke="${leg.stroke}" stroke-width="${round(leg.width)}" ${dashAttr}`);
+        path(legD, `stroke="${haloColor}" stroke-width="${haloW}" opacity="${c.dark ? 0.85 : 0.92}"`) +
+        path(legD, `stroke="${leg.stroke}" stroke-width="${round(leg.width)}" ${dashAttr}`);
 
-      // Directional chevrons along the curve tangent.
-      if (leg.chevrons.length) {
+      if (showChevrons && leg.chevrons.length) {
         let arrowD = "";
         for (const ch of leg.chevrons) {
           arrowD += `M${coords(ch.leftWing)}L${coords(ch.tip)}L${coords(ch.rightWing)}`;
@@ -815,13 +1009,14 @@ const Journeys = ((map, labelsMod) => {
 
     for (const b of layout.badges) {
       const lx = b.anchorX ?? b.x, ly = b.anchorY ?? b.y;
-      const lead = `M${round(lx)},${round(ly)}L${round(b.u)},${round(b.v)}`;
-      const strokeEdge = c.dark ? "#eef4fa" : "#18201e";
-      leaders +=
-        path(lead, `stroke="${haloColor}" stroke-width="${round(unit * 2.8)}" opacity=".9"`) +
-        path(lead, `stroke="${strokeEdge}" stroke-width="${round(unit * 1.15)}" opacity=".85"`);
+      if (showBadges) {
+        const lead = `M${round(lx)},${round(ly)}L${round(b.u)},${round(b.v)}`;
+        const strokeEdge = c.dark ? "#eef4fa" : "#18201e";
+        leaders +=
+          path(lead, `stroke="${haloColor}" stroke-width="${round(unit * 2.8)}" opacity=".9"`) +
+          path(lead, `stroke="${strokeEdge}" stroke-width="${round(unit * 1.15)}" opacity=".85"`);
+      }
 
-      // Distinct origin (double open ring) & destination (target ring) stop pins (skip duplicate pin for ring-anchored area badges).
       if (!b.isRingAnchored) {
         if (b.isOrigin && !b.isDest) {
           pins +=
@@ -848,7 +1043,8 @@ const Journeys = ((map, labelsMod) => {
           circle(b.x, b.y, unit * 10.5, `fill="none" stroke="${ringColor}" stroke-width="${round(unit * 2.0)}"`);
       }
 
-      // Badge capsule (circle for 1-char, rounded pill for 2+ char visit counts).
+      if (!showBadges) continue;
+
       const bgFill = b.approx ? haloColor : b.fill;
       const borderColor = b.approx ? b.fill : c.dark ? "#eef4fa" : b.fill;
       const dashAttr = b.approx ? `stroke-dasharray="${round(2.8 * unit)} ${round(1.8 * unit)}"` : "";
@@ -867,7 +1063,6 @@ const Journeys = ((map, labelsMod) => {
       }
       badges += text(b.label, b.u, b.v + fontSize * 0.35, fontSize, `fill="${txtFill}"`);
 
-      // Multi-route colored membership pips below badge when >1 route shares a stop.
       if (b.routeColors.length > 1) {
         const pipR = 2.1 * unit;
         const pipStep = 5.2 * unit;
@@ -886,16 +1081,20 @@ const Journeys = ((map, labelsMod) => {
   }
 
   function overlay(data, routes, c, unit, active = -1, activeRoute = 0, allNames = keys(routes), options = {}) {
+    const displayOpts = options.displayOpts || options.display || null;
+    if (displayOpts && displayOpts.routes === false) return { linework: "", badges: "" };
     const layout = compute(data, routes, c, unit, {
       active,
       activeRoute,
       allNames,
       box: options.box || world,
       labelScale: options.labelScale,
+      labelLayout: options.labelLayout,
       badgeMode: options.badgeMode || "letters",
       forceLetters: options.forceLetters ?? true,
+      buildSvgPaths: true,
     });
-    return renderSVG(layout, c, unit);
+    return renderSVG(layout, c, unit, displayOpts);
   }
 
   function wrap(labels, max) {
@@ -918,6 +1117,9 @@ const Journeys = ((map, labelsMod) => {
       text(worldLabel, 975, 33, 12.5, 'text-anchor="end" letter-spacing="2.2"');
     let height = 56;
 
+    const nameIndex = new Map();
+    for (let i = 0; i < names.length; i++) nameIndex.set(names[i], i);
+
     const totalStops = routes.reduce((n, r) => n + r.stops.length, 0);
     const useTwoCol = totalStops > 28 && routes.length === 1;
     let hasApprox = false;
@@ -928,7 +1130,8 @@ const Journeys = ((map, labelsMod) => {
       const record = route.stops.map((name) => {
         const est = estimated(data, name);
         if (est) hasApprox = true;
-        return letter(names.indexOf(name)) + "  " + name + (est ? " *" : "");
+        const idx = nameIndex.has(name) ? nameIndex.get(name) : -1;
+        return letter(idx >= 0 ? idx : 0) + "  " + name + (est ? " *" : "");
       });
       const rColor = route.color || color(i, c);
       const dash = dashFor(data, i, data.geography?.chart === "stars" ? "starship" : "land", 1);
@@ -973,24 +1176,66 @@ const Journeys = ((map, labelsMod) => {
     };
   }
 
-  function sheet(data, p, box, title, routes = [], size = 8400, names = keys(routes)) {
+  function sheet(data, p, box, title, routes = [], size = 8400, names = keys(routes), opts = {}) {
+    const displayOpts = opts.displayOpts || opts.display || p.displayOpts || null;
+    const showRoutes = displayOpts ? displayOpts.routes !== false : true;
+    const activeRoutes = showRoutes ? routes : [];
     const unit = Math.min(1.12, Math.max(0.078, Math.max(box[2], box[3]) / 1100));
     const scale = Math.min(1, data.layout.printLabelBase + Math.max(box[2], box[3] * 1.45) / 1250);
-    const { linework, badges } = overlay(data, routes, p.c, unit, -1, 0, names, {
-      box,
-      labelScale: scale,
-      forceLetters: true,
-    });
-    const full = box.every((n, i) => world[i] === n) && !routes.length;
-    const footer = full ? { height: 0, body: "" } : caption(data, box, p.c, title, routes, names);
+    const full = box.every((n, i) => world[i] === n) && !activeRoutes.length;
+    const zoomRatio = full ? 1 : Math.max(1, world[2] / Math.max(1, box[2]));
+    const survey = !!data.geography?.survey;
+    const showDetails =
+      opts.showDetails ??
+      (displayOpts ? displayOpts.zoomLandmarks !== false && displayOpts.labels !== false && zoomRatio >= 1.7 : zoomRatio >= 1.7);
+
+    // Single-pass labelLayout shared identically by BOTH overlay() (badge collision blocker) and p.labelsAt()!
+    const layoutOpts = {
+      zoomRatio,
+      showDetails,
+      survey,
+      displayOpts,
+      peaks: p.geom?.peaks,
+      trees: p.geom?.trees,
+      roads: p.geom?.roadGeoms,
+      lanes: p.geom?.laneGeoms,
+      lines: p.geom?.lineGeoms,
+    };
+
+    const labelLayout =
+      !full && p.labelsLayout
+        ? p.labelsLayout(box, scale, layoutOpts)
+        : !full && labelsMod
+          ? labelsMod.layout(p.c, data.places, box, scale, layoutOpts)
+          : null;
+
+    const { linework, badges } = activeRoutes.length
+      ? overlay(data, activeRoutes, p.c, unit, -1, 0, names, {
+          box,
+          labelScale: scale,
+          labelLayout,
+          forceLetters: true,
+          displayOpts,
+        })
+      : { linework: "", badges: "" };
+
+    const footer = full ? { height: 0, body: "" } : caption(data, box, p.c, title, activeRoutes, names);
     const print = [...box];
     print[3] += footer.height;
-    const art = full ? p.ground + p.labels : p.terrainLayer + linework + p.labelsAt(box, scale) + badges;
+    const terrainMarkup = full
+      ? p.ground
+      : p.terrainAt
+        ? p.terrainAt(box, zoomRatio)
+        : p.terrainLayer;
+    const labelMarkup = full
+      ? p.labels
+      : p.labelsAt(box, scale, { ...layoutOpts, labelLayout });
+    const art = full ? terrainMarkup + labelMarkup : terrainMarkup + linework + labelMarkup + badges;
     const body =
       `<defs><clipPath id="frame">${rect(...box)}</clipPath></defs>` +
       group('clip-path="url(#frame)"', art) +
       footer.body;
-    return map.svg(body, print, p.font, size, title + (routes.length ? " · " + routes.map((r) => r.name).join(", ") : ""));
+    return map.svg(body, print, p.font, size, title + (activeRoutes.length ? " · " + activeRoutes.map((r) => r.name).join(", ") : ""));
   }
 
   return {
@@ -1007,6 +1252,8 @@ const Journeys = ((map, labelsMod) => {
     letter,
     color,
     dashFor,
+    clearSegCache,
+    SEG_CACHE_MAX,
   };
 })(
   typeof module !== "undefined" ? require("./cartography") : Cartography,

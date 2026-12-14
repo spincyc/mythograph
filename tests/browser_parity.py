@@ -1,0 +1,440 @@
+#!/usr/bin/env python3
+"""End-to-end headless Chromium CDP verification for Mythograph.
+
+Exercises:
+1. Lazy-loaded --site build via CDP Fetch interception (zero port binding required):
+   - Lean manifest, pure-SVG <img class="cover-img"> thumbnails, external fonts, v2 search.json
+   - Region filtering in #catalogFilter, debounced global search, lazy world hydration
+   - Muted-route state fixes, Space button guard, Books of Babel live "All 64 Ringdoms" toggle
+   - Memory reclamation (library <-> reader canvas zeroing) and per-process RSS profiling
+2. Standalone --vector-only offline HTML build (37 worlds, zero network requests)
+3. Canvas2D vs SVG visual parity comparison across Land, Star, Urban, and Elevation charts
+"""
+import argparse
+import base64
+import io
+import json
+import mimetypes
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+
+import numpy as np
+from PIL import Image
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "tools"))
+from world import ChromiumCDP
+
+ORIGIN = "http://mythograph.test"
+MIME_OVERRIDES = {
+    ".js": "application/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".html": "text/html; charset=utf-8",
+    ".json": "application/json; charset=utf-8",
+    ".svg": "image/svg+xml",
+    ".webp": "image/webp",
+    ".woff2": "font/woff2",
+    ".webmanifest": "application/manifest+json",
+    ".txt": "text/plain; charset=utf-8",
+}
+
+
+def mime_for(path: Path) -> str:
+    return MIME_OVERRIDES.get(path.suffix.lower()) or mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+
+
+def proc_tree_rss(root_pid: int):
+    out = subprocess.check_output(["ps", "-o", "pid=,ppid=,rss=,args=", "-e"], text=True)
+    rows = []
+    for line in out.strip().splitlines():
+        parts = line.split(None, 3)
+        if len(parts) == 4:
+            rows.append((int(parts[0]), int(parts[1]), int(parts[2]), parts[3]))
+    tree = {root_pid}
+    changed = True
+    while changed:
+        changed = False
+        for cp, pp, _, _ in rows:
+            if pp in tree and cp not in tree:
+                tree.add(cp)
+                changed = True
+    renderers = []
+    gpu = 0.0
+    total = 0.0
+    for cp, _, rss, args in rows:
+        if cp in tree:
+            mb = rss / 1024.0
+            total += mb
+            if "--type=renderer" in args:
+                renderers.append(round(mb, 1))
+            elif "--type=gpu-process" in args:
+                gpu += mb
+    return round(total, 1), round(max(renderers) if renderers else 0.0, 1), round(gpu, 1)
+
+
+class SiteCDP(ChromiumCDP):
+    """ChromiumCDP subclass that serves a local --site directory over CDP Fetch.requestPaused."""
+
+    def __init__(self, site_dir: Path):
+        super().__init__()
+        self.site_dir = site_dir.resolve()
+        self.served_paths = []
+        self.missing_paths = []
+
+    def _fulfill_paused(self, ev):
+        params = ev["params"]
+        req_id = params["requestId"]
+        url = params["request"]["url"]
+        sid = ev.get("sessionId")
+        if url.startswith(ORIGIN):
+            rel = url[len(ORIGIN):].split("?", 1)[0].split("#", 1)[0].lstrip("/")
+            if not rel:
+                rel = "index.html"
+            target = (self.site_dir / rel).resolve()
+            if target.is_file() and str(target).startswith(str(self.site_dir)):
+                data = target.read_bytes()
+                self.served_paths.append(rel)
+                self._send({
+                    "id": self._alloc_id(),
+                    "method": "Fetch.fulfillRequest",
+                    "params": {
+                        "requestId": req_id,
+                        "responseCode": 200,
+                        "responseHeaders": [
+                            {"name": "Content-Type", "value": mime_for(target)},
+                            {"name": "Cache-Control", "value": "no-cache"},
+                        ],
+                        "body": base64.b64encode(data).decode("ascii"),
+                    },
+                    **({"sessionId": sid} if sid else {}),
+                })
+                return
+            self.missing_paths.append(rel)
+            self._send({
+                "id": self._alloc_id(),
+                "method": "Fetch.fulfillRequest",
+                "params": {
+                    "requestId": req_id,
+                    "responseCode": 404,
+                    "responseHeaders": [{"name": "Content-Type", "value": "text/plain"}],
+                    "body": base64.b64encode(b"Not found").decode("ascii"),
+                },
+                **({"sessionId": sid} if sid else {}),
+            })
+            return
+        self._send({
+            "id": self._alloc_id(),
+            "method": "Fetch.continueRequest",
+            "params": {"requestId": req_id},
+            **({"sessionId": sid} if sid else {}),
+        })
+
+    def _alloc_id(self):
+        mid = self._next_id
+        self._next_id += 1
+        return mid
+
+    def call(self, method, params=None, session_id=None):
+        msg_id = self._alloc_id()
+        req = {"id": msg_id, "method": method}
+        if params is not None:
+            req["params"] = params
+        if session_id is not None:
+            req["sessionId"] = session_id
+        self._send(req)
+        while True:
+            msg = self._recv()
+            if msg.get("method") == "Fetch.requestPaused":
+                self._fulfill_paused(msg)
+                continue
+            if msg.get("id") == msg_id:
+                if "error" in msg:
+                    raise RuntimeError(f"CDP {method} failed: {msg['error']}")
+                return msg.get("result", {})
+            if "id" not in msg:
+                self._events.append(msg)
+
+    def pump(self, duration_s: float):
+        deadline = time.perf_counter() + duration_s
+        while time.perf_counter() < deadline:
+            # Round-trip a cheap evaluation to flush any queued Fetch.requestPaused events
+            self.call("Browser.getVersion")
+            time.sleep(0.03)
+
+
+def eval_js(cdp, sid, expr, await_promise=False):
+    res = cdp.call(
+        "Runtime.evaluate",
+        {"expression": expr, "returnByValue": True, "awaitPromise": await_promise},
+        session_id=sid,
+    )
+    if "exceptionDetails" in res:
+        raise RuntimeError(f"JS exception: {res['exceptionDetails']}")
+    return res.get("result", {}).get("value")
+
+
+def snap_metrics(cdp, sid, label):
+    cdp.call("HeapProfiler.collectGarbage", session_id=sid)
+    m = {x["name"]: x["value"] for x in cdp.call("Performance.getMetrics", session_id=sid)["metrics"]}
+    dom = cdp.call("Memory.getDOMCounters", session_id=sid)
+    tot, max_rend, gpu = proc_tree_rss(cdp._proc.pid)
+    info = {
+        "label": label,
+        "heapUsedMiB": round(m.get("JSHeapUsedSize", 0) / 1048576, 1),
+        "nodes": dom.get("nodes", 0),
+        "listeners": dom.get("jsEventListeners", 0),
+        "maxRendererRSSMiB": max_rend,
+        "gpuRSSMiB": gpu,
+        "totalRSSMiB": tot,
+        "scriptDurS": round(m.get("ScriptDuration", 0), 3),
+    }
+    print(f"[{label}] heap={info['heapUsedMiB']}MiB nodes={info['nodes']} maxRendererRSS={max_rend}MiB gpu={gpu}MiB script={info['scriptDurS']}s")
+    return info
+
+
+def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
+    print("\n=== 1. Live --site CDP Check (Lazy Hydration, Memory, Search, Babel 64, Bugs) ===")
+    with SiteCDP(site_dir) as cdp:
+        tid = cdp.call("Target.createTarget", {"url": "about:blank"})["targetId"]
+        sid = cdp.call("Target.attachToTarget", {"targetId": tid, "flatten": True})["sessionId"]
+        cdp.call("Page.enable", session_id=sid)
+        cdp.call("Runtime.enable", session_id=sid)
+        cdp.call("Performance.enable", session_id=sid)
+        cdp.call("HeapProfiler.enable", session_id=sid)
+        cdp.call("Fetch.enable", {"patterns": [{"urlPattern": f"{ORIGIN}/*"}]}, session_id=sid)
+        cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 900, "deviceScaleFactor": 2, "mobile": False}, session_id=sid)
+
+        t0 = time.perf_counter()
+        cdp.call("Page.navigate", {"url": f"{ORIGIN}/index.html"}, session_id=sid)
+        # Wait until library folios appear
+        for _ in range(120):
+            cdp.pump(0.05)
+            ready = eval_js(cdp, sid, "document.querySelectorAll('.folio').length")
+            if ready and ready >= 24:
+                break
+        load_s = time.perf_counter() - t0
+        cdp.pump(0.5)
+
+        eval_js(cdp, sid, """(() => {
+            window.__errs = [];
+            window.addEventListener('error', e => window.__errs.push(e.message || String(e)));
+            window.addEventListener('unhandledrejection', e => window.__errs.push(String(e.reason)));
+        })()""")
+
+        landing = eval_js(cdp, sid, """(() => ({
+            folios: document.querySelectorAll('.folio').length,
+            coverImgs: document.querySelectorAll('.folio img.cover-img').length,
+            coverCanvases: document.querySelectorAll('.folio canvas').length,
+            allCanvases: [...document.querySelectorAll('canvas')].map(c => ({id: c.id, w: c.width, h: c.height})),
+            worlds: atlasData.worlds.length,
+        }))()""")
+        print(f"Loaded --site in {load_s:.2f}s:", landing)
+        assert landing["folios"] == 24, landing
+        assert landing["coverImgs"] == 24, "Every --site card must use <img class='cover-img'> SVG thumbnail"
+        assert landing["coverCanvases"] == 0, "Zero <canvas> elements should exist on --site catalogue cards"
+        m_landing = snap_metrics(cdp, sid, "site-landing@1440x900@2x")
+
+        # Test #catalogFilter matches regions ("Shire" -> Lord of the Rings)
+        reg_filter = eval_js(cdp, sid, r"""(() => {
+            const inp = document.getElementById('catalogFilter');
+            inp.value = 'Shire';
+            inp.dispatchEvent(new Event('input', {bubbles: true}));
+            const vis = [...document.querySelectorAll('.folio')].filter(f => !f.hidden).map(f => f.textContent.replace(/\s+/g, ' ').trim().slice(0, 90));
+            inp.value = '';
+            inp.dispatchEvent(new Event('input', {bubbles: true}));
+            return vis;
+        })()""")
+        print("Catalog region filter ('Shire'):", reg_filter)
+        assert any("Lord of the Rings" in s for s in reg_filter), reg_filter
+
+        # Test global search (v2 compact search.json, async hydration + O(N) bucketing)
+        eval_js(cdp, sid, "document.getElementById('searchAll').click()")
+        cdp.pump(0.25)
+        eval_js(cdp, sid, """(() => {
+            const q = document.getElementById('query');
+            q.value = 'Severian';
+            q.dispatchEvent(new Event('input', {bubbles: true}));
+        })()""")
+        cdp.pump(0.35)
+        search_res = eval_js(cdp, sid, """(() => ({
+            hits: document.querySelectorAll('#matches [data-hit]').length,
+            first: document.querySelector('#matches [data-hit]')?.textContent?.trim() || '',
+        }))()""")
+        print("Global search ('Severian'):", search_res)
+        assert search_res["hits"] > 0 and "Severian" in search_res["first"], search_res
+        eval_js(cdp, sid, "document.querySelector('#finder .close').click()")
+        cdp.pump(0.1)
+
+        # Open Malazan -> All volumes -> 5K resize -> verify memory -> Back to library -> verify canvas zeroing!
+        eval_js(cdp, sid, """(() => {
+            const f = [...document.querySelectorAll('.folio')].find(el => el.textContent.includes('Malazan'));
+            if (f) f.click();
+        })()""")
+        cdp.pump(0.8)
+        m_mal = snap_metrics(cdp, sid, "site-malazan@1440x900@2x")
+        spot_after_open = eval_js(cdp, sid, "({w: document.getElementById('spotCanvas').width, h: document.getElementById('spotCanvas').height})")
+        assert spot_after_open["w"] == 0 and spot_after_open["h"] == 0, f"spotCanvas must be zeroed on open: {spot_after_open}"
+
+        # Test muted-route fix: pick 1st book, add 2nd route, mute both -> overlay must clear!
+        mute_check = eval_js(cdp, sid, """(() => {
+            const b = document.querySelector('#books [data-book-pick]');
+            if (b) b.click();
+            const add = document.querySelector('.roster-add:not(.added)');
+            if (add) add.click();
+            const mutes = [...document.querySelectorAll('#routeChips [data-mute]')];
+            for (const m of mutes) m.click();
+            const chips = mutes.length;
+            // Verify Space on focused button does NOT hijack button activation
+            const clearBtn = document.getElementById('clearRoutes');
+            clearBtn.focus();
+            const ev = new KeyboardEvent('keydown', {key: ' ', bubbles: true, cancelable: true});
+            clearBtn.dispatchEvent(ev);
+            return {mutedCount: chips, spacePrevented: ev.defaultPrevented};
+        })()""")
+        print("Mute & Space-guard check:", mute_check)
+        assert mute_check["mutedCount"] >= 2, mute_check
+        assert mute_check["spacePrevented"] is False, "Space on focused button must NOT be hijacked!"
+
+        # Resize to 5K (2560x1440@2x)
+        t_5k = time.perf_counter()
+        cdp.call("Emulation.setDeviceMetricsOverride", {"width": 2560, "height": 1440, "deviceScaleFactor": 2, "mobile": False}, session_id=sid)
+        cdp.pump(0.8)
+        m_5k = snap_metrics(cdp, sid, "site-malazan@2560x1440@2x")
+        print(f"5K resize settled in {time.perf_counter() - t_5k:.2f}s")
+
+        # Return to library and confirm canvas reclamation!
+        cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 900, "deviceScaleFactor": 2, "mobile": False}, session_id=sid)
+        eval_js(cdp, sid, "document.getElementById('back').click()")
+        cdp.pump(0.5)
+        reclaimed = eval_js(cdp, sid, """['baseCanvas','overlayCanvas','hoverCanvas'].map(id => {
+            const c = document.getElementById(id); return {id, w: c.width, h: c.height};
+        })""")
+        print("Canvases after #back:", reclaimed)
+        assert all(c["w"] == 0 and c["h"] == 0 for c in reclaimed), f"Reader canvases must shrink to 0x0 on library(): {reclaimed}"
+        snap_metrics(cdp, sid, "site-after-back-reclaim")
+
+        # Open Books of Babel -> toggle All 64 Ringdoms live -> screenshot!
+        eval_js(cdp, sid, """(() => {
+            const f = [...document.querySelectorAll('.folio')].find(el => el.textContent.includes('Books of Babel'));
+            if (f) f.click();
+        })()""")
+        cdp.pump(0.7)
+        babel_state = eval_js(cdp, sid, """(() => {
+            const btn = document.getElementById('allLevelsBtn');
+            const before = btn ? {hidden: document.getElementById('levelsQuick').hidden, pressed: btn.getAttribute('aria-pressed'), text: btn.textContent.trim()} : null;
+            if (btn) btn.click();
+            const after = btn ? {pressed: btn.getAttribute('aria-pressed')} : null;
+            return {realm: document.getElementById('realm').textContent, before, after};
+        })()""")
+        cdp.pump(0.7)
+        print("Babel All-64-Ringdoms live toggle:", babel_state)
+        assert babel_state["before"] and not babel_state["before"]["hidden"], babel_state
+        assert babel_state["before"]["pressed"] == "false" and babel_state["after"]["pressed"] == "true", babel_state
+        if shot_dir:
+            shot = cdp.call("Page.captureScreenshot", {"format": "png"}, session_id=sid)
+            (shot_dir / "babel-64-live.png").write_bytes(base64.b64decode(shot["data"]))
+
+        # Verify 0 console/page errors and 0 404s
+        errs = eval_js(cdp, sid, "window.__errs")
+        print("Page errors:", errs, "404s:", cdp.missing_paths)
+        assert not errs, f"JS errors occurred: {errs}"
+        assert not cdp.missing_paths, f"Missing --site assets (404): {cdp.missing_paths}"
+        return {"landing": m_landing, "malazan": m_mal, "malazan5k": m_5k}
+
+
+def run_canvas_svg_parity(shot_dir: Path | None = None):
+    print("\n=== 2. Canvas2D vs SVG Visual Parity Check (4 Chart Modes) ===")
+    # Render a multi-chart standalone vector-only test bundle for 4 worlds (land, stars, urban, elevation)
+    with tempfile.TemporaryDirectory(dir=REPO / ".scratch", prefix="parity-") as td:
+        tdir = Path(td)
+        html_path = tdir / "parity.html"
+        subprocess.run(
+            ["node", "tools/build.js", "middle-earth", "sun-eater", "ulysses", "babel", "--vector-only", "--all-levels", "--out", str(html_path)],
+            cwd=REPO,
+            check=True,
+        )
+        # Also export world.svg for each of the 4 worlds (parchment/starlight/folio)
+        svg_dir = tdir / "svgs"
+        subprocess.run(
+            ["node", "tools/export.js", str(svg_dir), "middle-earth", "sun-eater", "ulysses", "babel", "--world-only", "--all-levels"],
+            cwd=REPO,
+            check=True,
+        )
+
+        with ChromiumCDP() as cdp:
+            tid = cdp.call("Target.createTarget", {"url": "about:blank"})["targetId"]
+            sid = cdp.call("Target.attachToTarget", {"targetId": tid, "flatten": True})["sessionId"]
+            cdp.call("Page.enable", session_id=sid)
+            cdp.call("Runtime.enable", session_id=sid)
+            cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1400, "height": 960, "deviceScaleFactor": 1, "mobile": False}, session_id=sid)
+            cdp.call("Page.navigate", {"url": html_path.resolve().as_uri()}, session_id=sid)
+            cdp._wait_event("Page.loadEventFired", sid)
+            time.sleep(0.6)
+
+            cases = [
+                ("middle-earth", "parchment", "parchment"),
+                ("sun-eater", "parchment", "starlight"),
+                ("ulysses", "parchment", "parchment"),
+                ("babel", "parchment", "folio"),
+            ]
+            for wid, style_id, folder in cases:
+                # Render Canvas2D plate + labels via AtlasCanvas.exportTiledPNG at 1400x960
+                data_url = eval_js(cdp, sid, f"""(async () => {{
+                    await document.fonts.ready;
+                    const w = atlasData.worlds.find(x => x.id === {json.dumps(wid)});
+                    const chart = w.geography?.chart || 'land';
+                    const styles = atlasData.styles[chart];
+                    const data = {{ ...w, styles, layout: w.layout || atlasData.layout, journeys: w.journeys || atlasData.journeys }};
+                    const res = await AtlasCanvas.exportTiledPNG(data, {json.dumps(style_id)}, {{
+                        width: 1400, height: 960, labelScale: 1,
+                        displayOpts: {{ allLevels: Boolean(w.geography?.allLevels) }},
+                    }});
+                    return await new Promise((resolve, reject) => {{
+                        const fr = new FileReader();
+                        fr.onload = () => resolve(fr.result);
+                        fr.onerror = () => reject(fr.error || new Error('FileReader failed'));
+                        fr.readAsDataURL(res.blob);
+                    }});
+                }})()""", await_promise=True)
+                canvas_img = Image.open(io.BytesIO(base64.b64decode(data_url.split(",", 1)[1]))).convert("RGB")
+
+                # Render exported SVG at identical 1400x960 via ChromiumCDP.render_svg
+                svg_path = svg_dir / wid / folder / "world.svg"
+                svg_img = cdp.render_svg(svg_path, 1400, 960, tile_max=1400)
+
+                a = np.asarray(canvas_img, dtype=np.float32)
+                b = np.asarray(svg_img, dtype=np.float32)
+                mad = float(np.abs(a - b).mean())
+                # Structural correlation on luminance
+                la = 0.299 * a[:, :, 0] + 0.587 * a[:, :, 1] + 0.114 * a[:, :, 2]
+                lb = 0.299 * b[:, :, 0] + 0.587 * b[:, :, 1] + 0.114 * b[:, :, 2]
+                corr = float(np.corrcoef(la.ravel(), lb.ravel())[0, 1])
+                print(f"  Parity [{wid}/{folder}]: meanAbsDiff={mad:.2f}/255  lumaCorr={corr:.4f}")
+                if shot_dir:
+                    canvas_img.save(shot_dir / f"parity-{wid}-canvas.png")
+                    svg_img.save(shot_dir / f"parity-{wid}-svg.png")
+                assert mad < 22.0 and corr > 0.78, f"Canvas/SVG visual divergence too high for {wid}: MAD={mad:.2f}, corr={corr:.4f}"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--shots", type=Path, help="Optional directory to save verification PNGs")
+    args = parser.parse_args()
+    if args.shots:
+        args.shots.mkdir(parents=True, exist_ok=True)
+    (REPO / ".scratch").mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=REPO / ".scratch", prefix="cdp-site-") as td:
+        site_dir = Path(td) / "site"
+        # Build vector-only full 37-world site for fast zero-Python verification
+        subprocess.run(["node", "tools/build.js", "--vector-only", "--site", str(site_dir)], cwd=REPO, check=True)
+        run_site_checks(site_dir, args.shots)
+    run_canvas_svg_parity(args.shots)
+    print("\nALL LIVE CHROMIUM CDP & CANVAS/SVG PARITY CHECKS PASSED.")
+
+
+if __name__ == "__main__":
+    main()

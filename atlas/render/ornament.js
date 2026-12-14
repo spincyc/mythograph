@@ -42,6 +42,40 @@ const AtlasOrnament = ((base) => {
     return group(move(cx, cy), rose);
   }
 
+  function cornerFiligreeCommands(c) {
+    return [
+      { type: "path", d: "M0 44Q0 19 23 23Q19 0 44 0M0 22L22 0M0 11L11 0", fill: "none", stroke: c.trim, width: 1 },
+      { type: "path", d: "M5 5L15 10L10 15Z", fill: c.trim, stroke: "none" },
+      { type: "circle", cx: 22, cy: 22, r: 2.8, fill: c.pen, stroke: "none" },
+    ];
+  }
+
+  function scrollworkCommands(c) {
+    return [
+      {
+        type: "path",
+        d: "M-118 0H-14L0 -5.5L14 0H118M-50 0Q-20 0 -16 5.5Q-11 10 0 0Q11 10 16 5.5Q20 0 50 0",
+        fill: "none",
+        stroke: c.pen,
+        width: 1,
+      },
+      { type: "circle", cx: 0, cy: 0, r: 2.8, fill: c.trim, stroke: "none" },
+      { type: "circle", cx: -118, cy: 0, r: 1.8, fill: c.pen, stroke: "none" },
+      { type: "circle", cx: 118, cy: 0, r: 1.8, fill: c.pen, stroke: "none" },
+    ];
+  }
+
+  function cartoucheMetrics(c, data) {
+    const name = data.name.replace(/^The /, "");
+    const hasThe = data.name.startsWith("The ");
+    const titleSize = Math.min(c.modern ? 31 : 45, Math.round((c.modern ? 470 : 660) / Math.max(6, name.length)));
+    const boxW = Math.min(340, Math.max(264, name.length * titleSize * 0.62 + 54));
+    const halfW = round(boxW / 2);
+    const topY = hasThe ? -44 : -26;
+    const boxH = hasThe ? 174 : 156;
+    return { name, hasThe, titleSize, boxW, halfW, topY, boxH };
+  }
+
   function neatline(c) {
     const ink = `stroke="${c.pen}" fill="none"`,
       gold = `stroke="${c.trim}" fill="none"`;
@@ -68,12 +102,13 @@ const AtlasOrnament = ((base) => {
       rect(7, 7, 1386, 946, `stroke-width="${c.modern ? "1.35" : "2"}" ${ink}`) +
       rect(12, 12, 1376, 936, `stroke-width="${c.modern ? ".65" : ".85"}" ${ink}`);
     if (c.modern) return frame;
+    const [filLines, filTri, filDot] = cornerFiligreeCommands(c);
     const corners = repeat(4, (i) =>
       group(
         `transform="translate(${i % 2 ? 1388 : 12} ${i < 2 ? 12 : 948}) scale(${i % 2 ? -1 : 1} ${i < 2 ? 1 : -1})"`,
-        path("M0 44Q0 19 23 23Q19 0 44 0M0 22L22 0M0 11L11 0", gold) +
-          path("M5 5L15 10L10 15Z", `fill="${c.trim}"`) +
-          circle(22, 22, 2.8, `fill="${c.pen}"`),
+        path(filLines.d, gold) +
+          path(filTri.d, `fill="${filTri.fill}"`) +
+          circle(filDot.cx, filDot.cy, filDot.r, `fill="${filDot.fill}"`),
       ),
     );
     return frame + corners;
@@ -95,25 +130,23 @@ const AtlasOrnament = ((base) => {
     return text(note, 0, 11, 8.8, `fill="${c.trim}" letter-spacing="1.6" opacity=".82"`);
   }
 
-  function cartouche(c, data) {
+  function cartouche(c, data, opts = {}) {
+    const disp = opts.displayOpts || opts.display || null;
+    const showOrnaments = (disp ? disp.ornaments !== false && disp.ornament !== false : true) && !opts.skipOrnaments;
+    if (!showOrnaments) return "";
     const { compass: rose, cartouche: xy } = data.geography;
     const ink = `stroke="${c.pen}" fill="none"`;
+    const [scrollPath, midDot, leftDot, rightDot] = scrollworkCommands(c);
     const ornament =
-      path("M-118 0H-14L0 -5.5L14 0H118M-50 0Q-20 0 -16 5.5Q-11 10 0 0Q11 10 16 5.5Q20 0 50 0", ink) +
-      circle(0, 0, 2.8, `fill="${c.trim}"`) +
-      circle(-118, 0, 1.8) +
-      circle(118, 0, 1.8);
-    const name = data.name.replace(/^The /, "");
-    const titleSize = Math.min(c.modern ? 31 : 45, Math.round((c.modern ? 470 : 660) / Math.max(6, name.length)));
-    const boxW = Math.min(340, Math.max(264, name.length * titleSize * 0.62 + 54));
-    const halfW = round(boxW / 2);
-    const hasThe = data.name.startsWith("The ");
+      path(scrollPath.d, ink) +
+      circle(midDot.cx, midDot.cy, midDot.r, `fill="${midDot.fill}"`) +
+      circle(leftDot.cx, leftDot.cy, leftDot.r) +
+      circle(rightDot.cx, rightDot.cy, rightDot.r);
+    const { name, hasThe, titleSize, boxW, halfW, topY, boxH } = cartoucheMetrics(c, data);
     const halo = `paint-order="stroke" stroke="${c.paper}" stroke-width="3.5" stroke-opacity=".88"`;
 
     let block = "";
     if (c.layers.cartouche && xy) {
-      const topY = hasThe ? -44 : -26;
-      const boxH = hasThe ? 174 : 156;
       const plaque = c.modern
         ? rect(-halfW, topY, boxW, boxH, `rx="3" fill="${c.paper}" fill-opacity=".76" stroke="${c.trim}" stroke-width=".75" stroke-opacity=".42"`)
         : rect(-halfW, topY, boxW, boxH, `rx="4" fill="${c.paper}" fill-opacity=".86" stroke="${c.pen}" stroke-width="1.2"`) +
@@ -132,6 +165,12 @@ const AtlasOrnament = ((base) => {
     return (c.layers.compass && rose ? compass(c, rose) : "") + block + (c.layers.frame ? neatline(c) : "");
   }
 
+  cartouche.compass = compass;
+  cartouche.neatline = neatline;
+  cartouche.scaleBar = scaleBar;
+  cartouche.cartoucheMetrics = cartoucheMetrics;
+  cartouche.scrollworkCommands = scrollworkCommands;
+  cartouche.cornerFiligreeCommands = cornerFiligreeCommands;
   return cartouche;
 })(typeof module !== "undefined" ? require("./base") : AtlasBase);
 if (typeof module !== "undefined") module.exports = AtlasOrnament;
