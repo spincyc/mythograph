@@ -225,6 +225,9 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
             window.addEventListener('unhandledrejection', e => window.__errs.push(String(e.reason)));
         })()""")
 
+        manifest = json.loads((site_dir / "data" / "manifest.json").read_text(encoding="utf-8"))
+        expected_worlds = len(manifest["worlds"])
+        expected_folios = len({w.get("title") or w["name"] for w in manifest["worlds"]})
         landing = eval_js(cdp, sid, """(() => ({
             folios: document.querySelectorAll('.folio').length,
             coverImgs: document.querySelectorAll('.folio img.cover-img').length,
@@ -233,8 +236,9 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
             worlds: atlasData.worlds.length,
         }))()""")
         print(f"Loaded --site in {load_s:.2f}s:", landing)
-        assert landing["folios"] == 24, landing
-        assert landing["coverImgs"] == 24, "Every --site card must use <img class='cover-img'> SVG thumbnail"
+        assert landing["worlds"] == expected_worlds, (landing, expected_worlds)
+        assert landing["folios"] == expected_folios, (landing, expected_folios)
+        assert landing["coverImgs"] == expected_folios, "Every --site card must use <img class='cover-img'> SVG thumbnail"
         assert landing["coverCanvases"] == 0, "Zero <canvas> elements should exist on --site catalogue cards"
         m_landing = snap_metrics(cdp, sid, "site-landing@1440x900@2x")
 
@@ -338,6 +342,29 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
             shot = cdp.call("Page.captureScreenshot", {"format": "png"}, session_id=sid)
             (shot_dir / "babel-64-live.png").write_bytes(base64.b64decode(shot["data"]))
 
+        # Back to library -> open The Divine Comedy -> verify generalized elevation legend & All 33 Realms toggle
+        eval_js(cdp, sid, "document.getElementById('back').click()")
+        cdp.pump(0.35)
+        eval_js(cdp, sid, """(() => {
+            const f = [...document.querySelectorAll('.folio')].find(el => el.textContent.includes('Divine Comedy'));
+            if (f) f.click();
+        })()""")
+        cdp.pump(0.7)
+        dante_state = eval_js(cdp, sid, """(() => {
+            const btn = document.getElementById('allLevelsBtn');
+            const label = document.getElementById('allLevelsLabel')?.textContent?.trim() || '';
+            const major = document.getElementById('major')?.textContent?.trim() || '';
+            const before = btn ? {hidden: document.getElementById('levelsQuick').hidden, pressed: btn.getAttribute('aria-pressed'), label} : null;
+            if (btn) btn.click();
+            const after = btn ? {pressed: btn.getAttribute('aria-pressed')} : null;
+            return {realm: document.getElementById('realm').textContent, major, before, after};
+        })()""")
+        cdp.pump(0.5)
+        print("Divine Comedy All-33-Realms live toggle:", dante_state)
+        assert dante_state["before"] and not dante_state["before"]["hidden"], dante_state
+        assert dante_state["before"]["pressed"] == "false" and dante_state["after"]["pressed"] == "true", dante_state
+        assert "ringdom" not in dante_state["major"].lower(), dante_state
+
         # Verify 0 console/page errors and 0 404s
         errs = eval_js(cdp, sid, "window.__errs")
         print("Page errors:", errs, "404s:", cdp.missing_paths)
@@ -353,14 +380,14 @@ def run_canvas_svg_parity(shot_dir: Path | None = None):
         tdir = Path(td)
         html_path = tdir / "parity.html"
         subprocess.run(
-            ["node", "tools/build.js", "middle-earth", "sun-eater", "ulysses", "babel", "--vector-only", "--all-levels", "--out", str(html_path)],
+            ["node", "tools/build.js", "middle-earth", "sun-eater", "ulysses", "babel", "divine-comedy", "expanse", "bas-lag-new-crobuzon", "--vector-only", "--all-levels", "--out", str(html_path)],
             cwd=REPO,
             check=True,
         )
-        # Also export world.svg for each of the 4 worlds (parchment/starlight/folio)
+        # Also export world.svg for each chart mode (parchment/starlight/folio)
         svg_dir = tdir / "svgs"
         subprocess.run(
-            ["node", "tools/export.js", str(svg_dir), "middle-earth", "sun-eater", "ulysses", "babel", "--world-only", "--all-levels"],
+            ["node", "tools/export.js", str(svg_dir), "middle-earth", "sun-eater", "ulysses", "babel", "divine-comedy", "expanse", "bas-lag-new-crobuzon", "--world-only", "--all-levels"],
             cwd=REPO,
             check=True,
         )
@@ -380,6 +407,9 @@ def run_canvas_svg_parity(shot_dir: Path | None = None):
                 ("sun-eater", "parchment", "starlight"),
                 ("ulysses", "parchment", "parchment"),
                 ("babel", "parchment", "folio"),
+                ("divine-comedy", "parchment", "folio"),
+                ("expanse", "parchment", "starlight"),
+                ("bas-lag-new-crobuzon", "parchment", "parchment"),
             ]
             for wid, style_id, folder in cases:
                 # Render Canvas2D plate + labels via AtlasCanvas.exportTiledPNG at 1400x960
