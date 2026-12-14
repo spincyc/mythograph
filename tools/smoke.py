@@ -66,14 +66,15 @@ def tour(page, cards, html):
                 )
                 page.click("#guide")
                 page.click("#info .close")
-                if page.locator("#area").is_visible():
-                    page.select_option("#area", index=1)
+                if page.locator("#regions").is_visible():
+                    page.click("#regionsBtn")
+                    page.locator("#regionsList .region-opt").first.click()
                 for style in reversed(page.locator("#styles button").all()):
                     style.click()
                 print(saga, flush=True)
                 if saga == "The Banished Lands":
                     download(page, str(page.evaluate("atlasData.sizes.at(-1)")), "region")
-                    page.locator("#books button").first.click()
+                    page.locator("#books [data-book-pick]").first.click()
                     page.click("#next")
                     page.click("#next")
                     assert "Stop 2 of " in page.locator("#currentStop").text_content()
@@ -85,15 +86,10 @@ def tour(page, cards, html):
                     page.click("#clear")
                 count += page.evaluate("""() => {
                     const one = s => document.querySelector(s);
-                    const buttons = [...document.querySelectorAll("#books button")];
                     if (one("#travel").hidden) return 0;
-                    const volumes = buttons.length || one("#volume").options.length - 1;
-                    for (let j=0; j<volumes; j++) {
-                      if (buttons.length) buttons[j].click();
-                      else {
-                        one("#volume").value = String(j);
-                        one("#volume").dispatchEvent(new Event("change"));
-                      }
+                    const volumes = document.querySelectorAll("#books [data-book-pick]").length;
+                    for (let j = 0; j < volumes; j++) {
+                      document.querySelectorAll("#books [data-book-pick]")[j].click();
                       if (!one(".entry .stops button")) throw Error("Missing journey");
                       if (!one("#types").hidden) {
                         one("[data-kind=groups]").click();
@@ -148,7 +144,7 @@ def mobile(page):
     page.click("#back")
     page.locator(".folio").filter(has_text="Malazan").first.click()
     page.locator('#mapTabs button[data-map-id="necromancers"]').click()
-    page.select_option("#volume", "0")
+    page.locator("#books [data-book-pick]").first.click()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.click("#next")
     assert "Stop 1 of " in page.locator("#currentStop").text_content()
@@ -173,7 +169,7 @@ if __name__ == "__main__":
             ",".join(str(i) for i in range(start, min(start + 2, len(cards))))
             for start in range(0, len(cards), 2)
         ]
-        if not args.partitions and {"The Book of the New Sun", "The Lord of the Rings", "Malazan"} <= set(cards):
+        if not args.partitions and {"The Solar Cycle", "The Lord of the Rings", "Malazan"} <= set(cards):
             partitions.append("mobile")
         for partition in partitions:
             reader = browser.new_page(offline=True, viewport={"width": 1280, "height": 800})

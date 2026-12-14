@@ -66,9 +66,9 @@ const Cartography = ((base, elevation, labels, ornament, sky, symbols, terrain) 
     const terrainLayer = group(attrs, background + separators(c, data.geography.panels));
     const survey = !!data.geography?.survey;
     const labelsAt = (box, scale) =>
-      group(attrs, labels(c, data.places, box, scale, { roads: geom.roadGeoms, lanes: geom.laneGeoms, lines: geom.lineGeoms, survey }));
+      group(attrs, labels(c, data.places, box, scale, { roads: geom.roadGeoms, lanes: geom.laneGeoms, lines: geom.lineGeoms, peaks: geom.peaks, trees: geom.trees, survey }));
     const labelsLayout = (box, scale, opts) =>
-      labels.layout(c, data.places, box, scale, { roads: geom.roadGeoms, lanes: geom.laneGeoms, lines: geom.lineGeoms, survey, ...opts });
+      labels.layout(c, data.places, box, scale, { roads: geom.roadGeoms, lanes: geom.laneGeoms, lines: geom.lineGeoms, peaks: geom.peaks, trees: geom.trees, survey, ...opts });
     const usesCartographer = /\bCartographer\b/.test(c.font.face);
     let cachedLabels = null;
     const extras =

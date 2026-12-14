@@ -318,8 +318,19 @@ function geometry(spec, file, origin = file) {
         visit(name, value, label + "." + name);
     });
   }
-  const land = { coast: [], lakes: [], rivers: [], ridges: [], forests: [], roads: [], blocks: [] };
-  const roadKinds = ["highway", "road", "track", "avenue", "street", "lane", "rail", "tram", "canal"];
+  const land = {
+    coast: [],
+    lakes: [],
+    rivers: [],
+    ridges: [],
+    hills: [],
+    forests: [],
+    deserts: [],
+    marshes: [],
+    roads: [],
+    blocks: [],
+  };
+  const roadKinds = ["highway", "road", "track", "avenue", "street", "lane", "rail", "tram", "canal", "wall", "sealane"];
   const blockKinds = ["district", "civic", "cemetery"];
   const blockHatches = ["none", "diagonal", "cross", "horizontal"];
   parts("land", Object.keys(land), (key, arr, label) => {
@@ -362,9 +373,9 @@ function geometry(spec, file, origin = file) {
           const kind = v.kind === undefined ? "road" : string(v.kind, loc + ".kind");
           expect(roadKinds.includes(kind), loc + ".kind", "invalid road kind " + kind);
           const defZoom =
-            kind === "avenue" || kind === "rail" || kind === "canal"
+            kind === "avenue" || kind === "rail" || kind === "canal" || kind === "wall"
               ? 1.0
-              : kind === "highway"
+              : kind === "highway" || kind === "sealane"
                 ? 1.35
                 : kind === "tram"
                   ? 1.8
@@ -383,11 +394,12 @@ function geometry(spec, file, origin = file) {
       });
       return;
     }
-    const min = key === "rivers" || key === "ridges" ? 2 : 3;
+    const min = key === "rivers" || key === "ridges" || key === "hills" ? 2 : 3;
     list(arr, label).forEach((v, i) => land[key].push(line(v, label + "[" + i + "]", min)));
   });
   const places = { settlements: {}, estimates: {}, regions: {}, titles: {}, details: {}, within: {} };
-  const detailKinds = ["town", "village", "fort", "ruin", "port", "bridge", "pass", "landmark", "station"];
+  const detailKinds = ["town", "village", "fort", "ruin", "port", "bridge", "pass", "landmark", "station", "battlefield"];
+  const settlementKinds = ["capital", "city", "fortress", "port", "ruin", "temple", "camp", "pass", "battlefield", "landmark"];
   const hasStop = (name) => Object.hasOwn(places.settlements, name) || Object.hasOwn(places.estimates, name);
   parts("places", Object.keys(places), (key, items, label) => {
     for (const [name, input] of Object.entries(record(items, label))) {
@@ -424,16 +436,22 @@ function geometry(spec, file, origin = file) {
         if (town) expect(!hasStop(name), loc, "ambiguous stop");
         if (typeof v === "string" || (Array.isArray(v) && v.length === 2)) v = { at: v };
         if (!Array.isArray(v)) {
-          record(v, loc, town ? ["at", "offset", "major", "minZoom"] : ["at", "angle", "size", "kind"]);
+          record(v, loc, town ? ["at", "offset", "major", "minZoom", "kind"] : ["at", "angle", "size", "kind"]);
           const xy = vertex(v.at, loc + ".at");
           if (town) {
             const offset = list(v.offset ?? [9, 4], loc + ".offset", 2, 2);
             const maj = boolean(v.major ?? false, loc + ".major") ? 1 : 0;
             const mz = v.minZoom === undefined ? 1 : number(v.minZoom, loc + ".minZoom", 1, 16);
-            v = mz > 1 ? [...xy, ...offset, maj, mz] : [...xy, ...offset, ...(maj ? [1] : [])];
+            const sk = Object.hasOwn(v, "kind") ? string(v.kind, loc + ".kind") : null;
+            if (sk) {
+              expect(settlementKinds.includes(sk), loc + ".kind", "invalid settlement kind " + sk);
+              v = [...xy, ...offset, maj, mz, sk];
+            } else {
+              v = mz > 1 ? [...xy, ...offset, maj, mz] : [...xy, ...offset, ...(maj ? [1] : [])];
+            }
           } else v = [...xy, v.angle ?? 0, v.size ?? 18, ...(Object.hasOwn(v, "kind") ? [v.kind] : [])];
         }
-        list(v, loc, 4, town ? 6 : 5);
+        list(v, loc, 4, town ? 7 : 5);
         point(v.slice(0, 2), loc);
         number(v[2], loc, -1400, 1400);
         number(v[3], loc, town ? -960 : 0.1, 960);
@@ -441,11 +459,18 @@ function geometry(spec, file, origin = file) {
           expect(
             town
               ? [0, 1].includes(v[4])
-              : ["river", "sea", "range", "forest", "polity", "arm", "nebula", "region", "plain", "tier", "chamber"].includes(v[4]),
+              : ["river", "sea", "range", "forest", "polity", "arm", "nebula", "region", "plain", "desert", "marsh", "tier", "chamber"].includes(v[4]),
             loc,
             "invalid marker or title type",
           );
-        if (town && v.length === 6) number(v[5], loc + "[5]", 1, 16);
+        if (town && v.length >= 6) number(v[5], loc + "[5]", 1, 16);
+        if (town && v.length === 7) {
+          expect(
+            typeof v[6] === "string" && settlementKinds.includes(v[6]),
+            loc + "[6]",
+            "invalid settlement kind " + v[6],
+          );
+        }
       }
       places[key][name] = v;
     }

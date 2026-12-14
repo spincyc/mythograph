@@ -388,8 +388,8 @@ const AtlasElevation = ((base) => {
       const [cx, cy] = geo.cartouche;
       const name = data.name.replace(/^The /, "");
       const hasThe = data.name.startsWith("The ");
-      const titleSize = Math.min(28, Math.round(440 / Math.max(8, name.length)));
-      const boxW = Math.min(316, Math.max(244, name.length * titleSize * 0.58 + 48));
+      const titleSize = Math.min(28, Math.round(288 / Math.max(8, name.length)));
+      const boxW = Math.min(316, Math.max(244, Math.ceil(name.length * (titleSize * 0.72 + 1.8) + 40)));
       const halfW = round(boxW / 2);
       const scaleNote = geo.scale
         ? geo.scale.label

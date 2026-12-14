@@ -97,23 +97,107 @@ const AtlasBase = (() => {
     return out;
   }
 
-  // Multi-octave organic coastal/island/lake/river curve generator:
-  // 1) Chaikin corner rounding breaks polygonal blockiness on continents & islands;
-  // 2) Multi-scale bounded fractal midpoint displacement adds natural coves, rocky headlands & inlets;
-  // 3) Laplacian softening ensures fluid organic pen strokes with zero self-intersections.
-  function organicPoints(points, rand, jag, closed = true, minLen = 3.2) {
-    if (points.length < 2) return points;
-    // Pre-round coarse polygon corners (breaks blocky islands & sharp bays while keeping silhouette faithful).
-    let basePts = points;
-    if (closed && points.length >= 3) {
-      const box = polyBox(points);
-      const span = Math.max(box[2] - box[0], box[3] - box[1]);
-      basePts = chaikin(points, true, 0.23);
-      if (span < 130 || points.length < 24) {
-        basePts = chaikin(basePts, true, 0.22);
+  function selectiveBevel(points, closed = true, ratio = 0.2, minSeg = 3.2) {
+    const n = points.length;
+    if (n < 3) return points;
+    const out = [];
+    if (!closed) out.push(points[0]);
+    const start = closed ? 0 : 1;
+    const end = closed ? n : n - 1;
+    for (let i = start; i < end; i++) {
+      const prev = points[(i - 1 + n) % n];
+      const curr = points[i];
+      const next = points[(i + 1) % n];
+      const d1x = curr[0] - prev[0], d1y = curr[1] - prev[1];
+      const d2x = next[0] - curr[0], d2y = next[1] - curr[1];
+      const l1 = Math.hypot(d1x, d1y), l2 = Math.hypot(d2x, d2y);
+      if (l1 < minSeg || l2 < minSeg) {
+        out.push(curr);
+        continue;
       }
-    } else if (!closed && points.length >= 4) {
-      basePts = chaikin(points, false, 0.2);
+      const dot = (d1x * d2x + d1y * d2y) / (l1 * l2);
+      // Only bevel sharp corners or long boxy spans; never crush gentle islands/forests into ellipses.
+      if (dot < 0.62 || l1 > 46 || l2 > 46) {
+        const r1 = Math.min(ratio, 14 / l1);
+        const r2 = Math.min(ratio, 14 / l2);
+        out.push([curr[0] - d1x * r1, curr[1] - d1y * r1]);
+        out.push([curr[0] + d2x * r2, curr[1] + d2y * r2]);
+      } else {
+        out.push(curr);
+      }
+    }
+    if (!closed) out.push(points[n - 1]);
+    return out;
+  }
+
+  // Multi-octave organic coastal/island/lake/woodland/river curve generator:
+  // 1) Selective corner beveling removes boxy polygon elbows without crushing islands/forests into ovals;
+  // 2) Correlated harmonic macro-lobes create natural coves, headlands & dendritic woodland tongues;
+  // 3) Bounded fractal midpoint subdivision adds crisp micro-inlets & crags with zero self-intersections.
+  function organicPoints(points, rand, jag, closed = true, minLen = 2.8, mode = "coast") {
+    if (points.length < 2) return points;
+    const isForest = mode === "forest";
+    const isBiome = mode === "desert" || mode === "marsh";
+    let basePts =
+      closed && points.length >= 3
+        ? selectiveBevel(points, true, isForest ? 0.16 : 0.2, 3.5)
+        : !closed && points.length >= 4
+          ? chaikin(points, false, 0.18)
+          : points.slice();
+
+    // Resample long straight edges and apply correlated harmonic bay/headland/lobe articulation.
+    const maxSeg = isForest ? 16 : isBiome ? 24 : closed ? 22 : 26;
+    const densified = [];
+    const bn = basePts.length;
+    const bCount = closed ? bn : bn - 1;
+    for (let i = 0; i < bCount; i++) {
+      const a = basePts[i], b = basePts[(i + 1) % bn];
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const steps = Math.max(1, Math.ceil(len / maxSeg));
+      for (let s = 0; s < steps; s++) {
+        const t = s / steps;
+        densified.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+      }
+    }
+    if (!closed) densified.push(basePts[bn - 1]);
+
+    if (closed && densified.length >= 6) {
+      const box = polyBox(densified);
+      const span = Math.max(8, Math.min(box[2] - box[0], box[3] - box[1]));
+      const p1 = rand() * Math.PI * 2;
+      const p2 = rand() * Math.PI * 2;
+      const p3 = rand() * Math.PI * 2;
+      const k1 = isForest ? 3 + Math.floor(rand() * 3) : 2 + Math.floor(rand() * 3);
+      const k2 = k1 * 2 + 1 + Math.floor(rand() * 3);
+      const k3 = k2 + 3 + Math.floor(rand() * 4);
+      const ampScale = isForest
+        ? Math.min(13, span * 0.14)
+        : isBiome
+          ? Math.min(15, span * 0.12)
+          : mode === "lake"
+            ? Math.min(9, span * 0.10)
+            : Math.min(11, span * 0.085);
+      const dn = densified.length;
+      const lobed = new Array(dn);
+      for (let i = 0; i < dn; i++) {
+        const prev = densified[(i - 1 + dn) % dn];
+        const curr = densified[i];
+        const next = densified[(i + 1) % dn];
+        const tx = next[0] - prev[0], ty = next[1] - prev[1];
+        const tl = Math.hypot(tx, ty) || 1;
+        const nx = -ty / tl, ny = tx / tl;
+        const theta = (i / dn) * Math.PI * 2;
+        const wave =
+          0.52 * Math.sin(k1 * theta + p1) +
+          0.32 * Math.sin(k2 * theta + p2) +
+          0.16 * Math.sin(k3 * theta + p3);
+        const segMin = Math.min(Math.hypot(curr[0] - prev[0], curr[1] - prev[1]), Math.hypot(next[0] - curr[0], next[1] - curr[1]));
+        const disp = Math.max(-segMin * 0.42, Math.min(segMin * 0.42, wave * ampScale));
+        lobed[i] = [curr[0] + nx * disp, curr[1] + ny * disp];
+      }
+      basePts = lobed;
+    } else {
+      basePts = densified;
     }
 
     const out = [];
@@ -129,14 +213,13 @@ const AtlasBase = (() => {
         return;
       }
       const len = Math.sqrt(d2);
-      // Keep natural organic crags on small islands instead of damping them flat!
-      const damp = Math.min(1, 0.38 + len / 14) * (depth === 0 ? 0.82 : Math.pow(0.68, depth));
+      const damp = Math.min(1, 0.44 + len / 13) * (depth === 0 ? 0.86 : Math.pow(0.7, depth));
       const off = (rand() - 0.5) * jag * damp;
       const maxOff = limit / (len || 1);
       const clamped = Math.max(-maxOff, Math.min(maxOff, off));
       const mid = [(a[0] + b[0]) * 0.5 - dy * clamped, (a[1] + b[1]) * 0.5 + dx * clamped];
-      subdivide(a, mid, depth + 1, Math.min(limit, len * 0.24));
-      subdivide(mid, b, depth + 1, Math.min(limit, len * 0.24));
+      subdivide(a, mid, depth + 1, Math.min(limit, len * 0.25));
+      subdivide(mid, b, depth + 1, Math.min(limit, len * 0.25));
     }
 
     out.push(basePts[0]);
@@ -150,13 +233,16 @@ const AtlasBase = (() => {
         i > 0 || closed ? Math.hypot(a[0] - prev[0], a[1] - prev[1]) : len,
         i + 2 < n || closed ? Math.hypot(next[0] - b[0], next[1] - b[1]) : len,
       );
-      const safeCap = Math.min(11, Math.max(0.45, Math.min(len * 0.24, adj * 0.34)));
+      const safeCap = Math.min(10.5, Math.max(0.5, Math.min(len * 0.26, adj * 0.36)));
       subdivide(a, b, 0, safeCap);
     }
     if (closed && out.length > 1) out.pop();
 
     const m = out.length;
     if (m < 5) return out;
+    // Crisp gentle Laplacian pass preserves rocky inlets & dendritic coves without turning mushy.
+    const wSelf = mode === "coast" ? 0.72 : 0.64;
+    const wNb = (1 - wSelf) * 0.5;
     const smooth = new Array(m);
     for (let i = 0; i < m; i++) {
       if (!closed && (i === 0 || i === m - 1)) {
@@ -167,8 +253,8 @@ const AtlasBase = (() => {
       const curr = out[i];
       const next = out[(i + 1) % m];
       smooth[i] = [
-        curr[0] * 0.6 + (prev[0] + next[0]) * 0.2,
-        curr[1] * 0.6 + (prev[1] + next[1]) * 0.2,
+        curr[0] * wSelf + (prev[0] + next[0]) * wNb,
+        curr[1] * wSelf + (prev[1] + next[1]) * wNb,
       ];
     }
     return smooth;

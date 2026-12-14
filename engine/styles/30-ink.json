@@ -7,14 +7,15 @@
     "ink": true,
     "routes": ["#080808", "#3a3a3a", "#5f5f5f", "#1e1e1e", "#4d4d4d", "#727272", "#2b2b2b", "#646464"],
     "palette": {
-      "pen": "#141414", "trim": "#1a1a1a", "paper": "#fff",
-      "sea": "#fff", "water": "#2b2b2b", "green": "#141414",
+      "pen": "#141414", "trim": "#343434", "paper": "#fff",
+      "sea": "#fff", "water": "#262626", "green": "#141414",
       "oceanCenter": "#fff", "oceanEdge": "#fff", "shore": "#222", "foam": "#fff",
-      "boundary": "black", "peak": "#fff", "shadow": "#d6d6d6", "bark": "#141414",
+      "boundary": "black", "peak": "#fff", "shadow": "#d4d4d4", "bark": "#141414",
       "snow": "#fff", "fade": "#141414",
       "foliage": ["#fff"]
     },
     "base": "paper",
+    "weights": { "coast": 1.55, "river": 1.25, "boundary": 1.35 },
     "layers": { "wash": false, "forest": false, "texture": false }
   },
   "stars": {

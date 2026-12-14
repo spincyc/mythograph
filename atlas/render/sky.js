@@ -189,6 +189,43 @@ const AtlasSky = ((base) => {
     return d;
   }
 
+  function estimatePlaqueTextWidth(str, size, tracking) {
+    if (!str) return 0;
+    let em = 0;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if ("MW&QOGD".includes(ch)) em += 0.84;
+      else if ("IJ .·'1litrf".includes(ch)) em += 0.34;
+      else if (ch >= "A" && ch <= "Z") em += 0.64;
+      else em += 0.44;
+    }
+    return em * size + Math.max(0, str.length - 1) * tracking;
+  }
+
+  function plaqueMetrics(data) {
+    const titleText = (data?.name || "").toUpperCase();
+    const subText = (data?.title || "").toUpperCase() + (data?.author ? " · " + data.author : "");
+    let titleSize = 14.5;
+    let titleTrack = 2.2;
+    const subSize = 9.2;
+    const subTrack = 1.2;
+    const padX = 36; // 18px balanced padding on each side
+    const maxW = 760;
+    let titleW = estimatePlaqueTextWidth(titleText, titleSize, titleTrack);
+    const subW = estimatePlaqueTextWidth(subText, subSize, subTrack);
+    if (titleW + padX > maxW) {
+      const shrink = (maxW - padX) / Math.max(1, titleW);
+      titleSize = round(Math.max(10.5, titleSize * shrink));
+      titleTrack = round(Math.max(1.0, titleTrack * shrink));
+      titleW = estimatePlaqueTextWidth(titleText, titleSize, titleTrack);
+    }
+    const w = Math.min(maxW, Math.max(238, Math.ceil((Math.max(titleW, subW) + padX) / 2) * 2));
+    const h = 62;
+    const cx = round(w / 2);
+    const ruleInset = 24;
+    return { w, h, cx, ruleInset, titleText, subText, titleSize, titleTrack, subSize, subTrack };
+  }
+
   function galaxy(c, geo, precomputed, data) {
     const [x, y] = geo.core;
     const { cloud, dark, dust, layers, sky } = c;
@@ -339,21 +376,22 @@ const AtlasSky = ((base) => {
         )
       : "";
 
-    const plaque =
-      layers.frame && data && data.name
-        ? group(
-            `transform="translate(26 24)"`,
-            rect(0, 0, 238, 62, `rx="4" fill="${c.paper}" fill-opacity="${dark ? 0.84 : 0.9}" stroke="${c.trim}" stroke-width=".85"`) +
-              text(data.name.toUpperCase(), 119, 25, 14.5, `fill="${c.pen}" letter-spacing="2.2"`) +
-              path("M24 34H214", `stroke="${c.trim}" stroke-width=".65" opacity=".7"`) +
-              text((data.title || "").toUpperCase() + (data.author ? " · " + data.author : ""), 119, 49, 9.2, `fill="${c.trim}" letter-spacing="1.2"`),
-          )
-        : "";
+    const m = layers.frame && data && data.name ? plaqueMetrics(data) : null;
+    const plaque = m
+      ? group(
+          `transform="translate(26 24)"`,
+          rect(0, 0, m.w, m.h, `rx="4" fill="${c.paper}" fill-opacity="${dark ? 0.84 : 0.9}" stroke="${c.trim}" stroke-width=".85"`) +
+            text(m.titleText, m.cx, 25, m.titleSize, `fill="${c.pen}" letter-spacing="${m.titleTrack}"`) +
+            path(`M${m.ruleInset} 34H${m.w - m.ruleInset}`, `stroke="${c.trim}" stroke-width=".65" opacity=".7"`) +
+            text(m.subText, m.cx, 49, m.subSize, `fill="${c.trim}" letter-spacing="${m.subTrack}"`),
+        )
+      : "";
 
     return defs + rect(...world, 'fill="url(#skyBg)"') + (layers.grid ? grid : "") + orbitLayer + scatterLayer + beltLayer + cloudLayer + armLayer + disk + bodyLayer + frame + plaque;
   }
 
   galaxy.prepare = prepare;
+  galaxy.plaqueMetrics = plaqueMetrics;
   return galaxy;
 })(typeof module !== "undefined" ? require("./base") : AtlasBase);
 if (typeof module !== "undefined") module.exports = AtlasSky;

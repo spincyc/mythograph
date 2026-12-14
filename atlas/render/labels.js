@@ -1,7 +1,7 @@
 const AtlasLabels = ((base) => {
   const { circle, group, round, text, use, world } = base;
 
-  function marker(c, x, y, fort, survey = false) {
+  function marker(c, x, y, fort, survey = false, kind = "") {
     if (c.star)
       return (
         circle(x, y, fort ? 6.2 : 3.8, `fill="${c.paper}" stroke="${c.pen}" stroke-width="${fort ? 1.05 : 0.8}"`) +
@@ -22,29 +22,88 @@ const AtlasLabels = ((base) => {
         circle(x, y, 1.5, `fill="${c.pen}"`)
       );
     }
-    if (fort && !c.modern && !survey) return use("keep", x, y, 0.88);
+    if (!c.modern && !survey) {
+      if (kind === "capital") return use("capital", x, y, 0.92);
+      if (kind === "fortress") return use("keep", x, y, 0.88);
+      if (kind === "city") return use("cityMark", x, y, fort ? 1.05 : 0.85);
+      if (kind === "port") return use("portMark", x, y, fort ? 1.05 : 0.88);
+      if (kind === "ruin") return use("ruinMark", x, y, fort ? 1.0 : 0.86);
+      if (kind === "temple") return use("templeMark", x, y, fort ? 0.96 : 0.84);
+      if (kind === "camp") return use("campMark", x, y, fort ? 1.0 : 0.85);
+      if (kind === "battlefield") return use("battleMark", x, y, fort ? 1.0 : 0.85);
+      if (kind === "pass") return use("passMark", x, y, fort ? 1.05 : 0.9);
+      if (fort) return use("keep", x, y, 0.88);
+    }
+    if (c.modern && !survey) {
+      if (kind === "capital") {
+        return (
+          circle(x, y, 6.2, `fill="${c.paper}" stroke="${c.pen}" stroke-width="1.35"`) +
+          circle(x, y, 3.6, `fill="none" stroke="${c.trim}" stroke-width=".75"`) +
+          circle(x, y, 1.85, `fill="${c.pen}"`)
+        );
+      }
+      if (kind === "fortress") {
+        return (
+          `<path d="M${round(x)},${round(y - 6.0)}L${round(x + 6.0)},${round(y)}L${round(x)},${round(y + 6.0)}L${round(x - 6.0)},${round(y)}Z" fill="${c.paper}" stroke="${c.pen}" stroke-width="1.3"/>` +
+          circle(x, y, 1.8, `fill="${c.pen}"`)
+        );
+      }
+      if (kind === "port") {
+        return (
+          circle(x, y, fort ? 5.2 : 3.8, `fill="${c.paper}" stroke="${c.water}" stroke-width="1.35"`) +
+          circle(x, y, fort ? 2.1 : 1.5, `fill="${c.water}"`)
+        );
+      }
+      if (kind === "ruin") {
+        return (
+          `<rect x="${round(x - 4.0)}" y="${round(y - 4.0)}" width="8" height="8" fill="${c.paper}" fill-opacity=".85" stroke="${c.trim}" stroke-width="1.1" stroke-dasharray="2.4 1.6"/>` +
+          circle(x, y, 1.2, `fill="${c.trim}"`)
+        );
+      }
+      if (kind === "battlefield") {
+        return (
+          circle(x, y, 5.2, `fill="${c.paper}" fill-opacity=".84"`) +
+          `<path d="M${round(x - 4)},${round(y - 4)}L${round(x + 4)},${round(y + 4)}M${round(x + 4)},${round(y - 4)}L${round(x - 4)},${round(y + 4)}" stroke="${c.pen}" stroke-width="1.35" stroke-linecap="round"/>`
+        );
+      }
+      if (kind === "pass") {
+        return (
+          circle(x, y, 5.0, `fill="${c.paper}" fill-opacity=".82"`) +
+          `<path d="M${round(x - 4.2)},${round(y - 3.6)}Q${round(x - 1)},${round(y)} ${round(x - 4.2)},${round(y + 3.6)}M${round(x + 4.2)},${round(y - 3.6)}Q${round(x + 1)},${round(y)} ${round(x + 4.2)},${round(y + 3.6)}" fill="none" stroke="${c.pen}" stroke-width="1.2" stroke-linecap="round"/>`
+        );
+      }
+      if (kind === "camp") {
+        return `<path d="M${round(x)},${round(y - 5.2)}L${round(x + 5.2)},${round(y + 3.6)}H${round(x - 5.2)}Z" fill="${c.paper}" stroke="${c.pen}" stroke-width="1.2" stroke-linejoin="round"/>`;
+      }
+      if (kind === "temple") {
+        return (
+          circle(x, y, fort ? 5.2 : 4.0, `fill="${c.paper}" stroke="${c.trim}" stroke-width="1.25"`) +
+          `<path d="M${round(x)},${round(y - 2.6)}V${round(y + 2.6)}M${round(x - 2.6)},${round(y)}H${round(x + 2.6)}" stroke="${c.pen}" stroke-width="1.05"/>`
+        );
+      }
+    }
     return (
-      circle(x, y, fort ? 5.1 : 3.3, `stroke="${c.paper}" stroke-width="1.5" fill="${c.pen}"`) +
-      (fort ? circle(x, y, 1.85, `fill="${c.paper}"`) : "")
+      circle(x, y, fort ? 5.2 : 3.3, `stroke="${c.paper}" stroke-width="1.5" fill="${c.pen}"`) +
+      (fort ? circle(x, y, 1.9, `fill="${c.paper}"`) : "")
     );
   }
 
   function titleStyle(c, kind, size, scale) {
     const isItalic =
-      kind === "river" || kind === "sea" || kind === "forest" || kind === "range" || kind === "nebula" || kind === "plain" || kind === "chamber";
+      kind === "river" || kind === "sea" || kind === "forest" || kind === "range" || kind === "nebula" || kind === "plain" || kind === "desert" || kind === "marsh" || kind === "chamber";
     const upper = !kind || kind === "polity" || kind === "arm" || kind === "region" || kind === "tier";
     let fill = c.pen;
     if (kind === "river" || kind === "sea" || kind === "arm") fill = c.water;
-    else if (kind === "forest" || kind === "nebula") fill = c.green;
-    else if (kind === "range" || kind === "plain" || kind === "region" || kind === "tier") fill = c.trim;
+    else if (kind === "forest" || kind === "marsh" || kind === "nebula") fill = c.green;
+    else if (kind === "range" || kind === "plain" || kind === "desert" || kind === "region" || kind === "tier") fill = c.trim;
     else if (kind === "polity" && (c.star || c.elevation)) fill = c.trim;
 
     const fontSize = size * scale * c.font.titleScale * (kind === "polity" ? 1.02 : kind === "region" || kind === "tier" ? 0.92 : 1);
     const tracking = upper ? fontSize * (kind === "arm" || kind === "tier" ? 0.16 : 0.115) : fontSize * 0.04;
     // Soft translucent ocean-blended halo for sea labels (eliminates jarring flat sea halo boxes).
     const haloColor = kind === "sea" ? (c.ink ? c.paper : c.oceanCenter || c.sea) : c.paper;
-    const haloOpacity = kind === "sea" ? (c.ink ? 0.95 : 0.56) : c.ink ? 0.98 : 0.84;
-    const haloWidth = (isItalic ? 2.5 : 3.0) * scale;
+    const haloOpacity = kind === "sea" ? (c.ink ? 0.96 : 0.54) : c.ink ? 0.98 : 0.86;
+    const haloWidth = (c.ink ? (isItalic ? 3.2 : 3.8) : isItalic ? 2.6 : 3.1) * scale;
     return { isItalic, upper, fill, fontSize, tracking, haloColor, haloOpacity, haloWidth };
   }
 
@@ -217,26 +276,60 @@ const AtlasLabels = ((base) => {
     }
 
     const placedSettlements = [];
+    // Lightweight terrain ink-density grid nudges labels off heavy mountain/tree clusters when open space is adjacent.
+    let inkDensity = null;
+    if (!c.modern && !c.star && !c.elevation && !survey && (opts.peaks?.length || opts.trees?.length)) {
+      inkDensity = new Uint8Array(GRID_W * GRID_H);
+      const stamp = (arr, weight) => {
+        if (!arr) return;
+        for (let i = 0; i < arr.length; i++) {
+          if (arr[i][4] > 0) continue;
+          const cx = Math.floor(arr[i][0] / GRID_CELL);
+          const cy = Math.floor(arr[i][1] / GRID_CELL);
+          if (cx >= 0 && cx < GRID_W && cy >= 0 && cy < GRID_H) {
+            const idx = cy * GRID_W + cx;
+            inkDensity[idx] = Math.min(255, inkDensity[idx] + weight);
+          }
+        }
+      };
+      stamp(opts.peaks, 3);
+      stamp(opts.trees, 2);
+    }
+    const densityPenalty = (lb) => {
+      if (!inkDensity) return 0;
+      const x0 = Math.max(0, Math.min(GRID_W - 1, Math.floor(lb[0] / GRID_CELL)));
+      const x1 = Math.max(0, Math.min(GRID_W - 1, Math.floor(lb[2] / GRID_CELL)));
+      const y0 = Math.max(0, Math.min(GRID_H - 1, Math.floor(lb[1] / GRID_CELL)));
+      const y1 = Math.max(0, Math.min(GRID_H - 1, Math.floor(lb[3] / GRID_CELL)));
+      let sum = 0;
+      for (let cy = y0; cy <= y1; cy++) {
+        const row = cy * GRID_W;
+        for (let cx = x0; cx <= x1; cx++) sum += inkDensity[row + cx];
+      }
+      return Math.min(48, sum * 1.4);
+    };
+
     if (showSettlements) {
       const entries = Object.entries(places.settlements || {});
       // Reserve all visible markers first so labels avoid stamping over neighboring town dots.
       const visibleEntries = [];
       for (const [name, tuple] of entries) {
-        const [x, y, dx, dy, fort, minZoom] = tuple;
+        const [x, y, dx, dy, fort, minZoom, kind] = tuple;
         if (minZoom && minZoom > 1 && zoomRatio < minZoom) continue;
         if (x - 8 * scale < left || x + 8 * scale > right || y - 13 * scale < top || y + 13 * scale > bottom) continue;
-        const r = (fort ? 6.5 : 4.2) * scale;
-        const mBox = [x - r, y - (fort && !c.modern && !c.star && !c.elevation && !survey ? 14 * scale : r), x + r, y + r];
+        const tallIcon = !c.modern && !c.star && !c.elevation && !survey && (fort || kind === "capital" || kind === "fortress" || kind === "temple" || kind === "camp" || kind === "ruin");
+        const r = (fort || kind === "capital" ? 6.8 : 4.4) * scale;
+        const mBox = [x - r, y - (tallIcon ? 14.5 * scale : r), x + r, y + r];
         markerGrid.add(mBox);
-        visibleEntries.push({ name, x, y, dx, dy, fort: !!fort, mBox });
+        visibleEntries.push({ name, x, y, dx, dy, fort: !!fort, kind: kind || "", tallIcon, mBox });
       }
-      // Sort major strongholds ahead of minor settlements so capitals win clean placement.
-      visibleEntries.sort((a, b) => (b.fort ? 1 : 0) - (a.fort ? 1 : 0));
+      // Sort major strongholds & capitals ahead of minor settlements so capitals win clean placement.
+      visibleEntries.sort((a, b) => ((b.kind === "capital" ? 2 : b.fort ? 1 : 0) - (a.kind === "capital" ? 2 : a.fort ? 1 : 0)));
 
       for (const item of visibleEntries) {
-        const { name, x, y, dx, dy, fort, mBox } = item;
-        const fontSize = (fort ? 14.8 : 12.2) * c.font.placeScale;
-        const estW = name.length * fontSize * (fort ? 0.53 : 0.49);
+        const { name, x, y, dx, dy, fort, kind, tallIcon, mBox } = item;
+        const fontSize = (kind === "capital" ? 15.6 : fort ? 14.8 : 12.2) * c.font.placeScale;
+        const estW = name.length * fontSize * (fort || kind === "capital" ? 0.53 : 0.49);
         const estH = fontSize * 0.95;
 
         let chosen = null;
@@ -246,7 +339,7 @@ const AtlasLabels = ((base) => {
           const fallbacks = [
             [9, 4],
             [-9, 4],
-            [0, fort && !c.modern && !c.star && !c.elevation && !survey ? -17 : -9],
+            [0, tallIcon ? -17 : -9],
             [0, 14],
             [9, -7],
             [-9, -7],
@@ -289,6 +382,7 @@ const AtlasLabels = ((base) => {
             score += labelGrid.overlapScore(lb, 220, 4, null);
             score += markerGrid.overlapScore(lb, 160, 3, mBox);
             score += titleGrid.overlapScore(lb, 85, 1.6, null);
+            score += densityPenalty(lb);
             if (score < bestScore) {
               bestScore = score;
               chosen = { ox, oy, anchor, fontSize, lb, fits: fitsBox(lb) };
@@ -307,6 +401,7 @@ const AtlasLabels = ((base) => {
           x,
           y,
           fort,
+          kind,
           label: chosen,
         });
       }
@@ -471,6 +566,8 @@ const AtlasLabels = ((base) => {
       roads: opts.roads,
       lanes: opts.lanes,
       lines: opts.lines,
+      peaks: opts.peaks,
+      trees: opts.trees,
       survey,
     });
     let content = "";
@@ -483,8 +580,8 @@ const AtlasLabels = ((base) => {
       content += text(t.display, t.x, t.y, st.fontSize, attrs);
     }
     if (!c.layers.markers && !c.layers.names) return content;
-    const haloW = c.elevation ? "4.8" : "3.0";
-    const haloOp = c.elevation ? (c.dark ? 0.94 : 0.96) : c.ink ? 0.98 : 0.85;
+    const haloW = c.elevation ? "4.8" : c.ink ? "3.8" : "3.1";
+    const haloOp = c.elevation ? (c.dark ? 0.94 : 0.96) : c.ink ? 0.98 : 0.86;
     const halo = `paint-order="stroke" stroke="${c.paper}" stroke-width="${haloW}" stroke-opacity="${haloOp}"`;
     for (const d of placed.details) {
       let mark = c.layers.markers ? detailMarker(c, d.x, d.y, d.kind) : "";
@@ -507,7 +604,7 @@ const AtlasLabels = ((base) => {
       }
     }
     for (const s of placed.settlements) {
-      let mark = c.layers.markers ? marker(c, s.x, s.y, s.fort, survey) : "";
+      let mark = c.layers.markers ? marker(c, s.x, s.y, s.fort, survey, s.kind) : "";
       if (s.label) {
         mark += text(
           s.name,

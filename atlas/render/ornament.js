@@ -53,19 +53,21 @@ const AtlasOrnament = ((base) => {
       );
     // Alternating engraved atlas degree-bar segments along the double border.
     let ticks = "";
+    const tickOp = c.modern ? ".28" : ".22";
     for (let x = 14; x < 1386; x += 68) {
       const w = Math.min(34, 1386 - x);
-      ticks += rect(x, 7.5, w, 4, `fill="${c.pen}" opacity=".22"`) + rect(x, 948.5, w, 4, `fill="${c.pen}" opacity=".22"`);
+      ticks += rect(x, 7.5, w, 4, `fill="${c.pen}" opacity="${tickOp}"`) + rect(x, 948.5, w, 4, `fill="${c.pen}" opacity="${tickOp}"`);
     }
     for (let y = 14; y < 946; y += 64) {
       const h = Math.min(32, 946 - y);
-      ticks += rect(7.5, y, 4, h, `fill="${c.pen}" opacity=".22"`) + rect(1388.5, y, 4, h, `fill="${c.pen}" opacity=".22"`);
+      ticks += rect(7.5, y, 4, h, `fill="${c.pen}" opacity="${tickOp}"`) + rect(1388.5, y, 4, h, `fill="${c.pen}" opacity="${tickOp}"`);
     }
     const frame =
       margin +
       ticks +
-      rect(7, 7, 1386, 946, `stroke-width="2" ${ink}`) +
-      rect(12, 12, 1376, 936, `stroke-width=".85" ${ink}`);
+      rect(7, 7, 1386, 946, `stroke-width="${c.modern ? "1.35" : "2"}" ${ink}`) +
+      rect(12, 12, 1376, 936, `stroke-width="${c.modern ? ".65" : ".85"}" ${ink}`);
+    if (c.modern) return frame;
     const corners = repeat(4, (i) =>
       group(
         `transform="translate(${i % 2 ? 1388 : 12} ${i < 2 ? 12 : 948}) scale(${i % 2 ? -1 : 1} ${i < 2 ? 1 : -1})"`,
@@ -110,10 +112,12 @@ const AtlasOrnament = ((base) => {
 
     let block = "";
     if (c.layers.cartouche && xy) {
+      const topY = hasThe ? -44 : -26;
+      const boxH = hasThe ? 174 : 156;
       const plaque = c.modern
-        ? ""
-        : rect(-halfW, -44, boxW, 174, `rx="4" fill="${c.paper}" fill-opacity=".86" stroke="${c.pen}" stroke-width="1.2"`) +
-          rect(-halfW + 4, -40, boxW - 8, 166, `rx="2.5" fill="none" stroke="${c.trim}" stroke-width=".65" opacity=".75"`);
+        ? rect(-halfW, topY, boxW, boxH, `rx="3" fill="${c.paper}" fill-opacity=".76" stroke="${c.trim}" stroke-width=".75" stroke-opacity=".42"`)
+        : rect(-halfW, topY, boxW, boxH, `rx="4" fill="${c.paper}" fill-opacity=".86" stroke="${c.pen}" stroke-width="1.2"`) +
+          rect(-halfW + 4, topY + 4, boxW - 8, boxH - 8, `rx="2.5" fill="none" stroke="${c.trim}" stroke-width=".65" opacity=".75"`);
       block = group(
         move(...xy),
         plaque +

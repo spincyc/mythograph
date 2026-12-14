@@ -53,17 +53,20 @@ function render(input, python) {
   return stdout;
 }
 
-// Ridges and rivers drive elevation; optional coastlines, lakes and climate
-// profile shape coastal tapering, basins and polar/subtropical tinting.
-// Forests and vector linework are drawn above the raster by the SVG renderer.
-function getRelief({ ridges = [], rivers = [], coast = [], lakes = [] }, options = {}) {
-  if (!ridges.length && !rivers.length) return null;
+// Ridges, hills and rivers drive elevation; optional coastlines, lakes, biomes
+// (deserts, marshes) and climate profile shape coastal tapering, basins and tinting.
+// Forests and vector linework are drawn above the raster by the SVG/Canvas renderers.
+function getRelief({ ridges = [], rivers = [], coast = [], lakes = [], hills = [], deserts = [], marshes = [] }, options = {}) {
+  if (!ridges.length && !rivers.length && !hills.length) return null;
   const climate = options.climate ?? "north";
   const input = JSON.stringify({
     ridges,
     rivers,
     ...(coast?.length ? { coast } : {}),
     ...(lakes?.length ? { lakes } : {}),
+    ...(hills?.length ? { hills } : {}),
+    ...(deserts?.length ? { deserts } : {}),
+    ...(marshes?.length ? { marshes } : {}),
     ...(climate && climate !== "north" ? { climate } : {}),
   });
   const key = cacheKey(input);

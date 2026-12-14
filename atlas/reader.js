@@ -66,7 +66,13 @@
     rosterQuery = "",
     previousName = "";
   let style = undefined,
-    book = null,
+    selectedBooks = [],
+    mergedCatalog = null,
+    lastPickedBookIdx = -1,
+    booksCollapsed = false,
+    bookQuery = "",
+    activeRegion = "",
+    regionQuery = "",
     routes = [], // array of { ...route, hidden?, isTrunk?, isBranch?, parentGroup? }
     expandedGroup = null,
     current = -1,
@@ -141,6 +147,10 @@
     return tier;
   }
 
+  const MAX_DPR = 3,
+    MAX_CANVAS_W = 6656,
+    MAX_CANVAS_H = 4096;
+
   let x = 0,
     y = 0,
     scale = 1,
@@ -153,7 +163,15 @@
     bufCssW = 1,
     bufCssH = 1,
     dprBase = 1,
+    dprBaseX = 1,
+    dprBaseY = 1,
     dprHover = 1,
+    dprHoverX = 1,
+    dprHoverY = 1,
+    lastSeenDpr = window.devicePixelRatio || 1,
+    watchedDpr = null,
+    wheelActive = false,
+    wheelTimer = 0,
     raf = 0,
     anim = null,
     settleTimer = 0,
@@ -163,7 +181,7 @@
     playTimer = 0,
     forceCommit = true;
 
-  let rendered = { valid: false, x: 0, y: 0, scale: 1, plateKey: "" };
+  let rendered = { valid: false, x: 0, y: 0, scale: 1, plateKey: "", lowQual: false };
   let lastOverlayFactor = 1,
     lastOverlayLabelScale = 1;
 
@@ -191,20 +209,30 @@
     return 348;
   }
 
+  function currentDpr() {
+    return Math.min(MAX_DPR, Math.max(1, window.devicePixelRatio || 1));
+  }
+
   function updateViewMetrics() {
     const r = view.getBoundingClientRect();
     viewW = Math.max(1, r.width);
     viewH = Math.max(1, r.height);
     viewLeft = r.left;
     viewTop = r.top;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    dprHover = dpr;
-    overMargin = viewW >= 480 ? Math.min(160, Math.round(Math.min(viewW, viewH) * 0.2)) : 48;
+    const dpr = currentDpr();
+    lastSeenDpr = window.devicePixelRatio || 1;
+    const rawMargin = viewW >= 480 ? Math.min(160, Math.round(Math.min(viewW, viewH) * 0.2)) : 48;
+    // Scale overscan modestly on HiDPI displays so GPU-composited pan headroom stays smooth
+    // while guaranteeing full native 1:1 physical pixel DPR on 4K/5K/6K/Retina monitors.
+    overMargin = viewW >= 480 ? Math.max(96, Math.min(rawMargin, Math.round(240 / Math.max(1, dpr)))) : 48;
     bufCssW = viewW + overMargin * 2;
     bufCssH = viewH + overMargin * 2;
-    dprBase = Math.min(dpr, 2880 / Math.max(1, bufCssW), 2048 / Math.max(1, bufCssH));
+    dprBase = Math.min(dpr, MAX_CANVAS_W / Math.max(1, bufCssW), MAX_CANVAS_H / Math.max(1, bufCssH));
+    dprHover = Math.min(dpr, MAX_CANVAS_W / Math.max(1, viewW), MAX_CANVAS_H / Math.max(1, viewH));
     const bw = Math.max(1, Math.round(bufCssW * dprBase));
     const bh = Math.max(1, Math.round(bufCssH * dprBase));
+    dprBaseX = bw / bufCssW;
+    dprBaseY = bh / bufCssH;
     if (baseCanvas.width !== bw || baseCanvas.height !== bh) {
       baseCanvas.width = bw;
       baseCanvas.height = bh;
@@ -213,12 +241,15 @@
       overlayCanvas.width = bw;
       overlayCanvas.height = bh;
     }
+    baseCanvas.dataset.dpr = dprBase.toFixed(3);
     const posCss = { left: -overMargin + "px", top: -overMargin + "px", width: bufCssW + "px", height: bufCssH + "px" };
     Object.assign(baseCanvas.style, posCss);
     Object.assign(overlayCanvas.style, posCss);
 
     const hw = Math.max(1, Math.round(viewW * dprHover));
     const hh = Math.max(1, Math.round(viewH * dprHover));
+    dprHoverX = hw / viewW;
+    dprHoverY = hh / viewH;
     if (hoverCanvas.width !== hw || hoverCanvas.height !== hh) {
       hoverCanvas.width = hw;
       hoverCanvas.height = hh;
@@ -226,6 +257,7 @@
     sharpBox = null;
     rendered.valid = false;
     forceCommit = true;
+    if (watchedDpr !== lastSeenDpr) watchDevicePixelRatio();
   }
 
   function dataUriToBlob(uri) {
@@ -288,6 +320,16 @@
     return promise;
   }
 
+  function targetPlateWidth() {
+    const fitCssW = Math.min(viewW, viewH * 1.55);
+    const raw = Math.ceil((fitCssW * dprBase * 1.25) / 256) * 256;
+    return clamp(raw, 2560, 4864);
+  }
+
+  function computePlateKey(reliefBmp, plateW = targetPlateWidth()) {
+    return [data.id, style, displayBaseMask(), reliefBmp ? 1 : 0, plateW].join("|");
+  }
+
   function getBasePlateCanvas() {
     if (!data || !style) return null;
     const c = data.styles[style];
@@ -296,7 +338,8 @@
     if (wantsRelief && !reliefBmp) {
       ensureReliefBitmap(data);
     }
-    const nextKey = [data.id, style, displayBaseMask(), reliefBmp ? 1 : 0].join("|");
+    const plateW = targetPlateWidth();
+    const nextKey = computePlateKey(reliefBmp, plateW);
     plateKey = nextKey;
     const hit = plateCache.get(nextKey);
     if (hit) {
@@ -305,17 +348,20 @@
       plateCache.set(nextKey, hit);
       return hit;
     }
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const plateW = Math.min(2400, Math.max(1800, Math.ceil(viewW * dpr * 1.15)));
     const plateH = Math.round((plateW * world[3]) / world[2]);
-    let cv;
-    if (plateCache.size >= 3) {
+    const cacheLimit = plateW >= 4096 ? 2 : 3;
+    let cv = null;
+    while (plateCache.size >= cacheLimit) {
       const oldestKey = plateCache.keys().next().value;
-      cv = plateCache.get(oldestKey);
+      const oldCv = plateCache.get(oldestKey);
       plateCache.delete(oldestKey);
-    } else {
-      cv = document.createElement("canvas");
+      if (!cv) cv = oldCv;
+      else if (oldCv) {
+        oldCv.width = 0;
+        oldCv.height = 0;
+      }
     }
+    if (!cv) cv = document.createElement("canvas");
     renderer.renderBasePlate(cv, data, style, reliefBmp, {
       width: plateW,
       height: plateH,
@@ -359,47 +405,65 @@
     }
   }
 
+  function needsSharpBase() {
+    if (!data || !style) return false;
+    const zoomRatio = Math.max(1, scale / Math.max(1e-4, fitted));
+    if (zoomRatio > 1.05) return true;
+    const hit = plateCache.get(plateKey);
+    const displayPhysW = world[2] * scale * dprBase;
+    return !hit || displayPhysW > hit.width * 1.02;
+  }
+
   function queueSettledPasses(afterAnim = false) {
     cancelDeferredRender();
-    const zoomRatio = Math.max(1, scale / Math.max(1e-4, fitted));
-    if (anim || pointers.size) return;
-    if (!rendered.valid || rendered.x !== x || rendered.y !== y || rendered.scale !== scale) {
+    if (anim || pointers.size || wheelActive) return;
+    if (!rendered.valid || rendered.x !== x || rendered.y !== y || rendered.scale !== scale || rendered.lowQual) {
       settleTimer = setTimeout(
         () => {
           settleTimer = 0;
-          if (!anim && !pointers.size && !main.hidden) {
+          if (!anim && !pointers.size && !wheelActive && !main.hidden) {
             forceCommit = true;
             schedule(true);
           }
         },
         afterAnim ? 16 : 90,
       );
+      return;
     }
-    if (zoomRatio > 1.2) {
+    if (needsSharpBase()) {
       sharpenTimer = setTimeout(
         () => {
           sharpenTimer = 0;
           const run = () => {
             sharpenIdle = 0;
-            if (!anim && !pointers.size && !main.hidden) renderSharpBase();
+            if (!anim && !pointers.size && !wheelActive && !main.hidden) renderSharpBase();
           };
           if (!afterAnim && typeof requestIdleCallback === "function") {
-            sharpenIdle = requestIdleCallback(run, { timeout: 450 });
+            sharpenIdle = requestIdleCallback(run, { timeout: 320 });
           } else {
             run();
           }
         },
-        afterAnim ? 50 : 240,
+        afterAnim ? 40 : 160,
       );
     }
   }
 
   function renderSharpBase() {
+    if (!data || !style || !needsSharpBase() || anim || pointers.size || wheelActive) return;
     const zoomRatio = Math.max(1, scale / Math.max(1e-4, fitted));
-    if (!data || !style || zoomRatio <= 1.2 || anim || pointers.size) return;
     if (!rendered.valid || rendered.x !== x || rendered.y !== y || rendered.scale !== scale) {
       // Ensure cameraLayer is committed at exact (x, y, scale) before vector-sharpening baseCanvas
       commitFrame(false);
+    }
+    if (
+      sharpBox &&
+      sharpBox.x === rendered.x &&
+      sharpBox.y === rendered.y &&
+      sharpBox.scale === rendered.scale &&
+      sharpBox.key === plateKey
+    ) {
+      return;
     }
     const c = data.styles[style];
     const wantsRelief = !!(c.usesRelief && displayOpts.terrain);
@@ -418,15 +482,19 @@
     // Mask any pixels outside the [0..1400, 0..960] world bounds cleanly.
     const bctx = baseCanvas.getContext("2d");
     bctx.save();
-    bctx.setTransform(dprBase, 0, 0, dprBase, 0, 0);
+    bctx.setTransform(dprBaseX, 0, 0, dprBaseY, 0, 0);
     const ox = overMargin + rendered.x, oy = overMargin + rendered.y;
     const w = world[2] * rendered.scale, h = world[3] * rendered.scale;
     if (ox > 0) bctx.clearRect(0, 0, ox, bufCssH);
     if (oy > 0) bctx.clearRect(0, 0, bufCssW, oy);
     if (ox + w < bufCssW) bctx.clearRect(ox + w, 0, bufCssW - (ox + w), bufCssH);
     if (oy + h < bufCssH) bctx.clearRect(0, oy + h, bufCssW, bufCssH - (oy + h));
+    bctx.strokeStyle = "rgba(0, 0, 0, 0.35)";
+    bctx.lineWidth = 1;
+    bctx.strokeRect(ox - 0.5, oy - 0.5, w + 1, h + 1);
     bctx.restore();
     sharpBox = { x: rendered.x, y: rendered.y, scale: rendered.scale, key: plateKey };
+    baseCanvas.dataset.sharp = "1";
   }
 
   function drawHover() {
@@ -438,7 +506,7 @@
       hoveredHit,
       hoveredRouteIdx,
       displayOpts.routes ? lastJourneyLayout : null,
-      { x, y, scale, dpr: dprHover },
+      { x, y, scale, dpr: dprHover, dprX: dprHoverX, dprY: dprHoverY },
       {
         unit: lastOverlayFactor,
         labelScale: lastOverlayLabelScale,
@@ -451,6 +519,7 @@
   function commitFrame(allowFastSkipBase = true) {
     const plateCv = getBasePlateCanvas();
     if (!plateCv) return;
+    baseCanvas.dataset.plateWidth = String(plateCv.width);
     const zoomRatio = Math.max(1, scale / Math.max(1e-4, fitted));
     const width = world[2] * scale,
       height = world[3] * scale;
@@ -463,20 +532,22 @@
       sharpBox.scale === scale &&
       sharpBox.key === plateKey;
 
+    const isInteractive = !!(anim || pointers.size || wheelActive);
     if (!isSharpValid) {
       const bctx = baseCanvas.getContext("2d");
       bctx.save();
-      bctx.setTransform(dprBase, 0, 0, dprBase, 0, 0);
+      bctx.setTransform(dprBaseX, 0, 0, dprBaseY, 0, 0);
       bctx.clearRect(0, 0, bufCssW, bufCssH);
       bctx.translate(overMargin, overMargin);
       bctx.imageSmoothingEnabled = true;
-      bctx.imageSmoothingQuality = "low";
+      bctx.imageSmoothingQuality = isInteractive ? "low" : "high";
       bctx.drawImage(plateCv, x, y, width, height);
       bctx.strokeStyle = "rgba(0, 0, 0, 0.35)";
       bctx.lineWidth = 1;
       bctx.strokeRect(x - 0.5, y - 0.5, width + 1, height + 1);
       bctx.restore();
       sharpBox = null;
+      baseCanvas.dataset.sharp = "0";
     }
 
     // 2. Dynamic crisp vector overlay layer (labels, progressive zoom details, bundled routes, chevrons, badges)
@@ -513,6 +584,8 @@
             roads: geom.roadGeoms,
             lanes: geom.laneGeoms,
             lines: geom.lineGeoms,
+            peaks: geom.peaks,
+            trees: geom.trees,
             survey: !!data.geography?.survey,
           })
         : null;
@@ -550,7 +623,7 @@
 
     const octx = overlayCanvas.getContext("2d");
     octx.save();
-    octx.setTransform(dprBase, 0, 0, dprBase, 0, 0);
+    octx.setTransform(dprBaseX, 0, 0, dprBaseY, 0, 0);
     octx.clearRect(0, 0, bufCssW, bufCssH);
     octx.translate(overMargin + x, overMargin + y);
     octx.scale(scale, scale);
@@ -580,13 +653,13 @@
     octx.restore();
 
     cameraLayer.style.transform = "";
-    rendered = { valid: true, x, y, scale, plateKey };
+    rendered = { valid: true, x, y, scale, plateKey, lowQual: isInteractive && !isSharpValid };
     forceCommit = false;
     drawHover();
   }
 
   function withinOverscan(relX, relY, relS) {
-    if (Math.abs(Math.log2(relS)) >= 0.42) return false;
+    if (Math.abs(Math.log2(relS)) >= 0.55) return false;
     const leftInBuf = -relX / relS;
     const topInBuf = -relY / relS;
     const rightInBuf = (viewW - relX) / relS;
@@ -603,6 +676,9 @@
   function display(ts) {
     raf = 0;
     if (!data || !style || main.hidden) return;
+    if (Math.abs((window.devicePixelRatio || 1) - lastSeenDpr) > 1e-3) {
+      updateViewMetrics();
+    }
 
     let justFinishedAnim = false;
     if (anim) {
@@ -629,7 +705,7 @@
     const c = data.styles[style];
     const wantsRelief = !!(c.usesRelief && displayOpts.terrain && (data.relief || data._reliefUrl));
     const reliefBmp = wantsRelief && activeRelief.worldId === data.id ? activeRelief.bitmap : null;
-    const expectedPlateKey = [data.id, style, displayBaseMask(), reliefBmp ? 1 : 0].join("|");
+    const expectedPlateKey = computePlateKey(reliefBmp);
 
     // 60fps compositor fast path: pure GPU translate3d/scale while inside overscan margin!
     if (!forceCommit && !justFinishedAnim && rendered.valid && rendered.plateKey === expectedPlateKey) {
@@ -655,8 +731,12 @@
 
   function targetFor(box) {
     const leftInset = drawerInsetLeft();
-    const bottomInset = !$("dock").hidden ? 96 : 24;
-    const pad = viewW < 620 ? 12 : 24;
+    const mobileDrawerH =
+      window.innerWidth <= 720 && !drawer.classList.contains("collapsed") && !main.hidden
+        ? Math.round(window.innerHeight * 0.43) + 14
+        : 0;
+    const bottomInset = mobileDrawerH + (!$("dock").hidden ? 96 : 24);
+    const pad = viewW < 620 ? 10 : 24;
     const availW = Math.max(120, viewW - leftInset - 2 * pad);
     const availH = Math.max(120, viewH - bottomInset - 2 * pad);
     fitted = Math.min(availW / world[2], availH / world[3]);
@@ -737,7 +817,7 @@
           ? "Address or local site"
           : "Settlement or landmark";
     $("key").classList.toggle("monochrome", !!c.ink);
-    $("key").style.setProperty("--route", trips.color(0, c));
+    $("key").style.setProperty("--route", c.dark ? "#b57418" : trips.color(0, c));
     plateKey = "";
     lastLabelKey = "";
     lastJourneyKey = "";
@@ -752,6 +832,7 @@
   function library() {
     stopPlayback();
     cancelDeferredRender();
+    closePopovers(false);
     $("library").hidden = false;
     header.hidden = main.hidden = true;
     document.title = atlasData.title;
@@ -779,6 +860,10 @@
       reliefIdleTimer = 0;
     }
     data = { ...item, assets: shared };
+    for (const cv of plateCache.values()) {
+      cv.width = 0;
+      cv.height = 0;
+    }
     plateCache.clear();
     plateKey = "";
     lastLabelKey = "";
@@ -813,9 +898,12 @@
       $("styles").append(button);
     }
 
-    const areas = Object.keys(data.places.regions);
-    $("regions").hidden = !areas.length;
-    $("area").innerHTML = option("", "All regions") + areas.sort().map((name) => option(name, name)).join("");
+    closePopovers(false);
+    activeRegion = "";
+    regionQuery = "";
+    if ($("regionFilter")) $("regionFilter").value = "";
+    syncRegionsButton();
+    renderRegionsMenu();
 
     // Schedule silent idle relief pre-decode so switching to Relief style is instant!
     if ((data.relief || data._reliefUrl) && activeRelief.worldId !== data.id) {
@@ -836,49 +924,77 @@
     return raw.replace(/^The\s+/i, "");
   }
 
-  function selectSeries(seriesName, preserveBookTitle = null) {
+  function syncRegionsButton() {
+    const btn = $("regionsBtn");
+    if (!btn) return;
+    btn.classList.toggle("is-active", !!activeRegion);
+    $("regionsLabel").textContent = activeRegion || "Regions";
+    $("regionsDot").hidden = !activeRegion;
+    btn.title = activeRegion ? "Region: " + activeRegion + " (click to change)" : "Jump to region";
+  }
+
+  function renderRegionsMenu() {
+    const areas = Object.keys(data?.places?.regions || {}).sort();
+    $("regions").hidden = !areas.length;
+    if (!areas.length) return;
+    $("regionsCount").textContent = String(areas.length);
+    $("regionsMenu").classList.toggle("wide", areas.length > 10);
+    $("regionFilterWrap").hidden = areas.length <= 8;
+    const allBtn = $("regionsAll");
+    allBtn.setAttribute("aria-pressed", String(!activeRegion));
+    allBtn.textContent = activeRegion ? "Reset · All" : "All regions";
+
+    const q = fold(regionQuery);
+    const filtered = q ? areas.filter((name) => fold(name).includes(q)) : areas;
+    const listEl = $("regionsList");
+    listEl.classList.toggle("two-col", areas.length > 10 && filtered.length > 4);
+    listEl.innerHTML =
+      filtered
+        .map((name) => {
+          const sel = name === activeRegion;
+          return `<button type="button" class="region-opt" role="option" data-region="${esc(name)}" aria-selected="${sel}">
+            <span>${esc(name)}</span>${sel ? '<svg aria-hidden="true"><use href="#check"/></svg>' : ""}
+          </button>`;
+        })
+        .join("") || '<div class="roster-empty">No matching regions.</div>';
+  }
+
+  function setRegion(name, { fitView = true, close = true } = {}) {
+    const valid = !!(name && data?.places?.regions && Object.hasOwn(data.places.regions, name));
+    activeRegion = valid ? name : "";
+    syncRegionsButton();
+    renderRegionsMenu();
+    if (fitView) {
+      frame = activeRegion ? data.places.regions[activeRegion] : routes.length ? trips.bounds(data, routes) : world;
+      fit(frame, true);
+    }
+    if (close) closePopovers(false);
+  }
+
+  function selectSeries(seriesName, preserveBookTitles = null) {
     activeSeries = seriesName || "";
     for (const btn of $("seriesTabs").children) {
       btn.setAttribute("aria-pressed", String(btn.dataset.series === activeSeries));
     }
     cycles = activeSeries ? data.books.filter((b) => b.series === activeSeries) : [];
     $("travel").hidden = $("journeyNotes").hidden = $("journeyKey").hidden = !cycles.length;
-    $("bookCount").textContent = cycles.length ? count(cycles.length, "vol", "vols") : "";
-    const booksEl = $("books");
-    booksEl.replaceChildren();
-    booksEl.classList.remove("stacked");
-    if (cycles.length <= 4 && cycles.every((b) => b.title.length <= 8)) {
-      cycles.forEach((b, i) => {
-        const button = document.createElement("button");
-        button.innerHTML = "<b>" + ["I", "II", "III", "IV"][i] + "</b>" + esc(b.title);
-        button.onclick = () => setBook(book === b ? null : b);
-        booksEl.append(button);
-      });
-    } else if (cycles.length <= 4 && cycles.length > 0) {
-      booksEl.classList.add("stacked");
-      cycles.forEach((b, i) => {
-        const button = document.createElement("button");
-        const num = cycles.length === 1 ? "I" : String(i + 1);
-        button.innerHTML = `<b>${num}</b><span>${esc(b.title)}</span>`;
-        button.onclick = () => setBook(book === b ? null : b);
-        booksEl.append(button);
-      });
-    } else if (cycles.length > 4) {
-      booksEl.innerHTML =
-        '<select id="volume" aria-label="Book">' +
-        option("", "Choose a volume…") +
-        cycles.map((b, i) => option(i, i + 1 + " · " + b.title)).join("") +
-        "</select>";
-      $("volume").onchange = () => setBook(cycles[$("volume").value] || null);
-    }
+    bookQuery = "";
+    if ($("bookFilter")) $("bookFilter").value = "";
+    booksCollapsed = false;
+    lastPickedBookIdx = -1;
     routes = [];
     expandedGroup = null;
-    const matchedBook = preserveBookTitle ? cycles.find((b) => b.title === preserveBookTitle) || null : null;
+    const wanted = Array.isArray(preserveBookTitles)
+      ? preserveBookTitles
+      : preserveBookTitles
+        ? [preserveBookTitles]
+        : [];
+    const matchedBooks = wanted.length ? cycles.filter((b) => wanted.includes(b.title)) : [];
     setStyle(style);
-    setBook(matchedBook);
+    setBooks(matchedBooks);
   }
 
-  function selectMap(item, preferredSeries = null, preserveBookTitle = null) {
+  function selectMap(item, preferredSeries = null, preserveBookTitles = null) {
     const keepTrav = previousName || (routes[activeRoute] || routes[0])?.name || "";
     const prevSeries = activeSeries;
     if (item.id !== data?.id || main.hidden) selectWorld(item);
@@ -916,7 +1032,7 @@
         : prevSeries && seriesList.includes(prevSeries)
           ? prevSeries
           : seriesList[0] || "";
-    selectSeries(nextSeries, preserveBookTitle);
+    selectSeries(nextSeries, preserveBookTitles);
   }
 
   const shelves = new Map();
@@ -947,8 +1063,8 @@
         btn.innerHTML = `<span class="chart-dot ${esc(ck)}" aria-hidden="true"></span><span>${esc(shortMapLabel(w))}</span>`;
         btn.onclick = () => {
           if (data?.id === w.id) return;
-          const curBookTitle = book?.title || null;
-          selectMap(w, activeSeries, curBookTitle);
+          const curBookTitles = selectedBooks.map((b) => b.title);
+          selectMap(w, activeSeries, curBookTitles);
         };
         mapTabs.append(btn);
       }
@@ -983,16 +1099,42 @@
   let spotlightRaf = 0,
     pendingSpotlight = null;
 
+  function spotlightPixelSize(cv) {
+    const dpr = currentDpr();
+    const r = cv.getBoundingClientRect();
+    const cssW = r.width > 40 ? r.width : 560;
+    const w = clamp(Math.ceil((cssW * dpr) / 160) * 160, 640, 1920);
+    const h = Math.round((w * 9) / 16);
+    return [w, h];
+  }
+
+  function clearSpotlightCache() {
+    for (const snap of spotlightCache.values()) {
+      snap.width = 0;
+      snap.height = 0;
+    }
+    spotlightCache.clear();
+  }
+
   function drawSpotlightPlate(cv, item, stId, relImg) {
-    const cacheKey = `${item.id}|${stId}|${relImg ? 1 : 0}`;
+    const [spotW, spotH] = spotlightPixelSize(cv);
+    if (cv.width !== spotW || cv.height !== spotH) {
+      cv.width = spotW;
+      cv.height = spotH;
+    }
+    const cacheKey = `${item.id}|${stId}|${relImg ? 1 : 0}|${spotW}x${spotH}`;
     const cached = spotlightCache.get(cacheKey);
     if (cached) {
       const ctx = cv.getContext("2d");
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
       ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.drawImage(cached, 0, 0);
+      ctx.drawImage(cached, 0, 0, cv.width, cv.height);
+      ctx.restore();
       return;
     }
-    renderer.renderThumbnail(cv, { ...item, assets: shared }, stId, relImg, 640, 360, item.preview);
+    renderer.renderThumbnail(cv, { ...item, assets: shared }, stId, relImg, spotW, spotH, item.preview);
     let snap;
     if (spotlightCache.size >= 8) {
       const oldest = spotlightCache.keys().next().value;
@@ -1000,11 +1142,14 @@
       spotlightCache.delete(oldest);
     } else {
       snap = document.createElement("canvas");
-      snap.width = 640;
-      snap.height = 360;
     }
-    snap.getContext("2d").clearRect(0, 0, 640, 360);
-    snap.getContext("2d").drawImage(cv, 0, 0);
+    if (snap.width !== spotW || snap.height !== spotH) {
+      snap.width = spotW;
+      snap.height = spotH;
+    }
+    const sctx = snap.getContext("2d");
+    sctx.clearRect(0, 0, spotW, spotH);
+    sctx.drawImage(cv, 0, 0);
     spotlightCache.set(cacheKey, snap);
   }
 
@@ -1015,18 +1160,19 @@
     const availStyles = map.stylesFor(item);
     const styleIds = Object.keys(availStyles);
     spotlightStyle = chosenStyle && Object.hasOwn(availStyles, chosenStyle) ? chosenStyle : styleIds[0];
+    const targetStyle = spotlightStyle;
 
     const cv = $("spotCanvas");
     if (cv) {
-      const st = item.styles[spotlightStyle];
+      const st = item.styles[targetStyle];
       const relImg = st?.usesRelief && spotlightRelief.id === item.id ? spotlightRelief.img : null;
-      drawSpotlightPlate(cv, item, spotlightStyle, relImg);
+      drawSpotlightPlate(cv, item, targetStyle, relImg);
       if (st?.usesRelief && !relImg && (item.relief || item._reliefUrl)) {
         const img = new Image();
         img.onload = () => {
           spotlightRelief = { id: item.id, img };
-          if (spotlightShelf === rec && spotlightStyle === chosenStyle) {
-            drawSpotlightPlate(cv, item, spotlightStyle, img);
+          if (spotlightShelf === rec && spotlightStyle === targetStyle) {
+            drawSpotlightPlate(cv, item, targetStyle, img);
           }
         };
         img.src = item.relief || item._reliefUrl;
@@ -1189,6 +1335,12 @@
         chartKinds.map((ch) => `<button type="button" data-chart="${esc(ch)}" aria-pressed="false">${esc(chartNames[ch] || ch)}</button>`).join("");
     }
 
+    const thumbPixelSize = () => {
+      const tdpr = clamp(window.devicePixelRatio || 1, 1, 2.5);
+      return [Math.round(360 * tdpr), Math.round(200 * tdpr)];
+    };
+    const [initThumbW, initThumbH] = thumbPixelSize();
+
     let order = 0;
     for (const [title, items] of shelves) {
       const item = items[0];
@@ -1211,7 +1363,7 @@
       card.className = "folio";
       card.dataset.category = item.category;
       card.dataset.chart = chart;
-      card.innerHTML = `<div class="cover"><canvas width="360" height="200"></canvas><span class="book-count">${esc(badge)}</span></div>
+      card.innerHTML = `<div class="cover"><canvas width="${initThumbW}" height="${initThumbH}"></canvas><span class="book-count">${esc(badge)}</span></div>
         <div class="folio-details">
           <div class="folio-main">
             <strong>${esc(title)}</strong>
@@ -1266,17 +1418,28 @@
     const thumbQueue = [];
     let thumbScheduled = false;
     const renderOneThumb = (rec) => {
-      if (rec.thumbDone) return;
+      const [tw, th] = thumbPixelSize();
+      if (rec.thumbDone && rec.thumbW === tw) return;
       rec.thumbDone = true;
+      rec.thumbW = tw;
       const cv = rec.thumbCanvas;
+      if (cv.width !== tw || cv.height !== th) {
+        cv.width = tw;
+        cv.height = th;
+      }
       const item = rec.item;
       if (item._thumbUrl) {
         const img = new Image();
-        img.onload = () => cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+        img.onload = () => {
+          const tctx = cv.getContext("2d");
+          tctx.imageSmoothingEnabled = true;
+          tctx.imageSmoothingQuality = "high";
+          tctx.drawImage(img, 0, 0, cv.width, cv.height);
+        };
         img.src = item._thumbUrl;
       } else {
         const firstStyle = Object.keys(map.stylesFor(item))[0];
-        renderer.renderThumbnail(cv, { ...item, assets: shared }, firstStyle, null, 360, 200, item.preview);
+        renderer.renderThumbnail(cv, { ...item, assets: shared }, firstStyle, null, tw, th, item.preview);
       }
     };
     const pumpThumbs = (deadline) => {
@@ -1299,7 +1462,16 @@
       if (typeof requestIdleCallback === "function") requestIdleCallback(pumpThumbs, { timeout: 250 });
       else setTimeout(() => pumpThumbs(null), 16);
     };
-    resumeThumbPump = scheduleThumbPump;
+    resumeThumbPump = () => {
+      const [tw] = thumbPixelSize();
+      for (const rec of shelfRecords) {
+        if (rec.thumbDone && rec.thumbW < tw) {
+          rec.thumbDone = false;
+          enqueueThumb(rec, false);
+        }
+      }
+      scheduleThumbPump();
+    };
     const enqueueThumb = (rec, front = false) => {
       if (rec.thumbDone || thumbQueue.includes(rec)) return;
       if (front) thumbQueue.unshift(rec);
@@ -1313,7 +1485,7 @@
             if (!entry.isIntersecting) continue;
             const rec = shelfRecords.find((r) => r.el === entry.target);
             if (rec) {
-              enqueueThumb(rec, true);
+              enqueueThumb(rec, false);
               thumbIO.unobserve(entry.target);
             }
           }
@@ -1378,13 +1550,224 @@
     if (spotlightShelf) openShelf(spotlightShelf.item);
   };
   $("back").onclick = library;
-  $("area").onchange = () => {
-    frame = data.places.regions[$("area").value] || world;
-    fit(frame, true);
+  $("regionsBtn").onclick = (e) => {
+    e.stopPropagation();
+    const willOpen = $("regionsMenu").hidden;
+    togglePopover($("regionsBtn"), $("regionsMenu"));
+    if (willOpen) {
+      regionQuery = "";
+      if ($("regionFilter")) $("regionFilter").value = "";
+      renderRegionsMenu();
+      $("regionsList").querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+      if (!$("regionFilterWrap").hidden && window.innerWidth > 720) {
+        $("regionFilter").focus();
+      }
+    }
+  };
+  $("regionsAll").onclick = () => {
+    setRegion("", { fitView: true, close: true });
+  };
+  $("regionFilter").oninput = () => {
+    regionQuery = $("regionFilter").value;
+    renderRegionsMenu();
+  };
+  $("regionFilter").onkeydown = (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      $("regionsList").querySelector(".region-opt")?.click();
+    }
+  };
+  $("regionsList").onclick = (e) => {
+    const btn = e.target.closest("[data-region]");
+    if (!btn) return;
+    setRegion(btn.dataset.region, { fitView: true, close: true });
   };
 
-  // ─────────────────────────── MULTI-ROUTE ROSTER, GROUPS & FOLLOW ───────────────────────────
+  // ─────────────────────────── MULTI-BOOK MERGING, ROSTER, GROUPS & FOLLOW ───────────────────────────
   const MAX_ROUTES = 8;
+
+  function formatIndexRanges(indices) {
+    if (!indices.length) return "";
+    const sorted = [...new Set(indices)].sort((a, b) => a - b);
+    const parts = [];
+    let start = sorted[0],
+      prev = sorted[0];
+    for (let i = 1; i <= sorted.length; i++) {
+      if (i < sorted.length && sorted[i] === prev + 1) {
+        prev = sorted[i];
+      } else {
+        parts.push(start === prev ? "#" + (start + 1) : "#" + (start + 1) + "–" + (prev + 1));
+        if (i < sorted.length) start = prev = sorted[i];
+      }
+    }
+    return parts.join(", ");
+  }
+
+  function buildMergedCatalog(booksList) {
+    if (!booksList.length) return null;
+    const ordered = [...new Set(booksList)].sort((a, b) => {
+      const ia = cycles.indexOf(a),
+        ib = cycles.indexOf(b);
+      return (ia >= 0 ? ia : 999) - (ib >= 0 ? ib : 999);
+    });
+    const isMulti = ordered.length > 1;
+    const title = !isMulti
+      ? ordered[0].title
+      : ordered.length === cycles.length && activeSeries
+        ? `${activeSeries} (${ordered.length} vols)`
+        : `${ordered[0].title} + ${ordered.length - 1} more`;
+
+    const byName = new Map();
+    for (const b of ordered) {
+      const bookIdx = cycles.indexOf(b);
+      const bookNum = bookIdx >= 0 ? bookIdx + 1 : 1;
+      for (const r of b.routes) {
+        if (!byName.has(r.name)) byName.set(r.name, []);
+        byName.get(r.name).push({ book: b, bookIdx, bookNum, route: r });
+      }
+    }
+
+    const mergedRoutes = [];
+    for (const [name, apps] of byName) {
+      const stops = [];
+      const stopBooks = [];
+      const segments = [];
+      const memberSet = new Set();
+      let hasMembers = false;
+
+      for (const { book: b, bookIdx, bookNum, route: r } of apps) {
+        if (Array.isArray(r.members)) {
+          hasMembers = true;
+          for (const m of r.members) memberSet.add(m);
+        }
+        const stopEntries = [];
+        for (let si = 0; si < r.stops.length; si++) {
+          const s = r.stops[si];
+          if (si === 0 && stops.length > 0 && stops[stops.length - 1] === s) {
+            stopEntries.push({ name: s, globalIdx: stops.length - 1, continued: true });
+          } else {
+            const gIdx = stops.length;
+            stops.push(s);
+            stopBooks.push(b);
+            stopEntries.push({ name: s, globalIdx: gIdx, continued: false });
+          }
+        }
+        segments.push({
+          book: b,
+          bookIdx,
+          bookNum,
+          time: r.time || "",
+          note: r.note || "",
+          refs: r.refs || [],
+          sources: b.sources || [],
+          limits: b.limits || "",
+          members: r.members,
+          stopEntries,
+        });
+      }
+
+      const single = apps.length === 1;
+      mergedRoutes.push({
+        name,
+        stops,
+        time: single ? apps[0].route.time || "" : "",
+        note: single ? apps[0].route.note || "" : "",
+        refs: single ? apps[0].route.refs || [] : [],
+        ...(hasMembers ? { members: [...memberSet] } : {}),
+        _books: apps.map((a) => a.book),
+        _bookNums: apps.map((a) => a.bookNum),
+        _segments: segments,
+        _stopBooks: stopBooks,
+        _isMultiBook: apps.length > 1,
+      });
+    }
+
+    return {
+      title,
+      books: ordered,
+      isMulti,
+      routes: mergedRoutes,
+    };
+  }
+
+  function renderBooks() {
+    const booksEl = $("books");
+    const prevScroll = booksEl.scrollTop;
+    const selSet = new Set(selectedBooks);
+    const total = cycles.length;
+    const selCount = selectedBooks.length;
+
+    const countEl = $("bookCount");
+    countEl.classList.toggle("active", selCount > 0);
+    if (!total) countEl.textContent = "";
+    else if (!selCount) countEl.textContent = count(total, "vol", "vols");
+    else if (total === 1) countEl.textContent = "Active";
+    else countEl.textContent = `${selCount} of ${total}`;
+
+    $("booksAll").hidden = total < 2 || selCount === total;
+    $("clear").hidden = selCount === 0;
+    const canCollapse = total > 4 && selCount > 0;
+    if (!canCollapse) booksCollapsed = false;
+    $("booksCollapse").hidden = !canCollapse;
+    $("booksCollapse").textContent = booksCollapsed ? "Edit" : "Hide";
+    $("booksCollapse").setAttribute("aria-expanded", String(!booksCollapsed));
+
+    $("booksPanel").hidden = booksCollapsed;
+    const sumEl = $("booksSummary");
+    sumEl.hidden = !booksCollapsed;
+    if (booksCollapsed) {
+      const shown = selectedBooks.slice(0, 5);
+      const extra = selectedBooks.length - shown.length;
+      sumEl.innerHTML =
+        shown
+          .map((b) => {
+            const bi = cycles.indexOf(b);
+            return `<span class="vol-chip"><b>${bi + 1}</b><span>${esc(b.title)}</span><button type="button" data-vol-remove="${bi}" aria-label="Remove ${esc(b.title)}" title="Remove ${esc(b.title)}"><svg><use href="#cross"/></svg></button></span>`;
+          })
+          .join("") + (extra > 0 ? `<span class="vol-chip"><span>+${extra} more</span></span>` : "");
+    } else {
+      sumEl.innerHTML = "";
+    }
+
+    $("bookFilterWrap").hidden = total <= 8;
+    const q = fold(bookQuery);
+    const padNum = total >= 10;
+    const rows = [];
+    for (let i = 0; i < total; i++) {
+      const b = cycles[i];
+      if (q && !fold(b.title).includes(q) && !String(i + 1).includes(q)) continue;
+      const isSel = selSet.has(b);
+      const numStr = padNum ? String(i + 1).padStart(2, "0") : String(i + 1);
+      const checkBtn =
+        total > 1
+          ? `<button type="button" class="vol-check" role="checkbox" aria-checked="${isSel}" data-book-toggle="${i}" aria-label="${isSel ? "Remove" : "Combine"} ${esc(b.title)}" title="${isSel ? "Uncheck volume" : "Add volume to multi-book selection"}"><span class="vol-box" aria-hidden="true"><svg><use href="#check"/></svg></span></button>`
+          : "";
+      rows.push(`<div class="vol-row${isSel ? " selected" : ""}${total === 1 ? " solo" : ""}" data-book-idx="${i}">
+        ${checkBtn}
+        <button type="button" class="vol-pick" data-book-pick="${i}" aria-pressed="${isSel}" title="${esc(b.title)}">
+          <span class="vol-num">${numStr}</span>
+          <span class="vol-title">${esc(b.title)}</span>
+          <span class="vol-routes">${b.routes.length}</span>
+        </button>
+      </div>`);
+    }
+    booksEl.innerHTML = rows.join("") || '<div class="roster-empty">No matching volumes.</div>';
+    booksEl.scrollTop = prevScroll;
+
+    const hint = $("volHint");
+    if (total <= 1) {
+      hint.hidden = true;
+    } else if (selCount >= 2) {
+      const ranges = formatIndexRanges(selectedBooks.map((b) => cycles.indexOf(b)));
+      hint.hidden = false;
+      hint.className = "vol-hint multi";
+      hint.textContent = `Combining ${selCount} volumes (${ranges}) chronologically`;
+    } else {
+      hint.hidden = false;
+      hint.className = "vol-hint";
+      hint.textContent = "Click title to browse solo · check boxes to combine";
+    }
+  }
 
   function assignColors() {
     if (!data || !style) return;
@@ -1395,9 +1778,9 @@
   }
 
   function renderRoster() {
-    if (!book) return;
+    if (!mergedCatalog) return;
     const q = fold(rosterQuery);
-    const filtered = book.routes
+    const filtered = mergedCatalog.routes
       .filter((r) => {
         if (kind === "people" && r.members) return false;
         if (kind === "groups" && !r.members) return false;
@@ -1406,7 +1789,7 @@
       })
       .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
-    $("rosterCount").textContent = filtered.length + " of " + book.routes.length;
+    $("rosterCount").textContent = filtered.length + " of " + mergedCatalog.routes.length;
     const activeNames = new Set(routes.map((r) => r.name));
     $("roster").innerHTML =
       filtered
@@ -1414,13 +1797,19 @@
           const isAdded = activeNames.has(r.name);
           const isGroup = Array.isArray(r.members);
           const meta = r.stops.length === 1 ? "1 pin" : r.stops.length + " stops";
+          const volBadge = mergedCatalog.isMulti
+            ? r._books.length > 1
+              ? `<span class="roster-vols">${r._books.length} vols</span>`
+              : `<span class="roster-bk">Bk ${r._bookNums[0]}</span>`
+            : "";
           return `<div class="roster-item${isAdded ? " selected" : ""}">
-            <button class="roster-pick" data-pick="${esc(r.name)}" title="Show ${esc(r.name)}">
+            <button type="button" class="roster-pick" data-pick="${esc(r.name)}" title="Show ${esc(r.name)}">
               <strong>${esc(r.name)}</strong>
               ${isGroup ? `<span class="roster-badge">${r.members.length ? r.members.length + " grp" : "group"}</span>` : ""}
+              ${volBadge}
               <small>${meta}</small>
             </button>
-            <button class="roster-add${isAdded ? " added" : ""}" data-toggle="${esc(r.name)}" title="${isAdded ? "Remove from overlay" : "Overlay on map (up to 8)"}">${isAdded ? "✓" : "+"}</button>
+            <button type="button" class="roster-add${isAdded ? " added" : ""}" data-toggle="${esc(r.name)}" title="${isAdded ? "Remove from overlay" : "Overlay on map (up to 8)"}">${isAdded ? "✓" : "+"}</button>
           </div>`;
         })
         .join("") || '<div class="roster-empty">No matching travelers or groups.</div>';
@@ -1429,7 +1818,7 @@
   function renderActiveTray() {
     const has = routes.length > 0;
     $("activeTray").hidden = !has;
-    $("activeCount").textContent = has ? `(${routes.length}/${MAX_ROUTES})` : "";
+    $("activeCount").textContent = has ? `${routes.length}/${MAX_ROUTES}` : "";
     if (!has) return;
     const c = data.styles[style];
     $("routeChips").innerHTML = routes
@@ -1439,30 +1828,31 @@
         const isExp = expandedGroup === r.name;
         return `<div class="route-chip${i === activeRoute ? " active" : ""}${r.hidden ? " muted" : ""}" style="--route:${esc(col)}">
           <span class="chip-swatch"></span>
-          <button class="chip-name" data-focus-route="${i}" title="Make active route">${esc(r.name)}</button>
+          <button type="button" class="chip-name" data-focus-route="${i}" title="Make active route">${esc(r.name)}</button>
           ${r.isTrunk ? '<span class="chip-tag">trunk</span>' : ""}
-          ${canExpand ? `<button class="chip-act${isExp ? " expanded" : ""}" data-expand="${esc(r.name)}" title="${isExp ? "Collapse group members" : "Expand group into member branches"}"><svg><use href="#branch"/></svg></button>` : ""}
-          <button class="chip-act" data-mute="${i}" title="${r.hidden ? "Show route" : "Hide route"}"><svg><use href="#eye"/></svg></button>
-          <button class="chip-act" data-remove="${i}" title="Remove route"><svg><use href="#cross"/></svg></button>
+          ${canExpand ? `<button type="button" class="chip-act${isExp ? " expanded" : ""}" data-expand="${esc(r.name)}" title="${isExp ? "Collapse group members" : "Expand group into member branches"}"><svg><use href="#branch"/></svg></button>` : ""}
+          <button type="button" class="chip-act" data-mute="${i}" title="${r.hidden ? "Show route" : "Hide route"}"><svg><use href="#eye"/></svg></button>
+          <button type="button" class="chip-act" data-remove="${i}" title="Remove route"><svg><use href="#cross"/></svg></button>
         </div>`;
       })
       .join("");
   }
 
   function expandGroup(groupName) {
+    if (!mergedCatalog) return;
     if (expandedGroup === groupName) {
       // Collapse back to the group trunk only
       expandedGroup = null;
-      const trunk = book.routes.find((r) => r.name === groupName);
+      const trunk = mergedCatalog.routes.find((r) => r.name === groupName);
       routes = trunk ? [{ ...trunk }] : [];
       refresh();
       return;
     }
-    const grp = book.routes.find((r) => r.name === groupName);
+    const grp = mergedCatalog.routes.find((r) => r.name === groupName);
     if (!grp?.members?.length) return;
     expandedGroup = groupName;
     const memberRoutes = grp.members
-      .map((m) => book.routes.find((r) => r.name === m))
+      .map((m) => mergedCatalog.routes.find((r) => r.name === m))
       .filter(Boolean)
       .slice(0, MAX_ROUTES - 1)
       .map((m) => ({ ...m, isBranch: true, parentGroup: groupName }));
@@ -1471,35 +1861,49 @@
     refresh();
   }
 
-  function setBook(next) {
+  function setBooks(nextList) {
     stopPlayback();
     const keepNames = routes.length ? routes.map((r) => r.name) : previousName ? [previousName] : [];
-    kind = "all";
-    rosterQuery = "";
-    if ($("rosterFilter")) $("rosterFilter").value = "";
+    const prevActiveName = routes[activeRoute]?.name || "";
     expandedGroup = null;
-    book = next;
-    const lookup = (name) => book.routes.find((r) => r.name === name);
-    if (book) {
-      const kept = keepNames.map(lookup).filter(Boolean).slice(0, MAX_ROUTES);
-      routes = (kept.length ? kept : [book.routes[0]]).map((r) => ({ ...r }));
-    } else {
-      routes = [];
-    }
-    if ($("volume")) $("volume").value = book ? cycles.indexOf(book) : "";
-    else {
-      for (const [i, button] of [...$("books").children].entries()) {
-        button.setAttribute("aria-pressed", cycles[i] === book);
+    selectedBooks = [...new Set((nextList || []).filter(Boolean))].sort((a, b) => cycles.indexOf(a) - cycles.indexOf(b));
+    mergedCatalog = buildMergedCatalog(selectedBooks);
+
+    if (mergedCatalog) {
+      const hasGroups = mergedCatalog.routes.some((r) => r.members);
+      const hasPeople = mergedCatalog.routes.some((r) => !r.members);
+      if ((kind === "groups" && !hasGroups) || (kind === "people" && !hasPeople)) kind = "all";
+      if (!keepNames.length) {
+        rosterQuery = "";
+        if ($("rosterFilter")) $("rosterFilter").value = "";
       }
+      const lookup = (name) => mergedCatalog.routes.find((r) => r.name === name);
+      const kept = [...new Set(keepNames)].map(lookup).filter(Boolean).slice(0, MAX_ROUTES);
+      routes = (kept.length ? kept : [mergedCatalog.routes[0]]).map((r) => ({ ...r }));
+      const nextActiveIdx = routes.findIndex((r) => r.name === prevActiveName);
+      activeRoute = nextActiveIdx >= 0 ? nextActiveIdx : 0;
+    } else {
+      kind = "all";
+      rosterQuery = "";
+      if ($("rosterFilter")) $("rosterFilter").value = "";
+      routes = [];
+      activeRoute = 0;
     }
-    $("picker").hidden = $("record").hidden = $("clear").hidden = !book;
-    $("warning").hidden = !!book;
-    $("limits").innerHTML = book?.limits ? "<h4>" + esc(book.title) + "</h4><p>" + esc(book.limits) + "</p>" : "";
-    if (book) {
-      $("types").hidden = !book.routes.some((r) => r.members) || !book.routes.some((r) => !r.members);
+
+    $("picker").hidden = $("record").hidden = !mergedCatalog;
+    $("warning").hidden = !!mergedCatalog;
+    $("limits").innerHTML = selectedBooks
+      .filter((b) => b.limits)
+      .map((b) => "<h4>" + esc(b.title) + "</h4><p>" + esc(b.limits) + "</p>")
+      .join("");
+    if (mergedCatalog) {
+      $("types").hidden = !mergedCatalog.routes.some((r) => r.members) || !mergedCatalog.routes.some((r) => !r.members);
     }
+    renderBooks();
     refresh();
   }
+
+  const setBook = (next) => setBooks(next ? [next] : []);
 
   function renderFollow() {
     const primary = routes[activeRoute] || routes[0];
@@ -1533,13 +1937,14 @@
       groups.get(heading).push(m);
     }
     const showHeads = groups.size > 1;
+    const selSet = new Set(selectedBooks);
     let body = "";
     for (const [heading, list] of groups) {
       if (showHeads) body += `<div class="follow-series">${esc(heading)}</div>`;
       body += list
         .map(
           (m) =>
-            `<button data-map-id="${esc(m.mapItem.id)}" data-book-idx="${m.bookIdx}" aria-pressed="${m.mapItem.id === data.id && m.book === book}">${esc(m.book.title)}</button>`,
+            `<button type="button" data-map-id="${esc(m.mapItem.id)}" data-book-idx="${m.bookIdx}" aria-pressed="${m.mapItem.id === data.id && selSet.has(m.book)}">${esc(m.book.title)}</button>`,
         )
         .join("");
     }
@@ -1554,7 +1959,9 @@
     if (routes[0]) previousName = routes[0].name;
     assignColors();
     for (const b of $("types").children) b.setAttribute("aria-pressed", b.dataset.kind === kind);
-    $("area").value = "";
+    activeRegion = "";
+    syncRegionsButton();
+    renderRegionsMenu();
     renderRoster();
     renderActiveTray();
     renderFollow();
@@ -1571,31 +1978,80 @@
     const c = data.styles[style];
     const names = trips.keys(routes);
     const multi = routes.length > 1;
+    const catalogRoutes = mergedCatalog?.routes || [];
 
     $("legend").innerHTML = routes
       .map((r, i) => {
         const col = r.color || trips.color(i, c);
-        return `<button class="legend-item${i === activeRoute ? " active" : ""}" data-legend="${i}" style="--route:${esc(col)}">${esc(r.name)}</button>`;
+        return `<button type="button" class="legend-item${i === activeRoute ? " active" : ""}" data-legend="${i}" style="--route:${esc(col)}">${esc(r.name)}</button>`;
       })
       .join("");
+
+    const renderStopBtn = (routeIdx, stopName, globalIdx, continued = false) => {
+      const approx = trips.estimated(data, stopName);
+      const badgeText = multi ? trips.letter(names.indexOf(stopName)) : String(globalIdx + 1);
+      const isSel = activeRoute === routeIdx && current === globalIdx && !continued;
+      return `<button type="button" data-route="${routeIdx}" data-index="${globalIdx}"${continued ? ' data-cont="1"' : ""} class="${isSel ? "selected" : ""}">
+        <b class="${approx ? "approx" : ""}">${badgeText}</b><span>${esc(stopName)}</span>${continued ? '<em class="cont-tag">cont.</em>' : ""}${approx ? "<small>est.</small>" : ""}</button>`;
+    };
 
     $("record").innerHTML = routes
       .map((r, i) => {
         const col = r.color || trips.color(i, c);
-        const stops = r.stops
-          .map((s, j) => {
-            const approx = trips.estimated(data, s);
-            const badgeText = multi ? trips.letter(names.indexOf(s)) : String(j + 1);
-            return `<button data-route="${i}" data-index="${j}" class="${activeRoute === i && current === j ? "selected" : ""}">
-              <b class="${approx ? "approx" : ""}">${badgeText}</b><span>${esc(s)}</span>${approx ? "<small>est.</small>" : ""}</button>`;
-          })
-          .join("");
-        const refs = (r.refs || []).map((idx) => link(book.sources[idx], idx)).join("");
-        const limits = book?.limits ? `<p>${esc(book.limits)}</p>` : "";
         const isGroup = Array.isArray(r.members);
+        const membersHtml = r.members?.length
+          ? `<div class="members">${r.members.map((n) => (catalogRoutes.some((t) => t.name === n) ? `<button type="button" data-member="${esc(n)}" title="Overlay ${esc(n)}">${esc(n)}</button>` : esc(n))).join("")}</div>`
+          : "";
+        const segs = r._segments || [];
+
+        if (segs.length > 1) {
+          const segHtml = segs
+            .map((seg) => {
+              const segStops = seg.stopEntries
+                .map((st) => renderStopBtn(i, st.name, st.globalIdx, st.continued))
+                .join("");
+              const refs = (seg.refs || []).map((idx) => (seg.sources[idx] ? link(seg.sources[idx], idx) : "")).join("");
+              const limits = seg.limits ? `<p>${esc(seg.limits)}</p>` : "";
+              return `<div class="book-seg">
+                <div class="book-seg-head">
+                  <span class="book-seg-num">${seg.bookNum}</span>
+                  <h4>${esc(seg.book.title)}</h4>
+                  ${seg.time ? `<span class="book-seg-time">${esc(seg.time)}</span>` : ""}
+                </div>
+                ${seg.note ? `<p>${esc(seg.note)}</p>` : ""}
+                <div class="stops">${segStops}</div>
+                ${limits || refs ? `<details><summary>Sources &amp; coverage</summary>${limits}${refs}</details>` : ""}
+              </div>`;
+            })
+            .join("");
+
+          return `<article class="entry" style="--route:${esc(col)}">
+            <div class="entry-head">
+              <span class="line"></span>
+              <h3>${esc(r.name)}</h3>
+              ${isGroup && !r.members.length ? '<span class="roster-badge">group</span>' : ""}
+              <span class="entry-vols">${segs.length} vols</span>
+            </div>
+            ${membersHtml}
+            <p class="muted-meta">${r.stops.length > 1 ? r.stops.length + " stops · " + (r.stops.length - 1) + " legs" : "One documented location"} across ${segs.length} volumes</p>
+            ${segHtml}
+          </article>`;
+        }
+
+        const seg = segs[0];
+        const stops = r.stops.map((s, j) => renderStopBtn(i, s, j, false)).join("");
+        const sources = seg?.sources || [];
+        const refs = (seg?.refs || r.refs || []).map((idx) => (sources[idx] ? link(sources[idx], idx) : "")).join("");
+        const limits = seg?.limits ? `<p>${esc(seg.limits)}</p>` : "";
+        const singleBookTag =
+          mergedCatalog?.isMulti && seg
+            ? `<div class="entry-book-tag"><span>Bk ${seg.bookNum} · ${esc(seg.book.title)}</span></div>`
+            : "";
+
         return `<article class="entry" style="--route:${esc(col)}">
           <div class="entry-head"><span class="line"></span><h3>${esc(r.name)}</h3>${isGroup && !r.members.length ? '<span class="roster-badge">group</span>' : ""}</div>
-          ${r.members?.length ? `<div class="members">${r.members.map((n) => (book.routes.some((t) => t.name === n) ? `<button data-member="${esc(n)}" title="Overlay ${esc(n)}">${esc(n)}</button>` : esc(n))).join("")}</div>` : ""}
+          ${singleBookTag}
+          ${membersHtml}
           ${r.time ? `<p class="time-note">${esc(r.time)}</p>` : ""}
           ${r.note ? `<p>${esc(r.note)}</p>` : ""}
           <p class="muted-meta">${r.stops.length > 1 ? r.stops.length + " stops · " + (r.stops.length - 1) + " legs" : "One documented location"}</p>
@@ -1623,9 +2079,21 @@
       current < 0
         ? (routes.length > 1 ? route.name + " · " : "") + "All " + route.stops.length + " stops"
         : (routes.length > 1 ? route.name + " · " : "") + "Stop " + (current + 1) + " of " + route.stops.length;
-    $("place").textContent = current < 0 ? "Full route" : route.stops[current];
-    $("record").querySelector(".selected")?.classList.remove("selected");
-    $("record").querySelector(`[data-route="${activeRoute}"][data-index="${current}"]`)?.classList.add("selected");
+    if (current < 0) {
+      $("place").textContent = route._isMultiBook ? `${route._books.length} volumes · Full route` : "Full route";
+    } else {
+      const stopBook = mergedCatalog?.isMulti ? route._stopBooks?.[current] : null;
+      if (stopBook) {
+        $("place").innerHTML = `${esc(route.stops[current])} <span class="place-book">· ${esc(stopBook.title)}</span>`;
+      } else {
+        $("place").textContent = route.stops[current];
+      }
+    }
+    for (const el of $("record").querySelectorAll(".selected")) el.classList.remove("selected");
+    const targetBtn =
+      $("record").querySelector(`[data-route="${activeRoute}"][data-index="${current}"]:not([data-cont])`) ||
+      $("record").querySelector(`[data-route="${activeRoute}"][data-index="${current}"]`);
+    targetBtn?.classList.add("selected");
   }
 
   function clampBoxToWorldAndPanel(box, pt) {
@@ -1670,7 +2138,7 @@
     progress();
   }
 
-  // Event wiring for drawer, roster, chips, follow, playback
+  // Event wiring for drawer, volumes, roster, chips, follow, playback
   $("drawerClose").onclick = () => {
     drawer.classList.add("collapsed");
     $("drawerToggle").hidden = false;
@@ -1681,7 +2149,65 @@
     $("drawerToggle").hidden = true;
     fit(focused, true);
   };
-  $("clear").onclick = () => setBook(null);
+  $("books").onclick = (e) => {
+    const tog = e.target.closest("[data-book-toggle]");
+    if (tog) {
+      const idx = +tog.dataset.bookToggle;
+      const target = cycles[idx];
+      if (!target) return;
+      lastPickedBookIdx = idx;
+      const next = selectedBooks.includes(target)
+        ? selectedBooks.filter((b) => b !== target)
+        : [...selectedBooks, target];
+      setBooks(next);
+      return;
+    }
+    const pick = e.target.closest("[data-book-pick]");
+    if (pick) {
+      const idx = +pick.dataset.bookPick;
+      const target = cycles[idx];
+      if (!target) return;
+      if (e.shiftKey && lastPickedBookIdx >= 0 && cycles.length > 1) {
+        const lo = Math.min(lastPickedBookIdx, idx),
+          hi = Math.max(lastPickedBookIdx, idx);
+        const range = cycles.slice(lo, hi + 1);
+        setBooks([...selectedBooks, ...range]);
+      } else if ((e.metaKey || e.ctrlKey) && cycles.length > 1) {
+        const next = selectedBooks.includes(target)
+          ? selectedBooks.filter((b) => b !== target)
+          : [...selectedBooks, target];
+        setBooks(next);
+      } else if (selectedBooks.length === 1 && selectedBooks[0] === target) {
+        setBooks([]);
+      } else {
+        setBooks([target]);
+      }
+      lastPickedBookIdx = idx;
+    }
+  };
+  $("booksAll").onclick = () => setBooks([...cycles]);
+  $("clear").onclick = () => {
+    booksCollapsed = false;
+    setBooks([]);
+  };
+  $("booksCollapse").onclick = () => {
+    booksCollapsed = !booksCollapsed;
+    renderBooks();
+  };
+  $("booksSummary").onclick = (e) => {
+    const rem = e.target.closest("[data-vol-remove]");
+    if (rem) {
+      const target = cycles[+rem.dataset.volRemove];
+      setBooks(selectedBooks.filter((b) => b !== target));
+      return;
+    }
+    booksCollapsed = false;
+    renderBooks();
+  };
+  $("bookFilter").oninput = () => {
+    bookQuery = $("bookFilter").value;
+    renderBooks();
+  };
   $("clearRoutes").onclick = () => {
     routes = [];
     expandedGroup = null;
@@ -1698,9 +2224,10 @@
     renderRoster();
   };
   $("roster").onclick = (e) => {
+    if (!mergedCatalog) return;
     const pick = e.target.closest("[data-pick]")?.dataset.pick;
     if (pick) {
-      const next = book.routes.find((r) => r.name === pick);
+      const next = mergedCatalog.routes.find((r) => r.name === pick);
       if (!next) return;
       expandedGroup = null;
       if (e.shiftKey && routes.length < MAX_ROUTES && !routes.some((r) => r.name === pick)) {
@@ -1720,7 +2247,7 @@
         routes.splice(idx, 1);
         if (expandedGroup === tog) expandedGroup = null;
       } else if (routes.length < MAX_ROUTES) {
-        const next = book.routes.find((r) => r.name === tog);
+        const next = mergedCatalog.routes.find((r) => r.name === tog);
         if (next) {
           routes.push({ ...next });
           activeRoute = routes.length - 1;
@@ -1774,6 +2301,11 @@
       selectMap(targetMap, targetBook.series, targetBook.title);
     } else if (!cycles.includes(targetBook)) {
       selectSeries(targetBook.series, targetBook.title);
+    } else if (e.shiftKey || e.metaKey || e.ctrlKey) {
+      const next = selectedBooks.includes(targetBook)
+        ? selectedBooks.filter((b) => b !== targetBook)
+        : [...selectedBooks, targetBook];
+      setBooks(next);
     } else {
       setBook(targetBook);
     }
@@ -1782,8 +2314,8 @@
 
   $("record").onclick = (e) => {
     const member = e.target.closest("[data-member]")?.dataset.member;
-    if (member) {
-      const next = book.routes.find((r) => r.name === member);
+    if (member && mergedCatalog) {
+      const next = mergedCatalog.routes.find((r) => r.name === member);
       if (!next) return;
       const existing = routes.findIndex((r) => r.name === member);
       if (existing >= 0) {
@@ -1847,7 +2379,9 @@
   };
   $("whole").onclick = () => {
     stopPlayback();
-    $("area").value = "";
+    activeRegion = "";
+    syncRegionsButton();
+    renderRegionsMenu();
     frame = trips.bounds(data, routes);
     showStop(-1, true);
   };
@@ -2136,13 +2670,25 @@
     schedule(true);
   }
 
+  function hasOpenPopover() {
+    return !$("regionsMenu").hidden || !$("layersMenu").hidden || !$("key").hidden;
+  }
+
   function closePopovers(returnFocus = false) {
-    const wasLayers = !$("layersMenu").hidden;
+    const opener = !$("regionsMenu").hidden
+      ? $("regionsBtn")
+      : !$("layersMenu").hidden
+        ? $("layersBtn")
+        : !$("key").hidden
+          ? $("keyToggle")
+          : null;
+    $("regionsMenu").hidden = true;
     $("layersMenu").hidden = true;
     $("key").hidden = true;
+    $("regionsBtn").setAttribute("aria-expanded", "false");
     $("layersBtn").setAttribute("aria-expanded", "false");
     $("keyToggle").setAttribute("aria-expanded", "false");
-    if (returnFocus && wasLayers) $("layersBtn").focus();
+    if (returnFocus && opener) opener.focus();
   }
 
   function togglePopover(btn, menu) {
@@ -2202,7 +2748,8 @@
           if (current >= 0 && !syncAll && i === activeRoute && j > current) return "";
           const col = r.color || trips.color(i, c);
           const extra = stop !== name ? ` (${stop})` : "";
-          return `<button data-route="${i}" data-index="${j}" style="--route:${esc(col)}"><span class="vdot"></span><span>${esc(r.name)} · Stop ${j + 1}${esc(extra)}</span></button>`;
+          const bkNote = mergedCatalog?.isMulti && r._stopBooks?.[j] ? ` · ${r._stopBooks[j].title}` : "";
+          return `<button type="button" data-route="${i}" data-index="${j}" style="--route:${esc(col)}"><span class="vdot"></span><span>${esc(r.name)} · Stop ${j + 1}${esc(extra)}${esc(bkNote)}</span></button>`;
         }),
       )
       .join("");
@@ -2297,6 +2844,7 @@
     if (e.button !== 0 || pointers.size >= 2) return;
     anim = null;
     cancelDeferredRender();
+    if (hasOpenPopover()) closePopovers(false);
     $("callout").hidden = true;
     $("tooltip").hidden = true;
     const p = localPtr(e);
@@ -2365,6 +2913,13 @@
     "wheel",
     (e) => {
       e.preventDefault();
+      wheelActive = true;
+      if (wheelTimer) clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(() => {
+        wheelTimer = 0;
+        wheelActive = false;
+        if (!anim && !pointers.size && !main.hidden) queueSettledPasses(false);
+      }, 140);
       const p = localPtr(e);
       zoom(Math.exp(clamp(-e.deltaY * (e.deltaMode ? 0.04 : 0.0022), -0.8, 0.8)), p.x, p.y);
     },
@@ -2372,7 +2927,10 @@
   );
   $("in").onclick = () => zoom(1.5);
   $("out").onclick = () => zoom(1 / 1.5);
-  $("reset").onclick = () => fit(frame, true);
+  $("reset").onclick = () => {
+    if (activeRegion) setRegion("", { fitView: true, close: false });
+    else fit(frame, true);
+  };
 
   // Global keyboard shortcuts
   window.addEventListener("keydown", (e) => {
@@ -2380,7 +2938,7 @@
       e.preventDefault();
       return find();
     }
-    if (e.key === "Escape" && !document.querySelector("dialog[open]") && (!$("layersMenu").hidden || !$("key").hidden)) {
+    if (e.key === "Escape" && !document.querySelector("dialog[open]") && hasOpenPopover()) {
       e.preventDefault();
       return closePopovers(true);
     }
@@ -2417,10 +2975,13 @@
       "=": () => zoom(1.5),
       "-": () => zoom(1 / 1.5),
       Escape: () => {
-        if (!$("layersMenu").hidden || !$("key").hidden) closePopovers(true);
+        if (hasOpenPopover()) closePopovers(true);
         else $("callout").hidden = true;
       },
-      Home: () => fit(frame, true),
+      Home: () => {
+        if (activeRegion) setRegion("", { fitView: true, close: false });
+        else fit(frame, true);
+      },
     }[e.key];
     if (f) {
       e.preventDefault();
@@ -2439,18 +3000,84 @@
   });
   observer.observe(view);
 
+  let dprMedia = null;
+  function onDprChange() {
+    watchDevicePixelRatio();
+    if (!main.hidden && data) {
+      updateViewMetrics();
+      schedule(true);
+    } else if (!$("library").hidden) {
+      clearSpotlightCache();
+      if (spotlightShelf) renderSpotlight(spotlightShelf, spotlightStyle);
+      if (resumeThumbPump) resumeThumbPump();
+    }
+  }
+  function watchDevicePixelRatio() {
+    if (typeof window.matchMedia !== "function") return;
+    const cur = window.devicePixelRatio || 1;
+    if (dprMedia && watchedDpr === cur) return;
+    if (dprMedia && typeof dprMedia.removeEventListener === "function") {
+      try {
+        dprMedia.removeEventListener("change", onDprChange);
+      } catch {}
+    }
+    watchedDpr = cur;
+    dprMedia = window.matchMedia(`(resolution: ${cur}dppx)`);
+    if (dprMedia && typeof dprMedia.addEventListener === "function") {
+      dprMedia.addEventListener("change", onDprChange, { once: true });
+    }
+  }
+  watchDevicePixelRatio();
+  window.addEventListener("resize", () => {
+    const nextDpr = window.devicePixelRatio || 1;
+    if (Math.abs(nextDpr - lastSeenDpr) > 1e-3) {
+      onDprChange();
+    } else if (!$("library").hidden && spotlightShelf) {
+      renderSpotlight(spotlightShelf, spotlightStyle);
+    }
+  });
+  window.addEventListener("focus", () => {
+    if (Math.abs((window.devicePixelRatio || 1) - lastSeenDpr) > 1e-3) onDprChange();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && Math.abs((window.devicePixelRatio || 1) - lastSeenDpr) > 1e-3) onDprChange();
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      clearSpotlightCache();
+      if (!$("library").hidden && spotlightShelf) {
+        renderSpotlight(spotlightShelf, spotlightStyle);
+      }
+      if (!main.hidden && data) {
+        for (const cv of plateCache.values()) {
+          cv.width = 0;
+          cv.height = 0;
+        }
+        plateCache.clear();
+        plateKey = "";
+        sharpBox = null;
+        rendered.valid = false;
+        schedule(true);
+      }
+    });
+  }
+
   // ─────────────────────────── EXPORT DIALOG ───────────────────────────
-  $("guide").onclick = () => $("info").showModal();
+  $("guide").onclick = () => {
+    closePopovers(false);
+    $("info").showModal();
+  };
   document.querySelectorAll(".close").forEach((b) => (b.onclick = () => b.closest("dialog").close()));
   $("export").onclick = () => {
+    closePopovers(false);
     $("status").textContent = "";
     $("partial").hidden = current < 0;
     $("scope").value = "part";
-    $("description").textContent = [map.stylesFor(data)[style], book?.title, ...routes.map((r) => r.name)]
+    $("description").textContent = [map.stylesFor(data)[style], mergedCatalog?.title, ...routes.map((r) => r.name)]
       .filter(Boolean)
       .join(" · ");
     $("framing").innerHTML =
-      ($("area").value ? option("region", $("area").value) : "") +
+      (activeRegion ? option("region", activeRegion) : "") +
       (routes.length ? option("journey", "Full journey") : "") +
       option("world", $("regions").hidden ? "Full map" : "All regions") +
       option("view", "Current view");
@@ -2499,8 +3126,8 @@
       .filter((r) => !r.hidden)
       .map((r, i) => (partial && (syncAll || i === activeRoute) ? { ...r, stops: r.stops.slice(0, current + 1) } : r));
     const box = { region: frame, journey: trips.bounds(data, selected), world, view: crop() }[mode];
-    const subject = mode === "region" ? $("area").value : mode === "view" ? "Detail" : "";
-    const title = [book?.title, subject, partial ? "Stop " + (current + 1) : ""].filter(Boolean).join(" · ") || data.name;
+    const subject = mode === "region" ? activeRegion : mode === "view" ? "Detail" : "";
+    const title = [mergedCatalog?.title, subject, partial ? "Stop " + (current + 1) : ""].filter(Boolean).join(" · ") || data.name;
     const filename = [atlasData.title, title, ...selected.map((r) => r.name), map.stylesFor(data)[style]]
       .join("-")
       .toLowerCase()
@@ -2625,6 +3252,7 @@
   }
 
   function find() {
+    closePopovers(false);
     const inWorld = !main.hidden && data;
     filterTitle = inWorld ? data.title : "";
     $("findScope").hidden = !inWorld;
@@ -2673,8 +3301,7 @@
     const r = hit.r || (b && hit.routeName ? b.routes.find((x) => x.name === hit.routeName) : null);
     await openShelf(loaded, b?.series);
     if (hit.type === "Region") {
-      $("area").value = hit.label;
-      $("area").onchange();
+      setRegion(hit.label, { fitView: true, close: true });
     } else if (hit.type === "Landmark" || hit.type === "Detail") {
       const dEntry = data.places.details?.[hit.label];
       const pt = dEntry ? (Array.isArray(dEntry) ? dEntry.slice(0, 2) : dEntry.at) : trips.position(data, hit.label);
@@ -2686,6 +3313,7 @@
     } else if (b) {
       previousName = r?.name || "";
       setBook(b);
+      $("books").querySelector(".vol-row.selected")?.scrollIntoView({ block: "nearest" });
       if (hit.stop && r) {
         const si = r.stops.indexOf(hit.stop);
         if (si >= 0) showStop(si, true);

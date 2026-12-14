@@ -215,55 +215,105 @@ def alpine_detail(z, strength, rng, step):
     return z + strength * (0.49 - 0.92 * np.abs(streak) + 0.54 * streak) * step
 
 
-def terrain(data, rng):
-    def warp():
-        return 4.8 * noise(rng, 18) + 1.65 * noise(rng, 6.5) + 0.5 * noise(rng, 3)
+def soft_biome_mask(polygons, rng, feather=18.0):
+    """Compute a smoothly feathered, noise-eroded [0, 1] mask for biome polygons."""
+    if not polygons:
+        return None
+    inside = polygon_distance(polygons, fill_inside=1)
+    outside = polygon_distance(polygons, fill_inside=0)
+    if inside is None or outside is None:
+        return None
+    sd = inside - outside
+    erode = 10.5 * noise(rng, 42) + 4.5 * noise(rng, 16) + 1.7 * noise(rng, 6)
+    return np.clip(0.5 + 0.5 * np.tanh((sd + erode) / feather), 0.0, 1.0).astype(np.float32)
 
-    # Vary the width, alignment and massif prominence smoothly along each range.
+
+def biome_fields(data, rng):
+    """Return optional feathered desert and marsh masks at map-unit resolution."""
+    deserts = soft_biome_mask(data.get("deserts", []), rng, feather=20.0)
+    marshes = soft_biome_mask(data.get("marshes", []), rng, feather=14.0)
+    return deserts, marshes
+
+
+def terrain(data, rng, biomes=None):
+    def warp():
+        return (
+            5.0 * noise(rng, 38)
+            + 3.8 * noise(rng, 16)
+            + 1.45 * noise(rng, 6.5)
+            + 0.45 * noise(rng, 2.8)
+        )
+
+    # Vary the width, alignment and massif prominence organically along each range.
     y, x = np.ogrid[:HEIGHT, :WIDTH]
     d = sample(distance(data.get("ridges", [])), y + PAD + warp(), x + PAD + warp())
-    width = np.clip(15.5 + noise(rng, 54) * 4.2 + noise(rng, 18) * 2.2, 8.5, 26.0)
-    # Blend broad foothill shoulders with a continuous alpine crest spine.
-    envelope = 0.56 * np.exp(-d / (width * 1.42)) + 0.44 * np.exp(-d / (width * 0.76))
-    # Weight broader octaves higher than fine noise to prevent string-of-beads peaks.
+    width = np.clip(16.0 + noise(rng, 64) * 5.2 + noise(rng, 22) * 3.0, 7.5, 30.0)
+    # Blend broad piedmont aprons, middle shoulders, and a crisp alpine spine.
+    envelope = (
+        0.28 * np.exp(-d / (width * 2.1))
+        + 0.42 * np.exp(-d / (width * 1.12))
+        + 0.30 * np.exp(-d / (width * 0.56))
+    )
+    # Weight broader octaves higher than fine noise to produce massifs & passes, not beads.
     uplift = np.clip(
-        9.0
-        + noise(rng, 56) * 1.85
-        + noise(rng, 24) * 1.35
-        + noise(rng, 11) * 0.72
-        + noise(rng, 5.5) * 0.38,
-        4.0,
-        12.8,
+        9.1
+        + noise(rng, 72) * 2.15
+        + noise(rng, 30) * 1.45
+        + noise(rng, 13) * 0.78
+        + noise(rng, 5.5) * 0.40,
+        3.8,
+        13.0,
     )
     plains = (
-        0.85
-        + 0.35 * noise(rng, 135)
-        + 0.24 * noise(rng, 48)
-        + 0.14 * noise(rng, 17)
-        + 0.07 * noise(rng, 6)
+        0.88
+        + 0.40 * noise(rng, 155)
+        + 0.28 * noise(rng, 62)
+        + 0.16 * noise(rng, 22)
+        + 0.08 * noise(rng, 7.5)
     )
-    plains = np.maximum(plains, 0.1)
+    plains = np.maximum(plains, 0.08)
+
+    # Optional rolling hills, downs, escarpments & upland plateaus (non-alpine height).
+    hill_lines = data.get("hills", [])
+    hill_env = None
+    if hill_lines:
+        dh = sample(distance(hill_lines), y + PAD + warp() * 0.75, x + PAD + warp() * 0.75)
+        hw = np.clip(18.5 + noise(rng, 50) * 4.8 + noise(rng, 18) * 2.2, 10.0, 30.0)
+        hill_env = 0.58 * np.exp(-dh / (hw * 1.55)) + 0.42 * np.exp(-dh / (hw * 0.78))
+        hill_up = np.clip(2.65 + noise(rng, 38) * 0.78 + noise(rng, 14) * 0.42, 1.3, 3.9)
+        plains = plains + hill_env * hill_up
 
     # Smoothly taper coastal mountains and lowlands toward sea level so ranges near
     # shorelines ease into headlands instead of shearing off at the SVG clip path.
     shore = polygon_distance(data.get("coast", []), fill_inside=1)
     if shore is not None:
-        coast_mtn = 1.0 - 0.82 * np.exp(-((shore / 5.2) ** 2))
-        coast_plain = 1.0 - 0.58 * np.exp(-((shore / 14.0) ** 2))
+        coast_mtn = 1.0 - 0.84 * np.exp(-((shore / 5.8) ** 2))
+        coast_plain = 1.0 - 0.62 * np.exp(-((shore / 15.5) ** 2))
         envelope = envelope * coast_mtn
         plains = plains * coast_plain
 
     z = plains + envelope * uplift
 
+    # Subtle wind-carved dune & badland undulation in arid regions; flat alluvial basins in marshes.
+    desert_mask, marsh_mask = biomes if biomes is not None else (None, None)
+    if desert_mask is not None:
+        dunes = 0.22 * noise(rng, 28) + 0.12 * noise(rng, 9.5)
+        z = z + desert_mask * np.clip(1.0 - envelope * 1.4, 0.0, 1.0) * dunes
+    if marsh_mask is not None:
+        z = z * (1.0 - 0.56 * marsh_mask)
+
     # Lower and soften terrain around mapped river courses and lake basins.
     river = distance(data.get("rivers", []))[PAD:PAD + HEIGHT, PAD:PAD + WIDTH]
-    valley = 1.0 - 0.30 * np.exp(-river / 7.0) - 0.26 * np.exp(-river / 1.8)
+    valley = 1.0 - 0.22 * np.exp(-river / 13.0) - 0.22 * np.exp(-river / 5.2) - 0.24 * np.exp(-river / 1.8)
     lake = polygon_distance(data.get("lakes", []), fill_inside=0)
     if lake is not None:
-        valley = valley * (1.0 - 0.82 * np.exp(-((lake / 8.0) ** 2)))
+        valley = valley * (1.0 - 0.85 * np.exp(-((lake / 8.2) ** 2)))
 
     z *= valley
-    strength = (0.020 + 0.49 * envelope ** 0.62) * valley
+    hill_str = 0.16 * (hill_env ** 0.75) if hill_env is not None else 0.0
+    strength = (0.024 + 0.50 * (envelope ** 0.60) + hill_str) * valley
+    if marsh_mask is not None:
+        strength = strength * (1.0 - 0.65 * marsh_mask)
     for step in (4, 2, 1, 0.5):
         size = int(WIDTH / step), int(HEIGHT / step)
         z = alpine_detail(resize(z, size), resize(strength, size), rng, step)
@@ -323,16 +373,23 @@ def climate_fields(climate, rng):
     return cold.astype(np.float32), warm.astype(np.float32)
 
 
-def paint(z, strength, rng, climate="north", size=(WIDTH * SCALE, HEIGHT * SCALE)):
-    # Hypsometric colours from lush floodplains through dry foothills to alpine snow.
-    stops = [0, 0.55, 1.2, 2.1, 3.5, 5.0, 6.7, 7.6, 9.8, 11.0, 12.0]
+def paint(z, strength, rng, climate="north", size=(WIDTH * SCALE, HEIGHT * SCALE), biomes=None):
+    # Naturalistic Swiss-atlas hypsometric ramp from coastal floodplains to alpine snow.
+    stops = [0, 0.55, 1.25, 2.2, 3.6, 5.1, 6.8, 7.9, 9.8, 11.1, 12.2]
     colors = np.array([
-        [173, 201, 174], [189, 209, 178], [211, 218, 182], [231, 222, 182],
-        [221, 197, 156], [198, 169, 138], [166, 144, 131], [157, 149, 147],
-        [196, 195, 193], [233, 236, 234], [249, 251, 250],
+        [165, 198, 168], [184, 207, 173], [208, 217, 177], [231, 220, 178],
+        [218, 191, 150], [193, 162, 132], [163, 140, 127], [154, 146, 144],
+        [195, 195, 193], [234, 237, 235], [249, 251, 250],
+    ])
+    # Arid desert/badland hypsometric ramp (sun-baked ochre sand to rocky terracotta sierras, no Swiss snow).
+    arid_colors = np.array([
+        [232, 215, 176], [228, 206, 162], [222, 196, 149], [214, 183, 137],
+        [201, 166, 124], [183, 146, 111], [164, 130, 104], [152, 124, 106],
+        [166, 144, 130], [188, 172, 160], [212, 202, 194],
     ])
     ramp = np.linspace(0, stops[-1], 2048)
     palette = np.array([np.interp(ramp, stops, c) for c in colors.T], np.float32)
+    arid_palette = np.array([np.interp(ramp, stops, c) for c in arid_colors.T], np.float32)
     cold, warm = climate_fields(climate, rng)
 
     out_w, out_h = size
@@ -344,14 +401,21 @@ def paint(z, strength, rng, climate="north", size=(WIDTH * SCALE, HEIGHT * SCALE
     shade = resize(shadows(z), size)
     frost = resize(cold, size)
     subtrop = resize(warm, size)
+    desert_src, marsh_src = biomes if biomes is not None else (None, None)
+    desert_hi = resize(desert_src, size) if desert_src is not None else None
+    marsh_hi = resize(marsh_src, size) if marsh_src is not None else None
     image = Image.new("RGB", size)
 
-    # Classic Imhof Swiss shading: warm golden sunlight, cool slate-indigo shadows.
-    sun_rgb = (1.14, 1.04, 0.78)
-    shade_rgb = (1.14, 1.02, 0.74)
-    cast_rgb = (35.0, 28.0, 15.0)
+    # Classic Imhof Swiss shading: warm golden sunlight, cool slate-indigo shadows & valley haze.
+    sun_rgb = (1.16, 1.05, 0.78)
+    shade_rgb = (1.16, 1.03, 0.73)
+    cast_rgb = (36.0, 29.0, 15.0)
     polar_rgb = (218.0, 231.0, 232.0)
+    marsh_rgb = (149.0, 179.0, 149.0)
     warm_shift = (6.0, 4.5, -8.5)
+    contour_rgb = (-22.0, -25.0, -23.0)
+    # Secondary WNW fill vector prevents N-S ridges from going flat.
+    lx2, ly2, lz2 = 0.74, 0.36, 0.56
 
     # Extra rows on both sides of each strip keep surface normals continuous.
     for start in range(0, out_h, 256):
@@ -361,25 +425,54 @@ def paint(z, strength, rng, climate="north", size=(WIDTH * SCALE, HEIGHT * SCALE
         dy = gy[start - lo:end - lo] * scale_y
         dx = gx[start - lo:end - lo] * scale_x
         slope = dx * dx + dy * dy
-        direct = (LIGHT_X * dx + LIGHT_Y * dy + LIGHT_Z) / np.sqrt(1.0 + slope) - LIGHT_Z
-        sun = np.maximum(direct, 0.0) * 84.0
-        shadow_slope = np.minimum(direct, 0.0) * 84.0
+        inv_norm = 1.0 / np.sqrt(1.0 + slope)
+        direct1 = (LIGHT_X * dx + LIGHT_Y * dy + LIGHT_Z) * inv_norm - LIGHT_Z
+        direct2 = (lx2 * dx + ly2 * dy + lz2) * inv_norm - lz2
+        direct = 0.78 * direct1 + 0.22 * direct2
+        sun = np.maximum(direct, 0.0) * 88.0
+        shadow_slope = np.minimum(direct, 0.0) * 86.0
         cast = shade[start:end]
+
+        d_strip = desert_hi[start:end] if desert_hi is not None else None
+        m_strip = marsh_hi[start:end] if marsh_hi is not None else None
 
         # Lower the snow line toward polar latitudes, leaving steep rock faces exposed.
         snow = frost[start:end]
+        if d_strip is not None:
+            snow = snow * (1.0 - 0.85 * d_strip)
         lush = subtrop[start:end]
-        level = h[start:end] * (1.0 + 0.30 * snow) / (1.0 + 0.065 * slope)
+        elev = h[start:end]
+        level = elev * (1.0 + 0.30 * snow) / (1.0 + 0.065 * slope)
         index = np.clip(level * ((len(ramp) - 1) / stops[-1]), 0, len(ramp) - 1).astype(np.int32)
-        paper = rng.standard_normal(index.shape, dtype=np.float32) * 1.15
+        paper = rng.standard_normal(index.shape, dtype=np.float32) * 1.12
         # Suppress subtropical warmth on high alpine snow so summits stay clean white.
         lowland = np.clip(1.0 - level / 8.5, 0.0, 1.0) * lush
+
+        # Whisper-thin anti-aliased hypsometric contour lines on sloped hills & mountain flanks.
+        grad_mag = np.sqrt(slope)
+        c_step = 1.45
+        frac = np.abs(((elev / c_step) + 0.5) % 1.0 - 0.5) * c_step
+        px_dist = frac / np.maximum(grad_mag / max(scale_x, 0.5), 0.024)
+        c_gate = (
+            np.clip((grad_mag - 0.045) / 0.14, 0.0, 1.0)
+            * np.clip(1.0 - (grad_mag - 0.80) / 1.15, 0.0, 1.0)
+            * np.clip((elev - 0.70) / 0.50, 0.0, 1.0)
+        )
+        contour = np.clip(1.0 - px_dist / 1.05, 0.0, 1.0) * c_gate * 0.16
+
         rgb = np.empty(index.shape + (3,), np.uint8)
         for i in range(3):
             tone = palette[i, index]
+            if d_strip is not None:
+                arid_tone = arid_palette[i, index]
+                tone = tone + (arid_tone - tone) * d_strip
+            if m_strip is not None:
+                wet_w = m_strip * np.clip(1.0 - level / 3.5, 0.0, 1.0) * 0.72
+                tone = tone + (marsh_rgb[i] - tone) * wet_w
             tone += (polar_rgb[i] - tone) * 0.76 * snow
             tone += warm_shift[i] * lowland
-            tone += sun * sun_rgb[i] + shadow_slope * shade_rgb[i] - cast * cast_rgb[i] + paper
+            tone += sun * sun_rgb[i] + shadow_slope * shade_rgb[i] - cast * cast_rgb[i]
+            tone += contour * contour_rgb[i] + paper
             rgb[:, :, i] = np.clip(tone, 0, 255)
         image.paste(Image.fromarray(rgb), (0, start))
     return image
@@ -412,8 +505,9 @@ def main():
     rng = np.random.default_rng(2026)
     data = json.loads(args.data.read_bytes()) if args.data else json.load(sys.stdin.buffer)
     climate = data.get("climate", "north")
-    z, strength = terrain(data, rng)
-    image = paint(z, strength, rng, climate=climate, size=args.size or (WIDTH * SCALE, HEIGHT * SCALE))
+    biomes = biome_fields(data, rng)
+    z, strength = terrain(data, rng, biomes=biomes)
+    image = paint(z, strength, rng, climate=climate, size=args.size or (WIDTH * SCALE, HEIGHT * SCALE), biomes=biomes)
     target = args.output or sys.stdout.buffer
     if args.webp:
         image.save(target, "WEBP", quality=85, method=4)

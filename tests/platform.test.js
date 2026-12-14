@@ -753,3 +753,173 @@ test("prepareWorld cache survives shallow spreads, labels respect granular flags
   assert.equal(compiled.worlds[0].books[0].series, "Trilogy");
   assert.equal(compiled.worlds[1].books[0].series, "Trilogy");
 });
+
+test("biomes (deserts, marshes, hills), fortifications, sea lanes, semantic markers, and Relief/Ink polish render cleanly", (t) => {
+  const { read } = fixture(t);
+  const world = read({
+    geography: { compass: [120, 120], cartouche: [1150, 150] },
+    land: {
+      coast: [[[220, 120], [1220, 120], [1220, 840], [220, 840]]],
+      lakes: [[[600, 420], [720, 420], [720, 520], [600, 520]]],
+      ridges: [[[420, 220], [420, 620]]],
+      hills: [[[520, 280], [680, 320]]],
+      forests: [[[320, 220], [390, 240], [380, 340], [310, 320]]],
+      deserts: [[[840, 520], [1140, 520], [1140, 780], [840, 780]]],
+      marshes: [[[520, 620], [720, 620], [720, 760], [520, 760]]],
+      roads: [
+        { name: "The Wall", kind: "wall", points: [[260, 200], [520, 200]] },
+        { name: "Western Crossing", kind: "sealane", points: [[40, 460], [220, 460]] },
+      ],
+    },
+    places: {
+      settlements: {
+        CrownCity: { at: [360, 460], major: true, kind: "capital" },
+        Harbor: { at: [240, 540], major: true, kind: "port" },
+        OldRuins: { at: [960, 640], kind: "ruin" },
+        NomadCamp: { at: [1040, 580], kind: "camp" },
+        Battlefield: { at: [640, 260], kind: "battlefield" },
+        HighPass: { at: [420, 420], kind: "pass" },
+      },
+      titles: {
+        "Great Erg": [980, 700, 0, 18, "desert"],
+        "Wet Fens": [620, 690, 0, 16, "marsh"],
+      },
+    },
+    books: [{ title: "Chronicle", routes: [{ name: "Scout", stops: ["CrownCity", "OldRuins"] }] }],
+  });
+  assert.equal(world.land.deserts.length, 1);
+  assert.equal(world.land.marshes.length, 1);
+  assert.equal(world.land.hills.length, 1);
+  assert.equal(world.places.settlements.CrownCity[6], "capital");
+
+  const data = { ...world, assets: { font: "", grain: "" }, relief: null };
+  const reliefPlate = map.plate(data, "relief");
+  assert.match(reliefPlate.ground, /#88bfd5/, "Relief should render stepped continental shelf bathymetry");
+  assert.match(reliefPlate.ground, /stroke-width="1\.35"/, "Relief should render crisp modern atlas neatline");
+  assert.match(reliefPlate.labels, /stroke-dasharray="2\.4 1\.6"/, "Relief should render dashed ruin marker");
+
+  const inkPlate = map.plate(data, "ink");
+  assert.match(inkPlate.ground, /id="inkWater"/, "Ink should define copperplate horizontal lake water-lining");
+  assert.match(inkPlate.ground, /id="inkForest"/, "Ink should define stippled woodland ground");
+  assert.match(inkPlate.ground, /href="#hill/, "Ink should render rolling hill hummocks");
+  assert.match(inkPlate.labels, /href="#capital"/, "Ink should render formal capital emblem");
+  assert.match(inkPlate.labels, /href="#ruinMark"/, "Ink should render ruin emblem");
+  assert.match(inkPlate.labels, /href="#campMark"/, "Ink should render camp emblem");
+});
+
+test("star-chart title plaques expand dynamically for long names while preserving short plaques", (t) => {
+  const { read } = fixture(t);
+  const skyMod = require("../atlas/render/sky");
+
+  const shortM = skyMod.plaqueMetrics({
+    name: "The Settled Galaxy",
+    title: "The Sun Eater",
+    author: "Christopher Ruocchio",
+  });
+  assert.equal(shortM.w, 238, "short star-chart title keeps 238px plaque width");
+  assert.equal(shortM.cx, 119);
+  assert.equal(shortM.titleSize, 14.5);
+
+  const solarM = skyMod.plaqueMetrics({
+    name: "The Solar System",
+    title: "Red Rising",
+    author: "Pierce Brown",
+  });
+  assert.equal(solarM.w, 238);
+
+  const longData = {
+    name: "The Galactic Empire & The Two Foundations",
+    title: "Foundation",
+    author: "Isaac Asimov",
+  };
+  const longM = skyMod.plaqueMetrics(longData);
+  assert.ok(longM.w >= 480 && longM.w <= 760, `long title plaque width (${longM.w}) must fit unclipped`);
+  assert.equal(longM.cx, longM.w / 2);
+
+  const extremeM = skyMod.plaqueMetrics({
+    name: "The Vast Uncharted Intergalactic Commonwealth of the Nine Hundred Outer Spiral Nebulae",
+    title: "Epic",
+    author: "Author",
+  });
+  assert.ok(extremeM.w <= 760, "extreme titles cap plaque width cleanly");
+  assert.ok(extremeM.titleSize < 14.5, "extreme titles step down display size cleanly");
+
+  const starWorld = read({
+    ...longData,
+    geography: { chart: "stars", core: [700, 480] },
+    places: { settlements: { Trantor: [700, 480] } },
+  });
+  const plate = map.plate({ ...starWorld, assets: { font: "", grain: "" } }, "parchment");
+  assert.match(plate.ground, new RegExp(`width="${longM.w}" height="62"`));
+  assert.match(plate.ground, new RegExp(`M24 34H${longM.w - 24}`));
+  assert.doesNotMatch(plate.ground, /="(?:NaN|undefined|Infinity)"/);
+});
+
+test("HiDPI reader and canvas pipeline preserves native 4K/5K sharpness without low-res clamps", () => {
+  const readerSrc = fs.readFileSync(path.join(root, "atlas/reader.js"), "utf8");
+  const canvasSrc = fs.readFileSync(path.join(root, "atlas/canvas.js"), "utf8");
+
+  assert.match(readerSrc, /MAX_DPR\s*=\s*3/, "reader supports up to 3x HiDPI");
+  assert.doesNotMatch(readerSrc, /2880\s*\/\s*Math\.max\(1,\s*bufCssW\)/, "legacy 2880px dprBase crush must be removed");
+  assert.doesNotMatch(readerSrc, /Math\.min\(2400,/, "legacy 2400px base plate cap must be removed");
+  assert.match(readerSrc, /computePlateKey\(/, "plateKey must include resolution bucket");
+  assert.match(readerSrc, /needsSharpBase\(/, "sharp vector pass must trigger when display pixels exceed plate or zoom > 1.05");
+  assert.match(readerSrc, /watchDevicePixelRatio/, "reader must react to monitor/zoom DPR changes");
+  assert.match(readerSrc, /imageSmoothingQuality\s*=\s*"high"/, "reader must blit plates with high-quality filtering");
+
+  assert.match(canvasSrc, /const size = 512;/, "paper grain backing tile must use 512px HiDPI resolution");
+  assert.match(canvasSrc, /const TEX_SCALE = 2;/, "baked texture cache must use 2x (2800x1920) resolution");
+  assert.match(canvasSrc, /oversample\s*=\s*4/, "glyph sprite atlas must use >=4x HiDPI oversampling");
+  assert.match(canvasSrc, /pxPerWorld\s*>\s*4\.2\s*\?\s*8\s*:\s*4/, "hatch pattern tiles must adaptively supersample 4x-8x");
+  assert.match(canvasSrc, /plaqueMetrics/, "Canvas2D star chart plaque must share dynamic plaque sizing");
+});
+
+test("unified reader chrome eliminates raw select dropdowns and enables multi-book series selection", (t) => {
+  const { write } = fixture(t);
+  const html = renderHTML(
+    library({
+      spec: write({
+        ...base,
+        places: {
+          settlements: { A: [200, 200], B: [500, 400], C: [800, 300] },
+          regions: { North: [100, 100, 500, 400], South: [400, 300, 500, 400] },
+        },
+        books: [
+          { title: "Book One", series: "Saga", routes: [{ name: "Hero", stops: ["A", "B"] }] },
+          { title: "Book Two", series: "Saga", routes: [{ name: "Hero", stops: ["B", "C"] }] },
+        ],
+      }),
+      python: "missing",
+    }),
+  );
+
+  const headerBlock = html.slice(html.indexOf("<header"), html.indexOf("</header>") + 9);
+  const mainBlock = html.slice(html.indexOf("<main"), html.indexOf("</main>") + 7);
+  const controlsBrBlock = mainBlock.slice(mainBlock.indexOf('class="controls-br"'));
+
+  // Zero raw native <select> elements inside reader header or stage!
+  assert.doesNotMatch(headerBlock, /<select\b/, "reader header must not contain raw <select> controls");
+  assert.doesNotMatch(mainBlock, /<select\b/, "reader drawer/stage must not contain raw <select> controls");
+
+  // Unified top toolbar houses Regions, Display, Key, Search, Notes, and Export consistently.
+  assert.match(headerBlock, /id="regionsBtn"/, "custom Regions popover trigger lives in unified top toolbar");
+  assert.match(headerBlock, /id="regionsMenu"/, "custom searchable Regions popover exists in header");
+  assert.match(headerBlock, /id="regionFilter"/, "Regions popover supports live search filtering");
+  assert.match(headerBlock, /id="layersBtn"/, "Display popover trigger lives in unified top toolbar");
+  assert.match(headerBlock, /id="keyToggle"/, "Key popover trigger lives in unified top toolbar");
+  assert.match(headerBlock, /id="key"/, "Map key popover lives in unified top toolbar");
+  assert.doesNotMatch(controlsBrBlock, /id="keyToggle"/, "bottom-right controls hold pure camera navigation only");
+
+  // Unified multi-book Volume Selector markup & chronological merger logic in reader.
+  assert.match(mainBlock, /id="books"[^>]*aria-multiselectable="true"/, "Volume list declares multi-book selection");
+  assert.match(mainBlock, /id="booksAll"/, "Volume header exposes select-all series control");
+  assert.match(mainBlock, /id="booksCollapse"/, "Volume header exposes collapse/edit control for long series");
+  assert.match(mainBlock, /id="bookFilter"/, "Volume list includes search filter for long series");
+
+  const readerSrc = fs.readFileSync(path.join(root, "atlas/reader.js"), "utf8");
+  assert.doesNotMatch(readerSrc, /<select id="volume"/, "legacy native #volume select must be removed");
+  assert.match(readerSrc, /function buildMergedCatalog\(/, "reader merges multi-book journeys chronologically");
+  assert.match(readerSrc, /function setBooks\(/, "reader supports multi-book selection state");
+  assert.match(readerSrc, /function setRegion\(/, "reader drives custom searchable Regions popover");
+  assert.match(readerSrc, /data-book-toggle/, "each volume row exposes direct multi-book checkbox toggle");
+});
