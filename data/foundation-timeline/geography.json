@@ -1,0 +1,619 @@
+{
+  "chart": "timeline",
+  "calendar": "Three sequential epochs unified by R. Daneel…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 124.1,
+        "label": "c. 2000 – 3624 CE",
+        "sublabel": "Robot & Spacer Era",
+        "major": true
+      },
+      {
+        "x": 274.4,
+        "label": "c. 3624 CE –…",
+        "sublabel": "Settler Diaspora…",
+        "major": true
+      },
+      {
+        "x": 496.1,
+        "label": "12,020 – 12,069…",
+        "sublabel": "Seldon Prequels…",
+        "major": true
+      },
+      {
+        "x": 812.8,
+        "label": "1 – 200 F.E.",
+        "sublabel": "First Four…",
+        "major": true
+      },
+      {
+        "x": 1082,
+        "label": "298 – 377 F.E.",
+        "sublabel": "The Mule & Second…",
+        "major": true
+      },
+      {
+        "x": 1279.9,
+        "label": "498 F.E.",
+        "sublabel": "Edge of Galaxia &…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "robot-spacer",
+      "label": "Robot & Spacer Era",
+      "dates": "c. 2000 – 3624 CE",
+      "xLeft": 40,
+      "xRight": 208.1,
+      "kind": "era"
+    },
+    {
+      "id": "settler-empire",
+      "label": "Settler Diaspora & Rise of…",
+      "dates": "c. 3624 CE – 12,000 G.E.",
+      "xLeft": 214.1,
+      "xRight": 334.7,
+      "kind": "epoch"
+    },
+    {
+      "id": "seldon-twilight",
+      "label": "Seldon Prequels & Late…",
+      "dates": "12,020 – 12,069 G.E.",
+      "xLeft": 340.7,
+      "xRight": 651.4,
+      "kind": "era"
+    },
+    {
+      "id": "early-crises",
+      "label": "First Four Seldon Crises",
+      "dates": "1 – 200 F.E.",
+      "xLeft": 657.4,
+      "xRight": 968.1,
+      "kind": "cycle"
+    },
+    {
+      "id": "mule-interregnum",
+      "label": "The Mule & Second…",
+      "dates": "298 – 377 F.E.",
+      "xLeft": 974.1,
+      "xRight": 1189.8,
+      "kind": "apocalypse"
+    },
+    {
+      "id": "galaxia-choice",
+      "label": "Edge of Galaxia &…",
+      "dates": "498 F.E.",
+      "xLeft": 1195.8,
+      "xRight": 1364,
+      "kind": "era"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "daneel-shadow",
+      "label": "R. Daneel Olivaw & Gaia",
+      "sublabel": "20,000-year Zeroth Law…",
+      "yTop": 170,
+      "yBottom": 310,
+      "kind": "personal",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "trantor-empire",
+      "label": "Trantor & Galactic Empire",
+      "sublabel": "Imperial Core & Fall",
+      "yTop": 320,
+      "yBottom": 460,
+      "kind": "world",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "first-foundation",
+      "label": "First Foundation (Terminus)",
+      "sublabel": "Physical sciences &…",
+      "yTop": 470,
+      "yBottom": 610,
+      "kind": "faction",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "second-foundation",
+      "label": "Second Foundation",
+      "sublabel": "Mentalics at Star's End",
+      "yTop": 620,
+      "yBottom": 760,
+      "kind": "faction",
+      "tint": "#7b4397"
+    },
+    {
+      "id": "earth-spacers",
+      "label": "Earth & Spacer Worlds",
+      "sublabel": "Origin worlds & oblivion",
+      "yTop": 770,
+      "yBottom": 910,
+      "kind": "world",
+      "tint": "#a37a2b"
+    }
+  ],
+  "spans": [
+    {
+      "label": "R. Daneel Olivaw's 20,000-Year…",
+      "track": "daneel-shadow",
+      "x0": 150,
+      "x1": 842,
+      "y": 297,
+      "h": 13,
+      "kind": "lifespan",
+      "note": "Continuous positronic guidance across Robot, Empire, and Foundation eras."
+    },
+    {
+      "label": "Galactic Empire of Trantor",
+      "track": "trantor-empire",
+      "x0": 256.4,
+      "x1": 744.3,
+      "y": 447,
+      "h": 13,
+      "kind": "reign",
+      "note": "Twelve millennia of galactic unity ending in the Great Sack of Trantor."
+    },
+    {
+      "label": "Seldon Psychohistory Project",
+      "track": "trantor-empire",
+      "x0": 616.3,
+      "x1": 952.1,
+      "y": 447,
+      "h": 13,
+      "kind": "era",
+      "note": "Forty-nine years developing the Prime Radiant and seeding both Foundations."
+    },
+    {
+      "label": "Seldon's 1,000-Year Interregnum…",
+      "track": "first-foundation",
+      "x0": 478.1,
+      "x1": 929.1,
+      "y": 597,
+      "h": 13,
+      "kind": "cycle",
+      "note": "Engineered to shorten a 30,000-year Dark Age into a single millennium."
+    },
+    {
+      "label": "Union of Worlds (Mule's Empire)",
+      "track": "first-foundation",
+      "x0": 801.1,
+      "x1": 1100,
+      "y": 597,
+      "h": 13,
+      "kind": "reign",
+      "note": "Brief mentalic conquest halting the Seldon Plan until Second Foundation intervention."
+    }
+  ],
+  "events": [
+    {
+      "id": "ev_caves_steel",
+      "name": "Creation of R. Daneel Olivaw &…",
+      "at": [
+        124.1,
+        245.6
+      ],
+      "date": "c. 3421 CE",
+      "era": "robot-spacer",
+      "track": "daneel-shadow",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Creation of R. Daneel Olivaw & Elijah Baley Partnership — Auroran roboticists build Daneel; partnering with Earth detective Elijah Baley launches humanity's second wave of galactic settlement."
+    },
+    {
+      "id": "ev_zeroth_law",
+      "name": "Formulation of the Zeroth Law &…",
+      "at": [
+        124.1,
+        845.6
+      ],
+      "date": "c. 3624 CE",
+      "era": "robot-spacer",
+      "track": "earth-spacers",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Formulation of the Zeroth Law & Earth's Radioactivity — Giskard allows Earth's crust to turn radioactive to force galactic dispersal, transferring telepathy and the Zeroth Law to Daneel."
+    },
+    {
+      "id": "ev_empire_founded",
+      "name": "Founding of the Galactic Empire",
+      "at": [
+        274.4,
+        395.6
+      ],
+      "date": "1 G.E. (c. 12,000 CE)",
+      "era": "settler-empire",
+      "track": "trantor-empire",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Trantor consolidates the million-world Galactic Empire while Earth fades into contested legend."
+    },
+    {
+      "id": "ev_seldon_flight",
+      "name": "Flight of Hari Seldon across Trantor",
+      "at": [
+        374.7,
+        376
+      ],
+      "date": "12,020 G.E.",
+      "era": "seldon-twilight",
+      "track": "trantor-empire",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Guided covertly by Daneel (as Chetter Hummin & Eto Demerzel) and protected by robot Dors Venabili, Seldon realizes Trantor models practical psychohistory."
+    },
+    {
+      "id": "ev_cleon_killed",
+      "name": "Assassination of Cleon I &…",
+      "at": [
+        617.4,
+        420.8
+      ],
+      "date": "12,038 G.E.",
+      "era": "seldon-twilight",
+      "track": "trantor-empire",
+      "kind": "death",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Assassination of Cleon I & Seldon's Ministry — Emperor Cleon I is killed by Mandell Gruber; Seldon steps down as First Minister as the Empire slides into military junta decay."
+    },
+    {
+      "id": "ev_dors_death",
+      "name": "Sacrifice of Dors Venabili",
+      "at": [
+        496.1,
+        245.6
+      ],
+      "date": "12,048 G.E.",
+      "era": "seldon-twilight",
+      "track": "daneel-shadow",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Dors destroys assassin Tamwile Elar in violation of the First Law and dies in Hari's arms, revealing her robotic nature."
+    },
+    {
+      "id": "ev_second_found_seed",
+      "name": "Santanni Revolt & Founding of the…",
+      "at": [
+        496.1,
+        695.6
+      ],
+      "date": "12,058 G.E.",
+      "era": "seldon-twilight",
+      "track": "second-foundation",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Santanni Revolt & Founding of the Second Foundation — Raych is killed on Santanni; mentalic Wanda Seldon and Stettin Palver establish the covert Second Foundation at 'Star's End' on Trantor."
+    },
+    {
+      "id": "ev_seldon_trial",
+      "name": "Seldon Trial, Exile to Terminus &…",
+      "at": [
+        496.1,
+        545.6
+      ],
+      "date": "12,069 G.E. / 1 F.E.",
+      "era": "seldon-twilight",
+      "track": "first-foundation",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Seldon Trial, Exile to Terminus & Death of Hari Seldon — Seldon engineers his Encyclopedists' exile to Terminus on the galactic rim and dies as the Foundation Era begins."
+    },
+    {
+      "id": "ev_crisis_1",
+      "name": "1st Seldon Crisis: Salvor Hardin…",
+      "at": [
+        691.4,
+        526
+      ],
+      "date": "50 F.E.",
+      "era": "early-crises",
+      "track": "first-foundation",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "1st Seldon Crisis: Salvor Hardin Seizes Power — Mayor Salvor Hardin deposes the Encyclopedists and balances the Four Kingdoms against each other; Seldon's Time Vault confirms the plan."
+    },
+    {
+      "id": "ev_crisis_2",
+      "name": "2nd Seldon Crisis: Religion of…",
+      "at": [
+        812.8,
+        570.8
+      ],
+      "date": "80 F.E.",
+      "era": "early-crises",
+      "track": "first-foundation",
+      "kind": "battle",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "2nd Seldon Crisis: Religion of Science Defeats Anacreon — Hardin uses atomic priesthood leverage to halt Prince Regent Wienis's invasion of Terminus."
+    },
+    {
+      "id": "ev_crisis_3",
+      "name": "3rd Seldon Crisis: Hober Mallow &…",
+      "at": [
+        934.1,
+        548.4
+      ],
+      "date": "155 F.E.",
+      "era": "early-crises",
+      "track": "first-foundation",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "3rd Seldon Crisis: Hober Mallow & Merchant Princes — Master Trader Hober Mallow breaks Korell via economic atomic dependency rather than missionary religion."
+    },
+    {
+      "id": "ev_crisis_4",
+      "name": "4th Seldon Crisis: Bel Riose…",
+      "at": [
+        691.4,
+        376
+      ],
+      "date": "c. 195 F.E.",
+      "era": "early-crises",
+      "track": "trantor-empire",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "4th Seldon Crisis: Bel Riose Recalled by Cleon II — Imperial General Bel Riose threatens the Foundation but is recalled and executed by paranoid Emperor Cleon II, proving structural imperial decay."
+    },
+    {
+      "id": "ev_great_sack",
+      "name": "The Great Sack of Trantor",
+      "at": [
+        934.1,
+        420.8
+      ],
+      "date": "c. 260 F.E.",
+      "era": "early-crises",
+      "track": "trantor-empire",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Rebel Gilmer sacks the ecumenopolis of 40 billion; only the Imperial Library—shielded by the hidden Second Foundation—survives intact."
+    },
+    {
+      "id": "ev_mule_conquest",
+      "name": "The Mule Conquers Terminus; Bayta…",
+      "at": [
+        1082,
+        545.6
+      ],
+      "date": "c. 310 F.E.",
+      "era": "mule-interregnum",
+      "track": "first-foundation",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "The Mule Conquers Terminus; Bayta Stops Ebling Mis — The Time Vault fails to predict the mutant Mule; fleeing to ruined Trantor, Bayta Darell kills Ebling Mis to keep the Second Foundation hidden."
+    },
+    {
+      "id": "ev_mule_checked",
+      "name": "First Speaker Neutralizes the Mule",
+      "at": [
+        1008.1,
+        676
+      ],
+      "date": "c. 315 F.E.",
+      "era": "mule-interregnum",
+      "track": "second-foundation",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Using Bail Channis as bait on Rossem, the First Speaker confronts and mentally reconditions the Mule to abandon conquest."
+    },
+    {
+      "id": "ev_kalgan_quoriston",
+      "name": "Stettinian War, Quoriston & Preem…",
+      "at": [
+        1155.8,
+        720.8
+      ],
+      "date": "c. 377 F.E.",
+      "era": "mule-interregnum",
+      "track": "second-foundation",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Stettinian War, Quoriston & Preem Palver's Decoy — First Foundation defeats Kalgan; Dr. Toran Darell II's cabal believes it destroyed the Second Foundation on Terminus while Preem Palver safely restores the Seldon Plan on Trantor."
+    },
+    {
+      "id": "ev_gaia_choice",
+      "name": "Convergence on Gaia & Trevize…",
+      "at": [
+        1279.9,
+        245.6
+      ],
+      "date": "498 F.E.",
+      "era": "galaxia-choice",
+      "track": "daneel-shadow",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Convergence on Gaia & Trevize Chooses Galaxia — Golan Trevize, Mayor Harla Branno, and Speaker Stor Gendibal meet over Gaia; Trevize chooses a galaxy-wide living superorganism over either Foundation."
+    },
+    {
+      "id": "ev_earth_moon",
+      "name": "Rediscovery of Radioactive Earth &…",
+      "at": [
+        1279.9,
+        845.6
+      ],
+      "date": "498 F.E.",
+      "era": "galaxia-choice",
+      "track": "earth-spacers",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Rediscovery of Radioactive Earth & Daneel's Lunar Sanctuary — Tracing the Forbidden Spacer Worlds (Aurora, Solaria, Melpomenia), Trevize finds R. Daneel Olivaw on Earth's Moon preparing to merge with Solarian child Fallom."
+    }
+  ],
+  "links": [
+    {
+      "from": "ev_caves_steel",
+      "to": "ev_zeroth_law",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Baley's vision inspires…"
+    },
+    {
+      "from": "ev_zeroth_law",
+      "to": "ev_empire_founded",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "~8,500-year Settler…"
+    },
+    {
+      "from": "ev_zeroth_law",
+      "to": "ev_earth_moon",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Earth's radioactivity…"
+    },
+    {
+      "from": "ev_seldon_flight",
+      "to": "ev_seldon_trial",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "49 years perfecting…"
+    },
+    {
+      "from": "ev_seldon_trial",
+      "to": "ev_crisis_1",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Time Vault recording…"
+    },
+    {
+      "from": "ev_crisis_1",
+      "to": "ev_crisis_3",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Religious phase yields…"
+    },
+    {
+      "from": "ev_crisis_3",
+      "to": "ev_crisis_4",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Foundation expansion…"
+    },
+    {
+      "from": "ev_seldon_trial",
+      "to": "ev_mule_conquest",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "label": "Single mutant breaks…"
+    },
+    {
+      "from": "ev_second_found_seed",
+      "to": "ev_mule_checked",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Hidden mentalics…"
+    },
+    {
+      "from": "ev_mule_conquest",
+      "to": "ev_kalgan_quoriston",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Awareness of Second…"
+    },
+    {
+      "from": "ev_kalgan_quoriston",
+      "to": "ev_gaia_choice",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "121 years of restored…"
+    },
+    {
+      "from": "ev_gaia_choice",
+      "to": "ev_earth_moon",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Trevize searches for…"
+    }
+  ],
+  "note": "Chronological structure of Foundation (Three sequential epochs unified by R. Daneel…). Temporal mechanics: Three overlapping calendar resets (CE → G.E. → F.E.) separated by ~12,000 years of Empire growth and decay; exact CE-to-G.E. offset is deliberately blurred in Asimov's texts (~11,500–12,500 CE).; Psychohistorical pre-determination via Seldon Time Vault recordings: pre-recorded messages from 1 F.E. converse…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Foundation_series",
+    "https://asimov.fandom.com/wiki/Timeline",
+    "https://en.wikipedia.org/wiki/Robots_and_Empire",
+    "https://en.wikipedia.org/wiki/Foundation_(Asimov_novel)",
+    "https://en.wikipedia.org/wiki/Foundation%27s_Edge",
+    "https://en.wikipedia.org/wiki/Foundation_and_Earth"
+  ]
+}

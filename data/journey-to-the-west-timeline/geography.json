@@ -1,0 +1,584 @@
+{
+  "chart": "timeline",
+  "calendar": "Dual Mythic-Dynastic Chronology combining Primordial…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 156.4,
+        "label": "Mythic Antiquity…",
+        "sublabel": "Mythic Genesis &…",
+        "major": true
+      },
+      {
+        "x": 343.9,
+        "label": "c. 8 CE (Wang…",
+        "sublabel": "500-Year…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 505.8,
+        "label": "c. 602–629 CE…",
+        "sublabel": "Chang'an Prelude…",
+        "major": true
+      },
+      {
+        "x": 744.5,
+        "label": "c. 629–634 CE",
+        "sublabel": "Gathering the…",
+        "major": true
+      },
+      {
+        "x": 1008.9,
+        "label": "c. 634–640 CE",
+        "sublabel": "Western…",
+        "major": true
+      },
+      {
+        "x": 1247.7,
+        "label": "c. 640–645 CE…",
+        "sublabel": "Vulture Peak,…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "jttw-havoc",
+      "label": "Mythic Genesis & Havoc in…",
+      "dates": "Mythic Antiquity – c. 8 CE",
+      "xLeft": 40,
+      "xRight": 272.8,
+      "kind": "mythic"
+    },
+    {
+      "id": "jttw-imprisonment",
+      "label": "500-Year Imprisonment…",
+      "dates": "c. 8 CE (Wang Mang) –…",
+      "xLeft": 278.8,
+      "xRight": 409,
+      "kind": "dilation"
+    },
+    {
+      "id": "jttw-changan",
+      "label": "Chang'an Prelude &…",
+      "dates": "c. 602–629 CE (Novel:…",
+      "xLeft": 415,
+      "xRight": 596.5,
+      "kind": "era"
+    },
+    {
+      "id": "jttw-early-road",
+      "label": "Gathering the Disciples &…",
+      "dates": "c. 629–634 CE",
+      "xLeft": 602.5,
+      "xRight": 886.5,
+      "kind": "era"
+    },
+    {
+      "id": "jttw-west-kingdoms",
+      "label": "Western Kingdoms, Two…",
+      "dates": "c. 634–640 CE",
+      "xLeft": 892.5,
+      "xRight": 1125.3,
+      "kind": "era"
+    },
+    {
+      "id": "jttw-vulture-return",
+      "label": "Vulture Peak, 81st…",
+      "dates": "c. 640–645 CE (Novel:…",
+      "xLeft": 1131.3,
+      "xRight": 1364,
+      "kind": "epoch"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "jttw-heaven",
+      "label": "Heavenly Court & Daoist Realm",
+      "sublabel": "Jade Emperor, Laozi,…",
+      "yTop": 170,
+      "yBottom": 310,
+      "kind": "realm",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "jttw-buddha",
+      "label": "Western Paradise (Buddhist…",
+      "sublabel": "Buddha Tathagata,…",
+      "yTop": 320,
+      "yBottom": 460,
+      "kind": "realm",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "jttw-pilgrims-track",
+      "label": "The Pilgrimage Party (Silk…",
+      "sublabel": "Tang Sanzang, Sun…",
+      "yTop": 470,
+      "yBottom": 610,
+      "kind": "thread",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "jttw-tang",
+      "label": "Tang Dynasty Chang'an",
+      "sublabel": "Emperor Taizong, Wei…",
+      "yTop": 620,
+      "yBottom": 760,
+      "kind": "world",
+      "tint": "#7b4397"
+    },
+    {
+      "id": "jttw-demons",
+      "label": "Demon Realms & Celestial…",
+      "sublabel": "Bull Demon King, White…",
+      "yTop": 770,
+      "yBottom": 910,
+      "kind": "faction",
+      "tint": "#a37a2b"
+    }
+  ],
+  "spans": [
+    {
+      "label": "Sun Wukong's Cultivation & Reign…",
+      "track": "jttw-pilgrims-track",
+      "x0": 150,
+      "x1": 603.3,
+      "y": 597,
+      "h": 13,
+      "kind": "era",
+      "note": "300+ years of monkey kingship, 20 years of study under Patriarch Subodhi, plundering the East Sea & Underworld, and rebellion in Heaven."
+    },
+    {
+      "label": "Sun Wukong Pinned Beneath Five…",
+      "track": "jttw-pilgrims-track",
+      "x0": 475.3,
+      "x1": 870.5,
+      "y": 597,
+      "h": 13,
+      "kind": "hibernation",
+      "note": "Traditionally called '500 years' (historically >620 years), fed iron pellets and molten copper until Tang Sanzang peels off Buddha's six-syllable seal."
+    }
+  ],
+  "events": [
+    {
+      "id": "jttw-stone-birth",
+      "name": "Stone Monkey Hatches on…",
+      "at": [
+        74,
+        526
+      ],
+      "date": "Mythic Antiquity (Ch. 1–2)",
+      "era": "jttw-havoc",
+      "track": "jttw-pilgrims-track",
+      "kind": "birth",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Stone Monkey Hatches on Flower-Fruit Mountain & Studies Under Subodhi — Born from primordial stone, Monkey becomes Handsome Monkey King of Water-Curtain Cave and masters 72 Transformations & Somersault Cloud from Patriarch Subodhi."
+    },
+    {
+      "id": "jttw-staff-hell",
+      "name": "Ruyi Jingu Bang Claimed from Ao…",
+      "at": [
+        238.8,
+        570.8
+      ],
+      "date": "Mythic Antiquity (Ch. 3)",
+      "era": "jttw-havoc",
+      "track": "jttw-pilgrims-track",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Ruyi Jingu Bang Claimed from Ao Guang & Erasure from Register of Death — Sun Wukong seizes the 13,500-jin Compliant Rod from Dragon King Ao Guang and crosses out the monkey clan's names in Yama's Underworld ledgers."
+    },
+    {
+      "id": "jttw-havoc-heaven",
+      "name": "Havoc in Heaven: Peaches, Laozi's…",
+      "at": [
+        156.4,
+        245.6
+      ],
+      "date": "c. 8 CE (Ch. 4–7)",
+      "era": "jttw-havoc",
+      "track": "jttw-heaven",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Havoc in Heaven: Peaches, Laozi's Furnace & Capture by Erlang Shen — Self-proclaimed 'Great Sage Equal to Heaven', Wukong crashes the Peach Banquet, devours Laozi's elixirs, battles Nezha and Erlang Shen, and emerges from the…"
+    },
+    {
+      "id": "jttw-five-elements",
+      "name": "Buddha's Palm Wager & Five…",
+      "at": [
+        343.9,
+        395.6
+      ],
+      "date": "c. 8 CE · Wang Mang Era…",
+      "era": "jttw-imprisonment",
+      "track": "jttw-buddha",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Buddha's Palm Wager & Five Elements Mountain Imprisonment — Unable to somersault out of Tathagata's palm, Wukong is crushed beneath Five Elements Mountain for '500 years' under the seal Om Mani Padme Hum."
+    },
+    {
+      "id": "jttw-sanzang-origin",
+      "name": "Birth of Chen Jiangliu (Tang…",
+      "at": [
+        505.8,
+        395.6
+      ],
+      "date": "c. 602–629 CE (Ch. 8–9)",
+      "era": "jttw-changan",
+      "track": "jttw-buddha",
+      "kind": "birth",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Birth of Chen Jiangliu (Tang Sanzang) & Guanyin Recruits the Disciples — Golden Cicada's 10th incarnation survives river exile as a baby; Guanyin travels east from Vulture Peak, pledging Sha Wujing, Zhu Bajie, White Dragon Horse, and…"
+    },
+    {
+      "id": "jttw-taizong-hell",
+      "name": "Emperor Taizong's Underworld…",
+      "at": [
+        505.8,
+        695.6
+      ],
+      "date": "629 CE / Novel: Zhenguan…",
+      "era": "jttw-changan",
+      "track": "jttw-tang",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Emperor Taizong's Underworld Journey, Water-Land Mass & Departure West — After Wei Zheng executes the Jing River Dragon in a dream, Taizong tours Hell, returns with 20 bonus years, adopts Xuanzang as sworn brother 'Tang Sanzang', and…"
+    },
+    {
+      "id": "jttw-release-wukong",
+      "name": "Release of Sun Wukong & Guanyin's…",
+      "at": [
+        636.5,
+        526
+      ],
+      "date": "629 CE (Ch. 14)",
+      "era": "jttw-early-road",
+      "track": "jttw-pilgrims-track",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Release of Sun Wukong & Guanyin's Tight-Fillet Headband — Tang Sanzang frees Wukong from Five Elements Mountain; Guanyin tricks Monkey into wearing the golden headband controlled by Sanzang's headache sutra."
+    },
+    {
+      "id": "jttw-fellowship-complete",
+      "name": "White Dragon Horse, Zhu Bajie &…",
+      "at": [
+        852.5,
+        570.8
+      ],
+      "date": "c. 629–630 CE (Ch. 15–22)",
+      "era": "jttw-early-road",
+      "track": "jttw-pilgrims-track",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "White Dragon Horse, Zhu Bajie & Sha Wujing Complete the Fellowship — Prince Ao Lie transforms at Eagle Grief Stream (Ch. 15), Zhu Bajie joins at Gao Lao Village (Ch. 18–19), and Sha Wujing joins at Flowing Sand River (Ch. 22) using the…"
+    },
+    {
+      "id": "jttw-white-bone",
+      "name": "Ginseng Fruit Tree, Three Strikes…",
+      "at": [
+        636.5,
+        826
+      ],
+      "date": "c. 631–632 CE (Ch. 24–31)",
+      "era": "jttw-early-road",
+      "track": "jttw-demons",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Ginseng Fruit Tree, Three Strikes of White Bone Demon & First Banishment — After Guanyin revives Immortal Zhenyuan's tree, Wukong kills the shapeshifting White Bone Demon thrice; deceived Sanzang banishes Monkey until Bajie begs him back…"
+    },
+    {
+      "id": "jttw-red-boy",
+      "name": "Golden & Silver Horn Kings, Red…",
+      "at": [
+        852.5,
+        870.8
+      ],
+      "date": "c. 632–634 CE (Ch. 32–49)",
+      "era": "jttw-early-road",
+      "track": "jttw-demons",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Golden & Silver Horn Kings, Red Boy's Samadhi Fire & Heaven-Reaching River — Laozi reclaims his furnace boys; Guanyin subdues Bull Demon King's son Red Boy as Sudhana; Giant White Turtle ferries the party across Heaven-Reaching River…"
+    },
+    {
+      "id": "jttw-six-eared",
+      "name": "Green Ox's Diamond Snare & Two…",
+      "at": [
+        926.5,
+        826
+      ],
+      "date": "c. 634–636 CE (Ch. 50–58)",
+      "era": "jttw-west-kingdoms",
+      "track": "jttw-demons",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Green Ox's Diamond Snare & Two Minds: Unmasking the Six-Eared Macaque — After Laozi retrieves his Green Ox and the party passes Women's Kingdom, a second identical Monkey King battles Wukong from Heaven to Hell until Buddha unmasks and…"
+    },
+    {
+      "id": "jttw-flaming-mountains",
+      "name": "Three Borrowings of the Palm-Leaf…",
+      "at": [
+        1008.9,
+        870.8
+      ],
+      "date": "c. 636–638 CE (Ch. 59–61)",
+      "era": "jttw-west-kingdoms",
+      "track": "jttw-demons",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Three Borrowings of the Palm-Leaf Fan & Fall of the Bull Demon King — Blazing from bricks kicked out of Laozi's furnace 500 years earlier, the Flaming Mountains force Wukong to duel Princess Iron Fan and his former sworn brother Bull…"
+    },
+    {
+      "id": "jttw-lion-camel",
+      "name": "False Western Paradise, Spider…",
+      "at": [
+        1091.3,
+        848.4
+      ],
+      "date": "c. 638–640 CE (Ch. 65–77)",
+      "era": "jttw-west-kingdoms",
+      "track": "jttw-demons",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "False Western Paradise, Spider Cave & Lion-Camel Ridge (Great Peng) — Maitreya reclaims Yellow-Browed Demon; Wukong faces his deadliest coalition at Lion-Camel City, where Buddha personally subdues his 'maternal uncle' the Golden-Winged…"
+    },
+    {
+      "id": "jttw-vulture-peak",
+      "name": "Arrival at Vulture Peak & Receipt…",
+      "at": [
+        1165.3,
+        376
+      ],
+      "date": "c. 644–645 CE (Ch. 98)",
+      "era": "jttw-vulture-return",
+      "track": "jttw-buddha",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Arrival at Vulture Peak & Receipt of 5,048 True Scripture Scrolls — Shedding his mortal corpse crossing Cloud-Transcending River, Sanzang initially receives wordless blank scrolls before trading his purple-gold alms bowl for 5,048 written…"
+    },
+    {
+      "id": "jttw-81st-tribulation",
+      "name": "The 81st Tribulation: Giant White…",
+      "at": [
+        1330,
+        420.8
+      ],
+      "date": "c. 645 CE (Ch. 99)",
+      "era": "jttw-vulture-return",
+      "track": "jttw-buddha",
+      "kind": "paradox",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "The 81st Tribulation: Giant White Turtle Dumps the Scrolls — Finding the pilgrims one hardship short of cosmic 81, Guanyin drops them at Heaven-Reaching River, where the Giant White Turtle pitches them into the water because Sanzang…"
+    },
+    {
+      "id": "jttw-apotheosis",
+      "name": "Triumphant Return to Chang'an &…",
+      "at": [
+        1247.7,
+        695.6
+      ],
+      "date": "645 CE / Novel: Zhenguan…",
+      "era": "jttw-vulture-return",
+      "track": "jttw-tang",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Triumphant Return to Chang'an & The Five Saints Achieve Buddhahood — Emperor Taizong welcomes the scriptures in Chang'an; recalled to Vulture Peak, Sanzang becomes Buddha of Sandalwood Merit, Wukong becomes Victorious Fighting Buddha…"
+    }
+  ],
+  "links": [
+    {
+      "from": "jttw-stone-birth",
+      "to": "jttw-staff-hell",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Mastery of 72…"
+    },
+    {
+      "from": "jttw-staff-hell",
+      "to": "jttw-havoc-heaven",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Complaints from Ao Guang…"
+    },
+    {
+      "from": "jttw-havoc-heaven",
+      "to": "jttw-five-elements",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Jade Emperor summons…"
+    },
+    {
+      "from": "jttw-havoc-heaven",
+      "to": "jttw-flaming-mountains",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Kicked-over bricks from…"
+    },
+    {
+      "from": "jttw-five-elements",
+      "to": "jttw-release-wukong",
+      "kind": "hibernation",
+      "certainty": "canonical",
+      "label": "500+ years pinned…"
+    },
+    {
+      "from": "jttw-sanzang-origin",
+      "to": "jttw-taizong-hell",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Guanyin disguises…"
+    },
+    {
+      "from": "jttw-taizong-hell",
+      "to": "jttw-release-wukong",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Sanzang departs west and…"
+    },
+    {
+      "from": "jttw-release-wukong",
+      "to": "jttw-fellowship-complete",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Wukong helps subdue and…"
+    },
+    {
+      "from": "jttw-fellowship-complete",
+      "to": "jttw-white-bone",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Early trust fracture…"
+    },
+    {
+      "from": "jttw-red-boy",
+      "to": "jttw-flaming-mountains",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Guanyin's capture of Red…"
+    },
+    {
+      "from": "jttw-red-boy",
+      "to": "jttw-81st-tribulation",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Unfulfilled promise to…"
+    },
+    {
+      "from": "jttw-six-eared",
+      "to": "jttw-flaming-mountains",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Defeating the 'Two…"
+    },
+    {
+      "from": "jttw-flaming-mountains",
+      "to": "jttw-lion-camel",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Final westward trials…"
+    },
+    {
+      "from": "jttw-lion-camel",
+      "to": "jttw-vulture-peak",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Completion of Western…"
+    },
+    {
+      "from": "jttw-vulture-peak",
+      "to": "jttw-81st-tribulation",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Guanyin audits ledger at…"
+    },
+    {
+      "from": "jttw-81st-tribulation",
+      "to": "jttw-apotheosis",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Exact fulfillment of 81…"
+    }
+  ],
+  "note": "Chronological structure of Journey to the West (Dual Mythic-Dynastic Chronology combining Primordial…). Temporal mechanics: Heavenly vs. Mortal time dilation (1 Heavenly Day = 1 Mortal Year): Sun Wukong's brief 15-day stint as Keeper of Heavenly Horses equals 15 Earth years, and his ~6-month tenure guarding the Immortal Peaches spans ~180 mortal years.; Novel's Zhenguan Era vs. Historical Xuanzang: historical monk…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Journey_to_the_West",
+    "https://www.britannica.com/topic/Journey-to-the-West",
+    "https://en.wikipedia.org/wiki/Xuanzang",
+    "https://www.britannica.com/biography/Xuanzang",
+    "https://en.wikipedia.org/wiki/Sun_Wukong",
+    "https://en.wikipedia.org/wiki/Emperor_Taizong_of_Tang"
+  ]
+}

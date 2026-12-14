@@ -38,7 +38,7 @@ Open the resulting file offline. Look for **Dusk** on a land map and **Twilight*
 ## Inheritance and validation
 
 - An `id` starts with a lowercase ASCII letter and may include lowercase letters, digits and hyphens. Each ID is unique across the loaded files.
-- Supply `land`, `stars`, `elevation`, or any combination. Omitting a chart skips that option entirely. Each declared chart inherits from the matching chart of `extends`. Parent files may occur later in sort order. Unresolved parents and cycles fail the build.
+- Supply `land`, `stars`, `elevation`, `genealogy`, `timeline`, or any combination. Omitting a chart skips that option entirely. Each declared chart inherits from the matching chart of `extends`. Parent files may occur later in sort order. Unresolved parents and cycles fail the build.
 - Nested objects merge by field. Arrays replace the parent's entire array. Set a layer to `false` to hide it. A style without a parent supplies every field. [10-parchment.json](../engine/styles/10-parchment.json) shows the full vocabulary for both charts.
 - A `label` is the reader's button text and determines the export folder. Use ASCII letters and digits with single spaces or hyphens between words. Within a chart, labels must be distinct after conversion to lowercase hyphenated names.
 - Colors accept `#RGB`, `#RRGGBB` or `black`. Unknown fields, malformed values and raw markup fail validation.
@@ -47,7 +47,7 @@ Open the resulting file offline. Look for **Dusk** on a land map and **Twilight*
 
 | Field | Purpose |
 | --- | --- |
-| `palette` | Shared colors are `pen`, `trim`, `paper`, `sea`, `water` and `green`. Land adds colors for ocean and land gradients, shores, woods, mountains (`peak`, `shadow`, `snow`), `fade` vignette, `bark` and `boundary`. The eight tree symbols cycle through the nonempty `foliage` array. Stars add `sky`, `cloud`, `dust` and `core`. Elevation adds `skyTop`, `skyBottom`, `ground`, `stone`, `stoneShade`, `cutaway`, `interior`, `accent`, `cloud`, `grid` and `fade`. |
+| `palette` | Shared colors are `pen`, `trim`, `paper`, `sea`, `water` and `green`. Land adds colors for ocean and land gradients, shores, woods, mountains (`peak`, `shadow`, `snow`), `fade` vignette, `bark` and `boundary`. The eight tree symbols cycle through the nonempty `foliage` array. Stars add `sky`, `cloud`, `dust` and `core`. Elevation adds `skyTop`, `skyBottom`, `ground`, `stone`, `stoneShade`, `cutaway`, `interior`, `accent`, `cloud`, `grid` and `fade`. Genealogy adds `card`, `cardBorder`, `band`, `bandAlt`, `accent`, `blood`, `union`, `special`, `loop`, `divine`, `grid` and `fade` (stock labels: **Pedigree**, **Obsidian**, **Ink**). Timeline adds `band`, `bandAlt`, `track`, `trackBorder`, `axis`, `accent`, `jump`, `loop`, `worldHop`, `retrograde`, `grid` and `fade` (stock labels: **Chronicle**, **Blueprint**, **Ink**). |
 | `routes` | An ordered array of at least two colors for comparing journeys. |
 | `font` | `face` is a comma-separated list of unquoted family names. Only Cartographer is bundled. Use a generic fallback for local fonts. `weight` runs from 100 to 900 in hundreds. `titleScale` sizes geographic titles and `placeScale` sizes settlement names. |
 | `base` | Land fills can use the `tint` gradient, solid `paper` or `raster` relief. Flat terrain without a raster uses the paper color. |
@@ -64,5 +64,7 @@ Each switch in `layers` controls visibility. Shared switches are `frame`, `title
 | Land | `rays`, `waves`, `shore`, `contours`, `wash`, `grass`, `forest`, `trees`, `peaks`, `lakes`, `rivers`, `boundaries`, `coast`, `texture`, `ships`, `compass`, `cartouche` |
 | Stars | `grid`, `scatter`, `clouds`, `arms`, `core` |
 | Elevation | `sky`, `strata`, `grid`, `structures`, `hatch`, `lines`, `clouds`, `vessels`, `axis`, `cartouche`, `texture` |
+| Genealogy | `bands`, `grid`, `edges`, `unions`, `nodes`, `annotations`, `cartouche`, `texture` |
+| Timeline | `eras`, `tracks`, `grid`, `spans`, `links`, `events`, `axis`, `annotations`, `cartouche`, `texture` |
 
 `forest` paints the underlying wash independently of individual `trees`. The map provides positions for ships, compass and cartouche. A regional crop excludes the land frame, compass and cartouche. Layer order and seeded placement live in [atlas/render/](../atlas/render/), shared by the browser and the SVG exporter. Hiding a layer preserves the positions of the remaining marks.

@@ -12,6 +12,8 @@
     "Visit",
     "Landmark",
     "Detail",
+    "Person",
+    "Event",
   ];
 
   function ensureSearchIndex() {
@@ -122,8 +124,10 @@
             }
           }
         }
+        const itemChart = item.geography?.chart || "land";
+        const settleLabel = itemChart === "genealogy" ? "Person" : itemChart === "timeline" ? "Event" : "Landmark";
         for (const name of Object.keys(item.places?.settlements || {})) {
-          if (!visited.has(name)) add(item, name, "Landmark");
+          if (!visited.has(name)) add(item, name, settleLabel);
         }
         for (const name of Object.keys(item.places?.details || {})) {
           if (!visited.has(name) && !Object.hasOwn(item.places?.settlements || {}, name)) {
@@ -322,12 +326,12 @@
 
       if (hit.type === "Region") {
         MR.setRegion(hit.label, { fitView: true, close: true });
-      } else if (hit.type === "Landmark" || hit.type === "Detail") {
+      } else if (hit.type === "Landmark" || hit.type === "Detail" || hit.type === "Person" || hit.type === "Event") {
         const dEntry = MR.data.places.details?.[hit.label];
         const pt = dEntry ? (Array.isArray(dEntry) ? dEntry.slice(0, 2) : dEntry.at) : trips.position(MR.data, hit.label);
         const [a, y0] = pt;
-        const spanX = hit.type === "Detail" ? 72 : 95;
-        const spanY = hit.type === "Detail" ? 48 : 65;
+        const spanX = hit.type === "Detail" ? 72 : hit.type === "Person" || hit.type === "Event" ? 180 : 95;
+        const spanY = hit.type === "Detail" ? 48 : hit.type === "Person" || hit.type === "Event" ? 120 : 65;
         MR.frame = MR.clampBoxToWorldAndPanel([a - spanX, y0 - spanY, spanX * 2, spanY * 2], [a, y0]);
         MR.fit(MR.frame, true);
       } else if (b) {

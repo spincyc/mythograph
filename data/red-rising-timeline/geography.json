@@ -1,0 +1,535 @@
+{
+  "chart": "timeline",
+  "calendar": "PCE (Post-Conquering Era), counting solar years from…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 170,
+        "label": "0 – 735 PCE",
+        "sublabel": "The Conquering &…",
+        "major": true
+      },
+      {
+        "x": 493.3,
+        "label": "736 – 743 PCE",
+        "sublabel": "Carving, The…",
+        "major": true
+      },
+      {
+        "x": 734.6,
+        "label": "743 – 753 PCE",
+        "sublabel": "First Decade of…",
+        "major": true
+      },
+      {
+        "x": 947.3,
+        "label": "Sept 753 – Mar…",
+        "sublabel": "Iron Gold & The…",
+        "major": true
+      },
+      {
+        "x": 1238,
+        "label": "Oct 754 – Mar…",
+        "sublabel": "Light Bringer:…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "conquering-society",
+      "label": "The Conquering & Seven…",
+      "dates": "0 – 735 PCE",
+      "xLeft": 40,
+      "xRight": 300,
+      "kind": "epoch"
+    },
+    {
+      "id": "institute-rising",
+      "label": "Carving, The Institute &…",
+      "dates": "736 – 743 PCE",
+      "xLeft": 306,
+      "xRight": 680.6,
+      "kind": "cycle"
+    },
+    {
+      "id": "solar-war-decade",
+      "label": "First Decade of the Solar…",
+      "dates": "743 – 753 PCE",
+      "xLeft": 686.6,
+      "xRight": 782.6,
+      "kind": "era"
+    },
+    {
+      "id": "iron-gold-dark-age",
+      "label": "Iron Gold & The Dark Age…",
+      "dates": "Sept 753 – Mar 754 PCE",
+      "xLeft": 788.6,
+      "xRight": 1105.9,
+      "kind": "apocalypse"
+    },
+    {
+      "id": "light-bringer-odyssey",
+      "label": "Light Bringer: Rim Odyssey…",
+      "dates": "Oct 754 – Mar 755 PCE",
+      "xLeft": 1111.9,
+      "xRight": 1364,
+      "kind": "cycle"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "mars-republic",
+      "label": "Mars & Solar Republic",
+      "sublabel": "Lykos, Agea, Phobos",
+      "yTop": 170,
+      "yBottom": 310,
+      "kind": "world",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "core-luna",
+      "label": "Luna, Earth & Core Society",
+      "sublabel": "Citadel, Venus, Remnant",
+      "yTop": 320,
+      "yBottom": 460,
+      "kind": "faction",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "mercury-front",
+      "label": "Mercury Theater",
+      "sublabel": "Tyche, Ladon, Heliopolis",
+      "yTop": 470,
+      "yBottom": 610,
+      "kind": "world",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "rim-jovian",
+      "label": "Rim Dominion (Jovian Moons)",
+      "sublabel": "Io, Ganymede,…",
+      "yTop": 620,
+      "yBottom": 760,
+      "kind": "faction",
+      "tint": "#7b4397"
+    },
+    {
+      "id": "obsidian-track",
+      "label": "Obsidian Volk & Ascomanni",
+      "sublabel": "Valkyrie Spires &…",
+      "yTop": 770,
+      "yBottom": 910,
+      "kind": "faction",
+      "tint": "#a37a2b"
+    }
+  ],
+  "spans": [
+    {
+      "label": "Rule of the Solar Society",
+      "track": "core-luna",
+      "x0": 152,
+      "x1": 698.7,
+      "y": 447,
+      "h": 13,
+      "kind": "reign",
+      "note": "743 years of Gold Color-caste rule from the Conquering until Octavia au Lune's fall."
+    },
+    {
+      "label": "Cassius & Lysander's Ten-Year…",
+      "track": "rim-jovian",
+      "x0": 152,
+      "x1": 890,
+      "y": 747,
+      "h": 13,
+      "kind": "voyage",
+      "note": "Cassius raises young Lysander aboard the Archimedes in exile across the Asteroid Belt."
+    },
+    {
+      "label": "The Solar War (Republic vs Core…",
+      "track": "mars-republic",
+      "x0": 322,
+      "x1": 929,
+      "y": 297,
+      "h": 13,
+      "kind": "war",
+      "note": "Over twelve years of brutal interplanetary warfare across Venus, Earth, Mars, Mercury, and the Rim."
+    },
+    {
+      "label": "Siege and Fall of Mercury",
+      "track": "mercury-front",
+      "x0": 804.6,
+      "x1": 1087.3,
+      "y": 597,
+      "h": 13,
+      "kind": "war",
+      "note": "Free Legions' Iron Rain on Mercury degenerates into Storm Gods floods, Ladon survival, and Atalantia/Lysander's conquest of Heliopolis."
+    }
+  ],
+  "events": [
+    {
+      "id": "ev_conquering",
+      "name": "The Conquering & Founding of the…",
+      "at": [
+        170,
+        395.6
+      ],
+      "date": "0 PCE",
+      "era": "conquering-society",
+      "track": "core-luna",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "The Conquering & Founding of the Society — Silenius au Lune and Akari au Raa conquer Old Earth from Luna and codify the fourteen-Color hierarchy."
+    },
+    {
+      "id": "ev_dark_revolt",
+      "name": "The Dark Revolt of the Obsidians",
+      "at": [
+        170,
+        845.6
+      ],
+      "date": "c. 210–215 PCE",
+      "era": "conquering-society",
+      "track": "obsidian-track",
+      "kind": "battle",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Failed Obsidian rebellion crushed by the Golds, leading to Norse myth-conditioning and exile of the Ascomanni to the Kuiper Belt."
+    },
+    {
+      "id": "ev_rhea",
+      "name": "The Burning of Rhea",
+      "at": [
+        170,
+        695.6
+      ],
+      "date": "c. 693 PCE",
+      "era": "conquering-society",
+      "track": "rim-jovian",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Ash Lord Magnus au Grimmus incinerates the Saturnian moon Rhea on Octavia's orders to break a Rim rebellion."
+    },
+    {
+      "id": "ev_eo_carving",
+      "name": "Execution of Eo & Darrow's Carving…",
+      "at": [
+        340,
+        226
+      ],
+      "date": "736–737 PCE",
+      "era": "institute-rising",
+      "track": "mars-republic",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Execution of Eo & Darrow's Carving into Gold — After Eo's hanging in Lykos, the Sons of Ares rescue Darrow and Carver Mickey transforms him into a Peerless Gold."
+    },
+    {
+      "id": "ev_institute",
+      "name": "Martian Institute & Conquest of…",
+      "at": [
+        493.3,
+        270.8
+      ],
+      "date": "737–738 PCE",
+      "era": "institute-rising",
+      "track": "mars-republic",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Martian Institute & Conquest of Olympus — Darrow kills Julian in the Passage, leads House Mars and the Howlers to conquer Olympus, defeats the Jackal, and joins House Augustus."
+    },
+    {
+      "id": "ev_gala_lions_rain",
+      "name": "Luna Gala Duel, Lion's Rain &…",
+      "at": [
+        646.6,
+        248.4
+      ],
+      "date": "741–742 PCE",
+      "era": "institute-rising",
+      "track": "mars-republic",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Luna Gala Duel, Lion's Rain & Triumph Betrayal — Darrow ignites Gold civil war, drops an Iron Rain on Mars, learns Fitchner is Ares, and is betrayed by Roque and Adrius at the Triumph."
+    },
+    {
+      "id": "ev_ganymede_dockyards",
+      "name": "Battle of Ilium & Destruction of…",
+      "at": [
+        493.3,
+        695.6
+      ],
+      "date": "743 PCE",
+      "era": "institute-rising",
+      "track": "rim-jovian",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Battle of Ilium & Destruction of Ganymede Dockyards — Darrow defeats Roque's Sword Armada with Rim aid, then secretly destroys the Rim's Ganymede Dockyards to prevent future Jovian intervention."
+    },
+    {
+      "id": "ev_fall_luna",
+      "name": "Fall of Luna & Founding of the…",
+      "at": [
+        493.3,
+        395.6
+      ],
+      "date": "743 PCE",
+      "era": "institute-rising",
+      "track": "core-luna",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Fall of Luna & Founding of the Solar Republic — Darrow, Virginia, Sevro, and Cassius kill Aja and Octavia, execute the Jackal, free the lowColors, and crown Virginia Sovereign while Cassius takes Lysander into exile."
+    },
+    {
+      "id": "ev_mercury_rain",
+      "name": "Rogue Iron Rain on Mercury &…",
+      "at": [
+        822.6,
+        526
+      ],
+      "date": "Sept 753 PCE",
+      "era": "iron-gold-dark-age",
+      "track": "mercury-front",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Rogue Iron Rain on Mercury & Senate Rupture — Darrow disobeys the Republic Senate to drop an Iron Rain on Mercury, fracturing the Republic; meanwhile Dido exposes Ganymede and forces the Rim to war."
+    },
+    {
+      "id": "ev_ladon_heliopolis",
+      "name": "Battle of the Ladon & Fall of…",
+      "at": [
+        1071.9,
+        570.8
+      ],
+      "date": "Feb–Mar 754 PCE",
+      "era": "iron-gold-dark-age",
+      "track": "mercury-front",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Battle of the Ladon & Fall of Heliopolis on Mercury — Atalantia and Lysander trap and crush the Free Legions on Mercury; Lysander shoots Alexandar; Cassius returns to extract Darrow aboard the Archimedes."
+    },
+    {
+      "id": "ev_day_red_doves",
+      "name": "Day of Red Doves & Rise of The…",
+      "at": [
+        947.3,
+        395.6
+      ],
+      "date": "Jan 754 PCE",
+      "era": "iron-gold-dark-age",
+      "track": "core-luna",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Day of Red Doves & Rise of The Abomination on Luna — The Jackal's clone and Lilath slaughter the Republic Senate (killing Daxo and Dancer) and seize Luna; Virginia barely escapes to Mars."
+    },
+    {
+      "id": "ev_fa_invasion",
+      "name": "Volsung Fa Murders Sefi & Invades…",
+      "at": [
+        947.3,
+        845.6
+      ],
+      "date": "Mar 754 PCE",
+      "era": "iron-gold-dark-age",
+      "track": "obsidian-track",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Volsung Fa Murders Sefi & Invades Mars — Atlas's Gorgon proxy Volsung Fa kills Sefi and Ephraim on Mars, hijacking the Obsidian Volk while Harmony's Red Hand murders infant Ulysses."
+    },
+    {
+      "id": "ev_phobos_siege",
+      "name": "Battle of Phobos & Death of Ajax…",
+      "at": [
+        1238,
+        245.6
+      ],
+      "date": "Late 754–755 PCE",
+      "era": "light-bringer-odyssey",
+      "track": "mars-republic",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Battle of Phobos & Death of Ajax au Grimmus — Lysander takes Phobos from Virginia's defenders, though Victra and Thraxa slay Ajax au Grimmus during the siege."
+    },
+    {
+      "id": "ev_fa_duel_covenant",
+      "name": "Darrow Slays Volsung Fa & Forges…",
+      "at": [
+        1145.9,
+        676
+      ],
+      "date": "Early 755 PCE",
+      "era": "light-bringer-odyssey",
+      "track": "rim-jovian",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Darrow Slays Volsung Fa & Forges the Rim–Republic Covenant — Darrow rescues Sevro, defeats Volsung Fa using his new Breath of Stone form, restores Volga to the Volk, and unites Mars, Daughters of Athena, and Diomedes's Rim."
+    },
+    {
+      "id": "ev_hangar_17b",
+      "name": "Hangar 17B & Sack of Demeter's…",
+      "at": [
+        1330,
+        720.8
+      ],
+      "date": "Mar 755 PCE",
+      "era": "light-bringer-odyssey",
+      "track": "rim-jovian",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Hangar 17B & Sack of Demeter's Garter — Atlas reveals the Color-targeted Eidmi bioweapon; Cassius kills Atlas but Lysander murders Cassius in Hangar 17B and starves the Rim by destroying Demeter's Garter."
+    }
+  ],
+  "links": [
+    {
+      "from": "ev_conquering",
+      "to": "ev_dark_revolt",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Color hierarchy provokes…"
+    },
+    {
+      "from": "ev_rhea",
+      "to": "ev_ganymede_dockyards",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Rim distrust of Core…"
+    },
+    {
+      "from": "ev_eo_carving",
+      "to": "ev_institute",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Carved Darrow…"
+    },
+    {
+      "from": "ev_institute",
+      "to": "ev_gala_lions_rain",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Julian's death and…"
+    },
+    {
+      "from": "ev_ganymede_dockyards",
+      "to": "ev_mercury_rain",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Leaked Ganymede footage…"
+    },
+    {
+      "from": "ev_fall_luna",
+      "to": "ev_mercury_rain",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "Ten years of Solar War…"
+    },
+    {
+      "from": "ev_fall_luna",
+      "to": "ev_day_red_doves",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Lilath clones executed…"
+    },
+    {
+      "from": "ev_mercury_rain",
+      "to": "ev_ladon_heliopolis",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Isolated Free Legions…"
+    },
+    {
+      "from": "ev_ladon_heliopolis",
+      "to": "ev_phobos_siege",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Victorious Lysander…"
+    },
+    {
+      "from": "ev_fa_invasion",
+      "to": "ev_fa_duel_covenant",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Darrow hunts Volsung Fa…"
+    },
+    {
+      "from": "ev_fa_duel_covenant",
+      "to": "ev_hangar_17b",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "label": "Lysander's betrayal and…"
+    }
+  ],
+  "note": "Chronological structure of Red Rising (PCE (Post-Conquering Era), counting solar years from…). Temporal mechanics: Ten-year narrative jump between trilogies: the original trilogy spans 736–743 PCE (7 years), jumps a decade of grinding Solar War (743–753 PCE) to Iron Gold, and then compresses Iron Gold, Dark Age, and Light Bringer into 18 ultra-dense months (Sept 753 – Mar 755 PCE).; Multi-theater synchronized…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Red_Rising",
+    "https://red-rising.fandom.com/wiki/Timeline",
+    "https://red-rising.fandom.com/wiki/The_Conquering",
+    "https://red-rising.fandom.com/wiki/Dark_Age",
+    "https://red-rising.fandom.com/wiki/Light_Bringer",
+    "https://red-rising.fandom.com/wiki/Battle_of_the_Ladon"
+  ]
+}

@@ -1,0 +1,679 @@
+{
+  "chart": "timeline",
+  "calendar": "Relative Chronology anchored to FitzChivalry…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 91,
+        "label": "Centuries…",
+        "sublabel": "Elderling Golden…",
+        "major": true
+      },
+      {
+        "x": 279.2,
+        "label": "Fitz Ages 6–20",
+        "sublabel": "The Farseer…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 527.6,
+        "label": "Fitz Ages ~24–27",
+        "sublabel": "The Liveship…",
+        "major": true
+      },
+      {
+        "x": 756,
+        "label": "Fitz Ages 35–36",
+        "sublabel": "The Tawny Man…",
+        "major": true
+      },
+      {
+        "x": 984.4,
+        "label": "Fitz Ages ~37–41",
+        "sublabel": "The Rain Wild…",
+        "major": true
+      },
+      {
+        "x": 1232.8,
+        "label": "Fitz Ages ~48–63",
+        "sublabel": "The Fitz and the…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era-ancient",
+      "label": "Elderling Golden Age &…",
+      "dates": "Centuries Pre-Farseer",
+      "xLeft": 40,
+      "xRight": 141.9,
+      "kind": "mythic"
+    },
+    {
+      "id": "era-farseer",
+      "label": "The Farseer Trilogy…",
+      "dates": "Fitz Ages 6–20",
+      "xLeft": 147.9,
+      "xRight": 410.4,
+      "kind": "era"
+    },
+    {
+      "id": "era-liveship",
+      "label": "The Liveship Traders",
+      "dates": "Fitz Ages ~24–27",
+      "xLeft": 416.4,
+      "xRight": 638.8,
+      "kind": "era"
+    },
+    {
+      "id": "era-tawny",
+      "label": "The Tawny Man Trilogy",
+      "dates": "Fitz Ages 35–36",
+      "xLeft": 644.8,
+      "xRight": 867.2,
+      "kind": "era"
+    },
+    {
+      "id": "era-rainwild",
+      "label": "The Rain Wild Chronicles",
+      "dates": "Fitz Ages ~37–41",
+      "xLeft": 873.2,
+      "xRight": 1095.6,
+      "kind": "era"
+    },
+    {
+      "id": "era-fitzfool",
+      "label": "The Fitz and the Fool…",
+      "dates": "Fitz Ages ~48–63",
+      "xLeft": 1101.6,
+      "xRight": 1364,
+      "kind": "epoch"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "trk-six-duchies",
+      "label": "Six Duchies & Buckkeep",
+      "sublabel": "Farseers, Skill, Wit",
+      "yTop": 170,
+      "yBottom": 310,
+      "kind": "realm",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "trk-bingtown",
+      "label": "Bingtown, Pirate Isles &…",
+      "sublabel": "Traders, Liveships,…",
+      "yTop": 320,
+      "yBottom": 460,
+      "kind": "realm",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "trk-rainwilds",
+      "label": "Rain Wilds & Kelsingra",
+      "sublabel": "Serpents, Dragons,…",
+      "yTop": 470,
+      "yBottom": 610,
+      "kind": "world",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "trk-clerres",
+      "label": "Clerres & White Prophets",
+      "sublabel": "The Fool, Servants, Bee",
+      "yTop": 620,
+      "yBottom": 760,
+      "kind": "thread",
+      "tint": "#7b4397"
+    },
+    {
+      "id": "trk-outislands",
+      "label": "Outislands & Mountains",
+      "sublabel": "Red Ships, Aslevjal,…",
+      "yTop": 770,
+      "yBottom": 910,
+      "kind": "realm",
+      "tint": "#a37a2b"
+    }
+  ],
+  "spans": [
+    {
+      "label": "The Red-Ship War",
+      "track": "trk-six-duchies",
+      "x0": 163.9,
+      "x1": 847.4,
+      "y": 297,
+      "h": 13,
+      "kind": "war",
+      "note": "Outislander Forging raids defeated by Verity-as-Dragon."
+    },
+    {
+      "label": "Fitz's Exile as Tom Badgerlock",
+      "track": "trk-six-duchies",
+      "x0": 719.4,
+      "x1": 1250.8,
+      "y": 297,
+      "h": 13,
+      "kind": "hibernation",
+      "note": "15 quiet years in the forest cottage with Nighteyes and Hap."
+    },
+    {
+      "label": "Liveship War & Pirate Isles…",
+      "track": "trk-bingtown",
+      "x0": 432.4,
+      "x1": 857.4,
+      "y": 447,
+      "h": 13,
+      "kind": "war",
+      "note": "Bingtown rebellion against Jamaillia, Kennit's rise, and Tintaglia's awakening."
+    },
+    {
+      "label": "Kelsingra Upriver Expedition",
+      "track": "trk-rainwilds",
+      "x0": 150,
+      "x1": 801.9,
+      "y": 597,
+      "h": 13,
+      "kind": "voyage",
+      "note": "Stunted Cassarick dragons and young keepers rediscover Kelsingra."
+    }
+  ],
+  "events": [
+    {
+      "id": "el-cataclysm",
+      "name": "Fall of Kelsingra & Dragon…",
+      "at": [
+        91,
+        545.6
+      ],
+      "date": "Centuries Pre-Farseer",
+      "era": "era-ancient",
+      "track": "trk-rainwilds",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Fall of Kelsingra & Dragon Extinction — Volcanic cataclysm buries Elderling cities and traps surviving dragons in wizardwood cocoons."
+    },
+    {
+      "id": "el-moonseye",
+      "name": "Young Fitz Brought to Buckkeep",
+      "at": [
+        181.9,
+        226
+      ],
+      "date": "Fitz Age 6",
+      "era": "era-farseer",
+      "track": "trk-six-duchies",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Chivalry abdicates; Burrich takes six-year-old Fitz; Shrewd and Chade begin his secret assassin training."
+    },
+    {
+      "id": "el-forge-raids",
+      "name": "First Forging Raids at Forge &…",
+      "at": [
+        246.7,
+        270.8
+      ],
+      "date": "Fitz Age ~13",
+      "era": "era-farseer",
+      "track": "trk-six-duchies",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "First Forging Raids at Forge & Skill Apprenticeship — Red-Ship raiders introduce soul-emptying Forging along the coast; Galen sabotages Fitz's Skill training."
+    },
+    {
+      "id": "el-regal-coup",
+      "name": "Murder of King Shrewd & Fitz's…",
+      "at": [
+        311.6,
+        248.4
+      ],
+      "date": "Fitz Age ~17",
+      "era": "era-farseer",
+      "track": "trk-six-duchies",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Murder of King Shrewd & Fitz's 'Death' — Regal murders Shrewd and tortures Fitz to death; Fitz's mind shelters inside Nighteyes until Burrich and Chade exhume him."
+    },
+    {
+      "id": "el-verity-dragon",
+      "name": "Conception of Dutiful & Awakening…",
+      "at": [
+        376.4,
+        226
+      ],
+      "date": "Fitz Age ~19–20",
+      "era": "era-farseer",
+      "track": "trk-six-duchies",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Conception of Dutiful & Awakening of Verity-as-Dragon — At The Quarry, Verity inhabits Fitz's body with Kettricken, then becomes a stone dragon to shatter the Red-Ship fleet; Fitz fakes death so Molly and Burrich can raise Nettle."
+    },
+    {
+      "id": "el-jhaampe",
+      "name": "Jhaampe Embassy & Verity Weds…",
+      "at": [
+        279.2,
+        845.6
+      ],
+      "date": "Fitz Age ~15",
+      "era": "era-farseer",
+      "track": "trk-outislands",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Jhaampe Embassy & Verity Weds Kettricken — Fitz foils Regal's plot to murder Prince Rurisk and Verity; bonds his Wit to wolf cub Nighteyes soon after."
+    },
+    {
+      "id": "el-vivacia-quicken",
+      "name": "Ephron Vestrit's Death &…",
+      "at": [
+        450.4,
+        376
+      ],
+      "date": "Fitz Age ~24",
+      "era": "era-liveship",
+      "track": "trk-bingtown",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Ephron Vestrit's Death & Quickening of Vivacia — Vivacia awakens on Ephron's passing; Kyle Haven usurps command from Althea and forces Wintrow aboard."
+    },
+    {
+      "id": "el-wintrow-kennit",
+      "name": "Capture of Vivacia & Kennit's…",
+      "at": [
+        527.6,
+        420.8
+      ],
+      "date": "Fitz Age ~25",
+      "era": "era-liveship",
+      "track": "trk-bingtown",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Capture of Vivacia & Kennit's Pirate Ascendancy — Captain Kennit seizes Vivacia as his flagship, bonding Wintrow and Etta to his campaign for the Pirate Isles crown."
+    },
+    {
+      "id": "el-amber-paragon",
+      "name": "Amber Re-Carves Paragon & Malta…",
+      "at": [
+        604.8,
+        398.4
+      ],
+      "date": "Fitz Age ~25–26",
+      "era": "era-liveship",
+      "track": "trk-bingtown",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Amber Re-Carves Paragon & Malta Wakes Tintaglia — The Fool (as woodcarver Amber) gives mad liveship Paragon Fitz's face; Malta uncovers Tintaglia's cocoon beneath Trehaug."
+    },
+    {
+      "id": "el-liveship-climax",
+      "name": "Death of Kennit, Battle of…",
+      "at": [
+        527.6,
+        545.6
+      ],
+      "date": "Fitz Age ~27",
+      "era": "era-liveship",
+      "track": "trk-rainwilds",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Death of Kennit, Battle of Bingtown & Serpents' Migration — Tintaglia saves Bingtown; Kennit dies leaving Etta pregnant with Kennitsson; Wintrow & Althea guide the sea serpents upriver to cocoon."
+    },
+    {
+      "id": "el-fool-returns",
+      "name": "Lord Golden Recalls Tom Badgerlock…",
+      "at": [
+        678.8,
+        226
+      ],
+      "date": "Fitz Age 35",
+      "era": "era-tawny",
+      "track": "trk-six-duchies",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Lord Golden Recalls Tom Badgerlock to Buckkeep — The Fool draws Fitz out of 15-year retirement to serve as hidden bodyguard and Skill-tutor to young Prince Dutiful."
+    },
+    {
+      "id": "el-piebald",
+      "name": "Piebald Abduction of Prince…",
+      "at": [
+        756,
+        270.8
+      ],
+      "date": "Fitz Age 35",
+      "era": "era-tawny",
+      "track": "trk-six-duchies",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Piebald Abduction of Prince Dutiful & Nighteyes's Death — Fitz and Nighteyes rescue Dutiful from Laudwine's Wit-extremist plot; Nighteyes dies peacefully beside Fitz in the snow."
+    },
+    {
+      "id": "el-bingtown-embassy",
+      "name": "Outislander Betrothal & Bingtown…",
+      "at": [
+        833.2,
+        248.4
+      ],
+      "date": "Fitz Age 35–36",
+      "era": "era-tawny",
+      "track": "trk-six-duchies",
+      "kind": "convergence",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Outislander Betrothal & Bingtown Embassy at Buckkeep — Selden Vestrit and Tintaglia's envoys meet the Farseer court; Narcheska Elliania demands Icefyre's head."
+    },
+    {
+      "id": "el-aslevjal",
+      "name": "Aslevjal Expedition, Freeing of…",
+      "at": [
+        756,
+        845.6
+      ],
+      "date": "Fitz Age 36",
+      "era": "era-tawny",
+      "track": "trk-outislands",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Aslevjal Expedition, Freeing of Icefyre & Fool's Resurrection — Fitz kills the Pale Woman, resurrects the tortured Fool via profound Skill-mingling (unwittingly seeding Bee), frees Icefyre to mate with Tintaglia, and returns to Molly."
+    },
+    {
+      "id": "el-cassarick-hatch",
+      "name": "Stunted Dragon Hatching at Cassarick",
+      "at": [
+        907.2,
+        526
+      ],
+      "date": "Fitz Age ~37",
+      "era": "era-rainwild",
+      "track": "trk-rainwilds",
+      "kind": "birth",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Serpents hatch late into deformed flightless dragons (Sintara, Mercor, Heeby); Thymara and keepers lead them upriver aboard Leftrin's liveship Tarman."
+    },
+    {
+      "id": "el-rainwild-flood",
+      "name": "Rain Wild Flood Surge & Kelsingra…",
+      "at": [
+        984.4,
+        570.8
+      ],
+      "date": "Fitz Age ~38",
+      "era": "era-rainwild",
+      "track": "trk-rainwilds",
+      "kind": "milestone",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Rain Wild Flood Surge & Kelsingra Bridge — Acidic floodwaters force keepers and young dragons up the river gorge to the drowned bridge opposite Kelsingra."
+    },
+    {
+      "id": "el-kelsingra",
+      "name": "Rediscovery of Kelsingra & Opening…",
+      "at": [
+        1061.6,
+        548.4
+      ],
+      "date": "Fitz Age ~39–40",
+      "era": "era-rainwild",
+      "track": "trk-rainwilds",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Rediscovery of Kelsingra & Opening of the Silver Wells — Keepers and dragons cross into ancient Kelsingra; Silver restores the dragons' wings and transforms keepers into true Elderlings."
+    },
+    {
+      "id": "el-chalced-war",
+      "name": "Dragon Assault on Chalced & Birth…",
+      "at": [
+        984.4,
+        395.6
+      ],
+      "date": "Fitz Age ~41",
+      "era": "era-rainwild",
+      "track": "trk-bingtown",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Dragon Assault on Chalced & Birth of Ephron Khuprus — Reborn dragons shatter the Chalcedean Duke's dragon-flesh hunt; Malta and Reyn's Elderling son survives."
+    },
+    {
+      "id": "el-bee-birth",
+      "name": "Birth of Bee Farseer at Withywoods",
+      "at": [
+        1135.6,
+        676
+      ],
+      "date": "Fitz Age ~51",
+      "era": "era-fitzfool",
+      "track": "trk-clerres",
+      "kind": "birth",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Born tiny and pale after a two-year pregnancy; Molly passes away nine winters later."
+    },
+    {
+      "id": "el-withywoods-raid",
+      "name": "Fool's Escape from Clerres & Raid…",
+      "at": [
+        1232.8,
+        720.8
+      ],
+      "date": "Fitz Age ~60",
+      "era": "era-fitzfool",
+      "track": "trk-clerres",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Fool's Escape from Clerres & Raid on Withywoods — Mutilated Beloved reaches Fitz; Dwalia and Clerres Servants burn Withywoods and abduct Bee across the sea."
+    },
+    {
+      "id": "el-clerres-fall",
+      "name": "Siege & Burning of Clerres",
+      "at": [
+        1330,
+        698.4
+      ],
+      "date": "Fitz Age ~62",
+      "era": "era-fitzfool",
+      "track": "trk-clerres",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Bee escapes and triggers Clerres's downfall; Fitz, Beloved, Althea, Brashen, Wintrow, Kennitsson, and dragons shatter the Four's prophetic cartel."
+    },
+    {
+      "id": "el-fitz-recognized",
+      "name": "Public Recognition of FitzChivalry…",
+      "at": [
+        1232.8,
+        545.6
+      ],
+      "date": "Fitz Age ~61",
+      "era": "era-fitzfool",
+      "track": "trk-rainwilds",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Public Recognition of FitzChivalry & Crossing to Kelsingra — Dutiful publicly restores Fitz as Prince FitzChivalry; Fitz, Fool, Per, Lant, and Spark use Skill-pillars to reach Kelsingra and board Paragon."
+    },
+    {
+      "id": "el-stone-wolf",
+      "name": "Carving of the Wolf of the West at…",
+      "at": [
+        1232.8,
+        245.6
+      ],
+      "date": "Fitz Age ~63",
+      "era": "era-fitzfool",
+      "track": "trk-six-duchies",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Carving of the Wolf of the West at The Quarry — Poisoned by Silver-worms in Clerres's tunnels, Fitz returns to The Quarry and carves a stone wolf; Fitz, The Fool, and Nighteyes enter it together as Bee begins her own life."
+    }
+  ],
+  "links": [
+    {
+      "from": "el-cataclysm",
+      "to": "el-vivacia-quicken",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Buried dragon cocoons…"
+    },
+    {
+      "from": "el-regal-coup",
+      "to": "el-verity-dragon",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Regal's usurpation…"
+    },
+    {
+      "from": "el-verity-dragon",
+      "to": "el-amber-paragon",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Fool travels south as…"
+    },
+    {
+      "from": "el-liveship-climax",
+      "to": "el-cassarick-hatch",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Saved serpents cocoon…"
+    },
+    {
+      "from": "el-aslevjal",
+      "to": "el-bee-birth",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Fitz's…"
+    },
+    {
+      "from": "el-aslevjal",
+      "to": "el-chalced-war",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Tintaglia & Icefyre's…"
+    },
+    {
+      "from": "el-kelsingra",
+      "to": "el-fitz-recognized",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Kelsingra's Skill-pillar…"
+    },
+    {
+      "from": "el-withywoods-raid",
+      "to": "el-clerres-fall",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Bee's abduction draws…"
+    },
+    {
+      "from": "el-clerres-fall",
+      "to": "el-stone-wolf",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Fitz's fatal Silver-worm…"
+    }
+  ],
+  "note": "Chronological structure of The Realm of the Elderlings (Relative Chronology anchored to FitzChivalry…). Temporal mechanics: No universal calendar epoch: Robin Hobb anchors chronology via Fitz's age, seasonal winters, and cross-series cameo bridges (Amber/The Fool moving from Buckkeep to Bingtown and back); Minor internal age arithmetic drift across 16 books (Fitz's exact age between Assassin's Quest and Fool's…",
+  "sources": [
+    "https://robinhobbelderlings.fandom.com/wiki/Timeline",
+    "https://www.theplenty.net/wiki/index.php?title=Timeline",
+    "https://en.wikipedia.org/wiki/Farseer_trilogy",
+    "https://en.wikipedia.org/wiki/Liveship_Traders_Trilogy",
+    "https://en.wikipedia.org/wiki/The_Rain_Wild_Chronicles",
+    "https://www.robinhobb.com/"
+  ]
+}

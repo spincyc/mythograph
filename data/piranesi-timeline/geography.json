@@ -1,0 +1,488 @@
+{
+  "chart": "timeline",
+  "calendar": "Dual-Calendar Reconciliation: Piranesi's subjective…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 113.9,
+        "label": "Timeless /…",
+        "sublabel": "Ancient Dead of…",
+        "major": true
+      },
+      {
+        "x": 296.8,
+        "label": "1987 – 2001",
+        "sublabel": "The Arne-Sayles…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 508.8,
+        "label": "Dec 2011 – Nov…",
+        "sublabel": "Abduction &…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 720.8,
+        "label": "2013 – Early 2018",
+        "sublabel": "Piranesi's Named…",
+        "major": true
+      },
+      {
+        "x": 991,
+        "label": "May – Nov 2018",
+        "sublabel": "Year of the…",
+        "major": true
+      },
+      {
+        "x": 1261.1,
+        "label": "Nov 26, 2018 –…",
+        "sublabel": "Gregorian…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "timeless-house",
+      "label": "Ancient Dead of the House",
+      "dates": "Timeless / Pre-1987",
+      "xLeft": 40,
+      "xRight": 187.8,
+      "kind": "mythic"
+    },
+    {
+      "id": "cult-era",
+      "label": "The Arne-Sayles Circle &…",
+      "dates": "1987 – 2001",
+      "xLeft": 193.8,
+      "xRight": 399.8,
+      "kind": "era"
+    },
+    {
+      "id": "entrapment",
+      "label": "Abduction & Amnesia…",
+      "dates": "Dec 2011 – Nov 2012",
+      "xLeft": 405.8,
+      "xRight": 611.8,
+      "kind": "dilation"
+    },
+    {
+      "id": "named-years",
+      "label": "Piranesi's Named Years…",
+      "dates": "2013 – Early 2018",
+      "xLeft": 617.8,
+      "xRight": 823.8,
+      "kind": "cycle"
+    },
+    {
+      "id": "albatross-year",
+      "label": "Year of the Albatross &…",
+      "dates": "May – Nov 2018",
+      "xLeft": 829.8,
+      "xRight": 1152.2,
+      "kind": "apocalypse"
+    },
+    {
+      "id": "london-return",
+      "label": "Gregorian Restoration &…",
+      "dates": "Nov 26, 2018 – 2019",
+      "xLeft": 1158.2,
+      "xRight": 1364,
+      "kind": "era"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "real-world",
+      "label": "Britain & Italy (Gregorian…",
+      "sublabel": "Manchester, Perugia,…",
+      "yTop": 170,
+      "yBottom": 410,
+      "kind": "world",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "house-chronicle",
+      "label": "The House (Piranesi's…",
+      "sublabel": "Journals 1–10 & Tides",
+      "yTop": 420,
+      "yBottom": 660,
+      "kind": "realm",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "memory-epistemic",
+      "label": "Memory, Ritual & Discovery",
+      "sublabel": "Matthew Rose Sorensen…",
+      "yTop": 670,
+      "yBottom": 910,
+      "kind": "personal",
+      "tint": "#2b7a57"
+    }
+  ],
+  "spans": [
+    {
+      "label": "Laurence Arne-Sayles's Prison…",
+      "track": "real-world",
+      "x0": 208.8,
+      "x1": 884,
+      "y": 397,
+      "h": 13,
+      "kind": "hibernation",
+      "note": "Four-year imprisonment following police discovery of James Ritter walled up in Whalley Range."
+    },
+    {
+      "label": "Matthew Rose Sorensen's…",
+      "track": "house-chronicle",
+      "x0": 150,
+      "x1": 756.1,
+      "y": 647,
+      "h": 13,
+      "kind": "hibernation",
+      "note": "Six-and-a-half years trapped inside the Distributary World while Valentine Ketterley exploits his research."
+    },
+    {
+      "label": "Journal No. 1–2 · Pre-Amnesia…",
+      "track": "memory-epistemic",
+      "x0": 490.8,
+      "x1": 1024.9,
+      "y": 897,
+      "h": 13,
+      "kind": "era",
+      "note": "Original diaries kept under Matthew Rose Sorensen's real calendar prior to complete amnesia."
+    },
+    {
+      "label": "Journals No. 3–9 · The Poetic…",
+      "track": "house-chronicle",
+      "x0": 628.1,
+      "x1": 1136.2,
+      "y": 647,
+      "h": 13,
+      "kind": "cycle",
+      "note": "Six named years spanning Weeping and Wailing, Coral Halls, Constellations, Counting the Dead, Collapsed Ceilings, and 960th Western Hall."
+    }
+  ],
+  "events": [
+    {
+      "id": "pir-ancient",
+      "name": "Ancient Dead Laid in the House…",
+      "at": [
+        113.9,
+        549.6
+      ],
+      "date": "Timeless",
+      "era": "timeless-house",
+      "track": "house-chronicle",
+      "kind": "milestone",
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Ancient Dead Laid in the House (Fish-Leather Man & Folded-Up Child) — Long before Arne-Sayles, ancient travelers perished inside the House, leaving #5–#14 (People of the Alcove) and #15 (The Folded-Up Child)."
+    },
+    {
+      "id": "pir-perugia",
+      "name": "Casale del Pino Retreat &…",
+      "at": [
+        226.8,
+        266
+      ],
+      "date": "Summer 1987",
+      "era": "cult-era",
+      "track": "real-world",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Casale del Pino Retreat & Disappearance of Maurizio Giussani — Arne-Sayles leads disciples (Ketterley, Stanley Ovenden, et al.) in Italy; philosophy student Maurizio Giussani vanishes after dinner, triggering police inquiries."
+    },
+    {
+      "id": "pir-ritter",
+      "name": "Rescue of James Ritter in Whalley…",
+      "at": [
+        366.8,
+        342.8
+      ],
+      "date": "1997",
+      "era": "cult-era",
+      "track": "real-world",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Rescue of James Ritter in Whalley Range & Arne-Sayles Imprisoned — Police find James Ritter behind a false wall in Manchester babbling of infinite statue halls and tides; Arne-Sayles serves four years. Sylvia D'Agostino and Stanley…"
+    },
+    {
+      "id": "pir-j1-abduction",
+      "name": "Journal 1–2: Matthew Interviews…",
+      "at": [
+        508.8,
+        299.6
+      ],
+      "date": "Dec 2011 – May 2012",
+      "era": "entrapment",
+      "track": "real-world",
+      "kind": "jump",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Journal 1–2: Matthew Interviews Ketterley & Addedomarus Abduction — London writer Matthew Rose Sorensen investigates Arne-Sayles, visits Valentine Ketterley near Battersea Park, and is cast across the threshold into the First Vestibule."
+    },
+    {
+      "id": "pir-j3-weeping",
+      "name": "Journal 3: Calendar Break — Year…",
+      "at": [
+        508.8,
+        799.6
+      ],
+      "date": "Nov 2012",
+      "era": "entrapment",
+      "track": "memory-epistemic",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Journal 3: Calendar Break — Year of Weeping and Wailing — November 2012 is crossed out and renamed 'Year of Weeping and Wailing'; the House erases Matthew's past and Ketterley mockingly dubs him 'Piranesi'."
+    },
+    {
+      "id": "pir-j4-coral",
+      "name": "Journal 3–5: Coral Halls,…",
+      "at": [
+        650.8,
+        516
+      ],
+      "date": "2013 – 2015",
+      "era": "named-years",
+      "track": "house-chronicle",
+      "kind": "discovery",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Journal 3–5: Coral Halls, Constellations & Counting the Dead — Piranesi charts the Coral Halls (2013), names the Constellations (2014), and counts and tends all thirteen skeletons in the Year I Counted and Named the Dead (2015)."
+    },
+    {
+      "id": "pir-j6-collapse",
+      "name": "Journal 6–9: North-Eastern Ceiling…",
+      "at": [
+        790.8,
+        592.8
+      ],
+      "date": "2016 – 2017",
+      "era": "named-years",
+      "track": "house-chronicle",
+      "kind": "milestone",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Journal 6–9: North-Eastern Ceiling Collapse & 960th Western Hall — Ceilings collapse in the 20th–21st North-Eastern Halls (2016); Piranesi journeys to the 960th Western Hall (2017) while continuing Tuesday/Friday meetings with the Other."
+    },
+    {
+      "id": "pir-three-tides",
+      "name": "Part 1: Three Tides Join in Ninth…",
+      "at": [
+        863.8,
+        516
+      ],
+      "date": "5th Month, Year of the…",
+      "era": "albatross-year",
+      "track": "house-chronicle",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Part 1: Three Tides Join in Ninth Vestibule & Year of the Albatross — Journal No. 10 opens in the Year the Albatross Came to the South-Western Halls; Piranesi watches the once-every-eight-years Three Tides converge from atop the Woman…"
+    },
+    {
+      "id": "pir-wave",
+      "name": "Part 6: The Great Flood Wave &…",
+      "at": [
+        1118.2,
+        592.8
+      ],
+      "date": "27th Day (Nov 2018)",
+      "era": "albatross-year",
+      "track": "house-chronicle",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Part 6: The Great Flood Wave & Drowning of Valentine Ketterley — A colossal tidal wave overwhelms the Middle Halls; Ketterley is swept from his kayak and drowns while Piranesi and Raphael survive perched atop the Horned Giant in the First…"
+    },
+    {
+      "id": "pir-prophet",
+      "name": "Part 3: Encounter with The Prophet…",
+      "at": [
+        863.8,
+        766
+      ],
+      "date": "Year of the Albatross…",
+      "era": "albatross-year",
+      "track": "memory-epistemic",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Part 3: Encounter with The Prophet (Arne-Sayles) in the Labyrinth — Laurence Arne-Sayles enters the House in a ragged suit, speaks the forbidden names Ketterley, Ovenden, and D'Agostino, and alerts Piranesi to a 'Sixteenth Person'."
+    },
+    {
+      "id": "pir-fragments",
+      "name": "Parts 4–5: 16's Chalk Messages &…",
+      "at": [
+        1118.2,
+        842.8
+      ],
+      "date": "1st Day of 9th Month,…",
+      "era": "albatross-year",
+      "track": "memory-epistemic",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Parts 4–5: 16's Chalk Messages & Recovery of Shredded Journals — Detective Sarah Raphael ('16') breaches the First Vestibule; Piranesi retrieves his shredded early diaries from herring-gull nests in the 88th Western Hall and uncovers his…"
+    },
+    {
+      "id": "pir-rescue",
+      "name": "Part 7: Gregorian Dates Return &…",
+      "at": [
+        1261.1,
+        299.6
+      ],
+      "date": "Nov 26, 2018",
+      "era": "london-return",
+      "track": "real-world",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Part 7: Gregorian Dates Return & Crossing Back to London — After tethering Ketterley's body in the Eighth Vestibule Lower Hall, Piranesi steps across the Battersea threshold with Raphael, resuming standard Gregorian dating."
+    },
+    {
+      "id": "pir-epilogue",
+      "name": "Return Pilgrimage with James…",
+      "at": [
+        1261.1,
+        799.6
+      ],
+      "date": "Winter 2018 – 2019",
+      "era": "london-return",
+      "track": "memory-epistemic",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Return Pilgrimage with James Ritter & Snowy London Park — Matthew escorts fellow survivor James Ritter back into the House for a healing visit and walks in a London park recognizing the beauty of the statues in ordinary strangers."
+    }
+  ],
+  "links": [
+    {
+      "from": "pir-perugia",
+      "to": "pir-ritter",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "cult escalates from…"
+    },
+    {
+      "from": "pir-ritter",
+      "to": "pir-j1-abduction",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Matthew researches…"
+    },
+    {
+      "from": "pir-j1-abduction",
+      "to": "pir-j3-weeping",
+      "kind": "world-hop",
+      "certainty": "canonical",
+      "label": "Battersea threshold…"
+    },
+    {
+      "from": "pir-j3-weeping",
+      "to": "pir-j4-coral",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Piranesi replaces…"
+    },
+    {
+      "from": "pir-j4-coral",
+      "to": "pir-j6-collapse",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "continuous journal…"
+    },
+    {
+      "from": "pir-j6-collapse",
+      "to": "pir-three-tides",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "leads into Journal No. 10"
+    },
+    {
+      "from": "pir-prophet",
+      "to": "pir-fragments",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Arne-Sayles's spoken…"
+    },
+    {
+      "from": "pir-fragments",
+      "to": "pir-wave",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Ketterley hunts 16 as…"
+    },
+    {
+      "from": "pir-wave",
+      "to": "pir-rescue",
+      "kind": "world-hop",
+      "certainty": "canonical",
+      "label": "Ketterley's death clears…"
+    },
+    {
+      "from": "pir-ritter",
+      "to": "pir-epilogue",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "1997 and 2012 survivors…"
+    }
+  ],
+  "note": "Chronological structure of Piranesi (Dual-Calendar Reconciliation: Piranesi's subjective…). Temporal mechanics: Calendar phase-transition inside Journal No. 3: Journals 1 and 2 use standard Gregorian dates (Dec 2011–Nov 2012); Journal 3 begins 'November 2012', which is crossed out and overwritten as 'The Thirtieth Day in the Twelfth Month in the Year of Weeping and Wailing'—pinpointing the exact moment the House's…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Piranesi_(novel)",
+    "https://en.wikipedia.org/wiki/Susanna_Clarke",
+    "https://www.litcharts.com/lit/piranesi",
+    "https://www.supersummary.com/piranesi/",
+    "https://www.theguardian.com/books/2020/sep/17/piranesi-by-susanna-clarke-review-an-elegant-study-in-solitude",
+    "https://en.wikipedia.org/wiki/Giovanni_Battista_Piranesi"
+  ]
+}

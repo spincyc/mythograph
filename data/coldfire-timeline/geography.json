@@ -1,0 +1,378 @@
+{
+  "chart": "timeline",
+  "calendar": "Years of the Erna Settlement (Year 1 Seedship…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 165.6,
+        "label": "Year 1",
+        "sublabel": "Year 1 ·…",
+        "major": true
+      },
+      {
+        "x": 387.3,
+        "label": "~Year 350",
+        "sublabel": "Church Founding &…",
+        "major": true
+      },
+      {
+        "x": 573.5,
+        "label": "Year 613",
+        "sublabel": "Dominion ·…",
+        "major": true
+      },
+      {
+        "x": 759.7,
+        "label": "~Year 1240",
+        "sublabel": "Massacre at…",
+        "major": true
+      },
+      {
+        "x": 981.4,
+        "label": "Years 1246 – 1247",
+        "sublabel": "Black Sun Rising…",
+        "major": true
+      },
+      {
+        "x": 1238.5,
+        "label": "Years 1247 – 1248",
+        "sublabel": "Crown of Shadows…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "first-colony",
+      "label": "Year 1 · Seedship Landing…",
+      "dates": "Year 1",
+      "xLeft": 40,
+      "xRight": 291.2,
+      "kind": "epoch"
+    },
+    {
+      "id": "tarrant-fall",
+      "label": "Church Founding &…",
+      "dates": "~Year 350",
+      "xLeft": 297.2,
+      "xRight": 477.4,
+      "kind": "era"
+    },
+    {
+      "id": "jahanna-mastery",
+      "label": "Dominion · Mastery of…",
+      "dates": "Year 613",
+      "xLeft": 483.4,
+      "xRight": 663.6,
+      "kind": "era"
+    },
+    {
+      "id": "merentha-slaughter",
+      "label": "Massacre at Merentha",
+      "dates": "~Year 1240",
+      "xLeft": 669.6,
+      "xRight": 849.8,
+      "kind": "era"
+    },
+    {
+      "id": "rakh-blacklands",
+      "label": "Black Sun Rising & When…",
+      "dates": "Years 1246 – 1247",
+      "xLeft": 855.8,
+      "xRight": 1107,
+      "kind": "era"
+    },
+    {
+      "id": "shaitan-reshaping",
+      "label": "Crown of Shadows &…",
+      "dates": "Years 1247 – 1248",
+      "xLeft": 1113,
+      "xRight": 1364,
+      "kind": "apocalypse"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "western-continent",
+      "label": "Western Continent & Merentha",
+      "sublabel": "First Colony,…",
+      "yTop": 170,
+      "yBottom": 347.5,
+      "kind": "world",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "jahanna-shaitan",
+      "label": "Forest of Jahanna & Mount…",
+      "sublabel": "The Hunter’s Keep &…",
+      "yTop": 357.5,
+      "yBottom": 535,
+      "kind": "realm",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "rakh-eastern",
+      "label": "Rakhlands, Eastern Continent…",
+      "sublabel": "House of Storms,…",
+      "yTop": 545,
+      "yBottom": 722.5,
+      "kind": "world",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "fae-iezu-track",
+      "label": "Fae Ecology & Iezu",
+      "sublabel": "Casca, Calesta, Mother…",
+      "yTop": 732.5,
+      "yBottom": 910,
+      "kind": "faction",
+      "tint": "#7b4397"
+    }
+  ],
+  "spans": [
+    {
+      "label": "Gerald Tarrant’s 900-Year Reign…",
+      "track": "jahanna-shaitan",
+      "x0": 555.5,
+      "x1": 1046,
+      "y": 522,
+      "h": 13,
+      "kind": "lifespan",
+      "note": "Nine centuries feeding on human terror to preserve his unholy bargain."
+    },
+    {
+      "label": "Eleven-Month Voyage West aboard…",
+      "track": "rakh-eastern",
+      "x0": 871.8,
+      "x1": 1091,
+      "y": 709.5,
+      "h": 13,
+      "kind": "voyage",
+      "note": "Lio Rozca navigates southern volcanic waters after the Eastern Gate closes; Sisa is lost at sea."
+    }
+  ],
+  "events": [
+    {
+      "id": "cf-colony-landing",
+      "name": "Seedship Awakening & First Colony…",
+      "at": [
+        165.6,
+        265.9
+      ],
+      "date": "Year 1",
+      "era": "first-colony",
+      "track": "western-continent",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Seedship Awakening & First Colony Landing on Erna — Nightborn: Coldfire Rising: Leon Case, Lise Perez, and specialists descend from orbit onto volcanic, fae-saturated Erna."
+    },
+    {
+      "id": "cf-casca-sacrifice",
+      "name": "True Night & Ian Casca’s Woodland…",
+      "at": [
+        165.6,
+        828.4
+      ],
+      "date": "Year 1",
+      "era": "first-colony",
+      "track": "fae-iezu-track",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "True Night & Ian Casca’s Woodland Sacrifice — Nightborn & When True Night Falls prologue: Botanist Ian Casca discovers how human will shapes Erna’s psychoreactive fae."
+    },
+    {
+      "id": "cf-merentha-sacrifice",
+      "name": "Gerald Tarrant’s Sacrifice at…",
+      "at": [
+        387.3,
+        265.9
+      ],
+      "date": "~Year 350",
+      "era": "tarrant-fall",
+      "track": "western-continent",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Gerald Tarrant’s Sacrifice at Merentha — Black Sun Rising prologue: Founder of the Church murders Almea, Alix, and Tory in exchange for immortality as The Hunter; Eric survives."
+    },
+    {
+      "id": "cf-dominion-jahanna",
+      "name": "Mastery of Jahanna & Faith’s…",
+      "at": [
+        573.5,
+        453.4
+      ],
+      "date": "Year 613",
+      "era": "jahanna-mastery",
+      "track": "jahanna-shaitan",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Mastery of Jahanna & Faith’s Failed Church Hunt — Dominion: Tarrant takes Amoril into service, spares Church knight Faith, and claims total dominion over the Forest of Jahanna."
+    },
+    {
+      "id": "cf-merentha-massacre",
+      "name": "Massacre at Merentha (Samiel,…",
+      "at": [
+        759.7,
+        265.9
+      ],
+      "date": "~Year 1240",
+      "era": "merentha-slaughter",
+      "track": "western-continent",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Massacre at Merentha (Samiel, Betrise & Imelia Slain) — Crown of Shadows prologue: Tarrant slaughters his descendants when Samiel claims the Neocount title, sparing only Andrys."
+    },
+    {
+      "id": "cf-black-sun-rising",
+      "name": "Attack on Ciani & Collapse of the…",
+      "at": [
+        889.8,
+        616
+      ],
+      "date": "Year 1246 (Sept–Dec)",
+      "era": "rakh-blacklands",
+      "track": "rakh-eastern",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Attack on Ciani & Collapse of the House of Storms — Black Sun Rising: Damien, Tarrant, Ciani, Zen, and Hesseth cross to the Rakhlands; Zen falls to Calesta’s illusion; Tarrant breaks the Keeper of Souls’s wards."
+    },
+    {
+      "id": "cf-crystal-palace",
+      "name": "Crossing to Mercia & Fall of the…",
+      "at": [
+        1073,
+        672.8
+      ],
+      "date": "Year 1247 (Mar–Autumn)",
+      "era": "rakh-blacklands",
+      "track": "rakh-eastern",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Crossing to Mercia & Fall of the Undying Prince — When True Night Falls: Damien, Tarrant, and Hesseth sail east on the Golden Glory; Hesseth dies saving Jenseny; Jenseny stops the body-stealing Prince at the Crystal Palace."
+    },
+    {
+      "id": "cf-hell-bargain",
+      "name": "Return to Faraday & Damien’s…",
+      "at": [
+        1238.5,
+        265.9
+      ],
+      "date": "Year 1248",
+      "era": "shaitan-reshaping",
+      "track": "western-continent",
+      "kind": "jump",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Return to Faraday & Damien’s 31-Day Bargain in Hell — Crown of Shadows: After an 11-month voyage, the Unnamed condemns Tarrant; Karril leads Damien into Hell to win Gerald 31 days."
+    },
+    {
+      "id": "cf-shaitan-climax",
+      "name": "Mount Shaitan Sacrifice, Birth of…",
+      "at": [
+        1238.5,
+        453.4
+      ],
+      "date": "Year 1248",
+      "era": "shaitan-reshaping",
+      "track": "jahanna-shaitan",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Mount Shaitan Sacrifice, Birth of Riven Forrest & Jaxom’s Fae Reshaping — Crown of Shadows climax: Tarrant binds and destroys Calesta by selflessness; the Mother splits out Riven Forrest and restores Gerald’s humanity; Patriarch Jaxom…"
+    }
+  ],
+  "links": [
+    {
+      "from": "cf-colony-landing",
+      "to": "cf-casca-sacrifice",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Night attacks force…"
+    },
+    {
+      "from": "cf-merentha-sacrifice",
+      "to": "cf-merentha-massacre",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "900-year forbidden-title…"
+    },
+    {
+      "from": "cf-merentha-massacre",
+      "to": "cf-shaitan-climax",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Andrys joins Church…"
+    },
+    {
+      "from": "cf-black-sun-rising",
+      "to": "cf-crystal-palace",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Calesta’s plot draws…"
+    },
+    {
+      "from": "cf-crystal-palace",
+      "to": "cf-hell-bargain",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "11-month voyage back to…"
+    },
+    {
+      "from": "cf-hell-bargain",
+      "to": "cf-shaitan-climax",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "31-day reprieve enables…"
+    }
+  ],
+  "note": "Chronological structure of The Coldfire Trilogy (Years of the Erna Settlement (Year 1 Seedship…). Temporal mechanics: 1,248-year technological devolution: Erna begins as a hard-SF Earth starship colony in Year 1 (Nightborn: Coldfire Rising / When True Night Falls prologue) before psychoreactive fae interference forces humanity into medieval Church kingdoms by Year 1246.; Prologue flash-backs spanning centuries:…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Coldfire_Trilogy",
+    "https://en.wikipedia.org/wiki/Black_Sun_Rising",
+    "https://en.wikipedia.org/wiki/Crown_of_Shadows",
+    "https://merentha.org/faq.asp",
+    "https://fantasybookcritic.blogspot.com/2012/01/dominion-by-cs-friedman-reviewed-by.html",
+    "https://fantasyhotlist.blogspot.com/2023/03/nightborn-coldfire-rising.html"
+  ]
+}

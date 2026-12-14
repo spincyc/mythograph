@@ -1,0 +1,690 @@
+{
+  "chart": "timeline",
+  "calendar": "Relative Heroic Chronology counted from the Fall of…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 101.8,
+        "label": "Before Year -10",
+        "sublabel": "Ante-Bellum…",
+        "major": true
+      },
+      {
+        "x": 255.8,
+        "label": "Years -10 to 0",
+        "sublabel": "The Trojan War",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 507.1,
+        "label": "Years 1–3 after…",
+        "sublabel": "Early Nostoi &…",
+        "major": true
+      },
+      {
+        "x": 734.1,
+        "label": "Years 3–10 after…",
+        "sublabel": "The Ogygian…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 1083,
+        "label": "Year 10, Days…",
+        "sublabel": "The 41-Day…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "od-prewar",
+      "label": "Ante-Bellum Youth & Marriage",
+      "dates": "Before Year -10",
+      "xLeft": 40,
+      "xRight": 163.6,
+      "kind": "mythic"
+    },
+    {
+      "id": "od-trojan-war",
+      "label": "The Trojan War",
+      "dates": "Years -10 to 0",
+      "xLeft": 169.6,
+      "xRight": 341.9,
+      "kind": "era"
+    },
+    {
+      "id": "od-wanderings",
+      "label": "Early Nostoi & The Great…",
+      "dates": "Years 1–3 after Troy",
+      "xLeft": 347.9,
+      "xRight": 666.3,
+      "kind": "era"
+    },
+    {
+      "id": "od-ogygia",
+      "label": "The Ogygian Stasis &…",
+      "dates": "Years 3–10 after Troy",
+      "xLeft": 672.3,
+      "xRight": 795.9,
+      "kind": "dilation"
+    },
+    {
+      "id": "od-41-days",
+      "label": "The 41-Day Return,…",
+      "dates": "Year 10, Days 1–41…",
+      "xLeft": 801.9,
+      "xRight": 1364,
+      "kind": "epoch"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "od-olympus",
+      "label": "Mount Olympus",
+      "sublabel": "Zeus, Athena, Hermes &…",
+      "yTop": 170,
+      "yBottom": 347.5,
+      "kind": "realm",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "od-odysseus",
+      "label": "Odysseus's Nostos",
+      "sublabel": "Troy -> Aeaea ->…",
+      "yTop": 357.5,
+      "yBottom": 535,
+      "kind": "personal",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "od-ithaca",
+      "label": "Ithaca & The Telemachy",
+      "sublabel": "Penelope, Telemachus,…",
+      "yTop": 545,
+      "yBottom": 722.5,
+      "kind": "world",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "od-peloponnese",
+      "label": "Achaean Nostoi (Mycenae,…",
+      "sublabel": "Agamemnon, Orestes,…",
+      "yTop": 732.5,
+      "yBottom": 910,
+      "kind": "faction",
+      "tint": "#7b4397"
+    }
+  ],
+  "spans": [
+    {
+      "label": "Siege of Troy",
+      "track": "od-odysseus",
+      "x0": 237.8,
+      "x1": 932.9,
+      "y": 522,
+      "h": 13,
+      "kind": "war",
+      "note": "Ten-year Achaean war concluded by Odysseus's Wooden Horse stratagem."
+    },
+    {
+      "label": "Menelaus & Helen's Egyptian Detour",
+      "track": "od-peloponnese",
+      "x0": 489.1,
+      "x1": 752.1,
+      "y": 897,
+      "h": 13,
+      "kind": "voyage",
+      "note": "Blown off Cape Malea, Menelaus spends seven years gathering treasure across Egypt and Libya before wrestling Proteus at Pharos."
+    },
+    {
+      "label": "Aegisthus's Usurpation of Mycenae",
+      "track": "od-peloponnese",
+      "x0": 632.6,
+      "x1": 752.1,
+      "y": 897,
+      "h": 13,
+      "kind": "reign",
+      "note": "Seven golden-throne years ruled by Aegisthus and Clytemnestra after Agamemnon's murder until Orestes returns."
+    },
+    {
+      "label": "Odysseus's Year on Aeaea with…",
+      "track": "od-odysseus",
+      "x0": 804.9,
+      "x1": 1346,
+      "y": 522,
+      "h": 13,
+      "kind": "voyage",
+      "note": "Crew feasts on Aeaea for a full year before reminding Odysseus of Ithaca and sailing to the Underworld."
+    },
+    {
+      "label": "The Suitors' Occupation &…",
+      "track": "od-ithaca",
+      "x0": 150,
+      "x1": 855.9,
+      "y": 709.5,
+      "h": 13,
+      "kind": "era",
+      "note": "108 aristocratic suitors devour Odysseus's estate for over three years while Penelope weaves and unravels Laertes's shroud."
+    },
+    {
+      "label": "Telemachus's Peloponnesian Embassy",
+      "track": "od-ithaca",
+      "x0": 727.9,
+      "x1": 1346,
+      "y": 709.5,
+      "h": 13,
+      "kind": "voyage",
+      "note": "Telemachus sails to Pylos and rides to Sparta, staying ~28 days before Athena summons him home past the suitors' ambush."
+    }
+  ],
+  "events": [
+    {
+      "id": "od-boar-hunt",
+      "name": "Parnassus Boar Hunt & Odysseus's…",
+      "at": [
+        101.8,
+        640.9
+      ],
+      "date": "Before Year -10",
+      "era": "od-prewar",
+      "track": "od-ithaca",
+      "kind": "milestone",
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Parnassus Boar Hunt & Odysseus's Scar — Young Odysseus visits maternal grandfather Autolycus and is gored above the knee — the lifelong proof Eurycleia recognizes on Day 38."
+    },
+    {
+      "id": "od-telemachus-birth",
+      "name": "Birth of Telemachus & Call to Troy",
+      "at": [
+        255.8,
+        640.9
+      ],
+      "date": "Year -10",
+      "era": "od-trojan-war",
+      "track": "od-ithaca",
+      "kind": "birth",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Odysseus leaves newborn Telemachus and Penelope behind to sail with twelve Ithacan ships to Troy."
+    },
+    {
+      "id": "od-sack-of-troy",
+      "name": "Wooden Horse & Sack of Troy",
+      "at": [
+        255.8,
+        453.4
+      ],
+      "date": "Year 0",
+      "era": "od-trojan-war",
+      "track": "od-odysseus",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Odysseus's stratagem ends the ten-year war; Achaean sacrilege sparks Athena's initial anger and scatters the returning fleet."
+    },
+    {
+      "id": "od-agamemnon-murder",
+      "name": "Nestor's Swift Return & Murder of…",
+      "at": [
+        507.1,
+        828.4
+      ],
+      "date": "Year 1 after Troy",
+      "era": "od-wanderings",
+      "track": "od-peloponnese",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Nestor's Swift Return & Murder of Agamemnon — Nestor reaches Pylos safely, but Agamemnon is butchered like an ox at the feast by Aegisthus and Clytemnestra."
+    },
+    {
+      "id": "od-polyphemus",
+      "name": "Cicones, Lotus-Eaters & Blinding…",
+      "at": [
+        381.9,
+        428.5
+      ],
+      "date": "Year 1 after Troy…",
+      "era": "od-wanderings",
+      "track": "od-odysseus",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Cicones, Lotus-Eaters & Blinding of Polyphemus — Escaping as 'Nobody', Odysseus hubristically shouts his true name, enabling Polyphemus to call down Poseidon's curse."
+    },
+    {
+      "id": "od-aeolus-laestrygonians",
+      "name": "Aeolus's Bag of Winds &…",
+      "at": [
+        465.4,
+        485.3
+      ],
+      "date": "Year 2 after Troy…",
+      "era": "od-wanderings",
+      "track": "od-odysseus",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Aeolus's Bag of Winds & Laestrygonian Massacre — Within sight of Ithaca's hearth-smoke, Odysseus's crew opens the wind-bag; giant Laestrygonians then destroy eleven of his twelve ships."
+    },
+    {
+      "id": "od-circe-nekyia",
+      "name": "Aeaea (Circe) & The Nekyia…",
+      "at": [
+        548.8,
+        456.9
+      ],
+      "date": "Years 2–3 after Troy…",
+      "era": "od-wanderings",
+      "track": "od-odysseus",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Aeaea (Circe) & The Nekyia Consultation of Tiresias — Aided by Hermes's moly, Odysseus spends a year with Circe before sailing to Hades's edge, where Tiresias prophesies Thrinacia and his final inland voyage, and Anticlea reveals her death."
+    },
+    {
+      "id": "od-thrinacia-shipwreck",
+      "name": "Sirens, Scylla & Charybdis, Cattle…",
+      "at": [
+        632.3,
+        428.5
+      ],
+      "date": "Year 3 after Troy…",
+      "era": "od-wanderings",
+      "track": "od-odysseus",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Sirens, Scylla & Charybdis, Cattle of Helios & Shipwreck — Starving under Eurylochus's lead, the crew slaughters Helios's sacred cattle; Zeus shatters the last ship with a thunderbolt, washing sole survivor Odysseus onto Ogygia."
+    },
+    {
+      "id": "od-orestes-vengeance",
+      "name": "Orestes Slays Aegisthus; Menelaus…",
+      "at": [
+        734.1,
+        828.4
+      ],
+      "date": "Year 8 after Troy",
+      "era": "od-ogygia",
+      "track": "od-peloponnese",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Orestes Slays Aegisthus; Menelaus Returns from Egypt — After wrestling Proteus (who reports Odysseus weeping on Ogygia), Menelaus sails home to Sparta on the very day Orestes buries Aegisthus and Clytemnestra."
+    },
+    {
+      "id": "od-day1-council",
+      "name": "Day 1: First Council of Olympus &…",
+      "at": [
+        835.9,
+        241
+      ],
+      "date": "Year 10, Day 1 (Book I)",
+      "era": "od-41-days",
+      "track": "od-olympus",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Day 1: First Council of Olympus & Athena Visits Ithaca — While Poseidon feasts among the Ethiopians, Athena wins Zeus's assent for Odysseus's return and visits Telemachus as Mentes."
+    },
+    {
+      "id": "od-day7-hermes-ogygia",
+      "name": "Days 7–12: Second Council,…",
+      "at": [
+        1330,
+        297.8
+      ],
+      "date": "Year 10, Days 7–12 (Book…",
+      "era": "od-41-days",
+      "track": "od-olympus",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Days 7–12: Second Council, Hermes's Mandate & Raft Launch — Hermes delivers Zeus's command to Calypso; Odysseus builds his raft in four days and sails from Ogygia on Day 12."
+    },
+    {
+      "id": "od-day2-6-telemachy",
+      "name": "Days 2–6: Ithacan Assembly &…",
+      "at": [
+        835.9,
+        616
+      ],
+      "date": "Year 10, Days 2–6 (Books…",
+      "era": "od-41-days",
+      "track": "od-ithaca",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Days 2–6: Ithacan Assembly & Embassies to Pylos and Sparta — Telemachus denounces the suitors, sails to Nestor in Pylos, and rides with Pisistratus to Menelaus and Helen in Sparta, learning Odysseus lives; suitors set a sea ambush at…"
+    },
+    {
+      "id": "od-day36-37-reunion",
+      "name": "Days 36–37: Telemachus Evades…",
+      "at": [
+        959.4,
+        672.8
+      ],
+      "date": "Year 10, Days 36–37…",
+      "era": "od-41-days",
+      "track": "od-ithaca",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Days 36–37: Telemachus Evades Ambush & Father–Son Reunion — Prompted by Athena, Telemachus slips past the suitors' ship at Asteris (bringing prophet Theoclymenus) and recognizes the unveiled Odysseus in Eumaeus's hut."
+    },
+    {
+      "id": "od-day38-beggar-scar",
+      "name": "Day 38: Palace Infiltration,…",
+      "at": [
+        1083,
+        644.4
+      ],
+      "date": "Year 10, Day 38 (Books…",
+      "era": "od-41-days",
+      "track": "od-ithaca",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Day 38: Palace Infiltration, Argos's Death & Eurycleia's Recognition — Disguised Odysseus endures Antinous's stool and Melanthius's kicks, sees loyal dog Argos die, converses with Penelope, and is recognized by nurse Eurycleia washing his…"
+    },
+    {
+      "id": "od-day39-bow-slaughter",
+      "name": "Day 39: Contest of the Bow,…",
+      "at": [
+        1206.5,
+        616
+      ],
+      "date": "Year 10, Day 39 (Books…",
+      "era": "od-41-days",
+      "track": "od-ithaca",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Day 39: Contest of the Bow, Mnesterophonia & Olive-Tree Bed — On Apollo's feast day, Odysseus strings the great bow, shoots through twelve axe-heads, slaughters all 108 suitors with Telemachus, Eumaeus, and Philoetius, and passes…"
+    },
+    {
+      "id": "od-day40-41-peace",
+      "name": "Days 40–41: Second Nekyia,…",
+      "at": [
+        1330,
+        672.8
+      ],
+      "date": "Year 10, Days 40–41…",
+      "era": "od-41-days",
+      "track": "od-ithaca",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Days 40–41: Second Nekyia, Laertes's Orchard & Athena's Truce — Hermes leads the suitors' ghosts to Hades (where Agamemnon praises Penelope); Odysseus reunites with Laertes, fights the suitors' kin, and Zeus's thunderbolt seals Athena's…"
+    },
+    {
+      "id": "od-day29-32-scheria",
+      "name": "Days 29–32: Poseidon's Storm,…",
+      "at": [
+        835.9,
+        428.5
+      ],
+      "date": "Year 10, Days 29–32…",
+      "era": "od-41-days",
+      "track": "od-odysseus",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Days 29–32: Poseidon's Storm, Ino's Veil & Nausicaa on Scheria — Returning from Ethiopia, Poseidon smashes the raft; rescued by sea-goddess Ino (Leucothea), Odysseus washes ashore on Scheria, meets Nausicaa, and wins Queen Arete's…"
+    },
+    {
+      "id": "od-day33-apologoi",
+      "name": "Day 33: Phaeacian Games & Marathon…",
+      "at": [
+        1083,
+        485.3
+      ],
+      "date": "Year 10, Day 33 (Books…",
+      "era": "od-41-days",
+      "track": "od-odysseus",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Day 33: Phaeacian Games & Marathon Narration of the Apologoi — Moved to tears by bard Demodocus's song of the Wooden Horse, Odysseus reveals his name and recounts his entire Years 1–3 wanderings through the night."
+    },
+    {
+      "id": "od-day34-35-ithaca-landing",
+      "name": "Days 34–35: Overnight Phaeacian…",
+      "at": [
+        1330,
+        456.9
+      ],
+      "date": "Year 10, Days 34–35…",
+      "era": "od-41-days",
+      "track": "od-odysseus",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Days 34–35: Overnight Phaeacian Escort & Awakening on Ithaca — Phaeacian sailors carry sleeping Odysseus to Ithaca's harbor (Poseidon petrifies their returning ship); Athena disguises Odysseus as an aged beggar and sends him to swineherd…"
+    }
+  ],
+  "links": [
+    {
+      "from": "od-boar-hunt",
+      "to": "od-day38-beggar-scar",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Youthful boar-tusk wound…"
+    },
+    {
+      "from": "od-telemachus-birth",
+      "to": "od-sack-of-troy",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Ten-year siege of Troy"
+    },
+    {
+      "from": "od-sack-of-troy",
+      "to": "od-agamemnon-murder",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "label": "Achaean leaders split…"
+    },
+    {
+      "from": "od-sack-of-troy",
+      "to": "od-polyphemus",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Storm off Cape Malea…"
+    },
+    {
+      "from": "od-polyphemus",
+      "to": "od-day29-32-scheria",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Poseidon's curse delays…"
+    },
+    {
+      "from": "od-polyphemus",
+      "to": "od-aeolus-laestrygonians",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Curse frustrates…"
+    },
+    {
+      "from": "od-aeolus-laestrygonians",
+      "to": "od-circe-nekyia",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Single surviving ship…"
+    },
+    {
+      "from": "od-circe-nekyia",
+      "to": "od-thrinacia-shipwreck",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Tiresias warns against…"
+    },
+    {
+      "from": "od-agamemnon-murder",
+      "to": "od-orestes-vengeance",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Seven-year usurpation…"
+    },
+    {
+      "from": "od-thrinacia-shipwreck",
+      "to": "od-day7-hermes-ogygia",
+      "kind": "hibernation",
+      "certainty": "canonical",
+      "label": "Seven years of stasis on…"
+    },
+    {
+      "from": "od-day1-council",
+      "to": "od-day2-6-telemachy",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Athena launches…"
+    },
+    {
+      "from": "od-orestes-vengeance",
+      "to": "od-day2-6-telemachy",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Menelaus transmits…"
+    },
+    {
+      "from": "od-day7-hermes-ogygia",
+      "to": "od-day29-32-scheria",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "17-day voyage ends in…"
+    },
+    {
+      "from": "od-day33-apologoi",
+      "to": "od-polyphemus",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Embedded flashback:…"
+    },
+    {
+      "from": "od-day29-32-scheria",
+      "to": "od-day33-apologoi",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Alcinous's hospitality…"
+    },
+    {
+      "from": "od-day33-apologoi",
+      "to": "od-day34-35-ithaca-landing",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Phaeacians convey…"
+    },
+    {
+      "from": "od-day2-6-telemachy",
+      "to": "od-day36-37-reunion",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Telemachus returns from…"
+    },
+    {
+      "from": "od-day34-35-ithaca-landing",
+      "to": "od-day36-37-reunion",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Father and son reunite…"
+    },
+    {
+      "from": "od-day36-37-reunion",
+      "to": "od-day38-beggar-scar",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Joint plan to infiltrate…"
+    },
+    {
+      "from": "od-day38-beggar-scar",
+      "to": "od-day39-bow-slaughter",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Penelope announces the…"
+    },
+    {
+      "from": "od-day39-bow-slaughter",
+      "to": "od-day40-41-peace",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Blood-feud averted by…"
+    }
+  ],
+  "note": "Chronological structure of The Odyssey (Relative Heroic Chronology counted from the Fall of…). Temporal mechanics: Nested in medias res flashback structure: the poem opens in Year 10, Day 1 (Book I); Odysseus narrates his entire Years 1–3 Great Wanderings (Books IX–XII) retrospectively in one marathon night on Day 33 at King Alcinous's court.; Secondary embedded Nostoi flashbacks: Nestor (Book III), Menelaus &…",
+  "sources": [
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0136",
+    "https://www.gutenberg.org/ebooks/1727",
+    "https://en.wikipedia.org/wiki/Odyssey",
+    "https://www.britannica.com/topic/Odyssey-epic-by-Homer",
+    "https://en.wikipedia.org/wiki/Telemachy",
+    "https://en.wikipedia.org/wiki/Nostoi"
+  ]
+}

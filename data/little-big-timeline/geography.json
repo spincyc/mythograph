@@ -1,0 +1,476 @@
+{
+  "chart": "timeline",
+  "calendar": "Alternating 20th-Century Mythic/Seasonal Calendar…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 121.2,
+        "label": "1190 – Late 20th…",
+        "sublabel": "Barbarossa's…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 321.6,
+        "label": "1890s – 1940s",
+        "sublabel": "Book Two…",
+        "major": true
+      },
+      {
+        "x": 521.9,
+        "label": "June 19xx…",
+        "sublabel": "Book One ·…",
+        "major": true
+      },
+      {
+        "x": 722.3,
+        "label": "+1 to +20 Years",
+        "sublabel": "Book Three · Old…",
+        "major": true
+      },
+      {
+        "x": 954.6,
+        "label": "Late 20th c.…",
+        "sublabel": "Books Four–Five ·…",
+        "major": true
+      },
+      {
+        "x": 1218.9,
+        "label": "Final Midsummer…",
+        "sublabel": "Book Six ·…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "barbarossa-sleep",
+      "label": "Barbarossa's Eight-Century…",
+      "dates": "1190 – Late 20th c.",
+      "xLeft": 40,
+      "xRight": 202.4,
+      "kind": "dilation"
+    },
+    {
+      "id": "founding-edgewood",
+      "label": "Book Two Flashback ·…",
+      "dates": "1890s – 1940s",
+      "xLeft": 208.4,
+      "xRight": 434.7,
+      "kind": "era"
+    },
+    {
+      "id": "smoky-wedding",
+      "label": "Book One · Smoky's Walk &…",
+      "dates": "June 19xx (Mid-Century)",
+      "xLeft": 440.7,
+      "xRight": 603.1,
+      "kind": "era"
+    },
+    {
+      "id": "old-law-farm",
+      "label": "Book Three · Old Law Farm…",
+      "dates": "+1 to +20 Years",
+      "xLeft": 609.1,
+      "xRight": 835.4,
+      "kind": "era"
+    },
+    {
+      "id": "wild-wood-winter",
+      "label": "Books Four–Five ·…",
+      "dates": "Late 20th c. Collapse",
+      "xLeft": 841.4,
+      "xRight": 1067.7,
+      "kind": "apocalypse"
+    },
+    {
+      "id": "parliament",
+      "label": "Book Six · Midsummer & The…",
+      "dates": "Final Midsummer -> 'Once…",
+      "xLeft": 1073.7,
+      "xRight": 1364,
+      "kind": "mythic"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "edgewood-track",
+      "label": "Edgewood & The Drinkwaters",
+      "sublabel": "Five Generations in…",
+      "yTop": 170,
+      "yBottom": 347.5,
+      "kind": "realm",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "city-track",
+      "label": "The City (Manhattan)",
+      "sublabel": "Old Law Farm, TV &…",
+      "yTop": 357.5,
+      "yBottom": 535,
+      "kind": "world",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "politics-myth",
+      "label": "Eigenblick, Hawksquill &…",
+      "sublabel": "Barbarossa & Noisy…",
+      "yTop": 545,
+      "yBottom": 722.5,
+      "kind": "faction",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "faerie-track",
+      "label": "Faerie & The Larger Interior",
+      "sublabel": "Underhill, Kingfisher,…",
+      "yTop": 732.5,
+      "yBottom": 910,
+      "kind": "thread",
+      "tint": "#7b4397"
+    }
+  ],
+  "spans": [
+    {
+      "label": "Frederick Barbarossa's Sleep…",
+      "track": "politics-myth",
+      "x0": 150,
+      "x1": 810.1,
+      "y": 709.5,
+      "h": 13,
+      "kind": "hibernation",
+      "note": "Eight centuries of mythic slumber broken by the fairies' waning Tale until reversed at Midsummer."
+    },
+    {
+      "label": "August Drinkwater's Penance as…",
+      "track": "faerie-track",
+      "x0": 303.6,
+      "x1": 910.3,
+      "y": 897,
+      "h": 13,
+      "kind": "lifespan",
+      "note": "Decades spent as a talking silver fish in Trout Brook pond awaiting Marge Juniper's return."
+    },
+    {
+      "label": "Lilac's Captivity & Maturation…",
+      "track": "faerie-track",
+      "x0": 782.3,
+      "x1": 1236.9,
+      "y": 897,
+      "h": 13,
+      "kind": "hibernation",
+      "note": "Raised inward as Queen of Fairyland while The Changeling occupies her place at Edgewood."
+    },
+    {
+      "label": "Endless Winter & Eigenblick's…",
+      "track": "politics-myth",
+      "x0": 682.1,
+      "x1": 1236.9,
+      "y": 709.5,
+      "h": 13,
+      "kind": "war",
+      "note": "Civil war, military checkpoints, urban No-Go Zones, and a seemingly unending winter."
+    }
+  ],
+  "events": [
+    {
+      "id": "lb-1190",
+      "name": "Frederick Barbarossa Enters Sleep…",
+      "at": [
+        121.2,
+        640.9
+      ],
+      "date": "1190",
+      "era": "barbarossa-sleep",
+      "track": "politics-myth",
+      "kind": "jump",
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Frederick Barbarossa Enters Sleep Beneath Kyffhäuser — Medieval emperor begins his eight-century enchanted sleep beneath the mountain."
+    },
+    {
+      "id": "lb-1894",
+      "name": "John Drinkwater Weds Violet…",
+      "at": [
+        321.6,
+        265.9
+      ],
+      "date": "1894",
+      "era": "founding-edgewood",
+      "track": "edgewood-track",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "John Drinkwater Weds Violet Bramble & Builds Edgewood — Architect and English seer cross the Atlantic and construct five-styled Edgewood as a mortal-faerie hinge; Uncle Auberon I, August, Nora, and Timothea grow up there."
+    },
+    {
+      "id": "lb-kingfisher",
+      "name": "August's Kingfisher Bargain &…",
+      "at": [
+        321.6,
+        828.4
+      ],
+      "date": "1910s–1920s",
+      "era": "founding-edgewood",
+      "track": "faerie-track",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "August's Kingfisher Bargain & Transformation into Grandfather Trout — August trades Violet's Least Trumps to The Kingfisher for romantic charm, fathers Doctor John Storm Drinkwater with Amy Meadows, breaks Marge Juniper's heart, and…"
+    },
+    {
+      "id": "lb-smoky-walk",
+      "name": "Smoky Barnable Walks North &…",
+      "at": [
+        521.9,
+        265.9
+      ],
+      "date": "June 19xx (Book One)",
+      "era": "smoky-wedding",
+      "track": "edgewood-track",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Smoky Barnable Walks North & Midsummer Wedding to Daily Alice — Introduced by George Mouse and bound by Nora Cloud's Least Trumps condition, Smoky walks on foot from The City to marry Daily Alice on Midsummer Lake Island, then stumbles…"
+    },
+    {
+      "id": "lb-lilac-swap",
+      "name": "Birth of Lilac & Winter-Solstice…",
+      "at": [
+        722.3,
+        828.4
+      ],
+      "date": "Book Three (Winter…",
+      "era": "old-law-farm",
+      "track": "faerie-track",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Birth of Lilac & Winter-Solstice Changeling Swap — Sophie Drinkwater bears George Mouse's child Lilac; faeries steal the infant from Edgewood's Nursery and substitute The Changeling."
+    },
+    {
+      "id": "lb-old-law",
+      "name": "Auberon II Moves to Manhattan's…",
+      "at": [
+        722.3,
+        453.4
+      ],
+      "date": "Book Three",
+      "era": "old-law-farm",
+      "track": "city-track",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Auberon II Moves to Manhattan's Old Law Farm & Meets Sylvie — Smoky and Daily Alice's youngest child departs Edgewood for George Mouse's tenement commune and falls in love with Sylvie."
+    },
+    {
+      "id": "lb-sylvie-vanish",
+      "name": "TV Fame, Sylvie's Disappearance &…",
+      "at": [
+        875.4,
+        428.5
+      ],
+      "date": "Book Four",
+      "era": "wild-wood-winter",
+      "track": "city-track",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "TV Fame, Sylvie's Disappearance & Eigenblick's Presidential Ascent — Auberon and Sylvie write soap opera A World Elsewhere until Sylvie vanishes into Faerie, plunging Auberon into Bowery alcoholism; meanwhile Russell Eigenblick awakens…"
+    },
+    {
+      "id": "lb-memory-palace",
+      "name": "Endless Winter: Art of Memory…",
+      "at": [
+        1033.7,
+        485.3
+      ],
+      "date": "Book Five (Endless Winter)",
+      "era": "wild-wood-winter",
+      "track": "city-track",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Endless Winter: Art of Memory Lessons & Lilac's Barefoot Return — Ariel Hawksquill rescues Auberon via Giordano Bruno's Art of Memory in Manhattan's Private Park, then steals Sophie's Least Trumps at Edgewood; awakened Lilac walks…"
+    },
+    {
+      "id": "lb-smoky-passing",
+      "name": "Midsummer Threshold Passing of…",
+      "at": [
+        1218.9,
+        265.9
+      ],
+      "date": "Book Six (Midsummer)",
+      "era": "parliament",
+      "track": "edgewood-track",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Midsummer Threshold Passing of Smoky & Auberon–Sylvie Wedding — Persuaded by Sophie to walk outside, Smoky dies of a heart attack on Edgewood's threshold; Sylvie returns from Faerie as Smoky's wake becomes Auberon and Sylvie's Midsummer…"
+    },
+    {
+      "id": "lb-barbarossa-return",
+      "name": "Ariel's Rebirth as Stork &…",
+      "at": [
+        1218.9,
+        640.9
+      ],
+      "date": "Book Six (Midsummer)",
+      "era": "parliament",
+      "track": "politics-myth",
+      "kind": "paradox",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Ariel's Rebirth as Stork & Barbarossa Snapped Back Under Mountain — Shot fleeing with the cards, Ariel's soul flies into Faerie as a stork; when Eigenblick finally grasps the Least Trumps, cosmic irony snaps him instantly back to his…"
+    },
+    {
+      "id": "lb-exodus",
+      "name": "The Fairies' Parliament, Trout's…",
+      "at": [
+        1218.9,
+        828.4
+      ],
+      "date": "Book Six (Midsummer…",
+      "era": "parliament",
+      "track": "faerie-track",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "The Fairies' Parliament, Trout's Release & Exodus into Larger Edgewood — Elderly Marge Juniper releases Grandfather Trout from penance; Queen Lilac convenes the Parliament as the entire Drinkwater-Barnable-Mouse-Sylvie-Bruno clan walks…"
+    }
+  ],
+  "links": [
+    {
+      "from": "lb-1190",
+      "to": "lb-sylvie-vanish",
+      "kind": "hibernation",
+      "certainty": "canonical",
+      "label": "800-year slumber breaks…"
+    },
+    {
+      "from": "lb-1894",
+      "to": "lb-kingfisher",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Violet's Least Trumps…"
+    },
+    {
+      "from": "lb-1894",
+      "to": "lb-smoky-walk",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Edgewood's architecture…"
+    },
+    {
+      "from": "lb-smoky-walk",
+      "to": "lb-lilac-swap",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Smoky & George Mouse's…"
+    },
+    {
+      "from": "lb-lilac-swap",
+      "to": "lb-memory-palace",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "stolen Lilac returns…"
+    },
+    {
+      "from": "lb-old-law",
+      "to": "lb-sylvie-vanish",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "City life culminates in…"
+    },
+    {
+      "from": "lb-sylvie-vanish",
+      "to": "lb-memory-palace",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Auberon's collapse leads…"
+    },
+    {
+      "from": "lb-memory-palace",
+      "to": "lb-smoky-passing",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "clan gathers back at…"
+    },
+    {
+      "from": "lb-memory-palace",
+      "to": "lb-barbarossa-return",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Ariel's theft of the…"
+    },
+    {
+      "from": "lb-barbarossa-return",
+      "to": "lb-1190",
+      "kind": "time-loop",
+      "certainty": "canonical",
+      "label": "Barbarossa snapped back…"
+    },
+    {
+      "from": "lb-kingfisher",
+      "to": "lb-exodus",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Marge Juniper finally…"
+    },
+    {
+      "from": "lb-smoky-passing",
+      "to": "lb-exodus",
+      "kind": "world-hop",
+      "certainty": "canonical",
+      "label": "surviving clan steps…"
+    }
+  ],
+  "note": "Chronological structure of Little, Big (Alternating 20th-Century Mythic/Seasonal Calendar…). Temporal mechanics: Non-linear narrative opening: Book One opens mid-century with Smoky's walk north and Midsummer wedding; Book Two flashes back 60+ years to the 1890s–1940s founding of Edgewood, August's Kingfisher bargain, and Uncle Auberon's photographs; Books Three–Six advance forward to the Midsummer Exodus.;…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Little,_Big",
+    "https://www.littlebig25.com/",
+    "https://watershade.net/wmcclain/little_big.html",
+    "https://sf-encyclopedia.com/entry/crowley_john",
+    "https://en.wikipedia.org/wiki/John_Crowley",
+    "https://tvtropes.org/pmwiki/pmwiki.php/Literature/LittleBigOrTheFairiesParliament"
+  ]
+}

@@ -1,0 +1,474 @@
+{
+  "chart": "timeline",
+  "calendar": "Anno Urbis (AU — New Crobuzon Calendar), counting…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 117.4,
+        "label": "c. 3000 pre-AU",
+        "sublabel": "Ghosthead Empire…",
+        "major": true
+      },
+      {
+        "x": 308.5,
+        "label": "0 – 1545 AU",
+        "sublabel": "Founding, Pirate…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 530.3,
+        "label": "1779 – 1780 AU",
+        "sublabel": "Perdido Street…",
+        "major": true
+      },
+      {
+        "x": 782.4,
+        "label": "1779/1780 – 1781…",
+        "sublabel": "The Scar ·…",
+        "major": true
+      },
+      {
+        "x": 1004.1,
+        "label": "1784 – 1803 AU",
+        "sublabel": "Railroad Mutiny…",
+        "major": true
+      },
+      {
+        "x": 1225.7,
+        "label": "1804 – 1805 AU",
+        "sublabel": "Iron Council ·…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "ghosthead",
+      "label": "Ghosthead Empire & The…",
+      "dates": "c. 3000 pre-AU",
+      "xLeft": 40,
+      "xRight": 194.7,
+      "kind": "mythic"
+    },
+    {
+      "id": "crobuzon-rise",
+      "label": "Founding, Pirate Wars &…",
+      "dates": "0 – 1545 AU",
+      "xLeft": 200.7,
+      "xRight": 416.4,
+      "kind": "epoch"
+    },
+    {
+      "id": "pss-era",
+      "label": "Perdido Street Station ·…",
+      "dates": "1779 – 1780 AU",
+      "xLeft": 422.4,
+      "xRight": 638.1,
+      "kind": "era"
+    },
+    {
+      "id": "scar-era",
+      "label": "The Scar · Armada & The…",
+      "dates": "1779/1780 – 1781 AU",
+      "xLeft": 644.1,
+      "xRight": 920.7,
+      "kind": "era"
+    },
+    {
+      "id": "council-exile",
+      "label": "Railroad Mutiny & Twenty…",
+      "dates": "1784 – 1803 AU",
+      "xLeft": 926.7,
+      "xRight": 1081.4,
+      "kind": "era"
+    },
+    {
+      "id": "iron-council",
+      "label": "Iron Council · Tesh War,…",
+      "dates": "1804 – 1805 AU",
+      "xLeft": 1087.4,
+      "xRight": 1364,
+      "kind": "apocalypse"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "new-crobuzon",
+      "label": "New Crobuzon Metropolis",
+      "sublabel": "Parliament, Militia,…",
+      "yTop": 170,
+      "yBottom": 347.5,
+      "kind": "world",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "swollen-ocean",
+      "label": "Swollen Ocean & Armada",
+      "sublabel": "Floating City,…",
+      "yTop": 357.5,
+      "yBottom": 535,
+      "kind": "realm",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "rohagi-frontier",
+      "label": "Rohagi Interior & Iron Council",
+      "sublabel": "Transcontinental…",
+      "yTop": 545,
+      "yBottom": 722.5,
+      "kind": "faction",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "ontological",
+      "label": "Torque, Possibility & Golemry",
+      "sublabel": "Reality-Altering…",
+      "yTop": 732.5,
+      "yBottom": 910,
+      "kind": "thread",
+      "tint": "#7b4397"
+    }
+  ],
+  "spans": [
+    {
+      "label": "The Pirate Wars & Maritime…",
+      "track": "new-crobuzon",
+      "x0": 290.5,
+      "x1": 907.1,
+      "y": 334.5,
+      "h": 13,
+      "kind": "war",
+      "note": "Centuries of naval conflict culminating in New Crobuzon dropping Torque-bombs on northern rival Suroch."
+    },
+    {
+      "label": "Armada's Voyage Toward The Scar",
+      "track": "swollen-ocean",
+      "x0": 660.1,
+      "x1": 904.7,
+      "y": 522,
+      "h": 13,
+      "kind": "voyage",
+      "note": "Floating pirate metropolis towed eastward by the yoked Avanc until internal mutiny cuts the chains."
+    },
+    {
+      "label": "Wandering of the Iron Council…",
+      "track": "rohagi-frontier",
+      "x0": 986.1,
+      "x1": 1243.7,
+      "y": 709.5,
+      "h": 13,
+      "kind": "voyage",
+      "note": "Twenty-year self-laying autonomous commune moving across the western Rohagi badlands beyond the Cacotopic Stain."
+    },
+    {
+      "label": "New Crobuzon – Tesh Imperial War",
+      "track": "new-crobuzon",
+      "x0": 779.1,
+      "x1": 1243.7,
+      "y": 334.5,
+      "h": 13,
+      "kind": "war",
+      "note": "Protracted hex-and-weather-mage war across the Firewater Straits draining New Crobuzon and fueling domestic revolution."
+    }
+  ],
+  "events": [
+    {
+      "id": "bl-ghosthead",
+      "name": "Collapse of the Ghosthead Empire &…",
+      "at": [
+        117.4,
+        828.4
+      ],
+      "date": "c. 3000 pre-AU",
+      "era": "ghosthead",
+      "track": "ontological",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Collapse of the Ghosthead Empire & Birth of The Scar — Rebellion (the Contumacy) overthrows the extraplanar possibility-mining Ghosthead Empire, tearing reality open at The Scar and the Cacotopic Stain."
+    },
+    {
+      "id": "bl-founding",
+      "name": "Founding of Old Crobuzon & New…",
+      "at": [
+        308.5,
+        265.9
+      ],
+      "date": "0 – 100 AU",
+      "era": "crobuzon-rise",
+      "track": "new-crobuzon",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Founding of Old Crobuzon & New Crobuzon — Origin of the Anno Urbis calendar; after pirates raze Old Crobuzon around 100 AU, survivors establish New Crobuzon at the confluence of the Gross Tar and Canker."
+    },
+    {
+      "id": "bl-suroch",
+      "name": "Torque-Bombing of Suroch Ends the…",
+      "at": [
+        308.5,
+        828.4
+      ],
+      "date": "1545 AU",
+      "era": "crobuzon-rise",
+      "track": "ontological",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Torque-Bombing of Suroch Ends the Pirate Wars — New Crobuzon deploys Torque-bombs and Colourbombs to annihilate rival Suroch, leaving a permanently mutated northern wasteland."
+    },
+    {
+      "id": "bl-yagharek",
+      "name": "Wingless Yagharek Arrives & Isaac…",
+      "at": [
+        530.3,
+        265.9
+      ],
+      "date": "Summer 1779 AU",
+      "era": "pss-era",
+      "track": "new-crobuzon",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Wingless Yagharek Arrives & Isaac Unleashes Slake-Moths — Exiled Garuda Yagharek hires renegade scientist Isaac Dan der Grimnebulin to restore flight; Isaac's specimen research inadvertently releases five dream-eating slake-moths across…"
+    },
+    {
+      "id": "bl-crisis-engine",
+      "name": "Battle at Perdido Street Station,…",
+      "at": [
+        530.3,
+        828.4
+      ],
+      "date": "1779 – 1780 AU",
+      "era": "pss-era",
+      "track": "ontological",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Battle at Perdido Street Station, Crisis Engine & Weaver — Isaac, Yagharek, Derkhan Blueday, and an unpredictable multidimensional Weaver deploy the Crisis Engine against the slake-moths; Lin is broken by Mr. Motley, Rudgutter's Militia…"
+    },
+    {
+      "id": "bl-terpsichoria",
+      "name": "Bellis Coldwine Flees Aboard…",
+      "at": [
+        678.1,
+        428.5
+      ],
+      "date": "Winter 1779/1780 AU",
+      "era": "scar-era",
+      "track": "swollen-ocean",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Bellis Coldwine Flees Aboard Terpsichoria & Armada Hijacking — Fleeing the post-moth purge, linguist Bellis Coldwine, Remade prisoner Tanner Sack, naturalist Johannes Tearfly, and spy Silas Fennec are press-ganged into floating pirate…"
+    },
+    {
+      "id": "bl-anophelii",
+      "name": "Anophelii Island Raid & Summoning…",
+      "at": [
+        782.4,
+        485.3
+      ],
+      "date": "1780 AU",
+      "era": "scar-era",
+      "track": "swollen-ocean",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Anophelii Island Raid & Summoning of the Avanc — Forced by The Lovers and Uther Doul to translate ancient texts on quarantined Anophelii Island, Bellis unlocks the lore used to raise and bridle the colossal oceanic Avanc."
+    },
+    {
+      "id": "bl-armada-mutiny",
+      "name": "Grindylow Assault, Brucolac's…",
+      "at": [
+        886.7,
+        456.9
+      ],
+      "date": "1780 – 1781 AU",
+      "era": "scar-era",
+      "track": "swollen-ocean",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Grindylow Assault, Brucolac's Mutiny & Turn From The Scar — As Grindylow raiders and New Crobuzon's navy converge and Hedrigall warns of annihilation at The Scar, vampire Brucolac, Tanner Sack, Bellis, and Uther Doul engineer the mutiny…"
+    },
+    {
+      "id": "bl-rail-mutiny",
+      "name": "Stiltspear Golemry & The 1784…",
+      "at": [
+        1004.1,
+        640.9
+      ],
+      "date": "1784 AU",
+      "era": "council-exile",
+      "track": "rohagi-frontier",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Stiltspear Golemry & The 1784 Transcontinental Railroad Mutiny — Railroad scout Judah Low learns forbidden golemry from the doomed Stiltspear people; sex worker Ann-Hari, Remade leader Uzman, and rail crews overthrow TRT overseers,…"
+    },
+    {
+      "id": "bl-cutter-quest",
+      "name": "Tesh War Escalation & Cutter's…",
+      "at": [
+        1225.7,
+        640.9
+      ],
+      "date": "1804 AU",
+      "era": "iron-council",
+      "track": "rohagi-frontier",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Tesh War Escalation & Cutter's Expedition Across the Stain — As Lord Mayor Eliza Stem-Fulcher wages war against Tesh and hunts the Iron Council, Judah's lover Cutter leads rebels through Rudewood, Cobsea (recruiting whispersmith Drogon),…"
+    },
+    {
+      "id": "bl-collective",
+      "name": "New Crobuzon Collective Uprising &…",
+      "at": [
+        1225.7,
+        265.9
+      ],
+      "date": "1804 AU",
+      "era": "iron-council",
+      "track": "new-crobuzon",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "New Crobuzon Collective Uprising & Spiral Jacobs's Hecatomb — Militant Ori, masked leader Toro, and insurgent workers seize New Crobuzon districts as The Collective while Teshian sorcerer Spiral Jacobs draws a city-shattering spiral…"
+    },
+    {
+      "id": "bl-time-golem",
+      "name": "Return of the Perpetual Train &…",
+      "at": [
+        1225.7,
+        828.4
+      ],
+      "date": "1804 – 1805 AU",
+      "era": "iron-council",
+      "track": "ontological",
+      "kind": "paradox",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Return of the Perpetual Train & Judah Low's Time-Golem — As the Iron Council steams directly into Militia annihilation outside New Crobuzon, Judah Low crafts a Time-Golem freezing the train in suspended temporal stasis—forever arriving,…"
+    }
+  ],
+  "links": [
+    {
+      "from": "bl-ghosthead",
+      "to": "bl-anophelii",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Ghosthead possibility…"
+    },
+    {
+      "from": "bl-suroch",
+      "to": "bl-yagharek",
+      "kind": "causal",
+      "certainty": "inferred",
+      "label": "Torque-scarred frontier…"
+    },
+    {
+      "from": "bl-yagharek",
+      "to": "bl-crisis-engine",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "moth outbreak escalates…"
+    },
+    {
+      "from": "bl-crisis-engine",
+      "to": "bl-terpsichoria",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Militia purge drives…"
+    },
+    {
+      "from": "bl-terpsichoria",
+      "to": "bl-anophelii",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Lovers coerce linguist…"
+    },
+    {
+      "from": "bl-anophelii",
+      "to": "bl-armada-mutiny",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Avanc tow toward The…"
+    },
+    {
+      "from": "bl-rail-mutiny",
+      "to": "bl-cutter-quest",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "twenty years later…"
+    },
+    {
+      "from": "bl-cutter-quest",
+      "to": "bl-time-golem",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Iron Council resolves to…"
+    },
+    {
+      "from": "bl-collective",
+      "to": "bl-time-golem",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Collective's collapse…"
+    }
+  ],
+  "note": "Chronological structure of The Bas-Lag Trilogy (Anno Urbis (AU — New Crobuzon Calendar), counting…). Temporal mechanics: Deep ontological catastrophes precede recorded civic history: the Ghosthead Empire's collapse (the Contumacy) tore reality open at The Scar and the Cacotopic Stain millennia before 0 AU, creating ongoing probability anomalies.; Simultaneous and staggered cross-novel arcs: The Scar launches…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Bas-Lag",
+    "https://en.wikipedia.org/wiki/Perdido_Street_Station",
+    "https://en.wikipedia.org/wiki/The_Scar_(novel)",
+    "https://en.wikipedia.org/wiki/Iron_Council",
+    "https://baslag.fandom.com/wiki/New_Crobuzon",
+    "https://baslag.fandom.com/wiki/Armada"
+  ]
+}

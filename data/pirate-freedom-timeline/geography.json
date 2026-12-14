@@ -1,0 +1,280 @@
+{
+  "chart": "timeline",
+  "calendar": "Dual historical/near-future AD chronology anchored…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 166,
+        "label": "21st Century…",
+        "sublabel": "Near-Future…",
+        "major": true
+      },
+      {
+        "x": 573,
+        "label": "c. 1670-1675",
+        "sublabel": "1670s Buccaneer…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 979.9,
+        "label": "21st Century…",
+        "sublabel": "21st-Century…",
+        "major": true
+      },
+      {
+        "x": 1238,
+        "label": "1670s -> 21st…",
+        "sublabel": "Projected Return…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "near-future-cuba",
+      "label": "Near-Future Youth in Cuba",
+      "dates": "21st Century (Origin)",
+      "xLeft": 40,
+      "xRight": 292,
+      "kind": "mythic"
+    },
+    {
+      "id": "caribbean-1670s",
+      "label": "1670s Buccaneer Career &…",
+      "dates": "c. 1670-1675",
+      "xLeft": 298,
+      "xRight": 847.9,
+      "kind": "era"
+    },
+    {
+      "id": "modern-confession",
+      "label": "21st-Century Priesthood &…",
+      "dates": "21st Century (Return)",
+      "xLeft": 853.9,
+      "xRight": 1105.9,
+      "kind": "era"
+    },
+    {
+      "id": "closed-loop",
+      "label": "Projected Return as…",
+      "dates": "1670s -> 21st Century…",
+      "xLeft": 1111.9,
+      "xRight": 1364,
+      "kind": "era"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "historical-1670s",
+      "label": "Objective 1670s Caribbean &…",
+      "sublabel": "forward time",
+      "yTop": 170,
+      "yBottom": 410,
+      "kind": "thread",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "modern-21c",
+      "label": "Objective Near-Future 21st…",
+      "sublabel": "forward time",
+      "yTop": 420,
+      "yBottom": 660,
+      "kind": "thread",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "chris-worldline",
+      "label": "Chris's Subjective Möbius…",
+      "sublabel": "closed_loop time",
+      "yTop": 670,
+      "yBottom": 910,
+      "kind": "world",
+      "tint": "#2b7a57"
+    }
+  ],
+  "events": [
+    {
+      "id": "pf-monastery-youth",
+      "name": "Novitiate at the Cuban Monastery…",
+      "at": [
+        166,
+        549.6
+      ],
+      "date": "Near-Future Cuba (Youth)",
+      "era": "near-future-cuba",
+      "track": "modern-21c",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Novitiate at the Cuban Monastery Beside Brother Ignacio — Chris's Sicilian-American father places him at the Havana monastery under The Abbot, where young Chris herds pigs alongside aged lay brother Ignacio."
+    },
+    {
+      "id": "pf-gate-slip",
+      "name": "Walk Through Monastery Gate into…",
+      "at": [
+        573,
+        799.6
+      ],
+      "date": "Temporal Slip #1 ->…",
+      "era": "caribbean-1670s",
+      "track": "chris-worldline",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Walk Through Monastery Gate into 17th-Century Havana — Leaving the monastery, Chris steps directly into 1670s Spanish Havana and ships aboard the merchant brig Santa Charita under pilot Signor."
+    },
+    {
+      "id": "pf-hispaniola-sniper",
+      "name": "Capture by Captain Burt, Marooning…",
+      "at": [
+        332,
+        266
+      ],
+      "date": "1670s · Hispaniola",
+      "era": "caribbean-1670s",
+      "track": "historical-1670s",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Capture by Captain Burt, Marooning & Unseen Sniper Shot — Captain Abraham Burt takes Santa Charita and maroons Chris on Hispaniola; befriended by Valentin and dog Francine (later mysteriously shot), Chris survives an unequal musket duel…"
+    },
+    {
+      "id": "pf-magdalena-novia",
+      "name": "Tortuga Under d'Ogeron, Command of…",
+      "at": [
+        573,
+        342.8
+      ],
+      "date": "c. 1670-1675 · Tortuga &…",
+      "era": "caribbean-1670s",
+      "track": "historical-1670s",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Tortuga Under d'Ogeron, Command of Magdalena & Sabina/Estrellita Reveal — Meeting historical Governor Bertrand d'Ogeron on Tortuga, Chris wins command of the Magdalena by dueling Yancey, frees Azuka from Vanderhorst on Virgin Gorda, and…"
+    },
+    {
+      "id": "pf-panama-veracruz",
+      "name": "Río Hato Raid, Burt's Hoard &…",
+      "at": [
+        813.9,
+        304.4
+      ],
+      "date": "1670s · Panama & Veracruz",
+      "era": "caribbean-1670s",
+      "track": "historical-1670s",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Río Hato Raid, Burt's Hoard & Wedding in Veracruz — Rounding South America to raid Peruvian gold at Río Hato, Burt is mortally wounded during Lesage's ambush and leaves his Pearl Islands hoard maps to Chris; Chris weds Novia in Veracruz…"
+    },
+    {
+      "id": "pf-modern-priest",
+      "name": "Ordination as Father Christopher,…",
+      "at": [
+        979.9,
+        549.6
+      ],
+      "date": "Temporal Slip #2 -> 21st…",
+      "era": "modern-confession",
+      "track": "modern-21c",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Ordination as Father Christopher, Confession Manuscript & Miami Layover — Returned to the modern world, Chris becomes a Catholic parish priest, writes his confession for a shadowy visitor, and flies to Miami intending to return to Cuba…"
+    },
+    {
+      "id": "pf-ignacio-loop",
+      "name": "Older Chris Becomes Brother…",
+      "at": [
+        1238,
+        799.6
+      ],
+      "date": "Temporal Slip #3 (Loop…",
+      "era": "closed-loop",
+      "track": "chris-worldline",
+      "kind": "jump",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Older Chris Becomes Brother Ignacio (Veracruz -> Hispaniola -> Cuba) — Completing the Möbius loop, older Chris returns to the 1670s as Brother Ignacio to protect Novia in Veracruz, intervene on Hispaniola, and eventually tend pigs beside…"
+    }
+  ],
+  "links": [
+    {
+      "from": "pf-monastery-youth",
+      "to": "pf-ignacio-loop",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Brother Ignacio is…"
+    },
+    {
+      "from": "pf-gate-slip",
+      "to": "pf-monastery-youth",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "Backward temporal jump…"
+    },
+    {
+      "from": "pf-hispaniola-sniper",
+      "to": "pf-ignacio-loop",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Textual evidence…"
+    },
+    {
+      "from": "pf-panama-veracruz",
+      "to": "pf-modern-priest",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "The Gulf shipwreck…"
+    },
+    {
+      "from": "pf-modern-priest",
+      "to": "pf-ignacio-loop",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "Projects the third slip…"
+    },
+    {
+      "from": "pf-ignacio-loop",
+      "to": "pf-monastery-youth",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Seals the deterministic…"
+    }
+  ],
+  "note": "Chronological structure of Pirate Freedom (Dual historical/near-future AD chronology anchored…). Temporal mechanics: mobius_time_loop.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pirate_Freedom",
+    "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=PirateFreedom.PirateFreedom",
+    "https://en.wikipedia.org/wiki/Spanish_Main",
+    "https://en.wikipedia.org/wiki/Havana",
+    "https://en.wikipedia.org/wiki/Veracruz_(city)",
+    "https://en.wikipedia.org/wiki/Port_Royal"
+  ]
+}

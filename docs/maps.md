@@ -85,6 +85,20 @@ A point is `[x,y]` on a 1,400 × 960 design grid. The origin is at the upper lef
   - `levels` (inline object or JSON path: `{ "label?", "description?", "levels": [{ "level", "code?", "name", "canonical?", "yTop", "yBottom", "xLeft", "xRight", "summary?", "objects?" }] }` for stacked multi-tier cutaways such as all 64 Ringdoms of *The Tower of Babel*),
   - `allLevels` (boolean controlling whether non-canonical/supplementary levels render by default; precedence is CLI `--all-levels` > map `allLevels` > `geography.allLevels` > engine `elevation.allLevels` > `false`),
   - plus `cartouche`, `scale`, and `panels`. An elevation chart accepts no nonempty land features.
+- On a `genealogy` chart (bloodlines, ontological lineages, composite beings, eugenics, divine descent, parallel worlds, and cyclic bootstrap paradoxes), provide:
+  - `houses` (`[{ "id", "name", "color?", "badge?", "note?" }]`) and `bands` (`[{ "id?", "label", "left"|"x", "right"|"w", "top"|"y", "bottom"|"h", "kind"?: "world"|"house"|"era"|"realm"|"generation"|"program", "tint?" }]`),
+  - `nodes` (`[{ "id", "name", "at", "kind"?: "person"|"god"|"composite"|"clone"|"ai"|"lineage"|"paradox"|"animal"|"artifact", "house?", "world?", "dates?", "epithet?", "aliases?", "era?", "status"?: "canonical"|"inferred"|"disputed"|"erased", "major?", "minZoom?", "w?", "h?", "note?", "refs?" }]`),
+  - `unions` (`[{ "id?", "partners": [nodeId, ...], "at?", "kind"?: "marriage"|"liaison"|"breeding"|"secret"|"incest"|"crossworld", "dates?", "label?", "children?", "certainty?", "note?" }]`),
+  - `edges` (`[{ "from", "to", "kind"?: "parent"|"adoptive"|"foster"|"marriage"|"liaison"|"secret-parent"|"eugenics"|"clone"|"composite"|"possession"|"reincarnation"|"identity"|"time-loop"|"bootstrap"|"world-split"|"divine"|"creation"|"mentorship", "label?", "via?", "certainty"?: "canonical"|"inferred"|"disputed"|"false-belief", "curve?", "minZoom?", "note?" }]` — cycles and self-loops are explicitly supported for time-travel bootstrap paradoxes!),
+  - optional `annotations`, `cartouche`, and `panels`. All `nodes` auto-register as routable stops for lineage/paradox traces without double-labeling. Accepts no nonempty land features. See [The Winden Knot](../data/dark-genealogy/geography.json).
+- On a `timeline` chart (multi-era chronologies, non-uniform scale breaks, parallel world swimlanes, time-travel jumps, retrograde arcs, and character proper-time lifelines), provide:
+  - `calendar` (dating system note) and `axis` (`{ "y", "xLeft?", "xRight?", "label?", "ticks": [{ "x", "label", "sublabel?", "major?", "break?" }] }`; `break: true` draws a `//` scale break),
+  - `eras` (`[{ "id?", "label", "dates?", "xLeft", "xRight", "yTop?", "yBottom?", "tint?", "kind"?: "era"|"cycle"|"epoch"|"apocalypse"|"dilation"|"mythic" }]`),
+  - `tracks` (`[{ "id", "label", "sublabel?", "yTop", "yBottom", "xLeft?", "xRight?", "tint?", "kind"?: "world"|"thread"|"faction"|"realm"|"personal" }]`),
+  - `spans` (`[{ "id?", "label", "track?", "x0", "x1", "y", "h?", "kind"?: "reign"|"war"|"voyage"|"hibernation"|"lifespan"|"era"|"cycle", "tint?", "note?", "minZoom?" }]`),
+  - `events` (`[{ "id", "name", "at", "date?", "era?", "track?", "kind"?: "milestone"|"apocalypse"|"birth"|"death"|"jump"|"convergence"|"divergence"|"battle"|"discovery"|"revelation"|"paradox", "major?", "minZoom?", "offset?", "note?", "refs?" }]`),
+  - `links` (`[{ "from", "to", "kind"?: "causal"|"time-jump"|"time-loop"|"world-hop"|"divergence"|"convergence"|"retrograde"|"hibernation"|"bootstrap"|"foreshadow", "label?", "method?", "via?", "curve?", "certainty?", "minZoom?", "note?" }]`),
+  - optional `annotations`, `cartouche`, and `panels`. All `events` auto-register as routable stops for character proper-time lifelines. Accepts no nonempty land features. See [The 33-Year Cycles](../data/dark-timeline/geography.json) and the [Graphic Representations & 53-World Audit](representations.md).
 
 ### Terrain and labels
 

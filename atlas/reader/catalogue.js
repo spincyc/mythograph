@@ -11,6 +11,8 @@
   function chartLabelFor(item) {
     const ch = item.geography?.chart || item.chart || "land";
     if (ch === "elevation") return "Elevation";
+    if (ch === "genealogy") return "Genealogy";
+    if (ch === "timeline") return "Timeline";
     if (ch === "stars") return item.geography?.orbits?.length || item.orbital ? "Orbital" : "Star Chart";
     if (item.geography?.survey ?? item.survey) return "Urban Survey";
     return "Land";
@@ -375,12 +377,19 @@
       $("categories").append(button);
     }
 
-    const chartOrder = ["land", "survey", "stars", "elevation"];
+    const chartOrder = ["land", "survey", "stars", "elevation", "genealogy", "timeline"];
     const chartKinds = chartOrder.filter((k) => worlds.some((w) => chartKeyFor(w) === k));
     const chartBox = $("chartFilters");
     if (chartKinds.length > 1) {
       chartBox.hidden = false;
-      const chartNames = { land: "Land", survey: "Urban Survey", stars: "Orbital & Star", elevation: "Elevation" };
+      const chartNames = {
+        land: "Land",
+        survey: "Urban Survey",
+        stars: "Orbital & Star",
+        elevation: "Elevation",
+        genealogy: "Genealogy",
+        timeline: "Timeline",
+      };
       chartBox.innerHTML =
         `<button type="button" data-chart="" aria-pressed="true">All charts</button>` +
         chartKinds

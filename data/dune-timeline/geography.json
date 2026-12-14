@@ -1,0 +1,680 @@
+{
+  "chart": "timeline",
+  "calendar": "AG (After Guild) and BG (Before Guild), anchored to…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 140.5,
+        "label": "c. 200 BG – 0 AG",
+        "sublabel": "Butlerian Jihad…",
+        "major": true
+      },
+      {
+        "x": 325.2,
+        "label": "0 – 10191 AG",
+        "sublabel": "Ten Millennia of…",
+        "major": true
+      },
+      {
+        "x": 576.4,
+        "label": "10191 – 10219 AG",
+        "sublabel": "Arrakis Crisis,…",
+        "major": true
+      },
+      {
+        "x": 849.7,
+        "label": "10219 – 13728 AG",
+        "sublabel": "The 3,500-Year…",
+        "major": true
+      },
+      {
+        "x": 1012.3,
+        "label": "13728 – c. 15200…",
+        "sublabel": "The Famine Times…",
+        "major": true
+      },
+      {
+        "x": 1219.3,
+        "label": "c. 15229 – 15240…",
+        "sublabel": "Honored Matres…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "butlerian-guild",
+      "label": "Butlerian Jihad & Guild…",
+      "dates": "c. 200 BG – 0 AG",
+      "xLeft": 40,
+      "xRight": 240.9,
+      "kind": "apocalypse"
+    },
+    {
+      "id": "corrino-imperium",
+      "label": "Ten Millennia of the…",
+      "dates": "0 – 10191 AG",
+      "xLeft": 246.9,
+      "xRight": 403.5,
+      "kind": "era"
+    },
+    {
+      "id": "muaddib-regency",
+      "label": "Arrakis Crisis, Jihad &…",
+      "dates": "10191 – 10219 AG",
+      "xLeft": 409.5,
+      "xRight": 743.2,
+      "kind": "cycle"
+    },
+    {
+      "id": "golden-path",
+      "label": "The 3,500-Year Reign of…",
+      "dates": "10219 – 13728 AG",
+      "xLeft": 749.2,
+      "xRight": 950.1,
+      "kind": "epoch"
+    },
+    {
+      "id": "scattering",
+      "label": "The Famine Times & The…",
+      "dates": "13728 – c. 15200 AG",
+      "xLeft": 956.1,
+      "xRight": 1068.5,
+      "kind": "era"
+    },
+    {
+      "id": "heretics-chapterhouse",
+      "label": "Honored Matres Return &…",
+      "dates": "c. 15229 – 15240 AG",
+      "xLeft": 1074.5,
+      "xRight": 1364,
+      "kind": "cycle"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "arrakis",
+      "label": "Arrakis / Rakis",
+      "sublabel": "Desert ecology &…",
+      "yTop": 170,
+      "yBottom": 310,
+      "kind": "world",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "imperium",
+      "label": "Imperium & Great Houses",
+      "sublabel": "Corrino, Atreides,…",
+      "yTop": 320,
+      "yBottom": 460,
+      "kind": "faction",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "sisterhood",
+      "label": "Bene Gesserit & Honored Matres",
+      "sublabel": "Breeding program &…",
+      "yTop": 470,
+      "yBottom": 610,
+      "kind": "faction",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "tleilax-ix",
+      "label": "Tleilaxu, Ix & Scattering",
+      "sublabel": "Gholas, no-ships,…",
+      "yTop": 620,
+      "yBottom": 760,
+      "kind": "faction",
+      "tint": "#7b4397"
+    },
+    {
+      "id": "duncan-track",
+      "label": "Duncan Idaho Continuity",
+      "sublabel": "Original & serial gholas",
+      "yTop": 770,
+      "yBottom": 910,
+      "kind": "personal",
+      "tint": "#a37a2b"
+    }
+  ],
+  "spans": [
+    {
+      "label": "Corrino Padishah Imperium",
+      "track": "imperium",
+      "x0": 150,
+      "x1": 530.7,
+      "y": 447,
+      "h": 13,
+      "kind": "reign",
+      "note": "Over ten millennia of House Corrino rule from the Battle of Corrin until Paul Atreides deposes Shaddam IV."
+    },
+    {
+      "label": "Bene Gesserit 90-Generation…",
+      "track": "sisterhood",
+      "x0": 254,
+      "x1": 885.7,
+      "y": 597,
+      "h": 13,
+      "kind": "era",
+      "note": "Ten-millennium genetic program aimed at producing a controllable Kwisatz Haderach."
+    },
+    {
+      "label": "Muad'Dib's Fremen Jihad",
+      "track": "imperium",
+      "x0": 402.7,
+      "x1": 727.2,
+      "y": 447,
+      "h": 13,
+      "kind": "war",
+      "note": "Twelve-year galactic religious war claiming 61 billion lives across the Known Universe."
+    },
+    {
+      "label": "Reign of God Emperor Leto II",
+      "track": "arrakis",
+      "x0": 425.5,
+      "x1": 1026.8,
+      "y": 297,
+      "h": 13,
+      "kind": "reign",
+      "note": "3,509-year enforced Peace of Leto terraforming Dune into a lush world with only the walled Sareer desert."
+    },
+    {
+      "label": "The Scattering",
+      "track": "tleilax-ix",
+      "x0": 994.3,
+      "x1": 1237.3,
+      "y": 747,
+      "h": 13,
+      "kind": "voyage",
+      "note": "Billions flee into the uncharted cosmos using Ixian navigation machines and no-ships, preventing human extinction."
+    },
+    {
+      "label": "Duncan Idaho Serial Ghola Span",
+      "track": "duncan-track",
+      "x0": 558.4,
+      "x1": 1037.9,
+      "y": 897,
+      "h": 13,
+      "kind": "lifespan",
+      "note": "Discontinuous 5,082-year existence linking the original Swordmaster, Hayt, Leto II's Duncans, and the Gammu ghola."
+    }
+  ],
+  "events": [
+    {
+      "id": "ev_butlerian",
+      "name": "The Butlerian Jihad",
+      "at": [
+        72.1,
+        376
+      ],
+      "date": "c. 200–108 BG",
+      "era": "butlerian-guild",
+      "track": "imperium",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Crusade against thinking machines culminating in the Great Convention ban on AI and rise of Mentats, Bene Gesserit, and Navigators."
+    },
+    {
+      "id": "ev_corrin",
+      "name": "Battle of Corrin & Corrino…",
+      "at": [
+        140.5,
+        420.8
+      ],
+      "date": "88 BG",
+      "era": "butlerian-guild",
+      "track": "imperium",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Battle of Corrin & Corrino Ascendancy — House Corrino takes the Golden Lion Throne; the ancient Atreides–Harkonnen kanly blood feud originates in the battle's aftermath."
+    },
+    {
+      "id": "ev_guild",
+      "name": "Founding of the Spacing Guild",
+      "at": [
+        208.8,
+        398.4
+      ],
+      "date": "0 AG",
+      "era": "butlerian-guild",
+      "track": "imperium",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Zero point of the Imperial calendar (AG), anchoring Guild monopoly over spice-enabled interstellar folding."
+    },
+    {
+      "id": "ev_jessica_born",
+      "name": "Birth of Lady Jessica & Breeding…",
+      "at": [
+        272,
+        526
+      ],
+      "date": "10154 AG",
+      "era": "corrino-imperium",
+      "track": "sisterhood",
+      "kind": "birth",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Birth of Lady Jessica & Breeding Pivot — Bene Gesserit extracts Baron Harkonnen's genes to produce Jessica for pairing with Duke Leto Atreides."
+    },
+    {
+      "id": "ev_paul_born",
+      "name": "Birth of Paul Atreides",
+      "at": [
+        378.4,
+        570.8
+      ],
+      "date": "10175 AG",
+      "era": "corrino-imperium",
+      "track": "sisterhood",
+      "kind": "birth",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Jessica bears a son instead of a daughter on Caladan, arriving a generation ahead of the Sisterhood's Kwisatz Haderach schedule."
+    },
+    {
+      "id": "ev_arrakis_fall",
+      "name": "Atreides Transfer to Arrakis &…",
+      "at": [
+        443.5,
+        226
+      ],
+      "date": "10191 AG",
+      "era": "muaddib-regency",
+      "track": "arrakis",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Atreides Transfer to Arrakis & Harkonnen Coup — Duke Leto and Duncan Idaho die in the Sardaukar-backed Harkonnen betrayal; Paul and pregnant Jessica flee into the desert to Sietch Tabr."
+    },
+    {
+      "id": "ev_water_of_life",
+      "name": "Paul Survives the Water of Life",
+      "at": [
+        576.4,
+        270.8
+      ],
+      "date": "10193 AG",
+      "era": "muaddib-regency",
+      "track": "arrakis",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Paul awakens full Kwisatz Haderach prescience and male-female Other Memory in the deep south of Arrakis."
+    },
+    {
+      "id": "ev_twins_born",
+      "name": "Birth of Leto II & Ghanima; Paul…",
+      "at": [
+        709.2,
+        248.4
+      ],
+      "date": "10207 AG",
+      "era": "muaddib-regency",
+      "track": "arrakis",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Birth of Leto II & Ghanima; Paul Walks into the Desert — Blinded by a stone burner, Paul watches Hayt awaken original Duncan memories; Chani dies birthing pre-born twins and Paul exits into the Bled."
+    },
+    {
+      "id": "ev_battle_arrakeen",
+      "name": "Battle of Arrakeen & Fall of…",
+      "at": [
+        443.5,
+        376
+      ],
+      "date": "10193 AG",
+      "era": "muaddib-regency",
+      "track": "imperium",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Battle of Arrakeen & Fall of Shaddam IV — Paul breaches the Shield Wall with Family Atomics, slays Feyd-Rautha, Alia kills Baron Harkonnen, and Muad'Dib takes the throne."
+    },
+    {
+      "id": "ev_alia_abomination",
+      "name": "Baron Harkonnen Possesses Regent…",
+      "at": [
+        709.2,
+        420.8
+      ],
+      "date": "c. 10216 AG",
+      "era": "muaddib-regency",
+      "track": "imperium",
+      "kind": "paradox",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Baron Harkonnen Possesses Regent Alia — Alia succumbs to ancestral Other-Memory possession by the Baron, destabilizing the Regency while the Preacher denounces her priesthood."
+    },
+    {
+      "id": "ev_hayt_delivered",
+      "name": "Wallach IX Conspiracy & Delivery…",
+      "at": [
+        576.4,
+        845.6
+      ],
+      "date": "10205 AG",
+      "era": "muaddib-regency",
+      "track": "duncan-track",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Wallach IX Conspiracy & Delivery of Hayt — Bene Gesserit, Spacing Guild, Bene Tleilax, and Princess Irulan conspire against Muad'Dib, gifting him the Duncan Idaho ghola Hayt."
+    },
+    {
+      "id": "ev_sandtrout_fusion",
+      "name": "Leto II Fuses with Sandtrout &…",
+      "at": [
+        781.3,
+        226
+      ],
+      "date": "10219 AG",
+      "era": "golden-path",
+      "track": "arrakis",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Leto II Fuses with Sandtrout & Takes the Throne — Leto II embraces the Golden Path metamorphosis at Jacurutu; Alia plunges to her death; Ghanima weds Farad'n Corrino to perpetuate the bloodline."
+    },
+    {
+      "id": "ev_idaho_bridge",
+      "name": "Assassination of Leto II at Idaho…",
+      "at": [
+        918,
+        270.8
+      ],
+      "date": "13728 AG",
+      "era": "golden-path",
+      "track": "arrakis",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Assassination of Leto II at Idaho River Bridge — Siona, Duncan Idaho, and Nayla collapse the bridge; Leto II and Hwi Noree die, releasing sandtrout to return Dune to desert and triggering the Scattering."
+    },
+    {
+      "id": "ev_siona_test",
+      "name": "Siona's Sareer Ordeal",
+      "at": [
+        849.7,
+        545.6
+      ],
+      "date": "c. 13726 AG",
+      "era": "golden-path",
+      "track": "sisterhood",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Leto II exposes Siona Atreides to spice essence in the walled Sareer desert, confirming her total invisibility to prescience."
+    },
+    {
+      "id": "ev_famine_scattering",
+      "name": "The Famine Times & Great Scattering",
+      "at": [
+        1012.3,
+        695.6
+      ],
+      "date": "13728–c. 14200 AG",
+      "era": "scattering",
+      "track": "tleilax-ix",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Collapse of Leto's Peace drives billions into unknown space via Ixian no-ships, giving rise to the Honored Matres and lost Tleilaxu."
+    },
+    {
+      "id": "ev_sheeana_rakis",
+      "name": "Sheeana Commands Sandworms on Rakis",
+      "at": [
+        1108.5,
+        226
+      ],
+      "date": "c. 15229 AG",
+      "era": "heretics-chapterhouse",
+      "track": "arrakis",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Orphan girl Sheeana calls giant sandworms bearing pearls of Leto II's awareness; Bene Gesserit and Tleilaxu converge on Rakis."
+    },
+    {
+      "id": "ev_rakis_sterilized",
+      "name": "Destruction of Rakis by Honored…",
+      "at": [
+        1330,
+        270.8
+      ],
+      "date": "c. 15229 AG",
+      "era": "heretics-chapterhouse",
+      "track": "arrakis",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Destruction of Rakis by Honored Matres — Honored Matre Obliterators turn Rakis to glass, killing Miles Teg, Taraza, and Waff; Odrade, Sheeana, Duncan, and Murbella flee with one sandworm to Chapterhouse."
+    },
+    {
+      "id": "ev_gammu_escape",
+      "name": "Teg's Awakening & Gammu No-Ship…",
+      "at": [
+        1219.3,
+        845.6
+      ],
+      "date": "c. 15229 AG",
+      "era": "heretics-chapterhouse",
+      "track": "duncan-track",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Teg's Awakening & Gammu No-Ship Escape — Miles Teg unlocks hyper-speed under T-probe torture; the Gammu Duncan ghola mutually imprints Murbella and regains every past ghola's memories."
+    },
+    {
+      "id": "ev_chapterhouse_terra",
+      "name": "Terraforming of Chapterhouse &…",
+      "at": [
+        1219.3,
+        545.6
+      ],
+      "date": "c. 15230–15240 AG",
+      "era": "heretics-chapterhouse",
+      "track": "sisterhood",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Terraforming of Chapterhouse & Junction Gambit — Odrade transforms Chapterhouse into a new Dune, awakens a Miles Teg ghola, and launches the decisive raid on Honored Matre headquarters at Junction."
+    },
+    {
+      "id": "ev_noship_exodus",
+      "name": "New Sisterhood Union & No-Ship…",
+      "at": [
+        1219.3,
+        695.6
+      ],
+      "date": "c. 15240 AG",
+      "era": "heretics-chapterhouse",
+      "track": "tleilax-ix",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "New Sisterhood Union & No-Ship Exodus — Murbella unites the Bene Gesserit and Honored Matres after Odrade's death, while Duncan Idaho, Sheeana, young Teg, and Scytale take the no-ship beyond the prescient net of Daniel and Marty."
+    }
+  ],
+  "links": [
+    {
+      "from": "ev_butlerian",
+      "to": "ev_guild",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "AI ban forces…"
+    },
+    {
+      "from": "ev_corrin",
+      "to": "ev_arrakis_fall",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "10,000-year…"
+    },
+    {
+      "from": "ev_paul_born",
+      "to": "ev_water_of_life",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Premature Kwisatz…"
+    },
+    {
+      "from": "ev_water_of_life",
+      "to": "ev_sandtrout_fusion",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Paul foresees the Golden…"
+    },
+    {
+      "from": "ev_battle_arrakeen",
+      "to": "ev_hayt_delivered",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Muad'Dib's Jihad…"
+    },
+    {
+      "from": "ev_arrakis_fall",
+      "to": "ev_hayt_delivered",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Duncan's corpse…"
+    },
+    {
+      "from": "ev_twins_born",
+      "to": "ev_alia_abomination",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Paul's departure leaves…"
+    },
+    {
+      "from": "ev_sandtrout_fusion",
+      "to": "ev_siona_test",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "3,507 years of Leto II's…"
+    },
+    {
+      "from": "ev_siona_test",
+      "to": "ev_idaho_bridge",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Leto II accepts death…"
+    },
+    {
+      "from": "ev_idaho_bridge",
+      "to": "ev_famine_scattering",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "label": "Death of the Tyrant…"
+    },
+    {
+      "from": "ev_famine_scattering",
+      "to": "ev_rakis_sterilized",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "1,500 years later,…"
+    },
+    {
+      "from": "ev_gammu_escape",
+      "to": "ev_noship_exodus",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "All-memory Duncan breaks…"
+    },
+    {
+      "from": "ev_rakis_sterilized",
+      "to": "ev_chapterhouse_terra",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Last sandworm…"
+    },
+    {
+      "from": "ev_chapterhouse_terra",
+      "to": "ev_noship_exodus",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "label": "Odrade's sacrifice…"
+    }
+  ],
+  "note": "Chronological structure of Dune (AG (After Guild) and BG (Before Guild), anchored to…). Temporal mechanics: Extreme logarithmic timescale: Books 1–3 span just 28 years (10191–10219 AG), Book 4 leaps 3,500 years forward (c. 13724–13728 AG), and Books 5–6 leap another 1,500 years forward (c. 15229–15240 AG).; Prescient lock-in ('Golden Path' determinism): Paul and Leto II perceive future branching paths centuries…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Dune_(franchise)",
+    "https://dune.fandom.com/wiki/Timeline",
+    "https://dune.fandom.com/wiki/Butlerian_Jihad",
+    "https://dune.fandom.com/wiki/God_Emperor_of_Dune",
+    "https://dune.fandom.com/wiki/The_Scattering",
+    "https://dune.fandom.com/wiki/Chapterhouse:_Dune"
+  ]
+}

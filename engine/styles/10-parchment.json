@@ -60,5 +60,45 @@
       "lines": true, "clouds": true, "vessels": true, "axis": true, "cartouche": true,
       "texture": true, "frame": true, "titles": true, "markers": true, "names": true
     }
+  },
+  "genealogy": {
+    "label": "Pedigree",
+    "format": "jpg",
+    "modern": false, "ink": false, "dark": false,
+    "routes": ["#b52332", "#1652b8", "#0c7c66", "#c4680c", "#742c94", "#a8336e", "#5b6d16", "#236e8a"],
+    "font": { "face": "Cartographer, Georgia, serif", "weight": 700, "titleScale": 0.92, "placeScale": 0.88 },
+    "palette": {
+      "pen": "#2d2014", "trim": "#8a5a24", "paper": "#f6ead0",
+      "sea": "#9ec0bf", "water": "#22536b", "green": "#2a563b",
+      "card": "#fbf4e2", "cardBorder": "#846846", "band": "#ebd9b4", "bandAlt": "#e3cea4",
+      "accent": "#9c3224", "blood": "#473322", "union": "#8a5a24",
+      "special": "#6a2e82", "loop": "#b52332", "divine": "#b57d18",
+      "grid": "#a88f6a", "fade": "#6a4726"
+    },
+    "layers": {
+      "bands": true, "grid": true, "edges": true, "unions": true, "nodes": true,
+      "annotations": true, "cartouche": true, "texture": true,
+      "frame": true, "titles": true, "markers": true, "names": true
+    }
+  },
+  "timeline": {
+    "label": "Chronicle",
+    "format": "jpg",
+    "modern": false, "ink": false, "dark": false,
+    "routes": ["#b52332", "#1652b8", "#0c7c66", "#c4680c", "#742c94", "#a8336e", "#5b6d16", "#236e8a"],
+    "font": { "face": "Cartographer, Georgia, serif", "weight": 700, "titleScale": 0.92, "placeScale": 0.88 },
+    "palette": {
+      "pen": "#2d2014", "trim": "#8a5a24", "paper": "#f6ead0",
+      "sea": "#9ec0bf", "water": "#22536b", "green": "#2a563b",
+      "band": "#eddcb9", "bandAlt": "#e4cf9f", "track": "#fbf4e2", "trackBorder": "#a0845c",
+      "axis": "#3b2919", "accent": "#9c3224", "jump": "#185a9d",
+      "loop": "#b52332", "worldHop": "#742c94", "retrograde": "#b84514",
+      "grid": "#a88f6a", "fade": "#6a4726"
+    },
+    "layers": {
+      "eras": true, "tracks": true, "grid": true, "spans": true, "links": true,
+      "events": true, "axis": true, "annotations": true, "cartouche": true, "texture": true,
+      "frame": true, "titles": true, "markers": true, "names": true
+    }
   }
 }

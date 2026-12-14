@@ -1,0 +1,664 @@
+{
+  "chart": "genealogy",
+  "cartouche": [
+    240,
+    42
+  ],
+  "houses": [
+    {
+      "id": "divine-otherworld",
+      "name": "Elyon, Ben-Elim & Kadoshim",
+      "color": "#d49a3a",
+      "note": "Creator Elyon, angelic Ben-Elim (Meical, Kol), and fallen demonic Kadoshim (Asroth)."
+    },
+    {
+      "id": "dun-carreg",
+      "name": "Dun Carreg & Order of the Bright…",
+      "color": "#4e79a7",
+      "note": "Thannon & Gwenith's smithy family (Corban, Cywen), Coralen, mentor Gar, and 130-year descendant Cullen."
+    },
+    {
+      "id": "tenebral-ripa",
+      "name": "Tenebral, Ripa & Ardan Loyalties",
+      "color": "#c93b3b",
+      "note": "High King Aquilus, Queen Fidele, Prince Nathair, and First Sword Veradis."
+    },
+    {
+      "id": "giant-bridge",
+      "name": "Giants & Half-Giants (130-Year…",
+      "color": "#76b7b2",
+      "note": "Half-giant crow-master Tain (son of Alcyon & Raina), linking Wrath directly to Of Blood and Bone."
+    },
+    {
+      "id": "blood-bone",
+      "name": "Of Blood and Bone · New Generation",
+      "color": "#59a14f",
+      "note": "Olin & Drem, Aphra & half-Ben-Elim Riv, Sirak Prince Bleda, and Asroth's priestess Fritha."
+    }
+  ],
+  "bands": [
+    {
+      "id": "gen-1",
+      "label": "Tier 1",
+      "left": 24,
+      "right": 1376,
+      "top": 76,
+      "bottom": 148,
+      "kind": "generation"
+    },
+    {
+      "id": "gen-2",
+      "label": "Tier 2",
+      "left": 24,
+      "right": 1376,
+      "top": 451,
+      "bottom": 539,
+      "kind": "generation"
+    },
+    {
+      "id": "gen-3",
+      "label": "Tier 3",
+      "left": 24,
+      "right": 1376,
+      "top": 842,
+      "bottom": 912,
+      "kind": "generation"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "elyon",
+      "name": "Elyon",
+      "kind": "god",
+      "house": "divine-otherworld",
+      "dates": "Primordial",
+      "epithet": "The Creator / Lord of…",
+      "era": "band-otherworld",
+      "status": "canonical",
+      "major": true,
+      "note": "Creator of the Otherworld, Banished Lands, Ben-Elim, and Kadoshim.",
+      "at": [
+        169.2,
+        104
+      ],
+      "w": 120.8,
+      "h": 30
+    },
+    {
+      "id": "meical",
+      "name": "Meical",
+      "kind": "god",
+      "house": "divine-otherworld",
+      "dates": "Primordial–Of Blood…",
+      "epithet": "High Captain of the…",
+      "era": "band-otherworld",
+      "status": "canonical",
+      "major": true,
+      "note": "Leader of the loyal angelic Ben-Elim; guides Corban in Wrath, then guards Asroth's starstone prison at Drassil for 130 years.",
+      "at": [
+        161.4,
+        495
+      ],
+      "w": 113,
+      "h": 30
+    },
+    {
+      "id": "kol",
+      "name": "Kol",
+      "kind": "god",
+      "house": "divine-otherworld",
+      "dates": "Primordial–Of Blood…",
+      "epithet": "Hardline Ben-Elim…",
+      "era": "band-otherworld",
+      "status": "canonical",
+      "major": true,
+      "note": "Zealous Ben-Elim High Captain who secretly fathered half-breed daughter Riv with White-Wing Aphra despite enforcing purges of half-breeds.",
+      "at": [
+        539.1,
+        495
+      ],
+      "w": 113,
+      "h": 30
+    },
+    {
+      "id": "asroth",
+      "name": "Asroth",
+      "kind": "god",
+      "house": "divine-otherworld",
+      "dates": "Primordial–Of Blood…",
+      "epithet": "Demon King of the…",
+      "era": "band-otherworld",
+      "status": "canonical",
+      "major": true,
+      "note": "First fallen angel cast out by Elyon; crosses into Drassil in Wrath, is bound in starstone for 130 years, and breaks free in Of Blood and Bone.",
+      "at": [
+        287.3,
+        495
+      ],
+      "w": 113,
+      "h": 30
+    },
+    {
+      "id": "thannon",
+      "name": "Thannon",
+      "kind": "person",
+      "house": "dun-carreg",
+      "dates": "Malice",
+      "epithet": "Blacksmith of Dun Carreg",
+      "era": "band-ff-elders",
+      "status": "canonical",
+      "major": false,
+      "note": "Husband of Gwenith and father of Corban and Cywen; died defending King Brenin in Dun Carreg's hall.",
+      "at": [
+        592.9,
+        104
+      ],
+      "w": 120.6,
+      "h": 30
+    },
+    {
+      "id": "gwenith",
+      "name": "Gwenith",
+      "kind": "person",
+      "house": "dun-carreg",
+      "dates": "Malice–Valour",
+      "epithet": "Mother of Corban & Cywen",
+      "era": "band-ff-elders",
+      "status": "canonical",
+      "major": false,
+      "note": "Wife of Thannon who fled Dun Carreg with Corban and reunited with Cywen at Murias before dying.",
+      "at": [
+        452.3,
+        104
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "gar",
+      "name": "Gar",
+      "kind": "person",
+      "house": "dun-carreg",
+      "dates": "Malice–Wrath",
+      "epithet": "Garisan of the Jehar",
+      "aliases": [
+        "Garisan"
+      ],
+      "era": "band-ff-elders",
+      "status": "canonical",
+      "major": true,
+      "note": "Son of Jehar war-leader Tukul; Dun Carreg stablemaster who trains Corban and becomes his lifelong surrogate father.",
+      "at": [
+        309.2,
+        104
+      ],
+      "w": 125.7,
+      "h": 30
+    },
+    {
+      "id": "corban",
+      "name": "Corban",
+      "kind": "person",
+      "house": "dun-carreg",
+      "dates": "Malice–Wrath",
+      "epithet": "The Bright Star…",
+      "aliases": [
+        "Corban ben Thannon"
+      ],
+      "era": "band-ff-heroes",
+      "status": "canonical",
+      "major": true,
+      "note": "Blacksmith's son bonded to giant wolven Storm; defeats Asroth's host at Drassil and founds the Order of the Bright Star.",
+      "at": [
+        1042.8,
+        495
+      ],
+      "w": 113,
+      "h": 30
+    },
+    {
+      "id": "cywen",
+      "name": "Cywen",
+      "kind": "person",
+      "house": "dun-carreg",
+      "dates": "Malice–Wrath",
+      "epithet": "Sister of the Bright…",
+      "era": "band-ff-heroes",
+      "status": "canonical",
+      "major": true,
+      "note": "Corban's courageous elder sister; survives Dun Carreg's fall and tends the wounded through the siege of Drassil.",
+      "at": [
+        791,
+        495
+      ],
+      "w": 113,
+      "h": 30
+    },
+    {
+      "id": "coralen",
+      "name": "Coralen",
+      "kind": "person",
+      "house": "dun-carreg",
+      "dates": "Valour–Wrath",
+      "epithet": "Warrior of Domhain",
+      "era": "band-ff-heroes",
+      "status": "canonical",
+      "major": true,
+      "note": "Bastard daughter of King Eremon of Domhain (half-sister to Halion and Conall); warrior partner of Corban and ancestress of Cullen.",
+      "at": [
+        916.9,
+        495
+      ],
+      "w": 113,
+      "h": 30
+    },
+    {
+      "id": "aquilus",
+      "name": "Aquilus",
+      "kind": "person",
+      "house": "tenebral-ripa",
+      "dates": "Malice",
+      "epithet": "High King of Tenebral",
+      "era": "band-ff-elders",
+      "status": "canonical",
+      "major": true,
+      "note": "Father of Nathair and husband of Queen Fidele; murdered at Jerolin during the Midwinter eclipse.",
+      "at": [
+        724.8,
+        104
+      ],
+      "w": 109.8,
+      "h": 30
+    },
+    {
+      "id": "fidele",
+      "name": "Fidele",
+      "kind": "person",
+      "house": "tenebral-ripa",
+      "dates": "Malice–Wrath",
+      "epithet": "Queen of Tenebral",
+      "era": "band-ff-elders",
+      "status": "canonical",
+      "major": true,
+      "note": "Mother of Nathair; uncovers Calidus's demonic conspiracy, escapes Jerolin's arena with Maquin, and tries to save her son's soul.",
+      "at": [
+        856.2,
+        104
+      ],
+      "w": 119.4,
+      "h": 30
+    },
+    {
+      "id": "nathair",
+      "name": "Nathair",
+      "kind": "person",
+      "house": "tenebral-ripa",
+      "dates": "Malice–Wrath",
+      "epithet": "The Black Sun / High…",
+      "era": "band-ff-heroes",
+      "status": "canonical",
+      "major": true,
+      "note": "Son of Aquilus and Fidele; groomed by Kadoshim sorcerer Calidus into believing himself the Bright Star until he opens the gate for Asroth.",
+      "at": [
+        1168.7,
+        495
+      ],
+      "w": 113,
+      "h": 30
+    },
+    {
+      "id": "veradis",
+      "name": "Veradis",
+      "kind": "person",
+      "house": "tenebral-ripa",
+      "dates": "Malice–Wrath",
+      "epithet": "First Sword of Nathair",
+      "era": "band-ff-heroes",
+      "status": "canonical",
+      "major": true,
+      "note": "Youngest son of Lord Lamar of Ripa (brother to Krelis & Ektor); Nathair's devoted friend who finally sees the truth and turns against Asroth.",
+      "at": [
+        996.2,
+        104
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "tain",
+      "name": "Tain",
+      "kind": "person",
+      "house": "giant-bridge",
+      "dates": "Ruin–Of Blood and Bone",
+      "epithet": "Crow Master of Dun Seren",
+      "era": "band-ff-heroes",
+      "status": "canonical",
+      "major": true,
+      "note": "Half-giant son of giant Alcyon and human Raina; his giant longevity lets him serve Corban in Wrath and Drem 130 years later.",
+      "at": [
+        1140,
+        104
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "cullen",
+      "name": "Cullen",
+      "kind": "person",
+      "house": "dun-carreg",
+      "dates": "130 yrs Post-Wrath",
+      "epithet": "Swordsman of the…",
+      "era": "band-bb-gen",
+      "status": "canonical",
+      "major": true,
+      "note": "Direct descendant (great-grandson) of Corban and Coralen serving the Order of the Bright Star at Dun Seren.",
+      "at": [
+        900,
+        886
+      ],
+      "w": 136.8,
+      "h": 30
+    },
+    {
+      "id": "olin",
+      "name": "Olin",
+      "kind": "person",
+      "house": "blood-bone",
+      "dates": "130 yrs Post-Wrath",
+      "epithet": "Veteran Northern Trapper",
+      "era": "band-bb-gen",
+      "status": "canonical",
+      "major": false,
+      "note": "Former warrior of the Order of the Bright Star (with deceased wife Neve); raises Drem in hiding and dies defending him at Starstone Lake.",
+      "at": [
+        1283.7,
+        104
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "drem",
+      "name": "Drem",
+      "kind": "person",
+      "house": "blood-bone",
+      "dates": "130 yrs Post-Wrath",
+      "epithet": "Hunter of the Desolation",
+      "era": "band-bb-gen",
+      "status": "canonical",
+      "major": true,
+      "note": "Son of Olin and Neve; uncovers Fritha's blood-magic cult at Starstone Lake and rallies the western realms against Asroth.",
+      "at": [
+        1294.6,
+        495
+      ],
+      "w": 113,
+      "h": 30
+    },
+    {
+      "id": "aphra",
+      "name": "Aphra",
+      "kind": "person",
+      "house": "blood-bone",
+      "dates": "130 yrs Post-Wrath",
+      "epithet": "White-Wing Captain of…",
+      "era": "band-bb-gen",
+      "status": "canonical",
+      "major": true,
+      "note": "Raised Riv believing they were sisters to conceal that Aphra is Riv's biological mother by Ben-Elim High Captain Kol.",
+      "at": [
+        665,
+        495
+      ],
+      "w": 113,
+      "h": 30
+    },
+    {
+      "id": "riv",
+      "name": "Riv",
+      "kind": "person",
+      "house": "blood-bone",
+      "dates": "130 yrs Post-Wrath",
+      "epithet": "Winged Half-Breed…",
+      "era": "band-bb-gen",
+      "status": "canonical",
+      "major": true,
+      "note": "Secret daughter of Ben-Elim Kol and human White-Wing Aphra; hunted under angelic purity laws before uniting humans and Ben-Elim at Balara.",
+      "at": [
+        727.8,
+        886
+      ],
+      "w": 139.7,
+      "h": 30
+    },
+    {
+      "id": "bleda",
+      "name": "Bleda",
+      "kind": "person",
+      "house": "blood-bone",
+      "dates": "130 yrs Post-Wrath",
+      "epithet": "Heir Prince of the…",
+      "era": "band-bb-gen",
+      "status": "canonical",
+      "major": true,
+      "note": "Sirak steppe prince held hostage at Drassil, betrothed politically to Cheren princess Jin, and deeply bonded to Riv.",
+      "at": [
+        555.8,
+        886
+      ],
+      "w": 136.4,
+      "h": 30
+    },
+    {
+      "id": "fritha",
+      "name": "Fritha",
+      "kind": "person",
+      "house": "blood-bone",
+      "dates": "130 yrs Post-Wrath",
+      "epithet": "Dark Bride & High…",
+      "era": "band-bb-gen",
+      "status": "canonical",
+      "major": true,
+      "note": "Former White-Wing who defects to the Kadoshim, breaks Asroth's starstone prison beneath Drassil, and leads undead Revenants.",
+      "at": [
+        413.2,
+        495
+      ],
+      "w": 113,
+      "h": 30
+    }
+  ],
+  "unions": [
+    {
+      "partners": [
+        "thannon",
+        "gwenith"
+      ],
+      "at": [
+        522.6,
+        104
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "dates": "Pre-Malice–Malice",
+      "label": "Dun Carreg smithy…",
+      "children": [
+        "corban",
+        "cywen"
+      ]
+    },
+    {
+      "partners": [
+        "corban",
+        "coralen"
+      ],
+      "at": [
+        979.9,
+        495
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "dates": "Wrath–Post-Wrath",
+      "label": "Bright Star & Domhain…",
+      "children": [
+        "cullen"
+      ]
+    },
+    {
+      "partners": [
+        "aquilus",
+        "fidele"
+      ],
+      "at": [
+        790.5,
+        104
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "dates": "Pre-Malice–Malice",
+      "label": "Royal House of Tenebral",
+      "children": [
+        "nathair"
+      ]
+    },
+    {
+      "partners": [
+        "kol",
+        "aphra"
+      ],
+      "at": [
+        602.1,
+        495
+      ],
+      "kind": "secret",
+      "certainty": "canonical",
+      "dates": "~110 yrs Post-Wrath",
+      "label": "Forbidden Ben-Elim &…",
+      "children": [
+        "riv"
+      ]
+    },
+    {
+      "partners": [
+        "asroth",
+        "fritha"
+      ],
+      "at": [
+        350.3,
+        495
+      ],
+      "kind": "crossworld",
+      "certainty": "canonical",
+      "dates": "130 yrs Post-Wrath",
+      "label": "Demon King & Dark…"
+    },
+    {
+      "partners": [
+        "riv",
+        "bleda"
+      ],
+      "at": [
+        641.8,
+        886
+      ],
+      "kind": "liaison",
+      "certainty": "canonical",
+      "dates": "130 yrs Post-Wrath",
+      "label": "Half-Ben-Elim & Sirak…"
+    }
+  ],
+  "edges": [
+    {
+      "from": "elyon",
+      "to": "meical",
+      "kind": "creation",
+      "certainty": "canonical",
+      "label": "created angelic Ben-Elim",
+      "note": "Loyal celestial host."
+    },
+    {
+      "from": "elyon",
+      "to": "kol",
+      "kind": "creation",
+      "certainty": "canonical",
+      "label": "created angelic Ben-Elim",
+      "note": "Rigid enforcer of Ben-Elim law."
+    },
+    {
+      "from": "elyon",
+      "to": "asroth",
+      "kind": "creation",
+      "certainty": "canonical",
+      "label": "created chief fallen…",
+      "note": "Rebelled against Elyon and was cast from the Otherworld."
+    },
+    {
+      "from": "gar",
+      "to": "corban",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "weapon-master &…",
+      "note": "Trained Corban in Dun Carreg and fought beside him through Wrath."
+    },
+    {
+      "from": "meical",
+      "to": "corban",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "angelic guide of the…",
+      "note": "Guided Corban toward the Seven Treasures.",
+      "curve": 84
+    },
+    {
+      "from": "veradis",
+      "to": "nathair",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "sworn First Sword &…",
+      "note": "Bound by brotherhood until Nathair's corruption becomes undeniable."
+    },
+    {
+      "from": "olin",
+      "to": "drem",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "father (by Neve)",
+      "note": "Both parents were Order of the Bright Star veterans."
+    },
+    {
+      "from": "kol",
+      "to": "riv",
+      "kind": "secret-parent",
+      "certainty": "canonical",
+      "label": "secret Ben-Elim father",
+      "note": "Forbidden angelic paternity concealed by Kol's purges."
+    },
+    {
+      "from": "aphra",
+      "to": "riv",
+      "kind": "secret-parent",
+      "certainty": "canonical",
+      "label": "biological mother (posed…",
+      "note": "Hid maternity to shield Riv from Ben-Elim execution."
+    },
+    {
+      "from": "asroth",
+      "to": "fritha",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "demon patron & dark bride",
+      "note": "Empowered Fritha with Kadoshim blood-magic.",
+      "curve": -26
+    }
+  ],
+  "note": "Candidly, the original quartet (Malice through Wrath) is driven by dual-champion prophecy and shifting military coalitions rather than tangled feudal marriage alliances like ASOIAF or Elderlings. A sprawling royal chart would pad minor unconnected kings. However, spanning both The Faithful and the Fallen and the 130-years-later sequel trilogy Of Blood and Bone makes a focused 22-node genealogy genuinely high-value:…",
+  "sources": [
+    "https://faithfulandthefallen.fandom.com/wiki/Corban",
+    "https://faithfulandthefallen.fandom.com/wiki/Nathair",
+    "https://faithfulandthefallen.fandom.com/wiki/Veradis",
+    "https://faithfulandthefallen.fandom.com/wiki/Of_Blood_and_Bone",
+    "https://www.hachettebookgroup.com/titles/john-gwynne/malice/9780316399715/?lens=orbit",
+    "https://www.supersummary.com/malice-john-gwynne/summary/"
+  ]
+}

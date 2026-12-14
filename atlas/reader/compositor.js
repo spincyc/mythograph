@@ -601,7 +601,15 @@
       MR.displayOpts.zoomLandmarks ? 1 : 0,
     ].join("|");
     if (MR.lastLabelKey !== lblKey) {
-      const chart = c.elevation ? "elevation" : c.star ? "stars" : "land";
+      const chart = c.genealogy
+        ? "genealogy"
+        : c.timeline
+          ? "timeline"
+          : c.elevation
+            ? "elevation"
+            : c.star
+              ? "stars"
+              : "land";
       const geom = map.prepareWorld(MR.data, chart);
       MR.lastLabelLayout = anyLabels
         ? labelsMod.layout(c, MR.data.places, world, labelScale, {
@@ -614,6 +622,7 @@
             lines: geom.lineGeoms,
             peaks: geom.peaks,
             trees: geom.trees,
+            diagramStops: geom.diagramStops,
             survey: !!MR.data.geography?.survey,
           })
         : null;
@@ -845,6 +854,8 @@
 
   function hitKey(hit) {
     if (!hit) return "";
+    if (hit.kind === "gnode") return "gnode:" + (hit.node?.id ?? "");
+    if (hit.kind === "tevent") return "tevent:" + (hit.event?.id ?? "");
     if (hit.kind === "stop") return "stop:" + (hit.badge?.name ?? "");
     if (hit.kind === "leg") {
       const rIdx = hit.leg?.route?._origIdx ?? hit.leg?.routeIdx ?? "";
@@ -866,7 +877,15 @@
     MR.dom.view.classList.add("pointer");
     if (key !== MR.lastTooltipKey) {
       MR.lastTooltipKey = key;
-      if (hit.kind === "stop") {
+      if (hit.kind === "gnode") {
+        const n = hit.node;
+        const meta = [n.dates, n.epithet, n._houseObj?.name || n.world].filter(Boolean).join(" · ");
+        tip.innerHTML = `<strong>${esc(n.name)}</strong><small>${esc(meta || n.kind)} (click to inspect)</small>`;
+      } else if (hit.kind === "tevent") {
+        const ev = hit.event;
+        const meta = [ev.date, ev._trackObj?.label || ev.era].filter(Boolean).join(" · ");
+        tip.innerHTML = `<strong>${esc(ev.name)}</strong><small>${esc(meta || ev.kind)} (click to inspect)</small>`;
+      } else if (hit.kind === "stop") {
         const b = hit.badge;
         const visitors = [...new Set(b.visits.map((v) => v.route.name))].join(", ");
         const withinTxt = b.absorbedAreas?.length ? " · in " + b.absorbedAreas.join(", ") : "";
@@ -919,6 +938,13 @@
     tip.style.top = clamp(py - tipH - 10, 10, Math.max(10, MR.viewH - tipH - 10)) + "px";
   }
 
+  function hitOpts() {
+    const chart = MR.data?.geography?.chart || "land";
+    const geom = chart === "genealogy" || chart === "timeline" ? map.prepareWorld(MR.data, chart, { maxLod: 0 }) : null;
+    const zoomRatio = Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
+    return geom ? { ...MR.displayOpts, geom, zoomRatio } : MR.displayOpts;
+  }
+
   function runHoverHit() {
     MR.hoverRaf = 0;
     const p = MR.pendingHover;
@@ -926,7 +952,7 @@
     if (!p || !MR.data || MR.dom.main.hidden || MR.pointers.size) return;
     const wx = (p.x - MR.x) / MR.scale,
       wy = (p.y - MR.y) / MR.scale;
-    const hit = renderer.hitTest(wx, wy, MR.scale, MR.lastLabelLayout, MR.lastJourneyLayout, MR.displayOpts);
+    const hit = renderer.hitTest(wx, wy, MR.scale, MR.lastLabelLayout, MR.lastJourneyLayout, hitOpts());
     const prevKey = hitKey(MR.hoveredHit);
     const nextKey = hitKey(hit);
     MR.hoveredHit = hit;
@@ -978,7 +1004,7 @@
       const wx = (p.x - MR.x) / MR.scale,
         wy = (p.y - MR.y) / MR.scale;
       const hit = !MR.pointers.size
-        ? renderer.hitTest(wx, wy, MR.scale, MR.lastLabelLayout, MR.lastJourneyLayout, MR.displayOpts)
+        ? renderer.hitTest(wx, wy, MR.scale, MR.lastLabelLayout, MR.lastJourneyLayout, hitOpts())
         : null;
       MR.tap = { ...p, hit };
       view.setPointerCapture(e.pointerId);
@@ -1019,7 +1045,9 @@
 
     view.onpointerup = (e) => {
       if (MR.tap && MR.pointers.has(e.pointerId)) {
-        if (MR.tap.hit?.kind === "stop") {
+        if (MR.tap.hit?.kind === "gnode" || MR.tap.hit?.kind === "tevent") {
+          MR.openDiagramCallout?.(MR.tap.hit);
+        } else if (MR.tap.hit?.kind === "stop") {
           MR.openCallout(MR.tap.hit.badge);
         } else if (MR.tap.hit?.kind === "leg") {
           MR.activeRoute = MR.tap.hit.leg.route._origIdx ?? MR.tap.hit.leg.routeIdx;

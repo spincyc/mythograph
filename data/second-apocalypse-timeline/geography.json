@@ -1,0 +1,502 @@
+{
+  "chart": "timeline",
+  "calendar": "Year-of-the-Tusk (YotT) — reckoned from the Breaking…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 132,
+        "label": "Pre-Tusk Far…",
+        "sublabel": "Arkfall &…",
+        "major": true
+      },
+      {
+        "x": 296,
+        "label": "1 – 2142 YotT",
+        "sublabel": "Breaking of the…",
+        "major": true
+      },
+      {
+        "x": 460,
+        "label": "2143 – 2155 YotT",
+        "sublabel": "The First…",
+        "major": true
+      },
+      {
+        "x": 624,
+        "label": "2155 – 4110 YotT",
+        "sublabel": "2,000 Years of…",
+        "major": true
+      },
+      {
+        "x": 814,
+        "label": "4110 – 4112 YotT",
+        "sublabel": "The Prince of…",
+        "major": true
+      },
+      {
+        "x": 1004,
+        "label": "4112 – 4132 YotT",
+        "sublabel": "Reign of the…",
+        "major": true
+      },
+      {
+        "x": 1220,
+        "label": "4132 – 4133 YotT",
+        "sublabel": "The Great Ordeal…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "far-antiquity",
+      "label": "Arkfall & Cûno-Inchoroi Wars",
+      "dates": "Pre-Tusk Far Antiquity",
+      "xLeft": 40,
+      "xRight": 224,
+      "kind": "epoch"
+    },
+    {
+      "id": "tusk-migration",
+      "label": "Breaking of the Gates &…",
+      "dates": "1 – 2142 YotT",
+      "xLeft": 230,
+      "xRight": 362,
+      "kind": "era"
+    },
+    {
+      "id": "first-apocalypse",
+      "label": "The First Apocalypse",
+      "dates": "2143 – 2155 YotT",
+      "xLeft": 368,
+      "xRight": 552,
+      "kind": "apocalypse"
+    },
+    {
+      "id": "long-interregnum",
+      "label": "2,000 Years of Ishuäl &…",
+      "dates": "2155 – 4110 YotT",
+      "xLeft": 558,
+      "xRight": 690,
+      "kind": "cycle"
+    },
+    {
+      "id": "first-holy-war",
+      "label": "The Prince of Nothing ·…",
+      "dates": "4110 – 4112 YotT",
+      "xLeft": 696,
+      "xRight": 932,
+      "kind": "era"
+    },
+    {
+      "id": "new-empire-reign",
+      "label": "Reign of the Aspect-Emperor",
+      "dates": "4112 – 4132 YotT",
+      "xLeft": 938,
+      "xRight": 1070,
+      "kind": "era"
+    },
+    {
+      "id": "second-apocalypse",
+      "label": "The Great Ordeal &…",
+      "dates": "4132 – 4133 YotT",
+      "xLeft": 1076,
+      "xRight": 1364,
+      "kind": "apocalypse"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "ark-north",
+      "label": "Golgotterath & Ancient North",
+      "sublabel": "Inchoroi, Nonmen &…",
+      "yTop": 170,
+      "yBottom": 347.5,
+      "kind": "faction",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "ishual-dunyain",
+      "label": "Ishuäl & Dûnyain Thread",
+      "sublabel": "Logos Eugenics &…",
+      "yTop": 357.5,
+      "yBottom": 535,
+      "kind": "faction",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "three-seas",
+      "label": "The Three Seas & Momemn",
+      "sublabel": "Nansur, Thousand…",
+      "yTop": 545,
+      "yBottom": 722.5,
+      "kind": "world",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "mandate-dreams",
+      "label": "Mandate & Judging Eye Thread",
+      "sublabel": "Seswatha, Achamian &…",
+      "yTop": 732.5,
+      "yBottom": 910,
+      "kind": "thread",
+      "tint": "#7b4397"
+    }
+  ],
+  "spans": [
+    {
+      "label": "Nonman Womb Plague & Erraticism",
+      "track": "ark-north",
+      "x0": 150,
+      "x1": 784.7,
+      "y": 334.5,
+      "h": 13,
+      "kind": "era",
+      "note": "Inchoroi bioweapon kills all Nonman women, leaving immortal males to decay into madness."
+    },
+    {
+      "label": "Dûnyain Isolation in Ishuäl",
+      "track": "ishual-dunyain",
+      "x0": 606,
+      "x1": 1062,
+      "y": 522,
+      "h": 13,
+      "kind": "era",
+      "note": "Two millennia of hidden selective breeding until the Consult discovers and sacks Ishuäl."
+    },
+    {
+      "label": "First Holy War",
+      "track": "three-seas",
+      "x0": 278,
+      "x1": 898,
+      "y": 709.5,
+      "h": 13,
+      "kind": "war",
+      "note": "Inrithi crusade from Momemn through Mengedda and Caraskand to Shimeh."
+    },
+    {
+      "label": "Aspect-Imperial Unification",
+      "track": "three-seas",
+      "x0": 770,
+      "x1": 1238,
+      "y": 709.5,
+      "h": 13,
+      "kind": "reign",
+      "note": "Twenty years of Kellhus’s New Empire forging the Great Ordeal."
+    }
+  ],
+  "events": [
+    {
+      "id": "sa-arkfall",
+      "name": "Arkfall & Arrival of the Inchoroi",
+      "at": [
+        69.4,
+        241
+      ],
+      "date": "Far Antiquity (Pre-Tusk)",
+      "era": "far-antiquity",
+      "track": "ark-north",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Alien starship Ark crashes into northern Eärwa, forming the Horns of Golgotterath."
+    },
+    {
+      "id": "sa-womb-plague",
+      "name": "Cûno-Inchoroi Wars & Womb Plague",
+      "at": [
+        194.6,
+        297.8
+      ],
+      "date": "Far Antiquity (Pre-Tusk)",
+      "era": "far-antiquity",
+      "track": "ark-north",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Inchoroi unleash the Womb Plague against Nonmen; Nonmen sack Min-Uroikas before sealing the Ark."
+    },
+    {
+      "id": "sa-breaking-gates",
+      "name": "Breaking of the Gates & Revelation…",
+      "at": [
+        296,
+        640.9
+      ],
+      "date": "1 YotT",
+      "era": "tusk-migration",
+      "track": "three-seas",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Breaking of the Gates & Revelation of the Tusk — Five Tribes of Men enter Eärwa bearing the Inchoroi-manipulated Tusk; Year 1 of human calendar."
+    },
+    {
+      "id": "sa-first-apoc",
+      "name": "Rise of the First No-God & Fall of…",
+      "at": [
+        460,
+        265.9
+      ],
+      "date": "2143 YotT",
+      "era": "first-apocalypse",
+      "track": "ark-north",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Rise of the First No-God & Fall of Celmomas II — Unholy Consult seals Nau-Cayûti into the Carapace; global stillbirths begin; Kûniüri falls."
+    },
+    {
+      "id": "sa-mengedda-first",
+      "name": "Battle of Mengedda & Fall of First…",
+      "at": [
+        460,
+        828.4
+      ],
+      "date": "2155 YotT",
+      "era": "first-apocalypse",
+      "track": "mandate-dreams",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Battle of Mengedda & Fall of First No-God — Anaxophus V destroys the First No-God with the Heron Spear; Seswatha founds the Mandate; Dûnyain refugees seal Ishuäl."
+    },
+    {
+      "id": "sa-moenghus-exile",
+      "name": "Exile of Moënghus & Subversion of…",
+      "at": [
+        624,
+        453.4
+      ],
+      "date": "c. 4080–4100 YotT",
+      "era": "long-interregnum",
+      "track": "ishual-dunyain",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Exile of Moënghus & Subversion of Cnaiür — Anasûrimbor Moënghus leaves Ishuäl, breaks Cnaiür on the Jiünati Steppe, and infiltrates Shimeh’s Cishaurim."
+    },
+    {
+      "id": "sa-holy-war-launch",
+      "name": "Declaration of First Holy War &…",
+      "at": [
+        730,
+        616
+      ],
+      "date": "4110–4111 YotT",
+      "era": "first-holy-war",
+      "track": "three-seas",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Declaration of First Holy War & Kellhus Leaves Ishuäl — The Darkness That Comes Before: Maithanet proclaims Holy War; Kellhus crosses the Steppe with Cnaiür and Serwë to Momemn."
+    },
+    {
+      "id": "sa-circumfix",
+      "name": "Circumfix at Caraskand &…",
+      "at": [
+        814,
+        672.8
+      ],
+      "date": "4111 YotT",
+      "era": "first-holy-war",
+      "track": "three-seas",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Circumfix at Caraskand & Warrior-Prophet — The Warrior-Prophet: Achamian rescues Kellhus from Conphas’s Circumfix; Kellhus is hailed as living Prophet."
+    },
+    {
+      "id": "sa-shimeh-kyudea",
+      "name": "Fall of Shimeh, Death of Moënghus…",
+      "at": [
+        898,
+        644.4
+      ],
+      "date": "4112 YotT",
+      "era": "first-holy-war",
+      "track": "three-seas",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Fall of Shimeh, Death of Moënghus & Crowning of Aspect-Emperor — The Thousandfold Thought: Kellhus slays his blind father at Kyudea, claims the Aspect-Throne, and Achamian flees in horror."
+    },
+    {
+      "id": "sa-ishual-sack",
+      "name": "Consult Sacks Ishuäl & Birth of…",
+      "at": [
+        1004,
+        453.4
+      ],
+      "date": "c. 4112–4131 YotT",
+      "era": "new-empire-reign",
+      "track": "ishual-dunyain",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Consult Sacks Ishuäl & Birth of the Mutilated — Consult Sranc annihilate Ishuäl; five captured Dûnyain become the Mutilated and hijack Golgotterath."
+    },
+    {
+      "id": "sa-skin-eaters",
+      "name": "Skin-Eaters Enter Cil-Aujas &…",
+      "at": [
+        1220,
+        828.4
+      ],
+      "date": "4132 YotT",
+      "era": "second-apocalypse",
+      "track": "mandate-dreams",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Skin-Eaters Enter Cil-Aujas & Great Ordeal Marches — The Judging Eye: Achamian and Mimara cross Cil-Aujas seeking Ishuäl while Kellhus leads the Great Ordeal north."
+    },
+    {
+      "id": "sa-sauglish-momemn",
+      "name": "Sauglish Massacre & Assassination…",
+      "at": [
+        1220,
+        640.9
+      ],
+      "date": "4132 YotT",
+      "era": "second-apocalypse",
+      "track": "three-seas",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Sauglish Massacre & Assassination of Maithanet — The White-Luck Warrior: Achamian claims the map to Ishuäl; Inrilatas and Kelmomas trigger palace collapse in Momemn."
+    },
+    {
+      "id": "sa-dagliash-ishual",
+      "name": "Tekne Blast at Dagliash &…",
+      "at": [
+        1220,
+        453.4
+      ],
+      "date": "4132–4133 YotT",
+      "era": "second-apocalypse",
+      "track": "ishual-dunyain",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Tekne Blast at Dagliash & Koringhus at Ruined Ishuäl — The Great Ordeal: Consult detonates a nuclear Tekne weapon at Dagliash; Mimara turns the Judging Eye on Koringhus at Ishuäl."
+    },
+    {
+      "id": "sa-resumption",
+      "name": "Salting of Kellhus & Awakening of…",
+      "at": [
+        1220,
+        265.9
+      ],
+      "date": "4133 YotT",
+      "era": "second-apocalypse",
+      "track": "ark-north",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Salting of Kellhus & Awakening of the Second No-God — The Unholy Consult: Kelmomas blindsides Kellhus in the Golden Room and enters the Carapace; the Great Ordeal is annihilated as Mimara delivers the last living child."
+    }
+  ],
+  "links": [
+    {
+      "from": "sa-arkfall",
+      "to": "sa-breaking-gates",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Inchoroi craft the Tusk…"
+    },
+    {
+      "from": "sa-first-apoc",
+      "to": "sa-skin-eaters",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Seswatha’s Dreams replay…"
+    },
+    {
+      "from": "sa-mengedda-first",
+      "to": "sa-moenghus-exile",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "2,000 years of Dûnyain…"
+    },
+    {
+      "from": "sa-shimeh-kyudea",
+      "to": "sa-ishual-sack",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Kellhus’s rise draws…"
+    },
+    {
+      "from": "sa-ishual-sack",
+      "to": "sa-resumption",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Mutilated Dûnyain master…"
+    },
+    {
+      "from": "sa-dagliash-ishual",
+      "to": "sa-resumption",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Ordeal, Ishterebinth…"
+    }
+  ],
+  "note": "Chronological structure of The Second Apocalypse (Year-of-the-Tusk (YotT) — reckoned from the Breaking…). Temporal mechanics: 2,000-year apocalyptic symmetry: The First Apocalypse (2143–2155 YotT) and Second Apocalypse / Resumption (4133 YotT) are separated by nearly two millennia of hidden preparation in both Golgotterath and Ishuäl.; Recursive Mandate Dreams: Every night, Achamian and Mandate sorcerers relive…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Prince_of_Nothing",
+    "https://en.wikipedia.org/wiki/The_Aspect-Emperor",
+    "https://secondapocalypse.fandom.com/wiki/Golgotterath",
+    "https://secondapocalypse.fandom.com/wiki/Sauglish",
+    "https://secondapocalypse.fandom.com/wiki/Dagliash",
+    "https://secondapocalypse.fandom.com/wiki/The_Judging_Eye"
+  ]
+}

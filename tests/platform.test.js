@@ -5,7 +5,7 @@ const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { compile, library } = require("../tools/data");
 const { plan, sheets } = require("../tools/export");
-const { renderHTML } = require("../tools/build");
+const { renderHTML, buildSite } = require("../tools/build");
 const journeys = require("../atlas/journeys");
 const map = require("../atlas/cartography");
 
@@ -1050,4 +1050,186 @@ test("SVG parity covers roads/tracks, hyperlanes, road labels, displayOpts, elev
   assert.equal(shortM.titleSize, 45);
   assert.ok(longM.boxW <= 340, "cartouche box stays within 340px cap");
   assert.ok(longM.name.length * longM.titleSize * 0.55 <= longM.boxW - 28, "long cartouche title fits inside plaque");
+});
+
+test("genealogy and timeline charts support cycles, mixtures, eugenics, scale breaks, lifelines, and lazy site builds", (t) => {
+  const { dir } = fixture(t);
+  const spec = {
+    version: 1,
+    maps: [
+      {
+        version: 1,
+        id: "knot-tree",
+        name: "Bootstrap & Composite Pedigree",
+        title: "Temporal Saga",
+        category: "Science fiction",
+        geography: {
+          chart: "genealogy",
+          cartouche: [1180, 74],
+          houses: [
+            { id: "doppler", name: "House Doppler", color: "#2c6b8e" },
+            { id: "gods", name: "Mainframe", color: "#b57d18" },
+          ],
+          bands: [
+            { id: "knot", label: "Bootstrap Knot", left: 40, right: 680, top: 80, bottom: 520, kind: "world" },
+            { id: "eugenics", label: "Embryo Vault", left: 720, right: 1340, top: 80, bottom: 520, kind: "program" },
+          ],
+          nodes: [
+            { id: "charlotte", name: "Charlotte Doppler", at: [220, 200], house: "doppler", kind: "paradox", status: "erased", dates: "1971–2020", major: true },
+            { id: "elisabeth", name: "Elisabeth Doppler", at: [220, 380], house: "doppler", kind: "paradox", status: "erased", dates: "2011–2053", major: true },
+            { id: "noah", name: "Noah", at: [440, 380], house: "doppler", aliases: ["Hanno Tauber"], dates: "1904–1921" },
+            { id: "pas", name: "Pas (Typhon)", at: [900, 180], house: "gods", kind: "god", major: true },
+            { id: "silk", name: "Patera Silk", at: [900, 320], house: "gods", kind: "clone", status: "inferred" },
+            { id: "horn", name: "Horn", at: [1120, 320], house: "gods" },
+            { id: "silkhorn", name: "SilkHorn", at: [1010, 460], house: "gods", kind: "composite", major: true },
+          ],
+          unions: [
+            { partners: ["elisabeth", "noah"], kind: "liaison", label: "Post-apocalypse", children: ["charlotte"] },
+          ],
+          edges: [
+            { from: "charlotte", to: "elisabeth", kind: "bootstrap", label: "Mother of her own mother" },
+            { from: "pas", to: "silk", kind: "eugenics", label: "Embryo vault", certainty: "inferred" },
+            { from: "silk", to: "silkhorn", kind: "composite", label: "Body + persona" },
+            { from: "horn", to: "silkhorn", kind: "composite", label: "Soul transfer" },
+          ],
+          annotations: [
+            { at: [80, 560], title: "Bootstrap Paradox", text: "Charlotte and Elisabeth form an unoriginated causal cycle.", kind: "paradox" },
+          ],
+        },
+        places: { regions: { "Bootstrap Knot": [40, 80, 660, 460] } },
+        books: [
+          {
+            title: "Paradox & Composite Traces",
+            routes: [
+              { name: "Charlotte–Elisabeth Loop", stops: ["Charlotte Doppler", "Elisabeth Doppler", "Charlotte Doppler"], time: "1971 ↔ 2053" },
+              { name: "SilkHorn Emergence", stops: ["Pas (Typhon)", "Patera Silk", "SilkHorn"], time: "Whorl → Green" },
+            ],
+          },
+        ],
+      },
+      {
+        version: 1,
+        id: "knot-timeline",
+        name: "33-Year Cycles & Deep Time",
+        title: "Temporal Saga",
+        category: "Science fiction",
+        geography: {
+          chart: "timeline",
+          calendar: "Sic Mundus 33-Year Cycle",
+          cartouche: [1160, 68],
+          axis: {
+            y: 120,
+            xLeft: 80,
+            xRight: 1320,
+            label: "Chronological Axis",
+            ticks: [
+              { x: 180, label: "1953", major: true },
+              { x: 460, label: "1986", major: true },
+              { x: 740, label: "2019", major: true },
+              { x: 960, label: "2052", major: true },
+              { x: 1120, label: "//", break: true, sublabel: "Scale break" },
+              { x: 1260, label: "18.9M AD", major: true },
+            ],
+          },
+          eras: [
+            { label: "Cycle I", dates: "1953–1986", xLeft: 120, xRight: 520, kind: "cycle" },
+            { label: "Apocalypse", dates: "2019–2020", xLeft: 660, xRight: 860, kind: "apocalypse" },
+            { label: "Black Domain", dates: "Dilation", xLeft: 1140, xRight: 1320, kind: "dilation" },
+          ],
+          tracks: [
+            { id: "worldA", label: "Adam's World", sublabel: "World A", yTop: 180, yBottom: 420, kind: "world" },
+            { id: "worldB", label: "Eva's World", sublabel: "World B", yTop: 460, yBottom: 700, kind: "world" },
+          ],
+          spans: [
+            { label: "33-Year Loop", track: "worldA", x0: 460, x1: 740, y: 230, kind: "cycle" },
+          ],
+          events: [
+            { id: "e1986", name: "Mikkel Arrives 1986", at: [460, 300], date: "Nov 1986", track: "worldA", kind: "jump", major: true },
+            { id: "e2019", name: "Mikkel Vanishes", at: [740, 300], date: "Nov 4, 2019", track: "worldA", kind: "paradox", major: true },
+            { id: "e2020", name: "Winden Apocalypse", at: [800, 340], date: "Jun 27, 2020", track: "worldA", kind: "apocalypse", major: true },
+            { id: "eAlt", name: "Alt-Martha Intervenes", at: [800, 580], date: "Jun 27, 2020", track: "worldB", kind: "divergence", major: true },
+          ],
+          links: [
+            { from: "e2019", to: "e1986", kind: "time-jump", label: "−33 years", method: "Caves" },
+            { from: "e2020", to: "eAlt", kind: "world-hop", label: "Golden Orb" },
+          ],
+        },
+        places: { regions: { "Apocalypse Split": [640, 160, 260, 560] } },
+        books: [
+          {
+            title: "Character Lifelines",
+            routes: [
+              { name: "Jonas Kahnwald", stops: ["Mikkel Vanishes", "Mikkel Arrives 1986", "Winden Apocalypse", "Alt-Martha Intervenes"], time: "2019 → 1986 → 2020" },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+  const specFile = path.join(dir, "spec.json");
+  fs.writeFileSync(specFile, JSON.stringify(spec));
+  const model = library({ spec: specFile, reliefTier: "none" });
+  assert.equal(model.worlds.length, 2);
+
+  // Verify auto-projection of nodes/events into places.settlements without duplicating in AtlasLabels
+  const genW = model.worlds[0];
+  const tlW = model.worlds[1];
+  assert.ok(Object.hasOwn(genW.places.settlements, "Charlotte Doppler"));
+  assert.ok(Object.hasOwn(tlW.places.settlements, "Winden Apocalypse"));
+
+  for (const w of model.worlds) {
+    const data = { ...w, assets: model.shared };
+    for (const styleId of Object.keys(w.styles)) {
+      const p = map.plate(data, styleId);
+      const svg = journeys.sheet(data, p, map.world, w.name, w.books[0].routes, 4096);
+      assert.doesNotMatch(svg, /="(?:NaN|undefined|Infinity)"/);
+    }
+  }
+  const pGen = map.plate({ ...genW, assets: model.shared }, "parchment");
+  assert.match(pGen.ground, /Charlotte Doppler/);
+  assert.match(pGen.ground, /SilkHorn/);
+  assert.match(pGen.ground, /∞/);
+  assert.match(pGen.ground, /⊕/);
+  assert.equal(pGen.labelsLayout(map.world, 1).settlements.length, 0, "auto-projected genealogy nodes do not double-label");
+
+  const pTl = map.plate({ ...tlW, assets: model.shared }, "relief");
+  assert.match(pTl.ground, /Winden Apocalypse/);
+  assert.match(pTl.ground, /18\.9M AD/);
+  assert.equal(pTl.labelsLayout(map.world, 1).settlements.length, 0, "auto-projected timeline events do not double-label");
+
+  // Site build, thumbnails, and compact search index
+  const siteDir = path.join(dir, "site");
+  buildSite(model, siteDir, { vectorOnly: true });
+  const manifest = JSON.parse(fs.readFileSync(path.join(siteDir, "data", "manifest.json"), "utf8"));
+  assert.equal(manifest.worlds[0].chart, "genealogy");
+  assert.equal(manifest.worlds[1].chart, "timeline");
+  assert.equal(manifest.styles.genealogy.relief.label, "Obsidian");
+  assert.equal(manifest.styles.timeline.relief.label, "Blueprint");
+  assert.match(fs.readFileSync(path.join(siteDir, "thumbs", "knot-tree.svg"), "utf8"), /<svg/);
+  assert.match(fs.readFileSync(path.join(siteDir, "thumbs", "knot-timeline.svg"), "utf8"), /<svg/);
+
+  // Validation rejects terrain on genealogy/timeline and unknown node/event refs
+  const badGen = path.join(dir, "bad-gen.json");
+  fs.writeFileSync(
+    badGen,
+    JSON.stringify({
+      version: 1,
+      id: "bad-gen",
+      name: "Bad",
+      geography: { chart: "genealogy", nodes: [{ id: "a", name: "A", at: [100, 100] }], edges: [{ from: "a", to: "missing" }] },
+    }),
+  );
+  assert.throws(() => compile({ spec: badGen }), /unknown node missing/);
+
+  const badTl = path.join(dir, "bad-tl.json");
+  fs.writeFileSync(
+    badTl,
+    JSON.stringify({
+      version: 1,
+      id: "bad-tl",
+      name: "Bad TL",
+      geography: { chart: "timeline", events: [{ id: "e1", name: "E1", at: [100, 100] }], links: [{ from: "e1", to: "ghost" }] },
+    }),
+  );
+  assert.throws(() => compile({ spec: badTl }), /unknown event ghost/);
 });

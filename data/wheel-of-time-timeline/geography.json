@@ -1,0 +1,786 @@
+{
+  "chart": "timeline",
+  "calendar": "Cyclical Seven Ages · Third Age subdivided into AB…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 88,
+        "label": "Age of Legends",
+        "sublabel": "Second Age · Age…",
+        "major": true
+      },
+      {
+        "x": 205.2,
+        "label": "c. 0–350 AB",
+        "sublabel": "The Breaking of…",
+        "major": true
+      },
+      {
+        "x": 337.6,
+        "label": "1000 AB–FY 1117",
+        "sublabel": "Trolloc Wars &…",
+        "major": true
+      },
+      {
+        "x": 487.9,
+        "label": "1 NE–997 NE",
+        "sublabel": "New Era · Aiel…",
+        "major": true
+      },
+      {
+        "x": 923.8,
+        "label": "998 NE–1000 NE",
+        "sublabel": "The Dragon…",
+        "major": true
+      },
+      {
+        "x": 1321.4,
+        "label": "1000 NE+",
+        "sublabel": "Fourth Age Dawn",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era-aol",
+      "label": "Second Age · Age of Legends",
+      "dates": "Age of Legends",
+      "xLeft": 40,
+      "xRight": 136,
+      "kind": "cycle"
+    },
+    {
+      "id": "era-breaking",
+      "label": "The Breaking of the World",
+      "dates": "c. 0–350 AB",
+      "xLeft": 142,
+      "xRight": 268.4,
+      "kind": "apocalypse"
+    },
+    {
+      "id": "era-ab-fy",
+      "label": "Trolloc Wars & Hawkwing's…",
+      "dates": "1000 AB–FY 1117",
+      "xLeft": 274.4,
+      "xRight": 400.8,
+      "kind": "era"
+    },
+    {
+      "id": "era-ne-pre",
+      "label": "New Era · Aiel War & New…",
+      "dates": "1 NE–997 NE",
+      "xLeft": 406.8,
+      "xRight": 568.9,
+      "kind": "era"
+    },
+    {
+      "id": "era-main",
+      "label": "The Dragon Reborn Saga",
+      "dates": "998 NE–1000 NE",
+      "xLeft": 574.9,
+      "xRight": 1272.7,
+      "kind": "era"
+    },
+    {
+      "id": "era-fourth",
+      "label": "Fourth Age Dawn",
+      "dates": "1000 NE+",
+      "xLeft": 1278.7,
+      "xRight": 1364,
+      "kind": "cycle"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "trk-dragon",
+      "label": "Dragon & Ta'veren",
+      "sublabel": "Rand, Mat, Perrin",
+      "yTop": 170,
+      "yBottom": 310,
+      "kind": "thread",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "trk-tower",
+      "label": "White Tower & Channelers",
+      "sublabel": "Aes Sedai, Wise Ones,…",
+      "yTop": 320,
+      "yBottom": 460,
+      "kind": "faction",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "trk-shadow",
+      "label": "The Shadow & Forsaken",
+      "sublabel": "Dark One, Bore, Seanchan",
+      "yTop": 470,
+      "yBottom": 610,
+      "kind": "faction",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "trk-nations",
+      "label": "Westlands & Aiel Politics",
+      "sublabel": "Andor, Tear, Cairhien,…",
+      "yTop": 620,
+      "yBottom": 760,
+      "kind": "realm",
+      "tint": "#7b4397"
+    },
+    {
+      "id": "trk-dream",
+      "label": "Tel'aran'rhiod & Anomalies",
+      "sublabel": "Portal Stones,…",
+      "yTop": 770,
+      "yBottom": 910,
+      "kind": "world",
+      "tint": "#a37a2b"
+    }
+  ],
+  "spans": [
+    {
+      "label": "War of Power (War of the Shadow)",
+      "track": "trk-shadow",
+      "x0": 150,
+      "x1": 355.6,
+      "y": 597,
+      "h": 13,
+      "kind": "war",
+      "note": "Century-long collapse after the Bore opened."
+    },
+    {
+      "label": "The Breaking of the World",
+      "track": "trk-dragon",
+      "x0": 187.2,
+      "x1": 862,
+      "y": 297,
+      "h": 13,
+      "kind": "era",
+      "note": "Tainted male channelers reshape continents and oceans."
+    },
+    {
+      "label": "The Trolloc Wars",
+      "track": "trk-nations",
+      "x0": 319.6,
+      "x1": 928.2,
+      "y": 747,
+      "h": 13,
+      "kind": "war",
+      "note": "Fall of Manetheren and Aridhol; ends AB reckoning."
+    },
+    {
+      "label": "War of the Hundred Years",
+      "track": "trk-nations",
+      "x0": 800.2,
+      "x1": 1256.7,
+      "y": 747,
+      "h": 13,
+      "kind": "war",
+      "note": "Succession collapse after Artur Hawkwing's death; births modern nations and NE calendar."
+    },
+    {
+      "label": "White Tower Schism",
+      "track": "trk-tower",
+      "x0": 187.2,
+      "x1": 862,
+      "y": 447,
+      "h": 13,
+      "kind": "war",
+      "note": "Elaida's coup against Siuan Sanche through Egwene's reunification."
+    },
+    {
+      "label": "Main Narrative Window (14 Novels)",
+      "track": "trk-dragon",
+      "x0": 734,
+      "x1": 1256.7,
+      "y": 297,
+      "h": 13,
+      "kind": "era",
+      "note": "Entire main epic compressed into ~2.5 calendar years."
+    }
+  ],
+  "events": [
+    {
+      "id": "wot-bore",
+      "name": "Drilling of the Bore at Collam Daan",
+      "at": [
+        88,
+        545.6
+      ],
+      "date": "Age of Legends",
+      "era": "era-aol",
+      "track": "trk-shadow",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Mierin (Lanfear) and Beidomon tap the Dark One's prison, ending utopia."
+    },
+    {
+      "id": "wot-strike",
+      "name": "Strike at Shayol Ghul & Tainting…",
+      "at": [
+        205.2,
+        245.6
+      ],
+      "date": "0 AB",
+      "era": "era-breaking",
+      "track": "trk-dragon",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Strike at Shayol Ghul & Tainting of Saidin — Lews Therin and the Hundred Companions seal the Bore; the Dark One's counterstroke taints saidin."
+    },
+    {
+      "id": "wot-tower",
+      "name": "Founding of Tar Valon & the White…",
+      "at": [
+        205.2,
+        395.6
+      ],
+      "date": "c. 98–202 AB",
+      "era": "era-breaking",
+      "track": "trk-tower",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Founding of Tar Valon & the White Tower — Aes Sedai establish the island sanctuary during the Breaking."
+    },
+    {
+      "id": "wot-manetheren",
+      "name": "Fall of Manetheren",
+      "at": [
+        337.6,
+        695.6
+      ],
+      "date": "c. 1200 AB",
+      "era": "era-ab-fy",
+      "track": "trk-nations",
+      "kind": "battle",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Queen Eldrene's final sacrifice destroys the Trolloc host; survivors found the Two Rivers."
+    },
+    {
+      "id": "wot-hawkwing",
+      "name": "Artur Hawkwing's Empire & Seanchan…",
+      "at": [
+        337.6,
+        545.6
+      ],
+      "date": "FY 963–FY 994",
+      "era": "era-ab-fy",
+      "track": "trk-shadow",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Artur Hawkwing's Empire & Seanchan Armada — Hawkwing unites the Westlands and dispatches Luthair west, seeding the future Seanchan Return."
+    },
+    {
+      "id": "wot-malkier",
+      "name": "Fall of Malkier",
+      "at": [
+        487.9,
+        695.6
+      ],
+      "date": "955 NE",
+      "era": "era-ne-pre",
+      "track": "trk-nations",
+      "kind": "apocalypse",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Blight swallows Malkier; infant Lan Mandragoran is smuggled south."
+    },
+    {
+      "id": "wot-aiel-war",
+      "name": "Battle of the Shining Walls &…",
+      "at": [
+        487.9,
+        245.6
+      ],
+      "date": "978 NE (Late)",
+      "era": "era-ne-pre",
+      "track": "trk-dragon",
+      "kind": "birth",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Battle of the Shining Walls & Birth of Rand — Gitara Moroso's Foretelling announces the Dragon Reborn as Tam finds infant Rand on Dragonmount."
+    },
+    {
+      "id": "wot-new-spring",
+      "name": "Moiraine & Lan Swear Their Quest…",
+      "at": [
+        487.9,
+        395.6
+      ],
+      "date": "979 NE",
+      "era": "era-ne-pre",
+      "track": "trk-tower",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Moiraine & Lan Swear Their Quest (New Spring) — Moiraine is raised Aes Sedai, bonds Lan, and begins a 19-year hunt for the Dragon."
+    },
+    {
+      "id": "wot-winternight",
+      "name": "Winternight Attack on Emond's Field",
+      "at": [
+        608.9,
+        226
+      ],
+      "date": "998 NE (Mar)",
+      "era": "era-main",
+      "track": "trk-dragon",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Trollocs strike the Two Rivers; Moiraine leads Rand, Mat, Perrin, Egwene, and Nynaeve away."
+    },
+    {
+      "id": "wot-eye",
+      "name": "Battle at the Eye of the World",
+      "at": [
+        713.9,
+        270.8
+      ],
+      "date": "998 NE (Spring)",
+      "era": "era-main",
+      "track": "trk-dragon",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Rand channels untainted saidin at Tarwin's Gap, revealing himself as the Dragon Reborn."
+    },
+    {
+      "id": "wot-tear",
+      "name": "Fall of the Stone of Tear &…",
+      "at": [
+        818.8,
+        248.4
+      ],
+      "date": "999 NE (Spring)",
+      "era": "era-main",
+      "track": "trk-dragon",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Fall of the Stone of Tear & Drawing of Callandor — Rand claims Callandor, kills Ishamael's body, and fulfills the Prophecy of the Dragon."
+    },
+    {
+      "id": "wot-dumais-wells",
+      "name": "Battle of Dumai's Wells",
+      "at": [
+        923.8,
+        226
+      ],
+      "date": "999 NE (Late)–1000 NE…",
+      "era": "era-main",
+      "track": "trk-dragon",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Perrin, Aiel, and Asha'man rescue Rand from Elaida's embassy ('Kneel, or you will be knelt')."
+    },
+    {
+      "id": "wot-cleansing",
+      "name": "Cleansing of Saidin at Shadar Logoth",
+      "at": [
+        1028.8,
+        270.8
+      ],
+      "date": "1000 NE (Spring/Winter)",
+      "era": "era-main",
+      "track": "trk-dragon",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Rand and Nynaeve channel the Choedan Kal to annihilate the taint and Shadar Logoth together."
+    },
+    {
+      "id": "wot-veins-gold",
+      "name": "Veins of Gold atop Dragonmount",
+      "at": [
+        1133.7,
+        248.4
+      ],
+      "date": "1000 NE (Spring)",
+      "era": "era-main",
+      "track": "trk-dragon",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Rand rejects destroying the world with the Choedan Kal, merges with Lews Therin, and becomes Zen Rand."
+    },
+    {
+      "id": "wot-last-battle",
+      "name": "Tarmon Gai'don (The Last Battle)",
+      "at": [
+        1238.7,
+        226
+      ],
+      "date": "1000 NE (Summer)",
+      "era": "era-main",
+      "track": "trk-dragon",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Simultaneous fronts at Merrilor, Tarwin's Gap, Kandor, and time-dilated Shayol Ghul; Egwene, Gawyn, Siuan, and Bryne fall; Lan slays Demandred."
+    },
+    {
+      "id": "wot-flicker",
+      "name": "Portal Stone Time-Skip to Toman Head",
+      "at": [
+        608.9,
+        826
+      ],
+      "date": "998 NE (Summer–Autumn)",
+      "era": "era-main",
+      "track": "trk-dream",
+      "kind": "jump",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Rand's unstable Portal Stone jump costs four months and flashes alternate lives ('I have won again, Lews Therin')."
+    },
+    {
+      "id": "wot-rhuidean",
+      "name": "Rhuidean Glass Columns & Car'a'carn",
+      "at": [
+        818.8,
+        870.8
+      ],
+      "date": "999 NE (Summer)",
+      "era": "era-main",
+      "track": "trk-dream",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Rand experiences Aiel ancestral history backwards into the Age of Legends; Mat visits the Eelfinn."
+    },
+    {
+      "id": "wot-shadar-balefire",
+      "name": "Crossed Balefire at Shadar Logoth",
+      "at": [
+        1028.8,
+        848.4
+      ],
+      "date": "1000 NE (Early)",
+      "era": "era-main",
+      "track": "trk-dream",
+      "kind": "paradox",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Rand and Moridin's balefire streams cross during the fight with Sammael, linking their souls."
+    },
+    {
+      "id": "wot-ghenjei",
+      "name": "Rescue of Moiraine from the Tower…",
+      "at": [
+        1238.7,
+        826
+      ],
+      "date": "1000 NE (Summer)",
+      "era": "era-main",
+      "track": "trk-dream",
+      "kind": "jump",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Rescue of Moiraine from the Tower of Ghenjei — Mat trades half the light of the world (his eye) alongside Thom and Noal to free Moiraine."
+    },
+    {
+      "id": "wot-falme",
+      "name": "Battle of Falme & Sounding of the…",
+      "at": [
+        608.9,
+        676
+      ],
+      "date": "998 NE (Nov)",
+      "era": "era-main",
+      "track": "trk-nations",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Battle of Falme & Sounding of the Horn — Mat blows the Horn of Valere; Rand duels Ishamael in the sky, proclaiming the Dragon across the world."
+    },
+    {
+      "id": "wot-cairhien",
+      "name": "Battle of Cairhien & Moiraine's Fall",
+      "at": [
+        923.8,
+        720.8
+      ],
+      "date": "999 NE (Autumn)",
+      "era": "era-main",
+      "track": "trk-nations",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Mat defeats Couladin; Moiraine tackles Lanfear through the twisted redstone doorway."
+    },
+    {
+      "id": "wot-peace",
+      "name": "Field of Merrilor & Signing of the…",
+      "at": [
+        1238.7,
+        698.4
+      ],
+      "date": "1000 NE (Summer)",
+      "era": "era-main",
+      "track": "trk-nations",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Field of Merrilor & Signing of the Dragon's Peace — Nations of the Westlands, Aiel, and Seanchan forge a binding post-war treaty on Moiraine's intervention."
+    },
+    {
+      "id": "wot-schism",
+      "name": "White Tower Coup & Battle of the…",
+      "at": [
+        608.9,
+        376
+      ],
+      "date": "999 NE (Summer)",
+      "era": "era-main",
+      "track": "trk-tower",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "White Tower Coup & Battle of the Two Rivers — Elaida deposes and stills Siuan Sanche, splitting the Tower, while Perrin defends Emond's Field."
+    },
+    {
+      "id": "wot-black-tower",
+      "name": "Founding of the Black Tower",
+      "at": [
+        818.8,
+        420.8
+      ],
+      "date": "999 NE (Winter)",
+      "era": "era-main",
+      "track": "trk-tower",
+      "kind": "milestone",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Rand grants amnesty to male channelers; Mazrim Taim trains the Asha'man."
+    },
+    {
+      "id": "wot-bowl",
+      "name": "Use of the Bowl of the Winds",
+      "at": [
+        1028.8,
+        398.4
+      ],
+      "date": "1000 NE (Spring)",
+      "era": "era-main",
+      "track": "trk-tower",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Elayne, Nynaeve, and Sea Folk Windfinders break the Dark One's unnatural endless summer."
+    },
+    {
+      "id": "wot-tower-reunited",
+      "name": "Seanchan Raid & Reunification of…",
+      "at": [
+        1238.7,
+        376
+      ],
+      "date": "1000 NE (Spring)",
+      "era": "era-main",
+      "track": "trk-tower",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Seanchan Raid & Reunification of the White Tower — Egwene defends the Tower against Seanchan, purges the Black Ajah using Verin's notes, and becomes sole Amyrlin."
+    },
+    {
+      "id": "wot-sealing",
+      "name": "True Sealing of the Bore &…",
+      "at": [
+        1321.4,
+        845.6
+      ],
+      "date": "1000 NE (Summer)",
+      "era": "era-fourth",
+      "track": "trk-dream",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "True Sealing of the Bore & Rand–Moridin Body Swap — Rand, Nynaeve, and Moiraine use Callandor and the True Power to restore the prison intact; Rand walks away in Moridin's body as the Fourth Age begins."
+    }
+  ],
+  "links": [
+    {
+      "from": "wot-bore",
+      "to": "wot-strike",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Dark One's release…"
+    },
+    {
+      "from": "wot-strike",
+      "to": "wot-cleansing",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "3,400 years of tainted…"
+    },
+    {
+      "from": "wot-hawkwing",
+      "to": "wot-falme",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Seanchan Return arrives…"
+    },
+    {
+      "from": "wot-aiel-war",
+      "to": "wot-new-spring",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Gitara's Foretelling…"
+    },
+    {
+      "from": "wot-new-spring",
+      "to": "wot-winternight",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Moiraine reaches Emond's…"
+    },
+    {
+      "from": "wot-flicker",
+      "to": "wot-falme",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "Four lost months…"
+    },
+    {
+      "from": "wot-rhuidean",
+      "to": "wot-cairhien",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Aiel march west under…"
+    },
+    {
+      "from": "wot-schism",
+      "to": "wot-tower-reunited",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Rebel and Tower factions…"
+    },
+    {
+      "from": "wot-shadar-balefire",
+      "to": "wot-sealing",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Soul-link enables the…"
+    },
+    {
+      "from": "wot-cleansing",
+      "to": "wot-last-battle",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Clean saidin lets…"
+    },
+    {
+      "from": "wot-veins-gold",
+      "to": "wot-peace",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Healed Dragon can unite…"
+    },
+    {
+      "from": "wot-ghenjei",
+      "to": "wot-peace",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Moiraine arrives to…"
+    }
+  ],
+  "note": "Chronological structure of The Wheel of Time (Cyclical Seven Ages · Third Age subdivided into AB…). Temporal mechanics: Calendar resets after civilizational collapses (Breaking -> AB, Trolloc Wars -> FY, War of the Hundred Years -> NE); Extreme narrative density: all 14 main novels (~4.4 million words) unfold in just ~2.5 years (Spring 998 NE to Summer 1000 NE); Time dilation / causality anomalies: Portal Stone…",
+  "sources": [
+    "https://www.encyclopaedia-wot.org/",
+    "https://wot.fandom.com/wiki/Timeline",
+    "https://wot.fandom.com/wiki/New_Era",
+    "https://wot.fandom.com/wiki/Tarmon_Gai%27don",
+    "https://en.wikipedia.org/wiki/The_Wheel_of_Time",
+    "https://wot.fandom.com/wiki/Westlands"
+  ]
+}

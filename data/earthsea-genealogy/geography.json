@@ -1,0 +1,653 @@
+{
+  "chart": "genealogy",
+  "cartouche": [
+    240,
+    42
+  ],
+  "houses": [
+    {
+      "id": "primordial-dragons",
+      "name": "Segoy & Dragon–Human Speciation",
+      "color": "#c93b3b",
+      "note": "Creator Segoy, the undivided Ancient People, Dragons (Kalessin, Orm Embar), and dragon-women (Irian, Tehanu)."
+    },
+    {
+      "id": "enlad-kargad",
+      "name": "House of Enlad & Kargad Crown",
+      "color": "#d49a3a",
+      "note": "Royal Archipelago descent from Morred & Elfarran to King Lebannen, allied with Princess Seserakh of Karego-At."
+    },
+    {
+      "id": "gont-family",
+      "name": "Gont · Domestic & Chosen Family",
+      "color": "#59a14f",
+      "note": "Tenar, Flint, Spark, Apple, and the chosen home Tenar & Ged build for Tehanu."
+    },
+    {
+      "id": "roke-mentors",
+      "name": "Roke & Wizardly Mentorship",
+      "color": "#4e79a7",
+      "note": "Non-biological transmission of True Names from Medra and Ogion to Ged, Lebannen, and dark foil Cob."
+    }
+  ],
+  "bands": [
+    {
+      "id": "gen-1",
+      "label": "Tier 1",
+      "left": 24,
+      "right": 1376,
+      "top": 76,
+      "bottom": 148,
+      "kind": "generation"
+    },
+    {
+      "id": "gen-2",
+      "label": "Tier 2",
+      "left": 24,
+      "right": 1376,
+      "top": 255.5,
+      "bottom": 343.5,
+      "kind": "generation"
+    },
+    {
+      "id": "gen-3",
+      "label": "Tier 3",
+      "left": 24,
+      "right": 1376,
+      "top": 451,
+      "bottom": 539,
+      "kind": "generation"
+    },
+    {
+      "id": "gen-4",
+      "label": "Tier 4",
+      "left": 24,
+      "right": 1376,
+      "top": 646.5,
+      "bottom": 734.5,
+      "kind": "generation"
+    },
+    {
+      "id": "gen-5",
+      "label": "Tier 5",
+      "left": 24,
+      "right": 1376,
+      "top": 842,
+      "bottom": 912,
+      "kind": "generation"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "segoy",
+      "name": "Segoy",
+      "kind": "god",
+      "house": "primordial-dragons",
+      "dates": "Dawn of Time",
+      "epithet": "Maker of the Islands",
+      "era": "band-creation",
+      "status": "canonical",
+      "major": true,
+      "note": "Spoke the first words of the Language of the Making to raise the islands of Earthsea from the sea; linked in legend to Kalessin.",
+      "at": [
+        186.9,
+        104
+      ],
+      "w": 126.9,
+      "h": 30
+    },
+    {
+      "id": "ancient-people",
+      "name": "The Ancient People",
+      "kind": "lineage",
+      "house": "primordial-dragons",
+      "dates": "Pre-Vedurnan",
+      "epithet": "Undivided Dragon-Humans",
+      "era": "band-creation",
+      "status": "canonical",
+      "major": true,
+      "note": "Single winged, Old-Speech-speaking race before the Vedurnan split them into Dragons and Humans.",
+      "at": [
+        645.9,
+        299.5
+      ],
+      "w": 145.3,
+      "h": 30
+    },
+    {
+      "id": "kalessin",
+      "name": "Kalessin",
+      "kind": "animal",
+      "house": "primordial-dragons",
+      "dates": "Eldest of Dragons",
+      "epithet": "The Eldest",
+      "aliases": [
+        "Segoy (disputed mythic…"
+      ],
+      "era": "band-creation",
+      "status": "canonical",
+      "major": true,
+      "note": "Oldest dragon of the West; rescues Ged and Lebannen from Selidor and acknowledges Tehanu as his daughter.",
+      "at": [
+        483.6,
+        299.5
+      ],
+      "w": 111.2,
+      "h": 30
+    },
+    {
+      "id": "orm-embar",
+      "name": "Orm Embar",
+      "kind": "animal",
+      "house": "primordial-dragons",
+      "dates": "Age of Ged",
+      "epithet": "Dragon of the West Reach",
+      "era": "band-cycle",
+      "status": "canonical",
+      "major": false,
+      "note": "Descendant of legendary Orm (who slew Erreth-Akbe); sacrifices himself on Selidor to destroy Cob's body.",
+      "at": [
+        468.3,
+        495
+      ],
+      "w": 134.7,
+      "h": 30
+    },
+    {
+      "id": "morred",
+      "name": "Morred",
+      "kind": "person",
+      "house": "enlad-kargad",
+      "dates": "Mythic Hero Age",
+      "epithet": "First Prince of Enlad",
+      "aliases": [
+        "The Young King"
+      ],
+      "era": "band-heroes",
+      "status": "canonical",
+      "major": false,
+      "note": "Legendary Enlad hero who wed Elfarran of Soléa; father of Serriadh and founder of the royal bloodline.",
+      "at": [
+        960.3,
+        299.5
+      ],
+      "w": 135.4,
+      "h": 30
+    },
+    {
+      "id": "serriadh",
+      "name": "Serriadh",
+      "kind": "person",
+      "house": "enlad-kargad",
+      "dates": "Mythic Hero Age",
+      "epithet": "Heir of Morred &…",
+      "era": "band-heroes",
+      "status": "canonical",
+      "major": false,
+      "note": "Son of Morred and Elfarran; carried the Enlad royal lineage forward after Soléa sank.",
+      "at": [
+        992.4,
+        495
+      ],
+      "w": 125.4,
+      "h": 30
+    },
+    {
+      "id": "maharion",
+      "name": "Maharion",
+      "kind": "person",
+      "house": "enlad-kargad",
+      "dates": "c. 800 yrs pre-Lebannen",
+      "epithet": "Last King of All the…",
+      "era": "band-heroes",
+      "status": "canonical",
+      "major": true,
+      "note": "King of Havnor and ally of Erreth-Akbe; uttered the prophecy fulfilled by his distant descendant Lebannen.",
+      "at": [
+        728,
+        690.5
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "medra",
+      "name": "Medra (Otter)",
+      "kind": "person",
+      "house": "roke-mentors",
+      "dates": "c. 300 yrs pre-Lebannen",
+      "epithet": "The Finder / First…",
+      "aliases": [
+        "Otter"
+      ],
+      "era": "band-heroes",
+      "status": "canonical",
+      "major": true,
+      "note": "Hero of The Finder in Tales from Earthsea; co-founded the School of Roke alongside women mages (Anieb, Ember) before later exclusion.",
+      "at": [
+        841.7,
+        104
+      ],
+      "w": 145,
+      "h": 30
+    },
+    {
+      "id": "nemmerle",
+      "name": "Archmage Nemmerle",
+      "kind": "person",
+      "house": "roke-mentors",
+      "dates": "Ged's Youth",
+      "epithet": "Archmage of Roke",
+      "era": "band-mentors",
+      "status": "canonical",
+      "major": false,
+      "note": "Spent his life saving young Ged from the unleashed shadow on Roke Knoll.",
+      "at": [
+        1148.5,
+        104
+      ],
+      "w": 115.2,
+      "h": 30
+    },
+    {
+      "id": "ogion",
+      "name": "Ogion",
+      "kind": "person",
+      "house": "roke-mentors",
+      "dates": "Re Albi, Gont",
+      "epithet": "Ogion the Silent",
+      "aliases": [
+        "Aihal"
+      ],
+      "era": "band-mentors",
+      "status": "canonical",
+      "major": true,
+      "note": "Apprentice of Dulse (Heleth); gave Ged his true name, sheltered Tenar, and prophesied Tehanu's significance before dying.",
+      "at": [
+        1002.6,
+        104
+      ],
+      "w": 113.7,
+      "h": 30
+    },
+    {
+      "id": "ged",
+      "name": "Ged",
+      "kind": "person",
+      "house": "roke-mentors",
+      "dates": "c. 50 yrs…",
+      "epithet": "Sparrowhawk / Archmage…",
+      "aliases": [
+        "Duny",
+        "Sparrowhawk"
+      ],
+      "era": "band-cycle",
+      "status": "canonical",
+      "major": true,
+      "note": "Goatherd from Ten Alders who mastered his own shadow, restored the Ring of Erreth-Akbe, spent his magic closing the Dry Land breach, and wed Tenar.",
+      "at": [
+        671.5,
+        104
+      ],
+      "w": 132.6,
+      "h": 30
+    },
+    {
+      "id": "cob",
+      "name": "Cob",
+      "kind": "person",
+      "house": "roke-mentors",
+      "dates": "Reign Yr 0",
+      "epithet": "The Unmaker",
+      "era": "band-cycle",
+      "status": "canonical",
+      "major": false,
+      "note": "Former summoner rebuked by Ged who tore open the gate between life and the Dry Land seeking immortality.",
+      "at": [
+        1285.1,
+        104
+      ],
+      "w": 94.9,
+      "h": 30
+    },
+    {
+      "id": "tenar",
+      "name": "Tenar",
+      "kind": "person",
+      "house": "gont-family",
+      "dates": "Atuan–Reign Yr 18+",
+      "epithet": "Arha / Goha / The…",
+      "aliases": [
+        "Arha",
+        "Goha"
+      ],
+      "era": "band-cycle",
+      "status": "canonical",
+      "major": true,
+      "note": "Stolen at age 5 to be the Eaten One of Atuan; freed by Ged; wed Gontish farmer Flint, bore Apple & Spark, then adopted Tehanu and shared life with Ged.",
+      "at": [
+        504.6,
+        104
+      ],
+      "w": 138.2,
+      "h": 30
+    },
+    {
+      "id": "spark",
+      "name": "Spark",
+      "kind": "person",
+      "house": "gont-family",
+      "dates": "Tehanu",
+      "epithet": "Tenar & Flint's Son",
+      "era": "band-cycle",
+      "status": "canonical",
+      "major": false,
+      "note": "Biological son of Tenar and Flint whose patrilineal claim to Oak Farm highlights Gontish gender/inheritance tensions.",
+      "at": [
+        805.6,
+        299.5
+      ],
+      "w": 106.1,
+      "h": 30
+    },
+    {
+      "id": "tehanu",
+      "name": "Tehanu",
+      "kind": "person",
+      "house": "primordial-dragons",
+      "dates": "Tehanu–The Other Wind",
+      "epithet": "Therru / Daughter of…",
+      "aliases": [
+        "Therru"
+      ],
+      "era": "band-cycle",
+      "status": "canonical",
+      "major": true,
+      "note": "Abused, burned child adopted by Tenar and Ged; revealed as both human and dragon, flying into the Other Wind after unbuilding the Wall.",
+      "at": [
+        642.7,
+        495
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "irian",
+      "name": "Irian",
+      "kind": "person",
+      "house": "primordial-dragons",
+      "dates": "Tales–The Other Wind",
+      "epithet": "Dragonfly / Woman of…",
+      "aliases": [
+        "Dragonfly"
+      ],
+      "era": "band-cycle",
+      "status": "canonical",
+      "major": true,
+      "note": "Human-born dragon-woman from Way who breaks Roke's gender barrier and serves as dragon envoy to King Lebannen.",
+      "at": [
+        822.7,
+        495
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "lebannen",
+      "name": "Lebannen (Arren)",
+      "kind": "person",
+      "house": "enlad-kargad",
+      "dates": "Reign Years 0–18+",
+      "epithet": "King of All the Isles",
+      "aliases": [
+        "Arren"
+      ],
+      "era": "band-cycle",
+      "status": "canonical",
+      "major": true,
+      "note": "Prince of Enlad descended from Morred and Maharion; crossed the Dry Land living with Ged and reunited Earthsea's throne.",
+      "at": [
+        640.1,
+        886
+      ],
+      "w": 139.4,
+      "h": 30
+    },
+    {
+      "id": "thol",
+      "name": "High King Thol",
+      "kind": "person",
+      "house": "enlad-kargad",
+      "dates": "The Other Wind",
+      "epithet": "High King of the…",
+      "era": "band-mentors",
+      "status": "canonical",
+      "major": false,
+      "note": "Kargish ruler who seeks peace with Havnor and sends his daughter Seserakh as royal envoy.",
+      "at": [
+        342.9,
+        104
+      ],
+      "w": 122.1,
+      "h": 30
+    },
+    {
+      "id": "seserakh",
+      "name": "Seserakh",
+      "kind": "person",
+      "house": "enlad-kargad",
+      "dates": "The Other Wind",
+      "epithet": "Princess of the Kargad…",
+      "era": "band-cycle",
+      "status": "canonical",
+      "major": true,
+      "note": "Daughter of High King Thol; forms an enduring alliance and betrothal with King Lebannen, healing the Archipelago–Kargish divide.",
+      "at": [
+        814.7,
+        886
+      ],
+      "w": 141.8,
+      "h": 30
+    }
+  ],
+  "unions": [
+    {
+      "partners": [
+        "ged",
+        "tenar"
+      ],
+      "at": [
+        588.1,
+        104
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "dates": "Reign Year 1–",
+      "label": "Chosen Gontish…"
+    },
+    {
+      "partners": [
+        "lebannen",
+        "seserakh"
+      ],
+      "at": [
+        727.4,
+        886
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "dates": "Reign Year 18–",
+      "label": "Archipelago–Kargad…"
+    }
+  ],
+  "edges": [
+    {
+      "from": "segoy",
+      "to": "ancient-people",
+      "kind": "creation",
+      "certainty": "canonical",
+      "label": "spoke Earthsea & Old…",
+      "note": "Creation of Ea."
+    },
+    {
+      "from": "segoy",
+      "to": "kalessin",
+      "kind": "identity",
+      "certainty": "disputed",
+      "label": "mythically equated with…",
+      "note": "Legends and Tehanu/The Other Wind hint Kalessin may be Segoy—or Eldest of Segoy's kin.",
+      "curve": -56.9
+    },
+    {
+      "from": "ancient-people",
+      "to": "kalessin",
+      "kind": "world-split",
+      "certainty": "canonical",
+      "label": "Vedurnan branch: Dragons…",
+      "note": "Refused wealth and permanence.",
+      "curve": 26
+    },
+    {
+      "from": "ancient-people",
+      "to": "morred",
+      "kind": "world-split",
+      "certainty": "canonical",
+      "label": "Vedurnan branch: Humans…",
+      "note": "Later mages stole the western realm to build the Wall of Stones.",
+      "curve": -50.3
+    },
+    {
+      "from": "kalessin",
+      "to": "orm-embar",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "dragon kindred",
+      "note": "Ancient dragon lineage of the West Reach."
+    },
+    {
+      "from": "kalessin",
+      "to": "tehanu",
+      "kind": "divine",
+      "certainty": "canonical",
+      "label": "acknowledges Tehanu as…",
+      "note": "Calls Therru by her true dragon-name Tehanu."
+    },
+    {
+      "from": "ancient-people",
+      "to": "irian",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "atavistic dual…",
+      "note": "Born to human parents on Way yet truly a dragon."
+    },
+    {
+      "from": "morred",
+      "to": "serriadh",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "father (by Elfarran)",
+      "note": "Preserves House of Enlad."
+    },
+    {
+      "from": "serriadh",
+      "to": "maharion",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "royal ancestor",
+      "note": "Line of Kings of Havnor."
+    },
+    {
+      "from": "maharion",
+      "to": "lebannen",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "distant ancestor (~800…",
+      "note": "Lebannen fulfills Maharion's prophecy."
+    },
+    {
+      "from": "thol",
+      "to": "seserakh",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "father",
+      "note": "Kargish royal alliance."
+    },
+    {
+      "from": "medra",
+      "to": "nemmerle",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "institutional lineage of…",
+      "note": "300-year continuity of the School of Wizardry.",
+      "curve": -49.1
+    },
+    {
+      "from": "ogion",
+      "to": "ged",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "master & namer",
+      "note": "Gave Duny his true name Ged and taught restraint.",
+      "curve": 53
+    },
+    {
+      "from": "nemmerle",
+      "to": "ged",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "Archmage savior",
+      "note": "Sacrificed his life to drive back Ged's shadow.",
+      "curve": -76.3
+    },
+    {
+      "from": "ged",
+      "to": "lebannen",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "guide across the Dry Land",
+      "note": "Prepared Arren to become King Lebannen."
+    },
+    {
+      "from": "ged",
+      "to": "cob",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "estranged rival mage",
+      "note": "Ged humbled Cob's necromancy decades before The Farthest Shore.",
+      "curve": -84
+    },
+    {
+      "from": "tenar",
+      "to": "spark",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "mother (by farmer Flint)",
+      "note": "Biological son raised at Oak Farm (sister Apple also born to Tenar & Flint)."
+    },
+    {
+      "from": "tenar",
+      "to": "tehanu",
+      "kind": "adoptive",
+      "certainty": "canonical",
+      "label": "adoptive mother",
+      "note": "Rescued and healed burned Therru."
+    },
+    {
+      "from": "ged",
+      "to": "tehanu",
+      "kind": "adoptive",
+      "certainty": "canonical",
+      "label": "adoptive father",
+      "note": "Shared Ogion's house with Tenar and Tehanu."
+    }
+  ],
+  "note": "Candidly, Earthsea resists conventional dynastic fantasy: Ursula K. Le Guin deliberately centers common village outsiders (goatherd Ged, stolen priestess Tenar, humble mender Alder, burned orphan Tehanu) rather than sprawling noble inheritance charts. A full dynastic tree would misrepresent the cycle. However, a focused 19-node pedigree is deeply illuminating because it maps Earthsea's three real load-bearing…",
+  "sources": [
+    "https://www.ursulakleguin.com/earthsea",
+    "https://en.wikipedia.org/wiki/Earthsea",
+    "https://earthsea.fandom.com/wiki/House_of_Enlad",
+    "https://earthsea.fandom.com/wiki/Tehanu",
+    "https://earthsea.fandom.com/wiki/Tenar",
+    "https://earthsea.fandom.com/wiki/The_Other_Wind"
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "chart": "timeline",
+  "calendar": "Far-future 'Aeons' of human civilization under a…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 247.1,
+        "label": "Four Aeons before…",
+        "sublabel": "The 17th Aeon &…",
+        "major": true
+      },
+      {
+        "x": 912.1,
+        "label": "Twilight of Earth",
+        "sublabel": "The 21st Aeon…",
+        "major": true,
+        "break": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "17th-aeon",
+      "label": "The 17th Aeon & Old Romarth",
+      "dates": "Four Aeons before…",
+      "xLeft": 40,
+      "xRight": 454.2,
+      "kind": "mythic"
+    },
+    {
+      "id": "21st-aeon",
+      "label": "The 21st Aeon (Red Sun…",
+      "dates": "Twilight of Earth",
+      "xLeft": 460.2,
+      "xRight": 1364,
+      "kind": "era"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "deep-aeons",
+      "label": "Deep Aeon History (Pre-21st…",
+      "sublabel": "deep_past time",
+      "yTop": 170,
+      "yBottom": 410,
+      "kind": "thread",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "aeon-21",
+      "label": "21st Aeon (Ascolais, Almery…",
+      "sublabel": "forward time",
+      "yTop": 420,
+      "yBottom": 660,
+      "kind": "thread",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "temporal-rifts",
+      "label": "Chrononaut Jumps & Time Quests",
+      "sublabel": "closed_loop time",
+      "yTop": 670,
+      "yBottom": 910,
+      "kind": "thread",
+      "tint": "#2b7a57"
+    }
+  ],
+  "events": [
+    {
+      "id": "de-17th-aeon",
+      "name": "War of Wizards & Witches, Blue…",
+      "at": [
+        247.1,
+        299.6
+      ],
+      "date": "17th Aeon",
+      "era": "17th-aeon",
+      "track": "deep-aeons",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "War of Wizards & Witches, Blue Principles & Forging of the Perciplex — The Ascolais wizards expel the non-human Archveult, codify the Blue Principles, clash with The Murthe, and anchor wizardly law in the Perciplex at Old Romarth."
+    },
+    {
+      "id": "de-book1-mosaic",
+      "name": "Tales of Miir, Kaiin, Ampridatvir…",
+      "at": [
+        494.2,
+        516
+      ],
+      "date": "21st Aeon (Relative…",
+      "era": "21st-aeon",
+      "track": "aeon-21",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Tales of Miir, Kaiin, Ampridatvir & The Museum of Man — Turjan studies under Pandelume and T'sain destroys Mazirian; T'sais finds grace with Etarr; Chun claims Liane's eyes; Ulan Dhor wakes Ampridatvir; Guyal becomes Curator of the Museum…"
+    },
+    {
+      "id": "de-cugel-exile-1",
+      "name": "Cugel's First Banishment to…",
+      "at": [
+        912.1,
+        592.8
+      ],
+      "date": "21st Aeon · Cugel…",
+      "era": "21st-aeon",
+      "track": "aeon-21",
+      "kind": "milestone",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Cugel's First Banishment to Shanglestone Strand & Pharesm's Rift — Caught burgling Iucounu's manse, Cugel is dropped onto Shanglestone Strand with parasite Firx in his liver, wakes Magnatz, crosses the Silver Desert, enters Pharesm's…"
+    },
+    {
+      "id": "de-cugel-exile-2",
+      "name": "Cugel's Second Odyssey, Sadlark's…",
+      "at": [
+        1330,
+        554.4
+      ],
+      "date": "21st Aeon · Cugel…",
+      "era": "21st-aeon",
+      "track": "aeon-21",
+      "kind": "milestone",
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Cugel's Second Odyssey, Sadlark's Scales & Overthrow of Iucounu — Stranded again on Shanglestone Strand, Cugel mines Sadlark's scales at Flutic, sails worm-ship Galante and air-lifted Avventura via Nisbet's boot dressing, wrecks Cuirnif's…"
+    },
+    {
+      "id": "de-rhialto-faders-waft",
+      "name": "Conclave of the 21st Aeon: The…",
+      "at": [
+        912.1,
+        799.6
+      ],
+      "date": "21st Aeon <-> 17th Aeon",
+      "era": "21st-aeon",
+      "track": "temporal-rifts",
+      "kind": "jump",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Conclave of the 21st Aeon: The Murthe, Fader's Waft & Edge of the Universe — Rhialto and Preceptor Ildefonse repel the time-arriving witch Murthe; Rhialto travels back to 17th-Aeon Old Romarth with sandestin Osherl and chrononaut Lehuster…"
+    }
+  ],
+  "links": [
+    {
+      "from": "de-17th-aeon",
+      "to": "de-rhialto-faders-waft",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "Rhialto and…"
+    },
+    {
+      "from": "de-rhialto-faders-waft",
+      "to": "de-17th-aeon",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "Explicit backward…"
+    }
+  ],
+  "note": "Chronological structure of The Dying Earth (Far-future 'Aeons' of human civilization under a…). Temporal mechanics: deep_aeons_episodic.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Dying_Earth_(series)",
+    "https://en.wikipedia.org/wiki/The_Dying_Earth",
+    "https://en.wikipedia.org/wiki/The_Eyes_of_the_Overworld",
+    "https://en.wikipedia.org/wiki/Cugel%27s_Saga",
+    "https://en.wikipedia.org/wiki/Rhialto_the_Marvellous",
+    "https://en.wikipedia.org/wiki/Jack_Vance"
+  ]
+}

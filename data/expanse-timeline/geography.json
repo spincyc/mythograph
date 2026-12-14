@@ -1,0 +1,524 @@
+{
+  "chart": "timeline",
+  "calendar": "Common Era (CE) paired with Ring Years (counting…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 108.8,
+        "label": "c. 2 Billion…",
+        "sublabel": "Ring-Builder…",
+        "major": true
+      },
+      {
+        "x": 252.4,
+        "label": "c. 2213 – 2350 CE",
+        "sublabel": "Epstein Drive &…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 450.2,
+        "label": "c. 2350 – 2353…",
+        "sublabel": "The…",
+        "major": true
+      },
+      {
+        "x": 702.1,
+        "label": "c. 2353 – 2358…",
+        "sublabel": "Colony Rush &…",
+        "major": true
+      },
+      {
+        "x": 899.8,
+        "label": "c. 2358 – 2387…",
+        "sublabel": "Transport Union…",
+        "major": true
+      },
+      {
+        "x": 1097.6,
+        "label": "c. 2387 – 2393…",
+        "sublabel": "Laconian…",
+        "major": true
+      },
+      {
+        "x": 1295.3,
+        "label": "c. 2393 – 3390 CE…",
+        "sublabel": "Post-Ring…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "ring-builders",
+      "label": "Ring-Builder Civilization…",
+      "dates": "c. 2 Billion Years Ago",
+      "xLeft": 40,
+      "xRight": 177.6,
+      "kind": "mythic"
+    },
+    {
+      "id": "epstein-coldwar",
+      "label": "Epstein Drive & Sol Cold War",
+      "dates": "c. 2213 – 2350 CE",
+      "xLeft": 183.6,
+      "xRight": 321.2,
+      "kind": "era"
+    },
+    {
+      "id": "protomolecule-crisis",
+      "label": "The Protomolecule Crisis",
+      "dates": "c. 2350 – 2353 CE (Ring…",
+      "xLeft": 327.2,
+      "xRight": 573.1,
+      "kind": "cycle"
+    },
+    {
+      "id": "ring-rush-freenavy",
+      "label": "Colony Rush & Free Navy War",
+      "dates": "c. 2353 – 2358 CE (Ring…",
+      "xLeft": 579.1,
+      "xRight": 825,
+      "kind": "apocalypse"
+    },
+    {
+      "id": "thirty-year-interlude",
+      "label": "Transport Union Peace &…",
+      "dates": "c. 2358 – 2387 CE (Ring…",
+      "xLeft": 831,
+      "xRight": 968.6,
+      "kind": "era"
+    },
+    {
+      "id": "laconian-war",
+      "label": "Laconian Conquest,…",
+      "dates": "c. 2387 – 2393 CE (Ring…",
+      "xLeft": 974.6,
+      "xRight": 1220.5,
+      "kind": "apocalypse"
+    },
+    {
+      "id": "post-ring-millennium",
+      "label": "Post-Ring Diaspora &…",
+      "dates": "c. 2393 – 3390 CE…",
+      "xLeft": 1226.5,
+      "xRight": 1364,
+      "kind": "epoch"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "sol-politics",
+      "label": "Earth, Mars & Belt Politics",
+      "sublabel": "UN, MCRN, OPA, Free Navy",
+      "yTop": 170,
+      "yBottom": 310,
+      "kind": "faction",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "rocinante-track",
+      "label": "Rocinante Crew",
+      "sublabel": "Holden, Naomi, Alex,…",
+      "yTop": 320,
+      "yBottom": 460,
+      "kind": "personal",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "ring-network",
+      "label": "Slow Zone & 1,373 Ring Worlds",
+      "sublabel": "Medina Station, Ilus,…",
+      "yTop": 470,
+      "yBottom": 610,
+      "kind": "world",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "laconia-empire",
+      "label": "Laconia Empire",
+      "sublabel": "Duarte, Magnetars,…",
+      "yTop": 620,
+      "yBottom": 760,
+      "kind": "faction",
+      "tint": "#7b4397"
+    },
+    {
+      "id": "alien-horizon",
+      "label": "Protomolecule & Ring Entities",
+      "sublabel": "Phoebe, Eros, Dark Gods",
+      "yTop": 770,
+      "yBottom": 910,
+      "kind": "realm",
+      "tint": "#a37a2b"
+    }
+  ],
+  "spans": [
+    {
+      "label": "Epstein Drive Colonization of Sol",
+      "track": "sol-politics",
+      "x0": 234.4,
+      "x1": 617.3,
+      "y": 297,
+      "h": 13,
+      "kind": "era",
+      "note": "Solomon Epstein's fusion drive unlocks Mars independence and Belt settlement."
+    },
+    {
+      "label": "Rocinante Active Service",
+      "track": "rocinante-track",
+      "x0": 432.2,
+      "x1": 1012.8,
+      "y": 447,
+      "h": 13,
+      "kind": "voyage",
+      "note": "Over forty years from the Donnager escape to the Falcon/Rocinante finale at Ring Station."
+    },
+    {
+      "label": "Free Navy War & Earth Starvation",
+      "track": "sol-politics",
+      "x0": 489.3,
+      "x1": 720.1,
+      "y": 297,
+      "h": 13,
+      "kind": "war",
+      "note": "Stealth asteroid strikes kill billions on Earth and plunge Sol into coalition warfare."
+    },
+    {
+      "label": "Thirty-Year Laconian Isolation &…",
+      "track": "laconia-empire",
+      "x0": 881.8,
+      "x1": 1115.6,
+      "y": 747,
+      "h": 13,
+      "kind": "reign",
+      "note": "Duarte seals Laconia behind its gate to grow Ring-Builder Magnetar warships."
+    },
+    {
+      "label": "Amos Burton's 1,000-Year Vigil…",
+      "track": "rocinante-track",
+      "x0": 884.8,
+      "x1": 1313.3,
+      "y": 447,
+      "h": 13,
+      "kind": "lifespan",
+      "note": "Repair-drone-altered Amos endures a millennium of post-Ring isolation until Dobridomov ships reach Earth."
+    }
+  ],
+  "events": [
+    {
+      "id": "ev_phoebe_seed",
+      "name": "Ring-Builders Launch Protomolecule…",
+      "at": [
+        108.8,
+        845.6
+      ],
+      "date": "c. 2 Billion Years Ago",
+      "era": "ring-builders",
+      "track": "alien-horizon",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Ring-Builders Launch Protomolecule Seed; Saturn Captures Phoebe — Intended to hijack pre-cellular Earth life to build a Ring Gate, Phoebe is accidentally captured by Saturn; later, extra-dimensional Ring Entities exterminate the Builders."
+    },
+    {
+      "id": "ev_epstein",
+      "name": "Invention of the Epstein Drive",
+      "at": [
+        252.4,
+        245.6
+      ],
+      "date": "c. 2213 CE",
+      "era": "epstein-coldwar",
+      "track": "sol-politics",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Solomon Epstein's breakthrough fusion drive enables rapid interplanetary travel, Martian independence, and Belt colonization."
+    },
+    {
+      "id": "ev_canterbury_eros",
+      "name": "Destruction of Canterbury, Eros…",
+      "at": [
+        450.2,
+        395.6
+      ],
+      "date": "c. 2350–2351 CE",
+      "era": "protomolecule-crisis",
+      "track": "rocinante-track",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Destruction of Canterbury, Eros Outbreak & Venus Impact — Protogen unleashes the protomolecule on Eros; Holden's crew escapes the Donnager aboard the Rocinante; Josephus Miller guides Julie Mao's Eros into Venus."
+    },
+    {
+      "id": "ev_ganymede_io",
+      "name": "Ganymede Hybrid Attack & Rescue of…",
+      "at": [
+        450.2,
+        245.6
+      ],
+      "date": "c. 2352 CE",
+      "era": "protomolecule-crisis",
+      "track": "sol-politics",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Ganymede Hybrid Attack & Rescue of Mei Meng on Io — Bobbie Draper, Chrisjen Avasarala, and Prax Meng expose Errinwright and Jules-Pierre Mao while the protomolecule construct launches from Venus."
+    },
+    {
+      "id": "ev_ring_opens",
+      "name": "Opening of the Sol Ring Gate &…",
+      "at": [
+        450.2,
+        545.6
+      ],
+      "date": "c. 2353 CE (Ring Yr 1)",
+      "era": "protomolecule-crisis",
+      "track": "ring-network",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Opening of the Sol Ring Gate & Slow Zone Crisis — Manéo's slingshot opens the Ring; Proto-Miller guides Holden to disarm Ring Station's threat, unlocking 1,373 star systems."
+    },
+    {
+      "id": "ev_ilus_cibola",
+      "name": "Ilus / New Terra Crisis & Dark God…",
+      "at": [
+        613.1,
+        526
+      ],
+      "date": "c. 2355–2356 CE (Ring…",
+      "era": "ring-rush-freenavy",
+      "track": "ring-network",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Ilus / New Terra Crisis & Dark God Bullet Discovery — Holden, Elvi Okoye, and Proto-Miller shut down ancient Builder machinery on Ilus by passing through a Ring-Entity void 'bullet'."
+    },
+    {
+      "id": "ev_marco_dutchman",
+      "name": "Fall of the Free Navy & Founding…",
+      "at": [
+        791,
+        570.8
+      ],
+      "date": "c. 2358 CE (Ring Yr 6)",
+      "era": "ring-rush-freenavy",
+      "track": "ring-network",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Fall of the Free Navy & Founding of the Transport Union — Naomi calculates Ring-entity mass thresholds to erase Marco Inaros's fleet in transit; Filip defects; Michio Pa and Camina Drummer build the Transport Union."
+    },
+    {
+      "id": "ev_earth_rocks",
+      "name": "Free Navy Asteroid Bombardment &…",
+      "at": [
+        702.1,
+        245.6
+      ],
+      "date": "c. 2357 CE (Ring Yr 5)",
+      "era": "ring-rush-freenavy",
+      "track": "sol-politics",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Free Navy Asteroid Bombardment & Duarte's Defection to Laconia — Marco Inaros drops stealth asteroids onto Earth (killing Arjun Avasarala and billions) as a diversion for Winston Duarte's rogue Martian fleet to seize the protomolecule…"
+    },
+    {
+      "id": "ev_strange_dogs",
+      "name": "Strange Dogs Resurrect Xan & Cara…",
+      "at": [
+        899.8,
+        695.6
+      ],
+      "date": "c. 2380s CE",
+      "era": "thirty-year-interlude",
+      "track": "laconia-empire",
+      "kind": "discovery",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Strange Dogs Resurrect Xan & Cara Bisset on Laconia — Laconian repair drones bring dead colonist children back to immortal post-human life, giving Cortázar and Duarte access to Builder archives."
+    },
+    {
+      "id": "ev_tempest_invasion",
+      "name": "Heart of the Tempest Conquers Sol;…",
+      "at": [
+        1097.6,
+        695.6
+      ],
+      "date": "c. 2387–2388 CE (Ring…",
+      "era": "laconian-war",
+      "track": "laconia-empire",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Heart of the Tempest Conquers Sol; Clarissa Mao Dies — Laconia's alien Magnetar battleship crushes the EMC–Union fleet, obliterates Pallas, captures Holden, and forces Sol's surrender; Clarissa sacrifices herself on Medina."
+    },
+    {
+      "id": "ev_tecoma_tempest",
+      "name": "Tecoma Gamma-Ray Trap & Bobbie…",
+      "at": [
+        1008.6,
+        826
+      ],
+      "date": "c. 2391–2392 CE (Ring…",
+      "era": "laconian-war",
+      "track": "alien-horizon",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Tecoma Gamma-Ray Trap & Bobbie Draper Destroys Tempest — Duarte's tit-for-tat bomb triggers the Tecoma neutron star collapse (wiping out Medina Station and paralyzing Duarte); Bobbie destroys the Tempest; Amos is killed on Laconia and…"
+    },
+    {
+      "id": "ev_ring_collapse",
+      "name": "Leviathan Falls: Holden Destroys…",
+      "at": [
+        1186.5,
+        870.8
+      ],
+      "date": "c. 2393 CE (Ring Yr 41)",
+      "era": "laconian-war",
+      "track": "alien-horizon",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Leviathan Falls: Holden Destroys the Ring Network — To stop Duarte's hive-mind merger and sever the Dark Gods' incursion, Holden injects protomolecule and collapses Ring Station—saving humanity while stranding 1,373 systems; Falcon…"
+    },
+    {
+      "id": "ev_musafir_epilogue",
+      "name": "Millennial Epilogue: Musafir…",
+      "at": [
+        1295.3,
+        395.6
+      ],
+      "date": "c. 3390 CE (+1,000 yrs)",
+      "era": "post-ring-millennium",
+      "track": "rocinante-track",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Millennial Epilogue: Musafir Arrives at Earth & Meets Immortal Amos — Linguist Marrel Imvic of the Thirty Worlds arrives in Sol via non-Ring interstellar travel and is welcomed on Earth by still-living, black-eyed Amos Burton."
+    }
+  ],
+  "links": [
+    {
+      "from": "ev_phoebe_seed",
+      "to": "ev_canterbury_eros",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "2 billion years later,…"
+    },
+    {
+      "from": "ev_epstein",
+      "to": "ev_canterbury_eros",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Solar expansion creates…"
+    },
+    {
+      "from": "ev_canterbury_eros",
+      "to": "ev_ring_opens",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Eros protomolecule…"
+    },
+    {
+      "from": "ev_ring_opens",
+      "to": "ev_ilus_cibola",
+      "kind": "world-hop",
+      "certainty": "canonical",
+      "label": "1,373 open star gates…"
+    },
+    {
+      "from": "ev_ilus_cibola",
+      "to": "ev_earth_rocks",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Ring colonization…"
+    },
+    {
+      "from": "ev_earth_rocks",
+      "to": "ev_tempest_invasion",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "30 years of Laconian…"
+    },
+    {
+      "from": "ev_strange_dogs",
+      "to": "ev_tecoma_tempest",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Repair drones later…"
+    },
+    {
+      "from": "ev_tecoma_tempest",
+      "to": "ev_ring_collapse",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Dark God escalation…"
+    },
+    {
+      "from": "ev_ring_collapse",
+      "to": "ev_musafir_epilogue",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "1,000 years of isolated…"
+    }
+  ],
+  "note": "Chronological structure of The Expanse (Common Era (CE) paired with Ring Years (counting…). Temporal mechanics: Thirty-year peacetime gap between Trilogies 2 and 3: Books 1–6 unfold tightly across ~8 years (c. 2350–2358 CE), then Book 7 (Persepolis Rising) leaps 30 years forward (c. 2387 CE) as Laconia emerges from isolation with alien Magnetar warships.; Millennial epilogue discontinuity: after the Ring Collapse…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Expanse_(novel_series)",
+    "https://expanse.fandom.com/wiki/Timeline_and_chronology",
+    "https://en.wikipedia.org/wiki/Leviathan_Wakes",
+    "https://en.wikipedia.org/wiki/Abaddon%27s_Gate",
+    "https://en.wikipedia.org/wiki/Nemesis_Games",
+    "https://en.wikipedia.org/wiki/Persepolis_Rising"
+  ]
+}

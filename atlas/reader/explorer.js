@@ -5,6 +5,16 @@
   function styleSwatch(c) {
     if (c.star) return c.sky;
     if (c.ink) return "#ffffff";
+    if (c.genealogy) {
+      return c.dark
+        ? `linear-gradient(135deg,${c.paper} 0%,${c.card} 55%,${c.trim} 100%)`
+        : `linear-gradient(135deg,${c.paper} 0%,${c.band} 60%,${c.trim} 100%)`;
+    }
+    if (c.timeline) {
+      return c.dark
+        ? `linear-gradient(135deg,${c.paper} 0%,${c.bandAlt} 55%,${c.jump} 100%)`
+        : `linear-gradient(135deg,${c.paper} 0%,${c.band} 60%,${c.jump} 100%)`;
+    }
     if (c.elevation) {
       return c.dark
         ? `linear-gradient(135deg,${c.skyTop} 0%,${c.cutaway} 65%,${c.accent} 100%)`
@@ -59,26 +69,48 @@
     const survey = !!MR.data.geography?.survey;
     const orbital = !!c.star && !!(MR.data.geography?.orbits && MR.data.geography.orbits.length);
 
-    $("key").querySelector(".keep").textContent = c.elevation ? "◈" : c.star || c.modern || survey ? "◉" : "♜";
-    $("major").textContent = c.elevation
-      ? "Major tier or hub"
-      : c.star
-        ? "Charted body or system"
-        : survey
-          ? "Major civic landmark"
-          : "Major stronghold";
-    $("minor").textContent = c.elevation
-      ? "Chamber, dock or station"
-      : c.star
-        ? "Inferred placement"
-        : survey
-          ? "Address or local site"
-          : "Settlement or landmark";
+    $("key").querySelector(".keep").textContent = c.genealogy
+      ? "∞"
+      : c.timeline
+        ? "✶"
+        : c.elevation
+          ? "◈"
+          : c.star || c.modern || survey
+            ? "◉"
+            : "♜";
+    $("major").textContent = c.genealogy
+      ? "Major figure · ✶ god · ⊕ fusion · ◎ clone · ∞ paradox"
+      : c.timeline
+        ? "Major event · ✶ apocalypse · ◈ divergence / jump"
+        : c.elevation
+          ? "Major tier or hub"
+          : c.star
+            ? "Charted body or system"
+            : survey
+              ? "Major civic landmark"
+              : "Major stronghold";
+    $("minor").textContent = c.genealogy
+      ? "Edges: = union · ? secret · ≡ identity · ↻ reincarnation · ⑂ world split"
+      : c.timeline
+        ? "Arcs: ↻ time jump · ∞ loop · ⑂ world hop · ↺ retrograde · // scale break"
+        : c.elevation
+          ? "Chamber, dock or station"
+          : c.star
+            ? "Inferred placement"
+            : survey
+              ? "Address or local site"
+              : "Settlement or landmark";
 
     const keyLand = $("keyLandPath");
     const keyArc = $("keyArcPath");
     if (keyLand && keyArc) {
-      if (c.elevation) {
+      if (c.genealogy) {
+        keyLand.textContent = "Lineage / paradox trace (arrows show sequence)";
+        keyArc.textContent = "Curved bloodline, fusion or temporal loop";
+      } else if (c.timeline) {
+        keyLand.textContent = "Character proper-time lifeline";
+        keyArc.textContent = "Time jump, world hop or retrograde leap";
+      } else if (c.elevation) {
         keyLand.textContent = "Vertical / tier route";
         keyArc.textContent = "Vessel, shaft or threshold transit";
       } else if (orbital) {
@@ -197,6 +229,8 @@
     $("realm").textContent = MR.data.name;
     $("stage").classList.toggle("stellar", MR.data.geography.chart === "stars");
     $("stage").classList.toggle("elevation", MR.data.geography.chart === "elevation");
+    $("stage").classList.toggle("genealogy", MR.data.geography.chart === "genealogy");
+    $("stage").classList.toggle("timeline", MR.data.geography.chart === "timeline");
     document.title = MR.data.name + " · " + MR.atlasData.title;
     document.querySelector(".series").textContent = MR.data.title;
     $("geoNote").textContent = MR.data.geography.note || "";
@@ -412,14 +446,29 @@
     if (!worldObj || !c) return [];
     const geo = worldObj.geography || {};
     const places = worldObj.places || {};
-    const chart = c.elevation ? "elevation" : c.star ? "stars" : "land";
+    const chart = c.genealogy
+      ? "genealogy"
+      : c.timeline
+        ? "timeline"
+        : c.elevation
+          ? "elevation"
+          : c.star
+            ? "stars"
+            : "land";
     const survey = chart === "land" && !!geo.survey;
     const orbital = chart === "stars" && !!(geo.orbits && geo.orbits.length);
     const relief = chart === "land" && !!c.usesRelief;
     const hasLevels = Boolean(geo.levels?.levels?.length);
 
-    const hasSettlements = Object.keys(places.settlements || {}).length > 0;
-    const hasTitles = Object.keys(places.titles || {}).length > 0;
+    const hasSettlements =
+      chart === "genealogy"
+        ? (geo.nodes || []).length > 0
+        : chart === "timeline"
+          ? (geo.events || []).length > 0
+          : Object.keys(places.settlements || {}).length > 0;
+    const hasTitles =
+      Object.keys(places.titles || {}).length > 0 ||
+      ((chart === "genealogy" || chart === "timeline") && (geo.annotations || []).length > 0);
     const hasDetails =
       Object.keys(places.details || {}).length > 0 ||
       Object.keys(places.estimates || {}).length > 0 ||
@@ -427,17 +476,25 @@
       (geo.lanes || []).some((l) => l.name) ||
       (geo.lines || []).some((l) => l.name);
     const hasNetworks =
-      chart === "land"
-        ? (worldObj.land?.roads || []).length > 0
-        : chart === "stars"
-          ? !!c.layers.grid || (geo.lanes || []).length > 0 || (geo.orbits || []).some((o) => o.kind !== "zone")
-          : !!c.layers.grid || (geo.lines || []).length > 0;
+      chart === "genealogy"
+        ? (geo.edges || []).length > 0 || (geo.unions || []).length > 0
+        : chart === "timeline"
+          ? (geo.links || []).length > 0 || (geo.spans || []).length > 0
+          : chart === "land"
+            ? (worldObj.land?.roads || []).length > 0
+            : chart === "stars"
+              ? !!c.layers.grid || (geo.lanes || []).length > 0 || (geo.orbits || []).some((o) => o.kind !== "zone")
+              : !!c.layers.grid || (geo.lines || []).length > 0;
     const hasBoundaries =
-      chart === "land"
-        ? (geo.boundaries || []).length > 0
-        : chart === "stars"
-          ? (geo.orbits || []).some((o) => o.kind === "zone")
-          : (geo.strata || []).length > 0;
+      chart === "genealogy"
+        ? (geo.bands || []).length > 0
+        : chart === "timeline"
+          ? (geo.eras || []).length > 0
+          : chart === "land"
+            ? (geo.boundaries || []).length > 0
+            : chart === "stars"
+              ? (geo.orbits || []).some((o) => o.kind === "zone")
+              : (geo.strata || []).length > 0;
     const hasOrnaments = !!(c.layers.frame || c.layers.cartouche || c.layers.compass || c.layers.axis || c.layers.ships);
     const hasBooks = (worldObj.books || []).length > 0;
 
@@ -446,30 +503,38 @@
       typo.push({
         key: "settlements",
         label:
-          chart === "elevation"
-            ? "Tiers & chambers"
-            : orbital
-              ? "Planets, moons & stations"
-              : chart === "stars"
-                ? "Charted systems"
-                : survey
-                  ? "Landmarks & addresses"
-                  : "Strongholds & settlements",
+          chart === "genealogy"
+            ? "Figures & lineage cards"
+            : chart === "timeline"
+              ? "Dated events & milestones"
+              : chart === "elevation"
+                ? "Tiers & chambers"
+                : orbital
+                  ? "Planets, moons & stations"
+                  : chart === "stars"
+                    ? "Charted systems"
+                    : survey
+                      ? "Landmarks & addresses"
+                      : "Strongholds & settlements",
       });
     }
     if (hasTitles) {
       typo.push({
         key: "titles",
         label:
-          chart === "elevation"
-            ? "Tier & hall titles"
-            : orbital
-              ? "Zone & sector titles"
-              : chart === "stars"
-                ? "Sector & arm titles"
-                : survey
-                  ? "District & sea titles"
-                  : "Region & sea titles",
+          chart === "genealogy"
+            ? "Editorial & paradox notes"
+            : chart === "timeline"
+              ? "Chronology notes & headings"
+              : chart === "elevation"
+                ? "Tier & hall titles"
+                : orbital
+                  ? "Zone & sector titles"
+                  : chart === "stars"
+                    ? "Sector & arm titles"
+                    : survey
+                      ? "District & sea titles"
+                      : "Region & sea titles",
       });
     }
     if (hasDetails) {
@@ -499,61 +564,77 @@
     carto.push({
       key: "terrain",
       label:
-        chart === "elevation"
-          ? "Hatching, clouds & texture"
-          : orbital
-            ? "Asteroid belts & starfield"
-            : chart === "stars"
-              ? "Starfield, nebulae & core"
-              : survey
-                ? "City blocks, hatching & texture"
-                : relief
-                  ? "Hillshade relief & bathymetry"
-                  : "Mountains, forests & texture",
+        chart === "genealogy"
+          ? "Drafting grid & parchment texture"
+          : chart === "timeline"
+            ? "World/story tracks & grid"
+            : chart === "elevation"
+              ? "Hatching, clouds & texture"
+              : orbital
+                ? "Asteroid belts & starfield"
+                : chart === "stars"
+                  ? "Starfield, nebulae & core"
+                  : survey
+                    ? "City blocks, hatching & texture"
+                    : relief
+                      ? "Hillshade relief & bathymetry"
+                      : "Mountains, forests & texture",
     });
     if (hasNetworks) {
       carto.push({
         key: "networks",
         label:
-          chart === "elevation"
-            ? "Arch. linework & drafting grid"
-            : orbital
-              ? "Orbits & transit lanes"
-              : chart === "stars"
-                ? "Galactic grid & hyperlanes"
-                : survey
-                  ? "Streets, avenues, rails & canals"
-                  : "Roads & trails",
+          chart === "genealogy"
+            ? "Bloodlines, unions & paradox arcs"
+            : chart === "timeline"
+              ? "Duration spans & temporal arcs"
+              : chart === "elevation"
+                ? "Arch. linework & drafting grid"
+                : orbital
+                  ? "Orbits & transit lanes"
+                  : chart === "stars"
+                    ? "Galactic grid & hyperlanes"
+                    : survey
+                      ? "Streets, avenues, rails & canals"
+                      : "Roads & trails",
       });
     }
     if (hasBoundaries) {
       carto.push({
         key: "boundaries",
         label:
-          chart === "elevation"
-            ? "Elevation strata bands"
-            : orbital
-              ? "Zone frontiers"
-              : chart === "stars"
-                ? "Zone rings"
-                : survey
-                  ? "District boundaries"
-                  : "Borders & walls",
+          chart === "genealogy"
+            ? "House, world & era zones"
+            : chart === "timeline"
+              ? "Era & cycle columns"
+              : chart === "elevation"
+                ? "Elevation strata bands"
+                : orbital
+                  ? "Zone frontiers"
+                  : chart === "stars"
+                    ? "Zone rings"
+                    : survey
+                      ? "District boundaries"
+                      : "Borders & walls",
       });
     }
     if (hasOrnaments) {
       carto.push({
         key: "ornaments",
         label:
-          chart === "elevation"
-            ? "Frame, title block & ruler"
-            : chart === "stars"
-              ? "Frame & chart plaque"
-              : survey
-                ? "Frame, compass & title block"
-                : relief
-                  ? "Compass & cartouche"
-                  : "Frame, compass & cartouche",
+          chart === "genealogy"
+            ? "Frame, cartouche & house key"
+            : chart === "timeline"
+              ? "Frame, axis ruler & cartouche"
+              : chart === "elevation"
+                ? "Frame, title block & ruler"
+                : chart === "stars"
+                  ? "Frame & chart plaque"
+                  : survey
+                    ? "Frame, compass & title block"
+                    : relief
+                      ? "Compass & cartouche"
+                      : "Frame, compass & cartouche",
       });
     }
 
@@ -562,19 +643,23 @@
     if (carto.length) sections.push({ title: "Cartography", items: carto });
     if (hasBooks) {
       sections.push({
-        title: "Journeys",
+        title: chart === "genealogy" ? "Lineage traces" : chart === "timeline" ? "Lifelines" : "Journeys",
         hint: MR.routes.length ? "" : "Choose a volume",
         items: [
           {
             key: "routes",
             label:
-              chart === "elevation"
-                ? "Vertical paths"
-                : orbital
-                  ? "Orbital arcs"
-                  : chart === "stars"
-                    ? "Starship arcs"
-                    : "Journey paths",
+              chart === "genealogy"
+                ? "Lineage & paradox traces"
+                : chart === "timeline"
+                  ? "Character lifelines"
+                  : chart === "elevation"
+                    ? "Vertical paths"
+                    : orbital
+                      ? "Orbital arcs"
+                      : chart === "stars"
+                        ? "Starship arcs"
+                        : "Journey paths",
           },
           { key: "chevrons", label: "Direction arrows", subOf: "routes" },
           { key: "badges", label: "Stop badges & leaders", subOf: "routes" },

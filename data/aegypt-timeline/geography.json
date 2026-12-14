@@ -1,0 +1,508 @@
+{
+  "chart": "timeline",
+  "calendar": "Double-History Palimpsest Calendar: Synchronized…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 117.4,
+        "label": "2nd Century CE…",
+        "sublabel": "Ancient…",
+        "major": true
+      },
+      {
+        "x": 339,
+        "label": "1548 – 1588",
+        "sublabel": "Renaissance…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 591.2,
+        "label": "1589 – 1612",
+        "sublabel": "Inquisition,…",
+        "major": true
+      },
+      {
+        "x": 782.4,
+        "label": "1920s – 1974",
+        "sublabel": "Kentucky Boyhood…",
+        "major": true
+      },
+      {
+        "x": 973.6,
+        "label": "1975 – 1978",
+        "sublabel": "The Solitudes &…",
+        "major": true
+      },
+      {
+        "x": 1225.7,
+        "label": "1979 – 1986",
+        "sublabel": "Dæmonomania &…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "hermetic-antiquity",
+      "label": "Ancient Hermeticism &…",
+      "dates": "2nd Century CE (Vettius…",
+      "xLeft": 40,
+      "xRight": 194.7,
+      "kind": "mythic"
+    },
+    {
+      "id": "ren-ascent",
+      "label": "Renaissance Turning ·…",
+      "dates": "1548 – 1588",
+      "xLeft": 200.7,
+      "xRight": 477.3,
+      "kind": "epoch"
+    },
+    {
+      "id": "ren-twilight",
+      "label": "Inquisition, Campo de'…",
+      "dates": "1589 – 1612",
+      "xLeft": 483.3,
+      "xRight": 699,
+      "kind": "apocalypse"
+    },
+    {
+      "id": "kraft-boyhood",
+      "label": "Kentucky Boyhood &…",
+      "dates": "1920s – 1974",
+      "xLeft": 705,
+      "xRight": 859.7,
+      "kind": "era"
+    },
+    {
+      "id": "solitudes-love",
+      "label": "The Solitudes & Love &…",
+      "dates": "1975 – 1978",
+      "xLeft": 865.7,
+      "xRight": 1081.4,
+      "kind": "era"
+    },
+    {
+      "id": "daemon-endless",
+      "label": "Dæmonomania & Endless…",
+      "dates": "1979 – 1986",
+      "xLeft": 1087.4,
+      "xRight": 1364,
+      "kind": "era"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "ren-dee",
+      "label": "Dr. John Dee, Jane Dee &…",
+      "sublabel": "Mortlake -> Kraków ->…",
+      "yTop": 170,
+      "yBottom": 347.5,
+      "kind": "world",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "ren-bruno",
+      "label": "Giordano Bruno, Rudolf II &…",
+      "sublabel": "Nola -> Oxford ->…",
+      "yTop": 357.5,
+      "yBottom": 535,
+      "kind": "world",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "kraft-bridge",
+      "label": "Fellowes Kraft's Manuscripts…",
+      "sublabel": "Arcady Archive…",
+      "yTop": 545,
+      "yBottom": 722.5,
+      "kind": "thread",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "modern-faraway",
+      "label": "Pierce Moffett, Rosie…",
+      "sublabel": "Kentucky -> Blackbury…",
+      "yTop": 732.5,
+      "yBottom": 910,
+      "kind": "personal",
+      "tint": "#7b4397"
+    }
+  ],
+  "spans": [
+    {
+      "label": "Giordano Bruno's Wandering &…",
+      "track": "ren-bruno",
+      "x0": 321,
+      "x1": 642,
+      "y": 522,
+      "h": 13,
+      "kind": "voyage",
+      "note": "Twenty-four years fleeing across Europe, lecturing on memory and infinite worlds, and enduring eight years of Roman Inquisition interrogation."
+    },
+    {
+      "label": "Dee & Kelley's Continental…",
+      "track": "ren-dee",
+      "x0": 216.7,
+      "x1": 461.3,
+      "y": 334.5,
+      "h": 13,
+      "kind": "voyage",
+      "note": "Six years abroad in Poland and Bohemia seeking angelic wisdom and imperial patronage."
+    },
+    {
+      "label": "Fellowes Kraft's Literary Career…",
+      "track": "kraft-bridge",
+      "x0": 150,
+      "x1": 685.5,
+      "y": 709.5,
+      "h": 13,
+      "kind": "lifespan",
+      "note": "Half-century writing historical occult romances backed by Boney Rasmussen, culminating in the unpublished Ægypt draft."
+    },
+    {
+      "label": "Pierce Moffett's Faraway Hills…",
+      "track": "modern-faraway",
+      "x0": 764.4,
+      "x1": 1196.2,
+      "y": 897,
+      "h": 13,
+      "kind": "era",
+      "note": "Eleven years from his Greyhound bus breakdown at Blackbury Jamboree to his post-pilgrimage reconciliation with Rosie."
+    }
+  ],
+  "events": [
+    {
+      "id": "aeg-valens",
+      "name": "Vettius Valens & Transmission of…",
+      "at": [
+        117.4,
+        640.9
+      ],
+      "date": "2nd Century CE",
+      "era": "hermetic-antiquity",
+      "track": "kraft-bridge",
+      "kind": "discovery",
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Vettius Valens & Transmission of Planetary Angel Lore — Ancient Hellenistic astrological corpus establishing the secret cosmology of turning planetary epochs."
+    },
+    {
+      "id": "aeg-bruno-london",
+      "name": "Giordano Bruno in Paris, Oxford &…",
+      "at": [
+        339,
+        453.4
+      ],
+      "date": "1581 – 1585",
+      "era": "ren-ascent",
+      "track": "ren-bruno",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Giordano Bruno in Paris, Oxford & London Dialogues — Bruno teaches the Art of Memory in Paris, debates Copernican cosmology at Oxford, writes his Italian dialogues in London, and brushes rumors of young Will Shakespeare."
+    },
+    {
+      "id": "aeg-mortlake",
+      "name": "Dee & Kelley Begin Angelic Scrying…",
+      "at": [
+        234.7,
+        241
+      ],
+      "date": "1582 – 1584",
+      "era": "ren-ascent",
+      "track": "ren-dee",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Dee & Kelley Begin Angelic Scrying at Mortlake & Sail to Poland — Edward Kelley arrives at Mortlake with cipher manuscript and red powder; after a mob sacks Dee's library, the Dee household sails for Kraków under Prince Łaski."
+    },
+    {
+      "id": "aeg-trebon",
+      "name": "Prague Audiences, Třeboň…",
+      "at": [
+        443.3,
+        297.8
+      ],
+      "date": "1584 – Feb 1588",
+      "era": "ren-ascent",
+      "track": "ren-dee",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Prague Audiences, Třeboň Cross-Matching & Birth of Theodorus — Dee and Bruno separately meet melancholic Emperor Rudolf II in Prague; at Count Rožmberk's castle in Třeboň (May 1587), Kelley delivers the angels' wife-sharing mandate,…"
+    },
+    {
+      "id": "aeg-bruno-arrest",
+      "name": "Venetian Betrayal of Bruno & Dee's…",
+      "at": [
+        517.3,
+        428.5
+      ],
+      "date": "1589 – 1593",
+      "era": "ren-twilight",
+      "track": "ren-bruno",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Venetian Betrayal of Bruno & Dee's Ruined Return to England — Dee parts forever from Kelley and returns to a stripped Mortlake and Manchester; Mocenigo betrays Bruno to the Venetian Inquisition (May 1592), leading to extradition to Rome…"
+    },
+    {
+      "id": "aeg-campo",
+      "name": "Kelley's Death, Burning of Bruno…",
+      "at": [
+        665,
+        485.3
+      ],
+      "date": "1597 – 1612",
+      "era": "ren-twilight",
+      "track": "ren-bruno",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Kelley's Death, Burning of Bruno at Campo de' Fiori & End of the Magi — Edward Kelley dies escaping Bohemian prison (1597); Giordano Bruno is burned alive in Rome on 17 February 1600—closing the magical history of the world; Jane Dee dies…"
+    },
+    {
+      "id": "aeg-kentucky",
+      "name": "Pierce Moffett's Kentucky Boyhood…",
+      "at": [
+        782.4,
+        828.4
+      ],
+      "date": "1950s – 1974",
+      "era": "kraft-boyhood",
+      "track": "modern-faraway",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Pierce Moffett's Kentucky Boyhood & Frank Walker Barr's Lectures — Raised by Winnie and Uncle Sam Oliphant in Kentucky reading library-box Kraft novels, Pierce later studies under historian Frank Walker Barr (Time's Body); Fellowes Kraft…"
+    },
+    {
+      "id": "aeg-1975",
+      "name": "The Solitudes: Greyhound Breakdown…",
+      "at": [
+        973.6,
+        828.4
+      ],
+      "date": "1975",
+      "era": "solitudes-love",
+      "track": "modern-faraway",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "The Solitudes: Greyhound Breakdown at Blackbury Jamboree & Arcady — Pierce leaves Barnabas College and Julie Rosengarten, breaks down in the Faraway Hills, reunites with former student Spofford, and is hired by Boney Rasmussen to…"
+    },
+    {
+      "id": "aeg-1976-love",
+      "name": "Love & Sleep: Romance of Pierce &…",
+      "at": [
+        973.6,
+        640.9
+      ],
+      "date": "1976 – 1978",
+      "era": "solitudes-love",
+      "track": "kraft-bridge",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Love & Sleep: Romance of Pierce & Rosie and Deciphering Kraft's Ægypt — Pierce and Rosie step into a luminous love affair across the Faraway Hills as Pierce unearths Kraft's unfinished Bohemian manuscript and Beau Brachman's astral…"
+    },
+    {
+      "id": "aeg-1979-daemon",
+      "name": "Dæmonomania: Powerhouse Church…",
+      "at": [
+        1121.4,
+        803.5
+      ],
+      "date": "1979 – 1982",
+      "era": "daemon-endless",
+      "track": "modern-faraway",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Dæmonomania: Powerhouse Church Panic & Rescue of Sam Rasmussen — Echoing 1590s witch-panics and inquisitorial fervor, Mike Mucho draws young Sam into Powerhouse Church's aggressive deliverance rituals until Rosie, Pierce, Spofford, and…"
+    },
+    {
+      "id": "aeg-1984-pilgrimage",
+      "name": "Endless Things: Pierce & Julie's…",
+      "at": [
+        1225.7,
+        860.3
+      ],
+      "date": "1984 – 1985",
+      "era": "daemon-endless",
+      "track": "modern-faraway",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Endless Things: Pierce & Julie's European Hermetic Pilgrimage — Pierce crosses the Atlantic with Julie Rosengarten to walk London, Cologne, Rudolfine Prague, Třeboň, Venice, and Rome's Campo de' Fiori, physically braiding 20th-century…"
+    },
+    {
+      "id": "aeg-1986-return",
+      "name": "Reconciliation in the Faraway…",
+      "at": [
+        1330,
+        831.9
+      ],
+      "date": "1986",
+      "era": "daemon-endless",
+      "track": "modern-faraway",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Reconciliation in the Faraway Hills & Turning of the Age — Older and reconciled, Pierce returns to Rosie and the Faraway Hills as Sam heads toward adulthood, recognizing that the hidden history of Ægypt quietly endures inside ordinary time."
+    }
+  ],
+  "links": [
+    {
+      "from": "aeg-valens",
+      "to": "aeg-mortlake",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "planetary angel lore…"
+    },
+    {
+      "from": "aeg-bruno-london",
+      "to": "aeg-trebon",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Bruno and Dee converge…"
+    },
+    {
+      "from": "aeg-mortlake",
+      "to": "aeg-trebon",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "continental flight leads…"
+    },
+    {
+      "from": "aeg-trebon",
+      "to": "aeg-bruno-arrest",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "collapse of Bohemian…"
+    },
+    {
+      "from": "aeg-bruno-arrest",
+      "to": "aeg-campo",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "eight-year Roman trial…"
+    },
+    {
+      "from": "aeg-campo",
+      "to": "aeg-1975",
+      "kind": "divergence",
+      "certainty": "inferred",
+      "label": "shift from magical…"
+    },
+    {
+      "from": "aeg-trebon",
+      "to": "aeg-1976-love",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Bohemian love &…"
+    },
+    {
+      "from": "aeg-bruno-arrest",
+      "to": "aeg-1979-daemon",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "1590s Inquisition &…"
+    },
+    {
+      "from": "aeg-kentucky",
+      "to": "aeg-1975",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "childhood Kraft reading…"
+    },
+    {
+      "from": "aeg-1975",
+      "to": "aeg-1976-love",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "editing Kraft draws…"
+    },
+    {
+      "from": "aeg-1976-love",
+      "to": "aeg-1979-daemon",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "spiritual restlessness…"
+    },
+    {
+      "from": "aeg-1979-daemon",
+      "to": "aeg-1984-pilgrimage",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "post-crisis completion…"
+    },
+    {
+      "from": "aeg-campo",
+      "to": "aeg-1984-pilgrimage",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Pierce stands in Campo…"
+    },
+    {
+      "from": "aeg-1984-pilgrimage",
+      "to": "aeg-1986-return",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "pilgrimage brings quiet…"
+    }
+  ],
+  "note": "Chronological structure of The Ægypt Cycle (Double-History Palimpsest Calendar: Synchronized…). Temporal mechanics: Crowley's central metaphysical conceit ('There is more than one history of the world'): Around 1600 CE (Bruno's burning, Dee's twilight), an older magical/Hermetic history ('Ægypt', where alchemy and planetary angels genuinely worked) gave way to the modern scientific/disenchanted history—yet traces…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/%C3%86gypt",
+    "https://en.wikipedia.org/wiki/John_Crowley",
+    "https://sf-encyclopedia.com/entry/crowley_john",
+    "https://en.wikipedia.org/wiki/Giordano_Bruno",
+    "https://en.wikipedia.org/wiki/John_Dee",
+    "https://en.wikipedia.org/wiki/Edward_Kelley"
+  ]
+}

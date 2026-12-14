@@ -1,0 +1,205 @@
+{
+  "chart": "timeline",
+  "calendar": "Historical Julian AD calendar (1341, August 1346,…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 196.9,
+        "label": "1341-1346",
+        "sublabel": "Before the…",
+        "major": true
+      },
+      {
+        "x": 640.2,
+        "label": "Spring-Autumn 1348",
+        "sublabel": "1348: The Black…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 1145.3,
+        "label": "Late Autumn 1348…",
+        "sublabel": "Battle of…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "crecy-prequel",
+      "label": "Before the Plague:…",
+      "dates": "1341-1346",
+      "xLeft": 40,
+      "xRight": 353.7,
+      "kind": "mythic"
+    },
+    {
+      "id": "plague-1348",
+      "label": "1348: The Black Death &…",
+      "dates": "Spring-Autumn 1348",
+      "xLeft": 359.7,
+      "xRight": 920.6,
+      "kind": "era"
+    },
+    {
+      "id": "avignon-epilogue",
+      "label": "Battle of Avignon,…",
+      "dates": "Late Autumn 1348 ->…",
+      "xLeft": 926.6,
+      "xRight": 1364,
+      "kind": "era"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "historical-1348",
+      "label": "Historical 14th-Century…",
+      "sublabel": "forward time",
+      "yTop": 170,
+      "yBottom": 410,
+      "kind": "thread",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "pilgrimage-trio",
+      "label": "Road Pilgrimage: Thomas,…",
+      "sublabel": "forward time",
+      "yTop": 420,
+      "yBottom": 660,
+      "kind": "thread",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "war-in-heaven",
+      "label": "Second War in Heaven (Hell…",
+      "sublabel": "forward time",
+      "yTop": 670,
+      "yBottom": 910,
+      "kind": "thread",
+      "tint": "#2b7a57"
+    }
+  ],
+  "events": [
+    {
+      "id": "btf-crecy",
+      "name": "Marriage at Arpentel & Disgrace at…",
+      "at": [
+        196.9,
+        299.6
+      ],
+      "date": "1341 & August 1346",
+      "era": "crecy-prequel",
+      "track": "historical-1348",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Marriage at Arpentel & Disgrace at the Battle of Crécy — Thomas de Givras weds Marguerite de Péronne (1341), fights alongside squire André and veteran Guillaume at Crécy (1346), is scarred and excommunicated, and sees Chrétien d'Évreux…"
+    },
+    {
+      "id": "btf-council-hell",
+      "name": "Council in Hell & Usurpation of…",
+      "at": [
+        640.2,
+        799.6
+      ],
+      "date": "Spring 1348",
+      "era": "plague-1348",
+      "track": "war-in-heaven",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Council in Hell & Usurpation of Pope Clement VI — Exploiting God's apparent silence, broken-backed Lucifer, Baal-Zebuth, Bel-phegor, Ra'um, and Azazel unleash the Black Death; Baal-Zebuth murders Pope Clement VI and takes his throne…"
+    },
+    {
+      "id": "btf-normandy-paris",
+      "name": "Normandy Rescue,…",
+      "at": [
+        393.7,
+        516
+      ],
+      "date": "Summer 1348",
+      "era": "plague-1348",
+      "track": "pilgrimage-trio",
+      "kind": "battle",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Normandy Rescue, Saint-Martin-le-Preux & Siege of Paris Statues — Thomas slays brigand Godefroy to save Delphine (sparing Jacquot), Father Matthieu joins after the Virgin of the White Rock miracle, they survive Bel-phegor's night tourney,…"
+    },
+    {
+      "id": "btf-auxerre-rhone",
+      "name": "Flagellants of Auxerre, Island of…",
+      "at": [
+        886.6,
+        592.8
+      ],
+      "date": "Early Autumn 1348",
+      "era": "plague-1348",
+      "track": "pilgrimage-trio",
+      "kind": "jump",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Flagellants of Auxerre, Island of the Dead, Sister Broom & Duel with Chrétien — Passing Ra'um's fanatical flagellants and aerial angelic clashes near Auxerre (warning Tuscan traveler Rinaldo Carbonelli back to safety), the trio sails the…"
+    },
+    {
+      "id": "btf-avignon-hell",
+      "name": "Guy de Chauliac's Rescue,…",
+      "at": [
+        1145.3,
+        799.6
+      ],
+      "date": "Late Autumn 1348",
+      "era": "avignon-epilogue",
+      "track": "war-in-heaven",
+      "kind": "battle",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Guy de Chauliac's Rescue, Resurrection of Clement VI & Battle of Avignon — After Robert Hanicotte betrays Delphine and Cardinal Cyriac mutates into a demon, historical physician Guy de Chauliac and Tristan free broken-legged Thomas;…"
+    },
+    {
+      "id": "btf-epilogue",
+      "name": "Normandy Restoration & Three…",
+      "at": [
+        1145.3,
+        549.6
+      ],
+      "date": "Decades After 1348",
+      "era": "avignon-epilogue",
+      "track": "pilgrimage-trio",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Normandy Restoration & Three Silent Taps at Arpentel — Restored without memory on her father's farm, Delphine is raised by Thomas; decades later as an aged friar, Thomas visits blind Marguerite de Péronne at Arpentel for three silent taps…"
+    }
+  ],
+  "note": "Chronological structure of Between Two Fires (Historical Julian AD calendar (1341, August 1346,…). Temporal mechanics: historical_chronicle.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Between_Two_Fires_(novel)",
+    "https://www.supersummary.com/between-two-fires/summary/",
+    "https://www.supersummary.com/between-two-fires/character-list/",
+    "https://tvtropes.org/pmwiki/pmwiki.php/Literature/BetweenTwoFires",
+    "https://en.wikipedia.org/wiki/Black_Death",
+    "https://en.wikipedia.org/wiki/Battle_of_Cr%C3%A9cy"
+  ]
+}

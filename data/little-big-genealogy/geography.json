@@ -1,0 +1,957 @@
+{
+  "chart": "genealogy",
+  "cartouche": [
+    240,
+    42
+  ],
+  "houses": [
+    {
+      "id": "drinkwater",
+      "name": "House Drinkwater (Edgewood)",
+      "color": "#2d6a4f",
+      "note": "Core five-generation lineage founded by architect John Drinkwater and English seer Violet Bramble at five-styled Edgewood."
+    },
+    {
+      "id": "bramble-hawksquill",
+      "name": "Bramble & Hawksquill (English…",
+      "color": "#6a4c93",
+      "note": "English esoteric progenitors Dr. Bramble and Oliver Hawksquill, linking Violet Bramble to modern Art-of-Memory mage Ariel Hawksquill."
+    },
+    {
+      "id": "cloud-mouse",
+      "name": "Cloud & Mouse Collateral Branches",
+      "color": "#3d5a80",
+      "note": "Edgewood oracle Great-Aunt Nora Cloud (+ Orrery builder Harvey Cloud) and City Mouse cousins (Timothea, Alex, and George Mouse)."
+    },
+    {
+      "id": "barnable",
+      "name": "Barnable & Uptown Kin",
+      "color": "#8c5a2b",
+      "note": "Mortal City bridegroom Evan 'Smoky' Barnable, his four Edgewood children, and uptown Manhattan siblings Sylvie and Bruno."
+    },
+    {
+      "id": "faerie",
+      "name": "Faerie & Mythic Interlopers",
+      "color": "#a44a3f",
+      "note": "Threshold beings and awakened legends intersecting the bloodline: Mrs. Underhill, The Kingfisher, The Changeling, and Russell Eigenblick (Barbarossa)."
+    }
+  ],
+  "bands": [
+    {
+      "id": "gen-1",
+      "label": "Tier 1",
+      "left": 24,
+      "right": 1376,
+      "top": 76,
+      "bottom": 148,
+      "kind": "generation"
+    },
+    {
+      "id": "gen-2",
+      "label": "Tier 2",
+      "left": 24,
+      "right": 1376,
+      "top": 216.4,
+      "bottom": 304.4,
+      "kind": "generation"
+    },
+    {
+      "id": "gen-3",
+      "label": "Tier 3",
+      "left": 24,
+      "right": 1376,
+      "top": 372.8,
+      "bottom": 460.8,
+      "kind": "generation"
+    },
+    {
+      "id": "gen-4",
+      "label": "Tier 4",
+      "left": 24,
+      "right": 1376,
+      "top": 529.2,
+      "bottom": 617.2,
+      "kind": "generation"
+    },
+    {
+      "id": "gen-5",
+      "label": "Tier 5",
+      "left": 24,
+      "right": 1376,
+      "top": 685.6,
+      "bottom": 773.6,
+      "kind": "generation"
+    },
+    {
+      "id": "gen-6",
+      "label": "Tier 6",
+      "left": 24,
+      "right": 1376,
+      "top": 842,
+      "bottom": 912,
+      "kind": "generation"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dr-bramble",
+      "name": "Dr. Bramble",
+      "kind": "person",
+      "house": "bramble-hawksquill",
+      "dates": "19th Century (England)",
+      "epithet": "English Lecturer on…",
+      "era": "gen0-england",
+      "status": "canonical",
+      "major": false,
+      "note": "Eccentric English mystic and public lecturer on nested worlds whose talks introduce visiting American architect John Drinkwater to his daughter Violet.",
+      "at": [
+        409.8,
+        104
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "oliver-hawksquill",
+      "name": "Oliver Hawksquill",
+      "kind": "person",
+      "house": "bramble-hawksquill",
+      "dates": "Late 19th Century…",
+      "epithet": "English Occultist &…",
+      "era": "gen0-england",
+      "status": "canonical",
+      "major": false,
+      "note": "Violet Bramble's first lover in England who biologically fathers Uncle Auberon Drinkwater and founds the occult line descending to his granddaughter Ariel Hawksquill.",
+      "at": [
+        908,
+        260.4
+      ],
+      "w": 142.5,
+      "h": 30
+    },
+    {
+      "id": "john-drinkwater",
+      "name": "John Drinkwater",
+      "kind": "person",
+      "house": "drinkwater",
+      "dates": "Late 19th c. – 1920s",
+      "epithet": "Architect of Edgewood",
+      "aliases": [
+        "John Drinkwater I"
+      ],
+      "era": "gen1-founders",
+      "status": "canonical",
+      "major": true,
+      "note": "Visionary Beaux-Arts architect who designs Manhattan's Private Park and builds pentagonal five-styled Edgewood (1894) as a physical threshold into Faerie; author of The Architecture of Country Houses.",
+      "at": [
+        549.8,
+        260.4
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "violet-bramble",
+      "name": "Violet Bramble",
+      "kind": "person",
+      "house": "drinkwater",
+      "dates": "Late 19th c. – 1930s",
+      "epithet": "English Seer & First…",
+      "aliases": [
+        "Violet Drinkwater"
+      ],
+      "era": "gen1-founders",
+      "status": "canonical",
+      "major": true,
+      "note": "Clairvoyant daughter of Dr. Bramble who brings the Least Trumps tarot deck across the Atlantic, bears Auberon I, August, Nora, and Timothea, and eventually steps across into Faerie.",
+      "at": [
+        729.8,
+        260.4
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "uncle-auberon",
+      "name": "Uncle Auberon Drinkwater",
+      "kind": "person",
+      "house": "drinkwater",
+      "dates": "1890s – Mid-20th c.",
+      "epithet": "Fairy Photographer &…",
+      "aliases": [
+        "Auberon I",
+        "Auberon Drinkwater"
+      ],
+      "era": "gen2-children",
+      "status": "canonical",
+      "major": true,
+      "note": "Biological son of Violet Bramble and Oliver Hawksquill raised as John Drinkwater's eldest son; unable to see fairies himself, he photographs Alice and Sophie in Edgewood's woods hoping to capture proof of the Fae.",
+      "at": [
+        588.8,
+        416.8
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "august-drinkwater",
+      "name": "August Drinkwater",
+      "kind": "person",
+      "house": "drinkwater",
+      "dates": "c. 1895 – Transformed…",
+      "epithet": "Grandfather Trout",
+      "aliases": [
+        "Grandfather Trout"
+      ],
+      "era": "gen2-children",
+      "status": "canonical",
+      "major": true,
+      "note": "Son of John and Violet who trades the Least Trumps to The Kingfisher for irresistible charm over women, fathers Doctor John Storm Drinkwater with Amy Meadows, breaks Marge Juniper's heart, and transforms into the…",
+      "at": [
+        308.7,
+        416.8
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "amy-meadows",
+      "name": "Amy Meadows",
+      "kind": "person",
+      "house": "drinkwater",
+      "dates": "Early 20th c.",
+      "epithet": "Five-Town Enclave Mother",
+      "era": "gen2-children",
+      "status": "canonical",
+      "major": false,
+      "note": "Local woman ensnared by August Drinkwater's Kingfisher-granted allure who bears Doctor John Storm Drinkwater, knitting the surrounding enclave into Edgewood's bloodline.",
+      "at": [
+        448.7,
+        416.8
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "marge-juniper",
+      "name": "Marge Juniper",
+      "kind": "person",
+      "house": "drinkwater",
+      "dates": "Early 20th c. –…",
+      "epithet": "Witness of Trout's…",
+      "era": "gen2-children",
+      "status": "canonical",
+      "major": false,
+      "note": "Young woman whose broken heart binds August Drinkwater's decades-long aquatic penance until elderly Marge returns to speak beside Grandfather Trout's pond in Book Six.",
+      "at": [
+        168.6,
+        416.8
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "nora-cloud",
+      "name": "Great-Aunt Nora Cloud",
+      "kind": "person",
+      "house": "cloud-mouse",
+      "dates": "c. 1898 – Book Four…",
+      "epithet": "Oracle of the Least…",
+      "aliases": [
+        "Nora Drinkwater",
+        "Great-Aunt Cloud",
+        "Aunt Nora"
+      ],
+      "era": "gen2-children",
+      "status": "canonical",
+      "major": true,
+      "note": "Clairvoyant daughter of John and Violet who guards the Least Trumps, marries engineer Harvey Cloud, decrees Smoky must walk on foot to Edgewood, and passes the cards to Sophie before dying.",
+      "at": [
+        728.9,
+        416.8
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "harvey-cloud",
+      "name": "Harvey Cloud",
+      "kind": "person",
+      "house": "cloud-mouse",
+      "dates": "Early 20th c. – 1920s",
+      "epithet": "Engineer of the Orrery",
+      "era": "gen2-children",
+      "status": "canonical",
+      "major": false,
+      "note": "Brilliant mechanical engineer married to Nora Drinkwater who builds the brass-and-oak sympathetic planetary orrery atop Edgewood before fatally falling from its roofline.",
+      "at": [
+        869,
+        416.8
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "timothea",
+      "name": "Timothea Wilhelmina Drinkwater",
+      "kind": "person",
+      "house": "cloud-mouse",
+      "dates": "Early 20th c.",
+      "epithet": "Timmie Willie ·…",
+      "aliases": [
+        "Timmie Willie",
+        "Timothea Mouse"
+      ],
+      "era": "gen2-children",
+      "status": "canonical",
+      "major": false,
+      "note": "Daughter of John and Violet (sister to Nora and August) who marries Alex Mouse, moves to Manhattan, and founds the City Mouse branch.",
+      "at": [
+        1147.3,
+        416.8
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "alex-mouse",
+      "name": "Alex Mouse",
+      "kind": "person",
+      "house": "cloud-mouse",
+      "dates": "Early 20th c.",
+      "epithet": "City Mouse Patriarch",
+      "era": "gen2-children",
+      "status": "canonical",
+      "major": false,
+      "note": "Husband of Timothea Wilhelmina Drinkwater and father of George Mouse in the decaying City brownstone.",
+      "at": [
+        1008.2,
+        416.8
+      ],
+      "w": 125.2,
+      "h": 30
+    },
+    {
+      "id": "doc-drinkwater",
+      "name": "Doctor John Storm Drinkwater",
+      "kind": "person",
+      "house": "drinkwater",
+      "dates": "c. 1915 – Late 20th c.",
+      "epithet": "Fabulist & Listener to…",
+      "aliases": [
+        "Doc Drinkwater",
+        "John Drinkwater II",
+        "The Doctor"
+      ],
+      "era": "gen3-mid",
+      "status": "canonical",
+      "major": true,
+      "note": "Son of August Drinkwater and Amy Meadows who understands woodland animal speech, writes children's nature fables (Brother North-Wind's Secret), and fathers Daily Alice and Sophie.",
+      "at": [
+        649.1,
+        573.2
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "alice-dale-mother",
+      "name": "Alice Dale",
+      "kind": "person",
+      "house": "drinkwater",
+      "dates": "Mid-20th c.",
+      "epithet": "Matriarch of the Tall…",
+      "aliases": [
+        "Sophie Dale",
+        "Mother"
+      ],
+      "era": "gen3-mid",
+      "status": "canonical",
+      "major": false,
+      "note": "Tall, shawl-wearing wife of Doctor John Storm Drinkwater and mother of Daily Alice and Sophie (canonically named Sophie Dale / 'Mother', giving her daughters the Dale middle name; listed as 'Alice Dale' in Mythograph…",
+      "at": [
+        818,
+        573.2
+      ],
+      "w": 123.9,
+      "h": 30
+    },
+    {
+      "id": "george-mouse",
+      "name": "George Mouse",
+      "kind": "person",
+      "house": "cloud-mouse",
+      "dates": "Mid–Late 20th c.",
+      "epithet": "City Cousin & Founder…",
+      "era": "gen3-mid",
+      "status": "canonical",
+      "major": true,
+      "note": "Son of Timothea Drinkwater and Alex Mouse; befriends Smoky Barnable in Manhattan, introduces him to Daily Alice, secretly fathers Lilac with cousin Sophie, and founds the urban tenement commune Old Law Farm.",
+      "at": [
+        998,
+        729.6
+      ],
+      "w": 145.9,
+      "h": 30
+    },
+    {
+      "id": "ariel-hawksquill",
+      "name": "Ariel Hawksquill",
+      "kind": "person",
+      "house": "bramble-hawksquill",
+      "dates": "Mid–Late 20th c.",
+      "epithet": "Adept of the Art of…",
+      "aliases": [
+        "The Stork"
+      ],
+      "era": "gen3-mid",
+      "status": "canonical",
+      "major": true,
+      "note": "Granddaughter of Oliver Hawksquill (thus distant kin to Uncle Auberon I); divines President Eigenblick to be Frederick Barbarossa, teaches Auberon II Giordano Bruno's Art of Memory, steals the Least Trumps, and is…",
+      "at": [
+        1287.4,
+        416.8
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "daily-alice",
+      "name": "Daily Alice Drinkwater",
+      "kind": "person",
+      "house": "drinkwater",
+      "dates": "Mid–Late 20th c.",
+      "epithet": "Red-Gold Bride & New…",
+      "aliases": [
+        "Alice Dale Drinkwater",
+        "Alice Barnable"
+      ],
+      "era": "gen4-sisters",
+      "status": "canonical",
+      "major": true,
+      "note": "Elder daughter of Doctor Drinkwater; marries Evan 'Smoky' Barnable at Midsummer, bears Tacey, Lily, Lucy, and Auberon II, inherits Mrs. Underhill's ancient office, and anchors the crossing into the Larger Edgewood.",
+      "at": [
+        458.1,
+        729.6
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "smoky",
+      "name": "Evan \"Smoky\" Barnable",
+      "kind": "person",
+      "house": "barnable",
+      "dates": "Mid–Late 20th c. (d.…",
+      "epithet": "The Prophesied Walker…",
+      "aliases": [
+        "Smoky Barnable",
+        "Evan S. Barnable"
+      ],
+      "era": "gen4-sisters",
+      "status": "canonical",
+      "major": true,
+      "note": "Unassuming City clerk who walks north on foot to marry Daily Alice, teaches at Uncle Auberon's Doric Schoolhouse, repairs Harvey Cloud's Orrery through Endless Winter, and dies peacefully on Edgewood's porch threshold…",
+      "at": [
+        638.1,
+        729.6
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "sophie",
+      "name": "Sophie Drinkwater",
+      "kind": "person",
+      "house": "drinkwater",
+      "dates": "Mid–Late 20th c.",
+      "epithet": "Heir of the Least Trumps",
+      "aliases": [
+        "Sophie Dale Drinkwater"
+      ],
+      "era": "gen4-sisters",
+      "status": "canonical",
+      "major": true,
+      "note": "Daily Alice's intuitive younger sister; bears George Mouse's daughter Lilac, suffers the heartbreak of Lilac's abduction and Changeling swap, inherits Nora Cloud's Least Trumps, and leads the family's Midsummer walk…",
+      "at": [
+        818.1,
+        729.6
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "tacey",
+      "name": "Tacey Barnable",
+      "kind": "person",
+      "house": "barnable",
+      "dates": "Late 20th c.",
+      "epithet": "Eldest of the…",
+      "aliases": [
+        "The Barnable Sisters"
+      ],
+      "era": "gen5-parliament",
+      "status": "canonical",
+      "major": false,
+      "note": "Eldest daughter of Smoky and Daily Alice, forming with Lily and Lucy an almost single three-voiced household oracle at Edgewood.",
+      "at": [
+        659,
+        886
+      ],
+      "w": 103.2,
+      "h": 30
+    },
+    {
+      "id": "lily",
+      "name": "Lily Barnable",
+      "kind": "person",
+      "house": "barnable",
+      "dates": "Late 20th c.",
+      "epithet": "Second of the…",
+      "aliases": [
+        "The Barnable Sisters"
+      ],
+      "era": "gen5-parliament",
+      "status": "canonical",
+      "major": false,
+      "note": "Second daughter of Smoky and Daily Alice who departs Edgewood in the Midsummer exodus.",
+      "at": [
+        356.7,
+        886
+      ],
+      "w": 106,
+      "h": 30
+    },
+    {
+      "id": "lucy",
+      "name": "Lucy Barnable",
+      "kind": "person",
+      "house": "barnable",
+      "dates": "Late 20th c.",
+      "epithet": "Third of the Threefold…",
+      "aliases": [
+        "The Barnable Sisters"
+      ],
+      "era": "gen5-parliament",
+      "status": "canonical",
+      "major": false,
+      "note": "Third daughter of Smoky and Daily Alice completing the triadic chorus of sisters.",
+      "at": [
+        508.6,
+        886
+      ],
+      "w": 129.7,
+      "h": 30
+    },
+    {
+      "id": "auberon-ii",
+      "name": "Auberon Barnable",
+      "kind": "person",
+      "house": "barnable",
+      "dates": "Late 20th c.",
+      "epithet": "Auberon II ·…",
+      "aliases": [
+        "Auberon II"
+      ],
+      "era": "gen5-parliament",
+      "status": "canonical",
+      "major": true,
+      "note": "Son of Smoky and Daily Alice; leaves Edgewood for Manhattan's Old Law Farm, falls in love with Sylvie, writes TV soap opera A World Elsewhere, survives Bowery alcoholism via Ariel's Art of Memory lessons, and weds…",
+      "at": [
+        794.5,
+        886
+      ],
+      "w": 99.7,
+      "h": 30
+    },
+    {
+      "id": "sylvie",
+      "name": "Sylvie",
+      "kind": "person",
+      "house": "barnable",
+      "dates": "Late 20th c.",
+      "epithet": "Uptown Muse &…",
+      "era": "gen5-parliament",
+      "status": "canonical",
+      "major": true,
+      "note": "Vivacious Puerto Rican woman from uptown Manhattan and sister of Bruno who tends Old Law Farm, collaborates with Auberon II, vanishes into Faerie, and returns for their Midsummer wedding and crossing.",
+      "at": [
+        933.7,
+        886
+      ],
+      "w": 110.8,
+      "h": 30
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "kind": "person",
+      "house": "barnable",
+      "dates": "Late 20th c.",
+      "epithet": "Quiet Brother of Sylvie",
+      "era": "gen5-parliament",
+      "status": "canonical",
+      "major": false,
+      "note": "Sylvie's brother (paired with her in homage to Lewis Carroll's Sylvie and Bruno) who journeys north to join the Midsummer crossing into Faerie.",
+      "at": [
+        581.5,
+        104
+      ],
+      "w": 129.4,
+      "h": 30
+    },
+    {
+      "id": "lilac",
+      "name": "Lilac",
+      "kind": "person",
+      "house": "drinkwater",
+      "dates": "Late 20th c.",
+      "epithet": "Stolen Child & Queen…",
+      "aliases": [
+        "Queen of the Fairies'…"
+      ],
+      "era": "gen5-parliament",
+      "status": "canonical",
+      "major": true,
+      "note": "Biological daughter of Sophie Drinkwater and cousin George Mouse stolen as an infant by Faerie and swapped for a Changeling; walks barefoot through Endless Winter snow to convene the Midsummer Fairies' Parliament.",
+      "at": [
+        1087.7,
+        886
+      ],
+      "w": 129.2,
+      "h": 30
+    },
+    {
+      "id": "changeling",
+      "name": "The Changeling",
+      "kind": "paradox",
+      "house": "faerie",
+      "dates": "Book Three – Book Six",
+      "epithet": "Faerie Substitute in…",
+      "era": "gen5-parliament",
+      "status": "canonical",
+      "major": false,
+      "note": "Uncanny fairy stock left in Edgewood's Nursery in place of stolen baby Lilac, troubling the household with eerie stillness.",
+      "at": [
+        1046.3,
+        104
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "mrs-underhill",
+      "name": "Mrs. Underhill",
+      "kind": "god",
+      "house": "faerie",
+      "dates": "Timeless",
+      "epithet": "Ancient…",
+      "era": "gen1-founders",
+      "status": "canonical",
+      "major": false,
+      "note": "Tiny ancient fairy woman dwelling beneath the Oak and Thorn knoll who receives honeymooner Smoky and later passes her threshold-keeping office to Daily Alice.",
+      "at": [
+        899.7,
+        104
+      ],
+      "w": 79.1,
+      "h": 30
+    },
+    {
+      "id": "eigenblick",
+      "name": "Russell Eigenblick (Barbarossa)",
+      "kind": "paradox",
+      "house": "faerie",
+      "dates": "1122–1190 & Awakened…",
+      "epithet": "Emperor Frederick…",
+      "aliases": [
+        "Frederick Barbarossa",
+        "President Eigenblick"
+      ],
+      "era": "gen4-sisters",
+      "status": "canonical",
+      "major": true,
+      "note": "Medieval Holy Roman Emperor awakened from 800-year subterranean sleep to seize the U.S. Presidency amid Endless Winter; touching the stolen Least Trumps snaps him instantaneously back beneath Kyffhäuser Mountain.",
+      "at": [
+        753.2,
+        104
+      ],
+      "w": 146,
+      "h": 30
+    }
+  ],
+  "unions": [
+    {
+      "partners": [
+        "oliver-hawksquill",
+        "violet-bramble"
+      ],
+      "at": [
+        818.9,
+        260.4
+      ],
+      "kind": "secret",
+      "certainty": "canonical",
+      "dates": "c. 1893 (England)",
+      "label": "Premarital English…",
+      "children": [
+        "uncle-auberon"
+      ]
+    },
+    {
+      "partners": [
+        "john-drinkwater",
+        "violet-bramble"
+      ],
+      "at": [
+        639.8,
+        260.4
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "dates": "1894 – 1920s",
+      "label": "Founders of Edgewood",
+      "children": [
+        "august-drinkwater",
+        "nora-cloud",
+        "timothea"
+      ]
+    },
+    {
+      "partners": [
+        "august-drinkwater",
+        "amy-meadows"
+      ],
+      "at": [
+        378.7,
+        416.8
+      ],
+      "kind": "liaison",
+      "certainty": "canonical",
+      "dates": "1910s",
+      "label": "Kingfisher-Charmed…",
+      "children": [
+        "doc-drinkwater"
+      ]
+    },
+    {
+      "partners": [
+        "harvey-cloud",
+        "nora-cloud"
+      ],
+      "at": [
+        799,
+        416.8
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "dates": "1920s",
+      "label": "Engineer & Oracle"
+    },
+    {
+      "partners": [
+        "alex-mouse",
+        "timothea"
+      ],
+      "at": [
+        1077.8,
+        416.8
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "dates": "Early 20th c.",
+      "label": "City Mouse Union",
+      "children": [
+        "george-mouse"
+      ]
+    },
+    {
+      "partners": [
+        "doc-drinkwater",
+        "alice-dale-mother"
+      ],
+      "at": [
+        733.6,
+        573.2
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "dates": "Mid-20th c.",
+      "label": "Parents of Daily Alice…",
+      "children": [
+        "daily-alice",
+        "sophie"
+      ]
+    },
+    {
+      "partners": [
+        "smoky",
+        "daily-alice"
+      ],
+      "at": [
+        548.1,
+        729.6
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "dates": "Midsummer (Book One…",
+      "label": "Prophesied Midsummer…",
+      "children": [
+        "tacey",
+        "lily",
+        "lucy",
+        "auberon-ii"
+      ]
+    },
+    {
+      "partners": [
+        "george-mouse",
+        "sophie"
+      ],
+      "at": [
+        908.1,
+        729.6
+      ],
+      "kind": "secret",
+      "certainty": "canonical",
+      "dates": "Book Three (Cousin…",
+      "label": "Secret Cousin Union…",
+      "children": [
+        "lilac"
+      ]
+    },
+    {
+      "partners": [
+        "auberon-ii",
+        "sylvie"
+      ],
+      "at": [
+        864.1,
+        886
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "dates": "Midsummer Finale…",
+      "label": "Midsummer…"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dr-bramble",
+      "to": "violet-bramble",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "father of",
+      "note": "English mystic lecturer and father of Violet."
+    },
+    {
+      "from": "oliver-hawksquill",
+      "to": "uncle-auberon",
+      "kind": "secret-parent",
+      "certainty": "canonical",
+      "label": "biological father",
+      "note": "Violet was already pregnant by Oliver before marrying John Drinkwater."
+    },
+    {
+      "from": "oliver-hawksquill",
+      "to": "ariel-hawksquill",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "grandfather of",
+      "note": "Occult lineage linking Oliver Hawksquill to Art-of-Memory mage Ariel Hawksquill."
+    },
+    {
+      "from": "john-drinkwater",
+      "to": "uncle-auberon",
+      "kind": "adoptive",
+      "certainty": "canonical",
+      "label": "adoptive father",
+      "note": "John knowingly raises Violet's firstborn son as a Drinkwater."
+    },
+    {
+      "from": "august-drinkwater",
+      "to": "marge-juniper",
+      "kind": "liaison",
+      "certainty": "canonical",
+      "label": "cursed courtship &…",
+      "note": "Marge's return to Grandfather Trout's pond ends August's penance in Book Six.",
+      "curve": 26
+    },
+    {
+      "from": "nora-cloud",
+      "to": "sophie",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "Least Trumps mentor",
+      "note": "Great-Aunt Nora trains Sophie and wills her the Least Trumps."
+    },
+    {
+      "from": "mrs-underhill",
+      "to": "daily-alice",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "passes Threshold-Keeper…",
+      "note": "Daily Alice inherits Mrs. Underhill's ancient fairy office in Book Five."
+    },
+    {
+      "from": "george-mouse",
+      "to": "lilac",
+      "kind": "secret-parent",
+      "certainty": "canonical",
+      "label": "biological father",
+      "note": "True father of Lilac despite family rumors suspecting Smoky."
+    },
+    {
+      "from": "smoky",
+      "to": "lilac",
+      "kind": "secret-parent",
+      "certainty": "false-belief",
+      "label": "rumored / false-belief…",
+      "note": "Household rumor initially misattributed Sophie's pregnancy to Smoky rather than George Mouse."
+    },
+    {
+      "from": "lilac",
+      "to": "changeling",
+      "kind": "identity",
+      "certainty": "canonical",
+      "label": "fairy changeling swap",
+      "note": "Faeries abduct infant Lilac into Fairyland and leave The Changeling in her Edgewood crib.",
+      "curve": -84
+    },
+    {
+      "from": "ariel-hawksquill",
+      "to": "auberon-ii",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "Art of Memory mentor",
+      "note": "Rescues Auberon from Bowery despair and teaches him Giordano Bruno's mnemonic palaces in John Drinkwater's Private Park."
+    },
+    {
+      "from": "ariel-hawksquill",
+      "to": "eigenblick",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "diviner & chief advisor",
+      "note": "Uncovers Eigenblick's identity as Barbarossa before defecting with Sophie's cards.",
+      "curve": -84
+    },
+    {
+      "from": "sylvie",
+      "to": "bruno",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "elder sister of",
+      "note": "Uptown Manhattan siblings echoing Lewis Carroll's Sylvie and Bruno.",
+      "curve": -84
+    }
+  ],
+  "note": "Little, Big IS the quintessential five-generation literary fantasy genealogy. The entire novel—subtitled 'or, The Fairies' Parliament'—is structured as a Victorian family chronicle turned infundibular myth: five generations of Drinkwaters, Brambles, Clouds, Mice, Barnables, and Hawksquills bound by prophecy ('The Tale') to Edgewood and Faerie. Every central plot mystery is genealogical: Violet Bramble's premarital…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Little,_Big",
+    "https://en.wikipedia.org/wiki/John_Crowley",
+    "https://www.littlebig25.com/",
+    "https://watershade.net/wmcclain/little_big.html",
+    "https://sf-encyclopedia.com/entry/crowley_john",
+    "https://tvtropes.org/pmwiki/pmwiki.php/Literature/LittleBigOrTheFairiesParliament"
+  ]
+}

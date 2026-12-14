@@ -1,0 +1,277 @@
+{
+  "chart": "timeline",
+  "calendar": "Relative to Rifting Day (Fifth Season Year 1-3) and…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 160.5,
+        "label": "~40,000 Years…",
+        "sublabel": "Ancient Syl…",
+        "major": true
+      },
+      {
+        "x": 360.1,
+        "label": "~2,700 Years…",
+        "sublabel": "Sanzed…",
+        "major": true
+      },
+      {
+        "x": 559.6,
+        "label": "~32-22 Years…",
+        "sublabel": "Damaya's…",
+        "major": true
+      },
+      {
+        "x": 806.6,
+        "label": "~12-10 Years…",
+        "sublabel": "Syenite's…",
+        "major": true
+      },
+      {
+        "x": 1148.6,
+        "label": "Rifting Day ->…",
+        "sublabel": "The Final Fifth…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "syl-anagist",
+      "label": "Ancient Syl Anagist & The…",
+      "dates": "~40,000 Years Before…",
+      "xLeft": 40,
+      "xRight": 281,
+      "kind": "apocalypse"
+    },
+    {
+      "id": "sanzed-imperial",
+      "label": "Sanzed Equatorial Empire &…",
+      "dates": "~2,700 Years Before…",
+      "xLeft": 287,
+      "xRight": 433.1,
+      "kind": "era"
+    },
+    {
+      "id": "damaya-childhood",
+      "label": "Damaya's Childhood (Braid…",
+      "dates": "~32-22 Years Before…",
+      "xLeft": 439.1,
+      "xRight": 680.1,
+      "kind": "era"
+    },
+    {
+      "id": "syenite-fulcrum",
+      "label": "Syenite's Mission & Meov…",
+      "dates": "~12-10 Years Before…",
+      "xLeft": 686.1,
+      "xRight": 927.1,
+      "kind": "era"
+    },
+    {
+      "id": "fifth-season-present",
+      "label": "The Final Fifth Season…",
+      "dates": "Rifting Day -> Year 3…",
+      "xLeft": 933.1,
+      "xRight": 1364,
+      "kind": "era"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "deep-time",
+      "label": "Syl Anagist & Deep Stillness…",
+      "sublabel": "deep_past time",
+      "yTop": 170,
+      "yBottom": 347.5,
+      "kind": "thread",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "braid-past",
+      "label": "Past Braid: Damaya ->…",
+      "sublabel": "braided_flashback time",
+      "yTop": 357.5,
+      "yBottom": 535,
+      "kind": "thread",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "essun-present",
+      "label": "Fifth Season Present: Essun…",
+      "sublabel": "forward time",
+      "yTop": 545,
+      "yBottom": 722.5,
+      "kind": "thread",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "nassun-present",
+      "label": "Fifth Season Present: Nassun…",
+      "sublabel": "forward time",
+      "yTop": 732.5,
+      "yBottom": 910,
+      "kind": "thread",
+      "tint": "#7b4397"
+    }
+  ],
+  "events": [
+    {
+      "id": "be-shattering",
+      "name": "Rebellion of Kelenli & Houwha: The…",
+      "at": [
+        160.5,
+        265.9
+      ],
+      "date": "~40,000 Years Pre-Rifting",
+      "era": "syl-anagist",
+      "track": "deep-time",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Rebellion of Kelenli & Houwha: The Shattering of the Moon — Discovering Syl Anagist's parasitic exploitation of the Niess and the Earth, Kelenli, Houwha, Remwha, and Gaewha subvert the Plutonic Engine — flinging the Moon out of orbit,…"
+    },
+    {
+      "id": "be-damaya-fulcrum",
+      "name": "Damaya Taken to Yumenes Fulcrum &…",
+      "at": [
+        559.6,
+        453.4
+      ],
+      "date": "~32-22 Years Pre-Rifting",
+      "era": "damaya-childhood",
+      "track": "braid-past",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Damaya Taken to Yumenes Fulcrum & Crystal Shaft with Binof — Surrendered by her Palela parents to Guardian Schaffa, Damaya endures brutal conditioning under Berna, explores a forbidden Deadciv shaft with young Binof (future Tonkee), and…"
+    },
+    {
+      "id": "be-syenite-meov",
+      "name": "Allia Mission, Garnet Obelisk &…",
+      "at": [
+        806.6,
+        453.4
+      ],
+      "date": "~12-10 Years Pre-Rifting",
+      "era": "syenite-fulcrum",
+      "track": "braid-past",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Allia Mission, Garnet Obelisk & Fall of Meov — Paired with Alabaster by Feldspar, Syenite uncovers node-station horrors, triggers the garnet obelisk destroying Allia, flees with Antimony to Meov's triad with Innon, bears Corundum, and…"
+    },
+    {
+      "id": "be-rifting-day",
+      "name": "Rifting Day: Alabaster Breaks the…",
+      "at": [
+        967.1,
+        616
+      ],
+      "date": "Fifth Season · Year 1,…",
+      "era": "fifth-season-present",
+      "track": "essun-present",
+      "kind": "death",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Rifting Day: Alabaster Breaks the Stillness & Jija Murders Uche — Alabaster shatters Yumenes to cleave the Great Rift; on the same morning in Tirimo, Jija beats Uche to death and abducts Nassun south, launching Essun's trek with Hoa and…"
+    },
+    {
+      "id": "be-corepoint-climax",
+      "name": "Corepoint Duel, Restoration of the…",
+      "at": [
+        1330,
+        672.8
+      ],
+      "date": "Fifth Season · Year 3…",
+      "era": "fifth-season-present",
+      "track": "essun-present",
+      "kind": "birth",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Corepoint Duel, Restoration of the Moon & Essun's Rebirth — Essun's party (Hoa, Lerna, Tonkee, Hjarka) and Nassun's party (Schaffa, Steel) cross the Earth's mantle to antipodal Corepoint; Lerna dies, Essun yields her life into full…"
+    },
+    {
+      "id": "be-obelisk-gate-found-moon",
+      "name": "Siege of Castrima (Obelisk Gate) &…",
+      "at": [
+        1148.6,
+        828.4
+      ],
+      "date": "Fifth Season · Years 1-2",
+      "era": "fifth-season-present",
+      "track": "nassun-present",
+      "kind": "battle",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Siege of Castrima (Obelisk Gate) & Nassun at Found Moon — While Alabaster trains Essun to activate the Obelisk Gate against Rennanis's raiders (turning Essun's arm to stone as Alabaster petrifies), Nassun bonds with fractured Schaffa at…"
+    }
+  ],
+  "links": [
+    {
+      "from": "be-shattering",
+      "to": "be-corepoint-climax",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Resolved 40,000 years…"
+    },
+    {
+      "from": "be-damaya-fulcrum",
+      "to": "be-rifting-day",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Revealed at the close of…"
+    },
+    {
+      "from": "be-syenite-meov",
+      "to": "be-rifting-day",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Revealed to be Essun's…"
+    },
+    {
+      "from": "be-obelisk-gate-found-moon",
+      "to": "be-rifting-day",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Parallel Year 1-2 tracks…"
+    },
+    {
+      "from": "be-corepoint-climax",
+      "to": "be-shattering",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Closes the 40,000-year…"
+    }
+  ],
+  "note": "Chronological structure of The Broken Earth (Relative to Rifting Day (Fifth Season Year 1-3) and…). Temporal mechanics: braided_deep_time.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Broken_Earth",
+    "https://en.wikipedia.org/wiki/The_Fifth_Season_(novel)",
+    "https://en.wikipedia.org/wiki/The_Obelisk_Gate",
+    "https://en.wikipedia.org/wiki/The_Stone_Sky",
+    "https://thebrokenearth.fandom.com/wiki/The_Stillness",
+    "https://nkjemisin.com/"
+  ]
+}

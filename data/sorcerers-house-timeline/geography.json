@@ -1,0 +1,147 @@
+{
+  "chart": "timeline",
+  "calendar": "Epistolary sequence (Letters I-LXV) across Spring,…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 276.4,
+        "label": "Before Letter I",
+        "sublabel": "Pre-History:…",
+        "major": true
+      },
+      {
+        "x": 941.4,
+        "label": "Spring to Autumn",
+        "sublabel": "Letters I-LXV:…",
+        "major": true,
+        "break": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "pre-letters",
+      "label": "Pre-History: Black House &…",
+      "dates": "Before Letter I",
+      "xLeft": 40,
+      "xRight": 512.8,
+      "kind": "mythic"
+    },
+    {
+      "id": "letters-spring-autumn",
+      "label": "Letters I-LXV:…",
+      "dates": "Spring to Autumn",
+      "xLeft": 518.8,
+      "xRight": 1364,
+      "kind": "era"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "epistolary-letters",
+      "label": "Epistolary Sequence (Letters…",
+      "sublabel": "forward time",
+      "yTop": 170,
+      "yBottom": 535,
+      "kind": "thread",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "hidden-events",
+      "label": "Supernatural & Concealed…",
+      "sublabel": "forward time",
+      "yTop": 545,
+      "yBottom": 910,
+      "kind": "thread",
+      "tint": "#9c3543"
+    }
+  ],
+  "events": [
+    {
+      "id": "sh-pre-deed",
+      "name": "Zwart Black Enchants Black House &…",
+      "at": [
+        276.4,
+        742.1
+      ],
+      "date": "Before Letter I",
+      "era": "pre-letters",
+      "track": "hidden-events",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Zwart Black Enchants Black House & Bax Serves Prison Term — Sorcerer Zwart Black hides the triannulus and portals inside Black House; meanwhile Bax goes to prison amid his bitter feud with twin George over Millie."
+    },
+    {
+      "id": "sh-arrival-deed",
+      "name": "Parole, Squatting in Black House &…",
+      "at": [
+        552.8,
+        316
+      ],
+      "date": "Letters I-X (Spring)",
+      "era": "letters-spring-autumn",
+      "track": "epistolary-letters",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Parole, Squatting in Black House & Retroactive Deed — Paroled Bax arrives in Medicine Man, receives the inexplicable deed via Doris Griffin and Martha Murrey, discovers cash filling a mattress, and draws Officer Kate Finn's scrutiny."
+    },
+    {
+      "id": "sh-summer-supernatural",
+      "name": "Nicholas, Facefox Winker, Twin…",
+      "at": [
+        941.4,
+        432.8
+      ],
+      "date": "Letters XI-XL (Summer)",
+      "era": "letters-spring-autumn",
+      "track": "epistolary-letters",
+      "kind": "milestone",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Nicholas, Facefox Winker, Twin Apprentices & Secret Letters to Millie — Nicholas the Butler and Toby arrive; Bax encounters ghost Ted Griffin, facefox Winker Inari, and twin apprentices Emlyn & Ieuan hunting the triannulus while…"
+    },
+    {
+      "id": "sh-autumn-siege",
+      "name": "Werewolf Hunt, George's Arrival &…",
+      "at": [
+        1330,
+        374.4
+      ],
+      "date": "Letters XLI-LXV (Autumn)",
+      "era": "letters-spring-autumn",
+      "track": "epistolary-letters",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Werewolf Hunt, George's Arrival & Midnight Siege at Black House — Marsh werewolf Lupine and Goldwurm's subterranean forces close in; George travels to Medicine Man and teams with Doris to lock Nicholas in the cellar vaults during the…"
+    }
+  ],
+  "note": "Chronological structure of The Sorcerer's House (Epistolary sequence (Letters I-LXV) across Spring,…). Temporal mechanics: epistolary_dual.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Sorcerer%27s_House",
+    "https://en.wikipedia.org/wiki/Gene_Wolfe",
+    "https://sf-encyclopedia.com/entry/wolfe_gene",
+    "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=Main.TheSorcerersHouse",
+    "https://www.wolfewiki.com/",
+    "https://www.goodreads.com/book/show/6783065-the-sorcerer-s-house"
+  ]
+}

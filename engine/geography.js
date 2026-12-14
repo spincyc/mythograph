@@ -48,8 +48,14 @@ function geometry(spec, file, origin = file, options = {}) {
   const geoOwner = typeof spec.geography === "string" ? at : file;
   const chart = g?.chart ?? "land",
     stars = chart === "stars",
-    elevation = chart === "elevation";
-  expect(stars || elevation || chart === "land", at + ".chart", "expected land, stars or elevation");
+    elevation = chart === "elevation",
+    genealogy = chart === "genealogy",
+    timeline = chart === "timeline";
+  expect(
+    stars || elevation || genealogy || timeline || chart === "land",
+    at + ".chart",
+    "expected land, stars, elevation, genealogy or timeline",
+  );
   const allowed = stars
     ? ["core", "arms", "scale", "lanes", "orbits", "belts", "bodies"]
     : elevation
@@ -68,7 +74,11 @@ function geometry(spec, file, origin = file, options = {}) {
           "levels",
           "allLevels",
         ]
-      : ["compass", "cartouche", "boundaries", "panels", "ships", "symbolScale", "climate", "scale", "survey"];
+      : genealogy
+        ? ["cartouche", "panels", "bands", "houses", "nodes", "unions", "edges", "annotations"]
+        : timeline
+          ? ["cartouche", "panels", "calendar", "axis", "eras", "tracks", "spans", "events", "links", "annotations"]
+          : ["compass", "cartouche", "boundaries", "panels", "ships", "symbolScale", "climate", "scale", "survey"];
   record(g, at, ["chart", "sources", "note", "allEstimated", ...allowed]);
   if (Object.hasOwn(spec, "allLevels")) {
     expect(elevation, origin + ".allLevels", "allLevels can only appear on an elevation chart");
@@ -204,7 +214,7 @@ function geometry(spec, file, origin = file, options = {}) {
   if (Object.hasOwn(g, "horizon")) {
     geography.horizon = number(g.horizon, at + ".horizon", 0, HEIGHT);
   }
-  if (Object.hasOwn(g, "axis")) {
+  if (elevation && Object.hasOwn(g, "axis")) {
     const loc = at + ".axis";
     record(g.axis, loc, ["x", "top", "bottom", "label", "ticks"]);
     const ax = number(g.axis.x, loc + ".x", 10, WIDTH - 10);
@@ -224,6 +234,476 @@ function geometry(spec, file, origin = file, options = {}) {
       ticks,
       ...(g.axis.label !== undefined ? { label: string(g.axis.label, loc + ".label") } : {}),
     };
+  }
+  function parseAnnotations(arr, loc) {
+    const annKinds = ["note", "paradox", "warning", "era"];
+    return list(arr, loc).map((item, i) => {
+      const aLoc = loc + "[" + i + "]";
+      record(item, aLoc, ["at", "text", "title", "kind", "width", "minZoom"]);
+      const kind = item.kind === undefined ? "note" : string(item.kind, aLoc + ".kind");
+      expect(annKinds.includes(kind), aLoc + ".kind", "invalid annotation kind " + kind);
+      const minZoom = item.minZoom === undefined ? 1 : number(item.minZoom, aLoc + ".minZoom", 1, 16);
+      return {
+        at: vertex(item.at, aLoc + ".at"),
+        text: string(item.text, aLoc + ".text"),
+        ...(item.title !== undefined ? { title: string(item.title, aLoc + ".title") } : {}),
+        kind,
+        ...(item.width !== undefined ? { width: number(item.width, aLoc + ".width", 60, 600) } : {}),
+        ...(minZoom !== 1 ? { minZoom } : {}),
+      };
+    });
+  }
+  if (genealogy) {
+    const bandKinds = ["world", "house", "era", "realm", "generation", "program"];
+    const nodeKinds = ["person", "god", "composite", "clone", "ai", "lineage", "paradox", "animal", "artifact"];
+    const nodeStatuses = ["canonical", "inferred", "disputed", "erased"];
+    const unionKinds = ["marriage", "liaison", "breeding", "secret", "incest", "crossworld"];
+    const edgeKinds = [
+      "parent",
+      "adoptive",
+      "foster",
+      "marriage",
+      "liaison",
+      "secret-parent",
+      "eugenics",
+      "clone",
+      "composite",
+      "possession",
+      "reincarnation",
+      "identity",
+      "time-loop",
+      "bootstrap",
+      "world-split",
+      "divine",
+      "creation",
+      "mentorship",
+    ];
+    const certainties = ["canonical", "inferred", "disputed", "false-belief"];
+    const houseIds = new Set();
+    if (Object.hasOwn(g, "houses")) {
+      geography.houses = list(g.houses, at + ".houses").map((item, i) => {
+        const loc = at + ".houses[" + i + "]";
+        record(item, loc, ["id", "name", "color", "badge", "note"]);
+        const id = string(item.id, loc + ".id");
+        expect(!houseIds.has(id), loc + ".id", "duplicate house id " + id);
+        houseIds.add(id);
+        return {
+          id,
+          name: string(item.name, loc + ".name"),
+          ...(item.color !== undefined ? { color: color(item.color, loc + ".color") } : {}),
+          ...(item.badge !== undefined ? { badge: string(item.badge, loc + ".badge") } : {}),
+          ...(item.note !== undefined ? { note: string(item.note, loc + ".note") } : {}),
+        };
+      });
+    }
+    if (Object.hasOwn(g, "bands")) {
+      geography.bands = list(g.bands, at + ".bands").map((item, i) => {
+        const loc = at + ".bands[" + i + "]";
+        record(item, loc, ["id", "label", "x", "y", "w", "h", "left", "right", "top", "bottom", "kind", "tint"]);
+        const left =
+          item.left !== undefined
+            ? number(item.left, loc + ".left", 0, WIDTH - 1)
+            : item.x !== undefined
+              ? number(item.x, loc + ".x", 0, WIDTH - 1)
+              : 14;
+        const right =
+          item.right !== undefined
+            ? number(item.right, loc + ".right", left + 1, WIDTH)
+            : item.w !== undefined
+              ? number(left + number(item.w, loc + ".w", 1, WIDTH - left), loc + ".w", left + 1, WIDTH)
+              : WIDTH - 14;
+        const top =
+          item.top !== undefined
+            ? number(item.top, loc + ".top", 0, HEIGHT - 1)
+            : item.y !== undefined
+              ? number(item.y, loc + ".y", 0, HEIGHT - 1)
+              : 14;
+        const bottom =
+          item.bottom !== undefined
+            ? number(item.bottom, loc + ".bottom", top + 1, HEIGHT)
+            : item.h !== undefined
+              ? number(top + number(item.h, loc + ".h", 1, HEIGHT - top), loc + ".h", top + 1, HEIGHT)
+              : HEIGHT - 14;
+        const kind = item.kind === undefined ? "house" : string(item.kind, loc + ".kind");
+        expect(bandKinds.includes(kind), loc + ".kind", "invalid band kind " + kind);
+        return {
+          ...(item.id !== undefined ? { id: string(item.id, loc + ".id") } : {}),
+          label: string(item.label, loc + ".label"),
+          left,
+          right,
+          top,
+          bottom,
+          kind,
+          ...(item.tint !== undefined ? { tint: color(item.tint, loc + ".tint") } : {}),
+        };
+      });
+    }
+    const nodeIds = new Set();
+    const nodeCoords = new Map();
+    geography.nodes = list(g.nodes ?? [], at + ".nodes").map((item, i) => {
+      const loc = at + ".nodes[" + i + "]";
+      record(item, loc, [
+        "id",
+        "name",
+        "at",
+        "kind",
+        "house",
+        "world",
+        "dates",
+        "epithet",
+        "aliases",
+        "era",
+        "status",
+        "major",
+        "minZoom",
+        "w",
+        "h",
+        "note",
+        "refs",
+      ]);
+      const id = string(item.id, loc + ".id");
+      expect(!nodeIds.has(id), loc + ".id", "duplicate node id " + id);
+      nodeIds.add(id);
+      const pt = vertex(item.at, loc + ".at");
+      nodeCoords.set(id, pt);
+      const kind = item.kind === undefined ? "person" : string(item.kind, loc + ".kind");
+      expect(nodeKinds.includes(kind), loc + ".kind", "invalid node kind " + kind);
+      const status = item.status === undefined ? "canonical" : string(item.status, loc + ".status");
+      expect(nodeStatuses.includes(status), loc + ".status", "invalid node status " + status);
+      if (item.house !== undefined && houseIds.size) {
+        expect(houseIds.has(string(item.house, loc + ".house")), loc + ".house", "unknown house " + item.house);
+      }
+      const minZoom = item.minZoom === undefined ? 1 : number(item.minZoom, loc + ".minZoom", 1, 16);
+      const aliases =
+        item.aliases !== undefined
+          ? list(item.aliases, loc + ".aliases").map((a, j) => string(a, loc + ".aliases[" + j + "]"))
+          : undefined;
+      const refs =
+        item.refs !== undefined
+          ? list(item.refs, loc + ".refs").map((r, j) => {
+              expect(
+                Number.isInteger(r) && r >= 0 && r < geography.sources.length,
+                loc + ".refs[" + j + "]",
+                "bad geography source index " + r,
+              );
+              return r;
+            })
+          : undefined;
+      return {
+        id,
+        name: string(item.name, loc + ".name"),
+        at: pt,
+        kind,
+        status,
+        ...(item.house !== undefined ? { house: string(item.house, loc + ".house") } : {}),
+        ...(item.world !== undefined ? { world: string(item.world, loc + ".world") } : {}),
+        ...(item.dates !== undefined ? { dates: string(item.dates, loc + ".dates") } : {}),
+        ...(item.epithet !== undefined ? { epithet: string(item.epithet, loc + ".epithet") } : {}),
+        ...(aliases && aliases.length ? { aliases } : {}),
+        ...(item.era !== undefined ? { era: string(item.era, loc + ".era") } : {}),
+        ...(item.major ? { major: boolean(item.major, loc + ".major") } : {}),
+        ...(minZoom !== 1 ? { minZoom } : {}),
+        ...(item.w !== undefined ? { w: number(item.w, loc + ".w", 48, 320) } : {}),
+        ...(item.h !== undefined ? { h: number(item.h, loc + ".h", 20, 120) } : {}),
+        ...(item.note !== undefined ? { note: string(item.note, loc + ".note") } : {}),
+        ...(refs && refs.length ? { refs } : {}),
+      };
+    });
+    if (Object.hasOwn(g, "unions")) {
+      geography.unions = list(g.unions, at + ".unions").map((item, i) => {
+        const loc = at + ".unions[" + i + "]";
+        record(item, loc, ["id", "partners", "at", "kind", "dates", "label", "children", "certainty", "note"]);
+        const partners = list(item.partners, loc + ".partners", 2).map((pid, j) => {
+          const s = string(pid, loc + ".partners[" + j + "]");
+          expect(nodeIds.has(s), loc + ".partners[" + j + "]", "unknown partner node " + s);
+          return s;
+        });
+        const kind = item.kind === undefined ? "marriage" : string(item.kind, loc + ".kind");
+        expect(unionKinds.includes(kind), loc + ".kind", "invalid union kind " + kind);
+        const certainty = item.certainty === undefined ? "canonical" : string(item.certainty, loc + ".certainty");
+        expect(certainties.includes(certainty), loc + ".certainty", "invalid certainty " + certainty);
+        const children =
+          item.children !== undefined
+            ? list(item.children, loc + ".children").map((cid, j) => {
+                const s = string(cid, loc + ".children[" + j + "]");
+                expect(nodeIds.has(s), loc + ".children[" + j + "]", "unknown child node " + s);
+                return s;
+              })
+            : [];
+        let atPt;
+        if (Object.hasOwn(item, "at")) {
+          atPt = vertex(item.at, loc + ".at");
+        } else {
+          let sx = 0,
+            sy = 0;
+          for (const pid of partners) {
+            const p = nodeCoords.get(pid);
+            sx += p[0];
+            sy += p[1];
+          }
+          atPt = [Math.round((sx / partners.length) * 10) / 10, Math.round((sy / partners.length) * 10) / 10];
+        }
+        return {
+          ...(item.id !== undefined ? { id: string(item.id, loc + ".id") } : {}),
+          partners,
+          at: atPt,
+          kind,
+          certainty,
+          ...(item.dates !== undefined ? { dates: string(item.dates, loc + ".dates") } : {}),
+          ...(item.label !== undefined ? { label: string(item.label, loc + ".label") } : {}),
+          ...(children.length ? { children } : {}),
+          ...(item.note !== undefined ? { note: string(item.note, loc + ".note") } : {}),
+        };
+      });
+    }
+    if (Object.hasOwn(g, "edges")) {
+      geography.edges = list(g.edges, at + ".edges").map((item, i) => {
+        const loc = at + ".edges[" + i + "]";
+        record(item, loc, ["from", "to", "kind", "label", "via", "certainty", "curve", "minZoom", "note"]);
+        const from = string(item.from, loc + ".from");
+        const to = string(item.to, loc + ".to");
+        expect(nodeIds.has(from), loc + ".from", "unknown node " + from);
+        expect(nodeIds.has(to), loc + ".to", "unknown node " + to);
+        const kind = item.kind === undefined ? "parent" : string(item.kind, loc + ".kind");
+        expect(edgeKinds.includes(kind), loc + ".kind", "invalid edge kind " + kind);
+        const certainty = item.certainty === undefined ? "canonical" : string(item.certainty, loc + ".certainty");
+        expect(certainties.includes(certainty), loc + ".certainty", "invalid certainty " + certainty);
+        const minZoom = item.minZoom === undefined ? 1 : number(item.minZoom, loc + ".minZoom", 1, 16);
+        return {
+          from,
+          to,
+          kind,
+          certainty,
+          ...(item.label !== undefined ? { label: string(item.label, loc + ".label") } : {}),
+          ...(item.via !== undefined ? { via: line(item.via, loc + ".via", 1, false) } : {}),
+          ...(item.curve !== undefined ? { curve: number(item.curve, loc + ".curve", -400, 400) } : {}),
+          ...(minZoom !== 1 ? { minZoom } : {}),
+          ...(item.note !== undefined ? { note: string(item.note, loc + ".note") } : {}),
+        };
+      });
+    }
+    if (Object.hasOwn(g, "annotations")) {
+      geography.annotations = parseAnnotations(g.annotations, at + ".annotations");
+    }
+  }
+  if (timeline) {
+    const eraKinds = ["era", "cycle", "epoch", "apocalypse", "dilation", "mythic"];
+    const trackKinds = ["world", "thread", "faction", "realm", "personal"];
+    const spanKinds = ["reign", "war", "voyage", "hibernation", "lifespan", "era", "cycle"];
+    const eventKinds = [
+      "milestone",
+      "apocalypse",
+      "birth",
+      "death",
+      "jump",
+      "convergence",
+      "divergence",
+      "battle",
+      "discovery",
+      "revelation",
+      "paradox",
+    ];
+    const linkKinds = [
+      "causal",
+      "time-jump",
+      "time-loop",
+      "world-hop",
+      "divergence",
+      "convergence",
+      "retrograde",
+      "hibernation",
+      "bootstrap",
+      "foreshadow",
+    ];
+    const certainties = ["canonical", "inferred", "disputed"];
+    if (Object.hasOwn(g, "calendar")) {
+      geography.calendar = string(g.calendar, at + ".calendar");
+    }
+    if (Object.hasOwn(g, "axis")) {
+      const loc = at + ".axis";
+      record(g.axis, loc, ["y", "xLeft", "xRight", "label", "ticks"]);
+      const ay = number(g.axis.y, loc + ".y", 14, HEIGHT - 14);
+      const xLeft = g.axis.xLeft === undefined ? 52 : number(g.axis.xLeft, loc + ".xLeft", 10, WIDTH - 20);
+      const xRight = g.axis.xRight === undefined ? WIDTH - 32 : number(g.axis.xRight, loc + ".xRight", xLeft + 10, WIDTH - 10);
+      const ticks = Object.hasOwn(g.axis, "ticks")
+        ? list(g.axis.ticks, loc + ".ticks").map((t, i) => {
+            const tLoc = loc + ".ticks[" + i + "]";
+            record(t, tLoc, ["x", "label", "sublabel", "major", "break"]);
+            return {
+              x: number(t.x, tLoc + ".x", 0, WIDTH),
+              label: string(t.label, tLoc + ".label"),
+              ...(t.sublabel !== undefined ? { sublabel: string(t.sublabel, tLoc + ".sublabel") } : {}),
+              ...(t.major ? { major: boolean(t.major, tLoc + ".major") } : {}),
+              ...(t.break ? { break: boolean(t.break, tLoc + ".break") } : {}),
+            };
+          })
+        : [];
+      geography.axis = {
+        y: ay,
+        xLeft,
+        xRight,
+        ticks,
+        ...(g.axis.label !== undefined ? { label: string(g.axis.label, loc + ".label") } : {}),
+      };
+    }
+    if (Object.hasOwn(g, "eras")) {
+      geography.eras = list(g.eras, at + ".eras").map((item, i) => {
+        const loc = at + ".eras[" + i + "]";
+        record(item, loc, ["id", "label", "dates", "xLeft", "xRight", "yTop", "yBottom", "tint", "kind"]);
+        const xLeft = number(item.xLeft, loc + ".xLeft", 0, WIDTH - 1);
+        const xRight = number(item.xRight, loc + ".xRight", xLeft + 1, WIDTH);
+        const yTop = item.yTop !== undefined ? number(item.yTop, loc + ".yTop", 0, HEIGHT - 1) : undefined;
+        const yBottom =
+          item.yBottom !== undefined ? number(item.yBottom, loc + ".yBottom", (yTop ?? 0) + 1, HEIGHT) : undefined;
+        const kind = item.kind === undefined ? "era" : string(item.kind, loc + ".kind");
+        expect(eraKinds.includes(kind), loc + ".kind", "invalid era kind " + kind);
+        return {
+          ...(item.id !== undefined ? { id: string(item.id, loc + ".id") } : {}),
+          label: string(item.label, loc + ".label"),
+          ...(item.dates !== undefined ? { dates: string(item.dates, loc + ".dates") } : {}),
+          xLeft,
+          xRight,
+          ...(yTop !== undefined ? { yTop } : {}),
+          ...(yBottom !== undefined ? { yBottom } : {}),
+          kind,
+          ...(item.tint !== undefined ? { tint: color(item.tint, loc + ".tint") } : {}),
+        };
+      });
+    }
+    const trackIds = new Set();
+    if (Object.hasOwn(g, "tracks")) {
+      geography.tracks = list(g.tracks, at + ".tracks").map((item, i) => {
+        const loc = at + ".tracks[" + i + "]";
+        record(item, loc, ["id", "label", "sublabel", "yTop", "yBottom", "xLeft", "xRight", "tint", "kind"]);
+        const id = string(item.id, loc + ".id");
+        expect(!trackIds.has(id), loc + ".id", "duplicate track id " + id);
+        trackIds.add(id);
+        const yTop = number(item.yTop, loc + ".yTop", 0, HEIGHT - 1);
+        const yBottom = number(item.yBottom, loc + ".yBottom", yTop + 1, HEIGHT);
+        const xLeft = item.xLeft !== undefined ? number(item.xLeft, loc + ".xLeft", 0, WIDTH - 1) : undefined;
+        const xRight =
+          item.xRight !== undefined ? number(item.xRight, loc + ".xRight", (xLeft ?? 0) + 1, WIDTH) : undefined;
+        const kind = item.kind === undefined ? "thread" : string(item.kind, loc + ".kind");
+        expect(trackKinds.includes(kind), loc + ".kind", "invalid track kind " + kind);
+        return {
+          id,
+          label: string(item.label, loc + ".label"),
+          ...(item.sublabel !== undefined ? { sublabel: string(item.sublabel, loc + ".sublabel") } : {}),
+          yTop,
+          yBottom,
+          ...(xLeft !== undefined ? { xLeft } : {}),
+          ...(xRight !== undefined ? { xRight } : {}),
+          kind,
+          ...(item.tint !== undefined ? { tint: color(item.tint, loc + ".tint") } : {}),
+        };
+      });
+    }
+    if (Object.hasOwn(g, "spans")) {
+      geography.spans = list(g.spans, at + ".spans").map((item, i) => {
+        const loc = at + ".spans[" + i + "]";
+        record(item, loc, ["id", "label", "track", "x0", "x1", "y", "h", "kind", "tint", "note", "minZoom"]);
+        const x0 = number(item.x0, loc + ".x0", 0, WIDTH - 1);
+        const x1 = number(item.x1, loc + ".x1", x0 + 1, WIDTH);
+        const y = number(item.y, loc + ".y", 0, HEIGHT);
+        const h = item.h === undefined ? 14 : number(item.h, loc + ".h", 4, 80);
+        const kind = item.kind === undefined ? "era" : string(item.kind, loc + ".kind");
+        expect(spanKinds.includes(kind), loc + ".kind", "invalid span kind " + kind);
+        if (item.track !== undefined && trackIds.size) {
+          expect(trackIds.has(string(item.track, loc + ".track")), loc + ".track", "unknown track " + item.track);
+        }
+        const minZoom = item.minZoom === undefined ? 1 : number(item.minZoom, loc + ".minZoom", 1, 16);
+        return {
+          ...(item.id !== undefined ? { id: string(item.id, loc + ".id") } : {}),
+          label: string(item.label, loc + ".label"),
+          ...(item.track !== undefined ? { track: string(item.track, loc + ".track") } : {}),
+          x0,
+          x1,
+          y,
+          h,
+          kind,
+          ...(item.tint !== undefined ? { tint: color(item.tint, loc + ".tint") } : {}),
+          ...(item.note !== undefined ? { note: string(item.note, loc + ".note") } : {}),
+          ...(minZoom !== 1 ? { minZoom } : {}),
+        };
+      });
+    }
+    const eventIds = new Set();
+    geography.events = list(g.events ?? [], at + ".events").map((item, i) => {
+      const loc = at + ".events[" + i + "]";
+      record(item, loc, ["id", "name", "at", "date", "era", "track", "kind", "major", "minZoom", "offset", "note", "refs"]);
+      const id = string(item.id, loc + ".id");
+      expect(!eventIds.has(id), loc + ".id", "duplicate event id " + id);
+      eventIds.add(id);
+      const pt = vertex(item.at, loc + ".at");
+      const kind = item.kind === undefined ? "milestone" : string(item.kind, loc + ".kind");
+      expect(eventKinds.includes(kind), loc + ".kind", "invalid event kind " + kind);
+      if (item.track !== undefined && trackIds.size) {
+        expect(trackIds.has(string(item.track, loc + ".track")), loc + ".track", "unknown track " + item.track);
+      }
+      const minZoom = item.minZoom === undefined ? 1 : number(item.minZoom, loc + ".minZoom", 1, 16);
+      const offset =
+        item.offset !== undefined
+          ? [
+              number(list(item.offset, loc + ".offset", 2, 2)[0], loc + ".offset[0]", -200, 200),
+              number(item.offset[1], loc + ".offset[1]", -200, 200),
+            ]
+          : undefined;
+      const refs =
+        item.refs !== undefined
+          ? list(item.refs, loc + ".refs").map((r, j) => {
+              expect(
+                Number.isInteger(r) && r >= 0 && r < geography.sources.length,
+                loc + ".refs[" + j + "]",
+                "bad geography source index " + r,
+              );
+              return r;
+            })
+          : undefined;
+      return {
+        id,
+        name: string(item.name, loc + ".name"),
+        at: pt,
+        kind,
+        ...(item.date !== undefined ? { date: string(item.date, loc + ".date") } : {}),
+        ...(item.era !== undefined ? { era: string(item.era, loc + ".era") } : {}),
+        ...(item.track !== undefined ? { track: string(item.track, loc + ".track") } : {}),
+        ...(item.major ? { major: boolean(item.major, loc + ".major") } : {}),
+        ...(minZoom !== 1 ? { minZoom } : {}),
+        ...(offset ? { offset } : {}),
+        ...(item.note !== undefined ? { note: string(item.note, loc + ".note") } : {}),
+        ...(refs && refs.length ? { refs } : {}),
+      };
+    });
+    if (Object.hasOwn(g, "links")) {
+      geography.links = list(g.links, at + ".links").map((item, i) => {
+        const loc = at + ".links[" + i + "]";
+        record(item, loc, ["from", "to", "kind", "label", "method", "via", "curve", "certainty", "minZoom", "note"]);
+        const from = string(item.from, loc + ".from");
+        const to = string(item.to, loc + ".to");
+        expect(eventIds.has(from), loc + ".from", "unknown event " + from);
+        expect(eventIds.has(to), loc + ".to", "unknown event " + to);
+        const kind = item.kind === undefined ? "causal" : string(item.kind, loc + ".kind");
+        expect(linkKinds.includes(kind), loc + ".kind", "invalid link kind " + kind);
+        const certainty = item.certainty === undefined ? "canonical" : string(item.certainty, loc + ".certainty");
+        expect(certainties.includes(certainty), loc + ".certainty", "invalid certainty " + certainty);
+        const minZoom = item.minZoom === undefined ? 1 : number(item.minZoom, loc + ".minZoom", 1, 16);
+        return {
+          from,
+          to,
+          kind,
+          certainty,
+          ...(item.label !== undefined ? { label: string(item.label, loc + ".label") } : {}),
+          ...(item.method !== undefined ? { method: string(item.method, loc + ".method") } : {}),
+          ...(item.via !== undefined ? { via: line(item.via, loc + ".via", 1, false) } : {}),
+          ...(item.curve !== undefined ? { curve: number(item.curve, loc + ".curve", -400, 400) } : {}),
+          ...(minZoom !== 1 ? { minZoom } : {}),
+          ...(item.note !== undefined ? { note: string(item.note, loc + ".note") } : {}),
+        };
+      });
+    }
+    if (Object.hasOwn(g, "annotations")) {
+      geography.annotations = parseAnnotations(g.annotations, at + ".annotations");
+    }
   }
   if (Object.hasOwn(g, "strata")) {
     const strataKinds = ["sky", "cloud", "tier", "ground", "subterranean"];
@@ -474,7 +954,7 @@ function geometry(spec, file, origin = file, options = {}) {
   const blockKinds = ["district", "civic", "cemetery"];
   const blockHatches = ["none", "diagonal", "cross", "horizontal"];
   parts("land", Object.keys(land), (key, arr, label) => {
-    expect((!stars && !elevation) || !arr.length, label, "terrain cannot appear on a " + chart + " chart");
+    expect((!stars && !elevation && !genealogy && !timeline) || !arr.length, label, "terrain cannot appear on a " + chart + " chart");
     if (key === "blocks") {
       list(arr, label).forEach((v, i) => {
         const loc = label + "[" + i + "]";
@@ -616,6 +1096,25 @@ function geometry(spec, file, origin = file, options = {}) {
       places[key][name] = v;
     }
   });
+  // Auto-register genealogy nodes and timeline events as routable stops when not manually declared in places.
+  if (genealogy && Array.isArray(geography.nodes)) {
+    for (const n of geography.nodes) {
+      if (!hasStop(n.name)) {
+        const mz = n.minZoom ?? 1;
+        places.settlements[n.name] =
+          mz > 1 ? [n.at[0], n.at[1], 9, 4, n.major ? 1 : 0, mz] : [n.at[0], n.at[1], 9, 4, ...(n.major ? [1] : [])];
+      }
+    }
+  } else if (timeline && Array.isArray(geography.events)) {
+    for (const ev of geography.events) {
+      if (!hasStop(ev.name)) {
+        const [dx, dy] = ev.offset || [9, 4];
+        const mz = ev.minZoom ?? 1;
+        places.settlements[ev.name] =
+          mz > 1 ? [ev.at[0], ev.at[1], dx, dy, ev.major ? 1 : 0, mz] : [ev.at[0], ev.at[1], dx, dy, ...(ev.major ? [1] : [])];
+      }
+    }
+  }
   for (const [child, parent] of Object.entries(places.within)) {
     const loc = origin + ".places.within." + child;
     expect(hasStop(child), loc, "unknown child stop " + child);

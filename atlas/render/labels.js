@@ -240,9 +240,11 @@ const AtlasLabels = ((base) => {
 
     if (showSettlements) {
       const entries = Object.entries(places.settlements || {});
+      const diagramStops = opts.diagramStops || null;
       // Reserve all visible markers first so labels avoid stamping over neighboring town dots.
       const visibleEntries = [];
       for (const [name, tuple] of entries) {
+        if (diagramStops && diagramStops.has(name)) continue;
         const [x, y, dx, dy, fort, minZoom, kind] = tuple;
         if (minZoom && minZoom > 1 && zoomRatio < minZoom) continue;
         if (x - 8 * scale < left || x + 8 * scale > right || y - 13 * scale < top || y + 13 * scale > bottom) continue;
@@ -504,6 +506,7 @@ const AtlasLabels = ((base) => {
         lines: opts.lines,
         peaks: opts.peaks,
         trees: opts.trees,
+        diagramStops: opts.diagramStops,
         survey,
       });
     let content = "";

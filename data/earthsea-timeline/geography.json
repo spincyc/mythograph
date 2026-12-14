@@ -1,0 +1,641 @@
+{
+  "chart": "timeline",
+  "calendar": "Relative Epoch Chronology anchored to King…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 117.5,
+        "label": "Mythic Dawn",
+        "sublabel": "Creation & The…",
+        "major": true
+      },
+      {
+        "x": 322.2,
+        "label": "~800–60 yrs…",
+        "sublabel": "Hero Age, Dark…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 614.5,
+        "label": "~35–20 yrs…",
+        "sublabel": "Ged's Youth &…",
+        "major": true
+      },
+      {
+        "x": 950.6,
+        "label": "Reign of…",
+        "sublabel": "The Farthest…",
+        "major": true
+      },
+      {
+        "x": 1242.8,
+        "label": "Reign of…",
+        "sublabel": "The Other Wind…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era-making",
+      "label": "Creation & The Vedurnan",
+      "dates": "Mythic Dawn",
+      "xLeft": 40,
+      "xRight": 194.9,
+      "kind": "mythic"
+    },
+    {
+      "id": "era-dark-years",
+      "label": "Hero Age, Dark Years &…",
+      "dates": "~800–60 yrs pre-Lebannen",
+      "xLeft": 200.9,
+      "xRight": 443.4,
+      "kind": "era"
+    },
+    {
+      "id": "era-ged-prime",
+      "label": "Ged's Youth & Atuan",
+      "dates": "~35–20 yrs pre-Lebannen",
+      "xLeft": 449.4,
+      "xRight": 779.5,
+      "kind": "era"
+    },
+    {
+      "id": "era-fading",
+      "label": "The Farthest Shore & Tehanu",
+      "dates": "Reign of Lebannen ·…",
+      "xLeft": 785.5,
+      "xRight": 1115.6,
+      "kind": "era"
+    },
+    {
+      "id": "era-other-wind",
+      "label": "The Other Wind…",
+      "dates": "Reign of Lebannen ·…",
+      "xLeft": 1121.6,
+      "xRight": 1364,
+      "kind": "epoch"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "trk-cosmology",
+      "label": "Dragons & The Dry Land",
+      "sublabel": "Segoy, Kalessin, Wall…",
+      "yTop": 170,
+      "yBottom": 347.5,
+      "kind": "world",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "trk-roke",
+      "label": "Roke & Wizardry",
+      "sublabel": "Medra, Archmages, Nine…",
+      "yTop": 357.5,
+      "yBottom": 535,
+      "kind": "faction",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "trk-gont",
+      "label": "Gont & Atuan",
+      "sublabel": "Ogion, Ged, Tenar,…",
+      "yTop": 545,
+      "yBottom": 722.5,
+      "kind": "personal",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "trk-havnor",
+      "label": "Havnor, Enlad & Kargad",
+      "sublabel": "Kings, Ring of…",
+      "yTop": 732.5,
+      "yBottom": 910,
+      "kind": "realm",
+      "tint": "#7b4397"
+    }
+  ],
+  "spans": [
+    {
+      "label": "The Dark Years (No King in Havnor)",
+      "track": "trk-havnor",
+      "x0": 216.9,
+      "x1": 878.9,
+      "y": 897,
+      "h": 13,
+      "kind": "era",
+      "note": "Eight centuries between Maharion's death and Lebannen's coronation."
+    },
+    {
+      "label": "School of Roke Era",
+      "track": "trk-roke",
+      "x0": 304.2,
+      "x1": 922.5,
+      "y": 522,
+      "h": 13,
+      "kind": "era",
+      "note": "From Medra's founding through the Archmage Interregnum."
+    },
+    {
+      "label": "Tenar's Years as Goha on Gont",
+      "track": "trk-gont",
+      "x0": 304.2,
+      "x1": 841.9,
+      "y": 709.5,
+      "h": 13,
+      "kind": "lifespan",
+      "note": "Quiet marriage to Flint at Oak Farm between Atuan and Tehanu."
+    },
+    {
+      "label": "Archmage Interregnum on Roke",
+      "track": "trk-roke",
+      "x0": 794.5,
+      "x1": 1260.8,
+      "y": 522,
+      "h": 13,
+      "kind": "era",
+      "note": "Roke remains without an Archmage after Ged spends his power until the Patterner's council."
+    }
+  ],
+  "events": [
+    {
+      "id": "es-creation",
+      "name": "Segoy Raises the Islands of Earthsea",
+      "at": [
+        64.8,
+        241
+      ],
+      "date": "Dawn of Time",
+      "era": "era-making",
+      "track": "trk-cosmology",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "The Making of Ea in the True Speech."
+    },
+    {
+      "id": "es-vedurnan",
+      "name": "The Vedurnan & Building of the…",
+      "at": [
+        170.1,
+        297.8
+      ],
+      "date": "Mythic Past",
+      "era": "era-making",
+      "track": "trk-cosmology",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "The Vedurnan & Building of the Wall of Stones — Dragons and Humans split; ancient human mages seize the western realm and wall off the Dry Land to grasp immortality, trapping human dead."
+    },
+    {
+      "id": "es-maharion",
+      "name": "Death of King Maharion & Erreth-Akbe",
+      "at": [
+        234.9,
+        803.5
+      ],
+      "date": "~800 yrs pre-Lebannen",
+      "era": "era-dark-years",
+      "track": "trk-havnor",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Erreth-Akbe dies slaying Orm; his Ring of Peace is broken and half stolen to Atuan; the Dark Years begin."
+    },
+    {
+      "id": "es-darkrose",
+      "name": "Darkrose and Diamond on Havnor",
+      "at": [
+        409.4,
+        860.3
+      ],
+      "date": "~120 yrs pre-Lebannen",
+      "era": "era-dark-years",
+      "track": "trk-havnor",
+      "kind": "milestone",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Merchant's son Diamond chooses love with witch Darkrose over Roke's celibate priesthood, foreshadowing Roke's gender tensions."
+    },
+    {
+      "id": "es-roke-founding",
+      "name": "Medra Co-Founds the School of Roke…",
+      "at": [
+        322.2,
+        453.4
+      ],
+      "date": "~300 yrs pre-Lebannen",
+      "era": "era-dark-years",
+      "track": "trk-roke",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Medra Co-Founds the School of Roke (The Finder) — Otter/Medra and the women of the Hand establish Roke as a refuge from mage-lords; women are later barred from Roke."
+    },
+    {
+      "id": "es-bones-earth",
+      "name": "Ogion & Heleth Calm the Gont…",
+      "at": [
+        322.2,
+        640.9
+      ],
+      "date": "~60 yrs pre-Lebannen",
+      "era": "era-dark-years",
+      "track": "trk-gont",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Ogion & Heleth Calm the Gont Earthquake (The Bones of the Earth) — Heleth sacrifices himself and young Ogion inherits his silent mastery of Earthsea's balance."
+    },
+    {
+      "id": "es-ten-alders",
+      "name": "Young Ged Repels Kargish Raiders &…",
+      "at": [
+        483.4,
+        616
+      ],
+      "date": "~35 yrs pre-Lebannen",
+      "era": "era-ged-prime",
+      "track": "trk-gont",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Young Ged Repels Kargish Raiders & Takes True Name — Ogion names Duny 'Ged' at age 13 before impatient Ged departs for Roke."
+    },
+    {
+      "id": "es-vetch-iffish",
+      "name": "Terrenon Stone Trial & Winter…",
+      "at": [
+        570.8,
+        672.8
+      ],
+      "date": "~29 yrs pre-Lebannen",
+      "era": "era-ged-prime",
+      "track": "trk-gont",
+      "kind": "convergence",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Terrenon Stone Trial & Winter Reunion on Iffish — After fleeing Serret and Benderesk on Osskil, Ged turns hunter and sails east with Vetch from Iffish."
+    },
+    {
+      "id": "es-pendor",
+      "name": "Ged Binds Yevaud of Pendor & Names…",
+      "at": [
+        658.1,
+        644.4
+      ],
+      "date": "~28 yrs pre-Lebannen",
+      "era": "era-ged-prime",
+      "track": "trk-gont",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Ged Binds Yevaud of Pendor & Names His Shadow — At the farthest East Reach with Vetch, Ged names the Gebbeth 'Ged', healing himself into wholeness."
+    },
+    {
+      "id": "es-atuan",
+      "name": "Labyrinth of Atuan & Reuniting the…",
+      "at": [
+        745.5,
+        616
+      ],
+      "date": "~25 yrs pre-Lebannen",
+      "era": "era-ged-prime",
+      "track": "trk-gont",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Labyrinth of Atuan & Reuniting the Ring of Erreth-Akbe — Ged enters the Tombs of Atuan, frees young priestess Tenar (Arha), and restores the broken Ring of Peace to Havnor."
+    },
+    {
+      "id": "es-roke-training",
+      "name": "Ged's Apprenticeship at Roke &…",
+      "at": [
+        483.4,
+        428.5
+      ],
+      "date": "~33 yrs pre-Lebannen",
+      "era": "era-ged-prime",
+      "track": "trk-roke",
+      "kind": "discovery",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Ged's Apprenticeship at Roke & True-Name Lore — Ged studies under Kurremkarmerruk and befriends Vetch while nursing rivalry with Jasper."
+    },
+    {
+      "id": "es-shadow-loosed",
+      "name": "Ged Summons Elfarran & Loosens the…",
+      "at": [
+        745.5,
+        485.3
+      ],
+      "date": "~32 yrs pre-Lebannen",
+      "era": "era-ged-prime",
+      "track": "trk-roke",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Ged Summons Elfarran & Loosens the Shadow on Roke Knoll — Prideful duel with Jasper tears open the dead's barrier; Archmage Nemmerle dies saving Ged."
+    },
+    {
+      "id": "es-fading",
+      "name": "Fading of Magic & Arren Arrives on…",
+      "at": [
+        950.6,
+        453.4
+      ],
+      "date": "Reign Year 0 (Early)",
+      "era": "era-fading",
+      "track": "trk-roke",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Fading of Magic & Arren Arrives on Roke — Songs and True Names vanish across the Archipelago; Prince Arren of Enlad seeks Archmage Ged."
+    },
+    {
+      "id": "es-hort-town",
+      "name": "Voyage of Lookfar Through Hort…",
+      "at": [
+        819.5,
+        803.5
+      ],
+      "date": "Reign Year 0 (Mid)",
+      "era": "era-fading",
+      "track": "trk-havnor",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Voyage of Lookfar Through Hort Town & Children of the Open Sea — Ged and Arren trace the fading magic through slaver-ridden Hort Town, Lorbanery's lost silk-weavers, and the raft-folk."
+    },
+    {
+      "id": "es-coronation",
+      "name": "Coronation of King Lebannen in…",
+      "at": [
+        1081.6,
+        860.3
+      ],
+      "date": "Reign Year 1",
+      "era": "era-fading",
+      "track": "trk-havnor",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Coronation of King Lebannen in Havnor — Arren fulfills Maharion's prophecy and ends 800 years without a High King."
+    },
+    {
+      "id": "es-selidor",
+      "name": "Crossing of the Dry Land & Closing…",
+      "at": [
+        950.6,
+        265.9
+      ],
+      "date": "Reign Year 0",
+      "era": "era-fading",
+      "track": "trk-cosmology",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Crossing of the Dry Land & Closing of Cob's Breach — Orm Embar destroys Cob's body; Ged expends all his wizardry to seal the Dry Land tear; Kalessin flies Ged and Arren back to Roke."
+    },
+    {
+      "id": "es-oak-farm",
+      "name": "Death of Ogion on Gont & Ged's…",
+      "at": [
+        819.5,
+        616
+      ],
+      "date": "Reign Year 1",
+      "era": "era-fading",
+      "track": "trk-gont",
+      "kind": "death",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Death of Ogion on Gont & Ged's Return Powerless — Kalessin delivers broken Ged to Tenar and Therru at Re Albi shortly after Ogion's passing."
+    },
+    {
+      "id": "es-tehanu",
+      "name": "Tenar Adopts Burned Therru &…",
+      "at": [
+        1081.6,
+        672.8
+      ],
+      "date": "Reign Years 1–2",
+      "era": "era-fading",
+      "track": "trk-gont",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Tenar Adopts Burned Therru & Kalessin Names Tehanu — Powerless Ged returns to Gont; Therru summons Kalessin to defeat sorcerer Aspen and save Ged and Tenar, revealing her dragon nature."
+    },
+    {
+      "id": "es-dragonfly",
+      "name": "Irian Breaks Roke's Gender Barrier…",
+      "at": [
+        1242.8,
+        453.4
+      ],
+      "date": "Reign Year ~12",
+      "era": "era-other-wind",
+      "track": "trk-roke",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Irian Breaks Roke's Gender Barrier (Dragonfly) — Irian ascends Roke Knoll, defeats Summoner Thorion's ban, transforms into a dragon, and flies west."
+    },
+    {
+      "id": "es-alder-dreams",
+      "name": "Alder's Dreams of the Dry Land &…",
+      "at": [
+        1155.6,
+        241
+      ],
+      "date": "Reign Years 15–17",
+      "era": "era-other-wind",
+      "track": "trk-cosmology",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Alder's Dreams of the Dry Land & Dragon Raids on Havnor — Dead souls beg Alder to break the Wall of Stones; dragons raid the Archipelago demanding their stolen western realm."
+    },
+    {
+      "id": "es-wall-broken",
+      "name": "Unbuilding of the Wall of Stones…",
+      "at": [
+        1330,
+        297.8
+      ],
+      "date": "Reign Year 18",
+      "era": "era-other-wind",
+      "track": "trk-cosmology",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Unbuilding of the Wall of Stones on Roke — Alder, Tehanu, Irian, and the Patterner tear down the Wall in the Dry Land, freeing trapped human spirits into the world and healing the rift with dragons as Tehanu flies into the Other Wind."
+    },
+    {
+      "id": "es-council-havnor",
+      "name": "Council of Havnor & Arrival of…",
+      "at": [
+        1242.8,
+        828.4
+      ],
+      "date": "Reign Year 17",
+      "era": "era-other-wind",
+      "track": "trk-havnor",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Council of Havnor & Arrival of Princess Seserakh — King Lebannen, Tenar, Tehanu, Alder, Kargish Princess Seserakh, and dragon-woman Irian uncover the true history of the Vedurnan."
+    }
+  ],
+  "links": [
+    {
+      "from": "es-vedurnan",
+      "to": "es-selidor",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Unnatural Dry Land wall…"
+    },
+    {
+      "from": "es-vedurnan",
+      "to": "es-wall-broken",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Millennia-old injustice…"
+    },
+    {
+      "from": "es-maharion",
+      "to": "es-atuan",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Broken Ring of…"
+    },
+    {
+      "from": "es-maharion",
+      "to": "es-coronation",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Maharion's prophecy…"
+    },
+    {
+      "from": "es-roke-founding",
+      "to": "es-dragonfly",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Irian overturns Roke's…"
+    },
+    {
+      "from": "es-shadow-loosed",
+      "to": "es-pendor",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Flight transforms into…"
+    },
+    {
+      "from": "es-atuan",
+      "to": "es-tehanu",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Tenar's freedom leads to…"
+    },
+    {
+      "from": "es-selidor",
+      "to": "es-coronation",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Crossing the Dry Land…"
+    },
+    {
+      "from": "es-selidor",
+      "to": "es-alder-dreams",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Ged's closure could not…"
+    },
+    {
+      "from": "es-tehanu",
+      "to": "es-wall-broken",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Tehanu becomes the…"
+    }
+  ],
+  "note": "Chronological structure of Earthsea (Relative Epoch Chronology anchored to King…). Temporal mechanics: No formal numbered calendar in Le Guin's texts: historical gaps are given in poetic approximations (~800 years since Maharion, ~300 years since the Founding of Roke); Revisionist historiography inside the canon itself: Tales from Earthsea and The Other Wind retroactively reveal suppressed truths (women co-founded…",
+  "sources": [
+    "https://www.ursulakleguin.com/earthsea",
+    "https://en.wikipedia.org/wiki/Earthsea",
+    "https://earthsea.fandom.com/wiki/Timeline",
+    "https://earthsea.fandom.com/wiki/The_Finder",
+    "https://earthsea.fandom.com/wiki/The_Other_Wind",
+    "https://www.ursulakleguin.com/"
+  ]
+}

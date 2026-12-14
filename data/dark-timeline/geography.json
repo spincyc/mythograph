@@ -1,0 +1,93 @@
+{
+  "chart": "timeline",
+  "calendar": "Sic Mundus 33-Year Luni-Solar Cycle (1888–2053)",
+  "cartouche": [256, 38],
+  "axis": {
+    "y": 134,
+    "xLeft": 64,
+    "xRight": 1356,
+    "ticks": [
+      { "x": 150, "label": "1888", "sublabel": "Sic Mundus", "major": true },
+      { "x": 340, "label": "1921", "sublabel": "Church Vault", "major": true },
+      { "x": 540, "label": "1953–54", "sublabel": "Plant Built", "major": true },
+      { "x": 700, "label": "1971", "sublabel": "Origin Crash", "major": false },
+      { "x": 850, "label": "1986–87", "sublabel": "Incident", "major": true },
+      { "x": 1070, "label": "2019–20", "sublabel": "Apocalypse", "major": true },
+      { "x": 1280, "label": "2052–53", "sublabel": "Dead Zone", "major": true }
+    ]
+  },
+  "eras": [
+    { "id": "e1888", "label": "1888–1911", "dates": "Foundation", "xLeft": 74, "xRight": 244, "kind": "cycle" },
+    { "id": "e1921", "label": "1921", "dates": "Sic Mundus", "xLeft": 252, "xRight": 438, "kind": "cycle" },
+    { "id": "e1953", "label": "1953–1954", "dates": "Cycle −2", "xLeft": 446, "xRight": 634, "kind": "cycle" },
+    { "id": "e1971", "label": "1971", "dates": "Bridge & Baby", "xLeft": 642, "xRight": 758, "kind": "epoch" },
+    { "id": "e1986", "label": "1986–1987", "dates": "Cycle −1", "xLeft": 766, "xRight": 958, "kind": "cycle" },
+    { "id": "e2019", "label": "2019–2020", "dates": "Apocalypse", "xLeft": 966, "xRight": 1178, "kind": "apocalypse" },
+    { "id": "e2052", "label": "2052–2053", "dates": "Cycle +1", "xLeft": 1186, "xRight": 1366, "kind": "cycle" }
+  ],
+  "tracks": [
+    { "id": "worldA", "label": "Adam's World (World A)", "sublabel": "Sic Mundus · Prime Knot", "yTop": 172, "yBottom": 468, "kind": "world", "tint": "#9c3543" },
+    { "id": "worldB", "label": "Eva's World (World B)", "sublabel": "Erit Lux · Mirror Knot", "yTop": 484, "yBottom": 712, "kind": "world", "tint": "#7b4397" },
+    { "id": "worldO", "label": "Origin World (World O)", "sublabel": "Unsplit Reality", "yTop": 728, "yBottom": 902, "kind": "world", "tint": "#2b7a57" }
+  ],
+  "spans": [
+    { "label": "Stranger builds God Particle (33 yrs)", "track": "worldA", "x0": 150, "x1": 340, "y": 212, "h": 14, "kind": "era" },
+    { "label": "Ulrich imprisoned (34 yrs)", "track": "worldA", "x0": 540, "x1": 850, "y": 438, "h": 14, "kind": "lifespan" },
+    { "label": "Mikkel grows up as Michael", "track": "worldA", "x0": 850, "x1": 1054, "y": 212, "h": 14, "kind": "lifespan" },
+    { "label": "H.G. Tannhaus builds Bunker Machine (15 yrs)", "track": "worldO", "x0": 700, "x1": 856, "y": 786, "h": 15, "kind": "era" }
+  ],
+  "events": [
+    { "id": "a1888", "name": "Stranger & Teens Stranded 1888", "at": [146, 266], "date": "1888", "track": "worldA", "kind": "jump", "major": true, "offset": [0, -14], "note": "The Stranger, Magnus, Franziska, and Bartosz land in 1888 after escaping the 2020 Apocalypse; Alt-Martha brings dark matter." },
+    { "id": "a1911", "name": "Adam Kills Hannah (1911)", "at": [210, 358], "date": "1911", "track": "worldA", "kind": "death", "offset": [0, 18], "note": "Hannah brings young Silja to 1911; Adam smothers Hannah and sends Silja forward to 2041." },
+    { "id": "a1921-bartosz", "name": "Young Noah Kills Bartosz", "at": [314, 266], "date": "June 21, 1921", "track": "worldA", "kind": "death", "offset": [0, -14], "note": "Opening scene of Season 2: young Noah executes his own father Bartosz outside the cave tunnel." },
+    { "id": "a1921-adam", "name": "Jonas Meets Adam (1921)", "at": [368, 344], "date": "June 24, 1921", "track": "worldA", "kind": "revelation", "major": true, "offset": [0, 18], "note": "Adam reveals himself as elder Jonas and sends Jonas back to June 20, 2019; Agnes shoots Noah." },
+    { "id": "a1953-ulrich", "name": "Ulrich Attacks Helge (1953)", "at": [508, 368], "date": "Nov 10, 1953", "track": "worldA", "kind": "battle", "major": true, "offset": [0, 18], "note": "Ulrich travels from 2019 to kill child Helge, inadvertently scarring him and getting arrested by Egon." },
+    { "id": "a1954-claudia", "name": "Noah Kills Elder Claudia (1954)", "at": [588, 266], "date": "June 23, 1954", "track": "worldA", "kind": "death", "offset": [0, -14], "note": "Noah shoots elderly Claudia in the woods and recovers the missing Triquetra notebook pages; Hannah & Egon conceive Silja." },
+    { "id": "a1971-baby", "name": "Baby Charlotte Given to Tannhaus", "at": [700, 326], "date": "Nov 1971", "track": "worldA", "kind": "paradox", "major": true, "offset": [0, -14], "note": "Adult Charlotte & Elisabeth abduct baby Charlotte from 2041 and deliver her to 1971 H.G. Tannhaus." },
+    { "id": "a1986-inc", "name": "AKW Nuclear Incident (1986)", "at": [812, 266], "date": "June 21, 1986", "track": "worldA", "kind": "apocalypse", "major": true, "offset": [0, -14], "note": "The Unknown triggers the volume-control incident at AKW Winden, creating the dark-matter waste and wormhole." },
+    { "id": "a1986-mikkel", "name": "Mikkel Arrives in 1986", "at": [858, 348], "date": "Nov 5, 1986", "track": "worldA", "kind": "jump", "major": true, "offset": [0, 18], "note": "Mikkel emerges from the cave passage in 1986 and is adopted by Ines Kahnwald as Michael." },
+    { "id": "a1987-egon", "name": "Egon Dies & Passage Reopened", "at": [918, 294], "date": "June 26, 1987", "track": "worldA", "kind": "death", "offset": [0, -14], "note": "Claudia accidentally kills Egon after he realizes the White Devil truth; Jonas and Claudia reopen the passage." },
+    { "id": "a2019-michael", "name": "Michael's Suicide (June 2019)", "at": [1014, 258], "date": "June 21, 2019", "track": "worldA", "kind": "paradox", "major": true, "offset": [0, -14], "note": "Young Jonas tries to stop Michael's suicide, only to hand him the letter and ensure his own existence." },
+    { "id": "a2019-mikkel", "name": "Mikkel Vanishes into Caves", "at": [1054, 346], "date": "Nov 4, 2019", "track": "worldA", "kind": "jump", "major": true, "offset": [0, 18], "note": "Older Jonas guides young Mikkel through the Sic Mundus passage back to 1986." },
+    { "id": "a2020-apoc", "name": "Winden Apocalypse & Quantum Split", "at": [1124, 314], "date": "June 27, 2020", "track": "worldA", "kind": "divergence", "major": true, "offset": [0, -16], "note": "Time stands still for a fraction of a second: Jonas both flees to the basement (→ Adam) and is rescued by Alt-Martha (→ World B)." },
+    { "id": "a2052-jonas", "name": "Jonas Lands in 2052 Wasteland", "at": [1238, 266], "date": "Nov 12, 2052", "track": "worldA", "kind": "jump", "offset": [0, -14], "note": "Jonas emerges into ruined post-apocalypse Winden, encounters Silja and Elisabeth, and stabilizes the God Particle." },
+    { "id": "a2053-claudia", "name": "Claudia Reveals Origin World", "at": [1316, 366], "date": "Sept 2053", "track": "worldA", "kind": "revelation", "major": true, "offset": [-6, 18], "note": "After Adam's machine fails to end the knot by killing Alt-Martha, Claudia reveals the third Origin World and sends Adam to redirect young Jonas." },
+
+    { "id": "b1986-inc", "name": "Alt-AKW Incident (World B)", "at": [832, 578], "date": "June 21, 1986", "track": "worldB", "kind": "apocalypse", "offset": [0, -14], "note": "The Unknown triggers the twin nuclear incident in Eva's World simultaneously." },
+    { "id": "b2019-origin", "name": "Jonas & Alt-Martha Conceive Origin", "at": [1038, 562], "date": "Nov 6, 2019", "track": "worldB", "kind": "paradox", "major": true, "offset": [0, -14], "note": "Rescued World A Jonas conceives The Unknown with World B Alt-Martha before scarred Alt-Martha shoots him." },
+    { "id": "b2019-apoc", "name": "World B Apocalypse (Nov 2019)", "at": [1114, 646], "date": "Nov 8, 2019", "track": "worldB", "kind": "apocalypse", "major": true, "offset": [0, 18], "note": "Eva's World suffers its own Apocalypse on November 8, 2019; Alt-Bartosz and Erit Lux deploy the Golden Orb." },
+    { "id": "b2052-eva", "name": "Erit Lux & Eva's Knot Preservation", "at": [1274, 588], "date": "2052 (World B)", "track": "worldB", "kind": "convergence", "major": true, "offset": [0, -14], "note": "Eva orchestrates Erit Lux to ensure the Apocalypse split occurs identically every cycle — until Adam spares her in the final broken loop." },
+
+    { "id": "o1971-crash", "name": "Tannhaus Bridge Accident (1971)", "at": [700, 842], "date": "Nov 8, 1971", "track": "worldO", "kind": "divergence", "major": true, "offset": [0, 18], "note": "Marek, Sonja, and baby Charlotte originally die off the Winden bridge — later intercepted by Jonas & Alt-Martha." },
+    { "id": "o1986-split", "name": "Tannhaus Activates Machine (1986)", "at": [856, 842], "date": "June 21, 1986", "track": "worldO", "kind": "apocalypse", "major": true, "offset": [0, 18], "note": "H.G. Tannhaus fires his bunker device in the Origin World, annihilating his reality and splitting it into Adam's and Eva's worlds." },
+    { "id": "o2019-dinner", "name": "Restored Origin World Dinner", "at": [1096, 838], "date": "2019 (Origin)", "track": "worldO", "kind": "convergence", "major": true, "offset": [0, 18], "note": "With Marek and Sonja saved, the Knot dissolves into golden light; Regina, Katharina, Peter, Benni, Torben, and pregnant Hannah dine in peace." }
+  ],
+  "links": [
+    { "from": "o1971-crash", "to": "o1986-split", "kind": "causal", "label": "15 yrs grief" },
+    { "from": "o1986-split", "to": "a1986-inc", "kind": "world-hop", "label": "Splits reality → A", "curve": -38 },
+    { "from": "o1986-split", "to": "b1986-inc", "kind": "world-hop", "label": "Splits reality → B", "curve": 28 },
+    { "from": "a2019-mikkel", "to": "a1986-mikkel", "kind": "time-jump", "label": "−33 yrs", "method": "Caves", "curve": 58 },
+    { "from": "a2019-mikkel", "to": "a1953-ulrich", "kind": "time-jump", "label": "Ulrich −66 yrs", "method": "Caves", "curve": 94 },
+    { "from": "a2020-apoc", "to": "a1888", "kind": "time-jump", "label": "Stranger → 1888", "method": "Apparatus", "curve": 106 },
+    { "from": "a2020-apoc", "to": "b2019-origin", "kind": "world-hop", "label": "Quantum branch", "method": "Golden Orb", "curve": -28 },
+    { "from": "a2052-jonas", "to": "a1921-adam", "kind": "time-jump", "label": "God Particle", "curve": 110 },
+    { "from": "a1921-adam", "to": "a2019-michael", "kind": "time-jump", "label": "Adam's Portal", "curve": -84 },
+    { "from": "a2053-claudia", "to": "o1971-crash", "kind": "world-hop", "label": "Final breach via Light Corridor", "via": [[1188, 766], [964, 764]], "method": "Tunnel" },
+    { "from": "o1971-crash", "to": "o2019-dinner", "kind": "convergence", "label": "Knot untied", "curve": -44 }
+  ],
+  "annotations": [
+    {
+      "at": [44, 778],
+      "title": "Schrödinger's Apocalypse",
+      "text": "During the June 27, 2020 pause, reality enters quantum superposition — creating two coexisting Jonases and two Alt-Marthas.",
+      "kind": "paradox",
+      "width": 292
+    }
+  ],
+  "note": "Chronological tapestry of Netflix's Dark across six 33-year Sic Mundus windows (1888–2053) and three parallel worlds (Adam's World, Eva's World, Origin World). Select any character from the Lifelines drawer to trace their non-linear proper-time trajectory across calendar years and worlds.",
+  "sources": [
+    "https://dark.netflix.io/",
+    "https://en.wikipedia.org/wiki/Dark_(TV_series)",
+    "https://dark-netflix.fandom.com/wiki/Timeline"
+  ]
+}

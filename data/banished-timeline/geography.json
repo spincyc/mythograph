@@ -1,0 +1,644 @@
+{
+  "chart": "timeline",
+  "calendar": "Relative Two-Epoch Chronology: God-War Years 1–4…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 117.5,
+        "label": "Primordial–18 yrs…",
+        "sublabel": "Otherworld…",
+        "major": true
+      },
+      {
+        "x": 366,
+        "label": "God-War Years 1–2",
+        "sublabel": "Malice & Valour…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 680.2,
+        "label": "God-War Years 3–4",
+        "sublabel": "Ruin & Wrath…",
+        "major": true
+      },
+      {
+        "x": 906.8,
+        "label": "Years 1–130…",
+        "sublabel": "The 130-Year…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 1177.1,
+        "label": "130 Years…",
+        "sublabel": "Of Blood and…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era-primordial",
+      "label": "Otherworld Schism &…",
+      "dates": "Primordial–18 yrs…",
+      "xLeft": 40,
+      "xRight": 194.9,
+      "kind": "mythic"
+    },
+    {
+      "id": "era-malice-valour",
+      "label": "Malice & Valour (Opening…",
+      "dates": "God-War Years 1–2",
+      "xLeft": 200.9,
+      "xRight": 531,
+      "kind": "era"
+    },
+    {
+      "id": "era-ruin-wrath",
+      "label": "Ruin & Wrath (First…",
+      "dates": "God-War Years 3–4",
+      "xLeft": 537,
+      "xRight": 823.3,
+      "kind": "era"
+    },
+    {
+      "id": "era-peace-130",
+      "label": "The 130-Year Ben-Elim…",
+      "dates": "Years 1–130 Post-Wrath",
+      "xLeft": 829.3,
+      "xRight": 984.2,
+      "kind": "dilation"
+    },
+    {
+      "id": "era-blood-bone",
+      "label": "Of Blood and Bone (Second…",
+      "dates": "130 Years Post-Wrath…",
+      "xLeft": 990.2,
+      "xRight": 1364,
+      "kind": "epoch"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "trk-otherworld",
+      "label": "Ben-Elim & Kadoshim",
+      "sublabel": "Elyon, Meical, Asroth,…",
+      "yTop": 170,
+      "yBottom": 347.5,
+      "kind": "world",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "trk-corban",
+      "label": "Ardan & Bright Star Resistance",
+      "sublabel": "Corban, Edana, Order…",
+      "yTop": 357.5,
+      "yBottom": 535,
+      "kind": "faction",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "trk-tenebral",
+      "label": "Tenebral, Ripa & Southern…",
+      "sublabel": "Nathair, Veradis,…",
+      "yTop": 545,
+      "yBottom": 722.5,
+      "kind": "realm",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "trk-north-drassil",
+      "label": "Drassil, Desolation & Arcona",
+      "sublabel": "Giants, White-Wings,…",
+      "yTop": 732.5,
+      "yBottom": 910,
+      "kind": "realm",
+      "tint": "#7b4397"
+    }
+  ],
+  "spans": [
+    {
+      "label": "First God-War (Faithful & Fallen)",
+      "track": "trk-corban",
+      "x0": 150,
+      "x1": 863.8,
+      "y": 522,
+      "h": 13,
+      "kind": "war",
+      "note": "From the sack of Dun Carreg to Asroth's binding inside Drassil."
+    },
+    {
+      "label": "Asroth's Starstone Imprisonment…",
+      "track": "trk-otherworld",
+      "x0": 150,
+      "x1": 863.8,
+      "y": 334.5,
+      "h": 13,
+      "kind": "hibernation",
+      "note": "130-year standoff beneath Drassil while Ben-Elim rule human kingdoms."
+    },
+    {
+      "label": "Vigil of the Order of the Bright…",
+      "track": "trk-corban",
+      "x0": 735.8,
+      "x1": 1346,
+      "y": 522,
+      "h": 13,
+      "kind": "era",
+      "note": "Corban's descendants, Sig, and Tain watch the north for Kadoshim resurgence."
+    },
+    {
+      "label": "Second Demon War (Of Blood and…",
+      "track": "trk-north-drassil",
+      "x0": 662.2,
+      "x1": 1145.1,
+      "y": 897,
+      "h": 13,
+      "kind": "war",
+      "note": "From Starstone Lake ambush to the Battle of Balara's Plain."
+    }
+  ],
+  "events": [
+    {
+      "id": "bn-fall-asroth",
+      "name": "Rebellion & Banishing of Asroth…",
+      "at": [
+        117.5,
+        265.9
+      ],
+      "date": "Primordial",
+      "era": "era-primordial",
+      "track": "trk-otherworld",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Rebellion & Banishing of Asroth and the Kadoshim — Asroth defies Elyon, triggering the eternal war between Ben-Elim and Kadoshim and the Seven Treasures prophecy."
+    },
+    {
+      "id": "bn-evnis-pact",
+      "name": "Evnis's Darkwood Pact with Calidus",
+      "at": [
+        117.5,
+        453.4
+      ],
+      "date": "18 yrs Pre-Malice",
+      "era": "era-primordial",
+      "track": "trk-corban",
+      "kind": "milestone",
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Ardan counselor Evnis strikes a secret demonic pact in the Darkwood to betray King Brenin."
+    },
+    {
+      "id": "bn-baglun-storm",
+      "name": "Corban Saves the Wolven Cub Storm…",
+      "at": [
+        234.9,
+        428.5
+      ],
+      "date": "Malice · Year 1 (Spring)",
+      "era": "era-malice-valour",
+      "track": "trk-corban",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Corban Saves the Wolven Cub Storm in Baglun Forest — Young Corban rescues a wounded wolven and bonds with her white pup Storm, fulfilling a key Bright Star sign."
+    },
+    {
+      "id": "bn-dun-carreg",
+      "name": "Sack of Dun Carreg & Corban's Flight",
+      "at": [
+        366,
+        485.3
+      ],
+      "date": "Malice · Year 1 (Late…",
+      "era": "era-malice-valour",
+      "track": "trk-corban",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Evnis opens Dun Carreg to Owain; King Brenin and Thannon die; Corban, Storm, Gar, and Edana escape by sea while Cywen falls from the wall."
+    },
+    {
+      "id": "bn-murias",
+      "name": "Escape from Dun Vaner & Reunion at…",
+      "at": [
+        497,
+        456.9
+      ],
+      "date": "Valour · Year 2",
+      "era": "era-malice-valour",
+      "track": "trk-corban",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Escape from Dun Vaner & Reunion at Murias — Coralen helps Corban escape Rhin's clutches; Corban reunites with Cywen and Gwenith at Murias as Fidele and Maquin escape Jerolin's pits."
+    },
+    {
+      "id": "bn-jerolin-eclipse",
+      "name": "Midwinter Eclipse & Murder of High…",
+      "at": [
+        234.9,
+        616
+      ],
+      "date": "Malice · Year 1",
+      "era": "era-malice-valour",
+      "track": "trk-tenebral",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Midwinter Eclipse & Murder of High King Aquilus — Meical reads the prophecy at Jerolin; Aquilus is assassinated, placing Nathair under Calidus's sway."
+    },
+    {
+      "id": "bn-telassar-jehar",
+      "name": "Veradis & Nathair Recruit the…",
+      "at": [
+        366,
+        672.8
+      ],
+      "date": "Malice · Year 1 (Autumn)",
+      "era": "era-malice-valour",
+      "track": "trk-tenebral",
+      "kind": "convergence",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Veradis & Nathair Recruit the Jehar of Telassar — Nathair wins the elite Jehar swordsmen to his banner, accelerating Tenebral's conquest across the Banished Lands."
+    },
+    {
+      "id": "bn-haldis",
+      "name": "Battle of Haldis & Maquin's Capture",
+      "at": [
+        497,
+        644.4
+      ],
+      "date": "Malice–Valour · Years 1–2",
+      "era": "era-malice-valour",
+      "track": "trk-tenebral",
+      "kind": "battle",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Veradis and Nathair crush Braster's host; Kastell falls and Maquin begins his brutal arena odyssey."
+    },
+    {
+      "id": "bn-lake-dun-crin",
+      "name": "Lake Battle of Dun Crin & Death of…",
+      "at": [
+        571,
+        428.5
+      ],
+      "date": "Ruin · Year 3",
+      "era": "era-ruin-wrath",
+      "track": "trk-corban",
+      "kind": "battle",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Lake Battle of Dun Crin & Death of Evnis — Edana and Vonn confront traitor Evnis in Ardan's marshes while Corban sails east toward Drassil."
+    },
+    {
+      "id": "bn-oathstone",
+      "name": "Battle of the Oathstone & Corban's…",
+      "at": [
+        789.3,
+        485.3
+      ],
+      "date": "Wrath · Year 4",
+      "era": "era-ruin-wrath",
+      "track": "trk-corban",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Battle of the Oathstone & Corban's Escape from Gramm's Hold — Edana rallies Ardan at the Oathstone while Coralen and Jotun giants free Corban from Rhin's captivity."
+    },
+    {
+      "id": "bn-brikan-veradis",
+      "name": "Veradis's Reckoning at Brikan",
+      "at": [
+        680.2,
+        640.9
+      ],
+      "date": "Ruin · Year 3",
+      "era": "era-ruin-wrath",
+      "track": "trk-tenebral",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Veradis witnesses Nathair's cruelty toward Queen Fidele and leaps into the Rhenus with giant Alcyon to break with the Black Sun."
+    },
+    {
+      "id": "bn-drassil-tunnels",
+      "name": "Corban Leads Survivors Through the…",
+      "at": [
+        680.2,
+        828.4
+      ],
+      "date": "Ruin · Year 3 (Late)",
+      "era": "era-ruin-wrath",
+      "track": "trk-north-drassil",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Corban Leads Survivors Through the Tunnels into Drassil — Corban's band reaches the fortress tree of Drassil ahead of Nathair's siege engines to contest the Otherworld gate."
+    },
+    {
+      "id": "bn-drassil-gate",
+      "name": "Battle of Drassil, Asroth's…",
+      "at": [
+        680.2,
+        265.9
+      ],
+      "date": "Wrath · Year 4 (Climax)",
+      "era": "era-ruin-wrath",
+      "track": "trk-otherworld",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Battle of Drassil, Asroth's Crossing & Starstone Binding — Nathair opens the Otherworld portal; Ben-Elim and Kadoshim clash in the Great Hall; Veradis slays Nathair; Corban and Meical seal Asroth in starstone beneath Drassil."
+    },
+    {
+      "id": "bn-order-founded",
+      "name": "Founding of Dun Seren & Ben-Elim…",
+      "at": [
+        854.1,
+        803.5
+      ],
+      "date": "Post-Wrath · Early Years",
+      "era": "era-peace-130",
+      "track": "trk-north-drassil",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Founding of Dun Seren & Ben-Elim Rule from Drassil — Corban founds the Order of the Bright Star in the west while Ben-Elim fortify Drassil, enforcing strict laws against half-breeds and taking steppe hostages."
+    },
+    {
+      "id": "bn-riv-birth",
+      "name": "Secret Birth of Half-Ben-Elim Riv…",
+      "at": [
+        959.4,
+        860.3
+      ],
+      "date": "~110 Years Post-Wrath",
+      "era": "era-peace-130",
+      "track": "trk-north-drassil",
+      "kind": "birth",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Secret Birth of Half-Ben-Elim Riv at Drassil — White-Wing Aphra conceals her child by Ben-Elim High Captain Kol, raising Riv as her younger sister."
+    },
+    {
+      "id": "bn-starstone-lake",
+      "name": "Ambush at Starstone Lake & Olin's…",
+      "at": [
+        1024.2,
+        803.5
+      ],
+      "date": "130 Years Post-Wrath ·…",
+      "era": "era-blood-bone",
+      "track": "trk-north-drassil",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Ambush at Starstone Lake & Olin's Sacrifice — Drem, Olin, Sig, and Cullen uncover Fritha's blood-magic cult harvesting starstone in the Desolation; Olin dies so Drem can escape."
+    },
+    {
+      "id": "bn-riv-secret",
+      "name": "Discovery of Riv's Winged…",
+      "at": [
+        1177.1,
+        860.3
+      ],
+      "date": "130 Years Post-Wrath ·…",
+      "era": "era-blood-bone",
+      "track": "trk-north-drassil",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Discovery of Riv's Winged Bloodline at Drassil — Riv's angelic heritage surfaces; Ben-Elim zealots hunt her as she bonds with Sirak hostage Prince Bleda."
+    },
+    {
+      "id": "bn-arcona-revolt",
+      "name": "Bleda & Jin Unite the Rival Sirak…",
+      "at": [
+        1330,
+        831.9
+      ],
+      "date": "130 Years Post-Wrath ·…",
+      "era": "era-blood-bone",
+      "track": "trk-north-drassil",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Bleda & Jin Unite the Rival Sirak and Cheren Clans in Arcona — Setting aside blood-feuds and Ben-Elim resentment, Bleda and Jin rally the united steppe cavalry to march south on Asroth's flank."
+    },
+    {
+      "id": "bn-asroth-freed",
+      "name": "Breaching of Drassil & Release of…",
+      "at": [
+        1024.2,
+        241
+      ],
+      "date": "130 Years Post-Wrath ·…",
+      "era": "era-blood-bone",
+      "track": "trk-otherworld",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Breaching of Drassil & Release of Asroth — Fritha shatters Asroth's starstone prison beneath Drassil; Asroth arms his Kadoshim and undead Revenants and drives Meical west."
+    },
+    {
+      "id": "bn-balara",
+      "name": "Final Battle of Balara's Plain",
+      "at": [
+        1330,
+        297.8
+      ],
+      "date": "130 Years Post-Wrath ·…",
+      "era": "era-blood-bone",
+      "track": "trk-otherworld",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Order of the Bright Star, Riv's Ben-Elim, Sig's giants, and Bleda & Jin's united Sirak–Cheren cavalry converge to overthrow Asroth and Fritha."
+    },
+    {
+      "id": "bn-forn-flight",
+      "name": "Sig's Retreat to Dun Seren & Riv's…",
+      "at": [
+        1024.2,
+        428.5
+      ],
+      "date": "130 Years Post-Wrath ·…",
+      "era": "era-blood-bone",
+      "track": "trk-corban",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Sig's Retreat to Dun Seren & Riv's Refuge in Forn Forest — Sig brings Drem and Cullen to Dun Seren; Riv shelters in Forn Forest while Bleda and Jin return to Arcona to rally warring steppe clans."
+    },
+    {
+      "id": "bn-dun-seren-siege",
+      "name": "Siege of Dun Seren & Alliance of…",
+      "at": [
+        1330,
+        485.3
+      ],
+      "date": "130 Years Post-Wrath ·…",
+      "era": "era-blood-bone",
+      "track": "trk-corban",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Siege of Dun Seren & Alliance of Order and Ben-Elim — Drem, Cullen, Sig, and Tain hold Dun Seren against Fritha's Revenants; humbled Meical and Riv unite surviving Ben-Elim with humanity."
+    }
+  ],
+  "links": [
+    {
+      "from": "bn-fall-asroth",
+      "to": "bn-drassil-gate",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Ancient Banishing drives…"
+    },
+    {
+      "from": "bn-evnis-pact",
+      "to": "bn-dun-carreg",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "18-year sleeper betrayal…"
+    },
+    {
+      "from": "bn-jerolin-eclipse",
+      "to": "bn-dun-carreg",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Nathair launches rapid…"
+    },
+    {
+      "from": "bn-brikan-veradis",
+      "to": "bn-drassil-gate",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Veradis defects and…"
+    },
+    {
+      "from": "bn-drassil-gate",
+      "to": "bn-order-founded",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Asroth's starstone…"
+    },
+    {
+      "from": "bn-order-founded",
+      "to": "bn-riv-birth",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "Century of Ben-Elim…"
+    },
+    {
+      "from": "bn-starstone-lake",
+      "to": "bn-asroth-freed",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Fritha's harvested…"
+    },
+    {
+      "from": "bn-riv-secret",
+      "to": "bn-forn-flight",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Angelic persecution…"
+    },
+    {
+      "from": "bn-asroth-freed",
+      "to": "bn-dun-seren-siege",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Freed Demon King drives…"
+    },
+    {
+      "from": "bn-dun-seren-siege",
+      "to": "bn-balara",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Western Order, Ben-Elim,…"
+    }
+  ],
+  "note": "Chronological structure of The Faithful and the Fallen (Relative Two-Epoch Chronology: God-War Years 1–4…). Temporal mechanics: Bimodal temporal structure: four densely packed war years in The Faithful and the Fallen, a single 130-year historical jump (Ben-Elim hegemony over Drassil), and a rapid three-book apocalyptic campaign in Of Blood and Bone; Prologue flashback offset: Evnis's Darkwood pact precedes Malice…",
+  "sources": [
+    "https://faithfulandthefallen.fandom.com/wiki/The_Faithful_and_the_Fallen",
+    "https://faithfulandthefallen.fandom.com/wiki/Of_Blood_and_Bone",
+    "https://www.hachettebookgroup.com/titles/john-gwynne/malice/9780316399715/?lens=orbit",
+    "https://www.supersummary.com/malice-john-gwynne/summary/",
+    "https://www.foodforthoughtreviews.com/malice-study-guide",
+    "https://cdn.waterstones.com/special/pdf/9780230758469.pdf#page=8"
+  ]
+}

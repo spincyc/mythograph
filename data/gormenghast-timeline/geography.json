@@ -1,0 +1,492 @@
+{
+  "chart": "timeline",
+  "calendar": "Titus Groan's Age Calendar (Years 0–22+, anchored to…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 88,
+        "label": "Pre-Year 0",
+        "sublabel": "The Seventy-Five…",
+        "major": true
+      },
+      {
+        "x": 337.9,
+        "label": "Years 0 – 2",
+        "sublabel": "Titus Groan ·…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 587.8,
+        "label": "Years 2 – 7",
+        "sublabel": "Titus's Early…",
+        "major": true
+      },
+      {
+        "x": 867.7,
+        "label": "Ages 7 – 17",
+        "sublabel": "Gormenghast ·…",
+        "major": true
+      },
+      {
+        "x": 1231.8,
+        "label": "Early 20s…",
+        "sublabel": "Titus Alone ·…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "ancient-ritual",
+      "label": "The Seventy-Five Earls…",
+      "dates": "Pre-Year 0",
+      "xLeft": 40,
+      "xRight": 136,
+      "kind": "mythic"
+    },
+    {
+      "id": "titus-groan",
+      "label": "Titus Groan · Birth to…",
+      "dates": "Years 0 – 2",
+      "xLeft": 142,
+      "xRight": 533.8,
+      "kind": "era"
+    },
+    {
+      "id": "interlude",
+      "label": "Titus's Early Childhood &…",
+      "dates": "Years 2 – 7",
+      "xLeft": 539.8,
+      "xRight": 635.8,
+      "kind": "era"
+    },
+    {
+      "id": "gormenghast-novel",
+      "label": "Gormenghast · Rebellion &…",
+      "dates": "Ages 7 – 17",
+      "xLeft": 641.8,
+      "xRight": 1093.6,
+      "kind": "era"
+    },
+    {
+      "id": "titus-alone",
+      "label": "Titus Alone · The Outer…",
+      "dates": "Early 20s (Undefined Span)",
+      "xLeft": 1099.6,
+      "xRight": 1364,
+      "kind": "epoch"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "groan-track",
+      "label": "Titus & House of Groan",
+      "sublabel": "Castle Succession &…",
+      "yTop": 170,
+      "yBottom": 347.5,
+      "kind": "personal",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "steerpike-track",
+      "label": "Steerpike & Ritual Politics",
+      "sublabel": "Usurpation Inside the…",
+      "yTop": 357.5,
+      "yBottom": 535,
+      "kind": "faction",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "outer-carvers",
+      "label": "Bright Carvers & Wild Forest",
+      "sublabel": "Beyond the Great Outer…",
+      "yTop": 545,
+      "yBottom": 722.5,
+      "kind": "realm",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "metropolis",
+      "label": "The Outer World & Metropolis",
+      "sublabel": "Titus Alone",
+      "yTop": 732.5,
+      "yBottom": 910,
+      "kind": "world",
+      "tint": "#7b4397"
+    }
+  ],
+  "spans": [
+    {
+      "label": "Mr. Flay's Forest Exile",
+      "track": "outer-carvers",
+      "x0": 319.9,
+      "x1": 742.8,
+      "y": 709.5,
+      "h": 13,
+      "kind": "hibernation",
+      "note": "Banished by Countess Gertrude after hurling a white cat at Steerpike, Flay survives in the wild woods before returning to expose Steerpike."
+    },
+    {
+      "label": "Steerpike's Ascent & Reign as…",
+      "track": "steerpike-track",
+      "x0": 319.9,
+      "x1": 838.8,
+      "y": 522,
+      "h": 13,
+      "kind": "reign",
+      "note": "Seventeen-year climb from kitchen scullion to absolute shadow ruler of Gormenghast's liturgy."
+    },
+    {
+      "label": "Life of The Thing in the Twisted…",
+      "track": "outer-carvers",
+      "x0": 614.8,
+      "x1": 885.7,
+      "y": 709.5,
+      "h": 13,
+      "kind": "lifespan",
+      "note": "Feral existence of Keda's daughter outside the castle until struck by lightning during a storm."
+    }
+  ],
+  "events": [
+    {
+      "id": "gh-birth",
+      "name": "Birth of Titus Groan (77th Heir)",
+      "at": [
+        176,
+        241
+      ],
+      "date": "Year 0",
+      "era": "titus-groan",
+      "track": "groan-track",
+      "kind": "birth",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Flay trudges up to Rottcodd's Hall of Bright Carvings with news of Titus's birth; Steerpike escapes Swelter's Great Kitchens."
+    },
+    {
+      "id": "gh-flay-swelter",
+      "name": "Duel in the Hall of Spiders &…",
+      "at": [
+        337.9,
+        297.8
+      ],
+      "date": "Year 1–2",
+      "era": "titus-groan",
+      "track": "groan-track",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Duel in the Hall of Spiders & Sepulchrave's End — Banished Mr. Flay slays Chef Swelter; mad Earl Sepulchrave hauls Swelter's corpse to the Tower of Flints and is devoured by death-owls."
+    },
+    {
+      "id": "gh-earling",
+      "name": "The Earling Ceremony on…",
+      "at": [
+        499.8,
+        269.4
+      ],
+      "date": "Year 2",
+      "era": "titus-groan",
+      "track": "groan-track",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "The Earling Ceremony on Gormenghast Lake — Infant Titus is formally invested as 77th Earl of Groan on a raft; he drops the sacred stone into the lake, foretelling his revolt against ritual."
+    },
+    {
+      "id": "gh-keda-duel",
+      "name": "Keda's Wet-Nursing & Fatal Duel of…",
+      "at": [
+        337.9,
+        640.9
+      ],
+      "date": "Year 1",
+      "era": "titus-groan",
+      "track": "outer-carvers",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Keda's Wet-Nursing & Fatal Duel of Rantel and Braigon — After nursing infant Titus, Keda returns to the Mud Dwellings where rival lovers Rantel and Braigon kill each other; Keda bears The Thing and dies on the crags."
+    },
+    {
+      "id": "gh-library-fire",
+      "name": "Arson of the Great Library &…",
+      "at": [
+        337.9,
+        453.4
+      ],
+      "date": "Year 1",
+      "era": "titus-groan",
+      "track": "steerpike-track",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Arson of the Great Library & Sourdust's Death — Manipulated by Steerpike, Cora and Clarice burn Sepulchrave's library; Sourdust perishes and Steerpike stages a 'heroic' rescue to gain Barquentine's favor."
+    },
+    {
+      "id": "gh-barquentine-murder",
+      "name": "Steerpike Murders Barquentine &…",
+      "at": [
+        675.8,
+        428.5
+      ],
+      "date": "c. Year 8–10",
+      "era": "gormenghast-novel",
+      "track": "steerpike-track",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Steerpike Murders Barquentine & Seizes Ritual Office — Steerpike sets Barquentine ablaze and drowns him, claiming the Mastership of Ritual while imprisoning Cora and Clarice to starve in an unreachable attic."
+    },
+    {
+      "id": "gh-irma-wedding",
+      "name": "Irma Prunesquallor's Faculty…",
+      "at": [
+        867.7,
+        485.3
+      ],
+      "date": "c. Year 12–14",
+      "era": "gormenghast-novel",
+      "track": "steerpike-track",
+      "kind": "milestone",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Irma Prunesquallor's Faculty Soiree & Marriage to Bellgrove — Comedic domestic counterpoint inside the castle as Headmaster Bellgrove wins Irma's hand."
+    },
+    {
+      "id": "gh-unmasking",
+      "name": "Discovery of the Twins' Skeletons…",
+      "at": [
+        1059.6,
+        456.9
+      ],
+      "date": "Year 17",
+      "era": "gormenghast-novel",
+      "track": "steerpike-track",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Discovery of the Twins' Skeletons & Death of Mr. Flay — Returned exile Flay leads Titus and Dr. Prunesquallor to Cora and Clarice's corpses; Steerpike kills Flay and flees as rain begins."
+    },
+    {
+      "id": "gh-thing-death",
+      "name": "Titus's Forest Encounters &…",
+      "at": [
+        867.7,
+        640.9
+      ],
+      "date": "Year 16",
+      "era": "gormenghast-novel",
+      "track": "outer-carvers",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Titus's Forest Encounters & Lightning Death of The Thing — Rebellious adolescent Titus rides into the woods to pursue Keda's feral daughter, only to witness lightning strike her dead before he can reach her."
+    },
+    {
+      "id": "gh-flood",
+      "name": "The Great Flood, Fuchsia's…",
+      "at": [
+        675.8,
+        241
+      ],
+      "date": "Year 17",
+      "era": "gormenghast-novel",
+      "track": "groan-track",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "The Great Flood, Fuchsia's Drowning & Death of Steerpike — Torrential rain submerges the lower castle; Gertrude shelters the Mud Dwellers, grief-stricken Fuchsia slips and drowns, and 17-year-old Titus hunts and kills Steerpike in the…"
+    },
+    {
+      "id": "gh-abdication",
+      "name": "Titus Abandons Gormenghast Through…",
+      "at": [
+        1059.6,
+        297.8
+      ],
+      "date": "Year 17",
+      "era": "gormenghast-novel",
+      "track": "groan-track",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Titus Abandons Gormenghast Through the Postern Gate — Defying Countess Gertrude, Titus renounces his 77th Earldom and rides beyond Gormenghast Mountain into an uncharted world."
+    },
+    {
+      "id": "gh-metropolis",
+      "name": "Metropolis Arrival, Muzzlehatch,…",
+      "at": [
+        1133.6,
+        803.5
+      ],
+      "date": "Early 20s",
+      "era": "titus-alone",
+      "track": "metropolis",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Metropolis Arrival, Muzzlehatch, Juno & Under-River — Titus enters a surreal futuristic city, bonds with Muzzlehatch and Juno, stands trial, and descends into the subterranean Under-River where Muzzlehatch slays sadistic guard Veil."
+    },
+    {
+      "id": "gh-black-house",
+      "name": "Cheeta's Black House Masquerade &…",
+      "at": [
+        1330,
+        860.3
+      ],
+      "date": "Early 20s",
+      "era": "titus-alone",
+      "track": "metropolis",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Cheeta's Black House Masquerade & Factory Explosion — Cheeta stages a grotesque parody of Gormenghast to break Titus's sanity; Muzzlehatch blows up the Factory and dies fighting the Helmeted Police while Titus escapes by air."
+    },
+    {
+      "id": "gh-cannon",
+      "name": "The Sevenfold Dawn Cannon & Final…",
+      "at": [
+        1231.8,
+        265.9
+      ],
+      "date": "Early 20s",
+      "era": "titus-alone",
+      "track": "groan-track",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "The Sevenfold Dawn Cannon & Final Renunciation — Hearing Gormenghast's sevenfold dawn cannon beyond a misty ridge, Titus realizes he carries his home safely within his own mind and deliberately walks away into freedom."
+    }
+  ],
+  "links": [
+    {
+      "from": "gh-birth",
+      "to": "gh-library-fire",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Steerpike's escape…"
+    },
+    {
+      "from": "gh-library-fire",
+      "to": "gh-flay-swelter",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Library loss drives…"
+    },
+    {
+      "from": "gh-flay-swelter",
+      "to": "gh-earling",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Sepulchrave's death…"
+    },
+    {
+      "from": "gh-keda-duel",
+      "to": "gh-thing-death",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Keda's orphan grows…"
+    },
+    {
+      "from": "gh-barquentine-murder",
+      "to": "gh-unmasking",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Attic skeletons expose…"
+    },
+    {
+      "from": "gh-unmasking",
+      "to": "gh-flood",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Manhunt converges with…"
+    },
+    {
+      "from": "gh-flood",
+      "to": "gh-abdication",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Fuchsia's death &…"
+    },
+    {
+      "from": "gh-abdication",
+      "to": "gh-metropolis",
+      "kind": "world-hop",
+      "certainty": "canonical",
+      "label": "Crossing from Gothic…"
+    },
+    {
+      "from": "gh-metropolis",
+      "to": "gh-black-house",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Titus's fever-dreams…"
+    },
+    {
+      "from": "gh-black-house",
+      "to": "gh-cannon",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Airborne escape lands…"
+    }
+  ],
+  "note": "Chronological structure of Gormenghast (Titus Groan's Age Calendar (Years 0–22+, anchored to…). Temporal mechanics: Dual temporality: Gormenghast's ancient Books of Ritual treat every day as an eternal recurrence of 76 prior earldoms, while Titus's biological coming-of-age (0 -> 2 -> 7 -> 17 -> early 20s) ruptures timelessness into linear history.; Unexplained five-year gap between Book One (Titus's Earling at age…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Titus_Groan",
+    "https://en.wikipedia.org/wiki/Gormenghast_(novel)",
+    "https://en.wikipedia.org/wiki/Titus_Alone",
+    "https://en.wikipedia.org/wiki/Gormenghast_(series)",
+    "https://en.wikipedia.org/wiki/Steerpike",
+    "https://en.wikipedia.org/wiki/Mervyn_Peake"
+  ]
+}

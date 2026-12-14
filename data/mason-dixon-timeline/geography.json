@@ -1,0 +1,535 @@
+{
+  "chart": "timeline",
+  "calendar": "Dual Julian/Gregorian 18th-century calendar…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 133.2,
+        "label": "1752–1759",
+        "sublabel": "The Missing…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 351.8,
+        "label": "1760–1763",
+        "sublabel": "Part I:…",
+        "major": true
+      },
+      {
+        "x": 675.7,
+        "label": "Nov 1763–Oct 1767",
+        "sublabel": "Part II: America…",
+        "major": true
+      },
+      {
+        "x": 1052.2,
+        "label": "1768–Oct 1786",
+        "sublabel": "Part III: Last…",
+        "major": true
+      },
+      {
+        "x": 1297.2,
+        "label": "Dec 1786",
+        "sublabel": "The Frame…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "calendar-gap-1752",
+      "label": "The Missing Eleven Days &…",
+      "dates": "1752–1759",
+      "xLeft": 40,
+      "xRight": 226.3,
+      "kind": "dilation"
+    },
+    {
+      "id": "part1-transit-1761",
+      "label": "Part I: Latitudes &…",
+      "dates": "1760–1763",
+      "xLeft": 232.3,
+      "xRight": 471.2,
+      "kind": "era"
+    },
+    {
+      "id": "part2-america",
+      "label": "Part II: America ·…",
+      "dates": "Nov 1763–Oct 1767",
+      "xLeft": 477.2,
+      "xRight": 874.1,
+      "kind": "era"
+    },
+    {
+      "id": "part3-last-transit",
+      "label": "Part III: Last Transit ·…",
+      "dates": "1768–Oct 1786",
+      "xLeft": 880.1,
+      "xRight": 1224.3,
+      "kind": "era"
+    },
+    {
+      "id": "frame-dec-1786",
+      "label": "The Frame Narrative ·…",
+      "dates": "Dec 1786",
+      "xLeft": 1230.3,
+      "xRight": 1364,
+      "kind": "cycle"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "frame-1786",
+      "label": "1786 Philadelphia Frame…",
+      "sublabel": "Cherrycoke & LeSpark…",
+      "yTop": 170,
+      "yBottom": 310,
+      "kind": "thread",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "mason",
+      "label": "Charles Mason",
+      "sublabel": "Greenwich, Cape, Line,…",
+      "yTop": 320,
+      "yBottom": 460,
+      "kind": "personal",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "dixon",
+      "label": "Jeremiah Dixon",
+      "sublabel": "Cockfield, Cape, Line…",
+      "yTop": 470,
+      "yBottom": 610,
+      "kind": "personal",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "astronomy-empire",
+      "label": "Royal Society, Transits &…",
+      "sublabel": "Calendar Act, Venus…",
+      "yTop": 620,
+      "yBottom": 760,
+      "kind": "world",
+      "tint": "#7b4397"
+    },
+    {
+      "id": "picaresque-frontier",
+      "label": "Frontier & Gothic Subplots",
+      "sublabel": "Zhang, Zarpazo, Eliza…",
+      "yTop": 770,
+      "yBottom": 910,
+      "kind": "thread",
+      "tint": "#a37a2b"
+    }
+  ],
+  "spans": [
+    {
+      "label": "HMS Seahorse Transit of Venus…",
+      "track": "astronomy-empire",
+      "x0": 150,
+      "x1": 626.7,
+      "y": 747,
+      "h": 13,
+      "kind": "voyage",
+      "note": "Royal Society voyage diverted from Sumatra to Cape Town and St. Helena."
+    },
+    {
+      "label": "The Survey of the Mason–Dixon Line",
+      "track": "mason",
+      "x0": 150,
+      "x1": 801.8,
+      "y": 447,
+      "h": 13,
+      "kind": "voyage",
+      "note": "Nearly four years establishing the Star-Gazers' Stone, Delmarva lines, Twelve-Mile Circle, and cutting the 233-mile West Visto."
+    },
+    {
+      "label": "Mason's Lunar Tables Years in…",
+      "track": "mason",
+      "x0": 673.8,
+      "x1": 1208.3,
+      "y": 447,
+      "h": 13,
+      "kind": "era",
+      "note": "Bitter, meticulous revisions of Tobias Mayer's lunar tables under Astronomer Royal Nevil Maskelyne."
+    },
+    {
+      "label": "Cherrycoke's Christmastide…",
+      "track": "frame-1786",
+      "x0": 1279.2,
+      "x1": 1352,
+      "y": 297,
+      "h": 13,
+      "kind": "cycle",
+      "note": "Snowbound Philadelphia hearth sessions framing the entire novel."
+    }
+  ],
+  "events": [
+    {
+      "id": "md-missing-eleven-days",
+      "name": "The Missing Eleven Days (Sept 2 →…",
+      "at": [
+        133.2,
+        695.6
+      ],
+      "date": "Sept 2–14, 1752",
+      "era": "calendar-gap-1752",
+      "track": "astronomy-empire",
+      "kind": "paradox",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "The Missing Eleven Days (Sept 2 → Sept 14, 1752 Calendar Gap) — Britain adopts the Gregorian calendar, erasing Sept 3–13; riots cry 'Give us our Eleven Days!' and Mason later recounts slipping into an eerie temporal vortex inside the…"
+    },
+    {
+      "id": "md-rebekah-death",
+      "name": "Death of Rebekah Mason in Childbirth",
+      "at": [
+        133.2,
+        395.6
+      ],
+      "date": "Feb 13, 1759",
+      "era": "calendar-gap-1752",
+      "track": "mason",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Charles Mason's first wife dies at Greenwich and is buried in Sapperton, plunging Mason into lifelong grief and spectral visitations."
+    },
+    {
+      "id": "md-seahorse-battle",
+      "name": "HMS Seahorse vs. French Frigate…",
+      "at": [
+        266.3,
+        676
+      ],
+      "date": "Jan 10, 1761",
+      "era": "part1-transit-1761",
+      "track": "astronomy-empire",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "HMS Seahorse vs. French Frigate L'Émeraude off Plymouth — Bloody sea engagement cripples Captain Smith's frigate, forcing repairs at Plymouth and aborting the Royal Society's Sumatra (Bencoolen) mandate."
+    },
+    {
+      "id": "md-transit-1761",
+      "name": "First Transit of Venus Observed at…",
+      "at": [
+        437.2,
+        720.8
+      ],
+      "date": "June 6, 1761",
+      "era": "part1-transit-1761",
+      "track": "astronomy-empire",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "First Transit of Venus Observed at Cape of Good Hope — Lodging with the scheming Vroom household and witnessing Cape slavery through Austra, Mason and Dixon capture crystal-clear measurements of Venus crossing the sun."
+    },
+    {
+      "id": "md-st-helena",
+      "name": "St. Helena Winter with Maskelyne &…",
+      "at": [
+        351.8,
+        395.6
+      ],
+      "date": "Oct 1761–Apr 1762",
+      "era": "part1-transit-1761",
+      "track": "mason",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "St. Helena Winter with Maskelyne & Rebekah's Ghost — Joining cloud-thwarted Nevil Maskelyne on St. Helena for gravity pendulum and lunar-distance tests, Mason encounters Rebekah's apparition in the volcanic mist."
+    },
+    {
+      "id": "md-philadelphia-arrival",
+      "name": "Mason & Dixon Arrive in…",
+      "at": [
+        675.7,
+        395.6
+      ],
+      "date": "Nov 15, 1763",
+      "era": "part2-america",
+      "track": "mason",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Mason & Dixon Arrive in Philadelphia Aboard the Hannibal — Commissioned by the Penns and Lord Baltimore, the astronomers land in Philadelphia and encounter Benjamin Franklin's electric theatrics."
+    },
+    {
+      "id": "md-paxton-massacre",
+      "name": "Paxton Boys Massacre the Conestoga…",
+      "at": [
+        511.2,
+        676
+      ],
+      "date": "Dec 14 & 27, 1763",
+      "era": "part2-america",
+      "track": "astronomy-empire",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Paxton Boys Massacre the Conestoga in Lancaster — Scots-Irish frontier vigilantes slaughter peaceful Conestoga villagers inside Lancaster's workhouse; Mason visits the bloodstained site weeks later, grasping America's hidden terror."
+    },
+    {
+      "id": "md-warrior-path-halt",
+      "name": "Six Nations Halt the Line at Great…",
+      "at": [
+        840.1,
+        720.8
+      ],
+      "date": "Oct 9, 1767",
+      "era": "part2-america",
+      "track": "astronomy-empire",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Six Nations Halt the Line at Great Warrior Path (Dunkard Creek) — 233 miles west of the Delaware, Chief Hendrick and the Six Nations escort declare the Line shall advance no further across the sacred Great Warrior Path."
+    },
+    {
+      "id": "md-stargazers-stone",
+      "name": "Star-Gazers' Stone Established at…",
+      "at": [
+        511.2,
+        526
+      ],
+      "date": "Jan–Dec 1764",
+      "era": "part2-america",
+      "track": "dixon",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Star-Gazers' Stone Established at Harlan's Farm & Delmarva Lines — Mason and Dixon anchor their base observatory at John Harland's farm, then measure the Transpeninsular Line, Tangent Line, and Twelve-Mile Circle around New Castle."
+    },
+    {
+      "id": "md-mount-vernon",
+      "name": "Mount Vernon Visit with George…",
+      "at": [
+        840.1,
+        570.8
+      ],
+      "date": "Spring 1765",
+      "era": "part2-america",
+      "track": "dixon",
+      "kind": "milestone",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Mount Vernon Visit with George Washington & Gershom — Sharing pipes of Mount Vernon hemp with former surveyor George Washington while enslaved valet Gershom skewers Enlightenment pieties; in Baltimore, Dixon strikes a slave-driver."
+    },
+    {
+      "id": "md-visto-zhang-duck",
+      "name": "Cutting the West Visto · Captain…",
+      "at": [
+        675.7,
+        845.6
+      ],
+      "date": "1765–1767",
+      "era": "part2-america",
+      "track": "picaresque-frontier",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Cutting the West Visto · Captain Zhang, Zarpazo & Mechanical Duck — As axemen carve an 8-yard straight Enlightenment scar across the Susquehanna, Blue Ridge, and Alleghenies, Chinese geomancer Captain Zhang warns the Line channels lethal…"
+    },
+    {
+      "id": "md-halifax-return",
+      "name": "Delmarva Meridian Arc & Return to…",
+      "at": [
+        914.1,
+        376
+      ],
+      "date": "Jan–Sept 1768",
+      "era": "part3-last-transit",
+      "track": "mason",
+      "kind": "divergence",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Delmarva Meridian Arc & Return to England on Halifax Packet — After measuring a degree of latitude on Delmarva for the Royal Society, Mason and Dixon sail home from Philadelphia in September 1768."
+    },
+    {
+      "id": "md-mason-mary-tables",
+      "name": "Mason Marries Mary & Revises…",
+      "at": [
+        1052.2,
+        420.8
+      ],
+      "date": "1770–1785",
+      "era": "part3-last-transit",
+      "track": "mason",
+      "kind": "milestone",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Mason Marries Mary & Revises Mayer's Lunar Tables — Passed over by Astronomer Royal Nevil Maskelyne for Greenwich succession, Mason marries Mary and spends years refining lunar tables in Gloucestershire."
+    },
+    {
+      "id": "md-mason-death-philly",
+      "name": "Mason's Final Return & Death in…",
+      "at": [
+        1190.3,
+        398.4
+      ],
+      "date": "Sept–Oct 25, 1786",
+      "era": "part3-last-transit",
+      "track": "mason",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Mason's Final Return & Death in Philadelphia — Sailing back across the Atlantic with Mary and eight children, an ailing Mason writes to Benjamin Franklin, dies in Philadelphia on October 25, 1786, and is buried at Christ Church."
+    },
+    {
+      "id": "md-transit-1769",
+      "name": "Second Transit of Venus · Dixon at…",
+      "at": [
+        914.1,
+        526
+      ],
+      "date": "June 3, 1769",
+      "era": "part3-last-transit",
+      "track": "dixon",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Second Transit of Venus · Dixon at Hammerfest / Northern Threshold — Separated for the 1769 Transit, Mason observes from County Cavan, Ireland while Dixon sails north to Hammerfest—touching Pynchon's Hollow Earth mythos at the Northern…"
+    },
+    {
+      "id": "md-durham-farewell",
+      "name": "Final Tender Meeting in County…",
+      "at": [
+        1190.3,
+        570.8
+      ],
+      "date": "1778–Jan 22, 1779",
+      "era": "part3-last-transit",
+      "track": "dixon",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Final Tender Meeting in County Durham & Dixon's Death — Charles Mason journeys north to bid a quiet, moving farewell to Jeremiah Dixon before Dixon dies in Cockfield on January 22, 1779."
+    },
+    {
+      "id": "md-frame-christmas-1786",
+      "name": "Snowy Christmas 1786 · Cherrycoke…",
+      "at": [
+        1297.2,
+        245.6
+      ],
+      "date": "Dec 1786",
+      "era": "frame-dec-1786",
+      "track": "frame-1786",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Snowy Christmas 1786 · Cherrycoke Narrates at LeSpark House — Weeks after Mason's burial, Rev. Wicks Cherrycoke spins the entire chronicle beside his sister Elizabeth's Philadelphia hearth, closing on William and Doctor Isaac Mason's…"
+    }
+  ],
+  "links": [
+    {
+      "from": "md-missing-eleven-days",
+      "to": "md-visto-zhang-duck",
+      "kind": "time-loop",
+      "certainty": "canonical",
+      "label": "Eleven-day missing…"
+    },
+    {
+      "from": "md-rebekah-death",
+      "to": "md-st-helena",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Bereavement triggers…"
+    },
+    {
+      "from": "md-seahorse-battle",
+      "to": "md-transit-1761",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "label": "Battle damage diverts…"
+    },
+    {
+      "from": "md-transit-1761",
+      "to": "md-transit-1769",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Paired eight-year…"
+    },
+    {
+      "from": "md-mason-death-philly",
+      "to": "md-frame-christmas-1786",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Mason's October funeral…"
+    },
+    {
+      "from": "md-frame-christmas-1786",
+      "to": "md-seahorse-battle",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "1786 parlor narration…"
+    }
+  ],
+  "note": "Chronological structure of Mason & Dixon (Dual Julian/Gregorian 18th-century calendar…). Temporal mechanics: The 1752 Missing Eleven Days (Sept 3–13, 1752): Great Britain dropped eleven days switching from Julian to Gregorian calendars; in Mason & Dixon this gap becomes a literal temporal rift where Mason claims to step into a non-existent September 3, 1752.; Dual-track frame narrative: all three parts unfold…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Mason_%26_Dixon",
+    "https://masondixon.pynchonwiki.com/",
+    "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750",
+    "https://en.wikipedia.org/wiki/Mason%E2%80%93Dixon_line",
+    "https://en.wikipedia.org/wiki/Transit_of_Venus",
+    "https://en.wikipedia.org/wiki/HMS_Seahorse_(1748)"
+  ]
+}

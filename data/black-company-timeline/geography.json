@@ -1,0 +1,488 @@
+{
+  "chart": "timeline",
+  "calendar": "Years of the Annals (Years 1–44) aligned with…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 143,
+        "label": "c. 140–175 NR",
+        "sublabel": "Khatovar…",
+        "major": true
+      },
+      {
+        "x": 325.9,
+        "label": "c. 175–545 NR",
+        "sublabel": "370-Year Seal…",
+        "major": true
+      },
+      {
+        "x": 567,
+        "label": "Years 1–16 (c.…",
+        "sublabel": "Books of the North",
+        "major": true
+      },
+      {
+        "x": 895.4,
+        "label": "Years 14–24 (c.…",
+        "sublabel": "Books of the…",
+        "major": true
+      },
+      {
+        "x": 1136.5,
+        "label": "Years 25–39 (c.…",
+        "sublabel": "15-Year Stasis &…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 1290.2,
+        "label": "Years 40–44 (c.…",
+        "sublabel": "Hsien, Khatovar…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "khatovar-domination",
+      "label": "Khatovar Departure & The…",
+      "dates": "c. 140–175 NR",
+      "xLeft": 40,
+      "xRight": 246,
+      "kind": "cycle"
+    },
+    {
+      "id": "barrowland-seal",
+      "label": "370-Year Seal (10 Great…",
+      "dates": "c. 175–545 NR",
+      "xLeft": 252,
+      "xRight": 399.8,
+      "kind": "cycle"
+    },
+    {
+      "id": "books-of-north",
+      "label": "Books of the North",
+      "dates": "Years 1–16 (c. 545–561 NR)",
+      "xLeft": 405.8,
+      "xRight": 728.2,
+      "kind": "era"
+    },
+    {
+      "id": "books-of-south",
+      "label": "Books of the South & Siege…",
+      "dates": "Years 14–24 (c. 559–569…",
+      "xLeft": 734.2,
+      "xRight": 1056.6,
+      "kind": "era"
+    },
+    {
+      "id": "stasis-underground",
+      "label": "15-Year Stasis & Sleepy’s…",
+      "dates": "Years 25–39 (c. 570–584…",
+      "xLeft": 1062.6,
+      "xRight": 1210.4,
+      "kind": "dilation"
+    },
+    {
+      "id": "year-of-skulls",
+      "label": "Hsien, Khatovar & Year of…",
+      "dates": "Years 40–44 (c. 585–589…",
+      "xLeft": 1216.4,
+      "xRight": 1364,
+      "kind": "apocalypse"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "north-theater",
+      "label": "The North & Barrowland",
+      "sublabel": "Jewel Cities, Charm,…",
+      "yTop": 170,
+      "yBottom": 347.5,
+      "kind": "world",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "south-taglios",
+      "label": "Taglios & The Shadowlands",
+      "sublabel": "Dejagore, Overlook &…",
+      "yTop": 357.5,
+      "yBottom": 535,
+      "kind": "world",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "glittering-plain",
+      "label": "Glittering Plain & Linked…",
+      "sublabel": "Ice Caverns, Hsien &…",
+      "yTop": 545,
+      "yBottom": 722.5,
+      "kind": "realm",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "murgen-astral",
+      "label": "Murgen’s Astral & Stasis…",
+      "sublabel": "Time-Slips & 15-Year…",
+      "yTop": 732.5,
+      "yBottom": 910,
+      "kind": "personal",
+      "tint": "#7b4397"
+    }
+  ],
+  "spans": [
+    {
+      "label": "400-Year Absence from Khatovar",
+      "track": "glittering-plain",
+      "x0": 150,
+      "x1": 856.6,
+      "y": 709.5,
+      "h": 13,
+      "kind": "cycle",
+      "note": "Four-century mercenary odyssey before the Black Company finally returns to ruined Khatovar."
+    },
+    {
+      "label": "Lady’s Northern Empire Campaign",
+      "track": "north-theater",
+      "x0": 150,
+      "x1": 558.6,
+      "y": 334.5,
+      "h": 13,
+      "kind": "war",
+      "note": "From Beryl to the Tower of Charm, Juniper, and the Battle of the Barrowland."
+    },
+    {
+      "label": "Shadowmaster War & Siege of…",
+      "track": "south-taglios",
+      "x0": 750.2,
+      "x1": 1035.4,
+      "y": 522,
+      "h": 13,
+      "kind": "war",
+      "note": "March south, Shadowspinner’s trap at Dejagore, and fall of Longshadow at Overlook."
+    },
+    {
+      "label": "Soulcatcher’s Protectorate &…",
+      "track": "south-taglios",
+      "x0": 907.4,
+      "x1": 1040.6,
+      "y": 522,
+      "h": 13,
+      "kind": "reign",
+      "note": "15-year shadow war in Taglios while Company elders lie frozen."
+    },
+    {
+      "label": "Ice Caverns Stasis",
+      "track": "murgen-astral",
+      "x0": 877.4,
+      "x1": 1057.4,
+      "y": 897,
+      "h": 13,
+      "kind": "hibernation",
+      "note": "Croaker, Lady, Murgen, Goblin, and One-Eye trapped in magical stasis on the Glittering Plain."
+    }
+  ],
+  "events": [
+    {
+      "id": "bc-khatovar-exit",
+      "name": "Free Companies Depart Khatovar",
+      "at": [
+        143,
+        640.9
+      ],
+      "date": "c. 150 NR",
+      "era": "khatovar-domination",
+      "track": "glittering-plain",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Black Company leaves southern Khatovar; civilization of Khatovar is later obliterated in their absence."
+    },
+    {
+      "id": "bc-domination-fall",
+      "name": "White Rose Seals the Dominator at…",
+      "at": [
+        143,
+        265.9
+      ],
+      "date": "c. 175 NR",
+      "era": "khatovar-domination",
+      "track": "north-theater",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "White Rose Seals the Dominator at Barrowland — The original White Rose entombs the Dominator, the Lady, and the Ten Who Were Taken."
+    },
+    {
+      "id": "bc-bomanz-wakes",
+      "name": "Bomanz Awakens the Lady",
+      "at": [
+        325.9,
+        265.9
+      ],
+      "date": "c. 545 NR (10 Comet…",
+      "era": "barrowland-seal",
+      "track": "north-theater",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Wizard Bomanz breaks the Barrowland seal, unleashing the Lady and Taken upon the North."
+    },
+    {
+      "id": "bc-beryl-charm",
+      "name": "Beryl Hiring & Battle of Charm",
+      "at": [
+        439.8,
+        241
+      ],
+      "date": "Years 1–4 (c. 545–549 NR)",
+      "era": "books-of-north",
+      "track": "north-theater",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "The Black Company: Soulcatcher hires the Company in Beryl; Lady crushes the Rebel Circle and beheads Soulcatcher at Charm."
+    },
+    {
+      "id": "bc-juniper",
+      "name": "Black Castle of Juniper",
+      "at": [
+        524.6,
+        297.8
+      ],
+      "date": "Years 5–9 (c. 550–554 NR)",
+      "era": "books-of-north",
+      "track": "north-theater",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Shadows Linger: Croaker uncovers the Dominator’s corpse-fed castle in Juniper; Company flees into hiding."
+    },
+    {
+      "id": "bc-barrowland",
+      "name": "Battle of the Barrowland & Naming…",
+      "at": [
+        609.4,
+        269.4
+      ],
+      "date": "Years 10–13 (c. 555–558…",
+      "era": "books-of-north",
+      "track": "north-theater",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Battle of the Barrowland & Naming of the Lady — The White Rose: Darling pins the Dominator beneath the Silver Spike; Silent strips Lady of sorcery; Croaker saves her."
+    },
+    {
+      "id": "bc-silver-spike",
+      "name": "Theft & Destruction of the Silver…",
+      "at": [
+        694.2,
+        241
+      ],
+      "date": "Years 14–16 (c. 559–561…",
+      "era": "books-of-north",
+      "track": "north-theater",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Theft & Destruction of the Silver Spike — The Silver Spike (concurrent with Shadow Games): Darling, Silent, Raven, and Case stop Limper and destroy the Dominator’s remnant."
+    },
+    {
+      "id": "bc-march-south",
+      "name": "March South to Taglios & Trap at…",
+      "at": [
+        768.2,
+        428.5
+      ],
+      "date": "Years 14–17 (c. 559–562…",
+      "era": "books-of-south",
+      "track": "south-taglios",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "March South to Taglios & Trap at Dejagore — Shadow Games: Croaker and mortal Lady lead the Company across the Sea of Torments into Shadowspinner’s trap."
+    },
+    {
+      "id": "bc-dejagore-booboo",
+      "name": "Siege of Dejagore & Abduction of…",
+      "at": [
+        1022.6,
+        485.3
+      ],
+      "date": "Years 17–20 (c. 562–565…",
+      "era": "books-of-south",
+      "track": "south-taglios",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Siege of Dejagore & Abduction of Booboo — Dreams of Steel: Lady rebuilds Taglios’s army to break the siege while Narayan Singh kidnaps her infant daughter Booboo."
+    },
+    {
+      "id": "bc-murgen-slips",
+      "name": "Murgen’s Astral Time-Slips",
+      "at": [
+        895.4,
+        828.4
+      ],
+      "date": "Years 17–20 (c. 562–565…",
+      "era": "books-of-south",
+      "track": "murgen-astral",
+      "kind": "jump",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Bleak Seasons (concurrent with Dreams of Steel): Smoke’s psychic link casts Murgen’s spirit across past, present, and future battles."
+    },
+    {
+      "id": "bc-overlook-trap",
+      "name": "Fall of Longshadow & Stasis Trap…",
+      "at": [
+        895.4,
+        640.9
+      ],
+      "date": "Years 21–24 (c. 566–569…",
+      "era": "books-of-south",
+      "track": "glittering-plain",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Fall of Longshadow & Stasis Trap on Glittering Plain — She Is the Darkness: Croaker topples Overlook, but Soulcatcher traps Croaker, Lady, and Murgen in the Ice Caverns."
+    },
+    {
+      "id": "bc-stasis-liberation",
+      "name": "Sleepy & Tobo Break Stasis;…",
+      "at": [
+        1136.5,
+        640.9
+      ],
+      "date": "Years 25–39 (c. 570–584…",
+      "era": "stasis-underground",
+      "track": "glittering-plain",
+      "kind": "jump",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Sleepy & Tobo Break Stasis; Crossing to Hsien — Water Sleeps: After 15 years underground, Sleepy, Sahra, and adult wizard Tobo free the Captured and cross through the Shadowgate into Hsien."
+    },
+    {
+      "id": "bc-year-of-skulls",
+      "name": "Year of the Skulls, Return to…",
+      "at": [
+        1290.2,
+        640.9
+      ],
+      "date": "Years 40–44 (c. 585–589…",
+      "era": "year-of-skulls",
+      "track": "glittering-plain",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Year of the Skulls, Return to Khatovar & Shivetya’s Vigil — Soldiers Live: Sleepy falls; Company defeats the Voroshk, shatters Kina’s awakening, seals Soulcatcher, reaches Khatovar, and Croaker merges with Shivetya."
+    }
+  ],
+  "links": [
+    {
+      "from": "bc-khatovar-exit",
+      "to": "bc-year-of-skulls",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "400-year cycle returns…"
+    },
+    {
+      "from": "bc-domination-fall",
+      "to": "bc-bomanz-wakes",
+      "kind": "hibernation",
+      "certainty": "canonical",
+      "label": "370 years (10 Great…"
+    },
+    {
+      "from": "bc-barrowland",
+      "to": "bc-silver-spike",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "label": "Darling & Silent remain…"
+    },
+    {
+      "from": "bc-barrowland",
+      "to": "bc-march-south",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "label": "Croaker & Lady march South"
+    },
+    {
+      "from": "bc-dejagore-booboo",
+      "to": "bc-murgen-slips",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Concurrent Dreams of…"
+    },
+    {
+      "from": "bc-overlook-trap",
+      "to": "bc-stasis-liberation",
+      "kind": "hibernation",
+      "certainty": "canonical",
+      "label": "15 years frozen in Ice…"
+    },
+    {
+      "from": "bc-stasis-liberation",
+      "to": "bc-year-of-skulls",
+      "kind": "world-hop",
+      "certainty": "canonical",
+      "label": "Shadowgate passage into…"
+    }
+  ],
+  "note": "Chronological structure of The Black Company (Years of the Annals (Years 1–44) aligned with…). Temporal mechanics: ~400-year Khatovar & Domination cycle: Roughly four centuries elapse between the Free Companies leaving Khatovar, the fall of the Domination, and the apocalyptic Year of the Skulls—measured locally via 37-year appearances of the Great Comet (~10 cycles / 370 years between Barrowland burial and…",
+  "sources": [
+    "https://blackcompany.fandom.com/wiki/Timeline",
+    "https://en.wikipedia.org/wiki/The_Black_Company_(novel)",
+    "https://en.wikipedia.org/wiki/The_Silver_Spike",
+    "https://en.wikipedia.org/wiki/Bleak_Seasons",
+    "https://en.wikipedia.org/wiki/She_Is_the_Darkness",
+    "https://en.wikipedia.org/wiki/Water_Sleeps"
+  ]
+}

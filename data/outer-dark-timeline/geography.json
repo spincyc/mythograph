@@ -1,0 +1,517 @@
+{
+  "chart": "timeline",
+  "calendar": "Indeterminate turn-of-the-20th-century Appalachian…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 109.7,
+        "label": "Eve of Birth",
+        "sublabel": "Prologue · The…",
+        "major": true
+      },
+      {
+        "x": 309.8,
+        "label": "Month 1",
+        "sublabel": "The Hollow ·…",
+        "major": true,
+        "break": true
+      },
+      {
+        "x": 674.6,
+        "label": "Months 2–12",
+        "sublabel": "Divergent Roads…",
+        "major": true
+      },
+      {
+        "x": 1066.8,
+        "label": "Months 13–15",
+        "sublabel": "The Gorge &…",
+        "major": true
+      },
+      {
+        "x": 1294.4,
+        "label": "Years Later",
+        "sublabel": "Epilogue · The…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "prologue-eclipse",
+      "label": "Prologue · The Eclipse…",
+      "dates": "Eve of Birth",
+      "xLeft": 40,
+      "xRight": 179.3,
+      "kind": "mythic"
+    },
+    {
+      "id": "birth-exposure",
+      "label": "The Hollow · Birth,…",
+      "dates": "Month 1",
+      "xLeft": 185.3,
+      "xRight": 434.3,
+      "kind": "era"
+    },
+    {
+      "id": "parallel-roads",
+      "label": "Divergent Roads · Culla's…",
+      "dates": "Months 2–12",
+      "xLeft": 440.3,
+      "xRight": 908.8,
+      "kind": "era"
+    },
+    {
+      "id": "stampede-convergence",
+      "label": "The Gorge & Campfire ·…",
+      "dates": "Months 13–15",
+      "xLeft": 914.8,
+      "xRight": 1218.7,
+      "kind": "apocalypse"
+    },
+    {
+      "id": "marsh-coda",
+      "label": "Epilogue · The Road into…",
+      "dates": "Years Later",
+      "xLeft": 1224.7,
+      "xRight": 1364,
+      "kind": "mythic"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "culla",
+      "label": "Culla Holme",
+      "sublabel": "Flight, scapegoating &…",
+      "yTop": 170,
+      "yBottom": 310,
+      "kind": "personal",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "rinthy",
+      "label": "Rinthy Holme",
+      "sublabel": "Barefoot maternal search",
+      "yTop": 320,
+      "yBottom": 460,
+      "kind": "personal",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "tinker-child",
+      "label": "The Tinker & The Infant",
+      "sublabel": "Peddler's cart &…",
+      "yTop": 470,
+      "yBottom": 610,
+      "kind": "thread",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "triune",
+      "label": "The Grim Triune",
+      "sublabel": "Bearded Leader, Harmon…",
+      "yTop": 620,
+      "yBottom": 760,
+      "kind": "faction",
+      "tint": "#7b4397"
+    },
+    {
+      "id": "wayfarers",
+      "label": "Appalachian Wayfarers",
+      "sublabel": "Salter, Cheatham,…",
+      "yTop": 770,
+      "yBottom": 910,
+      "kind": "world",
+      "tint": "#a37a2b"
+    }
+  ],
+  "spans": [
+    {
+      "label": "Culla's Cain-Like Wandering",
+      "track": "culla",
+      "x0": 150,
+      "x1": 842.1,
+      "y": 297,
+      "h": 13,
+      "kind": "voyage",
+      "note": "Guilt-haunted flight across Appalachian hollows, jails, flooded rivers, and dead-end swamps."
+    },
+    {
+      "label": "Rinthy's Barefoot Maternal Quest",
+      "track": "rinthy",
+      "x0": 291.8,
+      "x1": 828.3,
+      "y": 447,
+      "h": 13,
+      "kind": "voyage",
+      "note": "Relentless, gentle pursuit of the Tinker's trail through charitable farmsteads to the charred clearing."
+    },
+    {
+      "label": "The Tinker's Custody of the Infant",
+      "track": "tinker-child",
+      "x0": 291.8,
+      "x1": 632.2,
+      "y": 597,
+      "h": 13,
+      "kind": "lifespan",
+      "note": "From rescue beside the mossy creek glade through mountain wet-nursing and peddling roads until the Triune's ambush."
+    },
+    {
+      "label": "The Grim Triune's Shadowing Trail",
+      "track": "triune",
+      "x0": 456.3,
+      "x1": 969.5,
+      "y": 747,
+      "h": 13,
+      "kind": "era",
+      "note": "Avenging anti-trinity trailing Culla's wake with murders, robbed graves, and severed cables."
+    }
+  ],
+  "events": [
+    {
+      "id": "od-eclipse-dream",
+      "name": "Culla's Eclipse Nightmare of Blind…",
+      "at": [
+        109.7,
+        245.6
+      ],
+      "date": "Eve of Birth",
+      "era": "prologue-eclipse",
+      "track": "culla",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Culla's Eclipse Nightmare of Blind Beggars — Culla dreams of a delegation of blind and crippled supplicants awaiting a prophet's cure only for the sun to blacken into outer darkness."
+    },
+    {
+      "id": "od-birth-exposure",
+      "name": "Birth in the Hollow & Exposure by…",
+      "at": [
+        309.8,
+        245.6
+      ],
+      "date": "Month 1",
+      "era": "birth-exposure",
+      "track": "culla",
+      "kind": "birth",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Birth in the Hollow & Exposure by the Creek — Rinthy bears Culla's child without a midwife; ashamed and panicked, Culla abandons the newborn in a pine glade beside the creek and lies that it died."
+    },
+    {
+      "id": "od-tinker-rescue",
+      "name": "The Tinker Rescues the Infant &…",
+      "at": [
+        309.8,
+        545.6
+      ],
+      "date": "Month 1",
+      "era": "birth-exposure",
+      "track": "tinker-child",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "The Tinker Rescues the Infant & Finds a Wet Nurse — An itinerant tinware peddler hears the exposed baby crying in the woods, takes him up, and places him temporarily with a mountain wet nurse."
+    },
+    {
+      "id": "od-empty-grave",
+      "name": "Rinthy Exhumes the Empty Grave &…",
+      "at": [
+        309.8,
+        395.6
+      ],
+      "date": "Month 1",
+      "era": "birth-exposure",
+      "track": "rinthy",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Rinthy Exhumes the Empty Grave & Sets Out — Discovering no bones beneath the mound Culla showed her, Rinthy leaves the cabin barefoot to track the tinker across the mountains—never meeting Culla again."
+    },
+    {
+      "id": "od-salter-murder",
+      "name": "Squire Salter's Farm, Stolen Boots…",
+      "at": [
+        474.3,
+        676
+      ],
+      "date": "Month 3",
+      "era": "parallel-roads",
+      "track": "triune",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Squire Salter's Farm, Stolen Boots & Triune Murder — Culla splits brush for Squire Salter and steals his spare boots before fleeing; hours later the Grim Triune arrive, hack Salter to death, and steal his spade, framing Culla."
+    },
+    {
+      "id": "od-cheatham-graves",
+      "name": "Cheatham Grave Desecration & Mob…",
+      "at": [
+        674.6,
+        720.8
+      ],
+      "date": "Month 6",
+      "era": "parallel-roads",
+      "track": "triune",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Cheatham Grave Desecration & Mob Hunt — The Triune exhume coffins in Cheatham cemetery—clothing the Bearded Leader in a stolen black burial suit—so angry townsmen hunt Culla out of the valley."
+    },
+    {
+      "id": "od-midnight-ferry",
+      "name": "Midnight Flood Ferry Cut Loose by…",
+      "at": [
+        874.8,
+        698.4
+      ],
+      "date": "Month 11",
+      "era": "parallel-roads",
+      "track": "triune",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Midnight Flood Ferry Cut Loose by the Triune — Culla crosses a rain-swollen river on a cable flatboat; the Grim Triune board in the dark and sever the iron cable, sweeping the Ferryman and a mounted traveler into the black flood while…"
+    },
+    {
+      "id": "od-kindly-family",
+      "name": "Rinthy Sheltered by the Kindly…",
+      "at": [
+        474.3,
+        376
+      ],
+      "date": "Month 5",
+      "era": "parallel-roads",
+      "track": "rinthy",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Rinthy Sheltered by the Kindly Farm Family — In stark moral contrast to the hostility dogging Culla, humble farmfolk feed, shelter, and pity Rinthy along the red-clay roads."
+    },
+    {
+      "id": "od-cheatham-doctor",
+      "name": "Rinthy Examined by the Cheatham…",
+      "at": [
+        874.8,
+        420.8
+      ],
+      "date": "Month 7",
+      "era": "parallel-roads",
+      "track": "rinthy",
+      "kind": "milestone",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Rinthy Examined by the Cheatham Country Doctor — Weeks out of phase with Culla's flight, Rinthy visits the weary valley physician at Cheatham, who doubts her story yet offers quiet compassion."
+    },
+    {
+      "id": "od-burned-barn",
+      "name": "Burned Barn, Kitchen-Table Trial &…",
+      "at": [
+        674.6,
+        245.6
+      ],
+      "date": "Month 9",
+      "era": "parallel-roads",
+      "track": "culla",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Burned Barn, Kitchen-Table Trial & Forced Labor — Caught sheltering in an outbuilding, Culla is tried across a kitchen table by a backcountry lawman and worked under guard before slipping back onto the road."
+    },
+    {
+      "id": "od-tinker-rebuff",
+      "name": "Rinthy Confronts the Tinker & Is…",
+      "at": [
+        674.6,
+        545.6
+      ],
+      "date": "Month 12",
+      "era": "parallel-roads",
+      "track": "tinker-child",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Rinthy Confronts the Tinker & Is Rebuffed — Tracing the wet nurse's rumor chain, Rinthy briefly overtakes the bitter Tinker's cart, but he angrily denies her the child and drives east into the woods."
+    },
+    {
+      "id": "od-hog-stampede",
+      "name": "Gadarene Hog-Drovers' Bluff…",
+      "at": [
+        1066.8,
+        845.6
+      ],
+      "date": "Month 13",
+      "era": "stampede-convergence",
+      "track": "wayfarers",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Gadarene Hog-Drovers' Bluff Stampede & Lynch Mob — Talking amicably with drover Vernon along a high limestone gorge, Culla watches hundreds of swine stampede inexplicably over the precipice, dragging Vernon to his death; brother Billy and…"
+    },
+    {
+      "id": "od-tinker-hanged",
+      "name": "The Triune Hangs the Tinker &…",
+      "at": [
+        948.8,
+        676
+      ],
+      "date": "Month 14",
+      "era": "stampede-convergence",
+      "track": "triune",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "The Triune Hangs the Tinker & Captures the Child — The Grim Triune overtake the peddler in the eastern woods, leave the Tinker hanged in a dead tree, and blind and scar the captive Holme child."
+    },
+    {
+      "id": "od-campfire-sacrifice",
+      "name": "Convergence at the Triune's…",
+      "at": [
+        1184.7,
+        720.8
+      ],
+      "date": "Month 15",
+      "era": "stampede-convergence",
+      "track": "triune",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Convergence at the Triune's Campfire & Child's Slaughter — Stumbling back into the Triune's night fire, Culla is forced to face his maimed child; when Culla denies him ('He ain't nothin to me'), the Bearded Leader slits the boy's throat…"
+    },
+    {
+      "id": "od-rinthy-ashes",
+      "name": "Rinthy Arrives Too Late at the…",
+      "at": [
+        1066.8,
+        395.6
+      ],
+      "date": "Month 15",
+      "era": "stampede-convergence",
+      "track": "rinthy",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Rinthy Arrives Too Late at the Cold Campfire Ashes — Entering the burnt clearing after both Culla and the Triune have vanished, Rinthy finds only the Tinker's hanging bones and tiny charred remains in the cold ashes."
+    },
+    {
+      "id": "od-blind-man-swamp",
+      "name": "The Blind Man & The Dead-End Swamp…",
+      "at": [
+        1294.4,
+        245.6
+      ],
+      "date": "Years Later",
+      "era": "marsh-coda",
+      "track": "culla",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "The Blind Man & The Dead-End Swamp Road — On a desolate track ending in charred cypress stumps and black marshwater, Culla twice meets a serene ragged Blind Man and watches him march unhesitatingly straight toward the bog."
+    }
+  ],
+  "links": [
+    {
+      "from": "od-eclipse-dream",
+      "to": "od-blind-man-swamp",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Opening nightmare of…"
+    },
+    {
+      "from": "od-birth-exposure",
+      "to": "od-tinker-rescue",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Exposure delivers the…"
+    },
+    {
+      "from": "od-birth-exposure",
+      "to": "od-empty-grave",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "label": "Brother and sister…"
+    },
+    {
+      "from": "od-salter-murder",
+      "to": "od-cheatham-graves",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Triune uses Salter's…"
+    },
+    {
+      "from": "od-tinker-hanged",
+      "to": "od-campfire-sacrifice",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Captured child brought…"
+    },
+    {
+      "from": "od-campfire-sacrifice",
+      "to": "od-rinthy-ashes",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Rinthy reaches the…"
+    }
+  ],
+  "note": "Chronological structure of Outer Dark (Indeterminate turn-of-the-20th-century Appalachian…). Temporal mechanics: No explicit years or named months; elapsed time is measured organically by the infant's growth from exposed newborn to toddler carried in the Tinker's cart.; Out-of-phase spatial convergence: Culla, Rinthy, the Tinker, and the Grim Triune pass through the same valleys, mill-towns, and Cheatham parlor…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Outer_Dark",
+    "https://www.cormacmccarthy.com/",
+    "https://en.wikipedia.org/wiki/Southern_Gothic",
+    "https://en.wikipedia.org/wiki/Cormac_McCarthy",
+    "https://en.wikipedia.org/wiki/Appalachian_Mountains",
+    "https://en.wikipedia.org/wiki/Blue_Ridge_Mountains"
+  ]
+}

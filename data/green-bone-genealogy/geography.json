@@ -1,0 +1,804 @@
+{
+  "chart": "genealogy",
+  "cartouche": [
+    240,
+    42
+  ],
+  "houses": [
+    {
+      "id": "kaul",
+      "name": "Clan Kaul (No Peak)",
+      "color": "#2f6b4f",
+      "note": "Ruling bloodline of the No Peak Clan on Palace Hill in northern Janloon, founded in its modern eminence by Kaul Seningtun."
+    },
+    {
+      "id": "maik",
+      "name": "Clan Maik (No Peak)",
+      "color": "#557a59",
+      "note": "Loyal military and administrative No Peak family bound to the Kauls through Hilo's marriage to Maik Wen and the Fists Kehn and Tar."
+    },
+    {
+      "id": "ayt",
+      "name": "Clan Ayt (The Mountain)",
+      "color": "#7b2d26",
+      "note": "Ruling adoptive dynasty of The Mountain Clan in southern Janloon, descending from wartime co-leader Ayt Yugontin to Ayt Mada."
+    },
+    {
+      "id": "dauk",
+      "name": "Clan Dauk (Southtrap Diaspora)",
+      "color": "#3d5a80",
+      "note": "Leading Kekonese expatriate clan of Port Massy in Espenia, linked to No Peak via trade accords and Emery Anden's bond with Dauk Cory."
+    },
+    {
+      "id": "allied",
+      "name": "Allied & Outer Lineages",
+      "color": "#7d6b5d",
+      "note": "Intermarried, biological, and retainer bloodlines intersecting Clan Kaul (Haru, Aun, Woon, Iyn, and Espenian ancestry)."
+    }
+  ],
+  "bands": [
+    {
+      "id": "gen-1",
+      "label": "Tier 1",
+      "left": 24,
+      "right": 1376,
+      "top": 76,
+      "bottom": 148,
+      "kind": "generation"
+    },
+    {
+      "id": "gen-2",
+      "label": "Tier 2",
+      "left": 24,
+      "right": 1376,
+      "top": 320.7,
+      "bottom": 408.7,
+      "kind": "generation"
+    },
+    {
+      "id": "gen-3",
+      "label": "Tier 3",
+      "left": 24,
+      "right": 1376,
+      "top": 581.3,
+      "bottom": 669.3,
+      "kind": "generation"
+    },
+    {
+      "id": "gen-4",
+      "label": "Tier 4",
+      "left": 24,
+      "right": 1376,
+      "top": 842,
+      "bottom": 912,
+      "kind": "generation"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "kaul-sen",
+      "name": "Kaul Sen",
+      "kind": "person",
+      "house": "kaul",
+      "dates": "Pre-War – Year 1…",
+      "epithet": "The Torch of Kekon",
+      "aliases": [
+        "Kaul Seningtun",
+        "Grandfather Sen"
+      ],
+      "era": "gen1-war",
+      "status": "canonical",
+      "major": true,
+      "note": "Legendary revolutionary Pillar who led the One Mountain Society alongside Ayt Yugontin against Shotarian occupation, then forged No Peak's northern hegemony before dying as open clan war erupts in Jade City.",
+      "at": [
+        168.4,
+        104
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "ayt-yu",
+      "name": "Ayt Yugontin",
+      "kind": "person",
+      "house": "ayt",
+      "dates": "Pre-War – Pre-Series",
+      "epithet": "The Spear of Kekon",
+      "aliases": [
+        "Ayt Yu",
+        "Ayt Yuu"
+      ],
+      "era": "gen1-war",
+      "status": "canonical",
+      "major": true,
+      "note": "Co-leader of the One Mountain Society alongside Kaul Sen whose post-war ideological split founded The Mountain Clan; adopted Ayt Mada as his heir.",
+      "at": [
+        728,
+        104
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "kaul-du",
+      "name": "Kaul Du",
+      "kind": "person",
+      "house": "kaul",
+      "dates": "Pre-War (d. Many…",
+      "epithet": "Martyred Heir of No Peak",
+      "aliases": [
+        "Kaul Dushuron"
+      ],
+      "era": "gen2-middle",
+      "status": "canonical",
+      "major": false,
+      "note": "Son of Kaul Sen and father of Lan, Hilo, and Shae; killed fighting the Shotarian occupiers during the Many Nations War. Kaul Dushuron Academy is named in his honor.",
+      "at": [
+        370.5,
+        364.7
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "kaul-ria",
+      "name": "Kaul Riamasan",
+      "kind": "person",
+      "house": "kaul",
+      "dates": "Pre-War – Pre-Series",
+      "epithet": "Widow of Kaul Du",
+      "aliases": [
+        "Kaul Ria"
+      ],
+      "era": "gen2-middle",
+      "status": "canonical",
+      "major": false,
+      "note": "Mother of Lan, Hilo, and Shae who raised the three Kaul siblings under Kaul Sen's stern stewardship after Kaul Du's wartime death.",
+      "at": [
+        548,
+        364.7
+      ],
+      "w": 141.1,
+      "h": 30
+    },
+    {
+      "id": "aun-uremayada",
+      "name": "Aun Uremayada",
+      "kind": "person",
+      "house": "allied",
+      "dates": "Pre-War – Pre-Series",
+      "epithet": "Jade-Stricken Mother…",
+      "aliases": [
+        "Uremayada"
+      ],
+      "era": "gen2-middle",
+      "status": "canonical",
+      "major": false,
+      "note": "Kekonese Green Bone of the jade-sensitive Aun lineage who conceived Emery Anden with an Espenian serviceman and succumbed to severe jade-induced 'Itches', prompting Kaul Sen to adopt her son.",
+      "at": [
+        1147.7,
+        104
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "emery-father",
+      "name": "Unnamed Espenian Serviceman…",
+      "kind": "person",
+      "house": "allied",
+      "dates": "Many Nations War Era",
+      "epithet": "Espenian Soldier Father",
+      "aliases": [
+        "Emery"
+      ],
+      "era": "gen2-middle",
+      "status": "canonical",
+      "major": false,
+      "note": "Espenian soldier stationed on Kekon who departed the island when Anden was an infant, leaving Anden his foreign surname and mixed bioenergetic heritage.",
+      "at": [
+        1287.6,
+        104
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "dauk-losun",
+      "name": "Dauk Losun",
+      "kind": "person",
+      "house": "dauk",
+      "dates": "Pre-Series – Jade Legacy",
+      "epithet": "Pillar of Southtrap",
+      "aliases": [
+        "Dauk Losunyin"
+      ],
+      "era": "gen2-middle",
+      "status": "canonical",
+      "major": false,
+      "note": "Patriarch and Pillar of the expatriate Kekonese-Espenian Dauk Clan in Port Massy, Espenia; father of Dauk Cory.",
+      "at": [
+        1007.8,
+        104
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "kaul-lan",
+      "name": "Kaul Lan",
+      "kind": "person",
+      "house": "kaul",
+      "dates": "Pre-Series – Year 1…",
+      "epithet": "Pillar of No Peak",
+      "aliases": [
+        "Kaul Lanshinwan"
+      ],
+      "era": "gen3-trilogy",
+      "status": "canonical",
+      "major": true,
+      "note": "Eldest grandson of Kaul Sen and honor-bound Pillar of No Peak at the opening of Jade City; assassinated during the Mountain ambush and Bero's waterfront attack, leaving behind secret son Kaul Niko.",
+      "at": [
+        638,
+        625.3
+      ],
+      "w": 136.9,
+      "h": 30
+    },
+    {
+      "id": "haru-eyni",
+      "name": "Haru Eynishun",
+      "kind": "person",
+      "house": "allied",
+      "dates": "Pre-Series – Year 4…",
+      "epithet": "Ex-Wife of Kaul Lan",
+      "aliases": [
+        "Eyni",
+        "Kaitra"
+      ],
+      "era": "gen3-trilogy",
+      "status": "canonical",
+      "major": false,
+      "note": "Divorced wife of Kaul Lan who fled to Steppenland pregnant with Kaul Niko; killed by Kaul Hilo in Jade War when she refused to hand Niko over to No Peak. (Listed under alias 'Kaitra' in Mythograph jan-01.json.)",
+      "at": [
+        813.4,
+        625.3
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "kaul-hilo",
+      "name": "Kaul Hiloshudon (Hilo)",
+      "kind": "person",
+      "house": "kaul",
+      "dates": "Pre-Series – Year 25…",
+      "epithet": "Horn & Pillar of No Peak",
+      "aliases": [
+        "Kaul Hilo",
+        "Hilo"
+      ],
+      "era": "gen3-trilogy",
+      "status": "canonical",
+      "major": true,
+      "note": "Volatile Horn who rises to Pillar of No Peak after Lan's death, marries stone-eye Maik Wen, adopts Niko, governs for a quarter-century, and dies shielding Shae and Niko during a peace-summit assassination attempt.",
+      "at": [
+        282.5,
+        625.3
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "kaul-wen",
+      "name": "Kaul Wen",
+      "kind": "person",
+      "house": "maik",
+      "dates": "Pre-Series – Year 26+…",
+      "epithet": "Stone-Eye Matriarch of…",
+      "aliases": [
+        "Maik Wen",
+        "Maik Wenruxian",
+        "Kaul Maik Wenruxian"
+      ],
+      "era": "gen3-trilogy",
+      "status": "canonical",
+      "major": true,
+      "note": "Younger sister of Maik Kehn and Maik Tar; stone-eye wife of Kaul Hilo whose intelligence work breaks Mountain plots at terrible physical cost and who anchors Palace Hill across two decades.",
+      "at": [
+        462.6,
+        625.3
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "maik-kehn",
+      "name": "Maik Kehn",
+      "kind": "person",
+      "house": "maik",
+      "dates": "Pre-Series – Jade War",
+      "epithet": "First Fist & Horn of…",
+      "aliases": [
+        "Maik Kehnugo",
+        "Kaul Kehn"
+      ],
+      "era": "gen3-trilogy",
+      "status": "canonical",
+      "major": true,
+      "note": "Elder twin brother of Maik Tar and brother of Wen; fiercely loyal First Fist and Horn of No Peak assassinated in a car bomb meant for Hilo during Jade War.",
+      "at": [
+        308.3,
+        104
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "maik-tar",
+      "name": "Maik Tar",
+      "kind": "person",
+      "house": "maik",
+      "dates": "Pre-Series – Jade Legacy",
+      "epithet": "Second Fist & Pillarman",
+      "aliases": [
+        "Maik Tarmingu"
+      ],
+      "era": "gen3-trilogy",
+      "status": "canonical",
+      "major": true,
+      "note": "Twin brother of Maik Kehn and brother of Wen; steadfast Pillarman undone by cumulative trauma and declining jade tolerance, exiled after killing his fiancée Iyn Ro and meeting a death of consequence.",
+      "at": [
+        448.2,
+        104
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "iyn-ro",
+      "name": "Iyn Ro",
+      "kind": "person",
+      "house": "allied",
+      "dates": "Pre-Series – Jade Legacy",
+      "epithet": "No Peak Fist & Tar's…",
+      "aliases": [
+        "Ro"
+      ],
+      "era": "gen3-trilogy",
+      "status": "canonical",
+      "major": false,
+      "note": "Accomplished Green Bone Fist engaged to Maik Tar whose tragic killing at Tar's hands precipitates Tar's exile and death.",
+      "at": [
+        588.1,
+        104
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "kaul-shae",
+      "name": "Kaul Shaelinsan (Shae)",
+      "kind": "person",
+      "house": "kaul",
+      "dates": "Pre-Series – Year 26+…",
+      "epithet": "Weather Man of No Peak",
+      "aliases": [
+        "Kaul Shae",
+        "Shae"
+      ],
+      "era": "gen3-trilogy",
+      "status": "canonical",
+      "major": true,
+      "note": "Granddaughter of Kaul Sen who returns from Espenia to become No Peak's master strategist and Weather Man, steering Kekon's globalization, marrying Woon Papen, and bearing daughter Tia.",
+      "at": [
+        993.5,
+        625.3
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "woon-papen",
+      "name": "Woon Papen",
+      "kind": "person",
+      "house": "allied",
+      "dates": "Pre-Series – Year 26+…",
+      "epithet": "Pillarman & Husband of…",
+      "aliases": [
+        "Woon Papidonwa",
+        "Papi"
+      ],
+      "era": "gen3-trilogy",
+      "status": "canonical",
+      "major": true,
+      "note": "Indispensable Pillarman and institutional strategist of No Peak who marries Kaul Shae in Jade Legacy and fathers their daughter Tia.",
+      "at": [
+        1173.4,
+        625.3
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "emery-anden",
+      "name": "Emery Anden",
+      "kind": "person",
+      "house": "kaul",
+      "dates": "Pre-Series – Year 26+…",
+      "epithet": "Adopted Cousin &…",
+      "aliases": [
+        "Anden",
+        "Kaul Anden"
+      ],
+      "era": "gen3-trilogy",
+      "status": "canonical",
+      "major": true,
+      "note": "Half-Espenian adopted grandson of Kaul Sen; dramatically refuses graduation jade in Jade City, spends diaspora years in Port Massy loving Dauk Cory, and returns as a groundbreaking Green Bone physician.",
+      "at": [
+        905.6,
+        364.7
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "dauk-cory",
+      "name": "Dauk Cory",
+      "kind": "person",
+      "house": "dauk",
+      "dates": "Pre-Series – Year 26+…",
+      "epithet": "Southtrap Lawyer &…",
+      "aliases": [
+        "Dauk Corujon"
+      ],
+      "era": "gen3-trilogy",
+      "status": "canonical",
+      "major": false,
+      "note": "Son of Dauk Losun in Port Massy who forms a pivotal romantic bond with Emery Anden during Anden's Espenian exile in Jade War.",
+      "at": [
+        1085.6,
+        364.7
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "ayt-mada",
+      "name": "Ayt Mada",
+      "kind": "person",
+      "house": "ayt",
+      "dates": "Pre-Series – Year 26+…",
+      "epithet": "Pillar of The Mountain",
+      "aliases": [
+        "Ayt Madashi"
+      ],
+      "era": "gen3-trilogy",
+      "status": "canonical",
+      "major": true,
+      "note": "Adoptive daughter and ruthless successor of Ayt Yugontin; wages a quarter-century political, economic, and military war against Clan Kaul before being stripped of jade and exiled.",
+      "at": [
+        725.6,
+        364.7
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "gont-asch",
+      "name": "Gont Asch",
+      "kind": "person",
+      "house": "ayt",
+      "dates": "Pre-Series – Year 1…",
+      "epithet": "Horn of The Mountain",
+      "aliases": [
+        "Asch"
+      ],
+      "era": "gen3-trilogy",
+      "status": "canonical",
+      "major": false,
+      "note": "Formidable Mountain Horn and Ayt Mada's chief war-leader who orchestrates the ambush on Kaul Lan before falling in single combat to Kaul Hilo in Juro Wood.",
+      "at": [
+        867.9,
+        104
+      ],
+      "w": 127,
+      "h": 30
+    },
+    {
+      "id": "kaul-niko",
+      "name": "Kaul Niko",
+      "kind": "person",
+      "house": "kaul",
+      "dates": "Year 1 – Year 26+…",
+      "epithet": "Heir & Pillar of…",
+      "aliases": [
+        "Kaul Nikoyan"
+      ],
+      "era": "gen4-legacy",
+      "status": "canonical",
+      "major": true,
+      "note": "Biological son of Kaul Lan and Haru Eynishun, adopted and raised on Palace Hill by Hilo and Wen; inherits the Pillar's seat after Hilo's death to lead No Peak into the modern era.",
+      "at": [
+        818,
+        886
+      ],
+      "w": 128.5,
+      "h": 30
+    },
+    {
+      "id": "kaul-ru",
+      "name": "Kaul Ru",
+      "kind": "person",
+      "house": "kaul",
+      "dates": "Year 3 – Jade Legacy",
+      "epithet": "Stone-Eye Son of Hilo…",
+      "aliases": [
+        "Kaul Rulinshin"
+      ],
+      "era": "gen4-legacy",
+      "status": "canonical",
+      "major": true,
+      "note": "Biological son of Hilo and Wen born a stone-eye; champions civic reform and non-Green Bone causes before being senselessly killed in a clean-blade street altercation, transforming Hilo's worldview.",
+      "at": [
+        646.8,
+        886
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "kaul-jaya",
+      "name": "Kaul Jaya",
+      "kind": "person",
+      "house": "kaul",
+      "dates": "Year 8 – Year 26+…",
+      "epithet": "Fierce Fist & Exile of…",
+      "aliases": [
+        "Kaul Jayalun"
+      ],
+      "era": "gen4-legacy",
+      "status": "canonical",
+      "major": true,
+      "note": "Headstrong, natural-born Green Bone daughter of Hilo and Wen; exiled abroad after an unsanctioned duel before returning hardened to help anchor Niko's new No Peak.",
+      "at": [
+        466.8,
+        886
+      ],
+      "w": 146,
+      "h": 30
+    },
+    {
+      "id": "kaul-tia",
+      "name": "Tia",
+      "kind": "person",
+      "house": "kaul",
+      "dates": "Late Jade Legacy (Born…",
+      "epithet": "Daughter of Shae &…",
+      "aliases": [
+        "Woon Tia",
+        "Kaul Tia"
+      ],
+      "era": "gen4-legacy",
+      "status": "canonical",
+      "major": false,
+      "note": "Daughter of Kaul Shae and Woon Papen born late in Jade Legacy, embodying a generation offered a life beyond traditional Green Bone blood feuds.",
+      "at": [
+        989.3,
+        886
+      ],
+      "w": 146,
+      "h": 30
+    }
+  ],
+  "unions": [
+    {
+      "partners": [
+        "kaul-du",
+        "kaul-ria"
+      ],
+      "at": [
+        459.3,
+        364.7
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "dates": "Pre-War",
+      "label": "Parents of the Kaul…",
+      "children": [
+        "kaul-lan",
+        "kaul-hilo",
+        "kaul-shae"
+      ]
+    },
+    {
+      "partners": [
+        "aun-uremayada",
+        "emery-father"
+      ],
+      "at": [
+        1217.7,
+        104
+      ],
+      "kind": "liaison",
+      "certainty": "canonical",
+      "dates": "Post-Many Nations War",
+      "label": "Mixed…",
+      "children": [
+        "emery-anden"
+      ]
+    },
+    {
+      "partners": [
+        "kaul-lan",
+        "haru-eyni"
+      ],
+      "at": [
+        725.7,
+        625.3
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "dates": "Pre-Series (Divorced)",
+      "label": "Estranged Marriage…",
+      "children": [
+        "kaul-niko"
+      ]
+    },
+    {
+      "partners": [
+        "kaul-hilo",
+        "kaul-wen"
+      ],
+      "at": [
+        372.6,
+        625.3
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "dates": "Year 1 – Year 25…",
+      "label": "Pillar & Stone-Eye…",
+      "children": [
+        "kaul-ru",
+        "kaul-jaya"
+      ]
+    },
+    {
+      "partners": [
+        "kaul-shae",
+        "woon-papen"
+      ],
+      "at": [
+        1083.5,
+        625.3
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "dates": "Jade Legacy",
+      "label": "Weather Man &…",
+      "children": [
+        "kaul-tia"
+      ]
+    },
+    {
+      "partners": [
+        "maik-tar",
+        "iyn-ro"
+      ],
+      "at": [
+        518.2,
+        104
+      ],
+      "kind": "liaison",
+      "certainty": "canonical",
+      "dates": "Jade Legacy (Engaged)",
+      "label": "Tragic Engagement"
+    },
+    {
+      "partners": [
+        "emery-anden",
+        "dauk-cory"
+      ],
+      "at": [
+        995.6,
+        364.7
+      ],
+      "kind": "liaison",
+      "certainty": "canonical",
+      "dates": "Jade War (Port Massy)",
+      "label": "Diaspora Romance"
+    }
+  ],
+  "edges": [
+    {
+      "from": "kaul-sen",
+      "to": "kaul-du",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "father of",
+      "note": "Kaul Sen's son and designated heir killed in the Many Nations War."
+    },
+    {
+      "from": "kaul-sen",
+      "to": "emery-anden",
+      "kind": "adoptive",
+      "certainty": "canonical",
+      "label": "adopted grandson",
+      "note": "Kaul Sen formally adopts half-Espenian Emery Anden into the Kaul household after Aun Uremayada succumbs to the Itches."
+    },
+    {
+      "from": "ayt-yu",
+      "to": "ayt-mada",
+      "kind": "adoptive",
+      "certainty": "canonical",
+      "label": "adoptive father & Pillar…",
+      "note": "Ayt Yugontin adopts Mada and trains her to inherit the Pillar's seat of The Mountain Clan."
+    },
+    {
+      "from": "dauk-losun",
+      "to": "dauk-cory",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "father of",
+      "note": "Heir and counsel within Port Massy's Dauk Clan."
+    },
+    {
+      "from": "kaul-lan",
+      "to": "kaul-niko",
+      "kind": "secret-parent",
+      "certainty": "canonical",
+      "label": "biological father…",
+      "note": "Niko was conceived shortly before Eyni's divorce and exile to Steppenland; Lan died unaware he had a son."
+    },
+    {
+      "from": "kaul-hilo",
+      "to": "kaul-niko",
+      "kind": "adoptive",
+      "certainty": "canonical",
+      "label": "adoptive father & Pillar…",
+      "note": "Hilo adopts his slain brother's son and grooms him as the next Pillar of No Peak."
+    },
+    {
+      "from": "kaul-wen",
+      "to": "kaul-niko",
+      "kind": "adoptive",
+      "certainty": "canonical",
+      "label": "adoptive mother",
+      "note": "Wen raises Niko alongside Ru and Jaya as her own son on Palace Hill."
+    },
+    {
+      "from": "maik-kehn",
+      "to": "kaul-wen",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "elder brother & protector",
+      "note": "Twin brother of Maik Tar and eldest Maik sibling who brings the Maiks into Hilo's inner circle."
+    },
+    {
+      "from": "maik-tar",
+      "to": "kaul-wen",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "elder brother & Pillarman",
+      "note": "Twin brother of Maik Kehn and uncle to Ru, Jaya, and Niko."
+    },
+    {
+      "from": "ayt-mada",
+      "to": "gont-asch",
+      "kind": "mentorship",
+      "certainty": "canonical",
+      "label": "Pillar to Horn",
+      "note": "Ayt Mada's chief military commander in the Jade City war.",
+      "curve": -47.5
+    }
+  ],
+  "note": "The Green Bone Saga is a quintessential four-generation dynastic family epic modeled explicitly on organized-crime family sagas like The Godfather, where bloodline, adoption, marriage alliances, jade-sensitivity inheritance (Green Bones vs. stone-eyes vs. mixed-blood carriers), and clan succession govern every political and emotional conflict across twenty-seven years. Tracking Clan Kaul alongside its interwoven…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Green_Bone_Saga",
+    "https://en.wikipedia.org/wiki/Jade_City",
+    "https://en.wikipedia.org/wiki/Jade_War",
+    "https://en.wikipedia.org/wiki/Jade_Legacy",
+    "https://www.fondalee.com/books/jade-city",
+    "https://www.fondalee.com/books/jade-war"
+  ]
+}

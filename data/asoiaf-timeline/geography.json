@@ -1,0 +1,784 @@
+{
+  "chart": "timeline",
+  "calendar": "BC (Before Conquest) / AC (After Aegon's Conquest) —…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 122.7,
+        "label": "114 BC–131 AC",
+        "sublabel": "Doom & Targaryen…",
+        "major": true
+      },
+      {
+        "x": 366.8,
+        "label": "184–260 AC",
+        "sublabel": "Blackfyre & Dunk…",
+        "major": true
+      },
+      {
+        "x": 629.2,
+        "label": "262–297 AC",
+        "sublabel": "Mad King &…",
+        "major": true
+      },
+      {
+        "x": 891.5,
+        "label": "298–299 AC",
+        "sublabel": "War of the Five…",
+        "major": true
+      },
+      {
+        "x": 1208.5,
+        "label": "300 AC",
+        "sublabel": "Feast & Dance ·…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era-conquest",
+      "label": "Doom & Targaryen Ascendancy",
+      "dates": "114 BC–131 AC",
+      "xLeft": 40,
+      "xRight": 205.3,
+      "kind": "era"
+    },
+    {
+      "id": "era-blackfyre",
+      "label": "Blackfyre & Dunk and Egg Era",
+      "dates": "184–260 AC",
+      "xLeft": 211.3,
+      "xRight": 522.3,
+      "kind": "era"
+    },
+    {
+      "id": "era-rebellion",
+      "label": "Mad King & Robert's…",
+      "dates": "262–297 AC",
+      "xLeft": 528.3,
+      "xRight": 730,
+      "kind": "era"
+    },
+    {
+      "id": "era-wofk",
+      "label": "War of the Five Kings",
+      "dates": "298–299 AC",
+      "xLeft": 736,
+      "xRight": 1047,
+      "kind": "era"
+    },
+    {
+      "id": "era-feast-dance",
+      "label": "Feast & Dance · Winter…",
+      "dates": "300 AC",
+      "xLeft": 1053,
+      "xRight": 1364,
+      "kind": "epoch"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "trk-throne",
+      "label": "King's Landing & Iron Throne",
+      "sublabel": "Targaryen, Baratheon,…",
+      "yTop": 170,
+      "yBottom": 310,
+      "kind": "realm",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "trk-north",
+      "label": "The North & Riverlands",
+      "sublabel": "Starks, Boltons, Freys",
+      "yTop": 320,
+      "yBottom": 460,
+      "kind": "realm",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "trk-wall",
+      "label": "The Wall & Beyond",
+      "sublabel": "Night's Watch, Free…",
+      "yTop": 470,
+      "yBottom": 610,
+      "kind": "world",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "trk-essos",
+      "label": "Essos & Slaver's Bay",
+      "sublabel": "Daenerys, Golden…",
+      "yTop": 620,
+      "yBottom": 760,
+      "kind": "realm",
+      "tint": "#7b4397"
+    },
+    {
+      "id": "trk-shadow-plots",
+      "label": "Blackfyres, Dorne & Intrigue",
+      "sublabel": "Dunk & Egg,…",
+      "yTop": 770,
+      "yBottom": 910,
+      "kind": "thread",
+      "tint": "#a37a2b"
+    }
+  ],
+  "spans": [
+    {
+      "label": "Dance of the Dragons",
+      "track": "trk-throne",
+      "x0": 150,
+      "x1": 838.2,
+      "y": 297,
+      "h": 13,
+      "kind": "war",
+      "note": "Targaryen civil war that destroys most living dragons."
+    },
+    {
+      "label": "Era of the Blackfyre Rebellions",
+      "track": "trk-shadow-plots",
+      "x0": 227.3,
+      "x1": 866.9,
+      "y": 897,
+      "h": 13,
+      "kind": "war",
+      "note": "Five rebellions from Redgrass Field to the War of the Ninepenny Kings."
+    },
+    {
+      "label": "Reign of Aerys II (Mad King)",
+      "track": "trk-throne",
+      "x0": 710.2,
+      "x1": 1346,
+      "y": 297,
+      "h": 13,
+      "kind": "reign",
+      "note": "Ends in wildfire plot and overthrow."
+    },
+    {
+      "label": "The Long Summer",
+      "track": "trk-wall",
+      "x0": 873.5,
+      "x1": 1250.8,
+      "y": 597,
+      "h": 13,
+      "kind": "era",
+      "note": "Ten-year summer broken by the white raven from the Citadel."
+    },
+    {
+      "label": "War of the Five Kings",
+      "track": "trk-north",
+      "x0": 542.6,
+      "x1": 866.1,
+      "y": 447,
+      "h": 13,
+      "kind": "war",
+      "note": "Joffrey, Robb, Stannis, Renly, and Balon fracture Westeros."
+    }
+  ],
+  "events": [
+    {
+      "id": "as-doom",
+      "name": "Doom of Valyria",
+      "at": [
+        122.7,
+        695.6
+      ],
+      "date": "114 BC",
+      "era": "era-conquest",
+      "track": "trk-essos",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Volcanic cataclysm destroys the Valyrian Freehold; Targaryens survive on Dragonstone."
+    },
+    {
+      "id": "as-conquest",
+      "name": "Aegon's Conquest & Founding of the…",
+      "at": [
+        66.4,
+        226
+      ],
+      "date": "2 BC–1 AC",
+      "era": "era-conquest",
+      "track": "trk-throne",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Aegon's Conquest & Founding of the Iron Throne — Aegon I and his sisters Visenya and Rhaenys forge six of the Seven Kingdoms."
+    },
+    {
+      "id": "as-dance",
+      "name": "Dance of the Dragons",
+      "at": [
+        178.9,
+        270.8
+      ],
+      "date": "129–131 AC",
+      "era": "era-conquest",
+      "track": "trk-throne",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Rhaenyra vs. Aegon II devastates House Targaryen; last stunted dragon dies in 153 AC."
+    },
+    {
+      "id": "as-aegon4",
+      "name": "Deathbed Legitimization of the…",
+      "at": [
+        245.3,
+        826
+      ],
+      "date": "184 AC",
+      "era": "era-blackfyre",
+      "track": "trk-shadow-plots",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Deathbed Legitimization of the Great Bastards — Aegon IV legitimizes Daemon Blackfyre, Bittersteel, and Bloodraven."
+    },
+    {
+      "id": "as-redgrass",
+      "name": "First Blackfyre Rebellion & Battle…",
+      "at": [
+        306.1,
+        870.8
+      ],
+      "date": "196 AC",
+      "era": "era-blackfyre",
+      "track": "trk-shadow-plots",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "First Blackfyre Rebellion & Battle of Redgrass Field — Bloodraven's Raven's Teeth slay Daemon I; Bittersteel flees east and founds the Golden Company."
+    },
+    {
+      "id": "as-ashford",
+      "name": "Tourney at Ashford Meadow (The…",
+      "at": [
+        366.8,
+        848.4
+      ],
+      "date": "209 AC",
+      "era": "era-blackfyre",
+      "track": "trk-shadow-plots",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Tourney at Ashford Meadow (The Hedge Knight) — Dunk takes Egg as squire; Baelor Breakspear dies in a Trial of Seven."
+    },
+    {
+      "id": "as-sworn-sword",
+      "name": "The Great Spring Sickness & Sworn…",
+      "at": [
+        427.6,
+        826
+      ],
+      "date": "209–211 AC",
+      "era": "era-blackfyre",
+      "track": "trk-shadow-plots",
+      "kind": "milestone",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "The Great Spring Sickness & Sworn Sword — Plague kills Daeron II; Dunk and Egg mediate Eustace Osgrey and Rohanne Webber in the Reach."
+    },
+    {
+      "id": "as-whitewalls",
+      "name": "Whitewalls Tourney & Second…",
+      "at": [
+        488.3,
+        870.8
+      ],
+      "date": "212 AC",
+      "era": "era-blackfyre",
+      "track": "trk-shadow-plots",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Whitewalls Tourney & Second Blackfyre Rebellion — Bloodraven crushes Daemon II Blackfyre's plot without battle and confiscates the dragon egg."
+    },
+    {
+      "id": "as-council-233",
+      "name": "Great Council of 233 AC Crowns…",
+      "at": [
+        245.3,
+        226
+      ],
+      "date": "233 AC",
+      "era": "era-blackfyre",
+      "track": "trk-throne",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Great Council of 233 AC Crowns Aegon V — Maester Aemon declines the crown and sails for the Wall alongside Bloodraven."
+    },
+    {
+      "id": "as-summerhall",
+      "name": "Tragedy at Summerhall & Birth of…",
+      "at": [
+        488.3,
+        270.8
+      ],
+      "date": "259 AC",
+      "era": "era-blackfyre",
+      "track": "trk-throne",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Tragedy at Summerhall & Birth of Rhaegar — Aegon V's attempt to hatch dragon eggs kills Egg, Ser Duncan the Tall, and Duncan the Small as Rhaegar is born."
+    },
+    {
+      "id": "as-harrenhal",
+      "name": "Tourney at Harrenhal",
+      "at": [
+        629.2,
+        845.6
+      ],
+      "date": "281 AC",
+      "era": "era-rebellion",
+      "track": "trk-shadow-plots",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Rhaegar crowns Lyanna Stark Queen of Love and Beauty over his wife Elia."
+    },
+    {
+      "id": "as-rebellion",
+      "name": "Robert's Rebellion & Battle of the…",
+      "at": [
+        629.2,
+        245.6
+      ],
+      "date": "282–283 AC",
+      "era": "era-rebellion",
+      "track": "trk-throne",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Robert's Rebellion & Battle of the Trident — Aerys burns Rickard & Brandon Stark; Robert kills Rhaegar; Jaime kills Aerys during Tywin's Sack of King's Landing."
+    },
+    {
+      "id": "as-tower-joy",
+      "name": "Tower of Joy & Birth of Daenerys",
+      "at": [
+        560.6,
+        376
+      ],
+      "date": "283–284 AC",
+      "era": "era-rebellion",
+      "track": "trk-north",
+      "kind": "birth",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Eddard Stark finds dying Lyanna and brings home infant Jon Snow; Daenerys born on Dragonstone and smuggled to Essos."
+    },
+    {
+      "id": "as-greyjoy",
+      "name": "Greyjoy's Rebellion",
+      "at": [
+        697.7,
+        420.8
+      ],
+      "date": "289 AC",
+      "era": "era-rebellion",
+      "track": "trk-north",
+      "kind": "battle",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Balon Greyjoy crushed; Theon taken as Eddard Stark's ward at Winterfell."
+    },
+    {
+      "id": "as-jon-arryn",
+      "name": "Murder of Jon Arryn & Royal Visit…",
+      "at": [
+        770,
+        226
+      ],
+      "date": "298 AC",
+      "era": "era-wofk",
+      "track": "trk-throne",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Murder of Jon Arryn & Royal Visit to Winterfell — Lysa Arryn poisons Jon Arryn at Littlefinger's urging; Robert names Eddard Hand; Jaime pushes Bran from a tower."
+    },
+    {
+      "id": "as-ned-exec",
+      "name": "Execution of Eddard Stark & King…",
+      "at": [
+        891.5,
+        270.8
+      ],
+      "date": "298 AC",
+      "era": "era-wofk",
+      "track": "trk-throne",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Execution of Eddard Stark & King in the North — Joffrey beheads Eddard at the Great Sept of Baelor; Northern and Riverland lords crown Robb Stark."
+    },
+    {
+      "id": "as-blackwater",
+      "name": "Battle of the Blackwater",
+      "at": [
+        1013,
+        248.4
+      ],
+      "date": "299 AC",
+      "era": "era-wofk",
+      "track": "trk-throne",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Tyrion's wildfire chain and Tywin–Tyrell relief force defeat Stannis Baratheon's fleet."
+    },
+    {
+      "id": "as-dragons-born",
+      "name": "Hatching of Daenerys's Three Dragons",
+      "at": [
+        770,
+        676
+      ],
+      "date": "299 AC (Early)",
+      "era": "era-wofk",
+      "track": "trk-essos",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Drogon, Rhaegal, and Viserion hatch from Khal Drogo's pyre beneath the Red Comet, reigniting magic."
+    },
+    {
+      "id": "as-astapor",
+      "name": "Sack of Astapor & Liberation of…",
+      "at": [
+        1013,
+        720.8
+      ],
+      "date": "299–300 AC",
+      "era": "era-wofk",
+      "track": "trk-essos",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Sack of Astapor & Liberation of Meereen — Daenerys frees the Unsullied, conquers Slaver's Bay, and stays to rule Meereen."
+    },
+    {
+      "id": "as-fist",
+      "name": "Battle of the Fist of the First Men",
+      "at": [
+        891.5,
+        545.6
+      ],
+      "date": "299 AC",
+      "era": "era-wofk",
+      "track": "trk-wall",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Wights and Others shatter the Night's Watch Great Ranging; Samwell Tarly slays an Other with dragonglass."
+    },
+    {
+      "id": "as-red-wedding",
+      "name": "The Red Wedding at the Twins",
+      "at": [
+        891.5,
+        395.6
+      ],
+      "date": "299 AC (Late)",
+      "era": "era-wofk",
+      "track": "trk-north",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Walder Frey and Roose Bolton massacre Robb Stark, Catelyn Stark, and the Northern host under guest right."
+    },
+    {
+      "id": "as-purple-wedding",
+      "name": "Purple Wedding & Death of Tywin…",
+      "at": [
+        1087,
+        226
+      ],
+      "date": "300 AC (Early)",
+      "era": "era-feast-dance",
+      "track": "trk-throne",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Purple Wedding & Death of Tywin Lannister — Olenna Tyrell and Littlefinger poison Joffrey; Oberyn dies dueling Gregor; Tyrion kills Tywin and flees to Essos."
+    },
+    {
+      "id": "as-cersei-walk",
+      "name": "Cersei's Arrest & Walk of Atonement",
+      "at": [
+        1330,
+        270.8
+      ],
+      "date": "300 AC",
+      "era": "era-feast-dance",
+      "track": "trk-throne",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "The re-armed Faith Militant arrests Cersei; Qyburn unveils Ser Robert Strong."
+    },
+    {
+      "id": "as-wall-battle",
+      "name": "Battle Beneath the Wall &…",
+      "at": [
+        1087,
+        526
+      ],
+      "date": "300 AC",
+      "era": "era-feast-dance",
+      "track": "trk-wall",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Battle Beneath the Wall & Stannis's Arrival — Stannis breaks Mance Rayder's Free Folk army; Jon Snow elected 998th Lord Commander."
+    },
+    {
+      "id": "as-bran-cave",
+      "name": "Bran Reaches Bloodraven's Cave",
+      "at": [
+        1208.5,
+        570.8
+      ],
+      "date": "300 AC",
+      "era": "era-feast-dance",
+      "track": "trk-wall",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Bran, Meera, and Jojen enter the Children of the Forest sanctuary to begin greenseer training."
+    },
+    {
+      "id": "as-mutiny",
+      "name": "Mutiny at Castle Black & Kevan…",
+      "at": [
+        1330,
+        548.4
+      ],
+      "date": "300 AC (Late)",
+      "era": "era-feast-dance",
+      "track": "trk-wall",
+      "kind": "apocalypse",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Mutiny at Castle Black & Kevan Lannister's Murder — Night's Watch officers stab Jon Snow after the Pink Letter; Varys assassinates Kevan Lannister to clear the path for Aegon VI as white ravens proclaim Winter."
+    },
+    {
+      "id": "as-griff-landing",
+      "name": "Golden Company Lands in the…",
+      "at": [
+        1208.5,
+        845.6
+      ],
+      "date": "300 AC",
+      "era": "era-feast-dance",
+      "track": "trk-shadow-plots",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Golden Company Lands in the Stormlands — Jon Connington and Young Griff seize Griffin's Roost and march on Storm's End."
+    },
+    {
+      "id": "as-daznak",
+      "name": "Daznak's Pit & Daenerys's Flight…",
+      "at": [
+        1208.5,
+        695.6
+      ],
+      "date": "300 AC",
+      "era": "era-feast-dance",
+      "track": "trk-essos",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Daznak's Pit & Daenerys's Flight on Drogon — Daenerys rides Drogon out of besieged Meereen into the Dothraki Sea; Barristan governs the city."
+    }
+  ],
+  "links": [
+    {
+      "from": "as-aegon4",
+      "to": "as-redgrass",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Legitimization sparks…"
+    },
+    {
+      "from": "as-redgrass",
+      "to": "as-whitewalls",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Blackfyre exiles plot…"
+    },
+    {
+      "from": "as-redgrass",
+      "to": "as-griff-landing",
+      "kind": "foreshadow",
+      "certainty": "inferred",
+      "label": "Golden Company returns a…"
+    },
+    {
+      "from": "as-ashford",
+      "to": "as-council-233",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Baelor's death reshapes…"
+    },
+    {
+      "from": "as-council-233",
+      "to": "as-bran-cave",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Bloodraven's exile to…"
+    },
+    {
+      "from": "as-harrenhal",
+      "to": "as-rebellion",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Lyanna's abduction…"
+    },
+    {
+      "from": "as-rebellion",
+      "to": "as-tower-joy",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Sack of King's Landing…"
+    },
+    {
+      "from": "as-jon-arryn",
+      "to": "as-ned-exec",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Ned inherits Jon Arryn's…"
+    },
+    {
+      "from": "as-ned-exec",
+      "to": "as-red-wedding",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Robb's campaign unravels…"
+    },
+    {
+      "from": "as-blackwater",
+      "to": "as-wall-battle",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Defeated Stannis heeds…"
+    },
+    {
+      "from": "as-purple-wedding",
+      "to": "as-griff-landing",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Tyrion steers Young…"
+    },
+    {
+      "from": "as-dragons-born",
+      "to": "as-daznak",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Growing dragons reshape…"
+    }
+  ],
+  "note": "Chronological structure of A Song of Ice and Fire (BC (Before Conquest) / AC (After Aegon's Conquest) —…). Temporal mechanics: Geographic editorial split with full temporal overlap: A Feast for Crows (Westeros south/Iron Islands/Dorne) and the first two-thirds of A Dance with Dragons (North/Wall/Essos) unfold simultaneously across 300 AC before ADWD advances past AFFC; Irregular multi-year seasons (the 9-year…",
+  "sources": [
+    "https://awoiaf.westeros.org/index.php/Timeline_of_major_events",
+    "https://awoiaf.westeros.org/index.php/War_of_the_Five_Kings",
+    "https://awoiaf.westeros.org/index.php/Robert%27s_Rebellion",
+    "https://awoiaf.westeros.org/index.php/Blackfyre_Rebellions",
+    "https://awoiaf.westeros.org/index.php/Tragedy_at_Summerhall",
+    "https://en.wikipedia.org/wiki/A_Song_of_Ice_and_Fire"
+  ]
+}

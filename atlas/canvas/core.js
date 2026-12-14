@@ -57,6 +57,18 @@ var _AtlasCanvasInternals = (() => {
       : typeof module !== "undefined"
         ? require("../render/elevation-objects")
         : null;
+  const genealogyMod =
+    typeof AtlasGenealogy !== "undefined"
+      ? AtlasGenealogy
+      : typeof module !== "undefined"
+        ? require("../render/genealogy")
+        : null;
+  const timelineMod =
+    typeof AtlasTimeline !== "undefined"
+      ? AtlasTimeline
+      : typeof module !== "undefined"
+        ? require("../render/timeline")
+        : null;
 
   const { world, random, panelCells } = map;
   const polyBox = baseMod?.polyBox || map.polyBox;
@@ -776,6 +788,8 @@ var _AtlasCanvasInternals = (() => {
     ornamentMod,
     elevationMod,
     elevObjsMod,
+    genealogyMod,
+    timelineMod,
     world,
     random,
     panelCells,

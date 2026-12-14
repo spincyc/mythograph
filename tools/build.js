@@ -21,6 +21,8 @@ const CANVAS_MODULES = [
   "land.js",
   "sky.js",
   "elevation.js",
+  "genealogy.js",
+  "timeline.js",
   "labels.js",
   "journeys.js",
   "hit.js",
@@ -708,6 +710,67 @@ function renderThumbSVG(world) {
     if (horizon >= vy && horizon <= vy + vh) {
       body += `<line x1="${r(vx)}" y1="${r(horizon)}" x2="${r(vx + vw)}" y2="${r(horizon)}" stroke="${esc(c.pen || "#2d2014")}" stroke-width="${sw(1.1)}" opacity=".55"/>`;
     }
+  } else if (chart === "genealogy") {
+    body += `<rect x="${r(vx)}" y="${r(vy)}" width="${r(vw)}" height="${r(vh)}" fill="${esc(c.paper || "#f6ead0")}"/>`;
+    for (let i = 0; i < (world.geography?.bands || []).length; i++) {
+      const b = world.geography.bands[i];
+      body += `<rect x="${r(b.left)}" y="${r(b.top)}" width="${r(b.right - b.left)}" height="${r(b.bottom - b.top)}" rx="${sw(4)}" fill="${esc(b.tint || (i % 2 ? c.bandAlt : c.band) || "#ebd9b4")}" opacity=".35"/>`;
+    }
+    const nodePos = new Map((world.geography?.nodes || []).map((n) => [n.id, n.at]));
+    let ePath = "", loopPath = "";
+    for (const u of world.geography?.unions || []) {
+      for (const pid of u.partners) {
+        const p = nodePos.get(pid);
+        if (p) ePath += `M${r(p[0])},${r(p[1])}L${r(u.at[0])},${r(u.at[1])}`;
+      }
+      for (const cid of u.children || []) {
+        const p = nodePos.get(cid);
+        if (p) ePath += `M${r(u.at[0])},${r(u.at[1])}L${r(p[0])},${r(p[1])}`;
+      }
+    }
+    for (const e of world.geography?.edges || []) {
+      const a = nodePos.get(e.from), b = nodePos.get(e.to);
+      if (!a || !b) continue;
+      const seg = `M${r(a[0])},${r(a[1])}L${r(b[0])},${r(b[1])}`;
+      if (e.kind === "time-loop" || e.kind === "bootstrap" || e.kind === "world-split") loopPath += seg;
+      else ePath += seg;
+    }
+    if (ePath) body += `<path d="${ePath}" fill="none" stroke="${esc(c.blood || c.pen || "#473322")}" stroke-width="${sw(1.1)}" opacity=".65"/>`;
+    if (loopPath) body += `<path d="${loopPath}" fill="none" stroke="${esc(c.loop || "#b52332")}" stroke-width="${sw(1.6)}" opacity=".88"/>`;
+    const houseCol = new Map((world.geography?.houses || []).map((h) => [h.id, h.color]));
+    for (const n of (world.geography?.nodes || []).slice(0, 72)) {
+      const nw = n.w ?? 96, nh = n.h ?? 26;
+      const col = (n.house && houseCol.get(n.house)) || c.trim || "#8a5a24";
+      body += `<rect x="${r(n.at[0] - nw / 2)}" y="${r(n.at[1] - nh / 2)}" width="${r(nw)}" height="${r(nh)}" rx="${sw(3)}" fill="${esc(c.card || "#fbf4e2")}" stroke="${esc(col)}" stroke-width="${sw(1.1)}"/>`;
+    }
+  } else if (chart === "timeline") {
+    body += `<rect x="${r(vx)}" y="${r(vy)}" width="${r(vw)}" height="${r(vh)}" fill="${esc(c.paper || "#f6ead0")}"/>`;
+    for (let i = 0; i < (world.geography?.eras || []).length; i++) {
+      const era = world.geography.eras[i];
+      const top = era.yTop ?? 86, bot = era.yBottom ?? 918;
+      body += `<rect x="${r(era.xLeft)}" y="${r(top)}" width="${r(era.xRight - era.xLeft)}" height="${r(bot - top)}" fill="${esc(era.tint || (i % 2 ? c.bandAlt : c.band) || "#eddcb9")}" opacity=".38"/>`;
+    }
+    for (const tr of world.geography?.tracks || []) {
+      const xL = tr.xLeft ?? 24, xR = tr.xRight ?? 1376;
+      body += `<rect x="${r(xL)}" y="${r(tr.yTop)}" width="${r(xR - xL)}" height="${r(tr.yBottom - tr.yTop)}" rx="${sw(3)}" fill="${esc(tr.tint || c.track || "#fbf4e2")}" stroke="${esc(c.trackBorder || "#a0845c")}" stroke-width="${sw(0.75)}" opacity=".52"/>`;
+    }
+    const ax = world.geography?.axis;
+    if (ax) {
+      body += `<line x1="${r(ax.xLeft)}" y1="${r(ax.y)}" x2="${r(ax.xRight)}" y2="${r(ax.y)}" stroke="${esc(c.axis || c.pen || "#3b2919")}" stroke-width="${sw(2)}"/>`;
+    }
+    const evPos = new Map((world.geography?.events || []).map((ev) => [ev.id, ev.at]));
+    let lPath = "";
+    for (const l of world.geography?.links || []) {
+      const a = evPos.get(l.from), b = evPos.get(l.to);
+      if (!a || !b) continue;
+      const mx = (a[0] + b[0]) / 2;
+      const my = (a[1] + b[1]) / 2 + (b[0] < a[0] ? -55 : 35);
+      lPath += `M${r(a[0])},${r(a[1])}Q${r(mx)},${r(my)} ${r(b[0])},${r(b[1])}`;
+    }
+    if (lPath) body += `<path d="${lPath}" fill="none" stroke="${esc(c.jump || c.accent || "#185a9d")}" stroke-width="${sw(1.3)}" opacity=".75"/>`;
+    for (const ev of (world.geography?.events || []).slice(0, 64)) {
+      body += `<circle cx="${r(ev.at[0])}" cy="${r(ev.at[1])}" r="${sw(ev.major ? 4.2 : 2.8)}" fill="${esc(ev.kind === "apocalypse" || ev.kind === "paradox" ? c.loop || "#b52332" : c.pen || "#2d2014")}"/>`;
+    }
     // Vessels
     let vMarkup = "";
     for (const v of (world.geography?.vessels || []).slice(0, 16)) {
@@ -958,8 +1021,10 @@ function buildCompactSearch(worlds) {
         }
       }
     }
+    const itemChart = item.geography?.chart || "land";
+    const settleType = itemChart === "genealogy" ? 9 : itemChart === "timeline" ? 10 : 7;
     for (const name of Object.keys(item.places.settlements)) {
-      if (!visited.has(name)) rawR.push([wi, intern(name), 7]);
+      if (!visited.has(name)) rawR.push([wi, intern(name), settleType]);
     }
     for (const name of Object.keys(item.places.details || {})) {
       if (!visited.has(name) && !Object.hasOwn(item.places.settlements, name)) {

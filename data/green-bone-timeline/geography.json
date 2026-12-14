@@ -1,0 +1,528 @@
+{
+  "chart": "timeline",
+  "calendar": "Post-Clan-War Relative Years (anchored to the Many…",
+  "cartouche": [
+    256,
+    36
+  ],
+  "axis": {
+    "y": 132,
+    "xLeft": 44,
+    "xRight": 1360,
+    "ticks": [
+      {
+        "x": 109.7,
+        "label": "c. Year -25 to…",
+        "sublabel": "Many Nations War…",
+        "major": true
+      },
+      {
+        "x": 282.4,
+        "label": "c. Year -18 to…",
+        "sublabel": "The Two-Clan…",
+        "major": true
+      },
+      {
+        "x": 510,
+        "label": "Year 1 – Year 2",
+        "sublabel": "Jade City · Open…",
+        "major": true
+      },
+      {
+        "x": 792.5,
+        "label": "Year 2 – Year 6",
+        "sublabel": "Jade War · Cold…",
+        "major": true
+      },
+      {
+        "x": 1157.2,
+        "label": "Year 6 – Year 26+",
+        "sublabel": "Jade Legacy ·…",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "mnw",
+      "label": "Many Nations War &…",
+      "dates": "c. Year -25 to Year -18",
+      "xLeft": 40,
+      "xRight": 179.3,
+      "kind": "epoch"
+    },
+    {
+      "id": "duopoly",
+      "label": "The Two-Clan Peace &…",
+      "dates": "c. Year -18 to Year 0",
+      "xLeft": 185.3,
+      "xRight": 379.5,
+      "kind": "era"
+    },
+    {
+      "id": "jade-city",
+      "label": "Jade City · Open Clan War",
+      "dates": "Year 1 – Year 2",
+      "xLeft": 385.5,
+      "xRight": 634.5,
+      "kind": "era"
+    },
+    {
+      "id": "jade-war",
+      "label": "Jade War · Cold War &…",
+      "dates": "Year 2 – Year 6",
+      "xLeft": 640.5,
+      "xRight": 944.4,
+      "kind": "era"
+    },
+    {
+      "id": "jade-legacy",
+      "label": "Jade Legacy · Twenty Years…",
+      "dates": "Year 6 – Year 26+",
+      "xLeft": 950.4,
+      "xRight": 1364,
+      "kind": "era"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "nopeak",
+      "label": "Clan Kaul & No Peak",
+      "sublabel": "Palace Hill & Northern…",
+      "yTop": 170,
+      "yBottom": 347.5,
+      "kind": "faction",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "mountain",
+      "label": "Clan Ayt & The Mountain",
+      "sublabel": "Ayt Heights & Southern…",
+      "yTop": 357.5,
+      "yBottom": 535,
+      "kind": "faction",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "global",
+      "label": "Global Geopolitics & Diaspora",
+      "sublabel": "Espenia, Ygutan,…",
+      "yTop": 545,
+      "yBottom": 722.5,
+      "kind": "world",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "medicine",
+      "label": "Jade Science, Shine & Medicine",
+      "sublabel": "Bioenergetic Shift",
+      "yTop": 732.5,
+      "yBottom": 910,
+      "kind": "thread",
+      "tint": "#7b4397"
+    }
+  ],
+  "spans": [
+    {
+      "label": "Shotarian Occupation & Many…",
+      "track": "global",
+      "x0": 150,
+      "x1": 773.5,
+      "y": 709.5,
+      "h": 13,
+      "kind": "war",
+      "note": "Global conflict during which the One Mountain Society liberates Kekon from Shotar; Kaul Du falls in battle."
+    },
+    {
+      "label": "Kaul Hilo's Reign as Pillar of…",
+      "track": "nopeak",
+      "x0": 264.4,
+      "x1": 946.2,
+      "y": 334.5,
+      "h": 13,
+      "kind": "reign",
+      "note": "Quarter-century leadership transforming No Peak from traditional street syndicate into a multinational Kekonese power."
+    },
+    {
+      "label": "Ayt Mada's Reign as Pillar of…",
+      "track": "mountain",
+      "x0": 264.4,
+      "x1": 859.8,
+      "y": 522,
+      "h": 13,
+      "kind": "reign",
+      "note": "Decades-long autocratic consolidation ending in Mountain fracture, jadeless disgrace, and exile."
+    },
+    {
+      "label": "The Slow War (Espenia vs. Ygutan…",
+      "track": "global",
+      "x0": 645.5,
+      "x1": 1175.2,
+      "y": 709.5,
+      "h": 13,
+      "kind": "war",
+      "note": "Cold war proxy conflicts across Oortoko and overseas theaters driven by foreign demand for jade-augmented soldiers."
+    }
+  ],
+  "events": [
+    {
+      "id": "gb-mnw",
+      "name": "One Mountain Society Liberates Kekon",
+      "at": [
+        109.7,
+        640.9
+      ],
+      "date": "c. Year -20",
+      "era": "mnw",
+      "track": "global",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        10,
+        -4
+      ],
+      "note": "Kaul Sen ('Torch') and Ayt Yugontin ('Spear') drive out Shotarian occupiers with Espenian backing; Kaul Du dies in the war."
+    },
+    {
+      "id": "gb-schism",
+      "name": "Schism of No Peak and The Mountain",
+      "at": [
+        282.4,
+        265.9
+      ],
+      "date": "c. Year -18",
+      "era": "duopoly",
+      "track": "nopeak",
+      "kind": "divergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Ideological split between Kaul Sen and Ayt Yugontin divides Janloon into two rival Green Bone syndicates."
+    },
+    {
+      "id": "gb-setter",
+      "name": "The Jade Setter of Janloon Affair",
+      "at": [
+        282.4,
+        453.4
+      ],
+      "date": "c. Year -4",
+      "era": "duopoly",
+      "track": "mountain",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Apprentice jade setter Pulo Oritono is entangled in the theft of Ayt Mada's moon blade, foreshadowing Mountain ruthlessness."
+    },
+    {
+      "id": "gb-shine",
+      "name": "SN1 (Shine) Enters Janloon & Twice…",
+      "at": [
+        510,
+        828.4
+      ],
+      "date": "Year 1",
+      "era": "jade-city",
+      "track": "medicine",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "SN1 (Shine) Enters Janloon & Twice Lucky Brawl — Contraband drug SN1 allows non-Kekonese to wear jade; Bero steals Mountain jade at Twice Lucky while Shae returns from Espenia."
+    },
+    {
+      "id": "gb-lan-death",
+      "name": "Ambush at the Docks & Death of…",
+      "at": [
+        419.5,
+        241
+      ],
+      "date": "Year 1",
+      "era": "jade-city",
+      "track": "nopeak",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Ambush at the Docks & Death of Kaul Lan — Betrayed by Weather Man Lott Jin and ambushed by Gont Asch and Bero, Pillar Kaul Lan dies; Kaul Sen passes soon after."
+    },
+    {
+      "id": "gb-juro-duel",
+      "name": "Hilo Slays Gont Asch & Anden…",
+      "at": [
+        600.5,
+        297.8
+      ],
+      "date": "Year 2",
+      "era": "jade-city",
+      "track": "nopeak",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Hilo Slays Gont Asch & Anden Refuses Jade — Kaul Hilo defeats Mountain Horn Gont Asch in Juro Wood to secure the Pillar's seat; traumatized Emery Anden publicly refuses graduation jade."
+    },
+    {
+      "id": "gb-grave",
+      "name": "Desecration of Lan's Grave & Anden…",
+      "at": [
+        792.5,
+        640.9
+      ],
+      "date": "Year 2–3",
+      "era": "jade-war",
+      "track": "global",
+      "kind": "milestone",
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Desecration of Lan's Grave & Anden Exiled to Port Massy — Bero robs Lan's tomb and flees into Zapunyo's smuggling network; Anden sails to Espenia's Southtrap diaspora and meets Dauk Cory."
+    },
+    {
+      "id": "gb-kehn-bomb",
+      "name": "Car-Bomb Assassination of Maik Kehn",
+      "at": [
+        674.5,
+        241
+      ],
+      "date": "Year 4",
+      "era": "jade-war",
+      "track": "nopeak",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Mountain assassination plot meant for Hilo kills First Fist and Horn Maik Kehn, leaving lifelong grief across the Kaul-Maik household."
+    },
+    {
+      "id": "gb-niko-claim",
+      "name": "Hilo Kills Haru Eynishun & Claims…",
+      "at": [
+        910.4,
+        297.8
+      ],
+      "date": "Year 4",
+      "era": "jade-war",
+      "track": "nopeak",
+      "kind": "revelation",
+      "major": true,
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Hilo Kills Haru Eynishun & Claims Kaul Niko — Learning Lan fathered a secret son in Steppenland, Hilo confronts Lan's ex-wife Eyni, kills her when she resists, and brings young Niko to Palace Hill."
+    },
+    {
+      "id": "gb-wen-injury",
+      "name": "Wen's Undercover Infiltration &…",
+      "at": [
+        792.5,
+        453.4
+      ],
+      "date": "Year 6",
+      "era": "jade-war",
+      "track": "mountain",
+      "kind": "milestone",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Wen's Undercover Infiltration & Near-Fatal Injury — Acting covertly with Shae, stone-eye Wen exposes Ayt Mada's schemes but suffers severe head trauma, fracturing Hilo and Wen's marriage for years."
+    },
+    {
+      "id": "gb-oortoko",
+      "name": "Oortoko War & Global Jade…",
+      "at": [
+        1157.2,
+        640.9
+      ],
+      "date": "Year 6–12",
+      "era": "jade-legacy",
+      "track": "global",
+      "kind": "battle",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Oortoko War & Global Jade Mercenary Accords — Espenia and Ygutan deploy Green Bone advisers and shine-dosed troops in Oortoko while Kekon negotiates regulated international jade treaties."
+    },
+    {
+      "id": "gb-anden-clinic",
+      "name": "Emery Anden Pioneers Bioenergetic…",
+      "at": [
+        1157.2,
+        828.4
+      ],
+      "date": "Year 10–18",
+      "era": "jade-legacy",
+      "track": "medicine",
+      "kind": "discovery",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Emery Anden Pioneers Bioenergetic Jade Medicine — Returning from Espenia as a licensed physician, Anden opens medical jade clinics bridging Green Bone discipline with universal civilian healthcare."
+    },
+    {
+      "id": "gb-ru-death",
+      "name": "Senseless Death of Stone-Eye Kaul Ru",
+      "at": [
+        984.4,
+        241
+      ],
+      "date": "Year 17",
+      "era": "jade-legacy",
+      "track": "nopeak",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Hilo and Wen's stone-eye son Ru wins a clean-blade duel over a petty setup but is fatally slashed, shattering Hilo and catalyzing No Peak's civic reforms."
+    },
+    {
+      "id": "gb-tar-fall",
+      "name": "Maik Tar Kills Iyn Ro, Exile &…",
+      "at": [
+        1157.2,
+        297.8
+      ],
+      "date": "Year 19",
+      "era": "jade-legacy",
+      "track": "nopeak",
+      "kind": "death",
+      "offset": [
+        0,
+        17
+      ],
+      "note": "Maik Tar Kills Iyn Ro, Exile & Death of Consequence — Broken by decades of violence and waning jade tolerance, Pillarman Maik Tar kills his fiancée Iyn Ro, is banished by Hilo, and dies fighting for the clan."
+    },
+    {
+      "id": "gb-hilo-death",
+      "name": "Assassination of Kaul Hilo &…",
+      "at": [
+        1330,
+        269.4
+      ],
+      "date": "Year 25–26",
+      "era": "jade-legacy",
+      "track": "nopeak",
+      "kind": "death",
+      "major": true,
+      "offset": [
+        -10,
+        -4
+      ],
+      "note": "Assassination of Kaul Hilo & Accession of Pillar Kaul Niko — Hilo dies of wounds sustained shielding Shae and Niko at a peace summit; Kaul Niko ascends as Pillar of a modernized, surviving No Peak Clan."
+    },
+    {
+      "id": "gb-mountain-fall",
+      "name": "Collapse of The Mountain & Exile…",
+      "at": [
+        1157.2,
+        453.4
+      ],
+      "date": "Year 24–25",
+      "era": "jade-legacy",
+      "track": "mountain",
+      "kind": "convergence",
+      "major": true,
+      "offset": [
+        0,
+        -13
+      ],
+      "note": "Collapse of The Mountain & Exile of Ayt Mada — Internal fractures, globalized markets, and No Peak's strategic encirclement topple Ayt Mada, leaving her stripped of jade and banished."
+    }
+  ],
+  "links": [
+    {
+      "from": "gb-mnw",
+      "to": "gb-schism",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "wartime victory splits…"
+    },
+    {
+      "from": "gb-shine",
+      "to": "gb-lan-death",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "shine crisis triggers…"
+    },
+    {
+      "from": "gb-lan-death",
+      "to": "gb-juro-duel",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Hilo avenges Lan in Juro…"
+    },
+    {
+      "from": "gb-lan-death",
+      "to": "gb-niko-claim",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Lan's death makes hidden…"
+    },
+    {
+      "from": "gb-juro-duel",
+      "to": "gb-grave",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "traumatized Anden…"
+    },
+    {
+      "from": "gb-grave",
+      "to": "gb-anden-clinic",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "diaspora medical…"
+    },
+    {
+      "from": "gb-kehn-bomb",
+      "to": "gb-tar-fall",
+      "kind": "causal",
+      "certainty": "inferred",
+      "label": "Kehn's loss seeds Tar's…"
+    },
+    {
+      "from": "gb-ru-death",
+      "to": "gb-mountain-fall",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Ru's death reforms…"
+    },
+    {
+      "from": "gb-mountain-fall",
+      "to": "gb-hilo-death",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "end of clan war &…"
+    }
+  ],
+  "note": "Chronological structure of The Green Bone Saga (Post-Clan-War Relative Years (anchored to the Many…). Temporal mechanics: Extreme compression-to-expansion pacing: Jade City unfolds over ~1–2 explosive years, Jade War spans ~4–5 years of cold war, and Jade Legacy leaps forward across ~20 years of generational aging and geopolitical transformation.; Real-world Cold War / post-WWII chronological allegory: Kekon's…",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Jade_City",
+    "https://en.wikipedia.org/wiki/Jade_War",
+    "https://en.wikipedia.org/wiki/Jade_Legacy",
+    "https://www.fondalee.com/books/the-jade-setter-of-janloon",
+    "https://greenbonesaga.fandom.com/wiki/Many_Nations_War",
+    "https://en.wikipedia.org/wiki/Fonda_Lee"
+  ]
+}

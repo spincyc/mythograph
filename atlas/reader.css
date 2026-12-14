@@ -423,6 +423,8 @@ dialog kbd {
 .folio-chart-pill.survey { background: #dce7e2; color: #244a42; }
 .folio-chart-pill.stars { background: #142a3f; color: #f2d594; }
 .folio-chart-pill.elevation { background: #2c3e52; color: #e9f2f8; }
+.folio-chart-pill.genealogy { background: #4a2c40; color: #f8e9d6; }
+.folio-chart-pill.timeline { background: #1e4252; color: #e5f3f7; }
 .folio-stat-pill {
   font-size: 11px;
   font-weight: 600;
@@ -861,6 +863,12 @@ main {
 #stage.elevation {
   background: radial-gradient(ellipse at center, #262f3a, #10161e 85%);
 }
+#stage.genealogy {
+  background: radial-gradient(ellipse at center, #2a2127, #110d10 85%);
+}
+#stage.timeline {
+  background: radial-gradient(ellipse at center, #1b2d3b, #0b141c 85%);
+}
 #viewport {
   position: absolute;
   inset: 0;
@@ -1045,6 +1053,14 @@ h2, #drawer label {
 .seg-tabs .chart-dot.stars { background: #c58f2b; }
 .seg-tabs .chart-dot.survey { background: #2d6f64; }
 .seg-tabs .chart-dot.elevation { background: #46637f; }
+.seg-tabs .chart-dot.genealogy { background: #8e4870; }
+.seg-tabs .chart-dot.timeline { background: #2a7994; }
+.diag-meta { font-size: 11.5px; color: #5b5346; margin: 2px 0 6px; line-height: 1.4; }
+.diag-badge { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; padding: 1px 6px; border-radius: 4px; background: #ede4cf; color: #5b4322; margin-right: 4px; }
+.diag-badge.paradox, .diag-badge.erased { background: #f5d8dc; color: #8c1f2f; }
+.diag-badge.inferred, .diag-badge.disputed { background: #f3e4c3; color: #7a4e0c; }
+.diag-note { font-size: 12px; color: #362e23; margin: 4px 0 8px; line-height: 1.45; }
+.diag-rel-head { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; color: #6b6152; margin: 8px 0 4px; }
 
 #seriesSwitch {
   background: rgba(20, 47, 48, 0.02);
