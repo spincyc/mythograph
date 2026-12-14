@@ -133,7 +133,7 @@ From Node.js at the repository root:
 
 - `require("./tools/data").compile({ spec, engine, ids, allLevels })` reads and validates the JSON documents without producing images.
 - `require("./tools/data").library({ spec, engine, ids, allLevels, collection, vectorOnly, reliefTier })` adds shared fonts, paper grain, and optional relief rasters (`reliefTier: "web" | "print" | "none"`).
-- `require("./tools/build").renderHTML(library(options), { minify })` returns a standalone offline HTML document; `buildSite(model, dir, options)` emits the lazy-loaded PWA static site (with SVG thumbnails via `renderThumbSVG`, compact v2 search index, external fonts, and dual-tier WebP reliefs).
+- `require("./tools/build").renderHTML(library(options), { minify })` returns a standalone offline HTML document; `buildSite(model, dir, options)` emits the lazy-loaded PWA static site (with SVG thumbnails via `renderThumbSVG`, compact v3 search index, external fonts, and dual-tier WebP reliefs).
 - `require("./tools/export").plan(model, { worldOnly })` lists output dimensions, file formats, ink flags, and sheet counts before rendering.
 
 All paths and selector arguments belong to the build, leaving the bundled reader independent of the source tree.

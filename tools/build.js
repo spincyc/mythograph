@@ -915,50 +915,75 @@ function deduplicateModel(data) {
   };
 }
 
-// Compact v2 search index: { v: 2, t: stringTable, r: rows }
-// Row shape: [worldIdx, labelIdx, typeCode, bookIdx?, routeIdx?]
-// typeCode: 0=Map, 1=Collection, 2=Region, 3=Book, 4=Traveler, 5=Group, 6=Visit, 7=Landmark, 8=Detail
+// Compact v3 search index: { v: 3, t: freqSortedStringTable, r: entityRows, g: groupedVisits }
+// entityRows: [worldIdx, labelIdx, typeCode, bookIdx?]
+//   typeCode: 0=Map, 1=Collection, 2=Region, 3=Book (bookTitle=label),
+//             4=Traveler (routeName=label), 5=Group (routeName=label), 7=Landmark, 8=Detail
+// groupedVisits: [worldIdx, bookIdx, routeIdx, stopIdx1, stopIdx2, ...]
 function buildCompactSearch(worlds) {
-  const t = [];
+  const entries = [];
   const map = new Map();
   const intern = (s) => {
-    let idx = map.get(s);
-    if (idx === undefined) {
-      idx = t.length;
-      map.set(s, idx);
-      t.push(s);
+    let rec = map.get(s);
+    if (rec === undefined) {
+      rec = { s, count: 0, order: entries.length };
+      map.set(s, rec);
+      entries.push(rec);
     }
-    return idx;
+    rec.count++;
+    return rec.order;
   };
-  const r = [];
+  const rawR = [];
+  const rawG = [];
   for (let wi = 0; wi < worlds.length; wi++) {
     const item = worlds[wi];
-    r.push([wi, intern(item.name), 0]);
-    if (item.title !== item.name) r.push([wi, intern(item.title), 1]);
-    for (const area of Object.keys(item.places.regions)) r.push([wi, intern(area), 2]);
+    rawR.push([wi, intern(item.name), 0]);
+    if (item.title !== item.name) rawR.push([wi, intern(item.title), 1]);
+    for (const area of Object.keys(item.places.regions)) rawR.push([wi, intern(area), 2]);
     const visited = new Set();
     for (const b of item.books) {
       const bIdx = intern(b.title);
-      r.push([wi, bIdx, 3, bIdx]);
+      rawR.push([wi, bIdx, 3]);
       for (const route of b.routes) {
         const rIdx = intern(route.name);
-        r.push([wi, rIdx, route.members ? 5 : 4, bIdx, rIdx]);
-        for (const stop of new Set(route.stops)) {
-          r.push([wi, intern(stop), 6, bIdx, rIdx]);
-          visited.add(stop);
+        rawR.push([wi, rIdx, route.members ? 5 : 4, bIdx]);
+        const uniqueStops = [...new Set(route.stops)];
+        if (uniqueStops.length) {
+          const gRow = [wi, bIdx, rIdx];
+          for (const stop of uniqueStops) {
+            gRow.push(intern(stop));
+            visited.add(stop);
+          }
+          rawG.push(gRow);
         }
       }
     }
     for (const name of Object.keys(item.places.settlements)) {
-      if (!visited.has(name)) r.push([wi, intern(name), 7]);
+      if (!visited.has(name)) rawR.push([wi, intern(name), 7]);
     }
     for (const name of Object.keys(item.places.details || {})) {
       if (!visited.has(name) && !Object.hasOwn(item.places.settlements, name)) {
-        r.push([wi, intern(name), 8]);
+        rawR.push([wi, intern(name), 8]);
       }
     }
   }
-  return { v: 2, t, r };
+  // Frequency-sort string table deterministically so frequent references use 1-2 digit indices.
+  const sorted = [...entries].sort((a, b) => b.count - a.count || a.order - b.order);
+  const remap = new Int32Array(entries.length);
+  const t = new Array(sorted.length);
+  for (let i = 0; i < sorted.length; i++) {
+    t[i] = sorted[i].s;
+    remap[sorted[i].order] = i;
+  }
+  const r = rawR.map((row) =>
+    row.length === 4 ? [row[0], remap[row[1]], row[2], remap[row[3]]] : [row[0], remap[row[1]], row[2]],
+  );
+  const g = rawG.map((row) => {
+    const out = [row[0], remap[row[1]], remap[row[2]]];
+    for (let i = 3; i < row.length; i++) out.push(remap[row[i]]);
+    return out;
+  });
+  return { v: 3, t, r, g };
 }
 
 function buildServiceWorker(cacheHash) {

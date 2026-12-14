@@ -349,9 +349,10 @@ test("site build produces lean lazy-loaded multi-file output cleanly", (t) => {
   assert.equal(sePayload.geography.chart, "stars");
   assert.equal(sePayload.styles, undefined, "lazy world payload must not embed stale styles");
   assert.equal(starManifest.styles.stars.parchment.star, true);
-  const searchV2 = JSON.parse(fs.readFileSync(path.join(starSite, "data/search.json"), "utf8"));
-  assert.equal(searchV2.v, 2);
-  assert.ok(Array.isArray(searchV2.t) && Array.isArray(searchV2.r));
+  const searchV3 = JSON.parse(fs.readFileSync(path.join(starSite, "data/search.json"), "utf8"));
+  assert.equal(searchV3.v, 3);
+  assert.ok(Array.isArray(searchV3.t) && Array.isArray(searchV3.r) && Array.isArray(searchV3.g));
+  assert.ok(searchV3.g.length > 0 && searchV3.g[0].length >= 4, "v3 grouped visits pack stops per route");
   const appJs = fs.readFileSync(path.join(starSite, "app.js"), "utf8");
   assert.doesNotMatch(appJs, /hydrateWorld\(await resp\.json\(\)\)/, "must merge lazy payload into item before hydrating styles");
 });
@@ -1015,4 +1016,27 @@ test("SVG parity covers roads/tracks, hyperlanes, road labels, displayOpts, elev
   assert.match(pBabelFull.ground, /R62 · Arcana Grus/);
   assert.match(pBabelFull.ground, /Interpretive reconstruction/);
   assert.doesNotMatch(pBabelFull.ground, /="(?:NaN|undefined|Infinity)"/);
+
+  // 5. Generic all-canonical elevation chart renders outer callouts without Babel-specific footnote
+  const canonElev = read({
+    allLevels: true,
+    geography: {
+      chart: "elevation",
+      horizon: 640,
+      levels: {
+        label: "All 3 Realms",
+        levels: [
+          { level: 1, code: "I", name: "Lower Realm", canonical: true, yTop: 640, yBottom: 700, xLeft: 480, xRight: 920 },
+          { level: 2, code: "II", name: "Middle Realm", canonical: true, yTop: 580, yBottom: 640, xLeft: 480, xRight: 920 },
+          { level: 3, code: "III", name: "Upper Realm", canonical: true, yTop: 520, yBottom: 580, xLeft: 480, xRight: 920 },
+        ],
+      },
+    },
+    places: { settlements: { Gate: [700, 640] } },
+  });
+  const pCanonElev = map.plate({ ...canonElev, assets: { font: "", grain: "" } }, "parchment");
+  assert.match(pCanonElev.ground, /I · Lower Realm/);
+  assert.match(pCanonElev.ground, /III · Upper Realm/);
+  assert.doesNotMatch(pCanonElev.ground, /Interpretive reconstruction/);
+  assert.doesNotMatch(pCanonElev.ground, /Ringdom/);
 });

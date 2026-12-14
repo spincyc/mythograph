@@ -172,24 +172,25 @@ const AtlasElevation = ((base, elevObjs) => {
   function computeLevelCallouts(geom, zoomRatio = 1) {
     const list = geom.levels?.levels;
     if (!list || !list.length) return [];
+    const hasTight = list.some((l) => Math.max(1, l.yBottom - l.yTop) < 12);
     const callouts = [];
-    // Track outer column staggering for compressed Mid-Tower Ringdoms (R7–R62)
+    // Track outer column staggering for compressed tiers (e.g., Mid-Tower Ringdoms R7–R62)
     const sideCount = [0, 0];
     for (let i = 0; i < list.length; i++) {
       const lv = list[i];
       const midY = (lv.yTop + lv.yBottom) * 0.5;
       const bandH = Math.max(1, lv.yBottom - lv.yTop);
       const isTight = bandH < 12;
-      // Large named Ringdoms (R1–R6, R63, R64) already have axis ticks + interior landmarks;
-      // show their outer callout & summary only when zoomed in (>=2.4x) to keep 1x overview clutter-free.
-      const showOuterLabel = isTight || zoomRatio >= 2.4;
-      const side = i % 2 === 0 ? -1 : 1; // -1 = left of tower, +1 = right of tower
+      // On hybrid-scale charts with compressed mid-tiers, show large-tier outer callouts on zoom (>=2.4x);
+      // on uniform-tier charts (no compressed bands), show all outer callouts immediately when All levels is active.
+      const showOuterLabel = !hasTight || isTight || zoomRatio >= 2.4;
+      const side = i % 2 === 0 ? -1 : 1; // -1 = left of structure, +1 = right of structure
       const colSlot = isTight ? sideCount[side < 0 ? 0 : 1]++ : 0;
       const edgeX = side < 0 ? lv.xLeft - 18 : lv.xRight + 18;
       // Stagger dense mid-tower labels into 2 clean outer columns with generous vertical breathing room
       const stagger = isTight ? (colSlot % 2) * 142 : 0;
       const labelX = side < 0 ? Math.max(138, edgeX - 20 - stagger) : Math.min(1372, edgeX + 20 + stagger);
-      const fontSize = isTight ? Math.min(5.6, Math.max(4.1, bandH * 1.08)) : Math.min(7.2, Math.max(5.6, bandH * 0.16));
+      const fontSize = isTight ? Math.min(5.6, Math.max(4.1, bandH * 1.08)) : Math.min(7.2, Math.max(5.6, bandH * 0.22));
       const showSummary = Boolean(lv.summary) && zoomRatio >= 3.0;
       callouts.push({
         lv,
@@ -238,23 +239,24 @@ const AtlasElevation = ((base, elevObjs) => {
         objs += elevObjs.objectSVG(c, o);
       }
       if (!showLabel) continue;
-      // Architectural leader line + Ringdom code & name (upright = canon, italic + * = interpretive)
+      // Architectural leader line + level code & name (upright = canon, italic + * = interpretive)
+      const isCanon = lv.canonical !== false;
       const tickStart = side < 0 ? lv.xLeft - 14 : lv.xRight + 14;
       const leaderEnd = side < 0 ? labelX + 3 : labelX - 3;
       labels += path(
         `M${round(tickStart)},${round(midY)}H${round(leaderEnd)}`,
-        `fill="none" stroke="${lv.canonical ? (c.dark ? c.accent : c.trim) : c.grid}" stroke-width="${isTight ? 0.35 : 0.5}" stroke-dasharray="${lv.canonical ? "" : "2 1.6"}" opacity="${lv.canonical ? 0.68 : 0.52}"`,
+        `fill="none" stroke="${isCanon ? (c.dark ? c.accent : c.trim) : c.grid}" stroke-width="${isTight ? 0.35 : 0.5}" stroke-dasharray="${isCanon ? "" : "2 1.6"}" opacity="${isCanon ? 0.68 : 0.52}"`,
       );
-      const code = lv.code || "R" + lv.level;
-      const caption = lv.canonical ? `${code} · ${lv.name}` : `${code} · ${lv.name}*`;
-      const fill = lv.canonical ? c.pen : c.dark ? c.grid : c.trim;
-      const styleAttr = lv.canonical ? 'font-weight="600"' : 'font-style="italic"';
+      const code = lv.code || "L" + lv.level;
+      const caption = isCanon ? `${code} · ${lv.name}` : `${code} · ${lv.name}*`;
+      const fill = isCanon ? c.pen : c.dark ? c.grid : c.trim;
+      const styleAttr = isCanon ? 'font-weight="600"' : 'font-style="italic"';
       labels += text(
         caption,
         labelX,
         midY + fontSize * 0.34,
         fontSize,
-        `text-anchor="${anchor}" fill="${fill}" ${styleAttr} opacity="${lv.canonical ? 0.92 : 0.8}" ${halo}`,
+        `text-anchor="${anchor}" fill="${fill}" ${styleAttr} opacity="${isCanon ? 0.92 : 0.8}" ${halo}`,
       );
       if (showSummary) {
         labels += text(
@@ -266,16 +268,20 @@ const AtlasElevation = ((base, elevObjs) => {
         );
       }
     }
-    // Discreet architectural footnote neatly positioned below cartouche (zero overlap with subterranean title)
-    const noteX = geom.cartouche ? geom.cartouche[0] : 1215;
-    const noteY = geom.cartouche ? geom.cartouche[1] + 109 : 227;
-    labels += text(
-      "* Interpretive reconstruction of unrecorded Ringdoms",
-      noteX,
-      noteY,
-      7.2,
-      `text-anchor="middle" fill="${c.trim}" font-style="italic" opacity=".84" ${halo}`,
-    );
+    // Discreet architectural footnote when interpretive (non-canonical) levels are present
+    const hasInterpretive = geom.levels.levels.some((lv) => lv.canonical === false);
+    if (hasInterpretive) {
+      const noteX = geom.cartouche ? geom.cartouche[0] : 1215;
+      const noteY = geom.cartouche ? geom.cartouche[1] + 109 : 227;
+      const noun = /ringdom/i.test(geom.levels?.label || "") ? "Ringdoms" : "levels";
+      labels += text(
+        `* Interpretive reconstruction of unrecorded ${noun}`,
+        noteX,
+        noteY,
+        7.2,
+        `text-anchor="middle" fill="${c.trim}" font-style="italic" opacity=".84" ${halo}`,
+      );
+    }
     return group('class="elev-levels"', bands + objs + labels);
   }
 

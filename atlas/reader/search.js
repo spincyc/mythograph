@@ -27,15 +27,49 @@
         if (!resp.ok) throw new Error("Failed to load search index (HTTP " + resp.status + ")");
         const raw = await resp.json();
 
-        if (raw && !Array.isArray(raw) && raw.v === 2 && Array.isArray(raw.t) && Array.isArray(raw.r)) {
+        if (raw && !Array.isArray(raw) && raw.v === 3 && Array.isArray(raw.t) && Array.isArray(raw.r)) {
           const table = raw.t;
+          const folded = table.map(fold);
           const rows = raw.r;
           for (let i = 0; i < rows.length; i++) {
             const row = rows[i];
             const wRef = row[0];
             const item = typeof wRef === "number" ? worlds[wRef] : worldsById.get(wRef);
             if (!item) continue;
-            const label = table[row[1]] ?? "";
+            const lIdx = row[1];
+            const label = table[lIdx] ?? "";
+            const typeCode = row[2];
+            const type = typeof typeCode === "number" ? SEARCH_TYPE_CODES[typeCode] || "Detail" : String(typeCode);
+            const bookTitle =
+              typeCode === 3 ? label : row[3] !== undefined && row[3] !== null && row[3] >= 0 ? table[row[3]] : null;
+            const routeName = typeCode === 4 || typeCode === 5 ? label : null;
+            idx.push({ item, label, type, bookTitle, routeName, stop: null, term: folded[lIdx] ?? "" });
+          }
+          const groups = Array.isArray(raw.g) ? raw.g : [];
+          for (let i = 0; i < groups.length; i++) {
+            const gRow = groups[i];
+            const wRef = gRow[0];
+            const item = typeof wRef === "number" ? worlds[wRef] : worldsById.get(wRef);
+            if (!item) continue;
+            const bookTitle = gRow[1] >= 0 ? (table[gRow[1]] ?? null) : null;
+            const routeName = gRow[2] >= 0 ? (table[gRow[2]] ?? null) : null;
+            for (let j = 3; j < gRow.length; j++) {
+              const sIdx = gRow[j];
+              const label = table[sIdx] ?? "";
+              idx.push({ item, label, type: "Visit", bookTitle, routeName, stop: label, term: folded[sIdx] ?? "" });
+            }
+          }
+        } else if (raw && !Array.isArray(raw) && raw.v === 2 && Array.isArray(raw.t) && Array.isArray(raw.r)) {
+          const table = raw.t;
+          const folded = table.map(fold);
+          const rows = raw.r;
+          for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            const wRef = row[0];
+            const item = typeof wRef === "number" ? worlds[wRef] : worldsById.get(wRef);
+            if (!item) continue;
+            const lIdx = row[1];
+            const label = table[lIdx] ?? "";
             const typeCode = row[2];
             const type = typeof typeCode === "number" ? SEARCH_TYPE_CODES[typeCode] || "Detail" : String(typeCode);
             const bookTitle = row[3] !== undefined && row[3] !== null && row[3] >= 0 ? table[row[3]] : null;
@@ -46,7 +80,7 @@
                   ? table[row[5]]
                   : label
                 : null;
-            idx.push({ item, label, type, bookTitle, routeName, stop, term: fold(label) });
+            idx.push({ item, label, type, bookTitle, routeName, stop, term: folded[lIdx] ?? "" });
           }
         } else if (Array.isArray(raw)) {
           // Legacy array-of-arrays format

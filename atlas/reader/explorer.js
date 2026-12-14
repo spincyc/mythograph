@@ -61,7 +61,7 @@
 
     $("key").querySelector(".keep").textContent = c.elevation ? "◈" : c.star || c.modern || survey ? "◉" : "♜";
     $("major").textContent = c.elevation
-      ? "Major ringdom or hub"
+      ? "Major tier or hub"
       : c.star
         ? "Charted body or system"
         : survey
@@ -79,8 +79,8 @@
     const keyArc = $("keyArcPath");
     if (keyLand && keyArc) {
       if (c.elevation) {
-        keyLand.textContent = "Vertical ascent / tower route";
-        keyArc.textContent = "Airship, cable or shaft transit";
+        keyLand.textContent = "Vertical / tier route";
+        keyArc.textContent = "Vessel, shaft or threshold transit";
       } else if (orbital) {
         keyLand.textContent = "Direct orbital transit";
         keyArc.textContent = "Interplanetary / sling arc";
@@ -447,7 +447,7 @@
         key: "settlements",
         label:
           chart === "elevation"
-            ? "Ringdoms & chambers"
+            ? "Tiers & chambers"
             : orbital
               ? "Planets, moons & stations"
               : chart === "stars"

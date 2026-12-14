@@ -125,24 +125,25 @@
       if (showLabel === false) continue;
       if (midY < activeView[1] - 28 || midY > activeView[3] + 28) continue;
 
+      const isCanon = lv.canonical !== false;
       const tickStart = side < 0 ? lv.xLeft - 14 : lv.xRight + 14;
       const leaderEnd = side < 0 ? labelX + 3 : labelX - 3;
-      ctx.strokeStyle = lv.canonical ? (c.dark ? c.accent : c.trim) : c.grid;
+      ctx.strokeStyle = isCanon ? (c.dark ? c.accent : c.trim) : c.grid;
       ctx.lineWidth = (isTight ? 0.35 : 0.5) * strokeScale;
-      ctx.globalAlpha = lv.canonical ? 0.68 : 0.52;
-      ctx.setLineDash(lv.canonical ? [] : [2 * strokeScale, 1.6 * strokeScale]);
+      ctx.globalAlpha = isCanon ? 0.68 : 0.52;
+      ctx.setLineDash(isCanon ? [] : [2 * strokeScale, 1.6 * strokeScale]);
       ctx.beginPath();
       ctx.moveTo(tickStart, midY);
       ctx.lineTo(leaderEnd, midY);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      const code = lv.code || "R" + lv.level;
-      const caption = lv.canonical ? `${code} · ${lv.name}` : `${code} · ${lv.name}*`;
-      const fill = lv.canonical ? c.pen : c.dark ? c.grid : c.trim;
-      const capOp = lv.canonical ? 0.92 : 0.78;
+      const code = lv.code || "L" + lv.level;
+      const caption = isCanon ? `${code} · ${lv.name}` : `${code} · ${lv.name}*`;
+      const fill = isCanon ? c.pen : c.dark ? c.grid : c.trim;
+      const capOp = isCanon ? 0.92 : 0.78;
       ctx.textAlign = anchor === "end" ? "right" : "left";
-      ctx.font = lv.canonical
+      ctx.font = isCanon
         ? `600 ${fontSize}px ${c.font.face}`
         : `italic ${c.font.weight || 400} ${fontSize}px ${c.font.face}`;
       ctx.strokeStyle = c.paper;
@@ -166,11 +167,13 @@
       }
     }
 
-    // Discreet architectural footnote positioned cleanly below cartouche
+    // Discreet architectural footnote when interpretive (non-canonical) levels are present
+    const hasInterpretive = geom.levels.levels.some((lv) => lv.canonical === false);
     const noteX = geom.cartouche ? geom.cartouche[0] : 1215;
     const noteY = geom.cartouche ? geom.cartouche[1] + 109 : 227;
-    if (noteY >= activeView[1] - 20 && noteY <= activeView[3] + 20) {
-      const note = "* Interpretive reconstruction of unrecorded Ringdoms";
+    if (hasInterpretive && noteY >= activeView[1] - 20 && noteY <= activeView[3] + 20) {
+      const noun = /ringdom/i.test(geom.levels?.label || "") ? "Ringdoms" : "levels";
+      const note = `* Interpretive reconstruction of unrecorded ${noun}`;
       ctx.textAlign = "center";
       ctx.font = `italic ${c.font.weight || 400} 7.2px ${c.font.face}`;
       ctx.strokeStyle = c.paper;

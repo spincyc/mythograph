@@ -882,7 +882,7 @@
           chart === "stars"
             ? "Charted body or system"
             : chart === "elevation"
-              ? "Major ringdom or hub"
+              ? "Major tier or hub"
               : survey
                 ? "Major civic landmark"
                 : "Major stronghold";
