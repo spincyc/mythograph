@@ -1,556 +1,722 @@
 {
   "chart": "timeline",
-  "calendar": "20th-century US–Mexico Borderlands Gregorian…",
+  "archetype": "warp",
   "cartouche": [
-    256,
+    290,
     36
   ],
-  "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
-    "ticks": [
-      {
-        "x": 102.6,
-        "label": "1913",
-        "sublabel": "Echoes of the…",
-        "major": true
-      },
-      {
-        "x": 283.2,
-        "label": "Winter 1939 –…",
-        "sublabel": "The Crossing —…",
-        "major": true
-      },
-      {
-        "x": 537.7,
-        "label": "1940 – July 16,…",
-        "sublabel": "The Crossing —…",
-        "major": true
-      },
-      {
-        "x": 816.9,
-        "label": "Spring – Nov 1949",
-        "sublabel": "All the Pretty…",
-        "major": true
-      },
-      {
-        "x": 1096.1,
-        "label": "Autumn 1952",
-        "sublabel": "Cities of the…",
-        "major": true
-      },
-      {
-        "x": 1301.4,
-        "label": "Spring 2002",
-        "sublabel": "Epilogue — Under…",
-        "major": true
-      }
-    ]
-  },
-  "eras": [
-    {
-      "id": "bt-revolution",
-      "label": "Echoes of the Mexican…",
-      "dates": "1913",
-      "xLeft": 40,
-      "xRight": 165.2,
-      "kind": "epoch"
-    },
-    {
-      "id": "bt-crossing-wolf",
-      "label": "The Crossing — First…",
-      "dates": "Winter 1939 – Spring 1940",
-      "xLeft": 171.2,
-      "xRight": 395.1,
-      "kind": "era"
-    },
-    {
-      "id": "bt-crossing-boyd",
-      "label": "The Crossing — Boyd, The…",
-      "dates": "1940 – July 16, 1945",
-      "xLeft": 401.1,
-      "xRight": 674.3,
-      "kind": "apocalypse"
-    },
-    {
-      "id": "bt-pretty-horses",
-      "label": "All the Pretty Horses — La…",
-      "dates": "Spring – Nov 1949",
-      "xLeft": 680.3,
-      "xRight": 953.5,
-      "kind": "era"
-    },
-    {
-      "id": "bt-cities-plain",
-      "label": "Cities of the Plain —…",
-      "dates": "Autumn 1952",
-      "xLeft": 959.5,
-      "xRight": 1232.7,
-      "kind": "era"
-    },
-    {
-      "id": "bt-epilogue-2002",
-      "label": "Epilogue — Under the…",
-      "dates": "Spring 2002",
-      "xLeft": 1238.7,
-      "xRight": 1364,
-      "kind": "epoch"
-    }
-  ],
-  "tracks": [
-    {
-      "id": "billy-track",
-      "label": "Billy Parham",
-      "sublabel": "The Crossing & Cities…",
-      "yTop": 170,
-      "yBottom": 347.5,
-      "kind": "personal",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "boyd-wolf-track",
-      "label": "Boyd Parham & The She-Wolf",
-      "sublabel": "Animas Valley, Sonora…",
-      "yTop": 357.5,
-      "yBottom": 535,
-      "kind": "thread",
-      "tint": "#9c3543"
-    },
-    {
-      "id": "john-grady-track",
-      "label": "John Grady Cole",
-      "sublabel": "All the Pretty Horses…",
-      "yTop": 545,
-      "yBottom": 722.5,
-      "kind": "personal",
-      "tint": "#2b7a57"
-    },
-    {
-      "id": "border-witnesses-track",
-      "label": "Borderlands, Witnesses &…",
-      "sublabel": "Rocha Hacienda,…",
-      "yTop": 732.5,
-      "yBottom": 910,
-      "kind": "world",
-      "tint": "#7b4397"
-    }
-  ],
-  "spans": [
-    {
-      "label": "Billy Parham's Sixty-Three-Year…",
-      "track": "billy-track",
-      "x0": 265.2,
-      "x1": 932.3,
-      "y": 334.5,
-      "h": 13,
-      "kind": "lifespan",
-      "note": "From sixteen-year-old wolf-trapper in Hidalgo County to seventy-eight-year-old drifter sheltered in Arizona."
-    },
-    {
-      "label": "The Crossing: Billy's Three…",
-      "track": "billy-track",
-      "x0": 804.3,
-      "x1": 1319.4,
-      "y": 334.5,
-      "h": 13,
-      "kind": "voyage",
-      "note": "First crossing with the pregnant wolf; second with Boyd for stolen horses; third to exhume and return Boyd's bones."
-    },
-    {
-      "label": "All the Pretty Horses: John…",
-      "track": "john-grady-track",
-      "x0": 696.3,
-      "x1": 1096.5,
-      "y": 709.5,
-      "h": 13,
-      "kind": "voyage",
-      "note": "San Angelo across the Rio Grande to La Purísima, Saltillo State Prison, Zacatecas, and back to West Texas."
-    },
-    {
-      "label": "Cities of the Plain: Final…",
-      "track": "border-witnesses-track",
-      "x0": 150,
-      "x1": 739.3,
-      "y": 897,
-      "h": 13,
-      "kind": "era",
-      "note": "Billy (28) and John Grady (19) ride together as the U.S. Army condemns the Tularosa Basin range for White Sands."
-    }
-  ],
-  "events": [
-    {
-      "id": "bt-1913-revolution",
-      "name": "1913: Mexican Revolution — Murder…",
-      "at": [
-        102.6,
-        828.4
-      ],
-      "date": "Feb – Autumn 1913",
-      "era": "bt-revolution",
-      "track": "border-witnesses-track",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "1913: Mexican Revolution — Murder of Gustavo Madero & The Blind Revolutionary — Gustavo Madero's brutal assassination in the Decena Trágica shatters young Dueña Alfonsa's idealism; the same year in Durango/Parral, a German Huertista…"
-    },
-    {
-      "id": "bt-1939-wolf-trapped",
-      "name": "Winter 1939 – Spring 1940: Billy…",
-      "at": [
-        283.2,
-        265.9
-      ],
-      "date": "Winter 1939 – Spring 1940",
-      "era": "bt-crossing-wolf",
-      "track": "billy-track",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Winter 1939 – Spring 1940: Billy Traps the Pregnant She-Wolf & First Crossing — Consulted by wise old Don Arnulfo, sixteen-year-old Billy Parham traps a pregnant Mexican lobo in Hidalgo County and leads her south into Sonora to return her…"
-    },
-    {
-      "id": "bt-1940-morelos-wolf",
-      "name": "Spring 1940: Colonia Morelos Dog…",
-      "at": [
-        205.2,
-        428.5
-      ],
-      "date": "Spring 1940",
-      "era": "bt-crossing-wolf",
-      "track": "boyd-wolf-track",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Spring 1940: Colonia Morelos Dog Pit & Burial of the She-Wolf — Confiscated by the alguacil of Colonia Morelos and baited against fighting dogs at a fair, the she-wolf is mercifully shot by Billy, who trades his rifle for her body and…"
-    },
-    {
-      "id": "bt-1940-parents-murdered",
-      "name": "Spring 1940: Horse Thieves Murder…",
-      "at": [
-        361.1,
-        485.3
-      ],
-      "date": "Spring 1940",
-      "era": "bt-crossing-wolf",
-      "track": "boyd-wolf-track",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Spring 1940: Horse Thieves Murder the Parham Parents — Returning north from burying the wolf, Billy finds the Animas Valley ranch looted and his mother and father murdered by border raiders who drove the family's horses south;…"
-    },
-    {
-      "id": "bt-1940-second-crossing",
-      "name": "1940–1941: Second Crossing,…",
-      "at": [
-        435.1,
-        241
-      ],
-      "date": "1940–1941",
-      "era": "bt-crossing-boyd",
-      "track": "billy-track",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "1940–1941: Second Crossing, Ex-Priest of Bavispe & Babícora Shootout — Billy and Boyd cross into Sonora and Chihuahua, hear the Ex-Priest of Bavispe's parable of the pensioner of Caborca, rescue a young Mexican girl, reclaim their horses…"
-    },
-    {
-      "id": "bt-1944-third-crossing",
-      "name": "1944: Third Crossing — Blind…",
-      "at": [
-        640.3,
-        297.8
-      ],
-      "date": "1944",
-      "era": "bt-crossing-boyd",
-      "track": "billy-track",
-      "kind": "discovery",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "1944: Third Crossing — Blind Revolutionary, Quijada, Gypsies & Boyd's Bones — Rejected by U.S. Army recruiters for a heart murmur, Billy returns to Mexico, hears the Blind Revolutionary and Yaqui foreman Quijada, exhumes Boyd's bones at…"
-    },
-    {
-      "id": "bt-1941-boyd-parts",
-      "name": "1941–1943: Boyd Departs with the…",
-      "at": [
-        537.7,
-        453.4
-      ],
-      "date": "1941–c. 1943",
-      "era": "bt-crossing-boyd",
-      "track": "boyd-wolf-track",
-      "kind": "divergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "1941–1943: Boyd Departs with the Girl & Dies into Corrido Legend — Nursed back to health at Namiquipa, fierce Boyd rides off with his Mexican companion, leaving Billy behind; after killing the Babícora foreman (the Manco), Boyd is killed…"
-    },
-    {
-      "id": "bt-1945-trinity",
-      "name": "July 16, 1945: Dawn Flash of the…",
-      "at": [
-        537.7,
-        828.4
-      ],
-      "date": "July 16, 1945",
-      "era": "bt-crossing-boyd",
-      "track": "border-witnesses-track",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "July 16, 1945: Dawn Flash of the Trinity Nuclear Test — After cruelly driving away a crippled stray dog on a New Mexico road, Billy wakes before dawn to a false white sunrise illuminating the desert—the first atomic detonation at Trinity…"
-    },
-    {
-      "id": "bt-1949-grady-departure",
-      "name": "Spring 1949: Grandfather Grady…",
-      "at": [
-        714.3,
-        616
-      ],
-      "date": "Spring 1949",
-      "era": "bt-pretty-horses",
-      "track": "john-grady-track",
-      "kind": "divergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Spring 1949: Grandfather Grady Dies; John Grady, Rawlins & Blevins Cross the Rio Grande — When his maternal grandfather dies and his mother sells the San Angelo ranch, sixteen-year-old John Grady Cole and Lacey Rawlins ride south across…"
-    },
-    {
-      "id": "bt-1949-la-purisima",
-      "name": "Summer 1949: Hacienda de la…",
-      "at": [
-        782.7,
-        672.8
-      ],
-      "date": "Summer 1949",
-      "era": "bt-pretty-horses",
-      "track": "john-grady-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Summer 1949: Hacienda de la Purísima Concepción & Romance with Alejandra — After losing Blevins during a thunderstorm raid in Encantada, John Grady and Rawlins find paradise breaking wild horses for Don Héctor Rocha y Villareal; John…"
-    },
-    {
-      "id": "bt-1949-blevins-saltillo",
-      "name": "Autumn 1949: Execution of Jimmy…",
-      "at": [
-        851.1,
-        644.4
-      ],
-      "date": "Autumn 1949",
-      "era": "bt-pretty-horses",
-      "track": "john-grady-track",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Autumn 1949: Execution of Jimmy Blevins & Saltillo State Prison Knife Fight — Betrayed after Don Héctor discovers the affair, John Grady and Rawlins are arrested by corrupt Captain Raúl, who casually executes young Jimmy Blevins in the…"
-    },
-    {
-      "id": "bt-1949-alfonsa-zacatecas",
-      "name": "Autumn – Nov 1949: Dueña Alfonsa's…",
-      "at": [
-        919.5,
-        616
-      ],
-      "date": "Autumn – Nov 1949",
-      "era": "bt-pretty-horses",
-      "track": "john-grady-track",
-      "kind": "divergence",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Autumn – Nov 1949: Dueña Alfonsa's Ransom, Zacatecas Farewell & Return to Texas — Dueña Alfonsa buys their freedom on Alejandra's vow never to see John Grady again; after a heartbreaking final night in Zacatecas, John Grady raids…"
-    },
-    {
-      "id": "bt-1952-cross-fours",
-      "name": "Autumn 1952: John Grady & Billy…",
-      "at": [
-        1096.1,
-        265.9
-      ],
-      "date": "Autumn 1952",
-      "era": "bt-cities-plain",
-      "track": "billy-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Autumn 1952: John Grady & Billy Parham Unite at Mac McGovern's Cross Fours Ranch — The two earlier novels merge: nineteen-year-old John Grady Cole and twenty-eight-year-old Billy Parham work as surrogate brothers for widower Mac McGovern…"
-    },
-    {
-      "id": "bt-1952-magdalena-white-lake",
-      "name": "Autumn 1952: John Grady Falls for…",
-      "at": [
-        993.5,
-        616
-      ],
-      "date": "Autumn 1952",
-      "era": "bt-cities-plain",
-      "track": "john-grady-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Autumn 1952: John Grady Falls for Magdalena at Eduardo's White Lake Brothel — On a Saturday night across the border in Ciudad Juárez, John Grady falls desperately in love with sixteen-year-old epileptic prostitute Magdalena, refurbishes…"
-    },
-    {
-      "id": "bt-1952-juarez-duel",
-      "name": "Late Autumn 1952: Fatal Juárez…",
-      "at": [
-        1198.7,
-        672.8
-      ],
-      "date": "Late Autumn 1952",
-      "era": "bt-cities-plain",
-      "track": "john-grady-track",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Late Autumn 1952: Fatal Juárez Alley Knife Duel — Deaths of Eduardo & John Grady — Finding Magdalena in the Juárez morgue, John Grady confronts Eduardo in a back alley; though John Grady drives his blade up through Eduardo's jaw,…"
-    },
-    {
-      "id": "bt-1952-magdalena-murdered",
-      "name": "Late Autumn 1952: Tiburcio…",
-      "at": [
-        1096.1,
-        828.4
-      ],
-      "date": "Late Autumn 1952",
-      "era": "bt-cities-plain",
-      "track": "border-witnesses-track",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Late Autumn 1952: Tiburcio Intercepts & Murders Magdalena by the Rio Grande — Ignoring the Blind Maestro's warnings, Magdalena slips out of the White Lake in a taxi to meet John Grady across the border, only to be intercepted by Eduardo's…"
-    },
-    {
-      "id": "bt-2002-overpass",
-      "name": "Spring 2002: 78-Year-Old Billy…",
-      "at": [
-        1301.4,
-        265.9
-      ],
-      "date": "Spring 2002",
-      "era": "bt-epilogue-2002",
-      "track": "billy-track",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Spring 2002: 78-Year-Old Billy Beneath the Arizona Overpass & Betty's Ranch — Fifty years after John Grady's death, seventy-eight-year-old homeless Billy Parham shares shelter under an Arizona highway bridge with a mysterious Stranger who…"
-    }
-  ],
-  "links": [
-    {
-      "from": "bt-1913-revolution",
-      "to": "bt-1949-alfonsa-zacatecas",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Gustavo Madero's 1913…"
-    },
-    {
-      "from": "bt-1913-revolution",
-      "to": "bt-1944-third-crossing",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "1913 Parral blinding…"
-    },
-    {
-      "from": "bt-1940-parents-murdered",
-      "to": "bt-1940-second-crossing",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Murder and horse theft…"
-    },
-    {
-      "from": "bt-1941-boyd-parts",
-      "to": "bt-1944-third-crossing",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Boyd's death in corrido…"
-    },
-    {
-      "from": "bt-1945-trinity",
-      "to": "bt-1952-cross-fours",
-      "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "Atomic test of 1945…"
-    },
-    {
-      "from": "bt-1949-alfonsa-zacatecas",
-      "to": "bt-1952-cross-fours",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Dispossessed John Grady…"
-    },
-    {
-      "from": "bt-1952-magdalena-murdered",
-      "to": "bt-1952-juarez-duel",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Magdalena's murder…"
-    },
-    {
-      "from": "bt-1952-juarez-duel",
-      "to": "bt-2002-overpass",
-      "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "50-year leap leaves…"
-    }
-  ],
-  "note": "Chronological structure of The Border Trilogy (20th-century US–Mexico Borderlands Gregorian…). Temporal mechanics: Anachronic publication vs. chronological order: McCarthy published John Grady's 1949 journey first (1992), then rewound ten years to Billy Parham's 1939–1945 crossings (1994), before braiding the two survivors together in Autumn 1952 (1998).; 1913 Mexican Revolution flashbacks: Both Dueña Alfonsa's…",
+  "calendar": "20th-Century US–Mexico Borderlands Gregorian Chronology",
   "sources": [
     "https://en.wikipedia.org/wiki/The_Border_Trilogy",
     "https://en.wikipedia.org/wiki/All_the_Pretty_Horses_(novel)",
     "https://en.wikipedia.org/wiki/The_Crossing_(McCarthy_novel)",
     "https://en.wikipedia.org/wiki/Cities_of_the_Plain_(novel)",
     "https://en.wikipedia.org/wiki/Trinity_(nuclear_test)",
-    "https://en.wikipedia.org/wiki/White_Sands_Missile_Range"
+    "https://en.wikipedia.org/wiki/Ten_Tragic_Days",
+    "https://en.wikipedia.org/wiki/White_Sands_Missile_Range",
+    "https://www.cormacmccarthysociety.com/"
+  ],
+  "note": "Publication order",
+  "warp": {
+    "mode": "narrative",
+    "readingScale": {
+      "unit": "book",
+      "xLeft": 160,
+      "xRight": 1368,
+      "breakGap": 12,
+      "segments": [
+        {
+          "id": "bk-0",
+          "t0": 0,
+          "t1": 100,
+          "weight": 2.8,
+          "mode": "linear"
+        },
+        {
+          "id": "bk-1",
+          "t0": 100,
+          "t1": 200,
+          "weight": 2.4,
+          "mode": "linear"
+        },
+        {
+          "id": "bk-2",
+          "t0": 200,
+          "t1": 300,
+          "weight": 2,
+          "mode": "linear"
+        }
+      ]
+    },
+    "storyScale": {
+      "unit": "era",
+      "breakGap": 18,
+      "segments": [
+        {
+          "id": "mex-rev-1913",
+          "t0": 0,
+          "t1": 100,
+          "weight": 1,
+          "mode": "linear",
+          "breakAfter": true
+        },
+        {
+          "id": "crossing-wolf",
+          "t0": 100,
+          "t1": 200,
+          "weight": 1.7,
+          "mode": "linear"
+        },
+        {
+          "id": "crossing-trinity",
+          "t0": 200,
+          "t1": 300,
+          "weight": 1.5,
+          "mode": "linear",
+          "breakAfter": true
+        },
+        {
+          "id": "atph-coahuila",
+          "t0": 300,
+          "t1": 400,
+          "weight": 1.9,
+          "mode": "linear"
+        },
+        {
+          "id": "cities-1952",
+          "t0": 400,
+          "t1": 500,
+          "weight": 1.7,
+          "mode": "linear",
+          "breakAfter": true
+        },
+        {
+          "id": "epilogue-2002",
+          "t0": 500,
+          "t1": 600,
+          "weight": 1,
+          "mode": "linear"
+        }
+      ],
+      "yTop": 118,
+      "yBottom": 862
+    },
+    "storyLabel": "In-World Chronology ↑",
+    "storyTicks": [
+      {
+        "t": 50,
+        "segment": "mex-rev-1913",
+        "label": "Feb 1913 – 1914",
+        "major": true
+      },
+      {
+        "t": 150,
+        "segment": "crossing-wolf",
+        "label": "Win 1939 – 1941",
+        "major": true
+      },
+      {
+        "t": 250,
+        "segment": "crossing-trinity",
+        "label": "1942 – Jul 16",
+        "major": true
+      },
+      {
+        "t": 350,
+        "segment": "atph-coahuila",
+        "label": "Late 1949 – Nov 1950",
+        "major": true
+      },
+      {
+        "t": 450,
+        "segment": "cities-1952",
+        "label": "Early 1951 – Nov 1952",
+        "major": true
+      },
+      {
+        "t": 550,
+        "segment": "epilogue-2002",
+        "label": "Spring 2002",
+        "major": true
+      }
+    ]
+  },
+  "axis": {
+    "label": "Publication / Reading Order →",
+    "ticks": [
+      {
+        "t": 50,
+        "segment": "bk-0",
+        "label": "The Crossing",
+        "major": true
+      },
+      {
+        "t": 150,
+        "segment": "bk-1",
+        "label": "All the Pretty Horses",
+        "major": true
+      },
+      {
+        "t": 250,
+        "segment": "bk-2",
+        "label": "Cities of the Plain",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "bk-0",
+      "label": "The Crossing",
+      "dates": "1913 Flashback",
+      "t0": 0,
+      "t1": 100,
+      "segment": "bk-0",
+      "kind": "era"
+    },
+    {
+      "id": "bk-1",
+      "label": "All the Pretty Horses",
+      "dates": "1913 Flashback",
+      "t0": 100,
+      "t1": 200,
+      "segment": "bk-1",
+      "kind": "era"
+    },
+    {
+      "id": "bk-2",
+      "label": "Cities of the Plain",
+      "dates": "Autumn 1952",
+      "t0": 200,
+      "t1": 300,
+      "segment": "bk-2",
+      "kind": "era"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "billy",
+      "label": "Billy Parham",
+      "sublabel": "The Crossing & Cities",
+      "kind": "personal",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "boyd",
+      "label": "Boyd Parham & Wolf",
+      "sublabel": "Sierra Madre & corrido",
+      "kind": "personal",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "johngrady",
+      "label": "John Grady Cole",
+      "sublabel": "Pretty Horses & Cities",
+      "kind": "personal",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "mexico-witness",
+      "label": "Coahuila & Juárez",
+      "sublabel": "Hacienda, prison & White Lake",
+      "kind": "world",
+      "tint": "#b57d18"
+    },
+    {
+      "id": "history-border",
+      "label": "History & Parables",
+      "sublabel": "Revolution, Trinity & Dreamer",
+      "kind": "realm",
+      "tint": "#6a3c85"
+    }
+  ],
+  "events": [
+    {
+      "id": "bt-madero-1913",
+      "name": "Madero Slain in Mexico City",
+      "t": 30,
+      "segment": "mex-rev-1913",
+      "date": "Feb 18–22, 1913",
+      "era": "mex-rev-1913",
+      "track": "mexico-witness",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "All the Pretty Horses"
+      ],
+      "note": "Dueña Alfonsa's lost love Gustavo Madero and President Francisco Madero are murdered in Huerta's coup—forging Alfonsa's fatalistic coin-toss philosophy of history.",
+      "order": 110.6,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "bt-blind-rev",
+      "name": "Revolutionary Blinded at War",
+      "t": 72,
+      "segment": "mex-rev-1913",
+      "date": "1913",
+      "era": "mex-rev-1913",
+      "track": "history-border",
+      "kind": "battle",
+      "books": [
+        "The Crossing"
+      ],
+      "note": "Captured near Durango during the Mexican Revolution, the young insurgent loses his sight—returning in 1944 to teach Billy that blindness reveals the world's true interior.",
+      "order": 9.5,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "bt-wolf-trapped",
+      "name": "Billy Traps the She-Wolf",
+      "t": 112,
+      "segment": "crossing-wolf",
+      "date": "Winter 1939–40",
+      "era": "crossing-wolf",
+      "track": "billy",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Crossing"
+      ],
+      "note": "In Hidalgo County, New Mexico, Billy refuses to kill the captured she-wolf and resolves to lead her back home to the mountains of Sonora.",
+      "order": 18.5,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "bt-wolf-burial",
+      "name": "First Crossing & Wolf Burial",
+      "t": 134,
+      "segment": "crossing-wolf",
+      "date": "Spring 1940",
+      "era": "crossing-wolf",
+      "track": "boyd",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Crossing"
+      ],
+      "note": "Mexican officials confiscate the wolf for a dog-fighting pit in Colonia Morelos; Billy shoots her out of mercy, trades his rifle for her body, and buries her in the high Sierra Madre.",
+      "order": 27.5,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "bt-parents-slain",
+      "name": "Parham Parents Murdered",
+      "t": 154,
+      "segment": "crossing-wolf",
+      "date": "Summer 1940",
+      "era": "crossing-wolf",
+      "track": "billy",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Crossing"
+      ],
+      "note": "Returning from Sonora, Billy learns horse thieves murdered his parents while fourteen-year-old Boyd hid; Billy vows to cross south again to reclaim their horses.",
+      "order": 36.5,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "bt-second-cross",
+      "name": "Second Crossing with Boyd",
+      "t": 172,
+      "segment": "crossing-wolf",
+      "date": "Autumn 1940",
+      "era": "crossing-wolf",
+      "track": "boyd",
+      "kind": "divergence",
+      "books": [
+        "The Crossing"
+      ],
+      "note": "The brothers ride south past Bavispe and Huásabas, rescuing a Mexican girl and hearing the ex-priest's parable of the ruined church.",
+      "order": 45.5,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "bt-babicona-shot",
+      "name": "Boyd Shot at Babícora",
+      "t": 190,
+      "segment": "crossing-wolf",
+      "date": "1941",
+      "era": "crossing-wolf",
+      "track": "boyd",
+      "kind": "battle",
+      "books": [
+        "The Crossing"
+      ],
+      "note": "After seizing their father's horses from the Manco's ranch, Boyd is shot in the chest; saved by a doctor in Namiquipa, he stays behind with the girl while Billy goes north.",
+      "order": 54.5,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "bt-army-reject",
+      "name": "Billy Rejected by US Army",
+      "t": 218,
+      "segment": "crossing-trinity",
+      "date": "1942–1943",
+      "era": "crossing-trinity",
+      "track": "billy",
+      "kind": "milestone",
+      "books": [
+        "The Crossing"
+      ],
+      "note": "After Pearl Harbor, Billy tries repeatedly to enlist across Texas and New Mexico but is rejected every time for a heart murmur.",
+      "order": 63.5,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "bt-boyd-corrido",
+      "name": "Boyd 'El Güero' Slain",
+      "t": 240,
+      "segment": "crossing-trinity",
+      "date": "c. 1943",
+      "era": "crossing-trinity",
+      "track": "boyd",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Crossing"
+      ],
+      "note": "Having slain the Babícora foreman and become the legendary blond outlaw 'el güero' celebrated in border ballads, Boyd is gunned down and buried at San Buenaventura.",
+      "order": 72.5,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "bt-third-cross",
+      "name": "Third Crossing & Boyd's Bones",
+      "t": 266,
+      "segment": "crossing-trinity",
+      "date": "1944",
+      "era": "crossing-trinity",
+      "track": "billy",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "The Crossing"
+      ],
+      "note": "Guided by the Blind Revolutionary and Yaqui overseer Quijada at Bacerac, Billy digs up Boyd's bones in San Buenaventura, fends off bandits, and meets gypsies hauling a wrecked biplane.",
+      "order": 81.5,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "bt-trinity-1945",
+      "name": "False Dawn of Trinity Test",
+      "t": 292,
+      "segment": "crossing-trinity",
+      "date": "Jul 16, 1945",
+      "era": "crossing-trinity",
+      "track": "history-border",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "The Crossing"
+      ],
+      "note": "At 5:29 a.m. in southern New Mexico, after driving away a crippled stray dog, Billy wakes to an unearthly white noon across the plains—the Trinity detonation—and weeps on the road.",
+      "order": 90.5,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "bt-grandfather-dies",
+      "name": "Grady Ranch Lost in Texas",
+      "t": 310,
+      "segment": "atph-coahuila",
+      "date": "Late Autumn 1949",
+      "era": "atph-coahuila",
+      "track": "johngrady",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "All the Pretty Horses"
+      ],
+      "note": "Sixteen-year-old John Grady attends his maternal grandfather's funeral in San Angelo; his divorced mother sells the ancestral ranch, severing his claim to Texas.",
+      "order": 121.9,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "bt-rio-grande",
+      "name": "Riding South with Rawlins",
+      "t": 326,
+      "segment": "atph-coahuila",
+      "date": "Early 1950",
+      "era": "atph-coahuila",
+      "track": "johngrady",
+      "kind": "divergence",
+      "books": [
+        "All the Pretty Horses"
+      ],
+      "note": "John Grady and Rawlins ride south across the Rio Grande near Langtry, shadowed by volatile thirteen-year-old runaway Jimmy Blevins on a stolen bay.",
+      "order": 133.1,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "bt-purisima",
+      "name": "La Purísima & Alejandra",
+      "t": 346,
+      "segment": "atph-coahuila",
+      "date": "Summer 1950",
+      "era": "atph-coahuila",
+      "track": "mexico-witness",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "All the Pretty Horses"
+      ],
+      "note": "John Grady wins Don Héctor's admiration breaking sixteen wild horses in four days and begins a forbidden love affair with Alejandra Rocha despite Dueña Alfonsa's warnings.",
+      "order": 144.4,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "bt-blevins-shot",
+      "name": "Blevins Executed in Coahuila",
+      "t": 364,
+      "segment": "atph-coahuila",
+      "date": "Autumn 1950",
+      "era": "atph-coahuila",
+      "track": "mexico-witness",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "All the Pretty Horses"
+      ],
+      "note": "Arrested over Blevins's shooting of a guard at Encantada and Don Héctor's wrath, John Grady and Rawlins watch Captain Raúl lead Blevins into an orchard and execute him.",
+      "order": 155.6,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "bt-saltillo-fight",
+      "name": "Saltillo Prison Knife Fight",
+      "t": 378,
+      "segment": "atph-coahuila",
+      "date": "Autumn 1950",
+      "era": "atph-coahuila",
+      "track": "johngrady",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "All the Pretty Horses"
+      ],
+      "note": "Inside Saltillo State Prison, John Grady kills a hired cuchillero in self-defense; Dueña Alfonsa secures his and Rawlins's freedom in exchange for Alejandra's promise never to see him.",
+      "order": 166.9,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "bt-thanksgiving-50",
+      "name": "Thanksgiving Return at Langtry",
+      "t": 393,
+      "segment": "atph-coahuila",
+      "date": "Nov 30, 1950",
+      "era": "atph-coahuila",
+      "track": "johngrady",
+      "kind": "milestone",
+      "books": [
+        "All the Pretty Horses"
+      ],
+      "note": "After one final night with Alejandra in Zacatecas and a wounded shootout seizing the horses from Captain Raúl, John Grady rides back into Texas on Thanksgiving Day.",
+      "order": 178.1,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "bt-abuela-1951",
+      "name": "Abuela's Burial & Departure",
+      "t": 414,
+      "segment": "cities-1952",
+      "date": "Early 1951",
+      "era": "cities-1952",
+      "track": "johngrady",
+      "kind": "death",
+      "books": [
+        "All the Pretty Horses"
+      ],
+      "note": "After an Ozona judge awards him Blevins's bay and Rawlins reclaims his mount, John Grady mourns Abuela at her Texas grave and rides west into the sunset.",
+      "order": 189.4,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "bt-cross-fours",
+      "name": "Billy & John Grady Converge",
+      "t": 438,
+      "segment": "cities-1952",
+      "date": "Autumn 1952",
+      "era": "cities-1952",
+      "track": "billy",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Cities of the Plain"
+      ],
+      "note": "The heroes of the first two novels work side by side as ranch hands for Mac McGovern near Orogrande, New Mexico, as the US Army moves to expropriate the ranch for White Sands.",
+      "order": 212.5,
+      "orderSegment": "bk-2"
+    },
+    {
+      "id": "bt-white-lake",
+      "name": "Magdalena at White Lake",
+      "t": 456,
+      "segment": "cities-1952",
+      "date": "Autumn 1952",
+      "era": "cities-1952",
+      "track": "mexico-witness",
+      "kind": "milestone",
+      "books": [
+        "Cities of the Plain"
+      ],
+      "note": "At the White Lake brothel in Juárez, John Grady falls for sixteen-year-old epileptic prostitute Magdalena, restores an abandoned cabin for her, and defies her ruthless pimp Eduardo.",
+      "order": 227.5,
+      "orderSegment": "bk-2"
+    },
+    {
+      "id": "bt-magdalena-slain",
+      "name": "Eduardo Slays Magdalena",
+      "t": 474,
+      "segment": "cities-1952",
+      "date": "Nov 1952",
+      "era": "cities-1952",
+      "track": "mexico-witness",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Cities of the Plain"
+      ],
+      "note": "After Billy fails to buy Magdalena's freedom from Eduardo, Tiburcio intercepts her flight toward El Paso and Eduardo slashes her throat, leaving her body in the Juárez morgue.",
+      "order": 242.5,
+      "orderSegment": "bk-2"
+    },
+    {
+      "id": "bt-juarez-duel",
+      "name": "Juárez Alley Knife Duel",
+      "t": 490,
+      "segment": "cities-1952",
+      "date": "Nov 1952",
+      "era": "cities-1952",
+      "track": "johngrady",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Cities of the Plain"
+      ],
+      "note": "In a back alley of Ciudad Juárez, John Grady drives his knife through Eduardo's jaw but suffers a mortal belly wound, dying beside a grief-stricken Billy inside a cardboard shack.",
+      "order": 257.5,
+      "orderSegment": "bk-2"
+    },
+    {
+      "id": "bt-overpass-2002",
+      "name": "Dreamer Beneath Overpass",
+      "t": 536,
+      "segment": "epilogue-2002",
+      "date": "Spring 2002",
+      "era": "epilogue-2002",
+      "track": "history-border",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Cities of the Plain"
+      ],
+      "note": "Fifty years later, homeless 78-year-old Billy shelters beneath a central Arizona highway overpass and hears a stranger's nested parable of a traveler dreaming on a sacrificial rock.",
+      "order": 272.5,
+      "orderSegment": "bk-2"
+    },
+    {
+      "id": "bt-betty-2002",
+      "name": "Billy Sheltered by Betty",
+      "t": 580,
+      "segment": "epilogue-2002",
+      "date": "Spring 2002",
+      "era": "epilogue-2002",
+      "track": "billy",
+      "kind": "milestone",
+      "books": [
+        "Cities of the Plain"
+      ],
+      "note": "Taken in by a kind ranch woman named Betty, aged Billy remembers his lost sister and Boyd as Betty traces the map of veins on his weathered hand.",
+      "order": 287.5,
+      "orderSegment": "bk-2"
+    }
+  ],
+  "links": [
+    {
+      "from": "bt-madero-1913",
+      "to": "bt-purisima",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Alfonsa's warning",
+      "shortLabel": "Alfonsa's warning",
+      "books": [
+        "All the Pretty Horses"
+      ],
+      "note": "Alfonsa invokes the 1913 Madero tragedy to warn John Grady away from Alejandra."
+    },
+    {
+      "from": "bt-blind-rev",
+      "to": "bt-third-cross",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "1913 testimony",
+      "shortLabel": "1913 testimony",
+      "books": [
+        "The Crossing"
+      ],
+      "note": "In 1944 the Blind Revolutionary recounts his 1913 blinding to Billy Parham."
+    },
+    {
+      "from": "bt-trinity-1945",
+      "to": "bt-cross-fours",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "White Sands grows",
+      "shortLabel": "White Sands grows",
+      "books": [
+        "The Crossing",
+        "Cities of the Plain"
+      ],
+      "note": "The 1945 Trinity test expands into the missile range expropriating Cross Fours Ranch in 1952."
+    },
+    {
+      "from": "bt-abuela-1951",
+      "to": "bt-cross-fours",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Heroes converge",
+      "shortLabel": "Heroes converge",
+      "books": [
+        "All the Pretty Horses",
+        "Cities of the Plain"
+      ],
+      "note": "John Grady's departure west from Texas leads him directly to Mac's ranch beside Billy."
+    },
+    {
+      "from": "bt-blevins-shot",
+      "to": "bt-saltillo-fight",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Prison transfer",
+      "shortLabel": "Prison transfer",
+      "books": [
+        "All the Pretty Horses"
+      ],
+      "note": "After executing Blevins, Mexican guards deliver John Grady and Rawlins to Saltillo prison."
+    },
+    {
+      "from": "bt-magdalena-slain",
+      "to": "bt-juarez-duel",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Fatal vengeance",
+      "shortLabel": "Fatal vengeance",
+      "books": [
+        "Cities of the Plain"
+      ],
+      "note": "Discovering Magdalena's body in the morgue drives John Grady to challenge Eduardo."
+    },
+    {
+      "from": "bt-juarez-duel",
+      "to": "bt-overpass-2002",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "50-year epilogue",
+      "shortLabel": "50-year epilogue",
+      "books": [
+        "Cities of the Plain"
+      ],
+      "note": "The trilogy leaps half a century from John Grady's death in 1952 to 78-year-old Billy in 2002."
+    }
   ]
 }

@@ -1,13 +1,22 @@
 {
   "chart": "genealogy",
   "cartouche": [
-    240,
-    42
+    256,
+    36
   ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Prince_of_Nothing",
+    "https://en.wikipedia.org/wiki/The_Aspect-Emperor",
+    "https://secondapocalypse.fandom.com/wiki/The_Darkness_That_Comes_Before",
+    "https://secondapocalypse.fandom.com/wiki/The_Thousandfold_Thought",
+    "https://secondapocalypse.fandom.com/wiki/The_Great_Ordeal",
+    "https://secondapocalypse.fandom.com/wiki/The_Unholy_Consult"
+  ],
+  "note": "Lineage and selective breeding form the philosophical core of R. Scott Bakker’s epic. The 2,000-year Dûnyain Logos eugenics program in Ishuäl—descending from ancient Kûniüric High King Anasûrimbor Celmomas II—directly engineers Kellhus, Maithanet, Koringhus, and the Mutilated, while Kellhus’s half-Dûnyain children with Esmenet (and his adopted son by Cnaiür and Serwë) drive the collapse of the New Empire and the…",
   "houses": [
     {
       "id": "anasurimbor-ancient",
-      "name": "Ancient House Anasûrimbor…",
+      "name": "Ancient House Anasûrimbor",
       "color": "#8f6b2f",
       "note": "High Kings of the Ancient North during the First Apocalypse."
     },
@@ -37,74 +46,41 @@
     },
     {
       "id": "consult-inchoroi",
-      "name": "Inchoroi, Nonmen & Unholy Consult",
+      "name": "Inchoroi",
       "color": "#2f2a2a",
       "note": "Alien Ark-builders, Erratic Nonmen, liches, and the No-God Carapace."
     }
   ],
   "bands": [
     {
-      "id": "gen-1",
-      "label": "Tier 1",
+      "id": "ancient-dunyain",
+      "label": "Ancient Anasûrimbor & Ishuäl · Dûnyain Eugenics",
       "left": 24,
-      "right": 1376,
-      "top": 76,
-      "bottom": 148,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-2",
-      "label": "Tier 2",
-      "left": 24,
-      "right": 1376,
-      "top": 190.3,
-      "bottom": 278.3,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-3",
-      "label": "Tier 3",
-      "left": 24,
-      "right": 1376,
-      "top": 320.7,
-      "bottom": 408.7,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-4",
-      "label": "Tier 4",
-      "left": 24,
-      "right": 1376,
-      "top": 451,
-      "bottom": 539,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-5",
-      "label": "Tier 5",
-      "left": 24,
-      "right": 1376,
-      "top": 581.3,
-      "bottom": 669.3,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-6",
-      "label": "Tier 6",
-      "left": 24,
-      "right": 1376,
-      "top": 711.7,
-      "bottom": 799.7,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-7",
-      "label": "Tier 7",
-      "left": 24,
-      "right": 1376,
-      "top": 842,
+      "right": 495,
+      "top": 72,
       "bottom": 912,
-      "kind": "generation"
+      "kind": "program",
+      "tint": "#b57d18"
+    },
+    {
+      "id": "imperial-household",
+      "label": "New Imperial Household · Kellhus, Esmenet & Mimara",
+      "left": 517,
+      "right": 1014,
+      "top": 72,
+      "bottom": 912,
+      "kind": "house",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "ikurei-consult",
+      "label": "Nansur & Golgotterath · Ikurei, Inchoroi & No-Gods",
+      "left": 1036,
+      "right": 1376,
+      "top": 72,
+      "bottom": 912,
+      "kind": "world",
+      "tint": "#6a3c85"
     }
   ],
   "nodes": [
@@ -120,11 +96,9 @@
       "major": true,
       "note": "Greatest Kûniüric High King and recipient of the Celmomian Prophecy; died at Eleneöt Fields.",
       "at": [
-        204.1,
-        104
-      ],
-      "w": 124.8,
-      "h": 26
+        165.7,
+        120
+      ]
     },
     {
       "id": "seswatha",
@@ -138,11 +112,9 @@
       "major": true,
       "note": "Gnostic archmage whose magically transmitted Dreams haunt every Mandate sorcerer; rumored secret father of Nau-Cayûti.",
       "at": [
-        373.5,
-        104
-      ],
-      "w": 146,
-      "h": 26
+        344.3,
+        120
+      ]
     },
     {
       "id": "nau-cayuti",
@@ -156,11 +128,9 @@
       "major": true,
       "note": "Captured by the Consult and sealed inside the Carapace to animate the First No-God; paternity disputed between Celmomas II and Seswatha.",
       "at": [
-        562.1,
-        234.3
-      ],
-      "w": 121.4,
-      "h": 26
+        356,
+        310.5
+      ]
     },
     {
       "id": "ganrelka-ii",
@@ -168,17 +138,15 @@
       "kind": "person",
       "house": "anasurimbor-ancient",
       "dates": "fl. 2143–2155 YotT",
-      "epithet": "Last High King of…",
+      "epithet": "Last High King of Kûniüri",
       "era": "first-apocalypse-gen",
       "status": "canonical",
       "major": false,
       "note": "Son of Celmomas II who led the Second Ordeal; the fleeing Kûniüric remnant carried Anasûrimbor blood into Ishuäl.",
       "at": [
-        400.3,
-        234.3
-      ],
-      "w": 134.3,
-      "h": 26
+        177.8,
+        310.5
+      ]
     },
     {
       "id": "ishual-breeding",
@@ -186,7 +154,7 @@
       "kind": "lineage",
       "house": "dunyain-ishual",
       "dates": "c. 2155–4110 YotT",
-      "epithet": "2,000-Year Logos…",
+      "epithet": "2,000-Year Logos Breeding Program",
       "aliases": [
         "The Conditioned"
       ],
@@ -195,11 +163,9 @@
       "major": true,
       "note": "Roughly 80–100 generations of ruthless monastic eugenics refining cognition, face-reading, and freedom from worldly conditioning.",
       "at": [
-        575.2,
-        364.7
-      ],
-      "w": 133.8,
-      "h": 26
+        259.5,
+        501
+      ]
     },
     {
       "id": "moenghus-elder",
@@ -216,18 +182,15 @@
       "major": true,
       "note": "Exiled Dûnyain who corrupted Cnaiür, mastered the Cishaurim of Shimeh, fathered Kellhus and Maithanet, and was slain by Kellhus at Kyudea.",
       "at": [
-        719.7,
-        495
-      ],
-      "w": 115.6,
-      "h": 26
+        102.8,
+        691.5
+      ]
     },
     {
       "id": "kellhus",
       "name": "Anasûrimbor Kellhus",
       "kind": "person",
       "house": "imperial-anasurimbor",
-      "dates": "4077–4133 YotT",
       "epithet": "The Aspect-Emperor",
       "aliases": [
         "Warrior-Prophet",
@@ -238,11 +201,9 @@
       "major": true,
       "note": "Apex Dûnyain who masters Gnosis, Daimos, and the Thousandfold Thought to unite the Three Seas before being blindsided by Kelmomas and salted in the Golden Room.",
       "at": [
-        646.6,
-        625.3
-      ],
-      "w": 132.7,
-      "h": 26
+        622.8,
+        120
+      ]
     },
     {
       "id": "maithanet",
@@ -250,7 +211,7 @@
       "kind": "person",
       "house": "dunyain-ishual",
       "dates": "d. 4132 YotT",
-      "epithet": "Shriah of the Thousand…",
+      "epithet": "Shriah of the Thousand Temples",
       "aliases": [
         "Uncle Holy"
       ],
@@ -259,11 +220,9 @@
       "major": true,
       "note": "Half-Dûnyain son of Moënghus the Elder; declares the First Holy War, crowns his half-brother Kellhus, and is slain during Inrilatas’s breakout.",
       "at": [
-        479,
-        625.3
-      ],
-      "w": 134.5,
-      "h": 26
+        167.6,
+        882
+      ]
     },
     {
       "id": "koringhus",
@@ -277,11 +236,9 @@
       "major": true,
       "note": "Full-Dûnyain survivor of the Consult’s sack of Ishuäl; confronts damnation under Mimara’s Judging Eye and leaps to his death.",
       "at": [
-        570.1,
-        495
-      ],
-      "w": 115.7,
-      "h": 26
+        242.4,
+        691.5
+      ]
     },
     {
       "id": "koringhus-son",
@@ -298,11 +255,9 @@
       "major": false,
       "note": "Nameless Dûnyain child sheltered by Koringhus in the ruins of Ishuäl, whose instinctive affection destabilizes his father’s Logos.",
       "at": [
-        305.3,
-        625.3
-      ],
-      "w": 145,
-      "h": 26
+        359,
+        882
+      ]
     },
     {
       "id": "mutilated",
@@ -310,7 +265,7 @@
       "kind": "lineage",
       "house": "dunyain-ishual",
       "dates": "fl. 4133 YotT",
-      "epithet": "Five Subverters of the…",
+      "epithet": "Five Subverters of the Consult",
       "aliases": [
         "New Lords of Golgotterath"
       ],
@@ -319,54 +274,45 @@
       "major": true,
       "note": "Five disfigured Dûnyain captives from Ishuäl who usurp the Unholy Consult from within and ignite the Second Apocalypse.",
       "at": [
-        877.7,
-        495
-      ],
-      "w": 132.3,
-      "h": 26
+        399.1,
+        691.5
+      ]
     },
     {
       "id": "esmenet",
       "name": "Esmenet",
       "kind": "person",
       "house": "imperial-anasurimbor",
-      "dates": "fl. 4110–4133+ YotT",
-      "epithet": "Holy Empress of the…",
+      "epithet": "Holy Empress of the Three Seas",
       "era": "holy-war-gen",
       "status": "canonical",
       "major": true,
       "note": "Former Sumna courtesan and Achamian’s lover who marries Kellhus, bears the imperial scions, and survives the Great Ordeal’s ruin.",
       "at": [
-        819,
-        625.3
-      ],
-      "w": 144,
-      "h": 26
+        766.2,
+        120
+      ]
     },
     {
       "id": "mimara",
       "name": "Mimara",
       "kind": "person",
       "house": "achamian-mimara",
-      "dates": "fl. 4132–4133+ YotT",
-      "epithet": "Bearer of the Judging…",
+      "epithet": "Bearer of the Judging Eye",
       "era": "aspect-emperor-gen",
       "status": "canonical",
       "major": true,
       "note": "Esmenet’s estranged daughter (Kellhus’s stepdaughter) who awakens the divine Judging Eye and bears Achamian’s living infant during Resumption.",
       "at": [
-        1283.7,
-        755.7
-      ],
-      "w": 127,
-      "h": 26
+        629.6,
+        272.4
+      ]
     },
     {
       "id": "achamian",
       "name": "Drusas Achamian",
       "kind": "person",
       "house": "achamian-mimara",
-      "dates": "fl. 4110–4133+ YotT",
       "epithet": "Mandate Wizard-Exile",
       "aliases": [
         "Akka"
@@ -376,11 +322,9 @@
       "major": true,
       "note": "Gnostic Mandate sorcerer haunted by Seswatha’s Dreams; teaches Kellhus the Gnosis, exposes Ishuäl, and fathers Mimara’s child.",
       "at": [
-        1140,
-        755.7
-      ],
-      "w": 127,
-      "h": 26
+        756.7,
+        272.4
+      ]
     },
     {
       "id": "mimara-child",
@@ -388,42 +332,21 @@
       "kind": "person",
       "house": "achamian-mimara",
       "dates": "b. 4133 YotT",
-      "epithet": "Final Living Infant of…",
+      "epithet": "Final Living Infant of Eärwa",
       "era": "aspect-emperor-gen",
       "status": "canonical",
       "major": true,
       "note": "Surviving newborn delivered by Mimara on the Black Furnace Plain as the Second No-God halts births worldwide.",
       "at": [
-        816.5,
-        886
-      ],
-      "w": 136.4,
-      "h": 26
-    },
-    {
-      "id": "serwe",
-      "name": "Serwë",
-      "kind": "person",
-      "house": "imperial-anasurimbor",
-      "dates": "d. 4111 YotT",
-      "epithet": "Thunyeri Concubine",
-      "era": "holy-war-gen",
-      "status": "canonical",
-      "major": true,
-      "note": "Captive of Cnaiür who falls under Kellhus’s spell and dies at Caraskand after bearing Cnaiür’s son.",
-      "at": [
-        1164.1,
-        625.3
-      ],
-      "w": 118.3,
-      "h": 26
+        765.6,
+        882
+      ]
     },
     {
       "id": "cnaiur",
       "name": "Cnaiür urs Skiötha",
       "kind": "person",
       "house": "imperial-anasurimbor",
-      "dates": "fl. 4110–4133 YotT",
       "epithet": "Most Violent of All Men",
       "aliases": [
         "Breaker-of-Horses-and-Men"
@@ -433,36 +356,30 @@
       "major": true,
       "note": "Scylvendi Utemot chieftain traumatized by Moënghus; true biological father of Moënghus the Younger, and later vessel of the god Ajokli.",
       "at": [
-        998,
-        625.3
-      ],
-      "w": 146,
-      "h": 26
+        913,
+        120
+      ]
     },
     {
       "id": "ajokli",
       "name": "Ajokli",
       "kind": "god",
       "house": "consult-inchoroi",
-      "dates": "Outside Time",
-      "epithet": "Four-Horned Brother of…",
+      "epithet": "Four-Horned Brother of Hate",
       "era": "ark-consult-realm",
       "status": "canonical",
       "major": false,
       "note": "Trickster Ciphrang/God of the Outside who inhabits Cnaiür at Golgotterath.",
       "at": [
-        707.6,
-        104
-      ],
-      "w": 136.7,
-      "h": 26
+        1150,
+        120
+      ]
     },
     {
       "id": "moenghus-younger",
       "name": "Anasûrimbor Moënghus the Younger",
       "kind": "person",
       "house": "imperial-anasurimbor",
-      "dates": "b. 4111 YotT",
       "epithet": "Eldest Imperial Prince",
       "aliases": [
         "Moënghus II"
@@ -472,90 +389,75 @@
       "major": true,
       "note": "Claimed by Kellhus as his eldest son by Serwë, but biologically sired by Cnaiür urs Skiötha.",
       "at": [
-        996.2,
-        755.7
-      ],
-      "w": 127,
-      "h": 26
+        765.6,
+        729.6
+      ]
     },
     {
       "id": "theliopa",
       "name": "Anasûrimbor Theliopa",
       "kind": "person",
       "house": "imperial-anasurimbor",
-      "dates": "fl. 4132–4133 YotT",
-      "epithet": "Imperial Princess of…",
+      "epithet": "Imperial Princess of Momemn",
       "era": "aspect-emperor-gen",
       "status": "canonical",
       "major": false,
       "note": "Coldly analytical half-Dûnyain daughter of Kellhus and Esmenet who administers Momemn during the Great Ordeal.",
       "at": [
-        852.5,
-        755.7
-      ],
-      "w": 127,
-      "h": 26
+        896.7,
+        272.4
+      ]
     },
     {
       "id": "kayutas",
       "name": "Anasûrimbor Kayûtas",
       "kind": "person",
       "house": "imperial-anasurimbor",
-      "dates": "fl. 4132–4133 YotT",
-      "epithet": "Commander of the…",
+      "epithet": "Commander of the Kidruhil",
       "era": "aspect-emperor-gen",
       "status": "canonical",
       "major": true,
       "note": "Eldest biological son of Kellhus and Esmenet; leads the Kidruhil cavalry across Agongorea.",
       "at": [
-        297.9,
-        755.7
-      ],
-      "w": 127,
-      "h": 26
+        617.5,
+        424.8
+      ]
     },
     {
       "id": "serwa",
       "name": "Anasûrimbor Serwa",
       "kind": "person",
       "house": "imperial-anasurimbor",
-      "dates": "d. 4133 YotT",
-      "epithet": "Grandmistress of the…",
+      "epithet": "Grandmistress of the Swayal",
       "era": "aspect-emperor-gen",
       "status": "canonical",
       "major": true,
       "note": "Half-Dûnyain Gnostic sorceress daughter of Kellhus and Esmenet; leads the embassy to Ishterebinth and duels Skuthula.",
       "at": [
-        585.4,
-        755.7
-      ],
-      "w": 127,
-      "h": 26
+        765,
+        424.8
+      ]
     },
     {
       "id": "inrilatas",
       "name": "Anasûrimbor Inrilatas",
       "kind": "person",
       "house": "imperial-anasurimbor",
-      "dates": "d. 4132 YotT",
       "epithet": "The Mad Prince",
       "era": "aspect-emperor-gen",
       "status": "canonical",
       "major": true,
       "note": "Sadistic, hyper-perceptive son of Kellhus and Esmenet imprisoned in Momemn; slays Maithanet during his escape.",
       "at": [
-        163.2,
-        755.7
-      ],
-      "w": 108.9,
-      "h": 26
+        913,
+        424.8
+      ]
     },
     {
       "id": "kelmomas",
       "name": "Anasûrimbor Kelmomas",
       "kind": "person",
       "house": "imperial-anasurimbor",
-      "dates": "fl. 4132–4133 YotT",
       "epithet": "The Twin-Souled Prince",
       "aliases": [
         "Second No-God"
@@ -565,37 +467,31 @@
       "major": true,
       "note": "Psychopathic twin son of Kellhus and Esmenet who murders Samarmas, blinds Kellhus’s foresight, and enters the Carapace as the Second No-God.",
       "at": [
-        441.7,
-        755.7
-      ],
-      "w": 127,
-      "h": 26
+        691.9,
+        577.2
+      ]
     },
     {
       "id": "samarmas",
       "name": "Anasûrimbor Samarmas",
       "kind": "person",
       "house": "imperial-anasurimbor",
-      "dates": "d. 4132 YotT",
       "epithet": "Murdered Twin",
       "era": "aspect-emperor-gen",
       "status": "canonical",
       "major": false,
       "note": "Simple-minded twin brother murdered by Kelmomas, whose phantom voice lingers inside Kelmomas’s psyche.",
       "at": [
-        718.9,
-        755.7
-      ],
-      "w": 106.5,
-      "h": 26
+        845.6,
+        577.2
+      ]
     },
     {
       "id": "no-god-first",
       "name": "First No-God (Mog-Pharau)",
       "kind": "composite",
       "house": "consult-inchoroi",
-      "dates": "2143–2155 YotT",
-      "epithet": "The Whirlwind of the…",
+      "epithet": "Whirlwind of the First Apocalypse",
       "aliases": [
         "Tsurumah",
         "The Object"
@@ -605,18 +501,15 @@
       "major": true,
       "note": "Ark-linked Tekne Carapace animated by Anasûrimbor Nau-Cayûti; destroyed by Anaxophus V with the Heron Spear.",
       "at": [
-        880.3,
-        364.7
-      ],
-      "w": 134.8,
-      "h": 26
+        1262,
+        729.6
+      ]
     },
     {
       "id": "no-god-second",
       "name": "Second No-God (Resumption)",
       "kind": "composite",
       "house": "consult-inchoroi",
-      "dates": "4133 YotT",
       "epithet": "The Returned Whirlwind",
       "aliases": [
         "Mog-Pharau Reborn"
@@ -626,47 +519,39 @@
       "major": true,
       "note": "Reactivated Carapace powered by Anasûrimbor Kelmomas in the Golden Room, sealing Eärwa’s womb.",
       "at": [
-        642.8,
-        886
-      ],
-      "w": 142.9,
-      "h": 26
+        1279.8,
+        272.4
+      ]
     },
     {
       "id": "ikurei-istriya",
       "name": "Ikurei Istriya",
       "kind": "person",
       "house": "house-ikurei",
-      "dates": "d. c. 4110 YotT",
-      "epithet": "Dowager Empress…",
+      "epithet": "Dowager Empress",
       "era": "holy-war-gen",
       "status": "canonical",
       "major": false,
       "note": "Mother of Xerius III and grandmother of Conphas; secretly murdered and replaced by a Consult skin-spy.",
       "at": [
-        542.9,
-        104
-      ],
-      "w": 124.7,
-      "h": 26
+        1279.2,
+        120
+      ]
     },
     {
       "id": "ikurei-xerius",
       "name": "Ikurei Xerius III",
       "kind": "person",
       "house": "house-ikurei",
-      "dates": "d. 4112 YotT",
-      "epithet": "Last Ikurei Emperor of…",
+      "epithet": "Last Ikurei Emperor of Nansur",
       "era": "holy-war-gen",
       "status": "canonical",
       "major": true,
       "note": "Paranoid Nansur Emperor overthrown in Maithanet’s Momemn palace coup.",
       "at": [
-        721.8,
-        234.3
-      ],
-      "w": 129.9,
-      "h": 26
+        1143,
+        577.2
+      ]
     },
     {
       "id": "ikurei-conphas",
@@ -680,19 +565,16 @@
       "major": true,
       "note": "Brilliant, narcissistic Nansur general and nephew of Xerius III; slain by Cnaiür outside Shimeh.",
       "at": [
-        727.5,
-        364.7
-      ],
-      "w": 102.8,
-      "h": 26
+        1206.1,
+        882
+      ]
     },
     {
       "id": "ark-inchoroi",
       "name": "The Inchoroi (Ark-Born)",
       "kind": "lineage",
       "house": "consult-inchoroi",
-      "dates": "Pre-Tusk Far Antiquity",
-      "epithet": "Alien Architects of…",
+      "epithet": "Alien Architects of the Ark",
       "aliases": [
         "Incû-Holoinas"
       ],
@@ -701,86 +583,54 @@
       "major": false,
       "note": "Space-faring progenitors whose crashed vessel Golgotterath birthed the Tekne, Sranc, and the No-God design.",
       "at": [
-        1241.3,
-        104
-      ],
-      "w": 146,
-      "h": 26
+        1109.6,
+        272.4
+      ]
     },
     {
       "id": "aurang",
       "name": "Aurang",
       "kind": "person",
       "house": "consult-inchoroi",
-      "dates": "Arkfall – 4133 YotT",
       "epithet": "Inchoroi Horde-General",
       "era": "ark-consult-realm",
       "status": "canonical",
       "major": true,
       "note": "Last active twin Inchoroi commander of Golgotterath directing Consult espionage and Sranc hordes.",
       "at": [
-        893.7,
-        234.3
-      ],
-      "w": 146,
-      "h": 26
+        1279.5,
+        577.2
+      ]
     },
     {
       "id": "aurax",
       "name": "Aurax",
       "kind": "person",
       "house": "consult-inchoroi",
-      "dates": "Arkfall – 4133 YotT",
       "epithet": "Inchoroi Twin",
       "era": "ark-consult-realm",
       "status": "canonical",
       "major": false,
       "note": "Surviving Inchoroi brother to Aurang inside Golgotterath.",
       "at": [
-        1061.8,
-        234.3
-      ],
-      "w": 122.2,
-      "h": 26
+        1115.5,
+        729.6
+      ]
     },
     {
       "id": "shauriatas",
       "name": "Shauriatas",
       "kind": "person",
       "house": "consult-inchoroi",
-      "dates": "First Apocalypse –…",
       "epithet": "Lich of the Mangaecca",
       "era": "ark-consult-realm",
       "status": "canonical",
       "major": false,
       "note": "Consult arch-sorcerer surviving two millennia via body-jumping necromancy.",
       "at": [
-        1061.3,
-        104
-      ],
-      "w": 146,
-      "h": 26
-    },
-    {
-      "id": "cleric",
-      "name": "Cleric",
-      "kind": "person",
-      "house": "consult-inchoroi",
-      "dates": "Ancient – 4132 YotT",
-      "epithet": "Erratic Nonman King",
-      "aliases": [
-        "Nil’giccas"
-      ],
-      "era": "ark-consult-realm",
-      "status": "canonical",
-      "major": false,
-      "note": "Immortal Nonman king of Ishterebinth whose millennia of grief erased his memories into Erraticism; guides Achamian and Mimara through Cil-Aujas.",
-      "at": [
-        882.1,
-        104
-      ],
-      "w": 144.4,
-      "h": 26
+        1206.1,
+        424.8
+      ]
     }
   ],
   "unions": [
@@ -790,69 +640,20 @@
         "esmenet"
       ],
       "at": [
-        732.8,
-        625.3
+        693.2,
+        120
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "4112–4133 YotT",
-      "label": "Aspect-Imperial…",
+      "label": "Aspect-Imperial",
       "children": [
         "theliopa",
-        "kayutas",
-        "serwa",
         "inrilatas",
         "kelmomas",
         "samarmas"
-      ]
-    },
-    {
-      "partners": [
-        "cnaiur",
-        "serwe"
       ],
-      "at": [
-        1081.1,
-        625.3
-      ],
-      "kind": "liaison",
-      "certainty": "canonical",
-      "dates": "4110–4111 YotT",
-      "label": "Jiünati Steppe Captivity",
-      "children": [
-        "moenghus-younger"
-      ]
-    },
-    {
-      "partners": [
-        "achamian",
-        "mimara"
-      ],
-      "at": [
-        1211.9,
-        755.7
-      ],
-      "kind": "liaison",
-      "certainty": "canonical",
-      "dates": "4132–4133 YotT",
-      "label": "Exile & Journey to…",
-      "children": [
-        "mimara-child"
-      ]
-    },
-    {
-      "partners": [
-        "kellhus",
-        "serwe"
-      ],
-      "at": [
-        905.4,
-        625.3
-      ],
-      "kind": "liaison",
-      "certainty": "canonical",
-      "dates": "4110–4111 YotT",
-      "label": "Nominal Royal Paternity"
+      "busY": 187.7
     }
   ],
   "edges": [
@@ -862,7 +663,8 @@
       "kind": "parent",
       "certainty": "disputed",
       "label": "official father",
-      "note": "Officially heir of Celmomas II, though heavily rumored to be Seswatha’s biological son."
+      "note": "Officially heir of Celmomas II, though heavily rumored to be Seswatha’s biological son.",
+      "curve": 0
     },
     {
       "from": "seswatha",
@@ -893,8 +695,9 @@
       "to": "moenghus-elder",
       "kind": "eugenics",
       "certainty": "canonical",
-      "label": "2,000-yr selective…",
-      "note": "Product of ~80–100 generations of Logos eugenics."
+      "label": "2,000-yr selective",
+      "note": "Product of ~80–100 generations of Logos eugenics.",
+      "curve": 0
     },
     {
       "from": "ishual-breeding",
@@ -910,7 +713,8 @@
       "kind": "eugenics",
       "certainty": "canonical",
       "label": "Dûnyain survivors",
-      "note": "Five Dûnyain captured by the Consult who subvert Golgotterath."
+      "note": "Five Dûnyain captured by the Consult who subvert Golgotterath.",
+      "curve": 0
     },
     {
       "from": "moenghus-elder",
@@ -918,7 +722,25 @@
       "kind": "eugenics",
       "certainty": "canonical",
       "label": "father (full-Dûnyain)",
-      "note": "Born inside Ishuäl before Moënghus’s exile."
+      "note": "Born inside Ishuäl before Moënghus’s exile.",
+      "via": [
+        [
+          102.8,
+          662.5
+        ],
+        [
+          32,
+          662.5
+        ],
+        [
+          32,
+          91
+        ],
+        [
+          622.8,
+          91
+        ]
+      ]
     },
     {
       "from": "moenghus-elder",
@@ -934,7 +756,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Protects his young son amid Ishuäl’s ruins."
+      "note": "Protects his young son amid Ishuäl’s ruins.",
+      "curve": 0
     },
     {
       "from": "esmenet",
@@ -942,7 +765,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "mother",
-      "note": "Born before Esmenet met Kellhus; sold into slavery before returning to Momemn."
+      "note": "Born before Esmenet met Kellhus; sold into slavery before returning to Momemn.",
+      "curve": 22
     },
     {
       "from": "kellhus",
@@ -958,7 +782,17 @@
       "kind": "secret-parent",
       "certainty": "canonical",
       "label": "biological father",
-      "note": "Conceived with Serwë before Kellhus claimed the child."
+      "note": "Conceived with Serwë before Kellhus claimed the child.",
+      "via": [
+        [
+          994.4,
+          120
+        ],
+        [
+          994.4,
+          729.6
+        ]
+      ]
     },
     {
       "from": "kellhus",
@@ -966,7 +800,17 @@
       "kind": "adoptive",
       "certainty": "canonical",
       "label": "official / adoptive father",
-      "note": "Raised as eldest Prince-Imperial."
+      "note": "Raised as eldest Prince-Imperial.",
+      "via": [
+        [
+          525,
+          120
+        ],
+        [
+          525,
+          729.6
+        ]
+      ]
     },
     {
       "from": "samarmas",
@@ -975,7 +819,7 @@
       "certainty": "canonical",
       "label": "internal twin-soul phantom",
       "note": "Fractured twin psyche shields Kelmomas from divine sight.",
-      "curve": 44.4
+      "curve": 0
     },
     {
       "from": "nau-cayuti",
@@ -984,7 +828,16 @@
       "certainty": "canonical",
       "label": "Carapace soul-insertant",
       "note": "Animated the First No-God in 2143 YotT.",
-      "curve": -55
+      "via": [
+        [
+          356,
+          626.5
+        ],
+        [
+          1262,
+          626.5
+        ]
+      ]
     },
     {
       "from": "kelmomas",
@@ -993,7 +846,24 @@
       "certainty": "canonical",
       "label": "Carapace soul-insertant",
       "note": "Triggers the Second Apocalypse in 4133 YotT.",
-      "curve": 38.3
+      "via": [
+        [
+          691.9,
+          606.2
+        ],
+        [
+          994.4,
+          606.2
+        ],
+        [
+          994.4,
+          243.4
+        ],
+        [
+          1279.8,
+          243.4
+        ]
+      ]
     },
     {
       "from": "ajokli",
@@ -1002,7 +872,7 @@
       "certainty": "canonical",
       "label": "divine vessel",
       "note": "God of Hate manifests through Cnaiür at Golgotterath.",
-      "curve": -84
+      "curve": 0
     },
     {
       "from": "ikurei-istriya",
@@ -1010,7 +880,25 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "mother",
-      "note": "Dowager Empress replaced by a Consult skin-spy."
+      "note": "Dowager Empress replaced by a Consult skin-spy.",
+      "via": [
+        [
+          1279.2,
+          148
+        ],
+        [
+          1368,
+          148
+        ],
+        [
+          1368,
+          548.2
+        ],
+        [
+          1143,
+          548.2
+        ]
+      ]
     },
     {
       "from": "ikurei-xerius",
@@ -1018,16 +906,26 @@
       "kind": "adoptive",
       "certainty": "canonical",
       "label": "uncle & imperial heir",
-      "note": "Xerius III designates his brilliant nephew Conphas as heir."
+      "note": "Xerius III designates his brilliant nephew Conphas as heir.",
+      "curve": 0
     },
     {
       "from": "aurang",
       "to": "ikurei-istriya",
       "kind": "possession",
       "certainty": "canonical",
-      "label": "Consult skin-spy…",
+      "label": "Consult skin-spy",
       "note": "Inchoroi spies murder and impersonate the Dowager Empress.",
-      "curve": -59.9
+      "via": [
+        [
+          1382,
+          577.2
+        ],
+        [
+          1382,
+          120
+        ]
+      ]
     },
     {
       "from": "ark-inchoroi",
@@ -1035,7 +933,25 @@
       "kind": "creation",
       "certainty": "canonical",
       "label": "surviving Inchoroi twin",
-      "note": "Horde-General of Golgotterath."
+      "note": "Horde-General of Golgotterath.",
+      "via": [
+        [
+          1109.6,
+          300.4
+        ],
+        [
+          1374,
+          300.4
+        ],
+        [
+          1374,
+          548.2
+        ],
+        [
+          1279.5,
+          548.2
+        ]
+      ]
     },
     {
       "from": "ark-inchoroi",
@@ -1043,7 +959,8 @@
       "kind": "creation",
       "certainty": "canonical",
       "label": "surviving Inchoroi twin",
-      "note": "Twin brother of Aurang inside the Ark."
+      "note": "Twin brother of Aurang inside the Ark.",
+      "curve": 78
     },
     {
       "from": "shauriatas",
@@ -1051,32 +968,67 @@
       "kind": "creation",
       "certainty": "canonical",
       "label": "Consult lich architect",
-      "note": "Co-engineered the Carapace awakening and survived two millennia by stealing bodies."
+      "note": "Co-engineered the Carapace awakening and survived two millennia by stealing bodies.",
+      "curve": 22
     },
     {
       "from": "mutilated",
       "to": "no-god-second",
       "kind": "creation",
       "certainty": "canonical",
-      "label": "hijacked Consult &…",
-      "note": "Five Dûnyain survivors seize Golgotterath and orchestrate Resumption."
+      "label": "hijacked Consult",
+      "note": "Five Dûnyain survivors seize Golgotterath and orchestrate Resumption.",
+      "via": [
+        [
+          1382,
+          691.5
+        ],
+        [
+          1382,
+          272.4
+        ]
+      ]
     },
     {
-      "from": "cleric",
-      "to": "achamian",
-      "kind": "mentorship",
+      "from": "kellhus",
+      "to": "kayutas",
+      "kind": "parent",
       "certainty": "canonical",
-      "label": "Cil-Aujas Nonman guide",
-      "note": "Erratic Nonman king Nil’giccas guides Achamian and Mimara toward Ishuäl."
+      "label": "Aspect-Imperial",
+      "curve": 102
+    },
+    {
+      "from": "esmenet",
+      "to": "serwa",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Aspect-Imperial",
+      "curve": -102
+    },
+    {
+      "from": "achamian",
+      "to": "mimara-child",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Exile",
+      "via": [
+        [
+          756.7,
+          301.4
+        ],
+        [
+          525,
+          301.4
+        ],
+        [
+          525,
+          853
+        ],
+        [
+          765.6,
+          853
+        ]
+      ]
     }
-  ],
-  "note": "Lineage and selective breeding form the philosophical core of R. Scott Bakker’s epic. The 2,000-year Dûnyain Logos eugenics program in Ishuäl—descending from ancient Kûniüric High King Anasûrimbor Celmomas II—directly engineers Kellhus, Maithanet, Koringhus, and the Mutilated, while Kellhus’s half-Dûnyain children with Esmenet (and his adopted son by Cnaiür and Serwë) drive the collapse of the New Empire and the…",
-  "sources": [
-    "https://en.wikipedia.org/wiki/Prince_of_Nothing",
-    "https://en.wikipedia.org/wiki/The_Aspect-Emperor",
-    "https://secondapocalypse.fandom.com/wiki/The_Darkness_That_Comes_Before",
-    "https://secondapocalypse.fandom.com/wiki/The_Thousandfold_Thought",
-    "https://secondapocalypse.fandom.com/wiki/The_Great_Ordeal",
-    "https://secondapocalypse.fandom.com/wiki/The_Unholy_Consult"
   ]
 }

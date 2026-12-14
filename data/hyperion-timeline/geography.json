@@ -1,540 +1,11 @@
 {
   "chart": "timeline",
-  "calendar": "Common Era / AD (Old Earth reckoning) alongside…",
+  "archetype": "cycle",
   "cartouche": [
-    256,
+    290,
     36
   ],
-  "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
-    "ticks": [
-      {
-        "x": 138.6,
-        "label": "c. 1795 – 2350 AD",
-        "sublabel": "Old Earth, Big…",
-        "major": true
-      },
-      {
-        "x": 369.5,
-        "label": "c. 2350 –…",
-        "sublabel": "Hegemony…",
-        "major": true,
-        "break": true
-      },
-      {
-        "x": 628.3,
-        "label": "2732 AD (or 2852…",
-        "sublabel": "Shrike…",
-        "major": true
-      },
-      {
-        "x": 831.4,
-        "label": "1 – 274 AF…",
-        "sublabel": "Rise of the Pax &…",
-        "major": true
-      },
-      {
-        "x": 1062.4,
-        "label": "274 – 282 AF…",
-        "sublabel": "Endymion Flight…",
-        "major": true
-      },
-      {
-        "x": 1293.3,
-        "label": "Far Future →…",
-        "sublabel": "Far-Future…",
-        "major": true
-      }
-    ]
-  },
-  "eras": [
-    {
-      "id": "earth-hegira",
-      "label": "Old Earth, Big Mistake &…",
-      "dates": "c. 1795 – 2350 AD",
-      "xLeft": 40,
-      "xRight": 237.1,
-      "kind": "apocalypse"
-    },
-    {
-      "id": "hegemony-timedebt",
-      "label": "Hegemony WorldWeb &…",
-      "dates": "c. 2350 – 2732/2852 AD",
-      "xLeft": 243.1,
-      "xRight": 495.9,
-      "kind": "dilation"
-    },
-    {
-      "id": "pilgrimage-fall",
-      "label": "Shrike Pilgrimage & Fall…",
-      "dates": "2732 AD (or 2852 AD / 0…",
-      "xLeft": 501.9,
-      "xRight": 754.7,
-      "kind": "apocalypse"
-    },
-    {
-      "id": "pax-hegemony",
-      "label": "Rise of the Pax &…",
-      "dates": "1 – 274 AF (2733–3006 /…",
-      "xLeft": 760.7,
-      "xRight": 902.1,
-      "kind": "era"
-    },
-    {
-      "id": "endymion-rise",
-      "label": "Endymion Flight & The…",
-      "dates": "274 – 282 AF (3006–3014…",
-      "xLeft": 908.1,
-      "xRight": 1216.6,
-      "kind": "cycle"
-    },
-    {
-      "id": "far-future-retro",
-      "label": "Far-Future Ultimate…",
-      "dates": "Far Future → Flows…",
-      "xLeft": 1222.6,
-      "xRight": 1364,
-      "kind": "mythic"
-    }
-  ],
-  "tracks": [
-    {
-      "id": "web-pax",
-      "label": "WorldWeb, Hegemony & Pax",
-      "sublabel": "TC², Pacem,…",
-      "yTop": 170,
-      "yBottom": 310,
-      "kind": "faction",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "hyperion-tombs",
-      "label": "Hyperion & Time Tombs",
-      "sublabel": "Cleft, Sphinx, Valley…",
-      "yTop": 320,
-      "yBottom": 460,
-      "kind": "world",
-      "tint": "#9c3543"
-    },
-    {
-      "id": "retrograde-arc",
-      "label": "Retrograde Future-to-Past…",
-      "sublabel": "Time Tombs, Moneta,…",
-      "yTop": 470,
-      "yBottom": 610,
-      "kind": "thread",
-      "tint": "#2b7a57"
-    },
-    {
-      "id": "timedebt-voyages",
-      "label": "Relativistic & Cryo Voyages",
-      "sublabel": "Siri/Merin, Silenus,…",
-      "yTop": 620,
-      "yBottom": 760,
-      "kind": "thread",
-      "tint": "#7b4397"
-    },
-    {
-      "id": "core-void",
-      "label": "TechnoCore & Void Which Binds",
-      "sublabel": "Datumplane,…",
-      "yTop": 770,
-      "yBottom": 910,
-      "kind": "realm",
-      "tint": "#a37a2b"
-    }
-  ],
-  "spans": [
-    {
-      "label": "Martin Silenus's Cryo & Poulsen…",
-      "track": "timedebt-voyages",
-      "x0": 150,
-      "x1": 740.5,
-      "y": 747,
-      "h": 13,
-      "kind": "lifespan",
-      "note": "Born on Old Earth; traverses seven centuries via cryo-fugue and longevity treatments to compose the Cantos and send Raul to Aenea."
-    },
-    {
-      "label": "Siri & Merin Aspic Time-Debt…",
-      "track": "timedebt-voyages",
-      "x0": 612.5,
-      "x1": 1080.4,
-      "y": 747,
-      "h": 13,
-      "kind": "voyage",
-      "note": "Merin ages ~11 subjective years across Hawking-ship visits while Siri lives 70 years on Maui-Covenant."
-    },
-    {
-      "label": "Rachel Weintraub's 26-Year…",
-      "track": "retrograde-arc",
-      "x0": 351.5,
-      "x1": 971.4,
-      "y": 597,
-      "h": 13,
-      "kind": "cycle",
-      "note": "Rachel ages backward day by day from age 26 to newborn infancy, losing memories nightly."
-    },
-    {
-      "label": "274-Year Pax Era & Aenea's…",
-      "track": "web-pax",
-      "x0": 610.3,
-      "x1": 985.4,
-      "y": 297,
-      "h": 13,
-      "kind": "era",
-      "note": "Aenea enters the Sphinx as a child and steps out 274 years later into a galaxy ruled by the cruciform-enforced Pax."
-    }
-  ],
-  "events": [
-    {
-      "id": "ev_big_mistake",
-      "name": "The Big Mistake & Hegira from Old…",
-      "at": [
-        138.6,
-        845.6
-      ],
-      "date": "c. 21st–24th c. AD",
-      "era": "earth-hegira",
-      "track": "core-void",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "The Big Mistake & Hegira from Old Earth — An artificial black hole supposedly swallows Earth (actually stolen and relocated by the Others into the Magellanic Cloud), forcing humanity into the stars."
-    },
-    {
-      "id": "ev_silenus_born",
-      "name": "Birth of Martin Silenus on Old Earth",
-      "at": [
-        138.6,
-        695.6
-      ],
-      "date": "2318 AD",
-      "era": "earth-hegira",
-      "track": "timedebt-voyages",
-      "kind": "birth",
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Silenus escapes Earth in cryosleep during the Hegira, initiating a seven-century personal thread."
-    },
-    {
-      "id": "ev_siri_merin",
-      "name": "Remembering Siri: Maui-Covenant…",
-      "at": [
-        369.5,
-        695.6
-      ],
-      "date": "c. 70 yrs pre-Fall",
-      "era": "hegemony-timedebt",
-      "track": "timedebt-voyages",
-      "kind": "divergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Remembering Siri: Maui-Covenant Time-Debt Romance — Merin Aspic and Siri's relativistic love story ends in Hegemony annexation of Maui-Covenant, radicalizing their future grandson, the Consul."
-    },
-    {
-      "id": "ev_dure_cleft",
-      "name": "Father Paul Duré's Exile &…",
-      "at": [
-        369.5,
-        395.6
-      ],
-      "date": "2732 AD (Duré journal)",
-      "era": "hegemony-timedebt",
-      "track": "hyperion-tombs",
-      "kind": "discovery",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Father Paul Duré's Exile & Cruciform Infection — Duré discovers the Bikura and cruciform parasite in Hyperion's Cleft, crucifying himself on a Tesla tree; years later Lenar Hoyt retrieves his remains and acquires dual cruciforms."
-    },
-    {
-      "id": "ev_rachel_sphinx",
-      "name": "Rachel Weintraub Contracts Merlin…",
-      "at": [
-        369.5,
-        545.6
-      ],
-      "date": "26 yrs pre-Pilgrimage",
-      "era": "hegemony-timedebt",
-      "track": "retrograde-arc",
-      "kind": "paradox",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Rachel Weintraub Contracts Merlin Sickness in the Sphinx — Exposure to the Time Tombs' anti-entropic fields reverses Rachel's biological arrow of time."
-    },
-    {
-      "id": "ev_pilgrimage",
-      "name": "Final Shrike Pilgrimage Aboard…",
-      "at": [
-        628.3,
-        395.6
-      ],
-      "date": "2732 AD (or 2852 AD / 0…",
-      "era": "pilgrimage-fall",
-      "track": "hyperion-tombs",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Final Shrike Pilgrimage Aboard Yggdrasil — Seven pilgrims cross Hawking space to Hyperion as the Time Tombs open and the Ouster Swarm engages Hegemony FORCE."
-    },
-    {
-      "id": "ev_tombs_open",
-      "name": "Opening of the Time Tombs & Sol…",
-      "at": [
-        628.3,
-        545.6
-      ],
-      "date": "0 AF (2732/2852 AD)",
-      "era": "pilgrimage-fall",
-      "track": "retrograde-arc",
-      "kind": "paradox",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Opening of the Time Tombs & Sol Surrenders Infant Rachel — Sol hands newborn Rachel to the Shrike and steps into the future portal; Lenar Hoyt dies and Father Paul Duré resurrects from his corpse."
-    },
-    {
-      "id": "ev_fall_farcasters",
-      "name": "The Fall of the Farcasters",
-      "at": [
-        628.3,
-        245.6
-      ],
-      "date": "0 AF (2852 AD canon /…",
-      "era": "pilgrimage-fall",
-      "track": "web-pax",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Discovering the TechnoCore parasitizes human brains through the farcaster network, CEO Meina Gladstone detonates the portals, shattering the WorldWeb."
-    },
-    {
-      "id": "ev_teilhard_murder",
-      "name": "Murder of Pope Teilhard I (Duré) &…",
-      "at": [
-        831.4,
-        245.6
-      ],
-      "date": "Early Pax Era",
-      "era": "pax-hegemony",
-      "track": "web-pax",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Murder of Pope Teilhard I (Duré) & Rise of Pope Julius Line — TechnoCore agents poison Pope Teilhard I (Paul Duré) so Lenar Hoyt resurrects as Pope Julius VI–XIV, weaponizing cruciform immortality to build the Pax."
-    },
-    {
-      "id": "ev_aenea_emerges",
-      "name": "Aenea Emerges from the Sphinx…",
-      "at": [
-        1062.4,
-        395.6
-      ],
-      "date": "274 AF (3126 AD / 3006…",
-      "era": "endymion-rise",
-      "track": "hyperion-tombs",
-      "kind": "jump",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Aenea Emerges from the Sphinx (+274 Years Post-Fall) — Twelve-year-old Aenea exits the Time Tombs into Pax-occupied Hyperion; Raul Endymion and A. Bettik escort her down the resurrected River Tethys."
-    },
-    {
-      "id": "ev_tethys_flight",
-      "name": "River Tethys Odyssey to Relocated…",
-      "at": [
-        1062.4,
-        695.6
-      ],
-      "date": "274–276 AF",
-      "era": "endymion-rise",
-      "track": "timedebt-voyages",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "River Tethys Odyssey to Relocated Old Earth — Pursued by Father Captain de Soya's Gideon-drive fleet and Core assassin Rhadamanth Nemes, Aenea and Raul kayak across seven worlds to hidden Old Earth."
-    },
-    {
-      "id": "ev_tien_shan",
-      "name": "Ministry on Tien Shan & Burning of…",
-      "at": [
-        1062.4,
-        245.6
-      ],
-      "date": "280–281 AF",
-      "era": "endymion-rise",
-      "track": "web-pax",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ministry on Tien Shan & Burning of the Ouster Startree — Aenea teaches freecasting across the Void Which Binds; Pax crusaders burn the Ouster Startree and hunt Aenea."
-    },
-    {
-      "id": "ev_shared_moment",
-      "name": "Aenea's Martyrdom & The Shared…",
-      "at": [
-        1062.4,
-        845.6
-      ],
-      "date": "282 AF (3134 AD / 3014…",
-      "era": "endymion-rise",
-      "track": "core-void",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Aenea's Martyrdom & The Shared Moment on Pacem — Under Pax torture, Aenea shares her empathy-virus across humanity, severing TechnoCore cruciform parasites, freeing Paul Duré, and awakening universal freecasting."
-    },
-    {
-      "id": "ev_far_future_ui",
-      "name": "Far-Future UI War & Retrograde…",
-      "at": [
-        1293.3,
-        545.6
-      ],
-      "date": "Far Future (Anticausal)",
-      "era": "far-future-retro",
-      "track": "retrograde-arc",
-      "kind": "paradox",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Far-Future UI War & Retrograde Dispatch of Tombs, Moneta & Shrike — Human Empathy battles the Machine Ultimate Intelligence in the distant future, dispatching the Time Tombs, Moneta (grown Rachel), and the Kassad-forged Shrike backward…"
-    }
-  ],
-  "links": [
-    {
-      "from": "ev_big_mistake",
-      "to": "ev_tethys_flight",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Relocated Old Earth…"
-    },
-    {
-      "from": "ev_siri_merin",
-      "to": "ev_pilgrimage",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Maui-Covenant trauma…"
-    },
-    {
-      "from": "ev_dure_cleft",
-      "to": "ev_teilhard_murder",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Dual cruciform binds…"
-    },
-    {
-      "from": "ev_rachel_sphinx",
-      "to": "ev_tombs_open",
-      "kind": "retrograde",
-      "certainty": "canonical",
-      "label": "26-year backward aging…"
-    },
-    {
-      "from": "ev_tombs_open",
-      "to": "ev_far_future_ui",
-      "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "Sol and infant Rachel…"
-    },
-    {
-      "from": "ev_far_future_ui",
-      "to": "ev_rachel_sphinx",
-      "kind": "retrograde",
-      "certainty": "canonical",
-      "label": "Time Tombs and Moneta…"
-    },
-    {
-      "from": "ev_far_future_ui",
-      "to": "ev_pilgrimage",
-      "kind": "bootstrap",
-      "certainty": "canonical",
-      "label": "Shrike forged from…"
-    },
-    {
-      "from": "ev_pilgrimage",
-      "to": "ev_fall_farcasters",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Ouster crisis exposes…"
-    },
-    {
-      "from": "ev_fall_farcasters",
-      "to": "ev_aenea_emerges",
-      "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "Aenea jumps +274 years…"
-    },
-    {
-      "from": "ev_aenea_emerges",
-      "to": "ev_tethys_flight",
-      "kind": "world-hop",
-      "certainty": "canonical",
-      "label": "Aenea reopens dormant…"
-    },
-    {
-      "from": "ev_tethys_flight",
-      "to": "ev_tien_shan",
-      "kind": "hibernation",
-      "certainty": "canonical",
-      "label": "Raul's Hawking transit…"
-    },
-    {
-      "from": "ev_tien_shan",
-      "to": "ev_shared_moment",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Aenea surrenders on…"
-    },
-    {
-      "from": "ev_shared_moment",
-      "to": "ev_far_future_ui",
-      "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "Humanity's…"
-    }
-  ],
-  "note": "Chronological structure of Hyperion Cantos (Common Era / AD (Old Earth reckoning) alongside…). Temporal mechanics: Dual conflicting canonical date anchors (2732 AD vs 2852 AD for the Fall of the Farcasters; 3006 AD vs 3126 AD for Endymion, always locked at exactly +274 years post-Fall).; Retrograde causality ('entropic backward flow'): the Time Tombs, the Shrike, and Moneta move backward from the far future into…",
+  "calendar": "Old Earth AD & After Fall",
   "sources": [
     "https://en.wikipedia.org/wiki/Hyperion_Cantos",
     "https://en.wikipedia.org/wiki/Hyperion_(Simmons_novel)",
@@ -542,5 +13,927 @@
     "https://en.wikipedia.org/wiki/Endymion_(Simmons_novel)",
     "https://en.wikipedia.org/wiki/The_Rise_of_Endymion",
     "https://hyperioncantos.fandom.com/wiki/Timeline"
+  ],
+  "note": "Simmons's quartet explicitly fractures linear time via retrograde Time Tombs, Rachel Weintraub's 26-year backward Merlin Sickness, relativistic Time-Debt romances, Martin Silenus's cryo-leaps, Aenea's 274-year Sphinx jump, and a far-future Shrike sent backward.",
+  "scale": {
+    "unit": "era",
+    "xLeft": 160,
+    "xRight": 1368,
+    "breakGap": 18,
+    "segments": [
+      {
+        "id": "earth-hegira",
+        "t0": 0,
+        "t1": 100,
+        "weight": 1.3,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "hegemony-timedebt",
+        "t0": 100,
+        "t1": 200,
+        "weight": 1.5,
+        "mode": "linear"
+      },
+      {
+        "id": "pilgrimage-fall",
+        "t0": 200,
+        "t1": 300,
+        "weight": 2.1,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "pax-era",
+        "t0": 300,
+        "t1": 400,
+        "weight": 1,
+        "mode": "linear"
+      },
+      {
+        "id": "endymion-rise",
+        "t0": 400,
+        "t1": 500,
+        "weight": 2.1,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "far-future-retro",
+        "t0": 500,
+        "t1": 600,
+        "weight": 1,
+        "mode": "linear"
+      }
+    ]
+  },
+  "cycle": {
+    "closedLoop": true,
+    "topChannelHeight": 96,
+    "bottomChannelHeight": 96
+  },
+  "axis": {
+    "ticks": [
+      {
+        "t": 8,
+        "segment": "earth-hegira",
+        "label": "c. 2038",
+        "major": true
+      },
+      {
+        "t": 88,
+        "segment": "earth-hegira",
+        "label": "2350 AD",
+        "major": false
+      },
+      {
+        "t": 108,
+        "segment": "hegemony-timedebt",
+        "label": "c. 2350",
+        "major": true
+      },
+      {
+        "t": 188,
+        "segment": "hegemony-timedebt",
+        "label": "2731 AD",
+        "major": false
+      },
+      {
+        "t": 208,
+        "segment": "pilgrimage-fall",
+        "label": "2732 AD",
+        "major": true
+      },
+      {
+        "t": 308,
+        "segment": "pax-era",
+        "label": "2733",
+        "major": true
+      },
+      {
+        "t": 388,
+        "segment": "pax-era",
+        "label": "3006 AD",
+        "major": false
+      },
+      {
+        "t": 408,
+        "segment": "endymion-rise",
+        "label": "3006",
+        "major": true
+      },
+      {
+        "t": 488,
+        "segment": "endymion-rise",
+        "label": "3014 AD",
+        "major": false
+      },
+      {
+        "t": 508,
+        "segment": "far-future-retro",
+        "label": "Far Future → Past",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "earth-hegira",
+      "label": "Old Earth & Hegira",
+      "dates": "c. 2038 – 2350 AD",
+      "t0": 0,
+      "t1": 100,
+      "segment": "earth-hegira",
+      "kind": "mythic"
+    },
+    {
+      "id": "hegemony-timedebt",
+      "label": "Hegemony & Time-Debt",
+      "dates": "c. 2350 – 2731 AD",
+      "t0": 100,
+      "t1": 200,
+      "segment": "hegemony-timedebt",
+      "kind": "dilation"
+    },
+    {
+      "id": "pilgrimage-fall",
+      "label": "Pilgrimage & Fall",
+      "dates": "2732 AD (0 AF)",
+      "t0": 200,
+      "t1": 300,
+      "segment": "pilgrimage-fall",
+      "kind": "apocalypse"
+    },
+    {
+      "id": "pax-era",
+      "label": "Pax Era (274 Years)",
+      "dates": "2733 – 3006 AD",
+      "t0": 300,
+      "t1": 400,
+      "segment": "pax-era",
+      "kind": "epoch"
+    },
+    {
+      "id": "endymion-rise",
+      "label": "Endymion & Shared Moment",
+      "dates": "3006 – 3014 AD",
+      "t0": 400,
+      "t1": 500,
+      "segment": "endymion-rise",
+      "kind": "dilation"
+    },
+    {
+      "id": "far-future-retro",
+      "label": "Far Future (Retrograde)",
+      "dates": "Far Future → Past",
+      "t0": 500,
+      "t1": 600,
+      "segment": "far-future-retro",
+      "kind": "dilation"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "web-pax",
+      "label": "WorldWeb & Pax Church",
+      "sublabel": "Hegemony, Pacem, Ousters",
+      "kind": "faction",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "hyperion-tombs",
+      "label": "Hyperion & Time Tombs",
+      "sublabel": "Pilgrims, Cleft, Poets' City",
+      "kind": "world",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "retrograde-arc",
+      "label": "Retrograde Time-Lines",
+      "sublabel": "Merlin Sickness & Shrike",
+      "kind": "personal",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "timedebt-voyages",
+      "label": "Time-Debt & Cryo Voyages",
+      "sublabel": "Hawking drive & fugue",
+      "kind": "personal",
+      "tint": "#b57d18"
+    },
+    {
+      "id": "core-void",
+      "label": "TechnoCore & Void",
+      "sublabel": "AIs, Cruciform, Freecasting",
+      "kind": "realm",
+      "tint": "#6a3c85"
+    }
+  ],
+  "spans": [
+    {
+      "id": "sp-1",
+      "label": "Martin Silenus Cryo & Life",
+      "track": "timedebt-voyages",
+      "t0": 45,
+      "t1": 490,
+      "kind": "lifespan",
+      "books": [
+        "Hyperion",
+        "Endymion",
+        "The Rise of Endymion"
+      ],
+      "note": "c. 2100s – 3014 AD — Born on Old Earth, Silenus crosses nine centuries via cryo-fugue and Poulsen treatments to witness the Shared Moment.",
+      "t0Range": [
+        35,
+        45
+      ],
+      "t1Range": [
+        490,
+        500
+      ]
+    },
+    {
+      "id": "sp-2",
+      "label": "Siri & Merin Time-Debt Romance",
+      "track": "timedebt-voyages",
+      "t0": 114,
+      "t1": 142,
+      "kind": "voyage",
+      "books": [
+        "Hyperion"
+      ],
+      "note": "c. 2530 – 2610 AD — Merin Aspic ages only months on Hawking ships while Siri lives a full eighty-year lifetime on Maui-Covenant.",
+      "t0Range": [
+        104,
+        114
+      ],
+      "t1Range": [
+        142,
+        152
+      ]
+    },
+    {
+      "id": "sp-3",
+      "label": "Rachel's 26-Yr Merlin Sickness",
+      "track": "retrograde-arc",
+      "t0": 172,
+      "t1": 256,
+      "kind": "lifespan",
+      "books": [
+        "Hyperion",
+        "The Fall of Hyperion"
+      ],
+      "note": "2706 → 2732 AD — Struck by anti-entropic tides at age 26, Rachel Weintraub ages backward day-by-day to newborn infancy."
+    },
+    {
+      "id": "sp-4",
+      "label": "274-Yr Pax Era & Cruciform",
+      "track": "web-pax",
+      "t0": 305,
+      "t1": 395,
+      "kind": "reign",
+      "books": [
+        "Endymion"
+      ],
+      "note": "2733 – 3006 AD (274 yrs) — The Catholic Pax consolidates post-Fall humanity via TechnoCore Cruciform resurrection under Pope Julius XIV."
+    },
+    {
+      "id": "sp-5",
+      "label": "Raul's 5-Yr Relativistic Debt",
+      "track": "timedebt-voyages",
+      "t0": 434,
+      "t1": 462,
+      "kind": "voyage",
+      "books": [
+        "Endymion",
+        "The Rise of Endymion"
+      ],
+      "note": "3008 – 3013 AD — Raul endures years of shipboard Time-Debt aboard the Consul's starship while Aenea grows into adulthood."
+    },
+    {
+      "id": "sp-6",
+      "label": "Anti-Entropic Tombs Flow",
+      "track": "retrograde-arc",
+      "t0": 248,
+      "t1": 585,
+      "kind": "cycle",
+      "books": [
+        "The Fall of Hyperion",
+        "Endymion"
+      ],
+      "note": "Far Future ← 2732 AD — Constructed in deep future, the Time Tombs travel backward in time until opening during the 2732 AD Pilgrimage."
+    }
+  ],
+  "events": [
+    {
+      "id": "big-mistake",
+      "name": "Big Mistake Consumes Earth",
+      "t": 14,
+      "segment": "earth-hegira",
+      "date": "c. 2038 AD",
+      "era": "earth-hegira",
+      "track": "core-void",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Hyperion"
+      ],
+      "note": "An artificial black hole sinks into Earth's core—secretly a TechnoCore theft relocating Earth to the Magellanic Cloud.",
+      "tRange": [
+        5,
+        23
+      ]
+    },
+    {
+      "id": "the-hegira",
+      "name": "The Great Hegira Exodus",
+      "t": 54,
+      "segment": "earth-hegira",
+      "date": "c. 21st – 24th",
+      "era": "earth-hegira",
+      "track": "timedebt-voyages",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "Hyperion"
+      ],
+      "note": "Young Martin Silenus departs Earth in cryogenic fugue as seedships scatter humanity across the Orion Arm.",
+      "tRange": [
+        45,
+        63
+      ]
+    },
+    {
+      "id": "worldweb-founded",
+      "name": "Hegemony & Farcaster Web",
+      "t": 88,
+      "segment": "earth-hegira",
+      "date": "c. 2350 AD",
+      "era": "earth-hegira",
+      "track": "web-pax",
+      "kind": "milestone",
+      "books": [
+        "Hyperion"
+      ],
+      "note": "Instantaneous farcasters unify hundreds of worlds into the Hegemony of Man while secretly harvesting human neural power.",
+      "tRange": [
+        79,
+        96
+      ]
+    },
+    {
+      "id": "siri-merin-romance",
+      "name": "Siri & Merin Time-Debt Arc",
+      "t": 124,
+      "segment": "hegemony-timedebt",
+      "date": "c. 2530 – 2610 AD",
+      "era": "hegemony-timedebt",
+      "track": "timedebt-voyages",
+      "kind": "milestone",
+      "books": [
+        "Hyperion"
+      ],
+      "note": "Siri rebels against Hegemony annexation of Maui-Covenant, sparking the Consul's lifelong double-agent vendetta."
+    },
+    {
+      "id": "poets-city-massacre",
+      "name": "Shrike Razes Poets' City",
+      "t": 156,
+      "segment": "hegemony-timedebt",
+      "date": "c. 2705 AD",
+      "era": "hegemony-timedebt",
+      "track": "hyperion-tombs",
+      "kind": "battle",
+      "books": [
+        "Hyperion"
+      ],
+      "note": "Martin Silenus flees Hyperion after the Shrike slaughters Poets' City, leaving his Cantos unfinished."
+    },
+    {
+      "id": "rachel-merlin-sickness",
+      "name": "Rachel Contracts Merlin",
+      "t": 172,
+      "segment": "hegemony-timedebt",
+      "date": "2706 AD",
+      "era": "hegemony-timedebt",
+      "track": "retrograde-arc",
+      "kind": "paradox",
+      "major": true,
+      "books": [
+        "Hyperion"
+      ],
+      "note": "An anti-entropic flash inside the Sphinx reverses 26-year-old Rachel's biological clock and daily memory."
+    },
+    {
+      "id": "dure-bikura-cruciform",
+      "name": "Duré Discovers Cruciform",
+      "t": 186,
+      "segment": "hegemony-timedebt",
+      "date": "2718 – 2726 AD",
+      "era": "hegemony-timedebt",
+      "track": "hyperion-tombs",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "Hyperion"
+      ],
+      "note": "Parasitized by the TechnoCore's immortalizing Cruciform, Duré endures seven years of electrocution until Lenar Hoyt arrives."
+    },
+    {
+      "id": "final-pilgrimage-begins",
+      "name": "Seventh Shrike Pilgrimage",
+      "t": 212,
+      "segment": "pilgrimage-fall",
+      "date": "2732 AD",
+      "era": "pilgrimage-fall",
+      "track": "hyperion-tombs",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Hyperion"
+      ],
+      "note": "Consul, Hoyt, Kassad, Silenus, Sol, Brawne Lamia, and Het Masteen ascend to the Valley of the Time Tombs.",
+      "certainty": "disputed",
+      "tAlt": 226,
+      "altDate": "2852 AD (alt)"
+    },
+    {
+      "id": "ouster-assault-hyperion",
+      "name": "Ouster Fleet Strikes Hyperion",
+      "t": 224,
+      "segment": "pilgrimage-fall",
+      "date": "2732 AD",
+      "era": "pilgrimage-fall",
+      "track": "web-pax",
+      "kind": "battle",
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "note": "TechnoCore cybrid simulations stage a false Ouster invasion of the Web while real Ousters arrive peacefully at Hyperion."
+    },
+    {
+      "id": "johnny-lamia-aenea",
+      "name": "Johnny & Brawne Conceive Aenea",
+      "t": 236,
+      "segment": "pilgrimage-fall",
+      "date": "2732 AD",
+      "era": "pilgrimage-fall",
+      "track": "core-void",
+      "kind": "revelation",
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "note": "Brawne Lamia carries Johnny's persona in a Schrön loop and conceives the child destined to shatter the Core."
+    },
+    {
+      "id": "tombs-open-rachel",
+      "name": "Time Tombs Open; Rachel Taken",
+      "t": 250,
+      "segment": "pilgrimage-fall",
+      "date": "2732 AD",
+      "era": "pilgrimage-fall",
+      "track": "retrograde-arc",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "note": "Anti-entropic fields collapse; infant Rachel passes into the far future to return backward as Moneta."
+    },
+    {
+      "id": "hoyt-dies-dure-reborn",
+      "name": "Hoyt Dies; Duré Reborn",
+      "t": 262,
+      "segment": "pilgrimage-fall",
+      "date": "2732 AD",
+      "era": "pilgrimage-fall",
+      "track": "hyperion-tombs",
+      "kind": "paradox",
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "note": "Reborn from Hoyt's corpse inside the Valley, Duré walks a Labyrinth portal to Pacem and becomes Pope."
+    },
+    {
+      "id": "consul-warns-gladstone",
+      "name": "Consul Warns CEO Gladstone",
+      "t": 274,
+      "segment": "pilgrimage-fall",
+      "date": "2732 AD",
+      "era": "pilgrimage-fall",
+      "track": "web-pax",
+      "kind": "revelation",
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "note": "Breaking past the orbital blockade, the Consul delivers the proof Gladstone needs to sever the Farcasters."
+    },
+    {
+      "id": "fall-of-farcasters",
+      "name": "Fall of the Farcasters",
+      "t": 288,
+      "segment": "pilgrimage-fall",
+      "date": "Nov 2732 AD (0 AF)",
+      "era": "pilgrimage-fall",
+      "track": "web-pax",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "note": "Exposing the TechnoCore's parasitic Farcaster plot, Gladstone shatters the Web, ending the Hegemony.",
+      "certainty": "disputed",
+      "tAlt": 294,
+      "altDate": "2852 AD (alt)"
+    },
+    {
+      "id": "aenea-enters-sphinx",
+      "name": "Aenea Jumps 274 Years Ahead",
+      "t": 312,
+      "segment": "pax-era",
+      "date": "c. 2744 AD (12 AF)",
+      "era": "pax-era",
+      "track": "retrograde-arc",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "Endymion"
+      ],
+      "note": "Brawne Lamia's daughter steps into the Sphinx's time tide, leaping straight across the Pax era to 3006 AD."
+    },
+    {
+      "id": "hoyt-pope-julius",
+      "name": "Pax Cruciform Hegemony",
+      "t": 354,
+      "segment": "pax-era",
+      "date": "c. 2760 – 3006 AD",
+      "era": "pax-era",
+      "track": "web-pax",
+      "kind": "milestone",
+      "books": [
+        "Endymion"
+      ],
+      "note": "After murdering Pope Duré, Hoyt aligns the Church with the Core's Cruciform to rule three hundred Pax worlds."
+    },
+    {
+      "id": "aenea-emerges-sphinx",
+      "name": "Aenea Emerges from Sphinx",
+      "t": 408,
+      "segment": "endymion-rise",
+      "date": "3006 AD (274 AF)",
+      "era": "endymion-rise",
+      "track": "hyperion-tombs",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Endymion"
+      ],
+      "note": "Sent by ancient Martin Silenus, Raul Endymion and android A. Bettik spirit Aenea away from Pax occupation troops."
+    },
+    {
+      "id": "river-tethys-flight",
+      "name": "River Tethys Farcaster Flight",
+      "t": 422,
+      "segment": "endymion-rise",
+      "date": "3006 – 3008 AD",
+      "era": "endymion-rise",
+      "track": "web-pax",
+      "kind": "milestone",
+      "books": [
+        "Endymion"
+      ],
+      "note": "Pursued by Father Captain Federico de Soya and Core assassin Nemes, the trio rafts across reborn worlds to Earth."
+    },
+    {
+      "id": "old-earth-separation",
+      "name": "Old Earth Found; Raul Departs",
+      "t": 434,
+      "segment": "endymion-rise",
+      "date": "3008 AD (276 AF)",
+      "era": "endymion-rise",
+      "track": "timedebt-voyages",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "Endymion"
+      ],
+      "note": "Aenea stays on hidden Earth to train under Frank Lloyd Wright while Raul launches on a five-year relativistic voyage."
+    },
+    {
+      "id": "tien-shan-reunion",
+      "name": "Reunion on T'ien Shan",
+      "t": 456,
+      "segment": "endymion-rise",
+      "date": "3013 AD (281 AF)",
+      "era": "endymion-rise",
+      "track": "timedebt-voyages",
+      "kind": "convergence",
+      "books": [
+        "The Rise of Endymion"
+      ],
+      "note": "Emerging from five years of Time-Debt, Raul joins Aenea's growing fellowship and learns of the Void Which Binds."
+    },
+    {
+      "id": "de-soya-defects-pax",
+      "name": "De Soya Rebels Against Pax",
+      "t": 468,
+      "segment": "endymion-rise",
+      "date": "3013 – 3014 AD",
+      "era": "endymion-rise",
+      "track": "web-pax",
+      "kind": "divergence",
+      "books": [
+        "The Rise of Endymion"
+      ],
+      "note": "Learning the Pax uses Gideon-drive resurrections to harvest human brains for the Core, de Soya turns on Julius XIV."
+    },
+    {
+      "id": "shared-moment",
+      "name": "The Shared Moment",
+      "t": 478,
+      "segment": "endymion-rise",
+      "date": "3014 AD (282 AF)",
+      "era": "endymion-rise",
+      "track": "core-void",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "The Rise of Endymion"
+      ],
+      "note": "Aenea's communion virus severs humanity from Core Cruciform parasites and opens direct mind-powered Freecasting."
+    },
+    {
+      "id": "aenea-martyrdom-pax-falls",
+      "name": "Aenea's Martyrdom; Pax Falls",
+      "t": 492,
+      "segment": "endymion-rise",
+      "date": "3014 AD (282 AF)",
+      "era": "endymion-rise",
+      "track": "web-pax",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Rise of Endymion"
+      ],
+      "note": "Aenea's deliberate sacrifice breaks the Core's grip; Pope Duré returns and Raul escapes to Old Earth via Freecasting."
+    },
+    {
+      "id": "ui-shrike-forged",
+      "name": "Ultimate Intelligence War",
+      "t": 535,
+      "segment": "far-future-retro",
+      "date": "Far Future",
+      "era": "far-future-retro",
+      "track": "core-void",
+      "kind": "paradox",
+      "major": true,
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "note": "The Empathy element flees backward in time; both factions dispatch the Time Tombs and Shrike into the past."
+    },
+    {
+      "id": "kassad-future-battle",
+      "name": "Kassad's Far-Future Duel",
+      "t": 576,
+      "segment": "far-future-retro",
+      "date": "Far Future",
+      "era": "far-future-retro",
+      "track": "retrograde-arc",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "note": "Kassad fights and dies in the future apocalypse; his body and Moneta's legacy ride the Tombs backward to 2732 AD."
+    }
+  ],
+  "links": [
+    {
+      "from": "big-mistake",
+      "to": "the-hegira",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Earth evacuated",
+      "shortLabel": "Earth evacuated",
+      "books": [
+        "Hyperion"
+      ],
+      "note": "The apparent destruction of Earth drives humanity into interstellar diaspora."
+    },
+    {
+      "from": "big-mistake",
+      "to": "old-earth-separation",
+      "kind": "world-hop",
+      "certainty": "canonical",
+      "label": "Earth relocated",
+      "shortLabel": "Earth relocated",
+      "books": [
+        "Hyperion",
+        "Endymion"
+      ],
+      "note": "Old Earth was never destroyed—Lions and Tigers and Bears hid it intact in the Magellanic Cloud."
+    },
+    {
+      "from": "the-hegira",
+      "to": "worldweb-founded",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Farcaster net",
+      "shortLabel": "Farcaster net",
+      "books": [
+        "Hyperion"
+      ],
+      "note": "Hawking colonies consolidate into the TechnoCore-linked WorldWeb."
+    },
+    {
+      "from": "siri-merin-romance",
+      "to": "final-pilgrimage-begins",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Consul's betrayal",
+      "shortLabel": "Consul's betrayal",
+      "books": [
+        "Hyperion"
+      ],
+      "note": "His grandparents' tragedy drives the Consul to trigger the Time Tombs' opening."
+    },
+    {
+      "from": "rachel-merlin-sickness",
+      "to": "tombs-open-rachel",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "26 yrs backward",
+      "shortLabel": "26 yrs backward",
+      "books": [
+        "Hyperion",
+        "The Fall of Hyperion"
+      ],
+      "note": "Rachel ages backward from 26 to infancy between 2706 and 2732 AD."
+    },
+    {
+      "from": "tombs-open-rachel",
+      "to": "kassad-future-battle",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "Infant to future",
+      "shortLabel": "Infant to future",
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "note": "The Shrike bears infant Rachel into the far future where she grows into Moneta."
+    },
+    {
+      "from": "kassad-future-battle",
+      "to": "tombs-open-rachel",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Moneta returns",
+      "shortLabel": "Moneta returns",
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "note": "Adult Moneta travels backward with the Time Tombs to recruit Kassad in 2732 AD."
+    },
+    {
+      "from": "ui-shrike-forged",
+      "to": "poets-city-massacre",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Shrike sent back",
+      "shortLabel": "Shrike sent back",
+      "books": [
+        "The Fall of Hyperion",
+        "Hyperion"
+      ],
+      "note": "Dispatched backward from the far future, the Shrike haunts Hyperion before the Tombs open."
+    },
+    {
+      "from": "dure-bikura-cruciform",
+      "to": "hoyt-dies-dure-reborn",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Twin cruciforms",
+      "shortLabel": "Twin cruciforms",
+      "books": [
+        "Hyperion",
+        "The Fall of Hyperion"
+      ],
+      "note": "Hoyt carries Duré's cruciform on his chest, letting Duré resurrect when Hoyt dies."
+    },
+    {
+      "from": "hoyt-dies-dure-reborn",
+      "to": "hoyt-pope-julius",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Papal coup",
+      "shortLabel": "Papal coup",
+      "books": [
+        "The Fall of Hyperion",
+        "Endymion"
+      ],
+      "note": "Hoyt's cruciform usurps Duré's body to forge the immortal Pax papacy."
+    },
+    {
+      "from": "johnny-lamia-aenea",
+      "to": "aenea-enters-sphinx",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Messiah born",
+      "shortLabel": "Messiah born",
+      "books": [
+        "The Fall of Hyperion",
+        "Endymion"
+      ],
+      "note": "Brawne Lamia gives birth to Aenea, who enters the Sphinx to bypass the Pax era."
+    },
+    {
+      "from": "fall-of-farcasters",
+      "to": "hoyt-pope-julius",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Pax rises",
+      "shortLabel": "Pax rises",
+      "books": [
+        "The Fall of Hyperion",
+        "Endymion"
+      ],
+      "note": "The collapse of the Hegemony lets the Church fill the vacuum with Cruciform immortality."
+    },
+    {
+      "from": "aenea-enters-sphinx",
+      "to": "aenea-emerges-sphinx",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "+274 yr jump",
+      "shortLabel": "+274 yr jump",
+      "books": [
+        "Endymion"
+      ],
+      "note": "Aenea leaps instantaneously from post-Fall Hyperion to 3006 AD."
+    },
+    {
+      "from": "aenea-emerges-sphinx",
+      "to": "river-tethys-flight",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Flight begins",
+      "shortLabel": "Flight begins",
+      "books": [
+        "Endymion"
+      ],
+      "note": "Raul and A. Bettik escort Aenea through reopened Farcasters away from Pax hunters."
+    },
+    {
+      "from": "old-earth-separation",
+      "to": "tien-shan-reunion",
+      "kind": "hibernation",
+      "certainty": "canonical",
+      "label": "5-yr time-debt",
+      "shortLabel": "5-yr time-debt",
+      "books": [
+        "Endymion",
+        "The Rise of Endymion"
+      ],
+      "note": "Relativistic transit ages Aenea five years while Raul experiences only months."
+    },
+    {
+      "from": "tien-shan-reunion",
+      "to": "shared-moment",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Void communion",
+      "shortLabel": "Void communion",
+      "books": [
+        "The Rise of Endymion"
+      ],
+      "note": "Aenea's teachings culminate in the galaxy-wide Shared Moment."
+    },
+    {
+      "from": "shared-moment",
+      "to": "aenea-martyrdom-pax-falls",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Pax collapses",
+      "shortLabel": "Pax collapses",
+      "books": [
+        "The Rise of Endymion"
+      ],
+      "note": "Humanity rejects Cruciform control, toppling Pope Julius XIV and freeing the galaxy."
+    },
+    {
+      "from": "aenea-martyrdom-pax-falls",
+      "to": "ui-shrike-forged",
+      "kind": "foreshadow",
+      "certainty": "inferred",
+      "label": "Empathy endures",
+      "shortLabel": "Empathy endures",
+      "books": [
+        "The Rise of Endymion",
+        "The Fall of Hyperion"
+      ],
+      "note": "Aenea's Void-binding legacy reshapes the far-future conflict that births the Shrike."
+    }
   ]
 }

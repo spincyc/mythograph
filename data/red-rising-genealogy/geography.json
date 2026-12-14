@@ -1,9 +1,18 @@
 {
   "chart": "genealogy",
   "cartouche": [
-    240,
-    42
+    256,
+    36
   ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Red_Rising",
+    "https://en.wikipedia.org/wiki/Golden_Son",
+    "https://en.wikipedia.org/wiki/Morning_Star_(Brown_novel)",
+    "https://en.wikipedia.org/wiki/Iron_Gold",
+    "https://en.wikipedia.org/wiki/Dark_Age_(novel)",
+    "https://en.wikipedia.org/wiki/Light_Bringer_(novel)"
+  ],
+  "note": "Pierce Brown's Red Rising saga is built on a seven-century eugenic caste system of fourteen genetically engineered Colors ruled by interlocking Gold dynasties (Augustus, Bellona, Lune, Arcos, Telemanus, Raa, Grimmus, Julii, Barca, Rath) whose marriages, blood feuds, illicit cross-Color births, surgical Carvings, and forbidden cloning drive the Solar War from Mars to the Rim. Key structural mechanics: Color-caste…",
   "houses": [
     {
       "id": "lykos",
@@ -56,94 +65,44 @@
   ],
   "bands": [
     {
-      "id": "gen-1",
-      "label": "Tier 1",
+      "id": "rising-augustus",
+      "label": "The Rising · Clan O'Lykos, Augustus & Telemanus",
       "left": 24,
-      "right": 1376,
-      "top": 76,
-      "bottom": 141.4,
-      "kind": "generation"
+      "right": 716,
+      "top": 72,
+      "bottom": 497,
+      "kind": "house",
+      "tint": "#9c2a36"
     },
     {
-      "id": "gen-2",
-      "label": "Tier 2",
-      "left": 24,
+      "id": "barca-julii-bellona",
+      "label": "Houses Barca, Julii & Bellona",
+      "left": 738,
       "right": 1376,
-      "top": 153.5,
-      "bottom": 228.3,
-      "kind": "generation"
+      "top": 72,
+      "bottom": 497,
+      "kind": "house",
+      "tint": "#b57d18"
     },
     {
-      "id": "gen-3",
-      "label": "Tier 3",
+      "id": "lune-arcos",
+      "label": "Core Sovereigns · House Lune & House Arcos",
       "left": 24,
-      "right": 1376,
-      "top": 240.4,
-      "bottom": 315.2,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-4",
-      "label": "Tier 4",
-      "left": 24,
-      "right": 1376,
-      "top": 327.3,
-      "bottom": 402.1,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-5",
-      "label": "Tier 5",
-      "left": 24,
-      "right": 1376,
-      "top": 414.2,
-      "bottom": 489,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-6",
-      "label": "Tier 6",
-      "left": 24,
-      "right": 1376,
-      "top": 501,
-      "bottom": 575.8,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-7",
-      "label": "Tier 7",
-      "left": 24,
-      "right": 1376,
-      "top": 587.9,
-      "bottom": 662.7,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-8",
-      "label": "Tier 8",
-      "left": 24,
-      "right": 1376,
-      "top": 674.8,
-      "bottom": 749.6,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-9",
-      "label": "Tier 9",
-      "left": 24,
-      "right": 1376,
-      "top": 761.7,
-      "bottom": 836.5,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-10",
-      "label": "Tier 10",
-      "left": 24,
-      "right": 1376,
-      "top": 848.6,
+      "right": 716,
+      "top": 519,
       "bottom": 912,
-      "kind": "generation"
+      "kind": "house",
+      "tint": "#6a3c85"
+    },
+    {
+      "id": "raa-grimmus-obsidian",
+      "label": "Rim & Obsidians · Raa, Grimmus & Volarus",
+      "left": 738,
+      "right": 1376,
+      "top": 519,
+      "bottom": 912,
+      "kind": "house",
+      "tint": "#286d8a"
     }
   ],
   "nodes": [
@@ -152,26 +111,22 @@
       "name": "Dale O'Lykos",
       "kind": "person",
       "house": "lykos",
-      "dates": "d. c. 730 PCE",
-      "epithet": "Hanged Helldiver of…",
+      "epithet": "Hanged Helldiver of Lykos",
       "era": "patriarchs",
       "status": "canonical",
       "major": false,
       "note": "Father of Darrow and Kieran O'Lykos; danced the forbidden Reaper dance before execution.",
       "at": [
-        1215.3,
-        104
-      ],
-      "w": 128,
-      "h": 26
+        91.5,
+        120
+      ]
     },
     {
       "id": "deanna_lykos",
       "name": "Deanna O'Lykos",
       "kind": "person",
       "house": "lykos",
-      "dates": "fl. 736–755 PCE",
-      "epithet": "Matriarch of Clan…",
+      "epithet": "Matriarch of Clan O'Lykos",
       "aliases": [
         "Deanna"
       ],
@@ -180,18 +135,15 @@
       "major": false,
       "note": "Mother of Darrow and Kieran who recognized her son even after his surgical Carving into a Gold.",
       "at": [
-        233.7,
-        190.9
-      ],
-      "w": 127.2,
-      "h": 26
+        220,
+        120
+      ]
     },
     {
       "id": "kieran_lykos",
       "name": "Kieran O'Lykos",
       "kind": "person",
       "house": "lykos",
-      "dates": "fl. 736–755 PCE",
       "epithet": "Elder Brother of Darrow",
       "aliases": [
         "Kieran"
@@ -201,11 +153,9 @@
       "major": false,
       "note": "Darrow's older brother and father of Rhonna O'Lykos.",
       "at": [
-        806.4,
-        364.7
-      ],
-      "w": 142.1,
-      "h": 26
+        93,
+        235.7
+      ]
     },
     {
       "id": "rhonna_lykos",
@@ -213,7 +163,7 @@
       "kind": "person",
       "house": "lykos",
       "dates": "fl. 753–755 PCE",
-      "epithet": "Free Legions…",
+      "epithet": "Free Legions Drachenjäger Pilot",
       "aliases": [
         "Rhonna"
       ],
@@ -222,19 +172,16 @@
       "major": false,
       "note": "Kieran's daughter and Darrow's fiercely loyal niece who fought in the Mercurian campaign.",
       "at": [
-        809.8,
-        625.3
-      ],
-      "w": 116.1,
-      "h": 26
+        210.5,
+        467
+      ]
     },
     {
       "id": "darrow",
       "name": "Darrow of Lykos",
       "kind": "person",
       "house": "lykos",
-      "dates": "b. 720 PCE",
-      "epithet": "The Reaper of Mars…",
+      "epithet": "The Reaper of Mars",
       "aliases": [
         "Darrow au Andromedus",
         "The Reaper"
@@ -244,19 +191,16 @@
       "major": true,
       "note": "LowRed Helldiver surgically Carved into a Gold by Mickey; conquered the Martian Institute, overthrew the Sovereign, and fathered Pax Augustus with Virginia.",
       "at": [
-        181.4,
-        364.7
-      ],
-      "w": 119.3,
-      "h": 26
+        359.5,
+        235.7
+      ]
     },
     {
       "id": "eo",
       "name": "Eo",
       "kind": "person",
       "house": "lykos",
-      "dates": "c. 720–736 PCE",
-      "epithet": "Persephone / Martyr of…",
+      "epithet": "Persephone / Martyr of Lykos",
       "aliases": [
         "Eo of Lykos"
       ],
@@ -265,39 +209,15 @@
       "major": true,
       "note": "Darrow's first wife, hanged in Lykos for singing the forbidden song while pregnant, igniting the Rising.",
       "at": [
-        342.2,
-        364.7
-      ],
-      "w": 142.7,
-      "h": 26
-    },
-    {
-      "id": "mickey",
-      "name": "Mickey",
-      "kind": "person",
-      "house": "lykos",
-      "dates": "fl. 736–743 PCE",
-      "epithet": "Violet Master Carver",
-      "aliases": [
-        "Mickey the Carver"
-      ],
-      "era": "rising-gen",
-      "status": "canonical",
-      "major": false,
-      "note": "Genius Violet genetic sculptor who Carved Darrow from Red to Gold in Yorkton.",
-      "at": [
-        578,
-        190.9
-      ],
-      "w": 133.3,
-      "h": 26
+        229.5,
+        235.7
+      ]
     },
     {
       "id": "nero_augustus",
       "name": "Nero au Augustus",
       "kind": "person",
       "house": "augustus",
-      "dates": "d. 742 PCE",
       "epithet": "Archgovernor of Mars",
       "aliases": [
         "Nero"
@@ -307,19 +227,16 @@
       "major": true,
       "note": "Ruthless Martian patriarch who hanged Eo, adopted Darrow as his Lancer, and was executed by his own son Adrius at the Triumph.",
       "at": [
-        887.9,
-        190.9
-      ],
-      "w": 120.9,
-      "h": 26
+        349.1,
+        120
+      ]
     },
     {
       "id": "claudius_augustus",
       "name": "Claudius au Augustus",
       "kind": "person",
       "house": "augustus",
-      "dates": "d. pre-736 PCE",
-      "epithet": "Murdered Firstborn of…",
+      "epithet": "Murdered Firstborn of House Augustus",
       "aliases": [
         "Claudius"
       ],
@@ -328,19 +245,16 @@
       "major": false,
       "note": "Brilliant elder brother of Virginia and Adrius, secretly assassinated via a rigged duel by Adrius.",
       "at": [
-        1265.4,
-        364.7
-      ],
-      "w": 137.7,
-      "h": 26
+        225.6,
+        351.3
+      ]
     },
     {
       "id": "virginia_augustus",
       "name": "Virginia au Augustus",
       "kind": "person",
       "house": "augustus",
-      "dates": "b. 719 PCE",
-      "epithet": "Mustang / Sovereign of…",
+      "epithet": "Mustang",
       "aliases": [
         "Mustang"
       ],
@@ -349,18 +263,15 @@
       "major": true,
       "note": "Twin sister of Adrius, genius political architect, wife of Darrow, mother of Pax Augustus, and first Sovereign of the Solar Republic.",
       "at": [
-        1102.5,
-        364.7
-      ],
-      "w": 128.6,
-      "h": 26
+        491.8,
+        235.7
+      ]
     },
     {
       "id": "adrius_augustus",
       "name": "Adrius au Augustus",
       "kind": "person",
       "house": "augustus",
-      "dates": "719–743 PCE",
       "epithet": "The Jackal",
       "aliases": [
         "The Jackal"
@@ -370,19 +281,16 @@
       "major": true,
       "note": "Sociopathic twin brother of Virginia; murdered Claudius and Nero, nuked Luna, and was executed in Morning Star—only to be cloned by Lilath.",
       "at": [
-        957.8,
-        364.7
-      ],
-      "w": 101.2,
-      "h": 26
+        638.7,
+        235.7
+      ]
     },
     {
       "id": "lilath_faran",
       "name": "Lilath au Faran",
       "kind": "person",
       "house": "lykos",
-      "dates": "fl. 737–754 PCE",
-      "epithet": "Queen of the Syndicate…",
+      "epithet": "Queen of the Syndicate",
       "aliases": [
         "Queen of the Syndicate"
       ],
@@ -391,11 +299,9 @@
       "major": false,
       "note": "Fanatical devotee of Adrius who survived Morning Star and illegally cloned him into The Abomination.",
       "at": [
-        404.3,
-        190.9
-      ],
-      "w": 146,
-      "h": 26
+        86.9,
+        351.3
+      ]
     },
     {
       "id": "abomination",
@@ -403,7 +309,7 @@
       "kind": "clone",
       "house": "augustus",
       "dates": "b. c. 744 PCE",
-      "epithet": "Clone of Adrius au…",
+      "epithet": "Clone of Adrius au Augustus",
       "aliases": [
         "Adrius Clone"
       ],
@@ -412,11 +318,9 @@
       "major": true,
       "note": "Ten-year-old genetic clone of the Jackal raised by Lilath on Luna who engineers the Day of Red Doves massacre against the Republic Senate.",
       "at": [
-        655.6,
-        625.3
-      ],
-      "w": 124.5,
-      "h": 26
+        535.9,
+        467
+      ]
     },
     {
       "id": "pax_augustus",
@@ -424,7 +328,7 @@
       "kind": "person",
       "house": "augustus",
       "dates": "b. 742 PCE",
-      "epithet": "Half-Red, Half-Gold…",
+      "epithet": "Half-Red",
       "aliases": [
         "Pax"
       ],
@@ -433,19 +337,16 @@
       "major": true,
       "note": "Son of Darrow and Virginia named after Pax au Telemanus; prodigy pilot and strategist representing the post-Color Republic future.",
       "at": [
-        498.4,
-        625.3
-      ],
-      "w": 121.9,
-      "h": 26
+        376.3,
+        467
+      ]
     },
     {
       "id": "fitchner_barca",
       "name": "Fitchner au Barca",
       "kind": "person",
       "house": "barca-julii",
-      "dates": "d. 742 PCE",
-      "epithet": "Ares / Founder of the…",
+      "epithet": "Ares",
       "aliases": [
         "Ares",
         "Rage Knight"
@@ -455,19 +356,16 @@
       "major": true,
       "note": "Bronzie Gold who secretly married Red Bryn, fathered Sevro, founded the Sons of Ares, and was beheaded by Cassius on Octavia's orders.",
       "at": [
-        1055,
-        104
-      ],
-      "w": 124.5,
-      "h": 26
+        805.1,
+        120
+      ]
     },
     {
       "id": "bryn_barca",
       "name": "Bryn of Cryssos",
       "kind": "person",
       "house": "lykos",
-      "dates": "d. pre-736 PCE",
-      "epithet": "Red Wife of Fitchner &…",
+      "epithet": "Red Wife of Fitchner",
       "aliases": [
         "Bryn Barca"
       ],
@@ -476,19 +374,16 @@
       "major": false,
       "note": "Red woman Carved to bear a child with Gold Fitchner au Barca; her execution by the Board of Quality Control birthed Ares.",
       "at": [
-        888,
-        104
-      ],
-      "w": 141.5,
-      "h": 26
+        924.5,
+        120
+      ]
     },
     {
       "id": "sevro_barca",
       "name": "Sevro au Barca",
       "kind": "person",
       "house": "barca-julii",
-      "dates": "b. 720 PCE",
-      "epithet": "Goblin / Leader of the…",
+      "epithet": "Goblin",
       "aliases": [
         "Goblin",
         "Ares II"
@@ -498,37 +393,31 @@
       "major": true,
       "note": "Half-Red, half-Gold son of Fitchner and Bryn; Darrow's fiercest brother-in-arms and husband of Victra au Julii.",
       "at": [
-        988.8,
-        451.6
-      ],
-      "w": 127.2,
-      "h": 26
+        914.9,
+        235.7
+      ]
     },
     {
       "id": "agrippina_julii",
       "name": "Agrippina au Julii",
       "kind": "person",
       "house": "barca-julii",
-      "dates": "d. 742 PCE",
       "epithet": "Matriarch of House Julii",
       "era": "patriarchs",
       "status": "canonical",
       "major": false,
       "note": "Wealthy matriarch of House Julii; mother of Victra and Antonia, murdered by Antonia during the Jackal's coup.",
       "at": [
-        1047.2,
-        190.9
-      ],
-      "w": 129.8,
-      "h": 26
+        1031.9,
+        120
+      ]
     },
     {
       "id": "victra_julii",
       "name": "Victra au Julii",
       "kind": "person",
       "house": "barca-julii",
-      "dates": "b. 714 PCE",
-      "epithet": "Lady of House…",
+      "epithet": "Lady of House Julii-Barca",
       "aliases": [
         "Victra au Barca"
       ],
@@ -537,19 +426,16 @@
       "major": true,
       "note": "Fierce warrior and heiress of Julii Industries; marries Sevro au Barca and bears Electra, Ulysses, and three younger daughters.",
       "at": [
-        1135.1,
-        451.6
-      ],
-      "w": 103.4,
-      "h": 26
+        1037.1,
+        235.7
+      ]
     },
     {
       "id": "antonia_julii",
       "name": "Antonia au Severus-Julii",
       "kind": "person",
       "house": "barca-julii",
-      "dates": "d. 743 PCE",
-      "epithet": "Treacherous…",
+      "epithet": "Treacherous Half-Sister of Victra",
       "aliases": [
         "Antonia"
       ],
@@ -558,11 +444,9 @@
       "major": false,
       "note": "Victra's sociopathic half-sister who murdered their mother Agrippina and allied with the Jackal before Victra executed her.",
       "at": [
-        1275.4,
-        451.6
-      ],
-      "w": 115.4,
-      "h": 26
+        1183.3,
+        235.7
+      ]
     },
     {
       "id": "electra_barca",
@@ -570,7 +454,7 @@
       "kind": "person",
       "house": "barca-julii",
       "dates": "b. c. 743 PCE",
-      "epithet": "Eldest Daughter of…",
+      "epithet": "Eldest Daughter of Sevro",
       "aliases": [
         "Electra"
       ],
@@ -579,11 +463,9 @@
       "major": true,
       "note": "Fierce eldest child of Sevro and Victra; abducted alongside Pax Augustus by Ephraim ti Horn in Iron Gold.",
       "at": [
-        964.5,
-        625.3
-      ],
-      "w": 125.1,
-      "h": 26
+        885.4,
+        467
+      ]
     },
     {
       "id": "ulysses_barca",
@@ -591,7 +473,7 @@
       "kind": "person",
       "house": "barca-julii",
       "dates": "754–754 PCE",
-      "epithet": "Infant Son of Sevro &…",
+      "epithet": "Infant Son of Sevro & Victra",
       "aliases": [
         "Ulysses"
       ],
@@ -600,11 +482,9 @@
       "major": false,
       "note": "Newborn son of Sevro and Victra brutally murdered by Harmony's Red Hand in Dark Age.",
       "at": [
-        1127,
-        625.3
-      ],
-      "w": 131.9,
-      "h": 26
+        1069.3,
+        467
+      ]
     },
     {
       "id": "barca_younger_daughters",
@@ -612,7 +492,7 @@
       "kind": "lineage",
       "house": "barca-julii",
       "dates": "b. c. 745–751 PCE",
-      "epithet": "Three Younger…",
+      "epithet": "Victra",
       "aliases": [
         "Calypso",
         "Diana",
@@ -623,97 +503,46 @@
       "major": false,
       "note": "Three younger sisters of Electra au Barca living on Mars with Sevro and Victra.",
       "at": [
-        1122.6,
-        712.2
-      ],
-      "w": 125.2,
-      "h": 26
-    },
-    {
-      "id": "apollonius_rath",
-      "name": "Apollonius au Valii-Rath",
-      "kind": "person",
-      "house": "lykos",
-      "dates": "fl. 753–755 PCE",
-      "epithet": "The Minotaur of Mars",
-      "aliases": [
-        "Minotaur"
-      ],
-      "era": "rising-gen",
-      "status": "canonical",
-      "major": true,
-      "note": "Theatrical, lethal Gold warlord of House Valii-Rath and elder brother of Tactus; freed from Deepgrave by Darrow before allying with Lysander.",
-      "at": [
-        244.4,
-        104
-      ],
-      "w": 135.3,
-      "h": 26
-    },
-    {
-      "id": "tactus_rath",
-      "name": "Tactus au Rath",
-      "kind": "person",
-      "house": "lykos",
-      "dates": "d. 742 PCE",
-      "epithet": "Howler & Younger…",
-      "aliases": [
-        "Tactus"
-      ],
-      "era": "rising-gen",
-      "status": "canonical",
-      "major": false,
-      "note": "Flamboyant member of House Valii-Rath who joined Darrow's inner circle before dying by Lorn au Arcos's blade on Europa.",
-      "at": [
-        736,
-        190.9
-      ],
-      "w": 114.8,
-      "h": 26
+        1240.9,
+        467
+      ]
     },
     {
       "id": "tiberius_bellona",
       "name": "Tiberius au Bellona",
       "kind": "person",
       "house": "bellona",
-      "dates": "d. 742 PCE",
-      "epithet": "Patriarch of House…",
+      "epithet": "Patriarch of House Bellona",
       "era": "patriarchs",
       "status": "canonical",
       "major": false,
       "note": "Imperator patriarch of House Bellona executed alongside his family during Nero's Triumph bloodbath.",
       "at": [
-        264.6,
-        277.8
-      ],
-      "w": 116.7,
-      "h": 26
+        1148.9,
+        120
+      ]
     },
     {
       "id": "julia_bellona",
       "name": "Julia au Bellona",
       "kind": "person",
       "house": "bellona",
-      "dates": "fl. 737–755 PCE",
-      "epithet": "Vengeful Matriarch of…",
+      "epithet": "Vengeful Matriarch of House Bellona",
       "era": "patriarchs",
       "status": "canonical",
       "major": true,
       "note": "Mother of Karnus, Cassius, and Julian whose consuming vengeance for Julian drives the Augustus–Bellona blood feud.",
       "at": [
-        1216,
-        190.9
-      ],
-      "w": 139.8,
-      "h": 26
+        1293.4,
+        120
+      ]
     },
     {
       "id": "karnus_bellona",
       "name": "Karnus au Bellona",
       "kind": "person",
       "house": "bellona",
-      "dates": "d. 742 PCE",
-      "epithet": "Brutal Elder Brother…",
+      "epithet": "Brutal Elder Brother of Cassius",
       "aliases": [
         "Karnus"
       ],
@@ -722,19 +551,16 @@
       "major": false,
       "note": "Massive Bellona warrior slain by Darrow during the Lion's Rain on Mars.",
       "at": [
-        834.3,
-        451.6
-      ],
-      "w": 120,
-      "h": 26
+        921.2,
+        351.3
+      ]
     },
     {
       "id": "cassius_bellona",
       "name": "Cassius au Bellona",
       "kind": "person",
       "house": "bellona",
-      "dates": "719–755 PCE",
-      "epithet": "Morning Knight &…",
+      "epithet": "Morning Knight",
       "aliases": [
         "The Chin"
       ],
@@ -743,18 +569,15 @@
       "major": true,
       "note": "Twin brother of Julian; Darrow's rival turned redeemed brother, guardian of exiled Lysander for ten years, and slain by Lysander in Hangar 17B.",
       "at": [
-        520.5,
-        451.6
-      ],
-      "w": 117.8,
-      "h": 26
+        1068.3,
+        351.3
+      ]
     },
     {
       "id": "julian_bellona",
       "name": "Julian au Bellona",
       "kind": "person",
       "house": "bellona",
-      "dates": "719–737 PCE",
       "epithet": "Gentle Twin of Cassius",
       "aliases": [
         "Julian"
@@ -764,11 +587,9 @@
       "major": false,
       "note": "Paired against Darrow in the Martian Institute Passage; his death sparked House Bellona's blood feud with Darrow.",
       "at": [
-        676.8,
-        451.6
-      ],
-      "w": 133.1,
-      "h": 26
+        1204.1,
+        351.3
+      ]
     },
     {
       "id": "silenius_lune",
@@ -776,7 +597,7 @@
       "kind": "person",
       "house": "lune-arcos",
       "dates": "fl. 0 PCE",
-      "epithet": "First Sovereign &…",
+      "epithet": "First Sovereign",
       "aliases": [
         "The Light Bringer"
       ],
@@ -785,11 +606,9 @@
       "major": false,
       "note": "Conquered Earth alongside Akari au Raa to establish the Solar Society and House Lune's imperial line.",
       "at": [
-        567.9,
-        277.8
-      ],
-      "w": 108,
-      "h": 26
+        306.8,
+        567
+      ]
     },
     {
       "id": "ovidius_lune",
@@ -797,7 +616,7 @@
       "kind": "person",
       "house": "lune-arcos",
       "dates": "d. c. 680s PCE",
-      "epithet": "Overthrown Sovereign &…",
+      "epithet": "Overthrown Sovereign",
       "aliases": [
         "Ovidius"
       ],
@@ -806,11 +625,9 @@
       "major": false,
       "note": "Father of Octavia au Lune whom Octavia assassinated in a palace coup with the Ash Lord's support to seize the Morning Chair.",
       "at": [
-        358.2,
-        451.6
-      ],
-      "w": 144.9,
-      "h": 26
+        271.3,
+        645.8
+      ]
     },
     {
       "id": "octavia_lune",
@@ -827,11 +644,9 @@
       "major": true,
       "note": "Autocratic Sovereign who assassinated her own father Ovidius and her daughter Anastasia to secure the throne; killed by Darrow and Cassius in Morning Star.",
       "at": [
-        336.5,
-        712.2
-      ],
-      "w": 131.5,
-      "h": 26
+        370.1,
+        724.5
+      ]
     },
     {
       "id": "anastasia_lune",
@@ -839,7 +654,7 @@
       "kind": "person",
       "house": "lune-arcos",
       "dates": "d. c. 738 PCE",
-      "epithet": "Reformist Daughter of…",
+      "epithet": "Reformist Daughter of Octavia",
       "aliases": [
         "Anastasia"
       ],
@@ -848,11 +663,9 @@
       "major": false,
       "note": "Daughter of Octavia au Lune and wife of Brutus au Arcos; secretly murdered by Octavia's agents, leaving Lysander to Octavia's Pandemonium Chair conditioning.",
       "at": [
-        400.1,
-        799.1
-      ],
-      "w": 133.9,
-      "h": 26
+        304.3,
+        803.3
+      ]
     },
     {
       "id": "lorn_arcos",
@@ -860,7 +673,7 @@
       "kind": "person",
       "house": "lune-arcos",
       "dates": "d. 742 PCE",
-      "epithet": "Stoneside / Greatest…",
+      "epithet": "Stoneside",
       "aliases": [
         "Stoneside"
       ],
@@ -869,11 +682,9 @@
       "major": true,
       "note": "Legendary creator of the Willow Way who mentored Darrow; father of Brutus au Arcos and grandfather of Lysander and Alexandar.",
       "at": [
-        418.4,
-        277.8
-      ],
-      "w": 123,
-      "h": 26
+        438.3,
+        567
+      ]
     },
     {
       "id": "brutus_arcos",
@@ -881,7 +692,7 @@
       "kind": "person",
       "house": "lune-arcos",
       "dates": "d. c. 738 PCE",
-      "epithet": "Son of Lorn & Father…",
+      "epithet": "Son of Lorn",
       "aliases": [
         "Brutus"
       ],
@@ -890,11 +701,9 @@
       "major": false,
       "note": "Honorable son of Lorn au Arcos who wed Anastasia au Lune and was murdered alongside her in Octavia's purge.",
       "at": [
-        566.9,
-        799.1
-      ],
-      "w": 131.7,
-      "h": 26
+        464.3,
+        803.3
+      ]
     },
     {
       "id": "alexandar_arcos",
@@ -902,7 +711,7 @@
       "kind": "person",
       "house": "lune-arcos",
       "dates": "d. 754 PCE",
-      "epithet": "Loyal Grandson of Lorn…",
+      "epithet": "Loyal Grandson of Lorn au Arcos",
       "aliases": [
         "Alexandar"
       ],
@@ -911,11 +720,9 @@
       "major": true,
       "note": "Heroic Howler knight and cousin to Lysander; shot dead by Lysander in Heliopolis during Dark Age.",
       "at": [
-        188.9,
-        451.6
-      ],
-      "w": 131.9,
-      "h": 26
+        457.5,
+        645.8
+      ]
     },
     {
       "id": "lysander_lune",
@@ -923,7 +730,7 @@
       "kind": "person",
       "house": "lune-arcos",
       "dates": "b. 733 PCE",
-      "epithet": "Heir of Silenius &…",
+      "epithet": "Heir of Silenius",
       "aliases": [
         "Heir of Lune"
       ],
@@ -932,19 +739,16 @@
       "major": true,
       "note": "Grandson of both Octavia au Lune and Lorn au Arcos; raised in exile by Cassius before returning to conquer Mercury, sack Demeter's Garter, kill Cassius, and claim the Eidmi bioweapon.",
       "at": [
-        728,
-        886
-      ],
-      "w": 115,
-      "h": 26
+        370,
+        882
+      ]
     },
     {
       "id": "kavax_telemanus",
       "name": "Kavax au Telemanus",
       "kind": "person",
       "house": "telemanus",
-      "dates": "fl. 737–755 PCE",
-      "epithet": "Giant Patriarch of…",
+      "epithet": "Giant Patriarch of House Telemanus",
       "aliases": [
         "Kavax"
       ],
@@ -953,19 +757,16 @@
       "major": true,
       "note": "Booming Martian giant and steadfast protector of Virginia, Darrow, and Lyria.",
       "at": [
-        720.5,
-        277.8
-      ],
-      "w": 129.2,
-      "h": 26
+        493.4,
+        120
+      ]
     },
     {
       "id": "niobe_telemanus",
       "name": "Niobe au Telemanus",
       "kind": "person",
       "house": "telemanus",
-      "dates": "fl. 737–755 PCE",
-      "epithet": "Matriarch of House…",
+      "epithet": "Matriarch of House Telemanus",
       "aliases": [
         "Niobe"
       ],
@@ -974,19 +775,16 @@
       "major": false,
       "note": "Warm, iron-willed matriarch of House Telemanus; mother of Daxo, Pax, and Thraxa.",
       "at": [
-        885.2,
-        277.8
-      ],
-      "w": 132.1,
-      "h": 26
+        642.8,
+        120
+      ]
     },
     {
       "id": "daxo_telemanus",
       "name": "Daxo au Telemanus",
       "kind": "person",
       "house": "telemanus",
-      "dates": "d. 754 PCE",
-      "epithet": "Tribune of the Solar…",
+      "epithet": "Tribune of the Solar Republic",
       "aliases": [
         "Daxo"
       ],
@@ -995,19 +793,16 @@
       "major": true,
       "note": "Eldest son of Kavax and Niobe; died defending Virginia during the Day of Red Doves on Luna.",
       "at": [
-        320.7,
-        538.4
-      ],
-      "w": 120.9,
-      "h": 26
+        373.4,
+        351.3
+      ]
     },
     {
       "id": "pax_telemanus",
       "name": "Pax au Telemanus",
       "kind": "person",
       "house": "telemanus",
-      "dates": "719–737 PCE",
-      "epithet": "Gentle Giant of House…",
+      "epithet": "Gentle Giant of House Mars",
       "aliases": [
         "Pax"
       ],
@@ -1016,19 +811,16 @@
       "major": true,
       "note": "Beloved friend of Darrow slain by the Jackal at the Martian Institute; namesake of Darrow and Virginia's son.",
       "at": [
-        481.4,
-        538.4
-      ],
-      "w": 132.5,
-      "h": 26
+        505,
+        351.3
+      ]
     },
     {
       "id": "thraxa_telemanus",
       "name": "Thraxa au Telemanus",
       "kind": "person",
       "house": "telemanus",
-      "dates": "fl. 753–755 PCE",
-      "epithet": "Hammer of the Free…",
+      "epithet": "Hammer of the Free Legions",
       "aliases": [
         "Thraxa"
       ],
@@ -1037,11 +829,9 @@
       "major": true,
       "note": "Ferocious daughter of Kavax and Niobe who commands Free Legion forces on Mercury and Mars.",
       "at": [
-        648.5,
-        538.4
-      ],
-      "w": 133.7,
-      "h": 26
+        640.4,
+        351.3
+      ]
     },
     {
       "id": "akari_raa",
@@ -1049,7 +839,7 @@
       "kind": "person",
       "house": "raa",
       "dates": "fl. 0 PCE",
-      "epithet": "Founder of House Raa &…",
+      "epithet": "Founder of House Raa",
       "aliases": [
         "Akari"
       ],
@@ -1058,18 +848,15 @@
       "major": false,
       "note": "Co-conqueror of Earth with Silenius au Lune who withdrew to the Jovian moons to preserve Spartan Gold austerity.",
       "at": [
-        1049,
-        277.8
-      ],
-      "w": 127.5,
-      "h": 26
+        815.4,
+        567
+      ]
     },
     {
       "id": "revus_raa",
       "name": "Revus au Raa",
       "kind": "person",
       "house": "raa",
-      "dates": "d. 742 PCE",
       "epithet": "Patriarch of House Raa",
       "aliases": [
         "Revus"
@@ -1079,18 +866,15 @@
       "major": false,
       "note": "Husband of Gaia au Raa and father of Romulus, Atlas, and Vela; slain fighting Octavia's Core loyalists.",
       "at": [
-        979,
-        538.4
-      ],
-      "w": 126.4,
-      "h": 26
+        925.8,
+        645.8
+      ]
     },
     {
       "id": "gaia_raa",
       "name": "Gaia au Raa",
       "kind": "person",
       "house": "raa",
-      "dates": "fl. 743–755 PCE",
       "epithet": "Matriarch of the Rim",
       "aliases": [
         "Gaia"
@@ -1100,19 +884,16 @@
       "major": true,
       "note": "Cunning matriarch of House Raa who survives the Sack of Demeter's Garter to forge a Rim–Republic pact.",
       "at": [
-        815.6,
-        538.4
-      ],
-      "w": 132.5,
-      "h": 26
+        1039.4,
+        645.8
+      ]
     },
     {
       "id": "romulus_raa",
       "name": "Romulus au Raa",
       "kind": "person",
       "house": "raa",
-      "dates": "d. 753 PCE",
-      "epithet": "Sovereign of the Rim…",
+      "epithet": "Sovereign of the Rim Dominion",
       "aliases": [
         "Lord of the Dust"
       ],
@@ -1121,19 +902,16 @@
       "major": true,
       "note": "Honorable Rim Sovereign who kept peace with the Republic until Dido exposed Darrow's destruction of the Ganymede Dockyards; walked to his execution in the Dragon Tomb.",
       "at": [
-        678,
-        712.2
-      ],
-      "w": 123.5,
-      "h": 26
+        829.3,
+        803.3
+      ]
     },
     {
       "id": "dido_raa",
       "name": "Dido au Raa",
       "kind": "person",
       "house": "raa",
-      "dates": "fl. 743–755 PCE",
-      "epithet": "Venusian Consort & Rim…",
+      "epithet": "Venusian Consort",
       "aliases": [
         "Dido au Saud"
       ],
@@ -1142,11 +920,9 @@
       "major": true,
       "note": "Venusian-born wife of Romulus who forced the Rim into war against the Republic.",
       "at": [
-        509.3,
-        712.2
-      ],
-      "w": 146,
-      "h": 26
+        952.5,
+        803.3
+      ]
     },
     {
       "id": "diomedes_raa",
@@ -1163,11 +939,9 @@
       "major": true,
       "note": "Honorable heir of Romulus and Dido; spares Cassius, witnesses Lysander's treachery at Demeter's Garter, and joins Darrow's Covenant alliance.",
       "at": [
-        728.7,
-        799.1
-      ],
-      "w": 124,
-      "h": 26
+        908.8,
+        882
+      ]
     },
     {
       "id": "seraphina_raa",
@@ -1175,7 +949,7 @@
       "kind": "person",
       "house": "raa",
       "dates": "d. 754 PCE",
-      "epithet": "Rim Hawk & Daughter of…",
+      "epithet": "Rim Hawk",
       "aliases": [
         "Seraphina"
       ],
@@ -1184,18 +958,15 @@
       "major": false,
       "note": "Fierce Rim warrior killed instantly by a railgun slug during the Battle of the Ladon on Mercury.",
       "at": [
-        891.7,
-        799.1
-      ],
-      "w": 133.9,
-      "h": 26
+        1053.1,
+        882
+      ]
     },
     {
       "id": "atlas_raa",
       "name": "Atlas au Raa",
       "kind": "person",
       "house": "raa",
-      "dates": "d. 755 PCE",
       "epithet": "The Fear Knight",
       "aliases": [
         "Fear Knight"
@@ -1205,11 +976,9 @@
       "major": true,
       "note": "Brother of Romulus sent as a child hostage to the Core; master architect of Gorgon terror, secret father of Ajax au Grimmus, and mastermind behind Volsung Fa until slain by Cassius and Lysander.",
       "at": [
-        826.8,
-        712.2
-      ],
-      "w": 106,
-      "h": 26
+        1065.3,
+        803.3
+      ]
     },
     {
       "id": "magnus_grimmus",
@@ -1226,19 +995,16 @@
       "major": true,
       "note": "Destroyer of Rhea and Supreme Imperator of the Society Remnant; poisoned by Atalantia and finished by Darrow on Venus.",
       "at": [
-        1198.3,
-        277.8
-      ],
-      "w": 103.1,
-      "h": 26
+        964.1,
+        567
+      ]
     },
     {
       "id": "aja_grimmus",
       "name": "Aja au Grimmus",
       "kind": "person",
       "house": "grimmus",
-      "dates": "d. 743 PCE",
-      "epithet": "Protean Knight &…",
+      "epithet": "Protean Knight",
       "aliases": [
         "Aja"
       ],
@@ -1247,19 +1013,16 @@
       "major": true,
       "note": "Deadliest blade in the Core and mother of Ajax by Atlas au Raa; slain by Darrow, Mustang, Sevro, and Cassius in Octavia's bunker.",
       "at": [
-        969.9,
-        712.2
-      ],
-      "w": 112.3,
-      "h": 26
+        1177.6,
+        803.3
+      ]
     },
     {
       "id": "atalantia_grimmus",
       "name": "Atalantia au Grimmus",
       "kind": "person",
       "house": "grimmus",
-      "dates": "fl. 753–755 PCE",
-      "epithet": "Dictator of the…",
+      "epithet": "Dictator of the Society Remnant",
       "aliases": [
         "Atalantia"
       ],
@@ -1268,11 +1031,9 @@
       "major": true,
       "note": "Daughter of Magnus who seized command of the Core Remnant, broke Darrow's army on Mercury, and rivals Lysander for supremacy.",
       "at": [
-        1136,
-        538.4
-      ],
-      "w": 119.6,
-      "h": 26
+        1174.7,
+        645.8
+      ]
     },
     {
       "id": "ajax_grimmus",
@@ -1289,11 +1050,9 @@
       "major": true,
       "note": "Prodigious warrior son of Aja au Grimmus and Atlas au Raa; killed by Victra and Thraxa during the Battle of Phobos.",
       "at": [
-        1057.8,
-        799.1
-      ],
-      "w": 130.3,
-      "h": 26
+        1201.3,
+        882
+      ]
     },
     {
       "id": "alia_snowsparrow",
@@ -1301,7 +1060,7 @@
       "kind": "person",
       "house": "lykos",
       "dates": "d. 743 PCE",
-      "epithet": "Obsidian Queen of the…",
+      "epithet": "Obsidian Queen of the Valkyrie Spires",
       "aliases": [
         "Queen of the Ice"
       ],
@@ -1310,11 +1069,9 @@
       "major": false,
       "note": "Mother of Ragnar Volarus and Sefi the Quiet; killed by Sefi after exposing the Golds' divine deception.",
       "at": [
-        719,
-        104
-      ],
-      "w": 128.5,
-      "h": 26
+        1141.3,
+        567
+      ]
     },
     {
       "id": "volsung_fa",
@@ -1322,7 +1079,7 @@
       "kind": "person",
       "house": "lykos",
       "dates": "d. 755 PCE",
-      "epithet": "Vagnar Hefga / False…",
+      "epithet": "Vagnar Hefga",
       "aliases": [
         "Vagnar Hefga"
       ],
@@ -1331,18 +1088,15 @@
       "major": true,
       "note": "Biological father of Ragnar and Sefi secretly working as Atlas au Raa's Gorgon proxy; kills Sefi before Darrow duels and slays him on Mars/Io.",
       "at": [
-        558.6,
-        104
-      ],
-      "w": 124.3,
-      "h": 26
+        1308.6,
+        567
+      ]
     },
     {
       "id": "ragnar_volarus",
       "name": "Ragnar Volarus",
       "kind": "person",
       "house": "lykos",
-      "dates": "d. 743 PCE",
       "epithet": "Shield of Tinos",
       "aliases": [
         "Ragnar"
@@ -1352,19 +1106,16 @@
       "major": true,
       "note": "Stained Obsidian freed by Darrow who gave his life fighting Aja au Grimmus on Mars; secret biological father of Volga Fjorgan.",
       "at": [
-        495.3,
-        364.7
-      ],
-      "w": 104.1,
-      "h": 26
+        924.3,
+        724.5
+      ]
     },
     {
       "id": "sefi_quiet",
       "name": "Sefi the Quiet",
       "kind": "person",
       "house": "lykos",
-      "dates": "d. 754 PCE",
-      "epithet": "Queen of the Obsidian…",
+      "epithet": "Queen of the Obsidian Volk",
       "aliases": [
         "Sefi"
       ],
@@ -1373,19 +1124,16 @@
       "major": true,
       "note": "Sister of Ragnar who led the liberated Obsidians until brutally overthrown and blood-eagled by her father Volsung Fa.",
       "at": [
-        641.4,
-        364.7
-      ],
-      "w": 128.5,
-      "h": 26
+        1181.7,
+        724.5
+      ]
     },
     {
       "id": "volga_fjorgan",
       "name": "Volga Fjorgan",
       "kind": "person",
       "house": "lykos",
-      "dates": "fl. 753–755 PCE",
-      "epithet": "Daughter of Ragnar &…",
+      "epithet": "Daughter of Ragnar",
       "aliases": [
         "Volga"
       ],
@@ -1394,19 +1142,16 @@
       "major": true,
       "note": "Gene-harvested daughter of Ragnar Volarus raised by Gray freelancer Ephraim ti Horn; reclaims the Obsidian Volk after Volsung Fa's fall.",
       "at": [
-        333.3,
-        625.3
-      ],
-      "w": 140.3,
-      "h": 26
+        1300.5,
+        803.3
+      ]
     },
     {
       "id": "ephraim_horn",
       "name": "Ephraim ti Horn",
       "kind": "person",
       "house": "lykos",
-      "dates": "d. 754 PCE",
-      "epithet": "Gray Freelancer &…",
+      "epithet": "Gray Freelancer",
       "aliases": [
         "Ephraim"
       ],
@@ -1415,11 +1160,9 @@
       "major": true,
       "note": "Widowed husband of Trigg ti Nakamura who raised Volga, abducted Pax and Electra, redeemed himself rescuing them, and died facing Volsung Fa.",
       "at": [
-        404.3,
-        104
-      ],
-      "w": 116.4,
-      "h": 26
+        1048.9,
+        724.5
+      ]
     }
   ],
   "unions": [
@@ -1429,8 +1172,8 @@
         "deanna_lykos"
       ],
       "at": [
-        724.5,
-        147.5
+        156,
+        120
       ],
       "kind": "marriage",
       "certainty": "canonical",
@@ -1439,7 +1182,8 @@
       "children": [
         "darrow",
         "kieran_lykos"
-      ]
+      ],
+      "busY": 168.9
     },
     {
       "partners": [
@@ -1447,13 +1191,13 @@
         "eo"
       ],
       "at": [
-        261.8,
-        364.7
+        298.3,
+        235.7
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "735–736 PCE",
-      "label": "LowRed Marriage Ended…"
+      "label": "LowRed Marriage Ended"
     },
     {
       "partners": [
@@ -1461,16 +1205,13 @@
         "virginia_augustus"
       ],
       "at": [
-        642,
-        364.7
+        420.7,
+        235.7
       ],
       "kind": "crossworld",
       "certainty": "canonical",
       "dates": "742–755+ PCE",
-      "label": "Carved Red × Gold…",
-      "children": [
-        "pax_augustus"
-      ]
+      "label": "Carved Red × Gold"
     },
     {
       "partners": [
@@ -1478,16 +1219,17 @@
         "bryn_barca"
       ],
       "at": [
-        971.5,
-        104
+        869.2,
+        120
       ],
       "kind": "secret",
       "certainty": "canonical",
       "dates": "c. 719 PCE",
-      "label": "Forbidden Gold ×…",
+      "label": "Forbidden Gold ×",
       "children": [
         "sevro_barca"
-      ]
+      ],
+      "busY": 168.9
     },
     {
       "partners": [
@@ -1495,18 +1237,13 @@
         "victra_julii"
       ],
       "at": [
-        1061.9,
-        451.6
+        973.1,
+        235.7
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "743–755+ PCE",
-      "label": "Barca–Julii Marriage",
-      "children": [
-        "electra_barca",
-        "barca_younger_daughters",
-        "ulysses_barca"
-      ]
+      "label": "Barca–Julii Marriage"
     },
     {
       "partners": [
@@ -1514,18 +1251,13 @@
         "julia_bellona"
       ],
       "at": [
-        740.3,
-        234.4
+        1213.8,
+        120
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "Pre-719 PCE",
-      "label": "House Bellona Marriage",
-      "children": [
-        "karnus_bellona",
-        "cassius_bellona",
-        "julian_bellona"
-      ]
+      "label": "House Bellona Marriage"
     },
     {
       "partners": [
@@ -1533,16 +1265,17 @@
         "brutus_arcos"
       ],
       "at": [
-        483.5,
-        799.1
+        398.5,
+        803.3
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "c. 732–738 PCE",
-      "label": "House Lune × House…",
+      "label": "House Lune × House",
       "children": [
         "lysander_lune"
-      ]
+      ],
+      "busY": 833.7
     },
     {
       "partners": [
@@ -1550,18 +1283,13 @@
         "niobe_telemanus"
       ],
       "at": [
-        802.9,
-        277.8
+        572.6,
+        120
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "Pre-719 PCE",
-      "label": "House Telemanus Marriage",
-      "children": [
-        "daxo_telemanus",
-        "pax_telemanus",
-        "thraxa_telemanus"
-      ]
+      "label": "House Telemanus Marriage"
     },
     {
       "partners": [
@@ -1569,17 +1297,13 @@
         "gaia_raa"
       ],
       "at": [
-        897.3,
-        538.4
+        984.8,
+        645.8
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "Pre-700 PCE",
-      "label": "House Raa Rim Patriarchs",
-      "children": [
-        "romulus_raa",
-        "atlas_raa"
-      ]
+      "label": "House Raa Rim Patriarchs"
     },
     {
       "partners": [
@@ -1587,8 +1311,8 @@
         "dido_raa"
       ],
       "at": [
-        593.7,
-        712.2
+        900.5,
+        803.3
       ],
       "kind": "marriage",
       "certainty": "canonical",
@@ -1597,7 +1321,8 @@
       "children": [
         "diomedes_raa",
         "seraphina_raa"
-      ]
+      ],
+      "busY": 833.7
     },
     {
       "partners": [
@@ -1605,8 +1330,8 @@
         "aja_grimmus"
       ],
       "at": [
-        898.4,
-        712.2
+        1118.1,
+        803.3
       ],
       "kind": "secret",
       "certainty": "canonical",
@@ -1614,25 +1339,8 @@
       "label": "Secret Rim–Core Liaison",
       "children": [
         "ajax_grimmus"
-      ]
-    },
-    {
-      "partners": [
-        "volsung_fa",
-        "alia_snowsparrow"
       ],
-      "at": [
-        638.8,
-        104
-      ],
-      "kind": "liaison",
-      "certainty": "canonical",
-      "dates": "Pre-715 PCE",
-      "label": "Obsidian Broodline",
-      "children": [
-        "ragnar_volarus",
-        "sefi_quiet"
-      ]
+      "busY": 833.7
     }
   ],
   "edges": [
@@ -1642,15 +1350,17 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "Father",
-      "note": "Father of Drachenjäger pilot Rhonna."
-    },
-    {
-      "from": "mickey",
-      "to": "darrow",
-      "kind": "eugenics",
-      "certainty": "canonical",
-      "label": "Surgical Carving (Red →…",
-      "note": "Rebuilt Darrow's bones, heart, eyes, and sigils into a Peerless Gold."
+      "note": "Father of Drachenjäger pilot Rhonna.",
+      "via": [
+        [
+          32,
+          235.7
+        ],
+        [
+          32,
+          467
+        ]
+      ]
     },
     {
       "from": "nero_augustus",
@@ -1658,7 +1368,25 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "Father",
-      "note": "Firstborn son murdered by Adrius."
+      "note": "Firstborn son murdered by Adrius.",
+      "via": [
+        [
+          349.1,
+          149
+        ],
+        [
+          298.4,
+          149
+        ],
+        [
+          298.4,
+          323.3
+        ],
+        [
+          225.6,
+          323.3
+        ]
+      ]
     },
     {
       "from": "nero_augustus",
@@ -1666,7 +1394,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "Father",
-      "note": "Father of Mustang."
+      "note": "Father of Mustang.",
+      "curve": 0
     },
     {
       "from": "nero_augustus",
@@ -1682,7 +1411,25 @@
       "kind": "clone",
       "certainty": "canonical",
       "label": "Illegal Genetic Clone",
-      "note": "Grown from Adrius's DNA by Lilath au Faran after Morning Star."
+      "note": "Grown from Adrius's DNA by Lilath au Faran after Morning Star.",
+      "via": [
+        [
+          638.7,
+          264.7
+        ],
+        [
+          572.6,
+          264.7
+        ],
+        [
+          572.6,
+          438
+        ],
+        [
+          535.9,
+          438
+        ]
+      ]
     },
     {
       "from": "lilath_faran",
@@ -1690,23 +1437,25 @@
       "kind": "creation",
       "certainty": "canonical",
       "label": "Cloner & Surrogate Mother",
-      "note": "Engineered and groomed the Jackal's clone on Luna."
-    },
-    {
-      "from": "fitchner_barca",
-      "to": "sevro_barca",
-      "kind": "secret-parent",
-      "certainty": "canonical",
-      "label": "Gold Father (Ares)",
-      "note": "Concealed Sevro's mixed-Color parentage to save him from the Board of Quality Control."
-    },
-    {
-      "from": "bryn_barca",
-      "to": "sevro_barca",
-      "kind": "secret-parent",
-      "certainty": "canonical",
-      "label": "Carved Red Mother",
-      "note": "Surgically altered to conceive Sevro; executed by Society enforcers."
+      "note": "Engineered and groomed the Jackal's clone on Luna.",
+      "via": [
+        [
+          86.9,
+          379.3
+        ],
+        [
+          306.3,
+          379.3
+        ],
+        [
+          306.3,
+          496
+        ],
+        [
+          535.9,
+          496
+        ]
+      ]
     },
     {
       "from": "agrippina_julii",
@@ -1722,22 +1471,15 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "Mother",
-      "note": "Murdered by Antonia during the Triumph coup."
-    },
-    {
-      "from": "apollonius_rath",
-      "to": "tactus_rath",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "Elder Brother & House…",
-      "note": "Elder brother whose brutal ambition contrasted with Tactus's desperate quest for belonging."
+      "note": "Murdered by Antonia during the Triumph coup.",
+      "curve": 0
     },
     {
       "from": "silenius_lune",
       "to": "ovidius_lune",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "Founding Ancestor (~650…",
+      "label": "Founding Ancestor",
       "note": "Direct Sovereign dynasty from the Conquering."
     },
     {
@@ -1745,7 +1487,7 @@
       "to": "octavia_lune",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "Father (Assassinated by…",
+      "label": "Father",
       "note": "Octavia deposed and killed her father Ovidius to seize the Morning Chair."
     },
     {
@@ -1753,7 +1495,7 @@
       "to": "anastasia_lune",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "Mother (Ordered Her…",
+      "label": "Mother",
       "note": "Octavia eliminated her reformist daughter Anastasia."
     },
     {
@@ -1762,7 +1504,17 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "Father",
-      "note": "Lorn's honorable son murdered alongside Anastasia."
+      "note": "Lorn's honorable son murdered alongside Anastasia.",
+      "via": [
+        [
+          566.9,
+          567
+        ],
+        [
+          566.9,
+          803.3
+        ]
+      ]
     },
     {
       "from": "lorn_arcos",
@@ -1773,28 +1525,39 @@
       "note": "Alexandar is Lorn's grandson through Lorn's line."
     },
     {
-      "from": "lorn_arcos",
-      "to": "darrow",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "Razor Master (Willow Way)",
-      "note": "Taught Darrow the Willow Way before Golden Son."
-    },
-    {
       "from": "cassius_bellona",
       "to": "lysander_lune",
       "kind": "foster",
       "certainty": "canonical",
-      "label": "Ten-Year Exile Guardian…",
-      "note": "Raised Lysander in exile from age 10 to 20 before Lysander murdered him in Hangar 17B."
+      "label": "Ten-Year Exile Guardian",
+      "note": "Raised Lysander in exile from age 10 to 20 before Lysander murdered him in Hangar 17B.",
+      "via": [
+        [
+          1068.3,
+          380.3
+        ],
+        [
+          1376,
+          380.3
+        ],
+        [
+          1376,
+          911
+        ],
+        [
+          370,
+          911
+        ]
+      ]
     },
     {
       "from": "akari_raa",
       "to": "revus_raa",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "Founding Rim Ancestor…",
-      "note": "Founding bloodline of the Rim Dominion."
+      "label": "Founding Rim Ancestor",
+      "note": "Founding bloodline of the Rim Dominion.",
+      "curve": 0
     },
     {
       "from": "magnus_grimmus",
@@ -1802,7 +1565,25 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "Father",
-      "note": "Ash Lord's deadliest daughter."
+      "note": "Ash Lord's deadliest daughter.",
+      "via": [
+        [
+          964.1,
+          538
+        ],
+        [
+          1382,
+          538
+        ],
+        [
+          1382,
+          832.3
+        ],
+        [
+          1177.6,
+          832.3
+        ]
+      ]
     },
     {
       "from": "magnus_grimmus",
@@ -1810,39 +1591,34 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "Father",
-      "note": "Usurped and poisoned by Atalantia."
-    },
-    {
-      "from": "atlas_raa",
-      "to": "ajax_grimmus",
-      "kind": "secret-parent",
-      "certainty": "canonical",
-      "label": "Secret Biological Father",
-      "note": "Connects House Raa and House Grimmus through Ajax."
-    },
-    {
-      "from": "volsung_fa",
-      "to": "ragnar_volarus",
-      "kind": "secret-parent",
-      "certainty": "canonical",
-      "label": "Biological Father…",
-      "note": "Volsung Fa sired Ragnar and Sefi before disappearing into the Kuiper Belt."
-    },
-    {
-      "from": "volsung_fa",
-      "to": "sefi_quiet",
-      "kind": "secret-parent",
-      "certainty": "canonical",
-      "label": "Biological Father",
-      "note": "Returned to overthrow and murder his daughter Sefi."
+      "note": "Usurped and poisoned by Atalantia.",
+      "curve": 0
     },
     {
       "from": "ragnar_volarus",
       "to": "volga_fjorgan",
       "kind": "eugenics",
       "certainty": "canonical",
-      "label": "Gene-Harvested…",
-      "note": "Volga was artificially bred from Ragnar's harvested genetic material."
+      "label": "Gene-Harvested",
+      "note": "Volga was artificially bred from Ragnar's harvested genetic material.",
+      "via": [
+        [
+          924.3,
+          753.5
+        ],
+        [
+          1118.1,
+          753.5
+        ],
+        [
+          1118.1,
+          832.3
+        ],
+        [
+          1300.5,
+          832.3
+        ]
+      ]
     },
     {
       "from": "ephraim_horn",
@@ -1850,16 +1626,213 @@
       "kind": "adoptive",
       "certainty": "canonical",
       "label": "Adoptive Father",
-      "note": "Raised and protected Volga in Hyperion before sacrificing himself against Volsung Fa."
+      "note": "Raised and protected Volga in Hyperion before sacrificing himself against Volsung Fa.",
+      "curve": 0
+    },
+    {
+      "from": "darrow",
+      "to": "pax_augustus",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Carved Red × Gold",
+      "curve": 102
+    },
+    {
+      "from": "sevro_barca",
+      "to": "electra_barca",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Barca–Julii Marriage",
+      "curve": 78
+    },
+    {
+      "from": "victra_julii",
+      "to": "barca_younger_daughters",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Barca–Julii Marriage",
+      "via": [
+        [
+          1037.1,
+          206.7
+        ],
+        [
+          990.1,
+          206.7
+        ],
+        [
+          990.1,
+          495
+        ],
+        [
+          1240.9,
+          495
+        ]
+      ]
+    },
+    {
+      "from": "victra_julii",
+      "to": "ulysses_barca",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Barca–Julii Marriage",
+      "curve": 78
+    },
+    {
+      "from": "tiberius_bellona",
+      "to": "karnus_bellona",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "House Bellona Marriage",
+      "via": [
+        [
+          1148.9,
+          93
+        ],
+        [
+          1162.9,
+          93
+        ],
+        [
+          1162.9,
+          64
+        ],
+        [
+          973.1,
+          64
+        ],
+        [
+          973.1,
+          324.3
+        ],
+        [
+          921.2,
+          324.3
+        ]
+      ]
+    },
+    {
+      "from": "tiberius_bellona",
+      "to": "cassius_bellona",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "House Bellona Marriage",
+      "via": [
+        [
+          1148.9,
+          92
+        ],
+        [
+          1111.4,
+          92
+        ],
+        [
+          1111.4,
+          322.3
+        ],
+        [
+          1068.3,
+          322.3
+        ]
+      ]
+    },
+    {
+      "from": "tiberius_bellona",
+      "to": "julian_bellona",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "House Bellona Marriage",
+      "curve": 102
+    },
+    {
+      "from": "kavax_telemanus",
+      "to": "daxo_telemanus",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "House Telemanus Marriage",
+      "via": [
+        [
+          493.4,
+          91
+        ],
+        [
+          578.6,
+          91
+        ],
+        [
+          578.6,
+          380.3
+        ],
+        [
+          373.4,
+          380.3
+        ]
+      ]
+    },
+    {
+      "from": "kavax_telemanus",
+      "to": "pax_telemanus",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "House Telemanus Marriage",
+      "curve": -102
+    },
+    {
+      "from": "niobe_telemanus",
+      "to": "thraxa_telemanus",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "House Telemanus Marriage",
+      "curve": -102
+    },
+    {
+      "from": "revus_raa",
+      "to": "romulus_raa",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "House Raa Rim Patriarchs",
+      "curve": 22
+    },
+    {
+      "from": "gaia_raa",
+      "to": "atlas_raa",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "House Raa Rim Patriarchs",
+      "curve": -78
+    },
+    {
+      "from": "alia_snowsparrow",
+      "to": "ragnar_volarus",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Obsidian Broodline",
+      "via": [
+        [
+          1141.3,
+          595
+        ],
+        [
+          986.5,
+          595
+        ],
+        [
+          986.5,
+          695.5
+        ],
+        [
+          924.3,
+          695.5
+        ]
+      ]
+    },
+    {
+      "from": "alia_snowsparrow",
+      "to": "sefi_quiet",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Obsidian Broodline",
+      "curve": 102
     }
-  ],
-  "note": "Pierce Brown's Red Rising saga is built on a seven-century eugenic caste system of fourteen genetically engineered Colors ruled by interlocking Gold dynasties (Augustus, Bellona, Lune, Arcos, Telemanus, Raa, Grimmus, Julii, Barca, Rath) whose marriages, blood feuds, illicit cross-Color births, surgical Carvings, and forbidden cloning drive the Solar War from Mars to the Rim. Key structural mechanics: Color-caste…",
-  "sources": [
-    "https://en.wikipedia.org/wiki/Red_Rising",
-    "https://en.wikipedia.org/wiki/Golden_Son",
-    "https://en.wikipedia.org/wiki/Morning_Star_(Brown_novel)",
-    "https://en.wikipedia.org/wiki/Iron_Gold",
-    "https://en.wikipedia.org/wiki/Dark_Age_(novel)",
-    "https://en.wikipedia.org/wiki/Light_Bringer_(novel)"
   ]
 }

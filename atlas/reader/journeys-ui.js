@@ -326,6 +326,10 @@
         !MR.mergedCatalog.routes.some((r) => r.members) || !MR.mergedCatalog.routes.some((r) => !r.members);
     }
     renderBooks();
+    if (MR.data?.geography?.chart === "timeline" && MR.displayOpts.focusActiveBooks !== false) {
+      MR.plateKey = "";
+      MR.sharpBox = null;
+    }
     refresh();
   }
 
@@ -662,6 +666,40 @@
           items.push(`<div class="diag-rel-head">Connections (${relBtns.length})</div>` + relBtns.join(""));
         }
       }
+    } else if (hit.kind === "gedge") {
+      const e = hit.edge;
+      const meta = typeof AtlasGenealogy !== "undefined" ? AtlasGenealogy.EDGE_META[e.kind] : null;
+      title = `${meta?.glyph ? meta.glyph + " " : ""}${meta?.label || e.kind}`;
+      pt = e.mid || e.fromNode?.at || pt;
+      const badges = [];
+      badges.push(`<span class="diag-badge">${esc(e.kind)}</span>`);
+      if (e.certainty && e.certainty !== "canonical") badges.push(`<span class="diag-badge ${esc(e.certainty)}">${esc(e.certainty)}</span>`);
+      items.push(`<div class="diag-meta">${badges.join("")}</div>`);
+      if (e.label) items.push(`<div class="diag-meta">${esc(e.label)}</div>`);
+      if (e.note) items.push(`<p class="diag-note">${esc(e.note)}</p>`);
+      const col = typeof AtlasGenealogy !== "undefined" ? AtlasGenealogy.edgeColor(c, e.kind) : c.trim;
+      const ends = [];
+      if (e.fromNode) ends.push(`<button type="button" data-diag-node="${esc(e.fromNode.id)}" style="--route:${esc(col)}"><span class="vdot"></span><span>From: ${esc(e.fromNode.name)}</span></button>`);
+      if (e.toNode && e.toNode.id !== e.fromNode?.id) ends.push(`<button type="button" data-diag-node="${esc(e.toNode.id)}" style="--route:${esc(col)}"><span class="vdot"></span><span>To: ${esc(e.toNode.name)}</span></button>`);
+      if (ends.length) items.push(`<div class="diag-rel-head">Linked Figures</div>` + ends.join(""));
+    } else if (hit.kind === "gunion") {
+      const u = hit.union;
+      title = (u.partnerNodes || []).map((p) => p.name).join(" + ") || "Union";
+      pt = u.at || pt;
+      const badges = [`<span class="diag-badge">${esc(u.kind)}</span>`];
+      if (u.certainty && u.certainty !== "canonical") badges.push(`<span class="diag-badge ${esc(u.certainty)}">${esc(u.certainty)}</span>`);
+      if (u.dates) badges.push(`<span class="diag-badge">${esc(u.dates)}</span>`);
+      items.push(`<div class="diag-meta">${badges.join("")}</div>`);
+      if (u.label) items.push(`<div class="diag-meta">${esc(u.label)}</div>`);
+      if (u.note) items.push(`<p class="diag-note">${esc(u.note)}</p>`);
+      const btns = [];
+      for (const pn of u.partnerNodes || []) {
+        btns.push(`<button type="button" data-diag-node="${esc(pn.id)}" style="--route:${esc(c.union || c.trim)}"><span class="vdot"></span><span>Partner: ${esc(pn.name)}</span></button>`);
+      }
+      for (const cn of u.childNodes || []) {
+        btns.push(`<button type="button" data-diag-node="${esc(cn.id)}" style="--route:${esc(c.blood || c.pen)}"><span class="vdot"></span><span>Offspring: ${esc(cn.name)}</span></button>`);
+      }
+      if (btns.length) items.push(`<div class="diag-rel-head">Household (${btns.length})</div>` + btns.join(""));
     } else if (hit.kind === "tevent") {
       const ev = hit.event;
       const geom = hit.geom;
@@ -669,10 +707,13 @@
       pt = ev.at;
       const badges = [];
       if (ev.kind) badges.push(`<span class="diag-badge ${esc(ev.kind)}">${esc(ev.kind)}</span>`);
+      if (ev.certainty && ev.certainty !== "canonical") badges.push(`<span class="diag-badge ${esc(ev.certainty)}">${esc(ev.certainty)}</span>`);
       if (ev._trackObj?.label) badges.push(`<span class="diag-badge">${esc(ev._trackObj.label)}</span>`);
       if (ev.era) badges.push(`<span class="diag-badge">${esc(ev.era)}</span>`);
+      if (ev.books?.length) badges.push(`<span class="diag-badge">${esc(ev.books.join(", "))}</span>`);
       if (badges.length) items.push(`<div class="diag-meta">${badges.join("")}</div>`);
-      if (ev.date) items.push(`<div class="diag-meta">${esc(ev.date)}</div>`);
+      const dtMeta = [ev.date, ev.altDate ? `Alt: ${ev.altDate}` : ""].filter(Boolean).join(" · ");
+      if (dtMeta) items.push(`<div class="diag-meta">${esc(dtMeta)}</div>`);
       if (ev.note) items.push(`<p class="diag-note">${esc(ev.note)}</p>`);
 
       const adj = geom?.adjById?.get(ev.id);
@@ -687,6 +728,37 @@
         });
         items.push(`<div class="diag-rel-head">Temporal & Causal Links (${relBtns.length})</div>` + relBtns.join(""));
       }
+    } else if (hit.kind === "tlink") {
+      const l = hit.link;
+      const meta = typeof AtlasTimeline !== "undefined" ? AtlasTimeline.LINK_META[l.kind] : null;
+      title = l.label || meta?.label || l.kind;
+      pt = l.mid || l.fromEv?.at || pt;
+      const badges = [`<span class="diag-badge">${esc(l.kind)}</span>`];
+      if (l.method) badges.push(`<span class="diag-badge">${esc(l.method)}</span>`);
+      if (l.certainty && l.certainty !== "canonical") badges.push(`<span class="diag-badge ${esc(l.certainty)}">${esc(l.certainty)}</span>`);
+      items.push(`<div class="diag-meta">${badges.join("")}</div>`);
+      if (l.note) items.push(`<p class="diag-note">${esc(l.note)}</p>`);
+      const col = typeof AtlasTimeline !== "undefined" ? AtlasTimeline.linkColor(c, l.kind) : c.trim;
+      const ends = [];
+      if (l.fromEv) ends.push(`<button type="button" data-diag-event="${esc(l.fromEv.id)}" style="--route:${esc(col)}"><span class="vdot"></span><span>From: ${esc(l.fromEv.name)}</span></button>`);
+      if (l.toEv && l.toEv.id !== l.fromEv?.id) ends.push(`<button type="button" data-diag-event="${esc(l.toEv.id)}" style="--route:${esc(col)}"><span class="vdot"></span><span>To: ${esc(l.toEv.name)}</span></button>`);
+      if (ends.length) items.push(`<div class="diag-rel-head">Linked Events</div>` + ends.join(""));
+    } else if (hit.kind === "tspan") {
+      const s = hit.span;
+      title = s.label;
+      pt = [Math.round((s.x0 + s.x1) / 2), s.y];
+      const badges = [`<span class="diag-badge">${esc(s.kind)}</span>`];
+      const tr = hit.geom?.trackById?.get(s.track);
+      if (tr) badges.push(`<span class="diag-badge">${esc(tr.label)}</span>`);
+      if (s.books?.length) badges.push(`<span class="diag-badge">${esc(s.books.join(", "))}</span>`);
+      items.push(`<div class="diag-meta">${badges.join("")}</div>`);
+      if (s.note) items.push(`<p class="diag-note">${esc(s.note)}</p>`);
+    } else if (hit.kind === "tribbon") {
+      const rb = hit.ribbon;
+      title = rb.label;
+      pt = rb.pts?.[Math.floor((rb.pts.length || 1) / 2)] || pt;
+      items.push(`<div class="diag-meta"><span class="diag-badge">Storyline Thread</span></div>`);
+      if (rb.note) items.push(`<p class="diag-note">${esc(rb.note)}</p>`);
     }
 
     $("visitName").textContent = title;
@@ -947,7 +1019,13 @@
       }
     };
 
-    $("hideVisit").onclick = () => ($("callout").hidden = true);
+    $("hideVisit").onclick = () => {
+      $("callout").hidden = true;
+      if (MR.selectedDiagHit) {
+        MR.selectedDiagHit = null;
+        MR.drawHover?.();
+      }
+    };
     $("visits").onclick = (e) => {
       const diagNode = e.target.closest("[data-diag-node]")?.dataset.diagNode;
       if (diagNode && MR.data?.geography?.chart === "genealogy") {
@@ -955,8 +1033,11 @@
         const target = geom.nodeById?.get(diagNode);
         if (target) {
           const [a, b] = target.at;
+          const hit = { kind: "gnode", node: target, geom };
+          MR.selectedDiagHit = hit;
           MR.fit(MR.clampBoxToWorldAndPanel([a - 210, b - 140, 420, 280], [a, b]), false);
-          openDiagramCallout({ kind: "gnode", node: target, geom });
+          MR.drawHover?.();
+          openDiagramCallout(hit);
         }
         return;
       }
@@ -966,8 +1047,11 @@
         const target = geom.eventById?.get(diagEv);
         if (target) {
           const [a, b] = target.at;
+          const hit = { kind: "tevent", event: target, geom };
+          MR.selectedDiagHit = hit;
           MR.fit(MR.clampBoxToWorldAndPanel([a - 210, b - 140, 420, 280], [a, b]), false);
-          openDiagramCallout({ kind: "tevent", event: target, geom });
+          MR.drawHover?.();
+          openDiagramCallout(hit);
         }
         return;
       }

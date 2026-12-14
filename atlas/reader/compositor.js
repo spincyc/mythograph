@@ -58,6 +58,7 @@
         reliefImg: reliefBmp,
         display: disp,
         displayOpts: disp,
+        activeBooks: opts.activeBooks || null,
         skipOrnaments: opts.skipOrnaments,
       });
       ctx.restore();
@@ -69,6 +70,7 @@
         zoomRatio,
         display: disp,
         displayOpts: disp,
+        activeBooks: opts.activeBooks || null,
         skipOrnaments: opts.skipOrnaments,
       });
     }
@@ -306,9 +308,24 @@
     return clamp(raw, 2560, cap);
   }
 
+  function activeTimelineBookSet() {
+    if (
+      MR.data?.geography?.chart !== "timeline" ||
+      MR.displayOpts.focusActiveBooks === false ||
+      !MR.selectedBooks?.length
+    ) {
+      return null;
+    }
+    return new Set(MR.selectedBooks.map((b) => b.title));
+  }
+
   function computePlateKey(reliefBmp, plateW = targetPlateWidth()) {
     const relTier = reliefBmp ? (MR.activeRelief.isHd ? 2 : 1) : 0;
-    return [MR.data.id, MR.style, MR.displayBaseMask(), relTier, plateW].join("|");
+    const bookKey =
+      MR.data?.geography?.chart === "timeline" && MR.displayOpts.focusActiveBooks !== false && MR.selectedBooks?.length
+        ? MR.selectedBooks.map((b) => b.title).join(",")
+        : "";
+    return [MR.data.id, MR.style, MR.displayBaseMask(), relTier, plateW, bookKey].join("|");
   }
 
   function getBasePlateCanvas() {
@@ -347,6 +364,7 @@
       height: plateH,
       zoomRatio: 1,
       displayOpts: MR.displayOpts,
+      activeBooks: activeTimelineBookSet(),
     });
     MR.plateCache.set(nextKey, cv);
     MR.sharpBox = null;
@@ -483,6 +501,7 @@
       box: [boxX, boxY, boxW, boxH],
       zoomRatio,
       displayOpts: MR.displayOpts,
+      activeBooks: activeTimelineBookSet(),
     });
     const bctx = baseCanvas.getContext("2d");
     bctx.save();
@@ -524,10 +543,11 @@
         effHoverRoute = matchLeg ? matchLeg.routeIdx : -1;
       }
     }
+    const activeHit = MR.hoveredHit || MR.selectedDiagHit;
     hoverFn(
       MR.dom.hoverCanvas,
       c,
-      MR.hoveredHit,
+      activeHit,
       effHoverRoute,
       jLayout,
       { x: MR.x, y: MR.y, scale: MR.scale, dpr: MR.dprHover, dprX: MR.dprHoverX, dprY: MR.dprHoverY },
@@ -536,6 +556,7 @@
         labelScale: MR.lastOverlayLabelScale,
         isSurvey: !!MR.data.geography?.survey,
         showBadges: MR.displayOpts.badges,
+        displayOpts: MR.displayOpts,
       },
     );
   }
@@ -759,7 +780,7 @@
       const relY = MR.y - MR.rendered.y * relS;
       if (withinOverscan(relX, relY, relS)) {
         MR.dom.cameraLayer.style.transform = `translate3d(${relX.toFixed(2)}px, ${relY.toFixed(2)}px, 0) scale(${relS.toFixed(5)})`;
-        if (MR.hoveredHit || MR.hoveredRouteIdx >= 0) drawHover();
+        if (MR.hoveredHit || MR.selectedDiagHit || MR.hoveredRouteIdx >= 0) drawHover();
         queueSettledPasses(false);
         return;
       }
@@ -855,7 +876,12 @@
   function hitKey(hit) {
     if (!hit) return "";
     if (hit.kind === "gnode") return "gnode:" + (hit.node?.id ?? "");
+    if (hit.kind === "gedge") return "gedge:" + (hit.edge?._idx ?? "");
+    if (hit.kind === "gunion") return "gunion:" + (hit.union?._idx ?? "");
     if (hit.kind === "tevent") return "tevent:" + (hit.event?.id ?? "");
+    if (hit.kind === "tlink") return "tlink:" + (hit.link?._idx ?? "");
+    if (hit.kind === "tspan") return "tspan:" + (hit.span?._idx ?? "");
+    if (hit.kind === "tribbon") return "tribbon:" + (hit.ribbon?.id ?? "");
     if (hit.kind === "stop") return "stop:" + (hit.badge?.name ?? "");
     if (hit.kind === "leg") {
       const rIdx = hit.leg?.route?._origIdx ?? hit.leg?.routeIdx ?? "";
@@ -881,10 +907,35 @@
         const n = hit.node;
         const meta = [n.dates, n.epithet, n._houseObj?.name || n.world].filter(Boolean).join(" · ");
         tip.innerHTML = `<strong>${esc(n.name)}</strong><small>${esc(meta || n.kind)} (click to inspect)</small>`;
+      } else if (hit.kind === "gedge") {
+        const e = hit.edge;
+        const meta = typeof AtlasGenealogy !== "undefined" ? AtlasGenealogy.EDGE_META[e.kind] : null;
+        const head = `${meta?.glyph ? meta.glyph + " " : ""}${meta?.label || e.kind}: ${e.fromNode?.name || e.from} → ${e.toNode?.name || e.to}`;
+        const sub = [e.label, e.certainty !== "canonical" ? e.certainty : ""].filter(Boolean).join(" · ");
+        tip.innerHTML = `<strong>${esc(head)}</strong><small>${esc(sub || "Click to inspect connection")}</small>`;
+      } else if (hit.kind === "gunion") {
+        const u = hit.union;
+        const partners = (u.partnerNodes || []).map((p) => p.name).join(" + ");
+        const sub = [u.label || u.kind, u.childNodes?.length ? `${u.childNodes.length} offspring` : ""].filter(Boolean).join(" · ");
+        tip.innerHTML = `<strong>${esc(partners)}</strong><small>${esc(sub)} (click to inspect)</small>`;
       } else if (hit.kind === "tevent") {
         const ev = hit.event;
-        const meta = [ev.date, ev._trackObj?.label || ev.era].filter(Boolean).join(" · ");
+        const meta = [ev.date, ev.altDate ? `alt: ${ev.altDate}` : "", ev._trackObj?.label || ev.era].filter(Boolean).join(" · ");
         tip.innerHTML = `<strong>${esc(ev.name)}</strong><small>${esc(meta || ev.kind)} (click to inspect)</small>`;
+      } else if (hit.kind === "tlink") {
+        const l = hit.link;
+        const meta = typeof AtlasTimeline !== "undefined" ? AtlasTimeline.LINK_META[l.kind] : null;
+        const head = `${meta?.glyph ? meta.glyph + " " : ""}${l.label || meta?.label || l.kind}`;
+        const sub = [`${l.fromEv?.name || l.from} → ${l.toEv?.name || l.to}`, l.method].filter(Boolean).join(" · ");
+        tip.innerHTML = `<strong>${esc(head)}</strong><small>${esc(sub)}</small>`;
+      } else if (hit.kind === "tspan") {
+        const s = hit.span;
+        const trLbl = hit.geom?.trackById?.get(s.track)?.label || "";
+        const sub = [s.kind, trLbl, s.note ? s.note.slice(0, 72) : ""].filter(Boolean).join(" · ");
+        tip.innerHTML = `<strong>${esc(s.label)}</strong><small>${esc(sub)}</small>`;
+      } else if (hit.kind === "tribbon") {
+        const rb = hit.ribbon;
+        tip.innerHTML = `<strong>${esc(rb.label)}</strong><small>Story thread (click to inspect)</small>`;
       } else if (hit.kind === "stop") {
         const b = hit.badge;
         const visitors = [...new Set(b.visits.map((v) => v.route.name))].join(", ");
@@ -1043,18 +1094,27 @@
       }
     };
 
+    const DIAG_HIT_KINDS = new Set(["gnode", "gedge", "gunion", "tevent", "tlink", "tspan", "tribbon"]);
     view.onpointerup = (e) => {
       if (MR.tap && MR.pointers.has(e.pointerId)) {
-        if (MR.tap.hit?.kind === "gnode" || MR.tap.hit?.kind === "tevent") {
+        if (DIAG_HIT_KINDS.has(MR.tap.hit?.kind)) {
+          MR.selectedDiagHit = MR.tap.hit;
+          drawHover();
           MR.openDiagramCallout?.(MR.tap.hit);
-        } else if (MR.tap.hit?.kind === "stop") {
-          MR.openCallout(MR.tap.hit.badge);
-        } else if (MR.tap.hit?.kind === "leg") {
-          MR.activeRoute = MR.tap.hit.leg.route._origIdx ?? MR.tap.hit.leg.routeIdx;
-          MR.showStop(MR.tap.hit.leg.legIdx + 1, false);
-          MR.renderActiveTray();
-          MR.renderFollow();
-          MR.renderNotes();
+        } else {
+          if (MR.selectedDiagHit) {
+            MR.selectedDiagHit = null;
+            drawHover();
+          }
+          if (MR.tap.hit?.kind === "stop") {
+            MR.openCallout(MR.tap.hit.badge);
+          } else if (MR.tap.hit?.kind === "leg") {
+            MR.activeRoute = MR.tap.hit.leg.route._origIdx ?? MR.tap.hit.leg.routeIdx;
+            MR.showStop(MR.tap.hit.leg.legIdx + 1, false);
+            MR.renderActiveTray();
+            MR.renderFollow();
+            MR.renderNotes();
+          }
         }
       }
       MR.tap = null;

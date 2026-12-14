@@ -1,584 +1,11 @@
 {
   "chart": "timeline",
-  "calendar": "Single-Day London Clock anchored by Big Ben's chimes…",
+  "archetype": "clock",
   "cartouche": [
-    256,
+    290,
     36
   ],
-  "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
-    "ticks": [
-      {
-        "x": 98.2,
-        "label": "Summer c. 1890",
-        "sublabel": "Bourton Summer &…",
-        "major": true
-      },
-      {
-        "x": 220.6,
-        "label": "1914–1922",
-        "sublabel": "The Great War &…",
-        "major": true
-      },
-      {
-        "x": 411.8,
-        "label": "June 1923 ·…",
-        "sublabel": "Morning Walks,…",
-        "major": true
-      },
-      {
-        "x": 694.6,
-        "label": "June 1923 ·…",
-        "sublabel": "Regent's Park,…",
-        "major": true
-      },
-      {
-        "x": 977.4,
-        "label": "June 1923 ·…",
-        "sublabel": "Fleet Street…",
-        "major": true
-      },
-      {
-        "x": 1237.2,
-        "label": "June 1923 ·…",
-        "sublabel": "Clarissa's…",
-        "major": true
-      }
-    ]
-  },
-  "eras": [
-    {
-      "id": "bourton-1890s",
-      "label": "Bourton Summer & Youth…",
-      "dates": "Summer c. 1890",
-      "xLeft": 40,
-      "xRight": 156.4,
-      "kind": "epoch"
-    },
-    {
-      "id": "wwi-aftermath",
-      "label": "The Great War & Post-War…",
-      "dates": "1914–1922",
-      "xLeft": 162.4,
-      "xRight": 278.8,
-      "kind": "era"
-    },
-    {
-      "id": "morning-walks",
-      "label": "Morning Walks, Motor Car &…",
-      "dates": "June 1923 · 10:00–11:30",
-      "xLeft": 284.8,
-      "xRight": 538.7,
-      "kind": "era"
-    },
-    {
-      "id": "midday-london",
-      "label": "Regent's Park, Harley…",
-      "dates": "June 1923 · 11:30–15:30",
-      "xLeft": 544.7,
-      "xRight": 844.4,
-      "kind": "era"
-    },
-    {
-      "id": "afternoon-bloomsbury",
-      "label": "Fleet Street Omnibus &…",
-      "dates": "June 1923 · 15:30–19:00",
-      "xLeft": 850.4,
-      "xRight": 1104.3,
-      "kind": "apocalypse"
-    },
-    {
-      "id": "evening-party",
-      "label": "Clarissa's Westminster Party",
-      "dates": "June 1923 · 21:00–03:00",
-      "xLeft": 1110.3,
-      "xRight": 1364,
-      "kind": "era"
-    }
-  ],
-  "tracks": [
-    {
-      "id": "clarissa-track",
-      "label": "Clarissa Dalloway",
-      "sublabel": "Westminster hostess &…",
-      "yTop": 170,
-      "yBottom": 310,
-      "kind": "personal",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "warren-smiths-track",
-      "label": "Septimus & Lucrezia Warren…",
-      "sublabel": "Bond St, Regent's…",
-      "yTop": 320,
-      "yBottom": 460,
-      "kind": "thread",
-      "tint": "#9c3543"
-    },
-    {
-      "id": "peter-sally-track",
-      "label": "Peter Walsh & Sally Seton",
-      "sublabel": "Returned suitor from…",
-      "yTop": 470,
-      "yBottom": 610,
-      "kind": "thread",
-      "tint": "#2b7a57"
-    },
-    {
-      "id": "richard-elizabeth-track",
-      "label": "Richard & Elizabeth Dalloway",
-      "sublabel": "Parliament, Bruton St,…",
-      "yTop": 620,
-      "yBottom": 760,
-      "kind": "thread",
-      "tint": "#7b4397"
-    },
-    {
-      "id": "london-clocks-track",
-      "label": "Big Ben, Public Spectacles &…",
-      "sublabel": "Motor Car, Aeroplane,…",
-      "yTop": 770,
-      "yBottom": 910,
-      "kind": "world",
-      "tint": "#a37a2b"
-    }
-  ],
-  "spans": [
-    {
-      "label": "Clarissa's Single Day in June…",
-      "track": "clarissa-track",
-      "x0": 150,
-      "x1": 854.1,
-      "y": 297,
-      "h": 13,
-      "kind": "cycle",
-      "note": "Seventeen hours from buying flowers on Bond Street to closing her Westminster drawing-room party."
-    },
-    {
-      "label": "Septimus's Final Day in London",
-      "track": "warren-smiths-track",
-      "x0": 202.6,
-      "x1": 785.4,
-      "y": 447,
-      "h": 13,
-      "kind": "lifespan",
-      "note": "Seven and a half hours from the Bond Street backfire through Bradshaw's verdict to the Bloomsbury window."
-    },
-    {
-      "label": "Peter Walsh's London Return",
-      "track": "peter-sally-track",
-      "x0": 393.8,
-      "x1": 964.5,
-      "y": 597,
-      "h": 13,
-      "kind": "voyage",
-      "note": "From his surprise call at Dean's Yard through Regent's Park, Lincoln's Inn, and Bloomsbury to the party's final moment."
-    },
-    {
-      "label": "Clarissa's Evening Party",
-      "track": "london-clocks-track",
-      "x0": 300.8,
-      "x1": 918,
-      "y": 897,
-      "h": 13,
-      "kind": "cycle",
-      "note": "Convergence of Westminster society, Bourton ghosts (Peter, Sally, Aunt Helena), and news of Septimus's suicide."
-    }
-  ],
-  "events": [
-    {
-      "id": "mdal-bourton-kiss",
-      "name": "Bourton Summer: Sally's Kiss,…",
-      "at": [
-        98.2,
-        245.6
-      ],
-      "date": "Summer c. 1890",
-      "era": "bourton-1890s",
-      "track": "clarissa-track",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Bourton Summer: Sally's Kiss, Peter's Rejection & Sylvia's Death — At eighteen in Gloucestershire, Clarissa shares 'the most exquisite moment of her whole life' kissing Sally Seton on the terrace, rejects intense Peter Walsh by the…"
-    },
-    {
-      "id": "mdal-wwi-evans",
-      "name": "Great War: Death of Evans in Italy…",
-      "at": [
-        220.6,
-        395.6
-      ],
-      "date": "1914–1919",
-      "era": "wwi-aftermath",
-      "track": "warren-smiths-track",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Great War: Death of Evans in Italy & Marriage to Lucrezia — Septimus volunteers early, earns promotion, and bonds deeply with officer Evans; when Evans is killed by a shell just before the Armistice, Septimus feels nothing, marries…"
-    },
-    {
-      "id": "mdal-1000-flowers",
-      "name": "10:00 AM — Big Ben Strikes Ten;…",
-      "at": [
-        411.8,
-        245.6
-      ],
-      "date": "June 1923 · 10:00",
-      "era": "morning-walks",
-      "track": "clarissa-track",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "10:00 AM — Big Ben Strikes Ten; Clarissa Walks to Bond Street — Clarissa declares she will buy the flowers herself, crosses Victoria Street as Big Ben booms ten, greets courtier Hugh Whitbread in St. James's Park, and reaches Mulberry's…"
-    },
-    {
-      "id": "mdal-1030-motorcar",
-      "name": "10:30 AM — The Motor Car Backfire…",
-      "at": [
-        318.8,
-        826
-      ],
-      "date": "June 1923 · 10:30",
-      "era": "morning-walks",
-      "track": "london-clocks-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "10:30 AM — The Motor Car Backfire on Bond Street — A pistol-shot backfire from a dove-grey state motor car (rumored to carry the Prime Minister or Queen) freezes Bond Street, uniting Clarissa inside Mulberry's and terrified Septimus and…"
-    },
-    {
-      "id": "mdal-1045-aeroplane",
-      "name": "10:45 AM — Skywriting Aeroplane…",
-      "at": [
-        504.7,
-        870.8
-      ],
-      "date": "June 1923 · 10:45–11:15",
-      "era": "morning-walks",
-      "track": "london-clocks-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "10:45 AM — Skywriting Aeroplane Over Regent's Park — An aeroplane spells dissolving smoke letters ('Glaxo' / 'Kreemo' / 'Toffee') above Buckingham Palace and Regent's Park; Septimus reads its loops as ecstatic cosmic messages addressed…"
-    },
-    {
-      "id": "mdal-1100-peter-visit",
-      "name": "11:00 AM — Peter Walsh's Surprise…",
-      "at": [
-        411.8,
-        545.6
-      ],
-      "date": "June 1923 · 11:00–11:30",
-      "era": "morning-walks",
-      "track": "peter-sally-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "11:00 AM — Peter Walsh's Surprise Visit at Dean's Yard — Back from India to arrange his married fiancée Daisy's divorce, Peter bursts in while Clarissa mends her green silk dress; thirty years of longing erupt until Peter breaks down…"
-    },
-    {
-      "id": "mdal-1130-big-ben",
-      "name": "11:30 AM — Big Ben & St.…",
-      "at": [
-        694.6,
-        545.6
-      ],
-      "date": "June 1923 · 11:30–11:55",
-      "era": "midday-london",
-      "track": "peter-sally-track",
-      "kind": "divergence",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "11:30 AM — Big Ben & St. Margaret's Chime; Peter Marches up Whitehall — Big Ben strikes the half-hour with 'extraordinary vigour' followed by St. Margaret's gentle echo; Peter leaves Dean's Yard, marches past the Cenotaph behind young…"
-    },
-    {
-      "id": "mdal-1145-regents-park",
-      "name": "11:45 AM — Solitary Traveler…",
-      "at": [
-        578.7,
-        376
-      ],
-      "date": "June 1923 · 11:45–12:00",
-      "era": "midday-london",
-      "track": "warren-smiths-track",
-      "kind": "convergence",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "11:45 AM — Solitary Traveler Dream, Singing Beggar & Regent's Park Crossing — Peter falls asleep on a Regent's Park bench dreaming of the giant Solitary Traveler; waking near the ancient singing beggar woman opposite Regent's Park Tube,…"
-    },
-    {
-      "id": "mdal-1200-bradshaw",
-      "name": "12:00 PM — Big Ben Strikes Noon:…",
-      "at": [
-        810.4,
-        420.8
-      ],
-      "date": "June 1923 · 12:00–12:45",
-      "era": "midday-london",
-      "track": "warren-smiths-track",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "12:00 PM — Big Ben Strikes Noon: Harley Street & The Green Dress — As twelve booms across London, Clarissa lays her green dress on her bed while Sir William Bradshaw—priest of 'Proportion' and 'Conversion'—allots Septimus forty-five…"
-    },
-    {
-      "id": "mdal-1330-bruton-lunch",
-      "name": "1:30 PM — Lady Bruton's Luncheon…",
-      "at": [
-        578.7,
-        676
-      ],
-      "date": "June 1923 · 13:30–14:45",
-      "era": "midday-london",
-      "track": "richard-elizabeth-track",
-      "kind": "milestone",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "1:30 PM — Lady Bruton's Luncheon on Bruton Street — Lady Millicent Bruton hosts Richard Dalloway and Hugh Whitbread (pointedly omitting Clarissa) to draft a letter to The Times advocating youth emigration to Canada."
-    },
-    {
-      "id": "mdal-1500-roses",
-      "name": "3:00 PM — Big Ben Strikes Three;…",
-      "at": [
-        810.4,
-        720.8
-      ],
-      "date": "June 1923 · 15:00",
-      "era": "midday-london",
-      "track": "richard-elizabeth-track",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "3:00 PM — Big Ben Strikes Three; Richard Brings Clarissa Roses — Resolved to tell Clarissa 'I love you,' Richard walks home across Green Park with red and white roses as three o'clock strikes; though he cannot speak the words aloud,…"
-    },
-    {
-      "id": "mdal-1530-kilman-fleet",
-      "name": "3:30–5:00 PM — Elizabeth Escapes…",
-      "at": [
-        977.4,
-        695.6
-      ],
-      "date": "June 1923 · 15:30–17:00",
-      "era": "afternoon-bloomsbury",
-      "track": "richard-elizabeth-track",
-      "kind": "divergence",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "3:30–5:00 PM — Elizabeth Escapes Miss Kilman on a Fleet Street Omnibus — At 3:30 Elizabeth leaves Dean's Yard with bitter tutor Doris Kilman for Army & Navy Stores; slipping free of Kilman's possessive grief, Elizabeth rides a pirate…"
-    },
-    {
-      "id": "mdal-1730-hat",
-      "name": "5:30 PM — Septimus & Rezia's Last…",
-      "at": [
-        884.4,
-        376
-      ],
-      "date": "June 1923 · 17:30–18:00",
-      "era": "afternoon-bloomsbury",
-      "track": "warren-smiths-track",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "5:30 PM — Septimus & Rezia's Last Lucid Hour Making Mrs. Peters's Hat — In their Bloomsbury sitting room, Septimus laughs tenderly for the last time while helping Rezia trim a hat; she vows neither Holmes nor Bradshaw shall separate them."
-    },
-    {
-      "id": "mdal-1800-suicide",
-      "name": "6:00 PM — Dr. Holmes Forces the…",
-      "at": [
-        1070.3,
-        420.8
-      ],
-      "date": "June 1923 · 18:00",
-      "era": "afternoon-bloomsbury",
-      "track": "warren-smiths-track",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "6:00 PM — Dr. Holmes Forces the Stairs; Septimus Leaps to His Death — When bulky Dr. Holmes brushes past Rezia up the staircase, Septimus—preserving his soul from forced 'human nature'—cries 'I'll give it you!' and flings himself from the…"
-    },
-    {
-      "id": "mdal-1805-ambulance",
-      "name": "6:05 PM — Peter Walsh Hears the…",
-      "at": [
-        977.4,
-        545.6
-      ],
-      "date": "June 1923 · 18:05",
-      "era": "afternoon-bloomsbury",
-      "track": "peter-sally-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "6:05 PM — Peter Walsh Hears the Ambulance Bell & Clarissa's Letter — Walking toward his Bloomsbury hotel, Peter admires the swift ambulance carrying Septimus's corpse as 'one of the triumphs of civilisation,' then finds Clarissa's…"
-    },
-    {
-      "id": "mdal-2130-party-opens",
-      "name": "9:30 PM — Clarissa's Party: Prime…",
-      "at": [
-        1144.3,
-        226
-      ],
-      "date": "June 1923 · 21:00–23:15",
-      "era": "evening-party",
-      "track": "clarissa-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "9:30 PM — Clarissa's Party: Prime Minister, Aunt Helena & Sally Seton — Clarissa receives the Prime Minister, octogenarian Aunt Helena Parry, Richard, Elizabeth, Hugh, and Peter; suddenly Sally Seton (now Lady Rosseter, uninvited from…"
-    },
-    {
-      "id": "mdal-0030-epiphany",
-      "name": "Midnight–1:00 AM — Clarissa's…",
-      "at": [
-        1330,
-        270.8
-      ],
-      "date": "June 1923 · ~00:30",
-      "era": "evening-party",
-      "track": "clarissa-track",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Midnight–1:00 AM — Clarissa's Solitary Epiphany in the Side Room — Retreating alone to the little room as the clock strikes, Clarissa feels Septimus's plunge in her own body, recognizes his suicide as defiance against Bradshaw's coercion…"
-    },
-    {
-      "id": "mdal-2330-bradshaw-news",
-      "name": "11:30 PM — The Bradshaws Arrive &…",
-      "at": [
-        1237.2,
-        845.6
-      ],
-      "date": "June 1923 · ~23:30",
-      "era": "evening-party",
-      "track": "london-clocks-track",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "11:30 PM — The Bradshaws Arrive & Report Septimus's Suicide — Arriving late to Clarissa's party, Lady Bradshaw casually excuses their delay: 'a young man had killed himself. He had been in the army.' Death enters the middle of Clarissa's…"
-    },
-    {
-      "id": "mdal-0230-for-there-she-was",
-      "name": "2:30–3:00 AM — Big Ben Strikes…",
-      "at": [
-        1237.2,
-        545.6
-      ],
-      "date": "June 1923 · ~02:30–03:00",
-      "era": "evening-party",
-      "track": "peter-sally-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "2:30–3:00 AM — Big Ben Strikes Three: 'For There She Was' — As Sally rises to say goodnight to Richard and the late-night clocks toll toward three, Clarissa re-enters the drawing room, filling Peter Walsh with sudden terror and ecstasy:…"
-    }
-  ],
-  "links": [
-    {
-      "from": "mdal-bourton-kiss",
-      "to": "mdal-1100-peter-visit",
-      "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "33-year Bourton memory…"
-    },
-    {
-      "from": "mdal-wwi-evans",
-      "to": "mdal-1030-motorcar",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Delayed WWI trauma turns…"
-    },
-    {
-      "from": "mdal-1200-bradshaw",
-      "to": "mdal-1800-suicide",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Bradshaw's order of…"
-    },
-    {
-      "from": "mdal-1800-suicide",
-      "to": "mdal-1805-ambulance",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Peter unknowingly hears…"
-    },
-    {
-      "from": "mdal-1800-suicide",
-      "to": "mdal-2330-bradshaw-news",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Bradshaws carry…"
-    },
-    {
-      "from": "mdal-2330-bradshaw-news",
-      "to": "mdal-0030-epiphany",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Posthumous psychological…"
-    },
-    {
-      "from": "mdal-bourton-kiss",
-      "to": "mdal-2130-party-opens",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Sally Seton, Peter Walsh…"
-    }
-  ],
-  "note": "Chronological structure of Mrs Dalloway (Single-Day London Clock anchored by Big Ben's chimes…). Temporal mechanics: Monumental clock time vs. Bergsonian inner duration: Big Ben (10:00, 11:30, 12:00, 15:00, 15:30, 18:00, midnight, 03:00) and Harley Street's 'shredding and slicing' clocks enforce public chronology while characters tunnel freely back to Bourton 1890 or WWI Italy.; No chapter divisions: The narrative…",
+  "calendar": "Synchronized London Clock",
   "sources": [
     "https://en.wikipedia.org/wiki/Mrs_Dalloway",
     "https://www.gutenberg.org/ebooks/71865",
@@ -586,5 +13,630 @@
     "https://mappingmrsdalloway.com/",
     "https://en.wikipedia.org/wiki/The_Cenotaph,_Whitehall",
     "https://fadedpage.com/showbook.php?pid=20131222"
+  ],
+  "note": "Built directly on the relentless hourly strikes of Big Ben and St. Margaret's",
+  "clock": {
+    "t0": 570,
+    "t1": 1650,
+    "stepMajor": 180,
+    "stepMinor": 60,
+    "format": "HH:MM",
+    "prologue": {
+      "label": "Memory & Past",
+      "dates": "Summer c. 1890",
+      "width": 118,
+      "t0": 0,
+      "t1": 100
+    },
+    "phases": [
+      {
+        "label": "Morning",
+        "t0": 570,
+        "t1": 720,
+        "tone": "morning"
+      },
+      {
+        "label": "Midday",
+        "t0": 720,
+        "t1": 960,
+        "tone": "noon"
+      },
+      {
+        "label": "Afternoon",
+        "t0": 960,
+        "t1": 1200,
+        "tone": "dusk"
+      },
+      {
+        "label": "Evening Party",
+        "t0": 1200,
+        "t1": 1650,
+        "tone": "night"
+      }
+    ],
+    "chimes": [
+      {
+        "t": 600,
+        "label": "10:00",
+        "major": true
+      },
+      {
+        "t": 690,
+        "label": "11:30",
+        "major": true
+      },
+      {
+        "t": 720,
+        "label": "Noon",
+        "major": true
+      },
+      {
+        "t": 900,
+        "label": "15:00",
+        "major": true
+      },
+      {
+        "t": 1080,
+        "label": "18:00",
+        "major": true
+      },
+      {
+        "t": 1440,
+        "label": "00:00",
+        "major": true
+      }
+    ]
+  },
+  "synchronies": [
+    {
+      "id": "sync-car",
+      "t": 630,
+      "label": "Bond St Motor Car",
+      "tracks": [
+        "mdal-clarissa",
+        "mdal-london"
+      ],
+      "kind": "spectacle"
+    },
+    {
+      "id": "sync-plane",
+      "t": 660,
+      "label": "Skywriting Plane",
+      "tracks": [
+        "mdal-clarissa",
+        "mdal-septimus"
+      ],
+      "kind": "spectacle"
+    },
+    {
+      "id": "sync-amb",
+      "t": 1085,
+      "label": "18:00 Leap & Ambulance",
+      "tracks": [
+        "mdal-septimus",
+        "mdal-peter"
+      ],
+      "kind": "near-miss"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "mdal-clarissa",
+      "label": "Clarissa & Richard",
+      "sublabel": "Dean's Yard, Mayfair & Party",
+      "kind": "personal",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "mdal-septimus",
+      "label": "Septimus & Rezia Smith",
+      "sublabel": "Bond St, Park & Bloomsbury",
+      "kind": "personal",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "mdal-peter",
+      "label": "Peter Walsh",
+      "sublabel": "Back from India · Observer",
+      "kind": "personal",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "mdal-elizabeth",
+      "label": "Elizabeth, Kilman & Doctors",
+      "sublabel": "Fleet St & Harley St Power",
+      "kind": "thread",
+      "tint": "#b57d18"
+    },
+    {
+      "id": "mdal-london",
+      "label": "Big Ben & Public London",
+      "sublabel": "Motor Car, Plane & Chimes",
+      "kind": "world",
+      "tint": "#6a3c85"
+    }
+  ],
+  "spans": [
+    {
+      "id": "sp-1",
+      "label": "Clarissa's Party-Day Arc",
+      "track": "mdal-clarissa",
+      "t0": 600,
+      "t1": 1620,
+      "kind": "location",
+      "books": [
+        "Morning Walks & The Motor Car (10:00–11:30)",
+        "Regent's Park, Whitehall & Harley Street (11:30–15:30)",
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "10:00 – ~03:00 (17 hrs) — From stepping onto Victoria Street for flowers to returning to her guests in the small hours.",
+      "t0Range": [
+        198,
+        208
+      ],
+      "t1Range": [
+        594,
+        600
+      ]
+    },
+    {
+      "id": "sp-2",
+      "label": "Septimus's Final Eight Hours",
+      "track": "mdal-septimus",
+      "t0": 630,
+      "t1": 1080,
+      "kind": "location",
+      "books": [
+        "Regent's Park, Whitehall & Harley Street (11:30–15:30)",
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "10:30 – 18:00 — From Bond Street's backfire and Regent's Park through Sir William Bradshaw's noon decree to the 18:00 Bloomsbury window leap."
+    },
+    {
+      "id": "sp-3",
+      "label": "Peter Walsh's London Walk",
+      "track": "mdal-peter",
+      "t0": 660,
+      "t1": 1620,
+      "kind": "location",
+      "books": [
+        "Morning Walks & The Motor Car (10:00–11:30)",
+        "Regent's Park, Whitehall & Harley Street (11:30–15:30)",
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "11:00 – ~03:00 — Dean's Yard → Trafalgar Square → Regent's Park → Lincoln's Inn → Bloomsbury hotel → Westminster party.",
+      "t0Range": [
+        258,
+        268
+      ],
+      "t1Range": [
+        592,
+        600
+      ]
+    },
+    {
+      "id": "sp-4",
+      "label": "Big Ben & Clock Architecture",
+      "track": "mdal-london",
+      "t0": 600,
+      "t1": 690,
+      "kind": "location",
+      "books": [
+        "Morning Walks & The Motor Car (10:00–11:30)"
+      ],
+      "note": "10:00 · 11:30 · 12:00 · 15:00 · 18:00 · 03:00 — Public Greenwich and Westminster chimes impose linear imperial time over private consciousness."
+    }
+  ],
+  "events": [
+    {
+      "id": "mdal-bourton-kiss",
+      "name": "Bourton: Sally's Kiss",
+      "t": 26.7,
+      "date": "Summer c. 1890",
+      "era": "mdal-bourton",
+      "track": "mdal-clarissa",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "A Day in June — Full Day (10:00–03:00)"
+      ],
+      "note": "Recalled in morning memory tunnels: eighteen-year-old Clarissa Parry receives Sally Seton's transcendent kiss on the stone terrace and breaks with possessive Peter Walsh by the fountain, choosing Richard Dalloway.",
+      "tRange": [
+        41,
+        59
+      ],
+      "prologue": true
+    },
+    {
+      "id": "mdal-wwi-evans",
+      "name": "Evans Killed in Italy (WWI)",
+      "t": 50,
+      "date": "Oct 1918–1919",
+      "era": "mdal-wwi",
+      "track": "mdal-septimus",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "A Day in June — Full Day (10:00–03:00)"
+      ],
+      "note": "Recalled across midday: just before the Armistice, Septimus's beloved comrade Evans is killed; horrified that he feels nothing, Septimus marries milliner Lucrezia in Milan before returning to London.",
+      "prologue": true
+    },
+    {
+      "id": "mdal-influenza",
+      "name": "Post-War Flu & Peter in India",
+      "t": 73.3,
+      "date": "1919–1922",
+      "era": "mdal-wwi",
+      "track": "mdal-clarissa",
+      "kind": "milestone",
+      "books": [
+        "A Day in June — Full Day (10:00–03:00)"
+      ],
+      "note": "Clarissa's heart weakens after influenza, whitening her hair and moving her to the narrow attic bed; Peter arranges a London solicitor for Daisy's divorce.",
+      "prologue": true
+    },
+    {
+      "id": "mdal-1000-flowers",
+      "name": "10:00 · Big Ben & Flowers",
+      "t": 600,
+      "date": "Jun 1923 · 10:00",
+      "era": "mdal-morning",
+      "track": "mdal-clarissa",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Morning Walks & The Motor Car (10:00–11:30)"
+      ],
+      "note": "10:00 AM: 'Mrs. Dalloway said she would buy the flowers herself.' Big Ben strikes ten as Clarissa crosses St. James's Park, greets Hugh Whitbread, and enters Mulberry's florist on Bond Street."
+    },
+    {
+      "id": "mdal-1030-car",
+      "name": "10:30 · Motor Car Backfires",
+      "t": 630,
+      "date": "Jun 1923 · 10:30",
+      "era": "mdal-morning",
+      "track": "mdal-london",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Morning Walks & The Motor Car (10:00–11:30)"
+      ],
+      "note": "10:30 AM: A pistol-like tyre explosion halts Bond Street outside Mulberry's; Clarissa thinks of royalty while shell-shocked Septimus Warren Smith freezes in terror beside Rezia as the dove-grey car glides to Buckingham Palace."
+    },
+    {
+      "id": "mdal-1045-plane",
+      "name": "10:45 · Skywriting Aeroplane",
+      "t": 645,
+      "date": "Jun 1923 · 10:45",
+      "era": "mdal-morning",
+      "track": "mdal-london",
+      "kind": "milestone",
+      "books": [
+        "Morning Walks & The Motor Car (10:00–11:30)"
+      ],
+      "note": "10:45 AM: Londoners try to decipher 'Glaxo / Kreemo / Toffee' in smoke overhead; in Regent's Park, Septimus reads the drifting letters as unbearable beauty signaled directly to him."
+    },
+    {
+      "id": "mdal-1100-peter",
+      "name": "11:00 · Peter Visits Clarissa",
+      "t": 660,
+      "date": "Jun 1923 · 11:00",
+      "era": "mdal-morning",
+      "track": "mdal-peter",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Morning Walks & The Motor Car (10:00–11:30)"
+      ],
+      "note": "11:00 AM: Returning unexpectedly from India, Peter catches Clarissa mending her green evening dress, plays with his pocketknife, and weeps over Bourton until Elizabeth walks in."
+    },
+    {
+      "id": "mdal-1130-chimes",
+      "name": "11:30 · Big Ben & St. Margaret",
+      "t": 690,
+      "date": "Jun 1923 · 11:30",
+      "era": "mdal-morning",
+      "track": "mdal-london",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Morning Walks & The Motor Car (10:00–11:30)"
+      ],
+      "note": "11:30 AM: Big Ben tolls half-past eleven followed by St. Margaret's late, hostess-like chimes; Peter walks up Whitehall watching uniformed boys lay a wreath at the Cenotaph."
+    },
+    {
+      "id": "mdal-1145-park",
+      "name": "11:45 · Regent's Park Bench",
+      "t": 705,
+      "date": "Jun 1923 · 11:45",
+      "era": "mdal-midday",
+      "track": "mdal-peter",
+      "kind": "convergence",
+      "books": [
+        "Regent's Park, Whitehall & Harley Street (11:30–15:30)"
+      ],
+      "note": "11:45 AM: Dozing near a grey nurse in Regent's Park, Peter dreams of the Solitary Traveller, wakes to pass Rezia and hallucinatory Septimus, and hears the ancient beggar woman singing opposite the Tube."
+    },
+    {
+      "id": "mdal-1200-bradshaw",
+      "name": "12:00 · Noon & Sir W. Bradshaw",
+      "t": 720,
+      "date": "Jun 1923 · 12:00",
+      "era": "mdal-midday",
+      "track": "mdal-septimus",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "Regent's Park, Whitehall & Harley Street (11:30–15:30)"
+      ],
+      "note": "12:00 Noon: Exactly as Big Ben strikes twelve and Clarissa lays her green dress on her bed, Septimus and Rezia enter 66 Harley Street; Sir William Bradshaw worships 'Proportion' and orders institutional separation."
+    },
+    {
+      "id": "mdal-1330-lunch",
+      "name": "13:30 · Lady Bruton's Lunch",
+      "t": 810,
+      "date": "Jun 1923 · 13:30",
+      "era": "mdal-midday",
+      "track": "mdal-clarissa",
+      "kind": "milestone",
+      "books": [
+        "Regent's Park, Whitehall & Harley Street (11:30–15:30)"
+      ],
+      "note": "13:30: Clocks shred the June day as Lady Millicent Bruton hosts Richard and Hugh (excluding Clarissa) to compose an emigration letter to The Times; Richard resolves to tell Clarissa he loves her."
+    },
+    {
+      "id": "mdal-1500-roses",
+      "name": "15:00 · Big Ben & Red Roses",
+      "t": 900,
+      "date": "Jun 1923 · 15:00",
+      "era": "mdal-midday",
+      "track": "mdal-clarissa",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Regent's Park, Whitehall & Harley Street (11:30–15:30)"
+      ],
+      "note": "15:00: 'With overpowering directness and dignity the clock struck three.' Richard hands Clarissa roses at Dean's Yard—holding her hand in silence, understood without speaking the words."
+    },
+    {
+      "id": "mdal-1530-window",
+      "name": "15:30 · Old Lady & Kilman Tea",
+      "t": 930,
+      "date": "Jun 1923 · 15:30",
+      "era": "mdal-midday",
+      "track": "mdal-elizabeth",
+      "kind": "divergence",
+      "books": [
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "15:30: Big Ben's commercial rival chimes half-past three as Clarissa watches the solitary old woman opposite, while evangelical tutor Doris Kilman steers Elizabeth out to Army & Navy Stores."
+    },
+    {
+      "id": "mdal-1630-omnibus",
+      "name": "16:30 · Elizabeth on Fleet St",
+      "t": 990,
+      "date": "Jun 1923 · 16:30",
+      "era": "mdal-afternoon",
+      "track": "mdal-elizabeth",
+      "kind": "milestone",
+      "books": [
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "16:30: Leaving distressed Miss Kilman to pray in Westminster Abbey, Elizabeth boards an omnibus up the Strand to Fleet Street, imagining a modern profession in medicine or law."
+    },
+    {
+      "id": "mdal-1730-hat",
+      "name": "17:30 · Rezia's Hat & Lucidity",
+      "t": 1050,
+      "date": "Jun 1923 · 17:30",
+      "era": "mdal-afternoon",
+      "track": "mdal-septimus",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "17:30: In their Bloomsbury sitting room, Septimus momentarily recovers his humor, designing a hat with Rezia and smiling at her promise that neither Holmes nor Bradshaw will separate them."
+    },
+    {
+      "id": "mdal-1800-suicide",
+      "name": "18:00 · Septimus's Leap",
+      "t": 1080,
+      "date": "Jun 1923 · 18:00",
+      "era": "mdal-afternoon",
+      "track": "mdal-septimus",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "18:00: As Dr. Holmes pushes past Rezia up the staircase, Septimus sits on the sill ('I'll give it you!') and flings himself onto Mrs. Filmer's area railings to keep his soul inviolate."
+    },
+    {
+      "id": "mdal-1805-ambulance",
+      "name": "18:05 · Peter Hears Ambulance",
+      "t": 1085,
+      "date": "Jun 1923 · 18:05",
+      "era": "mdal-afternoon",
+      "track": "mdal-peter",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "18:05: Walking to his Bloomsbury hotel, Peter praises the ambulance bell as a triumph of London civilization, unaware it bears the dead veteran he passed in Regent's Park."
+    },
+    {
+      "id": "mdal-2130-party",
+      "name": "21:30 · Clarissa's Party Opens",
+      "t": 1290,
+      "date": "Jun 1923 · 21:30",
+      "era": "mdal-party",
+      "track": "mdal-clarissa",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "21:30: Clarissa hosts Westminster society at Dean's Yard; the Prime Minister arrives alongside elderly Aunt Helena Parry, Peter Walsh, and uninvited Sally Seton (now Lady Rosseter)."
+    },
+    {
+      "id": "mdal-2330-news",
+      "name": "23:30 · Bradshaws Bring News",
+      "t": 1410,
+      "date": "Jun 1923 · ~23:30",
+      "era": "mdal-party",
+      "track": "mdal-elizabeth",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "23:30: Arriving late from Bloomsbury, Lady Bradshaw mentions a shell-shocked young man who threw himself from a window—shattering Clarissa's glittering drawing room with death."
+    },
+    {
+      "id": "mdal-0030-epiphany",
+      "name": "00:30 · Clarissa's Quiet Room",
+      "t": 1470,
+      "date": "Jun 1923 · ~00:30",
+      "era": "mdal-party",
+      "track": "mdal-clarissa",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "00:30: Retreating to the little room, Clarissa feels Septimus's plunge inside her own body, condemns Bradshaw's soul-forcing, sees the old lady opposite turn out her light, and hears the clock strike."
+    },
+    {
+      "id": "mdal-0200-sally-peter",
+      "name": "02:00 · Peter & Sally Reunite",
+      "t": 1560,
+      "date": "Jun 1923 · ~02:00",
+      "era": "mdal-party",
+      "track": "mdal-peter",
+      "kind": "milestone",
+      "books": [
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "02:00: As the Prime Minister and guests thin out, Peter and Sally sit together remembering Bourton's terrace and wondering what became of Clarissa."
+    },
+    {
+      "id": "mdal-0300-finale",
+      "name": "03:00 · 'For There She Was'",
+      "t": 1620,
+      "date": "Jun 1923 · ~03:00",
+      "era": "mdal-party",
+      "track": "mdal-clarissa",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "03:00: Returning to Sally and Peter in the small hours after Big Ben's late tolls, Clarissa appears in the doorway, filling Peter with extraordinary terror and ecstasy: 'For there she was.'"
+    }
+  ],
+  "links": [
+    {
+      "from": "mdal-1000-flowers",
+      "to": "mdal-bourton-kiss",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Bourton memory",
+      "shortLabel": "Bourton memory",
+      "books": [
+        "Morning Walks & The Motor Car (10:00–11:30)",
+        "A Day in June — Full Day (10:00–03:00)"
+      ],
+      "note": "Stepping into the June morning plunges Clarissa instantly back to eighteen at Bourton."
+    },
+    {
+      "from": "mdal-1100-peter",
+      "to": "mdal-bourton-kiss",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Fountain rift",
+      "shortLabel": "Fountain rift",
+      "books": [
+        "Morning Walks & The Motor Car (10:00–11:30)",
+        "A Day in June — Full Day (10:00–03:00)"
+      ],
+      "note": "Peter's pocketknife reopens the 1890 Bourton breakup for both characters."
+    },
+    {
+      "from": "mdal-1030-car",
+      "to": "mdal-wwi-evans",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Shell-shock flash",
+      "shortLabel": "Shell-shock flash",
+      "books": [
+        "Morning Walks & The Motor Car (10:00–11:30)",
+        "A Day in June — Full Day (10:00–03:00)"
+      ],
+      "note": "The Bond St tyre backfire triggers Septimus's repressed WWI trauma over Evans."
+    },
+    {
+      "from": "mdal-1200-bradshaw",
+      "to": "mdal-1800-suicide",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Rest-home threat",
+      "shortLabel": "Rest-home threat",
+      "books": [
+        "Regent's Park, Whitehall & Harley Street (11:30–15:30)",
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "Bradshaw's noon decree of forced seclusion drives Septimus's 18:00 jump."
+    },
+    {
+      "from": "mdal-1800-suicide",
+      "to": "mdal-1805-ambulance",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "5 mins later",
+      "shortLabel": "5 mins later",
+      "books": [
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "The ambulance rushing from Septimus's Bloomsbury railings speeds past Peter Walsh."
+    },
+    {
+      "from": "mdal-1800-suicide",
+      "to": "mdal-2330-news",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Death enters party",
+      "shortLabel": "Death enters party",
+      "books": [
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "Sir William Bradshaw brings news of Septimus's death directly into Clarissa's drawing room."
+    },
+    {
+      "from": "mdal-2330-news",
+      "to": "mdal-0030-epiphany",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Double's epiphany",
+      "shortLabel": "Double's epiphany",
+      "books": [
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "Though they never met, Clarissa recognizes Septimus as her spiritual double and affirms life."
+    },
+    {
+      "from": "mdal-1530-window",
+      "to": "mdal-0030-epiphany",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Old lady mirror",
+      "shortLabel": "Old lady mirror",
+      "books": [
+        "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)"
+      ],
+      "note": "The solitary neighbor watched at 15:30 reappears turning out her light during Clarissa's midnight revelation."
+    }
   ]
 }

@@ -1,651 +1,1175 @@
 {
   "chart": "timeline",
-  "calendar": "BU (Before the Union) / AU (After the Union, founded…",
+  "archetype": "braid",
   "cartouche": [
-    256,
+    290,
     36
   ],
-  "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
-    "ticks": [
-      {
-        "x": 139.4,
-        "label": "Millennia BU",
-        "sublabel": "The Old Time…",
-        "major": true
-      },
-      {
-        "x": 344,
-        "label": "1–574 AU",
-        "sublabel": "Founding & Wars…",
-        "major": true,
-        "break": true
-      },
-      {
-        "x": 570.7,
-        "label": "575–577 AU",
-        "sublabel": "The First Law…",
-        "major": true
-      },
-      {
-        "x": 819.2,
-        "label": "579–590 AU",
-        "sublabel": "The Great…",
-        "major": true
-      },
-      {
-        "x": 1155.2,
-        "label": "605–606 AU",
-        "sublabel": "The Age of Madness",
-        "major": true
-      }
-    ]
-  },
-  "eras": [
-    {
-      "id": "era-old-time",
-      "label": "The Old Time (Mythic…",
-      "dates": "Millennia BU",
-      "xLeft": 40,
-      "xRight": 238.7,
-      "kind": "mythic"
-    },
-    {
-      "id": "era-union-rise",
-      "label": "Founding & Wars of the Union",
-      "dates": "1–574 AU",
-      "xLeft": 244.7,
-      "xRight": 443.4,
-      "kind": "era"
-    },
-    {
-      "id": "era-first-law",
-      "label": "The First Law Trilogy",
-      "dates": "575–577 AU",
-      "xLeft": 449.4,
-      "xRight": 691.9,
-      "kind": "era"
-    },
-    {
-      "id": "era-leveller",
-      "label": "The Great Leveller…",
-      "dates": "579–590 AU",
-      "xLeft": 697.9,
-      "xRight": 940.4,
-      "kind": "era"
-    },
-    {
-      "id": "era-madness",
-      "label": "The Age of Madness",
-      "dates": "605–606 AU",
-      "xLeft": 946.4,
-      "xRight": 1364,
-      "kind": "epoch"
-    }
-  ],
-  "tracks": [
-    {
-      "id": "trk-magi",
-      "label": "Magi, Eaters & Valint & Balk",
-      "sublabel": "Bayaz, Khalul, Shenkt",
-      "yTop": 170,
-      "yBottom": 310,
-      "kind": "faction",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "trk-union",
-      "label": "The Union & Adua",
-      "sublabel": "Crown, Inquisition,…",
-      "yTop": 320,
-      "yBottom": 460,
-      "kind": "realm",
-      "tint": "#9c3543"
-    },
-    {
-      "id": "trk-north",
-      "label": "The North",
-      "sublabel": "Bethod, Dow, Calder,…",
-      "yTop": 470,
-      "yBottom": 610,
-      "kind": "realm",
-      "tint": "#2b7a57"
-    },
-    {
-      "id": "trk-styria",
-      "label": "Styria & Gurkhul",
-      "sublabel": "Monza, Cosca, Jappo,…",
-      "yTop": 620,
-      "yBottom": 760,
-      "kind": "realm",
-      "tint": "#7b4397"
-    },
-    {
-      "id": "trk-frontier",
-      "label": "Far Country & Edge of the…",
-      "sublabel": "Quests, Red Country,…",
-      "yTop": 770,
-      "yBottom": 910,
-      "kind": "thread",
-      "tint": "#a37a2b"
-    }
-  ],
-  "spans": [
-    {
-      "label": "First Law Trilogy Wars",
-      "track": "trk-union",
-      "x0": 326,
-      "x1": 977,
-      "y": 447,
-      "h": 13,
-      "kind": "war",
-      "note": "Northern War, Siege of Dagoska, and Battle of Adua."
-    },
-    {
-      "label": "Three Union–Styrian Wars",
-      "track": "trk-styria",
-      "x0": 326,
-      "x1": 889.6,
-      "y": 747,
-      "h": 13,
-      "kind": "war",
-      "note": "Monza Murcatto defeats three Union invasions backed by Bayaz."
-    },
-    {
-      "label": "Reign of King Jezal I",
-      "track": "trk-union",
-      "x0": 849,
-      "x1": 1346,
-      "y": 447,
-      "h": 13,
-      "kind": "reign",
-      "note": "29-year reign under Bayaz and Arch Lector Glokta's control."
-    }
-  ],
-  "events": [
-    {
-      "id": "fl-euz",
-      "name": "Euz Seals the Other Side &…",
-      "at": [
-        71.8,
-        226
-      ],
-      "date": "Old Time (BU)",
-      "era": "era-old-time",
-      "track": "trk-magi",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Euz Seals the Other Side & Establishes the Two Laws — Demons banished; Euz gifts his disciplines to Juvens, Kanedias, and Bedesh."
-    },
-    {
-      "id": "fl-aulcus",
-      "name": "Glustrod's Rebellion & Ruin of…",
-      "at": [
-        139.4,
-        270.8
-      ],
-      "date": "Old Time (BU)",
-      "era": "era-old-time",
-      "track": "trk-magi",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Glustrod's Rebellion & Ruin of Aulcus — Glustrod deploys the Seed, turning the Old Empire's capital into a dead wasteland."
-    },
-    {
-      "id": "fl-betrayals",
-      "name": "Deaths of Juvens, Kanedias & Fall…",
-      "at": [
-        206.9,
-        248.4
-      ],
-      "date": "Old Time (BU)",
-      "era": "era-old-time",
-      "track": "trk-magi",
-      "kind": "divergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Deaths of Juvens, Kanedias & Fall of Tolomei — Bayaz and Khalul fracture into eternal enemies; Tolomei is cast from the Maker's Tower (truth contested by Bayaz vs. Tolomei)."
-    },
-    {
-      "id": "fl-union-founded",
-      "name": "Founding of the Union by Harod &…",
-      "at": [
-        344,
-        395.6
-      ],
-      "date": "1 AU",
-      "era": "era-union-rise",
-      "track": "trk-union",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Founding of the Union by Harod & Bayaz — Establishes AU calendar and Adua as the seat of Bayaz's financial empire."
-    },
-    {
-      "id": "fl-gurkish-war",
-      "name": "First Gurkish War & Glokta's…",
-      "at": [
-        344,
-        695.6
-      ],
-      "date": "566–568 AU",
-      "era": "era-union-rise",
-      "track": "trk-styria",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "First Gurkish War & Glokta's Capture at Ulrioch — Collem West wins glory; Sand dan Glokta is captured and tortured for two years in Gurkhul."
-    },
-    {
-      "id": "fl-made-monster",
-      "name": "Logen Serves Bethod in the North…",
-      "at": [
-        344,
-        545.6
-      ],
-      "date": "570 AU",
-      "era": "era-union-rise",
-      "track": "trk-north",
-      "kind": "milestone",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Logen Serves Bethod in the North (Made a Monster) — Sharp Ends flashback showing the Bloody-Nine at peak brutality before his break with Bethod."
-    },
-    {
-      "id": "fl-contest",
-      "name": "Jezal Wins the Contest & Bayaz…",
-      "at": [
-        570.7,
-        395.6
-      ],
-      "date": "575 AU",
-      "era": "era-first-law",
-      "track": "trk-union",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Jezal Wins the Contest & Bayaz Returns to Adua — Bayaz gathers Logen, Jezal, Ferro, and Quai for a secret expedition west."
-    },
-    {
-      "id": "fl-dagoska",
-      "name": "Siege of Dagoska & Quest to…",
-      "at": [
-        570.7,
-        845.6
-      ],
-      "date": "575–576 AU",
-      "era": "era-first-law",
-      "track": "trk-frontier",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Siege of Dagoska & Quest to Shabulyan — Glokta defends Dagoska before its fall; Bayaz finds an empty vault at the Edge of the World while West fights Bethod in Angland."
-    },
-    {
-      "id": "fl-high-places",
-      "name": "Battle of the High Places & Death…",
-      "at": [
-        570.7,
-        545.6
-      ],
-      "date": "576 AU",
-      "era": "era-first-law",
-      "track": "trk-north",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Battle of the High Places & Death of Bethod — Logen kills Bethod in the Circle; Black Dow later betrays Logen at Carleon."
-    },
-    {
-      "id": "fl-adua",
-      "name": "Battle of Adua & Bayaz Unleashes…",
-      "at": [
-        570.7,
-        245.6
-      ],
-      "date": "576–577 AU",
-      "era": "era-first-law",
-      "track": "trk-magi",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Battle of Adua & Bayaz Unleashes the Seed — Bayaz breaks the First Law using Ferro to annihilate Khalul's Eaters; Jezal crowned; Glokta becomes Arch Lector and weds pregnant Ardee."
-    },
-    {
-      "id": "fl-talins-betrayal",
-      "name": "Grand Duke Orso Betrays Monza &…",
-      "at": [
-        731.9,
-        676
-      ],
-      "date": "579 AU",
-      "era": "era-leveller",
-      "track": "trk-styria",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Grand Duke Orso Betrays Monza & Murders Benna — Monza survives being thrown down Fontezarmo mountain and launches her seven-target vengeance campaign."
-    },
-    {
-      "id": "fl-styria-free",
-      "name": "Fall of Orso & Rise of Monza's…",
-      "at": [
-        906.4,
-        720.8
-      ],
-      "date": "580 AU",
-      "era": "era-leveller",
-      "track": "trk-styria",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Fall of Orso & Rise of Monza's Styria — Monza kills Orso, Rogont dies poisoned, Shenkt backs Monza against Bayaz, and Jappo is born."
-    },
-    {
-      "id": "fl-heroes",
-      "name": "Three-Day Battle of the Heroes at…",
-      "at": [
-        819.2,
-        545.6
-      ],
-      "date": "584 AU",
-      "era": "era-leveller",
-      "track": "trk-north",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Three-Day Battle of the Heroes at Osrung — Union fights Black Dow's Northmen over a barren hill; Caul Shivers kills Dow; Bayaz installs Calder behind King Scale."
-    },
-    {
-      "id": "fl-red-country",
-      "name": "Red Country · Crease Gold Rush &…",
-      "at": [
-        819.2,
-        845.6
-      ],
-      "date": "590 AU",
-      "era": "era-leveller",
-      "track": "trk-frontier",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Red Country · Crease Gold Rush & Ashranc — Shy South and 'Lamb' (Logen) rescue Pit and Ro from Ghosts and Nicomo Cosca's mercenaries before Logen rides away alone."
-    },
-    {
-      "id": "fl-gurkhul-fall",
-      "name": "Collapse of the Gurkish Empire",
-      "at": [
-        1155.2,
-        695.6
-      ],
-      "date": "c. 603–604 AU",
-      "era": "era-madness",
-      "track": "trk-styria",
-      "kind": "apocalypse",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ferro Maljinn is rumored to have struck down Khalul, triggering a massive Gurkish refugee wave into the Union."
-    },
-    {
-      "id": "fl-valbeck",
-      "name": "Valbeck Uprising & Death of King…",
-      "at": [
-        980.4,
-        376
-      ],
-      "date": "605 AU",
-      "era": "era-madness",
-      "track": "trk-union",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Valbeck Uprising & Death of King Jezal I — Savine barely escapes Breaker riots in Valbeck; Ardee reveals Savine and Orso are half-siblings; Jezal dies and Orso takes the throne."
-    },
-    {
-      "id": "fl-stoffenbeck",
-      "name": "Rebellion of the Open Council &…",
-      "at": [
-        1096.9,
-        420.8
-      ],
-      "date": "606 AU (Early)",
-      "era": "era-madness",
-      "track": "trk-union",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Rebellion of the Open Council & Battle of Stoffenbeck — Orso's cannons crush Leo and Savine's treasonous rebellion; Leo is maimed and spared at Savine's plea."
-    },
-    {
-      "id": "fl-great-change",
-      "name": "The Great Change & Fall of Adua",
-      "at": [
-        1213.5,
-        398.4
-      ],
-      "date": "606 AU",
-      "era": "era-madness",
-      "track": "trk-union",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Burners and Breakers led by Judge and Pike (secretly steered by Glokta as The Weaver) topple Orso and seize the Agriont."
-    },
-    {
-      "id": "fl-leo-coup",
-      "name": "Leo dan Brock's Counter-Coup &…",
-      "at": [
-        1330,
-        376
-      ],
-      "date": "606 AU (Late)",
-      "era": "era-madness",
-      "track": "trk-union",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Leo dan Brock's Counter-Coup & Execution of King Orso — Leo marches Angland's army into Adua, crushes the Burners, hangs Orso despite Savine's rescue plot, and takes power beside Savine."
-    },
-    {
-      "id": "fl-utholm",
-      "name": "Battle of Utholm & Leo's Duel with…",
-      "at": [
-        980.4,
-        526
-      ],
-      "date": "605 AU",
-      "era": "era-madness",
-      "track": "trk-north",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Battle of Utholm & Leo's Duel with Stour Nightfall — Leo defeats Stour in the Circle; Rikke claims Uffrith after the Dogman's death; Leo weds Savine."
-    },
-    {
-      "id": "fl-rikke-crown",
-      "name": "Rikke Seizes Carleon & Defeats…",
-      "at": [
-        1330,
-        570.8
-      ],
-      "date": "606 AU",
-      "era": "era-madness",
-      "track": "trk-north",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Rikke Seizes Carleon & Defeats Stour Nightfall — Rikke outwits Black Calder, takes the Protectorate and North, and blinds herself of the Long Eye after one final vision."
-    },
-    {
-      "id": "fl-epilogue",
-      "name": "Glokta Breaks Valint & Balk; Bayaz…",
-      "at": [
-        1155.2,
-        245.6
-      ],
-      "date": "606 AU (Late)",
-      "era": "era-madness",
-      "track": "trk-magi",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Glokta Breaks Valint & Balk; Bayaz Recruits Hildi & Cleftlip — Glokta confesses he engineered the Great Change to evict Bayaz from the Union; Rikke sees a terrifying vision of Euz returning as Bayaz trains new avengers."
-    }
-  ],
-  "links": [
-    {
-      "from": "fl-euz",
-      "to": "fl-aulcus",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Glustrod resents…"
-    },
-    {
-      "from": "fl-aulcus",
-      "to": "fl-adua",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Seed recovered and used…"
-    },
-    {
-      "from": "fl-betrayals",
-      "to": "fl-adua",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Bayaz vs. Khalul proxy…"
-    },
-    {
-      "from": "fl-gurkish-war",
-      "to": "fl-adua",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Glokta's survival & rise…"
-    },
-    {
-      "from": "fl-adua",
-      "to": "fl-valbeck",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Jezal's secret paternity…"
-    },
-    {
-      "from": "fl-talins-betrayal",
-      "to": "fl-styria-free",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Monza's vengeance breaks…"
-    },
-    {
-      "from": "fl-heroes",
-      "to": "fl-rikke-crown",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Calder's northern rule…"
-    },
-    {
-      "from": "fl-valbeck",
-      "to": "fl-stoffenbeck",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Savine and Leo conspire…"
-    },
-    {
-      "from": "fl-stoffenbeck",
-      "to": "fl-great-change",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Civil war weakens Union…"
-    },
-    {
-      "from": "fl-great-change",
-      "to": "fl-leo-coup",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Revolutionary chaos…"
-    },
-    {
-      "from": "fl-leo-coup",
-      "to": "fl-epilogue",
-      "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "Orso's hanging drives…"
-    }
-  ],
-  "note": "Chronological structure of The First Law (BU (Before the Union) / AU (After the Union, founded…). Temporal mechanics: Mythic Old Time compression & unreliable historiography: Bayaz, Tolomei, and Khalul give contradictory accounts of Juvens's and Kanedias's deaths millennia before 1 AU; Thirty-one-year real-time arc across 10 books (575–606 AU), with Sharp Ends short stories cutting non-linearly back as far as 566…",
+  "calendar": "After the Union",
   "sources": [
     "https://firstlaw.fandom.com/wiki/Timeline",
     "https://firstlaw.fandom.com/wiki/The_Blade_Itself",
     "https://firstlaw.fandom.com/wiki/Best_Served_Cold",
     "https://firstlaw.fandom.com/wiki/The_Heroes",
     "https://firstlaw.fandom.com/wiki/Red_Country",
+    "https://firstlaw.fandom.com/wiki/Sharp_Ends",
     "https://firstlaw.fandom.com/wiki/A_Little_Hatred"
+  ],
+  "note": "Abercrombie's ten books form a four-decade sociopolitical chronicle (566–606 AU) anchored by an immortal shadow-architect, moving from medieval dynastic warfare in The First Law through three regional standalone theaters to full industrial revolution and class upheaval in The Age of Madness.",
+  "scale": {
+    "unit": "era",
+    "xLeft": 160,
+    "xRight": 1368,
+    "breakGap": 18,
+    "segments": [
+      {
+        "id": "old-time",
+        "t0": 0,
+        "t1": 100,
+        "weight": 1,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "pre-trilogy",
+        "t0": 100,
+        "t1": 200,
+        "weight": 1.3,
+        "mode": "linear"
+      },
+      {
+        "id": "first-law-trilogy",
+        "t0": 200,
+        "t1": 300,
+        "weight": 2.1,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "great-leveller",
+        "t0": 300,
+        "t1": 400,
+        "weight": 2.4,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "age-of-madness",
+        "t0": 400,
+        "t1": 500,
+        "weight": 2.4,
+        "mode": "linear"
+      }
+    ]
+  },
+  "axis": {
+    "ticks": [
+      {
+        "t": 8,
+        "segment": "old-time",
+        "label": "Mythic Past",
+        "major": true
+      },
+      {
+        "t": 88,
+        "segment": "old-time",
+        "label": "565 AU",
+        "major": false
+      },
+      {
+        "t": 108,
+        "segment": "pre-trilogy",
+        "label": "566",
+        "major": true
+      },
+      {
+        "t": 188,
+        "segment": "pre-trilogy",
+        "label": "574 AU",
+        "major": false
+      },
+      {
+        "t": 208,
+        "segment": "first-law-trilogy",
+        "label": "575",
+        "major": true
+      },
+      {
+        "t": 288,
+        "segment": "first-law-trilogy",
+        "label": "577 AU",
+        "major": false
+      },
+      {
+        "t": 308,
+        "segment": "great-leveller",
+        "label": "579",
+        "major": true
+      },
+      {
+        "t": 388,
+        "segment": "great-leveller",
+        "label": "592 AU",
+        "major": false
+      },
+      {
+        "t": 408,
+        "segment": "age-of-madness",
+        "label": "605",
+        "major": true
+      },
+      {
+        "t": 488,
+        "segment": "age-of-madness",
+        "label": "606 AU",
+        "major": false
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "old-time",
+      "label": "The Old Time & Union Founding",
+      "dates": "Mythic Past – 565 AU",
+      "t0": 0,
+      "t1": 100,
+      "segment": "old-time",
+      "kind": "mythic"
+    },
+    {
+      "id": "pre-trilogy",
+      "label": "Gurkish War & Bethod's Rise",
+      "dates": "566 – 574 AU",
+      "t0": 100,
+      "t1": 200,
+      "segment": "pre-trilogy",
+      "kind": "era"
+    },
+    {
+      "id": "first-law-trilogy",
+      "label": "The First Law Trilogy",
+      "dates": "575 – 577 AU",
+      "t0": 200,
+      "t1": 300,
+      "segment": "first-law-trilogy",
+      "kind": "era"
+    },
+    {
+      "id": "great-leveller",
+      "label": "The Great Leveller Era",
+      "dates": "579 – 592 AU",
+      "t0": 300,
+      "t1": 400,
+      "segment": "great-leveller",
+      "kind": "era"
+    },
+    {
+      "id": "age-of-madness",
+      "label": "The Age of Madness",
+      "dates": "605 – 606 AU",
+      "t0": 400,
+      "t1": 500,
+      "segment": "age-of-madness",
+      "kind": "apocalypse"
+    }
+  ],
+  "regions": [
+    {
+      "id": "union",
+      "label": "The Union & Adua",
+      "sublabel": "Midderland",
+      "kind": "realm",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "north",
+      "label": "The North",
+      "sublabel": "Carleon",
+      "kind": "realm",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "styria-far",
+      "label": "Styria",
+      "sublabel": "Talins",
+      "kind": "realm",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "magi",
+      "label": "Bayaz, Khalul & The Banks",
+      "sublabel": "Great Northern Library",
+      "kind": "faction",
+      "tint": "#b57d18"
+    }
+  ],
+  "ribbons": [
+    {
+      "id": "rb-1",
+      "label": "Bayaz",
+      "color": "#1652b8",
+      "region": "magi",
+      "tStart": 10,
+      "tEnd": 498,
+      "note": "First of the Magi who built the Union and Valint & Balk, defeated Khalul, and retreats north after Glokta's coup."
+    },
+    {
+      "id": "rb-2",
+      "label": "Sand dan Glokta",
+      "color": "#b52332",
+      "region": "styria-far",
+      "tStart": 106,
+      "tEnd": 498,
+      "note": "Tortured war hero turned Arch Lector and secret Weaver who burns down the Union to expel Bayaz."
+    },
+    {
+      "id": "rb-3",
+      "label": "Logen Ninefingers",
+      "color": "#0c7c66",
+      "region": "north",
+      "tStart": 144,
+      "tEnd": 390,
+      "note": "The Bloody-Nine—Bethod's champion, reluctant Northern king, and frontier fugitive 'Lamb' who rides away alone."
+    },
+    {
+      "id": "rb-4",
+      "label": "Caul Shivers",
+      "color": "#c4680c",
+      "region": "north",
+      "tStart": 266,
+      "tEnd": 473,
+      "note": "Metal-eyed Northman who evolves from bitter mercenary in Styria to Black Dow's killer and Rikke's steadfast protector."
+    },
+    {
+      "id": "rb-5",
+      "label": "Savine dan Glokta",
+      "color": "#742c94",
+      "region": "union",
+      "tStart": 406,
+      "tEnd": 498,
+      "note": "Industrial magnate and hidden royal bastard who survives Valbeck and the Great Change to seize the Regency alongside Leo."
+    },
+    {
+      "id": "rb-6",
+      "label": "Orso dan Luthar",
+      "color": "#a8336e",
+      "region": "union",
+      "tStart": 406,
+      "tEnd": 498,
+      "note": "Self-deprecating prince who proves a decent king at Stoffenbeck before facing the gallows with dry wit."
+    },
+    {
+      "id": "rb-7",
+      "label": "Rikke",
+      "color": "#5b6d16",
+      "region": "union",
+      "tStart": 406,
+      "tEnd": 498,
+      "note": "Dogman's Long-Eyed daughter who outwits Calder, Stour Nightfall, and Bayaz to unite the North."
+    }
+  ],
+  "sessions": [
+    {
+      "id": "sess-fl-kanedias",
+      "name": "Fall of the Master Maker",
+      "t0": 11,
+      "t1": 21,
+      "segment": "old-time",
+      "region": "magi",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "fl-kanedias",
+      "books": [
+        "Last Argument of Kings"
+      ]
+    },
+    {
+      "id": "sess-fl-union-founded",
+      "name": "Founding of the Union",
+      "t0": 49,
+      "t1": 59,
+      "segment": "old-time",
+      "region": "union",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "fl-union-founded",
+      "books": [
+        "Backstory / Prologue"
+      ]
+    },
+    {
+      "id": "sess-fl-glokta-ulrioch",
+      "name": "Glokta Captured at Ulrioch",
+      "t0": 107,
+      "t1": 117,
+      "segment": "pre-trilogy",
+      "region": "styria-far",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "fl-glokta-ulrioch",
+      "books": [
+        "Sharp Ends"
+      ]
+    },
+    {
+      "id": "sess-fl-made-monster",
+      "name": "Bethod Exiles Bloody-Nine",
+      "t0": 145,
+      "t1": 155,
+      "segment": "pre-trilogy",
+      "region": "north",
+      "members": [
+        "rb-3"
+      ],
+      "eventId": "fl-made-monster",
+      "books": [
+        "Sharp Ends"
+      ]
+    },
+    {
+      "id": "sess-fl-contest-adua",
+      "name": "The Contest & Bayaz Returns",
+      "t0": 205,
+      "t1": 215,
+      "segment": "first-law-trilogy",
+      "region": "union",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-3"
+      ],
+      "eventId": "fl-contest-adua",
+      "books": [
+        "The Blade Itself"
+      ]
+    },
+    {
+      "id": "sess-fl-dagoska-siege",
+      "name": "Siege & Fall of Dagoska",
+      "t0": 231,
+      "t1": 241,
+      "segment": "first-law-trilogy",
+      "region": "styria-far",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "fl-dagoska-siege",
+      "books": [
+        "Before They Are Hanged"
+      ]
+    },
+    {
+      "id": "sess-fl-shabulyan",
+      "name": "Empty Ruins of Shabulyan",
+      "t0": 250,
+      "t1": 260,
+      "segment": "first-law-trilogy",
+      "region": "magi",
+      "members": [
+        "rb-1",
+        "rb-3"
+      ],
+      "eventId": "fl-shabulyan",
+      "books": [
+        "Before They Are Hanged"
+      ]
+    },
+    {
+      "id": "sess-fl-high-places",
+      "name": "Duel of Logen & Fenris",
+      "t0": 267,
+      "t1": 277,
+      "segment": "first-law-trilogy",
+      "region": "north",
+      "members": [
+        "rb-3",
+        "rb-4"
+      ],
+      "eventId": "fl-high-places",
+      "books": [
+        "Last Argument of Kings"
+      ]
+    },
+    {
+      "id": "sess-fl-battle-adua",
+      "name": "Battle of Adua & The Seed",
+      "t0": 285,
+      "t1": 295,
+      "segment": "first-law-trilogy",
+      "region": "magi",
+      "members": [
+        "rb-1",
+        "rb-2"
+      ],
+      "eventId": "fl-battle-adua",
+      "books": [
+        "Last Argument of Kings"
+      ]
+    },
+    {
+      "id": "sess-fl-monza-betrayal",
+      "name": "Orso Betrays Monza Murcatto",
+      "t0": 303,
+      "t1": 313,
+      "segment": "great-leveller",
+      "region": "styria-far",
+      "members": [
+        "rb-4"
+      ],
+      "eventId": "fl-monza-betrayal",
+      "books": [
+        "Best Served Cold"
+      ]
+    },
+    {
+      "id": "sess-fl-talins-monza",
+      "name": "Monza Seizes Styria",
+      "t0": 322,
+      "t1": 332,
+      "segment": "great-leveller",
+      "region": "styria-far",
+      "members": [
+        "rb-4"
+      ],
+      "eventId": "fl-talins-monza",
+      "books": [
+        "Best Served Cold"
+      ]
+    },
+    {
+      "id": "sess-fl-heroes-battle",
+      "name": "Shivers Slays Black Dow",
+      "t0": 349,
+      "t1": 359,
+      "segment": "great-leveller",
+      "region": "north",
+      "members": [
+        "rb-1",
+        "rb-4"
+      ],
+      "eventId": "fl-heroes-battle",
+      "books": [
+        "The Heroes"
+      ]
+    },
+    {
+      "id": "sess-fl-red-country",
+      "name": "Siege of Crease & Ashranc",
+      "t0": 379,
+      "t1": 389,
+      "segment": "great-leveller",
+      "region": "styria-far",
+      "members": [
+        "rb-3",
+        "rb-4"
+      ],
+      "eventId": "fl-red-country",
+      "books": [
+        "Red Country"
+      ]
+    },
+    {
+      "id": "sess-fl-valbeck-revolt",
+      "name": "Valbeck Breakers Uprising",
+      "t0": 407,
+      "t1": 417,
+      "segment": "age-of-madness",
+      "region": "union",
+      "members": [
+        "rb-5",
+        "rb-6",
+        "rb-7"
+      ],
+      "eventId": "fl-valbeck-revolt",
+      "books": [
+        "A Little Hatred"
+      ]
+    },
+    {
+      "id": "sess-fl-jezal-death",
+      "name": "Death of King Jezal I",
+      "t0": 430,
+      "t1": 440,
+      "segment": "age-of-madness",
+      "region": "union",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-6"
+      ],
+      "eventId": "fl-jezal-death",
+      "books": [
+        "A Little Hatred"
+      ]
+    },
+    {
+      "id": "sess-fl-stoffenbeck",
+      "name": "Battle of Stoffenbeck",
+      "t0": 451,
+      "t1": 461,
+      "segment": "age-of-madness",
+      "region": "union",
+      "members": [
+        "rb-5",
+        "rb-6"
+      ],
+      "eventId": "fl-stoffenbeck",
+      "books": [
+        "The Trouble with Peace"
+      ]
+    },
+    {
+      "id": "sess-fl-rikke-carleon",
+      "name": "Rikke Claims the North",
+      "t0": 462,
+      "t1": 472,
+      "segment": "age-of-madness",
+      "region": "north",
+      "members": [
+        "rb-4",
+        "rb-7"
+      ],
+      "eventId": "fl-rikke-carleon",
+      "books": [
+        "The Wisdom of Crowds"
+      ]
+    },
+    {
+      "id": "sess-fl-great-change",
+      "name": "Fall of Adua & The Burners",
+      "t0": 474,
+      "t1": 484,
+      "segment": "age-of-madness",
+      "region": "union",
+      "members": [
+        "rb-5",
+        "rb-6"
+      ],
+      "eventId": "fl-great-change",
+      "books": [
+        "The Wisdom of Crowds"
+      ]
+    },
+    {
+      "id": "sess-fl-weaver-orso",
+      "name": "Orso Hanged & Weaver Revealed",
+      "t0": 488,
+      "t1": 498,
+      "segment": "age-of-madness",
+      "region": "magi",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-5",
+        "rb-6",
+        "rb-7"
+      ],
+      "eventId": "fl-weaver-orso",
+      "books": [
+        "The Wisdom of Crowds"
+      ]
+    }
+  ],
+  "spans": [
+    {
+      "id": "sp-1",
+      "label": "Union Hegemony & Valint & Balk",
+      "track": "magi",
+      "t0": 45,
+      "t1": 490,
+      "kind": "reign",
+      "books": [
+        "The Blade Itself",
+        "Before They Are Hanged",
+        "Last Argument of Kings",
+        "The Wisdom of Crowds"
+      ],
+      "note": "1 AU – 606 AU — Six centuries of Bayaz steering the Union through kings, Closed Councils, and sovereign debt until Glokta's Great Change breaks the bank's grip."
+    },
+    {
+      "id": "sp-2",
+      "label": "First Gurkish War",
+      "track": "styria-far",
+      "t0": 108,
+      "t1": 130,
+      "kind": "war",
+      "books": [
+        "Sharp Ends"
+      ],
+      "note": "565 – 567 AU — Union and Gurkhul clash over Dagoska; Colonel Sand dan Glokta is captured at the Bridge of Ulrioch and tortured for two years."
+    },
+    {
+      "id": "sp-3",
+      "label": "Quest to the Edge of the World",
+      "track": "magi",
+      "t0": 228,
+      "t1": 265,
+      "kind": "voyage",
+      "books": [
+        "The Blade Itself",
+        "Before They Are Hanged"
+      ],
+      "note": "Autumn 575 – Summer 576 AU — Bayaz leads Logen, Jezal, Ferro, Quai, and Longfoot across the Old Empire to Shabulyan in search of the Seed."
+    },
+    {
+      "id": "sp-4",
+      "label": "Reign of King Jezal I",
+      "track": "union",
+      "t0": 278,
+      "t1": 435,
+      "kind": "reign",
+      "books": [
+        "A Little Hatred",
+        "The Trouble with Peace"
+      ],
+      "note": "576 AU – 605 AU — Bayaz installs Jezal dan Luthar as puppet monarch while Arch Lector Glokta manages the Union's brutal realpolitik for nearly thirty years."
+    },
+    {
+      "id": "sp-5",
+      "label": "Styrian Wars of Unification",
+      "track": "styria-far",
+      "t0": 314,
+      "t1": 418,
+      "kind": "war",
+      "books": [
+        "Best Served Cold",
+        "Red Country",
+        "Sharp Ends"
+      ],
+      "note": "580 AU – 604 AU — After Monza Murcatto breaks Orso's dynasty, Styria repels three catastrophic Union invasions under Shenkt's shadow protection."
+    },
+    {
+      "id": "sp-6",
+      "label": "The Great Change",
+      "track": "union",
+      "t0": 468,
+      "t1": 494,
+      "kind": "war",
+      "books": [
+        "The Wisdom of Crowds"
+      ],
+      "note": "Autumn – Winter 606 AU — Burners and Breakers overthrow the monarchy, execute nobles from the Tower of Chains, and are ultimately supplanted by Leo and Savine's junta."
+    }
+  ],
+  "events": [
+    {
+      "id": "fl-kanedias",
+      "name": "Fall of the Master Maker",
+      "t": 16,
+      "segment": "old-time",
+      "date": "Old Time (BU)",
+      "era": "old-time",
+      "track": "magi",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Last Argument of Kings"
+      ],
+      "note": "Betraying Juvens and Tolomei, Bayaz hurls Kanedias from his tower and seals the House of the Maker—igniting the millennial blood feud with Khalul."
+    },
+    {
+      "id": "fl-union-founded",
+      "name": "Founding of the Union",
+      "t": 54,
+      "segment": "old-time",
+      "date": "1 AU",
+      "era": "old-time",
+      "track": "union",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Backstory / Prologue"
+      ],
+      "note": "With Bayaz guiding from behind the throne, King Harod establishes Adua and the Union's calendar as a geopolitical counterweight to the Gurkish Empire."
+    },
+    {
+      "id": "fl-glokta-ulrioch",
+      "name": "Glokta Captured at Ulrioch",
+      "t": 112,
+      "segment": "pre-trilogy",
+      "date": "Spring 566 AU",
+      "era": "pre-trilogy",
+      "track": "styria-far",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Sharp Ends"
+      ],
+      "note": "In 'A Beautiful Bastard,' dashing cavalry hero Glokta refuses retreat, endures two years in Emperor Uthman's dungeons, and returns a crippled Inquisitor."
+    },
+    {
+      "id": "fl-made-monster",
+      "name": "Bethod Exiles Bloody-Nine",
+      "t": 150,
+      "segment": "pre-trilogy",
+      "date": "Summer 570 AU",
+      "era": "pre-trilogy",
+      "track": "north",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "Sharp Ends"
+      ],
+      "note": "In 'Made a Monster,' Logen's berserker brutality sabotages peace in the North, leading Bethod to cast out Logen and his Named Men."
+    },
+    {
+      "id": "fl-fool-jobs",
+      "name": "Curnden Craw & Whirrun",
+      "t": 188,
+      "segment": "pre-trilogy",
+      "date": "Autumn 574 AU",
+      "era": "pre-trilogy",
+      "track": "north",
+      "kind": "milestone",
+      "books": [
+        "Sharp Ends"
+      ],
+      "note": "In 'The Fool Jobs,' Curnden Craw's crew encounters Whirrun wielding the Father of Swords on the eve of Bethod's war with the Union."
+    },
+    {
+      "id": "fl-contest-adua",
+      "name": "The Contest & Bayaz Returns",
+      "t": 210,
+      "segment": "first-law-trilogy",
+      "date": "Spring 575 AU",
+      "era": "first-law-trilogy",
+      "track": "union",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "The Blade Itself"
+      ],
+      "note": "After centuries away, Bayaz walks into Adua's Agriont with Logen Ninefingers, secretly rigs Jezal's fencing victory, and tasks Glokta with the Mercers' Guild."
+    },
+    {
+      "id": "fl-makers-house",
+      "name": "House of the Maker Opened",
+      "t": 222,
+      "segment": "first-law-trilogy",
+      "date": "Autumn 575 AU",
+      "era": "first-law-trilogy",
+      "track": "magi",
+      "kind": "divergence",
+      "books": [
+        "The Blade Itself"
+      ],
+      "note": "Unlocking the Maker's House for Logen and Jezal before a Gurkish assassin strikes, Bayaz recruits demon-blooded Ferro Maljinn and sails west for the Seed."
+    },
+    {
+      "id": "fl-dagoska-siege",
+      "name": "Siege & Fall of Dagoska",
+      "t": 236,
+      "segment": "first-law-trilogy",
+      "date": "Winter 575 – 576 AU",
+      "era": "first-law-trilogy",
+      "track": "styria-far",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Before They Are Hanged"
+      ],
+      "note": "With Valint & Balk gold and Nicomo Cosca's mercenaries, Glokta delays the Gurkish juggernaut through a brutal winter before escaping ahead of Mamun's storming."
+    },
+    {
+      "id": "fl-angland-hell",
+      "name": "Angland Rout & Dagoska Hell",
+      "t": 245,
+      "segment": "first-law-trilogy",
+      "date": "Spring 576 AU",
+      "era": "first-law-trilogy",
+      "track": "north",
+      "kind": "battle",
+      "books": [
+        "Before They Are Hanged"
+      ],
+      "note": "After Bethod destroys Crown Prince Ladisla's vanity army in Angland, Collem West takes command beside the Dogman's scouts while Temple flees burning Dagoska (mirrored in Sharp Ends)."
+    },
+    {
+      "id": "fl-shabulyan",
+      "name": "Empty Ruins of Shabulyan",
+      "t": 255,
+      "segment": "first-law-trilogy",
+      "date": "Spring 576 AU",
+      "era": "first-law-trilogy",
+      "track": "magi",
+      "kind": "revelation",
+      "books": [
+        "Before They Are Hanged"
+      ],
+      "note": "Crossing the ruined Old Empire through Aulcus, Bayaz discovers Shabulyan holds nothing—confirming Kanedias hid the Seed back inside Adua's House of the Maker."
+    },
+    {
+      "id": "fl-high-places",
+      "name": "Duel of Logen & Fenris",
+      "t": 272,
+      "segment": "first-law-trilogy",
+      "date": "Autumn 576 AU",
+      "era": "first-law-trilogy",
+      "track": "north",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Last Argument of Kings"
+      ],
+      "note": "With West's Union army and the Dogman's crew disabling Caurib's runes, Logen slays Fenris the Feared and Bethod—before Black Dow betrays him out a window."
+    },
+    {
+      "id": "fl-battle-adua",
+      "name": "Battle of Adua & The Seed",
+      "t": 290,
+      "segment": "first-law-trilogy",
+      "date": "Winter 576 – 577 AU",
+      "era": "first-law-trilogy",
+      "track": "magi",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Last Argument of Kings"
+      ],
+      "note": "Using Ferro to touch the Other Side, Bayaz obliterates Khalul's Eaters at the cost of half Adua, cements Jezal as puppet king, and names Glokta Arch Lector."
+    },
+    {
+      "id": "fl-monza-betrayal",
+      "name": "Orso Betrays Monza Murcatto",
+      "t": 308,
+      "segment": "great-leveller",
+      "date": "Spring 579 AU",
+      "era": "great-leveller",
+      "track": "styria-far",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "Best Served Cold"
+      ],
+      "note": "Fearing the popularity of his general 'the Snake of Talins,' Orso ambushes the Murcatto siblings; broken and healed by Shenkt, Monza assembles a seven-man vengeance crew."
+    },
+    {
+      "id": "fl-cardottis-fire",
+      "name": "Fire at Cardotti's House",
+      "t": 317,
+      "segment": "great-leveller",
+      "date": "Autumn 579 AU",
+      "era": "great-leveller",
+      "track": "styria-far",
+      "kind": "battle",
+      "books": [
+        "Best Served Cold"
+      ],
+      "note": "An assassination gone catastrophic guts Sipani's famed House of Leisure, leading to Shivers's torture and burning out his eye—transforming him into a ruthless killer."
+    },
+    {
+      "id": "fl-talins-monza",
+      "name": "Monza Seizes Styria",
+      "t": 327,
+      "segment": "great-leveller",
+      "date": "Spring 580 AU",
+      "era": "great-leveller",
+      "track": "styria-far",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Best Served Cold"
+      ],
+      "note": "Completing her bloody vendetta across Visserine and Ospria, Monza kills Grand Duke Orso and seizes Styria with Eater Shenkt's aid, expelling Bayaz's bank."
+    },
+    {
+      "id": "fl-heroes-day1",
+      "name": "First Day at the Heroes",
+      "t": 345,
+      "segment": "great-leveller",
+      "date": "Autumn 584 AU",
+      "era": "great-leveller",
+      "track": "north",
+      "kind": "battle",
+      "books": [
+        "The Heroes"
+      ],
+      "note": "King Jezal's generals march into Black Dow's trap beneath the standing stones; Bremer dan Gorst charges into blood-soaked fog while Calder schemes behind Dow's back."
+    },
+    {
+      "id": "fl-heroes-battle",
+      "name": "Shivers Slays Black Dow",
+      "t": 354,
+      "segment": "great-leveller",
+      "date": "Autumn 584 AU",
+      "era": "great-leveller",
+      "track": "north",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Heroes"
+      ],
+      "note": "Bayaz tests Union cannons and sacrifices thousands for a useless hill; Whirrun of Bligh falls, Shivers kills Black Dow in the circle, and Calder installs Scale as king."
+    },
+    {
+      "id": "fl-squaredeal-burn",
+      "name": "Squaredeal Burned & Pursuit",
+      "t": 374,
+      "segment": "great-leveller",
+      "date": "Summer 590 AU",
+      "era": "great-leveller",
+      "track": "styria-far",
+      "kind": "divergence",
+      "books": [
+        "Red Country"
+      ],
+      "note": "Returning to a torched homestead in the Far Country, outlaw Shy South and mild-mannered 'Lamb'—secretly Logen Ninefingers—join a gold-rush wagon train toward Crease."
+    },
+    {
+      "id": "fl-red-country",
+      "name": "Siege of Crease & Ashranc",
+      "t": 384,
+      "segment": "great-leveller",
+      "date": "Autumn 590 AU",
+      "era": "great-leveller",
+      "track": "styria-far",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Red Country"
+      ],
+      "note": "Rescuing Ro and Pit from the Dragon People, Logen's Bloody-Nine shatters Cosca's Inquisition-backed mercenaries; old enemy Shivers confronts Logen and chooses mercy."
+    },
+    {
+      "id": "fl-tough-times",
+      "name": "Heist Across Sipani",
+      "t": 394,
+      "segment": "great-leveller",
+      "date": "Spring 592 AU",
+      "era": "great-leveller",
+      "track": "styria-far",
+      "kind": "milestone",
+      "books": [
+        "Sharp Ends"
+      ],
+      "note": "In 'Tough Times All Over,' Carlot dan Eider and Shev's caper closes the standalone era as Styria prospers under Queen Monza and young Prince Jappo."
+    },
+    {
+      "id": "fl-valbeck-revolt",
+      "name": "Valbeck Breakers Uprising",
+      "t": 412,
+      "segment": "age-of-madness",
+      "date": "Summer 605 AU",
+      "era": "age-of-madness",
+      "track": "union",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "A Little Hatred"
+      ],
+      "note": "Factory misery ignites the Breakers' revolt under Risinau; Savine barely survives with Gunnar Broad while Crown Prince Orso sends troops to crush the rising."
+    },
+    {
+      "id": "fl-stour-uffrith",
+      "name": "Leo vs. Stour at Uffrith",
+      "t": 424,
+      "segment": "age-of-madness",
+      "date": "Autumn 605 AU",
+      "era": "age-of-madness",
+      "track": "north",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "A Little Hatred"
+      ],
+      "note": "Calder's ruthless son Stour Nightfall storms Angland; reckless Young Lion Leo dan Brock defeats Stour in the Circle just as Dogman's daughter Rikke manifests the Long Eye."
+    },
+    {
+      "id": "fl-jezal-death",
+      "name": "Death of King Jezal I",
+      "t": 435,
+      "segment": "age-of-madness",
+      "date": "Winter 605 AU",
+      "era": "age-of-madness",
+      "track": "union",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "A Little Hatred"
+      ],
+      "note": "Found dead in his bed on the eve of crisis, Jezal leaves a bankrupt, smoldering realm to his cynical son Orso while Bayaz circles Adua."
+    },
+    {
+      "id": "fl-treason-pact",
+      "name": "Leo & Savine's Treason Pact",
+      "t": 445,
+      "segment": "age-of-madness",
+      "date": "Spring 606 AU",
+      "era": "age-of-madness",
+      "track": "union",
+      "kind": "divergence",
+      "books": [
+        "The Trouble with Peace"
+      ],
+      "note": "Horrified to learn Orso is her half-brother, Savine weds Leo dan Brock and joins Lord Isher's Open Council conspiracy while Rikke seeks Caurib's counsel up north."
+    },
+    {
+      "id": "fl-stoffenbeck",
+      "name": "Battle of Stoffenbeck",
+      "t": 456,
+      "segment": "age-of-madness",
+      "date": "Autumn 606 AU",
+      "era": "age-of-madness",
+      "track": "union",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Trouble with Peace"
+      ],
+      "note": "Lured into treason by Savine and Isher, Leo loses a leg and an arm at Stoffenbeck; Orso spares his life, setting up the vengeance that destroys the crown."
+    },
+    {
+      "id": "fl-rikke-carleon",
+      "name": "Rikke Claims the North",
+      "t": 467,
+      "segment": "age-of-madness",
+      "date": "Autumn 606 AU",
+      "era": "age-of-madness",
+      "track": "north",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "The Wisdom of Crowds"
+      ],
+      "note": "Gouging out her own Long Eye to break Bayaz's shadow over her visions, Rikke seizes Carleon, allies with Shivers and Isern, and crowns herself ruler of the North."
+    },
+    {
+      "id": "fl-great-change",
+      "name": "Fall of Adua & The Burners",
+      "t": 479,
+      "segment": "age-of-madness",
+      "date": "Autumn 606 AU",
+      "era": "age-of-madness",
+      "track": "union",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "The Wisdom of Crowds"
+      ],
+      "note": "Burners and Breakers seize Adua, imprison King Orso, and hurl aristocrats from the Tower of Chains before Leo dan Brock marches his Angland veterans into the capital."
+    },
+    {
+      "id": "fl-weaver-orso",
+      "name": "Orso Hanged & Weaver Revealed",
+      "t": 493,
+      "segment": "age-of-madness",
+      "date": "Winter 606 AU",
+      "era": "age-of-madness",
+      "track": "magi",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "The Wisdom of Crowds"
+      ],
+      "note": "Glokta confesses to Savine that he funded the Weaver to burn Valint & Balk out of Adua; Leo executes Orso and seizes the Regency while Bayaz plots from afar with Calder's son."
+    }
+  ],
+  "links": [
+    {
+      "from": "fl-kanedias",
+      "to": "fl-battle-adua",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Seed & Eaters",
+      "shortLabel": "Seed & Eaters",
+      "books": [
+        "Last Argument of Kings"
+      ],
+      "note": "Bayaz's murder of Kanedias and theft of the Seed directly fuel the ancient war with Khalul that climaxes in Adua."
+    },
+    {
+      "from": "fl-glokta-ulrioch",
+      "to": "fl-dagoska-siege",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Return to Dagoska",
+      "shortLabel": "Return to Dagoska",
+      "books": [
+        "Sharp Ends",
+        "Before They Are Hanged"
+      ],
+      "note": "Ten years after his capture in the First Gurkish War, Glokta returns as Superior to defend Dagoska against the same empire."
+    },
+    {
+      "from": "fl-made-monster",
+      "to": "fl-high-places",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Bethod Feud",
+      "shortLabel": "Bethod Feud",
+      "books": [
+        "Sharp Ends",
+        "Last Argument of Kings"
+      ],
+      "note": "Logen's bloody breach with Bethod in 570 AU culminates six years later when Logen slays Bethod in Carleon."
+    },
+    {
+      "from": "fl-battle-adua",
+      "to": "fl-weaver-orso",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "30-Year Plot",
+      "shortLabel": "30-Year Plot",
+      "books": [
+        "Last Argument of Kings",
+        "The Wisdom of Crowds"
+      ],
+      "note": "Named Arch Lector after Bayaz's triumph in 577 AU, Glokta spends three decades secretly engineering the Great Change to break Bayaz's bank."
+    },
+    {
+      "from": "fl-talins-monza",
+      "to": "fl-heroes-battle",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Shivers Returns",
+      "shortLabel": "Shivers Returns",
+      "books": [
+        "Best Served Cold",
+        "The Heroes"
+      ],
+      "note": "Maimed and hardened in Styria during Monza's vendetta, Caul Shivers returns north as Black Dow's feared enforcer."
+    },
+    {
+      "from": "fl-high-places",
+      "to": "fl-red-country",
+      "kind": "hibernation",
+      "certainty": "canonical",
+      "label": "14 Yrs as Lamb",
+      "shortLabel": "14 Yrs as Lamb",
+      "books": [
+        "Last Argument of Kings",
+        "Red Country"
+      ],
+      "note": "Presumed dead after jumping from Carleon's tower, Logen hides fourteen years in the Far Country before violence finds him again."
+    },
+    {
+      "from": "fl-jezal-death",
+      "to": "fl-stoffenbeck",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Succession Crisis",
+      "shortLabel": "Succession Crisis",
+      "books": [
+        "A Little Hatred",
+        "The Trouble with Peace"
+      ],
+      "note": "Jezal's death hands a bankrupt Union to Orso, prompting Leo dan Brock and Savine's open rebellion."
+    },
+    {
+      "from": "fl-stoffenbeck",
+      "to": "fl-great-change",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Power Vacuum",
+      "shortLabel": "Power Vacuum",
+      "books": [
+        "The Trouble with Peace",
+        "The Wisdom of Crowds"
+      ],
+      "note": "Civil war at Stoffenbeck exhausts royal authority just as the Burners ignite the Great Change across Adua."
+    }
   ]
 }

@@ -1,9 +1,18 @@
 {
   "chart": "genealogy",
   "cartouche": [
-    240,
-    42
+    256,
+    36
   ],
+  "sources": [
+    "https://firstlaw.fandom.com/wiki/Euz",
+    "https://firstlaw.fandom.com/wiki/Jezal_dan_Luthar",
+    "https://firstlaw.fandom.com/wiki/Savine_dan_Glokta",
+    "https://firstlaw.fandom.com/wiki/Orso_dan_Luthar",
+    "https://firstlaw.fandom.com/wiki/Finree_dan_Brock",
+    "https://firstlaw.fandom.com/wiki/Jappo_mon_Rogont"
+  ],
+  "note": "Spanning three trilogies and thirty years of Union, Northern, and Styrian history—anchored in the mythic Old Time of Euz and his four sons—The First Law uses generational succession as a razor-sharp vehicle for grimdark irony. Virtually every major power-broker in The Age of Madness is the child or protégé of an original-trilogy figure, riddled with manufactured royal pedigrees (Bayaz purchasing Jezal dan Luthar as…",
   "houses": [
     {
       "id": "old-time",
@@ -44,58 +53,34 @@
   ],
   "bands": [
     {
-      "id": "gen-1",
-      "label": "Tier 1",
+      "id": "union-houses",
+      "label": "The Union · Houses Luthar, Glokta, Brock & Kroy",
       "left": 24,
-      "right": 1376,
-      "top": 76,
-      "bottom": 148,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-2",
-      "label": "Tier 2",
-      "left": 24,
-      "right": 1376,
-      "top": 216.4,
-      "bottom": 304.4,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-3",
-      "label": "Tier 3",
-      "left": 24,
-      "right": 1376,
-      "top": 372.8,
-      "bottom": 460.8,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-4",
-      "label": "Tier 4",
-      "left": 24,
-      "right": 1376,
-      "top": 529.2,
-      "bottom": 617.2,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-5",
-      "label": "Tier 5",
-      "left": 24,
-      "right": 1376,
-      "top": 685.6,
-      "bottom": 773.6,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-6",
-      "label": "Tier 6",
-      "left": 24,
-      "right": 1376,
-      "top": 842,
+      "right": 678,
+      "top": 72,
       "bottom": 912,
-      "kind": "generation"
+      "kind": "house",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "north-styria",
+      "label": "The North & Styria · Bethod, Dogman & Murcatto",
+      "left": 700,
+      "right": 1066,
+      "top": 72,
+      "bottom": 912,
+      "kind": "realm",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "old-time",
+      "label": "The Old Time · Euz & His Sons",
+      "left": 1088,
+      "right": 1376,
+      "top": 72,
+      "bottom": 912,
+      "kind": "world",
+      "tint": "#b57d18"
     }
   ],
   "nodes": [
@@ -104,204 +89,90 @@
       "name": "Euz",
       "kind": "god",
       "house": "old-time",
-      "dates": "Old Time",
-      "epithet": "The Almighty /…",
+      "epithet": "The Almighty / Devil-Blood",
       "era": "band-old-time",
       "status": "canonical",
       "major": true,
       "note": "Half-human, half-demon patriarch who sealed the Other Side, established the First and Second Laws, and divided his gifts among his sons.",
       "at": [
-        297.6,
-        104
-      ],
-      "w": 99.4,
-      "h": 30
+        1232.1,
+        120
+      ]
     },
     {
       "id": "juvens",
       "name": "Juvens",
       "kind": "god",
       "house": "old-time",
-      "dates": "Old Time",
-      "epithet": "Founder of the Old…",
+      "epithet": "Founder of the Old Empire",
       "era": "band-old-time",
       "status": "canonical",
       "major": true,
       "note": "Eldest son of Euz; master of the twelve Magi; allegedly murdered by Kanedias—though Tolomei accuses Bayaz.",
       "at": [
-        239.7,
-        416.8
-      ],
-      "w": 111.5,
-      "h": 30
+        1290,
+        374
+      ]
     },
     {
       "id": "kanedias",
       "name": "Kanedias",
       "kind": "god",
       "house": "old-time",
-      "dates": "Old Time",
       "epithet": "The Master Maker",
       "era": "band-old-time",
       "status": "canonical",
       "major": true,
       "note": "Son of Euz who built the House of the Maker in Adua and forged the Divider and Seed; slain in battle with Bayaz.",
       "at": [
-        381.9,
-        416.8
-      ],
-      "w": 104.9,
-      "h": 30
+        1161,
+        374
+      ]
     },
     {
       "id": "bedesh",
       "name": "Bedesh",
       "kind": "god",
       "house": "old-time",
-      "dates": "Old Time",
       "epithet": "Spirit-Talker",
       "era": "band-old-time",
       "status": "canonical",
       "major": false,
       "note": "Third son of Euz gifted with speaking to spirits; largely erased from surviving records.",
       "at": [
-        514,
-        416.8
-      ],
-      "w": 91.2,
-      "h": 30
+        1168.9,
+        628
+      ]
     },
     {
       "id": "glustrod",
       "name": "Glustrod",
       "kind": "god",
       "house": "old-time",
-      "dates": "Old Time",
       "epithet": "The Ruiner of Aulcus",
       "era": "band-old-time",
       "status": "canonical",
       "major": false,
       "note": "Youngest son of Euz denied a magical gift; broke both Laws and unleashed the Seed, turning Aulcus to ash.",
       "at": [
-        651,
-        416.8
-      ],
-      "w": 114.9,
-      "h": 30
+        1288.1,
+        628
+      ]
     },
     {
       "id": "tolomei",
       "name": "Tolomei",
       "kind": "person",
       "house": "old-time",
-      "dates": "Old Time–",
       "epithet": "Daughter of the Maker",
       "era": "band-magi",
       "status": "canonical",
       "major": true,
       "note": "Kanedias's daughter and Bayaz's former lover; pushed from the Maker's Tower by Bayaz, resurrected by the Seed, and trapped in the House.",
       "at": [
-        578.7,
-        729.6
-      ],
-      "w": 121.2,
-      "h": 30
-    },
-    {
-      "id": "bayaz",
-      "name": "Bayaz",
-      "kind": "person",
-      "house": "old-time",
-      "dates": "Old Time–",
-      "epithet": "First of the Magi",
-      "aliases": [
-        "Master Bayaz"
-      ],
-      "era": "band-magi",
-      "status": "canonical",
-      "major": true,
-      "note": "Apprentice of Juvens and Kanedias; founder of the Union and Valint & Balk; puppetmaster behind kings and wars.",
-      "at": [
-        170,
-        104
-      ],
-      "w": 105.1,
-      "h": 30
-    },
-    {
-      "id": "khalul",
-      "name": "Khalul",
-      "kind": "person",
-      "house": "old-time",
-      "dates": "Old Time–",
-      "epithet": "Prophet of Gurkhul",
-      "era": "band-magi",
-      "status": "canonical",
-      "major": true,
-      "note": "Second apprentice of Juvens; broke the Second Law to create the Hundred Words (Eaters) against Bayaz.",
-      "at": [
-        428.5,
-        104
-      ],
-      "w": 111.5,
-      "h": 30
-    },
-    {
-      "id": "yulwei",
-      "name": "Yulwei",
-      "kind": "person",
-      "house": "old-time",
-      "dates": "Old Time–",
-      "epithet": "Magi of the South",
-      "era": "band-magi",
-      "status": "canonical",
-      "major": false,
-      "note": "Apprentice of Juvens who brought Ferro Maljinn to Adua; locked inside the House of the Maker with Tolomei.",
-      "at": [
-        847.8,
-        104
-      ],
-      "w": 108,
-      "h": 30
-    },
-    {
-      "id": "sulfur",
-      "name": "Yoru Sulfur",
-      "kind": "person",
-      "house": "old-time",
-      "dates": "Unknown–606 AU",
-      "epithet": "Bayaz's Eater Apprentice",
-      "era": "band-magi",
-      "status": "canonical",
-      "major": true,
-      "note": "Shape-shifting Eater and Valint & Balk fixer serving Bayaz until torn apart by Zuri/Ishri's Eaters in Adua.",
-      "at": [
-        573.2,
-        104
-      ],
-      "w": 127,
-      "h": 30
-    },
-    {
-      "id": "shenkt",
-      "name": "Shenkt",
-      "kind": "person",
-      "house": "styria-frontier",
-      "dates": "Old Union–",
-      "epithet": "The King-Killer of…",
-      "aliases": [
-        "Casamir dan Shenkt"
-      ],
-      "era": "band-magi",
-      "status": "canonical",
-      "major": true,
-      "note": "Former King Casamir and rebel Eater apprentice of Bayaz; protects Monza Murcatto's Styria to thwart Bayaz.",
-      "at": [
-        948.7,
-        260.4
-      ],
-      "w": 115.9,
-      "h": 30
+        1232,
+        882
+      ]
     },
     {
       "id": "guslav",
@@ -315,93 +186,60 @@
       "major": false,
       "note": "Falsely claimed by Bayaz to be Jezal dan Luthar's biological father to justify Jezal's election.",
       "at": [
-        986.4,
-        104
-      ],
-      "w": 118.3,
-      "h": 30
+        257.3,
+        120
+      ]
     },
     {
       "id": "jezal",
       "name": "Jezal dan Luthar",
       "kind": "person",
       "house": "union-crown",
-      "dates": "552–605 AU",
       "epithet": "King Jezal I",
       "era": "band-first-law",
       "status": "canonical",
       "major": true,
       "note": "Actually a bought common bastard raised by Lord Luthar; Bayaz's puppet king; secret biological father of Savine dan Glokta.",
       "at": [
-        791.1,
-        416.8
-      ],
-      "w": 97.3,
-      "h": 30
+        288.4,
+        310.5
+      ]
     },
     {
       "id": "grand-duke-orso",
       "name": "Grand Duke Orso",
       "kind": "person",
       "house": "styria-frontier",
-      "dates": "c. 520–580 AU",
       "epithet": "Grand Duke of Talins",
       "era": "band-first-law",
       "status": "canonical",
       "major": false,
       "note": "Styrian magnate backed by Bayaz; father of Queen Terez; betrayed Monza Murcatto and died in Best Served Cold.",
       "at": [
-        1103.6,
-        260.4
-      ],
-      "w": 132,
-      "h": 30
+        767.1,
+        120
+      ]
     },
     {
       "id": "terez",
       "name": "Queen Terez",
       "kind": "person",
       "house": "union-crown",
-      "dates": "558–606 AU",
       "epithet": "Queen of the Union",
       "era": "band-first-law",
       "status": "canonical",
       "major": false,
       "note": "Daughter of Grand Duke Orso forced into loveless marriage with Jezal; mother of Crown Prince Orso.",
       "at": [
-        932.6,
-        416.8
-      ],
-      "w": 117.6,
-      "h": 30
-    },
-    {
-      "id": "collem-west",
-      "name": "Collem West",
-      "kind": "person",
-      "house": "glokta-west",
-      "dates": "545–577 AU",
-      "epithet": "Lord Marshal West",
-      "aliases": [
-        "Furious"
-      ],
-      "era": "band-first-law",
-      "status": "canonical",
-      "major": true,
-      "note": "Common-born hero of the Northern War; elder brother of Ardee West; died of Seed-sickness after Adua.",
-      "at": [
-        1128.6,
-        104
-      ],
-      "w": 115.2,
-      "h": 30
+        172.6,
+        310.5
+      ]
     },
     {
       "id": "ardee",
       "name": "Ardee West",
       "kind": "person",
       "house": "glokta-west",
-      "dates": "551 AU–",
       "epithet": "Lady Glokta",
       "aliases": [
         "Ardee dan Glokta"
@@ -411,18 +249,15 @@
       "major": true,
       "note": "Pregnant with Jezal's child at the end of Last Argument of Kings; wed Glokta to shield Savine.",
       "at": [
-        1067.9,
-        416.8
-      ],
-      "w": 85.2,
-      "h": 30
+        402.8,
+        310.5
+      ]
     },
     {
       "id": "glokta",
       "name": "Sand dan Glokta",
       "kind": "person",
       "house": "glokta-west",
-      "dates": "540 AU–",
       "epithet": "Arch Lector & The Weaver",
       "aliases": [
         "The Weaver"
@@ -432,11 +267,9 @@
       "major": true,
       "note": "Crippled war hero turned torturer, Arch Lector, and secret architect of the Great Change to break Bayaz's grip.",
       "at": [
-        1208.3,
-        416.8
-      ],
-      "w": 127.5,
-      "h": 30
+        518.8,
+        310.5
+      ]
     },
     {
       "id": "kroy",
@@ -444,24 +277,21 @@
       "kind": "person",
       "house": "brock-kroy",
       "dates": "c. 520–590s AU",
-      "epithet": "Lord Marshal of the…",
+      "epithet": "Lord Marshal of the Union",
       "era": "band-first-law",
       "status": "canonical",
       "major": false,
       "note": "Rigid Union commander in the Northern War and The Heroes; father of Finree dan Brock.",
       "at": [
-        1275.1,
-        104
-      ],
-      "w": 127,
-      "h": 30
+        429.2,
+        120
+      ]
     },
     {
       "id": "finree",
       "name": "Finree dan Brock",
       "kind": "person",
       "house": "brock-kroy",
-      "dates": "559 AU–",
       "epithet": "Lady Governor of Angland",
       "aliases": [
         "Finree dan Kroy"
@@ -471,18 +301,15 @@
       "major": true,
       "note": "Ambitious daughter of Marshal Kroy; wed Harod dan Brock; mother of Leo dan Brock.",
       "at": [
-        994,
-        573.2
-      ],
-      "w": 127.2,
-      "h": 30
+        288,
+        501
+      ]
     },
     {
       "id": "harod-brock",
       "name": "Harod dan Brock",
       "kind": "person",
       "house": "brock-kroy",
-      "dates": "c. 556–605 AU",
       "epithet": "Lord Governor of Angland",
       "aliases": [
         "Hal dan Brock"
@@ -492,90 +319,75 @@
       "major": false,
       "note": "Son of disgraced rebel Lord Brock; wed Finree and fathered Leo dan Brock.",
       "at": [
-        1163.7,
-        573.2
-      ],
-      "w": 144.1,
-      "h": 30
+        414.9,
+        501
+      ]
     },
     {
       "id": "bethod",
       "name": "Bethod",
       "kind": "person",
       "house": "north",
-      "dates": "c. 525–576 AU",
       "epithet": "King of the Northmen",
       "era": "band-first-law",
       "status": "canonical",
       "major": true,
       "note": "Unified the North with Logen's early help; slain by Logen Ninefingers at Carleon.",
       "at": [
-        187.9,
-        260.4
-      ],
-      "w": 130,
-      "h": 30
+        888.9,
+        120
+      ]
     },
     {
       "id": "scale",
       "name": "Scale Ironhand",
       "kind": "person",
       "house": "north",
-      "dates": "c. 552–605 AU",
       "epithet": "King of the North",
       "era": "band-first-law",
       "status": "canonical",
       "major": false,
       "note": "Bethod's elder son; ruled the North while brother Calder pulled strings; slain by Stour Nightfall.",
       "at": [
-        419.9,
-        573.2
-      ],
-      "w": 118.3,
-      "h": 30
+        941.4,
+        501
+      ]
     },
     {
       "id": "calder",
       "name": "Prince Calder",
       "kind": "person",
       "house": "north",
-      "dates": "c. 556–606 AU",
       "epithet": "Black Calder",
       "era": "band-first-law",
       "status": "canonical",
       "major": true,
       "note": "Bethod's scheming younger son; Bayaz's northern proxy; father of Stour Nightfall and secret younger son Cleftlip.",
       "at": [
-        273.5,
-        573.2
-      ],
-      "w": 106.4,
-      "h": 30
+        825.5,
+        501
+      ]
     },
     {
       "id": "dogman",
       "name": "The Dogman",
       "kind": "person",
       "house": "north",
-      "dates": "c. 542–605 AU",
       "epithet": "Lord of Uffrith",
       "era": "band-first-law",
       "status": "canonical",
       "major": true,
       "note": "Loyal survivor of Logen's dozen who ruled the Protectorate of Uffrith and fathered Rikke.",
       "at": [
-        338.8,
-        260.4
-      ],
-      "w": 109.9,
-      "h": 30
+        1004.8,
+        120
+      ]
     },
     {
       "id": "monza",
       "name": "Monza Murcatto",
       "kind": "person",
       "house": "styria-frontier",
-      "dates": "550 AU–",
       "epithet": "The Snake of Talins",
       "aliases": [
         "Grand Duchess Monza"
@@ -585,86 +397,39 @@
       "major": true,
       "note": "Mercenary general who avenged her brother Benna, overthrew Orso, and built independent Styria.",
       "at": [
-        643.3,
-        260.4
-      ],
-      "w": 110.5,
-      "h": 30
+        876.5,
+        310.5
+      ]
     },
     {
       "id": "rogont",
       "name": "Rogont",
       "kind": "person",
       "house": "styria-frontier",
-      "dates": "c. 545–580 AU",
       "epithet": "Grand Duke of Ospria",
       "era": "band-first-law",
       "status": "canonical",
       "major": false,
       "note": "Legal husband/consort of Monza and official father of Jappo; poisoned by Morveer.",
       "at": [
-        1266.8,
-        260.4
-      ],
-      "w": 132.6,
-      "h": 30
+        760.2,
+        310.5
+      ]
     },
     {
       "id": "shivers",
       "name": "Caul Shivers",
       "kind": "person",
       "house": "styria-frontier",
-      "dates": "c. 554 AU–",
-      "epithet": "The Most Feared Man in…",
+      "epithet": "Most Feared Man in the North",
       "era": "band-first-law",
       "status": "canonical",
       "major": true,
       "note": "Lover of Monza in Best Served Cold (strongly implied biological father of Jappo); later becomes Rikke's sworn protector.",
       "at": [
-        490.9,
-        260.4
-      ],
-      "w": 132.5,
-      "h": 30
-    },
-    {
-      "id": "logen",
-      "name": "Logen Ninefingers",
-      "kind": "person",
-      "house": "styria-frontier",
-      "dates": "c. 540 AU–",
-      "epithet": "The Bloody-Nine / Lamb",
-      "aliases": [
-        "Lamb"
-      ],
-      "era": "band-first-law",
-      "status": "canonical",
-      "major": true,
-      "note": "Cursed berserker who fled the North to the Far Country, becoming adoptive stepfather to Shy South, Pit, and Ro.",
-      "at": [
-        794.7,
-        260.4
-      ],
-      "w": 130.4,
-      "h": 30
-    },
-    {
-      "id": "shy-south",
-      "name": "Shy South",
-      "kind": "person",
-      "house": "styria-frontier",
-      "dates": "c. 568 AU–",
-      "epithet": "Outlaw of the Far…",
-      "era": "band-first-law",
-      "status": "canonical",
-      "major": false,
-      "note": "Raised by 'Lamb' (Logen Ninefingers) after her mother's death; rides across the Far Country to rescue her younger siblings.",
-      "at": [
-        839.9,
-        573.2
-      ],
-      "w": 113,
-      "h": 30
+        994.3,
+        310.5
+      ]
     },
     {
       "id": "orso-luthar",
@@ -678,19 +443,17 @@
       "major": true,
       "note": "Son of Jezal and Terez; unwittingly loved his half-sister Savine; deposed and hanged by Leo dan Brock.",
       "at": [
-        720.5,
-        729.6
-      ],
-      "w": 94.4,
-      "h": 30
+        206.4,
+        691.5
+      ]
     },
     {
       "id": "savine",
       "name": "Savine dan Glokta",
       "kind": "person",
       "house": "glokta-west",
-      "dates": "577 AU–",
-      "epithet": "Queen & Regent of the…",
+      "dates": "577 AU",
+      "epithet": "Queen & Regent of the Union",
       "aliases": [
         "Savine dan Brock"
       ],
@@ -699,36 +462,31 @@
       "major": true,
       "note": "Secret biological daughter of Jezal and Ardee raised by Glokta; industrial magnate who weds Leo dan Brock.",
       "at": [
-        862.1,
-        729.6
-      ],
-      "w": 120.8,
-      "h": 30
+        350.6,
+        691.5
+      ]
     },
     {
       "id": "leo",
       "name": "Leo dan Brock",
       "kind": "person",
       "house": "brock-kroy",
-      "dates": "585 AU–",
-      "epithet": "The Young Lion / Lord…",
+      "dates": "585 AU",
+      "epithet": "The Young Lion",
       "era": "band-madness",
       "status": "canonical",
       "major": true,
       "note": "Son of Finree and Harod; maimed at Stoffenbeck; seizes Adua's Closed Council with Savine.",
       "at": [
-        1016.5,
-        729.6
-      ],
-      "w": 120.1,
-      "h": 30
+        495.2,
+        691.5
+      ]
     },
     {
       "id": "rikke",
       "name": "Rikke",
       "kind": "person",
       "house": "north",
-      "dates": "586 AU–",
       "epithet": "Queen of the North",
       "aliases": [
         "The Long Eye"
@@ -738,11 +496,9 @@
       "major": true,
       "note": "Daughter of the Dogman gifted with prophetic sight; defeats Stour Nightfall and Calder to unite the North.",
       "at": [
-        565.8,
-        573.2
-      ],
-      "w": 105.6,
-      "h": 30
+        810.4,
+        691.5
+      ]
     },
     {
       "id": "stour",
@@ -756,68 +512,40 @@
       "major": true,
       "note": "Brutal son of Black Calder and grandson of Bethod; defeated by Leo and killed by Rikke's faction.",
       "at": [
-        431.8,
-        729.6
-      ],
-      "w": 104.6,
-      "h": 30
+        883,
+        882
+      ]
     },
     {
       "id": "jappo",
       "name": "Jappo mon Rogont",
       "kind": "person",
       "house": "styria-frontier",
-      "dates": "580 AU–",
       "epithet": "King of Styria",
       "era": "band-madness",
       "status": "inferred",
       "major": true,
       "note": "Monza's son; officially Grand Duke Rogont's heir, but his northern build and pale gaze strongly imply Caul Shivers is his biological father.",
       "at": [
-        701,
-        573.2
-      ],
-      "w": 96.8,
-      "h": 30
-    },
-    {
-      "id": "hildi",
-      "name": "Hildi dan Valint",
-      "kind": "person",
-      "house": "old-time",
-      "dates": "c. 592 AU–",
-      "epithet": "Orso's Squire /…",
-      "aliases": [
-        "Hildi"
-      ],
-      "era": "band-madness",
-      "status": "canonical",
-      "major": false,
-      "note": "Fiercely loyal attendant of King Orso; recruited by Bayaz in the epilogue to avenge Orso against Leo and Savine.",
-      "at": [
-        715.3,
-        104
-      ],
-      "w": 106.3,
-      "h": 30
+        939.6,
+        691.5
+      ]
     },
     {
       "id": "brock-twins",
       "name": "Harod & Ardee dan Brock",
       "kind": "lineage",
       "house": "brock-kroy",
-      "dates": "606 AU–",
+      "dates": "606 AU",
       "epithet": "Royal Twins of the Union",
       "era": "band-heirs",
       "status": "canonical",
       "major": false,
       "note": "Children of Savine and Leo; carry Jezal's secret royal bloodline onto the Union throne via Harod's crown.",
       "at": [
-        728,
-        886
-      ],
-      "w": 124.9,
-      "h": 30
+        351,
+        882
+      ]
     }
   ],
   "unions": [
@@ -827,16 +555,17 @@
         "terez"
       ],
       "at": [
-        861.9,
-        416.8
+        225.9,
+        310.5
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "577–605 AU",
-      "label": "Arranged Union–Talins…",
+      "label": "Arranged Union–Talins",
       "children": [
         "orso-luthar"
-      ]
+      ],
+      "busY": 492
     },
     {
       "partners": [
@@ -844,16 +573,17 @@
         "ardee"
       ],
       "at": [
-        929.5,
-        416.8
+        350.8,
+        310.5
       ],
       "kind": "secret",
       "certainty": "canonical",
       "dates": "575–576 AU",
-      "label": "Secret affair before…",
+      "label": "Secret affair before",
       "children": [
         "savine"
-      ]
+      ],
+      "busY": 492
     },
     {
       "partners": [
@@ -861,13 +591,13 @@
         "ardee"
       ],
       "at": [
-        1138.1,
-        416.8
+        454.8,
+        310.5
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "577 AU–",
-      "label": "Protective political…"
+      "label": "Protective political"
     },
     {
       "partners": [
@@ -875,13 +605,13 @@
         "savine"
       ],
       "at": [
-        791.3,
-        729.6
+        268.2,
+        691.5
       ],
       "kind": "incest",
       "certainty": "canonical",
       "dates": "604–605 AU",
-      "label": "Unwitting half-sibling…"
+      "label": "Unwitting half-sibling"
     },
     {
       "partners": [
@@ -889,16 +619,17 @@
         "harod-brock"
       ],
       "at": [
-        1078.9,
-        573.2
+        351.8,
+        501
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "582–605 AU",
-      "label": "Kroy–Brock Angland…",
+      "label": "Kroy–Brock Angland",
       "children": [
         "leo"
-      ]
+      ],
+      "busY": 587.3
     },
     {
       "partners": [
@@ -906,16 +637,17 @@
         "leo"
       ],
       "at": [
-        939.3,
-        729.6
+        433,
+        691.5
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "605 AU–",
-      "label": "Glokta–Brock coup…",
+      "label": "Glokta–Brock coup",
       "children": [
         "brock-twins"
-      ]
+      ],
+      "busY": 778.3
     },
     {
       "partners": [
@@ -923,13 +655,13 @@
         "rogont"
       ],
       "at": [
-        955.1,
-        260.4
+        817.3,
+        310.5
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "579–580 AU",
-      "label": "Styrian political…"
+      "label": "Styrian political"
     },
     {
       "partners": [
@@ -937,16 +669,13 @@
         "shivers"
       ],
       "at": [
-        567.1,
-        260.4
+        930.7,
+        310.5
       ],
       "kind": "secret",
       "certainty": "canonical",
       "dates": "579 AU",
-      "label": "Best Served Cold…",
-      "children": [
-        "jappo"
-      ]
+      "label": "Best Served Cold"
     }
   ],
   "edges": [
@@ -972,7 +701,17 @@
       "kind": "divine",
       "certainty": "canonical",
       "label": "third son (Spirits)",
-      "note": "Received Spirit-speaking."
+      "note": "Received Spirit-speaking.",
+      "via": [
+        [
+          1232.1,
+          406
+        ],
+        [
+          1168.9,
+          406
+        ]
+      ]
     },
     {
       "from": "euz",
@@ -980,7 +719,17 @@
       "kind": "divine",
       "certainty": "canonical",
       "label": "youngest son (no gift)",
-      "note": "Broke the Laws."
+      "note": "Broke the Laws.",
+      "via": [
+        [
+          1232.1,
+          400
+        ],
+        [
+          1288.1,
+          400
+        ]
+      ]
     },
     {
       "from": "kanedias",
@@ -988,59 +737,17 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Maker's daughter."
-    },
-    {
-      "from": "juvens",
-      "to": "bayaz",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "First Apprentice",
-      "note": "Bayaz later studied under Kanedias too.",
-      "curve": -51.3
-    },
-    {
-      "from": "juvens",
-      "to": "khalul",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "Second Apprentice",
-      "note": "Became Bayaz's eternal rival.",
-      "curve": -58.5
-    },
-    {
-      "from": "juvens",
-      "to": "yulwei",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "Apprentice",
-      "note": "Peacemaker among the Magi.",
-      "curve": -84
-    },
-    {
-      "from": "bayaz",
-      "to": "sulfur",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "master & Eater apprentice",
-      "note": "Bayaz's covert enforcer.",
-      "curve": 64.5
-    },
-    {
-      "from": "bayaz",
-      "to": "shenkt",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "former master (estranged)",
-      "note": "Shenkt broke free to oppose Bayaz in Styria."
-    },
-    {
-      "from": "bayaz",
-      "to": "jezal",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "secretly purchased &…",
-      "note": "Bayaz bought infant Jezal and fabricated his royal descent."
+      "note": "Maker's daughter.",
+      "via": [
+        [
+          1110.4,
+          374
+        ],
+        [
+          1110.4,
+          882
+        ]
+      ]
     },
     {
       "from": "guslav",
@@ -1056,15 +763,17 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Styrian bride arranged by Bayaz."
-    },
-    {
-      "from": "jezal",
-      "to": "savine",
-      "kind": "secret-parent",
-      "certainty": "canonical",
-      "label": "secret biological father",
-      "note": "Conceived before Jezal's forced marriage to Terez."
+      "note": "Styrian bride arranged by Bayaz.",
+      "via": [
+        [
+          767.1,
+          94
+        ],
+        [
+          172.6,
+          94
+        ]
+      ]
     },
     {
       "from": "glokta",
@@ -1072,7 +781,25 @@
       "kind": "adoptive",
       "certainty": "canonical",
       "label": "legal & adoptive father",
-      "note": "Raised Savine as his daughter and heir."
+      "note": "Raised Savine as his daughter and heir.",
+      "via": [
+        [
+          518.8,
+          339.5
+        ],
+        [
+          357.8,
+          339.5
+        ],
+        [
+          357.8,
+          662.5
+        ],
+        [
+          350.6,
+          662.5
+        ]
+      ]
     },
     {
       "from": "kroy",
@@ -1080,7 +807,25 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Union military pedigree."
+      "note": "Union military pedigree.",
+      "via": [
+        [
+          429.2,
+          148
+        ],
+        [
+          350.9,
+          148
+        ],
+        [
+          350.9,
+          472
+        ],
+        [
+          288,
+          472
+        ]
+      ]
     },
     {
       "from": "bethod",
@@ -1088,7 +833,25 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Elder son."
+      "note": "Elder son.",
+      "via": [
+        [
+          888.9,
+          149
+        ],
+        [
+          930.7,
+          149
+        ],
+        [
+          930.7,
+          473
+        ],
+        [
+          941.4,
+          473
+        ]
+      ]
     },
     {
       "from": "bethod",
@@ -1096,7 +859,25 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Younger son."
+      "note": "Younger son.",
+      "via": [
+        [
+          888.9,
+          149
+        ],
+        [
+          817.3,
+          149
+        ],
+        [
+          817.3,
+          472
+        ],
+        [
+          825.5,
+          472
+        ]
+      ]
     },
     {
       "from": "calder",
@@ -1104,7 +885,25 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Grandson of Bethod."
+      "note": "Grandson of Bethod.",
+      "via": [
+        [
+          825.5,
+          530
+        ],
+        [
+          867,
+          530
+        ],
+        [
+          867,
+          853
+        ],
+        [
+          883,
+          853
+        ]
+      ]
     },
     {
       "from": "dogman",
@@ -1112,15 +911,25 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Rikke inherits Uffrith and unites the North."
-    },
-    {
-      "from": "shivers",
-      "to": "rikke",
-      "kind": "foster",
-      "certainty": "canonical",
-      "label": "sworn protector & mentor",
-      "note": "Guards Dogman's daughter through her rise."
+      "note": "Rikke inherits Uffrith and unites the North.",
+      "via": [
+        [
+          1004.8,
+          149
+        ],
+        [
+          708,
+          149
+        ],
+        [
+          708,
+          662.5
+        ],
+        [
+          810.4,
+          662.5
+        ]
+      ]
     },
     {
       "from": "rogont",
@@ -1128,41 +937,34 @@
       "kind": "parent",
       "certainty": "false-belief",
       "label": "official legal father",
-      "note": "Bears Rogont's name for political legitimacy."
+      "note": "Bears Rogont's name for political legitimacy.",
+      "via": [
+        [
+          760.2,
+          533
+        ],
+        [
+          939.6,
+          533
+        ]
+      ]
     },
     {
       "from": "shivers",
       "to": "jappo",
       "kind": "secret-parent",
-      "certainty": "inferred",
-      "label": "strongly implied…",
-      "note": "Abercrombie's physical descriptions and Steven Pacey's northern voice cues strongly indicate Shivers."
-    },
-    {
-      "from": "logen",
-      "to": "shy-south",
-      "kind": "foster",
       "certainty": "canonical",
-      "label": "stepfather (as Lamb)",
-      "note": "Raised Shy in the Far Country until Red Country."
-    },
-    {
-      "from": "bayaz",
-      "to": "hildi",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "new apprentice / weapon…",
-      "note": "Bayaz recruits Orso's grieving squire alongside Calder's hidden son Cleftlip at the end of The Wisdom of Crowds.",
-      "curve": 84
+      "label": "Best Served Cold",
+      "via": [
+        [
+          994.3,
+          527
+        ],
+        [
+          939.6,
+          527
+        ]
+      ]
     }
-  ],
-  "note": "Spanning three trilogies and thirty years of Union, Northern, and Styrian history—anchored in the mythic Old Time of Euz and his four sons—The First Law uses generational succession as a razor-sharp vehicle for grimdark irony. Virtually every major power-broker in The Age of Madness is the child or protégé of an original-trilogy figure, riddled with manufactured royal pedigrees (Bayaz purchasing Jezal dan Luthar as…",
-  "sources": [
-    "https://firstlaw.fandom.com/wiki/Euz",
-    "https://firstlaw.fandom.com/wiki/Jezal_dan_Luthar",
-    "https://firstlaw.fandom.com/wiki/Savine_dan_Glokta",
-    "https://firstlaw.fandom.com/wiki/Orso_dan_Luthar",
-    "https://firstlaw.fandom.com/wiki/Finree_dan_Brock",
-    "https://firstlaw.fandom.com/wiki/Jappo_mon_Rogont"
   ]
 }

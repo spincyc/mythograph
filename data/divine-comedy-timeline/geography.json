@@ -1,508 +1,559 @@
 {
   "chart": "timeline",
-  "calendar": "Liturgical & Astronomical Holy Week of the 1300…",
+  "archetype": "clock",
   "cartouche": [
-    256,
+    290,
     36
   ],
-  "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
-    "ticks": [
+  "calendar": "Holy Week 1300 Astronomical & Liturgical Clock",
+  "sources": [
+    "https://digitaldante.columbia.edu/dante/divine-comedy/inferno/",
+    "https://digitaldante.columbia.edu/dante/divine-comedy/purgatorio/",
+    "https://digitaldante.columbia.edu/dante/divine-comedy/paradiso/",
+    "https://dante.princeton.edu/",
+    "https://en.wikipedia.org/wiki/Divine_Comedy",
+    "https://en.wikipedia.org/wiki/Inferno_(Dante)"
+  ],
+  "note": "A rigorously synchronized hour-by-hour astronomical clock spanning Holy Week of the 1300 Papal Jubilee",
+  "clock": {
+    "t0": 0,
+    "t1": 500,
+    "stepMajor": 100,
+    "stepMinor": 50,
+    "format": "day",
+    "prologue": {
+      "label": "Sacred & Civic Past",
+      "dates": "Creation – Early 1300",
+      "width": 118,
+      "t0": -105,
+      "t1": -5
+    },
+    "phases": [
       {
-        "x": 171.6,
-        "label": "Fall of Lucifer…",
-        "sublabel": "Sacred Cosmogony…",
+        "label": "Inferno",
+        "t0": 0,
+        "t1": 100,
+        "tone": "dawn"
+      },
+      {
+        "label": "Hemisphere Flip & Climb",
+        "t0": 100,
+        "t1": 200,
+        "tone": "morning"
+      },
+      {
+        "label": "Purgatorio",
+        "t0": 200,
+        "t1": 300,
+        "tone": "noon"
+      },
+      {
+        "label": "Paradiso & Eternity",
+        "t0": 300,
+        "t1": 400,
+        "tone": "afternoon"
+      },
+      {
+        "label": "Prophesied Exile",
+        "t0": 400,
+        "t1": 500,
+        "tone": "dusk"
+      }
+    ],
+    "chimes": [
+      {
+        "t": 0,
+        "label": "Apr 7–9, 1300",
         "major": true
       },
       {
-        "x": 464.6,
-        "label": "April 7–9, 1300…",
-        "sublabel": "Inferno: The…",
+        "t": 100,
+        "label": "Apr 9–10, 1300",
         "major": true
       },
       {
-        "x": 686.2,
-        "label": "April 9–10, 1300…",
-        "sublabel": "Center of Earth &…",
-        "major": true,
-        "break": true
-      },
-      {
-        "x": 884.1,
-        "label": "April 10–13, 1300…",
-        "sublabel": "Purgatorio:…",
+        "t": 200,
+        "label": "Apr 10–13",
         "major": true
       },
       {
-        "x": 1105.8,
-        "label": "April 13–14,…",
-        "sublabel": "Paradiso:…",
+        "t": 300,
+        "label": "Apr 13–14",
         "major": true
       },
       {
-        "x": 1279.9,
-        "label": "1300–1321 CE",
-        "sublabel": "Prophesied Exile…",
+        "t": 400,
+        "label": "Jun 1300–1321",
         "major": true
       }
     ]
   },
-  "eras": [
-    {
-      "id": "dc-sacred-history",
-      "label": "Sacred Cosmogony &…",
-      "dates": "Fall of Lucifer · 34 CE…",
-      "xLeft": 40,
-      "xRight": 303.2,
-      "kind": "epoch"
-    },
-    {
-      "id": "dc-inferno",
-      "label": "Inferno: The Good Friday…",
-      "dates": "April 7–9, 1300 (Maundy…",
-      "xLeft": 309.2,
-      "xRight": 619.9,
-      "kind": "era"
-    },
-    {
-      "id": "dc-burella",
-      "label": "Center of Earth &…",
-      "dates": "April 9–10, 1300…",
-      "xLeft": 625.9,
-      "xRight": 746.5,
-      "kind": "dilation"
-    },
-    {
-      "id": "dc-purgatorio",
-      "label": "Purgatorio:…",
-      "dates": "April 10–13, 1300…",
-      "xLeft": 752.5,
-      "xRight": 1015.7,
-      "kind": "era"
-    },
-    {
-      "id": "dc-paradiso",
-      "label": "Paradiso: Celestial…",
-      "dates": "April 13–14, 1300 ->…",
-      "xLeft": 1021.7,
-      "xRight": 1189.8,
-      "kind": "cycle"
-    },
-    {
-      "id": "dc-exile",
-      "label": "Prophesied Exile &…",
-      "dates": "1300–1321 CE",
-      "xLeft": 1195.8,
-      "xRight": 1364,
-      "kind": "era"
-    }
-  ],
+  "axis": {
+    "ticks": [
+      {
+        "t": 8,
+        "label": "Apr 7–9, 1300",
+        "major": true
+      },
+      {
+        "t": 108,
+        "label": "Apr 9–10, 1300",
+        "major": true
+      },
+      {
+        "t": 208,
+        "label": "Apr 10–13, 1300",
+        "major": true
+      },
+      {
+        "t": 308,
+        "label": "Apr 13–14",
+        "major": true
+      },
+      {
+        "t": 408,
+        "label": "Jun 1300–1321",
+        "major": true
+      }
+    ]
+  },
   "tracks": [
     {
       "id": "dc-pilgrim",
-      "label": "Dante's Afterlife Pilgrimage",
-      "sublabel": "Dark Wood -> Cocytus…",
-      "yTop": 170,
-      "yBottom": 347.5,
+      "label": "Dante's Pilgrimage Clock",
+      "sublabel": "Exact solar & lunar hours",
       "kind": "personal",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "dc-grace-guides",
-      "label": "Heavenly Intercession & Guides",
-      "sublabel": "Virgin Mary, St.…",
-      "yTop": 357.5,
-      "yBottom": 535,
-      "kind": "realm",
       "tint": "#9c3543"
     },
     {
-      "id": "dc-florence",
-      "label": "Florentine & Imperial Politics",
-      "sublabel": "White/Black Guelphs,…",
-      "yTop": 545,
-      "yBottom": 722.5,
+      "id": "dc-guides",
+      "label": "Divine Chain & Guides",
+      "sublabel": "Mary, Lucia, Beatrice, Virgil",
+      "kind": "realm",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "dc-cosmos",
+      "label": "Afterlife Cosmology",
+      "sublabel": "Hell, Purgatory & Spheres",
       "kind": "world",
       "tint": "#2b7a57"
     },
     {
-      "id": "dc-sacred",
-      "label": "Sacred & Cosmological Anchors",
-      "sublabel": "Fall of Lucifer,…",
-      "yTop": 732.5,
-      "yBottom": 910,
+      "id": "dc-florence",
+      "label": "Florence & Vaticinia",
+      "sublabel": "Guelphs, Ghibellines & 1302",
       "kind": "faction",
-      "tint": "#7b4397"
+      "tint": "#b57d18"
     }
   ],
   "spans": [
     {
-      "label": "Florentine Guelph–Ghibelline…",
-      "track": "dc-florence",
-      "x0": 153.6,
-      "x1": 894.4,
-      "y": 709.5,
-      "h": 13,
-      "kind": "war",
-      "note": "From the Buondelmonte murder through Montaperti (1260), Benevento (1266), Campaldino (1289), and the White/Black Guelph schism."
-    },
-    {
-      "label": "Dante's Descent Through the Nine…",
+      "id": "sp-1",
+      "label": "24-Hr Descent (Jerusalem Time)",
       "track": "dc-pilgrim",
-      "x0": 325.2,
-      "x1": 864.5,
-      "y": 334.5,
-      "h": 13,
+      "t0": 36,
+      "t1": 95,
       "kind": "voyage",
-      "note": "Approximately 24 hours from the Gate of Hell past Minos, Dis, Geryon, and Malebolge to Lucifer frozen in Cocytus."
+      "books": [
+        "Inferno"
+      ],
+      "note": "Apr 8 18:00 – Apr 9 18:00 — Dante and Virgil descend all nine circles of Hell across exactly one 24-hour cycle measured on Jerusalem's Northern Hemisphere meridian."
     },
     {
-      "label": "Ascent of the Natural Burella…",
+      "id": "sp-2",
+      "label": "21-Hr Burella Ascent (South)",
+      "track": "dc-cosmos",
+      "t0": 128,
+      "t1": 190,
+      "kind": "voyage",
+      "books": [
+        "Inferno"
+      ],
+      "note": "Apr 9 07:30 – Apr 10 04:30 — After flipping past Earth's gravity center to Saturday half-tierce (07:30), the poets toil 21 hours upward through the hidden rock conduit."
+    },
+    {
+      "id": "sp-3",
+      "label": "Mount Purgatory Climb (3.5 d)",
       "track": "dc-pilgrim",
-      "x0": 736.5,
-      "x1": 1123.8,
-      "y": 334.5,
-      "h": 13,
+      "t0": 208,
+      "t1": 294,
       "kind": "voyage",
-      "note": "Roughly 22 hours climbing the subterranean water-carved tunnel from Earth's core to emerge beneath the Southern Cross."
+      "books": [
+        "Purgatorio"
+      ],
+      "note": "Apr 10 04:30 – Apr 13 12:00 — Because souls cannot climb Mount Purgatory after sunset, the ascent follows strict daylight intervals punctuated by three allegorical night dreams."
     },
     {
-      "label": "Dante's Exile & Composition of…",
+      "id": "sp-4",
+      "label": "Ascent Across Nine Spheres",
+      "track": "dc-pilgrim",
+      "t0": 314,
+      "t1": 386,
+      "kind": "voyage",
+      "books": [
+        "Paradiso"
+      ],
+      "note": "Apr 13 12:00 – Apr 14 — Beatrice lifts Dante from Eden through Moon, Mercury, Venus, Sun, Mars, Jupiter, Saturn, Fixed Stars, and Primum Mobile."
+    },
+    {
+      "id": "sp-5",
+      "label": "Exile Composition of Comedy",
       "track": "dc-florence",
-      "x0": 766.3,
-      "x1": 1346,
-      "y": 709.5,
-      "h": 13,
-      "kind": "lifespan",
-      "note": "Banished under threat of burning at the stake, Dante writes Inferno, Purgatorio, and Paradiso across northern Italy until his death in Ravenna."
+      "t0": 438,
+      "t1": 488,
+      "kind": "era",
+      "books": [
+        "Paradiso"
+      ],
+      "note": "1302–Sept 14, 1321 — Written entirely in exile after 1302, allowing Dante to frame historical 1300–1314 upheavals as Easter 1300 prophecies (vaticinia ex eventu)."
     }
   ],
   "events": [
     {
       "id": "dc-lucifer-fall",
-      "name": "Fall of Lucifer Carves Hell and…",
-      "at": [
-        74,
-        803.5
-      ],
-      "date": "Primordial Creation",
-      "era": "dc-sacred-history",
-      "track": "dc-sacred",
+      "name": "Fall of Lucifer Carves Earth",
+      "t": -89.5,
+      "date": "Primordial",
+      "era": "dc-cosmogony",
+      "track": "dc-cosmos",
       "kind": "apocalypse",
       "major": true,
-      "offset": [
-        10,
-        -4
+      "books": [
+        "Inferno"
       ],
-      "note": "Fall of Lucifer Carves Hell and Mount Purgatory — Lucifer's plunge into the Southern Hemisphere hollows out the funnel of Hell and thrusts Earth's displaced land skyward as Mount Purgatory (Inf. XXXIV.121–126)."
+      "note": "Explained by Virgil in Inf. XXXIV.121–126: Earth recoiled from Lucifer's impact at the core, carving the Northern chasm of Hell and pushing up antipodal Mount Purgatory.",
+      "prologue": true
     },
     {
-      "id": "dc-crucifixion-harrowing",
-      "name": "Crucifixion Earthquake & Harrowing…",
-      "at": [
-        171.6,
-        860.3
-      ],
-      "date": "34 CE (1,266 Years Prior…",
-      "era": "dc-sacred-history",
-      "track": "dc-sacred",
+      "id": "dc-crucifixion",
+      "name": "Crucifixion & Harrowing",
+      "t": -68.5,
+      "date": "34 CE (1,266 yrs)",
+      "era": "dc-cosmogony",
+      "track": "dc-cosmos",
       "kind": "milestone",
       "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "Inferno"
       ],
-      "note": "Crucifixion Earthquake & Harrowing of Hell — Christ's death shatters the rockslides of Hell (Circle VII and Malebolge's sixth bolgia, Inf. XXI.112–114) and liberates the Hebrew patriarchs from Limbo."
+      "note": "Anchors Hell's internal clock: Malacoda dates the shattered Malebolge bridge to 1,266 years earlier (34 + 1,266 = 1300 CE, Inf. XXI.112); Virgil witnessed Christ harrow Limbo (Inf. IV.52–63).",
+      "prologue": true
     },
     {
-      "id": "dc-jubilee-1300",
-      "name": "Pope Boniface VIII Proclaims First…",
-      "at": [
-        269.2,
-        831.9
+      "id": "dc-montaperti",
+      "name": "Montaperti to Beatrice's Death",
+      "t": -47.5,
+      "date": "1260–1290",
+      "era": "dc-cosmogony",
+      "track": "dc-florence",
+      "kind": "battle",
+      "books": [
+        "Inferno"
       ],
-      "date": "Early 1300 CE",
-      "era": "dc-sacred-history",
-      "track": "dc-sacred",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Pope Boniface VIII Proclaims First Papal Jubilee — Plenary indulgences begin flowing to living and purgatorial souls (Casella notes the Angel-Pilot taking souls freely since Christmas 1299); Dante reaches age 35, 'midway upon life's…"
+      "note": "Farinata saves Florence after Montaperti (1260); Dante is born (May 1265), fights at Campaldino (1289), and mourns Beatrice Portinari's death (June 1290).",
+      "prologue": true
     },
     {
-      "id": "dc-montaperti-campaldino",
-      "name": "Montaperti (1260), Dante's Birth…",
-      "at": [
-        171.6,
-        640.9
-      ],
-      "date": "1260–1290 CE",
-      "era": "dc-sacred-history",
+      "id": "dc-jubilee",
+      "name": "First Papal Jubilee (1300)",
+      "t": -26.5,
+      "date": "Feb 22, 1300",
+      "era": "dc-cosmogony",
       "track": "dc-florence",
       "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Purgatorio"
       ],
-      "note": "Montaperti (1260), Dante's Birth (1265), Campaldino (1289) & Beatrice's Death (1290) — Farinata saves Florence after Montaperti; Dante is born under Gemini (1265), fights at Campaldino (where Buonconte da Montefeltro dies repentant), and…"
+      "note": "Casella notes in Purg. II.98–99 that for three months the Angel-Pilot has freely ferried penitent souls from Tiber's mouth under the 1300 Jubilee indulgence.",
+      "prologue": true
     },
     {
       "id": "dc-dark-wood",
-      "name": "Night in the Dark Wood & Three…",
-      "at": [
-        343.2,
-        241
-      ],
-      "date": "April 7–8, 1300 (Maundy…",
+      "name": "Dark Wood & Three Beasts",
+      "t": 10,
+      "date": "Apr 7–8 · Night–Dawn",
       "era": "dc-inferno",
       "track": "dc-pilgrim",
       "kind": "milestone",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Inferno"
       ],
-      "note": "Night in the Dark Wood & Three Beasts at Good Friday Dawn — Lost in the Selva Oscura under a full moon, Dante tries to climb the sunlit hill at Good Friday dawn, is blocked by Leopard, Lion, and She-Wolf, and meets Virgil."
-    },
-    {
-      "id": "dc-gate-upper-hell",
-      "name": "Gate of Hell, Limbo (Bella Scuola)…",
-      "at": [
-        424.1,
-        297.8
-      ],
-      "date": "April 8, 1300 · Dusk to…",
-      "era": "dc-inferno",
-      "track": "dc-pilgrim",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Gate of Hell, Limbo (Bella Scuola) & Upper Circles (II–V) — Crossing Charon's Acheron, Dante meets Homer and the Noble Poets in Limbo, hears Paolo and Francesca, receives Ciacco's first Florentine prophecy, and crosses Styx with Phlegyas."
-    },
-    {
-      "id": "dc-city-of-dis",
-      "name": "Heavenly Messenger Opens Dis;…",
-      "at": [
-        505,
-        269.4
-      ],
-      "date": "April 9, 1300 · Pre-Dawn…",
-      "era": "dc-inferno",
-      "track": "dc-pilgrim",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Heavenly Messenger Opens Dis; Farinata & Lower Violence (VI–VII) — A Heavenly Messenger breaks the demons' blockade at Dis; Farinata and Brunetto Latini foretell Dante's exile before Geryon bears the poets down to Circle VIII."
-    },
-    {
-      "id": "dc-malebolge-cocytus",
-      "name": "Malebolge (Ulysses, Guido da…",
-      "at": [
-        585.9,
-        241
-      ],
-      "date": "April 9, 1300 · Morning…",
-      "era": "dc-inferno",
-      "track": "dc-pilgrim",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Malebolge (Ulysses, Guido da Montefeltro) & Frozen Cocytus (Ugolino, Lucifer) — At 7 AM Holy Saturday (Inf. XXI.112), Dante hears Ulysses's 'mad flight' and Count Ugolino's tower tragedy before confronting three-faced Lucifer chewing…"
+      "note": "Inf. I: At age 35 ('midway upon our life'), Dante spends Maundy Thursday night lost in the Selva Oscura; at Good Friday dawn (sun in Aries, ~06:00) three beasts bar the hill until Virgil appears."
     },
     {
       "id": "dc-heavenly-chain",
-      "name": "Chain of Grace: Virgin Mary -> St.…",
-      "at": [
-        464.6,
-        453.4
-      ],
-      "date": "April 8, 1300 · Morning…",
+      "name": "08:00 · Chain of Grace",
+      "t": 24,
+      "date": "Apr 8 · Morning",
       "era": "dc-inferno",
-      "track": "dc-grace-guides",
+      "track": "dc-guides",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Inferno"
+      ],
+      "note": "Inf. II.52–126: Virgil reassures wavering Dante that Mary moved Lucia, who dispatched Beatrice into Limbo to enlist Virgil as guide."
+    },
+    {
+      "id": "dc-gate-limbo",
+      "name": "18:00 · Gate of Hell & Limbo",
+      "t": 40,
+      "date": "Apr 8 · 18:00–22:00",
+      "era": "dc-inferno",
+      "track": "dc-pilgrim",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "Inferno"
+      ],
+      "note": "Inf. II.1 ('Day was departing'): Dante and Virgil pass the Gate at ~18:00, cross Charon's Acheron, greet Homer's Bella Scuola in Limbo (Circle I), and hear Francesca (Circle II)."
+    },
+    {
+      "id": "dc-midnight-dis",
+      "name": "00:00–04:00 · Styx & Dis",
+      "t": 56,
+      "date": "Apr 9 · 00:00–04:00",
+      "era": "dc-inferno",
+      "track": "dc-pilgrim",
+      "kind": "battle",
+      "books": [
+        "Inferno"
+      ],
+      "note": "Inf. VII.98 marks midnight ('every star now sinks'); a Heavenly Messenger opens Dis (Circle VI), Farinata prophesies Dante's exile, and Inf. XI.113 marks ~04:00 (Pisces rising)."
+    },
+    {
+      "id": "dc-malebolge-7am",
+      "name": "07:00 · Malebolge (1,266 Yrs)",
+      "t": 72,
+      "date": "Apr 9 · 06:00–07:00",
+      "era": "dc-inferno",
+      "track": "dc-pilgrim",
       "kind": "revelation",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Inferno"
       ],
-      "note": "Chain of Grace: Virgin Mary -> St. Lucia -> Beatrice -> Virgil — Virgil reveals that Virgin Mary alerted St. Lucia, who moved Beatrice to descend from Heaven to Limbo and summon Virgil as Dante's guide."
+      "note": "Inf. XX.124 marks ~06:00 (moon setting at Seville); at Inf. XXI.112 Malacoda places the bridge collapse 5 hrs after this hour 1,266 yrs prior → 07:00 AM (Convivio noon crucifixion)."
+    },
+    {
+      "id": "dc-moon-underfoot",
+      "name": "13:00 · Lower Malebolge",
+      "t": 84,
+      "date": "Apr 9 · 13:00",
+      "era": "dc-inferno",
+      "track": "dc-pilgrim",
+      "kind": "milestone",
+      "books": [
+        "Inferno"
+      ],
+      "note": "After Ulysses' 'mad flight' (Inf. XXVI), Guido da Montefeltro, and Bertran de Born, Virgil notes 'the moon is already beneath our feet' (Inf. XXIX.10) → ~13:00 Saturday."
+    },
+    {
+      "id": "dc-cocytus-lucifer",
+      "name": "18:00 · Cocytus & Lucifer",
+      "t": 94,
+      "date": "Apr 9 · 18:00",
+      "era": "dc-inferno",
+      "track": "dc-pilgrim",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Inferno"
+      ],
+      "note": "Inf. XXXIV.68 ('Night is rising again'): after Count Ugolino's tower tragedy, Dante beholds Lucifer waist-deep in ice chewing Judas, Brutus, and Cassius."
     },
     {
       "id": "dc-antipodal-flip",
-      "name": "12-Hour Antipodal Time Flip at…",
-      "at": [
-        686.2,
-        265.9
-      ],
-      "date": "April 9, 1300 · 7:30 PM…",
+      "name": "19:30→07:30 · Hemisphere Flip",
+      "t": 130,
+      "date": "Apr 9 · 07:30 (S)",
       "era": "dc-burella",
-      "track": "dc-pilgrim",
+      "track": "dc-cosmos",
       "kind": "paradox",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Inferno"
       ],
-      "note": "12-Hour Antipodal Time Flip at Earth's Center & Burella Climb — Turning upside down at Lucifer's hip reverses gravity and instantaneously shifts local solar time back 12 hours, letting the poets climb ~22 hours up the natural burella to…"
+      "note": "Passing Earth's core on Lucifer's thigh flips down to up and shifts the solar clock 12 hours backward from ~19:30 Saturday evening (Jerusalem) to ~07:30 Saturday morning ('mezza terza', Purgatory)!"
     },
     {
-      "id": "dc-purg-day1",
-      "name": "Easter Sunday: Cato's Shore,…",
-      "at": [
-        786.5,
-        241
-      ],
-      "date": "April 10, 1300 · Dawn to…",
-      "era": "dc-purgatorio",
+      "id": "dc-burella-climb",
+      "name": "21-Hour Ascent of Burella",
+      "t": 178,
+      "date": "Apr 9–10 · 21 hrs",
+      "era": "dc-burella",
       "track": "dc-pilgrim",
       "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Inferno"
       ],
-      "note": "Easter Sunday: Cato's Shore, Ante-Purgatory & Valley of Princes — Cato of Utica welcomes them at dawn; Dante meets Casella, Manfred, Buonconte, Pia de' Tolomei, and Sordello before St. Lucia carries sleeping Dante up to St. Peter's Gate."
+      "note": "Inf. XXXIV.97–139: Climbing ~21 hours from Saturday 07:30 to Easter Sunday ~04:30 through the natural burella, the poets emerge 'to see once more the stars.'"
     },
     {
-      "id": "dc-purg-day2",
-      "name": "Easter Monday: St. Peter's Gate &…",
-      "at": [
-        884.1,
-        297.8
-      ],
-      "date": "April 11, 1300 · Morning…",
-      "era": "dc-purgatorio",
-      "track": "dc-pilgrim",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Easter Monday: St. Peter's Gate & Terraces I–IV (Pride to Sloth) — The Gatekeeper Angel inscribes seven P's on Dante's brow; Dante ascends Pride, Envy, Wrath (Marco Lombardo's free-will discourse), and Sloth (Virgil's architecture of Love)."
-    },
-    {
-      "id": "dc-purg-day3",
-      "name": "Easter Tuesday: Statius's…",
-      "at": [
-        981.7,
-        269.4
-      ],
-      "date": "April 12, 1300 · Dawn to…",
+      "id": "dc-purg-dawn",
+      "name": "04:30 · Easter Dawn & Cato",
+      "t": 210,
+      "date": "Apr 10 · 04:30–06:00",
       "era": "dc-purgatorio",
       "track": "dc-pilgrim",
       "kind": "convergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Purgatorio"
       ],
-      "note": "Easter Tuesday: Statius's Liberation & Wall of Fire (Terraces V–VII) — Mount Purgatory quakes as Roman poet Statius completes his 500-year purgation and joins Virgil and Dante; Dante crosses the Wall of Fire on Lust and Virgil crowns him…"
+      "note": "Purg. I–II: Beneath Venus and the four Southern stars, Cato directs Virgil to wash Hell's soot from Dante's face; at ~06:00 sunrise the Angel-Pilot delivers Casella's singing souls."
     },
     {
-      "id": "dc-eden-handover",
-      "name": "Easter Wednesday Morning–Noon:…",
-      "at": [
-        884.1,
-        453.4
-      ],
-      "date": "April 13, 1300 · Dawn to…",
+      "id": "dc-ante-purgatory",
+      "name": "09:00–20:00 · Ante-Purgatory",
+      "t": 227,
+      "date": "Apr 10 · 09:00–20:00",
       "era": "dc-purgatorio",
-      "track": "dc-grace-guides",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
+      "track": "dc-pilgrim",
+      "kind": "milestone",
+      "books": [
+        "Purgatorio"
       ],
-      "note": "Easter Wednesday Morning–Noon: Earthly Paradise, Virgil Departs & Beatrice Appears — Matilda guides Dante to the Mystic Procession; Virgil silently vanishes back to Limbo as Beatrice rebukes Dante and immerses him in Lethe and Eunoe,…"
+      "note": "Purg. III–VIII: Late-repentant souls (Manfred, Buonconte, Pia); noon passes with lazy Belacqua; Sordello guides them into the Valley of Princes at ~18:00 dusk as angels repel the serpent."
     },
     {
-      "id": "dc-paradiso-spheres",
-      "name": "Easter Wednesday Afternoon–Night:…",
-      "at": [
-        1105.8,
-        265.9
+      "id": "dc-lucia-gate",
+      "name": "08:00 · Lucia & Peter's Gate",
+      "t": 245,
+      "date": "Apr 11 · 05:00–18:00",
+      "era": "dc-purgatorio",
+      "track": "dc-guides",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "Purgatorio"
       ],
-      "date": "April 13–14, 1300 · Noon…",
+      "note": "Purg. IX–XVIII: Before dawn St. Lucia bears sleeping Dante up to St. Peter's Gate; the Angel marks seven Ps on his forehead; Dante climbs Pride, Envy, Wrath, and Sloth through Monday dusk."
+    },
+    {
+      "id": "dc-statius-quake",
+      "name": "10:30 · Quake & Statius Freed",
+      "t": 263,
+      "date": "Apr 12 · 10:30",
+      "era": "dc-purgatorio",
+      "track": "dc-cosmos",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Purgatorio"
+      ],
+      "note": "Purg. XX–XXII: After Tuesday's dawn Siren dream, Mount Purgatory quakes and echoes with 'Gloria' as Roman poet Statius finishes 500 years on Terrace 5 (Avarice) and joins Virgil and Dante."
+    },
+    {
+      "id": "dc-wall-of-fire",
+      "name": "17:30 · Wall of Fire & Crown",
+      "t": 277,
+      "date": "Apr 12 · 17:30–19:00",
+      "era": "dc-purgatorio",
+      "track": "dc-pilgrim",
+      "kind": "milestone",
+      "books": [
+        "Purgatorio"
+      ],
+      "note": "Purg. XXV–XXVII: Passing Gluttony (Forese Donati) and Lust (Guinizelli, Arnaut Daniel), Dante braves the refining wall of fire at sunset; after dreaming of Leah, Virgil crowns him free."
+    },
+    {
+      "id": "dc-eden-beatrice",
+      "name": "06:00–12:00 · Eden & Beatrice",
+      "t": 292,
+      "date": "Apr 13 · 06:00–12:00",
+      "era": "dc-purgatorio",
+      "track": "dc-guides",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "Purgatorio"
+      ],
+      "note": "Purg. XXVIII–XXXIII: At Easter Wednesday dawn Matilda greets Dante in Eden; Beatrice arrives atop the Church's chariot as Virgil silently vanishes; drinking Lethe and Eunoë at noon readies Dante for the stars."
+    },
+    {
+      "id": "dc-para-lower",
+      "name": "12:00 · Moon to Sun Spheres",
+      "t": 322,
+      "date": "Apr 13 · 12:00–18:00",
       "era": "dc-paradiso",
       "track": "dc-pilgrim",
       "kind": "jump",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Paradiso"
       ],
-      "note": "Easter Wednesday Afternoon–Night: Ascent Through the Nine Celestial Spheres — Beatrice elevates Dante faster than lightning through Moon (Piccarda), Mercury (Justinian), Venus, Sun (Aquinas & Bonaventure), Mars (Cacciaguida's exile…"
+      "note": "Par. I–XIV: At noon over Purgatory (midnight in Jerusalem), Beatrice lifts Dante past the Sphere of Fire to Piccarda (Moon), Emperor Justinian (Mercury), Charles Martel (Venus), and Aquinas & Bonaventure (Sun)."
     },
     {
-      "id": "dc-empyrean-vision",
-      "name": "St. Bernard's Prayer & The…",
-      "at": [
-        1105.8,
-        453.4
-      ],
-      "date": "April 14, 1300 / Outside…",
+      "id": "dc-cacciaguida",
+      "name": "18:00 · Mars & Cacciaguida",
+      "t": 350,
+      "date": "Apr 13 · 18:00–22:00",
       "era": "dc-paradiso",
-      "track": "dc-grace-guides",
+      "track": "dc-florence",
       "kind": "revelation",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Paradiso"
       ],
-      "note": "St. Bernard's Prayer & The Beatific Vision in the Timeless Empyrean — Stepping beyond space and time into the Celestial Rose, Beatrice resumes her throne while St. Bernard petitions the Virgin Mary; Dante beholds the Triune Light ('the…"
+      "note": "Par. XV–XXII: Great-great-grandfather Cacciaguida explicitly foretells Dante's 1302 exile ('how salty tastes another's bread'), followed by Jupiter's Eagle of Justice and Saturn's Golden Ladder."
+    },
+    {
+      "id": "dc-fixed-stars",
+      "name": "00:00 · Fixed Stars & Mobile",
+      "t": 372,
+      "date": "Apr 14 · 00:00–12:00",
+      "era": "dc-paradiso",
+      "track": "dc-cosmos",
+      "kind": "milestone",
+      "books": [
+        "Paradiso"
+      ],
+      "note": "Par. XXII–XXIX: Looking down on 'the little threshing-floor' from Gemini, Dante passes examinations by Saints Peter, James, and John, speaks with Adam, and enters the Primum Mobile."
+    },
+    {
+      "id": "dc-empyrean",
+      "name": "Timeless · Beatific Vision",
+      "t": 392,
+      "date": "Apr 14 / Eternity",
+      "era": "dc-paradiso",
+      "track": "dc-cosmos",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Paradiso"
+      ],
+      "note": "Par. XXX–XXXIII: Beatrice resumes her seat in the Mystic Rose; St. Bernard of Clairvaux prays to the Virgin Mary; Dante beholds the Triune Love 'that moves the sun and the other stars.'"
     },
     {
       "id": "dc-priorate-exile",
-      "name": "Dante's Priorate (1300), Black…",
-      "at": [
-        1222.7,
-        616
-      ],
-      "date": "June 1300 – March 1302 CE",
+      "name": "Priorate & 1302 Exile",
+      "t": 436,
+      "date": "Jun 1300–Mar 1302",
       "era": "dc-exile",
       "track": "dc-florence",
       "kind": "divergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Paradiso"
       ],
-      "note": "Dante's Priorate (1300), Black Guelph Coup & Permanent Exile (1302) — Two months after the fictional journey, Dante serves as Florentine Prior; Charles of Valois backs the Black Guelphs, condemning Dante to lifelong exile as Cacciaguida…"
+      "note": "Historical fulfillment of Farinata's, Brunetto's, and Cacciaguida's vaticinia: elected Prior (June–Aug 1300), Dante is exiled in absentia after Charles of Valois's Black Guelph coup (Nov 1301)."
     },
     {
-      "id": "dc-composition-death",
-      "name": "Completion of Paradiso & Death of…",
-      "at": [
-        1337.1,
-        672.8
-      ],
-      "date": "c. 1308–1321 CE (d. Sept…",
+      "id": "dc-ravenna-death",
+      "name": "Completion & Death (Ravenna)",
+      "t": 482,
+      "date": "1308–Sep 14, 1321",
       "era": "dc-exile",
       "track": "dc-florence",
       "kind": "death",
-      "major": true,
-      "offset": [
-        -10,
-        -4
+      "books": [
+        "Paradiso"
       ],
-      "note": "Completion of Paradiso & Death of Dante in Ravenna — Having completed the entire three-canticle vision in exile, Dante dies in Ravenna shortly after finishing Paradiso."
+      "note": "Completing Paradiso shortly before his death in Ravenna on September 14, 1321, Dante leaves the poem as a timeless monument to Holy Week 1300."
     }
   ],
   "links": [
@@ -511,135 +562,124 @@
       "to": "dc-antipodal-flip",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Lucifer's impact created…"
+      "label": "Core geometry",
+      "shortLabel": "Core geometry",
+      "books": [
+        "Inferno"
+      ],
+      "note": "Lucifer's primordial impact defines the Jerusalem–Purgatory antipodal axis."
     },
     {
-      "from": "dc-crucifixion-harrowing",
-      "to": "dc-malebolge-cocytus",
+      "from": "dc-crucifixion",
+      "to": "dc-malebolge-7am",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Crucifixion earthquake…"
-    },
-    {
-      "from": "dc-montaperti-campaldino",
-      "to": "dc-dark-wood",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Beatrice's 1290 death…"
-    },
-    {
-      "from": "dc-jubilee-1300",
-      "to": "dc-purg-day1",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Jubilee grace…"
-    },
-    {
-      "from": "dc-dark-wood",
-      "to": "dc-heavenly-chain",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Dante's peril triggers…"
+      "label": "1,266-yr clock",
+      "shortLabel": "1,266-yr clock",
+      "books": [
+        "Inferno"
+      ],
+      "note": "Crucifixion quake broke Malebolge's bridges exactly 1,266 years and 5 hours prior."
     },
     {
       "from": "dc-heavenly-chain",
-      "to": "dc-gate-upper-hell",
+      "to": "dc-dark-wood",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Virgil leads Dante into…"
+      "label": "Virgil sent",
+      "shortLabel": "Virgil sent",
+      "books": [
+        "Inferno"
+      ],
+      "note": "Beatrice's descent to Limbo brings Virgil to rescue Dante from the She-Wolf."
     },
     {
-      "from": "dc-gate-upper-hell",
-      "to": "dc-city-of-dis",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Continuous nocturnal…"
-    },
-    {
-      "from": "dc-city-of-dis",
-      "to": "dc-malebolge-cocytus",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Geryon descends from…"
-    },
-    {
-      "from": "dc-malebolge-cocytus",
+      "from": "dc-cocytus-lucifer",
       "to": "dc-antipodal-flip",
       "kind": "time-jump",
       "certainty": "canonical",
-      "label": "Crossing Earth's center…"
+      "label": "−12 hr flip",
+      "shortLabel": "−12 hr flip",
+      "books": [
+        "Inferno"
+      ],
+      "note": "Crossing Earth's gravity center instantaneously shifts solar time 12 hours back to Southern morning."
     },
     {
       "from": "dc-antipodal-flip",
-      "to": "dc-purg-day1",
-      "kind": "world-hop",
-      "certainty": "canonical",
-      "label": "Emergence from…"
-    },
-    {
-      "from": "dc-purg-day1",
-      "to": "dc-purg-day2",
+      "to": "dc-purg-dawn",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "St. Lucia lifts sleeping…"
+      "label": "21-hr climb",
+      "shortLabel": "21-hr climb",
+      "books": [
+        "Inferno",
+        "Purgatorio"
+      ],
+      "note": "Ascending the natural burella brings the poets out at Easter Sunday pre-dawn."
     },
     {
-      "from": "dc-purg-day2",
-      "to": "dc-purg-day3",
+      "from": "dc-lucia-gate",
+      "to": "dc-heavenly-chain",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Daylight ascent erases…"
+      "label": "Lucia returns",
+      "shortLabel": "Lucia returns",
+      "books": [
+        "Purgatorio",
+        "Inferno"
+      ],
+      "note": "St. Lucia intervenes a second time to carry sleeping Dante up to Purgatory's Gate."
     },
     {
-      "from": "dc-purg-day3",
-      "to": "dc-eden-handover",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Human Reason (Virgil)…"
-    },
-    {
-      "from": "dc-eden-handover",
-      "to": "dc-paradiso-spheres",
+      "from": "dc-eden-beatrice",
+      "to": "dc-para-lower",
       "kind": "world-hop",
       "certainty": "canonical",
-      "label": "Transhumanizing ascent…"
+      "label": "Guide handoff",
+      "shortLabel": "Guide handoff",
+      "books": [
+        "Purgatorio",
+        "Paradiso"
+      ],
+      "note": "Virgil departs in Eden and Beatrice launches Dante skyward at Wednesday noon."
     },
     {
-      "from": "dc-paradiso-spheres",
-      "to": "dc-empyrean-vision",
-      "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "Exit from rotating…"
-    },
-    {
-      "from": "dc-city-of-dis",
+      "from": "dc-midnight-dis",
       "to": "dc-priorate-exile",
       "kind": "foreshadow",
       "certainty": "canonical",
-      "label": "Vaticinium ex eventu:…"
+      "label": "Farinata (50 mo)",
+      "shortLabel": "Farinata (50 mo)",
+      "books": [
+        "Inferno",
+        "Paradiso"
+      ],
+      "note": "Farinata prophesies Dante will learn the weight of exile within fifty lunar months."
     },
     {
-      "from": "dc-paradiso-spheres",
+      "from": "dc-cacciaguida",
       "to": "dc-priorate-exile",
       "kind": "foreshadow",
       "certainty": "canonical",
-      "label": "Cacciaguida in Mars…"
+      "label": "Exile foretold",
+      "shortLabel": "Exile foretold",
+      "books": [
+        "Paradiso"
+      ],
+      "note": "Cacciaguida openly glosses all earlier Inferno and Purgatorio exile prophecies."
     },
     {
-      "from": "dc-priorate-exile",
-      "to": "dc-composition-death",
+      "from": "dc-empyrean",
+      "to": "dc-ravenna-death",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Exile fuels the…"
+      "label": "Poem written",
+      "shortLabel": "Poem written",
+      "books": [
+        "Paradiso"
+      ],
+      "note": "Dante returns to mortal history to compose the sacred poem during his exile years."
     }
-  ],
-  "note": "Chronological structure of The Divine Comedy (Liturgical & Astronomical Holy Week of the 1300…). Temporal mechanics: The 12-Hour Antipodal Time Flip (Inferno XXXIV): climbing past Lucifer's hip at Earth's center reverses gravity from the Northern Hemisphere (Jerusalem time: Holy Saturday ~7:30 PM) to the Southern Hemisphere (Mount Purgatory antipode: Holy Saturday ~7:30 AM), instantaneously gaining 12 solar hours…",
-  "sources": [
-    "https://digitaldante.columbia.edu/dante/divine-comedy/inferno/",
-    "https://digitaldante.columbia.edu/dante/divine-comedy/purgatorio/",
-    "https://digitaldante.columbia.edu/dante/divine-comedy/paradiso/",
-    "https://dante.princeton.edu/",
-    "https://en.wikipedia.org/wiki/Divine_Comedy",
-    "https://en.wikipedia.org/wiki/Inferno_(Dante)"
   ]
 }

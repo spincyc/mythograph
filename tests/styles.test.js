@@ -135,13 +135,21 @@ test("genealogy and timeline styles inherit cleanly across all stock themes", (t
   assert.equal(styles.timeline.relief.label, "Blueprint");
   assert.equal(styles.timeline.relief.dark, true);
   assert.equal(styles.timeline.ink.label, "Ink");
+  for (const theme of ["parchment", "relief", "ink"]) {
+    const tl = styles.timeline[theme];
+    assert.ok(tl.channel && tl.scenePill && tl.synchrony && tl.veil, `timeline.${theme} must define v2 palette tokens`);
+  }
 
   const { write, load } = overrides(t);
   write("vellum", {
     id: "vellum",
     extends: first,
     genealogy: { label: "Vellum Tree", palette: { loop: "#a0182a" }, layers: { grid: false } },
-    timeline: { label: "Vellum Epoch", palette: { jump: "#19678a" }, layers: { spans: false } },
+    timeline: {
+      label: "Vellum Epoch",
+      palette: { jump: "#19678a", channel: "#ece2cc", synchrony: "#b8501c" },
+      layers: { spans: false },
+    },
   });
   const loaded = load();
   assert.equal(loaded.genealogy.vellum.genealogy, true);
@@ -149,6 +157,9 @@ test("genealogy and timeline styles inherit cleanly across all stock themes", (t
   assert.equal(loaded.genealogy.vellum.layers.grid, false);
   assert.equal(loaded.timeline.vellum.timeline, true);
   assert.equal(loaded.timeline.vellum.jump, "#19678a");
+  assert.equal(loaded.timeline.vellum.channel, "#ece2cc");
+  assert.equal(loaded.timeline.vellum.synchrony, "#b8501c");
+  assert.equal(loaded.timeline.vellum.scenePill, styles.timeline[first].scenePill);
   assert.equal(loaded.timeline.vellum.layers.spans, false);
 });
 

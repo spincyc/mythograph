@@ -1,553 +1,1111 @@
 {
   "chart": "timeline",
-  "calendar": "ISD (Imperium Sollan Datum), counting solar years…",
+  "archetype": "warp",
   "cartouche": [
-    256,
+    290,
     36
   ],
-  "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
-    "ticks": [
-      {
-        "x": 106,
-        "label": "Pre-ISD – ISD…",
-        "sublabel": "Mericanii Wars &…",
-        "major": true
-      },
-      {
-        "x": 296,
-        "label": "ISD 16117 – 16172",
-        "sublabel": "Delos Youth &…",
-        "major": true
-      },
-      {
-        "x": 486,
-        "label": "ISD 16172 – 16227",
-        "sublabel": "Red Company…",
-        "major": true,
-        "break": true
-      },
-      {
-        "x": 624,
-        "label": "ISD 16511 – 16701",
-        "sublabel": "Halfmortal…",
-        "major": true
-      },
-      {
-        "x": 788,
-        "label": "ISD 16938 – 17136",
-        "sublabel": "Lothrian…",
-        "major": true
-      },
-      {
-        "x": 1056,
-        "label": "ISD 17136 – c.…",
-        "sublabel": "Jadd Exile,…",
-        "major": true
-      },
-      {
-        "x": 1298,
-        "label": "Post-Gododdin…",
-        "sublabel": "Athenaeum of…",
-        "major": true
-      }
-    ]
-  },
-  "eras": [
-    {
-      "id": "mericanii-founding",
-      "label": "Mericanii Wars & Sollan…",
-      "dates": "Pre-ISD – ISD 16117",
-      "xLeft": 40,
-      "xRight": 172,
-      "kind": "epoch"
-    },
-    {
-      "id": "delos-emesh",
-      "label": "Delos Youth & Emesh Exile",
-      "dates": "ISD 16117 – 16172",
-      "xLeft": 178,
-      "xRight": 414,
-      "kind": "era"
-    },
-    {
-      "id": "howling-dark-era",
-      "label": "Red Company Search &…",
-      "dates": "ISD 16172 – 16227",
-      "xLeft": 420,
-      "xRight": 552,
-      "kind": "dilation"
-    },
-    {
-      "id": "demon-white-era",
-      "label": "Halfmortal Campaigns,…",
-      "dates": "ISD 16511 – 16701",
-      "xLeft": 558,
-      "xRight": 690,
-      "kind": "era"
-    },
-    {
-      "id": "kingdoms-ashes-era",
-      "label": "Lothrian Captivity, Refuge…",
-      "dates": "ISD 16938 – 17136",
-      "xLeft": 696,
-      "xRight": 880,
-      "kind": "apocalypse"
-    },
-    {
-      "id": "disquiet-gododdin",
-      "label": "Jadd Exile, Disquiet Gods…",
-      "dates": "ISD 17136 – c. 17470",
-      "xLeft": 886,
-      "xRight": 1226,
-      "kind": "apocalypse"
-    },
-    {
-      "id": "colchis-memoir",
-      "label": "Athenaeum of Colchis…",
-      "dates": "Post-Gododdin (c. ISD…",
-      "xLeft": 1232,
-      "xRight": 1364,
-      "kind": "mythic"
-    }
-  ],
-  "tracks": [
-    {
-      "id": "hadrian-subjective",
-      "label": "Hadrian Marlowe (Subjective)",
-      "sublabel": "Waking years vs fugue…",
-      "yTop": 170,
-      "yBottom": 310,
-      "kind": "personal",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "sollan-empire",
-      "label": "Sollan Empire & Forum",
-      "sublabel": "Avent throne, Chantry,…",
-      "yTop": 320,
-      "yBottom": 460,
-      "kind": "faction",
-      "tint": "#9c3543"
-    },
-    {
-      "id": "cielcin-war",
-      "label": "Cielcin & Watchers",
-      "sublabel": "Syriani Dorayaica &…",
-      "yTop": 470,
-      "yBottom": 610,
-      "kind": "faction",
-      "tint": "#2b7a57"
-    },
-    {
-      "id": "extras-jadd",
-      "label": "Vorgossos, Jadd & Periphery",
-      "sublabel": "Kharn Sagara,…",
-      "yTop": 620,
-      "yBottom": 760,
-      "kind": "world",
-      "tint": "#7b4397"
-    },
-    {
-      "id": "quiet-metaphysics",
-      "label": "The Quiet (Anti-Entropic)",
-      "sublabel": "End-of-time…",
-      "yTop": 770,
-      "yBottom": 910,
-      "kind": "realm",
-      "tint": "#a37a2b"
-    }
-  ],
-  "spans": [
-    {
-      "label": "Accidental 32-Year Fugue from…",
-      "track": "hadrian-subjective",
-      "x0": 194,
-      "x1": 895,
-      "y": 297,
-      "h": 13,
-      "kind": "hibernation",
-      "note": "Hadrian misses his intended transit to Teukros and wakes stranded in Borosevo on Emesh."
-    },
-    {
-      "label": "48-Year Search for Vorgossos…",
-      "track": "hadrian-subjective",
-      "x0": 767,
-      "x1": 1316,
-      "y": 297,
-      "h": 13,
-      "kind": "voyage",
-      "note": "Red Company crosses the fringes hunting the Quiet and Extrasolarians under fugue compression."
-    },
-    {
-      "label": "Imperial Service, Forum &…",
-      "track": "sollan-empire",
-      "x0": 150,
-      "x1": 721,
-      "y": 447,
-      "h": 13,
-      "kind": "war",
-      "note": "Hadrian rises to Knight-Commander, survives assassination attempts on Forum, and breaks the Cielcin siege of Berenike."
-    },
-    {
-      "label": "259-Year Exile on Jadd & Raising…",
-      "track": "extras-jadd",
-      "x0": 902,
-      "x1": 1196,
-      "y": 747,
-      "h": 13,
-      "kind": "era",
-      "note": "After Valka's death and Imperial rupture, Hadrian spends over two centuries in Jaddian exile where Cassandra is conceived and trained."
-    }
-  ],
-  "events": [
-    {
-      "id": "ev_mericanii_fall",
-      "name": "Fall of the Mericanii & Founding…",
-      "at": [
-        106,
-        395.6
-      ],
-      "date": "ISD 1 (c. 16,000 yrs…",
-      "era": "mericanii-founding",
-      "track": "sollan-empire",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Fall of the Mericanii & Founding of Sollan Empire — Humanity overthrows the Mericanii machine overlords; the Chantry bans AI while Palatine eugenics codifies the Sollan Empire."
-    },
-    {
-      "id": "ev_hadrian_born",
-      "name": "Birth of Hadrian Marlowe on Delos",
-      "at": [
-        212,
-        226
-      ],
-      "date": "ISD 16117",
-      "era": "delos-emesh",
-      "track": "hadrian-subjective",
-      "kind": "birth",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Born September 29, ISD 16117 at Devil's Rest to Aleister Marlowe and Liliana Kephalos-Marlowe."
-    },
-    {
-      "id": "ev_delos_flight",
-      "name": "Flight from Delos & Stranding on…",
-      "at": [
-        380,
-        270.8
-      ],
-      "date": "ISD 16136–16168",
-      "era": "delos-emesh",
-      "track": "hadrian-subjective",
-      "kind": "jump",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Flight from Delos & Stranding on Emesh — Fleeing induction into the Chantry, Hadrian enters fugue and wakes 32 years later penniless on Emesh, surviving as a myrmidon gladiator before meeting Valka Onderra."
-    },
-    {
-      "id": "ev_emesh_departure",
-      "name": "Cielcin Capture at Calagah &…",
-      "at": [
-        296,
-        545.6
-      ],
-      "date": "ISD 16172",
-      "era": "delos-emesh",
-      "track": "cielcin-war",
-      "kind": "discovery",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Cielcin Capture at Calagah & Departure from Emesh — Hadrian interrogates a captured Cielcin and departs Emesh with Valka and the nascent Red Company."
-    },
-    {
-      "id": "ev_vorgossos_death",
-      "name": "Vorgossos Audience, First Death &…",
-      "at": [
-        486,
-        845.6
-      ],
-      "date": "ISD 16219–16227",
-      "era": "howling-dark-era",
-      "track": "quiet-metaphysics",
-      "kind": "paradox",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Vorgossos Audience, First Death & Quiet Resurrection — Hadrian encounters Kharn Sagara and Brethren on Vorgossos, is slain during the Cielcin ambush aboard Demiurge, and is resurrected by The Quiet as the Halfmortal."
-    },
-    {
-      "id": "ev_forum_triumph",
-      "name": "Imperial Triumph on Forum & Siege…",
-      "at": [
-        624,
-        395.6
-      ],
-      "date": "ISD 16511–16701",
-      "era": "demon-white-era",
-      "track": "sollan-empire",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Imperial Triumph on Forum & Siege of Berenike — Hadrian enters Emperor William XXIII's court, mentors Prince Alexander, courts Princess Selene, and defeats Syriani Dorayaica's pale host at Berenike."
-    },
-    {
-      "id": "ev_lothrian_captivity",
-      "name": "Lothrian Betrayal & Captivity…",
-      "at": [
-        788,
-        545.6
-      ],
-      "date": "ISD 16938–17089",
-      "era": "kingdoms-ashes-era",
-      "track": "cielcin-war",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Lothrian Betrayal & Captivity Aboard Dharan-Tun — The Red Company is slaughtered; Hadrian endures years of Cielcin torture before escaping with Valka to a nine-year refuge with Tor Gibson on Colchis."
-    },
-    {
-      "id": "ev_valka_death",
-      "name": "Battle of Perfugium & Death of…",
-      "at": [
-        788,
-        245.6
-      ],
-      "date": "ISD 17098–17136",
-      "era": "kingdoms-ashes-era",
-      "track": "hadrian-subjective",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Battle of Perfugium & Death of Valka Onderra — Returned to war in Ashes of Man, Hadrian loses Valka during the fleet clash between Perfugium and Fidchell and breaks with the Sollan throne, accepting exile to Jadd."
-    },
-    {
-      "id": "ev_cassandra_born",
-      "name": "Conception & Training of Cassandra…",
-      "at": [
-        920,
-        676
-      ],
-      "date": "c. ISD 17350s",
-      "era": "disquiet-gododdin",
-      "track": "extras-jadd",
-      "kind": "birth",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Conception & Training of Cassandra Marlowe on Jadd — Jaddian geneticists unite Hadrian and Valka's preserved DNA; Cassandra grows into a fierce Daughter of Swords."
-    },
-    {
-      "id": "ev_vorgossos_orphan",
-      "name": "Vorgossos Assault, Death of…",
-      "at": [
-        1192,
-        720.8
-      ],
-      "date": "ISD 17458",
-      "era": "disquiet-gododdin",
-      "track": "extras-jadd",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Vorgossos Assault, Death of Brethren & Birth of Orphan — Hadrian and Cassandra raid Vorgossos, seize Demiurge, witness Brethren's death birth the homunculus Orphan, and break out toward the final war."
-    },
-    {
-      "id": "ev_sabratha_resurrect",
-      "name": "Battle of Sabratha, Second Death &…",
-      "at": [
-        1056,
-        845.6
-      ],
-      "date": "ISD 17410",
-      "era": "disquiet-gododdin",
-      "track": "quiet-metaphysics",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Battle of Sabratha, Second Death & Cosmic Vision — Recalled from Jadd during Disquiet Gods, Hadrian confronts the Watchers, is assassinated by Chantry poison, and is restored by The Quiet beyond ordinary time."
-    },
-    {
-      "id": "ev_gododdin_sun",
-      "name": "Battle of Gododdin & Destruction…",
-      "at": [
-        1056,
-        545.6
-      ],
-      "date": "c. ISD 17462–17466",
-      "era": "disquiet-gododdin",
-      "track": "cielcin-war",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Battle of Gododdin & Destruction of the Sun — Using Demiurge and Orphan at Cynon/Ywain, Hadrian detonates the star of Gododdin—annihilating Syriani Dorayaica, the Cielcin armada, and four billion humans to save the species."
-    },
-    {
-      "id": "ev_tenba_scaffold",
-      "name": "Alexander's Regency, Trial at…",
-      "at": [
-        1056,
-        395.6
-      ],
-      "date": "c. ISD 17466–17470",
-      "era": "disquiet-gododdin",
-      "track": "sollan-empire",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Alexander's Regency, Trial at Meridian & Scaffold on Tenba — Betrayed politically after Gododdin, Hadrian sails on Tempest with Selene to Tenba where Regent-Emperor Alexander condemns the Sun Eater to public execution."
-    },
-    {
-      "id": "ev_colchis_memoir",
-      "name": "Hadrian Writes His Memoirs at the…",
-      "at": [
-        1298,
-        245.6
-      ],
-      "date": "Post-Gododdin (Later…",
-      "era": "colchis-memoir",
-      "track": "hadrian-subjective",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Hadrian Writes His Memoirs at the Athenaeum on Colchis — Having survived the scaffold by unexplained means, the aged Sun Eater composes his seven-volume confession at the Great Library of Colchis."
-    }
-  ],
-  "links": [
-    {
-      "from": "ev_mericanii_fall",
-      "to": "ev_vorgossos_death",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Surviving Mericanii AI…"
-    },
-    {
-      "from": "ev_hadrian_born",
-      "to": "ev_delos_flight",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Rejection of Chantry…"
-    },
-    {
-      "from": "ev_delos_flight",
-      "to": "ev_vorgossos_death",
-      "kind": "hibernation",
-      "certainty": "canonical",
-      "label": "Decades of fugue transit…"
-    },
-    {
-      "from": "ev_vorgossos_death",
-      "to": "ev_forum_triumph",
-      "kind": "hibernation",
-      "certainty": "canonical",
-      "label": "284 objective years pass…"
-    },
-    {
-      "from": "ev_forum_triumph",
-      "to": "ev_lothrian_captivity",
-      "kind": "hibernation",
-      "certainty": "canonical",
-      "label": "237 objective years pass…"
-    },
-    {
-      "from": "ev_lothrian_captivity",
-      "to": "ev_valka_death",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Survival trauma leads…"
-    },
-    {
-      "from": "ev_valka_death",
-      "to": "ev_cassandra_born",
-      "kind": "hibernation",
-      "certainty": "canonical",
-      "label": "Two centuries of Jadd…"
-    },
-    {
-      "from": "ev_sabratha_resurrect",
-      "to": "ev_vorgossos_orphan",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Quiet revelation directs…"
-    },
-    {
-      "from": "ev_vorgossos_orphan",
-      "to": "ev_gododdin_sun",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Captured worldship…"
-    },
-    {
-      "from": "ev_gododdin_sun",
-      "to": "ev_tenba_scaffold",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Annihilation of Gododdin…"
-    },
-    {
-      "from": "ev_tenba_scaffold",
-      "to": "ev_colchis_memoir",
-      "kind": "divergence",
-      "certainty": "canonical",
-      "label": "Unexplained survival…"
-    },
-    {
-      "from": "ev_gododdin_sun",
-      "to": "ev_vorgossos_death",
-      "kind": "retrograde",
-      "certainty": "canonical",
-      "label": "The Quiet operates…"
-    }
-  ],
-  "note": "Chronological structure of The Sun Eater (ISD (Imperium Sollan Datum), counting solar years…). Temporal mechanics: Extreme Fugue Compression (Objective ISD vs Subjective Lived Age): Hadrian spans ~1,500+ objective ISD years (from ISD 16117 to the Colchis memoir frame), yet experiences only ~150–200 subjective waking years due to multi-decade and multi-century cryogenic fugue vaults during interstellar transit…",
+  "calendar": "Imperium Sollan Datum",
   "sources": [
+    "https://en.wikipedia.org/wiki/Christopher_Ruocchio",
     "https://www.suneater.wiki/books/novels/page/empire-of-silence-chapter-summaries",
     "https://www.suneater.wiki/books/novels/page/howling-dark-chapter-summaries",
     "https://www.suneater.wiki/books/novels/page/demon-in-white-chapter-summaries",
     "https://www.suneater.wiki/books/novels/page/kingdoms-of-death-chapter-summaries",
     "https://www.suneater.wiki/books/novels/page/ashes-of-man-chapter-summaries",
-    "https://www.suneater.wiki/books/novels/page/disquiet-gods-chapter-summaries"
+    "https://www.suneater.wiki/books/novels/page/disquiet-gods-chapter-summaries",
+    "https://thesuneater.com/books/shadows-upon-time/read"
+  ],
+  "note": "Across seven novels, Hadrian Marlowe spans over 1,500 calendar years (ISD 16117–17475+) while living roughly a century of subjective time via relativistic cryo-fugue leaps—intercut by the Quiet operating backward from the end of time.",
+  "warp": {
+    "mode": "dilation",
+    "axisA": {
+      "id": "A",
+      "label": "Hadrian (Subjective)",
+      "yTop": 78,
+      "yBottom": 288.4,
+      "scale": {
+        "unit": "era",
+        "xLeft": 160,
+        "xRight": 1368,
+        "breakGap": 18,
+        "segments": [
+          {
+            "id": "mericanii-founding",
+            "t0": 0,
+            "t1": 100,
+            "weight": 0.6,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "delos-emesh",
+            "t0": 100,
+            "t1": 200,
+            "weight": 1.3,
+            "mode": "linear"
+          },
+          {
+            "id": "howling-dark-era",
+            "t0": 200,
+            "t1": 300,
+            "weight": 0.8,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "demon-white-era",
+            "t0": 300,
+            "t1": 400,
+            "weight": 0.6,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "kingdoms-ashes-era",
+            "t0": 400,
+            "t1": 500,
+            "weight": 1,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "disquiet-gododdin",
+            "t0": 500,
+            "t1": 600,
+            "weight": 0.6,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "colchis-memoir",
+            "t0": 600,
+            "t1": 700,
+            "weight": 0.8,
+            "mode": "linear"
+          }
+        ]
+      },
+      "ticks": [
+        {
+          "t": 8,
+          "segment": "mericanii-founding",
+          "label": "Pre-ISD",
+          "major": true
+        },
+        {
+          "t": 88,
+          "segment": "mericanii-founding",
+          "label": "ISD 16117",
+          "major": false
+        },
+        {
+          "t": 108,
+          "segment": "delos-emesh",
+          "label": "ISD 16117",
+          "major": true
+        },
+        {
+          "t": 188,
+          "segment": "delos-emesh",
+          "label": "16172",
+          "major": false
+        },
+        {
+          "t": 208,
+          "segment": "howling-dark-era",
+          "label": "ISD 16172",
+          "major": true
+        },
+        {
+          "t": 288,
+          "segment": "howling-dark-era",
+          "label": "16227",
+          "major": false
+        },
+        {
+          "t": 308,
+          "segment": "demon-white-era",
+          "label": "ISD 16511",
+          "major": true
+        },
+        {
+          "t": 388,
+          "segment": "demon-white-era",
+          "label": "16701",
+          "major": false
+        },
+        {
+          "t": 408,
+          "segment": "kingdoms-ashes-era",
+          "label": "ISD 16938",
+          "major": true
+        },
+        {
+          "t": 488,
+          "segment": "kingdoms-ashes-era",
+          "label": "17136",
+          "major": false
+        },
+        {
+          "t": 508,
+          "segment": "disquiet-gododdin",
+          "label": "ISD 17136",
+          "major": true
+        },
+        {
+          "t": 588,
+          "segment": "disquiet-gododdin",
+          "label": "c. 17475",
+          "major": false
+        },
+        {
+          "t": 608,
+          "segment": "colchis-memoir",
+          "label": "Post-Gododdin Exile",
+          "major": true
+        }
+      ]
+    },
+    "axisB": {
+      "id": "B",
+      "label": "Sollan Empire & Forum",
+      "yTop": 456.4,
+      "yBottom": 922,
+      "scale": {
+        "unit": "era",
+        "xLeft": 160,
+        "xRight": 1368,
+        "breakGap": 18,
+        "segments": [
+          {
+            "id": "mericanii-founding",
+            "t0": 0,
+            "t1": 100,
+            "weight": 1,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "delos-emesh",
+            "t0": 100,
+            "t1": 200,
+            "weight": 0.8,
+            "mode": "linear"
+          },
+          {
+            "id": "howling-dark-era",
+            "t0": 200,
+            "t1": 300,
+            "weight": 1.3,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "demon-white-era",
+            "t0": 300,
+            "t1": 400,
+            "weight": 1.5,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "kingdoms-ashes-era",
+            "t0": 400,
+            "t1": 500,
+            "weight": 1.3,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "disquiet-gododdin",
+            "t0": 500,
+            "t1": 600,
+            "weight": 2.1,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "colchis-memoir",
+            "t0": 600,
+            "t1": 700,
+            "weight": 0.8,
+            "mode": "linear"
+          }
+        ]
+      },
+      "ticks": [
+        {
+          "t": 8,
+          "segment": "mericanii-founding",
+          "label": "Pre-ISD",
+          "major": true
+        },
+        {
+          "t": 88,
+          "segment": "mericanii-founding",
+          "label": "ISD 16117",
+          "major": false
+        },
+        {
+          "t": 108,
+          "segment": "delos-emesh",
+          "label": "ISD 16117",
+          "major": true
+        },
+        {
+          "t": 188,
+          "segment": "delos-emesh",
+          "label": "16172",
+          "major": false
+        },
+        {
+          "t": 208,
+          "segment": "howling-dark-era",
+          "label": "ISD 16172",
+          "major": true
+        },
+        {
+          "t": 288,
+          "segment": "howling-dark-era",
+          "label": "16227",
+          "major": false
+        },
+        {
+          "t": 308,
+          "segment": "demon-white-era",
+          "label": "ISD 16511",
+          "major": true
+        },
+        {
+          "t": 388,
+          "segment": "demon-white-era",
+          "label": "16701",
+          "major": false
+        },
+        {
+          "t": 408,
+          "segment": "kingdoms-ashes-era",
+          "label": "ISD 16938",
+          "major": true
+        },
+        {
+          "t": 488,
+          "segment": "kingdoms-ashes-era",
+          "label": "17136",
+          "major": false
+        },
+        {
+          "t": 508,
+          "segment": "disquiet-gododdin",
+          "label": "ISD 17136",
+          "major": true
+        },
+        {
+          "t": 588,
+          "segment": "disquiet-gododdin",
+          "label": "c. 17475",
+          "major": false
+        },
+        {
+          "t": 608,
+          "segment": "colchis-memoir",
+          "label": "Post-Gododdin Exile",
+          "major": true
+        }
+      ]
+    },
+    "correspondences": [
+      {
+        "id": "dil-1",
+        "spanA": [
+          104,
+          196
+        ],
+        "spanB": [
+          104,
+          196
+        ],
+        "kind": "dilation-band",
+        "ratioLabel": "ISD 16117 – 16172"
+      },
+      {
+        "id": "dil-2",
+        "spanA": [
+          204,
+          296
+        ],
+        "spanB": [
+          204,
+          296
+        ],
+        "kind": "dilation-band",
+        "ratioLabel": "ISD 16172 – 16227"
+      },
+      {
+        "id": "dil-3",
+        "spanA": [
+          304,
+          396
+        ],
+        "spanB": [
+          304,
+          396
+        ],
+        "kind": "dilation-band",
+        "ratioLabel": "ISD 16511 – 16701"
+      },
+      {
+        "id": "port-1",
+        "from": "emesh-cielcin-departure",
+        "to": "arslan-painted-man",
+        "kind": "portal",
+        "ratioLabel": "48 yrs / 12 lived"
+      },
+      {
+        "id": "port-2",
+        "from": "eue-torture-massacre",
+        "to": "colchis-refuge-gibson",
+        "kind": "portal",
+        "ratioLabel": "28-yr warp flee"
+      },
+      {
+        "id": "port-3",
+        "from": "ganelon-minos-raid",
+        "to": "perfugium-valka-dies",
+        "kind": "portal",
+        "ratioLabel": "MINOS trap"
+      },
+      {
+        "id": "port-4",
+        "from": "perfugium-valka-dies",
+        "to": "jadd-exile-cassandra",
+        "kind": "portal",
+        "ratioLabel": "259-yr exile"
+      },
+      {
+        "id": "port-5",
+        "from": "tenba-judgment-meridian",
+        "to": "colchis-memoirs-written",
+        "kind": "portal",
+        "ratioLabel": "Memoir frame"
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "id": "hadrian-subjective",
+      "label": "Hadrian (Subjective)",
+      "sublabel": "Fugue-compressed life",
+      "kind": "personal",
+      "tint": "#9c3543",
+      "axisId": "A"
+    },
+    {
+      "id": "sollan-empire",
+      "label": "Sollan Empire & Forum",
+      "sublabel": "William XXIII & Legions",
+      "kind": "faction",
+      "tint": "#286d8a",
+      "axisId": "B"
+    },
+    {
+      "id": "cielcin-war",
+      "label": "Cielcin & Watchers",
+      "sublabel": "Worldships & Dorayaica",
+      "kind": "faction",
+      "tint": "#2b7a57",
+      "axisId": "B"
+    },
+    {
+      "id": "extras-jadd",
+      "label": "Vorgossos, Jadd & Rim",
+      "sublabel": "Extras, Lothrians, Jadd",
+      "kind": "world",
+      "tint": "#b57d18",
+      "axisId": "B"
+    },
+    {
+      "id": "quiet-metaphysics",
+      "label": "The Quiet (Retro-Time)",
+      "sublabel": "Anti-entropic causality",
+      "kind": "realm",
+      "tint": "#6a3c85",
+      "axisId": "B"
+    }
+  ],
+  "spans": [
+    {
+      "id": "sp-1",
+      "label": "32-Yr Accidental Fugue",
+      "track": "hadrian-subjective",
+      "t0": 128,
+      "t1": 168,
+      "kind": "hibernation",
+      "books": [
+        "Empire of Silence"
+      ],
+      "note": "ISD 16136 – 16168 — Intended for Teukros, Hadrian overshoots in cryogenic fugue for thirty-two years before waking on Emesh."
+    },
+    {
+      "id": "sp-2",
+      "label": "48-Yr Search for Vorgossos",
+      "track": "hadrian-subjective",
+      "t0": 208,
+      "t1": 268,
+      "kind": "voyage",
+      "books": [
+        "Howling Dark"
+      ],
+      "note": "ISD 16172 – 16219 (12 lived) — Red Company burns nearly five decades of galactic time hunting Cielcin trails to Kharn Sagara's world."
+    },
+    {
+      "id": "sp-3",
+      "label": "Halfmortal Imperial Campaigns",
+      "track": "sollan-empire",
+      "t0": 308,
+      "t1": 392,
+      "kind": "war",
+      "books": [
+        "Demon in White"
+      ],
+      "note": "ISD 16511 – 16701 (61 lived) — Nearly two centuries of Sollan campaigns elevating Hadrian into the legendary Halfmortal of Berenike."
+    },
+    {
+      "id": "sp-4",
+      "label": "Cielcin Captivity & Refuge",
+      "track": "cielcin-war",
+      "t0": 414,
+      "t1": 462,
+      "kind": "hibernation",
+      "books": [
+        "Kingdoms of Death"
+      ],
+      "note": "ISD 16938 – 17098 — Lothrian betrayal, years of torture under Syriani Dorayaica, 28-year warp flight, and 9-year Colchis refuge."
+    },
+    {
+      "id": "sp-5",
+      "label": "259-Yr Exile on Jadd",
+      "track": "extras-jadd",
+      "t0": 505,
+      "t1": 528,
+      "kind": "era",
+      "books": [
+        "Disquiet Gods"
+      ],
+      "note": "ISD 17136 – 17395 — Over two and a half centuries of self-imposed exile on Jadd while raising Cassandra Marlowe."
+    },
+    {
+      "id": "sp-6",
+      "label": "Final Crusade to Gododdin",
+      "track": "sollan-empire",
+      "t0": 562,
+      "t1": 594,
+      "kind": "war",
+      "books": [
+        "Shadows Upon Time"
+      ],
+      "note": "ISD 17458 – c. 17475 — The desperate final muster from Vorgossos, Forum, and Danu into the doomed Gododdin star system.",
+      "t0Range": [
+        552,
+        562
+      ],
+      "t1Range": [
+        594,
+        604
+      ]
+    },
+    {
+      "id": "sp-7",
+      "label": "Sollan–Cielcin 400-Yr War",
+      "track": "cielcin-war",
+      "t0": 185,
+      "t1": 594,
+      "kind": "war",
+      "books": [
+        "Demon in White",
+        "Kingdoms of Death",
+        "Disquiet Gods",
+        "Shadows Upon Time"
+      ],
+      "note": "ISD 16172 – c. 17475 — Millennium-scale existential struggle between humanity's Sollan Empire and the Watcher-led Cielcin pale.",
+      "t0Range": [
+        175,
+        185
+      ],
+      "t1Range": [
+        594,
+        604
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "mericanii-revolt",
+      "name": "Mericanii Wars & Chantry",
+      "t": 24,
+      "segment": "mericanii-founding",
+      "date": "Pre-ISD Antiquity",
+      "era": "mericanii-founding",
+      "track": "sollan-empire",
+      "kind": "apocalypse",
+      "books": [
+        "Empire of Silence"
+      ],
+      "note": "Following catastrophic rebellion by Mericanii daemon-machines, human refugees forge the anti-AI Chantry."
+    },
+    {
+      "id": "sollan-empire-founded",
+      "name": "Sollan Empire Founded",
+      "t": 72,
+      "segment": "mericanii-founding",
+      "date": "ISD 1",
+      "era": "mericanii-founding",
+      "track": "sollan-empire",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Empire of Silence"
+      ],
+      "note": "Palatine bloodlines establish a feudal interstellar realm anchored on Forum for sixteen millennia."
+    },
+    {
+      "id": "hadrian-born-delos",
+      "name": "Hadrian Born on Delos",
+      "t": 108,
+      "segment": "delos-emesh",
+      "date": "ISD 16117",
+      "era": "delos-emesh",
+      "track": "hadrian-subjective",
+      "kind": "birth",
+      "major": true,
+      "books": [
+        "Empire of Silence"
+      ],
+      "note": "Raised under Scholiast tutor Tor Gibson, Hadrian resists his father Alistair's plan to send him to the Chantry."
+    },
+    {
+      "id": "escape-delos-fugue",
+      "name": "Flight from Delos & Fugue",
+      "t": 128,
+      "segment": "delos-emesh",
+      "date": "ISD 16136",
+      "era": "delos-emesh",
+      "track": "hadrian-subjective",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "Empire of Silence"
+      ],
+      "note": "Double-crossed by crew at Karch, Hadrian sleeps thirty-two calendar years while missing his sister and family."
+    },
+    {
+      "id": "emesh-arena-cat",
+      "name": "Borosevo Streets & Arena",
+      "t": 168,
+      "segment": "delos-emesh",
+      "date": "ISD 16168 – 16170",
+      "era": "delos-emesh",
+      "track": "hadrian-subjective",
+      "kind": "milestone",
+      "books": [
+        "Empire of Silence"
+      ],
+      "note": "Surviving Emesh's slums with Cat and fighting in Borosevo's coliseum, Hadrian enters Count Mataro's household."
+    },
+    {
+      "id": "emesh-cielcin-departure",
+      "name": "Calagah Ruins & Departure",
+      "t": 190,
+      "segment": "delos-emesh",
+      "date": "ISD 16172",
+      "era": "delos-emesh",
+      "track": "extras-jadd",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Empire of Silence"
+      ],
+      "note": "Discovering Quiet ruins at Calagah, Hadrian frees a captive Cielcin and leaves Emesh with Valka Onderra."
+    },
+    {
+      "id": "arslan-painted-man",
+      "name": "Arslan & Painted Man",
+      "t": 228,
+      "segment": "howling-dark-era",
+      "date": "ISD 16219",
+      "era": "howling-dark-era",
+      "track": "hadrian-subjective",
+      "kind": "discovery",
+      "books": [
+        "Howling Dark"
+      ],
+      "note": "Recovering the Painted Man's cipher on Rustam, Hadrian finds the trail toward the rogue world Vorgossos."
+    },
+    {
+      "id": "march-station-enigma",
+      "name": "March Station & Mistral",
+      "t": 248,
+      "segment": "howling-dark-era",
+      "date": "ISD 16222",
+      "era": "howling-dark-era",
+      "track": "extras-jadd",
+      "kind": "milestone",
+      "books": [
+        "Howling Dark"
+      ],
+      "note": "Surviving Cielcin border intrigues at March Station, Red Company sails three weeks through the dark to Vorgossos."
+    },
+    {
+      "id": "vorgossos-kharn-sagara",
+      "name": "Vorgossos & Kharn Sagara",
+      "t": 266,
+      "segment": "howling-dark-era",
+      "date": "ISD 16225",
+      "era": "howling-dark-era",
+      "track": "extras-jadd",
+      "kind": "milestone",
+      "books": [
+        "Howling Dark"
+      ],
+      "note": "Undying Extra lord Kharn Sagara brokers Hadrian's desperate peace embassy to Cielcin warlord Aranata Otiolo."
+    },
+    {
+      "id": "demiurge-resurrection",
+      "name": "Beheaded & Raised by Quiet",
+      "t": 292,
+      "segment": "howling-dark-era",
+      "date": "ISD 16227",
+      "era": "howling-dark-era",
+      "track": "quiet-metaphysics",
+      "kind": "paradox",
+      "major": true,
+      "books": [
+        "Howling Dark"
+      ],
+      "note": "Betrayed at the peace talks, Hadrian is decapitated—only to be retroactively un-killed by the Quiet, becoming the Halfmortal."
+    },
+    {
+      "id": "forum-triumph-alexander",
+      "name": "Forum & Fort Din Campaign",
+      "t": 310,
+      "segment": "demon-white-era",
+      "date": "ISD 16511",
+      "era": "demon-white-era",
+      "track": "sollan-empire",
+      "kind": "milestone",
+      "books": [
+        "Demon in White"
+      ],
+      "note": "After nearly three centuries in transit, Hadrian enters Imperial court politics alongside Crown Prince Alexander."
+    },
+    {
+      "id": "dion-worldship-rescue",
+      "name": "Dion Worldship Boarding",
+      "t": 334,
+      "segment": "demon-white-era",
+      "date": "c. ISD 16560",
+      "era": "demon-white-era",
+      "track": "cielcin-war",
+      "kind": "battle",
+      "books": [
+        "Demon in White"
+      ],
+      "note": "Leading Tamerlane troops and Irchtani auxiliaries, Hadrian rescues captives aboard a Cielcin worldship and delivers them to Nemavand."
+    },
+    {
+      "id": "colchis-annica-city",
+      "name": "Quiet City Found on Annica",
+      "t": 356,
+      "segment": "demon-white-era",
+      "date": "c. ISD 16640",
+      "era": "demon-white-era",
+      "track": "quiet-metaphysics",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Demon in White"
+      ],
+      "note": "Inside the dead city of Annica, Hadrian glimpses the Quiet's anti-entropic architecture reaching backward from time's end."
+    },
+    {
+      "id": "battle-berenike",
+      "name": "Battle of Berenike",
+      "t": 392,
+      "segment": "demon-white-era",
+      "date": "ISD 16701",
+      "era": "demon-white-era",
+      "track": "cielcin-war",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Demon in White"
+      ],
+      "note": "Confronting Watcher-empowered Cielcin prince Syriani Dorayaica, Hadrian wins his greatest Imperial triumph."
+    },
+    {
+      "id": "eikana-padmurak-betrayal",
+      "name": "Lothrian Betrayal at Padmurak",
+      "t": 412,
+      "segment": "kingdoms-ashes-era",
+      "date": "ISD 16938",
+      "era": "kingdoms-ashes-era",
+      "track": "extras-jadd",
+      "kind": "divergence",
+      "books": [
+        "Kingdoms of Death"
+      ],
+      "note": "Dispatched on an impossible Lothrian embassy, Hadrian and his companions are sold out to Syriani Dorayaica."
+    },
+    {
+      "id": "eue-torture-massacre",
+      "name": "Eue Captivity & Massacre",
+      "t": 434,
+      "segment": "kingdoms-ashes-era",
+      "date": "c. ISD 16950 – 17060",
+      "era": "kingdoms-ashes-era",
+      "track": "cielcin-war",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Kingdoms of Death"
+      ],
+      "note": "Pallino, Crim, and the Red Company perish as Dorayaica breaks Hadrian across years of torture before his escape with Valka."
+    },
+    {
+      "id": "colchis-refuge-gibson",
+      "name": "28-Yr Flight & Colchis Refuge",
+      "t": 456,
+      "segment": "kingdoms-ashes-era",
+      "date": "c. ISD 17089 – 17098",
+      "era": "kingdoms-ashes-era",
+      "track": "hadrian-subjective",
+      "kind": "milestone",
+      "books": [
+        "Kingdoms of Death"
+      ],
+      "note": "Following 28 years in warp, Hadrian heals beside Valka and buries aged mentor Tor Gibson on Colchis."
+    },
+    {
+      "id": "ganelon-minos-raid",
+      "name": "Imperial Recall & Ganelon",
+      "t": 474,
+      "segment": "kingdoms-ashes-era",
+      "date": "ISD 17098 – 17125",
+      "era": "kingdoms-ashes-era",
+      "track": "sollan-empire",
+      "kind": "battle",
+      "books": [
+        "Ashes of Man"
+      ],
+      "note": "Returning to Nessus and Carteia, Hadrian uncovers Watcher-corrupted Imperial traitors on MINOS world Ganelon."
+    },
+    {
+      "id": "perfugium-valka-dies",
+      "name": "Perfugium Fall; Valka Dies",
+      "t": 492,
+      "segment": "kingdoms-ashes-era",
+      "date": "ISD 17136",
+      "era": "kingdoms-ashes-era",
+      "track": "hadrian-subjective",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Ashes of Man"
+      ],
+      "note": "After Valka dies in the tunnels beneath Resonno, Hadrian renounces William XXIII and accepts exile on Jadd."
+    },
+    {
+      "id": "jadd-exile-cassandra",
+      "name": "Jadd Exile & Cassandra",
+      "t": 514,
+      "segment": "disquiet-gododdin",
+      "date": "ISD 17136 – 17395",
+      "era": "disquiet-gododdin",
+      "track": "extras-jadd",
+      "kind": "milestone",
+      "books": [
+        "Disquiet Gods"
+      ],
+      "note": "Sheltered at Jadd's Fire School for over two centuries, Hadrian trains his genetic daughter Cassandra Marlowe."
+    },
+    {
+      "id": "operation-gnomon-ushara",
+      "name": "Operation Gnomon & Ushara",
+      "t": 534,
+      "segment": "disquiet-gododdin",
+      "date": "ISD 17395 – 17410",
+      "era": "disquiet-gododdin",
+      "track": "cielcin-war",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Disquiet Gods"
+      ],
+      "note": "Recruited back into the war, Hadrian and Cassandra face a waking Watcher in the dead system of Phanamhara."
+    },
+    {
+      "id": "forum-death-beyond-time",
+      "name": "Death on Forum & Quiet Vision",
+      "t": 544,
+      "segment": "disquiet-gododdin",
+      "date": "ISD 17458",
+      "era": "disquiet-gododdin",
+      "track": "quiet-metaphysics",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Disquiet Gods"
+      ],
+      "note": "Executed on Forum, Hadrian steps outside linear time to learn his cosmic mandate before returning to the living."
+    },
+    {
+      "id": "latarra-alliance-merope",
+      "name": "Latarra Alliance & Merope",
+      "t": 554,
+      "segment": "disquiet-gododdin",
+      "date": "ISD 17458",
+      "era": "disquiet-gododdin",
+      "track": "extras-jadd",
+      "kind": "convergence",
+      "books": [
+        "Disquiet Gods"
+      ],
+      "note": "Rejoining Cassandra, Lorian, and fugitive Princess Selene at Latarra, Hadrian races back to Kharn Sagara's Vorgossos."
+    },
+    {
+      "id": "vorgossos-breakout-annica",
+      "name": "Vorgossos Breakout & Annica",
+      "t": 564,
+      "segment": "disquiet-gododdin",
+      "date": "ISD 17458 – c. 17464",
+      "era": "disquiet-gododdin",
+      "track": "extras-jadd",
+      "kind": "convergence",
+      "books": [
+        "Shadows Upon Time"
+      ],
+      "note": "Leaving Vorgossos aboard Demiurge, Hadrian transfers stewardship of Annica's ruins to Jaddian Prince Kaim-Olorin."
+    },
+    {
+      "id": "forum-petition-danu",
+      "name": "Forum Petition & Danu Relief",
+      "t": 578,
+      "segment": "disquiet-gododdin",
+      "date": "c. ISD 17465 – 17471",
+      "era": "disquiet-gododdin",
+      "track": "sollan-empire",
+      "kind": "battle",
+      "books": [
+        "Shadows Upon Time"
+      ],
+      "note": "Mustering at Tenba alongside Princess Selene and Bassander Lin, Hadrian fights through Bracara to relieve Danu."
+    },
+    {
+      "id": "battle-gododdin-sun-eaten",
+      "name": "Gododdin: Eating the Sun",
+      "t": 594,
+      "segment": "disquiet-gododdin",
+      "date": "c. ISD 17475",
+      "era": "disquiet-gododdin",
+      "track": "cielcin-war",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Shadows Upon Time"
+      ],
+      "note": "Crossing between Cynon and Dharan-Tun near Ywain, Hadrian ignites Gododdin's sun, annihilating Cielcin and Imperial fleets alike."
+    },
+    {
+      "id": "tenba-judgment-meridian",
+      "name": "Tenba Aftermath & Sentence",
+      "t": 628,
+      "segment": "colchis-memoir",
+      "date": "Post-Gododdin",
+      "era": "colchis-memoir",
+      "track": "sollan-empire",
+      "kind": "divergence",
+      "books": [
+        "Shadows Upon Time"
+      ],
+      "note": "Execrated across human space as the Sun Eater, Hadrian parts from Cassandra and faces public reckoning at Tenba."
+    },
+    {
+      "id": "colchis-memoirs-written",
+      "name": "Athenaeum Memoirs Written",
+      "t": 680,
+      "segment": "colchis-memoir",
+      "date": "c. ISD 17500",
+      "era": "colchis-memoir",
+      "track": "hadrian-subjective",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Empire of Silence"
+      ],
+      "note": "From his writing desk on Colchis, the Halfmortal frames all seven volumes to explain why he burned a star."
+    }
+  ],
+  "links": [
+    {
+      "from": "mericanii-revolt",
+      "to": "sollan-empire-founded",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Anti-AI dogma",
+      "shortLabel": "Anti-AI dogma",
+      "books": [
+        "Empire of Silence"
+      ],
+      "note": "The Mericanii catastrophe shapes the Chantry and Sollan imperial law."
+    },
+    {
+      "from": "hadrian-born-delos",
+      "to": "escape-delos-fugue",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Flees Chantry",
+      "shortLabel": "Flees Chantry",
+      "books": [
+        "Empire of Silence"
+      ],
+      "note": "Refusing his father's Chantry sentence, Hadrian books passage off Delos."
+    },
+    {
+      "from": "escape-delos-fugue",
+      "to": "emesh-arena-cat",
+      "kind": "hibernation",
+      "certainty": "canonical",
+      "label": "32-yr fugue",
+      "shortLabel": "32-yr fugue",
+      "books": [
+        "Empire of Silence"
+      ],
+      "note": "Stranded decades ahead of schedule, Hadrian wakes penniless on Emesh."
+    },
+    {
+      "from": "vorgossos-kharn-sagara",
+      "to": "demiurge-resurrection",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Ambush talks",
+      "shortLabel": "Ambush talks",
+      "books": [
+        "Howling Dark"
+      ],
+      "note": "Sagara's brokered parley ends in Hadrian's murder and resurrection."
+    },
+    {
+      "from": "demiurge-resurrection",
+      "to": "forum-triumph-alexander",
+      "kind": "hibernation",
+      "certainty": "canonical",
+      "label": "284-yr gap",
+      "shortLabel": "284-yr gap",
+      "books": [
+        "Howling Dark",
+        "Demon in White"
+      ],
+      "note": "Fugue voyages carry the newly famous Halfmortal nearly three centuries forward to Forum."
+    },
+    {
+      "from": "colchis-annica-city",
+      "to": "demiurge-resurrection",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Quiet retro-arc",
+      "shortLabel": "Quiet retro-arc",
+      "books": [
+        "Demon in White",
+        "Howling Dark"
+      ],
+      "note": "The Quiet reaches backward from the end of time to preserve its chosen instrument."
+    },
+    {
+      "from": "colchis-annica-city",
+      "to": "battle-berenike",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Dorayaica clash",
+      "shortLabel": "Dorayaica clash",
+      "books": [
+        "Demon in White"
+      ],
+      "note": "Berenike cements Hadrian's rivalry with Prophet-King Syriani Dorayaica."
+    },
+    {
+      "from": "battle-berenike",
+      "to": "eikana-padmurak-betrayal",
+      "kind": "hibernation",
+      "certainty": "canonical",
+      "label": "237-yr gap",
+      "shortLabel": "237-yr gap",
+      "books": [
+        "Demon in White",
+        "Kingdoms of Death"
+      ],
+      "note": "Over two centuries of fugue campaigns pass before the doomed Lothrian mission."
+    },
+    {
+      "from": "eikana-padmurak-betrayal",
+      "to": "eue-torture-massacre",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Sold to Cielcin",
+      "shortLabel": "Sold to Cielcin",
+      "books": [
+        "Kingdoms of Death"
+      ],
+      "note": "Lothrian treachery delivers the Red Company directly to Dorayaica's worldship."
+    },
+    {
+      "from": "operation-gnomon-ushara",
+      "to": "forum-death-beyond-time",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Watcher war",
+      "shortLabel": "Watcher war",
+      "books": [
+        "Disquiet Gods"
+      ],
+      "note": "Waking Watchers push the Sollan court into executing and inadvertently elevating Hadrian."
+    },
+    {
+      "from": "forum-death-beyond-time",
+      "to": "vorgossos-breakout-annica",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Demiurge crew",
+      "shortLabel": "Demiurge crew",
+      "books": [
+        "Disquiet Gods",
+        "Shadows Upon Time"
+      ],
+      "note": "Reunited with Cassandra and allies, Hadrian escapes Vorgossos toward Annica."
+    },
+    {
+      "from": "forum-petition-danu",
+      "to": "battle-gododdin-sun-eaten",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Final muster",
+      "shortLabel": "Final muster",
+      "books": [
+        "Shadows Upon Time"
+      ],
+      "note": "Imperial, Jaddian, and Cielcin armadas converge in the Gododdin system."
+    },
+    {
+      "from": "battle-gododdin-sun-eaten",
+      "to": "tenba-judgment-meridian",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Sun Eater infamy",
+      "shortLabel": "Sun Eater infamy",
+      "books": [
+        "Shadows Upon Time"
+      ],
+      "note": "Destroying a sun saves humanity from the Watchers while damning Hadrian's name."
+    }
   ]
 }

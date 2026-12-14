@@ -1,508 +1,828 @@
 {
   "chart": "timeline",
-  "calendar": "Double-History Palimpsest Calendar: Synchronized…",
+  "archetype": "warp",
   "cartouche": [
-    256,
+    290,
     36
   ],
-  "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
-    "ticks": [
-      {
-        "x": 117.4,
-        "label": "2nd Century CE…",
-        "sublabel": "Ancient…",
-        "major": true
-      },
-      {
-        "x": 339,
-        "label": "1548 – 1588",
-        "sublabel": "Renaissance…",
-        "major": true,
-        "break": true
-      },
-      {
-        "x": 591.2,
-        "label": "1589 – 1612",
-        "sublabel": "Inquisition,…",
-        "major": true
-      },
-      {
-        "x": 782.4,
-        "label": "1920s – 1974",
-        "sublabel": "Kentucky Boyhood…",
-        "major": true
-      },
-      {
-        "x": 973.6,
-        "label": "1975 – 1978",
-        "sublabel": "The Solitudes &…",
-        "major": true
-      },
-      {
-        "x": 1225.7,
-        "label": "1979 – 1986",
-        "sublabel": "Dæmonomania &…",
-        "major": true
-      }
-    ]
-  },
-  "eras": [
-    {
-      "id": "hermetic-antiquity",
-      "label": "Ancient Hermeticism &…",
-      "dates": "2nd Century CE (Vettius…",
-      "xLeft": 40,
-      "xRight": 194.7,
-      "kind": "mythic"
-    },
-    {
-      "id": "ren-ascent",
-      "label": "Renaissance Turning ·…",
-      "dates": "1548 – 1588",
-      "xLeft": 200.7,
-      "xRight": 477.3,
-      "kind": "epoch"
-    },
-    {
-      "id": "ren-twilight",
-      "label": "Inquisition, Campo de'…",
-      "dates": "1589 – 1612",
-      "xLeft": 483.3,
-      "xRight": 699,
-      "kind": "apocalypse"
-    },
-    {
-      "id": "kraft-boyhood",
-      "label": "Kentucky Boyhood &…",
-      "dates": "1920s – 1974",
-      "xLeft": 705,
-      "xRight": 859.7,
-      "kind": "era"
-    },
-    {
-      "id": "solitudes-love",
-      "label": "The Solitudes & Love &…",
-      "dates": "1975 – 1978",
-      "xLeft": 865.7,
-      "xRight": 1081.4,
-      "kind": "era"
-    },
-    {
-      "id": "daemon-endless",
-      "label": "Dæmonomania & Endless…",
-      "dates": "1979 – 1986",
-      "xLeft": 1087.4,
-      "xRight": 1364,
-      "kind": "era"
-    }
-  ],
-  "tracks": [
-    {
-      "id": "ren-dee",
-      "label": "Dr. John Dee, Jane Dee &…",
-      "sublabel": "Mortlake -> Kraków ->…",
-      "yTop": 170,
-      "yBottom": 347.5,
-      "kind": "world",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "ren-bruno",
-      "label": "Giordano Bruno, Rudolf II &…",
-      "sublabel": "Nola -> Oxford ->…",
-      "yTop": 357.5,
-      "yBottom": 535,
-      "kind": "world",
-      "tint": "#9c3543"
-    },
-    {
-      "id": "kraft-bridge",
-      "label": "Fellowes Kraft's Manuscripts…",
-      "sublabel": "Arcady Archive…",
-      "yTop": 545,
-      "yBottom": 722.5,
-      "kind": "thread",
-      "tint": "#2b7a57"
-    },
-    {
-      "id": "modern-faraway",
-      "label": "Pierce Moffett, Rosie…",
-      "sublabel": "Kentucky -> Blackbury…",
-      "yTop": 732.5,
-      "yBottom": 910,
-      "kind": "personal",
-      "tint": "#7b4397"
-    }
-  ],
-  "spans": [
-    {
-      "label": "Giordano Bruno's Wandering &…",
-      "track": "ren-bruno",
-      "x0": 321,
-      "x1": 642,
-      "y": 522,
-      "h": 13,
-      "kind": "voyage",
-      "note": "Twenty-four years fleeing across Europe, lecturing on memory and infinite worlds, and enduring eight years of Roman Inquisition interrogation."
-    },
-    {
-      "label": "Dee & Kelley's Continental…",
-      "track": "ren-dee",
-      "x0": 216.7,
-      "x1": 461.3,
-      "y": 334.5,
-      "h": 13,
-      "kind": "voyage",
-      "note": "Six years abroad in Poland and Bohemia seeking angelic wisdom and imperial patronage."
-    },
-    {
-      "label": "Fellowes Kraft's Literary Career…",
-      "track": "kraft-bridge",
-      "x0": 150,
-      "x1": 685.5,
-      "y": 709.5,
-      "h": 13,
-      "kind": "lifespan",
-      "note": "Half-century writing historical occult romances backed by Boney Rasmussen, culminating in the unpublished Ægypt draft."
-    },
-    {
-      "label": "Pierce Moffett's Faraway Hills…",
-      "track": "modern-faraway",
-      "x0": 764.4,
-      "x1": 1196.2,
-      "y": 897,
-      "h": 13,
-      "kind": "era",
-      "note": "Eleven years from his Greyhound bus breakdown at Blackbury Jamboree to his post-pilgrimage reconciliation with Rosie."
-    }
-  ],
-  "events": [
-    {
-      "id": "aeg-valens",
-      "name": "Vettius Valens & Transmission of…",
-      "at": [
-        117.4,
-        640.9
-      ],
-      "date": "2nd Century CE",
-      "era": "hermetic-antiquity",
-      "track": "kraft-bridge",
-      "kind": "discovery",
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Vettius Valens & Transmission of Planetary Angel Lore — Ancient Hellenistic astrological corpus establishing the secret cosmology of turning planetary epochs."
-    },
-    {
-      "id": "aeg-bruno-london",
-      "name": "Giordano Bruno in Paris, Oxford &…",
-      "at": [
-        339,
-        453.4
-      ],
-      "date": "1581 – 1585",
-      "era": "ren-ascent",
-      "track": "ren-bruno",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Giordano Bruno in Paris, Oxford & London Dialogues — Bruno teaches the Art of Memory in Paris, debates Copernican cosmology at Oxford, writes his Italian dialogues in London, and brushes rumors of young Will Shakespeare."
-    },
-    {
-      "id": "aeg-mortlake",
-      "name": "Dee & Kelley Begin Angelic Scrying…",
-      "at": [
-        234.7,
-        241
-      ],
-      "date": "1582 – 1584",
-      "era": "ren-ascent",
-      "track": "ren-dee",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Dee & Kelley Begin Angelic Scrying at Mortlake & Sail to Poland — Edward Kelley arrives at Mortlake with cipher manuscript and red powder; after a mob sacks Dee's library, the Dee household sails for Kraków under Prince Łaski."
-    },
-    {
-      "id": "aeg-trebon",
-      "name": "Prague Audiences, Třeboň…",
-      "at": [
-        443.3,
-        297.8
-      ],
-      "date": "1584 – Feb 1588",
-      "era": "ren-ascent",
-      "track": "ren-dee",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Prague Audiences, Třeboň Cross-Matching & Birth of Theodorus — Dee and Bruno separately meet melancholic Emperor Rudolf II in Prague; at Count Rožmberk's castle in Třeboň (May 1587), Kelley delivers the angels' wife-sharing mandate,…"
-    },
-    {
-      "id": "aeg-bruno-arrest",
-      "name": "Venetian Betrayal of Bruno & Dee's…",
-      "at": [
-        517.3,
-        428.5
-      ],
-      "date": "1589 – 1593",
-      "era": "ren-twilight",
-      "track": "ren-bruno",
-      "kind": "divergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Venetian Betrayal of Bruno & Dee's Ruined Return to England — Dee parts forever from Kelley and returns to a stripped Mortlake and Manchester; Mocenigo betrays Bruno to the Venetian Inquisition (May 1592), leading to extradition to Rome…"
-    },
-    {
-      "id": "aeg-campo",
-      "name": "Kelley's Death, Burning of Bruno…",
-      "at": [
-        665,
-        485.3
-      ],
-      "date": "1597 – 1612",
-      "era": "ren-twilight",
-      "track": "ren-bruno",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Kelley's Death, Burning of Bruno at Campo de' Fiori & End of the Magi — Edward Kelley dies escaping Bohemian prison (1597); Giordano Bruno is burned alive in Rome on 17 February 1600—closing the magical history of the world; Jane Dee dies…"
-    },
-    {
-      "id": "aeg-kentucky",
-      "name": "Pierce Moffett's Kentucky Boyhood…",
-      "at": [
-        782.4,
-        828.4
-      ],
-      "date": "1950s – 1974",
-      "era": "kraft-boyhood",
-      "track": "modern-faraway",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Pierce Moffett's Kentucky Boyhood & Frank Walker Barr's Lectures — Raised by Winnie and Uncle Sam Oliphant in Kentucky reading library-box Kraft novels, Pierce later studies under historian Frank Walker Barr (Time's Body); Fellowes Kraft…"
-    },
-    {
-      "id": "aeg-1975",
-      "name": "The Solitudes: Greyhound Breakdown…",
-      "at": [
-        973.6,
-        828.4
-      ],
-      "date": "1975",
-      "era": "solitudes-love",
-      "track": "modern-faraway",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "The Solitudes: Greyhound Breakdown at Blackbury Jamboree & Arcady — Pierce leaves Barnabas College and Julie Rosengarten, breaks down in the Faraway Hills, reunites with former student Spofford, and is hired by Boney Rasmussen to…"
-    },
-    {
-      "id": "aeg-1976-love",
-      "name": "Love & Sleep: Romance of Pierce &…",
-      "at": [
-        973.6,
-        640.9
-      ],
-      "date": "1976 – 1978",
-      "era": "solitudes-love",
-      "track": "kraft-bridge",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Love & Sleep: Romance of Pierce & Rosie and Deciphering Kraft's Ægypt — Pierce and Rosie step into a luminous love affair across the Faraway Hills as Pierce unearths Kraft's unfinished Bohemian manuscript and Beau Brachman's astral…"
-    },
-    {
-      "id": "aeg-1979-daemon",
-      "name": "Dæmonomania: Powerhouse Church…",
-      "at": [
-        1121.4,
-        803.5
-      ],
-      "date": "1979 – 1982",
-      "era": "daemon-endless",
-      "track": "modern-faraway",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Dæmonomania: Powerhouse Church Panic & Rescue of Sam Rasmussen — Echoing 1590s witch-panics and inquisitorial fervor, Mike Mucho draws young Sam into Powerhouse Church's aggressive deliverance rituals until Rosie, Pierce, Spofford, and…"
-    },
-    {
-      "id": "aeg-1984-pilgrimage",
-      "name": "Endless Things: Pierce & Julie's…",
-      "at": [
-        1225.7,
-        860.3
-      ],
-      "date": "1984 – 1985",
-      "era": "daemon-endless",
-      "track": "modern-faraway",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Endless Things: Pierce & Julie's European Hermetic Pilgrimage — Pierce crosses the Atlantic with Julie Rosengarten to walk London, Cologne, Rudolfine Prague, Třeboň, Venice, and Rome's Campo de' Fiori, physically braiding 20th-century…"
-    },
-    {
-      "id": "aeg-1986-return",
-      "name": "Reconciliation in the Faraway…",
-      "at": [
-        1330,
-        831.9
-      ],
-      "date": "1986",
-      "era": "daemon-endless",
-      "track": "modern-faraway",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Reconciliation in the Faraway Hills & Turning of the Age — Older and reconciled, Pierce returns to Rosie and the Faraway Hills as Sam heads toward adulthood, recognizing that the hidden history of Ægypt quietly endures inside ordinary time."
-    }
-  ],
-  "links": [
-    {
-      "from": "aeg-valens",
-      "to": "aeg-mortlake",
-      "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "planetary angel lore…"
-    },
-    {
-      "from": "aeg-bruno-london",
-      "to": "aeg-trebon",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Bruno and Dee converge…"
-    },
-    {
-      "from": "aeg-mortlake",
-      "to": "aeg-trebon",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "continental flight leads…"
-    },
-    {
-      "from": "aeg-trebon",
-      "to": "aeg-bruno-arrest",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "collapse of Bohemian…"
-    },
-    {
-      "from": "aeg-bruno-arrest",
-      "to": "aeg-campo",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "eight-year Roman trial…"
-    },
-    {
-      "from": "aeg-campo",
-      "to": "aeg-1975",
-      "kind": "divergence",
-      "certainty": "inferred",
-      "label": "shift from magical…"
-    },
-    {
-      "from": "aeg-trebon",
-      "to": "aeg-1976-love",
-      "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "Bohemian love &…"
-    },
-    {
-      "from": "aeg-bruno-arrest",
-      "to": "aeg-1979-daemon",
-      "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "1590s Inquisition &…"
-    },
-    {
-      "from": "aeg-kentucky",
-      "to": "aeg-1975",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "childhood Kraft reading…"
-    },
-    {
-      "from": "aeg-1975",
-      "to": "aeg-1976-love",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "editing Kraft draws…"
-    },
-    {
-      "from": "aeg-1976-love",
-      "to": "aeg-1979-daemon",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "spiritual restlessness…"
-    },
-    {
-      "from": "aeg-1979-daemon",
-      "to": "aeg-1984-pilgrimage",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "post-crisis completion…"
-    },
-    {
-      "from": "aeg-campo",
-      "to": "aeg-1984-pilgrimage",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Pierce stands in Campo…"
-    },
-    {
-      "from": "aeg-1984-pilgrimage",
-      "to": "aeg-1986-return",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "pilgrimage brings quiet…"
-    }
-  ],
-  "note": "Chronological structure of The Ægypt Cycle (Double-History Palimpsest Calendar: Synchronized…). Temporal mechanics: Crowley's central metaphysical conceit ('There is more than one history of the world'): Around 1600 CE (Bruno's burning, Dee's twilight), an older magical/Hermetic history ('Ægypt', where alchemy and planetary angels genuinely worked) gave way to the modern scientific/disenchanted history—yet traces…",
+  "calendar": "Gregorian Double History: 1548–1612 ↔ 1950s–1986",
   "sources": [
     "https://en.wikipedia.org/wiki/%C3%86gypt",
     "https://en.wikipedia.org/wiki/John_Crowley",
     "https://sf-encyclopedia.com/entry/crowley_john",
-    "https://en.wikipedia.org/wiki/Giordano_Bruno",
     "https://en.wikipedia.org/wiki/John_Dee",
+    "https://en.wikipedia.org/wiki/Giordano_Bruno",
     "https://en.wikipedia.org/wiki/Edward_Kelley"
+  ],
+  "note": "The Ægypt tetralogy embodies 'Double History': across all four volumes, a 1548–1612 Hermetic Renaissance braid (Bruno, Dee, Kelley, Rudolf II, Shakespeare) runs in counterpoint to Pierce Moffett and Rosie Rasmussen's 1950s–1986 Faraway Hills braid through Fellowes Kraft's novels.",
+  "warp": {
+    "mode": "dilation",
+    "axisA": {
+      "id": "A",
+      "label": "Dee & Kelley",
+      "yTop": 78,
+      "yBottom": 280.6,
+      "scale": {
+        "unit": "era",
+        "xLeft": 160,
+        "xRight": 1368,
+        "breakGap": 18,
+        "segments": [
+          {
+            "id": "hermetic-dawn",
+            "t0": 0,
+            "t1": 100,
+            "weight": 1,
+            "mode": "linear"
+          },
+          {
+            "id": "prague-trebon",
+            "t0": 100,
+            "t1": 200,
+            "weight": 1,
+            "mode": "linear"
+          },
+          {
+            "id": "inquisition-twilight",
+            "t0": 200,
+            "t1": 300,
+            "weight": 1,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "solitudes-era",
+            "t0": 300,
+            "t1": 400,
+            "weight": 0.6,
+            "mode": "linear"
+          },
+          {
+            "id": "love-daemon",
+            "t0": 400,
+            "t1": 500,
+            "weight": 0.6,
+            "mode": "linear"
+          },
+          {
+            "id": "endless-pilgrimage",
+            "t0": 500,
+            "t1": 600,
+            "weight": 0.6,
+            "mode": "linear"
+          }
+        ]
+      },
+      "ticks": [
+        {
+          "t": 8,
+          "segment": "hermetic-dawn",
+          "label": "1548",
+          "major": true
+        },
+        {
+          "t": 88,
+          "segment": "hermetic-dawn",
+          "label": "1583",
+          "major": false
+        },
+        {
+          "t": 108,
+          "segment": "prague-trebon",
+          "label": "1583",
+          "major": true
+        },
+        {
+          "t": 188,
+          "segment": "prague-trebon",
+          "label": "1592",
+          "major": false
+        },
+        {
+          "t": 208,
+          "segment": "inquisition-twilight",
+          "label": "1592",
+          "major": true
+        },
+        {
+          "t": 288,
+          "segment": "inquisition-twilight",
+          "label": "1612",
+          "major": false
+        },
+        {
+          "t": 308,
+          "segment": "solitudes-era",
+          "label": "1950s",
+          "major": true
+        },
+        {
+          "t": 388,
+          "segment": "solitudes-era",
+          "label": "1975",
+          "major": false
+        },
+        {
+          "t": 408,
+          "segment": "love-daemon",
+          "label": "1976",
+          "major": true
+        },
+        {
+          "t": 488,
+          "segment": "love-daemon",
+          "label": "1982",
+          "major": false
+        },
+        {
+          "t": 508,
+          "segment": "endless-pilgrimage",
+          "label": "1983",
+          "major": true
+        },
+        {
+          "t": 588,
+          "segment": "endless-pilgrimage",
+          "label": "1986",
+          "major": false
+        }
+      ]
+    },
+    "axisB": {
+      "id": "B",
+      "label": "Bruno & Rudolf II",
+      "yTop": 476.6,
+      "yBottom": 922,
+      "scale": {
+        "unit": "era",
+        "xLeft": 160,
+        "xRight": 1368,
+        "breakGap": 18,
+        "segments": [
+          {
+            "id": "hermetic-dawn",
+            "t0": 0,
+            "t1": 100,
+            "weight": 1,
+            "mode": "linear"
+          },
+          {
+            "id": "prague-trebon",
+            "t0": 100,
+            "t1": 200,
+            "weight": 0.8,
+            "mode": "linear"
+          },
+          {
+            "id": "inquisition-twilight",
+            "t0": 200,
+            "t1": 300,
+            "weight": 1.3,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "solitudes-era",
+            "t0": 300,
+            "t1": 400,
+            "weight": 1.9,
+            "mode": "linear"
+          },
+          {
+            "id": "love-daemon",
+            "t0": 400,
+            "t1": 500,
+            "weight": 1.7,
+            "mode": "linear"
+          },
+          {
+            "id": "endless-pilgrimage",
+            "t0": 500,
+            "t1": 600,
+            "weight": 1.3,
+            "mode": "linear"
+          }
+        ]
+      },
+      "ticks": [
+        {
+          "t": 8,
+          "segment": "hermetic-dawn",
+          "label": "1548",
+          "major": true
+        },
+        {
+          "t": 88,
+          "segment": "hermetic-dawn",
+          "label": "1583",
+          "major": false
+        },
+        {
+          "t": 108,
+          "segment": "prague-trebon",
+          "label": "1583",
+          "major": true
+        },
+        {
+          "t": 188,
+          "segment": "prague-trebon",
+          "label": "1592",
+          "major": false
+        },
+        {
+          "t": 208,
+          "segment": "inquisition-twilight",
+          "label": "1592",
+          "major": true
+        },
+        {
+          "t": 288,
+          "segment": "inquisition-twilight",
+          "label": "1612",
+          "major": false
+        },
+        {
+          "t": 308,
+          "segment": "solitudes-era",
+          "label": "1950s",
+          "major": true
+        },
+        {
+          "t": 388,
+          "segment": "solitudes-era",
+          "label": "1975",
+          "major": false
+        },
+        {
+          "t": 408,
+          "segment": "love-daemon",
+          "label": "1976",
+          "major": true
+        },
+        {
+          "t": 488,
+          "segment": "love-daemon",
+          "label": "1982",
+          "major": false
+        },
+        {
+          "t": 508,
+          "segment": "endless-pilgrimage",
+          "label": "1983",
+          "major": true
+        },
+        {
+          "t": 588,
+          "segment": "endless-pilgrimage",
+          "label": "1986",
+          "major": false
+        }
+      ]
+    },
+    "correspondences": [
+      {
+        "id": "port-1",
+        "from": "ae-scrying-begins",
+        "to": "ae-arcady-archive",
+        "kind": "portal",
+        "ratioLabel": "Kraft's novels"
+      },
+      {
+        "id": "port-2",
+        "from": "ae-trebon-pact",
+        "to": "ae-pierce-rosie",
+        "kind": "portal",
+        "ratioLabel": "Love & Sleep"
+      },
+      {
+        "id": "port-3",
+        "from": "ae-dee-rudolf-end",
+        "to": "ae-europe-pilgrimage",
+        "kind": "portal",
+        "ratioLabel": "Prague & Třeboň"
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "id": "dee-kelley",
+      "label": "Dee & Kelley",
+      "sublabel": "Mortlake · Prague · Třeboň",
+      "kind": "thread",
+      "tint": "#9c3543",
+      "axisId": "A"
+    },
+    {
+      "id": "bruno-rudolf",
+      "label": "Bruno & Rudolf II",
+      "sublabel": "Nola · London · Venice · Rome",
+      "kind": "thread",
+      "tint": "#286d8a",
+      "axisId": "B"
+    },
+    {
+      "id": "kraft-archive",
+      "label": "Fellowes Kraft",
+      "sublabel": "Arcady Manuscripts · Ægypt",
+      "kind": "thread",
+      "tint": "#2b7a57",
+      "axisId": "B"
+    },
+    {
+      "id": "faraway-hills",
+      "label": "Faraway Hills",
+      "sublabel": "Pierce · Rosie · Mike · Sam",
+      "kind": "realm",
+      "tint": "#b57d18",
+      "axisId": "B"
+    }
+  ],
+  "spans": [
+    {
+      "id": "sp-1",
+      "label": "Dee & Kelley Angelic Scrying",
+      "track": "dee-kelley",
+      "t0": 72,
+      "t1": 180,
+      "kind": "era",
+      "books": [
+        "The Solitudes (Ægypt)",
+        "Love & Sleep"
+      ],
+      "note": "1582–1589 — Seven years of Enochian angelic conversations from Mortlake to Prague and Třeboň, culminating in the fateful 1587 wife-swapping covenant."
+    },
+    {
+      "id": "sp-2",
+      "label": "Bruno's Inquisition Trial",
+      "track": "bruno-rudolf",
+      "t0": 210,
+      "t1": 262,
+      "kind": "exile",
+      "books": [
+        "Dæmonomania",
+        "Endless Things"
+      ],
+      "note": "1592–1600 — Eight years of Venetian and Roman incarceration ending on Campo de' Fiori as the Hermetic cosmos yields to mechanistic modernity."
+    },
+    {
+      "id": "sp-3",
+      "label": "Fellowes Kraft's Arcady Years",
+      "track": "kraft-archive",
+      "t0": 312,
+      "t1": 356,
+      "kind": "lifespan",
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "1920s–1974 — Historical novelist Fellowes Kraft writes his Renaissance romances and unfinished Ægypt manuscript in the Faraway Hills before dying in 1974."
+    },
+    {
+      "id": "sp-4",
+      "label": "Pierce's Faraway Hills Decade",
+      "track": "faraway-hills",
+      "t0": 366,
+      "t1": 592,
+      "kind": "era",
+      "books": [
+        "The Solitudes (Ægypt)",
+        "Love & Sleep",
+        "Dæmonomania",
+        "Endless Things"
+      ],
+      "note": "1975–1986 — Eleven transformative years during which Pierce Moffett loves Rosie, survives the Powerhouse darkening, and proves the world holds more than one history."
+    }
+  ],
+  "events": [
+    {
+      "id": "ae-bruno-born",
+      "name": "Giordano Bruno Born in Nola",
+      "t": 10,
+      "segment": "hermetic-dawn",
+      "date": "1548",
+      "era": "hermetic-dawn",
+      "track": "bruno-rudolf",
+      "kind": "birth",
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "Born in Nola under the old magical dispensation, Filippo Bruno grows into the Dominican visionary who teaches infinite worlds and the Art of Memory."
+    },
+    {
+      "id": "ae-dee-monas",
+      "name": "Dee Writes Monas Hieroglyphica",
+      "t": 36,
+      "segment": "hermetic-dawn",
+      "date": "1564",
+      "era": "hermetic-dawn",
+      "track": "dee-kelley",
+      "kind": "discovery",
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "Elizabethan polymath John Dee composes the Monas Hieroglyphica, seeking the unified celestial key linking mathematics, alchemy, and angelic language."
+    },
+    {
+      "id": "ae-scrying-begins",
+      "name": "Dee & Kelley Begin Scrying",
+      "t": 72,
+      "segment": "hermetic-dawn",
+      "date": "March 1582",
+      "era": "hermetic-dawn",
+      "track": "dee-kelley",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "Gazing into Dee's obsidian showstone at Mortlake, roguish alchemist Edward Kelley channels the angel Uriel and the Enochian tongues."
+    },
+    {
+      "id": "ae-bruno-england",
+      "name": "Bruno Preaches in England",
+      "t": 90,
+      "segment": "hermetic-dawn",
+      "date": "1583–1585",
+      "era": "hermetic-dawn",
+      "track": "bruno-rudolf",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "Sheltering at the French embassy in London, Bruno publishes his Italian dialogues and proclaims the Egyptian restoration of natural magic."
+    },
+    {
+      "id": "ae-continental-flight",
+      "name": "Dee & Kelley Leave Mortlake",
+      "t": 112,
+      "segment": "prague-trebon",
+      "date": "Sept 1583",
+      "era": "prague-trebon",
+      "track": "dee-kelley",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Love & Sleep"
+      ],
+      "note": "With Jane Dee and their children, Dee and Kelley cross the North Sea into Central Europe while a mob ransacks Dee's Mortlake library behind them."
+    },
+    {
+      "id": "ae-rudolf-prague",
+      "name": "Audience with Rudolf II",
+      "t": 142,
+      "segment": "prague-trebon",
+      "date": "Sept 1584",
+      "era": "prague-trebon",
+      "track": "bruno-rudolf",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Love & Sleep"
+      ],
+      "note": "In the melancholic, alchemy-obsessed court of Holy Roman Emperor Rudolf II, Dee delivers angelic warnings while Kelley pursues transmutation."
+    },
+    {
+      "id": "ae-trebon-pact",
+      "name": "Wife-Swapping Pact at Třeboň",
+      "t": 174,
+      "segment": "prague-trebon",
+      "date": "April 1587",
+      "era": "prague-trebon",
+      "track": "dee-kelley",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Love & Sleep"
+      ],
+      "note": "At Rosenberg's castle in Třeboň, Kelley relays an angelic decree ordering all things in common—including Jane Dee and Joanna Kelley—fracturing the partnership forever."
+    },
+    {
+      "id": "ae-kelley-prison",
+      "name": "Rudolf Imprisons Kelley",
+      "t": 222,
+      "segment": "inquisition-twilight",
+      "date": "1591–1597",
+      "era": "inquisition-twilight",
+      "track": "dee-kelley",
+      "kind": "milestone",
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "Knighted yet unable to deliver reliable alchemical gold, Kelley is imprisoned by Rudolf II at Křivoklát and Hněvín, dying after a desperate escape fall."
+    },
+    {
+      "id": "ae-bruno-arrested",
+      "name": "Venice Arrests Giordano Bruno",
+      "t": 214,
+      "segment": "inquisition-twilight",
+      "date": "May 1592",
+      "era": "inquisition-twilight",
+      "track": "bruno-rudolf",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "Lured back to Italy to teach the Art of Memory, Bruno is betrayed by his Venetian host and extradited to Rome for eight years of interrogation."
+    },
+    {
+      "id": "ae-shakespeare",
+      "name": "Shakespeare's Hermetic Stage",
+      "t": 244,
+      "segment": "inquisition-twilight",
+      "date": "1590s–1611",
+      "era": "inquisition-twilight",
+      "track": "kraft-archive",
+      "kind": "revelation",
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "In Kraft's secret history, young Will Shakespeare brushes past Bruno and Dee, preserving the fading Hermetic world inside theatre and Prospero's drowned book."
+    },
+    {
+      "id": "ae-bruno-burned",
+      "name": "Bruno Executed in Rome",
+      "t": 264,
+      "segment": "inquisition-twilight",
+      "date": "Feb 17, 1600",
+      "era": "inquisition-twilight",
+      "track": "bruno-rudolf",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Endless Things"
+      ],
+      "note": "Refusing to recant his infinite cosmos, Bruno is burned in Rome at the turn of the century—the hinge moment when the old history yields to the new."
+    },
+    {
+      "id": "ae-dee-rudolf-end",
+      "name": "Deaths of Dee & Rudolf II",
+      "t": 288,
+      "segment": "inquisition-twilight",
+      "date": "1608–1612",
+      "era": "inquisition-twilight",
+      "track": "dee-kelley",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Endless Things"
+      ],
+      "note": "Impoverished John Dee dies at Mortlake in 1608/9 and deposed Rudolf II dies in Prague in 1612, closing the golden twilight of Renaissance Hermeticism."
+    },
+    {
+      "id": "ae-pierce-kentucky",
+      "name": "Pierce's Kentucky Childhood",
+      "t": 312,
+      "segment": "solitudes-era",
+      "date": "1950s",
+      "era": "solitudes-era",
+      "track": "faraway-hills",
+      "kind": "birth",
+      "books": [
+        "Love & Sleep"
+      ],
+      "note": "Growing up in the Cumberland hills of Kentucky, Pierce reads Fellowes Kraft's novels and experiences luminous childhood intuitions of an enchanted second world."
+    },
+    {
+      "id": "ae-kraft-writes",
+      "name": "Fellowes Kraft Writes Ægypt",
+      "t": 334,
+      "segment": "solitudes-era",
+      "date": "1950s–1974",
+      "era": "solitudes-era",
+      "track": "kraft-archive",
+      "kind": "discovery",
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "Retreating to the Faraway Hills under Boney Rasmussen's patronage, Kraft leaves behind an unfinished magnum opus linking Bruno, Dee, and Valens."
+    },
+    {
+      "id": "ae-kraft-dies",
+      "name": "Death of Fellowes Kraft",
+      "t": 356,
+      "segment": "solitudes-era",
+      "date": "1974",
+      "era": "solitudes-era",
+      "track": "kraft-archive",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "Kraft's death in the Faraway Hills sets up the literary estate at Arcady that draws unemployed historian Pierce Moffett into his unfinished work."
+    },
+    {
+      "id": "ae-pierce-bus",
+      "name": "Pierce Stranded at Blackbury",
+      "t": 372,
+      "segment": "solitudes-era",
+      "date": "Spring 1975",
+      "era": "solitudes-era",
+      "track": "faraway-hills",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "After losing his Barnabas College lectureship in New York, Pierce steps off a broken bus in Blackbury Jamboree, meets shepherd Spofford, and decides to stay."
+    },
+    {
+      "id": "ae-rosie-divorce",
+      "name": "Rosie Leaves Mike Mucho",
+      "t": 382,
+      "segment": "solitudes-era",
+      "date": "1975",
+      "era": "solitudes-era",
+      "track": "faraway-hills",
+      "kind": "divergence",
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "Moving with young daughter Sam to a quiet cottage near uncle Boney's Arcady estate, Rosie immerses herself in Fellowes Kraft's historical romances."
+    },
+    {
+      "id": "ae-arcady-archive",
+      "name": "Pierce Enters Kraft's Archive",
+      "t": 392,
+      "segment": "solitudes-era",
+      "date": "Autumn 1975",
+      "era": "solitudes-era",
+      "track": "kraft-archive",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "Commissioned to edit Fellowes Kraft's unpublished manuscript, Pierce discovers that Kraft's Renaissance obsession mirrors his own hunch about a second history."
+    },
+    {
+      "id": "ae-pierce-rosie",
+      "name": "Pierce & Rosie Fall in Love",
+      "t": 416,
+      "segment": "love-daemon",
+      "date": "1976–1977",
+      "era": "love-daemon",
+      "track": "faraway-hills",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Love & Sleep"
+      ],
+      "note": "Amid the lush summers of 1976–1977, Pierce and Rosie share a tender awakening while Pierce deciphers Kraft's Bohemian chapters on Dee, Kelley, and Rudolf II."
+    },
+    {
+      "id": "ae-mike-brachman",
+      "name": "Mike Seeks Spiritual Cure",
+      "t": 434,
+      "segment": "love-daemon",
+      "date": "1977–1978",
+      "era": "love-daemon",
+      "track": "faraway-hills",
+      "kind": "divergence",
+      "books": [
+        "Love & Sleep"
+      ],
+      "note": "Restless after his divorce, country physician Mike experiments with Beau Brachman's esoteric therapy before turning toward harsher charismatic certainties."
+    },
+    {
+      "id": "ae-powerhouse-rise",
+      "name": "Powerhouse Church Rises",
+      "t": 456,
+      "segment": "love-daemon",
+      "date": "1979–1980",
+      "era": "love-daemon",
+      "track": "faraway-hills",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "Echoing 16th-century witch-panics, the charismatic Powerhouse Church expands across the valley, convincing Mike Mucho that demonic forces afflict his family."
+    },
+    {
+      "id": "ae-sam-deliverance",
+      "name": "Sam's Deliverance Crisis",
+      "t": 474,
+      "segment": "love-daemon",
+      "date": "1980–1981",
+      "era": "love-daemon",
+      "track": "faraway-hills",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "Caught in a bitter custody fight between Rosie and Mike, dream-sensitive child Sam endures frightening deliverance rituals at the Powerhouse compound."
+    },
+    {
+      "id": "ae-faraway-rescue",
+      "name": "Rosie & Pierce Rescue Sam",
+      "t": 490,
+      "segment": "love-daemon",
+      "date": "1982",
+      "era": "love-daemon",
+      "track": "faraway-hills",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "Backed by Spofford and neighbors, Rosie and Pierce retrieve Sam from the Powerhouse crisis as Mike's militant zeal collapses into chastened remorse."
+    },
+    {
+      "id": "ae-book-completed",
+      "name": "Pierce Finishes Kraft's Legacy",
+      "t": 522,
+      "segment": "endless-pilgrimage",
+      "date": "1983–1984",
+      "era": "endless-pilgrimage",
+      "track": "kraft-archive",
+      "kind": "revelation",
+      "books": [
+        "Endless Things"
+      ],
+      "note": "With Kraft's papers assembled and Rosie rebuilding life in the valley, Pierce prepares to walk in person through the European landmarks of the secret history."
+    },
+    {
+      "id": "ae-europe-pilgrimage",
+      "name": "Pierce's European Pilgrimage",
+      "t": 556,
+      "segment": "endless-pilgrimage",
+      "date": "1984–1985",
+      "era": "endless-pilgrimage",
+      "track": "bruno-rudolf",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Endless Things"
+      ],
+      "note": "Crossing the Atlantic, Pierce traces Bruno's and Dee's actual footsteps across Cold War Prague, Třeboň, Venice, and Rome, uniting scholarship with lived pilgrimage."
+    },
+    {
+      "id": "ae-double-history",
+      "name": "Return to Living Ægypt",
+      "t": 588,
+      "segment": "endless-pilgrimage",
+      "date": "1986",
+      "era": "endless-pilgrimage",
+      "track": "faraway-hills",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Endless Things"
+      ],
+      "note": "Returning home as Sam heads toward college, Pierce accepts that the magical world of Ægypt never wholly vanished—it persists quietly inside ordinary time."
+    }
+  ],
+  "links": [
+    {
+      "from": "ae-bruno-arrested",
+      "to": "ae-powerhouse-rise",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Dæmonomania echo",
+      "shortLabel": "Dæmonomania echo",
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "Book Three braids 1590s Inquisitorial witch-panics with the 1980s Powerhouse deliverance fervor."
+    },
+    {
+      "from": "ae-bruno-burned",
+      "to": "ae-europe-pilgrimage",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Campo de' Fiori",
+      "shortLabel": "Campo de' Fiori",
+      "books": [
+        "Endless Things"
+      ],
+      "note": "Pierce concludes his European pilgrimage standing where Giordano Bruno burned in 1600."
+    },
+    {
+      "from": "ae-kraft-dies",
+      "to": "ae-arcady-archive",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Estate archive",
+      "shortLabel": "Estate archive",
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "Fellowes Kraft's 1974 death opens the Arcady archive that anchors Pierce's entire decade in the hills."
+    },
+    {
+      "from": "ae-europe-pilgrimage",
+      "to": "ae-double-history",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Histories unite",
+      "shortLabel": "Histories unite",
+      "books": [
+        "Endless Things"
+      ],
+      "note": "Pierce's return home merges Renaissance memory with modern life in the Faraway Hills."
+    }
   ]
 }

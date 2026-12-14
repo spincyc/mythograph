@@ -116,6 +116,9 @@ const Cartography = ((base, elevation, genealogy, labels, ornament, sky, symbols
     "settlements",
     "titles",
     "zoomLandmarks",
+    "genealogyOverlays",
+    "edgeLabels",
+    "focusActiveBooks",
     "routes",
     "chevrons",
     "badges",
@@ -162,7 +165,8 @@ const Cartography = ((base, elevation, genealogy, labels, ornament, sky, symbols
               ? timeline(c, data.geography, geom, data, renderOpts)
               : terrain(c, data, marks, geom, renderOpts);
 
-    const background = renderBackground({ displayOpts });
+    const activeBooks = opts.activeBooks || null;
+    const background = renderBackground({ displayOpts, activeBooks });
     const sepMarkup = separators(c, data.geography.panels);
     const terrainLayer = group(attrs, background + sepMarkup);
 
@@ -179,6 +183,7 @@ const Cartography = ((base, elevation, genealogy, labels, ornament, sky, symbols
         attrs,
         renderBackground({
           displayOpts,
+          activeBooks,
           box,
           zoomRatio: inferredZoom,
           skipOrnaments: true,

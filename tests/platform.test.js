@@ -1232,4 +1232,204 @@ test("genealogy and timeline charts support cycles, mixtures, eugenics, scale br
     }),
   );
   assert.throws(() => compile({ spec: badTl }), /unknown event ghost/);
+
+  // Genealogy v2 rejects non-genealogical `mentorship` edges
+  const badMent = path.join(dir, "bad-ment.json");
+  fs.writeFileSync(
+    badMent,
+    JSON.stringify({
+      version: 1,
+      id: "bad-ment",
+      name: "Bad Mentorship",
+      geography: {
+        chart: "genealogy",
+        nodes: [
+          { id: "a", name: "Master", at: [200, 200] },
+          { id: "b", name: "Pupil", at: [200, 360] },
+        ],
+        edges: [{ from: "a", to: "b", kind: "mentorship" }],
+      },
+    }),
+  );
+  assert.throws(() => compile({ spec: badMent }), /mentorship/);
+});
+
+test("Genealogy v2 and Timeline v2 production quality gates across all 18 genealogies and 53 timelines", () => {
+  const AtlasGenealogy = require("../atlas/render/genealogy");
+  const AtlasTimelineLayout = require("../atlas/render/timeline-layout");
+  const dataDir = path.join(root, "data");
+
+  // Segment vs AABB intersection (Liang–Barsky) for card-piercing gate
+  function segHitsRect(x1, y1, x2, y2, rx, ry, rw, rh, pad = 1) {
+    const xmin = rx - pad, xmax = rx + rw + pad, ymin = ry - pad, ymax = ry + rh + pad;
+    let t0 = 0, t1 = 1;
+    const dx = x2 - x1, dy = y2 - y1;
+    const p = [-dx, dx, -dy, dy];
+    const q = [x1 - xmin, xmax - x1, y1 - ymin, ymax - y1];
+    for (let i = 0; i < 4; i++) {
+      if (Math.abs(p[i]) < 1e-9) {
+        if (q[i] < 0) return false;
+      } else {
+        const t = q[i] / p[i];
+        if (p[i] < 0) {
+          if (t > t1) return false;
+          if (t > t0) t0 = t;
+        } else {
+          if (t < t0) return false;
+          if (t < t1) t1 = t;
+        }
+      }
+    }
+    return t0 <= t1;
+  }
+  function polyHits(pts, rects, ignore) {
+    let hits = 0;
+    for (const r of rects) {
+      if (ignore.has(r.id)) continue;
+      for (let i = 1; i < pts.length; i++) {
+        if (segHitsRect(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], r.x, r.y, r.w, r.h, 1)) {
+          hits++;
+          break;
+        }
+      }
+    }
+    return hits;
+  }
+
+  // 1. All 18 kept genealogies pass zero-overlap, zero-piercing, zero-ellipsis, zero-inversion gates
+  const genDirs = fs.readdirSync(dataDir).filter((d) => d.endsWith("-genealogy")).sort();
+  assert.equal(genDirs.length, 18, "exactly 18 high-value genealogies shipped after cold audit");
+  for (const d of genDirs) {
+    const geo = JSON.parse(fs.readFileSync(path.join(dataDir, d, "geography.json"), "utf8"));
+    const geom = AtlasGenealogy.prepare(geo);
+    const rects = geom.nodes.map((n) => ({ id: n.id, ...n._rect }));
+    for (let i = 0; i < rects.length; i++) {
+      const a = rects[i];
+      assert.ok(!a.sub || a.h >= 32, `${d}/${a.id}: cramped card height ${a.h}`);
+      assert.doesNotMatch(`${a.displayName} ${a.sub}`, /…|\.\.\./, `${d}/${a.id}: ellipsis in card text`);
+      const host = (geo.bands || []).find(
+        (b) => a.cx >= b.left - 1 && a.cx <= b.right + 1 && a.cy >= b.top - 1 && a.cy <= b.bottom + 1,
+      );
+      if (host) {
+        assert.ok(a.x >= host.left + 1 && a.x + a.w <= host.right - 1, `${d}/${a.id}: card overflows panel ${host.id}`);
+      }
+      for (let j = i + 1; j < rects.length; j++) {
+        const b = rects[j];
+        assert.ok(
+          !(a.x < b.x + b.w - 1 && a.x + a.w > b.x + 1 && a.y < b.y + b.h - 1 && a.y + a.h > b.y + 1),
+          `${d}: card overlap between ${a.id} and ${b.id}`,
+        );
+      }
+    }
+    for (const h of geo.houses || []) assert.doesNotMatch(h.name, /…|\.\.\./, `${d}: ellipsis in house ${h.name}`);
+    for (const e of geom.edges) {
+      assert.notEqual(e.kind, "mentorship", `${d}: forbidden mentorship edge`);
+      assert.equal(polyHits(e.pts, rects, new Set([e.from, e.to])), 0, `${d}: edge ${e.from}->${e.to} pierces card`);
+      if (e.kind === "identity" && !e.crossRow && e.certainty !== "disputed") {
+        assert.ok(Math.abs(e.fromNode.at[1] - e.toNode.at[1]) <= 24, `${d}: displaced identity ${e.from}-${e.to}`);
+      }
+    }
+    for (const u of geom.unions) {
+      const rel = new Set([...u.partners, ...(u.children || [])]);
+      for (const s of [...u.partnerSegs, ...u.childSegs]) {
+        assert.equal(polyHits(s.pts, rects, rel), 0, `${d}: union ${u.partners.join("+")} pierces card`);
+      }
+    }
+    if (d !== "dark-genealogy") {
+      const byId = Object.fromEntries(geo.nodes.map((n) => [n.id, n]));
+      const panelOf = (n) =>
+        (geo.bands || []).find((b) => n.at[0] >= b.left - 1 && n.at[0] <= b.right + 1 && n.at[1] >= b.top - 1 && n.at[1] <= b.bottom + 1)?.id || "none";
+      for (const u of geo.unions || []) {
+        const pPan = new Set(u.partners.map((p) => panelOf(byId[p])));
+        const maxPy = Math.max(...u.partners.map((p) => byId[p].at[1]));
+        for (const ch of u.children || []) {
+          if (pPan.has(panelOf(byId[ch]))) {
+            assert.ok(byId[ch].at[1] > maxPy + 5, `${d}: inverted union child ${u.partners.join("+")}->${ch}`);
+          }
+        }
+      }
+    }
+  }
+
+  // Verify Solar Cycle genealogy overlay toggle hides Layer 2 overlays cleanly while preserving structural pedigree
+  const solarGen = library({ ids: ["solar-cycle-genealogy"], reliefTier: "none" });
+  const solarData = { ...solarGen.worlds[0], assets: solarGen.shared };
+  const pWithOv = map.plate(solarData, "relief", { displayOpts: { genealogyOverlays: true } });
+  const pNoOv = map.plate(solarData, "relief", { displayOpts: { genealogyOverlays: false } });
+  assert.match(pWithOv.ground, /⊕|✦/, "overlays enabled renders fusion/riding medallions");
+  assert.ok(pNoOv.ground.length < pWithOv.ground.length, "genealogyOverlays=false hides Layer 2 ontological edges");
+
+  // 2. All 53 timelines span all 5 archetypes, per-volume books, and pass zero-overlap/zero-inversion gates
+  const tlDirs = fs.readdirSync(dataDir).filter((d) => d.endsWith("-timeline")).sort();
+  assert.equal(tlDirs.length, 53, "all 53 collections ship Timeline v2 sheets");
+  const archCounts = {};
+  let totalTlBooks = 0;
+  for (const d of tlDirs) {
+    const mapJson = JSON.parse(fs.readFileSync(path.join(dataDir, d, "map.json"), "utf8"));
+    totalTlBooks += (mapJson.books || []).length;
+    const rawGeo = fs.readFileSync(path.join(dataDir, d, "geography.json"), "utf8");
+    assert.doesNotMatch(rawGeo, /…|\.\.\./, `${d}: ellipsis in timeline geography`);
+    const geo = JSON.parse(rawGeo);
+    const g = AtlasTimelineLayout.prepare(geo);
+    const archKey = g.archetype + (g.warpMeta?.mode ? `:${g.warpMeta.mode}` : "");
+    archCounts[archKey] = (archCounts[archKey] || 0) + 1;
+
+    // Event label zero-overlap & frame bounds
+    for (let i = 0; i < g.events.length; i++) {
+      const a = g.events[i]._labelBox;
+      assert.ok(a, `${d}: missing _labelBox on ${g.events[i].id}`);
+      assert.ok(a[0] >= 12 && a[2] <= 1388 && a[1] >= 12 && a[3] <= 948, `${d}/${g.events[i].id}: OOB label`);
+      for (let j = i + 1; j < g.events.length; j++) {
+        const b = g.events[j]._labelBox;
+        assert.ok(
+          !(a[0] < b[2] - 0.5 && a[2] > b[0] + 0.5 && a[1] < b[3] - 0.5 && a[3] > b[1] + 0.5),
+          `${d}: event label overlap ${g.events[i].id} vs ${g.events[j].id}`,
+        );
+      }
+      if (g.archetype !== "warp" && g.events[i].t !== undefined && !g.events[i].prologue) {
+        for (let j = i + 1; j < g.events.length; j++) {
+          if (g.events[j].t !== undefined && !g.events[j].prologue) {
+            if (g.events[i].t < g.events[j].t - 0.1) assert.ok(g.events[i].at[0] <= g.events[j].at[0] + 0.5, `${d}: X(t) inversion`);
+            if (g.events[j].t < g.events[i].t - 0.1) assert.ok(g.events[j].at[0] <= g.events[i].at[0] + 0.5, `${d}: X(t) inversion`);
+          }
+        }
+      }
+    }
+    // Span zero-overlap on same track
+    for (let i = 0; i < g.spans.length; i++) {
+      const a = g.spans[i]._box;
+      for (let j = i + 1; j < g.spans.length; j++) {
+        if (g.spans[i].track !== g.spans[j].track) continue;
+        const b = g.spans[j]._box;
+        assert.ok(!(a[0] < b[2] - 0.5 && a[2] > b[0] + 0.5 && a[1] < b[3] - 0.5 && a[3] > b[1] + 0.5), `${d}: span overlap`);
+      }
+    }
+    // Tick label zero-overlap
+    for (const ax of [g.axis, ...(g.secondaryAxes || [])].filter(Boolean)) {
+      const vis = (ax.ticks || []).filter((t) => t._showLabel !== false).sort((a, b) => a.x - b.x);
+      for (let i = 1; i < vis.length; i++) {
+        const w0 = AtlasTimelineLayout.measureText(vis[i - 1].label, vis[i - 1].major ? 9.6 : 8.2, { bold: true });
+        const w1 = AtlasTimelineLayout.measureText(vis[i].label, vis[i].major ? 9.6 : 8.2, { bold: true });
+        assert.ok(vis[i - 1].x + w0 / 2 <= vis[i].x - w1 / 2 + 0.5, `${d}: ruler tick overlap`);
+      }
+    }
+    // Membrane pill zero-overlap
+    const pbs = (g.correspondences || []).map((c) => c._pillBox).filter(Boolean);
+    for (let i = 0; i < pbs.length; i++) {
+      for (let j = i + 1; j < pbs.length; j++) {
+        const a = pbs[i], b = pbs[j];
+        assert.ok(!(a[0] < b[2] - 0.5 && a[2] > b[0] + 0.5 && a[1] < b[3] - 0.5 && a[3] > b[1] + 0.5), `${d}: membrane pill overlap`);
+      }
+    }
+  }
+  assert.ok(totalTlBooks >= 280, `expected >= 280 per-volume timeline books, got ${totalTlBooks}`);
+  for (const key of ["chronicle", "braid", "clock", "warp:dilation", "warp:narrative", "cycle"]) {
+    assert.ok((archCounts[key] || 0) >= 5, `expected >= 5 timelines using archetype ${key}, got ${archCounts[key] || 0}`);
+  }
+
+  // Verify spoiler-safe book dimming (`activeBooks`) dims off-book events to 0.20 opacity in SVG
+  const darkTl = library({ ids: ["dark-timeline"], reliefTier: "none" });
+  const darkData = { ...darkTl.worlds[0], assets: darkTl.shared };
+  const pBook1 = map.plate(darkData, "relief", { activeBooks: new Set([darkTl.worlds[0].books[0].title]) });
+  assert.match(pBook1.ground, /opacity="\.20"/, "activeBooks must spoiler-dim off-volume timeline events");
 });

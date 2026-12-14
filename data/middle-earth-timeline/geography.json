@@ -1,846 +1,1560 @@
 {
   "chart": "timeline",
-  "calendar": "Years of the Trees (YT; 1 Valian Year ≈ 9.582 solar…",
+  "archetype": "braid",
   "cartouche": [
-    256,
+    290,
     36
   ],
-  "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
-    "ticks": [
-      {
-        "x": 116.3,
-        "label": "YT 1–YT 1500",
-        "sublabel": "Years of the Trees",
-        "major": true
-      },
-      {
-        "x": 375.6,
-        "label": "FA 1–FA 590",
-        "sublabel": "First Age of the…",
-        "major": true,
-        "break": true
-      },
-      {
-        "x": 651.7,
-        "label": "SA 1–SA 3441",
-        "sublabel": "Second Age",
-        "major": true
-      },
-      {
-        "x": 995,
-        "label": "TA 1–TA 3021",
-        "sublabel": "Third Age",
-        "major": true
-      },
-      {
-        "x": 1304.6,
-        "label": "FoA 1–FoA 121+",
-        "sublabel": "Fourth Age",
-        "major": true
-      }
-    ]
-  },
-  "eras": [
-    {
-      "id": "era-yt",
-      "label": "Years of the Trees",
-      "dates": "YT 1–YT 1500",
-      "xLeft": 40,
-      "xRight": 192.5,
-      "kind": "mythic"
-    },
-    {
-      "id": "era-fa",
-      "label": "First Age of the Sun",
-      "dates": "FA 1–FA 590",
-      "xLeft": 198.5,
-      "xRight": 552.6,
-      "kind": "era"
-    },
-    {
-      "id": "era-sa",
-      "label": "Second Age",
-      "dates": "SA 1–SA 3441",
-      "xLeft": 558.6,
-      "xRight": 744.7,
-      "kind": "era"
-    },
-    {
-      "id": "era-ta",
-      "label": "Third Age",
-      "dates": "TA 1–TA 3021",
-      "xLeft": 750.7,
-      "xRight": 1239.2,
-      "kind": "era"
-    },
-    {
-      "id": "era-foa",
-      "label": "Fourth Age",
-      "dates": "FoA 1–FoA 121+",
-      "xLeft": 1245.2,
-      "xRight": 1364,
-      "kind": "epoch"
-    }
-  ],
-  "tracks": [
-    {
-      "id": "trk-valinor",
-      "label": "Valinor & Beleriand",
-      "sublabel": "Elves, Silmarils &…",
-      "yTop": 170,
-      "yBottom": 310,
-      "kind": "realm",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "trk-numenor",
-      "label": "Númenor, Arnor & Gondor",
-      "sublabel": "Line of Elros & Dúnedain",
-      "yTop": 320,
-      "yBottom": 460,
-      "kind": "realm",
-      "tint": "#9c3543"
-    },
-    {
-      "id": "trk-ring",
-      "label": "The One Ring & Mordor",
-      "sublabel": "Sauron & Ring-bearers",
-      "yTop": 470,
-      "yBottom": 610,
-      "kind": "thread",
-      "tint": "#2b7a57"
-    },
-    {
-      "id": "trk-shire",
-      "label": "Shire & Erebor",
-      "sublabel": "Hobbits & Durin's Folk",
-      "yTop": 620,
-      "yBottom": 760,
-      "kind": "realm",
-      "tint": "#7b4397"
-    },
-    {
-      "id": "trk-rohan",
-      "label": "Rohan & Free Peoples",
-      "sublabel": "Eorlingas, Fangorn &…",
-      "yTop": 770,
-      "yBottom": 910,
-      "kind": "faction",
-      "tint": "#a37a2b"
-    }
-  ],
-  "spans": [
-    {
-      "label": "Siege of Angband",
-      "track": "trk-valinor",
-      "x0": 150,
-      "x1": 431.5,
-      "y": 297,
-      "h": 13,
-      "kind": "war",
-      "note": "Long Peace of Beleriand broken by the Dagor Bragollach."
-    },
-    {
-      "label": "Kingdom of Númenor",
-      "track": "trk-numenor",
-      "x0": 570.4,
-      "x1": 1086.5,
-      "y": 447,
-      "h": 13,
-      "kind": "reign",
-      "note": "3,287 years from Elros Tar-Minyatur to Ar-Pharazôn's Akallabêth."
-    },
-    {
-      "label": "Gollum's Possession of the Ring",
-      "track": "trk-ring",
-      "x0": 570.4,
-      "x1": 1036.8,
-      "y": 597,
-      "h": 13,
-      "kind": "hibernation",
-      "note": "478 years beneath the Misty Mountains."
-    },
-    {
-      "label": "Quest of Erebor",
-      "track": "trk-shire",
-      "x0": 766.7,
-      "x1": 1184.7,
-      "y": 747,
-      "h": 13,
-      "kind": "voyage",
-      "note": "Bilbo Baggins & Thorin's Company reclaim the Lonely Mountain."
-    },
-    {
-      "label": "War of the Ring",
-      "track": "trk-ring",
-      "x0": 908.8,
-      "x1": 1223.2,
-      "y": 597,
-      "h": 13,
-      "kind": "war",
-      "note": "From Frodo leaving Bag End through the Scouring of the Shire."
-    },
-    {
-      "label": "Reign of King Elessar",
-      "track": "trk-numenor",
-      "x0": 958.5,
-      "x1": 1322.6,
-      "y": 447,
-      "h": 13,
-      "kind": "reign",
-      "note": "120-year restoration of the Reunited Kingdom of Gondor and Arnor."
-    }
-  ],
-  "events": [
-    {
-      "id": "ev-awakening",
-      "name": "Awakening of the Elves at Cuiviénen",
-      "at": [
-        64.4,
-        226
-      ],
-      "date": "YT 1050",
-      "era": "era-yt",
-      "track": "trk-valinor",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Firstborn awake under starlight; Oromë leads the Great Journey westward."
-    },
-    {
-      "id": "ev-silmarils",
-      "name": "Forging of the Silmarils",
-      "at": [
-        116.3,
-        270.8
-      ],
-      "date": "YT 1450",
-      "era": "era-yt",
-      "track": "trk-valinor",
-      "kind": "discovery",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Fëanor captures the blended light of Laurelin and Telperion in three jewels."
-    },
-    {
-      "id": "ev-darkening",
-      "name": "Darkening of Valinor & First…",
-      "at": [
-        168.1,
-        248.4
-      ],
-      "date": "YT 1495",
-      "era": "era-yt",
-      "track": "trk-valinor",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Darkening of Valinor & First Kinslaying — Morgoth and Ungoliant destroy the Two Trees and steal the Silmarils; Fëanor swears his Oath and slays Teleri at Alqualondë."
-    },
-    {
-      "id": "ev-first-sun",
-      "name": "First Rising of the Sun",
-      "at": [
-        232.5,
-        226
-      ],
-      "date": "FA 1",
-      "era": "era-fa",
-      "track": "trk-valinor",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Fingolfin's host crosses the Helcaraxë into Middle-earth as Men awake in Hildórien."
-    },
-    {
-      "id": "ev-bragollach",
-      "name": "Dagor Bragollach (Battle of Sudden…",
-      "at": [
-        268.3,
-        270.8
-      ],
-      "date": "FA 455",
-      "era": "era-fa",
-      "track": "trk-valinor",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Dagor Bragollach (Battle of Sudden Flame) — Morgoth breaks the Siege of Angband; Fingolfin falls in duel with Morgoth in FA 456."
-    },
-    {
-      "id": "ev-beren-luthien",
-      "name": "Quest of the Silmaril (Beren &…",
-      "at": [
-        304,
-        248.4
-      ],
-      "date": "FA 465–FA 466",
-      "era": "era-fa",
-      "track": "trk-valinor",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Quest of the Silmaril (Beren & Lúthien) — Finrod dies saving Beren; Lúthien enchants Morgoth; Beren takes a Silmaril from Angband."
-    },
-    {
-      "id": "ev-nirnaeth",
-      "name": "Nirnaeth Arnoediad (Unnumbered…",
-      "at": [
-        339.8,
-        226
-      ],
-      "date": "FA 472",
-      "era": "era-fa",
-      "track": "trk-valinor",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Nirnaeth Arnoediad (Unnumbered Tears) — Shattering defeat of the Union of Maedhros; Fingon slain; Húrin captured and cursed."
-    },
-    {
-      "id": "ev-nargothrond",
-      "name": "Fall of Nargothrond",
-      "at": [
-        375.6,
-        270.8
-      ],
-      "date": "FA 495",
-      "era": "era-fa",
-      "track": "trk-valinor",
-      "kind": "battle",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Glaurung sacks Nargothrond after Túrin's bridge exposes the hidden fortress."
-    },
-    {
-      "id": "ev-turin-death",
-      "name": "Slaying of Glaurung & Death of Túrin",
-      "at": [
-        411.3,
-        248.4
-      ],
-      "date": "FA 499",
-      "era": "era-fa",
-      "track": "trk-valinor",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Glaurung's dying words reveal Niënor's identity; both siblings perish at Cabed-en-Aras."
-    },
-    {
-      "id": "ev-doriath",
-      "name": "Ruin of Doriath (Second Kinslaying)",
-      "at": [
-        447.1,
-        226
-      ],
-      "date": "FA 506",
-      "era": "era-fa",
-      "track": "trk-valinor",
-      "kind": "battle",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Sons of Fëanor assault Menegroth for the Silmaril; Dior falls and Elwing flees to Sirion."
-    },
-    {
-      "id": "ev-gondolin",
-      "name": "Fall of Gondolin",
-      "at": [
-        482.8,
-        270.8
-      ],
-      "date": "FA 510",
-      "era": "era-fa",
-      "track": "trk-valinor",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Betrayed by Maeglin; Turgon falls while Tuor, Idril, and young Eärendil escape south."
-    },
-    {
-      "id": "ev-war-wrath",
-      "name": "Eärendil's Voyage & War of Wrath",
-      "at": [
-        518.6,
-        248.4
-      ],
-      "date": "FA 542–FA 587",
-      "era": "era-fa",
-      "track": "trk-valinor",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Host of Valinor overthrows Morgoth; Beleriand sinks beneath the sea, ending the First Age."
-    },
-    {
-      "id": "ev-numenor",
-      "name": "Founding of Númenor by Elros",
-      "at": [
-        588.4,
-        376
-      ],
-      "date": "SA 32",
-      "era": "era-sa",
-      "track": "trk-numenor",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Edain settle Andor; Elros Tar-Minyatur crowned first King."
-    },
-    {
-      "id": "ev-akallabeth",
-      "name": "Akallabêth (Downfall of Númenor)",
-      "at": [
-        714.9,
-        420.8
-      ],
-      "date": "SA 3319",
-      "era": "era-sa",
-      "track": "trk-numenor",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Ar-Pharazôn assails Aman; Eru reshapes the world into a sphere; Elendil and his sons escape to found Arnor and Gondor (SA 3320)."
-    },
-    {
-      "id": "ev-rings-forged",
-      "name": "Forging of the Rings of Power &…",
-      "at": [
-        588.4,
-        526
-      ],
-      "date": "SA 1500–SA 1600",
-      "era": "era-sa",
-      "track": "trk-ring",
-      "kind": "discovery",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Forging of the Rings of Power & One Ring — Sauron as Annatar guides Celebrimbor in Eregion, then secretly forges the One Ring in Orodruin."
-    },
-    {
-      "id": "ev-last-alliance",
-      "name": "War of the Last Alliance",
-      "at": [
-        714.9,
-        570.8
-      ],
-      "date": "SA 3429–SA 3441",
-      "era": "era-sa",
-      "track": "trk-ring",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Gil-galad and Elendil fall defeating Sauron; Isildur cuts the One Ring from Sauron's hand."
-    },
-    {
-      "id": "ev-gladden",
-      "name": "Disaster of the Gladden Fields",
-      "at": [
-        784.7,
-        526
-      ],
-      "date": "TA 2",
-      "era": "era-ta",
-      "track": "trk-ring",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Isildur slain by Orcs; the One Ring slips from his finger into the Anduin for 2,461 years."
-    },
-    {
-      "id": "ev-gollum-ring",
-      "name": "Déagol & Sméagol Find the One Ring",
-      "at": [
-        889.8,
-        570.8
-      ],
-      "date": "TA 2463",
-      "era": "era-ta",
-      "track": "trk-ring",
-      "kind": "discovery",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Sméagol murders Déagol and retreats under the Misty Mountains, becoming Gollum."
-    },
-    {
-      "id": "ev-council",
-      "name": "Council of Elrond & Formation of…",
-      "at": [
-        995,
-        548.4
-      ],
-      "date": "TA 3018 (Oct 25)",
-      "era": "era-ta",
-      "track": "trk-ring",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Council of Elrond & Formation of the Fellowship — Nine Walkers commit to destroy the One Ring in Mount Doom."
-    },
-    {
-      "id": "ev-khazad-dum",
-      "name": "Bridge of Khazad-dûm & Breaking of…",
-      "at": [
-        1100.1,
-        526
-      ],
-      "date": "TA 3019 (Jan 15–Feb 26)",
-      "era": "era-ta",
-      "track": "trk-ring",
-      "kind": "divergence",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Bridge of Khazad-dûm & Breaking of the Fellowship — Gandalf falls battling the Balrog (returning as Gandalf the White); Boromir dies at Amon Hen as the Fellowship splits three ways."
-    },
-    {
-      "id": "ev-mount-doom",
-      "name": "Destruction of the One Ring & Fall…",
-      "at": [
-        1205.2,
-        570.8
-      ],
-      "date": "TA 3019 (Mar 25)",
-      "era": "era-ta",
-      "track": "trk-ring",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Destruction of the One Ring & Fall of Sauron — At the Battle of the Morannon, Gollum bites the Ring from Frodo's hand and plunges into the Cracks of Doom."
-    },
-    {
-      "id": "ev-istari",
-      "name": "Arrival of the Istari (Wizards)",
-      "at": [
-        784.7,
-        826
-      ],
-      "date": "c. TA 1000",
-      "era": "era-ta",
-      "track": "trk-rohan",
-      "kind": "milestone",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Saruman, Gandalf, Radagast, and the Blue Wizards arrive at the Grey Havens; Círdan gives Narya to Gandalf."
-    },
-    {
-      "id": "ev-helms-deep",
-      "name": "Battle of the Hornburg & Fall of…",
-      "at": [
-        1205.2,
-        870.8
-      ],
-      "date": "TA 3019 (Mar 3–4)",
-      "era": "era-ta",
-      "track": "trk-rohan",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Battle of the Hornburg & Fall of Isengard — Théoden, Aragorn, and Gandalf break Saruman's Uruk-hai while Treebeard's Ents drown Isengard."
-    },
-    {
-      "id": "ev-moria-fall",
-      "name": "Awakening of Durin's Bane in…",
-      "at": [
-        784.7,
-        676
-      ],
-      "date": "TA 1980",
-      "era": "era-ta",
-      "track": "trk-shire",
-      "kind": "apocalypse",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Awakening of Durin's Bane in Khazad-dûm — Dwarves delve too deep and rouse a Balrog of Morgoth; Durin VI slain and Moria abandoned."
-    },
-    {
-      "id": "ev-erebor",
-      "name": "Quest of Erebor & Riddles in the…",
-      "at": [
-        924.9,
-        720.8
-      ],
-      "date": "TA 2941",
-      "era": "era-ta",
-      "track": "trk-shire",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Quest of Erebor & Riddles in the Dark — Bilbo finds the One Ring beneath the Misty Mountains; Bard slays Smaug; Thorin dies at the Battle of Five Armies."
-    },
-    {
-      "id": "ev-party",
-      "name": "Bilbo's Farewell Party & Ring…",
-      "at": [
-        1065,
-        698.4
-      ],
-      "date": "TA 3001 (Sep 22)",
-      "era": "era-ta",
-      "track": "trk-shire",
-      "kind": "milestone",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Bilbo's Farewell Party & Ring Transfer — Bilbo leaves Bag End and the Ring to Frodo; Gandalf begins seventeen years of research."
-    },
-    {
-      "id": "ev-havens",
-      "name": "Passing of the Ring-bearers at the…",
-      "at": [
-        1205.2,
-        676
-      ],
-      "date": "TA 3021 (Sep 29)",
-      "era": "era-ta",
-      "track": "trk-shire",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Passing of the Ring-bearers at the Grey Havens — Elrond, Galadriel, Gandalf, Bilbo, and Frodo sail into the West, closing the Third Age."
-    },
-    {
-      "id": "ev-pelennor",
-      "name": "Battle of the Pelennor Fields",
-      "at": [
-        784.7,
-        376
-      ],
-      "date": "TA 3019 (Mar 15)",
-      "era": "era-ta",
-      "track": "trk-numenor",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Théoden falls, Éowyn and Merry slay the Witch-king, Denethor burns, and Aragorn arrives up the Anduin with the Corsairs' fleet."
-    },
-    {
-      "id": "ev-coronation",
-      "name": "Coronation & Wedding of Aragorn…",
-      "at": [
-        1205.2,
-        420.8
-      ],
-      "date": "TA 3019 (May 1 &…",
-      "era": "era-ta",
-      "track": "trk-numenor",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Coronation & Wedding of Aragorn and Arwen — King Elessar crowned; Arwen weds Aragorn; Hobbits later fight the Scouring of the Shire (Nov 3)."
-    },
-    {
-      "id": "ev-sam-west",
-      "name": "Samwise Sails West",
-      "at": [
-        1304.6,
-        695.6
-      ],
-      "date": "FoA 61 (Sep 22)",
-      "era": "era-foa",
-      "track": "trk-shire",
-      "kind": "milestone",
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "After Rose Cotton's death, Sam entrusts the Red Book to Elanor and departs as the last Ring-bearer."
-    },
-    {
-      "id": "ev-elessar-death",
-      "name": "Death of King Elessar & Departure…",
-      "at": [
-        1304.6,
-        395.6
-      ],
-      "date": "FoA 120 (Mar 1)",
-      "era": "era-foa",
-      "track": "trk-numenor",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Death of King Elessar & Departure of Legolas and Gimli — Aragorn surrenders his life; Eldarion takes the crown; Arwen dies in Lórien (FoA 121); Legolas builds a grey ship and sails West with Gimli."
-    }
-  ],
-  "links": [
-    {
-      "from": "ev-silmarils",
-      "to": "ev-darkening",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Morgoth's lust for the…"
-    },
-    {
-      "from": "ev-beren-luthien",
-      "to": "ev-war-wrath",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Silmaril descends to…"
-    },
-    {
-      "from": "ev-war-wrath",
-      "to": "ev-numenor",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Valar gift Númenor to…"
-    },
-    {
-      "from": "ev-rings-forged",
-      "to": "ev-last-alliance",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Sauron's dominion…"
-    },
-    {
-      "from": "ev-akallabeth",
-      "to": "ev-last-alliance",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Exiles of Númenor…"
-    },
-    {
-      "from": "ev-last-alliance",
-      "to": "ev-gladden",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Isildur keeps the One Ring"
-    },
-    {
-      "from": "ev-gladden",
-      "to": "ev-gollum-ring",
-      "kind": "hibernation",
-      "certainty": "canonical",
-      "label": "2,461 years lost in…"
-    },
-    {
-      "from": "ev-gollum-ring",
-      "to": "ev-erebor",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Ring abandons Gollum and…"
-    },
-    {
-      "from": "ev-erebor",
-      "to": "ev-council",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Gandalf identifies…"
-    },
-    {
-      "from": "ev-khazad-dum",
-      "to": "ev-helms-deep",
-      "kind": "divergence",
-      "certainty": "canonical",
-      "label": "Three Hunters & Gandalf…"
-    },
-    {
-      "from": "ev-pelennor",
-      "to": "ev-mount-doom",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "March on the Black Gate…"
-    },
-    {
-      "from": "ev-mount-doom",
-      "to": "ev-havens",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Three Elven Rings lose…"
-    }
-  ],
-  "note": "Chronological structure of The Lord of the Rings (Years of the Trees (YT; 1 Valian Year ≈ 9.582 solar…). Temporal mechanics: Non-uniform epoch scaling: Valian Years of the Trees (9.582 solar years each) transition abruptly to solar years at the First Rising of the Sun (FA 1); Massive compression gradient: 6,500+ years of First and Second Age history precede a single hyper-detailed year (TA 3018–3019) occupying all…",
+  "calendar": "Valian Years of the Trees",
   "sources": [
     "https://tolkiengateway.net/wiki/Timeline",
     "https://tolkiengateway.net/wiki/First_Age",
     "https://tolkiengateway.net/wiki/Second_Age",
     "https://tolkiengateway.net/wiki/Third_Age",
     "https://tolkiengateway.net/wiki/Fourth_Age",
+    "https://tolkiengateway.net/wiki/Appendix_B",
     "https://thainsbook.minastirith.cz/chronology.html"
+  ],
+  "note": "Tolkien's legendarium spans over seven millennia across mythic Ages before zooming into a day-by-day War of the Ring chronicle",
+  "scale": {
+    "unit": "era",
+    "xLeft": 160,
+    "xRight": 1368,
+    "breakGap": 18,
+    "segments": [
+      {
+        "id": "yt",
+        "t0": 0,
+        "t1": 100,
+        "weight": 1.5,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "fa",
+        "t0": 100,
+        "t1": 200,
+        "weight": 2.8,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "sa",
+        "t0": 200,
+        "t1": 300,
+        "weight": 1.7,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "ta-long",
+        "t0": 300,
+        "t1": 400,
+        "weight": 2.1,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "ta-war",
+        "t0": 400,
+        "t1": 500,
+        "weight": 3.2,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "foa",
+        "t0": 500,
+        "t1": 600,
+        "weight": 1,
+        "mode": "linear"
+      }
+    ]
+  },
+  "axis": {
+    "ticks": [
+      {
+        "t": 8,
+        "segment": "yt",
+        "label": "YT 1050",
+        "major": true
+      },
+      {
+        "t": 88,
+        "segment": "yt",
+        "label": "YT 1500",
+        "major": false
+      },
+      {
+        "t": 108,
+        "segment": "fa",
+        "label": "FA 1",
+        "major": true
+      },
+      {
+        "t": 188,
+        "segment": "fa",
+        "label": "FA 590",
+        "major": false
+      },
+      {
+        "t": 208,
+        "segment": "sa",
+        "label": "SA 1",
+        "major": true
+      },
+      {
+        "t": 288,
+        "segment": "sa",
+        "label": "SA 3441",
+        "major": false
+      },
+      {
+        "t": 308,
+        "segment": "ta-long",
+        "label": "TA 1",
+        "major": true
+      },
+      {
+        "t": 388,
+        "segment": "ta-long",
+        "label": "TA 3001",
+        "major": false
+      },
+      {
+        "t": 408,
+        "segment": "ta-war",
+        "label": "TA 3018",
+        "major": true
+      },
+      {
+        "t": 488,
+        "segment": "ta-war",
+        "label": "TA 3021",
+        "major": false
+      },
+      {
+        "t": 508,
+        "segment": "foa",
+        "label": "FoA 1",
+        "major": true
+      },
+      {
+        "t": 588,
+        "segment": "foa",
+        "label": "FoA 120",
+        "major": false
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "yt",
+      "label": "Years of the Trees",
+      "dates": "YT 1050 – YT 1500",
+      "t0": 0,
+      "t1": 100,
+      "segment": "yt",
+      "kind": "mythic"
+    },
+    {
+      "id": "fa",
+      "label": "First Age of the Sun",
+      "dates": "FA 1 – FA 590",
+      "t0": 100,
+      "t1": 200,
+      "segment": "fa",
+      "kind": "era"
+    },
+    {
+      "id": "sa",
+      "label": "Second Age",
+      "dates": "SA 1 – SA 3441",
+      "t0": 200,
+      "t1": 300,
+      "segment": "sa",
+      "kind": "era"
+    },
+    {
+      "id": "ta-long",
+      "label": "Third Age · Shadow & Erebor",
+      "dates": "TA 1 – TA 3001",
+      "t0": 300,
+      "t1": 400,
+      "segment": "ta-long",
+      "kind": "era"
+    },
+    {
+      "id": "ta-war",
+      "label": "War of the Ring",
+      "dates": "TA 3018 – TA 3021",
+      "t0": 400,
+      "t1": 500,
+      "segment": "ta-war",
+      "kind": "apocalypse"
+    },
+    {
+      "id": "foa",
+      "label": "Fourth Age · Dominion of Men",
+      "dates": "FoA 1 – FoA 120",
+      "t0": 500,
+      "t1": 600,
+      "segment": "foa",
+      "kind": "epoch"
+    }
+  ],
+  "regions": [
+    {
+      "id": "elves",
+      "label": "Valinor & Elven Realms",
+      "sublabel": "Aman",
+      "kind": "realm",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "mortals",
+      "label": "Kingdoms of Men & Dwarves",
+      "sublabel": "Númenor",
+      "kind": "faction",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "ring",
+      "label": "The Ring & Hobbit Quests",
+      "sublabel": "The Shire",
+      "kind": "thread",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "shadow",
+      "label": "Morgoth & Sauron",
+      "sublabel": "Angband · Barad-dûr · Isengard",
+      "kind": "faction",
+      "tint": "#b57d18"
+    }
+  ],
+  "ribbons": [
+    {
+      "id": "rb-1",
+      "label": "Sauron",
+      "color": "#1652b8",
+      "region": "elves",
+      "tStart": 152,
+      "tEnd": 469,
+      "note": "Morgoth's foremost lieutenant turned Dark Lord across three Ages until the One Ring melts in Sammath Naur."
+    },
+    {
+      "id": "rb-2",
+      "label": "Galadriel",
+      "color": "#b52332",
+      "region": "shadow",
+      "tStart": 76,
+      "tEnd": 499,
+      "note": "Noldorin exile who endures six millennia in Middle-earth, guards Lórien with Nenya, and passes the test of the Ring."
+    },
+    {
+      "id": "rb-3",
+      "label": "Elrond",
+      "color": "#0c7c66",
+      "region": "elves",
+      "tStart": 188,
+      "tEnd": 499,
+      "note": "Son of Eärendil, herald to Gil-galad at Mount Doom, Lord of Rivendell, and witness to the dawn of the Fourth Age."
+    },
+    {
+      "id": "rb-4",
+      "label": "Bilbo Baggins",
+      "color": "#c4680c",
+      "region": "ring",
+      "tStart": 382,
+      "tEnd": 499,
+      "note": "Burglar of Erebor, unlikely finder of the One Ring, and author of There and Back Again."
+    },
+    {
+      "id": "rb-5",
+      "label": "Frodo Baggins",
+      "color": "#742c94",
+      "region": "ring",
+      "tStart": 389,
+      "tEnd": 499,
+      "note": "The Ring-bearer's pilgrimage from Bag End to the Cracks of Doom and finally to healing across the Sundering Seas."
+    },
+    {
+      "id": "rb-6",
+      "label": "Aragorn",
+      "color": "#a8336e",
+      "region": "ring",
+      "tStart": 408,
+      "tEnd": 596,
+      "note": "Ranger of the North crowned King Elessar of the Reunited Kingdom, reigning 122 years into the Fourth Age."
+    },
+    {
+      "id": "rb-7",
+      "label": "Samwise Gamgee",
+      "color": "#5b6d16",
+      "region": "ring",
+      "tStart": 402,
+      "tEnd": 554,
+      "note": "Frodo's steadfast gardener, brief Ring-bearer in Cirith Ungol, seven-term Mayor of the Shire, and last Hobbit to sail West."
+    }
+  ],
+  "sessions": [
+    {
+      "id": "sess-me-darkening",
+      "name": "Darkening of Valinor",
+      "t0": 77,
+      "t1": 87,
+      "segment": "yt",
+      "region": "shadow",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "me-darkening",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ]
+    },
+    {
+      "id": "sess-me-alqualonde",
+      "name": "Kinslaying at Alqualondë",
+      "t0": 87,
+      "t1": 97,
+      "segment": "yt",
+      "region": "elves",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "me-alqualonde",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ]
+    },
+    {
+      "id": "sess-me-sun-rises",
+      "name": "First Rising of the Sun",
+      "t0": 101,
+      "t1": 111,
+      "segment": "fa",
+      "region": "mortals",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "me-sun-rises",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ]
+    },
+    {
+      "id": "sess-me-beren-luthien",
+      "name": "Quest of the Silmaril",
+      "t0": 153,
+      "t1": 163,
+      "segment": "fa",
+      "region": "elves",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "me-beren-luthien",
+      "books": [
+        "Beren and Lúthien"
+      ]
+    },
+    {
+      "id": "sess-me-war-wrath",
+      "name": "War of Wrath",
+      "t0": 189,
+      "t1": 199,
+      "segment": "fa",
+      "region": "elves",
+      "members": [
+        "rb-3"
+      ],
+      "eventId": "me-war-wrath",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ]
+    },
+    {
+      "id": "sess-me-rings-forged",
+      "name": "Rings of Power Forged",
+      "t0": 238,
+      "t1": 248,
+      "segment": "sa",
+      "region": "elves",
+      "members": [
+        "rb-1",
+        "rb-2"
+      ],
+      "eventId": "me-rings-forged",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ]
+    },
+    {
+      "id": "sess-me-one-ring",
+      "name": "One Ring Forged at Orodruin",
+      "t0": 246,
+      "t1": 256,
+      "segment": "sa",
+      "region": "shadow",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "me-one-ring",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ]
+    },
+    {
+      "id": "sess-me-akallabeth",
+      "name": "Downfall of Númenor",
+      "t0": 279,
+      "t1": 289,
+      "segment": "sa",
+      "region": "mortals",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "me-akallabeth",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ]
+    },
+    {
+      "id": "sess-me-last-alliance",
+      "name": "War of the Last Alliance",
+      "t0": 289,
+      "t1": 299,
+      "segment": "sa",
+      "region": "mortals",
+      "members": [
+        "rb-1",
+        "rb-3"
+      ],
+      "eventId": "me-last-alliance",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ]
+    },
+    {
+      "id": "sess-me-riddles",
+      "name": "Riddles in the Dark",
+      "t0": 383,
+      "t1": 393,
+      "segment": "ta-long",
+      "region": "ring",
+      "members": [
+        "rb-4"
+      ],
+      "eventId": "me-riddles",
+      "books": [
+        "The Hobbit"
+      ]
+    },
+    {
+      "id": "sess-me-five-armies",
+      "name": "Battle of Five Armies",
+      "t0": 387,
+      "t1": 397,
+      "segment": "ta-long",
+      "region": "mortals",
+      "members": [
+        "rb-1",
+        "rb-4"
+      ],
+      "eventId": "me-five-armies",
+      "books": [
+        "The Hobbit"
+      ]
+    },
+    {
+      "id": "sess-me-farewell-party",
+      "name": "Bilbo's Farewell Party",
+      "t0": 390,
+      "t1": 400,
+      "segment": "ta-long",
+      "region": "ring",
+      "members": [
+        "rb-4",
+        "rb-5"
+      ],
+      "eventId": "me-farewell-party",
+      "books": [
+        "The Fellowship of the Ring"
+      ]
+    },
+    {
+      "id": "sess-me-flight-shire",
+      "name": "Flight from the Shire",
+      "t0": 403,
+      "t1": 413,
+      "segment": "ta-war",
+      "region": "ring",
+      "members": [
+        "rb-5",
+        "rb-7"
+      ],
+      "eventId": "me-flight-shire",
+      "books": [
+        "The Fellowship of the Ring"
+      ]
+    },
+    {
+      "id": "sess-me-weathertop",
+      "name": "Attack on Weathertop",
+      "t0": 409,
+      "t1": 419,
+      "segment": "ta-war",
+      "region": "ring",
+      "members": [
+        "rb-5",
+        "rb-6"
+      ],
+      "eventId": "me-weathertop",
+      "books": [
+        "The Fellowship of the Ring"
+      ]
+    },
+    {
+      "id": "sess-me-council-elrond",
+      "name": "Council of Elrond",
+      "t0": 416,
+      "t1": 426,
+      "segment": "ta-war",
+      "region": "elves",
+      "members": [
+        "rb-3",
+        "rb-4",
+        "rb-5",
+        "rb-6",
+        "rb-7"
+      ],
+      "eventId": "me-council-elrond",
+      "books": [
+        "The Fellowship of the Ring"
+      ]
+    },
+    {
+      "id": "sess-me-khazad-dum",
+      "name": "Bridge of Khazad-dûm",
+      "t0": 425,
+      "t1": 435,
+      "segment": "ta-war",
+      "region": "ring",
+      "members": [
+        "rb-5",
+        "rb-6"
+      ],
+      "eventId": "me-khazad-dum",
+      "books": [
+        "The Fellowship of the Ring"
+      ]
+    },
+    {
+      "id": "sess-me-amon-hen",
+      "name": "Breaking of the Fellowship",
+      "t0": 433,
+      "t1": 443,
+      "segment": "ta-war",
+      "region": "ring",
+      "members": [
+        "rb-5",
+        "rb-6",
+        "rb-7"
+      ],
+      "eventId": "me-amon-hen",
+      "books": [
+        "The Fellowship of the Ring"
+      ]
+    },
+    {
+      "id": "sess-me-helms-deep",
+      "name": "Hornburg & Fall of Isengard",
+      "t0": 440,
+      "t1": 450,
+      "segment": "ta-war",
+      "region": "mortals",
+      "members": [
+        "rb-6"
+      ],
+      "eventId": "me-helms-deep",
+      "books": [
+        "The Two Towers"
+      ]
+    },
+    {
+      "id": "sess-me-cirith-ungol",
+      "name": "Shelob's Lair & Cirith Ungol",
+      "t0": 446,
+      "t1": 456,
+      "segment": "ta-war",
+      "region": "ring",
+      "members": [
+        "rb-5",
+        "rb-7"
+      ],
+      "eventId": "me-cirith-ungol",
+      "books": [
+        "The Two Towers"
+      ]
+    },
+    {
+      "id": "sess-me-pelennor",
+      "name": "Battle of Pelennor Fields",
+      "t0": 451,
+      "t1": 461,
+      "segment": "ta-war",
+      "region": "mortals",
+      "members": [
+        "rb-6"
+      ],
+      "eventId": "me-pelennor",
+      "books": [
+        "The Return of the King"
+      ]
+    },
+    {
+      "id": "sess-me-mount-doom",
+      "name": "Ring Destroyed at Orodruin",
+      "t0": 458,
+      "t1": 468,
+      "segment": "ta-war",
+      "region": "shadow",
+      "members": [
+        "rb-1",
+        "rb-5",
+        "rb-6",
+        "rb-7"
+      ],
+      "eventId": "me-mount-doom",
+      "books": [
+        "The Return of the King"
+      ]
+    },
+    {
+      "id": "sess-me-coronation",
+      "name": "Coronation of King Elessar",
+      "t0": 467,
+      "t1": 477,
+      "segment": "ta-war",
+      "region": "mortals",
+      "members": [
+        "rb-3",
+        "rb-6"
+      ],
+      "eventId": "me-coronation",
+      "books": [
+        "The Return of the King"
+      ]
+    },
+    {
+      "id": "sess-me-scouring",
+      "name": "Scouring of the Shire",
+      "t0": 476,
+      "t1": 486,
+      "segment": "ta-war",
+      "region": "ring",
+      "members": [
+        "rb-5",
+        "rb-7"
+      ],
+      "eventId": "me-scouring",
+      "books": [
+        "The Return of the King"
+      ]
+    },
+    {
+      "id": "sess-me-grey-havens",
+      "name": "Sailing from Grey Havens",
+      "t0": 488,
+      "t1": 498,
+      "segment": "ta-war",
+      "region": "elves",
+      "members": [
+        "rb-2",
+        "rb-3",
+        "rb-4",
+        "rb-5",
+        "rb-7"
+      ],
+      "eventId": "me-grey-havens",
+      "books": [
+        "The Return of the King"
+      ]
+    },
+    {
+      "id": "sess-me-sam-sails",
+      "name": "Samwise Sails West",
+      "t0": 543,
+      "t1": 553,
+      "segment": "foa",
+      "region": "ring",
+      "members": [
+        "rb-7"
+      ],
+      "eventId": "me-sam-sails",
+      "books": [
+        "The Return of the King"
+      ]
+    },
+    {
+      "id": "sess-me-elessar-death",
+      "name": "Passing of King Elessar",
+      "t0": 585,
+      "t1": 595,
+      "segment": "foa",
+      "region": "mortals",
+      "members": [
+        "rb-6"
+      ],
+      "eventId": "me-elessar-death",
+      "books": [
+        "The Return of the King"
+      ]
+    }
+  ],
+  "spans": [
+    {
+      "id": "sp-1",
+      "label": "Siege of Angband",
+      "track": "shadow",
+      "t0": 110,
+      "t1": 177,
+      "kind": "war",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "FA 60 – FA 455 — Nearly four-century encirclement of Morgoth's northern fortress by the Noldor after Dagor Aglareb until shattered by Dagor Bragollach."
+    },
+    {
+      "id": "sp-2",
+      "label": "Hidden Kingdom of Gondolin",
+      "track": "elves",
+      "t0": 120,
+      "t1": 186,
+      "kind": "reign",
+      "books": [
+        "Beren and Lúthien",
+        "The Fall of Gondolin",
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "FA 116 – FA 510 — Turgon's secret white city in Tumladen endures nearly four centuries before Maeglin's treachery brings Morgoth's dragons and Balrogs."
+    },
+    {
+      "id": "sp-3",
+      "label": "Realm of Númenor",
+      "track": "mortals",
+      "t0": 205,
+      "t1": 291,
+      "kind": "reign",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "SA 32 – SA 3319 — Island kingdom of the Edain founded by Elros Tar-Minyatur and drowned in the Akallabêth after Ar-Pharazôn's assault on Valinor."
+    },
+    {
+      "id": "sp-4",
+      "label": "War of the Elves and Sauron",
+      "track": "shadow",
+      "t0": 249,
+      "t1": 256,
+      "kind": "war",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "SA 1693 – SA 1701 — Sauron sacks Eregion and slays Celebrimbor to seize the Nine and Seven Rings before Númenórean armies drive him from Eriador."
+    },
+    {
+      "id": "sp-5",
+      "label": "Watchful Peace",
+      "track": "mortals",
+      "t0": 368,
+      "t1": 381,
+      "kind": "era",
+      "books": [
+        "The Hobbit"
+      ],
+      "note": "TA 2063 – TA 2460 — Four-century respite after Gandalf drives the Necromancer from Dol Guldur, ending when Sauron returns in greater strength."
+    },
+    {
+      "id": "sp-6",
+      "label": "Quest of Erebor",
+      "track": "ring",
+      "t0": 393,
+      "t1": 405,
+      "kind": "voyage",
+      "books": [
+        "The Hobbit",
+        "The Fellowship of the Ring"
+      ],
+      "note": "Apr TA 2941 – Jun TA 2942 — Thorin Oakenshield, Gandalf, and Bilbo Baggins reclaim the Lonely Mountain from Smaug while Bilbo unwittingly retrieves the One Ring."
+    },
+    {
+      "id": "sp-7",
+      "label": "Quest of Mount Doom",
+      "track": "ring",
+      "t0": 416,
+      "t1": 462,
+      "kind": "voyage",
+      "books": [
+        "The Fellowship of the Ring",
+        "The Two Towers"
+      ],
+      "note": "Sep 23, 3018 – Mar 25, 3019 — Six-month journey of Frodo Baggins and Samwise Gamgee from Bag End through Rivendell, Moria, Ithilien, and Mordor to the Cracks of Doom."
+    },
+    {
+      "id": "sp-8",
+      "label": "Reign of King Elessar",
+      "track": "mortals",
+      "t0": 505,
+      "t1": 592,
+      "kind": "reign",
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "TA 3019 – FoA 120 — Aragorn rules the Reunited Kingdom of Gondor and Arnor alongside Queen Arwen for 122 years of peace and restoration."
+    }
+  ],
+  "events": [
+    {
+      "id": "me-awakening",
+      "name": "Awakening at Cuiviénen",
+      "t": 12,
+      "segment": "yt",
+      "date": "YT 1050",
+      "era": "yt",
+      "track": "elves",
+      "kind": "birth",
+      "major": true,
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "The Firstborn awaken beneath starlight by Cuiviénen, beginning the reckoning of Elven history and prompting Oromë to summon them west to Valinor."
+    },
+    {
+      "id": "me-silmarils",
+      "name": "Forging of the Silmarils",
+      "t": 56,
+      "segment": "yt",
+      "date": "YT 1450",
+      "era": "yt",
+      "track": "elves",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Fëanor captures the blended light of Laurelin and Telperion inside three imperishable jewels, igniting Melkor's covetousness and the Doom of Mandos."
+    },
+    {
+      "id": "me-darkening",
+      "name": "Darkening of Valinor",
+      "t": 82,
+      "segment": "yt",
+      "date": "YT 1495",
+      "era": "yt",
+      "track": "shadow",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Melkor and Ungoliant poison the Two Trees of Valinor, slay Finwë at Formenos, and flee to Middle-earth with the Silmarils, sparking the Oath of Fëanor."
+    },
+    {
+      "id": "me-alqualonde",
+      "name": "Kinslaying at Alqualondë",
+      "t": 92,
+      "segment": "yt",
+      "date": "YT 1495",
+      "era": "yt",
+      "track": "elves",
+      "kind": "divergence",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Fëanor's host slays the Teleri to seize their swan-ships, drawing Mandos's curse as Fingolfin and Galadriel endure the Grinding Ice of Helcaraxë."
+    },
+    {
+      "id": "me-sun-rises",
+      "name": "First Rising of the Sun",
+      "t": 106,
+      "segment": "fa",
+      "date": "FA 1",
+      "era": "fa",
+      "track": "mortals",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Anar rises in the west as Fingolfin's host enters Beleriand, while mortal Men awaken in Hildórien to begin the solar reckoning of the First Age."
+    },
+    {
+      "id": "me-bragollach",
+      "name": "Dagor Bragollach",
+      "t": 144,
+      "segment": "fa",
+      "date": "FA 455",
+      "era": "fa",
+      "track": "shadow",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Morgoth unleashes rivers of flame, Glaurung, and Balrogs across Ard-galen, shattering the 400-year siege and driving Fingolfin to his fatal duel at Angband's gates."
+    },
+    {
+      "id": "me-beren-meets",
+      "name": "Beren Meets Lúthien",
+      "t": 151,
+      "segment": "fa",
+      "date": "FA 464",
+      "era": "fa",
+      "track": "elves",
+      "kind": "convergence",
+      "books": [
+        "Beren and Lúthien"
+      ],
+      "note": "Sole survivor of Barahir's outlaws, Beren penetrates Doriath's enchantment and beholds Lúthien dancing among hemlocks; King Thingol demands a Silmaril as bride-price."
+    },
+    {
+      "id": "me-beren-luthien",
+      "name": "Quest of the Silmaril",
+      "t": 158,
+      "segment": "fa",
+      "date": "FA 465 – FA 466",
+      "era": "fa",
+      "track": "elves",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Beren and Lúthien"
+      ],
+      "note": "After Finrod Felagund falls at Tol-in-Gaurhoth and Huan defeats Sauron, Lúthien enchants Morgoth's court while Beren cuts a Silmaril from the Iron Crown."
+    },
+    {
+      "id": "me-nirnaeth",
+      "name": "Nirnaeth Arnoediad",
+      "t": 164,
+      "segment": "fa",
+      "date": "FA 472",
+      "era": "fa",
+      "track": "mortals",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Children of Húrin"
+      ],
+      "note": "Maedhros's Union is shattered by Easterling treachery; Fingon falls and Morgoth captures Húrin alive, cursing his bloodline from Thangorodrim."
+    },
+    {
+      "id": "me-nargothrond",
+      "name": "Sack of Nargothrond",
+      "t": 172,
+      "segment": "fa",
+      "date": "FA 495",
+      "era": "fa",
+      "track": "mortals",
+      "kind": "apocalypse",
+      "books": [
+        "The Children of Húrin"
+      ],
+      "note": "Túrin's bridge over Narog invites Glaurung's dragon-host, destroying Finrod's hidden realm and setting Túrin on his fatal path toward Brethil."
+    },
+    {
+      "id": "me-tuor-gondolin",
+      "name": "Tuor Reaches Gondolin",
+      "t": 175,
+      "segment": "fa",
+      "date": "FA 495",
+      "era": "fa",
+      "track": "elves",
+      "kind": "convergence",
+      "books": [
+        "The Fall of Gondolin"
+      ],
+      "note": "Passing Túrin by Eithel Ivrin, Tuor reaches the Hidden City and weds Idril Celebrindal; Turgon refuses Ulmo's plea to abandon Gondolin, though Idril builds a secret escape tunnel."
+    },
+    {
+      "id": "me-turin-doom",
+      "name": "Doom of Túrin & Glaurung",
+      "t": 180,
+      "segment": "fa",
+      "date": "FA 499",
+      "era": "fa",
+      "track": "mortals",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Children of Húrin"
+      ],
+      "note": "Glaurung's dying words lift his spell from Niënor, revealing she married her brother Túrin; both perish in Brethil, fulfilling Morgoth's curse on Húrin."
+    },
+    {
+      "id": "me-gondolin",
+      "name": "Fall of Gondolin",
+      "t": 187,
+      "segment": "fa",
+      "date": "FA 510",
+      "era": "fa",
+      "track": "elves",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "The Fall of Gondolin"
+      ],
+      "note": "Led by Maeglin's treachery, Morgoth's host overwhelms Gondolin; Turgon, Glorfindel, and Ecthelion fall while Tuor, Idril, and young Eärendil escape south."
+    },
+    {
+      "id": "me-war-wrath",
+      "name": "War of Wrath",
+      "t": 194,
+      "segment": "fa",
+      "date": "FA 545 – FA 587",
+      "era": "fa",
+      "track": "elves",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Guided by the Silmaril, Eärendil wins the Valar's aid; the Host of Valinor chains Morgoth beyond the Doors of Night, though Beleriand sinks beneath the sea."
+    },
+    {
+      "id": "me-numenor-founded",
+      "name": "Founding of Númenor",
+      "t": 208,
+      "segment": "sa",
+      "date": "SA 32",
+      "era": "sa",
+      "track": "mortals",
+      "kind": "milestone",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "The Edain settle the star-shaped island raised from Belegaer; Elros chooses mortality while his twin brother Elrond chooses the kindred of the Eldar."
+    },
+    {
+      "id": "me-rings-forged",
+      "name": "Rings of Power Forged",
+      "t": 243,
+      "segment": "sa",
+      "date": "SA 1500 – SA 1590",
+      "era": "sa",
+      "track": "elves",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Disguised as Annatar, Sauron guides the smiths of Eregion to craft the Sixteen Rings, while Celebrimbor secretly forges the Three Elven Rings untouched by him."
+    },
+    {
+      "id": "me-one-ring",
+      "name": "One Ring Forged at Orodruin",
+      "t": 251,
+      "segment": "sa",
+      "date": "SA 1600",
+      "era": "sa",
+      "track": "shadow",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Sauron pours the greater part of his native power into the One Ring to dominate the bearers of the other Rings; the Elves perceive him and hide the Three."
+    },
+    {
+      "id": "me-akallabeth",
+      "name": "Downfall of Númenor",
+      "t": 284,
+      "segment": "sa",
+      "date": "SA 3319",
+      "era": "sa",
+      "track": "mortals",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Corrupted by Sauron, Ar-Pharazôn invades Aman; Ilúvatar sinks Númenor and removes Valinor from the circles of the world while Elendil's Faithful flee to Middle-earth."
+    },
+    {
+      "id": "me-last-alliance",
+      "name": "War of the Last Alliance",
+      "t": 294,
+      "segment": "sa",
+      "date": "SA 3434 – SA 3441",
+      "era": "sa",
+      "track": "mortals",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Gil-galad and Elendil overthrow Sauron on the slopes of Orodruin at the cost of their lives; Isildur takes the One Ring as weregild instead of destroying it."
+    },
+    {
+      "id": "me-gladden",
+      "name": "Disaster of Gladden Fields",
+      "t": 308,
+      "segment": "ta-long",
+      "date": "TA 2",
+      "era": "ta-long",
+      "track": "ring",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Fellowship of the Ring"
+      ],
+      "note": "Ambushed returning to Arnor, Isildur is betrayed when the Ring slips from his finger in the River Anduin, vanishing from knowledge for nearly 2,500 years."
+    },
+    {
+      "id": "me-istari",
+      "name": "Arrival of the Istari",
+      "t": 332,
+      "segment": "ta-long",
+      "date": "c. TA 1000",
+      "era": "ta-long",
+      "track": "elves",
+      "kind": "milestone",
+      "books": [
+        "Backstory / Prologue"
+      ],
+      "note": "The Valar dispatch Saruman, Gandalf, Radagast, and the Blue Wizards as cloaked emissaries to rally Middle-earth's Free Peoples; Círdan entrusts Narya to Gandalf."
+    },
+    {
+      "id": "me-deagol-smeagol",
+      "name": "Sméagol Finds the Ring",
+      "t": 368,
+      "segment": "ta-long",
+      "date": "TA 2463",
+      "era": "ta-long",
+      "track": "ring",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "The Fellowship of the Ring"
+      ],
+      "note": "Stoor-hobbit Déagol pulls the One Ring from the Gladden river-bed; Sméagol strangles him for his 'birthday present' and retreats beneath the Misty Mountains as Gollum."
+    },
+    {
+      "id": "me-smaug",
+      "name": "Smaug Sacks Erebor",
+      "t": 380,
+      "segment": "ta-long",
+      "date": "TA 2770",
+      "era": "ta-long",
+      "track": "mortals",
+      "kind": "apocalypse",
+      "books": [
+        "The Hobbit"
+      ],
+      "note": "The golden fire-drake Smaug descends from the Withered Heath, obliterates Dale, and drives Thrór's Dwarves into 171 years of wandering exile."
+    },
+    {
+      "id": "me-riddles",
+      "name": "Riddles in the Dark",
+      "t": 388,
+      "segment": "ta-long",
+      "date": "Jul TA 2941",
+      "era": "ta-long",
+      "track": "ring",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "The Hobbit"
+      ],
+      "note": "Separated from Thorin's company in Goblin-town, Bilbo pockets Gollum's lost Ring and wins his escape by a riddle game—an act of pity that shapes the world's fate."
+    },
+    {
+      "id": "me-five-armies",
+      "name": "Battle of Five Armies",
+      "t": 392,
+      "segment": "ta-long",
+      "date": "Nov TA 2941",
+      "era": "ta-long",
+      "track": "mortals",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Hobbit"
+      ],
+      "note": "After Bard slays Smaug over Lake-town, Dwarves, Men, Elves, and Eagles defeat Bolg's goblin host; Thorin falls while the White Council expels Sauron from Dol Guldur."
+    },
+    {
+      "id": "me-farewell-party",
+      "name": "Bilbo's Farewell Party",
+      "t": 395,
+      "segment": "ta-long",
+      "date": "Sep 22, TA 3001",
+      "era": "ta-long",
+      "track": "ring",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Fellowship of the Ring"
+      ],
+      "note": "Bilbo vanishes before Shire-folk using his magic ring and departs for Rivendell, leaving the Ring to Frodo while Gandalf begins seventeen years of urgent investigation."
+    },
+    {
+      "id": "me-flight-shire",
+      "name": "Flight from the Shire",
+      "t": 408,
+      "segment": "ta-war",
+      "date": "Sep 23, TA 3018",
+      "era": "ta-war",
+      "track": "ring",
+      "kind": "divergence",
+      "books": [
+        "The Fellowship of the Ring"
+      ],
+      "note": "Confirmed as Sauron's One Ring, the heirloom leaves Bag End with Frodo, Sam, and Pippin on the very morning Black Riders cross Sarn Ford into the Shire."
+    },
+    {
+      "id": "me-weathertop",
+      "name": "Attack on Weathertop",
+      "t": 414,
+      "segment": "ta-war",
+      "date": "Oct 6, TA 3018",
+      "era": "ta-war",
+      "track": "ring",
+      "kind": "battle",
+      "books": [
+        "The Fellowship of the Ring"
+      ],
+      "note": "Guided by Strider, the Hobbits are ambushed by five Nazgûl atop Weathertop; Frodo suffers a Morgul-blade wound healed only after crossing the Bruinen into Rivendell."
+    },
+    {
+      "id": "me-council-elrond",
+      "name": "Council of Elrond",
+      "t": 421,
+      "segment": "ta-war",
+      "date": "Oct 25, TA 3018",
+      "era": "ta-war",
+      "track": "elves",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "The Fellowship of the Ring"
+      ],
+      "note": "Envoys of Elves, Dwarves, Men, and Hobbits assemble in Rivendell; Frodo volunteers to carry the Ring to Mordor alongside eight companions who depart on December 25."
+    },
+    {
+      "id": "me-khazad-dum",
+      "name": "Bridge of Khazad-dûm",
+      "t": 430,
+      "segment": "ta-war",
+      "date": "Jan 15, TA 3019",
+      "era": "ta-war",
+      "track": "ring",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Fellowship of the Ring"
+      ],
+      "note": "Forced beneath Caradhras through Moria, Gandalf confronts an ancient Balrog on the narrow bridge, plunging to the abyss before being sent back as Gandalf the White."
+    },
+    {
+      "id": "me-amon-hen",
+      "name": "Breaking of the Fellowship",
+      "t": 438,
+      "segment": "ta-war",
+      "date": "Feb 26, TA 3019",
+      "era": "ta-war",
+      "track": "ring",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "The Fellowship of the Ring"
+      ],
+      "note": "Frodo and Sam cross the Anduin alone toward Mordor; Uruk-hai slay Boromir and capture Merry and Pippin, launching Aragorn, Legolas, and Gimli across Rohan."
+    },
+    {
+      "id": "me-helms-deep",
+      "name": "Hornburg & Fall of Isengard",
+      "t": 445,
+      "segment": "ta-war",
+      "date": "Mar 3 – 4, TA 3019",
+      "era": "ta-war",
+      "track": "mortals",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Two Towers"
+      ],
+      "note": "While Théoden, Aragorn, and Gandalf break Saruman's ten-thousand-strong army at Helm's Deep, Treebeard's Ents and Huorns drown Isengard and trap Saruman in Orthanc."
+    },
+    {
+      "id": "me-cirith-ungol",
+      "name": "Shelob's Lair & Cirith Ungol",
+      "t": 451,
+      "segment": "ta-war",
+      "date": "Mar 13 – 14, TA 3019",
+      "era": "ta-war",
+      "track": "ring",
+      "kind": "battle",
+      "books": [
+        "The Two Towers"
+      ],
+      "note": "Led by Gollum into Torech Ungol, Frodo is paralyzed by Shelob; Samwise wounds the great spider, bears the Ring briefly, and rescues Frodo from warring Orc garrisons."
+    },
+    {
+      "id": "me-pelennor",
+      "name": "Battle of Pelennor Fields",
+      "t": 456,
+      "segment": "ta-war",
+      "date": "Mar 15, TA 3019",
+      "era": "ta-war",
+      "track": "mortals",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "The Rohirrim arrive at dawn as Denethor perishes on his pyre; Éowyn and Merry slay the Witch-king while Aragorn's fleet of liberated southern Gondorians turns the tide."
+    },
+    {
+      "id": "me-mount-doom",
+      "name": "Ring Destroyed at Orodruin",
+      "t": 463,
+      "segment": "ta-war",
+      "date": "Mar 25, TA 3019",
+      "era": "ta-war",
+      "track": "shadow",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "As the Host of the West distracts Sauron before the Black Gate, Gollum bites the Ring from Frodo's hand and plunges into Sammath Naur, collapsing Barad-dûr forever."
+    },
+    {
+      "id": "me-coronation",
+      "name": "Coronation of King Elessar",
+      "t": 472,
+      "segment": "ta-war",
+      "date": "May 1 – Jun 25, 3019",
+      "era": "ta-war",
+      "track": "mortals",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "Gandalf crowns Aragorn before Minas Tirith's gates, ushering in the Reunited Kingdom; Elrond brings Arwen south from Rivendell for their Midsummer wedding."
+    },
+    {
+      "id": "me-scouring",
+      "name": "Scouring of the Shire",
+      "t": 481,
+      "segment": "ta-war",
+      "date": "Nov 3, TA 3019",
+      "era": "ta-war",
+      "track": "ring",
+      "kind": "battle",
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "Returning home to find the Shire industrialized by Sharkey's ruffians, Merry, Pippin, Sam, and Frodo rally the Hobbits; Wormtongue kills Saruman on Bag End's doorstep."
+    },
+    {
+      "id": "me-grey-havens",
+      "name": "Sailing from Grey Havens",
+      "t": 493,
+      "segment": "ta-war",
+      "date": "Sep 29, TA 3021",
+      "era": "ta-war",
+      "track": "elves",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "The Keepers of the Three Rings board Círdan's white ship with Bilbo and Frodo for Tol Eressëa, closing the Third Age as Samwise returns to Bag End."
+    },
+    {
+      "id": "me-sam-sails",
+      "name": "Samwise Sails West",
+      "t": 548,
+      "segment": "foa",
+      "date": "Sep 22, FoA 61",
+      "era": "foa",
+      "track": "ring",
+      "kind": "milestone",
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "After seven terms as Mayor of the Shire and entrusting the Red Book to his daughter Elanor, Samwise rides to the Grey Havens as the last Ring-bearer."
+    },
+    {
+      "id": "me-elessar-death",
+      "name": "Passing of King Elessar",
+      "t": 590,
+      "segment": "foa",
+      "date": "Mar 1, FoA 120",
+      "era": "foa",
+      "track": "mortals",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "Aragorn yields his life willingly at age 210, passing the crown to Eldarion; Arwen fades in Lórien the next winter while Legolas builds a grey ship carrying Gimli West."
+    }
+  ],
+  "links": [
+    {
+      "from": "me-silmarils",
+      "to": "me-darkening",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Theft of Light",
+      "shortLabel": "Theft of Light",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Morgoth's lust for the Silmarils drives him and Ungoliant to destroy the Two Trees and flee to Angband."
+    },
+    {
+      "from": "me-beren-luthien",
+      "to": "me-war-wrath",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Silmaril's Path",
+      "shortLabel": "Silmaril's Path",
+      "books": [
+        "Beren and Lúthien",
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "The Silmaril wrested by Beren and Lúthien passes via Dior and Elwing to Eärendil, enabling him to reach Valinor."
+    },
+    {
+      "from": "me-gondolin",
+      "to": "me-war-wrath",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Eärendil Escapes",
+      "shortLabel": "Eärendil Escapes",
+      "books": [
+        "The Fall of Gondolin",
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Young Eärendil's escape from burning Gondolin preserves the mariner who wins the Valar's intervention."
+    },
+    {
+      "from": "me-rings-forged",
+      "to": "me-one-ring",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Master Ring",
+      "shortLabel": "Master Ring",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Sauron covertly forges the One Ring in Mount Doom specifically to bind the Rings crafted in Eregion."
+    },
+    {
+      "from": "me-one-ring",
+      "to": "me-last-alliance",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Cut from Sauron",
+      "shortLabel": "Cut from Sauron",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Isildur severs the One Ring from Sauron's hand at Barad-dûr, deferring Sauron's destruction by three millennia."
+    },
+    {
+      "from": "me-gladden",
+      "to": "me-deagol-smeagol",
+      "kind": "hibernation",
+      "certainty": "canonical",
+      "label": "2,461 Yrs Lost",
+      "shortLabel": "2,461 Yrs Lost",
+      "books": [
+        "The Fellowship of the Ring"
+      ],
+      "note": "The One Ring lies hidden in the mud of the Gladden Fields for nearly two and a half millennia until Déagol finds it."
+    },
+    {
+      "from": "me-deagol-smeagol",
+      "to": "me-riddles",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Ring Abandons",
+      "shortLabel": "Ring Abandons",
+      "books": [
+        "The Fellowship of the Ring",
+        "The Hobbit"
+      ],
+      "note": "Sensing Sauron stirring in Dol Guldur, the Ring slips from Gollum only to be found in the dark by Bilbo Baggins."
+    },
+    {
+      "from": "me-riddles",
+      "to": "me-farewell-party",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "60 Years Kept",
+      "shortLabel": "60 Years Kept",
+      "books": [
+        "The Hobbit",
+        "The Fellowship of the Ring"
+      ],
+      "note": "Bilbo keeps the Ring in Bag End for sixty years before Gandalf persuades him to leave it to Frodo."
+    },
+    {
+      "from": "me-council-elrond",
+      "to": "me-amon-hen",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "label": "Company Splits",
+      "shortLabel": "Company Splits",
+      "books": [
+        "The Fellowship of the Ring"
+      ],
+      "note": "The Nine Walkers set out united from Rivendell but fracture into three separate quests on the shores of Nen Hithoel."
+    },
+    {
+      "from": "me-helms-deep",
+      "to": "me-pelennor",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Rohan Rides South",
+      "shortLabel": "Rohan Rides South",
+      "books": [
+        "The Two Towers",
+        "The Return of the King"
+      ],
+      "note": "Victory over Saruman frees Théoden's Rohirrim to answer Gondor's beacons and break the Siege of Minas Tirith."
+    },
+    {
+      "from": "me-cirith-ungol",
+      "to": "me-mount-doom",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Into Mordor",
+      "shortLabel": "Into Mordor",
+      "books": [
+        "The Two Towers",
+        "The Return of the King"
+      ],
+      "note": "Sam's rescue of Frodo from Cirith Ungol carries the Ring across Gorgoroth just as Aragorn challenges the Black Gate."
+    },
+    {
+      "from": "me-mount-doom",
+      "to": "me-grey-havens",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Three Rings Fade",
+      "shortLabel": "Three Rings Fade",
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "Destroying the One Ring unmakes the preserving power of Narya, Nenya, and Vilya, prompting the Elves' final departure."
+    }
   ]
 }

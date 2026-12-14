@@ -1,150 +1,76 @@
 {
   "chart": "genealogy",
   "cartouche": [
-    240,
-    42
+    260,
+    36
   ],
+  "sources": [
+    "https://www.siriusfiction.com/lexicon.html",
+    "https://i.gr-assets.com/images/S/photo.goodreads.com/hostedimages/1379752870i/144492.jpg",
+    "https://data.nesfa.org/press/Books/Wolfe.htm",
+    "https://www.reddit.com/r/genewolfe/comments/idcvtt/map_of_the_commonwealth/",
+    "https://en.wikipedia.org/wiki/File:Commonwealth_map_from_Book_of_the_New_Sun.jpg",
+    "https://www.reddit.com/r/genewolfe/comments/fe967k/nessus_map_in_progress/"
+  ],
+  "note": "Three-panel ontological genealogy spanning Urth (Severian's hidden family & alzabo gestalt), The Whorl (Typhon/Pas Mainframe pantheon & Viron eugenics), and Blue/Green (Horn's family, Neighbor soul-fusion Silkhorn, and inhumi blood-imprinting). Non-genealogical companions and mirrors are excluded; toggle Ontological & temporal overlays in Display to inspect pure bloodlines.",
   "houses": [
     {
       "id": "severian-bloodline",
-      "name": "Severian's Hidden Family &…",
-      "color": "#286d8a"
-    },
-    {
-      "id": "urth-constructs-mirrors",
-      "name": "Constructs, Twins, Mirrors &…",
+      "name": "Severian's Bloodline & Alzabo",
       "color": "#9c3543"
     },
     {
       "id": "typhon-mainframe-pantheon",
-      "name": "The Typhon/Pas Dynasty &…",
-      "color": "#2b7a57"
+      "name": "Typhon / Pas Pantheon",
+      "color": "#b57d18"
     },
     {
       "id": "viron-eugenics-chems",
-      "name": "Viron Eugenics, Sun Street…",
-      "color": "#7b4397"
+      "name": "Viron Eugenics & Chems",
+      "color": "#286d8a"
     },
     {
       "id": "short-sun-mixtures-inhumi",
-      "name": "Horn's Family, Silkhorn…",
-      "color": "#a37a2b"
+      "name": "Blue & Green · Horn & Inhumi",
+      "color": "#2b7a57"
     }
   ],
   "bands": [
     {
-      "id": "gen-1",
-      "label": "Tier 1",
+      "id": "urth",
+      "label": "Urth · Severian's Hidden Family & Alzabo Line",
       "left": 24,
-      "right": 1376,
-      "top": 76,
-      "bottom": 134.6,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-2",
-      "label": "Tier 2",
-      "left": 24,
-      "right": 1376,
-      "top": 144.5,
-      "bottom": 205.7,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-3",
-      "label": "Tier 3",
-      "left": 24,
-      "right": 1376,
-      "top": 215.6,
-      "bottom": 276.8,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-4",
-      "label": "Tier 4",
-      "left": 24,
-      "right": 1376,
-      "top": 286.7,
-      "bottom": 347.9,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-5",
-      "label": "Tier 5",
-      "left": 24,
-      "right": 1376,
-      "top": 357.8,
-      "bottom": 419,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-6",
-      "label": "Tier 6",
-      "left": 24,
-      "right": 1376,
-      "top": 428.9,
-      "bottom": 490.1,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-7",
-      "label": "Tier 7",
-      "left": 24,
-      "right": 1376,
-      "top": 499.9,
-      "bottom": 561.1,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-8",
-      "label": "Tier 8",
-      "left": 24,
-      "right": 1376,
-      "top": 571,
-      "bottom": 632.2,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-9",
-      "label": "Tier 9",
-      "left": 24,
-      "right": 1376,
-      "top": 642.1,
-      "bottom": 703.3,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-10",
-      "label": "Tier 10",
-      "left": 24,
-      "right": 1376,
-      "top": 713.2,
-      "bottom": 774.4,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-11",
-      "label": "Tier 11",
-      "left": 24,
-      "right": 1376,
-      "top": 784.3,
-      "bottom": 845.5,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-12",
-      "label": "Tier 12",
-      "left": 24,
-      "right": 1376,
-      "top": 855.4,
+      "right": 495,
+      "top": 72,
       "bottom": 912,
-      "kind": "generation"
+      "kind": "world",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "whorl",
+      "label": "The Whorl · Typhon/Pas Pantheon & Viron Eugenics",
+      "left": 517,
+      "right": 962,
+      "top": 72,
+      "bottom": 912,
+      "kind": "world",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "blue-green",
+      "label": "Blue & Green · Horn, Silkhorn & Inhumi",
+      "left": 984,
+      "right": 1376,
+      "top": 72,
+      "bottom": 912,
+      "kind": "world",
+      "tint": "#2b7a57"
     }
   ],
   "nodes": [
     {
       "id": "old_boatman",
-      "name": "The old boatman",
+      "name": "Old Boatman",
       "kind": "person",
       "house": "severian-bloodline",
       "era": "commonwealth-late",
@@ -152,11 +78,10 @@
       "major": true,
       "note": "Severian's paternal grandfather; widower searching the Lake of Birds for his wife ('Cas'/Dorcas), later found dead beside her in Old Nessus.",
       "at": [
-        728,
-        672.7
+        141.9,
+        120
       ],
-      "w": 89.1,
-      "h": 26
+      "epithet": "Dorcas's husband"
     },
     {
       "id": "dorcas",
@@ -168,175 +93,10 @@
       "major": true,
       "note": "Severian's paternal grandmother, unwittingly resurrected from the Lake of Birds by Severian and traveling as his amnesiac lover before returning to Old Nessus.",
       "at": [
-        563,
-        814.9
+        256.2,
+        120
       ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "ouen",
-      "name": "Ouen",
-      "kind": "person",
-      "house": "severian-bloodline",
-      "era": "commonwealth-late",
-      "status": "canonical",
-      "major": true,
-      "note": "Waiter at the Inn of Lost Loves; son of Dorcas and the old boatman, and biological father of Severian.",
-      "at": [
-        728,
-        743.8
-      ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "severian",
-      "name": "Severian",
-      "kind": "composite",
-      "house": "severian-bloodline",
-      "era": "commonwealth-late",
-      "epithet": "composite",
-      "status": "canonical",
-      "major": true,
-      "note": "Apprentice torturer, Autarch, Conciliator, Apu-Punchau, and Bringer of the New Sun; living composite carrying Thecla and thousands of prior Autarchs.",
-      "at": [
-        783,
-        814.9
-      ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "severian_apu_punchau",
-      "name": "Severian as Apu-Punchau",
-      "kind": "composite",
-      "house": "severian-bloodline",
-      "era": "deep-past-urth",
-      "epithet": "composite",
-      "status": "canonical",
-      "major": true,
-      "note": "Temporal incarnation of Severian ('Head of Day') stranded in Urth's ancient past at the Stone Town; also listed separately as 'Apu-Punchau' in Claw.",
-      "at": [
-        327.4,
-        104
-      ],
-      "w": 128.8,
-      "h": 26
-    },
-    {
-      "id": "severian_flood",
-      "name": "Severian at the flood",
-      "kind": "composite",
-      "house": "severian-bloodline",
-      "era": "ushas-flood",
-      "epithet": "composite",
-      "status": "canonical",
-      "major": true,
-      "note": "Post-Yesod Severian returning via Tzadkiel's ship to drown old Urth and birth Ushas.",
-      "at": [
-        479.4,
-        104
-      ],
-      "w": 107.3,
-      "h": 26
-    },
-    {
-      "id": "merryn_severa",
-      "name": "Merryn",
-      "kind": "person",
-      "house": "severian-bloodline",
-      "era": "commonwealth-late",
-      "status": "inferred",
-      "major": true,
-      "note": "Assistant to the Cumaean witch; leading scholarly candidate for Severian's unnamed twin sister handed to the Witches under Guild custom (mirrored by Little Severian & Severa).",
-      "at": [
-        673,
-        814.9
-      ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "valeria",
-      "name": "Valeria",
-      "kind": "person",
-      "house": "severian-bloodline",
-      "era": "commonwealth-late",
-      "status": "canonical",
-      "major": true,
-      "note": "Armigette of the Atrium of Time whom Severian marries as Autarch; rules Urth during his voyage to Yesod.",
-      "at": [
-        893,
-        814.9
-      ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "thecla",
-      "name": "Thecla",
-      "kind": "person",
-      "house": "severian-bloodline",
-      "era": "commonwealth-late",
-      "status": "canonical",
-      "major": true,
-      "note": "Exultant Chatelaine imprisoned in Matachin Tower; ingested by Severian via alzabo so her memories and persona survive permanently inside him.",
-      "at": [
-        605.1,
-        104
-      ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "thea",
-      "name": "Thea",
-      "kind": "person",
-      "house": "urth-constructs-mirrors",
-      "era": "commonwealth-late",
-      "status": "canonical",
-      "major": true,
-      "note": "Half-sister of Thecla and consort/lieutenant of rebel leader Vodalus.",
-      "at": [
-        551.5,
-        175.1
-      ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "vodalus",
-      "name": "Vodalus",
-      "kind": "person",
-      "house": "urth-constructs-mirrors",
-      "era": "commonwealth-late",
-      "status": "canonical",
-      "major": true,
-      "note": "Aristocratic rebel against the Autarch, lover of Thea, and host of the alzabo feast of Thecla's flesh.",
-      "at": [
-        661.5,
-        175.1
-      ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "old_autarch",
-      "name": "The Autarch",
-      "kind": "composite",
-      "house": "severian-bloodline",
-      "era": "commonwealth-late",
-      "epithet": "composite",
-      "status": "canonical",
-      "major": true,
-      "note": "Composite ruler carrying the alzabo-preserved memories of thousands of preceding Autarchs; transfers the collective mind-hive to Severian upon dying.",
-      "at": [
-        365.1,
-        317.3
-      ],
-      "w": 76,
-      "h": 26
+      "epithet": "Resurrected grandmother"
     },
     {
       "id": "ymar",
@@ -348,194 +108,146 @@
       "major": true,
       "note": "Torturer apprentice encountered by Severian-as-Conciliator during Typhon's reign who grows up to found the Autarchal succession after Typhon's fall.",
       "at": [
-        715.1,
-        104
+        377.8,
+        120
       ],
-      "w": 76,
-      "h": 26
+      "epithet": "Ancient Autarch"
     },
     {
-      "id": "agia",
-      "name": "Agia",
+      "id": "ouen",
+      "name": "Ouen",
       "kind": "person",
-      "house": "urth-constructs-mirrors",
+      "house": "severian-bloodline",
       "era": "commonwealth-late",
       "status": "canonical",
       "major": true,
-      "note": "Cunning rag-shop twin sister of Agilus who pursues a vendetta against Severian after Agilus's execution.",
+      "note": "Waiter at the Inn of Lost Loves; son of Dorcas and the old boatman, and biological father of Severian.",
       "at": [
-        825.1,
-        104
+        83.6,
+        374
       ],
-      "w": 76,
-      "h": 26
+      "epithet": "Waiter · hidden father"
     },
     {
-      "id": "dr_talos",
-      "name": "Dr. Talos",
-      "kind": "clone",
-      "house": "urth-constructs-mirrors",
-      "era": "commonwealth-late",
-      "epithet": "homunculus",
-      "status": "canonical",
-      "major": true,
-      "note": "Theatrical physician and playwright actually constructed as a homunculus by Baldanders.",
+      "id": "catherine",
+      "name": "Catherine",
       "at": [
-        1155.1,
-        104
+        203.5,
+        374
       ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "jolenta",
-      "name": "Jolenta",
       "kind": "person",
-      "house": "urth-constructs-mirrors",
-      "era": "commonwealth-late",
-      "status": "canonical",
-      "major": true,
-      "note": "Plain waitress cosmetically transformed into dazzling beauty by Dr. Talos and Baldanders; beloved of Jonas.",
-      "at": [
-        746.1,
-        317.3
-      ],
-      "w": 76,
-      "h": 26
+      "status": "inferred",
+      "house": "severian-bloodline",
+      "epithet": "Torturer's Tower mother",
+      "note": "Inferred biological mother of Severian (and twin sister Merryn/Severa), echoed by the actress Catherine who performs the Feast of St. Katharine."
     },
     {
-      "id": "jonas",
-      "name": "Jonas",
-      "kind": "ai",
-      "house": "urth-constructs-mirrors",
-      "era": "commonwealth-late",
-      "epithet": "chem",
-      "status": "canonical",
-      "major": true,
-      "note": "Cyborg sailor repaired from a crashed interstellar ship who enters Father Inire's mirrors seeking wholeness for Jolenta.",
-      "at": [
-        856.1,
-        317.3
-      ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "miles",
-      "name": "Miles",
+      "id": "old_autarch",
+      "name": "The Old Autarch",
       "kind": "composite",
-      "house": "urth-constructs-mirrors",
+      "house": "severian-bloodline",
       "era": "commonwealth-late",
-      "epithet": "composite",
+      "epithet": "Alzabo gestalt",
+      "status": "canonical",
+      "major": true,
+      "note": "Composite ruler carrying the alzabo-preserved memories of thousands of preceding Autarchs; transfers the collective mind-hive to Severian upon dying.",
+      "at": [
+        327.4,
+        374
+      ]
+    },
+    {
+      "id": "thecla",
+      "name": "Thecla",
+      "kind": "person",
+      "house": "severian-bloodline",
+      "era": "commonwealth-late",
+      "status": "canonical",
+      "major": true,
+      "note": "Exultant Chatelaine imprisoned in Matachin Tower; ingested by Severian via alzabo so her memories and persona survive permanently inside him.",
+      "at": [
+        440,
+        374
+      ],
+      "epithet": "Exultant"
+    },
+    {
+      "id": "merryn_severa",
+      "name": "Merryn",
+      "kind": "person",
+      "house": "severian-bloodline",
+      "era": "commonwealth-late",
       "status": "inferred",
       "major": true,
-      "note": "Dead soldier resurrected by Severian in the northern war whose eyes, voice, and displaced memory betray the overlaid consciousness of mirror-scattered Jonas.",
+      "note": "Assistant to the Cumaean witch; leading scholarly candidate for Severian's unnamed twin sister handed to the Witches under Guild custom (mirrored by Little Severian & Severa).",
       "at": [
-        829.1,
-        459.5
+        259.5,
+        628
       ],
-      "w": 76,
-      "h": 26
+      "epithet": "Inferred twin sister"
     },
     {
-      "id": "master_malrubius",
-      "name": "Master Malrubius",
-      "kind": "god",
-      "house": "urth-constructs-mirrors",
-      "era": "commonwealth-late",
-      "epithet": "entity",
+      "id": "severian_apu_punchau",
+      "name": "Apu-Punchau",
+      "kind": "composite",
+      "house": "severian-bloodline",
+      "era": "deep-past-urth",
+      "epithet": "Past-era time self",
       "status": "canonical",
       "major": true,
-      "note": "Severian's deceased teacher later reconstructed alongside Triskele as a Hierodule-projected Aquastor to counsel Severian.",
+      "note": "Temporal incarnation of Severian ('Head of Day') stranded in Urth's ancient past at the Stone Town; also listed separately as 'Apu-Punchau' in Claw.",
       "at": [
-        973.5,
-        317.3
+        101.1,
+        882
       ],
-      "w": 90.9,
-      "h": 26
+      "capsule": "urth-cap-1"
     },
     {
-      "id": "triskele",
-      "name": "Triskele",
-      "kind": "animal",
-      "house": "urth-constructs-mirrors",
+      "id": "severian",
+      "name": "Severian",
+      "kind": "composite",
+      "house": "severian-bloodline",
       "era": "commonwealth-late",
-      "epithet": "animal familiar",
+      "epithet": "Autarch & Conciliator",
       "status": "canonical",
       "major": true,
-      "note": "Three-legged dog healed by young Severian and later projected as an Aquastor beside Malrubius.",
+      "note": "Apprentice torturer, Autarch, Conciliator, Apu-Punchau, and Bringer of the New Sun; living composite carrying Thecla and thousands of prior Autarchs.",
       "at": [
-        1091,
-        317.3
+        310.6,
+        882
       ],
-      "w": 76,
-      "h": 26
+      "capsule": "urth-cap-1"
     },
     {
-      "id": "casdoe",
-      "name": "Casdoe",
+      "id": "severian_flood",
+      "name": "The New Sun",
+      "kind": "composite",
+      "house": "severian-bloodline",
+      "era": "ushas-flood",
+      "epithet": "Post-Yesod Ushas",
+      "status": "canonical",
+      "major": true,
+      "note": "Post-Yesod Severian returning via Tzadkiel's ship to drown old Urth and birth Ushas.",
+      "at": [
+        204.2,
+        882
+      ],
+      "capsule": "urth-cap-1"
+    },
+    {
+      "id": "valeria",
+      "name": "Valeria",
       "kind": "person",
-      "house": "urth-constructs-mirrors",
+      "house": "severian-bloodline",
       "era": "commonwealth-late",
       "status": "canonical",
       "major": true,
-      "note": "Highland widow whose household serves as a deliberate thematic mirror (NOT blood kin) of Severian's lost family.",
+      "note": "Armigette of the Atrium of Time whom Severian marries as Autarch; rules Urth during his voyage to Yesod.",
       "at": [
-        1045.1,
-        104
+        422.4,
+        882
       ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "little_severian",
-      "name": "Little Severian",
-      "kind": "person",
-      "house": "urth-constructs-mirrors",
-      "era": "commonwealth-late",
-      "status": "canonical",
-      "major": true,
-      "note": "Casdoe's young son (twin of an absent sister Severa) adopted briefly by Severian as a ward until killed on Mount Typhon.",
-      "at": [
-        728,
-        886
-      ],
-      "w": 82.2,
-      "h": 26
-    },
-    {
-      "id": "tzadkiel",
-      "name": "Tzadkiel (and Zak)",
-      "kind": "god",
-      "house": "urth-constructs-mirrors",
-      "era": "yesod-timeless",
-      "epithet": "entity",
-      "status": "canonical",
-      "major": true,
-      "note": "Titanic angelic Hierogrammate of Yesod who judges Severian and also manifests aboard the starship in reduced form as the shapeshifting apport Zak.",
-      "at": [
-        783,
-        175.1
-      ],
-      "w": 99.1,
-      "h": 26
-    },
-    {
-      "id": "juturna",
-      "name": "Juturna",
-      "kind": "god",
-      "house": "urth-constructs-mirrors",
-      "era": "commonwealth-late",
-      "epithet": "entity",
-      "status": "canonical",
-      "major": true,
-      "note": "Colossal marine Undine (servant of the oceanic Megatherians) who rescues young Severian in the Gyoll and warns Valeria at the Flood; structural analogue of Blue's Mother.",
-      "at": [
-        331.5,
-        175.1
-      ],
-      "w": 76,
-      "h": 26
+      "epithet": "Empress consort"
     },
     {
       "id": "typhon",
@@ -543,33 +255,14 @@
       "kind": "composite",
       "house": "typhon-mainframe-pantheon",
       "era": "typhon-reign",
-      "epithet": "composite",
+      "epithet": "Monarch of Urth",
       "status": "canonical",
       "major": true,
       "note": "Ancient two-headed Monarch of Urth who built and launched the Whorl generation starship and scanned himself and his family into Mainframe as 'gods'.",
       "at": [
-        904.6,
-        175.1
-      ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "pas",
-      "name": "Pas (Mainframe Supreme God)",
-      "kind": "god",
-      "house": "typhon-mainframe-pantheon",
-      "era": "whorl-voyage",
-      "epithet": "god ai",
-      "status": "canonical",
-      "major": true,
-      "note": "Digital upload of Typhon in Mainframe; Patriarch of The Nine who intended colonists to exit the Whorl until his uploaded family deleted/scattered him.",
-      "at": [
-        610.6,
-        317.3
-      ],
-      "w": 127,
-      "h": 26
+        739.5,
+        120
+      ]
     },
     {
       "id": "echidna",
@@ -577,33 +270,29 @@
       "kind": "god",
       "house": "typhon-mainframe-pantheon",
       "era": "whorl-voyage",
-      "epithet": "god ai",
+      "epithet": "Mainframe goddess",
       "status": "canonical",
       "major": true,
       "note": "Pas's uploaded wife and matriarch of The Nine; led the Mainframe coup against Pas and possesses/inspires Maytera Mint and Maytera Marble.",
       "at": [
-        475.1,
-        317.3
-      ],
-      "w": 76,
-      "h": 26
+        631.5,
+        272.4
+      ]
     },
     {
-      "id": "scylla",
-      "name": "Scylla (mortal original Cilinia)",
+      "id": "pas",
+      "name": "Pas",
       "kind": "god",
       "house": "typhon-mainframe-pantheon",
       "era": "whorl-voyage",
-      "epithet": "god ai",
+      "epithet": "Mainframe god",
       "status": "canonical",
       "major": true,
-      "note": "Eldest daughter of Pas & Echidna (uploaded from mortal Cilinia); patron goddess of Viron who possesses Chenille, imprints Oreb, slays Mamelta, and echoes Blue's Great Scylla/Mother.",
+      "note": "Digital upload of Typhon in Mainframe; Patriarch of The Nine who intended colonists to exit the Whorl until his uploaded family deleted/scattered him.",
       "at": [
-        552,
-        459.5
-      ],
-      "w": 146,
-      "h": 26
+        739.8,
+        272.4
+      ]
     },
     {
       "id": "kypris",
@@ -611,33 +300,44 @@
       "kind": "god",
       "house": "typhon-mainframe-pantheon",
       "era": "whorl-voyage",
-      "epithet": "god ai",
+      "epithet": "Goddess of love",
       "status": "canonical",
       "major": true,
       "note": "Goddess of love and Pas's uploaded mistress (covertly aligned with Pas's Exodus plan); rides Chenille, channels through Hyacinth, and energizes Maytera Mint.",
       "at": [
-        1201,
-        317.3
-      ],
-      "w": 76,
-      "h": 26
+        851.8,
+        272.4
+      ]
     },
     {
-      "id": "tartaros",
-      "name": "Tartaros (Tartarus)",
+      "id": "scylla",
+      "name": "Scylla",
       "kind": "god",
       "house": "typhon-mainframe-pantheon",
       "era": "whorl-voyage",
-      "epithet": "god ai",
+      "epithet": "Daughter · Cilinia",
+      "status": "canonical",
+      "major": true,
+      "note": "Eldest daughter of Pas & Echidna (uploaded from mortal Cilinia); patron goddess of Viron who possesses Chenille, imprints Oreb, slays Mamelta, and echoes Blue's Great Scylla/Mother.",
+      "at": [
+        575.6,
+        424.8
+      ]
+    },
+    {
+      "id": "tartaros",
+      "name": "Tartaros",
+      "kind": "god",
+      "house": "typhon-mainframe-pantheon",
+      "era": "whorl-voyage",
+      "epithet": "Mainframe son",
       "status": "canonical",
       "major": true,
       "note": "Night-son of Pas & Echidna within The Nine of Mainframe.",
       "at": [
-        708,
-        459.5
-      ],
-      "w": 98.1,
-      "h": 26
+        689.6,
+        424.8
+      ]
     },
     {
       "id": "patera_silk",
@@ -649,27 +349,10 @@
       "major": true,
       "note": "Augur and Calde of Viron enlightened by the Outsider; born from a cold-storage embryo commissioned by Calde Tussah and strongly inferred to be a genetic clone/son of Typhon/Pas (with Kypris/Mamelta maternal resonance).",
       "at": [
-        1116.5,
-        388.4
+        801.6,
+        424.8
       ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "chenille",
-      "name": "Chenille",
-      "kind": "person",
-      "house": "viron-eugenics-chems",
-      "era": "whorl-exodus",
-      "status": "canonical",
-      "major": true,
-      "note": "Courtesan of Orchid's House, lover of Auk, and frequent vessel for possessions by Scylla, Kypris, and Mucor; strongly inferred half/foster sister of Silk via Calde Tussah.",
-      "at": [
-        1014.6,
-        175.1
-      ],
-      "w": 76,
-      "h": 26
+      "epithet": "Caldé"
     },
     {
       "id": "hyacinth",
@@ -681,11 +364,25 @@
       "major": true,
       "note": "Courtesan of Orchid's House who marries/binds herself to Patera Silk and serves as an earthly conduit/mirror of Kypris.",
       "at": [
-        1006.5,
-        388.4
+        905.6,
+        424.8
       ],
-      "w": 76,
-      "h": 26
+      "epithet": "Silk's wife"
+    },
+    {
+      "id": "chenille",
+      "name": "Chenille",
+      "kind": "person",
+      "house": "viron-eugenics-chems",
+      "era": "whorl-exodus",
+      "status": "canonical",
+      "major": true,
+      "note": "Courtesan of Orchid's House, lover of Auk, and frequent vessel for possessions by Scylla, Kypris, and Mucor; strongly inferred half/foster sister of Silk via Calde Tussah.",
+      "at": [
+        625.6,
+        577.2
+      ],
+      "epithet": "Possessed vessel"
     },
     {
       "id": "maytera_rose",
@@ -697,11 +394,23 @@
       "major": true,
       "note": "Aged human bio sibyl with extensive prosthetic components; secret biological mother of Blood (with Patera Pike) and grandmother of Mucor; her harvested parts imprint Maytera Marble.",
       "at": [
-        366.9,
-        246.2
+        743.5,
+        577.2
       ],
-      "w": 76.1,
-      "h": 26
+      "epithet": "Sibyl · Blood's mother"
+    },
+    {
+      "id": "patera_pike",
+      "name": "Patera Pike",
+      "at": [
+        853.4,
+        577.2
+      ],
+      "kind": "person",
+      "status": "canonical",
+      "house": "viron-eugenics-chems",
+      "epithet": "Sun Street augur",
+      "note": "Deceased mentor of Silk and secret biological father of Blood with Maytera Rose."
     },
     {
       "id": "blood",
@@ -713,11 +422,40 @@
       "major": true,
       "note": "Ruthless Viron crime boss (partnered with Musk), secret biological son of Maytera Rose and Patera Pike, and father/guardian of Mucor.",
       "at": [
-        255.1,
-        317.3
+        617.7,
+        729.6
       ],
-      "w": 76,
-      "h": 26
+      "epithet": "Viron crime lord"
+    },
+    {
+      "id": "maytera_marble",
+      "name": "Maytera Marble",
+      "kind": "ai",
+      "house": "viron-eugenics-chems",
+      "era": "whorl-voyage",
+      "epithet": "Chem sibyl",
+      "status": "canonical",
+      "major": true,
+      "note": "Ancient chem (android) sibyl who marries chem soldier Hammerstone, transplants Maytera Rose's prosthetic parts (absorbing Rose's memories/voice), and becomes surrogate mother to Mucor on Blue.",
+      "at": [
+        738.8,
+        729.6
+      ]
+    },
+    {
+      "id": "hammerstone",
+      "name": "Hammerstone",
+      "kind": "ai",
+      "house": "viron-eugenics-chems",
+      "era": "whorl-voyage",
+      "epithet": "Chem soldier",
+      "status": "canonical",
+      "major": true,
+      "note": "Heavy-duty chem soldier repaired by Patera Incus who weds Maytera Marble and stays aboard Mainframe when the Whorl departs.",
+      "at": [
+        856.7,
+        729.6
+      ]
     },
     {
       "id": "mucor",
@@ -729,61 +467,10 @@
       "major": true,
       "note": "Traumatized psychic esper raised in Blood's cellar (treated canonically as Blood's daughter/ward and Rose's granddaughter) who astrally possesses Chenille, wakes Mamelta, and cares for Maytera Marble on Mucor's Rock.",
       "at": [
-        407,
-        459.5
+        739.6,
+        882
       ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "maytera_marble",
-      "name": "Maytera Marble",
-      "kind": "ai",
-      "house": "viron-eugenics-chems",
-      "era": "whorl-voyage",
-      "epithet": "chem",
-      "status": "canonical",
-      "major": true,
-      "note": "Ancient chem (android) sibyl who marries chem soldier Hammerstone, transplants Maytera Rose's prosthetic parts (absorbing Rose's memories/voice), and becomes surrogate mother to Mucor on Blue.",
-      "at": [
-        453,
-        388.4
-      ],
-      "w": 82.9,
-      "h": 26
-    },
-    {
-      "id": "hammerstone",
-      "name": "Hammerstone",
-      "kind": "ai",
-      "house": "viron-eugenics-chems",
-      "era": "whorl-voyage",
-      "epithet": "chem",
-      "status": "canonical",
-      "major": true,
-      "note": "Heavy-duty chem soldier repaired by Patera Incus who weds Maytera Marble and stays aboard Mainframe when the Whorl departs.",
-      "at": [
-        339.6,
-        388.4
-      ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "maytera_mint",
-      "name": "Maytera Mint",
-      "kind": "person",
-      "house": "viron-eugenics-chems",
-      "era": "whorl-exodus",
-      "status": "canonical",
-      "major": true,
-      "note": "Shy human bio sibyl possessed/transformed by Echidna and Kypris into revolutionary commander General Mint, later elder of New Viron on Blue.",
-      "at": [
-        1124.6,
-        175.1
-      ],
-      "w": 76,
-      "h": 26
+      "epithet": "Psychic mutant clone"
     },
     {
       "id": "horn",
@@ -795,11 +482,10 @@
       "major": true,
       "note": "Silk's former student, Long Sun chronicler, husband of Nettle, and father of Sinew, Hide, and Hoof; dies in The Pit on Green before merging with Silk.",
       "at": [
-        476.9,
-        246.2
+        1065.9,
+        120
       ],
-      "w": 76,
-      "h": 26
+      "epithet": "Chronicler of Blue"
     },
     {
       "id": "nettle",
@@ -811,11 +497,25 @@
       "major": true,
       "note": "Horn's devoted wife, co-author of Long Sun, paper-mill keeper on Lizard Island, and mother of Sinew, Hide, and Hoof.",
       "at": [
-        586.9,
-        246.2
+        1169.9,
+        120
       ],
-      "w": 76,
-      "h": 26
+      "epithet": "Horn's wife"
+    },
+    {
+      "id": "the_mother",
+      "name": "The Mother",
+      "kind": "god",
+      "house": "short-sun-mixtures-inhumi",
+      "era": "blue-colonization",
+      "epithet": "Oceanic god of Blue",
+      "status": "canonical",
+      "major": true,
+      "note": "Colossal marine undine-goddess beneath Blue's oceans who budded Seawrack; analogous to Urth's Juturna and speculated to link cosmically to Scylla.",
+      "at": [
+        1288,
+        120
+      ]
     },
     {
       "id": "sinew",
@@ -827,11 +527,10 @@
       "major": true,
       "note": "Estranged eldest son of Horn & Nettle; bitten in boyhood by inhuma Jahlee (imprinting her son Krait), later settles on Green with wife Bala.",
       "at": [
-        786.5,
-        388.4
+        1039,
+        374
       ],
-      "w": 76,
-      "h": 26
+      "epithet": "Eldest son"
     },
     {
       "id": "hide",
@@ -843,11 +542,10 @@
       "major": true,
       "note": "Twin son of Horn & Nettle who tracks Silkhorn across Main, participates in dream-travel to Urth/Whorl, and marries Vadsig in New Viron.",
       "at": [
-        566.5,
-        388.4
+        1133,
+        374
       ],
-      "w": 76,
-      "h": 26
+      "epithet": "Twin son"
     },
     {
       "id": "hoof",
@@ -859,79 +557,10 @@
       "major": true,
       "note": "Twin son of Horn & Nettle who marries Daisy and co-compiles the completed Short Sun manuscript.",
       "at": [
-        676.5,
-        388.4
+        1227,
+        374
       ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "silkhorn",
-      "name": "Silkhorn",
-      "kind": "composite",
-      "house": "short-sun-mixtures-inhumi",
-      "era": "short-sun-present",
-      "epithet": "composite",
-      "status": "canonical",
-      "major": true,
-      "note": "The ultimate Wolfean composite: Horn's memories/soul fused into Patera Silk's body via the Neighbors (or traumatized Silk absorbing Horn's persona), bridging Blue, Green, the Whorl, and Urth.",
-      "at": [
-        1049.1,
-        459.5
-      ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "oreb",
-      "name": "Oreb",
-      "kind": "animal",
-      "house": "short-sun-mixtures-inhumi",
-      "era": "whorl-exodus",
-      "epithet": "animal familiar",
-      "status": "canonical",
-      "major": true,
-      "note": "Talking night chough companion of Silk and Silkhorn carrying a residual imprint of Scylla/Cilinia.",
-      "at": [
-        806.9,
-        246.2
-      ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "babbie",
-      "name": "Babbie",
-      "kind": "animal",
-      "house": "short-sun-mixtures-inhumi",
-      "era": "short-sun-present",
-      "epithet": "animal familiar",
-      "status": "canonical",
-      "major": true,
-      "note": "Intelligent eight-legged hus gifted to Horn by Mucor; subject of scholarly theories positing consciousness-transfer/mirroring with Horn, Pig, or Tartaros.",
-      "at": [
-        783,
-        530.5
-      ],
-      "w": 76,
-      "h": 26
-    },
-    {
-      "id": "the_mother",
-      "name": "The Mother (Great Scylla?)",
-      "kind": "god",
-      "house": "short-sun-mixtures-inhumi",
-      "era": "blue-colonization",
-      "epithet": "entity",
-      "status": "canonical",
-      "major": true,
-      "note": "Colossal marine undine-goddess beneath Blue's oceans who budded Seawrack; analogous to Urth's Juturna and speculated to link cosmically to Scylla.",
-      "at": [
-        1061.1,
-        246.2
-      ],
-      "w": 132.1,
-      "h": 26
+      "epithet": "Twin son"
     },
     {
       "id": "seawrack",
@@ -939,33 +568,29 @@
       "kind": "god",
       "house": "short-sun-mixtures-inhumi",
       "era": "short-sun-present",
-      "epithet": "entity",
+      "epithet": "Budded siren",
       "status": "canonical",
       "major": true,
       "note": "One-armed siren budded/detached from The Mother who loves Horn/Silkhorn and joins his household in New Viron.",
       "at": [
-        939.1,
-        459.5
-      ],
-      "w": 76,
-      "h": 26
+        1321,
+        374
+      ]
     },
     {
-      "id": "quetzal",
-      "name": "Patera Quetzal",
+      "id": "silkhorn",
+      "name": "Silkhorn",
       "kind": "composite",
       "house": "short-sun-mixtures-inhumi",
-      "era": "whorl-exodus",
-      "epithet": "inhumu",
+      "era": "short-sun-present",
+      "epithet": "Silk + Horn + Neighbor",
       "status": "canonical",
       "major": true,
-      "note": "Disguised inhumu from Green who drank human blood to assume human form and rise to Prolocutor of Viron.",
+      "note": "The ultimate Wolfean composite: Horn's memories/soul fused into Patera Silk's body via the Neighbors (or traumatized Silk absorbing Horn's persona), bridging Blue, Green, the Whorl, and Urth.",
       "at": [
-        920,
-        246.2
-      ],
-      "w": 82.1,
-      "h": 26
+        1118.7,
+        628
+      ]
     },
     {
       "id": "jahlee",
@@ -973,16 +598,14 @@
       "kind": "composite",
       "house": "short-sun-mixtures-inhumi",
       "era": "short-sun-present",
-      "epithet": "inhumu",
+      "epithet": "Inhuma · Horn-blood",
       "status": "canonical",
       "major": true,
       "note": "Inhuma mother of Krait who fed on boyhood Sinew and later Silkhorn, accompanying Silkhorn off Green disguised as his 'daughter'.",
       "at": [
-        673,
-        530.5
-      ],
-      "w": 76,
-      "h": 26
+        1245.4,
+        628
+      ]
     },
     {
       "id": "krait",
@@ -990,676 +613,369 @@
       "kind": "composite",
       "house": "short-sun-mixtures-inhumi",
       "era": "short-sun-present",
-      "epithet": "inhumu",
+      "epithet": "Inhumu · adopted son",
       "status": "canonical",
       "major": true,
       "note": "Male inhumu son of Jahlee imprinted by Sinew/Horn's blood; rescues Silkhorn from The Pit, binds himself as his fierce surrogate 'son', and dies defending him on Green.",
       "at": [
-        728,
-        601.6
+        1180.1,
+        882
+      ]
+    }
+  ],
+  "unions": [
+    {
+      "id": "u-boatman-dorcas",
+      "partners": [
+        "old_boatman",
+        "dorcas"
       ],
-      "w": 76,
-      "h": 26
+      "at": [
+        194.6,
+        120
+      ],
+      "kind": "marriage",
+      "children": [
+        "ouen"
+      ],
+      "label": "Marriage before Dorcas's death",
+      "busY": 238
     },
     {
-      "id": "mora",
-      "name": "Mora",
-      "kind": "person",
-      "house": "short-sun-mixtures-inhumi",
-      "era": "short-sun-present",
-      "status": "canonical",
-      "major": true,
-      "note": "Inclito's daughter in Blanko shadowed and fed upon by the young inhuma Fava.",
-      "at": [
-        696.9,
-        246.2
+      "id": "u-ouen-catherine",
+      "partners": [
+        "ouen",
+        "catherine"
       ],
-      "w": 76,
-      "h": 26
+      "at": [
+        140.2,
+        374
+      ],
+      "kind": "liaison",
+      "certainty": "inferred",
+      "children": [
+        "merryn_severa",
+        "severian"
+      ],
+      "label": "Hidden parentage of Severian & Merryn",
+      "busY": 492
     },
     {
-      "id": "the_cumaean",
-      "name": "The Cumaean",
-      "kind": "god",
-      "house": "urth-constructs-mirrors",
-      "era": "commonwealth-late",
-      "epithet": "entity",
-      "status": "canonical",
-      "major": true,
-      "note": "Ancient alien-serpent witch of the Stone Town seance; mentor/mistress of Merryn.",
-      "at": [
-        441.5,
-        175.1
+      "id": "u-severian-valeria",
+      "partners": [
+        "severian",
+        "valeria"
       ],
-      "w": 76,
-      "h": 26
+      "at": [
+        370.4,
+        882
+      ],
+      "kind": "marriage",
+      "label": "Imperial marriage in Nessus"
     },
     {
-      "id": "hierodules_trio",
-      "name": "Barbatus",
-      "kind": "god",
-      "house": "urth-constructs-mirrors",
-      "era": "yesod-timeless",
-      "epithet": "entity",
-      "status": "canonical",
-      "major": true,
-      "note": "Time-reversed emissaries of Tzadkiel (also linked individually as 'Famulimus' and 'Ossipago') who project the Aquastors of Malrubius and Triskele.",
-      "at": [
-        935.1,
-        104
+      "id": "u-echidna-pas",
+      "partners": [
+        "echidna",
+        "pas"
       ],
-      "w": 76,
-      "h": 26
+      "at": [
+        687.8,
+        272.4
+      ],
+      "kind": "marriage",
+      "children": [
+        "scylla",
+        "tartaros"
+      ],
+      "label": "Mainframe pantheon",
+      "busY": 339.6
     },
     {
-      "id": "fava",
-      "name": "Fava",
-      "kind": "composite",
-      "house": "short-sun-mixtures-inhumi",
-      "era": "short-sun-present",
-      "epithet": "inhumu",
-      "status": "canonical",
-      "major": true,
-      "note": "Young inhuma in Inclito's household who absorbs human voice and grief from Mora's circle.",
-      "at": [
-        896.5,
-        388.4
+      "id": "u-silk-hyacinth",
+      "partners": [
+        "patera_silk",
+        "hyacinth"
       ],
-      "w": 76,
-      "h": 26
+      "at": [
+        853.6,
+        424.8
+      ],
+      "kind": "marriage",
+      "label": "Marriage in Viron"
+    },
+    {
+      "id": "u-rose-pike",
+      "partners": [
+        "maytera_rose",
+        "patera_pike"
+      ],
+      "at": [
+        801.4,
+        577.2
+      ],
+      "kind": "secret",
+      "children": [
+        "blood"
+      ],
+      "label": "Secret parentage of Blood",
+      "busY": 644.4
+    },
+    {
+      "id": "u-marble-hammerstone",
+      "partners": [
+        "maytera_marble",
+        "hammerstone"
+      ],
+      "at": [
+        799.9,
+        729.6
+      ],
+      "kind": "marriage",
+      "label": "Chem union on Blue"
+    },
+    {
+      "id": "u-horn-nettle",
+      "partners": [
+        "horn",
+        "nettle"
+      ],
+      "at": [
+        1117.9,
+        120
+      ],
+      "kind": "marriage",
+      "children": [
+        "sinew",
+        "hide",
+        "hoof"
+      ],
+      "label": "Family of Lizard & Blue",
+      "busY": 238
     }
   ],
   "edges": [
-    {
-      "from": "old_boatman",
-      "to": "dorcas",
-      "kind": "marriage",
-      "certainty": "canonical",
-      "label": "husband & wife",
-      "note": "Revealed at the end of The Citadel of the Autarch."
-    },
-    {
-      "from": "old_boatman",
-      "to": "ouen",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "father",
-      "note": "Ouen is the son of Dorcas and the old boatman."
-    },
-    {
-      "from": "dorcas",
-      "to": "ouen",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "mother",
-      "note": "Confirmed via the Inn of Lost Loves portrait and reunion in Old Nessus.",
-      "curve": -28.7
-    },
-    {
-      "from": "ouen",
-      "to": "severian",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "biological father",
-      "note": "Ouen's striking resemblance to Severian and his story of Catherine establish paternity."
-    },
-    {
-      "from": "severian",
-      "to": "dorcas",
-      "kind": "liaison",
-      "certainty": "canonical",
-      "label": "unknowing lover of…",
-      "note": "Recursive mythic irony: Severian resurrects and loves his own paternal grandmother.",
-      "curve": 35.2
-    },
-    {
-      "from": "severian",
-      "to": "merryn_severa",
-      "kind": "world-split",
-      "certainty": "inferred",
-      "label": "inferred twin sister…",
-      "note": "Guild law gave female infants of executed prisoners to the Witches; mirrored by Little Severian & Severa.",
-      "curve": -26
-    },
-    {
-      "from": "severian",
-      "to": "valeria",
-      "kind": "marriage",
-      "certainty": "canonical",
-      "label": "Autarchal marriage",
-      "note": "Valeria rules Urth during Severian's voyage to Yesod.",
-      "curve": 26
-    },
-    {
-      "from": "thecla",
-      "to": "severian",
-      "kind": "composite",
-      "certainty": "canonical",
-      "label": "alzabo absorption (mind…",
-      "note": "Consumed at Vodalus's forest banquet; Thecla's consciousness co-habits Severian permanently.",
-      "curve": -84
-    },
-    {
-      "from": "old_autarch",
-      "to": "severian",
-      "kind": "composite",
-      "certainty": "canonical",
-      "label": "alzabo succession…",
-      "note": "Transfers the collective memory-hive of past Autarchs to Severian.",
-      "curve": 84
-    },
     {
       "from": "ymar",
       "to": "old_autarch",
       "kind": "composite",
       "certainty": "inferred",
-      "label": "founding Autarchal memory…",
-      "note": "Ymar ('Reechy') founded the Autarchal line whose memories accumulate in the Old Autarch.",
-      "curve": -65.6
+      "label": "Alzabo autarchic chain",
+      "curve": 0
     },
     {
-      "from": "severian",
-      "to": "severian_apu_punchau",
+      "from": "old_autarch",
+      "to": "severian",
+      "kind": "composite",
+      "label": "Alzabo mind-fusion",
+      "curve": 0
+    },
+    {
+      "from": "thecla",
+      "to": "severian",
+      "kind": "composite",
+      "label": "Alzabo meal of Thecla",
+      "curve": 0
+    },
+    {
+      "from": "severian_apu_punchau",
+      "to": "severian",
       "kind": "identity",
-      "certainty": "canonical",
-      "label": "time-traveled past self",
-      "note": "Severian travels via corridors of time to become Apu-Punchau in deep antiquity.",
-      "curve": -84
+      "label": "Time-traveled past self",
+      "curve": -38
     },
     {
       "from": "severian",
       "to": "severian_flood",
       "kind": "identity",
-      "certainty": "canonical",
-      "label": "post-Yesod New Sun",
-      "note": "Returns to Valeria's reign to bring the New Sun and Ushas Flood.",
-      "curve": -84
-    },
-    {
-      "from": "thecla",
-      "to": "thea",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "half-sisters",
-      "note": "Exultant aristocratic half-sisters."
-    },
-    {
-      "from": "vodalus",
-      "to": "thea",
-      "kind": "liaison",
-      "certainty": "canonical",
-      "label": "consort & co-rebel",
-      "note": "Thea accompanies Vodalus in the Necropolis and forest court.",
-      "curve": -26
-    },
-    {
-      "from": "jonas",
-      "to": "jolenta",
-      "kind": "liaison",
-      "certainty": "canonical",
-      "label": "devoted suitor",
-      "note": "Jonas enters Father Inire's mirrors hoping to become fully human for Jolenta.",
-      "curve": 26
-    },
-    {
-      "from": "jonas",
-      "to": "miles",
-      "kind": "composite",
-      "certainty": "inferred",
-      "label": "mirror-scattered…",
-      "note": "Resurrected soldier Miles displays Jonas's eyes, cadences, and displaced memory.",
-      "curve": -26
-    },
-    {
-      "from": "master_malrubius",
-      "to": "severian",
-      "kind": "creation",
-      "certainty": "canonical",
-      "label": "Aquastor guide",
-      "note": "Dead master projected as an Aquastor alongside Triskele to prepare Severian for Yesod."
-    },
-    {
-      "from": "casdoe",
-      "to": "little_severian",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "mother",
-      "note": "Mirror-family motif; not blood kin to Severian."
+      "label": "Post-Yesod New Sun",
+      "curve": 0
     },
     {
       "from": "severian",
-      "to": "little_severian",
-      "kind": "adoptive",
-      "certainty": "canonical",
-      "label": "brief protector / namesake",
-      "note": "Protects the orphaned boy until Little Severian's death on Mount Typhon."
-    },
-    {
-      "from": "typhon",
-      "to": "pas",
-      "kind": "creation",
-      "certainty": "canonical",
-      "label": "mind uploaded into Mainframe",
-      "note": "Ancient tyrant becomes the supreme digital god of the Whorl."
-    },
-    {
-      "from": "pas",
-      "to": "echidna",
-      "kind": "marriage",
-      "certainty": "canonical",
-      "label": "uploaded consort",
-      "note": "Patriarch and matriarch of The Nine.",
-      "curve": 26
-    },
-    {
-      "from": "pas",
-      "to": "kypris",
-      "kind": "liaison",
-      "certainty": "canonical",
-      "label": "uploaded mistress / ally",
-      "note": "Kypris covertly backs Pas's Exodus plan against Echidna and Scylla.",
-      "curve": -84
-    },
-    {
-      "from": "pas",
-      "to": "scylla",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "father (uploaded daughter…",
-      "note": "Scylla is the eldest daughter of Pas & Echidna."
-    },
-    {
-      "from": "echidna",
-      "to": "scylla",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "mother",
-      "note": "Co-conspirators in deleting Pas from Mainframe."
-    },
-    {
-      "from": "pas",
-      "to": "tartaros",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "father",
-      "note": "One of The Nine."
-    },
-    {
-      "from": "echidna",
-      "to": "tartaros",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "mother",
-      "note": "One of The Nine."
+      "to": "dorcas",
+      "kind": "recursive-liaison",
+      "label": "Unknowing lover of grandmother",
+      "via": [
+        [
+          310.6,
+          399
+        ],
+        [
+          256.2,
+          399
+        ]
+      ]
     },
     {
       "from": "typhon",
       "to": "patera_silk",
       "kind": "eugenics",
       "certainty": "inferred",
-      "label": "cold-storage embryo clone…",
-      "note": "Silk ('Tussah's Folly') comes from the Whorl's founding embryo vaults; dreams of Pas wearing Silk's face strongly indicate Typhon/Pas genetic descent."
-    },
-    {
-      "from": "patera_silk",
-      "to": "hyacinth",
-      "kind": "marriage",
-      "certainty": "canonical",
-      "label": "beloved / wife",
-      "note": "Hyacinth refuses to board the Exodus landers, keeping Silk on the Whorl.",
-      "curve": -26
-    },
-    {
-      "from": "scylla",
-      "to": "chenille",
-      "kind": "possession",
-      "certainty": "canonical",
-      "label": "Mainframe riding at…",
-      "note": "Scylla directly downloads into Chenille.",
-      "curve": -84
-    },
-    {
-      "from": "scylla",
-      "to": "oreb",
-      "kind": "possession",
-      "certainty": "inferred",
-      "label": "residual divine imprint…",
-      "note": "Oreb carries a lingering fragment of Scylla/Cilinia into Short Sun.",
-      "curve": -53.2
-    },
-    {
-      "from": "kypris",
-      "to": "chenille",
-      "kind": "possession",
-      "certainty": "canonical",
-      "label": "Mainframe riding",
-      "note": "Kypris speaks through Chenille at Orchid's House and beyond.",
-      "curve": -37.5
-    },
-    {
-      "from": "kypris",
-      "to": "hyacinth",
-      "kind": "possession",
-      "certainty": "inferred",
-      "label": "avatar / love-goddess…",
-      "note": "Hyacinth repeatedly manifests Kypris's aura and agenda around Silk.",
-      "curve": -33.1
-    },
-    {
-      "from": "kypris",
-      "to": "maytera_mint",
-      "kind": "possession",
-      "certainty": "canonical",
-      "label": "theophany / empowerment",
-      "note": "Along with Echidna, transforms Mint into General Mint.",
-      "curve": -26
-    },
-    {
-      "from": "echidna",
-      "to": "maytera_mint",
-      "kind": "possession",
-      "certainty": "canonical",
-      "label": "martial possession…",
-      "note": "Rouses the shy sibyl to command Viron's rebellion.",
-      "curve": -84
-    },
-    {
-      "from": "echidna",
-      "to": "maytera_marble",
-      "kind": "possession",
-      "certainty": "canonical",
-      "label": "Mainframe contact",
-      "note": "Acts through Marble during Viron's crisis.",
-      "curve": 26
-    },
-    {
-      "from": "maytera_rose",
-      "to": "blood",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "secret biological mother",
-      "note": "Rose's rejection of motherhood embittered Blood."
+      "label": "Frozen imperial embryo",
+      "curve": -38
     },
     {
       "from": "blood",
       "to": "mucor",
       "kind": "parent",
-      "certainty": "canonical",
-      "label": "father / custodial guardian",
-      "note": "Canonically called Blood's daughter/ward and Rose's granddaughter; biological vs adoptive origin left partially shadowed."
-    },
-    {
-      "from": "mucor",
-      "to": "chenille",
-      "kind": "possession",
-      "certainty": "canonical",
-      "label": "psychic astral possession",
-      "note": "Projects her mind into Chenille at Orchid's House to kill Orpine.",
-      "curve": -84
-    },
-    {
-      "from": "maytera_rose",
-      "to": "maytera_marble",
-      "kind": "composite",
-      "certainty": "canonical",
-      "label": "prosthetic parts & memory…",
-      "note": "After Rose dies, Marble installs Rose's hand/parts and begins manifesting Rose's voice and memories.",
-      "curve": 26.6
-    },
-    {
-      "from": "hammerstone",
-      "to": "maytera_marble",
-      "kind": "marriage",
-      "certainty": "canonical",
-      "label": "chem-chem marriage",
-      "note": "Hammerstone stays on Mainframe while Marble departs for Blue.",
-      "curve": -26
+      "label": "Cloned / mutant daughter",
+      "curve": 0
     },
     {
       "from": "maytera_marble",
       "to": "mucor",
       "kind": "adoptive",
-      "certainty": "canonical",
-      "label": "surrogate mother on…",
-      "note": "Marble (carrying Rose's parts) dwells with and cares for Rose's granddaughter Mucor on Blue."
+      "label": "Surrogate mother on Whorl"
     },
     {
-      "from": "horn",
-      "to": "nettle",
-      "kind": "marriage",
-      "certainty": "canonical",
-      "label": "husband & wife",
-      "note": "Settle Lizard Island on Blue after the Exodus.",
-      "curve": -26
+      "from": "typhon",
+      "to": "pas",
+      "kind": "creation",
+      "label": "Uploaded into Mainframe",
+      "curve": 0
     },
     {
-      "from": "horn",
-      "to": "sinew",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "father",
-      "note": "Deeply estranged eldest son who leaves for Green."
-    },
-    {
-      "from": "nettle",
-      "to": "sinew",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "mother",
-      "note": "Mother of Sinew."
-    },
-    {
-      "from": "horn",
-      "to": "hide",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "father",
-      "note": "Father of twin Hide."
-    },
-    {
-      "from": "nettle",
-      "to": "hide",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "mother",
-      "note": "Mother of twin Hide."
-    },
-    {
-      "from": "horn",
-      "to": "hoof",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "father",
-      "note": "Father of twin Hoof."
-    },
-    {
-      "from": "nettle",
-      "to": "hoof",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "mother",
-      "note": "Mother of twin Hoof."
-    },
-    {
-      "from": "hide",
-      "to": "hoof",
-      "kind": "world-split",
-      "certainty": "canonical",
-      "label": "twin brothers",
-      "note": "Hide marries Vadsig; Hoof marries Daisy.",
-      "curve": 26
-    },
-    {
-      "from": "horn",
-      "to": "silkhorn",
+      "from": "maytera_rose",
+      "to": "maytera_marble",
       "kind": "composite",
-      "certainty": "canonical",
-      "label": "consciousness / memories…",
-      "note": "After Horn dies in The Pit on Green, his memories/soul inhabit Silk's body (or are fused into traumatized Silk).",
-      "curve": -84
+      "label": "Transplanted parts & memory",
+      "curve": 0
     },
     {
-      "from": "patera_silk",
-      "to": "silkhorn",
-      "kind": "composite",
-      "certainty": "canonical",
-      "label": "body & suppressed identity…",
-      "note": "Everyone who knew Silk immediately recognizes Silkhorn's face and voice as Silk.",
-      "curve": 26
+      "from": "scylla",
+      "to": "chenille",
+      "kind": "possession",
+      "label": "Mainframe riding",
+      "curve": 0
+    },
+    {
+      "from": "kypris",
+      "to": "chenille",
+      "kind": "possession",
+      "label": "Mainframe riding",
+      "via": [
+        [
+          851.8,
+          451
+        ],
+        [
+          625.6,
+          451
+        ]
+      ]
+    },
+    {
+      "from": "kypris",
+      "to": "hyacinth",
+      "kind": "possession",
+      "certainty": "inferred",
+      "label": "Love-goddess avatar",
+      "curve": 0
+    },
+    {
+      "from": "echidna",
+      "to": "maytera_marble",
+      "kind": "possession",
+      "label": "Mainframe contact",
+      "curve": 56
+    },
+    {
+      "from": "mucor",
+      "to": "chenille",
+      "kind": "possession",
+      "label": "Psychic astral riding",
+      "curve": -22
+    },
+    {
+      "from": "jahlee",
+      "to": "krait",
+      "kind": "parent",
+      "certainty": "inferred",
+      "label": "Inhumi kin"
     },
     {
       "from": "silkhorn",
-      "to": "babbie",
+      "to": "krait",
+      "kind": "adoptive",
+      "label": "Inhumu surrogate son"
+    },
+    {
+      "from": "horn",
+      "to": "silkhorn",
       "kind": "composite",
-      "certainty": "disputed",
-      "label": "disputed…",
-      "note": "Wolfe critics (Aramini, Borski) debate whether fragments of Horn, Pig, or Tartaros ride/mirror through the hus Babbie.",
-      "curve": -44.1
+      "label": "Dead Horn soul-fused",
+      "via": [
+        [
+          992,
+          120
+        ],
+        [
+          992,
+          628
+        ]
+      ]
+    },
+    {
+      "from": "sinew",
+      "to": "jahlee",
+      "kind": "composite",
+      "label": "Blood-imprinted from Sinew",
+      "curve": 0
+    },
+    {
+      "from": "sinew",
+      "to": "krait",
+      "kind": "composite",
+      "label": "Blood-imprinted from Sinew",
+      "via": [
+        [
+          1039,
+          551
+        ],
+        [
+          1180.1,
+          551
+        ]
+      ]
+    },
+    {
+      "from": "silkhorn",
+      "to": "jahlee",
+      "kind": "composite",
+      "label": "Blood-imprinted from Silkhorn",
+      "curve": 0
     },
     {
       "from": "the_mother",
       "to": "seawrack",
       "kind": "creation",
-      "certainty": "canonical",
-      "label": "budded siren daughter",
-      "note": "Seawrack was grown and detached from the colossal sea-undine The Mother."
+      "label": "Budded siren daughter",
+      "curve": 0
+    },
+    {
+      "from": "patera_silk",
+      "to": "silkhorn",
+      "kind": "composite",
+      "label": "Neighbor fusion of Silk & Horn",
+      "curve": 0
     },
     {
       "from": "scylla",
       "to": "the_mother",
       "kind": "identity",
       "certainty": "disputed",
-      "label": "disputed cosmic echo…",
-      "note": "Scholars note striking parallels linking Scylla, Urth's Juturna, and Blue's Mother.",
-      "curve": -84
-    },
-    {
-      "from": "silkhorn",
-      "to": "seawrack",
-      "kind": "liaison",
-      "certainty": "canonical",
-      "label": "devoted companion",
-      "note": "Sails with Horn to Pajarocu and stands beside Silkhorn's family in New Viron.",
-      "curve": 26
-    },
-    {
-      "from": "jahlee",
-      "to": "krait",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "inhuma mother",
-      "note": "Jahlee is Krait's biological inhuma mother."
-    },
-    {
-      "from": "sinew",
-      "to": "jahlee",
-      "kind": "composite",
-      "certainty": "canonical",
-      "label": "boyhood blood shapes persona",
-      "note": "Jahlee bit young Sinew on Blue, imprinting human family ties into her brood.",
-      "curve": 29.1
-    },
-    {
-      "from": "sinew",
-      "to": "krait",
-      "kind": "composite",
-      "certainty": "canonical",
-      "label": "blood-derived kinship traits",
-      "note": "Having fed via Sinew/Horn's circle, Krait inherits fierce filial loyalty toward Horn/Silkhorn.",
-      "curve": -35.4
-    },
-    {
-      "from": "silkhorn",
-      "to": "krait",
-      "kind": "adoptive",
-      "certainty": "canonical",
-      "label": "inhumu surrogate 'son'",
-      "note": "Krait pulls Silkhorn from The Pit and dies defending him on Green."
-    },
-    {
-      "from": "silkhorn",
-      "to": "jahlee",
-      "kind": "composite",
-      "certainty": "canonical",
-      "label": "blood feeding & assumed…",
-      "note": "Jahlee travels with Silkhorn as his disguised daughter across Blue and the Whorl.",
-      "curve": -61.2
-    },
-    {
-      "from": "mora",
-      "to": "fava",
-      "kind": "composite",
-      "certainty": "canonical",
-      "label": "household blood feeding &…",
-      "note": "Young inhuma Fava absorbs human speech and storytelling from Mora's household.",
-      "curve": 39.2
-    },
-    {
-      "from": "the_cumaean",
-      "to": "merryn_severa",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "witch mistress & apprentice",
-      "note": "Merryn assists the Cumaean at the Stone Town seance."
-    },
-    {
-      "from": "hierodules_trio",
-      "to": "master_malrubius",
-      "kind": "creation",
-      "certainty": "canonical",
-      "label": "projects Aquastor likeness",
-      "note": "Hierodules reconstruct Malrubius from memory/white-fountain energy."
-    },
-    {
-      "from": "hierodules_trio",
-      "to": "triskele",
-      "kind": "creation",
-      "certainty": "canonical",
-      "label": "projects Aquastor hound",
-      "note": "Aquastor Triskele accompanies Aquastor Malrubius."
-    },
-    {
-      "from": "tzadkiel",
-      "to": "hierodules_trio",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "Hierogrammate overlord of…",
-      "note": "Hierodules serve Tzadkiel moving backwards through Briah's time.",
-      "curve": -26.9
-    },
-    {
-      "from": "severian",
-      "to": "juturna",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "saved from drowning in Gyoll",
-      "note": "Juturna preserves Severian's life and later warns Valeria at the Flood.",
-      "curve": -84
-    },
-    {
-      "from": "dr_talos",
-      "to": "jolenta",
-      "kind": "creation",
-      "certainty": "canonical",
-      "label": "cosmetic transformation",
-      "note": "Dr. Talos and Baldanders artificially sculpt plain Jolenta into dazzling beauty."
-    },
-    {
-      "from": "quetzal",
-      "to": "patera_silk",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "inhumu Prolocutor &…",
-      "note": "Disguised inhumu from Green who fed on human blood to rule Viron's clergy."
+      "label": "Disputed cosmic echo on Blue",
+      "via": [
+        [
+          575.6,
+          94
+        ],
+        [
+          1288,
+          94
+        ]
+      ]
     }
-  ],
-  "note": "Gene Wolfe's 12-volume Solar Cycle (New Sun, Urth, Long Sun, Short Sun) is the ultimate architectural stress-test for Mythograph's genealogy engine. Alongside hidden recursive bloodlines (Severian unknowingly loving his resurrected grandmother Dorcas; Blood secretly being the son of Maytera Rose and Patera Pike; Horn and Nettle's family on Blue), its core relationships systematically break classical tree…",
-  "sources": [
-    "https://www.siriusfiction.com/lexicon.html",
-    "https://i.gr-assets.com/images/S/photo.goodreads.com/hostedimages/1379752870i/144492.jpg",
-    "https://data.nesfa.org/press/Books/Wolfe.htm",
-    "https://www.reddit.com/r/genewolfe/comments/idcvtt/map_of_the_commonwealth/",
-    "https://en.wikipedia.org/wiki/File:Commonwealth_map_from_Book_of_the_New_Sun.jpg",
-    "https://www.reddit.com/r/genewolfe/comments/fe967k/nessus_map_in_progress/"
   ]
 }

@@ -85,7 +85,7 @@ const schemas = {
     ...common,
     palette: {
       ...palette,
-      ...fields("band bandAlt track trackBorder axis accent jump loop worldHop retrograde grid fade", color),
+      ...fields("band bandAlt track trackBorder axis accent jump loop worldHop retrograde grid fade channel scenePill synchrony veil", color),
     },
     layers: {
       ...layers,

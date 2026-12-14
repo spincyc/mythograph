@@ -1,50 +1,114 @@
 {
   "chart": "timeline",
-  "calendar": "10,000-Year Bright Empire of Melniboné followed by…",
+  "archetype": "cycle",
   "cartouche": [
-    256,
+    290,
     36
   ],
+  "calendar": "10,000-Year Bright Empire of Melniboné",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Elric_of_Melnibon%C3%A9",
+    "https://en.wikipedia.org/wiki/Elric_of_Melnibon%C3%A9_(novel)",
+    "https://en.wikipedia.org/wiki/The_Sailor_on_the_Seas_of_Fate",
+    "https://en.wikipedia.org/wiki/The_Weird_of_the_White_Wolf",
+    "https://en.wikipedia.org/wiki/The_Vanishing_Tower",
+    "https://en.wikipedia.org/wiki/The_Bane_of_the_Black_Sword",
+    "https://en.wikipedia.org/wiki/Stormbringer_(novel)"
+  ],
+  "note": "A cosmic Law-versus-Chaos cycle bookended by the 10,000-year Bright Empire of Melniboné and the Conjunction of the Million Spheres that births our Earth, paired with the celebrated inversion between Moorcock's non-linear publication order",
+  "scale": {
+    "unit": "era",
+    "xLeft": 160,
+    "xRight": 1368,
+    "breakGap": 18,
+    "segments": [
+      {
+        "id": "bright-empire",
+        "t0": 0,
+        "t1": 100,
+        "weight": 0.8,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "aubec-age",
+        "t0": 100,
+        "t1": 200,
+        "weight": 0.8,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "twilight-exile",
+        "t0": 200,
+        "t1": 300,
+        "weight": 1.9,
+        "mode": "linear"
+      },
+      {
+        "id": "fall-of-imrryr",
+        "t0": 300,
+        "t1": 400,
+        "weight": 2.1,
+        "mode": "linear"
+      },
+      {
+        "id": "quiet-years",
+        "t0": 400,
+        "t1": 500,
+        "weight": 1.5,
+        "mode": "linear"
+      },
+      {
+        "id": "conjunction-end",
+        "t0": 500,
+        "t1": 600,
+        "weight": 1.7,
+        "mode": "linear"
+      }
+    ]
+  },
+  "cycle": {
+    "closedLoop": true,
+    "topChannelHeight": 96,
+    "bottomChannelHeight": 96
+  },
   "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
     "ticks": [
       {
-        "x": 130.1,
-        "label": "10,000 yrs…",
-        "sublabel": "10,000-Year…",
+        "t": 8,
+        "segment": "bright-empire",
+        "label": "10,000 yrs prior",
         "major": true
       },
       {
-        "x": 316.3,
-        "label": "Pre-Saga…",
-        "sublabel": "Age Before the…",
+        "t": 108,
+        "segment": "aubec-age",
+        "label": "Pre-Saga Legend",
         "major": true
       },
       {
-        "x": 538,
-        "label": "Years 1–2 of the…",
-        "sublabel": "Twilight of…",
-        "major": true,
-        "break": true
-      },
-      {
-        "x": 795.2,
-        "label": "Years 3–6 of the…",
-        "sublabel": "Fall of Imrryr &…",
+        "t": 208,
+        "segment": "twilight-exile",
+        "label": "Saga Years 1",
         "major": true
       },
       {
-        "x": 1016.9,
-        "label": "Years 7–8 of the…",
-        "sublabel": "Shadows Before…",
+        "t": 308,
+        "segment": "fall-of-imrryr",
+        "label": "Saga Years 3",
         "major": true
       },
       {
-        "x": 1238.5,
-        "label": "Year 9 (Final…",
-        "sublabel": "Chaos War &…",
+        "t": 408,
+        "segment": "quiet-years",
+        "label": "Saga Years 7",
+        "major": true
+      },
+      {
+        "t": 508,
+        "segment": "conjunction-end",
+        "label": "Saga Year 9",
         "major": true
       }
     ]
@@ -52,50 +116,56 @@
   "eras": [
     {
       "id": "bright-empire",
-      "label": "10,000-Year Bright Empire…",
-      "dates": "10,000 yrs before Year 1",
-      "xLeft": 40,
-      "xRight": 220.2,
+      "label": "Bright Empire of Melniboné",
+      "dates": "10,000 yrs prior",
+      "t0": 0,
+      "t1": 100,
+      "segment": "bright-empire",
       "kind": "epoch"
     },
     {
       "id": "aubec-age",
-      "label": "Age Before the Fall · Earl…",
-      "dates": "Pre-Saga Frontier Legend",
-      "xLeft": 226.2,
-      "xRight": 406.4,
+      "label": "Age of Earl Aubec",
+      "dates": "Pre-Saga Legend",
+      "t0": 100,
+      "t1": 200,
+      "segment": "aubec-age",
       "kind": "mythic"
     },
     {
       "id": "twilight-exile",
-      "label": "Twilight of Melniboné &…",
-      "dates": "Years 1–2 of the Saga",
-      "xLeft": 412.4,
-      "xRight": 663.6,
+      "label": "Twilight & Year of Exile",
+      "dates": "Saga Years 1–2",
+      "t0": 200,
+      "t1": 300,
+      "segment": "twilight-exile",
       "kind": "era"
     },
     {
       "id": "fall-of-imrryr",
-      "label": "Fall of Imrryr &…",
-      "dates": "Years 3–6 of the Saga",
-      "xLeft": 669.6,
-      "xRight": 920.8,
+      "label": "Fall of Imrryr & Tower",
+      "dates": "Saga Years 3–6",
+      "t0": 300,
+      "t1": 400,
+      "segment": "fall-of-imrryr",
       "kind": "era"
     },
     {
-      "id": "last-quiet-years",
-      "label": "Shadows Before the Storm &…",
-      "dates": "Years 7–8 of the Saga",
-      "xLeft": 926.8,
-      "xRight": 1107,
+      "id": "quiet-years",
+      "label": "Tanelorn & Karlaak",
+      "dates": "Saga Years 7–8",
+      "t0": 400,
+      "t1": 500,
+      "segment": "quiet-years",
       "kind": "era"
     },
     {
       "id": "conjunction-end",
-      "label": "Chaos War & Conjunction of…",
-      "dates": "Year 9 (Final Year)",
-      "xLeft": 1113,
-      "xRight": 1364,
+      "label": "Chaos War & Conjunction",
+      "dates": "Saga Year 9",
+      "t0": 500,
+      "t1": 600,
+      "segment": "conjunction-end",
       "kind": "apocalypse"
     }
   ],
@@ -103,260 +173,530 @@
     {
       "id": "melnibone-track",
       "label": "Melniboné & Imrryr",
-      "sublabel": "Ruby Throne & Dragon…",
-      "yTop": 170,
-      "yBottom": 410,
+      "sublabel": "Ruby Throne, Cymoril & Dragons",
       "kind": "faction",
-      "tint": "#286d8a"
+      "tint": "#9c3543"
     },
     {
       "id": "young-kingdoms-track",
       "label": "The Young Kingdoms",
-      "sublabel": "Pan Tang, Karlaak &…",
-      "yTop": 420,
-      "yBottom": 660,
+      "sublabel": "Pan Tang, Karlaak & Moonglum",
       "kind": "world",
-      "tint": "#9c3543"
+      "tint": "#286d8a"
     },
     {
       "id": "million-spheres-track",
       "label": "Million Spheres & Tanelorn",
-      "sublabel": "Ship of Fate &…",
-      "yTop": 670,
-      "yBottom": 910,
+      "sublabel": "Eternal Champion & Multiverse",
       "kind": "realm",
       "tint": "#2b7a57"
     }
   ],
   "spans": [
     {
-      "label": "Melniboné’s 10,000-Year Hegemony",
+      "id": "sp-1",
+      "label": "Melniboné's 10,000-Yr Hegemony",
       "track": "melnibone-track",
-      "x0": 150,
-      "x1": 602.7,
-      "y": 397,
-      "h": 13,
+      "t0": 15,
+      "t1": 320,
       "kind": "reign",
-      "note": "428 Emperors rule from the Dreaming City until Elric leads the reavers to burn Imrryr."
+      "books": [
+        "The Sailor on the Seas of Fate",
+        "Elric of Melniboné",
+        "The Weird of the White Wolf"
+      ],
+      "note": "10,000 yrs–Saga Yr 3 — 428 Emperors rule from the Dreaming City until Elric leads Young Kingdoms reavers to burn Imrryr."
     },
     {
-      "label": "Elric’s Nine-Year Doom",
+      "id": "sp-2",
+      "label": "Elric's Nine-Year Doom",
       "track": "young-kingdoms-track",
-      "x0": 298.3,
-      "x1": 917.4,
-      "y": 647,
-      "h": 13,
+      "t0": 212,
+      "t1": 592,
       "kind": "voyage",
-      "note": "Compressed nine-year arc from claiming Stormbringer to the death of the Young Kingdoms."
+      "books": [
+        "The Sailor on the Seas of Fate",
+        "The Weird of the White Wolf",
+        "The Vanishing Tower",
+        "The Bane of the Black Sword",
+        "Stormbringer"
+      ],
+      "note": "Saga Years 1–9 — Compressed nine-year fatal trajectory from claiming Stormbringer to the death of the Young Kingdoms."
+    },
+    {
+      "id": "sp-3",
+      "label": "Eternal Champion Crossings",
+      "track": "million-spheres-track",
+      "t0": 255,
+      "t1": 592,
+      "kind": "cycle",
+      "books": [
+        "The Sailor on the Seas of Fate",
+        "The Vanishing Tower",
+        "The Bane of the Black Sword",
+        "Stormbringer"
+      ],
+      "note": "Saga Years 2–9 — Multiversal convergences linking Elric with Corum, Erekosë, Hawkmoon, and Eternal Tanelorn."
     }
   ],
   "events": [
     {
       "id": "el-rlin-kren",
-      "name": "Migration from R’lin K’ren A’a &…",
-      "at": [
-        130.1,
-        299.6
-      ],
+      "name": "Founding of Bright Empire",
+      "t": 50,
+      "segment": "bright-empire",
       "date": "~10,000 yrs prior",
       "era": "bright-empire",
       "track": "melnibone-track",
       "kind": "milestone",
       "major": true,
-      "offset": [
-        10,
-        -4
+      "books": [
+        "The Sailor on the Seas of Fate"
       ],
-      "note": "Migration from R’lin K’ren A’a & Founding of Melniboné — Ancestral dragon-lords settle Imrryr and bind their 10,000-year Bright Empire to Chaos."
+      "note": "Dragon-riding Melnibonéans leave their ancestral home R'lin K'ren A'a to build Imrryr and bind their empire to Chaos.",
+      "tRange": [
+        41,
+        59
+      ]
     },
     {
-      "id": "el-aubec",
-      "name": "Earl Aubec Carves Out the Frontier…",
-      "at": [
-        316.3,
-        549.6
-      ],
+      "id": "el-aubec-klant",
+      "name": "Earl Aubec Carves Frontier",
+      "t": 150,
+      "segment": "aubec-age",
       "date": "Pre-Saga Legend",
       "era": "aubec-age",
       "track": "young-kingdoms-track",
       "kind": "milestone",
-      "offset": [
-        0,
-        -13
+      "books": [
+        "The Weird of the White Wolf"
       ],
-      "note": "Earl Aubec Carves Out the Frontier of Chaos — Prologue of The Weird of the White Wolf: Earl Aubec of Klant pushes back raw Chaos to establish Law’s realm."
+      "note": "Prologue of The Weird of the White Wolf: Champion Aubec of Klant pushes back raw Chaos to establish the Young Kingdoms' border."
+    },
+    {
+      "id": "el-yyrkoon-coup",
+      "name": "Yyrkoon's Coup & Straasha",
+      "t": 210,
+      "segment": "twilight-exile",
+      "date": "Saga Year 1",
+      "era": "twilight-exile",
+      "track": "melnibone-track",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "Elric of Melniboné"
+      ],
+      "note": "Prince Yyrkoon betrays Emperor Elric at sea; Sea King Straasha rescues Elric, sparking the chase across Chaos's shade gate."
+    },
+    {
+      "id": "el-arioch-pact",
+      "name": "Pact with Chaos Lord Arioch",
+      "t": 224,
+      "segment": "twilight-exile",
+      "date": "Saga Year 1",
+      "era": "twilight-exile",
+      "track": "million-spheres-track",
+      "kind": "revelation",
+      "books": [
+        "Elric of Melniboné"
+      ],
+      "note": "Elric renews the ancient Melnibonéan pact with Duke of Hell Arioch to hunt Yyrkoon and rescue enchanted Cymoril."
     },
     {
       "id": "el-pulsing-cavern",
-      "name": "Coup of Yyrkoon & Claiming of…",
-      "at": [
-        538,
-        299.6
-      ],
-      "date": "Year 1 of the Saga",
+      "name": "Claiming of Stormbringer",
+      "t": 238,
+      "segment": "twilight-exile",
+      "date": "Saga Year 1",
       "era": "twilight-exile",
       "track": "melnibone-track",
       "kind": "revelation",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Elric of Melniboné"
       ],
-      "note": "Coup of Yyrkoon & Claiming of Stormbringer — Elric of Melniboné: Rescued by Straasha and aided by Arioch, Elric claims Stormbringer in the Pulsing Cavern, pardons Yyrkoon, and sails into exile."
+      "note": "Aided by Chaos Lord Arioch, Elric claims soul-drinking Stormbringer, defeats Yyrkoon in Imrryr, pardons him, and sails into exile."
     },
     {
       "id": "el-four-who-are-one",
-      "name": "Ship of Fate & The Four Who Are One",
-      "at": [
-        538,
-        799.6
-      ],
-      "date": "Year 2 of the Saga",
+      "name": "Ship of Fate & Four Aspects",
+      "t": 256,
+      "segment": "twilight-exile",
+      "date": "Saga Year 2",
       "era": "twilight-exile",
       "track": "million-spheres-track",
       "kind": "convergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "The Sailor on the Seas of Fate"
       ],
-      "note": "The Sailor on the Seas of Fate: Elric unites with Corum, Hawkmoon, and Erekosë to annihilate Agak and Gagak before visiting ancient R’lin K’ren A’a."
+      "note": "Aboard the Dark Ship, Elric merges with Corum, Dorian Hawkmoon, and Erekosë to annihilate twin sorcerers Agak and Gagak."
+    },
+    {
+      "id": "el-jade-mans-eyes",
+      "name": "Ancestral R'lin K'ren",
+      "t": 274,
+      "segment": "twilight-exile",
+      "date": "Saga Year 2",
+      "era": "twilight-exile",
+      "track": "young-kingdoms-track",
+      "kind": "discovery",
+      "books": [
+        "The Sailor on the Seas of Fate"
+      ],
+      "note": "Elric sails with Smiorgan Baldhead and Duke Avan to Melniboné's ruined ancestral homeland before discovering Yyrkoon's usurpation."
+    },
+    {
+      "id": "el-kaneloon-sorcery",
+      "name": "Saxif D'Aan & Kaneloon",
+      "t": 290,
+      "segment": "twilight-exile",
+      "date": "Saga Year 2",
+      "era": "twilight-exile",
+      "track": "million-spheres-track",
+      "kind": "battle",
+      "books": [
+        "The Sailor on the Seas of Fate"
+      ],
+      "note": "Elric battles ancient Chaos sorcerer Saxif D'Aan across planar seas before resolving to return to Imrryr for Cymoril."
+    },
+    {
+      "id": "el-yyrkoon-usurps",
+      "name": "Yyrkoon Usurps Ruby Throne",
+      "t": 308,
+      "segment": "fall-of-imrryr",
+      "date": "Saga Year 3",
+      "era": "fall-of-imrryr",
+      "track": "melnibone-track",
+      "kind": "divergence",
+      "books": [
+        "The Weird of the White Wolf"
+      ],
+      "note": "During Elric's exile, Yyrkoon breaks his regency, usurps the Ruby Throne, and puts Cymoril into sorcerous sleep."
     },
     {
       "id": "el-sack-imrryr",
-      "name": "Sack of Imrryr & Death of Cymoril…",
-      "at": [
-        795.2,
-        299.6
-      ],
-      "date": "Year 3 of the Saga",
+      "name": "Sack of Imrryr & Cymoril Dies",
+      "t": 320,
+      "segment": "fall-of-imrryr",
+      "date": "Saga Year 3",
       "era": "fall-of-imrryr",
       "track": "melnibone-track",
       "kind": "apocalypse",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "The Weird of the White Wolf"
       ],
-      "note": "Sack of Imrryr & Death of Cymoril and Yyrkoon — The Weird of the White Wolf: Elric leads Young Kingdoms reavers against the Dreaming City; Stormbringer kills Yyrkoon and devours Cymoril’s soul."
+      "note": "First Elric story ever published (June 1961): Elric leads reavers to sack Imrryr; Stormbringer slays Yyrkoon and devours Cymoril's soul."
+    },
+    {
+      "id": "el-gods-laugh",
+      "name": "Moonglum & Dead Gods' Book",
+      "t": 334,
+      "segment": "fall-of-imrryr",
+      "date": "Saga Year 4",
+      "era": "fall-of-imrryr",
+      "track": "young-kingdoms-track",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Weird of the White Wolf"
+      ],
+      "note": "Haunted kinslayer Elric gains steadfast companion Moonglum and aids Shaarilla seeking the Dead Gods' Book."
+    },
+    {
+      "id": "el-singing-citadel",
+      "name": "Theleb K'aarna's Vendetta",
+      "t": 348,
+      "segment": "fall-of-imrryr",
+      "date": "Saga Year 4",
+      "era": "fall-of-imrryr",
+      "track": "young-kingdoms-track",
+      "kind": "battle",
+      "books": [
+        "The Weird of the White Wolf"
+      ],
+      "note": "Elric clashes with jealous Pan Tang sorcerer Theleb K'aarna in Jharkor, beginning a multi-book vendetta."
+    },
+    {
+      "id": "el-myshella-quest",
+      "name": "Myshella & Quest for Tanelorn",
+      "t": 362,
+      "segment": "fall-of-imrryr",
+      "date": "Saga Year 5",
+      "era": "fall-of-imrryr",
+      "track": "young-kingdoms-track",
+      "kind": "milestone",
+      "books": [
+        "The Vanishing Tower"
+      ],
+      "note": "Second novel published (1971): Elric aids Lady Myshella and joins Rackhir the Red Archer searching for eternal Tanelorn."
+    },
+    {
+      "id": "el-gaynor-damned",
+      "name": "Prince Gaynor & King Urish",
+      "t": 376,
+      "segment": "fall-of-imrryr",
+      "date": "Saga Year 6",
+      "era": "fall-of-imrryr",
+      "track": "young-kingdoms-track",
+      "kind": "divergence",
+      "books": [
+        "The Vanishing Tower"
+      ],
+      "note": "Chaos agent Prince Gaynor the Damned and Theleb K'aarna rob Elric of Stormbringer, drawing him toward the plane-hopping tower."
     },
     {
       "id": "el-vanishing-tower",
-      "name": "Quest for Tanelorn & Assault on…",
-      "at": [
-        795.2,
-        799.6
-      ],
-      "date": "Years 5–6 of the Saga",
+      "name": "Assault on Vanishing Tower",
+      "t": 390,
+      "segment": "fall-of-imrryr",
+      "date": "Saga Year 6",
       "era": "fall-of-imrryr",
       "track": "million-spheres-track",
       "kind": "jump",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "The Vanishing Tower"
       ],
-      "note": "Quest for Tanelorn & Assault on the Vanishing Tower — The Vanishing Tower: Aided by Myshella, Elric joins Corum and Erekosë inside Voilodion’s plane-hopping tower to reclaim Stormbringer."
+      "note": "Inside Voilodion Ghagnasdiak's plane-hopping tower, Elric reunites with Corum and Erekosë to tear Stormbringer from Theleb K'aarna."
     },
     {
-      "id": "el-karlaak-marriage",
-      "name": "Flame Bringers Broken & Marriage…",
-      "at": [
-        1016.9,
-        549.6
-      ],
-      "date": "Years 7–8 of the Saga",
-      "era": "last-quiet-years",
+      "id": "el-stealer-souls",
+      "name": "Death of Theleb K'aarna",
+      "t": 414,
+      "segment": "quiet-years",
+      "date": "Saga Year 7",
+      "era": "quiet-years",
       "track": "young-kingdoms-track",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Bane of the Black Sword"
+      ],
+      "note": "First of four 1962 stories collected in Book 5: Elric breaks Yishana's schemes and finally kills Theleb K'aarna."
+    },
+    {
+      "id": "el-kings-darkness",
+      "name": "Kings in Darkness Awakened",
+      "t": 436,
+      "segment": "quiet-years",
+      "date": "Saga Year 7",
+      "era": "quiet-years",
+      "track": "young-kingdoms-track",
+      "kind": "battle",
+      "books": [
+        "The Bane of the Black Sword"
+      ],
+      "note": "Elric and Moonglum aid exiled Vilmirian nobles against undead sorcerers in the haunted Forest of Troos."
+    },
+    {
+      "id": "el-flame-bringers",
+      "name": "Flame Bringers & Karlaak",
+      "t": 458,
+      "segment": "quiet-years",
+      "date": "Saga Year 7",
+      "era": "quiet-years",
+      "track": "young-kingdoms-track",
+      "kind": "battle",
+      "books": [
+        "The Bane of the Black Sword"
+      ],
+      "note": "Elric defeats the Flame Bringers of the Sighing Desert and discovers a brief sanctuary in Karlaak beside Zarozinia."
+    },
+    {
+      "id": "el-rescue-tanelorn",
+      "name": "Defense of Tanelorn & Marriage",
+      "t": 484,
+      "segment": "quiet-years",
+      "date": "Saga Year 8",
+      "era": "quiet-years",
+      "track": "million-spheres-track",
       "kind": "milestone",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "The Bane of the Black Sword"
       ],
-      "note": "Flame Bringers Broken & Marriage to Zarozinia — The Bane of the Black Sword: Elric ends Theleb K’aarna’s vendetta, defends Tanelorn, and weds Zarozinia in Karlaak."
+      "note": "Rackhir defends Tanelorn from Narjhan's beggar horde while Elric casts away sorcery to marry Zarozinia in Karlaak."
     },
     {
-      "id": "el-chaos-war",
-      "name": "Jagreen Lern’s Chaos War & Death…",
-      "at": [
-        1238.5,
-        549.6
+      "id": "el-dead-god-home",
+      "name": "Dead God's Homecoming",
+      "t": 512,
+      "segment": "conjunction-end",
+      "date": "Saga Year 9",
+      "era": "conjunction-end",
+      "track": "young-kingdoms-track",
+      "kind": "divergence",
+      "books": [
+        "Stormbringer"
       ],
-      "date": "Year 9 (Final Year)",
+      "note": "Published first as a novel (1965): prophet Sepiriz summons Elric as Pan Tang's sorcerers abduct Zarozinia and wake Mournblade."
+    },
+    {
+      "id": "el-chaos-armada",
+      "name": "Pan Tang Unleashes Chaos",
+      "t": 530,
+      "segment": "conjunction-end",
+      "date": "Saga Year 9",
       "era": "conjunction-end",
       "track": "young-kingdoms-track",
       "kind": "battle",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Stormbringer"
       ],
-      "note": "Jagreen Lern’s Chaos War & Death of Zarozinia — Stormbringer: Pan Tang unleashes Chaos; Elric and Dyvim Slorm wield twin black swords; Zarozinia dies horribly upon Stormbringer."
+      "note": "Theocrat Jagreen Lern summons the Lords of Chaos across the Young Kingdoms; Elric rallies the last dragons of Melniboné."
+    },
+    {
+      "id": "el-zarozinia-death",
+      "name": "Twin Swords & Zarozinia's Doom",
+      "t": 550,
+      "segment": "conjunction-end",
+      "date": "Saga Year 9",
+      "era": "conjunction-end",
+      "track": "young-kingdoms-track",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Stormbringer"
+      ],
+      "note": "Elric and Dyvim Slorm wield twin runeblades against Chaos; Darnizhaan's cruelty forces Stormbringer to kill transformed Zarozinia."
+    },
+    {
+      "id": "el-dead-gods",
+      "name": "Fall of Pan Tang & Law's Host",
+      "t": 572,
+      "segment": "conjunction-end",
+      "date": "Saga Year 9",
+      "era": "conjunction-end",
+      "track": "young-kingdoms-track",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Stormbringer"
+      ],
+      "note": "Elric slays Jagreen Lern, Moonglum sacrifices himself to feed Stormbringer, and the old Earth dissolves into raw Chaos."
     },
     {
       "id": "el-horn-of-fate",
-      "name": "Conjunction of the Million…",
-      "at": [
-        1238.5,
-        799.6
-      ],
-      "date": "Year 9 (End of World)",
+      "name": "Horn of Fate & New World Born",
+      "t": 592,
+      "segment": "conjunction-end",
+      "date": "Saga Year 9 (End)",
       "era": "conjunction-end",
       "track": "million-spheres-track",
       "kind": "apocalypse",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Stormbringer"
       ],
-      "note": "Conjunction of the Million Spheres, Horn of Fate & New World — Stormbringer climax: Elric sounds the Horn of Fate to reshape the cosmos into our Earth; Stormbringer betrays and slays Elric before leaping away as a living demon."
+      "note": "Elric sounds the Horn of Fate thrice to forge our Earth; Stormbringer betrays and drinks Elric's soul before leaping free as a demon."
     }
   ],
   "links": [
     {
-      "from": "el-pulsing-cavern",
-      "to": "el-sack-imrryr",
+      "from": "el-rlin-kren",
+      "to": "el-yyrkoon-coup",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Yyrkoon’s regency…"
+      "label": "10,000-yr decline",
+      "shortLabel": "10,000-yr decline",
+      "books": [
+        "The Sailor on the Seas of Fate",
+        "Elric of Melniboné"
+      ],
+      "note": "Ten millennia of decadent Melnibonéan hegemony reach twilight."
     },
     {
       "from": "el-pulsing-cavern",
       "to": "el-four-who-are-one",
       "kind": "world-hop",
       "certainty": "canonical",
-      "label": "Year of Exile enters the…"
+      "label": "Year of Exile",
+      "shortLabel": "Year of Exile",
+      "books": [
+        "Elric of Melniboné",
+        "The Sailor on the Seas of Fate"
+      ],
+      "note": "Elric leaves the Ruby Throne and enters the Multiverse."
+    },
+    {
+      "from": "el-pulsing-cavern",
+      "to": "el-sack-imrryr",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Yyrkoon usurps",
+      "shortLabel": "Yyrkoon usurps",
+      "books": [
+        "Elric of Melniboné",
+        "The Weird of the White Wolf"
+      ],
+      "note": "Pardoning Yyrkoon leads directly to Imrryr's burning."
     },
     {
       "from": "el-sack-imrryr",
       "to": "el-vanishing-tower",
       "kind": "world-hop",
       "certainty": "canonical",
-      "label": "Haunted Kinslayer seeks…"
+      "label": "Multiverse quest",
+      "shortLabel": "Multiverse quest",
+      "books": [
+        "The Weird of the White Wolf",
+        "The Vanishing Tower"
+      ],
+      "note": "Haunted by Cymoril's death, Elric seeks Tanelorn across spheres."
     },
     {
-      "from": "el-karlaak-marriage",
-      "to": "el-chaos-war",
+      "from": "el-singing-citadel",
+      "to": "el-stealer-souls",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Darnizhaan & Jagreen…"
+      "label": "K'aarna's grudge",
+      "shortLabel": "K'aarna's grudge",
+      "books": [
+        "The Weird of the White Wolf",
+        "The Bane of the Black Sword"
+      ],
+      "note": "Theleb K'aarna's vendetta stretches from Book 3 through Book 5."
     },
     {
-      "from": "el-chaos-war",
+      "from": "el-rescue-tanelorn",
+      "to": "el-chaos-armada",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Peace shattered",
+      "shortLabel": "Peace shattered",
+      "books": [
+        "The Bane of the Black Sword",
+        "Stormbringer"
+      ],
+      "note": "Elric's brief Karlaak marriage ends when Pan Tang summons Chaos."
+    },
+    {
+      "from": "el-chaos-armada",
       "to": "el-horn-of-fate",
       "kind": "convergence",
       "certainty": "canonical",
-      "label": "Law & Chaos collide in…"
+      "label": "Cycle ends/reborn",
+      "shortLabel": "Cycle ends/reborn",
+      "books": [
+        "Stormbringer"
+      ],
+      "note": "Law and Chaos annihilate the Young Kingdoms to birth our world."
+    },
+    {
+      "from": "el-sack-imrryr",
+      "to": "el-yyrkoon-coup",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "1961→1972 pub flip",
+      "shortLabel": "1961→1972 pub flip",
+      "books": [
+        "The Weird of the White Wolf",
+        "Elric of Melniboné"
+      ],
+      "note": "Moorcock published Imrryr's fall (1961) and Stormbringer (1965) years before writing Elric's origin (1972)."
     }
-  ],
-  "note": "Chronological structure of The Elric Saga (10,000-Year Bright Empire of Melniboné followed by…). Temporal mechanics: Multiverse Conjunction of the Million Spheres: Parallel planes collide during the Chaos War, allowing non-linear crossovers with Corum, Hawkmoon, and Erekosë and terminating in the destruction of the Young Kingdoms to birth our own Earth.; Publication vs. Internal Chronology divergence: Moorcock…",
-  "sources": [
-    "https://en.wikipedia.org/wiki/Elric_of_Melnibon%C3%A9",
-    "https://en.wikipedia.org/wiki/Elric_of_Melnibon%C3%A9_(novel)",
-    "https://en.wikipedia.org/wiki/The_Sailor_on_the_Seas_of_Fate",
-    "https://en.wikipedia.org/wiki/The_Weird_of_the_White_Wolf",
-    "https://en.wikipedia.org/wiki/The_Vanishing_Tower",
-    "https://en.wikipedia.org/wiki/The_Bane_of_the_Black_Sword"
   ]
 }

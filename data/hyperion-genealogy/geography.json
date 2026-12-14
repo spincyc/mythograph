@@ -1,9 +1,18 @@
 {
   "chart": "genealogy",
   "cartouche": [
-    240,
-    42
+    256,
+    36
   ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Hyperion_Cantos",
+    "https://en.wikipedia.org/wiki/Hyperion_(Simmons_novel)",
+    "https://en.wikipedia.org/wiki/The_Fall_of_Hyperion_(novel)",
+    "https://en.wikipedia.org/wiki/Endymion_(Simmons_novel)",
+    "https://en.wikipedia.org/wiki/The_Rise_of_Endymion",
+    "https://hyperioncantos.fandom.com/wiki/Rachel_Weintraub"
+  ],
+  "note": "The Hyperion Cantos does not revolve around sprawling feudal houses, yet its four core relational clusters are among the most structurally demanding genealogies in science fiction: Rachel Weintraub's retrograde Merlin Sickness time-loop into Moneta (and her temporal-inversion romance with Fedmahn Kassad), Brawne Lamia's human–AI cybrid union with John Keats producing messianic Aenea and her child with Raul…",
   "houses": [
     {
       "id": "weintraub-moneta",
@@ -34,59 +43,38 @@
       "name": "TechnoCore & The Shrike",
       "color": "#4F4A5C",
       "note": "Autonomous AI civilization, cybrid hosts, Core assassins (Nemes), and the time-traveling Shrike."
-    },
-    {
-      "id": "fellowship",
-      "name": "Witnesses & Emissaries",
-      "color": "#7B6D4E",
-      "note": "Cryo-preserved poet Martin Silenus, blue android emissary A. Bettik, and the Consul's AI ship."
     }
   ],
   "bands": [
     {
-      "id": "gen-1",
-      "label": "Tier 1",
+      "id": "weintraub-shrike",
+      "label": "Retrograde Loop · Weintraub, Moneta & Shrike",
       "left": 24,
-      "right": 1376,
-      "top": 76,
-      "bottom": 148,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-2",
-      "label": "Tier 2",
-      "left": 24,
-      "right": 1376,
-      "top": 255.5,
-      "bottom": 343.5,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-3",
-      "label": "Tier 3",
-      "left": 24,
-      "right": 1376,
-      "top": 451,
-      "bottom": 539,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-4",
-      "label": "Tier 4",
-      "left": 24,
-      "right": 1376,
-      "top": 646.5,
-      "bottom": 734.5,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-5",
-      "label": "Tier 5",
-      "left": 24,
-      "right": 1376,
-      "top": 842,
+      "right": 469,
+      "top": 72,
       "bottom": 912,
-      "kind": "generation"
+      "kind": "era",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "lamia-keats-endymion",
+      "label": "Human–AI Cybrid Line · Lamia, Keats & Aenea",
+      "left": 491,
+      "right": 988,
+      "top": 72,
+      "bottom": 912,
+      "kind": "program",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "consul-cruciform",
+      "label": "Time-Debt & Dual-Cruciform · Consul & Duré/Hoyt",
+      "left": 1010,
+      "right": 1376,
+      "top": 72,
+      "bottom": 912,
+      "kind": "program",
+      "tint": "#6a3c85"
     }
   ],
   "nodes": [
@@ -95,8 +83,8 @@
       "name": "Sol Weintraub",
       "kind": "person",
       "house": "weintraub-moneta",
-      "dates": "fl. 27th–29th c. CE",
-      "epithet": "Jewish Scholar of…",
+      "dates": "fl. 27",
+      "epithet": "Jewish Scholar of Barnard's World",
       "aliases": [
         "The Scholar"
       ],
@@ -105,19 +93,16 @@
       "major": true,
       "note": "Ethicist and father of Rachel who carried his backward-aging infant daughter to the Time Tombs and entered the future portal to raise her again.",
       "at": [
-        552.9,
-        104
-      ],
-      "w": 138.4,
-      "h": 30
+        135.7,
+        120
+      ]
     },
     {
       "id": "sarai_weintraub",
       "name": "Sarai Weintraub",
       "kind": "person",
       "house": "weintraub-moneta",
-      "dates": "d. before Pilgrimage",
-      "epithet": "Wife of Sol & Mother…",
+      "epithet": "Wife of Sol",
       "aliases": [
         "Sarai"
       ],
@@ -126,19 +111,16 @@
       "major": false,
       "note": "Mother of Rachel Weintraub; killed in a skimmer accident on Barnard's World while caring for reverse-aging Rachel.",
       "at": [
-        729.1,
-        104
-      ],
-      "w": 146,
-      "h": 30
+        278.3,
+        120
+      ]
     },
     {
       "id": "rachel_merlin",
       "name": "Rachel Weintraub",
       "kind": "person",
       "house": "weintraub-moneta",
-      "dates": "Ages backward 26→0…",
-      "epithet": "Archaeologist…",
+      "epithet": "Archaeologist Afflicted by Merlin Sickness",
       "aliases": [
         "Infant Rachel"
       ],
@@ -147,19 +129,17 @@
       "major": true,
       "note": "Sol and Sarai's daughter who entered the Sphinx, contracted retrograde Merlin Sickness, and was surrendered as a newborn to the Shrike to be carried into the far future.",
       "at": [
-        548.4,
-        495
+        164.8,
+        501
       ],
-      "w": 134.6,
-      "h": 30
+      "capsule": "weintraub-shrike-cap-1"
     },
     {
       "id": "rachel_weintraub",
       "name": "Rachel Weintraub (Moneta)",
       "kind": "paradox",
       "house": "weintraub-moneta",
-      "dates": "Far Future →…",
-      "epithet": "Future Guardian Moneta…",
+      "epithet": "Future Guardian Moneta",
       "aliases": [
         "Moneta",
         "Mnemosyne"
@@ -169,19 +149,17 @@
       "major": true,
       "note": "Grown future incarnation of Rachel Weintraub raised by Sol in the far future who rides the Time Tombs backward through time as Moneta, lover of Fedmahn Kassad and guide of the Shrike.",
       "at": [
-        379.9,
-        104
+        331,
+        501
       ],
-      "w": 139.7,
-      "h": 30
+      "capsule": "weintraub-shrike-cap-1"
     },
     {
       "id": "kassad",
       "name": "Colonel Fedmahn Kassad",
       "kind": "person",
       "house": "weintraub-moneta",
-      "dates": "d. Far Future",
-      "epithet": "The Butcher of South…",
+      "epithet": "The Butcher of South Bressia",
       "aliases": [
         "The Soldier",
         "Fedmahn Kassad"
@@ -191,19 +169,16 @@
       "major": true,
       "note": "FORCE officer drawn into a reverse-time romance with Moneta; transported to the far future to fight the Shrike, while his violent archetype paradoxically seeds the Shrike's creation.",
       "at": [
-        211,
-        104
-      ],
-      "w": 130.1,
-      "h": 30
+        246.5,
+        882
+      ]
     },
     {
       "id": "byron_lamia",
       "name": "Senator Byron Lamia",
       "kind": "person",
       "house": "lamia-keats-endymion",
-      "dates": "d. pre-Pilgrimage",
-      "epithet": "Hegemony Senator of…",
+      "epithet": "Hegemony Senator of Lusus",
       "aliases": [
         "Byron Lamia"
       ],
@@ -212,19 +187,16 @@
       "major": false,
       "note": "Father of Brawne Lamia and close friend of Meina Gladstone; died by staged suicide after probing TechnoCore secrets.",
       "at": [
-        1072.3,
-        104
-      ],
-      "w": 143.3,
-      "h": 30
+        654.9,
+        120
+      ]
     },
     {
       "id": "brawne_lamia",
       "name": "Brawne Lamia",
       "kind": "person",
       "house": "lamia-keats-endymion",
-      "dates": "fl. Hegemony & early…",
-      "epithet": "Private Investigator…",
+      "epithet": "Private Investigator of Lusus",
       "aliases": [
         "The Detective"
       ],
@@ -233,15 +205,13 @@
       "major": true,
       "note": "Lusan private detective who fell in love with the John Keats cybrid Johnny, carried his consciousness in a Schrön loop, and gave birth to Aenea.",
       "at": [
-        722.7,
-        495
-      ],
-      "w": 146,
-      "h": 30
+        662.3,
+        374
+      ]
     },
     {
       "id": "john_keats_hist",
-      "name": "John Keats (Historical Poet)",
+      "name": "John Keats",
       "kind": "person",
       "house": "lamia-keats-endymion",
       "dates": "1795–1821 CE",
@@ -254,19 +224,16 @@
       "major": false,
       "note": "Historical 19th-century poet whose persona was reconstructed by the TechnoCore into two biological cybrids.",
       "at": [
-        901.4,
-        104
-      ],
-      "w": 130.5,
-      "h": 30
+        810.1,
+        120
+      ]
     },
     {
       "id": "johnny_cybrid",
       "name": "Johnny (Keats Cybrid)",
       "kind": "ai",
       "house": "technocore",
-      "dates": "Created & slain pre-Fall",
-      "epithet": "First John Keats…",
+      "epithet": "First John Keats Persona Cybrid",
       "aliases": [
         "Johnny",
         "Keats Cybrid I"
@@ -276,19 +243,16 @@
       "major": true,
       "note": "Human-cloned body linked to a TechnoCore Keats AI persona; hired Brawne Lamia, fathered Aenea, and downloaded his consciousness into Brawne's neural Schrön loop upon death.",
       "at": [
-        902.7,
-        495
-      ],
-      "w": 146,
-      "h": 30
+        808.1,
+        374
+      ]
     },
     {
       "id": "joseph_severn",
       "name": "Joseph Severn",
       "kind": "ai",
       "house": "technocore",
-      "dates": "Fall of Hyperion",
-      "epithet": "Second John Keats…",
+      "epithet": "Second John Keats Cybrid",
       "aliases": [
         "Keats Cybrid II"
       ],
@@ -297,18 +261,15 @@
       "major": true,
       "note": "Second Keats cybrid who psychically dreams the pilgrims' fate, serves Meina Gladstone, enters the Datumplane, and dies in Keats's Roman bedroom on relocated Old Earth.",
       "at": [
-        830.1,
-        690.5
-      ],
-      "w": 134.3,
-      "h": 30
+        867.2,
+        628
+      ]
     },
     {
       "id": "aenea",
       "name": "Aenea",
       "kind": "person",
       "house": "lamia-keats-endymion",
-      "dates": "Born post-Fall; jumps…",
       "epithet": "The One Who Teaches",
       "aliases": [
         "Aenea Lamia"
@@ -318,19 +279,17 @@
       "major": true,
       "note": "Daughter of Brawne Lamia and Johnny (Keats cybrid); emerges from the Sphinx 274 years post-Fall, teaches humanity freecasting through the Void Which Binds, and delivers the Shared Moment on Pacem.",
       "at": [
-        475.9,
-        690.5
-      ],
-      "w": 146,
-      "h": 30
+        602.8,
+        628
+      ]
     },
     {
       "id": "raul_endymion",
       "name": "Raul Endymion",
       "kind": "person",
       "house": "lamia-keats-endymion",
-      "dates": "b. 247 AF (Pax Era)",
-      "epithet": "Hyperion Shepherd &…",
+      "dates": "b. 247",
+      "epithet": "Hyperion Shepherd",
       "aliases": [
         "Endymion"
       ],
@@ -339,19 +298,16 @@
       "major": true,
       "note": "Former shepherd chosen by Martin Silenus to protect Aenea down the River Tethys; becomes her lover, father of her child, and chronicler of the Rise of Endymion.",
       "at": [
-        655.9,
-        690.5
-      ],
-      "w": 146,
-      "h": 30
+        726.4,
+        628
+      ]
     },
     {
       "id": "aenea_raul_child",
-      "name": "Child of Aenea & Raul Endymion",
+      "name": "Child of Aenea",
       "kind": "person",
       "house": "lamia-keats-endymion",
-      "dates": "Conceived during…",
-      "epithet": "Heir of the Shared…",
+      "epithet": "Heir of the Shared Moment",
       "aliases": [
         "Aenea's Child"
       ],
@@ -360,19 +316,17 @@
       "major": false,
       "note": "Conceived during Aenea and Raul's hidden two-year freecasting sanctuary on Old Earth prior to Aenea's martyrdom, uniting the Keats–Lamia and Endymion lines.",
       "at": [
-        641,
-        886
-      ],
-      "w": 142.3,
-      "h": 30
+        739.5,
+        882
+      ]
     },
     {
       "id": "merin_aspic",
       "name": "Siri & Merin Aspic",
       "kind": "person",
       "house": "consul-maui",
-      "dates": "c. 70-year…",
-      "epithet": "Relativistic Time-Debt…",
+      "dates": "c. 70",
+      "epithet": "Relativistic Time-Debt Lovers",
       "aliases": [
         "Merin Aspic",
         "Siri"
@@ -382,19 +336,16 @@
       "major": true,
       "note": "Hegemony Hawking-ship engineer Merin Aspic and Maui-Covenant native leader Siri; separated by decades of planetary aging between Merin's brief visits, founding the Consul's family.",
       "at": [
-        1244,
-        104
-      ],
-      "w": 132.2,
-      "h": 30
+        1121,
+        120
+      ]
     },
     {
       "id": "consul_parent",
-      "name": "Bertol Aspic (Consul's Parent)",
+      "name": "Bertol Aspic",
       "kind": "person",
       "house": "consul-maui",
-      "dates": "Pre-Pilgrimage…",
-      "epithet": "Maui-Covenant Rebel…",
+      "epithet": "Maui-Covenant Rebel Descendant",
       "aliases": [
         "Child of Siri & Merin"
       ],
@@ -403,19 +354,16 @@
       "major": false,
       "note": "Intermediate generation linking Siri and Merin Aspic to their grandson, the Consul.",
       "at": [
-        1080.2,
-        495
-      ],
-      "w": 141,
-      "h": 30
+        1193.1,
+        310.5
+      ]
     },
     {
       "id": "the_consul",
       "name": "The Consul",
       "kind": "person",
       "house": "consul-maui",
-      "dates": "fl. Hegemony…",
-      "epithet": "Former Hegemony Consul…",
+      "epithet": "Double Agent",
       "aliases": [
         "The Diplomat"
       ],
@@ -424,55 +372,47 @@
       "major": true,
       "note": "Grandson of Siri and Merin Aspic; secretly conspired with the Ousters to open the Time Tombs in revenge for Maui-Covenant and the deaths of his wife Donel and son Alonzo on Bressia.",
       "at": [
-        1004,
-        690.5
-      ],
-      "w": 145.6,
-      "h": 30
+        1141,
+        691.5
+      ]
     },
     {
       "id": "donel_consul",
       "name": "Donel",
       "kind": "person",
       "house": "consul-maui",
-      "dates": "d. Bressia War",
       "epithet": "Wife of the Consul",
       "era": "hegemony-era",
       "status": "canonical",
       "major": false,
       "note": "Wife of the Consul, killed alongside their infant son during the Bressia conflict.",
       "at": [
-        1172,
-        690.5
-      ],
-      "w": 122.3,
-      "h": 30
+        1245,
+        691.5
+      ]
     },
     {
       "id": "alonzo_consul",
       "name": "Alonzo",
       "kind": "person",
       "house": "consul-maui",
-      "dates": "d. Bressia War",
       "epithet": "Infant Son of the Consul",
       "era": "hegemony-era",
       "status": "canonical",
       "major": false,
       "note": "Young son of the Consul and Donel whose death on Bressia deepened the Consul's hatred of Hegemony imperialism.",
       "at": [
-        816.2,
-        886
-      ],
-      "w": 140,
-      "h": 30
+        1193,
+        882
+      ]
     },
     {
       "id": "paul_dure",
       "name": "Father Paul Duré",
       "kind": "person",
       "house": "church-pax",
-      "dates": "Exiled 2732 CE;…",
-      "epithet": "Jesuit Ethnologist &…",
+      "dates": "2732 CE",
+      "epithet": "Jesuit Ethnologist",
       "aliases": [
         "Pope Teilhard I",
         "Paul Duré"
@@ -482,18 +422,15 @@
       "major": true,
       "note": "Jesuit scholar infected with a Bikura cruciform on Hyperion who crucified himself on a Tesla tree; later resurrected out of Lenar Hoyt's body, elected Pope Teilhard I, and repeatedly murdered by the Core whenever Hoyt…",
       "at": [
-        376.2,
-        495
-      ],
-      "w": 141.8,
-      "h": 30
+        1278,
+        120
+      ]
     },
     {
       "id": "lenar_hoyt",
       "name": "Father Lenar Hoyt",
       "kind": "person",
       "house": "church-pax",
-      "dates": "Pilgrimage to Pax Era",
       "epithet": "Dual-Cruciform Priest",
       "aliases": [
         "Lenar Hoyt"
@@ -503,19 +440,17 @@
       "major": true,
       "note": "Young Jesuit who recovered Duré's body and absorbed two cruciform parasites (his own and Duré's); killed by the Shrike, triggering Duré's resurrection, and later reborn as Pope Julius VI–XIV.",
       "at": [
-        288.5,
-        299.5
+        1125.2,
+        501
       ],
-      "w": 146,
-      "h": 30
+      "capsule": "consul-cruciform-cap-1"
     },
     {
       "id": "pope_julius_xiv",
       "name": "Pope Julius XIV",
       "kind": "composite",
       "house": "church-pax",
-      "dates": "Pax Era (+274 yrs…",
-      "epithet": "Resurrected Pontiff of…",
+      "epithet": "Resurrected Pontiff of the Pax",
       "aliases": [
         "Lenar Hoyt (Papal…",
         "Pope Urban XIV"
@@ -525,61 +460,17 @@
       "major": true,
       "note": "The ninth papal resurrection of Father Lenar Hoyt ruling the Pax from Pacem through Core-managed cruciform rebirth while suppressing Paul Duré's alternating resurrection.",
       "at": [
-        295.9,
-        690.5
+        1252.5,
+        501
       ],
-      "w": 146,
-      "h": 30
-    },
-    {
-      "id": "martin_silenus",
-      "name": "Martin Silenus",
-      "kind": "person",
-      "house": "fellowship",
-      "dates": "2318 CE – Pax Era…",
-      "epithet": "Old Earth Poet of the…",
-      "aliases": [
-        "The Poet"
-      ],
-      "era": "old-earth",
-      "status": "canonical",
-      "major": true,
-      "note": "Born on Old Earth before the Big Mistake; survived across seven centuries via cryo-fugue, Hawking time-debt, and Poulsen treatments to dispatch Raul Endymion to rescue Aenea.",
-      "at": [
-        987.6,
-        299.5
-      ],
-      "w": 146,
-      "h": 30
-    },
-    {
-      "id": "a_bettik",
-      "name": "A. Bettik",
-      "kind": "ai",
-      "house": "fellowship",
-      "dates": "Hegemony through Pax Era",
-      "epithet": "Blue Android &…",
-      "aliases": [
-        "Bettik"
-      ],
-      "era": "pax-era",
-      "status": "canonical",
-      "major": true,
-      "note": "Android companion to Raul Endymion and Aenea down the River Tethys; revealed in The Rise of Endymion as an observer-avatar for the cosmic Others.",
-      "at": [
-        807.6,
-        299.5
-      ],
-      "w": 146,
-      "h": 30
+      "capsule": "consul-cruciform-cap-1"
     },
     {
       "id": "the_shrike",
       "name": "The Shrike",
       "kind": "paradox",
       "house": "technocore",
-      "dates": "Originates Far Future;…",
-      "epithet": "Lord of Pain / Avatar…",
+      "epithet": "Lord of Pain",
       "aliases": [
         "Angel of Final Atonement"
       ],
@@ -588,53 +479,9 @@
       "major": true,
       "note": "Four-armed chrome time-traveling construct created in the far future using aspects of Fedmahn Kassad and Core Reaper engineering; guards the Time Tombs and later protects Aenea.",
       "at": [
-        468.5,
-        299.5
-      ],
-      "w": 146,
-      "h": 30
-    },
-    {
-      "id": "rhadamanth_nemes",
-      "name": "Rhadamanth Nemes",
-      "kind": "ai",
-      "house": "technocore",
-      "dates": "Pax Era",
-      "epithet": "TechnoCore Phase-Shift…",
-      "aliases": [
-        "Nemes"
-      ],
-      "era": "pax-era",
-      "status": "canonical",
-      "major": false,
-      "note": "Core-engineered biomechanical assassin (with siblings Scylla, Briareus, Gyges) sent to hunt Aenea across the River Tethys and Tien Shan.",
-      "at": [
-        638,
-        299.5
-      ],
-      "w": 125.1,
-      "h": 30
-    },
-    {
-      "id": "consul_ship",
-      "name": "The Consul's Starship (AI)",
-      "kind": "ai",
-      "house": "fellowship",
-      "dates": "Hegemony through Pax Era",
-      "epithet": "Sentient Hawking Ship",
-      "aliases": [
-        "The Ship"
-      ],
-      "era": "pax-era",
-      "status": "canonical",
-      "major": false,
-      "note": "Sentient spacecraft bequeathed by the Consul and Martin Silenus to carry Raul and Aenea across Pax space.",
-      "at": [
-        1167.6,
-        299.5
-      ],
-      "w": 146,
-      "h": 30
+        393.1,
+        120
+      ]
     }
   ],
   "unions": [
@@ -644,16 +491,17 @@
         "sarai_weintraub"
       ],
       "at": [
-        641,
-        104
+        223.5,
+        120
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "Pre-Pilgrimage",
-      "label": "Weintraub Marriage…",
+      "label": "Weintraub Marriage",
       "children": [
         "rachel_merlin"
-      ]
+      ],
+      "busY": 301.5
     },
     {
       "partners": [
@@ -661,13 +509,13 @@
         "kassad"
       ],
       "at": [
-        295.5,
-        104
+        288.8,
+        691.5
       ],
       "kind": "crossworld",
       "certainty": "canonical",
       "dates": "Inverted Temporal Arc",
-      "label": "Reverse-Time Romance…"
+      "label": "Reverse-Time Romance"
     },
     {
       "partners": [
@@ -675,8 +523,8 @@
         "johnny_cybrid"
       ],
       "at": [
-        812.7,
-        495
+        730.9,
+        374
       ],
       "kind": "crossworld",
       "certainty": "canonical",
@@ -684,7 +532,8 @@
       "label": "Human–AI Cybrid Union",
       "children": [
         "aenea"
-      ]
+      ],
+      "busY": 492
     },
     {
       "partners": [
@@ -692,8 +541,8 @@
         "raul_endymion"
       ],
       "at": [
-        565.9,
-        690.5
+        661.1,
+        628
       ],
       "kind": "marriage",
       "certainty": "canonical",
@@ -701,7 +550,8 @@
       "label": "Endymion–Aenea Union",
       "children": [
         "aenea_raul_child"
-      ]
+      ],
+      "busY": 746.5
     },
     {
       "partners": [
@@ -709,8 +559,8 @@
         "donel_consul"
       ],
       "at": [
-        1088,
-        690.5
+        1193,
+        691.5
       ],
       "kind": "marriage",
       "certainty": "canonical",
@@ -718,7 +568,8 @@
       "label": "Consul's Marriage",
       "children": [
         "alonzo_consul"
-      ]
+      ],
+      "busY": 778.3
     }
   ],
   "edges": [
@@ -727,45 +578,45 @@
       "to": "rachel_weintraub",
       "kind": "identity",
       "certainty": "canonical",
-      "label": "Merlin Sickness Infant →…",
+      "label": "Merlin Sickness Infant →",
       "note": "Surrendered as a newborn at the Time Tombs, Rachel grows up in the far future into Moneta.",
-      "curve": -68.1
+      "curve": 0
     },
     {
       "from": "rachel_weintraub",
       "to": "rachel_merlin",
       "kind": "time-loop",
       "certainty": "canonical",
-      "label": "Retrograde Return via…",
+      "label": "Retrograde Return via",
       "note": "Moneta travels backward in time to the Pilgrimage era where her younger self is aging backward.",
-      "curve": -68.1
-    },
-    {
-      "from": "rachel_weintraub",
-      "to": "kassad",
-      "kind": "liaison",
-      "certainty": "canonical",
-      "label": "Counter-Directional Lovers",
-      "note": "Moneta and Kassad meet in mutually opposite temporal sequences.",
-      "curve": 27
+      "curve": 0
     },
     {
       "from": "kassad",
       "to": "the_shrike",
       "kind": "bootstrap",
       "certainty": "canonical",
-      "label": "Future DNA/Archetype…",
+      "label": "Future DNA/Archetype",
       "note": "Far-future entities forge the Shrike from Kassad's warrior essence and send it backward to shape Kassad's own life.",
-      "curve": -51.7
+      "via": [
+        [
+          461,
+          882
+        ],
+        [
+          461,
+          120
+        ]
+      ]
     },
     {
       "from": "the_shrike",
       "to": "rachel_merlin",
       "kind": "time-loop",
       "certainty": "canonical",
-      "label": "Inflicts Merlin Sickness…",
+      "label": "Inflicts Merlin Sickness",
       "note": "Causal paradox linking the Shrike to its future handler Moneta.",
-      "curve": 33.8
+      "curve": 0
     },
     {
       "from": "byron_lamia",
@@ -782,47 +633,31 @@
       "certainty": "canonical",
       "label": "AI Persona Reconstruction",
       "note": "TechnoCore rebuilt John Keats's consciousness inside a cloned human body.",
-      "curve": 62.6
+      "curve": 0
     },
     {
       "from": "john_keats_hist",
       "to": "joseph_severn",
       "kind": "reincarnation",
       "certainty": "canonical",
-      "label": "Second Keats Persona…",
+      "label": "Second Keats Persona",
       "note": "Second Keats cybrid created by the Core as an observer and dream-chronicler.",
-      "curve": -84
+      "curve": -78
     },
     {
       "from": "johnny_cybrid",
       "to": "joseph_severn",
       "kind": "clone",
       "certainty": "canonical",
-      "label": "Twin Keats Cybrid…",
+      "label": "Twin Keats Cybrid",
       "note": "Sibling cybrid constructs sharing the reconstructed Keats template."
-    },
-    {
-      "from": "martin_silenus",
-      "to": "raul_endymion",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "Patron & Dispatcher",
-      "note": "Rescued Raul from execution on Hyperion and commissioned him to protect Aenea."
-    },
-    {
-      "from": "a_bettik",
-      "to": "aenea",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "Companion & Observer for…",
-      "note": "Accompanied Aenea from Hyperion to Tien Shan and Pacem."
     },
     {
       "from": "merin_aspic",
       "to": "consul_parent",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "Relativistic Time-Debt…",
+      "label": "Relativistic Time-Debt",
       "note": "Siri and Merin's romance on Maui-Covenant founded the Consul's family."
     },
     {
@@ -831,78 +666,95 @@
       "kind": "parent",
       "certainty": "inferred",
       "label": "Parent",
-      "note": "Intermediate generation; the Consul explicitly calls Siri and Merin his grandparents."
+      "note": "Intermediate generation; the Consul explicitly calls Siri and Merin his grandparents.",
+      "via": [
+        [
+          1193.1,
+          338.5
+        ],
+        [
+          1184.7,
+          338.5
+        ],
+        [
+          1184.7,
+          662.5
+        ],
+        [
+          1141,
+          662.5
+        ]
+      ]
     },
     {
       "from": "paul_dure",
       "to": "lenar_hoyt",
       "kind": "possession",
       "certainty": "canonical",
-      "label": "Dual-Cruciform Parasite…",
+      "label": "Dual-Cruciform Parasite",
       "note": "Hoyt absorbed Duré's cruciform onto his own chest, fusing their resurrection templates.",
-      "curve": -34.3
+      "via": [
+        [
+          1278,
+          91
+        ],
+        [
+          1018,
+          91
+        ],
+        [
+          1018,
+          472
+        ],
+        [
+          1125.2,
+          472
+        ]
+      ]
     },
     {
       "from": "lenar_hoyt",
       "to": "paul_dure",
       "kind": "reincarnation",
       "certainty": "canonical",
-      "label": "Resurrection of Duré…",
+      "label": "Resurrection of Duré",
       "note": "When the Shrike killed Hoyt in The Fall of Hyperion, Duré regenerated from Hoyt's body and became Pope Teilhard I.",
-      "curve": 34.3
+      "via": [
+        [
+          1125.2,
+          472
+        ],
+        [
+          1024,
+          472
+        ],
+        [
+          1024,
+          91
+        ],
+        [
+          1278,
+          91
+        ]
+      ]
     },
     {
       "from": "lenar_hoyt",
       "to": "pope_julius_xiv",
       "kind": "identity",
       "certainty": "canonical",
-      "label": "Serial Papal Cruciform…",
+      "label": "Serial Papal Cruciform",
       "note": "Pope Julius XIV is the resurrected Lenar Hoyt perpetuated by TechnoCore cruciform cycles.",
-      "curve": -62.6
+      "curve": 0
     },
     {
       "from": "paul_dure",
       "to": "pope_julius_xiv",
       "kind": "composite",
       "certainty": "canonical",
-      "label": "Alternating Single-Body…",
+      "label": "Alternating Single-Body",
       "note": "Every time Hoyt died, Duré briefly regenerated only to be immediately assassinated by Core/Pax conspirators so Hoyt would return.",
-      "curve": 33.8
-    },
-    {
-      "from": "the_shrike",
-      "to": "aenea",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "Time-Shifted Protector…",
-      "note": "In Endymion and Rise of Endymion, the Shrike intervenes to defend Aenea against Rhadamanth Nemes."
-    },
-    {
-      "from": "pope_julius_xiv",
-      "to": "rhadamanth_nemes",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "Core-Supplied Pax…",
-      "note": "TechnoCore supplies Nemes and her siblings to the Pax Church to hunt Aenea across the River Tethys.",
-      "curve": -83.1
-    },
-    {
-      "from": "the_consul",
-      "to": "consul_ship",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "Former Owner (Bequeathed…",
-      "note": "The Consul's sentient Hawking ship later serves Raul Endymion and Aenea throughout the Pax Era.",
-      "curve": -67.8
+      "curve": 0
     }
-  ],
-  "note": "The Hyperion Cantos does not revolve around sprawling feudal houses, yet its four core relational clusters are among the most structurally demanding genealogies in science fiction: Rachel Weintraub's retrograde Merlin Sickness time-loop into Moneta (and her temporal-inversion romance with Fedmahn Kassad), Brawne Lamia's human–AI cybrid union with John Keats producing messianic Aenea and her child with Raul…",
-  "sources": [
-    "https://en.wikipedia.org/wiki/Hyperion_Cantos",
-    "https://en.wikipedia.org/wiki/Hyperion_(Simmons_novel)",
-    "https://en.wikipedia.org/wiki/The_Fall_of_Hyperion_(novel)",
-    "https://en.wikipedia.org/wiki/Endymion_(Simmons_novel)",
-    "https://en.wikipedia.org/wiki/The_Rise_of_Endymion",
-    "https://hyperioncantos.fandom.com/wiki/Rachel_Weintraub"
   ]
 }

@@ -1,478 +1,649 @@
 {
   "chart": "timeline",
-  "calendar": "Real-world 20th-century American labor and political…",
+  "archetype": "chronicle",
   "cartouche": [
-    256,
+    290,
     36
   ],
+  "calendar": "20th-Century California Labor & Counterculture Chronology",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vineland",
+    "https://vineland.pynchonwiki.com/wiki/index.php?title=Main_Page",
+    "https://en.wikipedia.org/wiki/Campaign_Against_Marijuana_Planting",
+    "https://en.wikipedia.org/wiki/Humboldt_County,_California",
+    "https://en.wikipedia.org/wiki/Mendocino,_California",
+    "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World"
+  ],
+  "note": "A quintessential dual-era retrospective braid",
+  "scale": {
+    "unit": "era",
+    "xLeft": 160,
+    "xRight": 1368,
+    "breakGap": 18,
+    "segments": [
+      {
+        "id": "labor-blacklist",
+        "t0": 0,
+        "t1": 100,
+        "weight": 1,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "pr3-24fps",
+        "t0": 100,
+        "t1": 200,
+        "weight": 1.7,
+        "mode": "linear"
+      },
+      {
+        "id": "exile-seventies",
+        "t0": 200,
+        "t1": 300,
+        "weight": 1.7,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "vineland-1984",
+        "t0": 300,
+        "t1": 400,
+        "weight": 2.8,
+        "mode": "linear"
+      }
+    ]
+  },
   "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
     "ticks": [
       {
-        "x": 149.3,
-        "label": "1930s–1950s",
-        "sublabel": "Redwood Labor…",
+        "t": 8,
+        "segment": "labor-blacklist",
+        "label": "1930s",
         "major": true
       },
       {
-        "x": 435.5,
-        "label": "1967–1970",
-        "sublabel": "24fps & People's…",
+        "t": 88,
+        "segment": "labor-blacklist",
+        "label": "1950s",
+        "major": false
+      },
+      {
+        "t": 108,
+        "segment": "pr3-24fps",
+        "label": "1967",
         "major": true
       },
       {
-        "x": 752.5,
-        "label": "1970–1983",
-        "sublabel": "Witness…",
+        "t": 188,
+        "segment": "pr3-24fps",
+        "label": "1970",
+        "major": false
+      },
+      {
+        "t": 208,
+        "segment": "exile-seventies",
+        "label": "1970",
         "major": true
       },
       {
-        "x": 1131.3,
-        "label": "Summer 1984",
-        "sublabel": "1984 · Reagan…",
+        "t": 288,
+        "segment": "exile-seventies",
+        "label": "1983",
+        "major": false
+      },
+      {
+        "t": 308,
+        "segment": "vineland-1984",
+        "label": "August 1984",
         "major": true
       }
     ]
   },
   "eras": [
     {
-      "id": "wobbly-era",
-      "label": "Redwood Labor Wars &…",
-      "dates": "1930s–1950s",
-      "xLeft": 40,
-      "xRight": 258.5,
+      "id": "labor-blacklist",
+      "label": "Wobblies & Blacklist",
+      "dates": "1930s – 1950s",
+      "t0": 0,
+      "t1": 100,
+      "segment": "labor-blacklist",
       "kind": "epoch"
     },
     {
-      "id": "pr3-1967-70",
-      "label": "24fps & People's Republic…",
-      "dates": "1967–1970",
-      "xLeft": 264.5,
-      "xRight": 606.4,
+      "id": "pr3-24fps",
+      "label": "PR³ & 24fps Betrayal",
+      "dates": "1967 – 1970",
+      "t0": 100,
+      "t1": 200,
+      "segment": "pr3-24fps",
       "kind": "era"
     },
     {
-      "id": "exile-1970s",
-      "label": "Witness Protection &…",
-      "dates": "1970–1983",
-      "xLeft": 612.4,
-      "xRight": 892.6,
+      "id": "exile-seventies",
+      "label": "Witness & Ninja Exile",
+      "dates": "1970 – 1983",
+      "t0": 200,
+      "t1": 300,
+      "segment": "exile-seventies",
       "kind": "era"
     },
     {
       "id": "vineland-1984",
-      "label": "1984 · Reagan CAMP Sweep &…",
-      "dates": "Summer 1984",
-      "xLeft": 898.6,
-      "xRight": 1364,
-      "kind": "era"
+      "label": "Aug 1984 CAMP Sweep",
+      "dates": "August 1984",
+      "t0": 300,
+      "t1": 400,
+      "segment": "vineland-1984",
+      "kind": "apocalypse"
     }
   ],
   "tracks": [
     {
       "id": "traverse-clan",
-      "label": "Traverse–Becker–Gates Clan",
-      "sublabel": "IWW logging, Hollywood…",
-      "yTop": 170,
-      "yBottom": 310,
+      "label": "Traverse–Becker–Gates",
+      "sublabel": "Three generations of rebels",
       "kind": "faction",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "frenesi-vond",
-      "label": "Frenesi Gates, 24fps & Brock…",
-      "sublabel": "PR³, PREP Camp…",
-      "yTop": 320,
-      "yBottom": 460,
-      "kind": "thread",
       "tint": "#9c3543"
     },
     {
-      "id": "wheeler-search",
-      "label": "Zoyd & Prairie Wheeler (1984)",
-      "sublabel": "Shade Creek flight &…",
-      "yTop": 470,
-      "yBottom": 610,
+      "id": "frenesi-vond",
+      "label": "Frenesi, 24fps & Vond",
+      "sublabel": "PR³ betrayal & PREP",
+      "kind": "personal",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "wheeler-1984",
+      "label": "Zoyd & Prairie Wheeler",
+      "sublabel": "Shade Creek to Reunion",
       "kind": "personal",
       "tint": "#2b7a57"
     },
     {
-      "id": "kunoichi-karmic",
-      "label": "DL Chastain, Takeshi &…",
-      "sublabel": "Kyoto, Shinjuku,…",
-      "yTop": 620,
-      "yBottom": 760,
-      "kind": "thread",
-      "tint": "#7b4397"
+      "id": "kunoichi",
+      "label": "DL Chastain & Takeshi",
+      "sublabel": "Kunoichi & Karmic Adjusters",
+      "kind": "personal",
+      "tint": "#b57d18"
     },
     {
-      "id": "federal-state",
-      "label": "CAMP, DEA & Thanatoid Shadow",
-      "sublabel": "Hector Zuñiga, REX-84…",
-      "yTop": 770,
-      "yBottom": 910,
-      "kind": "faction",
-      "tint": "#a37a2b"
+      "id": "state-shadow",
+      "label": "CAMP, DEA & Thanatoids",
+      "sublabel": "Federal raid & Seventh River",
+      "kind": "world",
+      "tint": "#6a3c85"
     }
   ],
   "spans": [
     {
-      "label": "Hollywood Labor Strikes &…",
+      "id": "sp-1",
+      "label": "Traverse–Gates Labor Legacy",
       "track": "traverse-clan",
-      "x0": 150,
-      "x1": 842,
-      "y": 297,
-      "h": 13,
+      "t0": 14,
+      "t1": 390,
       "kind": "era",
-      "note": "Sasha and Hubbell Gates battle anti-union studio blacklists while raising young Frenesi."
+      "books": [
+        "Vineland"
+      ],
+      "note": "1930s–Aug 1984 — Multi-generational radical continuity from Jess Traverse's IWW unionism to the 1984 reunion."
     },
     {
-      "label": "24fps Collective & Rise of PR³",
+      "id": "sp-2",
+      "label": "24fps & PR³ Revolution",
       "track": "frenesi-vond",
-      "x0": 280.5,
-      "x1": 665.5,
-      "y": 447,
-      "h": 13,
-      "kind": "era",
-      "note": "Guerrilla leftist filmmaking from Berkeley marches to College of the Surf secession."
+      "t0": 112,
+      "t1": 190,
+      "kind": "war",
+      "books": [
+        "Vineland"
+      ],
+      "note": "1967–1970 — Student secession at College of the Surf filmed by 24fps and destroyed from within by Brock Vond."
     },
     {
-      "label": "Frenesi's Subterranean Witness…",
+      "id": "sp-3",
+      "label": "Frenesi in Witness Protection",
       "track": "frenesi-vond",
-      "x0": 537.5,
-      "x1": 770.5,
-      "y": 447,
-      "h": 13,
+      "t0": 224,
+      "t1": 374,
       "kind": "hibernation",
-      "note": "Over a decade vanished into computerized federal cover with Flash Fletcher and Justin while Zoyd raises Prairie."
+      "books": [
+        "Vineland"
+      ],
+      "note": "Early 1970s–Aug 1984 — Frenesi vanishes into federal cover with husband Flash Fletcher and son Justin."
     },
     {
-      "label": "Karmic Adjustment Pacific Odyssey",
-      "track": "kunoichi-karmic",
-      "x0": 734.5,
-      "x1": 1081.9,
-      "y": 747,
-      "h": 13,
-      "kind": "voyage",
-      "note": "DL Chastain and Takeshi Fumimota flee Tokyo via Honolulu to California and the Seventh River Thanatoids."
+      "id": "sp-4",
+      "label": "Zoyd's Annual Window Jumps",
+      "track": "wheeler-1984",
+      "t0": 220,
+      "t1": 316,
+      "kind": "cycle",
+      "books": [
+        "Vineland"
+      ],
+      "note": "1970s–Aug 1984 — Yearly theatrical transfenestration stunts staged to preserve Zoyd's mental-disability checks."
+    },
+    {
+      "id": "sp-5",
+      "label": "Operation CAMP Vineland Raid",
+      "track": "state-shadow",
+      "t0": 318,
+      "t1": 380,
+      "kind": "war",
+      "books": [
+        "Vineland"
+      ],
+      "note": "August 1984 — Brock Vond deploys federal anti-marijuana helicopters across Vineland to trap Prairie and Frenesi."
     }
   ],
   "events": [
     {
       "id": "vl-jess-crippled",
-      "name": "Jess Traverse Crippled by…",
-      "at": [
-        74,
-        226
-      ],
+      "name": "Scantling Cripples Jess",
+      "t": 24,
+      "segment": "labor-blacklist",
       "date": "1930s",
-      "era": "wobbly-era",
+      "era": "labor-blacklist",
       "track": "traverse-clan",
       "kind": "battle",
       "major": true,
-      "offset": [
-        10,
-        -4
+      "books": [
+        "Vineland"
       ],
-      "note": "Jess Traverse Crippled by Sabotaged Redwood — Hired by the Employers' Association, Crocker 'Bud' Scantling drops a redwood tree onto IWW organizer Jess Traverse's legs, cementing the family's lifelong radical memory."
+      "note": "Employers' Association goon Crocker 'Bud' Scantling engineers a falling-redwood ambush that crushes Wobbly logger Jess Traverse's legs, birthing the family's lifelong annual curse."
     },
     {
-      "id": "vl-sasha-hubbell-blacklist",
-      "name": "Sasha & Hubbell Gates Blacklisted;…",
-      "at": [
-        224.5,
-        270.8
-      ],
+      "id": "vl-blacklist-era",
+      "name": "Sasha & Hubbell: Blacklist Era",
+      "t": 74,
+      "segment": "labor-blacklist",
       "date": "Late 1940s–1950s",
-      "era": "wobbly-era",
+      "era": "labor-blacklist",
       "track": "traverse-clan",
       "kind": "birth",
-      "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "Vineland"
       ],
-      "note": "Sasha & Hubbell Gates Blacklisted; Birth of Frenesi — Amid Hollywood studio strikes and McCarthy-era blacklisting, Sasha Traverse and gaffer Hubbell Gates raise their daughter Frenesi in Southern California."
+      "note": "Jess's daughter Sasha and gaffer Hubbell Gates battle Hollywood studio blacklists during the McCarthy era, passing militant film consciousness—and conflicted rebellion—to daughter Frenesi."
     },
     {
       "id": "vl-24fps-founded",
-      "name": "24fps Guerrilla Film Collective…",
-      "at": [
-        298.5,
-        376
-      ],
+      "name": "24fps Film Collective Founded",
+      "t": 114,
+      "segment": "pr3-24fps",
       "date": "1967–1968",
-      "era": "pr3-1967-70",
+      "era": "pr3-24fps",
       "track": "frenesi-vond",
       "kind": "milestone",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Vineland"
       ],
-      "note": "24fps Guerrilla Film Collective Formed — Frenesi Gates, DL Chastain, Ditzah Pisk, Howie Surd, and Sledge Poteet arm themselves with 16mm cameras to document Bay Area protests and countercultural uprisings."
+      "note": "Armed with 16mm cameras and revolutionary zeal, Frenesi Gates and friends film California protests believing truth at 24 frames per second can topple state repression."
     },
     {
-      "id": "vl-pr3-secession",
-      "name": "College of the Surf Secedes as…",
-      "at": [
-        389.8,
-        420.8
-      ],
-      "date": "1969–1970",
-      "era": "pr3-1967-70",
+      "id": "vl-pr3-secedes",
+      "name": "College of the Surf Forms PR³",
+      "t": 132,
+      "segment": "pr3-24fps",
+      "date": "1969",
+      "era": "pr3-24fps",
       "track": "frenesi-vond",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "College of the Surf Secedes as People's Republic of Rock and Roll (PR³) — Students in Trasero County declare independence around reluctant math professor Weed Atman, drawing 24fps south to film the utopia."
-    },
-    {
-      "id": "vl-prep-camp-turn",
-      "name": "Brock Vond Turns Frenesi at PREP…",
-      "at": [
-        481.1,
-        398.4
-      ],
-      "date": "1970",
-      "era": "pr3-1967-70",
-      "track": "frenesi-vond",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Brock Vond Turns Frenesi at PREP Camp — Federal prosecutor Brock Vond exploits Frenesi's dark fascination with uniformed authority inside his Political Re-Education Program (PREP) camp, recruiting her to destroy PR³ from within."
-    },
-    {
-      "id": "vl-weed-assassination",
-      "name": "Assassination of Weed Atman & Fall…",
-      "at": [
-        572.4,
-        376
-      ],
-      "date": "1970",
-      "era": "pr3-1967-70",
-      "track": "frenesi-vond",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Assassination of Weed Atman & Fall of PR³ — Manipulated by Vond and Frenesi into thinking Weed Atman is a snitch, Rex Snuvvle shoots Atman dead while Frenesi films the murder; militarized troopers crush PR³ and Atman becomes a Thanatoid."
-    },
-    {
-      "id": "vl-zoyd-frenesi-prairie",
-      "name": "Frenesi & Zoyd Marry in Hawaii;…",
-      "at": [
-        752.5,
-        545.6
-      ],
-      "date": "1970",
-      "era": "exile-1970s",
-      "track": "wheeler-search",
-      "kind": "birth",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Frenesi & Zoyd Marry in Hawaii; Birth of Prairie Wheeler — Seeking refuge after PR³'s collapse, Frenesi briefly marries Zoyd Wheeler, honeymoons in Honolulu, and bears Prairie in Vineland before vanishing into Federal Witness Protection."
-    },
-    {
-      "id": "vl-witness-protection-justin",
-      "name": "Frenesi Marries Flash Fletcher;…",
-      "at": [
-        752.5,
-        395.6
-      ],
-      "date": "1970s",
-      "era": "exile-1970s",
-      "track": "frenesi-vond",
-      "kind": "birth",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Frenesi Marries Flash Fletcher; Birth of Justin — Living underground as federal informers, Frenesi and ex-jewel-thief Flash Fletcher raise their young son Justin under computerized Justice Department cover."
-    },
-    {
-      "id": "vl-shinjuku-vibrating-palm",
-      "name": "DL's Shinjuku Assassination…",
-      "at": [
-        752.5,
-        695.6
-      ],
-      "date": "Late 1970s–Early 1980s",
-      "era": "exile-1970s",
-      "track": "kunoichi-karmic",
       "kind": "divergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Vineland"
       ],
-      "note": "DL's Shinjuku Assassination Mistake & Karmic Bond with Takeshi — Trained by Japanese ninjas to assassinate Brock Vond in Shinjuku with the lethal Vibrating Palm, DL Chastain strikes insurance adjuster Takeshi Fumimota by mistake; fleeing…"
+      "note": "Behind barricades at Trasero County's College of the Surf, charismatic reluctant leader Weed Atman presides over the utopian secession of PR³."
     },
     {
-      "id": "vl-window-jump-1984",
-      "name": "Zoyd's Cucumber Lounge Window Jump…",
-      "at": [
-        1131.3,
-        545.6
-      ],
-      "date": "Summer 1984",
-      "era": "vineland-1984",
-      "track": "wheeler-search",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Zoyd's Cucumber Lounge Window Jump & Hector Zuñiga's Warning — Zoyd Wheeler dives through a fake-candy-glass window in Vineland Township to renew his disability check; TV-addicted DEA nemesis Hector Zuñiga warns him Brock Vond is back."
-    },
-    {
-      "id": "vl-camp-raid",
-      "name": "Brock Vond's CAMP Federal Raid…",
-      "at": [
-        932.6,
-        826
-      ],
-      "date": "Summer 1984",
-      "era": "vineland-1984",
-      "track": "federal-state",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Brock Vond's CAMP Federal Raid Seizes Shade Creek — Commanding militarized anti-marijuana troopers and pilot Roscoe's helicopters, Brock Vond confiscates Zoyd's Shade Creek house and hunts Prairie as bait for Frenesi."
-    },
-    {
-      "id": "vl-reagan-cuts-vond",
-      "name": "Reagan Budget Cuts Erase Witness…",
-      "at": [
-        1330,
-        870.8
-      ],
-      "date": "Summer 1984",
-      "era": "vineland-1984",
-      "track": "federal-state",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Reagan Budget Cuts Erase Witness Cover & Abort Vond's Helicopter Raid — Federal austerity simultaneously dumps Frenesi and Flash out of Witness Protection AND cancels Vond's REX-84 operation mid-flight as he dangles on a winch over…"
-    },
-    {
-      "id": "vl-kunoichi-archives",
-      "name": "Prairie Screens 24fps Reels at the…",
-      "at": [
-        1131.3,
-        695.6
-      ],
-      "date": "Summer 1984",
-      "era": "vineland-1984",
-      "track": "kunoichi-karmic",
+      "id": "vl-vond-seduction",
+      "name": "Brock Vond Recruits Frenesi",
+      "t": 152,
+      "segment": "pr3-24fps",
+      "date": "Late 1969",
+      "era": "pr3-24fps",
+      "track": "frenesi-vond",
       "kind": "revelation",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Vineland"
       ],
-      "note": "Prairie Screens 24fps Reels at the Kunoichi Retreat — Spirited to the Sisterhood of Kunoichi Attentives' redwood sanctuary by DL Chastain, Prairie watches archived 16mm 24fps reels and uncovers the truth of her mother's 1970 betrayal."
+      "note": "Exploiting Frenesi's fatal attraction to uniforms and state power from his PREP re-education camp, Brock Vond recruits her to plant paranoia and smuggle a gun inside PR³."
+    },
+    {
+      "id": "vl-weed-murder",
+      "name": "Weed Atman Shot on Camera",
+      "t": 172,
+      "segment": "pr3-24fps",
+      "date": "1970",
+      "era": "pr3-24fps",
+      "track": "frenesi-vond",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Vineland"
+      ],
+      "note": "Framed as a snitch by Vond's disinformation, Weed Atman is shot dead by comrade Rex Snuvvle while Frenesi holds the floodlight and camera rolling—becoming a lingering Thanatoid ghost."
+    },
+    {
+      "id": "vl-pr3-crushed",
+      "name": "Vond's PREP Crushes PR³",
+      "t": 188,
+      "segment": "pr3-24fps",
+      "date": "1970",
+      "era": "pr3-24fps",
+      "track": "state-shadow",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Vineland"
+      ],
+      "note": "Brock Vond's armored sweep crushes the College of the Surf uprising overnight, funneling captured 1960s activists into Political Re-Education Program camps."
+    },
+    {
+      "id": "vl-zoyd-marries",
+      "name": "Zoyd & Frenesi Marry; Prairie",
+      "t": 214,
+      "segment": "exile-seventies",
+      "date": "1970–1971",
+      "era": "exile-seventies",
+      "track": "wheeler-1984",
+      "kind": "birth",
+      "major": true,
+      "books": [
+        "Vineland"
+      ],
+      "note": "After DL Chastain springs Frenesi from Vond's custody, Frenesi marries hippie musician Zoyd Wheeler and bears daughter Prairie in Vineland County."
+    },
+    {
+      "id": "vl-frenesi-cover",
+      "name": "Frenesi Enters Federal Cover",
+      "t": 234,
+      "segment": "exile-seventies",
+      "date": "Early 1970s",
+      "era": "exile-seventies",
+      "track": "frenesi-vond",
+      "kind": "divergence",
+      "books": [
+        "Vineland"
+      ],
+      "note": "Drawn back under federal handlers, Frenesi leaves baby Prairie with Zoyd, enters Witness Protection, and builds a suburban underground life with fellow snitch Flash Fletcher."
+    },
+    {
+      "id": "vl-dl-japan",
+      "name": "DL Trains as Kunoichi in Japan",
+      "t": 254,
+      "segment": "exile-seventies",
+      "date": "Mid-1970s",
+      "era": "exile-seventies",
+      "track": "kunoichi",
+      "kind": "milestone",
+      "books": [
+        "Vineland"
+      ],
+      "note": "Haunted by losing Frenesi, DL trains under Japanese ninjutsu masters until recruited to assassinate Brock Vond in Tokyo."
+    },
+    {
+      "id": "vl-vibrating-palm",
+      "name": "Vibrating Palm Hits Takeshi",
+      "t": 274,
+      "segment": "exile-seventies",
+      "date": "Late 1970s",
+      "era": "exile-seventies",
+      "track": "kunoichi",
+      "kind": "paradox",
+      "major": true,
+      "books": [
+        "Vineland"
+      ],
+      "note": "Attempting the lethal Ninja Death Touch on Brock Vond in a darkened Shinjuku room, DL accidentally hits Japanese insurance adjuster Takeshi Fumimota instead."
+    },
+    {
+      "id": "vl-karmic-pact",
+      "name": "DL & Takeshi Karmic Compact",
+      "t": 290,
+      "segment": "exile-seventies",
+      "date": "Early 1980s",
+      "era": "exile-seventies",
+      "track": "kunoichi",
+      "kind": "convergence",
+      "books": [
+        "Vineland"
+      ],
+      "note": "Escaping Japan by freighter to the Kunoichi Retreat in California, DL vows to protect Takeshi for one year, launching their joint Karmic Adjustment partnership."
+    },
+    {
+      "id": "vl-cucumber-jump",
+      "name": "Zoyd Jumps Cucumber Lounge",
+      "t": 309,
+      "segment": "vineland-1984",
+      "date": "Aug 1984 (Day 1)",
+      "era": "vineland-1984",
+      "track": "wheeler-1984",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Vineland"
+      ],
+      "note": "Opening the 1984 present: when his regular tavern The Log Jam goes upscale, Zoyd leaps through the Cucumber Lounge window—discovering too late that DEA agent Hector Zuñiga swapped in fake glass for TV cameras."
+    },
+    {
+      "id": "vl-hector-warning",
+      "name": "Hector Warns Zoyd of Vond",
+      "t": 320,
+      "segment": "vineland-1984",
+      "date": "Aug 1984 (Day 1)",
+      "era": "vineland-1984",
+      "track": "state-shadow",
+      "kind": "revelation",
+      "books": [
+        "Vineland"
+      ],
+      "note": "Fresh from Tubaldetox TV addiction rehab, Hector reveals that Frenesi has been cut from the federal computer budget and Brock Vond is descending on Vineland."
+    },
+    {
+      "id": "vl-camp-seizure",
+      "name": "CAMP Seizes Zoyd's Home",
+      "t": 332,
+      "segment": "vineland-1984",
+      "date": "Aug 1984 (Day 2)",
+      "era": "vineland-1984",
+      "track": "state-shadow",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Vineland"
+      ],
+      "note": "As Zoyd sends fourteen-year-old Prairie into hiding with boyfriend Isaiah Two Four and DL Chastain, Vond's militarized CAMP helicopters seize Zoyd's house under drug-forfeiture laws."
+    },
+    {
+      "id": "vl-kunoichi-archive",
+      "name": "Prairie Watches 24fps Archive",
+      "t": 344,
+      "segment": "vineland-1984",
+      "date": "Aug 1984 (Days 2–3)",
+      "era": "vineland-1984",
+      "track": "wheeler-1984",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Vineland"
+      ],
+      "note": "Guarded by DL Chastain and Sister Rochelle in the northern redwoods, Prairie screens 24fps footage and computer files reconstructing her mother's affair with Brock Vond and Weed Atman's death."
     },
     {
       "id": "vl-la-grandparents",
-      "name": "Prairie Meets Sasha & Hubbell…",
-      "at": [
-        932.6,
-        226
-      ],
-      "date": "Summer 1984",
+      "name": "Prairie Visits Sasha & Hubbell",
+      "t": 356,
+      "segment": "vineland-1984",
+      "date": "Aug 1984 (Day 4)",
       "era": "vineland-1984",
       "track": "traverse-clan",
       "kind": "convergence",
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Vineland"
       ],
-      "note": "Prairie Meets Sasha & Hubbell Gates in Los Angeles — Traveling south with DL and Takeshi while Zoyd hunts clues separately, Prairie meets her grandmother Sasha and grandfather Hubbell before everyone heads north for the reunion."
+      "note": "DL and Takeshi escort Prairie south to meet grandparents Sasha and Hubbell Gates, learning the deeper 1930s–1950s roots of the Traverse–Gates lineage."
     },
     {
-      "id": "vl-anderson-ranch-reunion",
-      "name": "Traverse–Becker Family Reunion at…",
-      "at": [
-        1330,
-        270.8
+      "id": "vl-seventh-river",
+      "name": "Thanatoids & Weed's Ghost",
+      "t": 366,
+      "segment": "vineland-1984",
+      "date": "Aug 1984 (Day 5)",
+      "era": "vineland-1984",
+      "track": "kunoichi",
+      "kind": "discovery",
+      "books": [
+        "Vineland"
       ],
-      "date": "Late Summer 1984",
+      "note": "In the foggy Thanatoid enclave along Seventh River—populated by spirits suspended in unresolved karmic grievance—Prairie meets the spectral Weed Atman."
+    },
+    {
+      "id": "vl-budget-cut",
+      "name": "Reagan Cuts Vond's CAMP Funds",
+      "t": 376,
+      "segment": "vineland-1984",
+      "date": "Aug 1984 (Day 6)",
+      "era": "vineland-1984",
+      "track": "state-shadow",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "Vineland"
+      ],
+      "note": "Just as Brock Vond dangles from a winch cable above Prairie in the Vineland woods claiming to be her true father, Washington pulls funding for Operation REX 84 and reels him abruptly skyward."
+    },
+    {
+      "id": "vl-vond-tsorrek",
+      "name": "Vond Pulled to Tsorrek Death",
+      "t": 385,
+      "segment": "vineland-1984",
+      "date": "Aug 1984 (Day 6)",
+      "era": "vineland-1984",
+      "track": "frenesi-vond",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Vineland"
+      ],
+      "note": "Refusing defeat, Vond hijacks a helicopter solo into the foggy redwood gorge and crashes—ferried down into the Yurok afterlife Tsorrek by tow-truck psychopomps Blood and Vato."
+    },
+    {
+      "id": "vl-anderson-reunion",
+      "name": "Anderson Ranch Clan Reunion",
+      "t": 392,
+      "segment": "vineland-1984",
+      "date": "Aug 1984 (Day 7)",
       "era": "vineland-1984",
       "track": "traverse-clan",
       "kind": "convergence",
       "major": true,
-      "offset": [
-        -10,
-        -4
+      "books": [
+        "Vineland"
       ],
-      "note": "Traverse–Becker Family Reunion at Anderson Ranch & Desmond's Return — Four generations (Jess & Eula, Sasha & Hubbell, Zoyd, Frenesi, Flash, Justin, and Prairie) gather beneath the redwoods as Jess reads Emerson; Prairie meets her mother…"
+      "note": "At Anderson Ranch, Jess Traverse reads his annual Emerson passage on justice as Zoyd, Sasha, DL, Takeshi, Flash, Frenesi, and Prairie gather across four surviving generations."
+    },
+    {
+      "id": "vl-desmond-returns",
+      "name": "Desmond Returns to Prairie",
+      "t": 395,
+      "segment": "vineland-1984",
+      "date": "Aug 1984 (Dawn)",
+      "era": "vineland-1984",
+      "track": "wheeler-1984",
+      "kind": "milestone",
+      "books": [
+        "Vineland"
+      ],
+      "note": "After Prairie whispers a lingering half-wish for Vond's dangerous thrill in the night clearing, Zoyd's lost dog Desmond trots out of the woods licking her face at sunrise."
     }
   ],
   "links": [
     {
       "from": "vl-jess-crippled",
-      "to": "vl-anderson-ranch-reunion",
+      "to": "vl-anderson-reunion",
       "kind": "foreshadow",
       "certainty": "canonical",
-      "label": "Multi-generational…"
+      "label": "Annual Emerson vow",
+      "shortLabel": "Annual Emerson vow",
+      "books": [
+        "Vineland"
+      ],
+      "note": "Jess Traverse's 1930s crippling anchors the justice quotation read aloud every year at Anderson Ranch."
     },
     {
-      "from": "vl-prep-camp-turn",
-      "to": "vl-weed-assassination",
+      "from": "vl-vond-seduction",
+      "to": "vl-weed-murder",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Vond's manipulation…"
+      "label": "Staged betrayal",
+      "shortLabel": "Staged betrayal",
+      "books": [
+        "Vineland"
+      ],
+      "note": "Brock Vond's turning of Frenesi directly enables Rex Snuvvle's murder of Weed Atman."
     },
     {
-      "from": "vl-weed-assassination",
-      "to": "vl-kunoichi-archives",
+      "from": "vl-kunoichi-archive",
+      "to": "vl-weed-murder",
       "kind": "retrograde",
       "certainty": "canonical",
-      "label": "Prairie reconstructs…"
+      "label": "24fps film replay",
+      "shortLabel": "24fps film replay",
+      "books": [
+        "Vineland"
+      ],
+      "note": "Prairie's August 1984 screening at the Kunoichi Retreat unlocks the novel's 1967–1970 flashback."
     },
     {
-      "from": "vl-camp-raid",
-      "to": "vl-kunoichi-archives",
+      "from": "vl-weed-murder",
+      "to": "vl-seventh-river",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "CAMP raid drives Prairie…"
+      "label": "Thanatoid ghost",
+      "shortLabel": "Thanatoid ghost",
+      "books": [
+        "Vineland"
+      ],
+      "note": "Unavenged murder turns Weed Atman into a Thanatoid haunting Seventh River in 1984."
     },
     {
-      "from": "vl-reagan-cuts-vond",
-      "to": "vl-anderson-ranch-reunion",
-      "kind": "convergence",
+      "from": "vl-vibrating-palm",
+      "to": "vl-karmic-pact",
+      "kind": "causal",
       "certainty": "canonical",
-      "label": "Defunding frees Frenesi…"
+      "label": "Karmic debt",
+      "shortLabel": "Karmic debt",
+      "books": [
+        "Vineland"
+      ],
+      "note": "DL's mistaken Death Touch binds her and Takeshi into Karmic Adjustment."
+    },
+    {
+      "from": "vl-camp-seizure",
+      "to": "vl-kunoichi-archive",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Prairie flees",
+      "shortLabel": "Prairie flees",
+      "books": [
+        "Vineland"
+      ],
+      "note": "Vond's raid on Shade Creek drives Prairie into DL's protection at the Kunoichi Retreat."
+    },
+    {
+      "from": "vl-budget-cut",
+      "to": "vl-vond-tsorrek",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Winch aborted",
+      "shortLabel": "Winch aborted",
+      "books": [
+        "Vineland"
+      ],
+      "note": "Losing federal funding triggers Vond's desperate solo flight and fatal crash."
     }
-  ],
-  "note": "Chronological structure of Vineland (Real-world 20th-century American labor and political…). Temporal mechanics: Archival-film flashback engine: the core 1967–1970 People's Republic of Rock and Roll (PR³) tragedy is unlocked inside 1984 as Prairie screens her mother's 16mm 24fps reels at the Kunoichi Retreat.; Two distinct Pacific Rim chronologies: DL Chastain and Takeshi Fumimota's 1970s–1980s…",
-  "sources": [
-    "https://en.wikipedia.org/wiki/Vineland",
-    "https://vineland.pynchonwiki.com/wiki/index.php?title=Main_Page",
-    "https://en.wikipedia.org/wiki/Campaign_Against_Marijuana_Planting",
-    "https://en.wikipedia.org/wiki/Humboldt_County,_California",
-    "https://en.wikipedia.org/wiki/Rex_84",
-    "https://en.wikipedia.org/wiki/Humboldt_Bay"
   ]
 }

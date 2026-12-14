@@ -1,9 +1,18 @@
 {
   "chart": "genealogy",
   "cartouche": [
-    240,
-    42
+    256,
+    36
   ],
+  "sources": [
+    "https://robinhobbelderlings.fandom.com/wiki/House_Farseer",
+    "https://robinhobbelderlings.fandom.com/wiki/FitzChivalry_Farseer",
+    "https://robinhobbelderlings.fandom.com/wiki/Bee_Farseer",
+    "https://robinhobbelderlings.fandom.com/wiki/Vestrit_Family",
+    "https://robinhobbelderlings.fandom.com/wiki/Paragon_Kennitsson",
+    "https://www.theplenty.net/wiki/index.php?title=Farseer_family_tree"
+  ],
+  "note": "Robin Hobb's 16-novel Realm of the Elderlings boasts arguably the most intricate and metaphysically inventive genealogy in modern fantasy. Bloodlines govern magic (Farseer Skill, Old Blood Wit, Trader liveship-quickening, Rain Wild Elderling transformation, White Prophet lineage), yet Hobb repeatedly subverts biological paternity: Prince Dutiful is conceived by Verity's consciousness inhabiting Fitz's physical body…",
   "houses": [
     {
       "id": "farseer",
@@ -19,13 +28,13 @@
     },
     {
       "id": "white-prophets",
-      "name": "White Prophets & Stone Composites",
+      "name": "White Prophets",
       "color": "#b07aa1",
       "note": "The Fool (Beloved/Amber/Lord Golden), Verity-as-Dragon, and the Wolf of the West."
     },
     {
       "id": "vestrit-khuprus",
-      "name": "Bingtown & Rain Wilds (Vestrit /…",
+      "name": "Bingtown & Rain Wilds",
       "color": "#d49a3a",
       "note": "Old Trader bloodlines bonded to liveships and transformed into the new Elderlings."
     },
@@ -44,67 +53,34 @@
   ],
   "bands": [
     {
-      "id": "gen-1",
-      "label": "Tier 1",
+      "id": "six-duchies",
+      "label": "Six Duchies · House Farseer, Buckkeep & White Prophets",
       "left": 24,
-      "right": 1376,
-      "top": 76,
-      "bottom": 148,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-2",
-      "label": "Tier 2",
-      "left": 24,
-      "right": 1376,
-      "top": 190.3,
-      "bottom": 278.3,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-3",
-      "label": "Tier 3",
-      "left": 24,
-      "right": 1376,
-      "top": 320.7,
-      "bottom": 408.7,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-4",
-      "label": "Tier 4",
-      "left": 24,
-      "right": 1376,
-      "top": 451,
-      "bottom": 539,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-5",
-      "label": "Tier 5",
-      "left": 24,
-      "right": 1376,
-      "top": 581.3,
-      "bottom": 669.3,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-6",
-      "label": "Tier 6",
-      "left": 24,
-      "right": 1376,
-      "top": 711.7,
-      "bottom": 799.7,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-7",
-      "label": "Tier 7",
-      "left": 24,
-      "right": 1376,
-      "top": 842,
+      "right": 626,
+      "top": 72,
       "bottom": 912,
-      "kind": "generation"
+      "kind": "realm",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "bingtown-pirate",
+      "label": "Bingtown & Pirate Isles · Vestrit, Khuprus & Ludluck",
+      "left": 648,
+      "right": 1093,
+      "top": 72,
+      "bottom": 912,
+      "kind": "realm",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "kelsingra-dragons",
+      "label": "Kelsingra · Dragons & Reborn Elderlings",
+      "left": 1115,
+      "right": 1376,
+      "top": 72,
+      "bottom": 912,
+      "kind": "world",
+      "tint": "#b57d18"
     }
   ],
   "nodes": [
@@ -113,25 +89,21 @@
       "name": "King Bounty Farseer",
       "kind": "person",
       "house": "farseer",
-      "dates": "Pre-Farseer",
       "epithet": "King of the Six Duchies",
       "era": "band-elders",
       "status": "canonical",
       "major": false,
       "note": "Father of King Shrewd and bastard son Chade Fallstar.",
       "at": [
-        169,
-        104
-      ],
-      "w": 127,
-      "h": 26
+        325,
+        120
+      ]
     },
     {
       "id": "shrewd",
       "name": "King Shrewd",
       "kind": "person",
       "house": "farseer",
-      "dates": "Farseer Trilogy",
       "epithet": "King of the Six Duchies",
       "aliases": [
         "Shrewd Farseer"
@@ -141,19 +113,16 @@
       "major": true,
       "note": "Wed Constance (mother of Chivalry & Verity) and Desire (mother of Regal); drained by Regal's Skill coterie.",
       "at": [
-        335.3,
-        234.3
-      ],
-      "w": 141.9,
-      "h": 26
+        252.7,
+        228.9
+      ]
     },
     {
       "id": "chade",
       "name": "Chade Fallstar",
       "kind": "person",
       "house": "farseer",
-      "dates": "Farseer–Fitz & Fool",
-      "epithet": "Royal Assassin &…",
+      "epithet": "Royal Assassin & Spymaster",
       "aliases": [
         "Lady Thyme",
         "Chade Farseer"
@@ -163,126 +132,105 @@
       "major": true,
       "note": "Bastard half-brother of King Shrewd; Fitz's mentor; secretly fathered Lant (FitzVigilant) and Shun.",
       "at": [
-        178.2,
-        234.3
-      ],
-      "w": 142.2,
-      "h": 26
+        389.5,
+        228.9
+      ]
     },
     {
       "id": "chivalry",
       "name": "Chivalry Farseer",
       "kind": "person",
       "house": "farseer",
-      "dates": "Pre-Farseer–AA",
       "epithet": "Abdicated Crown Prince",
       "era": "band-princes",
       "status": "canonical",
       "major": true,
       "note": "Eldest son of Shrewd; abdicated after his illegitimate son Fitz was brought to Buckkeep; poisoned on Queen Desire's plot.",
       "at": [
-        404.6,
-        364.7
-      ],
-      "w": 113,
-      "h": 26
+        311.5,
+        337.7
+      ]
     },
     {
       "id": "patience",
       "name": "Patience",
       "kind": "person",
       "house": "farseer",
-      "dates": "Farseer–Tawny Man",
-      "epithet": "Lady Patience of…",
+      "epithet": "Lady Patience of Tradeford",
       "era": "band-princes",
       "status": "canonical",
       "major": false,
       "note": "Childless wife of Chivalry who fiercely adopted Fitz as her son after Chivalry's death.",
       "at": [
-        309.5,
-        104
-      ],
-      "w": 127,
-      "h": 26
+        446.4,
+        337.7
+      ]
     },
     {
       "id": "verity",
       "name": "Verity Farseer",
       "kind": "person",
       "house": "farseer",
-      "dates": "Farseer Trilogy",
-      "epithet": "King-in-Waiting /…",
+      "epithet": "King-in-Waiting",
       "era": "band-princes",
       "status": "canonical",
       "major": true,
       "note": "Second son of Shrewd; wed Kettricken; inhabited Fitz's body to conceive Dutiful before pouring his life into a stone dragon.",
       "at": [
-        638,
-        625.3
-      ],
-      "w": 126.6,
-      "h": 26
+        138.7,
+        555.4
+      ]
     },
     {
       "id": "kettricken",
       "name": "Kettricken",
       "kind": "person",
       "house": "farseer",
-      "dates": "Farseer–Fitz & Fool",
-      "epithet": "Queen & Sacrifice of…",
+      "epithet": "Queen",
       "era": "band-princes",
       "status": "canonical",
       "major": true,
       "note": "Mountain Kingdom princess wed to Verity; conceived Dutiful with Verity-in-Fitz's-body.",
       "at": [
-        553,
-        755.7
-      ],
-      "w": 146,
-      "h": 26
+        246.6,
+        555.4
+      ]
     },
     {
       "id": "regal",
       "name": "Regal Farseer",
       "kind": "person",
       "house": "farseer",
-      "dates": "Farseer Trilogy",
       "epithet": "Usurper King",
       "era": "band-princes",
       "status": "canonical",
       "major": false,
       "note": "Shrewd's son by Desire; murdered Shrewd and usurped Buckkeep before Fitz Skilfully compelled his loyalty.",
       "at": [
-        530.2,
-        364.7
-      ],
-      "w": 109.2,
-      "h": 26
+        190.1,
+        337.7
+      ]
     },
     {
       "id": "burrich",
       "name": "Burrich",
       "kind": "person",
       "house": "buckkeep-kin",
-      "dates": "Farseer–Tawny Man",
       "epithet": "Heart of the Pack",
       "era": "band-princes",
       "status": "canonical",
       "major": true,
       "note": "Chivalry's sworn man and Fitz's stern foster-father; wed Molly after Fitz's 'death' and raised Nettle as his own.",
       "at": [
-        728,
-        755.7
-      ],
-      "w": 136.1,
-      "h": 26
+        437,
+        446.6
+      ]
     },
     {
       "id": "fitz",
       "name": "FitzChivalry Farseer",
       "kind": "person",
       "house": "farseer",
-      "dates": "Age 6–63 (5 Sub-series)",
       "epithet": "The Catalyst / Changer",
       "aliases": [
         "Tom Badgerlock",
@@ -294,18 +242,15 @@
       "major": true,
       "note": "Royal bastard possessing both Skill and Wit; biological father of Nettle, Dutiful (body), and Bee; merges into the Wolf of the West.",
       "at": [
-        373,
-        755.7
-      ],
-      "w": 146,
-      "h": 26
+        369,
+        555.4
+      ]
     },
     {
       "id": "molly",
       "name": "Molly Chandler",
       "kind": "person",
       "house": "buckkeep-kin",
-      "dates": "Farseer–Fitz & Fool",
       "epithet": "Lady Molly of Withywoods",
       "aliases": [
         "Molly Redskirts"
@@ -315,18 +260,15 @@
       "major": true,
       "note": "Fitz's lifelong love; bore Nettle by Fitz, six sons (incl. Swift) by Burrich, and Bee by Fitz (with The Fool's magical imprint).",
       "at": [
-        903.1,
-        755.7
-      ],
-      "w": 146,
-      "h": 26
+        503.3,
+        555.4
+      ]
     },
     {
       "id": "fool",
       "name": "The Fool",
       "kind": "person",
       "house": "white-prophets",
-      "dates": "Farseer–Fitz & Fool",
       "epithet": "The White Prophet",
       "aliases": [
         "Beloved",
@@ -338,73 +280,61 @@
       "major": true,
       "note": "Clerres-born White Prophet bridging all five sub-series; carves Paragon's face as Amber; third magical parent of Bee; merges into the Wolf.",
       "at": [
-        590.5,
-        104
-      ],
-      "w": 127,
-      "h": 26
+        269,
+        664.3
+      ]
     },
     {
       "id": "nighteyes",
       "name": "Nighteyes",
       "kind": "animal",
       "house": "buckkeep-kin",
-      "dates": "Farseer–Tawny Man",
       "epithet": "Wit-Brother Wolf",
       "era": "band-protags",
       "status": "canonical",
       "major": true,
       "note": "Fitz's lifelong Wit-bonded wolf; his spirit lingers within Fitz and joins Fitz and The Fool in the stone wolf-dragon.",
       "at": [
-        450,
-        104
-      ],
-      "w": 127,
-      "h": 26
+        381,
+        664.3
+      ]
     },
     {
       "id": "dutiful",
       "name": "Dutiful Farseer",
       "kind": "person",
       "house": "farseer",
-      "dates": "Farseer–Fitz & Fool",
-      "epithet": "King Dutiful of the…",
+      "epithet": "King Dutiful of the Six Duchies",
       "era": "band-heirs",
       "status": "canonical",
       "major": true,
       "note": "Born of Kettricken and Verity inhabiting Fitz's body; inherits Fitz's Wit and Verity's crown; marries Narcheska Elliania.",
       "at": [
-        731.4,
-        886
-      ],
-      "w": 143.7,
-      "h": 26
+        213.6,
+        773.1
+      ]
     },
     {
       "id": "elliania",
       "name": "Elliania",
       "kind": "person",
       "house": "farseer",
-      "dates": "Tawny Man–Fitz & Fool",
-      "epithet": "Narcheska & Queen of…",
+      "epithet": "Narcheska",
       "era": "band-heirs",
       "status": "canonical",
       "major": false,
       "note": "Outislander princess whose betrothal quest leads to freeing the dragon Icefyre.",
       "at": [
-        910.3,
-        886
-      ],
-      "w": 146,
-      "h": 26
+        337.5,
+        773.1
+      ]
     },
     {
       "id": "nettle",
       "name": "Nettle",
       "kind": "person",
       "house": "buckkeep-kin",
-      "dates": "Farseer–Fitz & Fool",
-      "epithet": "Skillmistress of…",
+      "epithet": "Skillmistress of Buckkeep",
       "aliases": [
         "Nettle Farseer"
       ],
@@ -413,54 +343,45 @@
       "major": true,
       "note": "Biological daughter of Fitz and Molly; raised believing Burrich was her father; marries Riddle.",
       "at": [
-        1085.3,
-        886
-      ],
-      "w": 136,
-      "h": 26
+        176.3,
+        882
+      ]
     },
     {
       "id": "swift",
       "name": "Swift",
       "kind": "person",
       "house": "buckkeep-kin",
-      "dates": "Tawny Man–Fitz & Fool",
-      "epithet": "Wit-Gifted Son of…",
+      "epithet": "Wit-Gifted Son of Burrich",
       "era": "band-heirs",
       "status": "canonical",
       "major": false,
       "note": "Son of Burrich and Molly; half-brother to Nettle and Bee.",
       "at": [
-        1083.1,
-        755.7
-      ],
-      "w": 146,
-      "h": 26
+        476.1,
+        882
+      ]
     },
     {
       "id": "bee",
       "name": "Bee Farseer",
       "kind": "person",
       "house": "white-prophets",
-      "dates": "Fitz & Fool Trilogy",
-      "epithet": "The Unexpected Son /…",
+      "epithet": "The Unexpected Son",
       "era": "band-heirs",
       "status": "canonical",
       "major": true,
       "note": "Child of Fitz, Molly, and The Fool's mingled resurrection essence; simultaneously White Prophet and Catalyst who destroys Clerres.",
       "at": [
-        552.6,
-        886
-      ],
-      "w": 146,
-      "h": 26
+        453,
+        773.1
+      ]
     },
     {
       "id": "lant",
       "name": "Lant",
       "kind": "person",
       "house": "farseer",
-      "dates": "Fitz & Fool Trilogy",
       "epithet": "FitzVigilant",
       "aliases": [
         "FitzVigilant"
@@ -470,18 +391,15 @@
       "major": false,
       "note": "Chade Fallstar's acknowledged bastard son; sent to Withywoods and accompanies Fitz to Clerres.",
       "at": [
-        163,
-        364.7
-      ],
-      "w": 113,
-      "h": 26
+        213,
+        446.6
+      ]
     },
     {
       "id": "shun",
       "name": "Shun",
       "kind": "person",
       "house": "farseer",
-      "dates": "Fitz & Fool Trilogy",
       "epithet": "Shine",
       "aliases": [
         "Lady Shine"
@@ -491,180 +409,150 @@
       "major": false,
       "note": "Chade Fallstar's secret illegitimate daughter raised unaware of her Farseer blood.",
       "at": [
-        283.8,
-        364.7
-      ],
-      "w": 99.7,
-      "h": 26
+        325,
+        446.6
+      ]
     },
     {
       "id": "verity-dragon",
       "name": "Verity-as-Dragon",
       "kind": "composite",
       "house": "white-prophets",
-      "dates": "Assassin's Quest–",
-      "epithet": "The Stone Dragon of…",
+      "epithet": "Stone Dragon of the Quarry",
       "era": "band-composites",
       "status": "canonical",
       "major": true,
       "note": "Living memory-stone dragon formed from King Verity's entire mind, memory, and life-force (assisted by Kettle and Fitz).",
       "at": [
-        808.3,
-        625.3
-      ],
-      "w": 146,
-      "h": 26
+        1245.6,
+        501
+      ]
     },
     {
       "id": "wolf-west",
       "name": "The Wolf of the West",
       "kind": "composite",
       "house": "white-prophets",
-      "dates": "Assassin's Fate–",
-      "epithet": "Fitz–Fool–Nighteyes…",
+      "epithet": "Fitz–Fool–Nighteyes Stone Dragon",
       "era": "band-composites",
       "status": "canonical",
       "major": true,
       "note": "Final transcendent stone wolf-dragon into which dying Fitz, Beloved (The Fool), and Nighteyes permanently fuse.",
       "at": [
-        374.2,
-        886
-      ],
-      "w": 142.8,
-      "h": 26
+        327.3,
+        882
+      ]
     },
     {
       "id": "ephron-vestrit",
       "name": "Ephron Vestrit",
       "kind": "person",
       "house": "vestrit-khuprus",
-      "dates": "Ship of Magic",
-      "epithet": "Trader Captain of…",
+      "epithet": "Trader Captain of Vivacia",
       "era": "band-elders",
       "status": "canonical",
       "major": false,
       "note": "Third Vestrit generation to die aboard Vivacia, triggering the liveship's quickening.",
       "at": [
-        728,
-        104
-      ],
-      "w": 121,
-      "h": 26
+        806.8,
+        120
+      ]
     },
     {
       "id": "ronica",
       "name": "Ronica Vestrit",
       "kind": "person",
       "house": "vestrit-khuprus",
-      "dates": "Liveship–Fitz & Fool",
-      "epithet": "Matriarch of House…",
+      "epithet": "Matriarch of House Vestrit",
       "era": "band-elders",
       "status": "canonical",
       "major": false,
       "note": "Wife of Ephron; preserves Bingtown's Old Trader alliances.",
       "at": [
-        865.5,
-        104
-      ],
-      "w": 127,
-      "h": 26
+        933.5,
+        120
+      ]
     },
     {
       "id": "althea",
       "name": "Althea Vestrit",
       "kind": "person",
       "house": "vestrit-khuprus",
-      "dates": "Liveship–Fitz & Fool",
       "epithet": "Captain of Paragon",
       "era": "band-princes",
       "status": "canonical",
       "major": true,
       "note": "Younger daughter of Ephron & Ronica; wed Brashen Trell; sails Paragon to Clerres in Assassin's Fate.",
       "at": [
-        493.8,
-        234.3
-      ],
-      "w": 145,
-      "h": 26
+        872.2,
+        272.4
+      ]
     },
     {
       "id": "brashen",
       "name": "Brashen Trell",
       "kind": "person",
       "house": "vestrit-khuprus",
-      "dates": "Liveship–Fitz & Fool",
       "epithet": "Captain of Paragon",
       "era": "band-princes",
       "status": "canonical",
       "major": true,
       "note": "Disowned Trell heir who weds Althea Vestrit and captains the mad liveship Paragon.",
       "at": [
-        653.8,
-        234.3
-      ],
-      "w": 145,
-      "h": 26
+        981.4,
+        272.4
+      ]
     },
     {
       "id": "keffria",
       "name": "Keffria Vestrit",
       "kind": "person",
       "house": "vestrit-khuprus",
-      "dates": "Liveship Traders",
       "epithet": "Elder Vestrit Daughter",
       "era": "band-princes",
       "status": "canonical",
       "major": false,
       "note": "Wed Chalcedean captain Kyle Haven; mother of Wintrow, Malta, and Selden.",
       "at": [
-        971.9,
-        234.3
-      ],
-      "w": 141.9,
-      "h": 26
+        751.5,
+        424.8
+      ]
     },
     {
       "id": "kyle",
       "name": "Kyle Haven",
       "kind": "person",
       "house": "vestrit-khuprus",
-      "dates": "Liveship Traders",
-      "epithet": "Slaver Captain of…",
+      "epithet": "Slaver Captain of Vivacia",
       "era": "band-princes",
       "status": "canonical",
       "major": false,
       "note": "Turned Vivacia into a slave ship and forced Wintrow aboard.",
       "at": [
-        1123.4,
-        234.3
-      ],
-      "w": 131,
-      "h": 26
+        872.4,
+        424.8
+      ]
     },
     {
       "id": "wintrow",
       "name": "Wintrow Vestrit",
       "kind": "person",
       "house": "vestrit-khuprus",
-      "dates": "Liveship–Fitz & Fool",
-      "epithet": "Sa Priest & Pirate…",
+      "epithet": "Sa Priest",
       "era": "band-protags",
       "status": "canonical",
       "major": true,
       "note": "Bonded deeply to Vivacia; after Kennit's death, partners with Etta to raise Kennitsson and stabilize the Pirate Isles.",
       "at": [
-        910.6,
-        364.7
-      ],
-      "w": 113,
-      "h": 26
+        991.9,
+        577.2
+      ]
     },
     {
       "id": "malta",
       "name": "Malta Vestrit",
       "kind": "person",
       "house": "vestrit-khuprus",
-      "dates": "Liveship–Fitz & Fool",
       "epithet": "Queen of the Elderlings",
       "aliases": [
         "Malta Khuprus"
@@ -674,55 +562,46 @@
       "major": true,
       "note": "Woke Tintaglia's cocoon; wed Reyn Khuprus; transformed into an Elderling and bore Ephron Khuprus.",
       "at": [
-        655.7,
-        364.7
-      ],
-      "w": 113,
-      "h": 26
+        751.4,
+        577.2
+      ]
     },
     {
       "id": "reyn",
       "name": "Reyn Khuprus",
       "kind": "person",
       "house": "vestrit-khuprus",
-      "dates": "Liveship–Fitz & Fool",
       "epithet": "King of the Elderlings",
       "era": "band-protags",
       "status": "canonical",
       "major": true,
       "note": "Rain Wild Trader who wed Malta Vestrit and became an Elderling through Tintaglia's blessing.",
       "at": [
-        783.2,
-        364.7
-      ],
-      "w": 113,
-      "h": 26
+        868.8,
+        577.2
+      ]
     },
     {
       "id": "selden",
       "name": "Selden Vestrit",
       "kind": "person",
       "house": "vestrit-khuprus",
-      "dates": "Liveship–Rain Wilds",
       "epithet": "Dragon-Touched Singer",
       "era": "band-protags",
       "status": "canonical",
       "major": false,
       "note": "Youngest Vestrit child; became Tintaglia's Elderling emissary.",
       "at": [
-        1165.6,
-        364.7
-      ],
-      "w": 113,
-      "h": 26
+        996.2,
+        729.6
+      ]
     },
     {
       "id": "phron",
       "name": "Ephron Khuprus",
       "kind": "person",
       "house": "vestrit-khuprus",
-      "dates": "Rain Wilds–Fitz & Fool",
-      "epithet": "First Elderling-Born…",
+      "epithet": "First Elderling-Born Infant",
       "aliases": [
         "Phron"
       ],
@@ -731,18 +610,15 @@
       "major": false,
       "note": "Son of Malta and Reyn; saved from premature dragon-sickness by Tintaglia's intervention.",
       "at": [
-        556.3,
-        495
-      ],
-      "w": 146,
-      "h": 26
+        801.3,
+        882
+      ]
     },
     {
       "id": "kennit",
       "name": "Kennit",
       "kind": "person",
       "house": "ludluck-pirate",
-      "dates": "Liveship Traders",
       "epithet": "King of the Pirate Isles",
       "aliases": [
         "Kennit Ludluck"
@@ -752,37 +628,31 @@
       "major": true,
       "note": "Survivor of Igrot's abuse aboard Paragon; offloaded his childhood trauma into Paragon; biological father of Kennitsson.",
       "at": [
-        1293,
-        364.7
-      ],
-      "w": 113,
-      "h": 26
+        744.4,
+        729.6
+      ]
     },
     {
       "id": "etta",
       "name": "Etta",
       "kind": "person",
       "house": "ludluck-pirate",
-      "dates": "Liveship–Fitz & Fool",
-      "epithet": "Queen of the Pirate…",
+      "epithet": "Queen of the Pirate Isles",
       "era": "band-protags",
       "status": "canonical",
       "major": true,
       "note": "Kennit's fiercely loyal lover; rules Divvytown with Wintrow and bears Kennitsson.",
       "at": [
-        1038.1,
-        364.7
-      ],
-      "w": 113,
-      "h": 26
+        866.1,
+        729.6
+      ]
     },
     {
       "id": "kennitsson",
       "name": "Kennitsson",
       "kind": "person",
       "house": "ludluck-pirate",
-      "dates": "Ship of Destiny–Fitz &…",
-      "epithet": "Prince Paragon…",
+      "epithet": "Prince Paragon Kennitsson",
       "aliases": [
         "Paragon Kennitsson"
       ],
@@ -791,19 +661,16 @@
       "major": true,
       "note": "Biological son of Kennit and Etta raised by Wintrow; sails aboard Paragon to Clerres in Assassin's Fate.",
       "at": [
-        899.8,
-        495
-      ],
-      "w": 145.9,
-      "h": 26
+        938.2,
+        882
+      ]
     },
     {
       "id": "vivacia",
       "name": "Vivacia",
       "kind": "artifact",
       "house": "vestrit-khuprus",
-      "dates": "Liveship–Fitz & Fool",
-      "epithet": "Vestrit Liveship /…",
+      "epithet": "Vestrit Liveship",
       "aliases": [
         "Bolt"
       ],
@@ -812,104 +679,69 @@
       "major": true,
       "note": "Wizardwood ship carved from a dragon cocoon (Bolt) and quickened by three Vestrit deaths; later reclaims dragonhood.",
       "at": [
-        813.6,
-        234.3
-      ],
-      "w": 144.5,
-      "h": 26
+        757.3,
+        272.4
+      ]
     },
     {
       "id": "paragon",
       "name": "Paragon",
       "kind": "artifact",
       "house": "ludluck-pirate",
-      "dates": "Liveship–Fitz & Fool",
       "epithet": "The Mad Ship",
       "era": "band-protags",
       "status": "canonical",
       "major": true,
       "note": "Twin-cocoon Ludluck liveship carved with Fitz's likeness by Amber (The Fool); absorbs Kennit's repressed pain before awakening as a dragon.",
       "at": [
-        728.1,
-        495
-      ],
-      "w": 129.5,
-      "h": 26
+        995.4,
+        424.8
+      ]
     },
     {
       "id": "tintaglia",
       "name": "Tintaglia",
       "kind": "animal",
       "house": "dragons-elderlings",
-      "dates": "Liveship–Fitz & Fool",
       "epithet": "Queen of Dragons",
       "era": "band-protags",
       "status": "canonical",
       "major": true,
       "note": "Last ancient blue dragon awakened in the Rain Wilds; rescues the sea serpents and mates with Icefyre.",
       "at": [
-        1146.5,
-        104
-      ],
-      "w": 127,
-      "h": 26
+        1183.2,
+        120
+      ]
     },
     {
       "id": "icefyre",
       "name": "Icefyre",
       "kind": "animal",
       "house": "dragons-elderlings",
-      "dates": "Tawny Man–Fitz & Fool",
       "epithet": "Black Dragon of Aslevjal",
       "era": "band-protags",
       "status": "canonical",
       "major": true,
       "note": "Frozen beneath Aslevjal glacier until freed by Fitz, Dutiful, and Tintaglia; restores true dragon breeding.",
       "at": [
-        1006,
-        104
-      ],
-      "w": 127,
-      "h": 26
+        1297.5,
+        120
+      ]
     },
     {
       "id": "thymara",
       "name": "Thymara",
       "kind": "person",
       "house": "dragons-elderlings",
-      "dates": "Rain Wilds–Fitz & Fool",
       "epithet": "Keeper of Sintara",
       "era": "band-protags",
       "status": "canonical",
       "major": true,
       "note": "Rain Wilds-born girl with dragon scales who guides the young dragons to Kelsingra and becomes a full Elderling.",
       "at": [
-        1276.4,
-        234.3
-      ],
-      "w": 145,
-      "h": 26
-    },
-    {
-      "id": "rapskal",
-      "name": "Rapskal",
-      "kind": "composite",
-      "house": "dragons-elderlings",
-      "dates": "Rain Wilds–Fitz & Fool",
-      "epithet": "Keeper of Heeby /…",
-      "aliases": [
-        "Tellator"
-      ],
-      "era": "band-protags",
-      "status": "canonical",
-      "major": false,
-      "note": "Dragon keeper whose mind merges with ancient Elderling Tellator via Kelsingra memory-stone.",
-      "at": [
-        1287,
-        104
-      ],
-      "w": 127,
-      "h": 26
+        1245.5,
+        882
+      ]
     }
   ],
   "unions": [
@@ -919,16 +751,17 @@
         "kettricken"
       ],
       "at": [
-        595.5,
-        690.5
+        194.6,
+        555.4
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "Royal…",
-      "label": "Royal marriage…",
+      "label": "Royal marriage",
       "children": [
         "dutiful"
-      ]
+      ],
+      "busY": 655.3
     },
     {
       "partners": [
@@ -936,16 +769,13 @@
         "kettricken"
       ],
       "at": [
-        463,
-        755.7
+        298.6,
+        555.4
       ],
       "kind": "secret",
       "certainty": "canonical",
       "dates": "Assassin's Quest",
-      "label": "Skill body-swap…",
-      "children": [
-        "dutiful"
-      ]
+      "label": "Skill body-swap"
     },
     {
       "partners": [
@@ -953,17 +783,17 @@
         "molly"
       ],
       "at": [
-        638.1,
-        755.7
+        439.3,
+        555.4
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "Farseer & Tawny…",
-      "label": "Lifelong bond (later…",
+      "label": "Lifelong bond",
       "children": [
-        "nettle",
         "bee"
-      ]
+      ],
+      "busY": 655.3
     },
     {
       "partners": [
@@ -971,16 +801,13 @@
         "molly"
       ],
       "at": [
-        815.6,
-        755.7
+        470.2,
+        501
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "Post-Farseer–Tawny Man",
-      "label": "Marriage while Fitz…",
-      "children": [
-        "swift"
-      ]
+      "label": "Marriage while Fitz"
     },
     {
       "partners": [
@@ -988,13 +815,13 @@
         "elliania"
       ],
       "at": [
-        820.9,
-        886
+        285.5,
+        773.1
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "Fool's Fate–",
-      "label": "Six Duchies–Outislands…"
+      "label": "Six Duchies–Outislands"
     },
     {
       "partners": [
@@ -1002,17 +829,17 @@
         "ronica"
       ],
       "at": [
-        796.8,
-        104
+        869.8,
+        120
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "Pre-Liveship–Ship of…",
-      "label": "Old Trader Vestrit…",
+      "label": "Old Trader Vestrit",
       "children": [
-        "althea",
-        "keffria"
-      ]
+        "althea"
+      ],
+      "busY": 187.2
     },
     {
       "partners": [
@@ -1020,18 +847,19 @@
         "kyle"
       ],
       "at": [
-        1047.7,
-        234.3
+        809.4,
+        424.8
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "Liveship Traders",
-      "label": "Bingtown–Chalced…",
+      "label": "Bingtown–Chalced",
       "children": [
         "wintrow",
         "malta",
         "selden"
-      ]
+      ],
+      "busY": 492
     },
     {
       "partners": [
@@ -1039,8 +867,8 @@
         "brashen"
       ],
       "at": [
-        573.8,
-        234.3
+        927.1,
+        272.4
       ],
       "kind": "marriage",
       "certainty": "canonical",
@@ -1053,16 +881,17 @@
         "reyn"
       ],
       "at": [
-        719.5,
-        364.7
+        811.6,
+        577.2
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "Ship of Destiny–",
-      "label": "First restored…",
+      "label": "First restored",
       "children": [
         "phron"
-      ]
+      ],
+      "busY": 721.1
     },
     {
       "partners": [
@@ -1070,8 +899,8 @@
         "etta"
       ],
       "at": [
-        1165.6,
-        364.7
+        803.8,
+        729.6
       ],
       "kind": "liaison",
       "certainty": "canonical",
@@ -1079,21 +908,8 @@
       "label": "Pirate King & Queen",
       "children": [
         "kennitsson"
-      ]
-    },
-    {
-      "partners": [
-        "wintrow",
-        "etta"
       ],
-      "at": [
-        974.4,
-        364.7
-      ],
-      "kind": "liaison",
-      "certainty": "canonical",
-      "dates": "Ship of Destiny–",
-      "label": "Co-rulers of Pirate…"
+      "busY": 796.8
     },
     {
       "partners": [
@@ -1101,13 +917,13 @@
         "icefyre"
       ],
       "at": [
-        1076.3,
-        104
+        1235.2,
+        120
       ],
       "kind": "breeding",
       "certainty": "canonical",
       "dates": "Fool's Fate–",
-      "label": "Dragon species…"
+      "label": "Dragon species"
     }
   ],
   "edges": [
@@ -1141,7 +957,17 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father (by Constance)",
-      "note": "Second prince."
+      "note": "Second prince.",
+      "via": [
+        [
+          252.7,
+          258.5
+        ],
+        [
+          138.7,
+          258.5
+        ]
+      ]
     },
     {
       "from": "shrewd",
@@ -1157,7 +983,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "biological father",
-      "note": "FitzVigilant."
+      "note": "FitzVigilant.",
+      "curve": 78
     },
     {
       "from": "chade",
@@ -1165,31 +992,26 @@
       "kind": "secret-parent",
       "certainty": "canonical",
       "label": "secret biological father",
-      "note": "Concealed until Fitz & Fool."
-    },
-    {
-      "from": "chade",
-      "to": "fitz",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "assassin & spymaster…",
-      "note": "Trained Fitz in secret rooms of Buckkeep."
+      "note": "Concealed until Fitz & Fool.",
+      "curve": -22
     },
     {
       "from": "chivalry",
       "to": "fitz",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "biological father (by…",
-      "note": "Chivalry abdicated upon learning of Fitz."
+      "label": "biological father",
+      "note": "Chivalry abdicated upon learning of Fitz.",
+      "curve": 102
     },
     {
       "from": "patience",
       "to": "fitz",
       "kind": "adoptive",
       "certainty": "canonical",
-      "label": "stepmother / adoptive…",
-      "note": "Chivalry's widow who educated and loved Fitz."
+      "label": "stepmother / adoptive",
+      "note": "Chivalry's widow who educated and loved Fitz.",
+      "curve": 56
     },
     {
       "from": "burrich",
@@ -1197,67 +1019,95 @@
       "kind": "foster",
       "certainty": "canonical",
       "label": "foster-father",
-      "note": "Raised Fitz from age six in Buckkeep stables.",
-      "curve": 56.8
+      "note": "Raised Fitz from age six in Buckkeep stables."
     },
     {
       "from": "verity",
       "to": "fitz",
       "kind": "possession",
       "certainty": "canonical",
-      "label": "Skill body-swap to sire…",
+      "label": "Skill body-swap to sire",
       "note": "Verity traded minds with Fitz so Kettricken could conceive an heir before Verity became stone.",
-      "curve": -47.3
-    },
-    {
-      "from": "fitz",
-      "to": "dutiful",
-      "kind": "secret-parent",
-      "certainty": "canonical",
-      "label": "genetic biological…",
-      "note": "Explains Dutiful's strong Wit inheritance."
-    },
-    {
-      "from": "fitz",
-      "to": "nettle",
-      "kind": "secret-parent",
-      "certainty": "canonical",
-      "label": "biological father",
-      "note": "Concealed for 15+ years to protect Nettle from court."
+      "curve": -38
     },
     {
       "from": "burrich",
       "to": "nettle",
       "kind": "foster",
       "certainty": "canonical",
-      "label": "believed father…",
-      "note": "Nettle grew up believing Burrich was her biological father."
+      "label": "believed father",
+      "note": "Nettle grew up believing Burrich was her biological father.",
+      "via": [
+        [
+          437,
+          417.6
+        ],
+        [
+          566.5,
+          417.6
+        ],
+        [
+          566.5,
+          911
+        ],
+        [
+          176.3,
+          911
+        ]
+      ]
     },
     {
       "from": "fool",
       "to": "bee",
       "kind": "creation",
       "certainty": "canonical",
-      "label": "third magical parent…",
-      "note": "When Fitz restored Beloved from death, their essences fused; Bee inherits Beloved's White Prophet blood."
+      "label": "third magical parent",
+      "note": "When Fitz restored Beloved from death, their essences fused; Bee inherits Beloved's White Prophet blood.",
+      "curve": 0
     },
     {
       "from": "verity",
       "to": "verity-dragon",
       "kind": "composite",
       "certainty": "canonical",
-      "label": "poured memory & soul…",
+      "label": "poured memory & soul",
       "note": "Awoke the Elderling stone dragons to crush the Red Ships.",
-      "curve": 27.2
+      "via": [
+        [
+          138.7,
+          66
+        ],
+        [
+          1245.6,
+          66
+        ]
+      ]
     },
     {
       "from": "fitz",
       "to": "wolf-west",
       "kind": "composite",
       "certainty": "canonical",
-      "label": "fused into stone…",
+      "label": "fused into stone",
       "note": "Carved by Fitz at The Quarry as Silver-worms killed him.",
-      "curve": -26
+      "via": [
+        [
+          369,
+          526.4
+        ],
+        [
+          572.5,
+          526.4
+        ],
+        [
+          572.5,
+          911
+        ],
+        [
+          327.3,
+          911
+        ]
+      ]
     },
     {
       "from": "fool",
@@ -1266,7 +1116,7 @@
       "certainty": "canonical",
       "label": "joined Fitz in stone",
       "note": "Beloved entered the Wolf beside Fitz.",
-      "curve": 84
+      "curve": 22
     },
     {
       "from": "nighteyes",
@@ -1275,31 +1125,7 @@
       "certainty": "canonical",
       "label": "third soul of the Wolf",
       "note": "Nighteyes's lingering spirit completed the triad.",
-      "curve": -84
-    },
-    {
-      "from": "ephron-vestrit",
-      "to": "vivacia",
-      "kind": "creation",
-      "certainty": "canonical",
-      "label": "3rd-generation death…",
-      "note": "Liveship awakens on third family death aboard."
-    },
-    {
-      "from": "kennit",
-      "to": "paragon",
-      "kind": "creation",
-      "certainty": "canonical",
-      "label": "Ludluck blood-bond &…",
-      "note": "Paragon absorbed Kennit's memories of Igrot's abuse."
-    },
-    {
-      "from": "fool",
-      "to": "paragon",
-      "kind": "creation",
-      "certainty": "canonical",
-      "label": "as Amber, re-carved…",
-      "note": "Links Liveship Traders directly to Farseer."
+      "curve": -56
     },
     {
       "from": "wintrow",
@@ -1307,7 +1133,8 @@
       "kind": "foster",
       "certainty": "canonical",
       "label": "stepfather / guardian",
-      "note": "Raised Kennitsson beside Etta."
+      "note": "Raised Kennitsson beside Etta.",
+      "curve": 38
     },
     {
       "from": "tintaglia",
@@ -1315,7 +1142,25 @@
       "kind": "creation",
       "certainty": "canonical",
       "label": "Elderling transformation",
-      "note": "Dragon silver and proximity transform Malta and Reyn."
+      "note": "Dragon silver and proximity transform Malta and Reyn.",
+      "via": [
+        [
+          1183.2,
+          91
+        ],
+        [
+          656,
+          91
+        ],
+        [
+          656,
+          548.2
+        ],
+        [
+          751.4,
+          548.2
+        ]
+      ]
     },
     {
       "from": "tintaglia",
@@ -1323,16 +1168,88 @@
       "kind": "creation",
       "certainty": "canonical",
       "label": "Elderling awakening",
-      "note": "Part of the reborn Kelsingra generation."
+      "note": "Part of the reborn Kelsingra generation.",
+      "curve": 56
+    },
+    {
+      "from": "ephron-vestrit",
+      "to": "vivacia",
+      "kind": "composite",
+      "label": "Three-generation liveship awakening",
+      "curve": 0
+    },
+    {
+      "from": "kennit",
+      "to": "paragon",
+      "kind": "composite",
+      "label": "Ludluck liveship memory bond",
+      "via": [
+        [
+          744.4,
+          700.6
+        ],
+        [
+          811.6,
+          700.6
+        ],
+        [
+          811.6,
+          453.8
+        ],
+        [
+          995.4,
+          453.8
+        ]
+      ]
+    },
+    {
+      "from": "kettricken",
+      "to": "dutiful",
+      "kind": "secret-parent",
+      "certainty": "canonical",
+      "label": "Skill body-swap",
+      "curve": 22
+    },
+    {
+      "from": "fitz",
+      "to": "nettle",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Lifelong bond",
+      "via": [
+        [
+          369,
+          584.4
+        ],
+        [
+          32,
+          584.4
+        ],
+        [
+          32,
+          853
+        ],
+        [
+          176.3,
+          853
+        ]
+      ]
+    },
+    {
+      "from": "molly",
+      "to": "swift",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Marriage while Fitz",
+      "curve": -38
+    },
+    {
+      "from": "ephron-vestrit",
+      "to": "keffria",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Old Trader Vestrit",
+      "curve": -56
     }
-  ],
-  "note": "Robin Hobb's 16-novel Realm of the Elderlings boasts arguably the most intricate and metaphysically inventive genealogy in modern fantasy. Bloodlines govern magic (Farseer Skill, Old Blood Wit, Trader liveship-quickening, Rain Wild Elderling transformation, White Prophet lineage), yet Hobb repeatedly subverts biological paternity: Prince Dutiful is conceived by Verity's consciousness inhabiting Fitz's physical body…",
-  "sources": [
-    "https://robinhobbelderlings.fandom.com/wiki/House_Farseer",
-    "https://robinhobbelderlings.fandom.com/wiki/FitzChivalry_Farseer",
-    "https://robinhobbelderlings.fandom.com/wiki/Bee_Farseer",
-    "https://robinhobbelderlings.fandom.com/wiki/Vestrit_Family",
-    "https://robinhobbelderlings.fandom.com/wiki/Paragon_Kennitsson",
-    "https://www.theplenty.net/wiki/index.php?title=Farseer_family_tree"
   ]
 }

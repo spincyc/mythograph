@@ -1,9 +1,18 @@
 {
   "chart": "genealogy",
   "cartouche": [
-    240,
-    42
+    256,
+    36
   ],
+  "sources": [
+    "https://awoiaf.westeros.org/index.php/House_Targaryen",
+    "https://awoiaf.westeros.org/index.php/House_Blackfyre",
+    "https://awoiaf.westeros.org/index.php/House_Stark",
+    "https://awoiaf.westeros.org/index.php/House_Lannister",
+    "https://awoiaf.westeros.org/index.php/House_Baratheon",
+    "https://awoiaf.westeros.org/index.php/Jon_Snow/Theories"
+  ],
+  "note": "Dynastic genealogy IS the primary plot engine of A Song of Ice and Fire and Tales of Dunk and Egg. Wars erupt over illegitimacy, sibling incest, legitimized royal bastards (the Blackfyre schism), and contested succession claims. Critically, a faithful book-canon graph must distinguish established canon from false official paternity (Joffrey/Myrcella/Tommen attributed to Robert Baratheon), strongly inferred but…",
   "houses": [
     {
       "id": "targaryen",
@@ -44,76 +53,34 @@
   ],
   "bands": [
     {
-      "id": "gen-1",
-      "label": "Tier 1",
+      "id": "targaryen-blackfyre",
+      "label": "House Targaryen & Blackfyre · Aegon IV to Daenerys",
       "left": 24,
-      "right": 1376,
-      "top": 76,
-      "bottom": 148,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-2",
-      "label": "Tier 2",
-      "left": 24,
-      "right": 1376,
-      "top": 171.7,
-      "bottom": 259.7,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-3",
-      "label": "Tier 3",
-      "left": 24,
-      "right": 1376,
-      "top": 283.4,
-      "bottom": 371.4,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-4",
-      "label": "Tier 4",
-      "left": 24,
-      "right": 1376,
-      "top": 395.1,
-      "bottom": 483.1,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-5",
-      "label": "Tier 5",
-      "left": 24,
-      "right": 1376,
-      "top": 506.9,
-      "bottom": 594.9,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-6",
-      "label": "Tier 6",
-      "left": 24,
-      "right": 1376,
-      "top": 618.6,
-      "bottom": 706.6,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-7",
-      "label": "Tier 7",
-      "left": 24,
-      "right": 1376,
-      "top": 730.3,
-      "bottom": 818.3,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-8",
-      "label": "Tier 8",
-      "left": 24,
-      "right": 1376,
-      "top": 842,
+      "right": 600,
+      "top": 72,
       "bottom": 912,
-      "kind": "generation"
+      "kind": "house",
+      "tint": "#9c2a36"
+    },
+    {
+      "id": "stark-tully",
+      "label": "House Stark & Tully · Winterfell & Tower of Joy",
+      "left": 622,
+      "right": 988,
+      "top": 72,
+      "bottom": 912,
+      "kind": "house",
+      "tint": "#3b5b7a"
+    },
+    {
+      "id": "baratheon-lannister",
+      "label": "Baratheon & Lannister · False-Paternity Crisis",
+      "left": 1010,
+      "right": 1376,
+      "top": 72,
+      "bottom": 912,
+      "kind": "house",
+      "tint": "#b07b18"
     }
   ],
   "nodes": [
@@ -129,11 +96,9 @@
       "major": true,
       "note": "Legitimized all his noble bastards on his deathbed, igniting five Blackfyre Rebellions.",
       "at": [
-        483.8,
-        104
-      ],
-      "w": 101.9,
-      "h": 26
+        312,
+        120
+      ]
     },
     {
       "id": "daeron-ii",
@@ -147,11 +112,9 @@
       "major": true,
       "note": "Brought Dorne peacefully into the Seven Kingdoms via marriage; defeated Daemon Blackfyre.",
       "at": [
-        213.4,
-        215.7
-      ],
-      "w": 109,
-      "h": 26
+        100.6,
+        228.9
+      ]
     },
     {
       "id": "daemon-i",
@@ -168,19 +131,17 @@
       "major": true,
       "note": "Great Bastard gifted the sword Blackfyre; slain by Bloodraven's arrows at Redgrass Field.",
       "at": [
-        653.1,
-        215.7
-      ],
-      "w": 111.1,
-      "h": 26
+        248.5,
+        228.9
+      ]
     },
     {
       "id": "daemon-ii",
-      "name": "John the Fiddler (Daemon II…",
+      "name": "John the Fiddler",
       "kind": "person",
       "house": "blackfyre",
       "dates": "189–c. 219 AC",
-      "epithet": "The Second Blackfyre…",
+      "epithet": "Second Blackfyre Pretender",
       "aliases": [
         "Daemon II Blackfyre"
       ],
@@ -189,11 +150,9 @@
       "major": false,
       "note": "Led the aborted Second Blackfyre Rebellion at Whitewalls in The Mystery Knight.",
       "at": [
-        485.6,
-        327.4
-      ],
-      "w": 127,
-      "h": 26
+        462.6,
+        337.7
+      ]
     },
     {
       "id": "bittersteel",
@@ -207,18 +166,16 @@
       "major": true,
       "note": "Great Bastard of Aegon IV; founded the Golden Company in exile to keep the Blackfyre cause alive.",
       "at": [
-        346.4,
-        215.7
-      ],
-      "w": 89,
-      "h": 26
+        386,
+        228.9
+      ]
     },
     {
       "id": "bloodraven",
-      "name": "Brynden Rivers (Bloodraven)",
+      "name": "Brynden Rivers",
       "kind": "person",
       "house": "blackfyre",
-      "dates": "175 AC–",
+      "dates": "175 AC",
       "epithet": "The Three-Eyed Crow",
       "aliases": [
         "Lord Bloodraven"
@@ -228,11 +185,9 @@
       "major": true,
       "note": "Great Bastard, Hand of the King, Lord Commander of the Night's Watch, now greenseer mentoring Bran Stark.",
       "at": [
-        494.3,
-        215.7
-      ],
-      "w": 138.7,
-      "h": 26
+        522.9,
+        228.9
+      ]
     },
     {
       "id": "baelor-breakspear",
@@ -249,11 +204,9 @@
       "major": false,
       "note": "Beloved heir of Daeron II; accidentally slain by brother Maekar defending Ser Duncan at Ashford Meadow.",
       "at": [
-        325.4,
-        327.4
-      ],
-      "w": 125.3,
-      "h": 26
+        150,
+        337.7
+      ]
     },
     {
       "id": "maekar",
@@ -267,11 +220,9 @@
       "major": true,
       "note": "Fourth son of Daeron II; father of Daeron, Aerion Brightflame, Maester Aemon, and Egg.",
       "at": [
-        178.8,
-        327.4
-      ],
-      "w": 100,
-      "h": 26
+        300.5,
+        337.7
+      ]
     },
     {
       "id": "aerion",
@@ -288,11 +239,9 @@
       "major": false,
       "note": "Cruel prince who drank wildfire believing he would turn into a dragon.",
       "at": [
-        888.6,
-        439.1
-      ],
-      "w": 91.5,
-      "h": 26
+        147.1,
+        446.6
+      ]
     },
     {
       "id": "aemon",
@@ -309,11 +258,9 @@
       "major": true,
       "note": "Refused the Iron Throne so his younger brother Egg could rule; served the Night's Watch until age 102.",
       "at": [
-        586.7,
-        439.1
-      ],
-      "w": 130,
-      "h": 26
+        457.1,
+        446.6
+      ]
     },
     {
       "id": "egg",
@@ -330,32 +277,9 @@
       "major": true,
       "note": "Squire to Ser Duncan the Tall; crowned after the Great Council of 233 AC; perished in the Tragedy at Summerhall.",
       "at": [
-        747.3,
-        439.1
-      ],
-      "w": 123.1,
-      "h": 26
-    },
-    {
-      "id": "dunk",
-      "name": "Ser Duncan the Tall",
-      "kind": "person",
-      "house": "martell-other",
-      "dates": "c. 192–259 AC",
-      "epithet": "Lord Commander of the…",
-      "aliases": [
-        "Dunk"
-      ],
-      "era": "band-conquest",
-      "status": "canonical",
-      "major": true,
-      "note": "Hedge knight from Flea Bottom who rose to Lord Commander and died at Summerhall; ancestor of Brienne of Tarth.",
-      "at": [
-        954.1,
-        104
-      ],
-      "w": 138.2,
-      "h": 26
+        292.1,
+        446.6
+      ]
     },
     {
       "id": "rhaelle",
@@ -369,11 +293,9 @@
       "major": false,
       "note": "Daughter of Aegon V wed to Ormund Baratheon; grandmother of Robert, Stannis, and Renly (basis of Robert's royal claim).",
       "at": [
-        801.8,
-        550.9
-      ],
-      "w": 136.1,
-      "h": 26
+        1099.1,
+        120
+      ]
     },
     {
       "id": "jaehaerys-ii",
@@ -387,11 +309,9 @@
       "major": false,
       "note": "Wed his sister Shaera; oversaw the War of the Ninepenny Kings (Fifth Blackfyre Rebellion).",
       "at": [
-        643,
-        550.9
-      ],
-      "w": 113.5,
-      "h": 26
+        312,
+        555.4
+      ]
     },
     {
       "id": "aerys-ii",
@@ -405,11 +325,9 @@
       "major": true,
       "note": "Last Targaryen king; wed sister Rhaella; executed Rickard and Brandon Stark; slain by Jaime Lannister.",
       "at": [
-        582.3,
-        662.6
-      ],
-      "w": 101.2,
-      "h": 26
+        245.1,
+        664.3
+      ]
     },
     {
       "id": "rhaella",
@@ -423,11 +341,9 @@
       "major": false,
       "note": "Sister-wife of Aerys II; died giving birth to Daenerys on Dragonstone during a great storm.",
       "at": [
-        718.9,
-        662.6
-      ],
-      "w": 104.2,
-      "h": 26
+        377.7,
+        664.3
+      ]
     },
     {
       "id": "rhaegar",
@@ -444,11 +360,9 @@
       "major": true,
       "note": "Born during the Tragedy at Summerhall; wed Elia Martell; abducted/eloped with Lyanna Stark; slain by Robert on the Trident.",
       "at": [
-        165.2,
-        774.3
-      ],
-      "w": 110.4,
-      "h": 26
+        97.2,
+        773.1
+      ]
     },
     {
       "id": "elia",
@@ -462,11 +376,9 @@
       "major": false,
       "note": "Sister of Doran and Oberyn Martell; murdered with her children by Gregor Clegane in the Sack of King's Landing.",
       "at": [
-        295,
-        774.3
-      ],
-      "w": 113,
-      "h": 26
+        239.4,
+        773.1
+      ]
     },
     {
       "id": "viserys",
@@ -480,18 +392,16 @@
       "major": false,
       "note": "Crowned with molten gold by Khal Drogo in Vaes Dothrak.",
       "at": [
-        677.6,
-        774.3
-      ],
-      "w": 109.8,
-      "h": 26
+        384.8,
+        773.1
+      ]
     },
     {
       "id": "daenerys",
       "name": "Daenerys Targaryen",
       "kind": "person",
       "house": "targaryen",
-      "dates": "284 AC–",
+      "dates": "284 AC",
       "epithet": "Mother of Dragons",
       "aliases": [
         "Dany",
@@ -503,19 +413,17 @@
       "major": true,
       "note": "Hatched three dragons in the Red Waste; conquered Slaver's Bay; heir of the Targaryen dynasty.",
       "at": [
-        552.6,
-        774.3
-      ],
-      "w": 104.1,
-      "h": 26
+        527.6,
+        773.1
+      ]
     },
     {
       "id": "young-griff",
       "name": "Aegon Targaryen",
       "kind": "person",
       "house": "targaryen",
-      "dates": "281/282 AC–",
-      "epithet": "Young Griff (Aegon VI…",
+      "dates": "281/282 AC",
+      "epithet": "Young Griff",
       "aliases": [
         "Young Griff",
         "fAegon"
@@ -525,11 +433,9 @@
       "major": true,
       "note": "Claimed by Varys and Jon Connington to be Rhaegar & Elia's swapped infant; widely suspected by readers to be a female-line Blackfyre pretender.",
       "at": [
-        299.7,
-        886
-      ],
-      "w": 129.1,
-      "h": 26
+        312.1,
+        882
+      ]
     },
     {
       "id": "rickard-stark",
@@ -543,37 +449,31 @@
       "major": false,
       "note": "Burned alive by Aerys II, triggering Robert's Rebellion.",
       "at": [
-        628.5,
-        104
-      ],
-      "w": 119.6,
-      "h": 26
+        805.1,
+        120
+      ]
     },
     {
       "id": "lyanna",
       "name": "Lyanna Stark",
       "kind": "person",
       "house": "stark",
-      "dates": "266–283 AC",
       "epithet": "Queen of Love and Beauty",
       "era": "band-rebellion",
       "status": "canonical",
       "major": true,
       "note": "Betrothed to Robert Baratheon; vanished with Rhaegar and died in a 'bed of blood' at the Tower of Joy extracting a promise from Eddard.",
       "at": [
-        426,
-        774.3
-      ],
-      "w": 113,
-      "h": 26
+        805.1,
+        247
+      ]
     },
     {
       "id": "eddard",
       "name": "Eddard Stark",
       "kind": "person",
       "house": "stark",
-      "dates": "263–298 AC",
-      "epithet": "Lord of Winterfell &…",
+      "epithet": "Lord of Winterfell",
       "aliases": [
         "Ned Stark"
       ],
@@ -582,37 +482,31 @@
       "major": true,
       "note": "Wed Catelyn Tully; raised Jon Snow as his own bastard; executed by Joffrey after uncovering Cersei's incest.",
       "at": [
-        1099.4,
-        215.7
-      ],
-      "w": 122.1,
-      "h": 26
+        750.7,
+        374
+      ]
     },
     {
       "id": "benjen",
       "name": "Benjen Stark",
       "kind": "person",
       "house": "stark",
-      "dates": "c. 267–",
-      "epithet": "First Ranger of the…",
+      "epithet": "First Ranger of the Night's Watch",
       "era": "band-five-kings",
       "status": "canonical",
       "major": false,
       "note": "Youngest son of Rickard; vanished beyond the Wall in 298 AC.",
       "at": [
-        796.1,
-        215.7
-      ],
-      "w": 106.7,
-      "h": 26
+        805,
+        501
+      ]
     },
     {
       "id": "catelyn",
       "name": "Catelyn Stark",
       "kind": "person",
       "house": "stark",
-      "dates": "264–299 AC",
-      "epithet": "Lady of Winterfell /…",
+      "epithet": "Lady of Winterfell",
       "aliases": [
         "Catelyn Tully",
         "Lady Stoneheart"
@@ -622,18 +516,15 @@
       "major": true,
       "note": "Murdered at the Red Wedding and resurrected by Beric Dondarrion as the vengeful Lady Stoneheart.",
       "at": [
-        943.9,
-        215.7
-      ],
-      "w": 121,
-      "h": 26
+        857.9,
+        374
+      ]
     },
     {
       "id": "robb",
       "name": "Robb Stark",
       "kind": "person",
       "house": "stark",
-      "dates": "283–299 AC",
       "epithet": "King in the North",
       "aliases": [
         "The Young Wolf"
@@ -643,18 +534,15 @@
       "major": true,
       "note": "Undefeated in battle; betrayed and slain by Walder Frey and Roose Bolton at the Red Wedding.",
       "at": [
-        1142.7,
-        327.4
-      ],
-      "w": 110.6,
-      "h": 26
+        902.4,
+        628
+      ]
     },
     {
       "id": "sansa",
       "name": "Sansa Stark",
       "kind": "person",
       "house": "stark",
-      "dates": "286 AC–",
       "epithet": "Alayne Stone",
       "aliases": [
         "Alayne Stone"
@@ -664,18 +552,15 @@
       "major": true,
       "note": "Hostage in King's Landing wed to Tyrion; smuggled to the Eyrie by Petyr Baelish.",
       "at": [
-        627.9,
-        327.4
-      ],
-      "w": 89.6,
-      "h": 26
+        693,
+        755
+      ]
     },
     {
       "id": "arya",
       "name": "Arya Stark",
       "kind": "person",
       "house": "stark",
-      "dates": "289 AC–",
       "epithet": "No One",
       "aliases": [
         "Arry",
@@ -687,18 +572,15 @@
       "major": true,
       "note": "Fled King's Landing across the Riverlands to train with the Faceless Men in Braavos.",
       "at": [
-        882.4,
-        327.4
-      ],
-      "w": 76,
-      "h": 26
+        805,
+        755
+      ]
     },
     {
       "id": "bran",
       "name": "Bran Stark",
       "kind": "person",
       "house": "stark",
-      "dates": "290 AC–",
       "epithet": "The Winged Wolf",
       "aliases": [
         "Brandon Stark"
@@ -708,37 +590,31 @@
       "major": true,
       "note": "Crippled by Jaime Lannister; travels beyond the Wall to become Bloodraven's greenseer apprentice.",
       "at": [
-        1003.9,
-        327.4
-      ],
-      "w": 99,
-      "h": 26
+        917,
+        755
+      ]
     },
     {
       "id": "rickon",
       "name": "Rickon Stark",
       "kind": "person",
       "house": "stark",
-      "dates": "295 AC–",
       "epithet": "Youngest Stark",
       "era": "band-heirs",
       "status": "canonical",
       "major": false,
       "note": "Fled Winterfell with Osha and Shaggydog toward Skagos.",
       "at": [
-        1279.6,
-        327.4
-      ],
-      "w": 95.2,
-      "h": 26
+        805,
+        882
+      ]
     },
     {
       "id": "jon-snow",
       "name": "Jon Snow",
       "kind": "person",
       "house": "stark",
-      "dates": "283 AC–",
-      "epithet": "998th Lord Commander…",
+      "epithet": "998th Lord Commander of the Night's Watch",
       "aliases": [
         "Lord Snow"
       ],
@@ -747,11 +623,9 @@
       "major": true,
       "note": "Officially Eddard's bastard; overwhelmingly inferred in book canon to be the son of Rhaegar Targaryen and Lyanna Stark (unconfirmed on page through ADWD).",
       "at": [
-        458.6,
-        886
-      ],
-      "w": 120.6,
-      "h": 26
+        749,
+        628
+      ]
     },
     {
       "id": "tywin",
@@ -759,24 +633,21 @@
       "kind": "person",
       "house": "lannister",
       "dates": "242–300 AC",
-      "epithet": "Lord of Casterly Rock…",
+      "epithet": "Lord of Casterly Rock & Hand",
       "era": "band-rebellion",
       "status": "canonical",
       "major": true,
       "note": "Architect of Lannister dominance and the Red Wedding; slain by his son Tyrion.",
       "at": [
-        786.7,
-        104
-      ],
-      "w": 128.7,
-      "h": 26
+        1280.5,
+        120
+      ]
     },
     {
       "id": "jaime",
       "name": "Jaime Lannister",
       "kind": "person",
       "house": "lannister",
-      "dates": "266 AC–",
       "epithet": "The Kingslayer",
       "aliases": [
         "Lord Commander of the…"
@@ -786,36 +657,31 @@
       "major": true,
       "note": "Twin and secret lover of Cersei; biological father of Joffrey, Myrcella, and Tommen.",
       "at": [
-        798.1,
-        774.3
-      ],
-      "w": 95.2,
-      "h": 26
+        1131.7,
+        446.6
+      ]
     },
     {
       "id": "cersei",
       "name": "Cersei Lannister",
       "kind": "person",
       "house": "lannister",
-      "dates": "266 AC–",
       "epithet": "Queen Regent",
       "era": "band-five-kings",
       "status": "canonical",
       "major": true,
       "note": "Wed Robert Baratheon while bearing three children by her twin brother Jaime.",
       "at": [
-        909.6,
-        774.3
-      ],
-      "w": 91.6,
-      "h": 26
+        1253.8,
+        446.6
+      ]
     },
     {
       "id": "tyrion",
       "name": "Tyrion Lannister",
       "kind": "person",
       "house": "lannister",
-      "dates": "273 AC–",
+      "dates": "273 AC",
       "epithet": "The Imp / Halfman",
       "aliases": [
         "Hugor Hill",
@@ -826,11 +692,9 @@
       "major": true,
       "note": "Acting Hand during the Battle of the Blackwater; framed for Joffrey's murder; kills Tywin and flees to Essos.",
       "at": [
-        758.6,
-        327.4
-      ],
-      "w": 103.7,
-      "h": 26
+        1114.3,
+        228.9
+      ]
     },
     {
       "id": "steffon",
@@ -844,173 +708,129 @@
       "major": false,
       "note": "Son of Ormund Baratheon and Rhaelle Targaryen; drowned in Shipbreaker Bay.",
       "at": [
-        864.7,
-        662.6
-      ],
-      "w": 119.3,
-      "h": 26
+        1262.6,
+        228.9
+      ]
     },
     {
       "id": "robert",
       "name": "Robert Baratheon",
       "kind": "person",
       "house": "baratheon",
-      "dates": "262–298 AC",
-      "epithet": "King Robert I (The…",
+      "epithet": "King Robert I (The Usurper)",
       "era": "band-five-kings",
       "status": "canonical",
       "major": true,
       "note": "Won the Iron Throne via rebellion and his grandmother Rhaelle's Targaryen blood; sired ~16 bastards but zero legitimate children by Cersei.",
       "at": [
-        1029.9,
-        774.3
-      ],
-      "w": 113,
-      "h": 26
+        1193.1,
+        555.4
+      ]
     },
     {
       "id": "stannis",
       "name": "Stannis Baratheon",
       "kind": "person",
       "house": "baratheon",
-      "dates": "264 AC–",
       "epithet": "Lord of Dragonstone",
       "era": "band-five-kings",
       "status": "canonical",
       "major": true,
       "note": "Rightful Baratheon heir upon uncovering Cersei's incest; sails north to save the Night's Watch.",
       "at": [
-        1159.7,
-        774.3
-      ],
-      "w": 110.5,
-      "h": 26
+        1132.8,
+        337.7
+      ]
     },
     {
       "id": "renly",
       "name": "Renly Baratheon",
       "kind": "person",
       "house": "baratheon",
-      "dates": "277–299 AC",
       "epithet": "Lord of Storm's End",
       "era": "band-five-kings",
       "status": "canonical",
       "major": false,
       "note": "Claimed the throne backed by Highgarden; slain by Melisandre's shadow-assassin.",
       "at": [
-        1289.5,
-        774.3
-      ],
-      "w": 113,
-      "h": 26
+        1262.2,
+        337.7
+      ]
     },
     {
       "id": "joffrey",
       "name": "Joffrey Baratheon",
       "kind": "person",
       "house": "lannister",
-      "dates": "286–300 AC",
       "epithet": "King Joffrey I",
       "era": "band-heirs",
       "status": "canonical",
       "major": true,
       "note": "Legally Robert's eldest son, biologically Jaime and Cersei's incestuous child; poisoned at the Purple Wedding.",
       "at": [
-        603.6,
-        886
-      ],
-      "w": 101.5,
-      "h": 26
+        1137.1,
+        773.1
+      ]
     },
     {
       "id": "myrcella",
       "name": "Myrcella Baratheon",
       "kind": "person",
       "house": "lannister",
-      "dates": "290 AC–",
-      "epithet": "Princess Betrothed to…",
+      "epithet": "Princess Betrothed to Dorne",
       "era": "band-heirs",
       "status": "canonical",
       "major": false,
       "note": "Biologically Jaime and Cersei's daughter; maimed during Arianne Martell's Queenmaker plot.",
       "at": [
-        747.2,
-        886
-      ],
-      "w": 117.6,
-      "h": 26
+        1127.7,
+        664.3
+      ]
     },
     {
       "id": "tommen",
       "name": "Tommen Baratheon",
       "kind": "person",
       "house": "lannister",
-      "dates": "291 AC–",
       "epithet": "King Tommen I",
       "era": "band-heirs",
       "status": "canonical",
       "major": false,
       "note": "Biologically Jaime and Cersei's youngest child; boy-king wed to Margaery Tyrell.",
       "at": [
-        886.2,
-        886
-      ],
-      "w": 92.5,
-      "h": 26
+        1264,
+        664.3
+      ]
     },
     {
       "id": "gendry",
       "name": "Gendry",
       "kind": "person",
       "house": "baratheon",
-      "dates": "284 AC–",
       "epithet": "Bull-helmed Smith",
       "era": "band-heirs",
       "status": "canonical",
       "major": false,
       "note": "Unacknowledged bastard of Robert Baratheon whose black hair and blue eyes exposed Cersei's lie to Jon Arryn and Ned Stark.",
       "at": [
-        1168.3,
-        886
-      ],
-      "w": 105.1,
-      "h": 26
+        1261.1,
+        773.1
+      ]
     },
     {
       "id": "edric-storm",
       "name": "Edric Storm",
       "kind": "person",
       "house": "baratheon",
-      "dates": "287 AC–",
-      "epithet": "Acknowledged Royal…",
+      "epithet": "Acknowledged Royal Bastard",
       "era": "band-heirs",
       "status": "canonical",
       "major": false,
       "note": "Robert's noble-born bastard by Delena Florent; smuggled to Lys by Davos Seaworth.",
       "at": [
-        1024.1,
-        886
-      ],
-      "w": 115.3,
-      "h": 26
-    },
-    {
-      "id": "brienne",
-      "name": "Brienne of Tarth",
-      "kind": "person",
-      "house": "martell-other",
-      "dates": "280 AC–",
-      "epithet": "The Maid of Tarth",
-      "era": "band-five-kings",
-      "status": "canonical",
-      "major": true,
-      "note": "Confirmed by George R. R. Martin as a direct descendant of Ser Duncan the Tall (she repaints her shield with Dunk's elm-and-shooting-star sigil found in Tarth's armory).",
-      "at": [
-        1245.8,
-        215.7
-      ],
-      "w": 102.6,
-      "h": 26
+        1193.1,
+        882
+      ]
     }
   ],
   "unions": [
@@ -1020,8 +840,8 @@
         "rhaella"
       ],
       "at": [
-        650.6,
-        662.6
+        310.8,
+        664.3
       ],
       "kind": "incest",
       "certainty": "canonical",
@@ -1031,7 +851,8 @@
         "rhaegar",
         "viserys",
         "daenerys"
-      ]
+      ],
+      "busY": 709.7
     },
     {
       "partners": [
@@ -1039,33 +860,17 @@
         "elia"
       ],
       "at": [
-        230.1,
-        774.3
+        167.4,
+        773.1
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "280–283 AC",
-      "label": "Targaryen–Martell…",
+      "label": "Targaryen–Martell",
       "children": [
         "young-griff"
-      ]
-    },
-    {
-      "partners": [
-        "rhaegar",
-        "lyanna"
       ],
-      "at": [
-        295.6,
-        774.3
-      ],
-      "kind": "secret",
-      "certainty": "canonical",
-      "dates": "282–283 AC",
-      "label": "Tower of Joy secret…",
-      "children": [
-        "jon-snow"
-      ]
+      "busY": 818.6
     },
     {
       "partners": [
@@ -1073,20 +878,13 @@
         "catelyn"
       ],
       "at": [
-        1021.7,
-        215.7
+        803.5,
+        374
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "282–298 AC",
-      "label": "Stark–Tully Marriage",
-      "children": [
-        "robb",
-        "sansa",
-        "arya",
-        "bran",
-        "rickon"
-      ]
+      "label": "Stark–Tully Marriage"
     },
     {
       "partners": [
@@ -1094,13 +892,13 @@
         "cersei"
       ],
       "at": [
-        969.8,
-        774.3
+        1223.4,
+        501
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "284–298 AC",
-      "label": "Baratheon–Lannister…"
+      "label": "Baratheon–Lannister"
     },
     {
       "partners": [
@@ -1108,32 +906,13 @@
         "cersei"
       ],
       "at": [
-        853.9,
-        774.3
+        1192.4,
+        446.6
       ],
       "kind": "incest",
       "certainty": "canonical",
       "dates": "c. 280–300 AC",
-      "label": "Secret Twin Incest",
-      "children": [
-        "joffrey",
-        "myrcella",
-        "tommen"
-      ]
-    },
-    {
-      "partners": [
-        "tyrion",
-        "sansa"
-      ],
-      "at": [
-        693.3,
-        327.4
-      ],
-      "kind": "marriage",
-      "certainty": "canonical",
-      "dates": "299–300 AC",
-      "label": "Unconsummated…"
+      "label": "Secret Twin Incest"
     }
   ],
   "edges": [
@@ -1142,15 +921,16 @@
       "to": "daeron-ii",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "legitimate heir (by…",
-      "note": "Aegon IV spread false rumors that Aemon the Dragonknight fathered Daeron."
+      "label": "legitimate heir",
+      "note": "Aegon IV spread false rumors that Aemon the Dragonknight fathered Daeron.",
+      "curve": 0
     },
     {
       "from": "aegon-iv",
       "to": "daemon-i",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "legitimized Great…",
+      "label": "legitimized Great",
       "note": "Born of two Targaryens; founded House Blackfyre."
     },
     {
@@ -1158,7 +938,7 @@
       "to": "bittersteel",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "legitimized Great…",
+      "label": "legitimized Great",
       "note": "Arch-rival of Bloodraven."
     },
     {
@@ -1166,8 +946,9 @@
       "to": "bloodraven",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "legitimized Great…",
-      "note": "Loyalist sorcerous Hand who crushed Blackfyre risings."
+      "label": "legitimized Great",
+      "note": "Loyalist sorcerous Hand who crushed Blackfyre risings.",
+      "curve": 0
     },
     {
       "from": "daemon-i",
@@ -1175,15 +956,34 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Third son of Daemon I."
+      "note": "Third son of Daemon I.",
+      "curve": 0
     },
     {
       "from": "daemon-i",
       "to": "young-griff",
       "kind": "secret-parent",
       "certainty": "disputed",
-      "label": "suspected female-line…",
-      "note": "Leading reader theory ('fAegon'): Golden Company support & Illyrio's motives hint at Blackfyre descent."
+      "label": "suspected female-line",
+      "note": "Leading reader theory ('fAegon'): Golden Company support & Illyrio's motives hint at Blackfyre descent.",
+      "via": [
+        [
+          248.5,
+          199.9
+        ],
+        [
+          32,
+          199.9
+        ],
+        [
+          32,
+          853
+        ],
+        [
+          312.1,
+          853
+        ]
+      ]
     },
     {
       "from": "daeron-ii",
@@ -1199,7 +999,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father (by Myriah Martell)",
-      "note": "Fourth son."
+      "note": "Fourth son.",
+      "curve": 0
     },
     {
       "from": "maekar",
@@ -1207,7 +1008,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Second son."
+      "note": "Second son.",
+      "curve": 0
     },
     {
       "from": "maekar",
@@ -1215,7 +1017,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Third son; took Maester's chain."
+      "note": "Third son; took Maester's chain.",
+      "curve": 0
     },
     {
       "from": "maekar",
@@ -1226,27 +1029,11 @@
       "note": "Fourth son of a fourth son."
     },
     {
-      "from": "dunk",
-      "to": "egg",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "knight & lifelong friend",
-      "note": "Raised Egg on the road across Westeros."
-    },
-    {
-      "from": "dunk",
-      "to": "brienne",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "ancestor (~3–4…",
-      "note": "Confirmed by GRRM in 2016; exact intermediate links unstated."
-    },
-    {
       "from": "egg",
       "to": "jaehaerys-ii",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "father (by Betha…",
+      "label": "father",
       "note": "Second son; became heir after Duncan the Small abdicated."
     },
     {
@@ -1254,8 +1041,26 @@
       "to": "rhaelle",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "father (by Betha…",
-      "note": "Wed Ormund Baratheon to appease Storm's End."
+      "label": "father",
+      "note": "Wed Ormund Baratheon to appease Storm's End.",
+      "via": [
+        [
+          292.1,
+          475.6
+        ],
+        [
+          672.8,
+          475.6
+        ],
+        [
+          672.8,
+          92
+        ],
+        [
+          1099.1,
+          92
+        ]
+      ]
     },
     {
       "from": "jaehaerys-ii",
@@ -1274,44 +1079,13 @@
       "note": "Forced to wed brother Aerys II due to Woods Witch prophecy."
     },
     {
-      "from": "rhaegar",
-      "to": "young-griff",
-      "kind": "parent",
-      "certainty": "disputed",
-      "label": "claimed father…",
-      "note": "Claimed by Varys and Jon Connington; contested by Blackfyre theory."
-    },
-    {
-      "from": "elia",
-      "to": "young-griff",
-      "kind": "parent",
-      "certainty": "disputed",
-      "label": "claimed mother",
-      "note": "Officially murdered alongside infant Aegon in 283 AC."
-    },
-    {
-      "from": "rhaegar",
-      "to": "jon-snow",
-      "kind": "secret-parent",
-      "certainty": "inferred",
-      "label": "strongly inferred…",
-      "note": "Unrevealed on-page through ADWD; overwhelming textual clues and confirmed in HBO adaptation."
-    },
-    {
-      "from": "lyanna",
-      "to": "jon-snow",
-      "kind": "secret-parent",
-      "certainty": "inferred",
-      "label": "strongly inferred…",
-      "note": "'Promise me, Ned' at the Tower of Joy."
-    },
-    {
       "from": "eddard",
       "to": "jon-snow",
       "kind": "foster",
       "certainty": "canonical",
-      "label": "raised as his bastard…",
-      "note": "Publicly claimed as Eddard's bastard to shield Jon from Robert Baratheon's wrath."
+      "label": "raised as his bastard",
+      "note": "Publicly claimed as Eddard's bastard to shield Jon from Robert Baratheon's wrath.",
+      "curve": 22
     },
     {
       "from": "rickard-stark",
@@ -1319,7 +1093,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Second son of Winterfell."
+      "note": "Second son of Winterfell.",
+      "curve": 56
     },
     {
       "from": "rickard-stark",
@@ -1335,23 +1110,26 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Youngest son."
-    },
-    {
-      "from": "bloodraven",
-      "to": "bran",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "greenseer mentor…",
-      "note": "Guides Bran beyond the Wall into weirwood greenseeing."
+      "note": "Youngest son.",
+      "via": [
+        [
+          666.8,
+          120
+        ],
+        [
+          666.8,
+          501
+        ]
+      ]
     },
     {
       "from": "rhaelle",
       "to": "steffon",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "mother (by Ormund…",
-      "note": "Infuses Targaryen blood into Baratheon succession."
+      "label": "mother",
+      "note": "Infuses Targaryen blood into Baratheon succession.",
+      "curve": 0
     },
     {
       "from": "steffon",
@@ -1359,7 +1137,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Eldest son."
+      "note": "Eldest son.",
+      "curve": 56
     },
     {
       "from": "steffon",
@@ -1367,7 +1146,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Second son."
+      "note": "Second son.",
+      "curve": 0
     },
     {
       "from": "steffon",
@@ -1382,81 +1162,285 @@
       "to": "jaime",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "father (by Joanna…",
-      "note": "Firstborn twin."
+      "label": "father",
+      "note": "Firstborn twin.",
+      "via": [
+        [
+          1280.5,
+          91
+        ],
+        [
+          1021.1,
+          91
+        ],
+        [
+          1021.1,
+          417.6
+        ],
+        [
+          1131.7,
+          417.6
+        ]
+      ]
     },
     {
       "from": "tywin",
       "to": "cersei",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "father (by Joanna…",
-      "note": "Twin sister."
+      "label": "father",
+      "note": "Twin sister.",
+      "via": [
+        [
+          1368,
+          120
+        ],
+        [
+          1368,
+          446.6
+        ]
+      ]
     },
     {
       "from": "tywin",
       "to": "tyrion",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "father (by Joanna…",
-      "note": "Joanna died in childbirth."
-    },
-    {
-      "from": "jaime",
-      "to": "joffrey",
-      "kind": "secret-parent",
-      "certainty": "canonical",
-      "label": "biological father",
-      "note": "Confirmed by Cersei and Jaime."
-    },
-    {
-      "from": "jaime",
-      "to": "myrcella",
-      "kind": "secret-parent",
-      "certainty": "canonical",
-      "label": "biological father",
-      "note": "Confirmed by Cersei and Jaime."
-    },
-    {
-      "from": "jaime",
-      "to": "tommen",
-      "kind": "secret-parent",
-      "certainty": "canonical",
-      "label": "biological father",
-      "note": "Confirmed by Cersei and Jaime."
+      "label": "father",
+      "note": "Joanna died in childbirth.",
+      "curve": 0
     },
     {
       "from": "robert",
       "to": "joffrey",
       "kind": "parent",
       "certainty": "false-belief",
-      "label": "official legal father…",
-      "note": "Publicly recognized as Robert's heir; actually Jaime's."
+      "label": "official legal father",
+      "note": "Publicly recognized as Robert's heir; actually Jaime's.",
+      "curve": -56
     },
     {
       "from": "robert",
       "to": "gendry",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "biological father…",
-      "note": "Evidence of Baratheon 'seed is strong'."
+      "label": "biological father",
+      "note": "Evidence of Baratheon 'seed is strong'.",
+      "curve": 38
     },
     {
       "from": "robert",
       "to": "edric-storm",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "biological father…",
+      "label": "biological father",
       "note": "Conceived in Stannis's wedding bed."
+    },
+    {
+      "from": "rhaegar",
+      "to": "jon-snow",
+      "kind": "secret-parent",
+      "certainty": "canonical",
+      "label": "Tower of Joy secret",
+      "via": [
+        [
+          97.2,
+          815
+        ],
+        [
+          749,
+          815
+        ]
+      ]
+    },
+    {
+      "from": "lyanna",
+      "to": "jon-snow",
+      "kind": "secret-parent",
+      "certainty": "canonical",
+      "label": "Tower of Joy secret",
+      "via": [
+        [
+          805.1,
+          276
+        ],
+        [
+          953.8,
+          276
+        ],
+        [
+          953.8,
+          657
+        ],
+        [
+          749,
+          657
+        ]
+      ]
+    },
+    {
+      "from": "catelyn",
+      "to": "robb",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Stark–Tully Marriage",
+      "curve": 0
+    },
+    {
+      "from": "eddard",
+      "to": "sansa",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Stark–Tully Marriage",
+      "via": [
+        [
+          750.7,
+          403
+        ],
+        [
+          666.8,
+          403
+        ],
+        [
+          666.8,
+          726
+        ],
+        [
+          693,
+          726
+        ]
+      ]
+    },
+    {
+      "from": "catelyn",
+      "to": "arya",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Stark–Tully Marriage",
+      "via": [
+        [
+          857.9,
+          345
+        ],
+        [
+          947.8,
+          345
+        ],
+        [
+          947.8,
+          726
+        ],
+        [
+          805,
+          726
+        ]
+      ]
+    },
+    {
+      "from": "catelyn",
+      "to": "bran",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Stark–Tully Marriage",
+      "via": [
+        [
+          857.9,
+          345
+        ],
+        [
+          947.8,
+          345
+        ],
+        [
+          947.8,
+          726
+        ],
+        [
+          917,
+          726
+        ]
+      ]
+    },
+    {
+      "from": "catelyn",
+      "to": "rickon",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Stark–Tully Marriage",
+      "via": [
+        [
+          857.9,
+          345
+        ],
+        [
+          959.2,
+          345
+        ],
+        [
+          959.2,
+          854
+        ],
+        [
+          805,
+          854
+        ]
+      ]
+    },
+    {
+      "from": "jaime",
+      "to": "joffrey",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Secret Twin Incest",
+      "via": [
+        [
+          1021.1,
+          446.6
+        ],
+        [
+          1021.1,
+          773.1
+        ]
+      ]
+    },
+    {
+      "from": "jaime",
+      "to": "myrcella",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Secret Twin Incest"
+    },
+    {
+      "from": "cersei",
+      "to": "tommen",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Secret Twin Incest"
+    },
+    {
+      "from": "tyrion",
+      "to": "sansa",
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Unconsummated",
+      "via": [
+        [
+          1114.3,
+          257.9
+        ],
+        [
+          965.2,
+          257.9
+        ],
+        [
+          965.2,
+          726
+        ],
+        [
+          693,
+          726
+        ]
+      ]
     }
-  ],
-  "note": "Dynastic genealogy IS the primary plot engine of A Song of Ice and Fire and Tales of Dunk and Egg. Wars erupt over illegitimacy, sibling incest, legitimized royal bastards (the Blackfyre schism), and contested succession claims. Critically, a faithful book-canon graph must distinguish established canon from false official paternity (Joffrey/Myrcella/Tommen attributed to Robert Baratheon), strongly inferred but…",
-  "sources": [
-    "https://awoiaf.westeros.org/index.php/House_Targaryen",
-    "https://awoiaf.westeros.org/index.php/House_Blackfyre",
-    "https://awoiaf.westeros.org/index.php/House_Stark",
-    "https://awoiaf.westeros.org/index.php/House_Lannister",
-    "https://awoiaf.westeros.org/index.php/House_Baratheon",
-    "https://awoiaf.westeros.org/index.php/Jon_Snow/Theories"
   ]
 }

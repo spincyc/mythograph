@@ -147,10 +147,10 @@
       }
     }
 
-    if (hit?.kind === "gnode" && drawGenealogyHover) {
-      drawGenealogyHover(ctx, c, hit, unit);
-    } else if (hit?.kind === "tevent" && drawTimelineHover) {
-      drawTimelineHover(ctx, c, hit, unit);
+    if ((hit?.kind === "gnode" || hit?.kind === "gedge" || hit?.kind === "gunion") && drawGenealogyHover) {
+      drawGenealogyHover(ctx, c, hit, unit, opts);
+    } else if ((hit?.kind === "tevent" || hit?.kind === "tlink" || hit?.kind === "tspan" || hit?.kind === "tribbon") && drawTimelineHover) {
+      drawTimelineHover(ctx, c, hit, unit, opts);
     } else if (hit?.kind === "stop") {
       const b = hit.badge;
       ctx.lineJoin = "round";
@@ -312,10 +312,12 @@
       }
     }
 
-    // 2.5 Interactive Genealogy nodes & Timeline events
+    // 2.5 Interactive Genealogy (nodes, unions, edges) & Timeline (events, links, spans, ribbons)
     const diagramGeom = typeof opts === "object" && opts ? opts.geom : null;
     if (diagramGeom && showSettlements) {
       const zoomRatio = typeof opts === "object" && opts && opts.zoomRatio ? opts.zoomRatio : 1;
+      const showNetworks = typeof opts === "object" && opts ? opts.networks !== false : true;
+      const showOverlays = typeof opts === "object" && opts ? opts.genealogyOverlays !== false : true;
       if (diagramGeom._chart === "genealogy" && diagramGeom.nodes) {
         const pad = Math.max(3 / scale, 2);
         for (let i = diagramGeom.nodes.length - 1; i >= 0; i--) {
@@ -324,6 +326,42 @@
           const r = n._rect;
           if (wx >= r.x - pad && wx <= r.x + r.w + pad && wy >= r.y - pad && wy <= r.y + r.h + pad) {
             return { kind: "gnode", node: n, geom: diagramGeom };
+          }
+        }
+        if (showNetworks && diagramGeom.unions) {
+          const uTol = Math.max(9 / scale, 7.5);
+          const uTolSq = uTol * uTol;
+          for (let i = diagramGeom.unions.length - 1; i >= 0; i--) {
+            const u = diagramGeom.unions[i];
+            const dx = wx - u.at[0], dy = wy - u.at[1];
+            if (dx * dx + dy * dy <= uTolSq) return { kind: "gunion", union: u, geom: diagramGeom };
+          }
+        }
+        if (showNetworks && diagramGeom.edges) {
+          const mTol = Math.max(9 / scale, 7.5);
+          const mTolSq = mTol * mTol;
+          for (let i = diagramGeom.edges.length - 1; i >= 0; i--) {
+            const e = diagramGeom.edges[i];
+            if ((e.minZoom ?? 1) > zoomRatio) continue;
+            if (e._overlay && !showOverlays) continue;
+            if (e.mid) {
+              const dx = wx - e.mid[0], dy = wy - e.mid[1];
+              if (dx * dx + dy * dy <= mTolSq) return { kind: "gedge", edge: e, geom: diagramGeom };
+            }
+          }
+          const eTol = Math.max(6 / scale, 4.5);
+          const eTolSq = eTol * eTol;
+          for (let i = diagramGeom.edges.length - 1; i >= 0; i--) {
+            const e = diagramGeom.edges[i];
+            if ((e.minZoom ?? 1) > zoomRatio) continue;
+            if (e._overlay && !showOverlays) continue;
+            const pts = e.pts;
+            if (!pts || pts.length < 2) continue;
+            for (let j = 1; j < pts.length; j++) {
+              if (distToSegSqVal(wx, wy, pts[j - 1][0], pts[j - 1][1], pts[j][0], pts[j][1]) <= eTolSq) {
+                return { kind: "gedge", edge: e, geom: diagramGeom };
+              }
+            }
           }
         }
       } else if (diagramGeom._chart === "timeline" && diagramGeom.events) {
@@ -337,6 +375,49 @@
           const hb = ev._hitBox;
           if (hb && wx >= hb[0] && wx <= hb[2] && wy >= hb[1] && wy <= hb[3]) {
             return { kind: "tevent", event: ev, geom: diagramGeom };
+          }
+        }
+        if (showNetworks && diagramGeom.links) {
+          const lTol = Math.max(7 / scale, 5);
+          const lTolSq = lTol * lTol;
+          for (let i = diagramGeom.links.length - 1; i >= 0; i--) {
+            const l = diagramGeom.links[i];
+            if ((l.minZoom ?? 1) > zoomRatio) continue;
+            if (l.mid) {
+              const dx = wx - l.mid[0], dy = wy - l.mid[1];
+              if (dx * dx + dy * dy <= (lTol + 2) * (lTol + 2)) return { kind: "tlink", link: l, geom: diagramGeom };
+            }
+            const pts = l.pts;
+            if (!pts || pts.length < 2) continue;
+            for (let j = 1; j < pts.length; j++) {
+              if (distToSegSqVal(wx, wy, pts[j - 1][0], pts[j - 1][1], pts[j][0], pts[j][1]) <= lTolSq) {
+                return { kind: "tlink", link: l, geom: diagramGeom };
+              }
+            }
+          }
+        }
+        if (showNetworks && diagramGeom.spans) {
+          for (let i = diagramGeom.spans.length - 1; i >= 0; i--) {
+            const s = diagramGeom.spans[i];
+            if ((s.minZoom ?? 1) > zoomRatio) continue;
+            const b = s._box;
+            if (b && wx >= b[0] && wx <= b[2] && wy >= b[1] && wy <= b[3]) {
+              return { kind: "tspan", span: s, geom: diagramGeom };
+            }
+          }
+        }
+        if (diagramGeom.ribbons) {
+          const rTol = Math.max(6 / scale, 4.5);
+          const rTolSq = rTol * rTol;
+          for (let i = diagramGeom.ribbons.length - 1; i >= 0; i--) {
+            const rb = diagramGeom.ribbons[i];
+            const pts = rb.pts;
+            if (!pts || pts.length < 2) continue;
+            for (let j = 1; j < pts.length; j++) {
+              if (distToSegSqVal(wx, wy, pts[j - 1][0], pts[j - 1][1], pts[j][0], pts[j][1]) <= rTolSq) {
+                return { kind: "tribbon", ribbon: rb, geom: diagramGeom };
+              }
+            }
           }
         }
       }

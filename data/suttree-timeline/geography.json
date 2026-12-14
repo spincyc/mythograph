@@ -1,588 +1,680 @@
 {
   "chart": "timeline",
-  "calendar": "Real-world mid-20th-century Knoxville civic and…",
+  "archetype": "chronicle",
   "cartouche": [
-    256,
+    290,
     36
   ],
+  "calendar": "Mid-20th-Century Knoxville Seasonal & Civic Chronology",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Suttree",
+    "https://en.wikipedia.org/wiki/Knoxville,_Tennessee",
+    "https://knoxvillehistoryproject.org/",
+    "https://en.wikipedia.org/wiki/Gay_Street_Bridge",
+    "https://en.wikipedia.org/wiki/Market_Square_(Knoxville)",
+    "https://en.wikipedia.org/wiki/Tennessee_River",
+    "https://en.wikipedia.org/wiki/French_Broad_River",
+    "https://www.cormacmccarthysociety.com/"
+  ],
+  "note": "A four-year seasonal Knoxville chronicle",
+  "scale": {
+    "unit": "era",
+    "xLeft": 160,
+    "xRight": 1368,
+    "breakGap": 18,
+    "segments": [
+      {
+        "id": "pre-exile",
+        "t0": 0,
+        "t1": 100,
+        "weight": 1,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "river-1951",
+        "t0": 100,
+        "t1": 200,
+        "weight": 1.5,
+        "mode": "linear"
+      },
+      {
+        "id": "french-broad-1952",
+        "t0": 200,
+        "t1": 300,
+        "weight": 1.5,
+        "mode": "linear"
+      },
+      {
+        "id": "joyce-city-1953",
+        "t0": 300,
+        "t1": 400,
+        "weight": 1.9,
+        "mode": "linear"
+      },
+      {
+        "id": "spring-1955",
+        "t0": 400,
+        "t1": 500,
+        "weight": 1.9,
+        "mode": "linear"
+      }
+    ]
+  },
   "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
     "ticks": [
       {
-        "x": 123.1,
-        "label": "1920s–1950",
-        "sublabel": "Before the River…",
+        "t": 8,
+        "segment": "pre-exile",
+        "label": "c. 1927",
         "major": true
       },
       {
-        "x": 318.7,
-        "label": "Summer–Winter 1951",
-        "sublabel": "Houseboat &…",
+        "t": 88,
+        "segment": "pre-exile",
+        "label": "1950",
+        "major": false
+      },
+      {
+        "t": 108,
+        "segment": "river-1951",
+        "label": "Sum 1951",
         "major": true
       },
       {
-        "x": 584.7,
-        "label": "1952–1953",
-        "sublabel": "Son's Burial,…",
+        "t": 188,
+        "segment": "river-1951",
+        "label": "Win 1952",
+        "major": false
+      },
+      {
+        "t": 208,
+        "segment": "french-broad-1952",
+        "label": "Spr 1952",
         "major": true
       },
       {
-        "x": 921.1,
-        "label": "1953–1954",
-        "sublabel": "Joyce, Ab Jones…",
+        "t": 288,
+        "segment": "french-broad-1952",
+        "label": "Win 1953",
+        "major": false
+      },
+      {
+        "t": 308,
+        "segment": "joyce-city-1953",
+        "label": "Spr 1953",
         "major": true
       },
       {
-        "x": 1234,
-        "label": "1955",
-        "sublabel": "Typhoid,…",
+        "t": 388,
+        "segment": "joyce-city-1953",
+        "label": "Win 1954",
+        "major": false
+      },
+      {
+        "t": 408,
+        "segment": "spring-1955",
+        "label": "Win",
         "major": true
+      },
+      {
+        "t": 488,
+        "segment": "spring-1955",
+        "label": "Spring 1955",
+        "major": false
       }
     ]
   },
   "eras": [
     {
       "id": "pre-exile",
-      "label": "Before the River ·…",
-      "dates": "1920s–1950",
-      "xLeft": 40,
-      "xRight": 206.1,
-      "kind": "epoch"
+      "label": "Twin & Renunciation",
+      "dates": "c. 1927 – 1950",
+      "t0": 0,
+      "t1": 100,
+      "segment": "pre-exile",
+      "kind": "mythic"
     },
     {
       "id": "river-1951",
-      "label": "Houseboat & Workhouse ·…",
-      "dates": "Summer–Winter 1951",
-      "xLeft": 212.1,
-      "xRight": 425.2,
-      "kind": "era"
+      "label": "River & Workhouse",
+      "dates": "Sum 1951 – Win 1952",
+      "t0": 100,
+      "t1": 200,
+      "segment": "river-1951",
+      "kind": "cycle"
     },
     {
       "id": "french-broad-1952",
-      "label": "Son's Burial, Cavern…",
-      "dates": "1952–1953",
-      "xLeft": 431.2,
-      "xRight": 738.1,
-      "kind": "era"
+      "label": "Mussel Camp & Smokies",
+      "dates": "Spr 1952 – Win 1953",
+      "t0": 200,
+      "t1": 300,
+      "segment": "french-broad-1952",
+      "kind": "cycle"
     },
     {
-      "id": "joyce-1953-54",
-      "label": "Joyce, Ab Jones & Mother She",
-      "dates": "1953–1954",
-      "xLeft": 744.1,
-      "xRight": 1098,
-      "kind": "era"
+      "id": "joyce-city-1953",
+      "label": "Caverns, Joyce & Loss",
+      "dates": "Spr 1953 – Win 1954",
+      "t0": 300,
+      "t1": 400,
+      "segment": "joyce-city-1953",
+      "kind": "cycle"
     },
     {
-      "id": "departure-1955",
-      "label": "Typhoid, Demolition &…",
-      "dates": "1955",
-      "xLeft": 1104,
-      "xRight": 1364,
-      "kind": "era"
+      "id": "spring-1955",
+      "label": "Typhoid & Expressway",
+      "dates": "Win – Spring 1955",
+      "t0": 400,
+      "t1": 500,
+      "segment": "spring-1955",
+      "kind": "apocalypse"
     }
   ],
   "tracks": [
     {
       "id": "suttree",
       "label": "Cornelius Suttree",
-      "sublabel": "Voluntary river exile…",
-      "yTop": 170,
-      "yBottom": 310,
-      "kind": "personal",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "harrogate",
-      "label": "Gene Harrogate",
-      "sublabel": "The City Mouse's…",
-      "yTop": 320,
-      "yBottom": 460,
+      "sublabel": "Houseboat fisherman",
       "kind": "personal",
       "tint": "#9c3543"
     },
     {
+      "id": "harrogate",
+      "label": "Gene Harrogate",
+      "sublabel": "City Mouse schemes",
+      "kind": "personal",
+      "tint": "#286d8a"
+    },
+    {
       "id": "riverfront",
-      "label": "River & Houseboat Folk",
-      "sublabel": "Ab & Dolly Jones,…",
-      "yTop": 470,
-      "yBottom": 610,
-      "kind": "thread",
+      "label": "River & Barge Folk",
+      "sublabel": "Ab Jones & Ragpicker",
+      "kind": "faction",
       "tint": "#2b7a57"
     },
     {
       "id": "mcanally",
-      "label": "McAnally Flats & Civic Change",
-      "sublabel": "Slum tavern chorus &…",
-      "yTop": 620,
-      "yBottom": 760,
-      "kind": "faction",
-      "tint": "#7b4397"
+      "label": "McAnally Flats",
+      "sublabel": "Taverns & urban renewal",
+      "kind": "world",
+      "tint": "#b57d18"
     },
     {
-      "id": "women-kin",
-      "label": "Kin, Wanda, Joyce & Mother She",
-      "sublabel": "Estranged family,…",
-      "yTop": 770,
-      "yBottom": 910,
-      "kind": "thread",
-      "tint": "#a37a2b"
+      "id": "kin-women",
+      "label": "Kin, Wanda & Joyce",
+      "sublabel": "Grief, love & witch-brew",
+      "kind": "personal",
+      "tint": "#6a3c85"
     }
   ],
   "spans": [
     {
-      "label": "Suttree's Voluntary River Exile",
+      "id": "sp-1",
+      "label": "Tennessee River Houseboat Exile",
       "track": "suttree",
-      "x0": 150,
-      "x1": 866.6,
-      "y": 297,
-      "h": 13,
-      "kind": "era",
-      "note": "Four years living in a moored Tennessee River houseboat running trotlines and drifting through McAnally Flats."
+      "t0": 108,
+      "t1": 484,
+      "kind": "cycle",
+      "books": [
+        "Suttree"
+      ],
+      "note": "Sum 1951–Spr 1955 — Four seasonal years running trotlines on the polluted Tennessee River."
     },
     {
+      "id": "sp-2",
       "label": "Harrogate's Knoxville Schemes",
       "track": "harrogate",
-      "x0": 300.7,
-      "x1": 759.9,
-      "y": 447,
-      "h": 13,
+      "t0": 134,
+      "t1": 378,
       "kind": "era",
-      "note": "From Knox County Workhouse release through viaduct squatting, bat-poisoning, sewer tunneling, and Brushy Mountain sentencing."
+      "books": [
+        "Suttree"
+      ],
+      "note": "Aut 1951–1954 — From Knox County Workhouse through bat poisoning, skiff rigging, and bank dynamiting."
     },
     {
-      "label": "French Broad Musseling Season",
-      "track": "women-kin",
-      "x0": 150,
-      "x1": 733.6,
-      "y": 897,
-      "h": 13,
+      "id": "sp-3",
+      "label": "French Broad Mussel Season",
+      "track": "kin-women",
+      "t0": 234,
+      "t1": 266,
       "kind": "voyage",
-      "note": "Suttree joins Reese's family upriver hunting river pearls and shares a tender season with Wanda."
+      "books": [
+        "Suttree"
+      ],
+      "note": "Summer 1952 — Brief upriver pastoral with Reese's family and Wanda before the slate rockslide."
     },
     {
-      "label": "Affair with Joyce",
-      "track": "women-kin",
-      "x0": 605.6,
-      "x1": 1082,
-      "y": 897,
-      "h": 13,
+      "id": "sp-4",
+      "label": "Fort Sanders Affair with Joyce",
+      "track": "kin-women",
+      "t0": 348,
+      "t1": 372,
       "kind": "era",
-      "note": "Stormy cohabitation in Fort Sanders, tailored suits, and a snowy cab excursion to Gatlinburg ending in violent rupture."
+      "books": [
+        "Suttree"
+      ],
+      "note": "Aut 1953–Win 1954 — Volatile winter romance funded by Joyce's earnings until jealousy shatters the car and flat."
     },
     {
-      "label": "Urban-Renewal Clearance of…",
+      "id": "sp-5",
+      "label": "McAnally Flats Demolition",
       "track": "mcanally",
-      "x0": 903.1,
-      "x1": 1217.6,
-      "y": 747,
-      "h": 13,
+      "t0": 442,
+      "t1": 490,
       "kind": "era",
-      "note": "Bulldozers raze Knoxville's old riverfront slum to make way for the interstate expressway."
+      "books": [
+        "Suttree"
+      ],
+      "note": "Spring 1955 — Interstate highway crews bulldoze Knoxville's historic waterfront slum."
     }
   ],
   "events": [
     {
-      "id": "sut-stillborn-twin",
-      "name": "Birth & Stillborn Twin…",
-      "at": [
-        123.1,
-        845.6
-      ],
-      "date": "c. 1920s",
+      "id": "sut-stillborn",
+      "name": "Stillborn Twin 'Antisuttree'",
+      "t": 24,
+      "segment": "pre-exile",
+      "date": "c. 1927",
       "era": "pre-exile",
-      "track": "women-kin",
+      "track": "kin-women",
       "kind": "birth",
       "major": true,
-      "offset": [
-        10,
-        -4
+      "books": [
+        "Suttree"
       ],
-      "note": "Birth & Stillborn Twin ('Antisuttree') — Cornelius Suttree is delivered breech alongside a stillborn twin brother whose mirror-shadow haunts his dreams and guilt."
+      "note": "Born into an affluent Knoxville family alongside a dead twin brother whose spectral double ('Antisuttree') haunts Cornelius's identity throughout the novel.",
+      "tRange": [
+        15,
+        33
+      ]
     },
     {
-      "id": "sut-exile-break",
-      "name": "Rupture with Sequoyah Hills & Family",
-      "at": [
-        123.1,
-        245.6
-      ],
+      "id": "sut-renunciation",
+      "name": "Exile from Sequoyah Hills",
+      "t": 74,
+      "segment": "pre-exile",
       "date": "c. 1950",
       "era": "pre-exile",
       "track": "suttree",
       "kind": "divergence",
       "major": true,
-      "offset": [
-        10,
-        -4
+      "books": [
+        "Suttree"
       ],
-      "note": "Suttree abandons his affluent Knoxville father, university pedigree, wife, and infant son to live on a Tennessee River houseboat."
+      "note": "Rejecting his father's bourgeois world and broken marriage, Suttree moves into a leaking houseboat moored beneath Knoxville's bridges.",
+      "tRange": [
+        65,
+        83
+      ]
     },
     {
-      "id": "sut-opening-bridge",
-      "name": "Summer 1951 Opening & Gay Street…",
-      "at": [
-        318.7,
-        245.6
-      ],
+      "id": "sut-bridge-suicide",
+      "name": "Gay Street Bridge Suicide",
+      "t": 112,
+      "segment": "river-1951",
       "date": "Summer 1951",
       "era": "river-1951",
       "track": "suttree",
-      "kind": "milestone",
+      "kind": "death",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Suttree"
       ],
-      "note": "Summer 1951 Opening & Gay Street Bridge Suicide — Suttree runs catfish trotlines under pre-dawn mist and watches police drag a drowned jumper out of the river beneath Gay Street Bridge."
+      "note": "Watching dragging crews pull a jumper out of the muddy morning river with a still-ticking watch sets the memento mori cadence of Suttree's Knoxville years."
     },
     {
       "id": "sut-workhouse",
-      "name": "Knox County Workhouse & Meeting…",
-      "at": [
-        318.7,
-        395.6
-      ],
+      "name": "Workhouse & Melonmounter",
+      "t": 136,
+      "segment": "river-1951",
       "date": "Autumn 1951",
       "era": "river-1951",
       "track": "harrogate",
       "kind": "convergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Suttree"
       ],
-      "note": "Knox County Workhouse & Meeting Gene Harrogate — Serving a brief workhouse sentence, Suttree meets feral country youth Gene Harrogate (jailed over a farmer's watermelons) and suffers a painful, aborted visit from his mother Grace."
+      "note": "Serving a short sentence, Suttree befriends eighteen-year-old country misfit Gene Harrogate—jailed for violating a farmer's watermelons—who follows him into Knoxville."
     },
     {
-      "id": "sut-aunt-martha",
-      "name": "Aunt Martha's Photo Album & Winter…",
-      "at": [
-        318.7,
-        545.6
-      ],
-      "date": "Winter 1951",
+      "id": "sut-viaduct-bats",
+      "name": "Harrogate's Bat-Bounty Scam",
+      "t": 162,
+      "segment": "river-1951",
+      "date": "Winter 1951–52",
       "era": "river-1951",
-      "track": "riverfront",
+      "track": "harrogate",
       "kind": "milestone",
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Suttree"
       ],
-      "note": "Aunt Martha's Photo Album & Winter Under the Bridge — Aunt Martha ('Buddy') shows Suttree yellowing family portraits in Fort Sanders; down on the frozen mudbanks, The Ragpicker debates God and oblivion beneath the bridge arches."
+      "note": "Calling himself the 'City Mouse', Harrogate camps beneath First Creek's concrete viaduct, poisons bats for municipal rabies bounties, and sinks a car-hood skiff."
     },
     {
-      "id": "sut-leonard-corpse",
-      "name": "Sinking Leonard's Father Below…",
-      "at": [
-        465.2,
-        226
+      "id": "sut-leonard-father",
+      "name": "Leonard Sinks Dead Father",
+      "t": 186,
+      "segment": "river-1951",
+      "date": "Early 1952",
+      "era": "river-1951",
+      "track": "mcanally",
+      "kind": "death",
+      "books": [
+        "Suttree"
       ],
-      "date": "Spring 1952",
-      "era": "french-broad-1952",
-      "track": "suttree",
-      "kind": "milestone",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Sinking Leonard's Father Below Henley Bridge — Suttree reluctantly helps Leonard weight his long-dead father's corpse with chains and sink it from a skiff below Second Creek and Henley Street Bridge."
-    },
-    {
-      "id": "sut-smoky-delirium",
-      "name": "Delirious Wandering in the Great…",
-      "at": [
-        704.1,
-        270.8
-      ],
-      "date": "Winter 1952–1953",
-      "era": "french-broad-1952",
-      "track": "suttree",
-      "kind": "revelation",
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Delirious Wandering in the Great Smoky Mountains — Reeling from Wanda's death, Suttree hikes starved and freezing through the Gatlinburg uplands, enduring feverish visions before returning to the river."
+      "note": "To keep cashing welfare checks, Leonard hides his dead father for months before enlisting Suttree to weight and sink the corpse—only for it to resurface."
     },
     {
       "id": "sut-son-funeral",
-      "name": "Death & Hostile Burial of…",
-      "at": [
-        465.2,
-        826
-      ],
+      "name": "Burial of Suttree's Young Son",
+      "t": 214,
+      "segment": "french-broad-1952",
       "date": "Spring 1952",
       "era": "french-broad-1952",
-      "track": "women-kin",
+      "track": "kin-women",
       "kind": "death",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Suttree"
       ],
-      "note": "Death & Hostile Burial of Suttree's Young Son — Learning his abandoned young son has died, Suttree travels to the funeral, is screamed away by his enraged mother-in-law and the sheriff, and returns to shovel the grave shut alone."
+      "note": "Learning his estranged young son has died, Suttree travels to the grave only to be cursed away by his ex-wife's family, staying behind alone to fill the small grave."
     },
     {
-      "id": "sut-wanda-rockslide",
-      "name": "French Broad Mussel Camp & Wanda's…",
-      "at": [
-        704.1,
-        870.8
-      ],
-      "date": "Autumn 1952",
-      "era": "french-broad-1952",
-      "track": "women-kin",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "French Broad Mussel Camp & Wanda's Death — A night cloudburst loosens the slate bluff above Reese's French Broad River camp, crushing gentle Wanda and shattering Suttree's brief season of unguarded tenderness."
-    },
-    {
-      "id": "sut-harrogate-cavern",
-      "name": "Harrogate's Sewer Blast & Four-Day…",
-      "at": [
-        584.7,
-        395.6
-      ],
+      "id": "sut-mussel-camp",
+      "name": "French Broad Mussel Camp",
+      "t": 238,
+      "segment": "french-broad-1952",
       "date": "Summer 1952",
       "era": "french-broad-1952",
-      "track": "harrogate",
-      "kind": "discovery",
+      "track": "kin-women",
+      "kind": "milestone",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Suttree"
       ],
-      "note": "Harrogate's Sewer Blast & Four-Day Underground Rescue — After poisoning bats for bounty and sinking a hood-skiff, Harrogate dynamites a sewer wall trying to breach a Gay Street bank vault; Suttree tracks him for four days by lantern…"
+      "note": "Fleeing Knoxville grief, Suttree joins Reese's family harvesting freshwater mussels on the French Broad River and falls tenderly in love with young Wanda."
     },
     {
-      "id": "sut-red-callahan-killed",
-      "name": "Red Callahan Shot Dead in South…",
-      "at": [
-        921.1,
-        695.6
-      ],
-      "date": "1953",
-      "era": "joyce-1953-54",
-      "track": "mcanally",
+      "id": "sut-wanda-slide",
+      "name": "Slate Landslide Kills Wanda",
+      "t": 262,
+      "segment": "french-broad-1952",
+      "date": "Late Summer 1952",
+      "era": "french-broad-1952",
+      "track": "kin-women",
       "kind": "death",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Red Callahan Shot Dead in South Knoxville — Hair-trigger McAnally Flats brawler Red Callahan is shot dead by a tavern keeper across the river on Sevier Avenue, deepening the toll on Suttree's drinking chorus."
-    },
-    {
-      "id": "sut-joyce-gatlinburg",
-      "name": "Affair with Joyce & Fort Sanders /…",
-      "at": [
-        778.1,
-        826
-      ],
-      "date": "Winter 1953–1954",
-      "era": "joyce-1953-54",
-      "track": "women-kin",
-      "kind": "divergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Suttree"
       ],
-      "note": "Affair with Joyce & Fort Sanders / Gatlinburg Rupture — Chicago prostitute Joyce pulls Suttree off the river into tailored clothes, a Fort Sanders apartment, and a snowy Gatlinburg trip, before simmering bitterness explodes as she smashes…"
+      "note": "A torrential storm looses the overhanging slate bluff onto the riverbank camp, crushing Wanda and ending Suttree's sole pastoral refuge."
     },
     {
-      "id": "sut-mother-she",
-      "name": "Mother She's Hallucinatory Draught",
-      "at": [
-        1064,
-        870.8
-      ],
-      "date": "Late 1954",
-      "era": "joyce-1953-54",
-      "track": "women-kin",
+      "id": "sut-smokies-trek",
+      "name": "Smokies Winter Starvation",
+      "t": 288,
+      "segment": "french-broad-1952",
+      "date": "Nov–Dec 1952",
+      "era": "french-broad-1952",
+      "track": "suttree",
       "kind": "revelation",
       "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "Suttree"
       ],
-      "note": "Ancient East Knoxville conjure woman Mother She recognizes Suttree's 'second sight' and administers a terrifying root-potion that drags him through repressed guilt and visionary dread."
+      "note": "Wandering alone into the freezing Smokies above Gatlinburg without food, Suttree hallucinates ghostly hunters before staggering back toward civilization."
     },
     {
-      "id": "sut-daddy-watson-asylum",
-      "name": "Daddy Watson Committed to Eastern…",
-      "at": [
-        778.1,
-        526
-      ],
-      "date": "1954",
-      "era": "joyce-1953-54",
-      "track": "riverfront",
-      "kind": "milestone",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Daddy Watson Committed to Eastern State Asylum — Authorities remove gentle boxcar engineer Daddy Watson from the L&N yards to Eastern State Asylum at Lakeshore, where Suttree pays a grieving visit."
-    },
-    {
-      "id": "sut-ab-jones-death",
-      "name": "Tarzan Quinn Murders Ab Jones &…",
-      "at": [
-        1064,
-        570.8
-      ],
-      "date": "1954",
-      "era": "joyce-1953-54",
-      "track": "riverfront",
-      "kind": "death",
+      "id": "sut-vault-blast",
+      "name": "Sewer Dynamite Vault Blowout",
+      "t": 314,
+      "segment": "joyce-city-1953",
+      "date": "Spring 1953",
+      "era": "joyce-city-1953",
+      "track": "harrogate",
+      "kind": "apocalypse",
       "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "Suttree"
       ],
-      "note": "Tarzan Quinn Murders Ab Jones & Patrol Car Sunk — After brutal Knoxville officer Tarzan Quinn beats defiant bargeman Ab Jones to death at St. Mary's Hospital, Suttree steals Quinn's empty cruiser and sends it plunging into the Tennessee…"
+      "note": "Attempting to blast upward into a downtown bank vault from Knoxville's limestone caverns, Harrogate ruptures a main sewer line and vanishes in sewage."
+    },
+    {
+      "id": "sut-cavern-rescue",
+      "name": "Four-Day Underground Rescue",
+      "t": 328,
+      "segment": "joyce-city-1953",
+      "date": "Spring 1953",
+      "era": "joyce-city-1953",
+      "track": "suttree",
+      "kind": "convergence",
+      "books": [
+        "Suttree"
+      ],
+      "note": "For four harrowing days Suttree crawls through pitch-black subterranean passages until he pulls the half-drowned, blinded Harrogate back into daylight."
+    },
+    {
+      "id": "sut-red-callahan",
+      "name": "Red Callahan Shot in Saloon",
+      "t": 342,
+      "segment": "joyce-city-1953",
+      "date": "Summer 1953",
+      "era": "joyce-city-1953",
+      "track": "mcanally",
+      "kind": "death",
+      "books": [
+        "Suttree"
+      ],
+      "note": "Hair-trigger tavern brawler Red Callahan is shot dead across the river in South Knoxville, inaugurating the attrition of Suttree's McAnally Flats fellowship."
+    },
+    {
+      "id": "sut-joyce-affair",
+      "name": "Joyce Affair & Car Smashing",
+      "t": 360,
+      "segment": "joyce-city-1953",
+      "date": "Aut 1953–Win 1954",
+      "era": "joyce-city-1953",
+      "track": "kin-women",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "Suttree"
+      ],
+      "note": "Suttree moves into a Fort Sanders apartment with sharp-tongued prostitute Joyce, enjoying fine clothes and a Jaguar before jealousy erupts and she smashes the windshield with her heels."
     },
     {
       "id": "sut-harrogate-prison",
-      "name": "Harrogate Arrested & Sent to…",
-      "at": [
-        921.1,
-        395.6
-      ],
+      "name": "Harrogate Jailed for Safe Job",
+      "t": 376,
+      "segment": "joyce-city-1953",
       "date": "1954",
-      "era": "joyce-1953-54",
+      "era": "joyce-city-1953",
       "track": "harrogate",
       "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Suttree"
       ],
-      "note": "Harrogate Arrested & Sent to Brushy Mountain — Caught in a botched downtown safe job, Gene Harrogate is hauled through City Jail toward Brushy Mountain State Penitentiary, permanently severing his Knoxville partnership with Suttree."
+      "note": "Betrayed in a clumsy telephone-coin-box and safe-cracking scheme, Harrogate is hauled through City Jail to Brushy Mountain State Penitentiary."
     },
     {
-      "id": "sut-ragpicker-freezes",
-      "name": "The Ragpicker Freezes Beneath the…",
-      "at": [
-        1234,
-        545.6
-      ],
-      "date": "Winter 1955",
-      "era": "departure-1955",
+      "id": "sut-ab-jones",
+      "name": "Ab Jones Slain; Cruiser Sunk",
+      "t": 392,
+      "segment": "joyce-city-1953",
+      "date": "Late 1954",
+      "era": "joyce-city-1953",
       "track": "riverfront",
       "kind": "death",
-      "offset": [
-        0,
-        -13
+      "major": true,
+      "books": [
+        "Suttree"
       ],
-      "note": "The Ragpicker Freezes Beneath the Bridge — Suttree finds the sardonic under-bridge philosopher frozen dead in his crate shanty beside the Tennessee River."
+      "note": "After brutal patrolman Tarzan Quinn savages proud riverman Ab Jones for the last time—leaving him dying at St. Mary's—Suttree steals Quinn's cruiser and drives it into the Tennessee River."
     },
     {
-      "id": "sut-typhoid-st-marys",
-      "name": "Near-Fatal Typhoid Fever at St.…",
-      "at": [
-        1138,
-        226
+      "id": "sut-ragpicker",
+      "name": "Death of the Bridge Ragpicker",
+      "t": 414,
+      "segment": "spring-1955",
+      "date": "Winter 1954–55",
+      "era": "spring-1955",
+      "track": "riverfront",
+      "kind": "death",
+      "books": [
+        "Suttree"
       ],
-      "date": "Summer 1955",
-      "era": "departure-1955",
+      "note": "Suttree discovers the old bridge-arch ragpicker dead among his salvaged heaps during a bitter winter cold snap."
+    },
+    {
+      "id": "sut-mother-she",
+      "name": "Mother She's Witch-Brew Trance",
+      "t": 430,
+      "segment": "spring-1955",
+      "date": "Early 1955",
+      "era": "spring-1955",
+      "track": "kin-women",
+      "kind": "revelation",
+      "books": [
+        "Suttree"
+      ],
+      "note": "In East Knoxville hollow, Mother She feeds Suttree a bitter decoction that plunges him into a terrifying visionary night of death and rebirth."
+    },
+    {
+      "id": "sut-typhoid",
+      "name": "Typhoid Delirium at St. Mary's",
+      "t": 450,
+      "segment": "spring-1955",
+      "date": "Late Winter 1955",
+      "era": "spring-1955",
       "track": "suttree",
       "kind": "revelation",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Suttree"
       ],
-      "note": "Near-Fatal Typhoid Fever at St. Mary's Hospital — Struck down by typhoid, Suttree hallucinates a cosmic trial, accepts his singular mortal self ('I am Suttree'), and receives loyal visits from J-Bone while surviving the crisis."
-    },
-    {
-      "id": "sut-us11-departure",
-      "name": "Departure Along US-11 Past the…",
-      "at": [
-        1330,
-        270.8
-      ],
-      "date": "Autumn 1955",
-      "era": "departure-1955",
-      "track": "suttree",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Departure Along US-11 Past the Waterboy — Taking cool water from a pale road-crew boy beside the highway construction, Cornelius Suttree catches a ride west out of Knoxville on US-11 while the hounds of death ('Fly them') linger behind."
+      "note": "Collapsing on his houseboat, Suttree is hauled to St. Mary's Hospital where typhoid delirium brings a cosmic courtroom trial, last rites, and the sudden realization that 'there is one Suttree and one Suttree only'."
     },
     {
       "id": "sut-mcanally-razed",
-      "name": "Bulldozers Raze McAnally Flats &…",
-      "at": [
-        1234,
-        695.6
-      ],
-      "date": "Autumn 1955",
-      "era": "departure-1955",
+      "name": "McAnally Flats Bulldozed",
+      "t": 468,
+      "segment": "spring-1955",
+      "date": "Spring 1955",
+      "era": "spring-1955",
       "track": "mcanally",
       "kind": "apocalypse",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Suttree"
       ],
-      "note": "Bulldozers Raze McAnally Flats & Dead Stranger in Houseboat — Returning from hospital, Suttree finds urban-renewal crews leveling McAnally Flats for the expressway and police removing a dead vagrant from his own houseboat bed—a symbolic…"
+      "note": "Emerging gaunt from the hospital, Suttree finds earthmovers flattening the alleys, taverns, and shanties of McAnally Flats for the coming highway."
+    },
+    {
+      "id": "sut-dead-double",
+      "name": "Corpse Found in Houseboat",
+      "t": 482,
+      "segment": "spring-1955",
+      "date": "Spring 1955",
+      "era": "spring-1955",
+      "track": "suttree",
+      "kind": "paradox",
+      "books": [
+        "Suttree"
+      ],
+      "note": "Authorities carry an unrecognizable decaying corpse out of Suttree's abandoned houseboat—symbolically burying the dead twin double while the living man walks free."
+    },
+    {
+      "id": "sut-fly-them",
+      "name": "Hitchhiking Out: 'Fly Them'",
+      "t": 494,
+      "segment": "spring-1955",
+      "date": "Spring 1955",
+      "era": "spring-1955",
+      "track": "suttree",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "Suttree"
+      ],
+      "note": "Accepting cool water from a road-crew waterboy, Suttree catches a ride out of Knoxville on the highway as the narrator warns of the huntsman's hounds: 'Fly them.'"
     }
   ],
   "links": [
     {
-      "from": "sut-stillborn-twin",
-      "to": "sut-typhoid-st-marys",
+      "from": "sut-stillborn",
+      "to": "sut-dead-double",
       "kind": "foreshadow",
       "certainty": "canonical",
-      "label": "Reckoning with the…"
+      "label": "Twin double shed",
+      "shortLabel": "Twin double shed",
+      "books": [
+        "Suttree"
+      ],
+      "note": "The corpse removed from Suttree's houseboat finally discharges the shadow of his stillborn twin."
     },
     {
-      "from": "sut-workhouse",
-      "to": "sut-harrogate-cavern",
+      "from": "sut-wanda-slide",
+      "to": "sut-smokies-trek",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Workhouse bond draws…"
+      "label": "Grief into woods",
+      "shortLabel": "Grief into woods",
+      "books": [
+        "Suttree"
+      ],
+      "note": "Wanda's crushing death drives Suttree into his solitary starvation ordeal in the Smokies."
     },
     {
-      "from": "sut-wanda-rockslide",
-      "to": "sut-smoky-delirium",
+      "from": "sut-vault-blast",
+      "to": "sut-cavern-rescue",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Grief drives Suttree…"
+      "label": "Sewer",
+      "shortLabel": "Sewer",
+      "books": [
+        "Suttree"
+      ],
+      "note": "Harrogate's botched dynamite blast traps him underground until Suttree finds him four days later."
     },
     {
-      "from": "sut-mother-she",
-      "to": "sut-typhoid-st-marys",
-      "kind": "foreshadow",
+      "from": "sut-ab-jones",
+      "to": "sut-typhoid",
+      "kind": "causal",
       "certainty": "inferred",
-      "label": "Visionary ordeal…"
+      "label": "World collapses",
+      "shortLabel": "World collapses",
+      "books": [
+        "Suttree"
+      ],
+      "note": "The consecutive loss of Ab Jones, Harrogate, and the Ragpicker precipitates Suttree's bodily collapse."
+    },
+    {
+      "from": "sut-typhoid",
+      "to": "sut-fly-them",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Surviving death",
+      "shortLabel": "Surviving death",
+      "books": [
+        "Suttree"
+      ],
+      "note": "Surviving typhoid breaks Suttree's passive drift and impels his permanent departure from Knoxville."
     },
     {
       "from": "sut-mcanally-razed",
-      "to": "sut-us11-departure",
-      "kind": "causal",
+      "to": "sut-fly-them",
+      "kind": "convergence",
       "certainty": "canonical",
-      "label": "Erasure of the flats &…"
+      "label": "Old slum erased",
+      "shortLabel": "Old slum erased",
+      "books": [
+        "Suttree"
+      ],
+      "note": "Urban-renewal demolition erases the physical world Suttree inhabited for four years."
     }
-  ],
-  "note": "Chronological structure of Suttree (Real-world mid-20th-century Knoxville civic and…). Temporal mechanics: Episodic picaresque pacing with sparse explicit calendar dates; chronology is anchored by the explicit Summer 1951 opening, seasonal cycles (four winters/summers), and the mid-1950s razing of McAnally Flats.; Recurring fever-dream, witch-draught, and typhoid delirium sequences suspend linear civic time into…",
-  "sources": [
-    "https://en.wikipedia.org/wiki/Suttree",
-    "https://www.cormacmccarthy.com/",
-    "https://knoxvillehistoryproject.org/",
-    "https://en.wikipedia.org/wiki/Knoxville,_Tennessee",
-    "https://en.wikipedia.org/wiki/Market_Square_(Knoxville)",
-    "https://en.wikipedia.org/wiki/Cormac_McCarthy"
   ]
 }

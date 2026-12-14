@@ -273,6 +273,8 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         assert "The Solar Cycle" in chart_filter["elev"] and "The Rifters Trilogy" in chart_filter["elev"], chart_filter["elev"]
         assert "Foundation" in chart_filter["survey"] and "Mrs Dalloway" in chart_filter["survey"], chart_filter["survey"]
         assert "Dark" in chart_filter["gen"] and "The Solar Cycle" in chart_filter["gen"] and "Piranesi" not in chart_filter["gen"], chart_filter["gen"]
+        assert len(chart_filter["gen"]) == 18, f"Expected 18 curated v2 genealogies, got {len(chart_filter['gen'])}"
+        assert "Earthsea" not in chart_filter["gen"] and "Ulysses" not in chart_filter["gen"], chart_filter["gen"]
         assert "Dark" in chart_filter["tl"] and "Piranesi" in chart_filter["tl"] and len(chart_filter["tl"]) == 53, len(chart_filter["tl"])
 
         # Test global search (v3 compact search.json, async hydration + O(N) bucketing)
@@ -385,6 +387,46 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         assert dante_state["before"]["pressed"] == "false" and dante_state["after"]["pressed"] == "true", dante_state
         assert "ringdom" not in dante_state["major"].lower(), dante_state
 
+        # Verify Genealogy v2 overlay toggle & Timeline v2 multi-volume book dimming live in the reader
+        eval_js(cdp, sid, "document.getElementById('back').click()")
+        cdp.pump(0.35)
+        eval_js(cdp, sid, """(() => {
+            const f = [...document.querySelectorAll('.folio')].find(el => el.textContent.includes('Solar Cycle'));
+            if (f) f.click();
+        })()""")
+        cdp.pump(0.6)
+        opened_gen = eval_js(cdp, sid, """(() => {
+            const b = [...document.querySelectorAll('#mapTabs button')].find(el => el.textContent.toLowerCase().includes('genealogy'));
+            if (b) b.click();
+            return !!b;
+        })()""")
+        cdp.pump(0.6)
+        gen_state = eval_js(cdp, sid, """(() => {
+            document.getElementById('displayBtn')?.click();
+            const ovChk = document.querySelector('#displayGroups input[data-disp="genealogyOverlays"]');
+            const hasOvToggle = !!ovChk && ovChk.checked === true && !ovChk.closest('[data-row]')?.hidden;
+            if (ovChk) { ovChk.checked = false; ovChk.dispatchEvent(new Event('change', {bubbles: true})); }
+            return { hasOvToggle, afterUncheck: ovChk ? ovChk.checked : null };
+        })()""")
+        cdp.pump(0.3)
+        opened_tl = eval_js(cdp, sid, """(() => {
+            const b = [...document.querySelectorAll('#mapTabs button')].find(el => el.textContent.toLowerCase().includes('timeline'));
+            if (b) b.click();
+            return !!b;
+        })()""")
+        cdp.pump(0.6)
+        tl_state = eval_js(cdp, sid, """(() => {
+            const visibleBooks = document.querySelectorAll('#books [data-book-pick]').length;
+            const totalBooks = atlasData.worlds.find(w => w.id === 'solar-cycle-timeline')?.books?.length || 0;
+            const seriesTabs = document.querySelectorAll('#seriesTabs button').length;
+            const focusChk = document.querySelector('#displayGroups input[data-disp="focusActiveBooks"]');
+            return { visibleBooks, totalBooks, seriesTabs, hasFocusToggle: !!focusChk && !focusChk.closest('[data-row]')?.hidden };
+        })()""")
+        gen_tl_check = {"openedGen": opened_gen, **gen_state, "openedTl": opened_tl, **tl_state}
+        print("Solar Cycle v2 genealogy & timeline live check:", gen_tl_check)
+        assert gen_tl_check["openedGen"] and gen_tl_check["hasOvToggle"] and gen_tl_check["afterUncheck"] is False, gen_tl_check
+        assert gen_tl_check["openedTl"] and gen_tl_check["totalBooks"] == 12 and gen_tl_check["visibleBooks"] >= 4 and gen_tl_check["seriesTabs"] >= 3 and gen_tl_check["hasFocusToggle"], gen_tl_check
+
         # Verify 0 console/page errors and 0 404s
         errs = eval_js(cdp, sid, "window.__errs")
         print("Page errors:", errs, "404s:", cdp.missing_paths)
@@ -399,15 +441,22 @@ def run_canvas_svg_parity(shot_dir: Path | None = None):
     with tempfile.TemporaryDirectory(dir=REPO / ".scratch", prefix="parity-") as td:
         tdir = Path(td)
         html_path = tdir / "parity.html"
+        parity_ids = [
+            "middle-earth", "sun-eater", "ulysses", "babel", "divine-comedy", "expanse",
+            "bas-lag-new-crobuzon", "rifters-abyss", "mrs-dalloway",
+            "dark-genealogy", "solar-cycle-genealogy",
+            "dark-timeline", "ulysses-timeline", "three-body-timeline",
+            "broken-earth-timeline", "middle-earth-timeline", "malazan-timeline",
+        ]
         subprocess.run(
-            ["node", "tools/build.js", "middle-earth", "sun-eater", "ulysses", "babel", "divine-comedy", "expanse", "bas-lag-new-crobuzon", "rifters-abyss", "mrs-dalloway", "dark-genealogy", "dark-timeline", "solar-cycle-genealogy", "three-body-timeline", "--vector-only", "--all-levels", "--out", str(html_path)],
+            ["node", "tools/build.js", *parity_ids, "--vector-only", "--all-levels", "--out", str(html_path)],
             cwd=REPO,
             check=True,
         )
-        # Also export world.svg for each chart mode (parchment/starlight/folio/pedigree/obsidian/chronicle/blueprint)
+        # Also export world.svg for each chart mode & all 5 Timeline v2 archetypes
         svg_dir = tdir / "svgs"
         subprocess.run(
-            ["node", "tools/export.js", str(svg_dir), "middle-earth", "sun-eater", "ulysses", "babel", "divine-comedy", "expanse", "bas-lag-new-crobuzon", "rifters-abyss", "mrs-dalloway", "dark-genealogy", "dark-timeline", "solar-cycle-genealogy", "three-body-timeline", "--world-only", "--all-levels"],
+            ["node", "tools/export.js", str(svg_dir), *parity_ids, "--world-only", "--all-levels"],
             cwd=REPO,
             check=True,
         )
@@ -434,10 +483,14 @@ def run_canvas_svg_parity(shot_dir: Path | None = None):
                 ("mrs-dalloway", "parchment", "parchment"),
                 ("dark-genealogy", "parchment", "pedigree"),
                 ("dark-genealogy", "relief", "obsidian"),
+                ("solar-cycle-genealogy", "relief", "obsidian"),
                 ("dark-timeline", "parchment", "chronicle"),
                 ("dark-timeline", "relief", "blueprint"),
-                ("solar-cycle-genealogy", "relief", "obsidian"),
+                ("ulysses-timeline", "parchment", "chronicle"),
                 ("three-body-timeline", "relief", "blueprint"),
+                ("broken-earth-timeline", "parchment", "chronicle"),
+                ("middle-earth-timeline", "parchment", "chronicle"),
+                ("malazan-timeline", "relief", "blueprint"),
             ]
             for wid, style_id, folder in cases:
                 # Render Canvas2D plate + labels via AtlasCanvas.exportTiledPNG at 1400x960

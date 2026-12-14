@@ -1,560 +1,746 @@
 {
   "chart": "timeline",
-  "calendar": "19th-century US–Mexico Borderlands Historical…",
+  "archetype": "chronicle",
   "cartouche": [
-    256,
+    290,
     36
   ],
+  "calendar": "19th-Century US–Mexico Borderlands Gregorian Chronology",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Blood_Meridian",
+    "https://en.wikipedia.org/wiki/John_Joel_Glanton",
+    "https://en.wikipedia.org/wiki/Samuel_Chamberlain",
+    "https://en.wikipedia.org/wiki/Yuma_Crossing",
+    "https://en.wikipedia.org/wiki/Leonids",
+    "https://en.wikipedia.org/wiki/Fort_Griffin",
+    "https://en.wikipedia.org/wiki/Treaty_of_Guadalupe_Hidalgo",
+    "https://www.cormacmccarthysociety.com/"
+  ],
+  "note": "A 45-year historical borderlands chronicle anchored by documented dates—the Nov 12–13, 1833 Leonid meteor storm, the dense 14-month 1849–1850 Glanton scalp campaign",
+  "scale": {
+    "unit": "era",
+    "xLeft": 160,
+    "xRight": 1368,
+    "breakGap": 18,
+    "segments": [
+      {
+        "id": "leonids-youth",
+        "t0": 0,
+        "t1": 100,
+        "weight": 1,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "texas-filibusters",
+        "t0": 100,
+        "t1": 200,
+        "weight": 1.7,
+        "mode": "linear"
+      },
+      {
+        "id": "chihuahua-scalps",
+        "t0": 200,
+        "t1": 300,
+        "weight": 1.7,
+        "mode": "linear"
+      },
+      {
+        "id": "sonora-yuma",
+        "t0": 300,
+        "t1": 400,
+        "weight": 1.9,
+        "mode": "linear"
+      },
+      {
+        "id": "california-aftermath",
+        "t0": 400,
+        "t1": 500,
+        "weight": 1.3,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "plains-reckoning",
+        "t0": 500,
+        "t1": 600,
+        "weight": 1.5,
+        "mode": "linear"
+      }
+    ]
+  },
   "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
     "ticks": [
       {
-        "x": 100.3,
-        "label": "Nov 1833 – Early…",
-        "sublabel": "The Leonids &…",
+        "t": 8,
+        "segment": "leonids-youth",
+        "label": "Nov 1833",
         "major": true
       },
       {
-        "x": 274.5,
-        "label": "Spring – Summer…",
-        "sublabel": "Nacogdoches &…",
+        "t": 88,
+        "segment": "leonids-youth",
+        "label": "1848",
+        "major": false
+      },
+      {
+        "t": 108,
+        "segment": "texas-filibusters",
+        "label": "Early",
         "major": true
       },
       {
-        "x": 567.4,
-        "label": "Summer 1849 –…",
-        "sublabel": "Glanton's…",
+        "t": 188,
+        "segment": "texas-filibusters",
+        "label": "Jun 1849",
+        "major": false
+      },
+      {
+        "t": 208,
+        "segment": "chihuahua-scalps",
+        "label": "Jul",
         "major": true
       },
       {
-        "x": 884.1,
-        "label": "Spring – June 1850",
-        "sublabel": "Yuma Crossing…",
+        "t": 288,
+        "segment": "chihuahua-scalps",
+        "label": "Nov 1849",
+        "major": false
+      },
+      {
+        "t": 308,
+        "segment": "sonora-yuma",
+        "label": "Dec 1849",
         "major": true
       },
       {
-        "x": 1082,
-        "label": "1851–1877",
-        "sublabel": "The Intervening…",
+        "t": 388,
+        "segment": "sonora-yuma",
+        "label": "Apr 1850",
+        "major": false
+      },
+      {
+        "t": 408,
+        "segment": "california-aftermath",
+        "label": "May",
         "major": true
       },
       {
-        "x": 1256.2,
-        "label": "Late Winter 1878…",
-        "sublabel": "Fort Griffin &…",
+        "t": 488,
+        "segment": "california-aftermath",
+        "label": "Jun 1850",
+        "major": false
+      },
+      {
+        "t": 508,
+        "segment": "plains-reckoning",
+        "label": "1861",
         "major": true
+      },
+      {
+        "t": 588,
+        "segment": "plains-reckoning",
+        "label": "Winter 1878",
+        "major": false
       }
     ]
   },
   "eras": [
     {
-      "id": "bm-leonids-youth",
-      "label": "The Leonids & Drifting Youth",
-      "dates": "Nov 1833 – Early 1849",
-      "xLeft": 40,
-      "xRight": 160.6,
-      "kind": "epoch"
+      "id": "leonids-youth",
+      "label": "Leonids & Flight",
+      "dates": "Nov 1833 – 1848",
+      "t0": 0,
+      "t1": 100,
+      "segment": "leonids-youth",
+      "kind": "mythic"
     },
     {
-      "id": "bm-filibuster",
-      "label": "Nacogdoches & Captain…",
-      "dates": "Spring – Summer 1849",
-      "xLeft": 166.6,
-      "xRight": 382.3,
+      "id": "texas-filibusters",
+      "label": "Texas & Filibusters",
+      "dates": "Early – Jun 1849",
+      "t0": 100,
+      "t1": 200,
+      "segment": "texas-filibusters",
       "kind": "era"
     },
     {
-      "id": "bm-glanton-campaign",
-      "label": "Glanton's Chihuahuan &…",
-      "dates": "Summer 1849 – Early 1850",
-      "xLeft": 388.3,
-      "xRight": 746.5,
+      "id": "chihuahua-scalps",
+      "label": "Chihuahua Campaign",
+      "dates": "Jul – Nov 1849",
+      "t0": 200,
+      "t1": 300,
+      "segment": "chihuahua-scalps",
       "kind": "era"
     },
     {
-      "id": "bm-yuma-flight",
-      "label": "Yuma Crossing Massacre &…",
-      "dates": "Spring – June 1850",
-      "xLeft": 752.5,
-      "xRight": 1015.7,
+      "id": "sonora-yuma",
+      "label": "Sonora & Yuma Ferry",
+      "dates": "Dec 1849 – Apr 1850",
+      "t0": 300,
+      "t1": 400,
+      "segment": "sonora-yuma",
       "kind": "apocalypse"
     },
     {
-      "id": "bm-intervening",
-      "label": "The Intervening Decades…",
-      "dates": "1851–1877",
-      "xLeft": 1021.7,
-      "xRight": 1142.3,
+      "id": "california-aftermath",
+      "label": "Desert & Gallows",
+      "dates": "May – Jun 1850",
+      "t0": 400,
+      "t1": 500,
+      "segment": "california-aftermath",
       "kind": "era"
     },
     {
-      "id": "bm-fort-griffin",
-      "label": "Fort Griffin & The Epilogue",
-      "dates": "Late Winter 1878 &…",
-      "xLeft": 1148.3,
-      "xRight": 1364,
-      "kind": "mythic"
+      "id": "plains-reckoning",
+      "label": "Plains & Fort Griffin",
+      "dates": "1861 – Winter 1878",
+      "t0": 500,
+      "t1": 600,
+      "segment": "plains-reckoning",
+      "kind": "epoch"
     }
   ],
   "tracks": [
     {
-      "id": "kid-man-track",
-      "label": "The Kid / The Man",
-      "sublabel": "Nameless witness &…",
-      "yTop": 170,
-      "yBottom": 347.5,
-      "kind": "personal",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "judge-track",
-      "label": "Judge Holden",
-      "sublabel": "Ageless polymath,…",
-      "yTop": 357.5,
-      "yBottom": 535,
+      "id": "kid",
+      "label": "The Kid (The Man)",
+      "sublabel": "Tennessee to Fort Griffin",
       "kind": "personal",
       "tint": "#9c3543"
     },
     {
-      "id": "glanton-track",
-      "label": "Glanton's Scalp-Hunting…",
-      "sublabel": "Glanton, Toadvine,…",
-      "yTop": 545,
-      "yBottom": 722.5,
+      "id": "judge",
+      "label": "Judge Holden",
+      "sublabel": "Ageless avatar of war",
+      "kind": "personal",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "glanton",
+      "label": "Glanton's Company",
+      "sublabel": "Scalp-hunting mercenaries",
       "kind": "faction",
       "tint": "#2b7a57"
     },
     {
-      "id": "borderlands-track",
-      "label": "Borderlands Powers & Peoples",
-      "sublabel": "Captain White, Gov.…",
-      "yTop": 732.5,
-      "yBottom": 910,
+      "id": "borderlands",
+      "label": "Borderlands & Powers",
+      "sublabel": "Comanche, Mexico & Yuma",
       "kind": "world",
-      "tint": "#7b4397"
+      "tint": "#b57d18"
     }
   ],
   "spans": [
     {
-      "label": "The Kid's Lifespan (Leonids to…",
-      "track": "kid-man-track",
-      "x0": 150,
-      "x1": 818.3,
-      "y": 334.5,
-      "h": 13,
+      "id": "sp-1",
+      "label": "The Kid's Border Odyssey",
+      "track": "kid",
+      "t0": 14,
+      "t1": 578,
       "kind": "lifespan",
-      "note": "Forty-four years bridging the Tennessee frontier, the Mexican-American border wars, and the closing of the buffalo plains."
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Nov 1833–Winter 1878 — Forty-five-year trajectory from the Leonids in Tennessee to the Fort Griffin jakes."
     },
     {
-      "label": "Glanton's Contracted…",
-      "track": "glanton-track",
-      "x0": 404.3,
-      "x1": 842,
-      "y": 709.5,
-      "h": 13,
+      "id": "sp-2",
+      "label": "Capt. White's Filibuster",
+      "track": "borderlands",
+      "t0": 156,
+      "t1": 190,
+      "kind": "voyage",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Spring–Jun 1849 — Illegal American raid from Bexar into Chihuahua annihilated by a Comanche war party."
+    },
+    {
+      "id": "sp-3",
+      "label": "Glanton Scalp-Hunting War",
+      "track": "glanton",
+      "t0": 212,
+      "t1": 392,
       "kind": "war",
-      "note": "Ten months of bounty contracts, indiscriminate massacres, outlawry, and ferry extortion ending at Yuma Crossing."
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Jul 1849–Apr 23, 1850 — State-contracted Apache scalp campaign devolving into indiscriminate border slaughter."
     },
     {
-      "label": "The Twenty-Eight-Year Hiatus",
-      "track": "kid-man-track",
-      "x0": 690.3,
-      "x1": 1274.2,
-      "y": 334.5,
-      "h": 13,
+      "id": "sp-4",
+      "label": "Holden's Desert Pursuit",
+      "track": "judge",
+      "t0": 392,
+      "t1": 462,
+      "kind": "voyage",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Apr 23–May 1850 — Naked Judge Holden hunts the Kid and Ben Tobin across the Colorado Desert to San Diego."
+    },
+    {
+      "id": "sp-5",
+      "label": "28-Year Western Wandering",
+      "track": "kid",
+      "t0": 485,
+      "t1": 555,
       "kind": "era",
-      "note": "Solitary Western wandering as the kid matures into 'the man' while railroads and bonepickers transform the plains."
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Jun 1850–Winter 1878 — The Kid drifts through California and the Southwest into middle age as 'the man'."
     }
   ],
   "events": [
     {
-      "id": "bm-1833-leonids",
-      "name": "Nov 12–13, 1833: Birth of the Kid…",
-      "at": [
-        100.3,
-        265.9
-      ],
+      "id": "bm-leonids",
+      "name": "Birth Under the Leonids",
+      "t": 16,
+      "segment": "leonids-youth",
       "date": "Nov 12–13, 1833",
-      "era": "bm-leonids-youth",
-      "track": "kid-man-track",
+      "era": "leonids-youth",
+      "track": "kid",
       "kind": "birth",
       "major": true,
-      "offset": [
-        10,
-        -4
+      "books": [
+        "Blood Meridian"
       ],
-      "note": "Nov 12–13, 1833: Birth of the Kid Under the Leonid Meteor Storm — Born in a Tennessee cabin as his mother dies and the historic 1833 Leonids rain fire across North America; runs away at fourteen, drifting through St. Louis, New Orleans,…"
+      "note": "Born in a Tennessee log cabin as the historic Leonid meteors blaze overhead; his mother dies in childbirth, leaving him with a drunken schoolmaster father."
     },
     {
-      "id": "bm-1849-nacogdoches",
-      "name": "Spring 1849: Nacogdoches Revival…",
-      "at": [
-        274.5,
-        453.4
-      ],
-      "date": "Spring 1849",
-      "era": "bm-filibuster",
-      "track": "judge-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Spring 1849: Nacogdoches Revival Tent & First Sight of Judge Holden — In a muddy Texas revival tent, hairless seven-foot Judge Holden falsely accuses Reverend Green of unspeakable crimes, provoking a riot—then laughs at the bar admitting…"
-    },
-    {
-      "id": "bm-1849-bexar-white",
-      "name": "Spring 1849: Bexar, The…",
-      "at": [
-        200.6,
-        803.5
-      ],
-      "date": "Spring 1849",
-      "era": "bm-filibuster",
-      "track": "borderlands-track",
-      "kind": "milestone",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Spring 1849: Bexar, The Mennonite's Warning & Captain White's Filibusters — After encountering the Hermit west of San Antonio, the Kid ignores a weeping Mennonite's prophecy in Bexar and joins Captain White's illegal filibustering…"
-    },
-    {
-      "id": "bm-1849-comanche-massacre",
-      "name": "Summer 1849: Comanche Legion…",
-      "at": [
-        348.3,
-        860.3
-      ],
-      "date": "Summer 1849",
-      "era": "bm-filibuster",
-      "track": "borderlands-track",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Summer 1849: Comanche Legion Annihilates Captain White's Company — A surreal 'legion of horribles' of Comanche warriors slaughters Captain White's irregulars in the Chihuahuan desert; the Kid and wounded Sproule survive through a…"
-    },
-    {
-      "id": "bm-1849-malpais-volcano",
-      "name": "Pre-Chihuahua Flashback: Judge…",
-      "at": [
-        422.3,
-        428.5
-      ],
-      "date": "1849 (Recounted in Ch. 10)",
-      "era": "bm-glanton-campaign",
-      "track": "judge-track",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Pre-Chihuahua Flashback: Judge Holden Joins Glanton & Brews Gunpowder on the Volcano — Ben Tobin (the Expriest) recounts how Glanton's desperate riders discovered Judge Holden sitting inexplicably alone on a rock in the desert wilderness…"
-    },
-    {
-      "id": "bm-1850-war-is-god",
-      "name": "Early 1850: Judge Holden's 'War Is…",
-      "at": [
-        712.5,
-        485.3
-      ],
-      "date": "Early 1850",
-      "era": "bm-glanton-campaign",
-      "track": "judge-track",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Early 1850: Judge Holden's 'War Is God' Sermon in the Ruins — Beside the desert fire after sketching and erasing ancient Anasazi petroglyphs into his ledger book, Judge Holden delivers his chilling metaphysical creed: 'Moral law is an…"
-    },
-    {
-      "id": "bm-1849-chihuahua-contract",
-      "name": "Summer 1849: Governor Ángel Trías…",
-      "at": [
-        422.3,
-        616
-      ],
-      "date": "Summer 1849",
-      "era": "bm-glanton-campaign",
-      "track": "glanton-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Summer 1849: Governor Ángel Trías Contracts Glanton's Gang — Released from Chihuahua prison alongside Toadvine, the Kid enlists in John Joel Glanton's company under Governor Trías's 100-peso Apache scalp bounty—entering the Judge's orbit."
-    },
-    {
-      "id": "bm-1849-gila-massacre",
-      "name": "Autumn 1849: Massacre of the…",
-      "at": [
-        519,
-        672.8
-      ],
-      "date": "Autumn 1849",
-      "era": "bm-glanton-campaign",
-      "track": "glanton-track",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Autumn 1849: Massacre of the Peaceful Gila Apaches & Triumph in Chihuahua — Glanton's riders slaughter a peaceful Gila encampment near Lake Guzmán, return to Chihuahua City draped in human scalps to riotous banquets, and degenerate into…"
-    },
-    {
-      "id": "bm-1849-jacksons",
-      "name": "Autumn 1849: Black Jackson…",
-      "at": [
-        615.8,
-        644.4
-      ],
-      "date": "Autumn 1849",
-      "era": "bm-glanton-campaign",
-      "track": "glanton-track",
-      "kind": "death",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Autumn 1849: Black Jackson Decapitates White Jackson — In the Santa Rita borderlands, after White Jackson threatens Black Jackson with a pistol for sharing his campfire, Black Jackson returns silently from the darkness and severs his…"
-    },
-    {
-      "id": "bm-1850-elias-shelby",
-      "name": "Winter 1849–Early 1850: Outlawed…",
-      "at": [
-        712.5,
-        616
-      ],
-      "date": "Winter 1849–Early 1850",
-      "era": "bm-glanton-campaign",
-      "track": "glanton-track",
+      "id": "bm-runaway",
+      "name": "Kid Flees Home at Fourteen",
+      "t": 70,
+      "segment": "leonids-youth",
+      "date": "1847–1848",
+      "era": "leonids-youth",
+      "track": "kid",
       "kind": "divergence",
-      "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "Blood Meridian"
       ],
-      "note": "Winter 1849–Early 1850: Outlawed in Sonora, Captain Elias's Pursuit, Bathcat & Shelby — With Chihuahua and Sonora posting bounties on Glanton's own head, Captain Elias's Sonoran cavalry hunts the gang across Nacori, Ures, and Tucson;…"
+      "note": "At fourteen the Kid leaves Tennessee for Memphis, St. Louis, and New Orleans before boarding a steamboat bound for Texas."
     },
     {
-      "id": "bm-1850-yuma-ferry",
-      "name": "Spring 1850: Seizure of Dr.…",
-      "at": [
-        786.5,
-        616
+      "id": "bm-malpais",
+      "name": "Holden's Malpais Gunpowder",
+      "t": 110,
+      "segment": "texas-filibusters",
+      "date": "Early 1849",
+      "era": "texas-filibusters",
+      "track": "judge",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Blood Meridian"
       ],
-      "date": "Spring 1850",
-      "era": "bm-yuma-flight",
-      "track": "glanton-track",
+      "note": "Recounted later by Expriest Ben Tobin: Glanton's encircled riders discover the hairless Judge seated on a desert boulder and survive Apache pursuit via sulfur-guano-urine gunpowder mixed atop a malpais volcano."
+    },
+    {
+      "id": "bm-revival",
+      "name": "Nacogdoches Tent Revival",
+      "t": 128,
+      "segment": "texas-filibusters",
+      "date": "Spring 1849",
+      "era": "texas-filibusters",
+      "track": "judge",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "The Kid first sees Judge Holden falsely accuse Reverend Green of heinous crimes, inciting a riotous tent collapse before admitting he never knew the preacher."
+    },
+    {
+      "id": "bm-toadvine",
+      "name": "Mud Brawl & Hotel Arson",
+      "t": 144,
+      "segment": "texas-filibusters",
+      "date": "Spring 1849",
+      "era": "texas-filibusters",
+      "track": "kid",
       "kind": "milestone",
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Blood Meridian"
       ],
-      "note": "Spring 1850: Seizure of Dr. Lincoln's Colorado River Ferry — Reaching the California gold-rush crossing at Yuma, Glanton partners with Dr. Lincoln to hijack the lucrative river ferry, terrorizing emigrants and betraying their Quechan…"
+      "note": "After nearly killing each other in Nacogdoches mud, the Kid and branded felon Louis Toadvine join forces to torch a hotel and flee west."
     },
     {
-      "id": "bm-1850-san-diego-la",
-      "name": "May – June 1850: San Diego Jail…",
-      "at": [
-        981.7,
-        672.8
+      "id": "bm-white-raid",
+      "name": "Joining White's Filibusters",
+      "t": 162,
+      "segment": "texas-filibusters",
+      "date": "Spring 1849",
+      "era": "texas-filibusters",
+      "track": "borderlands",
+      "kind": "milestone",
+      "books": [
+        "Blood Meridian"
       ],
-      "date": "May – June 1850",
-      "era": "bm-yuma-flight",
-      "track": "glanton-track",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "May – June 1850: San Diego Jail Visit & Hangings in Los Angeles — In San Diego prison, Judge Holden visits the Kid and accuses him of mutiny of the heart ('You alone were mutinous'); released, the Kid later witnesses Louis Toadvine and…"
+      "note": "Ignoring a Mennonite's prophecy in San Antonio (Bexar), the Kid joins Captain White's unlawful invasion of northern Mexico."
     },
     {
-      "id": "bm-1850-yuma-massacre",
-      "name": "April 23, 1850: The Yuma Crossing…",
-      "at": [
-        884.1,
-        828.4
-      ],
-      "date": "April 23, 1850",
-      "era": "bm-yuma-flight",
-      "track": "borderlands-track",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "April 23, 1850: The Yuma Crossing Massacre — At dawn, Caballo en Pelo and Quechan/Yuma warriors assault the ferry camp, splitting John Joel Glanton's skull in his cot and killing Dr. Lincoln, Black Jackson, and most of the gang. Judge…"
-    },
-    {
-      "id": "bm-1850-desert-well",
-      "name": "Late April – May 1850: Flight…",
-      "at": [
-        884.1,
-        265.9
-      ],
-      "date": "Late Apr – May 1850",
-      "era": "bm-yuma-flight",
-      "track": "kid-man-track",
+      "id": "bm-comanche",
+      "name": "Comanche Legion Massacre",
+      "t": 186,
+      "segment": "texas-filibusters",
+      "date": "June 1849",
+      "era": "texas-filibusters",
+      "track": "borderlands",
       "kind": "battle",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Blood Meridian"
       ],
-      "note": "Late April – May 1850: Flight Across the Colorado Desert & Standoff at the Well — Wounded by an arrow, the Kid and Expriest Tobin flee across the parched desert pursued by naked, parasol-bearing Judge Holden and his collared idiot; at the…"
+      "note": "A mounted Comanche war party slaughters Captain White's command in the Chihuahuan Desert; the Kid and Sproule survive only to be marched to Chihuahua prison."
     },
     {
-      "id": "bm-1861-anchorite",
-      "name": "1861: The Wandering Man & The…",
-      "at": [
-        1082,
-        265.9
-      ],
-      "date": "1861",
-      "era": "bm-intervening",
-      "track": "kid-man-track",
+      "id": "bm-trias-contract",
+      "name": "Governor Trías Scalp Contract",
+      "t": 214,
+      "segment": "chihuahua-scalps",
+      "date": "Early Jul 1849",
+      "era": "chihuahua-scalps",
+      "track": "glanton",
       "kind": "milestone",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "1861: The Wandering Man & The Mummified Woman in the Rock Niche — At twenty-seven, carrying a Bible he cannot read, the Kid encounters a band of slaughtered penitents and speaks gently to an old kneeling Mexican woman—only to discover she…"
-    },
-    {
-      "id": "bm-1878-elrod",
-      "name": "Late Winter 1878: Llano Estacado…",
-      "at": [
-        1256.2,
-        265.9
-      ],
-      "date": "Late Winter 1878",
-      "era": "bm-fort-griffin",
-      "track": "kid-man-track",
-      "kind": "death",
       "major": true,
-      "offset": [
-        -10,
-        -4
+      "books": [
+        "Blood Meridian"
       ],
-      "note": "Late Winter 1878: Llano Estacado Bonepickers & Killing of Elrod — Crossing plains carpeted with millions of slaughtered buffalo bones, forty-five-year-old 'the man' encounters teenage bonepickers and shoots hot-tempered Elrod dead in…"
+      "note": "Governor Ángel Trías hires John Joel Glanton's mercenaries at 100 pesos per Apache scalp; Toadvine arranges the Kid's release from jail into the company alongside Holden and Tobin."
     },
     {
-      "id": "bm-1878-fort-griffin",
-      "name": "Late Winter 1878: Fort Griffin…",
-      "at": [
-        1256.2,
-        453.4
+      "id": "bm-chihuahua-return",
+      "name": "Chihuahua Scalp Triumph",
+      "t": 234,
+      "segment": "chihuahua-scalps",
+      "date": "Jul 21, 1849",
+      "era": "chihuahua-scalps",
+      "track": "glanton",
+      "kind": "milestone",
+      "books": [
+        "Blood Meridian"
       ],
-      "date": "Late Winter 1878",
-      "era": "bm-fort-griffin",
-      "track": "judge-track",
+      "note": "Explicit textual date: Glanton's riders parade into Chihuahua City amid drunken banquets and state payouts after their initial scalp campaign."
+    },
+    {
+      "id": "bm-ride-out",
+      "name": "Ride Out from Chihuahua",
+      "t": 252,
+      "segment": "chihuahua-scalps",
+      "date": "Aug 15, 1849",
+      "era": "chihuahua-scalps",
+      "track": "glanton",
+      "kind": "divergence",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Explicit textual date: Glanton's men ride back into the desert, soon abandoning all distinction between hostile Apaches and peaceful border inhabitants."
+    },
+    {
+      "id": "bm-gilenos",
+      "name": "Gileño Slaughter at Guzmán",
+      "t": 270,
+      "segment": "chihuahua-scalps",
+      "date": "Autumn 1849",
+      "era": "chihuahua-scalps",
+      "track": "glanton",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Glanton's company wipes out an undefended camp of peaceful Gileños near Lake Guzmán and takes scalps of women and children; Toadvine later holds a pistol to Holden's head over a murdered Apache boy."
+    },
+    {
+      "id": "bm-jacksons",
+      "name": "Black Jackson Kills White",
+      "t": 288,
+      "segment": "chihuahua-scalps",
+      "date": "Autumn 1849",
+      "era": "chihuahua-scalps",
+      "track": "glanton",
+      "kind": "death",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "After White Jackson drives Black Jackson from the fire, Black Jackson returns with a bowie knife and decapitates his namesake before the silent company."
+    },
+    {
+      "id": "bm-hueco",
+      "name": "Holden Effaces Hueco Tanks",
+      "t": 312,
+      "segment": "sonora-yuma",
+      "date": "Late 1849",
+      "era": "sonora-yuma",
+      "track": "judge",
+      "kind": "revelation",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Holden sketches prehistoric rock art into his ledger before scraping away the originals—declaring that whatever exists without his knowledge exists without his consent."
+    },
+    {
+      "id": "bm-jesus-maria",
+      "name": "Jesús María Quicksilver Raid",
+      "t": 328,
+      "segment": "sonora-yuma",
+      "date": "Dec 1849",
+      "era": "sonora-yuma",
+      "track": "glanton",
+      "kind": "battle",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Outlawed after massacring Mexican villagers and slaughtering a quicksilver mule train near Jesús María, Glanton's gang flees west across the Sierra Madre into Sonora."
+    },
+    {
+      "id": "bm-ures-rout",
+      "name": "Sonoran Cavalry Rout at Ures",
+      "t": 345,
+      "segment": "sonora-yuma",
+      "date": "Jan 1850",
+      "era": "sonora-yuma",
+      "track": "borderlands",
+      "kind": "battle",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "General Elias's Sonoran lancers pursue the gang across the winter desert; the Kid draws a short arrow to execute wounded Shelby but spares him and escapes."
+    },
+    {
+      "id": "bm-war-is-god",
+      "name": "Holden's 'War Is God' Speech",
+      "t": 362,
+      "segment": "sonora-yuma",
+      "date": "Feb–Mar 1850",
+      "era": "sonora-yuma",
+      "track": "judge",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Around a campfire on the road toward Tucson and the Colorado, Holden preaches that moral law is an invention of mankind while war endures as the truest divination of existence."
+    },
+    {
+      "id": "bm-ferry-seizure",
+      "name": "Seizure of Lincoln's Ferry",
+      "t": 378,
+      "segment": "sonora-yuma",
+      "date": "Mar 31, 1850",
+      "era": "sonora-yuma",
+      "track": "glanton",
+      "kind": "milestone",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Around Easter 1850, Glanton usurps Doctor Lincoln's lucrative ferry at Yuma Crossing, robbing California Gold Rush emigrants and double-crossing the local Quechan (Yuma) leaders."
+    },
+    {
+      "id": "bm-yuma-massacre",
+      "name": "Yuma Crossing Massacre",
+      "t": 393,
+      "segment": "sonora-yuma",
+      "date": "Apr 23, 1850",
+      "era": "sonora-yuma",
+      "track": "glanton",
       "kind": "apocalypse",
       "major": true,
-      "offset": [
-        -10,
-        -4
+      "books": [
+        "Blood Meridian"
       ],
-      "note": "Late Winter 1878: Fort Griffin Saloon, Final Agon & The Jakes — Inside a roaring Fort Griffin saloon after a drunken patron shoots a dancing bear, the man faces an unaged Judge Holden in a final philosophical exchange on ritual, fate, and…"
+      "note": "Historical date: Chief Caballo en Pelo and Quechan warriors strike at dawn, cleaving Glanton's skull and burning the dead; the Kid, Tobin, Holden, and the idiot escape while Brown and Toadvine are away in California."
     },
     {
-      "id": "bm-epilogue-fire",
-      "name": "Epilogue: The Fire-Striker Boring…",
-      "at": [
-        1256.2,
-        828.4
+      "id": "bm-desert-well",
+      "name": "Standoff at the Desert Well",
+      "t": 425,
+      "segment": "california-aftermath",
+      "date": "Early May 1850",
+      "era": "california-aftermath",
+      "track": "judge",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Blood Meridian"
       ],
+      "note": "Beneath a rawhide parasol leading the idiot on a leash, Holden traps the Kid and wounded Tobin at a desert well; Tobin begs the Kid to shoot Holden, but the Kid cannot pull the trigger."
+    },
+    {
+      "id": "bm-san-diego",
+      "name": "San Diego Jail Confrontation",
+      "t": 456,
+      "segment": "california-aftermath",
+      "date": "May 1850",
+      "era": "california-aftermath",
+      "track": "kid",
+      "kind": "revelation",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Tobin vanishes in San Diego seeking a doctor; Holden visits the Kid's cell, falsely accuses him of orchestrating Yuma, and condemns him for reserving 'some corner of clemency for the heathen'."
+    },
+    {
+      "id": "bm-la-gallows",
+      "name": "Toadvine & Brown Hanged",
+      "t": 485,
+      "segment": "california-aftermath",
+      "date": "Jun 11, 1850",
+      "era": "california-aftermath",
+      "track": "glanton",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Freed from San Diego jail, the Kid travels north to Los Angeles and watches Toadvine and Davy Brown swing from the public gallows."
+    },
+    {
+      "id": "bm-penitent-1861",
+      "name": "Dead Penitent in the Desert",
+      "t": 522,
+      "segment": "plains-reckoning",
+      "date": "Spring 1861",
+      "era": "plains-reckoning",
+      "track": "kid",
+      "kind": "milestone",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "In the spring of his twenty-eighth year, the Kid carries a Bible he cannot read and offers mercy to an old penitent woman in a rock niche—only to discover she has been dead for years."
+    },
+    {
+      "id": "bm-elrod-1878",
+      "name": "Llano Estacado & Elrod Slain",
+      "t": 550,
+      "segment": "plains-reckoning",
+      "date": "Winter 1878",
+      "era": "plains-reckoning",
+      "track": "kid",
+      "kind": "death",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Now forty-four and called 'the man', he crosses the slaughtered buffalo plains of Texas and shoots the taunting fifteen-year-old bonepicker Elrod in self-defense."
+    },
+    {
+      "id": "bm-fort-griffin",
+      "name": "Fort Griffin Jakes & Dance",
+      "t": 576,
+      "segment": "plains-reckoning",
+      "date": "Late Winter 1878",
+      "era": "plains-reckoning",
+      "track": "judge",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "In Fort Griffin's Beehive Saloon, an unaged Judge Holden confronts the man, embraces him inside the dark jakes to the horror of witnesses, and dances naked fiddling: 'He says that he will never die.'"
+    },
+    {
+      "id": "bm-epilogue-auger",
+      "name": "Fire-Holes Across the Plain",
+      "t": 594,
+      "segment": "plains-reckoning",
       "date": "Timeless Epilogue",
-      "era": "bm-fort-griffin",
-      "track": "borderlands-track",
+      "era": "plains-reckoning",
+      "track": "borderlands",
       "kind": "paradox",
       "major": true,
-      "offset": [
-        -10,
-        -4
+      "books": [
+        "Blood Meridian"
       ],
-      "note": "Epilogue: The Fire-Striker Boring Holes Across the Plain — A solitary figure advances across an arid plain striking fire out of rock with a two-handled post-hole implement while silent wanderers collect bones behind him—an enigmatic…"
+      "note": "A solitary figure moves across a dawn plain striking fire from rock with a two-handled post-hole implement while wanderers gather bones in his wake—fencing the conquered frontier."
     }
   ],
   "links": [
     {
-      "from": "bm-1833-leonids",
-      "to": "bm-1849-nacogdoches",
-      "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "Falling stars of 1833…"
-    },
-    {
-      "from": "bm-1849-comanche-massacre",
-      "to": "bm-1849-chihuahua-contract",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Destruction of White's…"
-    },
-    {
-      "from": "bm-1849-malpais-volcano",
-      "to": "bm-1849-chihuahua-contract",
+      "from": "bm-malpais",
+      "to": "bm-trias-contract",
       "kind": "retrograde",
       "certainty": "canonical",
-      "label": "Tobin's Ch. 10 flashback…"
+      "label": "Tobin's flashback",
+      "shortLabel": "Tobin's flashback",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Tobin recounts Glanton's earlier meeting with Holden on the malpais volcano after the Kid joins the gang."
     },
     {
-      "from": "bm-1850-yuma-ferry",
-      "to": "bm-1850-yuma-massacre",
+      "from": "bm-comanche",
+      "to": "bm-trias-contract",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Extortion and betrayal…"
+      "label": "Jail to Glanton",
+      "shortLabel": "Jail to Glanton",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Survivors of White's Comanche ambush are imprisoned in Chihuahua, where Glanton recruits the Kid."
     },
     {
-      "from": "bm-1850-yuma-massacre",
-      "to": "bm-1850-desert-well",
-      "kind": "divergence",
-      "certainty": "canonical",
-      "label": "Massacre scatters…"
-    },
-    {
-      "from": "bm-1850-desert-well",
-      "to": "bm-1850-san-diego-la",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "The Kid's refusal to…"
-    },
-    {
-      "from": "bm-1850-san-diego-la",
-      "to": "bm-1878-fort-griffin",
-      "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "28-year gap closes in…"
-    },
-    {
-      "from": "bm-1878-elrod",
-      "to": "bm-1878-fort-griffin",
+      "from": "bm-revival",
+      "to": "bm-fort-griffin",
       "kind": "foreshadow",
       "certainty": "canonical",
-      "label": "Killing his young double…"
+      "label": "Alpha to Omega",
+      "shortLabel": "Alpha to Omega",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Holden's first gaze at the Kid in Nacogdoches closes 29 years later in the Fort Griffin saloon."
+    },
+    {
+      "from": "bm-ferry-seizure",
+      "to": "bm-yuma-massacre",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Quechan reprisal",
+      "shortLabel": "Quechan reprisal",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Glanton's extortion and treachery at Lincoln's ferry provoke Caballo en Pelo's dawn massacre."
+    },
+    {
+      "from": "bm-yuma-massacre",
+      "to": "bm-desert-well",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "label": "Survivors scatter",
+      "shortLabel": "Survivors scatter",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "The Yuma slaughter breaks the company into fugitives hunted by Holden across the Colorado Desert."
+    },
+    {
+      "from": "bm-san-diego",
+      "to": "bm-fort-griffin",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "28-year reckoning",
+      "shortLabel": "28-year reckoning",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "Holden's unresolved indictment of the Kid in San Diego jail reaches fatal closure in 1878."
+    },
+    {
+      "from": "bm-fort-griffin",
+      "to": "bm-epilogue-auger",
+      "kind": "foreshadow",
+      "certainty": "inferred",
+      "label": "Fencing the West",
+      "shortLabel": "Fencing the West",
+      "books": [
+        "Blood Meridian"
+      ],
+      "note": "The Judge's immortal dance yields to the methodical post-hole digger enclosing the vanquished plains."
     }
-  ],
-  "note": "Chronological structure of Blood Meridian (19th-century US–Mexico Borderlands Historical…). Temporal mechanics: Celestial genesis (Nov 12–13, 1833): The Kid's birth coincides with the historic Leonid meteor shower ('Thirty-three. The Leonids they were called. God how the stars did fall'), framing his life under an apocalyptic omen.; Embedded origin flashback (Ch. 10): Expriest Ben Tobin recounts retrospectively how…",
-  "sources": [
-    "https://en.wikipedia.org/wiki/Blood_Meridian",
-    "https://en.wikipedia.org/wiki/Leonids",
-    "https://en.wikipedia.org/wiki/Treaty_of_Guadalupe_Hidalgo",
-    "https://en.wikipedia.org/wiki/John_Joel_Glanton",
-    "https://en.wikipedia.org/wiki/Judge_Holden",
-    "https://en.wikipedia.org/wiki/Samuel_Chamberlain"
   ]
 }

@@ -1,660 +1,11 @@
 {
   "chart": "timeline",
-  "calendar": "Synchronized Single-Day Dublin Clock: Thursday, June…",
+  "archetype": "clock",
   "cartouche": [
-    256,
+    290,
     36
   ],
-  "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
-    "ticks": [
-      {
-        "x": 151.2,
-        "label": "1866 – June 15,…",
-        "sublabel": "Biographical…",
-        "major": true
-      },
-      {
-        "x": 419.8,
-        "label": "June 16, 1904 ·…",
-        "sublabel": "Parallel Morning…",
-        "major": true
-      },
-      {
-        "x": 668.2,
-        "label": "June 16, 1904 ·…",
-        "sublabel": "Midday…",
-        "major": true
-      },
-      {
-        "x": 876.5,
-        "label": "June 16, 1904 ·…",
-        "sublabel": "Wandering Rocks…",
-        "major": true
-      },
-      {
-        "x": 1084.8,
-        "label": "June 16–17, 1904…",
-        "sublabel": "Twilight,…",
-        "major": true,
-        "break": true
-      },
-      {
-        "x": 1273,
-        "label": "June 17, 1904 ·…",
-        "sublabel": "Nostos: The…",
-        "major": true
-      }
-    ]
-  },
-  "eras": [
-    {
-      "id": "pre-bloomsday",
-      "label": "Biographical Anchors…",
-      "dates": "1866 – June 15, 1904",
-      "xLeft": 40,
-      "xRight": 262.4,
-      "kind": "epoch"
-    },
-    {
-      "id": "morning-parallel",
-      "label": "Parallel Morning…",
-      "dates": "June 16, 1904 ·…",
-      "xLeft": 268.4,
-      "xRight": 571.1,
-      "kind": "era"
-    },
-    {
-      "id": "midday-near-misses",
-      "label": "Midday Near-Misses…",
-      "dates": "June 16, 1904 ·…",
-      "xLeft": 577.1,
-      "xRight": 759.3,
-      "kind": "era"
-    },
-    {
-      "id": "wandering-rocks-sirens",
-      "label": "Wandering Rocks & The 4:00…",
-      "dates": "June 16, 1904 ·…",
-      "xLeft": 765.3,
-      "xRight": 987.7,
-      "kind": "era"
-    },
-    {
-      "id": "evening-nighttown",
-      "label": "Twilight, Maternity Ward &…",
-      "dates": "June 16–17, 1904 ·…",
-      "xLeft": 993.7,
-      "xRight": 1175.9,
-      "kind": "dilation"
-    },
-    {
-      "id": "nostos-return",
-      "label": "Nostos: The Return &…",
-      "dates": "June 17, 1904 ·…",
-      "xLeft": 1181.9,
-      "xRight": 1364,
-      "kind": "era"
-    }
-  ],
-  "tracks": [
-    {
-      "id": "stephen-track",
-      "label": "Stephen Dedalus",
-      "sublabel": "Telemachus · Martello…",
-      "yTop": 170,
-      "yBottom": 347.5,
-      "kind": "personal",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "bloom-track",
-      "label": "Leopold Bloom",
-      "sublabel": "Odysseus · 7 Eccles St…",
-      "yTop": 357.5,
-      "yBottom": 535,
-      "kind": "personal",
-      "tint": "#9c3543"
-    },
-    {
-      "id": "molly-boylan-track",
-      "label": "Molly Bloom & Blazes Boylan",
-      "sublabel": "7 Eccles St domestic…",
-      "yTop": 545,
-      "yBottom": 722.5,
-      "kind": "thread",
-      "tint": "#2b7a57"
-    },
-    {
-      "id": "dublin-chorus-track",
-      "label": "Dublin Chorus & Wandering…",
-      "sublabel": "Mulligan, Simon…",
-      "yTop": 732.5,
-      "yBottom": 910,
-      "kind": "world",
-      "tint": "#7b4397"
-    }
-  ],
-  "spans": [
-    {
-      "label": "Stephen Dedalus's Bloomsday…",
-      "track": "stephen-track",
-      "x0": 150,
-      "x1": 852.1,
-      "y": 334.5,
-      "h": 13,
-      "kind": "voyage",
-      "note": "From Sandycove Martello Tower through Dalkey, Sandymount, central Dublin, Nighttown, and 7 Eccles Street before departing into the night."
-    },
-    {
-      "label": "Leopold Bloom's Bloomsday Circuit",
-      "track": "bloom-track",
-      "x0": 150,
-      "x1": 813.5,
-      "y": 522,
-      "h": 13,
-      "kind": "voyage",
-      "note": "Eighteen-hour circular journey away from and back to 7 Eccles Street, deliberately avoiding home during Boylan's afternoon visit."
-    },
-    {
-      "label": "Wandering Rocks 19-Vignette…",
-      "track": "dublin-chorus-track",
-      "x0": 401.8,
-      "x1": 788.2,
-      "y": 897,
-      "h": 13,
-      "kind": "cycle",
-      "note": "Episode 10's synchronized mechanical clockwork across nineteen Dublin perspectives framed by Church (Fr. Conmee) and State (Viceregal Cavalcade)."
-    },
-    {
-      "label": "Boylan's Approach & Rendezvous",
-      "track": "molly-boylan-track",
-      "x0": 150,
-      "x1": 852.1,
-      "y": 709.5,
-      "h": 13,
-      "kind": "cycle",
-      "note": "Thornton's fruit basket, Ormond bar, jingling jaunting car across the Liffey, and 4:00 PM knock at 7 Eccles Street."
-    }
-  ],
-  "events": [
-    {
-      "id": "ul-rudolph-suicide",
-      "name": "Suicide of Rudolph Bloom in Ennis",
-      "at": [
-        74,
-        428.5
-      ],
-      "date": "June 27, 1886",
-      "era": "pre-bloomsday",
-      "track": "bloom-track",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Leopold's father Rudolph Virág/Bloom dies of aconite poisoning at the Queen's Hotel in Ennis, County Clare; Leopold observes the anniversary every June 27."
-    },
-    {
-      "id": "ul-rudy-death",
-      "name": "Birth & Death of Infant Rudy Bloom",
-      "at": [
-        228.4,
-        485.3
-      ],
-      "date": "Dec 29, 1893 – Jan 9, 1894",
-      "era": "pre-bloomsday",
-      "track": "bloom-track",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Leopold and Molly's son dies at eleven days old; marital sexual relations cease thereafter, shaping the emotional architecture of June 16, 1904."
-    },
-    {
-      "id": "ul-howth-marriage",
-      "name": "Howth Head Proposal & Bloom–Tweedy…",
-      "at": [
-        151.2,
-        640.9
-      ],
-      "date": "Sept 10 & Oct 8, 1888",
-      "era": "pre-bloomsday",
-      "track": "molly-boylan-track",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Howth Head Proposal & Bloom–Tweedy Marriage — Among the rhododendrons on Howth Head, Molly passes seedcake from her mouth to Leopold's and says 'yes'; they marry on October 8, 1888."
-    },
-    {
-      "id": "ul-may-death",
-      "name": "Death of May Dedalus",
-      "at": [
-        151.2,
-        265.9
-      ],
-      "date": "June 26, 1903",
-      "era": "pre-bloomsday",
-      "track": "stephen-track",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Recalled from Paris by telegram, Stephen refuses his dying mother's plea to kneel and pray; almost one year later he still wears mourning black."
-    },
-    {
-      "id": "ul-ep1-telemachus",
-      "name": "Ep. 1 Telemachus — Martello Tower…",
-      "at": [
-        302.4,
-        241
-      ],
-      "date": "June 16, 1904 · 08:00",
-      "era": "morning-parallel",
-      "track": "stephen-track",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ep. 1 Telemachus — Martello Tower Shave & Key Surrender — Buck Mulligan mocks the Mass atop Sandycove Martello Tower; English guest Haines visits; Stephen surrenders the tower key at the Forty Foot, vowing 'I will not sleep here tonight.'"
-    },
-    {
-      "id": "ul-ep2-nestor",
-      "name": "Ep. 2 Nestor — Clifton School,…",
-      "at": [
-        419.8,
-        297.8
-      ],
-      "date": "June 16, 1904 · 10:00",
-      "era": "morning-parallel",
-      "track": "stephen-track",
-      "kind": "milestone",
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Ep. 2 Nestor — Clifton School, Dalkey & Mr. Deasy — Stephen teaches Roman history ('History is a nightmare from which I am trying to awake'), receives £3 12s pay from antisemitic headmaster Garrett Deasy, and agrees to deliver Deasy's…"
-    },
-    {
-      "id": "ul-ep3-proteus",
-      "name": "Ep. 3 Proteus — Sandymount Strand…",
-      "at": [
-        537.1,
-        269.4
-      ],
-      "date": "June 16, 1904 · 11:00",
-      "era": "morning-parallel",
-      "track": "stephen-track",
-      "kind": "milestone",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ep. 3 Proteus — Sandymount Strand Interior Monologue — Walking the tidal flats of Sandymount Strand ('Ineluctable modality of the visible'), Stephen meditates on Aristotle, birth, Paris exile, and writes a poem fragment on the torn edge…"
-    },
-    {
-      "id": "ul-ep4-calypso",
-      "name": "Ep. 4 Calypso — Pork Kidney,…",
-      "at": [
-        302.4,
-        428.5
-      ],
-      "date": "June 16, 1904 · 08:00",
-      "era": "morning-parallel",
-      "track": "bloom-track",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ep. 4 Calypso — Pork Kidney, Breakfast & Boylan's Letter — Simultaneous with Telemachus: Bloom buys a pork kidney at Dlugacz's, serves Molly breakfast in bed at 7 Eccles St, and hands her Blazes Boylan's bold-handed note announcing a 4:00…"
-    },
-    {
-      "id": "ul-ep5-lotus",
-      "name": "Ep. 5 Lotus-Eaters — Martha…",
-      "at": [
-        537.1,
-        485.3
-      ],
-      "date": "June 16, 1904 · 10:00",
-      "era": "morning-parallel",
-      "track": "bloom-track",
-      "kind": "milestone",
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Ep. 5 Lotus-Eaters — Martha Clifford's Letter & Sweny's Soap — Under alias 'Henry Flower,' Bloom collects Martha Clifford's letter at Westland Row PO, buys lemon soap at Sweny's chemist, inadvertently hands Bantam Lyons a Ascot Gold Cup…"
-    },
-    {
-      "id": "ul-ep6-hades",
-      "name": "Ep. 6 Hades — Paddy Dignam's…",
-      "at": [
-        419.8,
-        828.4
-      ],
-      "date": "June 16, 1904 · 11:00",
-      "era": "morning-parallel",
-      "track": "dublin-chorus-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ep. 6 Hades — Paddy Dignam's Funeral at Glasnevin — Bloom rides in the funeral carriage with Simon Dedalus, Martin Cunningham, and Jack Power across Dublin's four waterways to Prospect Cemetery—spotting both Stephen (in Sandymount) and…"
-    },
-    {
-      "id": "ul-ep7-aeolus",
-      "name": "Ep. 7 Aeolus — Freeman's Journal…",
-      "at": [
-        606.3,
-        428.5
-      ],
-      "date": "June 16, 1904 · 12:00",
-      "era": "midday-near-misses",
-      "track": "bloom-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ep. 7 Aeolus — Freeman's Journal (First Near-Miss) — Bloom pitches Alexander Keyes's crossed-keys ad to editor Myles Crawford; Stephen arrives moments later with Deasy's letter and tells his 'Parable of the Plums' as Bloom exits—their…"
-    },
-    {
-      "id": "ul-ep8-lestrygonians",
-      "name": "Ep. 8 Lestrygonians — Davy Byrne's…",
-      "at": [
-        730.1,
-        485.3
-      ],
-      "date": "June 16, 1904 · 13:00",
-      "era": "midday-near-misses",
-      "track": "bloom-track",
-      "kind": "milestone",
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Ep. 8 Lestrygonians — Davy Byrne's Lunch & Spotting Boylan — Bloom drops the 'Elijah is coming' throwaway into the Liffey, eats a Gorgonzola sandwich and burgundy at Davy Byrne's while remembering Howth Head, and darts into the National…"
-    },
-    {
-      "id": "ul-ep9-scylla",
-      "name": "Ep. 9 Scylla and Charybdis —…",
-      "at": [
-        668.2,
-        265.9
-      ],
-      "date": "June 16, 1904 · 14:00",
-      "era": "midday-near-misses",
-      "track": "stephen-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ep. 9 Scylla and Charybdis — National Library Hamlet Debate — Stephen expounds his biographical theory of Hamlet and paternity ('a mystical estate') before AE, John Eglinton, and Buck Mulligan; Bloom inspects the Kilkenny People and walks…"
-    },
-    {
-      "id": "ul-ep10-conmee-cavalcade",
-      "name": "Ep. 10 Wandering Rocks — Fr.…",
-      "at": [
-        876.5,
-        828.4
-      ],
-      "date": "June 16, 1904 ·…",
-      "era": "wandering-rocks-sirens",
-      "track": "dublin-chorus-track",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ep. 10 Wandering Rocks — Fr. Conmee & The Viceregal Cavalcade — Nineteen interlocking Dublin vignettes open with Father John Conmee riding to Artane for Patrick Dignam and close with the Earl of Dudley's Viceregal Cavalcade sweeping…"
-    },
-    {
-      "id": "ul-ep10-boylan-molly-dilly",
-      "name": "Ep. 10 Wandering Rocks — Sweets of…",
-      "at": [
-        799.3,
-        616
-      ],
-      "date": "June 16, 1904 ·…",
-      "era": "wandering-rocks-sirens",
-      "track": "molly-boylan-track",
-      "kind": "divergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ep. 10 Wandering Rocks — Sweets of Sin, Dilly's Primer & Thornton's Basket — Molly tosses a penny from 7 Eccles St to the one-legged sailor; Blazes Boylan buys fruit and port at Thornton's; Bloom buys erotic novel Sweets of Sin at…"
-    },
-    {
-      "id": "ul-ep11-sirens",
-      "name": "Ep. 11 Sirens — Ormond Hotel &…",
-      "at": [
-        953.7,
-        672.8
-      ],
-      "date": "June 16, 1904 · 16:00",
-      "era": "wandering-rocks-sirens",
-      "track": "molly-boylan-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Ep. 11 Sirens — Ormond Hotel & Boylan's 4:00 PM Arrival — In a musical fugue at the Ormond Hotel bar, Simon Dedalus sings 'M'appari' while Bloom dines with Richie Goulding and listens in agony as Boylan's jaunting car jingles northward to…"
-    },
-    {
-      "id": "ul-ep12-cyclops",
-      "name": "Ep. 12 Cyclops — The Citizen at…",
-      "at": [
-        876.5,
-        453.4
-      ],
-      "date": "June 16, 1904 ·…",
-      "era": "wandering-rocks-sirens",
-      "track": "bloom-track",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ep. 12 Cyclops — The Citizen at Barney Kiernan's — Wrongly suspected of winning on 'Throwaway' without buying drinks, Bloom defends love and justice against the xenophobic Citizen, who hurls a biscuit tin as Martin Cunningham spirits…"
-    },
-    {
-      "id": "ul-ep13-nausicaa",
-      "name": "Ep. 13 Nausicaa — Sandymount…",
-      "at": [
-        1022.9,
-        428.5
-      ],
-      "date": "June 16, 1904 · 20:00",
-      "era": "evening-nighttown",
-      "track": "bloom-track",
-      "kind": "milestone",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ep. 13 Nausicaa — Sandymount Fireworks & Stopped Watch — On Sandymount Strand during evening benediction, Bloom shares a silent voyeuristic climax with Gerty MacDowell as Mirus Bazaar fireworks burst, then notices his pocket watch stopped…"
-    },
-    {
-      "id": "ul-ep15-circe",
-      "name": "Ep. 15 Circe — Nighttown…",
-      "at": [
-        1146.7,
-        485.3
-      ],
-      "date": "June 17, 1904 · 00:00",
-      "era": "evening-nighttown",
-      "track": "bloom-track",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Ep. 15 Circe — Nighttown Hallucinations, Private Carr & Vision of Rudy — In Bella Cohen's Monto brothel, Bloom and Stephen confront hallucinatory phantoms (Virág, Bella/Bello, May Dedalus's corpse). Stephen shatters the chandelier crying…"
-    },
-    {
-      "id": "ul-ep14-oxen",
-      "name": "Ep. 14 Oxen of the Sun — Holles…",
-      "at": [
-        1084.8,
-        265.9
-      ],
-      "date": "June 16, 1904 ·…",
-      "era": "evening-nighttown",
-      "track": "stephen-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ep. 14 Oxen of the Sun — Holles Street Maternity Hospital — While Mina Purefoy gives birth upstairs, Bloom joins Stephen and carousing medical students downstairs (narrated through evolving centuries of English prose). After drinking at…"
-    },
-    {
-      "id": "ul-ep16-eumaeus",
-      "name": "Ep. 16 Eumaeus — Butt Bridge…",
-      "at": [
-        1273,
-        453.4
-      ],
-      "date": "June 17, 1904 · 01:00",
-      "era": "nostos-return",
-      "track": "bloom-track",
-      "kind": "milestone",
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Ep. 16 Eumaeus — Butt Bridge Cabman's Shelter — Exhausted after Nighttown, Bloom revives Stephen with coffee and a bun at Skin-the-Goat's shelter, listening to sailor W.B. Murphy's tall tales before inviting Stephen home."
-    },
-    {
-      "id": "ul-ep17-ithaca",
-      "name": "Ep. 17 Ithaca — 7 Eccles Street…",
-      "at": [
-        1273,
-        265.9
-      ],
-      "date": "June 17, 1904 · 02:00",
-      "era": "nostos-return",
-      "track": "stephen-track",
-      "kind": "divergence",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Ep. 17 Ithaca — 7 Eccles Street Kitchen, Cocoa & Parting — Keyless Bloom scales the area railings to let Stephen into 7 Eccles St; in impersonal scientific catechism they drink Epps's cocoa, compare Hebrew and Irish, urinate beneath the…"
-    },
-    {
-      "id": "ul-ep18-penelope",
-      "name": "Ep. 18 Penelope — Molly's…",
-      "at": [
-        1273,
-        640.9
-      ],
-      "date": "June 17, 1904 ·…",
-      "era": "nostos-return",
-      "track": "molly-boylan-track",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Ep. 18 Penelope — Molly's Nocturnal Soliloquy ('Yes') — Awakened by Bloom's request for breakfast in bed, Molly flows through eight unpunctuated sentences spanning Gibraltar, Boylan, Milly, Rudy, and Stephen before culminating in her…"
-    }
-  ],
-  "links": [
-    {
-      "from": "ul-rudy-death",
-      "to": "ul-ep15-circe",
-      "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "Loss of infant Rudy…"
-    },
-    {
-      "from": "ul-may-death",
-      "to": "ul-ep15-circe",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Unresolved deathbed…"
-    },
-    {
-      "from": "ul-ep4-calypso",
-      "to": "ul-ep11-sirens",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Boylan's 08:30 note sets…"
-    },
-    {
-      "from": "ul-ep5-lotus",
-      "to": "ul-ep12-cyclops",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Inadvertent 'Throwaway'…"
-    },
-    {
-      "from": "ul-ep11-sirens",
-      "to": "ul-ep13-nausicaa",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Bloom's watch stops at…"
-    },
-    {
-      "from": "ul-ep7-aeolus",
-      "to": "ul-ep14-oxen",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Near-misses in Aeolus…"
-    },
-    {
-      "from": "ul-ep14-oxen",
-      "to": "ul-ep15-circe",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Mulligan abandons…"
-    },
-    {
-      "from": "ul-ep15-circe",
-      "to": "ul-ep17-ithaca",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Bloom's rescue leads to…"
-    },
-    {
-      "from": "ul-howth-marriage",
-      "to": "ul-ep18-penelope",
-      "kind": "time-loop",
-      "certainty": "canonical",
-      "label": "Molly's closing memory…"
-    }
-  ],
-  "note": "Chronological structure of Ulysses (Synchronized Single-Day Dublin Clock: Thursday, June…). Temporal mechanics: Parallel morning reset (08:00–12:00): Episodes 1–3 (Telemachia, Stephen) and Episodes 4–6 (Calypso–Hades, Bloom) rewind the clock to 08:00 AM and run simultaneously across opposite sides of Dublin before first overlapping at 12:00 Noon in Episode 7 (Aeolus).; Wandering Rocks 19-cut labyrinth…",
+  "calendar": "Synchronized Single-Day Dublin Clock",
   "sources": [
     "https://www.gutenberg.org/ebooks/4300",
     "https://en.wikipedia.org/wiki/Ulysses_(novel)",
@@ -662,5 +13,661 @@
     "https://en.wikipedia.org/wiki/Gilbert_schema_for_Ulysses",
     "https://en.wikipedia.org/wiki/Linati_schema_for_Ulysses",
     "https://joyceproject.com/"
+  ],
+  "note": "The quintessential synchronized single-day literary clock",
+  "clock": {
+    "t0": 480,
+    "t1": 1650,
+    "stepMajor": 180,
+    "stepMinor": 60,
+    "format": "HH:MM",
+    "prologue": {
+      "label": "Memory & Past",
+      "dates": "1886–1903",
+      "width": 118,
+      "t0": 0,
+      "t1": 120
+    },
+    "phases": [
+      {
+        "label": "Morning",
+        "t0": 480,
+        "t1": 720,
+        "tone": "morning"
+      },
+      {
+        "label": "Midday",
+        "t0": 720,
+        "t1": 960,
+        "tone": "noon"
+      },
+      {
+        "label": "Afternoon & Dusk",
+        "t0": 960,
+        "t1": 1200,
+        "tone": "dusk"
+      },
+      {
+        "label": "Nighttown & Nostos",
+        "t0": 1200,
+        "t1": 1650,
+        "tone": "night"
+      }
+    ],
+    "chimes": [
+      {
+        "t": 480,
+        "label": "08:00",
+        "major": true
+      },
+      {
+        "t": 720,
+        "label": "Noon",
+        "major": true
+      },
+      {
+        "t": 960,
+        "label": "16:00",
+        "major": true
+      },
+      {
+        "t": 1200,
+        "label": "20:00",
+        "major": true
+      },
+      {
+        "t": 1440,
+        "label": "Midnight",
+        "major": true
+      }
+    ]
+  },
+  "synchronies": [
+    {
+      "id": "sync-aeolus",
+      "t": 720,
+      "label": "Aeolus Near-Miss",
+      "tracks": [
+        "ul-stephen",
+        "ul-bloom"
+      ],
+      "kind": "near-miss"
+    },
+    {
+      "id": "sync-rocks",
+      "t": 900,
+      "label": "Wandering Rocks 19-Cut Sync",
+      "tracks": [
+        "ul-stephen",
+        "ul-dublin"
+      ],
+      "kind": "spectacle"
+    },
+    {
+      "id": "sync-sirens",
+      "t": 990,
+      "label": "16:30 Ormond / Eccles Split",
+      "tracks": [
+        "ul-bloom",
+        "ul-molly"
+      ],
+      "kind": "spectacle"
+    },
+    {
+      "id": "sync-circe",
+      "t": 1440,
+      "label": "Midnight Nighttown",
+      "tracks": [
+        "ul-stephen",
+        "ul-bloom"
+      ],
+      "kind": "meeting"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "ul-stephen",
+      "label": "Stephen Dedalus",
+      "sublabel": "Telemachus",
+      "kind": "personal",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "ul-bloom",
+      "label": "Leopold Bloom",
+      "sublabel": "Odysseus",
+      "kind": "personal",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "ul-molly",
+      "label": "Molly Bloom & Boylan",
+      "sublabel": "7 Eccles St & 16:00 Rendezvous",
+      "kind": "thread",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "ul-dublin",
+      "label": "Dublin Chorus & Sync",
+      "sublabel": "Mulligan",
+      "kind": "world",
+      "tint": "#b57d18"
+    }
+  ],
+  "spans": [
+    {
+      "id": "sp-1",
+      "label": "Stephen's Bloomsday Arc",
+      "track": "ul-stephen",
+      "t0": 480,
+      "t1": 1590,
+      "kind": "location",
+      "books": [
+        "Part I · Telemachia (08:00–12:00)",
+        "Part II · Morning & Midday (08:00–15:00)",
+        "Part II · Afternoon & Nighttown (16:00–00:00)"
+      ],
+      "note": "08:00 – 02:30 (Ep. 1–17) — Sandycove Martello Tower → Dalkey → Sandymount → Freeman's Journal → National Library → Holles St → Nighttown → 7 Eccles Street."
+    },
+    {
+      "id": "sp-2",
+      "label": "Bloom's 18-Hour Dublin Odyssey",
+      "track": "ul-bloom",
+      "t0": 480,
+      "t1": 1605,
+      "kind": "location",
+      "books": [
+        "Part II · Morning & Midday (08:00–15:00)",
+        "Part II · Afternoon & Nighttown (16:00–00:00)",
+        "Part III · Nostos (00:00–03:00)"
+      ],
+      "note": "08:00 – 02:45 (Ep. 4–17) — 7 Eccles St → Westland Row → Glasnevin → Abbey St → Davy Byrne's → Ormond → Kiernan's → Sandymount → Holles St → Nighttown → 7 Eccles St."
+    },
+    {
+      "id": "sp-3",
+      "label": "Wandering Rocks 19-Cut Sync",
+      "track": "ul-dublin",
+      "t0": 895,
+      "t1": 960,
+      "kind": "location",
+      "books": [
+        "Part II · Wandering Rocks (15:00–16:00)"
+      ],
+      "note": "14:55 – 16:00 (Ep. 10) — Nineteen interlocking street-level vignettes synchronized by the Elijah throwaway floating down the Liffey."
+    },
+    {
+      "id": "sp-4",
+      "label": "Stopped Watch & 16:00 Shadow",
+      "track": "ul-molly",
+      "t0": 510,
+      "t1": 1260,
+      "kind": "location",
+      "books": [
+        "Part II · Wandering Rocks (15:00–16:00)",
+        "Part II · Afternoon & Nighttown (16:00–00:00)"
+      ],
+      "note": "08:30 – 21:00 (Ep. 4–13) — From Boylan's morning letter through the 16:00–16:30 tryst (when Bloom's pocket watch stops at 16:30) until Nausicaa's cuckoo clock chimes."
+    }
+  ],
+  "events": [
+    {
+      "id": "ul-rudolph",
+      "name": "Rudolph Bloom's Suicide",
+      "t": 26.3,
+      "date": "June 27, 1886",
+      "era": "ul-past",
+      "track": "ul-bloom",
+      "kind": "death",
+      "books": [
+        "Part II · Morning & Midday (08:00–15:00)"
+      ],
+      "note": "Haunts Bloom during Paddy Dignam's funeral in Hades (Ep. 6) and resurfaces in Ithaca (Ep. 17) as the anniversary approaches.",
+      "prologue": true
+    },
+    {
+      "id": "ul-howth",
+      "name": "Howth Head & Bloom Wedding",
+      "t": 48.8,
+      "date": "Sep–Oct 1888",
+      "era": "ul-past",
+      "track": "ul-molly",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Part III · Nostos (00:00–03:00)"
+      ],
+      "note": "Leopold proposes to Marion Tweedy on Howth Head (Sept 10, 1888) and weds her Oct 8, 1888—the luminous memory closing both Lestrygonians and Penelope.",
+      "prologue": true
+    },
+    {
+      "id": "ul-rudy",
+      "name": "Birth & Death of Infant Rudy",
+      "t": 71.3,
+      "date": "Dec 1893–Jan 1894",
+      "era": "ul-past",
+      "track": "ul-bloom",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Part II · Afternoon & Nighttown (16:00–00:00)"
+      ],
+      "note": "Rudy lives Dec 29, 1893 – Jan 9, 1894; since his death Bloom and Molly have had no complete intercourse, priming Bloom's paternal care for Stephen and his Circe vision of Rudy.",
+      "prologue": true
+    },
+    {
+      "id": "ul-may",
+      "name": "Death of May Dedalus",
+      "t": 93.8,
+      "date": "June 26, 1903",
+      "era": "ul-past",
+      "track": "ul-stephen",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Part I · Telemachia (08:00–12:00)"
+      ],
+      "note": "Stephen's refusal to kneel and pray at his dying mother's bedside generates the guilt ('agenbite of inwit') tormenting him from Telemachus to Circe.",
+      "prologue": true
+    },
+    {
+      "id": "ul-ep1",
+      "name": "08:00 · Ep. 1 Telemachus",
+      "t": 480,
+      "date": "Jun 16 · 08:00",
+      "era": "ul-morning",
+      "track": "ul-stephen",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Part I · Telemachia (08:00–12:00)"
+      ],
+      "note": "08:00, Sandycove Martello Tower (Theology / Heir): Buck Mulligan mocks the Mass, English guest Haines broods, Stephen hands over the tower key, and vows not to sleep there tonight."
+    },
+    {
+      "id": "ul-ep4",
+      "name": "08:00 · Ep. 4 Calypso",
+      "t": 480,
+      "date": "Jun 16 · 08:00",
+      "era": "ul-morning",
+      "track": "ul-bloom",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Part II · Morning & Midday (08:00–15:00)"
+      ],
+      "note": "08:00 clock reset, 7 Eccles Street (Kidney / Economics): Bloom feeds the cat, buys a kidney at Dlugacz's, delivers Blazes Boylan's envelope to Molly in bed, and reads Titbits in the outhouse."
+    },
+    {
+      "id": "ul-ep2",
+      "name": "10:00 · Ep. 2 Nestor",
+      "t": 600,
+      "date": "Jun 16 · 10:00",
+      "era": "ul-morning",
+      "track": "ul-stephen",
+      "kind": "milestone",
+      "books": [
+        "Part I · Telemachia (08:00–12:00)"
+      ],
+      "note": "10:00, Clifton School, Dalkey (History / Horse): Stephen teaches Pyrrhus, collects wages from headmaster Deasy ('History is a nightmare from which I am trying to awake'), and takes Deasy's foot-and-mouth letter to the press."
+    },
+    {
+      "id": "ul-ep5",
+      "name": "10:00 · Ep. 5 Lotus-Eaters",
+      "t": 600,
+      "date": "Jun 16 · 10:00",
+      "era": "ul-morning",
+      "track": "ul-bloom",
+      "kind": "milestone",
+      "books": [
+        "Part II · Morning & Midday (08:00–15:00)"
+      ],
+      "note": "10:00, Westland Row & Sweny's Chemist (Botany / Eucharist): Bloom collects a love letter as 'Henry Flower', accidentally tips Bantam Lyons on Ascot outsider Throwaway, buys lemon soap, and visits the baths."
+    },
+    {
+      "id": "ul-ep3",
+      "name": "11:00 · Ep. 3 Proteus",
+      "t": 660,
+      "date": "Jun 16 · 11:00",
+      "era": "ul-morning",
+      "track": "ul-stephen",
+      "kind": "milestone",
+      "books": [
+        "Part I · Telemachia (08:00–12:00)"
+      ],
+      "note": "11:00, Sandymount Strand (Philology / Tide): Walking south along the tide line, Stephen meditates on Aristotle, Paris memories, and writes a poem fragment on a torn strip of Deasy's letter."
+    },
+    {
+      "id": "ul-ep6",
+      "name": "11:00 · Ep. 6 Hades",
+      "t": 660,
+      "date": "Jun 16 · 11:00",
+      "era": "ul-morning",
+      "track": "ul-bloom",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Part II · Morning & Midday (08:00–15:00)"
+      ],
+      "note": "11:00, Sandymount to Glasnevin (Heart / Religion): Riding with Simon Dedalus, Martin Cunningham, and Jack Power, Bloom glimpses Stephen from the carriage, spots Boylan, and ponders mortality beside Dignam's grave."
+    },
+    {
+      "id": "ul-ep7",
+      "name": "12:00 · Ep. 7 Aeolus",
+      "t": 720,
+      "date": "Jun 16 · 12:00",
+      "era": "ul-midday",
+      "track": "ul-dublin",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "Part II · Morning & Midday (08:00–15:00)"
+      ],
+      "note": "12:00 Noon, Freeman's Journal offices (Lungs / Rhetoric): Bloom negotiates Alexander Keyes's crossed-keys ad under editor Myles Crawford as Stephen delivers Deasy's letter—missing each other by moments."
+    },
+    {
+      "id": "ul-ep8",
+      "name": "13:00 · Ep. 8 Lestrygonians",
+      "t": 780,
+      "date": "Jun 16 · 13:00",
+      "era": "ul-midday",
+      "track": "ul-bloom",
+      "kind": "milestone",
+      "books": [
+        "Part II · Morning & Midday (08:00–15:00)"
+      ],
+      "note": "13:00, O'Connell Bridge to National Museum (Oesophagus / Architecture): Bloom tosses the 'Elijah is coming' flyer into the Liffey, eats gorgonzola and burgundy at Davy Byrne's, and ducks into the Museum upon spotting Boylan's straw hat."
+    },
+    {
+      "id": "ul-ep9",
+      "name": "14:00 · Ep. 9 Scylla",
+      "t": 840,
+      "date": "Jun 16 · 14:00",
+      "era": "ul-midday",
+      "track": "ul-stephen",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "Part II · Morning & Midday (08:00–15:00)"
+      ],
+      "note": "14:00, National Library (Brain / Literature): Stephen expounds his biographical Hamlet thesis before AE, Eglinton, and Mulligan; checking the Kilkenny People, Bloom walks right between Stephen and Mulligan at the exit."
+    },
+    {
+      "id": "ul-ep10-sync",
+      "name": "15:00 · Ep. 10 Wandering Rocks",
+      "t": 895,
+      "date": "Jun 16 · 14:55–16:00",
+      "era": "ul-afternoon",
+      "track": "ul-dublin",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Part II · Wandering Rocks (15:00–16:00)"
+      ],
+      "note": "14:55–16:00, Streets of Dublin (Blood / Mechanics): Nineteen cross-cut sections framed by Father John Conmee's walk (Sec. 1) and the Viceregal Cavalcade (Sec. 19) as Bloom's crumpled Elijah flyer sails past the Customs House."
+    },
+    {
+      "id": "ul-ep10-mid",
+      "name": "15:25 · Sweets of Sin & Fruit",
+      "t": 910,
+      "date": "Jun 16 · 15:10–15:45",
+      "era": "ul-afternoon",
+      "track": "ul-molly",
+      "kind": "milestone",
+      "books": [
+        "Part II · Wandering Rocks (15:00–16:00)"
+      ],
+      "note": "Simultaneous mid-hour cuts: Molly tosses a coin to the One-Legged Sailor (Sec. 3), Boylan buys pears and port for Molly (Sec. 5), Bloom selects 'Sweets of Sin' (Sec. 10), and Stephen pities sister Dilly at the bookcart (Sec. 13)."
+    },
+    {
+      "id": "ul-ep11-sirens",
+      "name": "16:00 · Ep. 11 Sirens",
+      "t": 960,
+      "date": "Jun 16 · 16:00–16:45",
+      "era": "ul-afternoon",
+      "track": "ul-bloom",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Part II · Afternoon & Nighttown (16:00–00:00)"
+      ],
+      "note": "16:00, Ormond Hotel (Ear / Music): Dining with Richie Goulding while Simon Dedalus sings 'M'appari', Bloom answers Martha Clifford as Boylan's jaunting car jingles toward Eccles St."
+    },
+    {
+      "id": "ul-boylan-tryst",
+      "name": "16:30 · Boylan at 7 Eccles St",
+      "t": 960,
+      "date": "Jun 16 · 16:00–16:30",
+      "era": "ul-afternoon",
+      "track": "ul-molly",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "Part II · Afternoon & Nighttown (16:00–00:00)"
+      ],
+      "note": "Synchronized directly against Sirens: Boylan arrives at 7 Eccles Street with fruit and concert sheet music; Bloom later notices his watch stopped at precisely 4:30 PM."
+    },
+    {
+      "id": "ul-ep12",
+      "name": "17:00 · Ep. 12 Cyclops",
+      "t": 1020,
+      "date": "Jun 16 · 17:00–18:30",
+      "era": "ul-afternoon",
+      "track": "ul-bloom",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Part II · Afternoon & Nighttown (16:00–00:00)"
+      ],
+      "note": "17:00, Barney Kiernan's (Muscle / Politics): Rumored to have won big on 20-to-1 Ascot winner Throwaway, Bloom confronts the antisemitic Citizen with a defense of love and escapes a hurled biscuit tin via Martin Cunningham's jaunting car."
+    },
+    {
+      "id": "ul-ep13",
+      "name": "20:00 · Ep. 13 Nausicaa",
+      "t": 1200,
+      "date": "Jun 16 · 20:00–21:00",
+      "era": "ul-nighttown",
+      "track": "ul-bloom",
+      "kind": "milestone",
+      "books": [
+        "Part II · Afternoon & Nighttown (16:00–00:00)"
+      ],
+      "note": "20:00, Sandymount Rocks (Eye / Painting): As Mirus Bazaar fireworks burst and Star of the Sea vespers sound, Bloom watches Gerty MacDowell, discovers his watch stopped at 16:30, and hears the cuckoo clock strike 21:00."
+    },
+    {
+      "id": "ul-ep14",
+      "name": "22:00 · Ep. 14 Oxen of Sun",
+      "t": 1320,
+      "date": "Jun 16 · 22:00–23:30",
+      "era": "ul-nighttown",
+      "track": "ul-stephen",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Part II · Afternoon & Nighttown (16:00–00:00)"
+      ],
+      "note": "22:00, National Maternity Hospital (Womb / Medicine): Written across nine centuries of English prose while Mina Purefoy delivers her son; Bloom joins Stephen's drunken medical students, and when Mulligan & Haines slip away at Burke's pub, Bloom trails Stephen to Nighttown."
+    },
+    {
+      "id": "ul-ep15",
+      "name": "00:00 · Ep. 15 Circe",
+      "t": 1440,
+      "date": "Jun 17 · 00:00–00:45",
+      "era": "ul-nighttown",
+      "track": "ul-stephen",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Part II · Afternoon & Nighttown (16:00–00:00)"
+      ],
+      "note": "00:00 Midnight, Bella Cohen's brothel in Mabbot St (Locomotor / Magic): Hallucinatory expressionist drama peaks when Stephen smashes the chandelier at his mother's ghost, is knocked down by Private Carr, and rescued by Bloom—who sees a vision of eleven-year-old Rudy."
+    },
+    {
+      "id": "ul-ep16",
+      "name": "01:00 · Ep. 16 Eumaeus",
+      "t": 1500,
+      "date": "Jun 17 · 01:00–01:45",
+      "era": "ul-nostos",
+      "track": "ul-bloom",
+      "kind": "milestone",
+      "books": [
+        "Part III · Nostos (00:00–03:00)"
+      ],
+      "note": "01:00, Skin-the-Goat's Cabman's Shelter (Nerves / Navigation): Exhausted Bloom revives Stephen with coffee and bun, listens to sailor W.B. Murphy's tall yarns, and walks Stephen arm-in-arm north to Eccles Street."
+    },
+    {
+      "id": "ul-ep17",
+      "name": "02:00 · Ep. 17 Ithaca",
+      "t": 1560,
+      "date": "Jun 17 · 02:00–02:45",
+      "era": "ul-nostos",
+      "track": "ul-bloom",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Part III · Nostos (00:00–03:00)"
+      ],
+      "note": "02:00, 7 Eccles Street (Skeleton / Science): Keyless Bloom climbs the area railings, brews Epps's cocoa, gazes with Stephen at the heaventree of stars as St. George's tolls, bids Stephen farewell, and settles head-to-foot beside Molly."
+    },
+    {
+      "id": "ul-ep18",
+      "name": "02:45 · Ep. 18 Penelope",
+      "t": 1605,
+      "date": "Jun 17 · 02:45–03:30",
+      "era": "ul-nostos",
+      "track": "ul-molly",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Part III · Nostos (00:00–03:00)"
+      ],
+      "note": "Beyond clock time (~02:45–03:30), 7 Eccles St bed (Flesh / Earth): Eight unpunctuated sentences sweep from Boylan, Gibraltar youth, and Stephen back to Howth Head's proposal: 'yes I said yes I will Yes.'"
+    }
+  ],
+  "links": [
+    {
+      "from": "ul-ep1",
+      "to": "ul-ep4",
+      "kind": "time-loop",
+      "certainty": "canonical",
+      "label": "08:00 clock reset",
+      "shortLabel": "08:00 clock reset",
+      "books": [
+        "Part I · Telemachia (08:00–12:00)",
+        "Part II · Morning & Midday (08:00–15:00)"
+      ],
+      "note": "Narrative resets from 11:00 (Proteus) back to 08:00 to align Bloom's morning with Stephen's."
+    },
+    {
+      "from": "ul-ep5",
+      "to": "ul-ep12",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Throwaway tip",
+      "shortLabel": "Throwaway tip",
+      "books": [
+        "Part II · Morning & Midday (08:00–15:00)",
+        "Part II · Afternoon & Nighttown (16:00–00:00)"
+      ],
+      "note": "Bloom's unintended 10:00 remark to Bantam Lyons sparks the 17:00 Cyclops Gold Cup confrontation."
+    },
+    {
+      "from": "ul-ep2",
+      "to": "ul-ep7",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Deasy's letter",
+      "shortLabel": "Deasy's letter",
+      "books": [
+        "Part I · Telemachia (08:00–12:00)",
+        "Part II · Morning & Midday (08:00–15:00)"
+      ],
+      "note": "Garrett Deasy's letter draws Stephen to the Freeman's Journal simultaneously with Bloom."
+    },
+    {
+      "from": "ul-ep7",
+      "to": "ul-ep9",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Near-miss #2",
+      "shortLabel": "Near-miss #2",
+      "books": [
+        "Part II · Morning & Midday (08:00–15:00)"
+      ],
+      "note": "After missing at noon in Aeolus, Bloom and Stephen again graze paths at 14:00 in the Library."
+    },
+    {
+      "from": "ul-ep11-sirens",
+      "to": "ul-boylan-tryst",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "16:30 sync",
+      "shortLabel": "16:30 sync",
+      "books": [
+        "Part II · Afternoon & Nighttown (16:00–00:00)"
+      ],
+      "note": "Boylan's Eccles St tryst occurs concurrently with Bloom's Ormond Hotel dinner."
+    },
+    {
+      "from": "ul-boylan-tryst",
+      "to": "ul-ep13",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Watch at 16:30",
+      "shortLabel": "Watch at 16:30",
+      "books": [
+        "Part II · Afternoon & Nighttown (16:00–00:00)"
+      ],
+      "note": "At 20:00 on Sandymount Strand, Bloom finds his watch stopped at 4:30 PM."
+    },
+    {
+      "from": "ul-rudy",
+      "to": "ul-ep15",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Phantom Rudy",
+      "shortLabel": "Phantom Rudy",
+      "books": [
+        "Part II · Afternoon & Nighttown (16:00–00:00)"
+      ],
+      "note": "Guarding knocked-out Stephen in Circe conjures Bloom's vision of eleven-year-old Rudy."
+    },
+    {
+      "from": "ul-may",
+      "to": "ul-ep15",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Mother's ghost",
+      "shortLabel": "Mother's ghost",
+      "books": [
+        "Part I · Telemachia (08:00–12:00)",
+        "Part II · Afternoon & Nighttown (16:00–00:00)"
+      ],
+      "note": "May Dedalus's apparition provokes Stephen's 'Nothung!' chandelier smash."
+    },
+    {
+      "from": "ul-ep14",
+      "to": "ul-ep17",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Father & son",
+      "shortLabel": "Father & son",
+      "books": [
+        "Part II · Afternoon & Nighttown (16:00–00:00)",
+        "Part III · Nostos (00:00–03:00)"
+      ],
+      "note": "Union at Holles St carries through Nighttown and Eumaeus to cocoa at 7 Eccles Street."
+    },
+    {
+      "from": "ul-howth",
+      "to": "ul-ep18",
+      "kind": "time-loop",
+      "certainty": "canonical",
+      "label": "Yes on Howth",
+      "shortLabel": "Yes on Howth",
+      "books": [
+        "Part III · Nostos (00:00–03:00)"
+      ],
+      "note": "Molly's pre-dawn soliloquy loops back to September 1888 on Howth Head."
+    }
   ]
 }

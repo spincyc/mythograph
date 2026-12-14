@@ -1,114 +1,230 @@
 {
   "chart": "timeline",
-  "calendar": "Gregorian historical chronology (1630–1970s) mapped…",
+  "archetype": "cycle",
   "cartouche": [
-    256,
+    290,
     36
   ],
+  "calendar": "Gregorian & Christian Liturgical Chronology",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Gravity%27s_Rainbow",
+    "https://gravitys-rainbow.pynchonwiki.com/",
+    "https://en.wikipedia.org/wiki/V-2_rocket",
+    "https://en.wikipedia.org/wiki/Mittelwerk",
+    "https://en.wikipedia.org/wiki/Potsdam_Conference",
+    "https://en.wikipedia.org/wiki/Herero_and_Nama_genocide",
+    "https://en.wikipedia.org/wiki/L%C3%BCneburg_Heath"
+  ],
+  "note": "Its nine-month wartime spine",
+  "scale": {
+    "unit": "era",
+    "xLeft": 160,
+    "xRight": 1368,
+    "breakGap": 18,
+    "segments": [
+      {
+        "id": "colonial-herero",
+        "t0": 0,
+        "t1": 100,
+        "weight": 1,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "jamf-weimar",
+        "t0": 100,
+        "t1": 200,
+        "weight": 1.5,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "part1-zero",
+        "t0": 200,
+        "t1": 300,
+        "weight": 1.5,
+        "mode": "linear"
+      },
+      {
+        "id": "part2-casino",
+        "t0": 300,
+        "t1": 400,
+        "weight": 1.5,
+        "mode": "linear"
+      },
+      {
+        "id": "part3-zone",
+        "t0": 400,
+        "t1": 500,
+        "weight": 1.9,
+        "mode": "linear"
+      },
+      {
+        "id": "part4-counterforce",
+        "t0": 500,
+        "t1": 600,
+        "weight": 1.5,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "orpheus-1970s",
+        "t0": 600,
+        "t1": 700,
+        "weight": 0.8,
+        "mode": "linear"
+      }
+    ]
+  },
+  "cycle": {
+    "closedLoop": true,
+    "topChannelHeight": 96,
+    "bottomChannelHeight": 96
+  },
   "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
     "ticks": [
       {
-        "x": 121.7,
-        "label": "1630–1908",
-        "sublabel": "Colonial…",
+        "t": 8,
+        "segment": "colonial-herero",
+        "label": "1630s",
         "major": true
       },
       {
-        "x": 327.1,
-        "label": "1919–1943",
-        "sublabel": "Conditioning,…",
+        "t": 88,
+        "segment": "colonial-herero",
+        "label": "1908",
+        "major": false
+      },
+      {
+        "t": 108,
+        "segment": "jamf-weimar",
+        "label": "1920",
         "major": true
       },
       {
-        "x": 550.5,
-        "label": "Sept–Dec 1944",
-        "sublabel": "Part I: Beyond…",
+        "t": 188,
+        "segment": "jamf-weimar",
+        "label": "Nov 1944",
+        "major": false
+      },
+      {
+        "t": 208,
+        "segment": "part1-zero",
+        "label": "Dec 18",
         "major": true
       },
       {
-        "x": 719.9,
-        "label": "Jan–May 1945",
-        "sublabel": "Part II: Casino…",
+        "t": 288,
+        "segment": "part1-zero",
+        "label": "26, 1944",
+        "major": false
+      },
+      {
+        "t": 308,
+        "segment": "part2-casino",
+        "label": "Jan",
         "major": true
       },
       {
-        "x": 907.3,
-        "label": "May–Aug 1945",
-        "sublabel": "Part III: In the…",
+        "t": 388,
+        "segment": "part2-casino",
+        "label": "May 8, 1945",
+        "major": false
+      },
+      {
+        "t": 408,
+        "segment": "part3-zone",
+        "label": "May 18",
         "major": true
       },
       {
-        "x": 1148.7,
-        "label": "Aug–Oct 1945",
-        "sublabel": "Part IV: The…",
+        "t": 488,
+        "segment": "part3-zone",
+        "label": "Aug 6, 1945",
+        "major": false
+      },
+      {
+        "t": 508,
+        "segment": "part4-counterforce",
+        "label": "Aug",
         "major": true
       },
       {
-        "x": 1318.2,
-        "label": "1970s (c. 1973)",
-        "sublabel": "Final Delta-t ·…",
+        "t": 588,
+        "segment": "part4-counterforce",
+        "label": "Sept 14, 1945",
+        "major": false
+      },
+      {
+        "t": 608,
+        "segment": "orpheus-1970s",
+        "label": "1970s",
         "major": true
       }
     ]
   },
   "eras": [
     {
-      "id": "colonial-roots",
-      "label": "Colonial Preterition &…",
-      "dates": "1630–1908",
-      "xLeft": 40,
-      "xRight": 203.4,
-      "kind": "epoch"
+      "id": "colonial-herero",
+      "label": "Puritans & Südwest",
+      "dates": "1630s – 1908",
+      "t0": 0,
+      "t1": 100,
+      "segment": "colonial-herero",
+      "kind": "mythic"
     },
     {
-      "id": "interwar-conditioning",
-      "label": "Conditioning, Weimar &…",
-      "dates": "1919–1943",
-      "xLeft": 209.4,
-      "xRight": 444.8,
+      "id": "jamf-weimar",
+      "label": "Jamf & Weimar Rockets",
+      "dates": "1920 – Nov 1944",
+      "t0": 100,
+      "t1": 200,
+      "segment": "jamf-weimar",
       "kind": "era"
     },
     {
       "id": "part1-zero",
-      "label": "Part I: Beyond the Zero ·…",
-      "dates": "Sept–Dec 1944",
-      "xLeft": 450.8,
-      "xRight": 650.2,
+      "label": "Part I · Beyond Zero",
+      "dates": "Dec 18 – 26, 1944",
+      "t0": 200,
+      "t1": 300,
+      "segment": "part1-zero",
       "kind": "era"
     },
     {
       "id": "part2-casino",
-      "label": "Part II: Casino Hermann…",
-      "dates": "Jan–May 1945",
-      "xLeft": 656.2,
-      "xRight": 783.6,
-      "kind": "era"
+      "label": "Part II · Riviera & 00000",
+      "dates": "Jan – May 8, 1945",
+      "t0": 300,
+      "t1": 400,
+      "segment": "part2-casino",
+      "kind": "dilation"
     },
     {
       "id": "part3-zone",
-      "label": "Part III: In the Zone ·…",
-      "dates": "May–Aug 1945",
-      "xLeft": 789.6,
-      "xRight": 1025,
+      "label": "Part III · In the Zone",
+      "dates": "May 18 – Aug 6, 1945",
+      "t0": 400,
+      "t1": 500,
+      "segment": "part3-zone",
       "kind": "era"
     },
     {
       "id": "part4-counterforce",
-      "label": "Part IV: The Counterforce…",
-      "dates": "Aug–Oct 1945",
-      "xLeft": 1031,
-      "xRight": 1266.4,
+      "label": "Part IV · Counterforce",
+      "dates": "Aug – Sept 14, 1945",
+      "t0": 500,
+      "t1": 600,
+      "segment": "part4-counterforce",
       "kind": "era"
     },
     {
       "id": "orpheus-1970s",
-      "label": "Final Delta-t · The…",
+      "label": "Orpheus Prolepsis",
       "dates": "1970s (c. 1973)",
-      "xLeft": 1272.4,
-      "xRight": 1364,
+      "t0": 600,
+      "t1": 700,
+      "segment": "orpheus-1970s",
       "kind": "apocalypse"
     }
   ],
@@ -116,595 +232,572 @@
     {
       "id": "slothrop",
       "label": "Tyrone Slothrop & PISCES",
-      "sublabel": "London star-map,…",
-      "yTop": 170,
-      "yBottom": 310,
+      "sublabel": "Conditioned subject & Zone",
+      "kind": "personal",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "blicero",
+      "label": "Blicero & Rocket 00000",
+      "sublabel": "Schwarzgerät & Gottfried",
       "kind": "personal",
       "tint": "#286d8a"
     },
     {
-      "id": "blicero-rocket",
-      "label": "Blicero, Gottfried & Rocket…",
-      "sublabel": "Südwest, Holland Oven,…",
-      "yTop": 320,
-      "yBottom": 460,
-      "kind": "thread",
-      "tint": "#9c3543"
-    },
-    {
       "id": "herero-soviet",
-      "label": "Enzian, Schwarzkommando &…",
-      "sublabel": "Lüderitz Bay, Kirghiz…",
-      "yTop": 470,
-      "yBottom": 610,
+      "label": "Enzian & Tchitcherine",
+      "sublabel": "Schwarzkommando & NKVD",
       "kind": "faction",
       "tint": "#2b7a57"
     },
     {
       "id": "pokler-cinema",
-      "label": "Pökler, Erdmann & Ufa / Dora",
-      "sublabel": "Weimar film,…",
-      "yTop": 620,
-      "yBottom": 760,
+      "label": "Pökler, Dora & Cinema",
+      "sublabel": "VfR, Ufa & Mittelwerk",
       "kind": "thread",
-      "tint": "#7b4397"
+      "tint": "#b57d18"
     },
     {
       "id": "counterforce",
-      "label": "Roger Mexico, Prentice &…",
-      "sublabel": "White Visitation…",
-      "yTop": 770,
-      "yBottom": 910,
+      "label": "Mexico & Counterforce",
+      "sublabel": "Statistics & resistance",
       "kind": "faction",
-      "tint": "#a37a2b"
+      "tint": "#6a3c85"
     }
   ],
   "spans": [
     {
-      "label": "Herero & Nama Genocide in German…",
-      "track": "herero-soviet",
-      "x0": 150,
-      "x1": 775.2,
-      "y": 597,
-      "h": 13,
-      "kind": "war",
-      "note": "Von Trotha's extermination campaign creates the colonial trauma powering the Zone-Herero Schwarzkommando."
-    },
-    {
-      "label": "Peenemünde & Mittelwerk A-4 /…",
-      "track": "pokler-cinema",
-      "x0": 225.4,
-      "x1": 757.2,
-      "y": 747,
-      "h": 13,
-      "kind": "war",
-      "note": "German ballistic rocket development culminating in slave-labor assembly inside Dora-Mittelbau tunnels."
-    },
-    {
-      "label": "V-2 Bombardment of London &…",
-      "track": "blicero-rocket",
-      "x0": 150,
-      "x1": 860,
-      "y": 447,
-      "h": 13,
-      "kind": "war",
-      "note": "Supersonic ballistic strikes fired from Dutch mobile batteries across the North Sea."
-    },
-    {
-      "label": "The Zone Interregnum (Post-VE…",
+      "id": "sp-1",
+      "label": "V-2 Bombardment of London",
       "track": "slothrop",
-      "x0": 150,
-      "x1": 775.2,
-      "y": 297,
-      "h": 13,
-      "kind": "era",
-      "note": "Brief chaotic summer before Cold War borders harden, during which Slothrop roams as Rocketman and dissolves."
+      "t0": 184,
+      "t1": 350,
+      "kind": "war",
+      "books": [
+        "Part I: Beyond the Zero",
+        "Part II: Un Perm' au Casino Hermann Goering"
+      ],
+      "note": "Sept 1944–Mar 1945 — Supersonic German A4/V-2 campaign whose impact arrives before the screaming sound of approach."
+    },
+    {
+      "id": "sp-2",
+      "label": "Pökler's Yearly Ilse Visits",
+      "track": "pokler-cinema",
+      "t0": 156,
+      "t1": 430,
+      "kind": "cycle",
+      "books": [
+        "Part III: In the Zone"
+      ],
+      "note": "1937–May 1945 — Weissmann doles out yearly summer visits with a girl who may or may not be Ilse at Zwölfkinder."
+    },
+    {
+      "id": "sp-3",
+      "label": "Slothrop's Zone Odyssey",
+      "track": "slothrop",
+      "t0": 412,
+      "t1": 524,
+      "kind": "voyage",
+      "books": [
+        "Part III: In the Zone",
+        "Part IV: The Counterforce"
+      ],
+      "note": "May 18–Aug 1945 — Rocketman's picaresque hunt from Mittelwerk and Potsdam to Peenemünde and Cuxhaven."
+    },
+    {
+      "id": "sp-4",
+      "label": "Schwarzkommando 00001 Quest",
+      "track": "herero-soviet",
+      "t0": 322,
+      "t1": 588,
+      "kind": "voyage",
+      "books": [
+        "Part IV: The Counterforce"
+      ],
+      "note": "Jan–Sept 14, 1945 — Enzian's Zone-Hereros salvage rocket components across occupied Germany to assemble 00001."
+    },
+    {
+      "id": "sp-5",
+      "label": "Parabolic Arc of Rocket 00000",
+      "track": "blicero",
+      "t0": 362,
+      "t1": 668,
+      "kind": "voyage",
+      "books": [
+        "Part IV: The Counterforce"
+      ],
+      "note": "Easter 1945 → 1970s — Rocket 00000 launches from Lüneburg Heath on Easter 1945 and hangs above Los Angeles in the 1970s."
     }
   ],
   "events": [
     {
-      "id": "gr-william-1630",
-      "name": "William Slothrop Arrives on the…",
-      "at": [
-        121.7,
-        245.6
-      ],
-      "date": "1630–1650s",
-      "era": "colonial-roots",
+      "id": "gr-william-slothrop",
+      "name": "William Slothrop's Preterition",
+      "t": 22,
+      "segment": "colonial-herero",
+      "date": "1630s",
+      "era": "colonial-herero",
       "track": "slothrop",
       "kind": "milestone",
-      "offset": [
-        10,
-        -4
+      "major": true,
+      "books": [
+        "Part III: In the Zone"
       ],
-      "note": "William Slothrop Arrives on the Arbella & Writes On Preterition — Founding Slothrop ancestor settles in Massachusetts Bay and defends the Preterite before his tract is burned in Boston."
-    },
-    {
-      "id": "gr-dodo-1640s",
-      "name": "Frans Van der Groov's Mauritius…",
-      "at": [
-        121.7,
-        395.6
-      ],
-      "date": "c. 1640s",
-      "era": "colonial-roots",
-      "track": "blicero-rocket",
-      "kind": "death",
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Frans Van der Groov's Mauritius Dodo Slaughter — Katje Borgesius's Dutch ancestor hunts flightless dodos on Mauritius, foreshadowing modern technological extermination."
+      "note": "Arriving in Massachusetts Bay, Tyrone's forebear herds pigs along the Boston Post Road and defends the passed-over 'Preterite' against Puritan election, sparking a heresy book-burning."
     },
     {
       "id": "gr-herero-1904",
-      "name": "Herero Genocide & Baltic Fleet…",
-      "at": [
-        121.7,
-        545.6
-      ],
-      "date": "1904–1905",
-      "era": "colonial-roots",
+      "name": "Herero Genocide in Südwest",
+      "t": 76,
+      "segment": "colonial-herero",
+      "date": "1904–1908",
+      "era": "colonial-herero",
       "track": "herero-soviet",
       "kind": "apocalypse",
       "major": true,
-      "offset": [
-        10,
-        -4
+      "books": [
+        "Part III: In the Zone"
       ],
-      "note": "Herero Genocide & Baltic Fleet Stop at Lüderitz Bay — During the German extermination of the Herero, a Russian naval gunner ashore from Rozhestvensky's fleet fathers Enzian with a Herero woman."
+      "note": "Imperial Germany's genocidal Vernichtungsbefehl against the Herero and Nama peoples creates the exiled Zone-Herero diaspora torn between Enzian's redemption and the Empty Ones' tribal suicide."
     },
     {
-      "id": "gr-infant-tyrone-1920",
-      "name": "Laszlo Jamf Conditions Infant…",
-      "at": [
-        327.1,
-        245.6
-      ],
-      "date": "c. 1920",
-      "era": "interwar-conditioning",
+      "id": "gr-jamf-1920",
+      "name": "Jamf Conditions Baby Slothrop",
+      "t": 112,
+      "segment": "jamf-weimar",
+      "date": "1920",
+      "era": "jamf-weimar",
       "track": "slothrop",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Laszlo Jamf Conditions Infant Tyrone to Imipolex G — Under a secret tuition deal with Broderick Slothrop and Lyle Bland, IG Farben chemist Laszlo Jamf conditions infant Tyrone's erectile reflex to the aromatic polymer Imipolex G."
-    },
-    {
-      "id": "gr-sudwest-1922",
-      "name": "Weissmann Adopts Young Enzian in…",
-      "at": [
-        327.1,
-        395.6
-      ],
-      "date": "1922",
-      "era": "interwar-conditioning",
-      "track": "blicero-rocket",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Weissmann Adopts Young Enzian in South-West Africa — During the Bondelswarts uprising (intersecting Pynchon's V.), Lieutenant Weissmann takes young Enzian under his wing and brings him to Germany."
-    },
-    {
-      "id": "gr-alpdrucken-1929",
-      "name": "Filming of Alpdrücken; Conception…",
-      "at": [
-        243.4,
-        676
-      ],
-      "date": "1929–1930",
-      "era": "interwar-conditioning",
-      "track": "pokler-cinema",
-      "kind": "birth",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Filming of Alpdrücken; Conception of Bianca & Ilse — Gerhardt von Göll directs Greta Erdmann and Max Schlepzig in Alpdrücken; Bianca is conceived on set while Franz Pökler goes home aroused by the film to conceive Ilse with Leni."
-    },
-    {
-      "id": "gr-zwolfkinder-1937",
-      "name": "Pökler's Annual Zwölfkinder Visits…",
-      "at": [
-        410.8,
-        720.8
-      ],
-      "date": "1937–1944",
-      "era": "interwar-conditioning",
-      "track": "pokler-cinema",
       "kind": "paradox",
       "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "Part I: Beyond the Zero"
       ],
-      "note": "Pökler's Annual Zwölfkinder Visits & Imipolex Shroud — Recruited to Peenemünde and Mittelwerk, Franz Pökler builds Weissmann's custom Imipolex G component in exchange for yearly summer furloughs with an ambiguous 'Ilse' at Zwölfkinder."
+      "note": "Broderick Slothrop and 'Uncle' Lyle Bland sell Infant Tyrone into Pavlovian conditioning under Laszlo Jamf in exchange for Harvard tuition, tying his erections to the synthetic plastic Imipolex G."
     },
     {
-      "id": "gr-kirghiz-light",
-      "name": "Tchitcherine Witnesses the Kirghiz…",
-      "at": [
-        327.1,
-        545.6
+      "id": "gr-weissmann-enzian",
+      "name": "Weissmann Takes Enzian North",
+      "t": 130,
+      "segment": "jamf-weimar",
+      "date": "1922",
+      "era": "jamf-weimar",
+      "track": "blicero",
+      "kind": "convergence",
+      "books": [
+        "Part I: Beyond the Zero"
       ],
-      "date": "1930s",
-      "era": "interwar-conditioning",
-      "track": "herero-soviet",
-      "kind": "revelation",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Tchitcherine Witnesses the Kirghiz Light in Central Asia — Exiled to Soviet Central Asia to Latinize Turkic alphabets, Vaslav Tchitcherine beholds the blinding mystical Kirghiz Light."
+      "note": "During Kurt Mondaugen's 1922 Südwest sferics siege, Weissmann adopts half-Russian Herero youth Enzian—half-brother to future Soviet hunter Vaslav Tchitcherine."
     },
     {
-      "id": "gr-first-v2",
-      "name": "First V-2 Strike on London…",
-      "at": [
-        482.7,
-        376
+      "id": "gr-alpdrucken",
+      "name": "VfR & Filming of Alpdrücken",
+      "t": 154,
+      "segment": "jamf-weimar",
+      "date": "1929–1937",
+      "era": "jamf-weimar",
+      "track": "pokler-cinema",
+      "kind": "milestone",
+      "books": [
+        "Part III: In the Zone"
       ],
-      "date": "Sept 8, 1944",
-      "era": "part1-zero",
-      "track": "blicero-rocket",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "First V-2 Strike on London (Chiswick) — Supersonic German A-4 ballistic missiles begin falling on London from Dutch launch sites before their sonic scream can be heard."
+      "note": "Engineer Franz Pökler drifts from amateur VfR rocketry into Nazi service while director Gerhardt von Göll films Alpdrücken with Greta Erdmann, conceiving Bianca on set."
     },
     {
-      "id": "gr-katje-escapes",
-      "name": "Katje Borgesius Escapes Blicero's…",
-      "at": [
-        618.3,
-        420.8
-      ],
+      "id": "gr-katje-oven",
+      "name": "Katje Flees Blicero's Oven",
+      "t": 182,
+      "segment": "jamf-weimar",
       "date": "Nov 1944",
-      "era": "part1-zero",
-      "track": "blicero-rocket",
+      "era": "jamf-weimar",
+      "track": "blicero",
       "kind": "divergence",
       "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "Part I: Beyond the Zero"
       ],
-      "note": "Katje Borgesius Escapes Blicero's Wassenaar 'Oven' — Fleeing Captain Blicero's Hansel-and-Gretel captivity near The Hague, Katje reaches The White Visitation and sends a Kryptosam message to Pirate Prentice."
+      "note": "Abandoning Blicero's sadomasochistic Hansel-and-Gretel captivity near The Hague, Dutch double agent Katje swims to Allied extraction and enters PISCES at The White Visitation."
     },
     {
-      "id": "gr-advent-opening",
-      "name": "Advent Opening · Pirate's Banana…",
-      "at": [
-        550.5,
-        245.6
-      ],
+      "id": "gr-banana-breakfast",
+      "name": "A Screaming Comes: Breakfast",
+      "t": 214,
+      "segment": "part1-zero",
       "date": "Dec 18, 1944",
-      "era": "part1-zero",
-      "track": "slothrop",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Advent Opening · Pirate's Banana Breakfast & Slothrop's Map — 'A screaming comes across the sky.' Pirate Prentice wakes from an evacuation nightmare in Chelsea; Teddy Bloat photographs Slothrop's star-map matching Roger Mexico's Poisson…"
-    },
-    {
-      "id": "gr-evensong",
-      "name": "Advent Evensong in Kent (Roger…",
-      "at": [
-        550.5,
-        845.6
-      ],
-      "date": "Dec 24–25, 1944",
       "era": "part1-zero",
       "track": "counterforce",
       "kind": "milestone",
-      "offset": [
-        0,
-        -13
+      "major": true,
+      "books": [
+        "Part I: Beyond the Zero"
       ],
-      "note": "Advent Evensong in Kent (Roger Mexico & Jessica Swanlake) — Roger and Jessica attend a luminous candlelit church service amid V-2 vapor trails while Pointsman consolidates control over Brigadier Pudding."
+      "note": "Opening morning of the novel during the Battle of the Bulge: Prentice wakes from a dark evacuation dream beneath an incoming V-2 and cooks a roof-garden banana breakfast."
     },
     {
-      "id": "gr-casino-octopus",
-      "name": "Casino Hermann Goering · Grigori…",
-      "at": [
-        719.9,
-        245.6
+      "id": "gr-poisson-map",
+      "name": "Slothrop's Star-Map vs Poisson",
+      "t": 240,
+      "segment": "part1-zero",
+      "date": "Dec 19–22, 1944",
+      "era": "part1-zero",
+      "track": "slothrop",
+      "kind": "paradox",
+      "major": true,
+      "books": [
+        "Part I: Beyond the Zero"
       ],
-      "date": "Feb–Apr 1945",
+      "note": "Tyrone Slothrop's star-pinned map of London trysts superimposes point-for-point onto V-2 rocket hits days later—pitting Mexico's Poisson probability against Pointsman's Pavlovian determinism."
+    },
+    {
+      "id": "gr-evensong",
+      "name": "Roger & Jessica Advent Song",
+      "t": 264,
+      "segment": "part1-zero",
+      "date": "Dec 23, 1944",
+      "era": "part1-zero",
+      "track": "counterforce",
+      "kind": "milestone",
+      "books": [
+        "Part I: Beyond the Zero"
+      ],
+      "note": "Roger Mexico and ATS driver Jessica Swanlake share a luminous winter refuge singing Advent hymns in a dark Kent church while V-2 exhaust trails arc across the Channel."
+    },
+    {
+      "id": "gr-st-veronicas",
+      "name": "Slothrop at St. Veronica's",
+      "t": 286,
+      "segment": "part1-zero",
+      "date": "Dec 24–26, 1944",
+      "era": "part1-zero",
+      "track": "slothrop",
+      "kind": "revelation",
+      "books": [
+        "Part I: Beyond the Zero"
+      ],
+      "note": "Under sodium amytal Slothrop hallucinates plunging down the Roseland Ballroom toilet; at The White Visitation, Pointsman secures funding via Brigadier Pudding's ritual with Katje."
+    },
+    {
+      "id": "gr-octopus-grigori",
+      "name": "Riviera Trap & Octopus Grigori",
+      "t": 318,
+      "segment": "part2-casino",
+      "date": "Feb 1945",
+      "era": "part2-casino",
+      "track": "slothrop",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Part II: Un Perm' au Casino Hermann Goering"
+      ],
+      "note": "Orchestrated by Pointsman from London, a staged attack by giant octopus Grigori throws Slothrop into Katje's arms at Casino Hermann Goering for covert observation."
+    },
+    {
+      "id": "gr-tantivy-vanishes",
+      "name": "Tantivy Vanishes; Papers Gone",
+      "t": 338,
+      "segment": "part2-casino",
+      "date": "Mar 1945",
+      "era": "part2-casino",
+      "track": "slothrop",
+      "kind": "divergence",
+      "books": [
+        "Part II: Un Perm' au Casino Hermann Goering"
+      ],
+      "note": "Stripped of uniform, ID, and his loyal friend Tantivy, Slothrop realizes 'They' are closing in, learns of Jamf and the Schwarzgerät from Sir Stephen Dodson-Truck, and goes AWOL."
+    },
+    {
+      "id": "gr-rocket-00000",
+      "name": "Rocket 00000 Easter Launch",
+      "t": 362,
+      "segment": "part2-casino",
+      "date": "Apr 1, 1945 (Easter)",
+      "era": "part2-casino",
+      "track": "blicero",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Part IV: The Counterforce"
+      ],
+      "note": "Narrated out of chronological order at the climax of Part IV: on Easter Sunday 1945, Captain Blicero seals young Gottfried inside an Imipolex G shroud and launches Rocket 00000 skyward."
+    },
+    {
+      "id": "gr-zurich-veday",
+      "name": "Zurich Jamf Dossier & V-E Day",
+      "t": 388,
+      "segment": "part2-casino",
+      "date": "May 1–8, 1945",
       "era": "part2-casino",
       "track": "slothrop",
       "kind": "revelation",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Part II: Un Perm' au Casino Hermann Goering"
       ],
-      "note": "Casino Hermann Goering · Grigori Octopus & Tantivy Vanishes — On Cap d'Antibes, Slothrop rescues Katje from Pointsman's conditioned giant octopus Grigori; Tantivy disappears, Sir Stephen Dodson-Truck confesses the surveillance plot, and…"
+      "note": "Tracing Laszlo Jamf's corporate ties through Geneva and Zurich, Slothrop assumes actor Max Schlepzig's identity and crosses into borderless occupied Germany after V-E Day."
     },
     {
-      "id": "gr-rocket-00000-launch",
-      "name": "Easter Firing of Rocket 00000 from…",
-      "at": [
-        719.9,
-        395.6
-      ],
-      "date": "Apr 1, 1945 (Easter)",
-      "era": "part2-casino",
-      "track": "blicero-rocket",
-      "kind": "jump",
+      "id": "gr-mittelwerk",
+      "name": "Mittelwerk Tunnels & Marvy",
+      "t": 414,
+      "segment": "part3-zone",
+      "date": "May 18, 1945",
+      "era": "part3-zone",
+      "track": "slothrop",
+      "kind": "battle",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Part III: In the Zone"
       ],
-      "note": "Easter Firing of Rocket 00000 from Lüneburg Heath — On Easter / April Fools' Day 1945, Captain Blicero seals Gottfried inside the white Imipolex G Schwarzgerät shroud and fires Rocket 00000 skyward from Lüneburg Heath—witnessed by Miklos…"
+      "note": "Inside the subterranean Mittelwerk V-2 factory beneath the Harz Mountains, Slothrop dodges Major Duane Marvy's Mothers while hunting clues to the 00000 Schwarzgerät."
     },
     {
-      "id": "gr-ve-day-dora",
-      "name": "V-E Day & Pökler Enters Liberated…",
-      "at": [
-        823.6,
-        676
-      ],
-      "date": "May 8, 1945",
+      "id": "gr-dora-liberation",
+      "name": "Pökler Liberates Camp Dora",
+      "t": 428,
+      "segment": "part3-zone",
+      "date": "May 1945",
       "era": "part3-zone",
       "track": "pokler-cinema",
       "kind": "revelation",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Part III: In the Zone"
       ],
-      "note": "V-E Day & Pökler Enters Liberated Dora Camp — As the Third Reich surrenders, Franz Pökler finally walks into the starving Dora slave-labor camp beside Mittelwerk and slips his gold wedding ring onto a dying woman's finger."
+      "note": "Confronting the slave-labor horror next to his Mittelwerk desk, Franz Pökler slips his wedding ring onto the finger of a dying woman in Camp Dora before wandering to Zwölfkinder."
+    },
+    {
+      "id": "gr-brocken-balloon",
+      "name": "Geli & Slothrop Balloon Flight",
+      "t": 444,
+      "segment": "part3-zone",
+      "date": "June 1945",
+      "era": "part3-zone",
+      "track": "slothrop",
+      "kind": "jump",
+      "books": [
+        "Part III: In the Zone"
+      ],
+      "note": "With Harz witch Geli Tripping and Der Springer's black-market crew, Slothrop fends off Major Marvy's plane with custard pies from a hot-air balloon en route to Berlin."
+    },
+    {
+      "id": "gr-potsdam-raid",
+      "name": "Rocketman Potsdam Hash Raid",
+      "t": 462,
+      "segment": "part3-zone",
+      "date": "Jul 17–Aug 2, 1945",
+      "era": "part3-zone",
+      "track": "slothrop",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Part III: In the Zone"
+      ],
+      "note": "Disguised in opera cape and Wagnerian helmet as 'Rocketman', Slothrop slips past Allied security during the Potsdam Conference to recover buried hashish with Emil 'Säure' Bummer."
     },
     {
       "id": "gr-anubis-bianca",
-      "name": "Yacht Anubis · Greta Erdmann,…",
-      "at": [
-        991,
-        720.8
-      ],
-      "date": "Jul–Aug 1945",
+      "name": "Yacht Anubis & Bianca's Death",
+      "t": 477,
+      "segment": "part3-zone",
+      "date": "Late Jul 1945",
       "era": "part3-zone",
       "track": "pokler-cinema",
       "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "Part III: In the Zone"
       ],
-      "note": "Yacht Anubis · Greta Erdmann, Thanatz & Bianca's Death — Aboard the decadent Baltic pleasure yacht Anubis off Swinemünde, Slothrop shares a tender night with Bianca before she vanishes into the rigging and Thanatz reveals the Easter…"
-    },
-    {
-      "id": "gr-mittelwerk-brocken",
-      "name": "Slothrop Enters the Zone ·…",
-      "at": [
-        823.6,
-        226
-      ],
-      "date": "May 1945",
-      "era": "part3-zone",
-      "track": "slothrop",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Slothrop Enters the Zone · Mittelwerk & Brocken Walpurgisnacht — Carrying Max Schlepzig's papers, Slothrop crawls the Mittelwerk rocket tunnels under Major Marvy's gunfire and escapes by balloon with Harz witch Geli Tripping to Berlin."
-    },
-    {
-      "id": "gr-potsdam-hashish",
-      "name": "Rocketman Raids the Potsdam…",
-      "at": [
-        907.3,
-        270.8
-      ],
-      "date": "Jul 1945",
-      "era": "part3-zone",
-      "track": "slothrop",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Rocketman Raids the Potsdam Conference for Hashish — Outfitted in horned Wagnerian helmet and cape by Berlin black-marketeer Säure Bummer, Slothrop slips into Neubabelsberg during the Potsdam Conference to recover buried hashish."
+      "note": "Sailing off Swinemünde aboard the pleasure yacht Anubis with Greta Erdmann and Thanatz (eyewitness to 00000), Slothrop fails to save young Bianca before washing ashore near Peenemünde."
     },
     {
       "id": "gr-hiroshima",
-      "name": "Hiroshima Bombing (Feast of the…",
-      "at": [
-        991,
-        248.4
-      ],
+      "name": "Hiroshima Transfiguration",
+      "t": 493,
+      "segment": "part3-zone",
       "date": "Aug 6, 1945",
       "era": "part3-zone",
       "track": "slothrop",
       "kind": "apocalypse",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Part III: In the Zone"
       ],
-      "note": "Hiroshima Bombing (Feast of the Transfiguration) — Slothrop reads a torn Zone newspaper scrap announcing the atomic destruction of Hiroshima—linking the V-2 rocket parabola directly to the nuclear age."
-    },
-    {
-      "id": "gr-marvy-castrated",
-      "name": "Pointsman's Operatives Mistakenly…",
-      "at": [
-        1065,
-        826
-      ],
-      "date": "Aug 1945",
-      "era": "part4-counterforce",
-      "track": "counterforce",
-      "kind": "divergence",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Pointsman's Operatives Mistakenly Castrate Major Marvy — Pursuing Slothrop toward Cuxhaven, Major Duane Marvy blunders into Pointsman's surgical ambush, discrediting Pointsman and dismantling his grip on PISCES."
-    },
-    {
-      "id": "gr-counterforce-banquet",
-      "name": "Formation of the Counterforce &…",
-      "at": [
-        1232.4,
-        870.8
-      ],
-      "date": "Aug–Sept 1945",
-      "era": "part4-counterforce",
-      "track": "counterforce",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Formation of the Counterforce & Sabotage of the Firm's Banquet — After Jessica returns to Jeremy, Roger Mexico teams with Pirate Prentice, Seaman Bodine, Katje Borgesius, and Osbie Feel to disrupt the postwar corporate cartel's dinner and…"
+      "note": "Part III closes as Slothrop spots a scrap of newspaper showing the mushroom cloud over Hiroshima—eclipsing the V-2 and inaugurating the atomic Cold War."
     },
     {
       "id": "gr-slothrop-scatters",
-      "name": "Mondaugen's Law · Slothrop…",
-      "at": [
-        1148.7,
-        245.6
-      ],
-      "date": "Sept 1945",
+      "name": "Slothrop Scatters in the Zone",
+      "t": 518,
+      "segment": "part4-counterforce",
+      "date": "Aug 1945",
       "era": "part4-counterforce",
       "track": "slothrop",
-      "kind": "revelation",
+      "kind": "divergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Part IV: The Counterforce"
       ],
-      "note": "Mondaugen's Law · Slothrop Scatters Across Lüneburg Heath — Finding his lost harmonica in a stream and seeing a stout rainbow over the heath, Slothrop loses personal density and disperses into the Zone beyond reassembly."
+      "note": "Shedding Plechazunga's pig costume and finding his lost harmonica in a mountain stream, Slothrop fragments across the Zone until even his comrades can no longer perceive him whole."
     },
     {
-      "id": "gr-bridge-meeting",
-      "name": "Geli's Spell · Tchitcherine Passes…",
-      "at": [
-        1148.7,
-        545.6
-      ],
-      "date": "Sept 1945",
+      "id": "gr-bridge-hex",
+      "name": "Geli's Hex Blinds Tchitcherine",
+      "t": 540,
+      "segment": "part4-counterforce",
+      "date": "Late Aug 1945",
       "era": "part4-counterforce",
       "track": "herero-soviet",
       "kind": "convergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Part IV: The Counterforce"
       ],
-      "note": "Geli's Spell · Tchitcherine Passes Enzian Unrecognized on a Bridge — Enchanted by Geli Tripping's quiet love-hex, Tchitcherine meets his half-brother Enzian face to face on a ruined bridge near Lüneburg Heath, trades cigarettes without…"
+      "note": "Enchanted into tenderness by Geli Tripping, Soviet hunter Vaslav Tchitcherine meets his half-brother Enzian face to face on a ruined bridge, trades trivial words, and fails to recognize his prey."
     },
     {
-      "id": "gr-operation-backfire",
-      "name": "Operation Backfire V-2 Test…",
-      "at": [
-        1148.7,
-        395.6
-      ],
-      "date": "Oct 1945",
+      "id": "gr-counterforce-dinner",
+      "name": "Counterforce Dinner Disruption",
+      "t": 562,
+      "segment": "part4-counterforce",
+      "date": "Early Sept 1945",
       "era": "part4-counterforce",
-      "track": "blicero-rocket",
+      "track": "counterforce",
       "kind": "milestone",
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Part IV: The Counterforce"
       ],
-      "note": "Operation Backfire V-2 Test Firings at Cuxhaven — Allied officers and captured German rocketeers fire reconstructed V-2s from Cuxhaven—institutionalizing the postwar rocket state."
+      "note": "Defying Pointsman's cartel bosses, Roger Mexico and Pig Bodine disrupt an elite corporate dinner with gross-out puns while the Counterforce mounts improvised resistance."
+    },
+    {
+      "id": "gr-rocket-00001",
+      "name": "Schwarzkommando 00001 Ready",
+      "t": 586,
+      "segment": "part4-counterforce",
+      "date": "Sept 14, 1945",
+      "era": "part4-counterforce",
+      "track": "herero-soviet",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Part IV: The Counterforce"
+      ],
+      "note": "On the liturgical Feast of the Exaltation of the Cross—outer terminus of the 1945 chronicle—Enzian readies Rocket 00001 on the Lüneburg Heath to reclaim Herero destiny from the Rocket-State."
     },
     {
       "id": "gr-orpheus-theatre",
-      "name": "Final Delta-t · Rocket 00000…",
-      "at": [
-        1318.2,
-        395.6
-      ],
+      "name": "Orpheus Theatre Final Delta-t",
+      "t": 666,
+      "segment": "orpheus-1970s",
       "date": "1970s (c. 1973)",
       "era": "orpheus-1970s",
-      "track": "blicero-rocket",
-      "kind": "paradox",
+      "track": "blicero",
+      "kind": "apocalypse",
       "major": true,
-      "offset": [
-        -10,
-        -4
+      "books": [
+        "Part IV: The Counterforce"
       ],
-      "note": "Final Delta-t · Rocket 00000 Descends on the Orpheus Theatre — In Richard M. Zhlubb's Los Angeles movie theater, the film snaps to blinding white as Rocket 00000 hangs suspended inches above the roof in eternal final Δt: 'Now everybody—'"
+      "note": "Leaping across a quarter-century to manager Richard M. Zhlubb's Los Angeles cinema, the film snaps as Rocket 00000 hangs an infinitesimal delta-t above the roof and the audience sings William Slothrop's hymn: 'Now everybody—'."
     }
   ],
   "links": [
     {
-      "from": "gr-herero-1904",
-      "to": "gr-sudwest-1922",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Colonial survivor Enzian…"
-    },
-    {
-      "from": "gr-infant-tyrone-1920",
-      "to": "gr-advent-opening",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Imipolex G conditioning…"
-    },
-    {
-      "from": "gr-alpdrucken-1929",
-      "to": "gr-zwolfkinder-1937",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Ilse's birth enables…"
-    },
-    {
-      "from": "gr-zwolfkinder-1937",
-      "to": "gr-rocket-00000-launch",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Pökler fabricates Rocket…"
-    },
-    {
-      "from": "gr-rocket-00000-launch",
-      "to": "gr-anubis-bianca",
-      "kind": "retrograde",
-      "certainty": "canonical",
-      "label": "Thanatz reveals the…"
-    },
-    {
-      "from": "gr-rocket-00000-launch",
-      "to": "gr-orpheus-theatre",
-      "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "Parabolic arc leaps from…"
-    },
-    {
-      "from": "gr-hiroshima",
+      "from": "gr-william-slothrop",
       "to": "gr-orpheus-theatre",
       "kind": "foreshadow",
       "certainty": "canonical",
-      "label": "Atomic age merges with…"
+      "label": "Preterite hymn",
+      "shortLabel": "Preterite hymn",
+      "books": [
+        "Part III: In the Zone",
+        "Part IV: The Counterforce"
+      ],
+      "note": "William Slothrop's 17th-century hymn closes the novel inside the 1970s Orpheus Theatre."
+    },
+    {
+      "from": "gr-herero-1904",
+      "to": "gr-rocket-00001",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Herero diaspora",
+      "shortLabel": "Herero diaspora",
+      "books": [
+        "Part III: In the Zone",
+        "Part IV: The Counterforce"
+      ],
+      "note": "The 1904 Südwest genocide generates the exiled Schwarzkommando building Rocket 00001."
+    },
+    {
+      "from": "gr-jamf-1920",
+      "to": "gr-poisson-map",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Imipolex reflex",
+      "shortLabel": "Imipolex reflex",
+      "books": [
+        "Part I: Beyond the Zero"
+      ],
+      "note": "Jamf's 1920 infant conditioning allegedly links Slothrop's map to incoming V-2 Imipolex shrouds."
+    },
+    {
+      "from": "gr-poisson-map",
+      "to": "gr-banana-breakfast",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Supersonic reverse",
+      "shortLabel": "Supersonic reverse",
+      "books": [
+        "Part I: Beyond the Zero"
+      ],
+      "note": "Supersonic V-2 physics inverts ordinary cause-and-effect throughout Part I."
+    },
+    {
+      "from": "gr-rocket-00000",
+      "to": "gr-orpheus-theatre",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "25-year parabola",
+      "shortLabel": "25-year parabola",
+      "books": [
+        "Part IV: The Counterforce"
+      ],
+      "note": "Blicero's Easter 1945 firing arches across 25+ years directly onto 1970s Los Angeles."
+    },
+    {
+      "from": "gr-zurich-veday",
+      "to": "gr-mittelwerk",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Enters the Zone",
+      "shortLabel": "Enters the Zone",
+      "books": [
+        "Part II: Un Perm' au Casino Hermann Goering",
+        "Part III: In the Zone"
+      ],
+      "note": "Armed with Jamf's Zurich dossier, Slothrop crosses into occupied Germany as Max Schlepzig."
+    },
+    {
+      "from": "gr-hiroshima",
+      "to": "gr-slothrop-scatters",
+      "kind": "causal",
+      "certainty": "inferred",
+      "label": "Zone dissolves",
+      "shortLabel": "Zone dissolves",
+      "books": [
+        "Part III: In the Zone",
+        "Part IV: The Counterforce"
+      ],
+      "note": "The nuclear age renders Slothrop's V-2 mystery obsolete as his identity scatters."
+    },
+    {
+      "from": "gr-rocket-00000",
+      "to": "gr-rocket-00001",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Twin rocket echo",
+      "shortLabel": "Twin rocket echo",
+      "books": [
+        "Part IV: The Counterforce"
+      ],
+      "note": "Enzian's Rocket 00001 answers and mirrors Blicero's fatal Easter 00000 launch."
     }
-  ],
-  "note": "Chronological structure of Gravity's Rainbow (Gregorian historical chronology (1630–1970s) mapped…). Temporal mechanics: Supersonic causal inversion: the V-2 travels faster than sound, hitting London before its screaming arrival is heard—inverting Pavlovian stimulus and response.; Anachronistic climax placement: Rocket 00000 is launched chronologically on Easter Sunday / April 1, 1945 (before Part III's summer Zone…",
-  "sources": [
-    "https://en.wikipedia.org/wiki/Gravity%27s_Rainbow",
-    "https://gravitys-rainbow.pynchonwiki.com/",
-    "https://en.wikipedia.org/wiki/V-2_rocket",
-    "https://en.wikipedia.org/wiki/Peenem%C3%BCnde_Army_Research_Center",
-    "https://en.wikipedia.org/wiki/Mittelwerk",
-    "https://en.wikipedia.org/wiki/Potsdam_Conference"
   ]
 }

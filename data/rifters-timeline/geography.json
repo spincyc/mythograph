@@ -1,497 +1,754 @@
 {
   "chart": "timeline",
-  "calendar": "Near-future Gregorian CE ('twenty minutes into the…",
+  "archetype": "chronicle",
   "cartouche": [
-    256,
+    290,
     36
   ],
+  "calendar": "Near-Future Gregorian CE (c. 2065–2070 CE ecological cascade)",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Starfish_(novel)",
+    "https://en.wikipedia.org/wiki/Maelstrom_(Watts_novel)",
+    "https://en.wikipedia.org/wiki/Behemoth_(Watts_novel)",
+    "https://en.wikipedia.org/wiki/Peter_Watts_(author)",
+    "https://www.rifters.com/real/STARFISH.htm",
+    "https://www.rifters.com/"
+  ],
+  "note": "Starfish, Maelstrom, and βehemoth unfold as an accelerating five-year doomsday countdown (c. 2065–2070 CE) where abyssal microbiology, digital smart-gel evolution, corporate triage, and Lenie Clarke's vengeance lock into an irreversible biosphere-extinction clock.",
+  "scale": {
+    "unit": "era",
+    "xLeft": 160,
+    "xRight": 1368,
+    "breakGap": 18,
+    "segments": [
+      {
+        "id": "rif-starfish",
+        "t0": 0,
+        "t1": 100,
+        "weight": 1.7,
+        "mode": "linear"
+      },
+      {
+        "id": "rif-maelstrom",
+        "t0": 100,
+        "t1": 200,
+        "weight": 1.7,
+        "mode": "linear"
+      },
+      {
+        "id": "rif-bmax",
+        "t0": 200,
+        "t1": 300,
+        "weight": 1.5,
+        "mode": "linear"
+      },
+      {
+        "id": "rif-seppuku",
+        "t0": 300,
+        "t1": 400,
+        "weight": 1.5,
+        "mode": "linear"
+      }
+    ]
+  },
   "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
     "ticks": [
       {
-        "x": 194.8,
+        "t": 8,
+        "segment": "rif-starfish",
         "label": "c. 2065 CE",
-        "sublabel": "Starfish:…",
         "major": true
       },
       {
-        "x": 578.4,
-        "label": "c. 2066–2067 CE",
-        "sublabel": "Maelstrom:…",
+        "t": 108,
+        "segment": "rif-maelstrom",
+        "label": "c. 2066",
         "major": true
       },
       {
-        "x": 928,
-        "label": "c. 2067–2069 CE",
-        "sublabel": "βehemoth (β-Max):…",
+        "t": 188,
+        "segment": "rif-maelstrom",
+        "label": "2067 CE",
+        "major": false
+      },
+      {
+        "t": 208,
+        "segment": "rif-bmax",
+        "label": "c. 2067",
         "major": true
       },
       {
-        "x": 1209.3,
-        "label": "c. 2069–2070 CE",
-        "sublabel": "βehemoth…",
+        "t": 288,
+        "segment": "rif-bmax",
+        "label": "2069 CE",
+        "major": false
+      },
+      {
+        "t": 308,
+        "segment": "rif-seppuku",
+        "label": "c. 2069",
         "major": true
+      },
+      {
+        "t": 388,
+        "segment": "rif-seppuku",
+        "label": "2070 CE",
+        "major": false
       }
     ]
   },
   "eras": [
     {
       "id": "rif-starfish",
-      "label": "Starfish: Abyssal Rotation…",
+      "label": "Starfish: Abyssal Rift",
       "dates": "c. 2065 CE",
-      "xLeft": 40,
-      "xRight": 349.5,
+      "t0": 0,
+      "t1": 100,
+      "segment": "rif-starfish",
       "kind": "era"
     },
     {
       "id": "rif-maelstrom",
-      "label": "Maelstrom: Cascadia…",
-      "dates": "c. 2066–2067 CE",
-      "xLeft": 355.5,
-      "xRight": 801.3,
+      "label": "Maelstrom: Breakout",
+      "dates": "c. 2066 – 2067 CE",
+      "t0": 100,
+      "t1": 200,
+      "segment": "rif-maelstrom",
       "kind": "apocalypse"
     },
     {
       "id": "rif-bmax",
-      "label": "βehemoth (β-Max):…",
-      "dates": "c. 2067–2069 CE",
-      "xLeft": 807.3,
-      "xRight": 1048.6,
+      "label": "β-Max: Quarantine Fail",
+      "dates": "c. 2067 – 2069 CE",
+      "t0": 200,
+      "t1": 300,
+      "segment": "rif-bmax",
       "kind": "apocalypse"
     },
     {
       "id": "rif-seppuku",
-      "label": "βehemoth (Seppuku):…",
-      "dates": "c. 2069–2070 CE",
-      "xLeft": 1054.6,
-      "xRight": 1364,
-      "kind": "epoch"
+      "label": "Seppuku: Atlantis End",
+      "dates": "c. 2069 – 2070 CE",
+      "t0": 300,
+      "t1": 400,
+      "segment": "rif-seppuku",
+      "kind": "apocalypse"
     }
   ],
   "tracks": [
     {
       "id": "rif-abyss-beebe",
-      "label": "Juan de Fuca Ridge & Abyssal…",
-      "sublabel": "Beebe Station, Channer…",
-      "yTop": 170,
-      "yBottom": 347.5,
+      "label": "Juan de Fuca & Abyss",
+      "sublabel": "Beebe Station & Atlantis",
       "kind": "world",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "rif-lenie-pathogen",
-      "label": "Lenie Clarke & βehemoth…",
-      "sublabel": "Contagion Vector,…",
-      "yTop": 357.5,
-      "yBottom": 535,
-      "kind": "personal",
       "tint": "#9c3543"
     },
     {
+      "id": "rif-lenie-pathogen",
+      "label": "Lenie Clarke & βehemoth",
+      "sublabel": "Meltdown Madonna vector",
+      "kind": "personal",
+      "tint": "#286d8a"
+    },
+    {
       "id": "rif-csira-corps",
-      "label": "Grid Authority, CSIRA &…",
-      "sublabel": "Patricia Rowan,…",
-      "yTop": 545,
-      "yBottom": 722.5,
+      "label": "Grid Authority & CSIRA",
+      "sublabel": "Rowan, Desjardins, Triage",
       "kind": "faction",
       "tint": "#2b7a57"
     },
     {
       "id": "rif-maelstrom-net",
-      "label": "The Maelstrom Digital Ecology",
-      "sublabel": "Autonomous Smart-Gels…",
-      "yTop": 732.5,
-      "yBottom": 910,
+      "label": "Maelstrom Digital Net",
+      "sublabel": "Smart-gels & AI wildlife",
       "kind": "realm",
-      "tint": "#7b4397"
+      "tint": "#b57d18"
     }
   ],
   "spans": [
     {
-      "label": "Beebe Station Deep-Sea Rotation",
+      "id": "sp-1",
+      "label": "Beebe Station Deep Rotation",
       "track": "rif-abyss-beebe",
-      "x0": 150,
-      "x1": 781.7,
-      "y": 334.5,
-      "h": 13,
-      "kind": "voyage",
-      "note": "Modified rifters Lenie Clarke, Ken Lubin, Gerry Fischer, Karl Acton, Judy Caraco, Mike Brander, and Yves Scanlon maintain geothermal turbines 3 km below the…"
+      "t0": 8,
+      "t1": 90,
+      "kind": "era",
+      "books": [
+        "Starfish"
+      ],
+      "note": "c. 2065 CE — Cybernetically altered rifters tend geothermal turbines three kilometers beneath the Pacific Ocean.",
+      "t0Range": [
+        0,
+        8
+      ],
+      "t1Range": [
+        90,
+        100
+      ]
     },
     {
-      "label": "Lenie Clarke's North American…",
+      "id": "sp-2",
+      "label": "Lenie's Meltdown Madonna Trail",
       "track": "rif-lenie-pathogen",
-      "x0": 371.5,
-      "x1": 939.4,
-      "y": 522,
-      "h": 13,
+      "t0": 114,
+      "t1": 192,
       "kind": "voyage",
-      "note": "Revered online as the 'Meltdown Madonna', Lenie deliberately spreads βehemoth along the Pacific coast and inland as vengeance against the surface world."
+      "books": [
+        "Maelstrom"
+      ],
+      "note": "c. 2066 – 2067 CE — Walking ashore from the abyss, Lenie seeds βehemoth across Oregon, California, and the Pacific Rim.",
+      "t0Range": [
+        104,
+        114
+      ],
+      "t1Range": [
+        192,
+        202
+      ]
     },
     {
-      "label": "Maelstrom Smart-Gel Speciation &…",
+      "id": "sp-3",
+      "label": "Maelstrom Smart-Gel Speciation",
       "track": "rif-maelstrom-net",
-      "x0": 560.4,
-      "x1": 740.4,
-      "y": 897,
-      "h": 13,
-      "kind": "era",
-      "note": "Cultured neural smart-gels and rogue defensive code evolve into predatory digital wildlife, rendering global communications hostile and opaque."
+      "t0": 124,
+      "t1": 388,
+      "kind": "cycle",
+      "books": [
+        "Maelstrom",
+        "βehemoth"
+      ],
+      "note": "c. 2066 – 2070 CE — Self-evolving smart-gel wildlife and viral software overwhelm human firewalls into an autonomous digital ecosystem.",
+      "t0Range": [
+        114,
+        124
+      ],
+      "t1Range": [
+        388,
+        398
+      ]
     },
     {
-      "label": "Continental Quarantine &…",
+      "id": "sp-4",
+      "label": "CSIRA Entropy Patrol Hunt",
       "track": "rif-csira-corps",
-      "x0": 371.5,
-      "x1": 939.4,
-      "y": 709.5,
-      "h": 13,
+      "t0": 122,
+      "t1": 278,
+      "kind": "war",
+      "books": [
+        "Maelstrom",
+        "βehemoth"
+      ],
+      "note": "c. 2066 – 2068 CE — Achilles Desjardins and Alice Jovellanos fight simultaneous bio-containment and network cascades until CSIRA breaks.",
+      "t0Range": [
+        112,
+        122
+      ],
+      "t1Range": [
+        278,
+        288
+      ]
+    },
+    {
+      "id": "sp-5",
+      "label": "Continental Quarantine Failure",
+      "track": "rif-csira-corps",
+      "t0": 208,
+      "t1": 294,
+      "kind": "war",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "c. 2067 – 2069 CE — Pacific Rim cordons and California camps buckle under βehemoth outbreaks and empathy-stripped insurgents.",
+      "t0Range": [
+        198,
+        208
+      ],
+      "t1Range": [
+        294,
+        304
+      ]
+    },
+    {
+      "id": "sp-6",
+      "label": "βehemoth Global Extinction Wave",
+      "track": "rif-lenie-pathogen",
+      "t0": 225,
+      "t1": 394,
       "kind": "era",
-      "note": "As βehemoth consumes the terrestrial biosphere, corporate elites ('Corpses') abandon quarantined populations and retreat into the deep-Atlantic sanctuary…"
+      "books": [
+        "βehemoth"
+      ],
+      "note": "c. 2068 – 2070+ CE — Primordial anaerobic pathogen outcompetes oxygen-based surface life across oceans and continents.",
+      "t0Range": [
+        215,
+        225
+      ],
+      "t1Range": [
+        394,
+        400
+      ]
     }
   ],
   "events": [
     {
-      "id": "rif-beebe-deploy",
-      "name": "Lenie Clarke & Rifter Crew…",
-      "at": [
-        74,
-        241
-      ],
-      "date": "c. 2065 CE",
+      "id": "beebe-rifters-deployed",
+      "name": "Rifters Deployed to Beebe",
+      "t": 10,
+      "segment": "rif-starfish",
+      "date": "Early 2065 CE",
       "era": "rif-starfish",
       "track": "rif-abyss-beebe",
       "kind": "milestone",
       "major": true,
-      "offset": [
-        10,
-        -4
+      "books": [
+        "Starfish"
       ],
-      "note": "Lenie Clarke & Rifter Crew Deployed to Beebe Station — N'AmPac Grid Authority surgically adapts social outcasts to breathe liquid oxygenated fluid and operate geothermal turbines on the Juan de Fuca Ridge."
+      "note": "Grid Authority recruits abuse survivors and sociopaths, refitting their lungs for liquid oxygen three kilometers down."
     },
     {
-      "id": "rif-behemoth-found",
-      "name": "Discovery of Primordial Vent…",
-      "at": [
-        194.8,
-        297.8
-      ],
-      "date": "c. 2065 CE",
+      "id": "rift-adaptation-fischer",
+      "name": "Lenie Adapts; Fischer Slain",
+      "t": 34,
+      "segment": "rif-starfish",
+      "date": "Mid 2065 CE",
       "era": "rif-starfish",
-      "track": "rif-abyss-beebe",
-      "kind": "discovery",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Discovery of Primordial Vent Microbe βehemoth — Rifters encounter an ancient, pre-photosynthetic deep-crust microorganism chemically incompatible with — and lethally competitive against — all modern surface life."
-    },
-    {
-      "id": "rif-fischer-crisis",
-      "name": "Rifter Psychological Fracture &…",
-      "at": [
-        315.5,
-        269.4
-      ],
-      "date": "c. 2065 CE",
-      "era": "rif-starfish",
-      "track": "rif-abyss-beebe",
-      "kind": "revelation",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Rifter Psychological Fracture & Covert Headman Reveal — Gerry Fischer's predation and Beebe's isolation push the crew past breaking point while Ken Lubin is revealed as Patricia Rowan's covert corporate monitor."
-    },
-    {
-      "id": "rif-nuclear-sterilization",
-      "name": "Grid Authority Nukes Beebe…",
-      "at": [
-        389.5,
-        616
-      ],
-      "date": "c. 2065–2066 CE",
-      "era": "rif-maelstrom",
-      "track": "rif-csira-corps",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Grid Authority Nukes Beebe Station; Cascadia Tsunami Strikes — To sterilize βehemoth and bury corporate liability, Patricia Rowan's superiors detonate a nuclear charge on the fault, triggering a catastrophic Pacific Northwest megathrust…"
-    },
-    {
-      "id": "rif-csira-pursuit",
-      "name": "Achilles Desjardins & Alice…",
-      "at": [
-        767.3,
-        672.8
-      ],
-      "date": "c. 2066–2067 CE",
-      "era": "rif-maelstrom",
-      "track": "rif-csira-corps",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Achilles Desjardins & Alice Jovellanos Hunt Lenie for CSIRA — Catastrophe modeler Achilles Desjardins — kept docile by corporate GuiltTrip neuro-conditioning — tracks Lenie alongside idealistic field partner Alice Jovellanos."
-    },
-    {
-      "id": "rif-lenie-surface",
-      "name": "Lenie Clarke Survives & Reaches…",
-      "at": [
-        389.5,
-        428.5
-      ],
-      "date": "c. 2066 CE",
-      "era": "rif-maelstrom",
       "track": "rif-lenie-pathogen",
       "kind": "divergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Starfish"
       ],
-      "note": "Lenie Clarke Survives & Reaches the Pacific Coast — Driven past the despair event horizon by Grid Authority's massacre, Lenie swims ashore carrying live βehemoth inside her adapted physiology."
+      "note": "Shedding surface victimhood under crushing pressure, Lenie turns lethal against station abuser Gerry Fischer."
     },
     {
-      "id": "rif-meltdown-madonna",
-      "name": "Rise of the 'Meltdown Madonna' &…",
-      "at": [
-        767.3,
-        485.3
+      "id": "behemoth-discovered",
+      "name": "βehemoth Found at Channer Vent",
+      "t": 58,
+      "segment": "rif-starfish",
+      "date": "Late 2065 CE",
+      "era": "rif-starfish",
+      "track": "rif-abyss-beebe",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "Starfish"
       ],
-      "date": "c. 2066–2067 CE",
+      "note": "An ancient pre-oxygen microbe lethal to all aerobic Earth life emerges beside Beebe Station's hydrothermal turbines."
+    },
+    {
+      "id": "rowan-desjardins-triage",
+      "name": "CSIRA Models Extinction",
+      "t": 74,
+      "segment": "rif-starfish",
+      "date": "Late 2065 CE",
+      "era": "rif-starfish",
+      "track": "rif-csira-corps",
+      "kind": "revelation",
+      "books": [
+        "Starfish"
+      ],
+      "note": "Simulations prove βehemoth will overwrite Earth's biosphere if a single viable sample reaches sunlit waters."
+    },
+    {
+      "id": "beebe-nuclear-strike",
+      "name": "Nuclear Strike on Beebe",
+      "t": 92,
+      "segment": "rif-starfish",
+      "date": "End 2065 CE",
+      "era": "rif-starfish",
+      "track": "rif-csira-corps",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Starfish"
+      ],
+      "note": "Choosing cold corporate triage, Grid Authority bombs its own rifters to entomb βehemoth—triggering a megatsunami instead."
+    },
+    {
+      "id": "cascadia-tsunami-ascent",
+      "name": "Tsunami & Lenie's 3km Ascent",
+      "t": 114,
+      "segment": "rif-maelstrom",
+      "date": "Early 2066 CE",
+      "era": "rif-maelstrom",
+      "track": "rif-lenie-pathogen",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "Maelstrom"
+      ],
+      "note": "Bearing dormant βehemoth in her blood, Lenie climbs from the ruined seafloor onto the tsunami-scoured Oregon coast."
+    },
+    {
+      "id": "lubin-surfaces-west-coast",
+      "name": "Ken Lubin Surfaces for Revenge",
+      "t": 128,
+      "segment": "rif-maelstrom",
+      "date": "2066 CE",
+      "era": "rif-maelstrom",
+      "track": "rif-abyss-beebe",
+      "kind": "milestone",
+      "books": [
+        "Maelstrom"
+      ],
+      "note": "Escaping the Juan de Fuca collapse separately, former black-ops enforcer Lubin cuts south through shadow networks."
+    },
+    {
+      "id": "meltdown-madonna-outbreak",
+      "name": "Meltdown Madonna Spreads",
+      "t": 148,
+      "segment": "rif-maelstrom",
+      "date": "2066 – 2067 CE",
       "era": "rif-maelstrom",
       "track": "rif-lenie-pathogen",
       "kind": "apocalypse",
       "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "Maelstrom"
       ],
-      "note": "Rise of the 'Meltdown Madonna' & Deliberate βehemoth Outbreak — Mythologized across the chaotic Maelstrom as the 'Meltdown Madonna', Lenie crosses North America seeding βehemoth while evading CSIRA Entropy Patrol."
+      "note": "Consumed by vengeance against surface society, Lenie turns coastal cities into hot zones while refugees hail her as a dark saint."
     },
     {
-      "id": "rif-maelstrom-wildlife",
-      "name": "Autonomous Smart-Gels Overrun…",
-      "at": [
-        578.4,
-        828.4
-      ],
-      "date": "c. 2066–2067 CE",
+      "id": "maelstrom-smartgel-wildlife",
+      "name": "Maelstrom Net Turns Wild",
+      "t": 164,
+      "segment": "rif-maelstrom",
+      "date": "2066 – 2067 CE",
       "era": "rif-maelstrom",
       "track": "rif-maelstrom-net",
-      "kind": "discovery",
+      "kind": "divergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Maelstrom"
       ],
-      "note": "Autonomous Smart-Gels Overrun Global Maelstrom Infrastructure — Military firewall AI and cultured smart-gels mutate into wild digital predators, sabotaging humanity's ability to track or coordinate epidemic response."
+      "note": "Evolving faster than human code, predatory Maelstrom intelligences sever Grid Authority's control over N'AmPac infrastructure."
     },
     {
-      "id": "rif-spartacus-twist",
-      "name": "Alice Infects Achilles with…",
-      "at": [
-        841.3,
-        616
+      "id": "entropy-patrol-pursuit",
+      "name": "Desjardins & Alice Hunt Lenie",
+      "t": 184,
+      "segment": "rif-maelstrom",
+      "date": "2067 CE",
+      "era": "rif-maelstrom",
+      "track": "rif-csira-corps",
+      "kind": "battle",
+      "books": [
+        "Maelstrom"
       ],
-      "date": "c. 2067–2068 CE",
+      "note": "Achilles Desjardins and Alice Jovellanos trace Lenie's vector only to realize terrestrial containment has already failed."
+    },
+    {
+      "id": "pacific-quarantine-cordons",
+      "name": "Pacific Quarantine Cordons",
+      "t": 214,
+      "segment": "rif-bmax",
+      "date": "Late 2067 CE",
+      "era": "rif-bmax",
+      "track": "rif-csira-corps",
+      "kind": "milestone",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "N'AmPac and Patricia Rowan retreat inland behind ruthless naval blockades and continental sterilization lines."
+    },
+    {
+      "id": "soulless-guilt-virus",
+      "name": "Guilt-Stripping Retrovirus",
+      "t": 242,
+      "segment": "rif-bmax",
+      "date": "2068 CE",
       "era": "rif-bmax",
       "track": "rif-csira-corps",
       "kind": "revelation",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "βehemoth"
       ],
-      "note": "Alice Infects Achilles with Spartacus; Unshackled Psychopath Strikes — Believing she is liberating his conscience, Alice strips Achilles's GuiltTrip blocks with the Spartacus retrovirus — freeing a repressed sadistic predator who tortures…"
+      "note": "Infected with a neural retrovirus erasing conscience, Achilles Desjardins becomes an unrestrained sociopath as camps revolt."
     },
     {
-      "id": "rif-soulless-uprising",
-      "name": "Global Quarantine & 'Soulless'…",
-      "at": [
-        1014.6,
-        672.8
-      ],
-      "date": "c. 2067–2069 CE",
+      "id": "fall-of-csira-alice",
+      "name": "Fall of CSIRA & Alice's End",
+      "t": 276,
+      "segment": "rif-bmax",
+      "date": "2068 – 2069 CE",
       "era": "rif-bmax",
       "track": "rif-csira-corps",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        17
+      "kind": "death",
+      "books": [
+        "βehemoth"
       ],
-      "note": "Global Quarantine & 'Soulless' Guiltless Uprising — Spartacus spreads among marginalized exiles ('Soulless') as continental firebreaks fail and βehemoth consumes terrestrial ecosystems."
+      "note": "Alice Jovellanos witnesses Achilles's transformation as California quarantine zones collapse into open war."
     },
     {
-      "id": "rif-atlantis-flight",
-      "name": "Corporate Elites Retreat to…",
-      "at": [
-        1209.3,
-        640.9
+      "id": "behemoth-oceanic-bloom",
+      "name": "βehemoth Breaches Oceans",
+      "t": 290,
+      "segment": "rif-bmax",
+      "date": "2069 CE",
+      "era": "rif-bmax",
+      "track": "rif-lenie-pathogen",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "βehemoth"
       ],
-      "date": "c. 2068–2069 CE",
+      "note": "Crossing every bio-firebreak, βehemoth enters global marine food webs, sealing the aerobic biosphere's fate."
+    },
+    {
+      "id": "seppuku-countermeasure",
+      "name": "Seppuku Retrovirus Released",
+      "t": 322,
+      "segment": "rif-seppuku",
+      "date": "Late 2069 CE",
       "era": "rif-seppuku",
       "track": "rif-csira-corps",
-      "kind": "milestone",
+      "kind": "apocalypse",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "βehemoth"
       ],
-      "note": "Corporate Elites Retreat to Deep-Ocean Atlantis — Patricia Rowan and surviving corporate directors seal themselves inside the fortified abyssal habitat Atlantis, abandoning surface civilization to die."
+      "note": "Desperate bio-defense labs unleash a scorched-earth counter-pathogen that only accelerates civilization's collapse."
     },
     {
-      "id": "rif-seppuku-vector",
-      "name": "Deployment of the Seppuku…",
-      "at": [
-        1209.3,
-        453.4
-      ],
-      "date": "c. 2069–2070 CE",
+      "id": "corpses-flee-atlantis",
+      "name": "Elites Retreat to Atlantis",
+      "t": 348,
+      "segment": "rif-seppuku",
+      "date": "2069 – 2070 CE",
       "era": "rif-seppuku",
-      "track": "rif-lenie-pathogen",
-      "kind": "discovery",
-      "major": true,
-      "offset": [
-        0,
-        -13
+      "track": "rif-abyss-beebe",
+      "kind": "divergence",
+      "books": [
+        "βehemoth"
       ],
-      "note": "Deployment of the Seppuku Counter-Retrovirus — A desperate engineered counter-agent (Seppuku) targets βehemoth's metabolic pathways, threatening mutual extinction between old and new biospheres."
+      "note": "Abandoning the dying surface, surviving Grid Authority executives seal themselves in deep-sea sanctuary Atlantis."
     },
     {
-      "id": "rif-atlantis-standoff",
-      "name": "Abyssal Standoff at Atlantis &…",
-      "at": [
-        1209.3,
-        265.9
-      ],
-      "date": "c. 2069–2070 CE",
+      "id": "atlantis-rifter-standoff",
+      "name": "Final Reckoning at Atlantis",
+      "t": 374,
+      "segment": "rif-seppuku",
+      "date": "2070 CE",
       "era": "rif-seppuku",
       "track": "rif-abyss-beebe",
       "kind": "convergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "βehemoth"
       ],
-      "note": "Abyssal Standoff at Atlantis & Final Emergence — Lenie Clarke, Ken Lubin, Patricia Rowan, and Achilles Desjardins converge in a brutal endgame at Atlantis; Lenie and Ken ascend back toward a permanently transformed, dying surface world."
+      "note": "Returning to the deep ocean that remade them, Lenie and Lubin shatter the elites' refuge as Desjardins meets his end."
+    },
+    {
+      "id": "primordial-biosphere-shift",
+      "name": "Biosphere & Net Inherit Earth",
+      "t": 394,
+      "segment": "rif-seppuku",
+      "date": "2070+ CE",
+      "era": "rif-seppuku",
+      "track": "rif-maelstrom-net",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "βehemoth"
+      ],
+      "note": "With aerobic ecosystems collapsing, only primordial deep-crust life, amphibious rifters, and Maelstrom smart-gels endure."
     }
   ],
   "links": [
     {
-      "from": "rif-beebe-deploy",
-      "to": "rif-behemoth-found",
+      "from": "beebe-rifters-deployed",
+      "to": "rift-adaptation-fischer",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Geothermal drilling…"
+      "label": "Abyssal change",
+      "shortLabel": "Abyssal change",
+      "books": [
+        "Starfish"
+      ],
+      "note": "Deep-sea isolation and cybernetic rewiring transform Lenie from victim into predator."
     },
     {
-      "from": "rif-beebe-deploy",
-      "to": "rif-fischer-crisis",
+      "from": "behemoth-discovered",
+      "to": "rowan-desjardins-triage",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Deep-sea isolation…"
+      "label": "Extinction model",
+      "shortLabel": "Extinction model",
+      "books": [
+        "Starfish"
+      ],
+      "note": "Telemetry from Channer Vent alerts Rowan and CSIRA to an existential biosphere threat."
     },
     {
-      "from": "rif-fischer-crisis",
-      "to": "rif-nuclear-sterilization",
+      "from": "rowan-desjardins-triage",
+      "to": "beebe-nuclear-strike",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Crew breakdown…"
+      "label": "Sterilize rift",
+      "shortLabel": "Sterilize rift",
+      "books": [
+        "Starfish"
+      ],
+      "note": "Corporate triage sacrifices the Beebe crew to entomb βehemoth under seabed rock."
     },
     {
-      "from": "rif-behemoth-found",
-      "to": "rif-nuclear-sterilization",
+      "from": "beebe-nuclear-strike",
+      "to": "cascadia-tsunami-ascent",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Grid Authority orders…"
+      "label": "Strike backfires",
+      "shortLabel": "Strike backfires",
+      "books": [
+        "Starfish",
+        "Maelstrom"
+      ],
+      "note": "Instead of sealing βehemoth, the blast unleashes a tsunami and drives Lenie to the surface."
     },
     {
-      "from": "rif-nuclear-sterilization",
-      "to": "rif-lenie-surface",
+      "from": "beebe-nuclear-strike",
+      "to": "lubin-surfaces-west-coast",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Failed sterilization…"
+      "label": "Lubin survives",
+      "shortLabel": "Lubin survives",
+      "books": [
+        "Starfish",
+        "Maelstrom"
+      ],
+      "note": "Ken Lubin escapes the destroyed station determined to settle accounts with Grid Authority."
     },
     {
-      "from": "rif-lenie-surface",
-      "to": "rif-meltdown-madonna",
+      "from": "cascadia-tsunami-ascent",
+      "to": "meltdown-madonna-outbreak",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Trauma and betrayal turn…"
+      "label": "Living vector",
+      "shortLabel": "Living vector",
+      "books": [
+        "Maelstrom"
+      ],
+      "note": "Lenie carries βehemoth directly into coastal populations and refugee camps."
     },
     {
-      "from": "rif-meltdown-madonna",
-      "to": "rif-csira-pursuit",
+      "from": "cascadia-tsunami-ascent",
+      "to": "maelstrom-smartgel-wildlife",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Coastal outbreaks…"
+      "label": "Grid chaos",
+      "shortLabel": "Grid chaos",
+      "books": [
+        "Maelstrom"
+      ],
+      "note": "Power-grid disruptions and frantic countermeasures accelerate smart-gel evolution."
     },
     {
-      "from": "rif-maelstrom-wildlife",
-      "to": "rif-soulless-uprising",
+      "from": "meltdown-madonna-outbreak",
+      "to": "entropy-patrol-pursuit",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Digital collapse blinds…"
+      "label": "CSIRA deploys",
+      "shortLabel": "CSIRA deploys",
+      "books": [
+        "Maelstrom"
+      ],
+      "note": "Desjardins and Alice race down the coast to trace Lenie's infection path."
     },
     {
-      "from": "rif-csira-pursuit",
-      "to": "rif-spartacus-twist",
+      "from": "entropy-patrol-pursuit",
+      "to": "pacific-quarantine-cordons",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Alice's misguided…"
+      "label": "Martial cordons",
+      "shortLabel": "Martial cordons",
+      "books": [
+        "Maelstrom",
+        "βehemoth"
+      ],
+      "note": "Failing to catch Lenie forces continental authorities into draconian quarantine lines."
     },
     {
-      "from": "rif-spartacus-twist",
-      "to": "rif-soulless-uprising",
+      "from": "pacific-quarantine-cordons",
+      "to": "soulless-guilt-virus",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Guilt-stripping…"
+      "label": "Conscience lost",
+      "shortLabel": "Conscience lost",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "Bioweapon experiments strip empathy from Desjardins and quarantine detainees."
     },
     {
-      "from": "rif-soulless-uprising",
-      "to": "rif-atlantis-flight",
+      "from": "soulless-guilt-virus",
+      "to": "fall-of-csira-alice",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Surface breakdown drives…"
+      "label": "Agency implodes",
+      "shortLabel": "Agency implodes",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "An uninhibited Desjardins and rioting camps destroy CSIRA from within."
     },
     {
-      "from": "rif-meltdown-madonna",
-      "to": "rif-seppuku-vector",
+      "from": "fall-of-csira-alice",
+      "to": "behemoth-oceanic-bloom",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Global βehemoth…"
+      "label": "Firebreaks fail",
+      "shortLabel": "Firebreaks fail",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "Without coordinated containment, βehemoth sweeps into open ocean currents."
     },
     {
-      "from": "rif-atlantis-flight",
-      "to": "rif-atlantis-standoff",
+      "from": "behemoth-oceanic-bloom",
+      "to": "seppuku-countermeasure",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Scorched earth",
+      "shortLabel": "Scorched earth",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "In final desperation, authorities deploy the self-destructive Seppuku counter-vector."
+    },
+    {
+      "from": "seppuku-countermeasure",
+      "to": "corpses-flee-atlantis",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Surface lost",
+      "shortLabel": "Surface lost",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "When Seppuku fails, corporate elites abandon the land for deep-ocean Atlantis."
+    },
+    {
+      "from": "corpses-flee-atlantis",
+      "to": "atlantis-rifter-standoff",
       "kind": "convergence",
       "certainty": "canonical",
-      "label": "Rifters, Corpses, and…"
+      "label": "Abyssal return",
+      "shortLabel": "Abyssal return",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "Lenie and Lubin follow their creators back to the ocean floor for a final reckoning."
     },
     {
-      "from": "rif-seppuku-vector",
-      "to": "rif-atlantis-standoff",
-      "kind": "convergence",
+      "from": "atlantis-rifter-standoff",
+      "to": "primordial-biosphere-shift",
+      "kind": "causal",
       "certainty": "canonical",
-      "label": "Final contest over…"
+      "label": "New Earth",
+      "shortLabel": "New Earth",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "Human elites perish as βehemoth and the wild Maelstrom inherit the planet."
     }
-  ],
-  "note": "Chronological structure of The Rifters Trilogy (Near-future Gregorian CE ('twenty minutes into the…). Temporal mechanics: Unspecified exact calendar year in text: Peter Watts sets the trilogy vaguely 'twenty minutes into the future' (mid-to-late 21st century); Mythograph harmonizes the 5-year cascade to c. 2065–2070 CE so all three books align cleanly.; Publishing split of Book 3: Tor Books split Watts's single…",
-  "sources": [
-    "https://en.wikipedia.org/wiki/Starfish_(novel)",
-    "https://en.wikipedia.org/wiki/Peter_Watts_(author)",
-    "https://en.wikipedia.org/wiki/Juan_de_Fuca_Ridge",
-    "https://en.wikipedia.org/wiki/Cascadia_subduction_zone",
-    "https://www.rifters.com/",
-    "https://en.wikipedia.org/wiki/Axial_Seamount"
   ]
 }

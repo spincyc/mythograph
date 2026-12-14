@@ -1,527 +1,913 @@
 {
   "chart": "timeline",
-  "calendar": "Dual-Track Time Dilation: Real World (Earth Years,…",
+  "archetype": "warp",
   "cartouche": [
-    256,
+    290,
     36
   ],
-  "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
-    "ticks": [
+  "calendar": "Dual-Axis Earth vs. Land Dilation (~1 Earth day ≈ 1 Land year)",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Chronicles_of_Thomas_Covenant",
+    "https://en.wikipedia.org/wiki/Lord_Foul%27s_Bane",
+    "https://en.wikipedia.org/wiki/The_Illearth_War",
+    "https://en.wikipedia.org/wiki/The_Power_That_Preserves",
+    "https://en.wikipedia.org/wiki/The_Wounded_Land",
+    "https://en.wikipedia.org/wiki/Fatal_Revenant",
+    "https://en.wikipedia.org/wiki/The_Last_Dark"
+  ],
+  "note": "The paradigmatic dual-axis time-dilation warp",
+  "warp": {
+    "mode": "dilation",
+    "axisA": {
+      "id": "A",
+      "label": "Earth (Real World)",
+      "yTop": 78,
+      "yBottom": 356,
+      "scale": {
+        "unit": "era",
+        "xLeft": 160,
+        "xRight": 1368,
+        "breakGap": 18,
+        "segments": [
+          {
+            "id": "old-lords-age",
+            "t0": 0,
+            "t1": 100,
+            "weight": 0.6,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "desecration-age",
+            "t0": 100,
+            "t1": 200,
+            "weight": 0.6,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "first-chronicles",
+            "t0": 200,
+            "t1": 300,
+            "weight": 1.3,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "first-dilation",
+            "t0": 300,
+            "t1": 400,
+            "weight": 0.6,
+            "mode": "linear"
+          },
+          {
+            "id": "second-chronicles",
+            "t0": 400,
+            "t1": 500,
+            "weight": 0.8,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "second-dilation",
+            "t0": 500,
+            "t1": 600,
+            "weight": 0.6,
+            "mode": "linear"
+          },
+          {
+            "id": "last-chronicles",
+            "t0": 600,
+            "t1": 700,
+            "weight": 0.8,
+            "mode": "linear"
+          }
+        ]
+      },
+      "ticks": [
+        {
+          "t": 8,
+          "segment": "old-lords-age",
+          "label": "~10,000 yrs prior",
+          "major": true
+        },
+        {
+          "t": 108,
+          "segment": "desecration-age",
+          "label": "~9,000",
+          "major": true
+        },
+        {
+          "t": 188,
+          "segment": "desecration-age",
+          "label": "7,000 prior",
+          "major": false
+        },
+        {
+          "t": 208,
+          "segment": "first-chronicles",
+          "label": "Earth Yr 0",
+          "major": true
+        },
+        {
+          "t": 308,
+          "segment": "first-dilation",
+          "label": "Earth +10",
+          "major": true
+        },
+        {
+          "t": 408,
+          "segment": "second-chronicles",
+          "label": "Earth Yr 10",
+          "major": true
+        },
+        {
+          "t": 508,
+          "segment": "second-dilation",
+          "label": "Earth +20",
+          "major": true
+        },
+        {
+          "t": 608,
+          "segment": "last-chronicles",
+          "label": "Earth Yr 20",
+          "major": true
+        }
+      ]
+    },
+    "axisB": {
+      "id": "B",
+      "label": "The Land & Sunbirth Sea",
+      "yTop": 552,
+      "yBottom": 830,
+      "scale": {
+        "unit": "era",
+        "xLeft": 160,
+        "xRight": 1368,
+        "breakGap": 18,
+        "segments": [
+          {
+            "id": "old-lords-age",
+            "t0": 0,
+            "t1": 100,
+            "weight": 1,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "desecration-age",
+            "t0": 100,
+            "t1": 200,
+            "weight": 0.8,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "first-chronicles",
+            "t0": 200,
+            "t1": 300,
+            "weight": 1.5,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "first-dilation",
+            "t0": 300,
+            "t1": 400,
+            "weight": 0.8,
+            "mode": "linear"
+          },
+          {
+            "id": "second-chronicles",
+            "t0": 400,
+            "t1": 500,
+            "weight": 1.5,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "second-dilation",
+            "t0": 500,
+            "t1": 600,
+            "weight": 0.8,
+            "mode": "linear"
+          },
+          {
+            "id": "last-chronicles",
+            "t0": 600,
+            "t1": 700,
+            "weight": 2.4,
+            "mode": "linear"
+          }
+        ]
+      },
+      "ticks": [
+        {
+          "t": 8,
+          "segment": "old-lords-age",
+          "label": "~10,000 yrs prior",
+          "major": true
+        },
+        {
+          "t": 108,
+          "segment": "desecration-age",
+          "label": "~9,000",
+          "major": true
+        },
+        {
+          "t": 188,
+          "segment": "desecration-age",
+          "label": "7,000 prior",
+          "major": false
+        },
+        {
+          "t": 208,
+          "segment": "first-chronicles",
+          "label": "+47 L Land",
+          "major": true
+        },
+        {
+          "t": 308,
+          "segment": "first-dilation",
+          "label": "+3,500 Land",
+          "major": true
+        },
+        {
+          "t": 408,
+          "segment": "second-chronicles",
+          "label": "+3547 Land",
+          "major": true
+        },
+        {
+          "t": 508,
+          "segment": "second-dilation",
+          "label": "+7,050 Land",
+          "major": true
+        },
+        {
+          "t": 608,
+          "segment": "last-chronicles",
+          "label": "Final",
+          "major": true
+        }
+      ]
+    },
+    "timelessTrack": {
+      "id": "arch-timewarden",
+      "label": "Arch of Time & Caesures",
+      "sublabel": "Timeless Plane & Retrograde Rifts",
+      "yTop": 840,
+      "yBottom": 922
+    },
+    "correspondences": [
       {
-        "x": 106,
-        "label": "~10,000 yrs…",
-        "sublabel": "Age of the Old…",
-        "major": true
+        "id": "dil-3",
+        "spanA": [
+          304,
+          396
+        ],
+        "spanB": [
+          304,
+          396
+        ],
+        "kind": "dilation-band",
+        "ratioLabel": "Earth +10 / +3,500"
       },
       {
-        "x": 244,
-        "label": "~9,000 – 7,000…",
-        "sublabel": "Ritual of…",
-        "major": true,
-        "break": true
+        "id": "dil-5",
+        "spanA": [
+          504,
+          596
+        ],
+        "spanB": [
+          504,
+          596
+        ],
+        "kind": "dilation-band",
+        "ratioLabel": "Earth +20 / +7,050"
       },
       {
-        "x": 460,
-        "label": "Earth Yr 0 /…",
-        "sublabel": "The First…",
-        "major": true
+        "id": "port-1",
+        "from": "tc-earth-crash",
+        "to": "tc-staff-quest",
+        "kind": "portal",
+        "ratioLabel": "Hours = Months"
       },
       {
-        "x": 658,
-        "label": "Earth +10 Yrs /…",
-        "sublabel": "First Dilation…",
-        "major": true,
-        "break": true
+        "id": "port-2",
+        "from": "tc-earth-40days",
+        "to": "tc-illearth-war",
+        "kind": "portal",
+        "ratioLabel": "~40d = 40 Land yrs"
       },
       {
-        "x": 830,
-        "label": "Earth Yr 10 /…",
-        "sublabel": "The Second…",
-        "major": true
+        "id": "port-3",
+        "from": "tc-earth-7days",
+        "to": "tc-power-preserves",
+        "kind": "portal",
+        "ratioLabel": "~7d = 7 Land yrs"
       },
       {
-        "x": 1002,
-        "label": "Earth +20 Yrs /…",
-        "sublabel": "Second Dilation…",
-        "major": true,
-        "break": true
-      },
-      {
-        "x": 1210,
-        "label": "Earth Yr 20 /…",
-        "sublabel": "The Last…",
-        "major": true
+        "id": "port-4",
+        "from": "tc-earth-abduction-2",
+        "to": "tc-wounded-land",
+        "kind": "portal",
+        "ratioLabel": "Second Summoning"
       }
     ]
   },
-  "eras": [
-    {
-      "id": "old-lords-age",
-      "label": "Age of the Old Lords",
-      "dates": "~10,000 yrs before Final…",
-      "xLeft": 40,
-      "xRight": 172,
-      "kind": "mythic"
-    },
-    {
-      "id": "desecration-rebirth",
-      "label": "Ritual of Desecration &…",
-      "dates": "~9,000 – 7,000 yrs…",
-      "xLeft": 178,
-      "xRight": 310,
-      "kind": "apocalypse"
-    },
-    {
-      "id": "first-chronicles",
-      "label": "The First Chronicles (47…",
-      "dates": "Earth Yr 0 / Land +0 to…",
-      "xLeft": 316,
-      "xRight": 604,
-      "kind": "era"
-    },
-    {
-      "id": "first-dilation",
-      "label": "First Dilation (10 Earth…",
-      "dates": "Earth +10 Yrs / Land…",
-      "xLeft": 610,
-      "xRight": 706,
-      "kind": "dilation"
-    },
-    {
-      "id": "second-chronicles",
-      "label": "The Second Chronicles…",
-      "dates": "Earth Yr 10 / Land ~+3,547",
-      "xLeft": 712,
-      "xRight": 948,
-      "kind": "era"
-    },
-    {
-      "id": "second-dilation",
-      "label": "Second Dilation (10 Earth…",
-      "dates": "Earth +20 Yrs / Land…",
-      "xLeft": 954,
-      "xRight": 1050,
-      "kind": "dilation"
-    },
-    {
-      "id": "last-chronicles",
-      "label": "The Last Chronicles…",
-      "dates": "Earth Yr 20 / Final Age",
-      "xLeft": 1056,
-      "xRight": 1364,
-      "kind": "apocalypse"
-    }
-  ],
   "tracks": [
     {
       "id": "earth-track",
-      "label": "Earth (The Real World)",
-      "sublabel": "Haven Farm, Clinic &…",
-      "yTop": 170,
-      "yBottom": 410,
+      "label": "Earth (Real World)",
+      "sublabel": "Haven Farm",
       "kind": "world",
-      "tint": "#286d8a"
+      "tint": "#9c3543",
+      "axisId": "A"
     },
     {
       "id": "land-track",
       "label": "The Land & Sunbirth Sea",
-      "sublabel": "~10,000-Year Dilated…",
-      "yTop": 420,
-      "yBottom": 660,
+      "sublabel": "~10,000-Year Dilated History",
       "kind": "world",
-      "tint": "#9c3543"
+      "tint": "#286d8a",
+      "axisId": "B"
     },
     {
       "id": "arch-timewarden",
       "label": "Arch of Time & Caesures",
-      "sublabel": "Timeless Plane &…",
-      "yTop": 670,
-      "yBottom": 910,
+      "sublabel": "Timeless Plane & Retrograde Rifts",
       "kind": "realm",
-      "tint": "#2b7a57"
+      "tint": "#2b7a57",
+      "axisId": "timeless"
     }
   ],
   "spans": [
     {
+      "id": "sp-1",
       "label": "Reign of the Old High Lords",
       "track": "land-track",
-      "x0": 150,
-      "x1": 858,
-      "y": 647,
-      "h": 13,
+      "t0": 15,
+      "t1": 145,
       "kind": "reign",
-      "note": "Berek Halfhand through Kevin Landwaster’s thousand-year rule."
+      "books": [
+        "Fatal Revenant",
+        "Lord Foul's Bane"
+      ],
+      "note": "~10,000–9,000 prior — Berek Halfhand, Damelon Giantfriend, and Loric Vilesilencer through High Lord Kevin Landwaster.",
+      "t0Range": [
+        5,
+        15
+      ],
+      "t1Range": [
+        145,
+        155
+      ]
     },
     {
-      "label": "Covenant’s Earth Decade (Between…",
+      "id": "sp-2",
+      "label": "Covenant's First Earth Decade",
       "track": "earth-track",
-      "x0": 442,
-      "x1": 975,
-      "y": 397,
-      "h": 13,
+      "t0": 285,
+      "t1": 412,
       "kind": "lifespan",
-      "note": "Covenant survives ten lonely years at Haven Farm while ~3,500 years pass in the Land."
+      "books": [
+        "The Wounded Land"
+      ],
+      "note": "Earth Yrs 0–10 — Ten lonely years at Haven Farm while ~3,500 years pass in the Land."
     },
     {
-      "label": "Reign of the Sunbane & Clave",
+      "id": "sp-3",
+      "label": "Sunbane & Clave Dominion",
       "track": "land-track",
-      "x0": 730,
-      "x1": 1346,
-      "y": 647,
-      "h": 13,
+      "t0": 340,
+      "t1": 488,
       "kind": "era",
-      "note": "Centuries of cyclical Rain, Fertility, Pestilence, and Desert sun-blight."
+      "books": [
+        "The Wounded Land",
+        "The One Tree",
+        "White Gold Wielder"
+      ],
+      "note": "~3,500 Land Yrs — Centuries of cyclical Rain, Fertility, Pestilence, and Desert blights enforced by the Clave.",
+      "t0Range": [
+        330,
+        340
+      ],
+      "t1Range": [
+        488,
+        498
+      ]
     },
     {
-      "label": "Linden’s Earth Decade (Between…",
+      "id": "sp-4",
+      "label": "Linden's Earth Decade",
       "track": "earth-track",
-      "x0": 847,
-      "x1": 1228,
-      "y": 397,
-      "h": 13,
+      "t0": 490,
+      "t1": 612,
       "kind": "lifespan",
-      "note": "Linden practices medicine and adopts Jeremiah while ~3,500+ years pass in the Land under Kevin’s Dirt."
+      "books": [
+        "The Runes of the Earth"
+      ],
+      "note": "Earth Yrs 10–20 — Linden practices medicine and adopts Jeremiah while ~3,500+ years pass under Kevin's Dirt."
     },
     {
-      "label": "Covenant’s Timewarden Existence",
+      "id": "sp-5",
+      "label": "Covenant as Timewarden",
       "track": "arch-timewarden",
-      "x0": 1072,
-      "x1": 1348,
-      "y": 897,
-      "h": 13,
+      "t0": 488,
+      "t1": 646,
       "kind": "hibernation",
-      "note": "Covenant dwells timelessly within the Arch of Time until Linden pulls him back into mortal flesh."
+      "books": [
+        "White Gold Wielder",
+        "The Runes of the Earth",
+        "Fatal Revenant"
+      ],
+      "note": "Timeless Arch State — Covenant dwells outside linear time inside the Arch of Time until Linden resurrects him in Andelain."
     }
   ],
   "events": [
     {
       "id": "tc-berek-staff",
-      "name": "Berek Halfhand Forges First Staff…",
-      "at": [
-        106,
-        549.6
-      ],
-      "date": "~10,000 yrs before Final…",
+      "name": "Berek Forges Staff of Law",
+      "t": 25,
+      "segment": "old-lords-age",
+      "date": "~10,000 yrs prior",
       "era": "old-lords-age",
       "track": "land-track",
       "kind": "milestone",
       "major": true,
-      "offset": [
-        10,
-        -4
+      "books": [
+        "Fatal Revenant"
       ],
-      "note": "Berek Halfhand Forges First Staff of Law — Berek receives the Seven Words of Power and founds the Council of Lords near Doriendor Corishev."
+      "note": "Berek Heartthew learns the Seven Words of Power and founds the Old Lords; Linden later arrives here via a 10,000-year Caesure.",
+      "tRange": [
+        16,
+        34
+      ]
+    },
+    {
+      "id": "tc-damelon-revelstone",
+      "name": "Damelon Builds Revelstone",
+      "t": 72,
+      "segment": "old-lords-age",
+      "date": "~9,500 yrs prior",
+      "era": "old-lords-age",
+      "track": "land-track",
+      "kind": "milestone",
+      "books": [
+        "Lord Foul's Bane"
+      ],
+      "note": "Giants carve Lord's Keep into the mountain face, forging the enduring bond with the Old Lords.",
+      "tRange": [
+        63,
+        81
+      ]
     },
     {
       "id": "tc-kevin-desecration",
-      "name": "Kevin Landwaster’s Ritual of…",
-      "at": [
-        244,
-        549.6
-      ],
-      "date": "End of Old Lords Age",
-      "era": "desecration-rebirth",
+      "name": "Kevin's Ritual of Desecration",
+      "t": 142,
+      "segment": "desecration-age",
+      "date": "~9,000 yrs prior",
+      "era": "desecration-age",
       "track": "land-track",
       "kind": "apocalypse",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Lord Foul's Bane"
       ],
-      "note": "Kevin Landwaster’s Ritual of Desecration — Despairing High Lord Kevin ravages the Land and leaves behind the Seven Wards and Kevin’s Dirt."
+      "note": "Despairing Kevin destroys the Land to thwart Foul, leaving the Seven Wards and the dormant veil of Kevin's Dirt."
     },
     {
       "id": "tc-earth-crash",
-      "name": "Covenant’s Car Accident & First…",
-      "at": [
-        460,
-        299.6
-      ],
+      "name": "Car Crash & First Summoning",
+      "t": 210,
+      "segment": "first-chronicles",
       "date": "Earth Year 0",
       "era": "first-chronicles",
       "track": "earth-track",
       "kind": "jump",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Lord Foul's Bane"
       ],
-      "note": "Covenant’s Car Accident & First Summoning — Struck by a police car in town, leprous Covenant wakes on Kevin’s Watch in Lord Foul’s Bane."
+      "note": "Struck down in town while alienated by leprosy, Covenant crosses into the Land onto Kevin's Watch."
+    },
+    {
+      "id": "tc-revelstone-council",
+      "name": "Council of Lords at Revelstone",
+      "t": 216,
+      "segment": "first-chronicles",
+      "date": "Land Year +0",
+      "era": "first-chronicles",
+      "track": "land-track",
+      "kind": "milestone",
+      "books": [
+        "Lord Foul's Bane"
+      ],
+      "note": "Escorted by Atiaran and Foamfollower, Covenant meets High Lord Prothall and Mhoram at Revelstone before setting out for Mount Thunder."
     },
     {
       "id": "tc-staff-quest",
-      "name": "Quest for the Staff of Law &…",
-      "at": [
-        350,
-        516
-      ],
-      "date": "Land Year +0 (First…",
+      "name": "Quest for Staff & Fire-Lions",
+      "t": 228,
+      "segment": "first-chronicles",
+      "date": "Land Year +0",
       "era": "first-chronicles",
       "track": "land-track",
       "kind": "battle",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Lord Foul's Bane"
       ],
-      "note": "Quest for the Staff of Law & Fire-Lions — Lord Foul’s Bane: Covenant commits his crime against Lena, rides with Mhoram and Foamfollower to Kiril Threndor, and wakes the Fire-Lions."
+      "note": "Covenant rides with Mhoram and Saltheart Foamfollower to Mount Thunder, recovers the Staff of Law, and wakes the Fire-Lions."
+    },
+    {
+      "id": "tc-earth-40days",
+      "name": "Earth Call & 40-Day Lapse",
+      "t": 244,
+      "segment": "first-chronicles",
+      "date": "Earth +~40 Days",
+      "era": "first-chronicles",
+      "track": "earth-track",
+      "kind": "jump",
+      "books": [
+        "The Illearth War"
+      ],
+      "note": "Roughly six weeks after waking in hospital, Covenant answers Joan's phone call and is pulled back to the Land."
     },
     {
       "id": "tc-illearth-war",
-      "name": "Second Summoning (+40 Land Yrs) &…",
-      "at": [
-        460,
-        592.8
-      ],
-      "date": "Land Year +40 / Earth…",
+      "name": "Illearth War & Law of Death",
+      "t": 252,
+      "segment": "first-chronicles",
+      "date": "Land Year +40",
       "era": "first-chronicles",
       "track": "land-track",
       "kind": "apocalypse",
       "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "The Illearth War"
       ],
-      "note": "Second Summoning (+40 Land Yrs) & Breaking Law of Death — The Illearth War: High Lord Elena summons her father 40 Land-years later, breaks the Law of Death beneath Melenkurion Skyweir, and perishes."
+      "note": "Forty Land years later, High Lord Elena summons her father, drinks the Earthblood, breaks the Law of Death, and perishes."
+    },
+    {
+      "id": "tc-earth-7days",
+      "name": "Snakebite Rescue & 7-Day Gap",
+      "t": 274,
+      "segment": "first-chronicles",
+      "date": "Earth +~47 Days",
+      "era": "first-chronicles",
+      "track": "earth-track",
+      "kind": "jump",
+      "books": [
+        "The Power That Preserves"
+      ],
+      "note": "One week later, Covenant risks his own life saving a snake-bitten girl and returns willingly to save the Land."
     },
     {
       "id": "tc-power-preserves",
-      "name": "Third Summoning (+7 Land Yrs) &…",
-      "at": [
-        570,
-        554.4
-      ],
-      "date": "Land Year +47 / Earth…",
+      "name": "Endless Winter & Foul Banished",
+      "t": 286,
+      "segment": "first-chronicles",
+      "date": "Land Year +47",
       "era": "first-chronicles",
       "track": "land-track",
       "kind": "convergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "The Power That Preserves"
       ],
-      "note": "Third Summoning (+7 Land Yrs) & Banishing Lord Foul — The Power That Preserves: Covenant returns willingly after saving a snake-bitten child on Earth, shatters the Illearth Stone at Ridjeck Thome, and defeats Foul."
+      "note": "After seven Land years of Endless Winter, Foamfollower sacrifices himself in molten rock and Covenant shatters the Illearth Stone."
+    },
+    {
+      "id": "tc-dilation-1",
+      "name": "10 Earth Yrs = 3,500 Land Yrs",
+      "t": 350,
+      "segment": "first-dilation",
+      "date": "Earth +10 / +3,500 L",
+      "era": "first-dilation",
+      "track": "arch-timewarden",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "The Wounded Land"
+      ],
+      "note": "At roughly 1 Earth day per Land year, Covenant's ten years at Haven Farm span ~3,500 years of Sunbane decay."
     },
     {
       "id": "tc-earth-abduction-2",
-      "name": "Joan’s Sacrifice Attempt & Second…",
-      "at": [
-        830,
-        299.6
-      ],
+      "name": "Haven Farm & Linden Summoned",
+      "t": 412,
+      "segment": "second-chronicles",
       "date": "Earth Year 10",
       "era": "second-chronicles",
       "track": "earth-track",
       "kind": "jump",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "The Wounded Land"
       ],
-      "note": "Joan’s Sacrifice Attempt & Second Chronicles Summoning — The Wounded Land: Ten Earth years later, Covenant and Dr. Linden Avery are pulled into the Land while rescuing Joan from cultists."
+      "note": "Ten Earth years later, Covenant and physician Dr. Linden Avery are pulled into the Land during a cult attack on Joan."
     },
     {
-      "id": "tc-sunbane-search",
-      "name": "Sunbane Era (+3,500 Land Yrs) &…",
-      "at": [
-        746,
-        516
-      ],
+      "id": "tc-wounded-land",
+      "name": "Sunbane Era & Revelstone",
+      "t": 428,
+      "segment": "second-chronicles",
       "date": "Land ~+3,547 Yrs",
       "era": "second-chronicles",
       "track": "land-track",
       "kind": "milestone",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "The Wounded Land"
       ],
-      "note": "Sunbane Era (+3,500 Land Yrs) & Voyage of Starfare’s Gem — The Wounded Land & The One Tree: Covenant and Linden sail across the Sunbirth Sea with Giants, Cail, Vain, and Findail, refusing to wake the Worm."
+      "note": "Covenant and Linden discover a blood-ruled Land 3,500 years later and join Giants and Haruchai at Andelain."
+    },
+    {
+      "id": "tc-one-tree-voyage",
+      "name": "Voyage of Starfare's Gem",
+      "t": 456,
+      "segment": "second-chronicles",
+      "date": "Land ~+3,547 Yrs",
+      "era": "second-chronicles",
+      "track": "land-track",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "The One Tree"
+      ],
+      "note": "Sailing across the Sunbirth Sea with Giants, Cail, Vain, and Findail, Covenant refuses to cut the One Tree lest he wake the Worm."
     },
     {
       "id": "tc-covenant-sacrifice",
-      "name": "Covenant’s Sacrifice & Forging of…",
-      "at": [
-        914,
-        592.8
-      ],
-      "date": "End of Second Chronicles",
+      "name": "End of Sunbane & New Staff",
+      "t": 484,
+      "segment": "second-chronicles",
+      "date": "Land ~+3,548 Yrs",
       "era": "second-chronicles",
       "track": "land-track",
-      "kind": "death",
+      "kind": "convergence",
       "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "White Gold Wielder"
       ],
-      "note": "Covenant’s Sacrifice & Forging of New Staff of Law — White Gold Wielder: Covenant yields his ring to absorb Foul’s blast inside Kiril Threndor; Linden merges Vain and Findail to end the Sunbane and returns to Earth."
+      "note": "Covenant yields his ring to defeat Foul without destroying the Arch; Vain and Findail fuse so Linden can forge a new Staff of Law."
     },
     {
-      "id": "tc-jeremiah-abduction",
-      "name": "Roger Abducts Joan & Jeremiah from…",
-      "at": [
-        1210,
-        299.6
+      "id": "tc-timewarden-ascend",
+      "name": "Covenant Enters Arch of Time",
+      "t": 492,
+      "segment": "second-chronicles",
+      "date": "Timeless Arch",
+      "era": "second-chronicles",
+      "track": "arch-timewarden",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "White Gold Wielder"
       ],
+      "note": "While Covenant's mortal body dies on Earth at Haven Farm, his spirit abides timelessly within the Arch of Time."
+    },
+    {
+      "id": "tc-dilation-2",
+      "name": "Second 3,500-Year Dilation",
+      "t": 550,
+      "segment": "second-dilation",
+      "date": "Earth +20 / +7,050 L",
+      "era": "second-dilation",
+      "track": "arch-timewarden",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "The Runes of the Earth"
+      ],
+      "note": "Linden's ten years on Earth raising Jeremiah equate to another ~3,500+ Land years blinded by Kevin's Dirt."
+    },
+    {
+      "id": "tc-jeremiah-abducted",
+      "name": "Abduction of Jeremiah",
+      "t": 608,
+      "segment": "last-chronicles",
       "date": "Earth Year 20",
       "era": "last-chronicles",
       "track": "earth-track",
       "kind": "jump",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "The Runes of the Earth"
       ],
-      "note": "Roger Abducts Joan & Jeremiah from Linden’s Clinic — The Runes of the Earth: Ten Earth years after Covenant’s death, Roger Covenant triggers Linden’s return into the Land’s Final Age."
+      "note": "Ten Earth years after White Gold Wielder, Roger Covenant and mad Joan abduct Linden's adopted son Jeremiah into the Land."
     },
     {
-      "id": "tc-kevins-dirt",
-      "name": "Final Age (+3,500+ Land Yrs) &…",
-      "at": [
-        1090,
-        516
-      ],
-      "date": "Final Age (Land ~+7,000+…",
+      "id": "tc-runes-caesures",
+      "name": "Kevin's Dirt & First Caesures",
+      "t": 622,
+      "segment": "last-chronicles",
+      "date": "Final Age (+7,050 L)",
       "era": "last-chronicles",
       "track": "land-track",
-      "kind": "revelation",
+      "kind": "apocalypse",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "The Runes of the Earth"
       ],
-      "note": "Final Age (+3,500+ Land Yrs) & False Revenant — The Runes of the Earth: Under Kevin’s Dirt and Haruchai Masters, Linden recovers her Staff through a Caesure while Roger masquerades as resurrected Covenant."
+      "note": "Linden meets Anele, Stave, and Liand beneath Kevin's Dirt as Joan's tortured ring rips destructive Caesures across the Land."
+    },
+    {
+      "id": "tc-caesure-jump",
+      "name": "Linden's 10,000-Yr Caesure",
+      "t": 636,
+      "segment": "last-chronicles",
+      "date": "Final Age → −10k Yrs",
+      "era": "last-chronicles",
+      "track": "arch-timewarden",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "Fatal Revenant"
+      ],
+      "note": "Defying the Law of Time, Linden plunges into a Caesure to retrieve the Staff of Law from Berek Halfhand's ancient era."
+    },
+    {
+      "id": "tc-covenant-reborn",
+      "name": "Resurrection in Andelain",
+      "t": 648,
+      "segment": "last-chronicles",
+      "date": "Final Age (+7,050 L)",
+      "era": "last-chronicles",
+      "track": "land-track",
+      "kind": "paradox",
+      "major": true,
+      "books": [
+        "Fatal Revenant"
+      ],
+      "note": "Returning from the 10,000-year past with the Staff, Linden shatters the Law of Time to restore Covenant to mortal life—waking the Worm."
     },
     {
       "id": "tc-lost-deep",
-      "name": "Awakening of the Worm & Anele’s…",
-      "at": [
-        1330,
-        592.8
-      ],
+      "name": "Lost Deep & Jeremiah Freed",
+      "t": 664,
+      "segment": "last-chronicles",
       "date": "Final Age",
       "era": "last-chronicles",
       "track": "land-track",
       "kind": "battle",
       "major": true,
-      "offset": [
-        -10,
-        -4
+      "books": [
+        "Against All Things Ending"
       ],
-      "note": "Awakening of the Worm & Anele’s Sacrifice — Against All Things Ending: Resurrected Timewarden Covenant and Linden free Jeremiah in the Lost Deep via Anele’s sacrifice as the Worm of the World’s End wakes."
+      "note": "Covenant and Linden bargain with the Insequent, defeat the Harrow, and free Jeremiah from his croyel torment at the Lost Deep."
     },
     {
-      "id": "tc-past-jump",
-      "name": "Linden’s 10,000-Year Retrograde…",
-      "at": [
-        1090,
-        766
-      ],
-      "date": "10,000 Yrs Retrograde ->…",
+      "id": "tc-worm-wakes",
+      "name": "Awakening of the Worm",
+      "t": 674,
+      "segment": "last-chronicles",
+      "date": "Final Age",
       "era": "last-chronicles",
       "track": "arch-timewarden",
-      "kind": "paradox",
+      "kind": "apocalypse",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Against All Things Ending"
       ],
-      "note": "Linden’s 10,000-Year Retrograde Caesure Jump — Fatal Revenant: Linden is hurled 10,000 years back to Berek Halfhand and Damelon Giantfriend before returning to Andelain to resurrect true Thomas Covenant from the Arch of Time."
+      "note": "Driven by broken Laws of Death and Time, the colossal Worm of the World's End wakes to drink Earth's heart."
     },
     {
-      "id": "tc-remaking",
-      "name": "Neutralization of Foul & Remaking…",
-      "at": [
-        1330,
-        842.8
+      "id": "tc-elemesnedene-battle",
+      "name": "Battle of Elemesnedene",
+      "t": 682,
+      "segment": "last-chronicles",
+      "date": "Final Dark",
+      "era": "last-chronicles",
+      "track": "land-track",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Last Dark"
       ],
-      "date": "End of Time -> New…",
+      "note": "Linden's company survives the Elohim's desperation, defeats Kastenessen and Roger, and reaches the collapsing edge of Time."
+    },
+    {
+      "id": "tc-longwrath-pass",
+      "name": "Redemption of Longwrath",
+      "t": 689,
+      "segment": "last-chronicles",
+      "date": "Final Dark",
+      "era": "last-chronicles",
+      "track": "land-track",
+      "kind": "death",
+      "books": [
+        "The Last Dark"
+      ],
+      "note": "Brinn passes his Guardian mantle and Longwrath achieves redemption as the final battle rages outside Foul's Creche."
+    },
+    {
+      "id": "tc-arch-mended",
+      "name": "Mending of the Arch of Time",
+      "t": 695,
+      "segment": "last-chronicles",
+      "date": "Final Dark / Reborn",
       "era": "last-chronicles",
       "track": "arch-timewarden",
       "kind": "convergence",
       "major": true,
-      "offset": [
-        -10,
-        -4
+      "books": [
+        "The Last Dark"
       ],
-      "note": "Neutralization of Foul & Remaking of the Earth — The Last Dark: Covenant absorbs Lord Foul inside Kiril Threndor; Covenant, Linden, and Jeremiah step behind the Worm to mend the Arch of Time and rebuild the Earth."
+      "note": "Jeremiah constructs a new Arch of Time, Covenant absorbs Foul's malice into harmony, and Linden returns healed to Earth."
     }
   ],
   "links": [
     {
-      "from": "tc-earth-crash",
-      "to": "tc-staff-quest",
-      "kind": "world-hop",
-      "certainty": "canonical",
-      "label": "First Summoning (Earth…"
-    },
-    {
-      "from": "tc-staff-quest",
-      "to": "tc-illearth-war",
+      "from": "tc-power-preserves",
+      "to": "tc-dilation-1",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "40 Land yrs / weeks on…"
-    },
-    {
-      "from": "tc-illearth-war",
-      "to": "tc-power-preserves",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "7 Land yrs / days on Earth"
-    },
-    {
-      "from": "tc-earth-abduction-2",
-      "to": "tc-sunbane-search",
-      "kind": "world-hop",
-      "certainty": "canonical",
-      "label": "10 Earth yrs = ~3,500…"
+      "label": "10y = ~3,500 Land",
+      "shortLabel": "10y = ~3,500 Land",
+      "books": [
+        "The Power That Preserves",
+        "The Wounded Land"
+      ],
+      "note": "Ten Earth years at Haven Farm equal ~3,500 Land years."
     },
     {
       "from": "tc-covenant-sacrifice",
-      "to": "tc-past-jump",
+      "to": "tc-timewarden-ascend",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "label": "Enters Arch",
+      "shortLabel": "Enters Arch",
+      "books": [
+        "White Gold Wielder"
+      ],
+      "note": "Covenant becomes Timewarden outside mortal chronology."
+    },
+    {
+      "from": "tc-timewarden-ascend",
+      "to": "tc-dilation-2",
       "kind": "hibernation",
       "certainty": "canonical",
-      "label": "Covenant dwells as…"
+      "label": "10y = ~3,500 Land",
+      "shortLabel": "10y = ~3,500 Land",
+      "books": [
+        "White Gold Wielder",
+        "The Runes of the Earth"
+      ],
+      "note": "Linden's decade on Earth equals another ~3,500+ Land years."
     },
     {
-      "from": "tc-jeremiah-abduction",
-      "to": "tc-kevins-dirt",
-      "kind": "world-hop",
-      "certainty": "canonical",
-      "label": "10 Earth yrs = ~3,500+…"
-    },
-    {
-      "from": "tc-past-jump",
+      "from": "tc-caesure-jump",
       "to": "tc-berek-staff",
-      "kind": "time-jump",
+      "kind": "retrograde",
       "certainty": "canonical",
-      "label": "10,000-year retrograde…"
+      "label": "−10,000 Land yrs",
+      "shortLabel": "−10,000 Land yrs",
+      "books": [
+        "Fatal Revenant"
+      ],
+      "note": "Linden rides a Caesure backward 10,000 years to Berek Halfhand's era in Fatal Revenant."
     },
     {
       "from": "tc-berek-staff",
-      "to": "tc-past-jump",
-      "kind": "bootstrap",
+      "to": "tc-covenant-reborn",
+      "kind": "time-jump",
       "certainty": "canonical",
-      "label": "Linden’s past visit…"
+      "label": "+10,000 yrs return",
+      "shortLabel": "+10,000 yrs return",
+      "books": [
+        "Fatal Revenant"
+      ],
+      "note": "Linden returns to the Final Age bearing the ancient Staff of Law."
     },
     {
-      "from": "tc-lost-deep",
-      "to": "tc-remaking",
+      "from": "tc-covenant-reborn",
+      "to": "tc-worm-wakes",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Time broken",
+      "shortLabel": "Time broken",
+      "books": [
+        "Fatal Revenant",
+        "Against All Things Ending"
+      ],
+      "note": "Breaking the Law of Time wakes the Worm of the World's End."
+    },
+    {
+      "from": "tc-worm-wakes",
+      "to": "tc-arch-mended",
       "kind": "convergence",
       "certainty": "canonical",
-      "label": "Worm wakes -> Arch of…"
+      "label": "New Arch built",
+      "shortLabel": "New Arch built",
+      "books": [
+        "Against All Things Ending",
+        "The Last Dark"
+      ],
+      "note": "Jeremiah's construct mends the Arch of Time."
     }
-  ],
-  "note": "Chronological structure of The Chronicles of Thomas Covenant (Dual-Track Time Dilation: Real World (Earth Years,…). Temporal mechanics: Extreme Earth-to-Land time dilation: Mere days/months on Earth equal 40 years (Lord Foul’s Bane -> Illearth War) and 7 years (-> Power That Preserves) in the Land; 10 Earth years between First and Second Chronicles equal ~3,500 Land years; another 10 Earth years to Last Chronicles…",
-  "sources": [
-    "https://en.wikipedia.org/wiki/The_Chronicles_of_Thomas_Covenant",
-    "https://en.wikipedia.org/wiki/Lord_Foul%27s_Bane",
-    "https://en.wikipedia.org/wiki/The_Wounded_Land",
-    "https://en.wikipedia.org/wiki/The_Runes_of_the_Earth",
-    "https://en.wikipedia.org/wiki/Fatal_Revenant",
-    "https://en.wikipedia.org/wiki/Against_All_Things_Ending"
   ]
 }

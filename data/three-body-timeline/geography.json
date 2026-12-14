@@ -1,925 +1,1273 @@
 {
   "chart": "timeline",
-  "calendar": "Nine-Era Anthropocentric-to-Cosmic Chronology from…",
+  "archetype": "warp",
   "cartouche": [
-    256,
+    290,
     36
   ],
-  "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
-    "ticks": [
-      {
-        "x": 163.8,
-        "label": "1967–2007 CE (to…",
-        "sublabel": "Common Era (Red…",
-        "major": true
-      },
-      {
-        "x": 417.4,
-        "label": "201X–2208 CE…",
-        "sublabel": "Crisis Era",
-        "major": true
-      },
-      {
-        "x": 605.3,
-        "label": "2208–2270 CE…",
-        "sublabel": "Deterrence Era",
-        "major": true
-      },
-      {
-        "x": 717.4,
-        "label": "2270–2272 CE…",
-        "sublabel": "Post-Deterrence…",
-        "major": true
-      },
-      {
-        "x": 829.5,
-        "label": "2272–2332 CE…",
-        "sublabel": "Broadcast Era",
-        "major": true
-      },
-      {
-        "x": 968.2,
-        "label": "2333–2400 CE…",
-        "sublabel": "Bunker Era",
-        "major": true
-      },
-      {
-        "x": 1106.8,
-        "label": "2273–2687+ CE…",
-        "sublabel": "Galaxy Era…",
-        "major": true
-      },
-      {
-        "x": 1218.9,
-        "label": "2687–18,906,416 CE",
-        "sublabel": "DX3906 Black…",
-        "major": true,
-        "break": true
-      },
-      {
-        "x": 1318.5,
-        "label": "18,906,416+ CE…",
-        "sublabel": "Universe 647…",
-        "major": true
-      }
-    ]
-  },
-  "eras": [
-    {
-      "id": "common-era",
-      "label": "Common Era (Red Coast &…",
-      "dates": "1967–2007 CE (to 201X)",
-      "xLeft": 40,
-      "xRight": 287.6,
-      "kind": "era"
-    },
-    {
-      "id": "crisis-era",
-      "label": "Crisis Era",
-      "dates": "201X–2208 CE (Years 1–208)",
-      "xLeft": 293.6,
-      "xRight": 541.2,
-      "kind": "era"
-    },
-    {
-      "id": "deterrence-era",
-      "label": "Deterrence Era",
-      "dates": "2208–2270 CE (Years 1–62)",
-      "xLeft": 547.2,
-      "xRight": 663.4,
-      "kind": "era"
-    },
-    {
-      "id": "post-deterrence-era",
-      "label": "Post-Deterrence Era",
-      "dates": "2270–2272 CE (Years 1–2)",
-      "xLeft": 669.4,
-      "xRight": 765.4,
-      "kind": "era"
-    },
-    {
-      "id": "broadcast-era",
-      "label": "Broadcast Era",
-      "dates": "2272–2332 CE (Years 1–60)",
-      "xLeft": 771.4,
-      "xRight": 887.6,
-      "kind": "era"
-    },
-    {
-      "id": "bunker-era",
-      "label": "Bunker Era",
-      "dates": "2333–2400 CE (Years 1–67)",
-      "xLeft": 893.6,
-      "xRight": 1042.7,
-      "kind": "apocalypse"
-    },
-    {
-      "id": "galaxy-era",
-      "label": "Galaxy Era (Overlapping…",
-      "dates": "2273–2687+ CE (Years…",
-      "xLeft": 1048.7,
-      "xRight": 1164.9,
-      "kind": "epoch"
-    },
-    {
-      "id": "black-domain-era",
-      "label": "DX3906 Black Domain Era",
-      "dates": "2687–18,906,416 CE",
-      "xLeft": 1170.9,
-      "xRight": 1266.9,
-      "kind": "dilation"
-    },
-    {
-      "id": "universe-647",
-      "label": "Universe 647 Timeline",
-      "dates": "18,906,416+ CE to Cosmic…",
-      "xLeft": 1272.9,
-      "xRight": 1364,
-      "kind": "cycle"
-    }
-  ],
-  "tracks": [
-    {
-      "id": "sol-politics",
-      "label": "Earth & Solar Civilization",
-      "sublabel": "China, UN PDC, Fleet…",
-      "yTop": 170,
-      "yBottom": 310,
-      "kind": "world",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "trisolaris-eto",
-      "label": "Trisolaris & the ETO",
-      "sublabel": "Alpha Centauri,…",
-      "yTop": 320,
-      "yBottom": 460,
-      "kind": "faction",
-      "tint": "#9c3543"
-    },
-    {
-      "id": "wallfacer-swordholder",
-      "label": "Wallfacers, Swordholders &…",
-      "sublabel": "Luo Ji, Cheng Xin,…",
-      "yTop": 470,
-      "yBottom": 610,
-      "kind": "thread",
-      "tint": "#2b7a57"
-    },
-    {
-      "id": "galactic-humans",
-      "label": "Starship Earth & Galactic…",
-      "sublabel": "Natural Selection,…",
-      "yTop": 620,
-      "yBottom": 760,
-      "kind": "faction",
-      "tint": "#7b4397"
-    },
-    {
-      "id": "dark-forest-cosmos",
-      "label": "The Dark Forest & Higher…",
-      "sublabel": "Photoids, 4D Tomb,…",
-      "yTop": 770,
-      "yBottom": 910,
-      "kind": "realm",
-      "tint": "#a37a2b"
-    }
-  ],
-  "spans": [
-    {
-      "label": "Ye Wenjie at Red Coast Base",
-      "track": "sol-politics",
-      "x0": 150,
-      "x1": 661.1,
-      "y": 297,
-      "h": 13,
-      "kind": "lifespan",
-      "note": "Ye Wenjie rehabilitates at Radar Peak, discovers solar radio amplification, and twice broadcasts to Trisolaris."
-    },
-    {
-      "label": "The Great Ravine",
-      "track": "sol-politics",
-      "x0": 533.1,
-      "x1": 986.2,
-      "y": 297,
-      "h": 13,
-      "kind": "era",
-      "note": "Fifty-year ecological and economic collapse caused by over-militarizing space defense, halving Earth's population before sparking the Second Renaissance."
-    },
-    {
-      "label": "Luo Ji's Hibernation Leap",
-      "track": "wallfacer-swordholder",
-      "x0": 309.6,
-      "x1": 787.9,
-      "y": 597,
-      "h": 13,
-      "kind": "hibernation",
-      "note": "Following an ETO gene-targeted bioweapon attack, Luo Ji hibernates for 185+ years until the eve of the Doomsday Battle."
-    },
-    {
-      "label": "Zhang Beihai's Deep-Time…",
-      "track": "galactic-humans",
-      "x0": 399.4,
-      "x1": 921.9,
-      "y": 747,
-      "h": 13,
-      "kind": "hibernation",
-      "note": "Having assassinated chemical-propulsion advocates to force radiation-drive development, Zhang Beihai sleeps to hijack Natural Selection."
-    },
-    {
-      "label": "Dark Forest Deterrence Peace…",
-      "track": "wallfacer-swordholder",
-      "x0": 659.9,
-      "x1": 986.2,
-      "y": 597,
-      "h": 13,
-      "kind": "reign",
-      "note": "Sixty-two years of uneasy peace and Trisolaran tech transfer while Luo Ji stares down the Sophon-monitored gravitational trigger."
-    },
-    {
-      "label": "Halo's Relativistic Voyage to…",
-      "track": "galactic-humans",
-      "x0": 793.8,
-      "x1": 1164.3,
-      "y": 747,
-      "h": 13,
-      "kind": "voyage",
-      "note": "Cheng Xin and AA escape the 2D solar collapse aboard humanity's lone curvature-drive ship, crossing 286.5 light-years in ~52 subjective hours."
-    }
-  ],
-  "events": [
-    {
-      "id": "tb-cultural-rev",
-      "name": "Struggle Session & Murder of Ye…",
-      "at": [
-        74,
-        226
-      ],
-      "date": "1967 CE (Common Era)",
-      "era": "common-era",
-      "track": "sol-politics",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Struggle Session & Murder of Ye Zhetai — Red Guards beat physicist Ye Zhetai to death at Tsinghua University; Ye Wenjie's faith in humanity shatters."
-    },
-    {
-      "id": "tb-red-coast-1",
-      "name": "Red Coast First Solar-Amplified…",
-      "at": [
-        133.9,
-        270.8
-      ],
-      "date": "1971 CE (Common Era)",
-      "era": "common-era",
-      "track": "sol-politics",
-      "kind": "discovery",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Red Coast First Solar-Amplified Broadcast — Ye Wenjie uses the Sun as a giant radio-gain amplifier to beam humanity's message into interstellar space."
-    },
-    {
-      "id": "tb-yang-dong-suicide",
-      "name": "Suicide of Yang Dong & Cosmic…",
-      "at": [
-        193.7,
-        248.4
-      ],
-      "date": "2007 CE (Common Era)",
-      "era": "common-era",
-      "track": "sol-politics",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Suicide of Yang Dong & Cosmic Sociology Seed — Yang Dong dies after Sophons scramble particle physics; at her grave, Ye Wenjie gives Luo Ji the two axioms of Cosmic Sociology."
-    },
-    {
-      "id": "tb-guzheng",
-      "name": "Operation Guzheng Destroys…",
-      "at": [
-        253.6,
-        226
-      ],
-      "date": "2007 CE (Common Era)",
-      "era": "common-era",
-      "track": "sol-politics",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Operation Guzheng Destroys Judgment Day — Wang Miao's nanomaterial 'Flying Blade' slices Mike Evans's ETO flagship in the Panama Canal, exposing Trisolaran logs and beginning the Crisis Era."
-    },
-    {
-      "id": "tb-listener-1379",
-      "name": "Listener 1379's Warning & Ye…",
-      "at": [
-        74,
-        376
-      ],
-      "date": "1979 CE (Common Era)",
-      "era": "common-era",
-      "track": "trisolaris-eto",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Listener 1379's Warning & Ye Wenjie's Reply — Pacifist Trisolaran Listener 1379 warns Earth 'DO NOT ANSWER!'; Ye Wenjie answers anyway, fixing Sol's distance and sealing Earth's fate, then murders Yang Weining and Lei Zhicheng."
-    },
-    {
-      "id": "tb-trisolaran-fleet-launch",
-      "name": "Trisolaran First Fleet Launches &…",
-      "at": [
-        253.6,
-        420.8
-      ],
-      "date": "c. 1983–2005 CE (Common…",
-      "era": "common-era",
-      "track": "trisolaris-eto",
-      "kind": "divergence",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Trisolaran First Fleet Launches & Sophons Deployed — Trisolaris dispatches a 1,000-ship invasion fleet (400-year transit) and unfolds two protons into 11-dimensional Sophons to lock Earth's fundamental physics."
-    },
-    {
-      "id": "tb-wallfacer-launch",
-      "name": "UN Launches Wallfacer & Staircase…",
-      "at": [
-        327.6,
-        526
-      ],
-      "date": "Crisis Era Years 3–5 (c.…",
-      "era": "crisis-era",
-      "track": "wallfacer-swordholder",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "UN Launches Wallfacer & Staircase Programs — UN names Frederick Tyler, Manuel Rey Diaz, Bill Hines, and obscure sociologist Luo Ji as Wallfacers; PIA's Thomas Wade and Cheng Xin initiate the Staircase Program."
-    },
-    {
-      "id": "tb-staircase-yun",
-      "name": "Yun Tianming's Brain Launched…",
-      "at": [
-        417.4,
-        570.8
-      ],
-      "date": "Crisis Era Year 8 (c.…",
-      "era": "crisis-era",
-      "track": "wallfacer-swordholder",
-      "kind": "jump",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Yun Tianming's Brain Launched Toward Trisolaran Fleet — Dying Yun Tianming gifts star DX3906 to Cheng Xin before his cryogenically frozen brain is accelerated by nuclear pulses into deep space, veering off course before later interception…"
-    },
-    {
-      "id": "tb-luo-spell",
-      "name": "Luo Ji Casts the Dark Forest…",
-      "at": [
-        507.2,
-        548.4
-      ],
-      "date": "Crisis Era Year 12 (c.…",
-      "era": "crisis-era",
-      "track": "wallfacer-swordholder",
-      "kind": "discovery",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Luo Ji Casts the Dark Forest 'Spell' on 187J3X1 — Luo Ji deduces the Dark Forest hypothesis and broadcasts the coordinates of star 187J3X1 (50 light-years away) as an empirical test before hibernating."
-    },
-    {
-      "id": "tb-187j3x1-struck",
-      "name": "Photoid Obliterates Star 187J3X1",
-      "at": [
-        417.4,
-        845.6
-      ],
-      "date": "Crisis Era Year c. 155…",
-      "era": "crisis-era",
-      "track": "dark-forest-cosmos",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "An unseen Dark Forest hunter destroys 187J3X1 with a relativistic mass dot; confirmation reaches Earth ~50 years later, validating Luo Ji's deterrence theory."
-    },
-    {
-      "id": "tb-doomsday-battle",
-      "name": "The Doomsday Battle & Droplet…",
-      "at": [
-        417.4,
-        395.6
-      ],
-      "date": "Crisis Era Year 205…",
-      "era": "crisis-era",
-      "track": "trisolaris-eto",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "The Doomsday Battle & Droplet Massacre — A single strong-interaction Trisolaran Droplet annihilates almost the entire 2,000-vessel Solar Fleet in minutes; Ding Yi dies inspecting the probe."
-    },
-    {
-      "id": "tb-battle-darkness",
-      "name": "Zhang Beihai Hijacks Natural…",
-      "at": [
-        417.4,
-        695.6
-      ],
-      "date": "Crisis Era Year 205…",
-      "era": "crisis-era",
-      "track": "galactic-humans",
-      "kind": "divergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Zhang Beihai Hijacks Natural Selection & Battle of Darkness — Zhang Beihai flees with Natural Selection to preserve human seed; five surviving vessels (including Blue Space and Bronze Age) turn on each other for scarce fuel, birthing…"
-    },
-    {
-      "id": "tb-deterrence-established",
-      "name": "Luo Ji Establishes Dark Forest…",
-      "at": [
-        605.3,
-        545.6
-      ],
-      "date": "Crisis Era Year 208 /…",
-      "era": "deterrence-era",
-      "track": "wallfacer-swordholder",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Luo Ji Establishes Dark Forest Deterrence — Disguising nuclear oil-cloud relays around the Sun as a dead-man's switch aimed at Trisolaris, Luo Ji forces Trisolaris to halt its fleet and unblock the Sun."
-    },
-    {
-      "id": "tb-gravity-pursuit",
-      "name": "Gravity Dispatched to Hunt…",
-      "at": [
-        605.3,
-        695.6
-      ],
-      "date": "Deterrence Era Year 13…",
-      "era": "deterrence-era",
-      "track": "galactic-humans",
-      "kind": "milestone",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Gravity Dispatched to Hunt Fugitive Blue Space — After Bronze Age returns and is tried for crimes against humanity, Earth sends gravitational-wave ship Gravity (with two escort Droplets) after Blue Space."
-    },
-    {
-      "id": "tb-swordholder-handover",
-      "name": "Cheng Xin Becomes Swordholder &…",
-      "at": [
-        717.4,
-        545.6
-      ],
-      "date": "Deterrence Era Year 62…",
-      "era": "post-deterrence-era",
-      "track": "wallfacer-swordholder",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Cheng Xin Becomes Swordholder & Droplets Strike — Fifteen minutes after Luo Ji hands the deterrence switch to Cheng Xin, Trisolaris calculates her deterrence probability near zero, destroys Earth's transmitters, and forces humanity toward…"
-    },
-    {
-      "id": "tb-4d-tomb-broadcast",
-      "name": "Blue Space & Gravity Enter 4D…",
-      "at": [
-        829.5,
-        695.6
-      ],
-      "date": "Post-Deterrence Year 2 /…",
-      "era": "broadcast-era",
-      "track": "galactic-humans",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Blue Space & Gravity Enter 4D Fragment and Broadcast Trisolaris — Crossing a shrinking four-dimensional bubble containing the ancient Ring Tomb, Blue Space disables the Droplets from the 4th dimension and Gravity broadcasts Trisolaris's…"
-    },
-    {
-      "id": "tb-galaxy-era-founded",
-      "name": "Galactic Humans Found the Galaxy Era",
-      "at": [
-        1067.3,
-        676
-      ],
-      "date": "Galaxy Era Year 1 (2273…",
-      "era": "galaxy-era",
-      "track": "galactic-humans",
-      "kind": "divergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Blue Space and Gravity break permanently from Solar humanity, establishing an independent interstellar civilization on four habitable worlds."
-    },
-    {
-      "id": "tb-planet-blue-arrival",
-      "name": "Cheng Xin & AA Reach DX3906…",
-      "at": [
-        1146.3,
-        720.8
-      ],
-      "date": "Galaxy Era Year 409…",
-      "era": "galaxy-era",
-      "track": "galactic-humans",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Cheng Xin & AA Reach DX3906 (Planet Blue) and Meet Guan Yifan — After 287 external years at lightspeed, Halo arrives at Yun Tianming's gifted star; Galactic Human scientist Guan Yifan reveals the cosmic war lowering light speed and…"
-    },
-    {
-      "id": "tb-trisolaris-destroyed",
-      "name": "Photoid Destroys Trisolaris & Yun…",
-      "at": [
-        829.5,
-        395.6
-      ],
-      "date": "Broadcast Era Year 7…",
-      "era": "broadcast-era",
-      "track": "trisolaris-eto",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Photoid Destroys Trisolaris & Yun Tianming's Three Fairy Tales — A relativistic photoid shatters one of Trisolaris's three suns; under Sophon surveillance at Lagrange Point L1, Yun Tianming meets Cheng Xin and smuggles curvature-drive and…"
-    },
-    {
-      "id": "tb-bunker-plan",
-      "name": "Bunker Era Begins; Lightspeed…",
-      "at": [
-        968.2,
-        245.6
-      ],
-      "date": "Bunker Era Year 1 (2333…",
-      "era": "bunker-era",
-      "track": "sol-politics",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Bunker Era Begins; Lightspeed Research Outlawed — Rejecting the risky Black Domain and escapist lightspeed paths, Solar humanity invests everything in gas-giant bunker cities, criminalizing curvature propulsion."
-    },
-    {
-      "id": "tb-wade-standoff",
-      "name": "Halo City Curvature-Drive Standoff…",
-      "at": [
-        968.2,
-        545.6
-      ],
-      "date": "Bunker Era Year 11 (2343…",
-      "era": "bunker-era",
-      "track": "wallfacer-swordholder",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Halo City Curvature-Drive Standoff & Execution of Thomas Wade — Thomas Wade arms Halo City with antimatter bullets to defend illegal lightspeed research; awakened Cheng Xin orders him to surrender, surrendering humanity's best shot at…"
-    },
-    {
-      "id": "tb-singer-foil",
-      "name": "Singer Launches Dual-Vector Foil;…",
-      "at": [
-        968.2,
-        845.6
-      ],
-      "date": "Bunker Era Year 67 (2400…",
-      "era": "bunker-era",
-      "track": "dark-forest-cosmos",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Singer Launches Dual-Vector Foil; Solar System Flattens to 2D — An alien 'cleanser' (Singer) flicks a slip of dimensional collapse at Sol; every bunker city, planet, and Luo Ji on Pluto are irrevocably flattened into a 2D painting. Only…"
-    },
-    {
-      "id": "tb-black-domain-jump",
-      "name": "Death Line Rupture &…",
-      "at": [
-        1218.9,
-        845.6
-      ],
-      "date": "2687 CE -> 18,906,416 CE",
-      "era": "black-domain-era",
-      "track": "dark-forest-cosmos",
-      "kind": "jump",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Death Line Rupture & 18.9-Million-Year Time Dilation Jump — While Yun Tianming arrives to reunite with Cheng Xin, a Death Line expands into a reduced-lightspeed black domain; Cheng Xin and Guan Yifan orbit in relativistic stasis for 16…"
-    },
-    {
-      "id": "tb-pocket-647",
-      "name": "Entry into Pocket Universe 647 &…",
-      "at": [
-        1290.9,
-        826
-      ],
-      "date": "18,906,416 CE",
-      "era": "universe-647",
-      "track": "dark-forest-cosmos",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Entry into Pocket Universe 647 & Yun Tianming's Gift — Emerging on an unrecognizable Planet Blue, Cheng Xin and Guan Yifan find Yun Tianming and AA's carved message and enter Universe 647, tended by Sophon."
-    },
-    {
-      "id": "tb-returners-broadcast",
-      "name": "The Returners' Broadcast & Return…",
-      "at": [
-        1346,
-        870.8
-      ],
-      "date": "Universe 647 End-Time…",
-      "era": "universe-647",
-      "track": "dark-forest-cosmos",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "The Returners' Broadcast & Return of Mass — A super-civilization broadcasts in 1.57 million languages pleading for all pocket universes to return their stolen mass so the macro-universe can collapse and reboot; Cheng Xin and Guan Yifan…"
-    }
-  ],
-  "links": [
-    {
-      "from": "tb-cultural-rev",
-      "to": "tb-red-coast-1",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Trauma drives Ye Wenjie…"
-    },
-    {
-      "from": "tb-red-coast-1",
-      "to": "tb-listener-1379",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "8-year round-trip…"
-    },
-    {
-      "from": "tb-listener-1379",
-      "to": "tb-trisolaran-fleet-launch",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Reply triangulates…"
-    },
-    {
-      "from": "tb-trisolaran-fleet-launch",
-      "to": "tb-yang-dong-suicide",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Sophon physics blockade…"
-    },
-    {
-      "from": "tb-trisolaran-fleet-launch",
-      "to": "tb-guzheng",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "ETO communications…"
-    },
-    {
-      "from": "tb-guzheng",
-      "to": "tb-wallfacer-launch",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Captured Trisolaran logs…"
-    },
-    {
-      "from": "tb-wallfacer-launch",
-      "to": "tb-staircase-yun",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "PIA executes Cheng Xin…"
-    },
-    {
-      "from": "tb-wallfacer-launch",
-      "to": "tb-luo-spell",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Wallfacer mandate…"
-    },
-    {
-      "from": "tb-deterrence-established",
-      "to": "tb-gravity-pursuit",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Deterrence-era Earth…"
-    },
-    {
-      "from": "tb-gravity-pursuit",
-      "to": "tb-4d-tomb-broadcast",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Pursuit brings Gravity…"
-    },
-    {
-      "from": "tb-trisolaris-destroyed",
-      "to": "tb-bunker-plan",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Photoid strike on…"
-    },
-    {
-      "from": "tb-bunker-plan",
-      "to": "tb-wade-standoff",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Criminalizing curvature…"
-    },
-    {
-      "from": "tb-bunker-plan",
-      "to": "tb-singer-foil",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Photoid-hardened bunkers…"
-    },
-    {
-      "from": "tb-yang-dong-suicide",
-      "to": "tb-luo-spell",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Ye Wenjie's Cosmic…"
-    },
-    {
-      "from": "tb-luo-spell",
-      "to": "tb-187j3x1-struck",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "50-year broadcast +…"
-    },
-    {
-      "from": "tb-luo-spell",
-      "to": "tb-deterrence-established",
-      "kind": "hibernation",
-      "certainty": "canonical",
-      "label": "Luo Ji hibernates ~185…"
-    },
-    {
-      "from": "tb-doomsday-battle",
-      "to": "tb-battle-darkness",
-      "kind": "divergence",
-      "certainty": "canonical",
-      "label": "Escaping ships fracture…"
-    },
-    {
-      "from": "tb-187j3x1-struck",
-      "to": "tb-deterrence-established",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Empirical proof of Dark…"
-    },
-    {
-      "from": "tb-staircase-yun",
-      "to": "tb-swordholder-handover",
-      "kind": "hibernation",
-      "certainty": "canonical",
-      "label": "Cheng Xin hibernates…"
-    },
-    {
-      "from": "tb-staircase-yun",
-      "to": "tb-trisolaris-destroyed",
-      "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "Yun Tianming's brain…"
-    },
-    {
-      "from": "tb-swordholder-handover",
-      "to": "tb-4d-tomb-broadcast",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Fall of Earth forces…"
-    },
-    {
-      "from": "tb-4d-tomb-broadcast",
-      "to": "tb-galaxy-era-founded",
-      "kind": "divergence",
-      "certainty": "canonical",
-      "label": "Galactic Humans split…"
-    },
-    {
-      "from": "tb-4d-tomb-broadcast",
-      "to": "tb-trisolaris-destroyed",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Universal broadcast…"
-    },
-    {
-      "from": "tb-trisolaris-destroyed",
-      "to": "tb-wade-standoff",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Yun Tianming's fairy…"
-    },
-    {
-      "from": "tb-wade-standoff",
-      "to": "tb-singer-foil",
-      "kind": "hibernation",
-      "certainty": "canonical",
-      "label": "Cheng Xin hibernates 56…"
-    },
-    {
-      "from": "tb-4d-tomb-broadcast",
-      "to": "tb-singer-foil",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Solar System coordinates…"
-    },
-    {
-      "from": "tb-singer-foil",
-      "to": "tb-planet-blue-arrival",
-      "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "287-year lightspeed…"
-    },
-    {
-      "from": "tb-planet-blue-arrival",
-      "to": "tb-black-domain-jump",
-      "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "16 subjective days…"
-    },
-    {
-      "from": "tb-black-domain-jump",
-      "to": "tb-pocket-647",
-      "kind": "world-hop",
-      "certainty": "canonical",
-      "label": "Transition from…"
-    },
-    {
-      "from": "tb-pocket-647",
-      "to": "tb-returners-broadcast",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Cosmological mass-return…"
-    }
-  ],
-  "note": "Chronological structure of Remembrance of Earth's Past (Nine-Era Anthropocentric-to-Cosmic Chronology from…). Temporal mechanics: Logarithmic multi-order-of-magnitude timescale: spans 40 years of late-20th-century China (1967–2007), ~400 years of Sol–Trisolaris struggle (2007–2400), 287 years of lightspeed transit (2400–2687), an 18,903,729-year relativistic dilation leap inside a reduced-lightspeed Death Line…",
+  "calendar": "Death's End Nine-Era Table",
   "sources": [
     "https://en.wikipedia.org/wiki/Remembrance_of_Earth%27s_Past",
     "https://en.wikipedia.org/wiki/The_Three-Body_Problem_(novel)",
     "https://en.wikipedia.org/wiki/The_Dark_Forest",
     "https://en.wikipedia.org/wiki/Death%27s_End",
     "https://en.wikipedia.org/wiki/Dark_forest_hypothesis",
-    "https://en.wikipedia.org/wiki/Liu_Cixin"
+    "https://three-body-problem.fandom.com/wiki/Timeline"
+  ],
+  "note": "Cixin Liu's trilogy stretches across nine official Eras from 1967 CE through cryogenic hibernation leaps, lightspeed curvature dilation, an 18.9-million-year Black Domain trap, and Pocket Universe 647 outside cosmic time—demanding a logarithmic warp chronology.",
+  "warp": {
+    "mode": "dilation",
+    "axisA": {
+      "id": "A",
+      "label": "Earth & Solar Civilization",
+      "yTop": 78,
+      "yBottom": 474,
+      "scale": {
+        "unit": "era",
+        "xLeft": 160,
+        "xRight": 1368,
+        "breakGap": 18,
+        "segments": [
+          {
+            "id": "common-era",
+            "t0": 0,
+            "t1": 100,
+            "weight": 1.7,
+            "mode": "linear"
+          },
+          {
+            "id": "crisis-era",
+            "t0": 100,
+            "t1": 200,
+            "weight": 1.9,
+            "mode": "linear"
+          },
+          {
+            "id": "deterrence-era",
+            "t0": 200,
+            "t1": 300,
+            "weight": 1,
+            "mode": "linear"
+          },
+          {
+            "id": "post-deterrence-era",
+            "t0": 300,
+            "t1": 400,
+            "weight": 0.8,
+            "mode": "linear"
+          },
+          {
+            "id": "broadcast-era",
+            "t0": 400,
+            "t1": 500,
+            "weight": 1,
+            "mode": "linear"
+          },
+          {
+            "id": "bunker-era",
+            "t0": 500,
+            "t1": 600,
+            "weight": 0.8,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "galaxy-era",
+            "t0": 600,
+            "t1": 700,
+            "weight": 0.6,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "black-domain-era",
+            "t0": 700,
+            "t1": 800,
+            "weight": 0.6,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "universe-647",
+            "t0": 800,
+            "t1": 900,
+            "weight": 0.6,
+            "mode": "linear"
+          }
+        ]
+      },
+      "ticks": [
+        {
+          "t": 8,
+          "segment": "common-era",
+          "label": "1967",
+          "major": true
+        },
+        {
+          "t": 88,
+          "segment": "common-era",
+          "label": "2007 CE",
+          "major": false
+        },
+        {
+          "t": 108,
+          "segment": "crisis-era",
+          "label": "201X",
+          "major": true
+        },
+        {
+          "t": 188,
+          "segment": "crisis-era",
+          "label": "2208 CE",
+          "major": false
+        },
+        {
+          "t": 208,
+          "segment": "deterrence-era",
+          "label": "2208",
+          "major": true
+        },
+        {
+          "t": 288,
+          "segment": "deterrence-era",
+          "label": "2270 CE",
+          "major": false
+        },
+        {
+          "t": 308,
+          "segment": "post-deterrence-era",
+          "label": "2270",
+          "major": true
+        },
+        {
+          "t": 388,
+          "segment": "post-deterrence-era",
+          "label": "2272 CE",
+          "major": false
+        },
+        {
+          "t": 408,
+          "segment": "broadcast-era",
+          "label": "2272",
+          "major": true
+        },
+        {
+          "t": 488,
+          "segment": "broadcast-era",
+          "label": "2332 CE",
+          "major": false
+        },
+        {
+          "t": 508,
+          "segment": "bunker-era",
+          "label": "2333",
+          "major": true
+        },
+        {
+          "t": 588,
+          "segment": "bunker-era",
+          "label": "2400 CE",
+          "major": false
+        },
+        {
+          "t": 608,
+          "segment": "galaxy-era",
+          "label": "2273",
+          "major": true
+        },
+        {
+          "t": 688,
+          "segment": "galaxy-era",
+          "label": "2687 CE",
+          "major": false
+        },
+        {
+          "t": 708,
+          "segment": "black-domain-era",
+          "label": "2687",
+          "major": true
+        },
+        {
+          "t": 788,
+          "segment": "black-domain-era",
+          "label": "18,906,416 CE",
+          "major": false
+        },
+        {
+          "t": 808,
+          "segment": "universe-647",
+          "label": "18,906,416+ CE",
+          "major": true
+        },
+        {
+          "t": 888,
+          "segment": "universe-647",
+          "label": "End",
+          "major": false
+        }
+      ]
+    },
+    "axisB": {
+      "id": "B",
+      "label": "Starship Earth & Galaxy",
+      "yTop": 642,
+      "yBottom": 922,
+      "scale": {
+        "unit": "era",
+        "xLeft": 160,
+        "xRight": 1368,
+        "breakGap": 18,
+        "segments": [
+          {
+            "id": "common-era",
+            "t0": 0,
+            "t1": 100,
+            "weight": 0.6,
+            "mode": "linear"
+          },
+          {
+            "id": "crisis-era",
+            "t0": 100,
+            "t1": 200,
+            "weight": 1,
+            "mode": "linear"
+          },
+          {
+            "id": "deterrence-era",
+            "t0": 200,
+            "t1": 300,
+            "weight": 0.8,
+            "mode": "linear"
+          },
+          {
+            "id": "post-deterrence-era",
+            "t0": 300,
+            "t1": 400,
+            "weight": 0.8,
+            "mode": "linear"
+          },
+          {
+            "id": "broadcast-era",
+            "t0": 400,
+            "t1": 500,
+            "weight": 0.8,
+            "mode": "linear"
+          },
+          {
+            "id": "bunker-era",
+            "t0": 500,
+            "t1": 600,
+            "weight": 1,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "galaxy-era",
+            "t0": 600,
+            "t1": 700,
+            "weight": 1,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "black-domain-era",
+            "t0": 700,
+            "t1": 800,
+            "weight": 0.8,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "universe-647",
+            "t0": 800,
+            "t1": 900,
+            "weight": 1,
+            "mode": "linear"
+          }
+        ]
+      },
+      "ticks": [
+        {
+          "t": 8,
+          "segment": "common-era",
+          "label": "1967",
+          "major": true
+        },
+        {
+          "t": 88,
+          "segment": "common-era",
+          "label": "2007 CE",
+          "major": false
+        },
+        {
+          "t": 108,
+          "segment": "crisis-era",
+          "label": "201X",
+          "major": true
+        },
+        {
+          "t": 188,
+          "segment": "crisis-era",
+          "label": "2208 CE",
+          "major": false
+        },
+        {
+          "t": 208,
+          "segment": "deterrence-era",
+          "label": "2208",
+          "major": true
+        },
+        {
+          "t": 288,
+          "segment": "deterrence-era",
+          "label": "2270 CE",
+          "major": false
+        },
+        {
+          "t": 308,
+          "segment": "post-deterrence-era",
+          "label": "2270",
+          "major": true
+        },
+        {
+          "t": 388,
+          "segment": "post-deterrence-era",
+          "label": "2272 CE",
+          "major": false
+        },
+        {
+          "t": 408,
+          "segment": "broadcast-era",
+          "label": "2272",
+          "major": true
+        },
+        {
+          "t": 488,
+          "segment": "broadcast-era",
+          "label": "2332 CE",
+          "major": false
+        },
+        {
+          "t": 508,
+          "segment": "bunker-era",
+          "label": "2333",
+          "major": true
+        },
+        {
+          "t": 588,
+          "segment": "bunker-era",
+          "label": "2400 CE",
+          "major": false
+        },
+        {
+          "t": 608,
+          "segment": "galaxy-era",
+          "label": "2273",
+          "major": true
+        },
+        {
+          "t": 688,
+          "segment": "galaxy-era",
+          "label": "2687 CE",
+          "major": false
+        },
+        {
+          "t": 708,
+          "segment": "black-domain-era",
+          "label": "2687",
+          "major": true
+        },
+        {
+          "t": 788,
+          "segment": "black-domain-era",
+          "label": "18,906,416 CE",
+          "major": false
+        },
+        {
+          "t": 808,
+          "segment": "universe-647",
+          "label": "18,906,416+ CE",
+          "major": true
+        },
+        {
+          "t": 888,
+          "segment": "universe-647",
+          "label": "End",
+          "major": false
+        }
+      ]
+    },
+    "correspondences": [
+      {
+        "id": "dil-1",
+        "spanA": [
+          104,
+          196
+        ],
+        "spanB": [
+          104,
+          196
+        ],
+        "kind": "dilation-band",
+        "ratioLabel": "201X – 2208 CE"
+      },
+      {
+        "id": "dil-5",
+        "spanA": [
+          504,
+          596
+        ],
+        "spanB": [
+          504,
+          596
+        ],
+        "kind": "dilation-band",
+        "ratioLabel": "2333 – 2400 CE"
+      },
+      {
+        "id": "dil-6",
+        "spanA": [
+          604,
+          696
+        ],
+        "spanB": [
+          604,
+          696
+        ],
+        "kind": "dilation-band",
+        "ratioLabel": "2273 – 2687 CE"
+      },
+      {
+        "id": "dil-7",
+        "spanA": [
+          704,
+          796
+        ],
+        "spanB": [
+          704,
+          796
+        ],
+        "kind": "dilation-band",
+        "ratioLabel": "2687 – 18,906,416 CE"
+      },
+      {
+        "id": "port-1",
+        "from": "wallfacer-project",
+        "to": "luo-ji-casts-spell",
+        "kind": "portal",
+        "ratioLabel": "Cosmic axioms"
+      },
+      {
+        "id": "port-2",
+        "from": "luo-ji-casts-spell",
+        "to": "dark-forest-deterrence",
+        "kind": "portal",
+        "ratioLabel": "196-yr sleep"
+      },
+      {
+        "id": "port-3",
+        "from": "doomsday-battle-droplet",
+        "to": "zhang-beihai-darkness",
+        "kind": "portal",
+        "ratioLabel": "Starship Earth"
+      },
+      {
+        "id": "port-4",
+        "from": "halo-city-standoff",
+        "to": "halo-lightspeed-escape",
+        "kind": "portal",
+        "ratioLabel": "Only 1 ship"
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "id": "sol-politics",
+      "label": "Earth & Solar Civilization",
+      "sublabel": "Red Coast, UN & Bunkers",
+      "kind": "world",
+      "tint": "#9c3543",
+      "axisId": "A"
+    },
+    {
+      "id": "trisolaris-eto",
+      "label": "Trisolaris & the ETO",
+      "sublabel": "Sophons, Fleets & Droplets",
+      "kind": "faction",
+      "tint": "#286d8a",
+      "axisId": "A"
+    },
+    {
+      "id": "wallfacer-swordholder",
+      "label": "Wallfacers & Swordholders",
+      "sublabel": "Luo Ji, Cheng Xin & Wade",
+      "kind": "personal",
+      "tint": "#2b7a57",
+      "axisId": "A"
+    },
+    {
+      "id": "galactic-humans",
+      "label": "Starship Earth & Galaxy",
+      "sublabel": "Blue Space, Gravity & Halo",
+      "kind": "world",
+      "tint": "#b57d18",
+      "axisId": "B"
+    },
+    {
+      "id": "dark-forest-cosmos",
+      "label": "Dark Forest & Dimensions",
+      "sublabel": "Photoids, 2D Foil & Returners",
+      "kind": "realm",
+      "tint": "#6a3c85",
+      "axisId": "B"
+    }
+  ],
+  "spans": [
+    {
+      "id": "sp-1",
+      "label": "Ye Wenjie at Red Coast Base",
+      "track": "sol-politics",
+      "t0": 22,
+      "t1": 56,
+      "kind": "era",
+      "books": [
+        "The Three-Body Problem"
+      ],
+      "note": "1969 – 1979 CE — Decade atop Radar Peak where Ye Wenjie uses the Sun as an amplifier and answers Listener 1379."
+    },
+    {
+      "id": "sp-2",
+      "label": "The Great Ravine (Crisis Era)",
+      "track": "sol-politics",
+      "t0": 122,
+      "t1": 152,
+      "kind": "era",
+      "books": [
+        "The Dark Forest"
+      ],
+      "note": "Crisis Yrs 12–62 (c. 2020–70) — Fifty-year ecological and economic collapse strictly within Crisis Era halving Earth's population before the Second Enlightenment.",
+      "t0Range": [
+        112,
+        122
+      ],
+      "t1Range": [
+        152,
+        162
+      ]
+    },
+    {
+      "id": "sp-3",
+      "label": "Luo Ji's Hibernation Leap",
+      "track": "wallfacer-swordholder",
+      "t0": 124,
+      "t1": 172,
+      "kind": "hibernation",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Crisis Yrs 12 – 205 — Luo Ji sleeps nearly two centuries in cryostasis while his Spell on star 187J3X1 travels across the Orion Arm."
+    },
+    {
+      "id": "sp-4",
+      "label": "Zhang Beihai's Deep-Time Vigil",
+      "track": "galactic-humans",
+      "t0": 114,
+      "t1": 180,
+      "kind": "hibernation",
+      "books": [
+        "The Dark Forest"
+      ],
+      "note": "Crisis Yrs 6 – 205 — Concealed escapist hibernates two centuries to seize Natural Selection and ensure humanity's survival beyond Sol."
+    },
+    {
+      "id": "sp-5",
+      "label": "Luo Ji's 54-Yr Swordholder Peace",
+      "track": "wallfacer-swordholder",
+      "t0": 205,
+      "t1": 292,
+      "kind": "reign",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Deterrence Yrs 1–62 (2208–70) — Luo Ji stares down Trisolaris across decades of mutually assured Dark Forest deterrence."
+    },
+    {
+      "id": "sp-6",
+      "label": "Gravity Pursuit of Blue Space",
+      "track": "galactic-humans",
+      "t0": 222,
+      "t1": 380,
+      "kind": "voyage",
+      "books": [
+        "Death's End"
+      ],
+      "note": "2221 – 2272 CE — Gravitational-wave cruiser Gravity and two Droplets hunt fugitive starship Blue Space past the Oort Cloud."
+    },
+    {
+      "id": "sp-7",
+      "label": "Halo Voyage to DX3906",
+      "track": "galactic-humans",
+      "t0": 590,
+      "t1": 686,
+      "kind": "voyage",
+      "books": [
+        "Death's End"
+      ],
+      "note": "2400 – 2687 CE (287 yrs) — Curvature starship Halo crosses 286.5 light-years to Planet Blue in just fifty-two subjective hours."
+    }
+  ],
+  "events": [
+    {
+      "id": "ye-zhetai-murder",
+      "name": "Murder of Ye Zhetai",
+      "t": 8,
+      "segment": "common-era",
+      "date": "1967 CE",
+      "era": "common-era",
+      "track": "sol-politics",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Three-Body Problem"
+      ],
+      "note": "Cultural Revolution trauma shatters Ye Wenjie's faith in human morality, driving her fateful Red Coast choice."
+    },
+    {
+      "id": "red-coast-transmission",
+      "name": "Red Coast Solar Broadcast",
+      "t": 28,
+      "segment": "common-era",
+      "date": "1971 CE",
+      "era": "common-era",
+      "track": "sol-politics",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "The Three-Body Problem"
+      ],
+      "note": "Using the Sun's energy-amplification layer, Ye Wenjie beams humanity's greeting 4.2 light-years toward Alpha Centauri."
+    },
+    {
+      "id": "listener-1379-reply",
+      "name": "Listener 1379 & Ye's Reply",
+      "t": 50,
+      "segment": "common-era",
+      "date": "1979 CE",
+      "era": "common-era",
+      "track": "trisolaris-eto",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "The Three-Body Problem"
+      ],
+      "note": "Ignoring Trisolaran pacifist Listener 1379's plea, Ye Wenjie replies and reveals Earth's exact distance to Trisolaris."
+    },
+    {
+      "id": "trisolaran-fleet-sophon",
+      "name": "First Fleet & Sophons Sent",
+      "t": 72,
+      "segment": "common-era",
+      "date": "c. 1983 – 2005 CE",
+      "era": "common-era",
+      "track": "trisolaris-eto",
+      "kind": "milestone",
+      "books": [
+        "The Three-Body Problem"
+      ],
+      "note": "A thousand warships depart at 1% lightspeed while entangled proton supercomputers arrive to blind human colliders.",
+      "tRange": [
+        63,
+        81
+      ]
+    },
+    {
+      "id": "yang-dong-guzheng",
+      "name": "Operation Guzheng & ETO Raid",
+      "t": 92,
+      "segment": "common-era",
+      "date": "2007 CE",
+      "era": "common-era",
+      "track": "sol-politics",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "The Three-Body Problem"
+      ],
+      "note": "Nanofiber trap in the Panama Canal seizes Trisolaran logs, confirming the 400-year invasion and starting the Crisis Era."
+    },
+    {
+      "id": "wallfacer-project",
+      "name": "UN Launches Wallfacers",
+      "t": 106,
+      "segment": "crisis-era",
+      "date": "Crisis Yr 3 (201X)",
+      "era": "crisis-era",
+      "track": "wallfacer-swordholder",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Dark Forest"
+      ],
+      "note": "Because Sophons cannot read minds, four strategists receive vast secret authority—Luo Ji chosen solely because Ye Wenjie gave him Cosmic Sociology."
+    },
+    {
+      "id": "staircase-program",
+      "name": "Staircase Launches Tianming",
+      "t": 116,
+      "segment": "crisis-era",
+      "date": "Crisis Yrs 5–8",
+      "era": "crisis-era",
+      "track": "wallfacer-swordholder",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "Death's End"
+      ],
+      "note": "Using nuclear pulse sails, PIA sends terminal patient Yun Tianming's frozen brain—after he anonymously buys Cheng Xin star DX3906."
+    },
+    {
+      "id": "luo-ji-casts-spell",
+      "name": "Luo Ji Casts 187J3X1 Spell",
+      "t": 123,
+      "segment": "crisis-era",
+      "date": "Crisis Yr 12 (2020)",
+      "era": "crisis-era",
+      "track": "dark-forest-cosmos",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "The Dark Forest"
+      ],
+      "note": "Testing his cosmic sociology hypothesis, Luo Ji transmits coordinates of a star 50 light-years away before entering hibernation."
+    },
+    {
+      "id": "great-ravine-nadir",
+      "name": "Great Ravine Collapse",
+      "t": 138,
+      "segment": "crisis-era",
+      "date": "Crisis Yrs 12–62",
+      "era": "crisis-era",
+      "track": "sol-politics",
+      "kind": "apocalypse",
+      "books": [
+        "The Dark Forest"
+      ],
+      "note": "Resource diversion toward space defense triggers global famine and collapse, followed by the humanistic Second Enlightenment."
+    },
+    {
+      "id": "second-enlightenment",
+      "name": "Second Enlightenment Boom",
+      "t": 156,
+      "segment": "crisis-era",
+      "date": "Crisis Yrs 62–200",
+      "era": "crisis-era",
+      "track": "sol-politics",
+      "kind": "milestone",
+      "books": [
+        "The Dark Forest"
+      ],
+      "note": "Controlled fusion lifts humanity into subterranean cities and overconfident triumphalism ahead of the Trisolaran probe."
+    },
+    {
+      "id": "doomsday-battle-droplet",
+      "name": "Doomsday Battle & Droplet",
+      "t": 176,
+      "segment": "crisis-era",
+      "date": "Crisis Yr 205 (2205)",
+      "era": "crisis-era",
+      "track": "trisolaris-eto",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "The Dark Forest"
+      ],
+      "note": "A tiny mirror-smooth Trisolaran probe tears through nearly 2,000 warships in minutes, extinguishing human hubris."
+    },
+    {
+      "id": "zhang-beihai-darkness",
+      "name": "Natural Selection & Darkness",
+      "t": 184,
+      "segment": "crisis-era",
+      "date": "Crisis Yr 205 (2205)",
+      "era": "crisis-era",
+      "track": "galactic-humans",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Dark Forest"
+      ],
+      "note": "Escaping ahead of the Droplet, surviving ships prove Dark Forest ruthlessness—Blue Space and Bronze Age flee into deep space."
+    },
+    {
+      "id": "dark-forest-deterrence",
+      "name": "Luo Ji Establishes Deterrence",
+      "t": 194,
+      "segment": "crisis-era",
+      "date": "Crisis Yr 208 (2208)",
+      "era": "crisis-era",
+      "track": "wallfacer-swordholder",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "The Dark Forest"
+      ],
+      "note": "Rigging nuclear bombs around the Sun as a cosmic beacon, Luo Ji compels Trisolaris to halt its fleet and inaugurate Deterrence."
+    },
+    {
+      "id": "gravity-pursuit-launched",
+      "name": "Gravity Hunts Blue Space",
+      "t": 225,
+      "segment": "deterrence-era",
+      "date": "Det. Yr 13 (2221)",
+      "era": "deterrence-era",
+      "track": "galactic-humans",
+      "kind": "milestone",
+      "books": [
+        "Death's End"
+      ],
+      "note": "After Earth puts Bronze Age's crew on trial, its warning sends Blue Space fleeing with Gravity and two Droplets behind."
+    },
+    {
+      "id": "dx3906-discovered-wade",
+      "name": "DX3906 Planets & Wade Shot",
+      "t": 272,
+      "segment": "deterrence-era",
+      "date": "Det. Yr 61 (2269)",
+      "era": "deterrence-era",
+      "track": "wallfacer-swordholder",
+      "kind": "discovery",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Waking from hibernation rich from Tianming's star deed, Cheng Xin becomes the frontrunner to inherit Luo Ji's Swordholder post."
+    },
+    {
+      "id": "swordholder-transfer-fails",
+      "name": "Cheng Xin & Deterrence Fall",
+      "t": 293,
+      "segment": "deterrence-era",
+      "date": "Det. Yr 62 (2270)",
+      "era": "deterrence-era",
+      "track": "wallfacer-swordholder",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Death's End"
+      ],
+      "note": "Reading Cheng Xin's 10% deterrence probability, Trisolaris strikes fifteen minutes after Luo Ji hands over the switch."
+    },
+    {
+      "id": "australia-resettlement",
+      "name": "Australia Resettlement",
+      "t": 330,
+      "segment": "post-deterrence-era",
+      "date": "Post-Det Yr 1 (2270)",
+      "era": "post-deterrence-era",
+      "track": "trisolaris-eto",
+      "kind": "apocalypse",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Stripped of sovereignty, humanity faces forced starvation in Australia until deep-space ships intervene."
+    },
+    {
+      "id": "4d-ring-gravity-broadcast",
+      "name": "4D Ring & Universal Broadcast",
+      "t": 384,
+      "segment": "post-deterrence-era",
+      "date": "Post-Det Yr 2 (2272)",
+      "era": "post-deterrence-era",
+      "track": "galactic-humans",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Death's End"
+      ],
+      "note": "Stepping through a dying 4D pocket to dismantle the Droplets, the allied crews expose Trisolaris—and Sol—to the Dark Forest."
+    },
+    {
+      "id": "trisolaris-photoid-strike",
+      "name": "Photoid Destroys Trisolaris",
+      "t": 422,
+      "segment": "broadcast-era",
+      "date": "Bcast Yr 7 (2279)",
+      "era": "broadcast-era",
+      "track": "dark-forest-cosmos",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Death's End"
+      ],
+      "note": "A distant hunter strikes Trisolaris's sun at near-lightspeed, proving the Solar System is next on the cosmic list."
+    },
+    {
+      "id": "tianming-fairy-tales",
+      "name": "Yun Tianming's Fairy Tales",
+      "t": 442,
+      "segment": "broadcast-era",
+      "date": "Bcast Yr 7 (2279)",
+      "era": "broadcast-era",
+      "track": "wallfacer-swordholder",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Death's End"
+      ],
+      "note": "Meeting Cheng Xin under Sophon watch at Lagrange L1, Tianming hides curvature propulsion and Black Domain physics in three stories."
+    },
+    {
+      "id": "bunker-project-halo",
+      "name": "Bunker Plan & Halo City",
+      "t": 486,
+      "segment": "broadcast-era",
+      "date": "Bcast Yr 60 (2332)",
+      "era": "broadcast-era",
+      "track": "sol-politics",
+      "kind": "divergence",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Outlawing lightspeed research as escapism, Earth bets survival on hiding behind Jupiter while Thomas Wade arms Halo City."
+    },
+    {
+      "id": "halo-city-standoff",
+      "name": "Halo City Standoff; Wade Dies",
+      "t": 526,
+      "segment": "bunker-era",
+      "date": "Bunker Yr 11 (2343)",
+      "era": "bunker-era",
+      "track": "wallfacer-swordholder",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Death's End"
+      ],
+      "note": "Honoring his promise to wake Cheng Xin, Wade lays down antimatter arms and is vaporized—delaying lightspeed until too late."
+    },
+    {
+      "id": "singer-dual-vector-foil",
+      "name": "Singer Fires Dual-Vector Foil",
+      "t": 572,
+      "segment": "bunker-era",
+      "date": "Bunker Yr 66 (2399)",
+      "era": "bunker-era",
+      "track": "dark-forest-cosmos",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Death's End"
+      ],
+      "note": "Recognizing Sol's bunkers would survive a photoid, cleaner Singer casually tosses a dimensional-collapse foil into Sol."
+    },
+    {
+      "id": "halo-lightspeed-escape",
+      "name": "Halo Escapes 2D Collapse",
+      "t": 592,
+      "segment": "bunker-era",
+      "date": "Bunker Yr 67 (2400)",
+      "era": "bunker-era",
+      "track": "galactic-humans",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "Death's End"
+      ],
+      "note": "Bidding farewell to two-century-old custodian Luo Ji on Pluto, Cheng Xin and AA accelerate Halo to lightspeed as Sol flattens."
+    },
+    {
+      "id": "galactic-humans-founded",
+      "name": "Galactic Humanity Founded",
+      "t": 616,
+      "segment": "galaxy-era",
+      "date": "Galaxy Yr 1 (2273)",
+      "era": "galaxy-era",
+      "track": "galactic-humans",
+      "kind": "milestone",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Parallel to Earth's Broadcast and Bunker Eras, deep-space survivors master curvature propulsion and seed new worlds."
+    },
+    {
+      "id": "dx3906-planet-blue",
+      "name": "Halo Reaches Planet Blue",
+      "t": 686,
+      "segment": "galaxy-era",
+      "date": "Galaxy Yr 409 (2687)",
+      "era": "galaxy-era",
+      "track": "galactic-humans",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Death's End"
+      ],
+      "note": "Two days of subjective lightspeed flight land Cheng Xin in Galaxy Year 409—just before Yun Tianming arrives at DX3906."
+    },
+    {
+      "id": "death-line-rupture",
+      "name": "Death Line & 18.9M-Yr Leap",
+      "t": 750,
+      "segment": "black-domain-era",
+      "date": "2687 → 18,906,416 CE",
+      "era": "black-domain-era",
+      "track": "dark-forest-cosmos",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "Death's End"
+      ],
+      "note": "A ruptured curvature trail turns DX3906 into a Black Domain; sixteen days in shuttle neural-computer orbit span 18.9 million years."
+    },
+    {
+      "id": "stone-message-door-647",
+      "name": "Stone Message & Universe 647",
+      "t": 828,
+      "segment": "universe-647",
+      "date": "18,906,416 CE",
+      "era": "universe-647",
+      "track": "dark-forest-cosmos",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "Death's End"
+      ],
+      "note": "Reading the fossilized farewell carved by Yun Tianming and AA millennia earlier, they step through Door 647 to meet Sophon."
+    },
+    {
+      "id": "returners-broadcast-exit",
+      "name": "Returners Call & 647 Exit",
+      "t": 884,
+      "segment": "universe-647",
+      "date": "18,906,416+ CE",
+      "era": "universe-647",
+      "track": "dark-forest-cosmos",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Death's End"
+      ],
+      "note": "To let the universe collapse and rebirth rather than suffer heat death, Cheng Xin, Guan Yifan, and Sophon return 647's mass—leaving one small ecosphere."
+    }
+  ],
+  "links": [
+    {
+      "from": "ye-zhetai-murder",
+      "to": "listener-1379-reply",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Broken faith",
+      "shortLabel": "Broken faith",
+      "books": [
+        "The Three-Body Problem"
+      ],
+      "note": "Trauma from her father's murder motivates Ye Wenjie to invite alien intervention."
+    },
+    {
+      "from": "red-coast-transmission",
+      "to": "listener-1379-reply",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "8-yr round trip",
+      "shortLabel": "8-yr round trip",
+      "books": [
+        "The Three-Body Problem"
+      ],
+      "note": "Radio light-lag across 4.2 light-years brings Listener 1379's warning in 1979."
+    },
+    {
+      "from": "listener-1379-reply",
+      "to": "trisolaran-fleet-sophon",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Invasion launch",
+      "shortLabel": "Invasion launch",
+      "books": [
+        "The Three-Body Problem"
+      ],
+      "note": "Ye's reply pinpoints Sol, triggering Trisolaris's fleet launch and Sophon project."
+    },
+    {
+      "from": "yang-dong-guzheng",
+      "to": "wallfacer-project",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Sophon exposed",
+      "shortLabel": "Sophon exposed",
+      "books": [
+        "The Three-Body Problem",
+        "The Dark Forest"
+      ],
+      "note": "Discovering Sophon surveillance forces the UN to rely on concealed Wallfacer minds."
+    },
+    {
+      "from": "great-ravine-nadir",
+      "to": "second-enlightenment",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Humanist rebound",
+      "shortLabel": "Humanist rebound",
+      "books": [
+        "The Dark Forest"
+      ],
+      "note": "Surviving the Great Ravine shifts society toward confidence and fleet expansion."
+    },
+    {
+      "from": "zhang-beihai-darkness",
+      "to": "gravity-pursuit-launched",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Escapism hunt",
+      "shortLabel": "Escapism hunt",
+      "books": [
+        "The Dark Forest",
+        "Death's End"
+      ],
+      "note": "Solar humanity tries to recapture the fugitive warships during the Deterrence Era."
+    },
+    {
+      "from": "staircase-program",
+      "to": "tianming-fairy-tales",
+      "kind": "hibernation",
+      "certainty": "canonical",
+      "label": "265-yr spy arc",
+      "shortLabel": "265-yr spy arc",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Trisolaris clones Tianming's brain, allowing him to smuggle survival physics in 2279 CE."
+    },
+    {
+      "from": "dark-forest-deterrence",
+      "to": "swordholder-transfer-fails",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Switch handed off",
+      "shortLabel": "Switch handed off",
+      "books": [
+        "The Dark Forest",
+        "Death's End"
+      ],
+      "note": "Transferring the Swordholder trigger to compassionate Cheng Xin breaks deterrence."
+    },
+    {
+      "from": "swordholder-transfer-fails",
+      "to": "australia-resettlement",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Trisolaran rule",
+      "shortLabel": "Trisolaran rule",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Unopposed Droplets enforce Sophon's brutal resettlement of Earth's population."
+    },
+    {
+      "from": "gravity-pursuit-launched",
+      "to": "4d-ring-gravity-broadcast",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "4D breakthrough",
+      "shortLabel": "4D breakthrough",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Blue Space and Gravity unite inside 4D space to disable the Droplets and broadcast."
+    },
+    {
+      "from": "4d-ring-gravity-broadcast",
+      "to": "trisolaris-photoid-strike",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Dark Forest hit",
+      "shortLabel": "Dark Forest hit",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Gravitational-wave broadcast exposes Alpha Centauri to an instantaneous photoid strike."
+    },
+    {
+      "from": "4d-ring-gravity-broadcast",
+      "to": "galactic-humans-founded",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "label": "Galaxy Era split",
+      "shortLabel": "Galaxy Era split",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Gravity and Blue Space break permanently from Sol to found Galactic Humanity."
+    },
+    {
+      "from": "tianming-fairy-tales",
+      "to": "bunker-project-halo",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Cipher decoded",
+      "shortLabel": "Cipher decoded",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Human analysts extract Bunker, Black Domain, and lightspeed clues from Tianming's tales."
+    },
+    {
+      "from": "singer-dual-vector-foil",
+      "to": "halo-lightspeed-escape",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "2D flattening",
+      "shortLabel": "2D flattening",
+      "books": [
+        "Death's End"
+      ],
+      "note": "As the Solar System flattens into a painting, Cheng Xin and AA escape at lightspeed."
+    },
+    {
+      "from": "halo-lightspeed-escape",
+      "to": "dx3906-planet-blue",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "287 yrs / 52 hrs",
+      "shortLabel": "287 yrs / 52 hrs",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Relativistic curvature flight collapses 287 years into two subjective days."
+    },
+    {
+      "from": "dx3906-planet-blue",
+      "to": "death-line-rupture",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "18.9M yrs / 16d",
+      "shortLabel": "18.9M yrs / 16d",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Reduced lightspeed inside DX3906's Black Domain dilates sixteen days into 18.9 million years."
+    },
+    {
+      "from": "death-line-rupture",
+      "to": "stone-message-door-647",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Pocket universe",
+      "shortLabel": "Pocket universe",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Emerging into deep cosmic time, Cheng Xin enters the sanctuary gifted by Yun Tianming."
+    },
+    {
+      "from": "stone-message-door-647",
+      "to": "returners-broadcast-exit",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Mass returned",
+      "shortLabel": "Mass returned",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Answering the Returners, Cheng Xin leaves Universe 647 to preserve the cosmos's rebirth."
+    }
   ]
 }

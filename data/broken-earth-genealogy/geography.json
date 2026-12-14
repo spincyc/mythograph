@@ -1,71 +1,55 @@
 {
   "chart": "genealogy",
   "cartouche": [
-    240,
-    42
+    256,
+    36
   ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Broken_Earth",
+    "https://en.wikipedia.org/wiki/The_Fifth_Season_(novel)",
+    "https://en.wikipedia.org/wiki/The_Obelisk_Gate",
+    "https://en.wikipedia.org/wiki/The_Stone_Sky",
+    "https://thebrokenearth.fandom.com/wiki/The_Stillness",
+    "https://nkjemisin.com/"
+  ],
+  "note": "An essential Tier-1 genealogy showcase combining three extraordinary structural mechanisms: (1) spoiler-gated identity equivalence across life stages and 40,000-year metamorphoses (Damaya == Syenite == Essun == newborn Stone Eater; Tonkee == Binof Leadership Dibars; Houwha == Hoa; Remwha == Steel; Gaewha == Antimony), (2) state-enforced Fulcrum eugenics and ancient Syl Anagist biopunk engineering (Niess genetics ->…",
   "houses": [
     {
       "id": "essun-identity-family",
-      "name": "Damaya == Syenite == Essun:…",
+      "name": "Essun's Lineage",
       "color": "#286d8a"
     },
     {
       "id": "syl-anagist-tuners",
-      "name": "Ancient Syl Anagist: Niess…",
+      "name": "Ancient Syl Anagist & Tuners",
       "color": "#9c3543"
     },
     {
       "id": "guardians-castrima-earth",
-      "name": "Guardians, Father Earth & Chosen…",
+      "name": "Guardians & Father Earth",
       "color": "#2b7a57"
     }
   ],
   "bands": [
     {
-      "id": "gen-1",
-      "label": "Tier 1",
+      "id": "stillness-essun",
+      "label": "The Stillness · [Damaya ≡ Syenite ≡ Essun] & Her Children",
       "left": 24,
-      "right": 1376,
-      "top": 76,
-      "bottom": 148,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-2",
-      "label": "Tier 2",
-      "left": 24,
-      "right": 1376,
-      "top": 255.5,
-      "bottom": 343.5,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-3",
-      "label": "Tier 3",
-      "left": 24,
-      "right": 1376,
-      "top": 451,
-      "bottom": 539,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-4",
-      "label": "Tier 4",
-      "left": 24,
-      "right": 1376,
-      "top": 646.5,
-      "bottom": 734.5,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-5",
-      "label": "Tier 5",
-      "left": 24,
-      "right": 1376,
-      "top": 842,
+      "right": 769,
+      "top": 72,
       "bottom": 912,
-      "kind": "generation"
+      "kind": "era",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "syl-anagist",
+      "label": "40,000 Years Ago · Syl Anagist Tuners → Stone Eaters",
+      "left": 791,
+      "right": 1376,
+      "top": 72,
+      "bottom": 912,
+      "kind": "era",
+      "tint": "#6a3c85"
     }
   ],
   "nodes": [
@@ -80,11 +64,10 @@
       "major": true,
       "note": "Childhood identity of Essun in Palela and the Yumenes Fulcrum; surrendered by her parents to Schaffa and befriended by young Binof.",
       "at": [
-        343,
-        104
+        340.5,
+        120
       ],
-      "w": 76,
-      "h": 30
+      "capsule": "stillness-essun-cap-1"
     },
     {
       "id": "syenite",
@@ -97,11 +80,10 @@
       "major": true,
       "note": "Young-adult Fulcrum identity of Essun; ordered by Feldspar to breed with Alabaster, flees to Meov with Innon, and mercy-kills her son Corundum during Schaffa's raid.",
       "at": [
-        838,
-        690.5
+        246.5,
+        120
       ],
-      "w": 76,
-      "h": 30
+      "capsule": "stillness-essun-cap-1"
     },
     {
       "id": "essun",
@@ -114,11 +96,10 @@
       "major": true,
       "note": "Middle-aged mother in Tirimo and Castrima who sacrifices her human life at Corepoint so Nassun restores the Moon, and is reborn as a Stone Eater tended by Hoa.",
       "at": [
-        453,
-        104
+        434.5,
+        120
       ],
-      "w": 76,
-      "h": 30
+      "capsule": "stillness-essun-cap-1"
     },
     {
       "id": "alabaster",
@@ -131,27 +112,9 @@
       "major": true,
       "note": "Most powerful ten-ring Fulcrum orogene; father of Corundum and countless Fulcrum-harvested node maintainers; cleaves the Great Rift and trains Essun before petrifying.",
       "at": [
-        618,
-        690.5
-      ],
-      "w": 76,
-      "h": 30
-    },
-    {
-      "id": "innon",
-      "name": "Innon",
-      "kind": "person",
-      "house": "essun-identity-family",
-      "era": "syenite-fulcrum",
-      "status": "canonical",
-      "major": true,
-      "note": "Charismatic pirate headman of Meov who forms a loving polyamorous triad with Syenite and Alabaster and falls defending their household.",
-      "at": [
-        728,
-        690.5
-      ],
-      "w": 76,
-      "h": 30
+        142.5,
+        120
+      ]
     },
     {
       "id": "corundum",
@@ -164,11 +127,9 @@
       "major": true,
       "note": "Infant son of Syenite and Alabaster born on Meov; killed by Syenite rather than surrendered to the Guardians.",
       "at": [
-        728,
-        886
-      ],
-      "w": 76,
-      "h": 30
+        284.5,
+        882
+      ]
     },
     {
       "id": "jija",
@@ -180,11 +141,9 @@
       "major": true,
       "note": "Tirimo knapper and Essun's husband; beats toddler Uche to death upon discovering his orogeny and abducts Nassun south before she petrifies him in self-defense.",
       "at": [
-        563,
-        104
-      ],
-      "w": 76,
-      "h": 30
+        538.5,
+        120
+      ]
     },
     {
       "id": "uche",
@@ -197,11 +156,9 @@
       "major": true,
       "note": "Three-year-old son of Essun and Jija whose murder triggers the trilogy's central pursuit.",
       "at": [
-        473,
-        495
-      ],
-      "w": 76,
-      "h": 30
+        396.5,
+        882
+      ]
     },
     {
       "id": "nassun",
@@ -214,27 +171,9 @@
       "major": true,
       "note": "Orogene daughter of Essun and Jija; sheltered by Schaffa at Found Moon, she ultimately catches the Moon at Corepoint to end the Fifth Seasons forever.",
       "at": [
-        583,
-        495
-      ],
-      "w": 76,
-      "h": 30
-    },
-    {
-      "id": "lerna",
-      "name": "Lerna",
-      "kind": "person",
-      "house": "essun-identity-family",
-      "era": "fifth-season-present",
-      "status": "canonical",
-      "major": true,
-      "note": "Tirimo healer and Essun's loving partner in Castrima who dies beside her during the final battle at Corepoint.",
-      "at": [
-        783,
-        104
-      ],
-      "w": 76,
-      "h": 30
+        508.5,
+        882
+      ]
     },
     {
       "id": "schaffa",
@@ -247,44 +186,9 @@
       "major": true,
       "note": "Guardian bound by Father Earth's corestone; breaks young Damaya's hand and raids Meov, then emerges fractured as Nassun's fiercely protective surrogate father at Found Moon.",
       "at": [
-        948,
-        299.5
-      ],
-      "w": 76,
-      "h": 30
-    },
-    {
-      "id": "tonkee",
-      "name": "Tonkee",
-      "kind": "person",
-      "house": "guardians-castrima-earth",
-      "era": "fifth-season-present",
-      "status": "canonical",
-      "major": true,
-      "note": "Trans woman geomest and Deadciv researcher; formerly noble girl Binof Leadership Dibars who snuck into the Fulcrum's crystal shaft with Damaya.",
-      "at": [
-        1058,
-        299.5
-      ],
-      "w": 76,
-      "h": 30
-    },
-    {
-      "id": "feldspar",
-      "name": "Feldspar",
-      "kind": "person",
-      "house": "essun-identity-family",
-      "era": "syenite-fulcrum",
-      "epithet": "orogene",
-      "status": "canonical",
-      "major": true,
-      "note": "Severe Fulcrum instructor enforcing imperial eugenic breeding between Syenite and Alabaster.",
-      "at": [
-        673,
-        104
-      ],
-      "w": 76,
-      "h": 30
+        650.5,
+        120
+      ]
     },
     {
       "id": "kelenli",
@@ -297,11 +201,9 @@
       "major": true,
       "note": "First and greatest engineered Tuner of Syl Anagist (descended from genocided Niess genetics); revolutionary mentor to Houwha and ancestral progenitor of modern orogenes.",
       "at": [
-        508,
-        299.5
-      ],
-      "w": 76,
-      "h": 30
+        968.9,
+        120
+      ]
     },
     {
       "id": "houwha",
@@ -314,11 +216,10 @@
       "major": true,
       "note": "Youngest engineered Tuner of Syl Anagist who breaks the Plutonic Engine and becomes the first Stone Eater, Hoa.",
       "at": [
-        983,
-        495
+        980.5,
+        882
       ],
-      "w": 76,
-      "h": 30
+      "capsule": "syl-anagist-cap-1"
     },
     {
       "id": "hoa",
@@ -331,11 +232,10 @@
       "major": true,
       "note": "40,000-year-old alabaster Stone Eater (formerly Houwha), secret second-person narrator of the trilogy, and devoted companion who sculpts Essun's reborn Stone Eater form.",
       "at": [
-        398,
-        299.5
+        1074.5,
+        882
       ],
-      "w": 76,
-      "h": 30
+      "capsule": "syl-anagist-cap-1"
     },
     {
       "id": "remwha",
@@ -348,11 +248,10 @@
       "major": true,
       "note": "Defiant Syl Anagist Tuner whose 40,000-year bitterness endures after transformation into the Stone Eater Steel.",
       "at": [
-        618,
-        299.5
+        1036.5,
+        374
       ],
-      "w": 76,
-      "h": 30
+      "capsule": "syl-anagist-cap-2"
     },
     {
       "id": "steel",
@@ -365,11 +264,10 @@
       "major": true,
       "note": "Nihilistic Gray Man Stone Eater (formerly Remwha) who grooms Nassun to shatter the Earth and end immortal suffering.",
       "at": [
-        728,
-        299.5
+        1130.5,
+        374
       ],
-      "w": 76,
-      "h": 30
+      "capsule": "syl-anagist-cap-2"
     },
     {
       "id": "gaewha",
@@ -382,11 +280,10 @@
       "major": true,
       "note": "Compassionate Tuner of the Briar Patch transformed into the obsidian Stone Eater Antimony.",
       "at": [
-        1003,
-        104
+        1036.5,
+        628
       ],
-      "w": 76,
-      "h": 30
+      "capsule": "syl-anagist-cap-3"
     },
     {
       "id": "antimony",
@@ -399,28 +296,10 @@
       "major": true,
       "note": "Obsidian Stone Eater (formerly Gaewha) devoted to Alabaster and committed to restoring the Moon.",
       "at": [
-        893,
-        104
+        1130.5,
+        628
       ],
-      "w": 76,
-      "h": 30
-    },
-    {
-      "id": "bim",
-      "name": "Bim",
-      "kind": "person",
-      "house": "syl-anagist-tuners",
-      "era": "syl-anagist",
-      "epithet": "orogene",
-      "status": "canonical",
-      "major": true,
-      "note": "Fellow bioengineered Tuner housed in Syl Anagist's Briar Patch.",
-      "at": [
-        873,
-        495
-      ],
-      "w": 76,
-      "h": 30
+      "capsule": "syl-anagist-cap-3"
     },
     {
       "id": "gallat",
@@ -432,11 +311,9 @@
       "major": true,
       "note": "Syl Anagist Conductor who treats the bioengineered Tuners as expendable tools of the Plutonic Engine.",
       "at": [
-        1113,
-        104
-      ],
-      "w": 76,
-      "h": 30
+        1080.9,
+        120
+      ]
     },
     {
       "id": "father_earth",
@@ -449,15 +326,13 @@
       "major": true,
       "note": "Sentient, grieving planetary consciousness whose corestones control the Guardians and whose volcanic wrath ends when Nassun restores his lost child, the Moon.",
       "at": [
-        838,
-        299.5
-      ],
-      "w": 76,
-      "h": 30
+        1195.6,
+        120
+      ]
     },
     {
       "id": "the_moon",
-      "name": "The Moon (Father Earth's Lost…",
+      "name": "The Moon",
       "kind": "god",
       "house": "guardians-castrima-earth",
       "era": "syl-anagist",
@@ -466,11 +341,46 @@
       "major": true,
       "note": "Flung into eccentric orbit during the Shattering ~40,000 years ago and caught back into orbit by Nassun at perigee.",
       "at": [
-        728,
-        495
+        1186.5,
+        882
+      ]
+    }
+  ],
+  "unions": [
+    {
+      "id": "u-syenite-alabaster",
+      "partners": [
+        "syenite",
+        "alabaster"
       ],
-      "w": 146,
-      "h": 30
+      "at": [
+        194.5,
+        120
+      ],
+      "kind": "breeding",
+      "label": "Fulcrum breeding assignment",
+      "children": [
+        "corundum"
+      ],
+      "busY": 492
+    },
+    {
+      "id": "u-essun-jija",
+      "partners": [
+        "essun",
+        "jija"
+      ],
+      "at": [
+        486.5,
+        120
+      ],
+      "kind": "marriage",
+      "label": "Marriage in Tirimo",
+      "children": [
+        "uche",
+        "nassun"
+      ],
+      "busY": 492
     }
   ],
   "edges": [
@@ -479,136 +389,25 @@
       "to": "syenite",
       "kind": "identity",
       "certainty": "canonical",
-      "label": "same person (youth ->…",
+      "label": "same person",
       "note": "Revealed as the structural twist of The Fifth Season.",
-      "curve": 84
+      "curve": 0
     },
     {
       "from": "syenite",
       "to": "essun",
       "kind": "identity",
       "certainty": "canonical",
-      "label": "same person (rogue ->…",
+      "label": "same person",
       "note": "Three parallel narrative threads belong to one woman.",
-      "curve": -84
-    },
-    {
-      "from": "syenite",
-      "to": "alabaster",
-      "kind": "eugenics",
-      "certainty": "canonical",
-      "label": "Fulcrum-ordered breeding…",
-      "note": "Coerced by Feldspar, later deepened into genuine bond on Meov.",
-      "curve": 35.2
-    },
-    {
-      "from": "syenite",
-      "to": "innon",
-      "kind": "liaison",
-      "certainty": "canonical",
-      "label": "Meov polyamorous triad",
-      "note": "Shared household with Alabaster on Meov.",
-      "curve": -26
-    },
-    {
-      "from": "alabaster",
-      "to": "innon",
-      "kind": "liaison",
-      "certainty": "canonical",
-      "label": "Meov polyamorous triad",
-      "note": "Shared household with Syenite on Meov.",
-      "curve": 26
-    },
-    {
-      "from": "syenite",
-      "to": "corundum",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "mother",
-      "note": "Mercy-killed by Syenite to keep him from Guardian enslavement."
-    },
-    {
-      "from": "alabaster",
-      "to": "corundum",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "father",
-      "note": "Alabaster also sired many Fulcrum-harvested node maintainers."
-    },
-    {
-      "from": "essun",
-      "to": "jija",
-      "kind": "marriage",
-      "certainty": "canonical",
-      "label": "husband & wife in Tirimo",
-      "note": "Shattered when Jija learns his children are orogenes.",
-      "curve": -26
-    },
-    {
-      "from": "essun",
-      "to": "uche",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "mother",
-      "note": "Murdered by Jija on Rifting Day."
-    },
-    {
-      "from": "jija",
-      "to": "uche",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "father (killer)",
-      "note": "Beats toddler Uche to death."
-    },
-    {
-      "from": "essun",
-      "to": "nassun",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "mother",
-      "note": "Reunited in agonizing duel at Corepoint; Essun's sacrifice moves Nassun to save the world."
-    },
-    {
-      "from": "jija",
-      "to": "nassun",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "father",
-      "note": "Abducts Nassun south; petrified by Nassun in self-defense at Found Moon."
-    },
-    {
-      "from": "uche",
-      "to": "nassun",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "brother & sister",
-      "note": "Both inherited Essun's orogeny.",
-      "curve": 26
-    },
-    {
-      "from": "essun",
-      "to": "lerna",
-      "kind": "liaison",
-      "certainty": "canonical",
-      "label": "Tirimo & Castrima partner",
-      "note": "Accompanies Essun through the mantle and dies at Corepoint.",
-      "curve": -52.8
-    },
-    {
-      "from": "schaffa",
-      "to": "damaya",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "Guardian handler / abuser",
-      "note": "Breaks Damaya's hand and escorts her to the Fulcrum.",
-      "curve": -84
+      "curve": 38
     },
     {
       "from": "schaffa",
       "to": "nassun",
       "kind": "adoptive",
       "certainty": "canonical",
-      "label": "devoted surrogate father…",
+      "label": "devoted surrogate father",
       "note": "After surviving Meov with fractured corestone control, Schaffa genuinely loves and protects Nassun."
     },
     {
@@ -616,52 +415,45 @@
       "to": "houwha",
       "kind": "creation",
       "certainty": "canonical",
-      "label": "Syl Anagist Conductor /…",
-      "note": "Engineered from genocided Niess genetic stock."
-    },
-    {
-      "from": "kelenli",
-      "to": "houwha",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "prototype Tuner /…",
-      "note": "Teaches the Tuners their humanity and Niess heritage; ancestral mother of modern orogenes."
+      "label": "Syl Anagist Conductor",
+      "note": "Engineered from genocided Niess genetic stock.",
+      "via": [
+        [
+          1080.9,
+          239
+        ],
+        [
+          980.5,
+          239
+        ]
+      ]
     },
     {
       "from": "houwha",
       "to": "hoa",
       "kind": "identity",
       "certainty": "canonical",
-      "label": "Tuner -> first Stone Eater…",
+      "label": "Tuner -> first Stone Eater",
       "note": "Transformed during the Shattering.",
-      "curve": -84
+      "curve": 0
     },
     {
       "from": "remwha",
       "to": "steel",
       "kind": "identity",
       "certainty": "canonical",
-      "label": "Tuner -> Stone Eater Steel…",
+      "label": "Tuner -> Stone Eater Steel",
       "note": "Transformed during the Shattering.",
-      "curve": -26
+      "curve": 0
     },
     {
       "from": "gaewha",
       "to": "antimony",
       "kind": "identity",
       "certainty": "canonical",
-      "label": "Tuner -> Stone Eater…",
+      "label": "Tuner -> Stone Eater",
       "note": "Transformed during the Shattering.",
-      "curve": 26
-    },
-    {
-      "from": "hoa",
-      "to": "essun",
-      "kind": "liaison",
-      "certainty": "canonical",
-      "label": "devoted guardian & shaper…",
-      "note": "Reshapes petrified Essun into a newborn Stone Eater and narrates her life to restore her memory.",
-      "curve": -32.5
+      "curve": 0
     },
     {
       "from": "father_earth",
@@ -670,48 +462,6 @@
       "certainty": "canonical",
       "label": "grieving planet & lost child",
       "note": "The core emotional engine of 40,000 years of Fifth Seasons."
-    },
-    {
-      "from": "father_earth",
-      "to": "schaffa",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "corestone neural control",
-      "note": "Earth enslaves Guardians via embedded corestone shards.",
-      "curve": -26
-    },
-    {
-      "from": "feldspar",
-      "to": "syenite",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "Fulcrum handler enforcing…",
-      "note": "Dispatches Syenite with Alabaster to Allia."
-    },
-    {
-      "from": "damaya",
-      "to": "tonkee",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "childhood co-conspirator…",
-      "note": "Binof brings young Damaya into the Fulcrum's secret crystal shaft; later travels with Essun as Tonkee."
-    },
-    {
-      "from": "gallat",
-      "to": "bim",
-      "kind": "creation",
-      "certainty": "canonical",
-      "label": "Syl Anagist Conductor /…",
-      "note": "Fellow bioengineered Tuner alongside Houwha, Remwha, and Gaewha."
     }
-  ],
-  "note": "An essential Tier-1 genealogy showcase combining three extraordinary structural mechanisms: (1) spoiler-gated identity equivalence across life stages and 40,000-year metamorphoses (Damaya == Syenite == Essun == newborn Stone Eater; Tonkee == Binof Leadership Dibars; Houwha == Hoa; Remwha == Steel; Gaewha == Antimony), (2) state-enforced Fulcrum eugenics and ancient Syl Anagist biopunk engineering (Niess genetics ->…",
-  "sources": [
-    "https://en.wikipedia.org/wiki/The_Broken_Earth",
-    "https://en.wikipedia.org/wiki/The_Fifth_Season_(novel)",
-    "https://en.wikipedia.org/wiki/The_Obelisk_Gate",
-    "https://en.wikipedia.org/wiki/The_Stone_Sky",
-    "https://thebrokenearth.fandom.com/wiki/The_Stillness",
-    "https://nkjemisin.com/"
   ]
 }

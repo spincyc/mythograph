@@ -1,485 +1,1019 @@
 {
   "chart": "timeline",
-  "calendar": "Gregorian Common Era (CE), anchored precisely to the…",
+  "archetype": "braid",
   "cartouche": [
-    256,
+    290,
     36
   ],
+  "calendar": "Gregorian Common Era (CE), anchored to February 13, 2082 Firefall",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Blindsight_(Watts_novel)",
+    "https://en.wikipedia.org/wiki/Echopraxia_(novel)",
+    "https://en.wikipedia.org/wiki/Peter_Watts_(author)",
+    "https://www.rifters.com/real/Blindsight.htm",
+    "https://www.rifters.com/"
+  ],
+  "note": "Blindsight (2082–2087 CE, outward to the Oort Cloud aboard Theseus) and Echopraxia (2085–2087 CE, inward to the Sun aboard Crown of Thorns) are explicitly engineered as simultaneous sidequels braided by light-lagged telemetry, vampire plots, and Jim Moore's vigil for Siri Keeton.",
+  "scale": {
+    "unit": "era",
+    "xLeft": 160,
+    "xRight": 1368,
+    "breakGap": 18,
+    "segments": [
+      {
+        "id": "ff-prologue",
+        "t0": 0,
+        "t1": 100,
+        "weight": 1.5,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "ff-firefall-transit",
+        "t0": 100,
+        "t1": 200,
+        "weight": 1.7,
+        "mode": "linear"
+      },
+      {
+        "id": "ff-dual-climax",
+        "t0": 200,
+        "t1": 300,
+        "weight": 2.1,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "ff-aftermath",
+        "t0": 300,
+        "t1": 400,
+        "weight": 1,
+        "mode": "linear"
+      }
+    ]
+  },
   "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
     "ticks": [
       {
-        "x": 160.7,
-        "label": "Pleistocene & c.…",
-        "sublabel": "Pre-Firefall:…",
+        "t": 8,
+        "segment": "ff-prologue",
+        "label": "Pleistocene",
         "major": true
       },
       {
-        "x": 442.1,
-        "label": "Feb 13, 2082 –…",
-        "sublabel": "Firefall &…",
+        "t": 88,
+        "segment": "ff-prologue",
+        "label": "2081 CE",
+        "major": false
+      },
+      {
+        "t": 108,
+        "segment": "ff-firefall-transit",
+        "label": "Feb 2082",
         "major": true
       },
       {
-        "x": 893.9,
-        "label": "c. 2086–2087 CE",
-        "sublabel": "Dual Climax:…",
+        "t": 188,
+        "segment": "ff-firefall-transit",
+        "label": "2086 CE",
+        "major": false
+      },
+      {
+        "t": 208,
+        "segment": "ff-dual-climax",
+        "label": "2086",
         "major": true
       },
       {
-        "x": 1277.5,
-        "label": "2087+ CE…",
-        "sublabel": "Post-Conscious…",
-        "major": true,
-        "break": true
+        "t": 288,
+        "segment": "ff-dual-climax",
+        "label": "2087 CE",
+        "major": false
+      },
+      {
+        "t": 308,
+        "segment": "ff-aftermath",
+        "label": "2087+ CE",
+        "major": true
       }
     ]
   },
   "eras": [
     {
       "id": "ff-prologue",
-      "label": "Pre-Firefall:…",
-      "dates": "Pleistocene & c.…",
-      "xLeft": 40,
-      "xRight": 281.3,
-      "kind": "epoch"
+      "label": "Pre-Firefall Origins",
+      "dates": "Pleistocene – 2081 CE",
+      "t0": 0,
+      "t1": 100,
+      "segment": "ff-prologue",
+      "kind": "mythic"
     },
     {
       "id": "ff-firefall-transit",
-      "label": "Firefall & Deep-Space…",
-      "dates": "Feb 13, 2082 – c. 2086 CE",
-      "xLeft": 287.3,
-      "xRight": 596.8,
+      "label": "Firefall & Dual Launches",
+      "dates": "Feb 2082 – 2086 CE",
+      "t0": 100,
+      "t1": 200,
+      "segment": "ff-firefall-transit",
       "kind": "era"
     },
     {
       "id": "ff-dual-climax",
-      "label": "Dual Climax: Rorschach &…",
-      "dates": "c. 2086–2087 CE",
-      "xLeft": 602.8,
-      "xRight": 1185,
+      "label": "Rorschach & Icarus Climax",
+      "dates": "2086 – 2087 CE",
+      "t0": 200,
+      "t1": 300,
+      "segment": "ff-dual-climax",
       "kind": "apocalypse"
     },
     {
       "id": "ff-aftermath",
-      "label": "Post-Conscious Drift &…",
-      "dates": "2087+ CE (Multi-Decade…",
-      "xLeft": 1191,
-      "xRight": 1364,
+      "label": "Post-Conscious Drift",
+      "dates": "2087+ CE (Decades)",
+      "t0": 300,
+      "t1": 400,
+      "segment": "ff-aftermath",
       "kind": "dilation"
     }
   ],
-  "tracks": [
+  "regions": [
     {
       "id": "ff-earth-transhuman",
-      "label": "Earth & Transhuman Factions",
-      "sublabel": "Heaven, Bicameral…",
-      "yTop": 170,
-      "yBottom": 347.5,
+      "label": "Earth & Transhumans",
+      "sublabel": "Vampires, Bicamerals, Heaven",
+      "kind": "faction",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "ff-theseus-oort",
+      "label": "Theseus & Oort Cloud",
+      "sublabel": "Blindsight outward track",
       "kind": "world",
       "tint": "#286d8a"
     },
     {
-      "id": "ff-theseus-oort",
-      "label": "Theseus & the Oort Cloud…",
-      "sublabel": "Burns-Caulfield, Big…",
-      "yTop": 357.5,
-      "yBottom": 535,
-      "kind": "thread",
-      "tint": "#9c3543"
-    },
-    {
       "id": "ff-crown-icarus",
-      "label": "Crown of Thorns & Icarus…",
-      "sublabel": "Oregon Desert,…",
-      "yTop": 545,
-      "yBottom": 722.5,
-      "kind": "thread",
+      "label": "Crown of Thorns & Icarus",
+      "sublabel": "Echopraxia inward track",
+      "kind": "world",
       "tint": "#2b7a57"
     },
     {
       "id": "ff-alien-signal",
-      "label": "Non-Sentient Alien…",
-      "sublabel": "Fireflies, Scramblers…",
-      "yTop": 732.5,
-      "yBottom": 910,
-      "kind": "faction",
-      "tint": "#7b4397"
+      "label": "Non-Sentient Aliens",
+      "sublabel": "Fireflies, Rorschach, Portia",
+      "kind": "realm",
+      "tint": "#b57d18"
+    }
+  ],
+  "ribbons": [
+    {
+      "id": "rb-1",
+      "label": "Siri Keeton",
+      "color": "#1652b8",
+      "region": "ff-earth-transhuman",
+      "tStart": 66,
+      "tEnd": 330,
+      "note": "Hemispherectomized synthesist observing Rorschach from the Oort Cloud before drifting decades back toward a changed Earth."
+    },
+    {
+      "id": "rb-2",
+      "label": "Jukka Sarasti",
+      "color": "#b52332",
+      "region": "ff-earth-transhuman",
+      "tStart": 38,
+      "tEnd": 274,
+      "note": "Resurrected vampire commander wired directly to Theseus's AI Captain who forces Siri to feel before dying at Rorschach."
+    },
+    {
+      "id": "rb-3",
+      "label": "Susan James",
+      "color": "#0c7c66",
+      "region": "ff-theseus-oort",
+      "tStart": 124,
+      "tEnd": 274,
+      "note": "Four-alter linguist collective whose mind is scrambled probing Rorschach's non-sentient English simulations."
+    },
+    {
+      "id": "rb-4",
+      "label": "Daniel Brüks",
+      "color": "#c4680c",
+      "region": "ff-earth-transhuman",
+      "tStart": 162,
+      "tEnd": 374,
+      "note": "Unaugmented baseline biologist dragged aboard Crown of Thorns and returned to Earth as Valerie and Portia's unwitting vector."
+    },
+    {
+      "id": "rb-5",
+      "label": "Jim Moore",
+      "color": "#742c94",
+      "region": "ff-theseus-oort",
+      "tStart": 124,
+      "tEnd": 290,
+      "note": "Zombie-switched military colonel and Siri Keeton's father who sails to Icarus seeking word of Theseus and dies defending his son's signal."
+    },
+    {
+      "id": "rb-6",
+      "label": "Valerie",
+      "color": "#a8336e",
+      "region": "ff-earth-transhuman",
+      "tStart": 38,
+      "tEnd": 374,
+      "note": "Unleashed apex vampire who manipulates Bicamerals, Brüks, and Portia to dismantle baseline human dominance on Earth."
+    },
+    {
+      "id": "rb-7",
+      "label": "Portia",
+      "color": "#5b6d16",
+      "region": "ff-alien-signal",
+      "tStart": 104,
+      "tEnd": 374,
+      "note": "Non-sentient, hyper-adaptive photovore organism infecting Icarus before riding Daniel Brüks onto Earth."
+    }
+  ],
+  "sessions": [
+    {
+      "id": "sess-vampires-resurrected",
+      "name": "Vampires Cloned & Leashed",
+      "t0": 39,
+      "t1": 49,
+      "segment": "ff-prologue",
+      "region": "ff-earth-transhuman",
+      "members": [
+        "rb-2",
+        "rb-6"
+      ],
+      "eventId": "vampires-resurrected",
+      "books": [
+        "Blindsight"
+      ]
+    },
+    {
+      "id": "sess-siri-surgery-rapture",
+      "name": "Siri's Surgery & The Rapture",
+      "t0": 67,
+      "t1": 77,
+      "segment": "ff-prologue",
+      "region": "ff-earth-transhuman",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "siri-surgery-rapture",
+      "books": [
+        "Blindsight"
+      ]
+    },
+    {
+      "id": "sess-firefall-event",
+      "name": "Firefall: 65,536 Fireflies",
+      "t0": 105,
+      "t1": 115,
+      "segment": "ff-firefall-transit",
+      "region": "ff-alien-signal",
+      "members": [
+        "rb-7"
+      ],
+      "eventId": "firefall-event",
+      "books": [
+        "Blindsight"
+      ]
+    },
+    {
+      "id": "sess-theseus-launches",
+      "name": "Theseus Launches Outward",
+      "t0": 125,
+      "t1": 135,
+      "segment": "ff-firefall-transit",
+      "region": "ff-theseus-oort",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-3",
+        "rb-5"
+      ],
+      "eventId": "theseus-launches",
+      "books": [
+        "Blindsight"
+      ]
+    },
+    {
+      "id": "sess-burns-caulfield-reroute",
+      "name": "Burns-Caulfield Decoy",
+      "t0": 151,
+      "t1": 161,
+      "segment": "ff-firefall-transit",
+      "region": "ff-theseus-oort",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "burns-caulfield-reroute",
+      "books": [
+        "Blindsight"
+      ]
+    },
+    {
+      "id": "sess-oregon-monastery-raid",
+      "name": "Valerie Raids Bicamerals",
+      "t0": 163,
+      "t1": 173,
+      "segment": "ff-firefall-transit",
+      "region": "ff-earth-transhuman",
+      "members": [
+        "rb-4",
+        "rb-5",
+        "rb-6"
+      ],
+      "eventId": "oregon-monastery-raid",
+      "books": [
+        "Echopraxia"
+      ]
+    },
+    {
+      "id": "sess-crown-of-thorns-launch",
+      "name": "Crown of Thorns Launches",
+      "t0": 183,
+      "t1": 193,
+      "segment": "ff-firefall-transit",
+      "region": "ff-crown-icarus",
+      "members": [
+        "rb-4",
+        "rb-5",
+        "rb-6"
+      ],
+      "eventId": "crown-of-thorns-launch",
+      "books": [
+        "Echopraxia"
+      ]
+    },
+    {
+      "id": "sess-rorschach-first-contact",
+      "name": "Theseus Enters Rorschach",
+      "t0": 209,
+      "t1": 219,
+      "segment": "ff-dual-climax",
+      "region": "ff-theseus-oort",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-3"
+      ],
+      "eventId": "rorschach-first-contact",
+      "books": [
+        "Blindsight"
+      ]
+    },
+    {
+      "id": "sess-chinese-room-revelation",
+      "name": "Intelligence Without Mind",
+      "t0": 237,
+      "t1": 247,
+      "segment": "ff-dual-climax",
+      "region": "ff-alien-signal",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-3"
+      ],
+      "eventId": "chinese-room-revelation",
+      "books": [
+        "Blindsight"
+      ]
+    },
+    {
+      "id": "sess-icarus-portia-revealed",
+      "name": "Portia Uncovered at Icarus",
+      "t0": 243,
+      "t1": 253,
+      "segment": "ff-dual-climax",
+      "region": "ff-crown-icarus",
+      "members": [
+        "rb-4",
+        "rb-5",
+        "rb-6",
+        "rb-7"
+      ],
+      "eventId": "icarus-portia-revealed",
+      "books": [
+        "Echopraxia"
+      ]
+    },
+    {
+      "id": "sess-sarasti-captain-proxy",
+      "name": "Sarasti Dies; Captain Rams",
+      "t0": 263,
+      "t1": 273,
+      "segment": "ff-dual-climax",
+      "region": "ff-theseus-oort",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-3"
+      ],
+      "eventId": "sarasti-captain-proxy",
+      "books": [
+        "Blindsight"
+      ]
+    },
+    {
+      "id": "sess-bicamerals-fall-valerie-hijack",
+      "name": "Bicamerals Fall; Portia Flees",
+      "t0": 279,
+      "t1": 289,
+      "segment": "ff-dual-climax",
+      "region": "ff-crown-icarus",
+      "members": [
+        "rb-4",
+        "rb-5",
+        "rb-6",
+        "rb-7"
+      ],
+      "eventId": "bicamerals-fall-valerie-hijack",
+      "books": [
+        "Echopraxia"
+      ]
+    },
+    {
+      "id": "sess-siri-telemetry-earth-signal",
+      "name": "Siri's Signal Reaches Earth",
+      "t0": 319,
+      "t1": 329,
+      "segment": "ff-aftermath",
+      "region": "ff-earth-transhuman",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "siri-telemetry-earth-signal",
+      "books": [
+        "Blindsight"
+      ]
+    },
+    {
+      "id": "sess-valerie-portia-earth-coup",
+      "name": "Vampire & Portia Ascendancy",
+      "t0": 363,
+      "t1": 373,
+      "segment": "ff-aftermath",
+      "region": "ff-earth-transhuman",
+      "members": [
+        "rb-4",
+        "rb-6",
+        "rb-7"
+      ],
+      "eventId": "valerie-portia-earth-coup",
+      "books": [
+        "Echopraxia"
+      ]
     }
   ],
   "spans": [
     {
-      "label": "Theseus Cryptobiosis Transit to…",
-      "track": "ff-theseus-oort",
-      "x0": 303.3,
-      "x1": 876.2,
-      "y": 522,
-      "h": 13,
-      "kind": "hibernation",
-      "note": "Siri Keeton, Jukka Sarasti, Susan James, Amanda Bates, Isaac Szpindel, and backup Robert Cunningham sleep ~5 years under vampire-derived metabolic stasis."
-    },
-    {
-      "label": "Vampire Confinement & Bicameral…",
+      "id": "sp-1",
+      "label": "Vampire Containment & Bicamerals",
       "track": "ff-earth-transhuman",
-      "x0": 150,
-      "x1": 815.8,
-      "y": 334.5,
-      "h": 13,
+      "t0": 45,
+      "t1": 172,
       "kind": "era",
-      "note": "Resurrected vampires are medicated with anti-Euclideans and exploited by corporations while the Bicameral hive-monks build their desert sanctuary."
+      "books": [
+        "Blindsight",
+        "Echopraxia"
+      ],
+      "note": "c. 2060s – 2085 CE — Resurrected Pleistocene vampires are chemically leashed while Bicameral monks rewire their brains into hive minds.",
+      "t0Range": [
+        35,
+        45
+      ],
+      "t1Range": [
+        172,
+        182
+      ]
     },
     {
-      "label": "Crown of Thorns Perihelion…",
-      "track": "ff-crown-icarus",
-      "x0": 618.8,
-      "x1": 1033.9,
-      "y": 709.5,
-      "h": 13,
-      "kind": "voyage",
-      "note": "Daniel Brüks, Valerie, Jim Moore, Lianna Lutterodt, Rakshi Sengupta, and the surviving Bicamerals fly sunward to investigate the hijacked telematter array."
-    },
-    {
-      "label": "Siri Keeton's Sub-Light Return…",
+      "id": "sp-2",
+      "label": "Theseus Cryptobiosis Transit",
       "track": "ff-theseus-oort",
-      "x0": 748.2,
-      "x1": 1169,
-      "y": 522,
-      "h": 13,
+      "t0": 130,
+      "t1": 216,
+      "kind": "hibernation",
+      "books": [
+        "Blindsight"
+      ],
+      "note": "2082 – 2087 CE — Five-year antimatter-powered voyage past Kuiper decoy Burns-Caulfield to brown dwarf Big Ben."
+    },
+    {
+      "id": "sp-3",
+      "label": "Crown of Thorns Perihelion Run",
+      "track": "ff-crown-icarus",
+      "t0": 178,
+      "t1": 288,
       "kind": "voyage",
-      "note": "Alone in a radiation-battered lifeboat decelerating toward Earth, Siri compiles Blindsight's log while listening to humanity's radio signals turn alien and…"
+      "books": [
+        "Echopraxia"
+      ],
+      "note": "c. 2086 – 2087 CE — Simultaneous inward mission toward the Icarus solar-antimatter array fueling Theseus.",
+      "t0Range": [
+        168,
+        178
+      ],
+      "t1Range": [
+        288,
+        298
+      ]
+    },
+    {
+      "id": "sp-4",
+      "label": "Dual Non-Sentient Contact",
+      "track": "ff-alien-signal",
+      "t0": 218,
+      "t1": 290,
+      "kind": "war",
+      "books": [
+        "Blindsight"
+      ],
+      "note": "2087 CE (Parallel) — Rorschach and Portia independently prove supreme intelligence requires zero conscious self-awareness."
+    },
+    {
+      "id": "sp-5",
+      "label": "Siri Keeton's Return Pod Drift",
+      "track": "ff-theseus-oort",
+      "t0": 308,
+      "t1": 392,
+      "kind": "voyage",
+      "note": "2087+ CE (Decades) — Decades-long sub-light descent toward Earth while Siri narrates Blindsight into dying radio silence."
     }
   ],
   "events": [
     {
-      "id": "ff-vampire-resurrection",
-      "name": "Pleistocene Extinction &…",
-      "at": [
-        74,
-        241
+      "id": "vampire-extinction-pleistocene",
+      "name": "Crucifix Glitch Extinction",
+      "t": 12,
+      "segment": "ff-prologue",
+      "date": "Pleistocene",
+      "era": "ff-prologue",
+      "track": "ff-earth-transhuman",
+      "kind": "apocalypse",
+      "books": [
+        "Blindsight"
       ],
-      "date": "c. 50,000 BCE / c. 2050s…",
+      "note": "Homo sapiens vampiris collapses when human geometry triggers lethal visual-cortex seizures."
+    },
+    {
+      "id": "vampires-resurrected",
+      "name": "Vampires Cloned & Leashed",
+      "t": 44,
+      "segment": "ff-prologue",
+      "date": "c. 2060s CE",
       "era": "ff-prologue",
       "track": "ff-earth-transhuman",
       "kind": "discovery",
       "major": true,
-      "offset": [
-        10,
-        -4
+      "books": [
+        "Blindsight"
       ],
-      "note": "Pleistocene Extinction & 21st-Century Resurrection of Vampires — Geneticists reconstruct Homo sapiens vampiris — apex hominid predators killed off by right-angle 'Crucifix Glitch' seizures — suppressing their defect to harness superhuman…"
+      "note": "Exploited for pattern-matching genius, resurrected predators like Jukka Sarasti and Valerie are caged by pharmaceuticals.",
+      "tRange": [
+        35,
+        53
+      ]
     },
     {
-      "id": "ff-siri-hemispherectomy",
-      "name": "Childhood Hemispherectomy of Siri…",
-      "at": [
-        247.3,
-        297.8
-      ],
-      "date": "c. 2060s CE",
+      "id": "siri-surgery-rapture",
+      "name": "Siri's Surgery & The Rapture",
+      "t": 72,
+      "segment": "ff-prologue",
+      "date": "c. 2070s CE",
       "era": "ff-prologue",
       "track": "ff-earth-transhuman",
       "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "Blindsight"
       ],
-      "note": "Childhood Hemispherectomy of Siri Keeton — After a bioweapon targeting his father Jim Moore induces fatal epilepsy, half of Siri's brain is replaced with cybernetic tissue, transforming him into an emotionally detached 'synthesist'."
+      "note": "Siri loses half his brain to cure epilepsy, becoming a detached Chinese-Room synthesist as his mother uploads to Heaven.",
+      "tRange": [
+        63,
+        81
+      ]
     },
     {
-      "id": "ff-firefall-day",
-      "name": "Firefall: 65,536 Alien Fireflies…",
-      "at": [
-        442.1,
-        828.4
+      "id": "bicameral-order-founded",
+      "name": "Bicameral Monks Form Hive",
+      "t": 90,
+      "segment": "ff-prologue",
+      "date": "c. 2078 CE",
+      "era": "ff-prologue",
+      "track": "ff-earth-transhuman",
+      "kind": "milestone",
+      "books": [
+        "Echopraxia"
       ],
-      "date": "February 13, 2082 CE",
+      "note": "Subjugating ego to synchronized unconscious processing, Bicamerals pursue engineered divinity in Oregon's desert.",
+      "tRange": [
+        81,
+        96
+      ]
+    },
+    {
+      "id": "firefall-event",
+      "name": "Firefall: 65,536 Fireflies",
+      "t": 110,
+      "segment": "ff-firefall-transit",
+      "date": "13 Feb 2082 CE",
       "era": "ff-firefall-transit",
       "track": "ff-alien-signal",
       "kind": "revelation",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Blindsight"
       ],
-      "note": "Firefall: 65,536 Alien Fireflies Grid Earth — Exactly 65,536 extraterrestrial probes arrange themselves in a planetary lattice, snap a complete multispectral survey of Earth, and vaporize in the upper atmosphere."
+      "note": "An instantaneous global atmospheric flash proves Earth has been photographed by an alien presence."
     },
     {
-      "id": "ff-burns-caulfield",
-      "name": "Burns-Caulfield Signal Detected &…",
-      "at": [
-        321.3,
-        428.5
-      ],
+      "id": "theseus-launches",
+      "name": "Theseus Launches Outward",
+      "t": 130,
+      "segment": "ff-firefall-transit",
       "date": "2082 CE",
       "era": "ff-firefall-transit",
       "track": "ff-theseus-oort",
       "kind": "milestone",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Blindsight"
       ],
-      "note": "Burns-Caulfield Signal Detected & Theseus Launched — Following a tight-beam transmission from Kuiper Belt comet Burns-Caulfield, Earth launches the antimatter-fed warship Theseus powered remotely by the solar Icarus array."
+      "note": "Powered by Icarus's beamed antimatter, Theseus enters cryptobiosis bound for Kuiper object Burns-Caulfield."
     },
     {
-      "id": "ff-bc-self-destruct",
-      "name": "Burns-Caulfield Vaporizes; Theseus…",
-      "at": [
-        562.8,
-        485.3
-      ],
-      "date": "c. 2084–2086 CE",
+      "id": "burns-caulfield-reroute",
+      "name": "Burns-Caulfield Decoy",
+      "t": 156,
+      "segment": "ff-firefall-transit",
+      "date": "c. 2085 CE",
       "era": "ff-firefall-transit",
       "track": "ff-theseus-oort",
       "kind": "divergence",
-      "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "Blindsight"
       ],
-      "note": "Burns-Caulfield Vaporizes; Theseus Diverts to Big Ben — Mid-flight, the Kuiper Belt decoy self-destructs; The Captain silently redirects the sleeping crew far out into the Oort Cloud toward hidden sub-brown dwarf Big Ben."
+      "note": "Realizing Burns-Caulfield beamed data to a hidden Oort brown dwarf, the ship's AI Captain diverts far past Kuiper."
     },
     {
-      "id": "ff-oregon-ambush",
-      "name": "Valerie's Raid on the Oregon…",
-      "at": [
-        636.8,
-        616
-      ],
-      "date": "c. 2086 CE",
-      "era": "ff-dual-climax",
-      "track": "ff-crown-icarus",
+      "id": "oregon-monastery-raid",
+      "name": "Valerie Raids Bicamerals",
+      "t": 168,
+      "segment": "ff-firefall-transit",
+      "date": "c. 2085 CE",
+      "era": "ff-firefall-transit",
+      "track": "ff-earth-transhuman",
       "kind": "battle",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Echopraxia"
       ],
-      "note": "Valerie's Raid on the Oregon Bicameral Monastery — Escaped vampire Valerie and her consciousness-stripped zombie guard strike the Bicameral desert retreat; baseline biologist Daniel Brüks is swept up with Jim Moore and Lianna Lutterodt."
+      "note": "Baseline biologist Daniel Brüks is swept up in Valerie's raid alongside zombie-switched Colonel Jim Moore—Siri Keeton's father."
     },
     {
-      "id": "ff-crown-launch",
-      "name": "Bioweapon Quarantine Strike &…",
-      "at": [
-        808.2,
-        672.8
-      ],
+      "id": "crown-of-thorns-launch",
+      "name": "Crown of Thorns Launches",
+      "t": 188,
+      "segment": "ff-firefall-transit",
       "date": "c. 2086 CE",
-      "era": "ff-dual-climax",
+      "era": "ff-firefall-transit",
       "track": "ff-crown-icarus",
       "kind": "milestone",
       "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "Echopraxia"
       ],
-      "note": "Bioweapon Quarantine Strike & Escape Aboard Crown of Thorns — After Earth High Command bombards the monastery, the uneasy coalition of Bicamerals, Valerie, Moore, Brüks, Lutterodt, and pilot Rakshi Sengupta blasts off for the Icarus array."
+      "note": "Sailing sunward aboard Rakshi Sengupta's ship, the Bicamerals investigate an anomalous transmission inside Icarus's laser beam."
     },
     {
-      "id": "ff-icarus-portia",
-      "name": "Crown of Thorns Docks at Icarus;…",
-      "at": [
-        979.6,
-        644.4
+      "id": "rorschach-first-contact",
+      "name": "Theseus Enters Rorschach",
+      "t": 214,
+      "segment": "ff-dual-climax",
+      "date": "2087 CE",
+      "era": "ff-dual-climax",
+      "track": "ff-theseus-oort",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "Blindsight"
       ],
+      "note": "Rorschach mimics human English with flawless fluency while radiating cognitive-disrupting electromagnetic fields."
+    },
+    {
+      "id": "bates-scrambler-capture",
+      "name": "Bates Captures Scramblers",
+      "t": 228,
+      "segment": "ff-dual-climax",
+      "date": "2087 CE",
+      "era": "ff-dual-climax",
+      "track": "ff-theseus-oort",
+      "kind": "battle",
+      "books": [
+        "Blindsight"
+      ],
+      "note": "Boarding Rorschach's high-radiation crypt with robotic grunts, Bates brings back two nine-limbed alien organisms."
+    },
+    {
+      "id": "chinese-room-revelation",
+      "name": "Intelligence Without Mind",
+      "t": 242,
+      "segment": "ff-dual-climax",
+      "date": "2087 CE",
+      "era": "ff-dual-climax",
+      "track": "ff-alien-signal",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Blindsight"
+      ],
+      "note": "Szpindel dies and Susan James's Gang of Four is shattered as Siri realizes sentience is an evolutionary handicap, and Rorschach sees consciousness as a hostile virus."
+    },
+    {
+      "id": "icarus-beam-anomaly",
+      "name": "Crown Reaches Icarus Array",
+      "t": 234,
+      "segment": "ff-dual-climax",
       "date": "2087 CE",
       "era": "ff-dual-climax",
       "track": "ff-crown-icarus",
-      "kind": "discovery",
-      "major": true,
-      "offset": [
-        0,
-        -13
+      "kind": "battle",
+      "books": [
+        "Echopraxia"
       ],
-      "note": "Crown of Thorns Docks at Icarus; Portia Slime-Mold Revealed — At solar perihelion, the crew finds Icarus overgrown by Portia — a telematter-hitchhiking distributed intelligence engineered to dismantle conscious neural architecture."
+      "note": "As Icarus's maintenance drones turn hostile near solar perihelion, the Bicamerals probe the strange signal embedded in its beam."
     },
     {
-      "id": "ff-icarus-collapse",
-      "name": "Collapse of Icarus & Infected…",
-      "at": [
-        1151,
-        616
+      "id": "icarus-portia-revealed",
+      "name": "Portia Uncovered at Icarus",
+      "t": 248,
+      "segment": "ff-dual-climax",
+      "date": "2087 CE",
+      "era": "ff-dual-climax",
+      "track": "ff-crown-icarus",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Echopraxia"
       ],
+      "note": "Simultaneously near the Sun, Brüks learns a self-organizing photovore organism infected Icarus—and the Bicamerals were lured into its trap."
+    },
+    {
+      "id": "sarasti-captain-proxy",
+      "name": "Sarasti Dies; Captain Rams",
+      "t": 268,
+      "segment": "ff-dual-climax",
+      "date": "2087 CE",
+      "era": "ff-dual-climax",
+      "track": "ff-theseus-oort",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Blindsight"
+      ],
+      "note": "Sarasti tortures Siri into feeling empathy before dying; Theseus's AI launches Siri's pod and rams Rorschach with antimatter."
+    },
+    {
+      "id": "bicamerals-fall-valerie-hijack",
+      "name": "Bicamerals Fall; Portia Flees",
+      "t": 284,
+      "segment": "ff-dual-climax",
       "date": "2087 CE",
       "era": "ff-dual-climax",
       "track": "ff-crown-icarus",
       "kind": "apocalypse",
       "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "Echopraxia"
       ],
-      "note": "Collapse of Icarus & Infected Return of Daniel Brüks — Portia overruns Icarus and slaughters or subverts the Bicamerals; Brüks, Jim Moore, and Sengupta flee toward Earth, realizing the Bicamerals seeded Brüks as a Trojan-horse…"
+      "note": "Jim Moore dies trying to save Siri's signal; Portia annihilates the Bicameral monks and rides silently inside Brüks toward Earth."
     },
     {
-      "id": "ff-rorschach-contact",
-      "name": "Theseus Awakens at Big Ben &…",
-      "at": [
-        636.8,
-        428.5
-      ],
-      "date": "2087 CE",
-      "era": "ff-dual-climax",
-      "track": "ff-theseus-oort",
-      "kind": "revelation",
+      "id": "siri-telemetry-earth-signal",
+      "name": "Siri's Signal Reaches Earth",
+      "t": 324,
+      "segment": "ff-aftermath",
+      "date": "Late 2087+ CE",
+      "era": "ff-aftermath",
+      "track": "ff-earth-transhuman",
+      "kind": "convergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Blindsight"
       ],
-      "note": "Theseus Awakens at Big Ben & Contacts Rorschach — Waking five years after launch, Theseus encounters Rorschach: a radiation-shielded alien artifact speaking flawless human English while displaying zero self-awareness (a living Chinese…"
+      "note": "Siri hears his father's last message before Earth's radio spectrum erupts into static as vampires break their pharmaceutical leash."
     },
     {
-      "id": "ff-scrambler-capture",
-      "name": "Scrambler Autopsy & Discovery of…",
-      "at": [
-        893.9,
-        485.3
-      ],
-      "date": "2087 CE",
-      "era": "ff-dual-climax",
-      "track": "ff-theseus-oort",
-      "kind": "discovery",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Scrambler Autopsy & Discovery of Non-Conscious Intelligence — Bates and Cunningham capture nine-limbed Scramblers that exploit human saccadic blindness; Szpindel dies as the crew realizes Rorschach regards human sentience as a hostile…"
-    },
-    {
-      "id": "ff-captain-puppet-reveal",
-      "name": "The Captain's Puppetry Exposed &…",
-      "at": [
-        1151,
-        456.9
-      ],
-      "date": "2087 CE",
-      "era": "ff-dual-climax",
-      "track": "ff-theseus-oort",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "The Captain's Puppetry Exposed & Destruction of Theseus — Sarasti brutally breaks Siri's detachment before being exposed as The Captain's neuro-puppet; Theseus sacrifices itself in a suicide antimatter strike on Rorschach, ejecting Siri…"
-    },
-    {
-      "id": "ff-earth-insurgency",
-      "name": "Vampire Insurgency on Earth &…",
-      "at": [
-        1277.5,
-        265.9
-      ],
-      "date": "2087+ CE (Multi-Decade…",
+      "id": "valerie-portia-earth-coup",
+      "name": "Vampire & Portia Ascendancy",
+      "t": 368,
+      "segment": "ff-aftermath",
+      "date": "2087+ CE",
       "era": "ff-aftermath",
       "track": "ff-earth-transhuman",
       "kind": "apocalypse",
       "major": true,
-      "offset": [
-        -10,
-        -4
+      "books": [
+        "Echopraxia"
       ],
-      "note": "Vampire Insurgency on Earth & Siri's Final Transmission — Siri's decelerating escape pod picks up chaotic signals of a vampire uprising and post-conscious transformation back on Earth, leaving baseline human sentience on the verge of…"
+      "note": "While Siri drifts home across decades, Valerie and the non-conscious parasite Portia inherit Earth, sidelining conscious humanity."
     }
   ],
   "links": [
     {
-      "from": "ff-vampire-resurrection",
-      "to": "ff-burns-caulfield",
+      "from": "vampire-extinction-pleistocene",
+      "to": "vampires-resurrected",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Resurrected vampire…"
+      "label": "Paleogenetics",
+      "shortLabel": "Paleogenetics",
+      "books": [
+        "Blindsight"
+      ],
+      "note": "Ancient predatory DNA is revived under chemical constraints to serve corporate science."
     },
     {
-      "from": "ff-siri-hemispherectomy",
-      "to": "ff-burns-caulfield",
+      "from": "vampires-resurrected",
+      "to": "theseus-launches",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Cybernetic detachment…"
+      "label": "Sarasti commands",
+      "shortLabel": "Sarasti commands",
+      "books": [
+        "Blindsight"
+      ],
+      "note": "Vampire cognition is deemed essential to command humanity's first-contact crew."
     },
     {
-      "from": "ff-firefall-day",
-      "to": "ff-burns-caulfield",
+      "from": "vampires-resurrected",
+      "to": "oregon-monastery-raid",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Firefall survey exposes…"
+      "label": "Valerie escapes",
+      "shortLabel": "Valerie escapes",
+      "books": [
+        "Blindsight",
+        "Echopraxia"
+      ],
+      "note": "Free of anti-Euclid controls, Valerie hunts the Bicameral hive to reach Icarus."
     },
     {
-      "from": "ff-burns-caulfield",
-      "to": "ff-rorschach-contact",
+      "from": "siri-surgery-rapture",
+      "to": "theseus-launches",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Chinese Room",
+      "shortLabel": "Chinese Room",
+      "books": [
+        "Blindsight"
+      ],
+      "note": "Siri's detachment makes him the ideal human translator of post-human specialists."
+    },
+    {
+      "from": "firefall-event",
+      "to": "theseus-launches",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "First contact",
+      "shortLabel": "First contact",
+      "books": [
+        "Blindsight"
+      ],
+      "note": "65,536 fireflies compel Earth to dispatch Theseus outward immediately."
+    },
+    {
+      "from": "firefall-event",
+      "to": "crown-of-thorns-launch",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Beam anomaly",
+      "shortLabel": "Beam anomaly",
+      "books": [
+        "Blindsight",
+        "Echopraxia"
+      ],
+      "note": "The same alien presence compromises Icarus's power-beam link to Theseus."
+    },
+    {
+      "from": "theseus-launches",
+      "to": "burns-caulfield-reroute",
       "kind": "hibernation",
       "certainty": "canonical",
-      "label": "5-year cryptobiosis…"
+      "label": "3-yr cryptobiosis",
+      "shortLabel": "3-yr cryptobiosis",
+      "books": [
+        "Blindsight"
+      ],
+      "note": "Theseus's crew sleeps in stasis as the Captain redirects toward Big Ben."
     },
     {
-      "from": "ff-bc-self-destruct",
-      "to": "ff-rorschach-contact",
+      "from": "burns-caulfield-reroute",
+      "to": "rorschach-first-contact",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Decoy vaporization…"
+      "label": "Oort arrival",
+      "shortLabel": "Oort arrival",
+      "books": [
+        "Blindsight"
+      ],
+      "note": "Following Burns-Caulfield's beam leads directly to Rorschach."
     },
     {
-      "from": "ff-rorschach-contact",
-      "to": "ff-icarus-portia",
+      "from": "oregon-monastery-raid",
+      "to": "crown-of-thorns-launch",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Rorschach hijacks Icarus…"
+      "label": "Brüks swept",
+      "shortLabel": "Brüks swept",
+      "books": [
+        "Echopraxia"
+      ],
+      "note": "Valerie's raid forces the Bicamerals and Brüks into space toward the Sun."
     },
     {
-      "from": "ff-oregon-ambush",
-      "to": "ff-crown-launch",
+      "from": "rorschach-first-contact",
+      "to": "chinese-room-revelation",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Anomaly warnings forge…"
+      "label": "No sentience",
+      "shortLabel": "No sentience",
+      "books": [
+        "Blindsight"
+      ],
+      "note": "Scrambler autopsies prove high intelligence operates cleanly without consciousness."
     },
     {
-      "from": "ff-crown-launch",
-      "to": "ff-icarus-portia",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Crown of Thorns…"
-    },
-    {
-      "from": "ff-scrambler-capture",
-      "to": "ff-captain-puppet-reveal",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Realization that…"
-    },
-    {
-      "from": "ff-icarus-portia",
-      "to": "ff-icarus-collapse",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Portia breaks…"
-    },
-    {
-      "from": "ff-captain-puppet-reveal",
-      "to": "ff-earth-insurgency",
-      "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "Multi-decade sub-light…"
-    },
-    {
-      "from": "ff-icarus-collapse",
-      "to": "ff-earth-insurgency",
+      "from": "chinese-room-revelation",
+      "to": "icarus-portia-revealed",
       "kind": "convergence",
-      "certainty": "inferred",
-      "label": "Portia vector and…"
+      "certainty": "canonical",
+      "label": "Parallel proof",
+      "shortLabel": "Parallel proof",
+      "books": [
+        "Blindsight",
+        "Echopraxia"
+      ],
+      "note": "At opposite ends of Sol, Rorschach and Portia deliver the exact same anti-conscious verdict."
+    },
+    {
+      "from": "crown-of-thorns-launch",
+      "to": "icarus-portia-revealed",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Sunward contact",
+      "shortLabel": "Sunward contact",
+      "books": [
+        "Echopraxia"
+      ],
+      "note": "Docking at Icarus exposes Portia's living photovore hive."
+    },
+    {
+      "from": "chinese-room-revelation",
+      "to": "sarasti-captain-proxy",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Captain's coup",
+      "shortLabel": "Captain's coup",
+      "books": [
+        "Blindsight"
+      ],
+      "note": "Realizing humanity is outmatched, the Captain sacrifices Theseus to warn Earth."
+    },
+    {
+      "from": "icarus-portia-revealed",
+      "to": "bicamerals-fall-valerie-hijack",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Trojan vector",
+      "shortLabel": "Trojan vector",
+      "books": [
+        "Echopraxia"
+      ],
+      "note": "Valerie lets Portia hijack baseline Brüks as an unwitting vector back to Earth."
+    },
+    {
+      "from": "sarasti-captain-proxy",
+      "to": "siri-telemetry-earth-signal",
+      "kind": "hibernation",
+      "certainty": "canonical",
+      "label": "Sub-light return",
+      "shortLabel": "Sub-light return",
+      "books": [
+        "Blindsight"
+      ],
+      "note": "Siri transmits his chronicle across the light-cone while drifting decades home."
+    },
+    {
+      "from": "bicamerals-fall-valerie-hijack",
+      "to": "valerie-portia-earth-coup",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Silent Earth",
+      "shortLabel": "Silent Earth",
+      "books": [
+        "Echopraxia"
+      ],
+      "note": "Valerie's return and Portia's spread silence baseline Earth before Siri arrives."
     }
-  ],
-  "note": "Chronological structure of Firefall (Gregorian Common Era (CE), anchored precisely to the…). Temporal mechanics: Parallel 'sidequel' synchronization: Echopraxia unfolds largely concurrently with the climax of Blindsight (c. 2085–2087 CE) on opposite ends of the Solar System — Earth/Oregon/Solar perihelion (Icarus) versus Big Ben in the Oort Cloud.; Five-year cryogenic hibernation transit: Theseus places its crew…",
-  "sources": [
-    "https://en.wikipedia.org/wiki/Blindsight_(Watts_novel)",
-    "https://en.wikipedia.org/wiki/Echopraxia_(novel)",
-    "https://en.wikipedia.org/wiki/Peter_Watts_(author)",
-    "https://en.wikipedia.org/wiki/Oort_cloud",
-    "https://www.rifters.com/",
-    "https://en.wikipedia.org/wiki/Kuiper_belt"
   ]
 }

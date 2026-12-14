@@ -153,6 +153,7 @@
     MR.lastLabelKey = "";
     MR.lastJourneyKey = "";
     MR.hoveredHit = null;
+    MR.selectedDiagHit = null;
     MR.hoveredRouteIdx = -1;
     MR.lastTooltipKey = "";
     $("tooltip").hidden = true;
@@ -211,6 +212,7 @@
     MR.sharpBox = null;
     MR.rendered.valid = false;
     MR.hoveredHit = null;
+    MR.selectedDiagHit = null;
     MR.hoveredRouteIdx = -1;
     MR.lastTooltipKey = "";
     MR.expandedGroup = null;
@@ -585,7 +587,7 @@
         key: "networks",
         label:
           chart === "genealogy"
-            ? "Bloodlines, unions & paradox arcs"
+            ? "Bloodlines & unions"
             : chart === "timeline"
               ? "Duration spans & temporal arcs"
               : chart === "elevation"
@@ -598,6 +600,26 @@
                       ? "Streets, avenues, rails & canals"
                       : "Roads & trails",
       });
+      if (chart === "genealogy") {
+        const hasOverlayEdges =
+          typeof AtlasGenealogy !== "undefined"
+            ? (geo.edges || []).some((e) => AtlasGenealogy.isOverlayEdge(e)) || (geo.nodes || []).some((n) => n.capsule)
+            : (geo.edges || []).length > 0;
+        if (hasOverlayEdges) {
+          carto.push({
+            key: "genealogyOverlays",
+            label: "Ontological & temporal overlays",
+            subtitle: "Fusions ⊕, possessions ✦, identities ≡ & time loops ∞",
+            subOf: "networks",
+          });
+        }
+        carto.push({
+          key: "edgeLabels",
+          label: "Static edge captions",
+          subtitle: "Show notes at rest (always shown on hover)",
+          subOf: "networks",
+        });
+      }
     }
     if (hasBoundaries) {
       carto.push({
@@ -642,29 +664,37 @@
     if (typo.length) sections.push({ title: "Typography", items: typo });
     if (carto.length) sections.push({ title: "Cartography", items: carto });
     if (hasBooks) {
+      const journeyItems = [
+        {
+          key: "routes",
+          label:
+            chart === "genealogy"
+              ? "Lineage & paradox traces"
+              : chart === "timeline"
+                ? "Character lifelines"
+                : chart === "elevation"
+                  ? "Vertical paths"
+                  : orbital
+                    ? "Orbital arcs"
+                    : chart === "stars"
+                      ? "Starship arcs"
+                      : "Journey paths",
+        },
+        { key: "chevrons", label: "Direction arrows", subOf: "routes" },
+        { key: "badges", label: "Stop badges & leaders", subOf: "routes" },
+        { key: "presenceRings", label: "Area & estimate rings", subOf: "routes" },
+      ];
+      if (chart === "timeline" && (worldObj.books || []).length > 1) {
+        journeyItems.push({
+          key: "focusActiveBooks",
+          label: "Spoiler-safe volume focus",
+          subtitle: "Dim events from unselected volumes",
+        });
+      }
       sections.push({
         title: chart === "genealogy" ? "Lineage traces" : chart === "timeline" ? "Lifelines" : "Journeys",
         hint: MR.routes.length ? "" : "Choose a volume",
-        items: [
-          {
-            key: "routes",
-            label:
-              chart === "genealogy"
-                ? "Lineage & paradox traces"
-                : chart === "timeline"
-                  ? "Character lifelines"
-                  : chart === "elevation"
-                    ? "Vertical paths"
-                    : orbital
-                      ? "Orbital arcs"
-                      : chart === "stars"
-                        ? "Starship arcs"
-                        : "Journey paths",
-          },
-          { key: "chevrons", label: "Direction arrows", subOf: "routes" },
-          { key: "badges", label: "Stop badges & leaders", subOf: "routes" },
-          { key: "presenceRings", label: "Area & estimate rings", subOf: "routes" },
-        ],
+        items: journeyItems,
       });
     }
     return sections;
@@ -679,16 +709,17 @@
     const defaultAllLevels = Boolean(MR.data.geography?.allLevels);
     const allLevelsDiff = hasLevels && Boolean(MR.displayOpts.allLevels) !== defaultAllLevels;
 
-    let offCount = 0;
+    let diffCount = 0;
     for (const k of stdVisibleKeys) {
-      if (!MR.displayOpts[k]) offCount++;
+      const defVal = Object.hasOwn(MR.DEFAULT_DISPLAY, k) ? Boolean(MR.DEFAULT_DISPLAY[k]) : true;
+      if (Boolean(MR.displayOpts[k]) !== defVal) diffCount++;
     }
-    const customized = offCount > 0 || allLevelsDiff;
+    const customized = diffCount > 0 || allLevelsDiff;
 
     const badge = $("layersBadge");
     if (badge) {
       badge.hidden = !customized;
-      badge.textContent = offCount ? `${offCount} off` : allLevelsDiff ? (MR.displayOpts.allLevels ? "All" : "Canon") : "";
+      badge.textContent = diffCount ? `${diffCount} mod` : allLevelsDiff ? (MR.displayOpts.allLevels ? "All" : "Canon") : "";
     }
     const dot = $("layersDot");
     if (dot) dot.hidden = !customized;
@@ -773,6 +804,10 @@
     for (const key of ["chevrons", "badges", "presenceRings"]) {
       const row = $("displayGroups")?.querySelector(`[data-row="${key}"]`);
       if (row) row.classList.toggle("dimmed", !MR.displayOpts.routes);
+    }
+    for (const key of ["genealogyOverlays", "edgeLabels"]) {
+      const row = $("displayGroups")?.querySelector(`[data-row="${key}"]`);
+      if (row) row.classList.toggle("dimmed", !MR.displayOpts.networks);
     }
     const allLevelsInp = $("displayGroups")?.querySelector('input[data-disp="allLevels"]');
     if (allLevelsInp) allLevelsInp.checked = Boolean(MR.displayOpts.allLevels);

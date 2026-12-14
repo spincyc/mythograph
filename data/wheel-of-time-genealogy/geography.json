@@ -1,9 +1,18 @@
 {
   "chart": "genealogy",
   "cartouche": [
-    240,
-    42
+    256,
+    36
   ],
+  "sources": [
+    "https://www.encyclopaedia-wot.org/",
+    "https://wot.fandom.com/wiki/Rand_al%27Thor",
+    "https://wot.fandom.com/wiki/House_Damodred",
+    "https://wot.fandom.com/wiki/House_Mantear",
+    "https://wot.fandom.com/wiki/House_Trakand",
+    "https://wot.fandom.com/wiki/Slayer"
+  ],
+  "note": "Although the Emond's Fielders begin as village commoners, the political and prophetic engine of The Wheel of Time hinges on a remarkably tight, multi-kingdom genealogical knot: Rand al'Thor is simultaneously the reincarnation of Lews Therin Telamon, the biological son of Andor's vanished Daughter-Heir (Tigraine Mantear) and an Aiel Clan Chief (Janduin), the half-brother of Galad Damodred (who is in turn…",
   "houses": [
     {
       "id": "dragon-soul",
@@ -44,58 +53,34 @@
   ],
   "bands": [
     {
-      "id": "gen-1",
-      "label": "Tier 1",
+      "id": "andor-cairhien-rand",
+      "label": "Andor, Cairhien & Two Rivers · Rand's Blood & Adoption",
       "left": 24,
-      "right": 1376,
-      "top": 76,
-      "bottom": 148,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-2",
-      "label": "Tier 2",
-      "left": 24,
-      "right": 1376,
-      "top": 216.4,
-      "bottom": 304.4,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-3",
-      "label": "Tier 3",
-      "left": 24,
-      "right": 1376,
-      "top": 372.8,
-      "bottom": 460.8,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-4",
-      "label": "Tier 4",
-      "left": 24,
-      "right": 1376,
-      "top": 529.2,
-      "bottom": 617.2,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-5",
-      "label": "Tier 5",
-      "left": 24,
-      "right": 1376,
-      "top": 685.6,
-      "bottom": 773.6,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-6",
-      "label": "Tier 6",
-      "left": 24,
-      "right": 1376,
-      "top": 842,
+      "right": 678,
+      "top": 72,
       "bottom": 912,
-      "kind": "generation"
+      "kind": "realm",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "soul-composites",
+      "label": "Soul-Threads & Composites · Dragon & Slayer",
+      "left": 700,
+      "right": 1027,
+      "top": 72,
+      "bottom": 912,
+      "kind": "world",
+      "tint": "#6a3c85"
+    },
+    {
+      "id": "borderlands-seanchan",
+      "label": "Borderlands, Two Rivers & Seanchan",
+      "left": 1049,
+      "right": 1376,
+      "top": 72,
+      "bottom": 912,
+      "kind": "realm",
+      "tint": "#286d8a"
     }
   ],
   "nodes": [
@@ -104,7 +89,6 @@
       "name": "Lews Therin Telamon",
       "kind": "person",
       "house": "dragon-soul",
-      "dates": "Age of Legends",
       "epithet": "The Dragon / Kinslayer",
       "aliases": [
         "Lord of the Morning"
@@ -114,36 +98,30 @@
       "major": true,
       "note": "First Among Servants who sealed the Bore, went mad from the taint, slew his kin, and raised Dragonmount.",
       "at": [
-        347,
-        104
-      ],
-      "w": 140.6,
-      "h": 30
+        795.1,
+        374
+      ]
     },
     {
       "id": "ilyena",
       "name": "Ilyena Therin Moerelle",
       "kind": "person",
       "house": "dragon-soul",
-      "dates": "Age of Legends",
       "epithet": "Sunhair",
       "era": "band-aol",
       "status": "canonical",
       "major": false,
       "note": "Wife of Lews Therin slain in his Breaking-era madness.",
       "at": [
-        503.7,
-        104
-      ],
-      "w": 104.7,
-      "h": 30
+        936.4,
+        374
+      ]
     },
     {
       "id": "moridin",
       "name": "Moridin",
       "kind": "person",
       "house": "dragon-soul",
-      "dates": "Age of Legends–1000 NE",
       "epithet": "Nae'blis",
       "aliases": [
         "Ishamael",
@@ -155,18 +133,15 @@
       "major": true,
       "note": "Soul-reborn Forsaken whose balefire crossed Rand's in Shadar Logoth, enabling their final body swap at Shayol Ghul.",
       "at": [
-        651.6,
-        104
-      ],
-      "w": 123.1,
-      "h": 30
+        863.5,
+        628
+      ]
     },
     {
       "id": "hawkwing",
       "name": "Artur Hawkwing",
       "kind": "person",
       "house": "seanchan-shadow",
-      "dates": "FY 912–FY 994",
       "epithet": "High King",
       "aliases": [
         "Artur Paendrag Tanreall"
@@ -176,11 +151,9 @@
       "major": true,
       "note": "United the Westlands; sent his son Luthair across the Aryth Ocean to found the Seanchan Empire.",
       "at": [
-        1119,
-        260.4
-      ],
-      "w": 98.3,
-      "h": 30
+        1275.7,
+        120
+      ]
     },
     {
       "id": "mordrellen",
@@ -194,11 +167,9 @@
       "major": false,
       "note": "Her death without an heir after Tigraine and Luc vanished triggered the Third War of Andoran Succession.",
       "at": [
-        804.1,
-        104
-      ],
-      "w": 114,
-      "h": 30
+        187.6,
+        120
+      ]
     },
     {
       "id": "dalresin",
@@ -212,11 +183,9 @@
       "major": false,
       "note": "Cairhienin prince; father of Taringail and Moiraine by different wives.",
       "at": [
-        962.1,
-        104
-      ],
-      "w": 134,
-      "h": 30
+        350,
+        120
+      ]
     },
     {
       "id": "laman",
@@ -230,18 +199,15 @@
       "major": false,
       "note": "Cut down Avendoraldera, triggering the Aiel War and his own death at the Shining Walls.",
       "at": [
-        1121.2,
-        104
-      ],
-      "w": 116.2,
-      "h": 30
+        513.5,
+        120
+      ]
     },
     {
       "id": "tigraine",
       "name": "Tigraine Mantear",
       "kind": "person",
       "house": "andor-mantear",
-      "dates": "951–978 NE",
       "epithet": "Daughter-Heir / Shaiel",
       "aliases": [
         "Shaiel"
@@ -251,19 +217,16 @@
       "major": true,
       "note": "Guided by Gitara Moroso's Foretelling into the Aiel Waste; mother of Galad and Rand al'Thor.",
       "at": [
-        804.9,
-        416.8
-      ],
-      "w": 126.5,
-      "h": 30
+        290.6,
+        424.8
+      ]
     },
     {
       "id": "luc",
       "name": "Luc Mantear",
       "kind": "person",
       "house": "andor-mantear",
-      "dates": "c. 953–1000 NE",
-      "epithet": "First Prince of the…",
+      "epithet": "First Prince of the Sword",
       "aliases": [
         "Lord Luc"
       ],
@@ -272,54 +235,45 @@
       "major": true,
       "note": "Tigraine's brother sent into the Blight by Gitara Moroso; fused with Isam Mandragoran to become Slayer.",
       "at": [
-        643.6,
-        416.8
-      ],
-      "w": 128.1,
-      "h": 30
+        794.9,
+        120
+      ]
     },
     {
       "id": "janduin",
       "name": "Janduin",
       "kind": "person",
       "house": "aiel-two-rivers",
-      "dates": "c. 950–979 NE",
-      "epithet": "Clan Chief of the…",
+      "epithet": "Clan Chief of the Taardad Aiel",
       "era": "band-parents",
       "status": "canonical",
       "major": true,
       "note": "Biological father of Rand al'Thor; slain in the Blight by a man resembling Tigraine (Luc/Slayer).",
       "at": [
-        355.2,
-        573.2
-      ],
-      "w": 121.8,
-      "h": 30
+        158.5,
+        424.8
+      ]
     },
     {
       "id": "taringail",
       "name": "Taringail Damodred",
       "kind": "person",
       "house": "cairhien-damodred",
-      "dates": "c. 948–984 NE",
       "epithet": "Prince Consort of Andor",
       "era": "band-parents",
       "status": "canonical",
       "major": true,
       "note": "Half-brother of Moiraine; wed both Tigraine (fathering Galad) and Morgase (fathering Elayne and Gawyn) before Thom Merrilin killed him.",
       "at": [
-        476.3,
-        416.8
-      ],
-      "w": 138.5,
-      "h": 30
+        420.6,
+        424.8
+      ]
     },
     {
       "id": "morgase",
       "name": "Morgase Trakand",
       "kind": "person",
       "house": "andor-mantear",
-      "dates": "955 NE–",
       "epithet": "Queen of Andor",
       "aliases": [
         "Maighdin Dorlain"
@@ -329,19 +283,16 @@
       "major": true,
       "note": "Won the Lion Throne after Mordrellen's death; later wed Tallanvor after abdicating to Elayne.",
       "at": [
-        325.1,
-        416.8
-      ],
-      "w": 95.8,
-      "h": 30
+        551.3,
+        424.8
+      ]
     },
     {
       "id": "moiraine",
       "name": "Moiraine Damodred",
       "kind": "person",
       "house": "cairhien-damodred",
-      "dates": "956 NE–",
-      "epithet": "Aes Sedai of the Blue…",
+      "epithet": "Aes Sedai of the Blue Ajah",
       "aliases": [
         "Lady Alys"
       ],
@@ -350,101 +301,84 @@
       "major": true,
       "note": "Half-sister of Taringail (aunt to Galad, Elayne, and Gawyn); spent twenty years searching for the Dragon Reborn; wed Thom Merrilin.",
       "at": [
-        1119.7,
-        416.8
-      ],
-      "w": 118.2,
-      "h": 30
+        293.3,
+        577.2
+      ]
     },
     {
       "id": "thom",
       "name": "Thom Merrilin",
       "kind": "person",
       "house": "andor-mantear",
-      "dates": "c. 935 NE–",
       "epithet": "Court-Bard & Gleeman",
       "era": "band-parents",
       "status": "canonical",
       "major": true,
       "note": "Former lover of Morgase; assassinated Taringail to protect Morgase; later rescued and wed Moiraine Damodred.",
       "at": [
-        964.4,
-        416.8
-      ],
-      "w": 124.5,
-      "h": 30
+        418.2,
+        577.2
+      ]
     },
     {
       "id": "tam",
       "name": "Tam al'Thor",
       "kind": "person",
       "house": "aiel-two-rivers",
-      "dates": "940 NE–",
-      "epithet": "Blademaster of Emond's…",
+      "epithet": "Blademaster of Emond's Field",
       "era": "band-parents",
       "status": "canonical",
       "major": true,
       "note": "Found infant Rand on Dragonmount during the Battle of the Shining Walls and raised him with Kari.",
       "at": [
-        636.2,
-        260.4
-      ],
-      "w": 124.8,
-      "h": 30
+        289.9,
+        272.4
+      ]
     },
     {
       "id": "kari",
       "name": "Kari al'Thor",
       "kind": "person",
       "house": "aiel-two-rivers",
-      "dates": "c. 945–983 NE",
       "epithet": "Adoptive Mother of Rand",
       "era": "band-parents",
       "status": "canonical",
       "major": false,
       "note": "Caemlyn-born wife of Tam al'Thor who raised Rand in the Two Rivers until her early death.",
       "at": [
-        802.9,
-        260.4
-      ],
-      "w": 140.6,
-      "h": 30
+        420.8,
+        272.4
+      ]
     },
     {
       "id": "akarrin-line",
       "name": "al'Akir Mandragoran",
       "kind": "person",
       "house": "borderlands",
-      "dates": "c. 920–955 NE",
       "epithet": "Last King of Malkier",
       "era": "band-elder",
       "status": "canonical",
       "major": false,
       "note": "Father of Lan; died when Malkier fell to the Shadow, betrayed by his brother Lain's wife Breyan.",
       "at": [
-        971.5,
-        260.4
-      ],
-      "w": 128.6,
-      "h": 30
+        1212.5,
+        310.5
+      ]
     },
     {
       "id": "isam",
       "name": "Isam Mandragoran",
       "kind": "person",
       "house": "borderlands",
-      "dates": "c. 953–1000 NE",
       "epithet": "Lost Heir of Malkier",
       "era": "band-parents",
       "status": "canonical",
       "major": true,
       "note": "First cousin of Lan Mandragoran; carried off by Trollocs as an infant and merged with Luc Mantear into Slayer.",
       "at": [
-        1097.1,
-        573.2
-      ],
-      "w": 129.2,
-      "h": 30
+        929.7,
+        120
+      ]
     },
     {
       "id": "slayer",
@@ -461,19 +395,16 @@
       "major": true,
       "note": "Two-souled composite created in the Blight from Luc Mantear and Isam Mandragoran; slain by Perrin Aybara in Tel'aran'rhiod.",
       "at": [
-        952.3,
-        729.6
-      ],
-      "w": 145,
-      "h": 30
+        863.6,
+        882
+      ]
     },
     {
       "id": "rand",
       "name": "Rand al'Thor",
       "kind": "person",
       "house": "aiel-two-rivers",
-      "dates": "978 NE–",
-      "epithet": "The Dragon Reborn /…",
+      "epithet": "The Dragon Reborn",
       "aliases": [
         "Coramoor",
         "He Who Comes With the Dawn"
@@ -483,19 +414,16 @@
       "major": true,
       "note": "Reincarnation of Lews Therin; unites Andoran royal and Aiel blood; survives Tarmon Gai'don in Moridin's body.",
       "at": [
-        340.2,
+        209.8,
         729.6
-      ],
-      "w": 114.6,
-      "h": 30
+      ]
     },
     {
       "id": "galad",
       "name": "Galad Damodred",
       "kind": "person",
       "house": "cairhien-damodred",
-      "dates": "970 NE–",
-      "epithet": "Lord Captain Commander…",
+      "epithet": "Lord Captain Commander of the Children",
       "aliases": [
         "Galadedrid Damodred"
       ],
@@ -504,54 +432,45 @@
       "major": true,
       "note": "Maternal half-brother of Rand (via Tigraine) and paternal half-brother of Elayne & Gawyn (via Taringail).",
       "at": [
-        782.4,
+        458.9,
         729.6
-      ],
-      "w": 126.8,
-      "h": 30
+      ]
     },
     {
       "id": "elayne",
       "name": "Elayne Trakand",
       "kind": "person",
       "house": "andor-mantear",
-      "dates": "981 NE–",
-      "epithet": "Queen of Andor &…",
+      "epithet": "Queen of Andor & Cairhien",
       "era": "band-protags",
       "status": "canonical",
       "major": true,
       "note": "Daughter of Morgase & Taringail; shares half-brother Galad with Rand; carries Rand's unborn twins.",
       "at": [
-        196.6,
+        91.8,
         729.6
-      ],
-      "w": 104.6,
-      "h": 30
+      ]
     },
     {
       "id": "gawyn",
       "name": "Gawyn Trakand",
       "kind": "person",
       "house": "andor-mantear",
-      "dates": "979–1000 NE",
-      "epithet": "First Prince of the…",
+      "epithet": "First Prince of the Sword",
       "era": "band-protags",
       "status": "canonical",
       "major": true,
       "note": "Son of Morgase & Taringail; Warder and husband of Egwene al'Vere; died fighting Demandred.",
       "at": [
-        491.7,
+        612.9,
         729.6
-      ],
-      "w": 120.4,
-      "h": 30
+      ]
     },
     {
       "id": "egwene",
       "name": "Egwene al'Vere",
       "kind": "person",
       "house": "aiel-two-rivers",
-      "dates": "981–1000 NE",
       "epithet": "Amyrlin Seat",
       "aliases": [
         "Flame of Tar Valon"
@@ -561,58 +480,31 @@
       "major": true,
       "note": "Reunited the White Tower; discovered the Flame of Tar Valon counter-weave to balefire, sacrificing herself at Merrilor.",
       "at": [
-        635.4,
-        729.6
-      ],
-      "w": 99.1,
-      "h": 30
+        1149.6,
+        120
+      ]
     },
     {
       "id": "aviendha",
       "name": "Aviendha",
       "kind": "person",
       "house": "aiel-two-rivers",
-      "dates": "979 NE–",
       "epithet": "Aiel Wise One",
       "era": "band-protags",
       "status": "canonical",
       "major": true,
       "note": "First-sister to Elayne; bonded to Rand; foresees bearing his quadruplets who reshape Aiel destiny.",
       "at": [
-        1104.8,
+        315,
         729.6
-      ],
-      "w": 92,
-      "h": 30
-    },
-    {
-      "id": "min",
-      "name": "Min Farshaw",
-      "kind": "person",
-      "house": "aiel-two-rivers",
-      "dates": "975 NE–",
-      "epithet": "Doomseer & Truthspeaker",
-      "aliases": [
-        "Elmindreda Farshaw"
-      ],
-      "era": "band-protags",
-      "status": "canonical",
-      "major": true,
-      "note": "Reader of Pattern auras; bonded to Rand; becomes Truthspeaker to Empress Fortuona.",
-      "at": [
-        1248.3,
-        729.6
-      ],
-      "w": 126.9,
-      "h": 30
+      ]
     },
     {
       "id": "lan",
       "name": "Lan Mandragoran",
       "kind": "person",
       "house": "borderlands",
-      "dates": "953 NE–",
-      "epithet": "Uncrowned King of…",
+      "epithet": "Uncrowned King of Malkier",
       "aliases": [
         "al'Lan Mandragoran",
         "Aan'allein"
@@ -622,19 +514,16 @@
       "major": true,
       "note": "Moiraine's longtime Warder; wed Nynaeve al'Meara and slew Demandred at the Last Battle.",
       "at": [
-        944,
-        573.2
-      ],
-      "w": 109,
-      "h": 30
+        1148.5,
+        882
+      ]
     },
     {
       "id": "nynaeve",
       "name": "Nynaeve al'Meara",
       "kind": "person",
       "house": "aiel-two-rivers",
-      "dates": "974 NE–",
-      "epithet": "Queen of Malkier &…",
+      "epithet": "Queen of Malkier",
       "aliases": [
         "Wisdom of Emond's Field"
       ],
@@ -643,19 +532,16 @@
       "major": true,
       "note": "Healed stilling/gentling and helped Rand cleanse saidin; married Lan Mandragoran.",
       "at": [
-        800.1,
-        573.2
-      ],
-      "w": 110.8,
-      "h": 30
+        1277.3,
+        882
+      ]
     },
     {
       "id": "perrin",
       "name": "Perrin Aybara",
       "kind": "person",
       "house": "aiel-two-rivers",
-      "dates": "978 NE–",
-      "epithet": "Wolfbrother & Lord of…",
+      "epithet": "Wolfbrother",
       "aliases": [
         "Young Bull",
         "Goldeneyes"
@@ -665,18 +551,15 @@
       "major": true,
       "note": "Ta'veren blacksmith; wed Faile Bashere and slew Slayer at Shayol Ghul.",
       "at": [
-        346.2,
-        260.4
-      ],
-      "w": 116.5,
-      "h": 30
+        1157.1,
+        501
+      ]
     },
     {
       "id": "faile",
       "name": "Faile Bashere",
       "kind": "person",
       "house": "borderlands",
-      "dates": "981 NE–",
       "epithet": "Queen of Saldaea",
       "aliases": [
         "Zarine ni Bashere t'Aybara"
@@ -686,18 +569,15 @@
       "major": true,
       "note": "Daughter of Great Captain Davram Bashere; inherits the Saldaean throne after Tarmon Gai'don.",
       "at": [
-        489.1,
-        260.4
-      ],
-      "w": 101.4,
-      "h": 30
+        1266.9,
+        501
+      ]
     },
     {
       "id": "mat",
       "name": "Mat Cauthon",
       "kind": "person",
       "house": "aiel-two-rivers",
-      "dates": "978 NE–",
       "epithet": "Prince of the Ravens",
       "aliases": [
         "Gambler",
@@ -708,19 +588,16 @@
       "major": true,
       "note": "Ta'veren general bearing memories of ancient commanders via the Eelfinn; weds Tuon.",
       "at": [
-        506.1,
-        573.2
-      ],
-      "w": 112,
-      "h": 30
+        1141.1,
+        691.5
+      ]
     },
     {
       "id": "tuon",
       "name": "Tuon",
       "kind": "person",
       "house": "seanchan-shadow",
-      "dates": "980 NE–",
-      "epithet": "Empress Fortuona of…",
+      "epithet": "Empress Fortuona of Seanchan",
       "aliases": [
         "Fortuona Athaem Devi…"
       ],
@@ -729,18 +606,16 @@
       "major": true,
       "note": "Direct descendant of Artur Hawkwing; Daughter of the Nine Moons wed to Mat Cauthon.",
       "at": [
-        653.4,
-        573.2
-      ],
-      "w": 114.6,
-      "h": 30
+        1268.4,
+        691.5
+      ]
     },
     {
       "id": "rand-heirs",
-      "name": "Elayne's Twins & Aviendha's…",
+      "name": "Elayne's Twins",
       "kind": "lineage",
       "house": "andor-mantear",
-      "dates": "1001 NE–",
+      "dates": "1001 NE",
       "epithet": "Children of the Dragon",
       "aliases": [
         "Padra",
@@ -753,11 +628,9 @@
       "major": false,
       "note": "Foreseen by Min and Aviendha's Rhuidean glass-column visions (whose tragic timeline Aviendha alters via the Dragon's Peace).",
       "at": [
-        728,
-        886
-      ],
-      "w": 136.3,
-      "h": 30
+        351,
+        882
+      ]
     }
   ],
   "unions": [
@@ -767,8 +640,8 @@
         "ilyena"
       ],
       "at": [
-        425.4,
-        104
+        868,
+        374
       ],
       "kind": "marriage",
       "certainty": "canonical",
@@ -781,16 +654,13 @@
         "tigraine"
       ],
       "at": [
-        640.6,
-        416.8
+        352.4,
+        424.8
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "968–972 NE",
-      "label": "Andor–Cairhien…",
-      "children": [
-        "galad"
-      ]
+      "label": "Andor–Cairhien"
     },
     {
       "partners": [
@@ -798,16 +668,17 @@
         "janduin"
       ],
       "at": [
-        580.1,
-        495
+        228.7,
+        424.8
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "973–978 NE",
-      "label": "Aiel marriage (Shaiel…",
+      "label": "Aiel marriage",
       "children": [
         "rand"
-      ]
+      ],
+      "busY": 568.2
     },
     {
       "partners": [
@@ -815,17 +686,17 @@
         "morgase"
       ],
       "at": [
-        400.7,
-        416.8
+        488.8,
+        424.8
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "976–984 NE",
-      "label": "Second Andor–Cairhien…",
+      "label": "Second Andor–Cairhien",
       "children": [
-        "elayne",
         "gawyn"
-      ]
+      ],
+      "busY": 568.2
     },
     {
       "partners": [
@@ -833,13 +704,13 @@
         "kari"
       ],
       "at": [
-        719.6,
-        260.4
+        359.6,
+        272.4
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "c. 965–983 NE",
-      "label": "Two Rivers adoptive…"
+      "label": "Two Rivers adoptive"
     },
     {
       "partners": [
@@ -847,13 +718,13 @@
         "thom"
       ],
       "at": [
-        1042.1,
-        416.8
+        360.4,
+        577.2
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "1000 NE–",
-      "label": "Post-Tower of Ghenjei…"
+      "label": "Post-Tower of Ghenjei"
     },
     {
       "partners": [
@@ -861,16 +732,17 @@
         "elayne"
       ],
       "at": [
-        268.4,
+        156.6,
         729.6
       ],
       "kind": "liaison",
       "certainty": "canonical",
       "dates": "1000 NE–",
-      "label": "Warder-bonded triad…",
+      "label": "Warder-bonded triad",
       "children": [
         "rand-heirs"
-      ]
+      ],
+      "busY": 797.3
     },
     {
       "partners": [
@@ -878,44 +750,17 @@
         "aviendha"
       ],
       "at": [
-        722.5,
+        263,
         729.6
       ],
       "kind": "liaison",
       "certainty": "canonical",
       "dates": "999 NE–",
-      "label": "Warder-bonded triad…",
+      "label": "Warder-bonded triad",
       "children": [
         "rand-heirs"
-      ]
-    },
-    {
-      "partners": [
-        "rand",
-        "min"
       ],
-      "at": [
-        794.3,
-        729.6
-      ],
-      "kind": "liaison",
-      "certainty": "canonical",
-      "dates": "999 NE–",
-      "label": "Warder-bonded triad"
-    },
-    {
-      "partners": [
-        "gawyn",
-        "egwene"
-      ],
-      "at": [
-        563.6,
-        729.6
-      ],
-      "kind": "marriage",
-      "certainty": "canonical",
-      "dates": "1000 NE",
-      "label": "Amyrlin & First Prince"
+      "busY": 790.3
     },
     {
       "partners": [
@@ -923,8 +768,8 @@
         "nynaeve"
       ],
       "at": [
-        872.1,
-        573.2
+        1213.3,
+        882
       ],
       "kind": "marriage",
       "certainty": "canonical",
@@ -937,8 +782,8 @@
         "faile"
       ],
       "at": [
-        417.7,
-        260.4
+        1211.4,
+        501
       ],
       "kind": "marriage",
       "certainty": "canonical",
@@ -951,8 +796,8 @@
         "tuon"
       ],
       "at": [
-        579.8,
-        573.2
+        1197,
+        691.5
       ],
       "kind": "marriage",
       "certainty": "canonical",
@@ -968,7 +813,16 @@
       "certainty": "canonical",
       "label": "Dragon soul spun out again",
       "note": "Rand integrates Lews Therin's memories atop Dragonmount (Veins of Gold).",
-      "curve": 84
+      "via": [
+        [
+          795.1,
+          709
+        ],
+        [
+          209.8,
+          709
+        ]
+      ]
     },
     {
       "from": "rand",
@@ -977,7 +831,16 @@
       "certainty": "canonical",
       "label": "Shayol Ghul body swap",
       "note": "Linked by crossed balefire; Rand's soul claims Moridin's healthy body while Moridin dies in Rand's.",
-      "curve": -84
+      "via": [
+        [
+          209.8,
+          703
+        ],
+        [
+          863.5,
+          703
+        ]
+      ]
     },
     {
       "from": "mordrellen",
@@ -985,7 +848,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "mother",
-      "note": "Daughter-Heir of Andor."
+      "note": "Daughter-Heir of Andor.",
+      "curve": 38
     },
     {
       "from": "mordrellen",
@@ -993,7 +857,17 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "mother",
-      "note": "First Prince of the Sword."
+      "note": "First Prince of the Sword.",
+      "via": [
+        [
+          187.6,
+          94
+        ],
+        [
+          794.9,
+          94
+        ]
+      ]
     },
     {
       "from": "dalresin",
@@ -1001,7 +875,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father (1st wife)",
-      "note": "House Damodred heir."
+      "note": "House Damodred heir.",
+      "curve": 38
     },
     {
       "from": "dalresin",
@@ -1009,7 +884,25 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father (2nd wife)",
-      "note": "Makes Moiraine half-sister to Taringail."
+      "note": "Makes Moiraine half-sister to Taringail.",
+      "via": [
+        [
+          350,
+          148
+        ],
+        [
+          488.8,
+          148
+        ],
+        [
+          488.8,
+          548.2
+        ],
+        [
+          293.3,
+          548.2
+        ]
+      ]
     },
     {
       "from": "laman",
@@ -1017,23 +910,25 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "paternal uncle",
-      "note": "Laman and Dalresin were brothers."
-    },
-    {
-      "from": "tigraine",
-      "to": "rand",
-      "kind": "secret-parent",
-      "certainty": "canonical",
-      "label": "biological mother (as…",
-      "note": "Died giving birth on Dragonmount in 978 NE."
-    },
-    {
-      "from": "janduin",
-      "to": "rand",
-      "kind": "secret-parent",
-      "certainty": "canonical",
-      "label": "biological father",
-      "note": "Aiel blood explains Rand's height and gray eyes."
+      "note": "Laman and Dalresin were brothers.",
+      "via": [
+        [
+          513.5,
+          148
+        ],
+        [
+          482.8,
+          148
+        ],
+        [
+          482.8,
+          548.2
+        ],
+        [
+          293.3,
+          548.2
+        ]
+      ]
     },
     {
       "from": "tam",
@@ -1041,7 +936,25 @@
       "kind": "adoptive",
       "certainty": "canonical",
       "label": "adoptive father",
-      "note": "Found Rand on Dragonmount and raised him in Emond's Field."
+      "note": "Found Rand on Dragonmount and raised him in Emond's Field.",
+      "via": [
+        [
+          289.9,
+          301.4
+        ],
+        [
+          228.8,
+          301.4
+        ],
+        [
+          228.8,
+          700.6
+        ],
+        [
+          209.8,
+          700.6
+        ]
+      ]
     },
     {
       "from": "kari",
@@ -1049,7 +962,25 @@
       "kind": "adoptive",
       "certainty": "canonical",
       "label": "adoptive mother",
-      "note": "Loved Rand as her own son."
+      "note": "Loved Rand as her own son.",
+      "via": [
+        [
+          420.8,
+          300.4
+        ],
+        [
+          494.8,
+          300.4
+        ],
+        [
+          494.8,
+          700.6
+        ],
+        [
+          209.8,
+          700.6
+        ]
+      ]
     },
     {
       "from": "akarrin-line",
@@ -1057,15 +988,35 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Last King of Malkier."
+      "note": "Last King of Malkier.",
+      "via": [
+        [
+          1057,
+          310.5
+        ],
+        [
+          1057,
+          882
+        ]
+      ]
     },
     {
       "from": "akarrin-line",
       "to": "isam",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "uncle (son of brother…",
-      "note": "Isam is Lan's first cousin."
+      "label": "uncle",
+      "note": "Isam is Lan's first cousin.",
+      "via": [
+        [
+          1019,
+          310.5
+        ],
+        [
+          1019,
+          120
+        ]
+      ]
     },
     {
       "from": "luc",
@@ -1074,7 +1025,24 @@
       "certainty": "canonical",
       "label": "fused soul (Andoran half)",
       "note": "Merged with Isam by the Dark One in the Blight.",
-      "curve": -70.3
+      "via": [
+        [
+          794.9,
+          149
+        ],
+        [
+          1019,
+          149
+        ],
+        [
+          1019,
+          853
+        ],
+        [
+          863.6,
+          853
+        ]
+      ]
     },
     {
       "from": "isam",
@@ -1083,48 +1051,76 @@
       "certainty": "canonical",
       "label": "fused soul (Malkieri half)",
       "note": "Merged with Luc; governs Tel'aran'rhiod hunting.",
-      "curve": 34.1
+      "via": [
+        [
+          1019,
+          120
+        ],
+        [
+          1019,
+          882
+        ]
+      ]
     },
     {
       "from": "hawkwing",
       "to": "tuon",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "distant ancestor (via…",
-      "note": "Seanchan imperial descent across ~1,000 years."
+      "label": "distant ancestor",
+      "note": "Seanchan imperial descent across ~1,000 years.",
+      "via": [
+        [
+          1368,
+          120
+        ],
+        [
+          1368,
+          691.5
+        ]
+      ]
     },
     {
-      "from": "moiraine",
-      "to": "rand",
-      "kind": "mentorship",
+      "from": "taringail",
+      "to": "galad",
+      "kind": "parent",
       "certainty": "canonical",
-      "label": "Aes Sedai guide",
-      "note": "Led Rand out of Emond's Field and shaped his early kingship."
+      "label": "Andor–Cairhien",
+      "curve": -56
     },
     {
-      "from": "rand",
-      "to": "rand-heirs",
+      "from": "taringail",
+      "to": "elayne",
       "kind": "parent",
-      "certainty": "inferred",
-      "label": "father (foreseen)",
-      "note": "Elayne is canonically pregnant with twins; Aviendha's quadruplets are foreseen in Rhuidean."
+      "certainty": "canonical",
+      "label": "Second Andor–Cairhien",
+      "via": [
+        [
+          420.6,
+          471
+        ],
+        [
+          91.8,
+          471
+        ]
+      ]
     },
     {
-      "from": "aviendha",
-      "to": "rand-heirs",
-      "kind": "parent",
-      "certainty": "inferred",
-      "label": "mother of quadruplets…",
-      "note": "Seen in Rhuidean glass columns."
+      "from": "gawyn",
+      "to": "egwene",
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Amyrlin & First Prince",
+      "via": [
+        [
+          1019,
+          729.6
+        ],
+        [
+          1019,
+          120
+        ]
+      ]
     }
-  ],
-  "note": "Although the Emond's Fielders begin as village commoners, the political and prophetic engine of The Wheel of Time hinges on a remarkably tight, multi-kingdom genealogical knot: Rand al'Thor is simultaneously the reincarnation of Lews Therin Telamon, the biological son of Andor's vanished Daughter-Heir (Tigraine Mantear) and an Aiel Clan Chief (Janduin), the half-brother of Galad Damodred (who is in turn…",
-  "sources": [
-    "https://www.encyclopaedia-wot.org/",
-    "https://wot.fandom.com/wiki/Rand_al%27Thor",
-    "https://wot.fandom.com/wiki/House_Damodred",
-    "https://wot.fandom.com/wiki/House_Mantear",
-    "https://wot.fandom.com/wiki/House_Trakand",
-    "https://wot.fandom.com/wiki/Slayer"
   ]
 }

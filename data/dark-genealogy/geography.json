@@ -1,136 +1,1299 @@
 {
   "chart": "genealogy",
-  "cartouche": [210, 48],
+  "cartouche": [
+    210,
+    48
+  ],
   "houses": [
-    { "id": "doppler", "name": "Doppler", "color": "#286d8a" },
-    { "id": "tiedemann", "name": "Tiedemann", "color": "#2b7a57" },
-    { "id": "nielsen", "name": "Nielsen", "color": "#9c3543" },
-    { "id": "kahnwald", "name": "Kahnwald", "color": "#6a3d8a" },
-    { "id": "origin", "name": "The Origin / Knot", "color": "#c22538" },
-    { "id": "eva", "name": "Eva's World (B)", "color": "#7b4397" },
-    { "id": "tannhaus", "name": "Tannhaus / Origin World", "color": "#a37a2b" }
+    {
+      "id": "doppler",
+      "name": "Doppler",
+      "color": "#286d8a"
+    },
+    {
+      "id": "tiedemann",
+      "name": "Tiedemann",
+      "color": "#2b7a57"
+    },
+    {
+      "id": "nielsen",
+      "name": "Nielsen",
+      "color": "#9c3543"
+    },
+    {
+      "id": "kahnwald",
+      "name": "Kahnwald",
+      "color": "#6a3d8a"
+    },
+    {
+      "id": "origin",
+      "name": "The Origin / Knot",
+      "color": "#c22538"
+    },
+    {
+      "id": "eva",
+      "name": "Eva's World (B)",
+      "color": "#7b4397"
+    },
+    {
+      "id": "tannhaus",
+      "name": "Tannhaus / Origin World",
+      "color": "#a37a2b"
+    }
   ],
   "bands": [
-    { "id": "worldA", "label": "Adam's World (World A) · The Closed Four-Family Knot", "left": 24, "right": 1030, "top": 88, "bottom": 788, "kind": "world" },
-    { "id": "worldB", "label": "Eva's World (World B) · Mirror Nexus", "left": 1048, "right": 1376, "top": 88, "bottom": 470, "kind": "world", "tint": "#7b4397" },
-    { "id": "worldO", "label": "Origin World · Tannhaus Lineage", "left": 1048, "right": 1376, "top": 486, "bottom": 904, "kind": "world", "tint": "#2b7a57" },
-    { "id": "survivors", "label": "Origin World · Non-Knot Survivors (2019 Dinner)", "left": 24, "right": 1030, "top": 802, "bottom": 904, "kind": "era", "tint": "#2b7a57" }
+    {
+      "id": "worldA",
+      "label": "Adam's World (World A) · The Closed Four-Family Knot",
+      "left": 24,
+      "right": 1030,
+      "top": 88,
+      "bottom": 788,
+      "kind": "world"
+    },
+    {
+      "id": "worldB",
+      "label": "Eva's World (World B) · Mirror Nexus",
+      "left": 1048,
+      "right": 1376,
+      "top": 88,
+      "bottom": 470,
+      "kind": "world",
+      "tint": "#7b4397"
+    },
+    {
+      "id": "worldO",
+      "label": "Origin World · Tannhaus Lineage",
+      "left": 1048,
+      "right": 1376,
+      "top": 486,
+      "bottom": 904,
+      "kind": "world",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "survivors",
+      "label": "Origin World · Non-Knot Survivors (2019 Dinner)",
+      "left": 24,
+      "right": 1030,
+      "top": 802,
+      "bottom": 904,
+      "kind": "era",
+      "tint": "#2b7a57"
+    }
   ],
   "nodes": [
-    { "id": "anatol", "name": "Anatol Veliev", "at": [88, 148], "house": "doppler", "dates": "fl. 1943–44", "w": 102, "note": "Identified in official Netflix archives as Helge Doppler's biological father following a wartime assault on Greta." },
-    { "id": "greta", "name": "Greta Doppler", "at": [204, 148], "house": "doppler", "dates": "1917–1970s", "w": 106, "note": "Wife of Bernd Doppler; mother of Helge, whom she doubted was Bernd's son." },
-    { "id": "bernd", "name": "Bernd Doppler", "at": [328, 148], "house": "doppler", "dates": "1913–1987", "major": true, "w": 112, "note": "Founder and first director of Winden Nuclear Power Plant; raised Helge and secretly fathered Regina Tiedemann with Claudia." },
-    { "id": "egon", "name": "Egon Tiedemann", "at": [464, 148], "house": "tiedemann", "dates": "1922–1987", "major": true, "w": 118, "note": "Winden police detective; father of Claudia with Doris, and father of Silja with time-traveling Hannah Kahnwald in 1954." },
-    { "id": "doris", "name": "Doris Tiedemann", "at": [598, 148], "house": "tiedemann", "dates": "1925–1970s", "w": 116, "note": "Wife of Egon Tiedemann; mother of Claudia; brief romance with Agnes Nielsen in 1953–54." },
-    { "id": "daniel", "name": "Daniel Kahnwald", "at": [732, 148], "house": "kahnwald", "dates": "1910s–1970s", "w": 116, "note": "Winden Chief of Police in 1953; father of Ines Kahnwald." },
-    { "id": "sebastian", "name": "Sebastian Krüger", "at": [858, 148], "house": "kahnwald", "dates": "1940s–1990s", "w": 112, "note": "Owner of Winden laundry service; father of Hannah Krüger (Kahnwald)." },
-    { "id": "albers", "name": "Hermann & Helene", "at": [972, 148], "house": "nielsen", "dates": "Albers", "w": 104, "note": "Hermann and Helene Albers, parents of Katharina; Helene fatally strikes time-traveling adult Katharina in 1987." },
-
-    { "id": "helge", "name": "Helge Doppler", "at": [174, 266], "house": "doppler", "dates": "1944–1986", "major": true, "w": 112, "note": "Biological son of Anatol Veliev and Greta, raised by Bernd; scarred by Ulrich in 1953 and recruited by Noah." },
-    { "id": "ulla", "name": "Ulla Obendorf", "at": [298, 266], "house": "doppler", "dates": "1940s–", "w": 106, "note": "Mother of Peter Doppler with Helge Doppler per official Winden genealogical records." },
-    { "id": "claudia", "name": "Claudia Tiedemann", "at": [460, 266], "house": "tiedemann", "dates": "1942–1954", "epithet": "White Devil", "major": true, "w": 134, "note": "First female plant director; uncovers the third Origin World after realizing Regina is not bound to the Knot." },
-    { "id": "silja", "name": "Silja Tiedemann", "at": [612, 266], "house": "tiedemann", "dates": "1988–1910", "status": "erased", "major": true, "w": 120, "note": "Daughter of Hannah Kahnwald and Egon Tiedemann (conceived 1954); raised in post-apocalyptic Winden, sent to 1890, marries Bartosz, and dies giving birth to Agnes." },
-    { "id": "bartosz", "name": "Bartosz Tiedemann", "at": [750, 266], "house": "tiedemann", "dates": "2003–1921", "status": "erased", "w": 128, "note": "Son of Regina and Aleksander; stranded in 1888 with the Stranger, marries Silja, fathers Noah and Agnes, and is killed by his own son Noah in 1921." },
-    { "id": "ines", "name": "Ines Kahnwald", "at": [886, 266], "house": "kahnwald", "dates": "1940–2020s", "w": 114, "note": "Hospital nurse who adopts time-displaced Mikkel Nielsen in November 1986 and raises him as Michael Kahnwald." },
-
-    { "id": "peter", "name": "Peter Doppler", "at": [152, 388], "house": "doppler", "dates": "1970–2020", "w": 110, "note": "Therapist, son of Helge Doppler; marries Charlotte in the Knot worlds, and pairs with Bernadette Wöller in the Origin World." },
-    { "id": "regina", "name": "Regina Tiedemann", "at": [316, 388], "house": "tiedemann", "dates": "1971–2020", "major": true, "w": 124, "note": "Hotelier; long believed to be Tronte Nielsen's daughter, but confirmed as Bernd Doppler's child with Claudia — allowing her to survive cancer-free in the Origin World." },
-    { "id": "aleksander", "name": "Aleksander Tiedemann", "at": [464, 388], "house": "tiedemann", "dates": "1966–2020", "aliases": ["Boris Niewald"], "w": 138, "note": "Fugitive Boris Niewald who assumes Aleksander Köhler's identity in 1986, marries Regina, and directs the nuclear plant." },
-    { "id": "noah", "name": "Noah (Hanno Tauber)", "at": [622, 388], "house": "tiedemann", "dates": "1904–1921", "status": "erased", "major": true, "w": 134, "note": "Son of Bartosz and Silja; Sic Mundus priest who falls in love with Elisabeth Doppler after the 2020 Apocalypse and fathers Charlotte." },
-    { "id": "agnes", "name": "Agnes Nielsen", "at": [772, 388], "house": "nielsen", "dates": "1910–1954+", "status": "erased", "major": true, "w": 116, "note": "Daughter of Bartosz and Silja, sister of Noah; conceives Tronte Nielsen with The Unknown and kills her brother Noah in 1921." },
-    { "id": "unknown", "name": "The Unknown (Origin)", "at": [934, 388], "house": "origin", "kind": "paradox", "dates": "Child · Adult · Elder", "status": "erased", "major": true, "w": 146, "note": "Nameless cleft-lipped son of Jonas (World A) and Alt-Martha (World B); genetic anchor of both worlds who fathers Tronte Nielsen in each reality." },
-
-    { "id": "charlotte", "name": "Charlotte Doppler", "at": [134, 518], "house": "doppler", "kind": "paradox", "dates": "1971–2020+", "status": "erased", "major": true, "w": 130, "note": "Winden Chief of Police raised by H.G. Tannhaus; forms a pure closed bootstrap paradox as both mother and daughter of Elisabeth Doppler." },
-    { "id": "elisabeth", "name": "Elisabeth Doppler", "at": [306, 518], "house": "doppler", "kind": "paradox", "dates": "2011–2053", "status": "erased", "major": true, "w": 130, "note": "Deaf daughter of Charlotte and Peter; survives the Apocalypse, leads 2053 Winden, and bears infant Charlotte with Noah." },
-    { "id": "franziska", "name": "Franziska Doppler", "at": [448, 518], "house": "doppler", "dates": "2003–1921+", "status": "erased", "w": 118, "note": "Elder daughter of Charlotte and Peter; joins Magnus in 1888 and serves Sic Mundus into 1921 and 2053." },
-    { "id": "jana", "name": "Jana Nielsen", "at": [580, 518], "house": "nielsen", "dates": "1942–2020", "w": 106, "note": "Wife of Tronte Nielsen; mother of Ulrich and Mads." },
-    { "id": "tronte", "name": "Tronte Nielsen", "at": [712, 518], "house": "nielsen", "dates": "1941–2053", "status": "erased", "major": true, "w": 116, "note": "Son of Agnes Nielsen and The Unknown; falsely believed to be Regina's father; mercy-kills Regina in 2020 at Claudia's request." },
-    { "id": "michael", "name": "Michael Kahnwald", "at": [848, 518], "house": "kahnwald", "kind": "paradox", "dates": "2008/1975–2019", "aliases": ["Mikkel Nielsen"], "status": "erased", "major": true, "w": 126, "note": "Adult identity of Mikkel Nielsen after being trapped in 1986; marries Hannah, fathers Jonas, and dies by suicide on June 21, 2019 to preserve the loop." },
-    { "id": "hannah", "name": "Hannah Kahnwald", "at": [972, 518], "house": "kahnwald", "dates": "1972–1911", "aliases": ["Hannah Krüger"], "major": true, "w": 112, "note": "Daughter of Sebastian Krüger; bears Jonas with Michael and Silja with 1954 Egon; killed by Adam in 1911, yet survives in the Origin World." },
-
-    { "id": "mads", "name": "Mads Nielsen", "at": [472, 646], "house": "nielsen", "dates": "1974–1986", "status": "erased", "w": 104, "note": "Younger brother of Ulrich; abducted by Helge in 1986 and killed by the bunker chair prototype, his body arriving in 2019." },
-    { "id": "ulrich", "name": "Ulrich Nielsen", "at": [602, 646], "house": "nielsen", "dates": "1971–1987+", "status": "erased", "major": true, "w": 116, "note": "Police officer who travels to 1953 trying to save Mikkel, attacks child Helge, and spends 34 years locked in Winden Psychiatric Hospital." },
-    { "id": "katharina", "name": "Katharina Albers", "at": [734, 646], "house": "nielsen", "dates": "1971–1987", "major": true, "w": 118, "note": "School principal; travels to 1987 to free Ulrich and is killed by her own mother Helene; survives unmarried in the Origin World." },
-    { "id": "jonas", "name": "Jonas Kahnwald", "at": [892, 646], "house": "kahnwald", "kind": "paradox", "dates": "2003–2020", "aliases": ["The Stranger"], "status": "erased", "major": true, "w": 128, "note": "Son of Michael (Mikkel) and Hannah; quantum-splits at the 2020 Apocalypse into a branch killed in Eva's world and a branch who becomes Adam." },
-
-    { "id": "magnus", "name": "Magnus Nielsen", "at": [518, 746], "house": "nielsen", "dates": "2001–1921+", "status": "erased", "w": 114, "note": "Eldest child of Ulrich and Katharina; becomes a senior Sic Mundus lieutenant alongside Franziska." },
-    { "id": "martha", "name": "Martha Nielsen", "at": [650, 746], "house": "nielsen", "dates": "2003–2020", "status": "erased", "major": true, "w": 116, "note": "World A Martha; Jonas's aunt and love; shot by Adam on June 27, 2020 to ensure Jonas's transformation into Adam." },
-    { "id": "mikkel", "name": "Mikkel Nielsen", "at": [786, 746], "house": "nielsen", "kind": "paradox", "dates": "2008–1986+", "status": "erased", "major": true, "w": 122, "note": "Youngest child of Ulrich and Katharina; led through the cave passage on Nov 4, 2019 to 1986, becoming Michael Kahnwald and fathering Jonas." },
-    { "id": "adam", "name": "Adam (Old Jonas)", "at": [946, 746], "house": "origin", "kind": "paradox", "dates": "1888–2053", "status": "erased", "major": true, "w": 128, "note": "Scarred elder Jonas; founder of Sic Mundus who believes destroying the Origin child ends the Knot until Claudia reveals the third world." },
-
-    { "id": "alt-ulrich", "name": "Alt-Ulrich & Katharina", "at": [1138, 154], "house": "eva", "world": "Eva's World", "dates": "World B", "status": "erased", "w": 140, "note": "Mirror-world parents of Alt-Martha, Alt-Magnus, and Alt-Mikkel; Ulrich cheats with Hannah and Charlotte." },
-    { "id": "alt-martha", "name": "Alt-Martha Nielsen", "at": [1140, 272], "house": "eva", "kind": "paradox", "world": "Eva's World", "dates": "2003–2053", "status": "erased", "major": true, "w": 140, "note": "World B counterpart of Martha; quantum-splits during World A's Apocalypse, conceives The Unknown with Jonas, and ultimately enters the Origin World." },
-    { "id": "eva", "name": "Eva (Old Alt-Martha)", "at": [1296, 272], "house": "eva", "kind": "paradox", "world": "Eva's World", "dates": "Erit Lux", "status": "erased", "major": true, "w": 134, "note": "Elder Alt-Martha; leads Erit Lux to preserve the Knot and keep her son The Unknown alive across cycles." },
-    { "id": "alt-claudia", "name": "Alt-Claudia Tiedemann", "at": [1214, 404], "house": "eva", "world": "Eva's World", "dates": "Erit Lux", "w": 144, "note": "World B Claudia; serves Eva until Prime Claudia kills and impersonates her to decipher the Knot." },
-
-    { "id": "heinrich", "name": "Heinrich Tannhaus", "at": [1132, 548], "house": "tannhaus", "world": "Origin World", "dates": "1813–1890s", "w": 124, "note": "Founded the original Sic Mundus society in the 19th century seeking to resurrect his deceased wife Charlotte." },
-    { "id": "gustav", "name": "Gustav Tannhaus", "at": [1288, 548], "house": "tannhaus", "world": "Origin World", "dates": "1844–1888", "w": 124, "note": "Blind heir of Heinrich Tannhaus; murdered by The Unknown in 1888 in the Knot worlds." },
-    { "id": "leopold", "name": "Leopold Tannhaus", "at": [1132, 646], "house": "tannhaus", "world": "Origin World", "dates": "1879–1930s", "w": 124, "note": "Father of H.G. Tannhaus." },
-    { "id": "hg-tannhaus", "name": "H.G. Tannhaus", "at": [1288, 646], "house": "tannhaus", "world": "Origin World", "dates": "1913–2000s", "major": true, "w": 126, "note": "Winden clockmaker; in the Origin World builds the 1986 bunker machine after losing Marek, Sonja, and Charlotte — accidentally splitting reality into Adam's and Eva's worlds." },
-    { "id": "marek", "name": "Marek Tannhaus", "at": [1142, 754], "house": "tannhaus", "world": "Origin World", "dates": "1945–1971*", "w": 120, "note": "Son of H.G. Tannhaus; saved on the rain-slicked bridge on Nov 8, 1971 by Jonas and Alt-Martha, preventing the reality split." },
-    { "id": "sonja", "name": "Sonja Tannhaus", "at": [1284, 754], "house": "tannhaus", "world": "Origin World", "dates": "1947–1971*", "w": 120, "note": "Wife of Marek Tannhaus; turns back to Winden with Marek and baby Charlotte after encountering Jonas and Alt-Martha." },
-    { "id": "charlotte-o", "name": "Charlotte Tannhaus", "at": [1214, 856], "house": "tannhaus", "world": "Origin World", "dates": "b. 1971", "major": true, "w": 138, "note": "Infant granddaughter of H.G. Tannhaus; her death ignited the Knot, and her survival restores unsplit reality." },
-
-    { "id": "torben", "name": "Torben Wöller", "at": [122, 856], "house": "tannhaus", "world": "Origin World", "dates": "Survivor", "w": 116, "note": "Brother of Bernadette; partner of Hannah in the restored Origin World." },
-    { "id": "benni", "name": "Bernadette Wöller", "at": [278, 856], "house": "tannhaus", "world": "Origin World", "dates": "Survivor", "w": 128, "note": "Partner of Peter Doppler in the restored Origin World." },
-    { "id": "hannah-o", "name": "Hannah (Origin)", "at": [444, 856], "house": "kahnwald", "world": "Origin World", "dates": "Pregnant · 2019", "w": 120, "note": "Lives peacefully with Torben Wöller and remarks that 'Jonas' would be a beautiful name for their child." },
-    { "id": "katharina-o", "name": "Katharina (Origin)", "at": [606, 856], "house": "tannhaus", "world": "Origin World", "dates": "Survivor", "w": 128, "note": "Survives outside the Nielsen knot, dining with Regina, Peter, Benni, Hannah, and Torben." },
-    { "id": "peter-o", "name": "Peter (Origin)", "at": [764, 856], "house": "doppler", "world": "Origin World", "dates": "Survivor", "w": 116, "note": "Exists naturally via Helge Doppler without marrying Charlotte." },
-    { "id": "regina-o", "name": "Regina (Origin)", "at": [920, 856], "house": "tiedemann", "world": "Origin World", "dates": "Healthy · 2019", "w": 124, "note": "Born naturally to Claudia and Bernd Doppler; lives cancer-free in the Origin World." }
+    {
+      "id": "anatol",
+      "name": "Anatol Veliev",
+      "at": [
+        88,
+        148
+      ],
+      "house": "doppler",
+      "dates": "fl. 1943–44",
+      "note": "Identified in official Netflix archives as Helge Doppler's biological father following a wartime assault on Greta."
+    },
+    {
+      "id": "greta",
+      "name": "Greta Doppler",
+      "at": [
+        204,
+        148
+      ],
+      "house": "doppler",
+      "dates": "1917–1970s",
+      "note": "Wife of Bernd Doppler; mother of Helge, whom she doubted was Bernd's son."
+    },
+    {
+      "id": "bernd",
+      "name": "Bernd Doppler",
+      "at": [
+        328,
+        148
+      ],
+      "house": "doppler",
+      "dates": "1913–1987",
+      "major": true,
+      "note": "Founder and first director of Winden Nuclear Power Plant; raised Helge and secretly fathered Regina Tiedemann with Claudia."
+    },
+    {
+      "id": "egon",
+      "name": "Egon Tiedemann",
+      "at": [
+        464,
+        148
+      ],
+      "house": "tiedemann",
+      "dates": "1922–1987",
+      "major": true,
+      "note": "Winden police detective; father of Claudia with Doris, and father of Silja with time-traveling Hannah Kahnwald in 1954."
+    },
+    {
+      "id": "doris",
+      "name": "Doris Tiedemann",
+      "at": [
+        598,
+        148
+      ],
+      "house": "tiedemann",
+      "dates": "1925–1970s",
+      "note": "Wife of Egon Tiedemann; mother of Claudia; brief romance with Agnes Nielsen in 1953–54."
+    },
+    {
+      "id": "daniel",
+      "name": "Daniel Kahnwald",
+      "at": [
+        732,
+        148
+      ],
+      "house": "kahnwald",
+      "dates": "1910s–1970s",
+      "note": "Winden Chief of Police in 1953; father of Ines Kahnwald."
+    },
+    {
+      "id": "sebastian",
+      "name": "Sebastian Krüger",
+      "at": [
+        858,
+        148
+      ],
+      "house": "kahnwald",
+      "dates": "1940s–1990s",
+      "note": "Owner of Winden laundry service; father of Hannah Krüger (Kahnwald)."
+    },
+    {
+      "id": "albers",
+      "name": "Hermann & Helene",
+      "at": [
+        972,
+        148
+      ],
+      "house": "nielsen",
+      "dates": "Albers",
+      "note": "Hermann and Helene Albers, parents of Katharina; Helene fatally strikes time-traveling adult Katharina in 1987."
+    },
+    {
+      "id": "helge",
+      "name": "Helge Doppler",
+      "at": [
+        174,
+        266
+      ],
+      "house": "doppler",
+      "dates": "1944–1986",
+      "major": true,
+      "note": "Biological son of Anatol Veliev and Greta, raised by Bernd; scarred by Ulrich in 1953 and recruited by Noah."
+    },
+    {
+      "id": "ulla",
+      "name": "Ulla Obendorf",
+      "at": [
+        298,
+        266
+      ],
+      "house": "doppler",
+      "dates": "1940s–",
+      "note": "Mother of Peter Doppler with Helge Doppler per official Winden genealogical records."
+    },
+    {
+      "id": "claudia",
+      "name": "Claudia Tiedemann",
+      "at": [
+        460,
+        266
+      ],
+      "house": "tiedemann",
+      "dates": "1942–1954",
+      "epithet": "White Devil",
+      "major": true,
+      "note": "First female plant director; uncovers the third Origin World after realizing Regina is not bound to the Knot."
+    },
+    {
+      "id": "silja",
+      "name": "Silja Tiedemann",
+      "at": [
+        612,
+        266
+      ],
+      "house": "tiedemann",
+      "dates": "1988–1910",
+      "status": "erased",
+      "major": true,
+      "note": "Daughter of Hannah Kahnwald and Egon Tiedemann (conceived 1954); raised in post-apocalyptic Winden, sent to 1890, marries Bartosz, and dies giving birth to Agnes."
+    },
+    {
+      "id": "bartosz",
+      "name": "Bartosz Tiedemann",
+      "at": [
+        750,
+        266
+      ],
+      "house": "tiedemann",
+      "dates": "2003–1921",
+      "status": "erased",
+      "note": "Son of Regina and Aleksander; stranded in 1888 with the Stranger, marries Silja, fathers Noah and Agnes, and is killed by his own son Noah in 1921."
+    },
+    {
+      "id": "ines",
+      "name": "Ines Kahnwald",
+      "at": [
+        886,
+        266
+      ],
+      "house": "kahnwald",
+      "dates": "1940–2020s",
+      "note": "Hospital nurse who adopts time-displaced Mikkel Nielsen in November 1986 and raises him as Michael Kahnwald."
+    },
+    {
+      "id": "peter",
+      "name": "Peter Doppler",
+      "at": [
+        152,
+        388
+      ],
+      "house": "doppler",
+      "dates": "1970–2020",
+      "note": "Therapist, son of Helge Doppler; marries Charlotte in the Knot worlds, and pairs with Bernadette Wöller in the Origin World."
+    },
+    {
+      "id": "regina",
+      "name": "Regina Tiedemann",
+      "at": [
+        316,
+        388
+      ],
+      "house": "tiedemann",
+      "dates": "1971–2020",
+      "major": true,
+      "note": "Hotelier; long believed to be Tronte Nielsen's daughter, but confirmed as Bernd Doppler's child with Claudia — allowing her to survive cancer-free in the Origin World."
+    },
+    {
+      "id": "aleksander",
+      "name": "Aleksander Tiedemann",
+      "at": [
+        464,
+        388
+      ],
+      "house": "tiedemann",
+      "dates": "1966–2020",
+      "aliases": [
+        "Boris Niewald"
+      ],
+      "note": "Fugitive Boris Niewald who assumes Aleksander Köhler's identity in 1986, marries Regina, and directs the nuclear plant."
+    },
+    {
+      "id": "noah",
+      "name": "Noah (Hanno Tauber)",
+      "at": [
+        622,
+        388
+      ],
+      "house": "tiedemann",
+      "dates": "1904–1921",
+      "status": "erased",
+      "major": true,
+      "note": "Son of Bartosz and Silja; Sic Mundus priest who falls in love with Elisabeth Doppler after the 2020 Apocalypse and fathers Charlotte."
+    },
+    {
+      "id": "agnes",
+      "name": "Agnes Nielsen",
+      "at": [
+        772,
+        388
+      ],
+      "house": "nielsen",
+      "dates": "1910–1954+",
+      "status": "erased",
+      "major": true,
+      "note": "Daughter of Bartosz and Silja, sister of Noah; conceives Tronte Nielsen with The Unknown and kills her brother Noah in 1921."
+    },
+    {
+      "id": "unknown",
+      "name": "The Unknown (Origin)",
+      "at": [
+        934,
+        388
+      ],
+      "house": "origin",
+      "kind": "paradox",
+      "dates": "Child · Adult · Elder",
+      "status": "erased",
+      "major": true,
+      "note": "Nameless cleft-lipped son of Jonas (World A) and Alt-Martha (World B); genetic anchor of both worlds who fathers Tronte Nielsen in each reality."
+    },
+    {
+      "id": "charlotte",
+      "name": "Charlotte Doppler",
+      "at": [
+        134,
+        518
+      ],
+      "house": "doppler",
+      "kind": "paradox",
+      "dates": "1971–2020+",
+      "status": "erased",
+      "major": true,
+      "note": "Winden Chief of Police raised by H.G. Tannhaus; forms a pure closed bootstrap paradox as both mother and daughter of Elisabeth Doppler."
+    },
+    {
+      "id": "elisabeth",
+      "name": "Elisabeth Doppler",
+      "at": [
+        306,
+        518
+      ],
+      "house": "doppler",
+      "kind": "paradox",
+      "dates": "2011–2053",
+      "status": "erased",
+      "major": true,
+      "note": "Deaf daughter of Charlotte and Peter; survives the Apocalypse, leads 2053 Winden, and bears infant Charlotte with Noah."
+    },
+    {
+      "id": "franziska",
+      "name": "Franziska Doppler",
+      "at": [
+        448,
+        518
+      ],
+      "house": "doppler",
+      "dates": "2003–1921+",
+      "status": "erased",
+      "note": "Elder daughter of Charlotte and Peter; joins Magnus in 1888 and serves Sic Mundus into 1921 and 2053."
+    },
+    {
+      "id": "jana",
+      "name": "Jana Nielsen",
+      "at": [
+        580,
+        518
+      ],
+      "house": "nielsen",
+      "dates": "1942–2020",
+      "note": "Wife of Tronte Nielsen; mother of Ulrich and Mads."
+    },
+    {
+      "id": "tronte",
+      "name": "Tronte Nielsen",
+      "at": [
+        712,
+        518
+      ],
+      "house": "nielsen",
+      "dates": "1941–2053",
+      "status": "erased",
+      "major": true,
+      "note": "Son of Agnes Nielsen and The Unknown; falsely believed to be Regina's father; mercy-kills Regina in 2020 at Claudia's request."
+    },
+    {
+      "id": "michael",
+      "name": "Michael Kahnwald",
+      "at": [
+        848,
+        518
+      ],
+      "house": "kahnwald",
+      "kind": "paradox",
+      "dates": "2008/1975–2019",
+      "aliases": [
+        "Mikkel Nielsen"
+      ],
+      "status": "erased",
+      "major": true,
+      "note": "Adult identity of Mikkel Nielsen after being trapped in 1986; marries Hannah, fathers Jonas, and dies by suicide on June 21, 2019 to preserve the loop."
+    },
+    {
+      "id": "hannah",
+      "name": "Hannah Kahnwald",
+      "at": [
+        972,
+        518
+      ],
+      "house": "kahnwald",
+      "dates": "1972–1911",
+      "aliases": [
+        "Hannah Krüger"
+      ],
+      "major": true,
+      "note": "Daughter of Sebastian Krüger; bears Jonas with Michael and Silja with 1954 Egon; killed by Adam in 1911, yet survives in the Origin World."
+    },
+    {
+      "id": "mads",
+      "name": "Mads Nielsen",
+      "at": [
+        472,
+        646
+      ],
+      "house": "nielsen",
+      "dates": "1974–1986",
+      "status": "erased",
+      "note": "Younger brother of Ulrich; abducted by Helge in 1986 and killed by the bunker chair prototype, his body arriving in 2019."
+    },
+    {
+      "id": "ulrich",
+      "name": "Ulrich Nielsen",
+      "at": [
+        602,
+        646
+      ],
+      "house": "nielsen",
+      "dates": "1971–1987+",
+      "status": "erased",
+      "major": true,
+      "note": "Police officer who travels to 1953 trying to save Mikkel, attacks child Helge, and spends 34 years locked in Winden Psychiatric Hospital."
+    },
+    {
+      "id": "katharina",
+      "name": "Katharina Albers",
+      "at": [
+        734,
+        646
+      ],
+      "house": "nielsen",
+      "dates": "1971–1987",
+      "major": true,
+      "note": "School principal; travels to 1987 to free Ulrich and is killed by her own mother Helene; survives unmarried in the Origin World."
+    },
+    {
+      "id": "jonas",
+      "name": "Jonas Kahnwald",
+      "at": [
+        892,
+        646
+      ],
+      "house": "kahnwald",
+      "kind": "paradox",
+      "dates": "2003–2020",
+      "aliases": [
+        "The Stranger"
+      ],
+      "status": "erased",
+      "major": true,
+      "note": "Son of Michael (Mikkel) and Hannah; quantum-splits at the 2020 Apocalypse into a branch killed in Eva's world and a branch who becomes Adam."
+    },
+    {
+      "id": "magnus",
+      "name": "Magnus Nielsen",
+      "at": [
+        518,
+        746
+      ],
+      "house": "nielsen",
+      "dates": "2001–1921+",
+      "status": "erased",
+      "note": "Eldest child of Ulrich and Katharina; becomes a senior Sic Mundus lieutenant alongside Franziska."
+    },
+    {
+      "id": "martha",
+      "name": "Martha Nielsen",
+      "at": [
+        650,
+        746
+      ],
+      "house": "nielsen",
+      "dates": "2003–2020",
+      "status": "erased",
+      "major": true,
+      "note": "World A Martha; Jonas's aunt and love; shot by Adam on June 27, 2020 to ensure Jonas's transformation into Adam."
+    },
+    {
+      "id": "mikkel",
+      "name": "Mikkel Nielsen",
+      "at": [
+        786,
+        746
+      ],
+      "house": "nielsen",
+      "kind": "paradox",
+      "dates": "2008–1986+",
+      "status": "erased",
+      "major": true,
+      "note": "Youngest child of Ulrich and Katharina; led through the cave passage on Nov 4, 2019 to 1986, becoming Michael Kahnwald and fathering Jonas."
+    },
+    {
+      "id": "adam",
+      "name": "Adam (Old Jonas)",
+      "at": [
+        946,
+        746
+      ],
+      "house": "origin",
+      "kind": "paradox",
+      "dates": "1888–2053",
+      "status": "erased",
+      "major": true,
+      "note": "Scarred elder Jonas; founder of Sic Mundus who believes destroying the Origin child ends the Knot until Claudia reveals the third world."
+    },
+    {
+      "id": "alt-ulrich",
+      "name": "Alt-Ulrich & Katharina",
+      "at": [
+        1138,
+        154
+      ],
+      "house": "eva",
+      "world": "Eva's World",
+      "dates": "World B",
+      "status": "erased",
+      "note": "Mirror-world parents of Alt-Martha, Alt-Magnus, and Alt-Mikkel; Ulrich cheats with Hannah and Charlotte."
+    },
+    {
+      "id": "alt-martha",
+      "name": "Alt-Martha Nielsen",
+      "at": [
+        1140,
+        272
+      ],
+      "house": "eva",
+      "kind": "paradox",
+      "world": "Eva's World",
+      "dates": "2003–2053",
+      "status": "erased",
+      "major": true,
+      "note": "World B counterpart of Martha; quantum-splits during World A's Apocalypse, conceives The Unknown with Jonas, and ultimately enters the Origin World."
+    },
+    {
+      "id": "eva",
+      "name": "Eva (Old Alt-Martha)",
+      "at": [
+        1296,
+        272
+      ],
+      "house": "eva",
+      "kind": "paradox",
+      "world": "Eva's World",
+      "dates": "Erit Lux",
+      "status": "erased",
+      "major": true,
+      "note": "Elder Alt-Martha; leads Erit Lux to preserve the Knot and keep her son The Unknown alive across cycles."
+    },
+    {
+      "id": "alt-claudia",
+      "name": "Alt-Claudia Tiedemann",
+      "at": [
+        1214,
+        404
+      ],
+      "house": "eva",
+      "world": "Eva's World",
+      "dates": "Erit Lux",
+      "note": "World B Claudia; serves Eva until Prime Claudia kills and impersonates her to decipher the Knot."
+    },
+    {
+      "id": "heinrich",
+      "name": "Heinrich Tannhaus",
+      "at": [
+        1132,
+        548
+      ],
+      "house": "tannhaus",
+      "world": "Origin World",
+      "dates": "1813–1890s",
+      "note": "Founded the original Sic Mundus society in the 19th century seeking to resurrect his deceased wife Charlotte."
+    },
+    {
+      "id": "gustav",
+      "name": "Gustav Tannhaus",
+      "at": [
+        1288,
+        548
+      ],
+      "house": "tannhaus",
+      "world": "Origin World",
+      "dates": "1844–1888",
+      "note": "Blind heir of Heinrich Tannhaus; murdered by The Unknown in 1888 in the Knot worlds."
+    },
+    {
+      "id": "leopold",
+      "name": "Leopold Tannhaus",
+      "at": [
+        1132,
+        646
+      ],
+      "house": "tannhaus",
+      "world": "Origin World",
+      "dates": "1879–1930s",
+      "note": "Father of H.G. Tannhaus."
+    },
+    {
+      "id": "hg-tannhaus",
+      "name": "H.G. Tannhaus",
+      "at": [
+        1288,
+        646
+      ],
+      "house": "tannhaus",
+      "world": "Origin World",
+      "dates": "1913–2000s",
+      "major": true,
+      "note": "Winden clockmaker; in the Origin World builds the 1986 bunker machine after losing Marek, Sonja, and Charlotte — accidentally splitting reality into Adam's and Eva's worlds."
+    },
+    {
+      "id": "marek",
+      "name": "Marek Tannhaus",
+      "at": [
+        1142,
+        754
+      ],
+      "house": "tannhaus",
+      "world": "Origin World",
+      "dates": "1945–1971*",
+      "note": "Son of H.G. Tannhaus; saved on the rain-slicked bridge on Nov 8, 1971 by Jonas and Alt-Martha, preventing the reality split."
+    },
+    {
+      "id": "sonja",
+      "name": "Sonja Tannhaus",
+      "at": [
+        1284,
+        754
+      ],
+      "house": "tannhaus",
+      "world": "Origin World",
+      "dates": "1947–1971*",
+      "note": "Wife of Marek Tannhaus; turns back to Winden with Marek and baby Charlotte after encountering Jonas and Alt-Martha."
+    },
+    {
+      "id": "charlotte-o",
+      "name": "Charlotte Tannhaus",
+      "at": [
+        1214,
+        856
+      ],
+      "house": "tannhaus",
+      "world": "Origin World",
+      "dates": "b. 1971",
+      "major": true,
+      "note": "Infant granddaughter of H.G. Tannhaus; her death ignited the Knot, and her survival restores unsplit reality."
+    },
+    {
+      "id": "torben",
+      "name": "Torben Wöller",
+      "at": [
+        278,
+        856
+      ],
+      "house": "tannhaus",
+      "world": "Origin World",
+      "dates": "Survivor",
+      "note": "Brother of Bernadette; partner of Hannah in the restored Origin World."
+    },
+    {
+      "id": "benni",
+      "name": "Bernadette Wöller",
+      "at": [
+        122,
+        856
+      ],
+      "house": "tannhaus",
+      "world": "Origin World",
+      "dates": "Survivor",
+      "note": "Partner of Peter Doppler in the restored Origin World."
+    },
+    {
+      "id": "hannah-o",
+      "name": "Hannah (Origin)",
+      "at": [
+        444,
+        856
+      ],
+      "house": "kahnwald",
+      "world": "Origin World",
+      "dates": "Pregnant · 2019",
+      "note": "Lives peacefully with Torben Wöller and remarks that 'Jonas' would be a beautiful name for their child."
+    },
+    {
+      "id": "katharina-o",
+      "name": "Katharina (Origin)",
+      "at": [
+        606,
+        856
+      ],
+      "house": "tannhaus",
+      "world": "Origin World",
+      "dates": "Survivor",
+      "note": "Survives outside the Nielsen knot, dining with Regina, Peter, Benni, Hannah, and Torben."
+    },
+    {
+      "id": "peter-o",
+      "name": "Peter (Origin)",
+      "at": [
+        764,
+        856
+      ],
+      "house": "doppler",
+      "world": "Origin World",
+      "dates": "Survivor",
+      "note": "Exists naturally via Helge Doppler without marrying Charlotte."
+    },
+    {
+      "id": "regina-o",
+      "name": "Regina (Origin)",
+      "at": [
+        920,
+        856
+      ],
+      "house": "tiedemann",
+      "world": "Origin World",
+      "dates": "Healthy · 2019",
+      "note": "Born naturally to Claudia and Bernd Doppler; lives cancer-free in the Origin World."
+    }
   ],
   "unions": [
-    { "partners": ["anatol", "greta"], "at": [146, 194], "kind": "secret", "label": "1943–44", "children": ["helge"] },
-    { "partners": ["greta", "bernd"], "at": [266, 148], "kind": "marriage" },
-    { "partners": ["egon", "doris"], "at": [530, 148], "kind": "marriage", "children": ["claudia"] },
-    { "partners": ["helge", "ulla"], "at": [234, 266], "kind": "liaison", "children": ["peter"] },
-    { "partners": ["bernd", "claudia"], "at": [368, 224], "kind": "secret", "label": "True parents", "children": ["regina"] },
-    { "partners": ["regina", "aleksander"], "at": [390, 388], "kind": "marriage" },
-    { "partners": ["silja", "bartosz"], "at": [682, 266], "kind": "marriage", "label": "1890s", "children": ["noah", "agnes"] },
-    { "partners": ["agnes", "unknown"], "at": [848, 434], "kind": "liaison", "children": ["tronte"] },
-    { "partners": ["peter", "charlotte"], "at": [152, 456], "kind": "marriage", "children": ["elisabeth", "franziska"] },
-    { "partners": ["elisabeth", "noah"], "at": [392, 446], "kind": "liaison", "label": "Post-2020", "children": ["charlotte"] },
-    { "partners": ["jana", "tronte"], "at": [646, 518], "kind": "marriage", "children": ["mads", "ulrich"] },
-    { "partners": ["ulrich", "katharina"], "at": [668, 646], "kind": "marriage", "children": ["magnus", "martha", "mikkel"] },
-    { "partners": ["michael", "hannah"], "at": [908, 518], "kind": "marriage", "children": ["jonas"] },
-    { "partners": ["jonas", "alt-martha"], "at": [1038, 424], "kind": "crossworld", "label": "World A × B", "children": ["unknown"] },
-    { "partners": ["marek", "sonja"], "at": [1214, 754], "kind": "marriage", "children": ["charlotte-o"] },
-    { "partners": ["torben", "hannah-o"], "at": [280, 886], "kind": "marriage" },
-    { "partners": ["benni", "peter-o"], "at": [520, 888], "kind": "liaison" }
+    {
+      "partners": [
+        "anatol",
+        "greta"
+      ],
+      "at": [
+        146,
+        194
+      ],
+      "kind": "secret",
+      "label": "1943–44",
+      "children": [
+        "helge"
+      ],
+      "busY": 221
+    },
+    {
+      "partners": [
+        "greta",
+        "bernd"
+      ],
+      "at": [
+        266,
+        148
+      ],
+      "kind": "marriage"
+    },
+    {
+      "partners": [
+        "egon",
+        "doris"
+      ],
+      "at": [
+        530,
+        148
+      ],
+      "kind": "marriage",
+      "children": [
+        "claudia"
+      ],
+      "busY": 198
+    },
+    {
+      "partners": [
+        "helge",
+        "ulla"
+      ],
+      "at": [
+        234,
+        266
+      ],
+      "kind": "liaison",
+      "children": [
+        "peter"
+      ],
+      "busY": 318.5
+    },
+    {
+      "partners": [
+        "bernd",
+        "claudia"
+      ],
+      "at": [
+        368,
+        224
+      ],
+      "kind": "secret",
+      "label": "True parents",
+      "children": [
+        "regina"
+      ],
+      "busY": 297
+    },
+    {
+      "partners": [
+        "regina",
+        "aleksander"
+      ],
+      "at": [
+        390,
+        388
+      ],
+      "kind": "marriage"
+    },
+    {
+      "partners": [
+        "silja",
+        "bartosz"
+      ],
+      "at": [
+        682,
+        266
+      ],
+      "kind": "marriage",
+      "label": "1890s",
+      "children": [
+        "noah",
+        "agnes"
+      ],
+      "busY": 318
+    },
+    {
+      "partners": [
+        "agnes",
+        "unknown"
+      ],
+      "at": [
+        848,
+        434
+      ],
+      "kind": "liaison",
+      "children": [
+        "tronte"
+      ],
+      "busY": 467
+    },
+    {
+      "partners": [
+        "peter",
+        "charlotte"
+      ],
+      "at": [
+        152,
+        456
+      ],
+      "kind": "marriage",
+      "children": [
+        "elisabeth",
+        "franziska"
+      ],
+      "busY": 478
+    },
+    {
+      "partners": [
+        "elisabeth",
+        "noah"
+      ],
+      "at": [
+        392,
+        446
+      ],
+      "kind": "liaison",
+      "label": "Post-2020",
+      "children": [
+        "charlotte"
+      ],
+      "busY": 473
+    },
+    {
+      "partners": [
+        "jana",
+        "tronte"
+      ],
+      "at": [
+        646,
+        518
+      ],
+      "kind": "marriage",
+      "children": [
+        "mads",
+        "ulrich"
+      ],
+      "busY": 573
+    },
+    {
+      "partners": [
+        "ulrich",
+        "katharina"
+      ],
+      "at": [
+        668,
+        646
+      ],
+      "kind": "marriage",
+      "children": [
+        "magnus",
+        "martha",
+        "mikkel"
+      ],
+      "busY": 687
+    },
+    {
+      "partners": [
+        "michael",
+        "hannah"
+      ],
+      "at": [
+        908,
+        518
+      ],
+      "kind": "marriage",
+      "children": [
+        "jonas"
+      ],
+      "busY": 573
+    },
+    {
+      "partners": [
+        "marek",
+        "sonja"
+      ],
+      "at": [
+        1214,
+        754
+      ],
+      "kind": "marriage",
+      "children": [
+        "charlotte-o"
+      ],
+      "busY": 796
+    },
+    {
+      "partners": [
+        "torben",
+        "hannah-o"
+      ],
+      "at": [
+        361,
+        856
+      ],
+      "kind": "marriage"
+    }
   ],
   "edges": [
-    { "from": "bernd", "to": "helge", "kind": "adoptive", "label": "Raised as son" },
-    { "from": "daniel", "to": "ines", "kind": "parent" },
-    { "from": "sebastian", "to": "hannah", "kind": "parent", "via": [[936, 326]] },
-    { "from": "albers", "to": "katharina", "kind": "parent", "via": [[1018, 412], [964, 594]] },
-    { "from": "ines", "to": "michael", "kind": "adoptive", "label": "Adopted 1986" },
-    { "from": "hg-tannhaus", "to": "charlotte", "kind": "adoptive", "label": "Given baby 1971", "via": [[700, 586], [250, 586]] },
-    { "from": "aleksander", "to": "bartosz", "kind": "parent", "via": [[562, 318]], "label": "Son of Regina & Aleksander" },
-    { "from": "egon", "to": "silja", "kind": "secret-parent", "label": "1954 affair w/ Hannah", "via": [[540, 208]] },
-    { "from": "hannah", "to": "silja", "kind": "time-loop", "label": "Travels to 1954", "via": [[816, 316]] },
-    { "from": "tronte", "to": "regina", "kind": "parent", "certainty": "false-belief", "label": "False rumor", "via": [[518, 464]] },
-    { "from": "charlotte", "to": "elisabeth", "kind": "bootstrap", "label": "Bootstrap loop", "curve": -48 },
-    { "from": "elisabeth", "to": "charlotte", "kind": "bootstrap", "label": "Mother ↔ Daughter", "curve": -54 },
-    { "from": "mikkel", "to": "michael", "kind": "identity", "label": "−33y (2019→1986)", "via": [[822, 626]] },
-    { "from": "jonas", "to": "adam", "kind": "identity", "label": "Stranger → Adam" },
-    { "from": "martha", "to": "alt-martha", "kind": "world-split", "label": "Mirror World", "via": [[1036, 610]] },
-    { "from": "alt-ulrich", "to": "alt-martha", "kind": "parent" },
-    { "from": "alt-martha", "to": "eva", "kind": "identity", "label": "Erit Lux" },
-    { "from": "claudia", "to": "alt-claudia", "kind": "world-split", "label": "World B double", "via": [[984, 212]] },
-    { "from": "heinrich", "to": "gustav", "kind": "parent" },
-    { "from": "gustav", "to": "leopold", "kind": "parent" },
-    { "from": "leopold", "to": "hg-tannhaus", "kind": "parent" },
-    { "from": "hg-tannhaus", "to": "marek", "kind": "parent" }
+    {
+      "from": "bernd",
+      "to": "helge",
+      "kind": "adoptive",
+      "label": "Raised as son",
+      "curve": 0
+    },
+    {
+      "from": "daniel",
+      "to": "ines",
+      "kind": "parent",
+      "curve": 0
+    },
+    {
+      "from": "sebastian",
+      "to": "hannah",
+      "kind": "parent",
+      "via": [
+        [
+          858,
+          176
+        ],
+        [
+          1037,
+          176
+        ],
+        [
+          1037,
+          489
+        ],
+        [
+          972,
+          489
+        ]
+      ]
+    },
+    {
+      "from": "albers",
+      "to": "katharina",
+      "kind": "parent",
+      "via": [
+        [
+          972,
+          120
+        ],
+        [
+          1382,
+          120
+        ],
+        [
+          1382,
+          675
+        ],
+        [
+          734,
+          675
+        ]
+      ]
+    },
+    {
+      "from": "ines",
+      "to": "michael",
+      "kind": "adoptive",
+      "label": "Adopted 1986",
+      "curve": 22
+    },
+    {
+      "from": "hg-tannhaus",
+      "to": "charlotte",
+      "kind": "adoptive",
+      "label": "Given baby 1971",
+      "via": [
+        [
+          1288,
+          675
+        ],
+        [
+          203.3,
+          675
+        ],
+        [
+          203.3,
+          547
+        ],
+        [
+          134,
+          547
+        ]
+      ]
+    },
+    {
+      "from": "aleksander",
+      "to": "bartosz",
+      "kind": "parent",
+      "label": "Son of Regina & Aleksander",
+      "via": [
+        [
+          562,
+          318
+        ]
+      ]
+    },
+    {
+      "from": "egon",
+      "to": "silja",
+      "kind": "secret-parent",
+      "label": "1954 affair w/ Hannah",
+      "via": [
+        [
+          540,
+          208
+        ]
+      ]
+    },
+    {
+      "from": "hannah",
+      "to": "silja",
+      "kind": "time-loop",
+      "label": "Travels to 1954",
+      "via": [
+        [
+          972,
+          489
+        ],
+        [
+          824,
+          489
+        ],
+        [
+          824,
+          237
+        ],
+        [
+          612,
+          237
+        ]
+      ]
+    },
+    {
+      "from": "tronte",
+      "to": "regina",
+      "kind": "parent",
+      "certainty": "false-belief",
+      "label": "False rumor",
+      "via": [
+        [
+          518,
+          464
+        ]
+      ]
+    },
+    {
+      "from": "charlotte",
+      "to": "elisabeth",
+      "kind": "bootstrap",
+      "label": "Bootstrap loop",
+      "curve": 0
+    },
+    {
+      "from": "elisabeth",
+      "to": "charlotte",
+      "kind": "bootstrap",
+      "label": "Mother ↔ Daughter",
+      "curve": 0
+    },
+    {
+      "from": "mikkel",
+      "to": "michael",
+      "kind": "identity",
+      "label": "−33y (2019→1986)",
+      "crossRow": true,
+      "via": [
+        [
+          822,
+          626
+        ]
+      ]
+    },
+    {
+      "from": "jonas",
+      "to": "adam",
+      "kind": "identity",
+      "label": "Stranger → Adam",
+      "crossRow": true,
+      "via": [
+        [
+          892,
+          675
+        ],
+        [
+          913.7,
+          675
+        ],
+        [
+          913.7,
+          717
+        ],
+        [
+          946,
+          717
+        ]
+      ]
+    },
+    {
+      "from": "martha",
+      "to": "alt-martha",
+      "kind": "world-split",
+      "label": "Mirror World",
+      "via": [
+        [
+          650,
+          775
+        ],
+        [
+          1376,
+          775
+        ],
+        [
+          1376,
+          301
+        ],
+        [
+          1140,
+          301
+        ]
+      ]
+    },
+    {
+      "from": "alt-ulrich",
+      "to": "alt-martha",
+      "kind": "parent"
+    },
+    {
+      "from": "alt-martha",
+      "to": "eva",
+      "kind": "identity",
+      "label": "Erit Lux",
+      "crossRow": true,
+      "curve": 0
+    },
+    {
+      "from": "claudia",
+      "to": "alt-claudia",
+      "kind": "world-split",
+      "label": "World B double",
+      "via": [
+        [
+          460,
+          237
+        ],
+        [
+          841.1,
+          237
+        ],
+        [
+          841.1,
+          432
+        ],
+        [
+          1214,
+          432
+        ]
+      ]
+    },
+    {
+      "from": "heinrich",
+      "to": "gustav",
+      "kind": "parent",
+      "curve": 0
+    },
+    {
+      "from": "gustav",
+      "to": "leopold",
+      "kind": "parent",
+      "curve": 0
+    },
+    {
+      "from": "leopold",
+      "to": "hg-tannhaus",
+      "kind": "parent",
+      "curve": 0
+    },
+    {
+      "from": "hg-tannhaus",
+      "to": "marek",
+      "kind": "parent",
+      "curve": 0
+    },
+    {
+      "from": "jonas",
+      "to": "unknown",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "World A × B",
+      "via": [
+        [
+          1037,
+          646
+        ],
+        [
+          1037,
+          388
+        ]
+      ]
+    },
+    {
+      "from": "alt-martha",
+      "to": "unknown",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "World A × B",
+      "curve": 0
+    }
   ],
   "annotations": [
     {
-      "at": [36, 616],
+      "at": [
+        36,
+        616
+      ],
       "title": "Two Closed Bootstrap Loops",
       "text": "1) Charlotte ↔ Elisabeth are each other's mother. 2) Mikkel → Michael → Jonas → The Unknown → Tronte → Ulrich → Mikkel creates an unoriginated six-generation ring.",
       "kind": "paradox",
       "width": 360
     },
     {
-      "at": [36, 710],
+      "at": [
+        36,
+        710
+      ],
       "title": "Dashed Cards = Knot-Erased",
       "text": "Every dashed card exists only because H.G. Tannhaus split the Origin World in 1986; saving Marek & Sonja unties the Knot and erases them.",
       "kind": "note",

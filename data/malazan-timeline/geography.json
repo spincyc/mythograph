@@ -1,115 +1,225 @@
 {
   "chart": "timeline",
-  "calendar": "Burn’s Sleep (BS) & Before Burn’s Sleep (BBS) —…",
+  "archetype": "chronicle",
   "cartouche": [
-    256,
+    290,
     36
   ],
+  "calendar": "Burn's Sleep",
+  "sources": [
+    "https://malazan.fandom.com/wiki/Timeline",
+    "https://malazan.fandom.com/wiki/Burn%27s_Sleep",
+    "https://en.wikipedia.org/wiki/Malazan_Book_of_the_Fallen",
+    "https://en.wikipedia.org/wiki/Novels_of_the_Malazan_Empire",
+    "https://en.wikipedia.org/wiki/The_Kharkanas_Trilogy",
+    "https://en.wikipedia.org/wiki/Path_to_Ascendancy",
+    "https://en.wikipedia.org/wiki/The_God_Is_Not_Willing"
+  ],
+  "note": "Thirty-two volumes across six subseries interleave simultaneously across five continents and mythic pre-history, featuring major flashback novels",
+  "scale": {
+    "unit": "era",
+    "xLeft": 160,
+    "xRight": 1368,
+    "breakGap": 18,
+    "segments": [
+      {
+        "id": "kharkanas-mythic",
+        "t0": 0,
+        "t1": 100,
+        "weight": 1,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "elder-cataclysms",
+        "t0": 100,
+        "t1": 200,
+        "weight": 1.3,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "path-ascendancy",
+        "t0": 200,
+        "t1": 300,
+        "weight": 1.5,
+        "mode": "linear"
+      },
+      {
+        "id": "pale-whirlwind",
+        "t0": 300,
+        "t1": 400,
+        "weight": 3.2,
+        "mode": "linear"
+      },
+      {
+        "id": "bonehunters-guard",
+        "t0": 400,
+        "t1": 500,
+        "weight": 2.1,
+        "mode": "linear"
+      },
+      {
+        "id": "kolanse-endgame",
+        "t0": 500,
+        "t1": 600,
+        "weight": 1.9,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "witness-decade",
+        "t0": 600,
+        "t1": 700,
+        "weight": 1.3,
+        "mode": "linear"
+      }
+    ]
+  },
   "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
     "ticks": [
       {
-        "x": 89.9,
+        "t": 8,
+        "segment": "kharkanas-mythic",
         "label": "~300,000+ BBS",
-        "sublabel": "Age of Mother…",
         "major": true
       },
       {
-        "x": 235,
-        "label": "~298,665 –…",
-        "sublabel": "Ritual of…",
-        "major": true,
-        "break": true
-      },
-      {
-        "x": 380.1,
-        "label": "~1050s – 1154 BS",
-        "sublabel": "Path to…",
+        "t": 108,
+        "segment": "elder-cataclysms",
+        "label": "~298k",
         "major": true
       },
       {
-        "x": 584.2,
-        "label": "1154 – 1164 BS",
-        "sublabel": "Pale, Chain of…",
+        "t": 188,
+        "segment": "elder-cataclysms",
+        "label": "0 BS",
+        "major": false
+      },
+      {
+        "t": 208,
+        "segment": "path-ascendancy",
+        "label": "~1050s",
         "major": true
       },
       {
-        "x": 866.8,
-        "label": "1159 – 1167 BS",
-        "sublabel": "Midnight Tides,…",
+        "t": 288,
+        "segment": "path-ascendancy",
+        "label": "1154 BS",
+        "major": false
+      },
+      {
+        "t": 308,
+        "segment": "pale-whirlwind",
+        "label": "1154",
         "major": true
       },
       {
-        "x": 1129.8,
-        "label": "1167 – 1169 BS",
-        "sublabel": "Darujhistan,…",
+        "t": 388,
+        "segment": "pale-whirlwind",
+        "label": "1164 BS",
+        "major": false
+      },
+      {
+        "t": 408,
+        "segment": "bonehunters-guard",
+        "label": "1164",
         "major": true
       },
       {
-        "x": 1314.2,
-        "label": "~1178 – 1180 BS",
-        "sublabel": "The Tales of…",
+        "t": 488,
+        "segment": "bonehunters-guard",
+        "label": "1167 BS",
+        "major": false
+      },
+      {
+        "t": 508,
+        "segment": "kolanse-endgame",
+        "label": "1167",
         "major": true
+      },
+      {
+        "t": 588,
+        "segment": "kolanse-endgame",
+        "label": "1169 BS",
+        "major": false
+      },
+      {
+        "t": 608,
+        "segment": "witness-decade",
+        "label": "~1178",
+        "major": true
+      },
+      {
+        "t": 688,
+        "segment": "witness-decade",
+        "label": "1180 BS",
+        "major": false
       }
     ]
   },
   "eras": [
     {
-      "id": "age-of-dark",
-      "label": "Age of Mother Dark ·…",
+      "id": "kharkanas-mythic",
+      "label": "Age of Mother Dark",
       "dates": "~300,000+ BBS",
-      "xLeft": 40,
-      "xRight": 139.8,
+      "t0": 0,
+      "t1": 100,
+      "segment": "kharkanas-mythic",
       "kind": "mythic"
     },
     {
-      "id": "tellann-and-fall",
-      "label": "Ritual of Tellann & Fall…",
-      "dates": "~298,665 – 119,739 BBS",
-      "xLeft": 145.8,
-      "xRight": 324.2,
+      "id": "elder-cataclysms",
+      "label": "Tellann, Fall & Burn's Sleep",
+      "dates": "~298k–0 BS",
+      "t0": 100,
+      "t1": 200,
+      "segment": "elder-cataclysms",
       "kind": "epoch"
     },
     {
-      "id": "imperial-founding",
-      "label": "Path to Ascendancy &…",
-      "dates": "~1050s – 1154 BS",
-      "xLeft": 330.2,
-      "xRight": 430,
+      "id": "path-ascendancy",
+      "label": "Path to Ascendancy",
+      "dates": "~1050s–1154 BS",
+      "t0": 200,
+      "t1": 300,
+      "segment": "path-ascendancy",
       "kind": "era"
     },
     {
-      "id": "pale-raraku",
-      "label": "Pale, Chain of Dogs &…",
-      "dates": "1154 – 1164 BS",
-      "xLeft": 436,
-      "xRight": 732.3,
+      "id": "pale-whirlwind",
+      "label": "Pale, Whirlwind & Lether",
+      "dates": "1154–1164 BS",
+      "t0": 300,
+      "t1": 400,
+      "segment": "pale-whirlwind",
+      "kind": "contested"
+    },
+    {
+      "id": "bonehunters-guard",
+      "label": "Bonehunters & Crimson Guard",
+      "dates": "1164–1167 BS",
+      "t0": 400,
+      "t1": 500,
+      "segment": "bonehunters-guard",
       "kind": "era"
     },
     {
-      "id": "lether-bonehunters",
-      "label": "Midnight Tides,…",
-      "dates": "1159 – 1167 BS",
-      "xLeft": 738.3,
-      "xRight": 995.3,
-      "kind": "era"
-    },
-    {
-      "id": "kolanse-convergence",
-      "label": "Darujhistan, Kolanse &…",
-      "dates": "1167 – 1169 BS",
-      "xLeft": 1001.3,
-      "xRight": 1258.3,
+      "id": "kolanse-endgame",
+      "label": "Darujhistan, Kolanse & Assail",
+      "dates": "1167–1169 BS",
+      "t0": 500,
+      "t1": 600,
+      "segment": "kolanse-endgame",
       "kind": "apocalypse"
     },
     {
-      "id": "witness-age",
+      "id": "witness-decade",
       "label": "The Tales of Witness",
-      "dates": "~1178 – 1180 BS",
-      "xLeft": 1264.3,
-      "xRight": 1364,
+      "dates": "~1178–1180 BS",
+      "t0": 600,
+      "t1": 700,
+      "segment": "witness-decade",
       "kind": "era"
     }
   ],
@@ -117,586 +227,918 @@
     {
       "id": "elder-realms",
       "label": "Kurald Galain & Deep Time",
-      "sublabel": "Azathanai, Tiste,…",
-      "yTop": 170,
-      "yBottom": 285,
+      "sublabel": "Tiste, Imass, Kaminsod & Burn",
       "kind": "realm",
-      "tint": "#286d8a"
+      "tint": "#9c3543"
     },
     {
       "id": "quon-tali",
-      "label": "Quon Tali & Malaz",
-      "sublabel": "Imperial Core &…",
-      "yTop": 295,
-      "yBottom": 410,
+      "label": "Quon Tali, Malaz & Korel",
+      "sublabel": "Imperial Core & Crimson Guard",
       "kind": "faction",
-      "tint": "#9c3543"
+      "tint": "#286d8a"
     },
     {
       "id": "genabackis",
       "label": "Genabackis",
-      "sublabel": "Pale, Darujhistan &…",
-      "yTop": 420,
-      "yBottom": 535,
+      "sublabel": "Pale, Darujhistan & Silver Lake",
       "kind": "world",
       "tint": "#2b7a57"
     },
     {
       "id": "seven-cities",
       "label": "Seven Cities",
-      "sublabel": "Whirlwind, Aren & Raraku",
-      "yTop": 545,
-      "yBottom": 660,
+      "sublabel": "Whirlwind, Aren & Y'Ghatan",
       "kind": "world",
-      "tint": "#7b4397"
+      "tint": "#b57d18"
     },
     {
       "id": "lether-kolanse",
-      "label": "Lether & Kolanse",
-      "sublabel": "Edur Empire &…",
-      "yTop": 670,
-      "yBottom": 785,
+      "label": "Lether",
+      "sublabel": "Edur, Spire, Jacuruku & Assail",
       "kind": "world",
-      "tint": "#a37a2b"
+      "tint": "#6a3c85"
     },
     {
-      "id": "necromancers-meta",
-      "label": "Bauchelain, Korbal Broach &…",
-      "sublabel": "Side Novellas &…",
-      "yTop": 795,
-      "yBottom": 910,
+      "id": "necromancers",
+      "label": "Bauchelain & Korbal Broach",
+      "sublabel": "Seven Dark Novellas",
       "kind": "thread",
-      "tint": "#b8541e"
+      "tint": "#b84514"
     }
   ],
   "spans": [
     {
-      "label": "Kurald Galain Civil War",
+      "id": "sp-1",
+      "label": "Tiste Civil War in Kurald Galain",
       "track": "elder-realms",
-      "x0": 150,
-      "x1": 313.7,
-      "y": 272,
-      "h": 13,
+      "t0": 15,
+      "t1": 90,
       "kind": "war",
-      "note": "Mother Dark turns away; Light and Shadow split from Darkness."
+      "books": [
+        "Forge of Darkness",
+        "Fall of Light"
+      ],
+      "note": "~300,000+ BBS — Forge of Darkness and Fall of Light: Mother Dark turns away; Tiste split into Andii, Liosan, and Edur.",
+      "t0Range": [
+        5,
+        15
+      ],
+      "t1Range": [
+        90,
+        100
+      ]
     },
     {
-      "label": "Kellanved’s Imperial Reign",
+      "id": "sp-2",
+      "label": "Kellanved's Imperial Reign",
       "track": "quon-tali",
-      "x0": 362.1,
-      "x1": 763.5,
-      "y": 397,
-      "h": 13,
+      "t0": 230,
+      "t1": 314,
       "kind": "reign",
-      "note": "From Path to Ascendancy founding on Malaz Island to Night of Knives (dates contested against veteran ages)."
+      "books": [
+        "Deadhouse Landing",
+        "Kellanved's Reach",
+        "Forge of the High Mage",
+        "Night of Knives"
+      ],
+      "note": "~1058–1154 BS — From Malaz Island founding to Shadowmoon ascension; century-long span sits uneasily with Old Guard mortal ages.",
+      "t0Range": [
+        220,
+        230
+      ],
+      "t1Range": [
+        314,
+        324
+      ]
     },
     {
-      "label": "Empress Laseen’s Reign",
+      "id": "sp-3",
+      "label": "Empress Laseen's Reign",
       "track": "quon-tali",
-      "x0": 635.5,
-      "x1": 884.8,
-      "y": 397,
-      "h": 13,
+      "t0": 314,
+      "t1": 452,
       "kind": "reign",
-      "note": "Begins with Shadowmoon coup; ends in Return of the Crimson Guard."
+      "books": [
+        "Night of Knives",
+        "Return of the Crimson Guard"
+      ],
+      "note": "1154–1166 BS — From Night of Knives coup to Laseen's fall during Return of the Crimson Guard."
     },
     {
-      "label": "Genabackis & Panion Campaigns",
+      "id": "sp-4",
+      "label": "Genabackis & Pannion Campaigns",
       "track": "genabackis",
-      "x0": 452,
-      "x1": 1032.1,
-      "y": 522,
-      "h": 13,
+      "t0": 355,
+      "t1": 555,
       "kind": "war",
-      "note": "Siege of Pale, Darujhistan crisis, Capustan, and Battle of Coral."
+      "books": [
+        "House of Chains",
+        "Gardens of the Moon",
+        "Memories of Ice",
+        "Toll the Hounds",
+        "Orb Sceptre Throne"
+      ],
+      "note": "1163–1168 BS — Siege of Pale, Darujhistan crisis, Capustan, Battle of Coral, Toll the Hounds, and Orb Sceptre Throne."
     },
     {
-      "label": "Whirlwind Rebellion &…",
+      "id": "sp-5",
+      "label": "Whirlwind & Bonehunters Exodus",
       "track": "seven-cities",
-      "x0": 452,
-      "x1": 855.7,
-      "y": 647,
-      "h": 13,
+      "t0": 372,
+      "t1": 435,
       "kind": "war",
-      "note": "Chain of Dogs, Raraku, Siege of Y’Ghatan, and departure to Malaz City."
+      "books": [
+        "Deadhouse Gates",
+        "House of Chains",
+        "The Bonehunters"
+      ],
+      "note": "1164–1165 BS — Chain of Dogs, Raraku uprising, Y'Ghatan firestorm, and 14th Army mutiny at Malaz City."
     },
     {
-      "label": "Letherii Invasion & March to…",
+      "id": "sp-6",
+      "label": "Edur Conquest & March to Spire",
       "track": "lether-kolanse",
-      "x0": 754.3,
-      "x1": 1138.3,
-      "y": 772,
-      "h": 13,
+      "t0": 342,
+      "t1": 585,
       "kind": "war",
-      "note": "Edur conquest under Rhulad, Bonehunters liberation of Lether, Glass Desert, and Spire."
+      "books": [
+        "Midnight Tides",
+        "House of Chains",
+        "Reaper’s Gale",
+        "Dust of Dreams",
+        "Blood and Bone",
+        "The Crippled God",
+        "Assail"
+      ],
+      "note": "~1159–1169 BS — Midnight Tides conquest, Bonehunters liberation of Lether, Wastelands march, Battle of the Spire, and Assail.",
+      "t0Range": [
+        332,
+        342
+      ],
+      "t1Range": [
+        585,
+        595
+      ]
+    },
+    {
+      "id": "sp-7",
+      "label": "Necromancers' Misadventures",
+      "track": "necromancers",
+      "t0": 320,
+      "t1": 472,
+      "kind": "voyage",
+      "books": [
+        "Blood Follows",
+        "The Lees of Laughter’s End",
+        "The Wurms of Blearmouth",
+        "The Healthy Dead",
+        "Crack’d Pot Trail",
+        "The Fiends of Nightmaria",
+        "Upon a Dark of Evil Overlords"
+      ],
+      "note": "~1155–1165+ BS — Seven darkly comic novellas spanning Moll, the Suncurl, Blearmouth, Quaint, and Farrog.",
+      "t0Range": [
+        310,
+        320
+      ],
+      "t1Range": [
+        472,
+        482
+      ]
     }
   ],
   "events": [
     {
-      "id": "ev-kharkanas-war",
-      "name": "Kurald Galain Civil War & Sundering",
-      "at": [
-        89.9,
-        232.1
-      ],
+      "id": "mal-forge-darkness",
+      "name": "Forge of Darkness & Dragnipur",
+      "t": 25,
+      "segment": "kharkanas-mythic",
       "date": "~300,000+ BBS",
-      "era": "age-of-dark",
+      "era": "kharkanas-mythic",
       "track": "elder-realms",
       "kind": "divergence",
       "major": true,
-      "offset": [
-        10,
-        -4
+      "books": [
+        "Forge of Darkness"
       ],
-      "note": "Forge of Darkness and Fall of Light: rise of Urusander’s Legion, forging of Dragnipur, and division of the Tiste."
+      "note": "In pre-Sundering Kurald Galain, Draconus forges Dragnipur, Urusander's Legion rises, and civil strife begins.",
+      "tRange": [
+        16,
+        34
+      ]
     },
     {
-      "id": "ev-tellann",
-      "name": "Ritual of Tellann",
-      "at": [
-        174.3,
-        216
+      "id": "mal-fall-light",
+      "name": "Battle of Tarns & Tiste Split",
+      "t": 75,
+      "segment": "kharkanas-mythic",
+      "date": "~300,000+ BBS",
+      "era": "kharkanas-mythic",
+      "track": "elder-realms",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Fall of Light"
       ],
+      "note": "Urusander's Legion clashes with Kharkanas in winter civil war; Light, Darkness, and Shadow fracture.",
+      "tRange": [
+        66,
+        84
+      ]
+    },
+    {
+      "id": "mal-tellann",
+      "name": "Ritual of Tellann",
+      "t": 118,
+      "segment": "elder-cataclysms",
       "date": "~298,665 BBS",
-      "era": "tellann-and-fall",
+      "era": "elder-cataclysms",
       "track": "elder-realms",
       "kind": "milestone",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Memories of Ice"
       ],
-      "note": "Olar Ethil and the Imass swear eternal undeath as T’lan Imass to wage war on the Jaghut."
+      "note": "Olar Ethil leads the Imass into eternal undeath as T'lan Imass to wage timeless war on the Jaghut."
     },
     {
-      "id": "ev-fall-kaminsod",
-      "name": "Fall of the Crippled God &…",
-      "at": [
-        235,
-        252.8
-      ],
+      "id": "mal-fall-kaminsod",
+      "name": "Fall of Kaminsod & Kallor",
+      "t": 152,
+      "segment": "elder-cataclysms",
       "date": "~119,739 BBS",
-      "era": "tellann-and-fall",
+      "era": "elder-cataclysms",
       "track": "elder-realms",
       "kind": "apocalypse",
       "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "Memories of Ice"
       ],
-      "note": "Fall of the Crippled God & Kallor’s Curse — Thaumaturgs pull the alien god Kaminsod down onto Jacuruku; Kallor burns his empire and is cursed by K’rul, Draconus, and Sister of Cold Nights."
+      "note": "Jacuruku Thaumaturgs pull alien god Kaminsod from the sky; Kallor burns his empire and is cursed by K'rul, Draconus, and Sister of Cold Nights."
     },
     {
-      "id": "ev-burns-sleep",
-      "name": "Beginning of Burn’s Sleep",
-      "at": [
-        295.7,
-        234.4
-      ],
+      "id": "mal-burns-sleep",
+      "name": "Beginning of Burn's Sleep",
+      "t": 185,
+      "segment": "elder-cataclysms",
       "date": "Year 0 BS",
-      "era": "tellann-and-fall",
+      "era": "elder-cataclysms",
       "track": "elder-realms",
       "kind": "milestone",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Memories of Ice"
       ],
-      "note": "Epoch anchor of the Malazan calendar as the Earth Goddess Burn enters slumber to contain the Crippled God’s poison."
+      "note": "Calendar epoch anchor: Earth Goddess Burn enters deep sleep to contain the Crippled God's spreading infection."
     },
     {
-      "id": "ev-empire-founded",
-      "name": "Founding of the Malazan Empire",
-      "at": [
-        380.1,
-        357.1
+      "id": "mal-dancers-lament",
+      "name": "Dancer & Wu Meet in Li Heng",
+      "t": 215,
+      "segment": "path-ascendancy",
+      "date": "~1050s BS",
+      "era": "path-ascendancy",
+      "track": "quon-tali",
+      "kind": "milestone",
+      "books": [
+        "Dancer's Lament"
       ],
-      "date": "~1058 BS",
-      "era": "imperial-founding",
+      "note": "Young assassin Dorin (Dancer) joins erratic Dal Honese mage Wu (Kellanved) amidst Li Heng's mage rivalries."
+    },
+    {
+      "id": "mal-deadhouse-landing",
+      "name": "Malaz Island & Deadhouse",
+      "t": 240,
+      "segment": "path-ascendancy",
+      "date": "~1056–1058 BS",
+      "era": "path-ascendancy",
+      "track": "quon-tali",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "Deadhouse Landing"
+      ],
+      "note": "Kellanved, Dancer, Surly, and the Crusts seize Malaz Island and unlock the Deadhouse Azath; early Tayschrenn timeline clashes with Bonehunters."
+    },
+    {
+      "id": "mal-kellanveds-reach",
+      "name": "Malazan Empire Proclaimed",
+      "t": 265,
+      "segment": "path-ascendancy",
+      "date": "~1058–1060s BS",
+      "era": "path-ascendancy",
       "track": "quon-tali",
       "kind": "milestone",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Kellanved's Reach"
       ],
-      "note": "Kellanved and Dancer seize Malaz Island and conquer Quon Tali (Path to Ascendancy)."
+      "note": "Kellanved conquers Quon Tali city-states and proclaims the Malazan Empire, beginning a disputed near-century reign."
     },
     {
-      "id": "ev-night-of-knives",
-      "name": "Night of Knives & Shadow Ascension",
-      "at": [
-        584.2,
-        357.1
+      "id": "mal-forge-high-mage",
+      "name": "Falar & Li Heng Campaigns",
+      "t": 288,
+      "segment": "path-ascendancy",
+      "date": "~1060s–1070s BS",
+      "era": "path-ascendancy",
+      "track": "quon-tali",
+      "kind": "battle",
+      "books": [
+        "Forge of the High Mage"
       ],
+      "note": "Malazan fleets smash Falar while Tayschrenn, Dassem Ultor, and Nightchill confront the Protectorate of Li Heng."
+    },
+    {
+      "id": "mal-night-of-knives",
+      "name": "Night of Knives Coup",
+      "t": 310,
+      "segment": "pale-whirlwind",
       "date": "1154 BS",
-      "era": "pale-raraku",
+      "era": "pale-whirlwind",
       "track": "quon-tali",
       "kind": "convergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Night of Knives"
       ],
-      "note": "Shadowmoon convergence in Malaz City: Kellanved and Dancer ascend as Shadowthrone and Cotillion; Surly takes the throne as Empress Laseen."
+      "note": "Shadowmoon convergence in Malaz City: Kellanved and Dancer ascend as Shadowthrone and Cotillion; Surly becomes Empress Laseen."
     },
     {
-      "id": "ev-blood-follows",
-      "name": "Bauchelain & Korbal Broach in Moll",
-      "at": [
-        584.2,
-        857.1
-      ],
+      "id": "mal-blood-follows",
+      "name": "Blood Follows in Moll",
+      "t": 318,
+      "segment": "pale-whirlwind",
       "date": "~1155 BS",
-      "era": "pale-raraku",
-      "track": "necromancers-meta",
+      "era": "pale-whirlwind",
+      "track": "necromancers",
       "kind": "milestone",
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Blood Follows"
       ],
-      "note": "Emancipor Reese enters the necromancers’ service in Blood Follows before the Suncurl voyage."
+      "note": "First Bauchelain and Korbal Broach novella chronologically and by publication; Reese becomes their manservant before fleeing Moll."
     },
     {
-      "id": "ev-karsa-raid",
-      "name": "Karsa Orlong’s Raid on Silver Lake",
-      "at": [
-        772.3,
-        591
+      "id": "mal-lees-laughter",
+      "name": "Voyage of the Suncurl",
+      "t": 325,
+      "segment": "pale-whirlwind",
+      "date": "~1155 BS",
+      "era": "pale-whirlwind",
+      "track": "necromancers",
+      "kind": "milestone",
+      "books": [
+        "The Lees of Laughter’s End"
       ],
-      "date": "1159 BS",
-      "era": "lether-bonehunters",
-      "track": "seven-cities",
+      "note": "Published 3rd (2007) but 2nd chronologically, picking up directly as Bauchelain, Korbal Broach, and Reese sail from Moll."
+    },
+    {
+      "id": "mal-wurms-blearmouth",
+      "name": "Wurms of Blearmouth",
+      "t": 332,
+      "segment": "pale-whirlwind",
+      "date": "~1155 BS",
+      "era": "pale-whirlwind",
+      "track": "necromancers",
+      "kind": "milestone",
+      "books": [
+        "The Wurms of Blearmouth"
+      ],
+      "note": "Published 5th (2012) but 3rd chronologically, directly after the Suncurl sinks, prior to The Healthy Dead and Memories of Ice."
+    },
+    {
+      "id": "mal-healthy-dead",
+      "name": "The Healthy Dead in Quaint",
+      "t": 344,
+      "segment": "pale-whirlwind",
+      "date": "~1159 BS",
+      "era": "pale-whirlwind",
+      "track": "necromancers",
+      "kind": "milestone",
+      "books": [
+        "The Healthy Dead"
+      ],
+      "note": "Published 2nd (2004) but 4th chronologically—explicitly set four years after Lamentable Moll."
+    },
+    {
+      "id": "mal-karsa-raid",
+      "name": "Karsa's Raid on Silver Lake",
+      "t": 346,
+      "segment": "pale-whirlwind",
+      "date": "1159 BS (disputed)",
+      "era": "pale-whirlwind",
+      "track": "genabackis",
       "kind": "milestone",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "House of Chains"
       ],
-      "note": "Opening of House of Chains: Karsa leaves the Teblor highlands, sires Rant, and begins his transformation into the Witness."
+      "note": "Dated 1159 BS in text, yet Karsa witnesses Moon's Spawn fleeing Pale (1163 BS)—a famous four-year Burn's Sleep continuity slip.",
+      "certainty": "disputed",
+      "tAlt": 362,
+      "altDate": "Burn's Sleep slip"
     },
     {
-      "id": "ev-yghatan",
-      "name": "Siege of Y’Ghatan & Birth of the…",
-      "at": [
-        961.3,
-        627.8
-      ],
-      "date": "1164–1165 BS",
-      "era": "lether-bonehunters",
-      "track": "seven-cities",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Siege of Y’Ghatan & Birth of the Bonehunters — The Bonehunters: Tavore’s 14th Army crawls through Y’Ghatan’s firestorm and breaks with Laseen in Malaz City."
-    },
-    {
-      "id": "ev-edur-conquest",
+      "id": "mal-midnight-tides",
       "name": "Edur Conquest of Letheras",
-      "at": [
-        772.3,
-        716
-      ],
-      "date": "1159–1161 BS",
-      "era": "lether-bonehunters",
+      "t": 350,
+      "segment": "pale-whirlwind",
+      "date": "~1159–1161 BS",
+      "era": "pale-whirlwind",
       "track": "lether-kolanse",
       "kind": "battle",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Midnight Tides"
       ],
-      "note": "Midnight Tides: Rhulad Sengar takes the Crippled God’s cursed sword, conquers Letheras, and shorns Trull Sengar."
+      "note": "Flashback set 3 years before Lether's Seventh Closure; Crippled God's sword resurrects Rhulad Sengar as Edur Emperor while Trull is shorn."
     },
     {
-      "id": "ev-lether-liberation",
-      "name": "Bonehunters Invade Lether & Rhulad…",
-      "at": [
-        961.3,
-        752.8
-      ],
-      "date": "1165–1166 BS",
-      "era": "lether-bonehunters",
+      "id": "mal-trull-shorn",
+      "name": "Trull Shorn in the Nascent",
+      "t": 358,
+      "segment": "pale-whirlwind",
+      "date": "1159 BS (1139 typo)",
+      "era": "pale-whirlwind",
       "track": "lether-kolanse",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        17
+      "kind": "paradox",
+      "books": [
+        "House of Chains"
       ],
-      "note": "Bonehunters Invade Lether & Rhulad Falls — Reaper’s Gale: Karsa slays Rhulad Sengar; Trull Sengar is murdered; Tehol Beddict becomes King of Lether."
+      "note": "Infamously misprinted as 1139 BS in House of Chains's prologue; Steven Erikson confirmed the intended date is 1159 BS.",
+      "certainty": "disputed",
+      "tAlt": 374,
+      "altDate": "Burn's Sleep slip"
     },
     {
-      "id": "ev-siege-of-pale",
-      "name": "Siege of Pale & Moon’s Spawn",
-      "at": [
-        470,
-        466
-      ],
+      "id": "mal-siege-pale",
+      "name": "Siege of Pale & Darujhistan",
+      "t": 368,
+      "segment": "pale-whirlwind",
       "date": "1163 BS",
-      "era": "pale-raraku",
+      "era": "pale-whirlwind",
       "track": "genabackis",
       "kind": "battle",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Gardens of the Moon"
       ],
-      "note": "Gardens of the Moon: Tayschrenn’s sorcerous betrayal shatters the Bridgeburners; Nightchill falls; Silverfox’s composite souls ignite."
+      "note": "Moon's Spawn duels Tayschrenn at Pale; Bridgeburners, Anomander Rake, and Kruppe foil Jaghut Tyrant Raest in Darujhistan.",
+      "certainty": "disputed",
+      "tAlt": 384,
+      "altDate": "Burn's Sleep slip"
     },
     {
-      "id": "ev-capustan-coral",
-      "name": "Siege of Capustan & Battle of Coral",
-      "at": [
-        698.3,
-        502.8
-      ],
+      "id": "mal-chain-of-dogs",
+      "name": "Whirlwind & Chain of Dogs",
+      "t": 384,
+      "segment": "pale-whirlwind",
       "date": "1164 BS",
-      "era": "pale-raraku",
-      "track": "genabackis",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Memories of Ice: Silverfox confronts the T’lan Imass; Whiskeyjack dies at Kallor’s hand; Moon’s Spawn sinks into Black Coral."
-    },
-    {
-      "id": "ev-chain-of-dogs",
-      "name": "Whirlwind & Coltaine’s Chain of Dogs",
-      "at": [
-        470,
-        591
-      ],
-      "date": "1163–1164 BS",
-      "era": "pale-raraku",
+      "era": "pale-whirlwind",
       "track": "seven-cities",
       "kind": "battle",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Deadhouse Gates"
       ],
-      "note": "Deadhouse Gates: Sha’ik’s rebellion erupts across Seven Cities; Coltaine leads 30,000 refugees to Aren’s gates before Mallick Rel’s betrayal."
+      "note": "Seven Cities erupts in the Whirlwind; Coltaine leads 30,000 refugees to Aren before Pormqual's betrayal, concurrent with Memories of Ice."
     },
     {
-      "id": "ev-raraku-sisters",
-      "name": "Fall of Raraku & Tavore Slays…",
-      "at": [
-        698.3,
-        627.8
-      ],
+      "id": "mal-pannion-coral",
+      "name": "Capustan & Battle of Coral",
+      "t": 386,
+      "segment": "pale-whirlwind",
       "date": "1164 BS",
-      "era": "pale-raraku",
+      "era": "pale-whirlwind",
+      "track": "genabackis",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Memories of Ice"
+      ],
+      "note": "Onearm's Host, Brood, and Moon's Spawn crush the Pannion Seer at Coral concurrent with Deadhouse Gates; Kallor kills Whiskeyjack."
+    },
+    {
+      "id": "mal-raraku-fall",
+      "name": "Fall of Raraku & Sha'ik",
+      "t": 394,
+      "segment": "pale-whirlwind",
+      "date": "1164 BS",
+      "era": "pale-whirlwind",
       "track": "seven-cities",
       "kind": "death",
       "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "House of Chains"
       ],
-      "note": "Fall of Raraku & Tavore Slays Felisin — House of Chains: Adjunct Tavore breaks the Whirlwind and unknowingly kills her own sister Felisin Paran."
+      "note": "Adjunct Tavore's 14th Army destroys the Whirlwind; Tavore unknowingly kills her sister Felisin as Raraku floods into an inland sea."
     },
     {
-      "id": "ev-crimson-guard",
-      "name": "Battle of Quon Tali & Mallick…",
-      "at": [
-        866.8,
-        357.1
+      "id": "mal-yghatan-bonehunters",
+      "name": "Siege of Y'Ghatan & Mutiny",
+      "t": 422,
+      "segment": "bonehunters-guard",
+      "date": "1164–1165 BS",
+      "era": "bonehunters-guard",
+      "track": "seven-cities",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Bonehunters"
       ],
+      "note": "Tavore's 14th Army crawls through Y'Ghatan's olive-oil inferno to become the Bonehunters, then breaks with Laseen at Malaz City."
+    },
+    {
+      "id": "mal-crackd-pot",
+      "name": "Crack'd Pot Trail",
+      "t": 428,
+      "segment": "bonehunters-guard",
+      "date": "~1165 BS",
+      "era": "bonehunters-guard",
+      "track": "necromancers",
+      "kind": "milestone",
+      "books": [
+        "Crack’d Pot Trail"
+      ],
+      "note": "Published 4th (2009), 5th chronologically; starving caravan of artists escorts Bauchelain and Korbal Broach across desert wastes."
+    },
+    {
+      "id": "mal-fiends-nightmaria",
+      "name": "Fiends of Nightmaria",
+      "t": 448,
+      "segment": "bonehunters-guard",
+      "date": "~1165 BS",
+      "era": "bonehunters-guard",
+      "track": "necromancers",
+      "kind": "milestone",
+      "books": [
+        "The Fiends of Nightmaria"
+      ],
+      "note": "Sixth novella; Bauchelain and Korbal Broach face King Ophal's tribunal in Farrog while dark omens stir."
+    },
+    {
+      "id": "mal-evil-overlords",
+      "name": "Upon a Dark of Evil Overlords",
+      "t": 468,
+      "segment": "bonehunters-guard",
+      "date": "~1165+ BS",
+      "era": "bonehunters-guard",
+      "track": "necromancers",
+      "kind": "milestone",
+      "books": [
+        "Upon a Dark of Evil Overlords"
+      ],
+      "note": "Seventh novella; Emancipor Reese flees his masters through a city beset by petty overlords and rival horrors."
+    },
+    {
+      "id": "mal-crimson-guard",
+      "name": "Return of the Crimson Guard",
+      "t": 450,
+      "segment": "bonehunters-guard",
       "date": "1165–1166 BS",
-      "era": "lether-bonehunters",
+      "era": "bonehunters-guard",
       "track": "quon-tali",
       "kind": "battle",
-      "offset": [
-        0,
-        -13
+      "major": true,
+      "books": [
+        "Return of the Crimson Guard"
       ],
-      "note": "Battle of Quon Tali & Mallick Rel’s Coup — Return of the Crimson Guard: Laseen falls; Mallick Rel seizes the Malazan throne."
+      "note": "K'azz's Vowed return to Quon Tali; Empress Laseen is slain on the plains of Unta and Mallick Rel seizes the Imperial throne."
     },
     {
-      "id": "ev-darujhistan-convergence",
-      "name": "Convergence at Darujhistan & Death…",
-      "at": [
-        1035.3,
-        466
+      "id": "mal-reapers-gale",
+      "name": "Bonehunters Liberate Lether",
+      "t": 458,
+      "segment": "bonehunters-guard",
+      "date": "1165–1166 BS",
+      "era": "bonehunters-guard",
+      "track": "lether-kolanse",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Reaper’s Gale"
       ],
+      "note": "Tavore's Bonehunters storm Letheras; Beak sacrifices himself for the legion; Karsa Orlong finally breaks Rhulad Sengar's cycle."
+    },
+    {
+      "id": "mal-stonewielder",
+      "name": "Fall of the Stormwall",
+      "t": 485,
+      "segment": "bonehunters-guard",
+      "date": "1166–1167 BS",
+      "era": "bonehunters-guard",
+      "track": "quon-tali",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Stonewielder"
+      ],
+      "note": "Under Emperor Mallick Rel, Greymane and Kyle shatter the Lady's pieces along Korel's Stormwall as Stormriders cross."
+    },
+    {
+      "id": "mal-toll-hounds",
+      "name": "Rake Dies in Darujhistan",
+      "t": 518,
+      "segment": "kolanse-endgame",
       "date": "1167 BS",
-      "era": "kolanse-convergence",
+      "era": "kolanse-endgame",
       "track": "genabackis",
       "kind": "convergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Toll the Hounds"
       ],
-      "note": "Convergence at Darujhistan & Death of Rake — Toll the Hounds: Anomander Rake lets Dassem Ultor kill him inside Dragnipur, shattering the sword, releasing Draconus, and returning Mother Dark."
+      "note": "Anomander Rake dies on Vengeance to enter Dragnipur and restore Mother Dark to Kharkanas; Harllo's age (~5–6) clashes with 1164 BS birth."
     },
     {
-      "id": "ev-assail-ice",
-      "name": "Assail & Awakening of Silver Lake",
-      "at": [
-        1224.3,
-        502.8
-      ],
-      "date": "1168–1169 BS",
-      "era": "kolanse-convergence",
-      "track": "genabackis",
-      "kind": "milestone",
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Esslemont’s Assail closes the Novels of the Malazan Empire while the Teblor war gathers."
-    },
-    {
-      "id": "ev-harllo-paradox",
-      "name": "Harllo’s Rubber-Timeline Aging…",
-      "at": [
-        1129.8,
-        857.1
-      ],
-      "date": "1167 BS (contested)",
-      "era": "kolanse-convergence",
-      "track": "necromancers-meta",
-      "kind": "paradox",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Harllo’s Rubber-Timeline Aging Anomaly — Conceived in Capustan (1164 BS), Harllo is ~6 years old in Darujhistan (1167 BS)—canonical poster child for Malazan’s flexible chronology."
-    },
-    {
-      "id": "ev-nahruk-glass",
-      "name": "Nah’ruk Ambush & Crossing the…",
-      "at": [
-        1035.3,
-        716
-      ],
+      "id": "mal-orb-sceptre",
+      "name": "Tyrant's Return in Darujhistan",
+      "t": 548,
+      "segment": "kolanse-endgame",
       "date": "1167–1168 BS",
-      "era": "kolanse-convergence",
+      "era": "kolanse-endgame",
+      "track": "genabackis",
+      "kind": "battle",
+      "books": [
+        "Orb Sceptre Throne"
+      ],
+      "note": "Direct aftermath of Toll the Hounds: Moon's Spawn falls into Lake Azur while Torvald Nom and the Seguleh thwart the Tyrant."
+    },
+    {
+      "id": "mal-dust-dreams",
+      "name": "Nah'ruk Ambush in Wastelands",
+      "t": 534,
+      "segment": "kolanse-endgame",
+      "date": "1167–1168 BS",
+      "era": "kolanse-endgame",
       "track": "lether-kolanse",
       "kind": "battle",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Dust of Dreams"
       ],
-      "note": "Nah’ruk Ambush & Crossing the Glass Desert — Dust of Dreams: The Bonehunters survive K’Chain Nah’ruk skykeeps and march across the Glass Desert toward Kolanse."
+      "note": "Tavore leads the Bonehunters and Letherii across the Wastelands into a devastating K'Chain Nah'ruk skykeep ambush."
     },
     {
-      "id": "ev-spire-unshackling",
-      "name": "Battle of the Spire & Freeing of…",
-      "at": [
-        1224.3,
-        752.8
-      ],
+      "id": "mal-blood-bone",
+      "name": "Jacuruku War & Jade Fall",
+      "t": 562,
+      "segment": "kolanse-endgame",
       "date": "1168 BS",
-      "era": "kolanse-convergence",
+      "era": "kolanse-endgame",
+      "track": "lether-kolanse",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Blood and Bone"
+      ],
+      "note": "Concurrent with The Crippled God on Jacuruku: Thaumaturg rituals and Kallor collide beneath the incoming Jade Strangers."
+    },
+    {
+      "id": "mal-crippled-god",
+      "name": "Battle of the Spire",
+      "t": 570,
+      "segment": "kolanse-endgame",
+      "date": "1168 BS",
+      "era": "kolanse-endgame",
       "track": "lether-kolanse",
       "kind": "convergence",
       "major": true,
-      "offset": [
-        0,
-        17
+      "books": [
+        "The Crippled God"
       ],
-      "note": "Battle of the Spire & Freeing of Kaminsod — The Crippled God: Tavore, Ganoes, Shadowthrone, and Cotillion shatter the Forkrul Assail at the Spire and release Kaminsod home."
+      "note": "Bonehunters, Tiste, and Elder gods hold the Spire against the Forkrul Assail; Cotillion frees Kaminsod to return to his followers."
     },
     {
-      "id": "ev-witness-flood",
-      "name": "Flood of the North & Rant’s Journey",
-      "at": [
-        1314.2,
-        482.1
+      "id": "mal-assail",
+      "name": "Reckoning on Icebound Assail",
+      "t": 590,
+      "segment": "kolanse-endgame",
+      "date": "1168–1169 BS",
+      "era": "kolanse-endgame",
+      "track": "lether-kolanse",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Assail"
       ],
-      "date": "~1178–1180 BS",
-      "era": "witness-age",
+      "note": "Post-Spire finale of Novels of the Malazan Empire: Kyle, Fisher kel Tath, and Jethiss break the Forkrul Assail tyranny on Assail."
+    },
+    {
+      "id": "mal-witness-1",
+      "name": "Flood of Silver Lake & Rant",
+      "t": 625,
+      "segment": "witness-decade",
+      "date": "~1178 BS",
+      "era": "witness-decade",
       "track": "genabackis",
       "kind": "apocalypse",
       "major": true,
-      "offset": [
-        -10,
-        -4
+      "books": [
+        "The God Is Not Willing"
       ],
-      "note": "The God Is Not Willing, No Life Forsaken, and Legacies of Betrayal: melting Jaghut ice floods northern Genabackis as Karsa’s children confront his shadow."
+      "note": "Ten years after Kolanse, Jaghut ice collapses in northern Genabackis; Karsa's son Rant and Malazan marines confront the Teblor flood."
+    },
+    {
+      "id": "mal-witness-2",
+      "name": "Inquisition in Seven Cities",
+      "t": 656,
+      "segment": "witness-decade",
+      "date": "~1178–1179 BS",
+      "era": "witness-decade",
+      "track": "seven-cities",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "No Life Forsaken"
+      ],
+      "note": "Concurrently in Seven Cities, Inquisitor Bornu Blatt, Gracer, and Claw agents navigate Teblor cults and Felisin Younger's shadow."
+    },
+    {
+      "id": "mal-witness-3",
+      "name": "Frontier March of Dunsparrow",
+      "t": 684,
+      "segment": "witness-decade",
+      "date": "~1179–1180 BS",
+      "era": "witness-decade",
+      "track": "seven-cities",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Legacies of Betrayal"
+      ],
+      "note": "Captain Dunsparrow, Sergeant Brage, and Hasten Thenu march from Gila outpost with three enigmatic Jaghut toward a burning city."
     }
   ],
   "links": [
     {
-      "from": "ev-kharkanas-war",
-      "to": "ev-darujhistan-convergence",
+      "from": "mal-forge-darkness",
+      "to": "mal-fall-light",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Dragnipur forged ->…"
+      "label": "Civil war widens",
+      "shortLabel": "Civil war widens",
+      "books": [
+        "Forge of Darkness",
+        "Fall of Light"
+      ],
+      "note": "Tiste factions fracture across Kurald Galain."
     },
     {
-      "from": "ev-fall-kaminsod",
-      "to": "ev-burns-sleep",
+      "from": "mal-fall-kaminsod",
+      "to": "mal-burns-sleep",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Kaminsod’s poison forces…"
+      "label": "Poison slows Burn",
+      "shortLabel": "Poison slows Burn",
+      "books": [
+        "Memories of Ice"
+      ],
+      "note": "Burn enters slumber to contain Kaminsod's alien corruption."
     },
     {
-      "from": "ev-fall-kaminsod",
-      "to": "ev-spire-unshackling",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "120,000-year chaining…"
-    },
-    {
-      "from": "ev-empire-founded",
-      "to": "ev-night-of-knives",
+      "from": "mal-deadhouse-landing",
+      "to": "mal-night-of-knives",
       "kind": "causal",
       "certainty": "disputed",
-      "label": "century-long reign…"
+      "label": "Old Guard aging?",
+      "shortLabel": "Old Guard aging?",
+      "books": [
+        "Deadhouse Landing",
+        "Night of Knives"
+      ],
+      "note": "Path to Ascendancy's ~1050s–1070s BS pacing and Tayschrenn's early High Mage rank contradict GotM/Bonehunters' 96-year timeline."
     },
     {
-      "from": "ev-karsa-raid",
-      "to": "ev-witness-flood",
+      "from": "mal-midnight-tides",
+      "to": "mal-trull-shorn",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Silver Lake raid births…"
-    },
-    {
-      "from": "ev-edur-conquest",
-      "to": "ev-lether-liberation",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Rhulad’s empire meets…"
-    },
-    {
-      "from": "ev-capustan-coral",
-      "to": "ev-harllo-paradox",
-      "kind": "divergence",
       "certainty": "disputed",
-      "label": "3 calendar yrs vs ~6 yrs…"
+      "label": "1139 vs 1159 typo",
+      "shortLabel": "1139 vs 1159 typo",
+      "books": [
+        "Midnight Tides",
+        "House of Chains"
+      ],
+      "note": "House of Chains misprints Trull's shorning as 1139 BS; Erikson confirmed 1159 BS to match Midnight Tides."
     },
     {
-      "from": "ev-raraku-sisters",
-      "to": "ev-yghatan",
+      "from": "mal-karsa-raid",
+      "to": "mal-siege-pale",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "14th Army hunts Leoman…"
+      "certainty": "disputed",
+      "label": "1159 vs 1163 slip",
+      "shortLabel": "1159 vs 1163 slip",
+      "books": [
+        "House of Chains",
+        "Gardens of the Moon"
+      ],
+      "note": "Karsa departs Silver Lake in 1159 BS yet sees Moon's Spawn retreating from Pale in 1163 BS."
     },
     {
-      "from": "ev-darujhistan-convergence",
-      "to": "ev-spire-unshackling",
+      "from": "mal-chain-of-dogs",
+      "to": "mal-pannion-coral",
       "kind": "convergence",
       "certainty": "canonical",
-      "label": "Released Draconus &…"
+      "label": "Concurrent 1164 BS",
+      "shortLabel": "Concurrent 1164 BS",
+      "books": [
+        "Deadhouse Gates",
+        "Memories of Ice"
+      ],
+      "note": "Deadhouse Gates in Seven Cities and Memories of Ice in Genabackis unfold side by side."
+    },
+    {
+      "from": "mal-pannion-coral",
+      "to": "mal-toll-hounds",
+      "kind": "causal",
+      "certainty": "disputed",
+      "label": "Harllo age slip",
+      "shortLabel": "Harllo age slip",
+      "books": [
+        "Memories of Ice",
+        "Toll the Hounds"
+      ],
+      "note": "Stonny's son Harllo is conceived in 1164 BS yet appears ~5–6 years old in Toll the Hounds (1167 BS)."
+    },
+    {
+      "from": "mal-blood-follows",
+      "to": "mal-lees-laughter",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Pub 3rd, Chron 2nd",
+      "shortLabel": "Pub 3rd, Chron 2nd",
+      "books": [
+        "Blood Follows",
+        "The Lees of Laughter’s End"
+      ],
+      "note": "The Lees of Laughter's End directly follows Blood Follows before The Wurms of Blearmouth and The Healthy Dead."
+    },
+    {
+      "from": "mal-yghatan-bonehunters",
+      "to": "mal-crimson-guard",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Civil war erupts",
+      "shortLabel": "Civil war erupts",
+      "books": [
+        "The Bonehunters",
+        "Return of the Crimson Guard"
+      ],
+      "note": "Tavore's break at Malaz City precipitates Return of the Crimson Guard's civil war."
+    },
+    {
+      "from": "mal-yghatan-bonehunters",
+      "to": "mal-reapers-gale",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Voyage to Lether",
+      "shortLabel": "Voyage to Lether",
+      "books": [
+        "The Bonehunters",
+        "Reaper’s Gale"
+      ],
+      "note": "The exiled 14th Army sails across the globe to invade Edur-held Lether."
+    },
+    {
+      "from": "mal-toll-hounds",
+      "to": "mal-orb-sceptre",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Moon's Spawn falls",
+      "shortLabel": "Moon's Spawn falls",
+      "books": [
+        "Toll the Hounds",
+        "Orb Sceptre Throne"
+      ],
+      "note": "Orb Sceptre Throne immediately resolves Darujhistan's post-Toll the Hounds fallout."
+    },
+    {
+      "from": "mal-blood-bone",
+      "to": "mal-crippled-god",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Jade Strangers",
+      "shortLabel": "Jade Strangers",
+      "books": [
+        "Blood and Bone",
+        "The Crippled God"
+      ],
+      "note": "Jacuruku's rituals occur simultaneously with the Battle of the Spire in 1168 BS."
+    },
+    {
+      "from": "mal-crippled-god",
+      "to": "mal-witness-1",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "10-yr Witness leap",
+      "shortLabel": "10-yr Witness leap",
+      "books": [
+        "The Crippled God",
+        "The God Is Not Willing"
+      ],
+      "note": "The Tales of Witness opens roughly one decade after Kaminsod's unchaining."
     }
-  ],
-  "note": "Chronological structure of Malazan (Burn’s Sleep (BS) & Before Burn’s Sleep (BBS) —…). Temporal mechanics: Notorious 'rubber timeline': Steven Erikson explicitly treats mathematical chronology as secondary to dramatic narrative and unreliable in-world historians.; Harllo’s impossible aging: Conceived during the Siege of Capustan in Memories of Ice (1164 BS), Stonny Menackis’s son Harllo appears roughly six years…",
-  "sources": [
-    "https://malazan.fandom.com/wiki/Timeline",
-    "https://malazan.fandom.com/wiki/Burn",
-    "https://malazan.fandom.com/wiki/Crippled_God",
-    "https://malazan.fandom.com/wiki/The_Crippled_God",
-    "https://en.wikipedia.org/wiki/The_Bonehunters",
-    "https://atlasoficeandfireblog.wordpress.com/2025/11/09/malazan-maps-of-the-fallen-redux-01-the-world/"
   ]
 }

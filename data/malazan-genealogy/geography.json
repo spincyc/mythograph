@@ -1,9 +1,18 @@
 {
   "chart": "genealogy",
   "cartouche": [
-    240,
-    42
+    256,
+    36
   ],
+  "sources": [
+    "https://malazan.fandom.com/wiki/Anomander_Rake",
+    "https://malazan.fandom.com/wiki/Draconus",
+    "https://malazan.fandom.com/wiki/Andarist",
+    "https://malazan.fandom.com/wiki/Sandalath_Drukorlat",
+    "https://malazan.fandom.com/wiki/Korlat",
+    "https://malazan.fandom.com/wiki/Nimander_Golit"
+  ],
+  "note": "Malazan spans 300,000+ years of interlocking divine, elder-race, and mortal bloodlines across Kurald Galain, Genabackis, Seven Cities, Quon Tali, and Lether. Genealogical tension drives major arcs in every sub-series: Azathanai/Tiste consorts and bastards (Kharkanas), the fratricidal Sengar brothers (Midnight Tides/Reaper’s Gale), the tragic Paran siblings plus Sha’ik’s adopted heir (Book of the Fallen),…",
   "houses": [
     {
       "id": "azathanai-dark",
@@ -25,7 +34,7 @@
     },
     {
       "id": "tiste-light",
-      "name": "House Urusander & High House Light",
+      "name": "House Urusander",
       "color": "#c9962d",
       "note": "Vatha Urusander (Father Light) and the Tiste Liosan line of Osserc and L’oric."
     },
@@ -56,76 +65,44 @@
   ],
   "bands": [
     {
-      "id": "gen-1",
-      "label": "Tier 1",
+      "id": "kharkanas-tiste",
+      "label": "Kharkanas & Tiste · Azathanai, Purake, Drukorlat & Light",
       "left": 24,
-      "right": 1376,
-      "top": 76,
-      "bottom": 148,
-      "kind": "generation"
+      "right": 716,
+      "top": 72,
+      "bottom": 497,
+      "kind": "world",
+      "tint": "#6a3c85"
     },
     {
-      "id": "gen-2",
-      "label": "Tier 2",
-      "left": 24,
+      "id": "lether-edur",
+      "label": "Lether & Tiste Edur · Sengar, Beddict & Gothos",
+      "left": 738,
       "right": 1376,
-      "top": 171.7,
-      "bottom": 259.7,
-      "kind": "generation"
+      "top": 72,
+      "bottom": 497,
+      "kind": "realm",
+      "tint": "#286d8a"
     },
     {
-      "id": "gen-3",
-      "label": "Tier 3",
+      "id": "malazan-silverfox",
+      "label": "Malazan Empire · House Paran, Shadow & Silverfox",
       "left": 24,
-      "right": 1376,
-      "top": 283.4,
-      "bottom": 371.4,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-4",
-      "label": "Tier 4",
-      "left": 24,
-      "right": 1376,
-      "top": 395.1,
-      "bottom": 483.1,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-5",
-      "label": "Tier 5",
-      "left": 24,
-      "right": 1376,
-      "top": 506.9,
-      "bottom": 594.9,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-6",
-      "label": "Tier 6",
-      "left": 24,
-      "right": 1376,
-      "top": 618.6,
-      "bottom": 706.6,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-7",
-      "label": "Tier 7",
-      "left": 24,
-      "right": 1376,
-      "top": 730.3,
-      "bottom": 818.3,
-      "kind": "generation"
-    },
-    {
-      "id": "gen-8",
-      "label": "Tier 8",
-      "left": 24,
-      "right": 1376,
-      "top": 842,
+      "right": 716,
+      "top": 519,
       "bottom": 912,
-      "kind": "generation"
+      "kind": "house",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "teblor-orlong",
+      "label": "Teblor · Uryd House Orlong",
+      "left": 738,
+      "right": 1376,
+      "top": 519,
+      "bottom": 912,
+      "kind": "house",
+      "tint": "#2b7a57"
     }
   ],
   "nodes": [
@@ -134,7 +111,6 @@
       "name": "Mother Dark",
       "kind": "god",
       "house": "azathanai-dark",
-      "dates": "Pre-Sundering – Present",
       "epithet": "Goddess of Kurald Galain",
       "aliases": [
         "Darkness"
@@ -144,18 +120,15 @@
       "major": true,
       "note": "Living goddess of Darkness who transforms the Tiste into Tiste Andii and turns away after civil war.",
       "at": [
-        807.5,
-        104
-      ],
-      "w": 145,
-      "h": 26
+        370,
+        120
+      ]
     },
     {
       "id": "draconus",
       "name": "Draconus",
       "kind": "god",
       "house": "azathanai-dark",
-      "dates": "Pre-Sundering – Present",
       "epithet": "Suzerain of Night",
       "aliases": [
         "Maker of Dragnipur"
@@ -165,18 +138,15 @@
       "major": true,
       "note": "Azathanai Elder God, consort of Mother Dark, forger of Dragnipur, and father of Arathan, Envy, Spite, Malice, and Korlat.",
       "at": [
-        643.5,
-        104
-      ],
-      "w": 145,
-      "h": 26
+        353.5,
+        177.8
+      ]
     },
     {
       "id": "olar-ethil",
       "name": "Olar Ethil",
       "kind": "god",
       "house": "azathanai-dark",
-      "dates": "Pre-Sundering – 1168 BS",
       "epithet": "First Bonecaster",
       "aliases": [
         "Mother of Fire"
@@ -186,18 +156,15 @@
       "major": false,
       "note": "Ancient Azathanai who became First Bonecaster of the Imass; lays disputed claims to mothering Draconus’s cruel daughters.",
       "at": [
-        496.5,
-        215.7
-      ],
-      "w": 145,
-      "h": 26
+        247.8,
+        177.8
+      ]
     },
     {
       "id": "krul",
       "name": "K’rul",
       "kind": "god",
       "house": "azathanai-dark",
-      "dates": "Pre-Sundering – Present",
       "epithet": "Maker of Paths",
       "aliases": [
         "Elder God of Warrens"
@@ -207,18 +174,15 @@
       "major": false,
       "note": "Azathanai who shaped the Warrens from his own blood and engineered Silverfox’s rebirth through Kruppe’s dream.",
       "at": [
-        328.6,
-        215.7
-      ],
-      "w": 142.7,
-      "h": 26
+        520,
+        235.7
+      ]
     },
     {
       "id": "vatha-urusander",
       "name": "Vatha Urusander",
       "kind": "god",
       "house": "tiste-light",
-      "dates": "Age of Mother Dark",
       "epithet": "Father Light",
       "aliases": [
         "Commander of Urusander’s…"
@@ -228,18 +192,15 @@
       "major": true,
       "note": "Reluctant Tiste legion commander elevated as Father Light during the Kurald Galain civil war.",
       "at": [
-        990.6,
-        215.7
-      ],
-      "w": 118.6,
-      "h": 26
+        396.2,
+        235.7
+      ]
     },
     {
       "id": "osserc",
       "name": "Osserc",
       "kind": "god",
       "house": "tiste-light",
-      "dates": "Age of Mother Dark –…",
       "epithet": "Son of Light",
       "aliases": [
         "Osric",
@@ -250,11 +211,9 @@
       "major": true,
       "note": "Son of Vatha Urusander, Soletaken Eleint, and Tiste Liosan ascendant rival to Anomander Rake.",
       "at": [
-        986.7,
-        550.9
-      ],
-      "w": 127.8,
-      "h": 26
+        254.8,
+        351.3
+      ]
     },
     {
       "id": "loric",
@@ -262,24 +221,21 @@
       "kind": "person",
       "house": "tiste-light",
       "dates": "fl. 1164 BS",
-      "epithet": "High Mage of the…",
+      "epithet": "High Mage of the Whirlwind",
       "era": "malazan-imperial",
       "status": "canonical",
       "major": false,
       "note": "Tiste Liosan son of Osserc who disguises himself as a human mage in Raraku while searching for his missing father.",
       "at": [
-        800.1,
-        774.3
-      ],
-      "w": 109,
-      "h": 26
+        501.2,
+        409.2
+      ]
     },
     {
       "id": "arathan",
       "name": "Arathan",
       "kind": "person",
       "house": "azathanai-dark",
-      "dates": "Age of Mother Dark",
       "epithet": "Bastard of Draconus",
       "aliases": [
         "Ruthan Gudd (disputed…"
@@ -289,18 +245,15 @@
       "major": true,
       "note": "Neglected half-Azathanai son of Draconus raised in Kharkanas and mentored by Gothos; widely theorized but unconfirmed as Ruthan Gudd.",
       "at": [
-        957.1,
-        439.1
-      ],
-      "w": 142.4,
-      "h": 26
+        139.7,
+        351.3
+      ]
     },
     {
       "id": "envy",
       "name": "Envy",
       "kind": "god",
       "house": "azathanai-dark",
-      "dates": "Age of Mother Dark –…",
       "epithet": "Lady Envy",
       "aliases": [
         "Lady Envy"
@@ -310,18 +263,15 @@
       "major": true,
       "note": "Cruel, capricious Elder-blooded daughter of Draconus; bitter rival of her sister Spite.",
       "at": [
-        495.8,
-        774.3
-      ],
-      "w": 122.9,
-      "h": 26
+        206.8,
+        409.2
+      ]
     },
     {
       "id": "spite",
       "name": "Spite",
       "kind": "god",
       "house": "azathanai-dark",
-      "dates": "Age of Mother Dark –…",
       "epithet": "Lady Spite",
       "aliases": [
         "Lady Spite"
@@ -331,54 +281,45 @@
       "major": true,
       "note": "Soletaken Eleint daughter of Draconus and eternal nemesis of her sister Envy.",
       "at": [
-        625.9,
-        439.1
-      ],
-      "w": 123.6,
-      "h": 26
+        176.4,
+        293.5
+      ]
     },
     {
       "id": "malice",
       "name": "Malice",
       "kind": "god",
       "house": "azathanai-dark",
-      "dates": "Age of Mother Dark",
       "epithet": "Third Sister of Draconus",
       "era": "kurald-galain",
       "status": "canonical",
       "major": false,
       "note": "Third daughter of Draconus introduced in Forge of Darkness alongside Envy and Spite.",
       "at": [
-        786.8,
-        439.1
-      ],
-      "w": 145,
-      "h": 26
+        551.1,
+        293.5
+      ]
     },
     {
       "id": "house-purake-parents",
       "name": "House Purake Lineage",
       "kind": "lineage",
       "house": "house-purake",
-      "dates": "Age of Mother Dark",
-      "epithet": "Noble Tiste House of…",
+      "epithet": "Noble Tiste House of Kurald Galain",
       "era": "kurald-galain",
       "status": "canonical",
       "major": false,
       "note": "Ancient Tiste noble house producing the three brothers Anomander Rake, Andarist, and Silchas Ruin.",
       "at": [
-        665.6,
-        215.7
-      ],
-      "w": 145,
-      "h": 26
+        246.2,
+        235.7
+      ]
     },
     {
       "id": "anomander-rake",
       "name": "Anomander Rake",
       "kind": "person",
       "house": "house-purake",
-      "dates": "Age of Mother Dark –…",
       "epithet": "Son of Darkness",
       "aliases": [
         "Anomandaris Purake",
@@ -390,18 +331,15 @@
       "major": true,
       "note": "Eldest brother of House Purake, Lord of Moon’s Spawn, wielder of Dragnipur; sacrifices himself in Darujhistan to return Mother Dark.",
       "at": [
-        661.3,
-        550.9
-      ],
-      "w": 140.3,
-      "h": 26
+        297.7,
+        293.5
+      ]
     },
     {
       "id": "andarist",
       "name": "Andarist",
       "kind": "person",
       "house": "house-purake",
-      "dates": "Age of Mother Dark –…",
       "epithet": "The Grieving Brother",
       "aliases": [
         "Guardian of Drift Avalii"
@@ -411,18 +349,15 @@
       "major": true,
       "note": "Middle Purake brother who refused Eleint blood, guarded the Throne of Shadow and Rake’s brood on Drift Avalii, and died defending it.",
       "at": [
-        1127.5,
-        439.1
-      ],
-      "w": 145,
-      "h": 26
+        422.8,
+        293.5
+      ]
     },
     {
       "id": "silchas-ruin",
       "name": "Silchas Ruin",
       "kind": "person",
       "house": "house-purake",
-      "dates": "Age of Mother Dark –…",
       "epithet": "White Crow",
       "aliases": [
         "The Betrayed"
@@ -432,11 +367,9 @@
       "major": true,
       "note": "Albino youngest Purake brother and Soletaken Eleint; betrayed by Scabandari Bloodeye and imprisoned beneath an Azath house in Letheras.",
       "at": [
-        504.5,
-        550.9
-      ],
-      "w": 123.9,
-      "h": 26
+        602.7,
+        351.3
+      ]
     },
     {
       "id": "nimander-golit",
@@ -450,11 +383,9 @@
       "major": true,
       "note": "First son of Anomander Rake raised on Drift Avalii by Andarist; reluctantly succeeds to leadership of the Tiste Andii in Black Coral.",
       "at": [
-        651.4,
-        774.3
-      ],
-      "w": 120.3,
-      "h": 26
+        334,
+        409.2
+      ]
     },
     {
       "id": "phaed",
@@ -468,104 +399,69 @@
       "major": false,
       "note": "Troubled young Tiste Andii in Nimander’s band; called Nimander and Envy’s daughter in The Bonehunters gossip, but consistently treated as Nimander’s sister/Rake’s brood in Reaper’s Gale and The Crippled God.",
       "at": [
-        467.1,
-        886
-      ],
-      "w": 139.6,
-      "h": 26
+        370,
+        467
+      ]
     },
     {
       "id": "sandalath-drukorlat",
       "name": "Sandalath Drukorlat",
       "kind": "person",
       "house": "house-drukorlat",
-      "dates": "Age of Mother Dark –…",
       "epithet": "Lady of House Drukorlat",
       "era": "kurald-galain",
       "status": "canonical",
       "major": true,
       "note": "Tiste noblewoman whose captivity and violation by Draconus’s finnest produced Korlat; later reborn in Kharkanas with Withal.",
       "at": [
-        834.7,
-        215.7
-      ],
-      "w": 145,
-      "h": 26
+        475.7,
+        177.8
+      ]
     },
     {
       "id": "korlat",
       "name": "Korlat",
       "kind": "person",
       "house": "house-drukorlat",
-      "dates": "Age of Mother Dark –…",
       "epithet": "Soletaken Commander",
       "era": "tiste-sundering",
       "status": "canonical",
       "major": true,
       "note": "Tiste Andii commander and Soletaken Eleint; daughter of Sandalath Drukorlat and Draconus (via his finnest), and beloved of Whiskeyjack.",
       "at": [
-        189.2,
-        550.9
-      ],
-      "w": 145,
-      "h": 26
+        372.4,
+        351.3
+      ]
     },
     {
       "id": "orfantal",
       "name": "Orfantal",
       "kind": "person",
       "house": "house-drukorlat",
-      "dates": "Age of Mother Dark –…",
       "epithet": "Son of Sandalath",
       "era": "tiste-sundering",
       "status": "canonical",
       "major": false,
       "note": "Tiste Andii Soletaken Eleint and brother of Korlat; slain by Kallor in Toll the Hounds.",
       "at": [
-        827.1,
-        550.9
-      ],
-      "w": 141.8,
-      "h": 26
-    },
-    {
-      "id": "whiskeyjack",
-      "name": "Whiskeyjack",
-      "kind": "person",
-      "house": "house-paran",
-      "dates": "fl. 1060s–1164 BS",
-      "epithet": "Commander of the…",
-      "aliases": [
-        "Lord of the Bridgeburners"
-      ],
-      "era": "malazan-imperial",
-      "status": "canonical",
-      "major": true,
-      "note": "Legendary Malazan soldier and Korlat’s lover; murdered by Kallor at Coral and ascended as guardian of Hood’s Gate.",
-      "at": [
-        352.1,
-        550.9
-      ],
-      "w": 131.3,
-      "h": 26
+        489.9,
+        351.3
+      ]
     },
     {
       "id": "house-paran-parents",
       "name": "Lord & Lady Paran",
       "kind": "lineage",
       "house": "house-paran",
-      "dates": "d. c. 1161 BS",
       "epithet": "Untan Noble House",
       "era": "malazan-imperial",
       "status": "canonical",
       "major": false,
       "note": "Untan merchant-nobles whose deaths leave Ganoes, Tavore, and Felisin exposed to Empress Laseen’s noble cull.",
       "at": [
-        1132.6,
-        215.7
-      ],
-      "w": 117.4,
-      "h": 26
+        100.1,
+        567
+      ]
     },
     {
       "id": "ganoes-paran",
@@ -582,11 +478,9 @@
       "major": true,
       "note": "Eldest Paran son, Bridgeburner captain, Host commander, and mortal Master of the Deck of Dragons.",
       "at": [
-        1276,
-        550.9
-      ],
-      "w": 126.5,
-      "h": 26
+        116.7,
+        803.3
+      ]
     },
     {
       "id": "tavore-paran",
@@ -603,11 +497,9 @@
       "major": true,
       "note": "Middle Paran sibling who becomes Adjunct to Empress Laseen, unknowingly slays her sister Felisin at Raraku, and leads the Bonehunters to free the Crippled God.",
       "at": [
-        1129.3,
-        662.6
-      ],
-      "w": 104.9,
-      "h": 26
+        420.8,
+        803.3
+      ]
     },
     {
       "id": "felisin-paran",
@@ -624,11 +516,9 @@
       "major": true,
       "note": "Youngest Paran sibling sent to the Otataral mines to protect her from Laseen’s cull; becomes Whirlwind vessel Sha’ik Reborn and dies by Tavore’s blade.",
       "at": [
-        1131.7,
-        550.9
-      ],
-      "w": 112.7,
-      "h": 26
+        274.4,
+        803.3
+      ]
     },
     {
       "id": "felisin-younger",
@@ -636,25 +526,22 @@
       "kind": "person",
       "house": "house-paran",
       "dates": "fl. 1164–1165 BS",
-      "epithet": "Adopted Daughter of…",
+      "epithet": "Adopted Daughter of Sha’ik",
       "era": "malazan-imperial",
       "status": "canonical",
       "major": false,
       "note": "Seven Cities orphan adopted by Felisin Paran in Raraku; later becomes figurehead of a decadent cult.",
       "at": [
-        955.7,
-        774.3
-      ],
-      "w": 134.3,
-      "h": 26
+        370,
+        882
+      ]
     },
     {
       "id": "tattersail",
       "name": "Tattersail",
       "kind": "person",
       "house": "silverfox-genesis",
-      "dates": "d. 1163 BS",
-      "epithet": "Cadre Mage of the 2nd…",
+      "epithet": "Cadre Mage of the 2nd Army",
       "aliases": [
         "Sail"
       ],
@@ -663,18 +550,15 @@
       "major": true,
       "note": "Malazan Thyr sorceress consumed in a Tellann conflagration with Bellurdan and Nightchill’s corpse, providing Silverfox’s core warmth and memory.",
       "at": [
-        1277.7,
-        215.7
-      ],
-      "w": 124.5,
-      "h": 26
+        235.9,
+        567
+      ]
     },
     {
       "id": "nightchill",
       "name": "Nightchill",
       "kind": "god",
       "house": "silverfox-genesis",
-      "dates": "Elder Era – 1163 BS",
       "epithet": "Sister of Cold Nights",
       "aliases": [
         "High Mage Nightchill"
@@ -684,18 +568,15 @@
       "major": false,
       "note": "Ancient Elder Goddess disguised as a Malazan High Mage, slain at Pale; her soul merges into Silverfox.",
       "at": [
-        575.4,
-        327.4
-      ],
-      "w": 143.7,
-      "h": 26
+        369.1,
+        567
+      ]
     },
     {
       "id": "bellurdan",
       "name": "Bellurdan",
       "kind": "person",
       "house": "silverfox-genesis",
-      "dates": "d. 1163 BS",
       "epithet": "Thelomen High Mage",
       "aliases": [
         "Bellurdan Skullcrusher"
@@ -705,47 +586,39 @@
       "major": false,
       "note": "Towering Thelomen mage devoted to Nightchill; burned in the Tellann accident alongside Tattersail to fuse into Silverfox.",
       "at": [
-        411.4,
-        327.4
-      ],
-      "w": 116.4,
-      "h": 26
+        491.5,
+        567
+      ]
     },
     {
       "id": "pran-chole-seed",
       "name": "Pran Chole’s Seed-Child",
       "kind": "lineage",
       "house": "silverfox-genesis",
-      "dates": "1163 BS",
-      "epithet": "Imass Bonecaster…",
+      "epithet": "Imass Bonecaster Soul-Seed",
       "era": "malazan-imperial",
       "status": "canonical",
       "major": false,
       "note": "Fourth component spirit donated via T’lan Imass Bonecaster Pran Chole in Kruppe’s dream to anchor Silverfox as living Bonecaster.",
       "at": [
-        738.9,
-        327.4
-      ],
-      "w": 115.2,
-      "h": 26
+        628.2,
+        567
+      ]
     },
     {
       "id": "the-mhybe",
       "name": "The Mhybe",
       "kind": "person",
       "house": "silverfox-genesis",
-      "dates": "fl. 1163–1164 BS",
       "epithet": "Vessel of Silverfox",
       "era": "malazan-imperial",
       "status": "canonical",
       "major": true,
       "note": "Young Rhivi mother whose soulless unborn child hosts the four merged spirits, rapidly draining her youth until K’rul grants her a dream-world.",
       "at": [
-        255.5,
-        327.4
-      ],
-      "w": 127.4,
-      "h": 26
+        127.6,
+        645.8
+      ]
     },
     {
       "id": "silverfox",
@@ -753,17 +626,15 @@
       "kind": "composite",
       "house": "silverfox-genesis",
       "dates": "b. 1163 BS",
-      "epithet": "Living Bonecaster of…",
+      "epithet": "Living Bonecaster of the T’lan Imass",
       "era": "malazan-imperial",
       "status": "canonical",
       "major": true,
       "note": "Composite being uniting Tattersail, Nightchill, Bellurdan, and Pran Chole’s seed-child within the Mhybe’s child, tasked with commanding or releasing the T’lan Imass.",
       "at": [
-        191.4,
-        662.6
-      ],
-      "w": 120.4,
-      "h": 26
+        598.8,
+        803.3
+      ]
     },
     {
       "id": "pahlk-orlong",
@@ -777,11 +648,9 @@
       "major": false,
       "note": "Karsa Orlong’s grandfather, whose mythologized lowland raids inspired Karsa before their harsher truth emerged.",
       "at": [
-        1210.5,
-        327.4
-      ],
-      "w": 107.6,
-      "h": 26
+        1057.1,
+        567
+      ]
     },
     {
       "id": "synyg-orlong",
@@ -795,11 +664,9 @@
       "major": false,
       "note": "Son of Pahlk and father of Karsa Orlong; gifted Karsa the warhorse Havok before his raid.",
       "at": [
-        1270.3,
-        662.6
-      ],
-      "w": 109.1,
-      "h": 26
+        1057,
+        672
+      ]
     },
     {
       "id": "karsa-orlong",
@@ -817,11 +684,9 @@
       "major": true,
       "note": "Teblor warrior of the Uryd clan who rejects empire and gods; his early brutal raids leave behind three major offspring whose paths converge in Witness.",
       "at": [
-        1116.7,
-        774.3
-      ],
-      "w": 119.7,
-      "h": 26
+        1057,
+        777
+      ]
     },
     {
       "id": "tonith-agra",
@@ -835,11 +700,9 @@
       "major": true,
       "note": "Teblor daughter of Karsa Orlong from his Rathyd raid; tracks Karsa to Darujhistan via Gnaw and returns in The God Is Not Willing.",
       "at": [
-        985.7,
-        886
-      ],
-      "w": 146,
-      "h": 26
+        864.5,
+        882
+      ]
     },
     {
       "id": "delas-fana",
@@ -853,11 +716,9 @@
       "major": true,
       "note": "Second Rathyd Teblor daughter of Karsa Orlong; nearly the same age as Tonith Agra despite one’s mother being the other’s grandmother.",
       "at": [
-        643.9,
-        886
-      ],
-      "w": 146,
-      "h": 26
+        1049.6,
+        882
+      ]
     },
     {
       "id": "rant",
@@ -865,25 +726,22 @@
       "kind": "person",
       "house": "house-orlong",
       "dates": "b. c. 1159 BS",
-      "epithet": "Blood-Oil Bastard of…",
+      "epithet": "Blood-Oil Bastard of Silver Lake",
       "era": "witness-era",
       "status": "canonical",
       "major": true,
       "note": "Half-Teblor, half-human son of Karsa Orlong and Sarlis of Silver Lake; central POV of The God Is Not Willing.",
       "at": [
-        814.8,
-        886
-      ],
-      "w": 127.8,
-      "h": 26
+        1242.1,
+        882
+      ]
     },
     {
       "id": "kellanved",
       "name": "Kellanved",
       "kind": "person",
       "house": "azathanai-dark",
-      "dates": "fl. 1050s–1154 BS",
-      "epithet": "Founder & First…",
+      "epithet": "Founder",
       "aliases": [
         "Wu"
       ],
@@ -892,19 +750,17 @@
       "major": true,
       "note": "Dal Honese mage who founded the Malazan Empire alongside Dancer before ascending on the night of Laseen’s coup (1154 BS).",
       "at": [
-        1125.7,
-        104
+        240.8,
+        645.8
       ],
-      "w": 125.7,
-      "h": 26
+      "capsule": "malazan-silverfox-cap-1"
     },
     {
       "id": "shadowthrone",
       "name": "Shadowthrone",
       "kind": "god",
       "house": "azathanai-dark",
-      "dates": "1154 BS – Present",
-      "epithet": "King of High House…",
+      "epithet": "King of High House Shadow",
       "aliases": [
         "Ammanas"
       ],
@@ -913,19 +769,17 @@
       "major": true,
       "note": "Ascended identity of Emperor Kellanved ruling the Warren of Meanas/Shadow and orchestrating the unchaining of the Crippled God.",
       "at": [
-        1276.3,
-        104
+        352,
+        645.8
       ],
-      "w": 137.6,
-      "h": 26
+      "capsule": "malazan-silverfox-cap-1"
     },
     {
       "id": "dancer",
       "name": "Dancer",
       "kind": "person",
       "house": "azathanai-dark",
-      "dates": "fl. 1050s–1154 BS",
-      "epithet": "Master Assassin &…",
+      "epithet": "Master Assassin & Co-Founder",
       "aliases": [
         "Dorin Rav"
       ],
@@ -934,19 +788,17 @@
       "major": true,
       "note": "Talon founder and Kellanved’s lifelong partner who ascended into High House Shadow on Shadowmoon 1154 BS.",
       "at": [
-        484.7,
-        104
+        500.5,
+        645.8
       ],
-      "w": 134.8,
-      "h": 26
+      "capsule": "malazan-silverfox-cap-2"
     },
     {
       "id": "cotillion",
       "name": "Cotillion",
       "kind": "god",
       "house": "azathanai-dark",
-      "dates": "1154 BS – Present",
-      "epithet": "The Rope · Patron of…",
+      "epithet": "The Rope",
       "aliases": [
         "The Rope"
       ],
@@ -955,18 +807,16 @@
       "major": true,
       "note": "Ascended identity of Dancer; possesses Itko Kan fisher-girl Sorry/Apsalar to infiltrate the Bridgeburners.",
       "at": [
-        327.5,
-        104
+        613.7,
+        645.8
       ],
-      "w": 141.8,
-      "h": 26
+      "capsule": "malazan-silverfox-cap-2"
     },
     {
       "id": "apsalar",
       "name": "Apsalar",
       "kind": "person",
       "house": "azathanai-dark",
-      "dates": "fl. 1154–1168 BS",
       "epithet": "Vessel of the Rope",
       "aliases": [
         "Sorry"
@@ -976,109 +826,91 @@
       "major": true,
       "note": "Itko Kan fisher-girl possessed by Cotillion to infiltrate the Bridgeburners; retains lethal assassin instincts after release.",
       "at": [
-        174.3,
-        104
-      ],
-      "w": 126.7,
-      "h": 26
+        370.1,
+        724.5
+      ]
     },
     {
       "id": "tomad-sengar",
       "name": "Tomad Sengar",
       "kind": "person",
       "house": "house-sengar",
-      "dates": "fl. 1159–1166 BS",
-      "epithet": "Patriarch of House…",
+      "epithet": "Patriarch of House Sengar",
       "era": "lether-edur",
       "status": "canonical",
       "major": false,
       "note": "Hiroth Tiste Edur father of Fear, Trull, Binadas, and Rhulad; shattered by the Crippled God’s curse on his sons.",
       "at": [
-        894.9,
-        327.4
-      ],
-      "w": 128.8,
-      "h": 26
+        849.7,
+        120
+      ]
     },
     {
       "id": "uruth-sengar",
       "name": "Uruth Sengar",
       "kind": "person",
       "house": "house-sengar",
-      "dates": "fl. 1159–1166 BS",
-      "epithet": "Matriarch of House…",
+      "epithet": "Matriarch of House Sengar",
       "era": "lether-edur",
       "status": "canonical",
       "major": false,
       "note": "Wife of Tomad Sengar and mother of the four Sengar brothers.",
       "at": [
-        1058,
-        327.4
-      ],
-      "w": 129.4,
-      "h": 26
+        977.5,
+        120
+      ]
     },
     {
       "id": "fear-sengar",
       "name": "Fear Sengar",
       "kind": "person",
       "house": "house-sengar",
-      "dates": "d. 1166 BS",
-      "epithet": "Weapons Master of the…",
+      "epithet": "Weapons Master of the Edur",
       "era": "lether-edur",
       "status": "canonical",
       "major": true,
       "note": "Eldest Sengar brother, betrothed to Mayen before Rhulad claims her; slain during the quest for Scabandari’s soul.",
       "at": [
-        665.2,
-        662.6
-      ],
-      "w": 125.1,
-      "h": 26
+        1112.3,
+        206.8
+      ]
     },
     {
       "id": "trull-sengar",
       "name": "Trull Sengar",
       "kind": "person",
       "house": "house-sengar",
-      "dates": "d. 1166 BS",
       "epithet": "Knight of Shadow",
       "era": "lether-edur",
       "status": "canonical",
       "major": true,
       "note": "Second Sengar brother, shorn for opposing Rhulad’s tyranny; becomes Knight of Shadow and beloved of Seren Pedac before being murdered by Sirryn Kanar.",
       "at": [
-        515.2,
-        662.6
-      ],
-      "w": 106.8,
-      "h": 26
+        863.8,
+        206.8
+      ]
     },
     {
       "id": "binadas-sengar",
       "name": "Binadas Sengar",
       "kind": "person",
       "house": "house-sengar",
-      "dates": "d. 1164 BS",
       "epithet": "Kurald Emurlahn Mage",
       "era": "lether-edur",
       "status": "canonical",
       "major": false,
       "note": "Third Sengar brother, skilled in Edur sorcery; slain by Karsa Orlong during the Nascent/Silanda voyage.",
       "at": [
-        982.5,
-        662.6
-      ],
-      "w": 120.6,
-      "h": 26
+        1244.4,
+        206.8
+      ]
     },
     {
       "id": "rhulad-sengar",
       "name": "Rhulad Sengar",
       "kind": "person",
       "house": "house-sengar",
-      "dates": "d. 1166 BS",
-      "epithet": "Emperor of a Thousand…",
+      "epithet": "Emperor of a Thousand Deaths",
       "aliases": [
         "Emperor Rhulad"
       ],
@@ -1087,29 +919,24 @@
       "major": true,
       "note": "Youngest Sengar brother bound to the Crippled God’s cursed sword; dies and resurrects repeatedly in madness until Karsa Orlong grants him final death.",
       "at": [
-        825,
-        662.6
-      ],
-      "w": 126.5,
-      "h": 26
+        879.3,
+        293.5
+      ]
     },
     {
       "id": "seren-pedac",
       "name": "Seren Pedac",
       "kind": "person",
       "house": "house-sengar",
-      "dates": "fl. 1159–1168 BS",
       "epithet": "Acquitor & Mockra Mage",
       "era": "lether-edur",
       "status": "canonical",
       "major": true,
       "note": "Letherii acquitor betrothed to Trull Sengar by Edur sword-gift; bears Trull’s posthumous son.",
       "at": [
-        356.7,
-        662.6
-      ],
-      "w": 142.2,
-      "h": 26
+        976.9,
+        206.8
+      ]
     },
     {
       "id": "trull-seren-child",
@@ -1123,18 +950,15 @@
       "major": false,
       "note": "Infant son of Trull Sengar and Seren Pedac born after Trull’s murder in Letheras.",
       "at": [
-        339.9,
-        774.3
-      ],
-      "w": 120.9,
-      "h": 26
+        1057,
+        467
+      ]
     },
     {
       "id": "gothos",
       "name": "Gothos",
       "kind": "person",
       "house": "azathanai-dark",
-      "dates": "Age of Mother Dark –…",
       "epithet": "Author of Gothos’ Folly",
       "aliases": [
         "Guardian of Deadhouse"
@@ -1144,18 +968,15 @@
       "major": true,
       "note": "Ancient Jaghut scholar, mentor to Arathan, and father of Icarium; trapped in Azath ritual to freeze Lether’s magic.",
       "at": [
-        971.4,
-        104
-      ],
-      "w": 145,
-      "h": 26
+        1110.1,
+        120
+      ]
     },
     {
       "id": "icarium",
       "name": "Icarium",
       "kind": "person",
       "house": "azathanai-dark",
-      "dates": "Ancient – Present",
       "epithet": "Lifestealer",
       "aliases": [
         "The Wanderer"
@@ -1165,73 +986,61 @@
       "major": true,
       "note": "Half-Jaghut, half-Toblakai son of Gothos whose grief-fueled rage shattered a Warren and erased his memory.",
       "at": [
-        1282,
-        439.1
-      ],
-      "w": 110.8,
-      "h": 26
+        1010.2,
+        293.5
+      ]
     },
     {
       "id": "house-beddict-parents",
       "name": "House Beddict Lineage",
       "kind": "lineage",
       "house": "azathanai-dark",
-      "dates": "Pre-1159 BS",
-      "epithet": "Letherii Family of…",
+      "epithet": "Letherii Family of Three Brothers",
       "era": "lether-edur",
       "status": "canonical",
       "major": false,
       "note": "Letherii household whose three sons embody betrayal, eccentric genius, and selfless chivalry.",
       "at": [
-        174.6,
-        215.7
-      ],
-      "w": 117.1,
-      "h": 26
+        1253.3,
+        120
+      ]
     },
     {
       "id": "hull-beddict",
       "name": "Hull Beddict",
       "kind": "person",
       "house": "azathanai-dark",
-      "dates": "d. 1161 BS",
       "epithet": "Eldest Beddict Brother",
       "era": "lether-edur",
       "status": "canonical",
       "major": false,
       "note": "Disillusioned Letherii diplomat who betrays Lether to the Tiste Edur.",
       "at": [
-        477.4,
-        439.1
-      ],
-      "w": 120.2,
-      "h": 26
+        1128.5,
+        293.5
+      ]
     },
     {
       "id": "tehol-beddict",
       "name": "Tehol Beddict",
       "kind": "person",
       "house": "azathanai-dark",
-      "dates": "fl. 1159–1168 BS",
       "epithet": "King of Lether",
       "era": "lether-edur",
       "status": "canonical",
       "major": true,
       "note": "Eccentric genius middle Beddict brother who collapses Lether’s economy with his manservant Bugg (Elder God Mael) and ascends the throne.",
       "at": [
-        334.3,
-        439.1
-      ],
-      "w": 112.6,
-      "h": 26
+        1250.3,
+        293.5
+      ]
     },
     {
       "id": "brys-beddict",
       "name": "Brys Beddict",
       "kind": "person",
       "house": "azathanai-dark",
-      "dates": "fl. 1159–1168 BS",
-      "epithet": "King’s Champion of…",
+      "epithet": "King’s Champion of Lether",
       "aliases": [
         "Finadd Brys"
       ],
@@ -1240,77 +1049,25 @@
       "major": true,
       "note": "Youngest Beddict brother and peerless swordsman; poisoned during King Ezgara’s fall and resurrected by the Guardian of Names.",
       "at": [
-        185,
-        439.1
-      ],
-      "w": 132.8,
-      "h": 26
+        1057.1,
+        380.3
+      ]
     }
   ],
   "unions": [
-    {
-      "partners": [
-        "mother-dark",
-        "draconus"
-      ],
-      "at": [
-        725.5,
-        104
-      ],
-      "kind": "liaison",
-      "certainty": "canonical",
-      "dates": "Age of Mother Dark",
-      "label": "Divine Consorts of…"
-    },
-    {
-      "partners": [
-        "draconus",
-        "olar-ethil"
-      ],
-      "at": [
-        570,
-        159.9
-      ],
-      "kind": "liaison",
-      "certainty": "canonical",
-      "dates": "Pre-Sundering…",
-      "label": "Elder Azathanai Union…",
-      "children": [
-        "envy",
-        "spite",
-        "malice"
-      ]
-    },
     {
       "partners": [
         "draconus",
         "sandalath-drukorlat"
       ],
       "at": [
-        739.1,
-        159.9
+        406.9,
+        177.8
       ],
       "kind": "secret",
       "certainty": "canonical",
       "dates": "Age of Mother Dark",
-      "label": "Finnest Impregnation…",
-      "children": [
-        "korlat"
-      ]
-    },
-    {
-      "partners": [
-        "whiskeyjack",
-        "korlat"
-      ],
-      "at": [
-        270.7,
-        550.9
-      ],
-      "kind": "liaison",
-      "certainty": "canonical",
-      "dates": "1164 BS",
-      "label": "Genabackis Campaign Bond"
+      "label": "Finnest Impregnation"
     },
     {
       "partners": [
@@ -1318,8 +1075,8 @@
         "uruth-sengar"
       ],
       "at": [
-        976.5,
-        327.4
+        913.4,
+        120
       ],
       "kind": "marriage",
       "certainty": "canonical",
@@ -1330,7 +1087,8 @@
         "trull-sengar",
         "binadas-sengar",
         "rhulad-sengar"
-      ]
+      ],
+      "busY": 154.4
     },
     {
       "partners": [
@@ -1338,16 +1096,13 @@
         "seren-pedac"
       ],
       "at": [
-        436,
-        662.6
+        915.8,
+        206.8
       ],
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "1166 BS",
-      "label": "Edur Sword-Betrothal",
-      "children": [
-        "trull-seren-child"
-      ]
+      "label": "Edur Sword-Betrothal"
     },
     {
       "partners": [
@@ -1355,16 +1110,17 @@
         "envy"
       ],
       "at": [
-        573.6,
-        774.3
+        258.8,
+        409.2
       ],
       "kind": "secret",
       "certainty": "canonical",
       "dates": "Pre-1164 BS…",
-      "label": "Bonehunters Tavern…",
+      "label": "Bonehunters Tavern",
       "children": [
         "phaed"
-      ]
+      ],
+      "busY": 429.6
     }
   ],
   "edges": [
@@ -1374,7 +1130,25 @@
       "kind": "divine",
       "certainty": "canonical",
       "label": "First Son of Darkness",
-      "note": "Spiritual/divine investiture rather than biological birth; Rake belongs biologically to House Purake."
+      "note": "Spiritual/divine investiture rather than biological birth; Rake belongs biologically to House Purake.",
+      "via": [
+        [
+          370,
+          91
+        ],
+        [
+          24,
+          91
+        ],
+        [
+          24,
+          264.5
+        ],
+        [
+          297.7,
+          264.5
+        ]
+      ]
     },
     {
       "from": "draconus",
@@ -1382,31 +1156,25 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Revealed in Forge of Darkness; Arathan is half-Azathanai."
-    },
-    {
-      "from": "olar-ethil",
-      "to": "envy",
-      "kind": "parent",
-      "certainty": "disputed",
-      "label": "claimed mother",
-      "note": "Olar Ethil’s claims of motherhood over Envy, Spite, and Malice are notoriously unreliable."
-    },
-    {
-      "from": "olar-ethil",
-      "to": "spite",
-      "kind": "parent",
-      "certainty": "disputed",
-      "label": "claimed mother",
-      "note": "Disputed Azathanai maternity in Kharkanas."
-    },
-    {
-      "from": "draconus",
-      "to": "korlat",
-      "kind": "secret-parent",
-      "certainty": "canonical",
-      "label": "sired via finnest",
-      "note": "Fall of Light reveals Draconus’s finnest impregnated imprisoned Sandalath."
+      "note": "Revealed in Forge of Darkness; Arathan is half-Azathanai.",
+      "via": [
+        [
+          353.5,
+          148.8
+        ],
+        [
+          30,
+          148.8
+        ],
+        [
+          30,
+          322.3
+        ],
+        [
+          139.7,
+          322.3
+        ]
+      ]
     },
     {
       "from": "sandalath-drukorlat",
@@ -1422,7 +1190,25 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Osserc is the son of Vatha Urusander (Father Light)."
+      "note": "Osserc is the son of Vatha Urusander (Father Light).",
+      "via": [
+        [
+          396.2,
+          264.7
+        ],
+        [
+          349.7,
+          264.7
+        ],
+        [
+          349.7,
+          322.3
+        ],
+        [
+          254.8,
+          322.3
+        ]
+      ]
     },
     {
       "from": "osserc",
@@ -1430,7 +1216,25 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "L’oric searches Raraku for his missing father Osserc in House of Chains."
+      "note": "L’oric searches Raraku for his missing father Osserc in House of Chains.",
+      "via": [
+        [
+          254.8,
+          380.3
+        ],
+        [
+          425.3,
+          380.3
+        ],
+        [
+          425.3,
+          437.2
+        ],
+        [
+          501.2,
+          437.2
+        ]
+      ]
     },
     {
       "from": "anomander-rake",
@@ -1438,7 +1242,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Nimander is Anomander Rake’s eldest surviving son."
+      "note": "Nimander is Anomander Rake’s eldest surviving son.",
+      "curve": 0
     },
     {
       "from": "anomander-rake",
@@ -1446,15 +1251,25 @@
       "kind": "parent",
       "certainty": "disputed",
       "label": "brood / lineage",
-      "note": "Reaper’s Gale and The Crippled God treat Phaed as Nimander’s sister among Rake’s children."
-    },
-    {
-      "from": "nimander-golit",
-      "to": "phaed",
-      "kind": "secret-parent",
-      "certainty": "disputed",
-      "label": "rumored father",
-      "note": "Braven Tooth claims in The Bonehunters that Envy bore Phaed to Nimander, contradicted by later books."
+      "note": "Reaper’s Gale and The Crippled God treat Phaed as Nimander’s sister among Rake’s children.",
+      "via": [
+        [
+          297.7,
+          322.5
+        ],
+        [
+          24,
+          322.5
+        ],
+        [
+          24,
+          439
+        ],
+        [
+          370,
+          439
+        ]
+      ]
     },
     {
       "from": "andarist",
@@ -1462,15 +1277,8 @@
       "kind": "foster",
       "certainty": "canonical",
       "label": "raised on Drift Avalii",
-      "note": "Andarist sheltered Rake’s young Andii on Drift Avalii for centuries."
-    },
-    {
-      "from": "gothos",
-      "to": "arathan",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "tutor in Omtose Phellack",
-      "note": "Arathan assists Gothos in writing Gothos’ Folly in Forge of Darkness."
+      "note": "Andarist sheltered Rake’s young Andii on Drift Avalii for centuries.",
+      "curve": -78
     },
     {
       "from": "gothos",
@@ -1478,7 +1286,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Icarium shattered a Warren trying to free Gothos from an Azath House."
+      "note": "Icarium shattered a Warren trying to free Gothos from an Azath House.",
+      "curve": 22
     },
     {
       "from": "felisin-paran",
@@ -1495,7 +1304,24 @@
       "certainty": "canonical",
       "label": "soul component 1",
       "note": "Provides warmth, conscience, and memories of the 2nd Army.",
-      "curve": -84
+      "via": [
+        [
+          235.9,
+          538
+        ],
+        [
+          439.9,
+          538
+        ],
+        [
+          439.9,
+          774.3
+        ],
+        [
+          598.8,
+          774.3
+        ]
+      ]
     },
     {
       "from": "nightchill",
@@ -1504,7 +1330,24 @@
       "certainty": "canonical",
       "label": "soul component 2",
       "note": "Elder Sister of Cold Nights providing ruthless resolve.",
-      "curve": 81.6
+      "via": [
+        [
+          369.1,
+          539
+        ],
+        [
+          433.9,
+          539
+        ],
+        [
+          433.9,
+          774.3
+        ],
+        [
+          598.8,
+          774.3
+        ]
+      ]
     },
     {
       "from": "bellurdan",
@@ -1513,7 +1356,24 @@
       "certainty": "canonical",
       "label": "soul component 3",
       "note": "Thelomen High Mage providing devotion and compassion.",
-      "curve": -64.2
+      "via": [
+        [
+          491.5,
+          539
+        ],
+        [
+          708,
+          539
+        ],
+        [
+          708,
+          832.3
+        ],
+        [
+          598.8,
+          832.3
+        ]
+      ]
     },
     {
       "from": "pran-chole-seed",
@@ -1522,7 +1382,7 @@
       "certainty": "canonical",
       "label": "soul component 4",
       "note": "Imass Bonecaster spirit-seed enabling Silverfox to command the T’lan Imass.",
-      "curve": 84
+      "curve": -102
     },
     {
       "from": "the-mhybe",
@@ -1530,7 +1390,25 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "birth vessel",
-      "note": "Carried the composite entity to term at the cost of her own rapid aging."
+      "note": "Carried the composite entity to term at the cost of her own rapid aging.",
+      "via": [
+        [
+          127.6,
+          674.8
+        ],
+        [
+          165.4,
+          674.8
+        ],
+        [
+          165.4,
+          774.3
+        ],
+        [
+          598.8,
+          774.3
+        ]
+      ]
     },
     {
       "from": "krul",
@@ -1538,7 +1416,25 @@
       "kind": "creation",
       "certainty": "canonical",
       "label": "orchestrated convergence",
-      "note": "Used Kruppe’s dreamscape to fuse the four spirits inside the Mhybe’s child."
+      "note": "Used Kruppe’s dreamscape to fuse the four spirits inside the Mhybe’s child.",
+      "via": [
+        [
+          520,
+          207.7
+        ],
+        [
+          714,
+          207.7
+        ],
+        [
+          714,
+          832.3
+        ],
+        [
+          598.8,
+          832.3
+        ]
+      ]
     },
     {
       "from": "pahlk-orlong",
@@ -1562,7 +1458,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father (Rathyd raid)",
-      "note": "Born to one of two multi-generational Rathyd women assaulted by Karsa."
+      "note": "Born to one of two multi-generational Rathyd women assaulted by Karsa.",
+      "curve": 0
     },
     {
       "from": "karsa-orlong",
@@ -1578,7 +1475,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father (Silver Lake)",
-      "note": "Half-human son born to Sarlis after Karsa’s Silver Lake raid."
+      "note": "Half-human son born to Sarlis after Karsa’s Silver Lake raid.",
+      "curve": 0
     },
     {
       "from": "house-purake-parents",
@@ -1594,7 +1492,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "middle son",
-      "note": "Middle Purake brother."
+      "note": "Middle Purake brother.",
+      "curve": 0
     },
     {
       "from": "house-purake-parents",
@@ -1602,7 +1501,25 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "youngest son",
-      "note": "Albino youngest Purake brother."
+      "note": "Albino youngest Purake brother.",
+      "via": [
+        [
+          246.2,
+          207.7
+        ],
+        [
+          611.2,
+          207.7
+        ],
+        [
+          611.2,
+          322.3
+        ],
+        [
+          602.7,
+          322.3
+        ]
+      ]
     },
     {
       "from": "house-paran-parents",
@@ -1610,7 +1527,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "eldest son",
-      "note": "Heir of House Paran."
+      "note": "Heir of House Paran.",
+      "curve": 56
     },
     {
       "from": "house-paran-parents",
@@ -1618,7 +1536,17 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "middle daughter",
-      "note": "Succeeds Lorn as Adjunct."
+      "note": "Succeeds Lorn as Adjunct.",
+      "via": [
+        [
+          100.1,
+          593
+        ],
+        [
+          420.8,
+          593
+        ]
+      ]
     },
     {
       "from": "house-paran-parents",
@@ -1626,7 +1554,25 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "youngest daughter",
-      "note": "Sent to Otataral mines by Tavore to shield her from Laseen."
+      "note": "Sent to Otataral mines by Tavore to shield her from Laseen.",
+      "via": [
+        [
+          100.1,
+          595
+        ],
+        [
+          184.9,
+          595
+        ],
+        [
+          184.9,
+          774.3
+        ],
+        [
+          274.4,
+          774.3
+        ]
+      ]
     },
     {
       "from": "house-beddict-parents",
@@ -1634,7 +1580,17 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "eldest son",
-      "note": "Eldest Beddict brother."
+      "note": "Eldest Beddict brother.",
+      "via": [
+        [
+          1182.6,
+          120
+        ],
+        [
+          1182.6,
+          293.5
+        ]
+      ]
     },
     {
       "from": "house-beddict-parents",
@@ -1642,7 +1598,8 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "middle son",
-      "note": "Middle Beddict brother."
+      "note": "Middle Beddict brother.",
+      "curve": -78
     },
     {
       "from": "house-beddict-parents",
@@ -1650,7 +1607,17 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "youngest son",
-      "note": "Youngest Beddict brother."
+      "note": "Youngest Beddict brother.",
+      "via": [
+        [
+          1368,
+          120
+        ],
+        [
+          1368,
+          380.3
+        ]
+      ]
     },
     {
       "from": "kellanved",
@@ -1659,7 +1626,7 @@
       "certainty": "canonical",
       "label": "ascended 1154 BS",
       "note": "Emperor Kellanved ascends to claim the Throne of Shadow.",
-      "curve": -26
+      "curve": 0
     },
     {
       "from": "dancer",
@@ -1668,16 +1635,7 @@
       "certainty": "canonical",
       "label": "ascended 1154 BS",
       "note": "Dancer ascends alongside Kellanved as the Rope.",
-      "curve": 26
-    },
-    {
-      "from": "kellanved",
-      "to": "dancer",
-      "kind": "mentorship",
-      "certainty": "canonical",
-      "label": "co-founders of Empire &…",
-      "note": "Lifelong strategic partnership spanning Path to Ascendancy through The Crippled God.",
-      "curve": -84
+      "curve": 0
     },
     {
       "from": "cotillion",
@@ -1686,16 +1644,90 @@
       "certainty": "canonical",
       "label": "possessed as Sorry",
       "note": "Cotillion inhabited her body from 1154–1163 BS, leaving permanent assassin skill.",
-      "curve": 26
+      "curve": -22
+    },
+    {
+      "from": "olar-ethil",
+      "to": "envy",
+      "kind": "divine",
+      "certainty": "canonical",
+      "label": "Elder Azathanai Union",
+      "via": [
+        [
+          32,
+          177.8
+        ],
+        [
+          32,
+          409.2
+        ]
+      ]
+    },
+    {
+      "from": "olar-ethil",
+      "to": "spite",
+      "kind": "divine",
+      "certainty": "canonical",
+      "label": "Elder Azathanai Union",
+      "curve": 56
+    },
+    {
+      "from": "draconus",
+      "to": "malice",
+      "kind": "divine",
+      "certainty": "canonical",
+      "label": "Elder Azathanai Union",
+      "via": [
+        [
+          353.5,
+          148.8
+        ],
+        [
+          566.8,
+          148.8
+        ],
+        [
+          566.8,
+          265.5
+        ],
+        [
+          551.1,
+          265.5
+        ]
+      ]
+    },
+    {
+      "from": "draconus",
+      "to": "korlat",
+      "kind": "divine",
+      "certainty": "canonical",
+      "label": "Finnest Impregnation",
+      "via": [
+        [
+          353.5,
+          148.8
+        ],
+        [
+          18,
+          148.8
+        ],
+        [
+          18,
+          322.3
+        ],
+        [
+          372.4,
+          322.3
+        ]
+      ]
+    },
+    {
+      "from": "seren-pedac",
+      "to": "trull-seren-child",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Edur Sword-Betrothal",
+      "curve": 78
     }
-  ],
-  "note": "Malazan spans 300,000+ years of interlocking divine, elder-race, and mortal bloodlines across Kurald Galain, Genabackis, Seven Cities, Quon Tali, and Lether. Genealogical tension drives major arcs in every sub-series: Azathanai/Tiste consorts and bastards (Kharkanas), the fratricidal Sengar brothers (Midnight Tides/Reaper’s Gale), the tragic Paran siblings plus Sha’ik’s adopted heir (Book of the Fallen),…",
-  "sources": [
-    "https://malazan.fandom.com/wiki/Anomander_Rake",
-    "https://malazan.fandom.com/wiki/Draconus",
-    "https://malazan.fandom.com/wiki/Andarist",
-    "https://malazan.fandom.com/wiki/Sandalath_Drukorlat",
-    "https://malazan.fandom.com/wiki/Korlat",
-    "https://malazan.fandom.com/wiki/Nimander_Golit"
   ]
 }

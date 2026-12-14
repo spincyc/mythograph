@@ -1,478 +1,593 @@
 {
   "chart": "timeline",
-  "calendar": "Real-world Spring 1970 Southern California calendar…",
+  "archetype": "clock",
   "cartouche": [
-    256,
+    290,
     36
   ],
-  "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
-    "ticks": [
+  "calendar": "Spring 1970 Southern California Clock",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Inherent_Vice",
+    "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Main_Page",
+    "https://en.wikipedia.org/wiki/1970_NBA_Finals",
+    "https://en.wikipedia.org/wiki/Kent_State_shootings",
+    "https://en.wikipedia.org/wiki/ARPANET",
+    "https://en.wikipedia.org/wiki/Manhattan_Beach,_California",
+    "https://en.wikipedia.org/wiki/Parker_Center"
+  ],
+  "note": "A razor-tight 46-day Los Angeles psychedelic-noir countdown synchronized to real-world Spring 1970 calendar and broadcast markers",
+  "clock": {
+    "t0": 0,
+    "t1": 400,
+    "stepMajor": 100,
+    "stepMinor": 50,
+    "format": "day",
+    "prologue": {
+      "label": "1969 Golden Fang Roots",
+      "dates": "1969 – Early Mar 1970",
+      "width": 118,
+      "t0": -105,
+      "t1": -5
+    },
+    "phases": [
       {
-        "x": 180.1,
-        "label": "1969 – Early Mar…",
-        "sublabel": "Backstory ·…",
+        "label": "1969 Golden Fang Roots",
+        "t0": 0,
+        "t1": 100,
+        "tone": "dawn"
+      },
+      {
+        "label": "Holy Week & Murder",
+        "t0": 100,
+        "t1": 200,
+        "tone": "morning"
+      },
+      {
+        "label": "Vegas, Ojai & Fang",
+        "t0": 200,
+        "t1": 300,
+        "tone": "afternoon"
+      },
+      {
+        "label": "Kent State & Game 7",
+        "t0": 300,
+        "t1": 400,
+        "tone": "dusk"
+      }
+    ],
+    "chimes": [
+      {
+        "t": 0,
+        "label": "1969 – Early Mar 1970",
         "major": true
       },
       {
-        "x": 497.2,
-        "label": "Mar 24 – Mar 31,…",
-        "sublabel": "Late March 1970…",
+        "t": 100,
+        "label": "Mar 24 – Mar 31, 1970",
         "major": true
       },
       {
-        "x": 845.1,
-        "label": "Apr 1 – Apr 25,…",
-        "sublabel": "April 1970 ·…",
+        "t": 200,
+        "label": "Apr 1 – Apr 25",
         "major": true
       },
       {
-        "x": 1193,
-        "label": "Apr 26 – May 8,…",
-        "sublabel": "Late April – May…",
+        "t": 300,
+        "label": "Apr 26 – May 8",
         "major": true
       }
     ]
   },
-  "eras": [
+  "axis": {
+    "ticks": [
+      {
+        "t": 8,
+        "label": "1969 – Early Mar 1970",
+        "major": true
+      },
+      {
+        "t": 108,
+        "label": "Mar 24 – Mar 31",
+        "major": true
+      },
+      {
+        "t": 208,
+        "label": "Apr 1 – Apr 25",
+        "major": true
+      },
+      {
+        "t": 308,
+        "label": "Apr 26 – May 8",
+        "major": true
+      }
+    ]
+  },
+  "synchronies": [
     {
-      "id": "pre-case-1969",
-      "label": "Backstory · Before the Fog",
-      "dates": "1969 – Early Mar 1970",
-      "xLeft": 40,
-      "xRight": 320.2,
-      "kind": "epoch"
-    },
-    {
-      "id": "march-opening",
-      "label": "Late March 1970 · Shasta's…",
-      "dates": "Mar 24 – Mar 31, 1970",
-      "xLeft": 326.2,
-      "xRight": 668.1,
-      "kind": "era"
-    },
-    {
-      "id": "april-conspiracy",
-      "label": "April 1970 · ARPAnet,…",
-      "dates": "Apr 1 – Apr 25, 1970",
-      "xLeft": 674.1,
-      "xRight": 1016,
-      "kind": "era"
-    },
-    {
-      "id": "may-showdown",
-      "label": "Late April – May 8, 1970 ·…",
-      "dates": "Apr 26 – May 8, 1970",
-      "xLeft": 1022,
-      "xRight": 1364,
-      "kind": "era"
+      "id": "sync-1",
+      "t": 383.5,
+      "label": "Simultaneous turning point",
+      "tracks": [
+        "harlingen",
+        "lapd-fbi"
+      ],
+      "kind": "meeting"
     }
   ],
   "tracks": [
     {
-      "id": "doc-investigation",
+      "id": "doc",
       "label": "Doc Sportello's Case",
-      "sublabel": "Gordita Beach PI,…",
-      "yTop": 170,
-      "yBottom": 310,
+      "sublabel": "Gordita Beach PI",
+      "kind": "personal",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "wolfmann-shasta",
+      "label": "Wolfmann & Shasta Fay",
+      "sublabel": "Vanished tycoon & ex-lover",
       "kind": "personal",
       "tint": "#286d8a"
     },
     {
-      "id": "wolfmann-shasta",
-      "label": "Mickey Wolfmann & Shasta Fay",
-      "sublabel": "Channel View Estates,…",
-      "yTop": 320,
-      "yBottom": 460,
-      "kind": "thread",
-      "tint": "#9c3543"
-    },
-    {
-      "id": "harlingen-family",
+      "id": "harlingen",
       "label": "Coy & Hope Harlingen",
-      "sublabel": "The Boards, Vigilant…",
-      "yTop": 470,
-      "yBottom": 610,
+      "sublabel": "The Boards & undercover",
       "kind": "personal",
       "tint": "#2b7a57"
     },
     {
       "id": "golden-fang",
-      "label": "The Golden Fang & Underworld",
-      "sublabel": "Schooner, Blatnoyd,…",
-      "yTop": 620,
-      "yBottom": 760,
+      "label": "The Golden Fang",
+      "sublabel": "Schooner, cartel & clinic",
       "kind": "faction",
-      "tint": "#7b4397"
+      "tint": "#b57d18"
     },
     {
       "id": "lapd-fbi",
       "label": "Bigfoot, LAPD & FBI",
-      "sublabel": "Parker Center,…",
-      "yTop": 770,
-      "yBottom": 910,
+      "sublabel": "Parker Center & COINTELPRO",
       "kind": "faction",
-      "tint": "#a37a2b"
+      "tint": "#6a3c85"
     }
   ],
   "spans": [
     {
-      "label": "Coy Harlingen's Deep-Cover 'Death'",
-      "track": "harlingen-family",
-      "x0": 162.1,
-      "x1": 826.6,
-      "y": 597,
-      "h": 13,
-      "kind": "hibernation",
-      "note": "Forced by Vigilant California to fake an overdose death and inform on counterculture circles."
-    },
-    {
-      "label": "Doc Sportello's Spring 1970…",
-      "track": "doc-investigation",
-      "x0": 342.2,
-      "x1": 916.6,
-      "y": 297,
-      "h": 13,
+      "id": "sp-1",
+      "label": "Doc's 46-Day Investigation",
+      "track": "doc",
+      "t0": 110,
+      "t1": 394,
       "kind": "era",
-      "note": "Six-week inquiry linking three client leads into the Golden Fang syndicate."
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Mar 24–May 8, 1970 — Continuous noir investigation from Gordita Beach to Las Vegas, Ojai, Topanga, and San Pedro."
     },
     {
-      "label": "Mickey Wolfmann's Abduction &…",
+      "id": "sp-2",
+      "label": "Shasta's Pacific Voyage",
       "track": "wolfmann-shasta",
-      "x0": 162.1,
-      "x1": 826.6,
-      "y": 447,
-      "h": 13,
-      "kind": "hibernation",
-      "note": "Removed from Channel View Estates to Ojai's Chryskylodon Institute before resurfacing under FBI guard in Las Vegas."
-    },
-    {
-      "label": "Shasta Fay's Voyage Aboard The…",
-      "track": "wolfmann-shasta",
-      "x0": 698.6,
-      "x1": 1211,
-      "y": 447,
-      "h": 13,
+      "t0": 128,
+      "t1": 316,
       "kind": "voyage",
-      "note": "Disappears out of Marina del Rey/San Pedro aboard the mysterious three-masted schooner before washing back into LA."
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Late Mar–Late Apr 1970 — Shasta vanishes aboard the three-masted schooner Golden Fang before washing back into Los Angeles."
+    },
+    {
+      "id": "sp-3",
+      "label": "Wolfmann at Chryskylodon",
+      "track": "wolfmann-shasta",
+      "t0": 140,
+      "t1": 264,
+      "kind": "hibernation",
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Late Mar–Mid Apr 1970 — Federal agents detain and reprogram billionaire developer Mickey Wolfmann after his acid epiphany."
+    },
+    {
+      "id": "sp-4",
+      "label": "Coy Undercover for Vigilant",
+      "track": "harlingen",
+      "t0": 42,
+      "t1": 378,
+      "kind": "hibernation",
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Late 1969–May 7, 1970 — Presumed-dead surf saxophonist forced to inform for Vigilant California and infiltrate Chryskylodon."
+    },
+    {
+      "id": "sp-5",
+      "label": "1970 NBA Finals (Lakers–Knicks)",
+      "track": "lapd-fbi",
+      "t0": 288,
+      "t1": 394,
+      "kind": "cycle",
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Apr 24–May 8, 1970 — Real-world seven-game championship broadcast anchoring the final third of the novel."
     }
   ],
   "events": [
     {
-      "id": "iv-indelicato-murder",
-      "name": "Murder of LAPD Detective Vincent…",
-      "at": [
-        180.1,
-        845.6
-      ],
+      "id": "iv-indelicato-1969",
+      "name": "Vincent Indelicato Murdered",
+      "t": 16,
       "date": "1969",
-      "era": "pre-case-1969",
+      "era": "backstory-1969",
       "track": "lapd-fbi",
       "kind": "death",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Inherent Vice"
       ],
-      "note": "Murder of LAPD Detective Vincent Indelicato — Loan shark Adrian Prussia orders enforcer Puck Beaverton to kill Detective Vincent Indelicato, leaving partner Bigfoot Bjornsen nursing a silent vendetta."
+      "note": "Moneylender-assassin Adrian Prussia kills Detective Vincent Indelicato—a concealed grudge that secretly motivates Bigfoot Bjornsen to aim Doc Sportello straight at Prussia a year later."
     },
     {
-      "id": "iv-coy-faked-death",
-      "name": "Coy Harlingen Fakes Death for…",
-      "at": [
-        180.1,
-        545.6
-      ],
+      "id": "iv-coy-drowns",
+      "name": "Coy Harlingen Fakes Drowning",
+      "t": 42,
       "date": "Late 1969",
-      "era": "pre-case-1969",
-      "track": "harlingen-family",
+      "era": "backstory-1969",
+      "track": "harlingen",
       "kind": "divergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Inherent Vice"
       ],
-      "note": "Coy Harlingen Fakes Death for Vigilant California — Surf saxophonist Coy Harlingen is cleaned up by right-wing informer network Vigilant California and forced to abandon Hope and Amethyst as a presumed overdose casualty."
+      "note": "Following an overdose, Coy's death is faked by federal handlers and Vigilant California, forcing him underground away from his wife Hope and infant daughter Amethyst."
     },
     {
-      "id": "iv-wolfmann-epiphany",
-      "name": "Mickey Wolfmann's Acid Epiphany &…",
-      "at": [
-        180.1,
-        395.6
-      ],
+      "id": "iv-wolfmann-acid",
+      "name": "Wolfmann Plans Arrepentimiento",
+      "t": 68,
       "date": "Early 1970",
-      "era": "pre-case-1969",
+      "era": "backstory-1969",
       "track": "wolfmann-shasta",
       "kind": "revelation",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Inherent Vice"
       ],
-      "note": "Mickey Wolfmann's Acid Epiphany & Arrepentimiento Plan — Haunted by paving over Tariq Khalil's neighborhood for Channel View Estates—and falling for Shasta Fay—billionaire developer Mickey Wolfmann decides to give his fortune away as a…"
+      "note": "Guilt-stricken over paving Southern California, developer Mickey Wolfmann drops acid and vows to build Arrepentimiento, a free Nevada desert community—alarming wife Sloane and federal agencies."
     },
     {
-      "id": "iv-shasta-visits-doc",
-      "name": "Shasta Fay Hepworth Visits Doc in…",
-      "at": [
-        360.2,
-        226
+      "id": "iv-fang-sails",
+      "name": "Schooner Golden Fang Sails",
+      "t": 88,
+      "date": "Early Mar 1970",
+      "era": "backstory-1969",
+      "track": "golden-fang",
+      "kind": "milestone",
+      "books": [
+        "Inherent Vice"
       ],
-      "date": "Tues, Mar 24, 1970",
-      "era": "march-opening",
-      "track": "doc-investigation",
+      "note": "Maritime lawyer Sauncho Smilax tracks rumors of the ghostly ex-smuggling schooner bearing twenty kilos of Indochinese heroin toward Southern California."
+    },
+    {
+      "id": "iv-shasta-visits",
+      "name": "Shasta Visits Gordita Beach",
+      "t": 112,
+      "date": "Tue Mar 24, 1970",
+      "era": "holy-week-mar",
+      "track": "doc",
       "kind": "milestone",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Inherent Vice"
       ],
-      "note": "Shasta Fay Hepworth Visits Doc in Gordita Beach — On the Tuesday before Easter, Shasta arrives at Doc Sportello's bungalow in flatland disguise warning of a scheme by Sloane Wolfmann and Riggs Warbling to institutionalize Mickey—then…"
+      "note": "On the Tuesday before Easter, Doc Sportello's ex-girlfriend Shasta visits in straight 'flatland' clothes, claiming Sloane Wolfmann and lover Riggs Warbling plan to commit Mickey to a loony bin."
     },
     {
-      "id": "iv-tariq-hires-doc",
-      "name": "Tariq Khalil Hires Doc to Find…",
-      "at": [
-        634.1,
-        270.8
-      ],
-      "date": "Mar 25, 1970",
-      "era": "march-opening",
-      "track": "doc-investigation",
-      "kind": "milestone",
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Tariq Khalil Hires Doc to Find Glen Charlock — Ex-Black Guerrilla Family inmate Tariq Khalil hires Doc to collect a prison debt from Aryan Brotherhood bodyguard Glen Charlock, who works for Mickey Wolfmann."
-    },
-    {
-      "id": "iv-chick-planet-ambush",
-      "name": "Chick Planet Massage Ambush & Glen…",
-      "at": [
-        497.2,
-        695.6
-      ],
-      "date": "Late Mar 1970",
-      "era": "march-opening",
-      "track": "golden-fang",
+      "id": "iv-chick-planet",
+      "name": "Tariq & Chick Planet Sap-Job",
+      "t": 134,
+      "date": "Wed Mar 25, 1970",
+      "era": "holy-week-mar",
+      "track": "doc",
       "kind": "death",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Inherent Vice"
       ],
-      "note": "Chick Planet Massage Ambush & Glen Charlock's Murder — Investigating Channel View Estates, Doc is knocked out with a baseball bat at Chick Planet Massage and wakes beside Glen Charlock's shot corpse—getting dragged to Parker Center by…"
+      "note": "Hired separately by ex-con Tariq Khalil to collect a debt from Aryan bodyguard Glen Charlock, Doc visits Chick Planet Massage, gets knocked cold from behind, and wakes beside Charlock's shot corpse."
     },
     {
-      "id": "iv-hope-hires-doc",
-      "name": "Hope Harlingen Hires Doc Believing…",
-      "at": [
-        497.2,
-        545.6
-      ],
-      "date": "Late Mar 1970",
-      "era": "march-opening",
-      "track": "harlingen-family",
-      "kind": "milestone",
+      "id": "iv-parker-center",
+      "name": "Bigfoot Grills Doc at LAPD",
+      "t": 156,
+      "date": "Thu Mar 26, 1970",
+      "era": "holy-week-mar",
+      "track": "lapd-fbi",
+      "kind": "convergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Inherent Vice"
       ],
-      "note": "Hope Harlingen Hires Doc Believing Coy Is Alive — Refusing to accept Coy's reported death, Hope Harlingen visits Doc in Gordita Beach with signs that her husband is still alive around Los Angeles."
+      "note": "Flat-top LAPD detective and TV pitchman Bigfoot Bjornsen arrests Doc for Charlock's murder, noting Mickey Wolfmann and Shasta have both vanished into thin air."
     },
     {
-      "id": "iv-arpanet-schooner",
-      "name": "UCLA ARPAnet Search & The Golden…",
-      "at": [
-        708.1,
-        676
+      "id": "iv-easter-hope",
+      "name": "Easter Weekend & Hope's Plea",
+      "t": 182,
+      "date": "Mar 28–29, 1970",
+      "era": "holy-week-mar",
+      "track": "harlingen",
+      "kind": "milestone",
+      "books": [
+        "Inherent Vice"
       ],
+      "note": "Over Easter weekend, recovering addict Hope Harlingen convinces Doc that her supposedly drowned husband Coy is alive after spotting his smile in a TV crowd."
+    },
+    {
+      "id": "iv-ucla-arpanet",
+      "name": "UCLA ARPAnet & Golden Fang",
+      "t": 214,
       "date": "Early Apr 1970",
-      "era": "april-conspiracy",
+      "era": "april-labyrinth",
+      "track": "doc",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Using early UCLA ARPAnet terminals and dental-clinic clues, Doc learns the Golden Fang is simultaneously a schooner, an Indochinese heroin cartel, a dentist tax-shelter, and an elite rehab network."
+    },
+    {
+      "id": "iv-coy-topanga",
+      "name": "Coy Spotted Alive in Topanga",
+      "t": 228,
+      "date": "Early Apr 1970",
+      "era": "april-labyrinth",
+      "track": "harlingen",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "At a foggy Topanga house party, Doc catches Coy playing with surf band The Boards; Coy whispers he is trapped informing for Vigilant California and begs Doc to help him go home."
+    },
+    {
+      "id": "iv-blatnoyd-slain",
+      "name": "Dr. Rudy Blatnoyd Murdered",
+      "t": 244,
+      "date": "Mid-Apr 1970",
+      "era": "april-labyrinth",
+      "track": "golden-fang",
+      "kind": "death",
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Vampiric dentist Rudy Blatnoyd—linked to both the Golden Fang cartel and underage parties—turns up murdered, tightening Bigfoot's pressure on Doc."
+    },
+    {
+      "id": "iv-las-vegas",
+      "name": "Las Vegas Kismet & FBI Guard",
+      "t": 260,
+      "date": "Mid-Apr 1970",
+      "era": "april-labyrinth",
+      "track": "wolfmann-shasta",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Flying to Las Vegas, Doc finds Mickey Wolfmann guarded by FBI agents Flatweed and Borderline—mentally scrubbed of Arrepentimiento—and crosses paths with hitman Puck Beaverton."
+    },
+    {
+      "id": "iv-ojai-chryskylodon",
+      "name": "Ojai Chryskylodon Infiltration",
+      "t": 276,
+      "date": "Late Apr 1970",
+      "era": "april-labyrinth",
       "track": "golden-fang",
       "kind": "discovery",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Inherent Vice"
       ],
-      "note": "UCLA ARPAnet Search & The Golden Fang Schooner — Maritime lawyer Sauncho Smilax tracks the mysterious three-masted schooner The Golden Fang from Marina del Rey to San Pedro while skip-tracer Fritz Drybeam and Sparky query UCLA's fledgling…"
+      "note": "Up in Ojai's Golden Fang sanctuary, Doc confirms that Mickey underwent brainwashing there while undercover Coy watches over him—and hears whispers of Shasta's Pacific ordeal."
     },
     {
-      "id": "iv-blatnoyd-murder",
-      "name": "Vampire-Bitten Murder of Dr. Rudy…",
-      "at": [
-        982,
-        720.8
-      ],
-      "date": "Apr 1970",
-      "era": "april-conspiracy",
+      "id": "iv-finals-begin",
+      "name": "NBA Finals Game 1 & Schooner",
+      "t": 291,
+      "date": "Apr 24, 1970",
+      "era": "april-labyrinth",
       "track": "golden-fang",
-      "kind": "death",
-      "offset": [
-        0,
-        17
+      "kind": "milestone",
+      "books": [
+        "Inherent Vice"
       ],
-      "note": "Vampire-Bitten Murder of Dr. Rudy Blatnoyd — Cocaine-addled Beverly Hills dentist Dr. Rudy Blatnoyd—fronting the Golden Fang's dental tax-shelter syndicate—turns up dead with twin puncture wounds."
-    },
-    {
-      "id": "iv-las-vegas-kismet",
-      "name": "Las Vegas Kismet Lounge ·…",
-      "at": [
-        845.1,
-        395.6
-      ],
-      "date": "Mid Apr 1970",
-      "era": "april-conspiracy",
-      "track": "wolfmann-shasta",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Las Vegas Kismet Lounge · Reprogrammed Wolfmann & FBI — Flying to Vegas, Doc spots Mickey Wolfmann reprogrammed back into a ruthless tycoon under FBI Agents Flatweed and Borderline, while Trillium Fortnight warns Doc that Neo-Nazi…"
-    },
-    {
-      "id": "iv-chryskylodon-ojai",
-      "name": "Ojai Chryskylodon Institute · Doc…",
-      "at": [
-        845.1,
-        545.6
-      ],
-      "date": "Late Apr 1970",
-      "era": "april-conspiracy",
-      "track": "harlingen-family",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ojai Chryskylodon Institute · Doc Finds Undercover Coy — Infiltrating the Golden Fang's hillside Ojai behavioral clinic, Doc confirms Wolfmann was reprogrammed there and talks directly with undercover saxophonist Coy Harlingen."
+      "note": "As Game 1 of the NBA Finals tips off, the Coast Guard exchanges fire in offshore mist with the arriving Golden Fang schooner near San Pedro and Marina del Rey."
     },
     {
       "id": "iv-shasta-returns",
-      "name": "Shasta Washes Back to Gordita Beach",
-      "at": [
-        1193,
-        395.6
-      ],
+      "name": "Shasta Returns to Gordita",
+      "t": 314,
       "date": "Late Apr 1970",
-      "era": "may-showdown",
+      "era": "may-finals",
       "track": "wolfmann-shasta",
       "kind": "convergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Inherent Vice"
       ],
-      "note": "After surviving a harrowing Pacific voyage aboard The Golden Fang, Shasta returns briefly to Doc's bungalow—sharing an aching, rain-swept reconciliation before slipping away again."
+      "note": "Reappearing at Doc's bungalow after her harrowing voyage aboard the Golden Fang, Shasta spends one haunting, tender night with Doc before drifting out of reach again."
     },
     {
       "id": "iv-prussia-shootout",
-      "name": "Shootout at Adrian Prussia's…",
-      "at": [
-        1193,
-        695.6
-      ],
-      "date": "Early May 1970",
-      "era": "may-showdown",
-      "track": "golden-fang",
+      "name": "Doc Kills Prussia & Beaverton",
+      "t": 334,
+      "date": "May 1–2, 1970",
+      "era": "may-finals",
+      "track": "doc",
       "kind": "battle",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Inherent Vice"
       ],
-      "note": "Shootout at Adrian Prussia's Compound & Bigfoot's Planted Heroin — Ambushed by Adrian Prussia and Puck Beaverton at Prussia's compound, Doc kills both killers; Bigfoot arrives to close his dead partner's score—and quietly plants 20 kilos…"
+      "note": "Lured into moneylender Adrian Prussia's compound—where Prussia admits murdering Bigfoot's partner Indelicato—Doc escapes captivity, kills Puck Beaverton and Prussia, and seizes Golden Fang heroin."
     },
     {
-      "id": "iv-fenway-coy-trade",
-      "name": "Heroin Exchange with Crocker…",
-      "at": [
-        1193,
-        545.6
+      "id": "iv-kent-game5",
+      "name": "Kent State & NBA Finals Game 5",
+      "t": 352,
+      "date": "Mon May 4, 1970",
+      "era": "may-finals",
+      "track": "lapd-fbi",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Inherent Vice"
       ],
-      "date": "May 1970",
-      "era": "may-showdown",
-      "track": "harlingen-family",
+      "note": "Exact historical sync in Chapter 16: while television broadcasts Knicks–Lakers Game 5 and Manson trial updates, news of the Kent State massacre seals the end of the 1960s counterculture."
+    },
+    {
+      "id": "iv-heroin-trade",
+      "name": "20-Kilo Heroin Trade for Coy",
+      "t": 368,
+      "date": "May 6, 1970",
+      "era": "may-finals",
+      "track": "golden-fang",
       "kind": "convergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Inherent Vice"
       ],
-      "note": "Heroin Exchange with Crocker Fenway Frees Coy Harlingen — Negotiating with patrician syndicate emissary Crocker Fenway, Doc trades the 20 kilos of Indochinese heroin for Coy Harlingen's permanent release back to Hope and Amethyst in…"
+      "note": "Negotiating with patrician syndicate fixer Crocker Fenway, Doc surrenders the twenty kilos of Golden Fang heroin—not for money, but to buy Coy Harlingen's permanent release."
     },
     {
-      "id": "iv-bigfoot-weed-fog",
-      "name": "Bigfoot Eats Doc's Stash, Lakers…",
-      "at": [
-        1193,
-        245.6
-      ],
-      "date": "Fri, May 8, 1970",
-      "era": "may-showdown",
-      "track": "doc-investigation",
+      "id": "iv-coy-reunited",
+      "name": "Coy Freed to Hope & Amethyst",
+      "t": 380,
+      "date": "May 7, 1970",
+      "era": "may-finals",
+      "track": "harlingen",
       "kind": "milestone",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Inherent Vice"
       ],
-      "note": "Bigfoot Eats Doc's Stash, Lakers Game 7 & Drive into the Fog — Bigfoot kicks down Doc's front door and devours his stash of marijuana in grief-stricken fury; as the Lakers fall to the Knicks in Game 7, Doc drives down the freeway in a…"
+      "note": "Released from Vigilant California and the Golden Fang, Coy reunites with Hope and young Amethyst—the one unambiguous human victory salvaged from Doc's labyrinthine case."
+    },
+    {
+      "id": "iv-bigfoot-stash",
+      "name": "Bigfoot Eats Doc's Stash",
+      "t": 387,
+      "date": "May 7–8, 1970",
+      "era": "may-finals",
+      "track": "lapd-fbi",
+      "kind": "paradox",
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "After planting heroin in Doc's car and realizing Doc avenged Indelicato without taking syndicate blood-money, a rattled Bigfoot smashes into Doc's house and eats his green-stained stash."
+    },
+    {
+      "id": "iv-game7-fog",
+      "name": "Game 7 & Driving Into the Fog",
+      "t": 394,
+      "date": "Fri May 8, 1970",
+      "era": "may-finals",
+      "track": "doc",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "On Friday, May 8 (Willis Reed's Game 7 triumph over the Lakers), Doc drives down a fog-blinded Santa Monica freeway in a convoy of glowing taillights, waiting for the mist to lift."
     }
   ],
   "links": [
     {
-      "from": "iv-indelicato-murder",
+      "from": "iv-indelicato-1969",
       "to": "iv-prussia-shootout",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Bigfoot uses Doc to…"
+      "label": "Bigfoot's setup",
+      "shortLabel": "Bigfoot's setup",
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Bigfoot steers Doc into Adrian Prussia's orbit to avenge his murdered partner Indelicato."
     },
     {
-      "from": "iv-wolfmann-epiphany",
-      "to": "iv-shasta-visits-doc",
+      "from": "iv-coy-drowns",
+      "to": "iv-coy-topanga",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Plot to silence Mickey's…"
+      "label": "Faked death clue",
+      "shortLabel": "Faked death clue",
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Coy's staged 1969 drowning leads to Hope's plea and Doc finding him alive in Topanga."
     },
     {
-      "from": "iv-chick-planet-ambush",
-      "to": "iv-arpanet-schooner",
+      "from": "iv-wolfmann-acid",
+      "to": "iv-las-vegas",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Charlock's murder links…"
+      "label": "FBI brainwash",
+      "shortLabel": "FBI brainwash",
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Mickey's plan to give away his wealth provokes his federal detention and reprogramming."
     },
     {
-      "from": "iv-coy-faked-death",
-      "to": "iv-chryskylodon-ojai",
-      "kind": "convergence",
+      "from": "iv-shasta-visits",
+      "to": "iv-chick-planet",
+      "kind": "causal",
       "certainty": "canonical",
-      "label": "Hope's missing-husband…"
+      "label": "Case ignites",
+      "shortLabel": "Case ignites",
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Shasta's Tuesday-night warning pulls Doc into Chick Planet Massage the next evening."
+    },
+    {
+      "from": "iv-ojai-chryskylodon",
+      "to": "iv-heroin-trade",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Fang exposed",
+      "shortLabel": "Fang exposed",
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Connecting Chryskylodon to the Golden Fang cartel sets up Doc's deal with Crocker Fenway."
     },
     {
       "from": "iv-prussia-shootout",
-      "to": "iv-fenway-coy-trade",
+      "to": "iv-heroin-trade",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Planted 20 kilos become…"
+      "label": "20 kilos seized",
+      "shortLabel": "20 kilos seized",
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "The heroin captured after killing Prussia gives Doc leverage over the Golden Fang."
+    },
+    {
+      "from": "iv-heroin-trade",
+      "to": "iv-coy-reunited",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Coy's freedom",
+      "shortLabel": "Coy's freedom",
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Doc trades the syndicate's heroin strictly to return Coy safely to Hope and Amethyst."
     }
-  ],
-  "note": "Chronological structure of Inherent Vice (Real-world Spring 1970 Southern California calendar…). Temporal mechanics: Six-week noir compression: dense, overlapping clues unfold over roughly 45 days (March 24 – May 8, 1970) across the Los Angeles Basin, Ojai Valley, and Las Vegas.; Stoner noir detective chronology: Doc Sportello reconstructs hidden backstory events (Coy's faked overdose, Vincent Indelicato's murder,…",
-  "sources": [
-    "https://en.wikipedia.org/wiki/Inherent_Vice",
-    "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Main_Page",
-    "https://en.wikipedia.org/wiki/1970_NBA_Finals",
-    "https://en.wikipedia.org/wiki/Parker_Center",
-    "https://en.wikipedia.org/wiki/ARPANET",
-    "https://en.wikipedia.org/wiki/Manhattan_Beach,_California"
   ]
 }

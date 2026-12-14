@@ -24,9 +24,11 @@
         target && typeof target.closest === "function" && Boolean(target.closest(INTERACTIVE_TARGET_SELECTOR));
 
       if (e.key === "Escape" && !MR.dom.main.hidden && !inTextInput) {
-        if (!$("callout").hidden) {
+        if (!$("callout").hidden || MR.selectedDiagHit) {
           e.preventDefault();
           $("callout").hidden = true;
+          MR.selectedDiagHit = null;
+          MR.drawHover?.();
         }
         return;
       }

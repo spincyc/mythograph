@@ -1,618 +1,11 @@
 {
   "chart": "timeline",
-  "calendar": "20th-century Gregorian calendar (1898–1970s)…",
+  "archetype": "warp",
   "cartouche": [
-    256,
+    290,
     36
   ],
-  "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
-    "ticks": [
-      {
-        "x": 158.6,
-        "label": "1898–1919",
-        "sublabel": "Marlasca's Pact…",
-        "major": true
-      },
-      {
-        "x": 401.7,
-        "label": "1920–1935",
-        "sublabel": "The Angel's Game…",
-        "major": true
-      },
-      {
-        "x": 644.8,
-        "label": "1936–1944",
-        "sublabel": "Spanish Civil…",
-        "major": true
-      },
-      {
-        "x": 887.9,
-        "label": "1945–1956",
-        "sublabel": "The Shadow of…",
-        "major": true
-      },
-      {
-        "x": 1131,
-        "label": "1957–1960",
-        "sublabel": "The Prisoner of…",
-        "major": true
-      },
-      {
-        "x": 1309.8,
-        "label": "1966–1970s",
-        "sublabel": "The Eternal…",
-        "major": true
-      }
-    ]
-  },
-  "eras": [
-    {
-      "id": "zf-origins",
-      "label": "Marlasca's Pact & Carax's…",
-      "dates": "1898–1919",
-      "xLeft": 40,
-      "xRight": 277.1,
-      "kind": "epoch"
-    },
-    {
-      "id": "zf-twenties",
-      "label": "The Angel's Game & Paris…",
-      "dates": "1920–1935",
-      "xLeft": 283.1,
-      "xRight": 520.2,
-      "kind": "era"
-    },
-    {
-      "id": "zf-civil-war",
-      "label": "Spanish Civil War,…",
-      "dates": "1936–1944",
-      "xLeft": 526.2,
-      "xRight": 763.3,
-      "kind": "apocalypse"
-    },
-    {
-      "id": "zf-shadow",
-      "label": "The Shadow of the Wind",
-      "dates": "1945–1956",
-      "xLeft": 769.3,
-      "xRight": 1006.4,
-      "kind": "era"
-    },
-    {
-      "id": "zf-prisoner-labyrinth",
-      "label": "The Prisoner of Heaven &…",
-      "dates": "1957–1960",
-      "xLeft": 1012.4,
-      "xRight": 1249.5,
-      "kind": "era"
-    },
-    {
-      "id": "zf-circle",
-      "label": "The Eternal Circle &…",
-      "dates": "1966–1970s",
-      "xLeft": 1255.5,
-      "xRight": 1364,
-      "kind": "cycle"
-    }
-  ],
-  "tracks": [
-    {
-      "id": "sempere-fermin-track",
-      "label": "Sempere & Fermín Circle",
-      "sublabel": "Sempere & Sons,…",
-      "yTop": 170,
-      "yBottom": 347.5,
-      "kind": "thread",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "carax-aldaya-track",
-      "label": "Carax, Aldaya & Monfort…",
-      "sublabel": "Julián Carax,…",
-      "yTop": 357.5,
-      "yBottom": 535,
-      "kind": "thread",
-      "tint": "#9c3543"
-    },
-    {
-      "id": "martin-corelli-track",
-      "label": "David Martín & Andreas Corelli",
-      "sublabel": "Tower House, Lux…",
-      "yTop": 545,
-      "yBottom": 722.5,
-      "kind": "personal",
-      "tint": "#2b7a57"
-    },
-    {
-      "id": "labyrinth-regime-track",
-      "label": "Alicia Gris, Mataix &…",
-      "sublabel": "Montjuïc Castle,…",
-      "yTop": 732.5,
-      "yBottom": 910,
-      "kind": "faction",
-      "tint": "#7b4397"
-    }
-  ],
-  "spans": [
-    {
-      "label": "Julián Carax's Paris Exile",
-      "track": "carax-aldaya-track",
-      "x0": 150,
-      "x1": 621,
-      "y": 522,
-      "h": 13,
-      "kind": "voyage",
-      "note": "Seventeen years writing commercially ignored novels in a Saint-Germain attic funded secretly by Miquel Moliner."
-    },
-    {
-      "label": "David Martín's Tower House &…",
-      "track": "martin-corelli-track",
-      "x0": 150,
-      "x1": 420.1,
-      "y": 709.5,
-      "h": 13,
-      "kind": "era",
-      "note": "The Angel's Game core decade spanning Calle Flassaders 30, Villa Helius, and Puigcerdà."
-    },
-    {
-      "label": "Montjuïc Castle Imprisonment &…",
-      "track": "labyrinth-regime-track",
-      "x0": 542.2,
-      "x1": 1027.9,
-      "y": 897,
-      "h": 13,
-      "kind": "war",
-      "note": "Governor Mauricio Valls's post-war reign of torture, blackmail, murder of Víctor Mataix, and infant abductions."
-    },
-    {
-      "label": "Daniel Sempere's Carax…",
-      "track": "sempere-fermin-track",
-      "x0": 383.7,
-      "x1": 995.8,
-      "y": 334.5,
-      "h": 13,
-      "kind": "era",
-      "note": "Eleven years from adopting The Shadow of the Wind to defeating Fumero and marrying Bea."
-    }
-  ],
-  "events": [
-    {
-      "id": "zf-marlasca-pact",
-      "name": "Diego Marlasca Writes Lux Aeterna…",
-      "at": [
-        74,
-        616
-      ],
-      "date": "1898–1908",
-      "era": "zf-origins",
-      "track": "martin-corelli-track",
-      "kind": "milestone",
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Diego Marlasca Writes Lux Aeterna & Vanishes — Grieving his dead son, lawyer Diego Marlasca moves into Calle Flassaders 30, accepts Andreas Corelli's commission for Lux Aeterna, conducts an affair with Irene Sabino, and disappears in a…"
-    },
-    {
-      "id": "zf-martin-childhood",
-      "name": "David Martín's Father Murdered;…",
-      "at": [
-        243.1,
-        672.8
-      ],
-      "date": "1917",
-      "era": "zf-origins",
-      "track": "martin-corelli-track",
-      "kind": "death",
-      "offset": [
-        0,
-        17
-      ],
-      "note": "David Martín's Father Murdered; First Visit to Sempere & Sons — Young David witnesses his father's murder near El Escorpión, receives Great Expectations from Señor Sempere (Elder), and becomes Pedro Vidal's protégé at La Voz de la…"
-    },
-    {
-      "id": "zf-carax-birth",
-      "name": "Birth of Julián Carax (Secret Son…",
-      "at": [
-        74,
-        428.5
-      ],
-      "date": "1900",
-      "era": "zf-origins",
-      "track": "carax-aldaya-track",
-      "kind": "birth",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Birth of Julián Carax (Secret Son of Ricardo Aldaya) — Sophie Carax bears Ricardo Aldaya's illegitimate son while trapped in an abusive marriage to hatter Antoni Fortuny on Ronda de Sant Antoni."
-    },
-    {
-      "id": "zf-penelope-tragedy",
-      "name": "Carax Flees to Paris; Penélope…",
-      "at": [
-        243.1,
-        485.3
-      ],
-      "date": "1919",
-      "era": "zf-origins",
-      "track": "carax-aldaya-track",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Carax Flees to Paris; Penélope Aldaya Dies in Childbirth — Learning of Julián and Penélope's unknowing half-sibling romance and pregnancy, Ricardo Aldaya locks Penélope in the mansion attic where she dies delivering stillborn David…"
-    },
-    {
-      "id": "zf-corelli-commission",
-      "name": "David Martín Accepts Andreas…",
-      "at": [
-        317.1,
-        616
-      ],
-      "date": "1920–1928",
-      "era": "zf-twenties",
-      "track": "martin-corelli-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "David Martín Accepts Andreas Corelli's Commission — Moving into Marlasca's Tower House, David adopts Lux Aeterna at the Cemetery of Forgotten Books, takes teenage Isabella Gispert as assistant, and accepts Corelli's 100,000-franc offer to…"
-    },
-    {
-      "id": "zf-puigcerda-1929",
-      "name": "Puigcerdà Ice Tragedy & Cristina…",
-      "at": [
-        486.2,
-        672.8
-      ],
-      "date": "Winter 1929–1930",
-      "era": "zf-twenties",
-      "track": "martin-corelli-track",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Puigcerdà Ice Tragedy & Cristina Sagnier's Death — Pedro Vidal and Cristina's triangle collapses; confined at Villa San Antonio in Puigcerdà, Cristina Sagnier drowns when the frozen lake cracks beneath her, and David flees Barcelona…"
-    },
-    {
-      "id": "zf-nuria-paris",
-      "name": "Nuria Monfort Visits Julián Carax…",
-      "at": [
-        401.7,
-        453.4
-      ],
-      "date": "Summer 1933",
-      "era": "zf-twenties",
-      "track": "carax-aldaya-track",
-      "kind": "milestone",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Nuria Monfort Visits Julián Carax in Paris — Publisher Cabestany's secretary Nuria Monfort spends summer 1933 with Carax in Saint-Germain, falling deeply in love before returning heartbroken on her 24th birthday and later marrying Miquel…"
-    },
-    {
-      "id": "zf-daniel-birth",
-      "name": "Birth of Daniel Sempere (Hidden…",
-      "at": [
-        401.7,
-        265.9
-      ],
-      "date": "1935",
-      "era": "zf-twenties",
-      "track": "sempere-fermin-track",
-      "kind": "birth",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Birth of Daniel Sempere (Hidden Paternity) — Isabella Gispert gives birth to Daniel—biologically fathered by David Martín during their secret reunion—whom Juan Sempere lovingly raises as his own son above Sempere & Sons."
-    },
-    {
-      "id": "zf-1936-fire-moliner",
-      "name": "Père Lachaise Duel, Poblenou…",
-      "at": [
-        644.8,
-        453.4
-      ],
-      "date": "1936",
-      "era": "zf-civil-war",
-      "track": "carax-aldaya-track",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Père Lachaise Duel, Poblenou Warehouse Fire & Miquel Moliner's Sacrifice — After Jorge Aldaya dies in their Paris duel, Carax returns to Barcelona, learns Penélope's fate, and sets fire to Cabestany's warehouse—emerging hideously burned…"
-    },
-    {
-      "id": "zf-1938-alicia-rescue",
-      "name": "March 1938 Bombing of Barcelona:…",
-      "at": [
-        560.2,
-        803.5
-      ],
-      "date": "March 1938",
-      "era": "zf-civil-war",
-      "track": "labyrinth-regime-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "March 1938 Bombing of Barcelona: Fermín Rescues Alicia Gris — During Francoist air raids on Barcelona, Fermín pulls shattered nine-year-old orphan Alicia Gris from the rubble and hides her inside the Cemetery of Forgotten Books—a bond…"
-    },
-    {
-      "id": "zf-montjuic-1939",
-      "name": "Montjuïc Castle: David Martín,…",
-      "at": [
-        644.8,
-        860.3
-      ],
-      "date": "1939–1940",
-      "era": "zf-civil-war",
-      "track": "labyrinth-regime-track",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Montjuïc Castle: David Martín, Fermín, Salgado & Víctor Mataix — Governor Mauricio Valls incarcerates David Martín ('The Prisoner of Heaven'), Fermín, Sebastián Salgado, and writer Víctor Mataix. David masterminds Fermín's…"
-    },
-    {
-      "id": "zf-isabella-murder-stolen",
-      "name": "Valls Poisons Isabella Gispert &…",
-      "at": [
-        729.3,
-        831.9
-      ],
-      "date": "c. 1940–1944",
-      "era": "zf-civil-war",
-      "track": "labyrinth-regime-track",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Valls Poisons Isabella Gispert & Abducts the Mataix Sisters — Mauricio Valls murders Isabella with poisoned tea disguised as cholera (c. 1941), has Víctor Mataix killed in Montjuïc, and steals daughters Ariadna (renamed Victoria Ubach)…"
-    },
-    {
-      "id": "zf-1945-dawn-walk",
-      "name": "Dawn 1945: Ten-Year-Old Daniel…",
-      "at": [
-        803.3,
-        241
-      ],
-      "date": "Summer 1945",
-      "era": "zf-shadow",
-      "track": "sempere-fermin-track",
-      "kind": "discovery",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Dawn 1945: Ten-Year-Old Daniel Adopts The Shadow of the Wind — Señor Sempere leads ten-year-old Daniel down Rambla de Santa Mónica to the Cemetery of Forgotten Books; Daniel selects Julián Carax's sole surviving copy of The Shadow of the…"
-    },
-    {
-      "id": "zf-1953-fermin-hired",
-      "name": "Daniel Rescues Fermín &…",
-      "at": [
-        887.9,
-        297.8
-      ],
-      "date": "1953–1954",
-      "era": "zf-shadow",
-      "track": "sempere-fermin-track",
-      "kind": "convergence",
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Daniel Rescues Fermín & Investigates Carax's Past — Heartbroken by Clara Barceló, teenage Daniel hires homeless Fermín Romero de Torres at Sempere & Sons; together they interview Jacinta Coronado and Father Fernando Ramos while Daniel…"
-    },
-    {
-      "id": "zf-1956-wedding-julian",
-      "name": "Daniel & Bea Marry; Birth of…",
-      "at": [
-        972.4,
-        269.4
-      ],
-      "date": "1956",
-      "era": "zf-shadow",
-      "track": "sempere-fermin-track",
-      "kind": "birth",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Daniel & Bea Marry; Birth of Julián Sempere — Daniel Sempere and Beatriz Aguilar wed at Santa Maria del Mar and welcome their son Julián Sempere, named in honor of Julián Carax."
-    },
-    {
-      "id": "zf-1955-nuria-aldaya",
-      "name": "Murder of Nuria Monfort & Showdown…",
-      "at": [
-        887.9,
-        453.4
-      ],
-      "date": "1955",
-      "era": "zf-shadow",
-      "track": "carax-aldaya-track",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Murder of Nuria Monfort & Showdown at the Aldaya Mansion — Inspector Fumero stabs Nuria Monfort (whose confession exposes Ricardo Aldaya's paternity and Carax's survival) and traps Daniel and Bea in the Aldaya Mansion; Carax intervenes to…"
-    },
-    {
-      "id": "zf-1957-prisoner",
-      "name": "Dec 1957: Salgado at Estació del…",
-      "at": [
-        1131,
-        265.9
-      ],
-      "date": "Dec 1957",
-      "era": "zf-prisoner-labyrinth",
-      "track": "sempere-fermin-track",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Dec 1957: Salgado at Estació del Nord & Fermín–Bernarda Wedding — Pardoned inmate Sebastián Salgado visits Sempere & Sons with an inscribed Count of Monte Cristo before dying of a heart attack at Estació del Nord; Fermín confesses…"
-    },
-    {
-      "id": "zf-1959-valls-vanishes",
-      "name": "Dec 1959: Minister Mauricio Valls…",
-      "at": [
-        1046.4,
-        803.5
-      ],
-      "date": "Dec 1959",
-      "era": "zf-prisoner-labyrinth",
-      "track": "labyrinth-regime-track",
-      "kind": "discovery",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Dec 1959: Minister Mauricio Valls Vanishes; Alicia Gris & Vargas Track Mataix — After receiving threatening notes in Madrid, Minister Mauricio Valls is kidnapped to a cell at El Pinar; Leandro Montalvo assigns Alicia Gris and Captain Juan…"
-    },
-    {
-      "id": "zf-1960-vargas-notebook",
-      "name": "Vargas Uncovers Stolen-Children…",
-      "at": [
-        1131,
-        860.3
-      ],
-      "date": "Early 1960",
-      "era": "zf-prisoner-labyrinth",
-      "track": "labyrinth-regime-track",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Vargas Uncovers Stolen-Children Registry & Is Murdered; Isabella's Notebook Found — Captain Vargas exposes the falsified 1939–1944 birth/death certificates at Barcelona's Registro Civil before hitman Rovira/Vallespinosa murders him;…"
-    },
-    {
-      "id": "zf-1960-el-pinar",
-      "name": "El Pinar Climax: Hendaya Killed &…",
-      "at": [
-        1215.5,
-        831.9
-      ],
-      "date": "1960",
-      "era": "zf-prisoner-labyrinth",
-      "track": "labyrinth-regime-track",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "El Pinar Climax: Hendaya Killed & Valls's Ignominious End — Alicia Gris, Fermín, and Daniel dismantle the conspiracy at El Pinar; Alicia kills brutal operative Hendaya, Mauricio Valls dies broken in obscurity and is buried in a pauper's…"
-    },
-    {
-      "id": "zf-1966-circle",
-      "name": "Dawn 1966: Daniel Leads Julián…",
-      "at": [
-        1309.8,
-        265.9
-      ],
-      "date": "1966–1970s",
-      "era": "zf-circle",
-      "track": "sempere-fermin-track",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Dawn 1966: Daniel Leads Julián Sempere to the Cemetery & The Chronicle — Mirroring 1945, Daniel walks ten-year-old Julián down Rambla de Santa Mónica to the Cemetery of Forgotten Books; growing up with Julián Carax's quiet blessing,…"
-    }
-  ],
-  "links": [
-    {
-      "from": "zf-carax-birth",
-      "to": "zf-penelope-tragedy",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Concealed paternity…"
-    },
-    {
-      "from": "zf-marlasca-pact",
-      "to": "zf-corelli-commission",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "David inherits…"
-    },
-    {
-      "from": "zf-1936-fire-moliner",
-      "to": "zf-1945-dawn-walk",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Only one copy escapes…"
-    },
-    {
-      "from": "zf-1938-alicia-rescue",
-      "to": "zf-1959-valls-vanishes",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Alicia Gris returns 21…"
-    },
-    {
-      "from": "zf-montjuic-1939",
-      "to": "zf-1957-prisoner",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Salgado's pardon…"
-    },
-    {
-      "from": "zf-isabella-murder-stolen",
-      "to": "zf-1960-vargas-notebook",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "1940s murders and…"
-    },
-    {
-      "from": "zf-daniel-birth",
-      "to": "zf-1960-vargas-notebook",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Isabella's notebook…"
-    },
-    {
-      "from": "zf-1945-dawn-walk",
-      "to": "zf-1966-circle",
-      "kind": "time-loop",
-      "certainty": "canonical",
-      "label": "Generational dawn walk…"
-    }
-  ],
-  "note": "Chronological structure of The Cemetery of Forgotten Books (20th-century Gregorian calendar (1898–1970s)…). Temporal mechanics: Non-linear publication braid: Readers start in 1945 (Book 1), jump back to 1917–1930 (Book 2), return to Dec 1957 / 1939–41 (Book 3), and conclude in 1958–1960 / 1938–44 (Book 4)—Zafón explicitly designed the four books as four doors into one labyrinth.; Overlapping Barcelona decades:…",
+  "calendar": "20th-Century Spanish Gregorian Calendar",
   "sources": [
     "https://en.wikipedia.org/wiki/The_Cemetery_of_Forgotten_Books",
     "https://en.wikipedia.org/wiki/The_Shadow_of_the_Wind",
@@ -620,5 +13,780 @@
     "https://en.wikipedia.org/wiki/The_Prisoner_of_Heaven",
     "https://en.wikipedia.org/wiki/The_Labyrinth_of_the_Spirits",
     "https://en.wikipedia.org/wiki/Montju%C3%AFc_Castle"
+  ],
+  "note": "Four non-linearly published Gothic-historical mysteries set across 1898–1970s Barcelona that braid three generations—Diego Marlasca & David Martín",
+  "warp": {
+    "mode": "narrative",
+    "readingScale": {
+      "unit": "book",
+      "xLeft": 160,
+      "xRight": 1368,
+      "breakGap": 12,
+      "segments": [
+        {
+          "id": "bk-0",
+          "t0": 0,
+          "t1": 100,
+          "weight": 3,
+          "mode": "linear"
+        },
+        {
+          "id": "bk-1",
+          "t0": 100,
+          "t1": 200,
+          "weight": 1.6,
+          "mode": "linear"
+        },
+        {
+          "id": "bk-2",
+          "t0": 200,
+          "t1": 300,
+          "weight": 1.8,
+          "mode": "linear"
+        },
+        {
+          "id": "bk-3",
+          "t0": 300,
+          "t1": 400,
+          "weight": 2,
+          "mode": "linear"
+        }
+      ]
+    },
+    "storyScale": {
+      "unit": "era",
+      "breakGap": 18,
+      "segments": [
+        {
+          "id": "zf-origins",
+          "t0": 0,
+          "t1": 100,
+          "weight": 1.7,
+          "mode": "linear"
+        },
+        {
+          "id": "zf-twenties",
+          "t0": 100,
+          "t1": 200,
+          "weight": 1.7,
+          "mode": "linear"
+        },
+        {
+          "id": "zf-war",
+          "t0": 200,
+          "t1": 300,
+          "weight": 1.7,
+          "mode": "linear"
+        },
+        {
+          "id": "zf-shadow",
+          "t0": 300,
+          "t1": 400,
+          "weight": 1.5,
+          "mode": "linear"
+        },
+        {
+          "id": "zf-labyrinth",
+          "t0": 400,
+          "t1": 500,
+          "weight": 1.7,
+          "mode": "linear",
+          "breakAfter": true
+        },
+        {
+          "id": "zf-circle",
+          "t0": 500,
+          "t1": 600,
+          "weight": 1,
+          "mode": "linear"
+        }
+      ],
+      "yTop": 118,
+      "yBottom": 862
+    },
+    "storyLabel": "In-World Chronology ↑",
+    "storyTicks": [
+      {
+        "t": 50,
+        "segment": "zf-origins",
+        "label": "1898–1919",
+        "major": true
+      },
+      {
+        "t": 150,
+        "segment": "zf-twenties",
+        "label": "1920–1935",
+        "major": true
+      },
+      {
+        "t": 250,
+        "segment": "zf-war",
+        "label": "1936–1944",
+        "major": true
+      },
+      {
+        "t": 350,
+        "segment": "zf-shadow",
+        "label": "1945–1956",
+        "major": true
+      },
+      {
+        "t": 450,
+        "segment": "zf-labyrinth",
+        "label": "1957–1960",
+        "major": true
+      },
+      {
+        "t": 550,
+        "segment": "zf-circle",
+        "label": "1966–1970s",
+        "major": true
+      }
+    ]
+  },
+  "axis": {
+    "label": "Publication / Reading Order →",
+    "ticks": [
+      {
+        "t": 50,
+        "segment": "bk-0",
+        "label": "The Shadow of the Wind",
+        "major": true
+      },
+      {
+        "t": 150,
+        "segment": "bk-1",
+        "label": "The Angel's Game",
+        "major": true
+      },
+      {
+        "t": 250,
+        "segment": "bk-2",
+        "label": "The Prisoner of Heaven",
+        "major": true
+      },
+      {
+        "t": 350,
+        "segment": "bk-3",
+        "label": "The Labyrinth of the Spirits",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "bk-0",
+      "label": "The Shadow of the Wind",
+      "dates": "1900–1936",
+      "t0": 0,
+      "t1": 100,
+      "segment": "bk-0",
+      "kind": "era"
+    },
+    {
+      "id": "bk-1",
+      "label": "The Angel's Game",
+      "dates": "1898–1908",
+      "t0": 100,
+      "t1": 200,
+      "segment": "bk-1",
+      "kind": "era"
+    },
+    {
+      "id": "bk-2",
+      "label": "The Prisoner of Heaven",
+      "dates": "1939–1941",
+      "t0": 200,
+      "t1": 300,
+      "segment": "bk-2",
+      "kind": "era"
+    },
+    {
+      "id": "bk-3",
+      "label": "The Labyrinth of the Spirits",
+      "dates": "1938–1944",
+      "t0": 300,
+      "t1": 400,
+      "segment": "bk-3",
+      "kind": "era"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "zf-sempere",
+      "label": "Sempere Family & Fermín",
+      "sublabel": "Bookshop, Daniel, Bea & Fermín",
+      "kind": "personal",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "zf-martin",
+      "label": "David Martín & Corelli",
+      "sublabel": "Angel's Game & Montjuïc Cell",
+      "kind": "thread",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "zf-carax",
+      "label": "Julián Carax & Aldayas",
+      "sublabel": "Paris Exile & Laín Coubert",
+      "kind": "thread",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "zf-regime",
+      "label": "Valls, Fumero & Alicia Gris",
+      "sublabel": "Francoist Police & Conspiracy",
+      "kind": "faction",
+      "tint": "#b57d18"
+    }
+  ],
+  "events": [
+    {
+      "id": "zf-marlasca",
+      "name": "Marlasca Writes Lux Aeterna",
+      "t": 10,
+      "segment": "zf-origins",
+      "date": "1898–1908",
+      "era": "zf-origins",
+      "track": "zf-martin",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Angel's Game"
+      ],
+      "note": "Backstory of The Angel's Game: grieving lawyer Diego Marlasca writes a synthetic religion for publisher Corelli in the Tower House, loses his mind, and drowns in 1908.",
+      "order": 116.3,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "zf-births",
+      "name": "Birth of Carax & David Martín",
+      "t": 30,
+      "segment": "zf-origins",
+      "date": "1900",
+      "era": "zf-origins",
+      "track": "zf-carax",
+      "kind": "birth",
+      "major": true,
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "note": "Julián Carax (secret biological son of tycoon Ricardo Aldaya and Sophie Carax) and David Martín are both born in 1900 Barcelona.",
+      "order": 9.1,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "zf-martin-voz",
+      "name": "David Martín at La Voz",
+      "t": 56,
+      "segment": "zf-origins",
+      "date": "1917",
+      "era": "zf-origins",
+      "track": "zf-martin",
+      "kind": "milestone",
+      "books": [
+        "The Angel's Game"
+      ],
+      "note": "Opening of The Angel's Game: after his veteran father is gunned down, seventeen-year-old David becomes a pulp feuilletonist under mentor Pedro Vidal and falls for Cristina Sagnier.",
+      "order": 138.8,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "zf-carax-penelope",
+      "name": "Carax & Penélope's Romance",
+      "t": 74,
+      "segment": "zf-origins",
+      "date": "1914–1919",
+      "era": "zf-origins",
+      "track": "zf-carax",
+      "kind": "convergence",
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "note": "Unaware they share father Ricardo Aldaya, Julián and Penélope fall in love while schoolmate Miquel Moliner befriends Julián and jealous Francisco Javier Fumero vows lifelong hatred.",
+      "order": 17.3,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "zf-penelope-death",
+      "name": "Carax Flees; Penélope Dies",
+      "t": 92,
+      "segment": "zf-origins",
+      "date": "1919",
+      "era": "zf-origins",
+      "track": "zf-carax",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "note": "Learning of the incestuous pregnancy, Ricardo Aldaya locks Penélope in the mansion where she dies giving birth to stillborn David; waiting in vain at the station, Carax sails to Paris.",
+      "order": 25.5,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "zf-corelli-pact",
+      "name": "Corelli Commissions New Faith",
+      "t": 116,
+      "segment": "zf-twenties",
+      "date": "1920–1928",
+      "era": "zf-twenties",
+      "track": "zf-martin",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "The Angel's Game"
+      ],
+      "note": "Afflicted by a brain tumor, David agrees to invent a new religion for sinister Parisian publisher Corelli in Marlasca's Tower House, hiring spirited Isabella Gispert as assistant.",
+      "order": 161.3,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "zf-puigcerda",
+      "name": "Puigcerdà Ice Tragedy",
+      "t": 142,
+      "segment": "zf-twenties",
+      "date": "Winter 1929–1930",
+      "era": "zf-twenties",
+      "track": "zf-martin",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Angel's Game"
+      ],
+      "note": "Climax of The Angel's Game: following murders linked to Corelli and Inspector Grandes's death, Cristina perishes under Puigcerdà's ice and David vanishes into exile while Isabella stays with young Señor Sempere.",
+      "order": 183.8,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "zf-nuria-paris",
+      "name": "Nuria Monfort Visits Paris",
+      "t": 164,
+      "segment": "zf-twenties",
+      "date": "Summer 1933",
+      "era": "zf-twenties",
+      "track": "zf-carax",
+      "kind": "milestone",
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "note": "Cabestany's translator Nuria Monfort visits Carax in Paris, falls deeply in love with him, and helps publish his final novel before returning to Barcelona.",
+      "order": 33.6,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "zf-daniel-birth",
+      "name": "Birth of Daniel Sempere",
+      "t": 180,
+      "segment": "zf-twenties",
+      "date": "1935",
+      "era": "zf-twenties",
+      "track": "zf-sempere",
+      "kind": "birth",
+      "major": true,
+      "books": [
+        "The Prisoner of Heaven"
+      ],
+      "note": "Isabella Gispert marries bookseller Señor Sempere and gives birth to Daniel—linking The Angel's Game directly to the Sempere dynasty.",
+      "order": 214,
+      "orderSegment": "bk-2"
+    },
+    {
+      "id": "zf-carax-return",
+      "name": "Carax Summoned Home",
+      "t": 194,
+      "segment": "zf-twenties",
+      "date": "1935–1936",
+      "era": "zf-twenties",
+      "track": "zf-carax",
+      "kind": "divergence",
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "note": "Fighting Jorge Aldaya at Père Lachaise, Carax returns to Barcelona only to discover Penélope's tomb in the abandoned Aldaya mansion as Spain fractures into Civil War.",
+      "order": 41.8,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "zf-1936-fire",
+      "name": "Poblenou Fire & Moliner Dies",
+      "t": 214,
+      "segment": "zf-war",
+      "date": "1936",
+      "era": "zf-war",
+      "track": "zf-carax",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "note": "In the chaos of July 1936, loyal friend Miquel Moliner takes Fumero's bullets disguised as Carax; horribly burned in the Poblenou warehouse fire, Carax begins burning all copies of his own books as 'Laín Coubert.'",
+      "order": 50,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "zf-1938-alicia",
+      "name": "Barcelona Bombing & Alicia",
+      "t": 234,
+      "segment": "zf-war",
+      "date": "Mar 1938",
+      "era": "zf-war",
+      "track": "zf-regime",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "note": "Prologue of The Labyrinth of the Spirits: Fascist air raids kill Alicia Gris's parents and leave her permanently scarred in the hip; Fermín pulls her from the rubble before intelligence chief Leandro Montalvo claims her.",
+      "order": 312.5,
+      "orderSegment": "bk-3"
+    },
+    {
+      "id": "zf-montjuic",
+      "name": "Montjuïc Prison & Valls",
+      "t": 256,
+      "segment": "zf-war",
+      "date": "1939–1940",
+      "era": "zf-war",
+      "track": "zf-martin",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Prisoner of Heaven"
+      ],
+      "note": "Flashback heart of The Prisoner of Heaven: Sadistic director Mauricio Valls forces imprisoned David Martín to edit his manuscripts while Fermín shares David's cell and escapes via a staged death with Salgado's help.",
+      "order": 232,
+      "orderSegment": "bk-2"
+    },
+    {
+      "id": "zf-isabella-death",
+      "name": "Valls Poisons Isabella Gispert",
+      "t": 274,
+      "segment": "zf-war",
+      "date": "1940",
+      "era": "zf-war",
+      "track": "zf-sempere",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Prisoner of Heaven"
+      ],
+      "note": "When Isabella refuses Valls's coercive deal over David Martín, Valls has her poisoned—a secret hidden from Daniel for seventeen years until December 1957.",
+      "order": 250,
+      "orderSegment": "bk-2"
+    },
+    {
+      "id": "zf-stolen-children",
+      "name": "Stolen-Children Network",
+      "t": 290,
+      "segment": "zf-war",
+      "date": "1940–1944",
+      "era": "zf-war",
+      "track": "zf-regime",
+      "kind": "revelation",
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "note": "Uncovered in Book 4: Mauricio Valls and Dr. Sanjuán operate a Francoist baby-trafficking ring targeting Republican prisoners like Víctor Mataix, whose surviving daughter Ariadna triggers the 1959 reckoning.",
+      "order": 327.5,
+      "orderSegment": "bk-3"
+    },
+    {
+      "id": "zf-1945-dawn",
+      "name": "Dawn 1945: Cemetery of Books",
+      "t": 312,
+      "segment": "zf-shadow",
+      "date": "Summer 1945",
+      "era": "zf-shadow",
+      "track": "zf-sempere",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "note": "Iconic opening of Book 1: Señor Sempere leads grieving Daniel through the mist to Isaac Monfort's Cemetery of Forgotten Books, where Daniel adopts Julián Carax's sole surviving novel.",
+      "order": 58.2,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "zf-1953-fermin",
+      "name": "Daniel Hires Fermín & Bea",
+      "t": 344,
+      "segment": "zf-shadow",
+      "date": "1953–1954",
+      "era": "zf-shadow",
+      "track": "zf-sempere",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "note": "Coming of age, Daniel rescues destitute Fermín Romero de Torres, hires him at Sempere & Sons, falls for Beatriz Aguilar, and draws brutal Inspector Fumero's lethal focus.",
+      "order": 66.4,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "zf-1955-aldaya",
+      "name": "Nuria Killed & Aldaya Climax",
+      "t": 372,
+      "segment": "zf-shadow",
+      "date": "1955",
+      "era": "zf-shadow",
+      "track": "zf-carax",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "note": "Climax of Book 1: Fumero murders Nuria Monfort after she writes the full Carax truth; inside the ruined Aldaya mansion, scarred Julián Carax saves Daniel and kills Fumero.",
+      "order": 74.5,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "zf-1956-julian",
+      "name": "Daniel & Bea Wed; Son Julián",
+      "t": 392,
+      "segment": "zf-shadow",
+      "date": "1956",
+      "era": "zf-shadow",
+      "track": "zf-sempere",
+      "kind": "birth",
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "note": "Daniel and Bea marry and welcome son Julián Sempere; rehabilitated Carax begins writing anew under the name Boris Laurent.",
+      "order": 82.7,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "zf-1957-salgado",
+      "name": "Dec 1957: Salgado Returns",
+      "t": 412,
+      "segment": "zf-labyrinth",
+      "date": "Dec 1957",
+      "era": "zf-labyrinth",
+      "track": "zf-sempere",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "The Prisoner of Heaven"
+      ],
+      "note": "Present frame of Book 3: Former Montjuïc inmate Salgado leaves a threat for Fermín, forcing Fermín to reveal David Martín, Mauricio Valls, and Isabella's poisoning; Daniel vows vengeance.",
+      "order": 268,
+      "orderSegment": "bk-2"
+    },
+    {
+      "id": "zf-1958-wedding",
+      "name": "Fermín Weds Bernarda",
+      "t": 430,
+      "segment": "zf-labyrinth",
+      "date": "Early 1958",
+      "era": "zf-labyrinth",
+      "track": "zf-sempere",
+      "kind": "milestone",
+      "books": [
+        "The Prisoner of Heaven"
+      ],
+      "note": "Daniel gives Fermín legal identity papers for his wedding to Bernarda while secret-police spymaster Leandro Montalvo deploys scarred Alicia Gris in Madrid.",
+      "order": 286,
+      "orderSegment": "bk-2"
+    },
+    {
+      "id": "zf-1959-valls",
+      "name": "Minister Valls Vanishes",
+      "t": 452,
+      "segment": "zf-labyrinth",
+      "date": "Dec 1959",
+      "era": "zf-labyrinth",
+      "track": "zf-regime",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "note": "Opening of Book 4: Haunted by threatening notes, Franco's Culture Minister Valls disappears from his Madrid estate; Montalvo assigns Alicia Gris and police captain Juan Manuel Vargas to trace him.",
+      "order": 342.5,
+      "orderSegment": "bk-3"
+    },
+    {
+      "id": "zf-1960-trail",
+      "name": "Vargas Uncovers Stolen Babies",
+      "t": 472,
+      "segment": "zf-labyrinth",
+      "date": "Early 1960",
+      "era": "zf-labyrinth",
+      "track": "zf-regime",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "note": "Following Víctor Mataix's Labyrinth of the Spirits book to Barcelona, Alicia and Vargas expose the Francoist baby-trafficking ring before regime enforcers assassinate Vargas.",
+      "order": 357.5,
+      "orderSegment": "bk-3"
+    },
+    {
+      "id": "zf-1960-elpinar",
+      "name": "El Pinar Climax & Valls's End",
+      "t": 492,
+      "segment": "zf-labyrinth",
+      "date": "1960",
+      "era": "zf-labyrinth",
+      "track": "zf-regime",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "note": "Climax of Book 4: Alicia defeats assassin Hendaya and topples spymaster Montalvo; Ariadna/Mercedes locks Valls in a secret cell mirroring Montjuïc; Daniel spares Mercedes and chooses grace over revenge.",
+      "order": 372.5,
+      "orderSegment": "bk-3"
+    },
+    {
+      "id": "zf-1966-dawn",
+      "name": "Dawn 1966: Daniel & Son Julián",
+      "t": 528,
+      "segment": "zf-circle",
+      "date": "Summer 1966",
+      "era": "zf-circle",
+      "track": "zf-sempere",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "note": "Closing scene of Book 1: Twenty-one years after his own initiation, Daniel takes ten-year-old son Julián through the dawn mist into the Cemetery of Forgotten Books.",
+      "order": 90.9,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "zf-1970s-chronicle",
+      "name": "Julián Writes the Quartet",
+      "t": 578,
+      "segment": "zf-circle",
+      "date": "1970s",
+      "era": "zf-circle",
+      "track": "zf-sempere",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "note": "Final coda of Book 4: Having received Alicia's final package and spoken with elder Julián Carax, adult Julián Sempere writes the complete Cemetery of Forgotten Books quartet itself.",
+      "order": 387.5,
+      "orderSegment": "bk-3"
+    }
+  ],
+  "links": [
+    {
+      "from": "zf-marlasca",
+      "to": "zf-corelli-pact",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Corelli's cycle",
+      "shortLabel": "Corelli's cycle",
+      "books": [
+        "The Angel's Game"
+      ],
+      "note": "Corelli recruits David Martín to finish the synthetic gospel Diego Marlasca died writing."
+    },
+    {
+      "from": "zf-penelope-death",
+      "to": "zf-1936-fire",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Book-burner born",
+      "shortLabel": "Book-burner born",
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "note": "Penélope's hidden death drives Carax's 1936 ruin and transformation into Laín Coubert."
+    },
+    {
+      "from": "zf-puigcerda",
+      "to": "zf-daniel-birth",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Isabella stays",
+      "shortLabel": "Isabella stays",
+      "books": [
+        "The Angel's Game",
+        "The Prisoner of Heaven"
+      ],
+      "note": "After David flees in 1930, Isabella marries Señor Sempere and bears Daniel."
+    },
+    {
+      "from": "zf-montjuic",
+      "to": "zf-isabella-death",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Valls's revenge",
+      "shortLabel": "Valls's revenge",
+      "books": [
+        "The Prisoner of Heaven"
+      ],
+      "note": "Isabella's defiance of Valls over David Martín leads Valls to poison her."
+    },
+    {
+      "from": "zf-1938-alicia",
+      "to": "zf-1960-trail",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Fermín's debt",
+      "shortLabel": "Fermín's debt",
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "note": "The child Fermín rescued in 1938 returns in 1960 to unravel Valls's conspiracy with the Semperes."
+    },
+    {
+      "from": "zf-montjuic",
+      "to": "zf-1957-salgado",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Past resurfaces",
+      "shortLabel": "Past resurfaces",
+      "books": [
+        "The Prisoner of Heaven"
+      ],
+      "note": "Salgado's Dec 1957 visit cracks open Fermín's silent Montjuïc trauma."
+    },
+    {
+      "from": "zf-stolen-children",
+      "to": "zf-1959-valls",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Ariadna's trap",
+      "shortLabel": "Ariadna's trap",
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "note": "The 1940s baby-trafficking victims engineer Minister Valls's 1959 abduction."
+    },
+    {
+      "from": "zf-1945-dawn",
+      "to": "zf-1966-dawn",
+      "kind": "time-loop",
+      "certainty": "canonical",
+      "label": "21-yr dawn loop",
+      "shortLabel": "21-yr dawn loop",
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "note": "Daniel repeats his father's exact 1945 initiation with his own ten-year-old son Julián."
+    },
+    {
+      "from": "zf-1960-elpinar",
+      "to": "zf-1970s-chronicle",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Quartet written",
+      "shortLabel": "Quartet written",
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "note": "Alicia's surviving dossier enables adult Julián Sempere to write the entire cycle."
+    }
   ]
 }

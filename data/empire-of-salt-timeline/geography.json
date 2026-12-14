@@ -1,43 +1,93 @@
 {
   "chart": "timeline",
-  "calendar": "Relative Trilogy Chronology (Ancient Empire of Salt…",
+  "archetype": "braid",
   "cartouche": [
-    256,
+    290,
     36
   ],
+  "calendar": "Book 3.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Conn_Iggulden",
+    "https://www.fantasticfiction.com/i/c-f-iggulden/empire-of-salt.htm",
+    "https://www.goodreads.com/series/214488-empire-of-salt",
+    "https://www.penguin.co.uk/authors/112004/c-f-iggulden"
+  ],
+  "note": "Three tightly braided regional plotlines—Darien's Twelve Families conspiracy",
+  "scale": {
+    "unit": "era",
+    "xLeft": 160,
+    "xRight": 1368,
+    "breakGap": 18,
+    "segments": [
+      {
+        "id": "salt-antiquity",
+        "t0": 0,
+        "t1": 100,
+        "weight": 0.8,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "pre-book-exile",
+        "t0": 100,
+        "t1": 200,
+        "weight": 0.8,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "book-1-darien",
+        "t0": 200,
+        "t1": 300,
+        "weight": 1.7,
+        "mode": "linear"
+      },
+      {
+        "id": "book-2-shiang",
+        "t0": 300,
+        "t1": 400,
+        "weight": 1.7,
+        "mode": "linear"
+      },
+      {
+        "id": "book-3-sword-saint",
+        "t0": 400,
+        "t1": 500,
+        "weight": 1.7,
+        "mode": "linear"
+      }
+    ]
+  },
   "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
     "ticks": [
       {
-        "x": 138.9,
-        "label": "Antiquity…",
-        "sublabel": "Ancient Empire…",
+        "t": 8,
+        "segment": "salt-antiquity",
+        "label": "Antiquity",
         "major": true
       },
       {
-        "x": 342.5,
-        "label": "Decades before…",
-        "sublabel": "Tellius’s…",
+        "t": 108,
+        "segment": "pre-book-exile",
+        "label": "Decades Pre-Book 1",
         "major": true
       },
       {
-        "x": 585.2,
-        "label": "Book 1",
-        "sublabel": "Book 1 · Darien…",
+        "t": 208,
+        "segment": "book-1-darien",
+        "label": "Trilogy Year 1",
         "major": true
       },
       {
-        "x": 866.8,
-        "label": "Book 2",
-        "sublabel": "Book 2 · Shiang…",
+        "t": 308,
+        "segment": "book-2-shiang",
+        "label": "Trilogy Year 2",
         "major": true
       },
       {
-        "x": 1187.3,
-        "label": "Book 3",
-        "sublabel": "Book 3 · The…",
+        "t": 408,
+        "segment": "book-3-sword-saint",
+        "label": "Trilogy Year 3",
         "major": true
       }
     ]
@@ -46,326 +96,686 @@
     {
       "id": "salt-antiquity",
       "label": "Ancient Empire of Salt",
-      "dates": "Antiquity (Pre-Collapse)",
-      "xLeft": 40,
-      "xRight": 237.7,
+      "dates": "Antiquity",
+      "t0": 0,
+      "t1": 100,
+      "segment": "salt-antiquity",
       "kind": "epoch"
     },
     {
       "id": "pre-book-exile",
-      "label": "Tellius’s Banishment &…",
-      "dates": "Decades before Book 1",
-      "xLeft": 243.7,
-      "xRight": 441.4,
+      "label": "Tellius's Banishment",
+      "dates": "Decades Pre-Book 1",
+      "t0": 100,
+      "t1": 200,
+      "segment": "pre-book-exile",
       "kind": "era"
     },
     {
       "id": "book-1-darien",
-      "label": "Book 1 · Darien & Reapers’…",
-      "dates": "Book 1",
-      "xLeft": 447.4,
-      "xRight": 723,
+      "label": "Book 1 · Darien",
+      "dates": "Trilogy Year 1",
+      "t0": 200,
+      "t1": 300,
+      "segment": "book-1-darien",
       "kind": "era"
     },
     {
       "id": "book-2-shiang",
-      "label": "Book 2 · Shiang & Westward…",
-      "dates": "Book 2",
-      "xLeft": 729,
-      "xRight": 1004.6,
+      "label": "Book 2 · Shiang",
+      "dates": "Trilogy Year 2",
+      "t0": 300,
+      "t1": 400,
+      "segment": "book-2-shiang",
       "kind": "era"
     },
     {
       "id": "book-3-sword-saint",
-      "label": "Book 3 · The Sword Saint &…",
-      "dates": "Book 3",
-      "xLeft": 1010.6,
-      "xRight": 1364,
-      "kind": "era"
+      "label": "Book 3 · The Sword Saint",
+      "dates": "Trilogy Year 3",
+      "t0": 400,
+      "t1": 500,
+      "segment": "book-3-sword-saint",
+      "kind": "apocalypse"
     }
   ],
-  "tracks": [
+  "regions": [
     {
       "id": "darien-city",
-      "label": "Darien & The Twelve Families",
-      "sublabel": "Citadel, Rookeries &…",
-      "yTop": 170,
-      "yBottom": 347.5,
+      "label": "Darien & Twelve Families",
+      "sublabel": "Citadel, Rookeries & Council",
       "kind": "faction",
-      "tint": "#286d8a"
+      "tint": "#9c3543"
     },
     {
       "id": "wyburn-west",
       "label": "Wyburn & Western Road",
-      "sublabel": "Elias Post, Vic Deeds…",
-      "yTop": 357.5,
-      "yBottom": 535,
+      "sublabel": "Elias Post, Vic Deeds & Nancy",
       "kind": "world",
-      "tint": "#9c3543"
+      "tint": "#286d8a"
     },
     {
       "id": "shiang-great-road",
       "label": "Shiang & The Great Road",
-      "sublabel": "Sword Masters &…",
-      "yTop": 545,
-      "yBottom": 722.5,
+      "sublabel": "Sword Masters & Gabriel's March",
       "kind": "world",
       "tint": "#2b7a57"
     },
     {
       "id": "feal-north",
       "label": "Kingdom of Féal",
-      "sublabel": "King Jean Brieland &…",
-      "yTop": 732.5,
-      "yBottom": 910,
+      "sublabel": "King Jean Brieland & Prince Louis",
       "kind": "faction",
-      "tint": "#7b4397"
+      "tint": "#b57d18"
+    }
+  ],
+  "ribbons": [
+    {
+      "id": "rb-1",
+      "label": "Tellius",
+      "color": "#1652b8",
+      "region": "shiang-great-road",
+      "tStart": 144,
+      "tEnd": 496,
+      "note": "Exiled Shiang master who rises from Darien's rookeries to Council Speaker and architect of the River Gate victory."
+    },
+    {
+      "id": "rb-2",
+      "label": "Hondo",
+      "color": "#b52332",
+      "region": "shiang-great-road",
+      "tStart": 308,
+      "tEnd": 496,
+      "note": "Renowned Shiang Sword Saint dispatched to hunt Tellius who becomes Darien's fiercest champion against Féal."
+    },
+    {
+      "id": "rb-3",
+      "label": "Elias Post",
+      "color": "#0c7c66",
+      "region": "wyburn-west",
+      "tStart": 212,
+      "tEnd": 496,
+      "note": "Woodland hunter from Wyburn who enters Darien for medicine and returns to strike the Féal siege camp."
+    },
+    {
+      "id": "rb-4",
+      "label": "Vic Deeds",
+      "color": "#c4680c",
+      "region": "wyburn-west",
+      "tStart": 212,
+      "tEnd": 496,
+      "note": "Unflinching hired gunslinger who rides beside Elias Post from Wyburn to the midnight raid and River Gate."
+    },
+    {
+      "id": "rb-5",
+      "label": "Arthur Quick",
+      "color": "#742c94",
+      "region": "darien-city",
+      "tStart": 266,
+      "tEnd": 496,
+      "note": "Mute street-runner under Tellius's wing who spies across Darien's rooftops through coup, intrigue, and siege."
+    }
+  ],
+  "sessions": [
+    {
+      "id": "sess-es-tellius-exile",
+      "name": "Tellius Exiled to Darien",
+      "t0": 145,
+      "t1": 155,
+      "segment": "pre-book-exile",
+      "region": "shiang-great-road",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "es-tellius-exile",
+      "books": [
+        "Darien"
+      ]
+    },
+    {
+      "id": "sess-es-wyburn-road",
+      "name": "Elias & Vic Leave Wyburn",
+      "t0": 213,
+      "t1": 223,
+      "segment": "book-1-darien",
+      "region": "wyburn-west",
+      "members": [
+        "rb-3",
+        "rb-4"
+      ],
+      "eventId": "es-wyburn-road",
+      "books": [
+        "Darien"
+      ]
+    },
+    {
+      "id": "sess-es-reapers-eve",
+      "name": "Reapers' Eve & Justan's Coup",
+      "t0": 267,
+      "t1": 277,
+      "segment": "book-1-darien",
+      "region": "darien-city",
+      "members": [
+        "rb-1",
+        "rb-3",
+        "rb-4",
+        "rb-5"
+      ],
+      "eventId": "es-reapers-eve",
+      "books": [
+        "Darien"
+      ]
+    },
+    {
+      "id": "sess-es-blue-border",
+      "name": "Blue Border & Speaker Tellius",
+      "t0": 283,
+      "t1": 293,
+      "segment": "book-1-darien",
+      "region": "darien-city",
+      "members": [
+        "rb-1",
+        "rb-5"
+      ],
+      "eventId": "es-blue-border",
+      "books": [
+        "Darien"
+      ]
+    },
+    {
+      "id": "sess-es-shiang-coup",
+      "name": "Royal Coup in Shiang",
+      "t0": 309,
+      "t1": 319,
+      "segment": "book-2-shiang",
+      "region": "shiang-great-road",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "es-shiang-coup",
+      "books": [
+        "Shiang"
+      ]
+    },
+    {
+      "id": "sess-es-masters-road",
+      "name": "Four Masters Cross Passes",
+      "t0": 351,
+      "t1": 361,
+      "segment": "book-2-shiang",
+      "region": "shiang-great-road",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "es-masters-road",
+      "books": [
+        "Shiang"
+      ]
+    },
+    {
+      "id": "sess-es-forza-omen",
+      "name": "Lady Forza's Stone Omen",
+      "t0": 385,
+      "t1": 395,
+      "segment": "book-2-shiang",
+      "region": "darien-city",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-5"
+      ],
+      "eventId": "es-forza-omen",
+      "books": [
+        "Shiang"
+      ]
+    },
+    {
+      "id": "sess-es-elias-returns",
+      "name": "Elias & Allies Rally to Darien",
+      "t0": 429,
+      "t1": 439,
+      "segment": "book-3-sword-saint",
+      "region": "wyburn-west",
+      "members": [
+        "rb-1",
+        "rb-3"
+      ],
+      "eventId": "es-elias-returns",
+      "books": [
+        "The Sword Saint"
+      ]
+    },
+    {
+      "id": "sess-es-poisoned-duel",
+      "name": "Hondo vs. Prince Louis Duel",
+      "t0": 449,
+      "t1": 459,
+      "segment": "book-3-sword-saint",
+      "region": "feal-north",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "es-poisoned-duel",
+      "books": [
+        "The Sword Saint"
+      ]
+    },
+    {
+      "id": "sess-es-night-raid",
+      "name": "Six-Person Night Raid",
+      "t0": 467,
+      "t1": 477,
+      "segment": "book-3-sword-saint",
+      "region": "darien-city",
+      "members": [
+        "rb-2",
+        "rb-3",
+        "rb-4"
+      ],
+      "eventId": "es-night-raid",
+      "books": [
+        "The Sword Saint"
+      ]
+    },
+    {
+      "id": "sess-es-river-gate",
+      "name": "Breach & Defense of River Gate",
+      "t0": 485,
+      "t1": 495,
+      "segment": "book-3-sword-saint",
+      "region": "darien-city",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-3",
+        "rb-4",
+        "rb-5"
+      ],
+      "eventId": "es-river-gate",
+      "books": [
+        "The Sword Saint"
+      ]
     }
   ],
   "spans": [
     {
-      "label": "Twelve Families Oligarchy over…",
+      "id": "sp-1",
+      "label": "Twelve Families Oligarchy",
       "track": "darien-city",
-      "x0": 150,
-      "x1": 874.5,
-      "y": 334.5,
-      "h": 13,
+      "t0": 65,
+      "t1": 490,
       "kind": "reign",
-      "note": "Twelve noble houses govern behind a figurehead monarch using ancient Salt-Empire artifacts."
+      "books": [
+        "Darien",
+        "Shiang",
+        "The Sword Saint"
+      ],
+      "note": "Post-Collapse–Book 3 — Twelve noble houses rule Darien behind a figurehead crown using ancient Salt-Empire power stones."
     },
     {
-      "label": "Shiang Masters’ & Gabriel’s…",
+      "id": "sp-2",
+      "label": "Masters & Gabriel Ride West",
       "track": "shiang-great-road",
-      "x0": 324.5,
-      "x1": 796.6,
-      "y": 709.5,
-      "h": 13,
+      "t0": 325,
+      "t1": 392,
       "kind": "voyage",
-      "note": "Hondo, Bosin, Hi, Jé, and Gabriel (in Taeshin’s body) cross the continent toward Darien."
+      "books": [
+        "Shiang"
+      ],
+      "note": "Book 2 · Great Road — Hondo, Bosin, Hi, Jé, and resurrected Gabriel (in Taeshin's body) cross the continent toward Darien."
     },
     {
+      "id": "sp-3",
       "label": "Féal Siege of Darien",
       "track": "feal-north",
-      "x0": 1169.3,
-      "x1": 1349.3,
-      "y": 897,
-      "h": 13,
+      "t0": 415,
+      "t1": 492,
       "kind": "war",
-      "note": "King Jean Brieland and Prince Louis invest Darien, stage the poisoned duel, and storm the River Gate."
+      "books": [
+        "The Sword Saint"
+      ],
+      "note": "Book 3 · Siege — King Jean Brieland and Prince Louis invest Darien, stage the poisoned duel, and assault the River Gate."
     }
   ],
   "events": [
     {
       "id": "es-salt-collapse",
-      "name": "Collapse of the Ancient Empire of…",
-      "at": [
-        138.9,
-        265.9
-      ],
+      "name": "Fall of Ancient Salt Empire",
+      "t": 50,
+      "segment": "salt-antiquity",
       "date": "Antiquity",
       "era": "salt-antiquity",
       "track": "darien-city",
       "kind": "apocalypse",
       "major": true,
-      "offset": [
-        10,
-        -4
+      "books": [
+        "Darien"
       ],
-      "note": "Collapse of the Ancient Empire of Salt — Leaves behind mysterious power stones, the Blue Border barrier, and ruins along the Great Road."
+      "note": "The forgotten Empire of Salt falls, leaving ruins along the Great Road, the Blue Border shield, and black stones of death."
     },
     {
       "id": "es-tellius-exile",
-      "name": "Tellius Exiled from Shiang to Darien",
-      "at": [
-        342.5,
-        640.9
-      ],
-      "date": "Pre-Book 1",
+      "name": "Tellius Exiled to Darien",
+      "t": 150,
+      "segment": "pre-book-exile",
+      "date": "Decades Pre-Book 1",
       "era": "pre-book-exile",
       "track": "shiang-great-road",
       "kind": "divergence",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Darien"
       ],
-      "note": "After an affair with his brother’s queen, Tellius flees west to Darien’s lower quarters and gathers street urchins including Arthur Quick."
+      "note": "After an affair with his brother's queen, Shiang master Tellius flees west to Darien and raises street urchins including Arthur Quick."
     },
     {
-      "id": "es-wyburn-journey",
-      "name": "Elias Post & Vic Deeds Ride to…",
-      "at": [
-        585.2,
-        453.4
-      ],
+      "id": "es-wyburn-road",
+      "name": "Elias & Vic Leave Wyburn",
+      "t": 218,
+      "segment": "book-1-darien",
       "date": "Book 1 · Opening",
       "era": "book-1-darien",
       "track": "wyburn-west",
       "kind": "milestone",
-      "offset": [
-        0,
-        -13
+      "major": true,
+      "books": [
+        "Darien"
       ],
-      "note": "Elias Post & Vic Deeds Ride to Darien — Seeking remedies for his plague-stricken family, hunter Elias Post partners with gunslinger Vic Deeds past Justan’s legion camp."
+      "note": "Seeking silver and medicine for his plague-stricken family, Elias Post partners with gunslinger Vic Deeds on the road to Darien."
+    },
+    {
+      "id": "es-palace-plot",
+      "name": "Twelve Families Conspiracy",
+      "t": 244,
+      "segment": "book-1-darien",
+      "date": "Book 1 · Eve of Coup",
+      "era": "book-1-darien",
+      "track": "darien-city",
+      "kind": "revelation",
+      "books": [
+        "Darien"
+      ],
+      "note": "Gambler Daw Threefold and mysterious Nancy entangle with Lady Win Sallet and rival noble houses plotting regicide."
     },
     {
       "id": "es-reapers-eve",
-      "name": "Reapers’ Eve Conspiracy & General…",
-      "at": [
-        585.2,
-        265.9
-      ],
-      "date": "Book 1 · Reapers’ Eve",
+      "name": "Reapers' Eve & Justan's Coup",
+      "t": 272,
+      "segment": "book-1-darien",
+      "date": "Book 1 · Reapers",
       "era": "book-1-darien",
       "track": "darien-city",
       "kind": "battle",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Darien"
       ],
-      "note": "Reapers’ Eve Conspiracy & General Justan’s Coup — Darien: Daw Threefold falls on the Royal Palace stairs; Lord Gandis Hart triggers the Blue Border barrier to shatter Justan’s Immortals; Tellius becomes Council Speaker."
+      "note": "General Justan marches his Immortals into Darien on Reapers' Eve; Daw Threefold falls on the Royal Palace stairs."
+    },
+    {
+      "id": "es-blue-border",
+      "name": "Blue Border & Speaker Tellius",
+      "t": 288,
+      "segment": "book-1-darien",
+      "date": "Book 1 · Aftermath",
+      "era": "book-1-darien",
+      "track": "darien-city",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Darien"
+      ],
+      "note": "Lord Gandis Hart triggers the ancient Blue Border barrier to shatter Justan's coup; Tellius is named Council Speaker."
+    },
+    {
+      "id": "es-vic-elias-depart",
+      "name": "Elias & Vic Depart Darien",
+      "t": 294,
+      "segment": "book-1-darien",
+      "date": "Book 1 · Epilogue",
+      "era": "book-1-darien",
+      "track": "wyburn-west",
+      "kind": "divergence",
+      "books": [
+        "Darien"
+      ],
+      "note": "With the coup shattered, Elias Post carries remedies back to Wyburn while Vic Deeds rides southwest into exile."
+    },
+    {
+      "id": "es-shiang-coup",
+      "name": "Royal Coup in Shiang",
+      "t": 314,
+      "segment": "book-2-shiang",
+      "date": "Book 2 · Opening",
+      "era": "book-2-shiang",
+      "track": "shiang-great-road",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "Shiang"
+      ],
+      "note": "In eastern Shiang, brutal palace betrayal overturns order as the young king dispatches elite masters west after Tellius."
     },
     {
       "id": "es-lord-ran-stone",
-      "name": "Lord Ran’s Black-Stone Ritual…",
-      "at": [
-        763,
-        616
-      ],
-      "date": "Book 2 · Shiang",
+      "name": "Black Stone Wakes Gabriel",
+      "t": 334,
+      "segment": "book-2-shiang",
+      "date": "Book 2 · Black Stone",
       "era": "book-2-shiang",
       "track": "shiang-great-road",
       "kind": "revelation",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "Shiang"
       ],
-      "note": "Lord Ran’s Black-Stone Ritual Awakens Gabriel in Taeshin — Shiang: Forbidden artifact experiments pull Gabriel from death into dying soldier Taeshin’s body; Gabriel and freed slave Marias march west."
+      "note": "Forbidden Salt-Empire black-stone experiments drag dead warrior Gabriel into dying soldier Taeshin's body; he frees Marias and marches west."
     },
     {
-      "id": "es-masters-hunt",
-      "name": "Shiang Sword Masters Ride West &…",
-      "at": [
-        970.6,
-        672.8
-      ],
-      "date": "Book 2 · Westward Hunt",
+      "id": "es-masters-road",
+      "name": "Four Masters Cross Passes",
+      "t": 356,
+      "segment": "book-2-shiang",
+      "date": "Book 2 · Westward",
       "era": "book-2-shiang",
       "track": "shiang-great-road",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        17
+      "kind": "milestone",
+      "books": [
+        "Shiang"
       ],
-      "note": "Shiang Sword Masters Ride West & Enter Darien — Shiang: Dispatched by Tellius’s nephew, masters Hondo, Bosin, Hi, and Jé traverse the Eastern Passes to confront Tellius in Darien as Lady Elizabeth Forza reads danger in her stones."
+      "note": "The four Shiang sword masters cut through Mazer checkpoints and Salt-Empire ruins while Gabriel shadows their path."
     },
     {
-      "id": "es-feal-invasion",
-      "name": "Féal Invasion & Prince Louis’s…",
-      "at": [
-        1187.3,
-        828.4
+      "id": "es-gabriel-arrives",
+      "name": "Gabriel & Marias Enter Darien",
+      "t": 374,
+      "segment": "book-2-shiang",
+      "date": "Book 2 · Arrival",
+      "era": "book-2-shiang",
+      "track": "darien-city",
+      "kind": "milestone",
+      "books": [
+        "Shiang"
       ],
-      "date": "Book 3 · Northern Invasion",
+      "note": "Resurrected Gabriel (inside Taeshin's body) and Marias reach Darien as ancient magic ripples through the city."
+    },
+    {
+      "id": "es-forza-omen",
+      "name": "Lady Forza's Stone Omen",
+      "t": 390,
+      "segment": "book-2-shiang",
+      "date": "Book 2 · Climax",
+      "era": "book-2-shiang",
+      "track": "darien-city",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Shiang"
+      ],
+      "note": "Lady Elizabeth Forza reads approaching war in her power stones as Hondo's Shiang masters confront Tellius in Darien."
+    },
+    {
+      "id": "es-feal-march",
+      "name": "King Jean Invades from Féal",
+      "t": 416,
+      "segment": "book-3-sword-saint",
+      "date": "Book 3 · Invasion",
       "era": "book-3-sword-saint",
       "track": "feal-north",
       "kind": "battle",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "The Sword Saint"
       ],
-      "note": "Féal Invasion & Prince Louis’s Poisoned Duel — The Sword Saint: King Jean Brieland marches south; Hondo accepts Prince Louis’s treacherous poisoned-blade duel on the Féal Duel Field."
+      "note": "King Jean Brieland and Prince Louis march Féal's armies south across the Northern March to surround Darien."
+    },
+    {
+      "id": "es-elias-returns",
+      "name": "Elias & Allies Rally to Darien",
+      "t": 434,
+      "segment": "book-3-sword-saint",
+      "date": "Book 3 · Coalition",
+      "era": "book-3-sword-saint",
+      "track": "wyburn-west",
+      "kind": "convergence",
+      "books": [
+        "The Sword Saint"
+      ],
+      "note": "Elias Post rides south again from Wyburn as Tellius reconciles with Hondo and Bosin to defend the city together."
+    },
+    {
+      "id": "es-poisoned-duel",
+      "name": "Hondo vs. Prince Louis Duel",
+      "t": 454,
+      "segment": "book-3-sword-saint",
+      "date": "Book 3 · Duel Field",
+      "era": "book-3-sword-saint",
+      "track": "feal-north",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Sword Saint"
+      ],
+      "note": "Sword Saint Hondo accepts Prince Louis's challenge on the Féal Duel Field, overcoming a poisoned blade in single combat."
     },
     {
       "id": "es-night-raid",
-      "name": "The Six-Person Night Raid on the…",
-      "at": [
-        1044.6,
-        241
-      ],
-      "date": "Book 3 · Midnight Strike",
+      "name": "Six-Person Night Raid",
+      "t": 472,
+      "segment": "book-3-sword-saint",
+      "date": "Book 3 · Midnight",
       "era": "book-3-sword-saint",
       "track": "darien-city",
       "kind": "battle",
       "major": true,
-      "offset": [
-        0,
-        -13
+      "books": [
+        "The Sword Saint"
       ],
-      "note": "The Six-Person Night Raid on the Féal Siege Camp — Elias Post, Vic Deeds, Nancy, Hondo, Bosin, and Taeshin slip out the Northern Gate to devastate the Féal camp."
+      "note": "Elias Post, Vic Deeds, Nancy, Hondo, Bosin, and Taeshin slip out the Northern Gate to burn Féal's siege engines."
     },
     {
       "id": "es-river-gate",
-      "name": "Breach & Defense of the River Gate",
-      "at": [
-        1330,
-        297.8
-      ],
-      "date": "Book 3 · Siege Climax",
+      "name": "Breach & Defense of River Gate",
+      "t": 490,
+      "segment": "book-3-sword-saint",
+      "date": "Book 3 · Climax",
       "era": "book-3-sword-saint",
       "track": "darien-city",
       "kind": "convergence",
       "major": true,
-      "offset": [
-        -10,
-        -4
+      "books": [
+        "The Sword Saint"
       ],
-      "note": "Tellius’s coalition of Twelve Families, street runners, returning exiles, and Shiang Sword Saints holds the shattered River Gate against Féal’s assault."
+      "note": "Tellius's coalition of Twelve Families, street runners, Wyburn exiles, and Shiang Sword Saints breaks Féal's assault at the River Gate."
     }
   ],
   "links": [
     {
       "from": "es-salt-collapse",
-      "to": "es-reapers-eve",
+      "to": "es-blue-border",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "House Hart’s ancient…"
+      "label": "Blue Border relic",
+      "shortLabel": "Blue Border relic",
+      "books": [
+        "Darien"
+      ],
+      "note": "House Hart's ancient Salt-Empire artifact halts Justan's coup."
     },
     {
       "from": "es-salt-collapse",
       "to": "es-lord-ran-stone",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Ancient black stone…"
+      "label": "Black stone relic",
+      "shortLabel": "Black stone relic",
+      "books": [
+        "Darien",
+        "Shiang"
+      ],
+      "note": "Ancient Salt-Empire black stone powers Gabriel's resurrection."
     },
     {
       "from": "es-tellius-exile",
-      "to": "es-masters-hunt",
+      "to": "es-shiang-coup",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Nephew dispatches Shiang…"
+      "label": "Blood feud",
+      "shortLabel": "Blood feud",
+      "books": [
+        "Darien",
+        "Shiang"
+      ],
+      "note": "Tellius's banishment drives Shiang's king to hunt him west."
     },
     {
-      "from": "es-reapers-eve",
-      "to": "es-masters-hunt",
+      "from": "es-wyburn-road",
+      "to": "es-reapers-eve",
       "kind": "convergence",
       "certainty": "canonical",
-      "label": "Tellius as Council…"
+      "label": "Outsiders arrive",
+      "shortLabel": "Outsiders arrive",
+      "books": [
+        "Darien"
+      ],
+      "note": "Elias Post and Vic Deeds arrive just in time for Reapers' Eve."
     },
     {
-      "from": "es-feal-invasion",
-      "to": "es-night-raid",
+      "from": "es-blue-border",
+      "to": "es-forza-omen",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Masters reach city",
+      "shortLabel": "Masters reach city",
+      "books": [
+        "Darien",
+        "Shiang"
+      ],
+      "note": "Shiang Sword Masters confront Council Speaker Tellius in Darien."
+    },
+    {
+      "from": "es-feal-march",
+      "to": "es-poisoned-duel",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Darien strikes back…"
+      "label": "Challenge issued",
+      "shortLabel": "Challenge issued",
+      "books": [
+        "The Sword Saint"
+      ],
+      "note": "Prince Louis baits Hondo onto the Féal Duel Field."
     },
     {
       "from": "es-night-raid",
       "to": "es-river-gate",
-      "kind": "convergence",
+      "kind": "causal",
       "certainty": "canonical",
-      "label": "Final defense at the…"
+      "label": "Final assault",
+      "shortLabel": "Final assault",
+      "books": [
+        "The Sword Saint"
+      ],
+      "note": "Devastated siege camp forces Féal's desperate River Gate breach."
     }
-  ],
-  "note": "Chronological structure of Empire of Salt (Relative Trilogy Chronology (Ancient Empire of Salt…). Temporal mechanics: No numbered in-world era: Events are anchored by political milestones (Reapers’ Eve coup, the Westward Hunt, and the Siege of Darien) rather than calendar years.; Convergent multi-theater buildup: Book 2 (Shiang) runs parallel tracks from Darien’s council chamber and eastern Shiang’s road network…",
-  "sources": [
-    "https://en.wikipedia.org/wiki/Conn_Iggulden",
-    "https://www.fantasticfiction.com/i/c-f-iggulden/empire-of-salt.htm",
-    "https://www.goodreads.com/series/214488-empire-of-salt",
-    "https://www.penguin.co.uk/authors/112004/c-f-iggulden"
   ]
 }

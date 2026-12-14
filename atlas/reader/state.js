@@ -44,6 +44,9 @@ var _MR = (() => {
     zoomLandmarks: true,
     terrain: true,
     networks: true,
+    genealogyOverlays: true,
+    edgeLabels: false,
+    focusActiveBooks: true,
     boundaries: true,
     ornaments: true,
     routes: true,
@@ -59,6 +62,9 @@ var _MR = (() => {
     "zoomLandmarks",
     "terrain",
     "networks",
+    "genealogyOverlays",
+    "edgeLabels",
+    "focusActiveBooks",
     "boundaries",
     "ornaments",
     "routes",
@@ -77,6 +83,9 @@ var _MR = (() => {
         zoomLandmarks: true,
         terrain: true,
         networks: true,
+        genealogyOverlays: true,
+        edgeLabels: false,
+        focusActiveBooks: true,
         boundaries: true,
         ornaments: true,
         routes: true,
@@ -95,6 +104,9 @@ var _MR = (() => {
         zoomLandmarks: false,
         terrain: false,
         networks: true,
+        genealogyOverlays: true,
+        edgeLabels: false,
+        focusActiveBooks: true,
         boundaries: true,
         ornaments: false,
         routes: true,
@@ -113,6 +125,9 @@ var _MR = (() => {
         zoomLandmarks: true,
         terrain: true,
         networks: true,
+        genealogyOverlays: true,
+        edgeLabels: false,
+        focusActiveBooks: true,
         boundaries: true,
         ornaments: true,
         routes: false,
@@ -130,6 +145,9 @@ var _MR = (() => {
         zoomLandmarks: false,
         terrain: false,
         networks: false,
+        genealogyOverlays: false,
+        edgeLabels: false,
+        focusActiveBooks: false,
         boundaries: false,
         ornaments: false,
         routes: true,
@@ -140,7 +158,16 @@ var _MR = (() => {
     },
   ];
 
-  const BASE_DISPLAY_KEYS = new Set(["terrain", "networks", "boundaries", "ornaments", "allLevels"]);
+  const BASE_DISPLAY_KEYS = new Set([
+    "terrain",
+    "networks",
+    "genealogyOverlays",
+    "edgeLabels",
+    "focusActiveBooks",
+    "boundaries",
+    "ornaments",
+    "allLevels",
+  ]);
   const LABEL_DISPLAY_KEYS = new Set(["settlements", "titles", "zoomLandmarks"]);
 
   const MR = {
@@ -271,6 +298,7 @@ var _MR = (() => {
     lastLabelKey: "",
     lastJourneyKey: "",
     hoveredHit: null,
+    selectedDiagHit: null,
     hoveredRouteIdx: -1,
     hoverRaf: 0,
     pendingHover: null,
@@ -321,6 +349,9 @@ var _MR = (() => {
   MR.displayBaseMask = function displayBaseMask() {
     const d = MR.displayOpts;
     return (
+      (d.focusActiveBooks ? 128 : 0) |
+      (d.edgeLabels ? 64 : 0) |
+      (d.genealogyOverlays ? 32 : 0) |
       (d.allLevels ? 16 : 0) |
       (d.terrain ? 8 : 0) |
       (d.networks ? 4 : 0) |

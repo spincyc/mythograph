@@ -1,759 +1,11 @@
 {
   "chart": "timeline",
-  "calendar": "Unspecified 1840s / c. 1850–1851 maritime voyage…",
+  "archetype": "chronicle",
   "cartouche": [
-    256,
+    290,
     36
   ],
-  "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
-    "ticks": [
-      {
-        "x": 99.9,
-        "label": "Prior Seasons…",
-        "sublabel": "Pre-Voyage…",
-        "major": true
-      },
-      {
-        "x": 242.6,
-        "label": "Dec (Year 1) ·…",
-        "sublabel": "Shore Prelude &…",
-        "major": true
-      },
-      {
-        "x": 419.2,
-        "label": "Winter–Spring…",
-        "sublabel": "Atlantic…",
-        "major": true
-      },
-      {
-        "x": 680.3,
-        "label": "Year 1–2 · Ch.…",
-        "sublabel": "Cape of Good…",
-        "major": true
-      },
-      {
-        "x": 1009.1,
-        "label": "Year 2–3 · Ch.…",
-        "sublabel": "Japanese…",
-        "major": true
-      },
-      {
-        "x": 1270.3,
-        "label": "Days 1–4…",
-        "sublabel": "The Three-Day…",
-        "major": true
-      }
-    ]
-  },
-  "eras": [
-    {
-      "id": "pre-voyage",
-      "label": "Pre-Voyage Histories &…",
-      "dates": "Prior Seasons (c. 1840s)",
-      "xLeft": 40,
-      "xRight": 159.8,
-      "kind": "epoch"
-    },
-    {
-      "id": "shore-departure",
-      "label": "Shore Prelude & Christmas…",
-      "dates": "Dec (Year 1) · Ch. 1–22",
-      "xLeft": 165.8,
-      "xRight": 319.4,
-      "kind": "era"
-    },
-    {
-      "id": "atlantic-gams",
-      "label": "Atlantic Crossing & South…",
-      "dates": "Winter–Spring (Year 1) ·…",
-      "xLeft": 325.4,
-      "xRight": 512.9,
-      "kind": "era"
-    },
-    {
-      "id": "indian-ocean",
-      "label": "Cape of Good Hope, Indian…",
-      "dates": "Year 1–2 · Ch. 55–108",
-      "xLeft": 518.9,
-      "xRight": 841.7,
-      "kind": "era"
-    },
-    {
-      "id": "pacific-typhoon",
-      "label": "Japanese Grounds, Typhoon…",
-      "dates": "Year 2–3 · Ch. 109–132",
-      "xLeft": 847.7,
-      "xRight": 1170.5,
-      "kind": "era"
-    },
-    {
-      "id": "three-day-chase",
-      "label": "The Three-Day Chase &…",
-      "dates": "Days 1–4…",
-      "xLeft": 1176.5,
-      "xRight": 1364,
-      "kind": "apocalypse"
-    }
-  ],
-  "tracks": [
-    {
-      "id": "pequod-crew",
-      "label": "The Pequod & Crew",
-      "sublabel": "Ishmael, Starbuck,…",
-      "yTop": 170,
-      "yBottom": 347.5,
-      "kind": "thread",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "ahab-fedallah",
-      "label": "Captain Ahab & Fedallah",
-      "sublabel": "Quarter-deck oath,…",
-      "yTop": 357.5,
-      "yBottom": 535,
-      "kind": "personal",
-      "tint": "#9c3543"
-    },
-    {
-      "id": "nine-gams",
-      "label": "The Nine Gams",
-      "sublabel": "Passing whaleships as…",
-      "yTop": 545,
-      "yBottom": 722.5,
-      "kind": "faction",
-      "tint": "#2b7a57"
-    },
-    {
-      "id": "white-whale",
-      "label": "Moby Dick",
-      "sublabel": "The White Whale's…",
-      "yTop": 732.5,
-      "yBottom": 910,
-      "kind": "world",
-      "tint": "#7b4397"
-    }
-  ],
-  "spans": [
-    {
-      "label": "The Pequod's Global Whaling Voyage",
-      "track": "pequod-crew",
-      "x0": 150,
-      "x1": 825.1,
-      "y": 334.5,
-      "h": 13,
-      "kind": "voyage",
-      "note": "Outfitted for a three-year Nantucket sperm-whaling cruise across the Atlantic, Indian, and Pacific oceans, ending in total loss on the Equatorial Line."
-    },
-    {
-      "label": "Ahab's Secret Revenge Crusade",
-      "track": "ahab-fedallah",
-      "x0": 337.4,
-      "x1": 886,
-      "y": 522,
-      "h": 13,
-      "kind": "war",
-      "note": "From the Quarter-Deck doubloon oath through the Equatorial Pacific, hijacking a commercial voyage into a metaphysical vendetta."
-    },
-    {
-      "label": "Sequence of the Nine Gams",
-      "track": "nine-gams",
-      "x0": 337.4,
-      "x1": 886,
-      "y": 709.5,
-      "h": 13,
-      "kind": "cycle",
-      "note": "Nine ship-to-ship meetings charting Ahab's deepening isolation from commercial whaling, mercy, and human community."
-    },
-    {
-      "label": "The Three-Day Chase",
-      "track": "white-whale",
-      "x0": 150,
-      "x1": 857,
-      "y": 897,
-      "h": 13,
-      "kind": "war",
-      "note": "Three consecutive days of whaleboat pursuit culminating in the sinking of the Pequod."
-    }
-  ],
-  "events": [
-    {
-      "id": "md-ahab-dismembered",
-      "name": "Moby Dick Reaps Ahab's Leg off Japan",
-      "at": [
-        99.9,
-        828.4
-      ],
-      "date": "Prior Voyage (c. 1840s)",
-      "era": "pre-voyage",
-      "track": "white-whale",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "On his previous voyage on the Japanese grounds, Ahab attacks Moby Dick with a six-inch pocket knife and loses his leg, returning home in a straightjacket before receiving an ivory jawbone prosthetic (Ch. 41)."
-    },
-    {
-      "id": "md-queequeg-kokovoko",
-      "name": "Queequeg Stows Away from Kokovoko",
-      "at": [
-        99.9,
-        265.9
-      ],
-      "date": "Prior Voyage",
-      "era": "pre-voyage",
-      "track": "pequod-crew",
-      "kind": "divergence",
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Son of a South Sea king from unmapped Kokovoko, Queequeg slips aboard a Sag Harbor whaler to see Christendom, becoming a master harpooneer before reaching New Bedford (Ch. 12)."
-    },
-    {
-      "id": "md-spouter-inn",
-      "name": "Ishmael & Queequeg Covenant at New…",
-      "at": [
-        190.4,
-        241
-      ],
-      "date": "Dec (Year 1) · Ch. 1–10",
-      "era": "shore-departure",
-      "track": "pequod-crew",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ishmael & Queequeg Covenant at New Bedford — Leaving Manhattan to cure 'a damp, drizzly November in my soul,' Ishmael shares a bed and 'bosom marriage' with Queequeg at the Spouter-Inn and hears Father Mapple's Jonah sermon at Whaleman's…"
-    },
-    {
-      "id": "md-nantucket-elijah",
-      "name": "Signing Aboard the Pequod &…",
-      "at": [
-        242.6,
-        297.8
-      ],
-      "date": "Late Dec (Year 1) · Ch.…",
-      "era": "shore-departure",
-      "track": "pequod-crew",
-      "kind": "milestone",
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Signing Aboard the Pequod & Elijah's Warnings — Quaker owners Peleg and Bildad sign Ishmael (300th lay) and Queequeg (90th lay); dockside prophet Elijah warns of Ahab's dark past and shadowy figures slipping aboard in the dawn mist."
-    },
-    {
-      "id": "md-christmas-sailing",
-      "name": "The Pequod Sails from Nantucket on…",
-      "at": [
-        294.8,
-        269.4
-      ],
-      "date": "Dec 25 (Year 1) · Ch. 22",
-      "era": "shore-departure",
-      "track": "pequod-crew",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "The Pequod Sails from Nantucket on Christmas Day — Peleg and Bildad pilot the Pequod clear of Nantucket harbor on a cold Christmas morning and drop into the pilot boat, leaving the ship under unseen Captain Ahab's sole command."
-    },
-    {
-      "id": "md-quarter-deck",
-      "name": "Ahab Emerges & Nails the Gold…",
-      "at": [
-        355.4,
-        428.5
-      ],
-      "date": "Early Spring (Year 1) ·…",
-      "era": "atlantic-gams",
-      "track": "ahab-fedallah",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ahab Emerges & Nails the Gold Doubloon (The Quarter-Deck) — Appearing on deck in warmer latitudes, Ahab nails an Ecuadorian sixteen-dollar gold doubloon to the mainmast, overrides Starbuck's protest ('Vengeance on a dumb brute!'), and…"
-    },
-    {
-      "id": "md-first-lowering",
-      "name": "First Lowering & Fedallah's…",
-      "at": [
-        482.9,
-        485.3
-      ],
-      "date": "Spring (Year 1) · Ch.…",
-      "era": "atlantic-gams",
-      "track": "ahab-fedallah",
-      "kind": "discovery",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "First Lowering & Fedallah's Phantom Crew Revealed — Off the Cape Verde Islands, Tashtego sights the first spout; Ahab shocks the ship by unveiling his clandestine fourth whaleboat manned by five stowed-away Manila men led by Parsee…"
-    },
-    {
-      "id": "md-gam-1-albatross",
-      "name": "Gam 1: The Albatross (The Goney)",
-      "at": [
-        355.4,
-        616
-      ],
-      "date": "Year 1 · Ch. 52",
-      "era": "atlantic-gams",
-      "track": "nine-gams",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "South of the Cape of Good Hope, the bleached, spectral Nantucket whaler Albatross crosses wakes; Ahab's trumpet hail drops into the sea and the wind cuts off all speech before a single word answers him."
-    },
-    {
-      "id": "md-gam-2-town-ho",
-      "name": "Gam 2: The Town-Ho's Story",
-      "at": [
-        482.9,
-        672.8
-      ],
-      "date": "Year 1 · Ch. 54",
-      "era": "atlantic-gams",
-      "track": "nine-gams",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Nantucket whaler Town-Ho reports that Moby Dick struck down her cruel mate Radney after Lakeman Steelkilt's mutiny off Samoa—an omen of mutiny and divine judgment later retold by Ishmael in Lima."
-    },
-    {
-      "id": "md-stubb-first-whale",
-      "name": "Stubb Kills the Pequod's First…",
-      "at": [
-        552.9,
-        241
-      ],
-      "date": "Year 1 · Ch. 61–64",
-      "era": "indian-ocean",
-      "track": "pequod-crew",
-      "kind": "milestone",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Stubb Kills the Pequod's First Sperm Whale (Crozet Grounds) — After rounding Good Hope to the Crozet Islands, Stubb slays the ship's first whale, eats a midnight whale-steak by lantern light, and orders old cook Fleece to preach to the…"
-    },
-    {
-      "id": "md-monkey-rope-cistern",
-      "name": "The Monkey-Rope & Queequeg Rescues…",
-      "at": [
-        637.8,
-        297.8
-      ],
-      "date": "Year 1–2 · Ch. 72 & 78",
-      "era": "indian-ocean",
-      "track": "pequod-crew",
-      "kind": "milestone",
-      "offset": [
-        0,
-        17
-      ],
-      "note": "The Monkey-Rope & Queequeg Rescues Tashtego — Ishmael and Queequeg are tethered by the monkey-rope over shark-infested water; soon after, Tashtego falls into a sinking sperm whale's head cistern and Queequeg dives in to deliver him via…"
-    },
-    {
-      "id": "md-grand-armada",
-      "name": "The Grand Armada in the Sunda Strait",
-      "at": [
-        722.8,
-        269.4
-      ],
-      "date": "Year 2 · Ch. 87",
-      "era": "indian-ocean",
-      "track": "pequod-crew",
-      "kind": "discovery",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Pursuing a vast herd of whales through the Strait of Sunda into the Java Sea, Ishmael's boat is towed into a serene concentric nursery of nursing mothers and newborn calves before panic erupts."
-    },
-    {
-      "id": "md-pip-castaway",
-      "name": "Pip Abandoned at Sea (The Castaway)",
-      "at": [
-        807.7,
-        241
-      ],
-      "date": "Year 2 · Ch. 93",
-      "era": "indian-ocean",
-      "track": "pequod-crew",
-      "kind": "divergence",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Leaping twice in terror from Stubb's whaleboat, cabin-boy Pip is left alone on the boundless ocean until the Pequod picks him up; 'the ring of horizon' drowns his finite sanity, leaving him a sacred fool whom Ahab takes into his cabin."
-    },
-    {
-      "id": "md-gam-3-jeroboam",
-      "name": "Gam 3: The Jeroboam & Prophet…",
-      "at": [
-        552.9,
-        616
-      ],
-      "date": "Year 1–2 · Ch. 71",
-      "era": "indian-ocean",
-      "track": "nine-gams",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Gam 3: The Jeroboam & Prophet Gabriel — Plague-ridden Nantucket whaler Jeroboam is ruled by Shaker fanatic Gabriel, who proclaims Moby Dick the incarnate Shaker God after the whale killed mate Macey; Gabriel warns Ahab 'Think, think of…"
-    },
-    {
-      "id": "md-gam-4-jungfrau",
-      "name": "Gam 4: The Jungfrau (The Virgin)…",
-      "at": [
-        637.8,
-        672.8
-      ],
-      "date": "Year 1–2 · Ch. 81",
-      "era": "indian-ocean",
-      "track": "nine-gams",
-      "kind": "milestone",
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Gam 4: The Jungfrau (The Virgin) of Bremen — Oil-empty German whaler Jungfrau under Captain Derick De Deer begs lamp oil from Ahab and loses a race with the Pequod to kill a blind, ulcerated bull whale that sinks before it can be stripped."
-    },
-    {
-      "id": "md-gam-5-rose-bud",
-      "name": "Gam 5: The Rose-Bud (Bouton-de-Rose)",
-      "at": [
-        722.8,
-        644.4
-      ],
-      "date": "Year 2 · Ch. 91",
-      "era": "indian-ocean",
-      "track": "nine-gams",
-      "kind": "milestone",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Off Java Head, Stubb dupes the inexperienced French captain of the Bouton-de-Rose into cutting loose a foul, dyspeptic whale carcass, then digs priceless fragrant ambergris from its bowels."
-    },
-    {
-      "id": "md-gam-6-enderby",
-      "name": "Gam 6: The Samuel Enderby of London",
-      "at": [
-        807.7,
-        616
-      ],
-      "date": "Year 2 · Ch. 100",
-      "era": "indian-ocean",
-      "track": "nine-gams",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Ahab meets Captain Boomer, who also lost an arm to Moby Dick on the Equatorial Line the prior season—yet Boomer laughs off vengeance as madness; furious at Boomer's sanity, Ahab storms back aboard and splinters his ivory leg."
-    },
-    {
-      "id": "md-queequeg-coffin",
-      "name": "Queequeg's Fever & Carved…",
-      "at": [
-        881.7,
-        241
-      ],
-      "date": "Year 2 · Ch. 110 & 126",
-      "era": "pacific-typhoon",
-      "track": "pequod-crew",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Queequeg's Fever & Carved Canoe-Coffin — Stricken with fever in the East Indies, Queequeg has the carpenter build a canoe-shaped coffin and copies his sacred tattoos onto its lid, then wills himself to recover; later (Ch. 126) it is…"
-    },
-    {
-      "id": "md-symphony",
-      "name": "The Symphony — Starbuck's Final…",
-      "at": [
-        1136.5,
-        297.8
-      ],
-      "date": "Eve of Chase · Ch. 132",
-      "era": "pacific-typhoon",
-      "track": "pequod-crew",
-      "kind": "milestone",
-      "offset": [
-        0,
-        17
-      ],
-      "note": "The Symphony — Starbuck's Final Appeal — On a radiant, mild Equatorial morning, Ahab drops a single tear into the Pacific and confesses his forty years of sea-loneliness to Starbuck, nearly softening toward Nantucket before fate hardens…"
-    },
-    {
-      "id": "md-blood-harpoon",
-      "name": "Ahab Forges & Baptizes the Harpoon…",
-      "at": [
-        881.7,
-        428.5
-      ],
-      "date": "Year 2–3 · Ch. 113",
-      "era": "pacific-typhoon",
-      "track": "ahab-fedallah",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ahab Forges & Baptizes the Harpoon in Blood — At blacksmith Perth's forge, Ahab welds horseshoe-nail stubs into a barbed harpoon expressly for Moby Dick, tempering it in the blood of Tashtego, Queequeg, and Daggoo with the Latin curse…"
-    },
-    {
-      "id": "md-fedallah-prophecy",
-      "name": "Fedallah's Prophecy of the Two…",
-      "at": [
-        1009.1,
-        485.3
-      ],
-      "date": "Year 2–3 · Ch. 117",
-      "era": "pacific-typhoon",
-      "track": "ahab-fedallah",
-      "kind": "revelation",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Fedallah's Prophecy of the Two Hearses — Keeping the midnight whale-watch, Fedallah prophesies that Ahab can have neither hearse nor coffin until he sees two hearses on the sea—one not made by mortal hands, the other built of American…"
-    },
-    {
-      "id": "md-typhoon-candles",
-      "name": "Japanese Typhoon, The Candles &…",
-      "at": [
-        1136.5,
-        456.9
-      ],
-      "date": "Year 2–3 · Ch. 118–124",
-      "era": "pacific-typhoon",
-      "track": "ahab-fedallah",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Japanese Typhoon, The Candles & Starbuck's Musket — A violent Japanese typhoon reverses the compass needles and ignites St. Elmo's fire on the yardarms; Ahab grasps the electrified lightning-chain in defiance, shatters his quadrant, and…"
-    },
-    {
-      "id": "md-gam-7-bachelor",
-      "name": "Gam 7: The Bachelor",
-      "at": [
-        881.7,
-        616
-      ],
-      "date": "Year 2–3 · Ch. 115",
-      "era": "pacific-typhoon",
-      "track": "nine-gams",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "On the Japanese cruising grounds, the festive Nantucket whaler Bachelor sails homeward brimming with oil and music; her jovial captain refuses to believe in Moby Dick, and Ahab spurns his invitation to come aboard."
-    },
-    {
-      "id": "md-gam-8-rachel",
-      "name": "Gam 8: The Rachel & Captain…",
-      "at": [
-        1009.1,
-        672.8
-      ],
-      "date": "Year 3 (Days before…",
-      "era": "pacific-typhoon",
-      "track": "nine-gams",
-      "kind": "divergence",
-      "major": true,
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Gam 8: The Rachel & Captain Gardiner's Plea — Nantucket whaler Rachel reports sighting Moby Dick the day before—and losing a whaleboat carrying Captain Gardiner's twelve-year-old son. Gardiner begs Ahab for forty-eight hours of search;…"
-    },
-    {
-      "id": "md-gam-9-delight",
-      "name": "Gam 9: The Delight",
-      "at": [
-        1136.5,
-        644.4
-      ],
-      "date": "Year 3 (Eve of Chase) ·…",
-      "era": "pacific-typhoon",
-      "track": "nine-gams",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "The shattered Nantucket ship Delight lies burying the last of five men killed by Moby Dick the day prior; her hollow-eyed captain cries that the harpoon to kill the White Whale is not yet forged as Ahab brandishes his blood-tempered lance."
-    },
-    {
-      "id": "md-chase-day-1",
-      "name": "The Chase — First Day",
-      "at": [
-        1206.5,
-        803.5
-      ],
-      "date": "Chase Day 1 · Ch. 133",
-      "era": "three-day-chase",
-      "track": "white-whale",
-      "kind": "battle",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Ahab himself spots Moby Dick first, claiming his own gold doubloon. The boats lower; Moby Dick sounds, rises under Ahab's boat, and bites it clean in two, scattering Ahab's crew before the Pequod rescues them."
-    },
-    {
-      "id": "md-chase-day-2",
-      "name": "The Chase — Second Day & Fedallah…",
-      "at": [
-        1270.3,
-        860.3
-      ],
-      "date": "Chase Day 2 · Ch. 134",
-      "era": "three-day-chase",
-      "track": "white-whale",
-      "kind": "death",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "The Chase — Second Day & Fedallah Lost — Three boats strike Moby Dick simultaneously; the whale rolls and tangles their lines, stove-ing Stubb's and Flask's boats, snapping Ahab's ivory leg, and dragging Fedallah under—vanished into the…"
-    },
-    {
-      "id": "md-chase-day-3",
-      "name": "The Chase — Third Day: Sinking of…",
-      "at": [
-        1334,
-        831.9
-      ],
-      "date": "Chase Day 3 · Ch. 135",
-      "era": "three-day-chase",
-      "track": "white-whale",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "The Chase — Third Day: Sinking of the Pequod & Ahab's Death — Fedallah's corpse appears lashed to Moby Dick's back (the first hearse). Moby Dick rams the Pequod's bow; the American-wood ship sinks as the second hearse while Tashtego nails…"
-    },
-    {
-      "id": "md-epilogue-rachel",
-      "name": "Epilogue: Queequeg's Coffin &…",
-      "at": [
-        1270.3,
-        265.9
-      ],
-      "date": "Chase Day 4–5 · Epilogue",
-      "era": "three-day-chase",
-      "track": "pequod-crew",
-      "kind": "convergence",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Epilogue: Queequeg's Coffin & Rescue by the Rachel — Thrown clear from Ahab's boat earlier on Day 3, Ishmael survives the vortex when Queequeg's caulked coffin-buoy shoots up from the center of the whirlpool; after drifting nearly a full…"
-    }
-  ],
-  "links": [
-    {
-      "from": "md-ahab-dismembered",
-      "to": "md-quarter-deck",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Lost leg fuels Ahab's…"
-    },
-    {
-      "from": "md-nantucket-elijah",
-      "to": "md-first-lowering",
-      "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "Elijah's dawn 'shadows'…"
-    },
-    {
-      "from": "md-gam-6-enderby",
-      "to": "md-chase-day-1",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Boomer's Equatorial Line…"
-    },
-    {
-      "from": "md-queequeg-coffin",
-      "to": "md-epilogue-rachel",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Coffin-turned-lifebuoy…"
-    },
-    {
-      "from": "md-fedallah-prophecy",
-      "to": "md-chase-day-2",
-      "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "Fedallah vanishes first…"
-    },
-    {
-      "from": "md-fedallah-prophecy",
-      "to": "md-chase-day-3",
-      "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "Two hearses & hemp line…"
-    },
-    {
-      "from": "md-gam-8-rachel",
-      "to": "md-epilogue-rachel",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "The spurned Rachel…"
-    },
-    {
-      "from": "md-gam-9-delight",
-      "to": "md-chase-day-1",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Delight's freshly…"
-    }
-  ],
-  "note": "Chronological structure of Moby-Dick (Unspecified 1840s / c. 1850–1851 maritime voyage…). Temporal mechanics: Deliberately undated calendar year: Departure is fixed precisely to Christmas Day (Dec 25), but the calendar year floats between c. 1841 (Acushnet model) and 1850–1851 (publication era).; Elastic voyage duration: Outfitted for a standard three-year Nantucket whaling cruise (Year 1–3 across global grounds),…",
+  "calendar": "19th-Century Maritime Log Chronology",
   "sources": [
     "https://en.wikipedia.org/wiki/Moby-Dick",
     "https://www.gutenberg.org/ebooks/2701",
@@ -761,5 +13,767 @@
     "https://en.wikipedia.org/wiki/Nantucket",
     "https://en.wikipedia.org/wiki/Mocha_Dick",
     "https://en.wikipedia.org/wiki/Essex_(whaleship)"
+  ],
+  "note": "A sweeping multi-year global maritime voyage chronicle progressing linearly from New Bedford and Nantucket",
+  "scale": {
+    "unit": "era",
+    "xLeft": 160,
+    "xRight": 1368,
+    "breakGap": 18,
+    "segments": [
+      {
+        "id": "md-pre",
+        "t0": 0,
+        "t1": 100,
+        "weight": 1,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "md-shore",
+        "t0": 100,
+        "t1": 200,
+        "weight": 1.3,
+        "mode": "linear"
+      },
+      {
+        "id": "md-atlantic",
+        "t0": 200,
+        "t1": 300,
+        "weight": 1.5,
+        "mode": "linear"
+      },
+      {
+        "id": "md-indian",
+        "t0": 300,
+        "t1": 400,
+        "weight": 2.4,
+        "mode": "linear"
+      },
+      {
+        "id": "md-pacific",
+        "t0": 400,
+        "t1": 500,
+        "weight": 1.9,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "md-chase",
+        "t0": 500,
+        "t1": 600,
+        "weight": 1.5,
+        "mode": "linear"
+      }
+    ]
+  },
+  "axis": {
+    "ticks": [
+      {
+        "t": 8,
+        "segment": "md-pre",
+        "label": "Prior Seasons",
+        "major": true
+      },
+      {
+        "t": 108,
+        "segment": "md-shore",
+        "label": "Dec 1850 · Ch. 1",
+        "major": true
+      },
+      {
+        "t": 188,
+        "segment": "md-shore",
+        "label": "22",
+        "major": false
+      },
+      {
+        "t": 208,
+        "segment": "md-atlantic",
+        "label": "Year 1 · Ch. 23",
+        "major": true
+      },
+      {
+        "t": 288,
+        "segment": "md-atlantic",
+        "label": "54",
+        "major": false
+      },
+      {
+        "t": 308,
+        "segment": "md-indian",
+        "label": "Yrs 1",
+        "major": true
+      },
+      {
+        "t": 388,
+        "segment": "md-indian",
+        "label": "108",
+        "major": false
+      },
+      {
+        "t": 408,
+        "segment": "md-pacific",
+        "label": "Yrs 2",
+        "major": true
+      },
+      {
+        "t": 488,
+        "segment": "md-pacific",
+        "label": "132",
+        "major": false
+      },
+      {
+        "t": 508,
+        "segment": "md-chase",
+        "label": "Days 1",
+        "major": true
+      },
+      {
+        "t": 588,
+        "segment": "md-chase",
+        "label": "Epi",
+        "major": false
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "md-pre",
+      "label": "Pre-Voyage Histories",
+      "dates": "Prior Seasons",
+      "t0": 0,
+      "t1": 100,
+      "segment": "md-pre",
+      "kind": "epoch"
+    },
+    {
+      "id": "md-shore",
+      "label": "New Bedford & Nantucket",
+      "dates": "Dec 1850 · Ch. 1–22",
+      "t0": 100,
+      "t1": 200,
+      "segment": "md-shore",
+      "kind": "era"
+    },
+    {
+      "id": "md-atlantic",
+      "label": "Atlantic & Cape Crossing",
+      "dates": "Year 1 · Ch. 23–54",
+      "t0": 200,
+      "t1": 300,
+      "segment": "md-atlantic",
+      "kind": "era"
+    },
+    {
+      "id": "md-indian",
+      "label": "Indian Ocean & Sunda",
+      "dates": "Yrs 1–2 · Ch. 55–108",
+      "t0": 300,
+      "t1": 400,
+      "segment": "md-indian",
+      "kind": "era"
+    },
+    {
+      "id": "md-pacific",
+      "label": "Japanese Grounds & Omen",
+      "dates": "Yrs 2–3 · Ch. 109–132",
+      "t0": 400,
+      "t1": 500,
+      "segment": "md-pacific",
+      "kind": "era"
+    },
+    {
+      "id": "md-chase",
+      "label": "The Three-Day Chase",
+      "dates": "Days 1–5 · Ch. 133–Epi",
+      "t0": 500,
+      "t1": 600,
+      "segment": "md-chase",
+      "kind": "apocalypse"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "md-ishmael",
+      "label": "Ishmael, Queequeg & Crew",
+      "sublabel": "Starbuck",
+      "kind": "personal",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "md-ahab",
+      "label": "Ahab & Fedallah's Quest",
+      "sublabel": "Quarter-Deck Oath & Prophecy",
+      "kind": "personal",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "md-gams",
+      "label": "The Nine Whaler Gams",
+      "sublabel": "Albatross through Delight",
+      "kind": "thread",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "md-whale",
+      "label": "Moby Dick & Ocean Fate",
+      "sublabel": "Sightings, Typhoon & Chase",
+      "kind": "world",
+      "tint": "#b57d18"
+    }
+  ],
+  "spans": [
+    {
+      "id": "sp-1",
+      "label": "New Bedford & Nantucket Winter",
+      "track": "md-ishmael",
+      "t0": 108,
+      "t1": 190,
+      "kind": "era",
+      "books": [
+        "Loomings & The Atlantic Crossing (Ch. 1–50)"
+      ],
+      "note": "Mid–Late Dec · Ch. 1–22 — Ishmael meets Queequeg at the Spouter-Inn, hears Father Mapple, signs aboard the Pequod, and sails on Christmas Day."
+    },
+    {
+      "id": "sp-2",
+      "label": "Pequod's Global Whaling Voyage",
+      "track": "md-ahab",
+      "t0": 188,
+      "t1": 572,
+      "kind": "voyage",
+      "books": [
+        "Loomings & The Atlantic Crossing (Ch. 1–50)",
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Dec 25 – Year 3 · Ch. 22–135 — Nantucket → Azores → Cape Verde → Rio → Cape of Good Hope → Crozet/Indian Ocean → Sunda Strait → Japan Grounds → Equatorial Pacific."
+    },
+    {
+      "id": "sp-3",
+      "label": "Sequence of the Nine Gams",
+      "track": "md-gams",
+      "t0": 264,
+      "t1": 492,
+      "kind": "cycle",
+      "books": [
+        "The Cape, Indian Ocean & The Gams (Ch. 51–108)",
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Ch. 52 – Ch. 131 — Nine escalating ship encounters mirror Ahab's monomania from ghostly silence (Albatross) to shattered tragedy (Rachel & Delight)."
+    },
+    {
+      "id": "sp-4",
+      "label": "Three-Day Battle & Vortex",
+      "track": "md-whale",
+      "t0": 514,
+      "t1": 574,
+      "kind": "war",
+      "books": [
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Chase Days 1–3 · Ch. 133–135 — Three consecutive daylight engagements end with Fedallah's death, the sinking of the Pequod, and Ahab dragged down by his own line."
+    }
+  ],
+  "events": [
+    {
+      "id": "md-ahab-leg",
+      "name": "Moby Dick Reaps Ahab's Leg",
+      "t": 25,
+      "segment": "md-pre",
+      "date": "Prior Voyage",
+      "era": "md-pre",
+      "track": "md-ahab",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Loomings & The Atlantic Crossing (Ch. 1–50)"
+      ],
+      "note": "Recalled in Ch. 41: During an earlier Pacific cruise, the White Whale severed Ahab's leg, leaving him with a whalebone prosthesis and consuming monomania."
+    },
+    {
+      "id": "md-queequeg",
+      "name": "Queequeg Leaves Kokovoko",
+      "t": 72,
+      "segment": "md-pre",
+      "date": "Prior Voyage",
+      "era": "md-pre",
+      "track": "md-ishmael",
+      "kind": "milestone",
+      "books": [
+        "Loomings & The Atlantic Crossing (Ch. 1–50)"
+      ],
+      "note": "Recalled in Ch. 12: Seeking to learn of Christendom, royal harpooner Queequeg boards a Sag Harbor whaler and reaches New Bedford."
+    },
+    {
+      "id": "md-spouter-inn",
+      "name": "Spouter-Inn & Father Mapple",
+      "t": 118,
+      "segment": "md-shore",
+      "date": "Mid Dec · Ch. 1–10",
+      "era": "md-shore",
+      "track": "md-ishmael",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Loomings & The Atlantic Crossing (Ch. 1–50)"
+      ],
+      "note": "Ch. 1–10: 'Call me Ishmael'—sharing a bed at Peter Coffin's Spouter-Inn, Ishmael and Queequeg swear brotherhood after hearing Father Mapple preach Jonah at Whaleman's Chapel."
+    },
+    {
+      "id": "md-elijah-sign",
+      "name": "Pequod Signed & Elijah Warns",
+      "t": 154,
+      "segment": "md-shore",
+      "date": "Late Dec · Ch. 16–21",
+      "era": "md-shore",
+      "track": "md-ishmael",
+      "kind": "revelation",
+      "books": [
+        "Loomings & The Atlantic Crossing (Ch. 1–50)"
+      ],
+      "note": "Ch. 16–21: Quaker owners Peleg and Bildad ship Ishmael and Queequeg on the Pequod; ragged prophet Elijah hints at Ahab's doom and shadows slipping aboard in the fog."
+    },
+    {
+      "id": "md-christmas-sail",
+      "name": "Pequod Sails Christmas Day",
+      "t": 188,
+      "segment": "md-shore",
+      "date": "Dec 25 · Ch. 22",
+      "era": "md-shore",
+      "track": "md-ahab",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Loomings & The Atlantic Crossing (Ch. 1–50)"
+      ],
+      "note": "Ch. 22: Piloted out of Nantucket harbor on cold Christmas Day while Ahab remains unseen in his cabin; Starbuck, Stubb, Flask, Tashtego, Daggoo, and Pip launch into the Atlantic."
+    },
+    {
+      "id": "md-quarter-deck",
+      "name": "Quarter-Deck & Gold Doubloon",
+      "t": 218,
+      "segment": "md-atlantic",
+      "date": "Spring Yr 1 · Ch. 36",
+      "era": "md-atlantic",
+      "track": "md-ahab",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Loomings & The Atlantic Crossing (Ch. 1–50)"
+      ],
+      "note": "Ch. 28–36: Emerging onto deck in warmer latitudes, Ahab nails a sixteen-dollar gold ounce to the mainmast and overrides Starbuck's objection with crossed lances and grog."
+    },
+    {
+      "id": "md-fedallah-boat",
+      "name": "First Lowering & Fedallah",
+      "t": 242,
+      "segment": "md-atlantic",
+      "date": "Spring Yr 1 · Ch. 48",
+      "era": "md-atlantic",
+      "track": "md-ahab",
+      "kind": "discovery",
+      "books": [
+        "Loomings & The Atlantic Crossing (Ch. 1–50)"
+      ],
+      "note": "Ch. 48: Answering the first spout near the River Plate, white-turbaned Fedallah and his hidden Manila crew emerge from the hold to man Ahab's whaleboat."
+    },
+    {
+      "id": "md-gam1-albatross",
+      "name": "Gam 1: The Albatross",
+      "t": 266,
+      "segment": "md-atlantic",
+      "date": "Year 1 · Ch. 52",
+      "era": "md-atlantic",
+      "track": "md-gams",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Cape, Indian Ocean & The Gams (Ch. 51–108)"
+      ],
+      "note": "Ch. 52 (Gam 1, off Cape of Good Hope): Four years out, the spectral Goney drifts past; her captain's speaking trumpet drops into the sea before he can answer Ahab's shout."
+    },
+    {
+      "id": "md-gam2-townho",
+      "name": "Gam 2: The Town-Ho's Story",
+      "t": 288,
+      "segment": "md-atlantic",
+      "date": "Year 1 · Ch. 54",
+      "era": "md-atlantic",
+      "track": "md-gams",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "The Cape, Indian Ocean & The Gams (Ch. 51–108)"
+      ],
+      "note": "Ch. 54 (Gam 2, Cape of Good Hope): News leaked below decks (later retold by Ishmael in Lima) recounts how Moby Dick carried off tyrannical mate Radney."
+    },
+    {
+      "id": "md-first-whale",
+      "name": "Stubb Kills First Sperm Whale",
+      "t": 310,
+      "segment": "md-indian",
+      "date": "Year 1 · Ch. 61–64",
+      "era": "md-indian",
+      "track": "md-ishmael",
+      "kind": "battle",
+      "books": [
+        "The Cape, Indian Ocean & The Gams (Ch. 51–108)"
+      ],
+      "note": "Ch. 61–64: Entering the Indian Ocean, Stubb harpoons the Pequod's first sperm whale; sharks swarm the lashed carcass while cook Fleece preaches to them."
+    },
+    {
+      "id": "md-gam3-jeroboam",
+      "name": "Gam 3: The Jeroboam",
+      "t": 324,
+      "segment": "md-indian",
+      "date": "Year 1–2 · Ch. 71",
+      "era": "md-indian",
+      "track": "md-gams",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "The Cape, Indian Ocean & The Gams (Ch. 51–108)"
+      ],
+      "note": "Ch. 71 (Gam 3): Quarantined by epidemic, mad prophet Gabriel declares Moby Dick the incarnate Shaker God and warns Ahab of chief mate Macey's death."
+    },
+    {
+      "id": "md-monkey-rope",
+      "name": "Monkey-Rope & Cistern Rescue",
+      "t": 336,
+      "segment": "md-indian",
+      "date": "Yr 1–2 · Ch. 72, 78",
+      "era": "md-indian",
+      "track": "md-ishmael",
+      "kind": "convergence",
+      "books": [
+        "The Cape, Indian Ocean & The Gams (Ch. 51–108)"
+      ],
+      "note": "Ch. 72 & 78: Ishmael binds his life to Queequeg via the monkey-rope during cutting-in; later Queequeg dives to deliver Tashtego from a sinking sperm whale's head."
+    },
+    {
+      "id": "md-gam4-jungfrau",
+      "name": "Gam 4: The Jungfrau",
+      "t": 348,
+      "segment": "md-indian",
+      "date": "Year 1–2 · Ch. 81",
+      "era": "md-indian",
+      "track": "md-gams",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Cape, Indian Ocean & The Gams (Ch. 51–108)"
+      ],
+      "note": "Ch. 81 (Gam 4): Captain Derick De Deer of the Bremen ship Virgin begs lamp oil before both ships race for an aged, blind bull whale that sinks after death."
+    },
+    {
+      "id": "md-grand-armada",
+      "name": "Grand Armada in Sunda Strait",
+      "t": 360,
+      "segment": "md-indian",
+      "date": "Year 2 · Ch. 87",
+      "era": "md-indian",
+      "track": "md-whale",
+      "kind": "discovery",
+      "books": [
+        "The Cape, Indian Ocean & The Gams (Ch. 51–108)"
+      ],
+      "note": "Ch. 87: Crossing between Sumatra and Java toward the Pacific, Ishmael's boat drifts into a tranquil inner lake of nursing whale mothers amid a panicked outer ring."
+    },
+    {
+      "id": "md-gam5-rosebud",
+      "name": "Gam 5: The Bouton de Rose",
+      "t": 372,
+      "segment": "md-indian",
+      "date": "Year 2 · Ch. 91–92",
+      "era": "md-indian",
+      "track": "md-gams",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Cape, Indian Ocean & The Gams (Ch. 51–108)"
+      ],
+      "note": "Ch. 91–92 (Gam 5): Stubb persuades the naive French captain to cut loose two foul blasted carcasses, harvesting fragrant ambergris from the whale's gut."
+    },
+    {
+      "id": "md-pip-castaway",
+      "name": "Pip Abandoned as Castaway",
+      "t": 383,
+      "segment": "md-indian",
+      "date": "Year 2 · Ch. 93",
+      "era": "md-indian",
+      "track": "md-ishmael",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "The Cape, Indian Ocean & The Gams (Ch. 51–108)"
+      ],
+      "note": "Ch. 93: Leaping twice from Stubb's whaleboat, young Pip is left bobbing on the boundless ocean until the Pequod picks him up, his reason drowned in divine visions."
+    },
+    {
+      "id": "md-gam6-enderby",
+      "name": "Gam 6: The Samuel Enderby",
+      "t": 394,
+      "segment": "md-indian",
+      "date": "Year 2 · Ch. 100",
+      "era": "md-indian",
+      "track": "md-gams",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "The Cape, Indian Ocean & The Gams (Ch. 51–108)"
+      ],
+      "note": "Ch. 100–101 (Gam 6): English Captain Boomer lost his right arm to Moby Dick off the Line yet cheerfully refuses to chase him again—repelling furious Ahab."
+    },
+    {
+      "id": "md-coffin-harpoon",
+      "name": "Queequeg's Coffin & Harpoon",
+      "t": 414,
+      "segment": "md-pacific",
+      "date": "Yr 2–3 · Ch. 110–113",
+      "era": "md-pacific",
+      "track": "md-ahab",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Ch. 110–113: Recovering from fever, Queequeg copies his tattoos onto his canoe-coffin (later caulked into a life-buoy); Ahab forges his special harpoon tempered in harpooners' blood."
+    },
+    {
+      "id": "md-gam7-bachelor",
+      "name": "Gam 7: The Bachelor",
+      "t": 430,
+      "segment": "md-pacific",
+      "date": "Year 2–3 · Ch. 115",
+      "era": "md-pacific",
+      "track": "md-gams",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Ch. 115 (Gam 7, Japanese Grounds): Brimming with sperm oil and dancing home to Nantucket, the Bachelor's jolly captain dismisses Moby Dick as myth while Ahab sails deeper west."
+    },
+    {
+      "id": "md-fedallah-prophecy",
+      "name": "Fedallah's Hearse Prophecy",
+      "t": 445,
+      "segment": "md-pacific",
+      "date": "Year 2–3 · Ch. 117",
+      "era": "md-pacific",
+      "track": "md-ahab",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Ch. 117: Fedallah predicts Ahab will see two hearses (one not made by mortal hands, one of American wood), Fedallah will go before as pilot, and hemp alone can kill Ahab."
+    },
+    {
+      "id": "md-typhoon-candles",
+      "name": "Typhoon & St. Elmo's Fire",
+      "t": 460,
+      "segment": "md-pacific",
+      "date": "Yr 2–3 · Ch. 118–124",
+      "era": "md-pacific",
+      "track": "md-whale",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Ch. 118–124: Ahab tramples his quadrant, grasps the lightning rod beneath St. Elmo's corpusants, refuses Starbuck's plea to sail home, and forges a new compass needle."
+    },
+    {
+      "id": "md-gam8-rachel",
+      "name": "Gam 8: The Rachel",
+      "t": 476,
+      "segment": "md-pacific",
+      "date": "Year 3 · Ch. 128",
+      "era": "md-pacific",
+      "track": "md-gams",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Ch. 128 (Gam 8, Equatorial Pacific): Days before the chase, Nantucket Captain Gardiner pleads for 48 hours to search for his twelve-year-old son's missing whaleboat; Ahab coldly refuses."
+    },
+    {
+      "id": "md-gam9-delight",
+      "name": "Gam 9: Delight & Symphony",
+      "t": 492,
+      "segment": "md-pacific",
+      "date": "Eve · Ch. 131–132",
+      "era": "md-pacific",
+      "track": "md-gams",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Ch. 131–132 (Gam 9): Passing the shattered Delight burying five men killed by Moby Dick yesterday, Ahab briefly drops a tear into the Pacific in 'The Symphony' yet refuses Starbuck's final appeal."
+    },
+    {
+      "id": "md-chase-day1",
+      "name": "The Chase — First Day",
+      "t": 516,
+      "segment": "md-chase",
+      "date": "Day 1 · Ch. 133",
+      "era": "md-chase",
+      "track": "md-whale",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Ch. 133: Hoisted to the masthead, Ahab claims his own doubloon; Moby Dick sounds beneath Ahab's boat and bites it cleanly in two before the Pequod picks up the crew."
+    },
+    {
+      "id": "md-chase-day2",
+      "name": "Chase Day 2 & Fedallah Lost",
+      "t": 544,
+      "segment": "md-chase",
+      "date": "Day 2 · Ch. 134",
+      "era": "md-chase",
+      "track": "md-whale",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Ch. 134: Tangling the harpoon lines of Stubb, Flask, and Ahab, Moby Dick snaps Ahab's ivory leg and vanishes dragging Fedallah entangled beneath the sea."
+    },
+    {
+      "id": "md-chase-day3",
+      "name": "Chase Day 3: Pequod Sinks",
+      "t": 572,
+      "segment": "md-chase",
+      "date": "Day 3 · Ch. 135",
+      "era": "md-chase",
+      "track": "md-whale",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Ch. 135: Moby Dick rises with Fedallah's corpse lashed to his back (first hearse), rams the American-wood Pequod (second hearse), and fouled hemp catches Ahab's neck as Tashtego nails a sky-hawk to the sinking mast."
+    },
+    {
+      "id": "md-epilogue",
+      "name": "Epilogue: Rachel Saves Ishmael",
+      "t": 593,
+      "segment": "md-chase",
+      "date": "Days 4–5 · Epilogue",
+      "era": "md-chase",
+      "track": "md-ishmael",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Epilogue: Thrown clear from Ahab's boat, sole survivor Ishmael clings to Queequeg's buoyant coffin for a day and night until the searching Rachel picks up 'another orphan.'"
+    }
+  ],
+  "links": [
+    {
+      "from": "md-ahab-leg",
+      "to": "md-quarter-deck",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Vengeance oath",
+      "shortLabel": "Vengeance oath",
+      "books": [
+        "Loomings & The Atlantic Crossing (Ch. 1–50)"
+      ],
+      "note": "Ahab's prior dismemberment drives the Quarter-Deck doubloon pact."
+    },
+    {
+      "from": "md-spouter-inn",
+      "to": "md-coffin-harpoon",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Coffin-buoy link",
+      "shortLabel": "Coffin-buoy link",
+      "books": [
+        "Loomings & The Atlantic Crossing (Ch. 1–50)",
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Peter Coffin's inn and Queequeg's brotherhood culminate in the carved coffin that saves Ishmael."
+    },
+    {
+      "from": "md-elijah-sign",
+      "to": "md-fedallah-boat",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Hidden crew",
+      "shortLabel": "Hidden crew",
+      "books": [
+        "Loomings & The Atlantic Crossing (Ch. 1–50)"
+      ],
+      "note": "Elijah's foggy shadows on the wharf prove to be Fedallah's stowaways."
+    },
+    {
+      "from": "md-gam3-jeroboam",
+      "to": "md-chase-day3",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Gabriel's doom",
+      "shortLabel": "Gabriel's doom",
+      "books": [
+        "The Cape, Indian Ocean & The Gams (Ch. 51–108)",
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Gabriel's prophecy of doom for any hunter of Moby Dick comes true."
+    },
+    {
+      "from": "md-fedallah-prophecy",
+      "to": "md-chase-day2",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Pilot goes first",
+      "shortLabel": "Pilot goes first",
+      "books": [
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Fedallah vanishes on Day 2 to precede Ahab into death."
+    },
+    {
+      "from": "md-fedallah-prophecy",
+      "to": "md-chase-day3",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Hearses & hemp",
+      "shortLabel": "Hearses & hemp",
+      "books": [
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Every clause of Fedallah's riddle fulfills literally on Day 3."
+    },
+    {
+      "from": "md-coffin-harpoon",
+      "to": "md-epilogue",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Coffin life-buoy",
+      "shortLabel": "Coffin life-buoy",
+      "books": [
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "Queequeg's caulked coffin rebounds from the vortex to keep Ishmael afloat."
+    },
+    {
+      "from": "md-gam8-rachel",
+      "to": "md-epilogue",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Rachel returns",
+      "shortLabel": "Rachel returns",
+      "books": [
+        "The Pacific, Typhoon & Three-Day Chase (Ch. 109–Epilogue)"
+      ],
+      "note": "The weeping Rachel still retracing her search picks up orphaned Ishmael."
+    }
   ]
 }

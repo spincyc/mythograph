@@ -1,275 +1,684 @@
 {
   "chart": "timeline",
-  "calendar": "Relative subjective vs world-tier elapsed time…",
+  "archetype": "warp",
   "cartouche": [
-    256,
+    290,
     36
   ],
-  "axis": {
-    "y": 132,
-    "xLeft": 44,
-    "xRight": 1360,
-    "ticks": [
-      {
-        "x": 152.3,
-        "label": "Prologue / Ch. 1",
-        "sublabel": "Departure from…",
-        "major": true
-      },
-      {
-        "x": 427.2,
-        "label": "Seasons in…",
-        "sublabel": "The Knight:…",
-        "major": true,
-        "break": true
-      },
-      {
-        "x": 702,
-        "label": "~20 Subjective…",
-        "sublabel": "The Skai…",
-        "major": true,
-        "break": true
-      },
-      {
-        "x": 976.9,
-        "label": "Weeks/Months in…",
-        "sublabel": "The Wizard:…",
-        "major": true
-      },
-      {
-        "x": 1251.7,
-        "label": "Finale",
-        "sublabel": "Moss Aelf Woods…",
-        "major": true
-      }
-    ]
-  },
-  "eras": [
-    {
-      "id": "earth-departure",
-      "label": "Departure from Earth &…",
-      "dates": "Prologue / Ch. 1",
-      "xLeft": 40,
-      "xRight": 264.6,
-      "kind": "mythic"
-    },
-    {
-      "id": "mythgarthr-knight",
-      "label": "The Knight: Celidon, Glas…",
-      "dates": "Seasons in Mythgarthr",
-      "xLeft": 270.6,
-      "xRight": 583.7,
-      "kind": "era"
-    },
-    {
-      "id": "skai-war",
-      "label": "The Skai Interlude (Time…",
-      "dates": "~20 Subjective Years in…",
-      "xLeft": 589.7,
-      "xRight": 814.3,
-      "kind": "dilation"
-    },
-    {
-      "id": "mythgarthr-wizard",
-      "label": "The Wizard: Utgard,…",
-      "dates": "Weeks/Months in Mythgarthr",
-      "xLeft": 820.3,
-      "xRight": 1133.4,
-      "kind": "apocalypse"
-    },
-    {
-      "id": "kleos-ascent",
-      "label": "Moss Aelf Woods & Ascent…",
-      "dates": "Finale",
-      "xLeft": 1139.4,
-      "xRight": 1364,
-      "kind": "era"
-    }
-  ],
-  "tracks": [
-    {
-      "id": "earth-clock",
-      "label": "Earth (Northern Minnesota)",
-      "sublabel": "forward time",
-      "yTop": 170,
-      "yBottom": 347.5,
-      "kind": "world",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "kleos-skai-clock",
-      "label": "Kleos & Skai (High-Speed…",
-      "sublabel": "relativistic time",
-      "yTop": 357.5,
-      "yBottom": 535,
-      "kind": "world",
-      "tint": "#9c3543"
-    },
-    {
-      "id": "mythgarthr-clock",
-      "label": "Mythgarthr (Human Middle…",
-      "sublabel": "forward time",
-      "yTop": 545,
-      "yBottom": 722.5,
-      "kind": "world",
-      "tint": "#2b7a57"
-    },
-    {
-      "id": "aelfrice-niflheim-clock",
-      "label": "Aelfrice, Muspel & Niflheim…",
-      "sublabel": "relativistic time",
-      "yTop": 732.5,
-      "yBottom": 910,
-      "kind": "world",
-      "tint": "#7b4397"
-    }
-  ],
-  "events": [
-    {
-      "id": "wk-aelfrice-entry",
-      "name": "Arthur Ormsby Enters Aelfrice &…",
-      "at": [
-        152.3,
-        828.4
-      ],
-      "date": "Threshold Crossing",
-      "era": "earth-departure",
-      "track": "aelfrice-niflheim-clock",
-      "kind": "milestone",
-      "major": true,
-      "offset": [
-        10,
-        -4
-      ],
-      "note": "Arthur Ormsby Enters Aelfrice & Becomes Sir Able — Crossing from Minnesota into Aelfrice, Arthur meets Queen Disiri, receives a giant adult knight's body, and vows to win the sword Eterne."
-    },
-    {
-      "id": "wk-celidon-glas",
-      "name": "Sir Ravd, Glennidan, Sea Healing…",
-      "at": [
-        304.6,
-        616
-      ],
-      "date": "The Knight · Early-Mid",
-      "era": "mythgarthr-knight",
-      "track": "mythgarthr-clock",
-      "kind": "milestone",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Sir Ravd, Glennidan, Sea Healing by Garsecg & Tower of Glas — Able learns chivalry from Sir Ravd, stays with Bold Berthold and Disira, recruits Toug, Pouk Badeye, and cat Mani, is healed by Setr (Garsecg), and climbs the Tower of Glas."
-    },
-    {
-      "id": "wk-well-eterne",
-      "name": "Northern Embassy, Well of Eterne &…",
-      "at": [
-        549.7,
-        672.8
-      ],
-      "date": "The Knight · Climax",
-      "era": "mythgarthr-knight",
-      "track": "mythgarthr-clock",
-      "kind": "battle",
-      "offset": [
-        0,
-        17
-      ],
-      "note": "Northern Embassy, Well of Eterne & Flight Toward Skai — Marching north with Lord Beel and Lady Idnn, Able dives into the Well of Eterne to win Eterne and rescue Princess Morcaine, then rides the Griffin up until Valkyrie Alvit carries him…"
-    },
-    {
-      "id": "wk-skai-twenty-years",
-      "name": "Twenty Years of War in Skai…",
-      "at": [
-        702,
-        453.4
-      ],
-      "date": "~20 Subjective Years (=…",
-      "era": "skai-war",
-      "track": "kleos-skai-clock",
-      "kind": "battle",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Twenty Years of War in Skai Against Winter & Old Night — At Valfather's Castle in Skai, Able battles Giants of Winter and Old Night for roughly two subjective decades while Toug is still riding north across a single Mythgarthr week to…"
-    },
-    {
-      "id": "wk-utgard-return",
-      "name": "Descent on Cloud to Utgard, Dream…",
-      "at": [
-        976.9,
-        640.9
-      ],
-      "date": "The Wizard · Opening",
-      "era": "mythgarthr-wizard",
-      "track": "mythgarthr-clock",
-      "kind": "jump",
-      "major": true,
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Descent on Cloud to Utgard, Dream Realm & Thortower Prison — Able reunites with Toug and Svon at Utgard after King Gilling's assassination by Sir Garvaon, visits Dream, heals Fire Aelf Baki, and is imprisoned beneath Thortower by King…"
-    },
-    {
-      "id": "wk-niflheim-descent",
-      "name": "Descent with Lord Escan Through…",
-      "at": [
-        976.9,
-        828.4
-      ],
-      "date": "The Wizard · Mid",
-      "era": "mythgarthr-wizard",
-      "track": "aelfrice-niflheim-clock",
-      "kind": "milestone",
-      "offset": [
-        0,
-        -13
-      ],
-      "note": "Descent with Lord Escan Through Aelfrice to Niflheim — Freed from Kingsdoom, Able guides Lord Escan downward through Aelfrice to confront the Most Low God at the freezing threshold of Niflheim before emerging at Burning Mountain."
-    },
-    {
-      "id": "wk-greenflood-kleos",
-      "name": "Relief of Redhall, Battle of…",
-      "at": [
-        1251.7,
-        640.9
-      ],
-      "date": "The Wizard · Climax &…",
-      "era": "kleos-ascent",
-      "track": "mythgarthr-clock",
-      "kind": "apocalypse",
-      "major": true,
-      "offset": [
-        -10,
-        -4
-      ],
-      "note": "Relief of Redhall, Battle of Greenflood & Ascent to Michael's Court — Able and Queen Disiri relieve Redhall and shatter the Black Caan's Osterling host at Greenflood (where King Arnthor falls), before Able and Disiri are summoned upward…"
-    }
-  ],
-  "links": [
-    {
-      "from": "wk-well-eterne",
-      "to": "wk-skai-twenty-years",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Entry into Skai triggers…"
-    },
-    {
-      "from": "wk-skai-twenty-years",
-      "to": "wk-utgard-return",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Able descends on Cloud…"
-    }
-  ],
-  "note": "Chronological structure of The Wizard Knight (Relative subjective vs world-tier elapsed time…). Temporal mechanics: relativistic_multi_world.",
+  "calendar": "7-World Dilation (~1000:1 Skai ↔ Mythgarthr)",
   "sources": [
     "https://en.wikipedia.org/wiki/The_Wizard_Knight",
     "https://en.wikipedia.org/wiki/The_Knight_(novel)",
     "https://sf-encyclopedia.com/entry/wolfe_gene",
-    "https://duchyofcumberbatch.wordpress.com/",
     "https://www.wolfewiki.com/"
+  ],
+  "note": "Wolfe's Seven-Worlds cosmology stacks vertical realms with extreme ~1000:1 time dilation",
+  "warp": {
+    "mode": "dilation",
+    "axisA": {
+      "id": "A",
+      "label": "Skai & Kleos · Earth & Dream",
+      "yTop": 78,
+      "yBottom": 402,
+      "scale": {
+        "unit": "era",
+        "xLeft": 160,
+        "xRight": 1368,
+        "breakGap": 18,
+        "segments": [
+          {
+            "id": "crossing-aelfrice",
+            "t0": 0,
+            "t1": 100,
+            "weight": 0.8,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "celidon-quest",
+            "t0": 100,
+            "t1": 200,
+            "weight": 0.8,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "skai-war",
+            "t0": 200,
+            "t1": 300,
+            "weight": 0.8,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "utgard-kingsdoom",
+            "t0": 300,
+            "t1": 400,
+            "weight": 0.8,
+            "mode": "linear"
+          },
+          {
+            "id": "greenflood-kleos",
+            "t0": 400,
+            "t1": 500,
+            "weight": 0.8,
+            "mode": "linear"
+          }
+        ]
+      },
+      "ticks": [
+        {
+          "t": 8,
+          "segment": "crossing-aelfrice",
+          "label": "Earth → Mythgarthr",
+          "major": true
+        },
+        {
+          "t": 108,
+          "segment": "celidon-quest",
+          "label": "Mythgarthr Yr 1",
+          "major": true
+        },
+        {
+          "t": 208,
+          "segment": "skai-war",
+          "label": "20 Yrs Skai = 1 Wk",
+          "major": true
+        },
+        {
+          "t": 308,
+          "segment": "utgard-kingsdoom",
+          "label": "Mythgarthr Yr 5",
+          "major": true
+        },
+        {
+          "t": 408,
+          "segment": "greenflood-kleos",
+          "label": "Mythgarthr Yr 7",
+          "major": true
+        }
+      ]
+    },
+    "axisB": {
+      "id": "B",
+      "label": "Mythgarthr · Aelfrice & Niflheim",
+      "yTop": 598,
+      "yBottom": 922,
+      "scale": {
+        "unit": "era",
+        "xLeft": 160,
+        "xRight": 1368,
+        "breakGap": 18,
+        "segments": [
+          {
+            "id": "crossing-aelfrice",
+            "t0": 0,
+            "t1": 100,
+            "weight": 1,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "celidon-quest",
+            "t0": 100,
+            "t1": 200,
+            "weight": 1.9,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "skai-war",
+            "t0": 200,
+            "t1": 300,
+            "weight": 0.8,
+            "mode": "linear",
+            "breakAfter": true
+          },
+          {
+            "id": "utgard-kingsdoom",
+            "t0": 300,
+            "t1": 400,
+            "weight": 1.5,
+            "mode": "linear"
+          },
+          {
+            "id": "greenflood-kleos",
+            "t0": 400,
+            "t1": 500,
+            "weight": 1.5,
+            "mode": "linear"
+          }
+        ]
+      },
+      "ticks": [
+        {
+          "t": 8,
+          "segment": "crossing-aelfrice",
+          "label": "Earth → Mythgarthr",
+          "major": true
+        },
+        {
+          "t": 108,
+          "segment": "celidon-quest",
+          "label": "Mythgarthr Yr 1",
+          "major": true
+        },
+        {
+          "t": 208,
+          "segment": "skai-war",
+          "label": "20 Yrs Skai = 1 Wk",
+          "major": true
+        },
+        {
+          "t": 308,
+          "segment": "utgard-kingsdoom",
+          "label": "Mythgarthr Yr 5",
+          "major": true
+        },
+        {
+          "t": 408,
+          "segment": "greenflood-kleos",
+          "label": "Mythgarthr Yr 7",
+          "major": true
+        }
+      ]
+    },
+    "correspondences": [
+      {
+        "id": "dil-2",
+        "spanA": [
+          204,
+          296
+        ],
+        "spanB": [
+          204,
+          296
+        ],
+        "kind": "dilation-band",
+        "ratioLabel": "20 Yrs Skai = 1 Wk"
+      },
+      {
+        "id": "port-1",
+        "from": "wk-minnesota",
+        "to": "wk-disiri-gift",
+        "kind": "portal",
+        "ratioLabel": "Earth → Aelfrice"
+      },
+      {
+        "id": "port-2",
+        "from": "wk-skai-battles",
+        "to": "wk-toug-report",
+        "kind": "portal",
+        "ratioLabel": "~1000:1 dilation"
+      },
+      {
+        "id": "port-3",
+        "from": "wk-skai-battles",
+        "to": "wk-cloud-utgard",
+        "kind": "portal",
+        "ratioLabel": "Descent on Cloud"
+      },
+      {
+        "id": "port-4",
+        "from": "wk-greenflood",
+        "to": "wk-kleos-summons",
+        "kind": "portal",
+        "ratioLabel": "Ascent to Kleos"
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "id": "higher-worlds",
+      "label": "Skai & Kleos",
+      "sublabel": "Overcyns · Michael · ~1000:1",
+      "kind": "world",
+      "tint": "#9c3543",
+      "axisId": "A"
+    },
+    {
+      "id": "earth-dream",
+      "label": "Earth & Dream",
+      "sublabel": "Minnesota · Parallel Dream",
+      "kind": "world",
+      "tint": "#b57d18",
+      "axisId": "A"
+    },
+    {
+      "id": "mythgarthr",
+      "label": "Mythgarthr",
+      "sublabel": "Celidon · Utgard · Kingsdoom",
+      "kind": "world",
+      "tint": "#286d8a",
+      "axisId": "B"
+    },
+    {
+      "id": "aelfrice-niflheim",
+      "label": "Aelfrice & Niflheim",
+      "sublabel": "Disiri · Garsecg · Most Low",
+      "kind": "world",
+      "tint": "#2b7a57",
+      "axisId": "B"
+    }
+  ],
+  "spans": [
+    {
+      "id": "sp-1",
+      "label": "Garsecg Healing (1 Wk = 3 Yrs)",
+      "track": "aelfrice-niflheim",
+      "t0": 136,
+      "t1": 162,
+      "kind": "dilation",
+      "books": [
+        "The Knight"
+      ],
+      "note": "1 Wk Subj / 3 Yrs Myth — Healing beneath the sea with dragon-lord Garsecg (Setr) feels like days to Able while three full years elapse in Celidon."
+    },
+    {
+      "id": "sp-2",
+      "label": "20 Yrs in Skai (~1 Wk Below)",
+      "track": "higher-worlds",
+      "t0": 212,
+      "t1": 288,
+      "kind": "dilation",
+      "books": [
+        "The Wizard"
+      ],
+      "note": "~1000:1 Dilation — Able fights alongside the Overcyns against the Giants of Winter and Old Night for two subjective decades while barely a week passes in Mythgarthr.",
+      "t0Range": [
+        202,
+        212
+      ],
+      "t1Range": [
+        288,
+        298
+      ]
+    },
+    {
+      "id": "sp-3",
+      "label": "Thortower Imprisonment",
+      "track": "mythgarthr",
+      "t0": 368,
+      "t1": 394,
+      "kind": "exile",
+      "books": [
+        "The Wizard"
+      ],
+      "note": ">1 Yr Kingsdoom — Unjustly jailed in Kingsdoom's dungeon beneath Thortower after winning the royal tournament, until Osterling invasion breaks the war open."
+    },
+    {
+      "id": "sp-4",
+      "label": "Osterling Invasion of Celidon",
+      "track": "mythgarthr",
+      "t0": 410,
+      "t1": 472,
+      "kind": "war",
+      "books": [
+        "The Wizard"
+      ],
+      "note": "Mythgarthr Yr 6–7 — The Black Caan's Osterling host besieges Redhall and marches across Celidon until Able shatters them at the River Battle of Greenflood."
+    }
+  ],
+  "events": [
+    {
+      "id": "wk-minnesota",
+      "name": "Boy Vanishes in Minnesota",
+      "t": 16,
+      "segment": "crossing-aelfrice",
+      "date": "Modern Earth",
+      "era": "crossing-aelfrice",
+      "track": "earth-dream",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "The Knight"
+      ],
+      "note": "Lost in the northern Minnesota woods, an American teenager crosses a mythic threshold into the lower realm of Aelfrice, beginning the letter he later writes to his brother Ben."
+    },
+    {
+      "id": "wk-disiri-gift",
+      "name": "Disiri Transforms Able",
+      "t": 56,
+      "segment": "crossing-aelfrice",
+      "date": "Aelfrice Time",
+      "era": "crossing-aelfrice",
+      "track": "aelfrice-niflheim",
+      "kind": "paradox",
+      "major": true,
+      "books": [
+        "The Knight"
+      ],
+      "note": "Queen Disiri of the Moss Aelf binds Able's heart to hers, accelerates his body into a seven-foot warrior while keeping his boyish soul, and sends him up into Mythgarthr."
+    },
+    {
+      "id": "wk-bluestone",
+      "name": "Able Emerges at Bluestone",
+      "t": 88,
+      "segment": "crossing-aelfrice",
+      "date": "Mythgarthr Yr 1",
+      "era": "crossing-aelfrice",
+      "track": "mythgarthr",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Knight"
+      ],
+      "note": "Emerging naked from a cave onto Bluestone Island, Able crosses to coastal Celidon, vows to become a true knight, and wins the respect of giant sea-folk and travelers."
+    },
+    {
+      "id": "wk-sir-ravd",
+      "name": "Sir Ravd Teaches Chivalry",
+      "t": 112,
+      "segment": "celidon-quest",
+      "date": "Mythgarthr Yr 1",
+      "era": "celidon-quest",
+      "track": "mythgarthr",
+      "kind": "death",
+      "books": [
+        "The Knight"
+      ],
+      "note": "Honored knight Sir Ravd instills the knightly code in Able despite proud squire Svon's scorn, before outlaws slay Ravd—leaving Able his first duty of vengeance."
+    },
+    {
+      "id": "wk-glennidan",
+      "name": "Glennidan & Seaxneat Raid",
+      "t": 128,
+      "segment": "celidon-quest",
+      "date": "Mythgarthr Yr 1",
+      "era": "celidon-quest",
+      "track": "mythgarthr",
+      "kind": "battle",
+      "books": [
+        "The Knight"
+      ],
+      "note": "Living in Glennidan with hermit Bold Berthold and Aelf-daughter Disira, Able avenges Disira at the Free Companies' Camp while Berthold vanishes north during giant Seaxneat's raid."
+    },
+    {
+      "id": "wk-garsecg-sea",
+      "name": "Garsecg Heals Able in Sea",
+      "t": 148,
+      "segment": "celidon-quest",
+      "date": "1 Wk = 3 Yrs",
+      "era": "celidon-quest",
+      "track": "aelfrice-niflheim",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "The Knight"
+      ],
+      "note": "Wounded aboard the Western Trader, Able descends beneath the ocean to be healed and tutored by dragon-lord Garsecg (Setr); he resurfaces to find three years have passed in Celidon."
+    },
+    {
+      "id": "wk-tower-glas",
+      "name": "Crystalline Tower of Glas",
+      "t": 162,
+      "segment": "celidon-quest",
+      "date": "Mythgarthr Yr 4",
+      "era": "celidon-quest",
+      "track": "mythgarthr",
+      "kind": "discovery",
+      "books": [
+        "The Knight"
+      ],
+      "note": "Stepping ashore at the gleaming Isle of Glas, Able navigates Aelf illusions and pledges to serve justice across Celidon."
+    },
+    {
+      "id": "wk-sheerwall",
+      "name": "Service at Sheerwall Castle",
+      "t": 174,
+      "segment": "celidon-quest",
+      "date": "Mythgarthr Yr 4",
+      "era": "celidon-quest",
+      "track": "mythgarthr",
+      "kind": "milestone",
+      "books": [
+        "The Knight"
+      ],
+      "note": "Serving at Forcetti and Sheerwall Castle alongside loyal Toug, Mani, and Pouk Badeye, Able rides north along the War Way with Lord Beel's delegation toward giant-ruled Utgard."
+    },
+    {
+      "id": "wk-well-eterne",
+      "name": "Well of Eterne & Morcaine",
+      "t": 186,
+      "segment": "celidon-quest",
+      "date": "Mythgarthr Yr 4",
+      "era": "celidon-quest",
+      "track": "mythgarthr",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "The Knight"
+      ],
+      "note": "At the Grotto of the Griffin, Able plunges through perilous depths to claim the peerless blade Eterne and rescue captive Princess Morcaine."
+    },
+    {
+      "id": "wk-griffin-ascent",
+      "name": "Griffin Ride & Alvit to Skai",
+      "t": 194,
+      "segment": "celidon-quest",
+      "date": "Mythgarthr Yr 4",
+      "era": "celidon-quest",
+      "track": "higher-worlds",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "The Knight"
+      ],
+      "note": "Mounting the Griffin skyward from the Grotto, Able is lifted by Valkyrie Alvit into the third-tier heaven of Skai—leaving Toug believing him dead."
+    },
+    {
+      "id": "wk-skai-battles",
+      "name": "20 Years Fighting Frost Giants",
+      "t": 246,
+      "segment": "skai-war",
+      "date": "20 Yrs Subjective",
+      "era": "skai-war",
+      "track": "higher-worlds",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Wizard"
+      ],
+      "note": "At ~1000:1 temporal dilation, Able spends roughly twenty subjective years warring beside the Overcyns in Skai, winning giant hound Gylf, winged horse Cloud, and wizardly authority."
+    },
+    {
+      "id": "wk-toug-report",
+      "name": "Toug Reports Able Dead",
+      "t": 262,
+      "segment": "skai-war",
+      "date": "1 Wk Later (Myth)",
+      "era": "skai-war",
+      "track": "mythgarthr",
+      "kind": "convergence",
+      "books": [
+        "The Wizard"
+      ],
+      "note": "While decades rage in Skai, scarcely a week passes below: Toug reports Able lost to Lord Beel and reconciles with Svon to rescue Bold Berthold."
+    },
+    {
+      "id": "wk-cloud-utgard",
+      "name": "Able Descends on Cloud",
+      "t": 314,
+      "segment": "utgard-kingsdoom",
+      "date": "Mythgarthr Yr 5",
+      "era": "utgard-kingsdoom",
+      "track": "mythgarthr",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "The Wizard"
+      ],
+      "note": "Returning from Skai with wizard-knight authority and his great flying horse Cloud, Able lands in giant-ruled Utgard to find almost no mortal time elapsed."
+    },
+    {
+      "id": "wk-knights-svon",
+      "name": "Able Knights Svon at Pass",
+      "t": 328,
+      "segment": "utgard-kingsdoom",
+      "date": "Mythgarthr Yr 5",
+      "era": "utgard-kingsdoom",
+      "track": "mythgarthr",
+      "kind": "milestone",
+      "books": [
+        "The Wizard"
+      ],
+      "note": "Recognizing Svon's hard-won honor, Able dubs him a knight, heals Baki with Toug, and defends the mountain border after giant King Gilling's murder."
+    },
+    {
+      "id": "wk-dream-visit",
+      "name": "Able & Toug Enter Dream",
+      "t": 342,
+      "segment": "utgard-kingsdoom",
+      "date": "Outside Time",
+      "era": "utgard-kingsdoom",
+      "track": "earth-dream",
+      "kind": "jump",
+      "books": [
+        "The Wizard"
+      ],
+      "note": "Stepping off the vertical seven-world axis with Toug, Able enters the strange mirror-world of Dream, glimpsing distorted echoes of his abandoned Earthly home."
+    },
+    {
+      "id": "wk-fog-labyrinth",
+      "name": "Duel with Setr in Fog Maze",
+      "t": 358,
+      "segment": "utgard-kingsdoom",
+      "date": "Mythgarthr Yr 5",
+      "era": "utgard-kingsdoom",
+      "track": "mythgarthr",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Wizard"
+      ],
+      "note": "Confronting the serpentine dragon-power Setr (Garsecg's dark aspect) inside the twisting Fog Labyrinth, Able breaks the spell threatening King Arnthor's northern border."
+    },
+    {
+      "id": "wk-thortower",
+      "name": "Year Captive in Thortower",
+      "t": 380,
+      "segment": "utgard-kingsdoom",
+      "date": "Mythgarthr Yr 5–6",
+      "era": "utgard-kingsdoom",
+      "track": "mythgarthr",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Wizard"
+      ],
+      "note": "After triumphant jousts in Kingsdoom, court intrigue and a broken oath trap Able in Thortower's dungeon for over a year while Osterling armies gather."
+    },
+    {
+      "id": "wk-niflheim",
+      "name": "Descent to Most Low God",
+      "t": 414,
+      "segment": "greenflood-kleos",
+      "date": "Niflheim Depth",
+      "era": "greenflood-kleos",
+      "track": "aelfrice-niflheim",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "The Wizard"
+      ],
+      "note": "Freed from Thortower, Able guides Lord Escan downward past Aelfrice into the frozen seventh-tier abyss of Niflheim to face the Most Low God and reclaim lost allies."
+    },
+    {
+      "id": "wk-burning-mtn",
+      "name": "Return via Burning Mountain",
+      "t": 434,
+      "segment": "greenflood-kleos",
+      "date": "Mythgarthr Yr 6",
+      "era": "greenflood-kleos",
+      "track": "mythgarthr",
+      "kind": "milestone",
+      "books": [
+        "The Wizard"
+      ],
+      "note": "Escaping the underworld through a fiery portal at Burning Mountain, Able returns to war-torn Celidon just as the Black Caan's Osterlings close on Redhall."
+    },
+    {
+      "id": "wk-redhall-relief",
+      "name": "Relief of Besieged Redhall",
+      "t": 452,
+      "segment": "greenflood-kleos",
+      "date": "Mythgarthr Yr 7",
+      "era": "greenflood-kleos",
+      "track": "mythgarthr",
+      "kind": "battle",
+      "books": [
+        "The Wizard"
+      ],
+      "note": "Rallying Svon, Toug, Pouk Badeye, and Celidon's defenders, Able relieves Sir Ravd's ancestral stronghold of Redhall against the invading eastern host."
+    },
+    {
+      "id": "wk-greenflood",
+      "name": "River Battle of Greenflood",
+      "t": 472,
+      "segment": "greenflood-kleos",
+      "date": "Mythgarthr Yr 7",
+      "era": "greenflood-kleos",
+      "track": "mythgarthr",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Wizard"
+      ],
+      "note": "Wielding Eterne and wizardly storm-craft alongside King Arnthor's knights and Aelf allies, Able shatters the Osterling invasion at Greenflood, winning peace for Celidon."
+    },
+    {
+      "id": "wk-kleos-summons",
+      "name": "Summoned to Michael in Kleos",
+      "t": 492,
+      "segment": "greenflood-kleos",
+      "date": "Beyond Mythgarthr",
+      "era": "greenflood-kleos",
+      "track": "higher-worlds",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "The Wizard"
+      ],
+      "note": "Having fulfilled every oath in Mythgarthr and dwelt with Queen Disiri, Sir Able is summoned upward into the angelic second tier of Kleos before Archangel Michael."
+    }
+  ],
+  "links": [
+    {
+      "from": "wk-garsecg-sea",
+      "to": "wk-tower-glas",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "1 wk = 3 yrs",
+      "shortLabel": "1 wk = 3 yrs",
+      "books": [
+        "The Knight"
+      ],
+      "note": "A single week of healing in Garsecg's undersea Aelfrice costs three full years on Mythgarthr's surface."
+    },
+    {
+      "from": "wk-griffin-ascent",
+      "to": "wk-skai-battles",
+      "kind": "world-hop",
+      "certainty": "canonical",
+      "label": "Up to Skai",
+      "shortLabel": "Up to Skai",
+      "books": [
+        "The Knight",
+        "The Wizard"
+      ],
+      "note": "Valkyrie Alvit carries Able from the Grotto of the Griffin up into the third-tier realm of Skai."
+    },
+    {
+      "from": "wk-niflheim",
+      "to": "wk-burning-mtn",
+      "kind": "world-hop",
+      "certainty": "canonical",
+      "label": "Niflheim → Earth",
+      "shortLabel": "Niflheim → Earth",
+      "books": [
+        "The Wizard"
+      ],
+      "note": "Able climbs back out of the seventh-tier underworld through Burning Mountain's portal."
+    }
   ]
 }
