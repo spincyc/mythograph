@@ -37,7 +37,7 @@ def check(reader, folder):
     assert result.value.suggested_filename.startswith("the-coast-pilot-")
     assert hashlib.sha256(raw).hexdigest() == hashes["sound/indigo/world.svg"]
     reader.click("#save .close")
-    reader.select_option("#volume", "0")
+    reader.locator("#books button").first.click()
     reader.locator(".roster-add:not(.added)").first.click()
     reader.click("#next")
     reader.click("#export")

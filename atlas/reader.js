@@ -49,14 +49,18 @@
 
   // DOM refs
   const view = $("viewport"),
+    cameraLayer = $("cameraLayer"),
     baseCanvas = $("baseCanvas"),
     overlayCanvas = $("overlayCanvas"),
+    hoverCanvas = $("hoverCanvas"),
     header = document.querySelector("header"),
     main = document.querySelector("main"),
     drawer = $("drawer");
 
   // App state
   let data = null,
+    shelfItems = [],
+    activeSeries = "",
     cycles = [],
     kind = "all",
     rosterQuery = "",
@@ -72,17 +76,71 @@
     frame = world,
     focused = world;
 
-  // Layer toggles
-  const layerOpts = {
-    labels: true,
-    details: true,
+  // Chart- & Style-Aware Display Configurator state & presets
+  const DEFAULT_DISPLAY = {
+    settlements: true,
+    titles: true,
+    zoomLandmarks: true,
     terrain: true,
+    networks: true,
+    boundaries: true,
+    ornaments: true,
     routes: true,
     chevrons: true,
     badges: true,
+    presenceRings: true,
   };
+  const DISPLAY_PRESETS = [
+    { id: "full", label: "Full", opts: { ...DEFAULT_DISPLAY } },
+    {
+      id: "routes",
+      label: "Routes",
+      opts: { ...DEFAULT_DISPLAY, zoomLandmarks: false, terrain: false, ornaments: false },
+    },
+    {
+      id: "geography",
+      label: "Atlas",
+      opts: { ...DEFAULT_DISPLAY, routes: false, chevrons: false, badges: false, presenceRings: false },
+    },
+    {
+      id: "minimal",
+      label: "Minimal",
+      opts: {
+        settlements: true,
+        titles: false,
+        zoomLandmarks: false,
+        terrain: false,
+        networks: false,
+        boundaries: false,
+        ornaments: false,
+        routes: true,
+        chevrons: false,
+        badges: false,
+        presenceRings: false,
+      },
+    },
+  ];
+  const displayOpts = { ...DEFAULT_DISPLAY };
+  const BASE_DISPLAY_KEYS = new Set(["terrain", "networks", "boundaries", "ornaments"]);
+  const LABEL_DISPLAY_KEYS = new Set(["settlements", "titles", "zoomLandmarks"]);
 
-  // Camera & Canvas render state (60fps!)
+  const displayBaseMask = () =>
+    (displayOpts.terrain ? 8 : 0) |
+    (displayOpts.networks ? 4 : 0) |
+    (displayOpts.boundaries ? 2 : 0) |
+    (displayOpts.ornaments ? 1 : 0);
+
+  // Camera & 60fps Compositor Canvas state
+  const ZOOM_TIERS = [1.0, 1.35, 1.85, 2.5, 3.5, 5.0, 7.5, 12.0];
+  function quantizeZoom(z) {
+    let tier = ZOOM_TIERS[0];
+    for (let i = 1; i < ZOOM_TIERS.length; i++) {
+      if (z >= ZOOM_TIERS[i]) tier = ZOOM_TIERS[i];
+      else break;
+    }
+    return tier;
+  }
+
   let x = 0,
     y = 0,
     scale = 1,
@@ -91,23 +149,37 @@
     viewH = 1,
     viewLeft = 0,
     viewTop = 0,
+    overMargin = 0,
+    bufCssW = 1,
+    bufCssH = 1,
+    dprBase = 1,
+    dprHover = 1,
     raf = 0,
     anim = null,
+    settleTimer = 0,
     sharpenTimer = 0,
+    sharpenIdle = 0,
     sharpBox = null,
-    playTimer = 0;
+    playTimer = 0,
+    forceCommit = true;
 
-  // Cached offscreen base plate & relief ImageBitmap (bounded single-world memory!)
-  const plateCanvas = document.createElement("canvas");
+  let rendered = { valid: false, x: 0, y: 0, scale: 1, plateKey: "" };
+  let lastOverlayFactor = 1,
+    lastOverlayLabelScale = 1;
+
+  // Bounded 3-slot per-world base plate cache & relief ImageBitmap (instant style switches, low RAM!)
+  const plateCache = new Map();
   let plateKey = "";
-  let lastBaseTransform = "";
   let activeRelief = { worldId: null, bitmap: null, loading: null };
+  let reliefIdleTimer = 0;
   let lastLabelLayout = null,
     lastJourneyLayout = null,
     lastLabelKey = "",
     lastJourneyKey = "";
   let hoveredHit = null,
-    hoveredRouteIdx = -1;
+    hoveredRouteIdx = -1,
+    hoverRaf = 0,
+    pendingHover = null;
 
   // Format selector for export modal
   $("format").innerHTML =
@@ -126,17 +198,44 @@
     viewLeft = r.left;
     viewTop = r.top;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const pw = Math.max(1, Math.round(viewW * dpr));
-    const ph = Math.max(1, Math.round(viewH * dpr));
-    if (baseCanvas.width !== pw || baseCanvas.height !== ph) {
-      baseCanvas.width = pw;
-      baseCanvas.height = ph;
+    dprHover = dpr;
+    overMargin = viewW >= 480 ? Math.min(160, Math.round(Math.min(viewW, viewH) * 0.2)) : 48;
+    bufCssW = viewW + overMargin * 2;
+    bufCssH = viewH + overMargin * 2;
+    dprBase = Math.min(dpr, 2880 / Math.max(1, bufCssW), 2048 / Math.max(1, bufCssH));
+    const bw = Math.max(1, Math.round(bufCssW * dprBase));
+    const bh = Math.max(1, Math.round(bufCssH * dprBase));
+    if (baseCanvas.width !== bw || baseCanvas.height !== bh) {
+      baseCanvas.width = bw;
+      baseCanvas.height = bh;
     }
-    if (overlayCanvas.width !== pw || overlayCanvas.height !== ph) {
-      overlayCanvas.width = pw;
-      overlayCanvas.height = ph;
+    if (overlayCanvas.width !== bw || overlayCanvas.height !== bh) {
+      overlayCanvas.width = bw;
+      overlayCanvas.height = bh;
+    }
+    const posCss = { left: -overMargin + "px", top: -overMargin + "px", width: bufCssW + "px", height: bufCssH + "px" };
+    Object.assign(baseCanvas.style, posCss);
+    Object.assign(overlayCanvas.style, posCss);
+
+    const hw = Math.max(1, Math.round(viewW * dprHover));
+    const hh = Math.max(1, Math.round(viewH * dprHover));
+    if (hoverCanvas.width !== hw || hoverCanvas.height !== hh) {
+      hoverCanvas.width = hw;
+      hoverCanvas.height = hh;
     }
     sharpBox = null;
+    rendered.valid = false;
+    forceCommit = true;
+  }
+
+  function dataUriToBlob(uri) {
+    const idx = uri.indexOf(";base64,");
+    if (idx < 0) return null;
+    const mime = uri.slice(5, idx) || "image/jpeg";
+    const bin = atob(uri.slice(idx + 8));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: mime });
   }
 
   async function ensureReliefBitmap(worldObj) {
@@ -144,7 +243,6 @@
     if (activeRelief.worldId === worldObj.id && activeRelief.bitmap) return activeRelief.bitmap;
     if (activeRelief.worldId === worldObj.id && activeRelief.loading) return activeRelief.loading;
 
-    // Release previous world's relief bitmap immediately to keep RAM low.
     if (activeRelief.bitmap && typeof activeRelief.bitmap.close === "function") {
       try {
         activeRelief.bitmap.close();
@@ -153,20 +251,19 @@
     const src = worldObj.relief || worldObj._reliefUrl;
     const promise = (async () => {
       try {
-        const res = await fetch(src);
-        const blob = await res.blob();
+        const blob = src.startsWith("data:") ? dataUriToBlob(src) : await (await fetch(src)).blob();
         const bmp = await createImageBitmap(blob);
         if (data?.id === worldObj.id) {
           activeRelief = { worldId: worldObj.id, bitmap: bmp, loading: null };
           plateKey = "";
           sharpBox = null;
-          schedule();
+          forceCommit = true;
+          schedule(true);
         } else if (typeof bmp.close === "function") {
           bmp.close();
         }
         return bmp;
       } catch {
-        // Fallback via HTMLImageElement if createImageBitmap fails
         return await new Promise((resolve) => {
           const img = new Image();
           img.onload = () => {
@@ -174,11 +271,15 @@
               activeRelief = { worldId: worldObj.id, bitmap: img, loading: null };
               plateKey = "";
               sharpBox = null;
-              schedule();
+              forceCommit = true;
+              schedule(true);
             }
             resolve(img);
           };
-          img.onerror = () => resolve(null);
+          img.onerror = () => {
+            if (activeRelief.worldId === worldObj.id) activeRelief.loading = null;
+            resolve(null);
+          };
           img.src = src;
         });
       }
@@ -187,24 +288,43 @@
     return promise;
   }
 
-  function ensureBasePlate() {
-    if (!data || !style) return;
+  function getBasePlateCanvas() {
+    if (!data || !style) return null;
     const c = data.styles[style];
-    const reliefBmp = c.usesRelief && activeRelief.worldId === data.id ? activeRelief.bitmap : null;
-    const nextKey = [data.id, style, layerOpts.terrain ? 1 : 0, layerOpts.details ? 1 : 0, reliefBmp ? 1 : 0].join("|");
-    if (plateKey === nextKey) return;
-    if (c.usesRelief && !reliefBmp && (data.relief || data._reliefUrl)) {
+    const wantsRelief = !!(c.usesRelief && displayOpts.terrain && (data.relief || data._reliefUrl));
+    const reliefBmp = wantsRelief && activeRelief.worldId === data.id ? activeRelief.bitmap : null;
+    if (wantsRelief && !reliefBmp) {
       ensureReliefBitmap(data);
     }
-    renderer.renderBasePlate(plateCanvas, data, style, reliefBmp, {
-      width: 2800,
-      height: 1920,
-      zoomRatio: 1,
-      terrainDetail: layerOpts.terrain,
-      showDetails: layerOpts.details,
-    });
+    const nextKey = [data.id, style, displayBaseMask(), reliefBmp ? 1 : 0].join("|");
     plateKey = nextKey;
+    const hit = plateCache.get(nextKey);
+    if (hit) {
+      // Refresh LRU position
+      plateCache.delete(nextKey);
+      plateCache.set(nextKey, hit);
+      return hit;
+    }
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const plateW = Math.min(2400, Math.max(1800, Math.ceil(viewW * dpr * 1.15)));
+    const plateH = Math.round((plateW * world[3]) / world[2]);
+    let cv;
+    if (plateCache.size >= 3) {
+      const oldestKey = plateCache.keys().next().value;
+      cv = plateCache.get(oldestKey);
+      plateCache.delete(oldestKey);
+    } else {
+      cv = document.createElement("canvas");
+    }
+    renderer.renderBasePlate(cv, data, style, reliefBmp, {
+      width: plateW,
+      height: plateH,
+      zoomRatio: 1,
+      display: displayOpts,
+    });
+    plateCache.set(nextKey, cv);
     sharpBox = null;
+    return cv;
   }
 
   function visibleRoutes() {
@@ -224,100 +344,172 @@
       });
   }
 
-  function renderSharpBase() {
-    sharpenTimer = 0;
+  function cancelDeferredRender() {
+    if (settleTimer) {
+      clearTimeout(settleTimer);
+      settleTimer = 0;
+    }
+    if (sharpenTimer) {
+      clearTimeout(sharpenTimer);
+      sharpenTimer = 0;
+    }
+    if (sharpenIdle && typeof cancelIdleCallback === "function") {
+      cancelIdleCallback(sharpenIdle);
+      sharpenIdle = 0;
+    }
+  }
+
+  function queueSettledPasses(afterAnim = false) {
+    cancelDeferredRender();
     const zoomRatio = Math.max(1, scale / Math.max(1e-4, fitted));
-    if (!data || !style || zoomRatio <= 1.2 || anim) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (anim || pointers.size) return;
+    if (!rendered.valid || rendered.x !== x || rendered.y !== y || rendered.scale !== scale) {
+      settleTimer = setTimeout(
+        () => {
+          settleTimer = 0;
+          if (!anim && !pointers.size && !main.hidden) {
+            forceCommit = true;
+            schedule(true);
+          }
+        },
+        afterAnim ? 16 : 90,
+      );
+    }
+    if (zoomRatio > 1.2) {
+      sharpenTimer = setTimeout(
+        () => {
+          sharpenTimer = 0;
+          const run = () => {
+            sharpenIdle = 0;
+            if (!anim && !pointers.size && !main.hidden) renderSharpBase();
+          };
+          if (!afterAnim && typeof requestIdleCallback === "function") {
+            sharpenIdle = requestIdleCallback(run, { timeout: 450 });
+          } else {
+            run();
+          }
+        },
+        afterAnim ? 50 : 240,
+      );
+    }
+  }
+
+  function renderSharpBase() {
+    const zoomRatio = Math.max(1, scale / Math.max(1e-4, fitted));
+    if (!data || !style || zoomRatio <= 1.2 || anim || pointers.size) return;
+    if (!rendered.valid || rendered.x !== x || rendered.y !== y || rendered.scale !== scale) {
+      // Ensure cameraLayer is committed at exact (x, y, scale) before vector-sharpening baseCanvas
+      commitFrame(false);
+    }
     const c = data.styles[style];
-    const reliefBmp = c.usesRelief && activeRelief.worldId === data.id ? activeRelief.bitmap : null;
+    const wantsRelief = !!(c.usesRelief && displayOpts.terrain);
+    const reliefBmp = wantsRelief && activeRelief.worldId === data.id ? activeRelief.bitmap : null;
+    const boxX = (-overMargin - rendered.x) / rendered.scale;
+    const boxY = (-overMargin - rendered.y) / rendered.scale;
+    const boxW = bufCssW / rendered.scale;
+    const boxH = bufCssH / rendered.scale;
     renderer.renderBasePlate(baseCanvas, data, style, reliefBmp, {
       width: baseCanvas.width,
       height: baseCanvas.height,
-      box: [-x / scale, -y / scale, viewW / scale, viewH / scale],
+      box: [boxX, boxY, boxW, boxH],
       zoomRatio,
-      terrainDetail: layerOpts.terrain,
-      showDetails: layerOpts.details,
+      display: displayOpts,
     });
     // Mask any pixels outside the [0..1400, 0..960] world bounds cleanly.
     const bctx = baseCanvas.getContext("2d");
     bctx.save();
-    bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const w = world[2] * scale, h = world[3] * scale;
-    if (x > 0) bctx.clearRect(0, 0, x, viewH);
-    if (y > 0) bctx.clearRect(0, 0, viewW, y);
-    if (x + w < viewW) bctx.clearRect(x + w, 0, viewW - (x + w), viewH);
-    if (y + h < viewH) bctx.clearRect(0, y + h, viewW, viewH - (y + h));
+    bctx.setTransform(dprBase, 0, 0, dprBase, 0, 0);
+    const ox = overMargin + rendered.x, oy = overMargin + rendered.y;
+    const w = world[2] * rendered.scale, h = world[3] * rendered.scale;
+    if (ox > 0) bctx.clearRect(0, 0, ox, bufCssH);
+    if (oy > 0) bctx.clearRect(0, 0, bufCssW, oy);
+    if (ox + w < bufCssW) bctx.clearRect(ox + w, 0, bufCssW - (ox + w), bufCssH);
+    if (oy + h < bufCssH) bctx.clearRect(0, oy + h, bufCssW, bufCssH - (oy + h));
     bctx.restore();
-    sharpBox = { x, y, scale, key: plateKey };
-    lastBaseTransform = `${x.toFixed(2)}|${y.toFixed(2)}|${scale.toFixed(5)}|${plateKey}|${baseCanvas.width}x${baseCanvas.height}`;
+    sharpBox = { x: rendered.x, y: rendered.y, scale: rendered.scale, key: plateKey };
   }
 
-  function display(ts) {
-    raf = 0;
+  function drawHover() {
     if (!data || !style || main.hidden) return;
+    const c = data.styles[style];
+    renderer.renderHoverLayer(
+      hoverCanvas,
+      c,
+      hoveredHit,
+      hoveredRouteIdx,
+      displayOpts.routes ? lastJourneyLayout : null,
+      { x, y, scale, dpr: dprHover },
+      {
+        unit: lastOverlayFactor,
+        labelScale: lastOverlayLabelScale,
+        isSurvey: !!data.geography?.survey,
+        showBadges: displayOpts.badges,
+      },
+    );
+  }
 
-    if (anim) {
-      const t = Math.min(1, (ts - anim.t0) / anim.dur);
-      const ease = 1 - Math.pow(1 - t, 3);
-      x = anim.x0 + (anim.x1 - anim.x0) * ease;
-      y = anim.y0 + (anim.y1 - anim.y0) * ease;
-      scale = anim.s0 + (anim.s1 - anim.s0) * ease;
-      if (t >= 1) anim = null;
-      else schedule();
-    }
-
+  function commitFrame(allowFastSkipBase = true) {
+    const plateCv = getBasePlateCanvas();
+    if (!plateCv) return;
+    const zoomRatio = Math.max(1, scale / Math.max(1e-4, fitted));
     const width = world[2] * scale,
       height = world[3] * scale;
-    x = clamp(x, Math.min(drawerInsetLeft(), viewW * 0.22 - width), viewW * 0.85);
-    y = clamp(y, Math.min(0, viewH * 0.22 - height), viewH * 0.82);
 
-    $("percent").value = Math.round((100 * scale) / fitted) + "%";
+    const isSharpValid =
+      allowFastSkipBase &&
+      sharpBox &&
+      sharpBox.x === x &&
+      sharpBox.y === y &&
+      sharpBox.scale === scale &&
+      sharpBox.key === plateKey;
 
-    ensureBasePlate();
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-
-    // 1. Base map layer (single fast GPU drawImage blit unless already vector-sharpened at exact transform)
-    const zoomRatio = Math.max(1, scale / Math.max(1e-4, fitted));
-    const isSharpValid = sharpBox && sharpBox.x === x && sharpBox.y === y && sharpBox.scale === scale && sharpBox.key === plateKey;
-    const baseTx = `${x.toFixed(2)}|${y.toFixed(2)}|${scale.toFixed(5)}|${plateKey}|${baseCanvas.width}x${baseCanvas.height}`;
-    if (!isSharpValid && lastBaseTransform !== baseTx) {
+    if (!isSharpValid) {
       const bctx = baseCanvas.getContext("2d");
       bctx.save();
-      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      bctx.clearRect(0, 0, viewW, viewH);
+      bctx.setTransform(dprBase, 0, 0, dprBase, 0, 0);
+      bctx.clearRect(0, 0, bufCssW, bufCssH);
+      bctx.translate(overMargin, overMargin);
       bctx.imageSmoothingEnabled = true;
-      bctx.imageSmoothingQuality = "medium";
-      bctx.drawImage(plateCanvas, x, y, width, height);
+      bctx.imageSmoothingQuality = "low";
+      bctx.drawImage(plateCv, x, y, width, height);
       bctx.strokeStyle = "rgba(0, 0, 0, 0.35)";
       bctx.lineWidth = 1;
       bctx.strokeRect(x - 0.5, y - 0.5, width + 1, height + 1);
       bctx.restore();
-      lastBaseTransform = baseTx;
-      if (zoomRatio > 1.2 && !anim) {
-        clearTimeout(sharpenTimer);
-        sharpenTimer = setTimeout(renderSharpBase, 85);
-      } else {
-        clearTimeout(sharpenTimer);
-      }
+      sharpBox = null;
     }
 
     // 2. Dynamic crisp vector overlay layer (labels, progressive zoom details, bundled routes, chevrons, badges)
     const c = data.styles[style];
     const minFactor = data.layout.minFactor ?? 0.12;
     const minLabelScale = data.layout.minLabelScale ?? 0.18;
-    const factor = clamp(Math.round(16 / scale) / 16, minFactor, 1.45);
+    const zoomTier = quantizeZoom(zoomRatio);
+    const tierScale = Math.max(1e-4, fitted * zoomTier);
+    const effScale = pointers.size || anim ? tierScale : scale;
+    const factor = clamp(Math.round(16 / effScale) / 16, minFactor, 1.45);
     const labelScale = clamp(Math.round((data.layout.interactiveLabelBase + factor * 0.84) * 14) / 14, minLabelScale, 1);
-    const zoomBucket = Math.round(zoomRatio * 10) / 10;
+    lastOverlayFactor = factor;
+    lastOverlayLabelScale = labelScale;
 
-    const lblKey = [data.id, style, labelScale, zoomBucket, layerOpts.labels ? 1 : 0, layerOpts.details ? 1 : 0].join("|");
+    const anyLabels = displayOpts.settlements || displayOpts.titles || displayOpts.zoomLandmarks;
+    const lblKey = [
+      data.id,
+      style,
+      labelScale,
+      zoomTier,
+      displayOpts.settlements ? 1 : 0,
+      displayOpts.titles ? 1 : 0,
+      displayOpts.zoomLandmarks ? 1 : 0,
+    ].join("|");
     if (lastLabelKey !== lblKey) {
       const chart = c.elevation ? "elevation" : c.star ? "stars" : "land";
       const geom = map.prepareWorld(data, chart);
-      lastLabelLayout = layerOpts.labels
+      lastLabelLayout = anyLabels
         ? labelsMod.layout(c, data.places, world, labelScale, {
-            zoomRatio,
-            showDetails: layerOpts.details,
+            zoomRatio: zoomTier,
+            showSettlements: displayOpts.settlements,
+            showTitles: displayOpts.titles,
+            showDetails: displayOpts.zoomLandmarks,
             roads: geom.roadGeoms,
             lanes: geom.laneGeoms,
             lines: geom.lineGeoms,
@@ -327,7 +519,7 @@
       lastLabelKey = lblKey;
     }
 
-    const shown = layerOpts.routes ? visibleRoutes() : [];
+    const shown = displayOpts.routes ? visibleRoutes() : [];
     const jKey = [
       data.id,
       style,
@@ -338,61 +530,126 @@
       activeRoute,
       syncAll ? 1 : 0,
     ].join("|");
-    if (lastJourneyKey !== jKey) {
+    if (shown.length && lastJourneyKey !== jKey) {
       const activeVisIdx = shown.findIndex((r) => r._origIdx === activeRoute);
-      lastJourneyLayout = shown.length
-        ? trips.compute(data, shown, c, factor, {
-            active: current,
-            activeRoute: activeVisIdx >= 0 ? activeVisIdx : 0,
-            allNames: trips.keys(routes),
-            box: world,
-            labelScale,
-            badgeMode: routes.length === 1 ? "numbers" : "letters",
-            forceLetters: routes.length > 1,
-          })
-        : null;
+      lastJourneyLayout = trips.compute(data, shown, c, factor, {
+        active: current,
+        activeRoute: activeVisIdx >= 0 ? activeVisIdx : 0,
+        allNames: trips.keys(routes),
+        box: world,
+        labelScale,
+        labelLayout: lastLabelLayout,
+        badgeMode: routes.length === 1 ? "numbers" : "letters",
+        forceLetters: routes.length > 1,
+      });
       lastJourneyKey = jKey;
+    } else if (!routes.length) {
+      lastJourneyLayout = null;
+      lastJourneyKey = "";
     }
 
     const octx = overlayCanvas.getContext("2d");
     octx.save();
-    octx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    octx.clearRect(0, 0, viewW, viewH);
-    octx.translate(x, y);
+    octx.setTransform(dprBase, 0, 0, dprBase, 0, 0);
+    octx.clearRect(0, 0, bufCssW, bufCssH);
+    octx.translate(overMargin + x, overMargin + y);
     octx.scale(scale, scale);
-
-    // Clip dynamic overlay neatly to world sheet
     octx.beginPath();
     octx.rect(0, 0, world[2], world[3]);
     octx.clip();
 
-    const viewBox = [clamp(-x / scale, 0, world[2]), clamp(-y / scale, 0, world[3]), clamp((viewW - x) / scale, 0, world[2]), clamp((viewH - y) / scale, 0, world[3])];
+    const viewBox = [
+      clamp((-overMargin - x) / scale, 0, world[2]),
+      clamp((-overMargin - y) / scale, 0, world[3]),
+      clamp((viewW + overMargin - x) / scale, 0, world[2]),
+      clamp((viewH + overMargin - y) / scale, 0, world[3]),
+    ];
 
-    // Draw routes under badges, labels cleanly layered
     if (lastLabelLayout) {
-      renderer.drawLabelsLayer(
-        octx,
-        c,
-        lastLabelLayout,
-        viewBox,
-        labelScale,
-        hoveredHit?.kind === "settlement" ? hoveredHit.settlement.name : null,
-        hoveredHit?.kind === "detail" ? hoveredHit.detail.name : null,
-        !!data.geography?.survey,
-      );
+      renderer.drawLabelsLayer(octx, c, lastLabelLayout, viewBox, labelScale, null, null, !!data.geography?.survey);
     }
-    if (lastJourneyLayout) {
+    if (displayOpts.routes && lastJourneyLayout) {
       renderer.drawJourneysLayer(octx, c, lastJourneyLayout, factor, {
-        showChevrons: layerOpts.chevrons,
-        showBadges: layerOpts.badges,
-        hoveredRoute: hoveredRouteIdx,
-        hoveredStop: hoveredHit?.kind === "stop" ? hoveredHit.badge.name : null,
+        showChevrons: displayOpts.chevrons,
+        showBadges: displayOpts.badges,
+        showPresenceRings: displayOpts.presenceRings,
+        hoveredRoute: -1,
+        hoveredStop: null,
       });
     }
     octx.restore();
+
+    cameraLayer.style.transform = "";
+    rendered = { valid: true, x, y, scale, plateKey };
+    forceCommit = false;
+    drawHover();
   }
 
-  function schedule() {
+  function withinOverscan(relX, relY, relS) {
+    if (Math.abs(Math.log2(relS)) >= 0.42) return false;
+    const leftInBuf = -relX / relS;
+    const topInBuf = -relY / relS;
+    const rightInBuf = (viewW - relX) / relS;
+    const bottomInBuf = (viewH - relY) / relS;
+    const pad = 4;
+    return (
+      leftInBuf >= -overMargin + pad &&
+      topInBuf >= -overMargin + pad &&
+      rightInBuf <= viewW + overMargin - pad &&
+      bottomInBuf <= viewH + overMargin - pad
+    );
+  }
+
+  function display(ts) {
+    raf = 0;
+    if (!data || !style || main.hidden) return;
+
+    let justFinishedAnim = false;
+    if (anim) {
+      const t = Math.min(1, (ts - anim.t0) / anim.dur);
+      const ease = 1 - Math.pow(1 - t, 3);
+      x = anim.x0 + (anim.x1 - anim.x0) * ease;
+      y = anim.y0 + (anim.y1 - anim.y0) * ease;
+      scale = anim.s0 + (anim.s1 - anim.s0) * ease;
+      if (t >= 1) {
+        anim = null;
+        justFinishedAnim = true;
+      } else {
+        schedule();
+      }
+    }
+
+    const width = world[2] * scale,
+      height = world[3] * scale;
+    x = clamp(x, Math.min(drawerInsetLeft(), viewW * 0.22 - width), viewW * 0.85);
+    y = clamp(y, Math.min(0, viewH * 0.22 - height), viewH * 0.82);
+
+    $("percent").value = Math.round((100 * scale) / fitted) + "%";
+
+    const c = data.styles[style];
+    const wantsRelief = !!(c.usesRelief && displayOpts.terrain && (data.relief || data._reliefUrl));
+    const reliefBmp = wantsRelief && activeRelief.worldId === data.id ? activeRelief.bitmap : null;
+    const expectedPlateKey = [data.id, style, displayBaseMask(), reliefBmp ? 1 : 0].join("|");
+
+    // 60fps compositor fast path: pure GPU translate3d/scale while inside overscan margin!
+    if (!forceCommit && !justFinishedAnim && rendered.valid && rendered.plateKey === expectedPlateKey) {
+      const relS = scale / rendered.scale;
+      const relX = x - rendered.x * relS;
+      const relY = y - rendered.y * relS;
+      if (withinOverscan(relX, relY, relS)) {
+        cameraLayer.style.transform = `translate3d(${relX.toFixed(2)}px, ${relY.toFixed(2)}px, 0) scale(${relS.toFixed(5)})`;
+        if (hoveredHit || hoveredRouteIdx >= 0) drawHover();
+        queueSettledPasses(false);
+        return;
+      }
+    }
+
+    commitFrame(true);
+    queueSettledPasses(justFinishedAnim);
+  }
+
+  function schedule(commit = false) {
+    if (commit) forceCommit = true;
     if (!raf) raf = requestAnimationFrame(display);
   }
 
@@ -421,11 +678,12 @@
       y = tgt.y;
       scale = tgt.scale;
     }
-    schedule();
+    schedule(!animate);
   }
 
   function zoom(factor, u = (viewW + drawerInsetLeft()) / 2, v = viewH / 2) {
     anim = null;
+    cancelDeferredRender();
     $("callout").hidden = true;
     const s = clamp(scale * factor, fitted * 0.6, fitted * 44);
     x = u - ((u - x) * s) / scale;
@@ -484,15 +742,20 @@
     lastLabelKey = "";
     lastJourneyKey = "";
     sharpBox = null;
+    rendered.valid = false;
+    renderDisplayMenu();
     renderNotes();
-    schedule();
+    schedule(true);
   }
 
+  let resumeThumbPump = null;
   function library() {
     stopPlayback();
+    cancelDeferredRender();
     $("library").hidden = false;
     header.hidden = main.hidden = true;
     document.title = atlasData.title;
+    if (resumeThumbPump) resumeThumbPump();
   }
 
   function link(source, index) {
@@ -510,11 +773,18 @@
 
   function selectWorld(item) {
     stopPlayback();
+    cancelDeferredRender();
+    if (reliefIdleTimer) {
+      clearTimeout(reliefIdleTimer);
+      reliefIdleTimer = 0;
+    }
     data = { ...item, assets: shared };
+    plateCache.clear();
     plateKey = "";
     lastLabelKey = "";
     lastJourneyKey = "";
     sharpBox = null;
+    rendered.valid = false;
     hoveredHit = null;
     hoveredRouteIdx = -1;
     expandedGroup = null;
@@ -546,23 +816,55 @@
     const areas = Object.keys(data.places.regions);
     $("regions").hidden = !areas.length;
     $("area").innerHTML = option("", "All regions") + areas.sort().map((name) => option(name, name)).join("");
+
+    // Schedule silent idle relief pre-decode so switching to Relief style is instant!
+    if ((data.relief || data._reliefUrl) && activeRelief.worldId !== data.id) {
+      const targetWorld = data;
+      reliefIdleTimer = setTimeout(() => {
+        reliefIdleTimer = 0;
+        const run = () => {
+          if (data?.id === targetWorld.id && !main.hidden) ensureReliefBitmap(targetWorld);
+        };
+        if (typeof requestIdleCallback === "function") requestIdleCallback(run, { timeout: 1200 });
+        else run();
+      }, 400);
+    }
   }
 
-  function selectSeries({ item, series }) {
-    previousName = "";
-    if (item.id !== data?.id || main.hidden) selectWorld(item);
-    cycles = item.books.filter((b) => b.series === series);
+  function shortMapLabel(w) {
+    const raw = w.name || w.id;
+    return raw.replace(/^The\s+/i, "");
+  }
+
+  function selectSeries(seriesName, preserveBookTitle = null) {
+    activeSeries = seriesName || "";
+    for (const btn of $("seriesTabs").children) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.series === activeSeries));
+    }
+    cycles = activeSeries ? data.books.filter((b) => b.series === activeSeries) : [];
     $("travel").hidden = $("journeyNotes").hidden = $("journeyKey").hidden = !cycles.length;
-    $("books").replaceChildren();
+    $("bookCount").textContent = cycles.length ? count(cycles.length, "vol", "vols") : "";
+    const booksEl = $("books");
+    booksEl.replaceChildren();
+    booksEl.classList.remove("stacked");
     if (cycles.length <= 4 && cycles.every((b) => b.title.length <= 8)) {
       cycles.forEach((b, i) => {
         const button = document.createElement("button");
         button.innerHTML = "<b>" + ["I", "II", "III", "IV"][i] + "</b>" + esc(b.title);
         button.onclick = () => setBook(book === b ? null : b);
-        $("books").append(button);
+        booksEl.append(button);
       });
-    } else {
-      $("books").innerHTML =
+    } else if (cycles.length <= 4 && cycles.length > 0) {
+      booksEl.classList.add("stacked");
+      cycles.forEach((b, i) => {
+        const button = document.createElement("button");
+        const num = cycles.length === 1 ? "I" : String(i + 1);
+        button.innerHTML = `<b>${num}</b><span>${esc(b.title)}</span>`;
+        button.onclick = () => setBook(book === b ? null : b);
+        booksEl.append(button);
+      });
+    } else if (cycles.length > 4) {
+      booksEl.innerHTML =
         '<select id="volume" aria-label="Book">' +
         option("", "Choose a volume…") +
         cycles.map((b, i) => option(i, i + 1 + " · " + b.title)).join("") +
@@ -571,8 +873,50 @@
     }
     routes = [];
     expandedGroup = null;
+    const matchedBook = preserveBookTitle ? cycles.find((b) => b.title === preserveBookTitle) || null : null;
     setStyle(style);
-    setBook(null);
+    setBook(matchedBook);
+  }
+
+  function selectMap(item, preferredSeries = null, preserveBookTitle = null) {
+    const keepTrav = previousName || (routes[activeRoute] || routes[0])?.name || "";
+    const prevSeries = activeSeries;
+    if (item.id !== data?.id || main.hidden) selectWorld(item);
+    previousName = keepTrav;
+
+    for (const btn of $("mapTabs").children) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.mapId === item.id));
+    }
+
+    const seriesList = item.books.length ? [...new Set(item.books.map((b) => b.series))] : [];
+    const seriesTabs = $("seriesTabs");
+    seriesTabs.replaceChildren();
+    $("seriesSwitch").hidden = seriesList.length < 2;
+    if (seriesList.length >= 2) {
+      $("seriesMeta").textContent = count(seriesList.length, "cycle");
+      for (const s of seriesList) {
+        const n = item.books.filter((b) => b.series === s).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.series = s;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-pressed", "false");
+        btn.innerHTML = `<span>${esc(s)}</span><span class="pill-cnt">${n}</span>`;
+        btn.onclick = () => {
+          previousName = "";
+          selectSeries(s);
+        };
+        seriesTabs.append(btn);
+      }
+    }
+
+    const nextSeries =
+      preferredSeries && seriesList.includes(preferredSeries)
+        ? preferredSeries
+        : prevSeries && seriesList.includes(prevSeries)
+          ? prevSeries
+          : seriesList[0] || "";
+    selectSeries(nextSeries, preserveBookTitle);
   }
 
   const shelves = new Map();
@@ -581,22 +925,35 @@
     shelves.get(item.title).push(item);
   }
 
-  async function openShelf(target, series = target.books?.[0]?.series) {
+  async function openShelf(target, series = null) {
     await ensureWorldLoaded(target);
-    const shelfItems = shelves.get(target.title);
+    shelfItems = shelves.get(target.title) || [target];
     for (const w of shelfItems) await ensureWorldLoaded(w);
-    const sequences = shelfItems.flatMap((item) =>
-      item.books.length
-        ? [...new Set(item.books.map((b) => b.series))].map((s) => ({ item, series: s }))
-        : [{ item }],
-    );
-    const saga = $("saga");
-    saga.innerHTML = sequences.map(({ item, series: s }) => option(s ?? item.id, s ?? item.name)).join("");
-    const idx = Math.max(0, sequences.findIndex((s) => s.item === target && s.series === (series ?? target.books[0]?.series)));
-    saga.selectedIndex = idx;
-    $("sequence").hidden = sequences.length < 2;
-    saga.onchange = () => selectSeries(sequences[saga.selectedIndex]);
-    saga.onchange();
+    previousName = "";
+    activeSeries = "";
+
+    const mapTabs = $("mapTabs");
+    mapTabs.replaceChildren();
+    $("mapSwitch").hidden = shelfItems.length < 2;
+    if (shelfItems.length >= 2) {
+      $("mapCount").textContent = count(shelfItems.length, "sheet");
+      for (const w of shelfItems) {
+        const ck = chartKeyFor(w);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.mapId = w.id;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-pressed", String(w.id === target.id));
+        btn.innerHTML = `<span class="chart-dot ${esc(ck)}" aria-hidden="true"></span><span>${esc(shortMapLabel(w))}</span>`;
+        btn.onclick = () => {
+          if (data?.id === w.id) return;
+          const curBookTitle = book?.title || null;
+          selectMap(w, activeSeries, curBookTitle);
+        };
+        mapTabs.append(btn);
+      }
+    }
+    selectMap(target, series);
   }
 
   // ─────────────────────────── SCALABLE CARTOGRAPHIC CATALOGUE ───────────────────────────
@@ -622,6 +979,34 @@
   const shelfRecords = [];
 
   let spotlightRelief = { id: null, img: null };
+  const spotlightCache = new Map();
+  let spotlightRaf = 0,
+    pendingSpotlight = null;
+
+  function drawSpotlightPlate(cv, item, stId, relImg) {
+    const cacheKey = `${item.id}|${stId}|${relImg ? 1 : 0}`;
+    const cached = spotlightCache.get(cacheKey);
+    if (cached) {
+      const ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(cached, 0, 0);
+      return;
+    }
+    renderer.renderThumbnail(cv, { ...item, assets: shared }, stId, relImg, 640, 360, item.preview);
+    let snap;
+    if (spotlightCache.size >= 8) {
+      const oldest = spotlightCache.keys().next().value;
+      snap = spotlightCache.get(oldest);
+      spotlightCache.delete(oldest);
+    } else {
+      snap = document.createElement("canvas");
+      snap.width = 640;
+      snap.height = 360;
+    }
+    snap.getContext("2d").clearRect(0, 0, 640, 360);
+    snap.getContext("2d").drawImage(cv, 0, 0);
+    spotlightCache.set(cacheKey, snap);
+  }
 
   function renderSpotlight(rec, chosenStyle) {
     if (!rec) return;
@@ -635,13 +1020,13 @@
     if (cv) {
       const st = item.styles[spotlightStyle];
       const relImg = st?.usesRelief && spotlightRelief.id === item.id ? spotlightRelief.img : null;
-      renderer.renderThumbnail(cv, { ...item, assets: shared }, spotlightStyle, relImg, 640, 360, item.preview);
+      drawSpotlightPlate(cv, item, spotlightStyle, relImg);
       if (st?.usesRelief && !relImg && (item.relief || item._reliefUrl)) {
         const img = new Image();
         img.onload = () => {
           spotlightRelief = { id: item.id, img };
           if (spotlightShelf === rec && spotlightStyle === chosenStyle) {
-            renderer.renderThumbnail(cv, { ...item, assets: shared }, spotlightStyle, img, 640, 360, item.preview);
+            drawSpotlightPlate(cv, item, spotlightStyle, img);
           }
         };
         img.src = item.relief || item._reliefUrl;
@@ -665,7 +1050,12 @@
     $("spotNote").hidden = !note;
 
     const seriesEl = $("spotSeries");
-    if (rec.seriesList.length > 1) {
+    if (rec.items.length > 1) {
+      seriesEl.hidden = false;
+      seriesEl.innerHTML = rec.items
+        .map((subItem) => `<button type="button" data-spot-id="${esc(subItem.id)}">${esc(shortMapLabel(subItem))}</button>`)
+        .join("");
+    } else if (rec.seriesList.length > 1) {
       seriesEl.hidden = false;
       seriesEl.innerHTML = rec.seriesList
         .map(({ item: subItem, series }) => `<button type="button" data-spot-series="${esc(series)}" data-spot-id="${esc(subItem.id)}">${esc(series)}</button>`)
@@ -852,15 +1242,34 @@
         el: card,
       };
       card.onclick = () => openShelf(item);
-      card.onpointerenter = () => {
-        if (catalogMode === "index" && spotlightShelf !== rec) renderSpotlight(rec);
+      const queueSpot = () => {
+        if (catalogMode !== "index" || spotlightShelf === rec) return;
+        pendingSpotlight = rec;
+        if (!spotlightRaf) {
+          spotlightRaf = requestAnimationFrame(() => {
+            spotlightRaf = 0;
+            if (pendingSpotlight && !$("library").hidden) renderSpotlight(pendingSpotlight);
+            pendingSpotlight = null;
+          });
+        }
       };
-      card.onfocus = () => {
-        if (catalogMode === "index" && spotlightShelf !== rec) renderSpotlight(rec);
-      };
+      card.onpointerenter = queueSpot;
+      card.onfocus = queueSpot;
       shelfRecords.push(rec);
 
       const cv = card.querySelector("canvas");
+      rec.thumbCanvas = cv;
+      rec.thumbDone = false;
+    }
+
+    // Defer offscreen thumbnail rasterization via IntersectionObserver + idle queue, paused when in reader!
+    const thumbQueue = [];
+    let thumbScheduled = false;
+    const renderOneThumb = (rec) => {
+      if (rec.thumbDone) return;
+      rec.thumbDone = true;
+      const cv = rec.thumbCanvas;
+      const item = rec.item;
       if (item._thumbUrl) {
         const img = new Image();
         img.onload = () => cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
@@ -869,6 +1278,51 @@
         const firstStyle = Object.keys(map.stylesFor(item))[0];
         renderer.renderThumbnail(cv, { ...item, assets: shared }, firstStyle, null, 360, 200, item.preview);
       }
+    };
+    const pumpThumbs = (deadline) => {
+      thumbScheduled = false;
+      if ($("library").hidden) return;
+      const t0 = performance.now();
+      while (thumbQueue.length) {
+        if ($("library").hidden) return;
+        const rec = thumbQueue.shift();
+        renderOneThumb(rec);
+        const spent = performance.now() - t0;
+        const left = deadline && typeof deadline.timeRemaining === "function" ? deadline.timeRemaining() : 12 - spent;
+        if (left < 4 || spent > 14) break;
+      }
+      if (thumbQueue.length && !$("library").hidden) scheduleThumbPump();
+    };
+    const scheduleThumbPump = () => {
+      if (thumbScheduled || !thumbQueue.length || $("library").hidden) return;
+      thumbScheduled = true;
+      if (typeof requestIdleCallback === "function") requestIdleCallback(pumpThumbs, { timeout: 250 });
+      else setTimeout(() => pumpThumbs(null), 16);
+    };
+    resumeThumbPump = scheduleThumbPump;
+    const enqueueThumb = (rec, front = false) => {
+      if (rec.thumbDone || thumbQueue.includes(rec)) return;
+      if (front) thumbQueue.unshift(rec);
+      else thumbQueue.push(rec);
+      scheduleThumbPump();
+    };
+    if (typeof IntersectionObserver !== "undefined") {
+      const thumbIO = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const rec = shelfRecords.find((r) => r.el === entry.target);
+            if (rec) {
+              enqueueThumb(rec, true);
+              thumbIO.unobserve(entry.target);
+            }
+          }
+        },
+        { rootMargin: "160px" },
+      );
+      for (const rec of shelfRecords) thumbIO.observe(rec.el);
+    } else {
+      for (const rec of shelfRecords) enqueueThumb(rec, false);
     }
 
     if (shelves.size < 2) {
@@ -915,10 +1369,10 @@
     renderSpotlight(spotlightShelf, btn.dataset.spotStyle);
   };
   $("spotSeries").onclick = (e) => {
-    const btn = e.target.closest("button[data-spot-series]");
+    const btn = e.target.closest("button[data-spot-id]");
     if (!btn || !spotlightShelf) return;
     const sub = spotlightShelf.items.find((w) => w.id === btn.dataset.spotId) || spotlightShelf.item;
-    openShelf(sub, btn.dataset.spotSeries);
+    openShelf(sub, btn.dataset.spotSeries || null);
   };
   $("spotOpen").onclick = () => {
     if (spotlightShelf) openShelf(spotlightShelf.item);
@@ -1053,27 +1507,43 @@
       $("follow").hidden = true;
       return;
     }
-    // Cross-series Follow: scan ALL books on this map across every series!
-    const allMatches = data.books.filter((b) => b.routes.some((r) => r.name === primary.name));
+    // Cross-map & cross-series Follow: scan ALL maps & books in the active shelf!
+    const allMatches = [];
+    const mapsToScan = shelfItems.length ? shelfItems : [data];
+    for (const w of mapsToScan) {
+      (w.books || []).forEach((b, bIdx) => {
+        if (b.routes.some((r) => r.name === primary.name)) {
+          allMatches.push({ mapItem: w, book: b, bookIdx: bIdx });
+        }
+      });
+    }
     $("follow").hidden = allMatches.length < 2;
     if (allMatches.length < 2) {
       $("follow").innerHTML = "";
       return;
     }
-    const bySeries = new Map();
-    for (const b of allMatches) {
-      if (!bySeries.has(b.series)) bySeries.set(b.series, []);
-      bySeries.get(b.series).push(b);
+    const groups = new Map();
+    const multiMap = new Set(allMatches.map((m) => m.mapItem.id)).size > 1;
+    const multiSeries = new Set(allMatches.map((m) => m.book.series)).size > 1;
+    for (const m of allMatches) {
+      const heading = multiMap
+        ? shortMapLabel(m.mapItem) + (multiSeries && new Set(m.mapItem.books.map((b) => b.series)).size > 1 ? " · " + m.book.series : "")
+        : m.book.series;
+      if (!groups.has(heading)) groups.set(heading, []);
+      groups.get(heading).push(m);
     }
-    const multiSeries = bySeries.size > 1;
+    const showHeads = groups.size > 1;
     let body = "";
-    for (const [ser, list] of bySeries) {
-      if (multiSeries) body += `<div class="follow-series">${esc(ser)}</div>`;
+    for (const [heading, list] of groups) {
+      if (showHeads) body += `<div class="follow-series">${esc(heading)}</div>`;
       body += list
-        .map((b) => `<button data-book-idx="${data.books.indexOf(b)}" aria-pressed="${b === book}">${esc(b.title)}</button>`)
+        .map(
+          (m) =>
+            `<button data-map-id="${esc(m.mapItem.id)}" data-book-idx="${m.bookIdx}" aria-pressed="${m.mapItem.id === data.id && m.book === book}">${esc(m.book.title)}</button>`,
+        )
         .join("");
     }
-    $("follow").innerHTML = `<details><summary>Follow ${esc(primary.name)} across ${allMatches.length} books</summary>${body}</details>`;
+    $("follow").innerHTML = `<details><summary>Follow ${esc(primary.name)} across ${allMatches.length} appearances</summary>${body}</details>`;
   }
 
   function refresh() {
@@ -1089,9 +1559,11 @@
     renderActiveTray();
     renderFollow();
     renderNotes();
+    renderDisplayMenu();
     progress();
     frame = routes.length ? trips.bounds(data, routes) : world;
     fit(frame, true);
+    forceCommit = true;
   }
 
   function renderNotes() {
@@ -1179,7 +1651,7 @@
     if (index < 0 || index >= route.stops.length) {
       current = -1;
       if (panCamera) fit(frame, true);
-      else schedule();
+      else schedule(true);
     } else {
       current = index;
       if (panCamera) {
@@ -1191,9 +1663,10 @@
           fit(clampBoxToWorldAndPanel(trips.bounds(data, [seg]), pt), true);
         }
       } else {
-        schedule();
+        schedule(true);
       }
     }
+    forceCommit = true;
     progress();
   }
 
@@ -1265,7 +1738,7 @@
       routes[+mute].hidden = !routes[+mute].hidden;
       lastJourneyKey = "";
       renderActiveTray();
-      schedule();
+      schedule(true);
       return;
     }
     const rem = e.target.closest("[data-remove]")?.dataset.remove;
@@ -1283,30 +1756,27 @@
       renderFollow();
       renderNotes();
       progress();
-      schedule();
+      schedule(true);
     }
   };
 
   $("follow").onclick = (e) => {
-    const idx = e.target.dataset.bookIdx;
-    if (idx === undefined) return;
-    const targetBook = data.books[+idx];
+    const btn = e.target.closest("button[data-book-idx]");
+    if (!btn) return;
+    const mapId = btn.dataset.mapId;
+    const idx = +btn.dataset.bookIdx;
+    const targetMap = (shelfItems.length ? shelfItems : [data]).find((w) => w.id === mapId) || data;
+    const targetBook = targetMap?.books?.[idx];
     if (!targetBook) return;
-    const targetSeries = targetBook.series;
     const primaryName = (routes[activeRoute] || routes[0])?.name || "";
-    if (!cycles.includes(targetBook)) {
-      // Switch active series automatically!
-      const saga = $("saga");
-      for (let i = 0; i < saga.options.length; i++) {
-        if (saga.options[i].value === targetSeries) {
-          saga.selectedIndex = i;
-          saga.onchange();
-          break;
-        }
-      }
-    }
     previousName = primaryName;
-    setBook(targetBook);
+    if (targetMap.id !== data.id) {
+      selectMap(targetMap, targetBook.series, targetBook.title);
+    } else if (!cycles.includes(targetBook)) {
+      selectSeries(targetBook.series, targetBook.title);
+    } else {
+      setBook(targetBook);
+    }
     $("follow").querySelector("details")?.setAttribute("open", "");
   };
 
@@ -1342,17 +1812,20 @@
     renderFollow();
     renderNotes();
     progress();
-    schedule();
+    schedule(true);
   };
   $("legend").onpointerover = (e) => {
     const item = e.target.closest("[data-legend]");
-    hoveredRouteIdx = item ? +item.dataset.legend : -1;
-    schedule();
+    const nextIdx = item ? +item.dataset.legend : -1;
+    if (nextIdx !== hoveredRouteIdx) {
+      hoveredRouteIdx = nextIdx;
+      drawHover();
+    }
   };
   $("legend").onpointerleave = () => {
     if (hoveredRouteIdx !== -1) {
       hoveredRouteIdx = -1;
-      schedule();
+      drawHover();
     }
   };
 
@@ -1382,7 +1855,7 @@
     syncAll = !syncAll;
     lastJourneyKey = "";
     progress();
-    schedule();
+    schedule(true);
   };
   $("followCam").onclick = () => {
     followCam = !followCam;
@@ -1402,13 +1875,279 @@
     }, 1150);
   };
 
-  // Popovers (Layers & Map Key)
-  function togglePopover(btn, menu) {
-    const open = menu.hidden;
+  // Chart- & Style-Aware Display Configurator (#layersMenu)
+  function displaySchemaFor(worldObj, c) {
+    if (!worldObj || !c) return [];
+    const geo = worldObj.geography || {};
+    const places = worldObj.places || {};
+    const chart = c.elevation ? "elevation" : c.star ? "stars" : "land";
+    const survey = chart === "land" && !!geo.survey;
+    const orbital = chart === "stars" && !!(geo.orbits && geo.orbits.length);
+    const relief = chart === "land" && !!c.usesRelief;
+
+    const hasSettlements = Object.keys(places.settlements || {}).length > 0;
+    const hasTitles = Object.keys(places.titles || {}).length > 0;
+    const hasDetails =
+      Object.keys(places.details || {}).length > 0 ||
+      Object.keys(places.estimates || {}).length > 0 ||
+      (worldObj.land?.roads || []).some((r) => r.name) ||
+      (geo.lanes || []).some((l) => l.name) ||
+      (geo.lines || []).some((l) => l.name);
+    const hasNetworks =
+      chart === "land"
+        ? (worldObj.land?.roads || []).length > 0
+        : chart === "stars"
+          ? !!c.layers.grid || (geo.lanes || []).length > 0 || (geo.orbits || []).some((o) => o.kind !== "zone")
+          : !!c.layers.grid || (geo.lines || []).length > 0;
+    const hasBoundaries =
+      chart === "land"
+        ? (geo.boundaries || []).length > 0
+        : chart === "stars"
+          ? (geo.orbits || []).some((o) => o.kind === "zone")
+          : (geo.strata || []).length > 0;
+    const hasOrnaments = !!(c.layers.frame || c.layers.cartouche || c.layers.compass || c.layers.axis || c.layers.ships);
+    const hasBooks = (worldObj.books || []).length > 0;
+
+    const typo = [];
+    if (hasSettlements) {
+      typo.push({
+        key: "settlements",
+        label:
+          chart === "elevation"
+            ? "Ringdoms & chambers"
+            : orbital
+              ? "Planets, moons & stations"
+              : chart === "stars"
+                ? "Charted systems"
+                : survey
+                  ? "Landmarks & addresses"
+                  : "Strongholds & settlements",
+      });
+    }
+    if (hasTitles) {
+      typo.push({
+        key: "titles",
+        label:
+          chart === "elevation"
+            ? "Tier & hall titles"
+            : orbital
+              ? "Zone & sector titles"
+              : chart === "stars"
+                ? "Sector & arm titles"
+                : survey
+                  ? "District & sea titles"
+                  : "Region & sea titles",
+      });
+    }
+    if (hasDetails) {
+      typo.push({
+        key: "zoomLandmarks",
+        label:
+          chart === "elevation"
+            ? "Zoom chambers & shafts"
+            : orbital
+              ? "Moons & local stations"
+              : chart === "stars"
+                ? "Deep systems & lane names"
+                : survey
+                  ? "Street names & local sites"
+                  : "Zoom sites & road names",
+      });
+    }
+
+    const carto = [
+      {
+        key: "terrain",
+        label:
+          chart === "elevation"
+            ? "Hatching, clouds & texture"
+            : orbital
+              ? "Asteroid belts & starfield"
+              : chart === "stars"
+                ? "Starfield, nebulae & core"
+                : survey
+                  ? "City blocks, hatching & texture"
+                  : relief
+                    ? "Hillshade relief & bathymetry"
+                    : "Mountains, forests & texture",
+      },
+    ];
+    if (hasNetworks) {
+      carto.push({
+        key: "networks",
+        label:
+          chart === "elevation"
+            ? "Arch. linework & drafting grid"
+            : orbital
+              ? "Orbits & transit lanes"
+              : chart === "stars"
+                ? "Galactic grid & hyperlanes"
+                : survey
+                  ? "Streets, avenues, rails & canals"
+                  : "Roads & trails",
+      });
+    }
+    if (hasBoundaries) {
+      carto.push({
+        key: "boundaries",
+        label:
+          chart === "elevation"
+            ? "Elevation strata bands"
+            : orbital
+              ? "Zone frontiers"
+              : chart === "stars"
+                ? "Zone rings"
+                : survey
+                  ? "District boundaries"
+                  : "Borders & walls",
+      });
+    }
+    if (hasOrnaments) {
+      carto.push({
+        key: "ornaments",
+        label:
+          chart === "elevation"
+            ? "Frame, title block & ruler"
+            : chart === "stars"
+              ? "Frame & chart plaque"
+              : survey
+                ? "Frame, compass & title block"
+                : relief
+                  ? "Compass & cartouche"
+                  : "Frame, compass & cartouche",
+      });
+    }
+
+    const sections = [];
+    if (typo.length) sections.push({ title: "Typography", items: typo });
+    if (carto.length) sections.push({ title: "Cartography", items: carto });
+    if (hasBooks) {
+      sections.push({
+        title: "Journeys",
+        hint: routes.length ? "" : "Choose a volume",
+        items: [
+          {
+            key: "routes",
+            label:
+              chart === "elevation"
+                ? "Vertical paths"
+                : orbital
+                  ? "Orbital arcs"
+                  : chart === "stars"
+                    ? "Starship arcs"
+                    : "Journey paths",
+          },
+          { key: "chevrons", label: "Direction arrows", subOf: "routes" },
+          { key: "badges", label: "Stop badges & leaders", subOf: "routes" },
+          { key: "presenceRings", label: "Area & estimate rings", subOf: "routes" },
+        ],
+      });
+    }
+    return sections;
+  }
+
+  function updateDisplayBadge() {
+    if (!data || !style) return;
+    const schema = displaySchemaFor(data, data.styles[style]);
+    const visibleKeys = schema.flatMap((s) => s.items.map((it) => it.key));
+    let offCount = 0;
+    for (const k of visibleKeys) {
+      if (!displayOpts[k]) offCount++;
+    }
+    const badge = $("layersBadge");
+    if (badge) {
+      badge.hidden = offCount === 0;
+      badge.textContent = offCount ? `${offCount} off` : "";
+    }
+    const resetBtn = $("displayReset");
+    if (resetBtn) resetBtn.hidden = offCount === 0;
+
+    // Highlight matching preset pill
+    const presetEl = $("displayPresets");
+    if (presetEl) {
+      for (const btn of presetEl.children) {
+        const p = DISPLAY_PRESETS.find((x) => x.id === btn.dataset.preset);
+        const match = !!p && visibleKeys.every((k) => !!displayOpts[k] === !!p.opts[k]);
+        btn.setAttribute("aria-pressed", String(match));
+      }
+    }
+  }
+
+  function renderDisplayMenu() {
+    if (!data || !style) return;
+    const c = data.styles[style];
+    const schema = displaySchemaFor(data, c);
+    const presetEl = $("displayPresets");
+    if (presetEl && !presetEl.children.length) {
+      presetEl.innerHTML = DISPLAY_PRESETS.map(
+        (p) => `<button type="button" data-preset="${esc(p.id)}" aria-pressed="false">${esc(p.label)}</button>`,
+      ).join("");
+    }
+    const groupsEl = $("displayGroups");
+    if (groupsEl) {
+      groupsEl.innerHTML = schema
+        .map(
+          (sec) => `<div class="display-section">
+            <div class="display-sec-head"><h5>${esc(sec.title)}</h5>${sec.hint ? `<small>${esc(sec.hint)}</small>` : ""}</div>
+            ${sec.items
+              .map((it) => {
+                const dimmed = it.subOf && !displayOpts[it.subOf];
+                return `<label class="switch-row${dimmed ? " dimmed" : ""}" data-row="${esc(it.key)}">
+                  <span class="sw-lbl">${esc(it.label)}</span>
+                  <span class="switch-ctl">
+                    <input type="checkbox" role="switch" data-disp="${esc(it.key)}" ${displayOpts[it.key] ? "checked" : ""}>
+                    <span class="switch-track" aria-hidden="true"></span>
+                  </span>
+                </label>`;
+              })
+              .join("")}
+          </div>`,
+        )
+        .join("");
+    }
+    updateDisplayBadge();
+  }
+
+  function applyDisplayChange(changedKeys) {
+    let baseChanged = false,
+      labelChanged = false,
+      routesTurnedOn = false;
+    for (const k of changedKeys) {
+      if (BASE_DISPLAY_KEYS.has(k)) baseChanged = true;
+      if (LABEL_DISPLAY_KEYS.has(k)) labelChanged = true;
+      if (k === "routes" && displayOpts.routes && !lastJourneyLayout && routes.length) routesTurnedOn = true;
+    }
+    if (baseChanged) {
+      plateKey = "";
+      sharpBox = null;
+    }
+    if (labelChanged) {
+      lastLabelKey = "";
+    }
+    if (routesTurnedOn) {
+      lastJourneyKey = "";
+    }
+    // Sync sub-row dim state cleanly without full DOM rebuild if already mounted
+    for (const key of ["chevrons", "badges", "presenceRings"]) {
+      const row = $("displayGroups")?.querySelector(`[data-row="${key}"]`);
+      if (row) row.classList.toggle("dimmed", !displayOpts.routes);
+    }
+    updateDisplayBadge();
+    schedule(true);
+  }
+
+  function closePopovers(returnFocus = false) {
+    const wasLayers = !$("layersMenu").hidden;
     $("layersMenu").hidden = true;
     $("key").hidden = true;
     $("layersBtn").setAttribute("aria-expanded", "false");
     $("keyToggle").setAttribute("aria-expanded", "false");
+    if (returnFocus && wasLayers) $("layersBtn").focus();
+  }
+
+  function togglePopover(btn, menu) {
+    const open = menu.hidden;
+    closePopovers(false);
     menu.hidden = !open;
     btn.setAttribute("aria-expanded", String(open));
   }
@@ -1421,29 +2160,35 @@
     togglePopover($("keyToggle"), $("key"));
   };
   document.addEventListener("click", (e) => {
-    if (!e.target.closest(".popover-anchor")) {
-      $("layersMenu").hidden = true;
-      $("key").hidden = true;
-      $("layersBtn").setAttribute("aria-expanded", "false");
-      $("keyToggle").setAttribute("aria-expanded", "false");
-    }
+    if (!e.target.closest(".popover-anchor")) closePopovers(false);
   });
-  for (const [id, prop] of [
-    ["togLabels", "labels"],
-    ["togDetails", "details"],
-    ["togTerrain", "terrain"],
-    ["togRoutes", "routes"],
-    ["togChevrons", "chevrons"],
-    ["togBadges", "badges"],
-  ]) {
-    $(id).onchange = () => {
-      layerOpts[prop] = $(id).checked;
-      plateKey = "";
-      lastLabelKey = "";
-      lastJourneyKey = "";
-      schedule();
-    };
-  }
+  $("displayPresets").onclick = (e) => {
+    const btn = e.target.closest("button[data-preset]");
+    if (!btn) return;
+    const preset = DISPLAY_PRESETS.find((p) => p.id === btn.dataset.preset);
+    if (!preset) return;
+    const changed = [];
+    for (const [k, v] of Object.entries(preset.opts)) {
+      if (displayOpts[k] !== v) {
+        displayOpts[k] = v;
+        changed.push(k);
+        const inp = $("displayGroups")?.querySelector(`input[data-disp="${k}"]`);
+        if (inp) inp.checked = v;
+      }
+    }
+    if (changed.length) applyDisplayChange(changed);
+    else updateDisplayBadge();
+  };
+  $("displayReset").onclick = () => {
+    $("displayPresets")?.querySelector('[data-preset="full"]')?.click();
+  };
+  $("displayGroups").onchange = (e) => {
+    const inp = e.target.closest("input[data-disp]");
+    if (!inp) return;
+    const key = inp.dataset.disp;
+    displayOpts[key] = inp.checked;
+    applyDisplayChange([key]);
+  };
 
   // Anchored stop callout
   function openCallout(badge) {
@@ -1534,14 +2279,29 @@
     tip.style.top = clamp(py - 46, 10, viewH - 64) + "px";
   }
 
+  function runHoverHit() {
+    hoverRaf = 0;
+    const p = pendingHover;
+    pendingHover = null;
+    if (!p || !data || main.hidden || pointers.size) return;
+    const wx = (p.x - x) / scale, wy = (p.y - y) / scale;
+    const hit = renderer.hitTest(wx, wy, scale, lastLabelLayout, lastJourneyLayout, displayOpts);
+    const prevKey = hoveredHit ? hoveredHit.kind + (hoveredHit.badge?.name || hoveredHit.settlement?.name || hoveredHit.detail?.name || hoveredHit.leg?.routeIdx) : "";
+    const nextKey = hit ? hit.kind + (hit.badge?.name || hit.settlement?.name || hit.detail?.name || hit.leg?.routeIdx) : "";
+    hoveredHit = hit;
+    updateTooltip(p.x, p.y, hit);
+    if (prevKey !== nextKey) drawHover();
+  }
+
   view.onpointerdown = (e) => {
     if (e.button !== 0 || pointers.size >= 2) return;
     anim = null;
+    cancelDeferredRender();
     $("callout").hidden = true;
     $("tooltip").hidden = true;
     const p = localPtr(e);
     const wx = (p.x - x) / scale, wy = (p.y - y) / scale;
-    const hit = !pointers.size ? renderer.hitTest(wx, wy, scale, lastLabelLayout, lastJourneyLayout, layerOpts.badges) : null;
+    const hit = !pointers.size ? renderer.hitTest(wx, wy, scale, lastLabelLayout, lastJourneyLayout, displayOpts) : null;
     tap = { ...p, hit };
     view.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, p);
@@ -1551,15 +2311,11 @@
     const p = localPtr(e);
     if (!pointers.has(e.pointerId)) {
       if (!data || main.hidden) return;
-      const wx = (p.x - x) / scale, wy = (p.y - y) / scale;
-      const hit = renderer.hitTest(wx, wy, scale, lastLabelLayout, lastJourneyLayout, layerOpts.badges);
-      const prevKey = hoveredHit ? hoveredHit.kind + (hoveredHit.badge?.name || hoveredHit.settlement?.name || hoveredHit.detail?.name || hoveredHit.leg?.routeIdx) : "";
-      const nextKey = hit ? hit.kind + (hit.badge?.name || hit.settlement?.name || hit.detail?.name || hit.leg?.routeIdx) : "";
-      hoveredHit = hit;
-      updateTooltip(p.x, p.y, hit);
-      if (prevKey !== nextKey) schedule();
+      pendingHover = p;
+      if (!hoverRaf) hoverRaf = requestAnimationFrame(runHoverHit);
       return;
     }
+    cancelDeferredRender();
     if (tap && Math.hypot(tap.x - p.x, tap.y - p.y) > 6) tap = null;
     const before = [...pointers.values()];
     pointers.set(e.pointerId, p);
@@ -1572,11 +2328,12 @@
   };
 
   view.onpointerleave = () => {
+    pendingHover = null;
     if (hoveredHit) {
       hoveredHit = null;
       $("tooltip").hidden = true;
       view.classList.remove("pointer");
-      schedule();
+      drawHover();
     }
   };
 
@@ -1593,10 +2350,12 @@
     }
     tap = null;
     pointers.delete(e.pointerId);
+    if (!pointers.size) queueSettledPasses();
   };
   view.onlostpointercapture = view.onpointercancel = (e) => {
     tap = null;
     pointers.delete(e.pointerId);
+    if (!pointers.size) queueSettledPasses();
   };
   view.ondblclick = (e) => {
     const p = localPtr(e);
@@ -1620,6 +2379,10 @@
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       return find();
+    }
+    if (e.key === "Escape" && !document.querySelector("dialog[open]") && (!$("layersMenu").hidden || !$("key").hidden)) {
+      e.preventDefault();
+      return closePopovers(true);
     }
     if (e.target.matches("input, textarea, select") || document.querySelector("dialog[open]")) return;
     if (e.key === "/") {
@@ -1653,12 +2416,16 @@
       "+": () => zoom(1.5),
       "=": () => zoom(1.5),
       "-": () => zoom(1 / 1.5),
-      Escape: () => ($("callout").hidden = true),
+      Escape: () => {
+        if (!$("layersMenu").hidden || !$("key").hidden) closePopovers(true);
+        else $("callout").hidden = true;
+      },
       Home: () => fit(frame, true),
     }[e.key];
     if (f) {
       e.preventDefault();
       anim = null;
+      cancelDeferredRender();
       f();
       schedule();
     }

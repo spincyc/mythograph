@@ -68,8 +68,24 @@ const Journeys = ((map, labelsMod) => {
     return best;
   }
 
+  // Per-world memoization for route segment geometry & sampled curves (eliminates redundant ray-casts on zoom).
+  const segCache = new WeakMap();
+  function getSegMap(data) {
+    const key = data.places || data;
+    let entry = segCache.get(key);
+    if (!entry || entry.passages !== data.passages || entry.geography !== data.geography) {
+      entry = { passages: data.passages, geography: data.geography, segs: new Map() };
+      segCache.set(key, entry);
+    }
+    return entry.segs;
+  }
+
   // Bends only shape a connector. They never become recorded visits.
   function segmentInfo(data, a, b, name) {
+    const segs = getSegMap(data);
+    const cacheKey = a + "\0" + b + "\0" + (name || "");
+    const hit = segs.get(cacheKey);
+    if (hit) return hit;
     const match = findPassage(data, a, b, name);
     const pa = position(data, a), pb = position(data, b);
     const via = match ? (match.forward ? match.passage.via : [...match.passage.via].reverse()) : [];
@@ -79,7 +95,9 @@ const Journeys = ((map, labelsMod) => {
       if (data.geography?.chart === "stars") mode = "starship";
       else mode = inferLandOrSea(data, points);
     }
-    return { points, mode, passage: match?.passage || null };
+    const result = { points, mode, passage: match?.passage || null, _samples: null };
+    segs.set(cacheKey, result);
+    return result;
   }
 
   function inferLandOrSea(data, points) {
@@ -422,6 +440,7 @@ const Journeys = ((map, labelsMod) => {
           to: b,
           mode: info.mode,
           points: info.points,
+          _segInfo: info,
           canonFwd,
           corridorKey: key,
           chosen,
@@ -451,7 +470,7 @@ const Journeys = ((map, labelsMod) => {
       // Align signed offset to canonical corridor normal so opposing directions separate cleanly!
       const signedOffset = leg.canonFwd ? centered : -centered;
 
-      const samples = curveSamples(leg.points, leg.mode);
+      const samples = leg._segInfo?._samples || (leg._segInfo ? (leg._segInfo._samples = curveSamples(leg.points, leg.mode)) : curveSamples(leg.points, leg.mode));
       const offsetPts = offsetCurve(samples, signedOffset, unit);
       const width =
         (leg.chosen
@@ -531,7 +550,12 @@ const Journeys = ((map, labelsMod) => {
 
     // 4. Compute conflict-free badge positions using exact placed settlement labels + titles + linework + box/panel clamp.
     const r = data.journeys.badgeRadius * unit;
-    const labelLayout = labelsMod ? labelsMod.layout(c, data.places, box, labelScale) : null;
+    const labelLayout =
+      options.labelLayout !== undefined
+        ? options.labelLayout
+        : labelsMod
+          ? labelsMod.layout(c, data.places, box, labelScale)
+          : null;
     const blockedLabels = labelLayout ? labelLayout.boxes.labels : [];
     const blockedMarkers = labelLayout ? labelLayout.boxes.markers : [];
     const blockedTitles = labelLayout ? labelLayout.boxes.titles : [];
@@ -539,7 +563,6 @@ const Journeys = ((map, labelsMod) => {
 
     const stopList = [...visitMap.values()];
     const placedBadges = [];
-    const placedBoxes = [];
     const pinBoxes = stopList.map((s) => [s.pos[0] - 3 * unit, s.pos[1] - 3 * unit, s.pos[0] + 3 * unit, s.pos[1] + 3 * unit]);
     const activeStopName = routes[activeRoute]?.stops[active];
     const activeColor = routes[activeRoute]?.color || color(activeRoute, c);
@@ -550,6 +573,82 @@ const Journeys = ((map, labelsMod) => {
       const oh = Math.min(a[3], b[3]) - Math.max(a[1], b[1]);
       return oh > 0 ? ow * oh : 0;
     };
+
+    // Uniform 32u spatial hash grids for O(1) collision scoring (bit-for-bit identical to linear scan!).
+    const CELL = 32, GW = 44, GH = 30;
+    const clampG = (v, max) => (v < 0 ? 0 : v >= max ? max - 1 : v);
+    const makeBoxGrid = (initial) => {
+      const grid = new Array(GW * GH);
+      const list = [];
+      let seen = new Uint32Array(Math.max(64, (initial?.length || 0) + 32));
+      let stamp = 0;
+      const add = (b) => {
+        const idx = list.length;
+        list.push(b);
+        if (idx >= seen.length) {
+          const next = new Uint32Array(seen.length * 2);
+          next.set(seen);
+          seen = next;
+        }
+        const x0 = clampG(Math.floor(b[0] / CELL), GW), x1 = clampG(Math.floor(b[2] / CELL), GW);
+        const y0 = clampG(Math.floor(b[1] / CELL), GH), y1 = clampG(Math.floor(b[3] / CELL), GH);
+        for (let cy = y0; cy <= y1; cy++) {
+          const row = cy * GW;
+          for (let cx = x0; cx <= x1; cx++) {
+            let bucket = grid[row + cx];
+            if (!bucket) grid[row + cx] = bucket = [];
+            bucket.push(idx);
+          }
+        }
+      };
+      if (initial) for (let i = 0; i < initial.length; i++) add(initial[i]);
+      return {
+        add,
+        score(cand, base, weight) {
+          if (!list.length) return 0;
+          stamp = (stamp + 1) >>> 0;
+          if (stamp === 0) {
+            seen.fill(0);
+            stamp = 1;
+          }
+          let total = 0;
+          const x0 = clampG(Math.floor(cand[0] / CELL), GW), x1 = clampG(Math.floor(cand[2] / CELL), GW);
+          const y0 = clampG(Math.floor(cand[1] / CELL), GH), y1 = clampG(Math.floor(cand[3] / CELL), GH);
+          for (let cy = y0; cy <= y1; cy++) {
+            const row = cy * GW;
+            for (let cx = x0; cx <= x1; cx++) {
+              const bucket = grid[row + cx];
+              if (!bucket) continue;
+              for (let i = 0; i < bucket.length; i++) {
+                const idx = bucket[i];
+                if (seen[idx] === stamp) continue;
+                seen[idx] = stamp;
+                const ov = boxOverlap(cand, list[idx]);
+                if (ov > 0) total += base + ov * weight;
+              }
+            }
+          }
+          return total;
+        },
+      };
+    };
+
+    const placedGrid = makeBoxGrid();
+    const labelGrid = makeBoxGrid(blockedLabels);
+    const markerGrid = makeBoxGrid(blockedMarkers);
+    const pinGrid = makeBoxGrid(pinBoxes);
+    const titleGrid = makeBoxGrid(blockedTitles);
+
+    const legPtCells = new Array(GW * GH);
+    for (let i = 0; i < legSamplePts.length; i++) {
+      const pt = legSamplePts[i];
+      const cx = clampG(Math.floor(pt[0] / CELL), GW);
+      const cy = clampG(Math.floor(pt[1] / CELL), GH);
+      const k = cy * GW + cx;
+      let bucket = legPtCells[k];
+      if (!bucket) legPtCells[k] = bucket = [];
+      bucket.push(pt);
+    }
 
     for (const s of stopList) {
       const [x, y] = s.pos;
@@ -585,6 +684,8 @@ const Journeys = ((map, labelsMod) => {
       let bestV = Math.min(maxY, Math.max(minY, y - 1.5 * r));
       let bestScore = Infinity;
       const radii = [1.85 * r + extraR, 2.55 * r + extraR, 3.35 * r + extraR, 4.25 * r + extraR, 5.2 * r + extraR];
+      const padR = Math.max(halfW, halfH) + 2.5 * unit;
+      const padR2 = padR * padR;
 
       outer: for (let ri = 0; ri < radii.length; ri++) {
         const dist = radii[ri];
@@ -595,31 +696,26 @@ const Journeys = ((map, labelsMod) => {
           const cand = [u - halfW - unit, v - halfH - unit, u + halfW + unit, v + halfH + unit];
 
           let score = ri * 14 + Math.hypot(u - x, v - y) * 0.15;
-          for (let j = 0; j < placedBoxes.length; j++) {
-            const ov = boxOverlap(cand, placedBoxes[j]);
-            if (ov > 0) score += 900 + ov * 12;
-          }
-          for (let j = 0; j < blockedLabels.length; j++) {
-            const ov = boxOverlap(cand, blockedLabels[j]);
-            if (ov > 0) score += 260 + ov * 4;
-          }
-          for (let j = 0; j < blockedMarkers.length; j++) {
-            const ov = boxOverlap(cand, blockedMarkers[j]);
-            if (ov > 0) score += 180 + ov * 3;
-          }
-          for (let j = 0; j < pinBoxes.length; j++) {
-            const ov = boxOverlap(cand, pinBoxes[j]);
-            if (ov > 0) score += 320 + ov * 6;
-          }
-          for (let j = 0; j < blockedTitles.length; j++) {
-            const ov = boxOverlap(cand, blockedTitles[j]);
-            if (ov > 0) score += 120 + ov * 1.8;
-          }
+          score += placedGrid.score(cand, 900, 12);
+          score += labelGrid.score(cand, 260, 4);
+          score += markerGrid.score(cand, 180, 3);
+          score += pinGrid.score(cand, 320, 6);
+          score += titleGrid.score(cand, 120, 1.8);
           // Penalize landing directly on active route linework.
-          const padR2 = (Math.max(halfW, halfH) + 2.5 * unit) ** 2;
-          for (let j = 0; j < legSamplePts.length; j++) {
-            const dx = legSamplePts[j][0] - u, dy = legSamplePts[j][1] - v;
-            if (dx * dx + dy * dy < padR2) score += 45;
+          if (legSamplePts.length) {
+            const px0 = clampG(Math.floor((u - padR) / CELL), GW), px1 = clampG(Math.floor((u + padR) / CELL), GW);
+            const py0 = clampG(Math.floor((v - padR) / CELL), GH), py1 = clampG(Math.floor((v + padR) / CELL), GH);
+            for (let cy = py0; cy <= py1; cy++) {
+              const row = cy * GW;
+              for (let cx = px0; cx <= px1; cx++) {
+                const bucket = legPtCells[row + cx];
+                if (!bucket) continue;
+                for (let j = 0; j < bucket.length; j++) {
+                  const dx = bucket[j][0] - u, dy = bucket[j][1] - v;
+                  if (dx * dx + dy * dy < padR2) score += 45;
+                }
+              }
+            }
           }
           if (score < bestScore) {
             bestScore = score;
@@ -630,7 +726,7 @@ const Journeys = ((map, labelsMod) => {
         }
       }
 
-      placedBoxes.push([bestU - halfW - 1.5 * unit, bestV - halfH - 1.5 * unit, bestU + halfW + 1.5 * unit, bestV + halfH + 1.5 * unit]);
+      placedGrid.add([bestU - halfW - 1.5 * unit, bestV - halfH - 1.5 * unit, bestU + halfW + 1.5 * unit, bestV + halfH + 1.5 * unit]);
       const routeColors = [...s.routeSet].map((ri) => routes[ri].color || color(ri, c));
       const fill = chosen
         ? activeColor

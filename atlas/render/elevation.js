@@ -40,21 +40,22 @@ const AtlasElevation = ((base) => {
 
   function hatchDefs(c, needWave) {
     const stroke = c.dark ? c.grid : c.pen;
-    const op = c.dark ? 0.28 : c.ink ? 0.24 : 0.16;
-    const brickOp = c.dark ? 0.26 : c.ink ? 0.22 : 0.17;
+    const op = c.dark ? 0.16 : c.ink ? 0.14 : 0.10;
+    const crossOp = c.dark ? 0.14 : c.ink ? 0.12 : 0.085;
+    const brickOp = c.dark ? 0.17 : c.ink ? 0.15 : 0.11;
     const waveDef = needWave
-      ? `<pattern id="hatchWave" width="16" height="7" patternUnits="userSpaceOnUse">` +
-        `<path d="M0 3.5Q4 1.2 8 3.5T16 3.5" fill="none" stroke="${c.water || stroke}" stroke-width=".65" opacity="${c.dark ? 0.45 : c.ink ? 0.36 : 0.38}"/></pattern>`
+      ? `<pattern id="hatchWave" width="18" height="8" patternUnits="userSpaceOnUse">` +
+        `<path d="M0 4Q4.5 1.5 9 4T18 4" fill="none" stroke="${c.water || stroke}" stroke-width=".55" opacity="${c.dark ? 0.34 : c.ink ? 0.28 : 0.30}"/></pattern>`
       : "";
     return (
-      `<pattern id="hatchHorizontal" width="8" height="6" patternUnits="userSpaceOnUse">` +
-      `<path d="M0 3H8" stroke="${stroke}" stroke-width=".6" opacity="${op}"/></pattern>` +
-      `<pattern id="hatchDiagonal" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
-      `<path d="M0 4H8" stroke="${stroke}" stroke-width=".65" opacity="${op}"/></pattern>` +
-      `<pattern id="hatchCross" width="8" height="8" patternUnits="userSpaceOnUse">` +
-      `<path d="M0 0L8 8M8 0L0 8" stroke="${stroke}" stroke-width=".55" opacity="${op}"/></pattern>` +
-      `<pattern id="hatchBrick" width="14" height="8" patternUnits="userSpaceOnUse">` +
-      `<path d="M0 4H14M0 8H14M7 0V4M0 4V8M14 4V8" fill="none" stroke="${stroke}" stroke-width=".55" opacity="${brickOp}"/></pattern>` +
+      `<pattern id="hatchHorizontal" width="10" height="8" patternUnits="userSpaceOnUse">` +
+      `<path d="M0 4H10" stroke="${stroke}" stroke-width=".45" opacity="${op}"/></pattern>` +
+      `<pattern id="hatchDiagonal" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
+      `<path d="M0 5.5H11" stroke="${stroke}" stroke-width=".48" opacity="${op}"/></pattern>` +
+      `<pattern id="hatchCross" width="12" height="12" patternUnits="userSpaceOnUse">` +
+      `<path d="M0 0L12 12M12 0L0 12" stroke="${stroke}" stroke-width=".42" opacity="${crossOp}"/></pattern>` +
+      `<pattern id="hatchBrick" width="16" height="9" patternUnits="userSpaceOnUse">` +
+      `<path d="M0 4.5H16M0 9H16M8 0V4.5M0 4.5V9M16 4.5V9" fill="none" stroke="${stroke}" stroke-width=".45" opacity="${brickOp}"/></pattern>` +
       waveDef
     );
   }
@@ -99,44 +100,44 @@ const AtlasElevation = ((base) => {
     const useTint = tint && !c.ink && !c.dark;
     switch (kind) {
       case "foundation":
-        return { fill: useTint ? tint : c.stoneShade, stroke: c.pen, width: 1.5, fillOp: 1 };
+        return { fill: useTint ? tint : c.stoneShade, stroke: c.pen, width: 1.1, fillOp: 1 };
       case "cutaway":
-        return { fill: useTint ? tint : c.cutaway, stroke: c.pen, width: 1.65, fillOp: 1, doubleEdge: true };
+        return { fill: useTint ? tint : c.cutaway, stroke: c.pen, width: 1.28, fillOp: 1, doubleEdge: true };
       case "interior":
-        return { fill: useTint ? tint : c.interior, stroke: c.pen, width: 0.9, fillOp: 0.96 };
+        return { fill: useTint ? tint : c.interior, stroke: c.pen, width: 0.65, fillOp: 0.96 };
       case "water":
         return {
           fill: useTint ? tint : c.ink ? "#ececec" : c.sea,
           stroke: c.water,
-          width: 1.0,
-          fillOp: c.dark ? 0.65 : 0.85,
+          width: 0.85,
+          fillOp: c.dark ? 0.65 : 0.84,
           ripples: true,
         };
       case "glass":
         return {
           fill: useTint ? tint : c.ink ? "#f8f8f8" : c.dark ? "#2b6d96" : "#d6ebed",
           stroke: c.dark ? c.water : c.pen,
-          width: 1.0,
-          fillOp: c.dark ? 0.45 : 0.72,
+          width: 0.8,
+          fillOp: c.dark ? 0.42 : 0.68,
         };
       case "metal":
         return {
           fill: useTint ? tint : c.ink ? "#d8d8d8" : c.dark ? "#204c73" : c.stoneShade,
           stroke: c.dark ? c.accent : c.pen,
-          width: 1.25,
-          fillOp: 0.95,
+          width: 1.0,
+          fillOp: 0.94,
         };
       case "roof":
         return {
           fill: useTint ? tint : c.ink ? "#d4d4d4" : c.dark ? "#163b5e" : c.trim,
           stroke: c.pen,
-          width: 1.15,
-          fillOp: c.dark ? 0.95 : 0.88,
+          width: 0.95,
+          fillOp: c.dark ? 0.94 : 0.86,
         };
       case "scaffold":
-        return { fill: "none", stroke: c.dark ? c.accent : c.pen, width: 0.95, fillOp: 0 };
+        return { fill: "none", stroke: c.dark ? c.accent : c.pen, width: 0.78, fillOp: 0 };
       default: // masonry
-        return { fill: useTint ? tint : c.stone, stroke: c.pen, width: 1.35, fillOp: 1 };
+        return { fill: useTint ? tint : c.stone, stroke: c.pen, width: 0.98, fillOp: 1 };
     }
   }
 
@@ -294,8 +295,8 @@ const AtlasElevation = ((base) => {
       }
       gridLayer = group(
         `fill="none" stroke="${c.grid}"`,
-        path(minor, `stroke-width=".45" opacity="${c.dark ? 0.18 : c.ink ? 0.14 : 0.13}"`) +
-          path(major, `stroke-width=".75" opacity="${c.dark ? 0.3 : c.ink ? 0.24 : 0.22}"`),
+        path(minor, `stroke-width=".4" opacity="${c.dark ? 0.12 : c.ink ? 0.10 : 0.08}"`) +
+          path(major, `stroke-width=".65" opacity="${c.dark ? 0.22 : c.ink ? 0.17 : 0.14}"`),
       );
     }
 

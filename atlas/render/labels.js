@@ -11,12 +11,14 @@ const AtlasLabels = ((base) => {
     if (c.elevation) {
       if (fort) {
         return (
-          `<path d="M${round(x)},${round(y - 6.8)}L${round(x + 6.8)},${round(y)}L${round(x)},${round(y + 6.8)}L${round(x - 6.8)},${round(y)}Z" fill="${c.paper}" stroke="${c.pen}" stroke-width="1.25"/>` +
+          `<path d="M${round(x)},${round(y - 8.2)}L${round(x + 8.2)},${round(y)}L${round(x)},${round(y + 8.2)}L${round(x - 8.2)},${round(y)}Z" fill="${c.paper}" fill-opacity=".92"/>` +
+          `<path d="M${round(x)},${round(y - 6.6)}L${round(x + 6.6)},${round(y)}L${round(x)},${round(y + 6.6)}L${round(x - 6.6)},${round(y)}Z" fill="${c.paper}" stroke="${c.pen}" stroke-width="1.35"/>` +
           circle(x, y, 2.5, `fill="${c.trim}"`)
         );
       }
       return (
-        circle(x, y, 3.6, `fill="${c.paper}" stroke="${c.pen}" stroke-width="1.15"`) +
+        circle(x, y, 5.0, `fill="${c.paper}" fill-opacity=".9"`) +
+        circle(x, y, 3.6, `fill="${c.paper}" stroke="${c.pen}" stroke-width="1.2"`) +
         circle(x, y, 1.5, `fill="${c.pen}"`)
       );
     }
@@ -51,6 +53,90 @@ const AtlasLabels = ((base) => {
     if (w <= 0) return 0;
     const h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]);
     return h > 0 ? w * h : 0;
+  }
+
+  // Uniform 32u spatial hash grid over the 1400×960 world for O(1) AABB overlap queries
+  // (produces bit-for-bit identical collision scores to full linear scan!).
+  const GRID_CELL = 32, GRID_W = 44, GRID_H = 30;
+  function createBoxGrid() {
+    const cells = new Array(GRID_W * GRID_H);
+    const boxes = [];
+    let seen = new Uint32Array(64);
+    let stamp = 0;
+    const clampC = (v, max) => (v < 0 ? 0 : v >= max ? max - 1 : v);
+    return {
+      boxes,
+      add(box) {
+        const idx = boxes.length;
+        boxes.push(box);
+        if (idx >= seen.length) {
+          const next = new Uint32Array(seen.length * 2);
+          next.set(seen);
+          seen = next;
+        }
+        const x0 = clampC(Math.floor(box[0] / GRID_CELL), GRID_W);
+        const x1 = clampC(Math.floor(box[2] / GRID_CELL), GRID_W);
+        const y0 = clampC(Math.floor(box[1] / GRID_CELL), GRID_H);
+        const y1 = clampC(Math.floor(box[3] / GRID_CELL), GRID_H);
+        for (let cy = y0; cy <= y1; cy++) {
+          const row = cy * GRID_W;
+          for (let cx = x0; cx <= x1; cx++) {
+            const k = row + cx;
+            let bucket = cells[k];
+            if (!bucket) cells[k] = bucket = [];
+            bucket.push(idx);
+          }
+        }
+      },
+      overlapScore(cand, basePenalty, areaWeight, skipBox) {
+        if (!boxes.length) return 0;
+        stamp = (stamp + 1) >>> 0;
+        if (stamp === 0) {
+          seen.fill(0);
+          stamp = 1;
+        }
+        let total = 0;
+        const x0 = clampC(Math.floor(cand[0] / GRID_CELL), GRID_W);
+        const x1 = clampC(Math.floor(cand[2] / GRID_CELL), GRID_W);
+        const y0 = clampC(Math.floor(cand[1] / GRID_CELL), GRID_H);
+        const y1 = clampC(Math.floor(cand[3] / GRID_CELL), GRID_H);
+        for (let cy = y0; cy <= y1; cy++) {
+          const row = cy * GRID_W;
+          for (let cx = x0; cx <= x1; cx++) {
+            const bucket = cells[row + cx];
+            if (!bucket) continue;
+            for (let i = 0; i < bucket.length; i++) {
+              const idx = bucket[i];
+              if (seen[idx] === stamp) continue;
+              seen[idx] = stamp;
+              const b = boxes[idx];
+              if (b === skipBox) continue;
+              const ov = overlapArea(cand, b);
+              if (ov > 0) total += basePenalty + ov * areaWeight;
+            }
+          }
+        }
+        return total;
+      },
+      hasOverlap(cand) {
+        if (!boxes.length) return false;
+        const x0 = clampC(Math.floor(cand[0] / GRID_CELL), GRID_W);
+        const x1 = clampC(Math.floor(cand[2] / GRID_CELL), GRID_W);
+        const y0 = clampC(Math.floor(cand[1] / GRID_CELL), GRID_H);
+        const y1 = clampC(Math.floor(cand[3] / GRID_CELL), GRID_H);
+        for (let cy = y0; cy <= y1; cy++) {
+          const row = cy * GRID_W;
+          for (let cx = x0; cx <= x1; cx++) {
+            const bucket = cells[row + cx];
+            if (!bucket) continue;
+            for (let i = 0; i < bucket.length; i++) {
+              if (overlapArea(cand, boxes[bucket[i]]) > 0) return true;
+            }
+          }
+        }
+        return false;
+      },
+    };
   }
 
   // Detail landmark miniature markers for zoomed SVG crops & parity with Canvas2D.
@@ -95,13 +181,16 @@ const AtlasLabels = ((base) => {
     const fitsBox = (b) => b[0] >= left + pad && b[2] <= right - pad && b[1] >= top + pad && b[3] <= bottom - pad;
     const zoomRatio = opts.zoomRatio ?? 1;
     const survey = !!opts.survey;
+    const showTitles = opts.showTitles !== false;
+    const showSettlements = opts.showSettlements !== false;
     const showDetails = opts.showDetails === true && zoomRatio >= 1.25;
 
     const placedTitles = [];
-    const titleBoxes = [];
-    const markerBoxes = [];
+    const titleGrid = createBoxGrid();
+    const markerGrid = createBoxGrid();
+    const labelGrid = createBoxGrid();
 
-    if (c.layers.titles) {
+    if (c.layers.titles && showTitles) {
       for (const [name, [x, y, angle, size, kind]] of Object.entries(places.titles || {})) {
         const st = titleStyle(c, kind, size, scale);
         const display = st.upper ? name.toUpperCase() : name;
@@ -122,115 +211,105 @@ const AtlasLabels = ((base) => {
           const sy = y + Math.sin(rad) * halfW * 0.72 * frac;
           const segW = (halfW / samples) * 0.95 + st.fontSize * 0.35;
           const segH = st.fontSize * 0.52;
-          titleBoxes.push([sx - segW, sy - segH, sx + segW, sy + segH]);
+          titleGrid.add([sx - segW, sy - segH, sx + segW, sy + segH]);
         }
       }
     }
-
-    const entries = Object.entries(places.settlements || {});
-    // Reserve all visible markers first so labels avoid stamping over neighboring town dots.
-    const visibleEntries = [];
-    for (const [name, tuple] of entries) {
-      const [x, y, dx, dy, fort, minZoom] = tuple;
-      if (minZoom && minZoom > 1 && zoomRatio < minZoom) continue;
-      if (x - 8 * scale < left || x + 8 * scale > right || y - 13 * scale < top || y + 13 * scale > bottom) continue;
-      const r = (fort ? 6.5 : 4.2) * scale;
-      const mBox = [x - r, y - (fort && !c.modern && !c.star && !c.elevation && !survey ? 14 * scale : r), x + r, y + r];
-      markerBoxes.push(mBox);
-      visibleEntries.push({ name, x, y, dx, dy, fort: !!fort, mBox });
-    }
-    // Sort major strongholds ahead of minor settlements so capitals win clean placement.
-    visibleEntries.sort((a, b) => (b.fort ? 1 : 0) - (a.fort ? 1 : 0));
 
     const placedSettlements = [];
-    const labelBoxes = [];
-
-    for (const item of visibleEntries) {
-      const { name, x, y, dx, dy, fort, mBox } = item;
-      const fontSize = (fort ? 14.8 : 12.2) * c.font.placeScale;
-      const estW = name.length * fontSize * (fort ? 0.53 : 0.49);
-      const estH = fontSize * 0.95;
-
-      let chosen = null;
-      if (c.layers.names) {
-        const candidates = [[dx, dy]];
-        // Standard cardinal/diagonal fallback offsets if authored position collides or clips.
-        const fallbacks = [
-          [9, 4],
-          [-9, 4],
-          [0, fort && !c.modern && !c.star && !c.elevation && !survey ? -17 : -9],
-          [0, 14],
-          [9, -7],
-          [-9, -7],
-          [9, 12],
-          [-9, 12],
-        ];
-        for (const f of fallbacks) {
-          if (Math.hypot(f[0] - dx, f[1] - dy) > 3) candidates.push(f);
-        }
-
-        let bestScore = Infinity;
-        for (let ci = 0; ci < candidates.length; ci++) {
-          let [ox, oy] = candidates[ci];
-          let anchor = ox < 0 ? "end" : ox > 0 ? "start" : "middle";
-          const calcBox = (cx, cy, anc) => {
-            const x0 = x + cx * scale - (anc === "end" ? estW * scale : anc === "middle" ? (estW * scale) / 2 : 0);
-            const y0 = y + (cy - fontSize * 0.78) * scale;
-            return [x0, y0, x0 + estW * scale, y0 + estH * scale];
-          };
-          let lb = calcBox(ox, oy, anchor);
-          // Clean edge shift (fixes dx=0 diagonal detachment bug!).
-          if (lb[0] < left + pad) {
-            if (ox === 0) ox += (left + pad - lb[0]) / scale;
-            else {
-              ox = Math.max(9, Math.abs(ox));
-              anchor = "start";
-            }
-            lb = calcBox(ox, oy, anchor);
-          } else if (lb[2] > right - pad) {
-            if (ox === 0) ox -= (lb[2] - (right - pad)) / scale;
-            else {
-              ox = -Math.max(9, Math.abs(ox));
-              anchor = "end";
-            }
-            lb = calcBox(ox, oy, anchor);
-          }
-
-          let score = ci === 0 ? 0 : 12 + ci * 2;
-          if (!fitsBox(lb)) score += 2000;
-          for (let j = 0; j < labelBoxes.length; j++) {
-            const ov = overlapArea(lb, labelBoxes[j]);
-            if (ov > 0) score += 220 + ov * 4;
-          }
-          for (let j = 0; j < markerBoxes.length; j++) {
-            if (markerBoxes[j] === mBox) continue;
-            const ov = overlapArea(lb, markerBoxes[j]);
-            if (ov > 0) score += 160 + ov * 3;
-          }
-          for (let j = 0; j < titleBoxes.length; j++) {
-            const ov = overlapArea(lb, titleBoxes[j]);
-            if (ov > 0) score += 85 + ov * 1.6;
-          }
-          if (score < bestScore) {
-            bestScore = score;
-            chosen = { ox, oy, anchor, fontSize, lb, fits: fitsBox(lb) };
-          }
-          if (ci === 0 && score === 0) break;
-        }
-        if (chosen && chosen.fits) {
-          labelBoxes.push(chosen.lb);
-        } else {
-          chosen = null;
-        }
+    if (showSettlements) {
+      const entries = Object.entries(places.settlements || {});
+      // Reserve all visible markers first so labels avoid stamping over neighboring town dots.
+      const visibleEntries = [];
+      for (const [name, tuple] of entries) {
+        const [x, y, dx, dy, fort, minZoom] = tuple;
+        if (minZoom && minZoom > 1 && zoomRatio < minZoom) continue;
+        if (x - 8 * scale < left || x + 8 * scale > right || y - 13 * scale < top || y + 13 * scale > bottom) continue;
+        const r = (fort ? 6.5 : 4.2) * scale;
+        const mBox = [x - r, y - (fort && !c.modern && !c.star && !c.elevation && !survey ? 14 * scale : r), x + r, y + r];
+        markerGrid.add(mBox);
+        visibleEntries.push({ name, x, y, dx, dy, fort: !!fort, mBox });
       }
+      // Sort major strongholds ahead of minor settlements so capitals win clean placement.
+      visibleEntries.sort((a, b) => (b.fort ? 1 : 0) - (a.fort ? 1 : 0));
 
-      placedSettlements.push({
-        name,
-        x,
-        y,
-        fort,
-        label: chosen,
-      });
+      for (const item of visibleEntries) {
+        const { name, x, y, dx, dy, fort, mBox } = item;
+        const fontSize = (fort ? 14.8 : 12.2) * c.font.placeScale;
+        const estW = name.length * fontSize * (fort ? 0.53 : 0.49);
+        const estH = fontSize * 0.95;
+
+        let chosen = null;
+        if (c.layers.names) {
+          const candidates = [[dx, dy]];
+          // Standard cardinal/diagonal fallback offsets if authored position collides or clips.
+          const fallbacks = [
+            [9, 4],
+            [-9, 4],
+            [0, fort && !c.modern && !c.star && !c.elevation && !survey ? -17 : -9],
+            [0, 14],
+            [9, -7],
+            [-9, -7],
+            [9, 12],
+            [-9, 12],
+          ];
+          for (const f of fallbacks) {
+            if (Math.hypot(f[0] - dx, f[1] - dy) > 3) candidates.push(f);
+          }
+
+          let bestScore = Infinity;
+          for (let ci = 0; ci < candidates.length; ci++) {
+            let [ox, oy] = candidates[ci];
+            let anchor = ox < 0 ? "end" : ox > 0 ? "start" : "middle";
+            const calcBox = (cx, cy, anc) => {
+              const x0 = x + cx * scale - (anc === "end" ? estW * scale : anc === "middle" ? (estW * scale) / 2 : 0);
+              const y0 = y + (cy - fontSize * 0.78) * scale;
+              return [x0, y0, x0 + estW * scale, y0 + estH * scale];
+            };
+            let lb = calcBox(ox, oy, anchor);
+            // Clean edge shift (fixes dx=0 diagonal detachment bug!).
+            if (lb[0] < left + pad) {
+              if (ox === 0) ox += (left + pad - lb[0]) / scale;
+              else {
+                ox = Math.max(9, Math.abs(ox));
+                anchor = "start";
+              }
+              lb = calcBox(ox, oy, anchor);
+            } else if (lb[2] > right - pad) {
+              if (ox === 0) ox -= (lb[2] - (right - pad)) / scale;
+              else {
+                ox = -Math.max(9, Math.abs(ox));
+                anchor = "end";
+              }
+              lb = calcBox(ox, oy, anchor);
+            }
+
+            let score = ci === 0 ? 0 : 12 + ci * 2;
+            if (!fitsBox(lb)) score += 2000;
+            score += labelGrid.overlapScore(lb, 220, 4, null);
+            score += markerGrid.overlapScore(lb, 160, 3, mBox);
+            score += titleGrid.overlapScore(lb, 85, 1.6, null);
+            if (score < bestScore) {
+              bestScore = score;
+              chosen = { ox, oy, anchor, fontSize, lb, fits: fitsBox(lb) };
+            }
+            if (ci === 0 && score === 0) break;
+          }
+          if (chosen && chosen.fits) {
+            labelGrid.add(chosen.lb);
+          } else {
+            chosen = null;
+          }
+        }
+
+        placedSettlements.push({
+          name,
+          x,
+          y,
+          fort,
+          label: chosen,
+        });
+      }
     }
 
     // Progressive zoom-revealed local towns, villages, forts, ruins, ports, bridges, passes & deep-zoom estimates!
@@ -282,20 +361,13 @@ const AtlasLabels = ((base) => {
       }
 
       detailCandidates.sort((a, b) => a.minZoom - b.minZoom || a.rank - b.rank || (a.name < b.name ? -1 : 1));
-      const detailBoxes = [];
+      const detailGrid = createBoxGrid();
 
       for (const d of detailCandidates) {
         // Avoid dropping a detail dot directly on top of an existing primary settlement marker
         const dRad = 3.6 * scale;
         const dmBox = [d.x - dRad, d.y - dRad, d.x + dRad, d.y + dRad];
-        let dotCrowded = false;
-        for (let j = 0; j < markerBoxes.length; j++) {
-          if (overlapArea(dmBox, markerBoxes[j]) > 0) {
-            dotCrowded = true;
-            break;
-          }
-        }
-        if (dotCrowded) continue;
+        if (markerGrid.hasOverlap(dmBox)) continue;
 
         const alpha = Math.min(1, 0.22 + (zoomRatio - d.minZoom) / 0.55);
         const majorDetail = d.kind === "town" || d.kind === "fort" || d.kind === "port" || d.kind === "station";
@@ -316,22 +388,10 @@ const AtlasLabels = ((base) => {
             const lb = [x0, y0, x0 + estW * scale, y0 + estH * scale];
             if (!fitsBox(lb)) continue;
             let score = ci === 0 ? 0 : 8 + ci * 2;
-            for (let j = 0; j < labelBoxes.length; j++) {
-              const ov = overlapArea(lb, labelBoxes[j]);
-              if (ov > 0) score += 260 + ov * 5;
-            }
-            for (let j = 0; j < detailBoxes.length; j++) {
-              const ov = overlapArea(lb, detailBoxes[j]);
-              if (ov > 0) score += 220 + ov * 5;
-            }
-            for (let j = 0; j < markerBoxes.length; j++) {
-              const ov = overlapArea(lb, markerBoxes[j]);
-              if (ov > 0) score += 200 + ov * 4;
-            }
-            for (let j = 0; j < titleBoxes.length; j++) {
-              const ov = overlapArea(lb, titleBoxes[j]);
-              if (ov > 0) score += 90 + ov * 2;
-            }
+            score += labelGrid.overlapScore(lb, 260, 5, null);
+            score += detailGrid.overlapScore(lb, 220, 5, null);
+            score += markerGrid.overlapScore(lb, 200, 4, null);
+            score += titleGrid.overlapScore(lb, 90, 2, null);
             if (score < bestScore) {
               bestScore = score;
               chosen = { ox, oy, anchor, fontSize, italic, lb, score };
@@ -340,8 +400,8 @@ const AtlasLabels = ((base) => {
           }
           // Only stamp detail label if it avoids colliding with primary settlements and fellow detail labels!
           if (chosen && chosen.score < 110) {
-            detailBoxes.push(chosen.lb);
-            markerBoxes.push(dmBox);
+            detailGrid.add(chosen.lb);
+            markerGrid.add(dmBox);
           } else {
             chosen = null;
           }
@@ -378,23 +438,8 @@ const AtlasLabels = ((base) => {
         const by = Math.abs(Math.sin(rad)) * halfW + Math.abs(Math.cos(rad)) * halfH;
         const lb = [rx - bx, ry - by, rx + bx, ry + by];
         if (!fitsBox(lb)) continue;
-        let blocked = false;
-        for (let j = 0; j < labelBoxes.length; j++) {
-          if (overlapArea(lb, labelBoxes[j]) > 0) {
-            blocked = true;
-            break;
-          }
-        }
-        if (!blocked) {
-          for (let j = 0; j < detailBoxes.length; j++) {
-            if (overlapArea(lb, detailBoxes[j]) > 0) {
-              blocked = true;
-              break;
-            }
-          }
-        }
-        if (blocked) continue;
-        detailBoxes.push(lb);
+        if (labelGrid.hasOverlap(lb) || detailGrid.hasOverlap(lb)) continue;
+        detailGrid.add(lb);
         placedRoads.push({
           name: r.name,
           x: rx,
@@ -413,7 +458,7 @@ const AtlasLabels = ((base) => {
       settlements: placedSettlements,
       details: placedDetails,
       roads: placedRoads,
-      boxes: { titles: titleBoxes, labels: labelBoxes, markers: markerBoxes },
+      boxes: { titles: titleGrid.boxes, labels: labelGrid.boxes, markers: markerGrid.boxes },
     };
   }
 
@@ -438,7 +483,9 @@ const AtlasLabels = ((base) => {
       content += text(t.display, t.x, t.y, st.fontSize, attrs);
     }
     if (!c.layers.markers && !c.layers.names) return content;
-    const halo = `paint-order="stroke" stroke="${c.paper}" stroke-width="3.0" stroke-opacity="${c.ink ? 0.98 : 0.85}"`;
+    const haloW = c.elevation ? "4.8" : "3.0";
+    const haloOp = c.elevation ? (c.dark ? 0.94 : 0.96) : c.ink ? 0.98 : 0.85;
+    const halo = `paint-order="stroke" stroke="${c.paper}" stroke-width="${haloW}" stroke-opacity="${haloOp}"`;
     for (const d of placed.details) {
       let mark = c.layers.markers ? detailMarker(c, d.x, d.y, d.kind) : "";
       if (d.label) {

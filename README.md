@@ -16,51 +16,56 @@ To create a map, try the [small example atlas](examples/atlas.html) and follow t
 
 - **Browse & filter the catalogue**: Scan all eighteen worlds in the master-detail **Index** or switch to **Plates** view. Filter live by title, author, series, category, or chart mode (**Land**, **Urban Survey**, **Orbital & Star**, **Elevation**), sort by curated order, title, author, volumes, or journeys, and preview styles right inside the live spotlight plate.
 - **Search** the library or open world (`Ctrl+K` or `/`) for a traveler, group, book, region or place. Try *Corban*, *Darujhistan*, *Leopold Bloom*, *Senlin*, *Darrow*, or *First Vestibule*. A visit opens the first occurrence of that place in the chosen itinerary.
-- **Explore** edge-to-edge by dragging, scrolling or pinching at 60 FPS. Double-click to zoom. Focus the map to pan with the arrow keys, zoom with `+` or `−`, toggle the explorer drawer with `B`, toggle layers from the header, and fit the selection with `Home`. Switch styles without losing your position.
+- **Explore** edge-to-edge by dragging, scrolling or pinching at 60 FPS with GPU-composited overscanned panning and progressive vector sharpening. Double-click to zoom. Focus the map to pan with the arrow keys, zoom with `+` or `−`, toggle the explorer drawer with `B`, configure chart- and style-aware layers and presets (`Full`, `Routes`, `Atlas`, `Minimal`) from the **Display** menu, and fit the selection with `Home`. Switch styles without losing your position.
+- **Navigate multi-sheet & multi-cycle worlds** directly from the unified left explorer drawer: switch companion **Atlas sheets** (such as orbital and planetary surface charts), **Series** cycles, and **Volumes** in one place without leaving the drawer.
 - **Follow** a traveler or group through a volume. Hover any settlement, route leg or stop badge for instant context, and click a stop to see every visit. Play/pause (`Space`) or step (`[` / `]`) through the route, or toggle **Full route**. Parallel lanes separate along shared corridors and return trips with directional arrows, ringed origins and destination pins.
-- **Overlay & Expand Groups**: Overlay up to **8 journeys** simultaneously from the searchable roster (`+`), toggle **Sync all** to scrub them together, or click **Expand** on any group to display its shared trunk alongside converging and diverging member branches. The **Follow** list links matching names across every volume and series on the map.
+- **Overlay & Expand Groups**: Overlay up to **8 journeys** simultaneously from the searchable roster (`+`), toggle **Sync all** to scrub them together, or click **Expand** on any group to display its shared trunk alongside converging and diverging member branches. The **Follow** list links matching names across every volume, series, and companion map on the shelf.
 - **Export map** saves the whole world, a region, a framed journey or your current view. Choose SVG for scalable linework or PNG at 4,096 or 8,400 pixels on the long edge. During a journey, choose the part already covered or the full itinerary.
 
 ![Comparing Corban and Veradis in Malice](docs/journeys.jpg)
 
 ## Collection
 
-The atlas covers 123 volumes across eighteen collections (twenty map sets), with 335 regional views. An entry counts an individual or group in one volume. A person can appear in several volumes or have distinct entries for different periods. Of 4,575 entries, 3,314 have multiple stops and 1,261 have one documented location. The 16,374 visits include returns.
+The atlas covers 140 book volumes across eighteen collections (twenty-four map sets), with 358 regional views. An entry counts an individual or group in one volume. A person can appear across several volumes or companion orbital and planetary sheets. Of 4,791 entries, 3,515 have multiple stops and 1,276 have one documented location. The 17,229 visits include returns.
 
 | Map set | Chart | Volumes | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [The Lord of the Rings](maps/middle-earth/) | Land | 3 | 46 | 282 | 56 | 83 | 987 |
-| [A Song of Ice and Fire](maps/asoiaf/) | Land | 5 | 21 | 219 | 40 | 40 | 723 |
-| [The Realm of the Elderlings](maps/elderlings/) | Land | 16 | 20 | 356 | 81 | 66 | 1,131 |
+| [A Song of Ice and Fire](maps/asoiaf/) | Land | 5 | 21 | 214 | 35 | 38 | 708 |
+| [The Realm of the Elderlings](maps/elderlings/) | Land | 16 | 20 | 330 | 55 | 48 | 1,053 |
 | [The Faithful and the Fallen](maps/banished/) | Land | 4 | 24 | 450 | 92 | 107 | 1,425 |
 | [Malazan world](maps/malazan/) | Land | 23 | 22 | 1,390 | 221 | 559 | 4,239 |
 | [Malazan · Kurald Galain](maps/kharkanas/) | Land | 2 | 10 | 116 | 17 | 38 | 381 |
 | [Malazan · Bauchelain and Korbal Broach](maps/necromancers/) | Land | 7 | 6 | 128 | 16 | 37 | 405 |
-| [The Second Apocalypse](maps/second-apocalypse/) | Land | 7 | 18 | 204 | 42 | 12 | 669 |
-| [The Chronicles of Thomas Covenant](maps/covenant/) | Land | 10 | 19 | 238 | 50 | 6 | 774 |
-| [The Books of Babel](maps/babel/) | Elevation | 4 | 12 | 111 | 24 | 4 | 372 |
-| [Piranesi](maps/piranesi/) | Elevation | 1 | 11 | 20 | 5 | 2 | 96 |
-| [Little, Big](maps/little-big/) | Land (Infundibular) | 6 | 12 | 88 | 19 | 3 | 303 |
-| [Between Two Fires](maps/between-two-fires/) | Land (1348 France) | 1 | 12 | 31 | 6 | 5 | 132 |
+| [The Second Apocalypse](maps/second-apocalypse/) | Land | 7 | 18 | 193 | 32 | 11 | 636 |
+| [The Chronicles of Thomas Covenant](maps/covenant/) | Land | 10 | 19 | 217 | 29 | 6 | 711 |
+| [The Books of Babel](maps/babel/) | Elevation | 4 | 12 | 104 | 23 | 4 | 351 |
+| [Piranesi](maps/piranesi/) | Elevation | 1 | 11 | 18 | 3 | 2 | 90 |
+| [Little, Big](maps/little-big/) | Land (Infundibular) | 6 | 12 | 82 | 14 | 3 | 285 |
+| [Between Two Fires](maps/between-two-fires/) | Land (1348 France) | 1 | 12 | 28 | 3 | 4 | 123 |
 | [Coldfire and prequels](maps/coldfire/) | Land | 5 | 23 | 134 | 41 | 70 | 474 |
-| [Red Rising](maps/red-rising/) | Orbital | 6 | 11 | 219 | 38 | 11 | 693 |
-| [The Sun Eater](maps/sun-eater/) | Star Chart | 7 | 24 | 233 | 53 | 112 | 774 |
+| [Red Rising · The Solar System](maps/red-rising/) | Orbital | 6 | 11 | 210 | 29 | 11 | 666 |
+| [Red Rising · Mars & The Institute](maps/red-rising-mars/) | Land (Planetary) | 6 | 7 | 135 | 25 | 18 | 429 |
+| [Red Rising · Mercury (Helios)](maps/red-rising-mercury/) | Land (Planetary) | 3 | 6 | 46 | 10 | 1 | 159 |
+| [The Sun Eater · The Settled Galaxy](maps/sun-eater/) | Star Chart | 7 | 24 | 233 | 53 | 112 | 774 |
+| [The Sun Eater · Emesh](maps/sun-eater-emesh/) | Land (Planetary) | 1 | 4 | 34 | 9 | 3 | 117 |
+| [The Sun Eater · Worlds of the Imperium](maps/sun-eater-worlds/) | Land (6-Planet Atlas) | 7 | 6 | 106 | 21 | 15 | 339 |
 | [The Book of the New Sun and coda](maps/urth/) | Land | 5 | 10 | 162 | 33 | 91 | 519 |
-| [Ulysses](maps/ulysses/) | Urban Survey (1904) | 6 | 9 | 54 | 7 | 9 | 192 |
-| [The Cemetery of Forgotten Books](maps/zafon/) | Urban Survey (1917–60s) | 4 | 14 | 106 | 20 | 0 | 363 |
-| [Pirate Freedom](maps/pirate-freedom/) | Land (Caribbean) | 1 | 11 | 34 | 9 | 6 | 138 |
-| **Total** | | **123** | **335** | **4,575** | **870** | **1,261** | **14,790** |
+| [Ulysses](maps/ulysses/) | Urban Survey (1904) | 6 | 9 | 59 | 11 | 10 | 207 |
+| [The Cemetery of Forgotten Books](maps/zafon/) | Urban Survey (1917–60s) | 4 | 14 | 92 | 8 | 0 | 321 |
+| [Pirate Freedom](maps/pirate-freedom/) | Land (Caribbean) | 1 | 11 | 28 | 9 | 5 | 120 |
+| **Total** | | **140** | **358** | **4,791** | **845** | **1,276** | **15,519** |
 
-The **Series** menu under Malazan switches among the ten *Book of the Fallen* novels, six *Novels of the Malazan Empire*, four *Path to Ascendancy* books, three *Tales of Witness*, two *Kharkanas* novels and seven novellas. Similarly, **The Realm of the Elderlings** switches across all five cycles (16 novels), **The Chronicles of Thomas Covenant** across all three Chronicles (10 novels), **The Second Apocalypse** across *The Prince of Nothing* and *The Aspect-Emperor* (7 novels), **Red Rising** across the original and sequel series (6 novels through *Light Bringer*), and **Coldfire** between the main trilogy and prequels. **A Song of Ice and Fire** strictly follows the five published novels (*A Game of Thrones* through *A Dance with Dragons*) with zero adaptation-only plotlines. This is the publication coverage used on 13 December 2026.
+The left explorer drawer switches **Atlas sheets**, **Series**, and **Volumes** seamlessly in one place. **Malazan** switches across three map sheets (*Malazan World*, *Kurald Galain*, *Necromancers' Tales*) and all six series; **Red Rising** pairs its heliocentric *Solar System* orbital chart with two dedicated planetary surface maps (*Mars & The Institute* across Books 1–6 and *Mercury · Continent of Helios* + *Siege of Heliopolis* across Books 4–6); **The Sun Eater** pairs *The Settled Galaxy* with planetary surface maps of *Emesh* (Borosevo Atoll and the Emeshian seas) and *Worlds of the Imperium* (a 6-panel atlas of Delos, Forum, Colchis, Vorgossos, Berenike, and Sabratha across Books 1–7). Similarly, **The Realm of the Elderlings** spans all five cycles (16 novels), **The Chronicles of Thomas Covenant** spans all three Chronicles (10 novels), **The Second Apocalypse** spans *The Prince of Nothing* and *The Aspect-Emperor* (7 novels), and **Coldfire** spans the main trilogy and prequels. **A Song of Ice and Fire** strictly follows the five published novels (*A Game of Thrones* through *A Dance with Dragons*) with zero adaptation-only plotlines. This is the publication coverage used on 13 December 2026.
 
 ### Beyond continental fantasy
 
 Mythograph extends the same interactive explorer, playback, comparison and export engine across four distinct cartographic projections:
 
 - **Architectural Elevations (`elevation` — Folio, Blueprint, Ink):** **The Books of Babel** renders a vertical cutaway of the 64-Ringdom Tower of Babel with airships, lift shafts and elevation rulers; **Piranesi** renders an 18th-century Piranesian cross-section of the three-tiered House (cloud-filled Upper Halls, sculpted Middle Statue Halls receding along a logarithmic Western Gallery Vista to `∞`, and wave-hatched Imprisoned Ocean Lower Halls) alongside a 2D eight-axis planimetric compass and Modern Britain threshold panel.
-- **Historical Urban Surveys (`land` with `survey: true`, `layout: "urban"`):** **Ulysses** plots Bloomsday atop a conformal 1:1 1904 Ordnance Survey of Dublin with progressive 3-tier zoom addresses, canals, Liffey bridges, railways and tramways; **The Cemetery of Forgotten Books** plots Zafón's four novels across a pre-1992 1917–1960s Barcelona survey paired with right-hand insets for Paris, Puigcerdà and Madrid.
-- **Inverted-Scale & Historical Land Cartography:** **Little, Big** visualizes John Drinkwater's *Infundibulum* (*"the farther in you go, the bigger it gets"*) on a continuous plate where Manhattan is dwarfed by five-winged Edgewood House and the expanding Larger Interior of Faerie; **Between Two Fires** maps 1348 Black Death France; **Pirate Freedom** maps the 17th-century Caribbean and Spanish Main.
-- **Orbital & Galactic Charts (`stars` — Starlight, Survey, Ink):** **Red Rising** renders a heliocentric Solar System with planetary orbits, rocky asteroid/Kuiper belts, moons and ringed giants across six novels; **The Sun Eater** charts 173 worlds across the Settled Galaxy; **The Book of the New Sun** reconstructs pre-flood Urth following [Lexicon Urthus](https://www.siriusfiction.com/lexicon.html).
+- **Historical Urban Surveys (`land` with `survey: true`, `layout: "urban"`):** **Ulysses** plots Bloomsday atop a conformal 1:1 1904 Ordnance Survey of Dublin with 341 multi-tier *Thom's Directory* streets, canals, Liffey bridges, railways, tramways, and 58 blocks/civic footprints; **The Cemetery of Forgotten Books** plots Zafón's four novels across a 1917–1960s Barcelona survey paired with right-hand insets for Paris, Puigcerdà and Madrid (371 multi-tier streets and 80 blocks/civic footprints).
+- **Inverted-Scale & Historical Land Cartography:** **Little, Big** visualizes John Drinkwater's *Infundibulum* (*"the farther in you go, the bigger it gets"*) on a continuous plate where Manhattan (with a 106-segment clipped progressive street grid) is dwarfed by five-winged Edgewood House and the expanding Larger Interior of Faerie; **Between Two Fires** maps 1348 Black Death France; **Pirate Freedom** maps the 17th-century Caribbean and Spanish Main.
+- **Orbital, Galactic & Companion Planetary Charts (`stars` + `land`):** **Red Rising** pairs a heliocentric *Solar System* orbital chart with dedicated planetary land plates for *Mars & The Institute* (terraformed Mars + Martian Institute Valley) and *Mercury · Continent of Helios* (Helios + Siege of Heliopolis); **The Sun Eater** pairs a 173-world *Settled Galaxy* star chart with planetary plates for *Emesh* and *Worlds of the Imperium* (Delos, Forum, Colchis, Vorgossos, Berenike, Sabratha); **The Book of the New Sun** reconstructs pre-flood Urth following [Lexicon Urthus](https://www.siriusfiction.com/lexicon.html).
 
 ## Evidence and uncertainty
 

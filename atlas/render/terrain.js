@@ -389,9 +389,9 @@ const AtlasTerrain = ((base) => {
     const cells = panelCells(panels);
     const panelClips = cells ? cells.map((box, i) => `<clipPath id="panel${i}">${rect(...box)}</clipPath>`).join("") : "";
     const blockDefs = hasBlocks
-      ? `<pattern id="blkDiag" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 3.5H7" stroke="${c.pen}" stroke-width=".55" opacity="${c.ink ? 0.22 : 0.14}"/></pattern>` +
-        `<pattern id="blkCross" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0L7 7M7 0L0 7" stroke="${c.pen}" stroke-width=".45" opacity="${c.ink ? 0.2 : 0.13}"/></pattern>` +
-        `<pattern id="blkHoriz" width="7" height="5" patternUnits="userSpaceOnUse"><path d="M0 2.5H7" stroke="${c.pen}" stroke-width=".5" opacity="${c.ink ? 0.2 : 0.13}"/></pattern>`
+      ? `<pattern id="blkDiag" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 4.5H9" stroke="${c.pen}" stroke-width=".42" opacity="${c.ink ? 0.14 : 0.085}"/></pattern>` +
+        `<pattern id="blkCross" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0L10 10M10 0L0 10" stroke="${c.pen}" stroke-width=".4" opacity="${c.ink ? 0.14 : 0.085}"/></pattern>` +
+        `<pattern id="blkHoriz" width="9" height="7" patternUnits="userSpaceOnUse"><path d="M0 3.5H9" stroke="${c.pen}" stroke-width=".42" opacity="${c.ink ? 0.14 : 0.085}"/></pattern>`
       : "";
     return `<defs>
       ${symbols}
@@ -540,11 +540,15 @@ const AtlasTerrain = ((base) => {
         path(avenues, `stroke="${c.pen}" stroke-width="2.15" opacity="${c.ink ? 0.72 : 0.56}"`) +
         path(avenues, `stroke="${c.ink ? "#ffffff" : c.paper}" stroke-width="1.15"`);
     }
-    const streets = geom.roadGeoms.filter((r) => r.kind === "street" && r.minZoom <= 2.2).map((r) => r.d).join("");
+    const streets = geom.roadGeoms.filter((r) => r.kind === "street" && r.minZoom <= 2.4).map((r) => r.d).join("");
     if (streets) {
       out +=
-        path(streets, `stroke="${c.pen}" stroke-width="1.05" opacity="${c.ink ? 0.48 : 0.38}"`) +
-        path(streets, `stroke="${c.ink ? "#ffffff" : c.paper}" stroke-width=".45" opacity=".75"`);
+        path(streets, `stroke="${c.pen}" stroke-width=".95" opacity="${c.ink ? 0.45 : 0.34}"`) +
+        path(streets, `stroke="${c.ink ? "#ffffff" : c.paper}" stroke-width=".42" opacity=".75"`);
+    }
+    const lanes = geom.survey ? geom.roadGeoms.filter((r) => r.kind === "lane").map((r) => r.d).join("") : "";
+    if (lanes) {
+      out += path(lanes, `stroke="${c.pen}" stroke-width=".36" opacity="${c.ink ? 0.28 : 0.22}"`);
     }
     const trams = geom.roadGeoms.filter((r) => r.kind === "tram" && r.minZoom <= 2.0).map((r) => r.d).join("");
     if (trams) {

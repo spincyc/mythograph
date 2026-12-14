@@ -119,9 +119,6 @@
       <h1 id="realm"></h1>
       <div class="series"></div>
     </div>
-    <div id="sequence" class="hdr-select" hidden>
-      <select id="saga" aria-label="Series or map"></select>
-    </div>
     <div id="regions" class="hdr-select" hidden>
       <svg><use href="#pin"/></svg>
       <select id="area" aria-label="Jump to region"></select>
@@ -132,17 +129,16 @@
   </div>
   <div class="hdr-right">
     <div class="popover-anchor">
-      <button id="layersBtn" class="icon-btn" aria-expanded="false" aria-controls="layersMenu" title="Map layers">
-        <svg><use href="#layers"/></svg><span>Layers</span>
+      <button id="layersBtn" class="icon-btn" aria-expanded="false" aria-controls="layersMenu" title="Configure display layers">
+        <svg><use href="#layers"/></svg><span>Display</span><span id="layersBadge" class="btn-badge" hidden></span>
       </button>
-      <div id="layersMenu" class="popover" hidden>
-        <h4>Display layers</h4>
-        <label class="toggle"><input type="checkbox" id="togLabels" checked><span>Place names &amp; titles</span></label>
-        <label class="toggle"><input type="checkbox" id="togDetails" checked><span>Roads &amp; zoom details</span></label>
-        <label class="toggle"><input type="checkbox" id="togTerrain" checked><span>Illustrated detail &amp; ornaments</span></label>
-        <label class="toggle"><input type="checkbox" id="togRoutes" checked><span>Journey paths</span></label>
-        <label class="toggle"><input type="checkbox" id="togChevrons" checked><span>Direction arrows</span></label>
-        <label class="toggle"><input type="checkbox" id="togBadges" checked><span>Stop badges</span></label>
+      <div id="layersMenu" class="popover display-popover" hidden>
+        <div class="pop-head">
+          <h4>Display</h4>
+          <button id="displayReset" class="quiet" type="button" hidden>Reset</button>
+        </div>
+        <div id="displayPresets" class="preset-strip" role="group" aria-label="Display presets"></div>
+        <div id="displayGroups" class="display-groups"></div>
       </div>
     </div>
     <button id="searchWorld" class="icon-btn" aria-label="Search this collection" title="Search (Ctrl+K or /)">
@@ -160,8 +156,11 @@
 <main hidden>
   <div id="stage">
     <div id="viewport" tabindex="0" role="region" aria-label="Interactive map. Drag to pan, scroll or pinch to zoom. Arrow keys pan, plus and minus zoom, Home resets.">
-      <canvas id="baseCanvas"></canvas>
-      <canvas id="overlayCanvas"></canvas>
+      <div id="cameraLayer">
+        <canvas id="baseCanvas"></canvas>
+        <canvas id="overlayCanvas"></canvas>
+      </div>
+      <canvas id="hoverCanvas"></canvas>
     </div>
 
     <aside id="drawer" aria-label="Atlas explorer">
@@ -175,8 +174,25 @@
         </div>
       </div>
       <div class="drawer-scroll">
+        <section id="mapSwitch" hidden aria-label="Atlas sheets">
+          <div class="sec-head">
+            <h2>Atlas sheet</h2>
+            <span id="mapCount" class="muted-meta"></span>
+          </div>
+          <div id="mapTabs" class="seg-tabs" role="tablist"></div>
+        </section>
         <section id="travel">
-          <div class="sec-head"><h2>Volume</h2></div>
+          <div id="seriesSwitch" hidden>
+            <div class="sec-head">
+              <h2>Series</h2>
+              <span id="seriesMeta" class="muted-meta"></span>
+            </div>
+            <div id="seriesTabs" class="series-pills" role="tablist"></div>
+          </div>
+          <div class="sec-head">
+            <h2>Volume</h2>
+            <span id="bookCount" class="muted-meta"></span>
+          </div>
           <div id="books"></div>
           <p id="warning">Choose a volume to trace travelers, compare up to 8 routes, or expand group splits and merges. Routes contain spoilers through that volume.</p>
 

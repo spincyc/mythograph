@@ -49,68 +49,79 @@ def tour(page, cards, html):
     count = 0
     for i in cards:
         page.locator(".folio").nth(i).click()
-        series = page.locator("#saga option").all_text_contents()
-        for index, saga in enumerate(series):
-            if len(series) > 1:
-                page.select_option("#saga", index=index)
-            page.click("#guide")
-            page.click("#info .close")
-            if page.locator("#area").is_visible():
-                page.select_option("#area", index=1)
-            for style in reversed(page.locator("#styles button").all()):
-                style.click()
-            print(saga, flush=True)
-            if saga == "The Faithful and the Fallen":
-                download(page, str(page.evaluate("atlasData.sizes.at(-1)")), "region")
-                page.locator("#books button").first.click()
-                page.click("#next")
-                page.click("#next")
-                assert "Stop 2 of " in page.locator("#currentStop").text_content()
-                download(page, "svg", "journey")
-                page.click("#whole")
-                page.click("#follow summary")
-                page.locator("#follow button").nth(1).click()
-                assert page.locator(".route-chip .chip-name").first.text_content() == "Corban"
-                page.click("#clear")
-            count += page.evaluate("""() => {
-                const one = s => document.querySelector(s);
-                const buttons = [...document.querySelectorAll("#books button")];
-                if (one("#travel").hidden) return 0;
-                const volumes = buttons.length || one("#volume").options.length - 1;
-                for (let j=0; j<volumes; j++) {
-                  if (buttons.length) buttons[j].click();
-                  else {
-                    one("#volume").value = String(j);
-                    one("#volume").dispatchEvent(new Event("change"));
-                  }
-                  if (!one(".entry .stops button")) throw Error("Missing journey");
-                  if (!one("#types").hidden) {
-                    one("[data-kind=groups]").click();
-                    one(".roster-pick")?.click();
-                    one("[data-kind=people]").click();
-                  }
-                  const addBtn = one(".roster-add:not(.added)");
-                  if (addBtn) {
-                    addBtn.click();
-                    if (!one(".entry + .entry")) throw Error("Missing multi-route overlay");
-                    one(".entry + .entry .stops button").click();
-                    if (!one(".entry + .entry .selected")) throw Error("Stop is inactive");
-                    one("#routeChips [data-remove='1']")?.click();
-                  }
-                  one("#clear").click();
-                }
-                return volumes;
-            }""")
-            if saga == "The Sun Eater":
-                download(page, str(page.evaluate("atlasData.sizes[0]")), "world")
-            page.click("#reset")
-            expect(page.locator("#percent")).to_have_text("100%")
-            page.click("#in")
-            expect(page.locator("#percent")).to_have_text("150%")
-            page.mouse.wheel(0, -250)
-            expect(page.locator("#percent")).not_to_have_text("150%")
-            page.locator("#viewport").press("Home")
-            expect(page.locator("#percent")).to_have_text("100%")
+        map_btns = page.locator("#mapTabs button")
+        map_count = map_btns.count() or 1
+        for m_idx in range(map_count):
+            if map_btns.count() > 1:
+                map_btns.nth(m_idx).click()
+            series_btns = page.locator("#seriesTabs button")
+            series_count = series_btns.count() or 1
+            for s_idx in range(series_count):
+                if series_btns.count() > 1:
+                    series_btns.nth(s_idx).click()
+                saga = (
+                    series_btns.nth(s_idx).get_attribute("data-series")
+                    if series_btns.count() > 1
+                    else page.evaluate("document.querySelector('#realm')?.textContent || ''")
+                )
+                page.click("#guide")
+                page.click("#info .close")
+                if page.locator("#area").is_visible():
+                    page.select_option("#area", index=1)
+                for style in reversed(page.locator("#styles button").all()):
+                    style.click()
+                print(saga, flush=True)
+                if saga == "The Banished Lands":
+                    download(page, str(page.evaluate("atlasData.sizes.at(-1)")), "region")
+                    page.locator("#books button").first.click()
+                    page.click("#next")
+                    page.click("#next")
+                    assert "Stop 2 of " in page.locator("#currentStop").text_content()
+                    download(page, "svg", "journey")
+                    page.click("#whole")
+                    page.click("#follow summary")
+                    page.locator("#follow button").nth(1).click()
+                    assert page.locator(".route-chip .chip-name").first.text_content() == "Corban"
+                    page.click("#clear")
+                count += page.evaluate("""() => {
+                    const one = s => document.querySelector(s);
+                    const buttons = [...document.querySelectorAll("#books button")];
+                    if (one("#travel").hidden) return 0;
+                    const volumes = buttons.length || one("#volume").options.length - 1;
+                    for (let j=0; j<volumes; j++) {
+                      if (buttons.length) buttons[j].click();
+                      else {
+                        one("#volume").value = String(j);
+                        one("#volume").dispatchEvent(new Event("change"));
+                      }
+                      if (!one(".entry .stops button")) throw Error("Missing journey");
+                      if (!one("#types").hidden) {
+                        one("[data-kind=groups]").click();
+                        one(".roster-pick")?.click();
+                        one("[data-kind=people]").click();
+                      }
+                      const addBtn = one(".roster-add:not(.added)");
+                      if (addBtn) {
+                        addBtn.click();
+                        if (!one(".entry + .entry")) throw Error("Missing multi-route overlay");
+                        one(".entry + .entry .stops button").click();
+                        if (!one(".entry + .entry .selected")) throw Error("Stop is inactive");
+                        one("#routeChips [data-remove='1']")?.click();
+                      }
+                      one("#clear").click();
+                    }
+                    return volumes;
+                }""")
+                if saga == "The Settled Galaxy":
+                    download(page, str(page.evaluate("atlasData.sizes[0]")), "world")
+                page.click("#reset")
+                expect(page.locator("#percent")).to_have_text("100%")
+                page.click("#in")
+                expect(page.locator("#percent")).to_have_text("150%")
+                page.mouse.wheel(0, -250)
+                expect(page.locator("#percent")).not_to_have_text("150%")
+                page.locator("#viewport").press("Home")
+                expect(page.locator("#percent")).to_have_text("100%")
         page.click("#back")
     print("Exercised", count, "volumes", flush=True)
     return count
@@ -136,7 +147,7 @@ def mobile(page):
     expect(page.locator("#finder")).not_to_be_visible()
     page.click("#back")
     page.locator(".folio").filter(has_text="Malazan").first.click()
-    page.select_option("#saga", "Bauchelain and Korbal Broach")
+    page.locator('#mapTabs button[data-map-id="necromancers"]').click()
     page.select_option("#volume", "0")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.click("#next")

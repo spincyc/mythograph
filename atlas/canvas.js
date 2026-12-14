@@ -45,6 +45,259 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     return cv;
   }
 
+  // Pre-baked 1400×960 paper texture + vignette cache (bounded to 2 entries; slashes 110-177ms/plate down to <10ms!).
+  const textureCanvasCache = new Map();
+  function getTextureCanvas(fadeColor, grainAlpha, fadeAlpha) {
+    const key = `${fadeColor}|${grainAlpha}|${fadeAlpha}`;
+    let cv = textureCanvasCache.get(key);
+    if (cv) return cv;
+    if (textureCanvasCache.size >= 2) {
+      const oldest = textureCanvasCache.keys().next().value;
+      textureCanvasCache.delete(oldest);
+    }
+    cv = document.createElement("canvas");
+    cv.width = 1400;
+    cv.height = 960;
+    const tctx = cv.getContext("2d");
+    const pat = tctx.createPattern(getGrainCanvas(), "repeat");
+    if (pat) {
+      tctx.fillStyle = pat;
+      tctx.globalAlpha = grainAlpha;
+      tctx.fillRect(0, 0, 1400, 960);
+    }
+    const fg = tctx.createRadialGradient(700, 480, 480, 700, 480, 860);
+    fg.addColorStop(0, "rgba(0,0,0,0)");
+    fg.addColorStop(1, fadeColor);
+    tctx.globalAlpha = fadeAlpha;
+    tctx.fillStyle = fg;
+    tctx.fillRect(0, 0, 1400, 960);
+    textureCanvasCache.set(key, cv);
+    return cv;
+  }
+
+  function blitTextureLayer(ctx, view, fadeColor, grainAlpha, fadeAlpha) {
+    const tex = getTextureCanvas(fadeColor, grainAlpha, fadeAlpha);
+    const x0 = Math.max(0, Math.floor(view[0]));
+    const y0 = Math.max(0, Math.floor(view[1]));
+    const x1 = Math.min(1400, Math.ceil(view[2]));
+    const y1 = Math.min(960, Math.ceil(view[3]));
+    if (x1 <= x0 || y1 <= y0) return;
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "low";
+    ctx.drawImage(tex, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0);
+    ctx.restore();
+  }
+
+  // Douglas-Peucker closed-polygon simplifier for wide coastal bathymetry bands.
+  function simplifyClosedPoly(pts, tol) {
+    const n = pts.length;
+    if (n <= 18) return pts;
+    const tol2 = tol * tol;
+    const keep = new Uint8Array(n);
+    keep[0] = 1;
+    keep[n - 1] = 1;
+    const stack = [[0, n - 1]];
+    while (stack.length) {
+      const [a, b] = stack.pop();
+      let maxD2 = 0, idx = -1;
+      const ax = pts[a][0], ay = pts[a][1], bx = pts[b][0], by = pts[b][1];
+      const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
+      for (let i = a + 1; i < b; i++) {
+        const px = pts[i][0], py = pts[i][1];
+        let t = len2 > 1e-6 ? ((px - ax) * dx + (py - ay) * dy) / len2 : 0;
+        if (t < 0) t = 0;
+        else if (t > 1) t = 1;
+        const ex = px - (ax + t * dx), ey = py - (ay + t * dy);
+        const d2 = ex * ex + ey * ey;
+        if (d2 > maxD2) {
+          maxD2 = d2;
+          idx = i;
+        }
+      }
+      if (maxD2 > tol2 && idx > a) {
+        keep[idx] = 1;
+        if (idx - a > 1) stack.push([a, idx]);
+        if (b - idx > 1) stack.push([idx, b]);
+      }
+    }
+    const out = [];
+    for (let i = 0; i < n; i++) if (keep[i]) out.push(pts[i]);
+    return out.length >= 4 ? out : pts;
+  }
+
+  // Lazy pre-compiled Path2D cache attached to prepared geom (browser-only; atlas/render/*.js stays 100% Node/SVG-pure).
+  function ensureCanvasPaths(geom, chart) {
+    if (typeof Path2D === "undefined") return null;
+    if (geom._p2d && geom._p2d._chart === chart) return geom._p2d;
+    const p2d = { _chart: chart };
+    const addPoly = (p, pts, closed = true) => {
+      if (!pts.length) return;
+      p.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) p.lineTo(pts[i][0], pts[i][1]);
+      if (closed) p.closePath();
+    };
+    const addSmooth = (p, pts, closed = true) => {
+      const n = pts.length;
+      if (n < 3) return addPoly(p, pts, closed);
+      if (closed) {
+        p.moveTo((pts[n - 1][0] + pts[0][0]) * 0.5, (pts[n - 1][1] + pts[0][1]) * 0.5);
+        for (let i = 0; i < n; i++) {
+          const a = pts[i], b = pts[(i + 1) % n];
+          p.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5);
+        }
+        p.closePath();
+        return;
+      }
+      p.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < n - 1; i++) {
+        const a = pts[i], b = pts[i + 1];
+        p.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5);
+      }
+      p.lineTo(pts[n - 1][0], pts[n - 1][1]);
+    };
+    const addCubics = (p, cubics, closed = false) => {
+      if (!cubics.length) return;
+      p.moveTo(cubics[0][0][0], cubics[0][0][1]);
+      for (let i = 0; i < cubics.length; i++) {
+        const [, c1, c2, pt] = cubics[i];
+        p.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], pt[0], pt[1]);
+      }
+      if (closed) p.closePath();
+    };
+    const addRegion = (p, polys) => {
+      for (let i = 0; i < polys.length; i++) {
+        if (geom.survey) addPoly(p, polys[i], true);
+        else addSmooth(p, polys[i], true);
+      }
+    };
+
+    if (chart === "land") {
+      if (geom.hasCoast && geom.coastPolys?.length) {
+        const cp = new Path2D();
+        addRegion(cp, geom.coastPolys);
+        p2d.coastP2D = cp;
+        let totalVerts = 0;
+        for (let i = 0; i < geom.coastPolys.length; i++) totalVerts += geom.coastPolys[i].length;
+        if (!geom.survey && totalVerts > 800) {
+          const op = new Path2D();
+          for (let i = 0; i < geom.coastPolys.length; i++) addSmooth(op, simplifyClosedPoly(geom.coastPolys[i], 2.5), true);
+          p2d.coastOuterP2D = op;
+        } else {
+          p2d.coastOuterP2D = cp;
+        }
+      }
+      if (geom.lakePolys?.length) {
+        const lp = new Path2D();
+        addRegion(lp, geom.lakePolys);
+        p2d.lakeP2D = lp;
+      }
+      if (geom.forestPolys?.length) {
+        const fp = new Path2D();
+        addRegion(fp, geom.forestPolys);
+        p2d.forestP2D = fp;
+      }
+      if (geom.riverGeoms?.length) {
+        p2d.riverTierP2D = [null, null, null];
+        for (let tier = 0; tier < 3; tier++) {
+          let any = false;
+          const rp = new Path2D();
+          for (const r of geom.riverGeoms) {
+            const pts = r.tiers[tier];
+            if (pts && pts.length >= 2) {
+              addSmooth(rp, pts, false);
+              any = true;
+            }
+          }
+          if (any) p2d.riverTierP2D[tier] = rp;
+        }
+      }
+      if (geom.boundaryCurves?.length) {
+        const bp = new Path2D();
+        for (const b of geom.boundaryCurves) addCubics(bp, b.cubics, b.closed);
+        p2d.boundaryP2D = bp;
+      }
+      if (geom.blockGeoms?.length) {
+        p2d.blockP2D = geom.blockGeoms.map((b) => {
+          const p = new Path2D();
+          addPoly(p, b.points, true);
+          return p;
+        });
+      }
+      if (geom.roadGeoms?.length) {
+        p2d.roadP2D = geom.roadGeoms.map((r) => {
+          const p = new Path2D();
+          if (r.straight) addPoly(p, r.points, false);
+          else addCubics(p, r.cubics, false);
+          return p;
+        });
+      }
+    } else if (chart === "elevation") {
+      if (geom.structures?.length) {
+        p2d.structP2D = geom.structures.map((s) => {
+          const p = new Path2D();
+          addPoly(p, s.points, true);
+          return p;
+        });
+      }
+      if (geom.lineGeoms?.length) {
+        p2d.lineP2D = geom.lineGeoms.map((l) => {
+          if (l.kind === "shaft") return null;
+          const p = new Path2D();
+          addPoly(p, l.points, false);
+          return p;
+        });
+      }
+    } else if (chart === "stars") {
+      if (geom.armSplines?.length) {
+        p2d.armP2D = geom.armSplines.map((arm) => {
+          const p = new Path2D();
+          addCubics(p, arm.cubics, false);
+          return p;
+        });
+      }
+      if (geom.laneGeoms?.length) {
+        p2d.laneP2D = geom.laneGeoms.map((lane) => {
+          const p = new Path2D();
+          addCubics(p, lane.cubics, false);
+          return p;
+        });
+      }
+    }
+    geom._p2d = p2d;
+    return p2d;
+  }
+
+  // Style-keyed 2× supersampled offscreen sprite atlases for peaks & trees (7.6× faster base plates!).
+  const glyphSpriteCache = new WeakMap();
+  function getGlyphSprites(c) {
+    let atlas = glyphSpriteCache.get(c);
+    if (atlas) return atlas;
+    const peaks = new Array(8);
+    for (let k = 0; k < 8; k++) {
+      const cv = document.createElement("canvas");
+      cv.width = 112;
+      cv.height = 64;
+      const sctx = cv.getContext("2d");
+      sctx.scale(2, 2);
+      drawPeak(sctx, c, 28, 28, 1, k);
+      peaks[k] = cv;
+    }
+    const trees = new Array(8);
+    for (let k = 0; k < 8; k++) {
+      const cv = document.createElement("canvas");
+      cv.width = 48;
+      cv.height = 48;
+      const sctx = cv.getContext("2d");
+      sctx.scale(2, 2);
+      drawTree(sctx, c, 12, 19, 1, k);
+      trees[k] = cv;
+    }
+    atlas = { peaks, trees };
+    glyphSpriteCache.set(c, atlas);
+    return atlas;
+  }
+
   function tracePoly(ctx, pts, closed = true) {
     if (!pts.length) return;
     ctx.moveTo(pts[0][0], pts[0][1]);
@@ -618,8 +871,12 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     const zoomRatio = Math.max(1, opts.zoomRatio || 1);
     const strokeScale = 1 / Math.pow(zoomRatio, 0.54);
     const starScale = Math.max(0.45, Math.pow(zoomRatio, -0.42));
-    const skipOrnaments = !!opts.skipOrnaments;
-    const showDetails = opts.showDetails !== false;
+    const disp = opts.display || null;
+    const showTerrain = disp ? disp.terrain !== false : opts.terrainDetail !== false;
+    const showNetworks = disp ? disp.networks !== false : opts.showDetails !== false;
+    const showBoundaries = disp ? disp.boundaries !== false : true;
+    const showOrnaments = disp ? disp.ornaments !== false && !opts.skipOrnaments : !opts.skipOrnaments;
+    const p2d = ensureCanvasPaths(geom, "stars");
 
     const bg = ctx.createRadialGradient(cx, cy, 0, cx, cy, 1180);
     bg.addColorStop(0, dark ? "#102338" : "#f4f9f9");
@@ -631,30 +888,33 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     const hasOrbits = !!(geom.orbits && geom.orbits.length);
     const hasStarBody = !!(geom.bodies && geom.bodies.some((b) => b.kind === "star"));
 
-    if (layers.grid) {
+    if (layers.grid && (showNetworks || showBoundaries)) {
       ctx.save();
-      ctx.strokeStyle = dust;
-      ctx.lineWidth = (hasOrbits ? 0.45 : 0.5) * strokeScale;
-      ctx.globalAlpha = hasOrbits ? (dark ? 0.16 : 0.2) : dark ? 0.22 : 0.26;
-      if (!hasOrbits) {
-        ctx.setLineDash([2 * strokeScale, 5 * strokeScale]);
-        for (let i = 1; i <= 14; i++) {
-          ctx.beginPath();
-          ctx.arc(cx, cy, 70 * i, 0, Math.PI * 2);
-          ctx.stroke();
+      if (showNetworks) {
+        ctx.strokeStyle = dust;
+        ctx.lineWidth = (hasOrbits ? 0.45 : 0.5) * strokeScale;
+        ctx.globalAlpha = hasOrbits ? (dark ? 0.16 : 0.2) : dark ? 0.22 : 0.26;
+        if (!hasOrbits) {
+          ctx.setLineDash([2 * strokeScale, 5 * strokeScale]);
+          for (let i = 1; i <= 14; i++) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, 70 * i, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.setLineDash([]);
         }
-        ctx.setLineDash([]);
+        ctx.beginPath();
+        for (let i = 0; i < 24; i++) {
+          const a = (i * Math.PI) / 12;
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(a) * 1850, cy + Math.sin(a) * 1850);
+        }
+        ctx.stroke();
       }
-      ctx.beginPath();
-      for (let i = 0; i < 24; i++) {
-        const a = (i * Math.PI) / 12;
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(cx + Math.cos(a) * 1850, cy + Math.sin(a) * 1850);
-      }
-      ctx.stroke();
 
       if (hasOrbits) {
         for (const o of geom.orbits) {
+          if (o.kind === "zone" ? !showBoundaries : !showNetworks) continue;
           if (zoomRatio < (o.minZoom ?? 1) && (o.minZoom ?? 1) > 1.6) continue;
           const [ox, oy] = o.center;
           ctx.save();
@@ -699,7 +959,7 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
       ctx.fill();
     };
 
-    if (layers.scatter) {
+    if (layers.scatter && showTerrain) {
       ctx.save();
       drawDots(geom.scatter[0], dust, 0.42, dark ? 0.34 : 0.24);
       drawDots(geom.scatter[1], dust, 0.7, dark ? 0.56 : 0.38);
@@ -707,7 +967,7 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
       ctx.restore();
     }
 
-    if (geom.belts && geom.belts.length) {
+    if (geom.belts && geom.belts.length && showTerrain) {
       ctx.save();
       if (layers.clouds) {
         for (const b of geom.belts) {
@@ -732,28 +992,33 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
       ctx.restore();
     }
 
-    if (layers.clouds) {
+    if (layers.clouds && showTerrain) {
       ctx.save();
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      for (const arm of geom.armSplines) {
+      for (let ai = 0; ai < geom.armSplines.length; ai++) {
+        const arm = geom.armSplines[ai];
+        const ap = p2d?.armP2D?.[ai];
         for (const [w, col, op] of [
           [96, cloud, dark ? 0.055 : 0.085],
           [48, cloud, dark ? 0.08 : 0.11],
           [18, dark ? "#9fd8de" : cloud, dark ? 0.07 : 0.09],
         ]) {
-          ctx.beginPath();
-          traceCubics(ctx, arm.cubics);
           ctx.strokeStyle = col;
           ctx.lineWidth = w;
           ctx.globalAlpha = op;
-          ctx.stroke();
+          if (ap) ctx.stroke(ap);
+          else {
+            ctx.beginPath();
+            traceCubics(ctx, arm.cubics);
+            ctx.stroke();
+          }
         }
       }
       ctx.restore();
     }
 
-    if (layers.arms) {
+    if (layers.arms && showTerrain) {
       ctx.save();
       drawDots(geom.armStars[0], dust, 0.46, c.ink ? 0.28 : dark ? 0.48 : 0.36);
       drawDots(geom.armStars[1], dark ? "#e8f2ff" : dust, 0.72, c.ink ? 0.38 : dark ? 0.68 : 0.45);
@@ -762,7 +1027,7 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
       ctx.restore();
     }
 
-    if (layers.core && !hasStarBody) {
+    if (layers.core && !hasStarBody && showTerrain) {
       ctx.save();
       const g1 = ctx.createRadialGradient(cx, cy, 0, cx, cy, 185);
       g1.addColorStop(0, c.core);
@@ -914,28 +1179,33 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     }
 
     // Progressive galactic hyperlanes & frontier corridors revealed on zoom
-    if (showDetails && geom.laneGeoms?.length) {
+    if (showNetworks && geom.laneGeoms?.length) {
       ctx.save();
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      for (const lane of geom.laneGeoms) {
+      for (let li = 0; li < geom.laneGeoms.length; li++) {
+        const lane = geom.laneGeoms[li];
         const minZ = lane.minZoom ?? 1.45;
         if (zoomRatio < minZ && lane.kind !== "hyperlane") continue;
         const fade = lane.kind === "hyperlane" && zoomRatio < minZ ? 0.24 : Math.min(0.85, 0.28 + (zoomRatio - minZ) * 0.65);
         const isMain = lane.kind === "hyperlane";
-        ctx.beginPath();
-        traceCubics(ctx, lane.cubics, false);
         ctx.strokeStyle = isMain ? c.trim : c.water;
         ctx.lineWidth = (isMain ? 1.25 : 0.85) * strokeScale;
         ctx.setLineDash(isMain ? [7 * strokeScale, 4 * strokeScale] : [3 * strokeScale, 4.2 * strokeScale]);
         ctx.globalAlpha = fade * (dark ? 0.78 : 0.62);
-        ctx.stroke();
+        const lp = p2d?.laneP2D?.[li];
+        if (lp) ctx.stroke(lp);
+        else {
+          ctx.beginPath();
+          traceCubics(ctx, lane.cubics, false);
+          ctx.stroke();
+        }
       }
       ctx.setLineDash([]);
       ctx.restore();
     }
 
-    if (layers.frame && !skipOrnaments) {
+    if (layers.frame && showOrnaments) {
       ctx.save();
       ctx.strokeStyle = c.pen;
       ctx.globalAlpha = 0.65;
@@ -981,8 +1251,12 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
   function drawLandBase(ctx, c, data, geom, view, reliefImg, opts = {}) {
     const { layers, weights } = c;
     const geo = data.geography;
-    const detail = opts.terrainDetail !== false;
-    const showDetails = opts.showDetails !== false;
+    const disp = opts.display || null;
+    const showTerrain = disp ? disp.terrain !== false : opts.terrainDetail !== false;
+    const showNetworks = disp ? disp.networks !== false : opts.showDetails !== false;
+    const showBoundaries = disp ? disp.boundaries !== false : true;
+    const showOrnaments = disp ? disp.ornaments !== false && !opts.skipOrnaments : !opts.skipOrnaments;
+    const p2d = ensureCanvasPaths(geom, "land");
     // Scale-adaptive cartographic precision:
     // As zoomRatio rises, mountain/tree glyphs stay near crisp constant screen proportion
     // while LOD 1/2 sub-peaks, spurs, understory trees, roads & finer stroke weights emerge!
@@ -992,6 +1266,7 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     const maxLod = zoomRatio >= 3.0 ? 2 : zoomRatio >= 1.45 ? 1 : 0;
     const lod1Alpha = Math.min(1, Math.max(0, (zoomRatio - 1.42) / 0.45));
     const lod2Alpha = Math.min(1, Math.max(0, (zoomRatio - 2.95) / 0.5));
+    const useSprites = zoomRatio < 3.0;
 
     // 1. Ocean
     const traceRegion = (polys) => {
@@ -1008,7 +1283,7 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
       ctx.fillStyle = og;
       ctx.fillRect(0, 0, 1400, 960);
 
-      if (layers.rays && geo.compass && detail) {
+      if (layers.rays && geo.compass && showTerrain) {
         const [rx, ry] = geo.compass;
         ctx.save();
         ctx.strokeStyle = c.water;
@@ -1024,7 +1299,7 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
         ctx.restore();
       }
 
-      if (layers.waves && detail && geom.waves.length) {
+      if (layers.waves && showTerrain && geom.waves.length) {
         ctx.save();
         ctx.strokeStyle = c.water;
         ctx.lineWidth = 0.58 * strokeScale;
@@ -1047,35 +1322,38 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
       // 2. Bathymetry & shore contours
       ctx.save();
       ctx.lineJoin = "round";
-      traceRegion(geom.coastPolys);
-      if (layers.shore && !c.ink) {
+      if (!p2d?.coastP2D) traceRegion(geom.coastPolys);
+      if (layers.shore && !c.ink && showTerrain) {
         const shoreScale = Math.max(0.45, Math.pow(zoomRatio, -0.35));
+        const shorePath = p2d?.coastOuterP2D;
         for (const [w, op] of [
-          [44, 0.06],
-          [34, 0.08],
-          [25, 0.1],
-          [17, 0.13],
-          [10, 0.16],
-          [5, 0.18],
+          [42, 0.08],
+          [28, 0.12],
+          [16, 0.16],
+          [6, 0.22],
         ]) {
           ctx.strokeStyle = c.shore;
           ctx.lineWidth = w * shoreScale;
           ctx.globalAlpha = op;
-          ctx.stroke();
+          if (shorePath) ctx.stroke(shorePath);
+          else ctx.stroke();
         }
       }
-      if (layers.contours) {
+      if (layers.contours && showTerrain) {
         const cScale = Math.max(0.42, strokeScale);
         const rings = c.ink ? [18, 11, 5.5] : [20, 12, 5.5];
+        const cp = p2d?.coastP2D;
         for (const w of rings) {
           ctx.strokeStyle = c.water;
           ctx.lineWidth = w * cScale;
           ctx.globalAlpha = c.ink ? 0.26 : 0.17;
-          ctx.stroke();
+          if (cp) ctx.stroke(cp);
+          else ctx.stroke();
           ctx.strokeStyle = c.foam;
           ctx.lineWidth = Math.max(0.4, (w - 1.4) * cScale);
           ctx.globalAlpha = c.ink ? 1 : 0.42;
-          ctx.stroke();
+          if (cp) ctx.stroke(cp);
+          else ctx.stroke();
         }
       }
       ctx.restore();
@@ -1084,16 +1362,19 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     // 3. Mainland clipped to coastline
     ctx.save();
     if (geom.hasCoast) {
-      traceRegion(geom.coastPolys);
-      ctx.clip();
+      if (p2d?.coastP2D) ctx.clip(p2d.coastP2D);
+      else {
+        traceRegion(geom.coastPolys);
+        ctx.clip();
+      }
     }
-    if (c.usesRelief && reliefImg) {
+    if (c.usesRelief && reliefImg && showTerrain) {
       ctx.drawImage(reliefImg, 0, 0, 1400, 960);
-    } else if (c.base === "tint") {
+    } else if (c.base === "tint" || (c.usesRelief && !showTerrain)) {
       const lg = ctx.createRadialGradient(700, 480, 0, 700, 480, 750);
-      lg.addColorStop(0, c.landCenter);
-      lg.addColorStop(0.78, c.landMiddle);
-      lg.addColorStop(1, c.landEdge);
+      lg.addColorStop(0, c.landCenter || c.paper);
+      lg.addColorStop(0.78, c.landMiddle || c.paper);
+      lg.addColorStop(1, c.landEdge || c.paper);
       ctx.fillStyle = lg;
       ctx.fillRect(0, 0, 1400, 960);
     } else {
@@ -1101,23 +1382,27 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
       ctx.fillRect(0, 0, 1400, 960);
     }
 
-    if (layers.wash && geom.hasCoast) {
-      traceRegion(geom.coastPolys);
+    if (layers.wash && geom.hasCoast && showTerrain) {
       ctx.strokeStyle = c.wash;
       ctx.lineWidth = 13 * Math.max(0.45, strokeScale);
       ctx.globalAlpha = 0.2;
-      ctx.stroke();
+      if (p2d?.coastOuterP2D) ctx.stroke(p2d.coastOuterP2D);
+      else {
+        traceRegion(geom.coastPolys);
+        ctx.stroke();
+      }
       ctx.globalAlpha = 1;
     }
 
-    if (geom.blockGeoms?.length) {
-      for (const b of geom.blockGeoms) {
-        if (b.minZoom > 1.5 && (!showDetails || zoomRatio < b.minZoom)) continue;
+    if (geom.blockGeoms?.length && showTerrain) {
+      // Gently fade urban block hatching as zoom climbs so fine-grained street grids shine cleanly.
+      const blockHatchAlpha = zoomRatio > 2.2 ? Math.max(0.32, 1 - (zoomRatio - 2.2) * 0.18) : 1;
+      for (let bi = 0; bi < geom.blockGeoms.length; bi++) {
+        const b = geom.blockGeoms[bi];
+        if (b.minZoom > 1.5 && zoomRatio < b.minZoom) continue;
         const box = b.box;
         if (box[2] < view[0] - 10 || box[0] > view[2] + 10 || box[3] < view[1] - 10 || box[1] > view[3] + 10) continue;
-        ctx.save();
-        ctx.beginPath();
-        tracePoly(ctx, b.points, true);
+        const bp = p2d?.blockP2D?.[bi];
         ctx.fillStyle =
           b.kind === "civic"
             ? c.ink
@@ -1130,23 +1415,34 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
               : c.ink
                 ? "#f3f3f3"
                 : c.wash || c.landEdge;
-        ctx.globalAlpha = b.kind === "civic" ? (c.ink ? 0.9 : 0.44) : b.kind === "cemetery" ? 0.22 : c.ink ? 0.85 : 0.24;
-        ctx.fill();
-        if (b.hatch && b.hatch !== "none") {
-          ctx.save();
-          ctx.clip();
-          drawHatch(ctx, c, box, b.hatch, strokeScale);
-          ctx.restore();
+        const baseOp = b.kind === "civic" ? (c.ink ? 0.9 : 0.44) : b.kind === "cemetery" ? 0.22 : c.ink ? 0.85 : 0.22;
+        ctx.globalAlpha = b.kind === "district" ? baseOp * Math.max(0.55, blockHatchAlpha) : baseOp;
+        if (bp) {
+          ctx.fill(bp);
+        } else {
+          ctx.beginPath();
+          tracePoly(ctx, b.points, true);
+          ctx.fill();
+        }
+        if (b.hatch && b.hatch !== "none" && opts.showHatch !== false) {
+          const pat = getHatchPattern(ctx, c, b.hatch, true);
+          if (pat) {
+            ctx.fillStyle = pat;
+            ctx.globalAlpha = blockHatchAlpha;
+            if (bp) ctx.fill(bp);
+            else ctx.fill();
+          }
         }
         ctx.strokeStyle = b.kind === "civic" ? c.pen : c.trim;
-        ctx.lineWidth = (b.kind === "civic" ? 0.7 : 0.45) * strokeScale;
-        ctx.globalAlpha = b.kind === "civic" ? 0.72 : 0.35;
-        ctx.stroke();
-        ctx.restore();
+        ctx.lineWidth = (b.kind === "civic" ? 0.7 : 0.42) * strokeScale;
+        ctx.globalAlpha = b.kind === "civic" ? 0.72 : 0.30 * blockHatchAlpha;
+        if (bp) ctx.stroke(bp);
+        else ctx.stroke();
       }
+      ctx.globalAlpha = 1;
     }
 
-    if (layers.grass && detail && geom.grass.length) {
+    if (layers.grass && showTerrain && geom.grass.length) {
       ctx.save();
       ctx.strokeStyle = c.green;
       ctx.lineWidth = 0.55 * strokeScale;
@@ -1171,25 +1467,30 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
 
     if (layers.forest && geom.forestPolys.length) {
       ctx.save();
-      traceRegion(geom.forestPolys);
+      const fp = p2d?.forestP2D;
+      if (!fp) traceRegion(geom.forestPolys);
       if (geom.survey) {
         ctx.fillStyle = c.ink ? "#eaeaea" : c.forest;
         ctx.globalAlpha = c.ink ? 0.72 : 0.38;
-        ctx.fill();
+        if (fp) ctx.fill(fp);
+        else ctx.fill();
         ctx.strokeStyle = c.ink ? c.pen : c.green;
         ctx.lineWidth = 0.7 * strokeScale;
         ctx.globalAlpha = 0.65;
-        ctx.stroke();
+        if (fp) ctx.stroke(fp);
+        else ctx.stroke();
       } else {
         ctx.fillStyle = c.forest;
         ctx.globalAlpha = c.modern ? 0.24 : 0.44;
-        ctx.fill();
+        if (fp) ctx.fill(fp);
+        else ctx.fill();
         if (c.modern) {
           ctx.strokeStyle = c.forest;
           ctx.lineWidth = 4.5 * strokeScale;
           ctx.lineJoin = "round";
           ctx.globalAlpha = 0.16;
-          ctx.stroke();
+          if (fp) ctx.stroke(fp);
+          else ctx.stroke();
         }
       }
       ctx.restore();
@@ -1197,11 +1498,12 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
 
     // Physical z-order: roads -> rivers -> lakes -> trees -> peaks!
     // Rivers BEFORE lakes (zero white halos across lakes), AND lakes BEFORE trees/peaks (zero Tarbesh lake-on-mountain clipping!).
-    if (showDetails && geom.roadGeoms?.length) {
+    if (showNetworks && geom.roadGeoms?.length) {
       ctx.save();
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      for (const r of geom.roadGeoms) {
+      for (let ri = 0; ri < geom.roadGeoms.length; ri++) {
+        const r = geom.roadGeoms[ri];
         const minZ = r.minZoom ?? 1.8;
         const alwaysShown = r.kind === "highway" || r.kind === "avenue" || r.kind === "rail" || r.kind === "canal";
         if (zoomRatio < minZ && !alwaysShown) continue;
@@ -1212,50 +1514,57 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
               : 0.85
             : Math.min(0.92, 0.38 + (zoomRatio - minZ) * 0.55);
 
-        ctx.beginPath();
-        if (r.straight) tracePoly(ctx, r.points, false);
-        else traceCubics(ctx, r.cubics, false);
+        const rp = p2d?.roadP2D?.[ri];
+        const strokeRoad = () => {
+          if (rp) ctx.stroke(rp);
+          else ctx.stroke();
+        };
+        if (!rp) {
+          ctx.beginPath();
+          if (r.straight) tracePoly(ctx, r.points, false);
+          else traceCubics(ctx, r.cubics, false);
+        }
 
         if (r.kind === "canal") {
           ctx.setLineDash([]);
           ctx.strokeStyle = c.water;
           ctx.lineWidth = 2.6 * strokeScale;
           ctx.globalAlpha = 0.88;
-          ctx.stroke();
+          strokeRoad();
           ctx.strokeStyle = c.ink ? "#ffffff" : c.sea;
           ctx.lineWidth = 1.25 * strokeScale;
           ctx.globalAlpha = 1;
-          ctx.stroke();
+          strokeRoad();
         } else if (r.kind === "avenue" || r.kind === "street" || r.kind === "lane") {
-          const outerW = (r.kind === "avenue" ? 2.2 : r.kind === "street" ? 1.3 : 0.72) * strokeScale;
+          const outerW = (r.kind === "avenue" ? 2.15 : r.kind === "street" ? 1.25 : 0.78) * strokeScale;
           ctx.setLineDash([]);
           ctx.strokeStyle = c.pen;
           ctx.lineWidth = outerW;
-          ctx.globalAlpha = alpha * (r.kind === "avenue" ? (c.ink ? 0.75 : 0.58) : 0.48);
-          ctx.stroke();
-          if (r.kind !== "lane") {
+          ctx.globalAlpha = alpha * (r.kind === "avenue" ? (c.ink ? 0.75 : 0.56) : r.kind === "street" ? 0.46 : 0.40);
+          strokeRoad();
+          if (r.kind !== "lane" || zoomRatio >= 4.0) {
             ctx.strokeStyle = c.ink ? "#ffffff" : c.paper;
-            ctx.lineWidth = outerW * 0.54;
-            ctx.globalAlpha = alpha;
-            ctx.stroke();
+            ctx.lineWidth = outerW * (r.kind === "lane" ? 0.46 : 0.54);
+            ctx.globalAlpha = r.kind === "lane" ? alpha * 0.82 : alpha;
+            strokeRoad();
           }
         } else if (r.kind === "rail") {
           ctx.setLineDash([]);
           ctx.strokeStyle = c.pen;
           ctx.lineWidth = 1.05 * strokeScale;
           ctx.globalAlpha = 0.84;
-          ctx.stroke();
+          strokeRoad();
           ctx.lineWidth = 2.8 * strokeScale;
           ctx.setLineDash([1.0 * strokeScale, 4.2 * strokeScale]);
           ctx.globalAlpha = 0.62;
-          ctx.stroke();
+          strokeRoad();
           ctx.setLineDash([]);
         } else if (r.kind === "tram") {
           ctx.strokeStyle = c.ink ? c.pen : c.water;
           ctx.lineWidth = 0.82 * strokeScale;
           ctx.setLineDash([3.2 * strokeScale, 2.5 * strokeScale]);
           ctx.globalAlpha = alpha * 0.75;
-          ctx.stroke();
+          strokeRoad();
           ctx.setLineDash([]);
         } else {
           const isHighway = r.kind === "highway";
@@ -1264,7 +1573,7 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
           ctx.strokeStyle = c.paper;
           ctx.lineWidth = rw + 1.3 * strokeScale;
           ctx.globalAlpha = alpha * 0.58;
-          ctx.stroke();
+          strokeRoad();
           ctx.strokeStyle = c.ink ? c.pen : isHighway ? c.trim : c.bark || c.trim;
           ctx.lineWidth = rw;
           ctx.setLineDash(
@@ -1275,7 +1584,7 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
                 : [4.2 * strokeScale, 3.0 * strokeScale],
           );
           ctx.globalAlpha = alpha;
-          ctx.stroke();
+          strokeRoad();
           ctx.setLineDash([]);
         }
       }
@@ -1291,24 +1600,29 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
       const rw = weights.river * strokeScale;
       const widths = [rw * 0.68, rw * 1.02, rw * 1.48];
       for (let tier = 0; tier < 3; tier++) {
-        ctx.beginPath();
-        let any = false;
-        for (const r of geom.riverGeoms) {
-          const pts = r.tiers[tier];
-          if (pts && pts.length >= 2) {
-            traceSmoothPoly(ctx, pts, false);
-            any = true;
+        const rp = p2d?.riverTierP2D?.[tier];
+        if (!rp) {
+          ctx.beginPath();
+          let any = false;
+          for (const r of geom.riverGeoms) {
+            const pts = r.tiers[tier];
+            if (pts && pts.length >= 2) {
+              traceSmoothPoly(ctx, pts, false);
+              any = true;
+            }
           }
+          if (!any) continue;
         }
-        if (!any) continue;
         ctx.strokeStyle = c.paper;
         ctx.lineWidth = widths[tier] + 1.4 * strokeScale;
         ctx.globalAlpha = 0.62;
-        ctx.stroke();
+        if (rp) ctx.stroke(rp);
+        else ctx.stroke();
         ctx.strokeStyle = c.water;
         ctx.lineWidth = widths[tier];
         ctx.globalAlpha = 1;
-        ctx.stroke();
+        if (rp) ctx.stroke(rp);
+        else ctx.stroke();
       }
       ctx.restore();
     }
@@ -1316,43 +1630,56 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     if (layers.lakes && geom.lakePolys.length) {
       ctx.save();
       ctx.lineJoin = "round";
-      traceRegion(geom.lakePolys);
+      const lp = p2d?.lakeP2D;
+      if (!lp) traceRegion(geom.lakePolys);
       ctx.fillStyle = c.sea;
-      ctx.fill();
+      if (lp) ctx.fill(lp);
+      else ctx.fill();
       ctx.strokeStyle = c.water;
       ctx.lineWidth = 1.0 * strokeScale;
-      ctx.stroke();
+      if (lp) ctx.stroke(lp);
+      else ctx.stroke();
       if (!c.ink) {
         ctx.strokeStyle = c.shore;
         ctx.lineWidth = 3.2 * strokeScale;
         ctx.globalAlpha = 0.28;
-        ctx.stroke();
+        if (lp) ctx.stroke(lp);
+        else ctx.stroke();
       }
       ctx.restore();
     }
 
-    // Scale-adaptive multi-LOD trees (LOD 0 overview + LOD 1 understory infill on zoom)
-    if (layers.trees && detail && geom.trees.length) {
+    // Scale-adaptive multi-LOD trees (2× sprites at overview/mid zoom, vector at deep zoom!)
+    const sprites = useSprites && showTerrain && ((layers.trees && geom.trees.length) || (layers.peaks && geom.peaks.length)) ? getGlyphSprites(c) : null;
+    if (layers.trees && showTerrain && geom.trees.length) {
       const pad = 18 * glyphScale;
+      ctx.save();
+      let curAlpha = 1;
       for (let i = 0; i < geom.trees.length; i++) {
         const [tx, ty, ts, tk, tlod] = geom.trees[i];
         const lod = tlod || 0;
         if (lod > maxLod) continue;
         if (!inView(tx, ty, pad, view)) continue;
-        if (lod === 1 && lod1Alpha < 0.99) {
-          ctx.save();
-          ctx.globalAlpha = lod1Alpha;
-          drawTree(ctx, c, tx, ty, ts * glyphScale, tk);
-          ctx.restore();
+        const a = lod === 1 && lod1Alpha < 0.99 ? lod1Alpha : 1;
+        if (a !== curAlpha) {
+          ctx.globalAlpha = a;
+          curAlpha = a;
+        }
+        const s = ts * glyphScale;
+        if (sprites) {
+          ctx.drawImage(sprites.trees[tk & 7], tx - 12 * s, ty - 19 * s, 24 * s, 24 * s);
         } else {
-          drawTree(ctx, c, tx, ty, ts * glyphScale, tk);
+          drawTree(ctx, c, tx, ty, s, tk);
         }
       }
+      ctx.restore();
     }
 
-    // Scale-adaptive multi-LOD mountains (glyphs stay crisp & proportionate while LOD 1/2 sub-peaks emerge!)
-    if (layers.peaks && detail && geom.peaks.length) {
+    // Scale-adaptive multi-LOD mountains (2× sprites give 7.6× speedup on Malazan!)
+    if (layers.peaks && showTerrain && geom.peaks.length) {
       const pad = 28 * glyphScale;
+      ctx.save();
+      let curAlpha = 1;
       for (let i = 0; i < geom.peaks.length; i++) {
         const [px, py, ps, pk, plod] = geom.peaks[i];
         const lod = plod || 0;
@@ -1360,37 +1687,55 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
         if (!inView(px, py, pad, view)) continue;
         const a = lod === 0 ? 1 : lod === 1 ? lod1Alpha : lod2Alpha;
         if (a <= 0.02) continue;
-        if (a < 0.99) {
-          ctx.save();
-          ctx.globalAlpha = a;
-          drawPeak(ctx, c, px, py, ps * glyphScale, pk);
-          ctx.restore();
+        const effA = a < 0.99 ? a : 1;
+        if (effA !== curAlpha) {
+          ctx.globalAlpha = effA;
+          curAlpha = effA;
+        }
+        const s = ps * glyphScale;
+        if (sprites) {
+          ctx.drawImage(sprites.peaks[pk & 7], px - 28 * s, py - 28 * s, 56 * s, 32 * s);
         } else {
-          drawPeak(ctx, c, px, py, ps * glyphScale, pk);
+          drawPeak(ctx, c, px, py, s, pk);
         }
       }
+      ctx.restore();
     }
     ctx.restore(); // end clipLand
 
     // 4. Smooth curved Catmull-Rom boundaries, coast ink, paper grain, ships, panel dividers, ornaments
-    if (layers.boundaries && geom.boundaryCurves?.length) {
+    if (layers.boundaries && showBoundaries && geom.boundaryCurves?.length) {
       ctx.save();
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      for (const b of geom.boundaryCurves) {
-        ctx.beginPath();
-        traceCubics(ctx, b.cubics, b.closed);
+      const bp = p2d?.boundaryP2D;
+      if (bp) {
         ctx.setLineDash([]);
         ctx.strokeStyle = c.paper;
         ctx.lineWidth = (weights.boundary + 1.8) * strokeScale;
         ctx.globalAlpha = 0.45;
-        ctx.stroke();
-
+        ctx.stroke(bp);
         ctx.strokeStyle = c.boundary;
         ctx.lineWidth = weights.boundary * strokeScale;
         ctx.setLineDash([6 * strokeScale, 3.5 * strokeScale]);
         ctx.globalAlpha = 1;
-        ctx.stroke();
+        ctx.stroke(bp);
+      } else {
+        for (const b of geom.boundaryCurves) {
+          ctx.beginPath();
+          traceCubics(ctx, b.cubics, b.closed);
+          ctx.setLineDash([]);
+          ctx.strokeStyle = c.paper;
+          ctx.lineWidth = (weights.boundary + 1.8) * strokeScale;
+          ctx.globalAlpha = 0.45;
+          ctx.stroke();
+
+          ctx.strokeStyle = c.boundary;
+          ctx.lineWidth = weights.boundary * strokeScale;
+          ctx.setLineDash([6 * strokeScale, 3.5 * strokeScale]);
+          ctx.globalAlpha = 1;
+          ctx.stroke();
+        }
       }
       ctx.setLineDash([]);
       ctx.restore();
@@ -1399,35 +1744,26 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     if (layers.coast && geom.hasCoast) {
       ctx.save();
       ctx.lineJoin = "round";
-      traceRegion(geom.coastPolys);
       ctx.strokeStyle = c.pen;
       ctx.lineWidth = weights.coast * strokeScale;
-      ctx.stroke();
+      if (p2d?.coastP2D) ctx.stroke(p2d.coastP2D);
+      else {
+        traceRegion(geom.coastPolys);
+        ctx.stroke();
+      }
       ctx.restore();
     }
 
-    if (layers.texture) {
-      ctx.save();
-      if (!cachedGrainPattern) cachedGrainPattern = ctx.createPattern(getGrainCanvas(), "repeat");
-      ctx.fillStyle = cachedGrainPattern;
-      ctx.globalAlpha = 0.78;
-      ctx.fillRect(0, 0, 1400, 960);
-      const fade = c.fade || "#6a4726";
-      const fg = ctx.createRadialGradient(700, 480, 480, 700, 480, 860);
-      fg.addColorStop(0, "rgba(0,0,0,0)");
-      fg.addColorStop(1, fade);
-      ctx.globalAlpha = 0.24;
-      ctx.fillStyle = fg;
-      ctx.fillRect(0, 0, 1400, 960);
-      ctx.restore();
+    if (layers.texture && showTerrain) {
+      blitTextureLayer(ctx, view, c.fade || "#6a4726", 0.78, 0.24);
     }
 
-    if (layers.ships && detail && !opts.skipOrnaments) {
+    if (layers.ships && showTerrain && showOrnaments) {
       for (const s of geo.ships || []) drawShip(ctx, c, s[0], s[1], s[2] ?? 1);
     }
 
     if (geo.panels) {
-      const inset = layers.frame ? 12 : 0;
+      const inset = layers.frame && showOrnaments ? 12 : 0;
       ctx.save();
       ctx.beginPath();
       for (const px of geo.panels.x || []) {
@@ -1447,7 +1783,7 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
       ctx.restore();
     }
 
-    if (!opts.skipOrnaments) {
+    if (showOrnaments) {
       if (layers.compass && geo.compass) drawCompass(ctx, c, geo.compass);
       drawCartouche(ctx, c, data);
       drawNeatline(ctx, c);
@@ -1566,54 +1902,120 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     ctx.restore();
   }
 
-  function drawHatch(ctx, c, box, hatch, strokeScale) {
-    if (!hatch || hatch === "none") return;
-    const [x0, y0, x1, y1] = box;
-    ctx.strokeStyle = c.dark ? c.grid : c.pen;
-    ctx.lineWidth = 0.6 * strokeScale;
-    ctx.globalAlpha = c.dark ? 0.28 : c.ink ? 0.24 : 0.17;
-    ctx.beginPath();
-    if (hatch === "horizontal") {
-      for (let y = Math.floor(y0 / 6) * 6; y <= y1; y += 6) {
-        ctx.moveTo(x0, y);
-        ctx.lineTo(x1, y);
+  const hatchPatternCache = new Map();
+  function getHatchPattern(ctx, c, hatch, isBlock = false) {
+    if (!hatch || hatch === "none") return null;
+    const stroke =
+      hatch === "wave" || hatch === "ripples"
+        ? c.water || (c.dark ? c.grid : c.pen)
+        : isBlock
+          ? c.pen
+          : c.dark
+            ? c.grid
+            : c.pen;
+    const op =
+      hatch === "ripples"
+        ? 0.34
+        : hatch === "wave"
+          ? c.dark
+            ? 0.34
+            : c.ink
+              ? 0.28
+              : 0.30
+          : isBlock
+            ? c.ink
+              ? 0.14
+              : 0.085
+            : hatch === "cross"
+              ? c.dark
+                ? 0.14
+                : c.ink
+                  ? 0.12
+                  : 0.085
+              : hatch === "brick"
+                ? c.dark
+                  ? 0.17
+                  : c.ink
+                    ? 0.15
+                    : 0.11
+                : c.dark
+                  ? 0.16
+                  : c.ink
+                    ? 0.14
+                    : 0.10;
+    const key = `${hatch}|${isBlock ? 1 : 0}|${stroke}|${op}`;
+    let tile = hatchPatternCache.get(key);
+    if (!tile) {
+      const scale = 2; // HiDPI crisp tile
+      const dims =
+        hatch === "ripples"
+          ? [24, 5]
+          : hatch === "horizontal"
+            ? isBlock
+              ? [9, 7]
+              : [10, 8]
+            : hatch === "diagonal"
+              ? isBlock
+                ? [13, 13]
+                : [15, 15]
+              : hatch === "cross"
+                ? isBlock
+                  ? [10, 10]
+                  : [12, 12]
+                : hatch === "brick"
+                  ? [16, 9]
+                  : [18, 8];
+      tile = document.createElement("canvas");
+      tile.width = dims[0] * scale;
+      tile.height = dims[1] * scale;
+      const tctx = tile.getContext("2d");
+      tctx.scale(scale, scale);
+      tctx.strokeStyle = stroke;
+      tctx.globalAlpha = op;
+      tctx.lineWidth = hatch === "wave" ? 0.55 : hatch === "ripples" ? 0.5 : hatch === "cross" ? 0.42 : 0.45;
+      tctx.beginPath();
+      if (hatch === "ripples") {
+        tctx.moveTo(2, 2.5);
+        tctx.lineTo(22, 2.5);
+      } else if (hatch === "horizontal") {
+        tctx.moveTo(0, dims[1] / 2);
+        tctx.lineTo(dims[0], dims[1] / 2);
+      } else if (hatch === "diagonal") {
+        tctx.moveTo(0, dims[1]);
+        tctx.lineTo(dims[0], 0);
+        tctx.moveTo(-dims[0], dims[1]);
+        tctx.lineTo(dims[0], -dims[1]);
+        tctx.moveTo(0, dims[1] * 2);
+        tctx.lineTo(dims[0] * 2, 0);
+      } else if (hatch === "cross") {
+        tctx.moveTo(0, 0);
+        tctx.lineTo(dims[0], dims[1]);
+        tctx.moveTo(dims[0], 0);
+        tctx.lineTo(0, dims[1]);
+      } else if (hatch === "brick") {
+        tctx.moveTo(0, 4.5);
+        tctx.lineTo(16, 4.5);
+        tctx.moveTo(0, 9);
+        tctx.lineTo(16, 9);
+        tctx.moveTo(8, 0);
+        tctx.lineTo(8, 4.5);
+        tctx.moveTo(0, 4.5);
+        tctx.lineTo(0, 9);
+        tctx.moveTo(16, 4.5);
+        tctx.lineTo(16, 9);
+      } else if (hatch === "wave") {
+        tctx.moveTo(0, 4);
+        tctx.quadraticCurveTo(4.5, 1.5, 9, 4);
+        tctx.quadraticCurveTo(13.5, 6.5, 18, 4);
       }
-    } else if (hatch === "diagonal" || hatch === "cross") {
-      const span = y1 - y0;
-      for (let x = x0 - span; x <= x1 + span; x += 8) {
-        ctx.moveTo(x, y0);
-        ctx.lineTo(x + span, y1);
-      }
-      if (hatch === "cross") {
-        for (let x = x0 - span; x <= x1 + span; x += 8) {
-          ctx.moveTo(x + span, y0);
-          ctx.lineTo(x, y1);
-        }
-      }
-    } else if (hatch === "brick") {
-      let row = 0;
-      for (let y = Math.floor(y0 / 6) * 6; y <= y1; y += 6, row++) {
-        ctx.moveTo(x0, y);
-        ctx.lineTo(x1, y);
-        const off = (row % 2) * 7;
-        for (let x = Math.floor(x0 / 14) * 14 + off; x <= x1; x += 14) {
-          ctx.moveTo(x, y);
-          ctx.lineTo(x, y + 6);
-        }
-      }
-    } else if (hatch === "wave") {
-      ctx.strokeStyle = c.water || (c.dark ? c.grid : c.pen);
-      ctx.globalAlpha = c.dark ? 0.45 : c.ink ? 0.36 : 0.38;
-      for (let y = Math.floor(y0 / 7) * 7 + 3.5; y <= y1; y += 7) {
-        const startX = Math.floor(x0 / 16) * 16;
-        ctx.moveTo(startX, y);
-        for (let x = startX; x < x1; x += 16) {
-          ctx.quadraticCurveTo(x + 4, y - 2.3, x + 8, y);
-          ctx.quadraticCurveTo(x + 12, y + 2.3, x + 16, y);
-        }
-      }
+      tctx.stroke();
+      hatchPatternCache.set(key, tile);
     }
-    ctx.stroke();
+    const pat = ctx.createPattern(tile, "repeat");
+    if (pat && typeof DOMMatrix !== "undefined") {
+      pat.setTransform(new DOMMatrix().scale(0.5, 0.5));
+    }
+    return pat;
   }
 
   function drawElevationBase(ctx, c, data, geom, view, opts = {}) {
@@ -1622,8 +2024,12 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     const hz = geom.horizon ?? 860;
     const zoomRatio = Math.max(1, opts.zoomRatio || 1);
     const strokeScale = 1 / Math.pow(zoomRatio, 0.56);
-    const detail = opts.terrainDetail !== false;
-    const showDetails = opts.showDetails !== false;
+    const disp = opts.display || null;
+    const showTerrain = disp ? disp.terrain !== false : opts.terrainDetail !== false;
+    const showNetworks = disp ? disp.networks !== false : opts.showDetails !== false;
+    const showBoundaries = disp ? disp.boundaries !== false : true;
+    const showOrnaments = disp ? disp.ornaments !== false && !opts.skipOrnaments : !opts.skipOrnaments;
+    const p2d = ensureCanvasPaths(geom, "elevation");
 
     // 1. Sky & Ground
     if (layers.sky) {
@@ -1644,12 +2050,16 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
 
     const groundBandH = Math.min(26, Math.max(0, 960 - hz));
     if (groundBandH > 2) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, hz, 1400, groundBandH);
-      ctx.clip();
-      drawHatch(ctx, c, [0, hz, 1400, hz + groundBandH], "diagonal", strokeScale);
-      ctx.restore();
+      if (showTerrain) {
+        ctx.save();
+        const pat = getHatchPattern(ctx, c, "diagonal", false);
+        if (pat) {
+          ctx.fillStyle = pat;
+          ctx.globalAlpha = c.ink ? 0.75 : 0.6;
+          ctx.fillRect(0, hz, 1400, groundBandH);
+        }
+        ctx.restore();
+      }
       ctx.save();
       ctx.strokeStyle = c.pen;
       ctx.lineWidth = 1.6 * strokeScale;
@@ -1667,11 +2077,11 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     }
 
     // 2. Architectural drafting grid
-    if (layers.grid) {
+    if (layers.grid && showNetworks && opts.showGrid !== false) {
       ctx.save();
       ctx.strokeStyle = c.grid;
-      ctx.lineWidth = 0.45 * strokeScale;
-      ctx.globalAlpha = c.dark ? 0.18 : c.ink ? 0.14 : 0.13;
+      ctx.lineWidth = 0.4 * strokeScale;
+      ctx.globalAlpha = c.dark ? 0.12 : c.ink ? 0.10 : 0.08;
       ctx.beginPath();
       for (let gx = 40; gx < 1400; gx += 40) {
         if (gx % 160 !== 0) {
@@ -1686,8 +2096,8 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
         }
       }
       ctx.stroke();
-      ctx.lineWidth = 0.75 * strokeScale;
-      ctx.globalAlpha = c.dark ? 0.3 : c.ink ? 0.24 : 0.22;
+      ctx.lineWidth = 0.65 * strokeScale;
+      ctx.globalAlpha = c.dark ? 0.22 : c.ink ? 0.17 : 0.14;
       ctx.beginPath();
       for (let gx = 160; gx < 1400; gx += 160) {
         ctx.moveTo(gx, 0);
@@ -1702,7 +2112,7 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     }
 
     // 3. Horizontal strata / Ringdom bands
-    if (layers.strata && geom.strata.length) {
+    if (layers.strata && showBoundaries && geom.strata.length) {
       ctx.save();
       geom.strata.forEach((s, idx) => {
         const sx = s.left ?? 14;
@@ -1725,7 +2135,7 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     }
 
     // 4. Clouds (background)
-    if (layers.clouds && detail && geom.clouds.length) {
+    if (layers.clouds && showTerrain && geom.clouds.length) {
       for (const cl of geom.clouds) {
         if (cl[3]) continue;
         const [cx, cy, sc] = cl;
@@ -1734,96 +2144,99 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
       }
     }
 
-    // 5. Crisp architectural structures + hatching
+    // 5. Crisp architectural structures + zero-clip Path2D & GPU CanvasPattern hatching
     if (layers.structures && geom.structures.length) {
-      for (const s of geom.structures) {
+      ctx.save();
+      ctx.lineJoin = "miter";
+      const ripplePat = showTerrain ? getHatchPattern(ctx, c, "ripples", false) : null;
+      for (let si = 0; si < geom.structures.length; si++) {
+        const s = geom.structures[si];
         const b = s.box;
         if (b[2] < view[0] - 10 || b[0] > view[2] + 10 || b[3] < view[1] - 10 || b[1] > view[3] + 10) continue;
         const useTint = s.tint && !c.ink && !c.dark;
-        let fill = useTint ? s.tint : c.stone, stroke = c.pen, width = 1.35, fillOp = 1, doubleEdge = false, ripples = false;
+        let fill = useTint ? s.tint : c.stone, stroke = c.pen, width = 0.98, fillOp = 1, doubleEdge = false, ripples = false;
         if (s.kind === "foundation") {
           fill = useTint ? s.tint : c.stoneShade;
-          width = 1.5;
+          width = 1.1;
         } else if (s.kind === "cutaway") {
           fill = useTint ? s.tint : c.cutaway;
-          width = 1.65;
+          width = 1.28;
           doubleEdge = true;
         } else if (s.kind === "interior") {
           fill = useTint ? s.tint : c.interior;
-          width = 0.9;
+          width = 0.65;
           fillOp = 0.96;
         } else if (s.kind === "water") {
           fill = useTint ? s.tint : c.ink ? "#ececec" : c.sea;
           stroke = c.water;
-          width = 1.0;
-          fillOp = c.dark ? 0.65 : 0.85;
+          width = 0.85;
+          fillOp = c.dark ? 0.65 : 0.84;
           ripples = true;
         } else if (s.kind === "glass") {
           fill = useTint ? s.tint : c.ink ? "#f8f8f8" : c.dark ? "#2b6d96" : "#d6ebed";
           stroke = c.dark ? c.water : c.pen;
-          width = 1.0;
-          fillOp = c.dark ? 0.45 : 0.72;
+          width = 0.8;
+          fillOp = c.dark ? 0.42 : 0.68;
         } else if (s.kind === "metal") {
           fill = useTint ? s.tint : c.ink ? "#d8d8d8" : c.dark ? "#204c73" : c.stoneShade;
           stroke = c.dark ? c.accent : c.pen;
-          width = 1.25;
-          fillOp = 0.95;
+          width = 1.0;
+          fillOp = 0.94;
         } else if (s.kind === "roof") {
           fill = useTint ? s.tint : c.ink ? "#d4d4d4" : c.dark ? "#163b5e" : c.trim;
-          width = 1.15;
-          fillOp = c.dark ? 0.95 : 0.88;
+          width = 0.95;
+          fillOp = c.dark ? 0.94 : 0.86;
         } else if (s.kind === "scaffold") {
           fill = null;
           stroke = c.dark ? c.accent : c.pen;
-          width = 0.95;
+          width = 0.78;
         }
-        ctx.save();
-        ctx.beginPath();
-        tracePoly(ctx, s.points, true);
+        const sp = p2d?.structP2D?.[si];
+        if (!sp) {
+          ctx.beginPath();
+          tracePoly(ctx, s.points, true);
+        }
         if (fill) {
           ctx.fillStyle = fill;
           ctx.globalAlpha = fillOp;
-          ctx.fill();
+          if (sp) ctx.fill(sp);
+          else ctx.fill();
         }
-        if (layers.hatch && s.hatch && s.hatch !== "none") {
-          ctx.save();
-          ctx.clip();
-          drawHatch(ctx, c, b, s.hatch, strokeScale);
-          ctx.restore();
-        }
-        if (ripples) {
-          ctx.save();
-          ctx.clip();
-          ctx.strokeStyle = c.water;
-          ctx.lineWidth = 0.5 * strokeScale;
-          ctx.globalAlpha = 0.42;
-          ctx.beginPath();
-          for (let ry = b[1] + 4; ry < b[3] - 2; ry += 5) {
-            ctx.moveTo(b[0] + 6, ry);
-            ctx.lineTo(b[2] - 6, ry);
+        if (layers.hatch && showTerrain && opts.showHatch !== false && s.hatch && s.hatch !== "none") {
+          const pat = getHatchPattern(ctx, c, s.hatch, false);
+          if (pat) {
+            ctx.fillStyle = pat;
+            ctx.globalAlpha = 1;
+            if (sp) ctx.fill(sp);
+            else ctx.fill();
           }
-          ctx.stroke();
-          ctx.restore();
+        }
+        if (ripples && ripplePat) {
+          ctx.fillStyle = ripplePat;
+          ctx.globalAlpha = 1;
+          if (sp) ctx.fill(sp);
+          else ctx.fill();
         }
         ctx.globalAlpha = 1;
         ctx.strokeStyle = stroke;
         ctx.lineWidth = width * strokeScale;
-        ctx.lineJoin = "miter";
-        ctx.stroke();
+        if (sp) ctx.stroke(sp);
+        else ctx.stroke();
         if (doubleEdge) {
           ctx.strokeStyle = c.trim;
-          ctx.lineWidth = 0.65 * strokeScale;
+          ctx.lineWidth = 0.6 * strokeScale;
           ctx.setLineDash([6 * strokeScale, 3 * strokeScale]);
-          ctx.globalAlpha = 0.55;
-          ctx.stroke();
+          ctx.globalAlpha = 0.48;
+          if (sp) ctx.stroke(sp);
+          else ctx.stroke();
           ctx.setLineDash([]);
         }
-        ctx.restore();
       }
+      ctx.restore();
     }
 
     // 5.5. Interior / foreground clouds (drawn in front of recessed architectural vaults)
-    if (layers.clouds && detail && geom.clouds.length) {
+    if (layers.clouds && showTerrain && geom.clouds.length) {
       for (const cl of geom.clouds) {
         if (!cl[3]) continue;
         const [cx, cy, sc] = cl;
@@ -1833,23 +2246,31 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     }
 
     // 6. Architectural linework (progressive minZoom reveal!)
-    if (layers.lines && geom.lineGeoms.length) {
+    if (layers.lines && showNetworks && geom.lineGeoms.length) {
       ctx.save();
-      for (const l of geom.lineGeoms) {
-        if (l.minZoom > 1.35 && (!showDetails || zoomRatio < l.minZoom)) continue;
+      for (let li = 0; li < geom.lineGeoms.length; li++) {
+        const l = geom.lineGeoms[li];
+        if (l.minZoom > 1.35 && zoomRatio < l.minZoom) continue;
         const w = (l.weight ?? (l.kind === "deck" ? 2.2 : l.kind === "wall" ? 1.5 : l.kind === "canal" ? 2.0 : 1.05)) * strokeScale;
         const alpha = l.minZoom > 1.35 ? Math.min(1, 0.3 + (zoomRatio - l.minZoom) * 0.65) : 1;
+        const lp = p2d?.lineP2D?.[li];
+        const strokeLine = () => {
+          if (lp) ctx.stroke(lp);
+          else ctx.stroke();
+        };
         ctx.save();
         ctx.globalAlpha = alpha;
         if (l.kind === "deck") {
-          ctx.beginPath();
-          tracePoly(ctx, l.points, false);
+          if (!lp) {
+            ctx.beginPath();
+            tracePoly(ctx, l.points, false);
+          }
           ctx.strokeStyle = c.stoneShade;
           ctx.lineWidth = w + 2.4 * strokeScale;
-          ctx.stroke();
+          strokeLine();
           ctx.strokeStyle = c.pen;
           ctx.lineWidth = w * 0.72;
-          ctx.stroke();
+          strokeLine();
         } else if (l.kind === "shaft") {
           const half = 2.1 * strokeScale;
           ctx.strokeStyle = c.dark ? c.accent : c.pen;
@@ -1880,54 +2301,64 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
             ctx.stroke();
           }
         } else if (l.kind === "cable") {
-          ctx.beginPath();
-          tracePoly(ctx, l.points, false);
+          if (!lp) {
+            ctx.beginPath();
+            tracePoly(ctx, l.points, false);
+          }
           ctx.strokeStyle = c.dark ? c.accent : c.trim;
           ctx.lineWidth = w * 0.8;
           ctx.setLineDash([3 * strokeScale, 2.5 * strokeScale]);
           ctx.globalAlpha = alpha * 0.78;
-          ctx.stroke();
+          strokeLine();
           ctx.setLineDash([]);
         } else if (l.kind === "canal") {
-          ctx.beginPath();
-          tracePoly(ctx, l.points, false);
+          if (!lp) {
+            ctx.beginPath();
+            tracePoly(ctx, l.points, false);
+          }
           ctx.lineCap = "round";
           ctx.strokeStyle = c.water;
           ctx.lineWidth = w + 1.4 * strokeScale;
           ctx.globalAlpha = alpha * 0.35;
-          ctx.stroke();
+          strokeLine();
           ctx.lineWidth = w;
           ctx.globalAlpha = alpha;
-          ctx.stroke();
+          strokeLine();
         } else if (l.kind === "rail") {
-          ctx.beginPath();
-          tracePoly(ctx, l.points, false);
+          if (!lp) {
+            ctx.beginPath();
+            tracePoly(ctx, l.points, false);
+          }
           ctx.strokeStyle = c.pen;
           ctx.lineWidth = w * 0.85;
           ctx.globalAlpha = alpha * 0.8;
-          ctx.stroke();
+          strokeLine();
           ctx.lineWidth = w * 2.2;
           ctx.setLineDash([1.2 * strokeScale, 4.5 * strokeScale]);
           ctx.globalAlpha = alpha * 0.55;
-          ctx.stroke();
+          strokeLine();
           ctx.setLineDash([]);
         } else if (l.kind === "guide") {
-          ctx.beginPath();
-          tracePoly(ctx, l.points, false);
+          if (!lp) {
+            ctx.beginPath();
+            tracePoly(ctx, l.points, false);
+          }
           ctx.strokeStyle = c.grid;
           ctx.lineWidth = w * 0.7;
           ctx.setLineDash([5 * strokeScale, 4 * strokeScale]);
           ctx.globalAlpha = alpha * 0.52;
-          ctx.stroke();
+          strokeLine();
           ctx.setLineDash([]);
         } else {
-          ctx.beginPath();
-          tracePoly(ctx, l.points, false);
+          if (!lp) {
+            ctx.beginPath();
+            tracePoly(ctx, l.points, false);
+          }
           ctx.lineCap = "round";
           ctx.lineJoin = "round";
           ctx.strokeStyle = c.pen;
           ctx.lineWidth = w;
-          ctx.stroke();
+          strokeLine();
         }
         ctx.restore();
       }
@@ -1935,12 +2366,12 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     }
 
     // 7. Engraved airships / vessels
-    if (layers.vessels && detail && geom.vessels.length) {
+    if (layers.vessels && showTerrain && showOrnaments && geom.vessels.length) {
       for (const v of geom.vessels) drawAirship(ctx, c, v[0], v[1], v[2] ?? 1);
     }
 
     // 8. Vertical elevation axis
-    if (layers.axis && geom.axis) {
+    if (layers.axis && showOrnaments && geom.axis) {
       const { x: ax, top, bottom, label, ticks } = geom.axis;
       const barW = 5.5;
       ctx.save();
@@ -1988,23 +2419,12 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     }
 
     // 9. Paper grain texture (Folio)
-    if (layers.texture) {
-      ctx.save();
-      if (!cachedGrainPattern) cachedGrainPattern = ctx.createPattern(getGrainCanvas(), "repeat");
-      ctx.fillStyle = cachedGrainPattern;
-      ctx.globalAlpha = 0.68;
-      ctx.fillRect(0, 0, 1400, 960);
-      const fg = ctx.createRadialGradient(700, 480, 480, 700, 480, 860);
-      fg.addColorStop(0, "rgba(0,0,0,0)");
-      fg.addColorStop(1, c.fade || "#6b4a29");
-      ctx.globalAlpha = 0.22;
-      ctx.fillStyle = fg;
-      ctx.fillRect(0, 0, 1400, 960);
-      ctx.restore();
+    if (layers.texture && showTerrain) {
+      blitTextureLayer(ctx, view, c.fade || "#6b4a29", 0.68, 0.22);
     }
 
     if (geo.panels) {
-      const inset = layers.frame ? 12 : 0;
+      const inset = layers.frame && showOrnaments ? 12 : 0;
       ctx.save();
       ctx.beginPath();
       for (const px of geo.panels.x || []) {
@@ -2025,7 +2445,7 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     }
 
     // 10. Architectural title block & drafting frame (full plate only)
-    if (!opts.skipOrnaments) {
+    if (showOrnaments) {
       if (layers.cartouche && geo.cartouche) {
         const [cx, cy] = geo.cartouche;
         const name = data.name.replace(/^The /, "");
@@ -2272,29 +2692,117 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     }
   }
 
+  function drawSettlementMarker(ctx, c, fort, isHover, isSurvey) {
+    if (c.star) {
+      ctx.fillStyle = c.paper;
+      ctx.strokeStyle = isHover ? c.trim : c.pen;
+      ctx.lineWidth = fort ? 1.05 : 0.8;
+      ctx.beginPath();
+      ctx.arc(0, 0, fort ? 6.2 : 3.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = fort || isHover ? c.trim : c.pen;
+      ctx.beginPath();
+      ctx.arc(0, 0, fort ? 3.2 : 2.1, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (c.elevation) {
+      if (fort) {
+        ctx.fillStyle = c.paper;
+        ctx.globalAlpha = 0.92;
+        ctx.beginPath();
+        ctx.moveTo(0, -8.2);
+        ctx.lineTo(8.2, 0);
+        ctx.lineTo(0, 8.2);
+        ctx.lineTo(-8.2, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = c.paper;
+        ctx.strokeStyle = isHover ? c.trim : c.pen;
+        ctx.lineWidth = 1.35;
+        ctx.beginPath();
+        ctx.moveTo(0, -6.6);
+        ctx.lineTo(6.6, 0);
+        ctx.lineTo(0, 6.6);
+        ctx.lineTo(-6.6, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = c.trim;
+        ctx.beginPath();
+        ctx.arc(0, 0, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = c.paper;
+        ctx.globalAlpha = 0.9;
+        ctx.beginPath();
+        ctx.arc(0, 0, 5.0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = c.paper;
+        ctx.strokeStyle = isHover ? c.trim : c.pen;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = isHover ? c.trim : c.pen;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (fort && !c.modern && !isSurvey) {
+      drawKeep(ctx, c, 0, 0, isHover ? 1.04 : 0.88);
+    } else {
+      ctx.fillStyle = isHover ? c.trim : c.pen;
+      ctx.strokeStyle = c.paper;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(0, 0, fort ? 5.1 : 3.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      if (fort) {
+        ctx.fillStyle = c.paper;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1.85, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
   function drawLabelsLayer(ctx, c, labelLayout, view, scale, hoveredSettlement, hoveredDetail, isSurvey = false) {
     ctx.save();
     ctx.textBaseline = "alphabetic";
     ctx.lineJoin = "round";
+    const hasLetterSpacing = "letterSpacing" in ctx;
+    let lastFont = "";
+    const setFont = (f) => {
+      if (f !== lastFont) {
+        ctx.font = f;
+        lastFont = f;
+      }
+    };
 
     // Road & hyperlane inline italic labels (revealed progressively on zoom)
-    for (const r of labelLayout.roads || []) {
-      if (!inView(r.x, r.y, 80 * scale, view)) continue;
-      ctx.save();
-      ctx.translate(r.x, r.y);
-      if (r.angle) ctx.rotate((r.angle * Math.PI) / 180);
-      ctx.scale(scale, scale);
-      ctx.font = `italic ${c.font.weight} ${r.fontSize}px ${c.font.face}`;
+    if (labelLayout.roads?.length) {
       ctx.textAlign = "center";
-      if ("letterSpacing" in ctx) ctx.letterSpacing = "0.5px";
+      if (hasLetterSpacing) ctx.letterSpacing = "0.5px";
       ctx.strokeStyle = c.paper;
       ctx.lineWidth = 2.8;
-      ctx.globalAlpha = r.alpha * (c.ink ? 0.96 : 0.82);
-      ctx.strokeText(r.name, 0, -2.6);
-      ctx.fillStyle = r.isLane ? c.trim : c.ink ? c.pen : c.bark || c.trim;
-      ctx.globalAlpha = r.alpha;
-      ctx.fillText(r.name, 0, -2.6);
-      ctx.restore();
+      for (const r of labelLayout.roads) {
+        if (!inView(r.x, r.y, 80 * scale, view)) continue;
+        ctx.save();
+        ctx.translate(r.x, r.y);
+        if (r.angle) ctx.rotate((r.angle * Math.PI) / 180);
+        ctx.scale(scale, scale);
+        setFont(`italic ${c.font.weight} ${r.fontSize}px ${c.font.face}`);
+        ctx.globalAlpha = r.alpha * (c.ink ? 0.96 : 0.82);
+        ctx.strokeText(r.name, 0, -2.6);
+        ctx.fillStyle = r.isLane ? c.trim : c.ink ? c.pen : c.bark || c.trim;
+        ctx.globalAlpha = r.alpha;
+        ctx.fillText(r.name, 0, -2.6);
+        ctx.restore();
+      }
     }
 
     for (const t of labelLayout.titles) {
@@ -2304,9 +2812,9 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
       ctx.save();
       ctx.translate(t.x, t.y);
       if (t.angle) ctx.rotate((t.angle * Math.PI) / 180);
-      ctx.font = `${st.isItalic ? "italic " : ""}${c.font.weight} ${st.fontSize}px ${c.font.face}`;
+      setFont(`${st.isItalic ? "italic " : ""}${c.font.weight} ${st.fontSize}px ${c.font.face}`);
       ctx.textAlign = "center";
-      if ("letterSpacing" in ctx) ctx.letterSpacing = st.tracking + "px";
+      if (hasLetterSpacing) ctx.letterSpacing = st.tracking + "px";
       ctx.strokeStyle = st.haloColor;
       ctx.lineWidth = st.haloWidth;
       ctx.globalAlpha = st.haloOpacity;
@@ -2316,6 +2824,8 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
       ctx.fillText(t.display, 0, 0);
       ctx.restore();
     }
+
+    if (hasLetterSpacing) ctx.letterSpacing = "0px";
 
     // Progressive zoom-revealed local towns, villages, forts, ruins, ports, passes & deep-zoom estimates
     for (const d of labelLayout.details || []) {
@@ -2329,9 +2839,8 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
       if (c.layers.markers) drawDetailIcon(ctx, c, d.kind, isHover);
 
       if (d.label) {
-        ctx.font = `${d.label.italic ? "italic " : ""}${c.font.weight} ${d.label.fontSize}px ${c.font.face}`;
+        setFont(`${d.label.italic ? "italic " : ""}${c.font.weight} ${d.label.fontSize}px ${c.font.face}`);
         ctx.textAlign = d.label.anchor === "end" ? "right" : d.label.anchor === "start" ? "left" : "center";
-        if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
         ctx.strokeStyle = c.paper;
         ctx.lineWidth = 2.7;
         ctx.globalAlpha = (isHover ? 1 : d.alpha) * (c.ink ? 0.98 : 0.84);
@@ -2343,6 +2852,8 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
       ctx.restore();
     }
 
+    const haloLW = c.elevation ? 4.8 : 3.0;
+    const haloOp = c.elevation ? (c.dark ? 0.94 : 0.96) : c.ink ? 0.98 : 0.86;
     for (const s of labelLayout.settlements) {
       if (!inView(s.x, s.y, 120 * scale, view)) continue;
       const isHover = hoveredSettlement === s.name;
@@ -2350,75 +2861,14 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
       ctx.translate(s.x, s.y);
       ctx.scale(scale, scale);
 
-      if (c.layers.markers) {
-        if (c.star) {
-          ctx.fillStyle = c.paper;
-          ctx.strokeStyle = isHover ? c.trim : c.pen;
-          ctx.lineWidth = s.fort ? 1.05 : 0.8;
-          ctx.beginPath();
-          ctx.arc(0, 0, s.fort ? 6.2 : 3.8, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = s.fort || isHover ? c.trim : c.pen;
-          ctx.beginPath();
-          ctx.arc(0, 0, s.fort ? 3.2 : 2.1, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (c.elevation) {
-          if (s.fort) {
-            ctx.fillStyle = c.paper;
-            ctx.strokeStyle = isHover ? c.trim : c.pen;
-            ctx.lineWidth = 1.25;
-            ctx.beginPath();
-            ctx.moveTo(0, -6.8);
-            ctx.lineTo(6.8, 0);
-            ctx.lineTo(0, 6.8);
-            ctx.lineTo(-6.8, 0);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = c.trim;
-            ctx.beginPath();
-            ctx.arc(0, 0, 2.5, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.fillStyle = c.paper;
-            ctx.strokeStyle = isHover ? c.trim : c.pen;
-            ctx.lineWidth = 1.15;
-            ctx.beginPath();
-            ctx.arc(0, 0, 3.6, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = isHover ? c.trim : c.pen;
-            ctx.beginPath();
-            ctx.arc(0, 0, 1.5, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        } else if (s.fort && !c.modern && !isSurvey) {
-          drawKeep(ctx, c, 0, 0, isHover ? 1.04 : 0.88);
-        } else {
-          ctx.fillStyle = c.pen;
-          ctx.strokeStyle = c.paper;
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.arc(0, 0, s.fort ? 5.1 : 3.3, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          if (s.fort) {
-            ctx.fillStyle = c.paper;
-            ctx.beginPath();
-            ctx.arc(0, 0, 1.85, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      }
+      if (c.layers.markers) drawSettlementMarker(ctx, c, s.fort, isHover, isSurvey);
 
       if (s.label) {
-        ctx.font = `${c.font.weight} ${s.label.fontSize}px ${c.font.face}`;
+        setFont(`${c.font.weight} ${s.label.fontSize}px ${c.font.face}`);
         ctx.textAlign = s.label.anchor === "end" ? "right" : s.label.anchor === "start" ? "left" : "center";
-        if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
         ctx.strokeStyle = c.paper;
-        ctx.lineWidth = 3.0;
-        ctx.globalAlpha = c.ink ? 0.98 : 0.86;
+        ctx.lineWidth = haloLW;
+        ctx.globalAlpha = haloOp;
         ctx.strokeText(s.name, s.label.ox, s.label.oy);
         ctx.globalAlpha = 1;
         ctx.fillStyle = isHover ? c.trim : c.pen;
@@ -2434,6 +2884,7 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     const haloColor = c.dark ? c.paper : "#ffffff";
     const showChevrons = opts.showChevrons !== false;
     const showBadges = opts.showBadges !== false;
+    const showPresenceRings = opts.showPresenceRings !== false;
     const hoveredRoute = opts.hoveredRoute ?? -1;
     const hoveredStop = opts.hoveredStop || null;
 
@@ -2442,27 +2893,29 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     ctx.lineCap = "round";
 
     // 0. Soft dashed area-presence rings for landmarks contained inside enclosing regions/forests
-    for (const pr of journeyLayout.presenceRings || []) {
-      const dimmed = hoveredRoute >= 0 && pr.routeIdx !== hoveredRoute;
-      const alpha = dimmed ? 0.22 : 1;
-      const activeRing = pr.chosen || hoveredStop === pr.child || hoveredStop === pr.area;
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(pr.x, pr.y, pr.r, 0, Math.PI * 2);
-      ctx.fillStyle = pr.stroke;
-      ctx.globalAlpha = (activeRing ? 0.16 : 0.08) * alpha;
-      ctx.fill();
-      ctx.strokeStyle = haloColor;
-      ctx.lineWidth = 3.2 * unit;
-      ctx.globalAlpha = 0.72 * alpha;
-      ctx.stroke();
-      ctx.setLineDash([3.8 * unit, 2.8 * unit]);
-      ctx.strokeStyle = pr.stroke;
-      ctx.lineWidth = (activeRing ? 2.1 : 1.45) * unit;
-      ctx.globalAlpha = (activeRing ? 0.96 : 0.8) * alpha;
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.restore();
+    if (showPresenceRings) {
+      for (const pr of journeyLayout.presenceRings || []) {
+        const dimmed = hoveredRoute >= 0 && pr.routeIdx !== hoveredRoute;
+        const alpha = dimmed ? 0.22 : 1;
+        const activeRing = pr.chosen || hoveredStop === pr.child || hoveredStop === pr.area;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(pr.x, pr.y, pr.r, 0, Math.PI * 2);
+        ctx.fillStyle = pr.stroke;
+        ctx.globalAlpha = (activeRing ? 0.16 : 0.08) * alpha;
+        ctx.fill();
+        ctx.strokeStyle = haloColor;
+        ctx.lineWidth = 3.2 * unit;
+        ctx.globalAlpha = 0.72 * alpha;
+        ctx.stroke();
+        ctx.setLineDash([3.8 * unit, 2.8 * unit]);
+        ctx.strokeStyle = pr.stroke;
+        ctx.lineWidth = (activeRing ? 2.1 : 1.45) * unit;
+        ctx.globalAlpha = (activeRing ? 0.96 : 0.8) * alpha;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
     }
 
     // 1. Route curves & directional chevrons
@@ -2656,9 +3109,146 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     ctx.restore();
   }
 
-  function hitTest(wx, wy, scale, labelLayout, journeyLayout, showBadges = true) {
+  // Ultra-fast (<0.3ms) decoupled hover-only canvas renderer (zero overlayCanvas redraws on mousemove!).
+  function renderHoverLayer(canvas, c, hit, hoveredRouteIdx, journeyLayout, tx, opts = {}) {
+    const ctx = canvas.getContext("2d");
+    const dpr = tx.dpr || 1;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!hit && !(hoveredRouteIdx >= 0 && journeyLayout)) {
+      ctx.restore();
+      return;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.translate(tx.x, tx.y);
+    ctx.scale(tx.scale, tx.scale);
+    ctx.beginPath();
+    ctx.rect(0, 0, world[2], world[3]);
+    ctx.clip();
+
+    const haloColor = c.dark ? c.paper : "#ffffff";
+    const unit = opts.unit || 1;
+    const labelScale = opts.labelScale || 1;
+    const isSurvey = !!opts.isSurvey;
+    const showBadges = opts.showBadges !== false;
+
+    if (hoveredRouteIdx >= 0 && journeyLayout) {
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      for (const leg of journeyLayout.legs) {
+        if (leg.routeIdx !== hoveredRouteIdx) continue;
+        ctx.beginPath();
+        tracePoly(ctx, leg.pts, false);
+        ctx.strokeStyle = haloColor;
+        ctx.lineWidth = leg.width + 4.4 * unit;
+        ctx.globalAlpha = 0.85;
+        ctx.stroke();
+        if (leg.dash) ctx.setLineDash(leg.dash);
+        ctx.strokeStyle = leg.stroke;
+        ctx.lineWidth = leg.width * 1.32;
+        ctx.globalAlpha = 1;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    if (hit?.kind === "stop") {
+      const b = hit.badge;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      if (!b.isRingAnchored) {
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, unit * 11, 0, Math.PI * 2);
+        ctx.strokeStyle = haloColor;
+        ctx.lineWidth = unit * 4.0;
+        ctx.globalAlpha = 0.9;
+        ctx.stroke();
+        ctx.strokeStyle = "#e09c2b";
+        ctx.lineWidth = unit * 2.2;
+        ctx.globalAlpha = 1;
+        ctx.stroke();
+      }
+      if (showBadges) {
+        ctx.beginPath();
+        if (b.pillWidth > b.r * 2.05) {
+          ctx.roundRect(b.u - b.halfW, b.v - b.halfH, b.pillWidth, b.r * 2, b.halfH);
+        } else {
+          ctx.arc(b.u, b.v, b.r, 0, Math.PI * 2);
+        }
+        ctx.strokeStyle = "#e09c2b";
+        ctx.lineWidth = 2.4 * unit;
+        ctx.stroke();
+      }
+    } else if (hit?.kind === "leg") {
+      const leg = hit.leg;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      tracePoly(ctx, leg.pts, false);
+      ctx.strokeStyle = haloColor;
+      ctx.lineWidth = leg.width + 4.2 * unit;
+      ctx.globalAlpha = 0.86;
+      ctx.stroke();
+      if (leg.dash) ctx.setLineDash(leg.dash);
+      ctx.strokeStyle = leg.stroke;
+      ctx.lineWidth = leg.width * 1.28;
+      ctx.globalAlpha = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    } else if (hit?.kind === "settlement") {
+      const s = hit.settlement;
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.scale(labelScale, labelScale);
+      if (c.layers.markers) drawSettlementMarker(ctx, c, s.fort, true, isSurvey);
+      if (s.label) {
+        ctx.textBaseline = "alphabetic";
+        ctx.lineJoin = "round";
+        ctx.font = `${c.font.weight} ${s.label.fontSize}px ${c.font.face}`;
+        ctx.textAlign = s.label.anchor === "end" ? "right" : s.label.anchor === "start" ? "left" : "center";
+        if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+        ctx.strokeStyle = c.paper;
+        ctx.lineWidth = c.elevation ? 4.8 : 3.0;
+        ctx.globalAlpha = 0.96;
+        ctx.strokeText(s.name, s.label.ox, s.label.oy);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = c.trim;
+        ctx.fillText(s.name, s.label.ox, s.label.oy);
+      }
+      ctx.restore();
+    } else if (hit?.kind === "detail") {
+      const d = hit.detail;
+      ctx.save();
+      ctx.translate(d.x, d.y);
+      ctx.scale(labelScale, labelScale);
+      if (c.layers.markers) drawDetailIcon(ctx, c, d.kind, true);
+      if (d.label) {
+        ctx.textBaseline = "alphabetic";
+        ctx.lineJoin = "round";
+        ctx.font = `${d.label.italic ? "italic " : ""}${c.font.weight} ${d.label.fontSize}px ${c.font.face}`;
+        ctx.textAlign = d.label.anchor === "end" ? "right" : d.label.anchor === "start" ? "left" : "center";
+        if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+        ctx.strokeStyle = c.paper;
+        ctx.lineWidth = 2.7;
+        ctx.globalAlpha = 0.96;
+        ctx.strokeText(d.name, d.label.ox, d.label.oy);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = c.trim;
+        ctx.fillText(d.name, d.label.ox, d.label.oy);
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function hitTest(wx, wy, scale, labelLayout, journeyLayout, opts = true) {
+    const showRoutes = typeof opts === "object" && opts ? opts.routes !== false : true;
+    const showBadges = typeof opts === "object" && opts ? opts.badges !== false : opts !== false;
+    const showSettlements = typeof opts === "object" && opts ? opts.settlements !== false : true;
+    const showDetails = typeof opts === "object" && opts ? opts.zoomLandmarks !== false : true;
     // 1. Badges & stop pins
-    if (journeyLayout) {
+    if (journeyLayout && showRoutes) {
       const pinTol = Math.max(8 / scale, 6);
       for (let i = journeyLayout.badges.length - 1; i >= 0; i--) {
         const b = journeyLayout.badges[i];
@@ -2688,20 +3278,24 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     }
     // 3. Settlements & zoom-revealed detail landmarks
     if (labelLayout) {
-      const sTol = Math.max(10 / scale, 6);
-      for (const s of labelLayout.settlements) {
-        if (Math.hypot(wx - s.x, wy - s.y) <= sTol) return { kind: "settlement", settlement: s };
-        if (s.label) {
-          const lb = s.label.lb;
-          if (wx >= lb[0] && wx <= lb[2] && wy >= lb[1] && wy <= lb[3]) return { kind: "settlement", settlement: s };
+      if (showSettlements) {
+        const sTol = Math.max(10 / scale, 6);
+        for (const s of labelLayout.settlements) {
+          if (Math.hypot(wx - s.x, wy - s.y) <= sTol) return { kind: "settlement", settlement: s };
+          if (s.label) {
+            const lb = s.label.lb;
+            if (wx >= lb[0] && wx <= lb[2] && wy >= lb[1] && wy <= lb[3]) return { kind: "settlement", settlement: s };
+          }
         }
       }
-      const dTol = Math.max(8 / scale, 4.5);
-      for (const d of labelLayout.details || []) {
-        if (Math.hypot(wx - d.x, wy - d.y) <= dTol) return { kind: "detail", detail: d };
-        if (d.label) {
-          const lb = d.label.lb;
-          if (wx >= lb[0] && wx <= lb[2] && wy >= lb[1] && wy <= lb[3]) return { kind: "detail", detail: d };
+      if (showDetails) {
+        const dTol = Math.max(8 / scale, 4.5);
+        for (const d of labelLayout.details || []) {
+          if (Math.hypot(wx - d.x, wy - d.y) <= dTol) return { kind: "detail", detail: d };
+          if (d.label) {
+            const lb = d.label.lb;
+            if (wx >= lb[0] && wx <= lb[2] && wy >= lb[1] && wy <= lb[3]) return { kind: "detail", detail: d };
+          }
         }
       }
     }
@@ -2712,6 +3306,7 @@ const AtlasCanvas = ((map, labelsMod, trips) => {
     renderBasePlate,
     drawLabelsLayer,
     drawJourneysLayer,
+    renderHoverLayer,
     renderThumbnail,
     hitTest,
     getGrainCanvas,

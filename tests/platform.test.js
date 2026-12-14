@@ -682,3 +682,74 @@ test("survey urban mode preserves crisp geometry, renders blocks/streets/rails/c
   const deep = labelsMod.layout(c, city.places, map.world, 0.2, { zoomRatio: 3.5, survey: true });
   assert.equal(deep.settlements.length, 2, "minZoom 3.0 settlement revealed at 3.5x zoom");
 });
+
+test("prepareWorld cache survives shallow spreads, labels respect granular flags, and companion maps share canonical series", (t) => {
+  const { read, write } = fixture(t);
+  const labelsMod = require("../atlas/render/labels");
+  const world = read({
+    land: {
+      coast: [[[100, 100], [900, 100], [900, 700], [100, 700]]],
+    },
+    places: {
+      settlements: { Alpha: [240, 300, 0, -12, 1], Beta: [620, 420] },
+      titles: { "Northern Sea": [500, 200, 0, 20, "sea"] },
+      details: { Outpost: { at: [420, 360], minZoom: 1.5, kind: "fort" } },
+    },
+    books: [{ title: "Book One", series: "Saga", routes: [{ name: "Hero", stops: ["Alpha", "Beta"] }] }],
+  });
+  const c = Object.values(world.styles)[0];
+
+  // 1. WeakMap cache hits on shallow { ...world, assets } clones!
+  const g1 = map.prepareWorld(world);
+  const g2 = map.prepareWorld({ ...world, assets: { font: "", grain: "" } });
+  assert.equal(g1, g2, "prepareWorld must reuse prepared geometry across shallow wrapper spreads");
+
+  // 2. Granular display toggles in AtlasLabels.layout
+  const noTitles = labelsMod.layout(c, world.places, map.world, 1, { showTitles: false });
+  assert.equal(noTitles.titles.length, 0);
+  assert.equal(noTitles.settlements.length, 2);
+  const noSettlements = labelsMod.layout(c, world.places, map.world, 1, { showSettlements: false });
+  assert.equal(noSettlements.settlements.length, 0);
+  assert.equal(noSettlements.titles.length, 1);
+
+  // 3. Journeys.compute accepts pre-computed labelLayout with exact badge parity
+  const freshLayout = labelsMod.layout(c, world.places, map.world, 1);
+  const jStandalone = journeys.compute(world, world.books[0].routes, c, 1, { box: map.world, labelScale: 1 });
+  const jReused = journeys.compute(world, world.books[0].routes, c, 1, {
+    box: map.world,
+    labelScale: 1,
+    labelLayout: freshLayout,
+  });
+  assert.deepEqual(
+    jReused.badges.map((b) => [b.name, b.u, b.v, b.label]),
+    jStandalone.badges.map((b) => [b.name, b.u, b.v, b.label]),
+  );
+
+  // 4. Companion maps within the same shelf may share canonical book series names
+  const col = write({
+    version: 1,
+    maps: [
+      {
+        version: 1,
+        id: "orbit",
+        name: "System",
+        title: "Saga Shelf",
+        geography: { chart: "stars", core: [700, 480] },
+        places: { settlements: { Mars: [400, 480] } },
+        books: [{ title: "Book One", series: "Trilogy", routes: [{ name: "Hero", stops: ["Mars"] }] }],
+      },
+      {
+        version: 1,
+        id: "planet",
+        name: "Mars",
+        title: "Saga Shelf",
+        places: { settlements: { Agea: [500, 400] } },
+        books: [{ title: "Book One", series: "Trilogy", routes: [{ name: "Hero", stops: ["Agea"] }] }],
+      },
+    ],
+  });
+  const compiled = compile({ spec: col });
+  assert.equal(compiled.worlds.length, 2);
+  assert.equal(compiled.worlds[0].books[0].series, "Trilogy");
+  assert.equal(compiled.worlds[1].books[0].series, "Trilogy");
+});

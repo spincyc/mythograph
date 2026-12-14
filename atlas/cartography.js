@@ -26,22 +26,26 @@ const Cartography = ((base, elevation, labels, ornament, sky, symbols, terrain) 
     return data.geography?.chart || "land";
   }
 
-  // Cache prepared geometry per world object so switching styles does not recompute organic coastlines/trees/peaks.
+  // Cache prepared geometry per world geography so shallow spreads ({ ...item, assets }) hit the cache.
   const geomCache = new WeakMap();
   function prepareWorld(data, chartHint) {
     const chart = resolveChart(data, chartHint);
-    let cached = geomCache.get(data);
-    if (!cached || cached._chart !== chart) {
-      cached =
+    const cacheKey = data.geography || data.land || data;
+    let byChart = geomCache.get(cacheKey);
+    if (!byChart) {
+      byChart = Object.create(null);
+      geomCache.set(cacheKey, byChart);
+    }
+    if (!byChart[chart]) {
+      byChart[chart] =
         chart === "stars"
           ? sky.prepare(data.geography)
           : chart === "elevation"
             ? elevation.prepare(data.geography)
             : terrain.prepare(data);
-      cached._chart = chart;
-      geomCache.set(data, cached);
+      byChart[chart]._chart = chart;
     }
-    return cached;
+    return byChart[chart];
   }
 
   function plate(data, id) {

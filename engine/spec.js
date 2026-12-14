@@ -157,17 +157,11 @@ function compile({ spec = defaultSpec, engine: directory, ids = [] } = {}) {
     );
   const selected = ids.length ? ids.map((id) => maps.find((m) => m.source.id === id)) : maps;
   const worlds = selected.map((m) => compileMap(m.source, m.at, m.owner, engine));
-  const series = new Set(),
-    categories = new Map();
+  const categories = new Map();
   for (const w of worlds) {
     if (categories.has(w.title))
       expect(categories.get(w.title) === w.category, w.id, "inconsistent category within " + w.title);
     categories.set(w.title, w.category);
-    for (const name of new Set(w.books.map((b) => b.series))) {
-      const key = JSON.stringify([w.title, name]);
-      expect(!series.has(key), w.id, "duplicate sequence within " + w.title + ": " + name);
-      series.add(key);
-    }
   }
   const { title, subtitle, sizes } = engine;
   return { title, subtitle, sizes, worlds };
