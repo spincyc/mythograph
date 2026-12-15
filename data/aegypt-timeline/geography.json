@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "Renaissance dates and the Faraway Hills in the 1970s",
+  "calendar": "Renaissance history, Kraft’s fiction and Pierce’s lifetime",
   "sources": [
     "https://en.wikipedia.org/wiki/%C3%86gypt",
     "https://en.wikipedia.org/wiki/John_Crowley",
@@ -17,16 +17,26 @@
     "https://strangehorizons.com/wordpress/non-fiction/reviews/the-second-book-of-aegypt-love-sleep-by-john-crowley/",
     "https://www.everand.com/book/587272993/D%C3%A6monomania",
     "https://www.villagevoice.com/occult-classic/",
-    "https://www.latimes.com/style/la-bkw-park4nov04-story.html"
+    "https://www.latimes.com/style/la-bkw-park4nov04-story.html",
+    "https://johncrowleyauthor.com/magic-and-history/",
+    "https://strangehorizons.com/wordpress/non-fiction/reviews/the-first-book-of-aegypt-the-solitudes-by-john-crowley/",
+    "https://strangehorizons.com/wordpress/non-fiction/reviews/the-third-book-of-aegypt-daemonomania-by-john-crowley/",
+    "https://strangehorizons.com/wordpress/non-fiction/reviews/the-fourth-book-of-aegypt-endless-things-by-john-crowley/",
+    "https://www.bostonreview.net/articles/james-hynes-genre-trouble/",
+    "https://plato.stanford.edu/entries/bruno/",
+    "https://web.english.upenn.edu/~cavitch/pdf-library/Dee_Private_Diary.pdf#page=21",
+    "https://www.kirkusreviews.com/book-reviews/john-crowley/endless-things/",
+    "https://en.wikipedia.org/wiki/D%C3%A6monomania",
+    "https://en.wikipedia.org/wiki/The_Solitudes_%28novel%29"
   ],
-  "note": "Pierce works on Fellowes Kraft’s manuscript with Rosie Rasmussen and begins an affair with Rose Ryder. The Faraway Hills story unfolds over about a year from Pierce’s arrival to Rosie’s wedding. The modern sections follow the order of the novels.",
+  "note": "Pierce reads fragments, follows Kraft’s European trail and imagines how a story might change its own past. His book remains unfinished.",
   "warp": {
     "mode": "dilation",
     "axisA": {
       "id": "A",
-      "label": "Dee & Kelley",
+      "label": "Renaissance stories",
       "yTop": 78,
-      "yBottom": 280.6,
+      "yBottom": 398,
       "scale": {
         "unit": "era",
         "xLeft": 160,
@@ -54,27 +64,6 @@
             "weight": 1,
             "mode": "linear",
             "breakAfter": true
-          },
-          {
-            "id": "solitudes-era",
-            "t0": 300,
-            "t1": 400,
-            "weight": 0.6,
-            "mode": "linear"
-          },
-          {
-            "id": "love-daemon",
-            "t0": 400,
-            "t1": 500,
-            "weight": 0.6,
-            "mode": "linear"
-          },
-          {
-            "id": "endless-pilgrimage",
-            "t0": 500,
-            "t1": 600,
-            "weight": 0.6,
-            "mode": "linear"
           }
         ]
       },
@@ -100,63 +89,27 @@
         {
           "t": 188,
           "segment": "prague-trebon",
-          "label": "1592",
+          "label": "1589",
           "major": false
         },
         {
           "t": 208,
           "segment": "inquisition-twilight",
-          "label": "1592",
+          "label": "1591",
           "major": true
         },
         {
           "t": 288,
           "segment": "inquisition-twilight",
-          "label": "1612",
-          "major": false
-        },
-        {
-          "t": 308,
-          "segment": "solitudes-era",
-          "label": "1950s",
-          "major": true
-        },
-        {
-          "t": 388,
-          "segment": "solitudes-era",
-          "label": "Arrival",
-          "major": false
-        },
-        {
-          "t": 408,
-          "segment": "love-daemon",
-          "label": "Love & Sleep",
-          "major": true
-        },
-        {
-          "t": 488,
-          "segment": "love-daemon",
-          "label": "Powerhouse",
-          "major": false
-        },
-        {
-          "t": 508,
-          "segment": "endless-pilgrimage",
-          "label": "Travels",
-          "major": true
-        },
-        {
-          "t": 588,
-          "segment": "endless-pilgrimage",
-          "label": "Wedding",
+          "label": "After 1600",
           "major": false
         }
       ]
     },
     "axisB": {
       "id": "B",
-      "label": "Bruno & Rudolf II",
-      "yTop": 476.6,
+      "label": "Pierce and Kraft",
+      "yTop": 598,
       "yBottom": 922,
       "scale": {
         "unit": "era",
@@ -164,28 +117,6 @@
         "xRight": 1368,
         "breakGap": 18,
         "segments": [
-          {
-            "id": "hermetic-dawn",
-            "t0": 0,
-            "t1": 100,
-            "weight": 1,
-            "mode": "linear"
-          },
-          {
-            "id": "prague-trebon",
-            "t0": 100,
-            "t1": 200,
-            "weight": 0.8,
-            "mode": "linear"
-          },
-          {
-            "id": "inquisition-twilight",
-            "t0": 200,
-            "t1": 300,
-            "weight": 1.3,
-            "mode": "linear",
-            "breakAfter": true
-          },
           {
             "id": "solitudes-era",
             "t0": 300,
@@ -211,45 +142,9 @@
       },
       "ticks": [
         {
-          "t": 8,
-          "segment": "hermetic-dawn",
-          "label": "1548",
-          "major": true
-        },
-        {
-          "t": 88,
-          "segment": "hermetic-dawn",
-          "label": "1583",
-          "major": false
-        },
-        {
-          "t": 108,
-          "segment": "prague-trebon",
-          "label": "1583",
-          "major": true
-        },
-        {
-          "t": 188,
-          "segment": "prague-trebon",
-          "label": "1592",
-          "major": false
-        },
-        {
-          "t": 208,
-          "segment": "inquisition-twilight",
-          "label": "1592",
-          "major": true
-        },
-        {
-          "t": 288,
-          "segment": "inquisition-twilight",
-          "label": "1612",
-          "major": false
-        },
-        {
           "t": 308,
           "segment": "solitudes-era",
-          "label": "1950s",
+          "label": "Childhood",
           "major": true
         },
         {
@@ -273,13 +168,13 @@
         {
           "t": 508,
           "segment": "endless-pilgrimage",
-          "label": "Travels",
+          "label": "Europe",
           "major": true
         },
         {
           "t": 588,
           "segment": "endless-pilgrimage",
-          "label": "Wedding",
+          "label": "Later life",
           "major": false
         }
       ]
@@ -290,21 +185,21 @@
         "from": "ae-scrying-begins",
         "to": "ae-arcady-archive",
         "kind": "portal",
-        "ratioLabel": "Kraft's novels"
+        "ratioLabel": "Kraft’s fiction"
       },
       {
         "id": "port-2",
-        "from": "ae-trebon-pact",
-        "to": "ae-pierce-rose-ryder",
+        "from": "ae-ball",
+        "to": "ae-crystal",
         "kind": "portal",
-        "ratioLabel": "Love & Sleep"
+        "ratioLabel": "Two spheres"
       },
       {
         "id": "port-3",
-        "from": "ae-dee-rudolf-end",
-        "to": "ae-europe-pilgrimage",
+        "from": "ae-donkey",
+        "to": "ae-monastery",
         "kind": "portal",
-        "ratioLabel": "Prague & Třeboň"
+        "ratioLabel": "A possible life"
       }
     ]
   },
@@ -323,7 +218,7 @@
       "sublabel": "Nola · London · Venice · Rome",
       "kind": "thread",
       "tint": "#286d8a",
-      "axisId": "B"
+      "axisId": "A"
     },
     {
       "id": "kraft-archive",
@@ -345,64 +240,50 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Dee & Kelley Angelic Scrying",
+      "label": "Dee and Kelley",
       "track": "dee-kelley",
       "t0": 72,
-      "t1": 180,
-      "kind": "era",
-      "books": [
-        "The Solitudes (Ægypt)",
-        "Love & Sleep"
-      ],
-      "note": "1582–1589 — Seven years of Enochian angelic conversations from Mortlake to Prague and Třeboň, culminating in the fateful 1587 wife-swapping covenant."
-    },
-    {
-      "id": "sp-2",
-      "label": "Bruno's Inquisition Trial",
-      "track": "bruno-rudolf",
-      "t0": 210,
-      "t1": 262,
-      "kind": "exile",
-      "books": [
-        "Dæmonomania",
-        "Endless Things"
-      ],
-      "note": "1592–1600 — Eight years of Venetian and Roman incarceration ending on Campo de' Fiori as the Hermetic cosmos yields to mechanistic modernity."
-    },
-    {
-      "id": "sp-3",
-      "label": "Fellowes Kraft's Arcady Years",
-      "track": "kraft-archive",
-      "t0": 312,
-      "t1": 356,
-      "kind": "lifespan",
-      "books": [
-        "The Solitudes (Ægypt)"
-      ],
-      "note": "1920s–1974 — Historical novelist Fellowes Kraft writes his Renaissance romances and unfinished Ægypt manuscript in the Faraway Hills before dying in 1974."
-    },
-    {
-      "id": "sp-4",
-      "label": "Pierce in the Faraway Hills",
-      "track": "faraway-hills",
-      "t0": 366,
-      "t1": 592,
+      "t1": 193,
       "kind": "era",
       "books": [
         "The Solitudes (Ægypt)",
         "Love & Sleep",
+        "Dæmonomania"
+      ],
+      "note": "The partnership spans Mortlake and the continental journey."
+    },
+    {
+      "id": "sp-2",
+      "label": "The proceedings against Bruno",
+      "track": "bruno-rudolf",
+      "t0": 226,
+      "t1": 251,
+      "kind": "era",
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "The historical record anchors the interval from arrest to execution."
+    },
+    {
+      "id": "sp-3",
+      "label": "Pierce’s project",
+      "track": "kraft-archive",
+      "t0": 407,
+      "t1": 549,
+      "kind": "quest",
+      "books": [
+        "Love & Sleep",
         "Dæmonomania",
         "Endless Things"
       ],
-      "note": "Pierce’s work on Kraft’s papers brings him into Rosie Rasmussen’s circle. His affair with Rose Ryder falters as the Powerhouse gains influence."
+      "note": "Pierce pursues his own book through the papers of another writer."
     }
   ],
   "events": [
     {
       "id": "ae-bruno-born",
-      "name": "Giordano Bruno Born in Nola",
-      "t": 10,
-      "segment": "hermetic-dawn",
+      "name": "Bruno born in Nola",
+      "t": 12,
       "date": "1548",
       "era": "hermetic-dawn",
       "track": "bruno-rudolf",
@@ -410,465 +291,937 @@
       "books": [
         "The Solitudes (Ægypt)"
       ],
-      "note": "Born in Nola under the old magical dispensation, Filippo Bruno grows into the Dominican visionary who teaches infinite worlds and the Art of Memory."
+      "note": "The future Dominican philosopher comes from Nola. His education and travels supply material for the embedded story.",
+      "locator": "The Solitudes (Ægypt) · Historical context · Bruno’s early life",
+      "refs": [
+        16
+      ],
+      "segment": "hermetic-dawn"
     },
     {
       "id": "ae-dee-monas",
-      "name": "Dee Writes Monas Hieroglyphica",
-      "t": 36,
-      "segment": "hermetic-dawn",
+      "name": "Dee’s Monas published",
+      "t": 32,
       "date": "1564",
       "era": "hermetic-dawn",
       "track": "dee-kelley",
-      "kind": "discovery",
+      "kind": "milestone",
       "books": [
         "The Solitudes (Ægypt)"
       ],
-      "note": "Elizabethan polymath John Dee composes the Monas Hieroglyphica, seeking the unified celestial key linking mathematics, alchemy, and angelic language."
+      "note": "Dee publishes his study of a single hieroglyph at Antwerp.",
+      "locator": "The Solitudes (Ægypt) · Historical context · Monas Hieroglyphica",
+      "refs": [
+        3
+      ],
+      "segment": "hermetic-dawn"
+    },
+    {
+      "id": "ae-bruno-flight",
+      "name": "Bruno on the run",
+      "t": 52,
+      "date": "1576",
+      "era": "hermetic-dawn",
+      "track": "bruno-rudolf",
+      "kind": "milestone",
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "Bruno flees his order and moves from city to city. The novel connects his wanderings to the art of memory.",
+      "locator": "The Solitudes (Ægypt) · The Italian fugitive",
+      "refs": [
+        12,
+        16
+      ],
+      "segment": "hermetic-dawn"
     },
     {
       "id": "ae-scrying-begins",
-      "name": "Dee & Kelley Begin Scrying",
+      "name": "Dee and Kelley consult angels",
       "t": 72,
-      "segment": "hermetic-dawn",
-      "date": "March 1582",
+      "date": "1582",
       "era": "hermetic-dawn",
       "track": "dee-kelley",
-      "kind": "revelation",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "The Solitudes (Ægypt)"
       ],
-      "note": "Gazing into Dee's obsidian showstone at Mortlake, roguish alchemist Edward Kelley channels the angel Uriel and the Enochian tongues."
+      "note": "Kelley reports what he sees and hears. Dee records the conversations. The date belongs to the historical partnership.",
+      "locator": "The Solitudes (Ægypt) · Mortlake · the new scryer",
+      "refs": [
+        3,
+        5,
+        11
+      ],
+      "segment": "hermetic-dawn",
+      "major": true
     },
     {
       "id": "ae-bruno-england",
-      "name": "Bruno Preaches in England",
-      "t": 90,
-      "segment": "hermetic-dawn",
-      "date": "1583–1585",
+      "name": "Bruno in England",
+      "t": 89,
+      "date": "1583–85",
       "era": "hermetic-dawn",
       "track": "bruno-rudolf",
-      "kind": "revelation",
-      "major": true,
+      "kind": "milestone",
       "books": [
-        "The Solitudes (Ægypt)"
+        "Love & Sleep"
       ],
-      "note": "Sheltering at the French embassy in London, Bruno publishes his Italian dialogues and proclaims the Egyptian restoration of natural magic."
+      "note": "The novel tries out a controversial reading of Bruno’s time in England as espionage. His stay is better attested than that interpretation.",
+      "locator": "Love & Sleep · Nati · Bruno in England",
+      "refs": [
+        7,
+        16
+      ],
+      "segment": "hermetic-dawn"
     },
     {
       "id": "ae-continental-flight",
-      "name": "Dee & Kelley Leave Mortlake",
-      "t": 112,
-      "segment": "prague-trebon",
-      "date": "Sept 1583",
+      "name": "The households leave Mortlake",
+      "t": 110,
+      "date": "21 September 1583",
       "era": "prague-trebon",
       "track": "dee-kelley",
       "kind": "milestone",
-      "major": true,
       "books": [
         "Love & Sleep"
       ],
-      "note": "With Jane Dee and their children, Dee and Kelley cross the North Sea into Central Europe while a mob ransacks Dee's Mortlake library behind them."
+      "note": "Dee records his departure with Kelley, their families and Łaski. His continental years overlap Bruno’s stay in England.",
+      "locator": "Love & Sleep · Historical context · Dee’s diary, 21 September",
+      "refs": [
+        5,
+        17
+      ],
+      "segment": "prague-trebon"
     },
     {
       "id": "ae-rudolf-prague",
-      "name": "Audience with Rudolf II",
-      "t": 142,
-      "segment": "prague-trebon",
-      "date": "Sept 1584",
+      "name": "Seeking Rudolf’s patronage",
+      "t": 131,
+      "date": "1584 · Prague",
       "era": "prague-trebon",
-      "track": "bruno-rudolf",
+      "track": "dee-kelley",
       "kind": "milestone",
-      "major": true,
       "books": [
         "Love & Sleep"
       ],
-      "note": "In the melancholic, alchemy-obsessed court of Holy Roman Emperor Rudolf II, Dee delivers angelic warnings while Kelley pursues transmutation."
+      "note": "Dee seeks support from Rudolf II. The historical travels furnish a setting for Crowley’s alchemical experiments.",
+      "locator": "Love & Sleep · Historical context · the imperial court",
+      "refs": [
+        3,
+        5
+      ],
+      "segment": "prague-trebon",
+      "certainty": "inferred"
+    },
+    {
+      "id": "ae-trebon",
+      "name": "Arrival at Třeboň",
+      "t": 149,
+      "date": "14 September 1586",
+      "era": "prague-trebon",
+      "track": "dee-kelley",
+      "kind": "milestone",
+      "books": [
+        "Love & Sleep"
+      ],
+      "note": "Dee records the household’s arrival in the Bohemian town.",
+      "locator": "Love & Sleep · Historical context · Dee’s diary, 14 September",
+      "refs": [
+        17
+      ],
+      "segment": "prague-trebon"
+    },
+    {
+      "id": "ae-gold",
+      "name": "Kelley’s zodiac journey",
+      "t": 162,
+      "date": "Bohemian experiments",
+      "era": "prague-trebon",
+      "track": "dee-kelley",
+      "kind": "revelation",
+      "books": [
+        "Love & Sleep"
+      ],
+      "note": "Kelley passes through the houses of the zodiac. The apparent success of the transmutation comes at a price in the novel.",
+      "locator": "Love & Sleep · The alchemical furnace",
+      "refs": [
+        7
+      ],
+      "segment": "prague-trebon",
+      "major": true,
+      "certainty": "inferred"
     },
     {
       "id": "ae-trebon-pact",
-      "name": "Wife-Swapping Pact at Třeboň",
-      "t": 174,
-      "segment": "prague-trebon",
-      "date": "April 1587",
+      "name": "Madimi’s demand",
+      "t": 173,
+      "date": "1587 · Třeboň",
       "era": "prague-trebon",
       "track": "dee-kelley",
-      "kind": "apocalypse",
-      "major": true,
+      "kind": "milestone",
       "books": [
-        "Love & Sleep"
+        "Dæmonomania"
       ],
-      "note": "At Rosenberg's castle in Třeboň, Kelley relays an angelic decree ordering all things in common—including Jane Dee and Joanna Kelley—fracturing the partnership forever."
+      "note": "Kelley attributes a demand that the households share everything, including their spouses, to the angel Madimi.",
+      "locator": "Dæmonomania · Kelley’s reported command",
+      "refs": [
+        5,
+        15
+      ],
+      "segment": "prague-trebon"
+    },
+    {
+      "id": "ae-ball",
+      "name": "A modern ball in Dee’s study",
+      "t": 181,
+      "date": "During the Dee narrative",
+      "era": "prague-trebon",
+      "track": "dee-kelley",
+      "kind": "paradox",
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "A child’s inflatable ball from the modern world bounces into the older story. The manner of its arrival remains open.",
+      "locator": "Dæmonomania · The unexpected toy",
+      "refs": [
+        15
+      ],
+      "segment": "prague-trebon",
+      "certainty": "disputed"
+    },
+    {
+      "id": "ae-dee-return",
+      "name": "Dee returns to Mortlake",
+      "t": 193,
+      "date": "1589 · historical return",
+      "era": "prague-trebon",
+      "track": "dee-kelley",
+      "kind": "milestone",
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "Crowley’s Dee abandons the spoiling gold and returns to his plundered home. The date anchors the historical return.",
+      "locator": "Dæmonomania · The discarded gold",
+      "refs": [
+        3,
+        13,
+        19
+      ],
+      "segment": "prague-trebon"
     },
     {
       "id": "ae-kelley-prison",
-      "name": "Rudolf Imprisons Kelley",
-      "t": 222,
-      "segment": "inquisition-twilight",
-      "date": "1591–1597",
+      "name": "Kelley imprisoned",
+      "t": 210,
+      "date": "1591",
       "era": "inquisition-twilight",
       "track": "dee-kelley",
       "kind": "milestone",
       "books": [
         "Dæmonomania"
       ],
-      "note": "Knighted yet unable to deliver reliable alchemical gold, Kelley is imprisoned by Rudolf II at Křivoklát and Hněvín, dying after a desperate escape fall."
+      "note": "After parting from Dee, Kelley falls foul of Rudolf. Accounts of his later imprisonment and death vary.",
+      "locator": "Dæmonomania · Historical context · Rudolf’s alchemist",
+      "refs": [
+        5
+      ],
+      "segment": "inquisition-twilight"
     },
     {
       "id": "ae-bruno-arrested",
-      "name": "Venice Arrests Giordano Bruno",
-      "t": 214,
-      "segment": "inquisition-twilight",
+      "name": "Bruno arrested in Venice",
+      "t": 226,
       "date": "May 1592",
       "era": "inquisition-twilight",
       "track": "bruno-rudolf",
       "kind": "milestone",
-      "major": true,
       "books": [
         "Dæmonomania"
       ],
-      "note": "Lured back to Italy to teach the Art of Memory, Bruno is betrayed by his Venetian host and extradited to Rome for eight years of interrogation."
-    },
-    {
-      "id": "ae-shakespeare",
-      "name": "Shakespeare's Hermetic Stage",
-      "t": 244,
-      "segment": "inquisition-twilight",
-      "date": "1590s–1611",
-      "era": "inquisition-twilight",
-      "track": "kraft-archive",
-      "kind": "revelation",
-      "books": [
-        "Dæmonomania"
+      "note": "Arrest in Venice leads to proceedings in Rome. The execution comes years later.",
+      "locator": "Dæmonomania · Historical context · Mocenigo’s denunciation",
+      "refs": [
+        13,
+        16
       ],
-      "note": "In Kraft's secret history, young Will Shakespeare brushes past Bruno and Dee, preserving the fading Hermetic world inside theatre and Prospero's drowned book."
+      "segment": "inquisition-twilight"
     },
     {
       "id": "ae-bruno-burned",
-      "name": "Bruno Executed in Rome",
-      "t": 264,
-      "segment": "inquisition-twilight",
-      "date": "Feb 17, 1600",
+      "name": "Bruno executed in Rome",
+      "t": 251,
+      "date": "17 February 1600",
       "era": "inquisition-twilight",
       "track": "bruno-rudolf",
       "kind": "death",
-      "major": true,
       "books": [
-        "Endless Things"
+        "Dæmonomania"
       ],
-      "note": "Refusing to recant his infinite cosmos, Bruno is burned in Rome at the turn of the century—the hinge moment when the old history yields to the new."
+      "note": "The historical Bruno dies at the stake. The fourth volume returns to this moment with an alternative ending.",
+      "locator": "Dæmonomania · Campo de’ Fiori · historical outcome",
+      "refs": [
+        11,
+        13,
+        16
+      ],
+      "segment": "inquisition-twilight",
+      "major": true
     },
     {
-      "id": "ae-dee-rudolf-end",
-      "name": "Deaths of Dee & Rudolf II",
-      "t": 288,
-      "segment": "inquisition-twilight",
-      "date": "1608–1612",
+      "id": "ae-donkey",
+      "name": "An escape on four legs",
+      "t": 252,
+      "date": "Rome · alternative to the execution",
       "era": "inquisition-twilight",
-      "track": "dee-kelley",
-      "kind": "death",
-      "major": true,
+      "track": "bruno-rudolf",
+      "kind": "divergence",
       "books": [
         "Endless Things"
       ],
-      "note": "Impoverished John Dee dies at Mortlake in 1608/9 and deposed Rudolf II dies in Prague in 1612, closing the golden twilight of Renaissance Hermeticism."
+      "note": "The story imagines Bruno becoming a small donkey and escaping the fate recorded by historians.",
+      "locator": "Endless Things · The Golden Ass revisited",
+      "refs": [
+        11,
+        14
+      ],
+      "segment": "inquisition-twilight",
+      "major": true,
+      "certainty": "disputed"
+    },
+    {
+      "id": "ae-shakespeare",
+      "name": "Dee and Prospero",
+      "t": 283,
+      "date": "After Dee’s career",
+      "era": "inquisition-twilight",
+      "track": "dee-kelley",
+      "kind": "milestone",
+      "books": [
+        "Endless Things"
+      ],
+      "note": "Crowley imagines Shakespeare drawing on Dee for Prospero. That identification belongs to the fiction.",
+      "locator": "Endless Things · Historical fiction · The Tempest",
+      "refs": [
+        14
+      ],
+      "segment": "inquisition-twilight",
+      "certainty": "inferred"
     },
     {
       "id": "ae-pierce-kentucky",
-      "name": "Pierce's Kentucky Childhood",
-      "t": 312,
-      "segment": "solitudes-era",
-      "date": "1950s",
+      "name": "Pierce’s Kentucky summer",
+      "t": 311,
+      "date": "Childhood",
       "era": "solitudes-era",
       "track": "faraway-hills",
-      "kind": "birth",
+      "kind": "milestone",
       "books": [
         "Love & Sleep"
       ],
-      "note": "Growing up in the Cumberland hills of Kentucky, Pierce reads Fellowes Kraft's novels and experiences luminous childhood intuitions of an enchanted second world."
+      "note": "After the prologue the book returns to Pierce’s childhood with his cousins in Kentucky.",
+      "locator": "Love & Sleep · Genitor · Winnie takes Pierce south",
+      "refs": [
+        7,
+        13
+      ],
+      "segment": "solitudes-era",
+      "certainty": "inferred"
+    },
+    {
+      "id": "ae-college",
+      "name": "The Invisible College",
+      "t": 321,
+      "date": "During that summer",
+      "era": "solitudes-era",
+      "track": "faraway-hills",
+      "kind": "milestone",
+      "books": [
+        "Love & Sleep"
+      ],
+      "note": "The children shelter a girl and try to convert her. Pierce will meet her again as an adult.",
+      "locator": "Love & Sleep · Genitor · the cousins’ society",
+      "refs": [
+        7,
+        13
+      ],
+      "segment": "solitudes-era"
     },
     {
       "id": "ae-kraft-writes",
-      "name": "Fellowes Kraft Writes Ægypt",
-      "t": 334,
+      "name": "Boney sends Kraft abroad",
+      "t": 335,
+      "date": "Decades before Pierce",
+      "era": "solitudes-era",
+      "track": "kraft-archive",
+      "kind": "milestone",
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "Boney Rasmussen sends the novelist to Europe in search of the philosopher’s stone. Pierce will follow part of the trail.",
+      "locator": "The Solitudes (Ægypt) · Background · the European commission",
+      "refs": [
+        10,
+        12
+      ],
       "segment": "solitudes-era",
-      "date": "1950s–1974",
+      "certainty": "inferred"
+    },
+    {
+      "id": "ae-kraft-dies",
+      "name": "Kraft’s unfinished novel",
+      "t": 354,
+      "date": "Before Pierce arrives",
+      "era": "solitudes-era",
+      "track": "kraft-archive",
+      "kind": "milestone",
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "Fellowes Kraft leaves unfinished pages about Dee and Bruno. Rosie Rasmussen is responsible for his estate.",
+      "locator": "The Solitudes (Ægypt) · Rosie’s literary inheritance",
+      "refs": [
+        10,
+        12
+      ],
+      "segment": "solitudes-era"
+    },
+    {
+      "id": "ae-rosie-divorce",
+      "name": "Rosie leaves Mike",
+      "t": 366,
+      "date": "Around Pierce’s arrival",
+      "era": "solitudes-era",
+      "track": "faraway-hills",
+      "kind": "milestone",
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "Rosie Rasmussen separates from Mike Mucho and takes their daughter Sam with her.",
+      "locator": "The Solitudes (Ægypt) · Rosie and Sam leave",
+      "refs": [
+        12,
+        20
+      ],
+      "segment": "solitudes-era",
+      "certainty": "inferred"
+    },
+    {
+      "id": "ae-pierce-bus",
+      "name": "A bus breaks down",
+      "t": 376,
+      "date": "Late 1970s",
+      "era": "solitudes-era",
+      "track": "faraway-hills",
+      "kind": "milestone",
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "Pierce Moffett is stranded near Blackbury Jambs. His former student Brent Spofford offers a connection to the hills.",
+      "locator": "The Solitudes (Ægypt) · The interrupted journey",
+      "refs": [
+        10,
+        12
+      ],
+      "segment": "solitudes-era",
+      "major": true,
+      "certainty": "inferred"
+    },
+    {
+      "id": "ae-two-roses",
+      "name": "Spofford’s introductions",
+      "t": 385,
+      "date": "After the breakdown",
+      "era": "solitudes-era",
+      "track": "faraway-hills",
+      "kind": "milestone",
+      "books": [
+        "The Solitudes (Ægypt)"
+      ],
+      "note": "Pierce meets Rosie Rasmussen and Rose Ryder. Rose has worked with Mike and is distinct from Sam’s mother.",
+      "locator": "The Solitudes (Ægypt) · The Faraways · two acquaintances",
+      "refs": [
+        6,
+        12
+      ],
+      "segment": "solitudes-era"
+    },
+    {
+      "id": "ae-arcady-archive",
+      "name": "Kraft’s papers opened",
+      "t": 395,
+      "date": "After meeting Rosie",
       "era": "solitudes-era",
       "track": "kraft-archive",
       "kind": "discovery",
       "books": [
         "The Solitudes (Ægypt)"
       ],
-      "note": "Retreating to the Faraway Hills under Boney Rasmussen's patronage, Kraft leaves behind an unfinished magnum opus linking Bruno, Dee, and Valens."
-    },
-    {
-      "id": "ae-kraft-dies",
-      "name": "Death of Fellowes Kraft",
-      "t": 356,
-      "segment": "solitudes-era",
-      "date": "Before Pierce’s arrival",
-      "era": "solitudes-era",
-      "track": "kraft-archive",
-      "kind": "death",
-      "major": true,
-      "books": [
-        "The Solitudes (Ægypt)"
-      ],
-      "note": "Kraft's death in the Faraway Hills sets up the literary estate at Arcady that draws unemployed historian Pierce Moffett into his unfinished work.",
+      "note": "Rosie entrusts Pierce with work on Kraft’s legacy. Reading the manuscript brings the Renaissance stories into the modern frame.",
+      "locator": "The Solitudes (Ægypt) · The unfinished manuscript",
       "refs": [
-        10
-      ]
+        12,
+        20
+      ],
+      "segment": "solitudes-era",
+      "major": true
     },
     {
-      "id": "ae-pierce-bus",
-      "name": "Pierce Stranded at Blackbury",
-      "t": 372,
-      "segment": "solitudes-era",
-      "date": "The Solitudes (Ægypt)",
-      "era": "solitudes-era",
-      "track": "faraway-hills",
+      "id": "ae-writing",
+      "name": "Pierce plans his own book",
+      "t": 407,
+      "date": "Back in the hills",
+      "era": "love-daemon",
+      "track": "kraft-archive",
       "kind": "milestone",
-      "major": true,
       "books": [
-        "The Solitudes (Ægypt)"
+        "Love & Sleep"
       ],
-      "note": "A bus breakdown brings Pierce to Blackbury Jambs. During his stay he meets Rose Ryder by the river.",
+      "note": "Pierce wonders whether a change of age can erase even the past effectiveness of magic.",
+      "locator": "Love & Sleep · Nati · a theory of history",
       "refs": [
-        8,
         7,
-        10
-      ]
-    },
-    {
-      "id": "ae-rosie-divorce",
-      "name": "Rosie Leaves Mike Mucho",
-      "t": 382,
-      "segment": "solitudes-era",
-      "date": "The Solitudes (Ægypt)",
-      "era": "solitudes-era",
-      "track": "faraway-hills",
-      "kind": "divergence",
-      "books": [
-        "The Solitudes (Ægypt)"
+        11
       ],
-      "note": "Moving with young daughter Sam to a quiet cottage near uncle Boney's Arcady estate, Rosie immerses herself in Fellowes Kraft's historical romances.",
-      "refs": [
-        10
-      ]
-    },
-    {
-      "id": "ae-arcady-archive",
-      "name": "Pierce Enters Kraft's Archive",
-      "t": 392,
-      "segment": "solitudes-era",
-      "date": "The Solitudes (Ægypt)",
-      "era": "solitudes-era",
-      "track": "kraft-archive",
-      "kind": "revelation",
-      "major": true,
-      "books": [
-        "The Solitudes (Ægypt)"
-      ],
-      "note": "Commissioned to edit Fellowes Kraft's unpublished manuscript, Pierce discovers that Kraft's Renaissance obsession mirrors his own hunch about a second history.",
-      "refs": [
-        10
-      ]
+      "segment": "love-daemon"
     },
     {
       "id": "ae-pierce-rose-ryder",
       "name": "Pierce & Rose Ryder",
-      "t": 416,
-      "segment": "love-daemon",
+      "t": 421,
       "date": "Love & Sleep",
       "era": "love-daemon",
       "track": "faraway-hills",
-      "kind": "convergence",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Love & Sleep"
       ],
-      "note": "Pierce first confuses Rose Ryder with Rosie Rasmussen. Rose becomes his lover. Rosie looks after Fellowes Kraft’s papers.",
+      "note": "Pierce’s relationship with Rose Ryder develops alongside his attempts to understand the old arts of influence.",
+      "locator": "Love & Sleep · The lovers in the Faraways",
       "refs": [
         6,
         7,
-        10
-      ]
+        12
+      ],
+      "segment": "love-daemon",
+      "major": true
     },
     {
-      "id": "ae-mike-brachman",
-      "name": "Mike Seeks Spiritual Cure",
+      "id": "ae-seizures",
+      "name": "Sam’s first fits",
       "t": 434,
+      "date": "Near the end of Love & Sleep",
+      "era": "love-daemon",
+      "track": "faraway-hills",
+      "kind": "milestone",
+      "books": [
+        "Love & Sleep"
+      ],
+      "note": "Sam’s seizures begin before the medical and custody conflict of the third volume.",
+      "locator": "Love & Sleep · Sam’s illness",
+      "refs": [
+        13,
+        19
+      ],
+      "segment": "love-daemon"
+    },
+    {
+      "id": "ae-treatment",
+      "name": "Sam in hospital",
+      "t": 443,
+      "date": "After the first fits",
+      "era": "love-daemon",
+      "track": "faraway-hills",
+      "kind": "milestone",
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "Doctors investigate Sam’s epilepsy. Rosie and Mike disagree over their daughter’s care.",
+      "locator": "Dæmonomania · Rosie and Sam · medical tests",
+      "refs": [
+        13,
+        15,
+        19
+      ],
+      "segment": "love-daemon"
+    },
+    {
+      "id": "ae-crystal",
+      "name": "A crystal in Sam’s bag",
+      "t": 451,
+      "date": "During Sam’s story",
+      "era": "love-daemon",
+      "track": "kraft-archive",
+      "kind": "milestone",
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "A crystal associated with Dee passes through Kraft and Boney Rasmussen to Sam. The book pairs it with the modern ball that appears centuries earlier.",
+      "locator": "Dæmonomania · The two spheres",
+      "refs": [
+        10,
+        15
+      ],
       "segment": "love-daemon",
-      "date": "Love & Sleep",
+      "certainty": "inferred"
+    },
+    {
+      "id": "ae-powerhouse-rise",
+      "name": "Rose joins the Powerhouse",
+      "t": 459,
+      "date": "During the custody dispute",
+      "era": "love-daemon",
+      "track": "faraway-hills",
+      "kind": "milestone",
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "Rose follows Mike into the Powerhouse. Pierce struggles to recover their relationship.",
+      "locator": "Dæmonomania · Rose leaves Pierce",
+      "refs": [
+        8,
+        13,
+        15
+      ],
+      "segment": "love-daemon",
+      "major": true
+    },
+    {
+      "id": "ae-bus-ny",
+      "name": "A bus to New York",
+      "t": 462,
+      "segment": "love-daemon",
+      "date": "Midway through events",
+      "era": "love-daemon",
+      "track": "faraway-hills",
+      "kind": "milestone",
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "The third volume opens ahead of its main action. On the bus Pierce thinks back over his relationship with Rose and her new religious life.",
+      "locator": "Dæmonomania · opening bus ride",
+      "refs": [
+        19
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "ae-bobby",
+      "name": "A forgotten acquaintance",
+      "t": 466,
+      "date": "While looking for Rose",
+      "era": "love-daemon",
+      "track": "faraway-hills",
+      "kind": "milestone",
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "Pierce encounters the girl he knew in Kentucky without recognizing her as an adult.",
+      "locator": "Dæmonomania · Rose’s apartment",
+      "refs": [
+        13
+      ],
+      "segment": "love-daemon",
+      "certainty": "inferred"
+    },
+    {
+      "id": "ae-sam-deliverance",
+      "name": "Mike takes Sam",
+      "t": 473,
+      "date": "During the custody dispute",
+      "era": "love-daemon",
+      "track": "faraway-hills",
+      "kind": "milestone",
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "Rosie loses custody to Mike, whose new religious allegiance puts Sam’s treatment in question.",
+      "locator": "Dæmonomania · The Powerhouse and Sam’s treatment",
+      "refs": [
+        13,
+        15,
+        19
+      ],
+      "segment": "love-daemon"
+    },
+    {
+      "id": "ae-diesel",
+      "name": "Diesel by mistake",
+      "t": 480,
+      "date": "First telling",
       "era": "love-daemon",
       "track": "faraway-hills",
       "kind": "divergence",
       "books": [
-        "Love & Sleep"
+        "Dæmonomania"
       ],
-      "note": "Restless after his divorce, country physician Mike experiments with Beau Brachman's esoteric therapy before turning toward harsher charismatic certainties.",
+      "note": "Pierce uses the wrong fuel and the car breaks down. The narration withdraws this outcome.",
+      "locator": "Dæmonomania · The fuel stop · first version",
       "refs": [
-        10
-      ]
+        10,
+        13
+      ],
+      "segment": "love-daemon",
+      "certainty": "disputed"
     },
     {
-      "id": "ae-powerhouse-rise",
-      "name": "Powerhouse Church Rises",
-      "t": 456,
-      "segment": "love-daemon",
-      "date": "Dæmonomania",
+      "id": "ae-petrol",
+      "name": "The mistake avoided",
+      "t": 481,
+      "date": "Same stop · revised telling",
       "era": "love-daemon",
       "track": "faraway-hills",
-      "kind": "apocalypse",
-      "major": true,
+      "kind": "divergence",
       "books": [
         "Dæmonomania"
       ],
-      "note": "Rose Ryder leaves Pierce to live with members of the Powerhouse. Mike Mucho wants custody of Sam so the group can treat her.",
+      "note": "Pierce notices in time and takes the right fuel. These are incompatible versions of one stop.",
+      "locator": "Dæmonomania · The fuel stop · second version",
       "refs": [
-        9,
-        10
-      ]
-    },
-    {
-      "id": "ae-sam-deliverance",
-      "name": "Sam's Deliverance Crisis",
-      "t": 474,
-      "segment": "love-daemon",
-      "date": "Dæmonomania",
-      "era": "love-daemon",
-      "track": "faraway-hills",
-      "kind": "apocalypse",
-      "major": true,
-      "books": [
-        "Dæmonomania"
+        10,
+        13
       ],
-      "note": "Caught in a bitter custody fight between Rosie and Mike, dream-sensitive child Sam endures frightening deliverance rituals at the Powerhouse compound.",
-      "refs": [
-        10
-      ]
+      "segment": "love-daemon"
     },
     {
       "id": "ae-faraway-rescue",
-      "name": "Rosie & Pierce Rescue Sam",
-      "t": 490,
-      "segment": "love-daemon",
-      "date": "Dæmonomania",
+      "name": "Pierce helps save Sam",
+      "t": 491,
+      "date": "At the crisis",
       "era": "love-daemon",
       "track": "faraway-hills",
-      "kind": "convergence",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Dæmonomania"
       ],
-      "note": "Backed by Spofford and neighbors, Rosie and Pierce retrieve Sam from the Powerhouse crisis as Mike's militant zeal collapses into chastened remorse.",
+      "note": "Pierce helps the child even though he cannot bring Rose back to their former life.",
+      "locator": "Dæmonomania · The rescue",
       "refs": [
-        10
-      ]
+        11,
+        13
+      ],
+      "segment": "love-daemon",
+      "major": true
     },
     {
-      "id": "ae-book-completed",
-      "name": "Pierce Finishes Kraft's Legacy",
-      "t": 522,
+      "id": "ae-europe-pilgrimage",
+      "name": "Pierce follows Kraft abroad",
+      "t": 518,
+      "date": "After the rescue",
+      "era": "endless-pilgrimage",
+      "track": "kraft-archive",
+      "kind": "milestone",
+      "books": [
+        "Endless Things"
+      ],
+      "note": "Pierce retraces Kraft’s research through Europe. He never reaches Prague, despite its importance to the people he studies.",
+      "locator": "Endless Things · The European libraries",
+      "refs": [
+        11,
+        14,
+        18
+      ],
       "segment": "endless-pilgrimage",
-      "date": "Endless Things",
+      "major": true
+    },
+    {
+      "id": "ae-monastery",
+      "name": "The monastery insight",
+      "t": 534,
+      "date": "During the journey",
       "era": "endless-pilgrimage",
       "track": "kraft-archive",
       "kind": "revelation",
       "books": [
         "Endless Things"
       ],
-      "note": "With Kraft's papers assembled and Rosie rebuilding life in the valley, Pierce prepares to walk in person through the European landmarks of the secret history.",
+      "note": "On retreat Pierce sees how Kraft might have rewritten Bruno’s fate. This is an act of reading and imagining.",
+      "locator": "Endless Things · Pierce sees the tale",
       "refs": [
-        10
-      ]
+        14
+      ],
+      "segment": "endless-pilgrimage"
     },
     {
-      "id": "ae-europe-pilgrimage",
-      "name": "Pierce's European Pilgrimage",
-      "t": 556,
-      "segment": "endless-pilgrimage",
-      "date": "Endless Things",
+      "id": "ae-book-abandoned",
+      "name": "Pierce sets the book aside",
+      "t": 549,
+      "date": "After the quest",
       "era": "endless-pilgrimage",
-      "track": "bruno-rudolf",
+      "track": "kraft-archive",
       "kind": "milestone",
-      "major": true,
       "books": [
         "Endless Things"
       ],
-      "note": "Crossing the Atlantic, Pierce traces Bruno's and Dee's actual footsteps across Cold War Prague, Třeboň, Venice, and Rome, uniting scholarship with lived pilgrimage.",
+      "note": "Pierce gives up the ambition of writing the single book that would explain competing histories.",
+      "locator": "Endless Things · Renouncing the project",
+      "refs": [
+        11,
+        14
+      ],
+      "segment": "endless-pilgrimage"
+    },
+    {
+      "id": "ae-wedding",
+      "name": "Rosie marries Brent",
+      "t": 563,
+      "date": "About a year after the bus",
+      "era": "endless-pilgrimage",
+      "track": "faraway-hills",
+      "kind": "milestone",
+      "books": [
+        "Endless Things"
+      ],
+      "note": "Rosie marries Brent Spofford. This wedding marks the short interval covered by much of the quartet.",
+      "locator": "Endless Things · Rosie Rasmussen’s wedding",
       "refs": [
         10
-      ]
+      ],
+      "segment": "endless-pilgrimage",
+      "major": true,
+      "certainty": "inferred"
+    },
+    {
+      "id": "ae-family",
+      "name": "Pierce’s later family",
+      "t": 577,
+      "date": "Later glimpses",
+      "era": "endless-pilgrimage",
+      "track": "faraway-hills",
+      "kind": "milestone",
+      "books": [
+        "Endless Things"
+      ],
+      "note": "Scenes of marriage and adoptive fatherhood extend beyond the main year of the Faraway Hills story.",
+      "locator": "Endless Things · Marriage and adoptive fatherhood",
+      "refs": [
+        11,
+        18
+      ],
+      "segment": "endless-pilgrimage",
+      "certainty": "inferred"
     },
     {
       "id": "ae-double-history",
-      "name": "Return to Living Ægypt",
-      "t": 588,
-      "segment": "endless-pilgrimage",
-      "date": "Endless Things",
+      "name": "A mountain reconciliation",
+      "t": 592,
+      "date": "Closing pilgrimage",
       "era": "endless-pilgrimage",
       "track": "faraway-hills",
-      "kind": "convergence",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Endless Things"
       ],
-      "note": "Rosie marries Brent Spofford. Pierce continues to see the traces of a second history in ordinary life.",
+      "note": "A final ascent brings a reconciliation. Its place here marks the close of the book rather than an exact calendar date.",
+      "locator": "Endless Things · The mountaintop",
       "refs": [
-        10
-      ]
+        18
+      ],
+      "segment": "endless-pilgrimage"
     }
   ],
   "links": [
     {
-      "from": "ae-bruno-arrested",
-      "to": "ae-powerhouse-rise",
+      "from": "ae-college",
+      "to": "ae-bobby",
       "kind": "foreshadow",
       "certainty": "canonical",
-      "label": "Dæmonomania echo",
-      "shortLabel": "Dæmonomania echo",
+      "label": "A face forgotten",
+      "shortLabel": "A face forgotten",
+      "books": [
+        "Love & Sleep",
+        "Dæmonomania"
+      ],
+      "note": "An acquaintance from Kentucky reappears in Rose’s apartment.",
+      "locator": "Dæmonomania · Rose’s apartment",
+      "refs": [
+        7,
+        13
+      ]
+    },
+    {
+      "from": "ae-crystal",
+      "to": "ae-ball",
+      "kind": "time-jump",
+      "certainty": "disputed",
+      "label": "Toy out of time",
+      "shortLabel": "Toy out of time",
       "books": [
         "Dæmonomania"
       ],
-      "note": "The story pairs Bruno’s arrest with the Powerhouse crisis in the Faraway Hills."
+      "note": "The modern toy appears in the sixteenth century. The pairing with Dee’s crystal suggests a crossing, with no mechanism given.",
+      "locator": "Dæmonomania · The unexpected toy",
+      "refs": [
+        15
+      ]
+    },
+    {
+      "from": "ae-diesel",
+      "to": "ae-petrol",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "label": "A revised choice",
+      "shortLabel": "A revised choice",
+      "books": [
+        "Dæmonomania"
+      ],
+      "note": "The second version replaces the breakdown at the same fuel stop.",
+      "locator": "Dæmonomania · The fuel stop · second version",
+      "refs": [
+        10,
+        13
+      ]
     },
     {
       "from": "ae-bruno-burned",
+      "to": "ae-donkey",
+      "kind": "divergence",
+      "certainty": "disputed",
+      "label": "Bruno’s other fate",
+      "shortLabel": "Bruno’s other fate",
+      "books": [
+        "Dæmonomania",
+        "Endless Things"
+      ],
+      "note": "The fourth book imagines an escape just before the execution.",
+      "locator": "Endless Things · The Golden Ass revisited",
+      "refs": [
+        11,
+        14
+      ]
+    },
+    {
+      "from": "ae-kraft-writes",
       "to": "ae-europe-pilgrimage",
       "kind": "foreshadow",
       "certainty": "canonical",
-      "label": "Campo de' Fiori",
-      "shortLabel": "Campo de' Fiori",
+      "label": "A route revisited",
+      "shortLabel": "A route revisited",
       "books": [
+        "The Solitudes (Ægypt)",
         "Endless Things"
       ],
-      "note": "Pierce concludes his European pilgrimage standing where Giordano Bruno burned in 1600."
-    },
-    {
-      "from": "ae-kraft-dies",
-      "to": "ae-arcady-archive",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Estate archive",
-      "shortLabel": "Estate archive",
-      "books": [
-        "The Solitudes (Ægypt)"
-      ],
-      "note": "Kraft’s death leaves an unfinished manuscript for Pierce to study at Arcady."
-    },
-    {
-      "from": "ae-europe-pilgrimage",
-      "to": "ae-double-history",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Histories unite",
-      "shortLabel": "Histories unite",
-      "books": [
-        "Endless Things"
-      ],
-      "note": "Pierce's return home merges Renaissance memory with modern life in the Faraway Hills."
+      "note": "Pierce follows clues from Kraft’s much earlier travels.",
+      "locator": "Endless Things · The European libraries",
+      "refs": [
+        10,
+        14
+      ]
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "Read the Renaissance stories and the modern frame on separate scales. Dee’s diary and Bruno’s historical biography anchor the former. About a year separates Pierce’s arrival and Rosie’s wedding, while the last volume also looks further ahead.",
+    "uncertainty": "The first volume appeared as Ægypt and later as The Solitudes. The modern account leaves the authorship of some Renaissance scenes open. In the third book even a choice at a fuel pump can be narrated twice with different outcomes.",
+    "refs": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "travel": "Follow the modern ball backward into Dee’s study and the crystal forward through a chain of owners. At the execution compare the historical record with the escape imagined in Endless Things."
+  }
 }

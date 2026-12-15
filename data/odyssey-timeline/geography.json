@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "Heroic Trojan-Epoch chronology",
+  "calendar": "Forty-day reconstruction with earlier voyages",
   "sources": [
     "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0136",
     "https://www.gutenberg.org/ebooks/1727",
@@ -29,9 +29,30 @@
     "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap16",
     "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap22",
     "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap24",
-    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap23"
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap23",
+    "https://www.sfu.ca/classics/myth/odyssey.html",
+    "https://ogcma.byu.edu/OdysseusANCIENT_Homer.pdf#page=1",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap15",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap21",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap07",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap14",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap17",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap18",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap20"
   ],
-  "note": "The horizontal axis follows the order of narration. The vertical axis follows events in the story, including earlier tales told at Sparta and Scheria. The 41 days are a reconstruction from the poem’s time cues.",
+  "note": "Books I–XXIV run left to right. Read upward for the events as the characters experienced them. One point can stand for a story told more than once.",
+  "chronology": {
+    "basis": "Book numbers follow Samuel Butler’s translation. The day count follows the forty-day tables at Simon Fraser and Brigham Young, starting with the council in Book I.",
+    "uncertainty": "Books XIII–XV follow different travellers over the same days. Counting the two journeys consecutively would push the reunion back. The poem gives durations for particular crossings and stays, but the spacing of the earlier adventures is approximate.",
+    "travel": "Follow Telemachus back from Sparta alongside Odysseus on Ithaca. At Scheria the account of the voyage turns back to Troy, pauses for the listeners in Book XI and rejoins the frame in Book XIII.",
+    "refs": [
+      23,
+      24,
+      15,
+      18,
+      25
+    ]
+  },
   "warp": {
     "mode": "narrative",
     "readingScale": {
@@ -126,13 +147,13 @@
       {
         "t": 250,
         "segment": "od-nostos",
-        "label": "Years 1–3 after Troy",
+        "label": "Early wanderings",
         "major": true
       },
       {
         "t": 350,
         "segment": "od-ogygia",
-        "label": "Years 3–10 after Troy",
+        "label": "Seven years on Ogygia",
         "major": true
       },
       {
@@ -179,7 +200,7 @@
     {
       "id": "bk-2",
       "label": "Scheria & the Apologoi (Books V–XII)",
-      "dates": "Year 10, Days 7–34",
+      "dates": "Year 10, Days 7–33",
       "t0": 200,
       "t1": 300,
       "segment": "bk-2",
@@ -188,7 +209,7 @@
     {
       "id": "bk-3",
       "label": "The Return (Books XIII–XXIV)",
-      "dates": "Year 10, Days 34–41",
+      "dates": "Year 10, Days 34–40",
       "t0": 300,
       "t1": 400,
       "segment": "bk-3",
@@ -239,12 +260,14 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Return & Ithaca (Books XIII–XXIV)"
       ],
-      "note": "Recalled in Book XIX: visiting maternal grandfather Autolycus, young Odysseus is gored above the knee by a boar—the scar Eurycleia recognizes on Day 39.",
+      "note": "Eurycleia remembers how a boar wounded young Odysseus on a hunt with the sons of his grandfather Autolycus.",
       "order": 358.3,
       "orderSegment": "bk-3",
       "refs": [
         6
-      ]
+      ],
+      "certainty": "inferred",
+      "locator": "Book XIX"
     },
     {
       "id": "od-telemachus-birth",
@@ -265,7 +288,9 @@
       "orderSegment": "bk-1",
       "refs": [
         7
-      ]
+      ],
+      "certainty": "inferred",
+      "locator": "Book IV"
     },
     {
       "id": "od-trojan-horse",
@@ -288,14 +313,16 @@
       "refs": [
         7,
         17
-      ]
+      ],
+      "certainty": "inferred",
+      "locator": "Books IV, VIII"
     },
     {
       "id": "od-agamemnon-murder",
       "name": "Murder of Agamemnon",
       "t": 210,
       "segment": "od-nostos",
-      "date": "Year 1 after Troy",
+      "date": "After Troy",
       "era": "od-nostos",
       "track": "od-achaeans",
       "kind": "death",
@@ -304,20 +331,25 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Telemachy (Books I–IV)"
       ],
-      "note": "Recalled in Books I, III, IV, XI, XXIV: Aegisthus and Clytemnestra ambush Agamemnon at a banquet—the dark foil haunting Odysseus's homecoming.",
+      "note": "Zeus recalls Aegisthus’s crime. Nestor and Menelaus tell their versions before Odysseus reports hearing the story from the dead king himself.",
       "order": 116.7,
       "orderSegment": "bk-1",
       "refs": [
         8,
-        11
-      ]
+        11,
+        13,
+        7,
+        21
+      ],
+      "certainty": "inferred",
+      "locator": "Books I, III, IV, XI, XXIV"
     },
     {
       "id": "od-cicones-lotus",
-      "name": "Cicones & Lotus-Eaters",
+      "name": "Raid on Ismarus",
       "t": 222,
       "segment": "od-nostos",
-      "date": "Year 1 · Book IX",
+      "date": "Before Ogygia",
       "era": "od-nostos",
       "track": "od-odysseus",
       "kind": "battle",
@@ -325,19 +357,43 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "Twelve ships lose six men per vessel to the Cicones before northern gales sweep Odysseus off Cape Malea into mythic waters and the forgetful Lotus-Eaters.",
+      "note": "Odysseus recalls the raid on the Cicones. His men linger over the spoils, and the counterattack costs six men from each ship.",
       "order": 240.9,
       "orderSegment": "bk-2",
+      "refs": [
+        9
+      ],
+      "certainty": "inferred",
+      "locator": "Book IX"
+    },
+    {
+      "id": "od-lotus",
+      "name": "Lotus-Eaters",
+      "t": 228,
+      "date": "Before Ogygia",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Great Wanderings & Apologoi (Books V–XII)"
+      ],
+      "certainty": "inferred",
+      "order": 245,
+      "era": "od-nostos",
+      "segment": "od-nostos",
+      "orderSegment": "bk-2",
+      "track": "od-odysseus",
+      "note": "The scouts eat lotus and lose the wish to return. Odysseus forces them back to the ships.",
+      "locator": "Book IX",
       "refs": [
         9
       ]
     },
     {
       "id": "od-polyphemus",
-      "name": "Polyphemus Blinded & Cursed",
+      "name": "Polyphemus Calls on Poseidon",
       "t": 236,
       "segment": "od-nostos",
-      "date": "Year 1 · Book IX",
+      "date": "Before Ogygia",
       "era": "od-nostos",
       "track": "od-odysseus",
       "kind": "battle",
@@ -346,19 +402,21 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "Escaping as 'Nobody', Odysseus boasts his true name; Polyphemus invokes father Poseidon to ensure Odysseus returns late, alone, and to trouble at home.",
+      "note": "Odysseus escapes under the name Nobody, then boasts of his real identity. Polyphemus asks Poseidon to prevent his return or bring him back late and alone.",
       "order": 250.0,
       "orderSegment": "bk-2",
       "refs": [
         9
-      ]
+      ],
+      "certainty": "inferred",
+      "locator": "Book IX"
     },
     {
       "id": "od-aeolus-laestryg",
-      "name": "Aeolus & Laestrygonians",
+      "name": "The Bag of Winds",
       "t": 252,
       "segment": "od-nostos",
-      "date": "Year 2 · Book X",
+      "date": "Before Ogygia",
       "era": "od-nostos",
       "track": "od-odysseus",
       "kind": "apocalypse",
@@ -367,9 +425,33 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "In sight of Ithaca's hearthfires, crewmen unseal Aeolus's bag of winds; giant Laestrygonians smash eleven of Odysseus's twelve ships at Telepylus.",
+      "note": "Within sight of Ithaca, the crew open the bag of winds. The storm carries them back to Aeolus, who refuses a second gift.",
       "order": 259.1,
       "orderSegment": "bk-2",
+      "refs": [
+        10
+      ],
+      "certainty": "inferred",
+      "locator": "Book X"
+    },
+    {
+      "id": "od-fleet",
+      "name": "One Ship Escapes",
+      "t": 260,
+      "date": "Before Ogygia",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Great Wanderings & Apologoi (Books V–XII)"
+      ],
+      "certainty": "inferred",
+      "order": 264,
+      "era": "od-nostos",
+      "segment": "od-nostos",
+      "orderSegment": "bk-2",
+      "track": "od-odysseus",
+      "note": "At the Laestrygonian harbour, giants crush the ships inside the entrance. Odysseus escapes because he moored outside.",
+      "locator": "Book X",
       "refs": [
         10
       ]
@@ -379,7 +461,7 @@
       "name": "One Year on Circe's Aeaea",
       "t": 267,
       "segment": "od-nostos",
-      "date": "Years 2–3 · Book X",
+      "date": "Before Ogygia",
       "era": "od-nostos",
       "track": "od-odysseus",
       "kind": "milestone",
@@ -387,19 +469,21 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "Armed with Hermes' herb moly, Odysseus frees swine-transformed crewmen and stays one year on Aeaea; Elpenor falls from Circe's roof at departure.",
+      "note": "Hermes gives Odysseus moly to resist Circe. She restores his companions to human form and they stay a year. Elpenor falls from the roof before they leave.",
       "order": 268.2,
       "orderSegment": "bk-2",
       "refs": [
         10
-      ]
+      ],
+      "certainty": "inferred",
+      "locator": "Book X"
     },
     {
       "id": "od-nekyia",
-      "name": "Nekyia: Tiresias in Hades",
+      "name": "The Dead Speak to Odysseus",
       "t": 280,
       "segment": "od-nostos",
-      "date": "Year 3 · Book XI",
+      "date": "Before Ogygia",
       "era": "od-nostos",
       "track": "od-odysseus",
       "kind": "revelation",
@@ -408,19 +492,87 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "Book XI: Dead prophet Tiresias warns against touching Helios's cattle on Thrinacia and foretells Odysseus's inland oar journey; Odysseus meets mother Anticleia and Achilles.",
+      "note": "Elpenor asks for burial. Tiresias warns against harming the Sun’s cattle and foretells an inland journey with an oar. Odysseus also meets his mother Anticleia.",
       "order": 277.3,
       "orderSegment": "bk-2",
+      "refs": [
+        11
+      ],
+      "certainty": "inferred",
+      "locator": "Book XI"
+    },
+    {
+      "id": "od-shades",
+      "name": "Achilles Asks About His Son",
+      "t": 282,
+      "date": "Before Ogygia",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Great Wanderings & Apologoi (Books V–XII)"
+      ],
+      "certainty": "inferred",
+      "order": 281,
+      "era": "od-nostos",
+      "segment": "od-nostos",
+      "orderSegment": "bk-2",
+      "track": "od-odysseus",
+      "note": "After Agamemnon describes his murder, Achilles asks about Neoptolemus. Odysseus recalls the young warrior inside the wooden horse.",
+      "locator": "Book XI",
       "refs": [
         11
       ]
     },
     {
+      "id": "od-burial",
+      "name": "Elpenor’s Grave",
+      "t": 285,
+      "date": "Return to Aeaea",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Great Wanderings & Apologoi (Books V–XII)"
+      ],
+      "certainty": "inferred",
+      "order": 283,
+      "era": "od-nostos",
+      "segment": "od-nostos",
+      "orderSegment": "bk-2",
+      "track": "od-odysseus",
+      "note": "Back on Aeaea the crew bury Elpenor and set an oar on his mound. Circe describes dangers still ahead.",
+      "locator": "Book XII",
+      "refs": [
+        12
+      ]
+    },
+    {
+      "id": "od-sirens",
+      "name": "Sirens & Scylla",
+      "t": 289,
+      "date": "Before Thrinacia",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Great Wanderings & Apologoi (Books V–XII)"
+      ],
+      "certainty": "inferred",
+      "order": 285,
+      "era": "od-nostos",
+      "segment": "od-nostos",
+      "orderSegment": "bk-2",
+      "track": "od-odysseus",
+      "note": "Bound to the mast, Odysseus hears the Sirens while his crew row with stopped ears. As they watch Charybdis, Scylla snatches six men.",
+      "locator": "Book XII",
+      "refs": [
+        12
+      ]
+    },
+    {
       "id": "od-thrinacia",
-      "name": "Sirens, Scylla & Thrinacia",
+      "name": "The Cattle of the Sun",
       "t": 293,
       "segment": "od-nostos",
-      "date": "Year 3 · Book XII",
+      "date": "Before Ogygia",
       "era": "od-nostos",
       "track": "od-odysseus",
       "kind": "apocalypse",
@@ -429,9 +581,33 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "After passing the Sirens and losing six men to Scylla, starving crewmen led by Eurylochus slaughter Helios's sacred cattle; Zeus shatters the last ship, leaving Odysseus sole survivor.",
+      "note": "A month of contrary winds exhausts the stores. While Odysseus sleeps, Eurylochus persuades the starving crew to kill the Sun’s cattle.",
       "order": 286.4,
       "orderSegment": "bk-2",
+      "refs": [
+        12
+      ],
+      "certainty": "inferred",
+      "locator": "Book XII"
+    },
+    {
+      "id": "od-wreck",
+      "name": "Zeus Wrecks the Ship",
+      "t": 298,
+      "date": "After Thrinacia",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Great Wanderings & Apologoi (Books V–XII)"
+      ],
+      "certainty": "inferred",
+      "order": 291,
+      "era": "od-nostos",
+      "segment": "od-nostos",
+      "orderSegment": "bk-2",
+      "track": "od-olympus",
+      "note": "The Sun demands redress. After the crew set sail Zeus strikes the ship with lightning. Odysseus alone survives.",
+      "locator": "Book XII",
       "refs": [
         12
       ]
@@ -441,7 +617,7 @@
       "name": "Cast Ashore on Ogygia",
       "t": 316,
       "segment": "od-ogygia",
-      "date": "Years 3–10 · Book XII",
+      "date": "Start of the seven-year stay",
       "era": "od-ogygia",
       "track": "od-odysseus",
       "kind": "milestone",
@@ -450,16 +626,40 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "At the close of Book XII, Odysseus tells how he drifted for nine days before reaching Calypso’s island, the setting of Book V.",
+      "note": "After Zeus wrecks the last ship, Odysseus survives another passage by Charybdis. After nine days adrift he reaches Calypso on the tenth. He declines to repeat the rest of his story.",
       "order": 295.5,
       "orderSegment": "bk-2",
       "refs": [
         12
+      ],
+      "certainty": "inferred",
+      "locator": "Book XII"
+    },
+    {
+      "id": "od-proteus",
+      "name": "Proteus on Pharos",
+      "t": 344,
+      "date": "Before Menelaus returns",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Telemachy (Books I–IV)"
+      ],
+      "certainty": "inferred",
+      "order": 197,
+      "era": "od-ogygia",
+      "segment": "od-ogygia",
+      "orderSegment": "bk-1",
+      "track": "od-achaeans",
+      "note": "Menelaus describes catching the shape-changing sea god. Proteus reports that Calypso holds Odysseus on an island without ship or crew.",
+      "locator": "Book IV",
+      "refs": [
+        7
       ]
     },
     {
       "id": "od-orestes-menelaus",
-      "name": "Orestes & Menelaus Return",
+      "name": "Orestes Takes Revenge",
       "t": 354,
       "segment": "od-ogygia",
       "date": "Year 8 · Bks III–IV",
@@ -471,19 +671,21 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Telemachy (Books I–IV)"
       ],
-      "note": "In Book III Nestor recalls that Menelaus reached home on the day of the funeral feast for Aegisthus and Clytemnestra, after Orestes took revenge.",
+      "note": "Nestor says Orestes killed Aegisthus in the eighth year. Menelaus arrived home on the day of the funeral feast for Aegisthus and Clytemnestra.",
       "order": 161.1,
       "orderSegment": "bk-1",
       "refs": [
         13
-      ]
+      ],
+      "certainty": "inferred",
+      "locator": "Book III"
     },
     {
       "id": "od-suitors-shroud",
       "name": "Penelope's Shroud Exposed",
       "t": 384,
       "segment": "od-ogygia",
-      "date": "Year 9–10 · Book II",
+      "date": "Before the assembly",
       "era": "od-ogygia",
       "track": "od-telemachus",
       "kind": "divergence",
@@ -491,16 +693,18 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Telemachy (Books I–IV)"
       ],
-      "note": "In the fourth year of the suitors' occupation, a disloyal maid betrays Penelope's nightly unweaving of Laertes' shroud, bringing the Ithacan crisis to a head.",
+      "note": "Antinous tells the assembly that a maid betrayed Penelope’s trick in the fourth year. Each night she had undone her weaving of Laertes’ shroud.",
       "order": 138.9,
       "orderSegment": "bk-1",
       "refs": [
         14
-      ]
+      ],
+      "certainty": "inferred",
+      "locator": "Book II"
     },
     {
       "id": "od-day1-council",
-      "name": "Day 1: Council & Mentes",
+      "name": "Day 1 · Council & Mentes",
       "t": 406,
       "segment": "od-41days",
       "date": "Year 10 · Day 1",
@@ -512,16 +716,18 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Telemachy (Books I–IV)"
       ],
-      "note": "Book I opens with Poseidon away among the Ethiopians; Athena wins Zeus's assent and visits Ithaca disguised as Mentes to rouse Telemachus.",
+      "note": "With Poseidon away, Athena speaks for Odysseus. As Mentes she urges Telemachus to seek news of his father.",
       "order": 105.6,
       "orderSegment": "bk-1",
       "refs": [
         8
-      ]
+      ],
+      "certainty": "inferred",
+      "locator": "Book I"
     },
     {
       "id": "od-day2-assembly",
-      "name": "Day 2: Assembly & Night Sail",
+      "name": "Day 2 · Assembly & Night Sail",
       "t": 413,
       "segment": "od-41days",
       "date": "Year 10 · Day 2",
@@ -532,16 +738,18 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Telemachy (Books I–IV)"
       ],
-      "note": "Book II: Telemachus rebukes Antinous and Eurymachus before the Ithacan assembly; Athena (as Mentor) equips a ship and sails with him by night.",
+      "note": "Telemachus confronts the suitors in the assembly. Athena arranges a ship and sails with him in Mentor’s likeness.",
       "order": 127.8,
       "orderSegment": "bk-1",
       "refs": [
         14
-      ]
+      ],
+      "certainty": "inferred",
+      "locator": "Book II"
     },
     {
       "id": "od-day3-pylos",
-      "name": "Day 3: Nestor at Pylos",
+      "name": "Day 3 · Nestor at Pylos",
       "t": 419,
       "segment": "od-41days",
       "date": "Year 10 · Days 3–4",
@@ -552,16 +760,18 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Telemachy (Books I–IV)"
       ],
-      "note": "Book III: King Nestor recounts the quarrels at Troy and Agamemnon's fate, then sends son Pisistratus by chariot with Telemachus via Pherae toward Sparta.",
+      "note": "At Pylos, Nestor remembers the Greeks’ quarrel after Troy and tells of Agamemnon’s fate. His son Pisistratus escorts Telemachus toward Sparta.",
       "order": 150.0,
       "orderSegment": "bk-1",
       "refs": [
         13
-      ]
+      ],
+      "certainty": "inferred",
+      "locator": "Book III"
     },
     {
       "id": "od-day5-6-sparta",
-      "name": "Days 5–6: Sparta & Ambush",
+      "name": "Days 5–6 · Sparta",
       "t": 425,
       "segment": "od-41days",
       "date": "Year 10 · Days 5–6",
@@ -573,16 +783,40 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Telemachy (Books I–IV)"
       ],
-      "note": "Book IV: Menelaus and Helen reveal Proteus's news that Odysseus lives on Ogygia; back in Ithaca, Antinous stations an ambush ship off Asteris.",
+      "note": "At a double wedding in Sparta, Menelaus and Helen recognize their guest as Odysseus’s son. Menelaus tells him what he learned about Odysseus from Proteus.",
       "order": 172.2,
       "orderSegment": "bk-1",
+      "refs": [
+        7
+      ],
+      "certainty": "inferred",
+      "locator": "Book IV"
+    },
+    {
+      "id": "od-ambush",
+      "name": "The Trap at Asteris",
+      "t": 426,
+      "date": "Day 6",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Telemachy (Books I–IV)"
+      ],
+      "certainty": "inferred",
+      "order": 199,
+      "era": "od-41days",
+      "segment": "od-41days",
+      "orderSegment": "bk-1",
+      "track": "od-telemachus",
+      "note": "The suitors learn of the voyage and lie in wait between Ithaca and Same. Athena sends Penelope a dream in the likeness of her sister.",
+      "locator": "Book IV",
       "refs": [
         7
       ]
     },
     {
       "id": "od-day7-12-ogygia",
-      "name": "Days 7–12: Hermes at Ogygia",
+      "name": "Days 7–12 · Hermes at Ogygia",
       "t": 433,
       "segment": "od-41days",
       "date": "Year 10 · Days 7–12",
@@ -594,16 +828,18 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "Book V: Hermes delivers Zeus's decree on Day 7; Odysseus builds a timber raft (Days 8–11) and sails east on Day 12 for 17 fair days.",
+      "note": "Hermes delivers Zeus’s order to Calypso. Odysseus builds a raft in four days and sails on the fifth.",
       "order": 204.5,
       "orderSegment": "bk-2",
       "refs": [
         15
-      ]
+      ],
+      "certainty": "inferred",
+      "locator": "Book V"
     },
     {
       "id": "od-day29-31-storm",
-      "name": "Days 29–31: Storm & Scheria",
+      "name": "Days 29–31 · Storm & Scheria",
       "t": 442,
       "segment": "od-41days",
       "date": "Year 10 · Days 29–31",
@@ -615,16 +851,18 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "Book V: Returning from Ethiopia on Day 29, Poseidon shatters the raft; aided by Ino (Leucothea)'s veil, Odysseus swims two nights to Scheria on Day 31.",
+      "note": "Odysseus sights land on the eighteenth day at sea. Poseidon wrecks the raft. With Ino’s veil he survives two nights in the water and reaches Scheria.",
       "order": 213.6,
       "orderSegment": "bk-2",
       "refs": [
         15
-      ]
+      ],
+      "certainty": "inferred",
+      "locator": "Book V"
     },
     {
       "id": "od-day32-nausicaa",
-      "name": "Day 32: Nausicaa & Alcinous",
+      "name": "Day 32 · Nausicaa",
       "t": 450,
       "segment": "od-41days",
       "date": "Year 10 · Day 32",
@@ -635,16 +873,40 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "Books VI–VII: Athena sends Nausicaa to the river; Odysseus supplicates Queen Arete and King Alcinous, winning promise of homeward passage.",
+      "note": "Athena prompts Nausicaa to go to the river. When the maids scatter, the princess stands her ground and helps the stranger.",
       "order": 222.7,
       "orderSegment": "bk-2",
       "refs": [
         16
+      ],
+      "certainty": "inferred",
+      "locator": "Book VI"
+    },
+    {
+      "id": "od-arete",
+      "name": "Arete Questions the Stranger",
+      "t": 453,
+      "date": "Day 32",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Great Wanderings & Apologoi (Books V–XII)"
+      ],
+      "certainty": "inferred",
+      "order": 226,
+      "era": "od-41days",
+      "segment": "od-41days",
+      "orderSegment": "bk-2",
+      "track": "od-odysseus",
+      "note": "Arete recognizes the clothes her daughter gave the stranger. He explains his journey from Calypso and his meeting with Nausicaa before identifying himself the next evening.",
+      "locator": "Book VII",
+      "refs": [
+        27
       ]
     },
     {
       "id": "od-day33-apologoi",
-      "name": "Day 33: Games & Apologoi",
+      "name": "Day 33 · Games & Apologoi",
       "t": 459,
       "segment": "od-41days",
       "date": "Year 10 · Day 33",
@@ -662,11 +924,35 @@
       "refs": [
         17,
         9
+      ],
+      "certainty": "inferred",
+      "locator": "Books VIII, IX"
+    },
+    {
+      "id": "od-interlude",
+      "name": "The Listeners Interrupt",
+      "t": 460,
+      "date": "Day 33 · Night",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Great Wanderings & Apologoi (Books V–XII)"
+      ],
+      "certainty": "inferred",
+      "order": 279,
+      "era": "od-41days",
+      "segment": "od-41days",
+      "orderSegment": "bk-2",
+      "track": "od-odysseus",
+      "note": "The scene returns briefly to the hall. Arete addresses the guests and Alcinous asks about the men of Troy. Odysseus resumes his account of the dead.",
+      "locator": "Book XI",
+      "refs": [
+        11
       ]
     },
     {
       "id": "od-day34-35-ithaca",
-      "name": "Days 34–35: Ithaca & Eumaeus",
+      "name": "Days 34–35 · Homecoming",
       "t": 468,
       "segment": "od-41days",
       "date": "Year 10 · Days 34–35",
@@ -678,19 +964,65 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Return & Ithaca (Books XIII–XXIV)"
       ],
-      "note": "Books XIII–XIV: Phaeacians land sleeping Odysseus at Phorcys Harbor (Poseidon petrifies their ship); Athena disguises him as a beggar to lodge with swineherd Eumaeus.",
+      "note": "The Phaeacians leave Odysseus asleep on Ithaca. Poseidon turns their ship to stone on its return. Athena reveals the island to Odysseus and disguises him as a beggar.",
       "order": 308.3,
       "orderSegment": "bk-3",
       "refs": [
         18
+      ],
+      "certainty": "inferred",
+      "locator": "Book XIII"
+    },
+    {
+      "id": "od-hut",
+      "name": "The Stranger’s Cretan Tale",
+      "t": 469,
+      "date": "Day 35",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Return & Ithaca (Books XIII–XXIV)"
+      ],
+      "certainty": "inferred",
+      "order": 313,
+      "era": "od-41days",
+      "segment": "od-41days",
+      "orderSegment": "bk-3",
+      "track": "od-odysseus",
+      "note": "Eumaeus feeds the stranger, who invents a Cretan past and claims to have news of Odysseus. The invented adventures belong to the telling at the hut.",
+      "locator": "Book XIV",
+      "refs": [
+        28
+      ]
+    },
+    {
+      "id": "od-return-telemachus",
+      "name": "Telemachus Sails Home",
+      "t": 472,
+      "date": "Day 35–36",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Return & Ithaca (Books XIII–XXIV)"
+      ],
+      "certainty": "inferred",
+      "order": 319,
+      "era": "od-41days",
+      "segment": "od-41days",
+      "orderSegment": "bk-3",
+      "track": "od-telemachus",
+      "note": "Athena warns Telemachus at Sparta. He returns via Pherae and Pylos, takes Theoclymenus aboard and sails clear of the suitors’ ambush.",
+      "locator": "Book XV",
+      "refs": [
+        25
       ]
     },
     {
       "id": "od-day36-38-reunion",
-      "name": "Days 36–38: Father & Son",
+      "name": "Day 37 · Father & Son",
       "t": 476,
       "segment": "od-41days",
-      "date": "Year 10 · Days 36–38",
+      "date": "Year 10 · Day 37",
       "era": "od-41days",
       "track": "od-telemachus",
       "kind": "convergence",
@@ -699,19 +1031,65 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Return & Ithaca (Books XIII–XXIV)"
       ],
-      "note": "Books XV–XVI: Warned by Athena in Sparta (Day 36), Telemachus collects prophet Theoclymenus at Pylos, skirts the ambush, and reunites with Odysseus at Eumaeus's hut (Day 38).",
+      "note": "Telemachus reaches Eumaeus’s hut. While the swineherd takes news to Penelope, Athena changes Odysseus’s appearance and father and son plan their attack.",
       "order": 325.0,
       "orderSegment": "bk-3",
       "refs": [
         19
+      ],
+      "certainty": "inferred",
+      "locator": "Book XVI"
+    },
+    {
+      "id": "od-argos",
+      "name": "Argos Knows His Master",
+      "t": 479,
+      "date": "Day 38",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Return & Ithaca (Books XIII–XXIV)"
+      ],
+      "certainty": "inferred",
+      "order": 331,
+      "era": "od-41days",
+      "segment": "od-41days",
+      "orderSegment": "bk-3",
+      "track": "od-odysseus",
+      "note": "Odysseus enters town with Eumaeus. The old dog recognizes him and dies. In the hall Antinous strikes the stranger with a footstool.",
+      "locator": "Book XVII",
+      "refs": [
+        29
+      ]
+    },
+    {
+      "id": "od-irus",
+      "name": "The Fight with Irus",
+      "t": 480,
+      "date": "Day 38",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Return & Ithaca (Books XIII–XXIV)"
+      ],
+      "certainty": "inferred",
+      "order": 337,
+      "era": "od-41days",
+      "segment": "od-41days",
+      "orderSegment": "bk-3",
+      "track": "od-odysseus",
+      "note": "The suitors offer a prize to make the two beggars fight. Odysseus defeats Irus while holding back his strength.",
+      "locator": "Book XVIII",
+      "refs": [
+        30
       ]
     },
     {
       "id": "od-day39-scar",
-      "name": "Day 39: Palace & Scar",
+      "name": "Day 38 · Eurycleia’s Discovery",
       "t": 483,
       "segment": "od-41days",
-      "date": "Year 10 · Day 39",
+      "date": "Year 10 · Day 38",
       "era": "od-41days",
       "track": "od-odysseus",
       "kind": "discovery",
@@ -720,19 +1098,87 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Return & Ithaca (Books XIII–XXIV)"
       ],
-      "note": "Books XVII–XIX: Faithful dog Argos dies; Odysseus endures Antinous's footstool, interviews Penelope by hearthlight, and is recognized by nurse Eurycleia washing his Parnassus scar.",
-      "order": 341.7,
+      "note": "Penelope questions the stranger. Washing his feet, Eurycleia recognizes the old wound. Odysseus swears her to silence.",
+      "order": 360,
       "orderSegment": "bk-3",
+      "refs": [
+        6
+      ],
+      "certainty": "inferred",
+      "locator": "Book XIX"
+    },
+    {
+      "id": "od-dream",
+      "name": "Penelope’s Dream",
+      "t": 484,
+      "date": "Day 38",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Return & Ithaca (Books XIII–XXIV)"
+      ],
+      "certainty": "inferred",
+      "order": 362,
+      "era": "od-41days",
+      "segment": "od-41days",
+      "orderSegment": "bk-3",
+      "track": "od-telemachus",
+      "note": "Penelope tells of an eagle killing her geese. She doubts the favourable interpretation and announces the contest for the following day.",
+      "locator": "Book XIX",
       "refs": [
         6
       ]
     },
     {
+      "id": "od-prophet",
+      "name": "A Vision in the Hall",
+      "t": 486,
+      "date": "Day 39",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Return & Ithaca (Books XIII–XXIV)"
+      ],
+      "certainty": "inferred",
+      "order": 366,
+      "era": "od-41days",
+      "segment": "od-41days",
+      "orderSegment": "bk-3",
+      "track": "od-telemachus",
+      "note": "While the suitors laugh, Theoclymenus sees blood, darkness and ghosts. He leaves the hall after warning them.",
+      "locator": "Book XX",
+      "refs": [
+        31
+      ]
+    },
+    {
+      "id": "od-contest",
+      "name": "Twelve Axes",
+      "t": 488,
+      "date": "Day 39",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Return & Ithaca (Books XIII–XXIV)"
+      ],
+      "certainty": "inferred",
+      "order": 370,
+      "era": "od-41days",
+      "segment": "od-41days",
+      "orderSegment": "bk-3",
+      "track": "od-odysseus",
+      "note": "Penelope brings out the bow. Odysseus shows his scar to the two loyal herdsmen and shoots through the axes after the suitors fail to string it.",
+      "locator": "Book XXI",
+      "refs": [
+        26
+      ]
+    },
+    {
       "id": "od-day40-bow",
-      "name": "Day 40: Bow & Slaughter",
+      "name": "Day 39 · The Suitors Fall",
       "t": 490,
       "segment": "od-41days",
-      "date": "Year 10 · Day 40",
+      "date": "Year 10 · Day 39",
       "era": "od-41days",
       "track": "od-odysseus",
       "kind": "battle",
@@ -741,20 +1187,87 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Return & Ithaca (Books XIII–XXIV)"
       ],
-      "note": "Books XX–XXIII: On Apollo's feast day, Odysseus strings the great bow, shoots through twelve axes, slays all 108 suitors with Telemachus, Eumaeus, and Philoetius, and passes Penelope's olive-tree bed test.",
+      "note": "After the contest Odysseus shoots Antinous and reveals himself. Telemachus, Eumaeus and Philoetius fight at his side.",
       "order": 375.0,
       "orderSegment": "bk-3",
       "refs": [
-        20,
+        20
+      ],
+      "certainty": "inferred",
+      "locator": "Book XXII"
+    },
+    {
+      "id": "od-bed",
+      "name": "The Rooted Bed",
+      "t": 492,
+      "date": "Day 39",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Return & Ithaca (Books XIII–XXIV)"
+      ],
+      "certainty": "inferred",
+      "order": 380,
+      "era": "od-41days",
+      "segment": "od-41days",
+      "orderSegment": "bk-3",
+      "track": "od-odysseus",
+      "note": "Penelope orders the marriage bed moved. Odysseus describes building it around a living olive tree, the proof she needs. Athena delays dawn as the couple exchange stories.",
+      "locator": "Book XXIII",
+      "refs": [
         22
       ]
     },
     {
-      "id": "od-day41-peace",
-      "name": "Day 41: Laertes & Peace",
-      "t": 495,
+      "id": "od-shades-suitors",
+      "name": "The Second Descent",
+      "t": 494,
+      "date": "Day 40",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Return & Ithaca (Books XIII–XXIV)"
+      ],
+      "certainty": "inferred",
+      "order": 385,
+      "era": "od-41days",
       "segment": "od-41days",
-      "date": "Year 10 · Day 41",
+      "orderSegment": "bk-3",
+      "track": "od-olympus",
+      "note": "Hermes leads the suitors’ shades below. Amphimedon retells the contest and the attack from the suitors’ side. The descent opens Book XXIV without a precise time.",
+      "locator": "Book XXIV",
+      "refs": [
+        21
+      ]
+    },
+    {
+      "id": "od-laertes",
+      "name": "The Orchard Test",
+      "t": 496,
+      "date": "Day 40",
+      "kind": "milestone",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Return & Ithaca (Books XIII–XXIV)"
+      ],
+      "certainty": "inferred",
+      "order": 391,
+      "era": "od-41days",
+      "segment": "od-41days",
+      "orderSegment": "bk-3",
+      "track": "od-odysseus",
+      "note": "Laertes asks for proof. Odysseus shows his scar and names the trees his father gave him as a child.",
+      "locator": "Book XXIV",
+      "refs": [
+        21
+      ]
+    },
+    {
+      "id": "od-day41-peace",
+      "name": "Day 40 · Peace on Ithaca",
+      "t": 499,
+      "segment": "od-41days",
+      "date": "Year 10 · Day 40",
       "era": "od-41days",
       "track": "od-olympus",
       "kind": "convergence",
@@ -763,12 +1276,14 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Return & Ithaca (Books XIII–XXIV)"
       ],
-      "note": "Book XXIV: Hermes conducts suitors' shades to Hades; Odysseus reveals himself to father Laertes; Zeus's thunderbolt and Athena halt the kin-feud and seal peace on Ithaca.",
-      "order": 391.7,
+      "note": "Laertes kills Eupeithes, father of Antinous. Zeus sends a thunderbolt and Athena stops the fighting.",
+      "order": 398,
       "orderSegment": "bk-3",
       "refs": [
         21
-      ]
+      ],
+      "certainty": "inferred",
+      "locator": "Book XXIV"
     }
   ],
   "links": [
@@ -777,13 +1292,19 @@
       "to": "od-cicones-lotus",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Nostos begins",
-      "shortLabel": "Nostos begins",
+      "label": "Leaving Troy",
+      "shortLabel": "Leaving Troy",
       "books": [
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "Sack of Troy launches Odysseus's twelve ships homeward."
+      "note": "The Cicones are Odysseus’s first stop after Troy.",
+      "locator": "Books IV, VIII → Book IX",
+      "refs": [
+        7,
+        17,
+        9
+      ]
     },
     {
       "from": "od-polyphemus",
@@ -796,7 +1317,12 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "Polyphemus's prayer drives Poseidon's wrath through the Day 29 wreck."
+      "note": "Polyphemus's prayer drives Poseidon's wrath through the Day 29 wreck.",
+      "locator": "Book IX → Book V",
+      "refs": [
+        9,
+        15
+      ]
     },
     {
       "from": "od-nekyia",
@@ -809,7 +1335,12 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "Tiresias's prophecy of doom if Helios's cattle are harmed is fulfilled on Thrinacia."
+      "note": "Tiresias's prophecy of doom if Helios's cattle are harmed is fulfilled on Thrinacia.",
+      "locator": "Book XI → Book XII",
+      "refs": [
+        11,
+        12
+      ]
     },
     {
       "from": "od-boar-scar",
@@ -822,46 +1353,67 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Return & Ithaca (Books XIII–XXIV)"
       ],
-      "note": "Eurycleia touches the old Parnassus boar scar during the Book XIX foot-washing."
+      "note": "Eurycleia touches the old Parnassus boar scar during the Book XIX foot-washing.",
+      "locator": "Book XIX → Book XIX",
+      "refs": [
+        6
+      ]
     },
     {
       "from": "od-day33-apologoi",
       "to": "od-polyphemus",
       "kind": "retrograde",
       "certainty": "canonical",
-      "label": "Apologoi Bk IX",
-      "shortLabel": "Apologoi Bk IX",
+      "label": "Polyphemus",
+      "shortLabel": "Polyphemus",
       "books": [
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "Retrograde narrative leap: Odysseus tells the Phaeacians of Polyphemus (Year 1)."
+      "note": "Odysseus tells his hosts what happened in the cave.",
+      "locator": "Books VIII, IX → Book IX",
+      "refs": [
+        17,
+        9
+      ]
     },
     {
       "from": "od-day33-apologoi",
       "to": "od-nekyia",
       "kind": "retrograde",
       "certainty": "canonical",
-      "label": "Apologoi Bk XI",
-      "shortLabel": "Apologoi Bk XI",
+      "label": "The dead",
+      "shortLabel": "The dead",
       "books": [
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "Retrograde narrative leap: Odysseus recounts the Underworld Nekyia (Year 3)."
+      "note": "The tale at Scheria reaches the world of the dead.",
+      "locator": "Books VIII, IX → Book XI",
+      "refs": [
+        17,
+        9,
+        11
+      ]
     },
     {
       "from": "od-day33-apologoi",
       "to": "od-thrinacia",
       "kind": "retrograde",
       "certainty": "canonical",
-      "label": "Apologoi Bk XII",
-      "shortLabel": "Apologoi Bk XII",
+      "label": "Thrinacia",
+      "shortLabel": "Thrinacia",
       "books": [
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "Retrograde narrative leap: Odysseus recounts Thrinacia's wreck leading to Ogygia."
+      "note": "The account turns to the killing of the Sun’s cattle.",
+      "locator": "Books VIII, IX → Book XII",
+      "refs": [
+        17,
+        9,
+        12
+      ]
     },
     {
       "from": "od-day1-council",
@@ -874,11 +1426,16 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Telemachy (Books I–IV)"
       ],
-      "note": "Mentes' visit spurs Telemachus to call the assembly and sail."
+      "note": "Mentes' visit spurs Telemachus to call the assembly and sail.",
+      "locator": "Book I → Book II",
+      "refs": [
+        8,
+        14
+      ]
     },
     {
-      "from": "od-day5-6-sparta",
-      "to": "od-day36-38-reunion",
+      "from": "od-ambush",
+      "to": "od-return-telemachus",
       "kind": "causal",
       "certainty": "canonical",
       "label": "Ambush evaded",
@@ -888,7 +1445,12 @@
         "The Telemachy (Books I–IV)",
         "The Return & Ithaca (Books XIII–XXIV)"
       ],
-      "note": "Suitors' Asteris trap forces Telemachus's nocturnal detour to Eumaeus's shore."
+      "note": "Athena warns Telemachus about the suitors lying in wait.",
+      "locator": "Book IV → Book XV",
+      "refs": [
+        7,
+        25
+      ]
     },
     {
       "from": "od-day7-12-ogygia",
@@ -901,7 +1463,11 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Great Wanderings & Apologoi (Books V–XII)"
       ],
-      "note": "Release from Ogygia puts Odysseus back in Poseidon's sight on Day 29."
+      "note": "Release from Ogygia puts Odysseus back in Poseidon's sight on Day 29.",
+      "locator": "Book V → Book V",
+      "refs": [
+        15
+      ]
     },
     {
       "from": "od-day34-35-ithaca",
@@ -914,7 +1480,12 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Return & Ithaca (Books XIII–XXIV)"
       ],
-      "note": "Odysseus and Telemachus's parallel Year 10 tracks merge at Eumaeus's hut."
+      "note": "Odysseus and Telemachus's parallel Year 10 tracks merge at Eumaeus's hut.",
+      "locator": "Book XIII → Book XVI",
+      "refs": [
+        18,
+        19
+      ]
     },
     {
       "from": "od-day40-bow",
@@ -927,7 +1498,116 @@
         "The Odyssey — Full Poem (Books I–XXIV)",
         "The Return & Ithaca (Books XIII–XXIV)"
       ],
-      "note": "Slaughter of the suitors provokes their kinsmen until Athena enforces peace."
+      "note": "Slaughter of the suitors provokes their kinsmen until Athena enforces peace.",
+      "locator": "Book XXII → Book XXIV",
+      "refs": [
+        20,
+        21
+      ]
+    },
+    {
+      "from": "od-nekyia",
+      "to": "od-interlude",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Back to the hall",
+      "shortLabel": "Back to the hall",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Great Wanderings & Apologoi (Books V–XII)"
+      ],
+      "note": "The narration returns to the listeners before Odysseus recounts his encounters with the Greek leaders.",
+      "locator": "Book XI → Book XI",
+      "refs": [
+        11
+      ]
+    },
+    {
+      "from": "od-interlude",
+      "to": "od-shades",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Story resumes",
+      "shortLabel": "Story resumes",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Great Wanderings & Apologoi (Books V–XII)"
+      ],
+      "note": "Alcinous’s question prompts the story of the heroes’ shades.",
+      "locator": "Book XI → Book XI",
+      "refs": [
+        11
+      ]
+    },
+    {
+      "from": "od-thrinacia",
+      "to": "od-wreck",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "The Sun’s demand",
+      "shortLabel": "The Sun’s demand",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Great Wanderings & Apologoi (Books V–XII)"
+      ],
+      "note": "Helios demands punishment from Zeus for the slaughter of his herd.",
+      "locator": "Book XII → Book XII",
+      "refs": [
+        12
+      ]
+    },
+    {
+      "from": "od-return-telemachus",
+      "to": "od-day36-38-reunion",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Father and son",
+      "shortLabel": "Father and son",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Return & Ithaca (Books XIII–XXIV)"
+      ],
+      "note": "The return from Sparta meets the homecoming from Scheria at Eumaeus’s hut.",
+      "locator": "Book XV → Book XVI",
+      "refs": [
+        25,
+        19
+      ]
+    },
+    {
+      "from": "od-day39-scar",
+      "to": "od-boar-scar",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Remembering the hunt",
+      "shortLabel": "Remembering the hunt",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Return & Ithaca (Books XIII–XXIV)"
+      ],
+      "note": "As the nurse feels the scar, the narration turns back to its origin on Parnassus.",
+      "locator": "Book XIX → Book XIX",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "from": "od-day40-bow",
+      "to": "od-shades-suitors",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Another account",
+      "shortLabel": "Another account",
+      "books": [
+        "The Odyssey — Full Poem (Books I–XXIV)",
+        "The Return & Ithaca (Books XIII–XXIV)"
+      ],
+      "note": "Amphimedon gives Agamemnon the suitors’ version of the fight.",
+      "locator": "Book XXII → Book XXIV",
+      "refs": [
+        20,
+        21
+      ]
     }
   ]
 }

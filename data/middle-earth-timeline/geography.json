@@ -18,7 +18,23 @@
     "https://tolkiengateway.net/wiki/Timeline/Third_Age",
     "https://tolkiengateway.net/wiki/Attack_on_Dol_Guldur",
     "https://tolkiengateway.net/wiki/Slag-hills",
-    "https://tolkiengateway.net/wiki/One_Ring"
+    "https://tolkiengateway.net/wiki/One_Ring",
+    "https://tolkiengateway.net/wiki/Timeline/Years_of_the_Trees",
+    "https://tolkiengateway.net/wiki/Timeline/First_Age",
+    "https://tolkiengateway.net/wiki/The_Fall_of_Gondolin",
+    "https://tolkiengateway.net/wiki/Third_Age_3019",
+    "https://tolkiengateway.net/w/index.php?title=Fourth_Age",
+    "https://tolkiengateway.net/wiki/Of_Beren_and_L%C3%BAthien",
+    "https://tolkiengateway.net/wiki/Template%3ACoh-chapters",
+    "https://tolkiengateway.net/wiki/Timeline/Second_Age",
+    "https://tolkiengateway.net/wiki/Order_of_Wizards",
+    "https://tolkiengateway.net/wiki/Third_Age_2941",
+    "https://tolkiengateway.net/wiki/Riddles_in_the_Dark",
+    "https://tolkiengateway.net/wiki/Third_Age_2942",
+    "https://tolkiengateway.net/wiki/Timeline_of_Frodo_Baggins",
+    "https://tolkiengateway.net/wiki/Third_Age_3018",
+    "https://tolkiengateway.net/wiki/Mid-year%27s_Day",
+    "https://tolkiengateway.net/wiki/Timeline/Fourth_Age"
   ],
   "note": "Dates follow the calendars of each Age. The spacing emphasizes successive scenes, especially in the last years of the Third Age. Use the dates to compare elapsed time.",
   "scale": {
@@ -244,8 +260,8 @@
       "label": "Sauron",
       "color": "#1652b8",
       "region": "elves",
-      "tStart": 152,
-      "tEnd": 469,
+      "tStart": 152.2,
+      "tEnd": 295.8,
       "note": "Morgoth's foremost lieutenant turned Dark Lord across three Ages until the One Ring melts in Sammath Naur."
     },
     {
@@ -253,8 +269,8 @@
       "label": "Galadriel",
       "color": "#b52332",
       "region": "shadow",
-      "tStart": 76,
-      "tEnd": 499,
+      "tStart": 80.2,
+      "tEnd": 494.8,
       "note": "Noldorin exile who endures six millennia in Middle-earth, guards Lórien with Nenya, and passes the test of the Ring."
     },
     {
@@ -262,8 +278,8 @@
       "label": "Elrond",
       "color": "#0c7c66",
       "region": "elves",
-      "tStart": 188,
-      "tEnd": 499,
+      "tStart": 253.2,
+      "tEnd": 494.8,
       "note": "Son of Eärendil, herald to Gil-galad at Mount Doom, Lord of Rivendell, and witness to the dawn of the Fourth Age."
     },
     {
@@ -271,8 +287,8 @@
       "label": "Bilbo Baggins",
       "color": "#c4680c",
       "region": "ring",
-      "tStart": 382,
-      "tEnd": 499,
+      "tStart": 384.7,
+      "tEnd": 494.8,
       "note": "Burglar of Erebor, unlikely finder of the One Ring, and author of There and Back Again."
     },
     {
@@ -280,8 +296,8 @@
       "label": "Frodo Baggins",
       "color": "#742c94",
       "region": "ring",
-      "tStart": 389,
-      "tEnd": 499,
+      "tStart": 393.2,
+      "tEnd": 494.8,
       "note": "The Ring-bearer's pilgrimage from Bag End to the Cracks of Doom and finally to healing across the Sundering Seas."
     },
     {
@@ -289,8 +305,8 @@
       "label": "Aragorn",
       "color": "#a8336e",
       "region": "ring",
-      "tStart": 408,
-      "tEnd": 596,
+      "tStart": 409.2,
+      "tEnd": 591.8,
       "note": "Aragorn leads the Host of the West at the Black Gate and reigns as King Elessar from TA 3019 to FoA 120."
     },
     {
@@ -298,17 +314,17 @@
       "label": "Samwise Gamgee",
       "color": "#5b6d16",
       "region": "ring",
-      "tStart": 402,
-      "tEnd": 554,
-      "note": "Frodo's steadfast gardener, brief Ring-bearer in Cirith Ungol, seven-term Mayor of the Shire, and last Hobbit to sail West."
+      "tStart": 406.2,
+      "tEnd": 549.8,
+      "note": "Sam carries the Ring briefly, rescues Frodo and returns to the Shire. His family preserves the tradition of a westward voyage."
     }
   ],
   "sessions": [
     {
       "id": "sess-me-darkening",
       "name": "Darkening of Valinor",
-      "t0": 77,
-      "t1": 87,
+      "t0": 80.2,
+      "t1": 83.8,
       "segment": "yt",
       "region": "shadow",
       "members": [
@@ -320,75 +336,45 @@
       ]
     },
     {
-      "id": "sess-me-alqualonde",
-      "name": "Kinslaying at Alqualondë",
-      "t0": 87,
-      "t1": 97,
+      "id": "sess-me-ice",
+      "name": "Crossing the Helcaraxë",
+      "t0": 96.2,
+      "t1": 99.8,
       "segment": "yt",
       "region": "elves",
       "members": [
         "rb-2"
       ],
-      "eventId": "me-alqualonde",
+      "eventId": "me-ice",
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ]
     },
     {
-      "id": "sess-me-sun-rises",
-      "name": "First Rising of the Sun",
-      "t0": 101,
-      "t1": 111,
-      "segment": "fa",
-      "region": "mortals",
-      "members": [
-        "rb-2"
-      ],
-      "eventId": "me-sun-rises",
-      "books": [
-        "The Silmarillion (Quenta Silmarillion)"
-      ]
-    },
-    {
-      "id": "sess-me-beren-luthien",
-      "name": "Quest of the Silmaril",
-      "t0": 153,
-      "t1": 163,
+      "id": "sess-me-huan",
+      "name": "Huan defeats Sauron",
+      "t0": 152.2,
+      "t1": 155.8,
       "segment": "fa",
       "region": "elves",
       "members": [
         "rb-1"
       ],
-      "eventId": "me-beren-luthien",
+      "eventId": "me-huan",
       "books": [
-        "Beren and Lúthien"
-      ]
-    },
-    {
-      "id": "sess-me-war-wrath",
-      "name": "War of Wrath",
-      "t0": 189,
-      "t1": 199,
-      "segment": "fa",
-      "region": "elves",
-      "members": [
-        "rb-3"
-      ],
-      "eventId": "me-war-wrath",
-      "books": [
+        "Beren and Lúthien",
         "The Silmarillion (Quenta Silmarillion)"
       ]
     },
     {
       "id": "sess-me-rings-forged",
       "name": "Rings of Power Forged",
-      "t0": 238,
-      "t1": 248,
+      "t0": 241.2,
+      "t1": 244.8,
       "segment": "sa",
       "region": "elves",
       "members": [
-        "rb-1",
-        "rb-2"
+        "rb-1"
       ],
       "eventId": "me-rings-forged",
       "books": [
@@ -398,8 +384,8 @@
     {
       "id": "sess-me-one-ring",
       "name": "One Ring Forged at Orodruin",
-      "t0": 246,
-      "t1": 256,
+      "t0": 249.2,
+      "t1": 252.8,
       "segment": "sa",
       "region": "shadow",
       "members": [
@@ -411,10 +397,25 @@
       ]
     },
     {
+      "id": "sess-me-eregion",
+      "name": "Fall of Eregion",
+      "t0": 253.2,
+      "t1": 256.8,
+      "segment": "sa",
+      "region": "elves",
+      "members": [
+        "rb-3"
+      ],
+      "eventId": "me-eregion",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ]
+    },
+    {
       "id": "sess-me-akallabeth",
       "name": "Downfall of Númenor",
-      "t0": 279,
-      "t1": 289,
+      "t0": 282.2,
+      "t1": 285.8,
       "segment": "sa",
       "region": "mortals",
       "members": [
@@ -427,9 +428,9 @@
     },
     {
       "id": "sess-me-last-alliance",
-      "name": "War of the Last Alliance",
-      "t0": 289,
-      "t1": 299,
+      "name": "Last Alliance defeats Sauron",
+      "t0": 292.2,
+      "t1": 295.8,
       "segment": "sa",
       "region": "mortals",
       "members": [
@@ -442,10 +443,25 @@
       ]
     },
     {
+      "id": "sess-me-burglar",
+      "name": "Bilbo joins the company",
+      "t0": 384.7,
+      "t1": 388.3,
+      "segment": "ta-long",
+      "region": "ring",
+      "members": [
+        "rb-4"
+      ],
+      "eventId": "me-burglar",
+      "books": [
+        "The Hobbit"
+      ]
+    },
+    {
       "id": "sess-me-riddles",
       "name": "Riddles in the Dark",
-      "t0": 383,
-      "t1": 393,
+      "t0": 386.2,
+      "t1": 389.8,
       "segment": "ta-long",
       "region": "ring",
       "members": [
@@ -459,8 +475,8 @@
     {
       "id": "sess-me-five-armies",
       "name": "Battle of Five Armies",
-      "t0": 387,
-      "t1": 397,
+      "t0": 390.2,
+      "t1": 393.8,
       "segment": "ta-long",
       "region": "mortals",
       "members": [
@@ -472,10 +488,25 @@
       ]
     },
     {
+      "id": "sess-me-auction",
+      "name": "The auction at Bag End",
+      "t0": 391.2,
+      "t1": 394.8,
+      "segment": "ta-long",
+      "region": "ring",
+      "members": [
+        "rb-4"
+      ],
+      "eventId": "me-auction",
+      "books": [
+        "The Hobbit"
+      ]
+    },
+    {
       "id": "sess-me-farewell-party",
       "name": "Bilbo's Farewell Party",
-      "t0": 390,
-      "t1": 400,
+      "t0": 393.2,
+      "t1": 396.8,
       "segment": "ta-long",
       "region": "ring",
       "members": [
@@ -490,8 +521,8 @@
     {
       "id": "sess-me-flight-shire",
       "name": "Flight from the Shire",
-      "t0": 403,
-      "t1": 413,
+      "t0": 406.2,
+      "t1": 409.8,
       "segment": "ta-war",
       "region": "ring",
       "members": [
@@ -504,15 +535,33 @@
       ]
     },
     {
-      "id": "sess-me-weathertop",
-      "name": "Attack on Weathertop",
-      "t0": 409,
-      "t1": 419,
+      "id": "sess-me-bree",
+      "name": "Strider at Bree",
+      "t0": 409.2,
+      "t1": 412.8,
       "segment": "ta-war",
       "region": "ring",
       "members": [
         "rb-5",
-        "rb-6"
+        "rb-6",
+        "rb-7"
+      ],
+      "eventId": "me-bree",
+      "books": [
+        "The Fellowship of the Ring"
+      ]
+    },
+    {
+      "id": "sess-me-weathertop",
+      "name": "Attack on Weathertop",
+      "t0": 412.2,
+      "t1": 415.8,
+      "segment": "ta-war",
+      "region": "ring",
+      "members": [
+        "rb-5",
+        "rb-6",
+        "rb-7"
       ],
       "eventId": "me-weathertop",
       "books": [
@@ -522,8 +571,8 @@
     {
       "id": "sess-me-council-elrond",
       "name": "Council of Elrond",
-      "t0": 416,
-      "t1": 426,
+      "t0": 419.2,
+      "t1": 422.8,
       "segment": "ta-war",
       "region": "elves",
       "members": [
@@ -539,15 +588,34 @@
       ]
     },
     {
+      "id": "sess-me-departure",
+      "name": "Nine Walkers depart",
+      "t0": 423.2,
+      "t1": 426.8,
+      "segment": "ta-war",
+      "region": "elves",
+      "members": [
+        "rb-3",
+        "rb-5",
+        "rb-6",
+        "rb-7"
+      ],
+      "eventId": "me-departure",
+      "books": [
+        "The Fellowship of the Ring"
+      ]
+    },
+    {
       "id": "sess-me-khazad-dum",
       "name": "Bridge of Khazad-dûm",
-      "t0": 425,
-      "t1": 435,
+      "t0": 428.2,
+      "t1": 431.8,
       "segment": "ta-war",
       "region": "ring",
       "members": [
         "rb-5",
-        "rb-6"
+        "rb-6",
+        "rb-7"
       ],
       "eventId": "me-khazad-dum",
       "books": [
@@ -555,10 +623,27 @@
       ]
     },
     {
+      "id": "sess-me-mirror",
+      "name": "Galadriel’s mirror",
+      "t0": 432.2,
+      "t1": 435.8,
+      "segment": "ta-war",
+      "region": "elves",
+      "members": [
+        "rb-2",
+        "rb-5",
+        "rb-7"
+      ],
+      "eventId": "me-mirror",
+      "books": [
+        "The Fellowship of the Ring"
+      ]
+    },
+    {
       "id": "sess-me-amon-hen",
       "name": "Breaking of the Fellowship",
-      "t0": 433,
-      "t1": 443,
+      "t0": 436.2,
+      "t1": 439.8,
       "segment": "ta-war",
       "region": "ring",
       "members": [
@@ -572,10 +657,41 @@
       ]
     },
     {
+      "id": "sess-me-boromir",
+      "name": "Boromir’s last words",
+      "t0": 436.2,
+      "t1": 439.8,
+      "segment": "ta-war",
+      "region": "mortals",
+      "members": [
+        "rb-6"
+      ],
+      "eventId": "me-boromir",
+      "books": [
+        "The Two Towers"
+      ]
+    },
+    {
+      "id": "sess-me-gollum",
+      "name": "Gollum becomes guide",
+      "t0": 438.2,
+      "t1": 441.8,
+      "segment": "ta-war",
+      "region": "ring",
+      "members": [
+        "rb-5",
+        "rb-7"
+      ],
+      "eventId": "me-gollum",
+      "books": [
+        "The Two Towers"
+      ]
+    },
+    {
       "id": "sess-me-helms-deep",
-      "name": "Hornburg & Fall of Isengard",
-      "t0": 440,
-      "t1": 450,
+      "name": "Defence of the Hornburg",
+      "t0": 443.2,
+      "t1": 446.8,
       "segment": "ta-war",
       "region": "mortals",
       "members": [
@@ -587,10 +703,57 @@
       ]
     },
     {
+      "id": "sess-me-morannon",
+      "name": "No road through the Gate",
+      "t0": 445.2,
+      "t1": 448.8,
+      "segment": "ta-war",
+      "region": "ring",
+      "members": [
+        "rb-5",
+        "rb-7"
+      ],
+      "eventId": "me-morannon",
+      "books": [
+        "The Two Towers"
+      ]
+    },
+    {
+      "id": "sess-me-faramir",
+      "name": "Faramir in Ithilien",
+      "t0": 447.2,
+      "t1": 450.8,
+      "segment": "ta-war",
+      "region": "ring",
+      "members": [
+        "rb-5",
+        "rb-7"
+      ],
+      "eventId": "me-faramir",
+      "books": [
+        "The Two Towers"
+      ]
+    },
+    {
+      "id": "sess-me-paths",
+      "name": "Paths of the Dead",
+      "t0": 448.2,
+      "t1": 451.8,
+      "segment": "ta-war",
+      "region": "mortals",
+      "members": [
+        "rb-6"
+      ],
+      "eventId": "me-paths",
+      "books": [
+        "The Return of the King"
+      ]
+    },
+    {
       "id": "sess-me-cirith-ungol",
-      "name": "Shelob's Lair & Cirith Ungol",
-      "t0": 446,
-      "t1": 456,
+      "name": "Shelob and the capture",
+      "t0": 449.2,
+      "t1": 452.8,
       "segment": "ta-war",
       "region": "ring",
       "members": [
@@ -603,10 +766,26 @@
       ]
     },
     {
+      "id": "sess-me-rescue",
+      "name": "Sam finds Frodo",
+      "t0": 451.2,
+      "t1": 454.8,
+      "segment": "ta-war",
+      "region": "ring",
+      "members": [
+        "rb-5",
+        "rb-7"
+      ],
+      "eventId": "me-rescue",
+      "books": [
+        "The Return of the King"
+      ]
+    },
+    {
       "id": "sess-me-pelennor",
       "name": "Battle of Pelennor Fields",
-      "t0": 451,
-      "t1": 461,
+      "t0": 454.2,
+      "t1": 457.8,
       "segment": "ta-war",
       "region": "mortals",
       "members": [
@@ -618,10 +797,25 @@
       ]
     },
     {
+      "id": "sess-me-gate",
+      "name": "Aragorn at the Black Gate",
+      "t0": 461.2,
+      "t1": 464.8,
+      "segment": "ta-war",
+      "region": "mortals",
+      "members": [
+        "rb-6"
+      ],
+      "eventId": "me-gate",
+      "books": [
+        "The Return of the King"
+      ]
+    },
+    {
       "id": "sess-me-mount-doom",
       "name": "Ring Destroyed at Orodruin",
-      "t0": 458,
-      "t1": 468,
+      "t0": 461.2,
+      "t1": 464.8,
       "segment": "ta-war",
       "region": "shadow",
       "members": [
@@ -636,12 +830,12 @@
     {
       "id": "sess-me-coronation",
       "name": "Coronation of King Elessar",
-      "t0": 467,
-      "t1": 477,
+      "t0": 470.2,
+      "t1": 473.8,
       "segment": "ta-war",
       "region": "mortals",
       "members": [
-        "rb-3",
+        "rb-5",
         "rb-6"
       ],
       "eventId": "me-coronation",
@@ -650,10 +844,26 @@
       ]
     },
     {
+      "id": "sess-me-wedding",
+      "name": "Arwen and Aragorn wed",
+      "t0": 473.2,
+      "t1": 476.8,
+      "segment": "ta-war",
+      "region": "mortals",
+      "members": [
+        "rb-3",
+        "rb-6"
+      ],
+      "eventId": "me-wedding",
+      "books": [
+        "The Return of the King"
+      ]
+    },
+    {
       "id": "sess-me-scouring",
       "name": "Scouring of the Shire",
-      "t0": 476,
-      "t1": 486,
+      "t0": 479.2,
+      "t1": 482.8,
       "segment": "ta-war",
       "region": "ring",
       "members": [
@@ -668,8 +878,8 @@
     {
       "id": "sess-me-grey-havens",
       "name": "Sailing from Grey Havens",
-      "t0": 488,
-      "t1": 498,
+      "t0": 491.2,
+      "t1": 494.8,
       "segment": "ta-war",
       "region": "elves",
       "members": [
@@ -686,9 +896,9 @@
     },
     {
       "id": "sess-me-sam-sails",
-      "name": "Samwise Sails West",
-      "t0": 543,
-      "t1": 553,
+      "name": "Sam gives up the Red Book",
+      "t0": 546.2,
+      "t1": 549.8,
       "segment": "foa",
       "region": "ring",
       "members": [
@@ -702,8 +912,8 @@
     {
       "id": "sess-me-elessar-death",
       "name": "Passing of King Elessar",
-      "t0": 585,
-      "t1": 595,
+      "t0": 588.2,
+      "t1": 591.8,
       "segment": "foa",
       "region": "mortals",
       "members": [
@@ -736,11 +946,10 @@
       "t1": 187,
       "kind": "reign",
       "books": [
-        "Beren and Lúthien",
-        "The Fall of Gondolin",
-        "The Silmarillion (Quenta Silmarillion)"
+        "The Silmarillion (Quenta Silmarillion)",
+        "The Fall of Gondolin"
       ],
-      "note": "FA 116 – FA 510 — Turgon's secret white city in Tumladen endures nearly four centuries before Maeglin's treachery brings Morgoth's dragons and Balrogs."
+      "note": "Turgon’s city remains hidden until Maeglin reveals its position."
     },
     {
       "id": "sp-3",
@@ -774,9 +983,9 @@
       "t1": 367,
       "kind": "era",
       "books": [
-        "The Hobbit"
+        "The Return of the King"
       ],
-      "note": "TA 2063 – TA 2460 — Four-century respite after Gandalf drives the Necromancer from Dol Guldur, ending when Sauron returns in greater strength."
+      "note": "TA 2063–2460. Sauron withdraws from Dol Guldur when Gandalf investigates. His return ends the respite."
     },
     {
       "id": "sp-6",
@@ -831,7 +1040,11 @@
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "The Firstborn awaken beneath starlight by Cuiviénen, beginning the reckoning of Elven history and prompting Oromë to summon them west to Valinor."
+      "note": "The first Elves awaken beside Cuiviénen under the stars. This begins the First Age long before the first rising of the Sun.",
+      "locator": "The Silmarillion (Quenta Silmarillion) · chapter 3, Cuiviénen",
+      "refs": [
+        12
+      ]
     },
     {
       "id": "me-silmarils",
@@ -846,7 +1059,11 @@
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Fëanor captures the blended light of Laurelin and Telperion inside three imperishable jewels, igniting Melkor's covetousness and the Doom of Mandos."
+      "note": "Fëanor preserves the mingled light of the Two Trees in three jewels. Melkor covets them.",
+      "locator": "The Silmarillion (Quenta Silmarillion) · chapter 7, the jewels",
+      "refs": [
+        12
+      ]
     },
     {
       "id": "me-darkening",
@@ -861,12 +1078,16 @@
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Melkor and Ungoliant poison the Two Trees of Valinor, slay Finwë at Formenos, and flee to Middle-earth with the Silmarils, sparking the Oath of Fëanor."
+      "note": "Ungoliant drains the Two Trees. Melkor kills Finwë and takes the Silmarils from Formenos. Fëanor and his sons swear their oath.",
+      "locator": "The Silmarillion (Quenta Silmarillion) · chapters 8–9, the Darkening",
+      "refs": [
+        12
+      ]
     },
     {
       "id": "me-alqualonde",
       "name": "Kinslaying at Alqualondë",
-      "t": 92,
+      "t": 88,
       "segment": "yt",
       "date": "YT 1495",
       "era": "yt",
@@ -875,7 +1096,31 @@
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Fëanor's host slays the Teleri to seize their swan-ships, drawing Mandos's curse as Fingolfin and Galadriel endure the Grinding Ice of Helcaraxë."
+      "note": "Fëanor’s followers seize ships from the Teleri by force. Mandos pronounces the Doom the following year.",
+      "locator": "The Silmarillion (Quenta Silmarillion) · chapter 9, the ships",
+      "refs": [
+        12
+      ]
+    },
+    {
+      "id": "me-ice",
+      "kind": "milestone",
+      "name": "Crossing the Helcaraxë",
+      "t": 98,
+      "segment": "yt",
+      "era": "yt",
+      "date": "YT 1500",
+      "track": "elves",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Fingolfin’s people, including Galadriel, finish the crossing of the Grinding Ice after Fëanor abandons them.",
+      "locator": "The Silmarillion (Quenta Silmarillion) · chapters 9 and 13, the crossing",
+      "refs": [
+        12,
+        13
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-sun-rises",
@@ -890,7 +1135,11 @@
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Anar rises in the west as Fingolfin's host enters Beleriand, while mortal Men awaken in Hildórien to begin the solar reckoning of the First Age."
+      "note": "The Sun first rises in the west. Men awaken in Hildórien. The solar count of the First Age begins here.",
+      "locator": "The Silmarillion (Quenta Silmarillion) · chapter 12, the first Men",
+      "refs": [
+        13
+      ]
     },
     {
       "id": "me-bragollach",
@@ -905,7 +1154,11 @@
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Morgoth unleashes rivers of flame, Glaurung, and Balrogs across Ard-galen, shattering the 400-year siege and driving Fingolfin to his fatal duel at Angband's gates."
+      "note": "Morgoth breaks the siege of Angband with fire and the dragon Glaurung. Fingolfin challenges Morgoth in the aftermath.",
+      "locator": "The Silmarillion (Quenta Silmarillion) · chapter 18, Battle of Sudden Flame",
+      "refs": [
+        13
+      ]
     },
     {
       "id": "me-beren-meets",
@@ -917,24 +1170,57 @@
       "track": "elves",
       "kind": "convergence",
       "books": [
-        "Beren and Lúthien"
+        "Beren and Lúthien",
+        "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Sole survivor of Barahir's outlaws, Beren penetrates Doriath's enchantment and beholds Lúthien dancing among hemlocks; King Thingol demands a Silmaril as bride-price."
+      "note": "Beren enters Doriath and sees Lúthien dancing. Thingol later demands a Silmaril as the price of their marriage.",
+      "locator": "Beren and Lúthien · Beren’s first sight of Lúthien",
+      "refs": [
+        17,
+        13
+      ]
+    },
+    {
+      "id": "me-huan",
+      "kind": "milestone",
+      "name": "Huan defeats Sauron",
+      "t": 154,
+      "segment": "fa",
+      "era": "fa",
+      "date": "FA 465",
+      "track": "elves",
+      "books": [
+        "Beren and Lúthien",
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Finrod dies defending Beren. Lúthien and Huan overcome Sauron and free Beren from his prison.",
+      "locator": "Beren and Lúthien · the rescue at Tol-in-Gaurhoth",
+      "refs": [
+        13,
+        17
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-beren-luthien",
       "name": "Quest of the Silmaril",
       "t": 158,
       "segment": "fa",
-      "date": "FA 465 – FA 466",
+      "date": "FA 466",
       "era": "fa",
       "track": "elves",
       "kind": "milestone",
       "major": true,
       "books": [
-        "Beren and Lúthien"
+        "Beren and Lúthien",
+        "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "After Finrod Felagund falls at Tol-in-Gaurhoth and Huan defeats Sauron, Lúthien enchants Morgoth's court while Beren cuts a Silmaril from the Iron Crown."
+      "note": "Lúthien sings Morgoth to sleep and Beren cuts one Silmaril from the Iron Crown. Carcharoth bites off the hand that holds it.",
+      "locator": "Beren and Lúthien · the Iron Crown",
+      "refs": [
+        17,
+        13
+      ]
     },
     {
       "id": "me-nirnaeth",
@@ -947,9 +1233,36 @@
       "kind": "battle",
       "major": true,
       "books": [
-        "The Children of Húrin"
+        "The Children of Húrin",
+        "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Maedhros's Union is shattered by Easterling treachery; Fingon falls and Morgoth captures Húrin alive, cursing his bloodline from Thangorodrim."
+      "note": "Maedhros's Union is shattered by Easterling treachery; Fingon falls and Morgoth captures Húrin alive, cursing his bloodline from Thangorodrim.",
+      "locator": "The Children of Húrin · chapters 2–3, Húrin before Morgoth",
+      "refs": [
+        13,
+        18
+      ]
+    },
+    {
+      "id": "me-beleg",
+      "kind": "milestone",
+      "name": "Túrin kills Beleg",
+      "t": 168,
+      "segment": "fa",
+      "era": "fa",
+      "date": "FA 489",
+      "track": "mortals",
+      "books": [
+        "The Children of Húrin",
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Beleg cuts Túrin’s bonds. Waking in terror, Túrin mistakes his rescuer for an enemy and kills him. Gwindor leads him away.",
+      "locator": "The Children of Húrin · chapter 9, the death of Beleg",
+      "refs": [
+        13,
+        18
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-nargothrond",
@@ -961,9 +1274,15 @@
       "track": "mortals",
       "kind": "apocalypse",
       "books": [
-        "The Children of Húrin"
+        "The Children of Húrin",
+        "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Túrin's bridge over Narog invites Glaurung's dragon-host, destroying Finrod's hidden realm and setting Túrin on his fatal path toward Brethil."
+      "note": "Túrin's bridge over Narog invites Glaurung's dragon-host, destroying Finrod's hidden realm and setting Túrin on his fatal path toward Brethil.",
+      "locator": "The Children of Húrin · chapter 11, the fall of Nargothrond",
+      "refs": [
+        13,
+        18
+      ]
     },
     {
       "id": "me-tuor-gondolin",
@@ -975,9 +1294,15 @@
       "track": "elves",
       "kind": "convergence",
       "books": [
-        "The Fall of Gondolin"
+        "The Fall of Gondolin",
+        "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Passing Túrin by Eithel Ivrin, Tuor reaches the Hidden City and weds Idril Celebrindal; Turgon refuses Ulmo's plea to abandon Gondolin, though Idril builds a secret escape tunnel."
+      "note": "Tuor reaches the hidden city with Voronwë. Turgon rejects Ulmo’s warning. Tuor’s marriage to Idril follows years later.",
+      "locator": "The Fall of Gondolin · Tuor bears Ulmo’s message",
+      "refs": [
+        13,
+        14
+      ]
     },
     {
       "id": "me-turin-doom",
@@ -990,9 +1315,36 @@
       "kind": "death",
       "major": true,
       "books": [
-        "The Children of Húrin"
+        "The Children of Húrin",
+        "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Glaurung's dying words lift his spell from Niënor, revealing she married her brother Túrin; both perish in Brethil, fulfilling Morgoth's curse on Húrin."
+      "note": "Glaurung's dying words lift his spell from Niënor, revealing she married her brother Túrin; both perish in Brethil, fulfilling Morgoth's curse on Húrin.",
+      "locator": "The Children of Húrin · chapters 16–18, the dragon and Túrin’s death",
+      "refs": [
+        13,
+        18
+      ]
+    },
+    {
+      "id": "me-idril",
+      "kind": "milestone",
+      "name": "Tuor marries Idril",
+      "t": 182,
+      "segment": "fa",
+      "era": "fa",
+      "date": "FA 502",
+      "track": "elves",
+      "books": [
+        "The Fall of Gondolin",
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Tuor and Idril marry in Gondolin. Their son Eärendil is born the following year.",
+      "locator": "The Fall of Gondolin · the wedding in Gondolin",
+      "refs": [
+        13,
+        14
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-gondolin",
@@ -1005,9 +1357,34 @@
       "kind": "apocalypse",
       "major": true,
       "books": [
-        "The Fall of Gondolin"
+        "The Fall of Gondolin",
+        "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Led by Maeglin's treachery, Morgoth's host overwhelms Gondolin; Turgon, Glorfindel, and Ecthelion fall while Tuor, Idril, and young Eärendil escape south."
+      "note": "Maeglin has revealed Gondolin’s location. The city falls, but Tuor, Idril and Eärendil escape through the secret way.",
+      "locator": "The Fall of Gondolin · the assault and the escape",
+      "refs": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": "me-earendil",
+      "kind": "milestone",
+      "name": "Eärendil reaches Aman",
+      "t": 191,
+      "segment": "fa",
+      "era": "fa",
+      "date": "FA 542",
+      "track": "elves",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "With the Silmaril, Eärendil and Elwing reach Valinor to ask the Valar for help against Morgoth.",
+      "locator": "The Silmarillion (Quenta Silmarillion) · chapter 24, the voyage",
+      "refs": [
+        13
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-war-wrath",
@@ -1022,7 +1399,11 @@
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Guided by the Silmaril, Eärendil wins the Valar's aid; the Host of Valinor chains Morgoth beyond the Doors of Night, though Beleriand sinks beneath the sea."
+      "note": "The Host of Valinor lands in Beleriand. The war ends with Morgoth defeated and much of the continent beneath the sea.",
+      "locator": "The Silmarillion (Quenta Silmarillion) · chapter 24, War of Wrath",
+      "refs": [
+        13
+      ]
     },
     {
       "id": "me-numenor-founded",
@@ -1036,7 +1417,11 @@
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "The Edain settle the star-shaped island raised from Belegaer; Elros chooses mortality while his twin brother Elrond chooses the kindred of the Eldar."
+      "note": "The Edain settle the star-shaped island raised from Belegaer; Elros chooses mortality while his twin brother Elrond chooses the kindred of the Eldar.",
+      "locator": "The Silmarillion (Quenta Silmarillion) · Akallabêth, settlement of Númenor",
+      "refs": [
+        19
+      ]
     },
     {
       "id": "me-rings-forged",
@@ -1051,7 +1436,11 @@
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Disguised as Annatar, Sauron guides the smiths of Eregion to craft the Sixteen Rings, while Celebrimbor secretly forges the Three Elven Rings untouched by him."
+      "note": "Sauron teaches the smiths of Eregion. Celebrimbor later completes the Three without Sauron’s direct involvement.",
+      "locator": "The Silmarillion (Quenta Silmarillion) · Of the Rings of Power, Eregion",
+      "refs": [
+        19
+      ]
     },
     {
       "id": "me-one-ring",
@@ -1066,7 +1455,30 @@
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Sauron pours the greater part of his native power into the One Ring to dominate the bearers of the other Rings; the Elves perceive him and hide the Three."
+      "note": "Sauron pours the greater part of his native power into the One Ring to dominate the bearers of the other Rings; the Elves perceive him and hide the Three.",
+      "locator": "The Silmarillion (Quenta Silmarillion) · Of the Rings of Power, Orodruin",
+      "refs": [
+        19
+      ]
+    },
+    {
+      "id": "me-eregion",
+      "kind": "milestone",
+      "name": "Fall of Eregion",
+      "t": 255,
+      "segment": "sa",
+      "era": "sa",
+      "date": "SA 1697",
+      "track": "elves",
+      "books": [
+        "The Silmarillion (Quenta Silmarillion)"
+      ],
+      "note": "Sauron overruns Eregion. Celebrimbor dies and Elrond establishes a refuge at Imladris.",
+      "locator": "The Silmarillion (Quenta Silmarillion) · Of the Rings of Power, the war in Eriador",
+      "refs": [
+        19
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-akallabeth",
@@ -1081,14 +1493,18 @@
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Corrupted by Sauron, Ar-Pharazôn invades Aman; Ilúvatar sinks Númenor and removes Valinor from the circles of the world while Elendil's Faithful flee to Middle-earth."
+      "note": "Corrupted by Sauron, Ar-Pharazôn invades Aman; Ilúvatar sinks Númenor and removes Valinor from the circles of the world while Elendil's Faithful flee to Middle-earth.",
+      "locator": "The Silmarillion (Quenta Silmarillion) · Akallabêth, the Great Armament",
+      "refs": [
+        19
+      ]
     },
     {
       "id": "me-last-alliance",
-      "name": "War of the Last Alliance",
+      "name": "Last Alliance defeats Sauron",
       "t": 294,
       "segment": "sa",
-      "date": "SA 3434 – SA 3441",
+      "date": "SA 3441",
       "era": "sa",
       "track": "mortals",
       "kind": "battle",
@@ -1096,7 +1512,11 @@
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Gil-galad and Elendil overthrow Sauron on the slopes of Orodruin at the cost of their lives; Isildur takes the One Ring as weregild instead of destroying it."
+      "note": "After the siege of Barad-dûr, Gil-galad and Elendil overthrow Sauron on the slopes of Orodruin and die. Isildur cuts the Ring from Sauron’s hand.",
+      "locator": "The Silmarillion (Quenta Silmarillion) · Of the Rings of Power, the Last Alliance",
+      "refs": [
+        19
+      ]
     },
     {
       "id": "me-gladden",
@@ -1111,7 +1531,12 @@
       "books": [
         "The Fellowship of the Ring"
       ],
-      "note": "Ambushed returning to Arnor, Isildur is betrayed when the Ring slips from his finger in the River Anduin, vanishing from knowledge for nearly 2,500 years."
+      "note": "Ambushed returning to Arnor, Isildur is betrayed when the Ring slips from his finger in the River Anduin, vanishing from knowledge for nearly 2,500 years.",
+      "locator": "The Fellowship of the Ring · book II, chapter 2, Elrond’s account",
+      "refs": [
+        8,
+        11
+      ]
     },
     {
       "id": "me-istari",
@@ -1123,9 +1548,16 @@
       "track": "elves",
       "kind": "milestone",
       "books": [
-        "Backstory / Prologue"
+        "The Return of the King"
       ],
-      "note": "The Valar dispatch Saruman, Gandalf, Radagast, and the Blue Wizards as cloaked emissaries to rally Middle-earth's Free Peoples; Círdan entrusts Narya to Gandalf."
+      "note": "Appendix B places the coming of the Wizards around this time. A later account places the two Blue Wizards in the Second Age, so this marker need not date every arrival.",
+      "locator": "The Return of the King · Appendix B, Third Age introduction",
+      "refs": [
+        8,
+        20,
+        5
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "me-deagol-smeagol",
@@ -1143,8 +1575,10 @@
       "note": "Déagol finds the One Ring in the river near the Gladden Fields. Sméagol kills him and takes it. Appendix B gives an approximate year.",
       "certainty": "inferred",
       "refs": [
-        7
-      ]
+        7,
+        11
+      ],
+      "locator": "The Fellowship of the Ring · book I, chapter 2, Gandalf’s account"
     },
     {
       "id": "me-smaug",
@@ -1158,14 +1592,37 @@
       "books": [
         "The Hobbit"
       ],
-      "note": "The golden fire-drake Smaug descends from the Withered Heath, obliterates Dale, and drives Thrór's Dwarves into 171 years of wandering exile."
+      "note": "Thorin recounts the coming of Smaug, the ruin of Dale and the flight of the Dwarves from Erebor.",
+      "locator": "The Hobbit · chapter 1, Thorin’s story",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "me-burglar",
+      "kind": "milestone",
+      "name": "Bilbo joins the company",
+      "t": 386.5,
+      "segment": "ta-long",
+      "era": "ta-long",
+      "date": "Apr TA 2941",
+      "track": "ring",
+      "books": [
+        "The Hobbit"
+      ],
+      "note": "After an unexpected party at Bag End, Bilbo catches up with Thorin’s company at the Green Dragon.",
+      "locator": "The Hobbit · chapters 1–2",
+      "refs": [
+        21
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-riddles",
       "name": "Riddles in the Dark",
       "t": 388,
       "segment": "ta-long",
-      "date": "Jul TA 2941",
+      "date": "TA 2941 · under the mountains",
       "era": "ta-long",
       "track": "ring",
       "kind": "discovery",
@@ -1173,17 +1630,39 @@
       "books": [
         "The Hobbit"
       ],
-      "note": "Separated from Thorin's company in Goblin-town, Bilbo pockets Gollum's lost Ring and wins his escape by a riddle game—an act of pity that shapes the world's fate.",
+      "note": "Bilbo finds the Ring before meeting Gollum. In the revised text Gollum has promised to show the way out. The original edition offered the Ring as a prize.",
       "refs": [
+        21,
+        22,
         8
-      ]
+      ],
+      "locator": "The Hobbit · chapter 5, revised 1951 text"
+    },
+    {
+      "id": "me-bard",
+      "kind": "milestone",
+      "name": "Bard brings down Smaug",
+      "t": 390,
+      "segment": "ta-long",
+      "era": "ta-long",
+      "date": "TA 2941 · Lake-town",
+      "track": "mortals",
+      "books": [
+        "The Hobbit"
+      ],
+      "note": "Smaug leaves the Mountain to attack Lake-town. Bard kills him, leaving the treasure unguarded by the dragon.",
+      "locator": "The Hobbit · chapter 14, Fire and Water",
+      "refs": [
+        21
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-five-armies",
       "name": "Battle of Five Armies",
       "t": 392,
       "segment": "ta-long",
-      "date": "Nov TA 2941",
+      "date": "Late TA 2941",
       "era": "ta-long",
       "track": "mortals",
       "kind": "battle",
@@ -1193,9 +1672,30 @@
       ],
       "note": "After Bard kills Smaug, Dwarves, Men and Elves face the goblin host at Erebor. Thorin dies of his wounds. The White Council had already driven Sauron from Dol Guldur.",
       "refs": [
+        21,
         8,
         9
-      ]
+      ],
+      "locator": "The Hobbit · chapter 17, the battle"
+    },
+    {
+      "id": "me-auction",
+      "kind": "milestone",
+      "name": "The auction at Bag End",
+      "t": 393,
+      "segment": "ta-long",
+      "era": "ta-long",
+      "date": "Jun TA 2942",
+      "track": "ring",
+      "books": [
+        "The Hobbit"
+      ],
+      "note": "Bilbo arrives to find his possessions being auctioned. He has brought the Ring back to the Shire.",
+      "locator": "The Hobbit · chapter 19, the return",
+      "refs": [
+        23
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-farewell-party",
@@ -1212,8 +1712,10 @@
       ],
       "note": "Bilbo vanishes before Shire-folk using his magic ring and departs for Rivendell, leaving the Ring to Frodo while Gandalf begins seventeen years of urgent investigation.",
       "refs": [
+        24,
         8
-      ]
+      ],
+      "locator": "The Fellowship of the Ring · book I.1, the birthday speech"
     },
     {
       "id": "me-flight-shire",
@@ -1227,10 +1729,32 @@
       "books": [
         "The Fellowship of the Ring"
       ],
-      "note": "Confirmed as Sauron's One Ring, the heirloom leaves Bag End with Frodo, Sam, and Pippin on the very morning Black Riders cross Sarn Ford into the Shire.",
+      "note": "Frodo, Sam and Pippin leave Bag End on foot in the evening. The Black Riders have crossed Sarn Ford.",
       "refs": [
-        8
-      ]
+        24,
+        25
+      ],
+      "locator": "The Fellowship of the Ring · book I.3, leaving Bag End"
+    },
+    {
+      "id": "me-bree",
+      "kind": "milestone",
+      "name": "Strider at Bree",
+      "t": 411,
+      "segment": "ta-war",
+      "era": "ta-war",
+      "date": "29 Sep TA 3018",
+      "track": "ring",
+      "books": [
+        "The Fellowship of the Ring"
+      ],
+      "note": "The hobbits meet Aragorn at the Prancing Pony. Gandalf’s delayed letter supports his offer to guide them.",
+      "locator": "The Fellowship of the Ring · book I, chapters 9–10",
+      "refs": [
+        24,
+        25
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-weathertop",
@@ -1244,7 +1768,12 @@
       "books": [
         "The Fellowship of the Ring"
       ],
-      "note": "Guided by Strider, the Hobbits are ambushed by five Nazgûl atop Weathertop; Frodo suffers a Morgul-blade wound healed only after crossing the Bruinen into Rivendell."
+      "note": "Guided by Strider, the Hobbits are ambushed by five Nazgûl atop Weathertop; Frodo suffers a Morgul-blade wound healed only after crossing the Bruinen into Rivendell.",
+      "locator": "The Fellowship of the Ring · book I.11, the attack",
+      "refs": [
+        24,
+        25
+      ]
     },
     {
       "id": "me-council-elrond",
@@ -1259,7 +1788,32 @@
       "books": [
         "The Fellowship of the Ring"
       ],
-      "note": "Envoys of Elves, Dwarves, Men, and Hobbits assemble in Rivendell; Frodo volunteers to carry the Ring to Mordor alongside eight companions who depart on December 25."
+      "note": "Frodo volunteers to take the Ring to Mordor. Sam emerges from hiding to insist on going too. The full company is chosen later.",
+      "locator": "The Fellowship of the Ring · book II.2, Frodo volunteers",
+      "refs": [
+        24,
+        25
+      ]
+    },
+    {
+      "id": "me-departure",
+      "kind": "milestone",
+      "name": "Nine Walkers depart",
+      "t": 425,
+      "segment": "ta-war",
+      "era": "ta-war",
+      "date": "25 Dec TA 3018",
+      "track": "elves",
+      "books": [
+        "The Fellowship of the Ring"
+      ],
+      "note": "The nine companions leave Rivendell at dusk. Their departure comes two months after the council.",
+      "locator": "The Fellowship of the Ring · book II, chapter 3",
+      "refs": [
+        25,
+        24
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-khazad-dum",
@@ -1274,7 +1828,32 @@
       "books": [
         "The Fellowship of the Ring"
       ],
-      "note": "Forced beneath Caradhras through Moria, Gandalf confronts an ancient Balrog on the narrow bridge, plunging to the abyss before being sent back as Gandalf the White."
+      "note": "Gandalf falls with the Balrog. The others escape Moria and reach the Nimrodel that night.",
+      "locator": "The Fellowship of the Ring · book II.5, the bridge",
+      "refs": [
+        24,
+        15
+      ]
+    },
+    {
+      "id": "me-mirror",
+      "kind": "milestone",
+      "name": "Galadriel’s mirror",
+      "t": 434,
+      "segment": "ta-war",
+      "era": "ta-war",
+      "date": "15 Feb TA 3019",
+      "track": "elves",
+      "books": [
+        "The Fellowship of the Ring"
+      ],
+      "note": "Sam and Frodo look into Galadriel’s mirror. On the same date Gandalf returns to life far away on the mountain.",
+      "locator": "The Fellowship of the Ring · book II, chapter 7",
+      "refs": [
+        15,
+        24
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-amon-hen",
@@ -1289,11 +1868,93 @@
       "books": [
         "The Fellowship of the Ring"
       ],
-      "note": "Frodo and Sam cross the Anduin alone toward Mordor; Uruk-hai slay Boromir and capture Merry and Pippin, launching Aragorn, Legolas, and Gimli across Rohan."
+      "note": "Frodo tries to set off alone, but Sam follows him across the Anduin. The next volume returns to the western bank.",
+      "locator": "The Fellowship of the Ring · book II.10, Frodo and Sam leave",
+      "refs": [
+        24,
+        15
+      ]
+    },
+    {
+      "id": "me-boromir",
+      "kind": "milestone",
+      "name": "Boromir’s last words",
+      "t": 438,
+      "segment": "ta-war",
+      "era": "ta-war",
+      "date": "26 Feb TA 3019",
+      "track": "mortals",
+      "books": [
+        "The Two Towers"
+      ],
+      "note": "Boromir tells Aragorn that the Orcs have taken the hobbits. Aragorn, Legolas and Gimli pursue them.",
+      "locator": "The Two Towers · book III, chapter 1",
+      "refs": [
+        15
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "me-treebeard",
+      "kind": "milestone",
+      "name": "Merry meets Treebeard",
+      "t": 440,
+      "segment": "ta-war",
+      "era": "ta-war",
+      "date": "29 Feb TA 3019",
+      "track": "elves",
+      "books": [
+        "The Two Towers"
+      ],
+      "note": "Merry and Pippin escape their captors and enter Fangorn. Treebeard hears their account of Saruman.",
+      "locator": "The Two Towers · book III, chapter 4",
+      "refs": [
+        15
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "me-gollum",
+      "kind": "milestone",
+      "name": "Gollum becomes guide",
+      "t": 440,
+      "segment": "ta-war",
+      "era": "ta-war",
+      "date": "29 Feb TA 3019",
+      "track": "ring",
+      "books": [
+        "The Two Towers"
+      ],
+      "note": "On the same date, Frodo and Sam catch Gollum in the Emyn Muil. He undertakes to lead them toward Mordor.",
+      "locator": "The Two Towers · book IV, chapter 1",
+      "refs": [
+        15,
+        24
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "me-ents",
+      "kind": "milestone",
+      "name": "Ents attack Isengard",
+      "t": 444,
+      "segment": "ta-war",
+      "era": "ta-war",
+      "date": "2–3 Mar TA 3019",
+      "track": "elves",
+      "books": [
+        "The Two Towers"
+      ],
+      "note": "The Ents reach Isengard on the evening of 2 March. Merry and Pippin recount the attack to their friends later.",
+      "locator": "The Two Towers · book III, chapter 9, Flotsam and Jetsam",
+      "refs": [
+        15
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-helms-deep",
-      "name": "Hornburg & Fall of Isengard",
+      "name": "Defence of the Hornburg",
       "t": 445,
       "segment": "ta-war",
       "date": "Mar 3 – 4, TA 3019",
@@ -1304,21 +1965,109 @@
       "books": [
         "The Two Towers"
       ],
-      "note": "While Théoden, Aragorn, and Gandalf break Saruman's ten-thousand-strong army at Helm's Deep, Treebeard's Ents and Huorns drown Isengard and trap Saruman in Orthanc."
+      "note": "Théoden’s forces hold the Hornburg through the night. Gandalf arrives with reinforcements at dawn.",
+      "locator": "The Two Towers · book III, chapter 7",
+      "refs": [
+        15
+      ]
+    },
+    {
+      "id": "me-morannon",
+      "kind": "milestone",
+      "name": "No road through the Gate",
+      "t": 447,
+      "segment": "ta-war",
+      "era": "ta-war",
+      "date": "5 Mar TA 3019",
+      "track": "ring",
+      "books": [
+        "The Two Towers"
+      ],
+      "note": "Frodo sees the Black Gate guarded. Gollum offers another entrance through the mountains.",
+      "locator": "The Two Towers · book IV, chapter 3",
+      "refs": [
+        15,
+        24
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "me-faramir",
+      "kind": "milestone",
+      "name": "Faramir in Ithilien",
+      "t": 449,
+      "segment": "ta-war",
+      "era": "ta-war",
+      "date": "7–8 Mar TA 3019",
+      "track": "ring",
+      "books": [
+        "The Two Towers"
+      ],
+      "note": "Faramir takes Frodo and Sam to Henneth Annûn. At the Forbidden Pool Frodo asks him to spare Gollum.",
+      "locator": "The Two Towers · book IV, chapters 5–6",
+      "refs": [
+        15,
+        24
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "me-paths",
+      "kind": "milestone",
+      "name": "Paths of the Dead",
+      "t": 450,
+      "segment": "ta-war",
+      "era": "ta-war",
+      "date": "8 Mar TA 3019",
+      "track": "mortals",
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "Aragorn takes the Grey Company through the mountain. He calls the oathbreakers to follow him south.",
+      "locator": "The Return of the King · book V, chapter 2",
+      "refs": [
+        15
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-cirith-ungol",
-      "name": "Shelob's Lair & Cirith Ungol",
+      "name": "Shelob and the capture",
       "t": 451,
       "segment": "ta-war",
-      "date": "Mar 13 – 14, TA 3019",
+      "date": "12–13 Mar TA 3019",
       "era": "ta-war",
       "track": "ring",
       "kind": "battle",
       "books": [
         "The Two Towers"
       ],
-      "note": "Led by Gollum into Torech Ungol, Frodo is paralyzed by Shelob; Samwise wounds the great spider, bears the Ring briefly, and rescues Frodo from warring Orc garrisons."
+      "note": "Shelob stings Frodo. Sam takes the Ring, then overhears the Orcs and learns Frodo is alive. His rescue comes in the next volume.",
+      "locator": "The Two Towers · book IV, chapters 9–10",
+      "refs": [
+        15,
+        24
+      ]
+    },
+    {
+      "id": "me-rescue",
+      "kind": "milestone",
+      "name": "Sam finds Frodo",
+      "t": 453,
+      "segment": "ta-war",
+      "era": "ta-war",
+      "date": "14 Mar TA 3019",
+      "track": "ring",
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "Sam finds Frodo in the Tower of Cirith Ungol. The opening of Book VI returns to the day before the Pelennor battle.",
+      "locator": "The Return of the King · book VI, chapter 1",
+      "refs": [
+        15,
+        24
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-pelennor",
@@ -1333,7 +2082,11 @@
       "books": [
         "The Return of the King"
       ],
-      "note": "The Rohirrim arrive at dawn as Denethor perishes on his pyre; Éowyn and Merry slay the Witch-king while Aragorn's fleet of liberated southern Gondorians turns the tide."
+      "note": "The Rohirrim break the siege. Éowyn and Merry bring down the Witch-king. Aragorn arrives in the captured fleet.",
+      "locator": "The Return of the King · book V, chapter 6",
+      "refs": [
+        15
+      ]
     },
     {
       "id": "me-mount-doom",
@@ -1350,16 +2103,38 @@
       ],
       "note": "While Aragorn leads the Host of the West at the Black Gate, Frodo and Sam reach the Cracks of Doom. Gollum falls into the fire with the Ring and Sauron loses his power.",
       "refs": [
+        15,
         10,
         11
-      ]
+      ],
+      "locator": "The Return of the King · book VI, chapter 3"
+    },
+    {
+      "id": "me-gate",
+      "kind": "milestone",
+      "name": "Aragorn at the Black Gate",
+      "t": 463,
+      "segment": "ta-war",
+      "era": "ta-war",
+      "date": "25 Mar TA 3019",
+      "track": "mortals",
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "Aragorn and his allies draw Sauron’s attention to the Morannon while Frodo and Sam climb Mount Doom.",
+      "locator": "The Return of the King · book V, chapter 10",
+      "refs": [
+        15,
+        10
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-coronation",
       "name": "Coronation of King Elessar",
       "t": 472,
       "segment": "ta-war",
-      "date": "May 1 – Jun 25, 3019",
+      "date": "1 May TA 3019",
       "era": "ta-war",
       "track": "mortals",
       "kind": "convergence",
@@ -1367,10 +2142,31 @@
       "books": [
         "The Return of the King"
       ],
-      "note": "Gandalf crowns Aragorn before Minas Tirith's gates, ushering in the Reunited Kingdom; Elrond brings Arwen south from Rivendell for their Midsummer wedding.",
+      "note": "At the gates of Minas Tirith, Frodo brings the crown to Gandalf, who crowns Aragorn. Elrond and Arwen have yet to arrive.",
       "refs": [
-        8
-      ]
+        15
+      ],
+      "locator": "The Return of the King · book VI, chapter 5, the crown"
+    },
+    {
+      "id": "me-wedding",
+      "kind": "milestone",
+      "name": "Arwen and Aragorn wed",
+      "t": 475,
+      "segment": "ta-war",
+      "era": "ta-war",
+      "date": "Midyear’s Day TA 3019",
+      "track": "mortals",
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "Elrond brings Arwen to Minas Tirith. She marries Aragorn on Midyear’s Day.",
+      "locator": "The Return of the King · book VI, chapter 5, the wedding",
+      "refs": [
+        15,
+        26
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-scouring",
@@ -1384,7 +2180,32 @@
       "books": [
         "The Return of the King"
       ],
-      "note": "Returning home to find the Shire industrialized by Sharkey's ruffians, Merry, Pippin, Sam, and Frodo rally the Hobbits; Wormtongue kills Saruman on Bag End's doorstep."
+      "note": "Returning home to find the Shire industrialized by Sharkey's ruffians, Merry, Pippin, Sam, and Frodo rally the Hobbits; Wormtongue kills Saruman on Bag End's doorstep.",
+      "locator": "The Return of the King · book VI, chapter 8",
+      "refs": [
+        15,
+        24
+      ]
+    },
+    {
+      "id": "me-new-reckoning",
+      "kind": "milestone",
+      "name": "Gondor’s year one",
+      "t": 488,
+      "segment": "ta-war",
+      "era": "ta-war",
+      "date": "25 Mar TA 3021",
+      "track": "mortals",
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "Gondor counts the first year of the Fourth Age from this day, even though the Ring-bearers have not yet left.",
+      "locator": "The Return of the King · Appendix B, end of the Third Age",
+      "refs": [
+        16,
+        5
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "me-grey-havens",
@@ -1399,14 +2220,16 @@
       "books": [
         "The Return of the King"
       ],
-      "note": "The Keepers of the Three Rings board Círdan's white ship with Bilbo and Frodo for Tol Eressëa, closing the Third Age as Samwise returns to Bag End.",
+      "note": "Frodo and Bilbo sail west with the keepers of the Three. Sam remains in Middle-earth. The departure marks the end of the Third Age.",
       "refs": [
-        8
-      ]
+        24,
+        16
+      ],
+      "locator": "The Return of the King · book VI, chapter 9"
     },
     {
       "id": "me-sam-sails",
-      "name": "Samwise Sails West",
+      "name": "Sam gives up the Red Book",
       "t": 548,
       "segment": "foa",
       "date": "Sep 22, FoA 61",
@@ -1416,7 +2239,12 @@
       "books": [
         "The Return of the King"
       ],
-      "note": "After seven terms as Mayor of the Shire and entrusting the Red Book to his daughter Elanor, Samwise rides to the Grey Havens as the last Ring-bearer."
+      "note": "Sam entrusts the Red Book to Elanor and leaves the Shire. The family tradition says he sailed west. The date marks his departure from home.",
+      "locator": "The Return of the King · Appendix B, Shire year 1482",
+      "refs": [
+        27
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "me-elessar-death",
@@ -1431,7 +2259,11 @@
       "books": [
         "The Return of the King"
       ],
-      "note": "Aragorn yields his life willingly at age 210, passing the crown to Eldarion; Arwen fades in Lórien the next winter while Legolas builds a grey ship carrying Gimli West."
+      "note": "Aragorn willingly lays down his life. Eldarion succeeds him. The account of Arwen’s final winter follows in Appendix A.",
+      "locator": "The Return of the King · Appendix B, Shire year 1541",
+      "refs": [
+        27
+      ]
     }
   ],
   "links": [
@@ -1440,150 +2272,282 @@
       "to": "me-darkening",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Theft of Light",
-      "shortLabel": "Theft of Light",
+      "label": "The stolen light",
+      "shortLabel": "The stolen light",
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Morgoth's lust for the Silmarils drives him and Ungoliant to destroy the Two Trees and flee to Angband."
+      "note": "Melkor takes the jewels after the Trees go dark.",
+      "refs": [
+        12
+      ],
+      "locator": "The Silmarillion (Quenta Silmarillion) · chapter 7, the jewels ↔ The Silmarillion (Quenta Silmarillion) · chapters 8–9, the Darkening"
     },
     {
       "from": "me-beren-luthien",
-      "to": "me-war-wrath",
+      "to": "me-earendil",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Silmaril's Path",
-      "shortLabel": "Silmaril's Path",
+      "label": "The Silmaril",
+      "shortLabel": "The Silmaril",
       "books": [
         "Beren and Lúthien",
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "The Silmaril wrested by Beren and Lúthien passes via Dior and Elwing to Eärendil, enabling him to reach Valinor."
+      "note": "The jewel passes through Dior and Elwing to Eärendil.",
+      "refs": [
+        17,
+        13
+      ],
+      "locator": "Beren and Lúthien · the Iron Crown ↔ The Silmarillion (Quenta Silmarillion) · chapter 24, the voyage"
     },
     {
       "from": "me-gondolin",
-      "to": "me-war-wrath",
+      "to": "me-earendil",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Eärendil Escapes",
-      "shortLabel": "Eärendil Escapes",
+      "label": "The mariner",
+      "shortLabel": "The mariner",
       "books": [
         "The Fall of Gondolin",
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Young Eärendil's escape from burning Gondolin preserves the mariner who wins the Valar's intervention."
+      "note": "Eärendil escapes the fall of Gondolin as a child.",
+      "refs": [
+        13,
+        14
+      ],
+      "locator": "The Fall of Gondolin · the assault and the escape ↔ The Silmarillion (Quenta Silmarillion) · chapter 24, the voyage"
     },
     {
       "from": "me-rings-forged",
       "to": "me-one-ring",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Master Ring",
-      "shortLabel": "Master Ring",
+      "label": "Ruling Ring",
+      "shortLabel": "Ruling Ring",
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Sauron covertly forges the One Ring in Mount Doom specifically to bind the Rings crafted in Eregion."
+      "note": "Sauron makes the One to dominate the bearers of the other Rings.",
+      "refs": [
+        19
+      ],
+      "locator": "The Silmarillion (Quenta Silmarillion) · Of the Rings of Power, Eregion ↔ The Silmarillion (Quenta Silmarillion) · Of the Rings of Power, Orodruin"
     },
     {
       "from": "me-one-ring",
       "to": "me-last-alliance",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Cut from Sauron",
-      "shortLabel": "Cut from Sauron",
+      "label": "Isildur’s prize",
+      "shortLabel": "Isildur’s prize",
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
       ],
-      "note": "Isildur severs the One Ring from Sauron's hand at Barad-dûr, deferring Sauron's destruction by three millennia."
+      "note": "Isildur cuts the Ring from Sauron’s hand on Orodruin.",
+      "refs": [
+        19
+      ],
+      "locator": "The Silmarillion (Quenta Silmarillion) · Of the Rings of Power, Orodruin ↔ The Silmarillion (Quenta Silmarillion) · Of the Rings of Power, the Last Alliance"
     },
     {
       "from": "me-gladden",
       "to": "me-deagol-smeagol",
       "kind": "hibernation",
-      "certainty": "inferred",
-      "label": "About 2,460 years",
-      "shortLabel": "~2,460 years",
+      "certainty": "canonical",
+      "label": "Lost in Anduin",
+      "shortLabel": "Lost in Anduin",
       "books": [
         "The Fellowship of the Ring"
       ],
-      "note": "The One Ring lies hidden in the mud of the Gladden Fields for nearly two and a half millennia until Déagol finds it."
+      "note": "The Ring remains lost in the river for nearly two and a half millennia.",
+      "refs": [
+        8,
+        11,
+        7
+      ],
+      "locator": "The Fellowship of the Ring · book II, chapter 2, Elrond’s account ↔ The Fellowship of the Ring · book I, chapter 2, Gandalf’s account"
     },
     {
       "from": "me-deagol-smeagol",
       "to": "me-riddles",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "From Gollum to Bilbo",
-      "shortLabel": "To Bilbo",
+      "label": "Gollum’s loss",
+      "shortLabel": "Gollum’s loss",
       "books": [
         "The Fellowship of the Ring",
         "The Hobbit"
       ],
-      "note": "Sméagol takes the Ring from Déagol. Centuries later he loses it under the Misty Mountains, where Bilbo finds it."
+      "note": "Sméagol takes the Ring from Déagol and eventually loses it under the Misty Mountains.",
+      "refs": [
+        7,
+        11,
+        21,
+        22,
+        8
+      ],
+      "locator": "The Fellowship of the Ring · book I, chapter 2, Gandalf’s account ↔ The Hobbit · chapter 5, revised 1951 text"
     },
     {
       "from": "me-riddles",
       "to": "me-farewell-party",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "60 Years Kept",
-      "shortLabel": "60 Years Kept",
+      "label": "Bilbo’s legacy",
+      "shortLabel": "Bilbo’s legacy",
       "books": [
         "The Hobbit",
         "The Fellowship of the Ring"
       ],
-      "note": "Bilbo keeps the Ring in Bag End for sixty years before Gandalf persuades him to leave it to Frodo."
+      "note": "After sixty years Bilbo passes the Ring to Frodo.",
+      "refs": [
+        21,
+        22,
+        8,
+        24
+      ],
+      "locator": "The Hobbit · chapter 5, revised 1951 text ↔ The Fellowship of the Ring · book I.1, the birthday speech"
     },
     {
-      "from": "me-council-elrond",
-      "to": "me-amon-hen",
+      "from": "me-amon-hen",
+      "to": "me-boromir",
       "kind": "divergence",
       "certainty": "canonical",
-      "label": "Company Splits",
-      "shortLabel": "Company Splits",
+      "label": "Western bank",
+      "shortLabel": "Western bank",
       "books": [
-        "The Fellowship of the Ring"
+        "The Fellowship of the Ring",
+        "The Two Towers"
       ],
-      "note": "The Nine Walkers set out united from Rivendell but fracture into three separate quests on the shores of Nen Hithoel."
+      "note": "Book III returns to the company left behind at Parth Galen.",
+      "refs": [
+        24,
+        15
+      ],
+      "locator": "The Fellowship of the Ring · book II.10, Frodo and Sam leave ↔ The Two Towers · book III, chapter 1"
+    },
+    {
+      "from": "me-treebeard",
+      "to": "me-gollum",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "29 February",
+      "shortLabel": "29 February",
+      "books": [
+        "The Two Towers"
+      ],
+      "note": "Books III and IV cover the same day in Fangorn and the Emyn Muil.",
+      "refs": [
+        15,
+        24
+      ],
+      "locator": "The Two Towers · book III, chapter 4 ↔ The Two Towers · book IV, chapter 1"
     },
     {
       "from": "me-helms-deep",
       "to": "me-pelennor",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Rohan Rides South",
-      "shortLabel": "Rohan Rides South",
+      "label": "Riders of Rohan",
+      "shortLabel": "Riders of Rohan",
       "books": [
         "The Two Towers",
         "The Return of the King"
       ],
-      "note": "Victory over Saruman frees Théoden's Rohirrim to answer Gondor's beacons and break the Siege of Minas Tirith."
+      "note": "The victory frees Théoden to ride to the aid of Gondor.",
+      "refs": [
+        15
+      ],
+      "locator": "The Two Towers · book III, chapter 7 ↔ The Return of the King · book V, chapter 6"
     },
     {
       "from": "me-cirith-ungol",
-      "to": "me-mount-doom",
-      "kind": "convergence",
+      "to": "me-rescue",
+      "kind": "causal",
       "certainty": "canonical",
-      "label": "Into Mordor",
-      "shortLabel": "Into Mordor",
+      "label": "Sam’s choice",
+      "shortLabel": "Sam’s choice",
       "books": [
         "The Two Towers",
         "The Return of the King"
       ],
-      "note": "Sam's rescue of Frodo from Cirith Ungol carries the Ring across Gorgoroth just as Aragorn challenges the Black Gate."
+      "note": "The cliffhanger in Book IV resumes in Book VI, after the account of the western battles.",
+      "refs": [
+        15,
+        24
+      ],
+      "locator": "The Two Towers · book IV, chapters 9–10 ↔ The Return of the King · book VI, chapter 1"
+    },
+    {
+      "from": "me-gate",
+      "to": "me-mount-doom",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "25 March",
+      "shortLabel": "25 March",
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "The diversion at the Black Gate and the destruction of the Ring take place on the same day.",
+      "refs": [
+        15,
+        10,
+        11
+      ],
+      "locator": "The Return of the King · book V, chapter 10 ↔ The Return of the King · book VI, chapter 3"
+    },
+    {
+      "from": "me-new-reckoning",
+      "to": "me-grey-havens",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Two reckonings",
+      "shortLabel": "Two reckonings",
+      "books": [
+        "The Return of the King"
+      ],
+      "note": "Gondor starts the year in March. The Third Age ends with the ship in September.",
+      "refs": [
+        16,
+        5,
+        24
+      ],
+      "locator": "The Return of the King · Appendix B, end of the Third Age ↔ The Return of the King · book VI, chapter 9"
     },
     {
       "from": "me-mount-doom",
       "to": "me-grey-havens",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Three Rings Fade",
-      "shortLabel": "Three Rings Fade",
+      "label": "The Three fade",
+      "shortLabel": "The Three fade",
       "books": [
         "The Return of the King"
       ],
-      "note": "Destroying the One Ring unmakes the preserving power of Narya, Nenya, and Vilya, prompting the Elves' final departure."
+      "note": "The destruction of the One ends the preserving power of the Three.",
+      "refs": [
+        15,
+        10,
+        11,
+        24,
+        16
+      ],
+      "locator": "The Return of the King · book VI, chapter 3 ↔ The Return of the King · book VI, chapter 9"
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "YT counts the Years of the Trees. The early First Age overlaps them, so FA here numbers only its Years of the Sun. The names and sequence of the Great Tales follow the published Silmarillion synthesis where drafts differ.",
+    "uncertainty": "Appendix B aligns the separate journeys in Books III to VI. The Third Age ends with the ship’s departure on 29 September 3021, yet Gondor reckons the Fourth Age from the preceding 25 March. The Shire starts its next year later still.",
+    "travel": "Follow the split at Amon Hen. Books III and V follow the western company, while Books IV and VI return to Frodo and Sam. Matching dates show simultaneous scenes on different roads.",
+    "refs": [
+      12,
+      13,
+      14,
+      5,
+      15,
+      16
+    ]
+  }
 }

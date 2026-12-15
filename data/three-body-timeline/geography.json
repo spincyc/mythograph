@@ -14,7 +14,10 @@
     "https://en.wikipedia.org/wiki/Dark_forest_hypothesis",
     "https://three-body-problem.fandom.com/wiki/Timeline",
     "https://scifi.stackexchange.com/questions/204256/what-was-the-chronology-dates-of-the-various-eras-of-human-history",
-    "https://www.supersummary.com/deaths-end/parts-4-6-summary/"
+    "https://www.supersummary.com/deaths-end/parts-4-6-summary/",
+    "https://louisarge.com/blog/deaths-end-chapters",
+    "https://www.litcharts.com/lit/the-dark-forest/summary",
+    "https://www.litcharts.com/lit/the-three-body-problem/summary"
   ],
   "note": "The Table of Eras in Death’s End starts the Galaxy Era in 2273, during Earth’s Broadcast Era. The two histories run concurrently until Earth’s Bunker Era ends in 2400. Chapter dates distinguish the detection outside the Solar System from Singer’s later scene. The scales expand short eras and compress long intervals.",
   "warp": {
@@ -90,7 +93,7 @@
         {
           "t": 108,
           "segment": "crisis-era",
-          "label": "201X",
+          "label": "Crisis",
           "major": true
         },
         {
@@ -243,7 +246,7 @@
         {
           "t": 108,
           "segment": "crisis-era",
-          "label": "201X",
+          "label": "Crisis",
           "major": true
         },
         {
@@ -297,25 +300,25 @@
         {
           "t": 686,
           "segment": "galaxy-voyage",
-          "label": "2687",
+          "label": "Galaxy 409",
           "major": true
         },
         {
           "t": 788,
           "segment": "black-domain-era",
-          "label": "18,906,416 CE",
+          "label": "+18.9 Myr",
           "major": false
         },
         {
           "t": 808,
           "segment": "universe-647",
-          "label": "18,906,416+ CE",
+          "label": "Universe 647",
           "major": true
         },
         {
           "t": 888,
           "segment": "universe-647",
-          "label": "End",
+          "label": "Exit",
           "major": false
         }
       ]
@@ -332,7 +335,7 @@
           196
         ],
         "kind": "dilation-band",
-        "ratioLabel": "201X – 2208 CE"
+        "ratioLabel": "Crisis Era"
       },
       {
         "id": "dil-broadcast",
@@ -370,9 +373,9 @@
       {
         "id": "port-2",
         "from": "luo-ji-casts-spell",
-        "to": "dark-forest-deterrence",
+        "to": "luo-wakes",
         "kind": "portal",
-        "ratioLabel": "196-yr sleep"
+        "ratioLabel": "Long sleep"
       },
       {
         "id": "port-3",
@@ -386,7 +389,7 @@
         "from": "halo-city-standoff",
         "to": "halo-lightspeed-escape",
         "kind": "portal",
-        "ratioLabel": "Only 1 ship"
+        "ratioLabel": "Halo escapes"
       }
     ]
   },
@@ -435,87 +438,79 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Ye Wenjie at Red Coast Base",
+      "label": "Ye at Red Coast",
       "track": "sol-politics",
-      "t0": 22,
-      "t1": 56,
+      "t0": 19,
+      "t1": 50,
       "kind": "era",
       "books": [
         "The Three-Body Problem"
       ],
-      "note": "1969 – 1979 CE — Decade atop Radar Peak where Ye Wenjie uses the Sun as an amplifier and answers Listener 1379."
+      "note": "Ye’s solar transmission and the eventual reply are separated by years."
     },
     {
       "id": "sp-2",
-      "label": "The Great Ravine (Crisis Era)",
+      "label": "The Great Ravine",
       "track": "sol-politics",
-      "t0": 122,
-      "t1": 152,
+      "t0": 126,
+      "t1": 149,
       "kind": "era",
       "books": [
         "The Dark Forest"
       ],
-      "note": "Crisis Yrs 12–62 (c. 2020–70) — Fifty-year ecological and economic collapse strictly within Crisis Era halving Earth's population before the Second Enlightenment.",
-      "t0Range": [
-        112,
-        122
-      ],
-      "t1Range": [
-        152,
-        162
-      ]
+      "note": "The cost of the defense effort drives famine during Luo Ji’s hibernation."
     },
     {
       "id": "sp-3",
-      "label": "Luo Ji's Hibernation Leap",
+      "label": "Luo Ji sleeps",
       "track": "wallfacer-swordholder",
       "t0": 124,
-      "t1": 172,
+      "t1": 166,
       "kind": "hibernation",
       "books": [
         "Death's End"
       ],
-      "note": "Crisis Yrs 12 – 205 — Luo Ji sleeps nearly two centuries in cryostasis while his Spell on star 187J3X1 travels across the Orion Arm."
+      "note": "Nearly two centuries pass before Luo Ji wakes."
     },
     {
       "id": "sp-4",
-      "label": "Zhang Beihai's Deep-Time Vigil",
+      "label": "Zhang Beihai sleeps",
       "track": "galactic-humans",
-      "t0": 114,
-      "t1": 180,
+      "t0": 119,
+      "t1": 164,
       "kind": "hibernation",
       "books": [
         "The Dark Forest"
       ],
-      "note": "Crisis Yrs 6 – 205 — Concealed escapist hibernates two centuries to seize Natural Selection and ensure humanity's survival beyond Sol."
+      "note": "Zhang carries a hidden plan into the future."
     },
     {
       "id": "sp-5",
-      "label": "Luo Ji's 54-Yr Swordholder Peace",
+      "label": "Deterrence",
       "track": "wallfacer-swordholder",
-      "t0": 205,
-      "t1": 292,
+      "t0": 201,
+      "t1": 293,
       "kind": "reign",
       "books": [
         "Death's End"
       ],
-      "note": "Deterrence Yrs 1–62 (2208–70) — Luo Ji stares down Trisolaris across decades of mutually assured Dark Forest deterrence."
+      "note": "The deterrent survives until the change of Swordholder."
     },
     {
       "id": "sp-6",
-      "label": "Gravity Pursuit of Blue Space",
+      "label": "Gravity pursues Blue Space",
       "track": "galactic-humans",
-      "t0": 222,
-      "t1": 380,
+      "t0": 225,
+      "t1": 295,
       "kind": "voyage",
       "books": [
         "Death's End"
       ],
-      "note": "2221 – 2272 CE — Gravitational-wave cruiser Gravity and two Droplets hunt fugitive starship Blue Space past the Oort Cloud."
+      "note": "The pursuit ends when the droplets attack both ships."
     },
     {
       "id": "sp-7",
-      "label": "Halo Voyage to DX3906",
+      "label": "Halo reaches DX3906",
       "track": "galactic-humans",
       "t0": 600,
       "t1": 686,
@@ -523,7 +518,7 @@
       "books": [
         "Death's End"
       ],
-      "note": "2400 – 2687 CE (287 yrs) — Curvature starship Halo crosses 286.5 light-years to Planet Blue in just fifty-two subjective hours."
+      "note": "The crew experiences days while centuries pass outside."
     }
   ],
   "events": [
@@ -532,7 +527,7 @@
       "name": "Murder of Ye Zhetai",
       "t": 8,
       "segment": "common-era",
-      "date": "1967 CE",
+      "date": "1967",
       "era": "common-era",
       "track": "sol-politics",
       "kind": "death",
@@ -540,14 +535,38 @@
       "books": [
         "The Three-Body Problem"
       ],
-      "note": "Cultural Revolution trauma shatters Ye Wenjie's faith in human morality, driving her fateful Red Coast choice."
+      "note": "Ye Wenjie witnesses her father’s death during a struggle session. The English edition opens with this history.",
+      "locator": "The Three-Body Problem · The Madness Years",
+      "refs": [
+        1,
+        10
+      ]
+    },
+    {
+      "id": "red-coast-base",
+      "t": 18,
+      "track": "sol-politics",
+      "kind": "milestone",
+      "name": "Ye joins Red Coast",
+      "date": "After the logging camp",
+      "note": "Betrayed over a letter about environmental destruction, Ye accepts a post at the secret base.",
+      "segment": "common-era",
+      "era": "common-era",
+      "books": [
+        "The Three-Body Problem"
+      ],
+      "locator": "The Three-Body Problem · The Silent Spring letter",
+      "refs": [
+        1,
+        10
+      ]
     },
     {
       "id": "red-coast-transmission",
       "name": "Red Coast Solar Broadcast",
       "t": 28,
       "segment": "common-era",
-      "date": "1971 CE",
+      "date": "1971",
       "era": "common-era",
       "track": "sol-politics",
       "kind": "discovery",
@@ -555,14 +574,20 @@
       "books": [
         "The Three-Body Problem"
       ],
-      "note": "Using the Sun's energy-amplification layer, Ye Wenjie beams humanity's greeting 4.2 light-years toward Alpha Centauri."
+      "note": "Ye exploits solar amplification to send a signal strong enough to be heard by another civilization.",
+      "locator": "The Three-Body Problem · Red Coast, the solar amplifier",
+      "refs": [
+        1,
+        5,
+        10
+      ]
     },
     {
       "id": "listener-1379-reply",
-      "name": "Listener 1379 & Ye's Reply",
+      "name": "Ye answers the warning",
       "t": 50,
       "segment": "common-era",
-      "date": "1979 CE",
+      "date": "1979",
       "era": "common-era",
       "track": "trisolaris-eto",
       "kind": "divergence",
@@ -570,32 +595,119 @@
       "books": [
         "The Three-Body Problem"
       ],
-      "note": "Ignoring Trisolaran pacifist Listener 1379's plea, Ye Wenjie replies and reveals Earth's exact distance to Trisolaris."
+      "note": "Listener 1379 warns against answering. Ye replies anyway, enabling Trisolaris to locate Earth.",
+      "locator": "The Three-Body Problem · The listener’s warning and Ye’s answer",
+      "refs": [
+        1,
+        5,
+        10
+      ]
     },
     {
       "id": "trisolaran-fleet-sophon",
-      "name": "First Fleet & Sophons Sent",
+      "name": "Fleet and sophons",
       "t": 72,
       "segment": "common-era",
-      "date": "c. 1983 – 2005 CE",
+      "date": "After contact",
       "era": "common-era",
       "track": "trisolaris-eto",
       "kind": "milestone",
       "books": [
         "The Three-Body Problem"
       ],
-      "note": "A thousand warships depart at 1% lightspeed while entangled proton supercomputers arrive to blind human colliders.",
+      "note": "Trisolaris dispatches a fleet. Sophons reach Earth much earlier and disrupt experiments in fundamental physics.",
       "tRange": [
         63,
         81
+      ],
+      "locator": "The Three-Body Problem · Trisolaris, the Princeps and the sophons",
+      "refs": [
+        1,
+        10
+      ]
+    },
+    {
+      "id": "evans-eto",
+      "t": 76,
+      "track": "trisolaris-eto",
+      "kind": "convergence",
+      "name": "Evans builds a second base",
+      "date": "After Red Coast",
+      "note": "Mike Evans finances a second Red Coast aboard Judgment Day. The Earth-Trisolaris Organization splits over the aliens’ intentions.",
+      "segment": "common-era",
+      "era": "common-era",
+      "books": [
+        "The Three-Body Problem"
+      ],
+      "locator": "The Three-Body Problem · Ye’s account of Mike Evans",
+      "refs": [
+        1,
+        10
+      ]
+    },
+    {
+      "id": "wang-countdown",
+      "t": 81,
+      "track": "sol-politics",
+      "kind": "discovery",
+      "name": "Wang sees a countdown",
+      "date": "Before the Crisis Era",
+      "note": "Yang Dong’s death brings Wang Miao into the investigation. A countdown appears on his photographs and then in his vision.",
+      "segment": "common-era",
+      "era": "common-era",
+      "books": [
+        "The Three-Body Problem"
+      ],
+      "locator": "The Three-Body Problem · The countdown",
+      "refs": [
+        1,
+        10
+      ]
+    },
+    {
+      "id": "three-body-game",
+      "t": 85,
+      "track": "trisolaris-eto",
+      "kind": "discovery",
+      "name": "Three suns in the game",
+      "date": "During the investigation",
+      "note": "The virtual civilizations teach Wang how chaotic stellar motion threatens Trisolaris. The game also recruits sympathizers.",
+      "segment": "common-era",
+      "era": "common-era",
+      "books": [
+        "The Three-Body Problem"
+      ],
+      "locator": "The Three-Body Problem · Wang’s solution in Three Body",
+      "refs": [
+        1,
+        10
+      ]
+    },
+    {
+      "id": "eto-raid",
+      "t": 88,
+      "track": "sol-politics",
+      "kind": "milestone",
+      "name": "The ETO meeting is raided",
+      "date": "Before Guzheng",
+      "note": "Ye is exposed as the organization’s commander. The inquiry uncovers a split over access to the messages.",
+      "segment": "common-era",
+      "era": "common-era",
+      "books": [
+        "The Three-Body Problem"
+      ],
+      "locator": "The Three-Body Problem · The meeting of the rebels",
+      "refs": [
+        1,
+        10
       ]
     },
     {
       "id": "yang-dong-guzheng",
-      "name": "Operation Guzheng & ETO Raid",
+      "name": "Operation Guzheng",
       "t": 92,
       "segment": "common-era",
-      "date": "2007 CE",
+      "date": "Before the Crisis Era",
       "era": "common-era",
       "track": "sol-politics",
       "kind": "convergence",
@@ -603,14 +715,38 @@
       "books": [
         "The Three-Body Problem"
       ],
-      "note": "Nanofiber trap in the Panama Canal seizes Trisolaran logs, confirming the 400-year invasion and starting the Crisis Era."
+      "note": "Wang’s nanofilaments slice Judgment Day in the Panama Canal. Recovered records expose the sophon project.",
+      "locator": "The Three-Body Problem · Operation Guzheng",
+      "refs": [
+        1,
+        10
+      ]
+    },
+    {
+      "id": "cosmic-axioms",
+      "t": 96,
+      "track": "wallfacer-swordholder",
+      "kind": "discovery",
+      "name": "Ye gives Luo Ji the axioms",
+      "date": "Before the main Crisis narrative",
+      "note": "Beside Yang Dong’s grave, Ye introduces cosmic sociology, chains of suspicion and technological explosions.",
+      "segment": "common-era",
+      "era": "common-era",
+      "books": [
+        "The Dark Forest"
+      ],
+      "locator": "The Dark Forest · Prologue, the cemetery",
+      "refs": [
+        2,
+        9
+      ]
     },
     {
       "id": "wallfacer-project",
       "name": "UN Launches Wallfacers",
       "t": 106,
       "segment": "crisis-era",
-      "date": "Crisis Yr 3 (201X)",
+      "date": "Crisis year 3",
       "era": "crisis-era",
       "track": "wallfacer-swordholder",
       "kind": "milestone",
@@ -618,14 +754,38 @@
       "books": [
         "The Dark Forest"
       ],
-      "note": "Because Sophons cannot read minds, four strategists receive vast secret authority—Luo Ji chosen solely because Ye Wenjie gave him Cosmic Sociology."
+      "note": "Four Wallfacers receive authority to plan in secret because sophons cannot read thoughts. Luo Ji does not understand his selection.",
+      "locator": "The Dark Forest · Part I, the UN announcement",
+      "refs": [
+        2,
+        9
+      ]
+    },
+    {
+      "id": "tianming-star",
+      "t": 110,
+      "track": "wallfacer-swordholder",
+      "kind": "milestone",
+      "name": "Yun Tianming buys a star",
+      "date": "Crisis year 4",
+      "note": "Tianming buys DX3906 for Cheng Xin before he becomes a candidate for Staircase.",
+      "segment": "crisis-era",
+      "era": "crisis-era",
+      "books": [
+        "Death's End"
+      ],
+      "locator": "Death's End · Part I, Yun Tianming",
+      "refs": [
+        3,
+        8
+      ]
     },
     {
       "id": "staircase-program",
-      "name": "Staircase Launches Tianming",
+      "name": "Staircase goes off course",
       "t": 116,
       "segment": "crisis-era",
-      "date": "Crisis Yrs 5–8",
+      "date": "Crisis years 5–7",
       "era": "crisis-era",
       "track": "wallfacer-swordholder",
       "kind": "jump",
@@ -633,14 +793,38 @@
       "books": [
         "Death's End"
       ],
-      "note": "Using nuclear pulse sails, PIA sends terminal patient Yun Tianming's frozen brain—after he anonymously buys Cheng Xin star DX3906."
+      "note": "The probe carries Tianming’s frozen brain. A sail failure sends it off course. His fate is unknown to Earth for generations.",
+      "locator": "Death's End · Part I, The Staircase Program",
+      "refs": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": "wallbreakers",
+      "t": 120,
+      "track": "wallfacer-swordholder",
+      "kind": "revelation",
+      "name": "The Wallbreakers respond",
+      "date": "Early Crisis Era",
+      "note": "The ETO assigns opponents to expose the Wallfacers’ strategies. Luo Ji faces a different threat from the start.",
+      "segment": "crisis-era",
+      "era": "crisis-era",
+      "books": [
+        "The Dark Forest"
+      ],
+      "locator": "The Dark Forest · The Wallbreakers confront the planners",
+      "refs": [
+        2,
+        9
+      ]
     },
     {
       "id": "luo-ji-casts-spell",
-      "name": "Luo Ji Casts 187J3X1 Spell",
+      "name": "Luo Ji casts his spell",
       "t": 123,
       "segment": "crisis-era",
-      "date": "Crisis Yr 12 (2020)",
+      "date": "Before hibernation",
       "era": "crisis-era",
       "track": "dark-forest-cosmos",
       "kind": "revelation",
@@ -648,42 +832,95 @@
       "books": [
         "The Dark Forest"
       ],
-      "note": "Testing his cosmic sociology hypothesis, Luo Ji transmits coordinates of a star 50 light-years away before entering hibernation."
+      "note": "Luo Ji sends the location of 187J3X1 into space to test how strangers respond to a civilization whose position becomes known.",
+      "locator": "The Dark Forest · Luo Ji’s experiment",
+      "refs": [
+        2,
+        9
+      ]
     },
     {
       "id": "great-ravine-nadir",
       "name": "Great Ravine Collapse",
       "t": 138,
       "segment": "crisis-era",
-      "date": "Crisis Yrs 12–62",
+      "date": "During hibernation",
       "era": "crisis-era",
       "track": "sol-politics",
       "kind": "apocalypse",
       "books": [
         "The Dark Forest"
       ],
-      "note": "Resource diversion toward space defense triggers global famine and collapse, followed by the humanistic Second Enlightenment."
+      "note": "Defense spending and environmental collapse cause famine. The survivors eventually put present living conditions before distant victory.",
+      "locator": "The Dark Forest · The history of the Great Ravine",
+      "refs": [
+        2,
+        9
+      ]
     },
     {
       "id": "second-enlightenment",
-      "name": "Second Enlightenment Boom",
+      "name": "The underground cities",
       "t": 156,
       "segment": "crisis-era",
-      "date": "Crisis Yrs 62–200",
+      "date": "Before the awakening",
       "era": "crisis-era",
       "track": "sol-politics",
       "kind": "milestone",
       "books": [
         "The Dark Forest"
       ],
-      "note": "Controlled fusion lifts humanity into subterranean cities and overconfident triumphalism ahead of the Trisolaran probe."
+      "note": "Prosperous underground cities and an enormous fleet restore confidence. The sophon blockade still limits basic research.",
+      "locator": "The Dark Forest · The world after the Great Ravine",
+      "refs": [
+        2,
+        9
+      ]
+    },
+    {
+      "id": "luo-wakes",
+      "t": 166,
+      "track": "wallfacer-swordholder",
+      "kind": "jump",
+      "name": "Luo Ji wakes",
+      "date": "Crisis year 205",
+      "note": "Shi Qiang introduces Luo Ji to a transformed society. Confidence in the fleet has made the Wallfacers seem unnecessary.",
+      "segment": "crisis-era",
+      "era": "crisis-era",
+      "books": [
+        "The Dark Forest"
+      ],
+      "locator": "The Dark Forest · Awakening in the underground city",
+      "refs": [
+        2,
+        9
+      ]
+    },
+    {
+      "id": "zhang-flight",
+      "t": 171,
+      "track": "galactic-humans",
+      "kind": "divergence",
+      "name": "Natural Selection flees",
+      "date": "Before the fleet battle",
+      "note": "Zhang Beihai seizes Natural Selection before the droplet strikes. Several ships pursue him and escape the disaster.",
+      "segment": "crisis-era",
+      "era": "crisis-era",
+      "books": [
+        "The Dark Forest"
+      ],
+      "locator": "The Dark Forest · Zhang’s command override",
+      "refs": [
+        2,
+        9
+      ]
     },
     {
       "id": "doomsday-battle-droplet",
-      "name": "Doomsday Battle & Droplet",
+      "name": "The doomsday battle",
       "t": 176,
       "segment": "crisis-era",
-      "date": "Crisis Yr 205 (2205)",
+      "date": "Crisis year 205",
       "era": "crisis-era",
       "track": "trisolaris-eto",
       "kind": "apocalypse",
@@ -691,14 +928,19 @@
       "books": [
         "The Dark Forest"
       ],
-      "note": "A tiny mirror-smooth Trisolaran probe tears through nearly 2,000 warships in minutes, extinguishing human hubris."
+      "note": "Ding Yi warns the inspection party too late. The small probe destroys almost the entire Earth fleet.",
+      "locator": "The Dark Forest · The inspection of the probe",
+      "refs": [
+        2,
+        9
+      ]
     },
     {
       "id": "zhang-beihai-darkness",
-      "name": "Natural Selection & Darkness",
+      "name": "The battles of darkness",
       "t": 184,
       "segment": "crisis-era",
-      "date": "Crisis Yr 205 (2205)",
+      "date": "After the fleet battle",
       "era": "crisis-era",
       "track": "galactic-humans",
       "kind": "battle",
@@ -706,14 +948,38 @@
       "books": [
         "The Dark Forest"
       ],
-      "note": "Escaping ahead of the Droplet, surviving ships prove Dark Forest ruthlessness—Blue Space and Bronze Age flee into deep space."
+      "note": "Stranded ships compete for finite supplies. Blue Space survives one confrontation and Bronze Age survives a separate one.",
+      "locator": "The Dark Forest · The Battle of Darkness",
+      "refs": [
+        2,
+        9
+      ]
+    },
+    {
+      "id": "spell-result",
+      "t": 189,
+      "track": "dark-forest-cosmos",
+      "kind": "revelation",
+      "name": "The spell’s result",
+      "date": "After the battle",
+      "note": "News that the designated star has been destroyed gives Luo Ji evidence for his dark forest argument.",
+      "segment": "crisis-era",
+      "era": "crisis-era",
+      "books": [
+        "The Dark Forest"
+      ],
+      "locator": "The Dark Forest · The destruction of 187J3X1",
+      "refs": [
+        2,
+        9
+      ]
     },
     {
       "id": "dark-forest-deterrence",
-      "name": "Luo Ji Establishes Deterrence",
+      "name": "Luo Ji establishes deterrence",
       "t": 194,
       "segment": "crisis-era",
-      "date": "Crisis Yr 208 (2208)",
+      "date": "End of the Crisis Era",
       "era": "crisis-era",
       "track": "wallfacer-swordholder",
       "kind": "convergence",
@@ -721,42 +987,76 @@
       "books": [
         "The Dark Forest"
       ],
-      "note": "Rigging nuclear bombs around the Sun as a cosmic beacon, Luo Ji compels Trisolaris to halt its fleet and inaugurate Deterrence."
+      "note": "Luo Ji links his heartbeat to a system that can expose both worlds. Trisolaris gives way.",
+      "locator": "The Dark Forest · The graveside confrontation",
+      "refs": [
+        2,
+        9
+      ]
+    },
+    {
+      "id": "bronze-age",
+      "t": 218,
+      "track": "galactic-humans",
+      "kind": "milestone",
+      "name": "Bronze Age returns",
+      "date": "Deterrence year 12",
+      "note": "Assurances of safety lure the surviving crew back. Prosecution follows and a warning goes out to Blue Space.",
+      "segment": "deterrence-era",
+      "era": "deterrence-era",
+      "books": [
+        "Death's End"
+      ],
+      "locator": "Death's End · Part II, Bronze Age and Trial",
+      "refs": [
+        3,
+        8
+      ]
     },
     {
       "id": "gravity-pursuit-launched",
       "name": "Gravity Hunts Blue Space",
       "t": 225,
       "segment": "deterrence-era",
-      "date": "Det. Yr 13 (2221)",
+      "date": "Deterrence year 13",
       "era": "deterrence-era",
       "track": "galactic-humans",
       "kind": "milestone",
       "books": [
         "Death's End"
       ],
-      "note": "After Earth puts Bronze Age's crew on trial, its warning sends Blue Space fleeing with Gravity and two Droplets behind."
+      "note": "Gravity pursues Blue Space with two droplets. Its gravitational-wave transmitter will outlast the terrestrial deterrent.",
+      "locator": "Death's End · Part II, Trial",
+      "refs": [
+        3,
+        8
+      ]
     },
     {
       "id": "dx3906-discovered-wade",
-      "name": "DX3906 Planets & Wade Shot",
+      "name": "Wade attacks Cheng Xin",
       "t": 272,
       "segment": "deterrence-era",
-      "date": "Det. Yr 61 (2269)",
+      "date": "Deterrence year 61",
       "era": "deterrence-era",
       "track": "wallfacer-swordholder",
       "kind": "discovery",
       "books": [
         "Death's End"
       ],
-      "note": "Waking from hibernation rich from Tianming's star deed, Cheng Xin becomes the frontrunner to inherit Luo Ji's Swordholder post."
+      "note": "Planets are discovered around the star Tianming bought. Cheng Xin wakes and survives an attempt on her life by Wade.",
+      "locator": "Death's End · Part II, The Swordholder",
+      "refs": [
+        3,
+        8
+      ]
     },
     {
       "id": "swordholder-transfer-fails",
-      "name": "Cheng Xin & Deterrence Fall",
+      "name": "Deterrence fails",
       "t": 293,
       "segment": "deterrence-era",
-      "date": "Det. Yr 62 (2270)",
+      "date": "Deterrence year 62, November 28",
       "era": "deterrence-era",
       "track": "wallfacer-swordholder",
       "kind": "apocalypse",
@@ -764,36 +1064,89 @@
       "books": [
         "Death's End"
       ],
-      "note": "Reading Cheng Xin's 10% deterrence probability, Trisolaris strikes fifteen minutes after Luo Ji hands over the switch."
-    },
-    {
-      "id": "australia-resettlement",
-      "name": "Australia Resettlement",
-      "t": 330,
-      "segment": "post-deterrence-era",
-      "date": "Post-Det Yr 1 (2270)",
-      "era": "post-deterrence-era",
-      "track": "trisolaris-eto",
-      "kind": "apocalypse",
-      "books": [
-        "Death's End"
-      ],
-      "note": "Stripped of sovereignty, humanity faces forced starvation in Australia until deep-space ships intervene."
+      "note": "The droplets strike during the change of Swordholder. Cheng Xin cannot bring herself to trigger the broadcast.",
+      "locator": "Death's End · Part II, Deterrence Center",
+      "refs": [
+        3,
+        8
+      ]
     },
     {
       "id": "4d-ring-gravity-broadcast",
-      "name": "4D Ring & Universal Broadcast",
-      "t": 384,
-      "segment": "post-deterrence-era",
-      "date": "Post-Det Yr 2 (2272)",
-      "era": "post-deterrence-era",
+      "name": "Gravity sends the broadcast",
+      "t": 295,
+      "segment": "deterrence-era",
+      "date": "Deterrence ends, deep space",
+      "era": "deterrence-era",
       "track": "galactic-humans",
       "kind": "revelation",
       "major": true,
       "books": [
         "Death's End"
       ],
-      "note": "Stepping through a dying 4D pocket to dismantle the Droplets, the allied crews expose Trisolaris—and Sol—to the Dark Forest."
+      "note": "The droplets fail against the two ships. The crews vote to transmit Trisolaris’s coordinates from Gravity. News of that broadcast reaches Earth much later.",
+      "locator": "Death's End · Part II, The Final Ten Minutes, Gravity and Blue Space",
+      "refs": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": "ring-tomb",
+      "t": 310,
+      "track": "dark-forest-cosmos",
+      "kind": "discovery",
+      "name": "A tomb in four dimensions",
+      "date": "Post-Deterrence days 1–5",
+      "note": "Blue Space shows Gravity’s crew how the fourth dimension let them disable the droplets from inside. They encounter the Ring tomb.",
+      "segment": "post-deterrence-era",
+      "era": "post-deterrence-era",
+      "books": [
+        "Death's End"
+      ],
+      "locator": "Death's End · Part II, Deep Space Beyond the Oort Cloud",
+      "refs": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": "australia-resettlement",
+      "name": "Australia Resettlement",
+      "t": 330,
+      "segment": "post-deterrence-era",
+      "date": "Post-Deterrence years 1–2",
+      "era": "post-deterrence-era",
+      "track": "trisolaris-eto",
+      "kind": "apocalypse",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Sophon orders mass resettlement. Cheng Xin and AA face starvation in Australia while news of Gravity is still in transit.",
+      "locator": "Death's End · Part II, A Lost World and Australia",
+      "refs": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": "australia-reprieve",
+      "t": 386,
+      "track": "sol-politics",
+      "kind": "revelation",
+      "name": "The order is lifted",
+      "date": "Post-Deterrence year 2",
+      "note": "The delayed consequences of Gravity’s broadcast end the occupation. The crews acted before the refugees learned of their rescue.",
+      "segment": "post-deterrence-era",
+      "era": "post-deterrence-era",
+      "books": [
+        "Death's End"
+      ],
+      "locator": "Death's End · Part II, The Morning After the Great Resettlement",
+      "refs": [
+        3,
+        8
+      ]
     },
     {
       "id": "galactic-humans-founded",
@@ -810,14 +1163,15 @@
       "note": "The crews of Gravity and Blue Space follow their own path. The Galaxy Era begins while Earth is in the Broadcast Era.",
       "refs": [
         6
-      ]
+      ],
+      "locator": "Death's End · Table of Eras"
     },
     {
       "id": "trisolaris-photoid-strike",
-      "name": "Photoid Destroys Trisolaris",
+      "name": "Earth sees Trisolaris fall",
       "t": 422,
       "segment": "galaxy-era",
-      "date": "Bcast Yr 7 (2279)",
+      "date": "Broadcast year 7",
       "era": "broadcast-era",
       "track": "dark-forest-cosmos",
       "kind": "apocalypse",
@@ -825,14 +1179,19 @@
       "books": [
         "Death's End"
       ],
-      "note": "A distant hunter strikes Trisolaris's sun at near-lightspeed, proving the Solar System is next on the cosmic list."
+      "note": "Cheng Xin watches the destruction of a Trisolaran sun. The observed flash reaches Earth after the event itself.",
+      "locator": "Death's End · Part III, Cheng Xin",
+      "refs": [
+        3,
+        8
+      ]
     },
     {
       "id": "tianming-fairy-tales",
-      "name": "Yun Tianming's Fairy Tales",
+      "name": "Tianming’s three tales",
       "t": 442,
       "segment": "broadcast-era",
-      "date": "Bcast Yr 7 (2279)",
+      "date": "Broadcast year 7",
       "era": "broadcast-era",
       "track": "wallfacer-swordholder",
       "kind": "revelation",
@@ -840,28 +1199,38 @@
       "books": [
         "Death's End"
       ],
-      "note": "Meeting Cheng Xin under Sophon watch at Lagrange L1, Tianming hides curvature propulsion and Black Domain physics in three stories."
+      "note": "Tianming embeds clues about propulsion and cosmic defenses in three fairy tales. Sophon’s surveillance limits what he can say.",
+      "locator": "Death's End · Part III, Yun Tianming",
+      "refs": [
+        3,
+        8
+      ]
     },
     {
       "id": "bunker-project-halo",
-      "name": "Bunker Plan & Halo City",
+      "name": "The bunker strategy",
       "t": 486,
       "segment": "broadcast-era",
-      "date": "Bcast Yr 60 (2332)",
+      "date": "Later Broadcast Era",
       "era": "broadcast-era",
       "track": "sol-politics",
       "kind": "divergence",
       "books": [
         "Death's End"
       ],
-      "note": "Outlawing lightspeed research as escapism, Earth bets survival on hiding behind Jupiter while Thomas Wade arms Halo City."
+      "note": "Humanity plans shelter behind giant planets against a stellar strike. The competing curvature program faces a ban.",
+      "locator": "Death's End · Part III, the competing survival projects",
+      "refs": [
+        3,
+        8
+      ]
     },
     {
       "id": "halo-city-standoff",
-      "name": "Halo City Standoff; Wade Dies",
+      "name": "Wade surrenders",
       "t": 526,
       "segment": "bunker-era",
-      "date": "Bunker Yr 11 (2343)",
+      "date": "Bunker year 11",
       "era": "bunker-era",
       "track": "wallfacer-swordholder",
       "kind": "death",
@@ -869,7 +1238,12 @@
       "books": [
         "Death's End"
       ],
-      "note": "Honoring his promise to wake Cheng Xin, Wade lays down antimatter arms and is vaporized—delaying lightspeed until too late."
+      "note": "Wade honors his promise to Cheng Xin and surrenders rather than risk an armed confrontation over curvature propulsion. He is executed.",
+      "locator": "Death's End · Part IV, Halo City",
+      "refs": [
+        7,
+        8
+      ]
     },
     {
       "id": "foil-detected",
@@ -887,8 +1261,10 @@
       "note": "In part 5, the chapter set outside the Solar System dates the detection to year 66. No sender is identified.",
       "refs": [
         7,
-        6
-      ]
+        6,
+        8
+      ],
+      "locator": "Death's End · Part V, Outside the Solar System"
     },
     {
       "id": "singer-dual-vector-foil",
@@ -906,8 +1282,10 @@
       "note": "Part 5 places Singer’s scene in year 67. The detection outside the Solar System is dated a year earlier, so the sender of the object detected there remains uncertain.",
       "refs": [
         7,
-        6
-      ]
+        6,
+        8
+      ],
+      "locator": "Death's End · Part V, Orion Arm of the Milky Way"
     },
     {
       "id": "halo-lightspeed-escape",
@@ -922,18 +1300,20 @@
       "books": [
         "Death's End"
       ],
-      "note": "Bidding farewell to two-century-old custodian Luo Ji on Pluto, Cheng Xin and AA accelerate Halo to lightspeed as Sol flattens.",
+      "note": "Luo Ji reveals Halo’s curvature drive. Cheng Xin and AA flee as the Solar System collapses into two dimensions.",
       "refs": [
         7,
-        6
-      ]
+        6,
+        8
+      ],
+      "locator": "Death's End · Part V, Pluto and The Two-Dimensional Solar System"
     },
     {
       "id": "dx3906-planet-blue",
-      "name": "Halo Reaches Planet Blue",
+      "name": "Halo reaches Planet Blue",
       "t": 686,
       "segment": "galaxy-voyage",
-      "date": "Galaxy Yr 409",
+      "date": "Galaxy year 409",
       "era": "galaxy-era",
       "track": "galactic-humans",
       "kind": "convergence",
@@ -941,17 +1321,38 @@
       "books": [
         "Death's End"
       ],
-      "note": "Two days of subjective lightspeed flight land Cheng Xin in Galaxy Year 409—just before Yun Tianming arrives at DX3906.",
+      "note": "Days aboard Halo correspond to centuries outside. Cheng Xin and AA meet Guan Yifan on Planet Blue.",
       "refs": [
-        7
+        7,
+        8
+      ],
+      "locator": "Death's End · Part VI, Our Star"
+    },
+    {
+      "id": "planet-gray",
+      "t": 705,
+      "track": "galactic-humans",
+      "kind": "discovery",
+      "name": "Death lines on Planet Gray",
+      "date": "After arrival",
+      "note": "Cheng Xin and Guan Yifan inspect trails where light cannot propagate normally. AA stays behind and reports Tianming’s arrival.",
+      "segment": "black-domain-era",
+      "era": "black-domain-era",
+      "books": [
+        "Death's End"
+      ],
+      "locator": "Death's End · Part VI, Our Star",
+      "refs": [
+        7,
+        8
       ]
     },
     {
       "id": "death-line-rupture",
-      "name": "Death Line & 18.9M-Yr Leap",
+      "name": "The death line ruptures",
       "t": 750,
       "segment": "black-domain-era",
-      "date": "2687 → 18,906,416 CE",
+      "date": "About 18.9 million outside years",
       "era": "black-domain-era",
       "track": "dark-forest-cosmos",
       "kind": "jump",
@@ -959,14 +1360,19 @@
       "books": [
         "Death's End"
       ],
-      "note": "A ruptured curvature trail turns DX3906 into a Black Domain; sixteen days in shuttle neural-computer orbit span 18.9 million years."
+      "note": "A death line ruptures and light speed drops. While the shuttle systems recover, sixteen onboard days span millions of years on Planet Blue.",
+      "locator": "Death's End · Part VI, the return from Planet Gray",
+      "refs": [
+        7,
+        8
+      ]
     },
     {
       "id": "stone-message-door-647",
-      "name": "Stone Message & Universe 647",
+      "name": "The message and the door",
       "t": 828,
       "segment": "universe-647",
-      "date": "18,906,416 CE",
+      "date": "After the long orbit",
       "era": "universe-647",
       "track": "dark-forest-cosmos",
       "kind": "discovery",
@@ -974,14 +1380,19 @@
       "books": [
         "Death's End"
       ],
-      "note": "Reading the fossilized farewell carved by Yun Tianming and AA millennia earlier, they step through Door 647 to meet Sophon."
+      "note": "The inscription tells Cheng Xin that AA and Tianming lived together. A doorway leads to Universe 647, where Sophon awaits.",
+      "locator": "Death's End · Part VI, the stone inscription",
+      "refs": [
+        7,
+        8
+      ]
     },
     {
       "id": "returners-broadcast-exit",
-      "name": "Returners Call & 647 Exit",
+      "name": "The Returners’ request",
       "t": 884,
       "segment": "universe-647",
-      "date": "18,906,416+ CE",
+      "date": "Universe 647",
       "era": "universe-647",
       "track": "dark-forest-cosmos",
       "kind": "convergence",
@@ -989,228 +1400,442 @@
       "books": [
         "Death's End"
       ],
-      "note": "To let the universe collapse and rebirth rather than suffer heat death, Cheng Xin, Guan Yifan, and Sophon return 647's mass—leaving one small ecosphere."
+      "note": "The Returners ask pocket universes to give back their mass. Cheng Xin and Guan Yifan leave behind a tiny ecosystem. The ultimate outcome remains unknown.",
+      "locator": "Death's End · Part VI, Outside of Time",
+      "refs": [
+        7,
+        8
+      ]
     }
   ],
   "links": [
     {
-      "from": "ye-zhetai-murder",
-      "to": "listener-1379-reply",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Broken faith",
-      "shortLabel": "Broken faith",
-      "books": [
-        "The Three-Body Problem"
-      ],
-      "note": "Trauma from her father's murder motivates Ye Wenjie to invite alien intervention."
-    },
-    {
       "from": "red-coast-transmission",
       "to": "listener-1379-reply",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "8-yr round trip",
-      "shortLabel": "8-yr round trip",
+      "label": "Warning",
+      "shortLabel": "Warning",
       "books": [
         "The Three-Body Problem"
       ],
-      "note": "Radio light-lag across 4.2 light-years brings Listener 1379's warning in 1979."
+      "note": "Listener 1379 warns against answering. Ye replies anyway, enabling Trisolaris to locate Earth.",
+      "locator": "The Three-Body Problem · The listener’s warning and Ye’s answer",
+      "refs": [
+        1,
+        5,
+        10
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "listener-1379-reply",
       "to": "trisolaran-fleet-sophon",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Invasion launch",
-      "shortLabel": "Invasion launch",
+      "label": "Contact",
+      "shortLabel": "Contact",
       "books": [
         "The Three-Body Problem"
       ],
-      "note": "Ye's reply pinpoints Sol, triggering Trisolaris's fleet launch and Sophon project."
+      "note": "Trisolaris dispatches a fleet. Sophons reach Earth much earlier and disrupt experiments in fundamental physics.",
+      "locator": "The Three-Body Problem · Trisolaris, the Princeps and the sophons",
+      "refs": [
+        1,
+        5,
+        10
+      ],
+      "certainty": "canonical"
     },
     {
-      "from": "yang-dong-guzheng",
-      "to": "wallfacer-project",
+      "from": "evans-eto",
+      "to": "eto-raid",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Sophon exposed",
-      "shortLabel": "Sophon exposed",
+      "label": "ETO",
+      "shortLabel": "ETO",
       "books": [
-        "The Three-Body Problem",
+        "The Three-Body Problem"
+      ],
+      "note": "Ye is exposed as the organization’s commander. The inquiry uncovers a split over access to the messages.",
+      "locator": "The Three-Body Problem · The meeting of the rebels",
+      "refs": [
+        1,
+        10
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "eto-raid",
+      "to": "yang-dong-guzheng",
+      "kind": "causal",
+      "label": "Records seized",
+      "shortLabel": "Records seized",
+      "books": [
+        "The Three-Body Problem"
+      ],
+      "note": "Wang’s nanofilaments slice Judgment Day in the Panama Canal. Recovered records expose the sophon project.",
+      "locator": "The Three-Body Problem · Operation Guzheng",
+      "refs": [
+        1,
+        10
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "cosmic-axioms",
+      "to": "luo-ji-casts-spell",
+      "kind": "causal",
+      "label": "Cosmic sociology",
+      "shortLabel": "Cosmic sociology",
+      "books": [
         "The Dark Forest"
       ],
-      "note": "Discovering Sophon surveillance forces the UN to rely on concealed Wallfacer minds."
+      "note": "Luo Ji sends the location of 187J3X1 into space to test how strangers respond to a civilization whose position becomes known.",
+      "locator": "The Dark Forest · Luo Ji’s experiment",
+      "refs": [
+        2,
+        9
+      ],
+      "certainty": "canonical"
     },
     {
-      "from": "great-ravine-nadir",
-      "to": "second-enlightenment",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Humanist rebound",
-      "shortLabel": "Humanist rebound",
+      "from": "luo-ji-casts-spell",
+      "to": "luo-wakes",
+      "kind": "hibernation",
+      "label": "Luo Ji sleeps",
+      "shortLabel": "Luo Ji sleeps",
       "books": [
         "The Dark Forest"
       ],
-      "note": "Surviving the Great Ravine shifts society toward confidence and fleet expansion."
+      "note": "Shi Qiang introduces Luo Ji to a transformed society. Confidence in the fleet has made the Wallfacers seem unnecessary.",
+      "locator": "The Dark Forest · Awakening in the underground city",
+      "refs": [
+        2,
+        9
+      ],
+      "certainty": "canonical"
     },
     {
-      "from": "zhang-beihai-darkness",
-      "to": "gravity-pursuit-launched",
+      "from": "luo-ji-casts-spell",
+      "to": "spell-result",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Escapism hunt",
-      "shortLabel": "Escapism hunt",
+      "label": "Test result",
+      "shortLabel": "Test result",
       "books": [
-        "The Dark Forest",
+        "The Dark Forest"
+      ],
+      "note": "News that the designated star has been destroyed gives Luo Ji evidence for his dark forest argument.",
+      "locator": "The Dark Forest · The destruction of 187J3X1",
+      "refs": [
+        2,
+        9
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "zhang-flight",
+      "to": "zhang-beihai-darkness",
+      "kind": "causal",
+      "label": "Fleet escapes",
+      "shortLabel": "Fleet escapes",
+      "books": [
+        "The Dark Forest"
+      ],
+      "note": "Stranded ships compete for finite supplies. Blue Space survives one confrontation and Bronze Age survives a separate one.",
+      "locator": "The Dark Forest · The Battle of Darkness",
+      "refs": [
+        2,
+        9
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "spell-result",
+      "to": "dark-forest-deterrence",
+      "kind": "causal",
+      "label": "Deterrence",
+      "shortLabel": "Deterrence",
+      "books": [
+        "The Dark Forest"
+      ],
+      "note": "Luo Ji links his heartbeat to a system that can expose both worlds. Trisolaris gives way.",
+      "locator": "The Dark Forest · The graveside confrontation",
+      "refs": [
+        2,
+        9
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "tianming-star",
+      "to": "dx3906-discovered-wade",
+      "kind": "causal",
+      "label": "Star deed",
+      "shortLabel": "Star deed",
+      "books": [
         "Death's End"
       ],
-      "note": "Solar humanity tries to recapture the fugitive warships during the Deterrence Era."
+      "note": "Planets are discovered around the star Tianming bought. Cheng Xin wakes and survives an attempt on her life by Wade.",
+      "locator": "Death's End · Part II, The Swordholder",
+      "refs": [
+        3,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "staircase-program",
       "to": "tianming-fairy-tales",
-      "kind": "hibernation",
-      "certainty": "canonical",
-      "label": "265-yr spy arc",
-      "shortLabel": "265-yr spy arc",
+      "kind": "foreshadow",
+      "label": "Tianming returns",
+      "shortLabel": "Tianming returns",
       "books": [
         "Death's End"
       ],
-      "note": "Trisolaris clones Tianming's brain, allowing him to smuggle survival physics in 2279 CE."
+      "note": "Tianming embeds clues about propulsion and cosmic defenses in three fairy tales. Sophon’s surveillance limits what he can say.",
+      "locator": "Death's End · Part III, Yun Tianming",
+      "refs": [
+        3,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
-      "from": "dark-forest-deterrence",
-      "to": "swordholder-transfer-fails",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Switch handed off",
-      "shortLabel": "Switch handed off",
+      "from": "zhang-beihai-darkness",
+      "to": "bronze-age",
+      "kind": "divergence",
+      "label": "Return",
+      "shortLabel": "Return",
       "books": [
         "The Dark Forest",
         "Death's End"
       ],
-      "note": "Transferring the Swordholder trigger to compassionate Cheng Xin breaks deterrence."
+      "note": "Assurances of safety lure the surviving crew back. Prosecution follows and a warning goes out to Blue Space.",
+      "locator": "Death's End · Part II, Bronze Age and Trial",
+      "refs": [
+        2,
+        9,
+        3,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
-      "from": "swordholder-transfer-fails",
-      "to": "australia-resettlement",
+      "from": "bronze-age",
+      "to": "gravity-pursuit-launched",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Trisolaran rule",
-      "shortLabel": "Trisolaran rule",
+      "label": "Warning",
+      "shortLabel": "Warning",
       "books": [
         "Death's End"
       ],
-      "note": "Unopposed Droplets enforce Sophon's brutal resettlement of Earth's population."
+      "note": "Gravity pursues Blue Space with two droplets. Its gravitational-wave transmitter will outlast the terrestrial deterrent.",
+      "locator": "Death's End · Part II, Trial",
+      "refs": [
+        3,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "gravity-pursuit-launched",
       "to": "4d-ring-gravity-broadcast",
       "kind": "convergence",
-      "certainty": "canonical",
-      "label": "4D breakthrough",
-      "shortLabel": "4D breakthrough",
+      "label": "Crews unite",
+      "shortLabel": "Crews unite",
       "books": [
         "Death's End"
       ],
-      "note": "Blue Space and Gravity unite inside 4D space to disable the Droplets and broadcast."
+      "note": "The droplets fail against the two ships. The crews vote to transmit Trisolaris’s coordinates from Gravity. News of that broadcast reaches Earth much later.",
+      "locator": "Death's End · Part II, The Final Ten Minutes, Gravity and Blue Space",
+      "refs": [
+        3,
+        8
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "swordholder-transfer-fails",
+      "to": "australia-resettlement",
+      "kind": "causal",
+      "label": "Occupation",
+      "shortLabel": "Occupation",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Sophon orders mass resettlement. Cheng Xin and AA face starvation in Australia while news of Gravity is still in transit.",
+      "locator": "Death's End · Part II, A Lost World and Australia",
+      "refs": [
+        3,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "4d-ring-gravity-broadcast",
-      "to": "trisolaris-photoid-strike",
+      "to": "australia-reprieve",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Dark Forest hit",
-      "shortLabel": "Dark Forest hit",
+      "label": "Delayed news",
+      "shortLabel": "Delayed news",
       "books": [
         "Death's End"
       ],
-      "note": "Gravitational-wave broadcast exposes Alpha Centauri to an instantaneous photoid strike."
+      "note": "The delayed consequences of Gravity’s broadcast end the occupation. The crews acted before the refugees learned of their rescue.",
+      "locator": "Death's End · Part II, The Morning After the Great Resettlement",
+      "refs": [
+        3,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "4d-ring-gravity-broadcast",
       "to": "galactic-humans-founded",
       "kind": "divergence",
-      "certainty": "canonical",
-      "label": "Galaxy Era split",
-      "shortLabel": "Galaxy Era split",
+      "label": "Separate clocks",
+      "shortLabel": "Separate clocks",
       "books": [
         "Death's End"
       ],
-      "note": "Gravity and Blue Space break permanently from Sol to found Galactic Humanity."
+      "note": "The crews of Gravity and Blue Space follow their own path. The Galaxy Era begins while Earth is in the Broadcast Era.",
+      "locator": "Death's End · Table of Eras",
+      "refs": [
+        3,
+        8,
+        6
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "4d-ring-gravity-broadcast",
+      "to": "trisolaris-photoid-strike",
+      "kind": "causal",
+      "label": "Exposure",
+      "shortLabel": "Exposure",
+      "books": [
+        "Death's End"
+      ],
+      "note": "Cheng Xin watches the destruction of a Trisolaran sun. The observed flash reaches Earth after the event itself.",
+      "locator": "Death's End · Part III, Cheng Xin",
+      "refs": [
+        3,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "tianming-fairy-tales",
       "to": "bunker-project-halo",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Cipher decoded",
-      "shortLabel": "Cipher decoded",
+      "label": "Clues",
+      "shortLabel": "Clues",
       "books": [
         "Death's End"
       ],
-      "note": "Human analysts extract Bunker, Black Domain, and lightspeed clues from Tianming's tales."
+      "note": "Humanity plans shelter behind giant planets against a stellar strike. The competing curvature program faces a ban.",
+      "locator": "Death's End · Part III, the competing survival projects",
+      "refs": [
+        3,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "foil-detected",
       "to": "halo-lightspeed-escape",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "2D flattening",
-      "shortLabel": "2D flattening",
+      "label": "Collapse",
+      "shortLabel": "Collapse",
       "books": [
         "Death's End"
       ],
-      "note": "The collapse that follows the detection forces Cheng Xin and AA to flee aboard Halo. The chapter dates leave the identity of the sender open."
+      "note": "Luo Ji reveals Halo’s curvature drive. Cheng Xin and AA flee as the Solar System collapses into two dimensions.",
+      "locator": "Death's End · Part V, Pluto and The Two-Dimensional Solar System",
+      "refs": [
+        7,
+        6,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "halo-lightspeed-escape",
       "to": "dx3906-planet-blue",
       "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "287 yrs / 52 hrs",
-      "shortLabel": "287 yrs / 52 hrs",
+      "label": "Days and centuries",
+      "shortLabel": "Days and centuries",
       "books": [
         "Death's End"
       ],
-      "note": "Relativistic curvature flight collapses 287 years into two subjective days."
+      "note": "Days aboard Halo correspond to centuries outside. Cheng Xin and AA meet Guan Yifan on Planet Blue.",
+      "locator": "Death's End · Part VI, Our Star",
+      "refs": [
+        7,
+        6,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
-      "from": "dx3906-planet-blue",
+      "from": "planet-gray",
       "to": "death-line-rupture",
       "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "18.9M yrs / 16d",
-      "shortLabel": "18.9M yrs / 16d",
+      "label": "18.9 million years",
+      "shortLabel": "18.9 million years",
       "books": [
         "Death's End"
       ],
-      "note": "Reduced lightspeed inside DX3906's Black Domain dilates sixteen days into 18.9 million years."
+      "note": "A death line ruptures and light speed drops. While the shuttle systems recover, sixteen onboard days span millions of years on Planet Blue.",
+      "locator": "Death's End · Part VI, the return from Planet Gray",
+      "refs": [
+        7,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "death-line-rupture",
       "to": "stone-message-door-647",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Pocket universe",
-      "shortLabel": "Pocket universe",
+      "label": "Message",
+      "shortLabel": "Message",
       "books": [
         "Death's End"
       ],
-      "note": "Emerging into deep cosmic time, Cheng Xin enters the sanctuary gifted by Yun Tianming."
+      "note": "The inscription tells Cheng Xin that AA and Tianming lived together. A doorway leads to Universe 647, where Sophon awaits.",
+      "locator": "Death's End · Part VI, the stone inscription",
+      "refs": [
+        7,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "stone-message-door-647",
       "to": "returners-broadcast-exit",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Mass returned",
-      "shortLabel": "Mass returned",
+      "label": "Pocket universe",
+      "shortLabel": "Pocket universe",
       "books": [
         "Death's End"
       ],
-      "note": "Answering the Returners, Cheng Xin leaves Universe 647 to preserve the cosmos's rebirth."
+      "note": "The Returners ask pocket universes to give back their mass. Cheng Xin and Guan Yifan leave behind a tiny ecosystem. The ultimate outcome remains unknown.",
+      "locator": "Death's End · Part VI, Outside of Time",
+      "refs": [
+        7,
+        8
+      ],
+      "certainty": "canonical"
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "The chapter headings in the English novels anchor this chart. Death’s End returns to the Crisis Era for Staircase, then revisits the last minutes of deterrence aboard Gravity.",
+    "uncertainty": "Use the book’s own era years where a CE conversion would imply false precision. The unidentified foil appears in Bunker year 66. Singer’s chapter is set in year 67, so the chart does not identify his projectile with that object.",
+    "refs": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "travel": "Compare Earth’s last decades above with the Galaxy Era below. A short voyage aboard Halo crosses centuries outside. The subsequent death-line accident costs Cheng Xin and Guan Yifan millions more years."
+  }
 }

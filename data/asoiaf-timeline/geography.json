@@ -13,9 +13,48 @@
     "https://awoiaf.westeros.org/index.php/Blackfyre_Rebellions",
     "https://awoiaf.westeros.org/index.php/Tragedy_at_Summerhall",
     "https://awoiaf.westeros.org/index.php/Tales_of_Dunk_and_Egg",
-    "https://en.wikipedia.org/wiki/A_Song_of_Ice_and_Fire"
+    "https://en.wikipedia.org/wiki/A_Song_of_Ice_and_Fire",
+    "https://awoiaf.westeros.org/index.php/A_Storm_of_Swords-Prologue",
+    "https://awoiaf.westeros.org/index.php/A_Song_of_Ice_and_Fire",
+    "https://awoiaf.westeros.org/index.php/A_Dance_with_Dragons",
+    "https://awoiaf.westeros.org/index.php/A_Feast_for_Crows-Chapter_5",
+    "https://awoiaf.westeros.org/index.php/A_Dance_with_Dragons-Jon_II",
+    "https://awoiaf.westeros.org/index.php/A_Dance_with_Dragons-Bran_III",
+    "https://awoiaf.westeros.org/index.php/The_Doom",
+    "https://awoiaf.westeros.org/index.php/Battle_of_the_Redgrass_Field",
+    "https://awoiaf.westeros.org/index.php/The_Sworn_Sword-Summary",
+    "https://awoiaf.westeros.org/index.php/The_Hedge_Knight-Summary",
+    "https://awoiaf.westeros.org/index.php/The_Mystery_Knight-Summary",
+    "https://awoiaf.westeros.org/index.php/A_Storm_of_Swords-Bran_II",
+    "https://awoiaf.westeros.org/index.php/Tourney_at_Harrenhal",
+    "https://awoiaf.westeros.org/index.php/A_Storm_of_Swords",
+    "https://awoiaf.westeros.org/index.php/Battle_of_the_Trident",
+    "https://awoiaf.westeros.org/index.php/A_Game_of_Thrones",
+    "https://awoiaf.westeros.org/index.php/A_Game_of_Thrones-Eddard_X",
+    "https://awoiaf.westeros.org/index.php/Raid_of_the_Tower_of_Joy",
+    "https://awoiaf.westeros.org/index.php/284_AC",
+    "https://awoiaf.westeros.org/index.php/Theon_Greyjoy",
+    "https://awoiaf.westeros.org/index.php/A_Clash_of_Kings",
+    "https://awoiaf.westeros.org/index.php/A_Clash_of_Kings-Prologue",
+    "https://awoiaf.westeros.org/index.php/A_Clash_of_Kings-Catelyn_IV",
+    "https://awoiaf.westeros.org/index.php/Battle_of_the_Fist_of_the_First_Men",
+    "https://awoiaf.westeros.org/index.php/Red_Wedding",
+    "https://awoiaf.westeros.org/index.php/Purple_Wedding",
+    "https://awoiaf.westeros.org/index.php/Conflict_beyond_the_Wall",
+    "https://awoiaf.westeros.org/index.php/A_Storm_of_Swords-Chapter_77",
+    "https://awoiaf.westeros.org/index.php/Old_Lord_Crow",
+    "https://awoiaf.westeros.org/index.php/A_Feast_for_Crows",
+    "https://awoiaf.westeros.org/index.php/A_Dance_with_Dragons-Tyrion_VI",
+    "https://awoiaf.westeros.org/index.php/A_Feast_for_Crows-Cersei_X",
+    "https://awoiaf.westeros.org/index.php/Brynden_Rivers",
+    "https://awoiaf.westeros.org/index.php/A_Dance_with_Dragons-The_Griffin_Reborn",
+    "https://awoiaf.westeros.org/index.php/Hall_of_Lamps",
+    "https://awoiaf.westeros.org/index.php/A_Dance_with_Dragons-Daenerys_IX",
+    "https://awoiaf.westeros.org/index.php/A_Dance_with_Dragons-The_Dragontamer",
+    "https://awoiaf.westeros.org/index.php/A_Dance_with_Dragons-Jon_XIII",
+    "https://awoiaf.westeros.org/index.php/A_Dance_with_Dragons-Kevan"
   ],
-  "note": "After dynastic Targaryen backstory and three Dunk and Egg novellas",
+  "note": "Follow the royal succession and the separate journeys north and east. The first three markers give historical background. The novellas begin much later, with Dunk on his way to Ashford.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -65,19 +104,25 @@
   "axis": {
     "ticks": [
       {
-        "t": 8,
+        "t": 10,
         "segment": "conquest",
         "label": "114 BC",
         "major": true
       },
       {
-        "t": 88,
+        "t": 36,
         "segment": "conquest",
-        "label": "196 AC",
-        "major": false
+        "label": "1 AC",
+        "major": true
       },
       {
-        "t": 108,
+        "t": 90,
+        "segment": "conquest",
+        "label": "196",
+        "major": true
+      },
+      {
+        "t": 110,
         "segment": "dunk-egg",
         "label": "209",
         "major": true
@@ -86,19 +131,19 @@
         "t": 192,
         "segment": "dunk-egg",
         "label": "259 AC",
-        "major": false
+        "major": true
       },
       {
-        "t": 208,
+        "t": 214,
         "segment": "rebellion",
         "label": "281",
         "major": true
       },
       {
-        "t": 288,
+        "t": 272,
         "segment": "rebellion",
-        "label": "297 AC",
-        "major": false
+        "label": "289 AC",
+        "major": true
       },
       {
         "t": 308,
@@ -107,22 +152,28 @@
         "major": true
       },
       {
-        "t": 388,
+        "t": 341,
         "segment": "five-kings",
-        "label": "Early 300 AC",
-        "major": false
-      },
-      {
-        "t": 408,
-        "segment": "feast-dance",
-        "label": "300",
+        "label": "299",
         "major": true
       },
       {
-        "t": 488,
+        "t": 384,
+        "segment": "five-kings",
+        "label": "300 AC",
+        "major": true
+      },
+      {
+        "t": 424,
         "segment": "feast-dance",
-        "label": "Early 301 AC",
-        "major": false
+        "label": "Feast / Dance",
+        "major": true
+      },
+      {
+        "t": 494,
+        "segment": "feast-dance",
+        "label": "Winter",
+        "major": true
       }
     ]
   },
@@ -166,7 +217,7 @@
     {
       "id": "feast-dance",
       "label": "Feast, Dance & Winter",
-      "dates": "300 – Early 301 AC",
+      "dates": "300 AC · overlapping accounts",
       "t0": 400,
       "t1": 500,
       "segment": "feast-dance",
@@ -209,8 +260,8 @@
       "label": "Ser Duncan the Tall",
       "color": "#1652b8",
       "region": "dunk-lore",
-      "tStart": 110,
-      "tEnd": 198,
+      "tStart": 108.2,
+      "tEnd": 193.8,
       "note": "Flea Bottom orphan turned hedge knight and Lord Commander of the Kingsguard who dies beside Aegon V at Summerhall."
     },
     {
@@ -218,8 +269,8 @@
       "label": "Egg",
       "color": "#b52332",
       "region": "dunk-lore",
-      "tStart": 110,
-      "tEnd": 198,
+      "tStart": 108.2,
+      "tEnd": 193.8,
       "note": "Fourth son of a fourth son who squires across Westeros before reigning 26 years as King Aegon the Unlikely."
     },
     {
@@ -227,26 +278,26 @@
       "label": "Brynden Rivers",
       "color": "#0c7c66",
       "region": "dunk-lore",
-      "tStart": 84,
-      "tEnd": 458,
-      "note": "Great Bastard, Master of Whisperers, Hand, Lord Commander of the Night's Watch, and Three-Eyed Crow."
+      "tStart": 88.2,
+      "tEnd": 451.8,
+      "note": "Brynden Rivers, called Bloodraven, becomes Hand and later Lord Commander. The last greenseer’s name and appearance suggest the same man."
     },
     {
       "id": "rb-4",
       "label": "Jon Snow",
       "color": "#c4680c",
       "region": "north",
-      "tStart": 302,
-      "tEnd": 498,
+      "tStart": 306.2,
+      "tEnd": 488.8,
       "note": "Bastard of Winterfell who rises to 998th Lord Commander of the Night's Watch before mutineers strike him down."
     },
     {
       "id": "rb-5",
       "label": "Daenerys Targaryen",
       "color": "#742c94",
-      "region": "throne",
-      "tStart": 238,
-      "tEnd": 484,
+      "region": "essos",
+      "tStart": 248.2,
+      "tEnd": 477.8,
       "note": "Stormborn exile who awakens dragons, shatters Slaver's Bay, and rides Drogon into the Dothraki Sea."
     },
     {
@@ -254,26 +305,26 @@
       "label": "Tyrion Lannister",
       "color": "#a8336e",
       "region": "north",
-      "tStart": 302,
-      "tEnd": 484,
-      "note": "Acting Hand who saves King's Landing at the Blackwater, slays Tywin in exile, and maneuvers toward Meereen."
+      "tStart": 306.2,
+      "tEnd": 477.8,
+      "note": "Tyrion defends King’s Landing, kills his father before escaping the city and travels east toward Meereen."
     },
     {
       "id": "rb-7",
       "label": "Bran Stark",
       "color": "#5b6d16",
       "region": "north",
-      "tStart": 302,
-      "tEnd": 458,
-      "note": "Crippled Stark heir who journeys beyond the Wall to awaken his greenseer sight beneath Bloodraven's weirwood."
+      "tStart": 306.2,
+      "tEnd": 455.8,
+      "note": "Bran survives his fall and journeys beyond the Wall. The greenseer teaches him to see through the weirwoods."
     }
   ],
   "sessions": [
     {
       "id": "sess-asoiaf-redgrass",
       "name": "Battle of Redgrass Field",
-      "t0": 85,
-      "t1": 95,
+      "t0": 88.2,
+      "t1": 91.8,
       "segment": "conquest",
       "region": "dunk-lore",
       "members": [
@@ -285,10 +336,42 @@
       ]
     },
     {
+      "id": "sess-asoiaf-dunk-meets-egg",
+      "name": "Dunk meets Egg",
+      "t0": 108.2,
+      "t1": 111.8,
+      "segment": "dunk-egg",
+      "region": "dunk-lore",
+      "members": [
+        "rb-1",
+        "rb-2"
+      ],
+      "eventId": "asoiaf-dunk-meets-egg",
+      "books": [
+        "The Hedge Knight"
+      ]
+    },
+    {
+      "id": "sess-asoiaf-tanselle",
+      "name": "Dunk defends Tanselle",
+      "t0": 112.2,
+      "t1": 115.8,
+      "segment": "dunk-egg",
+      "region": "dunk-lore",
+      "members": [
+        "rb-1",
+        "rb-2"
+      ],
+      "eventId": "asoiaf-tanselle",
+      "books": [
+        "The Hedge Knight"
+      ]
+    },
+    {
       "id": "sess-asoiaf-ashford",
-      "name": "Tourney at Ashford Meadow",
-      "t0": 111,
-      "t1": 121,
+      "name": "Trial of Seven",
+      "t0": 116.2,
+      "t1": 119.8,
       "segment": "dunk-egg",
       "region": "dunk-lore",
       "members": [
@@ -301,10 +384,26 @@
       ]
     },
     {
+      "id": "sess-asoiaf-dam",
+      "name": "The Chequy Water dries",
+      "t0": 124.2,
+      "t1": 127.8,
+      "segment": "dunk-egg",
+      "region": "dunk-lore",
+      "members": [
+        "rb-1",
+        "rb-2"
+      ],
+      "eventId": "asoiaf-dam",
+      "books": [
+        "The Sworn Sword"
+      ]
+    },
+    {
       "id": "sess-asoiaf-standfast",
-      "name": "Feud at Coldmoat",
-      "t0": 125,
-      "t1": 135,
+      "name": "Duel at the stream",
+      "t0": 128.2,
+      "t1": 131.8,
       "segment": "dunk-egg",
       "region": "dunk-lore",
       "members": [
@@ -317,10 +416,42 @@
       ]
     },
     {
+      "id": "sess-asoiaf-webber",
+      "name": "Coldmoat and Standfast",
+      "t0": 132.2,
+      "t1": 135.8,
+      "segment": "dunk-egg",
+      "region": "dunk-lore",
+      "members": [
+        "rb-1",
+        "rb-2"
+      ],
+      "eventId": "asoiaf-webber",
+      "books": [
+        "The Sworn Sword"
+      ]
+    },
+    {
+      "id": "sess-asoiaf-whitewalls-plot",
+      "name": "The prize at Whitewalls",
+      "t0": 140.2,
+      "t1": 143.8,
+      "segment": "dunk-egg",
+      "region": "dunk-lore",
+      "members": [
+        "rb-1",
+        "rb-2"
+      ],
+      "eventId": "asoiaf-whitewalls-plot",
+      "books": [
+        "The Mystery Knight"
+      ]
+    },
+    {
       "id": "sess-asoiaf-whitewalls",
       "name": "Tourney at Whitewalls",
-      "t0": 143,
-      "t1": 153,
+      "t0": 146.2,
+      "t1": 149.8,
       "segment": "dunk-egg",
       "region": "dunk-lore",
       "members": [
@@ -336,8 +467,8 @@
     {
       "id": "sess-asoiaf-summerhall",
       "name": "Tragedy at Summerhall",
-      "t0": 187,
-      "t1": 197,
+      "t0": 190.2,
+      "t1": 193.8,
       "segment": "dunk-egg",
       "region": "dunk-lore",
       "members": [
@@ -351,16 +482,16 @@
       ]
     },
     {
-      "id": "sess-asoiaf-trident-sack",
-      "name": "Trident & Aerys's Fall",
-      "t0": 239,
-      "t1": 249,
+      "id": "sess-asoiaf-stormborn",
+      "name": "Daenerys on Dragonstone",
+      "t0": 248.2,
+      "t1": 251.8,
       "segment": "rebellion",
-      "region": "throne",
+      "region": "essos",
       "members": [
         "rb-5"
       ],
-      "eventId": "asoiaf-trident-sack",
+      "eventId": "asoiaf-stormborn",
       "books": [
         "A Game of Thrones"
       ]
@@ -368,8 +499,8 @@
     {
       "id": "sess-asoiaf-winterfell-visit",
       "name": "King Robert at Winterfell",
-      "t0": 303,
-      "t1": 313,
+      "t0": 306.2,
+      "t1": 309.8,
       "segment": "five-kings",
       "region": "north",
       "members": [
@@ -383,10 +514,25 @@
       ]
     },
     {
+      "id": "sess-asoiaf-fall",
+      "name": "Bran falls",
+      "t0": 310.2,
+      "t1": 313.8,
+      "segment": "five-kings",
+      "region": "north",
+      "members": [
+        "rb-7"
+      ],
+      "eventId": "asoiaf-fall",
+      "books": [
+        "A Game of Thrones"
+      ]
+    },
+    {
       "id": "sess-asoiaf-dragons-born",
       "name": "Birth of Three Dragons",
-      "t0": 324,
-      "t1": 334,
+      "t0": 327.2,
+      "t1": 330.8,
       "segment": "five-kings",
       "region": "essos",
       "members": [
@@ -399,9 +545,9 @@
     },
     {
       "id": "sess-asoiaf-renly-winterfell",
-      "name": "Shadow Kills Renly & Pyke",
-      "t0": 339,
-      "t1": 349,
+      "name": "Theon takes Winterfell",
+      "t0": 342.2,
+      "t1": 345.8,
       "segment": "five-kings",
       "region": "north",
       "members": [
@@ -413,10 +559,25 @@
       ]
     },
     {
+      "id": "sess-asoiaf-qarth",
+      "name": "House of the Undying",
+      "t0": 348.2,
+      "t1": 351.8,
+      "segment": "five-kings",
+      "region": "essos",
+      "members": [
+        "rb-5"
+      ],
+      "eventId": "asoiaf-qarth",
+      "books": [
+        "A Clash of Kings"
+      ]
+    },
+    {
       "id": "sess-asoiaf-blackwater",
       "name": "Battle of the Blackwater",
-      "t0": 351,
-      "t1": 361,
+      "t0": 354.2,
+      "t1": 357.8,
       "segment": "five-kings",
       "region": "throne",
       "members": [
@@ -430,8 +591,8 @@
     {
       "id": "sess-asoiaf-astapor",
       "name": "Sack of Astapor",
-      "t0": 363,
-      "t1": 373,
+      "t0": 366.2,
+      "t1": 369.8,
       "segment": "five-kings",
       "region": "essos",
       "members": [
@@ -445,8 +606,8 @@
     {
       "id": "sess-asoiaf-purple-wedding",
       "name": "Purple Wedding",
-      "t0": 379,
-      "t1": 389,
+      "t0": 382.2,
+      "t1": 385.8,
       "segment": "five-kings",
       "region": "throne",
       "members": [
@@ -458,15 +619,59 @@
       ]
     },
     {
-      "id": "sess-asoiaf-wall-tywin",
-      "name": "Stannis at Wall & Tywin Dies",
-      "t0": 388,
-      "t1": 398,
+      "id": "sess-asoiaf-stannis",
+      "name": "Stannis reaches the Wall",
+      "t0": 385.2,
+      "t1": 388.8,
       "segment": "five-kings",
       "region": "north",
       "members": [
-        "rb-4",
+        "rb-4"
+      ],
+      "eventId": "asoiaf-stannis",
+      "books": [
+        "A Storm of Swords"
+      ]
+    },
+    {
+      "id": "sess-asoiaf-meereen",
+      "name": "Daenerys stays to rule",
+      "t0": 387.2,
+      "t1": 390.8,
+      "segment": "five-kings",
+      "region": "essos",
+      "members": [
+        "rb-5"
+      ],
+      "eventId": "asoiaf-meereen",
+      "books": [
+        "A Storm of Swords"
+      ]
+    },
+    {
+      "id": "sess-asoiaf-tywin",
+      "name": "Tyrion kills Tywin",
+      "t0": 389.2,
+      "t1": 392.8,
+      "segment": "five-kings",
+      "region": "throne",
+      "members": [
         "rb-6"
+      ],
+      "eventId": "asoiaf-tywin",
+      "books": [
+        "A Storm of Swords"
+      ]
+    },
+    {
+      "id": "sess-asoiaf-wall-tywin",
+      "name": "Jon elected commander",
+      "t0": 392.2,
+      "t1": 395.8,
+      "segment": "five-kings",
+      "region": "north",
+      "members": [
+        "rb-4"
       ],
       "eventId": "asoiaf-wall-tywin",
       "books": [
@@ -475,9 +680,9 @@
     },
     {
       "id": "sess-asoiaf-sam-jon-mirror",
-      "name": "Samwell Departs Castle Black",
-      "t0": 423,
-      "t1": 433,
+      "name": "Jon sends Sam south",
+      "t0": 422.2,
+      "t1": 425.8,
       "segment": "feast-dance",
       "region": "north",
       "members": [
@@ -485,14 +690,30 @@
       ],
       "eventId": "asoiaf-sam-jon-mirror",
       "books": [
-        "A Feast for Crows"
+        "A Feast for Crows",
+        "A Dance with Dragons"
+      ]
+    },
+    {
+      "id": "sess-asoiaf-game",
+      "name": "Tyrion challenges Griff",
+      "t0": 433.2,
+      "t1": 436.8,
+      "segment": "feast-dance",
+      "region": "essos",
+      "members": [
+        "rb-6"
+      ],
+      "eventId": "asoiaf-game",
+      "books": [
+        "A Dance with Dragons"
       ]
     },
     {
       "id": "sess-asoiaf-bran-bloodraven",
-      "name": "Bran Reaches Bloodraven",
-      "t0": 447,
-      "t1": 457,
+      "name": "Bran meets the greenseer",
+      "t0": 448.2,
+      "t1": 451.8,
       "segment": "feast-dance",
       "region": "north",
       "members": [
@@ -505,25 +726,25 @@
       ]
     },
     {
-      "id": "sess-asoiaf-griff-landing",
-      "name": "Golden Company Invades",
-      "t0": 461,
-      "t1": 471,
+      "id": "sess-asoiaf-roots",
+      "name": "Through the heart tree",
+      "t0": 452.2,
+      "t1": 455.8,
       "segment": "feast-dance",
-      "region": "throne",
+      "region": "north",
       "members": [
-        "rb-6"
+        "rb-7"
       ],
-      "eventId": "asoiaf-griff-landing",
+      "eventId": "asoiaf-roots",
       "books": [
         "A Dance with Dragons"
       ]
     },
     {
       "id": "sess-asoiaf-daznak",
-      "name": "Daznak's Pit & Drogon's Flight",
-      "t0": 473,
-      "t1": 483,
+      "name": "Drogon at Daznak’s Pit",
+      "t0": 474.2,
+      "t1": 477.8,
       "segment": "feast-dance",
       "region": "essos",
       "members": [
@@ -537,9 +758,9 @@
     },
     {
       "id": "sess-asoiaf-ides-winter",
-      "name": "Ides of Marsh & Winter Falls",
-      "t0": 487,
-      "t1": 497,
+      "name": "Jon stabbed at the Wall",
+      "t0": 485.2,
+      "t1": 488.8,
       "segment": "feast-dance",
       "region": "north",
       "members": [
@@ -554,15 +775,12 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Targaryen Dragon Dynasty",
+      "label": "The Targaryen dragons",
       "track": "throne",
-      "t0": 34,
+      "t0": 36,
       "t1": 78,
       "kind": "reign",
-      "books": [
-        "Backstory / Prologue"
-      ],
-      "note": "1 AC – 153 AC — Aegon's Conquest through the Dance of the Dragons (129–131 AC) until the death of the last stunted dragon under Aegon III."
+      "note": "From Aegon’s coronation to the death of the last dragon under Aegon III. The dynasty continues after the dragons die out."
     },
     {
       "id": "sp-2",
@@ -579,47 +797,47 @@
     },
     {
       "id": "sp-3",
-      "label": "Robert's Rebellion",
+      "label": "Robert’s Rebellion",
       "track": "throne",
       "t0": 220,
-      "t1": 245,
+      "t1": 242,
       "kind": "war",
       "books": [
-        "Backstory / Prologue",
-        "A Game of Thrones"
+        "A Game of Thrones",
+        "A Storm of Swords"
       ],
-      "note": "282 AC – 283 AC — Stark, Baratheon, Arryn, and Tully houses overthrow Mad King Aerys II after Rhaegar's abduction of Lyanna and the executions of Rickard and Brandon Stark."
+      "note": "282–283 AC. The executions of Rickard and Brandon Stark precipitate war. The accounts leave the circumstances of Lyanna’s departure uncertain."
     },
     {
       "id": "sp-4",
-      "label": "The Long Summer",
+      "label": "The long summer",
       "track": "north",
       "t0": 265,
-      "t1": 325,
+      "t1": 333,
       "kind": "era",
       "books": [
-        "Backstory / Prologue",
-        "A Game of Thrones"
+        "A Game of Thrones",
+        "A Clash of Kings"
       ],
-      "note": "288 AC – 299 AC — Ten-year summer—the longest in living memory—ending in A Clash of Kings as white ravens arrive from the Citadel heralding Autumn."
+      "note": "The summer that began before Balon’s rebellion ends with autumn announced by white ravens."
     },
     {
       "id": "sp-5",
-      "label": "War of the Five Kings",
+      "label": "The five rival kings",
       "track": "throne",
       "t0": 322,
-      "t1": 392,
+      "t1": 394,
       "kind": "war",
       "books": [
         "A Game of Thrones",
         "A Clash of Kings",
         "A Storm of Swords"
       ],
-      "note": "298 AC – 300 AC — Succession war pitting Joffrey, Robb Stark, Renly, Stannis, and Balon Greyjoy across the Riverlands, Westerlands, Stormlands, and Blackwater Bay."
+      "note": "The succession struggle divides the realm. Stannis continues his campaign beyond this phase of the war."
     },
     {
       "id": "sp-6",
-      "label": "Great Ranging Beyond Wall",
+      "label": "The Great Ranging",
       "track": "north",
       "t0": 338,
       "t1": 366,
@@ -628,20 +846,20 @@
         "A Clash of Kings",
         "A Storm of Swords"
       ],
-      "note": "299 AC — Lord Commander Jeor Mormont leads 300 Night's Watch brothers north to the Fist of the First Men, ending in wight slaughter and Craster's Keep mutiny."
+      "note": "Mormont’s expedition breaks at the Fist. Survivors retreat to Craster’s Keep."
     },
     {
       "id": "sp-7",
-      "label": "Daenerys's Rule in Meereen",
+      "label": "Daenerys in Meereen",
       "track": "essos",
-      "t0": 408,
-      "t1": 482,
+      "t0": 389,
+      "t1": 476,
       "kind": "reign",
       "books": [
-        "A Feast for Crows",
+        "A Storm of Swords",
         "A Dance with Dragons"
       ],
-      "note": "300 AC — After liberating Astapor, Yunkai, and Meereen, Daenerys stays to learn statecraft amid Sons of the Harpy insurgency and Yunkish siege."
+      "note": "From the decision to stay in the conquered city to Drogon’s flight from Daznak’s Pit."
     }
   ],
   "events": [
@@ -655,10 +873,12 @@
       "track": "essos",
       "kind": "apocalypse",
       "major": true,
-      "books": [
-        "Backstory / Prologue"
-      ],
-      "note": "Fourteen Flames erupt simultaneously, shattering Valyria; only House Targaryen survives with five dragons on Dragonstone thanks to Daenys the Dreamer's prophecy."
+      "note": "The Doom destroys the Valyrian Freehold. The Targaryens already live on Dragonstone. Their family survives with dragons.",
+      "locator": "Dynastic background · Doom of Valyria",
+      "refs": [
+        0,
+        13
+      ]
     },
     {
       "id": "asoiaf-conquest",
@@ -670,10 +890,11 @@
       "track": "throne",
       "kind": "milestone",
       "major": true,
-      "books": [
-        "Backstory / Prologue"
-      ],
-      "note": "Riding Balerion, Vhagar, and Meraxes, the Targaryens conquer Westeros outside Dorne; Aegon's anointing in Oldtown establishes Year 1 AC."
+      "note": "Aegon and his sisters bring six kingdoms under their rule. Dorne resists. The coronation in Oldtown supplies the reference point for the AC count.",
+      "locator": "Dynastic background · Aegon’s Conquest",
+      "refs": [
+        0
+      ]
     },
     {
       "id": "asoiaf-dance",
@@ -684,10 +905,11 @@
       "era": "conquest",
       "track": "throne",
       "kind": "battle",
-      "books": [
-        "Backstory / Prologue"
-      ],
-      "note": "Succession war between Blacks and Greens devastates Westeros and kills nearly all living dragons, leaving the dynasty dependent on mortal politics."
+      "note": "Rhaenyra and Aegon II claim the same throne. Their civil war kills many dragons and divides the great houses.",
+      "locator": "Dynastic background · Dance of the Dragons",
+      "refs": [
+        0
+      ]
     },
     {
       "id": "asoiaf-redgrass",
@@ -702,28 +924,59 @@
       "books": [
         "The Sworn Sword"
       ],
-      "note": "Aegon IV's legitimized bastards ignite civil war; Brynden Rivers (Bloodraven) cuts down Daemon Blackfyre and his twin sons, driving Bittersteel into Essos."
+      "note": "Ser Eustace recalls Daemon Blackfyre’s last charge. Bloodraven’s archers kill Daemon and his twin sons. Eustace’s account reflects his loyalty to the rebels.",
+      "locator": "The Sworn Sword · Eustace’s account of Redgrass Field",
+      "refs": [
+        14,
+        15
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-dunk-meets-egg",
-      "name": "Dunk Meets Egg at the Inn",
-      "t": 108,
+      "name": "Dunk meets Egg",
+      "t": 110,
       "segment": "dunk-egg",
-      "date": "Spring 209 AC",
+      "date": "209 AC",
       "era": "dunk-egg",
       "track": "dunk-lore",
       "kind": "convergence",
       "books": [
         "The Hedge Knight"
       ],
-      "note": "Bound for Ashford Meadow in his dead master's armor, towering orphan Dunk gains a sharp-tongued stableboy unaware the boy is Prince Aegon Targaryen."
+      "note": "On his way to Ashford, Dunk mistakes a boy at the inn for a stable hand. Egg follows him to the tourney.",
+      "locator": "The Hedge Knight · the inn",
+      "refs": [
+        0,
+        16
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-tanselle",
+      "kind": "milestone",
+      "name": "Dunk defends Tanselle",
+      "t": 114,
+      "segment": "dunk-egg",
+      "era": "dunk-egg",
+      "date": "Ashford · 209 AC",
+      "track": "dunk-lore",
+      "books": [
+        "The Hedge Knight"
+      ],
+      "note": "Dunk strikes Prince Aerion to protect the puppeteer. Egg reveals himself as Prince Aegon to stop Aerion’s men.",
+      "locator": "The Hedge Knight · the puppet show",
+      "refs": [
+        16
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-ashford",
-      "name": "Tourney at Ashford Meadow",
-      "t": 116,
+      "name": "Trial of Seven",
+      "t": 118,
       "segment": "dunk-egg",
-      "date": "Spring 209 AC",
+      "date": "Ashford · 209 AC",
       "era": "dunk-egg",
       "track": "dunk-lore",
       "kind": "battle",
@@ -731,25 +984,74 @@
       "books": [
         "The Hedge Knight"
       ],
-      "note": "Defending a puppeteer from Prince Aerion Brightflame, Ser Duncan survives a Trial of Seven that kills Crown Prince Baelor; Prince Maekar assigns Egg to travel as Dunk's squire."
+      "note": "Baelor Breakspear fights on Dunk’s side and dies of his wounds. Maekar permits Egg to travel as Dunk’s squire.",
+      "locator": "The Hedge Knight · the trial",
+      "refs": [
+        16
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-dam",
+      "kind": "milestone",
+      "name": "The Chequy Water dries",
+      "t": 126,
+      "segment": "dunk-egg",
+      "era": "dunk-egg",
+      "date": "211 AC",
+      "track": "dunk-lore",
+      "books": [
+        "The Sworn Sword"
+      ],
+      "note": "Dunk and Bennis discover that the people of Coldmoat have dammed the stream. Bennis wounds a worker.",
+      "locator": "The Sworn Sword · inspection of the stream",
+      "refs": [
+        0,
+        15
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-standfast",
-      "name": "Feud at Coldmoat",
+      "name": "Duel at the stream",
       "t": 130,
       "segment": "dunk-egg",
-      "date": "Summer 211 AC",
+      "date": "Standfast · 211 AC",
       "era": "dunk-egg",
       "track": "dunk-lore",
       "kind": "milestone",
       "books": [
         "The Sworn Sword"
       ],
-      "note": "During the Great Drought after the Spring Sickness, Dunk duels Lucas Inchfield over a dammed stream and uncovers lingering Blackfyre loyalties in the Reach."
+      "note": "Lady Rohanne’s dispute with Ser Eustace leads to single combat. Dunk fights Lucas Inchfield in the water.",
+      "locator": "The Sworn Sword · the duel",
+      "refs": [
+        15
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-webber",
+      "kind": "milestone",
+      "name": "Coldmoat and Standfast",
+      "t": 134,
+      "segment": "dunk-egg",
+      "era": "dunk-egg",
+      "date": "After the duel",
+      "track": "dunk-lore",
+      "books": [
+        "The Sworn Sword"
+      ],
+      "note": "When Dunk recovers, Rohanne Webber and Eustace Osgrey have married. The marriage ends their quarrel.",
+      "locator": "The Sworn Sword · Dunk wakes at Coldmoat",
+      "refs": [
+        15
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-whitewalls-plot",
-      "name": "Dragon Egg at Whitewalls",
+      "name": "The prize at Whitewalls",
       "t": 142,
       "segment": "dunk-egg",
       "date": "212 AC",
@@ -759,14 +1061,20 @@
       "books": [
         "The Mystery Knight"
       ],
-      "note": "Using a dragon egg prize and mystery knight 'John the Fiddler,' Lord Gormon Peake rallies rebel lords while disguised Maynard Plumm watches every move."
+      "note": "A dragon egg is the prize at Lord Butterwell’s wedding tourney. John the Fiddler is really Daemon Blackfyre’s son.",
+      "locator": "The Mystery Knight · the wedding feast",
+      "refs": [
+        0,
+        17
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-whitewalls",
       "name": "Tourney at Whitewalls",
       "t": 148,
       "segment": "dunk-egg",
-      "date": "212 AC",
+      "date": "Whitewalls · 212 AC",
       "era": "dunk-egg",
       "track": "dunk-lore",
       "kind": "revelation",
@@ -774,7 +1082,12 @@
       "books": [
         "The Mystery Knight"
       ],
-      "note": "Exposed by Dunk and Egg after Ser Glendon Ball unhorses Daemon II, the plot collapses when Hand Brynden Rivers surrounds Whitewalls with royal armies."
+      "note": "Glendon Ball defeats Daemon in the lists. Bloodraven’s forces surround Whitewalls and end the attempted rebellion.",
+      "locator": "The Mystery Knight · the last tilt",
+      "refs": [
+        17
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-summerhall",
@@ -793,7 +1106,9 @@
       "note": "The fire at Summerhall kills Aegon V and Ser Duncan the Tall on the day of Rhaegar’s birth. Later accounts suggest an attempt to hatch dragons, but the cause remains uncertain.",
       "refs": [
         4
-      ]
+      ],
+      "locator": "A Storm of Swords · Barristan recalls Rhaegar’s birth and Maester Aemon remembers Egg",
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-harrenhal",
@@ -805,16 +1120,23 @@
       "track": "throne",
       "kind": "milestone",
       "books": [
-        "Backstory / Prologue"
+        "A Storm of Swords"
       ],
-      "note": "Rhaegar bypasses his wife Elia Martell to lay winter roses in Lyanna Stark's lap, setting off the chain of grievances that erupts into rebellion."
+      "note": "Meera tells Bran the story of the knight of the laughing tree. At the tourney Rhaegar honors Lyanna Stark with winter roses.",
+      "locator": "A Storm of Swords · Bran II, Meera’s tale",
+      "refs": [
+        18,
+        19,
+        20
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-trident-sack",
-      "name": "Trident & Aerys's Fall",
-      "t": 244,
+      "name": "Battle of the Trident",
+      "t": 238,
       "segment": "rebellion",
-      "date": "283 – 284 AC",
+      "date": "283 AC",
       "era": "rebellion",
       "track": "throne",
       "kind": "battle",
@@ -822,7 +1144,75 @@
       "books": [
         "A Game of Thrones"
       ],
-      "note": "Robert Baratheon crushes Rhaegar at the Trident, Jaime Lannister kills Mad King Aerys, Ned recovers a dying Lyanna in Dorne, and baby Daenerys flees Dragonstone."
+      "note": "Robert kills Rhaegar at the ford. Eddard later recalls the battle and the rubies dislodged from Rhaegar’s armor.",
+      "locator": "A Game of Thrones · memories of the ruby ford",
+      "refs": [
+        21,
+        2,
+        22
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-sack",
+      "kind": "milestone",
+      "name": "King’s Landing falls",
+      "t": 242,
+      "segment": "rebellion",
+      "era": "rebellion",
+      "date": "After the Trident",
+      "track": "throne",
+      "books": [
+        "A Game of Thrones"
+      ],
+      "note": "The Lannisters enter the capital. Jaime kills Aerys II before Ned reaches the throne room.",
+      "locator": "A Game of Thrones · Ned recalls the throne room",
+      "refs": [
+        2,
+        22
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-joy",
+      "kind": "milestone",
+      "name": "Tower of joy",
+      "t": 246,
+      "segment": "rebellion",
+      "era": "rebellion",
+      "date": "After the sack",
+      "track": "throne",
+      "books": [
+        "A Game of Thrones"
+      ],
+      "note": "Ned remembers the Kingsguard in Dorne and a promise to Lyanna. The fever dream does not disclose the words of the promise.",
+      "locator": "A Game of Thrones · Eddard X, fever dream",
+      "refs": [
+        23,
+        24,
+        22
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-stormborn",
+      "kind": "milestone",
+      "name": "Daenerys on Dragonstone",
+      "t": 250,
+      "segment": "rebellion",
+      "era": "rebellion",
+      "date": "284 AC",
+      "track": "essos",
+      "books": [
+        "A Game of Thrones"
+      ],
+      "note": "Daenerys is born on Dragonstone during a storm. Ser Willem Darry later takes her and Viserys to safety across the sea.",
+      "locator": "A Game of Thrones · Daenerys I, memories of exile",
+      "refs": [
+        25,
+        22
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-greyjoy-reb",
@@ -834,16 +1224,42 @@
       "track": "north",
       "kind": "battle",
       "books": [
-        "Backstory / Prologue"
+        "A Clash of Kings"
       ],
-      "note": "Stannis shatters the Iron Fleet off Fair Isle and royal hosts breach Pyke, forcing Balon Greyjoy to kneel and yield his surviving son Theon as Eddard Stark's ward."
+      "note": "After Balon’s defeat, Ned takes Theon to Winterfell as ward and hostage. Theon revisits this separation when he returns to Pyke.",
+      "locator": "A Clash of Kings · Theon I, return to Pyke",
+      "refs": [
+        26,
+        0,
+        27
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-others",
+      "kind": "milestone",
+      "name": "Others beyond the Wall",
+      "t": 302,
+      "segment": "five-kings",
+      "era": "five-kings",
+      "date": "Before the royal visit",
+      "track": "north",
+      "books": [
+        "A Game of Thrones"
+      ],
+      "note": "Will watches the Others confront Ser Waymar Royce. The ranging ends in deaths beyond the Wall.",
+      "locator": "A Game of Thrones · prologue",
+      "refs": [
+        22
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-winterfell-visit",
       "name": "King Robert at Winterfell",
       "t": 308,
       "segment": "five-kings",
-      "date": "Early 298 AC",
+      "date": "298 AC",
       "era": "five-kings",
       "track": "north",
       "kind": "divergence",
@@ -851,14 +1267,57 @@
       "books": [
         "A Game of Thrones"
       ],
-      "note": "After Night's Watch rangers encounter Others beyond the Wall, Robert rides north to name Ned Stark Hand, scattering the Stark children toward King's Landing and the Wall."
+      "note": "Robert offers Ned the office of Hand after Jon Arryn’s death. Jon Snow, Bran and Tyrion are all at Winterfell.",
+      "locator": "A Game of Thrones · Eddard I, the crypts",
+      "refs": [
+        22
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-fall",
+      "kind": "milestone",
+      "name": "Bran falls",
+      "t": 312,
+      "segment": "five-kings",
+      "era": "five-kings",
+      "date": "Winterfell · 298 AC",
+      "track": "north",
+      "books": [
+        "A Game of Thrones"
+      ],
+      "note": "Bran sees Jaime and Cersei together. Jaime pushes him from the tower.",
+      "locator": "A Game of Thrones · Bran II",
+      "refs": [
+        22
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-secret",
+      "kind": "milestone",
+      "name": "Ned confronts Cersei",
+      "t": 320,
+      "segment": "five-kings",
+      "era": "five-kings",
+      "date": "Before Robert dies",
+      "track": "throne",
+      "books": [
+        "A Game of Thrones"
+      ],
+      "note": "Ned tells Cersei he knows Jaime fathered her children and urges her to flee before he tells Robert.",
+      "locator": "A Game of Thrones · Eddard XII, the godswood",
+      "refs": [
+        22
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-ned-death",
       "name": "Execution of Eddard Stark",
       "t": 324,
       "segment": "five-kings",
-      "date": "Late 298 AC",
+      "date": "298 AC",
       "era": "five-kings",
       "track": "throne",
       "kind": "death",
@@ -866,14 +1325,20 @@
       "books": [
         "A Game of Thrones"
       ],
-      "note": "After uncovering Cersei's incest and suffering Littlefinger's betrayal, Ned is beheaded at Joffrey's whim; northern lords proclaim Robb Stark King in the North."
+      "note": "Ned confesses treason at the Great Sept. Despite the expectation of mercy, Joffrey orders his execution.",
+      "locator": "A Game of Thrones · Arya V, the Great Sept",
+      "refs": [
+        1,
+        22
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-dragons-born",
       "name": "Birth of Three Dragons",
       "t": 329,
       "segment": "five-kings",
-      "date": "Late 298 AC",
+      "date": "End of A Game of Thrones",
       "era": "five-kings",
       "track": "essos",
       "kind": "birth",
@@ -881,28 +1346,98 @@
       "books": [
         "A Game of Thrones"
       ],
-      "note": "Beneath the rising red comet in the Red Waste's edge, Daenerys steps unscathed from Drogo's funeral pyre with the first living dragons seen in 145 years."
+      "note": "Daenerys walks into Drogo’s funeral pyre. At dawn she emerges with three living dragons. The chapter order does not date the hatching against Ned’s death.",
+      "locator": "A Game of Thrones · Daenerys X",
+      "refs": [
+        22
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-autumn",
+      "kind": "milestone",
+      "name": "A white raven",
+      "t": 333,
+      "segment": "five-kings",
+      "era": "five-kings",
+      "date": "Start of autumn",
+      "track": "throne",
+      "books": [
+        "A Clash of Kings"
+      ],
+      "note": "A white raven at Dragonstone heralds the end of the long summer. Cressen prepares to challenge Melisandre.",
+      "locator": "A Clash of Kings · prologue",
+      "refs": [
+        28,
+        27
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-renly",
+      "kind": "milestone",
+      "name": "Renly’s shadow",
+      "t": 341,
+      "segment": "five-kings",
+      "era": "five-kings",
+      "date": "299 AC · Storm’s End",
+      "track": "throne",
+      "books": [
+        "A Clash of Kings"
+      ],
+      "note": "A shadow kills Renly before the proposed battle with Stannis. Catelyn and Brienne escape the camp.",
+      "locator": "A Clash of Kings · Catelyn IV",
+      "refs": [
+        29,
+        27
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-renly-winterfell",
-      "name": "Shadow Kills Renly & Pyke",
+      "name": "Theon takes Winterfell",
       "t": 344,
       "segment": "five-kings",
-      "date": "Mid 299 AC",
+      "date": "299 AC · the North",
       "era": "five-kings",
       "track": "north",
       "kind": "death",
       "books": [
         "A Clash of Kings"
       ],
-      "note": "Stannis's shadow-magic removes Renly at Storm's End while Theon sacks Winterfell (forcing Bran and Rickon underground) and Daenerys burns Qarth's House of the Undying."
+      "note": "Theon captures Winterfell. Bran and Rickon eventually hide in the crypts while Theon claims to have killed them.",
+      "locator": "A Clash of Kings · Bran VI and the crypts",
+      "refs": [
+        26,
+        27
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-qarth",
+      "kind": "milestone",
+      "name": "House of the Undying",
+      "t": 350,
+      "segment": "five-kings",
+      "era": "five-kings",
+      "date": "299 AC · Qarth",
+      "track": "essos",
+      "books": [
+        "A Clash of Kings"
+      ],
+      "note": "Daenerys sees a sequence of cryptic visions. Drogon attacks the Undying and she escapes. The visions have no settled place on the calendar.",
+      "locator": "A Clash of Kings · Daenerys IV",
+      "refs": [
+        27
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-blackwater",
       "name": "Battle of the Blackwater",
       "t": 356,
       "segment": "five-kings",
-      "date": "Late 299 AC",
+      "date": "299 AC · Blackwater",
       "era": "five-kings",
       "track": "throne",
       "kind": "battle",
@@ -910,14 +1445,20 @@
       "books": [
         "A Clash of Kings"
       ],
-      "note": "Tyrion Lannister's chain and wildfire incinerate Stannis's fleet in Blackwater Bay before Tywin Lannister and House Tyrell arrive to save the Iron Throne."
+      "note": "Tyrion’s chain and wildfire trap much of Stannis’s fleet. The Lannister and Tyrell relief force breaks the attack on the city.",
+      "locator": "A Clash of Kings · the battle chapters",
+      "refs": [
+        1,
+        27
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-fist",
       "name": "Fist of the First Men",
-      "t": 362,
+      "t": 358,
       "segment": "five-kings",
-      "date": "Late 299 AC",
+      "date": "299 AC · northern front",
       "era": "five-kings",
       "track": "north",
       "kind": "battle",
@@ -925,28 +1466,59 @@
       "books": [
         "A Storm of Swords"
       ],
-      "note": "Overlapping ACOK's finale, three horn blasts herald the Others' assault on the Fist; retreating brothers mutiny at Craster's Keep while Sam discovers dragonglass kills Others."
+      "note": "Three horn blasts warn of the Others at the Fist. The author’s note places the opening chapters alongside the end of the previous volume.",
+      "locator": "A Storm of Swords · note on chronology and prologue",
+      "refs": [
+        7,
+        30,
+        20
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-glass",
+      "kind": "milestone",
+      "name": "Sam’s dragonglass",
+      "t": 364,
+      "segment": "five-kings",
+      "era": "five-kings",
+      "date": "Retreat from the Fist",
+      "track": "north",
+      "books": [
+        "A Storm of Swords"
+      ],
+      "note": "Sam kills an Other with a dragonglass dagger. The survivors continue south toward Craster’s Keep.",
+      "locator": "A Storm of Swords · Samwell I",
+      "refs": [
+        20
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-astapor",
       "name": "Sack of Astapor",
       "t": 368,
       "segment": "five-kings",
-      "date": "Late 299 AC",
+      "date": "299 AC · Astapor",
       "era": "five-kings",
       "track": "essos",
       "kind": "battle",
       "books": [
         "A Storm of Swords"
       ],
-      "note": "Purchasing eight thousand Unsullied with Drogon, Daenerys commands 'Dracarys,' breaks the Good Masters' chains, and marches north toward Yunkai and Meereen."
+      "note": "Daenerys offers Drogon for the Unsullied. Once in command, she turns the soldiers against the masters and gives them their freedom.",
+      "locator": "A Storm of Swords · Daenerys III",
+      "refs": [
+        20
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-red-wedding",
       "name": "Red Wedding at the Twins",
       "t": 376,
       "segment": "five-kings",
-      "date": "Late 299 AC",
+      "date": "299 AC · the Twins",
       "era": "five-kings",
       "track": "throne",
       "kind": "death",
@@ -954,14 +1526,20 @@
       "books": [
         "A Storm of Swords"
       ],
-      "note": "Violating sacred guest right at Edmure Tully's wedding, Walder Frey and Roose Bolton slaughter Robb Stark and the northern host under Tywin Lannister's protection."
+      "note": "Robb and Catelyn die at Edmure’s wedding. The Freys and Boltons turn on their northern guests.",
+      "locator": "A Storm of Swords · Catelyn VII",
+      "refs": [
+        31,
+        20
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-purple-wedding",
       "name": "Purple Wedding",
       "t": 384,
       "segment": "five-kings",
-      "date": "Day 1, 300 AC",
+      "date": "300 AC · royal wedding",
       "era": "five-kings",
       "track": "throne",
       "kind": "death",
@@ -969,14 +1547,79 @@
       "books": [
         "A Storm of Swords"
       ],
-      "note": "Olenna Tyrell and Littlefinger poison Joffrey at his royal feast; Sansa escapes to the Vale while Tyrion is convicted after the Mountain kills Oberyn Martell."
+      "note": "Joffrey dies at the feast. Tyrion is accused of poisoning him while Sansa escapes. The trial and duel come later.",
+      "locator": "A Storm of Swords · Tyrion VIII and Sansa V",
+      "refs": [
+        32,
+        20
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-stannis",
+      "kind": "milestone",
+      "name": "Stannis reaches the Wall",
+      "t": 387,
+      "segment": "five-kings",
+      "era": "five-kings",
+      "date": "After the siege begins",
+      "track": "north",
+      "books": [
+        "A Storm of Swords"
+      ],
+      "note": "Stannis surprises Mance Rayder’s host outside Castle Black. Jon survives the encounter with the wildling king.",
+      "locator": "A Storm of Swords · Jon X",
+      "refs": [
+        33,
+        20
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-meereen",
+      "kind": "milestone",
+      "name": "Daenerys stays to rule",
+      "t": 389,
+      "segment": "five-kings",
+      "era": "five-kings",
+      "date": "After taking Meereen",
+      "track": "essos",
+      "books": [
+        "A Storm of Swords"
+      ],
+      "note": "Reports of the collapse of her settlement in Astapor help convince Daenerys to stay in Meereen.",
+      "locator": "A Storm of Swords · Daenerys VI",
+      "refs": [
+        20
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-tywin",
+      "kind": "milestone",
+      "name": "Tyrion kills Tywin",
+      "t": 391,
+      "segment": "five-kings",
+      "era": "five-kings",
+      "date": "After the trial",
+      "track": "throne",
+      "books": [
+        "A Storm of Swords"
+      ],
+      "note": "Jaime helps Tyrion escape the cells and reveals the truth about Tysha. Tyrion confronts and kills Tywin before leaving the capital.",
+      "locator": "A Storm of Swords · Tyrion XI",
+      "refs": [
+        34,
+        20
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-wall-tywin",
-      "name": "Stannis at Wall & Tywin Dies",
-      "t": 393,
+      "name": "Jon elected commander",
+      "t": 394,
       "segment": "five-kings",
-      "date": "Early 300 AC",
+      "date": "After Stannis arrives",
       "era": "five-kings",
       "track": "north",
       "kind": "convergence",
@@ -984,57 +1627,102 @@
       "books": [
         "A Storm of Swords"
       ],
-      "note": "Stannis rescues Castle Black as Jon Snow wins election as 998th Lord Commander, while Tyrion kills Tywin Lannister and flees across the Narrow Sea with Varys's help."
+      "note": "Sam helps resolve a divided election. The Night’s Watch elects Jon Snow its 998th Lord Commander.",
+      "locator": "A Storm of Swords · Jon XII",
+      "refs": [
+        35,
+        20
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-kingsmoot",
       "name": "Kingsmoot on Old Wyk",
       "t": 416,
       "segment": "feast-dance",
-      "date": "Early 300 AC",
+      "date": "300 AC · Iron Islands",
       "era": "feast-dance",
       "track": "throne",
       "kind": "milestone",
       "books": [
         "A Feast for Crows"
       ],
-      "note": "Using the dragon-binding horn Dragonbinder, Euron Greyjoy wins the Iron Islands' Kingsmoot, sacks the Shield Islands, and sends Victarion east for Daenerys."
+      "note": "At Old Wyk, Euron’s men sound the horn he calls Dragonbinder. The kingsmoot chooses Euron. His plans for Daenerys follow.",
+      "locator": "A Feast for Crows · The Drowned Man",
+      "refs": [
+        36
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-sam-jon-mirror",
-      "name": "Samwell Departs Castle Black",
-      "t": 428,
+      "name": "Jon sends Sam south",
+      "t": 424,
       "segment": "feast-dance",
-      "date": "Mid 300 AC",
+      "date": "300 AC · Castle Black",
       "era": "feast-dance",
       "track": "north",
       "kind": "divergence",
       "major": true,
       "books": [
-        "A Feast for Crows"
+        "A Feast for Crows",
+        "A Dance with Dragons"
       ],
-      "note": "Experienced first from Sam's POV in AFFC and mirrored from Jon's POV in ADWD: Jon swaps Mance's baby and sends Sam to Oldtown's Citadel; Aemon dies at sea."
+      "note": "Jon sends Sam to train at the Citadel. Samwell I shows Sam’s reluctance. Jon II reveals his orders to Gilly to take Mance’s child in place of her own. This is one meeting.",
+      "locator": "A Feast for Crows · Samwell I and A Dance with Dragons · Jon II",
+      "refs": [
+        10,
+        11,
+        36,
+        9
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-arya-braavos",
-      "name": "Arya at House of Black & White",
-      "t": 436,
+      "name": "Arya hides Needle",
+      "t": 431,
       "segment": "feast-dance",
-      "date": "Mid 300 AC",
+      "date": "300 AC · Braavos",
       "era": "feast-dance",
       "track": "essos",
       "kind": "milestone",
       "books": [
         "A Feast for Crows"
       ],
-      "note": "Crossing the Narrow Sea on the Titan's Daughter, Arya surrenders her identity (except hidden Needle) in Braavos while Brienne is captured by Lady Stoneheart in the Riverlands."
+      "note": "Asked to surrender her possessions, Arya hides Needle rather than discard the last link to Jon.",
+      "locator": "A Feast for Crows · Arya II",
+      "refs": [
+        36
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-game",
+      "kind": "milestone",
+      "name": "Tyrion challenges Griff",
+      "t": 435,
+      "segment": "feast-dance",
+      "era": "feast-dance",
+      "date": "300 AC · the Rhoyne",
+      "track": "essos",
+      "books": [
+        "A Dance with Dragons"
+      ],
+      "note": "Tyrion uses a game of cyvasse to suggest that Young Griff invade Westeros before meeting Daenerys. The boy claims to be Aegon. His identity remains disputed.",
+      "locator": "A Dance with Dragons · Tyrion VI",
+      "refs": [
+        37,
+        9
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-cersei-arrest",
-      "name": "Faith Militant Arrests Cersei",
+      "name": "Cersei imprisoned",
       "t": 444,
       "segment": "feast-dance",
-      "date": "Mid 300 AC",
+      "date": "300 AC · King’s Landing",
       "era": "feast-dance",
       "track": "throne",
       "kind": "revelation",
@@ -1042,14 +1730,20 @@
       "books": [
         "A Feast for Crows"
       ],
-      "note": "Cersei's rearming of the Faith Militant backfires when Osney Kettleblack confesses; Jaime ends the Siege of Riverrun bloodlessly and burns Cersei's plea for help."
+      "note": "Cersei visits the Great Sept. The High Sparrow has heard Osney Kettleblack’s confession and has her detained.",
+      "locator": "A Feast for Crows · Cersei X",
+      "refs": [
+        38,
+        36
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-bran-bloodraven",
-      "name": "Bran Reaches Bloodraven",
-      "t": 452,
+      "name": "Bran meets the greenseer",
+      "t": 450,
       "segment": "feast-dance",
-      "date": "Mid 300 AC",
+      "date": "300 AC · beyond the Wall",
       "era": "feast-dance",
       "track": "north",
       "kind": "revelation",
@@ -1057,28 +1751,99 @@
       "books": [
         "A Dance with Dragons"
       ],
-      "note": "Guided by Coldhands and the Children of the Forest, Bran meets the last greenseer—an ancient, weirwood-rooted Brynden Rivers—linking Dunk and Egg directly to the main saga."
+      "note": "The children of the forest bring Bran to the last greenseer. His name and appearance point to Brynden Rivers, the Bloodraven of the novellas.",
+      "locator": "A Dance with Dragons · Bran II",
+      "refs": [
+        39,
+        9
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-roots",
+      "kind": "milestone",
+      "name": "Through the heart tree",
+      "t": 454,
+      "segment": "feast-dance",
+      "era": "feast-dance",
+      "date": "After reaching the cave",
+      "track": "north",
+      "books": [
+        "A Dance with Dragons"
+      ],
+      "note": "Bran sees his father at Winterfell through the weirwood. Ned seems to hear something. The passage leaves open whether Bran can change past events.",
+      "locator": "A Dance with Dragons · Bran III",
+      "refs": [
+        12,
+        9
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-oldtown",
+      "kind": "milestone",
+      "name": "Sam reaches Oldtown",
+      "t": 458,
+      "segment": "feast-dance",
+      "era": "feast-dance",
+      "date": "After the voyage",
+      "track": "throne",
+      "books": [
+        "A Feast for Crows"
+      ],
+      "note": "Aemon dies at sea before Sam reaches the Citadel. In Oldtown Sam speaks with Archmaester Marwyn about the dragons.",
+      "locator": "A Feast for Crows · Samwell IV–V",
+      "refs": [
+        36
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-griff-landing",
-      "name": "Golden Company Invades",
-      "t": 466,
+      "name": "Griffin’s Roost taken",
+      "t": 464,
       "segment": "feast-dance",
-      "date": "Late 300 AC",
+      "date": "300 AC · stormlands",
       "era": "feast-dance",
       "track": "throne",
       "kind": "battle",
       "books": [
         "A Dance with Dragons"
       ],
-      "note": "Persuaded by Tyrion to strike west instead of waiting for Daenerys, the Golden Company captures Griffin's Roost and marches on Storm's End."
+      "note": "Jon Connington returns with the Golden Company and retakes Griffin’s Roost. Tyrion remains across the sea.",
+      "locator": "A Dance with Dragons · The Griffin Reborn",
+      "refs": [
+        40,
+        9
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-walk",
+      "kind": "milestone",
+      "name": "Cersei’s walk",
+      "t": 468,
+      "segment": "feast-dance",
+      "era": "feast-dance",
+      "date": "After her imprisonment",
+      "track": "throne",
+      "books": [
+        "A Dance with Dragons"
+      ],
+      "note": "Cersei walks from the Great Sept to the Red Keep. This continues the imprisonment plot past the end of her chapters in Feast.",
+      "locator": "A Dance with Dragons · Cersei II",
+      "refs": [
+        41,
+        9
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-daznak",
-      "name": "Daznak's Pit & Drogon's Flight",
-      "t": 478,
+      "name": "Drogon at Daznak’s Pit",
+      "t": 476,
       "segment": "feast-dance",
-      "date": "Late 300 AC",
+      "date": "300 AC · Meereen",
       "era": "feast-dance",
       "track": "essos",
       "kind": "battle",
@@ -1086,14 +1851,40 @@
       "books": [
         "A Dance with Dragons"
       ],
-      "note": "After surviving poisoned locusts, Daenerys flies Drogon into the Dothraki Sea while Quentyn Martell dies releasing the chained dragons and Barristan Selmy prepares Meereen's defense."
+      "note": "Drogon descends into the reopened fighting pit. Daenerys climbs onto his back and flies out of the city.",
+      "locator": "A Dance with Dragons · Daenerys IX",
+      "refs": [
+        42,
+        9
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-quentyn",
+      "kind": "milestone",
+      "name": "Quentyn and the dragons",
+      "t": 483,
+      "segment": "feast-dance",
+      "era": "feast-dance",
+      "date": "After Drogon’s flight",
+      "track": "essos",
+      "books": [
+        "A Dance with Dragons"
+      ],
+      "note": "Quentyn tries to master a dragon in the pit beneath the pyramid. He is badly burned and the two captive dragons escape.",
+      "locator": "A Dance with Dragons · The Dragontamer",
+      "refs": [
+        43,
+        9
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "asoiaf-ides-winter",
-      "name": "Ides of Marsh & Winter Falls",
-      "t": 492,
+      "name": "Jon stabbed at the Wall",
+      "t": 487,
       "segment": "feast-dance",
-      "date": "Late 300 – 301 AC",
+      "date": "300 AC · Castle Black",
       "era": "feast-dance",
       "track": "north",
       "kind": "apocalypse",
@@ -1101,7 +1892,33 @@
       "books": [
         "A Dance with Dragons"
       ],
-      "note": "Overtaking AFFC's timeline, mutineers stab Jon Snow after the Pink Letter, Stannis freezes outside Winterfell, Varys assassinates Kevan Lannister, and Winter officially begins."
+      "note": "After reading the letter attributed to Ramsay, Jon proposes to march south. Brothers of the Watch stab him. This volume leaves his fate unresolved.",
+      "locator": "A Dance with Dragons · Jon XIII",
+      "refs": [
+        44,
+        9
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "asoiaf-kevan",
+      "kind": "milestone",
+      "name": "Varys kills Kevan",
+      "t": 494,
+      "segment": "feast-dance",
+      "era": "feast-dance",
+      "date": "Epilogue · 300 AC",
+      "track": "throne",
+      "books": [
+        "A Dance with Dragons"
+      ],
+      "note": "A white raven announces winter. Kevan discovers Pycelle dead, then Varys strikes the regent. The order against Jon’s stabbing remains uncertain.",
+      "locator": "A Dance with Dragons · epilogue",
+      "refs": [
+        45,
+        9
+      ],
+      "certainty": "inferred"
     }
   ],
   "links": [
@@ -1110,128 +1927,266 @@
       "to": "asoiaf-conquest",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Last Dragonlords",
-      "shortLabel": "Last Dragonlords",
-      "books": [
-        "Backstory / Prologue"
+      "label": "Dragonstone",
+      "shortLabel": "Dragonstone",
+      "note": "The surviving Targaryen dragonlords later launch the conquest from Dragonstone.",
+      "refs": [
+        0,
+        13
       ],
-      "note": "Surviving Valyria's Doom on Dragonstone leaves House Targaryen the sole dragon-riding dynasty to conquer Westeros."
+      "locator": "Dynastic background · Doom of Valyria ↔ Dynastic background · Aegon’s Conquest"
     },
     {
       "from": "asoiaf-redgrass",
       "to": "asoiaf-whitewalls",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Blackfyre Echo",
-      "shortLabel": "Blackfyre Echo",
+      "label": "Another Blackfyre",
+      "shortLabel": "Another Blackfyre",
       "books": [
         "The Sworn Sword",
         "The Mystery Knight"
       ],
-      "note": "Bloodraven's victory at Redgrass Field sets up his ruthless suppression of Daemon II's Second Blackfyre plot at Whitewalls."
+      "note": "Bloodraven opposes Daemon and later his son.",
+      "refs": [
+        14,
+        15,
+        17
+      ],
+      "locator": "The Sworn Sword · Eustace’s account of Redgrass Field ↔ The Mystery Knight · the last tilt"
     },
     {
       "from": "asoiaf-whitewalls",
       "to": "asoiaf-bran-bloodraven",
-      "kind": "hibernation",
-      "certainty": "canonical",
-      "label": "88 Years Later",
-      "shortLabel": "88 Years Later",
+      "kind": "convergence",
+      "certainty": "inferred",
+      "label": "Bloodraven",
+      "shortLabel": "Bloodraven",
       "books": [
         "The Mystery Knight",
         "A Dance with Dragons"
       ],
-      "note": "Brynden Rivers disappears beyond the Wall in 252 AC and reappears in ADWD rooted in weirwood as the Three-Eyed Crow."
+      "note": "The greenseer gives his name as Brynden. His appearance supports the identification with Bloodraven.",
+      "refs": [
+        17,
+        39,
+        9
+      ],
+      "locator": "The Mystery Knight · the last tilt ↔ A Dance with Dragons · Bran II"
     },
     {
       "from": "asoiaf-ashford",
       "to": "asoiaf-summerhall",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "50-Year Bond",
-      "shortLabel": "50-Year Bond",
+      "label": "Dunk and Egg",
+      "shortLabel": "Dunk and Egg",
       "books": [
         "The Hedge Knight",
         "A Storm of Swords",
         "A Feast for Crows"
       ],
-      "note": "Dunk and Egg's partnership forged at Ashford endures fifty years until both perish together at Summerhall."
+      "note": "The partnership begun at Ashford lasts until Summerhall.",
+      "refs": [
+        16,
+        4
+      ],
+      "locator": "The Hedge Knight · the trial ↔ A Storm of Swords · Barristan recalls Rhaegar’s birth and Maester Aemon remembers Egg"
     },
     {
-      "from": "asoiaf-trident-sack",
-      "to": "asoiaf-winterfell-visit",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "15-Year Reign",
-      "shortLabel": "15-Year Reign",
+      "from": "asoiaf-joy",
+      "to": "asoiaf-harrenhal",
+      "kind": "retrograde",
+      "certainty": "inferred",
+      "label": "Earlier memory",
+      "shortLabel": "Earlier memory",
       "books": [
-        "A Game of Thrones"
+        "A Game of Thrones",
+        "A Storm of Swords"
       ],
-      "note": "Robert Baratheon's uneasy peace ends fifteen years later when Jon Arryn's murder draws Ned Stark south."
+      "note": "Ned and Meera offer different windows on the history of Lyanna Stark. Neither settles the reasons for her departure.",
+      "refs": [
+        23,
+        24,
+        22,
+        18,
+        19,
+        20
+      ],
+      "locator": "A Game of Thrones · Eddard X, fever dream ↔ A Storm of Swords · Bran II, Meera’s tale"
     },
     {
       "from": "asoiaf-ned-death",
       "to": "asoiaf-red-wedding",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Northern War",
-      "shortLabel": "Northern War",
+      "label": "The northern cause",
+      "shortLabel": "The northern cause",
       "books": [
         "A Game of Thrones",
         "A Storm of Swords"
       ],
-      "note": "Ned's execution launches Robb Stark's campaign as King in the North, ending in Frey-Bolton treachery at the Twins."
+      "note": "Robb’s bannermen proclaim him king after Ned’s execution. His kingship ends at the Twins.",
+      "refs": [
+        1,
+        22,
+        31,
+        20
+      ],
+      "locator": "A Game of Thrones · Arya V, the Great Sept ↔ A Storm of Swords · Catelyn VII"
     },
     {
       "from": "asoiaf-blackwater",
       "to": "asoiaf-fist",
       "kind": "convergence",
-      "certainty": "canonical",
-      "label": "ACOK/ASOS Overlap",
-      "shortLabel": "ACOK/ASOS Overlap",
+      "certainty": "inferred",
+      "label": "Overlapping books",
+      "shortLabel": "Overlapping books",
       "books": [
         "A Clash of Kings",
         "A Storm of Swords"
       ],
-      "note": "Opening chapters of A Storm of Swords run concurrently with the closing weeks of A Clash of Kings."
+      "note": "The opening of Storm reaches back into the closing period of Clash. The battles lack a shared day.",
+      "refs": [
+        1,
+        27,
+        7,
+        30,
+        20
+      ],
+      "locator": "A Clash of Kings · the battle chapters ↔ A Storm of Swords · note on chronology and prologue"
+    },
+    {
+      "from": "asoiaf-wall-tywin",
+      "to": "asoiaf-sam-jon-mirror",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Orders to Sam",
+      "shortLabel": "Orders to Sam",
+      "books": [
+        "A Storm of Swords",
+        "A Feast for Crows",
+        "A Dance with Dragons"
+      ],
+      "note": "As commander, Jon sends Sam south. The two books revisit the same conversation.",
+      "refs": [
+        35,
+        20,
+        10,
+        11,
+        36,
+        9
+      ],
+      "locator": "A Storm of Swords · Jon XII ↔ A Feast for Crows · Samwell I and A Dance with Dragons · Jon II"
     },
     {
       "from": "asoiaf-sam-jon-mirror",
-      "to": "asoiaf-cersei-arrest",
-      "kind": "divergence",
+      "to": "asoiaf-oldtown",
+      "kind": "causal",
       "certainty": "canonical",
-      "label": "AFFC / ADWD Split",
-      "shortLabel": "AFFC / ADWD Split",
+      "label": "Voyage south",
+      "shortLabel": "Voyage south",
       "books": [
-        "A Feast for Crows"
+        "A Feast for Crows",
+        "A Dance with Dragons"
       ],
-      "note": "A Feast for Crows and A Dance with Dragons run in parallel across 300 AC, anchored by the dual-POV Castle Black farewell."
+      "note": "The same orders that Jon issues in Dance send Sam on the voyage narrated in Feast.",
+      "refs": [
+        10,
+        11,
+        36,
+        9
+      ],
+      "locator": "A Feast for Crows · Samwell I and A Dance with Dragons · Jon II ↔ A Feast for Crows · Samwell IV–V"
+    },
+    {
+      "from": "asoiaf-cersei-arrest",
+      "to": "asoiaf-walk",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Beyond Feast",
+      "shortLabel": "Beyond Feast",
+      "books": [
+        "A Feast for Crows",
+        "A Dance with Dragons"
+      ],
+      "note": "The trial plot continues in Cersei’s later Dance chapters.",
+      "refs": [
+        38,
+        36,
+        41,
+        9
+      ],
+      "locator": "A Feast for Crows · Cersei X ↔ A Dance with Dragons · Cersei II"
     },
     {
       "from": "asoiaf-dragons-born",
       "to": "asoiaf-daznak",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Dragons Grow",
-      "shortLabel": "Dragons Grow",
+      "label": "Drogon grows",
+      "shortLabel": "Drogon grows",
       "books": [
         "A Game of Thrones",
         "A Dance with Dragons"
       ],
-      "note": "Hatchlings born in 298 AC grow large enough by late 300 AC for Daenerys to ride Drogon out of Meereen."
+      "note": "One of the dragons hatched in the pyre carries Daenerys away from the fighting pit.",
+      "refs": [
+        22,
+        42,
+        9
+      ],
+      "locator": "A Game of Thrones · Daenerys X ↔ A Dance with Dragons · Daenerys IX"
     },
     {
-      "from": "asoiaf-purple-wedding",
+      "from": "asoiaf-game",
       "to": "asoiaf-griff-landing",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Tyrion's Gambit",
-      "shortLabel": "Tyrion's Gambit",
+      "label": "The western gamble",
+      "shortLabel": "The western gamble",
       "books": [
-        "A Storm of Swords",
         "A Dance with Dragons"
       ],
-      "note": "Fleeing conviction for Joffrey's murder, Tyrion sails down the Rhoyne and goads Young Griff into invading Westeros early."
+      "note": "Tyrion proposes the venture in Essos. The Golden Company makes the landing without him.",
+      "refs": [
+        37,
+        9,
+        40
+      ],
+      "locator": "A Dance with Dragons · Tyrion VI ↔ A Dance with Dragons · The Griffin Reborn"
+    },
+    {
+      "from": "asoiaf-bran-bloodraven",
+      "to": "asoiaf-roots",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Weirwood sight",
+      "shortLabel": "Weirwood sight",
+      "books": [
+        "A Dance with Dragons"
+      ],
+      "note": "The greenseer teaches Bran to look into earlier lives through the trees.",
+      "refs": [
+        39,
+        9,
+        12
+      ],
+      "locator": "A Dance with Dragons · Bran II ↔ A Dance with Dragons · Bran III"
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "The chart uses the published novellas and novels through A Dance with Dragons. BC and AC count from Aegon’s Conquest. Older events appear where they occurred, even when a later character supplies the account.",
+    "uncertainty": "The opening of A Storm of Swords overlaps the end of A Clash of Kings. A Feast for Crows and A Dance with Dragons begin in parallel, then Dance continues further into 300 AC. Positions on different continents give a reading order where no precise synchronization survives.",
+    "travel": "Samwell I and Jon II show one meeting from opposite viewpoints. Bran’s visions look back through Winterfell’s heart tree. The books leave the extent of his influence on the past open.",
+    "refs": [
+      0,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  }
 }

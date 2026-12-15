@@ -47,6 +47,19 @@
             const routeName = typeCode === 4 || typeCode === 5 ? label : null;
             idx.push({ item, label, type, bookTitle, routeName, stop: null, term: folded[lIdx] ?? "" });
           }
+          if (raw.a?.length) {
+            const aliases = new Map(raw.a.map(([wi, book, name, ...idx]) =>
+              [[worlds[wi].id, table[book], table[name]].join("\0"), idx.map((i) => table[i])]));
+            for (const hit of idx) if (hit.type === "Traveler") {
+              hit.aliases = aliases.get([hit.item.id, hit.bookTitle, hit.label].join("\0"));
+            }
+          }
+          if (raw.p?.length) {
+            const people = new Map(raw.p.map(([wi, name, ...idx]) => [worlds[wi].id + "\0" + table[name], idx.map((i) => table[i])]));
+            for (const hit of idx) {
+              if (hit.type === "Person") hit.aliases = people.get(hit.item.id + "\0" + hit.label);
+            }
+          }
           const groups = Array.isArray(raw.g) ? raw.g : [];
           for (let i = 0; i < groups.length; i++) {
             const gRow = groups[i];
@@ -118,6 +131,7 @@
           add(item, b.title, "Book", b);
           for (const r of b.routes) {
             add(item, r.name, r.members ? "Group" : "Traveler", b, r);
+            if (r.aliases) idx[idx.length - 1].aliases = r.aliases;
             for (const stop of new Set(r.stops)) {
               add(item, stop, "Visit", b, r, stop);
               visited.add(stop);
@@ -126,8 +140,12 @@
         }
         const itemChart = item.geography?.chart || "land";
         const settleLabel = itemChart === "genealogy" ? "Person" : itemChart === "timeline" ? "Event" : "Landmark";
+        const people = new Map((item.geography?.nodes || []).map((n) => [n.name, AtlasGenealogy.otherNames(n)]));
         for (const name of Object.keys(item.places?.settlements || {})) {
-          if (!visited.has(name)) add(item, name, settleLabel);
+          if (settleLabel !== "Landmark" || !visited.has(name)) {
+            add(item, name, settleLabel);
+            if (people.has(name)) idx[idx.length - 1].aliases = people.get(name);
+          }
         }
         for (const name of Object.keys(item.places?.details || {})) {
           if (!visited.has(name) && !Object.hasOwn(item.places?.settlements || {}, name)) {
@@ -174,16 +192,31 @@
       MR.searchMatches = out;
     } else {
       // O(N) 6-tier score bucketing (exact, prefix, substring × non-visit/visit) — zero O(M log M) sort!
+      const identities = [];
       const buckets = [[], [], [], [], [], []];
       for (let i = 0; i < idx.length; i++) {
         const hit = idx[i];
         if (scopeTitle && hit.item.title !== scopeTitle) continue;
         const term = hit.term;
-        if (!term.includes(q)) continue;
-        const base = term === q ? 0 : term.startsWith(q) ? 2 : 4;
-        buckets[base + (hit.stop ? 1 : 0)].push(hit);
+        let score = term === q ? 0 : term.startsWith(q) ? 2 : term.includes(q) ? 4 : 6;
+        let matchedName;
+        if (score && hit.aliases?.length) {
+          hit.aliasTerms ??= hit.aliases.map(fold);
+          for (let j = 0; j < hit.aliasTerms.length; j++) {
+            const other = hit.aliasTerms[j];
+            const rank = other === q ? 0 : other.startsWith(q) ? 2 : other.includes(q) ? 4 : 6;
+            if (rank < score) {
+              score = rank;
+              matchedName = hit.aliases[j];
+            }
+          }
+        }
+        if (score === 6) continue;
+        const match = matchedName ? { ...hit, matchedName } : hit;
+        if (score === 0 && hit.type === "Person") identities.push(match);
+        else buckets[score + (hit.stop ? 1 : 0)].push(match);
       }
-      MR.searchMatches = buckets[0].concat(buckets[1], buckets[2], buckets[3], buckets[4], buckets[5]);
+      MR.searchMatches = identities.concat(buckets[0], buckets[1], buckets[2], buckets[3], buckets[4], buckets[5]);
     }
 
     $("matches").classList.remove("is-searching");
@@ -197,10 +230,10 @@
     $("matches").innerHTML =
       matches
         .slice(start, end)
-        .map(({ item, label, type, b, r, bookTitle, routeName, stop }, i) => {
+        .map(({ item, label, type, b, r, bookTitle, routeName, stop, matchedName }, i) => {
           const bName = b?.title || bookTitle;
           const rName = r?.name || routeName;
-          const context = [stop ? rName : null, bName && type !== "Book" ? bName : null, item.name]
+          const context = [matchedName, stop ? rName : null, bName && type !== "Book" ? bName : null, item.name]
             .filter(Boolean)
             .join(" · ");
           return `<button type="button" class="search-hit${i === 0 ? " kb-active" : ""}" data-hit="${start + i}">
@@ -327,6 +360,9 @@
       if (hit.type === "Region") {
         MR.setRegion(hit.label, { fitView: true, close: true });
       } else if (hit.type === "Landmark" || hit.type === "Detail" || hit.type === "Person" || hit.type === "Event") {
+        const g = MR.data.geography;
+        const entry = (g.nodes || g.events)?.find((e) => e.name === hit.label);
+        if (entry && MR.focusDiagramEntry(g.nodes ? { diagNode: entry.id } : { diagEvent: entry.id })) return;
         const dEntry = MR.data.places.details?.[hit.label];
         const pt = dEntry ? (Array.isArray(dEntry) ? dEntry.slice(0, 2) : dEntry.at) : trips.position(MR.data, hit.label);
         const [a, y0] = pt;

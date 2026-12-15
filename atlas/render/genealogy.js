@@ -4,6 +4,8 @@ const AtlasGenealogy = ((base) => {
   const EDGE_META = {
     // Layer 1: Structural Pedigree (always shown when networks enabled)
     parent: { label: "Bloodline", glyph: "", dash: null, width: 1.55, arrow: true, group: "blood", layer: "structural" },
+    ancestor: { label: "Ancestor", glyph: "⋮", dash: [4, 2], width: 1.5, arrow: true, group: "blood", layer: "structural" },
+    kin: { label: "Kin", glyph: "∼", dash: [2, 3], width: 1.45, arrow: false, group: "blood", layer: "structural" },
     adoptive: { label: "Adoptive", glyph: "◇", dash: [3.2, 2.8], width: 1.35, arrow: true, group: "blood", layer: "structural" },
     foster: { label: "Foster / Ward", glyph: "◇", dash: [2.2, 3.2], width: 1.25, arrow: true, group: "blood", layer: "structural" },
     marriage: { label: "Marriage", glyph: "=", dash: null, width: 1.8, arrow: false, group: "union", layer: "structural" },
@@ -17,6 +19,7 @@ const AtlasGenealogy = ((base) => {
     possession: { label: "Possession / Riding", glyph: "✦", dash: [3.5, 2.5], width: 1.65, arrow: true, group: "special", layer: "overlay" },
     reincarnation: { label: "Reincarnation", glyph: "↻", dash: [7, 3.5], width: 1.75, arrow: true, group: "special", layer: "overlay" },
     identity: { label: "Same person", glyph: "≡", dash: null, width: 2.15, arrow: false, group: "special", layer: "overlay" },
+    substitution: { label: "Replaces another", glyph: "⇄", dash: [6, 3], width: 1.7, arrow: true, group: "special", layer: "overlay" },
     "time-loop": { label: "Time loop", glyph: "∞", dash: [8, 3], width: 2.1, arrow: true, group: "loop", layer: "overlay" },
     bootstrap: { label: "Bootstrap paradox", glyph: "∞", dash: null, width: 2.25, arrow: true, group: "loop", layer: "overlay" },
     "world-split": { label: "World split / alt", glyph: "⑂", dash: [5.5, 3], width: 1.75, arrow: false, group: "loop", layer: "overlay" },
@@ -87,6 +90,14 @@ const AtlasGenealogy = ((base) => {
     }
     lines.push(cur);
     return lines;
+  }
+
+  // Search can lead to a disputed name or disguise. Only explicitly assigned
+  // route names are safe to use when following a person between books.
+  function otherNames(node) {
+    const names = new Set([...(node.aliases || []), ...(node.routeNames || []), ...(node.forms || []).map((f) => f.name)]);
+    names.delete(node.name);
+    return [...names];
   }
 
   function cardRect(node) {
@@ -777,6 +788,7 @@ const AtlasGenealogy = ((base) => {
     edgeColor,
     unionColor,
     cardRect,
+    otherNames,
     estWidth,
   });
 })(typeof module !== "undefined" ? require("./base") : AtlasBase);

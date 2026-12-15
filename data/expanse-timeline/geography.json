@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "Common Era (CE) & Ring Years (RY 1 = c. 2353 CE Slow Zone opening)",
+  "calendar": "Nine novels in sequence, with elapsed intervals",
   "sources": [
     "https://en.wikipedia.org/wiki/The_Expanse_(novel_series)",
     "https://en.wikipedia.org/wiki/Leviathan_Wakes",
@@ -18,9 +18,13 @@
     "https://en.wikipedia.org/wiki/Tiamat%27s_Wrath",
     "https://en.wikipedia.org/wiki/Leviathan_Falls",
     "https://expanse.fandom.com/wiki/Timeline_and_chronology",
-    "https://www.slashfilm.com/571160/the-expanse-season-4-book-comparison/"
+    "https://www.slashfilm.com/571160/the-expanse-season-4-book-comparison/",
+    "https://www.hachettebookgroup.com/series/the-expanse/",
+    "https://www.hachettebookgroup.com/orbit-books/what-to-read-after-watching-the-expanse/",
+    "https://www.supersummary.com/leviathan-falls/summary/",
+    "https://www.supersummary.com/nemesis-games/summary/"
   ],
-  "note": "All nine novels unfold across a coherent 43-year active span (c. 2350–2393 CE) cleanly split by a 30-year Laconian Interlude and framed by two colossal scale breaks: the 2-billion-year-old Ring Builders and the 1,000-year Linguist Epilogue.",
+  "note": "The nine novels follow different witnesses to the same crises. Threads mark participation in an episode, including ships or people working at a distance.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -84,90 +88,90 @@
   "axis": {
     "ticks": [
       {
-        "t": 8,
+        "t": 48,
         "segment": "ring-builders",
-        "label": "c. 2 Billion BCE",
+        "label": "Builders",
         "major": true
       },
       {
-        "t": 108,
+        "t": 117,
         "segment": "epstein-coldwar",
-        "label": "c. 2213",
+        "label": "Epstein",
         "major": true
-      },
-      {
-        "t": 188,
-        "segment": "epstein-coldwar",
-        "label": "2350 CE",
-        "major": false
       },
       {
         "t": 208,
         "segment": "protomolecule-crisis",
-        "label": "2350",
+        "label": "Canterbury",
         "major": true
       },
       {
-        "t": 288,
+        "t": 244,
         "segment": "protomolecule-crisis",
-        "label": "2353 CE",
-        "major": false
+        "label": "Ganymede",
+        "major": true
       },
       {
-        "t": 308,
+        "t": 275,
+        "segment": "protomolecule-crisis",
+        "label": "Ring",
+        "major": true
+      },
+      {
+        "t": 312,
         "segment": "ring-rush-freenavy",
-        "label": "2355",
+        "label": "Ilus",
         "major": true
       },
       {
-        "t": 388,
+        "t": 344,
         "segment": "ring-rush-freenavy",
-        "label": "2358 CE",
-        "major": false
+        "label": "Impacts",
+        "major": true
       },
       {
-        "t": 408,
+        "t": 394,
+        "segment": "ring-rush-freenavy",
+        "label": "Union",
+        "major": true
+      },
+      {
+        "t": 451,
         "segment": "thirty-year-interlude",
-        "label": "2358",
+        "label": "Decades",
         "major": true
       },
       {
-        "t": 488,
-        "segment": "thirty-year-interlude",
-        "label": "2387 CE",
-        "major": false
-      },
-      {
-        "t": 508,
+        "t": 506,
         "segment": "laconian-war",
-        "label": "2387",
+        "label": "Medina",
         "major": true
       },
       {
-        "t": 588,
+        "t": 534,
         "segment": "laconian-war",
-        "label": "2393 CE",
-        "major": false
-      },
-      {
-        "t": 608,
-        "segment": "post-ring-millennium",
-        "label": "2393",
+        "label": "Tecoma",
         "major": true
       },
       {
-        "t": 688,
+        "t": 595,
+        "segment": "laconian-war",
+        "label": "Closure",
+        "major": true
+      },
+      {
+        "t": 686,
         "segment": "post-ring-millennium",
-        "label": "c. 3390 CE",
-        "major": false
+        "label": "+1,000 years",
+        "major": true
       }
     ]
   },
   "eras": [
     {
       "id": "ring-builders",
-      "label": "Ring-Builder Antiquity",
-      "dates": "c. 2 Billion BCE",
+      "label": "Builder antiquity",
+      "dates": "Billions of years earlier",
       "t0": 0,
       "t1": 100,
       "segment": "ring-builders",
@@ -175,8 +179,8 @@
     },
     {
       "id": "epstein-coldwar",
-      "label": "Epstein Drive & Sol",
-      "dates": "c. 2213 – 2350 CE",
+      "label": "The settled Solar System",
+      "dates": "Before the Canterbury",
       "t0": 100,
       "t1": 200,
       "segment": "epstein-coldwar",
@@ -184,8 +188,8 @@
     },
     {
       "id": "protomolecule-crisis",
-      "label": "Protomolecule Trilogy",
-      "dates": "2350 – 2353 CE (RY 1)",
+      "label": "From Eros to the Ring",
+      "dates": "Novels 1–3",
       "t0": 200,
       "t1": 300,
       "segment": "protomolecule-crisis",
@@ -193,8 +197,8 @@
     },
     {
       "id": "ring-rush-freenavy",
-      "label": "Colony Rush & Free Navy",
-      "dates": "2355 – 2358 CE (RY 3–6)",
+      "label": "Colonies and Free Navy",
+      "dates": "Novels 4–6",
       "t0": 300,
       "t1": 400,
       "segment": "ring-rush-freenavy",
@@ -202,8 +206,8 @@
     },
     {
       "id": "thirty-year-interlude",
-      "label": "30-Year Laconian Gap",
-      "dates": "2358 – 2387 CE (RY 6–35)",
+      "label": "Two powers grow",
+      "dates": "Almost three decades",
       "t0": 400,
       "t1": 500,
       "segment": "thirty-year-interlude",
@@ -211,8 +215,8 @@
     },
     {
       "id": "laconian-war",
-      "label": "Laconian Trilogy",
-      "dates": "2387 – 2393 CE",
+      "label": "The Laconian empire",
+      "dates": "Novels 7–9",
       "t0": 500,
       "t1": 600,
       "segment": "laconian-war",
@@ -220,8 +224,8 @@
     },
     {
       "id": "post-ring-millennium",
-      "label": "Post-Ring Millennium",
-      "dates": "2393 – c. 3390 CE",
+      "label": "After the rings",
+      "dates": "A millennium later",
       "t0": 600,
       "t1": 700,
       "segment": "post-ring-millennium",
@@ -271,36 +275,36 @@
       "label": "James Holden",
       "color": "#1652b8",
       "region": "rocinante-track",
-      "tStart": 202,
-      "tEnd": 600,
-      "note": "Rocinante captain who triggers every pivot of the Ring Era before sacrificing himself to collapse the Ring Network."
+      "tStart": 206,
+      "tEnd": 596,
+      "note": "Holden leads the crew and gives the other ships time to escape Ring Station."
     },
     {
       "id": "rb-2",
       "label": "Naomi Nagata",
       "color": "#b52332",
       "region": "rocinante-track",
-      "tStart": 202,
-      "tEnd": 648,
-      "note": "Belter chief engineer who defeats Marco Inaros via Dutchman math, leads the Underground against Laconia, and survives in Sol."
+      "tStart": 206,
+      "tEnd": 593,
+      "note": "Naomi identifies the transit threshold and later leads the resistance."
     },
     {
       "id": "rb-3",
       "label": "Amos Burton",
       "color": "#0c7c66",
       "region": "rocinante-track",
-      "tStart": 202,
-      "tEnd": 696,
-      "note": "Baltimore survivor and Rocinante mechanic resurrected by Laconia's Strange Dogs to stand guard on Earth for a millennium."
+      "tStart": 206,
+      "tEnd": 692,
+      "note": "The repair drones restore Amos. The epilogue finds him on Earth."
     },
     {
       "id": "rb-4",
       "label": "Alex Kamal",
       "color": "#c4680c",
       "region": "rocinante-track",
-      "tStart": 202,
-      "tEnd": 648,
-      "note": "Martian pilot of the Rocinante who steers his family across forty years of war before crossing the Nieuwestad Gate at the end."
+      "tStart": 206,
+      "tEnd": 593,
+      "note": "Alex pilots the Rocinante and leaves for Nieuwestadt."
     },
     {
       "id": "rb-5",
@@ -308,34 +312,34 @@
       "color": "#742c94",
       "region": "sol-politics",
       "tStart": 242,
-      "tEnd": 552,
-      "note": "Martian Marine gunner turned Rocinante warrior who dies like a Valkyrie destroying the Laconian dreadnought Tempest."
+      "tEnd": 548,
+      "note": "Bobbie survives Ganymede and later dies destroying the Tempest."
     },
     {
       "id": "rb-6",
       "label": "Chrisjen Avasarala",
       "color": "#a8336e",
       "region": "sol-politics",
-      "tStart": 242,
-      "tEnd": 518,
-      "note": "UN Secretary-General who holds Earth together through the Protomolecule crisis and Free Navy bombardment until her death on Laconia."
+      "tStart": 247,
+      "tEnd": 514,
+      "note": "Avasarala investigates the hybrids and helps coordinate the response to the Free Navy."
     },
     {
       "id": "rb-7",
       "label": "Elvi Okoye",
       "color": "#5b6d16",
       "region": "ring-network",
-      "tStart": 306,
-      "tEnd": 600,
-      "note": "Biologist who first maps the Ilus alien bullet and later decodes the Adro Diamond to reveal the Ring Builders' fatal truth."
+      "tStart": 303,
+      "tEnd": 593,
+      "note": "Elvi investigates the machines on Ilus, survives the loss of Medina and studies the Adro diamond."
     }
   ],
   "sessions": [
     {
       "id": "sess-canterbury-donnager",
-      "name": "Canterbury & Donnager Sunk",
-      "t0": 203,
-      "t1": 213,
+      "name": "The Canterbury and Donnager",
+      "t0": 206,
+      "t1": 210,
       "segment": "protomolecule-crisis",
       "region": "rocinante-track",
       "members": [
@@ -350,10 +354,40 @@
       ]
     },
     {
+      "id": "sess-eros-hotel",
+      "name": "Julie found on Eros",
+      "t0": 212,
+      "t1": 216,
+      "segment": "protomolecule-crisis",
+      "region": "alien-horizon",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "eros-hotel",
+      "books": [
+        "Leviathan Wakes"
+      ]
+    },
+    {
+      "id": "sess-thoth-station-raid",
+      "name": "Dresden dies on Thoth",
+      "t0": 218,
+      "t1": 222,
+      "segment": "protomolecule-crisis",
+      "region": "sol-politics",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "thoth-station-raid",
+      "books": [
+        "Leviathan Wakes"
+      ]
+    },
+    {
       "id": "sess-eros-incident-venus",
-      "name": "Eros Outbreak & Venus Crash",
-      "t0": 227,
-      "t1": 237,
+      "name": "Eros falls into Venus",
+      "t0": 230,
+      "t1": 234,
       "segment": "protomolecule-crisis",
       "region": "alien-horizon",
       "members": [
@@ -366,15 +400,13 @@
     },
     {
       "id": "sess-ganymede-io-hybrids",
-      "name": "Ganymede Battle & Io Rescue",
-      "t0": 243,
-      "t1": 253,
+      "name": "The Ganymede attack",
+      "t0": 242,
+      "t1": 246,
       "segment": "protomolecule-crisis",
       "region": "sol-politics",
       "members": [
-        "rb-3",
-        "rb-5",
-        "rb-6"
+        "rb-5"
       ],
       "eventId": "ganymede-io-hybrids",
       "books": [
@@ -382,10 +414,75 @@
       ]
     },
     {
+      "id": "sess-bobbie-avasarala",
+      "name": "Avasarala recruits Bobbie",
+      "t0": 247,
+      "t1": 251,
+      "segment": "protomolecule-crisis",
+      "region": "sol-politics",
+      "members": [
+        "rb-5",
+        "rb-6"
+      ],
+      "eventId": "bobbie-avasarala",
+      "books": [
+        "Caliban's War"
+      ]
+    },
+    {
+      "id": "sess-io-rescue",
+      "name": "Mei rescued on Io",
+      "t0": 254,
+      "t1": 258,
+      "segment": "protomolecule-crisis",
+      "region": "rocinante-track",
+      "members": [
+        "rb-3",
+        "rb-5"
+      ],
+      "eventId": "io-rescue",
+      "books": [
+        "Caliban's War"
+      ]
+    },
+    {
+      "id": "sess-clarissa-frame",
+      "name": "Clarissa frames Holden",
+      "t0": 271,
+      "t1": 275,
+      "segment": "protomolecule-crisis",
+      "region": "rocinante-track",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-3",
+        "rb-4"
+      ],
+      "eventId": "clarissa-frame",
+      "books": [
+        "Abaddon's Gate"
+      ]
+    },
+    {
+      "id": "sess-holden-station",
+      "name": "Holden enters the station",
+      "t0": 275,
+      "t1": 279,
+      "segment": "protomolecule-crisis",
+      "region": "ring-network",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "holden-station",
+      "books": [
+        "Abaddon's Gate"
+      ]
+    },
+    {
       "id": "sess-slow-zone-1373-rings",
-      "name": "1,373 Ring Gates Open",
-      "t0": 287,
-      "t1": 297,
+      "name": "The gates open",
+      "t0": 290,
+      "t1": 294,
       "segment": "protomolecule-crisis",
       "region": "ring-network",
       "members": [
@@ -399,13 +496,29 @@
       ]
     },
     {
-      "id": "sess-ilus-colony-clash",
-      "name": "Ilus Landing & RCE Clash",
-      "t0": 307,
-      "t1": 317,
+      "id": "sess-ilus-shuttle",
+      "name": "Shuttle destroyed on Ilus",
+      "t0": 303,
+      "t1": 307,
       "segment": "ring-rush-freenavy",
       "region": "ring-network",
       "members": [
+        "rb-7"
+      ],
+      "eventId": "ilus-shuttle",
+      "books": [
+        "Cibola Burn"
+      ]
+    },
+    {
+      "id": "sess-ilus-colony-clash",
+      "name": "Holden mediates on Ilus",
+      "t0": 310,
+      "t1": 314,
+      "segment": "ring-rush-freenavy",
+      "region": "ring-network",
+      "members": [
+        "rb-1",
         "rb-7"
       ],
       "eventId": "ilus-colony-clash",
@@ -431,9 +544,9 @@
     },
     {
       "id": "sess-ilus-new-terra-crisis",
-      "name": "Ilus Blindness & Dark Bullet",
-      "t0": 323,
-      "t1": 333,
+      "name": "Elvi and the void",
+      "t0": 326,
+      "t1": 330,
       "segment": "ring-rush-freenavy",
       "region": "alien-horizon",
       "members": [
@@ -447,16 +560,47 @@
       ]
     },
     {
+      "id": "sess-crew-splits",
+      "name": "The crew separates",
+      "t0": 333,
+      "t1": 337,
+      "segment": "ring-rush-freenavy",
+      "region": "rocinante-track",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-3",
+        "rb-4"
+      ],
+      "eventId": "crew-splits",
+      "books": [
+        "Nemesis Games"
+      ]
+    },
+    {
+      "id": "sess-naomi-filip",
+      "name": "Naomi finds Filip",
+      "t0": 337,
+      "t1": 341,
+      "segment": "ring-rush-freenavy",
+      "region": "ring-network",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "naomi-filip",
+      "books": [
+        "Nemesis Games"
+      ]
+    },
+    {
       "id": "sess-inaros-earth-strikes",
-      "name": "Free Navy Bombards Earth",
-      "t0": 339,
-      "t1": 349,
+      "name": "Asteroids strike Earth",
+      "t0": 342,
+      "t1": 346,
       "segment": "ring-rush-freenavy",
       "region": "sol-politics",
       "members": [
-        "rb-3",
-        "rb-5",
-        "rb-6"
+        "rb-3"
       ],
       "eventId": "inaros-earth-strikes",
       "books": [
@@ -464,17 +608,91 @@
       ]
     },
     {
+      "id": "sess-tycho-raid-duarte-laconia",
+      "name": "The sample stolen on Tycho",
+      "t0": 342,
+      "t1": 346,
+      "segment": "ring-rush-freenavy",
+      "region": "laconia-empire",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "tycho-raid-duarte-laconia",
+      "books": [
+        "Nemesis Games"
+      ]
+    },
+    {
+      "id": "sess-naomi-decoy",
+      "name": "Naomi boards the decoy",
+      "t0": 351,
+      "t1": 355,
+      "segment": "ring-rush-freenavy",
+      "region": "rocinante-track",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "naomi-decoy",
+      "books": [
+        "Nemesis Games"
+      ]
+    },
+    {
+      "id": "sess-earth-escape",
+      "name": "Amos and Clarissa escape",
+      "t0": 353,
+      "t1": 357,
+      "segment": "ring-rush-freenavy",
+      "region": "sol-politics",
+      "members": [
+        "rb-3"
+      ],
+      "eventId": "earth-escape",
+      "books": [
+        "Nemesis Games"
+      ]
+    },
+    {
+      "id": "sess-fred-dies",
+      "name": "Fred Johnson dies",
+      "t0": 366,
+      "t1": 370,
+      "segment": "ring-rush-freenavy",
+      "region": "rocinante-track",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "fred-dies",
+      "books": [
+        "Babylon's Ashes"
+      ]
+    },
+    {
+      "id": "sess-medina-assault-coalition",
+      "name": "Coalition retakes Medina",
+      "t0": 374,
+      "t1": 378,
+      "segment": "ring-rush-freenavy",
+      "region": "ring-network",
+      "members": [
+        "rb-1",
+        "rb-5"
+      ],
+      "eventId": "medina-assault-coalition",
+      "books": [
+        "Babylon's Ashes"
+      ]
+    },
+    {
       "id": "sess-free-navy-dutchman",
-      "name": "Free Navy Erased; Union Born",
-      "t0": 387,
-      "t1": 397,
+      "name": "Marco’s fleet disappears",
+      "t0": 390,
+      "t1": 394,
       "segment": "ring-rush-freenavy",
       "region": "rocinante-track",
       "members": [
         "rb-1",
-        "rb-2",
-        "rb-5",
-        "rb-6"
+        "rb-2"
       ],
       "eventId": "free-navy-dutchman",
       "books": [
@@ -482,17 +700,48 @@
       ]
     },
     {
-      "id": "sess-tempest-conquers-sol",
-      "name": "Heart of the Tempest Strikes",
-      "t0": 507,
-      "t1": 517,
+      "id": "sess-pa-union",
+      "name": "Pa leads the Union",
+      "t0": 395,
+      "t1": 399,
+      "segment": "ring-rush-freenavy",
+      "region": "sol-politics",
+      "members": [
+        "rb-1",
+        "rb-6"
+      ],
+      "eventId": "pa-union",
+      "books": [
+        "Babylon's Ashes"
+      ]
+    },
+    {
+      "id": "sess-medina-invasion",
+      "name": "Laconia takes Medina",
+      "t0": 502,
+      "t1": 506,
       "segment": "laconian-war",
       "region": "laconia-empire",
       "members": [
         "rb-1",
         "rb-2",
+        "rb-3",
         "rb-4",
-        "rb-5",
+        "rb-5"
+      ],
+      "eventId": "medina-invasion",
+      "books": [
+        "Persepolis Rising"
+      ]
+    },
+    {
+      "id": "sess-tempest-conquers-sol",
+      "name": "The Tempest conquers Sol",
+      "t0": 510,
+      "t1": 514,
+      "segment": "laconian-war",
+      "region": "laconia-empire",
+      "members": [
         "rb-6"
       ],
       "eventId": "tempest-conquers-sol",
@@ -501,10 +750,73 @@
       ]
     },
     {
+      "id": "sess-storm-captured",
+      "name": "The resistance takes the Storm",
+      "t0": 513,
+      "t1": 517,
+      "segment": "laconian-war",
+      "region": "rocinante-track",
+      "members": [
+        "rb-2",
+        "rb-3",
+        "rb-4",
+        "rb-5"
+      ],
+      "eventId": "storm-captured",
+      "books": [
+        "Persepolis Rising"
+      ]
+    },
+    {
+      "id": "sess-holden-prisoner",
+      "name": "Holden meets Duarte",
+      "t0": 517,
+      "t1": 521,
+      "segment": "laconian-war",
+      "region": "laconia-empire",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "holden-prisoner",
+      "books": [
+        "Persepolis Rising"
+      ]
+    },
+    {
+      "id": "sess-avasarala-funeral",
+      "name": "Avasarala’s funeral",
+      "t0": 521,
+      "t1": 525,
+      "segment": "laconian-war",
+      "region": "sol-politics",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "avasarala-funeral",
+      "books": [
+        "Tiamat's Wrath"
+      ]
+    },
+    {
+      "id": "sess-tecoma-burst",
+      "name": "The Tecoma burst",
+      "t0": 526,
+      "t1": 530,
+      "segment": "laconian-war",
+      "region": "alien-horizon",
+      "members": [
+        "rb-7"
+      ],
+      "eventId": "tecoma-burst",
+      "books": [
+        "Tiamat's Wrath"
+      ]
+    },
+    {
       "id": "sess-avasarala-dies-tecoma",
-      "name": "Tecoma Trap & Medina Erased",
-      "t0": 525,
-      "t1": 535,
+      "name": "Medina disappears",
+      "t0": 532,
+      "t1": 536,
       "segment": "laconian-war",
       "region": "alien-horizon",
       "members": [
@@ -516,10 +828,25 @@
       ]
     },
     {
+      "id": "sess-amos-timothy",
+      "name": "Timothy is shot",
+      "t0": 537,
+      "t1": 541,
+      "segment": "laconian-war",
+      "region": "laconia-empire",
+      "members": [
+        "rb-3"
+      ],
+      "eventId": "amos-timothy",
+      "books": [
+        "Tiamat's Wrath"
+      ]
+    },
+    {
       "id": "sess-bobbie-destroys-tempest",
-      "name": "Bobbie Destroys Tempest",
-      "t0": 541,
-      "t1": 551,
+      "name": "Bobbie destroys the Tempest",
+      "t0": 544,
+      "t1": 548,
       "segment": "laconian-war",
       "region": "rocinante-track",
       "members": [
@@ -533,15 +860,16 @@
     },
     {
       "id": "sess-laconia-raid-amos-reborn",
-      "name": "Laconia Raid & Amos Reborn",
-      "t0": 557,
-      "t1": 567,
+      "name": "Escape from Laconia",
+      "t0": 560,
+      "t1": 564,
       "segment": "laconian-war",
       "region": "rocinante-track",
       "members": [
         "rb-1",
         "rb-2",
-        "rb-3"
+        "rb-3",
+        "rb-4"
       ],
       "eventId": "laconia-raid-amos-reborn",
       "books": [
@@ -550,12 +878,13 @@
     },
     {
       "id": "sess-adro-diamond-duarte-hive",
-      "name": "Adro Diamond & Duarte's Hive",
-      "t0": 573,
-      "t1": 583,
+      "name": "The Adro dive",
+      "t0": 576,
+      "t1": 580,
       "segment": "laconian-war",
       "region": "alien-horizon",
       "members": [
+        "rb-3",
         "rb-7"
       ],
       "eventId": "adro-diamond-duarte-hive",
@@ -564,34 +893,32 @@
       ]
     },
     {
-      "id": "sess-ring-network-destroyed",
-      "name": "Holden Destroys Ring Gates",
-      "t0": 589,
-      "t1": 599,
+      "id": "sess-holden-injection",
+      "name": "Holden takes the sample",
+      "t0": 585,
+      "t1": 589,
       "segment": "laconian-war",
-      "region": "ring-network",
+      "region": "rocinante-track",
       "members": [
-        "rb-1",
-        "rb-2",
-        "rb-3",
-        "rb-4",
-        "rb-7"
+        "rb-1"
       ],
-      "eventId": "ring-network-destroyed",
+      "eventId": "holden-injection",
       "books": [
         "Leviathan Falls"
       ]
     },
     {
       "id": "sess-sol-diaspora-isolation",
-      "name": "1,300 Isolated Human Worlds",
-      "t0": 637,
-      "t1": 647,
-      "segment": "post-ring-millennium",
-      "region": "ring-network",
+      "name": "The crew parts ways",
+      "t0": 589,
+      "t1": 593,
+      "segment": "laconian-war",
+      "region": "rocinante-track",
       "members": [
         "rb-2",
-        "rb-4"
+        "rb-3",
+        "rb-4",
+        "rb-7"
       ],
       "eventId": "sol-diaspora-isolation",
       "books": [
@@ -599,10 +926,25 @@
       ]
     },
     {
+      "id": "sess-ring-network-destroyed",
+      "name": "Holden closes the network",
+      "t0": 592,
+      "t1": 596,
+      "segment": "laconian-war",
+      "region": "ring-network",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "ring-network-destroyed",
+      "books": [
+        "Leviathan Falls"
+      ]
+    },
+    {
       "id": "sess-musafir-earth-epilogue",
-      "name": "1,000-Yr Epilogue: Musafir",
-      "t0": 685,
-      "t1": 695,
+      "name": "The Linguist meets Amos",
+      "t0": 688,
+      "t1": 692,
       "segment": "post-ring-millennium",
       "region": "rocinante-track",
       "members": [
@@ -617,30 +959,22 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Epstein Drive Colonization",
+      "label": "Epstein drive",
       "track": "sol-politics",
-      "t0": 108,
+      "t0": 116,
       "t1": 194,
       "kind": "era",
       "books": [
         "Leviathan Wakes"
       ],
-      "note": "c. 2213 – 2350 CE — 137 years of high-efficiency fusion transit settling Mars, the Belt, and Jovian moons.",
-      "t0Range": [
-        98,
-        108
-      ],
-      "t1Range": [
-        194,
-        204
-      ]
+      "note": "Efficient transit lets people spread through the Solar System."
     },
     {
       "id": "sp-2",
-      "label": "Rocinante Active Service",
+      "label": "Rocinante service",
       "track": "rocinante-track",
-      "t0": 214,
-      "t1": 592,
+      "t0": 208,
+      "t1": 597,
       "kind": "voyage",
       "books": [
         "Leviathan Wakes",
@@ -648,124 +982,76 @@
         "Babylon's Ashes",
         "Tiamat's Wrath"
       ],
-      "note": "c. 2350 – 2393 CE — Forty-three years of continuous service from Donnager escape through the final battle at Ring Station.",
-      "t0Range": [
-        204,
-        214
-      ],
-      "t1Range": [
-        592,
-        602
-      ]
+      "note": "The crew escapes in the Tachi. Alex takes the renamed ship on its last transit."
     },
     {
       "id": "sp-3",
-      "label": "Free Navy War & Earth Starve",
+      "label": "Free Navy war",
       "track": "sol-politics",
       "t0": 344,
-      "t1": 394,
+      "t1": 392,
       "kind": "war",
       "books": [
         "Nemesis Games"
       ],
-      "note": "c. 2357 – 2358 CE (RY 5–6) — Total solar conflict sparked by Marco Inaros's orbital asteroid strikes on Earth.",
-      "t0Range": [
-        334,
-        344
-      ],
-      "t1Range": [
-        394,
-        404
-      ]
+      "note": "Coordinated attacks lead to a struggle for control of Medina."
     },
     {
       "id": "sp-4",
-      "label": "30-Year Laconian Isolation",
+      "label": "Laconian isolation",
       "track": "laconia-empire",
-      "t0": 405,
-      "t1": 495,
+      "t0": 397,
+      "t1": 499,
       "kind": "reign",
       "books": [
         "Persepolis Rising"
       ],
-      "note": "c. 2358 – 2387 CE (RY 6–35) — Three silent decades behind the sealed Laconia Gate building Magnetar warships and bio-immortality.",
-      "t0Range": [
-        395,
-        405
-      ],
-      "t1Range": [
-        495,
-        505
-      ]
+      "note": "Duarte builds a fleet behind the Laconia gate."
     },
     {
       "id": "sp-5",
-      "label": "Transport Union Peace",
+      "label": "Transport Union",
       "track": "ring-network",
-      "t0": 405,
-      "t1": 495,
+      "t0": 397,
+      "t1": 499,
       "kind": "era",
       "books": [
         "Persepolis Rising"
       ],
-      "note": "c. 2358 – 2387 CE (RY 6–35) — Thirty years of Belter-led Transport Union governance coordinating 1,373 human colony systems.",
-      "t0Range": [
-        395,
-        405
-      ],
-      "t1Range": [
-        495,
-        505
-      ]
+      "note": "The Union organizes commerce across the gates."
     },
     {
       "id": "sp-6",
-      "label": "Laconian Imperial Occupation",
+      "label": "Imperial occupation",
       "track": "laconia-empire",
-      "t0": 510,
-      "t1": 590,
+      "t0": 505,
+      "t1": 562,
       "kind": "reign",
       "books": [
         "Persepolis Rising"
       ],
-      "note": "c. 2387 – 2393 CE (RY 35–41) — Six years of Magnetar hegemony over Sol and Medina before Underground resistance and Ring Entities shatter it.",
-      "t0Range": [
-        500,
-        510
-      ],
-      "t1Range": [
-        590,
-        600
-      ]
+      "note": "Laconian rule encounters an expanding underground."
     },
     {
       "id": "sp-7",
-      "label": "Amos Burton's 1,000-Yr Vigil",
+      "label": "The lost millennium",
       "track": "rocinante-track",
-      "t0": 606,
-      "t1": 692,
-      "kind": "lifespan",
+      "t0": 603,
+      "t1": 690,
+      "kind": "era",
       "books": [
         "Leviathan Falls"
       ],
-      "note": "c. 2393 – 3390 CE — Repaired by Laconia's Strange Dogs, immortal Amos survives on Earth for a millennium to greet the Musafir.",
-      "t0Range": [
-        596,
-        606
-      ],
-      "t1Range": [
-        692,
-        700
-      ]
+      "note": "The epilogue reveals Amos on Earth. His intervening movements remain largely unknown."
     }
   ],
   "events": [
     {
       "id": "ring-builder-extinction",
-      "name": "Ring Builders Extinguished",
+      "name": "The builders go silent",
       "t": 50,
       "segment": "ring-builders",
-      "date": "c. 2 Billion BCE",
+      "date": "Billions of years earlier",
       "era": "ring-builders",
       "track": "alien-horizon",
       "kind": "apocalypse",
@@ -773,18 +1059,23 @@
       "books": [
         "Abaddon's Gate"
       ],
-      "note": "An ancient hive-mind's Protomolecule seed misses early Earth and is trapped as Saturn's moon Phoebe.",
+      "note": "Holden witnesses the gate builders isolating and destroying systems. Their network goes dark. Its makers’ fate becomes central to the last novel.",
       "tRange": [
         41,
         59
+      ],
+      "locator": "Abaddon's Gate · Holden’s vision on Ring Station",
+      "refs": [
+        3,
+        9
       ]
     },
     {
       "id": "epstein-drive-invented",
-      "name": "Solomon Epstein's Drive",
+      "name": "The Epstein drive",
       "t": 116,
       "segment": "epstein-coldwar",
-      "date": "c. 2213 CE",
+      "date": "Before the ice haulers",
       "era": "epstein-coldwar",
       "track": "sol-politics",
       "kind": "discovery",
@@ -792,28 +1083,54 @@
       "books": [
         "Leviathan Wakes"
       ],
-      "note": "Martian engineer Solomon Epstein's accidental breakthrough unlocks the outer Solar System and Martian independence."
+      "note": "The efficient drive makes long-distance travel commonplace. The Belt supplies ice and minerals to the settled system.",
+      "locator": "Leviathan Wakes · The Canterbury’s operating world",
+      "refs": [
+        1
+      ]
     },
     {
       "id": "phoebe-protomolecule",
-      "name": "Protomolecule Found on Phoebe",
+      "name": "The Phoebe discovery",
       "t": 184,
       "segment": "epstein-coldwar",
-      "date": "c. 2340s CE",
+      "date": "Before the Canterbury",
       "era": "epstein-coldwar",
       "track": "alien-horizon",
       "kind": "discovery",
       "books": [
         "Leviathan Wakes"
       ],
-      "note": "Mao-Kwikowski Mercantile secretly weaponizes Phoebe's alien biocode, slaughtering the Martian research base."
+      "note": "The discovery on Phoebe gives Protogen access to the protomolecule. The crew learns its significance after the attack.",
+      "locator": "Leviathan Wakes · Protogen’s account of Phoebe",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "id": "julie-scorpuli",
+      "t": 195,
+      "track": "alien-horizon",
+      "kind": "discovery",
+      "name": "Julie escapes confinement",
+      "date": "Before the distress call is answered",
+      "note": "Julie Mao emerges from a locker on the stealth ship and discovers the infection. Her disappearance drives Miller’s case.",
+      "segment": "epstein-coldwar",
+      "era": "epstein-coldwar",
+      "books": [
+        "Leviathan Wakes"
+      ],
+      "locator": "Leviathan Wakes · Prologue, Julie",
+      "refs": [
+        1
+      ]
     },
     {
       "id": "canterbury-donnager",
-      "name": "Canterbury & Donnager Sunk",
+      "name": "The Canterbury and Donnager",
       "t": 208,
       "segment": "protomolecule-crisis",
-      "date": "c. 2350 CE",
+      "date": "Opening attacks",
       "era": "protomolecule-crisis",
       "track": "rocinante-track",
       "kind": "battle",
@@ -821,28 +1138,54 @@
       "books": [
         "Leviathan Wakes"
       ],
-      "note": "Holden, Naomi, Alex, and Amos escape the Martian dreadnought Donnager aboard the Corvette Tachi, renamed Rocinante."
+      "note": "Holden’s team answers a distress call. After the destruction of both ships the survivors escape aboard the Tachi, later the Rocinante.",
+      "locator": "Leviathan Wakes · The Scopuli and escape from the Donnager",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "id": "eros-hotel",
+      "t": 214,
+      "track": "alien-horizon",
+      "kind": "convergence",
+      "name": "Julie found on Eros",
+      "date": "Before Thoth",
+      "note": "Miller and Holden find Julie dead. Protogen turns the station into a mass experiment.",
+      "segment": "protomolecule-crisis",
+      "era": "protomolecule-crisis",
+      "books": [
+        "Leviathan Wakes"
+      ],
+      "locator": "Leviathan Wakes · The hotel on Eros",
+      "refs": [
+        1
+      ]
     },
     {
       "id": "thoth-station-raid",
-      "name": "OPA Storms Thoth Station",
+      "name": "Dresden dies on Thoth",
       "t": 220,
       "segment": "protomolecule-crisis",
-      "date": "c. 2351 CE",
+      "date": "After the outbreak",
       "era": "protomolecule-crisis",
       "track": "sol-politics",
       "kind": "battle",
       "books": [
         "Leviathan Wakes"
       ],
-      "note": "Boarding Protogen's covert station, Miller executes chief scientist Antony Dresden after exposing the Eros massacre."
+      "note": "Miller kills Dresden before the OPA can make a deal with the scientist behind the Eros experiment.",
+      "locator": "Leviathan Wakes · The assault on Thoth",
+      "refs": [
+        1
+      ]
     },
     {
       "id": "eros-incident-venus",
-      "name": "Eros Outbreak & Venus Crash",
+      "name": "Eros falls into Venus",
       "t": 232,
       "segment": "protomolecule-crisis",
-      "date": "c. 2351 CE",
+      "date": "After Thoth",
       "era": "protomolecule-crisis",
       "track": "alien-horizon",
       "kind": "apocalypse",
@@ -850,28 +1193,90 @@
       "books": [
         "Leviathan Wakes"
       ],
-      "note": "With Eros accelerating defying inertia toward Earth, Joe Miller reaches Julie Mao's consciousness and diverts it into Venus."
+      "note": "Eros evades the Nauvoo and heads toward Earth. Miller reaches the transformed Julie and persuades her to turn toward Venus.",
+      "locator": "Leviathan Wakes · Miller’s last conversation with Julie",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "id": "mei-abduction",
+      "t": 238,
+      "track": "sol-politics",
+      "kind": "divergence",
+      "name": "Mei disappears",
+      "date": "Before the fighting",
+      "note": "Doctor Strickland removes Mei Meng from preschool before the attack. Prax searches for his daughter in the ruins.",
+      "segment": "protomolecule-crisis",
+      "era": "protomolecule-crisis",
+      "books": [
+        "Caliban's War"
+      ],
+      "locator": "Caliban's War · Opening on Ganymede",
+      "refs": [
+        2
+      ]
     },
     {
       "id": "ganymede-io-hybrids",
-      "name": "Ganymede Battle & Io Rescue",
-      "t": 248,
+      "name": "The Ganymede attack",
+      "t": 244,
       "segment": "protomolecule-crisis",
-      "date": "c. 2352 CE",
+      "date": "After Eros",
       "era": "protomolecule-crisis",
       "track": "sol-politics",
       "kind": "battle",
       "books": [
         "Caliban's War"
       ],
-      "note": "Bobbie Draper and Praxidike Meng join the Rocinante while Chrisjen Avasarala exposes Errinwright and arrests Jules-Pierre Mao."
+      "note": "A hybrid kills the marines on both sides. Bobbie survives and later gives evidence on Earth.",
+      "locator": "Caliban's War · Bobbie’s patrol",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "bobbie-avasarala",
+      "t": 249,
+      "track": "sol-politics",
+      "kind": "convergence",
+      "name": "Avasarala recruits Bobbie",
+      "date": "After the hearings",
+      "note": "Avasarala recognizes the importance of Bobbie’s evidence. They uncover competing agendas behind the fighting.",
+      "segment": "protomolecule-crisis",
+      "era": "protomolecule-crisis",
+      "books": [
+        "Caliban's War"
+      ],
+      "locator": "Caliban's War · The Earth hearings",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "io-rescue",
+      "t": 256,
+      "track": "rocinante-track",
+      "kind": "battle",
+      "name": "Mei rescued on Io",
+      "date": "After the search",
+      "note": "Prax and Amos free Mei and other children. Bobbie faces another hybrid with knowledge gained on Ganymede.",
+      "segment": "protomolecule-crisis",
+      "era": "protomolecule-crisis",
+      "books": [
+        "Caliban's War"
+      ],
+      "locator": "Caliban's War · The Io laboratory",
+      "refs": [
+        2
+      ]
     },
     {
       "id": "sol-ring-rises-venus",
-      "name": "Sol Ring Gate Launches",
+      "name": "The structure leaves Venus",
       "t": 264,
       "segment": "protomolecule-crisis",
-      "date": "Late 2352 CE",
+      "date": "End of Caliban’s War",
       "era": "protomolecule-crisis",
       "track": "ring-network",
       "kind": "revelation",
@@ -879,28 +1284,91 @@
       "books": [
         "Caliban's War"
       ],
-      "note": "A massive ring structure erupts from Venusian clouds and positions itself beyond Uranus, opening interstellar space."
+      "note": "A vast structure launches from Venus. Holden sees an apparition of Miller. The Ring takes shape before the next novel opens.",
+      "locator": "Caliban's War · Closing scenes on Venus",
+      "refs": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "maneos-passage",
+      "t": 268,
+      "track": "ring-network",
+      "kind": "death",
+      "name": "The slingshot attempt",
+      "date": "Roughly six months later",
+      "note": "A Belter races through the new Ring. His fatal deceleration signals a limit inside the gate.",
+      "segment": "protomolecule-crisis",
+      "era": "protomolecule-crisis",
+      "books": [
+        "Abaddon's Gate"
+      ],
+      "locator": "Abaddon's Gate · Prologue, the slingshot racer",
+      "refs": [
+        3
+      ]
+    },
+    {
+      "id": "clarissa-frame",
+      "t": 273,
+      "track": "rocinante-track",
+      "kind": "divergence",
+      "name": "Clarissa frames Holden",
+      "date": "At the Ring",
+      "note": "Clarissa destroys the Seung Un and broadcasts a forged message. The Rocinante flees through the Ring.",
+      "segment": "protomolecule-crisis",
+      "era": "protomolecule-crisis",
+      "books": [
+        "Abaddon's Gate"
+      ],
+      "locator": "Abaddon's Gate · The sabotage",
+      "refs": [
+        3
+      ]
+    },
+    {
+      "id": "holden-station",
+      "t": 277,
+      "track": "ring-network",
+      "kind": "discovery",
+      "name": "Holden enters the station",
+      "date": "Inside the Ring",
+      "note": "The Investigator guides Holden to a vision of the builders. A violent encounter prompts the station to lower its speed limit.",
+      "segment": "protomolecule-crisis",
+      "era": "protomolecule-crisis",
+      "books": [
+        "Abaddon's Gate"
+      ],
+      "locator": "Abaddon's Gate · Ring Station vision",
+      "refs": [
+        3
+      ]
     },
     {
       "id": "behemoth-mutiny-clarissa",
-      "name": "Slow Zone Trap & Behemoth",
-      "t": 278,
+      "name": "Mutiny on the Behemoth",
+      "t": 284,
       "segment": "protomolecule-crisis",
-      "date": "c. 2353 CE (RY 1)",
+      "date": "After the sudden stop",
       "era": "protomolecule-crisis",
       "track": "rocinante-track",
       "kind": "battle",
       "books": [
         "Abaddon's Gate"
       ],
-      "note": "Bull, Michio Pa, and Anna Volovodov halt Ashford's laser bid to destroy the Ring before Station retaliates."
+      "note": "Survivors gather aboard the rotating ship. Ashford plans to fire the communications laser at the Ring. Anna and Clarissa help stop him.",
+      "locator": "Abaddon's Gate · The struggle aboard the Behemoth",
+      "refs": [
+        3
+      ]
     },
     {
       "id": "slow-zone-1373-rings",
-      "name": "1,373 Ring Gates Open",
+      "name": "The gates open",
       "t": 292,
       "segment": "protomolecule-crisis",
-      "date": "c. 2353 CE (RY 1)",
+      "date": "End of the Slow Zone crisis",
       "era": "protomolecule-crisis",
       "track": "ring-network",
       "kind": "convergence",
@@ -908,21 +1376,65 @@
       "books": [
         "Abaddon's Gate"
       ],
-      "note": "Guided by Miller's Investigator projection, Holden unlocks the interstellar hub—launching Ring Year 1."
+      "note": "The fleets power down to show they pose no threat. The station opens passages to other systems.",
+      "locator": "Abaddon's Gate · The shutdown of the fleets",
+      "refs": [
+        3
+      ]
+    },
+    {
+      "id": "ilus-shuttle",
+      "t": 305,
+      "track": "ring-network",
+      "kind": "battle",
+      "name": "Shuttle destroyed on Ilus",
+      "date": "Before Holden arrives",
+      "note": "Settlers sabotage the landing pad. The blast kills members of the incoming expedition and drives Murtry’s reprisals.",
+      "segment": "ring-rush-freenavy",
+      "era": "ring-rush-freenavy",
+      "books": [
+        "Cibola Burn"
+      ],
+      "locator": "Cibola Burn · The RCE landing",
+      "refs": [
+        4
+      ]
     },
     {
       "id": "ilus-colony-clash",
-      "name": "Ilus Landing & RCE Clash",
+      "name": "Holden mediates on Ilus",
       "t": 312,
       "segment": "ring-rush-freenavy",
-      "date": "c. 2355 CE (RY 3)",
+      "date": "After the attack",
       "era": "ring-rush-freenavy",
       "track": "ring-network",
       "kind": "battle",
       "books": [
         "Cibola Burn"
       ],
-      "note": "Dispatched as UN mediator, Holden faces Adolphus Murtry as Ilus's ancient moon network awakens."
+      "note": "The UN and OPA send Holden to mediate between refugees from Ganymede and Royal Charter Energy.",
+      "locator": "Cibola Burn · First Landing",
+      "refs": [
+        4
+      ]
+    },
+    {
+      "id": "ilus-reactors",
+      "t": 316,
+      "track": "alien-horizon",
+      "kind": "apocalypse",
+      "name": "The island explodes",
+      "date": "During the standoff",
+      "note": "An alien installation erupts. The flood drives the survivors into ruins as ships in orbit lose fusion power.",
+      "segment": "ring-rush-freenavy",
+      "era": "ring-rush-freenavy",
+      "books": [
+        "Cibola Burn"
+      ],
+      "locator": "Cibola Burn · The flood and power failure",
+      "refs": [
+        4
+      ]
     },
     {
       "id": "ilus-orbit",
@@ -940,28 +1452,69 @@
       "refs": [
         4,
         11
-      ]
+      ],
+      "locator": "Cibola Burn · Havelock and Naomi on the Edward Israel"
     },
     {
       "id": "ilus-new-terra-crisis",
-      "name": "Ilus Blindness & Dark Bullet",
+      "name": "Elvi and the void",
       "t": 328,
       "segment": "ring-rush-freenavy",
-      "date": "c. 2356 CE (RY 4)",
+      "date": "After the flood",
       "era": "ring-rush-freenavy",
       "track": "alien-horizon",
       "kind": "discovery",
       "books": [
         "Cibola Burn"
       ],
-      "note": "Elvi guides the Investigator into a localized void left by the Builders' killers, shutting down Ilus's machinery."
+      "note": "Elvi helps the Investigator reach the strange void. The ancient machinery shuts down and fusion works again.",
+      "locator": "Cibola Burn · The Investigator’s final passage",
+      "refs": [
+        4
+      ]
+    },
+    {
+      "id": "crew-splits",
+      "t": 335,
+      "track": "rocinante-track",
+      "kind": "divergence",
+      "name": "The crew separates",
+      "date": "During repairs",
+      "note": "Holden remains on Tycho, Naomi visits Ceres, Amos returns to Earth and Alex goes to Mars.",
+      "segment": "ring-rush-freenavy",
+      "era": "ring-rush-freenavy",
+      "books": [
+        "Nemesis Games"
+      ],
+      "locator": "Nemesis Games · The Tycho refit",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "naomi-filip",
+      "t": 339,
+      "track": "ring-network",
+      "kind": "convergence",
+      "name": "Naomi finds Filip",
+      "date": "Before the strikes",
+      "note": "Naomi seeks her son on Ceres and falls into Marco’s hands.",
+      "segment": "ring-rush-freenavy",
+      "era": "ring-rush-freenavy",
+      "books": [
+        "Nemesis Games"
+      ],
+      "locator": "Nemesis Games · Ceres and the Pella",
+      "refs": [
+        5
+      ]
     },
     {
       "id": "inaros-earth-strikes",
-      "name": "Free Navy Bombards Earth",
+      "name": "Asteroids strike Earth",
       "t": 344,
       "segment": "ring-rush-freenavy",
-      "date": "c. 2357 CE (RY 5)",
+      "date": "Coordinated attacks",
       "era": "ring-rush-freenavy",
       "track": "sol-politics",
       "kind": "apocalypse",
@@ -969,14 +1522,18 @@
       "books": [
         "Nemesis Games"
       ],
-      "note": "Using stolen Martian stealth tech, the Free Navy devastates Earth's biosphere while Amos and Clarissa escape Baltimore."
+      "note": "The Free Navy hits Earth with concealed asteroids. Amos and Clarissa survive the devastation at the prison.",
+      "locator": "Nemesis Games · The attack on Earth",
+      "refs": [
+        5
+      ]
     },
     {
       "id": "tycho-raid-duarte-laconia",
-      "name": "Tycho Raid & Laconia Flight",
-      "t": 360,
+      "name": "The sample stolen on Tycho",
+      "t": 344,
       "segment": "ring-rush-freenavy",
-      "date": "c. 2357 CE (RY 5)",
+      "date": "During the same attacks",
       "era": "ring-rush-freenavy",
       "track": "laconia-empire",
       "kind": "divergence",
@@ -984,28 +1541,110 @@
       "books": [
         "Nemesis Games"
       ],
-      "note": "Free Navy assassins strike Tycho Station while Winston Duarte's breakaway Martian fleet vanishes through Laconia Gate."
+      "note": "The attackers steal the protomolecule sample from Tycho. Duarte’s breakaway forces take it through the gates to Laconia.",
+      "locator": "Nemesis Games · Tycho and the breakaway fleet",
+      "refs": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "naomi-decoy",
+      "t": 353,
+      "track": "rocinante-track",
+      "kind": "milestone",
+      "name": "Naomi boards the decoy",
+      "date": "After the attacks",
+      "note": "Naomi reaches the rigged Chetzemoka and alters the distress signal to warn the rescuers away.",
+      "segment": "ring-rush-freenavy",
+      "era": "ring-rush-freenavy",
+      "books": [
+        "Nemesis Games"
+      ],
+      "locator": "Nemesis Games · The Chetzemoka trap",
+      "refs": [
+        5,
+        15
+      ]
+    },
+    {
+      "id": "earth-escape",
+      "t": 355,
+      "track": "sol-politics",
+      "kind": "milestone",
+      "name": "Amos and Clarissa escape",
+      "date": "After the impacts",
+      "note": "The two cross a devastated region and escape Earth with help from Amos’s Baltimore connections.",
+      "segment": "ring-rush-freenavy",
+      "era": "ring-rush-freenavy",
+      "books": [
+        "Nemesis Games"
+      ],
+      "locator": "Nemesis Games · The launch from Earth",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "pa-breaks",
+      "t": 362,
+      "track": "sol-politics",
+      "kind": "divergence",
+      "name": "Michio Pa defects",
+      "date": "Months after the strikes",
+      "note": "Pa turns against Marco’s abandonment of Ceres and redirects supplies toward hungry Belters.",
+      "segment": "ring-rush-freenavy",
+      "era": "ring-rush-freenavy",
+      "books": [
+        "Babylon's Ashes"
+      ],
+      "locator": "Babylon's Ashes · Pa’s break with the Free Navy",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "fred-dies",
+      "t": 368,
+      "track": "rocinante-track",
+      "kind": "death",
+      "name": "Fred Johnson dies",
+      "date": "Before Medina",
+      "note": "A high-acceleration battle with Marco causes the stroke that kills Fred aboard the Rocinante.",
+      "segment": "ring-rush-freenavy",
+      "era": "ring-rush-freenavy",
+      "books": [
+        "Babylon's Ashes"
+      ],
+      "locator": "Babylon's Ashes · The ambush en route to Tycho",
+      "refs": [
+        6
+      ]
     },
     {
       "id": "medina-assault-coalition",
-      "name": "Coalition Retakes Medina",
+      "name": "Coalition retakes Medina",
       "t": 376,
       "segment": "ring-rush-freenavy",
-      "date": "c. 2358 CE (RY 6)",
+      "date": "After the ambush",
       "era": "ring-rush-freenavy",
       "track": "ring-network",
       "kind": "battle",
       "books": [
         "Babylon's Ashes"
       ],
-      "note": "Combined Earth, Mars, and Michio Pa's Belter fleets seize the Slow Zone hub from Marco Inaros's garrison."
+      "note": "A swarm of small craft lets the assault team reach the station’s defenses. The loss of the railguns exposes Medina.",
+      "locator": "Babylon's Ashes · The Giambattista assault",
+      "refs": [
+        6
+      ]
     },
     {
       "id": "free-navy-dutchman",
-      "name": "Free Navy Erased; Union Born",
+      "name": "Marco’s fleet disappears",
       "t": 392,
       "segment": "ring-rush-freenavy",
-      "date": "c. 2358 CE (RY 6)",
+      "date": "Marco’s counterattack",
       "era": "ring-rush-freenavy",
       "track": "rocinante-track",
       "kind": "convergence",
@@ -1013,28 +1652,54 @@
       "books": [
         "Babylon's Ashes"
       ],
-      "note": "Naomi overloads Ring transit thresholds to vanish Marco Inaros's fleet; Michio Pa leads the new Transport Union."
+      "note": "Naomi uses the threshold for lost ships to time a transit just ahead of Marco. His fleet vanishes.",
+      "locator": "Babylon's Ashes · Naomi’s transit calculation",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "pa-union",
+      "t": 397,
+      "track": "sol-politics",
+      "kind": "milestone",
+      "name": "Pa leads the Union",
+      "date": "Six months later",
+      "note": "Holden declines the presidency and names Michio Pa. The Transport Union gives Belters a role in the new economy.",
+      "segment": "ring-rush-freenavy",
+      "era": "ring-rush-freenavy",
+      "books": [
+        "Babylon's Ashes"
+      ],
+      "locator": "Babylon's Ashes · The reconstruction conference",
+      "refs": [
+        6
+      ]
     },
     {
       "id": "transport-union-boom",
-      "name": "Transport Union Golden Age",
+      "name": "The Transport Union grows",
       "t": 430,
       "segment": "thirty-year-interlude",
-      "date": "c. 2358 – 2387 CE",
+      "date": "Almost three decades",
       "era": "thirty-year-interlude",
       "track": "ring-network",
       "kind": "milestone",
       "books": [
         "Persepolis Rising"
       ],
-      "note": "For three peaceful decades, Belter-led Void Cities flourish while Earth slowly recovers from the Free Navy strikes."
+      "note": "Belters oversee transit through the gates. The Union gains power over colonies that depend on trade.",
+      "locator": "Persepolis Rising · The Union at the opening of the novel",
+      "refs": [
+        7
+      ]
     },
     {
       "id": "laconia-magnetars-built",
-      "name": "Laconia Builds Magnetars",
-      "t": 470,
+      "name": "Laconia builds its fleet",
+      "t": 430,
       "segment": "thirty-year-interlude",
-      "date": "c. 2358 – 2387 CE",
+      "date": "The same decades",
       "era": "thirty-year-interlude",
       "track": "laconia-empire",
       "kind": "milestone",
@@ -1042,14 +1707,36 @@
       "books": [
         "Persepolis Rising"
       ],
-      "note": "Behind thirty years of sealed-gate silence, Laconia grows Magnetar dreadnoughts and experiments with Protomolecule longevity."
+      "note": "Duarte uses the sample and alien construction platforms to build a fleet in isolation.",
+      "locator": "Persepolis Rising · Duarte’s account of Laconia",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "id": "medina-invasion",
+      "t": 504,
+      "track": "laconia-empire",
+      "kind": "battle",
+      "name": "Laconia takes Medina",
+      "date": "End of isolation",
+      "note": "The Heart of the Tempest takes the station. Singh begins an occupation that sparks resistance.",
+      "segment": "laconian-war",
+      "era": "laconian-war",
+      "books": [
+        "Persepolis Rising"
+      ],
+      "locator": "Persepolis Rising · The arrival of the Tempest",
+      "refs": [
+        7
+      ]
     },
     {
       "id": "tempest-conquers-sol",
-      "name": "Heart of the Tempest Strikes",
+      "name": "The Tempest conquers Sol",
       "t": 512,
       "segment": "laconian-war",
-      "date": "c. 2387 – 2388 CE",
+      "date": "During the occupation",
       "era": "laconian-war",
       "track": "laconia-empire",
       "kind": "battle",
@@ -1057,14 +1744,90 @@
       "books": [
         "Persepolis Rising"
       ],
-      "note": "Admiral Trejo's invincible warship conquers Medina and Sol; Clarissa Mao dies saving the crew as Holden is captured."
+      "note": "Trejo defeats the combined fleet in Sol. The magnetic weapon leaves a strange void aboard the Tempest.",
+      "locator": "Persepolis Rising · The combined fleet’s last stand",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "id": "storm-captured",
+      "t": 515,
+      "track": "rocinante-track",
+      "kind": "battle",
+      "name": "The resistance takes the Storm",
+      "date": "During the occupation",
+      "note": "Clarissa dies saving Naomi while a boarding team captures the Gathering Storm. The resistance cannot recover Holden.",
+      "segment": "laconian-war",
+      "era": "laconian-war",
+      "books": [
+        "Persepolis Rising"
+      ],
+      "locator": "Persepolis Rising · Escape from Medina",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "id": "holden-prisoner",
+      "t": 519,
+      "track": "laconia-empire",
+      "kind": "milestone",
+      "name": "Holden meets Duarte",
+      "date": "After the conquest",
+      "note": "Taken to Laconia as a prisoner, Holden warns Duarte about the artifact on the Tempest.",
+      "segment": "laconian-war",
+      "era": "laconian-war",
+      "books": [
+        "Persepolis Rising"
+      ],
+      "locator": "Persepolis Rising · Epilogue",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "id": "avasarala-funeral",
+      "t": 523,
+      "track": "sol-politics",
+      "kind": "death",
+      "name": "Avasarala’s funeral",
+      "date": "Several years later",
+      "note": "Holden attends the state funeral on Laconia. His status as a guest conceals the limits of his freedom.",
+      "segment": "laconian-war",
+      "era": "laconian-war",
+      "books": [
+        "Tiamat's Wrath"
+      ],
+      "locator": "Tiamat's Wrath · Opening on Laconia",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "tecoma-burst",
+      "t": 528,
+      "track": "alien-horizon",
+      "kind": "apocalypse",
+      "name": "The Tecoma burst",
+      "date": "During the experiment",
+      "note": "The neutron star collapses. Its burst passes through the gate and destroys two gates. This precedes the destruction of Medina.",
+      "segment": "laconian-war",
+      "era": "laconian-war",
+      "books": [
+        "Tiamat's Wrath"
+      ],
+      "locator": "Tiamat's Wrath · Elvi’s expedition to Tecoma",
+      "refs": [
+        8
+      ]
     },
     {
       "id": "avasarala-dies-tecoma",
-      "name": "Tecoma Trap & Medina Erased",
-      "t": 530,
+      "name": "Medina disappears",
+      "t": 534,
       "segment": "laconian-war",
-      "date": "c. 2391 CE (RY 39)",
+      "date": "After the burst",
       "era": "laconian-war",
       "track": "alien-horizon",
       "kind": "apocalypse",
@@ -1072,14 +1835,36 @@
       "books": [
         "Tiamat's Wrath"
       ],
-      "note": "Ring Entities collapse Tecoma's neutron star, vaporize Medina Station, and shatter High Consul Duarte's consciousness."
+      "note": "A second attack wipes out Medina and the Typhoon inside ring space. Duarte’s altered mind fails during the disturbance.",
+      "locator": "Tiamat's Wrath · Elvi’s escape from ring space",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "amos-timothy",
+      "t": 539,
+      "track": "laconia-empire",
+      "kind": "death",
+      "name": "Timothy is shot",
+      "date": "On Laconia",
+      "note": "Teresa’s friend in the cave is Amos. Laconian security kills him and the repair drones recover his body.",
+      "segment": "laconian-war",
+      "era": "laconian-war",
+      "books": [
+        "Tiamat's Wrath"
+      ],
+      "locator": "Tiamat's Wrath · Teresa’s cave visits",
+      "refs": [
+        8
+      ]
     },
     {
       "id": "bobbie-destroys-tempest",
-      "name": "Bobbie Destroys Tempest",
+      "name": "Bobbie destroys the Tempest",
       "t": 546,
       "segment": "laconian-war",
-      "date": "c. 2391 CE (RY 39)",
+      "date": "During the revolt",
       "era": "laconian-war",
       "track": "rocinante-track",
       "kind": "death",
@@ -1087,42 +1872,130 @@
       "books": [
         "Tiamat's Wrath"
       ],
-      "note": "Piloting an antimatter bomb directly into Heart of the Tempest, Bobbie breaks Laconia's myth of invulnerability."
+      "note": "Alex distracts the flagship. Bobbie delivers the antimatter charge despite losing her shuttle and dies destroying the Tempest.",
+      "locator": "Tiamat's Wrath · The attack in the Jovian system",
+      "refs": [
+        8
+      ]
     },
     {
       "id": "laconia-raid-amos-reborn",
-      "name": "Laconia Raid & Amos Reborn",
+      "name": "Escape from Laconia",
       "t": 562,
       "segment": "laconian-war",
-      "date": "c. 2392 CE (RY 40)",
+      "date": "After the Tempest falls",
       "era": "laconian-war",
       "track": "rocinante-track",
       "kind": "convergence",
       "books": [
         "Tiamat's Wrath"
       ],
-      "note": "Naomi's Underground strikes Laconia's shipyards, freeing Holden and Teresa Duarte alongside post-human Amos."
+      "note": "Naomi’s forces destroy the construction platforms. A remade Amos helps Holden and Teresa escape.",
+      "locator": "Tiamat's Wrath · The underground assault and extraction",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "tanaka-search",
+      "t": 569,
+      "track": "laconia-empire",
+      "kind": "milestone",
+      "name": "Tanaka hunts Duarte",
+      "date": "After Laconia",
+      "note": "Duarte regains awareness and vanishes. Colonel Tanaka pursues him by seeking Teresa.",
+      "segment": "laconian-war",
+      "era": "laconian-war",
+      "books": [
+        "Leviathan Falls"
+      ],
+      "locator": "Leviathan Falls · The high consul’s disappearance",
+      "refs": [
+        9,
+        14
+      ]
     },
     {
       "id": "adro-diamond-duarte-hive",
-      "name": "Adro Diamond & Duarte's Hive",
+      "name": "The Adro dive",
       "t": 578,
       "segment": "laconian-war",
-      "date": "c. 2393 CE (RY 41)",
+      "date": "During the search",
       "era": "laconian-war",
       "track": "alien-horizon",
       "kind": "revelation",
       "books": [
         "Leviathan Falls"
       ],
-      "note": "Cara and Xan reveal the Builders' survival archive inside Jupiter-sized Adro while Duarte tries to merge all human minds."
+      "note": "Elvi uses the Adro diamond to examine the builders’ shared intelligence. Duarte interrupts the linked dive by Cara and Amos.",
+      "locator": "Leviathan Falls · Cara and Amos dive together",
+      "refs": [
+        9,
+        14
+      ]
+    },
+    {
+      "id": "duarte-hive",
+      "t": 583,
+      "track": "alien-horizon",
+      "kind": "convergence",
+      "name": "Memories cross between minds",
+      "date": "During the incursions",
+      "note": "Duarte tries to join human minds to resist the entities. Strangers begin sharing one another’s experiences.",
+      "segment": "laconian-war",
+      "era": "laconian-war",
+      "books": [
+        "Leviathan Falls"
+      ],
+      "locator": "Leviathan Falls · The spreading mental connection",
+      "refs": [
+        9,
+        14
+      ]
+    },
+    {
+      "id": "holden-injection",
+      "t": 587,
+      "track": "rocinante-track",
+      "kind": "milestone",
+      "name": "Holden takes the sample",
+      "date": "At Ring Station",
+      "note": "Holden infects himself to regain contact with Miller and enter the station. Tanaka kills Duarte, ending the imposed connection.",
+      "segment": "laconian-war",
+      "era": "laconian-war",
+      "books": [
+        "Leviathan Falls"
+      ],
+      "locator": "Leviathan Falls · The confrontation with Duarte",
+      "refs": [
+        9,
+        14
+      ]
+    },
+    {
+      "id": "sol-diaspora-isolation",
+      "name": "The crew parts ways",
+      "t": 591,
+      "segment": "laconian-war",
+      "date": "Last transits",
+      "era": "laconian-war",
+      "track": "rocinante-track",
+      "kind": "divergence",
+      "books": [
+        "Leviathan Falls"
+      ],
+      "note": "Alex takes the Rocinante toward his family in Nieuwestadt. Naomi returns to Sol. The novel leaves most colonies’ fates unknown.",
+      "locator": "Leviathan Falls · The crew’s farewell",
+      "refs": [
+        9
+      ]
     },
     {
       "id": "ring-network-destroyed",
-      "name": "Holden Destroys Ring Gates",
+      "name": "Holden closes the network",
       "t": 594,
       "segment": "laconian-war",
-      "date": "c. 2393 CE (RY 41)",
+      "date": "After the evacuation",
       "era": "laconian-war",
       "track": "ring-network",
       "kind": "apocalypse",
@@ -1130,28 +2003,19 @@
       "books": [
         "Leviathan Falls"
       ],
-      "note": "Injecting himself with Protomolecule, Holden holds back the Entities long enough for Rocinante to flee, then severs all 1,373 gates."
-    },
-    {
-      "id": "sol-diaspora-isolation",
-      "name": "1,300 Isolated Human Worlds",
-      "t": 642,
-      "segment": "post-ring-millennium",
-      "date": "c. 2393 – 3380 CE",
-      "era": "post-ring-millennium",
-      "track": "ring-network",
-      "kind": "divergence",
-      "books": [
-        "Leviathan Falls"
-      ],
-      "note": "Naomi and Amos endure in Sol while Alex settles on Nieuwestad; surviving worlds rebuild independently across ten centuries."
+      "note": "Holden gives the ships time to leave and destroys the network. Humanity loses its instantaneous connections between systems.",
+      "locator": "Leviathan Falls · Holden’s final decision",
+      "refs": [
+        9,
+        14
+      ]
     },
     {
       "id": "musafir-earth-epilogue",
-      "name": "1,000-Yr Epilogue: Musafir",
+      "name": "The Linguist meets Amos",
       "t": 690,
       "segment": "post-ring-millennium",
-      "date": "c. 3390 CE",
+      "date": "A thousand years later",
       "era": "post-ring-millennium",
       "track": "rocinante-track",
       "kind": "convergence",
@@ -1159,246 +2023,511 @@
       "books": [
         "Leviathan Falls"
       ],
-      "note": "A millennium after the Rings fell, Dobridomov's Linguist lands via human-built FTL to be greeted by 'last man standing' Amos."
+      "note": "Travelers from the Thirty Worlds reach Earth using a new form of travel. Amos meets them.",
+      "locator": "Leviathan Falls · Epilogue, The Linguist",
+      "refs": [
+        9,
+        14
+      ]
     }
   ],
   "links": [
     {
-      "from": "ring-builder-extinction",
-      "to": "phoebe-protomolecule",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "2B-yr sleeper",
-      "shortLabel": "2B-yr sleeper",
-      "books": [
-        "Abaddon's Gate",
-        "Leviathan Wakes"
-      ],
-      "note": "Phoebe's ancient Protomolecule awaits discovery for two billion years."
-    },
-    {
-      "from": "epstein-drive-invented",
-      "to": "canterbury-donnager",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Sol cold war",
-      "shortLabel": "Sol cold war",
-      "books": [
-        "Leviathan Wakes"
-      ],
-      "note": "Epstein expansion creates the Earth–Mars–Belt tensions Protogen exploits."
-    },
-    {
       "from": "phoebe-protomolecule",
-      "to": "eros-incident-venus",
+      "to": "eros-hotel",
       "kind": "causal",
-      "certainty": "canonical",
       "label": "Eros experiment",
       "shortLabel": "Eros experiment",
       "books": [
         "Leviathan Wakes"
       ],
-      "note": "Protogen feeds Eros's population to the alien biocode to build a Ring."
+      "note": "Miller and Holden find Julie dead. Protogen turns the station into a mass experiment.",
+      "locator": "Leviathan Wakes · The hotel on Eros",
+      "refs": [
+        1
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "julie-scorpuli",
+      "to": "eros-hotel",
+      "kind": "causal",
+      "label": "Julie’s trail",
+      "shortLabel": "Julie’s trail",
+      "books": [
+        "Leviathan Wakes"
+      ],
+      "note": "Miller and Holden find Julie dead. Protogen turns the station into a mass experiment.",
+      "locator": "Leviathan Wakes · The hotel on Eros",
+      "refs": [
+        1
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "eros-hotel",
+      "to": "eros-incident-venus",
+      "kind": "causal",
+      "label": "Miller and Julie",
+      "shortLabel": "Miller and Julie",
+      "books": [
+        "Leviathan Wakes"
+      ],
+      "note": "Eros evades the Nauvoo and heads toward Earth. Miller reaches the transformed Julie and persuades her to turn toward Venus.",
+      "locator": "Leviathan Wakes · Miller’s last conversation with Julie",
+      "refs": [
+        1
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "eros-incident-venus",
       "to": "sol-ring-rises-venus",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Venus crucible",
-      "shortLabel": "Venus crucible",
+      "label": "Venus",
+      "shortLabel": "Venus",
       "books": [
         "Leviathan Wakes",
         "Caliban's War"
       ],
-      "note": "Disassembling Venusian probes, the Protomolecule constructs the Sol Ring Gate."
+      "note": "A vast structure launches from Venus. Holden sees an apparition of Miller. The Ring takes shape before the next novel opens.",
+      "locator": "Caliban's War · Closing scenes on Venus",
+      "refs": [
+        1,
+        2,
+        3
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "mei-abduction",
+      "to": "io-rescue",
+      "kind": "causal",
+      "label": "Prax’s search",
+      "shortLabel": "Prax’s search",
+      "books": [
+        "Caliban's War"
+      ],
+      "note": "Prax and Amos free Mei and other children. Bobbie faces another hybrid with knowledge gained on Ganymede.",
+      "locator": "Caliban's War · The Io laboratory",
+      "refs": [
+        2
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "ganymede-io-hybrids",
+      "to": "bobbie-avasarala",
+      "kind": "causal",
+      "label": "Witness",
+      "shortLabel": "Witness",
+      "books": [
+        "Caliban's War"
+      ],
+      "note": "Avasarala recognizes the importance of Bobbie’s evidence. They uncover competing agendas behind the fighting.",
+      "locator": "Caliban's War · The Earth hearings",
+      "refs": [
+        2
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "sol-ring-rises-venus",
-      "to": "slow-zone-1373-rings",
+      "to": "maneos-passage",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Ring Year 1",
-      "shortLabel": "Ring Year 1",
+      "label": "First crossing",
+      "shortLabel": "First crossing",
       "books": [
         "Caliban's War",
         "Abaddon's Gate"
       ],
-      "note": "Crossing the Sol Gate opens the Slow Zone hub to 1,373 distant stars."
+      "note": "A Belter races through the new Ring. His fatal deceleration signals a limit inside the gate.",
+      "locator": "Abaddon's Gate · Prologue, the slingshot racer",
+      "refs": [
+        2,
+        3
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "clarissa-frame",
+      "to": "holden-station",
+      "kind": "causal",
+      "label": "Into the Ring",
+      "shortLabel": "Into the Ring",
+      "books": [
+        "Abaddon's Gate"
+      ],
+      "note": "The Investigator guides Holden to a vision of the builders. A violent encounter prompts the station to lower its speed limit.",
+      "locator": "Abaddon's Gate · Ring Station vision",
+      "refs": [
+        3
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "holden-station",
+      "to": "behemoth-mutiny-clarissa",
+      "kind": "causal",
+      "label": "Speed limit",
+      "shortLabel": "Speed limit",
+      "books": [
+        "Abaddon's Gate"
+      ],
+      "note": "Survivors gather aboard the rotating ship. Ashford plans to fire the communications laser at the Ring. Anna and Clarissa help stop him.",
+      "locator": "Abaddon's Gate · The struggle aboard the Behemoth",
+      "refs": [
+        3
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "behemoth-mutiny-clarissa",
+      "to": "slow-zone-1373-rings",
+      "kind": "causal",
+      "label": "Stand down",
+      "shortLabel": "Stand down",
+      "books": [
+        "Abaddon's Gate"
+      ],
+      "note": "The fleets power down to show they pose no threat. The station opens passages to other systems.",
+      "locator": "Abaddon's Gate · The shutdown of the fleets",
+      "refs": [
+        3
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "slow-zone-1373-rings",
-      "to": "ilus-new-terra-crisis",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Colony rush",
-      "shortLabel": "Colony rush",
+      "to": "ilus-shuttle",
+      "kind": "divergence",
+      "label": "New colonies",
+      "shortLabel": "New colonies",
       "books": [
         "Abaddon's Gate",
         "Cibola Burn"
       ],
-      "note": "Ilus becomes the flashpoint for extraterrestrial sovereignty and alien killers."
+      "note": "Settlers sabotage the landing pad. The blast kills members of the incoming expedition and drives Murtry’s reprisals.",
+      "locator": "Cibola Burn · The RCE landing",
+      "refs": [
+        3,
+        4
+      ],
+      "certainty": "canonical"
     },
     {
-      "from": "slow-zone-1373-rings",
-      "to": "inaros-earth-strikes",
+      "from": "ilus-reactors",
+      "to": "ilus-new-terra-crisis",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Belt obsolescence",
-      "shortLabel": "Belt obsolescence",
+      "label": "Shutdown",
+      "shortLabel": "Shutdown",
       "books": [
-        "Abaddon's Gate",
+        "Cibola Burn"
+      ],
+      "note": "Elvi helps the Investigator reach the strange void. The ancient machinery shuts down and fusion works again.",
+      "locator": "Cibola Burn · The Investigator’s final passage",
+      "refs": [
+        4
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "naomi-filip",
+      "to": "naomi-decoy",
+      "kind": "causal",
+      "label": "Naomi escapes",
+      "shortLabel": "Naomi escapes",
+      "books": [
         "Nemesis Games"
       ],
-      "note": "Fear of Belter irrelevance in a 1,300-world galaxy fuels Marco Inaros's terrorism."
+      "note": "Naomi reaches the rigged Chetzemoka and alters the distress signal to warn the rescuers away.",
+      "locator": "Nemesis Games · The Chetzemoka trap",
+      "refs": [
+        5,
+        15
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "inaros-earth-strikes",
-      "to": "tycho-raid-duarte-laconia",
+      "to": "earth-escape",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Strategic cover",
-      "shortLabel": "Strategic cover",
+      "label": "Escape",
+      "shortLabel": "Escape",
       "books": [
         "Nemesis Games"
       ],
-      "note": "Duarte supplies Inaros with stealth ships specifically to mask his own escape to Laconia."
+      "note": "The two cross a devastated region and escape Earth with help from Amos’s Baltimore connections.",
+      "locator": "Nemesis Games · The launch from Earth",
+      "refs": [
+        5
+      ],
+      "certainty": "canonical"
     },
     {
-      "from": "inaros-earth-strikes",
-      "to": "medina-assault-coalition",
+      "from": "tycho-raid-duarte-laconia",
+      "to": "laconia-magnetars-built",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Coalition rally",
-      "shortLabel": "Coalition rally",
+      "label": "Stolen sample",
+      "shortLabel": "Stolen sample",
       "books": [
         "Nemesis Games",
-        "Babylon's Ashes"
+        "Persepolis Rising"
       ],
-      "note": "Earth, Mars, and moderate Belters unite to retake Medina Station from Inaros."
+      "note": "Duarte uses the sample and alien construction platforms to build a fleet in isolation.",
+      "locator": "Persepolis Rising · Duarte’s account of Laconia",
+      "refs": [
+        5,
+        6,
+        7
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "medina-assault-coalition",
       "to": "free-navy-dutchman",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Dutchman trap",
-      "shortLabel": "Dutchman trap",
+      "label": "Counterattack",
+      "shortLabel": "Counterattack",
       "books": [
         "Babylon's Ashes"
       ],
-      "note": "Control of Medina lets Naomi collapse the Free Navy fleet mid-transit."
+      "note": "Naomi uses the threshold for lost ships to time a transit just ahead of Marco. His fleet vanishes.",
+      "locator": "Babylon's Ashes · Naomi’s transit calculation",
+      "refs": [
+        6
+      ],
+      "certainty": "canonical"
     },
     {
-      "from": "tycho-raid-duarte-laconia",
-      "to": "laconia-magnetars-built",
-      "kind": "hibernation",
-      "certainty": "canonical",
-      "label": "30-yr seclusion",
-      "shortLabel": "30-yr seclusion",
+      "from": "pa-breaks",
+      "to": "pa-union",
+      "kind": "causal",
+      "label": "Union leader",
+      "shortLabel": "Union leader",
       "books": [
-        "Nemesis Games",
+        "Babylon's Ashes"
+      ],
+      "note": "Holden declines the presidency and names Michio Pa. The Transport Union gives Belters a role in the new economy.",
+      "locator": "Babylon's Ashes · The reconstruction conference",
+      "refs": [
+        6
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "pa-union",
+      "to": "transport-union-boom",
+      "kind": "causal",
+      "label": "Union grows",
+      "shortLabel": "Union grows",
+      "books": [
+        "Babylon's Ashes",
         "Persepolis Rising"
       ],
-      "note": "Thirty silent years transform Duarte's exiles into an unmatched alien-tech empire."
+      "note": "Belters oversee transit through the gates. The Union gains power over colonies that depend on trade.",
+      "locator": "Persepolis Rising · The Union at the opening of the novel",
+      "refs": [
+        6,
+        7
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "laconia-magnetars-built",
-      "to": "tempest-conquers-sol",
+      "to": "medina-invasion",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Laconian blitz",
-      "shortLabel": "Laconian blitz",
+      "label": "Fleet returns",
+      "shortLabel": "Fleet returns",
       "books": [
         "Persepolis Rising"
       ],
-      "note": "Heart of the Tempest sweeps past Medina and forces Sol's surrender."
+      "note": "The Heart of the Tempest takes the station. Singh begins an occupation that sparks resistance.",
+      "locator": "Persepolis Rising · The arrival of the Tempest",
+      "refs": [
+        7
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "medina-invasion",
+      "to": "tempest-conquers-sol",
+      "kind": "causal",
+      "label": "On to Sol",
+      "shortLabel": "On to Sol",
+      "books": [
+        "Persepolis Rising"
+      ],
+      "note": "Trejo defeats the combined fleet in Sol. The magnetic weapon leaves a strange void aboard the Tempest.",
+      "locator": "Persepolis Rising · The combined fleet’s last stand",
+      "refs": [
+        7
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "medina-invasion",
+      "to": "storm-captured",
+      "kind": "divergence",
+      "label": "Resistance",
+      "shortLabel": "Resistance",
+      "books": [
+        "Persepolis Rising"
+      ],
+      "note": "Clarissa dies saving Naomi while a boarding team captures the Gathering Storm. The resistance cannot recover Holden.",
+      "locator": "Persepolis Rising · Escape from Medina",
+      "refs": [
+        7
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "tempest-conquers-sol",
-      "to": "avasarala-dies-tecoma",
+      "to": "bobbie-destroys-tempest",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Entity retaliation",
-      "shortLabel": "Entity retaliation",
+      "label": "Flagship targeted",
+      "shortLabel": "Flagship targeted",
       "books": [
         "Persepolis Rising",
         "Tiamat's Wrath"
       ],
-      "note": "Duarte's tit-for-tat experiments provoke the Ring Entities into erasing Medina."
+      "note": "Alex distracts the flagship. Bobbie delivers the antimatter charge despite losing her shuttle and dies destroying the Tempest.",
+      "locator": "Tiamat's Wrath · The attack in the Jovian system",
+      "refs": [
+        7,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
-      "from": "avasarala-dies-tecoma",
-      "to": "bobbie-destroys-tempest",
+      "from": "amos-timothy",
+      "to": "laconia-raid-amos-reborn",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Resistance opens",
-      "shortLabel": "Resistance opens",
+      "label": "Repair drones",
+      "shortLabel": "Repair drones",
       "books": [
         "Tiamat's Wrath"
       ],
-      "note": "With Laconia cut off from Medina, Bobbie leads the lethal counterstrike on Tempest."
+      "note": "Naomi’s forces destroy the construction platforms. A remade Amos helps Holden and Teresa escape.",
+      "locator": "Tiamat's Wrath · The underground assault and extraction",
+      "refs": [
+        8
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "bobbie-destroys-tempest",
       "to": "laconia-raid-amos-reborn",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Shipyard strike",
-      "shortLabel": "Shipyard strike",
+      "label": "Fleet weakened",
+      "shortLabel": "Fleet weakened",
       "books": [
         "Tiamat's Wrath"
       ],
-      "note": "Breaking Tempest allows Naomi's Underground to storm Laconia and free Holden."
+      "note": "Naomi’s forces destroy the construction platforms. A remade Amos helps Holden and Teresa escape.",
+      "locator": "Tiamat's Wrath · The underground assault and extraction",
+      "refs": [
+        8
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "adro-diamond-duarte-hive",
+      "to": "duarte-hive",
+      "kind": "foreshadow",
+      "label": "Collective mind",
+      "shortLabel": "Collective mind",
+      "books": [
+        "Leviathan Falls"
+      ],
+      "note": "Duarte tries to join human minds to resist the entities. Strangers begin sharing one another’s experiences.",
+      "locator": "Leviathan Falls · The spreading mental connection",
+      "refs": [
+        9,
+        14
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "duarte-hive",
+      "to": "holden-injection",
+      "kind": "causal",
+      "label": "The station",
+      "shortLabel": "The station",
+      "books": [
+        "Leviathan Falls"
+      ],
+      "note": "Holden infects himself to regain contact with Miller and enter the station. Tanaka kills Duarte, ending the imposed connection.",
+      "locator": "Leviathan Falls · The confrontation with Duarte",
+      "refs": [
+        9,
+        14
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "holden-injection",
       "to": "ring-network-destroyed",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Final sacrifice",
-      "shortLabel": "Final sacrifice",
+      "label": "Network ends",
+      "shortLabel": "Network ends",
       "books": [
         "Leviathan Falls"
       ],
-      "note": "To stop Duarte's hive-mind and save humanity from the Entities, Holden breaks the Rings."
-    },
-    {
-      "from": "ring-network-destroyed",
-      "to": "sol-diaspora-isolation",
-      "kind": "divergence",
-      "certainty": "canonical",
-      "label": "1,000-yr split",
-      "shortLabel": "1,000-yr split",
-      "books": [
-        "Leviathan Falls"
+      "note": "Holden gives the ships time to leave and destroys the network. Humanity loses its instantaneous connections between systems.",
+      "locator": "Leviathan Falls · Holden’s final decision",
+      "refs": [
+        9,
+        14
       ],
-      "note": "Severing the gates scatters surviving colonies into a millennium of separate evolution."
-    },
-    {
-      "from": "laconia-raid-amos-reborn",
-      "to": "musafir-earth-epilogue",
-      "kind": "hibernation",
-      "certainty": "canonical",
-      "label": "1,000-yr immortal",
-      "shortLabel": "1,000-yr immortal",
-      "books": [
-        "Tiamat's Wrath",
-        "Leviathan Falls"
-      ],
-      "note": "Strange Dogs immortality keeps Amos alive on Earth until interstellar FTL arrives."
+      "certainty": "canonical"
     },
     {
       "from": "sol-diaspora-isolation",
-      "to": "musafir-earth-epilogue",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Human FTL return",
-      "shortLabel": "Human FTL return",
+      "to": "ring-network-destroyed",
+      "kind": "divergence",
+      "label": "Final departures",
+      "shortLabel": "Final departures",
       "books": [
         "Leviathan Falls"
       ],
-      "note": "Thirty-world federation ship Musafir reconnects Earth after a thousand years."
+      "note": "Holden gives the ships time to leave and destroys the network. Humanity loses its instantaneous connections between systems.",
+      "locator": "Leviathan Falls · Holden’s final decision",
+      "refs": [
+        9,
+        14
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "ring-network-destroyed",
+      "to": "musafir-earth-epilogue",
+      "kind": "foreshadow",
+      "label": "New transit",
+      "shortLabel": "New transit",
+      "books": [
+        "Leviathan Falls"
+      ],
+      "note": "Travelers from the Thirty Worlds reach Earth using a new form of travel. Amos meets them.",
+      "locator": "Leviathan Falls · Epilogue, The Linguist",
+      "refs": [
+        9,
+        14
+      ],
+      "certainty": "canonical"
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "Follow the nine novels from the Canterbury to the return of the Linguist. The historical sighting on Ring Station belongs to Abaddon’s Gate but predates human spaceflight.",
+    "uncertainty": "The years assigned to individual books in reconstructions are approximate. The chart keeps the nearly three-decade interval before Persepolis Rising and the thousand-year jump to the epilogue. It omits the television continuity.",
+    "refs": [
+      7,
+      9,
+      10,
+      12,
+      13,
+      14
+    ],
+    "travel": "The rings connect distant systems through a shared space. Ships lost above a transit threshold are missing, not travelers known to have arrived in another era."
+  }
 }

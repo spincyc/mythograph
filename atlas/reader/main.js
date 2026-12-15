@@ -42,6 +42,7 @@
         e.preventDefault();
         if (MR.dom.drawer.classList.contains("collapsed")) $("drawerToggle").click();
         else $("drawerClose").click();
+        target?.focus?.({ preventScroll: true });
         return;
       }
       if (e.key === " " && MR.routes.length) {
@@ -82,8 +83,15 @@
   function bindLifecycleObservers() {
     const observer = new ResizeObserver(() => {
       if (!MR.dom.main.hidden) {
+        // First observation after a search can arrive after the card has opened.
+        const card = !$("callout").hidden && MR.selectedDiagHit;
+        const top = $("visits").scrollTop;
         MR.updateViewMetrics();
         MR.fit(MR.focused, false);
+        if (card) {
+          MR.openDiagramCallout(card);
+          $("visits").scrollTop = top;
+        }
       }
     });
     observer.observe(MR.dom.view);

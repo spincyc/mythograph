@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "Historical Julian AD calendar",
+  "calendar": "Historical dates and the pilgrimage of 1348",
   "sources": [
     "https://en.wikipedia.org/wiki/Between_Two_Fires_(novel)",
     "https://en.wikipedia.org/wiki/Battle_of_Cr%C3%A9cy",
@@ -14,9 +14,16 @@
     "https://en.wikipedia.org/wiki/Guy_de_Chauliac",
     "https://www.supersummary.com/between-two-fires/summary/",
     "https://www.cambridge.org/core/journals/church-history/article/abs/changes-in-testamentary-practice-at-montpellier-on-the-eve-of-the-black-death/EA511CD1A9F34B6E4308C0F194F51224",
-    "https://www.larousse.fr/archives/histoire_de_france/page/946"
+    "https://www.larousse.fr/archives/histoire_de_france/page/946",
+    "https://www.supersummary.com/between-two-fires/part-1-summary/",
+    "https://www.supersummary.com/between-two-fires/part-2-summary/",
+    "https://www.supersummary.com/between-two-fires/part-3-summary/",
+    "https://www.supersummary.com/between-two-fires/part-4-summary/",
+    "https://www.supersummary.com/between-two-fires/part-5-epilogue-summary/",
+    "https://www.hachette.co.uk/titles/christopher-buehlman/between-two-fires/9781399638364/",
+    "https://us.macmillan.com/books/9781250439208/betweentwofires/"
   ],
-  "note": "Thomas and Delphine travel south through France in 1348. Separate tracks show Thomas’s earlier life, the historical plague and the novel’s supernatural conflict.",
+  "note": "The ruined city survives Thomas’s death and return. The barn scene recurs with one crucial change in what Delphine remembers.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -66,50 +73,32 @@
       {
         "t": 8,
         "segment": "btf-prequel",
-        "label": "1341",
+        "label": "1346",
         "major": true
-      },
-      {
-        "t": 88,
-        "segment": "btf-prequel",
-        "label": "Aug 1346",
-        "major": false
       },
       {
         "t": 108,
         "segment": "btf-early",
-        "label": "Winter 1347–48",
+        "label": "1347–48",
         "major": true
       },
       {
         "t": 208,
         "segment": "btf-summer",
-        "label": "Summer 1348",
+        "label": "1348 · I–II",
         "major": true
       },
       {
         "t": 308,
         "segment": "btf-autumn",
-        "label": "Early",
+        "label": "1348 · III",
         "major": true
-      },
-      {
-        "t": 388,
-        "segment": "btf-autumn",
-        "label": "Mid Autumn 1348",
-        "major": false
       },
       {
         "t": 408,
         "segment": "btf-avignon",
-        "label": "Late 1348",
+        "label": "IV–V & later",
         "major": true
-      },
-      {
-        "t": 488,
-        "segment": "btf-avignon",
-        "label": "1370s",
-        "major": false
       }
     ]
   },
@@ -117,7 +106,7 @@
     {
       "id": "btf-prequel",
       "label": "Before the Plague",
-      "dates": "1341–Aug 1346",
+      "dates": "1346",
       "t0": 0,
       "t1": 100,
       "segment": "btf-prequel",
@@ -125,8 +114,8 @@
     },
     {
       "id": "btf-early",
-      "label": "Hell's War Unleashed",
-      "dates": "Winter 1347–48 to spring 1348",
+      "label": "Plague & Prologue",
+      "dates": "1347–48",
       "t0": 100,
       "t1": 200,
       "segment": "btf-early",
@@ -135,7 +124,7 @@
     {
       "id": "btf-summer",
       "label": "Normandy to Paris",
-      "dates": "Summer 1348",
+      "dates": "1348 · I–II",
       "t0": 200,
       "t1": 300,
       "segment": "btf-summer",
@@ -143,8 +132,8 @@
     },
     {
       "id": "btf-autumn",
-      "label": "Burgundy & The Rhône",
-      "dates": "Early–Mid Autumn 1348",
+      "label": "The Road South",
+      "dates": "1348 · III",
       "t0": 300,
       "t1": 400,
       "segment": "btf-autumn",
@@ -153,7 +142,7 @@
     {
       "id": "btf-avignon",
       "label": "Avignon, Hell & After",
-      "dates": "Late 1348–1370s",
+      "dates": "IV–V & later",
       "t0": 400,
       "t1": 500,
       "segment": "btf-avignon",
@@ -186,489 +175,814 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Thomas's Disgrace & Brigandage",
+      "label": "Thomas among the brigands",
       "track": "btf-road",
-      "t0": 86,
-      "t1": 214,
-      "kind": "lifespan",
+      "t0": 84,
+      "t1": 206,
+      "kind": "exile",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Late 1346–Summer 1348 — After Crécy and excommunication, dispossessed knight Thomas de Givras roams northern France with Godefroy's brigands until rescuing Delphine."
+      "note": "From the loss of his land to the break with Godefroy."
     },
     {
       "id": "sp-2",
-      "label": "Great Mortality in France",
-      "track": "btf-history",
-      "t0": 110,
-      "t1": 486,
+      "label": "Matthieu’s journey",
+      "track": "btf-road",
+      "t0": 228,
+      "t1": 334,
+      "kind": "quest",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "The priest travels with Thomas and Delphine as far as the river."
+    },
+    {
+      "id": "sp-3",
+      "label": "The spearhead",
+      "track": "btf-cosmos",
+      "t0": 267,
+      "t1": 456,
       "kind": "era",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Winter 1347–48 to late 1348 · From Marseille the plague spreads inland through Provence and northwards into France."
-    },
-    {
-      "id": "sp-3",
-      "label": "Normandy to Avignon Pilgrimage",
-      "track": "btf-road",
-      "t0": 212,
-      "t1": 388,
-      "kind": "voyage",
-      "books": [
-        "Between Two Fires"
-      ],
-      "note": "Summer–Mid Autumn 1348 — Parts 1–3 road journey from a dead Norman village through Saint-Martin-le-Preux, Mantes, Paris, Auxerre, Chalon-sur-Saône, Lyon, and Orange to Avignon."
-    },
-    {
-      "id": "sp-4",
-      "label": "Second War in Heaven",
-      "track": "btf-cosmos",
-      "t0": 144,
-      "t1": 472,
-      "kind": "war",
-      "books": [
-        "Between Two Fires"
-      ],
-      "note": "Spring–Late Autumn 1348 — Lucifer and his fallen princes weaponize the Black Death to assault Heaven while God appears silent, culminating at the Palais des Papes."
+      "note": "The same relic that drives the statue back in Paris wounds Delphine in Avignon."
     }
   ],
   "events": [
     {
       "id": "btf-marriage",
-      "name": "Marriage at Arpentel",
-      "t": 16,
-      "segment": "btf-prequel",
-      "date": "1341",
+      "name": "Thomas and Marguerite",
+      "t": 15,
+      "date": "Before Crécy",
       "era": "btf-prequel",
-      "track": "btf-history",
+      "track": "btf-road",
       "kind": "milestone",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Recalled in flashback: Thomas de Givras marries Marguerite de Péronne and holds the estate of Arpentel in northern France."
+      "note": "Thomas recalls the home and marriage he lost. The epilogue brings him back to Marguerite as an old man.",
+      "locator": "Chapter 10 and epilogue · the lost household",
+      "refs": [
+        9,
+        12
+      ],
+      "segment": "btf-prequel",
+      "certainty": "inferred"
     },
     {
       "id": "btf-crecy",
-      "name": "Battle of Crécy",
-      "t": 54,
-      "segment": "btf-prequel",
-      "date": "Aug 26, 1346",
+      "name": "The battle of Crécy",
+      "t": 51,
+      "date": "26 August 1346",
       "era": "btf-prequel",
       "track": "btf-history",
       "kind": "battle",
-      "major": true,
       "books": [
         "Between Two Fires"
       ],
-      "note": "English longbowmen decimate French chivalry at Crécy-en-Ponthieu; Thomas fights beside squire André and veteran Guillaume and sustains a disfiguring scar."
+      "note": "An arrow wounds Thomas in the mouth. His lord, the Comte de Givras, dies beside him.",
+      "locator": "Chapter 10 · Thomas tells Matthieu",
+      "refs": [
+        1,
+        9
+      ],
+      "segment": "btf-prequel",
+      "major": true
     },
     {
       "id": "btf-disgrace",
-      "name": "Thomas Disgraced & Exiled",
-      "t": 86,
-      "segment": "btf-prequel",
-      "date": "Late 1346",
+      "name": "News from André",
+      "t": 84,
+      "date": "Weeks after Crécy",
       "era": "btf-prequel",
       "track": "btf-road",
-      "kind": "divergence",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Disgraced and excommunicated after Crécy, Thomas loses Arpentel and Marguerite to rival Chrétien, Comte d'Évreux, sinking into outlaw brigandage."
+      "note": "While Thomas recovers, André brings news that d’Évreux has taken his estate. Thomas joins Godefroy’s band.",
+      "locator": "Chapter 10 · the squire’s report",
+      "refs": [
+        9
+      ],
+      "segment": "btf-prequel"
     },
     {
       "id": "btf-black-death",
-      "name": "Plague Reaches Marseille",
+      "name": "Plague reaches Marseille",
       "t": 118,
-      "segment": "btf-early",
       "date": "By January 1348",
       "era": "btf-early",
       "track": "btf-history",
-      "kind": "apocalypse",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Accounts differ on the first cases in Marseille. Larousse gives November 1347 and Kathryn Reyerson gives January 1348. The spring brings further spread inland.",
+      "note": "Larousse places the outbreak in November 1347. Kathryn Reyerson puts plague in Marseille by January 1348. Both precede the journey through plague-stricken Normandy.",
+      "locator": "Historical context · Provence",
       "refs": [
         6,
         7
-      ]
+      ],
+      "segment": "btf-early",
+      "major": true
     },
     {
       "id": "btf-council-hell",
-      "name": "Council in Hell",
-      "t": 150,
-      "segment": "btf-early",
-      "date": "Spring 1348",
+      "name": "The fallen angels act",
+      "t": 164,
+      "date": "Prologue · no human date",
       "era": "btf-early",
       "track": "btf-cosmos",
-      "kind": "revelation",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Prologue: Sensing God's withdrawal, broken-backed Lucifer rallies Baal-Zebuth, Bel-phegor, Ra'um, and Azazel to unleash plague and begin a Second War in Heaven."
-    },
-    {
-      "id": "btf-pope-usurped",
-      "name": "Baal-Zebuth Usurps Pope",
-      "t": 184,
-      "segment": "btf-early",
-      "date": "Spring 1348",
-      "era": "btf-early",
-      "track": "btf-cosmos",
-      "kind": "apocalypse",
-      "major": true,
-      "books": [
-        "Between Two Fires"
+      "note": "The fallen angels interpret God’s silence as their chance to attack. Their account belongs to the novel’s supernatural frame.",
+      "locator": "Prologue · famine, war and plague",
+      "refs": [
+        8,
+        13
       ],
-      "note": "To sever Christendom from grace, Baal-Zebuth slays Pope Clement VI inside the Palais des Papes and wears his flesh as a demonic antipope."
+      "segment": "btf-early",
+      "certainty": "inferred"
     },
     {
       "id": "btf-normandy-rescue",
-      "name": "Barn Rescue in Normandy",
-      "t": 212,
-      "segment": "btf-summer",
-      "date": "Early Summer 1348",
+      "name": "A girl in the barn",
+      "t": 206,
+      "date": "1348 · Normandy",
       "era": "btf-summer",
       "track": "btf-road",
-      "kind": "convergence",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Part 1 (Ch. 1–2): In a ruined Norman barn, orphaned Delphine seeks help burying her plague-dead father; Thomas slaughters Godefroy's brigands to protect her, sparing young Jacquot."
+      "note": "Delphine finds the band eating her donkey. Thomas turns against his companions to protect her and spares Jacquot at her request.",
+      "locator": "Chapter 1 · Parsnip",
+      "refs": [
+        8,
+        14
+      ],
+      "segment": "btf-summer",
+      "major": true
+    },
+    {
+      "id": "btf-grave",
+      "name": "First burial",
+      "t": 214,
+      "date": "Next morning",
+      "era": "btf-summer",
+      "track": "btf-road",
+      "kind": "milestone",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "Thomas orders Jacquot to bury Delphine’s father. The request for burial returns in the final chapter.",
+      "locator": "Chapter 2 · the broken cross",
+      "refs": [
+        8
+      ],
+      "segment": "btf-summer"
+    },
+    {
+      "id": "btf-commission",
+      "name": "Paris, then Avignon",
+      "t": 221,
+      "date": "On the road",
+      "era": "btf-summer",
+      "track": "btf-cosmos",
+      "kind": "milestone",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "Delphine names the two cities before she can tell Thomas why they must go there.",
+      "locator": "Chapter 3 · the looted church",
+      "refs": [
+        8
+      ],
+      "segment": "btf-summer"
     },
     {
       "id": "btf-matthieu-joins",
-      "name": "Father Matthieu Joins Trio",
-      "t": 231,
-      "segment": "btf-summer",
-      "date": "Summer 1348",
+      "name": "Matthieu offers wine",
+      "t": 228,
+      "date": "Saint-Martin",
       "era": "btf-summer",
       "track": "btf-road",
-      "kind": "convergence",
+      "kind": "milestone",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Part 1 (Ch. 3–7): Wine-soaked priest Father Matthieu Hanicotte joins Thomas and Delphine after the Murk River monster attack and the Virgin of the White Rock miracle."
+      "note": "The priest describes the creature in the river and tells Thomas about his brother in Avignon.",
+      "locator": "Chapter 4 · the monastery",
+      "refs": [
+        8
+      ],
+      "segment": "btf-summer"
+    },
+    {
+      "id": "btf-river",
+      "name": "The river creature",
+      "t": 236,
+      "date": "Next morning",
+      "era": "btf-summer",
+      "track": "btf-road",
+      "kind": "battle",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "Delphine’s blood stains Thomas’s blade before he confronts the creature at the water’s edge.",
+      "locator": "Chapter 5 · the thing in the murk",
+      "refs": [
+        8
+      ],
+      "segment": "btf-summer"
+    },
+    {
+      "id": "btf-shrine",
+      "name": "A broken hand heals",
+      "t": 243,
+      "date": "After the fight",
+      "era": "btf-summer",
+      "track": "btf-cosmos",
+      "kind": "milestone",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "Thomas falls ill with plague. Delphine applies a fragment of a shattered shrine to his forehead and he recovers.",
+      "locator": "Chapters 6–7 · Song-of-Angels",
+      "refs": [
+        8
+      ],
+      "segment": "btf-summer"
     },
     {
       "id": "btf-belphegor-castle",
-      "name": "Bel-phegor's Night Castle",
-      "t": 250,
-      "segment": "btf-summer",
-      "date": "Summer 1348",
+      "name": "The night tournament",
+      "t": 251,
+      "date": "Before Paris",
       "era": "btf-summer",
       "track": "btf-cosmos",
-      "kind": "battle",
+      "kind": "milestone",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Part 1 (Ch. 8): Demon prince Bel-phegor lures Thomas and Matthieu into a phantom tourney castle near Mantes before they break free toward Paris."
+      "note": "Thomas recognizes a drowned man among his opponents. At daybreak the castle gives way to a field.",
+      "locator": "Chapter 8 · the feast",
+      "refs": [
+        8
+      ],
+      "segment": "btf-summer"
+    },
+    {
+      "id": "btf-paris",
+      "name": "A story told in Paris",
+      "t": 258,
+      "date": "Paris · first evening",
+      "era": "btf-summer",
+      "track": "btf-road",
+      "kind": "milestone",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "At Matthieu’s request Thomas describes Crécy. The reader now learns why he became a brigand.",
+      "locator": "Chapters 9–10 · Jehan’s household",
+      "refs": [
+        9
+      ],
+      "segment": "btf-summer"
+    },
+    {
+      "id": "btf-spear",
+      "name": "The spearhead",
+      "t": 267,
+      "date": "Paris · market",
+      "era": "btf-summer",
+      "track": "btf-road",
+      "kind": "discovery",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "The travelers meet a seller of relics. Delphine acquires the spearhead associated with the Crucifixion.",
+      "locator": "Chapter 11 · rue Mont-Fetard",
+      "refs": [
+        9,
+        0
+      ],
+      "segment": "btf-summer",
+      "major": true
     },
     {
       "id": "btf-paris-statues",
-      "name": "Siege of Paris Statues",
-      "t": 272,
-      "segment": "btf-summer",
-      "date": "Late Summer 1348",
-      "era": "btf-summer",
-      "track": "btf-road",
-      "kind": "battle",
-      "major": true,
-      "books": [
-        "Between Two Fires"
-      ],
-      "note": "Part 2 (Ch. 9–15): Sheltered by sculptor Jehan and Annette, Delphine acquires the Holy Spear relic at Rue Mont-Fetard before animated stone saints and gargoyles hunt them out of Paris."
-    },
-    {
-      "id": "btf-sens-auxerre",
-      "name": "Auxerre Flagellants & Sky",
-      "t": 290,
-      "segment": "btf-summer",
-      "date": "Late Summer 1348",
+      "name": "A knock after dark",
+      "t": 277,
+      "date": "Paris · night",
       "era": "btf-summer",
       "track": "btf-cosmos",
-      "kind": "battle",
+      "kind": "milestone",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Part 2 (Ch. 16–19): Passing Sens and Auxerre, the trio escapes Ra'um's (Rutger the Fair's) fanatical flagellants as Archangel Michael clashes with fallen angels overhead."
+      "note": "Thomas opens the door to a crying infant. A stone Virgin kills their hosts before Matthieu drives it back with the relic.",
+      "locator": "Chapter 12 · the locked door",
+      "refs": [
+        9
+      ],
+      "segment": "btf-summer"
+    },
+    {
+      "id": "btf-confession",
+      "name": "Matthieu confides",
+      "t": 286,
+      "date": "After Paris",
+      "era": "btf-summer",
+      "track": "btf-road",
+      "kind": "milestone",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "The priest fears his parishioners stopped coming to confession because of him. Delphine assures him of her love.",
+      "locator": "Chapter 15 · the barn",
+      "refs": [
+        9
+      ],
+      "segment": "btf-summer"
+    },
+    {
+      "id": "btf-maple",
+      "name": "The stump sprouts",
+      "t": 294,
+      "date": "Next day",
+      "era": "btf-summer",
+      "track": "btf-cosmos",
+      "kind": "milestone",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "The three move on without seeing the tree that has grown where Delphine rested.",
+      "locator": "Chapter 16 · the maple tree",
+      "refs": [
+        9
+      ],
+      "segment": "btf-summer"
     },
     {
       "id": "btf-burgundy-road",
-      "name": "Burgundy Inn & Rinaldo",
-      "t": 314,
-      "segment": "btf-autumn",
-      "date": "Early Autumn 1348",
+      "name": "Rinaldo turns aside",
+      "t": 307,
+      "date": "Before the river journey",
       "era": "btf-autumn",
       "track": "btf-road",
       "kind": "milestone",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Part 3 (Ch. 20–23): South through Burgundy and Chalon-sur-Saône, they warn Tuscan merchant Rinaldo Carbonelli back from danger and cross paths with Thomas's Crécy comrade Guillaume."
+      "note": "Delphine warns Rinaldo against joining them on the river. His reunion with his wife is told in advance.",
+      "locator": "Chapter 21 · the Tuscan traveler",
+      "refs": [
+        10
+      ],
+      "segment": "btf-autumn"
+    },
+    {
+      "id": "btf-raft",
+      "name": "A dam of bodies",
+      "t": 321,
+      "date": "On the river",
+      "era": "btf-autumn",
+      "track": "btf-road",
+      "kind": "milestone",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "The raft encounters a mass of corpses. Matthieu lifts Delphine above the attacking creatures.",
+      "locator": "Chapters 22–23 · island of the dead",
+      "refs": [
+        10,
+        5
+      ],
+      "segment": "btf-autumn"
     },
     {
       "id": "btf-rhone-matthieu",
-      "name": "Death of Father Matthieu",
-      "t": 337,
-      "segment": "btf-autumn",
-      "date": "Autumn 1348",
+      "name": "Matthieu dies",
+      "t": 334,
+      "date": "After the attack",
       "era": "btf-autumn",
       "track": "btf-road",
       "kind": "death",
-      "major": true,
       "books": [
         "Between Two Fires"
       ],
-      "note": "Part 3 (Ch. 24–25): Beyond Lyon and Vienne, the river demon drags Father Matthieu Hanicotte to a martyr's death in the Rhône after Sister Broom's terror."
+      "note": "Matthieu asks Thomas to find Robert in Avignon. Delphine cannot bring the priest back.",
+      "locator": "Chapter 24 · the cottage",
+      "refs": [
+        10,
+        0
+      ],
+      "segment": "btf-autumn",
+      "major": true
+    },
+    {
+      "id": "btf-scarecrow",
+      "name": "Sister Broom",
+      "t": 345,
+      "date": "The night apart",
+      "era": "btf-autumn",
+      "track": "btf-cosmos",
+      "kind": "milestone",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "Delphine leaves to protect Thomas. In the morning she finds a scarecrow beneath her tree.",
+      "locator": "Chapter 25 · the abandoned convent",
+      "refs": [
+        10
+      ],
+      "segment": "btf-autumn"
+    },
+    {
+      "id": "btf-oath",
+      "name": "A promise tested",
+      "t": 355,
+      "date": "While seeking Delphine",
+      "era": "btf-autumn",
+      "track": "btf-road",
+      "kind": "milestone",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "Pressed to kill the English routiers, Thomas draws his sword but hears Delphine’s voice and walks out.",
+      "locator": "Chapters 26–27 · the routiers",
+      "refs": [
+        10
+      ],
+      "segment": "btf-autumn"
     },
     {
       "id": "btf-routiers-duel",
-      "name": "Duel with Comte d'Évreux",
-      "t": 362,
-      "segment": "btf-autumn",
-      "date": "Autumn 1348",
+      "name": "Revenge interrupted",
+      "t": 370,
+      "date": "Next morning",
       "era": "btf-autumn",
       "track": "btf-road",
       "kind": "battle",
-      "major": true,
       "books": [
         "Between Two Fires"
       ],
-      "note": "Part 3 (Ch. 26–29): Surviving English routiers near Valence, Thomas reunites with squire André, slays Chrétien d'Évreux in an affair of honor, and assumes his noble disguise."
+      "note": "Thomas challenges Chrétien d’Évreux. The English routiers intervene and the count dies.",
+      "locator": "Chapter 28 · the challenge",
+      "refs": [
+        10,
+        5
+      ],
+      "segment": "btf-autumn"
+    },
+    {
+      "id": "btf-disguise",
+      "name": "The count’s face",
+      "t": 387,
+      "date": "Before Avignon",
+      "era": "btf-autumn",
+      "track": "btf-cosmos",
+      "kind": "milestone",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "Delphine recovers an invitation and insists on forgiveness for Marguerite. Thomas can now pass for the dead count.",
+      "locator": "Chapter 29 · the river baptism",
+      "refs": [
+        10,
+        5
+      ],
+      "segment": "btf-autumn",
+      "major": true
     },
     {
       "id": "btf-avignon-entry",
-      "name": "Entering Papal Avignon",
-      "t": 386,
-      "segment": "btf-autumn",
-      "date": "Mid Autumn 1348",
-      "era": "btf-autumn",
-      "track": "btf-history",
-      "kind": "convergence",
-      "books": [
-        "Between Two Fires"
-      ],
-      "note": "Part 4 (Ch. 30–33): Passing Orange under d'Évreux's colors, Thomas and Delphine enter quarantine-ringed Avignon and seek Matthieu's brother Robert in Cardinal Cyriac's household."
-    },
-    {
-      "id": "btf-betrayal-cyriac",
-      "name": "Betrayal & Papal Dungeons",
-      "t": 412,
-      "segment": "btf-avignon",
-      "date": "Late Autumn 1348",
+      "name": "Finding Robert",
+      "t": 404,
+      "date": "Avignon",
       "era": "btf-avignon",
       "track": "btf-road",
-      "kind": "divergence",
-      "books": [
-        "Between Two Fires"
-      ],
-      "note": "Part 4 (Ch. 34): Robert Hanicotte turns Delphine over to demonic Cardinal Cyriac inside the Palais des Papes; Thomas's leg is shattered and he is flung into the Papal Dungeons."
-    },
-    {
-      "id": "btf-chauliac-rescue",
-      "name": "Guy de Chauliac's Rescue",
-      "t": 428,
-      "segment": "btf-avignon",
-      "date": "Late Autumn 1348",
-      "era": "btf-avignon",
-      "track": "btf-history",
       "kind": "milestone",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Part 4 (Ch. 35–36): Historical surgeon Guy de Chauliac and apprentice Tristan treat Thomas and help him escape toward the Franciscan monastery to reclaim Delphine."
+      "note": "Thomas and Delphine approach the cardinal’s household in disguise. Robert can help them reach the pope.",
+      "locator": "Chapter 30 · the priest’s brother",
+      "refs": [
+        11,
+        0
+      ],
+      "segment": "btf-avignon"
     },
     {
-      "id": "btf-clement-risen",
-      "name": "Clement VI Resurrected",
-      "t": 444,
-      "segment": "btf-avignon",
-      "date": "Late Autumn 1348",
+      "id": "btf-pope-usurped",
+      "name": "A false pope",
+      "t": 413,
+      "date": "Avignon · disclosure",
       "era": "btf-avignon",
       "track": "btf-cosmos",
       "kind": "revelation",
-      "major": true,
       "books": [
         "Between Two Fires"
       ],
-      "note": "Part 5 (Ch. 37–38): Revealed as a pure vessel of divine grace, Delphine resurrects the slain true Pope Clement VI as Hell's legions converge on the Grand Tinel."
-    },
-    {
-      "id": "btf-battle-avignon",
-      "name": "Battle of Palais des Papes",
-      "t": 460,
-      "segment": "btf-avignon",
-      "date": "Late Autumn 1348",
-      "era": "btf-avignon",
-      "track": "btf-cosmos",
-      "kind": "battle",
-      "major": true,
-      "books": [
-        "Between Two Fires"
+      "note": "Delphine identifies an impostor. This dates the warning, leaving the earlier substitution open.",
+      "locator": "Part Four · Delphine’s warning",
+      "refs": [
+        5,
+        0
       ],
-      "note": "Part 5 (Ch. 39–40): Archangel Michael descends as Thomas, redeemed Robert, and returned Jacquot fight Baal-Zebuth, Bel-phegor, and Lucifer; Thomas and Delphine die defeating Hell's coup."
+      "segment": "btf-avignon"
     },
     {
-      "id": "btf-harrowing-hell",
-      "name": "Thomas Dragged to Hell",
-      "t": 474,
-      "segment": "btf-avignon",
-      "date": "Late Autumn 1348",
-      "era": "btf-avignon",
-      "track": "btf-cosmos",
-      "kind": "jump",
-      "major": true,
-      "books": [
-        "Between Two Fires"
-      ],
-      "note": "Part 5 (Ch. 40–41): Thomas's damned soul plunges into the Pit of Hell for torment until Delphine's luminous grace reaches downward to pull him back to mortal life."
-    },
-    {
-      "id": "btf-normandy-reborn",
-      "name": "Restoration in Normandy",
-      "t": 485,
-      "segment": "btf-avignon",
-      "date": "Late 1348",
-      "era": "btf-avignon",
-      "track": "btf-road",
-      "kind": "convergence",
-      "major": true,
-      "books": [
-        "Between Two Fires"
-      ],
-      "note": "With Heaven's victory assured, Delphine awakens unharmed and without memory of the horrors on her Norman farm; resurrected Thomas stays to raise her in quiet penance."
-    },
-    {
-      "id": "btf-three-taps",
-      "name": "Three Taps at Arpentel",
-      "t": 495,
-      "segment": "btf-avignon",
-      "date": "Decades After 1348",
+      "id": "btf-betrayal-cyriac",
+      "name": "Robert informs",
+      "t": 422,
+      "date": "After the warning",
       "era": "btf-avignon",
       "track": "btf-road",
       "kind": "milestone",
-      "major": true,
       "books": [
         "Between Two Fires"
       ],
-      "note": "Epilogue: Decades later, an aged friar visits blind Marguerite de Péronne at Arpentel and gives three silent taps on her hand—a wordless sign of peace and forgiveness."
+      "note": "Robert warns the false pope and guards take Thomas. Delphine escapes.",
+      "locator": "Part Four · Thomas arrested",
+      "refs": [
+        5,
+        0
+      ],
+      "segment": "btf-avignon"
+    },
+    {
+      "id": "btf-prison",
+      "name": "Delphine frees Thomas",
+      "t": 430,
+      "date": "Before the feast",
+      "era": "btf-avignon",
+      "track": "btf-road",
+      "kind": "milestone",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "Delphine rescues Thomas and restores his own appearance.",
+      "locator": "Part Four · escape",
+      "refs": [
+        5
+      ],
+      "segment": "btf-avignon"
+    },
+    {
+      "id": "btf-clement-risen",
+      "name": "The true Clement rises",
+      "t": 439,
+      "date": "The following day",
+      "era": "btf-avignon",
+      "track": "btf-cosmos",
+      "kind": "milestone",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "Delphine revives Clement VI. He can confront the double occupying his place.",
+      "locator": "Part Four · finding the pope",
+      "refs": [
+        5,
+        0
+      ],
+      "segment": "btf-avignon"
+    },
+    {
+      "id": "btf-unmask",
+      "name": "Thomas falls at the feast",
+      "t": 448,
+      "date": "Avignon · feast",
+      "era": "btf-avignon",
+      "track": "btf-road",
+      "kind": "death",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "Jacquot recognizes the man he has shot. Thomas exposes Baal-Zebuth before the lion-knight kills him.",
+      "locator": "Chapter 39 · the unmasking",
+      "refs": [
+        12
+      ],
+      "segment": "btf-avignon",
+      "major": true
+    },
+    {
+      "id": "btf-battle-avignon",
+      "name": "The heavenly host",
+      "t": 456,
+      "date": "At Thomas’s death",
+      "era": "btf-avignon",
+      "track": "btf-cosmos",
+      "kind": "battle",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "Delphine dies shielding Clement. Angels emerge from her body while Robert is trapped beneath falling stone.",
+      "locator": "Chapters 39–40 · the spear",
+      "refs": [
+        12
+      ],
+      "segment": "btf-avignon"
+    },
+    {
+      "id": "btf-harrowing-hell",
+      "name": "The harrowing",
+      "t": 464,
+      "date": "After death · unmeasured",
+      "era": "btf-avignon",
+      "track": "btf-cosmos",
+      "kind": "revelation",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "Delphine comes for Thomas in Hell. She tells him that the girl he will meet again will not remember their journey.",
+      "locator": "Chapters 41–42 · judgment and rescue",
+      "refs": [
+        12,
+        0
+      ],
+      "segment": "btf-avignon",
+      "major": true,
+      "certainty": "inferred"
+    },
+    {
+      "id": "btf-awakening",
+      "name": "Alive in Avignon",
+      "t": 472,
+      "date": "October’s end and November",
+      "era": "btf-avignon",
+      "track": "btf-road",
+      "kind": "milestone",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "Thomas falls alive from a cart of corpses. The city still bears the damage, which survivors attribute to an earthquake.",
+      "locator": "Chapter 43 · the cart",
+      "refs": [
+        12
+      ],
+      "segment": "btf-avignon"
+    },
+    {
+      "id": "btf-normandy-reborn",
+      "name": "The barn again",
+      "t": 482,
+      "date": "After Avignon",
+      "era": "btf-avignon",
+      "track": "btf-road",
+      "kind": "milestone",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "Delphine wakes to find her father’s bones and Parsnip alive. This time the men are laborers. Thomas already knows her name.",
+      "locator": "Chapter 43 · the farm",
+      "refs": [
+        12,
+        0
+      ],
+      "segment": "btf-avignon"
+    },
+    {
+      "id": "btf-three-taps",
+      "name": "Three answering taps",
+      "t": 494,
+      "date": "Years later",
+      "era": "btf-avignon",
+      "track": "btf-road",
+      "kind": "milestone",
+      "books": [
+        "Between Two Fires"
+      ],
+      "note": "An elderly friar answers Marguerite’s three taps with his bowl, then goes to visit his adopted daughter, now a nun.",
+      "locator": "Epilogue · Marguerite’s ring",
+      "refs": [
+        12,
+        0
+      ],
+      "segment": "btf-avignon",
+      "major": true
     }
   ],
   "links": [
     {
-      "from": "btf-crecy",
-      "to": "btf-disgrace",
-      "kind": "causal",
+      "from": "btf-paris",
+      "to": "btf-crecy",
+      "kind": "retrograde",
       "certainty": "canonical",
-      "label": "Lands seized",
-      "shortLabel": "Lands seized",
+      "label": "Thomas recalls",
+      "shortLabel": "Thomas recalls",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Defeat and disgrace at Crécy strip Thomas of Arpentel and Marguerite."
+      "note": "The narration returns to the battlefield as Thomas tells his story.",
+      "locator": "Chapter 10 · Thomas tells Matthieu",
+      "refs": [
+        9
+      ]
     },
     {
-      "from": "btf-council-hell",
-      "to": "btf-pope-usurped",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Papal coup",
-      "shortLabel": "Papal coup",
-      "books": [
-        "Between Two Fires"
-      ],
-      "note": "Baal-Zebuth executes Hell's plan by murdering and replacing Pope Clement VI."
-    },
-    {
-      "from": "btf-disgrace",
-      "to": "btf-routiers-duel",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Blood feud ends",
-      "shortLabel": "Blood feud ends",
-      "books": [
-        "Between Two Fires"
-      ],
-      "note": "Thomas settles his 1346 feud with Chrétien d'Évreux and takes his disguise."
-    },
-    {
-      "from": "btf-normandy-rescue",
-      "to": "btf-battle-avignon",
+      "from": "btf-belphegor-castle",
+      "to": "btf-unmask",
       "kind": "foreshadow",
       "certainty": "canonical",
-      "label": "Jacquot returns",
-      "shortLabel": "Jacquot returns",
+      "label": "Lion-knight",
+      "shortLabel": "Lion-knight",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Brigand boy Jacquot spared in Ch. 1 returns as a redeemed fighter at Avignon."
+      "note": "The opponent at the feast recalls the tournament.",
+      "locator": "Chapter 39 · the unmasking",
+      "refs": [
+        8,
+        12
+      ]
     },
     {
-      "from": "btf-routiers-duel",
+      "from": "btf-rhone-matthieu",
       "to": "btf-avignon-entry",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Évreux disguise",
-      "shortLabel": "Évreux disguise",
+      "label": "Find Robert",
+      "shortLabel": "Find Robert",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Wearing d'Évreux's garments lets Thomas and Delphine pass Avignon's plague gates."
+      "note": "The dying priest gives Thomas a name to ask for.",
+      "locator": "Chapter 30 · the priest’s brother",
+      "refs": [
+        10,
+        11
+      ]
     },
     {
-      "from": "btf-betrayal-cyriac",
-      "to": "btf-chauliac-rescue",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Dungeon escape",
-      "shortLabel": "Dungeon escape",
-      "books": [
-        "Between Two Fires"
-      ],
-      "note": "Guy de Chauliac and Tristan free broken-legged Thomas from the Papal Dungeons."
-    },
-    {
-      "from": "btf-battle-avignon",
+      "from": "btf-unmask",
       "to": "btf-harrowing-hell",
-      "kind": "causal",
+      "kind": "world-hop",
       "certainty": "canonical",
-      "label": "Soul dragged down",
-      "shortLabel": "Soul dragged down",
+      "label": "Thomas’s soul",
+      "shortLabel": "Thomas’s soul",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Slain protecting Delphine, excommunicated Thomas falls into the Pit of Hell."
+      "note": "The account of Thomas’s judgment follows the battle in the telling.",
+      "locator": "Chapters 41–42 · judgment and rescue",
+      "refs": [
+        12
+      ]
     },
     {
       "from": "btf-harrowing-hell",
-      "to": "btf-normandy-reborn",
-      "kind": "convergence",
+      "to": "btf-awakening",
+      "kind": "world-hop",
       "certainty": "canonical",
-      "label": "Grace rescues",
-      "shortLabel": "Grace rescues",
+      "label": "Return to life",
+      "shortLabel": "Return to life",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Delphine's intercession lifts Thomas out of Hell back to Normandy."
+      "note": "Thomas wakes among the bodies in Avignon.",
+      "locator": "Chapter 43 · the cart",
+      "refs": [
+        12
+      ]
     },
     {
-      "from": "btf-marriage",
-      "to": "btf-three-taps",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Final peace",
-      "shortLabel": "Final peace",
+      "from": "btf-grave",
+      "to": "btf-normandy-reborn",
+      "kind": "foreshadow",
+      "certainty": "disputed",
+      "label": "The burial repeated",
+      "shortLabel": "The burial repeated",
       "books": [
         "Between Two Fires"
       ],
-      "note": "Decades after their 1341 marriage, Thomas offers blind Marguerite three silent taps."
+      "note": "The same request receives a different answer. Whether the earlier death and burial have been undone is left open.",
+      "locator": "Chapter 43 · the farm",
+      "refs": [
+        8,
+        12
+      ]
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "Thomas tells the story of Crécy in Paris. The chart puts his memories in 1346, then follows the road in chapter order. Historical dates belong to France, while the prologue and interludes tell a separate war in Heaven.",
+    "uncertainty": "The prologue supplies no earthly day for the fallen angels’ decision. Its position before the barn marks the order of telling. Chapter 43 returns to October and November without measuring Thomas’s experience of Hell.",
+    "refs": [
+      6,
+      7,
+      8,
+      9,
+      12,
+      13
+    ],
+    "travel": "Follow the second barn scene back to the first. The narrative repeats an encounter, but the state of the farm and Thomas’s memories do not establish a rewind."
+  }
 }

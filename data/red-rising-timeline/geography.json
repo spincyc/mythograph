@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "Post-Conquering Era",
+  "calendar": "The fall of Octavia and the Solar War",
   "sources": [
     "https://en.wikipedia.org/wiki/Red_Rising",
     "https://en.wikipedia.org/wiki/Golden_Son",
@@ -14,9 +14,24 @@
     "https://en.wikipedia.org/wiki/Dark_Age_(Brown_novel)",
     "https://en.wikipedia.org/wiki/Light_Bringer_(novel)",
     "https://red-rising.fandom.com/wiki/Timeline",
-    "https://manatoastmedia.com/light-bringer-recap/"
+    "https://manatoastmedia.com/light-bringer-recap/",
+    "https://www.penguinrandomhouse.com/the-read-down/pierce-brown-books/",
+    "https://manatoastmedia.com/morning-star-recap/",
+    "https://manatoastmedia.com/iron-gold-recap/",
+    "https://manatoastmedia.com/dark-age-recap/",
+    "https://redrisingwiki.com/wiki/cassius/",
+    "https://red-rising.fandom.com/wiki/The_Society",
+    "https://redrisingwiki.com/wiki/dark-revolt/",
+    "https://manatoastmedia.com/golden-son-recap/",
+    "https://red-rising.fandom.com/wiki/First_Moon_Lord_Rebellion",
+    "https://manatoastmedia.com/red-rising-recap/",
+    "https://www.penguinrandomhouse.com/series/RRT/red-rising-series/",
+    "https://www.penguinrandomhouse.com/books/221584/morning-star-by-pierce-brown/9780345539861/",
+    "https://redrisingwiki.com/wiki/iron-gold/",
+    "https://www.penguinrandomhouse.com/books/545689/light-bringer-by-pierce-brown/9780425285992/",
+    "https://redrisingwiki.com/wiki/light-bringer/"
   ],
-  "note": "After Darrow's solo trilogy ascent (736–743 PCE) and a ten-year Solar War skip, Iron Gold, Dark Age, and Light Bringer braid simultaneous multi-POV theaters across Mars, Luna, Mercury, the Rim, and the Obsidian Volk in tightly synchronized 753–755 PCE campaigns.",
+  "note": "Read the first trilogy through Darrow’s experience. Iron Gold resumes a decade after Octavia’s fall. From then on the narrators occupy separate fronts, and the sequence follows shared events and the arrival of news.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -66,62 +81,92 @@
       {
         "t": 8,
         "segment": "conquering-society",
-        "label": "0",
+        "label": "Conquering",
         "major": true
       },
       {
-        "t": 88,
+        "t": 52,
         "segment": "conquering-society",
-        "label": "735 PCE",
-        "major": false
+        "label": "Revolt",
+        "major": true
       },
       {
-        "t": 108,
+        "t": 86,
+        "segment": "conquering-society",
+        "label": "Rhea",
+        "major": true
+      },
+      {
+        "t": 109,
         "segment": "institute-rising",
-        "label": "736",
+        "label": "Lykos",
         "major": true
       },
       {
-        "t": 188,
+        "t": 145,
         "segment": "institute-rising",
-        "label": "743 PCE",
-        "major": false
+        "label": "Gala",
+        "major": true
       },
       {
-        "t": 208,
+        "t": 176,
+        "segment": "institute-rising",
+        "label": "Phobos",
+        "major": true
+      },
+      {
+        "t": 195,
+        "segment": "institute-rising",
+        "label": "Luna",
+        "major": true
+      },
+      {
+        "t": 245,
         "segment": "solar-war-decade",
-        "label": "743",
+        "label": "Solar War",
         "major": true
       },
       {
-        "t": 288,
+        "t": 286,
         "segment": "solar-war-decade",
-        "label": "753 PCE",
-        "major": false
-      },
-      {
-        "t": 308,
-        "segment": "iron-gold-dark-age",
-        "label": "Sep 753",
+        "label": "Mercury",
         "major": true
       },
       {
-        "t": 388,
+        "t": 322,
         "segment": "iron-gold-dark-age",
-        "label": "Mar 754 PCE",
-        "major": false
-      },
-      {
-        "t": 408,
-        "segment": "light-bringer-odyssey",
-        "label": "Oct 754",
+        "label": "Io",
         "major": true
       },
       {
-        "t": 488,
+        "t": 359,
+        "segment": "iron-gold-dark-age",
+        "label": "Coup",
+        "major": true
+      },
+      {
+        "t": 392,
+        "segment": "iron-gold-dark-age",
+        "label": "Retreat",
+        "major": true
+      },
+      {
+        "t": 425,
         "segment": "light-bringer-odyssey",
-        "label": "Mar 755 PCE",
-        "major": false
+        "label": "Phobos",
+        "major": true
+      },
+      {
+        "t": 465,
+        "segment": "light-bringer-odyssey",
+        "label": "Europa",
+        "major": true
+      },
+      {
+        "t": 495,
+        "segment": "light-bringer-odyssey",
+        "label": "The Rim",
+        "major": true
       }
     ]
   },
@@ -129,7 +174,7 @@
     {
       "id": "conquering-society",
       "label": "Conquering & Society",
-      "dates": "0 – 735 PCE",
+      "dates": "Society history",
       "t0": 0,
       "t1": 100,
       "segment": "conquering-society",
@@ -138,7 +183,7 @@
     {
       "id": "institute-rising",
       "label": "The Rising Trilogy",
-      "dates": "736 – 743 PCE",
+      "dates": "Darrow’s rebellion",
       "t0": 100,
       "t1": 200,
       "segment": "institute-rising",
@@ -147,7 +192,7 @@
     {
       "id": "solar-war-decade",
       "label": "Ten-Year Solar War",
-      "dates": "743 – 753 PCE",
+      "dates": "Ten years",
       "t0": 200,
       "t1": 300,
       "segment": "solar-war-decade",
@@ -156,7 +201,7 @@
     {
       "id": "iron-gold-dark-age",
       "label": "Iron Gold & Dark Age",
-      "dates": "Sep 753 – Mar 754 PCE",
+      "dates": "Several fronts",
       "t0": 300,
       "t1": 400,
       "segment": "iron-gold-dark-age",
@@ -165,7 +210,7 @@
     {
       "id": "light-bringer-odyssey",
       "label": "Light Bringer Odyssey",
-      "dates": "Oct 754 – Mar 755 PCE",
+      "dates": "After Mercury",
       "t0": 400,
       "t1": 500,
       "segment": "light-bringer-odyssey",
@@ -189,8 +234,8 @@
     },
     {
       "id": "mercury-front",
-      "label": "Mercury & Venus Front",
-      "sublabel": "Free Legions & Siege",
+      "label": "Mercury and Venus",
+      "sublabel": "The inner worlds",
       "kind": "world",
       "tint": "#2b7a57"
     },
@@ -216,70 +261,85 @@
       "color": "#1652b8",
       "region": "mars-republic",
       "tStart": 102,
-      "tEnd": 498,
-      "note": "Red helldiver carved into the Reaper of Mars who shatters Octavia's Society, falls on Mercury, and forges the Rim Covenant."
+      "tEnd": 496,
+      "note": "Darrow passes from Lykos through the Institute and leads the Rising into a longer war."
     },
     {
       "id": "rb-2",
       "label": "Virginia au Augustus",
       "color": "#b52332",
       "region": "mars-republic",
-      "tStart": 122,
-      "tEnd": 498,
-      "note": "First Sovereign of the Solar Republic who survives the Day of Red Doves coup and holds Mars against Lysander."
+      "tStart": 120,
+      "tEnd": 428,
+      "note": "Virginia becomes Sovereign and defends the Republic after losing control of Luna."
     },
     {
       "id": "rb-3",
       "label": "Sevro au Barca",
       "color": "#0c7c66",
       "region": "mars-republic",
-      "tStart": 122,
-      "tEnd": 498,
-      "note": "Founder of the Howlers and son of Ares who rescues Darrow from Attica, survives captivity on Venus, and returns with the Covenant."
+      "tStart": 126,
+      "tEnd": 496,
+      "note": "Sevro takes his father’s mantle and faces a split between family and the campaign."
     },
     {
       "id": "rb-4",
       "label": "Cassius au Bellona",
       "color": "#c4680c",
       "region": "mars-republic",
-      "tStart": 122,
-      "tEnd": 486,
-      "note": "Morning Knight whose arc from rival to exiled mentor to Darrow's brother ends heroically in Hangar 17B."
+      "tStart": 120,
+      "tEnd": 482,
+      "note": "Cassius survives the Rim duels but dies confronting Lysander in the hangar."
     },
     {
       "id": "rb-5",
       "label": "Lysander au Lune",
       "color": "#742c94",
       "region": "core-luna",
-      "tStart": 188,
-      "tEnd": 486,
-      "note": "Heir of House Lune raised in exile by Cassius who returns as the Society's ruthless conqueror of Mercury, Phobos, and Io."
+      "tStart": 192,
+      "tEnd": 488,
+      "note": "Octavia’s grandson travels with Cassius before returning to fight for Gold rule."
     },
     {
       "id": "rb-6",
       "label": "Victra au Julii",
       "color": "#a8336e",
-      "region": "core-luna",
-      "tStart": 136,
-      "tEnd": 434,
-      "note": "Fierce Julii heir and Sevro's wife who endures Triumph torture, crushes the Red Hand on Mars, and commands Mars's defense."
+      "region": "mars-republic",
+      "tStart": 156,
+      "tEnd": 369,
+      "note": "Victra survives the Triumph and faces a second family tragedy on Mars."
     },
     {
       "id": "rb-7",
       "label": "Lyria of Lagalos",
       "color": "#5b6d16",
-      "region": "core-luna",
-      "tStart": 316,
-      "tEnd": 498,
-      "note": "Gamma Red refugee from Mars who refuses the Figment parasite, rescues Volga's conscience, and sails home with Darrow."
+      "region": "mars-republic",
+      "tStart": 300,
+      "tEnd": 466,
+      "note": "Lyria survives the camps and witnesses events that reshape the Barca family and Volga’s future."
     }
   ],
   "sessions": [
     {
+      "id": "sess-laurel",
+      "name": "The Laurel withheld",
+      "t0": 102,
+      "t1": 106,
+      "segment": "institute-rising",
+      "region": "mars-republic",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "laurel",
+      "books": [
+        "Red Rising"
+      ]
+    },
+    {
       "id": "sess-eo-hanged-carving",
-      "name": "Eo Hanged & Darrow Carved",
-      "t0": 103,
-      "t1": 113,
+      "name": "Eo sings",
+      "t0": 107,
+      "t1": 111,
       "segment": "institute-rising",
       "region": "mars-republic",
       "members": [
@@ -291,17 +351,63 @@
       ]
     },
     {
-      "id": "sess-martian-institute",
-      "name": "Conquest of the Institute",
-      "t0": 123,
-      "t1": 133,
+      "id": "sess-carving",
+      "name": "A Gold identity",
+      "t0": 111,
+      "t1": 115,
+      "segment": "institute-rising",
+      "region": "mars-republic",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "carving",
+      "books": [
+        "Red Rising"
+      ]
+    },
+    {
+      "id": "sess-passage",
+      "name": "Julian dies in the Passage",
+      "t0": 115,
+      "t1": 119,
+      "segment": "institute-rising",
+      "region": "mars-republic",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "passage",
+      "books": [
+        "Red Rising"
+      ]
+    },
+    {
+      "id": "sess-mustang",
+      "name": "Mustang shelters Darrow",
+      "t0": 120,
+      "t1": 124,
       "segment": "institute-rising",
       "region": "mars-republic",
       "members": [
         "rb-1",
         "rb-2",
-        "rb-3",
         "rb-4"
+      ],
+      "eventId": "mustang",
+      "books": [
+        "Red Rising"
+      ]
+    },
+    {
+      "id": "sess-martian-institute",
+      "name": "Olympus taken",
+      "t0": 126,
+      "t1": 130,
+      "segment": "institute-rising",
+      "region": "mars-republic",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-3"
       ],
       "eventId": "martian-institute",
       "books": [
@@ -309,17 +415,30 @@
       ]
     },
     {
+      "id": "sess-academy",
+      "name": "Darrow loses at the Academy",
+      "t0": 132,
+      "t1": 136,
+      "segment": "institute-rising",
+      "region": "mars-republic",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "academy",
+      "books": [
+        "Golden Son"
+      ]
+    },
+    {
       "id": "sess-luna-gala-duel",
-      "name": "Luna Gala Duel & Civil War",
-      "t0": 137,
-      "t1": 147,
+      "name": "Darrow challenges Cassius",
+      "t0": 139,
+      "t1": 143,
       "segment": "institute-rising",
       "region": "core-luna",
       "members": [
         "rb-1",
-        "rb-2",
-        "rb-4",
-        "rb-6"
+        "rb-4"
       ],
       "eventId": "luna-gala-duel",
       "books": [
@@ -327,14 +446,30 @@
       ]
     },
     {
+      "id": "sess-pax-ship",
+      "name": "The ship named Pax",
+      "t0": 144,
+      "t1": 148,
+      "segment": "institute-rising",
+      "region": "core-luna",
+      "members": [
+        "rb-1",
+        "rb-3"
+      ],
+      "eventId": "pax-ship",
+      "books": [
+        "Golden Son"
+      ]
+    },
+    {
       "id": "sess-martian-iron-rain",
-      "name": "Iron Rain on Mars",
-      "t0": 145,
-      "t1": 155,
+      "name": "The Lion’s Rain",
+      "t0": 148,
+      "t1": 152,
       "segment": "institute-rising",
       "region": "mars-republic",
       "members": [
-        "rb-3"
+        "rb-1"
       ],
       "eventId": "martian-iron-rain",
       "books": [
@@ -342,12 +477,27 @@
       ]
     },
     {
-      "id": "sess-triumph-betrayal",
-      "name": "Triumph Massacre & Capture",
-      "t0": 153,
-      "t1": 163,
+      "id": "sess-ares",
+      "name": "Fitchner reveals himself",
+      "t0": 152,
+      "t1": 156,
       "segment": "institute-rising",
-      "region": "core-luna",
+      "region": "mars-republic",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "ares",
+      "books": [
+        "Golden Son"
+      ]
+    },
+    {
+      "id": "sess-triumph-betrayal",
+      "name": "Adrius betrays Nero",
+      "t0": 156,
+      "t1": 160,
+      "segment": "institute-rising",
+      "region": "mars-republic",
       "members": [
         "rb-1",
         "rb-6"
@@ -358,14 +508,30 @@
       ]
     },
     {
-      "id": "sess-attica-rescue-phobos",
-      "name": "Attica Rescue & Phobos Speech",
-      "t0": 167,
-      "t1": 177,
+      "id": "sess-pax-birth",
+      "name": "Pax Augustus born",
+      "t0": 160,
+      "t1": 164,
       "segment": "institute-rising",
       "region": "mars-republic",
       "members": [
-        "rb-3"
+        "rb-2"
+      ],
+      "eventId": "pax-birth",
+      "books": [
+        "Morning Star"
+      ]
+    },
+    {
+      "id": "sess-attica-rescue-phobos",
+      "name": "Darrow and Victra rescued",
+      "t0": 164,
+      "t1": 168,
+      "segment": "institute-rising",
+      "region": "mars-republic",
+      "members": [
+        "rb-1",
+        "rb-6"
       ],
       "eventId": "attica-rescue-phobos",
       "books": [
@@ -373,13 +539,30 @@
       ]
     },
     {
+      "id": "sess-phobos-rising",
+      "name": "Phobos erupts",
+      "t0": 170,
+      "t1": 174,
+      "segment": "institute-rising",
+      "region": "mars-republic",
+      "members": [
+        "rb-1",
+        "rb-3"
+      ],
+      "eventId": "phobos-rising",
+      "books": [
+        "Morning Star"
+      ]
+    },
+    {
       "id": "sess-obsidian-revolt-ragnar",
-      "name": "Obsidians Join; Ragnar Dies",
-      "t0": 175,
-      "t1": 185,
+      "name": "Ragnar falls",
+      "t0": 176,
+      "t1": 180,
       "segment": "institute-rising",
       "region": "obsidian-track",
       "members": [
+        "rb-1",
         "rb-2"
       ],
       "eventId": "obsidian-revolt-ragnar",
@@ -388,10 +571,44 @@
       ]
     },
     {
+      "id": "sess-ilium-ganymede",
+      "name": "The docks destroyed",
+      "t0": 182,
+      "t1": 186,
+      "segment": "institute-rising",
+      "region": "rim-jovian",
+      "members": [
+        "rb-1",
+        "rb-6"
+      ],
+      "eventId": "ilium-ganymede",
+      "books": [
+        "Morning Star"
+      ]
+    },
+    {
+      "id": "sess-false-death",
+      "name": "Sevro appears to die",
+      "t0": 187,
+      "t1": 191,
+      "segment": "institute-rising",
+      "region": "core-luna",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-3",
+        "rb-4"
+      ],
+      "eventId": "false-death",
+      "books": [
+        "Morning Star"
+      ]
+    },
+    {
       "id": "sess-fall-of-luna",
-      "name": "Fall of Luna; Republic Born",
-      "t0": 189,
-      "t1": 199,
+      "name": "The Sovereign falls",
+      "t0": 192,
+      "t1": 196,
       "segment": "institute-rising",
       "region": "core-luna",
       "members": [
@@ -399,8 +616,7 @@
         "rb-2",
         "rb-3",
         "rb-4",
-        "rb-5",
-        "rb-6"
+        "rb-5"
       ],
       "eventId": "fall-of-luna",
       "books": [
@@ -408,10 +624,59 @@
       ]
     },
     {
+      "id": "sess-pax-intro",
+      "name": "Darrow meets Pax",
+      "t0": 196,
+      "t1": 200,
+      "segment": "institute-rising",
+      "region": "mars-republic",
+      "members": [
+        "rb-1",
+        "rb-2"
+      ],
+      "eventId": "pax-intro",
+      "books": [
+        "Morning Star"
+      ]
+    },
+    {
+      "id": "sess-earth-mars-liberation",
+      "name": "The Solar Republic at war",
+      "t0": 236,
+      "t1": 240,
+      "segment": "solar-war-decade",
+      "region": "mars-republic",
+      "members": [
+        "rb-1",
+        "rb-2"
+      ],
+      "eventId": "earth-mars-liberation",
+      "books": [
+        "Iron Gold"
+      ]
+    },
+    {
+      "id": "sess-ward",
+      "name": "Cassius raises Lysander",
+      "t0": 236,
+      "t1": 240,
+      "segment": "solar-war-decade",
+      "region": "rim-jovian",
+      "members": [
+        "rb-4",
+        "rb-5"
+      ],
+      "eventId": "ward",
+      "books": [
+        "Iron Gold",
+        "Dark Age"
+      ]
+    },
+    {
       "id": "sess-mercury-iron-rain",
-      "name": "Darrow's Mercury Iron Rain",
-      "t0": 281,
-      "t1": 291,
+      "name": "Mercury taken",
+      "t0": 284,
+      "t1": 288,
       "segment": "solar-war-decade",
       "region": "mercury-front",
       "members": [
@@ -423,30 +688,44 @@
       ]
     },
     {
-      "id": "sess-ash-lord-venus-raid",
-      "name": "Venus Raid & Ash Lord Dies",
-      "t0": 307,
-      "t1": 317,
+      "id": "sess-lyria",
+      "name": "Lyria survives the camp",
+      "t0": 300,
+      "t1": 304,
       "segment": "iron-gold-dark-age",
-      "region": "mercury-front",
+      "region": "mars-republic",
       "members": [
+        "rb-7"
+      ],
+      "eventId": "lyria",
+      "books": [
+        "Iron Gold"
+      ]
+    },
+    {
+      "id": "sess-wulfgar",
+      "name": "Wulfgar falls",
+      "t0": 305,
+      "t1": 309,
+      "segment": "iron-gold-dark-age",
+      "region": "core-luna",
+      "members": [
+        "rb-1",
         "rb-3"
       ],
-      "eventId": "ash-lord-venus-raid",
+      "eventId": "wulfgar",
       "books": [
         "Iron Gold"
       ]
     },
     {
       "id": "sess-syndicate-abduction-luna",
-      "name": "Pax & Electra Abducted",
-      "t0": 317,
-      "t1": 327,
+      "name": "Pax and Electra abducted",
+      "t0": 311,
+      "t1": 315,
       "segment": "iron-gold-dark-age",
       "region": "core-luna",
       "members": [
-        "rb-2",
-        "rb-6",
         "rb-7"
       ],
       "eventId": "syndicate-abduction-luna",
@@ -456,9 +735,9 @@
     },
     {
       "id": "sess-io-bleeding-place",
-      "name": "Cassius Duels on Io; Rim War",
-      "t0": 325,
-      "t1": 335,
+      "name": "Cassius reported dead",
+      "t0": 318,
+      "t1": 322,
       "segment": "iron-gold-dark-age",
       "region": "rim-jovian",
       "members": [
@@ -471,14 +750,46 @@
       ]
     },
     {
-      "id": "sess-battle-of-ladon",
-      "name": "Battle of the Ladon",
-      "t0": 339,
-      "t1": 349,
+      "id": "sess-ash-lord-venus-raid",
+      "name": "The Ash Lord dies",
+      "t0": 324,
+      "t1": 328,
       "segment": "iron-gold-dark-age",
       "region": "mercury-front",
       "members": [
-        "rb-1"
+        "rb-1",
+        "rb-3"
+      ],
+      "eventId": "ash-lord-venus-raid",
+      "books": [
+        "Iron Gold"
+      ]
+    },
+    {
+      "id": "sess-romulus",
+      "name": "Romulus’s last walk",
+      "t0": 330,
+      "t1": 334,
+      "segment": "iron-gold-dark-age",
+      "region": "rim-jovian",
+      "members": [
+        "rb-5"
+      ],
+      "eventId": "romulus",
+      "books": [
+        "Iron Gold"
+      ]
+    },
+    {
+      "id": "sess-battle-of-ladon",
+      "name": "Storm over the Ladon",
+      "t0": 342,
+      "t1": 346,
+      "segment": "iron-gold-dark-age",
+      "region": "mercury-front",
+      "members": [
+        "rb-1",
+        "rb-5"
       ],
       "eventId": "battle-of-ladon",
       "books": [
@@ -486,10 +797,25 @@
       ]
     },
     {
+      "id": "sess-broadcast",
+      "name": "Virginia’s broadcast",
+      "t0": 348,
+      "t1": 352,
+      "segment": "iron-gold-dark-age",
+      "region": "core-luna",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "broadcast",
+      "books": [
+        "Dark Age"
+      ]
+    },
+    {
       "id": "sess-day-of-red-doves",
-      "name": "Day of Red Doves Coup",
-      "t0": 353,
-      "t1": 363,
+      "name": "Day of Red Doves",
+      "t0": 354,
+      "t1": 358,
       "segment": "iron-gold-dark-age",
       "region": "core-luna",
       "members": [
@@ -501,25 +827,57 @@
       ]
     },
     {
-      "id": "sess-volsung-fa-sefi-ephraim",
-      "name": "Volsung Fá Slays Sefi",
-      "t0": 367,
-      "t1": 377,
+      "id": "sess-clone",
+      "name": "The Abomination revealed",
+      "t0": 360,
+      "t1": 364,
       "segment": "iron-gold-dark-age",
-      "region": "obsidian-track",
+      "region": "core-luna",
       "members": [
+        "rb-2",
+        "rb-3"
+      ],
+      "eventId": "clone",
+      "books": [
+        "Dark Age"
+      ]
+    },
+    {
+      "id": "sess-ulysses",
+      "name": "Ulysses lost",
+      "t0": 365,
+      "t1": 369,
+      "segment": "iron-gold-dark-age",
+      "region": "mars-republic",
+      "members": [
+        "rb-6",
         "rb-7"
       ],
-      "eventId": "volsung-fa-sefi-ephraim",
+      "eventId": "ulysses",
+      "books": [
+        "Dark Age"
+      ]
+    },
+    {
+      "id": "sess-alexandar",
+      "name": "Lysander kills Alexandar",
+      "t0": 378,
+      "t1": 382,
+      "segment": "iron-gold-dark-age",
+      "region": "mercury-front",
+      "members": [
+        "rb-5"
+      ],
+      "eventId": "alexandar",
       "books": [
         "Dark Age"
       ]
     },
     {
       "id": "sess-fall-of-heliopolis",
-      "name": "Fall of Heliopolis",
-      "t0": 385,
-      "t1": 395,
+      "name": "Cassius returns",
+      "t0": 388,
+      "t1": 392,
       "segment": "iron-gold-dark-age",
       "region": "mercury-front",
       "members": [
@@ -533,13 +891,30 @@
       ]
     },
     {
-      "id": "sess-venus-escape-sevro",
-      "name": "Sevro Freed on Venus",
-      "t0": 405,
-      "t1": 415,
+      "id": "sess-castaway",
+      "name": "Stranded near Venus",
+      "t0": 403,
+      "t1": 407,
       "segment": "light-bringer-odyssey",
       "region": "mercury-front",
       "members": [
+        "rb-1",
+        "rb-4"
+      ],
+      "eventId": "castaway",
+      "books": [
+        "Light Bringer"
+      ]
+    },
+    {
+      "id": "sess-venus-escape-sevro",
+      "name": "Sevro rejoins Darrow",
+      "t0": 410,
+      "t1": 414,
+      "segment": "light-bringer-odyssey",
+      "region": "mercury-front",
+      "members": [
+        "rb-1",
         "rb-3",
         "rb-4"
       ],
@@ -550,15 +925,14 @@
     },
     {
       "id": "sess-battle-of-phobos",
-      "name": "Battle of Phobos",
-      "t0": 423,
-      "t1": 433,
+      "name": "Virginia yields Phobos",
+      "t0": 424,
+      "t1": 428,
       "segment": "light-bringer-odyssey",
       "region": "mars-republic",
       "members": [
         "rb-2",
-        "rb-5",
-        "rb-6"
+        "rb-5"
       ],
       "eventId": "battle-of-phobos",
       "books": [
@@ -566,14 +940,29 @@
       ]
     },
     {
-      "id": "sess-daughters-of-athena",
-      "name": "Daughters of Athena Pact",
-      "t0": 441,
-      "t1": 451,
+      "id": "sess-atlas",
+      "name": "Atlas explains Fá",
+      "t0": 433,
+      "t1": 437,
       "segment": "light-bringer-odyssey",
       "region": "rim-jovian",
       "members": [
-        "rb-7"
+        "rb-5"
+      ],
+      "eventId": "atlas",
+      "books": [
+        "Light Bringer"
+      ]
+    },
+    {
+      "id": "sess-daughters-of-athena",
+      "name": "Darrow faces Athena",
+      "t0": 444,
+      "t1": 448,
+      "segment": "light-bringer-odyssey",
+      "region": "rim-jovian",
+      "members": [
+        "rb-1"
       ],
       "eventId": "daughters-of-athena",
       "books": [
@@ -582,9 +971,9 @@
     },
     {
       "id": "sess-europa-volsung-fa-dies",
-      "name": "Volga Executes Volsung Fá",
-      "t0": 459,
-      "t1": 469,
+      "name": "Volga executes Fá",
+      "t0": 462,
+      "t1": 466,
       "segment": "light-bringer-odyssey",
       "region": "obsidian-track",
       "members": [
@@ -597,10 +986,26 @@
       ]
     },
     {
+      "id": "sess-parley",
+      "name": "Diomedes brings rivals together",
+      "t0": 471,
+      "t1": 475,
+      "segment": "light-bringer-odyssey",
+      "region": "rim-jovian",
+      "members": [
+        "rb-1",
+        "rb-5"
+      ],
+      "eventId": "parley",
+      "books": [
+        "Light Bringer"
+      ]
+    },
+    {
       "id": "sess-sack-garter-hangar-17b",
-      "name": "Sack of Io & Hangar 17B",
-      "t0": 475,
-      "t1": 485,
+      "name": "Cassius dies in Hangar 17B",
+      "t0": 478,
+      "t1": 482,
       "segment": "light-bringer-odyssey",
       "region": "rim-jovian",
       "members": [
@@ -613,17 +1018,31 @@
       ]
     },
     {
-      "id": "sess-covenant-returns-mars",
-      "name": "Covenant Returns to Mars",
-      "t0": 489,
-      "t1": 498,
+      "id": "sess-garter",
+      "name": "The Garter sacked",
+      "t0": 484,
+      "t1": 488,
       "segment": "light-bringer-odyssey",
-      "region": "mars-republic",
+      "region": "rim-jovian",
       "members": [
         "rb-1",
-        "rb-2",
-        "rb-3",
-        "rb-7"
+        "rb-5"
+      ],
+      "eventId": "garter",
+      "books": [
+        "Light Bringer"
+      ]
+    },
+    {
+      "id": "sess-covenant-returns-mars",
+      "name": "A pledge to the Rim",
+      "t0": 492,
+      "t1": 496,
+      "segment": "light-bringer-odyssey",
+      "region": "rim-jovian",
+      "members": [
+        "rb-1",
+        "rb-3"
       ],
       "eventId": "covenant-returns-mars",
       "books": [
@@ -634,9 +1053,9 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Gold Society Hegemony",
+      "label": "Rule of the Society",
       "track": "core-luna",
-      "t0": 5,
+      "t0": 8,
       "t1": 194,
       "kind": "reign",
       "books": [
@@ -644,88 +1063,92 @@
         "Golden Son",
         "Morning Star"
       ],
-      "note": "0 – 743 PCE — Over seven centuries of fourteen-Color genetic caste rule imposed by Luna's Gold Sovereign."
+      "note": "The fall of the Sovereign ends the central regime. The Society survives elsewhere."
     },
     {
       "id": "sp-2",
-      "label": "Darrow's Carving & Institute",
+      "label": "Darrow’s infiltration",
       "track": "mars-republic",
-      "t0": 108,
-      "t1": 134,
+      "t0": 113,
+      "t1": 128,
       "kind": "era",
       "books": [
         "Red Rising"
       ],
-      "note": "Aug 736 – Jun 738 PCE — Sons of Ares surgically transform Red helldiver Darrow into a Gold to infiltrate House Mars."
+      "note": "The Sons prepare Darrow for an education among the Golds."
     },
     {
       "id": "sp-3",
-      "label": "Darrow's Attica Captivity",
-      "track": "core-luna",
+      "label": "Darrow in captivity",
+      "track": "mars-republic",
       "t0": 158,
-      "t1": 172,
-      "kind": "hibernation",
+      "t1": 166,
+      "kind": "era",
       "books": [
-        "Golden Son"
+        "Golden Son",
+        "Morning Star"
       ],
-      "note": "Mar – Dec 742 PCE — Nine months of sensory deprivation inside the Jackal's table box between Golden Son and Morning Star."
+      "note": "Three months of interrogation precede nine months in isolation."
     },
     {
       "id": "sp-4",
-      "label": "Ten-Year Solar War",
-      "track": "mars-republic",
-      "t0": 205,
-      "t1": 294,
+      "label": "The intervening war",
+      "track": "mercury-front",
+      "t0": 194,
+      "t1": 286,
       "kind": "war",
       "books": [
+        "Morning Star",
         "Iron Gold"
       ],
-      "note": "743 – 753 PCE — A decade of Republic campaigns liberating Earth and Mars while the Core Remnant entrenches on Venus and Mercury."
+      "note": "The decade closes with the invasion of Mercury. The war continues."
     },
     {
       "id": "sp-5",
-      "label": "Cassius & Lysander Exile",
+      "label": "Cassius and Lysander",
       "track": "rim-jovian",
-      "t0": 208,
-      "t1": 328,
-      "kind": "voyage",
+      "t0": 194,
+      "t1": 320,
+      "kind": "exile",
       "books": [
+        "Morning Star",
         "Iron Gold"
       ],
-      "note": "743 – Nov 753 PCE — Ten years roaming the Asteroid Belt aboard Archimedes until Cassius's duels on Io."
+      "note": "The pair travel together until the duels on Io separate them."
     },
     {
       "id": "sp-6",
-      "label": "Siege & Fall of Mercury",
+      "label": "The Mercury campaign",
       "track": "mercury-front",
-      "t0": 336,
-      "t1": 392,
+      "t0": 286,
+      "t1": 390,
       "kind": "war",
       "books": [
+        "Iron Gold",
         "Dark Age"
       ],
-      "note": "Dec 753 – Mar 754 PCE — Darrow's isolated Free Legions endure the Ladon, Storm Gods, and Heliopolis betrayal."
+      "note": "Darrow’s victory is followed by a siege and a devastating reversal."
     },
     {
       "id": "sp-7",
-      "label": "Darrow's Rim Odyssey",
+      "label": "The struggle for the Rim",
       "track": "rim-jovian",
-      "t0": 408,
-      "t1": 492,
-      "kind": "voyage",
+      "t0": 435,
+      "t1": 494,
+      "kind": "war",
       "books": [
         "Light Bringer"
       ],
-      "note": "Oct 754 – Mar 755 PCE — Darrow, Cassius, Sevro, and Lyria voyage aboard Archimedes to unite Daughters, Volk, and Rim."
+      "note": "Atlas’s disclosure and Fá’s fall lead into negotiations and the attack on the Garter."
     }
   ],
   "events": [
     {
       "id": "the-conquering",
-      "name": "The Conquering of Earth",
+      "name": "Earth falls",
       "t": 8,
       "segment": "conquering-society",
-      "date": "0 PCE",
+      "date": "Founding of the Society",
       "era": "conquering-society",
       "track": "core-luna",
       "kind": "apocalypse",
@@ -733,32 +1156,44 @@
       "books": [
         "Red Rising"
       ],
-      "note": "Lunar Golds overthrow Earth's empires, establishing the Compact and resetting solar chronology to 0 PCE."
+      "certainty": "inferred",
+      "locator": "Red Rising · The Society’s origin story",
+      "note": "Gold’s victory over Earth establishes the order Darrow has grown up serving. The history taught in the mines omits the extent of settlement elsewhere.",
+      "refs": [
+        13,
+        0
+      ]
     },
     {
       "id": "dark-revolt",
-      "name": "Obsidian Dark Revolt",
+      "name": "The Dark Revolt",
       "t": 50,
       "segment": "conquering-society",
-      "date": "c. 450 PCE",
+      "date": "Before Ragnar’s lifetime",
       "era": "conquering-society",
       "track": "obsidian-track",
       "kind": "battle",
+      "major": false,
       "books": [
-        "Morning Star"
+        "Golden Son",
+        "Morning Star",
+        "Dark Age"
       ],
-      "note": "After Obsidians nearly topple the Core, Golds banish them to mythic Arctic servitude under fake gods.",
-      "tRange": [
-        41,
-        59
+      "certainty": "inferred",
+      "locator": "Golden Son · Chapter 34 · Darrow tells Ragnar",
+      "note": "After suppressing an Obsidian uprising, Gold rewrites the survivors’ history and imposes a new religious order. Its consequences outlast the rebellion.",
+      "refs": [
+        14,
+        13,
+        15
       ]
     },
     {
       "id": "burning-of-rhea",
-      "name": "Burning of Rhea",
+      "name": "Rhea destroyed",
       "t": 86,
       "segment": "conquering-society",
-      "date": "693 PCE",
+      "date": "First Moon Lord rebellion",
       "era": "conquering-society",
       "track": "rim-jovian",
       "kind": "apocalypse",
@@ -766,29 +1201,122 @@
       "books": [
         "Morning Star"
       ],
-      "note": "Octavia au Lune orders Magnus au Grimmus to glass Rhea, cementing bitter Core–Rim enmity."
+      "certainty": "inferred",
+      "locator": "Morning Star · Chapter 10 · the Rim’s grievance",
+      "note": "Octavia orders the Ash Lord to destroy Rhea. The memory shapes the Moon Lords’ response when Darrow later seeks their aid.",
+      "refs": [
+        16,
+        13
+      ]
+    },
+    {
+      "id": "laurel",
+      "name": "The Laurel withheld",
+      "t": 104,
+      "segment": "institute-rising",
+      "date": "The mine at Lykos",
+      "era": "institute-rising",
+      "track": "mars-republic",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Red Rising"
+      ],
+      "certainty": "canonical",
+      "locator": "Red Rising · Chapter 3 · The Laurel",
+      "note": "Darrow risks himself for the mining prize only to see it go to another clan. Eo presses him to look beyond the competition.",
+      "refs": [
+        17,
+        18
+      ]
     },
     {
       "id": "eo-hanged-carving",
-      "name": "Eo Hanged & Darrow Carved",
-      "t": 108,
+      "name": "Eo sings",
+      "t": 109,
       "segment": "institute-rising",
-      "date": "Aug 736 – 737 PCE",
+      "date": "Before the Rising recruits Darrow",
       "era": "institute-rising",
       "track": "mars-republic",
-      "kind": "divergence",
+      "kind": "death",
       "major": true,
       "books": [
         "Red Rising"
       ],
-      "note": "Surviving his own hanging, sixteen-year-old Darrow joins Dancer and the Sons of Ares to infiltrate Gold nobility."
+      "certainty": "canonical",
+      "locator": "Red Rising · Chapters 5–7",
+      "note": "Eo sings the forbidden song and is executed. Darrow buries her, is hanged in turn and survives through the intervention of the Sons of Ares.",
+      "refs": [
+        17,
+        18
+      ]
+    },
+    {
+      "id": "carving",
+      "name": "A Gold identity",
+      "t": 113,
+      "segment": "institute-rising",
+      "date": "Months of preparation",
+      "era": "institute-rising",
+      "track": "mars-republic",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Red Rising"
+      ],
+      "certainty": "canonical",
+      "locator": "Red Rising · Chapters 9–14",
+      "note": "Dancer reveals the inhabited surface. Mickey alters Darrow’s body and the Sons prepare him to enter the Institute as a Gold.",
+      "refs": [
+        17
+      ]
+    },
+    {
+      "id": "passage",
+      "name": "Julian dies in the Passage",
+      "t": 117,
+      "segment": "institute-rising",
+      "date": "The Institute",
+      "era": "institute-rising",
+      "track": "mars-republic",
+      "kind": "death",
+      "major": false,
+      "books": [
+        "Red Rising"
+      ],
+      "certainty": "canonical",
+      "locator": "Red Rising · Chapter 19 · The Passage",
+      "note": "Darrow is paired with Julian au Bellona and forced to kill him. Cassius does not yet know the identity of his brother’s opponent.",
+      "refs": [
+        17
+      ]
+    },
+    {
+      "id": "mustang",
+      "name": "Mustang shelters Darrow",
+      "t": 122,
+      "segment": "institute-rising",
+      "date": "After the challenge",
+      "era": "institute-rising",
+      "track": "mars-republic",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Red Rising"
+      ],
+      "certainty": "canonical",
+      "locator": "Red Rising · Cassius’s challenge and the Northwoods",
+      "note": "Cassius learns what happened to Julian and leaves Darrow for dead. Mustang helps Darrow recover, and the two begin building a different kind of army.",
+      "refs": [
+        17
+      ]
     },
     {
       "id": "martian-institute",
-      "name": "Conquest of the Institute",
+      "name": "Olympus taken",
       "t": 128,
       "segment": "institute-rising",
-      "date": "Dec 737–Jun 738 PCE",
+      "date": "End of the Institute",
       "era": "institute-rising",
       "track": "mars-republic",
       "kind": "battle",
@@ -796,14 +1324,41 @@
       "books": [
         "Red Rising"
       ],
-      "note": "Allied with Virginia (Mustang) and Sevro's Howlers, Darrow defeats Adrius the Jackal and enters House Augustus."
+      "certainty": "canonical",
+      "locator": "Red Rising · The assault on the Proctors",
+      "note": "Darrow and his allies turn on the officials running the contest, defeat the Jackal and win the Institute. Darrow accepts Nero’s patronage.",
+      "refs": [
+        17,
+        0
+      ]
+    },
+    {
+      "id": "academy",
+      "name": "Darrow loses at the Academy",
+      "t": 134,
+      "segment": "institute-rising",
+      "date": "Two years after the Institute",
+      "era": "institute-rising",
+      "track": "mars-republic",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Golden Son"
+      ],
+      "certainty": "canonical",
+      "locator": "Golden Son · Chapters 1–4",
+      "note": "Karnus defeats Darrow’s fleet. The loss threatens his standing with Augustus and jeopardizes his place inside Gold society.",
+      "refs": [
+        15,
+        18
+      ]
     },
     {
       "id": "luna-gala-duel",
-      "name": "Luna Gala Duel & Civil War",
-      "t": 142,
+      "name": "Darrow challenges Cassius",
+      "t": 141,
       "segment": "institute-rising",
-      "date": "Oct 741 PCE",
+      "date": "The gala on Luna",
       "era": "institute-rising",
       "track": "core-luna",
       "kind": "battle",
@@ -811,71 +1366,182 @@
       "books": [
         "Golden Son"
       ],
-      "note": "Trained secretly by Lorn au Arcos, Darrow shatters the Sovereign's ambush and ignites open war between Gold Houses."
+      "certainty": "canonical",
+      "locator": "Golden Son · The gala duel",
+      "note": "Darrow publicly challenges Cassius. The feud between Augustus and Bellona widens into open war.",
+      "refs": [
+        15,
+        1
+      ]
+    },
+    {
+      "id": "pax-ship",
+      "name": "The ship named Pax",
+      "t": 146,
+      "segment": "institute-rising",
+      "date": "After the gala",
+      "era": "institute-rising",
+      "track": "core-luna",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Golden Son"
+      ],
+      "certainty": "canonical",
+      "locator": "Golden Son · Chapter 21 · Stains",
+      "note": "Darrow and Sevro seize the ship with help from the lower Colors. Ragnar pledges himself to Darrow and the vessel is renamed for Pax au Telemanus.",
+      "refs": [
+        15
+      ]
     },
     {
       "id": "martian-iron-rain",
-      "name": "Iron Rain on Mars",
+      "name": "The Lion’s Rain",
       "t": 150,
       "segment": "institute-rising",
-      "date": "Jan 742 PCE",
+      "date": "The return to Mars",
       "era": "institute-rising",
       "track": "mars-republic",
       "kind": "battle",
+      "major": false,
       "books": [
         "Golden Son"
       ],
-      "note": "Darrow leads an orbital Iron Rain onto Mars with Ragnar Volarus and discovers Fitchner au Barca is Ares."
+      "certainty": "canonical",
+      "locator": "Golden Son · Chapter 38 · The Iron Rain",
+      "note": "Darrow returns to Mars at the head of the invasion. The operation restores the fortunes of House Augustus.",
+      "refs": [
+        15
+      ]
+    },
+    {
+      "id": "ares",
+      "name": "Fitchner reveals himself",
+      "t": 154,
+      "segment": "institute-rising",
+      "date": "After the Rain",
+      "era": "institute-rising",
+      "track": "mars-republic",
+      "kind": "revelation",
+      "major": false,
+      "books": [
+        "Golden Son"
+      ],
+      "certainty": "canonical",
+      "locator": "Golden Son · Fitchner’s intervention",
+      "note": "Ordered to act against Darrow, Fitchner turns on Octavia’s men. Darrow learns that Sevro’s father is Ares.",
+      "refs": [
+        15
+      ]
     },
     {
       "id": "triumph-betrayal",
-      "name": "Triumph Massacre & Capture",
+      "name": "Adrius betrays Nero",
       "t": 158,
       "segment": "institute-rising",
-      "date": "Mar 742 PCE",
+      "date": "The Triumph at Agea",
       "era": "institute-rising",
-      "track": "core-luna",
+      "track": "mars-republic",
       "kind": "apocalypse",
       "major": true,
       "books": [
         "Golden Son"
       ],
-      "note": "Exposing Darrow as a Red, Adrius murders his father Nero and seals Darrow in a box for nine months."
+      "certainty": "canonical",
+      "locator": "Golden Son · The celebration after the Triumph",
+      "note": "Roque incapacitates Darrow and Antonia attacks Victra. Adrius kills Nero and reveals that Fitchner is dead.",
+      "refs": [
+        15,
+        1
+      ]
+    },
+    {
+      "id": "pax-birth",
+      "name": "Pax Augustus born",
+      "t": 162,
+      "segment": "institute-rising",
+      "date": "Nine months after the Rain",
+      "era": "institute-rising",
+      "track": "mars-republic",
+      "kind": "birth",
+      "major": false,
+      "books": [
+        "Morning Star"
+      ],
+      "certainty": "canonical",
+      "locator": "Morning Star · The birth recalled at the end",
+      "note": "Virginia keeps her son hidden while Darrow is a prisoner. The reader learns of the birth only when Darrow finally meets Pax.",
+      "refs": [
+        9
+      ]
     },
     {
       "id": "attica-rescue-phobos",
-      "name": "Attica Rescue & Phobos Speech",
-      "t": 172,
+      "name": "Darrow and Victra rescued",
+      "t": 166,
       "segment": "institute-rising",
-      "date": "Dec 742 – early 743",
+      "date": "A year in captivity",
       "era": "institute-rising",
       "track": "mars-republic",
       "kind": "convergence",
+      "major": false,
       "books": [
         "Morning Star"
       ],
-      "note": "Freed by Holiday, Trigg, and Sevro, Darrow broadcasts Quicksilver's footage from Phobos to rouse lowColors."
+      "certainty": "canonical",
+      "locator": "Morning Star · Chapters 1–6",
+      "note": "Three months of interrogation and nine months in a box end when the Sons intercept Darrow’s transfer. Victra is rescued too.",
+      "refs": [
+        9,
+        19
+      ]
+    },
+    {
+      "id": "phobos-rising",
+      "name": "Phobos erupts",
+      "t": 172,
+      "segment": "institute-rising",
+      "date": "The Rising on Phobos",
+      "era": "institute-rising",
+      "track": "mars-republic",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Morning Star"
+      ],
+      "certainty": "canonical",
+      "locator": "Morning Star · The speech and the exodus",
+      "note": "Darrow reveals his Red origins to the public and calls on the people of Phobos to rise.",
+      "refs": [
+        9
+      ]
     },
     {
       "id": "obsidian-revolt-ragnar",
-      "name": "Obsidians Join; Ragnar Dies",
-      "t": 180,
+      "name": "Ragnar falls",
+      "t": 178,
       "segment": "institute-rising",
-      "date": "Mid 743 PCE",
+      "date": "On the ice",
       "era": "institute-rising",
       "track": "obsidian-track",
       "kind": "death",
+      "major": false,
       "books": [
         "Morning Star"
       ],
-      "note": "Aja au Grimmus slays Ragnar Volarus, but Virginia reveals the Golds' false gods to win Sefi and the Obsidians."
+      "certainty": "canonical",
+      "locator": "Morning Star · Chapter 29 · Aja’s attack",
+      "note": "Ragnar confronts Aja and is mortally wounded. Sefi takes the lead among the Obsidians who learn the truth about their gods.",
+      "refs": [
+        9
+      ]
     },
     {
       "id": "ilium-ganymede",
-      "name": "Ilium & Ganymede Dockyards",
-      "t": 187,
+      "name": "The docks destroyed",
+      "t": 184,
       "segment": "institute-rising",
-      "date": "Autumn 743 PCE",
+      "date": "After Ilium",
       "era": "institute-rising",
       "track": "rim-jovian",
       "kind": "battle",
@@ -883,14 +1549,39 @@
       "books": [
         "Morning Star"
       ],
-      "note": "Winning the Rim's temporary pact, Darrow secretly destroys Ganymede's dockyards—sowing bitter war a decade later."
+      "certainty": "canonical",
+      "locator": "Morning Star · Chapters 45–49",
+      "note": "The allies defeat Roque. Darrow secretly destroys Ganymede’s dockyards and makes the attack appear to be Roque’s work.",
+      "refs": [
+        9
+      ]
+    },
+    {
+      "id": "false-death",
+      "name": "Sevro appears to die",
+      "t": 189,
+      "segment": "institute-rising",
+      "date": "Before the bunker",
+      "era": "institute-rising",
+      "track": "core-luna",
+      "kind": "divergence",
+      "major": false,
+      "books": [
+        "Morning Star"
+      ],
+      "certainty": "canonical",
+      "locator": "Morning Star · The staged betrayal",
+      "note": "Cassius appears to shoot Sevro and take Darrow and Virginia prisoner. The deception gets them inside Octavia’s bunker.",
+      "refs": [
+        9
+      ]
     },
     {
       "id": "fall-of-luna",
-      "name": "Fall of Luna; Republic Born",
+      "name": "The Sovereign falls",
       "t": 194,
       "segment": "institute-rising",
-      "date": "Dec 743 PCE",
+      "date": "The fall of Octavia",
       "era": "institute-rising",
       "track": "core-luna",
       "kind": "convergence",
@@ -898,28 +1589,83 @@
       "books": [
         "Morning Star"
       ],
-      "note": "Cassius aids Darrow's palace coup before taking young Lysander into exile; the Solar Republic is proclaimed."
+      "certainty": "canonical",
+      "locator": "Morning Star · The bunker on Luna",
+      "note": "Sevro revives. Octavia and Aja die, Virginia takes the scepter and Cassius assumes responsibility for the surviving Lysander.",
+      "refs": [
+        9,
+        2
+      ]
+    },
+    {
+      "id": "pax-intro",
+      "name": "Darrow meets Pax",
+      "t": 198,
+      "segment": "institute-rising",
+      "date": "After the victory",
+      "era": "institute-rising",
+      "track": "mars-republic",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Morning Star"
+      ],
+      "certainty": "canonical",
+      "locator": "Morning Star · The family reunion",
+      "note": "Deanna arrives carrying the boy Virginia kept safe during the war. Darrow learns he is a father.",
+      "refs": [
+        9
+      ]
     },
     {
       "id": "earth-mars-liberation",
-      "name": "Blockade of Earth & Mars",
-      "t": 236,
+      "name": "The Solar Republic at war",
+      "t": 238,
       "segment": "solar-war-decade",
-      "date": "744 – 751 PCE",
+      "date": "The intervening decade",
       "era": "solar-war-decade",
       "track": "mars-republic",
       "kind": "battle",
+      "major": false,
       "books": [
         "Iron Gold"
       ],
-      "note": "Millions fall securing Earth and Mars while Red refugees crowd camps like Lagalos and Senate factions fracture."
+      "certainty": "inferred",
+      "locator": "Iron Gold · The Republic recalled",
+      "note": "The Republic holds Earth and Mars while the Society continues to fight. The opening looks back over the decade rather than dating each campaign.",
+      "refs": [
+        10,
+        8
+      ]
+    },
+    {
+      "id": "ward",
+      "name": "Cassius raises Lysander",
+      "t": 238,
+      "segment": "solar-war-decade",
+      "date": "During the same decade",
+      "era": "solar-war-decade",
+      "track": "rim-jovian",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Iron Gold",
+        "Dark Age"
+      ],
+      "certainty": "inferred",
+      "locator": "Iron Gold · The Archimedes and Lysander’s account",
+      "note": "Cassius and Lysander spend the intervening years together. Lysander later insists he was a ward rather than a prisoner.",
+      "refs": [
+        10,
+        11
+      ]
     },
     {
       "id": "mercury-iron-rain",
-      "name": "Darrow's Mercury Iron Rain",
+      "name": "Mercury taken",
       "t": 286,
       "segment": "solar-war-decade",
-      "date": "Early 753 PCE",
+      "date": "Ten years after Octavia",
       "era": "solar-war-decade",
       "track": "mercury-front",
       "kind": "divergence",
@@ -927,43 +1673,80 @@
       "books": [
         "Iron Gold"
       ],
-      "note": "Refusing the Ash Lord's false truce, Darrow loses a million soldiers seizing Mercury and triggers Senate arrest."
+      "certainty": "canonical",
+      "locator": "Iron Gold · The Fall of Mercury",
+      "note": "Darrow takes Mercury at enormous cost. The decision to proceed against the Senate’s wishes follows him home.",
+      "refs": [
+        10,
+        20
+      ]
     },
     {
-      "id": "ash-lord-venus-raid",
-      "name": "Venus Raid & Ash Lord Dies",
-      "t": 312,
+      "id": "lyria",
+      "name": "Lyria survives the camp",
+      "t": 302,
       "segment": "iron-gold-dark-age",
-      "date": "Oct 753 PCE",
+      "date": "During the homecoming",
       "era": "iron-gold-dark-age",
-      "track": "mercury-front",
-      "kind": "battle",
-      "major": true,
+      "track": "mars-republic",
+      "kind": "milestone",
+      "major": false,
       "books": [
         "Iron Gold"
       ],
-      "note": "Going rogue with Sevro, Darrow learns Atalantia—not the dying Ash Lord—commands the Core fleet closing on Mercury."
+      "certainty": "inferred",
+      "locator": "Iron Gold · Chapters 12–13",
+      "note": "The Red Hand attacks the resettlement camp. Lyria saves her nephew and encounters Kavax, who brings them into the Telemanus household.",
+      "refs": [
+        10
+      ]
+    },
+    {
+      "id": "wulfgar",
+      "name": "Wulfgar falls",
+      "t": 307,
+      "segment": "iron-gold-dark-age",
+      "date": "The attempted arrest",
+      "era": "iron-gold-dark-age",
+      "track": "core-luna",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Iron Gold"
+      ],
+      "certainty": "canonical",
+      "locator": "Iron Gold · Darrow leaves Luna",
+      "note": "An attempt to arrest Darrow ends in Wulfgar’s death. Darrow and the Howlers leave for the mission against the Ash Lord.",
+      "refs": [
+        10
+      ]
     },
     {
       "id": "syndicate-abduction-luna",
-      "name": "Pax & Electra Abducted",
-      "t": 322,
+      "name": "Pax and Electra abducted",
+      "t": 313,
       "segment": "iron-gold-dark-age",
-      "date": "Oct – Nov 753 PCE",
+      "date": "During the Venus mission",
       "era": "iron-gold-dark-age",
       "track": "core-luna",
       "kind": "divergence",
+      "major": false,
       "books": [
         "Iron Gold"
       ],
-      "note": "Red Hand attacks Lyria's camp while Ephraim ti Horn delivers the Republic's heirs to the Syndicate Queen."
+      "certainty": "inferred",
+      "locator": "Iron Gold · Chapters 39–42",
+      "note": "Ephraim’s crew intercepts the shuttle carrying Pax and Electra. Lyria has been used to gain access to the household.",
+      "refs": [
+        10
+      ]
     },
     {
       "id": "io-bleeding-place",
-      "name": "Cassius Duels on Io; Rim War",
-      "t": 330,
+      "name": "Cassius reported dead",
+      "t": 320,
       "segment": "iron-gold-dark-age",
-      "date": "Nov 753 PCE",
+      "date": "The Rim delegation",
       "era": "iron-gold-dark-age",
       "track": "rim-jovian",
       "kind": "battle",
@@ -971,14 +1754,82 @@
       "books": [
         "Iron Gold"
       ],
-      "note": "Lysander reveals Darrow's Ganymede crime to Romulus au Raa; Cassius supposedly dies in the Bleeding Place."
+      "certainty": "inferred",
+      "locator": "Iron Gold · Chapters 38–48",
+      "note": "Cassius fights challengers on Io. Lysander gives up the recording of the attack on the docks. A report of Cassius’s death later proves false.",
+      "refs": [
+        10,
+        12
+      ]
+    },
+    {
+      "id": "ash-lord-venus-raid",
+      "name": "The Ash Lord dies",
+      "t": 326,
+      "segment": "iron-gold-dark-age",
+      "date": "After the kidnapping",
+      "era": "iron-gold-dark-age",
+      "track": "mercury-front",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Iron Gold"
+      ],
+      "certainty": "canonical",
+      "locator": "Iron Gold · Chapter 60 · Venus",
+      "note": "Darrow and Sevro find the Ash Lord bedridden. He reveals the kidnapping before his death. The two friends choose different destinations.",
+      "refs": [
+        10
+      ]
+    },
+    {
+      "id": "romulus",
+      "name": "Romulus’s last walk",
+      "t": 332,
+      "segment": "iron-gold-dark-age",
+      "date": "The Rim trial",
+      "era": "iron-gold-dark-age",
+      "track": "rim-jovian",
+      "kind": "death",
+      "major": false,
+      "books": [
+        "Iron Gold"
+      ],
+      "certainty": "inferred",
+      "locator": "Iron Gold · The tomb of Akari",
+      "note": "The recording exposes Romulus’s concealment of the attack on Ganymede. His death removes an obstacle to renewed war.",
+      "refs": [
+        10
+      ]
+    },
+    {
+      "id": "liberate",
+      "name": "Ephraim takes the children back",
+      "t": 337,
+      "segment": "iron-gold-dark-age",
+      "date": "Flight from Luna",
+      "era": "iron-gold-dark-age",
+      "track": "core-luna",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Iron Gold",
+        "Dark Age"
+      ],
+      "certainty": "canonical",
+      "locator": "Iron Gold · Escape from the Duke",
+      "note": "Ephraim extracts Pax and Electra from the Syndicate. The end of his flight leads into their captivity among Sefi’s people.",
+      "refs": [
+        10,
+        11
+      ]
     },
     {
       "id": "battle-of-ladon",
-      "name": "Battle of the Ladon",
+      "name": "Storm over the Ladon",
       "t": 344,
       "segment": "iron-gold-dark-age",
-      "date": "Dec 753 PCE",
+      "date": "The Mercury offensive",
       "era": "iron-gold-dark-age",
       "track": "mercury-front",
       "kind": "battle",
@@ -986,14 +1837,40 @@
       "books": [
         "Dark Age"
       ],
-      "note": "Orion unleashes terraforming Storm Gods while Darrow cuts through Atalantia's armor to reach Heliopolis."
+      "certainty": "canonical",
+      "locator": "Dark Age · Chapters 3–17",
+      "note": "The Storm Gods alter the battlefield. Darrow and Lysander pass through the same disaster with very different understandings of their encounter.",
+      "refs": [
+        11,
+        4
+      ]
+    },
+    {
+      "id": "broadcast",
+      "name": "Virginia’s broadcast",
+      "t": 350,
+      "segment": "iron-gold-dark-age",
+      "date": "After the first Mercury battle",
+      "era": "iron-gold-dark-age",
+      "track": "core-luna",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Dark Age"
+      ],
+      "certainty": "canonical",
+      "locator": "Dark Age · The Sovereign and chapter 18",
+      "note": "The opening broadcast resumes after the Mercury chapters have explained the losses. Virginia needs the Senate to support a rescue.",
+      "refs": [
+        11
+      ]
     },
     {
       "id": "day-of-red-doves",
-      "name": "Day of Red Doves Coup",
-      "t": 358,
+      "name": "Day of Red Doves",
+      "t": 356,
       "segment": "iron-gold-dark-age",
-      "date": "Jan 754 PCE",
+      "date": "The rescue vote",
       "era": "iron-gold-dark-age",
       "track": "core-luna",
       "kind": "apocalypse",
@@ -1001,28 +1878,99 @@
       "books": [
         "Dark Age"
       ],
-      "note": "Dancer and Senators are massacred by the Vox Populi; the Abomination seizes Luna while Virginia escapes to Mars."
+      "certainty": "canonical",
+      "locator": "Dark Age · Chapter 31",
+      "note": "Dancer and Daxo die during the attack on the Senate. Virginia is captured. Darrow later sees a recording without knowing whether she survived.",
+      "refs": [
+        11
+      ]
     },
     {
-      "id": "volsung-fa-sefi-ephraim",
-      "name": "Volsung Fá Slays Sefi",
-      "t": 372,
+      "id": "clone",
+      "name": "The Abomination revealed",
+      "t": 362,
       "segment": "iron-gold-dark-age",
-      "date": "Feb 754 PCE",
+      "date": "After the coup",
       "era": "iron-gold-dark-age",
-      "track": "obsidian-track",
-      "kind": "death",
+      "track": "core-luna",
+      "kind": "revelation",
+      "major": false,
       "books": [
         "Dark Age"
       ],
-      "note": "Backed secretly by Atlas au Raa, Volsung Fá tears Sefi's Alltribe apart and murders Ephraim ti Horn."
+      "certainty": "canonical",
+      "locator": "Dark Age · Chapter 55",
+      "note": "Virginia identifies the boy commanding Lilath’s followers as a clone of Adrius. The original Jackal died years earlier.",
+      "refs": [
+        11
+      ]
+    },
+    {
+      "id": "ulysses",
+      "name": "Ulysses lost",
+      "t": 367,
+      "segment": "iron-gold-dark-age",
+      "date": "After the crash on Mars",
+      "era": "iron-gold-dark-age",
+      "track": "mars-republic",
+      "kind": "death",
+      "major": false,
+      "books": [
+        "Dark Age"
+      ],
+      "certainty": "inferred",
+      "locator": "Dark Age · Chapters 65–66",
+      "note": "Lyria helps Victra deliver her son. The Red Hand kills the newborn and takes Victra prisoner.",
+      "refs": [
+        11
+      ]
+    },
+    {
+      "id": "volsung-fa-sefi-ephraim",
+      "name": "Fá kills Sefi",
+      "t": 373,
+      "segment": "iron-gold-dark-age",
+      "date": "The challenge to Sefi",
+      "era": "iron-gold-dark-age",
+      "track": "obsidian-track",
+      "kind": "death",
+      "major": false,
+      "books": [
+        "Dark Age"
+      ],
+      "certainty": "inferred",
+      "locator": "Dark Age · Chapters 76–77",
+      "note": "Fá defeats Sefi. Ephraim dies resisting the takeover and Fá claims Volga as his heir.",
+      "refs": [
+        11
+      ]
+    },
+    {
+      "id": "alexandar",
+      "name": "Lysander kills Alexandar",
+      "t": 380,
+      "segment": "iron-gold-dark-age",
+      "date": "Before Heliopolis falls",
+      "era": "iron-gold-dark-age",
+      "track": "mercury-front",
+      "kind": "death",
+      "major": false,
+      "books": [
+        "Dark Age"
+      ],
+      "certainty": "canonical",
+      "locator": "Dark Age · Chapters 80–81",
+      "note": "Alexandar confronts the man he knew as Cato. Lysander refuses the duel and kills him before Darrow can intervene.",
+      "refs": [
+        11
+      ]
     },
     {
       "id": "fall-of-heliopolis",
-      "name": "Fall of Heliopolis",
+      "name": "Cassius returns",
       "t": 390,
       "segment": "iron-gold-dark-age",
-      "date": "Mar 754 PCE",
+      "date": "The rout on Mercury",
       "era": "iron-gold-dark-age",
       "track": "mercury-front",
       "kind": "apocalypse",
@@ -1030,28 +1978,62 @@
       "books": [
         "Dark Age"
       ],
-      "note": "Glirastes's EMP cripples Mercury's shields; Lysander slays Alexandar while surviving Cassius extracts Darrow."
+      "certainty": "canonical",
+      "locator": "Dark Age · The fall of Heliopolis",
+      "note": "Lysander takes the city. Cassius, alive after Io, extracts Darrow and a handful of survivors.",
+      "refs": [
+        11,
+        12
+      ]
     },
     {
-      "id": "venus-escape-sevro",
-      "name": "Sevro Freed on Venus",
-      "t": 410,
+      "id": "castaway",
+      "name": "Stranded near Venus",
+      "t": 405,
       "segment": "light-bringer-odyssey",
-      "date": "Oct 754 PCE",
+      "date": "Eight months in hiding",
       "era": "light-bringer-odyssey",
       "track": "mercury-front",
-      "kind": "convergence",
+      "kind": "milestone",
+      "major": false,
       "books": [
         "Light Bringer"
       ],
-      "note": "Escaping Venusian orbit aboard Archimedes, Darrow loses a duel to Apollonius and sails outward for allies."
+      "certainty": "canonical",
+      "locator": "Light Bringer · Chapter 1 · Castaway",
+      "note": "Darrow and the survivors have taken shelter in an abandoned base. Their attempted return home is interrupted by news about Sevro.",
+      "refs": [
+        7,
+        21
+      ]
+    },
+    {
+      "id": "venus-escape-sevro",
+      "name": "Sevro rejoins Darrow",
+      "t": 412,
+      "segment": "light-bringer-odyssey",
+      "date": "The Venus expedition",
+      "era": "light-bringer-odyssey",
+      "track": "mercury-front",
+      "kind": "convergence",
+      "major": false,
+      "books": [
+        "Light Bringer"
+      ],
+      "certainty": "canonical",
+      "locator": "Light Bringer · The Hanging Coliseum",
+      "note": "Darrow and Cassius enter Apollonius’s trap on Venus. Sevro has escaped confinement and helps turn the tables.",
+      "refs": [
+        7,
+        21
+      ]
     },
     {
       "id": "battle-of-phobos",
-      "name": "Battle of Phobos",
-      "t": 428,
+      "name": "Virginia yields Phobos",
+      "t": 426,
       "segment": "light-bringer-odyssey",
-      "date": "Nov 754 PCE",
+      "date": "The invasion of Mars",
       "era": "light-bringer-odyssey",
       "track": "mars-republic",
       "kind": "battle",
@@ -1059,28 +2041,61 @@
       "books": [
         "Light Bringer"
       ],
-      "note": "Though Lysander claims Mars's moon, Virginia bleeds his legions and forces a stalemate over Mars."
+      "certainty": "canonical",
+      "locator": "Light Bringer · Chapter 32",
+      "note": "Virginia negotiates a withdrawal with Lysander to preserve the surviving defenders of Mars.",
+      "refs": [
+        7,
+        22
+      ]
     },
     {
-      "id": "daughters-of-athena",
-      "name": "Daughters of Athena Pact",
-      "t": 446,
+      "id": "atlas",
+      "name": "Atlas explains Fá",
+      "t": 435,
       "segment": "light-bringer-odyssey",
-      "date": "Dec 754 PCE",
+      "date": "Before Fá’s defeat",
       "era": "light-bringer-odyssey",
       "track": "rim-jovian",
-      "kind": "convergence",
+      "kind": "revelation",
+      "major": false,
       "books": [
         "Light Bringer"
       ],
-      "note": "Forging the Breath of Stone style, Darrow wins Athena's underground fleet and Rim Storm Knight Diomedes au Raa."
+      "certainty": "canonical",
+      "locator": "Light Bringer · Chapter 47",
+      "note": "Atlas identifies the supposed outsider as his agent Vagnar Hefga. The campaign in the Rim is part of a longer operation.",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "id": "daughters-of-athena",
+      "name": "Darrow faces Athena",
+      "t": 446,
+      "segment": "light-bringer-odyssey",
+      "date": "The Rim tribunal",
+      "era": "light-bringer-odyssey",
+      "track": "rim-jovian",
+      "kind": "convergence",
+      "major": false,
+      "books": [
+        "Light Bringer"
+      ],
+      "certainty": "canonical",
+      "locator": "Light Bringer · The Daughters’ judgment",
+      "note": "The Daughters of Athena call Darrow to account for sacrificing the Rim’s Sons and destroying the docks. He still needs their ships.",
+      "refs": [
+        7,
+        22
+      ]
     },
     {
       "id": "europa-volsung-fa-dies",
-      "name": "Volga Executes Volsung Fá",
+      "name": "Volga executes Fá",
       "t": 464,
       "segment": "light-bringer-odyssey",
-      "date": "Jan 755 PCE",
+      "date": "After Darrow’s challenge",
       "era": "light-bringer-odyssey",
       "track": "obsidian-track",
       "kind": "death",
@@ -1088,18 +2103,40 @@
       "books": [
         "Light Bringer"
       ],
-      "note": "Darrow defeats Fá in the duel and obtains his confession. Volga executes Fá before the Volk elect her queen.",
+      "certainty": "canonical",
+      "locator": "Light Bringer · Chapter 76",
+      "note": "Darrow forces Fá to admit that he serves Atlas. Volga chooses to execute him after hearing the confession.",
       "refs": [
         5,
         7
       ]
     },
     {
+      "id": "parley",
+      "name": "Diomedes brings rivals together",
+      "t": 473,
+      "segment": "light-bringer-odyssey",
+      "date": "The proposed alliance",
+      "era": "light-bringer-odyssey",
+      "track": "rim-jovian",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Light Bringer"
+      ],
+      "certainty": "canonical",
+      "locator": "Light Bringer · Chapter 82",
+      "note": "Diomedes asks Darrow and Lysander to make common cause. He demands proof that Lysander has broken with Atlas.",
+      "refs": [
+        7
+      ]
+    },
+    {
       "id": "sack-garter-hangar-17b",
-      "name": "Sack of Io & Hangar 17B",
+      "name": "Cassius dies in Hangar 17B",
       "t": 480,
       "segment": "light-bringer-odyssey",
-      "date": "Feb 755 PCE",
+      "date": "Before the bombardment",
       "era": "light-bringer-odyssey",
       "track": "rim-jovian",
       "kind": "death",
@@ -1107,238 +2144,271 @@
       "books": [
         "Light Bringer"
       ],
-      "note": "Betraying the Rim to starve its moons, Lysander murders Cassius in Hangar 17B and claims the color-targeting Eidmi."
+      "certainty": "canonical",
+      "locator": "Light Bringer · Chapter 84 · Hangar 17B",
+      "note": "Cassius defeats Atlas, whom Lysander then kills. Lysander kills his former mentor when Cassius refuses to let him keep Eidmi.",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "id": "garter",
+      "name": "The Garter sacked",
+      "t": 486,
+      "segment": "light-bringer-odyssey",
+      "date": "After the hangar",
+      "era": "light-bringer-odyssey",
+      "track": "rim-jovian",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Light Bringer"
+      ],
+      "certainty": "canonical",
+      "locator": "Light Bringer · Chapter 88 · The Sack of Demeter",
+      "note": "Lysander plunders and destroys the Rim’s agricultural base, stranding Darrow and Diomedes among the survivors.",
+      "refs": [
+        7
+      ]
     },
     {
       "id": "covenant-returns-mars",
-      "name": "Covenant Returns to Mars",
+      "name": "A pledge to the Rim",
       "t": 494,
       "segment": "light-bringer-odyssey",
-      "date": "Mar 755 PCE",
+      "date": "Three weeks later",
       "era": "light-bringer-odyssey",
-      "track": "mars-republic",
+      "track": "rim-jovian",
       "kind": "convergence",
       "major": true,
       "books": [
         "Light Bringer"
       ],
-      "note": "Uniting Republic, Daughters, Volk, and Rim in a new Covenant, Darrow returns home as Lysander turns toward Mars."
+      "certainty": "canonical",
+      "locator": "Light Bringer · Chapter 89 · The Only Path",
+      "note": "Athena charges Darrow with preserving her ships and bringing food from Mars. The alliance faces a return voyage, with Mars still in danger.",
+      "refs": [
+        7,
+        22
+      ]
     }
   ],
   "links": [
     {
-      "from": "the-conquering",
-      "to": "dark-revolt",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Caste oppression",
-      "shortLabel": "Caste oppression",
-      "books": [
-        "Red Rising",
-        "Morning Star"
-      ],
-      "note": "Centuries of Gold rule provoke the catastrophic Obsidian Dark Revolt."
-    },
-    {
-      "from": "burning-of-rhea",
-      "to": "ilium-ganymede",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Rim distrust",
-      "shortLabel": "Rim distrust",
-      "books": [
-        "Morning Star"
-      ],
-      "note": "Rhea's memory drives Rim Golds to ally briefly with Darrow against Octavia."
-    },
-    {
       "from": "eo-hanged-carving",
-      "to": "martian-institute",
+      "to": "carving",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Gold insertion",
-      "shortLabel": "Gold insertion",
+      "label": "Eo’s song",
+      "shortLabel": "Eo’s song",
       "books": [
         "Red Rising"
       ],
-      "note": "Carved into a Gold, Darrow enters House Mars to topple the Society from inside."
+      "note": "Darrow accepts the Sons’ plan after Eo’s execution.",
+      "refs": [
+        17
+      ],
+      "locator": "Red Rising · Chapters 9–14"
     },
     {
-      "from": "martian-institute",
-      "to": "luna-gala-duel",
+      "from": "passage",
+      "to": "mustang",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Blood feud",
-      "shortLabel": "Blood feud",
+      "label": "Julian",
+      "shortLabel": "Julian",
       "books": [
-        "Red Rising",
-        "Golden Son"
+        "Red Rising"
       ],
-      "note": "Julian's death in the Passage fuels Cassius's vendetta at the Luna Gala."
-    },
-    {
-      "from": "martian-iron-rain",
-      "to": "triumph-betrayal",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Secret exposed",
-      "shortLabel": "Secret exposed",
-      "books": [
-        "Golden Son"
+      "note": "Cassius learns who killed his brother.",
+      "refs": [
+        17
       ],
-      "note": "Harmony betrays Darrow's Red origin to the Jackal on the eve of victory."
+      "locator": "Red Rising · Cassius’s challenge and the Northwoods"
     },
     {
       "from": "triumph-betrayal",
       "to": "attica-rescue-phobos",
-      "kind": "hibernation",
+      "kind": "time-jump",
       "certainty": "canonical",
-      "label": "9 mos in box",
-      "shortLabel": "9 mos in box",
+      "label": "One year",
+      "shortLabel": "One year",
       "books": [
         "Golden Son",
         "Morning Star"
       ],
-      "note": "Nine months of torture harden Darrow before the Howlers storm Attica."
+      "note": "Interrogation and confinement separate the Triumph from the rescue.",
+      "refs": [
+        15,
+        9
+      ],
+      "locator": "Morning Star · Chapters 1–6"
     },
     {
-      "from": "obsidian-revolt-ragnar",
-      "to": "fall-of-luna",
-      "kind": "causal",
+      "from": "pax-birth",
+      "to": "pax-intro",
+      "kind": "convergence",
       "certainty": "canonical",
-      "label": "Volk legions",
-      "shortLabel": "Volk legions",
+      "label": "Hidden child",
+      "shortLabel": "Hidden child",
       "books": [
         "Morning Star"
       ],
-      "note": "Sefi's liberated Obsidians give the Rising the shock troops to storm Luna."
+      "note": "The meeting reveals an earlier birth during captivity.",
+      "refs": [
+        9
+      ],
+      "locator": "Morning Star · The family reunion"
     },
     {
-      "from": "ilium-ganymede",
-      "to": "io-bleeding-place",
+      "from": "false-death",
+      "to": "fall-of-luna",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "10-yr reckoning",
-      "shortLabel": "10-yr reckoning",
+      "label": "Feigned death",
+      "shortLabel": "Feigned death",
       "books": [
-        "Morning Star",
-        "Iron Gold"
+        "Morning Star"
       ],
-      "note": "Darrow's secret destruction of Ganymede triggers the Rim's war declaration in 753 PCE."
+      "note": "The ruse gets the captives into the bunker.",
+      "refs": [
+        9
+      ],
+      "locator": "Morning Star · The bunker on Luna"
     },
     {
       "from": "fall-of-luna",
-      "to": "earth-mars-liberation",
-      "kind": "causal",
+      "to": "mercury-iron-rain",
+      "kind": "time-jump",
       "certainty": "canonical",
-      "label": "Solar War",
-      "shortLabel": "Solar War",
+      "label": "Ten years",
+      "shortLabel": "Ten years",
       "books": [
         "Morning Star",
         "Iron Gold"
       ],
-      "note": "Toppling Octavia launches a grinding ten-year war against the Core Remnant."
+      "note": "The second sequence opens a decade after Octavia falls.",
+      "refs": [
+        8,
+        10
+      ],
+      "locator": "Iron Gold · The Fall of Mercury"
     },
     {
-      "from": "mercury-iron-rain",
-      "to": "ash-lord-venus-raid",
+      "from": "ilium-ganymede",
+      "to": "romulus",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Senate warrant",
-      "shortLabel": "Senate warrant",
+      "label": "The recording",
+      "shortLabel": "The recording",
       "books": [
+        "Morning Star",
         "Iron Gold"
       ],
-      "note": "Facing arrest for defying the Senate, Darrow goes rogue to strike Venus."
-    },
-    {
-      "from": "ash-lord-venus-raid",
-      "to": "battle-of-ladon",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Atalantia trap",
-      "shortLabel": "Atalantia trap",
-      "books": [
-        "Iron Gold",
-        "Dark Age"
+      "note": "Evidence of the attack undoes the peace Romulus tried to preserve.",
+      "refs": [
+        9,
+        10
       ],
-      "note": "Atalantia's armada encircles Darrow's Free Legions on Mercury."
-    },
-    {
-      "from": "syndicate-abduction-luna",
-      "to": "day-of-red-doves",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Jackal clone",
-      "shortLabel": "Jackal clone",
-      "books": [
-        "Iron Gold",
-        "Dark Age"
-      ],
-      "note": "The Syndicate Queen turns out to be Lilath serving the Jackal's clone, the Abomination."
+      "locator": "Iron Gold · The tomb of Akari"
     },
     {
       "from": "io-bleeding-place",
       "to": "fall-of-heliopolis",
       "kind": "convergence",
       "certainty": "canonical",
-      "label": "Rim + Core",
-      "shortLabel": "Rim + Core",
+      "label": "False report",
+      "shortLabel": "False report",
       "books": [
         "Iron Gold",
         "Dark Age"
       ],
-      "note": "Lysander brings Rim reinforcements to Mercury and helps break Darrow at Heliopolis."
+      "note": "The man reported dead returns to rescue Darrow.",
+      "refs": [
+        10,
+        11
+      ],
+      "locator": "Dark Age · The fall of Heliopolis"
     },
     {
-      "from": "fall-of-heliopolis",
-      "to": "venus-escape-sevro",
-      "kind": "causal",
+      "from": "battle-of-ladon",
+      "to": "broadcast",
+      "kind": "convergence",
       "certainty": "canonical",
-      "label": "Cassius rescue",
-      "shortLabel": "Cassius rescue",
+      "label": "News reaches Luna",
+      "shortLabel": "News reaches Luna",
       "books": [
-        "Dark Age",
-        "Light Bringer"
+        "Dark Age"
       ],
-      "note": "Surviving Io, Cassius rescues Darrow from Mercury and sails him to free Sevro."
+      "note": "Chapter 18 returns to the opening broadcast.",
+      "refs": [
+        11
+      ],
+      "locator": "Dark Age · The Sovereign and chapter 18"
     },
     {
       "from": "volsung-fa-sefi-ephraim",
       "to": "europa-volsung-fa-dies",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Obsidian purge",
-      "shortLabel": "Obsidian purge",
+      "label": "Volga’s choice",
+      "shortLabel": "Volga’s choice",
       "books": [
         "Dark Age",
         "Light Bringer"
       ],
-      "note": "After the duel, Darrow gives Volga the choice of how to judge Fá."
+      "note": "The defeat of Sefi brings Volga under Fá’s power until his exposure.",
+      "refs": [
+        11,
+        7
+      ],
+      "locator": "Light Bringer · Chapter 76"
     },
     {
-      "from": "daughters-of-athena",
-      "to": "covenant-returns-mars",
-      "kind": "convergence",
+      "from": "fall-of-heliopolis",
+      "to": "castaway",
+      "kind": "time-jump",
       "certainty": "canonical",
-      "label": "Covenant forged",
-      "shortLabel": "Covenant forged",
+      "label": "Eight months",
+      "shortLabel": "Eight months",
       "books": [
+        "Dark Age",
         "Light Bringer"
       ],
-      "note": "Daughters, Volk, and House Raa unite with Darrow to relieve Mars."
+      "note": "The refugees spend eight months hiding after the rescue.",
+      "refs": [
+        7
+      ],
+      "locator": "Light Bringer · Chapter 1 · Castaway"
     },
     {
-      "from": "battle-of-phobos",
+      "from": "parley",
       "to": "sack-garter-hangar-17b",
-      "kind": "causal",
+      "kind": "divergence",
       "certainty": "canonical",
-      "label": "Lysander pivots",
-      "shortLabel": "Lysander pivots",
+      "label": "The lost alliance",
+      "shortLabel": "The lost alliance",
       "books": [
         "Light Bringer"
       ],
-      "note": "After Phobos, Lysander sails to Io, kills Atlas and Cassius, and seizes Eidmi."
+      "note": "Lysander kills Atlas but rejects the alliance Cassius hoped to secure.",
+      "refs": [
+        7
+      ],
+      "locator": "Light Bringer · Chapter 84 · Hangar 17B"
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "Read the first trilogy through Darrow’s experience. Iron Gold resumes a decade after Octavia’s fall. From then on the narrators occupy separate fronts, and the sequence follows shared events and the arrival of news.",
+    "uncertainty": "The chapter recaps and the publisher’s descriptions give usable intervals without a continuous calendar in months. Cassius’s reported death on Io and his later return are distinct events. Pax’s birth precedes Darrow’s first meeting with him.",
+    "refs": [
+      8,
+      9,
+      10,
+      11,
+      7,
+      12
+    ],
+    "travel": "A shared position aligns parallel accounts without asserting simultaneity. The opening broadcast in Dark Age returns in Virginia’s chapter 18, after the narrative has taken the reader back to Mercury."
+  }
 }

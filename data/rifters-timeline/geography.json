@@ -17,7 +17,10 @@
     "https://books.google.com/books?id=LTNBzQEACAAJ",
     "https://us.macmillan.com/books/9781466881136/behemothbmax/",
     "https://books.google.com/books/about/Behemoth_Seppuku.html?id=jwAZBAAAQBAJ",
-    "https://www.encyclopedia.com/arts/educational-magazines/watts-peter-1958"
+    "https://www.encyclopedia.com/arts/educational-magazines/watts-peter-1958",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Starfish.pdf",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Maelstrom.pdf",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Behemoth.pdf"
   ],
   "note": "After Maelstrom, five years pass before β-Max opens at Atlantis on the Mid-Atlantic Ridge. Seppuku continues the story on land. The break marks that gap. Within each volume the chart shows sequence rather than calendar years.",
   "scale": {
@@ -88,7 +91,7 @@
   "eras": [
     {
       "id": "rif-starfish",
-      "label": "Starfish: Abyssal Rift",
+      "label": "Starfish · Abyssal Rift",
       "dates": "Beebe Station",
       "t0": 0,
       "t1": 100,
@@ -97,7 +100,7 @@
     },
     {
       "id": "rif-maelstrom",
-      "label": "Maelstrom: Breakout",
+      "label": "Maelstrom · Breakout",
       "dates": "After Beebe",
       "t0": 100,
       "t1": 200,
@@ -126,22 +129,22 @@
   "tracks": [
     {
       "id": "rif-abyss-beebe",
-      "label": "Juan de Fuca & Abyss",
-      "sublabel": "Beebe Station & Atlantis",
+      "label": "Pacific and Atlantic",
+      "sublabel": "Beebe and Atlantis",
       "kind": "world",
       "tint": "#9c3543"
     },
     {
       "id": "rif-lenie-pathogen",
       "label": "Lenie Clarke & βehemoth",
-      "sublabel": "Meltdown Madonna vector",
+      "sublabel": "Clarke and the Mermaid myth",
       "kind": "personal",
       "tint": "#286d8a"
     },
     {
       "id": "rif-csira-corps",
       "label": "Grid Authority & CSIRA",
-      "sublabel": "Rowan, Desjardins, Triage",
+      "sublabel": "Rowan and Desjardins",
       "kind": "faction",
       "tint": "#2b7a57"
     },
@@ -156,133 +159,85 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Beebe Station Deep Rotation",
+      "label": "Beebe Station",
       "track": "rif-abyss-beebe",
       "t0": 8,
-      "t1": 90,
+      "t1": 85,
       "kind": "era",
       "books": [
         "Starfish"
       ],
-      "note": "Cybernetically altered rifters tend geothermal turbines three kilometers beneath the Pacific Ocean.",
-      "t0Range": [
-        0,
-        8
-      ],
-      "t1Range": [
-        90,
-        100
-      ]
+      "note": "The rifters live and work above the Juan de Fuca seabed until the disaster."
     },
     {
       "id": "sp-2",
-      "label": "Lenie's Meltdown Madonna Trail",
+      "label": "The Mermaid",
       "track": "rif-lenie-pathogen",
-      "t0": 114,
-      "t1": 192,
+      "t0": 111,
+      "t1": 180,
       "kind": "voyage",
       "books": [
         "Maelstrom"
       ],
-      "note": "Walking ashore from the abyss, Lenie seeds βehemoth across Oregon, California, and the Pacific Rim.",
-      "t0Range": [
-        104,
-        114
-      ],
-      "t1Range": [
-        192,
-        200
-      ]
+      "note": "Clarke crosses the Strip and becomes the subject of a spreading legend."
     },
     {
       "id": "sp-3",
-      "label": "Maelstrom Smart-Gel Speciation",
+      "label": "Electronic wildlife",
       "track": "rif-maelstrom-net",
-      "t0": 124,
-      "t1": 388,
+      "t0": 118,
+      "t1": 252,
       "kind": "cycle",
       "books": [
         "Maelstrom",
         "βehemoth"
       ],
-      "note": "Self-evolving smart-gel wildlife and viral software overwhelm human firewalls into an autonomous digital ecosystem.",
-      "t0Range": [
-        114,
-        124
-      ],
-      "t1Range": [
-        388,
-        398
-      ]
+      "note": "The network interludes track changes in the electronic creatures that borrow Clarke’s name."
     },
     {
       "id": "sp-4",
-      "label": "CSIRA Entropy Patrol Hunt",
+      "label": "The pursuit",
       "track": "rif-csira-corps",
-      "t0": 122,
-      "t1": 192,
+      "t0": 134,
+      "t1": 180,
       "kind": "war",
       "books": [
         "Maelstrom"
       ],
-      "note": "Desjardins and Jovellanos trace the consequences of Lenie’s passage through the Pacific Northwest.",
-      "t0Range": [
-        112,
-        122
-      ],
-      "t1Range": [
-        192,
-        200
-      ]
+      "note": "The recognition of an outbreak brings the pursuit of Clarke into focus."
     },
     {
       "id": "sp-5",
-      "label": "Atlantis Truce Breaks",
+      "label": "The truce frays",
       "track": "rif-abyss-beebe",
-      "t0": 208,
-      "t1": 294,
+      "t0": 212,
+      "t1": 266,
       "kind": "war",
       "books": [
         "βehemoth"
       ],
-      "note": "The uneasy peace between the rifters and the corporate survivors collapses.",
-      "t0Range": [
-        200,
-        208
-      ],
-      "t1Range": [
-        294,
-        300
-      ]
+      "note": "The uneasy peace collapses in the fighting at Atlantis."
     },
     {
       "id": "sp-6",
-      "label": "North America in Quarantine",
+      "label": "Quarantine on land",
       "track": "rif-lenie-pathogen",
-      "t0": 225,
-      "t1": 394,
+      "t0": 205,
+      "t1": 392,
       "kind": "era",
       "books": [
         "βehemoth"
       ],
-      "note": "The North American quarantine persists while the rifters shelter on the Mid-Atlantic Ridge.",
-      "t0Range": [
-        215,
-        225
-      ],
-      "t1Range": [
-        394,
-        400
-      ]
+      "note": "The continental crisis continues throughout the two parts of βehemoth."
     }
   ],
   "events": [
     {
       "id": "beebe-rifters-deployed",
-      "name": "Rifters Deployed to Beebe",
-      "t": 10,
+      "name": "Life at Beebe Station",
+      "t": 8,
       "segment": "rif-starfish",
-      "date": "Starfish",
+      "date": "First rotation",
       "era": "rif-starfish",
       "track": "rif-abyss-beebe",
       "kind": "milestone",
@@ -290,146 +245,419 @@
       "books": [
         "Starfish"
       ],
-      "note": "Grid Authority recruits abuse survivors and sociopaths, refitting their lungs for liquid oxygen three kilometers down.",
+      "note": "The station hangs above the Juan de Fuca seabed. Clarke and Lubin are among the adapted workers for whom the pressure outside can feel safer than the rooms inside.",
       "refs": [
-        6
-      ]
+        6,
+        11
+      ],
+      "locator": "Starfish · Constrictor and A Niche, pp. 16–37"
+    },
+    {
+      "id": "fischer-arrives",
+      "name": "Scanlon Recruits Fischer",
+      "date": "A past recalled",
+      "kind": "milestone",
+      "track": "rif-csira-corps",
+      "books": [
+        "Starfish"
+      ],
+      "note": "Gerry Fischer remembers his selection and transformation as he joins the group below. Scanlon calls him suited to the environment.",
+      "locator": "Starfish · Neotenous to Crush, pp. 42–54",
+      "refs": [
+        11
+      ],
+      "t": 18,
+      "segment": "rif-starfish",
+      "era": "rif-starfish"
     },
     {
       "id": "rift-adaptation-fischer",
-      "name": "Lenie Adapts; Fischer Slain",
-      "t": 34,
+      "name": "Fischer Stays Outside",
+      "t": 28,
       "segment": "rif-starfish",
-      "date": "Starfish",
+      "date": "Days away from Beebe",
       "era": "rif-starfish",
       "track": "rif-lenie-pathogen",
       "kind": "divergence",
       "books": [
         "Starfish"
       ],
-      "note": "Shedding surface victimhood under crushing pressure, Lenie turns lethal against station abuser Gerry Fischer."
+      "note": "After Brander’s abuse, Fischer stays out on the seabed. Clarke speaks to him outside. His final scene follows his decision to keep watch over her from a distance.",
+      "locator": "Starfish · Angel through Shadow, pp. 68–80",
+      "refs": [
+        11
+      ]
+    },
+    {
+      "id": "replacement",
+      "name": "The Replacement",
+      "date": "A week later",
+      "kind": "milestone",
+      "track": "rif-abyss-beebe",
+      "books": [
+        "Starfish"
+      ],
+      "note": "A new worker descends in the bathyscaphe. The crew’s account of Fischer differs from what the reader has just witnessed.",
+      "locator": "Starfish · Dancer, pp. 82–83",
+      "refs": [
+        11
+      ],
+      "t": 35,
+      "segment": "rif-starfish",
+      "era": "rif-starfish"
+    },
+    {
+      "id": "scanlon",
+      "name": "Scanlon’s Visit",
+      "date": "Second night at Beebe",
+      "kind": "discovery",
+      "track": "rif-csira-corps",
+      "books": [
+        "Starfish"
+      ],
+      "note": "The psychologist begins his station report as an outside observer. His visit will make him a subject of observation himself.",
+      "locator": "Starfish · Scream, pp. 126–139",
+      "refs": [
+        11
+      ],
+      "t": 43,
+      "segment": "rif-starfish",
+      "era": "rif-starfish"
+    },
+    {
+      "id": "quarantine",
+      "name": "A Room in Isolation",
+      "date": "After a week alone",
+      "kind": "milestone",
+      "track": "rif-csira-corps",
+      "books": [
+        "Starfish"
+      ],
+      "note": "Back above, Scanlon has spent a week under observation. His conversations with a machine take on new significance when Rowan explains the quarantine.",
+      "locator": "Starfish · Bubble and Enema, pp. 176–184",
+      "refs": [
+        11
+      ],
+      "t": 52,
+      "segment": "rif-starfish",
+      "era": "rif-starfish"
+    },
+    {
+      "id": "ground-zero",
+      "name": "What Lies Below",
+      "date": "Before the blast",
+      "kind": "revelation",
+      "track": "rif-abyss-beebe",
+      "books": [
+        "Starfish"
+      ],
+      "note": "Lubin explains the danger beneath the station. The crew realizes that the fault and the coast beyond it are also at risk.",
+      "locator": "Starfish · Ground Zero, pp. 192–195",
+      "refs": [
+        11
+      ],
+      "t": 60,
+      "segment": "rif-starfish",
+      "era": "rif-starfish"
     },
     {
       "id": "behemoth-discovered",
-      "name": "βehemoth Found at Channer Vent",
-      "t": 58,
+      "name": "Rowan Names βehemoth",
+      "t": 67,
       "segment": "rif-starfish",
-      "date": "Starfish",
+      "date": "During the quarantine",
       "era": "rif-starfish",
-      "track": "rif-abyss-beebe",
-      "kind": "discovery",
+      "track": "rif-csira-corps",
+      "kind": "revelation",
       "major": true,
       "books": [
         "Starfish"
       ],
-      "note": "An ancient pre-oxygen microbe lethal to all aerobic Earth life emerges beside Beebe Station's hydrothermal turbines."
+      "note": "Rowan tells Scanlon about the rival form of life. This is when Scanlon hears the name, well after the authorities have recognized the threat.",
+      "locator": "Starfish · Software, pp. 199–201",
+      "refs": [
+        11
+      ]
     },
     {
       "id": "rowan-desjardins-triage",
-      "name": "CSIRA Models Extinction",
+      "name": "The Choice of 1211",
       "t": 74,
       "segment": "rif-starfish",
-      "date": "Starfish",
+      "date": "A decision reconstructed",
       "era": "rif-starfish",
-      "track": "rif-csira-corps",
+      "track": "rif-maelstrom-net",
       "kind": "revelation",
       "books": [
         "Starfish"
       ],
-      "note": "Simulations prove βehemoth will overwrite Earth's biosphere if a single viable sample reaches sunlit waters."
+      "note": "The account shifts to the smart gel entrusted with choosing between two living systems. Rowan discovers that the assumptions behind its choice differ from hers.",
+      "locator": "Starfish · Racter, pp. 203–209",
+      "refs": [
+        11
+      ]
     },
     {
       "id": "beebe-nuclear-strike",
-      "name": "Nuclear Strike on Beebe",
-      "t": 92,
+      "name": "Beebe and Cascadia",
+      "t": 85,
       "segment": "rif-starfish",
-      "date": "Starfish",
+      "date": "Dawn",
       "era": "rif-starfish",
-      "track": "rif-csira-corps",
+      "track": "rif-abyss-beebe",
       "kind": "apocalypse",
       "major": true,
       "books": [
         "Starfish"
       ],
-      "note": "Choosing cold corporate triage, Grid Authority bombs its own rifters to entomb βehemoth—triggering a megatsunami instead."
+      "note": "Joel sees the blast from the lifter. Rowan watches the seabed shock reach Cascadia and the fault begin to slip. These are views of one catastrophe.",
+      "locator": "Starfish · Sunrise and Jericho, pp. 227–233",
+      "refs": [
+        11
+      ]
+    },
+    {
+      "id": "sinking",
+      "name": "Clarke and Joel Sink",
+      "date": "After the blast",
+      "kind": "milestone",
+      "track": "rif-lenie-pathogen",
+      "books": [
+        "Starfish"
+      ],
+      "note": "Trapped in a sinking craft with Joel, Clarke wonders whether the others swam far enough. The novel ends offshore.",
+      "locator": "Starfish · Detritus, pp. 234–239",
+      "refs": [
+        11
+      ],
+      "t": 94,
+      "segment": "rif-starfish",
+      "era": "rif-starfish"
+    },
+    {
+      "id": "rowan-next",
+      "name": "Murphy Visits Rowan",
+      "date": "The following day",
+      "kind": "milestone",
+      "track": "rif-csira-corps",
+      "books": [
+        "Maelstrom"
+      ],
+      "note": "The prelude returns first to Rowan and the consequences of the disaster. News brought by Elias Murphy complicates her claim to have saved the world.",
+      "locator": "Maelstrom · Messiah, pp. 10–12",
+      "refs": [
+        12
+      ],
+      "t": 104,
+      "segment": "rif-maelstrom",
+      "era": "rif-maelstrom"
     },
     {
       "id": "cascadia-tsunami-ascent",
-      "name": "Tsunami & Lenie's 3km Ascent",
-      "t": 114,
+      "name": "Clarke Walks East",
+      "t": 111,
       "segment": "rif-maelstrom",
-      "date": "Maelstrom",
+      "date": "After Beebe",
       "era": "rif-maelstrom",
       "track": "rif-lenie-pathogen",
-      "kind": "jump",
+      "kind": "milestone",
       "major": true,
       "books": [
         "Maelstrom"
       ],
-      "note": "Bearing dormant βehemoth in her blood, Lenie climbs from the ruined seafloor onto the tsunami-scoured Oregon coast."
+      "note": "Clarke makes for the coast along the seafloor. The climb out of darkness is separate from the later scrutiny of disease on the Strip.",
+      "locator": "Maelstrom · Mermaid, pp. 14–15",
+      "refs": [
+        12
+      ]
+    },
+    {
+      "id": "net-agenda",
+      "name": "The Breeder",
+      "date": "Early in the pursuit",
+      "kind": "milestone",
+      "track": "rif-maelstrom-net",
+      "books": [
+        "Maelstrom"
+      ],
+      "note": "The book starts measuring another protagonist by its size in memory. Successive interludes trace the growth of the electronic wildlife.",
+      "locator": "Maelstrom · 94 Megabytes, pp. 25–27",
+      "refs": [
+        12
+      ],
+      "t": 118,
+      "segment": "rif-maelstrom",
+      "era": "rif-maelstrom"
+    },
+    {
+      "id": "meltdown-madonna-outbreak",
+      "name": "The Mermaid of the Strip",
+      "t": 127,
+      "segment": "rif-maelstrom",
+      "date": "Before South Bend",
+      "era": "rif-maelstrom",
+      "track": "rif-lenie-pathogen",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Maelstrom"
+      ],
+      "note": "Perreault follows sightings of an increasingly mythic figure. At South Bend the woman herself leaves a dead man behind.",
+      "locator": "Maelstrom · Maps and Legends and An Invitation to Dance, pp. 38–39 and 57–58",
+      "refs": [
+        12
+      ]
+    },
+    {
+      "id": "entropy-patrol-pursuit",
+      "name": "The Oregon Beachhead",
+      "t": 134,
+      "segment": "rif-maelstrom",
+      "date": "During the pursuit",
+      "era": "rif-maelstrom",
+      "track": "rif-csira-corps",
+      "kind": "discovery",
+      "books": [
+        "Maelstrom"
+      ],
+      "note": "Desjardins confronts evidence that βehemoth already occupies part of the Oregon coast. The evidence and the Mermaid stories circulate through different channels.",
+      "locator": "Maelstrom · Beachhead, pp. 85–88",
+      "refs": [
+        12
+      ]
     },
     {
       "id": "lubin-surfaces-west-coast",
-      "name": "Ken Lubin Surfaces for Revenge",
-      "t": 128,
+      "name": "Lubin on the Island",
+      "t": 142,
       "segment": "rif-maelstrom",
-      "date": "Maelstrom",
+      "date": "More than a month waiting",
       "era": "rif-maelstrom",
       "track": "rif-abyss-beebe",
       "kind": "milestone",
       "books": [
         "Maelstrom"
       ],
-      "note": "Escaping the Juan de Fuca collapse separately, former black-ops enforcer Lubin cuts south through shadow networks."
+      "note": "Lubin has survived apart from Clarke, hunting and finding fresh water on an island. The reader catches up with him after a month of waiting.",
+      "locator": "Maelstrom · Warhorse, pp. 117–120",
+      "refs": [
+        12
+      ]
     },
     {
-      "id": "meltdown-madonna-outbreak",
-      "name": "Meltdown Madonna Spreads",
-      "t": 148,
-      "segment": "rif-maelstrom",
-      "date": "Maelstrom",
-      "era": "rif-maelstrom",
-      "track": "rif-lenie-pathogen",
-      "kind": "apocalypse",
-      "major": true,
+      "id": "rowan-board",
+      "name": "The Boardroom Summons",
+      "date": "Later in the hunt",
+      "kind": "convergence",
+      "track": "rif-csira-corps",
       "books": [
         "Maelstrom"
       ],
-      "note": "Consumed by vengeance against surface society, Lenie turns coastal cities into hot zones while refugees hail her as a dark saint."
+      "note": "Rowan asks Desjardins to bring Lubin to her boardroom. Their interests meet as the search for Clarke becomes urgent.",
+      "locator": "Maelstrom · Crucifixion, with Spiders, pp. 202–209",
+      "refs": [
+        12
+      ],
+      "t": 151,
+      "segment": "rif-maelstrom",
+      "era": "rif-maelstrom"
+    },
+    {
+      "id": "alice",
+      "name": "Alice and Spartacus",
+      "date": "During the pursuit",
+      "kind": "revelation",
+      "track": "rif-csira-corps",
+      "books": [
+        "Maelstrom"
+      ],
+      "note": "The argument over what Alice Jovellanos has done to Desjardins is followed by her explanation. He can no longer count on his imposed conscience.",
+      "locator": "Maelstrom · Behind the Lines and Spartacus, pp. 217–223",
+      "refs": [
+        12
+      ],
+      "t": 160,
+      "segment": "rif-maelstrom",
+      "era": "rif-maelstrom"
     },
     {
       "id": "maelstrom-smartgel-wildlife",
-      "name": "Maelstrom Net Turns Wild",
-      "t": 164,
+      "name": "The Anemone Story",
+      "t": 171,
       "segment": "rif-maelstrom",
-      "date": "Maelstrom",
+      "date": "At the confrontation",
       "era": "rif-maelstrom",
       "track": "rif-maelstrom-net",
-      "kind": "divergence",
+      "kind": "revelation",
       "major": true,
       "books": [
         "Maelstrom"
       ],
-      "note": "Evolving faster than human code, predatory Maelstrom intelligences sever Grid Authority's control over N'AmPac infrastructure."
+      "note": "Desjardins explains the electronic amplification of Clarke’s notoriety to Clarke and Lubin. The crowds and the digital traffic are parts of the same story.",
+      "locator": "Maelstrom · Adaptive Shatter, pp. 254–256",
+      "refs": [
+        12
+      ]
     },
     {
-      "id": "entropy-patrol-pursuit",
-      "name": "Desjardins & Alice Hunt Lenie",
-      "t": 184,
-      "segment": "rif-maelstrom",
-      "date": "Maelstrom",
-      "era": "rif-maelstrom",
-      "track": "rif-csira-corps",
-      "kind": "battle",
+      "id": "spare",
+      "name": "Lubin Listens",
+      "date": "After the explanation",
+      "kind": "convergence",
+      "track": "rif-abyss-beebe",
       "books": [
         "Maelstrom"
       ],
-      "note": "Achilles Desjardins and Alice Jovellanos trace Lenie's vector only to realize terrestrial containment has already failed."
+      "note": "With Clarke within reach, Lubin lets her continue. Killing the woman he has tracked now seems absurd to him.",
+      "locator": "Maelstrom · Adaptive Shatter, pp. 259–261",
+      "refs": [
+        12
+      ],
+      "t": 180,
+      "segment": "rif-maelstrom",
+      "era": "rif-maelstrom"
+    },
+    {
+      "id": "atlantic",
+      "name": "Clarke Finds Rowan",
+      "date": "Closing scene",
+      "kind": "milestone",
+      "track": "rif-abyss-beebe",
+      "books": [
+        "Maelstrom"
+      ],
+      "note": "In her refuge on the Mid-Atlantic Ridge, Rowan finds Clarke standing in the corridor. The move to the ridge has already happened when this novel closes.",
+      "locator": "Maelstrom · A Niche, pp. 262–266",
+      "refs": [
+        12
+      ],
+      "t": 193,
+      "segment": "rif-maelstrom",
+      "era": "rif-maelstrom"
+    },
+    {
+      "id": "quarantined-continent",
+      "name": "A Quarantined Continent",
+      "t": 205,
+      "segment": "rif-bmax",
+      "date": "Five years on",
+      "era": "rif-bmax",
+      "track": "rif-csira-corps",
+      "kind": "milestone",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "Desjardins looks back five years to Clarke’s emergence. The fight on land has continued while the survivors below tried to build a refuge.",
+      "refs": [
+        7,
+        13
+      ],
+      "locator": "β-Max · ’lawbreaker, pp. 10–12"
     },
     {
       "id": "atlantis-truce",
-      "name": "Five Years at Atlantis",
-      "t": 210,
+      "name": "The Truce at Atlantis",
+      "t": 212,
       "segment": "rif-bmax",
       "date": "Five years after Maelstrom",
       "era": "rif-bmax",
@@ -438,246 +666,500 @@
       "books": [
         "βehemoth"
       ],
-      "note": "The opening finds Lenie Clarke and Ken Lubin on the Mid-Atlantic Ridge, five years after Maelstrom. Rifters and corporate survivors share the sanctuary.",
+      "note": "Clarke has spent five years on the Mid-Atlantic Ridge. The armistice between the rifters and the corporate refugees is fragile.",
       "refs": [
         7,
         8,
-        9
+        13
       ],
-      "major": true
+      "major": true,
+      "locator": "β-Max · Counterstrike and Outgroup, pp. 14–21 and 31"
     },
     {
-      "id": "quarantined-continent",
-      "name": "North America in Quarantine",
-      "t": 226,
+      "id": "atlantis-threat",
+      "name": "The Refuge Is Exposed",
+      "t": 222,
       "segment": "rif-bmax",
-      "date": "β-Max",
+      "date": "Before open fighting",
       "era": "rif-bmax",
+      "track": "rif-lenie-pathogen",
+      "kind": "discovery",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "Rowan and Seger discuss why evidence of βehemoth here defies their assumptions about the deep Atlantic. The truce comes under pressure.",
+      "refs": [
+        13
+      ],
+      "locator": "β-Max · Confidence Limits, pp. 45–49"
+    },
+    {
+      "id": "alice-memory",
+      "name": "Alice Revisited",
+      "date": "A retrospective portrait",
+      "kind": "revelation",
+      "track": "rif-csira-corps",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "The narrative goes back to Alice’s apology and the danger she faces from the man she helped free. The visit belongs to Desjardins’s past.",
+      "locator": "β-Max · Portrait of the Sadist as a Team Player, pp. 104–110",
+      "refs": [
+        13
+      ],
+      "t": 232,
+      "segment": "rif-bmax",
+      "era": "rif-bmax"
+    },
+    {
+      "id": "atlantis-rifter-standoff",
+      "name": "Hostilities at Atlantis",
+      "t": 242,
+      "segment": "rif-bmax",
+      "date": "After the truce frays",
+      "era": "rif-bmax",
+      "track": "rif-abyss-beebe",
+      "kind": "battle",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "A clash involving Lisbeth Mak puts the corporate faction ahead. The rifters search the settlement as their peace gives way to open conflict.",
+      "refs": [
+        13
+      ],
+      "locator": "β-Max · Automechanica and Gravediggers, pp. 111–120"
+    },
+    {
+      "id": "lenie-net",
+      "name": "The Lenies Online",
+      "t": 252,
+      "segment": "rif-bmax",
+      "date": "Interlude",
+      "era": "rif-bmax",
+      "track": "rif-maelstrom-net",
+      "kind": "discovery",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "The electronic landscape still contains the Lenies and their adversaries. The name persists on the network while the woman remains below.",
+      "refs": [
+        13
+      ],
+      "locator": "β-Max · The Bloodhound Iterations, pp. 140–143"
+    },
+    {
+      "id": "rowan-dies",
+      "name": "The Flooded Lock",
+      "date": "During the conflict",
+      "kind": "death",
+      "track": "rif-abyss-beebe",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "Clarke shields Patricia Rowan as the compartment floods. She experiences Rowan’s death and calls out to Grace Nolan.",
+      "locator": "β-Max · Baptism, pp. 157–161",
+      "refs": [
+        13
+      ],
+      "t": 266,
+      "segment": "rif-bmax",
+      "era": "rif-bmax"
+    },
+    {
+      "id": "alyx",
+      "name": "A Promise to Alyx",
+      "date": "Before departure",
+      "kind": "milestone",
+      "track": "rif-lenie-pathogen",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "Clarke tries to reassure Rowan’s daughter about Lubin. Alyx’s suspicions survive the reassurance.",
+      "locator": "β-Max · Fulcrum, pp. 171–174",
+      "refs": [
+        13
+      ],
+      "t": 278,
+      "segment": "rif-bmax",
+      "era": "rif-bmax"
+    },
+    {
+      "id": "incoming",
+      "name": "Something New Arrives",
+      "date": "End of β-Max",
+      "kind": "revelation",
+      "track": "rif-csira-corps",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "Desjardins recognizes a new intervention from South Africa. Seppuku enters the account before the division between the two published parts.",
+      "locator": "β-Max · Incoming, pp. 175–177",
+      "refs": [
+        13
+      ],
+      "t": 293,
+      "segment": "rif-bmax",
+      "era": "rif-bmax"
+    },
+    {
+      "id": "return-ashore",
+      "name": "Approaching Fundy",
+      "t": 307,
+      "segment": "rif-seppuku",
+      "date": "Opening of Seppuku",
+      "era": "rif-seppuku",
+      "track": "rif-abyss-beebe",
+      "kind": "milestone",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "Clarke and Lubin approach the North American coast together after five years away. The seamills at Fundy loom over the route in.",
+      "refs": [
+        9,
+        13
+      ],
+      "major": true,
+      "locator": "Seppuku · Dune, pp. 179–186"
+    },
+    {
+      "id": "taka",
+      "name": "Taka on the Road",
+      "date": "On the mainland",
+      "kind": "milestone",
+      "track": "rif-lenie-pathogen",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "The journey shifts to Taka Ouellette and the people she treats. Her account on land runs alongside the rifters’ voyage.",
+      "locator": "Seppuku · Nightingale and Gehenna, pp. 187–193 and 197–204",
+      "refs": [
+        13
+      ],
+      "t": 319,
+      "segment": "rif-seppuku",
+      "era": "rif-seppuku"
+    },
+    {
+      "id": "desjardins-control",
+      "name": "Desjardins on Watch",
+      "t": 331,
+      "segment": "rif-seppuku",
+      "date": "In parallel",
+      "era": "rif-seppuku",
       "track": "rif-csira-corps",
       "kind": "milestone",
       "books": [
         "βehemoth"
       ],
-      "note": "The quarantine isolates North America as Desjardins accumulates power on land.",
+      "note": "Desjardins tries to maintain control as his electronic adversaries adapt. His viewpoint interrupts the journey on land.",
       "refs": [
-        7,
-        10
-      ]
+        13
+      ],
+      "locator": "Seppuku · Karma and Parsimony, pp. 216–221 and 244–246"
     },
     {
-      "id": "lenie-net",
-      "name": "Lenie’s Name Spreads Online",
-      "t": 246,
-      "segment": "rif-bmax",
-      "date": "β-Max",
-      "era": "rif-bmax",
-      "track": "rif-maelstrom-net",
+      "id": "seppuku-countermeasure",
+      "name": "A Changed Prognosis",
+      "t": 343,
+      "segment": "rif-seppuku",
+      "date": "After the two paths meet",
+      "era": "rif-seppuku",
+      "track": "rif-lenie-pathogen",
       "kind": "revelation",
       "books": [
         "βehemoth"
       ],
-      "note": "Digital creatures use Lenie’s name while she remains underwater.",
+      "note": "Ouellette explains to Clarke what she missed in her first assessment. The end of βehemoth would be only the beginning of the changes Seppuku might bring.",
       "refs": [
-        7
-      ]
+        13
+      ],
+      "locator": "Seppuku · Turncoat, pp. 250–255"
     },
     {
-      "id": "atlantis-rifter-standoff",
-      "name": "Truce Breaks at Atlantis",
-      "t": 268,
-      "segment": "rif-bmax",
-      "date": "β-Max",
-      "era": "rif-bmax",
-      "track": "rif-abyss-beebe",
-      "kind": "divergence",
-      "books": [
-        "βehemoth"
-      ],
-      "note": "Fighting erupts between the rifters and their former employers.",
-      "refs": [
-        9
-      ]
-    },
-    {
-      "id": "atlantis-threat",
-      "name": "βehemoth Reaches Atlantis",
-      "t": 290,
-      "segment": "rif-bmax",
-      "date": "β-Max",
-      "era": "rif-bmax",
-      "track": "rif-lenie-pathogen",
-      "kind": "discovery",
-      "books": [
-        "βehemoth"
-      ],
-      "note": "Even their refuge on the Mid-Atlantic Ridge cannot keep the threat outside.",
-      "refs": [
-        9
-      ]
-    },
-    {
-      "id": "return-ashore",
-      "name": "Lenie and Ken Return to Land",
-      "t": 318,
-      "segment": "rif-seppuku",
-      "date": "Seppuku",
-      "era": "rif-seppuku",
-      "track": "rif-abyss-beebe",
-      "kind": "convergence",
-      "books": [
-        "βehemoth"
-      ],
-      "note": "Clarke and Lubin leave the Atlantic for the quarantined continent.",
-      "refs": [
-        10,
-        9
-      ],
-      "major": true
-    },
-    {
-      "id": "desjardins-control",
-      "name": "Desjardins Seeks Control",
-      "t": 348,
-      "segment": "rif-seppuku",
-      "date": "Seppuku",
-      "era": "rif-seppuku",
-      "track": "rif-csira-corps",
+      "id": "clarke-doctor",
+      "name": "Clarke Takes a Shift",
+      "date": "After the warning",
       "kind": "milestone",
+      "track": "rif-lenie-pathogen",
       "books": [
         "βehemoth"
       ],
-      "note": "Desjardins seeks to preserve his power as the crisis spreads.",
+      "note": "Clarke puts what she learned at Ouellette’s side into practice. The doctor’s influence continues even as their circumstances change.",
+      "locator": "Seppuku · Decirculate, pp. 265–270",
       "refs": [
-        10
-      ]
+        13
+      ],
+      "t": 354,
+      "segment": "rif-seppuku",
+      "era": "rif-seppuku"
     },
     {
-      "id": "seppuku-countermeasure",
-      "name": "The Seppuku Question",
-      "t": 380,
-      "segment": "rif-seppuku",
-      "date": "Seppuku",
-      "era": "rif-seppuku",
+      "id": "taka-choice",
+      "name": "Taka’s Last Reckoning",
+      "date": "Before Sudbury",
+      "kind": "milestone",
       "track": "rif-lenie-pathogen",
-      "kind": "discovery",
       "books": [
         "βehemoth"
       ],
-      "note": "Lenie, Ken and Taka investigate whether Seppuku offers a way out.",
+      "note": "Taka measures what she has done against the future she expects others to see. Her final thoughts turn to Dave.",
+      "locator": "Seppuku · Expiration Date, pp. 318–321",
       "refs": [
-        10
-      ]
+        13
+      ],
+      "t": 365,
+      "segment": "rif-seppuku",
+      "era": "rif-seppuku"
+    },
+    {
+      "id": "sudbury",
+      "name": "Sudbury",
+      "date": "The final approach",
+      "kind": "battle",
+      "track": "rif-csira-corps",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "Clarke and Lubin reach Sudbury together. They have to decide whether the power Desjardins claims will outlast him.",
+      "locator": "Seppuku · Bastille, pp. 322–335",
+      "refs": [
+        13
+      ],
+      "t": 377,
+      "segment": "rif-seppuku",
+      "era": "rif-seppuku"
+    },
+    {
+      "id": "last-chance",
+      "name": "Another Chance",
+      "date": "After the confrontation",
+      "kind": "milestone",
+      "track": "rif-abyss-beebe",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "Lubin kills Desjardins. The catastrophe Clarke fears does not follow, and she accepts Lubin’s offered hand. What the altered world will become remains open.",
+      "locator": "Seppuku · Empath, pp. 344–346",
+      "refs": [
+        13
+      ],
+      "t": 392,
+      "segment": "rif-seppuku",
+      "era": "rif-seppuku"
     }
   ],
   "links": [
     {
-      "from": "beebe-rifters-deployed",
+      "from": "fischer-arrives",
       "to": "rift-adaptation-fischer",
-      "kind": "causal",
+      "kind": "foreshadow",
+      "label": "Pre-adapted",
       "certainty": "canonical",
-      "label": "Abyssal change",
-      "shortLabel": "Abyssal change",
       "books": [
         "Starfish"
       ],
-      "note": "Deep-sea isolation and cybernetic rewiring transform Lenie from victim into predator."
+      "locator": "Starfish · Crush and Shadow",
+      "refs": [
+        11
+      ],
+      "note": "Fischer’s selection takes on a new meaning when he elects to stay outside."
     },
     {
-      "from": "behemoth-discovered",
-      "to": "rowan-desjardins-triage",
+      "from": "scanlon",
+      "to": "quarantine",
       "kind": "causal",
+      "label": "An exposed observer",
       "certainty": "canonical",
-      "label": "Extinction model",
-      "shortLabel": "Extinction model",
       "books": [
         "Starfish"
       ],
-      "note": "Telemetry from Channer Vent alerts Rowan and CSIRA to an existential biosphere threat."
+      "locator": "Starfish · Scream and Bubble",
+      "refs": [
+        11
+      ],
+      "note": "The man who watched the station crew returns to close surveillance himself."
     },
     {
-      "from": "rowan-desjardins-triage",
+      "from": "ground-zero",
       "to": "beebe-nuclear-strike",
-      "kind": "causal",
+      "kind": "foreshadow",
+      "label": "A fault at risk",
       "certainty": "canonical",
-      "label": "Sterilize rift",
-      "shortLabel": "Sterilize rift",
       "books": [
         "Starfish"
       ],
-      "note": "Corporate triage sacrifices the Beebe crew to entomb βehemoth under seabed rock."
+      "locator": "Starfish · Ground Zero and Jericho",
+      "refs": [
+        11
+      ],
+      "note": "The danger Lubin describes becomes visible on Rowan’s display."
     },
     {
       "from": "beebe-nuclear-strike",
+      "to": "sinking",
+      "kind": "causal",
+      "label": "After the blast",
+      "certainty": "canonical",
+      "books": [
+        "Starfish"
+      ],
+      "locator": "Starfish · Sunrise and Detritus",
+      "refs": [
+        11
+      ],
+      "note": "The apparent escape ends underwater."
+    },
+    {
+      "from": "sinking",
       "to": "cascadia-tsunami-ascent",
-      "kind": "causal",
+      "kind": "convergence",
+      "label": "Still alive",
       "certainty": "canonical",
-      "label": "Strike backfires",
-      "shortLabel": "Strike backfires",
       "books": [
         "Starfish",
         "Maelstrom"
       ],
-      "note": "Instead of sealing βehemoth, the blast unleashes a tsunami and drives Lenie to the surface."
-    },
-    {
-      "from": "beebe-nuclear-strike",
-      "to": "lubin-surfaces-west-coast",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Lubin survives",
-      "shortLabel": "Lubin survives",
-      "books": [
-        "Starfish",
-        "Maelstrom"
+      "locator": "Starfish · Detritus and Maelstrom · Mermaid",
+      "refs": [
+        11,
+        12
       ],
-      "note": "Ken Lubin escapes the destroyed station determined to settle accounts with Grid Authority."
-    },
-    {
-      "from": "cascadia-tsunami-ascent",
-      "to": "meltdown-madonna-outbreak",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Living vector",
-      "shortLabel": "Living vector",
-      "books": [
-        "Maelstrom"
-      ],
-      "note": "Lenie carries βehemoth directly into coastal populations and refugee camps."
-    },
-    {
-      "from": "cascadia-tsunami-ascent",
-      "to": "maelstrom-smartgel-wildlife",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Grid chaos",
-      "shortLabel": "Grid chaos",
-      "books": [
-        "Maelstrom"
-      ],
-      "note": "Power-grid disruptions and frantic countermeasures accelerate smart-gel evolution."
+      "note": "The next novel picks up Clarke’s survival at sea."
     },
     {
       "from": "meltdown-madonna-outbreak",
-      "to": "entropy-patrol-pursuit",
-      "kind": "causal",
+      "to": "maelstrom-smartgel-wildlife",
+      "kind": "foreshadow",
+      "label": "A manufactured legend",
       "certainty": "canonical",
-      "label": "CSIRA deploys",
-      "shortLabel": "CSIRA deploys",
       "books": [
         "Maelstrom"
       ],
-      "note": "Desjardins and Alice race down the coast to trace Lenie's infection path."
+      "locator": "Maelstrom · Maps and Legends and Adaptive Shatter",
+      "refs": [
+        12
+      ],
+      "note": "The early stories become evidence in the later explanation of Anemone."
+    },
+    {
+      "from": "lubin-surfaces-west-coast",
+      "to": "rowan-board",
+      "kind": "convergence",
+      "label": "The hunter returns",
+      "certainty": "canonical",
+      "books": [
+        "Maelstrom"
+      ],
+      "locator": "Maelstrom · Warhorse and Crucifixion, with Spiders",
+      "refs": [
+        12
+      ],
+      "note": "The island survivor reappears in Rowan’s summons."
+    },
+    {
+      "from": "alice",
+      "to": "alice-memory",
+      "kind": "foreshadow",
+      "label": "An apology revisited",
+      "certainty": "canonical",
+      "books": [
+        "Maelstrom",
+        "βehemoth"
+      ],
+      "locator": "Maelstrom · Spartacus and β-Max · Portrait of the Sadist as a Team Player",
+      "refs": [
+        12,
+        13
+      ],
+      "note": "The later portrait returns to the apology with the reader now able to see the danger Alice faces."
+    },
+    {
+      "from": "atlantic",
+      "to": "atlantis-truce",
+      "kind": "foreshadow",
+      "label": "Five years on",
+      "certainty": "canonical",
+      "books": [
+        "Maelstrom",
+        "βehemoth"
+      ],
+      "locator": "Maelstrom · A Niche and β-Max · Counterstrike",
+      "refs": [
+        12,
+        13
+      ],
+      "note": "The meeting on the ridge leads into years of uneasy coexistence."
     },
     {
       "from": "atlantis-threat",
-      "to": "return-ashore",
+      "to": "atlantis-rifter-standoff",
       "kind": "causal",
+      "label": "Truce under strain",
       "certainty": "canonical",
-      "label": "Return to land",
       "books": [
         "βehemoth"
       ],
-      "note": "The crisis at Atlantis drives Lenie and Ken back to North America."
+      "locator": "β-Max · Outgroup to Automechanica",
+      "refs": [
+        13
+      ],
+      "note": "The new threat heightens distrust between the groups."
+    },
+    {
+      "from": "rowan-dies",
+      "to": "alyx",
+      "kind": "causal",
+      "label": "A mother lost",
+      "certainty": "canonical",
+      "books": [
+        "βehemoth"
+      ],
+      "locator": "β-Max · Baptism and Fulcrum",
+      "refs": [
+        13
+      ],
+      "note": "Alyx’s understanding of the death complicates Clarke’s decision to travel with Lubin."
+    },
+    {
+      "from": "incoming",
+      "to": "seppuku-countermeasure",
+      "kind": "foreshadow",
+      "label": "A second account",
+      "certainty": "canonical",
+      "books": [
+        "βehemoth"
+      ],
+      "locator": "β-Max · Incoming and Seppuku · Turncoat",
+      "refs": [
+        13
+      ],
+      "note": "Taka’s reassessment complicates the earlier description of the intervention."
+    },
+    {
+      "from": "return-ashore",
+      "to": "sudbury",
+      "kind": "convergence",
+      "label": "The inland journey",
+      "certainty": "canonical",
+      "books": [
+        "βehemoth"
+      ],
+      "locator": "Seppuku · Dune to Bastille",
+      "refs": [
+        13
+      ],
+      "note": "The two rifters’ journey ends at Desjardins’s stronghold."
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "Read the novels in sequence. The two parts of βehemoth, published separately as β-Max and Seppuku, share a single volume here. Page numbers count PDF pages in the linked Feedbooks editions.",
+    "uncertainty": "The opening of Maelstrom already looks back on the blast. Its final scene reaches the Mid-Atlantic Ridge before the five-year break. Desjardins’s portraits in β-Max look back over his life, so their positions mark revelations to the reader.",
+    "travel": "Clarke and Lubin survive separately. Follow Clarke from the sinking craft to the Strip and Lubin from the island. The Lenies on the network follow a third history.",
+    "refs": [
+      8,
+      11,
+      12,
+      13
+    ]
+  }
 }

@@ -5,16 +5,23 @@
     290,
     36
   ],
-  "calendar": "Dual-Scale Tower Chronology",
+  "calendar": "The ascent and the divided crew",
   "sources": [
     "https://en.wikipedia.org/wiki/Senlin_Ascends",
     "https://books-of-babel.fandom.com/wiki/The_Tower_of_Babel",
     "https://books-of-babel.fandom.com/wiki/Senlin_Ascends",
     "https://books-of-babel.fandom.com/wiki/Arm_of_the_Sphinx",
     "https://books-of-babel.fandom.com/wiki/The_Hod_King",
-    "https://books-of-babel.fandom.com/wiki/The_Fall_of_Babel"
+    "https://books-of-babel.fandom.com/wiki/The_Fall_of_Babel",
+    "https://www.thebooksofbabel.com/thebooksofbabel",
+    "https://sagasandsass.com/arm-of-the-sphinx-summary/",
+    "https://sagasandsass.com/the-hod-king-by-josiah-bancroft-a-summary/",
+    "https://sagasandsass.com/the-fall-of-babel-by-josiah-bancroft-a-summary/",
+    "https://www.fantasybookreview.co.uk/Josiah-Bancroft/The-Hod-King.html",
+    "https://fantasybookcritic.blogspot.com/2021/11/interview-with-josiah-bancroft.html",
+    "https://sagasandsass.com/senlin-ascends-summary/"
   ],
-  "note": "A continuous 12-month vertical ascent anchored against centuries of Bricklayer myth and Luc Marat's 9-year schism",
+  "note": "The first two bands show the Tower’s older history as the crew learns it later. The middle of the chart aligns three overlapping Pelphia stories with Adam’s separate journey above.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -70,60 +77,48 @@
   "axis": {
     "ticks": [
       {
-        "t": 8,
+        "t": 10,
         "segment": "tower-founding",
-        "label": "Centuries Prior",
-        "major": true
+        "major": true,
+        "label": "Tower history"
       },
       {
-        "t": 108,
+        "t": 110,
         "segment": "sphinx-schism",
-        "label": "9 Years Prior",
-        "major": true
+        "major": true,
+        "label": "Before the crew"
       },
       {
-        "t": 208,
+        "t": 210,
         "segment": "book-1",
-        "label": "Months 1",
-        "major": true
+        "major": true,
+        "label": "Ascent"
       },
       {
-        "t": 308,
+        "t": 310,
         "segment": "book-2",
-        "label": "Months 4",
-        "major": true
+        "major": true,
+        "label": "The Sphinx"
       },
       {
-        "t": 408,
+        "t": 410,
         "segment": "book-3",
-        "label": "Months 9",
-        "major": true
+        "major": true,
+        "label": "Parallel paths"
       },
       {
-        "t": 488,
-        "segment": "book-3",
-        "label": "10",
-        "major": false
-      },
-      {
-        "t": 508,
+        "t": 510,
         "segment": "book-4",
-        "label": "Months 11",
-        "major": true
-      },
-      {
-        "t": 588,
-        "segment": "book-4",
-        "label": "12",
-        "major": false
+        "major": true,
+        "label": "Reunion"
       }
     ]
   },
   "eras": [
     {
       "id": "tower-founding",
-      "label": "Bricklayer & Tower Founding",
-      "dates": "Centuries Prior",
+      "label": "The Brick Layer",
+      "dates": "Tower history",
       "t0": 0,
       "t1": 100,
       "segment": "tower-founding",
@@ -131,8 +126,8 @@
     },
     {
       "id": "sphinx-schism",
-      "label": "Sphinx's Vigil & Marat Split",
-      "dates": "9 Years Prior",
+      "label": "Marat and the Sphinx",
+      "dates": "Before the crew",
       "t0": 100,
       "t1": 200,
       "segment": "sphinx-schism",
@@ -141,7 +136,7 @@
     {
       "id": "book-1",
       "label": "Senlin Ascends",
-      "dates": "Months 1–3",
+      "dates": "Ascent",
       "t0": 200,
       "t1": 300,
       "segment": "book-1",
@@ -150,7 +145,7 @@
     {
       "id": "book-2",
       "label": "Arm of the Sphinx",
-      "dates": "Months 4–8",
+      "dates": "The Sphinx",
       "t0": 300,
       "t1": 400,
       "segment": "book-2",
@@ -158,8 +153,8 @@
     },
     {
       "id": "book-3",
-      "label": "The Hod King",
-      "dates": "Months 9–10",
+      "label": "Pelphia and Nebos",
+      "dates": "Parallel paths",
       "t0": 400,
       "t1": 500,
       "segment": "book-3",
@@ -168,7 +163,7 @@
     {
       "id": "book-4",
       "label": "The Fall of Babel",
-      "dates": "Months 11–12",
+      "dates": "Reunion",
       "t0": 500,
       "t1": 600,
       "segment": "book-4",
@@ -179,28 +174,28 @@
     {
       "id": "senlin-track",
       "label": "Thomas Senlin & Marya",
-      "sublabel": "Ascent, Pelphia & Hod King",
+      "sublabel": "The search for Marya",
       "kind": "personal",
       "tint": "#9c3543"
     },
     {
       "id": "crew-track",
       "label": "Edith, Voleta, Iren & Crew",
-      "sublabel": "Stone Cloud & State of Art",
+      "sublabel": "Stone Cloud and State of the Art",
       "kind": "thread",
       "tint": "#286d8a"
     },
     {
       "id": "adam-nebos",
       "label": "Adam Boreas & Nebos",
-      "sublabel": "Collar of Heaven & Starship Ark",
+      "sublabel": "The Wall Walker and Nebos",
       "kind": "realm",
       "tint": "#2b7a57"
     },
     {
       "id": "war-track",
       "label": "The Sphinx vs. Luc Marat",
-      "sublabel": "Hod Rebellion & Ringdom 64",
+      "sublabel": "Hods and the Sphinx",
       "kind": "faction",
       "tint": "#b57d18"
     }
@@ -211,62 +206,62 @@
       "label": "Thomas Senlin",
       "color": "#1652b8",
       "region": "senlin-track",
-      "tStart": 206,
-      "tEnd": 598,
-      "note": "Complete vertical transformation of Thomas Senlin from naive honeymooner in The Market to saboteur of the Hod King."
+      "tStart": 204,
+      "tEnd": 595,
+      "note": "Senlin searches for Marya and later works against Marat."
     },
     {
       "id": "rb-2",
       "label": "Edith Winters",
       "color": "#b52332",
       "region": "senlin-track",
-      "tStart": 230,
-      "tEnd": 584,
-      "note": "Rises from branded Parlor survivor to captain of State of Art and heir to the Sphinx's guardianship of the Tower."
+      "tStart": 225,
+      "tEnd": 595,
+      "note": "Edith commands the State of the Art and stays with the Tower."
     },
     {
       "id": "rb-3",
       "label": "Adam Boreas",
       "color": "#0c7c66",
       "region": "senlin-track",
-      "tStart": 206,
-      "tEnd": 598,
-      "note": "Breaks from the crew at Ringdom 64 to scale the Collar of Heaven solo and unlock Nebos from within."
+      "tStart": 215,
+      "tEnd": 595,
+      "note": "Adam’s absence from the crew is explained in the last volume."
     },
     {
       "id": "rb-4",
       "label": "Marya Senlin",
       "color": "#c4680c",
       "region": "senlin-track",
-      "tStart": 206,
-      "tEnd": 598,
-      "note": "Survives abduction and Pelphia's gilded cage to protect daughter Olivet before reuniting with Senlin aboard Nebos."
+      "tStart": 204,
+      "tEnd": 595,
+      "note": "Marya’s disappearance and return frame the ascent."
     },
     {
       "id": "rb-5",
       "label": "Voleta Boreas",
       "color": "#742c94",
-      "region": "crew-track",
-      "tStart": 286,
-      "tEnd": 598,
-      "note": "Survives mortal gunshot in Pelphia via Red Hand's clay elixir and ascends with the crew to Nebos."
+      "region": "adam-nebos",
+      "tStart": 269,
+      "tEnd": 595,
+      "note": "Voleta works with Iren in Pelphia and later searches for Adam."
     },
     {
       "id": "rb-6",
       "label": "Luc Marat",
       "color": "#a8336e",
       "region": "war-track",
-      "tStart": 144,
-      "tEnd": 584,
-      "note": "Nine-year insurgent campaign from breaking with the Sphinx to the Hod King and his death storming Ringdom 64."
+      "tStart": 146,
+      "tEnd": 565,
+      "note": "Marat’s campaign against the Sphinx draws in both the hods and Senlin."
     }
   ],
   "sessions": [
     {
       "id": "sess-bab-marat-split",
-      "name": "Luc Marat Breaks with Sphinx",
-      "t0": 145,
-      "t1": 155,
+      "name": "Marat Refuses Service",
+      "t0": 146,
+      "t1": 150,
       "segment": "sphinx-schism",
       "region": "war-track",
       "members": [
@@ -279,14 +274,13 @@
     },
     {
       "id": "sess-bab-market",
-      "name": "Honeymoon Lost in The Market",
-      "t0": 207,
-      "t1": 217,
+      "name": "Lost in the Market",
+      "t0": 204,
+      "t1": 208,
       "segment": "book-1",
       "region": "senlin-track",
       "members": [
         "rb-1",
-        "rb-3",
         "rb-4"
       ],
       "eventId": "bab-market",
@@ -295,10 +289,26 @@
       ]
     },
     {
+      "id": "sess-bab-theft",
+      "name": "Robbed in the Basement",
+      "t0": 215,
+      "t1": 219,
+      "segment": "book-1",
+      "region": "senlin-track",
+      "members": [
+        "rb-1",
+        "rb-3"
+      ],
+      "eventId": "bab-theft",
+      "books": [
+        "Senlin Ascends"
+      ]
+    },
+    {
       "id": "sess-bab-parlor",
-      "name": "Parlor Escape & Edith Branded",
-      "t0": 231,
-      "t1": 241,
+      "name": "The Parlor Cage",
+      "t0": 225,
+      "t1": 229,
       "segment": "book-1",
       "region": "senlin-track",
       "members": [
@@ -311,10 +321,26 @@
       ]
     },
     {
+      "id": "sess-bab-ogier",
+      "name": "Marya’s Portrait",
+      "t0": 236,
+      "t1": 240,
+      "segment": "book-1",
+      "region": "senlin-track",
+      "members": [
+        "rb-1",
+        "rb-4"
+      ],
+      "eventId": "bab-ogier",
+      "books": [
+        "Senlin Ascends"
+      ]
+    },
+    {
       "id": "sess-bab-baths-heist",
-      "name": "Baths Heist & Ogier Painting",
-      "t0": 255,
-      "t1": 265,
+      "name": "The Stolen Painting",
+      "t0": 247,
+      "t1": 251,
       "segment": "book-1",
       "region": "senlin-track",
       "members": [
@@ -326,10 +352,59 @@
       ]
     },
     {
+      "id": "sess-bab-new-babel-trap",
+      "name": "At Goll’s Mercy",
+      "t0": 258,
+      "t1": 262,
+      "segment": "book-1",
+      "region": "senlin-track",
+      "members": [
+        "rb-1",
+        "rb-3"
+      ],
+      "eventId": "bab-new-babel-trap",
+      "books": [
+        "Senlin Ascends"
+      ]
+    },
+    {
+      "id": "sess-bab-siblings",
+      "name": "Adam’s Account",
+      "t0": 269,
+      "t1": 273,
+      "segment": "book-1",
+      "region": "adam-nebos",
+      "members": [
+        "rb-3",
+        "rb-5"
+      ],
+      "eventId": "bab-siblings",
+      "books": [
+        "Senlin Ascends"
+      ]
+    },
+    {
+      "id": "sess-bab-plan",
+      "name": "A Change of Ship",
+      "t0": 281,
+      "t1": 285,
+      "segment": "book-1",
+      "region": "crew-track",
+      "members": [
+        "rb-1",
+        "rb-3",
+        "rb-5"
+      ],
+      "eventId": "bab-plan",
+      "books": [
+        "Senlin Ascends"
+      ]
+    },
+    {
       "id": "sess-bab-stone-cloud",
-      "name": "Hijacking The Stone Cloud",
-      "t0": 287,
-      "t1": 297,
+      "name": "The Stone Cloud",
+      "t0": 292,
+      "t1": 296,
       "segment": "book-1",
       "region": "crew-track",
       "members": [
@@ -345,41 +420,9 @@
     },
     {
       "id": "sess-bab-sky-piracy",
-      "name": "Captain Tom Mudd Sky-Piracy",
-      "t0": 313,
-      "t1": 323,
-      "segment": "book-2",
-      "region": "crew-track",
-      "members": [
-        "rb-2",
-        "rb-5"
-      ],
-      "eventId": "bab-sky-piracy",
-      "books": [
-        "Arm of the Sphinx"
-      ]
-    },
-    {
-      "id": "sess-bab-silk-gardens",
-      "name": "Parley in the Silk Gardens",
-      "t0": 337,
-      "t1": 347,
-      "segment": "book-2",
-      "region": "war-track",
-      "members": [
-        "rb-1",
-        "rb-6"
-      ],
-      "eventId": "bab-silk-gardens",
-      "books": [
-        "Arm of the Sphinx"
-      ]
-    },
-    {
-      "id": "sess-bab-sphinx-contract",
-      "name": "Ringdom 64 & Sphinx Contract",
-      "t0": 373,
-      "t1": 383,
+      "name": "Pirates by Necessity",
+      "t0": 304,
+      "t1": 308,
       "segment": "book-2",
       "region": "crew-track",
       "members": [
@@ -388,19 +431,85 @@
         "rb-3",
         "rb-5"
       ],
-      "eventId": "bab-sphinx-contract",
+      "eventId": "bab-sky-piracy",
+      "books": [
+        "Arm of the Sphinx"
+      ]
+    },
+    {
+      "id": "sess-bab-windsock",
+      "name": "A Lead at Windsock",
+      "t0": 315,
+      "t1": 319,
+      "segment": "book-2",
+      "region": "senlin-track",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "bab-windsock",
+      "books": [
+        "Arm of the Sphinx"
+      ]
+    },
+    {
+      "id": "sess-bab-silk-gardens",
+      "name": "Marat at the Silk Reef",
+      "t0": 326,
+      "t1": 330,
+      "segment": "book-2",
+      "region": "war-track",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-6"
+      ],
+      "eventId": "bab-silk-gardens",
+      "books": [
+        "Arm of the Sphinx"
+      ]
+    },
+    {
+      "id": "sess-bab-escape",
+      "name": "Edith’s Arm Goes Dark",
+      "t0": 337,
+      "t1": 341,
+      "segment": "book-2",
+      "region": "crew-track",
+      "members": [
+        "rb-2",
+        "rb-5",
+        "rb-1"
+      ],
+      "eventId": "bab-escape",
+      "books": [
+        "Arm of the Sphinx"
+      ]
+    },
+    {
+      "id": "sess-bab-byron",
+      "name": "Byron Leads the Way",
+      "t0": 348,
+      "t1": 352,
+      "segment": "book-2",
+      "region": "war-track",
+      "members": [
+        "rb-2",
+        "rb-1"
+      ],
+      "eventId": "bab-byron",
       "books": [
         "Arm of the Sphinx"
       ]
     },
     {
       "id": "sess-bab-adam-collar",
-      "name": "Adam Climbs Collar of Heaven",
-      "t0": 387,
-      "t1": 397,
+      "name": "Adam Stays Above",
+      "t0": 360,
+      "t1": 364,
       "segment": "book-2",
       "region": "adam-nebos",
       "members": [
+        "rb-2",
         "rb-3"
       ],
       "eventId": "bab-adam-collar",
@@ -409,59 +518,11 @@
       ]
     },
     {
-      "id": "sess-bab-pelphia-secret",
-      "name": "Pelphia & Secret of Olivet",
-      "t0": 413,
-      "t1": 423,
-      "segment": "book-3",
-      "region": "senlin-track",
-      "members": [
-        "rb-1",
-        "rb-4"
-      ],
-      "eventId": "bab-pelphia-secret",
-      "books": [
-        "The Hod King"
-      ]
-    },
-    {
-      "id": "sess-bab-concert-ambush",
-      "name": "Concert Ambush & Voleta Shot",
-      "t0": 439,
-      "t1": 449,
-      "segment": "book-3",
-      "region": "crew-track",
-      "members": [
-        "rb-2",
-        "rb-5"
-      ],
-      "eventId": "bab-concert-ambush",
-      "books": [
-        "The Hod King"
-      ]
-    },
-    {
-      "id": "sess-bab-mola-ambit",
-      "name": "Mola Ambit & Hod King Rises",
-      "t0": 483,
-      "t1": 493,
-      "segment": "book-3",
-      "region": "war-track",
-      "members": [
-        "rb-1",
-        "rb-6"
-      ],
-      "eventId": "bab-mola-ambit",
-      "books": [
-        "The Hod King"
-      ]
-    },
-    {
       "id": "sess-bab-adam-nebos-trial",
-      "name": "Adam's Trial & Nebos Warren",
-      "t0": 509,
-      "t1": 519,
-      "segment": "book-4",
+      "name": "Adam in Nebos",
+      "t0": 366,
+      "t1": 370,
+      "segment": "book-2",
       "region": "adam-nebos",
       "members": [
         "rb-3"
@@ -472,66 +533,394 @@
       ]
     },
     {
-      "id": "sess-bab-marya-detonation",
-      "name": "Codeword 'Marya' Detonation",
-      "t0": 523,
-      "t1": 533,
-      "segment": "book-4",
+      "id": "sess-bab-arm",
+      "name": "Edith’s New Arm",
+      "t0": 372,
+      "t1": 376,
+      "segment": "book-2",
+      "region": "crew-track",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "bab-arm",
+      "books": [
+        "Arm of the Sphinx"
+      ]
+    },
+    {
+      "id": "sess-bab-ogier-paintings",
+      "name": "The Zoetrope",
+      "t0": 383,
+      "t1": 387,
+      "segment": "book-2",
+      "region": "war-track",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "bab-ogier-paintings",
+      "books": [
+        "Arm of the Sphinx"
+      ]
+    },
+    {
+      "id": "sess-bab-sphinx-contract",
+      "name": "A Change of Captain",
+      "t0": 393,
+      "t1": 397,
+      "segment": "book-2",
+      "region": "crew-track",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-5"
+      ],
+      "eventId": "bab-sphinx-contract",
+      "books": [
+        "Arm of the Sphinx"
+      ]
+    },
+    {
+      "id": "sess-bab-edith-order",
+      "name": "Edith Receives Orders",
+      "t0": 403,
+      "t1": 407,
+      "segment": "book-3",
+      "region": "crew-track",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "bab-edith-order",
+      "books": [
+        "The Hod King"
+      ]
+    },
+    {
+      "id": "sess-bab-pelphia-secret",
+      "name": "Senlin Undercover",
+      "t0": 412,
+      "t1": 416,
+      "segment": "book-3",
       "region": "senlin-track",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "bab-pelphia-secret",
+      "books": [
+        "The Hod King"
+      ]
+    },
+    {
+      "id": "sess-bab-orphans",
+      "name": "The Children Outside",
+      "t0": 418,
+      "t1": 422,
+      "segment": "book-3",
+      "region": "adam-nebos",
+      "members": [
+        "rb-3"
+      ],
+      "eventId": "bab-orphans",
+      "books": [
+        "The Fall of Babel"
+      ]
+    },
+    {
+      "id": "sess-bab-voleta",
+      "name": "Voleta at Court",
+      "t0": 421,
+      "t1": 425,
+      "segment": "book-3",
+      "region": "crew-track",
+      "members": [
+        "rb-5"
+      ],
+      "eventId": "bab-voleta",
+      "books": [
+        "The Hod King"
+      ]
+    },
+    {
+      "id": "sess-bab-pell",
+      "name": "Marya Warns Senlin",
+      "t0": 430,
+      "t1": 434,
+      "segment": "book-3",
+      "region": "senlin-track",
+      "members": [
+        "rb-1",
+        "rb-4"
+      ],
+      "eventId": "bab-pell",
+      "books": [
+        "The Hod King"
+      ]
+    },
+    {
+      "id": "sess-bab-hod",
+      "name": "Trapped at the Colosseum",
+      "t0": 439,
+      "t1": 443,
+      "segment": "book-3",
+      "region": "senlin-track",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "bab-hod",
+      "books": [
+        "The Hod King"
+      ]
+    },
+    {
+      "id": "sess-bab-concert-ambush",
+      "name": "Backstage with Marya",
+      "t0": 449,
+      "t1": 453,
+      "segment": "book-3",
+      "region": "crew-track",
+      "members": [
+        "rb-5",
+        "rb-4"
+      ],
+      "eventId": "bab-concert-ambush",
+      "books": [
+        "The Hod King"
+      ]
+    },
+    {
+      "id": "sess-bab-rescue",
+      "name": "Return to the Airship",
+      "t0": 459,
+      "t1": 463,
+      "segment": "book-3",
+      "region": "crew-track",
+      "members": [
+        "rb-2",
+        "rb-5"
+      ],
+      "eventId": "bab-rescue",
+      "books": [
+        "The Hod King"
+      ]
+    },
+    {
+      "id": "sess-bab-warren",
+      "name": "Shelter in the Warren",
+      "t0": 461,
+      "t1": 465,
+      "segment": "book-3",
+      "region": "adam-nebos",
+      "members": [
+        "rb-3"
+      ],
+      "eventId": "bab-warren",
+      "books": [
+        "The Fall of Babel"
+      ]
+    },
+    {
+      "id": "sess-bab-marya",
+      "name": "Edith Confronts Pell",
+      "t0": 469,
+      "t1": 473,
+      "segment": "book-3",
+      "region": "senlin-track",
+      "members": [
+        "rb-2",
+        "rb-4"
+      ],
+      "eventId": "bab-marya",
+      "books": [
+        "The Hod King"
+      ]
+    },
+    {
+      "id": "sess-bab-voleta-revived",
+      "name": "Voleta Calls for Adam",
+      "t0": 478,
+      "t1": 482,
+      "segment": "book-3",
+      "region": "crew-track",
+      "members": [
+        "rb-5"
+      ],
+      "eventId": "bab-voleta-revived",
+      "books": [
+        "The Hod King"
+      ]
+    },
+    {
+      "id": "sess-bab-vents",
+      "name": "Through the Vents",
+      "t0": 490,
+      "t1": 494,
+      "segment": "book-3",
+      "region": "war-track",
       "members": [
         "rb-1",
         "rb-6"
       ],
-      "eventId": "bab-marya-detonation",
+      "eventId": "bab-vents",
+      "books": [
+        "The Hod King"
+      ]
+    },
+    {
+      "id": "sess-bab-recording",
+      "name": "The Builder’s Murder",
+      "t0": 501,
+      "t1": 505,
+      "segment": "book-4",
+      "region": "adam-nebos",
+      "members": [
+        "rb-3"
+      ],
+      "eventId": "bab-recording",
       "books": [
         "The Fall of Babel"
       ]
     },
     {
-      "id": "sess-bab-pelphia-cilicia",
-      "name": "Pelphia Rescue & Cilicia Trap",
-      "t0": 549,
-      "t1": 559,
+      "id": "sess-bab-hod-king",
+      "name": "Inside the Hod King",
+      "t0": 510,
+      "t1": 514,
+      "segment": "book-4",
+      "region": "war-track",
+      "members": [
+        "rb-1",
+        "rb-6"
+      ],
+      "eventId": "bab-hod-king",
+      "books": [
+        "The Fall of Babel"
+      ]
+    },
+    {
+      "id": "sess-bab-refugees",
+      "name": "Refugees Aboard",
+      "t0": 520,
+      "t1": 524,
       "segment": "book-4",
       "region": "crew-track",
       "members": [
         "rb-2",
-        "rb-4",
         "rb-5"
       ],
-      "eventId": "bab-pelphia-cilicia",
+      "eventId": "bab-refugees",
       "books": [
         "The Fall of Babel"
       ]
     },
     {
-      "id": "sess-bab-ringdom64-siege",
-      "name": "Siege of Ringdom 64 & Edith",
-      "t0": 573,
-      "t1": 583,
+      "id": "sess-bab-sabotage",
+      "name": "The Hod King Destroyed",
+      "t0": 530,
+      "t1": 534,
+      "segment": "book-4",
+      "region": "war-track",
+      "members": [
+        "rb-1",
+        "rb-6"
+      ],
+      "eventId": "bab-sabotage",
+      "books": [
+        "The Fall of Babel"
+      ]
+    },
+    {
+      "id": "sess-bab-vote",
+      "name": "Edith Reaches Nebos",
+      "t0": 541,
+      "t1": 545,
+      "segment": "book-4",
+      "region": "adam-nebos",
+      "members": [
+        "rb-3",
+        "rb-2"
+      ],
+      "eventId": "bab-vote",
+      "books": [
+        "The Fall of Babel"
+      ]
+    },
+    {
+      "id": "sess-bab-workshop",
+      "name": "The Sphinx’s Messages",
+      "t0": 551,
+      "t1": 555,
+      "segment": "book-4",
+      "region": "war-track",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "bab-workshop",
+      "books": [
+        "The Fall of Babel"
+      ]
+    },
+    {
+      "id": "sess-bab-final",
+      "name": "Marat’s Last Stand",
+      "t0": 561,
+      "t1": 565,
       "segment": "book-4",
       "region": "war-track",
       "members": [
         "rb-2",
+        "rb-5",
+        "rb-1",
         "rb-6"
       ],
-      "eventId": "bab-ringdom64-siege",
+      "eventId": "bab-final",
+      "books": [
+        "The Fall of Babel"
+      ]
+    },
+    {
+      "id": "sess-bab-capstone",
+      "name": "The Capstone in Place",
+      "t0": 572,
+      "t1": 576,
+      "segment": "book-4",
+      "region": "adam-nebos",
+      "members": [
+        "rb-3",
+        "rb-5"
+      ],
+      "eventId": "bab-capstone",
+      "books": [
+        "The Fall of Babel"
+      ]
+    },
+    {
+      "id": "sess-bab-olivet",
+      "name": "Marya and Olivet Missing",
+      "t0": 581,
+      "t1": 585,
+      "segment": "book-4",
+      "region": "senlin-track",
+      "members": [
+        "rb-1",
+        "rb-4"
+      ],
+      "eventId": "bab-olivet",
       "books": [
         "The Fall of Babel"
       ]
     },
     {
       "id": "sess-bab-nebos-launch",
-      "name": "Bridge Opens & Nebos Launches",
-      "t0": 588,
-      "t1": 598,
+      "name": "Nebos Lifts Away",
+      "t0": 591,
+      "t1": 595,
       "segment": "book-4",
       "region": "adam-nebos",
       "members": [
         "rb-1",
-        "rb-3",
         "rb-4",
-        "rb-5"
+        "rb-3",
+        "rb-5",
+        "rb-2"
       ],
       "eventId": "bab-nebos-launch",
       "books": [
@@ -542,95 +931,81 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Marat's 9-Year Hod Insurgency",
-      "track": "war-track",
-      "t0": 125,
-      "t1": 572,
-      "kind": "war",
+      "label": "Looking for Marya",
+      "track": "senlin-track",
+      "t0": 206,
+      "t1": 294,
+      "kind": "quest",
       "books": [
-        "Arm of the Sphinx",
-        "The Hod King",
-        "The Fall of Babel"
+        "Senlin Ascends"
       ],
-      "note": "9 Yrs Prior–Mo 12 — Covert preparation in Ringdom 6 culminating in the Hod King boring machine and Siege of Ringdom 64."
+      "note": "From the market to the ship."
     },
     {
       "id": "sp-2",
-      "label": "Marya's Captivity in Pelphia",
-      "track": "senlin-track",
-      "t0": 222,
-      "t1": 536,
-      "kind": "lifespan",
+      "label": "The Stone Cloud",
+      "track": "crew-track",
+      "t0": 306,
+      "t1": 395,
+      "kind": "voyage",
       "books": [
-        "Senlin Ascends",
-        "The Hod King",
-        "The Fall of Babel"
+        "Arm of the Sphinx"
       ],
-      "note": "Months 1–11 — From Marya's abduction in The Skirts through Olivet's infancy under Duke Wilhelm Pell until Edith's rescue."
+      "note": "The period of piracy ends with the crew’s reassignment."
     },
     {
       "id": "sp-3",
-      "label": "Stone Cloud Sky-Piracy",
-      "track": "crew-track",
-      "t0": 290,
-      "t1": 352,
-      "kind": "voyage",
-      "books": [
-        "Senlin Ascends",
-        "Arm of the Sphinx"
-      ],
-      "note": "Months 3–7 — Polite airship piracy under 'Captain Tom Mudd' until fuel exhaustion and The Ararat trap them."
-    },
-    {
-      "id": "sp-4",
-      "label": "Adam's Solitary Nebos Ascent",
+      "label": "Adam apart",
       "track": "adam-nebos",
-      "t0": 385,
-      "t1": 592,
-      "kind": "voyage",
+      "t0": 362,
+      "t1": 543,
+      "kind": "exile",
       "books": [
         "Arm of the Sphinx",
         "The Fall of Babel"
       ],
-      "note": "Months 8–12 — Adam climbs through the Collar of Heaven into hidden starship Nebos and joins the Warren conspiracy."
+      "note": "Adam’s story overlaps the Pelphia mission and the attack on the Tower."
+    },
+    {
+      "id": "sp-4",
+      "label": "Pelphia",
+      "track": "crew-track",
+      "t0": 405,
+      "t1": 480,
+      "kind": "quest",
+      "books": [
+        "The Hod King"
+      ],
+      "note": "The three accounts revisit the mission from different starting points."
     }
   ],
   "events": [
     {
       "id": "bab-founding",
-      "name": "Bricklayer Builds the Tower",
-      "t": 25,
+      "name": "The Brick Layer’s Work",
+      "t": 45,
       "segment": "tower-founding",
-      "date": "Centuries Prior",
+      "date": "Tower history",
       "era": "tower-founding",
       "track": "war-track",
-      "kind": "milestone",
+      "kind": "revelation",
       "major": true,
       "books": [
-        "The Fall of Babel"
+        "Arm of the Sphinx"
       ],
-      "note": "The mythic Bricklayer raises the 64-Ringdom Tower to lift starship-ark Nebos above a dying world."
-    },
-    {
-      "id": "bab-ogier-paintings",
-      "name": "64 Ogier Canvases Lock Bridge",
-      "t": 76,
-      "segment": "tower-founding",
-      "date": "Centuries Prior",
-      "era": "tower-founding",
-      "track": "adam-nebos",
-      "kind": "revelation",
-      "books": [
-        "The Fall of Babel"
+      "note": "The Sphinx describes the original builder and the secret left for the Tower’s completion. The account comes much later than the work.",
+      "locator": "Arm of the Sphinx · The library explanation",
+      "refs": [
+        7
       ],
-      "note": "After the Bricklayer's murder, 64 serialized Philip Ogier canvases form a hidden zoetrope key locking the Bridge of Babel."
+      "certainty": "inferred"
     },
     {
       "id": "bab-marat-split",
-      "name": "Luc Marat Breaks with Sphinx",
-      "t": 150,
+      "name": "Marat Refuses Service",
+      "t": 148,
       "segment": "sphinx-schism",
-      "date": "9 Years Prior",
+      "date": "Before the Silk Reef",
       "era": "sphinx-schism",
       "track": "war-track",
       "kind": "divergence",
@@ -638,14 +1013,19 @@
       "books": [
         "Arm of the Sphinx"
       ],
-      "note": "Former lieutenant Luc Marat breaks with the Sphinx, builds the Golden Zoo in Ringdom 6, and plots a violent hod revolution."
+      "note": "The Sphinx supplied Marat’s artificial legs. Marat refused to work for their maker and lost access to their power supply.",
+      "locator": "Arm of the Sphinx · Marat’s account",
+      "refs": [
+        7
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "bab-market",
-      "name": "Honeymoon Lost in The Market",
-      "t": 212,
+      "name": "Lost in the Market",
+      "t": 206,
       "segment": "book-1",
-      "date": "Month 1",
+      "date": "Honeymoon",
       "era": "book-1",
       "track": "senlin-track",
       "kind": "divergence",
@@ -653,57 +1033,147 @@
       "books": [
         "Senlin Ascends"
       ],
-      "note": "Schoolmaster Thomas Senlin loses new bride Marya in The Market and is robbed by Adam Boreas in The Basement."
+      "note": "Senlin loses Marya in the crowd. Days of searching outside precede his entry into the Tower.",
+      "locator": "Senlin Ascends · The market below the Tower",
+      "refs": [
+        12,
+        6
+      ]
+    },
+    {
+      "id": "bab-theft",
+      "name": "Robbed in the Basement",
+      "t": 217,
+      "segment": "book-1",
+      "date": "First ascent",
+      "era": "book-1",
+      "track": "senlin-track",
+      "kind": "milestone",
+      "books": [
+        "Senlin Ascends"
+      ],
+      "note": "The young thief Senlin encounters will turn out to be Adam. Goll recovers the bag.",
+      "locator": "Senlin Ascends · The bag",
+      "refs": [
+        12
+      ]
     },
     {
       "id": "bab-parlor",
-      "name": "Parlor Escape & Edith Branded",
-      "t": 236,
+      "name": "The Parlor Cage",
+      "t": 227,
       "segment": "book-1",
-      "date": "Month 1",
+      "date": "Second level",
       "era": "book-1",
       "track": "senlin-track",
-      "kind": "battle",
+      "kind": "milestone",
       "books": [
         "Senlin Ascends"
       ],
-      "note": "Senlin endures The Parlor's cruel theatre alongside Edith Winters, who is scarred and transformed by the ordeal."
+      "note": "Senlin and Edith escape their assigned roles only to find themselves suspended outside the Tower.",
+      "locator": "Senlin Ascends · The interrupted performance",
+      "refs": [
+        12
+      ]
     },
     {
-      "id": "bab-baths-heist",
-      "name": "Baths Heist & Ogier Painting",
-      "t": 260,
+      "id": "bab-ogier",
+      "name": "Marya’s Portrait",
+      "t": 238,
       "segment": "book-1",
-      "date": "Month 2",
+      "date": "In the Baths",
       "era": "book-1",
       "track": "senlin-track",
       "kind": "discovery",
+      "books": [
+        "Senlin Ascends"
+      ],
+      "note": "A disturbed painting gives Senlin his first solid lead. Ogier remembers Marya sitting for him.",
+      "locator": "Senlin Ascends · Tarrou and the painter",
+      "refs": [
+        12
+      ]
+    },
+    {
+      "id": "bab-baths-heist",
+      "name": "The Stolen Painting",
+      "t": 249,
+      "segment": "book-1",
+      "date": "Before leaving the Baths",
+      "era": "book-1",
+      "track": "senlin-track",
+      "kind": "milestone",
       "major": true,
       "books": [
         "Senlin Ascends"
       ],
-      "note": "Senlin survives The Baths with painter John Tarrou and steals a vital Ogier canvas from Commissioner Emmanuel Pound."
+      "note": "Senlin obtains the painting Ogier wants. On his way back he sees Tarrou being made a hod.",
+      "locator": "Senlin Ascends · Ogier’s bargain",
+      "refs": [
+        12
+      ]
     },
     {
       "id": "bab-new-babel-trap",
-      "name": "New Babel & Finn Goll Gambit",
-      "t": 276,
+      "name": "At Goll’s Mercy",
+      "t": 260,
       "segment": "book-1",
-      "date": "Month 3",
+      "date": "New Babel",
       "era": "book-1",
       "track": "senlin-track",
       "kind": "milestone",
       "books": [
         "Senlin Ascends"
       ],
-      "note": "In New Babel, Senlin outwits crime boss Finn Goll and allies with Iren and the Boreas siblings to reach Port of Goll."
+      "note": "Senlin wakes among Goll’s people and encounters the thief again. Their interests gradually align.",
+      "locator": "Senlin Ascends · The return of Adam",
+      "refs": [
+        12
+      ]
+    },
+    {
+      "id": "bab-siblings",
+      "name": "Adam’s Account",
+      "t": 271,
+      "segment": "book-1",
+      "date": "Earlier than the meeting",
+      "era": "book-1",
+      "track": "adam-nebos",
+      "kind": "revelation",
+      "books": [
+        "Senlin Ascends"
+      ],
+      "note": "Adam explains how he came to the Tower with Voleta and lost her to Rodion. This stop marks the telling.",
+      "locator": "Senlin Ascends · Adam describes his sister",
+      "refs": [
+        12
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "bab-plan",
+      "name": "A Change of Ship",
+      "t": 283,
+      "segment": "book-1",
+      "date": "Before the escape",
+      "era": "book-1",
+      "track": "crew-track",
+      "kind": "convergence",
+      "books": [
+        "Senlin Ascends"
+      ],
+      "note": "The danger to Voleta forces a change in Senlin’s plans. A pirate ship offers a way out.",
+      "locator": "Senlin Ascends · Rodion’s threats",
+      "refs": [
+        12
+      ]
     },
     {
       "id": "bab-stone-cloud",
-      "name": "Hijacking The Stone Cloud",
-      "t": 292,
+      "name": "The Stone Cloud",
+      "t": 294,
       "segment": "book-1",
-      "date": "Month 3",
+      "date": "Escape from New Babel",
       "era": "book-1",
       "track": "crew-track",
       "kind": "convergence",
@@ -711,72 +1181,109 @@
       "books": [
         "Senlin Ascends"
       ],
-      "note": "Pitting Finn Goll, Rodion, and Billy Lee against each other, Senlin, Edith, Adam, Voleta, and Iren hijack The Stone Cloud."
+      "note": "Senlin, Edith, Adam and Voleta escape aboard the stolen airship.",
+      "locator": "Senlin Ascends · The port",
+      "refs": [
+        12
+      ]
     },
     {
       "id": "bab-sky-piracy",
-      "name": "Captain Tom Mudd Sky-Piracy",
-      "t": 318,
+      "name": "Pirates by Necessity",
+      "t": 306,
       "segment": "book-2",
-      "date": "Months 4–6",
+      "date": "After New Babel",
       "era": "book-2",
       "track": "crew-track",
       "kind": "milestone",
       "books": [
         "Arm of the Sphinx"
       ],
-      "note": "The crew raids Tower airships to survive while Edith claims leadership and rescues Voleta and Iren at Windsock."
+      "note": "The crew resorts to piracy after their first attempt to reach Pelphia fails.",
+      "locator": "Arm of the Sphinx · Failed access to Pelphia",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "id": "bab-windsock",
+      "name": "A Lead at Windsock",
+      "t": 317,
+      "segment": "book-2",
+      "date": "During the raids",
+      "era": "book-2",
+      "track": "senlin-track",
+      "kind": "milestone",
+      "books": [
+        "Arm of the Sphinx"
+      ],
+      "note": "Senlin learns how Marat might help and decides to bring him books.",
+      "locator": "Arm of the Sphinx · Madame Bhata",
+      "refs": [
+        7
+      ]
     },
     {
       "id": "bab-silk-gardens",
-      "name": "Parley in the Silk Gardens",
-      "t": 342,
+      "name": "Marat at the Silk Reef",
+      "t": 328,
       "segment": "book-2",
-      "date": "Month 7",
+      "date": "The books delivered",
       "era": "book-2",
       "track": "war-track",
-      "kind": "revelation",
+      "kind": "milestone",
       "major": true,
       "books": [
         "Arm of the Sphinx"
       ],
-      "note": "Senlin meets enigmatic rebel Luc Marat in the Silk Gardens and learns hints of the Tower's hidden history."
+      "note": "Marat’s conditions alarm Senlin. The crew also learns that the collected books are being destroyed.",
+      "locator": "Arm of the Sphinx · The hods’ refuge",
+      "refs": [
+        7
+      ]
     },
     {
-      "id": "bab-ararat-chase",
-      "name": "Pursuit by Warship The Ararat",
-      "t": 362,
+      "id": "bab-escape",
+      "name": "Edith’s Arm Goes Dark",
+      "t": 339,
       "segment": "book-2",
-      "date": "Month 7",
+      "date": "Flight from Marat",
       "era": "book-2",
       "track": "crew-track",
-      "kind": "battle",
+      "kind": "milestone",
       "books": [
         "Arm of the Sphinx"
       ],
-      "note": "Commissioner Pound's warship The Ararat corners The Stone Cloud, forcing a desperate dash into the Sphinx's hidden domain."
+      "note": "Voleta helps the pair get away. Edith spends the last of the power in her arm.",
+      "locator": "Arm of the Sphinx · Voleta’s intervention",
+      "refs": [
+        7
+      ]
     },
     {
-      "id": "bab-sphinx-contract",
-      "name": "Ringdom 64 & Sphinx Contract",
-      "t": 378,
+      "id": "bab-byron",
+      "name": "Byron Leads the Way",
+      "t": 350,
       "segment": "book-2",
-      "date": "Month 8",
+      "date": "At the Sphinx’s lair",
       "era": "book-2",
-      "track": "crew-track",
-      "kind": "convergence",
-      "major": true,
+      "track": "war-track",
+      "kind": "milestone",
       "books": [
         "Arm of the Sphinx"
       ],
-      "note": "Senlin detoxes in The Athenaeum while Edith earns command of warship State of Art under the Sphinx's Pelphia contract."
+      "note": "The crew finally faces the Sphinx, who questions Edith about the condition of her arm.",
+      "locator": "Arm of the Sphinx · The Bottomless Library",
+      "refs": [
+        7
+      ]
     },
     {
       "id": "bab-adam-collar",
-      "name": "Adam Climbs Collar of Heaven",
-      "t": 392,
+      "name": "Adam Stays Above",
+      "t": 362,
       "segment": "book-2",
-      "date": "Month 8",
+      "date": "During the interviews",
       "era": "book-2",
       "track": "adam-nebos",
       "kind": "divergence",
@@ -784,270 +1291,658 @@
       "books": [
         "Arm of the Sphinx"
       ],
-      "note": "Alienated by mistrust at Ringdom 64, Adam abandons the crew and climbs past the Sphinx's realm into Nebos's thunderbolt perimeter."
-    },
-    {
-      "id": "bab-pelphia-secret",
-      "name": "Pelphia & Secret of Olivet",
-      "t": 418,
-      "segment": "book-3",
-      "date": "Month 9",
-      "era": "book-3",
-      "track": "senlin-track",
-      "kind": "revelation",
-      "major": true,
-      "books": [
-        "The Hod King"
-      ],
-      "note": "Infiltrating Pelphia aboard State of Art, Senlin learns Marya wed Duke Wilhelm Pell to protect their infant daughter Olivet."
-    },
-    {
-      "id": "bab-concert-ambush",
-      "name": "Concert Ambush & Voleta Shot",
-      "t": 444,
-      "segment": "book-3",
-      "date": "Month 9",
-      "era": "book-3",
-      "track": "crew-track",
-      "kind": "battle",
-      "major": true,
-      "books": [
-        "The Hod King"
-      ],
-      "note": "Prince Francis springs a deadly trap in Pelphia; Voleta is shot but resurrected through Red Hand's alchemical red-clay cure."
-    },
-    {
-      "id": "bab-voleta-revived",
-      "name": "Byron & Voleta's Resurrection",
-      "t": 466,
-      "segment": "book-3",
-      "date": "Month 10",
-      "era": "book-3",
-      "track": "crew-track",
-      "kind": "revelation",
-      "books": [
-        "The Hod King"
-      ],
-      "note": "Caretaker Byron guards Marya and Olivet while Red Hand saves Voleta's life and Edith extracts the wounded crew."
-    },
-    {
-      "id": "bab-mola-ambit",
-      "name": "Mola Ambit & Hod King Rises",
-      "t": 488,
-      "segment": "book-3",
-      "date": "Month 10",
-      "era": "book-3",
-      "track": "war-track",
-      "kind": "battle",
-      "major": true,
-      "books": [
-        "The Hod King"
-      ],
-      "note": "Senlin, John Tarrou, and Finn Goll enter Nineveh's hidden Mola Ambit where Marat baptizes Senlin as a hod and fires up the wall-climbing Hod King."
+      "note": "Adam and Edith ride to the top. Adam agrees to stay with the sparking men if they let Edith leave.",
+      "locator": "Arm of the Sphinx · The last wall-walker",
+      "refs": [
+        7
+      ]
     },
     {
       "id": "bab-adam-nebos-trial",
-      "name": "Adam's Trial & Nebos Warren",
-      "t": 514,
-      "segment": "book-4",
-      "date": "Month 11",
-      "era": "book-4",
+      "name": "Adam in Nebos",
+      "t": 368,
+      "segment": "book-2",
+      "date": "Back to the separation",
+      "era": "book-2",
+      "track": "adam-nebos",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Fall of Babel"
+      ],
+      "note": "The fourth novel resumes Adam’s story at the top of the Tower. Ida intervenes and Runa is made responsible for him.",
+      "locator": "The Fall of Babel · Opening in the highest ringdom",
+      "refs": [
+        9,
+        6
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "bab-arm",
+      "name": "Edith’s New Arm",
+      "t": 374,
+      "segment": "book-2",
+      "date": "After the separation",
+      "era": "book-2",
+      "track": "crew-track",
+      "kind": "milestone",
+      "books": [
+        "Arm of the Sphinx"
+      ],
+      "note": "Byron shows Edith that the Red Hand survived. She accepts a new contract and a replacement arm.",
+      "locator": "Arm of the Sphinx · The Sphinx’s contract",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "id": "bab-ogier-paintings",
+      "name": "The Zoetrope",
+      "t": 385,
+      "segment": "book-2",
+      "date": "End of the library search",
+      "era": "book-2",
+      "track": "war-track",
+      "kind": "discovery",
+      "books": [
+        "Arm of the Sphinx"
+      ],
+      "note": "Senlin learns why the paintings belong together. The sequence conceals the combination to a vault.",
+      "locator": "Arm of the Sphinx · The animated paintings",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "id": "bab-sphinx-contract",
+      "name": "A Change of Captain",
+      "t": 395,
+      "segment": "book-2",
+      "date": "End of the volume",
+      "era": "book-2",
+      "track": "crew-track",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "Arm of the Sphinx"
+      ],
+      "note": "The Sphinx sends Senlin to investigate Pelphia. Edith takes command of the State of the Art.",
+      "locator": "Arm of the Sphinx · New assignments",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "id": "bab-edith-order",
+      "name": "Edith Receives Orders",
+      "t": 405,
+      "segment": "book-3",
+      "date": "Before the Pelphia mission",
+      "era": "book-3",
+      "track": "crew-track",
+      "kind": "milestone",
+      "books": [
+        "The Hod King"
+      ],
+      "note": "Edith learns who will pilot the ship. The narrative has already shown events in Pelphia when it returns to this briefing.",
+      "locator": "The Hod King · Part three, briefing",
+      "refs": [
+        8,
+        10
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "bab-pelphia-secret",
+      "name": "Senlin Undercover",
+      "t": 414,
+      "segment": "book-3",
+      "date": "Senlin’s strand",
+      "era": "book-3",
+      "track": "senlin-track",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Hod King"
+      ],
+      "note": "Senlin takes a cover identity for his work in Pelphia and keeps seeking news of his wife.",
+      "locator": "The Hod King · Opening in Pelphia",
+      "refs": [
+        8,
+        10
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "bab-orphans",
+      "name": "The Children Outside",
+      "t": 420,
+      "segment": "book-3",
+      "date": "During the Pelphia stories",
+      "era": "book-3",
       "track": "adam-nebos",
       "kind": "discovery",
-      "major": true,
       "books": [
         "The Fall of Babel"
       ],
-      "note": "Captured atop the Tower inside hidden starship Nebos, Adam learns the Tower's true cosmic purpose and allies with the Allods."
+      "note": "Adam finds children excluded from Nebos and learns what happens to the offerings sent up the Tower.",
+      "locator": "The Fall of Babel · Across the boundary",
+      "refs": [
+        9
+      ],
+      "certainty": "inferred"
     },
     {
-      "id": "bab-marya-detonation",
-      "name": "Codeword 'Marya' Detonation",
-      "t": 528,
-      "segment": "book-4",
-      "date": "Month 11",
-      "era": "book-4",
+      "id": "bab-voleta",
+      "name": "Voleta at Court",
+      "t": 423,
+      "segment": "book-3",
+      "date": "Voleta’s strand",
+      "era": "book-3",
+      "track": "crew-track",
+      "kind": "milestone",
+      "books": [
+        "The Hod King"
+      ],
+      "note": "Voleta and Iren enter the same society under very different circumstances and win invitations to private events.",
+      "locator": "The Hod King · Arrival with Iren",
+      "refs": [
+        8,
+        10
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "bab-pell",
+      "name": "Marya Warns Senlin",
+      "t": 432,
+      "segment": "book-3",
+      "date": "Before the trap",
+      "era": "book-3",
       "track": "senlin-track",
-      "kind": "battle",
+      "kind": "milestone",
+      "books": [
+        "The Hod King"
+      ],
+      "note": "Senlin meets the duke and gets a private moment with Marya. She urges him to leave.",
+      "locator": "The Hod King · Meeting Duke Pell",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "bab-hod",
+      "name": "Trapped at the Colosseum",
+      "t": 441,
+      "segment": "book-3",
+      "date": "After the warning",
+      "era": "book-3",
+      "track": "senlin-track",
+      "kind": "divergence",
+      "books": [
+        "The Hod King"
+      ],
+      "note": "Senlin is trapped in a metal hood and ends up among the hods with Tarrou.",
+      "locator": "The Hod King · Pell’s trap",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "bab-concert-ambush",
+      "name": "Backstage with Marya",
+      "t": 451,
+      "segment": "book-3",
+      "date": "Voleta’s strand",
+      "era": "book-3",
+      "track": "crew-track",
+      "kind": "milestone",
       "major": true,
+      "books": [
+        "The Hod King"
+      ],
+      "note": "Voleta meets Marya and her child. Iren is separated from her charge and finds her gravely wounded.",
+      "locator": "The Hod King · The dressing room",
+      "refs": [
+        8
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "bab-rescue",
+      "name": "Return to the Airship",
+      "t": 461,
+      "segment": "book-3",
+      "date": "During the attack on the ship",
+      "era": "book-3",
+      "track": "crew-track",
+      "kind": "convergence",
+      "books": [
+        "The Hod King"
+      ],
+      "note": "The ship stays aloft despite losing its envelopes. Iren brings Voleta back aboard.",
+      "locator": "The Hod King · Iren carries Voleta",
+      "refs": [
+        8
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "bab-warren",
+      "name": "Shelter in the Warren",
+      "t": 463,
+      "segment": "book-3",
+      "date": "Adam’s strand",
+      "era": "book-3",
+      "track": "adam-nebos",
+      "kind": "milestone",
       "books": [
         "The Fall of Babel"
       ],
-      "note": "Senlin, Tarrou, and Finn Goll broadcast 'Marya' to blow up the Hod King mid-ascent, though Marat escapes upward aboard hidden vessel The Ardennes."
+      "note": "The three begin bringing orphans into Nebos and hiding them among the stored goods.",
+      "locator": "The Fall of Babel · Runa and Ossian",
+      "refs": [
+        9
+      ],
+      "certainty": "inferred"
     },
     {
-      "id": "bab-ardennes-ascent",
-      "name": "The Ardennes Climbs to 64",
-      "t": 542,
+      "id": "bab-marya",
+      "name": "Edith Confronts Pell",
+      "t": 471,
+      "segment": "book-3",
+      "date": "Before departure",
+      "era": "book-3",
+      "track": "senlin-track",
+      "kind": "milestone",
+      "books": [
+        "The Hod King"
+      ],
+      "note": "Edith removes Marya from Pell’s control before the ship leaves Pelphia.",
+      "locator": "The Hod King · The rescue of Marya",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "bab-voleta-revived",
+      "name": "Voleta Calls for Adam",
+      "t": 480,
+      "segment": "book-3",
+      "date": "End of Edith’s strand",
+      "era": "book-3",
+      "track": "crew-track",
+      "kind": "milestone",
+      "books": [
+        "The Hod King"
+      ],
+      "note": "After Iren’s vigil, Voleta sits up and calls for her missing brother.",
+      "locator": "The Hod King · Voleta’s bedside",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "bab-vents",
+      "name": "Through the Vents",
+      "t": 492,
+      "segment": "book-3",
+      "date": "The closing return to Senlin",
+      "era": "book-3",
+      "track": "war-track",
+      "kind": "convergence",
+      "books": [
+        "The Hod King"
+      ],
+      "note": "Senlin and his companions survive the climb and convince Marat that they have embraced his cause.",
+      "locator": "The Hod King · Tarrou and Goll",
+      "refs": [
+        8
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "bab-recording",
+      "name": "The Builder’s Murder",
+      "t": 503,
       "segment": "book-4",
-      "date": "Month 11",
+      "date": "Before the vote",
+      "era": "book-4",
+      "track": "adam-nebos",
+      "kind": "revelation",
+      "books": [
+        "The Fall of Babel"
+      ],
+      "note": "Adam produces evidence of the Brick Layer’s death and the intended purpose of Nebos.",
+      "locator": "The Fall of Babel · A recording for the guard",
+      "refs": [
+        9
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "bab-hod-king",
+      "name": "Inside the Hod King",
+      "t": 512,
+      "segment": "book-4",
+      "date": "Senlin’s strand resumes",
       "era": "book-4",
       "track": "war-track",
-      "kind": "jump",
+      "kind": "milestone",
       "books": [
         "The Fall of Babel"
       ],
-      "note": "Escaping the shattered Hod King inside concealed craft The Ardennes, Marat rallies his zealots for the final assault on Ringdom 64."
+      "note": "Marat’s machine starts climbing. Senlin finds a way to send Goll a message.",
+      "locator": "The Fall of Babel · The damaged machine",
+      "refs": [
+        9
+      ],
+      "certainty": "inferred"
     },
     {
-      "id": "bab-pelphia-cilicia",
-      "name": "Pelphia Rescue & Cilicia Trap",
-      "t": 554,
+      "id": "bab-refugees",
+      "name": "Refugees Aboard",
+      "t": 522,
       "segment": "book-4",
-      "date": "Month 11",
+      "date": "Edith’s strand resumes",
       "era": "book-4",
       "track": "crew-track",
-      "kind": "battle",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "The Fall of Babel"
       ],
-      "note": "Edith liberates Marya and Olivet from Pelphia and springs a clogworm ambush in Cilicia where Red Hand makes his final sacrifice."
-    },
-    {
-      "id": "bab-painting-hunt",
-      "name": "64th Painting & Edith's Vow",
-      "t": 564,
-      "segment": "book-4",
-      "date": "Month 12",
-      "era": "book-4",
-      "track": "crew-track",
-      "kind": "discovery",
-      "books": [
-        "The Fall of Babel"
+      "note": "The crew grapples with its ship’s unexpected capabilities while trying to find safety for refugees.",
+      "locator": "The Fall of Babel · The ship’s observatory",
+      "refs": [
+        9
       ],
-      "note": "Edith assembles the final Ogier canvases to unlock the Bridge of Babel while preparing to defend Ringdom 64."
+      "certainty": "inferred"
     },
     {
-      "id": "bab-ringdom64-siege",
-      "name": "Siege of Ringdom 64 & Edith",
-      "t": 578,
+      "id": "bab-sabotage",
+      "name": "The Hod King Destroyed",
+      "t": 532,
       "segment": "book-4",
-      "date": "Month 12",
+      "date": "During the pursuit",
       "era": "book-4",
       "track": "war-track",
       "kind": "convergence",
-      "major": true,
       "books": [
         "The Fall of Babel"
       ],
-      "note": "Marat's siege force storms Ringdom 64 and falls in battle; Edith assumes the mantle of the Sphinx to guide the Tower's future."
+      "note": "The sabotage succeeds before Reddleman can act. Marat escapes in a smaller machine, taking Senlin with him.",
+      "locator": "The Fall of Babel · Goll and Senlin’s plan",
+      "refs": [
+        9
+      ]
+    },
+    {
+      "id": "bab-vote",
+      "name": "Edith Reaches Nebos",
+      "t": 543,
+      "segment": "book-4",
+      "date": "The vote",
+      "era": "book-4",
+      "track": "adam-nebos",
+      "kind": "convergence",
+      "books": [
+        "The Fall of Babel"
+      ],
+      "note": "Edith’s party arrives while the inhabitants decide the fate of Adam, Runa and the children.",
+      "locator": "The Fall of Babel · Arrival at the summit",
+      "refs": [
+        9
+      ]
+    },
+    {
+      "id": "bab-workshop",
+      "name": "The Sphinx’s Messages",
+      "t": 553,
+      "segment": "book-4",
+      "date": "After reaching Nebos",
+      "era": "book-4",
+      "track": "war-track",
+      "kind": "discovery",
+      "books": [
+        "The Fall of Babel"
+      ],
+      "note": "The crew finds the Sphinx’s body and hears recordings addressed to different possible victors.",
+      "locator": "The Fall of Babel · The conservatory and workshop",
+      "refs": [
+        9
+      ]
+    },
+    {
+      "id": "bab-final",
+      "name": "Marat’s Last Stand",
+      "t": 563,
+      "segment": "book-4",
+      "date": "After Voleta finds Senlin",
+      "era": "book-4",
+      "track": "war-track",
+      "kind": "death",
+      "books": [
+        "The Fall of Babel"
+      ],
+      "note": "Iren intervenes to help Voleta and Senlin. Reddleman sacrifices himself to save Edith and Marat dies.",
+      "locator": "The Fall of Babel · The Wakemen",
+      "refs": [
+        9
+      ]
+    },
+    {
+      "id": "bab-capstone",
+      "name": "The Capstone in Place",
+      "t": 574,
+      "segment": "book-4",
+      "date": "By the return to Nebos",
+      "era": "book-4",
+      "track": "adam-nebos",
+      "kind": "milestone",
+      "books": [
+        "The Fall of Babel"
+      ],
+      "note": "Adam has installed the capstone by the time the others return. Voleta sets out to collect him.",
+      "locator": "The Fall of Babel · The pyramid",
+      "refs": [
+        9
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "bab-olivet",
+      "name": "Marya and Olivet Missing",
+      "t": 583,
+      "segment": "book-4",
+      "date": "Before the launch",
+      "era": "book-4",
+      "track": "senlin-track",
+      "kind": "milestone",
+      "books": [
+        "The Fall of Babel"
+      ],
+      "note": "Senlin learns that Marya and Olivet have left the ship. He goes to find them.",
+      "locator": "The Fall of Babel · Ann’s news",
+      "refs": [
+        9
+      ]
     },
     {
       "id": "bab-nebos-launch",
-      "name": "Bridge Opens & Nebos Launches",
+      "name": "Nebos Lifts Away",
       "t": 593,
       "segment": "book-4",
-      "date": "Month 12",
+      "date": "Final separation",
       "era": "book-4",
       "track": "adam-nebos",
-      "kind": "convergence",
+      "kind": "divergence",
       "major": true,
       "books": [
         "The Fall of Babel"
       ],
-      "note": "With the Bridge of Babel unlocked, Adam installs the capstone and Thomas, Marya, Olivet, Voleta, and Adam launch skyward aboard Nebos."
+      "note": "Senlin, Marya, Olivet, Adam and Voleta leave aboard Nebos. Edith and the rest of her crew stay behind with the Tower.",
+      "locator": "The Fall of Babel · The launch",
+      "refs": [
+        9
+      ]
     }
   ],
   "links": [
     {
-      "from": "bab-founding",
-      "to": "bab-nebos-launch",
-      "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "64-canvas ark key",
-      "shortLabel": "64-canvas ark key",
+      "from": "bab-stone-cloud",
+      "to": "bab-sky-piracy",
+      "kind": "causal",
+      "label": "A stolen ship",
+      "shortLabel": "A stolen ship",
       "books": [
-        "The Fall of Babel"
+        "Senlin Ascends",
+        "Arm of the Sphinx"
       ],
-      "note": "The Bricklayer's 64 paintings unlock Nebos centuries later."
+      "certainty": "canonical",
+      "note": "The escape provides the crew with a vessel for piracy.",
+      "refs": [
+        12,
+        7
+      ],
+      "locator": "Senlin Ascends · The port → Arm of the Sphinx · Failed access to Pelphia"
     },
     {
-      "from": "bab-marat-split",
-      "to": "bab-mola-ambit",
-      "kind": "causal",
+      "from": "bab-ogier",
+      "to": "bab-ogier-paintings",
+      "kind": "foreshadow",
+      "label": "Ogier’s work",
+      "shortLabel": "Ogier’s work",
+      "books": [
+        "Senlin Ascends",
+        "Arm of the Sphinx"
+      ],
+      "certainty": "inferred",
+      "note": "The library reveals the significance of Ogier’s paintings.",
+      "refs": [
+        12,
+        7
+      ],
+      "locator": "Senlin Ascends · Tarrou and the painter → Arm of the Sphinx · The animated paintings"
+    },
+    {
+      "from": "bab-adam-collar",
+      "to": "bab-adam-nebos-trial",
+      "kind": "divergence",
+      "label": "Adam’s account",
+      "shortLabel": "Adam’s account",
+      "books": [
+        "Arm of the Sphinx",
+        "The Fall of Babel"
+      ],
       "certainty": "canonical",
-      "label": "9-yr hod plot",
-      "shortLabel": "9-yr hod plot",
+      "note": "The beginning of the fourth volume picks up Adam’s story from the second.",
+      "refs": [
+        7,
+        9,
+        6
+      ],
+      "locator": "Arm of the Sphinx · The last wall-walker → The Fall of Babel · Opening in the highest ringdom"
+    },
+    {
+      "from": "bab-sphinx-contract",
+      "to": "bab-edith-order",
+      "kind": "divergence",
+      "label": "Edith’s mission",
+      "shortLabel": "Edith’s mission",
       "books": [
         "Arm of the Sphinx",
         "The Hod King"
       ],
-      "note": "Marat's split with the Sphinx culminates in the Hod King engine."
-    },
-    {
-      "from": "bab-market",
-      "to": "bab-pelphia-secret",
-      "kind": "causal",
       "certainty": "canonical",
-      "label": "Marya's journey",
-      "shortLabel": "Marya's journey",
-      "books": [
-        "Senlin Ascends",
-        "The Hod King"
+      "note": "The briefing in the third part precedes the Pelphia scenes told earlier.",
+      "refs": [
+        7,
+        8,
+        10
       ],
-      "note": "Marya is spirited from The Market to Pelphia while Senlin climbs."
-    },
-    {
-      "from": "bab-stone-cloud",
-      "to": "bab-sphinx-contract",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Piracy to 64",
-      "shortLabel": "Piracy to 64",
-      "books": [
-        "Senlin Ascends",
-        "Arm of the Sphinx"
-      ],
-      "note": "Stealing The Stone Cloud leads directly into the Sphinx's employ."
+      "locator": "Arm of the Sphinx · New assignments → The Hod King · Part three, briefing"
     },
     {
       "from": "bab-sphinx-contract",
-      "to": "bab-adam-collar",
+      "to": "bab-pelphia-secret",
       "kind": "divergence",
-      "certainty": "canonical",
-      "label": "Adam climbs alone",
-      "shortLabel": "Adam climbs alone",
+      "label": "Senlin’s mission",
+      "shortLabel": "Senlin’s mission",
       "books": [
-        "Arm of the Sphinx"
+        "Arm of the Sphinx",
+        "The Hod King"
       ],
-      "note": "Adam splits from the crew to reach Nebos independently."
+      "certainty": "canonical",
+      "note": "Senlin’s assignment takes him into Pelphia under cover.",
+      "refs": [
+        7,
+        8
+      ],
+      "locator": "Arm of the Sphinx · New assignments → The Hod King · Opening in Pelphia"
     },
     {
       "from": "bab-concert-ambush",
-      "to": "bab-mola-ambit",
-      "kind": "divergence",
-      "certainty": "canonical",
-      "label": "Crew splits",
-      "shortLabel": "Crew splits",
+      "to": "bab-rescue",
+      "kind": "convergence",
+      "label": "Iren returns",
+      "shortLabel": "Iren returns",
       "books": [
         "The Hod King"
       ],
-      "note": "Pelphia catastrophe sends Senlin into Nineveh while Edith regroups."
+      "certainty": "canonical",
+      "note": "Voleta’s story meets Edith’s as Iren comes aboard.",
+      "refs": [
+        8
+      ],
+      "locator": "The Hod King · The dressing room → The Hod King · Iren carries Voleta"
     },
     {
-      "from": "bab-marya-detonation",
-      "to": "bab-ringdom64-siege",
+      "from": "bab-vents",
+      "to": "bab-hod-king",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Ardennes ascends",
-      "shortLabel": "Ardennes ascends",
+      "label": "Aboard the machine",
+      "shortLabel": "Aboard the machine",
       "books": [
+        "The Hod King",
         "The Fall of Babel"
       ],
-      "note": "Surviving the detonation, Marat launches his final assault on Ringdom 64."
+      "certainty": "canonical",
+      "note": "The end of The Hod King leads into Senlin’s part of the fourth book.",
+      "refs": [
+        8,
+        9
+      ],
+      "locator": "The Hod King · Tarrou and Goll → The Fall of Babel · The damaged machine"
     },
     {
-      "from": "bab-ringdom64-siege",
-      "to": "bab-nebos-launch",
+      "from": "bab-recording",
+      "to": "bab-vote",
       "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Bridge unlocked",
-      "shortLabel": "Bridge unlocked",
+      "label": "Nebos debates",
+      "shortLabel": "Nebos debates",
       "books": [
         "The Fall of Babel"
       ],
-      "note": "All four threads reunite for the launch of starship Nebos."
+      "certainty": "canonical",
+      "note": "The debate in Nebos is still under way when Edith reaches the summit.",
+      "refs": [
+        9
+      ],
+      "locator": "The Fall of Babel · A recording for the guard → The Fall of Babel · Arrival at the summit"
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "The first two bands show the Tower’s older history as the crew learns it later. The middle of the chart aligns three overlapping Pelphia stories with Adam’s separate journey above.",
+    "uncertainty": "The Hod King starts over with different witnesses. The Fall of Babel opens by returning to the separation in Arm of the Sphinx. The relative positions of Adam and the Pelphia party remain approximate until the crew reaches Nebos.",
+    "refs": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "travel": "Follow the volume routes for reading order. Edith’s route starts before the mission already under way in Senlin’s chapters. Adam’s line continues across the same interval in another part of the Tower."
+  }
 }

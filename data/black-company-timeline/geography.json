@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "Years of the Annals",
+  "calendar": "Relative time in the ten selected Annals",
   "sources": [
     "https://blackcompany.fandom.com/wiki/Timeline",
     "https://en.wikipedia.org/wiki/The_Black_Company",
@@ -19,9 +19,28 @@
     "https://us.macmillan.com/books/9781250198075/watersleeps/",
     "https://www.blackgate.com/2018/08/21/water-sleeps-by-glen-cook-part-2/",
     "https://www.blackgate.com/2018/08/28/ticking-up-and-winding-down-soldiers-live-by-glen-cook-part-1/",
-    "https://blackcompany.fandom.com/wiki/Soldiers_Live"
+    "https://blackcompany.fandom.com/wiki/Soldiers_Live",
+    "https://www.blackgate.com/2018/06/19/on-to-khatovar-shadow-games-by-glen-cook/",
+    "https://www.blackgate.com/2018/07/17/a-ball-of-confusion-bleak-seasons-by-glen-cook/",
+    "https://us.macmillan.com/books/9781429911115/soldierslive/",
+    "https://www.blackgate.com/2018/05/15/the-black-company-by-glen-cook/",
+    "https://blackcompany.fandom.com/wiki/Khatovar",
+    "https://en.wikipedia.org/wiki/The_White_Rose_%28Cook_novel%29",
+    "https://www.blackgate.com/2018/05/29/the-final-battle-comes-the-white-rose-by-glen-cook/",
+    "https://www.blackgate.com/2018/05/22/into-the-grimness-shadows-linger-by-glen-cook/",
+    "https://en.wikipedia.org/wiki/Shadows_Linger",
+    "https://blackcompany.fandom.com/wiki/Silver_spike",
+    "https://en.wikipedia.org/wiki/Shadow_Games_%28novel%29",
+    "https://blackgate.com/2018/06/12/an-end-to-the-end-the-silver-spike-by-glen-cook/",
+    "https://www.blackgate.com/2018/07/03/the-book-of-lady-dreams-of-steel-by-glen-cook/",
+    "https://www.publishersweekly.com/978-0-312-86105-6",
+    "https://www.blackgate.com/2018/07/31/into-the-night-she-is-the-darkness-by-glen-cook-part-2/",
+    "https://www.publishersweekly.com/9780312859077",
+    "https://blackcompany.fandom.com/wiki/Water_Sleeps",
+    "https://blackcompany.fandom.com/wiki/Shivetya",
+    "https://www.blackgate.com/2018/09/04/and-in-the-end-soldiers-live-by-glen-cook-part-2/"
   ],
-  "note": "Ten mercenary Annals books braid a 400-year Khatovar cycle with two famous concurrent volume splits—The Silver Spike overlapping Shadow Games across North and South",
+  "note": "Follow events in the world of the Annals rather than the order in which each chronicler records them. The Silver Spike and Shadow Games branch from The White Rose. Lady’s campaign and Murgen’s siege cover the same defeat at Dejagore.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -77,76 +96,88 @@
   "axis": {
     "ticks": [
       {
-        "t": 8,
+        "t": 25,
         "segment": "khatovar-domination",
-        "label": "c. 140",
+        "label": "Lost Annals",
         "major": true
       },
       {
-        "t": 88,
+        "t": 78,
         "segment": "khatovar-domination",
-        "label": "175 NR",
-        "major": false
+        "label": "First Rose",
+        "major": true
       },
       {
-        "t": 108,
+        "t": 165,
         "segment": "barrowland-seal",
-        "label": "c. 175",
+        "label": "Bomanz",
         "major": true
       },
       {
-        "t": 188,
-        "segment": "barrowland-seal",
-        "label": "545 NR",
-        "major": false
-      },
-      {
-        "t": 208,
+        "t": 210,
         "segment": "books-of-north",
-        "label": "Yrs 1",
+        "label": "Beryl",
         "major": true
       },
       {
-        "t": 288,
+        "t": 244,
         "segment": "books-of-north",
-        "label": "16",
-        "major": false
-      },
-      {
-        "t": 308,
-        "segment": "books-of-south",
-        "label": "Yrs 14",
+        "label": "Juniper",
         "major": true
       },
       {
-        "t": 388,
-        "segment": "books-of-south",
-        "label": "24",
-        "major": false
+        "t": 275,
+        "segment": "books-of-north",
+        "label": "Barrowland",
+        "major": true
       },
       {
-        "t": 408,
+        "t": 313,
+        "segment": "books-of-south",
+        "label": "Taglios",
+        "major": true
+      },
+      {
+        "t": 336,
+        "segment": "books-of-south",
+        "label": "Siege",
+        "major": true
+      },
+      {
+        "t": 362,
+        "segment": "books-of-south",
+        "label": "Four years",
+        "major": true
+      },
+      {
+        "t": 386,
+        "segment": "books-of-south",
+        "label": "Overlook",
+        "major": true
+      },
+      {
+        "t": 430,
         "segment": "stasis-underground",
-        "label": "Yrs 25",
+        "label": "Underground",
         "major": true
       },
       {
         "t": 488,
         "segment": "stasis-underground",
-        "label": "39",
-        "major": false
-      },
-      {
-        "t": 508,
-        "segment": "year-of-skulls",
-        "label": "Yrs 40",
+        "label": "Release",
         "major": true
       },
       {
-        "t": 588,
+        "t": 520,
         "segment": "year-of-skulls",
-        "label": "44",
-        "major": false
+        "label": "Hsien",
+        "major": true
+      },
+      {
+        "t": 580,
+        "segment": "year-of-skulls",
+        "label": "The gates",
+        "major": true
       }
     ]
   },
@@ -154,7 +185,7 @@
     {
       "id": "khatovar-domination",
       "label": "Khatovar & The Domination",
-      "dates": "c. 140–175 NR",
+      "dates": "Missing Annals and northern legend",
       "t0": 0,
       "t1": 100,
       "segment": "khatovar-domination",
@@ -162,8 +193,8 @@
     },
     {
       "id": "barrowland-seal",
-      "label": "370-Year Barrowland Seal",
-      "dates": "c. 175–545 NR",
+      "label": "The Barrowland and Bomanz",
+      "dates": "Before Croaker’s Annals",
       "t0": 100,
       "t1": 200,
       "segment": "barrowland-seal",
@@ -172,7 +203,7 @@
     {
       "id": "books-of-north",
       "label": "Books of the North",
-      "dates": "Yrs 1–16 (545–561)",
+      "dates": "Beryl to Oar",
       "t0": 200,
       "t1": 300,
       "segment": "books-of-north",
@@ -181,7 +212,7 @@
     {
       "id": "books-of-south",
       "label": "South & Dejagore Siege",
-      "dates": "Yrs 14–24 (559–569)",
+      "dates": "Taglios to the Plain",
       "t0": 300,
       "t1": 400,
       "segment": "books-of-south",
@@ -189,8 +220,8 @@
     },
     {
       "id": "stasis-underground",
-      "label": "15-Year Stasis & Underground",
-      "dates": "Yrs 25–39 (570–584)",
+      "label": "Stasis and the underground",
+      "dates": "Nearly fifteen years",
       "t0": 400,
       "t1": 500,
       "segment": "stasis-underground",
@@ -199,7 +230,7 @@
     {
       "id": "year-of-skulls",
       "label": "Hsien, Khatovar & Skulls",
-      "dates": "Yrs 40–44 (585–589)",
+      "dates": "Four years on",
       "t0": 500,
       "t1": 600,
       "segment": "year-of-skulls",
@@ -242,62 +273,62 @@
       "label": "Croaker",
       "color": "#1652b8",
       "region": "north-theater",
-      "tStart": 204,
-      "tEnd": 592,
-      "note": "Tracks physician-annalist Croaker across 44 years from Beryl to merging with Shivetya on the Glittering Plain."
+      "tStart": 206,
+      "tEnd": 588,
+      "note": "Croaker serves as surgeon, Captain, Annalist and finally keeper of the gates."
     },
     {
       "id": "rb-2",
       "label": "The Lady",
       "color": "#b52332",
       "region": "north-theater",
-      "tStart": 72,
-      "tEnd": 592,
-      "note": "From Barrowland empress stripped of sorcery to Taglian commander, stasis prisoner, and reborn sovereign."
+      "tStart": 76,
+      "tEnd": 572,
+      "note": "Lady commands the relief campaign and searches for her daughter."
     },
     {
       "id": "rb-3",
       "label": "Darling",
       "color": "#0c7c66",
       "region": "north-theater",
-      "tStart": 220,
-      "tEnd": 300,
-      "note": "Reincarnated White Rose from mute orphan rescued by Raven to victor of Barrowland and The Silver Spike."
+      "tStart": 214,
+      "tEnd": 297,
+      "note": "Darling leads the rebellion and follows the stolen spike after losing her powers."
     },
     {
       "id": "rb-4",
       "label": "Murgen",
       "color": "#c4680c",
       "region": "north-theater",
-      "tStart": 254,
-      "tEnd": 494,
-      "note": "Murgen chronicles the Company and relives the siege of Dejagore. His body is trapped under the Glittering Plain until Sleepy’s expedition frees him."
+      "tStart": 258,
+      "tEnd": 553,
+      "note": "Murgen’s later account repeatedly returns to the siege of Dejagore."
     },
     {
       "id": "rb-5",
       "label": "Sleepy",
       "color": "#742c94",
       "region": "south-taglios",
-      "tStart": 378,
-      "tEnd": 592,
-      "note": "Carries the Company through fifteen years of guerrilla resistance in Taglios, rescues the elders, and falls stopping Kina."
+      "tStart": 426,
+      "tEnd": 553,
+      "note": "Sleepy leads the survivors to the Captured and takes them through another gate."
     },
     {
       "id": "rb-6",
       "label": "Soulcatcher",
       "color": "#a8336e",
       "region": "north-theater",
-      "tStart": 159,
-      "tEnd": 592,
-      "note": "Hires the Company in Beryl, survives beheading at Charm, seizes Taglios for 15 years, and meets her end in the Year of the Skulls."
+      "tStart": 206,
+      "tEnd": 470,
+      "note": "Soulcatcher recruits the Company and later traps its leaders on the Plain."
     }
   ],
   "sessions": [
     {
       "id": "sess-bc-domination-fall",
-      "name": "White Rose Seals Dominator",
-      "t0": 73,
-      "t1": 83,
+      "name": "The first White Rose",
+      "t0": 76,
+      "t1": 80,
       "segment": "khatovar-domination",
       "region": "north-theater",
       "members": [
@@ -310,14 +341,13 @@
     },
     {
       "id": "sess-bc-bomanz-wakes",
-      "name": "Bomanz Awakens the Lady",
-      "t0": 160,
-      "t1": 170,
+      "name": "Bomanz wakes the Lady",
+      "t0": 163,
+      "t1": 167,
       "segment": "barrowland-seal",
       "region": "north-theater",
       "members": [
-        "rb-2",
-        "rb-6"
+        "rb-2"
       ],
       "eventId": "bc-bomanz-wakes",
       "books": [
@@ -326,9 +356,9 @@
     },
     {
       "id": "sess-bc-beryl-contract",
-      "name": "Hiring in Beryl & Taking Oath",
-      "t0": 205,
-      "t1": 215,
+      "name": "Soulcatcher recruits the Company",
+      "t0": 206,
+      "t1": 210,
       "segment": "books-of-north",
       "region": "north-theater",
       "members": [
@@ -341,16 +371,31 @@
       ]
     },
     {
+      "id": "sess-bc-darling",
+      "name": "Raven rescues Darling",
+      "t0": 214,
+      "t1": 218,
+      "segment": "books-of-north",
+      "region": "north-theater",
+      "members": [
+        "rb-1",
+        "rb-3"
+      ],
+      "eventId": "bc-darling",
+      "books": [
+        "The Black Company"
+      ]
+    },
+    {
       "id": "sess-bc-battle-charm",
-      "name": "Battle of the Tower of Charm",
-      "t0": 221,
-      "t1": 231,
+      "name": "The Tower at Charm",
+      "t0": 224,
+      "t1": 228,
       "segment": "books-of-north",
       "region": "north-theater",
       "members": [
         "rb-1",
         "rb-2",
-        "rb-3",
         "rb-6"
       ],
       "eventId": "bc-battle-charm",
@@ -359,15 +404,31 @@
       ]
     },
     {
+      "id": "sess-bc-raven-leaves",
+      "name": "Darling disappears",
+      "t0": 232,
+      "t1": 236,
+      "segment": "books-of-north",
+      "region": "north-theater",
+      "members": [
+        "rb-3"
+      ],
+      "eventId": "bc-raven-leaves",
+      "books": [
+        "The Black Company",
+        "Shadows Linger"
+      ]
+    },
+    {
       "id": "sess-bc-juniper-castle",
-      "name": "Black Castle of Juniper",
-      "t0": 239,
+      "name": "The black castle falls",
+      "t0": 245,
       "t1": 249,
       "segment": "books-of-north",
       "region": "north-theater",
       "members": [
         "rb-1",
-        "rb-3"
+        "rb-2"
       ],
       "eventId": "bc-juniper-castle",
       "books": [
@@ -375,13 +436,30 @@
       ]
     },
     {
-      "id": "sess-bc-plain-fear",
-      "name": "Exile on the Plain of Fear",
-      "t0": 255,
-      "t1": 265,
+      "id": "sess-bc-rebels",
+      "name": "The Company changes sides",
+      "t0": 250,
+      "t1": 254,
       "segment": "books-of-north",
       "region": "north-theater",
       "members": [
+        "rb-1",
+        "rb-3"
+      ],
+      "eventId": "bc-rebels",
+      "books": [
+        "Shadows Linger"
+      ]
+    },
+    {
+      "id": "sess-bc-plain-fear",
+      "name": "The Plain of Fear",
+      "t0": 258,
+      "t1": 262,
+      "segment": "books-of-north",
+      "region": "north-theater",
+      "members": [
+        "rb-1",
         "rb-3",
         "rb-4"
       ],
@@ -391,10 +469,10 @@
       ]
     },
     {
-      "id": "sess-bc-barrowland-battle",
-      "name": "Barrowland & Naming the Lady",
-      "t0": 269,
-      "t1": 279,
+      "id": "sess-bc-alliance",
+      "name": "A temporary alliance",
+      "t0": 266,
+      "t1": 270,
       "segment": "books-of-north",
       "region": "north-theater",
       "members": [
@@ -402,47 +480,35 @@
         "rb-2",
         "rb-3"
       ],
+      "eventId": "bc-alliance",
+      "books": [
+        "The White Rose"
+      ]
+    },
+    {
+      "id": "sess-bc-barrowland-battle",
+      "name": "Two true names",
+      "t0": 272,
+      "t1": 276,
+      "segment": "books-of-north",
+      "region": "north-theater",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-3",
+        "rb-4"
+      ],
       "eventId": "bc-barrowland-battle",
       "books": [
         "The White Rose"
       ]
     },
     {
-      "id": "sess-bc-spike-theft",
-      "name": "Theft of the Silver Spike",
-      "t0": 279,
-      "t1": 289,
-      "segment": "books-of-north",
-      "region": "north-theater",
-      "members": [
-        "rb-3"
-      ],
-      "eventId": "bc-spike-theft",
-      "books": [
-        "The Silver Spike"
-      ]
-    },
-    {
-      "id": "sess-bc-spike-destroyed",
-      "name": "Destruction of Silver Spike",
-      "t0": 289,
-      "t1": 299,
-      "segment": "books-of-north",
-      "region": "north-theater",
-      "members": [
-        "rb-3"
-      ],
-      "eventId": "bc-spike-destroyed",
-      "books": [
-        "The Silver Spike"
-      ]
-    },
-    {
       "id": "sess-bc-march-south",
-      "name": "Voyage to Taglios",
-      "t0": 309,
-      "t1": 319,
-      "segment": "books-of-south",
+      "name": "Croaker turns south",
+      "t0": 278,
+      "t1": 282,
+      "segment": "books-of-north",
       "region": "south-taglios",
       "members": [
         "rb-1",
@@ -455,15 +521,81 @@
       ]
     },
     {
-      "id": "sess-bc-dejagore-trap",
-      "name": "Shadowspinner's Dejagore Trap",
-      "t0": 325,
-      "t1": 335,
+      "id": "sess-bc-case",
+      "name": "Case follows Raven",
+      "t0": 287,
+      "t1": 291,
+      "segment": "books-of-north",
+      "region": "north-theater",
+      "members": [
+        "rb-3"
+      ],
+      "eventId": "bc-case",
+      "books": [
+        "The Silver Spike"
+      ]
+    },
+    {
+      "id": "sess-bc-spike-destroyed",
+      "name": "The hunters converge in Oar",
+      "t0": 293,
+      "t1": 297,
+      "segment": "books-of-north",
+      "region": "north-theater",
+      "members": [
+        "rb-3"
+      ],
+      "eventId": "bc-spike-destroyed",
+      "books": [
+        "The Silver Spike"
+      ]
+    },
+    {
+      "id": "sess-bc-nar",
+      "name": "The Nar enlist",
+      "t0": 303,
+      "t1": 307,
       "segment": "books-of-south",
       "region": "south-taglios",
       "members": [
         "rb-1",
+        "rb-2",
         "rb-4"
+      ],
+      "eventId": "bc-nar",
+      "books": [
+        "Shadow Games"
+      ]
+    },
+    {
+      "id": "sess-bc-taglios",
+      "name": "The Taglian commission",
+      "t0": 311,
+      "t1": 315,
+      "segment": "books-of-south",
+      "region": "south-taglios",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-4"
+      ],
+      "eventId": "bc-taglios",
+      "books": [
+        "Shadow Games"
+      ]
+    },
+    {
+      "id": "sess-bc-dejagore-trap",
+      "name": "Croaker disappears",
+      "t0": 322,
+      "t1": 326,
+      "segment": "books-of-south",
+      "region": "south-taglios",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-4",
+        "rb-6"
       ],
       "eventId": "bc-dejagore-trap",
       "books": [
@@ -472,14 +604,13 @@
     },
     {
       "id": "sess-bc-lady-taglios",
-      "name": "Lady Commands Taglios",
-      "t0": 337,
-      "t1": 347,
+      "name": "Lady assumes command",
+      "t0": 330,
+      "t1": 334,
       "segment": "books-of-south",
       "region": "south-taglios",
       "members": [
-        "rb-2",
-        "rb-6"
+        "rb-2"
       ],
       "eventId": "bc-lady-taglios",
       "books": [
@@ -487,25 +618,56 @@
       ]
     },
     {
-      "id": "sess-bc-murgen-slips",
-      "name": "Murgen's Dejagore Time-Slips",
-      "t0": 343,
-      "t1": 353,
+      "id": "sess-bc-siege",
+      "name": "Murgen behind the walls",
+      "t0": 330,
+      "t1": 334,
       "segment": "books-of-south",
       "region": "murgen-astral",
       "members": [
         "rb-4"
       ],
-      "eventId": "bc-murgen-slips",
+      "eventId": "bc-siege",
+      "books": [
+        "Bleak Seasons"
+      ]
+    },
+    {
+      "id": "sess-bc-captivity",
+      "name": "Soulcatcher’s prisoner",
+      "t0": 336,
+      "t1": 340,
+      "segment": "books-of-south",
+      "region": "south-taglios",
+      "members": [
+        "rb-1",
+        "rb-6"
+      ],
+      "eventId": "bc-captivity",
+      "books": [
+        "Dreams of Steel"
+      ]
+    },
+    {
+      "id": "sess-bc-storm-breakout",
+      "name": "The defense divides",
+      "t0": 343,
+      "t1": 347,
+      "segment": "books-of-south",
+      "region": "murgen-astral",
+      "members": [
+        "rb-4"
+      ],
+      "eventId": "bc-storm-breakout",
       "books": [
         "Bleak Seasons"
       ]
     },
     {
       "id": "sess-bc-booboo-abduction",
-      "name": "Relief of Dejagore & Booboo",
-      "t0": 359,
-      "t1": 369,
+      "name": "The newborn taken",
+      "t0": 349,
+      "t1": 353,
       "segment": "books-of-south",
       "region": "south-taglios",
       "members": [
@@ -518,16 +680,64 @@
       ]
     },
     {
-      "id": "sess-bc-overlook-fall",
-      "name": "Fall of Overlook & Longshadow",
-      "t0": 379,
-      "t1": 389,
+      "id": "sess-bc-murgen-slips",
+      "name": "Murgen relives Dejagore",
+      "t0": 359,
+      "t1": 363,
+      "segment": "books-of-south",
+      "region": "murgen-astral",
+      "members": [
+        "rb-4"
+      ],
+      "eventId": "bc-murgen-slips",
+      "books": [
+        "Bleak Seasons"
+      ]
+    },
+    {
+      "id": "sess-bc-smoke",
+      "name": "Looking through Smoke",
+      "t0": 364,
+      "t1": 368,
+      "segment": "books-of-south",
+      "region": "murgen-astral",
+      "members": [
+        "rb-4"
+      ],
+      "eventId": "bc-smoke",
+      "books": [
+        "Bleak Seasons",
+        "She Is the Darkness"
+      ]
+    },
+    {
+      "id": "sess-bc-shadowgate-march",
+      "name": "The road to Overlook",
+      "t0": 373,
+      "t1": 377,
       "segment": "books-of-south",
       "region": "south-taglios",
       "members": [
         "rb-1",
-        "rb-4",
-        "rb-5"
+        "rb-2",
+        "rb-4"
+      ],
+      "eventId": "bc-shadowgate-march",
+      "books": [
+        "She Is the Darkness"
+      ]
+    },
+    {
+      "id": "sess-bc-overlook-fall",
+      "name": "Lady takes Longshadow",
+      "t0": 380,
+      "t1": 384,
+      "segment": "books-of-south",
+      "region": "south-taglios",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-4"
       ],
       "eventId": "bc-overlook-fall",
       "books": [
@@ -535,10 +745,27 @@
       ]
     },
     {
+      "id": "sess-bc-gate",
+      "name": "Through the Shadowgate",
+      "t0": 386,
+      "t1": 390,
+      "segment": "books-of-south",
+      "region": "glittering-plain",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-4"
+      ],
+      "eventId": "bc-gate",
+      "books": [
+        "She Is the Darkness"
+      ]
+    },
+    {
       "id": "sess-bc-ice-stasis",
-      "name": "Betrayal at the Ice Caverns",
-      "t0": 388,
-      "t1": 398,
+      "name": "Soulcatcher’s trap",
+      "t0": 392,
+      "t1": 396,
       "segment": "books-of-south",
       "region": "glittering-plain",
       "members": [
@@ -554,13 +781,14 @@
     },
     {
       "id": "sess-bc-sleepy-underground",
-      "name": "Sleepy's Underground War",
-      "t0": 425,
-      "t1": 435,
+      "name": "Sleepy leads the underground",
+      "t0": 426,
+      "t1": 430,
       "segment": "stasis-underground",
       "region": "south-taglios",
       "members": [
-        "rb-5"
+        "rb-5",
+        "rb-6"
       ],
       "eventId": "bc-sleepy-underground",
       "books": [
@@ -568,10 +796,41 @@
       ]
     },
     {
+      "id": "sess-bc-watch",
+      "name": "Murgen keeps watch",
+      "t0": 445,
+      "t1": 449,
+      "segment": "stasis-underground",
+      "region": "murgen-astral",
+      "members": [
+        "rb-4"
+      ],
+      "eventId": "bc-watch",
+      "books": [
+        "Water Sleeps"
+      ]
+    },
+    {
+      "id": "sess-bc-tobo-shadows",
+      "name": "Sleepy reaches the gate",
+      "t0": 466,
+      "t1": 470,
+      "segment": "stasis-underground",
+      "region": "glittering-plain",
+      "members": [
+        "rb-5",
+        "rb-6"
+      ],
+      "eventId": "bc-tobo-shadows",
+      "books": [
+        "Water Sleeps"
+      ]
+    },
+    {
       "id": "sess-bc-stasis-rescue",
-      "name": "Rescue from the Ice Caverns",
-      "t0": 483,
-      "t1": 493,
+      "name": "The Captured released",
+      "t0": 486,
+      "t1": 490,
       "segment": "stasis-underground",
       "region": "glittering-plain",
       "members": [
@@ -587,25 +846,43 @@
     },
     {
       "id": "sess-bc-hsien-expedition",
-      "name": "Expedition to Hsien",
+      "name": "Refuge in Hsien",
+      "t0": 493,
+      "t1": 497,
+      "segment": "stasis-underground",
+      "region": "glittering-plain",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-5"
+      ],
+      "eventId": "bc-hsien-expedition",
+      "books": [
+        "Water Sleeps",
+        "Soldiers Live"
+      ]
+    },
+    {
+      "id": "sess-bc-annalist",
+      "name": "Croaker resumes the Annals",
       "t0": 515,
-      "t1": 525,
+      "t1": 519,
       "segment": "year-of-skulls",
       "region": "glittering-plain",
       "members": [
         "rb-1",
         "rb-5"
       ],
-      "eventId": "bc-hsien-expedition",
+      "eventId": "bc-annalist",
       "books": [
         "Soldiers Live"
       ]
     },
     {
       "id": "sess-bc-khatovar-return",
-      "name": "Return to Ruined Khatovar",
-      "t0": 559,
-      "t1": 569,
+      "name": "The Voroshk world",
+      "t0": 532,
+      "t1": 536,
       "segment": "year-of-skulls",
       "region": "glittering-plain",
       "members": [
@@ -617,17 +894,47 @@
       ]
     },
     {
-      "id": "sess-bc-kina-skulls",
-      "name": "Year of the Skulls & Shivetya",
-      "t0": 581,
-      "t1": 591,
+      "id": "sess-bc-taglios-reckoning",
+      "name": "Mogaba abandons Taglios",
+      "t0": 549,
+      "t1": 553,
+      "segment": "year-of-skulls",
+      "region": "south-taglios",
+      "members": [
+        "rb-1",
+        "rb-4",
+        "rb-5"
+      ],
+      "eventId": "bc-taglios-reckoning",
+      "books": [
+        "Soldiers Live"
+      ]
+    },
+    {
+      "id": "sess-bc-daughter",
+      "name": "The Daughter of Night",
+      "t0": 568,
+      "t1": 572,
       "segment": "year-of-skulls",
       "region": "glittering-plain",
       "members": [
         "rb-1",
-        "rb-2",
-        "rb-5",
-        "rb-6"
+        "rb-2"
+      ],
+      "eventId": "bc-daughter",
+      "books": [
+        "Soldiers Live"
+      ]
+    },
+    {
+      "id": "sess-bc-kina-skulls",
+      "name": "Croaker takes Shivetya’s place",
+      "t0": 584,
+      "t1": 588,
+      "segment": "year-of-skulls",
+      "region": "glittering-plain",
+      "members": [
+        "rb-1"
       ],
       "eventId": "bc-kina-skulls",
       "books": [
@@ -638,108 +945,104 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "400-Year Absence from Khatovar",
+      "label": "The missing Annals",
       "track": "glittering-plain",
-      "t0": 20,
-      "t1": 545,
-      "kind": "cycle",
+      "t0": 25,
+      "t1": 534,
+      "kind": "quest",
       "books": [
+        "The Black Company",
         "Shadow Games",
-        "She Is the Darkness",
-        "Water Sleeps",
         "Soldiers Live"
       ],
-      "note": "c. 150–587 NR — Four-century mercenary odyssey before the last Free Company finally returns to ruined Khatovar.",
-      "t0Range": [
-        10,
-        20
-      ],
-      "t1Range": [
-        545,
-        555
-      ]
+      "note": "The ancient point is conjectural. Croaker seeks the lost beginning recorded only indirectly in the surviving volumes."
     },
     {
       "id": "sp-2",
-      "label": "Northern Empire & Rebel Wars",
+      "label": "Service and rebellion",
       "track": "north-theater",
       "t0": 208,
-      "t1": 292,
+      "t1": 274,
       "kind": "war",
       "books": [
         "The Black Company",
         "Shadows Linger",
-        "The White Rose",
-        "The Silver Spike"
+        "The White Rose"
       ],
-      "note": "Years 1–16 — From Beryl and Charm through Juniper, Barrowland, and the final Silver Spike crisis."
+      "note": "The Company turns against the Lady before joining her against the Dominator."
     },
     {
       "id": "sp-3",
-      "label": "Taglios & Shadowmaster Wars",
+      "label": "The Shadowmasters",
       "track": "south-taglios",
-      "t0": 310,
-      "t1": 390,
+      "t0": 313,
+      "t1": 382,
       "kind": "war",
       "books": [
         "Shadow Games",
         "Dreams of Steel",
+        "Bleak Seasons",
         "She Is the Darkness"
       ],
-      "note": "Years 14–24 — March south, concurrent Dreams of Steel / Bleak Seasons siege of Dejagore, and fall of Overlook."
+      "note": "The campaign at Dejagore is told from inside and outside the walls."
     },
     {
       "id": "sp-4",
-      "label": "Soulcatcher's Protectorate",
+      "label": "The underground",
       "track": "south-taglios",
-      "t0": 408,
-      "t1": 492,
-      "kind": "reign",
-      "books": [
-        "Water Sleeps"
-      ],
-      "note": "Years 25–39 — Fifteen-year shadow war in Taglios while Sleepy rebuilds the Company underground."
-    },
-    {
-      "id": "sp-5",
-      "label": "15-Year Ice Caverns Stasis",
-      "track": "murgen-astral",
-      "t0": 393,
-      "t1": 488,
-      "kind": "hibernation",
-      "note": "Croaker, the Lady and Murgen are among the Captured beneath the Glittering Plain.",
+      "t0": 394,
+      "t1": 468,
+      "kind": "era",
       "books": [
         "She Is the Darkness",
         "Water Sleeps"
-      ]
+      ],
+      "note": "The survivors in Taglios organize a return to the gate."
+    },
+    {
+      "id": "sp-5",
+      "label": "The Captured",
+      "track": "glittering-plain",
+      "t0": 394,
+      "t1": 488,
+      "kind": "hibernation",
+      "books": [
+        "She Is the Darkness",
+        "Water Sleeps"
+      ],
+      "note": "Croaker, Lady and Murgen are among those whose bodies remain suspended while Sleepy’s companions grow older."
     }
   ],
   "events": [
     {
       "id": "bc-khatovar-exit",
-      "name": "Free Companies Leave Khatovar",
+      "name": "The lost beginning",
       "t": 25,
       "segment": "khatovar-domination",
-      "date": "c. 150 NR",
+      "date": "Before the surviving Annals",
       "era": "khatovar-domination",
       "track": "glittering-plain",
       "kind": "milestone",
       "major": true,
       "books": [
+        "The Black Company",
         "Shadow Games"
       ],
-      "note": "The Black Company marches north from Khatovar; the city is later obliterated in their four-century absence.",
-      "tRange": [
+      "certainty": "inferred",
+      "locator": "The Black Company · The Company’s origin tradition",
+      "note": "The Company calls itself the last of the Free Companies of Khatovar. The oldest volumes are missing, leaving its departure beyond Croaker’s direct knowledge.",
+      "refs": [
         16,
-        34
+        13,
+        17
       ]
     },
     {
       "id": "bc-domination-fall",
-      "name": "White Rose Seals Dominator",
+      "name": "The first White Rose",
       "t": 78,
       "segment": "khatovar-domination",
-      "date": "c. 175 NR",
+      "date": "Centuries before Croaker",
       "era": "khatovar-domination",
       "track": "north-theater",
       "kind": "battle",
@@ -747,18 +1050,20 @@
       "books": [
         "The White Rose"
       ],
-      "note": "The original White Rose entombs the Dominator, the Lady, and the Ten Who Were Taken beneath the Barrowland.",
-      "tRange": [
-        69,
-        87
+      "certainty": "inferred",
+      "locator": "The White Rose · The story of the Domination",
+      "note": "The original White Rose defeats the Dominator. He, the Lady and the Taken are buried alive in the Barrowland.",
+      "refs": [
+        18,
+        19
       ]
     },
     {
       "id": "bc-bomanz-wakes",
-      "name": "Bomanz Awakens the Lady",
+      "name": "Bomanz wakes the Lady",
       "t": 165,
       "segment": "barrowland-seal",
-      "date": "c. 545 NR",
+      "date": "Generations before Beryl",
       "era": "barrowland-seal",
       "track": "north-theater",
       "kind": "revelation",
@@ -766,14 +1071,20 @@
       "books": [
         "The White Rose"
       ],
-      "note": "After 370 years (ten Great Comet cycles), wizard Bomanz frees the Lady and the Taken, reigniting Northern war."
+      "certainty": "inferred",
+      "locator": "The White Rose · The historical papers",
+      "note": "Bomanz’s research opens the way for the Lady and her servants to return. The Dominator remains imprisoned. These papers are read much later.",
+      "refs": [
+        19,
+        18
+      ]
     },
     {
       "id": "bc-beryl-contract",
-      "name": "Hiring in Beryl & Taking Oath",
-      "t": 210,
+      "name": "Soulcatcher recruits the Company",
+      "t": 208,
       "segment": "books-of-north",
-      "date": "Year 1 (c. 545 NR)",
+      "date": "The Beryl contract",
       "era": "books-of-north",
       "track": "north-theater",
       "kind": "milestone",
@@ -781,14 +1092,40 @@
       "books": [
         "The Black Company"
       ],
-      "note": "Croaker opens the modern Annals as Soulcatcher ferries the last Free Company from Beryl into the Lady's Northern war."
+      "certainty": "canonical",
+      "locator": "The Black Company · The Syndic’s downfall",
+      "note": "The Company abandons the Syndic’s service and follows the northern legate across the sea. The employer behind Soulcatcher is the Lady.",
+      "refs": [
+        16
+      ]
+    },
+    {
+      "id": "bc-darling",
+      "name": "Raven rescues Darling",
+      "t": 216,
+      "segment": "books-of-north",
+      "date": "The northern campaign",
+      "era": "books-of-north",
+      "track": "north-theater",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "The Black Company"
+      ],
+      "certainty": "canonical",
+      "locator": "The Black Company · The child in the village",
+      "note": "Raven takes responsibility for a girl whose ability to suppress magic later identifies her as the new White Rose.",
+      "refs": [
+        16,
+        20
+      ]
     },
     {
       "id": "bc-battle-charm",
-      "name": "Battle of the Tower of Charm",
+      "name": "The Tower at Charm",
       "t": 226,
       "segment": "books-of-north",
-      "date": "Year 4 (c. 549 NR)",
+      "date": "End of the northern campaign",
       "era": "books-of-north",
       "track": "north-theater",
       "kind": "battle",
@@ -796,14 +1133,63 @@
       "books": [
         "The Black Company"
       ],
-      "note": "The Lady crushes the Circle of Eighteen at Charm and beheads Soulcatcher; Raven deserts with young Darling."
+      "certainty": "canonical",
+      "locator": "The Black Company · The Rebel assault",
+      "note": "The Rebels reach the Tower. The Lady survives the assault, and the confrontation with Soulcatcher leaves Croaker believing the Taken dead.",
+      "refs": [
+        16,
+        20
+      ]
+    },
+    {
+      "id": "bc-raven-leaves",
+      "name": "Darling disappears",
+      "t": 234,
+      "segment": "books-of-north",
+      "date": "After Charm",
+      "era": "books-of-north",
+      "track": "north-theater",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "The Black Company",
+        "Shadows Linger"
+      ],
+      "certainty": "canonical",
+      "locator": "The Black Company · Raven’s flight",
+      "note": "Raven takes Darling away rather than let the Lady discover her identity. They reappear in Juniper.",
+      "refs": [
+        20,
+        21
+      ]
+    },
+    {
+      "id": "bc-shed",
+      "name": "Shed’s traffic with the castle",
+      "t": 241,
+      "segment": "books-of-north",
+      "date": "Years later",
+      "era": "books-of-north",
+      "track": "north-theater",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Shadows Linger"
+      ],
+      "certainty": "canonical",
+      "locator": "Shadows Linger · The Iron Lily",
+      "note": "Marron Shed and Raven sell bodies to the mysterious black castle. The growing structure threatens to let the Dominator escape.",
+      "refs": [
+        20,
+        21
+      ]
     },
     {
       "id": "bc-juniper-castle",
-      "name": "Black Castle of Juniper",
-      "t": 244,
+      "name": "The black castle falls",
+      "t": 247,
       "segment": "books-of-north",
-      "date": "Years 5–9",
+      "date": "The fight for Juniper",
       "era": "books-of-north",
       "track": "north-theater",
       "kind": "battle",
@@ -811,28 +1197,83 @@
       "books": [
         "Shadows Linger"
       ],
-      "note": "Marron Shed feeds bodies to the Dominator's growing Black Castle; Croaker discovers Darling is the White Rose and the Company flees."
+      "certainty": "canonical",
+      "locator": "Shadows Linger · Assault on the castle",
+      "note": "The Lady’s forces destroy the immediate threat. The Company fractures as its officers realize the danger of explaining what they know.",
+      "refs": [
+        20,
+        21
+      ]
     },
     {
-      "id": "bc-plain-fear",
-      "name": "Exile on the Plain of Fear",
-      "t": 260,
+      "id": "bc-rebels",
+      "name": "The Company changes sides",
+      "t": 252,
       "segment": "books-of-north",
-      "date": "Years 10–12",
+      "date": "The flight from Juniper",
       "era": "books-of-north",
       "track": "north-theater",
       "kind": "milestone",
+      "major": false,
+      "books": [
+        "Shadows Linger"
+      ],
+      "certainty": "canonical",
+      "locator": "Shadows Linger · The survivors regroup",
+      "note": "The survivors find Darling and commit themselves to protecting the very rebellion they once hunted.",
+      "refs": [
+        21,
+        20
+      ]
+    },
+    {
+      "id": "bc-plain-fear",
+      "name": "The Plain of Fear",
+      "t": 260,
+      "segment": "books-of-north",
+      "date": "Years after Juniper",
+      "era": "books-of-north",
+      "track": "north-theater",
+      "kind": "milestone",
+      "major": false,
       "books": [
         "The White Rose"
       ],
-      "note": "Darling and the Company ally with Old Father Tree and windwhales while preparing to thwart the Dominator's resurrection."
+      "certainty": "canonical",
+      "locator": "The White Rose · Darling’s refuge",
+      "note": "Darling’s small surviving force operates from the Plain. Croaker’s account alternates with Corbie’s investigations and Bomanz’s much earlier history.",
+      "refs": [
+        19,
+        18
+      ]
+    },
+    {
+      "id": "bc-alliance",
+      "name": "A temporary alliance",
+      "t": 268,
+      "segment": "books-of-north",
+      "date": "The Dominator stirs",
+      "era": "books-of-north",
+      "track": "north-theater",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "The White Rose"
+      ],
+      "certainty": "canonical",
+      "locator": "The White Rose · The Lady enters the Plain",
+      "note": "The Lady seeks a truce with Darling. The risk that the Dominator will escape now outweighs the feud over the empire.",
+      "refs": [
+        19,
+        18
+      ]
     },
     {
       "id": "bc-barrowland-battle",
-      "name": "Barrowland & Naming the Lady",
+      "name": "Two true names",
       "t": 274,
       "segment": "books-of-north",
-      "date": "Year 13 (c. 558 NR)",
+      "date": "At the Barrowland",
       "era": "books-of-north",
       "track": "north-theater",
       "kind": "convergence",
@@ -840,58 +1281,147 @@
       "books": [
         "The White Rose"
       ],
-      "note": "Darling pins the Dominator beneath the Silver Spike; Silent breaks his vow of silence to strip the Lady of sorcery."
-    },
-    {
-      "id": "bc-spike-theft",
-      "name": "Theft of the Silver Spike",
-      "t": 284,
-      "segment": "books-of-north",
-      "date": "Years 14–15",
-      "era": "books-of-north",
-      "track": "north-theater",
-      "kind": "divergence",
-      "books": [
-        "The Silver Spike"
-      ],
-      "note": "Concurrent with Shadow Games: thieves pry the Silver Spike from Barrowland, forcing Darling, Silent, Raven, and Case back to war."
-    },
-    {
-      "id": "bc-spike-destroyed",
-      "name": "Destruction of Silver Spike",
-      "t": 294,
-      "segment": "books-of-north",
-      "date": "Year 16 (c. 561 NR)",
-      "era": "books-of-north",
-      "track": "north-theater",
-      "kind": "battle",
-      "major": true,
-      "books": [
-        "The Silver Spike"
-      ],
-      "note": "Silent dies fighting Exile; Toadkiller Dog, Old Man Fish, and Darling destroy Limper and cast the Spike into Old Father Tree."
+      "certainty": "canonical",
+      "locator": "The White Rose · The final confrontation",
+      "note": "The Dominator’s essence is bound in a silver spike. The Lady names Darling and Silent in turn names the Lady, costing both women their powers.",
+      "refs": [
+        18,
+        19,
+        22
+      ]
     },
     {
       "id": "bc-march-south",
-      "name": "Voyage to Taglios",
-      "t": 314,
-      "segment": "books-of-south",
-      "date": "Years 14–16",
-      "era": "books-of-south",
+      "name": "Croaker turns south",
+      "t": 280,
+      "segment": "books-of-north",
+      "date": "After the Barrowland",
+      "era": "books-of-north",
       "track": "south-taglios",
       "kind": "milestone",
       "major": true,
       "books": [
         "Shadow Games"
       ],
-      "note": "Concurrent with The Silver Spike: Croaker and mortal Lady lead 100 survivors south toward Khatovar and take hire with Taglios."
+      "certainty": "canonical",
+      "locator": "Shadow Games · The surviving Company",
+      "note": "The new Captain resolves to return the Annals to Khatovar. The Lady goes with him. The northern pursuit in The Silver Spike runs alongside this departure.",
+      "refs": [
+        13,
+        23
+      ]
+    },
+    {
+      "id": "bc-spike-theft",
+      "name": "The silver spike stolen",
+      "t": 284,
+      "segment": "books-of-north",
+      "date": "During the southern departure",
+      "era": "books-of-north",
+      "track": "north-theater",
+      "kind": "divergence",
+      "major": false,
+      "books": [
+        "The Silver Spike"
+      ],
+      "certainty": "inferred",
+      "locator": "The Silver Spike · The Barrowland thieves",
+      "note": "Smeds, Tully, Timmy and Old Man Fish take the spike from the sapling and carry their dangerous prize back to Oar.",
+      "refs": [
+        24,
+        22
+      ]
+    },
+    {
+      "id": "bc-case",
+      "name": "Case follows Raven",
+      "t": 289,
+      "segment": "books-of-north",
+      "date": "The pursuit",
+      "era": "books-of-north",
+      "track": "north-theater",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "The Silver Spike"
+      ],
+      "certainty": "canonical",
+      "locator": "The Silver Spike · The hunt for the thieves",
+      "note": "Case records Raven’s attempt to catch the departing Company. The hunt for the spike draws the surviving northerners together.",
+      "refs": [
+        24,
+        22
+      ]
+    },
+    {
+      "id": "bc-spike-destroyed",
+      "name": "The hunters converge in Oar",
+      "t": 295,
+      "segment": "books-of-north",
+      "date": "The siege of Oar",
+      "era": "books-of-north",
+      "track": "north-theater",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "The Silver Spike"
+      ],
+      "certainty": "canonical",
+      "locator": "The Silver Spike · The closing struggle",
+      "note": "Darling’s party and rival claimants converge on the trapped thieves. The struggle for the spike closes the northern branch of the story.",
+      "refs": [
+        24,
+        22
+      ]
+    },
+    {
+      "id": "bc-nar",
+      "name": "The Nar enlist",
+      "t": 305,
+      "segment": "books-of-south",
+      "date": "Beyond Beryl",
+      "era": "books-of-south",
+      "track": "south-taglios",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Shadow Games"
+      ],
+      "certainty": "canonical",
+      "locator": "Shadow Games · Gea-Xle",
+      "note": "The Company meets descendants of an earlier passage through Gea-Xle. Mogaba and his companions join the march.",
+      "refs": [
+        23,
+        13
+      ]
+    },
+    {
+      "id": "bc-taglios",
+      "name": "The Taglian commission",
+      "t": 313,
+      "segment": "books-of-south",
+      "date": "At Taglios",
+      "era": "books-of-south",
+      "track": "south-taglios",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Shadow Games"
+      ],
+      "certainty": "canonical",
+      "locator": "Shadow Games · The Shadowmasters’ threat",
+      "note": "The travelers agree to defend Taglios. Their search for the route to Khatovar becomes a war with the Shadowmasters.",
+      "refs": [
+        23,
+        13
+      ]
     },
     {
       "id": "bc-dejagore-trap",
-      "name": "Shadowspinner's Dejagore Trap",
-      "t": 330,
+      "name": "Croaker disappears",
+      "t": 324,
       "segment": "books-of-south",
-      "date": "Year 17 (c. 562 NR)",
+      "date": "Outside Dejagore",
       "era": "books-of-south",
       "track": "south-taglios",
       "kind": "battle",
@@ -899,14 +1429,20 @@
       "books": [
         "Shadow Games"
       ],
-      "note": "Shadowspinner shatters the Taglian host; Croaker is presumed dead while Mogaba and Murgen are trapped inside Dejagore."
+      "certainty": "canonical",
+      "locator": "Shadow Games · The second engagement",
+      "note": "Croaker falls and Soulcatcher takes him captive. Lady believes him dead while the survivors inside the city are cut off.",
+      "refs": [
+        23,
+        25
+      ]
     },
     {
       "id": "bc-lady-taglios",
-      "name": "Lady Commands Taglios",
-      "t": 342,
+      "name": "Lady assumes command",
+      "t": 332,
       "segment": "books-of-south",
-      "date": "Years 17–19",
+      "date": "During the siege",
       "era": "books-of-south",
       "track": "south-taglios",
       "kind": "revelation",
@@ -914,43 +1450,84 @@
       "books": [
         "Dreams of Steel"
       ],
-      "note": "The Lady assumes Taglian command, births Booboo, and clashes with resurrected Soulcatcher while trying to relieve Dejagore."
+      "certainty": "canonical",
+      "locator": "Dreams of Steel · The Taglian army",
+      "note": "Lady assembles a new force outside the city and asserts control over the priesthood. Some of her followers serve Kina.",
+      "refs": [
+        25,
+        3
+      ]
     },
     {
-      "id": "bc-murgen-slips",
-      "name": "Murgen's Dejagore Time-Slips",
-      "t": 348,
+      "id": "bc-siege",
+      "name": "Murgen behind the walls",
+      "t": 332,
       "segment": "books-of-south",
-      "date": "Years 17–20",
+      "date": "During Lady’s campaign",
       "era": "books-of-south",
       "track": "murgen-astral",
-      "kind": "paradox",
-      "major": true,
+      "kind": "milestone",
+      "major": false,
       "books": [
         "Bleak Seasons"
       ],
-      "note": "Concurrent with Dreams of Steel: Murgen's ghostly seizures slip back and forth across Dejagore's starvation siege and Mogaba's tyranny."
+      "certainty": "canonical",
+      "locator": "Bleak Seasons · The first siege sequence",
+      "note": "Inside Dejagore, Murgen leads one faction of the defenders while Mogaba imposes his own brutal discipline. The Nyueng Bao pilgrims are trapped with them.",
+      "refs": [
+        14,
+        4,
+        26
+      ]
+    },
+    {
+      "id": "bc-captivity",
+      "name": "Soulcatcher’s prisoner",
+      "t": 338,
+      "segment": "books-of-south",
+      "date": "While Lady rebuilds",
+      "era": "books-of-south",
+      "track": "south-taglios",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Dreams of Steel"
+      ],
+      "certainty": "inferred",
+      "locator": "Dreams of Steel · The surgeon and his captor",
+      "note": "The surviving Soulcatcher needs Croaker’s skills. He escapes when she is taken away and tries to rejoin Lady.",
+      "refs": [
+        3,
+        25
+      ]
     },
     {
       "id": "bc-storm-breakout",
-      "name": "Breakout from Dejagore",
-      "t": 356,
+      "name": "The defense divides",
+      "t": 345,
       "segment": "books-of-south",
-      "date": "Year 20 (c. 565 NR)",
+      "date": "Late in the siege",
       "era": "books-of-south",
       "track": "murgen-astral",
-      "kind": "battle",
+      "kind": "divergence",
+      "major": false,
       "books": [
         "Bleak Seasons"
       ],
-      "note": "Murgen escapes Mogaba's siege grip in Dejagore with Sarie as Bleak Seasons catches up to and overtakes Dreams of Steel."
+      "certainty": "canonical",
+      "locator": "Bleak Seasons · Mogaba’s faction",
+      "note": "The conflict within the garrison becomes a threat in its own right. Murgen’s dealings with the Nyueng Bao help protect his companions.",
+      "refs": [
+        14,
+        4
+      ]
     },
     {
       "id": "bc-booboo-abduction",
-      "name": "Relief of Dejagore & Booboo",
-      "t": 364,
+      "name": "The newborn taken",
+      "t": 351,
       "segment": "books-of-south",
-      "date": "Year 20 (c. 565 NR)",
+      "date": "End of Lady’s account",
       "era": "books-of-south",
       "track": "south-taglios",
       "kind": "divergence",
@@ -958,28 +1535,86 @@
       "books": [
         "Dreams of Steel"
       ],
-      "note": "Dejagore is relieved and Croaker resurfaces, but Strangler Narayan Singh steals the Lady's infant daughter to raise as Kina's Daughter of Night."
+      "certainty": "canonical",
+      "locator": "Dreams of Steel · The Daughter of Night",
+      "note": "Croaker and Lady are reunited but their daughter is stolen by the Deceivers. The parents’ search continues long after the siege.",
+      "refs": [
+        25,
+        3,
+        14
+      ]
+    },
+    {
+      "id": "bc-murgen-slips",
+      "name": "Murgen relives Dejagore",
+      "t": 361,
+      "segment": "books-of-south",
+      "date": "About four years after the siege",
+      "era": "books-of-south",
+      "track": "murgen-astral",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "Bleak Seasons"
+      ],
+      "certainty": "canonical",
+      "locator": "Bleak Seasons · Chapter 13 and the later frame",
+      "note": "Murgen is dragged back into his siege experience without his later knowledge. His present is years beyond the walls.",
+      "refs": [
+        14,
+        4
+      ]
+    },
+    {
+      "id": "bc-smoke",
+      "name": "Looking through Smoke",
+      "t": 366,
+      "segment": "books-of-south",
+      "date": "Murgen’s later present",
+      "era": "books-of-south",
+      "track": "murgen-astral",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Bleak Seasons",
+        "She Is the Darkness"
+      ],
+      "certainty": "canonical",
+      "locator": "Bleak Seasons · The comatose wizard",
+      "note": "Murgen can also use Smoke to observe remote places while retaining his awareness. This is reconnaissance, distinct from the involuntary returns.",
+      "refs": [
+        14,
+        27,
+        4
+      ]
     },
     {
       "id": "bc-shadowgate-march",
-      "name": "Shadowgate & Storming Overlook",
-      "t": 374,
+      "name": "The road to Overlook",
+      "t": 375,
       "segment": "books-of-south",
-      "date": "Years 21–23",
+      "date": "The southern offensive",
       "era": "books-of-south",
       "track": "south-taglios",
       "kind": "milestone",
+      "major": false,
       "books": [
         "She Is the Darkness"
       ],
-      "note": "Reunited under Croaker, the Company drives Mogaba out of Taglios and pushes into the Shadowlands toward Longshadow's fortress."
+      "certainty": "canonical",
+      "locator": "She Is the Darkness · Longshadow’s fortress",
+      "note": "The Taglian legions close on Overlook. Murgen’s observations supplement what he can see from the Company’s ranks.",
+      "refs": [
+        27,
+        28
+      ]
     },
     {
       "id": "bc-overlook-fall",
-      "name": "Fall of Overlook & Longshadow",
-      "t": 384,
+      "name": "Lady takes Longshadow",
+      "t": 382,
       "segment": "books-of-south",
-      "date": "Year 24 (c. 569 NR)",
+      "date": "After the investment",
       "era": "books-of-south",
       "track": "south-taglios",
       "kind": "battle",
@@ -987,14 +1622,39 @@
       "books": [
         "She Is the Darkness"
       ],
-      "note": "The Company storms Overlook, kills Shadowmaster Longshadow, and discovers the Glittering Plain's interworld shadowgates."
+      "certainty": "canonical",
+      "locator": "She Is the Darkness · Inside the fortress",
+      "note": "Lady’s troops enter from below and capture Longshadow. With the common enemy beaten, the Radisha moves against the Company.",
+      "refs": [
+        27
+      ]
+    },
+    {
+      "id": "bc-gate",
+      "name": "Through the Shadowgate",
+      "t": 388,
+      "segment": "books-of-south",
+      "date": "Beyond Overlook",
+      "era": "books-of-south",
+      "track": "glittering-plain",
+      "kind": "jump",
+      "major": false,
+      "books": [
+        "She Is the Darkness"
+      ],
+      "certainty": "canonical",
+      "locator": "She Is the Darkness · The Plain of Glittering Stone",
+      "note": "Croaker takes the expedition through the gate in search of Khatovar. The route opens onto a plain connecting many worlds.",
+      "refs": [
+        27
+      ]
     },
     {
       "id": "bc-ice-stasis",
-      "name": "Betrayal at the Ice Caverns",
-      "t": 393,
+      "name": "Soulcatcher’s trap",
+      "t": 394,
       "segment": "books-of-south",
-      "date": "Year 24 (c. 569 NR)",
+      "date": "End of the expedition",
       "era": "books-of-south",
       "track": "glittering-plain",
       "kind": "jump",
@@ -1002,18 +1662,22 @@
       "books": [
         "She Is the Darkness"
       ],
-      "note": "Soulcatcher traps Croaker, the Lady, Murgen and others beneath the Glittering Plain. Goblin and One-Eye escape capture.",
+      "certainty": "canonical",
+      "locator": "She Is the Darkness · The caverns below the Plain",
+      "note": "Croaker, Lady, Murgen and other prisoners remain trapped in stasis. Goblin and One-Eye are outside the trap.",
       "refs": [
         7,
-        8
+        8,
+        27,
+        29
       ]
     },
     {
       "id": "bc-sleepy-underground",
-      "name": "Sleepy's Underground War",
-      "t": 430,
+      "name": "Sleepy leads the underground",
+      "t": 428,
       "segment": "stasis-underground",
-      "date": "Years 25–34",
+      "date": "Nearly fifteen years later",
       "era": "stasis-underground",
       "track": "south-taglios",
       "kind": "milestone",
@@ -1021,32 +1685,62 @@
       "books": [
         "Water Sleeps"
       ],
-      "note": "As Water Sleeps opens, Sleepy leads the resistance in Taglios with help from Sahra, Goblin and One-Eye.",
+      "certainty": "canonical",
+      "locator": "Water Sleeps · The opening in Taglios",
+      "note": "The survivors operate under Soulcatcher’s Protectorate. Sleepy, Sahra, Goblin and One-Eye have kept the search for the Captured alive.",
       "refs": [
         7,
         9
       ]
     },
     {
-      "id": "bc-tobo-shadows",
-      "name": "Tobo Commands Unknown Shadows",
-      "t": 460,
+      "id": "bc-watch",
+      "name": "Murgen keeps watch",
+      "t": 447,
       "segment": "stasis-underground",
-      "date": "Years 35–38",
+      "date": "During the underground campaign",
       "era": "stasis-underground",
-      "track": "south-taglios",
-      "kind": "discovery",
+      "track": "murgen-astral",
+      "kind": "milestone",
+      "major": false,
       "books": [
         "Water Sleeps"
       ],
-      "note": "Murgen's son Tobo masters the terrifying Unknown Shadows, giving Sleepy the weapon needed to breach Soulcatcher's defenses."
+      "certainty": "inferred",
+      "locator": "Water Sleeps · The warning from the Plain",
+      "note": "Murgen’s body remains captive but his disembodied observations can still warn his companions of danger.",
+      "refs": [
+        10,
+        29
+      ]
+    },
+    {
+      "id": "bc-tobo-shadows",
+      "name": "Sleepy reaches the gate",
+      "t": 468,
+      "segment": "stasis-underground",
+      "date": "Flight from Taglios",
+      "era": "stasis-underground",
+      "track": "glittering-plain",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Water Sleeps"
+      ],
+      "certainty": "canonical",
+      "locator": "Water Sleeps · The crossing under pursuit",
+      "note": "Sleepy brings soldiers and dependents to the Plain. With Soulcatcher closing in, their survival depends on the Nyueng Bao key.",
+      "refs": [
+        10,
+        29
+      ]
     },
     {
       "id": "bc-stasis-rescue",
-      "name": "Rescue from the Ice Caverns",
+      "name": "The Captured released",
       "t": 488,
       "segment": "stasis-underground",
-      "date": "Year 39 (c. 584 NR)",
+      "date": "The rescue",
       "era": "stasis-underground",
       "track": "glittering-plain",
       "kind": "convergence",
@@ -1054,47 +1748,65 @@
       "books": [
         "Water Sleeps"
       ],
-      "note": "Sleepy’s expedition frees Croaker, the Lady and Murgen after nearly fifteen years. Goblin confronts Kina beneath the Plain.",
+      "certainty": "canonical",
+      "locator": "Water Sleeps · The ice caverns",
+      "note": "The expedition recovers the surviving Captured. Their companions have lived through years that the prisoners’ bodies have missed.",
       "refs": [
         10,
-        11
+        11,
+        29
       ]
     },
     {
       "id": "bc-hsien-expedition",
-      "name": "Expedition to Hsien",
-      "t": 520,
-      "segment": "year-of-skulls",
-      "date": "Years 40–41",
-      "era": "year-of-skulls",
+      "name": "Refuge in Hsien",
+      "t": 495,
+      "segment": "stasis-underground",
+      "date": "After the rescue",
+      "era": "stasis-underground",
       "track": "glittering-plain",
-      "kind": "discovery",
+      "kind": "jump",
       "major": true,
       "books": [
+        "Water Sleeps",
         "Soldiers Live"
       ],
-      "note": "Croaker leads the Company through the Glittering Plain into Hsien to forge allies and reclaim the Voroshk shadowgates."
+      "certainty": "canonical",
+      "locator": "Water Sleeps · The departure through another gate",
+      "note": "Sleepy leads the Company into Hsien. Soldiers Live opens after the interval of relative safety that follows.",
+      "refs": [
+        30,
+        11,
+        15
+      ]
     },
     {
-      "id": "bc-taglios-reckoning",
-      "name": "Taglios Freed from Protector",
-      "t": 542,
+      "id": "bc-annalist",
+      "name": "Croaker resumes the Annals",
+      "t": 517,
       "segment": "year-of-skulls",
-      "date": "Year 42 (c. 587 NR)",
+      "date": "Four years later",
       "era": "year-of-skulls",
-      "track": "south-taglios",
-      "kind": "battle",
+      "track": "glittering-plain",
+      "kind": "milestone",
+      "major": false,
       "books": [
         "Soldiers Live"
       ],
-      "note": "Croaker's rejuvenated army returns from Hsien, smashes Soulcatcher's Taglian grip, and opens the road to Khatovar."
+      "certainty": "canonical",
+      "locator": "Soldiers Live · Opening entry",
+      "note": "Croaker is again the historian under Captain Sleepy. He distinguishes four years without battlefield deaths from the losses of age and accident.",
+      "refs": [
+        11,
+        15
+      ]
     },
     {
       "id": "bc-khatovar-return",
-      "name": "Return to Ruined Khatovar",
-      "t": 564,
+      "name": "The Voroshk world",
+      "t": 534,
       "segment": "year-of-skulls",
-      "date": "Year 43 (c. 588 NR)",
+      "date": "During the renewed crossings",
       "era": "year-of-skulls",
       "track": "glittering-plain",
       "kind": "convergence",
@@ -1102,25 +1814,76 @@
       "books": [
         "Soldiers Live"
       ],
-      "note": "Four hundred years after leaving, the Black Company delivers its Annals to ruined Khatovar, completing its ancestral vow."
+      "certainty": "canonical",
+      "locator": "Soldiers Live · Croaker’s crossing",
+      "note": "Croaker’s party enters the world associated with Khatovar. Reaching that world does not restore the lost city or the earliest volumes.",
+      "refs": [
+        12,
+        17
+      ]
+    },
+    {
+      "id": "bc-taglios-reckoning",
+      "name": "Mogaba abandons Taglios",
+      "t": 551,
+      "segment": "year-of-skulls",
+      "date": "The return to Taglios",
+      "era": "year-of-skulls",
+      "track": "south-taglios",
+      "kind": "battle",
+      "major": false,
+      "books": [
+        "Soldiers Live"
+      ],
+      "certainty": "canonical",
+      "locator": "Soldiers Live · The battle for the city",
+      "note": "Mogaba withdraws rather than see Taglios destroyed. Tobo takes revenge, and the Company’s casualties include Murgen.",
+      "refs": [
+        31,
+        6
+      ]
+    },
+    {
+      "id": "bc-daughter",
+      "name": "The Daughter of Night",
+      "t": 570,
+      "segment": "year-of-skulls",
+      "date": "The final campaign",
+      "era": "year-of-skulls",
+      "track": "glittering-plain",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Soldiers Live"
+      ],
+      "certainty": "canonical",
+      "locator": "Soldiers Live · The struggle over Kina",
+      "note": "Croaker and Lady still hope to recover their daughter, whom they call Booboo. The Deceivers have raised her to serve Kina.",
+      "refs": [
+        12,
+        31
+      ]
     },
     {
       "id": "bc-kina-skulls",
-      "name": "Year of the Skulls & Shivetya",
+      "name": "Croaker takes Shivetya’s place",
       "t": 586,
       "segment": "year-of-skulls",
-      "date": "Year 44 (c. 589 NR)",
+      "date": "The closing exchange",
       "era": "year-of-skulls",
       "track": "glittering-plain",
-      "kind": "apocalypse",
+      "kind": "convergence",
       "major": true,
       "books": [
         "Soldiers Live"
       ],
-      "note": "The Company confronts Kina. One-Eye has already died in Hsien. Croaker and Shivetya exchange places beneath the Plain.",
+      "certainty": "canonical",
+      "locator": "Soldiers Live · The keeper of the gates",
+      "note": "Croaker exchanges bodies with Shivetya. The old keeper can die and the Annalist gains access to the history of the connected worlds.",
       "refs": [
         11,
-        12
+        12,
+        31
       ]
     }
   ],
@@ -1130,103 +1893,189 @@
       "to": "bc-bomanz-wakes",
       "kind": "hibernation",
       "certainty": "canonical",
-      "label": "370-yr seal",
-      "shortLabel": "370-yr seal",
+      "label": "The old seal",
+      "shortLabel": "The old seal",
       "books": [
         "The White Rose"
       ],
-      "note": "Ten 37-year Great Comet cycles pass before Bomanz opens the Barrowland."
+      "note": "Bomanz breaches the protection that kept the Lady buried.",
+      "refs": [
+        18,
+        19
+      ],
+      "locator": "The White Rose · The historical papers"
+    },
+    {
+      "from": "bc-barrowland-battle",
+      "to": "bc-march-south",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "label": "Croaker’s branch",
+      "shortLabel": "Croaker’s branch",
+      "books": [
+        "The White Rose",
+        "Shadow Games"
+      ],
+      "note": "Croaker leaves to find the Company’s origins.",
+      "refs": [
+        13
+      ],
+      "locator": "Shadow Games · The surviving Company"
     },
     {
       "from": "bc-barrowland-battle",
       "to": "bc-spike-theft",
       "kind": "divergence",
       "certainty": "canonical",
-      "label": "North branch",
-      "shortLabel": "North branch",
+      "label": "Northern branch",
+      "shortLabel": "Northern branch",
       "books": [
         "The White Rose",
         "The Silver Spike"
       ],
-      "note": "Darling, Silent, and Raven stay behind in the North while Croaker goes south."
+      "note": "The thieves seek the object that imprisons the Dominator.",
+      "refs": [
+        24,
+        22
+      ],
+      "locator": "The Silver Spike · The Barrowland thieves"
     },
     {
-      "from": "bc-barrowland-battle",
-      "to": "bc-march-south",
+      "from": "bc-dejagore-trap",
+      "to": "bc-lady-taglios",
       "kind": "divergence",
       "certainty": "canonical",
-      "label": "South branch",
-      "shortLabel": "South branch",
+      "label": "Outside the walls",
+      "shortLabel": "Outside the walls",
       "books": [
-        "The White Rose",
-        "Shadow Games"
+        "Shadow Games",
+        "Dreams of Steel"
       ],
-      "note": "Croaker and mortal Lady lead 100 veterans south toward Khatovar."
+      "note": "Lady takes command after Croaker disappears.",
+      "refs": [
+        25
+      ],
+      "locator": "Dreams of Steel · The Taglian army"
     },
     {
-      "from": "bc-spike-destroyed",
-      "to": "bc-march-south",
-      "kind": "foreshadow",
+      "from": "bc-dejagore-trap",
+      "to": "bc-siege",
+      "kind": "divergence",
       "certainty": "canonical",
-      "label": "Overlap Yrs 14-16",
-      "shortLabel": "Overlap Yrs 14-16",
+      "label": "Inside the walls",
+      "shortLabel": "Inside the walls",
       "books": [
-        "The Silver Spike",
-        "Shadow Games"
-      ],
-      "note": "The Silver Spike overlaps Shadow Games across opposite continents."
-    },
-    {
-      "from": "bc-lady-taglios",
-      "to": "bc-murgen-slips",
-      "kind": "time-loop",
-      "certainty": "canonical",
-      "label": "Concurrent siege",
-      "shortLabel": "Concurrent siege",
-      "books": [
-        "Dreams of Steel",
+        "Shadow Games",
         "Bleak Seasons"
       ],
-      "note": "Bleak Seasons loops back to retell Dreams of Steel's Dejagore siege via Murgen's time-slips."
+      "note": "The same defeat leaves Murgen and Mogaba inside Dejagore.",
+      "refs": [
+        14
+      ],
+      "locator": "Bleak Seasons · The first siege sequence"
     },
     {
       "from": "bc-murgen-slips",
-      "to": "bc-booboo-abduction",
-      "kind": "convergence",
+      "to": "bc-siege",
+      "kind": "retrograde",
       "certainty": "canonical",
-      "label": "Narratives rejoin",
-      "shortLabel": "Narratives rejoin",
+      "label": "Relived siege",
+      "shortLabel": "Relived siege",
+      "books": [
+        "Bleak Seasons"
+      ],
+      "note": "From his later present Murgen relives the siege without knowing its outcome.",
+      "refs": [
+        14
+      ],
+      "locator": "Bleak Seasons · The first siege sequence"
+    },
+    {
+      "from": "bc-smoke",
+      "to": "bc-overlook-fall",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Reconnaissance",
+      "shortLabel": "Reconnaissance",
       "books": [
         "Bleak Seasons",
-        "Dreams of Steel"
+        "She Is the Darkness"
       ],
-      "note": "Both Dreams of Steel and Bleak Seasons converge on Dejagore's relief and Booboo's abduction."
+      "note": "Murgen’s observations assist the seizure of Overlook.",
+      "refs": [
+        27
+      ],
+      "locator": "She Is the Darkness · Inside the fortress"
     },
     {
       "from": "bc-ice-stasis",
       "to": "bc-stasis-rescue",
       "kind": "hibernation",
       "certainty": "canonical",
-      "label": "15 yrs frozen",
-      "shortLabel": "15 yrs frozen",
+      "label": "Nearly fifteen years",
+      "shortLabel": "Nearly fifteen years",
       "books": [
         "She Is the Darkness",
         "Water Sleeps"
       ],
-      "note": "Croaker, the Lady and Murgen are in stasis while Sleepy organizes the surviving Company in Taglios."
+      "note": "The rescuers age during the Captured’s suspension.",
+      "refs": [
+        7,
+        10,
+        29
+      ],
+      "locator": "Water Sleeps · The ice caverns"
+    },
+    {
+      "from": "bc-hsien-expedition",
+      "to": "bc-annalist",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "Four years",
+      "shortLabel": "Four years",
+      "books": [
+        "Water Sleeps",
+        "Soldiers Live"
+      ],
+      "note": "Croaker resumes the account after the respite in Hsien.",
+      "refs": [
+        15,
+        11
+      ],
+      "locator": "Soldiers Live · Opening entry"
     },
     {
       "from": "bc-khatovar-exit",
       "to": "bc-khatovar-return",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "400-yr cycle ends",
-      "shortLabel": "400-yr cycle ends",
+      "kind": "foreshadow",
+      "certainty": "inferred",
+      "label": "The missing origin",
+      "shortLabel": "The missing origin",
       "books": [
+        "The Black Company",
         "Shadow Games",
         "Soldiers Live"
       ],
-      "note": "The Black Company finally returns to its birthplace after four centuries."
+      "note": "The name in the surviving Annals motivates a crossing centuries later.",
+      "locator": "The Black Company · The Company’s origin tradition ↔ Soldiers Live · Croaker’s crossing",
+      "refs": [
+        13,
+        17,
+        12
+      ]
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "Follow events in the world of the Annals rather than the order in which each chronicler records them. The Silver Spike and Shadow Games branch from The White Rose. Lady’s campaign and Murgen’s siege cover the same defeat at Dejagore.",
+    "uncertainty": "The early Annals are missing. Khatovar’s place against northern legend is provisional. The Captured spend nearly fifteen years in stasis before Sleepy’s rescue expedition. Soldiers Live opens four years after the move to Hsien.",
+    "refs": [
+      13,
+      14,
+      7,
+      10,
+      11,
+      15
+    ],
+    "travel": "In Bleak Seasons follow the backward link from Murgen’s later present to the siege he relives. His voluntary reconnaissance through Smoke is a separate experience. Neither establishes a second siege or a rewritten past."
+  }
 }

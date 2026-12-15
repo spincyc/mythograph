@@ -229,7 +229,7 @@ const Journeys = ((map, labelsMod) => {
   function legs(data, route) {
     if (data.geography.chart === "genealogy" || data.geography.chart === "timeline") return [];
     const entry = getSegCacheEntry(data);
-    return route.stops.slice(1).map((end, i) => segment(data, route.stops[i], end, route.name, entry));
+    return route.stops.slice(1).map((end, i) => segment(data, route.stops[i], end, route._stopNames?.[i + 1] || route.name, entry));
   }
 
   // Follow only recorded branches whose endpoints belong to this tour,
@@ -707,7 +707,7 @@ const Journeys = ((map, labelsMod) => {
         const aObj = plotted[pi], bObj = plotted[pi + 1];
         const a = aObj.name, b = bObj.name;
         if (a === b) continue;
-        const info = segmentInfo(data, a, b, route.name, cacheEntry);
+        const info = segmentInfo(data, a, b, route._stopNames?.[bObj.stopIdx] || route.name, cacheEntry);
         const { key, canonFwd } = corridorKey(a, b, info.points);
         const chosen = ri === activeRoute && active > aObj.stopIdx && active <= bObj.stopIdx;
         let groupLegs = corridors.get(key);

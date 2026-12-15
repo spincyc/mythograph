@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "Ged's lifespan.",
+  "calendar": "From the Making to Lebannen’s reign",
   "sources": [
     "https://www.ursulakleguin.com/earthsea",
     "https://earthsea.fandom.com/wiki/Timeline",
@@ -14,9 +14,22 @@
     "https://earthsea.fandom.com/wiki/The_Other_Wind",
     "https://en.wikipedia.org/wiki/Earthsea",
     "https://www.blackgate.com/2025/09/25/quatro-decadal-review-magazine-of-fantasy-and-science-fiction-november-1999-edited-by-gordon-van-gelder-and-robin-oconnor/",
-    "https://www.landoffiction.com/earthsea-cycle-series/"
+    "https://www.landoffiction.com/earthsea-cycle-series/",
+    "https://www.ursulakleguin.com/the-books-of-earthsea",
+    "https://www.ursulakleguin.com/tales-from-earthsea",
+    "https://www.supersummary.com/the-farthest-shore/summary/",
+    "https://en.wikipedia.org/wiki/Tehanu",
+    "https://en.wikipedia.org/wiki/List_of_Earthsea_characters",
+    "https://books.google.com/books/about/Tales_from_Earthsea.html?id=7sVmz-SiBWMC",
+    "https://en.wikipedia.org/wiki/The_Other_Wind",
+    "https://en.wikipedia.org/wiki/Tales_from_Earthsea",
+    "https://www.litcharts.com/lit/a-wizard-of-earthsea/summary",
+    "https://www.arts.gov/sites/default/files/Readers-Guide-WizardofEarthsea.pdf#page=3",
+    "https://en.wikipedia.org/wiki/The_Tombs_of_Atuan",
+    "https://www.ursulakleguin.com/tehanu",
+    "https://www.ursulakleguin.com/the-other-wind"
   ],
-  "note": "Le Guin's Earthsea unfolds as a serene mythic-to-biographical chronicle: primordial Creation and the Vedurnan split, centuries of Kings and the Dark Years documented in Tales from Earthsea, then five decades following Ged, Tenar, Tehanu, and King Lebannen until the Dry Land wall is finally unbuilt.",
+  "note": "The six volumes follow Le Guin’s collected sequence, with the five Tales repositioned by her foreword. The first two bands are traditions and recalled history. Dates in Ged’s lifetime use relative landmarks.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -67,52 +80,64 @@
   "axis": {
     "ticks": [
       {
-        "t": 8,
+        "t": 22,
         "segment": "making",
-        "label": "Mythic Past",
+        "label": "Making",
         "major": true
       },
       {
-        "t": 108,
+        "t": 72,
+        "segment": "making",
+        "label": "Division",
+        "major": true
+      },
+      {
+        "t": 115,
         "segment": "kings-dark",
-        "label": "Yr 1",
+        "label": "Morred",
         "major": true
       },
       {
-        "t": 170,
+        "t": 166,
         "segment": "kings-dark",
-        "label": "Roke founded",
-        "major": false
-      },
-      {
-        "t": 208,
-        "segment": "ged-youth",
-        "label": "~60",
+        "label": "Dark Time",
         "major": true
       },
       {
-        "t": 288,
+        "t": 220,
         "segment": "ged-youth",
-        "label": "12 Yrs Pre-Reign",
-        "major": false
+        "label": "Ged",
+        "major": true
       },
       {
-        "t": 308,
+        "t": 277,
+        "segment": "ged-youth",
+        "label": "Atuan",
+        "major": true
+      },
+      {
+        "t": 312,
         "segment": "shore-tehanu",
-        "label": "Reign Years 0",
+        "label": "Arren",
         "major": true
       },
       {
-        "t": 408,
-        "segment": "other-wind",
-        "label": "Reign Years 12",
+        "t": 358,
+        "segment": "shore-tehanu",
+        "label": "Return",
         "major": true
       },
       {
-        "t": 488,
+        "t": 418,
         "segment": "other-wind",
-        "label": "18",
-        "major": false
+        "label": "Dragonfly",
+        "major": true
+      },
+      {
+        "t": 473,
+        "segment": "other-wind",
+        "label": "Roke",
+        "major": true
       }
     ]
   },
@@ -120,7 +145,7 @@
     {
       "id": "making",
       "label": "The Making & The Vedurnan",
-      "dates": "Mythic Past",
+      "dates": "Traditions",
       "t0": 0,
       "t1": 100,
       "segment": "making",
@@ -129,7 +154,7 @@
     {
       "id": "kings-dark",
       "label": "Hero Age & Founding of Roke",
-      "dates": "Early kings and later tales",
+      "dates": "Kings and the Dark Time",
       "t0": 100,
       "t1": 200,
       "segment": "kings-dark",
@@ -138,7 +163,7 @@
     {
       "id": "ged-youth",
       "label": "Ged's Youth & Atuan",
-      "dates": "~60 – 12 Yrs Pre-Reign",
+      "dates": "Before the voyage",
       "t0": 200,
       "t1": 300,
       "segment": "ged-youth",
@@ -147,7 +172,7 @@
     {
       "id": "shore-tehanu",
       "label": "Farthest Shore & Tehanu",
-      "dates": "Reign Years 0 – 2",
+      "dates": "Overlapping accounts",
       "t0": 300,
       "t1": 400,
       "segment": "shore-tehanu",
@@ -156,7 +181,7 @@
     {
       "id": "other-wind",
       "label": "Dragonfly & The Other Wind",
-      "dates": "Reign Years 12 – 18",
+      "dates": "After Tehanu",
       "t0": 400,
       "t1": 500,
       "segment": "other-wind",
@@ -196,102 +221,97 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Reign of the Havnor Kings",
+      "label": "Kings of Enlad and Havnor",
       "track": "havnor",
-      "t0": 108,
-      "t1": 144,
+      "t0": 112,
+      "t1": 142,
       "kind": "reign",
       "books": [
-        "Backstory / Prologue",
-        "The Tombs of Atuan"
+        "Tales from Earthsea"
       ],
-      "note": "Years 1 – 452 — Line of Morred and Elfarran from Enlad to Havnor, ending when last king Maharion dies heirless after the Peace of Erreth-Akbe."
+      "note": "The Finder recalls both royal seats before it turns to the Dark Time."
     },
     {
       "id": "sp-2",
-      "label": "The Dark Years",
+      "label": "The empty throne",
       "track": "havnor",
-      "t0": 146,
-      "t1": 172,
+      "t0": 142,
+      "t1": 358,
+      "kind": "era",
+      "books": [
+        "The Farthest Shore",
+        "Tales from Earthsea"
+      ],
+      "note": "No lasting succession emerges between Maharion and Lebannen."
+    },
+    {
+      "id": "sp-3",
+      "label": "Arha’s priesthood",
+      "track": "kargad",
+      "t0": 246,
+      "t1": 274,
       "kind": "era",
       "books": [
         "The Tombs of Atuan"
       ],
-      "note": "Years 452 – c. 700 — Centuries of piracy, slavers, and fractured rule without a High King until Roke School stabilizes the Archipelago.",
-      "t0Range": [
-        136,
-        146
-      ],
-      "t1Range": [
-        172,
-        182
-      ]
-    },
-    {
-      "id": "sp-3",
-      "label": "Tenar's Priesthood at Atuan",
-      "track": "kargad",
-      "t0": 244,
-      "t1": 272,
-      "kind": "lifespan",
-      "books": [
-        "The Tombs of Atuan"
-      ],
-      "note": "Tenar Ages 5 – 16 — Tenar is stripped of her name to become Arha, First Priestess of the Nameless Ones inside the dark Undertomb."
+      "note": "The child installed as Arha escapes the tombs as Tenar."
     },
     {
       "id": "sp-4",
-      "label": "Ged's Archmagery on Roke",
+      "label": "Ged as Archmage",
       "track": "gont-roke",
-      "t0": 276,
-      "t1": 342,
-      "kind": "reign",
-      "note": "~18 Yrs Pre-Reign – Year 0 — Ged serves nearly two decades as Archmage of Roke until expending all his wizardry to mend Cob's breach in the Dry Land.",
-      "t0Range": [
-        266,
-        276
+      "t0": 290,
+      "t1": 334,
+      "kind": "era",
+      "books": [
+        "The Farthest Shore",
+        "Tales from Earthsea"
       ],
-      "t1Range": [
-        342,
-        352
-      ]
+      "note": "The healer’s story falls within the tenure that ends on the last voyage."
     },
     {
       "id": "sp-5",
-      "label": "Reign of King Lebannen",
-      "track": "havnor",
-      "t0": 356,
-      "t1": 494,
-      "kind": "reign",
+      "label": "Tenar and Therru on Gont",
+      "track": "gont-roke",
+      "t0": 305,
+      "t1": 386,
+      "kind": "era",
       "books": [
-        "Tehanu",
-        "The Other Wind"
+        "Tehanu"
       ],
-      "note": "Reign Years 1 – 18+ — Arren fulfills Maharion's prophecy in Havnor, restoring the throne, opening diplomacy with Kargad, and healing the ancient partition."
+      "note": "Their life together starts before Kalessin brings Ged to Re Albi."
     }
   ],
   "events": [
     {
       "id": "es-segoy",
-      "name": "Segoy Speaks the Making",
+      "name": "Segoy and the islands",
       "t": 22,
       "segment": "making",
-      "date": "Mythic Dawn",
+      "date": "Creation song",
       "era": "making",
       "track": "dragons",
-      "kind": "birth",
+      "kind": "milestone",
       "major": true,
       "books": [
-        "The Other Wind"
+        "A Wizard of Earthsea",
+        "Tales from Earthsea"
       ],
-      "note": "Before recorded time, Segoy raises the Archipelago from the sea; humans and dragons begin as one single winged, speech-bearing kindred."
+      "certainty": "inferred",
+      "locator": "A Wizard of Earthsea · The Creation of Éa",
+      "note": "The song credits Segoy with raising the islands. This is the world’s creation tradition, outside any human reign.",
+      "refs": [
+        12,
+        13,
+        2
+      ]
     },
     {
       "id": "es-vedurnan",
-      "name": "The Vedurnan & Dry Land Wall",
-      "t": 74,
+      "name": "Humans and dragons part",
+      "t": 58,
       "segment": "making",
-      "date": "Mythic Past",
+      "date": "Ancestral tradition",
       "era": "making",
       "track": "dragons",
       "kind": "divergence",
@@ -299,43 +319,107 @@
       "books": [
         "The Other Wind"
       ],
-      "note": "Choosing wealth and permanence over wild flight, humanity separates from dragons; later, fearful mages wall off part of the dragons' West to trap human souls in death."
+      "certainty": "inferred",
+      "locator": "The Other Wind · Stories at Havnor",
+      "note": "The council hears versions of an ancient choice that divided people from dragons. The traditions disagree about what the two peoples kept.",
+      "refs": [
+        14,
+        4
+      ]
+    },
+    {
+      "id": "es-wall-built",
+      "name": "The west is walled off",
+      "t": 78,
+      "segment": "making",
+      "date": "Before living memory",
+      "era": "making",
+      "track": "dragons",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "The Other Wind"
+      ],
+      "certainty": "inferred",
+      "locator": "The Other Wind · The remembered bargain",
+      "note": "Mages seeking a refuge from death enclosed part of the dragons’ land. The council reconstructs this as a later breach of the bargain.",
+      "refs": [
+        14,
+        4
+      ]
     },
     {
       "id": "es-morred",
-      "name": "Reign & Fall of Morred",
+      "name": "Morred and Elfarran die",
       "t": 112,
       "segment": "kings-dark",
-      "date": "Years 1 – 8",
+      "date": "Early kings",
       "era": "kings-dark",
       "track": "havnor",
-      "kind": "milestone",
+      "kind": "death",
+      "major": false,
       "books": [
-        "Backstory / Prologue"
+        "Tales from Earthsea"
       ],
-      "note": "First Mage-King of Enlad establishes the royal line whose distant descendant Arren/Lebannen will reclaim Havnor a millennium later."
+      "certainty": "inferred",
+      "locator": "Tales from Earthsea · The Finder · opening history",
+      "note": "Their deaths and the sinking of Soléa leave Serriadh a child. The court still rules from Enlad.",
+      "refs": [
+        13,
+        2,
+        12
+      ]
     },
     {
       "id": "es-maharion",
-      "name": "Death of King Maharion",
+      "name": "Maharion falls",
       "t": 142,
       "segment": "kings-dark",
-      "date": "Year 452",
+      "date": "Last king before the interregnum",
       "era": "kings-dark",
       "track": "havnor",
       "kind": "death",
       "major": true,
       "books": [
-        "The Tombs of Atuan"
+        "Tales from Earthsea"
       ],
-      "note": "After Erreth-Akbe's rune-ring is halved and carried to Atuan, Maharion dies heirless, uttering the prophecy of a king who crosses the dark land living."
+      "certainty": "inferred",
+      "locator": "Tales from Earthsea · The Finder · opening history",
+      "note": "After the breaking of the Ring and the death of Erreth-Akbe, Maharion dies by treachery. Rival claimants divide the realm.",
+      "refs": [
+        13,
+        2,
+        12
+      ]
+    },
+    {
+      "id": "es-otter",
+      "name": "Otter escapes",
+      "t": 156,
+      "segment": "kings-dark",
+      "date": "About three centuries before Ged",
+      "era": "kings-dark",
+      "track": "havnor",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Tales from Earthsea"
+      ],
+      "certainty": "inferred",
+      "locator": "Tales from Earthsea · The Finder · the mine",
+      "note": "Otter is forced to use his finding gift in the mines of Havnor. His escape brings him into contact with the women’s network.",
+      "refs": [
+        3,
+        13,
+        9
+      ]
     },
     {
       "id": "es-finder-roke",
-      "name": "Founding of Roke School",
+      "name": "A school on Roke",
       "t": 170,
       "segment": "kings-dark",
-      "date": "~300 Yrs Pre-Reign",
+      "date": "The Dark Time",
       "era": "kings-dark",
       "track": "gont-roke",
       "kind": "milestone",
@@ -343,7 +427,15 @@
       "books": [
         "Tales from Earthsea"
       ],
-      "note": "In 'The Finder,' former slave Medra escapes warlord Gelluk's quicksilver mines and helps women and men of the Hand found Roke—before later Masters exclude women."
+      "certainty": "inferred",
+      "locator": "Tales from Earthsea · The Finder · the women of Roke",
+      "note": "The women of Roke and the mage later known as Medra help establish the school. Its later ban on women obscures that history.",
+      "refs": [
+        3,
+        13,
+        15,
+        7
+      ]
     },
     {
       "id": "es-darkrose",
@@ -354,50 +446,89 @@
       "era": "kings-dark",
       "track": "havnor",
       "kind": "milestone",
+      "major": false,
       "books": [
         "Tales from Earthsea"
       ],
-      "note": "The story opens in Glade in western Havnor. Diamond chooses music and a life with Rose. Le Guin’s foreword allows a window of about two centuries, so the position here illustrates one possible ordering.",
       "certainty": "inferred",
+      "locator": "Tales from Earthsea · Darkrose and Diamond · Glade",
+      "note": "In Glade on Havnor, Diamond must choose among commerce, magic and music. He chooses a life with Darkrose. The foreword gives no fixed year.",
       "refs": [
         6,
-        7
+        7,
+        9
       ]
     },
     {
       "id": "es-bones-earth",
-      "name": "The Bones of the Earth",
-      "t": 212,
+      "name": "Gont’s earthquake",
+      "t": 209,
       "segment": "ged-youth",
-      "date": "~60 Yrs Pre-Reign",
+      "date": "Before Ged’s training",
       "era": "ged-youth",
       "track": "gont-roke",
       "kind": "death",
+      "major": false,
       "books": [
         "Tales from Earthsea"
       ],
-      "note": "Dulse enters the mountain stone to halt an earthquake threatening Gont Port, passing his quiet mastery of stillness to Ogion the Silent."
+      "certainty": "inferred",
+      "locator": "Tales from Earthsea · The Bones of the Earth",
+      "note": "Dulse and his former pupil Ogion work together to save Gont. The later legend of a lone wizard leaves out Dulse.",
+      "refs": [
+        15,
+        13,
+        7
+      ]
     },
     {
-      "id": "es-ogion-names-ged",
-      "name": "Ogion Names Duny as Ged",
-      "t": 222,
+      "id": "es-fog",
+      "name": "Fog at Ten Alders",
+      "t": 217,
       "segment": "ged-youth",
-      "date": "~37 Yrs Pre-Reign",
+      "date": "Ged’s childhood",
       "era": "ged-youth",
       "track": "gont-roke",
       "kind": "milestone",
+      "major": false,
       "books": [
         "A Wizard of Earthsea"
       ],
-      "note": "Saving Ten Alders with untaught weatherworking, thirteen-year-old Duny is named Ged by Ogion the Silent before impatiently departing for the School of Roke."
+      "certainty": "canonical",
+      "locator": "A Wizard of Earthsea · Warriors in the Fog",
+      "note": "Duny draws fog over his village to confuse Kargish raiders. Word of the feat reaches Ogion.",
+      "refs": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "es-ogion-names-ged",
+      "name": "Ogion names Ged",
+      "t": 222,
+      "segment": "ged-youth",
+      "date": "At naming age",
+      "era": "ged-youth",
+      "track": "gont-roke",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "A Wizard of Earthsea"
+      ],
+      "certainty": "canonical",
+      "locator": "A Wizard of Earthsea · The naming in the stream",
+      "note": "Ogion gives Duny his true name and takes him as an apprentice. Ged later chooses the school on Roke.",
+      "refs": [
+        16,
+        17
+      ]
     },
     {
       "id": "es-ged-shadow",
-      "name": "Ged Unlooses the Shadow",
+      "name": "Ged releases the shadow",
       "t": 232,
       "segment": "ged-youth",
-      "date": "~34 Yrs Pre-Reign",
+      "date": "Student years",
       "era": "ged-youth",
       "track": "gont-roke",
       "kind": "apocalypse",
@@ -405,43 +536,102 @@
       "books": [
         "A Wizard of Earthsea"
       ],
-      "note": "Goaded by Jasper at Roke, teenage Ged speaks a spell of summoning that unleashes a nameless shadow and costs Archmage Nemmerle his life."
+      "certainty": "canonical",
+      "locator": "A Wizard of Earthsea · The Loosing of the Shadow",
+      "note": "Ged tries to summon Elfarran to outdo Jasper. A shadow escapes and the Archmage Nemmerle spends his strength saving Ged.",
+      "refs": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "es-pendor",
+      "name": "The dragon of Pendor",
+      "t": 240,
+      "segment": "ged-youth",
+      "date": "First posting",
+      "era": "ged-youth",
+      "track": "dragons",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "A Wizard of Earthsea"
+      ],
+      "certainty": "canonical",
+      "locator": "A Wizard of Earthsea · The Dragon of Pendor",
+      "note": "Ged uses the dragon’s true name to secure the islands under his protection before he confronts his own pursuer.",
+      "refs": [
+        16,
+        17
+      ]
     },
     {
       "id": "es-tenar-arha",
-      "name": "Tenar Consecrated as Arha",
-      "t": 242,
+      "name": "Tenar becomes Arha",
+      "t": 246,
       "segment": "ged-youth",
-      "date": "~33 Yrs Pre-Reign",
+      "date": "Before Ged reaches Atuan",
       "era": "ged-youth",
       "track": "kargad",
       "kind": "divergence",
+      "major": false,
       "books": [
         "The Tombs of Atuan"
       ],
-      "note": "Born on the night the previous First Priestess died, Tenar is stripped of her name by Priestess Thar and raised inside the dark Undertomb labyrinth."
+      "certainty": "inferred",
+      "locator": "The Tombs of Atuan · The Eaten One",
+      "note": "The priestesses take the child Tenar from her family. Her installation as Arha is dated by her childhood, with no firm tie to Ged’s travels.",
+      "refs": [
+        18
+      ]
     },
     {
       "id": "es-ged-names-shadow",
-      "name": "Ged Names His Shadow",
+      "name": "Ged names the shadow",
       "t": 256,
       "segment": "ged-youth",
-      "date": "~30 Yrs Pre-Reign",
+      "date": "End of Ged’s pursuit",
       "era": "ged-youth",
-      "track": "havnor",
+      "track": "gont-roke",
       "kind": "revelation",
       "major": true,
       "books": [
         "A Wizard of Earthsea"
       ],
-      "note": "Turning hunter rather than hunted, Ged sails past the East Reach with Vetch and embraces the shadow by his own true name, becoming whole."
+      "certainty": "canonical",
+      "locator": "A Wizard of Earthsea · The Open Sea",
+      "note": "With Vetch accompanying him beyond the eastern islands, Ged speaks his own name and accepts the shadow as part of himself.",
+      "refs": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "es-labyrinth",
+      "name": "Light in the Undertomb",
+      "t": 265,
+      "segment": "ged-youth",
+      "date": "Arha’s priesthood",
+      "era": "ged-youth",
+      "track": "kargad",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "The Tombs of Atuan"
+      ],
+      "certainty": "canonical",
+      "locator": "The Tombs of Atuan · The prisoner in the labyrinth",
+      "note": "Arha discovers Ged searching for the missing half of the Ring. She traps him, then keeps him alive in secret.",
+      "refs": [
+        18
+      ]
     },
     {
       "id": "es-atuan-ring",
-      "name": "Escape from Tombs of Atuan",
+      "name": "The Ring made whole",
       "t": 274,
       "segment": "ged-youth",
-      "date": "~22 Yrs Pre-Reign",
+      "date": "Escape from Atuan",
       "era": "ged-youth",
       "track": "kargad",
       "kind": "convergence",
@@ -449,42 +639,144 @@
       "books": [
         "The Tombs of Atuan"
       ],
-      "note": "Trapped in Atuan's Undertomb seeking the Ring's missing half, Ged gives Arha back her true name Tenar; the Nameless Ones' caverns collapse as they sail to Havnor."
+      "certainty": "canonical",
+      "locator": "The Tombs of Atuan · The treasury and the escape",
+      "note": "Ged reunites the halves of the Ring of Erreth-Akbe. Tenar guides them out as the sacred precinct collapses.",
+      "refs": [
+        18,
+        8
+      ]
     },
     {
-      "id": "es-high-marsh",
-      "name": "On the High Marsh",
-      "t": 290,
+      "id": "es-havnor",
+      "name": "Tenar reaches Havnor",
+      "t": 282,
       "segment": "ged-youth",
-      "date": "~12 Yrs Pre-Reign",
+      "date": "After the escape",
       "era": "ged-youth",
       "track": "havnor",
       "kind": "milestone",
+      "major": false,
+      "books": [
+        "The Tombs of Atuan"
+      ],
+      "certainty": "canonical",
+      "locator": "The Tombs of Atuan · The voyage west",
+      "note": "Tenar and Ged carry the restored Ring to Havnor. Tenar will go on to Gont and a life away from the priesthood.",
+      "refs": [
+        18
+      ]
+    },
+    {
+      "id": "es-high-marsh",
+      "name": "A healer on Semel",
+      "t": 290,
+      "segment": "ged-youth",
+      "date": "During Ged’s six years as Archmage",
+      "era": "ged-youth",
+      "track": "gont-roke",
+      "kind": "milestone",
+      "major": false,
       "books": [
         "Tales from Earthsea"
       ],
-      "note": "At the height of his Archmagery, Ged travels incognito to Semel's marshes, showing compassion for a broken mage haunted by forbidden lore."
+      "certainty": "inferred",
+      "locator": "Tales from Earthsea · On the High Marsh",
+      "note": "A stranger tends sick cattle. Ged recognizes the former mage Irioth and the use he has found for his gift.",
+      "refs": [
+        7,
+        13,
+        15
+      ]
+    },
+    {
+      "id": "es-therru",
+      "name": "Tenar takes in Therru",
+      "t": 305,
+      "segment": "shore-tehanu",
+      "date": "About 25 years after Atuan",
+      "era": "shore-tehanu",
+      "track": "gont-roke",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Tehanu"
+      ],
+      "certainty": "inferred",
+      "locator": "Tehanu · A Bad Thing",
+      "note": "Widowed Tenar cares for a severely burned child on Gont. The exact point in Arren’s voyage is unspecified.",
+      "refs": [
+        11,
+        19
+      ]
     },
     {
       "id": "es-arren-roke",
-      "name": "Arren Brings Word to Roke",
+      "name": "Arren comes to Roke",
       "t": 312,
       "segment": "shore-tehanu",
-      "date": "Reign Year 0",
+      "date": "Ged’s last voyage",
       "era": "shore-tehanu",
-      "track": "havnor",
+      "track": "gont-roke",
       "kind": "divergence",
+      "major": false,
       "books": [
         "The Farthest Shore"
       ],
-      "note": "Reporting forgotten true names and despair in Enlad, seventeen-year-old Arren joins Ged aboard Lookfar to trace the wound draining Earthsea's equilibrium."
+      "certainty": "canonical",
+      "locator": "The Farthest Shore · Court of the Fountain",
+      "note": "The prince reports a failure of magic. Ged takes him west to investigate the loss of power and purpose.",
+      "refs": [
+        10,
+        8
+      ]
+    },
+    {
+      "id": "es-ogion-dies",
+      "name": "Ogion’s last days",
+      "t": 320,
+      "segment": "shore-tehanu",
+      "date": "Before Ged returns",
+      "era": "shore-tehanu",
+      "track": "gont-roke",
+      "kind": "death",
+      "major": false,
+      "books": [
+        "Tehanu"
+      ],
+      "certainty": "inferred",
+      "locator": "Tehanu · Going to the Falcon’s Nest",
+      "note": "Tenar brings Therru to Re Albi and attends the dying Ogion. His death precedes Ged’s arrival on Gont.",
+      "refs": [
+        11
+      ]
+    },
+    {
+      "id": "es-selidor",
+      "name": "Orm Embar’s last fight",
+      "t": 326,
+      "segment": "shore-tehanu",
+      "date": "West of the archipelago",
+      "era": "shore-tehanu",
+      "track": "dragons",
+      "kind": "battle",
+      "major": false,
+      "books": [
+        "The Farthest Shore"
+      ],
+      "certainty": "canonical",
+      "locator": "The Farthest Shore · Selidor",
+      "note": "The dragon confronts Cob and falls. Ged and Arren follow the enemy beyond the boundary of life.",
+      "refs": [
+        10
+      ]
     },
     {
       "id": "es-farthest-shore",
-      "name": "Voyage to Selidor & Dry Land",
+      "name": "Ged closes Cob’s breach",
       "t": 334,
       "segment": "shore-tehanu",
-      "date": "Reign Year 0",
+      "date": "The Dry Land",
       "era": "shore-tehanu",
       "track": "dragons",
       "kind": "battle",
@@ -492,29 +784,102 @@
       "books": [
         "The Farthest Shore"
       ],
-      "note": "Sailing past Orm Embar's death at Selidor into the Dry Land, Ged expends all his wizardry to close necromancer Cob's breach in the Wall of Stones."
+      "certainty": "canonical",
+      "locator": "The Farthest Shore · The Dry Land",
+      "note": "Ged uses up his magic to close Cob’s breach. Arren carries him back over the Mountains of Pain. The wider wall remains.",
+      "refs": [
+        10
+      ]
+    },
+    {
+      "id": "es-kalessin-roke",
+      "name": "Kalessin reaches Roke",
+      "t": 343,
+      "segment": "shore-tehanu",
+      "date": "Homeward flight",
+      "era": "shore-tehanu",
+      "track": "gont-roke",
+      "kind": "convergence",
+      "major": false,
+      "books": [
+        "The Farthest Shore"
+      ],
+      "certainty": "canonical",
+      "locator": "The Farthest Shore · The return to Roke",
+      "note": "Kalessin brings the pair to Roke. Ged acknowledges Arren as king, then the dragon carries Ged on to Gont.",
+      "refs": [
+        10
+      ]
+    },
+    {
+      "id": "es-gont",
+      "name": "Ged arrives on Gont",
+      "t": 348,
+      "segment": "shore-tehanu",
+      "date": "A day or two after Roke",
+      "era": "shore-tehanu",
+      "track": "gont-roke",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Tehanu"
+      ],
+      "certainty": "canonical",
+      "locator": "Tehanu · Chapter 4 · Kalessin lands",
+      "note": "Tenar receives the exhausted Ged at Re Albi. Her account picks up the journey the previous book leaves to legend.",
+      "refs": [
+        11,
+        19
+      ]
     },
     {
       "id": "es-lebannen-crowned",
-      "name": "Coronation of King Lebannen",
+      "name": "Lebannen’s coronation",
       "t": 358,
       "segment": "shore-tehanu",
-      "date": "Reign Year 0 – 1",
+      "date": "Accession tradition",
       "era": "shore-tehanu",
       "track": "havnor",
       "kind": "milestone",
       "major": true,
       "books": [
+        "The Farthest Shore",
         "Tehanu"
       ],
-      "note": "Overlapping The Farthest Shore's climax, Tenar adopts scarred Therru on Gont and shelters spent Ged as Kalessin departs and Arren takes Havnor's crown."
+      "certainty": "disputed",
+      "locator": "The Farthest Shore · Closing accounts of Ged",
+      "note": "One tradition has Ged crown Lebannen. In Tehanu the king’s envoys seek Ged in vain. The accession is secure, Ged’s attendance is disputed.",
+      "refs": [
+        10,
+        11
+      ]
+    },
+    {
+      "id": "es-king-ship",
+      "name": "Shelter on the king’s ship",
+      "t": 371,
+      "segment": "shore-tehanu",
+      "date": "After the envoys",
+      "era": "shore-tehanu",
+      "track": "gont-roke",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Tehanu"
+      ],
+      "certainty": "canonical",
+      "locator": "Tehanu · Gont Port",
+      "note": "Tenar escapes Handy and encounters the new king. Lebannen wants news of the man who brought him back from death.",
+      "refs": [
+        11
+      ]
     },
     {
       "id": "es-tehanu-kalessin",
-      "name": "Tehanu Calls Kalessin",
+      "name": "Kalessin names Tehanu",
       "t": 386,
       "segment": "shore-tehanu",
-      "date": "Reign Year 2",
+      "date": "The cliff at Re Albi",
       "era": "shore-tehanu",
       "track": "gont-roke",
       "kind": "revelation",
@@ -522,14 +887,41 @@
       "books": [
         "Tehanu"
       ],
-      "note": "Facing Aspen's dark sorcery on Gont's cliffs, scarred child Tehanu calls Kalessin in the Old Speech, revealing she is kin to both humans and dragons."
+      "certainty": "canonical",
+      "locator": "Tehanu · Aspen’s attack",
+      "note": "Therru calls Kalessin to save Tenar and Ged. The dragon names her Tehanu and offers her a choice. She stays on Gont.",
+      "refs": [
+        11
+      ]
+    },
+    {
+      "id": "es-irian",
+      "name": "Irian enters Roke",
+      "t": 411,
+      "segment": "other-wind",
+      "date": "A few years after Tehanu",
+      "era": "other-wind",
+      "track": "gont-roke",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Tales from Earthsea"
+      ],
+      "certainty": "canonical",
+      "locator": "Tales from Earthsea · Dragonfly · the Doorkeeper",
+      "note": "Dragonfly, whose true name is Irian, enters the school. Her presence divides the Masters.",
+      "refs": [
+        9,
+        15,
+        7
+      ]
     },
     {
       "id": "es-dragonfly",
-      "name": "Irian Flies from Roke Knoll",
+      "name": "Irian takes flight",
       "t": 422,
       "segment": "other-wind",
-      "date": "Reign Year ~12",
+      "date": "After Ged’s departure",
       "era": "other-wind",
       "track": "gont-roke",
       "kind": "revelation",
@@ -537,42 +929,84 @@
       "books": [
         "Tales from Earthsea"
       ],
-      "note": "In 'Dragonfly,' Irian defies Master Thorion's ban on women at Roke, reveals her dragon lineage on Roke Knoll, and flies west to warn of the failing balance."
+      "certainty": "canonical",
+      "locator": "Tales from Earthsea · Dragonfly · Roke Knoll",
+      "note": "Irian challenges the Summoner’s claim to power and departs in dragon form. Her return bridges the Tales and the final novel.",
+      "refs": [
+        9,
+        15,
+        13
+      ]
     },
     {
       "id": "es-alder-dreams",
-      "name": "Alder's Dreams & Karg Embassy",
-      "t": 452,
+      "name": "Alder visits Ged",
+      "t": 440,
       "segment": "other-wind",
-      "date": "Reign Year 16",
+      "date": "After Lily’s death",
       "era": "other-wind",
-      "track": "havnor",
+      "track": "gont-roke",
       "kind": "convergence",
+      "major": false,
       "books": [
         "The Other Wind"
       ],
-      "note": "Haunted by the dead crowding the Dry Land wall, Alder follows Ged's counsel to Havnor, where Lebannen negotiates historic peace with Kargad Princess Seserakh."
+      "certainty": "canonical",
+      "locator": "The Other Wind · The mender on Gont",
+      "note": "Alder dreams that the dead call to him across the wall. Ged sends him to find Tenar, Tehanu and the king in Havnor.",
+      "refs": [
+        14,
+        20
+      ]
+    },
+    {
+      "id": "es-embassy",
+      "name": "The Kargish embassy",
+      "t": 452,
+      "segment": "other-wind",
+      "date": "While Alder travels",
+      "era": "other-wind",
+      "track": "havnor",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "The Other Wind"
+      ],
+      "certainty": "inferred",
+      "locator": "The Other Wind · The princess at court",
+      "note": "The Kargish king offers peace through a marriage. Tenar helps the new arrival while the court faces reports of dragons.",
+      "refs": [
+        14,
+        20
+      ]
     },
     {
       "id": "es-council-havnor",
-      "name": "Council of Wizards & Dragons",
+      "name": "Council at Havnor",
       "t": 472,
       "segment": "other-wind",
-      "date": "Reign Year 17",
+      "date": "Before the voyage to Roke",
       "era": "other-wind",
-      "track": "dragons",
+      "track": "havnor",
       "kind": "revelation",
+      "major": false,
       "books": [
         "The Other Wind"
       ],
-      "note": "Dragons raid the western isles until Irian, Tehanu, Tenar, and Kargish lore reveal that wizards stole half the dragons' realm to build the Dry Land."
+      "certainty": "canonical",
+      "locator": "The Other Wind · Orm Irian’s account",
+      "note": "Irian comes in human form. The court compares dragon memory, Kargish tradition and the mages’ history before sailing for Roke.",
+      "refs": [
+        14,
+        20
+      ]
     },
     {
       "id": "es-wall-unbuilt",
-      "name": "Unbuilding the Dry Land Wall",
+      "name": "The wall comes down",
       "t": 492,
       "segment": "other-wind",
-      "date": "Reign Year 18",
+      "date": "At Roke",
       "era": "other-wind",
       "track": "dragons",
       "kind": "apocalypse",
@@ -580,97 +1014,166 @@
       "books": [
         "The Other Wind"
       ],
-      "note": "On Roke's Immanent Grove, Alder dismantles the ancient wall, freeing trapped human souls back into the turning world and returning the West to the dragons as Tehanu takes wing."
+      "certainty": "canonical",
+      "locator": "The Other Wind · The last crossing",
+      "note": "Alder and Tehanu begin dismantling the wall. The dead go free and Alder joins Lily. Kalessin completes the work as Tehanu takes dragon form.",
+      "refs": [
+        14,
+        4
+      ]
     }
   ],
   "links": [
     {
-      "from": "es-vedurnan",
+      "from": "es-wall-built",
       "to": "es-wall-unbuilt",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Rift Healed",
-      "shortLabel": "Rift Healed",
+      "label": "Ancient enclosure",
+      "shortLabel": "Ancient enclosure",
       "books": [
         "The Other Wind"
       ],
-      "note": "The Dry Land wall built by early mages after the Vedurnan is finally dismantled millennia later in The Other Wind."
+      "note": "The spells that enclosed the Dry Land are undone stone by stone.",
+      "refs": [
+        14
+      ],
+      "locator": "The Other Wind · The last crossing"
     },
     {
-      "from": "es-maharion",
-      "to": "es-atuan-ring",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Ring Reunited",
-      "shortLabel": "Ring Reunited",
+      "from": "es-morred",
+      "to": "es-ged-shadow",
+      "kind": "foreshadow",
+      "certainty": "inferred",
+      "label": "Elfarran",
+      "shortLabel": "Elfarran",
       "books": [
-        "The Tombs of Atuan"
+        "Tales from Earthsea",
+        "A Wizard of Earthsea"
       ],
-      "note": "Recovering Erreth-Akbe's broken rune-ring from Atuan prepares Havnor for the fulfillment of Maharion's prophecy."
+      "note": "Ged summons the woman remembered beside Morred.",
+      "locator": "Tales from Earthsea · The Finder · opening history ↔ A Wizard of Earthsea · The Loosing of the Shadow",
+      "refs": [
+        12,
+        16
+      ]
     },
     {
       "from": "es-maharion",
       "to": "es-lebannen-crowned",
       "kind": "foreshadow",
       "certainty": "canonical",
-      "label": "Prophecy Fulfilled",
-      "shortLabel": "Prophecy Fulfilled",
+      "label": "The empty throne",
+      "shortLabel": "The empty throne",
       "books": [
-        "The Tombs of Atuan",
+        "Tales from Earthsea",
+        "The Farthest Shore",
         "Tehanu"
       ],
-      "note": "Crossing the Dry Land living with Ged fulfills Maharion's five-century prophecy, crowning Arren as King Lebannen."
+      "note": "Arren’s return from the land of the dead answers the old prophecy.",
+      "refs": [
+        10,
+        12
+      ],
+      "locator": "The Farthest Shore · Closing accounts of Ged"
     },
     {
       "from": "es-ged-shadow",
       "to": "es-ged-names-shadow",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Shadow Integrated",
-      "shortLabel": "Shadow Integrated",
+      "label": "One name",
+      "shortLabel": "One name",
       "books": [
         "A Wizard of Earthsea"
       ],
-      "note": "Fleeing his own arrogance across Earthsea, Ged heals the rift by naming the shadow as himself."
+      "note": "The creature Ged releases and then hunts shares his name.",
+      "refs": [
+        16
+      ],
+      "locator": "A Wizard of Earthsea · The Open Sea"
     },
     {
       "from": "es-farthest-shore",
-      "to": "es-lebannen-crowned",
+      "to": "es-gont",
       "kind": "convergence",
       "certainty": "canonical",
-      "label": "Shore/Tehanu Sync",
-      "shortLabel": "Shore/Tehanu Sync",
+      "label": "Ged’s lost power",
+      "shortLabel": "Ged’s lost power",
       "books": [
         "The Farthest Shore",
         "Tehanu"
       ],
-      "note": "Tehanu begins concurrently with The Farthest Shore's climax, catching Ged as Kalessin flies him home to Gont."
+      "note": "The price of closing Cob’s breach becomes visible to Tenar on Gont.",
+      "refs": [
+        10,
+        11
+      ],
+      "locator": "Tehanu · Chapter 4 · Kalessin lands"
     },
     {
-      "from": "es-farthest-shore",
-      "to": "es-alder-dreams",
-      "kind": "causal",
+      "from": "es-kalessin-roke",
+      "to": "es-gont",
+      "kind": "convergence",
       "certainty": "canonical",
-      "label": "Restless Dead",
-      "shortLabel": "Restless Dead",
+      "label": "One flight",
+      "shortLabel": "One flight",
       "books": [
         "The Farthest Shore",
-        "The Other Wind"
+        "Tehanu"
       ],
-      "note": "Ged's sealing of Cob's tear cannot cure the deeper injustice of the Dry Land wall, which resurfaces in Alder's dreams."
+      "note": "The two books join along a single flight on Kalessin’s back.",
+      "refs": [
+        10,
+        11
+      ],
+      "locator": "Tehanu · Chapter 4 · Kalessin lands"
     },
     {
       "from": "es-dragonfly",
-      "to": "es-wall-unbuilt",
-      "kind": "causal",
+      "to": "es-council-havnor",
+      "kind": "convergence",
       "certainty": "canonical",
-      "label": "Dragon Kinship",
-      "shortLabel": "Dragon Kinship",
+      "label": "Irian returns",
+      "shortLabel": "Irian returns",
       "books": [
         "Tales from Earthsea",
         "The Other Wind"
       ],
-      "note": "Irian's awakening on Roke bridges dragons and wizards, leading directly to the council that unbuilds the Wall."
+      "note": "The woman who left Roke in dragon form speaks at court.",
+      "refs": [
+        9,
+        14
+      ],
+      "locator": "The Other Wind · Orm Irian’s account"
+    },
+    {
+      "from": "es-alder-dreams",
+      "to": "es-wall-unbuilt",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "The dead call",
+      "shortLabel": "The dead call",
+      "books": [
+        "The Other Wind"
+      ],
+      "note": "Alder’s dreams lead him to the wall he will help unmake.",
+      "refs": [
+        14
+      ],
+      "locator": "The Other Wind · The last crossing"
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "The six volumes follow Le Guin’s collected sequence, with the five Tales repositioned by her foreword. The first two bands are traditions and recalled history. Dates in Ged’s lifetime use relative landmarks.",
+    "uncertainty": "Darkrose and Diamond can fall almost anywhere in the preceding two centuries. Its marker gives a reading position only. The Farthest Shore offers rival endings for Ged, while Tehanu follows him home to Gont.",
+    "refs": [
+      8,
+      9,
+      7,
+      10,
+      11
+    ],
+    "travel": "Follow Kalessin from the end of The Farthest Shore to chapter 4 of Tehanu. Only a day or two separates those scenes. Tenar’s earlier chapters overlap the sea voyage."
+  }
 }

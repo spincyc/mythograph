@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "Aeons of Earth's Dying Red Sun (17th–21st Aeons)",
+  "calendar": "Earlier aeons and the twenty-first aeon",
   "sources": [
     "https://en.wikipedia.org/wiki/Dying_Earth_(series)",
     "https://en.wikipedia.org/wiki/The_Dying_Earth",
@@ -15,9 +15,14 @@
     "https://en.wikipedia.org/wiki/Jack_Vance",
     "https://www.hachette.com.au/jack-vance/cugel-the-clever",
     "https://www.fandsf.com/bibliography/fsfserieswhen03.htm",
-    "https://books.google.com/books/about/Cugel_the_Clever.html?id=ou0sJ943stIC"
+    "https://books.google.com/books/about/Cugel_the_Clever.html?id=ou0sJ943stIC",
+    "https://www.ebsco.com/research-starters/literature-and-writing/dying-earth-series-jack-vance/",
+    "https://www.orionbooks.co.uk/titles/jack-vance/rhialto-the-marvellous/9780575109810/",
+    "https://books.google.com/books/about/Cugel_The_Skybreak_Spatterlight.html?hl=en&id=yHoBG7yX0gwC&output=html_text",
+    "https://galacticjourney.org/stories/Fantasy__Science_Fiction_v030n04_1966-04_AK.pdf#page=88",
+    "https://www.integralarchive.org/cosmo/Extant-14.pdf#page=6"
   ],
-  "note": "Under a fading sun, Cugel makes two journeys home. The first follows the chapter order of The Eyes of the Overworld, also published as Cugel the Clever. Rhialto’s stories reach back to earlier aeons.",
+  "note": "Twice Cugel must travel home from the north. Only the detour imposed by Pharesm sends him back in time.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -75,43 +80,37 @@
       {
         "t": 8,
         "segment": "aeon-17",
-        "label": "17th Aeon",
+        "label": "Earlier aeons",
         "major": true
       },
       {
         "t": 108,
         "segment": "aeon-18-20",
-        "label": "18th",
+        "label": "Before the quests",
         "major": true
-      },
-      {
-        "t": 188,
-        "segment": "aeon-18-20",
-        "label": "20th Aeons",
-        "major": false
       },
       {
         "t": 208,
         "segment": "de-fables",
-        "label": "21st Aeon",
+        "label": "Stories 1–6",
         "major": true
       },
       {
         "t": 308,
         "segment": "cugel-exile-1",
-        "label": "21st Aeon · Mid",
+        "label": "First trek",
         "major": true
       },
       {
         "t": 408,
         "segment": "cugel-exile-2",
-        "label": "21st Aeon · Mid",
+        "label": "Second trek",
         "major": true
       },
       {
         "t": 508,
         "segment": "rhialto-conclave",
-        "label": "21st Aeon · Late",
+        "label": "Rhialto",
         "major": true
       }
     ]
@@ -119,8 +118,8 @@
   "eras": [
     {
       "id": "aeon-17",
-      "label": "17th Aeon · Romarth",
-      "dates": "17th Aeon",
+      "label": "Visits to the Past",
+      "dates": "Earlier aeons",
       "t0": 0,
       "t1": 100,
       "segment": "aeon-17",
@@ -128,8 +127,8 @@
     },
     {
       "id": "aeon-18-20",
-      "label": "Middle Aeons & Void",
-      "dates": "18th–20th Aeons",
+      "label": "Distant Origins",
+      "dates": "Before the quests",
       "t0": 100,
       "t1": 200,
       "segment": "aeon-18-20",
@@ -138,7 +137,7 @@
     {
       "id": "de-fables",
       "label": "Tales of Dying Earth",
-      "dates": "21st Aeon · Early",
+      "dates": "Stories 1–6",
       "t0": 200,
       "t1": 300,
       "segment": "de-fables",
@@ -146,8 +145,8 @@
     },
     {
       "id": "cugel-exile-1",
-      "label": "Cugel's First Exile",
-      "dates": "21st Aeon · Mid",
+      "label": "Cugel’s First Exile",
+      "dates": "First trek",
       "t0": 300,
       "t1": 400,
       "segment": "cugel-exile-1",
@@ -155,8 +154,8 @@
     },
     {
       "id": "cugel-exile-2",
-      "label": "Cugel's Second Trek",
-      "dates": "21st Aeon · Mid",
+      "label": "Cugel’s Second Trek",
+      "dates": "Second trek",
       "t0": 400,
       "t1": 500,
       "segment": "cugel-exile-2",
@@ -165,7 +164,7 @@
     {
       "id": "rhialto-conclave",
       "label": "Ascolais Conclave",
-      "dates": "21st Aeon · Late",
+      "dates": "Rhialto",
       "t0": 500,
       "t1": 600,
       "segment": "rhialto-conclave",
@@ -205,512 +204,925 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Morreion Marooned at Void Edge",
-      "track": "overworld-void",
-      "t0": 135,
-      "t1": 588,
-      "kind": "exile",
+      "label": "First journey home",
+      "track": "northern-wastes",
+      "t0": 313,
+      "t1": 384,
+      "kind": "quest",
       "books": [
-        "Rhialto the Marvellous",
-        "The Dying Earth",
         "The Eyes of the Overworld"
       ],
-      "note": "Aeons Beyond Stars — Abandoned at the literal edge of creation harvesting IOUN stones, arch-mage Morreion endures endless eons before Rhialto's Flamberge finds him."
+      "note": "The excursion into deep time interrupts Cugel’s first journey."
     },
     {
       "id": "sp-2",
-      "label": "Cugel's First Overland Trek",
-      "track": "northern-wastes",
-      "t0": 328,
-      "t1": 390,
-      "kind": "voyage",
-      "books": [
-        "The Eyes of the Overworld"
-      ],
-      "note": "From the Strand, Cugel travels through Cil and the Mountains of Magnatz, encounters Pharesm, then crosses the Silver Desert with the pilgrims on his way back to Almery."
-    },
-    {
-      "id": "sp-3",
-      "label": "Cugel's Second Voyage Home",
-      "track": "northern-wastes",
-      "t0": 412,
-      "t1": 488,
-      "kind": "voyage",
+      "label": "Carrying the scale",
+      "track": "almery-ascolais",
+      "t0": 407,
+      "t1": 491,
+      "kind": "quest",
       "books": [
         "Cugel's Saga"
       ],
-      "note": "Flutic → Galante → Almery — Excavating Sadlark's scales, wrangling sea-worms on the Galante, and fleeing Tustvold and Lausicaa on the long road back to Pergolo."
-    },
-    {
-      "id": "sp-4",
-      "label": "21st Aeon Red Sun Twilight",
-      "track": "almery-ascolais",
-      "t0": 208,
-      "t1": 594,
-      "kind": "era",
-      "books": [
-        "The Dying Earth",
-        "The Eyes of the Overworld",
-        "Cugel's Saga",
-        "Rhialto the Marvellous"
-      ],
-      "note": "21st Aeon · Dying Sun — Earth's final epoch of high sorcery, ancient vats, picaresque roguery, and bureaucratic wizardly conclaves."
+      "note": "A single scale carried from the north determines the outcome at the manse."
     }
   ],
   "events": [
     {
-      "id": "de-witch-war",
-      "name": "War of Wizards & Witches",
-      "t": 30,
-      "segment": "aeon-17",
-      "date": "17th Aeon · Ep. 11",
-      "era": "aeon-17",
-      "track": "almery-ascolais",
-      "kind": "battle",
-      "major": true,
-      "books": [
-        "Rhialto the Marvellous"
-      ],
-      "note": "Legendary magical war in the deep past of Old Romarth that drove sorceress Llorio the Murthe into exile—sowing the grudge she carries four aeons forward."
-    },
-    {
-      "id": "de-perciplex-forged",
-      "name": "Blue Principles Inscribed",
-      "t": 72,
-      "segment": "aeon-17",
-      "date": "17th Aeon",
+      "id": "de-remote",
+      "name": "Cugel in the deep past",
+      "t": 25,
+      "date": "A million years earlier",
       "era": "aeon-17",
       "track": "aeon-warps",
-      "kind": "birth",
+      "kind": "jump",
+      "books": [
+        "The Eyes of the Overworld"
+      ],
+      "note": "Pharesm’s punishment sends Cugel hunting through an earlier landscape. The interval is measured from this adventure, with no conversion to numbered aeons.",
+      "locator": "The Eyes of the Overworld · Chapter 4 · the search for TOTALITY",
+      "refs": [
+        2,
+        12
+      ],
+      "segment": "aeon-17"
+    },
+    {
+      "id": "de-witch-war",
+      "name": "Llorio’s point of departure",
+      "t": 59,
+      "date": "An earlier aeon",
+      "era": "aeon-17",
+      "track": "aeon-warps",
+      "kind": "milestone",
       "books": [
         "Rhialto the Marvellous"
       ],
-      "note": "Constitutional laws governing magicians and indentured sandestins are inscribed upon the blue Perciplex—the artifact Rhialto must travel back in time to authenticate."
+      "note": "The sorceress comes from an earlier age. Her departure has no measured interval here relative to Cugel’s visit to the past.",
+      "locator": "Rhialto the Marvellous · The Murthe · Llorio’s origins",
+      "refs": [
+        4,
+        10
+      ],
+      "segment": "aeon-17",
+      "certainty": "inferred"
+    },
+    {
+      "id": "de-old-romarth-trip",
+      "name": "Search in earlier aeons",
+      "t": 83,
+      "date": "Before the forgery",
+      "era": "aeon-17",
+      "track": "aeon-warps",
+      "kind": "jump",
+      "books": [
+        "Rhialto the Marvellous"
+      ],
+      "note": "Rhialto searches earlier ages for the device carrying the authentic Blue Principles.",
+      "locator": "Rhialto the Marvellous · Fader’s Waft · the missing Perciplex",
+      "refs": [
+        4,
+        10,
+        13
+      ],
+      "segment": "aeon-17",
+      "certainty": "inferred"
+    },
+    {
+      "id": "de-sadlark",
+      "name": "Sadlark falls",
+      "t": 121,
+      "date": "Eighteenth aeon · tradition",
+      "era": "aeon-18-20",
+      "track": "overworld-void",
+      "kind": "milestone",
+      "books": [
+        "Cugel's Saga"
+      ],
+      "note": "The story told at Flutic explains the buried scales as remnants of an Overworld being.",
+      "locator": "Cugel's Saga · I · the account at Flutic",
+      "refs": [
+        3,
+        9
+      ],
+      "segment": "aeon-18-20",
+      "certainty": "inferred"
     },
     {
       "id": "de-morreion-exile",
-      "name": "Morreion Cast to Void Edge",
-      "t": 150,
-      "segment": "aeon-18-20",
-      "date": "18th–20th Aeon",
+      "name": "Morreion sent away",
+      "t": 172,
+      "date": "Long before the voyage",
       "era": "aeon-18-20",
       "track": "overworld-void",
-      "kind": "divergence",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Rhialto the Marvellous"
       ],
-      "note": "Left behind by self-serving peers on the quicksilver fringes of the universe, Morreion ages across aeons harvesting primordial IOUN stones."
+      "note": "Morreion’s colleagues had sent him to find the source of IOUN stones. His departure is undated relative to Sadlark’s fall.",
+      "locator": "Rhialto the Marvellous · Morreion · the original assignment",
+      "refs": [
+        4,
+        10
+      ],
+      "segment": "aeon-18-20",
+      "certainty": "inferred"
     },
     {
       "id": "de-turjan-pandelume",
-      "name": "Turjan Studies in Embelyon",
-      "t": 214,
-      "segment": "de-fables",
-      "date": "21st Aeon · Early",
-      "era": "de-fables",
-      "track": "overworld-void",
-      "kind": "jump",
-      "major": true,
-      "books": [
-        "The Dying Earth"
-      ],
-      "note": "Seeking mastery to craft flawless vat-born life, Turjan bargains with veiled Prince Pandelume in the rainbow Overworld of Embelyon and creates T'sain and T'sais."
-    },
-    {
-      "id": "de-mazirian-trap",
-      "name": "T'sain Frees Turjan from Maze",
-      "t": 230,
-      "segment": "de-fables",
-      "date": "21st Aeon · Early",
-      "era": "de-fables",
-      "track": "almery-ascolais",
-      "kind": "battle",
-      "major": true,
-      "books": [
-        "The Dying Earth"
-      ],
-      "note": "When ruthless sorcerer Mazirian imprisons Turjan in his cellar to extract the secret of life, T'sain leads Mazirian into the lethal dragon-haunted forest of Amfang."
-    },
-    {
-      "id": "de-tsais-etarr",
-      "name": "T'sais & Etarr Seek Beauty",
-      "t": 246,
-      "segment": "de-fables",
-      "date": "21st Aeon · Early",
+      "name": "A bargain with Pandelume",
+      "t": 208,
+      "date": "First tale",
       "era": "de-fables",
       "track": "almery-ascolais",
       "kind": "milestone",
       "books": [
         "The Dying Earth"
       ],
-      "note": "Seeing beauty as horror and ugliness as beauty, Pandelume's flawed creation T'sais journeys from Kaiin to Miir with disfigured painter Etarr and wins a healed vision."
+      "note": "Turjan seeks the secret of making people in his vats. Pandelume wants an amulet in exchange.",
+      "locator": "The Dying Earth · Turjan of Miir · the amulet",
+      "refs": [
+        1,
+        9
+      ],
+      "segment": "de-fables",
+      "major": true
+    },
+    {
+      "id": "de-twins",
+      "name": "The twins meet",
+      "t": 221,
+      "date": "After the bargain",
+      "era": "de-fables",
+      "track": "almery-ascolais",
+      "kind": "birth",
+      "books": [
+        "The Dying Earth"
+      ],
+      "note": "Turjan makes T’sain. Meeting her twin moves T’sais to seek beauty on Earth.",
+      "locator": "The Dying Earth · Turjan of Miir · the vats",
+      "refs": [
+        1,
+        9
+      ],
+      "segment": "de-fables"
+    },
+    {
+      "id": "de-mazirian-trap",
+      "name": "T’sain frees Turjan",
+      "t": 234,
+      "date": "Second tale",
+      "era": "de-fables",
+      "track": "almery-ascolais",
+      "kind": "milestone",
+      "books": [
+        "The Dying Earth"
+      ],
+      "note": "T’sain draws Mazirian into the forest and doubles back to release his prisoner.",
+      "locator": "The Dying Earth · Mazirian the Magician · pursuit",
+      "refs": [
+        1
+      ],
+      "segment": "de-fables"
+    },
+    {
+      "id": "de-tsais-etarr",
+      "name": "Etarr shelters T’sais",
+      "t": 246,
+      "date": "Third tale",
+      "era": "de-fables",
+      "track": "almery-ascolais",
+      "kind": "milestone",
+      "books": [
+        "The Dying Earth"
+      ],
+      "note": "T’sais and Etarr seek Javanne. The tale follows the meeting of the twins, but its timing relative to Turjan’s rescue is unclear.",
+      "locator": "The Dying Earth · T’sais · the hooded man",
+      "refs": [
+        1
+      ],
+      "segment": "de-fables",
+      "certainty": "inferred"
     },
     {
       "id": "de-liane-chun",
-      "name": "Chun Claims Liane's Eyes",
-      "t": 262,
-      "segment": "de-fables",
-      "date": "21st Aeon · Early",
+      "name": "Chun and the tapestry",
+      "t": 259,
+      "date": "Fourth tale",
       "era": "de-fables",
-      "track": "northern-wastes",
+      "track": "almery-ascolais",
       "kind": "death",
       "books": [
         "The Dying Earth"
       ],
-      "note": "Sent by witch Lith to retrieve her stolen golden thread, arrogant traveler Liane steals from the bronze-clad demon Chun and pays with his own eyes."
+      "note": "Liane tries to recover the missing tapestry for Lith. Chun instead returns with threads and Liane’s eyes.",
+      "locator": "The Dying Earth · Liane the Wayfarer · the fortress",
+      "refs": [
+        1
+      ],
+      "segment": "de-fables",
+      "certainty": "inferred"
     },
     {
       "id": "de-ulan-dhor",
-      "name": "Ulan Dhor Enters Ampridatvir",
-      "t": 276,
-      "segment": "de-fables",
-      "date": "21st Aeon · Early",
+      "name": "Two cities in one",
+      "t": 272,
+      "date": "Fifth tale",
       "era": "de-fables",
-      "track": "northern-wastes",
+      "track": "almery-ascolais",
       "kind": "discovery",
       "books": [
         "The Dying Earth"
       ],
-      "note": "Sent by Prince Kandive of Kaiin to dead metropolis Ampridatvir, Ulan Dhor and Elai awaken ancient Rogol Domedonfors's mechanical wonders and doom its rival cults."
+      "note": "Elai helps Ulan Dhor explore a city divided between groups who cannot see one another.",
+      "locator": "The Dying Earth · Ulan Dhor · Ampridatvir",
+      "refs": [
+        1
+      ],
+      "segment": "de-fables",
+      "certainty": "inferred"
     },
     {
       "id": "de-guyal-museum",
-      "name": "Guyal Saves Museum of Man",
-      "t": 290,
-      "segment": "de-fables",
-      "date": "21st Aeon · Early",
+      "name": "Guyal seeks the Curator",
+      "t": 287,
+      "date": "Sixth tale",
       "era": "de-fables",
       "track": "northern-wastes",
-      "kind": "revelation",
-      "major": true,
+      "kind": "discovery",
       "books": [
         "The Dying Earth"
       ],
-      "note": "Driven by insatiable curiosity, Guyal of Sfere ascends above the Falling Wall with captive Shierl, banishes demon Blikdak, and inherits humanity's last archive of knowledge."
+      "note": "Guyal travels north in search of someone who can answer his questions.",
+      "locator": "The Dying Earth · Guyal of Sfere · Museum of Man",
+      "refs": [
+        1
+      ],
+      "segment": "de-fables",
+      "major": true,
+      "certainty": "inferred"
     },
     {
       "id": "de-azenomei-trap",
-      "name": "Cugel Burgles Iucounu's Manse",
-      "t": 314,
-      "segment": "cugel-exile-1",
-      "date": "21st Aeon · Mid",
+      "name": "A failed burglary",
+      "t": 305,
+      "date": "Chapter 1",
       "era": "cugel-exile-1",
       "track": "almery-ascolais",
       "kind": "milestone",
-      "major": true,
       "books": [
         "The Eyes of the Overworld"
       ],
-      "note": "Persuaded by shady merchant Fianosther to rob the Laughing Magician's manse in Almery, slick rogue Cugel the Clever is caught red-handed by Iucounu."
+      "note": "A merchant persuades Cugel to rob Iucounu’s manse. The magician catches him and demands a matching Eye.",
+      "locator": "The Eyes of the Overworld · The Overworld · Fianosther’s suggestion",
+      "refs": [
+        2,
+        8
+      ],
+      "segment": "cugel-exile-1"
     },
     {
       "id": "de-first-banish",
-      "name": "Demon Flies Cugel to Strand",
-      "t": 330,
-      "segment": "cugel-exile-1",
-      "date": "21st Aeon · Mid",
+      "name": "Banishment with Firx",
+      "t": 313,
+      "date": "After the bargain",
       "era": "cugel-exile-1",
       "track": "northern-wastes",
-      "kind": "divergence",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "The Eyes of the Overworld"
       ],
-      "note": "Seeding barbed parasite Firx around Cugel's liver, Iucounu dispatches a winged Pelgrane demon to drop Cugel far north at Cutz to fetch a violet Eye of the Overworld."
+      "note": "Iucounu binds Firx to Cugel’s liver to enforce the quest and has him carried north.",
+      "locator": "The Eyes of the Overworld · The Overworld · Cutz",
+      "refs": [
+        2,
+        9
+      ],
+      "segment": "cugel-exile-1",
+      "major": true
+    },
+    {
+      "id": "de-eye",
+      "name": "A stolen Eye",
+      "t": 321,
+      "date": "In Cutz",
+      "era": "cugel-exile-1",
+      "track": "northern-wastes",
+      "kind": "discovery",
+      "books": [
+        "The Eyes of the Overworld"
+      ],
+      "note": "Cugel circumvents the waiting list for a violet lens and leaves with it.",
+      "locator": "The Eyes of the Overworld · The Overworld · the two villages",
+      "refs": [
+        2
+      ],
+      "segment": "cugel-exile-1"
+    },
+    {
+      "id": "de-cil",
+      "name": "Derwe Coreme in Cil",
+      "t": 329,
+      "date": "Chapter 2",
+      "era": "cugel-exile-1",
+      "track": "northern-wastes",
+      "kind": "milestone",
+      "books": [
+        "The Eyes of the Overworld"
+      ],
+      "note": "The book adds a chapter with Derwe Coreme between the original opening and the mountains. Her fate differs in the magazine story.",
+      "locator": "The Eyes of the Overworld · Cil · the return journey",
+      "refs": [
+        2,
+        6,
+        8
+      ],
+      "segment": "cugel-exile-1"
     },
     {
       "id": "de-magnatz",
-      "name": "Mountains of Magnatz",
-      "t": 346,
-      "segment": "cugel-exile-1",
-      "date": "21st Aeon · Mid",
+      "name": "The watchtower",
+      "t": 338,
+      "date": "Chapter 3",
       "era": "cugel-exile-1",
       "track": "northern-wastes",
       "kind": "milestone",
       "books": [
         "The Eyes of the Overworld"
       ],
-      "note": "After Cil, Cugel becomes a reluctant watchman at Vull and escapes the awakening of Magnatz.",
+      "note": "Cugel becomes trapped in a lakeside watchtower and escapes the disaster that overtakes the village.",
+      "locator": "The Eyes of the Overworld · The Mountains of Magnatz · the lake",
       "refs": [
+        2,
         6,
         7,
         8
-      ]
+      ],
+      "segment": "cugel-exile-1"
     },
     {
       "id": "de-pharesm",
-      "name": "The Sorcerer Pharesm",
-      "t": 362,
-      "segment": "cugel-exile-1",
-      "date": "21st Aeon · Mid",
+      "name": "The sorcerer Pharesm",
+      "t": 347,
+      "date": "Chapter 4",
       "era": "cugel-exile-1",
-      "track": "overworld-void",
+      "track": "northern-wastes",
       "kind": "milestone",
       "books": [
         "The Eyes of the Overworld"
       ],
-      "note": "Pharesm sends Cugel into the past to recover the object he has disturbed.",
+      "note": "Cugel interferes with a ritual to attract TOTALITY. Pharesm orders him into the past.",
+      "locator": "The Eyes of the Overworld · The Sorcerer Pharesm · the summoning",
       "refs": [
+        2,
         6,
         7,
-        8
-      ]
+        8,
+        12
+      ],
+      "segment": "cugel-exile-1",
+      "major": true
+    },
+    {
+      "id": "de-back",
+      "name": "Return to Pharesm",
+      "t": 356,
+      "date": "Chapter 4 · return",
+      "era": "cugel-exile-1",
+      "track": "northern-wastes",
+      "kind": "jump",
+      "books": [
+        "The Eyes of the Overworld"
+      ],
+      "note": "Cugel comes back to report what became of the creature. His journey south resumes in his own time.",
+      "locator": "The Eyes of the Overworld · The Sorcerer Pharesm · report to the sorcerer",
+      "refs": [
+        12
+      ],
+      "segment": "cugel-exile-1"
     },
     {
       "id": "de-pilgrims",
-      "name": "Pilgrims Cross Silver Desert",
-      "t": 378,
-      "segment": "cugel-exile-1",
-      "date": "21st Aeon · Mid",
+      "name": "Pilgrims cross the desert",
+      "t": 365,
+      "date": "Chapter 5",
       "era": "cugel-exile-1",
       "track": "northern-wastes",
       "kind": "milestone",
       "books": [
         "The Eyes of the Overworld"
       ],
-      "note": "After leaving Pharesm, Cugel joins a band of pilgrims and steers them across the Silver Desert towards the Songan Sea.",
+      "note": "Cugel arranges a pilgrimage so the travelers can protect him. Few survive the crossing.",
+      "locator": "The Eyes of the Overworld · The Pilgrims · the crossing",
       "refs": [
+        2,
         6,
         7,
         8
-      ]
+      ],
+      "segment": "cugel-exile-1"
     },
     {
-      "id": "de-botched-spell",
-      "name": "Botched Spell Loops Cugel",
-      "t": 392,
-      "segment": "cugel-exile-1",
-      "date": "21st Aeon · Loop",
+      "id": "de-cave",
+      "name": "The cave in the forest",
+      "t": 375,
+      "date": "Chapter 6",
       "era": "cugel-exile-1",
-      "track": "aeon-warps",
-      "kind": "paradox",
-      "major": true,
+      "track": "northern-wastes",
+      "kind": "milestone",
       "books": [
         "The Eyes of the Overworld"
       ],
-      "note": "Attempting to cast Iucounu to the ends of the earth, Cugel bungles the incantation—summoning the demon that drops him right back onto Shanglestone Strand."
+      "note": "The Rat People trick Cugel into captivity before he finally makes his way home.",
+      "locator": "The Eyes of the Overworld · The Cave in the Forest · the Rat People",
+      "refs": [
+        2,
+        6,
+        8
+      ],
+      "segment": "cugel-exile-1"
+    },
+    {
+      "id": "de-home",
+      "name": "Iucounu’s unwanted guest",
+      "t": 384,
+      "date": "Chapter 7",
+      "era": "cugel-exile-1",
+      "track": "almery-ascolais",
+      "kind": "milestone",
+      "books": [
+        "The Eyes of the Overworld"
+      ],
+      "note": "Back at the manse, Cugel discovers that a creature like Firx has taken control of Iucounu.",
+      "locator": "The Eyes of the Overworld · The Manse of Iucounu · the second creature",
+      "refs": [
+        2,
+        8
+      ],
+      "segment": "cugel-exile-1"
+    },
+    {
+      "id": "de-botched-spell",
+      "name": "The spell rebounds",
+      "t": 394,
+      "date": "End of chapter 7",
+      "era": "cugel-exile-1",
+      "track": "almery-ascolais",
+      "kind": "divergence",
+      "books": [
+        "The Eyes of the Overworld"
+      ],
+      "note": "Cugel tries to banish Iucounu and Fianosther. A slip of the tongue sends him north a second time.",
+      "locator": "The Eyes of the Overworld · The Manse of Iucounu · the mispronunciation",
+      "refs": [
+        2,
+        9
+      ],
+      "segment": "cugel-exile-1",
+      "major": true
     },
     {
       "id": "de-flutic-scales",
-      "name": "Excavating Sadlark at Flutic",
-      "t": 416,
-      "segment": "cugel-exile-2",
-      "date": "21st Aeon · Mid",
+      "name": "The Skybreak Spatterlight",
+      "t": 407,
+      "date": "I · back in the north",
       "era": "cugel-exile-2",
       "track": "northern-wastes",
       "kind": "discovery",
-      "major": true,
       "books": [
         "Cugel's Saga"
       ],
-      "note": "Immediately stranded again, Cugel joins Master Twango's excavation at Flutic, covertly pocketing a glowing scale of fallen Overworld demiurge Sadlark."
+      "note": "Working for Twango, Cugel retrieves the crucial scale from the mire and escapes with it.",
+      "locator": "Cugel's Saga · I · Flutic",
+      "refs": [
+        3,
+        9,
+        11
+      ],
+      "segment": "cugel-exile-2",
+      "major": true
     },
     {
       "id": "de-galante-voyage",
-      "name": "Worm-Ship Galante Crosses Sea",
-      "t": 436,
-      "segment": "cugel-exile-2",
-      "date": "21st Aeon · Mid",
+      "name": "Aboard the Galante",
+      "t": 418,
+      "date": "II.1",
       "era": "cugel-exile-2",
       "track": "northern-wastes",
       "kind": "milestone",
       "books": [
         "Cugel's Saga"
       ],
-      "note": "Signing aboard Captain Baunt's worm-drawn merchantman Galante under priggish supercargo Bunderwal, Cugel outlasts mutiny and matriarchal Lausicaa until wrecking at Tustvold."
+      "note": "Cugel takes ship on the voyage toward the Tustvold mud flats.",
+      "locator": "Cugel's Saga · II.1 · from Saskervoy",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "cugel-exile-2"
+    },
+    {
+      "id": "de-lausicaa",
+      "name": "Men under the veil",
+      "t": 429,
+      "date": "II.2",
+      "era": "cugel-exile-2",
+      "track": "northern-wastes",
+      "kind": "milestone",
+      "books": [
+        "Cugel's Saga"
+      ],
+      "note": "The voyage brings Cugel to an island where adult men must go veiled.",
+      "locator": "Cugel's Saga · II.2 · Lausicaa",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "cugel-exile-2"
     },
     {
       "id": "de-tustvold-pillars",
-      "name": "Tustvold Pillars & Sky Boots",
-      "t": 456,
-      "segment": "cugel-exile-2",
-      "date": "21st Aeon · Mid",
+      "name": "The column racket",
+      "t": 440,
+      "date": "III.1",
       "era": "cugel-exile-2",
-      "track": "northern-wastes",
+      "track": "almery-ascolais",
       "kind": "milestone",
       "books": [
         "Cugel's Saga"
       ],
-      "note": "Partnering with quarryman Nisbet in Tustvold's absurd mud-flat pillar mania, Cugel absconds south across the mountains using Nisbet's buoyant boot grease."
+      "note": "At Tustvold he resells sections removed from the bottoms of the villagers’ columns.",
+      "locator": "Cugel's Saga · III.1 · The Columns",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "cugel-exile-2"
     },
     {
-      "id": "de-lausicaa-virgins",
-      "name": "Blue Lamps & Seventeen Virgins",
-      "t": 474,
-      "segment": "cugel-exile-2",
-      "date": "21st Aeon · Mid",
+      "id": "de-avventura",
+      "name": "A ship in a caravan",
+      "t": 452,
+      "date": "IV",
       "era": "cugel-exile-2",
-      "track": "northern-wastes",
+      "track": "almery-ascolais",
       "kind": "milestone",
       "books": [
         "Cugel's Saga"
       ],
-      "note": "Outwitting the Host of the Blue Lamps, sky-caravan master Faucelme, and eccentric Duke Orbal's Seventeen Virgins, Cugel completes his vast continental circuit."
+      "note": "Cugel puts the boot dressing to work on an entire ship. A caravan tows it through the air.",
+      "locator": "Cugel's Saga · IV · the Avventura",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "cugel-exile-2"
+    },
+    {
+      "id": "de-virgins",
+      "name": "The temple at Lumarth",
+      "t": 465,
+      "date": "V.1",
+      "era": "cugel-exile-2",
+      "track": "almery-ascolais",
+      "kind": "milestone",
+      "books": [
+        "Cugel's Saga"
+      ],
+      "note": "A new escort job leads to a reckoning at the temple of Phampoun, well after the visit to Lausicaa.",
+      "locator": "Cugel's Saga · V.1 · The Seventeen Virgins",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "cugel-exile-2"
+    },
+    {
+      "id": "de-nowhere",
+      "name": "The Nowhere exhibition",
+      "t": 478,
+      "date": "V.2",
+      "era": "cugel-exile-2",
+      "track": "overworld-void",
+      "kind": "milestone",
+      "books": [
+        "Cugel's Saga"
+      ],
+      "note": "Cugel exhibits a portable opening into another dimension, then has to enter it to recover the dreams.",
+      "locator": "Cugel's Saga · V.2 · The Bagful of Dreams",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "cugel-exile-2"
     },
     {
       "id": "de-spatterlight",
-      "name": "Cugel Topples Iucounu at Home",
-      "t": 492,
-      "segment": "cugel-exile-2",
-      "date": "21st Aeon · Mid",
+      "name": "Sadlark reassembled",
+      "t": 491,
+      "date": "VI · Almery",
       "era": "cugel-exile-2",
       "track": "almery-ascolais",
-      "kind": "convergence",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Cugel's Saga"
       ],
-      "note": "At Skybreak Spatterlight, Cugel triggers the reassembly of Sadlark's scales—crushing the Laughing Magician's malice and leaving Cugel lounging triumphant in Iucounu's manse."
+      "note": "Iucounu completes the creature with the Spatterlight. Sadlark falls into water, the scales come apart and Cugel keeps the manse.",
+      "locator": "Cugel's Saga · VI · the fountain",
+      "refs": [
+        3,
+        9,
+        11
+      ],
+      "segment": "cugel-exile-2",
+      "major": true
     },
     {
       "id": "de-murthe-returns",
-      "name": "Llorio the Murthe Invades Era",
-      "t": 514,
-      "segment": "rhialto-conclave",
-      "date": "21st Aeon · Late",
+      "name": "The Murthe arrives",
+      "t": 509,
+      "date": "Twenty-first aeon",
       "era": "rhialto-conclave",
-      "track": "aeon-warps",
+      "track": "almery-ascolais",
       "kind": "jump",
-      "major": true,
       "books": [
         "Rhialto the Marvellous"
       ],
-      "note": "Leaping across four aeons from the 17th-Aeon War of Wizards and Witches, vengeful sorceress Llorio the Murthe infiltrates the Ascolais Conclave to feminize its arrogant wizards."
+      "note": "Llorio begins transforming members of the compact.",
+      "locator": "Rhialto the Marvellous · The Murthe · transformations",
+      "refs": [
+        4,
+        10
+      ],
+      "segment": "rhialto-conclave",
+      "major": true
     },
     {
       "id": "de-murthe-foiled",
-      "name": "Rhialto Thwarts Ensqualming",
-      "t": 532,
-      "segment": "rhialto-conclave",
-      "date": "21st Aeon · Late",
+      "name": "Rhialto and Ildefonse act",
+      "t": 522,
+      "date": "First story",
       "era": "rhialto-conclave",
       "track": "almery-ascolais",
-      "kind": "battle",
+      "kind": "milestone",
       "books": [
         "Rhialto the Marvellous"
       ],
-      "note": "With Preceptor Ildefonse and fussy peers compromised by Llorio's spell, vain arch-mage Rhialto outwits her and seals the Murthe back inside a crystalline prism."
+      "note": "The two colleagues seek help against Llorio’s transformations.",
+      "locator": "Rhialto the Marvellous · The Murthe · the counterplot",
+      "refs": [
+        4,
+        10
+      ],
+      "segment": "rhialto-conclave"
+    },
+    {
+      "id": "de-accused",
+      "name": "The manse plundered",
+      "t": 536,
+      "date": "Second story",
+      "era": "rhialto-conclave",
+      "track": "almery-ascolais",
+      "kind": "milestone",
+      "books": [
+        "Rhialto the Marvellous"
+      ],
+      "note": "Hache-Moncour turns the association against Rhialto. His colleagues seize property in his absence.",
+      "locator": "Rhialto the Marvellous · Fader’s Waft · the accusation",
+      "refs": [
+        4,
+        9
+      ],
+      "segment": "rhialto-conclave"
     },
     {
       "id": "de-faders-waft",
-      "name": "Hache-Moncour Steals Perciplex",
+      "name": "False Blue Principles",
       "t": 550,
-      "segment": "rhialto-conclave",
-      "date": "21st Aeon · Late",
+      "date": "After Rhialto’s return",
       "era": "rhialto-conclave",
       "track": "almery-ascolais",
-      "kind": "divergence",
-      "major": true,
+      "kind": "discovery",
       "books": [
         "Rhialto the Marvellous"
       ],
-      "note": "Rival Hache-Moncour alters the Blue Principles with a forged Perciplex, legally looting Rhialto's treasures and stripping his bound sandestins."
+      "note": "Rhialto and Ildefonse discover a forgery. To challenge the verdict Rhialto must recover the original.",
+      "locator": "Rhialto the Marvellous · Fader’s Waft · inspection",
+      "refs": [
+        4,
+        10,
+        13
+      ],
+      "segment": "rhialto-conclave",
+      "major": true
     },
     {
-      "id": "de-old-romarth-trip",
-      "name": "Rhialto Loops to Old Romarth",
-      "t": 570,
-      "segment": "rhialto-conclave",
-      "date": "21st → 17th Aeon",
+      "id": "de-vindication",
+      "name": "The original recovered",
+      "t": 563,
+      "date": "After the time journey",
       "era": "rhialto-conclave",
-      "track": "aeon-warps",
-      "kind": "jump",
-      "major": true,
+      "track": "almery-ascolais",
+      "kind": "milestone",
       "books": [
         "Rhialto the Marvellous"
       ],
-      "note": "Hiring sly sandestin Osherl, Rhialto dives backward across four aeons into ancient Old Romarth, retrieves the authentic Perciplex, and humiliates Hache-Moncour."
+      "note": "With the authentic Principles restored, Rhialto can turn the tables on Hache-Moncour.",
+      "locator": "Rhialto the Marvellous · Fader’s Waft · vindication",
+      "refs": [
+        4,
+        9,
+        10
+      ],
+      "segment": "rhialto-conclave"
     },
     {
       "id": "de-flamberge-edge",
-      "name": "Flamberge Finds Morreion",
-      "t": 590,
-      "segment": "rhialto-conclave",
-      "date": "21st Aeon · Edge",
+      "name": "The search for Morreion",
+      "t": 586,
+      "date": "Third story",
       "era": "rhialto-conclave",
       "track": "overworld-void",
       "kind": "milestone",
-      "major": true,
       "books": [
         "Rhialto the Marvellous"
       ],
-      "note": "Sailing the star-ship Flamberge to the literal brink of space-time, Rhialto and his scheming peers rescue long-marooned Morreion—and suffer the ironic reckoning of his cosmic power."
+      "note": "The association travels toward the edge of the universe in search of its former colleague.",
+      "locator": "Rhialto the Marvellous · Morreion · the voyage to the edge",
+      "refs": [
+        4,
+        10
+      ],
+      "segment": "rhialto-conclave",
+      "major": true
     }
   ],
   "links": [
     {
-      "from": "de-witch-war",
-      "to": "de-murthe-returns",
-      "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "+4 Aeons forward",
-      "shortLabel": "+4 Aeons forward",
-      "books": [
-        "Rhialto the Marvellous"
-      ],
-      "note": "Defeated in the 17th Aeon, Llorio the Murthe leaps ahead to the 21st Aeon to avenge the witches."
-    },
-    {
-      "from": "de-faders-waft",
-      "to": "de-old-romarth-trip",
+      "from": "de-twins",
+      "to": "de-tsais-etarr",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Forged law",
-      "shortLabel": "Forged law",
+      "label": "Seeking beauty",
+      "shortLabel": "Seeking beauty",
       "books": [
-        "Rhialto the Marvellous"
+        "The Dying Earth"
       ],
-      "note": "Hache-Moncour's forgery forces Rhialto to mount a temporal expedition."
+      "note": "The meeting gives T’sais a reason to visit Earth.",
+      "locator": "The Dying Earth · T’sais · the hooded man",
+      "refs": [
+        1
+      ]
     },
     {
-      "from": "de-old-romarth-trip",
-      "to": "de-perciplex-forged",
+      "from": "de-pharesm",
+      "to": "de-remote",
       "kind": "time-jump",
       "certainty": "canonical",
-      "label": "-4 Aeons Romarth",
-      "shortLabel": "-4 Aeons Romarth",
-      "books": [
-        "Rhialto the Marvellous"
-      ],
-      "note": "Sandestin Osherl ferries Rhialto back into the 17th Aeon to recover the true Perciplex."
-    },
-    {
-      "from": "de-morreion-exile",
-      "to": "de-flamberge-edge",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Rescued at Edge",
-      "shortLabel": "Rescued at Edge",
-      "books": [
-        "Rhialto the Marvellous"
-      ],
-      "note": "After aeons stranded at the edge of the cosmos, Morreion meets his treacherous peers aboard Flamberge."
-    },
-    {
-      "from": "de-first-banish",
-      "to": "de-botched-spell",
-      "kind": "time-loop",
-      "certainty": "canonical",
-      "label": "Back to Strand!",
-      "shortLabel": "Back to Strand!",
+      "label": "A million years back",
+      "shortLabel": "A million years back",
       "books": [
         "The Eyes of the Overworld"
       ],
-      "note": "After thousands of miles returning to Almery, Cugel's mispronounced spell drops him right back on Shanglestone Strand."
+      "note": "Pharesm sends Cugel back to find TOTALITY.",
+      "locator": "The Eyes of the Overworld · Chapter 4 · the search for TOTALITY",
+      "refs": [
+        12
+      ]
+    },
+    {
+      "from": "de-remote",
+      "to": "de-back",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "Cugel returns",
+      "shortLabel": "Cugel returns",
+      "books": [
+        "The Eyes of the Overworld"
+      ],
+      "note": "The chapter resumes in Pharesm’s own time.",
+      "locator": "The Eyes of the Overworld · The Sorcerer Pharesm · report to the sorcerer",
+      "refs": [
+        12
+      ]
     },
     {
       "from": "de-botched-spell",
       "to": "de-flutic-scales",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Second odyssey",
-      "shortLabel": "Second odyssey",
+      "label": "Second exile",
+      "shortLabel": "Second exile",
       "books": [
         "The Eyes of the Overworld",
         "Cugel's Saga"
       ],
-      "note": "Cugel's Saga opens immediately where The Eyes of the Overworld strands him a second time."
+      "note": "The sequel begins after a new flight north. Time continues forward.",
+      "locator": "Cugel's Saga · I · Flutic",
+      "refs": [
+        2,
+        9
+      ]
+    },
+    {
+      "from": "de-sadlark",
+      "to": "de-flutic-scales",
+      "kind": "causal",
+      "certainty": "inferred",
+      "label": "Buried scales",
+      "shortLabel": "Buried scales",
+      "books": [
+        "Cugel's Saga"
+      ],
+      "note": "The old story explains what Twango’s workers are digging up.",
+      "locator": "Cugel's Saga · I · Flutic",
+      "refs": [
+        3,
+        9
+      ]
+    },
+    {
+      "from": "de-witch-war",
+      "to": "de-murthe-returns",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "Llorio arrives",
+      "shortLabel": "Llorio arrives",
+      "books": [
+        "Rhialto the Marvellous"
+      ],
+      "note": "Llorio travels forward into the twenty-first aeon.",
+      "locator": "Rhialto the Marvellous · The Murthe · transformations",
+      "refs": [
+        4,
+        10
+      ]
+    },
+    {
+      "from": "de-faders-waft",
+      "to": "de-old-romarth-trip",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "Into the past",
+      "shortLabel": "Into the past",
+      "books": [
+        "Rhialto the Marvellous"
+      ],
+      "note": "The forgery prompts a search across aeons.",
+      "locator": "Rhialto the Marvellous · Fader’s Waft · the missing Perciplex",
+      "refs": [
+        4,
+        10
+      ]
+    },
+    {
+      "from": "de-old-romarth-trip",
+      "to": "de-vindication",
+      "kind": "time-jump",
+      "certainty": "canonical",
+      "label": "Rhialto returns",
+      "shortLabel": "Rhialto returns",
+      "books": [
+        "Rhialto the Marvellous"
+      ],
+      "note": "Recovery of the device lets Rhialto contest the verdict.",
+      "locator": "Rhialto the Marvellous · Fader’s Waft · vindication",
+      "refs": [
+        9,
+        10,
+        13
+      ]
+    },
+    {
+      "from": "de-morreion-exile",
+      "to": "de-flamberge-edge",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Old mission",
+      "shortLabel": "Old mission",
+      "books": [
+        "Rhialto the Marvellous"
+      ],
+      "note": "The voyage follows an old assignment with no measured interval.",
+      "locator": "Rhialto the Marvellous · Morreion · the voyage to the edge",
+      "refs": [
+        4,
+        10
+      ]
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "The six opening tales and the three Rhialto stories follow collected order. Cugel’s first journey uses the seven chapters of The Eyes of the Overworld, including Cil, absent from the original magazine run.",
+    "uncertainty": "The tales give no common year ordering Turjan, Cugel and Rhialto. The two opening bands collect earlier episodes and time destinations. Their horizontal positions do not date one excursion against the next.",
+    "refs": [
+      1,
+      2,
+      6,
+      8,
+      9,
+      10,
+      12
+    ],
+    "travel": "From Pharesm follow Cugel a million years into the past and back. In Fader’s Waft follow Rhialto to an earlier aeon, then home with the evidence. Each book route keeps the order the traveler experiences."
+  }
 }

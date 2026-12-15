@@ -12,39 +12,44 @@
     "https://sf-encyclopedia.com/entry/crowley_john",
     "https://tvtropes.org/pmwiki/pmwiki.php/Literature/LittleBigOrTheFairiesParliament",
     "https://littlebig25.com/LB25bk1ch1.pdf#page=11",
-    "https://www.ebsco.com/research-starters/literature-and-writing/little-big-john-crowley/"
+    "https://www.ebsco.com/research-starters/literature-and-writing/little-big-john-crowley/",
+    "https://www.u-keiai.ac.jp/media/international-society020.pdf#page=6",
+    "https://www.supersummary.com/little-big/summary/",
+    "https://www.littlebig25.com/LB25-SampleChapter6.2--6Feb2013.pdf#page=24",
+    "https://sobrief.com/books/little-big",
+    "https://www.littlebig25.com/LB25-SampleChapter6.2--6Feb2013.pdf#page=5"
   ],
-  "note": "Five generations of the Drinkwater family connect the City to Edgewood. Biological parentage, adoption, family rumors and the substitution of a changeling for Lilac have separate links.",
+  "note": "Six generations from Violet’s father to Daily Alice’s children. The family tree identifies George Mouse as Lilac’s father. Sophie lets Smoky believe the child is his.",
   "houses": [
     {
       "id": "drinkwater",
       "name": "House Drinkwater (Edgewood)",
       "color": "#2d6a4f",
-      "note": "Core five-generation lineage founded by architect John Drinkwater and English seer Violet Bramble at five-styled Edgewood."
+      "note": "John and Violet found Edgewood. Their descendants include two Johns, two Auberons and two Sophies."
     },
     {
       "id": "bramble-hawksquill",
       "name": "Bramble & Hawksquill",
       "color": "#6a4c93",
-      "note": "English esoteric progenitors Dr. Bramble and Oliver Hawksquill, linking Violet Bramble to modern Art-of-Memory mage Ariel Hawksquill."
+      "note": "Ariel explains her connection to Violet’s eldest son in Book Six."
     },
     {
       "id": "cloud-mouse",
-      "name": "Cloud",
+      "name": "Cloud and Mouse",
       "color": "#3d5a80",
-      "note": "Edgewood oracle Great-Aunt Nora Cloud (+ Orrery builder Harvey Cloud) and City Mouse cousins (Timothea, Alex, and George Mouse)."
+      "note": "Nora and Timmie Willie marry into the Cloud and Mouse families. George Mouse descends from Timmie Willie through Stanley."
     },
     {
       "id": "barnable",
       "name": "Barnable & Uptown Kin",
       "color": "#8c5a2b",
-      "note": "Mortal City bridegroom Evan 'Smoky' Barnable, his four Edgewood children, and uptown Manhattan siblings Sylvie and Bruno."
+      "note": "Smoky marries Daily Alice. Their son Auberon meets the twins Sylvie and Bruno at Old Law Farm."
     },
     {
       "id": "faerie",
-      "name": "Faerie & Mythic Interlopers",
+      "name": "Faerie",
       "color": "#a44a3f",
-      "note": "Threshold beings and awakened legends intersecting the bloodline: Mrs. Underhill, The Kingfisher, The Changeling, and Russell Eigenblick (Barbarossa)."
+      "note": "The exchange at Edgewood separates Lilac from her mother. The child left in her place has a different identity."
     }
   ],
   "bands": [
@@ -75,14 +80,24 @@
       "name": "Dr. Bramble",
       "kind": "person",
       "house": "bramble-hawksquill",
-      "epithet": "English Lecturer on Elementals",
+      "epithet": "Violet’s father",
       "era": "gen0-england",
       "status": "canonical",
       "major": false,
-      "note": "Eccentric English mystic and public lecturer on nested worlds whose talks introduce visiting American architect John Drinkwater to his daughter Violet.",
+      "note": "Violet’s father speaks publicly about elementals and presents his daughter as a medium. The family tree gives his full name.",
       "at": [
         1086.6,
         120
+      ],
+      "locator": "Book One · Lectures in England",
+      "refs": [
+        8,
+        9,
+        7
+      ],
+      "aliases": [
+        "Rev. Theodore Burne Bramble",
+        "Theodore Burne Bramble"
       ]
     },
     {
@@ -90,14 +105,20 @@
       "name": "Oliver Hawksquill",
       "kind": "person",
       "house": "bramble-hawksquill",
-      "epithet": "English Occultist",
+      "epithet": "Ariel’s grandfather",
       "era": "gen0-england",
       "status": "canonical",
       "major": false,
-      "note": "Violet Bramble's first lover in England who biologically fathers Uncle Auberon Drinkwater and founds the occult line descending to his granddaughter Ariel Hawksquill.",
+      "note": "Oliver fathers Violet’s first child, Auberon. His granddaughter Ariel descends from a later marriage.",
       "at": [
         1226.1,
         120
+      ],
+      "locator": "Book Six · Ariel explains her kin to the family",
+      "refs": [
+        10,
+        8,
+        0
       ]
     },
     {
@@ -112,10 +133,16 @@
       "era": "gen1-founders",
       "status": "canonical",
       "major": true,
-      "note": "Visionary Beaux-Arts architect who designs Manhattan's Private Park and builds pentagonal five-styled Edgewood (1894) as a physical threshold into Faerie; author of The Architecture of Country Houses.",
+      "note": "John meets Violet in England. He raises her son Auberon, designs Edgewood and writes about country houses. John Storm is his grandson.",
       "at": [
         406.1,
         120
+      ],
+      "locator": "Book One · The history of Edgewood",
+      "refs": [
+        8,
+        0,
+        9
       ]
     },
     {
@@ -130,10 +157,16 @@
       "era": "gen1-founders",
       "status": "canonical",
       "major": true,
-      "note": "Clairvoyant daughter of Dr. Bramble who brings the Least Trumps tarot deck across the Atlantic, bears Auberon I, August, Nora, and Timothea, and eventually steps across into Faerie.",
+      "note": "Violet already carries Oliver’s son when she meets John. Her other children include Nora, Timmie Willie and August. She passes the cards to Nora.",
       "at": [
         524.2,
         120
+      ],
+      "locator": "Book One · The visit to England",
+      "refs": [
+        8,
+        0,
+        7
       ]
     },
     {
@@ -141,7 +174,6 @@
       "name": "Uncle Auberon Drinkwater",
       "kind": "person",
       "house": "drinkwater",
-      "dates": "1890s",
       "epithet": "Fairy Photographer",
       "aliases": [
         "Auberon I",
@@ -150,10 +182,16 @@
       "era": "gen2-children",
       "status": "canonical",
       "major": true,
-      "note": "Biological son of Violet Bramble and Oliver Hawksquill raised as John Drinkwater's eldest son; unable to see fairies himself, he photographs Alice and Sophie in Edgewood's woods hoping to capture proof of the Fae.",
+      "note": "Violet and Oliver’s son grows up as a Drinkwater. He photographs Daily Alice and Sophie as children, hoping to see fairies in the pictures.",
       "at": [
         306.1,
         310.5
+      ],
+      "locator": "Book One · The photographs at Edgewood",
+      "refs": [
+        10,
+        8,
+        0
       ]
     },
     {
@@ -161,7 +199,6 @@
       "name": "August Drinkwater",
       "kind": "person",
       "house": "drinkwater",
-      "dates": "c. 1895",
       "epithet": "Grandfather Trout",
       "aliases": [
         "Grandfather Trout"
@@ -169,13 +206,28 @@
       "era": "gen2-children",
       "status": "canonical",
       "major": true,
-      "note": "August asks for the love of every woman. He and Amy Meadows have a son, John Storm Drinkwater. August becomes Grandfather Trout.",
+      "note": "August trades Violet’s cards for power over women. His son by Amy Meadows grows up to be Doctor Drinkwater.",
       "at": [
         462.2,
         310.5
       ],
       "refs": [
-        7
+        8,
+        9,
+        7,
+        0
+      ],
+      "locator": "Book Two · The bargain with the kingfisher",
+      "routeNames": [
+        "August Drinkwater",
+        "Grandfather Trout"
+      ],
+      "forms": [
+        {
+          "name": "Grandfather Trout",
+          "kind": "transformation",
+          "context": "August survives his apparent drowning as the talking trout in the pond."
+        }
       ]
     },
     {
@@ -183,15 +235,23 @@
       "name": "Amy Meadows",
       "kind": "person",
       "house": "drinkwater",
-      "dates": "Early 20th c.",
-      "epithet": "Five-Town Enclave Mother",
+      "epithet": "John Storm’s mother",
       "era": "gen2-children",
       "status": "canonical",
       "major": false,
-      "note": "Local woman ensnared by August Drinkwater's Kingfisher-granted allure who bears Doctor John Storm Drinkwater, knitting the surrounding enclave into Edgewood's bloodline.",
+      "note": "Amy bears John Storm by August. The family tree also records her marriage to Chris Woods.",
       "at": [
         615.2,
         310.5
+      ],
+      "locator": "Book Two · Amy arrives at Edgewood",
+      "refs": [
+        8,
+        9,
+        3
+      ],
+      "aliases": [
+        "Amy Woods"
       ]
     },
     {
@@ -199,19 +259,33 @@
       "name": "Great-Aunt Nora Cloud",
       "kind": "person",
       "house": "cloud-mouse",
-      "epithet": "Oracle of the Least Trumps",
+      "epithet": "Keeper of the cards",
       "aliases": [
         "Nora Drinkwater",
         "Great-Aunt Cloud",
-        "Aunt Nora"
+        "Aunt Nora",
+        "Nora Cloud"
       ],
       "era": "gen2-children",
       "status": "canonical",
       "major": true,
-      "note": "Clairvoyant daughter of John and Violet who guards the Least Trumps, marries engineer Harvey Cloud, decrees Smoky must walk on foot to Edgewood, and passes the cards to Sophie before dying.",
+      "note": "Nora, a daughter of Violet and John, reads the Least Trumps. She requires Smoky to walk to Edgewood.",
       "at": [
-        1092.4,
+        1035,
         628
+      ],
+      "locator": "Book One · Conditions of the wedding",
+      "refs": [
+        8,
+        9,
+        7
+      ],
+      "forms": [
+        {
+          "name": "Great-Aunt Cloud",
+          "kind": "title",
+          "context": "After her marriage to Harvey, the younger generation knows Nora by his surname."
+        }
       ]
     },
     {
@@ -219,48 +293,62 @@
       "name": "Harvey Cloud",
       "kind": "person",
       "house": "cloud-mouse",
-      "epithet": "Engineer of the Orrery",
+      "epithet": "Orrery builder",
       "era": "gen2-children",
       "status": "canonical",
       "major": false,
-      "note": "Brilliant mechanical engineer married to Nora Drinkwater who builds the brass-and-oak sympathetic planetary orrery atop Edgewood before fatally falling from its roofline.",
+      "note": "Nora’s husband Harvey and Henry Cloud build the orrery. Smoky later repairs it.",
       "at": [
         1224,
         628
+      ],
+      "locator": "Edgewood · The orrery",
+      "refs": [
+        8,
+        3,
+        7
       ]
     },
     {
       "id": "timothea",
-      "name": "Timothea Wilhelmina Drinkwater",
+      "name": "Timmie Willie",
       "kind": "person",
       "house": "cloud-mouse",
-      "epithet": "Timmie Willie",
+      "epithet": "George’s grandmother",
       "aliases": [
-        "Timmie Willie",
-        "Timothea Mouse"
+        "Timmie Willie Drinkwater",
+        "Timmie Willie Mouse"
       ],
       "era": "gen2-children",
       "status": "canonical",
       "major": false,
-      "note": "Daughter of John and Violet (sister to Nora and August) who marries Alex Mouse, moves to Manhattan, and founds the City Mouse branch.",
+      "note": "Timmie Willie marries Alexander Mouse. Their son Stanley is George’s father.",
       "at": [
         1094.3,
         374
+      ],
+      "locator": "Family tree · Children of John and Violet",
+      "refs": [
+        8
       ]
     },
     {
       "id": "alex-mouse",
-      "name": "Alex Mouse",
+      "name": "Alexander Mouse",
       "kind": "person",
       "house": "cloud-mouse",
-      "epithet": "City Mouse Patriarch",
+      "epithet": "George’s grandfather",
       "era": "gen2-children",
       "status": "canonical",
       "major": false,
-      "note": "Husband of Timothea Wilhelmina Drinkwater and father of George Mouse in the decaying City brownstone.",
+      "note": "Lionel’s son Alexander and Timmie Willie have two sons, Stanley and Raymond. George is Stanley’s son.",
       "at": [
         1237.8,
         374
+      ],
+      "locator": "Family tree · Lionel’s descendants",
+      "refs": [
+        8
       ]
     },
     {
@@ -268,20 +356,33 @@
       "name": "Doctor John Storm Drinkwater",
       "kind": "person",
       "house": "drinkwater",
-      "dates": "c. 1915",
       "epithet": "Fabulist",
       "aliases": [
         "Doc Drinkwater",
         "John Drinkwater II",
-        "The Doctor"
+        "The Doctor",
+        "John Storm Drinkwater"
       ],
       "era": "gen3-mid",
       "status": "canonical",
       "major": true,
-      "note": "Son of August Drinkwater and Amy Meadows who understands woodland animal speech, writes children's nature fables (Brother North-Wind's Secret), and fathers Daily Alice and Sophie.",
+      "note": "The son of August and Amy understands animal speech and writes children’s books. His grandfather was the architect of Edgewood.",
       "at": [
         377.7,
         501
+      ],
+      "locator": "Book Two · The stories of Doctor Drinkwater",
+      "refs": [
+        8,
+        7,
+        6
+      ],
+      "forms": [
+        {
+          "name": "Doc Drinkwater",
+          "kind": "title",
+          "context": "The Doctor is the father of Daily Alice and Sophie."
+        }
       ]
     },
     {
@@ -289,39 +390,49 @@
       "name": "Sophie Dale",
       "kind": "person",
       "house": "drinkwater",
-      "dates": "Mid-20th c.",
-      "epithet": "Matriarch of the Tall Dales",
+      "epithet": "Mother of the sisters",
       "aliases": [
         "Mother",
         "Mrs. Drinkwater",
-        "Aunt Sophie"
+        "Aunt Sophie",
+        "Sophie Drinkwater, née Dale"
       ],
       "era": "gen3-mid",
       "status": "canonical",
       "major": false,
-      "note": "When Smoky meets the family in the City, Mrs. Drinkwater asks him to call her Sophie. Her daughters are Alice Dale Drinkwater, known as Daily Alice, and Sophie Dale Drinkwater.",
+      "note": "Mrs. Drinkwater tells Smoky to call her Sophie. She and John Storm are the parents of Daily Alice and the younger Sophie Dale Drinkwater.",
       "at": [
         554.9,
         501
       ],
       "refs": [
-        6
-      ]
+        6,
+        8,
+        7
+      ],
+      "locator": "Book One · A City Mouse"
     },
     {
       "id": "george-mouse",
       "name": "George Mouse",
       "kind": "person",
       "house": "cloud-mouse",
-      "dates": "Mid–Late 20th c.",
       "epithet": "City Cousin",
-      "era": "gen3-mid",
+      "era": "gen4-sisters",
       "status": "canonical",
       "major": true,
-      "note": "Son of Timothea Drinkwater and Alex Mouse; befriends Smoky Barnable in Manhattan, introduces him to Daily Alice, secretly fathers Lilac with cousin Sophie, and founds the urban tenement commune Old Law Farm.",
+      "note": "Stanley Mouse and Phyllis Townes are George’s parents. George introduces Smoky to his cousins and later runs Old Law Farm. The family tree identifies him as Lilac’s father.",
       "at": [
         1246.5,
         882
+      ],
+      "locator": "Book One · A City Mouse and Book Three · Old Law Farm",
+      "refs": [
+        8,
+        6,
+        7,
+        3,
+        9
       ]
     },
     {
@@ -329,21 +440,32 @@
       "name": "Ariel Hawksquill",
       "kind": "person",
       "house": "bramble-hawksquill",
-      "dates": "Mid–Late 20th c.",
-      "epithet": "Adept of the Art of Memory",
+      "epithet": "Art of Memory",
       "aliases": [
         "The Stork"
       ],
       "era": "gen3-mid",
       "status": "canonical",
       "major": true,
-      "note": "Ariel studies Eigenblick’s identity, teaches Auberon the art of memory and steals the Least Trumps.",
+      "note": "Ariel identifies Violet’s first lover as her grandfather. She teaches Auberon Barnable the Art of Memory and takes Sophie’s cards.",
       "at": [
         1076.3,
         882
       ],
       "refs": [
-        7
+        10,
+        7,
+        0,
+        11
+      ],
+      "locator": "Book Six · A visitor to Edgewood",
+      "forms": [
+        {
+          "name": "The Stork",
+          "kind": "transformation",
+          "context": "After the shooting, Ariel’s consciousness passes into the bird that earlier carried Lilac.",
+          "certainty": "inferred"
+        }
       ]
     },
     {
@@ -351,8 +473,7 @@
       "name": "Daily Alice Drinkwater",
       "kind": "person",
       "house": "drinkwater",
-      "dates": "Mid–Late 20th c.",
-      "epithet": "Red-Gold Bride",
+      "epithet": "Smoky’s bride",
       "aliases": [
         "Alice Dale Drinkwater",
         "Alice Barnable"
@@ -360,13 +481,34 @@
       "era": "gen4-sisters",
       "status": "canonical",
       "major": true,
-      "note": "Elder daughter of Doctor Drinkwater; marries Evan 'Smoky' Barnable at Midsummer, bears Tacey, Lily, Lucy, and Auberon II, inherits Mrs. Underhill's ancient office, and anchors the crossing into the Larger Edgewood.",
+      "note": "As a child Alice Dale acquires the name Daily Alice. She marries Smoky and at the end goes ahead to prepare the way for the others.",
       "at": [
         478.6,
         691.5
       ],
       "refs": [
-        6
+        6,
+        9,
+        7
+      ],
+      "locator": "Book One · A City Mouse and Book Six · The departure",
+      "forms": [
+        {
+          "name": "Alice Dale Drinkwater",
+          "kind": "name",
+          "context": "George introduces the two sisters to Smoky in the City."
+        },
+        {
+          "name": "Daily Alice",
+          "kind": "alias",
+          "context": "A childhood rearrangement of Alice Dale becomes her usual name."
+        },
+        {
+          "name": "Spirit of the new realm",
+          "kind": "transformation",
+          "context": "She assumes Mrs. Underhill’s duties and becomes part of the world the family enters.",
+          "certainty": "inferred"
+        }
       ]
     },
     {
@@ -374,21 +516,32 @@
       "name": "Evan \"Smoky\" Barnable",
       "kind": "person",
       "house": "barnable",
-      "epithet": "The Prophesied Walker",
+      "epithet": "Schoolteacher",
       "aliases": [
         "Smoky Barnable",
-        "Evan S. Barnable"
+        "Evan S. Barnable",
+        "Evan S. \"Smoky\" Barnable"
       ],
       "era": "gen4-sisters",
       "status": "canonical",
       "major": true,
-      "note": "Smoky walks north from the City to marry Daily Alice. Years later he dies on the threshold of Edgewood.",
+      "note": "George’s friend walks north to marry Daily Alice and later takes over the school. Sophie’s daughter Lilac is presented to him as his child.",
       "at": [
         632.5,
         691.5
       ],
       "refs": [
-        7
+        6,
+        0,
+        9
+      ],
+      "locator": "Book One · The walk to Edgewood",
+      "forms": [
+        {
+          "name": "Smoky",
+          "kind": "alias",
+          "context": "The nickname given to the elusive young Barnable sticks as he moves from city to city."
+        }
       ]
     },
     {
@@ -396,7 +549,6 @@
       "name": "Sophie Drinkwater",
       "kind": "person",
       "house": "drinkwater",
-      "dates": "Mid–Late 20th c.",
       "epithet": "Heir of the Least Trumps",
       "aliases": [
         "Sophie Dale Drinkwater"
@@ -404,32 +556,38 @@
       "era": "gen4-sisters",
       "status": "canonical",
       "major": true,
-      "note": "Daily Alice’s sister and namesake of their mother inherits the Least Trumps. The fairies take her daughter Lilac, whose father is George Mouse, and leave a changeling.",
+      "note": "This Sophie shares her mother’s name. She inherits the Least Trumps, loses Lilac to the fairies and finally hears the message from her daughter in person.",
       "at": [
         305.2,
         691.5
       ],
       "refs": [
         6,
-        7
-      ]
+        8,
+        7,
+        12
+      ],
+      "locator": "Book Two · Lilac’s birth and Book Six · Lilac’s return"
     },
     {
       "id": "tacey",
       "name": "Tacey Barnable",
       "kind": "person",
       "house": "barnable",
-      "epithet": "Eldest of the Threefold Chorus",
-      "aliases": [
-        "The Barnable Sisters"
-      ],
+      "epithet": "Barnable daughter",
       "era": "gen5-parliament",
       "status": "canonical",
       "major": false,
-      "note": "Eldest daughter of Smoky and Daily Alice, forming with Lily and Lucy an almost single three-voiced household oracle at Edgewood.",
+      "note": "Tacey shares the sisters’ needlework and foreknowledge. The family tree lists her alongside Lily, Lucy and their brother Auberon.",
       "at": [
         97.7,
         882
+      ],
+      "locator": "Book Two · The children of Smoky and Daily Alice",
+      "refs": [
+        8,
+        9,
+        7
       ]
     },
     {
@@ -437,17 +595,20 @@
       "name": "Lily Barnable",
       "kind": "person",
       "house": "barnable",
-      "epithet": "Second of the Threefold Chorus",
-      "aliases": [
-        "The Barnable Sisters"
-      ],
+      "epithet": "Barnable daughter",
       "era": "gen5-parliament",
       "status": "canonical",
       "major": false,
-      "note": "Second daughter of Smoky and Daily Alice who departs Edgewood in the Midsummer exodus.",
+      "note": "Lily is one of the three daughters of Smoky and Daily Alice. Tacey and Lucy join her at the needlework.",
       "at": [
         233.5,
         882
+      ],
+      "locator": "Book Two · The children of Smoky and Daily Alice",
+      "refs": [
+        8,
+        9,
+        7
       ]
     },
     {
@@ -455,17 +616,20 @@
       "name": "Lucy Barnable",
       "kind": "person",
       "house": "barnable",
-      "epithet": "Third of the Threefold Chorus",
-      "aliases": [
-        "The Barnable Sisters"
-      ],
+      "epithet": "Barnable daughter",
       "era": "gen5-parliament",
       "status": "canonical",
       "major": false,
-      "note": "Third daughter of Smoky and Daily Alice completing the triadic chorus of sisters.",
+      "note": "Lucy, Lily and Tacey make up the three sisters. Their brother Auberon goes to the City.",
       "at": [
         367.5,
         882
+      ],
+      "locator": "Book Two · The children of Smoky and Daily Alice",
+      "refs": [
+        8,
+        9,
+        7
       ]
     },
     {
@@ -473,20 +637,30 @@
       "name": "Auberon Barnable",
       "kind": "person",
       "house": "barnable",
-      "epithet": "Auberon II",
+      "epithet": "Younger Auberon",
       "aliases": [
         "Auberon II"
       ],
       "era": "gen5-parliament",
       "status": "canonical",
       "major": true,
-      "note": "Smoky and Daily Alice’s son falls in love with Sylvie at Old Law Farm. After her disappearance, he writes for television. They reunite at the final Midsummer.",
+      "note": "Smoky’s son is named for the family’s earlier Auberon. He loses Sylvie, studies memory with Ariel and later writes for television. He and Sylvie reunite at Midsummer.",
       "at": [
         492.8,
         882
       ],
       "refs": [
+        8,
+        9,
         7
+      ],
+      "locator": "Book Three · Old Law Farm",
+      "forms": [
+        {
+          "name": "King",
+          "kind": "title",
+          "context": "The final feast joins Auberon and Sylvie as the rulers of the renewed realm."
+        }
       ]
     },
     {
@@ -494,14 +668,27 @@
       "name": "Sylvie",
       "kind": "person",
       "house": "barnable",
-      "epithet": "Uptown Muse",
+      "epithet": "Bruno’s twin",
       "era": "gen5-parliament",
       "status": "canonical",
       "major": true,
-      "note": "Vivacious Puerto Rican woman from uptown Manhattan and sister of Bruno who tends Old Law Farm, collaborates with Auberon II, vanishes into Faerie, and returns for their Midsummer wedding and crossing.",
+      "note": "Bruno’s twin meets Auberon on George’s farm. The woman who returns at the feast is distinct from the images Auberon pursues after her disappearance.",
       "at": [
         608.4,
         882
+      ],
+      "locator": "Book Three · Old Law Farm and Book Six · The feast",
+      "refs": [
+        7,
+        9,
+        0
+      ],
+      "forms": [
+        {
+          "name": "Queen",
+          "kind": "title",
+          "context": "Sylvie returns for the wedding that is also Smoky’s wake."
+        }
       ]
     },
     {
@@ -513,31 +700,175 @@
       "era": "gen5-parliament",
       "status": "canonical",
       "major": true,
-      "note": "George Mouse and Sophie Drinkwater’s daughter grows up among the fairies after they leave a changeling in her place. She returns as their messenger.",
+      "note": "The fairies take Sophie and George’s daughter. Mrs. Underhill raises her. Lilac returns in person to summon the family to Parliament.",
       "at": [
         705.4,
         882
       ],
       "capsule": "edgewood-drinkwater-cap-1",
       "refs": [
+        12,
+        8,
+        9,
         7
-      ]
+      ],
+      "locator": "Book Two · The exchange and Book Six · The visit"
     },
     {
       "id": "changeling",
       "name": "The Changeling",
       "kind": "paradox",
       "house": "faerie",
-      "epithet": "Faerie Substitute in the Nursery",
+      "epithet": "Nursery substitute",
       "era": "gen5-parliament",
       "status": "canonical",
       "major": false,
-      "note": "Uncanny fairy stock left in Edgewood's Nursery in place of stolen baby Lilac, troubling the household with eerie stillness.",
+      "note": "The fairies leave a substitute in Lilac’s place while Sophie sleeps. Lilac herself grows up elsewhere.",
       "at": [
         823.2,
         882
       ],
-      "capsule": "edgewood-drinkwater-cap-1"
+      "capsule": "edgewood-drinkwater-cap-1",
+      "locator": "Book Two · The winter solstice",
+      "refs": [
+        9,
+        7
+      ]
+    },
+    {
+      "id": "stanley-mouse",
+      "name": "Stanley Mouse",
+      "at": [
+        1105,
+        501
+      ],
+      "epithet": "George’s father",
+      "era": "gen3-mid",
+      "house": "cloud-mouse",
+      "kind": "person",
+      "status": "canonical",
+      "major": false,
+      "locator": "Family tree · The Mouse family",
+      "note": "Alexander and Timmie Willie’s son Stanley marries Phyllis Townes. Franz and George are their sons.",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "phyllis-townes",
+      "name": "Phyllis Townes",
+      "at": [
+        1240,
+        501
+      ],
+      "epithet": "George’s mother",
+      "era": "gen3-mid",
+      "house": "cloud-mouse",
+      "kind": "person",
+      "status": "canonical",
+      "major": false,
+      "locator": "Family tree · The Mouse family",
+      "note": "Phyllis marries Stanley Mouse. The diagram traces George’s kinship with the Drinkwaters through Stanley’s mother.",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "chris-woods",
+      "name": "Chris Woods",
+      "at": [
+        768,
+        310.5
+      ],
+      "epithet": "Amy’s husband",
+      "era": "gen2-children",
+      "house": "drinkwater",
+      "kind": "person",
+      "status": "canonical",
+      "major": false,
+      "locator": "Family tree · Amy Meadows",
+      "note": "Chris marries Amy Meadows. Her son John Storm descends from August Drinkwater.",
+      "refs": [
+        8,
+        3
+      ]
+    },
+    {
+      "id": "lionel-mouse",
+      "name": "Lionel Mouse",
+      "at": [
+        1237.8,
+        247
+      ],
+      "epithet": "Alexander’s father",
+      "era": "gen1-founders",
+      "house": "cloud-mouse",
+      "kind": "person",
+      "status": "canonical",
+      "major": false,
+      "locator": "Family tree · The Mouse family",
+      "note": "Lionel is Alexander’s father. Three generations separate him from George.",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "raymond-mouse",
+      "name": "Raymond Mouse",
+      "at": [
+        979,
+        501
+      ],
+      "epithet": "Stanley’s brother",
+      "era": "gen3-mid",
+      "house": "cloud-mouse",
+      "kind": "person",
+      "status": "canonical",
+      "major": false,
+      "locator": "Family tree · The Mouse family",
+      "note": "Raymond is Stanley’s brother. The family tree traces George’s line through Stanley.",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "franz-mouse",
+      "name": "Franz Mouse",
+      "at": [
+        1246,
+        755
+      ],
+      "epithet": "George’s brother",
+      "era": "gen4-sisters",
+      "house": "cloud-mouse",
+      "kind": "person",
+      "status": "canonical",
+      "major": false,
+      "locator": "Family tree · The Mouse family",
+      "note": "Franz and George are the two children shown under Stanley Mouse and Phyllis Townes.",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "at": [
+        784,
+        501
+      ],
+      "epithet": "Sylvie’s twin",
+      "era": "gen5-parliament",
+      "house": "barnable",
+      "kind": "person",
+      "status": "canonical",
+      "major": false,
+      "locator": "Book Three · Old Law Farm",
+      "note": "Bruno is Sylvie’s twin. Auberon encounters him again after Sylvie disappears.",
+      "refs": [
+        7,
+        0
+      ]
     }
   ],
   "unions": [
@@ -552,7 +883,6 @@
       ],
       "kind": "marriage",
       "certainty": "canonical",
-      "dates": "1894 – 1920s",
       "label": "Founders of Edgewood",
       "children": [
         "august-drinkwater",
@@ -572,8 +902,7 @@
       ],
       "kind": "liaison",
       "certainty": "canonical",
-      "dates": "1910s",
-      "label": "Kingfisher-Charmed",
+      "label": "Parents of John Storm",
       "children": [
         "doc-drinkwater"
       ],
@@ -590,7 +919,6 @@
       ],
       "kind": "marriage",
       "certainty": "canonical",
-      "dates": "1920s",
       "label": "Engineer & Oracle"
     },
     {
@@ -604,8 +932,12 @@
       ],
       "kind": "marriage",
       "certainty": "canonical",
-      "dates": "Early 20th c.",
-      "label": "City Mouse Union"
+      "label": "Alexander and Timmie Willie",
+      "children": [
+        "raymond-mouse",
+        "stanley-mouse"
+      ],
+      "busY": 435
     },
     {
       "partners": [
@@ -618,8 +950,7 @@
       ],
       "kind": "marriage",
       "certainty": "canonical",
-      "dates": "Mid-20th c.",
-      "label": "Parents of Daily Alice",
+      "label": "Parents of Alice and Sophie",
       "children": [
         "daily-alice",
         "sophie"
@@ -637,7 +968,6 @@
       ],
       "kind": "marriage",
       "certainty": "canonical",
-      "dates": "Midsummer (Book One)",
       "label": "Prophesied Midsummer",
       "children": [
         "tacey",
@@ -658,8 +988,33 @@
       ],
       "kind": "marriage",
       "certainty": "canonical",
-      "dates": "Midsummer (Book Six)",
       "label": "Midsummer"
+    },
+    {
+      "partners": [
+        "stanley-mouse",
+        "phyllis-townes"
+      ],
+      "at": [
+        1172.5,
+        501
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Parents of Franz and George"
+    },
+    {
+      "partners": [
+        "amy-meadows",
+        "chris-woods"
+      ],
+      "at": [
+        691,
+        310.5
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Amy’s later marriage"
     }
   ],
   "edges": [
@@ -684,10 +1039,10 @@
     {
       "from": "oliver-hawksquill",
       "to": "ariel-hawksquill",
-      "kind": "parent",
+      "kind": "ancestor",
       "certainty": "canonical",
-      "label": "grandfather of",
-      "note": "Occult lineage linking Oliver Hawksquill to Art-of-Memory mage Ariel Hawksquill.",
+      "label": "Grandfather",
+      "note": "Ariel explains that the father of Violet’s Auberon was her grandfather by a later marriage.",
       "via": [
         [
           1226.1,
@@ -721,16 +1076,16 @@
       "to": "lilac",
       "kind": "secret-parent",
       "certainty": "false-belief",
-      "label": "rumored / false-belief",
-      "note": "Household rumor initially misattributed Sophie's pregnancy to Smoky rather than George Mouse."
+      "label": "Smoky’s belief",
+      "note": "Sophie presents Lilac to Smoky as his daughter. The family tree identifies George Mouse as her father."
     },
     {
-      "from": "lilac",
-      "to": "changeling",
-      "kind": "identity",
+      "from": "changeling",
+      "to": "lilac",
+      "kind": "substitution",
       "certainty": "canonical",
-      "label": "fairy changeling swap",
-      "note": "Faeries abduct infant Lilac into Fairyland and leave The Changeling in her Edgewood crib.",
+      "label": "Left in Lilac’s place",
+      "note": "The fairies carry Lilac away and leave a different being in her crib.",
       "curve": 0
     },
     {
@@ -738,7 +1093,7 @@
       "to": "uncle-auberon",
       "kind": "secret-parent",
       "certainty": "canonical",
-      "label": "Premarital English",
+      "label": "Biological father",
       "via": [
         [
           1226.1,
@@ -755,40 +1110,15 @@
       "to": "uncle-auberon",
       "kind": "secret-parent",
       "certainty": "canonical",
-      "label": "Premarital English",
+      "label": "Mother",
       "curve": 0
-    },
-    {
-      "from": "alex-mouse",
-      "to": "george-mouse",
-      "kind": "parent",
-      "certainty": "canonical",
-      "label": "City Mouse Union",
-      "via": [
-        [
-          1237.8,
-          402
-        ],
-        [
-          1166.4,
-          402
-        ],
-        [
-          1166.4,
-          853
-        ],
-        [
-          1246.5,
-          853
-        ]
-      ]
     },
     {
       "from": "george-mouse",
       "to": "lilac",
       "kind": "secret-parent",
       "certainty": "canonical",
-      "label": "Secret Cousin Union",
+      "label": "Father named in the family tree",
       "via": [
         [
           1246.5,
@@ -805,7 +1135,7 @@
       "to": "lilac",
       "kind": "secret-parent",
       "certainty": "canonical",
-      "label": "Secret Cousin Union",
+      "label": "Mother",
       "via": [
         [
           305.2,
@@ -822,6 +1152,131 @@
         [
           705.4,
           853
+        ]
+      ]
+    },
+    {
+      "from": "lionel-mouse",
+      "to": "alex-mouse",
+      "kind": "parent",
+      "label": "Father",
+      "certainty": "canonical"
+    },
+    {
+      "from": "stanley-mouse",
+      "to": "george-mouse",
+      "kind": "parent",
+      "label": "Father",
+      "certainty": "canonical",
+      "via": [
+        [
+          1105,
+          542
+        ],
+        [
+          1318,
+          542
+        ],
+        [
+          1318,
+          882
+        ]
+      ]
+    },
+    {
+      "from": "stanley-mouse",
+      "to": "franz-mouse",
+      "kind": "parent",
+      "label": "Father",
+      "certainty": "canonical",
+      "via": [
+        [
+          1105,
+          542
+        ],
+        [
+          1318,
+          542
+        ],
+        [
+          1318,
+          755
+        ]
+      ]
+    },
+    {
+      "from": "phyllis-townes",
+      "to": "george-mouse",
+      "kind": "parent",
+      "label": "Mother",
+      "certainty": "canonical",
+      "via": [
+        [
+          1240,
+          555
+        ],
+        [
+          1334,
+          555
+        ],
+        [
+          1334,
+          882
+        ]
+      ]
+    },
+    {
+      "from": "phyllis-townes",
+      "to": "franz-mouse",
+      "kind": "parent",
+      "label": "Mother",
+      "certainty": "canonical",
+      "via": [
+        [
+          1240,
+          555
+        ],
+        [
+          1334,
+          555
+        ],
+        [
+          1334,
+          755
+        ]
+      ]
+    },
+    {
+      "from": "bruno",
+      "to": "sylvie",
+      "kind": "kin",
+      "label": "Twins",
+      "certainty": "canonical",
+      "via": [
+        [
+          784,
+          774
+        ],
+        [
+          608.4,
+          774
+        ]
+      ]
+    },
+    {
+      "from": "smoky",
+      "to": "sophie",
+      "kind": "liaison",
+      "label": "Lovers",
+      "certainty": "canonical",
+      "via": [
+        [
+          632.5,
+          645
+        ],
+        [
+          305.2,
+          645
         ]
       ]
     }

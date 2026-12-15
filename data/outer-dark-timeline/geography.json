@@ -5,16 +5,21 @@
     290,
     36
   ],
-  "calendar": "Mythic Turn-of-the-20th-Century Appalachian Seasonal Parabola",
+  "calendar": "Relative time on the siblings’ roads",
   "sources": [
     "https://en.wikipedia.org/wiki/Outer_Dark",
     "https://en.wikipedia.org/wiki/Cormac_McCarthy",
     "https://en.wikipedia.org/wiki/Appalachia",
     "https://en.wikipedia.org/wiki/Southern_Gothic",
     "https://www.cormacmccarthysociety.com/",
-    "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=1"
+    "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=1",
+    "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=3",
+    "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=4",
+    "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=5",
+    "https://www.litcharts.com/lit/outer-dark/summary",
+    "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=2"
   ],
-  "note": "The paths meet when Culla delivers Rinthy’s child. The seasons suggest how the later journeys overlap. Days and weeks are estimates.",
+  "note": "The search extends from a March birth to a spring stampede and the clearing. The eclipse is a dream. The final road echoes it years later.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -64,31 +69,31 @@
       {
         "t": 8,
         "segment": "eclipse-prologue",
-        "label": "Prologue",
+        "label": "Opening",
         "major": true
       },
       {
         "t": 108,
         "segment": "birth-exposure",
-        "label": "Late Autumn",
+        "label": "March",
         "major": true
       },
       {
         "t": 208,
         "segment": "winter-roads",
-        "label": "Winter",
+        "label": "Months later",
         "major": true
       },
       {
         "t": 308,
         "segment": "spring-glade",
-        "label": "Early Spring",
+        "label": "Through spring",
         "major": true
       },
       {
         "t": 408,
         "segment": "marsh-coda",
-        "label": "Years Later",
+        "label": "Years later",
         "major": true
       }
     ]
@@ -96,8 +101,8 @@
   "eras": [
     {
       "id": "eclipse-prologue",
-      "label": "Eclipse Nightmare",
-      "dates": "Prologue",
+      "label": "Three Men & a Dream",
+      "dates": "Opening",
       "t0": 0,
       "t1": 100,
       "segment": "eclipse-prologue",
@@ -106,7 +111,7 @@
     {
       "id": "birth-exposure",
       "label": "Birth & Abandonment",
-      "dates": "Late Autumn",
+      "dates": "March and recovery",
       "t0": 100,
       "t1": 200,
       "segment": "birth-exposure",
@@ -114,8 +119,8 @@
     },
     {
       "id": "winter-roads",
-      "label": "Parallel Winter Roads",
-      "dates": "Winter",
+      "label": "Separate Roads",
+      "dates": "Months on the road",
       "t0": 200,
       "t1": 300,
       "segment": "winter-roads",
@@ -124,7 +129,7 @@
     {
       "id": "spring-glade",
       "label": "River, Bluff & Glade",
-      "dates": "Early Spring",
+      "dates": "Ferry to the clearing",
       "t0": 300,
       "t1": 400,
       "segment": "spring-glade",
@@ -133,7 +138,7 @@
     {
       "id": "marsh-coda",
       "label": "Road to the Mire",
-      "dates": "Years Later",
+      "dates": "Some years later",
       "t0": 400,
       "t1": 500,
       "segment": "marsh-coda",
@@ -183,62 +188,77 @@
       "label": "Culla Holme",
       "color": "#1652b8",
       "region": "culla",
-      "tStart": 44,
-      "tEnd": 484,
-      "note": "Culla delivers the child in the cabin, abandons him in the woods and lies to Rinthy about his death."
+      "tStart": 47,
+      "tEnd": 482,
+      "note": "Culla leaves the boy and later meets the same three men at two fires."
     },
     {
       "id": "rb-2",
       "label": "Rinthy Holme",
       "color": "#b52332",
       "region": "rinthy",
-      "tStart": 108,
-      "tEnd": 399,
-      "note": "Barefoot quest along red-clay roads searching for her child until the cold ashes in the glade."
+      "tStart": 104,
+      "tEnd": 396,
+      "note": "Rinthy measures time by her milk and the absence of her son."
     },
     {
       "id": "rb-3",
       "label": "The Tinker",
       "color": "#0c7c66",
       "region": "tinker-child",
-      "tStart": 140,
-      "tEnd": 366,
-      "note": "Bitter peddler who rescues the exposed infant and carries him across the county until hanged by the Triune."
+      "tStart": 80,
+      "tEnd": 375,
+      "note": "The tinker visits the cabin before he encounters the abandoned child."
     },
     {
       "id": "rb-4",
       "label": "The Infant",
       "color": "#c4680c",
       "region": "rinthy",
-      "tStart": 108,
-      "tEnd": 399,
-      "note": "Silent nexus of the entire novel, carried from hollow to campfire sacrifice."
+      "tStart": 104,
+      "tEnd": 384,
+      "note": "The child passes from the woods to the tinker’s care and the final clearing."
     },
     {
       "id": "rb-5",
       "label": "The Grim Triune",
       "color": "#742c94",
       "region": "triune",
-      "tStart": 238,
-      "tEnd": 382,
-      "note": "Avenging demonic triad shadowing Culla's path from Squire Salter's farm to the final campfire."
+      "tStart": 14,
+      "tEnd": 384,
+      "note": "The three men appear in italic passages before meeting Culla directly."
     },
     {
       "id": "rb-6",
       "label": "Harmon (Grim Triune)",
       "color": "#a8336e",
       "region": "triune",
-      "tStart": 238,
-      "tEnd": 382,
-      "note": "Sole named member of the triad who takes Culla's stolen boots and severs the midnight ferry cable."
+      "tStart": 311,
+      "tEnd": 384,
+      "note": "The bearded man names Harmon at the first fire. Culla recognizes the same group at the second."
     }
   ],
   "sessions": [
     {
+      "id": "sess-od-three",
+      "name": "Three Silhouettes",
+      "t0": 15,
+      "t1": 21,
+      "segment": "eclipse-prologue",
+      "region": "triune",
+      "members": [
+        "rb-5"
+      ],
+      "eventId": "od-three",
+      "books": [
+        "Outer Dark"
+      ]
+    },
+    {
       "id": "sess-od-eclipse",
-      "name": "Culla's Solar Eclipse Dream",
-      "t0": 45,
-      "t1": 55,
+      "name": "Culla’s Eclipse Dream",
+      "t0": 48,
+      "t1": 54,
       "segment": "eclipse-prologue",
       "region": "culla",
       "members": [
@@ -250,10 +270,26 @@
       ]
     },
     {
+      "id": "sess-od-visitor",
+      "name": "The Tinker Calls",
+      "t0": 81,
+      "t1": 87,
+      "segment": "eclipse-prologue",
+      "region": "tinker-child",
+      "members": [
+        "rb-1",
+        "rb-3"
+      ],
+      "eventId": "od-visitor",
+      "books": [
+        "Outer Dark"
+      ]
+    },
+    {
       "id": "sess-od-birth",
       "name": "Culla Delivers the Child",
-      "t0": 109,
-      "t1": 119,
+      "t0": 105,
+      "t1": 111,
       "segment": "birth-exposure",
       "region": "rinthy",
       "members": [
@@ -268,9 +304,9 @@
     },
     {
       "id": "sess-od-exposure",
-      "name": "Infant Abandoned in the Woods",
-      "t0": 125,
-      "t1": 135,
+      "name": "Night in the Woods",
+      "t0": 115,
+      "t1": 121,
       "segment": "birth-exposure",
       "region": "culla",
       "members": [
@@ -284,9 +320,9 @@
     },
     {
       "id": "sess-od-tinker-rescue",
-      "name": "Tinker Rescues Crying Infant",
-      "t0": 141,
-      "t1": 151,
+      "name": "The Tinker Finds the Boy",
+      "t0": 126,
+      "t1": 132,
       "segment": "birth-exposure",
       "region": "tinker-child",
       "members": [
@@ -299,42 +335,11 @@
       ]
     },
     {
-      "id": "sess-od-empty-grave",
-      "name": "Rinthy Uncovers Empty Grave",
-      "t0": 161,
-      "t1": 171,
-      "segment": "birth-exposure",
-      "region": "rinthy",
-      "members": [
-        "rb-2"
-      ],
-      "eventId": "od-empty-grave",
-      "books": [
-        "Outer Dark"
-      ]
-    },
-    {
-      "id": "sess-od-depart-cabin",
-      "name": "Holme Siblings Flee Separately",
-      "t0": 179,
-      "t1": 189,
-      "segment": "birth-exposure",
-      "region": "culla",
-      "members": [
-        "rb-1",
-        "rb-2"
-      ],
-      "eventId": "od-depart-cabin",
-      "books": [
-        "Outer Dark"
-      ]
-    },
-    {
       "id": "sess-od-wet-nurse",
-      "name": "Infant Placed with Wet Nurse",
-      "t0": 207,
-      "t1": 217,
-      "segment": "winter-roads",
+      "name": "Seeking a Nurse",
+      "t0": 135,
+      "t1": 141,
+      "segment": "birth-exposure",
       "region": "tinker-child",
       "members": [
         "rb-3",
@@ -346,10 +351,57 @@
       ]
     },
     {
+      "id": "sess-od-lie",
+      "name": "The False Burial",
+      "t0": 146,
+      "t1": 152,
+      "segment": "birth-exposure",
+      "region": "culla",
+      "members": [
+        "rb-1",
+        "rb-2"
+      ],
+      "eventId": "od-lie",
+      "books": [
+        "Outer Dark"
+      ]
+    },
+    {
+      "id": "sess-od-empty-grave",
+      "name": "Rinthy Digs",
+      "t0": 161,
+      "t1": 167,
+      "segment": "birth-exposure",
+      "region": "rinthy",
+      "members": [
+        "rb-1",
+        "rb-2"
+      ],
+      "eventId": "od-empty-grave",
+      "books": [
+        "Outer Dark"
+      ]
+    },
+    {
+      "id": "sess-od-tools",
+      "name": "The Missing Tools",
+      "t0": 180,
+      "t1": 186,
+      "segment": "birth-exposure",
+      "region": "triune",
+      "members": [
+        "rb-5"
+      ],
+      "eventId": "od-tools",
+      "books": [
+        "Outer Dark"
+      ]
+    },
+    {
       "id": "sess-od-squire-boots",
-      "name": "Culla Steals Squire's Boots",
-      "t0": 223,
-      "t1": 233,
+      "name": "Salter’s Boots",
+      "t0": 202,
+      "t1": 208,
       "segment": "winter-roads",
       "region": "culla",
       "members": [
@@ -362,14 +414,13 @@
     },
     {
       "id": "sess-od-squire-murder",
-      "name": "Triune Murders Squire Salter",
-      "t0": 239,
-      "t1": 249,
+      "name": "The Attack on Salter",
+      "t0": 211,
+      "t1": 217,
       "segment": "winter-roads",
       "region": "triune",
       "members": [
-        "rb-5",
-        "rb-6"
+        "rb-5"
       ],
       "eventId": "od-squire-murder",
       "books": [
@@ -377,14 +428,29 @@
       ]
     },
     {
-      "id": "sess-od-cheatham-graves",
-      "name": "Cheatham Grave Desecration",
-      "t0": 255,
-      "t1": 265,
+      "id": "sess-od-depart-cabin",
+      "name": "Rinthy Leaves the Road",
+      "t0": 219,
+      "t1": 225,
       "segment": "winter-roads",
-      "region": "triune",
+      "region": "rinthy",
       "members": [
-        "rb-5"
+        "rb-2"
+      ],
+      "eventId": "od-depart-cabin",
+      "books": [
+        "Outer Dark"
+      ]
+    },
+    {
+      "id": "sess-od-cheatham-graves",
+      "name": "Three Coffins",
+      "t0": 229,
+      "t1": 235,
+      "segment": "winter-roads",
+      "region": "culla",
+      "members": [
+        "rb-1"
       ],
       "eventId": "od-cheatham-graves",
       "books": [
@@ -392,10 +458,85 @@
       ]
     },
     {
-      "id": "sess-od-cheatham-doctor",
-      "name": "Rinthy & Cheatham Doctor",
-      "t0": 269,
+      "id": "sess-od-roof",
+      "name": "Flight from the Barn",
+      "t0": 238,
+      "t1": 244,
+      "segment": "winter-roads",
+      "region": "culla",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "od-roof",
+      "books": [
+        "Outer Dark"
+      ]
+    },
+    {
+      "id": "sess-od-millhands",
+      "name": "The Millhands",
+      "t0": 247,
+      "t1": 253,
+      "segment": "winter-roads",
+      "region": "triune",
+      "members": [
+        "rb-5"
+      ],
+      "eventId": "od-millhands",
+      "books": [
+        "Outer Dark"
+      ]
+    },
+    {
+      "id": "sess-od-wells",
+      "name": "Two Hanged Men",
+      "t0": 255,
+      "t1": 261,
+      "segment": "winter-roads",
+      "region": "rinthy",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "od-wells",
+      "books": [
+        "Outer Dark"
+      ]
+    },
+    {
+      "id": "sess-od-hounds",
+      "name": "At the Old Man’s Cabin",
+      "t0": 263,
+      "t1": 269,
+      "segment": "winter-roads",
+      "region": "triune",
+      "members": [
+        "rb-5"
+      ],
+      "eventId": "od-hounds",
+      "books": [
+        "Outer Dark"
+      ]
+    },
+    {
+      "id": "sess-od-graves",
+      "name": "Two Graves, Three Bodies",
+      "t0": 273,
       "t1": 279,
+      "segment": "winter-roads",
+      "region": "culla",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "od-graves",
+      "books": [
+        "Outer Dark"
+      ]
+    },
+    {
+      "id": "sess-od-cheatham-doctor",
+      "name": "Rinthy Seeks a Doctor",
+      "t0": 286,
+      "t1": 292,
       "segment": "winter-roads",
       "region": "rinthy",
       "members": [
@@ -407,31 +548,14 @@
       ]
     },
     {
-      "id": "sess-od-burned-barn",
-      "name": "Burned Barn & Forced Labor",
-      "t0": 283,
-      "t1": 293,
-      "segment": "winter-roads",
-      "region": "wayfarers",
+      "id": "sess-od-ferry-cable",
+      "name": "The Cable Breaks",
+      "t0": 303,
+      "t1": 309,
+      "segment": "spring-glade",
+      "region": "culla",
       "members": [
         "rb-1"
-      ],
-      "eventId": "od-burned-barn",
-      "books": [
-        "Outer Dark"
-      ]
-    },
-    {
-      "id": "sess-od-ferry-cable",
-      "name": "Midnight Ferry Cable Snapped",
-      "t0": 307,
-      "t1": 317,
-      "segment": "spring-glade",
-      "region": "triune",
-      "members": [
-        "rb-1",
-        "rb-5",
-        "rb-6"
       ],
       "eventId": "od-ferry-cable",
       "books": [
@@ -440,9 +564,9 @@
     },
     {
       "id": "sess-od-campfire-one",
-      "name": "First Campfire & Boot Swap",
-      "t0": 323,
-      "t1": 333,
+      "name": "The First Fire",
+      "t0": 312,
+      "t1": 318,
       "segment": "spring-glade",
       "region": "triune",
       "members": [
@@ -456,12 +580,58 @@
       ]
     },
     {
-      "id": "sess-od-hog-stampede",
-      "name": "Hog-Drovers' Bluff Stampede",
-      "t0": 339,
-      "t1": 349,
+      "id": "sess-od-refusal",
+      "name": "The Tinker Refuses",
+      "t0": 321,
+      "t1": 327,
       "segment": "spring-glade",
-      "region": "wayfarers",
+      "region": "rinthy",
+      "members": [
+        "rb-2",
+        "rb-3"
+      ],
+      "eventId": "od-refusal",
+      "books": [
+        "Outer Dark"
+      ]
+    },
+    {
+      "id": "sess-od-sentence",
+      "name": "Ten Days of Labor",
+      "t0": 330,
+      "t1": 336,
+      "segment": "spring-glade",
+      "region": "culla",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "od-sentence",
+      "books": [
+        "Outer Dark"
+      ]
+    },
+    {
+      "id": "sess-od-riderless",
+      "name": "A Riderless Horse",
+      "t0": 339,
+      "t1": 345,
+      "segment": "spring-glade",
+      "region": "rinthy",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "od-riderless",
+      "books": [
+        "Outer Dark"
+      ]
+    },
+    {
+      "id": "sess-od-hog-stampede",
+      "name": "Stampede at the Bluff",
+      "t0": 349,
+      "t1": 355,
+      "segment": "spring-glade",
+      "region": "culla",
       "members": [
         "rb-1"
       ],
@@ -471,17 +641,32 @@
       ]
     },
     {
-      "id": "sess-od-tinker-hanged",
-      "name": "Triune Hangs the Tinker",
-      "t0": 355,
-      "t1": 365,
+      "id": "sess-od-embers",
+      "name": "The Tinker at the Fire",
+      "t0": 358,
+      "t1": 364,
       "segment": "spring-glade",
       "region": "tinker-child",
       "members": [
         "rb-3",
         "rb-4",
-        "rb-5",
-        "rb-6"
+        "rb-5"
+      ],
+      "eventId": "od-embers",
+      "books": [
+        "Outer Dark"
+      ]
+    },
+    {
+      "id": "sess-od-tinker-hanged",
+      "name": "The Tinker in the Tree",
+      "t0": 368,
+      "t1": 374,
+      "segment": "spring-glade",
+      "region": "tinker-child",
+      "members": [
+        "rb-1",
+        "rb-3"
       ],
       "eventId": "od-tinker-hanged",
       "books": [
@@ -490,9 +675,9 @@
     },
     {
       "id": "sess-od-infant-slain",
-      "name": "Campfire Sacrifice of Infant",
-      "t0": 371,
-      "t1": 381,
+      "name": "The Child Is Killed",
+      "t0": 377,
+      "t1": 383,
       "segment": "spring-glade",
       "region": "triune",
       "members": [
@@ -508,14 +693,13 @@
     },
     {
       "id": "sess-od-charred-bones",
-      "name": "Rinthy Finds Charred Bones",
-      "t0": 388,
-      "t1": 398,
+      "name": "Rinthy at the Clearing",
+      "t0": 389,
+      "t1": 395,
       "segment": "spring-glade",
       "region": "rinthy",
       "members": [
-        "rb-2",
-        "rb-4"
+        "rb-2"
       ],
       "eventId": "od-charred-bones",
       "books": [
@@ -524,11 +708,11 @@
     },
     {
       "id": "sess-od-blind-man",
-      "name": "Blind Man on the Mire Road",
-      "t0": 431,
-      "t1": 441,
+      "name": "The Blind Man’s Story",
+      "t0": 434,
+      "t1": 440,
       "segment": "marsh-coda",
-      "region": "wayfarers",
+      "region": "culla",
       "members": [
         "rb-1"
       ],
@@ -539,9 +723,9 @@
     },
     {
       "id": "sess-od-dead-swamp",
-      "name": "Culla Halts at the Dead Swamp",
-      "t0": 473,
-      "t1": 483,
+      "name": "The Road Ends",
+      "t0": 475,
+      "t1": 481,
       "segment": "marsh-coda",
       "region": "culla",
       "members": [
@@ -558,58 +742,82 @@
       "id": "sp-1",
       "label": "Culla's Flight & Accusation",
       "track": "culla",
-      "t0": 162,
-      "t1": 488,
+      "t0": 164,
+      "t1": 481,
       "kind": "voyage",
       "books": [
         "Outer Dark"
       ],
-      "note": "Late Autumn–Years Later — Cain-like flight across Appalachia where mobs repeatedly blame Culla for the Triune's crimes."
+      "note": "Culla takes work, flees accusations and eventually returns to the road years later.",
+      "certainty": "inferred"
     },
     {
       "id": "sp-2",
       "label": "Rinthy's Maternal Odyssey",
       "track": "rinthy",
-      "t0": 180,
-      "t1": 394,
+      "t0": 222,
+      "t1": 392,
       "kind": "voyage",
       "books": [
         "Outer Dark"
       ],
-      "note": "Late Autumn–Spring — Barefoot search tracing the tinker across mountain hollows, forever one beat behind."
+      "note": "Rinthy follows the tinker’s route and arrives too late.",
+      "certainty": "inferred"
     },
     {
       "id": "sp-3",
       "label": "Tinker's Circuit with Infant",
       "track": "tinker-child",
-      "t0": 144,
-      "t1": 362,
+      "t0": 129,
+      "t1": 361,
       "kind": "voyage",
       "books": [
         "Outer Dark"
       ],
-      "note": "Late Autumn–Spring — Peddler rescues the exposed baby, hires a wet nurse, and carts the child east until the Triune overtake him."
+      "note": "The tinker finds the boy and later appears with him in the final clearing. His travels between these scenes are only partly known.",
+      "certainty": "inferred"
     },
     {
       "id": "sp-4",
-      "label": "The Grim Triune's Pursuit",
+      "label": "The Three Men",
       "track": "triune",
-      "t0": 214,
+      "t0": 18,
       "t1": 380,
       "kind": "war",
       "books": [
         "Outer Dark"
       ],
-      "note": "Winter–Spring — Italicized triad shadows Culla's path, killing Squire Salter, robbing graves, snapping the ferry, and slaying the child."
+      "note": "Italic scenes periodically return to the three men. Their motives remain unstated.",
+      "certainty": "inferred"
     }
   ],
   "events": [
     {
-      "id": "od-eclipse",
-      "name": "Culla's Solar Eclipse Dream",
-      "t": 50,
+      "id": "od-three",
+      "name": "Three Silhouettes",
+      "t": 18,
+      "date": "Opening, undated",
+      "track": "triune",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Outer Dark"
+      ],
+      "note": "The first italic passage shows three silent men above a river. Their position in time relative to the cabin is unstated.",
+      "era": "eclipse-prologue",
       "segment": "eclipse-prologue",
-      "date": "Prologue Night",
+      "locator": "Outer Dark · pp. 3 in Sepich’s index",
+      "refs": [
+        5
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "od-eclipse",
+      "name": "Culla’s Eclipse Dream",
+      "t": 51,
+      "segment": "eclipse-prologue",
+      "date": "Before the birth",
       "era": "eclipse-prologue",
       "track": "culla",
       "kind": "revelation",
@@ -617,14 +825,39 @@
       "books": [
         "Outer Dark"
       ],
-      "note": "Culla dreams of standing among beggars and cripples seeking healing from a prophet when a solar eclipse plunges the world into permanent blackness and the crowd turns on him."
+      "note": "Rinthy wakes Culla from a dream in which a crowd blames him when the darkness persists.",
+      "locator": "Outer Dark · pp. 5–6 in Sepich’s index",
+      "refs": [
+        5
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "od-visitor",
+      "name": "The Tinker Calls",
+      "t": 84,
+      "date": "Before labor",
+      "track": "tinker-child",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Outer Dark"
+      ],
+      "note": "The tinker stops at the cabin while Culla offers an explanation for Rinthy’s condition.",
+      "era": "eclipse-prologue",
+      "segment": "eclipse-prologue",
+      "locator": "Outer Dark · pp. 6–9 in Sepich’s index",
+      "refs": [
+        5
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "od-birth",
       "name": "Culla Delivers the Child",
-      "t": 114,
+      "t": 108,
       "segment": "birth-exposure",
-      "date": "Day 1",
+      "date": "March, by Rinthy’s account",
       "era": "birth-exposure",
       "track": "rinthy",
       "kind": "birth",
@@ -632,17 +865,20 @@
       "books": [
         "Outer Dark"
       ],
-      "note": "Culla refuses to fetch a midwife, brings water to the cabin and delivers Rinthy’s son. He carries the baby outside while she sleeps.",
+      "note": "Culla refuses to fetch a midwife. He delivers the boy himself and carries him out while Rinthy sleeps.",
       "refs": [
-        5
-      ]
+        5,
+        6
+      ],
+      "locator": "Outer Dark · pp. 10–15 in Sepich’s index",
+      "certainty": "inferred"
     },
     {
       "id": "od-exposure",
-      "name": "Infant Abandoned in the Woods",
-      "t": 130,
+      "name": "Night in the Woods",
+      "t": 118,
       "segment": "birth-exposure",
-      "date": "Day 1 Night",
+      "date": "After the birth",
       "era": "birth-exposure",
       "track": "culla",
       "kind": "divergence",
@@ -650,17 +886,19 @@
       "books": [
         "Outer Dark"
       ],
-      "note": "Culla leaves the child in the woods. He loses his way and circles back to the infant in a storm. Later he disturbs a patch of earth and tells Rinthy the child died.",
+      "note": "Culla leaves the infant and gets lost. In the storm he circles back to the child before making his way home.",
       "refs": [
         5
-      ]
+      ],
+      "locator": "Outer Dark · pp. 15–18 in Sepich’s index",
+      "certainty": "inferred"
     },
     {
       "id": "od-tinker-rescue",
-      "name": "Tinker Rescues Crying Infant",
-      "t": 146,
+      "name": "The Tinker Finds the Boy",
+      "t": 129,
       "segment": "birth-exposure",
-      "date": "Day 2",
+      "date": "After the abandonment",
       "era": "birth-exposure",
       "track": "tinker-child",
       "kind": "discovery",
@@ -668,14 +906,58 @@
       "books": [
         "Outer Dark"
       ],
-      "note": "Hearing cries from the woods after Culla had cursed him from the cabin porch, the bitter tinker discovers the infant and carries him away in his wagon."
+      "note": "Following tracks near the river, the tinker hears a cry and takes the boy to his cart.",
+      "locator": "Outer Dark · pp. 19–23 in Sepich’s index",
+      "refs": [
+        5
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "od-wet-nurse",
+      "name": "Seeking a Nurse",
+      "t": 138,
+      "segment": "birth-exposure",
+      "date": "On the tinker’s route",
+      "era": "birth-exposure",
+      "track": "tinker-child",
+      "kind": "milestone",
+      "books": [
+        "Outer Dark"
+      ],
+      "note": "The tinker brings the child to a woman who offers to find someone to nurse him.",
+      "locator": "Outer Dark · pp. 19–23 in Sepich’s index",
+      "refs": [
+        5
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "od-lie",
+      "name": "The False Burial",
+      "t": 149,
+      "date": "On Culla’s return",
+      "track": "culla",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Outer Dark"
+      ],
+      "note": "Culla disturbs a little earth with an axe and tells Rinthy the infant died.",
+      "era": "birth-exposure",
+      "segment": "birth-exposure",
+      "locator": "Outer Dark · pp. 24–25 in Sepich’s index",
+      "refs": [
+        5
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "od-empty-grave",
-      "name": "Rinthy Uncovers Empty Grave",
-      "t": 166,
+      "name": "Rinthy Digs",
+      "t": 164,
       "segment": "birth-exposure",
-      "date": "Week 1",
+      "date": "During recovery",
       "era": "birth-exposure",
       "track": "rinthy",
       "kind": "revelation",
@@ -683,59 +965,59 @@
       "books": [
         "Outer Dark"
       ],
-      "note": "Excavating the fake grave with her bare hands, Rinthy realizes the tinker took her living child and resolves to walk the roads until she finds them.",
+      "note": "Rinthy digs with her hands and exposes the lie. Culla returns as she examines the shallow earth.",
       "refs": [
         5
-      ]
-    },
-    {
-      "id": "od-depart-cabin",
-      "name": "Holme Siblings Flee Separately",
-      "t": 184,
-      "segment": "birth-exposure",
-      "date": "Week 2",
-      "era": "birth-exposure",
-      "track": "culla",
-      "kind": "divergence",
-      "books": [
-        "Outer Dark"
       ],
-      "note": "Brother and sister leave the hollow on separate, never-reconverging odysseys across unnamed Appalachian counties."
+      "locator": "Outer Dark · pp. 29–33 in Sepich’s index",
+      "certainty": "inferred"
     },
     {
-      "id": "od-wet-nurse",
-      "name": "Infant Placed with Wet Nurse",
-      "t": 212,
-      "segment": "winter-roads",
-      "date": "Early Winter",
-      "era": "winter-roads",
-      "track": "tinker-child",
+      "id": "od-tools",
+      "name": "The Missing Tools",
+      "t": 183,
+      "date": "Italic interlude",
+      "track": "triune",
       "kind": "milestone",
+      "major": false,
       "books": [
         "Outer Dark"
       ],
-      "note": "The tinker pays a mountain woman to nurse the infant before resuming his peddling circuit east toward the river."
+      "note": "Three men cross a farm and take a spade and a brush hook. The tool links the interlude to Salter’s pursuit.",
+      "era": "birth-exposure",
+      "segment": "birth-exposure",
+      "locator": "Outer Dark · pp. 35 in Sepich’s index",
+      "refs": [
+        5
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "od-squire-boots",
-      "name": "Culla Steals Squire's Boots",
-      "t": 228,
+      "name": "Salter’s Boots",
+      "t": 205,
       "segment": "winter-roads",
-      "date": "Mid-Winter",
+      "date": "After leaving home",
       "era": "winter-roads",
       "track": "culla",
       "kind": "milestone",
       "books": [
         "Outer Dark"
       ],
-      "note": "Hired briefly at an upland farmstead, Culla flees with Squire Salter's prized boots—leaving a telltale trail for the Grim Triune."
+      "note": "Culla works for the squire. When Culla disappears so do the boots. Salter sets out after him.",
+      "locator": "Outer Dark · pp. 37–50 in Sepich’s index",
+      "refs": [
+        10,
+        5
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "od-squire-murder",
-      "name": "Triune Murders Squire Salter",
-      "t": 244,
+      "name": "The Attack on Salter",
+      "t": 214,
       "segment": "winter-roads",
-      "date": "Mid-Winter",
+      "date": "During the pursuit",
       "era": "winter-roads",
       "track": "triune",
       "kind": "death",
@@ -743,71 +1025,197 @@
       "books": [
         "Outer Dark"
       ],
-      "note": "Appearing like dark avatars of Culla's guilt, the Bearded Leader, Harmon, and the Mute kill the Squire with a brush-hook right after Culla's departure."
+      "note": "The main account breaks as three men catch up. An italic passage retells the interception and shows what happens next.",
+      "locator": "Outer Dark · pp. 50–51 in Sepich’s index",
+      "refs": [
+        10
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "od-depart-cabin",
+      "name": "Rinthy Leaves the Road",
+      "t": 222,
+      "segment": "winter-roads",
+      "date": "On Culla’s return road",
+      "era": "winter-roads",
+      "track": "rinthy",
+      "kind": "divergence",
+      "books": [
+        "Outer Dark"
+      ],
+      "note": "Rinthy steps aside as Culla heads back toward the cabin. She continues to the store to ask after the tinker.",
+      "locator": "Outer Dark · pp. 53–57 in Sepich’s index",
+      "refs": [
+        10
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "od-cheatham-graves",
-      "name": "Cheatham Grave Desecration",
-      "t": 260,
+      "name": "Three Coffins",
+      "t": 232,
       "segment": "winter-roads",
-      "date": "Late Winter",
+      "date": "On Culla’s road",
       "era": "winter-roads",
-      "track": "triune",
+      "track": "culla",
       "kind": "milestone",
       "books": [
         "Outer Dark"
       ],
-      "note": "The Bearded Leader dons a stolen black burial suit from opened Cheatham graves while suspicious locals chase innocent-yet-guilty Culla out of town."
+      "note": "Culla examines three exhumed bodies. The crowd grows suspicious and follows him out of town.",
+      "locator": "Outer Dark · pp. 78–90 in Sepich’s index",
+      "refs": [
+        10
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "od-roof",
+      "name": "Flight from the Barn",
+      "t": 241,
+      "date": "Three days at work",
+      "track": "culla",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Outer Dark"
+      ],
+      "note": "Culla spends three days painting a barn roof. Pursuers arrive and he escapes into the woods.",
+      "era": "winter-roads",
+      "segment": "winter-roads",
+      "locator": "Outer Dark · pp. 90–94 in Sepich’s index",
+      "refs": [
+        10
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "od-millhands",
+      "name": "The Millhands",
+      "t": 250,
+      "date": "Italic interlude",
+      "track": "triune",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Outer Dark"
+      ],
+      "note": "A bearded man inspects Salter’s body. By morning two millhands have been hanged.",
+      "era": "winter-roads",
+      "segment": "winter-roads",
+      "locator": "Outer Dark · pp. 95 in Sepich’s index",
+      "refs": [
+        6
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "od-wells",
+      "name": "Two Hanged Men",
+      "t": 258,
+      "date": "Rinthy’s road",
+      "track": "rinthy",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Outer Dark"
+      ],
+      "note": "Rinthy passes two hanged men at Well’s Station. Their bodies connect her route to the preceding interlude.",
+      "era": "winter-roads",
+      "segment": "winter-roads",
+      "locator": "Outer Dark · pp. 97–116 in Sepich’s index",
+      "refs": [
+        6
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "od-hounds",
+      "name": "At the Old Man’s Cabin",
+      "t": 266,
+      "date": "Before Preston Flats",
+      "track": "triune",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Outer Dark"
+      ],
+      "note": "Culla asks an old man for water. The next italic section returns to the porch after Culla is gone, when the three men arrive.",
+      "era": "winter-roads",
+      "segment": "winter-roads",
+      "locator": "Outer Dark · pp. 117–129 in Sepich’s index",
+      "refs": [
+        6
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "od-graves",
+      "name": "Two Graves, Three Bodies",
+      "t": 276,
+      "date": "At Clark’s store",
+      "track": "culla",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Outer Dark"
+      ],
+      "note": "Clark pays Culla to dig two graves. He comes back to see a third man hanging, dressed in white like Clark.",
+      "era": "winter-roads",
+      "segment": "winter-roads",
+      "locator": "Outer Dark · pp. 131–146 in Sepich’s index",
+      "refs": [
+        6
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "od-cheatham-doctor",
-      "name": "Rinthy & Cheatham Doctor",
-      "t": 274,
+      "name": "Rinthy Seeks a Doctor",
+      "t": 289,
       "segment": "winter-roads",
-      "date": "Late Winter",
+      "date": "Six months after March",
       "era": "winter-roads",
       "track": "rinthy",
       "kind": "milestone",
       "books": [
         "Outer Dark"
       ],
-      "note": "Arriving in Cheatham out of phase with Culla, frail Rinthy refuses to stay with the gentle doctor and presses onward along the tinker's trail."
-    },
-    {
-      "id": "od-burned-barn",
-      "name": "Burned Barn & Forced Labor",
-      "t": 288,
-      "segment": "winter-roads",
-      "date": "Late Winter",
-      "era": "winter-roads",
-      "track": "wayfarers",
-      "kind": "milestone",
-      "books": [
-        "Outer Dark"
+      "note": "Her continuing milk troubles Rinthy. She tells the doctor the child was born six months ago and that she has no home.",
+      "locator": "Outer Dark · pp. 147–156 in Sepich’s index",
+      "refs": [
+        6
       ],
-      "note": "Suspected of arson after sleeping in a barn that catches fire, Culla is forced to work off a debt before slipping back onto the road."
+      "certainty": "inferred"
     },
     {
       "id": "od-ferry-cable",
-      "name": "Midnight Ferry Cable Snapped",
-      "t": 312,
+      "name": "The Cable Breaks",
+      "t": 306,
       "segment": "spring-glade",
-      "date": "Early Spring",
+      "date": "On the flooded river",
       "era": "spring-glade",
-      "track": "triune",
+      "track": "culla",
       "kind": "battle",
       "major": true,
       "books": [
         "Outer Dark"
       ],
-      "note": "During a dark flood crossing, the Grim Triune board the ferry, cast loose the guide cable, and send the ferryman and horse to their doom while Culla washes onto a gravel bar."
+      "note": "The swollen river breaks the ferry cable. Culla drifts alone until he sees a light.",
+      "locator": "Outer Dark · pp. 157–183 in Sepich’s index",
+      "refs": [
+        7,
+        6
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "od-campfire-one",
-      "name": "First Campfire & Boot Swap",
-      "t": 328,
+      "name": "The First Fire",
+      "t": 315,
       "segment": "spring-glade",
-      "date": "Early Spring",
+      "date": "Later that night",
       "era": "spring-glade",
       "track": "triune",
       "kind": "convergence",
@@ -815,29 +1223,120 @@
       "books": [
         "Outer Dark"
       ],
-      "note": "Drenched from the river, Culla eats strange charred meat at the Triune's fire; the Bearded Leader interrogates him calmly and forces him to trade the stolen boots to Harmon."
+      "note": "Three men secure the line. The bearded man calls Harmon by name and takes Salter’s boots from Culla. The boots pass down the group.",
+      "locator": "Outer Dark · pp. 157–183 in Sepich’s index",
+      "refs": [
+        7
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "od-refusal",
+      "name": "The Tinker Refuses",
+      "t": 324,
+      "date": "About eight months?",
+      "track": "rinthy",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Outer Dark"
+      ],
+      "note": "Rinthy follows the cart to a cabin. The tinker invokes months of nursing costs and refuses to surrender the child.",
+      "era": "spring-glade",
+      "segment": "spring-glade",
+      "locator": "Outer Dark · pp. 184–194 in Sepich’s index",
+      "refs": [
+        7
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "od-sentence",
+      "name": "Ten Days of Labor",
+      "t": 333,
+      "date": "After the ferry",
+      "track": "culla",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Outer Dark"
+      ],
+      "note": "Culla sleeps in a vacant cabin. Unable to pay a trespass fine, he is ordered to work it off.",
+      "era": "spring-glade",
+      "segment": "spring-glade",
+      "locator": "Outer Dark · pp. 195–208 in Sepich’s index",
+      "refs": [
+        7
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "od-riderless",
+      "name": "A Riderless Horse",
+      "t": 342,
+      "date": "Rinthy’s next departure",
+      "track": "rinthy",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Outer Dark"
+      ],
+      "note": "Leaving a farmhouse at night, Rinthy passes a gaunt horse still wearing a saddle. Its identity remains uncertain.",
+      "era": "spring-glade",
+      "segment": "spring-glade",
+      "locator": "Outer Dark · pp. 209–212 in Sepich’s index",
+      "refs": [
+        7
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "od-hog-stampede",
-      "name": "Hog-Drovers' Bluff Stampede",
-      "t": 344,
+      "name": "Stampede at the Bluff",
+      "t": 352,
       "segment": "spring-glade",
       "date": "Spring",
       "era": "spring-glade",
-      "track": "wayfarers",
+      "track": "culla",
       "kind": "apocalypse",
       "major": true,
       "books": [
         "Outer Dark"
       ],
-      "note": "A biblical Gadarene stampede sweeps hogs and a drover off a sheer cliff; blamed for the catastrophe by surviving drovers, Culla leaps into the gorge river to escape lynching."
+      "note": "A drover dies as the herd plunges over the cliff. Accused by the survivors, Culla escapes into the river.",
+      "locator": "Outer Dark · pp. 213–227 in Sepich’s index",
+      "refs": [
+        8,
+        7
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "od-embers",
+      "name": "The Tinker at the Fire",
+      "t": 361,
+      "date": "Before Culla arrives",
+      "track": "tinker-child",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Outer Dark"
+      ],
+      "note": "The last italic passage finds the tinker and child beside a fire. He wakes to three men.",
+      "era": "spring-glade",
+      "segment": "spring-glade",
+      "locator": "Outer Dark · pp. 229 in Sepich’s index",
+      "refs": [
+        8
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "od-tinker-hanged",
-      "name": "Triune Hangs the Tinker",
-      "t": 360,
+      "name": "The Tinker in the Tree",
+      "t": 371,
       "segment": "spring-glade",
-      "date": "Spring",
+      "date": "By Culla’s arrival",
       "era": "spring-glade",
       "track": "tinker-child",
       "kind": "death",
@@ -845,14 +1344,19 @@
       "books": [
         "Outer Dark"
       ],
-      "note": "Having rebuffed Rinthy's pleas days earlier, the tinker is caught in the eastern woods by the Triune, left dangling in a dead tree while they carry off the scarred child."
+      "note": "When Culla arrives, the tinker is already hanging nearby. The hanging itself falls in a gap between scenes.",
+      "locator": "Outer Dark · pp. 231–236 in Sepich’s index",
+      "refs": [
+        8
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "od-infant-slain",
-      "name": "Campfire Sacrifice of Infant",
-      "t": 376,
+      "name": "The Child Is Killed",
+      "t": 380,
       "segment": "spring-glade",
-      "date": "Spring Night",
+      "date": "At the second fire",
       "era": "spring-glade",
       "track": "triune",
       "kind": "apocalypse",
@@ -860,14 +1364,19 @@
       "books": [
         "Outer Dark"
       ],
-      "note": "Stumbling back into the Triune's campfire, Culla sees his blinded, scarred son; when Culla refuses to claim him, the Bearded Leader cuts the child's throat and passes him to the Mute."
+      "note": "The same three men confront Culla. The bearded man challenges his denial and kills the boy.",
+      "locator": "Outer Dark · pp. 231–236 in Sepich’s index",
+      "refs": [
+        8
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "od-charred-bones",
-      "name": "Rinthy Finds Charred Bones",
-      "t": 393,
+      "name": "Rinthy at the Clearing",
+      "t": 392,
       "segment": "spring-glade",
-      "date": "Next Morning",
+      "date": "Later, interval unknown",
       "era": "spring-glade",
       "track": "rinthy",
       "kind": "revelation",
@@ -875,29 +1384,39 @@
       "books": [
         "Outer Dark"
       ],
-      "note": "Reaching the clearing in quiet daylight after the Triune and Culla have gone, Rinthy walks among the cold ashes and tiny blackened bones, lingering in stunned, silent vigil."
+      "note": "Rinthy reaches the dead fire and the small rib cage. The account follows the tinker’s remains through the seasons.",
+      "locator": "Outer Dark · pp. 237–238 in Sepich’s index",
+      "refs": [
+        8
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "od-blind-man",
-      "name": "Blind Man on the Mire Road",
-      "t": 436,
+      "name": "The Blind Man’s Story",
+      "t": 437,
       "segment": "marsh-coda",
-      "date": "Years Later",
+      "date": "Some years later",
       "era": "marsh-coda",
-      "track": "wayfarers",
+      "track": "culla",
       "kind": "revelation",
       "major": true,
       "books": [
         "Outer Dark"
       ],
-      "note": "On a lonely road years later, Culla encounters a blind man who taps past him toward a dead-end swamp, saying he has no need to look where he is going."
+      "note": "The blind traveler remembers a healing preacher and a man who cried out. His account recalls Culla’s nightmare.",
+      "locator": "Outer Dark · pp. 239–242 in Sepich’s index",
+      "refs": [
+        8
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "od-dead-swamp",
-      "name": "Culla Halts at the Dead Swamp",
+      "name": "The Road Ends",
       "t": 478,
       "segment": "marsh-coda",
-      "date": "Years Later",
+      "date": "On the same road",
       "era": "marsh-coda",
       "track": "culla",
       "kind": "paradox",
@@ -905,93 +1424,92 @@
       "books": [
         "Outer Dark"
       ],
-      "note": "Watching the dead marsh swallow the track, Culla wonders why a road should run to such a place—and why someone does not tell the blind man—before retreating into outer darkness."
+      "note": "Finding the road lost in a swamp, Culla doubles back. He lets the blind man pass without warning him.",
+      "locator": "Outer Dark · pp. 239–242 in Sepich’s index",
+      "refs": [
+        8
+      ],
+      "certainty": "inferred"
     }
   ],
   "links": [
     {
       "from": "od-eclipse",
-      "to": "od-infant-slain",
+      "to": "od-blind-man",
       "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "Unredeemed dark",
-      "shortLabel": "Unredeemed dark",
+      "certainty": "inferred",
+      "label": "A second account",
+      "shortLabel": "A second account",
       "books": [
         "Outer Dark"
       ],
-      "note": "Culla's opening nightmare of God-forsaken eclipse fulfills itself in the campfire sacrifice."
-    },
-    {
-      "from": "od-exposure",
-      "to": "od-tinker-rescue",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Tinker finds child",
-      "shortLabel": "Tinker finds child",
-      "books": [
-        "Outer Dark"
+      "note": "The blind man’s memory echoes the dream without establishing that the events are identical.",
+      "refs": [
+        5,
+        8
       ],
-      "note": "Culla's abandonment in the pine glade leads straight to the tinker's passing cart."
-    },
-    {
-      "from": "od-squire-boots",
-      "to": "od-squire-murder",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Shadow triad hits",
-      "shortLabel": "Shadow triad hits",
-      "books": [
-        "Outer Dark"
-      ],
-      "note": "Wherever Culla commits a petty trespass, the Grim Triune follow with lethal violence."
+      "locator": "Outer Dark · pp. 239–242 in Sepich’s index"
     },
     {
       "from": "od-squire-boots",
       "to": "od-campfire-one",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Boots reclaimed",
-      "shortLabel": "Boots reclaimed",
+      "kind": "foreshadow",
+      "certainty": "inferred",
+      "label": "Salter’s boots",
+      "shortLabel": "Salter’s boots",
       "books": [
         "Outer Dark"
       ],
-      "note": "Harmon forces Culla to trade away Squire Salter's stolen boots at the first campfire."
+      "note": "The boots change hands at the fire.",
+      "refs": [
+        10,
+        7
+      ],
+      "locator": "Outer Dark · pp. 157–183 in Sepich’s index"
     },
     {
-      "from": "od-tinker-hanged",
+      "from": "od-millhands",
+      "to": "od-wells",
+      "kind": "convergence",
+      "certainty": "inferred",
+      "label": "Signs on the road",
+      "shortLabel": "Signs on the road",
+      "books": [
+        "Outer Dark"
+      ],
+      "note": "The bodies link the italic account with Rinthy’s way through Well’s Station.",
+      "refs": [
+        6
+      ],
+      "locator": "Outer Dark · pp. 97–116 in Sepich’s index"
+    },
+    {
+      "from": "od-embers",
       "to": "od-infant-slain",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Child captured",
-      "shortLabel": "Child captured",
+      "kind": "convergence",
+      "certainty": "inferred",
+      "label": "One clearing",
+      "shortLabel": "One clearing",
       "books": [
         "Outer Dark"
       ],
-      "note": "Hanging the tinker delivers the Holme infant into the hands of the Grim Triune."
-    },
-    {
-      "from": "od-infant-slain",
-      "to": "od-charred-bones",
-      "kind": "divergence",
-      "certainty": "canonical",
-      "label": "Hours too late",
-      "shortLabel": "Hours too late",
-      "books": [
-        "Outer Dark"
+      "note": "The fire links the tinker’s last scene to Culla’s arrival.",
+      "refs": [
+        8
       ],
-      "note": "Rinthy's tireless quest finally reaches the exact clearing only hours after her son's murder."
-    },
-    {
-      "from": "od-infant-slain",
-      "to": "od-dead-swamp",
-      "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "Years of exile",
-      "shortLabel": "Years of exile",
-      "books": [
-        "Outer Dark"
-      ],
-      "note": "The narrative leaps years forward to Culla's timeless, unabsolved wandering."
+      "locator": "Outer Dark · pp. 231–236 in Sepich’s index"
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "The paths follow the order of scenes in John Emil Sepich’s index, including the italic passages about the three men. The novel gives no calendar year. Page numbers follow that index.",
+    "uncertainty": "Rinthy tells the doctor her son was born in March six months earlier. Later the tinker speaks of an eight-month nursing bill. These clues measure her search without synchronizing every step of Culla’s journey.",
+    "refs": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "travel": "Shared stops mark encounters. The tinker, Culla and Rinthy reach the final clearing at different times. The coda explicitly moves ahead several years."
+  }
 }

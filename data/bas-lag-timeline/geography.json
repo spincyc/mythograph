@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "Anno Urbis (AU), counted from Crobuzon's founding",
+  "calendar": "Anno Urbis (AU) and relative scene order",
   "sources": [
     "https://en.wikipedia.org/wiki/Bas-Lag",
     "https://en.wikipedia.org/wiki/Perdido_Street_Station",
@@ -15,9 +15,16 @@
     "https://baslag.fandom.com/wiki/Iron_Council",
     "https://www.lehigh.edu/~amsp/English%20386%20syllabus%20web.htm",
     "https://baslag.wiki.gg/wiki/Kr%C3%BCach_Aum",
-    "https://doktori.bibl.u-szeged.hu/10943/1/dissertati0n_Andras_Fodor.pdf#page=97"
+    "https://doktori.bibl.u-szeged.hu/10943/1/dissertati0n_Andras_Fodor.pdf#page=97",
+    "https://www.penguinrandomhouse.com/books/114262/perdido-street-station-by-china-mieville/",
+    "https://www.penguinrandomhouse.com/books/114264/the-scar-by-china-mieville/",
+    "https://ancillaryreviewofbooks.org/2021/01/25/golem-of-memory-revolutionary-interruptions-railway-imaginaries-and-china-mievilles-bas-lag/",
+    "https://etheses.whiterose.ac.uk/id/eprint/26652/1/A%20Mieville%20Bestiary%20Robert%20OConnor.pdf#page=181",
+    "https://www.academia.edu/128216285/Merten",
+    "https://literature.stackexchange.com/questions/3175/what-happens-at-the-end-of-the-scar-by-china-mieville/9450",
+    "https://baslag.wiki.gg/wiki/Bas-Lag"
   ],
-  "note": "The Bas-Lag novels anchor to New Crobuzon's linear Anno Urbis civic calendar (1–1805 AU), unfolding from the 1779 slake-moth crisis into Armada's 1780–1781 voyage and overlapping a twenty-year frontier railroad rebellion that returns to shake the metropolis in 1804–1805 AU.",
+  "note": "A possibility recounted aboard Armada and a moment suspended outside New Crobuzon give the last two novels very different endings.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -75,82 +82,46 @@
       {
         "t": 8,
         "segment": "old-crobuzon",
-        "label": "1",
+        "label": "c. 1544–1689",
         "major": true
-      },
-      {
-        "t": 88,
-        "segment": "old-crobuzon",
-        "label": "1545 AU",
-        "major": false
       },
       {
         "t": 108,
         "segment": "moth-crisis",
-        "label": "1779",
+        "label": "c. 1779 AU",
         "major": true
-      },
-      {
-        "t": 188,
-        "segment": "moth-crisis",
-        "label": "1780 AU",
-        "major": false
       },
       {
         "t": 208,
         "segment": "scar-voyage",
-        "label": "1780",
+        "label": "c. 1780 AU",
         "major": true
-      },
-      {
-        "t": 288,
-        "segment": "scar-voyage",
-        "label": "1781 AU",
-        "major": false
       },
       {
         "t": 308,
         "segment": "rail-mutiny",
-        "label": "1780",
+        "label": "c. 1784 AU",
         "major": true
-      },
-      {
-        "t": 388,
-        "segment": "rail-mutiny",
-        "label": "1784 AU",
-        "major": false
       },
       {
         "t": 408,
         "segment": "long-exile",
-        "label": "1784",
+        "label": "c. 1804 AU",
         "major": true
-      },
-      {
-        "t": 488,
-        "segment": "long-exile",
-        "label": "1804 AU",
-        "major": false
       },
       {
         "t": 508,
         "segment": "collective-return",
-        "label": "1804",
+        "label": "Return",
         "major": true
-      },
-      {
-        "t": 588,
-        "segment": "collective-return",
-        "label": "1805 AU",
-        "major": false
       }
     ]
   },
   "eras": [
     {
       "id": "old-crobuzon",
-      "label": "Crobuzon & Suroch",
-      "dates": "1–1545 AU",
+      "label": "Suroch & the Pirate Wars",
+      "dates": "c. 1544–1689",
       "t0": 0,
       "t1": 100,
       "segment": "old-crobuzon",
@@ -159,7 +130,7 @@
     {
       "id": "moth-crisis",
       "label": "Slake-Moth Crisis",
-      "dates": "1779–1780 AU",
+      "dates": "c. 1779 AU",
       "t0": 100,
       "t1": 200,
       "segment": "moth-crisis",
@@ -167,8 +138,8 @@
     },
     {
       "id": "scar-voyage",
-      "label": "Armada & The Scar",
-      "dates": "1780–1781 AU",
+      "label": "Armada & the Scar",
+      "dates": "c. 1780 AU",
       "t0": 200,
       "t1": 300,
       "segment": "scar-voyage",
@@ -177,7 +148,7 @@
     {
       "id": "rail-mutiny",
       "label": "Railroad & Mutiny",
-      "dates": "1780–1784 AU",
+      "dates": "c. 1784 AU",
       "t0": 300,
       "t1": 400,
       "segment": "rail-mutiny",
@@ -185,8 +156,8 @@
     },
     {
       "id": "long-exile",
-      "label": "Iron Council Exile",
-      "dates": "1784–1804 AU",
+      "label": "Exile & Pursuit",
+      "dates": "c. 1804 AU",
       "t0": 400,
       "t1": 500,
       "segment": "long-exile",
@@ -195,7 +166,7 @@
     {
       "id": "collective-return",
       "label": "Collective & Return",
-      "dates": "1804–1805 AU",
+      "dates": "Return",
       "t0": 500,
       "t1": 600,
       "segment": "collective-return",
@@ -235,530 +206,1003 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Pirate Wars & Suroch Rivalry",
-      "track": "new-crobuzon",
-      "t0": 15,
-      "t1": 85,
-      "kind": "war",
+      "label": "The slake-moth hunt",
+      "track": "weird-forces",
+      "t0": 131,
+      "t1": 180,
+      "kind": "quest",
       "books": [
         "Perdido Street Station"
       ],
-      "note": "c. 1200–1545 AU — Centuries of naval and thaumaturgic conflict between New Crobuzon and Suroch ending in Torque devastation.",
-      "t0Range": [
-        5,
-        15
-      ],
-      "t1Range": [
-        85,
-        95
-      ]
+      "note": "The trap at the station leaves one last moth to follow."
     },
     {
       "id": "sp-2",
-      "label": "Slake-Moth Terror in the City",
-      "track": "new-crobuzon",
-      "t0": 125,
-      "t1": 185,
-      "kind": "war",
-      "books": [
-        "Perdido Street Station"
-      ],
-      "note": "1779–1780 AU — Five escaped psychivorous moths prey on New Crobuzon's dreaming minds until Isaac's Crisis Engine lures them to Perdido Street Station."
-    },
-    {
-      "id": "sp-3",
-      "label": "Armada's Great Tow to The Scar",
+      "label": "The tow",
       "track": "swollen-ocean",
-      "t0": 255,
-      "t1": 288,
+      "t0": 246,
+      "t1": 283,
       "kind": "voyage",
       "books": [
         "The Scar"
       ],
-      "note": "1781 AU — Powered by the summoned Avanc, the floating pirate metropolis sails west toward the reality-warping oceanic rift until mutiny halts it."
+      "note": "The city’s voyage continues until its people reject the Lovers’ plan."
     },
     {
-      "id": "sp-4",
-      "label": "Perpetual Train in Wilderness",
+      "id": "sp-3",
+      "label": "The moving Council",
       "track": "rohagi-frontier",
-      "t0": 372,
-      "t1": 578,
+      "t0": 387,
+      "t1": 565,
       "kind": "exile",
       "books": [
         "Iron Council"
       ],
-      "note": "1784–1805 AU — For twenty years the liberated Iron Council lays track ahead and tears it up behind across Rohagi's badlands before turning homeward."
+      "note": "The train keeps moving during Judah’s years away from it."
     },
     {
-      "id": "sp-5",
-      "label": "New Crobuzon–Tesh War",
-      "track": "new-crobuzon",
-      "t0": 435,
-      "t1": 592,
-      "kind": "war",
+      "id": "sp-4",
+      "label": "Suspended train",
+      "track": "weird-forces",
+      "t0": 565,
+      "t1": 593,
+      "kind": "dilation",
       "books": [
         "Iron Council"
       ],
-      "note": "c. 1795–1805 AU — Grinding imperial conflict over the Firewater Straits that triggers martial law, wartime austerity, and revolutionary sedition.",
-      "t0Range": [
-        425,
-        435
-      ],
-      "t1Range": [
-        592,
-        600
-      ]
+      "note": "The visible interval ends with the book. The train is still suspended."
     }
   ],
   "events": [
     {
-      "id": "bl-founding",
-      "name": "Founding of Old Crobuzon",
-      "t": 14,
-      "segment": "old-crobuzon",
-      "date": "1 AU",
+      "id": "bl-suroch",
+      "name": "Suroch struck by Torque",
+      "t": 22,
+      "date": "c. 1544 AU",
       "era": "old-crobuzon",
       "track": "new-crobuzon",
-      "kind": "birth",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Perdido Street Station"
       ],
-      "note": "First settlement near Iron Bay inaugurates the Anno Urbis civic reckoning; survivors later move inland to found New Crobuzon at the confluence of the Tar and Canker."
+      "note": "New Crobuzon devastates Suroch. The subsequent attack on the ruins belongs to a different year in the reconstructed chronology.",
+      "locator": "Perdido Street Station · Historical context · Pirate Wars",
+      "refs": [
+        0,
+        15
+      ],
+      "segment": "old-crobuzon",
+      "certainty": "inferred"
     },
     {
-      "id": "bl-suroch",
-      "name": "Torque Bombing of Suroch",
-      "t": 82,
-      "segment": "old-crobuzon",
-      "date": "1545 AU",
+      "id": "bl-colour",
+      "name": "The attempted cover-up",
+      "t": 47,
+      "date": "c. 1545 AU",
       "era": "old-crobuzon",
-      "track": "weird-forces",
-      "kind": "apocalypse",
-      "major": true,
+      "track": "new-crobuzon",
+      "kind": "milestone",
       "books": [
         "Perdido Street Station"
       ],
-      "note": "Ending the Pirate Wars, New Crobuzon unleashes Torque and Colourbombs upon Suroch behind the Bezhek Mountains, creating a permanently mutated wasteland."
+      "note": "The later colourbomb attack is an attempt to conceal evidence of the earlier devastation.",
+      "locator": "Perdido Street Station · Historical context · Suroch’s ruins",
+      "refs": [
+        0
+      ],
+      "segment": "old-crobuzon",
+      "certainty": "inferred"
+    },
+    {
+      "id": "bl-report",
+      "name": "Images of Suroch circulate",
+      "t": 80,
+      "date": "c. 1689 AU",
+      "era": "old-crobuzon",
+      "track": "new-crobuzon",
+      "kind": "revelation",
+      "books": [
+        "Perdido Street Station"
+      ],
+      "note": "The public sees images of the devastation long after the fighting ends.",
+      "locator": "Perdido Street Station · Historical context · Sacramundi report",
+      "refs": [
+        0
+      ],
+      "segment": "old-crobuzon",
+      "certainty": "inferred"
     },
     {
       "id": "bl-yagharek",
-      "name": "Yagharek Reaches New Crobuzon",
-      "t": 112,
-      "segment": "moth-crisis",
-      "date": "Summer 1779 AU",
+      "name": "Yagharek asks for flight",
+      "t": 107,
+      "date": "c. 1779 AU",
       "era": "moth-crisis",
       "track": "new-crobuzon",
       "kind": "milestone",
-      "major": true,
       "books": [
         "Perdido Street Station"
       ],
-      "note": "Exiled from Cymek Roosts after losing his wings for choice-theft, Yagharek hires rogue scientist Isaac to restore his flight, triggering Isaac's crisis-energy research."
+      "note": "A wingless garuda wants Isaac to restore his ability to fly.",
+      "locator": "Perdido Street Station · Isaac’s laboratory · the commission",
+      "refs": [
+        1,
+        9
+      ],
+      "segment": "moth-crisis",
+      "major": true,
+      "certainty": "inferred"
+    },
+    {
+      "id": "bl-commission",
+      "name": "Lin begins a portrait",
+      "t": 115,
+      "date": "Alongside Isaac’s research",
+      "era": "moth-crisis",
+      "track": "new-crobuzon",
+      "kind": "milestone",
+      "books": [
+        "Perdido Street Station"
+      ],
+      "note": "While Isaac works on flight, Lin takes on a sculpture for the crime boss.",
+      "locator": "Perdido Street Station · Lin’s commission · Mr Motley",
+      "refs": [
+        1
+      ],
+      "segment": "moth-crisis",
+      "certainty": "inferred"
+    },
+    {
+      "id": "bl-larva",
+      "name": "A taste for dreamshit",
+      "t": 123,
+      "date": "During the experiments",
+      "era": "moth-crisis",
+      "track": "weird-forces",
+      "kind": "discovery",
+      "books": [
+        "Perdido Street Station"
+      ],
+      "note": "A specimen collected for Isaac’s research survives on the drug and begins to pupate.",
+      "locator": "Perdido Street Station · The stolen caterpillar",
+      "refs": [
+        1
+      ],
+      "segment": "moth-crisis"
     },
     {
       "id": "bl-moth-escape",
-      "name": "Slake-Moths Break Free",
-      "t": 130,
-      "segment": "moth-crisis",
-      "date": "1779 AU",
+      "name": "The moth escapes",
+      "t": 131,
+      "date": "After pupation",
       "era": "moth-crisis",
       "track": "weird-forces",
-      "kind": "apocalypse",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Perdido Street Station"
       ],
-      "note": "A stolen dreamshit grub matures inside Isaac's Brock Marsh lab and frees four siblings from Mayor Rudgutter's covert militia vaults, unleashing mind-draining terror."
+      "note": "The adult escapes and releases more slake-moths held by Motley.",
+      "locator": "Perdido Street Station · The laboratory · emergence",
+      "refs": [
+        1
+      ],
+      "segment": "moth-crisis",
+      "major": true
     },
     {
       "id": "bl-lin-captured",
-      "name": "Mr. Motley Captures Lin",
-      "t": 148,
-      "segment": "moth-crisis",
-      "date": "1779 AU",
+      "name": "Motley holds Lin",
+      "t": 140,
+      "date": "During the crisis",
       "era": "moth-crisis",
       "track": "new-crobuzon",
-      "kind": "divergence",
+      "kind": "milestone",
       "books": [
         "Perdido Street Station"
       ],
-      "note": "To compel Isaac's cooperation and protect his dreamshit trade, the Remade crimelord Mr. Motley abducts Lin during her sculpture commission, leaving her broken by a moth."
+      "note": "Lin’s connection with Isaac puts her in danger. The later attack on her mind happens after the station trap.",
+      "locator": "Perdido Street Station · Motley’s suspicion",
+      "refs": [
+        1
+      ],
+      "segment": "moth-crisis"
     },
     {
       "id": "bl-weaver-pact",
-      "name": "Weaver & Construct Council",
-      "t": 164,
-      "segment": "moth-crisis",
-      "date": "Late 1779 AU",
+      "name": "The Weaver intervenes",
+      "t": 149,
+      "date": "During the hunt",
       "era": "moth-crisis",
       "track": "weird-forces",
-      "kind": "revelation",
+      "kind": "milestone",
       "books": [
         "Perdido Street Station"
       ],
-      "note": "Caught between Mayor Rudgutter's militia, the emergent AI Construct Council in the dump, and a reality-snipping multidimensional Weaver, Isaac designs a crisis-energy trap."
+      "note": "The government seeks help against the moths. The Weaver chooses to help Isaac.",
+      "locator": "Perdido Street Station · The government seeks aid",
+      "refs": [
+        1
+      ],
+      "segment": "moth-crisis"
+    },
+    {
+      "id": "bl-council",
+      "name": "The Construct Council",
+      "t": 158,
+      "date": "Before the final trap",
+      "era": "moth-crisis",
+      "track": "weird-forces",
+      "kind": "milestone",
+      "books": [
+        "Perdido Street Station"
+      ],
+      "note": "With the sentient machine’s help the hunters kill a moth. They also destroy the eggs.",
+      "locator": "Perdido Street Station · The first kill",
+      "refs": [
+        1
+      ],
+      "segment": "moth-crisis"
     },
     {
       "id": "bl-crisis-engine",
-      "name": "Crisis Engine at Perdido St.",
-      "t": 180,
-      "segment": "moth-crisis",
-      "date": "Early 1780 AU",
+      "name": "The station trap",
+      "t": 169,
+      "date": "At Perdido Street Station",
       "era": "moth-crisis",
       "track": "new-crobuzon",
-      "kind": "battle",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Perdido Street Station"
       ],
-      "note": "Isaac, Yagharek, Derkhan Blueday, and the Weaver lure the slake-moths to the city's central rail hub and shatter them with the Crisis Engine, becoming state fugitives."
+      "note": "Isaac’s trap catches most of the surviving moths. One escapes to Motley’s premises.",
+      "locator": "Perdido Street Station · The crisis engine",
+      "refs": [
+        1,
+        9
+      ],
+      "segment": "moth-crisis",
+      "major": true
+    },
+    {
+      "id": "bl-lin-rescued",
+      "name": "The last moth",
+      "t": 180,
+      "date": "After the trap",
+      "era": "moth-crisis",
+      "track": "new-crobuzon",
+      "kind": "milestone",
+      "books": [
+        "Perdido Street Station"
+      ],
+      "note": "The Weaver carries Isaac to Lin. The surviving moth damages her mind before Motley’s men kill it.",
+      "locator": "Perdido Street Station · The warehouse",
+      "refs": [
+        1
+      ],
+      "segment": "moth-crisis"
     },
     {
       "id": "bl-yag-verdict",
-      "name": "Isaac Refuses Yagharek",
-      "t": 192,
-      "segment": "moth-crisis",
-      "date": "1780 AU",
+      "name": "Isaac refuses Yagharek",
+      "t": 191,
+      "date": "Before leaving the city",
       "era": "moth-crisis",
       "track": "new-crobuzon",
-      "kind": "divergence",
+      "kind": "revelation",
       "books": [
         "Perdido Street Station"
       ],
-      "note": "Learning from Garuda exiles that Yagharek was punished for raping a mate, Isaac abandons him; Yagharek plucks his remaining feathers to walk New Crobuzon as a man."
+      "note": "Isaac learns that Yagharek was punished for rape. He refuses the commission and leaves the garuda behind.",
+      "locator": "Perdido Street Station · The garuda’s testimony",
+      "refs": [
+        1
+      ],
+      "segment": "moth-crisis"
     },
     {
       "id": "bl-terpsichoria",
-      "name": "Bellis Flees on Terpsichoria",
-      "t": 210,
-      "segment": "scar-voyage",
-      "date": "Spring 1780 AU",
+      "name": "Bellis takes passage",
+      "t": 205,
+      "date": "c. 1780 AU",
       "era": "scar-voyage",
       "track": "swollen-ocean",
       "kind": "milestone",
-      "major": true,
       "books": [
         "The Scar"
       ],
-      "note": "Fearful of Rudgutter's post-crisis purge of Isaac's associates, linguist Bellis Coldwine sails toward Nova Esperium alongside Remade convict Tanner Sack and spy Silas Fennec."
+      "note": "Bellis Coldwine’s ties to Isaac make the city unsafe. She takes passage as a translator.",
+      "locator": "The Scar · Terpsichoria · the outward voyage",
+      "refs": [
+        0,
+        2,
+        10
+      ],
+      "segment": "scar-voyage",
+      "major": true,
+      "certainty": "inferred"
     },
     {
       "id": "bl-armada-capture",
-      "name": "Armada Captures the Vessel",
-      "t": 225,
-      "segment": "scar-voyage",
-      "date": "1780 AU",
+      "name": "Capture by Armada",
+      "t": 213,
+      "date": "On the outward voyage",
       "era": "scar-voyage",
       "track": "swollen-ocean",
       "kind": "milestone",
-      "major": true,
       "books": [
         "The Scar"
       ],
-      "note": "Press-ganged into the lashed-ship pirate metropolis of Armada, Bellis becomes a librarian under the Lovers and Uther Doul while Tanner wins freedom and amphibious surgery."
+      "note": "The captives join the floating city. Tanner Sack sees opportunity where Bellis sees imprisonment.",
+      "locator": "The Scar · Boarding the ship",
+      "refs": [
+        2,
+        10
+      ],
+      "segment": "scar-voyage"
+    },
+    {
+      "id": "bl-library",
+      "name": "Shekel finds a book",
+      "t": 221,
+      "date": "On Armada",
+      "era": "scar-voyage",
+      "track": "swollen-ocean",
+      "kind": "discovery",
+      "books": [
+        "The Scar"
+      ],
+      "note": "Shekel’s reading lessons lead to a book by Krüach Aum. Bellis can translate it.",
+      "locator": "The Scar · Grand Gears Library",
+      "refs": [
+        2,
+        6
+      ],
+      "segment": "scar-voyage"
     },
     {
       "id": "bl-anophelii",
-      "name": "Expedition to Find Krüach Aum",
-      "t": 242,
-      "segment": "scar-voyage",
-      "date": "1780 AU",
+      "name": "Expedition to find Krüach Aum",
+      "t": 230,
+      "date": "After the book is lost",
       "era": "scar-voyage",
       "track": "swollen-ocean",
       "kind": "milestone",
       "books": [
         "The Scar"
       ],
-      "note": "On Armada, Bellis translates a book by Krüach Aum and discovers the plan to raise an avanc. She interprets for the expedition that brings the Anophelii scholar back from his island.",
+      "note": "The Lovers seek the Anophelius who wrote the book. He joins them on the island and travels back to Armada.",
+      "locator": "The Scar · Anophelii island · the scholar",
       "refs": [
+        2,
         6,
         7,
         8
-      ]
+      ],
+      "segment": "scar-voyage",
+      "major": true
     },
     {
-      "id": "bl-grindylow",
-      "name": "Silas Sparks Grindylow War",
-      "t": 256,
-      "segment": "scar-voyage",
-      "date": "Late 1780 AU",
+      "id": "bl-message",
+      "name": "Bellis sends a warning",
+      "t": 238,
+      "date": "During the expedition",
       "era": "scar-voyage",
       "track": "swollen-ocean",
-      "kind": "battle",
+      "kind": "milestone",
       "books": [
         "The Scar"
       ],
-      "note": "Bellis unwittingly smuggles Silas's warning home, luring both a New Crobuzon naval squadron and the savage Gengris Grindylow into battle against Armada's floating ridings."
+      "note": "Silas Fennec claims an invasion threatens New Crobuzon. Bellis uses the landing to get word out.",
+      "locator": "The Scar · The message home",
+      "refs": [
+        2
+      ],
+      "segment": "scar-voyage"
     },
     {
       "id": "bl-avanc",
-      "name": "Summoning of the Avanc",
-      "t": 270,
-      "segment": "scar-voyage",
-      "date": "Early 1781 AU",
+      "name": "Summoning the avanc",
+      "t": 246,
+      "date": "After Aum joins Armada",
       "era": "scar-voyage",
       "track": "weird-forces",
-      "kind": "revelation",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "The Scar"
       ],
-      "note": "With Krüach Aum’s help, Armada raises an avanc to tow the floating city towards the Scar.",
+      "note": "Aum’s knowledge lets the Lovers harness the creature to haul the city toward the Scar.",
+      "locator": "The Scar · The summoning and harness",
       "refs": [
+        2,
         6,
         7,
         8
-      ]
+      ],
+      "segment": "scar-voyage",
+      "major": true
+    },
+    {
+      "id": "bl-grindylow",
+      "name": "Two pursuers reach Armada",
+      "t": 255,
+      "date": "During the tow",
+      "era": "scar-voyage",
+      "track": "swollen-ocean",
+      "kind": "milestone",
+      "books": [
+        "The Scar"
+      ],
+      "note": "New Crobuzon’s navy attacks. The grindylow have their own reasons to pursue Fennec.",
+      "locator": "The Scar · The navy and the grindylow",
+      "refs": [
+        2
+      ],
+      "segment": "scar-voyage"
+    },
+    {
+      "id": "bl-missing",
+      "name": "Hedrigall disappears",
+      "t": 263,
+      "date": "Hidden Ocean",
+      "era": "scar-voyage",
+      "track": "swollen-ocean",
+      "kind": "milestone",
+      "books": [
+        "The Scar"
+      ],
+      "note": "The lookout and his airship vanish before a survivor is picked up.",
+      "locator": "The Scar · The missing airship",
+      "refs": [
+        13,
+        14
+      ],
+      "segment": "scar-voyage"
+    },
+    {
+      "id": "bl-alternative",
+      "name": "An Armada destroyed",
+      "t": 269,
+      "date": "Hedrigall’s account only",
+      "era": "scar-voyage",
+      "track": "weird-forces",
+      "kind": "paradox",
+      "books": [
+        "The Scar"
+      ],
+      "note": "Hedrigall says the city went over the edge. A survivor from another possibility and a staged warning are competing readings.",
+      "locator": "The Scar · The castaway’s testimony",
+      "refs": [
+        2,
+        13,
+        14
+      ],
+      "segment": "scar-voyage",
+      "major": true,
+      "certainty": "disputed"
+    },
+    {
+      "id": "bl-survivor",
+      "name": "A castaway is heard",
+      "t": 275,
+      "date": "After the disappearance",
+      "era": "scar-voyage",
+      "track": "swollen-ocean",
+      "kind": "revelation",
+      "books": [
+        "The Scar"
+      ],
+      "note": "The recovered man tells the Lovers he survived the destruction of an Armada. His listeners are still afloat.",
+      "locator": "The Scar · The wreck of the Arrogance",
+      "refs": [
+        2,
+        13,
+        14
+      ],
+      "segment": "scar-voyage"
     },
     {
       "id": "bl-scar-mutiny",
-      "name": "Armada Mutiny Halts Tow",
-      "t": 284,
-      "segment": "scar-voyage",
-      "date": "1781 AU",
+      "name": "Armada turns back",
+      "t": 283,
+      "date": "After the testimony spreads",
       "era": "scar-voyage",
       "track": "swollen-ocean",
-      "kind": "battle",
-      "major": true,
-      "books": [
-        "The Scar"
-      ],
-      "note": "Warned by scout Hedrigall's glimpse of shattered probability worlds, Bellis poisons the Avanc's control chain and Brucolac's mutiny forces Armada to turn back from The Scar."
-    },
-    {
-      "id": "bl-bellis-home",
-      "name": "Bellis Returns to Crobuzon",
-      "t": 294,
-      "segment": "scar-voyage",
-      "date": "Late 1781 AU",
-      "era": "scar-voyage",
-      "track": "new-crobuzon",
       "kind": "milestone",
       "books": [
         "The Scar"
       ],
-      "note": "Having realized Uther Doul subtly orchestrated her sabotage to save Armada, Bellis returns to New Crobuzon changed, carrying a bitter knowledge of power and empire."
+      "note": "The attempt to keep the story quiet fails. The city abandons the approach to the Scar.",
+      "locator": "The Scar · The mutiny",
+      "refs": [
+        2,
+        13,
+        14
+      ],
+      "segment": "scar-voyage",
+      "major": true
+    },
+    {
+      "id": "bl-letter",
+      "name": "Bellis’s final letter",
+      "t": 293,
+      "date": "After the turn",
+      "era": "scar-voyage",
+      "track": "swollen-ocean",
+      "kind": "milestone",
+      "books": [
+        "The Scar"
+      ],
+      "note": "Bellis reconsiders Doul’s use of her. The letter leaves his control of events unresolved and gives no scene of Bellis reaching home.",
+      "locator": "The Scar · Closing letter home",
+      "refs": [
+        2,
+        13
+      ],
+      "segment": "scar-voyage"
     },
     {
       "id": "bl-stiltspear",
-      "name": "Judah Learns Stiltspear Art",
-      "t": 320,
-      "segment": "rail-mutiny",
-      "date": "c. 1780 AU",
+      "name": "Judah lives with the stiltspear",
+      "t": 316,
+      "date": "About twenty years earlier",
       "era": "rail-mutiny",
       "track": "rohagi-frontier",
-      "kind": "discovery",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Iron Council"
       ],
-      "note": "Scouting ahead for the Transcontinental Railroad Trust, Judah Low dwells with the marsh-dwelling Stiltspear and masters golem-crafting before TRT militia wipe them out."
+      "note": "A scout for the railway, Judah learns about golems from people living in the way of the tracks.",
+      "locator": "Iron Council · Railway flashback · surveying the swamp",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "rail-mutiny",
+      "certainty": "inferred"
+    },
+    {
+      "id": "bl-tracks",
+      "name": "The railway reaches the swamp",
+      "t": 340,
+      "date": "During construction",
+      "era": "rail-mutiny",
+      "track": "rohagi-frontier",
+      "kind": "milestone",
+      "books": [
+        "Iron Council"
+      ],
+      "note": "Judah cannot save the settlement and joins the mobile railway workforce.",
+      "locator": "Iron Council · Railway flashback · the advance",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "rail-mutiny"
     },
     {
       "id": "bl-trt-mutiny",
-      "name": "Railroad Strike & Mutiny",
+      "name": "The railway revolt",
       "t": 362,
-      "segment": "rail-mutiny",
       "date": "c. 1784 AU",
       "era": "rail-mutiny",
       "track": "rohagi-frontier",
-      "kind": "battle",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Iron Council"
       ],
-      "note": "After TRT overseers brutalize Remade track-layers and camp followers beyond the Cacotopic Stain, Ann-Hari and Uzman lead an armed strike that seizes the train and executes bosses."
+      "note": "Strikers, sex workers and Remade prisoners unite. Ann-Hari, Uzman and Judah help drive out the overseers.",
+      "locator": "Iron Council · Railway flashback · the halted train",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "rail-mutiny",
+      "major": true,
+      "certainty": "inferred"
     },
     {
       "id": "bl-perpetual-train",
-      "name": "Perpetual Train Goes Free",
-      "t": 386,
-      "segment": "rail-mutiny",
-      "date": "1784 AU",
+      "name": "A perpetual train",
+      "t": 387,
+      "date": "After the revolt",
       "era": "rail-mutiny",
       "track": "rohagi-frontier",
-      "kind": "birth",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Iron Council"
       ],
-      "note": "Declaring themselves the Iron Council, the rebels lift rails from behind and lay them ahead, vanishing into Rohagi's Torque-twisted frontier as a living socialist myth."
+      "note": "The new collective lifts track from behind the train and lays it ahead, choosing its own direction.",
+      "locator": "Iron Council · Railway flashback · laying the track again",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "rail-mutiny"
+    },
+    {
+      "id": "bl-study",
+      "name": "Judah returns to the city",
+      "t": 411,
+      "date": "Years later",
+      "era": "long-exile",
+      "track": "new-crobuzon",
+      "kind": "milestone",
+      "books": [
+        "Iron Council"
+      ],
+      "note": "Back in New Crobuzon Judah develops his skill at making golems and spreads news of the Council.",
+      "locator": "Iron Council · Judah’s studies",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "long-exile"
     },
     {
       "id": "bl-tesh-war",
-      "name": "War Against Tesh Escalates",
-      "t": 445,
-      "segment": "long-exile",
-      "date": "c. 1795–1804 AU",
+      "name": "War with Tesh",
+      "t": 433,
+      "date": "Already under way",
       "era": "long-exile",
       "track": "new-crobuzon",
-      "kind": "battle",
+      "kind": "milestone",
       "books": [
         "Iron Council"
       ],
-      "note": "A brutal naval and thaumaturgic war against southern rival Tesh drains New Crobuzon, fueling underground radical cells like Ori's faction and Toro's masked insurgents."
+      "note": "The war is in progress when Cutter’s story opens. Its start is not fixed here.",
+      "locator": "Iron Council · The city at war",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "long-exile",
+      "certainty": "inferred"
     },
     {
       "id": "bl-cutter-quest",
-      "name": "Cutter Tracks Iron Council",
-      "t": 484,
-      "segment": "long-exile",
-      "date": "1804 AU",
+      "name": "Cutter follows Judah",
+      "t": 455,
+      "date": "c. 1804 AU",
       "era": "long-exile",
       "track": "rohagi-frontier",
       "kind": "milestone",
-      "major": true,
       "books": [
         "Iron Council"
       ],
-      "note": "Learning that Militia armies are marching to erase the Iron Council, Judah's lover Cutter leads a desperate rebel party across Myrshock and the Stain to deliver warning."
+      "note": "News of militia pursuit draws Judah back toward the train. Cutter leads a group after him.",
+      "locator": "Iron Council · Opening pursuit",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "long-exile",
+      "major": true,
+      "certainty": "inferred"
     },
     {
       "id": "bl-toro-plot",
-      "name": "Toro Assassination Plot",
-      "t": 522,
-      "segment": "collective-return",
-      "date": "Late 1804 AU",
-      "era": "collective-return",
+      "name": "Ori joins Toro",
+      "t": 475,
+      "date": "Meanwhile in the city",
+      "era": "long-exile",
       "track": "new-crobuzon",
-      "kind": "battle",
+      "kind": "milestone",
       "books": [
         "Iron Council"
       ],
-      "note": "Disillusioned with pamphlet politics, young radical Ori joins bull-masked guerrilla Toro to strike at Parliament while mysterious beggar Spiral Jacobs threads the city."
+      "note": "Ori joins a group targeting Mayor Eliza Stem-Fulcher. Toro’s grievance turns out to be personal.",
+      "locator": "Iron Council · Spiral Jacobs’s introduction",
+      "refs": [
+        3,
+        12
+      ],
+      "segment": "long-exile",
+      "certainty": "inferred"
+    },
+    {
+      "id": "bl-return",
+      "name": "The Council votes to return",
+      "t": 493,
+      "date": "During the city struggle",
+      "era": "long-exile",
+      "track": "rohagi-frontier",
+      "kind": "milestone",
+      "books": [
+        "Iron Council"
+      ],
+      "note": "The Council chooses confrontation. Judah and Cutter go ahead to bring news to New Crobuzon.",
+      "locator": "Iron Council · The train turns homeward",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "long-exile",
+      "certainty": "inferred"
     },
     {
       "id": "bl-collective",
-      "name": "The Collective Seizes Streets",
-      "t": 548,
-      "segment": "collective-return",
-      "date": "Early 1805 AU",
+      "name": "The Collective rises",
+      "t": 511,
+      "date": "Overlapping Toro’s campaign",
       "era": "collective-return",
       "track": "new-crobuzon",
-      "kind": "battle",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Iron Council"
       ],
-      "note": "Barricades rise across New Crobuzon as the Collective challenges Parliament, holding the neighborhoods while hoping the legendary Iron Council train will arrive to liberate them."
+      "note": "A coalition challenges Parliament. The uprising lasts only days.",
+      "locator": "Iron Council · Street fighting",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "collective-return",
+      "certainty": "inferred"
+    },
+    {
+      "id": "bl-mayor",
+      "name": "The mayor assassinated",
+      "t": 527,
+      "date": "During the unrest",
+      "era": "collective-return",
+      "track": "new-crobuzon",
+      "kind": "death",
+      "books": [
+        "Iron Council"
+      ],
+      "note": "Toro reaches the mayor with Ori and kills her.",
+      "locator": "Iron Council · Toro and Ori find Stem-Fulcher",
+      "refs": [
+        3,
+        12
+      ],
+      "segment": "collective-return",
+      "certainty": "inferred"
     },
     {
       "id": "bl-spiral-jacobs",
-      "name": "Spiral Jacobs Hecatomb Rite",
-      "t": 568,
-      "segment": "collective-return",
-      "date": "1805 AU",
+      "name": "The two searches converge",
+      "t": 545,
+      "date": "After the uprising",
       "era": "collective-return",
       "track": "weird-forces",
-      "kind": "revelation",
+      "kind": "convergence",
       "books": [
         "Iron Council"
       ],
-      "note": "Toro's assassination scheme turns out to be a decoy for Teshian agent Spiral Jacobs, who triggers an apocalyptic city-killing spell only halted by Ori and Judah's intervention."
+      "note": "Cutter, Judah and Ori confront the agent of Tesh. Qurabin takes Jacobs away and Ori dies.",
+      "locator": "Iron Council · Qurabin’s intervention",
+      "refs": [
+        3
+      ],
+      "segment": "collective-return",
+      "major": true
     },
     {
       "id": "bl-time-golem",
-      "name": "Judah Raises the Time Golem",
-      "t": 590,
-      "segment": "collective-return",
-      "date": "1805 AU",
+      "name": "The time golem",
+      "t": 565,
+      "date": "On the approach to the city",
       "era": "collective-return",
       "track": "weird-forces",
       "kind": "paradox",
-      "major": true,
       "books": [
         "Iron Council"
       ],
-      "note": "As the Collective falls and Militia cannon line up to slaughter the returning train, Judah conjures a Time Golem that locks the Iron Council mid-charge—a timeless promise of revolution—before Ann-Hari shoots him."
+      "note": "Judah arrests the train’s time before the expected confrontation. Outside the golem events continue.",
+      "locator": "Iron Council · The train and the waiting militia",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "collective-return",
+      "major": true
+    },
+    {
+      "id": "bl-ann-hari",
+      "name": "Ann-Hari kills Judah",
+      "t": 579,
+      "date": "Minutes later",
+      "era": "collective-return",
+      "track": "rohagi-frontier",
+      "kind": "death",
+      "books": [
+        "Iron Council"
+      ],
+      "note": "Ann-Hari kills Judah for taking the choice away from the Council. His death does not release the train.",
+      "locator": "Iron Council · After the intervention",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "collective-return"
+    },
+    {
+      "id": "bl-monument",
+      "name": "An unfinished arrival",
+      "t": 593,
+      "date": "At the close",
+      "era": "collective-return",
+      "track": "weird-forces",
+      "kind": "milestone",
+      "books": [
+        "Iron Council"
+      ],
+      "note": "The train remains poised at the city’s edge. The ending supplies no date for the golem to fail.",
+      "locator": "Iron Council · Closing view of the train",
+      "refs": [
+        3,
+        11
+      ],
+      "segment": "collective-return"
     }
   ],
   "links": [
     {
-      "from": "bl-suroch",
+      "from": "bl-larva",
       "to": "bl-moth-escape",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Torque legacy",
-      "shortLabel": "Torque legacy",
+      "label": "Emergence",
+      "shortLabel": "Emergence",
       "books": [
         "Perdido Street Station"
       ],
-      "note": "New Crobuzon's willingness to weaponize weird biology and Torque traces back to Suroch's destruction."
+      "note": "The feeding experiment brings the moth to maturity.",
+      "locator": "Perdido Street Station · The laboratory · emergence",
+      "refs": [
+        1
+      ]
     },
     {
       "from": "bl-crisis-engine",
+      "to": "bl-lin-rescued",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "One escapes",
+      "shortLabel": "One escapes",
+      "books": [
+        "Perdido Street Station"
+      ],
+      "note": "The last moth leads the hunters back to Motley.",
+      "locator": "Perdido Street Station · The warehouse",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "from": "bl-moth-escape",
       "to": "bl-terpsichoria",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Purge drives exile",
-      "shortLabel": "Purge drives exile",
+      "label": "Isaac’s circle",
+      "shortLabel": "Isaac’s circle",
       "books": [
         "Perdido Street Station",
         "The Scar"
       ],
-      "note": "Rudgutter's crackdown on Isaac's circle forces Bellis Coldwine onto the Terpsichoria."
+      "note": "Bellis flees the consequences of Isaac’s experiment.",
+      "locator": "The Scar · Terpsichoria · the outward voyage",
+      "refs": [
+        10
+      ]
     },
     {
       "from": "bl-anophelii",
       "to": "bl-avanc",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Ghosthead texts",
-      "shortLabel": "Ghosthead texts",
+      "label": "Aum’s expertise",
+      "shortLabel": "Aum’s expertise",
       "books": [
         "The Scar"
       ],
-      "note": "Bellis translates Aum’s work and the expedition brings him to Armada to help raise the avanc."
+      "note": "The expedition supplies the knowledge the Lovers need.",
+      "locator": "The Scar · The summoning and harness",
+      "refs": [
+        2,
+        6,
+        8
+      ]
     },
     {
-      "from": "bl-armada-capture",
-      "to": "bl-stiltspear",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Same year 1780 AU",
-      "shortLabel": "Same year 1780 AU",
+      "from": "bl-missing",
+      "to": "bl-alternative",
+      "kind": "divergence",
+      "certainty": "disputed",
+      "label": "Another Armada?",
+      "shortLabel": "Another Armada?",
       "books": [
-        "The Scar",
-        "Iron Council"
+        "The Scar"
       ],
-      "note": "While Bellis is captive on Armada, Judah Low scouts the southwestern frontier for the TRT."
+      "note": "The destruction belongs to one possible reading of the testimony.",
+      "locator": "The Scar · The castaway’s testimony",
+      "refs": [
+        2,
+        13,
+        14
+      ]
     },
     {
-      "from": "bl-perpetual-train",
-      "to": "bl-cutter-quest",
+      "from": "bl-alternative",
+      "to": "bl-survivor",
+      "kind": "convergence",
+      "certainty": "disputed",
+      "label": "Reported survival",
+      "shortLabel": "Reported survival",
+      "books": [
+        "The Scar"
+      ],
+      "note": "Only the testimony crosses between the two accounts. Hedrigall’s origin remains uncertain.",
+      "locator": "The Scar · The wreck of the Arrogance",
+      "refs": [
+        13,
+        14
+      ]
+    },
+    {
+      "from": "bl-survivor",
+      "to": "bl-scar-mutiny",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "20 yrs on rails",
-      "shortLabel": "20 yrs on rails",
+      "label": "The story spreads",
+      "shortLabel": "The story spreads",
       "books": [
-        "Iron Council"
+        "The Scar"
       ],
-      "note": "Two decades of fugitive rail-laying transform the Iron Council into New Crobuzon's mythic hope."
+      "note": "The warning changes the city’s course.",
+      "locator": "The Scar · The mutiny",
+      "refs": [
+        2,
+        13
+      ]
     },
     {
       "from": "bl-cutter-quest",
-      "to": "bl-time-golem",
-      "kind": "convergence",
+      "to": "bl-stiltspear",
+      "kind": "retrograde",
       "certainty": "canonical",
-      "label": "Train rides home",
-      "shortLabel": "Train rides home",
+      "label": "Judah’s memories",
+      "shortLabel": "Judah’s memories",
       "books": [
         "Iron Council"
       ],
-      "note": "Cutter's warning draws the Iron Council back across Rohagi straight into the dying days of the Collective."
+      "note": "The long railway flashback interrupts the search.",
+      "locator": "Iron Council · Railway flashback · surveying the swamp",
+      "refs": [
+        3,
+        11
+      ]
     },
     {
-      "from": "bl-collective",
-      "to": "bl-time-golem",
-      "kind": "convergence",
+      "from": "bl-time-golem",
+      "to": "bl-ann-hari",
+      "kind": "causal",
       "certainty": "canonical",
-      "label": "Frozen revolution",
-      "shortLabel": "Frozen revolution",
+      "label": "A choice taken",
+      "shortLabel": "A choice taken",
       "books": [
         "Iron Council"
       ],
-      "note": "With the Collective crushed, Judah preserves the Iron Council in temporal stasis to wait for the city's next rising."
+      "note": "Ann-Hari responds to Judah’s unilateral intervention.",
+      "locator": "Iron Council · After the intervention",
+      "refs": [
+        3,
+        11
+      ]
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "The civic dates are approximate anchors from secondary chronologies. Isaac’s crisis precedes Bellis’s voyage by months. The rail strike belongs to Judah’s long flashback, about twenty years before Cutter’s search.",
+    "uncertainty": "Ori’s city plot and Cutter’s search run in parallel until Spiral Jacobs brings them together. The chart alternates between them without assigning a common day to individual scenes.",
+    "refs": [
+      0,
+      2,
+      3,
+      11,
+      13,
+      15
+    ],
+    "travel": "Follow Hedrigall’s account as a disputed alternative to Armada’s survival. Judah stops the train’s local time while Ann-Hari and the city continue. No release date is given."
+  }
 }

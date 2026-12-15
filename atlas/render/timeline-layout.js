@@ -250,7 +250,11 @@ const AtlasTimelineLayout = ((base) => {
     }
 
     function project(t, segId) {
-      if (segId && byId.has(segId)) return mapInSeg(byId.get(segId), t);
+      // Alternate dates and uncertainty intervals may cross an era boundary.
+      // Prefer the named era for shared endpoints or overlapping calendars.
+      const preferred = byId.get(segId);
+      if (preferred && t >= Math.min(preferred.t0, preferred.t1) && t <= Math.max(preferred.t0, preferred.t1))
+        return mapInSeg(preferred, t);
       for (const seg of segments) {
         const lo = Math.min(seg.t0, seg.t1), hi = Math.max(seg.t0, seg.t1);
         if (t >= lo - 1e-6 && t <= hi + 1e-6) return mapInSeg(seg, t);
@@ -314,6 +318,7 @@ const AtlasTimelineLayout = ((base) => {
     }
 
     function formatTime(mins) {
+      if (clockSpec.format === "letter") return `Letter ${Math.round(mins)}`;
       if (clockSpec.format === "day") return `Day ${Math.round(mins)}`;
       const total = ((Math.round(mins) % 1440) + 1440) % 1440;
       const hh = String(Math.floor(total / 60)).padStart(2, "0");

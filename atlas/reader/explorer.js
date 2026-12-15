@@ -242,7 +242,7 @@
     $("geoNote").hidden = !MR.data.geography.note;
     MR.renderDiagramIndex();
     $("geoLinks").innerHTML = (MR.data.geography.sources || []).map(link).join("");
-    $("geographyNotes").hidden = !MR.data.geography.note && !(MR.data.geography.sources || []).length;
+    $("geographyNotes").hidden = !MR.data.geography.note && !MR.data.geography.chronology && !(MR.data.geography.sources || []).length;
 
     const styles = map.stylesFor(MR.data);
     if (MR.style === undefined || !Object.hasOwn(styles, MR.style)) MR.style = Object.keys(styles)[0];
@@ -418,6 +418,7 @@
     if (myToken !== MR.navToken) return false;
 
     MR.shelfItems = list;
+    MR.indexPeople(list);
     MR.previousName = "";
     MR.activeSeries = "";
 

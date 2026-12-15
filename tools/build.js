@@ -8,6 +8,7 @@ const vm = require("node:vm");
 const { library } = require("./data");
 const { cli } = require("./cli");
 const { esc } = require("../atlas/render/base");
+const { otherNames } = require("../atlas/render/genealogy");
 const { getReliefAsset } = require("../engine/relief");
 const { fontFiles, fontsCSS } = require("../engine/assets");
 
@@ -1008,7 +1009,8 @@ function deduplicateModel(data) {
   };
 }
 
-// Compact v3 search index: { v: 3, t: freqSortedStringTable, r: entityRows, g: groupedVisits }
+// Compact v3 search index: string table, entity rows, grouped visits and optional person aliases.
+// p: [worldIdx, nodeNameIdx, ...otherNameIndices]
 // entityRows: [worldIdx, labelIdx, typeCode, bookIdx?]
 //   typeCode: 0=Map, 1=Collection, 2=Region, 3=Book (bookTitle=label),
 //             4=Traveler (routeName=label), 5=Group (routeName=label), 7=Landmark, 8=Detail
@@ -1028,6 +1030,8 @@ function buildCompactSearch(worlds) {
   };
   const rawR = [];
   const rawG = [];
+  const people = [];
+  const aliasesByRoute = [];
   for (let wi = 0; wi < worlds.length; wi++) {
     const item = worlds[wi];
     rawR.push([wi, intern(item.name), 0]);
@@ -1040,6 +1044,7 @@ function buildCompactSearch(worlds) {
       for (const route of b.routes) {
         const rIdx = intern(route.name);
         rawR.push([wi, rIdx, route.members ? 5 : 4, bIdx]);
+        if (route.aliases?.length) aliasesByRoute.push([wi, bIdx, rIdx, ...route.aliases.map(intern)]);
         const uniqueStops = [...new Set(route.stops)];
         if (uniqueStops.length) {
           const gRow = [wi, bIdx, rIdx];
@@ -1054,7 +1059,11 @@ function buildCompactSearch(worlds) {
     const itemChart = item.geography?.chart || "land";
     const settleType = itemChart === "genealogy" ? 9 : itemChart === "timeline" ? 10 : 7;
     for (const name of Object.keys(item.places.settlements)) {
-      if (!visited.has(name)) rawR.push([wi, intern(name), settleType]);
+      if (settleType >= 9 || !visited.has(name)) rawR.push([wi, intern(name), settleType]);
+    }
+    for (const node of item.geography.nodes || []) {
+      const aliases = otherNames(node);
+      if (aliases.length) people.push([wi, intern(node.name), ...aliases.map(intern)]);
     }
     for (const name of Object.keys(item.places.details || {})) {
       if (!visited.has(name) && !Object.hasOwn(item.places.settlements, name)) {
@@ -1078,7 +1087,9 @@ function buildCompactSearch(worlds) {
     for (let i = 3; i < row.length; i++) out.push(remap[row[i]]);
     return out;
   });
-  return { v: 3, t, r, g };
+  const p = people.map(([wi, ...idx]) => [wi, ...idx.map((i) => remap[i])]);
+  const a = aliasesByRoute.map(([wi, ...idx]) => [wi, ...idx.map((i) => remap[i])]);
+  return { v: 3, t, r, g, ...(p.length ? { p } : {}), ...(a.length ? { a } : {}) };
 }
 
 function buildServiceWorker(cacheHash) {

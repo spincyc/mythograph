@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "Urth Far Future + Whorl Yr ~300 (21d) + Blue/Green",
+  "calendar": "Urth and Ushas · Shipboard time · Blue and Green",
   "sources": [
     "https://en.wikipedia.org/wiki/The_Book_of_the_New_Sun",
     "https://en.wikipedia.org/wiki/The_Urth_of_the_New_Sun",
@@ -14,9 +14,21 @@
     "https://wolfewiki.com/pmwiki/pmwiki.php?n=Main.TheBookOfTheLongSun",
     "https://www.siriusfiction.com/lexicon.html",
     "https://www.propagule.co/musings-motes/babbies-horn-s",
-    "https://fakegeekboy.wordpress.com/2024/03/18/gene-wolfes-solar-cycle-part-3-a-short-sun-coming-full-circle/"
+    "https://fakegeekboy.wordpress.com/2024/03/18/gene-wolfes-solar-cycle-part-3-a-short-sun-coming-full-circle/",
+    "https://en.wikipedia.org/wiki/The_Shadow_of_the_Torturer",
+    "https://en.wikipedia.org/wiki/The_Claw_of_the_Conciliator",
+    "https://www.supersummary.com/sword-citadel/summary/",
+    "https://ultan.org.uk/five-steps-towards-briah/",
+    "https://ultan.org.uk/the-reader-as-augur/",
+    "https://mbc1955.wordpress.com/2018/07/25/a-lycanthrope-in-wolfes-clothing-gene-wolfes-nightside-the-long-sun/",
+    "https://mbc1955.wordpress.com/tag/lake-of-the-long-sun/",
+    "https://mbc1955.wordpress.com/2018/08/01/a-lycanthrope-in-wolfes-clothing-gene-wolfes-calde-of-the-long-sun/",
+    "https://mbc1955.wordpress.com/2018/08/04/a-lycanthrope-in-wolfes-clothing-gene-wolfes-exodus-from-the-long-sun/",
+    "https://mbc1955.wordpress.com/2018/09/05/a-lycanthrope-in-wolfs-clothing-gene-wolfes-return-to-the-whorl/",
+    "https://books.google.com/books/about/Return_to_the_Whorl.html?id=-UXZtQzOmdsC",
+    "https://www.ebsco.com/research-starters/literature-and-writing/book-new-sun-gene-wolfe/"
   ],
-  "note": "The Solar Cycle follows Severian through the past and future of Urth, Silk through the Whorl and Horn across Blue and Green. The Short Sun events follow the order in which they occur, including journeys told in retrospect.",
+  "note": "Each block uses its own chronology. The passages between worlds cross different clocks, and several memories are told by a successor to the person who lived them.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -80,7 +92,7 @@
     ]
   },
   "cycle": {
-    "closedLoop": true,
+    "closedLoop": false,
     "topChannelHeight": 96,
     "bottomChannelHeight": 96
   },
@@ -89,49 +101,49 @@
       {
         "t": 8,
         "segment": "deep-past",
-        "label": "Millennia Pre-Typhon",
+        "label": "Ancient Urth",
         "major": true
       },
       {
         "t": 108,
         "segment": "typhon-reign",
-        "label": "~1,000 Yrs Pre-Sev",
+        "label": "Typhon’s reign",
         "major": true
       },
       {
         "t": 208,
         "segment": "new-sun-exile",
-        "label": "~1 Yr Exile to Crown",
+        "label": "Exile to accession",
         "major": true
       },
       {
         "t": 308,
         "segment": "autarch-yesod",
-        "label": "10 Yrs",
+        "label": "A decade later",
         "major": true
       },
       {
         "t": 408,
         "segment": "flood-ushas",
-        "label": "New Sun Arrival",
+        "label": "The inundation",
         "major": true
       },
       {
         "t": 508,
         "segment": "long-sun-revolt",
-        "label": "Whorl Yr ~300",
+        "label": "Shipboard days",
         "major": true
       },
       {
         "t": 608,
         "segment": "short-sun-worlds",
-        "label": "Exodus +20",
+        "label": "Horn’s quest",
         "major": true
       },
       {
         "t": 688,
         "segment": "short-sun-worlds",
-        "label": "28 Yrs",
+        "label": "Homecoming",
         "major": false
       }
     ]
@@ -139,8 +151,8 @@
   "eras": [
     {
       "id": "deep-past",
-      "label": "Empire & Stone Age",
-      "dates": "Millennia Pre-Typhon",
+      "label": "Stone Town",
+      "dates": "Before the Commonwealth",
       "t0": 0,
       "t1": 100,
       "segment": "deep-past",
@@ -149,7 +161,7 @@
     {
       "id": "typhon-reign",
       "label": "Reign of Typhon",
-      "dates": "~1,000 Yrs Pre-Sev",
+      "dates": "Before Severian’s birth",
       "t0": 100,
       "t1": 200,
       "segment": "typhon-reign",
@@ -158,7 +170,7 @@
     {
       "id": "new-sun-exile",
       "label": "Severian's Journey",
-      "dates": "~1 Yr Exile to Crown",
+      "dates": "Apprentice to Autarch",
       "t0": 200,
       "t1": 300,
       "segment": "new-sun-exile",
@@ -167,7 +179,7 @@
     {
       "id": "autarch-yesod",
       "label": "Autarch & Yesod",
-      "dates": "10 Yrs + Cosmic Trial",
+      "dates": "A decade and the trial",
       "t0": 300,
       "t1": 400,
       "segment": "autarch-yesod",
@@ -176,7 +188,7 @@
     {
       "id": "flood-ushas",
       "label": "Flood & Ushas Dawn",
-      "dates": "New Sun Arrival",
+      "dates": "Return to Urth",
       "t0": 400,
       "t1": 500,
       "segment": "flood-ushas",
@@ -184,8 +196,8 @@
     },
     {
       "id": "long-sun-revolt",
-      "label": "Viron 3-Week Revolt",
-      "dates": "Whorl Yr ~300 · 21d",
+      "label": "Revolt in Viron",
+      "dates": "Days into weeks",
       "t0": 500,
       "t1": 600,
       "segment": "long-sun-revolt",
@@ -194,7 +206,7 @@
     {
       "id": "short-sun-worlds",
       "label": "Blue, Green & Return",
-      "dates": "Exodus +20–28 Yrs",
+      "dates": "After the exodus",
       "t0": 600,
       "t1": 700,
       "segment": "short-sun-worlds",
@@ -234,23 +246,23 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Whorl Relativistic Voyage",
+      "label": "The Whorl’s Voyage",
       "track": "the-whorl",
-      "t0": 145,
-      "t1": 512,
-      "kind": "dilation",
+      "t0": 132,
+      "t1": 505,
+      "kind": "voyage",
       "books": [
-        "The Sword of the Lictor",
+        "Lake of the Long Sun",
         "Nightside the Long Sun"
       ],
-      "note": "300 Ship Yrs / Millennia — Launched by Typhon ~1,000 years before Severian, the generation ship experiences ~300 subjective years while Urth decays, floods, and births Ushas."
+      "note": "Aboard the ship, generations separate launch from Silk’s lifetime. The span joins two local chronologies without equating their clocks."
     },
     {
       "id": "sp-2",
-      "label": "Severian's Exile Across Urth",
+      "label": "Exile and the Northern Road",
       "track": "urth-ushas",
-      "t0": 225,
-      "t1": 292,
+      "t0": 219,
+      "t1": 293,
       "kind": "voyage",
       "books": [
         "The Shadow of the Torturer",
@@ -258,43 +270,27 @@
         "The Sword of the Lictor",
         "The Citadel of the Autarch"
       ],
-      "note": "~1 Year (4 Volumes) — Severian's road from Matachin Tower through Nessus, Saltus, House Absolute, Thrax, Mount Typhon, and the northern Ascian front to the Phoenix Throne.",
-      "t0Range": [
-        215,
-        225
-      ],
-      "t1Range": [
-        292,
-        302
-      ]
+      "note": "Severian travels from Nessus through Thrax to the Ascian front."
     },
     {
       "id": "sp-3",
-      "label": "Severian's Reign as Autarch",
+      "label": "Severian’s Reign",
       "track": "urth-ushas",
-      "t0": 308,
-      "t1": 355,
+      "t0": 293,
+      "t1": 350,
       "kind": "reign",
       "books": [
         "The Citadel of the Autarch",
         "The Urth of the New Sun"
       ],
-      "note": "~10 Years — A decade governing the Commonwealth and composing The Book of the New Sun before departing on Tzadkiel's starship.",
-      "t0Range": [
-        298,
-        308
-      ],
-      "t1Range": [
-        355,
-        365
-      ]
+      "note": "A decade in office separates accession from the voyage toward Yesod."
     },
     {
       "id": "sp-4",
-      "label": "Viron 3-Week Revolution",
+      "label": "The Viron Uprising",
       "track": "the-whorl",
-      "t0": 510,
-      "t1": 594,
+      "t0": 505,
+      "t1": 592,
       "kind": "war",
       "books": [
         "Nightside the Long Sun",
@@ -302,22 +298,14 @@
         "Caldé of the Long Sun",
         "Exodus from the Long Sun"
       ],
-      "note": "~21 Days (4 Volumes) — All four Long Sun volumes compress into three unbroken weeks from Silk's Outsider vision to Mainframe's Exodus.",
-      "t0Range": [
-        500,
-        510
-      ],
-      "t1Range": [
-        594,
-        604
-      ]
+      "note": "Events move from the sale of the manteion to civil war and the flight toward Mainframe over days and weeks."
     },
     {
       "id": "sp-5",
-      "label": "Blue & Green Colonization",
+      "label": "Settlements on Blue",
       "track": "blue-green",
-      "t0": 588,
-      "t1": 694,
+      "t0": 597,
+      "t1": 696,
       "kind": "era",
       "books": [
         "Exodus from the Long Sun",
@@ -325,76 +313,110 @@
         "In Green's Jungles",
         "Return to the Whorl"
       ],
-      "note": "Exodus +0–28 Yrs — Survivors of Viron settle Blue's archipelago and face vampiric inhumi descending from twin world Green."
+      "note": "The landers found scattered communities on Blue. Horn and Nettle have raised a family by the time Horn sets out."
     }
   ],
   "events": [
     {
-      "id": "sc-first-empire",
-      "name": "First Galactic Empire Falls",
-      "t": 18,
+      "id": "sc-apu-punchau",
+      "name": "Apu-Punchau Slain",
+      "t": 25,
       "segment": "deep-past",
-      "date": "Deep Antiquity",
+      "date": "Ancient Urth",
       "era": "deep-past",
       "track": "urth-ushas",
-      "kind": "revelation",
+      "kind": "death",
       "major": true,
       "books": [
         "The Urth of the New Sun"
       ],
-      "note": "Millennia before Severian, humanity abandons interstellar dominion while the Hierogrammates seed a stellar worm inside Sol to prepare humanity's cosmic test."
+      "note": "After witnessing the flood Severian seeks the remote past. He lives among the builders for years. They kill him when he tries to leave.",
+      "locator": "Urth · the village and eclipse",
+      "refs": [
+        1
+      ]
     },
     {
-      "id": "sc-apu-punchau",
-      "name": "Apu-Punchau Rules Stone Town",
-      "t": 72,
-      "segment": "deep-past",
-      "date": "Pre-Commonwealth",
-      "era": "deep-past",
-      "track": "urth-ushas",
-      "kind": "paradox",
-      "major": true,
+      "id": "sc-tomb",
+      "name": "Two Bodies in the Tomb",
+      "date": "After the killing",
+      "kind": "revelation",
+      "track": "corridors-yesod",
       "books": [
         "The Urth of the New Sun"
       ],
-      "note": "Hurled backward from drowned Nessus, Severian rules the builders of Stone Town for decades as Apu-Punchau, dies by their hands, and is later summoned across ages by the Cumaean."
+      "note": "Severian wakes beside the dead Apu-Punchau. The Hierodules’ account of eidolons casts his earlier survival aboard the ship in a new light.",
+      "locator": "Urth · the Hierodules in the tomb",
+      "refs": [
+        1
+      ],
+      "t": 72,
+      "segment": "deep-past",
+      "era": "deep-past"
     },
     {
       "id": "sc-typhon-whorl",
-      "name": "Typhon Launches the Whorl",
-      "t": 135,
+      "name": "Typhon as Pas",
+      "t": 132,
       "segment": "typhon-reign",
-      "date": "~1,000 Yrs Pre-Sev",
+      "date": "Before Viron’s revolt",
       "era": "typhon-reign",
       "track": "the-whorl",
-      "kind": "birth",
+      "kind": "revelation",
       "major": true,
       "books": [
-        "The Sword of the Lictor"
+        "Lake of the Long Sun"
       ],
-      "note": "At the apex of his earthly tyranny, Typhon scans himself and his family into Mainframe as Pas, Echidna, and Scylla, launching the hollow-asteroid generation ship Whorl toward Blue and Green."
+      "note": "Scylla identifies Pas with Typhon. The voyage and the pattern of the Whorl’s ruling family belong to that history. The reader learns this long after launch.",
+      "locator": "Lake · Scylla speaks through Chenille",
+      "refs": [
+        11,
+        14
+      ]
     },
     {
       "id": "sc-conciliator",
-      "name": "Conciliator Walks Under Typhon",
-      "t": 176,
+      "name": "Severian as Conciliator",
+      "t": 156,
       "segment": "typhon-reign",
-      "date": "~1,000 Yrs Pre-Sev",
+      "date": "Typhon’s time",
       "era": "typhon-reign",
       "track": "urth-ushas",
-      "kind": "paradox",
+      "kind": "jump",
       "major": true,
       "books": [
         "The Urth of the New Sun"
       ],
-      "note": "Returning from Yesod a millennium early, Severian works miracles alongside Gunnie/Burgundofara, is jailed inside his own future Guild tower, meets Typhon, and inspires the faith of his own era."
+      "note": "Severian returns to a still dying sun. His powers of healing belong to the man who will be remembered as the Conciliator.",
+      "locator": "Urth · return from Yesod",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "id": "sc-prison",
+      "name": "The Prisoner’s Book",
+      "date": "Before the first Autarch",
+      "kind": "paradox",
+      "track": "urth-ushas",
+      "books": [
+        "The Urth of the New Sun"
+      ],
+      "note": "A fellow prisoner records the story Severian tells. He meets Ymar and Typhon before leaving this era by the Corridors of Time.",
+      "locator": "Urth · captivity in the Citadel",
+      "refs": [
+        1
+      ],
+      "t": 181,
+      "segment": "typhon-reign",
+      "era": "typhon-reign"
     },
     {
       "id": "sc-necropolis",
-      "name": "Vodalus Raid & Gyoll Swim",
-      "t": 206,
+      "name": "Vodalus in the Necropolis",
+      "t": 203,
       "segment": "new-sun-exile",
-      "date": "Severian Boyhood",
+      "date": "Apprenticeship",
       "era": "new-sun-exile",
       "track": "urth-ushas",
       "kind": "milestone",
@@ -402,14 +424,36 @@
       "books": [
         "The Shadow of the Torturer"
       ],
-      "note": "Opening the memoir: young apprentice Severian nearly drowns in the Gyoll, meets Valeria while chasing three-legged dog Triskele, and saves rebel leader Vodalus from exultant grave-defenders."
+      "note": "After his near drowning in the Gyoll, Severian comes to the aid of the grave robber Vodalus and takes a coin from him.",
+      "locator": "Shadow · opening necropolis scene",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "sc-valeria",
+      "name": "Valeria in the Atrium",
+      "date": "Apprenticeship",
+      "kind": "discovery",
+      "track": "urth-ushas",
+      "books": [
+        "The Shadow of the Torturer"
+      ],
+      "note": "A search for his three-legged dog brings Severian to Valeria in a neglected part of the Citadel.",
+      "locator": "Shadow · Triskele and the Atrium of Time",
+      "refs": [
+        8
+      ],
+      "t": 209,
+      "segment": "new-sun-exile",
+      "era": "new-sun-exile"
     },
     {
       "id": "sc-silkhorn-visit",
-      "name": "Astral Visit to Young Severian",
-      "t": 214,
+      "name": "The Apprentice Visits",
+      "t": 213,
       "segment": "new-sun-exile",
-      "date": "Boyhood Nessus",
+      "date": "During the apprenticeship",
       "era": "new-sun-exile",
       "track": "corridors-yesod",
       "kind": "jump",
@@ -417,43 +461,93 @@
       "books": [
         "Return to the Whorl"
       ],
-      "note": "Across millennia and starlight, Silkhorn arrives astrally in Nessus during Return to the Whorl, speaking with Ouen and young Severian before Severian's exile begins."
+      "note": "The narrator recalls a visitor to his cell who names Drotte, Roche and Eata. The visitor’s youth places the encounter before Severian’s exile. No exact year connects the worlds.",
+      "locator": "Return · the Dorp imprisonment",
+      "refs": [
+        17,
+        18
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "sc-thecla-exile",
-      "name": "Thecla's Death & Exile",
-      "t": 222,
+      "name": "Thecla and Exile",
+      "t": 219,
       "segment": "new-sun-exile",
-      "date": "Exile Day 1",
+      "date": "Before Thrax",
       "era": "new-sun-exile",
       "track": "urth-ushas",
-      "kind": "divergence",
+      "kind": "milestone",
       "major": true,
       "books": [
         "The Shadow of the Torturer"
       ],
-      "note": "Having fallen in love with noble prisoner Thecla inside Matachin Tower, Severian smuggles her a suicide knife; Master Palaemon exiles him north as Lictor of Thrax bearing Terminus Est."
+      "note": "Severian gives Thecla a knife after her torture. The guild sends him north with Terminus Est to serve as lictor of Thrax.",
+      "locator": "Shadow · Thecla’s cell and Palaemon’s sentence",
+      "refs": [
+        8
+      ]
     },
     {
-      "id": "sc-nessus-gate",
-      "name": "Agilus Duel & Pelerine Claw",
-      "t": 230,
-      "segment": "new-sun-exile",
-      "date": "Exile Month 1",
-      "era": "new-sun-exile",
+      "id": "sc-dorcas",
+      "name": "Dorcas from the Lake",
+      "date": "Botanic Gardens",
+      "kind": "discovery",
       "track": "urth-ushas",
-      "kind": "battle",
       "books": [
         "The Shadow of the Torturer"
       ],
-      "note": "Rescuing resurrected Dorcas from the Botanic Gardens lake, Severian acquires the Pelerines' Claw of the Conciliator, survives Agia and Agilus's avern duel, and joins Dr. Talos and Baldanders at the Gate."
+      "note": "Severian goes into the water while seeking an avern. Dorcas comes out with him. The significance of the lead weights emerges much later.",
+      "locator": "Shadow · Lake of Birds",
+      "refs": [
+        8
+      ],
+      "t": 224,
+      "segment": "new-sun-exile",
+      "era": "new-sun-exile"
+    },
+    {
+      "id": "sc-nessus-gate",
+      "name": "Duel and the Great Gate",
+      "t": 229,
+      "segment": "new-sun-exile",
+      "date": "Leaving Nessus",
+      "era": "new-sun-exile",
+      "track": "urth-ushas",
+      "kind": "milestone",
+      "books": [
+        "The Shadow of the Torturer"
+      ],
+      "note": "Severian survives the duel, executes Agilus and discovers the Claw among his belongings. The troupe meets Jonas near the gate.",
+      "locator": "Shadow · Agilus and the gate",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "sc-green-man",
+      "name": "A File for the Green Man",
+      "date": "Saltus fair",
+      "kind": "discovery",
+      "track": "corridors-yesod",
+      "books": [
+        "The Claw of the Conciliator"
+      ],
+      "note": "A captive from a future Urth cannot tell Severian where Agia is. Severian gives him the means to cut his chain.",
+      "locator": "Claw · the green man’s tent",
+      "refs": [
+        9
+      ],
+      "t": 234,
+      "segment": "new-sun-exile",
+      "era": "new-sun-exile"
     },
     {
       "id": "sc-saltus-alzabo",
-      "name": "Saltus Mine & Alzabo Feast",
+      "name": "Thecla’s Memories",
       "t": 239,
       "segment": "new-sun-exile",
-      "date": "Exile Month 2",
+      "date": "After Saltus",
       "era": "new-sun-exile",
       "track": "urth-ushas",
       "kind": "revelation",
@@ -461,28 +555,36 @@
       "books": [
         "The Claw of the Conciliator"
       ],
-      "note": "Escaping Agia's ambush in Saltus with cyborg Jonas, Severian joins Vodalus's forest banquet and consumes the alzabo drug, permanently merging Thecla's memories and mind with his own."
+      "note": "Severian survives Agia’s trap and is taken with Jonas to Vodalus. The alzabo preparation and Thecla’s flesh give him access to her memories.",
+      "locator": "Claw · Vodalus’s banquet",
+      "refs": [
+        9
+      ]
     },
     {
       "id": "sc-house-absolute",
-      "name": "House Absolute & Jonas Vanish",
-      "t": 247,
+      "name": "Jonas and the Mirrors",
+      "t": 245,
       "segment": "new-sun-exile",
-      "date": "Exile Month 3",
+      "date": "House Absolute",
       "era": "new-sun-exile",
       "track": "urth-ushas",
-      "kind": "jump",
+      "kind": "discovery",
       "books": [
         "The Claw of the Conciliator"
       ],
-      "note": "Captured at the Autarch's buried palace, Severian performs Dr. Talos's prophetic play while cyborg Jonas steps through Father Inire's mirrors to seek wholeness."
+      "note": "Thecla’s memories help Severian escape. Jonas leaves through the mirrors. Severian meets the Autarch and rejoins the players.",
+      "locator": "Claw · the antechamber and the mirrors",
+      "refs": [
+        9
+      ]
     },
     {
       "id": "sc-stone-town",
-      "name": "Cumaean Summons Apu-Punchau",
-      "t": 255,
+      "name": "The Stone Town Ritual",
+      "t": 252,
       "segment": "new-sun-exile",
-      "date": "Exile Month 4",
+      "date": "After the play",
       "era": "new-sun-exile",
       "track": "corridors-yesod",
       "kind": "paradox",
@@ -490,86 +592,183 @@
       "books": [
         "The Claw of the Conciliator"
       ],
-      "note": "After Jolenta dies on the road, witch Cumaean conducts a temporal ritual at Stone Town that draws Apu-Punchau's eidolon across millennia—unwittingly facing Severian with himself."
+      "note": "The Cumaean reaches into the past for Apu-Punchau. When Severian and Dorcas recover, Jolenta is dead and Hildegrin has vanished.",
+      "locator": "Claw · the Cumaean’s invocation",
+      "refs": [
+        9,
+        1
+      ]
     },
     {
       "id": "sc-thrax-cyriaca",
-      "name": "Lictor of Thrax Spares Cyriaca",
-      "t": 263,
+      "name": "Flight from Thrax",
+      "t": 258,
       "segment": "new-sun-exile",
-      "date": "Exile Month 5",
+      "date": "After the appointment",
       "era": "new-sun-exile",
       "track": "urth-ushas",
-      "kind": "divergence",
+      "kind": "milestone",
       "books": [
         "The Sword of the Lictor"
       ],
-      "note": "Installed as executioner of Thrax, Severian parts painfully from Dorcas, spares condemned storyteller Cyriaca, and flees north into the mountains seeking the Pelerines."
+      "note": "Severian spares Cyriaca. Dorcas turns back to investigate her earlier life while Severian escapes north.",
+      "locator": "Sword · the archon’s feast and the Vincula",
+      "refs": [
+        10
+      ]
+    },
+    {
+      "id": "sc-alzabo",
+      "name": "Casdoe’s Household",
+      "date": "Mountain road",
+      "kind": "milestone",
+      "track": "urth-ushas",
+      "books": [
+        "The Sword of the Lictor"
+      ],
+      "note": "The beast speaks with the voices of those it has eaten. A later attack by zoanthrops leaves the boy Severian in the lictor’s care.",
+      "locator": "Sword · the alzabo at the door",
+      "refs": [
+        10
+      ],
+      "t": 263,
+      "segment": "new-sun-exile",
+      "era": "new-sun-exile"
+    },
+    {
+      "id": "sc-little-severian",
+      "name": "The Boy and the Ring",
+      "date": "On the mountain",
+      "kind": "death",
+      "track": "urth-ushas",
+      "books": [
+        "The Sword of the Lictor"
+      ],
+      "note": "Little Severian touches a gold ring on the monumental hand. An energy discharge kills him. The Claw cannot restore him.",
+      "locator": "Sword · the carved hand",
+      "refs": [
+        10
+      ],
+      "t": 268,
+      "segment": "new-sun-exile",
+      "era": "new-sun-exile"
     },
     {
       "id": "sc-typhon-awakes",
-      "name": "Typhon Awakens on Mount",
-      "t": 271,
+      "name": "Typhon and Piaton",
+      "t": 273,
       "segment": "new-sun-exile",
-      "date": "Exile Month 6",
+      "date": "After the boy’s death",
       "era": "new-sun-exile",
       "track": "urth-ushas",
-      "kind": "battle",
+      "kind": "death",
       "major": true,
       "books": [
         "The Sword of the Lictor"
       ],
-      "note": "After an alzabo kills little Severian, Severian's blood revives frozen ancient tyrant Typhon (grafted onto slave Piaton) atop his mountain monument; resisting Typhon's temptation, Severian kills him."
+      "note": "The revived ruler offers power in exchange for allegiance. Severian strikes Piaton, whose body supports both heads, and Typhon falls.",
+      "locator": "Sword · the two heads on the mountain",
+      "refs": [
+        10
+      ]
     },
     {
       "id": "sc-lake-diuturna",
-      "name": "Duel with Baldanders at Lake",
-      "t": 279,
+      "name": "Baldanders at the Lake",
+      "t": 278,
       "segment": "new-sun-exile",
-      "date": "Exile Month 7",
+      "date": "Lake Diuturna",
       "era": "new-sun-exile",
       "track": "urth-ushas",
       "kind": "battle",
       "books": [
         "The Sword of the Lictor"
       ],
-      "note": "Inside Castle Diuturna, giant Baldanders battles Severian beside Hierodules Barbatus, Famulimus, and Ossipago, shattering Terminus Est and revealing the Claw's hidden thorn."
+      "note": "Baldanders throws away the Claw. Terminus Est breaks during the fight. Severian recovers the small hook from the shattered gem.",
+      "locator": "Sword · castle and shore",
+      "refs": [
+        10
+      ]
+    },
+    {
+      "id": "sc-lazaret",
+      "name": "Miles and the Lazaret",
+      "date": "Before the battle",
+      "kind": "milestone",
+      "track": "urth-ushas",
+      "books": [
+        "The Citadel of the Autarch"
+      ],
+      "note": "After reviving the soldier he calls Miles, Severian reaches the Pelerines and receives an errand to fetch Master Ash.",
+      "locator": "Citadel · Pelerine hospital",
+      "refs": [
+        10
+      ],
+      "t": 283,
+      "segment": "new-sun-exile",
+      "era": "new-sun-exile"
     },
     {
       "id": "sc-lazaret-ash",
-      "name": "Pelerine Lazaret & Master Ash",
-      "t": 286,
+      "name": "Ash and the Frozen Future",
+      "t": 288,
       "segment": "new-sun-exile",
-      "date": "Exile Month 9",
+      "date": "A possible future",
       "era": "new-sun-exile",
-      "track": "urth-ushas",
-      "kind": "revelation",
+      "track": "corridors-yesod",
+      "kind": "discovery",
       "books": [
         "The Citadel of the Autarch"
       ],
-      "note": "Returning the Claw to the Pelerines' war hospital, Severian revives soldier Miles, hears Foila's tales, and visits Master Ash—who lives backward from a frozen future Urth without a New Sun."
+      "note": "The upper floors open onto a frozen Urth. Ash fades when Severian leads him away. The book leaves this future conditional.",
+      "locator": "Citadel · the Last House",
+      "refs": [
+        10
+      ]
     },
     {
       "id": "sc-ascian-war",
-      "name": "Northern War & Dying Autarch",
+      "name": "The Autarch’s Legacy",
       "t": 293,
       "segment": "new-sun-exile",
-      "date": "Exile Month 10",
+      "date": "After the battle",
       "era": "new-sun-exile",
       "track": "urth-ushas",
-      "kind": "milestone",
+      "kind": "battle",
       "major": true,
       "books": [
         "The Citadel of the Autarch"
       ],
-      "note": "Riding against Ascian invaders, Severian escapes Vodalus's camp and inherits the collective memory of every past Autarch from the mortally wounded sovereign."
+      "note": "The wounded Autarch instructs Severian to consume living tissue from his brain. The new Autarch inherits the accumulated minds of earlier rulers.",
+      "locator": "Citadel · capture and succession",
+      "refs": [
+        10
+      ]
+    },
+    {
+      "id": "sc-green-return",
+      "name": "The Green Man Returns",
+      "date": "After succession",
+      "kind": "convergence",
+      "track": "corridors-yesod",
+      "books": [
+        "The Citadel of the Autarch"
+      ],
+      "note": "The stranger released at Saltus can now help Severian escape the Ascians. His journey has carried him beyond their first encounter.",
+      "locator": "Citadel · escape from captivity",
+      "refs": [
+        10
+      ],
+      "t": 298,
+      "segment": "new-sun-exile",
+      "era": "new-sun-exile"
     },
     {
       "id": "sc-severian-autarch",
-      "name": "Severian Crowned Autarch",
+      "name": "Return to the Citadel",
       "t": 310,
       "segment": "autarch-yesod",
-      "date": "Reign Year 1",
+      "date": "Homecoming",
       "era": "autarch-yesod",
       "track": "urth-ushas",
       "kind": "milestone",
@@ -577,28 +776,38 @@
       "books": [
         "The Citadel of the Autarch"
       ],
-      "note": "Sailing home aboard the Samru, Severian discovers Dorcas was his grandmother and Ouen his father, marries Valeria, abolishes the Torturers' Guild, and takes the Citadel throne."
+      "note": "Severian returns by river. He sees Dorcas again, then gives the words of authority at the Citadel.",
+      "locator": "Citadel · the Gyoll and the gate",
+      "refs": [
+        10
+      ]
     },
     {
       "id": "sc-autarch-memoir",
-      "name": "Severian Writes His Memoir",
-      "t": 334,
+      "name": "The Autarch Writes",
+      "t": 332,
       "segment": "autarch-yesod",
-      "date": "Reign Yrs 1–10",
+      "date": "Before the trial",
       "era": "autarch-yesod",
       "track": "urth-ushas",
       "kind": "milestone",
       "books": [
+        "The Citadel of the Autarch",
         "The Urth of the New Sun"
       ],
-      "note": "Before departing to face judgment for humanity, Severian inscribes his four-volume testament and seals it inside the Citadel to drift down the Corridors of Time."
+      "note": "The Autarch completes his retrospective account. The voyage begins a further record, with the fate of the first manuscript already part of the story.",
+      "locator": "Citadel · final pages and Urth · opening log",
+      "refs": [
+        0,
+        1
+      ]
     },
     {
       "id": "sc-tzadkiel-ship",
-      "name": "Voyage on Tzadkiel's Starship",
-      "t": 362,
+      "name": "Aboard Tzadkiel’s Ship",
+      "t": 350,
       "segment": "autarch-yesod",
-      "date": "Reign Yr 10",
+      "date": "After a decade as Autarch",
       "era": "autarch-yesod",
       "track": "corridors-yesod",
       "kind": "milestone",
@@ -606,14 +815,36 @@
       "books": [
         "The Urth of the New Sun"
       ],
-      "note": "Boarding the colossal solar-sail starship with Gunnie and Zak, Severian survives mutiny and sails beyond Briah's universe toward the angelic realm of Yesod."
+      "note": "Gunnie and Zak enter the story on the crossing to Yesod. The scale here follows the traveller, whose return does not lead back to the year he left.",
+      "locator": "Urth · the ship’s company",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "id": "sc-ship-death",
+      "name": "Death on the Ship",
+      "date": "Disclosed in the tomb",
+      "kind": "death",
+      "track": "corridors-yesod",
+      "books": [
+        "The Urth of the New Sun"
+      ],
+      "note": "The later account of an eidolon places Severian’s death aboard ship, before the hearing. The apparent continuity of the memoir conceals the break.",
+      "locator": "Urth · the Hierodules’ explanation",
+      "refs": [
+        1
+      ],
+      "t": 365,
+      "segment": "autarch-yesod",
+      "era": "autarch-yesod"
     },
     {
       "id": "sc-yesod-trial",
-      "name": "Cosmic Judgment on Yesod",
-      "t": 388,
+      "name": "Judgment on Yesod",
+      "t": 386,
       "segment": "autarch-yesod",
-      "date": "Outside Time",
+      "date": "Outside Urth’s calendar",
       "era": "autarch-yesod",
       "track": "corridors-yesod",
       "kind": "revelation",
@@ -621,14 +852,18 @@
       "books": [
         "The Urth of the New Sun"
       ],
-      "note": "Tested by giant angel Tzadkiel and the Hierogrammates on Yesod, Severian proves humanity's worth and is granted the White Fountain—knowing its arrival will drown old Urth."
+      "note": "Tzadkiel reveals that the test is already passed. The New Sun is coming, but Severian will return to an earlier Urth before he sees its arrival.",
+      "locator": "Urth · the tribunal",
+      "refs": [
+        1
+      ]
     },
     {
       "id": "sc-valeria-flood",
-      "name": "Return to Valeria & Flood",
+      "name": "Valeria and the Flood",
       "t": 430,
       "segment": "flood-ushas",
-      "date": "Reign Yr ~20",
+      "date": "After the voyage",
       "era": "flood-ushas",
       "track": "urth-ushas",
       "kind": "apocalypse",
@@ -636,29 +871,37 @@
       "books": [
         "The Urth of the New Sun"
       ],
-      "note": "Stepping forward from Typhon's era into Empress Valeria's reign, Severian swims through drowned Nessus as the White Fountain clears Sol's black hole and massive tides reshape the continents."
+      "note": "Coming forward from Typhon’s reign, Severian finds Valeria on the throne and Baldanders there. The inundation destroys the old order.",
+      "locator": "Urth · the throne room",
+      "refs": [
+        1
+      ]
     },
     {
       "id": "sc-ushas-dawn",
-      "name": "New Sun Rebirths Ushas",
+      "name": "The Sleeper on Ushas",
       "t": 480,
       "segment": "flood-ushas",
-      "date": "Dawn of Ushas",
+      "date": "After the flood",
       "era": "flood-ushas",
       "track": "urth-ushas",
-      "kind": "convergence",
+      "kind": "milestone",
       "major": true,
       "books": [
         "The Urth of the New Sun"
       ],
-      "note": "Completing his backward excursion to ancient Stone Town, eidolon Severian returns to the bright green islands of Ushas beneath a healed golden sun—echoing forward as the Outsider."
+      "note": "Emerging from the Corridors after his ancient death, Severian finds the new world inhabited. A priest recognizes him as the Sleeper.",
+      "locator": "Urth · the islands",
+      "refs": [
+        1
+      ]
     },
     {
       "id": "sc-silk-enlighten",
-      "name": "Outsider Enlightens Silk",
-      "t": 508,
+      "name": "Silk on the Ball Court",
+      "t": 505,
       "segment": "long-sun-revolt",
-      "date": "Whorl Yr 300 · D1",
+      "date": "Opening day in Viron",
       "era": "long-sun-revolt",
       "track": "the-whorl",
       "kind": "revelation",
@@ -666,42 +909,74 @@
       "books": [
         "Nightside the Long Sun"
       ],
-      "note": "Three hundred subjective years into the Whorl's voyage, the Outsider enlightens Sun Street augur Patera Silk during a ball game, setting in motion Viron's three-week revolution."
+      "note": "The Outsider’s enlightenment comes during a game with the boys. Silk understands his charge as saving the Sun Street manteion.",
+      "locator": "Nightside · opening game",
+      "refs": [
+        11,
+        12,
+        13
+      ]
     },
     {
       "id": "sc-blood-villa",
-      "name": "Silk Burgles Blood's Villa",
-      "t": 517,
+      "name": "Mucor and Hyacinth",
+      "t": 513,
       "segment": "long-sun-revolt",
-      "date": "Whorl Yr 300 · D1",
+      "date": "Blood’s villa",
       "era": "long-sun-revolt",
       "track": "the-whorl",
       "kind": "milestone",
       "books": [
         "Nightside the Long Sun"
       ],
-      "note": "Learning Blood has bought his Sun Street manteion, Silk buys night chough Oreb, recruits thief Auk in Orilla, climbs Blood's wall, and meets psychic waif Mucor."
+      "note": "After buying the bird he will call Oreb, Silk enlists Auk’s advice and breaks into the villa. He encounters Mucor and Hyacinth there and injures his ankle escaping.",
+      "locator": "Nightside · the skylight",
+      "refs": [
+        13
+      ]
     },
     {
       "id": "sc-orchid-house",
-      "name": "Orchid's House & Quetzal",
-      "t": 526,
+      "name": "Orchid’s House",
+      "t": 521,
       "segment": "long-sun-revolt",
-      "date": "Whorl Yr 300 · D2",
+      "date": "After the bargain",
       "era": "long-sun-revolt",
       "track": "the-whorl",
-      "kind": "revelation",
+      "kind": "milestone",
       "books": [
         "Nightside the Long Sun"
       ],
-      "note": "Silk falls in love with Hyacinth at Orchid's House, witnesses goddesses possessing Chenille and Kypris, and faces secret inhuma Prolocutor Quetzal at the Grand Manteion."
+      "note": "Blood’s bargain takes Silk to Orchid’s establishment on Lamp Street. The encounter with Chenille draws him into the struggle among the gods.",
+      "locator": "Nightside · the exorcism",
+      "refs": [
+        13
+      ]
+    },
+    {
+      "id": "sc-lake-limna",
+      "name": "The Shrine at Limna",
+      "t": 529,
+      "segment": "long-sun-revolt",
+      "date": "After Sun Street",
+      "era": "long-sun-revolt",
+      "track": "the-whorl",
+      "kind": "discovery",
+      "books": [
+        "Lake of the Long Sun"
+      ],
+      "note": "Silk and Chenille seek Crane at Limna. Oreb sees someone at the shrine, but the pilgrim path offers no obvious exit.",
+      "locator": "Lake · the Pilgrim’s Way",
+      "refs": [
+        14
+      ]
     },
     {
       "id": "sc-tunnels-mamelta",
-      "name": "Tunnels & Sleeper Mamelta",
-      "t": 535,
+      "name": "Hammerstone and Mamelta",
+      "t": 537,
       "segment": "long-sun-revolt",
-      "date": "Whorl Yr 300 · D3",
+      "date": "Beneath Limna",
       "era": "long-sun-revolt",
       "track": "the-whorl",
       "kind": "discovery",
@@ -709,42 +984,55 @@
       "books": [
         "Lake of the Long Sun"
       ],
-      "note": "Descending beneath Viron for ransom coin, Silk and Auk discover cryogenic vaults holding original Earth/Urth colonists—awakening Mamelta, who remembers the Whorl is a starship."
+      "note": "Hammerstone opens a sealed chamber containing sleepers. Mamelta remembers the circumstances of boarding the Whorl.",
+      "locator": "Lake · the seal of Pas",
+      "refs": [
+        14
+      ]
     },
     {
       "id": "sc-airlock-stars",
-      "name": "Airlock Reveals Outer Space",
-      "t": 544,
+      "name": "A Ship in the Wall",
+      "t": 545,
       "segment": "long-sun-revolt",
-      "date": "Whorl Yr 300 · D4",
+      "date": "After the awakening",
       "era": "long-sun-revolt",
       "track": "the-whorl",
-      "kind": "revelation",
+      "kind": "discovery",
       "books": [
         "Lake of the Long Sun"
       ],
-      "note": "Standing inside the sub-hull exterior airlock, Silk beholds real stars and realizes the Long Sun is a failing artificial tube nearing the end of its three-century journey."
+      "note": "Silk and Mamelta reach an embedded craft. The cards used as money in Viron can serve as components.",
+      "locator": "Lake · Mamelta’s repairs",
+      "refs": [
+        14
+      ]
     },
     {
-      "id": "sc-lake-limna",
-      "name": "Scylla Claims Mamelta",
-      "t": 553,
-      "segment": "long-sun-revolt",
-      "date": "Whorl Yr 300 · D5",
-      "era": "long-sun-revolt",
-      "track": "the-whorl",
+      "id": "sc-lemur",
+      "name": "Crane Destroys Lemur",
+      "date": "Escape from the tunnels",
       "kind": "death",
+      "track": "the-whorl",
       "books": [
         "Lake of the Long Sun"
       ],
-      "note": "After Blood dies during his palace raid, Silk leads Mamelta and Hammerstone across Lake Limna, where Typhon's uploaded daughter Scylla claims Mamelta's body."
+      "note": "Lemur learns his biological body is dead. Crane seizes the azoth and destroys his mechanical body. Mamelta is lost in the escape.",
+      "locator": "Lake · the councillors’ bodies",
+      "refs": [
+        11,
+        14
+      ],
+      "t": 553,
+      "segment": "long-sun-revolt",
+      "era": "long-sun-revolt"
     },
     {
       "id": "sc-calde-silk",
-      "name": "Viron Acclaims Caldé Silk",
-      "t": 563,
+      "name": "Silk for Caldé",
+      "t": 561,
       "segment": "long-sun-revolt",
-      "date": "Whorl Yr 300 · Wk2",
+      "date": "Rose’s funeral",
       "era": "long-sun-revolt",
       "track": "the-whorl",
       "kind": "milestone",
@@ -752,28 +1040,72 @@
       "books": [
         "Caldé of the Long Sun"
       ],
-      "note": "Returning to Viron's civic hill, Silk is acclaimed Caldé in defiance of the corrupt Ayuntamiento as Trivigaunte invaders descend from the interior sky."
+      "note": "Mint conducts the rites until Silk returns. The crowd calls for him to lead Viron.",
+      "locator": "Caldé · sacrifices in the street",
+      "refs": [
+        15
+      ]
+    },
+    {
+      "id": "sc-mint",
+      "name": "Mint Leads the March",
+      "date": "After the theophany",
+      "kind": "battle",
+      "track": "the-whorl",
+      "books": [
+        "Caldé of the Long Sun"
+      ],
+      "note": "Echidna announces the death of Pas. Mint leads the people toward the Alambrera and becomes a general in the uprising.",
+      "locator": "Caldé · the Sacred Window",
+      "refs": [
+        15
+      ],
+      "t": 568,
+      "segment": "long-sun-revolt",
+      "era": "long-sun-revolt"
     },
     {
       "id": "sc-mint-airship",
-      "name": "General Mint & Saba Airship",
-      "t": 572,
+      "name": "Attack from the Air",
+      "t": 575,
       "segment": "long-sun-revolt",
-      "date": "Whorl Yr 300 · Wk2",
+      "date": "Siege of Viron",
       "era": "long-sun-revolt",
       "track": "the-whorl",
       "kind": "battle",
       "books": [
         "Caldé of the Long Sun"
       ],
-      "note": "Transformed into warrior General Mint, sibyl Maytera Mint leads tunnel militias to overthrow the Ayuntamiento while Silk and Hyacinth board General Saba's hovering airship."
+      "note": "Trivigaunte’s soldiers descend from the airship. Bombs breach the wall and Silk loses track of Hyacinth.",
+      "locator": "Caldé · the floater",
+      "refs": [
+        15
+      ]
+    },
+    {
+      "id": "sc-gondola",
+      "name": "Horn on the Gondola",
+      "date": "Flight toward Mainframe",
+      "kind": "milestone",
+      "track": "the-whorl",
+      "books": [
+        "Exodus from the Long Sun"
+      ],
+      "note": "Horn follows the despondent Silk onto the roof. In their conversation the schoolboy proposes a book about his teacher.",
+      "locator": "Exodus · the roof of the gondola",
+      "refs": [
+        16
+      ],
+      "t": 581,
+      "segment": "long-sun-revolt",
+      "era": "long-sun-revolt"
     },
     {
       "id": "sc-mainframe-pas",
-      "name": "Silk Faces Pas in Mainframe",
-      "t": 581,
+      "name": "The Plan of Pas",
+      "t": 587,
       "segment": "long-sun-revolt",
-      "date": "Whorl Yr 300 · Wk3",
+      "date": "During the flight",
       "era": "long-sun-revolt",
       "track": "the-whorl",
       "kind": "revelation",
@@ -781,43 +1113,57 @@
       "books": [
         "Exodus from the Long Sun"
       ],
-      "note": "Rising to the East Pole core, Silk confronts the restored mind of Pas (Typhon) and uncovers Quetzal's secret: vampiric inhumi have stowed aboard from target planet Green."
+      "note": "The return of Pas gives urgency to the need to leave the Whorl. Auk and Chenille go out by lander.",
+      "locator": "Exodus · the monitor and the landers",
+      "refs": [
+        11,
+        16
+      ]
+    },
+    {
+      "id": "sc-silk-stays",
+      "name": "Silk Stays Behind",
+      "t": 592,
+      "segment": "long-sun-revolt",
+      "date": "Separate choices",
+      "era": "long-sun-revolt",
+      "track": "the-whorl",
+      "kind": "milestone",
+      "books": [
+        "Exodus from the Long Sun"
+      ],
+      "note": "Silk remains on the Whorl. His pupil’s later quest depends on that separation.",
+      "locator": "Exodus · Silk and Hyacinth",
+      "refs": [
+        16
+      ]
     },
     {
       "id": "sc-whorl-exodus",
-      "name": "Exodus Landers Reach Blue",
-      "t": 590,
+      "name": "Quetzal’s Last Advice",
+      "t": 597,
       "segment": "long-sun-revolt",
-      "date": "Whorl Yr 300 · D21",
+      "date": "Descent to Blue",
       "era": "long-sun-revolt",
       "track": "blue-green",
-      "kind": "milestone",
+      "kind": "jump",
       "major": true,
       "books": [
         "Exodus from the Long Sun"
       ],
-      "note": "As the Long Sun gutters out, Horn, Nettle, Maytera Mint, Maytera Marble, Remora, and thousands of Vironese board descent landers to found New Viron on watery Blue."
-    },
-    {
-      "id": "sc-silk-stays",
-      "name": "Silk Remains on the Whorl",
-      "t": 594,
-      "segment": "long-sun-revolt",
-      "date": "Whorl Yr 300 · D21",
-      "era": "long-sun-revolt",
-      "track": "the-whorl",
-      "kind": "divergence",
-      "books": [
-        "Exodus from the Long Sun"
-      ],
-      "note": "When Hyacinth refuses the landers, Silk turns back from the bays to stay with her in the darkening cylinder while Oreb slips down to Blue with the colonists."
+      "note": "Quetzal recommends Green. After his death the monitor rejects his choice, and Horn and Nettle reach Blue. Horn’s account of Silk is written retrospectively with Nettle.",
+      "locator": "Exodus · Horn’s final account",
+      "refs": [
+        12,
+        16
+      ]
     },
     {
       "id": "sc-horn-departs",
       "name": "Horn Leaves Lizard for Silk",
-      "t": 612,
+      "t": 605,
       "segment": "short-sun-worlds",
-      "date": "Exodus +22 Yrs",
+      "date": "Years after the landing",
       "era": "short-sun-worlds",
       "track": "blue-green",
       "kind": "milestone",
@@ -830,12 +1176,13 @@
         6,
         7,
         3
-      ]
+      ],
+      "locator": "Blue · the commission and departure"
     },
     {
       "id": "sc-horn-pit",
       "name": "Horn Falls into a Pit on Blue",
-      "t": 626,
+      "t": 615,
       "segment": "short-sun-worlds",
       "date": "Before Pajarocu",
       "era": "short-sun-worlds",
@@ -850,12 +1197,33 @@
         6,
         7,
         3
-      ]
+      ],
+      "locator": "Blue · the island pit",
+      "certainty": "disputed"
+    },
+    {
+      "id": "sc-pajarocu",
+      "name": "The Diverted Lander",
+      "date": "Leaving Pajarocu",
+      "kind": "jump",
+      "track": "blue-green",
+      "books": [
+        "On Blue's Waters"
+      ],
+      "note": "Horn joins the promised voyage to the Whorl. The lander takes its passengers to Green instead.",
+      "locator": "Blue · boarding and Green · recollections",
+      "refs": [
+        3,
+        7
+      ],
+      "t": 625,
+      "segment": "short-sun-worlds",
+      "era": "short-sun-worlds"
     },
     {
       "id": "sc-horn-green",
       "name": "Horn Dies on Green",
-      "t": 640,
+      "t": 635,
       "segment": "short-sun-worlds",
       "date": "After Pajarocu",
       "era": "short-sun-worlds",
@@ -870,12 +1238,13 @@
         6,
         7,
         3
-      ]
+      ],
+      "locator": "Green · Horn’s account of the wound"
     },
     {
       "id": "sc-whorl-return",
       "name": "Return to Whorl & Blind Pig",
-      "t": 646,
+      "t": 643,
       "segment": "short-sun-worlds",
       "date": "After Green, before Gaon",
       "era": "short-sun-worlds",
@@ -889,15 +1258,17 @@
       "refs": [
         6,
         7,
-        3
-      ]
+        3,
+        17
+      ],
+      "locator": "Return · West Pole episode reconstructed by the sons"
     },
     {
       "id": "sc-rajan-gaon",
       "name": "Silkhorn Rules Rajan of Gaon",
-      "t": 654,
+      "t": 651,
       "segment": "short-sun-worlds",
-      "date": "Exodus +25 Yrs",
+      "date": "After the Whorl visit",
       "era": "short-sun-worlds",
       "track": "blue-green",
       "kind": "milestone",
@@ -909,14 +1280,15 @@
         6,
         7,
         3
-      ]
+      ],
+      "locator": "Blue · the Rajan’s writing frame"
     },
     {
       "id": "sc-blanko-war",
       "name": "Incanto Wins Blanko War",
-      "t": 667,
+      "t": 661,
       "segment": "short-sun-worlds",
-      "date": "Exodus +26 Yrs",
+      "date": "After Gaon",
       "era": "short-sun-worlds",
       "track": "blue-green",
       "kind": "battle",
@@ -926,12 +1298,31 @@
       "note": "As Incanto, the narrator helps Blanko resist Soldo. He tells stories of Green and leaves Blanko with Hide and Jahlee.",
       "refs": [
         3
-      ]
+      ],
+      "locator": "Green · Incanto in Blanko"
+    },
+    {
+      "id": "sc-dream",
+      "name": "The Journeys in Sleep",
+      "date": "Narration from Blanko",
+      "kind": "jump",
+      "track": "corridors-yesod",
+      "books": [
+        "In Green's Jungles"
+      ],
+      "note": "While recalling the voyage that took Horn bodily to Green, Incanto discovers another mode of travel with the inhumi. The journeys in sleep reach Green and the Red Sun Whorl.",
+      "locator": "Green · visits with the inhumi",
+      "refs": [
+        3
+      ],
+      "t": 668,
+      "segment": "short-sun-worlds",
+      "era": "short-sun-worlds"
     },
     {
       "id": "sc-dorp",
       "name": "Imprisonment in Dorp",
-      "t": 680,
+      "t": 675,
       "segment": "short-sun-worlds",
       "date": "After Blanko",
       "era": "short-sun-worlds",
@@ -941,154 +1332,330 @@
       "books": [
         "Return to the Whorl"
       ],
-      "note": "On his way home to New Viron, the narrator is imprisoned in Dorp on Blue. He visits Severian during this part of the journey.",
+      "note": "On his way home to New Viron, the narrator is imprisoned in Dorp on Blue. His account of a visit from a young apprentice connects the cell to Nessus.",
       "refs": [
         6,
         7,
-        3
-      ]
+        3,
+        17
+      ],
+      "locator": "Return · the judges and the cell"
+    },
+    {
+      "id": "sc-nettle",
+      "name": "Jahlee on Lizard",
+      "date": "Before the wedding",
+      "kind": "death",
+      "track": "blue-green",
+      "books": [
+        "Return to the Whorl"
+      ],
+      "note": "The narrator finds Jahlee feeding on Nettle and kills her. His own written account breaks off here. His family takes up the story.",
+      "locator": "Return · the beach",
+      "refs": [
+        17
+      ],
+      "t": 682,
+      "segment": "short-sun-worlds",
+      "era": "short-sun-worlds"
+    },
+    {
+      "id": "sc-cilinia",
+      "name": "Cilinia’s Grave",
+      "date": "After Lizard",
+      "kind": "jump",
+      "track": "corridors-yesod",
+      "books": [
+        "Return to the Whorl"
+      ],
+      "note": "On a later journey Severian helps locate Cilinia’s grave. Scylla’s return to it precedes the wedding in New Viron.",
+      "locator": "Return · final visit to the Red Sun Whorl",
+      "refs": [
+        17
+      ],
+      "t": 689,
+      "segment": "short-sun-worlds",
+      "era": "short-sun-worlds"
     },
     {
       "id": "sc-hide-wedding",
-      "name": "Hide's Wedding & Homecoming",
-      "t": 693,
+      "name": "Hide and Vadsig’s Wedding",
+      "t": 696,
       "segment": "short-sun-worlds",
-      "date": "Exodus +28 Yrs",
+      "date": "New Viron",
       "era": "short-sun-worlds",
       "track": "blue-green",
-      "kind": "convergence",
+      "kind": "battle",
       "major": true,
       "books": [
         "Return to the Whorl"
       ],
-      "note": "Escaping Dorp's corrupt Judges, Silkhorn sails north with Hide, Oreb, Babbie, and Jahlee, defeats an inhuma raid at Hide's wedding in New Viron, and reunites at last with Nettle on Lizard."
+      "note": "Inhumi attack the wedding party. Remora’s conversation with the survivor brings the question of his identity into the open.",
+      "locator": "Return · the ceremony and Remora’s questions",
+      "refs": [
+        17
+      ]
     }
   ],
   "links": [
     {
       "from": "sc-typhon-whorl",
       "to": "sc-silk-enlighten",
-      "kind": "time-jump",
+      "kind": "causal",
+      "label": "The Whorl’s voyage",
       "certainty": "canonical",
-      "label": "300 ship yrs/eons",
-      "shortLabel": "300 ship yrs/eons",
       "books": [
-        "The Sword of the Lictor",
+        "Lake of the Long Sun",
         "Nightside the Long Sun"
       ],
-      "note": "Relativistic speed means ~300 years pass inside the Whorl while millennia elapse on Urth and Ushas."
+      "locator": "Lake · Scylla and Nightside · opening",
+      "refs": [
+        11,
+        14
+      ],
+      "note": "The political and religious order of Viron descends from Typhon’s project. The crossing gives no exact synchronization with Severian."
     },
     {
       "from": "sc-typhon-whorl",
       "to": "sc-typhon-awakes",
-      "kind": "causal",
+      "kind": "foreshadow",
+      "label": "Typhon’s two legacies",
       "certainty": "canonical",
-      "label": "Frozen Monarch",
-      "shortLabel": "Frozen Monarch",
       "books": [
+        "Lake of the Long Sun",
         "The Sword of the Lictor"
       ],
-      "note": "Centuries after launching the Whorl, Typhon's two-headed body is revived by Severian atop his mountain."
+      "locator": "Sword · the mountain and Lake · Scylla",
+      "refs": [
+        10,
+        14
+      ],
+      "note": "The ruler whose surviving body Severian confronts also left a representation aboard the Whorl."
+    },
+    {
+      "from": "sc-green-man",
+      "to": "sc-green-return",
+      "kind": "causal",
+      "label": "A kindness repaid",
+      "certainty": "canonical",
+      "books": [
+        "The Claw of the Conciliator",
+        "The Citadel of the Autarch"
+      ],
+      "locator": "Claw · the fair and Citadel · the rescue",
+      "refs": [
+        9,
+        10
+      ],
+      "note": "The captive who received a file at Saltus returns to free his benefactor."
     },
     {
       "from": "sc-yesod-trial",
       "to": "sc-conciliator",
       "kind": "time-jump",
+      "label": "Return before exile",
       "certainty": "canonical",
-      "label": "-1,000 yrs Urth",
-      "shortLabel": "-1,000 yrs Urth",
       "books": [
         "The Urth of the New Sun"
       ],
-      "note": "Returning from Yesod, Severian drops backward into Typhon's reign and becomes the legendary Conciliator."
+      "locator": "Urth · return from Yesod",
+      "refs": [
+        1
+      ],
+      "note": "The journey home brings Severian to the earlier age in which his own legend begins."
     },
     {
       "from": "sc-conciliator",
+      "to": "sc-dorcas",
+      "kind": "foreshadow",
+      "label": "The Conciliator’s relic",
+      "certainty": "inferred",
+      "books": [
+        "The Urth of the New Sun",
+        "The Shadow of the Torturer"
+      ],
+      "locator": "Urth · healing and Shadow · the Claw",
+      "refs": [
+        1,
+        8
+      ],
+      "note": "The adult whose future lies ahead of the apprentice is also the ancient figure behind the Claw, which Severian finds in his belongings after the duel."
+    },
+    {
+      "from": "sc-prison",
       "to": "sc-valeria-flood",
       "kind": "time-jump",
+      "label": "Corridors forward",
       "certainty": "canonical",
-      "label": "+1,020 yrs Urth",
-      "shortLabel": "+1,020 yrs Urth",
       "books": [
         "The Urth of the New Sun"
       ],
-      "note": "After facing Typhon in Matachin Tower, Severian steps forward past his own departure to Valeria's flood."
+      "locator": "Urth · escape from Typhon",
+      "refs": [
+        1
+      ],
+      "note": "Severian returns to a throne now occupied by Valeria."
     },
     {
       "from": "sc-valeria-flood",
       "to": "sc-apu-punchau",
       "kind": "time-jump",
+      "label": "Flight to antiquity",
       "certainty": "canonical",
-      "label": "Deep past loop",
-      "shortLabel": "Deep past loop",
       "books": [
         "The Urth of the New Sun"
       ],
-      "note": "From drowned Nessus, Severian is cast into Urth's remote Stone Town antiquity as Apu-Punchau."
+      "locator": "Urth · after the inundation",
+      "refs": [
+        1
+      ],
+      "note": "Severian goes into the remote past and lives as Apu-Punchau."
     },
     {
       "from": "sc-apu-punchau",
       "to": "sc-stone-town",
       "kind": "time-loop",
+      "label": "The invocation",
       "certainty": "canonical",
-      "label": "Eidolon summoned",
-      "shortLabel": "Eidolon summoned",
       "books": [
         "The Urth of the New Sun",
         "The Claw of the Conciliator"
       ],
-      "note": "The Cumaean's seance pulls Apu-Punchau's eidolon directly across millennia to confront younger Severian."
+      "locator": "Claw · Stone Town and Urth · the tomb",
+      "refs": [
+        1,
+        9
+      ],
+      "note": "The ancient figure invoked by the Cumaean is a later stage in Severian’s own life."
     },
     {
-      "from": "sc-apu-punchau",
+      "from": "sc-tomb",
       "to": "sc-ushas-dawn",
       "kind": "time-jump",
-      "certainty": "canonical",
       "label": "Return to Ushas",
-      "shortLabel": "Return to Ushas",
+      "certainty": "canonical",
       "books": [
         "The Urth of the New Sun"
       ],
-      "note": "After his death and resurrection in deep antiquity, Severian returns to walk the dawn shores of Ushas."
-    },
-    {
-      "from": "sc-ushas-dawn",
-      "to": "sc-silk-enlighten",
-      "kind": "world-hop",
-      "certainty": "inferred",
-      "label": "Outsider voice",
-      "shortLabel": "Outsider voice",
-      "books": [
-        "The Urth of the New Sun",
-        "Nightside the Long Sun"
+      "locator": "Urth · final crossing",
+      "refs": [
+        1
       ],
-      "note": "Scholars link the Outsider who enlightens Patera Silk to the cosmic New Sun / Severian lineage."
+      "note": "Severian leaves the tomb and reaches the islands of the renewed world."
     },
     {
-      "from": "sc-dorp",
-      "to": "sc-silkhorn-visit",
-      "kind": "world-hop",
+      "from": "sc-ship-death",
+      "to": "sc-tomb",
+      "kind": "foreshadow",
+      "label": "Two deaths",
       "certainty": "canonical",
-      "label": "Dream-visit Urth",
-      "shortLabel": "Dream-visit Urth",
       "books": [
-        "Return to the Whorl"
+        "The Urth of the New Sun"
       ],
-      "note": "On the journey home, before Hide’s wedding, the narrator visits Severian in a dream from Dorp on Blue."
+      "locator": "Urth · explanation in the tomb",
+      "refs": [
+        1
+      ],
+      "note": "The encounter with his body explains what happened on the ship. The order of disclosure reverses the order of experience."
+    },
+    {
+      "from": "sc-gondola",
+      "to": "sc-whorl-exodus",
+      "kind": "causal",
+      "label": "Horn’s book",
+      "certainty": "canonical",
+      "books": [
+        "Exodus from the Long Sun"
+      ],
+      "locator": "Exodus · roof and final pages",
+      "refs": [
+        12,
+        16
+      ],
+      "note": "The proposed biography becomes the text Horn and Nettle assemble after the voyage."
     },
     {
       "from": "sc-silk-stays",
       "to": "sc-horn-green",
       "kind": "convergence",
-      "certainty": "inferred",
       "label": "Horn and Silk",
-      "shortLabel": "Horn and Silk",
+      "certainty": "disputed",
       "books": [
         "Exodus from the Long Sun",
+        "In Green's Jungles"
+      ],
+      "locator": "Green · the dying Horn and Return · the reconstruction",
+      "refs": [
+        6,
+        7,
+        18
+      ],
+      "note": "A Neighbor offers to carry Horn to the man who stayed on the Whorl. The identity of the resulting narrator remains disputed."
+    },
+    {
+      "from": "sc-pajarocu",
+      "to": "sc-horn-green",
+      "kind": "world-hop",
+      "label": "Lander to Green",
+      "certainty": "canonical",
+      "books": [
+        "On Blue's Waters",
+        "In Green's Jungles"
+      ],
+      "locator": "Blue · embarkation and Green · recollections",
+      "refs": [
+        3,
+        7
+      ],
+      "note": "The intended return to the Whorl ends on Green, where Horn receives his fatal wound."
+    },
+    {
+      "from": "sc-horn-green",
+      "to": "sc-whorl-return",
+      "kind": "world-hop",
+      "label": "A passage of identity",
+      "certainty": "disputed",
+      "books": [
         "In Green's Jungles",
         "Return to the Whorl"
       ],
-      "note": "The narrator recalls a Neighbor offering the dying Horn on Green a way to reach Silk. The extent of their shared identity is open to interpretation."
+      "locator": "Green · the offer and Return · the West Pole",
+      "refs": [
+        6,
+        17,
+        18
+      ],
+      "note": "The reconstruction places the narrator aboard the Whorl after Horn’s wound. It does not settle which memories or person have crossed."
+    },
+    {
+      "from": "sc-dorp",
+      "to": "sc-silkhorn-visit",
+      "kind": "world-hop",
+      "label": "An apprentice in the cell",
+      "certainty": "canonical",
+      "books": [
+        "Return to the Whorl"
+      ],
+      "locator": "Return · imprisonment",
+      "refs": [
+        17,
+        18
+      ],
+      "note": "The prisoner’s account connects Dorp with the young Severian of Nessus. This encounter is distinct from the visit to Cilinia’s grave."
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "Urth runs from Apu-Punchau’s people to Ushas. After the break, read the Whorl by shipboard experience and the colonies by events since the landing. The twelve books include The Urth of the New Sun between the first and second series.",
+    "uncertainty": "The Whorl leaves in Typhon’s era. Its position beside the later books does not date Silk’s revolt against the flood on Urth. Horn’s pit, his death on Green and the voice that writes in Gaon raise distinct questions about bodily survival and identity.",
+    "travel": "For Severian, start at the necropolis and follow the trial back to the Conciliator, then the flood, Apu-Punchau and Ushas. The Dorp prisoner’s encounter with an apprentice is placed at Severian’s end of the visit. The later trip to Cilinia’s grave is a separate scene.",
+    "refs": [
+      0,
+      1,
+      11,
+      12,
+      6,
+      17,
+      18
+    ]
+  }
 }

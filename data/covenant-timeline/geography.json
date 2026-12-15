@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "Dual-Axis Earth vs. Land Dilation (~1 Earth day ≈ 1 Land year)",
+  "calendar": "Earth days and Land years",
   "sources": [
     "https://en.wikipedia.org/wiki/The_Chronicles_of_Thomas_Covenant",
     "https://en.wikipedia.org/wiki/Lord_Foul%27s_Bane",
@@ -15,9 +15,27 @@
     "https://en.wikipedia.org/wiki/Fatal_Revenant",
     "https://en.wikipedia.org/wiki/The_Last_Dark",
     "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=9",
-    "https://www.stephenrdonaldson.com/281776FatalRevenantChapter1a.pdf#page=3"
+    "https://www.stephenrdonaldson.com/281776FatalRevenantChapter1a.pdf#page=3",
+    "https://www.stephenrdonaldson.com/fromtheauthor/gi_view.php?Month=11&Year=2004",
+    "https://www.stephenrdonaldson.com/fromtheauthor/gi_view.php?Filter=&Month=02&NewWindow=yes&Year=2004&all=&any=&none=",
+    "https://www.stephenrdonaldson.com/background/publications/covenant2atext.php",
+    "https://www.penguinrandomhouse.com/books/41840/the-illearth-war-by-stephen-r-donaldson/9780307818676/",
+    "https://www.stephenrdonaldson.com/background/publications/covenant4atext2.php",
+    "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=3",
+    "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=2",
+    "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=4",
+    "https://en.wikipedia.org/wiki/The_Power_that_Preserves",
+    "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=5",
+    "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=6",
+    "https://en.wikipedia.org/wiki/The_One_Tree",
+    "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=7",
+    "https://en.wikipedia.org/wiki/White_Gold_Wielder",
+    "https://www.penguinrandomhouse.com/books/294804/against-all-things-ending-by-stephen-r-donaldson/9781101444498/",
+    "https://en.wikipedia.org/wiki/The_Runes_of_the_Earth",
+    "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=8",
+    "https://en.wikipedia.org/wiki/Against_All_Things_Ending"
   ],
-  "note": "The paradigmatic dual-axis time-dilation warp",
+  "note": "Donaldson gives one Earth day to a Land year as a rule of thumb. The two decade-long gaps each span over 3,500 Land years. The rows use separate scales with breaks between visits.",
   "warp": {
     "mode": "dilation",
     "axisA": {
@@ -81,59 +99,41 @@
             "id": "last-chronicles",
             "t0": 600,
             "t1": 700,
-            "weight": 0.8,
+            "weight": 1.9,
             "mode": "linear"
           }
         ]
       },
       "ticks": [
         {
-          "t": 8,
-          "segment": "old-lords-age",
-          "label": "~10,000 yrs prior",
-          "major": true
-        },
-        {
-          "t": 108,
-          "segment": "desecration-age",
-          "label": "~9,000",
-          "major": true
-        },
-        {
-          "t": 188,
-          "segment": "desecration-age",
-          "label": "7,000 prior",
-          "major": false
-        },
-        {
-          "t": 208,
+          "t": 210,
           "segment": "first-chronicles",
-          "label": "Earth Yr 0",
-          "major": true
+          "major": true,
+          "label": "First visit"
         },
         {
-          "t": 308,
+          "t": 310,
           "segment": "first-dilation",
-          "label": "Earth +10",
-          "major": true
+          "major": true,
+          "label": "10 years"
         },
         {
-          "t": 408,
+          "t": 410,
           "segment": "second-chronicles",
-          "label": "Earth Yr 10",
-          "major": true
+          "major": true,
+          "label": "Second series"
         },
         {
-          "t": 508,
+          "t": 510,
           "segment": "second-dilation",
-          "label": "Earth +20",
-          "major": true
+          "major": true,
+          "label": "10 more years"
         },
         {
-          "t": 608,
+          "t": 610,
           "segment": "last-chronicles",
-          "label": "Earth Yr 20",
-          "major": true
+          "major": true,
+          "label": "Last series"
         }
       ]
     },
@@ -198,59 +198,53 @@
             "id": "last-chronicles",
             "t0": 600,
             "t1": 700,
-            "weight": 2.4,
+            "weight": 4.5,
             "mode": "linear"
           }
         ]
       },
       "ticks": [
         {
-          "t": 8,
+          "t": 10,
           "segment": "old-lords-age",
-          "label": "~10,000 yrs prior",
-          "major": true
+          "major": true,
+          "label": "Berek’s age"
         },
         {
-          "t": 108,
+          "t": 110,
           "segment": "desecration-age",
-          "label": "~9,000",
-          "major": true
+          "major": true,
+          "label": "Old Lords"
         },
         {
-          "t": 188,
-          "segment": "desecration-age",
-          "label": "7,000 prior",
-          "major": false
-        },
-        {
-          "t": 208,
+          "t": 210,
           "segment": "first-chronicles",
-          "label": "+47 L Land",
-          "major": true
+          "major": true,
+          "label": "First series"
         },
         {
-          "t": 308,
+          "t": 310,
           "segment": "first-dilation",
-          "label": "+3,500 Land",
-          "major": true
+          "major": true,
+          "label": "Millennia"
         },
         {
-          "t": 408,
+          "t": 410,
           "segment": "second-chronicles",
-          "label": "+3547 Land",
-          "major": true
+          "major": true,
+          "label": "Sunbane"
         },
         {
-          "t": 508,
+          "t": 510,
           "segment": "second-dilation",
-          "label": "+7,050 Land",
-          "major": true
+          "major": true,
+          "label": "Millennia"
         },
         {
-          "t": 608,
+          "t": 610,
           "segment": "last-chronicles",
-          "label": "Final",
-          "major": true
+          "major": true,
+          "label": "Final age"
         }
       ]
     },
@@ -273,7 +267,7 @@
           396
         ],
         "kind": "dilation-band",
-        "ratioLabel": "Earth +10 / +3,500"
+        "ratioLabel": "10 yrs / over 3,500"
       },
       {
         "id": "dil-5",
@@ -286,35 +280,42 @@
           596
         ],
         "kind": "dilation-band",
-        "ratioLabel": "Earth +20 / +7,050"
+        "ratioLabel": "10 yrs / over 3,500"
       },
       {
         "id": "port-1",
         "from": "tc-earth-crash",
-        "to": "tc-staff-quest",
+        "to": "tc-foul-warning",
         "kind": "portal",
-        "ratioLabel": "Hours = Months"
+        "ratioLabel": "First visit"
       },
       {
         "id": "port-2",
-        "from": "tc-earth-40days",
-        "to": "tc-illearth-war",
+        "from": "tc-earth-call",
+        "to": "tc-elena",
         "kind": "portal",
-        "ratioLabel": "~40d = 40 Land yrs"
+        "ratioLabel": "40 Land years"
       },
       {
         "id": "port-3",
-        "from": "tc-earth-7days",
-        "to": "tc-power-preserves",
+        "from": "tc-earth-rescue",
+        "to": "tc-staff-broken",
         "kind": "portal",
-        "ratioLabel": "~7d = 7 Land yrs"
+        "ratioLabel": "Third visit"
       },
       {
         "id": "port-4",
         "from": "tc-earth-abduction-2",
         "to": "tc-wounded-land",
         "kind": "portal",
-        "ratioLabel": "Second Summoning"
+        "ratioLabel": "Second series"
+      },
+      {
+        "id": "port-5",
+        "kind": "portal",
+        "ratioLabel": "Last series",
+        "from": "tc-jeremiah-abducted",
+        "to": "tc-runes-caesures"
       }
     ]
   },
@@ -330,7 +331,7 @@
     {
       "id": "land-track",
       "label": "The Land & Sunbirth Sea",
-      "sublabel": "~10,000-Year Dilated History",
+      "sublabel": "Visits and intervening ages",
       "kind": "world",
       "tint": "#286d8a",
       "axisId": "B"
@@ -338,7 +339,7 @@
     {
       "id": "arch-timewarden",
       "label": "Arch of Time & Caesures",
-      "sublabel": "Timeless Plane & Retrograde Rifts",
+      "sublabel": "Crossings and returns",
       "kind": "realm",
       "tint": "#2b7a57",
       "axisId": "timeless"
@@ -347,135 +348,115 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Reign of the Old High Lords",
+      "label": "Old Lords",
       "track": "land-track",
-      "t0": 15,
-      "t1": 145,
+      "t0": 35,
+      "t1": 135,
       "kind": "reign",
       "books": [
-        "Fatal Revenant",
-        "Lord Foul's Bane"
+        "Lord Foul's Bane",
+        "Fatal Revenant"
       ],
-      "note": "~10,000–9,000 prior — Berek Halfhand, Damelon Giantfriend, and Loric Vilesilencer through High Lord Kevin Landwaster.",
-      "t0Range": [
-        5,
-        15
-      ],
-      "t1Range": [
-        145,
-        155
-      ]
+      "note": "From Berek’s work on the Staff to Kevin’s destruction of the Land."
     },
     {
       "id": "sp-2",
-      "label": "Covenant's First Earth Decade",
+      "label": "Covenant on Earth",
       "track": "earth-track",
-      "t0": 285,
-      "t1": 412,
-      "kind": "lifespan",
+      "t0": 292,
+      "t1": 405,
+      "kind": "dilation",
       "books": [
         "The Wounded Land"
       ],
-      "note": "Earth Yrs 0–10 — Ten lonely years at Haven Farm while ~3,500 years pass in the Land."
+      "note": "A decade passes on Earth after Foul’s defeat."
     },
     {
       "id": "sp-3",
-      "label": "Sunbane & Clave Dominion",
+      "label": "Sunbane",
       "track": "land-track",
-      "t0": 340,
-      "t1": 488,
+      "t0": 411,
+      "t1": 493,
       "kind": "era",
       "books": [
         "The Wounded Land",
         "The One Tree",
         "White Gold Wielder"
       ],
-      "note": "~3,500 Land Yrs — Centuries of cyclical Rain, Fertility, Pestilence, and Desert blights enforced by the Clave.",
-      "t0Range": [
-        330,
-        340
-      ],
-      "t1Range": [
-        488,
-        498
-      ]
+      "note": "From Linden’s first sight of the blighted Land to the restoration of the Staff."
     },
     {
       "id": "sp-4",
-      "label": "Linden's Earth Decade",
+      "label": "Linden on Earth",
       "track": "earth-track",
-      "t0": 490,
-      "t1": 612,
-      "kind": "lifespan",
+      "t0": 493,
+      "t1": 604,
+      "kind": "dilation",
       "books": [
         "The Runes of the Earth"
       ],
-      "note": "Earth Yrs 10–20 — Linden practices medicine and adopts Jeremiah while ~3,500+ years pass under Kevin's Dirt."
+      "note": "Linden returns to Haven Farm and adopts Jeremiah."
     },
     {
       "id": "sp-5",
-      "label": "Covenant as Timewarden",
+      "label": "Inside the Arch",
       "track": "arch-timewarden",
       "t0": 488,
-      "t1": 646,
+      "t1": 642,
       "kind": "hibernation",
       "books": [
         "White Gold Wielder",
         "The Runes of the Earth",
         "Fatal Revenant"
       ],
-      "note": "Timeless Arch State — Covenant dwells outside linear time inside the Arch of Time until Linden resurrects him in Andelain."
+      "note": "Covenant becomes the Timewarden and remains in the Arch until Linden restores his body."
     }
   ],
   "events": [
     {
       "id": "tc-berek-staff",
-      "name": "Berek Forges Staff of Law",
-      "t": 25,
+      "name": "Berek Learns the Words",
+      "t": 35,
       "segment": "old-lords-age",
-      "date": "~10,000 yrs prior",
+      "date": "Age of Berek",
       "era": "old-lords-age",
       "track": "land-track",
-      "kind": "milestone",
+      "kind": "revelation",
       "major": true,
       "books": [
         "Fatal Revenant"
       ],
-      "note": "During the visit to Berek, the Theomach teaches him the Seven Words of Power. Berek will make the first Staff of Law.",
-      "tRange": [
-        16,
-        34
-      ],
+      "note": "Linden witnesses the Theomach teach Berek the Seven Words of Power. This is the distant destination of her second journey into the past.",
+      "locator": "Fatal Revenant · The Theomach at Berek’s camp",
       "refs": [
-        5,
-        7,
-        8
-      ]
+        5
+      ],
+      "certainty": "inferred"
     },
     {
-      "id": "tc-damelon-revelstone",
-      "name": "Damelon Builds Revelstone",
-      "t": 72,
+      "id": "tc-earthblood",
+      "name": "At the EarthBlood",
+      "t": 48,
       "segment": "old-lords-age",
-      "date": "~9,500 yrs prior",
+      "date": "Berek’s era",
       "era": "old-lords-age",
       "track": "land-track",
-      "kind": "milestone",
+      "kind": "revelation",
       "books": [
-        "Lord Foul's Bane"
+        "Fatal Revenant"
       ],
-      "note": "Giants carve Lord's Keep into the mountain face, forging the enduring bond with the Old Lords.",
-      "tRange": [
-        63,
-        81
+      "note": "Linden discovers the deception behind the riders. The man claiming to be Covenant is Roger.",
+      "locator": "Fatal Revenant · The false Covenant",
+      "refs": [
+        5
       ]
     },
     {
       "id": "tc-kevin-desecration",
-      "name": "Kevin's Ritual of Desecration",
-      "t": 142,
+      "name": "The Old Lords Fall",
+      "t": 135,
       "segment": "desecration-age",
-      "date": "~9,000 yrs prior",
+      "date": "Before the first visit",
       "era": "desecration-age",
       "track": "land-track",
       "kind": "apocalypse",
@@ -483,14 +464,20 @@
       "books": [
         "Lord Foul's Bane"
       ],
-      "note": "Despairing Kevin destroys the Land to thwart Foul, leaving the Seven Wards and the dormant veil of Kevin's Dirt."
+      "note": "The Lords face the legacy of Kevin’s destruction of the Land. The plate leaves its distance from Covenant’s arrival open.",
+      "locator": "Lord Foul's Bane · The history behind the Staff",
+      "refs": [
+        14,
+        0
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "tc-earth-crash",
-      "name": "Car Crash & First Summoning",
-      "t": 210,
+      "name": "Covenant Leaves His World",
+      "t": 204,
       "segment": "first-chronicles",
-      "date": "Earth Year 0",
+      "date": "First summons",
       "era": "first-chronicles",
       "track": "earth-track",
       "kind": "jump",
@@ -498,28 +485,74 @@
       "books": [
         "Lord Foul's Bane"
       ],
-      "note": "Struck down in town while alienated by leprosy, Covenant crosses into the Land onto Kevin's Watch."
+      "note": "An accident interrupts Covenant’s walk through town. He regains consciousness in the Land.",
+      "locator": "Lord Foul's Bane · The accident in town",
+      "refs": [
+        1,
+        15
+      ]
     },
     {
-      "id": "tc-revelstone-council",
-      "name": "Council of Lords at Revelstone",
-      "t": 216,
+      "id": "tc-foul-warning",
+      "name": "Foul’s Warning",
+      "t": 211,
       "segment": "first-chronicles",
-      "date": "Land Year +0",
+      "date": "First visit",
+      "era": "first-chronicles",
+      "track": "land-track",
+      "kind": "revelation",
+      "books": [
+        "Lord Foul's Bane"
+      ],
+      "note": "Foul sends Covenant to warn the Lords of the danger if Drool keeps the Staff of Law.",
+      "locator": "Lord Foul's Bane · Drool and the Despiser",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "id": "tc-lena",
+      "name": "Lena and the Hurtloam",
+      "t": 218,
+      "segment": "first-chronicles",
+      "date": "First visit",
       "era": "first-chronicles",
       "track": "land-track",
       "kind": "milestone",
       "books": [
         "Lord Foul's Bane"
       ],
-      "note": "Escorted by Atiaran and Foamfollower, Covenant meets High Lord Prothall and Mhoram at Revelstone before setting out for Mount Thunder."
+      "note": "Lena heals Covenant. He rapes her, and the consequences reach him decades later in the Land.",
+      "locator": "Lord Foul's Bane · The descent from Kevin’s Watch",
+      "refs": [
+        1,
+        15
+      ]
+    },
+    {
+      "id": "tc-revelstone-council",
+      "name": "Council at Revelstone",
+      "t": 226,
+      "segment": "first-chronicles",
+      "date": "First visit",
+      "era": "first-chronicles",
+      "track": "land-track",
+      "kind": "milestone",
+      "books": [
+        "Lord Foul's Bane"
+      ],
+      "note": "Covenant delivers the message. The Lords choose a small company to recover the Staff.",
+      "locator": "Lord Foul's Bane · The Lords hear the warning",
+      "refs": [
+        1
+      ]
     },
     {
       "id": "tc-staff-quest",
-      "name": "Quest for Staff & Fire-Lions",
-      "t": 228,
+      "name": "Fire-Lions at Mount Thunder",
+      "t": 234,
       "segment": "first-chronicles",
-      "date": "Land Year +0",
+      "date": "End of first visit",
       "era": "first-chronicles",
       "track": "land-track",
       "kind": "battle",
@@ -527,226 +560,636 @@
       "books": [
         "Lord Foul's Bane"
       ],
-      "note": "Covenant rides with Mhoram and Saltheart Foamfollower to Mount Thunder, recovers the Staff of Law, and wakes the Fire-Lions."
+      "note": "The company recovers the Staff. Covenant summons the Fire-Lions, and Drool’s death releases him from the Land.",
+      "locator": "Lord Foul's Bane · Escape from Drool",
+      "refs": [
+        14,
+        1
+      ]
     },
     {
-      "id": "tc-earth-40days",
-      "name": "Earth Call & 40-Day Lapse",
-      "t": 244,
+      "id": "tc-earth-call",
+      "name": "Joan’s Telephone Call",
+      "t": 243,
       "segment": "first-chronicles",
-      "date": "Earth +~40 Days",
+      "date": "Earth interval disputed",
       "era": "first-chronicles",
       "track": "earth-track",
       "kind": "jump",
       "books": [
         "The Illearth War"
       ],
-      "note": "Roughly six weeks after waking in hospital, Covenant answers Joan's phone call and is pulled back to the Land."
+      "note": "A second summons interrupts Joan’s call. Jacket copy and the account in the opening chapters disagree on the Earth interval.",
+      "locator": "The Illearth War · Opening call from Joan",
+      "refs": [
+        12,
+        11,
+        2,
+        9
+      ],
+      "certainty": "disputed"
+    },
+    {
+      "id": "tc-elena",
+      "name": "High Lord Elena",
+      "t": 249,
+      "segment": "first-chronicles",
+      "date": "40 Land years later",
+      "era": "first-chronicles",
+      "track": "land-track",
+      "kind": "revelation",
+      "books": [
+        "The Illearth War"
+      ],
+      "note": "Covenant discovers that his daughter Elena leads the Lords. Hile Troy commands their army.",
+      "locator": "The Illearth War · The second summons",
+      "refs": [
+        12,
+        2,
+        14
+      ]
+    },
+    {
+      "id": "tc-troy",
+      "name": "Troy’s Bargain",
+      "t": 256,
+      "segment": "first-chronicles",
+      "date": "During Elena’s quest",
+      "era": "first-chronicles",
+      "track": "land-track",
+      "kind": "divergence",
+      "books": [
+        "The Illearth War"
+      ],
+      "note": "Troy trades his future to the Forestal to save the army. His campaign and Elena’s search run in parallel.",
+      "locator": "The Illearth War · Retreat to Garroting Deep",
+      "refs": [
+        16,
+        2
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "tc-illearth-war",
-      "name": "Illearth War & Law of Death",
-      "t": 252,
+      "name": "Elena Calls Kevin",
+      "t": 263,
       "segment": "first-chronicles",
-      "date": "Land Year +40",
+      "date": "During Troy’s campaign",
       "era": "first-chronicles",
       "track": "land-track",
-      "kind": "apocalypse",
+      "kind": "death",
       "major": true,
       "books": [
         "The Illearth War"
       ],
-      "note": "Forty Land years later, High Lord Elena summons her father, drinks the Earthblood, breaks the Law of Death, and perishes."
+      "note": "Elena breaks the Law of Death to summon Kevin. Foul turns Kevin against her and both Elena and the Staff are lost.",
+      "locator": "The Illearth War · The EarthBlood",
+      "refs": [
+        16,
+        2
+      ]
     },
     {
-      "id": "tc-earth-7days",
-      "name": "Snakebite Rescue & 7-Day Gap",
-      "t": 274,
+      "id": "tc-refused",
+      "name": "Mhoram Releases Covenant",
+      "t": 270,
       "segment": "first-chronicles",
-      "date": "Earth +~47 Days",
+      "date": "Seven Land years later",
+      "era": "first-chronicles",
+      "track": "arch-timewarden",
+      "kind": "jump",
+      "books": [
+        "The Power That Preserves"
+      ],
+      "note": "Covenant asks Mhoram to let him return to the girl bitten by a snake. Mhoram releases him.",
+      "locator": "The Power That Preserves · The interrupted summons",
+      "refs": [
+        17
+      ]
+    },
+    {
+      "id": "tc-earth-rescue",
+      "name": "The Girl Is Safe",
+      "t": 276,
+      "segment": "first-chronicles",
+      "date": "Between summonses",
       "era": "first-chronicles",
       "track": "earth-track",
       "kind": "jump",
       "books": [
         "The Power That Preserves"
       ],
-      "note": "One week later, Covenant risks his own life saving a snake-bitten girl and returns willingly to save the Land."
+      "note": "After helping the girl, Covenant accepts another summons to the Land.",
+      "locator": "The Power That Preserves · The rescue in the woods",
+      "refs": [
+        17
+      ]
+    },
+    {
+      "id": "tc-staff-broken",
+      "name": "The Staff Breaks",
+      "t": 283,
+      "segment": "first-chronicles",
+      "date": "Third visit",
+      "era": "first-chronicles",
+      "track": "land-track",
+      "kind": "battle",
+      "books": [
+        "The Power That Preserves"
+      ],
+      "note": "Covenant faces Elena in death. The power of his ring destroys the Staff, with consequences that surface in the next series.",
+      "locator": "The Power That Preserves · Confrontation with Elena",
+      "refs": [
+        16,
+        17
+      ]
     },
     {
       "id": "tc-power-preserves",
-      "name": "Endless Winter & Foul Banished",
-      "t": 286,
+      "name": "The Illearth Stone Shatters",
+      "t": 292,
       "segment": "first-chronicles",
-      "date": "Land Year +47",
+      "date": "End of third visit",
       "era": "first-chronicles",
       "track": "land-track",
-      "kind": "convergence",
+      "kind": "battle",
       "major": true,
       "books": [
         "The Power That Preserves"
       ],
-      "note": "After seven Land years of Endless Winter, Foamfollower sacrifices himself in molten rock and Covenant shatters the Illearth Stone."
+      "note": "Covenant and Foamfollower confront Foul. Covenant turns the Stone’s force against it and defeats the Despiser.",
+      "locator": "The Power That Preserves · Ridjeck Thome",
+      "refs": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "tc-wildwood",
+      "name": "Wildwood at Gallows Howe",
+      "t": 318,
+      "segment": "first-dilation",
+      "date": "After Foul’s first defeat",
+      "era": "first-dilation",
+      "track": "land-track",
+      "kind": "revelation",
+      "books": [
+        "The Last Dark"
+      ],
+      "note": "The Ranyhyn take the pair into the past. Mahrtiir asks to become a Forestal. The exact year within this interval is uncertain.",
+      "locator": "The Last Dark · Linden and Mahrtiir meet Wildwood",
+      "refs": [
+        6
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "tc-dilation-1",
-      "name": "10 Earth Yrs = 3,500 Land Yrs",
-      "t": 350,
+      "name": "A Decade at Haven Farm",
+      "t": 360,
       "segment": "first-dilation",
-      "date": "Earth +10 / +3,500 L",
+      "date": "10 Earth years",
       "era": "first-dilation",
-      "track": "arch-timewarden",
-      "kind": "divergence",
-      "major": true,
-      "books": [
-        "The Wounded Land"
-      ],
-      "note": "At roughly 1 Earth day per Land year, Covenant's ten years at Haven Farm span ~3,500 years of Sunbane decay."
-    },
-    {
-      "id": "tc-earth-abduction-2",
-      "name": "Haven Farm & Linden Summoned",
-      "t": 412,
-      "segment": "second-chronicles",
-      "date": "Earth Year 10",
-      "era": "second-chronicles",
       "track": "earth-track",
-      "kind": "jump",
-      "major": true,
-      "books": [
-        "The Wounded Land"
-      ],
-      "note": "Ten Earth years later, Covenant and physician Dr. Linden Avery are pulled into the Land during a cult attack on Joan."
-    },
-    {
-      "id": "tc-wounded-land",
-      "name": "Sunbane Era & Revelstone",
-      "t": 428,
-      "segment": "second-chronicles",
-      "date": "Land ~+3,547 Yrs",
-      "era": "second-chronicles",
-      "track": "land-track",
       "kind": "milestone",
       "major": true,
       "books": [
         "The Wounded Land"
       ],
-      "note": "Covenant and Linden discover a blood-ruled Land 3,500 years later and join Giants and Haruchai at Andelain."
+      "note": "A decade passes for Covenant. The Land experiences more than 3,500 years between the first and second series.",
+      "locator": "The Wounded Land · Covenant’s isolation",
+      "refs": [
+        10,
+        13,
+        16
+      ],
+      "certainty": "inferred"
     },
     {
-      "id": "tc-one-tree-voyage",
-      "name": "Voyage of Starfare's Gem",
-      "t": 456,
+      "id": "tc-earth-abduction-2",
+      "name": "Linden and Covenant Cross",
+      "t": 405,
       "segment": "second-chronicles",
-      "date": "Land ~+3,547 Yrs",
+      "date": "End of the decade",
+      "era": "second-chronicles",
+      "track": "earth-track",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "The Wounded Land"
+      ],
+      "note": "Covenant tries to save Joan. Linden Avery is drawn into the Land with him.",
+      "locator": "The Wounded Land · Joan and the cult",
+      "refs": [
+        16,
+        18
+      ]
+    },
+    {
+      "id": "tc-wounded-land",
+      "name": "Life Under the Sunbane",
+      "t": 411,
+      "segment": "second-chronicles",
+      "date": "Second Chronicles",
       "era": "second-chronicles",
       "track": "land-track",
       "kind": "discovery",
       "major": true,
       "books": [
-        "The One Tree"
+        "The Wounded Land"
       ],
-      "note": "Sailing across the Sunbirth Sea with Giants, Cail, Vain, and Findail, Covenant refuses to cut the One Tree lest he wake the Worm."
+      "note": "Two villagers teach the visitors to survive the changing conditions under the Sunbane.",
+      "locator": "The Wounded Land · Sunder and Hollian",
+      "refs": [
+        18
+      ]
     },
     {
-      "id": "tc-covenant-sacrifice",
-      "name": "End of Sunbane & New Staff",
-      "t": 484,
+      "id": "tc-vain",
+      "name": "Vain in Andelain",
+      "t": 417,
       "segment": "second-chronicles",
-      "date": "Land ~+3,548 Yrs",
+      "date": "After the separation",
+      "era": "second-chronicles",
+      "track": "land-track",
+      "kind": "divergence",
+      "books": [
+        "The Wounded Land"
+      ],
+      "note": "The Clave captures Linden and the villagers. Covenant enters Andelain and acquires Vain.",
+      "locator": "The Wounded Land · Covenant meets the Dead",
+      "refs": [
+        19
+      ]
+    },
+    {
+      "id": "tc-banefire-discovery",
+      "name": "The Cost of the Broken Staff",
+      "t": 423,
+      "segment": "second-chronicles",
+      "date": "Revelstone",
+      "era": "second-chronicles",
+      "track": "land-track",
+      "kind": "revelation",
+      "books": [
+        "The Wounded Land"
+      ],
+      "note": "Covenant learns why the Sunbane could take hold and frees the prisoners. He needs wood from the One Tree.",
+      "locator": "The Wounded Land · The Clave’s prisoners",
+      "refs": [
+        19
+      ]
+    },
+    {
+      "id": "tc-search",
+      "name": "The Giants’ Search",
+      "t": 429,
+      "segment": "second-chronicles",
+      "date": "Before the voyage",
       "era": "second-chronicles",
       "track": "land-track",
       "kind": "convergence",
-      "major": true,
       "books": [
-        "White Gold Wielder"
+        "The Wounded Land"
       ],
-      "note": "Covenant yields his ring to defeat Foul without destroying the Arch; Vain and Findail fuse so Linden can forge a new Staff of Law."
+      "note": "Covenant persuades a company of Giants to help him look for the One Tree.",
+      "locator": "The Wounded Land · Seadreamer’s vision",
+      "refs": [
+        19
+      ]
     },
     {
-      "id": "tc-timewarden-ascend",
-      "name": "Covenant Enters Arch of Time",
-      "t": 492,
+      "id": "tc-sail",
+      "name": "Aboard Starfare’s Gem",
+      "t": 436,
       "segment": "second-chronicles",
-      "date": "Timeless Arch",
+      "date": "Departure",
       "era": "second-chronicles",
-      "track": "arch-timewarden",
-      "kind": "revelation",
-      "major": true,
-      "books": [
-        "White Gold Wielder"
-      ],
-      "note": "While Covenant's mortal body dies on Earth at Haven Farm, his spirit abides timelessly within the Arch of Time."
-    },
-    {
-      "id": "tc-dilation-2",
-      "name": "Second 3,500-Year Dilation",
-      "t": 550,
-      "segment": "second-dilation",
-      "date": "Earth +20 / +7,050 L",
-      "era": "second-dilation",
-      "track": "arch-timewarden",
+      "track": "land-track",
       "kind": "divergence",
-      "major": true,
       "books": [
-        "The Runes of the Earth"
+        "The One Tree"
       ],
-      "note": "Linden's ten years on Earth raising Jeremiah equate to another ~3,500+ Land years blinded by Kevin's Dirt."
+      "note": "Linden, Covenant and Vain sail with the Giants. Sunder and Hollian stay to oppose the Clave.",
+      "locator": "The One Tree · The Search puts to sea",
+      "refs": [
+        19
+      ]
     },
     {
-      "id": "tc-jeremiah-abducted",
-      "name": "Abduction of Jeremiah",
-      "t": 608,
-      "segment": "last-chronicles",
-      "date": "Earth Year 20",
-      "era": "last-chronicles",
-      "track": "earth-track",
-      "kind": "jump",
-      "major": true,
+      "id": "tc-elohim",
+      "name": "The Elohim Silence Covenant",
+      "t": 442,
+      "segment": "second-chronicles",
+      "date": "First port",
+      "era": "second-chronicles",
+      "track": "land-track",
+      "kind": "milestone",
       "books": [
-        "The Runes of the Earth"
+        "The One Tree"
       ],
-      "note": "Ten Earth years after White Gold Wielder, Roger Covenant and mad Joan abduct Linden's adopted son Jeremiah into the Land."
+      "note": "The Elohim close Covenant’s mind. Linden takes responsibility for the voyage and Findail joins the ship.",
+      "locator": "The One Tree · The price of directions",
+      "refs": [
+        19,
+        20
+      ]
     },
     {
-      "id": "tc-runes-caesures",
-      "name": "Kevin's Dirt & First Caesures",
-      "t": 622,
-      "segment": "last-chronicles",
-      "date": "Final Age (+7,050 L)",
-      "era": "last-chronicles",
+      "id": "tc-kasreyn",
+      "name": "The Bhrathair Court",
+      "t": 448,
+      "segment": "second-chronicles",
+      "date": "During repairs",
+      "era": "second-chronicles",
+      "track": "land-track",
+      "kind": "milestone",
+      "books": [
+        "The One Tree"
+      ],
+      "note": "Linden enters Covenant’s consciousness and ends the stasis imposed by the Elohim.",
+      "locator": "The One Tree · Kasreyn’s intervention",
+      "refs": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "tc-brinn",
+      "name": "Brinn Becomes Guardian",
+      "t": 455,
+      "segment": "second-chronicles",
+      "date": "Isle of the One Tree",
+      "era": "second-chronicles",
+      "track": "land-track",
+      "kind": "milestone",
+      "books": [
+        "The One Tree"
+      ],
+      "note": "Brinn takes the Guardian’s place and the company reaches the Tree.",
+      "locator": "The One Tree · The Guardian’s challenge",
+      "refs": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "tc-one-tree-voyage",
+      "name": "The Isle Sinks",
+      "t": 462,
+      "segment": "second-chronicles",
+      "date": "End of the Search",
+      "era": "second-chronicles",
       "track": "land-track",
       "kind": "apocalypse",
       "major": true,
       "books": [
+        "The One Tree"
+      ],
+      "note": "Trying to obtain wood disturbs the Worm. The company flees without a branch as the Isle sinks.",
+      "locator": "The One Tree · The Worm stirs",
+      "refs": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "tc-raver",
+      "name": "Honninscrave’s Sacrifice",
+      "t": 470,
+      "segment": "second-chronicles",
+      "date": "Return to Revelstone",
+      "era": "second-chronicles",
+      "track": "land-track",
+      "kind": "battle",
+      "books": [
+        "White Gold Wielder"
+      ],
+      "note": "Honninscrave gives his life to make the Raver vulnerable.",
+      "locator": "White Gold Wielder · The Raver in the Clave",
+      "refs": [
+        21
+      ]
+    },
+    {
+      "id": "tc-banefire",
+      "name": "The Banefire Goes Out",
+      "t": 477,
+      "segment": "second-chronicles",
+      "date": "After the Raver falls",
+      "era": "second-chronicles",
+      "track": "land-track",
+      "kind": "milestone",
+      "books": [
+        "White Gold Wielder"
+      ],
+      "note": "Quenching the Banefire stops the Sunbane from worsening. Its effects still remain.",
+      "locator": "White Gold Wielder · Covenant enters the fire",
+      "refs": [
+        21,
+        22
+      ]
+    },
+    {
+      "id": "tc-covenant-sacrifice",
+      "name": "Covenant Gives Up the Ring",
+      "t": 484,
+      "segment": "second-chronicles",
+      "date": "Mount Thunder",
+      "era": "second-chronicles",
+      "track": "land-track",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "White Gold Wielder"
+      ],
+      "note": "Foul turns the ring against Covenant and kills him. Covenant’s spirit sustains the Arch against the attack.",
+      "locator": "White Gold Wielder · Surrender to Foul",
+      "refs": [
+        21
+      ]
+    },
+    {
+      "id": "tc-timewarden-ascend",
+      "name": "Within the Arch",
+      "t": 488,
+      "segment": "second-chronicles",
+      "date": "Outside mortal time",
+      "era": "second-chronicles",
+      "track": "arch-timewarden",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "White Gold Wielder"
+      ],
+      "note": "The dead Covenant endures within the Arch until Linden calls him back.",
+      "locator": "White Gold Wielder · Covenant’s spirit",
+      "refs": [
+        21,
+        23
+      ]
+    },
+    {
+      "id": "tc-staff-made",
+      "name": "Linden Makes a New Staff",
+      "t": 493,
+      "segment": "second-chronicles",
+      "date": "End of the Second Chronicles",
+      "era": "second-chronicles",
+      "track": "land-track",
+      "kind": "convergence",
+      "books": [
+        "White Gold Wielder"
+      ],
+      "note": "Using the ring, Linden unites Vain and Findail in a new Staff of Law and heals the Sunbane.",
+      "locator": "White Gold Wielder · Vain and Findail",
+      "refs": [
+        21
+      ]
+    },
+    {
+      "id": "tc-waynhim",
+      "name": "The Waynhim Guard the Staff",
+      "t": 516,
+      "segment": "second-dilation",
+      "date": "After the Sunbane",
+      "era": "second-dilation",
+      "track": "land-track",
+      "kind": "discovery",
+      "books": [
         "The Runes of the Earth"
       ],
-      "note": "Linden meets Anele, Stave, and Liand beneath Kevin's Dirt as Joan's tortured ring rips destructive Caesures across the Land."
+      "note": "This is the era Linden reaches by entering a caesure. The Waynhim have kept the Staff since Anele lost it.",
+      "locator": "The Runes of the Earth · The hidden Staff",
+      "refs": [
+        7,
+        24
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "tc-staff-recovered",
       "name": "Linden Recovers Her Staff",
-      "t": 629,
-      "segment": "last-chronicles",
+      "t": 527,
+      "segment": "second-dilation",
       "date": "Over 3,000 Land years back",
-      "era": "last-chronicles",
+      "era": "second-dilation",
       "track": "arch-timewarden",
       "kind": "jump",
       "major": true,
       "books": [
         "The Runes of the Earth"
       ],
-      "note": "In The Runes of the Earth, a caesure takes Linden and her companions back more than 3,000 years. She recovers the Staff of Law from its Waynhim guardians.",
+      "note": "Linden travels into the past, finds the Staff with the Waynhim and reclaims it.",
+      "locator": "The Runes of the Earth · The Waynhim’s refuge",
       "refs": [
         7,
-        8
+        24
+      ]
+    },
+    {
+      "id": "tc-dilation-2",
+      "name": "Linden Raises Jeremiah",
+      "t": 560,
+      "segment": "second-dilation",
+      "date": "10 more Earth years",
+      "era": "second-dilation",
+      "track": "earth-track",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Runes of the Earth"
+      ],
+      "note": "While Linden cares for Jeremiah, several more millennia pass in the Land.",
+      "locator": "The Runes of the Earth · Linden’s adopted son",
+      "refs": [
+        10,
+        21
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "tc-jeremiah-abducted",
+      "name": "Roger Takes Jeremiah",
+      "t": 604,
+      "segment": "last-chronicles",
+      "date": "End of the second decade",
+      "era": "last-chronicles",
+      "track": "earth-track",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Runes of the Earth"
+      ],
+      "note": "Roger takes Joan and Jeremiah. Linden follows them into the Land.",
+      "locator": "The Runes of the Earth · The hospital attack",
+      "refs": [
+        25
+      ]
+    },
+    {
+      "id": "tc-runes-caesures",
+      "name": "Anele and the Falls",
+      "t": 609,
+      "segment": "last-chronicles",
+      "date": "Final age",
+      "era": "last-chronicles",
+      "track": "land-track",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "The Runes of the Earth"
+      ],
+      "note": "Linden learns how disruptions of time might let her reach the place where Anele lost the Staff.",
+      "locator": "The Runes of the Earth · Esmer explains the caesures",
+      "refs": [
+        25,
+        24
+      ]
+    },
+    {
+      "id": "tc-demondim",
+      "name": "Demondim at Revelstone",
+      "t": 618,
+      "segment": "last-chronicles",
+      "date": "Return to the final age",
+      "era": "last-chronicles",
+      "track": "land-track",
+      "kind": "jump",
+      "books": [
+        "The Runes of the Earth"
+      ],
+      "note": "Linden makes another caesure to escape the past. The Demondim come through too and lay siege to Revelstone.",
+      "locator": "The Runes of the Earth · Second caesure",
+      "refs": [
+        24
+      ]
+    },
+    {
+      "id": "tc-revenant",
+      "name": "The Riders Arrive",
+      "t": 622,
+      "segment": "last-chronicles",
+      "date": "During the siege",
+      "era": "last-chronicles",
+      "track": "land-track",
+      "kind": "revelation",
+      "books": [
+        "Fatal Revenant"
+      ],
+      "note": "Linden already holds the Staff as the apparent Covenant and Jeremiah enter Revelstone.",
+      "locator": "Fatal Revenant · Chapter 1, Reunion",
+      "refs": [
+        8,
+        5
       ]
     },
     {
       "id": "tc-caesure-jump",
       "name": "Linden Visits Berek",
-      "t": 636,
+      "t": 627,
       "segment": "last-chronicles",
-      "date": "Final Age → −10k Yrs",
+      "date": "About 10,000 years back",
       "era": "last-chronicles",
       "track": "arch-timewarden",
       "kind": "jump",
@@ -754,54 +1197,57 @@
       "books": [
         "Fatal Revenant"
       ],
-      "note": "Linden already has the Staff when Fatal Revenant opens. The apparent Covenant and Jeremiah take her to Berek’s era, around 10,000 years in the past.",
+      "note": "The apparent Covenant and Jeremiah take Linden some 10,000 years into the past. The Theomach warns about changing history.",
+      "locator": "Fatal Revenant · The Theomach’s warning",
       "refs": [
         5,
-        7,
         8
+      ]
+    },
+    {
+      "id": "tc-mahdoubt",
+      "name": "Mahdoubt’s Return Journey",
+      "t": 637,
+      "segment": "last-chronicles",
+      "date": "Back to the final age",
+      "era": "last-chronicles",
+      "track": "arch-timewarden",
+      "kind": "jump",
+      "books": [
+        "Fatal Revenant"
+      ],
+      "note": "Mahdoubt helps Linden return to her own time. Linden then sets out for the krill.",
+      "locator": "Fatal Revenant · Return to Revelstone",
+      "refs": [
+        5
       ]
     },
     {
       "id": "tc-covenant-reborn",
       "name": "Resurrection in Andelain",
-      "t": 648,
+      "t": 642,
       "segment": "last-chronicles",
-      "date": "Final Age (+7,050 L)",
+      "date": "End of Fatal Revenant",
       "era": "last-chronicles",
       "track": "land-track",
-      "kind": "paradox",
+      "kind": "milestone",
       "major": true,
       "books": [
         "Fatal Revenant"
       ],
-      "note": "After returning to her own age, Linden uses her Staff, white gold and the krill to restore Covenant to life in Andelain.",
+      "note": "Linden restores Covenant to mortal life. The next volume resumes at this same moment.",
+      "locator": "Fatal Revenant · The krill and the ring",
       "refs": [
         5,
-        7,
-        8
+        23
       ]
     },
     {
-      "id": "tc-lost-deep",
-      "name": "Lost Deep & Jeremiah Freed",
-      "t": 664,
-      "segment": "last-chronicles",
-      "date": "Final Age",
-      "era": "last-chronicles",
-      "track": "land-track",
-      "kind": "battle",
-      "major": true,
-      "books": [
-        "Against All Things Ending"
-      ],
-      "note": "Covenant and Linden bargain with the Insequent, defeat the Harrow, and free Jeremiah from his croyel torment at the Lost Deep."
-    },
-    {
       "id": "tc-worm-wakes",
-      "name": "Awakening of the Worm",
-      "t": 674,
+      "name": "The Worm Wakes",
+      "t": 646,
       "segment": "last-chronicles",
-      "date": "Final Age",
+      "date": "At the resurrection",
       "era": "last-chronicles",
       "track": "arch-timewarden",
       "kind": "apocalypse",
@@ -809,43 +1255,243 @@
       "books": [
         "Against All Things Ending"
       ],
-      "note": "Driven by broken Laws of Death and Time, the colossal Worm of the World's End wakes to drink Earth's heart."
+      "note": "Covenant returns with memories of the Arch and recognizes the catastrophe unleashed by his return.",
+      "locator": "Against All Things Ending · Covenant’s fractured memories",
+      "refs": [
+        26,
+        23
+      ]
     },
     {
-      "id": "tc-elemesnedene-battle",
-      "name": "Battle of Elemesnedene",
-      "t": 682,
+      "id": "tc-lost-deep",
+      "name": "Jeremiah in the Lost Deep",
+      "t": 650,
       "segment": "last-chronicles",
-      "date": "Final Dark",
+      "date": "After Andelain",
       "era": "last-chronicles",
       "track": "land-track",
-      "kind": "battle",
+      "kind": "discovery",
       "major": true,
       "books": [
-        "The Last Dark"
+        "Against All Things Ending"
       ],
-      "note": "Linden's company survives the Elohim's desperation, defeats Kastenessen and Roger, and reaches the collapsing edge of Time."
+      "note": "The Harrow leads Linden to Jeremiah. Covenant traps the croyel with the krill, but Jeremiah remains bound.",
+      "locator": "Against All Things Ending · The Harrow’s bargain",
+      "refs": [
+        26
+      ]
     },
     {
-      "id": "tc-longwrath-pass",
-      "name": "Redemption of Longwrath",
-      "t": 689,
+      "id": "tc-anele",
+      "name": "Anele Frees Jeremiah",
+      "t": 654,
       "segment": "last-chronicles",
-      "date": "Final Dark",
+      "date": "After the escape",
       "era": "last-chronicles",
       "track": "land-track",
       "kind": "death",
       "books": [
+        "Against All Things Ending"
+      ],
+      "note": "Anele gives his life to kill the croyel. Jeremiah still cannot communicate freely.",
+      "locator": "Against All Things Ending · Anele’s intervention",
+      "refs": [
+        26
+      ]
+    },
+    {
+      "id": "tc-bones",
+      "name": "Jeremiah’s Bone Structure",
+      "t": 658,
+      "segment": "last-chronicles",
+      "date": "While Covenant seeks Joan",
+      "era": "last-chronicles",
+      "track": "land-track",
+      "kind": "milestone",
+      "books": [
+        "Against All Things Ending"
+      ],
+      "note": "Jeremiah uses his repaired toy car to finish the structure made from bones. Infelice fails to stop him.",
+      "locator": "Against All Things Ending · Infelice and the toy car",
+      "refs": [
+        26
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "tc-joan",
+      "name": "Joan’s Last Caesure",
+      "t": 659,
+      "segment": "last-chronicles",
+      "date": "While Linden helps Jeremiah",
+      "era": "last-chronicles",
+      "track": "arch-timewarden",
+      "kind": "death",
+      "books": [
+        "Against All Things Ending"
+      ],
+      "note": "Covenant enters the caesure and ends Joan’s life. The two branches of the company are apart.",
+      "locator": "Against All Things Ending · Ruins of Foul’s Creche",
+      "refs": [
+        26
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "tc-dark",
+      "name": "Dawn Fails",
+      "t": 663,
+      "segment": "last-chronicles",
+      "date": "End of the volume",
+      "era": "last-chronicles",
+      "track": "land-track",
+      "kind": "milestone",
+      "books": [
+        "Against All Things Ending"
+      ],
+      "note": "Covenant survives the wave and watches the stars disappear. The Last Dark continues from the same shore.",
+      "locator": "Against All Things Ending · The missing sunrise",
+      "refs": [
+        26,
+        6
+      ]
+    },
+    {
+      "id": "tc-brinn-returns",
+      "name": "Brinn Comes to Covenant",
+      "t": 667,
+      "segment": "last-chronicles",
+      "date": "After Joan’s death",
+      "era": "last-chronicles",
+      "track": "land-track",
+      "kind": "milestone",
+      "books": [
         "The Last Dark"
       ],
-      "note": "Brinn passes his Guardian mantle and Longwrath achieves redemption as the final battle rages outside Foul's Creche."
+      "note": "The former Guardian offers counsel and healing to Covenant before the struggle at the Sarangrave.",
+      "locator": "The Last Dark · The promontory",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "tc-fane",
+      "name": "Jeremiah’s Refuge",
+      "t": 671,
+      "segment": "last-chronicles",
+      "date": "Parallel journeys",
+      "era": "last-chronicles",
+      "track": "land-track",
+      "kind": "milestone",
+      "books": [
+        "The Last Dark"
+      ],
+      "note": "Jeremiah builds a refuge the Elohim can leave freely while Covenant works to slow the Worm.",
+      "locator": "The Last Dark · The malachite structure",
+      "refs": [
+        6
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "tc-wildwood-trip",
+      "name": "Linden Rides into the Past",
+      "t": 675,
+      "segment": "last-chronicles",
+      "date": "During the crisis at the shrine",
+      "era": "last-chronicles",
+      "track": "land-track",
+      "kind": "jump",
+      "books": [
+        "The Last Dark"
+      ],
+      "note": "Linden and Mahrtiir travel back to a time after Covenant first defeated Foul. Wildwood receives them at Gallows Howe.",
+      "locator": "The Last Dark · The Ranyhyn bear Linden away",
+      "refs": [
+        6
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "tc-longwrath-pass",
+      "name": "Kastenessen at the Shrine",
+      "t": 679,
+      "segment": "last-chronicles",
+      "date": "During Linden’s absence",
+      "era": "last-chronicles",
+      "track": "land-track",
+      "kind": "convergence",
+      "books": [
+        "The Last Dark"
+      ],
+      "note": "Longwrath intervenes at the shrine. Covenant reaches the others as Kastenessen threatens the Elohim.",
+      "locator": "The Last Dark · Longwrath and Infelice",
+      "refs": [
+        6
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "tc-wildwood-return",
+      "name": "Back from Gallows Howe",
+      "t": 683,
+      "segment": "last-chronicles",
+      "date": "Final age again",
+      "era": "last-chronicles",
+      "track": "arch-timewarden",
+      "kind": "jump",
+      "books": [
+        "The Last Dark"
+      ],
+      "note": "The visit to Wildwood changes Mahrtiir’s future. The company must now reach Mount Thunder.",
+      "locator": "The Last Dark · The company reunites",
+      "refs": [
+        6
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "tc-peril",
+      "name": "Linden Seeks the Bane",
+      "t": 687,
+      "segment": "last-chronicles",
+      "date": "Inside Mount Thunder",
+      "era": "last-chronicles",
+      "track": "land-track",
+      "kind": "divergence",
+      "books": [
+        "The Last Dark"
+      ],
+      "note": "Linden leaves the others to confront She Who Must Not Be Named. Covenant and Jeremiah approach Foul.",
+      "locator": "The Last Dark · Return to the Lost Deep",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "tc-foul-end",
+      "name": "Covenant Takes Foul In",
+      "t": 691,
+      "segment": "last-chronicles",
+      "date": "Kiril Threndor",
+      "era": "last-chronicles",
+      "track": "land-track",
+      "kind": "convergence",
+      "books": [
+        "The Last Dark"
+      ],
+      "note": "Jeremiah blocks Foul’s escape. Covenant takes Foul into himself as the chamber collapses.",
+      "locator": "The Last Dark · Final confrontation",
+      "refs": [
+        6
+      ]
     },
     {
       "id": "tc-arch-mended",
-      "name": "Mending of the Arch of Time",
+      "name": "The Arch Restored",
       "t": 695,
       "segment": "last-chronicles",
-      "date": "Final Dark / Reborn",
+      "date": "After the collapse",
       "era": "last-chronicles",
       "track": "arch-timewarden",
       "kind": "convergence",
@@ -853,108 +1499,219 @@
       "books": [
         "The Last Dark"
       ],
-      "note": "Jeremiah constructs a new Arch of Time, Covenant absorbs Foul's malice into harmony, and Linden returns healed to Earth."
+      "note": "Covenant, Linden and Jeremiah together preserve the world. The work of restoration is shared.",
+      "locator": "The Last Dark · The three survivors",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "tc-epilogue",
+      "name": "Andelain",
+      "t": 699,
+      "segment": "last-chronicles",
+      "date": "Epilogue",
+      "era": "last-chronicles",
+      "track": "land-track",
+      "kind": "milestone",
+      "books": [
+        "The Last Dark"
+      ],
+      "note": "The three travel through the renewed Land. Infelice tells them that the Elohim have put the Worm back to sleep.",
+      "locator": "The Last Dark · Meeting Infelice",
+      "refs": [
+        6
+      ]
     }
   ],
   "links": [
     {
-      "from": "tc-power-preserves",
-      "to": "tc-dilation-1",
+      "from": "tc-staff-quest",
+      "to": "tc-staff-broken",
       "kind": "causal",
+      "label": "First Staff",
+      "shortLabel": "First Staff",
+      "books": [
+        "Lord Foul's Bane",
+        "The Power That Preserves"
+      ],
       "certainty": "canonical",
-      "label": "10y = ~3,500 Land",
-      "shortLabel": "10y = ~3,500 Land",
+      "note": "The Staff recovered from Drool later falls into the hands of the dead Elena.",
+      "refs": [
+        14,
+        16
+      ],
+      "locator": "Lord Foul's Bane · Escape from Drool → The Power That Preserves · Confrontation with Elena"
+    },
+    {
+      "from": "tc-power-preserves",
+      "to": "tc-wounded-land",
+      "kind": "time-jump",
+      "label": "First decade",
+      "shortLabel": "First decade",
       "books": [
         "The Power That Preserves",
         "The Wounded Land"
       ],
-      "note": "Ten Earth years at Haven Farm equal ~3,500 Land years."
-    },
-    {
-      "from": "tc-covenant-sacrifice",
-      "to": "tc-timewarden-ascend",
-      "kind": "divergence",
       "certainty": "canonical",
-      "label": "Enters Arch",
-      "shortLabel": "Enters Arch",
-      "books": [
-        "White Gold Wielder"
+      "note": "The Land has lived through millennia by the time Covenant returns.",
+      "refs": [
+        13,
+        16,
+        18
       ],
-      "note": "Covenant becomes Timewarden outside mortal chronology."
+      "locator": "The Power That Preserves · Ridjeck Thome → The Wounded Land · Sunder and Hollian"
     },
     {
-      "from": "tc-timewarden-ascend",
-      "to": "tc-dilation-2",
-      "kind": "hibernation",
-      "certainty": "canonical",
-      "label": "10y = ~3,500 Land",
-      "shortLabel": "10y = ~3,500 Land",
+      "from": "tc-staff-made",
+      "to": "tc-waynhim",
+      "kind": "causal",
+      "label": "Second Staff",
+      "shortLabel": "Second Staff",
       "books": [
         "White Gold Wielder",
         "The Runes of the Earth"
       ],
-      "note": "Linden's decade on Earth equals another ~3,500+ Land years."
+      "certainty": "canonical",
+      "note": "Linden’s new Staff passes to the Waynhim after Anele loses it.",
+      "refs": [
+        21,
+        7
+      ],
+      "locator": "White Gold Wielder · Vain and Findail → The Runes of the Earth · The hidden Staff"
+    },
+    {
+      "from": "tc-runes-caesures",
+      "to": "tc-waynhim",
+      "kind": "retrograde",
+      "label": "Anele’s age",
+      "shortLabel": "Anele’s age",
+      "books": [
+        "The Runes of the Earth"
+      ],
+      "certainty": "canonical",
+      "note": "Linden uses a caesure to trace the missing Staff back to its keepers.",
+      "refs": [
+        7,
+        24
+      ],
+      "locator": "The Runes of the Earth · Esmer explains the caesures → The Runes of the Earth · The hidden Staff"
+    },
+    {
+      "from": "tc-staff-recovered",
+      "to": "tc-demondim",
+      "kind": "time-jump",
+      "label": "Return with Staff",
+      "shortLabel": "Return with Staff",
+      "books": [
+        "The Runes of the Earth"
+      ],
+      "certainty": "canonical",
+      "note": "Linden opens the return passage with the Staff. The Demondim pursue her company.",
+      "refs": [
+        7,
+        24
+      ],
+      "locator": "The Runes of the Earth · The Waynhim’s refuge → The Runes of the Earth · Second caesure"
     },
     {
       "from": "tc-caesure-jump",
       "to": "tc-berek-staff",
       "kind": "retrograde",
-      "certainty": "canonical",
-      "label": "−10,000 Land yrs",
-      "shortLabel": "−10,000 Land yrs",
+      "label": "Age of Berek",
+      "shortLabel": "Age of Berek",
       "books": [
         "Fatal Revenant"
       ],
-      "note": "The visit to Berek in Fatal Revenant follows the recovery of the Staff in The Runes of the Earth."
+      "certainty": "canonical",
+      "note": "The travellers reach an age long before the Staff recovered in Runes was made.",
+      "refs": [
+        5
+      ],
+      "locator": "Fatal Revenant · The Theomach’s warning → Fatal Revenant · The Theomach at Berek’s camp"
     },
     {
-      "from": "tc-berek-staff",
-      "to": "tc-covenant-reborn",
+      "from": "tc-earthblood",
+      "to": "tc-mahdoubt",
       "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "+10,000 yrs return",
-      "shortLabel": "+10,000 yrs return",
+      "label": "Mahdoubt’s aid",
+      "shortLabel": "Mahdoubt’s aid",
       "books": [
         "Fatal Revenant"
       ],
-      "note": "Linden returns from Berek’s era and sets out to find the krill in Andelain."
+      "certainty": "canonical",
+      "note": "Mahdoubt brings Linden back from the age of Berek.",
+      "refs": [
+        5
+      ],
+      "locator": "Fatal Revenant · The false Covenant → Fatal Revenant · Return to Revelstone"
     },
     {
       "from": "tc-covenant-reborn",
       "to": "tc-worm-wakes",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Time broken",
-      "shortLabel": "Time broken",
+      "kind": "convergence",
+      "label": "One moment",
+      "shortLabel": "One moment",
       "books": [
         "Fatal Revenant",
         "Against All Things Ending"
       ],
-      "note": "Breaking the Law of Time wakes the Worm of the World's End."
+      "certainty": "canonical",
+      "note": "The resurrection ends one book and opens the next.",
+      "refs": [
+        5,
+        26,
+        23
+      ],
+      "locator": "Fatal Revenant · The krill and the ring → Against All Things Ending · Covenant’s fractured memories"
     },
     {
-      "from": "tc-worm-wakes",
-      "to": "tc-arch-mended",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "New Arch built",
-      "shortLabel": "New Arch built",
+      "from": "tc-wildwood-trip",
+      "to": "tc-wildwood",
+      "kind": "retrograde",
+      "label": "Gallows Howe",
+      "shortLabel": "Gallows Howe",
       "books": [
-        "Against All Things Ending",
         "The Last Dark"
       ],
-      "note": "Jeremiah's construct mends the Arch of Time."
+      "certainty": "canonical",
+      "note": "The Ranyhyn take Linden and Mahrtiir into the past.",
+      "refs": [
+        6
+      ],
+      "locator": "The Last Dark · The Ranyhyn bear Linden away → The Last Dark · Linden and Mahrtiir meet Wildwood"
     },
     {
-      "to": "tc-staff-recovered",
-      "kind": "causal",
-      "label": "Over 3,000 years back",
-      "shortLabel": "Staff recovered",
+      "from": "tc-wildwood",
+      "to": "tc-wildwood-return",
+      "kind": "time-jump",
+      "label": "Return to shrine",
+      "shortLabel": "Return to shrine",
       "books": [
-        "The Runes of the Earth"
+        "The Last Dark"
       ],
-      "note": "Linden uses a caesure to reach the time when the Staff was lost.",
-      "from": "tc-runes-caesures"
+      "certainty": "canonical",
+      "note": "After meeting Wildwood they return to the others.",
+      "refs": [
+        6
+      ],
+      "locator": "The Last Dark · Linden and Mahrtiir meet Wildwood → The Last Dark · The company reunites"
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "Donaldson gives one Earth day to a Land year as a rule of thumb. The two decade-long gaps each span over 3,500 Land years. The rows use separate scales with breaks between visits.",
+    "uncertainty": "The original Illearth War jacket says four days on Earth while the book describes several weeks. The Land’s forty years are clear. The Wounded Land jacket rounds the next gap to nearly four thousand years, so totals are approximate.",
+    "refs": [
+      9,
+      10,
+      11,
+      12,
+      2,
+      13,
+      7,
+      5,
+      6
+    ],
+    "travel": "Follow Linden’s route in reading order. A backward line points to an earlier age and a forward line returns to her own. The Staff recovery, meeting with Berek and visit to Wildwood are distinct journeys."
+  }
 }

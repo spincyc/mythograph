@@ -231,11 +231,16 @@
         </section>
         <details id="diagramIndex" hidden>
           <summary id="indexTitle"></summary>
+          <div id="indexModes" role="group" aria-label="Index order and links" hidden></div>
           <div class="filter-wrap">
             <svg aria-hidden="true"><use href="#search"/></svg>
             <input id="indexFilter" type="search" autocomplete="off" aria-label="Filter diagram index" placeholder="Filter by name or date…">
           </div>
           <div id="indexItems"></div>
+          <details id="indexGuide" hidden>
+            <summary>How to read this timeline</summary>
+            <div id="indexChronology"></div>
+          </details>
         </details>
         <section id="travel" class="drawer-sec">
           <div class="vol-sec">
@@ -365,6 +370,7 @@
   </div>
   <div id="geographyNotes">
     <h4>Sheet notes and background sources</h4>
+    <div id="sheetChronology" hidden></div>
     <p id="geoNote"></p>
     <div id="geoLinks"></div>
   </div>

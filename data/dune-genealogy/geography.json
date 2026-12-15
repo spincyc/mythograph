@@ -12,15 +12,32 @@
     "https://en.wikipedia.org/wiki/Heretics_of_Dune",
     "https://en.wikipedia.org/wiki/Chapterhouse:_Dune",
     "https://dunenewsnet.com/2024/05/who-was-lady-jessica-mother-dune/",
-    "https://en.wikipedia.org/wiki/List_of_Dune_characters"
+    "https://en.wikipedia.org/wiki/List_of_Dune_characters",
+    "https://www.lorefortress.com/dune/atreides-family-tree",
+    "https://dune.fandom.com/wiki/Abulurd_Rabban",
+    "https://en.wikipedia.org/wiki/Alia_Atreides",
+    "https://dune.bogdanalin.com/encyclopedia/corrino-farad-n",
+    "https://dune.fandom.com/wiki/Dalak_Fenring/XD",
+    "https://en.wikipedia.org/wiki/Margot_Fenring",
+    "https://dune.fandom.com/wiki/Uliet",
+    "https://service.penguinrandomhouse.de/content/edition/excerpts/958651.pdf#page=23",
+    "https://en.wikipedia.org/wiki/Chani_%28character%29",
+    "https://www.avpcentral.com/dune/siona-atreides",
+    "https://www.lorefortress.com/dune/why-is-duncan-idaho-in-every-dune-book",
+    "https://www.avpcentral.com/dune/erlin-malky",
+    "https://www.supersummary.com/heretics-of-dune/character-list/",
+    "https://dune.fandom.com/wiki/Paulus_Atreides",
+    "https://dune.fandom.com/wiki/Hasimir_Fenring/XD",
+    "https://dune.fandom.com/wiki/Sheeana_Brugh",
+    "https://dune.fandom.com/wiki/Alia_Atreides/XD"
   ],
-  "note": "Frank Herbert’s six novels supply the family lines. Children of Dune names Jessica’s mother in Leto II’s account of the breeding records. A disputed link shows the later prequels’ identification of Tanidia Nerus with Mohiam.",
+  "note": "The six novels by Frank Herbert anchor these families. The notes flag names added in other books. An ancestral memory, a regrown body and a political marriage each carry a different kind of connection.",
   "houses": [
     {
       "id": "atreides",
       "name": "House Atreides",
       "color": "#2E6F40",
-      "note": "Ducal house of Caladan, later Imperial dynasty of Arrakis and genetic spine of the Golden Path."
+      "note": "Leto’s house rules Caladan and later the Imperium through Paul and his children."
     },
     {
       "id": "harkonnen",
@@ -38,7 +55,7 @@
       "id": "bene-gesserit",
       "name": "Bene Gesserit Sisterhood",
       "color": "#4A3267",
-      "note": "Architects of the 90-generation Kwisatz Haderach breeding program and inheritors of the Siona gene."
+      "note": "The Sisterhood arranges bloodlines to produce a Kwisatz Haderach."
     },
     {
       "id": "fremen",
@@ -50,7 +67,7 @@
       "id": "fenring",
       "name": "House Fenring",
       "color": "#5C6B73",
-      "note": "Imperial confidants; Count Hasimir is a genetic eunuch and near-Kwisatz Haderach dead end."
+      "note": "Hasimir is close to Shaddam. His wife Margot serves the Sisterhood."
     },
     {
       "id": "tleilaxu-ix",
@@ -62,7 +79,7 @@
       "id": "honored-matres",
       "name": "Honored Matres",
       "color": "#B23A48",
-      "note": "Violent Scattering offshoot eventually merged into the New Sisterhood under Murbella."
+      "note": "The Honored Matres return from the Scattering. Murbella claims leadership of both orders."
     }
   ],
   "bands": [
@@ -100,21 +117,27 @@
   "nodes": [
     {
       "id": "paulus_atreides",
-      "name": "Paulus Atreides",
+      "name": "The Old Duke",
       "kind": "person",
       "house": "atreides",
-      "epithet": "The Old Duke",
+      "epithet": "Leto’s father",
       "aliases": [
-        "Old Duke Paulus"
+        "Old Duke Paulus",
+        "Paulus Atreides"
       ],
       "era": "ancestors",
       "status": "canonical",
       "major": false,
-      "note": "Father of Duke Leto Atreides; killed in the Salusan bullring on Caladan.",
+      "note": "Leto’s father dies in the bullring on Caladan. The later prequel House Atreides gives the Old Duke the name Paulus.",
       "at": [
         541.7,
         120
-      ]
+      ],
+      "refs": [
+        8,
+        21
+      ],
+      "locator": "Dune · the portrait and bull’s head at Arrakeen"
     },
     {
       "id": "duke_leto",
@@ -128,64 +151,99 @@
       "era": "arrakis-crisis",
       "status": "canonical",
       "major": true,
-      "note": "Head of House Atreides assigned fief of Arrakis in 10191 AG; betrayed by Dr. Yueh and killed attempting to assassinate Baron Harkonnen.",
+      "note": "Paul’s father accepts the fief of Arrakis. Dr. Yueh betrays him. Jessica is already carrying their daughter Alia when Leto dies.",
       "at": [
         249.3,
         446.6
-      ]
+      ],
+      "refs": [
+        0,
+        8
+      ],
+      "locator": "Dune · the betrayal in Arrakeen"
     },
     {
       "id": "baron_harkonnen",
       "name": "Baron Vladimir Harkonnen",
       "kind": "person",
       "house": "harkonnen",
-      "epithet": "Siridar-Baron of Giedi Prime",
+      "epithet": "Jessica’s father",
       "aliases": [
         "The Baron"
       ],
       "era": "ancestors",
       "status": "canonical",
       "major": true,
-      "note": "Secret biological father of Lady Jessica; slain by his toddler granddaughter Alia with a gom jabbar during the Battle of Arrakeen, later possessing her via Other Memory.",
+      "note": "The Baron is Jessica’s father. His granddaughter Alia kills him in the Emperor’s presence. An ancestral memory of him later gains control of her.",
       "at": [
         257.7,
         120
-      ]
+      ],
+      "refs": [
+        0,
+        2,
+        6
+      ],
+      "locator": "Dune · the Emperor’s audience"
     },
     {
       "id": "abulurd_harkonnen",
-      "name": "Abulurd Harkonnen II",
+      "name": "Abulurd Rabban",
       "kind": "person",
       "house": "harkonnen",
-      "epithet": "Demi-brother of the Baron",
+      "epithet": "Baron’s half brother",
       "aliases": [
-        "Abulurd Rabban"
+        "Abulurd Harkonnen",
+        "Abulurd Harkonnen II"
       ],
       "era": "ancestors",
       "status": "canonical",
       "major": false,
-      "note": "Younger half-brother of Baron Vladimir Harkonnen who renounced the Harkonnen name; father of Glossu Rabban and Feyd-Rautha.",
+      "note": "The Baron’s half brother gives up the Harkonnen name. His sons are Glossu and Feyd-Rautha.",
       "at": [
         92.2,
         228.9
-      ]
+      ],
+      "refs": [
+        7,
+        9
+      ],
+      "locator": "Dune · Appendix IV, Glossu Rabban"
     },
     {
       "id": "glossu_rabban",
       "name": "Glossu Rabban",
       "kind": "person",
       "house": "harkonnen",
-      "epithet": "Beast Rabban",
+      "epithet": "The Beast",
       "aliases": [
         "Count Rabban"
       ],
       "era": "arrakis-crisis",
       "status": "canonical",
       "major": false,
-      "note": "Elder nephew of Baron Vladimir Harkonnen; brutal governor of Arrakis killed during the Fremen uprising.",
+      "note": "Feyd’s older brother governs Arrakis for their uncle. The Baron expects the population to welcome a successor after Rabban’s rule.",
       "at": [
         436.6,
         555.4
+      ],
+      "refs": [
+        0,
+        7,
+        9
+      ],
+      "locator": "Dune · the Baron’s instructions to Rabban",
+      "forms": [
+        {
+          "name": "Count Rabban",
+          "kind": "title",
+          "context": "Glossu holds the title of count."
+        },
+        {
+          "name": "Beast Rabban",
+          "kind": "alias",
+          "context": "The name recalls his brutality on Arrakis."
+        }
       ]
     },
     {
@@ -193,17 +251,30 @@
       "name": "Feyd-Rautha Harkonnen",
       "kind": "person",
       "house": "harkonnen",
-      "epithet": "Na-Baron of House Harkonnen",
+      "epithet": "Na-Baron",
       "aliases": [
         "Feyd-Rautha"
       ],
       "era": "arrakis-crisis",
       "status": "canonical",
       "major": true,
-      "note": "Intended Bene Gesserit breeding partner for an Atreides daughter; killed by Paul Atreides in kanly combat after siring a daughter with Lady Margot Fenring.",
+      "note": "The Baron favors his younger nephew as heir. Margot secures his bloodline for the Sisterhood before Paul kills him in single combat.",
       "at": [
         173.4,
         337.7
+      ],
+      "refs": [
+        0,
+        7,
+        13
+      ],
+      "locator": "Dune · the arena on Giedi Prime and the duel on Arrakis",
+      "forms": [
+        {
+          "name": "Na-Baron",
+          "kind": "title",
+          "context": "The title marks Feyd as the Baron’s designated heir."
+        }
       ]
     },
     {
@@ -218,58 +289,69 @@
       "era": "ancestors",
       "status": "canonical",
       "major": true,
-      "note": "Jessica’s mentor tests Paul with the gom jabbar. The later Prelude to Dune books identify Tanidia Nerus as Mohiam’s alias. Frank Herbert’s six novels leave that identification open.",
+      "note": "Jessica’s teacher tests Paul with the gom jabbar. The later Prelude to Dune trilogy identifies her with Tanidia Nerus. The six novels leave that connection open.",
       "at": [
         410,
         120
       ],
       "refs": [
-        2,
+        0,
         6
-      ]
+      ],
+      "locator": "Dune · Paul’s test on Caladan"
     },
     {
       "id": "bg_mother_jessica",
       "name": "Tanidia Nerus",
       "kind": "person",
       "house": "bene-gesserit",
-      "epithet": "Bene Gesserit Breeding Mother",
-      "aliases": [
-        "Tanidia Nerus"
-      ],
+      "epithet": "Jessica’s mother",
       "era": "ancestors",
       "status": "canonical",
       "major": false,
-      "note": "In Children of Dune, Leto II names Tanidia Nerus and Baron Vladimir Harkonnen as Jessica’s parents.",
+      "note": "Leto names Tanidia Nerus and Baron Vladimir Harkonnen as Jessica’s parents. The claim that Nerus is a name for Mohiam belongs to the prequels.",
       "at": [
         101.3,
         120
       ],
       "refs": [
-        2,
         6
-      ]
+      ],
+      "locator": "Children of Dune · Leto’s account of the breeding records"
     },
     {
       "id": "lady_jessica",
       "name": "Lady Jessica",
       "kind": "person",
       "house": "bene-gesserit",
-      "epithet": "Bene Gesserit Concubine",
+      "epithet": "Mother of Paul and Alia",
       "aliases": [
         "Jessica Atreides"
       ],
       "era": "arrakis-crisis",
       "status": "canonical",
       "major": true,
-      "note": "Daughter of Tanidia Nerus and Baron Vladimir Harkonnen. Jessica defies the Bene Gesserit by bearing Duke Leto a son.",
+      "note": "Daughter of Tanidia Nerus and the Baron, Jessica bears Duke Leto a son against orders. Her initiation among the Fremen awakens the mind of her unborn daughter.",
       "at": [
         379.7,
         446.6
       ],
       "refs": [
-        2,
+        0,
         6
+      ],
+      "locator": "Dune · the change of the Water of Life",
+      "forms": [
+        {
+          "name": "Lady Jessica",
+          "kind": "name",
+          "context": "The Bene Gesserit trains Jessica before she joins Leto’s household."
+        },
+        {
+          "name": "Reverend Mother",
+          "kind": "title",
+          "context": "She succeeds Ramallo among the Fremen."
+        }
       ]
     },
     {
@@ -279,17 +361,44 @@
       "house": "atreides",
       "epithet": "Muad'Dib",
       "aliases": [
-        "Paul Muad'Dib",
-        "Usul",
-        "The Preacher"
+        "Paul Muad’Dib",
+        "Paul Muad'Dib"
       ],
       "era": "arrakis-crisis",
       "status": "canonical",
       "major": true,
-      "note": "Unintended Kwisatz Haderach who conquered the Imperium with the Fremen, refused the Golden Path metamorphosis, walked blind into the desert in 10207 AG, and returned as the Preacher.",
+      "note": "Paul rules as Emperor, loses his sight and walks into the desert. The preacher who returns to denounce his religion is Paul himself.",
       "at": [
         311.9,
         882
+      ],
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "locator": "Children of Dune · the desert encounter with Leto",
+      "forms": [
+        {
+          "name": "Usul",
+          "kind": "name",
+          "context": "Stilgar bestows this private sietch name."
+        },
+        {
+          "name": "Muad'Dib",
+          "kind": "name",
+          "context": "Paul chooses the desert mouse for his public name."
+        },
+        {
+          "name": "Kwisatz Haderach",
+          "kind": "title",
+          "context": "Paul realizes the capacity the Sisterhood sought in a later generation."
+        },
+        {
+          "name": "The Preacher",
+          "kind": "identity",
+          "context": "The blind wanderer confronts his son in Children of Dune."
+        }
       ]
     },
     {
@@ -297,17 +406,39 @@
       "name": "Alia Atreides",
       "kind": "person",
       "house": "atreides",
-      "epithet": "St. Alia of the Knife",
-      "aliases": [
-        "Coan-Teen"
-      ],
+      "epithet": "Regent",
       "era": "children-of-dune",
       "status": "canonical",
       "major": true,
-      "note": "Awakened in utero when pregnant Jessica transmuted the Water of Life; ruled as Imperial Regent until possessed by the ancestral ego-memory of Baron Vladimir Harkonnen.",
+      "note": "Jessica’s initiation awakens Alia before birth. A memory of her grandfather seizes control during her regency. Alia briefly takes control again before she dies.",
       "at": [
         233,
         773.1
+      ],
+      "refs": [
+        0,
+        1,
+        2,
+        10,
+        24
+      ],
+      "locator": "Children of Dune · the confrontation in the temple",
+      "forms": [
+        {
+          "name": "St. Alia of the Knife",
+          "kind": "title",
+          "context": "Her followers venerate her after the fall of the Corrinos."
+        },
+        {
+          "name": "Imperial Regent",
+          "kind": "title",
+          "context": "She rules for Paul’s children after he leaves."
+        },
+        {
+          "name": "Coan-Teen",
+          "kind": "alias",
+          "context": "Alia hears this hostile name during her regency."
+        }
       ]
     },
     {
@@ -315,53 +446,81 @@
       "name": "Padishah Emperor Shaddam IV",
       "kind": "person",
       "house": "corrino",
-      "epithet": "81st Padishah Emperor",
+      "epithet": "81st of his line",
       "aliases": [
         "Shaddam Corrino IV"
       ],
       "era": "ancestors",
       "status": "canonical",
       "major": true,
-      "note": "Last Corrino Emperor on Kaitain; conspired with House Harkonnen to destroy House Atreides, deposed by Paul in 10193 AG and exiled to Salusa Secundus.",
+      "note": "The Emperor assists the Harkonnens against Leto. He loses the throne to Paul, who marries his eldest daughter Irulan.",
       "at": [
         364.7,
         228.9
-      ]
+      ],
+      "refs": [
+        0,
+        7
+      ],
+      "locator": "Dune · Appendix IV, Shaddam IV"
     },
     {
       "id": "anirul",
       "name": "Anirul Corrino",
       "kind": "person",
       "house": "bene-gesserit",
-      "epithet": "Bene Gesserit of Hidden Rank",
+      "epithet": "Shaddam’s wife",
       "aliases": [
         "Lady Anirul"
       ],
       "era": "ancestors",
       "status": "canonical",
       "major": false,
-      "note": "Imperial wife of Shaddam IV instructed by the Bene Gesserit to bear only daughters, denying House Corrino a male heir.",
+      "note": "Anirul is a Bene Gesserit of hidden rank. She and Shaddam have five daughters. The chart follows Irulan and Wensicia.",
       "at": [
         527.2,
         228.9
-      ]
+      ],
+      "refs": [
+        7
+      ],
+      "locator": "Dune · Appendix IV, Shaddam IV"
     },
     {
       "id": "princess_irulan",
       "name": "Princess Irulan",
       "kind": "person",
       "house": "corrino",
-      "epithet": "Imperial Consort & Historian",
+      "epithet": "Historian and consort",
       "aliases": [
         "Irulan Corrino"
       ],
       "era": "arrakis-crisis",
       "status": "canonical",
       "major": true,
-      "note": "Eldest daughter of Shaddam IV; wed Paul Atreides in a dynastic marriage in name only and later raised his twins after renouncing the anti-Chani conspiracy.",
+      "note": "The eldest of the five sisters marries Paul in a political settlement. After working to prevent Chani’s pregnancy, she helps raise the twins.",
       "at": [
         433.4,
         882
+      ],
+      "refs": [
+        0,
+        1,
+        2,
+        7
+      ],
+      "locator": "Dune Messiah · the aftermath of Chani’s death",
+      "forms": [
+        {
+          "name": "Princess Irulan",
+          "kind": "title",
+          "context": "Her histories introduce chapters of Dune."
+        },
+        {
+          "name": "Imperial consort",
+          "kind": "title",
+          "context": "Her marriage to Paul binds him to House Corrino."
+        }
       ]
     },
     {
@@ -369,35 +528,57 @@
       "name": "Princess Wensicia",
       "kind": "person",
       "house": "corrino",
-      "epithet": "Exiled Corrino Schemer",
+      "epithet": "Farad’n’s mother",
       "aliases": [
         "Wensicia Corrino"
       ],
       "era": "arrakis-crisis",
       "status": "canonical",
       "major": false,
-      "note": "Third daughter of Shaddam IV; plotted with Laza tigers from Salusa Secundus to assassinate Paul's twins and seat her son Farad'n on the throne.",
+      "note": "The third daughter of Shaddam and Anirul plans the twins’ deaths to put her son Farad’n on the throne. He repudiates her scheme.",
       "at": [
         243.2,
         664.3
-      ]
+      ],
+      "refs": [
+        2,
+        7
+      ],
+      "locator": "Children of Dune · the Laza tigers"
     },
     {
       "id": "dalak_kenola",
-      "name": "Count Dalak Kenola",
+      "name": "Dalak",
       "kind": "person",
       "house": "corrino",
-      "epithet": "Consort of Princess Wensicia",
-      "aliases": [
-        "Dalak Kenola"
-      ],
+      "epithet": "Farad’n’s father",
       "era": "arrakis-crisis",
       "status": "canonical",
       "major": false,
-      "note": "Husband of Princess Wensicia and father of Farad'n Corrino.",
+      "note": "Wensicia recognizes traits of Farad’n’s late father in her son. The Dune Encyclopedia calls him Dalak Kenola. The later novels use Dalak Fenring.",
       "at": [
         372.6,
         664.3
+      ],
+      "refs": [
+        7,
+        11,
+        12
+      ],
+      "locator": "Children of Dune · Wensicia remembers Dalak",
+      "forms": [
+        {
+          "name": "Dalak Kenola",
+          "kind": "name",
+          "context": "The surname used in The Dune Encyclopedia.",
+          "certainty": "disputed"
+        },
+        {
+          "name": "Dalak Fenring",
+          "kind": "name",
+          "context": "The surname used in the later expanded series.",
+          "certainty": "disputed"
+        }
       ]
     },
     {
@@ -405,17 +586,26 @@
       "name": "Farad'n Corrino",
       "kind": "person",
       "house": "corrino",
-      "epithet": "Harq al-Ada / Royal Scribe",
-      "aliases": [
-        "Harq al-Ada"
-      ],
+      "epithet": "Royal scribe",
       "era": "children-of-dune",
       "status": "canonical",
       "major": true,
-      "note": "Grandson of Shaddam IV trained by Lady Jessica in the Bene Gesserit Way; became Ghanima's formal consort and sire of the Atreides-Corrino Golden Path dynasty.",
+      "note": "Shaddam’s grandson studies with Jessica. Leto assigns him the roles of royal scribe and father of Ghanima’s children.",
       "at": [
         720.2,
         120
+      ],
+      "refs": [
+        2,
+        7
+      ],
+      "locator": "Children of Dune · Leto’s terms for Farad’n",
+      "forms": [
+        {
+          "name": "Harq al-Ada",
+          "kind": "alias",
+          "context": "Farad’n writes under this name. His work appears in chapter epigraphs."
+        }
       ]
     },
     {
@@ -423,35 +613,51 @@
       "name": "Count Hasimir Fenring",
       "kind": "person",
       "house": "fenring",
-      "epithet": "Imperial Assassin",
+      "epithet": "Shaddam’s confidant",
       "aliases": [
         "Count Fenring"
       ],
       "era": "arrakis-crisis",
       "status": "canonical",
       "major": true,
-      "note": "Genetic eunuch and near-Kwisatz Haderach hidden from Paul's prescience; spared Paul's life on Arrakeen out of recognition of their shared genetic tragedy.",
+      "note": "Shaddam’s confidant refuses to fight Paul. Paul recognizes a man who came close to becoming another Kwisatz Haderach.",
       "at": [
         454.1,
         337.7
-      ]
+      ],
+      "refs": [
+        0,
+        7,
+        13
+      ],
+      "locator": "Dune · the Emperor’s last command to Fenring"
     },
     {
       "id": "margot_fenring",
       "name": "Lady Margot Fenring",
       "kind": "person",
       "house": "bene-gesserit",
-      "epithet": "Bene Gesserit Agent",
-      "aliases": [
-        "Margot Rashino-Zea"
-      ],
+      "epithet": "Bene Gesserit",
       "era": "arrakis-crisis",
       "status": "canonical",
       "major": false,
-      "note": "Bene Gesserit wife of Count Fenring tasked with salvaging Feyd-Rautha Harkonnen's bloodline before his duel with Paul.",
+      "note": "The count’s wife leaves Jessica a warning in Arrakeen. Later the Sisterhood sends her to preserve Feyd’s line.",
       "at": [
         315.5,
         337.7
+      ],
+      "refs": [
+        0,
+        13,
+        22
+      ],
+      "locator": "Dune · the conservatory and Giedi Prime",
+      "forms": [
+        {
+          "name": "Margot Rashino-Zea",
+          "kind": "name",
+          "context": "This earlier name is used in the expanded series."
+        }
       ]
     },
     {
@@ -459,17 +665,25 @@
       "name": "Daughter of Feyd-Rautha",
       "kind": "person",
       "house": "bene-gesserit",
-      "epithet": "Salvaged Harkonnen-Fenring Heir",
-      "aliases": [
-        "Marie Fenring (expanded)"
-      ],
+      "epithet": "Margot’s child",
       "era": "children-of-dune",
       "status": "canonical",
       "major": false,
-      "note": "Conceived by Lady Margot Fenring from Feyd-Rautha Harkonnen in Dune (unnamed in Frank Herbert's text) to preserve Harkonnen genes for the Sisterhood.",
+      "note": "Margot conceives a daughter by Feyd. In Paul of Dune the Fenrings raise her and call her Marie.",
       "at": [
         370.2,
         773.1
+      ],
+      "refs": [
+        13
+      ],
+      "locator": "Dune · report on the Fenring mission",
+      "forms": [
+        {
+          "name": "Marie Fenring",
+          "kind": "name",
+          "context": "The name appears in Paul of Dune by Brian Herbert and Kevin J. Anderson."
+        }
       ]
     },
     {
@@ -477,35 +691,52 @@
       "name": "Pardot Kynes",
       "kind": "person",
       "house": "fremen",
-      "epithet": "First Imperial Planetologist",
-      "aliases": [
-        "Uliet"
-      ],
+      "epithet": "Planetologist",
       "era": "ancestors",
       "status": "canonical",
       "major": false,
-      "note": "Imperial ecologist who initiated the centuries-long dream of terraforming Arrakis and married into the Fremen.",
+      "note": "Liet’s father persuades the Fremen to transform Arrakis. Uliet is the Fremen sent to kill him.",
       "at": [
         214.7,
         228.9
-      ]
+      ],
+      "refs": [
+        7,
+        14
+      ],
+      "locator": "Dune · Appendix I, The Ecology of Dune"
     },
     {
       "id": "liet_kynes",
       "name": "Liet-Kynes",
       "kind": "person",
       "house": "fremen",
-      "epithet": "Judge of the Change / Umma",
-      "aliases": [
-        "Dr. Kynes"
-      ],
+      "epithet": "Judge of the Change",
       "era": "arrakis-crisis",
       "status": "canonical",
       "major": true,
-      "note": "Son of Pardot Kynes and a Fremen woman; Imperial Planetologist, secret Fremen leader, and father of Chani.",
+      "note": "Pardot’s son is both the Imperial planetologist and the Fremen leader. Chani is his daughter.",
       "at": [
         201.2,
         555.4
+      ],
+      "refs": [
+        0,
+        7,
+        15
+      ],
+      "locator": "Dune · the harvester rescue and Kynes’s death",
+      "forms": [
+        {
+          "name": "Dr. Kynes",
+          "kind": "title",
+          "context": "Imperial officials know him as the planetologist."
+        },
+        {
+          "name": "Liet",
+          "kind": "name",
+          "context": "The Fremen use this name for their leader."
+        }
       ]
     },
     {
@@ -513,72 +744,119 @@
       "name": "Faroula",
       "kind": "person",
       "house": "fremen",
-      "epithet": "Fremen Herbalist",
-      "aliases": [
-        "Faroula Kynes"
-      ],
+      "epithet": "Fremen herbalist",
       "era": "arrakis-crisis",
-      "status": "disputed",
+      "status": "canonical",
       "major": false,
-      "note": "Mother of Chani (named Faroula in Dune Encyclopedia / prequel continuity; Fremen mother of Chani in Frank Herbert's Dune).",
+      "note": "Leto II names Faroula as his maternal grandmother and identifies her as a Fremen herbalist. She is Chani’s mother.",
       "at": [
         321.7,
         555.4
-      ]
+      ],
+      "refs": [
+        7,
+        15
+      ],
+      "locator": "God Emperor of Dune · opening translation of the Dar-es-Balat journals"
     },
     {
       "id": "chani",
       "name": "Chani",
       "kind": "person",
       "house": "fremen",
-      "epithet": "Sihaya / Imperial Concubine",
+      "epithet": "Paul’s partner",
       "aliases": [
         "Chani Kynes"
       ],
       "era": "arrakis-crisis",
       "status": "canonical",
       "major": true,
-      "note": "Daughter of Liet-Kynes and legal Fremen mate of Paul Atreides; died giving birth to the pre-born twins Leto II and Ghanima.",
+      "note": "Liet and Faroula’s daughter is Paul’s Fremen partner. They lose their first son on Arrakis. Chani dies giving birth to the twins.",
       "at": [
         190.5,
         882
+      ],
+      "refs": [
+        0,
+        1,
+        16
+      ],
+      "locator": "Dune Messiah · the twins’ birth",
+      "forms": [
+        {
+          "name": "Sihaya",
+          "kind": "alias",
+          "context": "Paul’s private name for Chani evokes the desert spring."
+        }
       ]
     },
     {
       "id": "leto_firstborn",
-      "name": "Leto Atreides (Firstborn)",
+      "name": "Leto the firstborn",
       "kind": "person",
       "house": "atreides",
-      "epithet": "First Son of Paul and Chani",
+      "epithet": "First son",
       "aliases": [
         "Leto II the Elder"
       ],
       "era": "children-of-dune",
       "status": "canonical",
       "major": false,
-      "note": "First infant son of Paul and Chani, killed during a Sardaukar raid on the southern sietch during the climax of Dune.",
+      "note": "The infant son of Paul and Chani dies in a raid before Paul becomes Emperor. They give their second son the same name.",
       "at": [
         869.1,
         247
-      ]
+      ],
+      "refs": [
+        0,
+        16
+      ],
+      "locator": "Dune · report of the raid in the south"
     },
     {
       "id": "leto_ii",
       "name": "Leto II Atreides",
       "kind": "composite",
       "house": "atreides",
-      "epithet": "The God Emperor / The Tyrant",
+      "epithet": "God Emperor",
       "aliases": [
-        "Leto II",
-        "Shai-Hulud"
+        "Leto II"
       ],
       "era": "golden-path-era",
       "status": "canonical",
       "major": true,
-      "note": "Pre-born son of Paul and Chani who fused with sandtrout in 10219 AG to rule for 3,509 years, enforcing the Golden Path and breeding Siona's anti-prescience gene.",
+      "note": "Ghanima’s twin takes the name of an older brother he never met. His altered body permits a reign of millennia. Ghanima continues their family line.",
       "at": [
         715.4,
         247
+      ],
+      "refs": [
+        1,
+        2,
+        3
+      ],
+      "locator": "Children of Dune · the sandtrout skin",
+      "forms": [
+        {
+          "name": "Leto II",
+          "kind": "name",
+          "context": "Paul and Chani’s second son bears the name of his grandfather."
+        },
+        {
+          "name": "Sandtrout skin",
+          "kind": "transformation",
+          "context": "The living skin fuses with him as he begins the Golden Path."
+        },
+        {
+          "name": "God Emperor",
+          "kind": "title",
+          "context": "Leto rules as a human and sandworm hybrid."
+        },
+        {
+          "name": "The Tyrant",
+          "kind": "title",
+          "context": "Later generations remember his rule by this name."
+        }
       ]
     },
     {
@@ -586,157 +864,205 @@
       "name": "Ghanima Atreides",
       "kind": "person",
       "house": "atreides",
-      "epithet": "Twin Sister of the God Emperor",
+      "epithet": "Leto’s twin",
       "aliases": [
         "Ghani"
       ],
       "era": "children-of-dune",
       "status": "canonical",
       "major": true,
-      "note": "Pre-born twin sister of Leto II who survived Abomination via Chani's inner anchor and carried the biological Atreides-Corrino lineage with Farad'n.",
+      "note": "Leto’s twin agrees to a dynastic marriage with him. Farad’n is to father her children and carry the Corrino line into the Atreides family.",
       "at": [
         856.4,
         120
-      ]
+      ],
+      "refs": [
+        1,
+        2,
+        3
+      ],
+      "locator": "Children of Dune · the settlement after Alia’s death"
     },
     {
       "id": "golden_path_line",
-      "name": "3,500-Year Atreides-Corrino Lineage",
+      "name": "Atreides–Corrino line",
       "kind": "lineage",
       "house": "atreides",
-      "dates": "c. 10220–13680 AG",
-      "epithet": "Leto II's Selective Breeding Spine",
+      "epithet": "Many generations",
       "aliases": [
         "Atreides Breeding Line"
       ],
       "era": "golden-path-era",
       "status": "canonical",
       "major": false,
-      "note": "Roughly 100+ generations curated directly by the God Emperor from Ghanima and Farad'n (with recurrent Duncan Idaho ghola infusions) to yield prescience-invisible humanity.",
+      "note": "Ghanima and Farad’n begin the line that leads to Moneo and Siona. The line spans many intervening generations. Leto directs the pairings.",
       "at": [
         792,
         374
-      ]
+      ],
+      "refs": [
+        2,
+        3,
+        17
+      ],
+      "locator": "God Emperor of Dune · Leto’s account of his Atreides descendants"
     },
     {
       "id": "moneo_atreides",
       "name": "Moneo Atreides",
       "kind": "person",
       "house": "atreides",
-      "dates": "c. 13610–13728 AG",
-      "epithet": "Majordomo of the God Emperor",
+      "epithet": "Majordomo",
       "aliases": [
         "Moneo"
       ],
       "era": "golden-path-era",
       "status": "canonical",
       "major": true,
-      "note": "Direct Atreides descendant and loyal majordomo of Leto II; father of Siona and former rebel broken into comprehension of the Golden Path.",
+      "note": "Siona’s father once rebelled against Leto. As the Emperor’s chief administrator he now faces a rebellion led by his own daughter.",
       "at": [
         792,
         501
-      ]
+      ],
+      "refs": [
+        3,
+        7
+      ],
+      "locator": "God Emperor of Dune · Moneo and Siona argue about service"
     },
     {
       "id": "siona_atreides",
       "name": "Siona Atreides",
       "kind": "person",
       "house": "atreides",
-      "dates": "c. 13700–13800 AG",
-      "epithet": "Progenitor",
+      "epithet": "Rebel",
       "aliases": [
         "Siona Ibn Fuad al-Seyefa Atreides"
       ],
       "era": "golden-path-era",
       "status": "canonical",
       "major": true,
-      "note": "Culmination of Leto II's 3,500-year breeding program: completely invisible to prescient vision. Engineered Leto II's death and spread her gene across humanity with a Duncan Idaho ghola.",
+      "note": "Moneo’s daughter can escape detection by prescience. She conspires with a Duncan ghola against Leto, who intends the two to have children.",
       "at": [
         792.1,
         628
       ],
       "refs": [
         3,
-        7
-      ]
+        7,
+        17
+      ],
+      "locator": "God Emperor of Dune · the desert test and the bridge"
     },
     {
       "id": "duncan_original",
       "name": "Duncan Idaho",
       "kind": "person",
       "house": "atreides",
-      "epithet": "Swordmaster of the Ginaz",
+      "epithet": "Original swordmaster",
       "aliases": [
         "Original Duncan Idaho"
       ],
       "era": "arrakis-crisis",
       "status": "canonical",
       "major": true,
-      "note": "Loyal Swordmaster of House Atreides killed defending Paul and Jessica's escape on Arrakis; his corpse became the Tleilaxu cellular template for millennia of gholas.",
+      "note": "Duncan dies protecting Paul and Jessica on Arrakis. The Tleilaxu use his remains to produce new bodies.",
       "at": [
         1050.3,
         120
-      ]
+      ],
+      "refs": [
+        0,
+        18
+      ],
+      "locator": "Dune · the ecological testing station"
     },
     {
       "id": "duncan_hayt",
-      "name": "Hayt (First Duncan Ghola)",
+      "name": "Hayt",
       "kind": "clone",
       "house": "tleilaxu-ix",
-      "dates": "c. 10205–10219 AG",
-      "epithet": "Mentat-Zensunni Ghola",
-      "aliases": [
-        "Hayt",
-        "Duncan Idaho"
-      ],
+      "epithet": "First Duncan ghola",
       "era": "children-of-dune",
       "status": "canonical",
       "major": true,
-      "note": "First Tleilaxu ghola ever to awaken original memories when triggered against Paul; married Alia Atreides and provoked Stilgar into killing him to force the rebellion against Abomination.",
+      "note": "The Tleilaxu train the ghola as a Mentat. Ordered to attack Paul, he recovers Duncan’s memories. He marries Alia and later provokes Stilgar into killing him.",
       "at": [
         1091.1,
         310.5
       ],
       "refs": [
         1,
-        2
+        2,
+        18
+      ],
+      "locator": "Dune Messiah · the command to kill Paul",
+      "forms": [
+        {
+          "name": "Hayt",
+          "kind": "name",
+          "context": "The ghola arrives under this name as a gift to Paul."
+        },
+        {
+          "name": "Duncan Idaho",
+          "kind": "identity",
+          "context": "Memories of his original life return when he resists his conditioning."
+        }
       ]
     },
     {
       "id": "duncan_millennia",
-      "name": "God Emperor's Serial Duncan Gholas",
+      "name": "Leto’s Duncans",
       "kind": "lineage",
       "house": "tleilaxu-ix",
-      "dates": "c. 10220–13728 AG",
-      "epithet": "Thousands of Sequential Clones",
+      "epithet": "Successive gholas",
       "aliases": [
-        "Leto II's Duncans"
+        "Leto II’s Duncans"
       ],
       "era": "ghola-program",
       "status": "canonical",
       "major": false,
-      "note": "Successive Tleilaxu gholas ordered by Leto II across 3,500 years as Fish Speaker commanders and breeding studs; the final God Emperor Duncan mates with Siona.",
+      "note": "Leto repeatedly orders replacement gholas. The Duncan who acts with Siona is the last to serve the God Emperor. This card groups multiple lives.",
       "at": [
         1180.1,
         501
-      ]
+      ],
+      "refs": [
+        3,
+        18
+      ],
+      "locator": "God Emperor of Dune · the death of one Duncan and arrival of the next"
     },
     {
       "id": "duncan_gammu",
-      "name": "Duncan Idaho",
+      "name": "Duncan on Gammu",
       "kind": "composite",
       "house": "tleilaxu-ix",
-      "epithet": "Kwisatz Haderach-Adjacent Memory Convergence",
+      "epithet": "Bene Gesserit ghola",
       "aliases": [
-        "Twelfth Bene Gesserit Ghola"
+        "Duncan Idaho"
       ],
       "era": "heretics-era",
       "status": "canonical",
       "major": true,
-      "note": "Bene Gesserit-commissioned ghola carrying secret Tleilaxu modifications; after mutual sexual imprinting with Murbella, unlocks the memories of every prior Duncan ghola and escapes into the Unknown Universe.",
+      "note": "Teg helps this ghola recover Duncan’s memories. Contact with Murbella unlocks memories of earlier gholas. He later leaves Chapterhouse aboard the no-ship.",
       "at": [
         1093,
         691.5
+      ],
+      "refs": [
+        4,
+        5,
+        18,
+        20
+      ],
+      "locator": "Heretics of Dune · Teg’s training and the encounter with Murbella",
+      "forms": [
+        {
+          "name": "Duncan Idaho",
+          "kind": "identity",
+          "context": "This much later ghola recalls both the swordmaster and his successors."
+        }
       ]
     },
     {
@@ -744,36 +1070,58 @@
       "name": "Malky",
       "kind": "person",
       "house": "tleilaxu-ix",
-      "epithet": "Cynical Ixian Ambassador",
+      "epithet": "Ixian diplomat",
       "aliases": [
         "Ambassador Malky"
       ],
       "era": "ghola-program",
       "status": "canonical",
       "major": false,
-      "note": "Former Ixian ambassador and intellectual sparring partner of Leto II whose cells Ix inverted in no-rooms to design Hwi Noree.",
+      "note": "The former Ixian ambassador supplies cells for Hwi and helps shape her education. His cynicism contrasts with her empathy.",
       "at": [
         1176.5,
         120
-      ]
+      ],
+      "refs": [
+        3,
+        19
+      ],
+      "locator": "God Emperor of Dune · Malky’s interrogation"
     },
     {
       "id": "hwi_noree",
       "name": "Hwi Noree",
-      "kind": "clone",
+      "kind": "person",
       "house": "tleilaxu-ix",
-      "dates": "c. 13700–13728 AG",
-      "epithet": "Ixian Ambassador",
+      "epithet": "Ixian ambassador",
       "aliases": [
         "Hwi"
       ],
       "era": "ghola-program",
       "status": "canonical",
       "major": true,
-      "note": "Grown in Ixian no-rooms from Malky's cells inverted to embody pure empathy; beloved bride of Leto II killed alongside him at the Idaho River Bridge.",
+      "note": "Ix conceals Hwi’s development from prescience. She is introduced as Malky’s niece but was created from his cells. She dies on the way to her wedding to Leto.",
       "at": [
         1276.4,
         310.5
+      ],
+      "refs": [
+        3,
+        7,
+        19
+      ],
+      "locator": "God Emperor of Dune · the Ixian embassy and Malky’s revelation",
+      "forms": [
+        {
+          "name": "Malky’s niece",
+          "kind": "disguise",
+          "context": "The public account masks the way the Ixians created her."
+        },
+        {
+          "name": "Ambassador to Leto",
+          "kind": "title",
+          "context": "She represents Ix at the Emperor’s court."
+        }
       ]
     },
     {
@@ -781,35 +1129,66 @@
       "name": "Miles Teg",
       "kind": "person",
       "house": "bene-gesserit",
-      "epithet": "Supreme Bashar of the Bene Gesserit",
+      "epithet": "Bashar",
       "aliases": [
         "Bashar Teg"
       ],
       "era": "heretics-era",
       "status": "canonical",
       "major": true,
-      "note": "Atreides-Siona descendant who unlocked superhuman speed and no-ship sight under T-probe torture; father of Darwi Odrade, killed defending Rakis from Honored Matre Obliterators.",
+      "note": "Odrade’s father trains Duncan on Gammu. Under interrogation he discovers extraordinary speed and the ability to detect no-ships. He dies on Rakis.",
       "at": [
         729.1,
         755
+      ],
+      "refs": [
+        4,
+        7,
+        17,
+        20
+      ],
+      "locator": "Heretics of Dune · the T-probe and the battle for Rakis",
+      "forms": [
+        {
+          "name": "Bashar",
+          "kind": "title",
+          "context": "Teg returns from retirement to supervise Duncan’s training."
+        },
+        {
+          "name": "Heightened speed and perception",
+          "kind": "transformation",
+          "context": "The T-probe ordeal changes how quickly he can move and perceive events."
+        }
       ]
     },
     {
       "id": "miles_teg_ghola",
-      "name": "Miles Teg",
+      "name": "Teg ghola",
       "kind": "clone",
       "house": "tleilaxu-ix",
-      "epithet": "Reawakened Child Bashar",
+      "epithet": "Young Bashar",
       "aliases": [
         "Young Teg"
       ],
       "era": "ghola-program",
       "status": "canonical",
       "major": false,
-      "note": "Ghola of Miles Teg grown on Chapterhouse and awakened by Sheeana to command the Bene Gesserit strike on Junction before escaping on the no-ship.",
+      "note": "The Sisterhood grows a new Teg on Chapterhouse. Sheeana awakens his memories in a child’s body. He commands the campaign at Junction.",
       "at": [
         1306.3,
         120
+      ],
+      "refs": [
+        5,
+        7
+      ],
+      "locator": "Chapterhouse: Dune · Sheeana’s intervention and the campaign at Junction",
+      "forms": [
+        {
+          "name": "Miles Teg",
+          "kind": "identity",
+          "context": "The ghola accesses the memories of the Bashar who died on Rakis."
+        }
       ]
     },
     {
@@ -817,18 +1196,36 @@
       "name": "Darwi Odrade",
       "kind": "person",
       "house": "bene-gesserit",
-      "dates": "c. 15160–15240 AG",
-      "epithet": "Mother Superior of the Bene Gesserit",
+      "epithet": "Teg’s daughter",
       "aliases": [
         "Dar"
       ],
       "era": "heretics-era",
       "status": "canonical",
       "major": true,
-      "note": "Biological daughter of Miles Teg and Atreides heir; became Mother Superior after Taraza's death, terraformed Chapterhouse, and orchestrated the union of Bene Gesserit and Honored Matres.",
+      "note": "Teg’s daughter teaches Sheeana and succeeds Taraza as Mother Superior. She prepares Murbella to bring the two orders together.",
       "at": [
         792.1,
         882
+      ],
+      "refs": [
+        4,
+        5,
+        7,
+        20
+      ],
+      "locator": "Heretics of Dune · Taraza’s death on Rakis",
+      "forms": [
+        {
+          "name": "Dar",
+          "kind": "alias",
+          "context": "Taraza knows Darwi by this familiar name."
+        },
+        {
+          "name": "Mother Superior",
+          "kind": "title",
+          "context": "Odrade leads the Sisterhood on Chapterhouse."
+        }
       ]
     },
     {
@@ -836,17 +1233,32 @@
       "name": "Sheeana",
       "kind": "person",
       "house": "fremen",
-      "epithet": "Worm-Speaker of Rakis",
+      "epithet": "Worm rider",
       "aliases": [
         "Sheeana Brugh"
       ],
       "era": "heretics-era",
       "status": "canonical",
       "major": true,
-      "note": "Siona-gene descendant born on Rakis with innate command over sandworms; trained as a Reverend Mother and led the Chapterhouse no-ship exodus into the Unknown Universe.",
+      "note": "A girl on Rakis survives a worm attack and learns she can direct the worms. Odrade becomes her teacher. Sheeana later helps lead the escape from Chapterhouse.",
       "at": [
         877.1,
         755
+      ],
+      "refs": [
+        4,
+        5,
+        7,
+        20,
+        23
+      ],
+      "locator": "Heretics of Dune · the sandworm at the priesthood’s city",
+      "forms": [
+        {
+          "name": "Reverend Mother",
+          "kind": "title",
+          "context": "She becomes a leader of the dissenters on Chapterhouse."
+        }
       ]
     },
     {
@@ -861,7 +1273,7 @@
       "era": "heretics-era",
       "status": "canonical",
       "major": true,
-      "note": "Duncan Idaho and Murbella imprint each other. By the end of Chapterhouse, she leads both the Bene Gesserit and the Honored Matres and intends to unite them.",
+      "note": "Murbella and the Duncan raised on Gammu imprint each other. Under Odrade’s plan she assumes authority over both orders.",
       "at": [
         1282.1,
         691.5
@@ -870,14 +1282,32 @@
         4,
         5,
         7
+      ],
+      "locator": "Chapterhouse: Dune · the confrontation at Junction",
+      "forms": [
+        {
+          "name": "Honored Matre",
+          "kind": "title",
+          "context": "She encounters Duncan as a member of this order."
+        },
+        {
+          "name": "Reverend Mother",
+          "kind": "title",
+          "context": "Murbella survives the spice agony on Chapterhouse."
+        },
+        {
+          "name": "Mother Superior",
+          "kind": "title",
+          "context": "She succeeds Odrade while also claiming command of the Honored Matres."
+        }
       ]
     },
     {
       "id": "murbella_daughters",
-      "name": "Daughters",
+      "name": "Four daughters",
       "kind": "lineage",
       "house": "bene-gesserit",
-      "epithet": "Murbella and Duncan",
+      "epithet": "Later sequel",
       "aliases": [
         "Rinya",
         "Janess",
@@ -887,14 +1317,15 @@
       "era": "heretics-era",
       "status": "canonical",
       "major": false,
-      "note": "Hunters of Dune, a sequel by Brian Herbert and Kevin J. Anderson, names Murbella and Duncan’s four daughters as Rinya, Janess, Tanidia and Gianne.",
+      "note": "Brian Herbert and Kevin J. Anderson name four daughters of Murbella and Duncan in their sequel. Rinya, Janess, Tanidia and Gianne are four individuals in this group.",
       "at": [
         1180,
         882
       ],
       "refs": [
         7
-      ]
+      ],
+      "locator": "Hunters of Dune · Murbella recalls her daughters"
     }
   ],
   "unions": [
@@ -909,7 +1340,6 @@
       ],
       "kind": "breeding",
       "certainty": "canonical",
-      "dates": "c. 10153 AG",
       "label": "Jessica’s parents",
       "note": "Leto II names both parents in Children of Dune."
     },
@@ -924,7 +1354,6 @@
       ],
       "kind": "marriage",
       "certainty": "canonical",
-      "dates": "c. 10160–10176 AG",
       "label": "Imperial Marriage"
     },
     {
@@ -938,7 +1367,6 @@
       ],
       "kind": "marriage",
       "certainty": "canonical",
-      "dates": "c. 10195 AG",
       "label": "Exiled Corrino Marriage"
     },
     {
@@ -952,7 +1380,6 @@
       ],
       "kind": "breeding",
       "certainty": "canonical",
-      "dates": "10191 AG",
       "label": "Breeding mission"
     },
     {
@@ -966,7 +1393,6 @@
       ],
       "kind": "marriage",
       "certainty": "canonical",
-      "dates": "c. 10174 AG",
       "label": "Fremen Union of Arrakis"
     },
     {
@@ -980,7 +1406,6 @@
       ],
       "kind": "marriage",
       "certainty": "canonical",
-      "dates": "10193–10207 AG",
       "label": "Dynastic Throne"
     },
     {
@@ -994,7 +1419,6 @@
       ],
       "kind": "breeding",
       "certainty": "canonical",
-      "dates": "10219 AG",
       "label": "Atreides–Corrino",
       "children": [
         "golden_path_line"
@@ -1012,8 +1436,7 @@
       ],
       "kind": "breeding",
       "certainty": "canonical",
-      "dates": "c. 13728 AG",
-      "label": "Dissemination"
+      "label": "Intended pairing"
     },
     {
       "partners": [
@@ -1026,7 +1449,6 @@
       ],
       "kind": "breeding",
       "certainty": "canonical",
-      "dates": "c. 15229–15238 AG",
       "label": "Mutual imprinting",
       "children": [
         "murbella_daughters"
@@ -1041,7 +1463,7 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "Father",
-      "note": "Old Duke Paulus passed Caladan and House Atreides to Leto.",
+      "note": "Leto inherits the dukedom from his father.",
       "via": [
         [
           541.7,
@@ -1067,7 +1489,7 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "Father",
-      "note": "Elder son of Abulurd Harkonnen II.",
+      "note": "Glossu is Abulurd’s elder son.",
       "via": [
         [
           92.2,
@@ -1162,15 +1584,15 @@
       "to": "golden_path_line",
       "kind": "eugenics",
       "certainty": "canonical",
-      "label": "3,500-Year Breeder",
-      "note": "Curated every Atreides generation across three and a half millennia to select for prescience-invisibility."
+      "label": "Breeding program",
+      "note": "Leto directs the pairings among his sister’s descendants."
     },
     {
       "from": "golden_path_line",
       "to": "moneo_atreides",
-      "kind": "parent",
+      "kind": "eugenics",
       "certainty": "canonical",
-      "label": "Direct Descendant",
+      "label": "Many generations",
       "note": "Moneo represents the late-reign Atreides line."
     },
     {
@@ -1194,8 +1616,8 @@
       "to": "duncan_millennia",
       "kind": "clone",
       "certainty": "canonical",
-      "label": "Serial Millennia Gholas",
-      "note": "Leto II commissioned thousands of consecutive Duncan Idaho gholas across his 3,509-year reign."
+      "label": "Later gholas",
+      "note": "After Hayt, Leto commissions successive versions of the original Duncan."
     },
     {
       "from": "duncan_millennia",
@@ -1210,17 +1632,17 @@
       "to": "duncan_gammu",
       "kind": "composite",
       "certainty": "canonical",
-      "label": "All-Ghola Memory",
-      "note": "The Gammu ghola carries Tleilaxu modifications that unlock the combined memories of every prior Duncan.",
+      "label": "Recovered memories",
+      "note": "The ghola raised on Gammu gains memories from previous gholas.",
       "curve": 0
     },
     {
       "from": "malky",
       "to": "hwi_noree",
-      "kind": "clone",
+      "kind": "eugenics",
       "certainty": "canonical",
       "label": "Ixian genetic design",
-      "note": "Hwi Noree was engineered in Ixian no-rooms directly as the cellular and temperamental opposite of Malky."
+      "note": "Ix creates Hwi from Malky’s cells and cultivates a very different temperament."
     },
     {
       "from": "siona_atreides",
@@ -1228,15 +1650,15 @@
       "kind": "eugenics",
       "certainty": "canonical",
       "label": "Siona’s descendant",
-      "note": "Miles Teg inherits the Siona gene and latent Atreides superhuman reflexes."
+      "note": "Teg carries Siona’s protection against prescient discovery."
     },
     {
       "from": "siona_atreides",
       "to": "sheeana",
       "kind": "eugenics",
-      "certainty": "canonical",
-      "label": "Atreides-Siona Descendant",
-      "note": "Sheeana carries the Siona gene plus an evolutionary affinity for Leto II's sandworms."
+      "certainty": "inferred",
+      "label": "Siona’s line",
+      "note": "The Sisterhood traces Sheeana to Siona. Her name also echoes Siona’s. The two women live in different ages."
     },
     {
       "from": "miles_teg",
@@ -1275,7 +1697,7 @@
     {
       "from": "baron_harkonnen",
       "to": "lady_jessica",
-      "kind": "eugenics",
+      "kind": "secret-parent",
       "certainty": "canonical",
       "label": "Father",
       "via": [
@@ -1370,7 +1792,7 @@
       "to": "princess_irulan",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "Imperial Marriage",
+      "label": "Father",
       "via": [
         [
           364.7,
@@ -1395,7 +1817,7 @@
       "to": "princess_wensicia",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "Imperial Marriage",
+      "label": "Father",
       "via": [
         [
           364.7,
@@ -1420,7 +1842,7 @@
       "to": "faradn_corrino",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "Exiled Corrino Marriage",
+      "label": "Father",
       "via": [
         [
           591.3,
@@ -1435,9 +1857,9 @@
     {
       "from": "margot_fenring",
       "to": "feyd_daughter",
-      "kind": "eugenics",
+      "kind": "parent",
       "certainty": "canonical",
-      "label": "Breeding mission",
+      "label": "Mother",
       "via": [
         [
           315.5,
@@ -1462,7 +1884,7 @@
       "to": "chani",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "Fremen Union of Arrakis",
+      "label": "Father",
       "curve": 22
     },
     {
@@ -1553,7 +1975,7 @@
       "to": "duncan_hayt",
       "kind": "marriage",
       "certainty": "canonical",
-      "label": "Marriage to Hayt",
+      "label": "Alia and Duncan",
       "via": [
         [
           233,
@@ -1597,6 +2019,273 @@
         [
           410,
           84
+        ]
+      ]
+    },
+    {
+      "from": "duke_leto",
+      "to": "lady_jessica",
+      "kind": "liaison",
+      "label": "Partners",
+      "note": "Jessica bears Paul and Alia to Leto."
+    },
+    {
+      "from": "paul_atreides",
+      "to": "chani",
+      "kind": "liaison",
+      "label": "Partners",
+      "note": "Paul and Chani have three children."
+    },
+    {
+      "from": "leto_ii",
+      "to": "ghanima",
+      "kind": "marriage",
+      "label": "Dynastic marriage",
+      "note": "The twins marry for political reasons. Ghanima’s line continues through Farad’n."
+    },
+    {
+      "from": "lady_jessica",
+      "to": "paul_atreides",
+      "kind": "parent",
+      "label": "Mother",
+      "note": "Jessica bears a son against orders.",
+      "via": [
+        [
+          379,
+          484
+        ],
+        [
+          521,
+          484
+        ],
+        [
+          521,
+          834
+        ],
+        [
+          312,
+          834
+        ]
+      ]
+    },
+    {
+      "from": "lady_jessica",
+      "to": "alia_atreides",
+      "kind": "parent",
+      "label": "Mother",
+      "note": "Alia is still in the womb when Jessica becomes a Reverend Mother.",
+      "via": [
+        [
+          380,
+          493
+        ],
+        [
+          114,
+          493
+        ],
+        [
+          114,
+          727
+        ],
+        [
+          233,
+          727
+        ]
+      ]
+    },
+    {
+      "from": "anirul",
+      "to": "princess_irulan",
+      "kind": "parent",
+      "label": "Mother",
+      "note": "Irulan is the first of five daughters.",
+      "via": [
+        [
+          565,
+          272
+        ],
+        [
+          565,
+          843
+        ],
+        [
+          433,
+          843
+        ]
+      ]
+    },
+    {
+      "from": "anirul",
+      "to": "princess_wensicia",
+      "kind": "parent",
+      "label": "Mother",
+      "note": "Wensicia is the third daughter.",
+      "via": [
+        [
+          527,
+          283
+        ],
+        [
+          89,
+          283
+        ],
+        [
+          89,
+          628
+        ],
+        [
+          243,
+          628
+        ]
+      ]
+    },
+    {
+      "from": "princess_wensicia",
+      "to": "faradn_corrino",
+      "kind": "parent",
+      "label": "Mother",
+      "note": "Wensicia schemes to secure the throne for Farad’n.",
+      "via": [
+        [
+          243,
+          705
+        ],
+        [
+          611,
+          705
+        ],
+        [
+          611,
+          175
+        ],
+        [
+          720,
+          175
+        ]
+      ]
+    },
+    {
+      "from": "feyd_rautha",
+      "to": "feyd_daughter",
+      "kind": "parent",
+      "label": "Father",
+      "note": "Margot preserves Feyd’s line.",
+      "via": [
+        [
+          173,
+          399
+        ],
+        [
+          504,
+          399
+        ],
+        [
+          504,
+          736
+        ],
+        [
+          370,
+          736
+        ]
+      ]
+    },
+    {
+      "from": "faroula",
+      "to": "chani",
+      "kind": "parent",
+      "label": "Mother",
+      "note": "Leto II identifies his maternal grandmother in his journals.",
+      "via": [
+        [
+          322,
+          601
+        ],
+        [
+          150,
+          601
+        ],
+        [
+          150,
+          806
+        ],
+        [
+          190,
+          806
+        ]
+      ]
+    },
+    {
+      "from": "chani",
+      "to": "leto_firstborn",
+      "kind": "parent",
+      "label": "Mother",
+      "note": "The firstborn dies in infancy.",
+      "via": [
+        [
+          190,
+          819
+        ],
+        [
+          620,
+          819
+        ],
+        [
+          620,
+          204
+        ],
+        [
+          869,
+          204
+        ]
+      ]
+    },
+    {
+      "from": "chani",
+      "to": "leto_ii",
+      "kind": "parent",
+      "label": "Mother",
+      "note": "Chani dies giving birth to the twins.",
+      "via": [
+        [
+          190,
+          911
+        ],
+        [
+          642,
+          911
+        ],
+        [
+          642,
+          292
+        ],
+        [
+          715,
+          292
+        ]
+      ]
+    },
+    {
+      "from": "chani",
+      "to": "ghanima",
+      "kind": "parent",
+      "label": "Mother",
+      "note": "Ghanima and Leto are Chani’s twins.",
+      "via": [
+        [
+          190,
+          844
+        ],
+        [
+          603,
+          844
+        ],
+        [
+          603,
+          81
+        ],
+        [
+          856,
+          81
         ]
       ]
     }

@@ -1,6 +1,6 @@
 // Convert all geometry to the renderer's fixed design grid. Sources may use
 // named anchors for shared vertices. No references remain in a compiled plate.
-const { expect, record, list, number, boolean, string, document } = require("./validation");
+const { expect, record, list, number, boolean, string, unique, document } = require("./validation");
 const { WORLD_W: WIDTH, WORLD_H: HEIGHT } = require("./config");
 const timelineLayout = require("../atlas/render/timeline-layout");
 const objectKindPattern = /^[a-z0-9_-]+$/i;
@@ -25,6 +25,17 @@ function sources(urls, at) {
     );
     return u;
   });
+}
+
+// Local indices keep standalone maps portable and allow a passage to support
+// several events without copying a URL into each item.
+function referenceIndices(item, loc, urls, required = false) {
+  if (!required && item.refs === undefined) return [];
+  const at = loc + ".refs";
+  return unique(list(item.refs, at, required ? 1 : 0).map((r, i) => {
+    expect(Number.isInteger(r) && r >= 0 && r < urls.length, at + "[" + i + "]", "bad geography source index " + r);
+    return r;
+  }), at);
 }
 
 const colorPattern = /^(?:black|#[0-9a-f]{3}(?:[0-9a-f]{3})?)$/i;
@@ -82,6 +93,7 @@ function geometry(spec, file, origin = file, options = {}) {
               "cartouche",
               "panels",
               "calendar",
+              "chronology",
               "archetype",
               "scale",
               "clock",
@@ -293,6 +305,9 @@ function geometry(spec, file, origin = file, options = {}) {
       "possession",
       "reincarnation",
       "identity",
+      "substitution",
+      "ancestor",
+      "kin",
       "time-loop",
       "bootstrap",
       "world-split",
@@ -362,6 +377,7 @@ function geometry(spec, file, origin = file, options = {}) {
     }
     const nodeIds = new Set();
     const nodeCoords = new Map();
+    const routeNamesUsed = new Set();
     geography.nodes = list(g.nodes ?? [], at + ".nodes").map((item, i) => {
       const loc = at + ".nodes[" + i + "]";
       record(item, loc, [
@@ -374,6 +390,9 @@ function geometry(spec, file, origin = file, options = {}) {
         "dates",
         "epithet",
         "aliases",
+        "forms",
+        "routeNames",
+        "locator",
         "era",
         "status",
         "capsule",
@@ -401,17 +420,31 @@ function geometry(spec, file, origin = file, options = {}) {
         item.aliases !== undefined
           ? list(item.aliases, loc + ".aliases").map((a, j) => string(a, loc + ".aliases[" + j + "]"))
           : undefined;
-      const refs =
-        item.refs !== undefined
-          ? list(item.refs, loc + ".refs").map((r, j) => {
-              expect(
-                Number.isInteger(r) && r >= 0 && r < geography.sources.length,
-                loc + ".refs[" + j + "]",
-                "bad geography source index " + r,
-              );
-              return r;
-            })
-          : undefined;
+      const refs = referenceIndices(item, loc, geography.sources);
+      const routeNames = list(item.routeNames ?? [], loc + ".routeNames").map((value, j) => {
+        const field = loc + ".routeNames[" + j + "]";
+        const name = string(value, field);
+        expect(!routeNamesUsed.has(name), field, "ambiguous route name " + name);
+        routeNamesUsed.add(name);
+        return name;
+      });
+      const forms = list(item.forms ?? [], loc + ".forms").map((form, j) => {
+        const here = loc + ".forms[" + j + "]";
+        record(form, here, ["name", "kind", "context", "certainty", "refs"]);
+        const kinds = ["name", "alias", "title", "disguise", "transformation", "incarnation", "identity"];
+        expect(kinds.includes(form.kind), here + ".kind", "invalid form kind");
+        const certainty = form.certainty ?? "canonical";
+        expect(["canonical", "inferred", "disputed"].includes(certainty), here + ".certainty", "invalid certainty");
+        const sources = referenceIndices(form, here, geography.sources);
+        expect(sources.length || refs.length, here + ".refs", "cite this form or its node");
+        return {
+          name: string(form.name, here + ".name"),
+          kind: form.kind,
+          context: string(form.context, here + ".context"),
+          ...(certainty !== "canonical" ? { certainty } : {}),
+          ...(sources.length ? { refs: sources } : {}),
+        };
+      });
       return {
         id,
         name: string(item.name, loc + ".name"),
@@ -423,6 +456,9 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(item.dates !== undefined ? { dates: string(item.dates, loc + ".dates") } : {}),
         ...(item.epithet !== undefined ? { epithet: string(item.epithet, loc + ".epithet") } : {}),
         ...(aliases && aliases.length ? { aliases } : {}),
+        ...(forms.length ? { forms } : {}),
+        ...(routeNames.length ? { routeNames } : {}),
+        ...(item.locator !== undefined ? { locator: string(item.locator, loc + ".locator") } : {}),
         ...(item.era !== undefined ? { era: string(item.era, loc + ".era") } : {}),
         ...(item.capsule !== undefined ? { capsule: string(item.capsule, loc + ".capsule") } : {}),
         ...(item.major ? { major: boolean(item.major, loc + ".major") } : {}),
@@ -430,7 +466,7 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(item.w !== undefined ? { w: number(item.w, loc + ".w", 48, 320) } : {}),
         ...(item.h !== undefined ? { h: number(item.h, loc + ".h", 20, 120) } : {}),
         ...(item.note !== undefined ? { note: string(item.note, loc + ".note") } : {}),
-        ...(refs && refs.length ? { refs } : {}),
+        ...(refs.length ? { refs } : {}),
       };
     });
     if (Object.hasOwn(g, "unions")) {
@@ -599,6 +635,16 @@ function geometry(spec, file, origin = file, options = {}) {
 
     if (Object.hasOwn(g, "calendar")) {
       geography.calendar = string(g.calendar, at + ".calendar");
+    }
+    if (Object.hasOwn(g, "chronology")) {
+      const loc = at + ".chronology";
+      const info = record(g.chronology, loc, ["basis", "uncertainty", "travel", "refs"]);
+      geography.chronology = {
+        basis: string(info.basis, loc + ".basis"),
+        uncertainty: string(info.uncertainty, loc + ".uncertainty"),
+        ...(info.travel !== undefined ? { travel: string(info.travel, loc + ".travel") } : {}),
+        refs: referenceIndices(info, loc, geography.sources, true),
+      };
     }
     if (Object.hasOwn(g, "archetype")) {
       const arch = string(g.archetype, at + ".archetype");
@@ -937,6 +983,7 @@ function geometry(spec, file, origin = file, options = {}) {
         "minZoom",
         "offset",
         "note",
+        "locator",
         "refs",
       ]);
       const id = string(item.id, loc + ".id");
@@ -959,17 +1006,7 @@ function geometry(spec, file, origin = file, options = {}) {
               number(item.offset[1], loc + ".offset[1]", -200, 200),
             ]
           : undefined;
-      const refs =
-        item.refs !== undefined
-          ? list(item.refs, loc + ".refs").map((r, j) => {
-              expect(
-                Number.isInteger(r) && r >= 0 && r < geography.sources.length,
-                loc + ".refs[" + j + "]",
-                "bad geography source index " + r,
-              );
-              return r;
-            })
-          : undefined;
+      const refs = referenceIndices(item, loc, geography.sources);
       return {
         id,
         name: string(item.name, loc + ".name"),
@@ -995,13 +1032,15 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(minZoom !== 1 ? { minZoom } : {}),
         ...(offset ? { offset } : {}),
         ...(item.note !== undefined ? { note: string(item.note, loc + ".note") } : {}),
-        ...(refs && refs.length ? { refs } : {}),
+        ...(item.locator !== undefined ? { locator: string(item.locator, loc + ".locator") } : {}),
+        ...(refs.length ? { refs } : {}),
       };
     });
     if (Object.hasOwn(g, "links")) {
       geography.links = list(g.links, at + ".links").map((item, i) => {
         const loc = at + ".links[" + i + "]";
-        record(item, loc, ["from", "to", "kind", "label", "shortLabel", "channel", "method", "via", "curve", "certainty", "books", "minZoom", "note"]);
+        record(item, loc, ["from", "to", "kind", "label", "shortLabel", "channel", "method", "via", "curve", "certainty", "books", "minZoom", "note", "locator", "refs"]);
+        const refs = referenceIndices(item, loc, geography.sources);
         const from = string(item.from, loc + ".from");
         const to = string(item.to, loc + ".to");
         expect(eventIds.has(from), loc + ".from", "unknown event " + from);
@@ -1016,6 +1055,8 @@ function geometry(spec, file, origin = file, options = {}) {
         return {
           from,
           to,
+          ...(item.locator !== undefined ? { locator: string(item.locator, loc + ".locator") } : {}),
+          ...(refs.length ? { refs } : {}),
           kind,
           certainty,
           ...(item.label !== undefined ? { label: string(item.label, loc + ".label") } : {}),

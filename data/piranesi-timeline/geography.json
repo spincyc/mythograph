@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "House dates and reconstructed Gregorian dates",
+  "calendar": "House years and Gregorian journal entries",
   "sources": [
     "https://en.wikipedia.org/wiki/Piranesi_(novel)",
     "https://en.wikipedia.org/wiki/Susanna_Clarke",
@@ -13,9 +13,19 @@
     "https://www.supersummary.com/piranesi/",
     "https://www.theguardian.com/books/2020/sep/17/piranesi-by-susanna-clarke-review-an-elegant-study-in-solitude",
     "https://www.betterreading.com.au/review/take-a-sneak-peek-at-susanna-clarkes-highly-anticipated-new-novel-piranesi/",
-    "https://research.aston.ac.uk/files/78502675/99_ways_to_retell_a_story_Harrison2023_accepted.pdf#page=6"
+    "https://research.aston.ac.uk/files/78502675/99_ways_to_retell_a_story_Harrison2023_accepted.pdf#page=6",
+    "https://www.litcharts.com/lit/piranesi/part-1",
+    "https://www.litcharts.com/lit/piranesi/part-2",
+    "https://www.litcharts.com/lit/piranesi/part-3",
+    "https://www.litcharts.com/lit/piranesi/part-4",
+    "https://www.litcharts.com/lit/piranesi/part-5",
+    "https://www.litcharts.com/lit/piranesi/part-6",
+    "https://www.litcharts.com/lit/piranesi/part-7",
+    "https://bibliotekacyfrowa.ujk.edu.pl/Content/13676/06_A_LOCATELLI_19_11_2025.pdf#page=8",
+    "https://the-bibliofile.com/piranesi-synopsis-analysis-summary/",
+    "https://www.litcharts.com/lit/piranesi/characters"
   ],
-  "note": "The journals name years after events in the House. The timeline pairs those entries with estimated Gregorian dates until the narrator resumes dating them himself.",
+  "note": "Matthew’s account of entering the House survives in pieces. Piranesi reads it years after the visit, just before the four tides meet.",
   "clock": {
     "t0": 0,
     "t1": 400,
@@ -23,8 +33,8 @@
     "stepMinor": 50,
     "format": "day",
     "prologue": {
-      "label": "Ancient Dead of the House",
-      "dates": "Timeless",
+      "label": "Before the journals",
+      "dates": "Undated to 1990s",
       "width": 118,
       "t0": -105,
       "t1": -5
@@ -58,22 +68,22 @@
     "chimes": [
       {
         "t": 0,
-        "label": "Dec 2011–Nov 2012",
+        "label": "2011–12",
         "major": true
       },
       {
         "t": 100,
-        "label": "2013–Early 2018",
+        "label": "Named years",
         "major": true
       },
       {
         "t": 200,
-        "label": "May–Nov 2018",
+        "label": "Months 5–9",
         "major": true
       },
       {
         "t": 300,
-        "label": "Nov 26",
+        "label": "Return · 2018",
         "major": true
       }
     ]
@@ -82,22 +92,22 @@
     "ticks": [
       {
         "t": 8,
-        "label": "Dec 2011–Nov 2012",
+        "label": "2011–12",
         "major": true
       },
       {
         "t": 108,
-        "label": "2013–Early 2018",
+        "label": "Named years",
         "major": true
       },
       {
         "t": 208,
-        "label": "May–Nov 2018",
+        "label": "Months 5–9",
         "major": true
       },
       {
         "t": 308,
-        "label": "Nov 26, 2018–2019",
+        "label": "Return · 2018",
         "major": true
       }
     ]
@@ -112,7 +122,7 @@
     },
     {
       "id": "house-chronicle",
-      "label": "The House (Journals 1–10)",
+      "label": "The House",
       "sublabel": "Named Years, Statues & Tides",
       "kind": "realm",
       "tint": "#286d8a"
@@ -127,469 +137,684 @@
   ],
   "spans": [
     {
-      "id": "sp-2",
-      "label": "Journals 1–2 · Gregorian Dates",
+      "id": "sp-1",
+      "label": "Matthew’s dated notebooks",
       "track": "memory-epistemic",
-      "t0": 12,
-      "t1": 85,
+      "t0": 14,
+      "t1": 86,
       "kind": "era",
       "books": [
         "Piranesi"
       ],
-      "note": "Dec 2011–Nov 2012 — Matthew Rose Sorensen keeps normal Gregorian dates until trauma and the House erase his past."
+      "note": "Numbers give way to names in the third notebook."
+    },
+    {
+      "id": "sp-2",
+      "label": "Years in the House",
+      "track": "house-chronicle",
+      "t0": 64,
+      "t1": 317,
+      "kind": "exile",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "From the November 2012 interview to the return with Raphael, about six years elapse."
     },
     {
       "id": "sp-3",
-      "label": "Journals 3–9 · Six Named Years",
-      "track": "house-chronicle",
-      "t0": 86,
-      "t1": 194,
-      "kind": "cycle",
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Dec 2012–Early 2018 — Six poetic years: Weeping and Wailing, Coral Halls, Constellations, Dead, NE Collapse, 960th Western Hall."
-    },
-    {
-      "id": "sp-4",
-      "label": "6.5-Year Captivity in the House",
-      "track": "house-chronicle",
-      "t0": 45,
-      "t1": 322,
-      "kind": "hibernation",
-      "books": [
-        "Piranesi"
-      ],
-      "note": "May 2012–Nov 2018 — Six and a half years trapped inside the Distributary World while Valentine Ketterley exploits Piranesi."
-    },
-    {
-      "id": "sp-5",
-      "label": "Journal 10 · Parts 1–6 Action",
-      "track": "house-chronicle",
-      "t0": 208,
-      "t1": 294,
+      "label": "Recovering a name",
+      "track": "memory-epistemic",
+      "t0": 229,
+      "t1": 275,
       "kind": "era",
       "books": [
         "Piranesi"
       ],
-      "note": "May–Nov 2018 — Year the Albatross Came to the South-Western Halls: Three Tides through the Great Flood Wave."
+      "note": "The stranger’s names, the index and the message in stones lead back to the interview."
     }
   ],
   "events": [
     {
       "id": "pir-ancient",
-      "name": "Ancient Dead of the House",
-      "t": -89.5,
-      "date": "Timeless",
+      "name": "Unidentified dead",
+      "t": -92,
+      "date": "Before the census",
       "era": "timeless-house",
+      "track": "house-chronicle",
+      "kind": "discovery",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "Piranesi cares for thirteen sets of remains. He can only guess which of the missing people they include.",
+      "locator": "Part One · the list of human beings",
+      "refs": [
+        7,
+        12
+      ],
+      "prologue": true,
+      "certainty": "inferred"
+    },
+    {
+      "id": "pir-perugia",
+      "name": "Students at Casale del Pino",
+      "t": -74,
+      "date": "1987",
+      "era": "timeless-house",
+      "track": "real-world",
+      "kind": "milestone",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "Arne-Sayles gathers his circle near Perugia. Ovenden and Hughes befriend Maurizio Giussani, who disappears.",
+      "locator": "Part Three · Stanley Ovenden’s entry",
+      "refs": [
+        9,
+        16
+      ],
+      "prologue": true
+    },
+    {
+      "id": "pir-early-victims",
+      "name": "Sylvia disappears",
+      "t": -51,
+      "date": "1990",
+      "era": "timeless-house",
+      "track": "real-world",
+      "kind": "milestone",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "Sylvia resists Arne-Sayles’s efforts to control her friendships. Her film of vast interiors survives her disappearance. Ovenden also vanishes, at a less certain date.",
+      "locator": "Part Three · Sylvia D’Agostino’s films",
+      "refs": [
+        9,
+        16
+      ],
+      "prologue": true
+    },
+    {
+      "id": "pir-ritter",
+      "name": "James Ritter found",
+      "t": -25,
+      "date": "1997",
+      "era": "timeless-house",
+      "track": "real-world",
+      "kind": "discovery",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "A cleaner discovers Ritter imprisoned in Arne-Sayles’s house. The rooms he describes remind Piranesi of the First Vestibule.",
+      "locator": "Part Three · Poor James Ritter",
+      "refs": [
+        9,
+        15
+      ],
+      "prologue": true,
+      "major": true
+    },
+    {
+      "id": "pir-j1-start",
+      "name": "Matthew’s early notebooks",
+      "t": 14,
+      "date": "December 2011",
+      "era": "entrapment",
+      "track": "real-world",
+      "kind": "milestone",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "The earliest notebook in the current series still carries ordinary dates. Earlier volumes later surface as unexplained numbers in the index.",
+      "locator": "Part One · My Journals",
+      "refs": [
+        7,
+        14
+      ]
+    },
+    {
+      "id": "pir-battersea-trap",
+      "name": "Interview at Battersea",
+      "t": 49,
+      "date": "15 November 2012",
+      "era": "entrapment",
+      "track": "real-world",
+      "kind": "divergence",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "Matthew Rose Sorensen visits Valentine Ketterley to interview him about Arne-Sayles. His reconstructed account dates the visit.",
+      "locator": "Part Five · The events of 15 November 2012",
+      "refs": [
+        11,
+        15
+      ],
+      "major": true
+    },
+    {
+      "id": "pir-crossing",
+      "name": "Matthew left in the House",
+      "t": 64,
+      "date": "During the interview",
+      "era": "entrapment",
       "track": "house-chronicle",
       "kind": "milestone",
       "books": [
         "Piranesi"
       ],
-      "note": "Long before Arne-Sayles, ancient travelers perished inside the House, becoming the skeletons Piranesi tends with reverence.",
-      "prologue": true
+      "note": "Ketterley opens a way into the House. Matthew steps through and finds that his host has left him there.",
+      "locator": "Part Five · the ritual",
+      "refs": [
+        11,
+        15
+      ]
     },
     {
-      "id": "pir-perugia",
-      "name": "Casale del Pino Retreat",
-      "t": -68.5,
-      "date": "Summer 1987",
-      "era": "cult-era",
-      "track": "real-world",
-      "kind": "divergence",
-      "major": true,
+      "id": "pir-j3-weeping",
+      "name": "Journal 3 changes calendars",
+      "t": 86,
+      "date": "Day 30, month 12 · Weeping",
+      "era": "entrapment",
+      "track": "memory-epistemic",
+      "kind": "milestone",
       "books": [
         "Piranesi"
       ],
-      "note": "Occult anthropologist Laurence Arne-Sayles leads Ketterley and Ovenden in Italy; student Maurizio Giussani vanishes into the House.",
-      "prologue": true
+      "note": "The November 2012 label gives way to the Year of Weeping and Wailing. Piranesi can read the old numerals but has forgotten their meaning.",
+      "locator": "Part One · My Journals",
+      "refs": [
+        7,
+        14,
+        15
+      ],
+      "major": true
     },
     {
-      "id": "pir-ritter",
-      "name": "James Ritter Rescued (1997)",
-      "t": -47.5,
-      "date": "1997",
-      "era": "cult-era",
-      "track": "real-world",
+      "id": "pir-2013-coral",
+      "name": "Coral Halls found",
+      "t": 111,
+      "date": "Coral Halls · c. 2013",
+      "era": "named-years",
+      "track": "house-chronicle",
+      "kind": "discovery",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "The discovery of the Coral Halls gives the next year its name.",
+      "locator": "Part One · My Journals",
+      "refs": [
+        7,
+        14
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "pir-2014-stars",
+      "name": "Naming the constellations",
+      "t": 127,
+      "date": "Constellations · c. 2014",
+      "era": "named-years",
+      "track": "house-chronicle",
+      "kind": "milestone",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "The next name records Piranesi’s work mapping the sky.",
+      "locator": "Part One · My Journals",
+      "refs": [
+        7,
+        14
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "pir-2015-dead",
+      "name": "Census of the dead",
+      "t": 144,
+      "date": "The Dead · c. 2015",
+      "era": "named-years",
+      "track": "house-chronicle",
+      "kind": "milestone",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "He counts and names the dead. The year dates his inventory, not their deaths.",
+      "locator": "Part One · My Journals",
+      "refs": [
+        7,
+        14
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "pir-2016-ceilings",
+      "name": "Two ceilings collapse",
+      "t": 162,
+      "date": "Collapse · c. 2016",
+      "era": "named-years",
+      "track": "house-chronicle",
+      "kind": "milestone",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "He names the year for damage to the twentieth and twenty-first north-eastern halls.",
+      "locator": "Part One · My Journals",
+      "refs": [
+        7,
+        14
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "pir-2017-western",
+      "name": "The 960th Western Hall",
+      "t": 179,
+      "date": "Western journey · c. 2017",
+      "era": "named-years",
+      "track": "house-chronicle",
+      "kind": "milestone",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "A journey west supplies the last year name before the albatross.",
+      "locator": "Part One · My Journals",
+      "refs": [
+        7,
+        14
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "pir-albatross",
+      "name": "A bird in winter",
+      "t": 194,
+      "date": "Winter before the opening",
+      "era": "named-years",
+      "track": "house-chronicle",
+      "kind": "milestone",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "Piranesi sees what looks like a shining cross. The albatross that comes to the south-western halls gives its name to the current year.",
+      "locator": "Part Two · recollection of the white cross",
+      "refs": [
+        8,
+        15
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "pir-three-tides",
+      "name": "Three tides converge",
+      "t": 206,
+      "date": "First Day of the Fifth Month (May 1, 2018, estimated)",
+      "era": "albatross",
+      "track": "house-chronicle",
+      "kind": "milestone",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "Piranesi tests his calculations as three tides converge. This is the first entry the reader sees.",
+      "locator": "Part One · Ninth Vestibule",
+      "refs": [
+        5,
+        6,
+        7
+      ],
+      "major": true,
+      "certainty": "inferred"
+    },
+    {
+      "id": "pir-part2-sixteen",
+      "name": "The Other warns of 16",
+      "t": 218,
+      "date": "Albatross · Part Two",
+      "era": "albatross",
+      "track": "memory-epistemic",
+      "kind": "milestone",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "The Other says that contact with a sixteenth person could drive Piranesi mad.",
+      "locator": "Part Two · the Other’s warning",
+      "refs": [
+        8,
+        15
+      ]
+    },
+    {
+      "id": "pir-part3-prophet",
+      "name": "The Prophet names Ketterley",
+      "t": 229,
+      "date": "Albatross · Part Three",
+      "era": "albatross",
+      "track": "house-chronicle",
       "kind": "revelation",
-      "major": true,
       "books": [
         "Piranesi"
       ],
-      "note": "Police rescue James Ritter from behind a false wall in Manchester babbling of statues and tides; Arne-Sayles serves four years.",
-      "prologue": true
+      "note": "The visitor knows the Other as Ketterley. His list of missing people gives Piranesi names to search for.",
+      "locator": "Part Three · the stranger’s account",
+      "refs": [
+        9,
+        15
+      ],
+      "major": true
     },
     {
-      "id": "pir-early-victims",
-      "name": "Ovenden & D'Agostino Lost",
-      "t": -26.5,
-      "date": "1997–2011",
-      "era": "cult-era",
+      "id": "pir-index",
+      "name": "Numbers in the index",
+      "t": 239,
+      "date": "After the encounter",
+      "era": "albatross",
+      "track": "memory-epistemic",
+      "kind": "discovery",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "A reference to Journal 21 leads Piranesi back to notebooks with altered numbers and unfamiliar handwriting.",
+      "locator": "Part Three · Ovenden under O",
+      "refs": [
+        9,
+        14
+      ]
+    },
+    {
+      "id": "pir-part4-fragments",
+      "name": "Scraps in a gull’s nest",
+      "t": 249,
+      "date": "Albatross · Part Four",
+      "era": "albatross",
+      "track": "house-chronicle",
+      "kind": "milestone",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "Piranesi extracts scraps of paper from a nest. The pieces will restore a missing account.",
+      "locator": "Part Four · retrieving torn pages",
+      "refs": [
+        10,
+        15
+      ]
+    },
+    {
+      "id": "pir-chalk",
+      "name": "Yellow chalk",
+      "t": 258,
+      "date": "Before the flood",
+      "era": "albatross",
+      "track": "house-chronicle",
+      "kind": "milestone",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "Piranesi only uses white chalk. He writes back to the person leaving yellow marks.",
+      "locator": "Part Four · directions on the wall",
+      "refs": [
+        10,
+        15
+      ]
+    },
+    {
+      "id": "pir-pebbles",
+      "name": "A question in stones",
+      "t": 266,
+      "date": "Before the flood",
+      "era": "albatross",
+      "track": "memory-epistemic",
+      "kind": "revelation",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "The question left by 16 supplies a full name, Matthew Rose Sorensen, that he can look up in his journals.",
+      "locator": "Part Four · Matthew’s name",
+      "refs": [
+        10,
+        15
+      ],
+      "major": true
+    },
+    {
+      "id": "pir-part5-truth",
+      "name": "The interview restored",
+      "t": 275,
+      "date": "Albatross · Part Five",
+      "era": "albatross",
+      "track": "memory-epistemic",
+      "kind": "revelation",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "Reading the reconstructed pages changes the meaning of Ketterley’s visits. Piranesi recognizes his captor.",
+      "locator": "Part Five · Matthew’s account",
+      "refs": [
+        11,
+        15
+      ],
+      "major": true
+    },
+    {
+      "id": "pir-warning",
+      "name": "A warning erased",
+      "t": 282,
+      "date": "Before day 27",
+      "era": "albatross",
+      "track": "house-chronicle",
+      "kind": "milestone",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "Piranesi tries to warn 16 about the coming flood. Ketterley erases the message.",
+      "locator": "Part Six · the flood warning",
+      "refs": [
+        12,
+        15
+      ]
+    },
+    {
+      "id": "pir-part6-wave",
+      "name": "Four tides drown Ketterley",
+      "t": 291,
+      "date": "Day 27, month 9",
+      "era": "albatross",
       "track": "house-chronicle",
       "kind": "death",
       "books": [
         "Piranesi"
       ],
-      "note": "Cult casualties Stanley Ovenden and Sylvia D'Agostino become skeletons inside the House's labyrinthine halls.",
-      "prologue": true
-    },
-    {
-      "id": "pir-j1-start",
-      "name": "Journal 1: Matthew's Research",
-      "t": 14,
-      "date": "Dec 2011",
-      "era": "entrapment",
-      "track": "real-world",
-      "kind": "milestone",
-      "major": true,
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Journal No. 1 opens under normal Gregorian dates as Matthew Rose Sorensen tracks down Valentine Ketterley in London."
-    },
-    {
-      "id": "pir-battersea-trap",
-      "name": "Battersea Abduction (May 2012)",
-      "t": 48,
-      "date": "May 2012",
-      "era": "entrapment",
-      "track": "real-world",
-      "kind": "jump",
-      "major": true,
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Lured to Battersea by Ketterley's Addedomarus ritual, Matthew crosses into the Distributary World; Journal 2 pages are later torn out."
-    },
-    {
-      "id": "pir-j3-weeping",
-      "name": "Journal 3: Calendar Break",
-      "t": 86,
-      "date": "Dec 30, 2012",
-      "era": "entrapment",
-      "track": "memory-epistemic",
-      "kind": "paradox",
-      "major": true,
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Exact phase-transition: Matthew crosses out 'November 2012', dates Journal 3 '30th Day, 12th Month, Year of Weeping and Wailing', and accepts Ketterley's mocking moniker 'Piranesi'."
-    },
-    {
-      "id": "pir-2013-coral",
-      "name": "2013: Year of the Coral Halls",
-      "t": 114,
-      "date": "2013 (Coral Halls)",
-      "era": "named-years",
-      "track": "house-chronicle",
-      "kind": "discovery",
-      "books": [
-        "Piranesi"
-      ],
-      "note": "First full poetic year (July 2013 anchor): Piranesi explores the pink coral-encrusted statues while memory of London vanishes."
-    },
-    {
-      "id": "pir-2014-stars",
-      "name": "2014: Named the Constellations",
-      "t": 134,
-      "date": "2014 (Stars)",
-      "era": "named-years",
-      "track": "house-chronicle",
-      "kind": "milestone",
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Second named year (April 2014 anchor): Piranesi charts constellations visible through the Upper Cloud Hall windows."
-    },
-    {
-      "id": "pir-2015-dead",
-      "name": "2015: Counted & Named the Dead",
-      "t": 154,
-      "date": "2015 (The Dead)",
-      "era": "named-years",
-      "track": "house-chronicle",
-      "kind": "milestone",
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Third named year (Sept–Oct 2015 anchor): Piranesi catalogs all thirteen skeletons plus the Other and himself as the 15 people ever to exist."
-    },
-    {
-      "id": "pir-2016-ceilings",
-      "name": "2016: NE Ceilings Collapsed",
-      "t": 172,
-      "date": "2016 (NE Collapse)",
-      "era": "named-years",
-      "track": "house-chronicle",
-      "kind": "milestone",
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Fourth named year (Feb 2016 anchor): Structural collapse in the North-Eastern Halls marks Piranesi's fourth full year of captivity."
-    },
-    {
-      "id": "pir-2017-western",
-      "name": "2017: 960th Western Hall",
-      "t": 190,
-      "date": "2017 (960th West)",
-      "era": "named-years",
-      "track": "house-chronicle",
-      "kind": "discovery",
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Fifth named year: Piranesi makes his farthest recorded expedition west while maintaining Tuesday/Friday meetings with the Other."
-    },
-    {
-      "id": "pir-three-tides",
-      "name": "Part 1: Three Tides Converge",
-      "t": 212,
-      "date": "First Day of the Fifth Month (May 1, 2018)",
-      "era": "albatross-year",
-      "track": "house-chronicle",
-      "kind": "convergence",
-      "major": true,
-      "books": [
-        "Piranesi"
-      ],
-      "note": "On the first day of the fifth month in the Year of the Albatross, Piranesi watches three tides meet in the Ninth Vestibule from the statue of a woman carrying a beehive.",
+      "note": "Ketterley fires at the climbers instead of taking to his boat. Piranesi and 16 survive the wave.",
+      "locator": "Part Six · day of the Flood",
       "refs": [
-        5,
-        6
+        12,
+        15
+      ],
+      "major": true
+    },
+    {
+      "id": "pir-raphael",
+      "name": "16 gives her name",
+      "t": 298,
+      "date": "After the waters fall",
+      "era": "albatross",
+      "track": "memory-epistemic",
+      "kind": "revelation",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "Sarah Raphael tells Piranesi about Matthew’s family. He initially declines to leave his home and the dead.",
+      "locator": "Part Six · the detective’s offer",
+      "refs": [
+        12,
+        14
       ]
     },
     {
-      "id": "pir-part2-sixteen",
-      "name": "Part 2: Warning of '16'",
-      "t": 228,
-      "date": "Mid-2018 (Part 2)",
-      "era": "albatross-year",
-      "track": "memory-epistemic",
-      "kind": "revelation",
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Ketterley realizes police are closing in on the Battersea portal and warns Piranesi that a mad '16' will destroy his mind."
-    },
-    {
-      "id": "pir-part3-prophet",
-      "name": "Part 3: The Prophet Appears",
-      "t": 246,
-      "date": "Mid-2018 (Part 3)",
-      "era": "albatross-year",
-      "track": "memory-epistemic",
-      "kind": "revelation",
-      "major": true,
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Aging Prophet Arne-Sayles appears in the Labyrinth, speaks Ketterley, Ovenden, and D'Agostino, and cracks Piranesi's amnesia."
-    },
-    {
-      "id": "pir-part4-fragments",
-      "name": "Part 4: Chalk Message & Scraps",
-      "t": 264,
-      "date": "Sept 1, 2018 (M9)",
-      "era": "albatross-year",
-      "track": "memory-epistemic",
-      "kind": "discovery",
-      "major": true,
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Detective Sarah Raphael ('16') leaves chalk notes; Piranesi pulls his shredded 2012 journal pages from gull nests in the 88th Western Hall."
-    },
-    {
-      "id": "pir-part5-truth",
-      "name": "Part 5: Journals Reconciled",
-      "t": 278,
-      "date": "Oct 2018 (Part 5)",
-      "era": "albatross-year",
-      "track": "memory-epistemic",
-      "kind": "revelation",
-      "major": true,
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Reading his reconstructed 2011–2012 pages, Piranesi bridges both calendars and realizes the Other kidnapped Matthew Rose Sorensen."
-    },
-    {
-      "id": "pir-part6-wave",
-      "name": "Part 6: The Great Flood Wave",
-      "t": 292,
-      "date": "Nov 2018 (Part 6)",
-      "era": "albatross-year",
-      "track": "house-chronicle",
-      "kind": "apocalypse",
-      "major": true,
-      "books": [
-        "Piranesi"
-      ],
-      "note": "A catastrophic tidal wave sweeps the Middle Halls; Ketterley drowns while Piranesi and Raphael survive atop the Horned Giant."
-    },
-    {
-      "id": "pir-nov26-return",
-      "name": "Part 7: Gregorian Dates Return",
-      "t": 324,
-      "date": "Nov 26, 2018",
-      "era": "london-return",
-      "track": "real-world",
-      "kind": "convergence",
-      "major": true,
-      "books": [
-        "Piranesi"
-      ],
-      "note": "After honoring Ketterley's dead body as #16, Piranesi crosses back to London with Raphael; his journal snaps immediately to '26 November 2018'."
-    },
-    {
-      "id": "pir-nov27-london",
-      "name": "Matthew Reappears in London",
-      "t": 356,
-      "date": "Nov 27, 2018",
-      "era": "london-return",
+      "id": "pir-london",
+      "name": "Leaving with Raphael",
+      "t": 317,
+      "date": "Before 26 November 2018",
+      "era": "return",
       "track": "real-world",
       "kind": "milestone",
       "books": [
         "Piranesi"
       ],
-      "note": "Matthew Rose Sorensen integrates his twin selves in London while Raphael confirms Ketterley's disappearance."
+      "note": "After showing Raphael the House, Piranesi chooses to cross with her. He does not simply resume Matthew’s old life.",
+      "locator": "Part Six · doorway in shadow",
+      "refs": [
+        12,
+        15
+      ],
+      "major": true
     },
     {
-      "id": "pir-epilogue-ritter",
-      "name": "Return Visit with James Ritter",
-      "t": 388,
-      "date": "Winter 2018–2019",
-      "era": "london-return",
-      "track": "memory-epistemic",
-      "kind": "convergence",
-      "major": true,
+      "id": "pir-nov26-return",
+      "name": "The dated police account",
+      "t": 339,
+      "date": "26 November 2018",
+      "era": "return",
+      "track": "real-world",
+      "kind": "milestone",
       "books": [
         "Piranesi"
       ],
-      "note": "Matthew guides 1997 survivor James Ritter back into the House for closure, then sees the statues' beauty reflected in London strangers."
+      "note": "The journal dates return to the Gregorian calendar. Askill connects Matthew’s reappearance with Ketterley’s disappearance.",
+      "locator": "Part Seven · entry for 26 November",
+      "refs": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": "pir-epilogue-ritter",
+      "name": "Ritter returns to the House",
+      "t": 364,
+      "date": "After the rescue",
+      "era": "return",
+      "track": "house-chronicle",
+      "kind": "milestone",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "Raphael has taught the narrator to cross alone. He takes Ritter back and has to persuade him to leave again.",
+      "locator": "Part Seven · Ritter’s visit",
+      "refs": [
+        13
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "pir-city",
+      "name": "Statues in the street",
+      "t": 387,
+      "date": "Closing entry",
+      "era": "return",
+      "track": "memory-epistemic",
+      "kind": "milestone",
+      "books": [
+        "Piranesi"
+      ],
+      "note": "The narrator recognizes people in the city through memories of the statues, still drawing on both lives.",
+      "locator": "Part Seven · passers-by",
+      "refs": [
+        13,
+        14
+      ]
     }
   ],
   "links": [
     {
-      "from": "pir-perugia",
-      "to": "pir-ritter",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Cult escalates",
-      "shortLabel": "Cult escalates",
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Arne-Sayles's portal experiments escalate from Perugia to Manchester."
-    },
-    {
-      "from": "pir-ritter",
-      "to": "pir-j1-start",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Matthew researches",
-      "shortLabel": "Matthew researches",
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Matthew investigates the 1997 Whalley Range case."
-    },
-    {
       "from": "pir-battersea-trap",
-      "to": "pir-j3-weeping",
+      "to": "pir-crossing",
       "kind": "world-hop",
       "certainty": "canonical",
-      "label": "Portal to amnesia",
-      "shortLabel": "Portal to amnesia",
+      "label": "First crossing",
+      "shortLabel": "First crossing",
       "books": [
         "Piranesi"
       ],
-      "note": "Six months inside the House triggers Matthew's calendar break."
-    },
-    {
-      "from": "pir-j3-weeping",
-      "to": "pir-2013-coral",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Named years begin",
-      "shortLabel": "Named years begin",
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Poetic House years replace Gregorian numbering from Dec 2012 onward."
-    },
-    {
-      "from": "pir-2017-western",
-      "to": "pir-three-tides",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Journal 10 opens",
-      "shortLabel": "Journal 10 opens",
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Leads directly into the Year of the Albatross (May 2018)."
+      "note": "Ketterley opens the passage during the interview.",
+      "locator": "Part Five · the ritual",
+      "refs": [
+        11,
+        15
+      ]
     },
     {
       "from": "pir-part3-prophet",
-      "to": "pir-part4-fragments",
+      "to": "pir-index",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Names wake memory",
-      "shortLabel": "Names wake memory",
+      "label": "Ovenden’s name",
+      "shortLabel": "Ovenden’s name",
       "books": [
         "Piranesi"
       ],
-      "note": "Arne-Sayles's spoken names prompt Piranesi to investigate torn pages."
-    },
-    {
-      "from": "pir-part4-fragments",
-      "to": "pir-part5-truth",
-      "kind": "time-loop",
-      "certainty": "canonical",
-      "label": "2012 meets 2018",
-      "shortLabel": "2012 meets 2018",
-      "books": [
-        "Piranesi"
-      ],
-      "note": "Recovered 2011–2012 scraps reconcile Gregorian and House calendars."
+      "note": "The index exposes missing journal numbers.",
+      "locator": "Part Three · Ovenden under O",
+      "refs": [
+        9
+      ]
     },
     {
       "from": "pir-part5-truth",
-      "to": "pir-part6-wave",
-      "kind": "causal",
+      "to": "pir-battersea-trap",
+      "kind": "retrograde",
       "certainty": "canonical",
-      "label": "Ketterley hunts 16",
-      "shortLabel": "Ketterley hunts 16",
+      "label": "Reading back",
+      "shortLabel": "Reading back",
       "books": [
         "Piranesi"
       ],
-      "note": "Ketterley tries to ambush Raphael just as the Great Wave strikes."
+      "note": "The reconstructed interview takes the reader back to 2012.",
+      "locator": "Part Five · Matthew’s account",
+      "refs": [
+        11,
+        15
+      ]
     },
     {
-      "from": "pir-part6-wave",
-      "to": "pir-nov26-return",
+      "from": "pir-raphael",
+      "to": "pir-london",
       "kind": "world-hop",
       "certainty": "canonical",
-      "label": "Threshold opens",
-      "shortLabel": "Threshold opens",
+      "label": "Out with Raphael",
+      "shortLabel": "Out with Raphael",
       "books": [
         "Piranesi"
       ],
-      "note": "Ketterley's drowning frees Piranesi to return to London on Nov 26, 2018."
+      "note": "Only after their conversation does Piranesi agree to leave.",
+      "locator": "Part Six · doorway in shadow",
+      "refs": [
+        12,
+        15
+      ]
     },
     {
-      "from": "pir-ritter",
+      "from": "pir-london",
       "to": "pir-epilogue-ritter",
-      "kind": "convergence",
+      "kind": "world-hop",
       "certainty": "canonical",
-      "label": "1997 & 2012 meet",
-      "shortLabel": "1997 & 2012 meet",
+      "label": "A chosen return",
+      "shortLabel": "A chosen return",
       "books": [
         "Piranesi"
       ],
-      "note": "Both kidnapped survivors revisit the House together for healing."
+      "note": "The narrator can now cross on his own.",
+      "locator": "Part Seven · Ritter’s visit",
+      "refs": [
+        13
+      ]
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "Read the House dates first. The novel opens on day one of the fifth month, then uses earlier notebooks to reconstruct the years before that entry.",
+    "uncertainty": "The Gregorian equivalents of named years count back from the dated November 2018 entry. A House month need not line up exactly with a London month, and the oldest remains have no secure date.",
+    "refs": [
+      5,
+      7,
+      13,
+      14,
+      15
+    ],
+    "travel": "Follow the torn page from the 2012 interview to Part Five. The crossing back to London precedes the dated police account. Later visits are deliberate returns."
+  }
 }

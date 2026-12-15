@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "Old Earth AD & After Fall",
+  "calendar": "Before and after the Fall of the WorldWeb (AF)",
   "sources": [
     "https://en.wikipedia.org/wiki/Hyperion_Cantos",
     "https://en.wikipedia.org/wiki/Hyperion_(Simmons_novel)",
@@ -13,9 +13,16 @@
     "https://en.wikipedia.org/wiki/Endymion_(Simmons_novel)",
     "https://en.wikipedia.org/wiki/The_Rise_of_Endymion",
     "https://hyperioncantos.fandom.com/wiki/Timeline",
-    "https://www.penguinrandomhouse.com/books/167466/endymion-by-dan-simmons/ebook/"
+    "https://www.penguinrandomhouse.com/books/167466/endymion-by-dan-simmons/ebook/",
+    "https://www.penguinrandomhouse.com/books/167468/hyperion-by-dan-simmons/",
+    "https://www.supersummary.com/the-fall-of-hyperion/summary/",
+    "https://www.supersummary.com/endymion/summary/",
+    "https://www.penguinrandomhouse.com/books/167471/the-rise-of-endymion-by-dan-simmons/paperback/",
+    "https://hyperioncantos.fandom.com/wiki/Paul_Dur%C3%A9",
+    "https://hyperioncantos.fandom.com/wiki/Lenar_Hoyt",
+    "https://hyperioncantos.fandom.com/wiki/Rachel_Weintraub"
   ],
-  "note": "AF counts years since the Fall of the WorldWeb. The 274 years before Raul’s quest include Aenea’s childhood. Her passage through the Sphinx spans about 262 years on this calendar.",
+  "note": "Read across the Fall for public history. Follow the links for journeys that cross it. Era widths are schematic and the far future has no fixed date.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -77,63 +84,57 @@
   "axis": {
     "ticks": [
       {
-        "t": 8,
+        "t": 15,
         "segment": "earth-hegira",
-        "label": "c. 2038",
+        "label": "Old Earth",
         "major": true
       },
       {
-        "t": 88,
+        "t": 85,
         "segment": "earth-hegira",
-        "label": "2350 AD",
-        "major": false
-      },
-      {
-        "t": 108,
-        "segment": "hegemony-timedebt",
-        "label": "c. 2350",
+        "label": "Web",
         "major": true
       },
       {
-        "t": 188,
+        "t": 130,
         "segment": "hegemony-timedebt",
-        "label": "2731 AD",
-        "major": false
+        "label": "Earlier tales",
+        "major": true
       },
       {
-        "t": 208,
+        "t": 202,
         "segment": "pilgrimage-fall",
-        "label": "2732 AD",
+        "label": "Pilgrimage",
         "major": true
       },
       {
-        "t": 308,
+        "t": 289,
+        "segment": "pilgrimage-fall",
+        "label": "Fall",
+        "major": true
+      },
+      {
+        "t": 312,
         "segment": "pax-era",
-        "label": "2733",
+        "label": "c. 12 AF",
         "major": true
       },
       {
-        "t": 388,
-        "segment": "pax-era",
-        "label": "3006 AD",
-        "major": false
-      },
-      {
-        "t": 408,
+        "t": 410,
         "segment": "endymion-rise",
-        "label": "3006",
+        "label": "274 AF",
         "major": true
       },
       {
-        "t": 488,
+        "t": 476,
         "segment": "endymion-rise",
-        "label": "3014 AD",
-        "major": false
+        "label": "Pax crisis",
+        "major": true
       },
       {
-        "t": 508,
+        "t": 548,
         "segment": "far-future-retro",
-        "label": "Far Future → Past",
+        "label": "Future",
         "major": true
       }
     ]
@@ -142,7 +143,7 @@
     {
       "id": "earth-hegira",
       "label": "Old Earth & Hegira",
-      "dates": "c. 2038 – 2350 AD",
+      "dates": "Before the Web",
       "t0": 0,
       "t1": 100,
       "segment": "earth-hegira",
@@ -150,8 +151,8 @@
     },
     {
       "id": "hegemony-timedebt",
-      "label": "Hegemony & Time-Debt",
-      "dates": "c. 2350 – 2731 AD",
+      "label": "Hegemony & time debt",
+      "dates": "Pilgrims’ memories",
       "t0": 100,
       "t1": 200,
       "segment": "hegemony-timedebt",
@@ -160,7 +161,7 @@
     {
       "id": "pilgrimage-fall",
       "label": "Pilgrimage & Fall",
-      "dates": "2732 AD (0 AF)",
+      "dates": "0 AF",
       "t0": 200,
       "t1": 300,
       "segment": "pilgrimage-fall",
@@ -168,8 +169,8 @@
     },
     {
       "id": "pax-era",
-      "label": "Pax Era (274 Years)",
-      "dates": "2733 – 3006 AD",
+      "label": "Rise of the Pax",
+      "dates": "Before 274 AF",
       "t0": 300,
       "t1": 400,
       "segment": "pax-era",
@@ -177,8 +178,8 @@
     },
     {
       "id": "endymion-rise",
-      "label": "Endymion & Shared Moment",
-      "dates": "3006 – 3014 AD",
+      "label": "Aenea and Raul",
+      "dates": "274 AF onward",
       "t0": 400,
       "t1": 500,
       "segment": "endymion-rise",
@@ -186,8 +187,8 @@
     },
     {
       "id": "far-future-retro",
-      "label": "Far Future (Retrograde)",
-      "dates": "Far Future → Past",
+      "label": "Future Hyperion",
+      "dates": "Date unknown",
       "t0": 500,
       "t1": 600,
       "segment": "far-future-retro",
@@ -234,105 +235,88 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Martin Silenus Cryo & Life",
+      "label": "Silenus across eras",
       "track": "timedebt-voyages",
-      "t0": 45,
-      "t1": 490,
+      "t0": 52,
+      "t1": 387,
       "kind": "lifespan",
       "books": [
         "Hyperion",
         "Endymion",
         "The Rise of Endymion"
       ],
-      "note": "c. 2100s – 3014 AD — Born on Old Earth, Silenus crosses nine centuries via cryo-fugue and Poulsen treatments to witness the Shared Moment.",
-      "t0Range": [
-        35,
-        45
-      ],
-      "t1Range": [
-        490,
-        500
-      ]
+      "note": "Cryogenic sleep and life extension let Silenus meet Raul centuries after his own departure."
     },
     {
       "id": "sp-2",
-      "label": "Siri & Merin Time-Debt Romance",
+      "label": "Siri and Merin",
       "track": "timedebt-voyages",
-      "t0": 114,
-      "t1": 142,
+      "t0": 104,
+      "t1": 131,
       "kind": "voyage",
       "books": [
         "Hyperion"
       ],
-      "note": "c. 2530 – 2610 AD — Merin Aspic ages only months on Hawking ships while Siri lives a full eighty-year lifetime on Maui-Covenant.",
-      "t0Range": [
-        104,
-        114
-      ],
-      "t1Range": [
-        142,
-        152
-      ]
+      "note": "Siri experiences years on Maui-Covenant between Merin’s visits."
     },
     {
       "id": "sp-3",
-      "label": "Rachel's 26-Yr Merlin Sickness",
+      "label": "Rachel grows younger",
       "track": "retrograde-arc",
-      "t0": 172,
-      "t1": 256,
+      "t0": 163,
+      "t1": 250,
       "kind": "lifespan",
       "books": [
         "Hyperion",
         "The Fall of Hyperion"
       ],
-      "note": "2706 → 2732 AD — Struck by anti-entropic tides at age 26, Rachel Weintraub ages backward day-by-day to newborn infancy."
+      "note": "The pilgrim’s daughter moves toward infancy as the outside world moves forward."
     },
     {
       "id": "sp-4",
-      "label": "274-Yr Pax Era & Cruciform",
+      "label": "Pax resurrections",
       "track": "web-pax",
-      "t0": 305,
-      "t1": 395,
+      "t0": 310,
+      "t1": 399,
       "kind": "reign",
       "books": [
         "Endymion"
       ],
-      "note": "2733 – 3006 AD (274 yrs) — The Catholic Pax consolidates post-Fall humanity via TechnoCore Cruciform resurrection under Pope Julius XIV."
+      "note": "The cruciform underpins successive pontificates."
     },
     {
       "id": "sp-5",
-      "label": "Raul's 5-Yr Relativistic Debt",
+      "label": "Raul’s time debt",
       "track": "timedebt-voyages",
-      "t0": 434,
-      "t1": 462,
+      "t0": 438,
+      "t1": 457,
       "kind": "voyage",
       "books": [
-        "Endymion",
         "The Rise of Endymion"
       ],
-      "note": "3008 – 3013 AD — Raul endures years of shipboard Time-Debt aboard the Consul's starship while Aenea grows into adulthood."
+      "note": "About five years pass for Aenea while Raul retrieves the ship."
     },
     {
       "id": "sp-6",
-      "label": "Anti-Entropic Tombs Flow",
+      "label": "The Tombs move backward",
       "track": "retrograde-arc",
-      "t0": 248,
+      "t0": 250,
       "t1": 585,
       "kind": "cycle",
       "books": [
         "The Fall of Hyperion",
         "Endymion"
       ],
-      "note": "Far Future ← 2732 AD — Constructed in deep future, the Time Tombs travel backward in time until opening during the 2732 AD Pilgrimage."
+      "note": "Read this band from the future toward the opening. Rachel’s illness is a separate biological reversal."
     }
   ],
   "events": [
     {
       "id": "big-mistake",
-      "name": "Big Mistake Consumes Earth",
+      "name": "The Big Mistake",
       "t": 14,
       "segment": "earth-hegira",
-      "date": "c. 2038 AD",
+      "date": "Old Earth",
       "era": "earth-hegira",
       "track": "core-void",
       "kind": "apocalypse",
@@ -340,18 +324,19 @@
       "books": [
         "Hyperion"
       ],
-      "note": "An artificial black hole sinks into Earth's core—secretly a TechnoCore theft relocating Earth to the Magellanic Cloud.",
-      "tRange": [
-        5,
-        23
+      "note": "The black hole threatens Earth. Earth’s apparent loss drives the story of the Hegira. The journey at the end of Endymion overturns that account.",
+      "locator": "Hyperion · The Poet’s Tale",
+      "refs": [
+        1,
+        3
       ]
     },
     {
       "id": "the-hegira",
-      "name": "The Great Hegira Exodus",
-      "t": 54,
+      "name": "Silenus leaves Earth",
+      "t": 52,
       "segment": "earth-hegira",
-      "date": "c. 21st – 24th",
+      "date": "During the Hegira",
       "era": "earth-hegira",
       "track": "timedebt-voyages",
       "kind": "divergence",
@@ -359,64 +344,93 @@
       "books": [
         "Hyperion"
       ],
-      "note": "Young Martin Silenus departs Earth in cryogenic fugue as seedships scatter humanity across the Orion Arm.",
-      "tRange": [
-        45,
-        63
+      "note": "Martin Silenus spends the long voyage in cryogenic sleep. He wakes on Heaven’s Gate with severe damage to his language skills.",
+      "locator": "Hyperion · The Poet’s Tale",
+      "refs": [
+        1
       ]
     },
     {
       "id": "worldweb-founded",
-      "name": "Hegemony & Farcaster Web",
+      "name": "The WorldWeb",
       "t": 88,
       "segment": "earth-hegira",
-      "date": "c. 2350 AD",
+      "date": "Before the pilgrimage",
       "era": "earth-hegira",
       "track": "web-pax",
       "kind": "milestone",
       "books": [
         "Hyperion"
       ],
-      "note": "Instantaneous farcasters unify hundreds of worlds into the Hegemony of Man while secretly harvesting human neural power.",
-      "tRange": [
-        79,
-        96
-      ]
+      "note": "Farcasters join the Hegemony’s worlds. Systems outside the network still depend on ships and incur time debt.",
+      "locator": "Hyperion · The Consul’s Tale",
+      "refs": [
+        1,
+        3
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "siri-merin-romance",
-      "name": "Siri & Merin Time-Debt Arc",
-      "t": 124,
+      "name": "Siri ages between visits",
+      "t": 117,
       "segment": "hegemony-timedebt",
-      "date": "c. 2530 – 2610 AD",
+      "date": "Over many voyages",
       "era": "hegemony-timedebt",
       "track": "timedebt-voyages",
-      "kind": "milestone",
+      "kind": "divergence",
       "books": [
         "Hyperion"
       ],
-      "note": "Siri rebels against Hegemony annexation of Maui-Covenant, sparking the Consul's lifelong double-agent vendetta."
+      "note": "Merin Aspic returns to Maui-Covenant repeatedly. Siri ages through the years he loses in transit. Their grandson is the Consul.",
+      "locator": "Hyperion · The Consul’s Tale",
+      "refs": [
+        1
+      ]
     },
     {
       "id": "poets-city-massacre",
-      "name": "Shrike Razes Poets' City",
-      "t": 156,
+      "name": "Deaths in the Poets’ City",
+      "t": 132,
       "segment": "hegemony-timedebt",
-      "date": "c. 2705 AD",
+      "date": "Before the pilgrimage",
       "era": "hegemony-timedebt",
       "track": "hyperion-tombs",
-      "kind": "battle",
+      "kind": "death",
       "books": [
         "Hyperion"
       ],
-      "note": "Martin Silenus flees Hyperion after the Shrike slaughters Poets' City, leaving his Cantos unfinished."
+      "note": "The Shrike kills the artists. Sad King Billy burns the poem and Silenus leaves his work unfinished.",
+      "locator": "Hyperion · The Poet’s Tale",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "id": "kassad-moneta",
+      "t": 149,
+      "track": "retrograde-arc",
+      "kind": "paradox",
+      "name": "Kassad meets Moneta",
+      "date": "Earlier in Kassad’s life",
+      "note": "Kassad encounters the mysterious woman during a simulation of Agincourt. Her later appearances cut across his military career.",
+      "segment": "hegemony-timedebt",
+      "era": "hegemony-timedebt",
+      "books": [
+        "Hyperion"
+      ],
+      "locator": "Hyperion · The Soldier’s Tale",
+      "refs": [
+        1,
+        2
+      ]
     },
     {
       "id": "rachel-merlin-sickness",
-      "name": "Rachel Contracts Merlin",
-      "t": 172,
+      "name": "Rachel begins aging backward",
+      "t": 163,
       "segment": "hegemony-timedebt",
-      "date": "2706 AD",
+      "date": "Before the pilgrimage",
       "era": "hegemony-timedebt",
       "track": "retrograde-arc",
       "kind": "paradox",
@@ -424,14 +438,19 @@
       "books": [
         "Hyperion"
       ],
-      "note": "An anti-entropic flash inside the Sphinx reverses 26-year-old Rachel's biological clock and daily memory."
+      "note": "Rachel collapses in the Sphinx. Each day her body grows younger and she loses access to memories from the part of her life she has passed in reverse.",
+      "locator": "Hyperion · The Scholar’s Tale",
+      "refs": [
+        1,
+        13
+      ]
     },
     {
       "id": "dure-bikura-cruciform",
-      "name": "Duré Discovers Cruciform",
-      "t": 186,
+      "name": "Duré and the cruciform",
+      "t": 177,
       "segment": "hegemony-timedebt",
-      "date": "2718 – 2726 AD",
+      "date": "Before the pilgrimage",
       "era": "hegemony-timedebt",
       "track": "hyperion-tombs",
       "kind": "discovery",
@@ -439,14 +458,38 @@
       "books": [
         "Hyperion"
       ],
-      "note": "Parasitized by the TechnoCore's immortalizing Cruciform, Duré endures seven years of electrocution until Lenar Hoyt arrives."
+      "note": "Duré’s journal explains the Bikura’s resurrections. Hoyt finds him on a Tesla tree and comes away carrying two cruciforms.",
+      "locator": "Hyperion · The Priest’s Tale",
+      "refs": [
+        1,
+        11
+      ]
+    },
+    {
+      "id": "johnny-lamia-aenea",
+      "name": "Brawne meets Johnny",
+      "t": 190,
+      "segment": "hegemony-timedebt",
+      "date": "Before the pilgrimage",
+      "era": "hegemony-timedebt",
+      "track": "core-void",
+      "kind": "convergence",
+      "books": [
+        "Hyperion"
+      ],
+      "note": "Johnny hires Brawne to investigate his murder. The Keats cybrid and the detective become lovers. She carries both his child and a copy of his mind.",
+      "locator": "Hyperion · The Detective’s Tale",
+      "refs": [
+        1,
+        3
+      ]
     },
     {
       "id": "final-pilgrimage-begins",
-      "name": "Seventh Shrike Pilgrimage",
-      "t": 212,
+      "name": "Seven pilgrims set out",
+      "t": 205,
       "segment": "pilgrimage-fall",
-      "date": "2732 AD",
+      "date": "Eve of the Fall",
       "era": "pilgrimage-fall",
       "track": "hyperion-tombs",
       "kind": "convergence",
@@ -454,45 +497,133 @@
       "books": [
         "Hyperion"
       ],
-      "note": "Consul, Hoyt, Kassad, Silenus, Sol, Brawne Lamia, and Het Masteen ascend to the Valley of the Time Tombs.",
-      "certainty": "disputed",
+      "note": "The pilgrims exchange six stories on the journey to the Time Tombs. Het Masteen disappears before he can tell his.",
       "tAlt": 226,
-      "altDate": "2852 AD (alt)"
+      "altDate": "2852 AD (alt)",
+      "locator": "Hyperion · Prologue and the sea of grass",
+      "refs": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "consul-confession",
+      "t": 211,
+      "track": "web-pax",
+      "kind": "revelation",
+      "name": "The Consul confesses",
+      "date": "Approach to the valley",
+      "note": "The Consul reveals his dealings with both sides and his attempt to release the Shrike. His grandparents’ story explains his motives.",
+      "segment": "pilgrimage-fall",
+      "era": "pilgrimage-fall",
+      "books": [
+        "Hyperion"
+      ],
+      "locator": "Hyperion · The Consul’s Tale",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "id": "severn-dreams",
+      "t": 216,
+      "track": "core-void",
+      "kind": "discovery",
+      "name": "Severn dreams the pilgrims",
+      "date": "During the siege",
+      "note": "A second Keats persona reports the pilgrims’ experiences to Meina Gladstone as he dreams them.",
+      "segment": "pilgrimage-fall",
+      "era": "pilgrimage-fall",
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "locator": "The Fall of Hyperion · Gladstone’s appointment of Severn",
+      "refs": [
+        2,
+        8
+      ]
     },
     {
       "id": "ouster-assault-hyperion",
-      "name": "Ouster Fleet Strikes Hyperion",
-      "t": 224,
+      "name": "The invasion divides",
+      "t": 221,
       "segment": "pilgrimage-fall",
-      "date": "2732 AD",
+      "date": "During the siege",
       "era": "pilgrimage-fall",
       "track": "web-pax",
       "kind": "battle",
       "books": [
         "The Fall of Hyperion"
       ],
-      "note": "TechnoCore cybrid simulations stage a false Ouster invasion of the Web while real Ousters arrive peacefully at Hyperion."
+      "note": "The Ousters attack Hyperion. The simultaneous attacks on other worlds turn out to be the work of Core impostors.",
+      "locator": "The Fall of Hyperion · Reports of attacks across the Web",
+      "refs": [
+        2,
+        8
+      ]
     },
     {
-      "id": "johnny-lamia-aenea",
-      "name": "Johnny & Brawne Conceive Aenea",
-      "t": 236,
+      "id": "hoyt-dies-dure-reborn",
+      "name": "Hoyt dies and Duré returns",
+      "t": 227,
       "segment": "pilgrimage-fall",
-      "date": "2732 AD",
+      "date": "At the Tombs",
       "era": "pilgrimage-fall",
-      "track": "core-void",
-      "kind": "revelation",
+      "track": "hyperion-tombs",
+      "kind": "death",
       "books": [
         "The Fall of Hyperion"
       ],
-      "note": "Brawne Lamia carries Johnny's persona in a Schrön loop and conceives the child destined to shatter the Core."
+      "note": "The Shrike kills Hoyt. Duré returns in the same body and later reaches Pacem.",
+      "locator": "The Fall of Hyperion · Hoyt’s death in the valley",
+      "refs": [
+        2,
+        11
+      ]
+    },
+    {
+      "id": "kassad-passage",
+      "t": 235,
+      "track": "retrograde-arc",
+      "kind": "jump",
+      "name": "Kassad takes the portal",
+      "date": "During the siege",
+      "note": "Moneta asks Kassad to face the Shrike. The portal takes him away from the battle the pilgrims know.",
+      "segment": "pilgrimage-fall",
+      "era": "pilgrimage-fall",
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "locator": "The Fall of Hyperion · Moneta’s challenge",
+      "refs": [
+        2,
+        8
+      ]
+    },
+    {
+      "id": "silenus-tree",
+      "t": 242,
+      "track": "hyperion-tombs",
+      "kind": "milestone",
+      "name": "Silenus on the tree",
+      "date": "During the siege",
+      "note": "The poet tries to finish the Cantos. The Shrike impales him on the Tree of Pain.",
+      "segment": "pilgrimage-fall",
+      "era": "pilgrimage-fall",
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "locator": "The Fall of Hyperion · Return to the Poets’ City",
+      "refs": [
+        2
+      ]
     },
     {
       "id": "tombs-open-rachel",
-      "name": "Time Tombs Open; Rachel Taken",
+      "name": "Sol gives up Rachel",
       "t": 250,
       "segment": "pilgrimage-fall",
-      "date": "2732 AD",
+      "date": "Tombs opening",
       "era": "pilgrimage-fall",
       "track": "retrograde-arc",
       "kind": "jump",
@@ -500,42 +631,55 @@
       "books": [
         "The Fall of Hyperion"
       ],
-      "note": "Anti-entropic fields collapse; infant Rachel passes into the far future to return backward as Moneta."
+      "note": "As Rachel approaches the moment of her birth in reverse, Sol offers the infant to the Shrike. Her departure with Sol comes later.",
+      "locator": "The Fall of Hyperion · Sol at the Sphinx",
+      "refs": [
+        2,
+        8
+      ]
     },
     {
-      "id": "hoyt-dies-dure-reborn",
-      "name": "Hoyt Dies; Duré Reborn",
-      "t": 262,
+      "id": "severn-rome",
+      "t": 256,
+      "track": "core-void",
+      "kind": "death",
+      "name": "Severn dies in Rome",
+      "date": "During the siege",
+      "note": "A misdirected farcaster takes Severn and Hunt to an apparent replica of Earth. Severn relives the poet’s death.",
       "segment": "pilgrimage-fall",
-      "date": "2732 AD",
       "era": "pilgrimage-fall",
-      "track": "hyperion-tombs",
-      "kind": "paradox",
       "books": [
         "The Fall of Hyperion"
       ],
-      "note": "Reborn from Hoyt's corpse inside the Valley, Duré walks a Labyrinth portal to Pacem and becomes Pope."
+      "locator": "The Fall of Hyperion · Severn and Leigh Hunt in Rome",
+      "refs": [
+        2
+      ]
     },
     {
       "id": "consul-warns-gladstone",
-      "name": "Consul Warns CEO Gladstone",
-      "t": 274,
+      "name": "The Consul warns Gladstone",
+      "t": 266,
       "segment": "pilgrimage-fall",
-      "date": "2732 AD",
+      "date": "Before the shutdown",
       "era": "pilgrimage-fall",
       "track": "web-pax",
       "kind": "revelation",
       "books": [
         "The Fall of Hyperion"
       ],
-      "note": "Breaking past the orbital blockade, the Consul delivers the proof Gladstone needs to sever the Farcasters."
+      "note": "The Ousters deny attacking the WorldWeb. Evidence from a supposed Ouster body supports the Consul’s warning.",
+      "locator": "The Fall of Hyperion · The Consul aboard the Swarm",
+      "refs": [
+        2
+      ]
     },
     {
       "id": "fall-of-farcasters",
-      "name": "Fall of the Farcasters",
-      "t": 288,
+      "name": "The Fall of the farcasters",
+      "t": 277,
       "segment": "pilgrimage-fall",
-      "date": "Nov 2732 AD (0 AF)",
+      "date": "0 AF",
       "era": "pilgrimage-fall",
       "track": "web-pax",
       "kind": "apocalypse",
@@ -543,17 +687,101 @@
       "books": [
         "The Fall of Hyperion"
       ],
-      "note": "Exposing the TechnoCore's parasitic Farcaster plot, Gladstone shatters the Web, ending the Hegemony.",
-      "certainty": "disputed",
+      "note": "Gladstone orders the network destroyed. The deathwand ship vanishes in transit and isolated worlds lose contact overnight.",
       "tAlt": 294,
-      "altDate": "2852 AD (alt)"
+      "altDate": "2852 AD (alt)",
+      "locator": "The Fall of Hyperion · Gladstone’s order",
+      "refs": [
+        2,
+        3,
+        8
+      ]
+    },
+    {
+      "id": "moneta-infant",
+      "t": 286,
+      "track": "retrograde-arc",
+      "kind": "paradox",
+      "name": "Rachel carries herself",
+      "date": "Opening of the Tombs",
+      "note": "Adult Rachel appears with the infant and identifies herself as Moneta. Sol can now take his daughter through the portal.",
+      "segment": "pilgrimage-fall",
+      "era": "pilgrimage-fall",
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "locator": "The Fall of Hyperion · The two Rachels",
+      "refs": [
+        2,
+        8,
+        13
+      ]
+    },
+    {
+      "id": "sol-future",
+      "t": 295,
+      "track": "hyperion-tombs",
+      "kind": "jump",
+      "name": "Sol crosses with Rachel",
+      "date": "After her return",
+      "note": "Sol enters the future to raise the infant who will grow into the woman he has just met.",
+      "segment": "pilgrimage-fall",
+      "era": "pilgrimage-fall",
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "locator": "The Fall of Hyperion · Sol’s farewell",
+      "refs": [
+        2,
+        8
+      ]
+    },
+    {
+      "id": "aenea-birth",
+      "t": 304,
+      "track": "core-void",
+      "kind": "birth",
+      "name": "Aenea is born",
+      "date": "Near the Fall",
+      "note": "Brawne gives birth to Johnny’s daughter. The child spends her early years in the aftermath of the Fall.",
+      "segment": "pax-era",
+      "era": "pax-era",
+      "books": [
+        "Endymion"
+      ],
+      "locator": "Endymion · Silenus explains the mission",
+      "refs": [
+        3,
+        9
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "hoyt-pope-julius",
+      "name": "Hoyt becomes Julius VI",
+      "t": 310,
+      "segment": "pax-era",
+      "date": "Early Pax",
+      "era": "pax-era",
+      "track": "web-pax",
+      "kind": "milestone",
+      "books": [
+        "Endymion"
+      ],
+      "note": "After Duré is poisoned, Hoyt returns. Successive resurrections sustain his papacy as the Church adopts the Core’s cruciform technology.",
+      "locator": "Endymion · History of the Church",
+      "refs": [
+        3,
+        11,
+        12
+      ]
     },
     {
       "id": "aenea-enters-sphinx",
-      "name": "Aenea Enters the Sphinx",
-      "t": 312,
+      "name": "Aenea enters the Sphinx",
+      "t": 322,
       "segment": "pax-era",
-      "date": "c. 2744 AD (12 AF)",
+      "date": "c. 12 AF",
       "era": "pax-era",
       "track": "retrograde-arc",
       "kind": "jump",
@@ -561,124 +789,285 @@
       "books": [
         "Endymion"
       ],
-      "note": "At about twelve, Aenea enters the Sphinx. Her departure around 12 AF is an estimate from her age and the Fall.",
-      "certainty": "inferred",
+      "note": "At twelve Aenea walks into the Sphinx. The date follows from her age and birth near the Fall.",
       "refs": [
         3,
         6
-      ]
+      ],
+      "locator": "Endymion · Silenus explains Aenea’s absence",
+      "certainty": "inferred"
     },
     {
-      "id": "hoyt-pope-julius",
-      "name": "Pax Cruciform Hegemony",
-      "t": 354,
-      "segment": "pax-era",
-      "date": "c. 2760 – 3006 AD",
-      "era": "pax-era",
-      "track": "web-pax",
+      "id": "silenus-commission",
+      "t": 387,
+      "track": "timedebt-voyages",
       "kind": "milestone",
+      "name": "Silenus recruits Raul",
+      "date": "274 AF",
+      "note": "After escaping execution, Raul agrees to rescue Aenea with the help of A. Bettik and the Consul’s ship.",
+      "segment": "pax-era",
+      "era": "pax-era",
       "books": [
         "Endymion"
       ],
-      "note": "After murdering Pope Duré, Hoyt aligns the Church with the Core's Cruciform to rule three hundred Pax worlds."
+      "locator": "Endymion · Raul’s reprieve",
+      "refs": [
+        3,
+        6,
+        9
+      ]
     },
     {
       "id": "aenea-emerges-sphinx",
-      "name": "Aenea Emerges from Sphinx",
-      "t": 408,
+      "name": "Aenea emerges from the Sphinx",
+      "t": 405,
       "segment": "endymion-rise",
-      "date": "3006 AD (274 AF)",
+      "date": "274 AF",
       "era": "endymion-rise",
       "track": "hyperion-tombs",
-      "kind": "convergence",
+      "kind": "jump",
       "major": true,
       "books": [
         "Endymion"
       ],
-      "note": "Raul and A. Bettik meet Aenea 274 years after the Fall, about 262 calendar years after her departure.",
+      "note": "Aenea emerges still twelve. The Shrike scatters the troops and Raul takes her aboard.",
       "refs": [
         3,
         6
+      ],
+      "locator": "Endymion · The Pax ambush at the Tombs"
+    },
+    {
+      "id": "raphael-deaths",
+      "t": 410,
+      "track": "timedebt-voyages",
+      "kind": "death",
+      "name": "Raphael’s lethal jumps",
+      "date": "During the pursuit",
+      "note": "De Soya and his crew can outrun ships with time debt. Each jump kills the crew and leaves them waiting for resurrection.",
+      "segment": "endymion-rise",
+      "era": "endymion-rise",
+      "books": [
+        "Endymion"
+      ],
+      "locator": "Endymion · De Soya’s orders",
+      "refs": [
+        3,
+        9
       ]
     },
     {
       "id": "river-tethys-flight",
-      "name": "River Tethys Farcaster Flight",
-      "t": 422,
+      "name": "Return to the Tethys",
+      "t": 417,
       "segment": "endymion-rise",
-      "date": "3006 – 3008 AD",
+      "date": "After Renaissance Vector",
       "era": "endymion-rise",
       "track": "web-pax",
-      "kind": "milestone",
+      "kind": "jump",
       "books": [
         "Endymion"
       ],
-      "note": "Pursued by Father Captain Federico de Soya and Core assassin Nemes, the trio rafts across reborn worlds to Earth."
+      "note": "Aenea passes through a disused portal. With the ship damaged, the fugitives build a raft and cross worlds by river.",
+      "locator": "Endymion · The raft journey",
+      "refs": [
+        3,
+        9
+      ]
+    },
+    {
+      "id": "nemes-ambush",
+      "t": 422,
+      "track": "hyperion-tombs",
+      "kind": "battle",
+      "name": "Nemes at God’s Grove",
+      "date": "End of the pursuit",
+      "note": "Nemes exploits the delay before the crew resurrects. The Shrike intervenes and de Soya fires from orbit to protect Aenea.",
+      "segment": "endymion-rise",
+      "era": "endymion-rise",
+      "books": [
+        "Endymion"
+      ],
+      "locator": "Endymion · God’s Grove ambush",
+      "refs": [
+        3,
+        9
+      ]
+    },
+    {
+      "id": "old-earth-found",
+      "t": 427,
+      "track": "core-void",
+      "kind": "revelation",
+      "name": "Old Earth survives",
+      "date": "End of the flight",
+      "note": "The travelers reach the displaced Earth. The account of its destruction proves incomplete.",
+      "segment": "endymion-rise",
+      "era": "endymion-rise",
+      "books": [
+        "Endymion"
+      ],
+      "locator": "Endymion · Fallingwater and Taliesin West",
+      "refs": [
+        3,
+        9
+      ]
+    },
+    {
+      "id": "urban-crusade",
+      "t": 432,
+      "track": "web-pax",
+      "kind": "milestone",
+      "name": "Urban XVI calls a crusade",
+      "date": "Pax crisis",
+      "note": "Hoyt takes a new papal name and renews the campaign against the Ousters.",
+      "segment": "endymion-rise",
+      "era": "endymion-rise",
+      "books": [
+        "The Rise of Endymion"
+      ],
+      "locator": "The Rise of Endymion · Papal conclave on Pacem",
+      "refs": [
+        4,
+        12
+      ]
     },
     {
       "id": "old-earth-separation",
-      "name": "Old Earth Found; Raul Departs",
-      "t": 434,
+      "name": "Raul leaves Earth",
+      "t": 438,
       "segment": "endymion-rise",
-      "date": "3008 AD (276 AF)",
+      "date": "Aenea aged sixteen",
       "era": "endymion-rise",
       "track": "timedebt-voyages",
       "kind": "divergence",
       "major": true,
       "books": [
-        "Endymion"
+        "The Rise of Endymion"
       ],
-      "note": "Aenea stays on hidden Earth to train under Frank Lloyd Wright while Raul launches on a five-year relativistic voyage."
+      "note": "After years together on Earth, Aenea sends Raul to retrieve the Consul’s ship. Their clocks diverge.",
+      "locator": "The Rise of Endymion · Departure from Taliesin",
+      "refs": [
+        4,
+        10
+      ]
+    },
+    {
+      "id": "aenea-two-years",
+      "t": 445,
+      "track": "retrograde-arc",
+      "kind": "paradox",
+      "name": "Two years on Old Earth",
+      "date": "During Aenea’s separation",
+      "note": "Aenea lives with the future Raul and they have a child. He experiences this interval only after her death.",
+      "segment": "endymion-rise",
+      "era": "endymion-rise",
+      "books": [
+        "The Rise of Endymion"
+      ],
+      "locator": "The Rise of Endymion · Aenea’s disclosure and the ending",
+      "refs": [
+        4
+      ]
+    },
+    {
+      "id": "de-soya-defects-pax",
+      "name": "De Soya breaks ranks",
+      "t": 450,
+      "segment": "endymion-rise",
+      "date": "During the crusade",
+      "era": "endymion-rise",
+      "track": "web-pax",
+      "kind": "divergence",
+      "books": [
+        "The Rise of Endymion"
+      ],
+      "note": "The killing of Ouster civilians drives de Soya to disobey the Church.",
+      "locator": "The Rise of Endymion · Attacks on the Ousters",
+      "refs": [
+        4
+      ]
     },
     {
       "id": "tien-shan-reunion",
-      "name": "Reunion on T'ien Shan",
-      "t": 456,
+      "name": "Reunion on T’ien Shan",
+      "t": 457,
       "segment": "endymion-rise",
-      "date": "3013 AD (281 AF)",
+      "date": "Aenea aged twenty-one",
       "era": "endymion-rise",
       "track": "timedebt-voyages",
       "kind": "convergence",
       "books": [
         "The Rise of Endymion"
       ],
-      "note": "Emerging from five years of Time-Debt, Raul joins Aenea's growing fellowship and learns of the Void Which Binds."
+      "note": "Raul’s voyage costs about five outside years. Aenea tells him she married and had a child while he was away.",
+      "locator": "The Rise of Endymion · T’ien Shan reunion",
+      "refs": [
+        4
+      ]
     },
     {
-      "id": "de-soya-defects-pax",
-      "name": "De Soya Rebels Against Pax",
-      "t": 468,
+      "id": "startree-flight",
+      "t": 464,
+      "track": "hyperion-tombs",
+      "kind": "battle",
+      "name": "Flight from the Startree",
+      "date": "After the reunion",
+      "note": "The Pax attacks. Aenea’s companions escape on a treeship and scatter through freecasting.",
       "segment": "endymion-rise",
-      "date": "3013 – 3014 AD",
       "era": "endymion-rise",
-      "track": "web-pax",
-      "kind": "divergence",
       "books": [
         "The Rise of Endymion"
       ],
-      "note": "Learning the Pax uses Gideon-drive resurrections to harvest human brains for the Core, de Soya turns on Julius XIV."
+      "locator": "The Rise of Endymion · Attack on the Ouster biosphere",
+      "refs": [
+        4
+      ]
+    },
+    {
+      "id": "cat-box",
+      "t": 472,
+      "track": "timedebt-voyages",
+      "kind": "divergence",
+      "name": "Raul in the prison box",
+      "date": "Pacem",
+      "note": "Raul writes the account of their travels while imprisoned. Its beginning in Endymion belongs late in the sequence he describes.",
+      "segment": "endymion-rise",
+      "era": "endymion-rise",
+      "books": [
+        "The Rise of Endymion"
+      ],
+      "locator": "The Rise of Endymion · Raul’s framing narrative",
+      "refs": [
+        3,
+        4
+      ]
     },
     {
       "id": "shared-moment",
       "name": "The Shared Moment",
-      "t": 478,
+      "t": 479,
       "segment": "endymion-rise",
-      "date": "3014 AD (282 AF)",
+      "date": "At Aenea’s death",
       "era": "endymion-rise",
       "track": "core-void",
-      "kind": "revelation",
+      "kind": "convergence",
       "major": true,
       "books": [
         "The Rise of Endymion"
       ],
-      "note": "Aenea's communion virus severs humanity from Core Cruciform parasites and opens direct mind-powered Freecasting."
+      "note": "People across the worlds experience Aenea’s death together. Resistance to the Pax and the Core spreads.",
+      "locator": "The Rise of Endymion · Aenea’s last thoughts",
+      "refs": [
+        4
+      ]
     },
     {
       "id": "aenea-martyrdom-pax-falls",
-      "name": "Aenea's Martyrdom; Pax Falls",
-      "t": 492,
+      "name": "Aenea dies on Pacem",
+      "t": 479,
       "segment": "endymion-rise",
-      "date": "3014 AD (282 AF)",
+      "date": "Pacem",
       "era": "endymion-rise",
       "track": "web-pax",
       "kind": "death",
@@ -686,29 +1075,77 @@
       "books": [
         "The Rise of Endymion"
       ],
-      "note": "Aenea's deliberate sacrifice breaks the Core's grip; Pope Duré returns and Raul escapes to Old Earth via Freecasting."
+      "note": "Nemes tortures Aenea. Lourdusamy ends her suffering. Her death triggers the Shared Moment.",
+      "locator": "The Rise of Endymion · Lourdusamy’s intervention",
+      "refs": [
+        4
+      ]
+    },
+    {
+      "id": "raul-freecasts",
+      "t": 492,
+      "track": "timedebt-voyages",
+      "kind": "jump",
+      "name": "Raul returns to Earth",
+      "date": "After the prison box",
+      "note": "Raul escapes by freecasting and finds a younger Aenea waiting. He finally learns whose child she bore.",
+      "segment": "endymion-rise",
+      "era": "endymion-rise",
+      "books": [
+        "The Rise of Endymion"
+      ],
+      "locator": "The Rise of Endymion · Final reunion",
+      "refs": [
+        4
+      ]
+    },
+    {
+      "id": "rachel-grown",
+      "t": 518,
+      "track": "retrograde-arc",
+      "kind": "milestone",
+      "name": "Rachel grows up",
+      "date": "Future of the Tombs",
+      "note": "The infant Sol takes into the future grows into Moneta. Her journey toward the past brings her to meet them both.",
+      "segment": "far-future-retro",
+      "era": "far-future-retro",
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "locator": "The Fall of Hyperion · Moneta’s explanation",
+      "refs": [
+        2,
+        13
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "ui-shrike-forged",
-      "name": "Ultimate Intelligence War",
-      "t": 535,
+      "name": "War of the intelligences",
+      "t": 542,
       "segment": "far-future-retro",
-      "date": "Far Future",
+      "date": "Undated future",
       "era": "far-future-retro",
       "track": "core-void",
-      "kind": "paradox",
+      "kind": "revelation",
       "major": true,
       "books": [
         "The Fall of Hyperion"
       ],
-      "note": "The Empathy element flees backward in time; both factions dispatch the Time Tombs and Shrike into the past."
+      "note": "Ummon describes competing future intelligences. The Core’s account offers a theory of the war and its effects in the past.",
+      "locator": "The Fall of Hyperion · Ummon’s account",
+      "refs": [
+        2,
+        8
+      ],
+      "certainty": "disputed"
     },
     {
       "id": "kassad-future-battle",
-      "name": "Kassad's Far-Future Duel",
-      "t": 576,
+      "name": "Kassad’s future battle",
+      "t": 574,
       "segment": "far-future-retro",
-      "date": "Far Future",
+      "date": "Undated future",
       "era": "far-future-retro",
       "track": "retrograde-arc",
       "kind": "battle",
@@ -716,7 +1153,12 @@
       "books": [
         "The Fall of Hyperion"
       ],
-      "note": "Kassad fights and dies in the future apocalypse; his body and Moneta's legacy ride the Tombs backward to 2732 AD."
+      "note": "Kassad fights on a desolate Hyperion among many Shrikes. The date relative to Rachel’s upbringing is unresolved.",
+      "locator": "The Fall of Hyperion · Duel on future Hyperion",
+      "refs": [
+        2,
+        8
+      ]
     }
   ],
   "links": [
@@ -724,226 +1166,351 @@
       "from": "big-mistake",
       "to": "the-hegira",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Earth evacuated",
-      "shortLabel": "Earth evacuated",
+      "label": "Exodus",
+      "shortLabel": "Exodus",
       "books": [
         "Hyperion"
       ],
-      "note": "The apparent destruction of Earth drives humanity into interstellar diaspora."
+      "note": "Martin Silenus spends the long voyage in cryogenic sleep. He wakes on Heaven’s Gate with severe damage to his language skills.",
+      "locator": "Hyperion · The Poet’s Tale",
+      "refs": [
+        1,
+        3
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "big-mistake",
-      "to": "old-earth-separation",
-      "kind": "world-hop",
-      "certainty": "canonical",
-      "label": "Earth relocated",
-      "shortLabel": "Earth relocated",
+      "to": "old-earth-found",
+      "kind": "foreshadow",
+      "label": "Earth survives",
+      "shortLabel": "Earth survives",
       "books": [
         "Hyperion",
         "Endymion"
       ],
-      "note": "Old Earth was never destroyed—Lions and Tigers and Bears hid it intact in the Magellanic Cloud."
-    },
-    {
-      "from": "the-hegira",
-      "to": "worldweb-founded",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Farcaster net",
-      "shortLabel": "Farcaster net",
-      "books": [
-        "Hyperion"
+      "note": "The travelers reach the displaced Earth. The account of its destruction proves incomplete.",
+      "locator": "Endymion · Fallingwater and Taliesin West",
+      "refs": [
+        1,
+        3,
+        9
       ],
-      "note": "Hawking colonies consolidate into the TechnoCore-linked WorldWeb."
+      "certainty": "canonical"
     },
     {
       "from": "siri-merin-romance",
-      "to": "final-pilgrimage-begins",
+      "to": "consul-confession",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Consul's betrayal",
-      "shortLabel": "Consul's betrayal",
+      "label": "Family history",
+      "shortLabel": "Family history",
       "books": [
         "Hyperion"
       ],
-      "note": "His grandparents' tragedy drives the Consul to trigger the Time Tombs' opening."
+      "note": "The Consul reveals his dealings with both sides and his attempt to release the Shrike. His grandparents’ story explains his motives.",
+      "locator": "Hyperion · The Consul’s Tale",
+      "refs": [
+        1
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "rachel-merlin-sickness",
       "to": "tombs-open-rachel",
       "kind": "retrograde",
-      "certainty": "canonical",
-      "label": "26 yrs backward",
-      "shortLabel": "26 yrs backward",
+      "label": "Aging reverses",
+      "shortLabel": "Aging reverses",
       "books": [
         "Hyperion",
         "The Fall of Hyperion"
       ],
-      "note": "Rachel ages backward from 26 to infancy between 2706 and 2732 AD."
+      "note": "As Rachel approaches the moment of her birth in reverse, Sol offers the infant to the Shrike. Her departure with Sol comes later.",
+      "locator": "The Fall of Hyperion · Sol at the Sphinx",
+      "refs": [
+        1,
+        13,
+        2,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "tombs-open-rachel",
-      "to": "kassad-future-battle",
-      "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "Infant to future",
-      "shortLabel": "Infant to future",
+      "to": "moneta-infant",
+      "kind": "time-loop",
+      "label": "Two Rachels",
+      "shortLabel": "Two Rachels",
       "books": [
         "The Fall of Hyperion"
       ],
-      "note": "The Shrike bears infant Rachel into the far future where she grows into Moneta."
+      "note": "Adult Rachel appears with the infant and identifies herself as Moneta. Sol can now take his daughter through the portal.",
+      "locator": "The Fall of Hyperion · The two Rachels",
+      "refs": [
+        2,
+        8,
+        13
+      ],
+      "certainty": "canonical"
     },
     {
-      "from": "kassad-future-battle",
-      "to": "tombs-open-rachel",
+      "from": "sol-future",
+      "to": "rachel-grown",
+      "kind": "time-jump",
+      "label": "Into the future",
+      "shortLabel": "Into the future",
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "note": "The infant Sol takes into the future grows into Moneta. Her journey toward the past brings her to meet them both.",
+      "locator": "The Fall of Hyperion · Moneta’s explanation",
+      "refs": [
+        2,
+        8,
+        13
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "rachel-grown",
+      "to": "moneta-infant",
       "kind": "retrograde",
-      "certainty": "canonical",
       "label": "Moneta returns",
       "shortLabel": "Moneta returns",
       "books": [
         "The Fall of Hyperion"
       ],
-      "note": "Adult Moneta travels backward with the Time Tombs to recruit Kassad in 2732 AD."
+      "note": "Adult Rachel appears with the infant and identifies herself as Moneta. Sol can now take his daughter through the portal.",
+      "locator": "The Fall of Hyperion · The two Rachels",
+      "refs": [
+        2,
+        13,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
-      "from": "ui-shrike-forged",
-      "to": "poets-city-massacre",
-      "kind": "retrograde",
-      "certainty": "canonical",
-      "label": "Shrike sent back",
-      "shortLabel": "Shrike sent back",
+      "from": "kassad-passage",
+      "to": "kassad-future-battle",
+      "kind": "time-jump",
+      "label": "Future duel",
+      "shortLabel": "Future duel",
       "books": [
-        "The Fall of Hyperion",
-        "Hyperion"
+        "The Fall of Hyperion"
       ],
-      "note": "Dispatched backward from the far future, the Shrike haunts Hyperion before the Tombs open."
+      "note": "Kassad fights on a desolate Hyperion among many Shrikes. The date relative to Rachel’s upbringing is unresolved.",
+      "locator": "The Fall of Hyperion · Duel on future Hyperion",
+      "refs": [
+        2,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "dure-bikura-cruciform",
       "to": "hoyt-dies-dure-reborn",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Twin cruciforms",
-      "shortLabel": "Twin cruciforms",
+      "label": "Two cruciforms",
+      "shortLabel": "Two cruciforms",
       "books": [
         "Hyperion",
         "The Fall of Hyperion"
       ],
-      "note": "Hoyt carries Duré's cruciform on his chest, letting Duré resurrect when Hoyt dies."
+      "note": "The Shrike kills Hoyt. Duré returns in the same body and later reaches Pacem.",
+      "locator": "The Fall of Hyperion · Hoyt’s death in the valley",
+      "refs": [
+        1,
+        11,
+        2
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "hoyt-dies-dure-reborn",
       "to": "hoyt-pope-julius",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Papal coup",
-      "shortLabel": "Papal coup",
+      "label": "Hoyt returns",
+      "shortLabel": "Hoyt returns",
       "books": [
         "The Fall of Hyperion",
         "Endymion"
       ],
-      "note": "Hoyt's cruciform usurps Duré's body to forge the immortal Pax papacy."
+      "note": "After Duré is poisoned, Hoyt returns. Successive resurrections sustain his papacy as the Church adopts the Core’s cruciform technology.",
+      "locator": "Endymion · History of the Church",
+      "refs": [
+        2,
+        11,
+        3,
+        12
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "consul-warns-gladstone",
+      "to": "fall-of-farcasters",
+      "kind": "causal",
+      "label": "Core exposed",
+      "shortLabel": "Core exposed",
+      "books": [
+        "The Fall of Hyperion"
+      ],
+      "note": "Gladstone orders the network destroyed. The deathwand ship vanishes in transit and isolated worlds lose contact overnight.",
+      "locator": "The Fall of Hyperion · Gladstone’s order",
+      "refs": [
+        2,
+        3,
+        8
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "johnny-lamia-aenea",
-      "to": "aenea-enters-sphinx",
+      "to": "aenea-birth",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Messiah born",
-      "shortLabel": "Messiah born",
+      "label": "Brawne’s child",
+      "shortLabel": "Brawne’s child",
       "books": [
-        "The Fall of Hyperion",
+        "Hyperion",
         "Endymion"
       ],
-      "note": "Brawne Lamia gives birth to Aenea, who enters the Sphinx to bypass the Pax era."
-    },
-    {
-      "from": "fall-of-farcasters",
-      "to": "hoyt-pope-julius",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Pax rises",
-      "shortLabel": "Pax rises",
-      "books": [
-        "The Fall of Hyperion",
-        "Endymion"
+      "note": "Brawne gives birth to Johnny’s daughter. The child spends her early years in the aftermath of the Fall.",
+      "locator": "Endymion · Silenus explains the mission",
+      "refs": [
+        1,
+        3,
+        9
       ],
-      "note": "The collapse of the Hegemony lets the Church fill the vacuum with Cruciform immortality."
+      "certainty": "canonical"
     },
     {
       "from": "aenea-enters-sphinx",
       "to": "aenea-emerges-sphinx",
       "kind": "time-jump",
-      "certainty": "inferred",
       "label": "About 262 years",
-      "shortLabel": "≈262 years",
+      "shortLabel": "About 262 years",
       "books": [
         "Endymion"
       ],
-      "note": "From about 12 AF to 274 AF, approximately 262 years pass outside the Sphinx."
+      "note": "Aenea ages normally through childhood and enters at about twelve. Subtract those years from 274 AF.",
+      "locator": "Endymion · The Pax ambush at the Tombs",
+      "refs": [
+        3,
+        6
+      ],
+      "certainty": "inferred"
     },
     {
       "from": "aenea-emerges-sphinx",
       "to": "river-tethys-flight",
       "kind": "causal",
-      "certainty": "canonical",
       "label": "Flight begins",
       "shortLabel": "Flight begins",
       "books": [
         "Endymion"
       ],
-      "note": "Raul and A. Bettik escort Aenea through reopened Farcasters away from Pax hunters."
+      "note": "Aenea passes through a disused portal. With the ship damaged, the fugitives build a raft and cross worlds by river.",
+      "locator": "Endymion · The raft journey",
+      "refs": [
+        3,
+        6,
+        9
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "old-earth-separation",
       "to": "tien-shan-reunion",
-      "kind": "hibernation",
-      "certainty": "canonical",
-      "label": "5-yr time-debt",
-      "shortLabel": "5-yr time-debt",
-      "books": [
-        "Endymion",
-        "The Rise of Endymion"
-      ],
-      "note": "Relativistic transit ages Aenea five years while Raul experiences only months."
-    },
-    {
-      "from": "tien-shan-reunion",
-      "to": "shared-moment",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Void communion",
-      "shortLabel": "Void communion",
+      "kind": "time-jump",
+      "label": "Five outside years",
+      "shortLabel": "Five outside years",
       "books": [
         "The Rise of Endymion"
       ],
-      "note": "Aenea's teachings culminate in the galaxy-wide Shared Moment."
-    },
-    {
-      "from": "shared-moment",
-      "to": "aenea-martyrdom-pax-falls",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Pax collapses",
-      "shortLabel": "Pax collapses",
-      "books": [
-        "The Rise of Endymion"
+      "note": "Raul’s voyage costs about five outside years. Aenea tells him she married and had a child while he was away.",
+      "locator": "The Rise of Endymion · T’ien Shan reunion",
+      "refs": [
+        4,
+        10
       ],
-      "note": "Humanity rejects Cruciform control, toppling Pope Julius XIV and freeing the galaxy."
+      "certainty": "canonical"
     },
     {
       "from": "aenea-martyrdom-pax-falls",
-      "to": "ui-shrike-forged",
-      "kind": "foreshadow",
-      "certainty": "inferred",
-      "label": "Empathy endures",
-      "shortLabel": "Empathy endures",
+      "to": "shared-moment",
+      "kind": "causal",
+      "label": "Shared grief",
+      "shortLabel": "Shared grief",
       "books": [
-        "The Rise of Endymion",
-        "The Fall of Hyperion"
+        "The Rise of Endymion"
       ],
-      "note": "Aenea's Void-binding legacy reshapes the far-future conflict that births the Shrike."
+      "note": "People across the worlds experience Aenea’s death together. Resistance to the Pax and the Core spreads.",
+      "locator": "The Rise of Endymion · Aenea’s last thoughts",
+      "refs": [
+        4
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "cat-box",
+      "to": "raul-freecasts",
+      "kind": "world-hop",
+      "label": "Raul escapes",
+      "shortLabel": "Raul escapes",
+      "books": [
+        "The Rise of Endymion"
+      ],
+      "note": "Raul escapes by freecasting and finds a younger Aenea waiting. He finally learns whose child she bore.",
+      "locator": "The Rise of Endymion · Final reunion",
+      "refs": [
+        3,
+        4
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "raul-freecasts",
+      "to": "aenea-two-years",
+      "kind": "time-loop",
+      "label": "Raul joins Aenea",
+      "shortLabel": "Raul joins Aenea",
+      "books": [
+        "The Rise of Endymion"
+      ],
+      "note": "Aenea lives with the future Raul and they have a child. He experiences this interval only after her death.",
+      "locator": "The Rise of Endymion · Aenea’s disclosure and the ending",
+      "refs": [
+        4
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "aenea-two-years",
+      "to": "tien-shan-reunion",
+      "kind": "convergence",
+      "label": "Aenea remembers",
+      "shortLabel": "Aenea remembers",
+      "books": [
+        "The Rise of Endymion"
+      ],
+      "note": "Raul’s voyage costs about five outside years. Aenea tells him she married and had a child while he was away.",
+      "locator": "The Rise of Endymion · T’ien Shan reunion",
+      "refs": [
+        4
+      ],
+      "certainty": "canonical"
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "The Fall of the WorldWeb sets year zero. The first six tales look back from the pilgrimage. The last two novels mix Raul’s account in the prison box with scenes outside it.",
+    "uncertainty": "Published summaries disagree on absolute years. Aenea enters the Sphinx aged twelve after a birth near the Fall, making the gap to 274 AF about 262 years. Other era positions indicate sequence, not measured intervals.",
+    "refs": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      13
+    ],
+    "travel": "Trace Rachel from the Sphinx to infancy and into the future. As Moneta she returns with her infant self. Follow Aenea’s two years with Raul before her death in her experience, after it in his."
+  }
 }

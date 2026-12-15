@@ -68,3 +68,61 @@ test("diagram notes have no clipped text or unresolvable bibliography links", ()
   }
   for (const citation of require("../data/citations.json")) assert.ok(used.has(citation.url), citation.label);
 });
+
+test("every published event, link and identity has a passage and source in its own sheet", () => {
+  const { compile } = require("../engine/spec");
+  const maps = require("../data/collection.json").maps;
+  const ids = maps.map((p) => p.split("/")[0]).filter((id) => /-(timeline|genealogy)$/.test(id));
+  const diagrams = compile({ ids }).worlds;
+  const timelines = new Set(diagrams.filter((w) => w.geography.chart === "timeline").map((w) => w.title));
+  for (const w of diagrams) {
+    const g = w.geography;
+    assert.ok(timelines.has(w.title), w.title);
+    if (g.chart === "timeline") {
+      assert.ok(g.chronology.basis && g.chronology.uncertainty && g.chronology.refs.length, w.id);
+      const books = new Set(w.books.map((b) => b.title));
+      for (const item of [...g.events, ...(g.links || []), ...(g.spans || [])]) {
+        for (const book of item.books || []) assert.ok(books.has(book), w.id + " / " + book);
+      }
+    }
+    for (const item of [...(g.nodes || []), ...(g.events || []), ...(g.links || [])]) {
+      const context = w.id + " / " + (item.id || item.from);
+      assert.ok(item.locator && item.refs?.length, context);
+      for (const ref of item.refs) assert.ok(g.sources[ref], context);
+      for (const form of item.forms || []) {
+        assert.ok(form.name && form.kind && form.context, context);
+        for (const ref of form.refs || []) assert.ok(g.sources[ref], context);
+      }
+    }
+  }
+});
+
+test("name changes remain searchable without joining hosts or borrowed identities", () => {
+  const vm = require("node:vm");
+  const { compile } = require("../engine/spec");
+  const { buildCompactSearch } = require("../tools/build");
+  const AtlasGenealogy = require("../atlas/render/genealogy");
+  const { worlds } = compile({ ids: ["malazan-genealogy", "malazan"] });
+  const index = buildCompactSearch(worlds);
+  const aliases = index.a.map(([, ...ids]) => ids.map((id) => index.t[id]));
+  assert.ok(aliases.some(([book, name, alias]) => book === "House of Chains" && name === "Crokus Younghand" && alias === "Cutter"));
+  const names = index.p.map(([, ...ids]) => ids.map((id) => index.t[id]));
+  assert.ok(names.find(([name]) => name === "Dancer / Cotillion").includes("Dorin Rav"));
+  const mr = { cycles: [], activeSeries: "" };
+  const src = fs.readFileSync(path.join(__dirname, "../atlas/reader/journeys-ui.js"), "utf8");
+  vm.runInNewContext(src, { _MR: mr, AtlasGenealogy });
+  const volume = (name) => ({ title: name, routes: [{ name, stops: [name] }] });
+  mr.cycles = ["Dancer", "Cotillion", "Apsalar"].map(volume);
+  mr.indexPeople(worlds);
+  const joined = mr.buildMergedCatalog(mr.cycles);
+  assert.equal(joined.routes.length, 2);
+  assert.deepEqual(Array.from(joined.routes[0]._stopNames), ["Dancer", "Cotillion"]);
+  assert.equal(joined.routes[1].name, "Apsalar");
+  const nodes = [{ id: "a", name: "A", aliases: ["B"] }, { id: "b", name: "B" }];
+  const edge = { from: "a", to: "b", kind: "identity", certainty: "disputed" };
+  mr.cycles = ["A", "B"].map(volume);
+  for (const certainty of ["disputed", "canonical"]) {
+    mr.indexPeople([{ geography: { chart: "genealogy", nodes, edges: [{ ...edge, certainty }] } }]);
+    assert.equal(mr.buildMergedCatalog(mr.cycles).routes.length, certainty === "canonical" ? 1 : 2);
+  }
+});

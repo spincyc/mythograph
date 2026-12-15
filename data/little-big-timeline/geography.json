@@ -5,15 +5,25 @@
     290,
     36
   ],
-  "calendar": "20th-c. Gregorian (1890s–1990s) + 1190 Barbarossa myth",
+  "calendar": "Six books, family generations and the Tale",
   "sources": [
     "https://en.wikipedia.org/wiki/Little,_Big",
     "https://en.wikipedia.org/wiki/John_Crowley",
     "https://www.littlebig25.com/",
     "https://watershade.net/wmcclain/little_big.html",
-    "https://sf-encyclopedia.com/entry/crowley_john"
+    "https://sf-encyclopedia.com/entry/crowley_john",
+    "https://www.supersummary.com/little-big/summary/",
+    "https://littlebig25.com/LB25bk1ch1.pdf#page=11",
+    "https://www.fanac.org/fanzines/Madison_Foursquare/Madison_Foursquare4square_92.pdf#page=11",
+    "https://fanac.org/fanzines/Madison_Foursquare/Madison_Foursquare4square_93.pdf#page=8",
+    "https://fanac.org/fanzines/Madison_Foursquare/Madison_Foursquare4square_95.pdf#page=13",
+    "https://fanac.org/fanzines/Madison_Foursquare/M4Square%2097.pdf#page=7",
+    "https://www.avclub.com/john-crowley-1798217570",
+    "https://jesslethaby.substack.com/p/the-little-big-directory",
+    "https://www.washingtonpost.com/archive/entertainment/books/1981/10/04/on-the-edge-of-the-other-world/9b82665e-4ee7-4c84-b2b2-b7521c623829/",
+    "https://littlebig25.com/LB25-SampleChapter6.2--6Feb2013.pdf#page=14"
   ],
-  "note": "Crowley braids five generations of the Drinkwater-Barnable family",
+  "note": "Two Midsummers frame a family story that repeatedly returns to earlier generations. The old emperor’s legend enters through Hawksquill’s investigation.",
   "warp": {
     "mode": "narrative",
     "readingScale": {
@@ -123,43 +133,43 @@
       {
         "t": 50,
         "segment": "saleph-1190",
-        "label": "1190",
+        "label": "1190 · legend",
         "major": true
       },
       {
         "t": 150,
         "segment": "edgewood-founders",
-        "label": "1890s–1920s",
+        "label": "Founders",
         "major": true
       },
       {
         "t": 250,
         "segment": "smoky-wedding",
-        "label": "1950s–1960s",
+        "label": "Smoky’s family",
         "major": true
       },
       {
         "t": 350,
         "segment": "old-law-years",
-        "label": "1970s",
+        "label": "Old Law Farm",
         "major": true
       },
       {
         "t": 450,
         "segment": "endless-winter",
-        "label": "1980s–1990s",
+        "label": "The search",
         "major": true
       },
       {
         "t": 550,
         "segment": "fairies-parliament",
-        "label": "Final Midsummer",
+        "label": "Parliament",
         "major": true
       }
     ]
   },
   "axis": {
-    "label": "Publication / Reading Order →",
+    "label": "Reading order →",
     "ticks": [
       {
         "t": 50,
@@ -203,7 +213,7 @@
     {
       "id": "bk-0",
       "label": "Book One: Edgewood",
-      "dates": "c. 1950s–1960s",
+      "dates": "First Midsummer",
       "t0": 0,
       "t1": 100,
       "segment": "bk-0",
@@ -212,7 +222,7 @@
     {
       "id": "bk-1",
       "label": "Book Two",
-      "dates": "1890s–1930s",
+      "dates": "August to Lilac",
       "t0": 100,
       "t1": 200,
       "segment": "bk-1",
@@ -221,7 +231,7 @@
     {
       "id": "bk-2",
       "label": "Book Three: Old Law Farm",
-      "dates": "1960s–1970s",
+      "dates": "Auberon in the City",
       "t0": 200,
       "t1": 300,
       "segment": "bk-2",
@@ -230,7 +240,7 @@
     {
       "id": "bk-3",
       "label": "Book Four: The Wild Wood",
-      "dates": "Late 1970s–1980s",
+      "dates": "Childhood recalled",
       "t0": 300,
       "t1": 400,
       "segment": "bk-3",
@@ -239,7 +249,7 @@
     {
       "id": "bk-4",
       "label": "Book Five: The Art of Memory",
-      "dates": "1980s–1990s",
+      "dates": "A year later",
       "t0": 400,
       "t1": 500,
       "segment": "bk-4",
@@ -248,7 +258,7 @@
     {
       "id": "bk-5",
       "label": "Book Six",
-      "dates": "Final Midsummer (1990s)",
+      "dates": "Winter to Midsummer",
       "t0": 500,
       "t1": 600,
       "segment": "bk-5",
@@ -288,385 +298,880 @@
   "events": [
     {
       "id": "lb-barbarossa",
-      "name": "Barbarossa Drowns in Saleph",
-      "t": 50,
-      "segment": "saleph-1190",
-      "date": "June 10, 1190",
+      "name": "The sleeping emperor",
+      "t": 51,
+      "date": "1190 · legend",
       "era": "saleph-1190",
       "track": "empire-thread",
-      "kind": "revelation",
-      "major": true,
+      "kind": "milestone",
       "books": [
-        "Book Four: The Wild Wood"
+        "Book Five: The Art of Memory"
       ],
-      "note": "Instead of simply dying during the Third Crusade, Holy Roman Emperor Frederick I sleeps beneath the mountain until awakened centuries later to rule a twilight America.",
-      "order": 314,
-      "orderSegment": "bk-3"
+      "note": "The medieval account ends in drowning. The legend Hawksquill invokes substitutes sleep until the emperor is needed.",
+      "locator": "Book Five: The Art of Memory · Chapter 1 · The Hero Awakened",
+      "refs": [
+        5,
+        9,
+        13
+      ],
+      "segment": "saleph-1190",
+      "order": 408,
+      "orderSegment": "bk-4",
+      "certainty": "disputed"
     },
     {
       "id": "lb-violet-england",
-      "name": "John Meets Violet Bramble",
-      "t": 114,
-      "segment": "edgewood-founders",
-      "date": "1890s",
+      "name": "John meets Violet",
+      "t": 112,
+      "date": "Previous century",
       "era": "edgewood-founders",
       "track": "edgewood",
-      "kind": "birth",
+      "kind": "milestone",
       "books": [
-        "Book Two: Brother North-Wind's Secret"
+        "Book One: Edgewood"
       ],
-      "note": "In Victorian England, American architect John Drinkwater marries Violet Bramble, whose direct converse with the fairy world binds their descendants to the Tale.",
-      "order": 114,
-      "orderSegment": "bk-1"
+      "note": "John Drinkwater encounters Violet and her father’s account of a world that opens wider as one goes in.",
+      "locator": "Book One: Edgewood · Violet Bramble’s English childhood",
+      "refs": [
+        5
+      ],
+      "segment": "edgewood-founders",
+      "order": 41,
+      "orderSegment": "bk-0",
+      "certainty": "inferred"
     },
     {
       "id": "lb-edgewood-built",
-      "name": "John Builds Composite Edgewood",
-      "t": 134,
-      "segment": "edgewood-founders",
+      "name": "Edgewood takes shape",
+      "t": 127,
       "date": "1890s",
       "era": "edgewood-founders",
       "track": "edgewood",
-      "kind": "birth",
-      "major": true,
+      "kind": "milestone",
+      "books": [
+        "Book One: Edgewood"
+      ],
+      "note": "John builds the many-sided house for Violet in America.",
+      "locator": "Book One: Edgewood · The architect’s house",
+      "refs": [
+        3,
+        5
+      ],
+      "segment": "edgewood-founders",
+      "order": 52,
+      "orderSegment": "bk-0",
+      "certainty": "inferred"
+    },
+    {
+      "id": "lb-underhill",
+      "name": "Violet and Mrs. Underhill",
+      "t": 141,
+      "date": "After the move",
+      "era": "edgewood-founders",
+      "track": "faerie-tale",
+      "kind": "milestone",
+      "books": [
+        "Book One: Edgewood"
+      ],
+      "note": "Mrs. Underhill describes a Tale that will extend through Violet’s descendants.",
+      "locator": "Book One: Edgewood · The knoll",
+      "refs": [
+        5
+      ],
+      "segment": "edgewood-founders",
+      "order": 63,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "lb-kingfisher",
+      "name": "August’s bargain",
+      "t": 159,
+      "date": "1920s",
+      "era": "edgewood-founders",
+      "track": "faerie-tale",
+      "kind": "milestone",
       "books": [
         "Book Two: Brother North-Wind's Secret"
       ],
-      "note": "Built in the northern hills as a puzzle of nested architectural styles—bigger inside than out—Edgewood anchors the Drinkwaters on the borderland of Faerie.",
-      "order": 132,
+      "note": "August offers a kingfisher his mother’s cards for power over women. The bargain leaves him falling in love at every turn.",
+      "locator": "Book Two: Brother North-Wind's Secret · Violet’s stolen cards",
+      "refs": [
+        5
+      ],
+      "segment": "edgewood-founders",
+      "order": 108,
+      "orderSegment": "bk-1",
+      "major": true,
+      "certainty": "inferred"
+    },
+    {
+      "id": "lb-doc-nora",
+      "name": "Amy’s son John Storm",
+      "t": 172,
+      "date": "After the bargain",
+      "era": "edgewood-founders",
+      "track": "edgewood",
+      "kind": "birth",
+      "books": [
+        "Book Two: Brother North-Wind's Secret"
+      ],
+      "note": "Amy arrives pregnant by August. Her son becomes the Doctor Drinkwater whom Smoky meets much later.",
+      "locator": "Book Two: Brother North-Wind's Secret · Amy Meadows at Edgewood",
+      "refs": [
+        5
+      ],
+      "segment": "edgewood-founders",
+      "order": 119,
       "orderSegment": "bk-1"
     },
     {
       "id": "lb-least-trumps",
-      "name": "Violet Crafts the Least Trumps",
-      "t": 152,
-      "segment": "edgewood-founders",
-      "date": "c. 1900",
+      "name": "The cards come back",
+      "t": 189,
+      "date": "Violet’s last years",
       "era": "edgewood-founders",
       "track": "faerie-tale",
-      "kind": "discovery",
-      "major": true,
-      "books": [
-        "Book Two: Brother North-Wind's Secret"
-      ],
-      "note": "Violet's divinatory card deck maps the hidden design of the Tale and becomes the talisman hunted generations later by Ariel Hawksquill and Russell Eigenblick.",
-      "order": 150,
-      "orderSegment": "bk-1"
-    },
-    {
-      "id": "lb-kingfisher",
-      "name": "August's Kingfisher Bargain",
-      "t": 172,
-      "segment": "edgewood-founders",
-      "date": "1920s",
-      "era": "edgewood-founders",
-      "track": "faerie-tale",
-      "kind": "revelation",
-      "major": true,
-      "books": [
-        "Book Two: Brother North-Wind's Secret"
-      ],
-      "note": "Trading his aunt's stolen cards by the stream for irresistible allure, August Drinkwater unleashes a lineage of tangled affairs and deepens the family's fairy debt.",
-      "order": 168,
-      "orderSegment": "bk-1"
-    },
-    {
-      "id": "lb-doc-nora",
-      "name": "Doc Drinkwater & Aunt Nora",
-      "t": 188,
-      "segment": "edgewood-founders",
-      "date": "1920s–1930s",
-      "era": "edgewood-founders",
-      "track": "edgewood",
       "kind": "milestone",
       "books": [
         "Book Two: Brother North-Wind's Secret"
       ],
-      "note": "Doctor John Storm Drinkwater, Great-Aunt Nora Cloud, and Uncle Auberon sustain the eccentric household as the modern century gathers outside.",
-      "order": 186,
-      "orderSegment": "bk-1"
+      "note": "The returned cards foretell ordinary events. Violet enjoins silence on her daughter Nora, later known as Cloud.",
+      "locator": "Book Two: Brother North-Wind's Secret · Violet’s instruction to Nora",
+      "refs": [
+        5
+      ],
+      "segment": "edgewood-founders",
+      "order": 130,
+      "orderSegment": "bk-1",
+      "certainty": "inferred"
     },
     {
-      "id": "lb-smoky-walk",
-      "name": "Smoky Walks North to Edgewood",
-      "t": 216,
-      "segment": "smoky-wedding",
-      "date": "June 1950s",
+      "id": "lb-first-sight",
+      "name": "Meeting Daily Alice",
+      "t": 211,
+      "date": "Before the walk",
       "era": "smoky-wedding",
-      "track": "edgewood",
+      "track": "the-city",
       "kind": "milestone",
-      "major": true,
       "books": [
         "Book One: Edgewood"
       ],
-      "note": "Introduced by cousin George Mouse to Daily Alice Drinkwater, unassuming Smoky Barnable journeys north on foot to marry into the enchanted house.",
-      "order": 27.5,
+      "note": "George Mouse brings Smoky and Daily Alice together in the City. She recognizes him in a way nobody else has.",
+      "locator": "Book One: Edgewood · Chapter 1 · At first sight",
+      "refs": [
+        5,
+        6
+      ],
+      "segment": "smoky-wedding",
+      "order": 19,
+      "orderSegment": "bk-0"
+    },
+    {
+      "id": "lb-smoky-walk",
+      "name": "Smoky walks north",
+      "t": 222,
+      "date": "June · before the wedding",
+      "era": "smoky-wedding",
+      "track": "edgewood",
+      "kind": "milestone",
+      "books": [
+        "Book One: Edgewood"
+      ],
+      "note": "Smoky sets out on foot from the City. The journey is a condition of marrying Daily Alice.",
+      "locator": "Book One: Edgewood · Chapter 1 · the walk",
+      "refs": [
+        5,
+        6
+      ],
+      "segment": "smoky-wedding",
+      "order": 8,
+      "orderSegment": "bk-0",
+      "major": true
+    },
+    {
+      "id": "lb-library",
+      "name": "The folded chart",
+      "t": 230,
+      "date": "On arrival",
+      "era": "smoky-wedding",
+      "track": "edgewood",
+      "kind": "discovery",
+      "books": [
+        "Book One: Edgewood"
+      ],
+      "note": "Smoky finds a chart and an extraordinary photograph among the traces of John Drinkwater’s work.",
+      "locator": "Book One: Edgewood · The library at Edgewood",
+      "refs": [
+        5
+      ],
+      "segment": "smoky-wedding",
+      "order": 30,
       "orderSegment": "bk-0"
     },
     {
       "id": "lb-midsummer-wed",
-      "name": "Smoky & Daily Alice Wed",
-      "t": 240,
-      "segment": "smoky-wedding",
-      "date": "Midsummer 1950s",
+      "name": "The island wedding",
+      "t": 241,
+      "date": "Midsummer",
       "era": "smoky-wedding",
       "track": "edgewood",
-      "kind": "convergence",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Book One: Edgewood"
       ],
-      "note": "Beneath the Least Trumps prophecy and Grandfather Trout's watchful eye, Smoky weds Daily Alice and becomes caretaker of Edgewood's great Orrery.",
-      "order": 72.5,
+      "note": "Smoky and Daily Alice marry. Sophie senses unseen spectators in a dream.",
+      "locator": "Book One: Edgewood · The lake island",
+      "refs": [
+        5
+      ],
+      "segment": "smoky-wedding",
+      "order": 74,
+      "orderSegment": "bk-0",
+      "major": true
+    },
+    {
+      "id": "lb-cottage",
+      "name": "A honeymoon visitor",
+      "t": 250,
+      "date": "After the wedding",
+      "era": "smoky-wedding",
+      "track": "faerie-tale",
+      "kind": "milestone",
+      "books": [
+        "Book One: Edgewood"
+      ],
+      "note": "Smoky asks Mrs. Underhill what his marriage will bring and gets two incompatible answers.",
+      "locator": "Book One: Edgewood · The enchanted cottage",
+      "refs": [
+        5
+      ],
+      "segment": "smoky-wedding",
+      "order": 85,
       "orderSegment": "bk-0"
     },
     {
       "id": "lb-barnable-kids",
-      "name": "Auberon & Sisters Born",
-      "t": 262,
-      "segment": "smoky-wedding",
-      "date": "1950s–1960s",
+      "name": "A new generation",
+      "t": 263,
+      "date": "After Smoky’s wedding",
       "era": "smoky-wedding",
       "track": "edgewood",
       "kind": "birth",
       "books": [
-        "Book Three: Old Law Farm"
+        "Book Two: Brother North-Wind's Secret"
       ],
-      "note": "Smoky and Daily Alice raise their four children inside Edgewood's labyrinthine rooms while cousin Sophie bears George Mouse's daughter Lilac.",
-      "order": 216.3,
-      "orderSegment": "bk-2"
+      "note": "Smoky teaches while Tacey, Lily, Lucy and Auberon join the household.",
+      "locator": "Book Two: Brother North-Wind's Secret · The schoolteacher’s family",
+      "refs": [
+        0,
+        5
+      ],
+      "segment": "smoky-wedding",
+      "order": 141,
+      "orderSegment": "bk-1"
     },
     {
       "id": "lb-lilac-stolen",
-      "name": "Fairies Steal Infant Lilac",
-      "t": 284,
-      "segment": "smoky-wedding",
-      "date": "1960s",
+      "name": "A child exchanged",
+      "t": 277,
+      "date": "Winter solstice",
       "era": "smoky-wedding",
       "track": "faerie-tale",
       "kind": "divergence",
-      "major": true,
       "books": [
-        "Book Three: Old Law Farm"
+        "Book Two: Brother North-Wind's Secret"
       ],
-      "note": "Drawn across the border while Sophie tends her, baby Lilac is carried into Faerie; the clan raises the uncanny changeling left in her crib.",
-      "order": 238.8,
-      "orderSegment": "bk-2"
+      "note": "The fairies carry off Sophie’s baby Lilac and leave another child in her place.",
+      "locator": "Book Two: Brother North-Wind's Secret · Sophie’s sleeping household",
+      "refs": [
+        0,
+        5
+      ],
+      "segment": "smoky-wedding",
+      "order": 152,
+      "orderSegment": "bk-1",
+      "major": true
     },
     {
-      "id": "lb-old-law-farm",
-      "name": "George Founds Old Law Farm",
-      "t": 316,
-      "segment": "old-law-years",
-      "date": "Early 1970s",
-      "era": "old-law-years",
-      "track": "the-city",
-      "kind": "birth",
-      "books": [
-        "Book Three: Old Law Farm"
-      ],
-      "note": "Abandoning his family's decaying brownstone, George Mouse builds an eccentric urban farm complete with goats, gardens, and shy household brownies.",
-      "order": 261.3,
-      "orderSegment": "bk-2"
-    },
-    {
-      "id": "lb-auberon-sylvie",
-      "name": "Auberon Meets Sylvie in City",
-      "t": 338,
-      "segment": "old-law-years",
-      "date": "Mid-1970s",
-      "era": "old-law-years",
-      "track": "the-city",
+      "id": "lb-stork",
+      "name": "A visit by stork",
+      "t": 286,
+      "date": "During Auberon’s childhood",
+      "era": "smoky-wedding",
+      "track": "faerie-tale",
       "kind": "milestone",
-      "major": true,
+      "books": [
+        "Book Four: The Wild Wood"
+      ],
+      "note": "Lilac sees her sleeping mother and calls to her. Sophie will spend years unable to sleep.",
+      "locator": "Book Four: The Wild Wood · Chapter 1 · Mrs. Underhill’s errands",
+      "refs": [
+        5,
+        8
+      ],
+      "segment": "smoky-wedding",
+      "order": 308,
+      "orderSegment": "bk-3",
+      "certainty": "inferred"
+    },
+    {
+      "id": "lb-imaginary",
+      "name": "A childhood companion",
+      "t": 294,
+      "date": "Before the City",
+      "era": "smoky-wedding",
+      "track": "edgewood",
+      "kind": "milestone",
       "books": [
         "Book Three: Old Law Farm"
       ],
-      "note": "Seeking his own fate away from Edgewood, young Auberon lodges at George Mouse's commune and falls deeply in love with vivacious Puerto Rican neighbor Sylvie.",
-      "order": 283.8,
-      "orderSegment": "bk-2"
+      "note": "Auberon dreams back to the barefoot Lilac he saw at Edgewood. Nobody else there could see his companion.",
+      "locator": "Book Three: Old Law Farm · Chapters 2–3 · Auberon’s dream",
+      "refs": [
+        3,
+        7
+      ],
+      "segment": "smoky-wedding",
+      "order": 241,
+      "orderSegment": "bk-2",
+      "certainty": "inferred"
     },
     {
-      "id": "lb-world-elsewhere",
-      "name": "A World Elsewhere TV Hit",
-      "t": 362,
+      "id": "lb-summer-house",
+      "name": "A child seeks proof",
+      "t": 298,
+      "date": "Before Old Law Farm",
+      "era": "smoky-wedding",
+      "track": "edgewood",
+      "kind": "milestone",
+      "books": [
+        "Book Four: The Wild Wood"
+      ],
+      "note": "Young Auberon sets himself the task of investigating the family’s secrets.",
+      "locator": "Book Four: The Wild Wood · Chapter 1 · the Summer House",
+      "refs": [
+        8
+      ],
+      "segment": "smoky-wedding",
+      "order": 319,
+      "orderSegment": "bk-3",
+      "certainty": "inferred"
+    },
+    {
+      "id": "lb-sleep",
+      "name": "Lilac under the leaves",
+      "t": 305,
+      "date": "Possibly much earlier",
+      "era": "old-law-years",
+      "track": "faerie-tale",
+      "kind": "milestone",
+      "books": [
+        "Book Five: The Art of Memory"
+      ],
+      "note": "Mrs. Underhill beds Lilac down beneath a tree. The placement among childhood scenes is conjectural.",
+      "locator": "Book Five: The Art of Memory · Chapter 4 · the owl on watch",
+      "refs": [
+        10
+      ],
       "segment": "old-law-years",
-      "date": "Late 1970s",
+      "order": 485,
+      "orderSegment": "bk-4",
+      "certainty": "disputed"
+    },
+    {
+      "id": "lb-destiny",
+      "name": "Sylvie’s prediction",
+      "t": 311,
+      "date": "Sylvie’s childhood",
       "era": "old-law-years",
       "track": "the-city",
       "kind": "milestone",
       "books": [
         "Book Four: The Wild Wood"
       ],
-      "note": "Auberon channels Drinkwater family lore into a wildly popular television melodrama with Sylvie, unknowingly broadcasting the Tale across a restless nation.",
-      "order": 332,
+      "note": "Sylvie remembers learning of her Destiny. Its relation to Auberon’s childhood cannot be pinned down.",
+      "locator": "Book Four: The Wild Wood · Chapter 2 · the remembered prophecy",
+      "refs": [
+        8
+      ],
+      "segment": "old-law-years",
+      "order": 330,
+      "orderSegment": "bk-3",
+      "certainty": "inferred"
+    },
+    {
+      "id": "lb-old-law-farm",
+      "name": "Arrival at Old Law Farm",
+      "t": 320,
+      "date": "About a generation later",
+      "era": "old-law-years",
+      "track": "the-city",
+      "kind": "milestone",
+      "books": [
+        "Book Three: Old Law Farm"
+      ],
+      "note": "The younger Auberon arrives in the City hoping to write. George Mouse has turned old tenements into a farm.",
+      "locator": "Book Three: Old Law Farm · Chapter 1 · George’s farm",
+      "refs": [
+        0,
+        5
+      ],
+      "segment": "old-law-years",
+      "order": 208,
+      "orderSegment": "bk-2",
+      "major": true,
+      "certainty": "inferred"
+    },
+    {
+      "id": "lb-auberon-sylvie",
+      "name": "Auberon meets Sylvie",
+      "t": 336,
+      "date": "At the farm",
+      "era": "old-law-years",
+      "track": "the-city",
+      "kind": "milestone",
+      "books": [
+        "Book Three: Old Law Farm"
+      ],
+      "note": "Auberon and Sylvie fall in love. She knows of a prediction that her life will have a special purpose.",
+      "locator": "Book Three: Old Law Farm · George’s household",
+      "refs": [
+        0,
+        5
+      ],
+      "segment": "old-law-years",
+      "order": 219,
+      "orderSegment": "bk-2"
+    },
+    {
+      "id": "lb-investigation",
+      "name": "The club hires Hawksquill",
+      "t": 344,
+      "date": "Meanwhile in the City",
+      "era": "old-law-years",
+      "track": "empire-thread",
+      "kind": "milestone",
+      "books": [
+        "Book Three: Old Law Farm"
+      ],
+      "note": "The club wants to understand Russell Eigenblick’s growing influence. Hawksquill wants to locate a particular pack of cards.",
+      "locator": "Book Three: Old Law Farm · The Noisy Bridge Rod and Gun Club",
+      "refs": [
+        5,
+        7
+      ],
+      "segment": "old-law-years",
+      "order": 230,
+      "orderSegment": "bk-2",
+      "certainty": "inferred"
+    },
+    {
+      "id": "lb-rose",
+      "name": "Cloud teaches Sophie",
+      "t": 363,
+      "date": "While Auberon is away",
+      "era": "old-law-years",
+      "track": "edgewood",
+      "kind": "milestone",
+      "books": [
+        "Book Three: Old Law Farm"
+      ],
+      "note": "Nora Cloud teaches Sophie to read the cards. Their arrangement might describe a landscape.",
+      "locator": "Book Three: Old Law Farm · The Rose arrangement",
+      "refs": [
+        7
+      ],
+      "segment": "old-law-years",
+      "order": 252,
+      "orderSegment": "bk-2",
+      "certainty": "inferred"
+    },
+    {
+      "id": "lb-tour",
+      "name": "Sylvie shows the City",
+      "t": 374,
+      "date": "While together",
+      "era": "old-law-years",
+      "track": "the-city",
+      "kind": "milestone",
+      "books": [
+        "Book Four: The Wild Wood"
+      ],
+      "note": "Back in the City, Sylvie shows Auberon her surroundings and fears what the prediction might mean for him.",
+      "locator": "Book Four: The Wild Wood · Chapter 2 · the tour",
+      "refs": [
+        8
+      ],
+      "segment": "old-law-years",
+      "order": 341,
       "orderSegment": "bk-3"
     },
     {
       "id": "lb-sylvie-vanishes",
-      "name": "Sylvie Vanishes into Faerie",
-      "t": 386,
-      "segment": "old-law-years",
-      "date": "Late 1970s",
+      "name": "Sylvie vanishes",
+      "t": 389,
+      "date": "Before the year of searching",
       "era": "old-law-years",
-      "track": "faerie-tale",
-      "kind": "jump",
-      "major": true,
-      "books": [
-        "Book Four: The Wild Wood"
-      ],
-      "note": "Without warning, Sylvie steps across the unseen border into the Inner Wildwood, shattering Auberon's mortal life and precipitating his years of loss.",
-      "order": 350,
-      "orderSegment": "bk-3"
-    },
-    {
-      "id": "lb-eigenblick-wakes",
-      "name": "Eigenblick Awakens & Rules",
-      "t": 416,
-      "segment": "endless-winter",
-      "date": "1980s",
-      "era": "endless-winter",
-      "track": "empire-thread",
+      "track": "the-city",
       "kind": "milestone",
-      "major": true,
       "books": [
         "Book Four: The Wild Wood"
       ],
-      "note": "Emerging from eight centuries of Kyffhäuser sleep as charismatic politician Russell Eigenblick, Barbarossa wins the Presidency and locks the republic in surreal civil strife.",
-      "order": 368,
-      "orderSegment": "bk-3"
+      "note": "Auberon loses Sylvie. Later sightings do not restore their life together.",
+      "locator": "Book Four: The Wild Wood · Sylvie’s disappearance",
+      "refs": [
+        0,
+        5,
+        9
+      ],
+      "segment": "old-law-years",
+      "order": 352,
+      "orderSegment": "bk-3",
+      "major": true
     },
     {
       "id": "lb-bowery",
-      "name": "Auberon Spirals in the Bowery",
-      "t": 434,
-      "segment": "endless-winter",
-      "date": "1980s",
+      "name": "A year of searching",
+      "t": 412,
+      "date": "Since Sylvie vanished",
       "era": "endless-winter",
       "track": "the-city",
-      "kind": "apocalypse",
+      "kind": "milestone",
       "books": [
-        "Book Four: The Wild Wood"
+        "Book Five: The Art of Memory"
       ],
-      "note": "Watched quietly by messenger Fred Savage, Auberon sinks into alcoholic vagrancy in the decaying Bowery until Hermetic scholar Ariel Hawksquill finds him.",
-      "order": 386,
-      "orderSegment": "bk-3"
+      "note": "The narrative turns back over the decline that brought Auberon to his encounter with Hawksquill.",
+      "locator": "Book Five: The Art of Memory · Chapter 1 · the preceding year",
+      "refs": [
+        5,
+        9
+      ],
+      "segment": "endless-winter",
+      "order": 441,
+      "orderSegment": "bk-4",
+      "certainty": "inferred"
+    },
+    {
+      "id": "lb-eigenblick-wakes",
+      "name": "Hawksquill names Eigenblick",
+      "t": 428,
+      "date": "About a year after Sylvie left",
+      "era": "endless-winter",
+      "track": "empire-thread",
+      "kind": "revelation",
+      "books": [
+        "Book Five: The Art of Memory"
+      ],
+      "note": "Hawksquill identifies the politician as Frederick Barbarossa returned. The club decides to pursue its own plans.",
+      "locator": "Book Five: The Art of Memory · Chapter 1 · report to the club",
+      "refs": [
+        5,
+        9
+      ],
+      "segment": "endless-winter",
+      "order": 419,
+      "orderSegment": "bk-4",
+      "major": true
     },
     {
       "id": "lb-memory-palace",
-      "name": "Ariel Teaches Art of Memory",
-      "t": 454,
-      "segment": "endless-winter",
-      "date": "Early 1990s",
+      "name": "A key to the park",
+      "t": 439,
+      "date": "Next day",
       "era": "endless-winter",
       "track": "the-city",
-      "kind": "revelation",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "Book Five: The Art of Memory"
       ],
-      "note": "Inside John Drinkwater's hidden infundibular Private Park, Ariel instructs Auberon in Giordano Bruno's Art of Memory, healing his mind so he can remember his way home.",
-      "order": 420,
+      "note": "Hawksquill shows Auberon how to store memories in places. She learns where Sophie keeps the cards.",
+      "locator": "Book Five: The Art of Memory · Chapter 1 · the private park",
+      "refs": [
+        0,
+        5,
+        9
+      ],
+      "segment": "endless-winter",
+      "order": 430,
       "orderSegment": "bk-4"
     },
     {
-      "id": "lb-cards-stolen",
-      "name": "Ariel Steals the Least Trumps",
-      "t": 470,
-      "segment": "endless-winter",
-      "date": "1990s",
+      "id": "lb-call",
+      "name": "Lilac calls him home",
+      "t": 451,
+      "date": "During the search",
       "era": "endless-winter",
-      "track": "empire-thread",
-      "kind": "divergence",
+      "track": "the-city",
+      "kind": "milestone",
       "books": [
         "Book Five: The Art of Memory"
       ],
-      "note": "As an unnatural Endless Winter freezes Eigenblick's crumbling realm, Ariel journeys to Edgewood's Double Drawing Room to claim the Least Trumps—only to lose faith in Barbarossa's empire.",
-      "order": 450,
-      "orderSegment": "bk-4"
-    },
-    {
-      "id": "lb-lilac-returns",
-      "name": "Lilac Walks Barefoot in Snow",
-      "t": 488,
-      "segment": "endless-winter",
-      "date": "1990s",
-      "era": "endless-winter",
-      "track": "faerie-tale",
-      "kind": "jump",
-      "major": true,
-      "books": [
-        "Book Five: The Art of Memory"
+      "note": "Lilac appears to Auberon and tells him to return to Edgewood.",
+      "locator": "Book Five: The Art of Memory · The child’s message",
+      "refs": [
+        0,
+        5
       ],
-      "note": "Waking from enchanted slumber, adult Lilac walks barefoot through deep drifts back to Edgewood, declaring that the Fairies' Parliament must meet at Midsummer or winter will never break.",
-      "order": 480,
+      "segment": "endless-winter",
+      "order": 452,
       "orderSegment": "bk-4"
     },
     {
       "id": "lb-auberon-home",
-      "name": "Auberon Returns to Edgewood",
-      "t": 516,
+      "name": "Father and son compare doubts",
+      "t": 464,
+      "date": "After the summons",
+      "era": "endless-winter",
+      "track": "edgewood",
+      "kind": "milestone",
+      "books": [
+        "Book Five: The Art of Memory"
+      ],
+      "note": "Smoky admits his disbelief and Auberon admits his uncertainty. Neither knew what the other was thinking.",
+      "locator": "Book Five: The Art of Memory · Chapter 3 · Smoky’s confession",
+      "refs": [
+        5,
+        10
+      ],
+      "segment": "endless-winter",
+      "order": 463,
+      "orderSegment": "bk-4",
+      "major": true
+    },
+    {
+      "id": "lb-trout",
+      "name": "A question for Trout",
+      "t": 477,
+      "date": "After the homecoming",
+      "era": "endless-winter",
+      "track": "edgewood",
+      "kind": "milestone",
+      "books": [
+        "Book Five: The Art of Memory"
+      ],
+      "note": "Auberon hopes for news of Sylvie. Trout offers him no easy consolation.",
+      "locator": "Book Five: The Art of Memory · Chapter 4 · Grandfather Trout",
+      "refs": [
+        10
+      ],
+      "segment": "endless-winter",
+      "order": 474,
+      "orderSegment": "bk-4"
+    },
+    {
+      "id": "lb-winter",
+      "name": "Winter under Eigenblick",
+      "t": 484,
+      "date": "Early presidency",
+      "era": "endless-winter",
+      "track": "empire-thread",
+      "kind": "milestone",
+      "books": [
+        "Book Six: The Fairies' Parliament"
+      ],
+      "note": "Cold and hardship persist as President Eigenblick governs.",
+      "locator": "Book Six: The Fairies' Parliament · Chapter 1 · the long winter",
+      "refs": [
+        5,
+        10
+      ],
+      "segment": "endless-winter",
+      "order": 507,
+      "orderSegment": "bk-5"
+    },
+    {
+      "id": "lb-world-elsewhere",
+      "name": "A World Elsewhere",
+      "t": 493,
+      "date": "During the long winter",
+      "era": "endless-winter",
+      "track": "the-city",
+      "kind": "milestone",
+      "books": [
+        "Book Six: The Fairies' Parliament"
+      ],
+      "note": "Auberon draws on the family’s stories for a television serial. He still misses Sylvie.",
+      "locator": "Book Six: The Fairies' Parliament · Chapter 1 · Auberon’s scripts",
+      "refs": [
+        0,
+        10,
+        11
+      ],
+      "segment": "endless-winter",
+      "order": 516,
+      "orderSegment": "bk-5"
+    },
+    {
+      "id": "lb-lilac-returns",
+      "name": "Lilac crosses the snow",
+      "t": 510,
+      "date": "Before Midsummer",
+      "era": "fairies-parliament",
+      "track": "faerie-tale",
+      "kind": "milestone",
+      "books": [
+        "Book Six: The Fairies' Parliament"
+      ],
+      "note": "Lilac tells Sophie the family must assemble for a Parliament if the fairies are to survive.",
+      "locator": "Book Six: The Fairies' Parliament · Chapter 2 · A Parliament",
+      "refs": [
+        5,
+        12,
+        14
+      ],
       "segment": "fairies-parliament",
-      "date": "Final",
+      "order": 525,
+      "orderSegment": "bk-5",
+      "major": true
+    },
+    {
+      "id": "lb-cards-stolen",
+      "name": "The route in the cards",
+      "t": 519,
+      "segment": "fairies-parliament",
+      "date": "After the summons",
+      "era": "fairies-parliament",
+      "track": "faerie-tale",
+      "kind": "discovery",
+      "books": [
+        "Book Six: The Fairies' Parliament"
+      ],
+      "note": "Lilac shuffles the cards and tells Sophie to follow their order. When Hawksquill finally comes to Edgewood she sees the pack by the lamp and takes it away.",
+      "locator": "Book Six · Chapter 2, the deck on the drum-table",
+      "refs": [
+        0,
+        14
+      ],
+      "order": 534,
+      "orderSegment": "bk-5"
+    },
+    {
+      "id": "lb-alice-goes",
+      "name": "Daily Alice goes first",
+      "t": 525,
+      "date": "Before the gathering",
+      "era": "fairies-parliament",
+      "track": "faerie-tale",
+      "kind": "milestone",
+      "books": [
+        "Book Six: The Fairies' Parliament"
+      ],
+      "note": "Alice leaves ahead of the household to prepare a place for them.",
+      "locator": "Book Six: The Fairies' Parliament · The way to the knoll",
+      "refs": [
+        0,
+        5
+      ],
+      "segment": "fairies-parliament",
+      "order": 543,
+      "orderSegment": "bk-5"
+    },
+    {
+      "id": "lb-train",
+      "name": "Eigenblick boards a train",
+      "t": 539,
+      "date": "Near the gathering",
+      "era": "fairies-parliament",
+      "track": "empire-thread",
+      "kind": "milestone",
+      "books": [
+        "Book Six: The Fairies' Parliament"
+      ],
+      "note": "The train disappears into darkness. The emperor passes back into legend.",
+      "locator": "Book Six: The Fairies' Parliament · Chapter 4 · the tunnel",
+      "refs": [
+        5,
+        12
+      ],
+      "segment": "fairies-parliament",
+      "order": 552,
+      "orderSegment": "bk-5",
+      "certainty": "inferred"
+    },
+    {
+      "id": "lb-smoky-passes",
+      "name": "Smoky at the threshold",
+      "t": 554,
+      "date": "Midsummer",
+      "era": "fairies-parliament",
+      "track": "edgewood",
+      "kind": "death",
+      "books": [
+        "Book Six: The Fairies' Parliament"
+      ],
+      "note": "Smoky’s refusal to go falters when Sophie presents Lilac. He suffers a fatal attack.",
+      "locator": "Book Six: The Fairies' Parliament · Chapter 5 · Not Going",
+      "refs": [
+        0,
+        5
+      ],
+      "segment": "fairies-parliament",
+      "order": 561,
+      "orderSegment": "bk-5",
+      "major": true
+    },
+    {
+      "id": "lb-parliament",
+      "name": "The family crosses",
+      "t": 566,
+      "date": "Midsummer",
+      "era": "fairies-parliament",
+      "track": "faerie-tale",
+      "kind": "milestone",
+      "books": [
+        "Book Six: The Fairies' Parliament"
+      ],
+      "note": "The family moves on to take the fairies’ place. Sylvie finds Auberon waiting.",
+      "locator": "Book Six: The Fairies' Parliament · The passage to the feast",
+      "refs": [
+        0,
+        5
+      ],
+      "segment": "fairies-parliament",
+      "order": 570,
+      "orderSegment": "bk-5"
+    },
+    {
+      "id": "lb-reunion-wed",
+      "name": "One wake and wedding",
+      "t": 578,
+      "date": "The same feast",
+      "era": "fairies-parliament",
+      "track": "faerie-tale",
+      "kind": "convergence",
+      "books": [
+        "Book Six: The Fairies' Parliament"
+      ],
+      "note": "The gathering marks both Smoky’s death and Auberon and Sylvie’s marriage.",
+      "locator": "Book Six: The Fairies' Parliament · A Wake",
+      "refs": [
+        0,
+        5,
+        12
+      ],
+      "segment": "fairies-parliament",
+      "order": 579,
+      "orderSegment": "bk-5",
+      "major": true
+    },
+    {
+      "id": "lb-ruin",
+      "name": "Lights go out",
+      "t": 591,
+      "date": "In later seasons",
       "era": "fairies-parliament",
       "track": "edgewood",
       "kind": "milestone",
       "books": [
         "Book Six: The Fairies' Parliament"
       ],
-      "note": "Restored in memory and spirit, Auberon returns north alongside Sylvie's brother Bruno as the long winter breaks into a luminous final Midsummer.",
-      "order": 516.3,
-      "orderSegment": "bk-5"
-    },
-    {
-      "id": "lb-smoky-passes",
-      "name": "Smoky Dies at the Threshold",
-      "t": 544,
-      "segment": "fairies-parliament",
-      "date": "Final Midsummer",
-      "era": "fairies-parliament",
-      "track": "edgewood",
-      "kind": "death",
-      "major": true,
-      "books": [
-        "Book Six: The Fairies' Parliament"
+      "note": "The empty house gradually falls to ruin while its story circulates.",
+      "locator": "Book Six: The Fairies' Parliament · Closing view of Edgewood",
+      "refs": [
+        5
       ],
-      "note": "Persuaded by Sophie to leave his Orrery and walk with the family, Smoky steps across Edgewood's threshold and dies peacefully—becoming the pivot of the ending.",
-      "order": 538.8,
-      "orderSegment": "bk-5"
-    },
-    {
-      "id": "lb-reunion-wed",
-      "name": "Wake Becomes Auberon's Wedding",
-      "t": 568,
       "segment": "fairies-parliament",
-      "date": "Final Midsummer",
-      "era": "fairies-parliament",
-      "track": "faerie-tale",
-      "kind": "convergence",
-      "major": true,
-      "books": [
-        "Book Six: The Fairies' Parliament"
-      ],
-      "note": "Just as Smoky's earlier Midsummer wedding opened the Tale, Sylvie emerges out of Faerie so grief folds seamlessly into her joyous reunion marriage to Auberon.",
-      "order": 561.3,
-      "orderSegment": "bk-5"
-    },
-    {
-      "id": "lb-parliament",
-      "name": "Exodus to Fairies' Parliament",
-      "t": 590,
-      "segment": "fairies-parliament",
-      "date": "Final Midsummer",
-      "era": "fairies-parliament",
-      "track": "faerie-tale",
-      "kind": "convergence",
-      "major": true,
-      "books": [
-        "Book Six: The Fairies' Parliament"
-      ],
-      "note": "Leaving mortal history and Eigenblick's fallen empire behind, the entire clan passes Midsummer Lake and the Summer House into the infinitely larger world inside.",
-      "order": 583.8,
+      "order": 588,
       "orderSegment": "bk-5"
     }
   ],
@@ -674,91 +1179,102 @@
     {
       "from": "lb-barbarossa",
       "to": "lb-eigenblick-wakes",
-      "kind": "time-loop",
-      "certainty": "canonical",
-      "label": "800-yr Kyffhäuser",
-      "shortLabel": "800-yr Kyffhäuser",
+      "kind": "hibernation",
+      "certainty": "inferred",
+      "label": "Legendary sleep",
+      "shortLabel": "Legendary sleep",
       "books": [
-        "Book Four: The Wild Wood"
+        "Book Five: The Art of Memory"
       ],
-      "note": "Frederick Barbarossa sleeps from 1190 until waking in late-20th-century America as Russell Eigenblick."
+      "note": "Hawksquill invokes the sleeping emperor legend to explain Eigenblick.",
+      "locator": "Book Five: The Art of Memory · Chapter 1 · report to the club",
+      "refs": [
+        5,
+        9,
+        13
+      ]
     },
     {
-      "from": "lb-least-trumps",
-      "to": "lb-kingfisher",
+      "from": "lb-lilac-stolen",
+      "to": "lb-stork",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Stolen cards",
-      "shortLabel": "Stolen cards",
+      "label": "Raised elsewhere",
+      "shortLabel": "Raised elsewhere",
       "books": [
-        "Book Two: Brother North-Wind's Secret"
+        "Book Two: Brother North-Wind's Secret",
+        "Book Four: The Wild Wood"
       ],
-      "note": "August trades Violet's Least Trumps to the Kingfisher, binding the clan deeper to Faerie."
+      "note": "Lilac visits her mother from Mrs. Underhill’s care.",
+      "locator": "Book Four: The Wild Wood · Chapter 1 · Mrs. Underhill’s errands",
+      "refs": [
+        5,
+        8
+      ]
+    },
+    {
+      "from": "lb-old-law-farm",
+      "to": "lb-imaginary",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Childhood dream",
+      "shortLabel": "Childhood dream",
+      "books": [
+        "Book Three: Old Law Farm"
+      ],
+      "note": "The view from the City returns to a childhood companion.",
+      "locator": "Book Three: Old Law Farm · Chapters 2–3 · Auberon’s dream",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "from": "lb-sleep",
+      "to": "lb-lilac-returns",
+      "kind": "hibernation",
+      "certainty": "inferred",
+      "label": "Lilac’s sleep",
+      "shortLabel": "Lilac’s sleep",
+      "books": [
+        "Book Five: The Art of Memory",
+        "Book Six: The Fairies' Parliament"
+      ],
+      "note": "The story links the sleeping child to the messenger in the snow without a reliable duration.",
+      "locator": "Book Six: The Fairies' Parliament · Chapter 2 · A Parliament",
+      "refs": [
+        5,
+        10
+      ]
     },
     {
       "from": "lb-midsummer-wed",
       "to": "lb-reunion-wed",
       "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "Book 1 ↔ Book 6",
-      "shortLabel": "Book 1 ↔ Book 6",
+      "certainty": "inferred",
+      "label": "Two Midsummers",
+      "shortLabel": "Two Midsummers",
       "books": [
         "Book One: Edgewood",
         "Book Six: The Fairies' Parliament"
       ],
-      "note": "Auberon and Sylvie's Midsummer reunion mirrors Smoky and Daily Alice's opening wedding."
-    },
-    {
-      "from": "lb-lilac-stolen",
-      "to": "lb-lilac-returns",
-      "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "Enchanted sleep",
-      "shortLabel": "Enchanted sleep",
-      "books": [
-        "Book Three: Old Law Farm",
-        "Book Five: The Art of Memory"
-      ],
-      "note": "Stolen as a baby in the 1960s, Lilac returns decades later to break the Endless Winter."
-    },
-    {
-      "from": "lb-sylvie-vanishes",
-      "to": "lb-reunion-wed",
-      "kind": "world-hop",
-      "certainty": "canonical",
-      "label": "Return from Faerie",
-      "shortLabel": "Return from Faerie",
-      "books": [
-        "Book Four: The Wild Wood",
-        "Book Six: The Fairies' Parliament"
-      ],
-      "note": "Sylvie steps back out of the Inner Wildwood at Smoky's wake to wed Auberon."
-    },
-    {
-      "from": "lb-edgewood-built",
-      "to": "lb-memory-palace",
-      "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "Drinkwater Park",
-      "shortLabel": "Drinkwater Park",
-      "books": [
-        "Book Two: Brother North-Wind's Secret",
-        "Book Five: The Art of Memory"
-      ],
-      "note": "John Drinkwater's hidden Manhattan Private Park serves as Auberon's Brunonian memory palace."
-    },
-    {
-      "from": "lb-cards-stolen",
-      "to": "lb-parliament",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Tale closes",
-      "shortLabel": "Tale closes",
-      "books": [
-        "Book Five: The Art of Memory",
-        "Book Six: The Fairies' Parliament"
-      ],
-      "note": "With Barbarossa's empire failing and winter breaking, the Parliament gathers every generation."
+      "note": "The second wedding recalls the one that opened the family story.",
+      "locator": "Book Six: The Fairies' Parliament · A Wake",
+      "refs": [
+        5
+      ]
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "Read across for the six books and vertically for the time of the events. The opening walk precedes the account of John and Violet in the telling, although Edgewood already stands when Smoky arrives.",
+    "uncertainty": "The City has no secure modern decade here. Auberon’s remembered companion and the child living with Mrs. Underhill are shown separately. Even the placement of Lilac’s long sleep relative to the family’s years is uncertain.",
+    "refs": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "travel": "Trace the returns to Auberon’s childhood in Books Three and Four. Book Five reaches back much further when Hawksquill identifies Eigenblick with a sleeping emperor."
+  }
 }

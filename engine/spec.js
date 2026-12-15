@@ -21,7 +21,7 @@ function book(source, at, title, places, chart) {
   };
   b.routes = list(source.routes, at + ".routes", 1).map((route, i) => {
     const loc = at + ".routes[" + i + "]";
-    record(route, loc, ["name", "stops", "refs", "note", "time", "members"]);
+    record(route, loc, ["name", "stops", "refs", "note", "time", "members", "aliases"]);
     const name = string(route.name, loc + ".name");
     const stops = list(route.stops, loc + ".stops", 1);
     for (const [j, k] of stops.entries()) {
@@ -48,6 +48,11 @@ function book(source, at, title, places, chart) {
       note: route.note === undefined ? "" : string(route.note, loc + ".note"),
       refs,
     };
+    if (route.aliases !== undefined) {
+      const field = loc + ".aliases";
+      expect(route.members === undefined, field, "use aliases only for individuals");
+      entry.aliases = unique(list(route.aliases, field, 1).map((a, i) => string(a, field + "[" + i + "]")), field);
+    }
     if (Object.hasOwn(route, "time")) entry.time = string(route.time, loc + ".time");
     if (Object.hasOwn(route, "members")) {
       entry.members = unique(

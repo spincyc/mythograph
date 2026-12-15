@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "Relative historical reckoning anchored to the First God-War",
+  "calendar": "Halvor’s tradition, the God-War and its aftermath",
   "sources": [
     "https://faithfulandthefallen.fandom.com/wiki/The_Faithful_and_the_Fallen",
     "https://faithfulandthefallen.fandom.com/wiki/Of_Blood_and_Bone",
@@ -17,9 +17,25 @@
     "https://cdn.waterstones.com/special/pdf/9780230758469.pdf#page=3",
     "https://dawnholdbookclub.wordpress.com/2025/02/05/02052025-the-end-of-wrath/",
     "https://www.fantasybookreview.co.uk/interview/2017/john-gwynne/",
-    "https://www.panmacmillan.com/authors/john-gwynne/a-time-of-dread/9781509812967"
+    "https://www.panmacmillan.com/authors/john-gwynne/a-time-of-dread/9781509812967",
+    "https://www.supersummary.com/malice-john-gwynne/summary/",
+    "https://www.panmacmillan.com/blogs/science-fiction-and-fantasy/introduction-to-john-gwynne-book-series",
+    "https://www.johngwynneauthor.co.uk/about",
+    "https://www.panmacmillan.com/authors/john-gwynne/a-time-of-dread/9781035063390",
+    "https://winteriscoming.net/book-review-john-gwynne-valour-sets-quick-pace-with-plenty-betrayals",
+    "https://ursummary.com/valor-summary-by-chapter-john-gwynne/",
+    "https://sobrief.com/books/ruin-3",
+    "https://winteriscoming.net/book-review-john-gwynne-ruin-full-of-deceptions-painful-revelations",
+    "https://sobrief.com/books/wrath",
+    "https://www.panmacmillan.com/authors/john-gwynne/wrath/9781447259701",
+    "https://sobrief.com/books/a-time-of-blood",
+    "https://sobrief.com/books/a-time-of-dread",
+    "https://www.panmacmillan.com/authors/john-gwynne/a-time-of-blood/9781035063406",
+    "https://www.panmacmillan.com/authors/john-gwynne/a-time-of-courage/9781529027891",
+    "https://sobrief.com/books/a-time-of-courage",
+    "https://www.reddit.com/r/Fantasy/comments/fxbtiy ; rewritten summary of https://www.reddit.com/r/Fantasy/comments/fxbtiy/a_time_of_courage_by_john_gwynne_holy_shit/"
   ],
-  "note": "Gwynne's Banished Lands unfold as a two-epoch God-War chronicle split by a sharp 130-year scale break",
+  "note": "Malice opens with a pact in 1122 and jumps eighteen years to Corban’s youth. The next books use campaign milestones. Gwynne places A Time of Dread 130 years after Wrath.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -69,46 +85,82 @@
   "axis": {
     "ticks": [
       {
-        "t": 8,
+        "t": 22,
         "segment": "otherworld",
-        "label": "Mythic Past",
+        "label": "Schism",
         "major": true
       },
       {
-        "t": 108,
+        "t": 72,
+        "segment": "otherworld",
+        "label": "Starstone",
+        "major": true
+      },
+      {
+        "t": 104,
         "segment": "malice-valour",
-        "label": "God-War Years 1",
+        "label": "1122",
         "major": true
       },
       {
-        "t": 208,
+        "t": 116,
+        "segment": "malice-valour",
+        "label": "1140",
+        "major": true
+      },
+      {
+        "t": 155,
+        "segment": "malice-valour",
+        "label": "Flight",
+        "major": true
+      },
+      {
+        "t": 190,
+        "segment": "malice-valour",
+        "label": "Murias",
+        "major": true
+      },
+      {
+        "t": 225,
         "segment": "ruin-wrath",
-        "label": "God-War Years 3",
+        "label": "Drassil",
         "major": true
       },
       {
-        "t": 308,
+        "t": 264,
+        "segment": "ruin-wrath",
+        "label": "Jotun",
+        "major": true
+      },
+      {
+        "t": 291,
+        "segment": "ruin-wrath",
+        "label": "The seal",
+        "major": true
+      },
+      {
+        "t": 350,
         "segment": "interregnum",
-        "label": "1",
+        "label": "130 years",
         "major": true
       },
       {
-        "t": 388,
-        "segment": "interregnum",
-        "label": "129 Yrs Post-Wrath",
-        "major": false
-      },
-      {
-        "t": 408,
+        "t": 405,
         "segment": "blood-bone",
-        "label": "130",
+        "label": "Dread",
         "major": true
       },
       {
-        "t": 488,
+        "t": 445,
         "segment": "blood-bone",
-        "label": "131 Yrs Post-Wrath",
-        "major": false
+        "label": "Blood",
+        "major": true
+      },
+      {
+        "t": 483,
+        "segment": "blood-bone",
+        "label": "Courage",
+        "major": true
       }
     ]
   },
@@ -116,7 +168,7 @@
     {
       "id": "otherworld",
       "label": "Otherworld Schism & Giants",
-      "dates": "Mythic Past",
+      "dates": "Halvor’s account",
       "t0": 0,
       "t1": 100,
       "segment": "otherworld",
@@ -125,7 +177,7 @@
     {
       "id": "malice-valour",
       "label": "Malice & Valour · Awakening",
-      "dates": "God-War Years 1 – 2",
+      "dates": "1122 to Murias",
       "t0": 100,
       "t1": 200,
       "segment": "malice-valour",
@@ -134,7 +186,7 @@
     {
       "id": "ruin-wrath",
       "label": "Ruin & Wrath · First God-War",
-      "dates": "God-War Years 3 – 4",
+      "dates": "Drassil contested",
       "t0": 200,
       "t1": 300,
       "segment": "ruin-wrath",
@@ -143,7 +195,7 @@
     {
       "id": "interregnum",
       "label": "The 130-Year Ben-Elim Peace",
-      "dates": "1 – 129 Yrs Post-Wrath",
+      "dates": "About 130 years",
       "t0": 300,
       "t1": 400,
       "segment": "interregnum",
@@ -152,7 +204,7 @@
     {
       "id": "blood-bone",
       "label": "Of Blood and Bone · Second War",
-      "dates": "130 – 131 Yrs Post-Wrath",
+      "dates": "After the interval",
       "t0": 400,
       "t1": 500,
       "segment": "blood-bone",
@@ -195,92 +247,107 @@
       "label": "Corban",
       "color": "#1652b8",
       "region": "bright-star",
-      "tStart": 102,
-      "tEnd": 297,
-      "note": "Blacksmith's son of Ardan revealed as the Bright Star who unites humans and giants to banish Asroth."
+      "tStart": 111,
+      "tEnd": 299,
+      "note": "Corban chooses to defend his companions after learning the truth of the prophecy."
     },
     {
       "id": "rb-2",
       "label": "Nathair",
       "color": "#b52332",
       "region": "black-sun",
-      "tStart": 119,
-      "tEnd": 297,
-      "note": "Ambitious prince of Tenebral seduced by Calidus into becoming the Black Sun until his final clash at Drassil."
+      "tStart": 117,
+      "tEnd": 278,
+      "note": "Nathair follows Calidus from confidence in his calling to service under Asroth."
     },
     {
       "id": "rb-3",
       "label": "Meical",
       "color": "#0c7c66",
-      "region": "black-sun",
-      "tStart": 16,
+      "region": "bright-star",
+      "tStart": 221,
       "tEnd": 498,
-      "note": "Ben-Elim emissary who guides Corban during the First God-War and fights beside Riv and Drem 130 years later."
+      "note": "Meical designs the prophecy, fights Asroth and returns through the doorway."
     },
     {
       "id": "rb-4",
       "label": "Sig",
       "color": "#c4680c",
       "region": "ben-elim",
-      "tStart": 256,
-      "tEnd": 498,
-      "note": "Fierce Jotun warrior-woman who fights at Corban's side and survives 130 years to mentor Drem and Riv."
+      "tStart": 346,
+      "tEnd": 433,
+      "note": "Sig belongs to the Order that hunts surviving Kadoshim."
     },
     {
       "id": "rb-5",
       "label": "Drem",
       "color": "#742c94",
       "region": "second-gen",
-      "tStart": 404,
+      "tStart": 409,
       "tEnd": 498,
-      "note": "Northern trapper whose discovery of blood magic draws him into the Order of the Bright Star's decisive war."
+      "note": "Drem follows the evidence of his father’s death to the Order and the final battle."
     },
     {
       "id": "rb-6",
       "label": "Riv",
       "color": "#a8336e",
       "region": "ben-elim",
-      "tStart": 416,
+      "tStart": 424,
       "tEnd": 498,
-      "note": "Hot-blooded White-Wing rebel whose forbidden heritage makes her pivotal in overthrowing both Kadoshim and Ben-Elim tyranny."
+      "note": "Riv discovers her ancestry and challenges the authority of the Ben-Elim."
     }
   ],
   "sessions": [
     {
-      "id": "sess-bn-schism",
-      "name": "Fall of Asroth & Kadoshim",
-      "t0": 17,
-      "t1": 27,
-      "segment": "otherworld",
-      "region": "black-sun",
-      "members": [
-        "rb-3"
-      ],
-      "eventId": "bn-schism",
-      "books": [
-        "Malice"
-      ]
-    },
-    {
-      "id": "sess-bn-evnis-oath",
-      "name": "Evnis's Pact & Corban Born",
-      "t0": 103,
-      "t1": 113,
+      "id": "sess-bn-fair",
+      "name": "Spring Fair at Dun Carreg",
+      "t0": 111,
+      "t1": 115,
       "segment": "malice-valour",
       "region": "bright-star",
       "members": [
         "rb-1"
       ],
-      "eventId": "bn-evnis-oath",
+      "eventId": "bn-fair",
+      "books": [
+        "Malice"
+      ]
+    },
+    {
+      "id": "sess-bn-council",
+      "name": "Aquilus warns the kings",
+      "t0": 117,
+      "t1": 121,
+      "segment": "malice-valour",
+      "region": "black-sun",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "bn-council",
+      "books": [
+        "Malice"
+      ]
+    },
+    {
+      "id": "sess-bn-baglun-storm",
+      "name": "Corban saves Storm",
+      "t0": 123,
+      "t1": 127,
+      "segment": "malice-valour",
+      "region": "bright-star",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "bn-baglun-storm",
       "books": [
         "Malice"
       ]
     },
     {
       "id": "sess-bn-nathair-crown",
-      "name": "Nathair Seizes High Kingship",
-      "t0": 120,
-      "t1": 130,
+      "name": "Nathair claims the mantle",
+      "t0": 129,
+      "t1": 133,
       "segment": "malice-valour",
       "region": "black-sun",
       "members": [
@@ -293,9 +360,9 @@
     },
     {
       "id": "sess-bn-dun-carreg",
-      "name": "Sack of Dun Carreg",
-      "t0": 131,
-      "t1": 141,
+      "name": "Dun Carreg betrayed",
+      "t0": 136,
+      "t1": 140,
       "segment": "malice-valour",
       "region": "bright-star",
       "members": [
@@ -309,9 +376,9 @@
     },
     {
       "id": "sess-bn-haldis-fidele",
-      "name": "Flight Through Domhain",
-      "t0": 159,
-      "t1": 169,
+      "name": "Refuge in Domhain",
+      "t0": 154,
+      "t1": 158,
       "segment": "malice-valour",
       "region": "bright-star",
       "members": [
@@ -323,16 +390,30 @@
       ]
     },
     {
+      "id": "sess-bn-cywen-dath",
+      "name": "Cywen survives",
+      "t0": 161,
+      "t1": 165,
+      "segment": "malice-valour",
+      "region": "black-sun",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "bn-cywen-dath",
+      "books": [
+        "Valour"
+      ]
+    },
+    {
       "id": "sess-bn-valour-murias",
-      "name": "Clash at Jerolin & Murias",
-      "t0": 183,
-      "t1": 193,
+      "name": "The cauldron opens",
+      "t0": 187,
+      "t1": 191,
       "segment": "malice-valour",
       "region": "black-sun",
       "members": [
         "rb-1",
-        "rb-2",
-        "rb-3"
+        "rb-2"
       ],
       "eventId": "bn-valour-murias",
       "books": [
@@ -341,9 +422,9 @@
     },
     {
       "id": "sess-bn-nathair-falls",
-      "name": "Nathair Kneels to Asroth",
+      "name": "Nathair chooses Asroth",
       "t0": 207,
-      "t1": 217,
+      "t1": 211,
       "segment": "ruin-wrath",
       "region": "black-sun",
       "members": [
@@ -356,14 +437,13 @@
     },
     {
       "id": "sess-bn-gramms-hold",
-      "name": "Battle of Gramm's Hold",
-      "t0": 223,
-      "t1": 233,
+      "name": "Tukul’s last stand",
+      "t0": 214,
+      "t1": 218,
       "segment": "ruin-wrath",
       "region": "bright-star",
       "members": [
-        "rb-1",
-        "rb-2"
+        "rb-1"
       ],
       "eventId": "bn-gramms-hold",
       "books": [
@@ -371,15 +451,78 @@
       ]
     },
     {
-      "id": "sess-bn-jotun-captivity",
-      "name": "Corban Among the Jotun",
-      "t0": 257,
-      "t1": 267,
+      "id": "sess-bn-oath",
+      "name": "Corban accepts the oath",
+      "t0": 221,
+      "t1": 225,
+      "segment": "ruin-wrath",
+      "region": "bright-star",
+      "members": [
+        "rb-1",
+        "rb-3"
+      ],
+      "eventId": "bn-oath",
+      "books": [
+        "Ruin"
+      ]
+    },
+    {
+      "id": "sess-bn-prophecy",
+      "name": "Meical confesses",
+      "t0": 234,
+      "t1": 238,
       "segment": "ruin-wrath",
       "region": "ben-elim",
       "members": [
         "rb-1",
-        "rb-4"
+        "rb-3"
+      ],
+      "eventId": "bn-prophecy",
+      "books": [
+        "Ruin"
+      ]
+    },
+    {
+      "id": "sess-bn-drassil-seized",
+      "name": "Nathair takes Drassil",
+      "t0": 242,
+      "t1": 246,
+      "segment": "ruin-wrath",
+      "region": "black-sun",
+      "members": [
+        "rb-1",
+        "rb-2",
+        "rb-3"
+      ],
+      "eventId": "bn-drassil-seized",
+      "books": [
+        "Ruin"
+      ]
+    },
+    {
+      "id": "sess-bn-jotun-capture",
+      "name": "Corban captured",
+      "t0": 249,
+      "t1": 253,
+      "segment": "ruin-wrath",
+      "region": "bright-star",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "bn-jotun-capture",
+      "books": [
+        "Ruin"
+      ]
+    },
+    {
+      "id": "sess-bn-jotun-captivity",
+      "name": "Corban among the Jotun",
+      "t0": 259,
+      "t1": 263,
+      "segment": "ruin-wrath",
+      "region": "bright-star",
+      "members": [
+        "rb-1"
       ],
       "eventId": "bn-jotun-captivity",
       "books": [
@@ -387,17 +530,61 @@
       ]
     },
     {
+      "id": "sess-bn-storm-return",
+      "name": "Storm returns",
+      "t0": 266,
+      "t1": 270,
+      "segment": "ruin-wrath",
+      "region": "bright-star",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "bn-storm-return",
+      "books": [
+        "Wrath"
+      ]
+    },
+    {
+      "id": "sess-bn-veradis-breaks",
+      "name": "Veradis faces Nathair",
+      "t0": 274,
+      "t1": 278,
+      "segment": "ruin-wrath",
+      "region": "black-sun",
+      "members": [
+        "rb-2"
+      ],
+      "eventId": "bn-veradis-breaks",
+      "books": [
+        "Wrath"
+      ]
+    },
+    {
+      "id": "sess-bn-gateway",
+      "name": "Both hosts cross",
+      "t0": 281,
+      "t1": 285,
+      "segment": "ruin-wrath",
+      "region": "ben-elim",
+      "members": [
+        "rb-1",
+        "rb-3"
+      ],
+      "eventId": "bn-gateway",
+      "books": [
+        "Wrath"
+      ]
+    },
+    {
       "id": "sess-bn-drassil-final",
-      "name": "Battle of Drassil",
-      "t0": 286,
-      "t1": 296,
+      "name": "Asroth and Meical sealed",
+      "t0": 289,
+      "t1": 293,
       "segment": "ruin-wrath",
       "region": "bright-star",
       "members": [
         "rb-1",
-        "rb-2",
-        "rb-3",
-        "rb-4"
+        "rb-3"
       ],
       "eventId": "bn-drassil-final",
       "books": [
@@ -405,14 +592,28 @@
       ]
     },
     {
+      "id": "sess-bn-dun-seren",
+      "name": "Corban’s new hold",
+      "t0": 295,
+      "t1": 299,
+      "segment": "ruin-wrath",
+      "region": "bright-star",
+      "members": [
+        "rb-1"
+      ],
+      "eventId": "bn-dun-seren",
+      "books": [
+        "Wrath"
+      ]
+    },
+    {
       "id": "sess-bn-benelim-rule",
-      "name": "Order of the Bright Star",
-      "t0": 343,
-      "t1": 353,
+      "name": "Ben-Elim rule",
+      "t0": 346,
+      "t1": 350,
       "segment": "interregnum",
       "region": "ben-elim",
       "members": [
-        "rb-3",
         "rb-4"
       ],
       "eventId": "bn-benelim-rule",
@@ -422,9 +623,9 @@
     },
     {
       "id": "sess-bn-desolation-omen",
-      "name": "Blood Magic in the Desolation",
-      "t0": 405,
-      "t1": 415,
+      "name": "Drem finds the bodies",
+      "t0": 409,
+      "t1": 413,
       "segment": "blood-bone",
       "region": "second-gen",
       "members": [
@@ -436,10 +637,25 @@
       ]
     },
     {
+      "id": "sess-bn-olin",
+      "name": "Olin’s sword vanishes",
+      "t0": 414,
+      "t1": 418,
+      "segment": "blood-bone",
+      "region": "second-gen",
+      "members": [
+        "rb-5"
+      ],
+      "eventId": "bn-olin",
+      "books": [
+        "A Time of Dread"
+      ]
+    },
+    {
       "id": "sess-bn-riv-drassil",
-      "name": "Riv's Secret at Drassil",
-      "t0": 417,
-      "t1": 427,
+      "name": "Riv discovers her wings",
+      "t0": 424,
+      "t1": 428,
       "segment": "blood-bone",
       "region": "ben-elim",
       "members": [
@@ -451,16 +667,60 @@
       ]
     },
     {
-      "id": "sess-bn-starstone-siege",
-      "name": "Siege of Starstone Lake",
-      "t0": 443,
-      "t1": 453,
+      "id": "sess-bn-starstone",
+      "name": "Gulla returns",
+      "t0": 429,
+      "t1": 433,
       "segment": "blood-bone",
       "region": "second-gen",
       "members": [
         "rb-4",
-        "rb-5",
+        "rb-5"
+      ],
+      "eventId": "bn-starstone",
+      "books": [
+        "A Time of Dread"
+      ]
+    },
+    {
+      "id": "sess-bn-forn-gathering",
+      "name": "Fia’s refuge attacked",
+      "t0": 435,
+      "t1": 439,
+      "segment": "blood-bone",
+      "region": "ben-elim",
+      "members": [
         "rb-6"
+      ],
+      "eventId": "bn-forn-gathering",
+      "books": [
+        "A Time of Blood"
+      ]
+    },
+    {
+      "id": "sess-bn-order",
+      "name": "Drem joins the Order",
+      "t0": 442,
+      "t1": 446,
+      "segment": "blood-bone",
+      "region": "second-gen",
+      "members": [
+        "rb-5"
+      ],
+      "eventId": "bn-order",
+      "books": [
+        "A Time of Blood"
+      ]
+    },
+    {
+      "id": "sess-bn-starstone-siege",
+      "name": "The ambush",
+      "t0": 449,
+      "t1": 453,
+      "segment": "blood-bone",
+      "region": "second-gen",
+      "members": [
+        "rb-5"
       ],
       "eventId": "bn-starstone-siege",
       "books": [
@@ -468,16 +728,28 @@
       ]
     },
     {
-      "id": "sess-bn-courage-arcona",
-      "name": "Defense of Arcona & Forn",
-      "t0": 470,
-      "t1": 480,
+      "id": "sess-bn-veil-torn",
+      "name": "Asroth breaks free",
+      "t0": 459,
+      "t1": 463,
       "segment": "blood-bone",
-      "region": "second-gen",
+      "region": "black-sun",
       "members": [
-        "rb-3",
-        "rb-4",
-        "rb-5",
+        "rb-6"
+      ],
+      "eventId": "bn-veil-torn",
+      "books": [
+        "A Time of Blood"
+      ]
+    },
+    {
+      "id": "sess-bn-courage-arcona",
+      "name": "Riv’s council in Forn",
+      "t0": 466,
+      "t1": 470,
+      "segment": "blood-bone",
+      "region": "ben-elim",
+      "members": [
         "rb-6"
       ],
       "eventId": "bn-courage-arcona",
@@ -486,19 +758,64 @@
       ]
     },
     {
-      "id": "sess-bn-second-drassil",
-      "name": "Final War & Asroth's Doom",
-      "t0": 488,
-      "t1": 498,
+      "id": "sess-bn-dun-seren-fall",
+      "name": "Dun Seren under siege",
+      "t0": 472,
+      "t1": 476,
       "segment": "blood-bone",
       "region": "second-gen",
       "members": [
-        "rb-3",
-        "rb-4",
+        "rb-5"
+      ],
+      "eventId": "bn-dun-seren-fall",
+      "books": [
+        "A Time of Courage"
+      ]
+    },
+    {
+      "id": "sess-bn-ripa",
+      "name": "The retreat from Ripa",
+      "t0": 479,
+      "t1": 483,
+      "segment": "blood-bone",
+      "region": "second-gen",
+      "members": [
+        "rb-6"
+      ],
+      "eventId": "bn-ripa",
+      "books": [
+        "A Time of Courage"
+      ]
+    },
+    {
+      "id": "sess-bn-second-drassil",
+      "name": "Asroth falls",
+      "t0": 485,
+      "t1": 489,
+      "segment": "blood-bone",
+      "region": "second-gen",
+      "members": [
         "rb-5",
         "rb-6"
       ],
       "eventId": "bn-second-drassil",
+      "books": [
+        "A Time of Courage"
+      ]
+    },
+    {
+      "id": "sess-bn-door",
+      "name": "The doorway closes",
+      "t0": 494,
+      "t1": 498,
+      "segment": "blood-bone",
+      "region": "ben-elim",
+      "members": [
+        "rb-3",
+        "rb-5",
+        "rb-6"
+      ],
+      "eventId": "bn-door",
       "books": [
         "A Time of Courage"
       ]
@@ -507,22 +824,22 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Age of Giant Kingdoms",
+      "label": "Halvor’s history",
       "track": "ben-elim",
-      "t0": 45,
-      "t1": 108,
+      "t0": 22,
+      "t1": 72,
       "kind": "era",
       "books": [
-        "Backstory / Prologue"
+        "Malice"
       ],
-      "note": "Ancient Past – Yr 1 — Benothi stone-builders erect Murias and Forn strongholds before human migrations and war drive giantkind into decline."
+      "note": "The opening text separates the ancient war from the conflict to come."
     },
     {
       "id": "sp-2",
-      "label": "First God-War (Bright Star)",
+      "label": "Corban’s war",
       "track": "bright-star",
-      "t0": 120,
-      "t1": 292,
+      "t0": 113,
+      "t1": 291,
       "kind": "war",
       "books": [
         "Malice",
@@ -530,57 +847,59 @@
         "Ruin",
         "Wrath"
       ],
-      "note": "God-War Years 1 – 4 — Four-year continental war between Corban's Bright Star coalition and Nathair's Black Sun host over the Seven Treasures."
+      "note": "The youth at the fair becomes the champion who confronts Calidus."
     },
     {
       "id": "sp-3",
-      "label": "Maquin's Enslavement & Hunt",
-      "track": "bright-star",
-      "t0": 156,
-      "t1": 286,
-      "kind": "voyage",
+      "label": "Nathair’s allegiance",
+      "track": "black-sun",
+      "t0": 131,
+      "t1": 276,
+      "kind": "era",
       "books": [
+        "Malice",
         "Valour",
         "Ruin",
         "Wrath"
       ],
-      "note": "God-War Years 2 – 4 — After Tenebral falls, warrior Maquin survives Lykos's gladiator pits and escorts Queen Fidele across the Banished Lands."
+      "note": "His understanding of the role changes at Murias."
     },
     {
       "id": "sp-4",
-      "label": "Ben-Elim Hegemony",
+      "label": "The iron prison",
       "track": "ben-elim",
-      "t0": 308,
-      "t1": 410,
-      "kind": "reign",
+      "t0": 291,
+      "t1": 461,
+      "kind": "hibernation",
       "books": [
         "Wrath",
-        "A Time of Dread"
+        "A Time of Dread",
+        "A Time of Blood"
       ],
-      "note": "1 – 130 Yrs Post-Wrath — Angelic Ben-Elim rule from Drassil after Asroth's defeat, gradually hardening into dogmatic overlords resented by human kingdoms."
+      "note": "The prison survives the loss of Asroth’s hand until the second attack."
     },
     {
       "id": "sp-5",
-      "label": "Second God-War",
+      "label": "The renewed war",
       "track": "second-gen",
-      "t0": 414,
-      "t1": 494,
+      "t0": 411,
+      "t1": 496,
       "kind": "war",
       "books": [
         "A Time of Dread",
         "A Time of Blood",
         "A Time of Courage"
       ],
-      "note": "130 – 131 Yrs Post-Wrath — Kadoshim resurrectionists led by Fritha and Jin shatter the Ben-Elim order, forcing the Order of the Bright Star into a final stand."
+      "note": "The killings in the north precede the rise of the Revenants and the final gathering at Dun Seren."
     }
   ],
   "events": [
     {
       "id": "bn-schism",
-      "name": "Fall of Asroth & Kadoshim",
+      "name": "Asroth rebels",
       "t": 22,
       "segment": "otherworld",
-      "date": "Mythic Dawn",
+      "date": "Halvor’s account",
       "era": "otherworld",
       "track": "black-sun",
       "kind": "divergence",
@@ -588,60 +907,122 @@
       "books": [
         "Malice"
       ],
-      "note": "The ancient conflict between Asroth and the Ben-Elim frames Meical’s warning at Jerolin in Malice.",
+      "certainty": "inferred",
+      "locator": "Malice · The Writings of Halvor",
+      "note": "Halvor places the conflict between Elyon and Asroth before the struggles of the human kingdoms. The rebel host becomes the Kadoshim.",
       "refs": [
-        6
+        6,
+        11
       ]
     },
     {
       "id": "bn-treasures",
-      "name": "Forging of Seven Treasures",
+      "name": "The Seven Treasures",
       "t": 72,
       "segment": "otherworld",
-      "date": "Ancient Era",
+      "date": "The ancient account",
       "era": "otherworld",
       "track": "ben-elim",
       "kind": "discovery",
       "major": true,
       "books": [
-        "Backstory / Prologue"
+        "Malice"
       ],
-      "note": "Seven artifacts—including the Cauldron, Spear, Shield, and Starstone Crown—become the keys prophesied to summon either Elyon's angels or Asroth's demons."
+      "certainty": "inferred",
+      "locator": "Malice · The Writings of Halvor",
+      "note": "A fallen starstone supplies the metal of the seven objects the opposing forces will seek. This opening account predates Corban’s lifetime.",
+      "refs": [
+        11,
+        6
+      ]
     },
     {
       "id": "bn-evnis-oath",
-      "name": "Evnis's Pact & Corban Born",
-      "t": 108,
+      "name": "Evnis swears his oath",
+      "t": 104,
       "segment": "malice-valour",
-      "date": "18 Pre-War – Yr 1",
+      "date": "1122",
       "era": "malice-valour",
       "track": "bright-star",
       "kind": "birth",
+      "major": false,
       "books": [
         "Malice"
       ],
-      "note": "Corrupted by Calidus's promises, Ardan counselor Evnis plots betrayal while blacksmith's son Corban adopts wolven pup Storm and learns swordplay from Gar."
+      "certainty": "canonical",
+      "locator": "Malice · Prologue · Darkwood",
+      "note": "Evnis meets Rhin and Uthas in secret. His pact precedes the events at Dun Carreg by eighteen years.",
+      "refs": [
+        11
+      ]
     },
     {
-      "id": "bn-baglun-storm",
-      "name": "Storm & Corban's Oath",
-      "t": 116,
+      "id": "bn-fair",
+      "name": "Spring Fair at Dun Carreg",
+      "t": 113,
       "segment": "malice-valour",
-      "date": "Mid Year 1",
+      "date": "1140",
       "era": "malice-valour",
       "track": "bright-star",
       "kind": "milestone",
+      "major": false,
       "books": [
         "Malice"
       ],
-      "note": "Defending a hunted wolven cub from wolves and bullies in Ardan's woods, Corban forges his lifelong bond with Storm while black-winged Kadoshim stir beyond the borders."
+      "certainty": "canonical",
+      "locator": "Malice · The handbinding",
+      "note": "Corban and Dath watch Marrock take his vows. Corban wants to earn the right to stand in the shield wall.",
+      "refs": [
+        11,
+        3
+      ]
+    },
+    {
+      "id": "bn-council",
+      "name": "Aquilus warns the kings",
+      "t": 119,
+      "segment": "malice-valour",
+      "date": "Council at Jerolin",
+      "era": "malice-valour",
+      "track": "black-sun",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Malice"
+      ],
+      "certainty": "canonical",
+      "locator": "Malice · The royal council",
+      "note": "Aquilus invokes the coming eclipse and urges an alliance. Nathair prefers an empire under a single ruler.",
+      "refs": [
+        11
+      ]
+    },
+    {
+      "id": "bn-baglun-storm",
+      "name": "Corban saves Storm",
+      "t": 125,
+      "segment": "malice-valour",
+      "date": "During the hunt",
+      "era": "malice-valour",
+      "track": "bright-star",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Malice"
+      ],
+      "certainty": "canonical",
+      "locator": "Malice · The wolven den",
+      "note": "Corban invokes the king’s justice to save the last cub of the litter and receives permission to keep her.",
+      "refs": [
+        11
+      ]
     },
     {
       "id": "bn-nathair-crown",
-      "name": "Nathair Seizes High Kingship",
-      "t": 125,
+      "name": "Nathair claims the mantle",
+      "t": 131,
       "segment": "malice-valour",
-      "date": "God-War Year 1",
+      "date": "Before the betrayal",
       "era": "malice-valour",
       "track": "black-sun",
       "kind": "death",
@@ -649,14 +1030,20 @@
       "books": [
         "Malice"
       ],
-      "note": "Convinced by disguised demon Calidus that he is the prophesied Bright Star, Nathair poisons his father Aquilus and marshals Tenebral's warband."
+      "certainty": "canonical",
+      "locator": "Malice · The Jehar of Telassar",
+      "note": "Calidus presents Nathair as the Bright Star. The Jehar pledge themselves to him, setting up his belief that Corban is his enemy.",
+      "refs": [
+        11,
+        15
+      ]
     },
     {
       "id": "bn-dun-carreg",
-      "name": "Sack of Dun Carreg",
-      "t": 136,
+      "name": "Dun Carreg betrayed",
+      "t": 138,
       "segment": "malice-valour",
-      "date": "Late Year 1",
+      "date": "Fall of Ardan’s stronghold",
       "era": "malice-valour",
       "track": "bright-star",
       "kind": "battle",
@@ -664,59 +1051,103 @@
       "books": [
         "Malice"
       ],
-      "note": "Evnis opens Ardan's fortress to Rhin and Nathair's forces, slaughtering King Brenin and sending Corban's surviving kin fleeing into winter exile."
+      "certainty": "canonical",
+      "locator": "Malice · The opened gates",
+      "note": "Evnis and Nathair betray the defenders. Corban and Edana escape by sea believing Cywen lost in the fighting.",
+      "refs": [
+        11,
+        15
+      ]
     },
     {
       "id": "bn-maquin-arena",
-      "name": "Maquin Enslaved by Lykos",
-      "t": 150,
+      "name": "Maquin in the pits",
+      "t": 149,
       "segment": "malice-valour",
-      "date": "Spring Year 2",
+      "date": "After Kastell’s death",
       "era": "malice-valour",
       "track": "bright-star",
       "kind": "divergence",
+      "major": false,
       "books": [
         "Valour"
       ],
-      "note": "After Kastell dies saving Queen Fidele's escape, oath-sworn shieldman Maquin endures Lykos's bloody fighting pits before breaking free to hunt his captor."
+      "certainty": "inferred",
+      "locator": "Valour · Lykos’s arena",
+      "note": "A prisoner of the Vin Thalun, Maquin is forced to fight while the survivors from Dun Carreg seek refuge.",
+      "refs": [
+        15,
+        16
+      ]
     },
     {
       "id": "bn-haldis-fidele",
-      "name": "Flight Through Domhain",
-      "t": 164,
+      "name": "Refuge in Domhain",
+      "t": 156,
       "segment": "malice-valour",
-      "date": "Summer Year 2",
+      "date": "After the flight",
       "era": "malice-valour",
       "track": "bright-star",
       "kind": "milestone",
+      "major": false,
       "books": [
         "Valour"
       ],
-      "note": "After the fall of Dun Carreg, Corban and Edana flee west with Brina, the healer of Dun Carreg. Brina tends the wounded on the journey through Domhain.",
+      "certainty": "canonical",
+      "locator": "Valour · Edana’s traveling party",
+      "note": "Brina is the healer among Corban’s companions. The survivors travel toward Domhain to keep Edana out of Rhin’s hands.",
       "refs": [
-        7
+        7,
+        15
       ]
     },
     {
       "id": "bn-cywen-dath",
-      "name": "Cywen's Resistance in Ardan",
-      "t": 177,
+      "name": "Cywen survives",
+      "t": 163,
       "segment": "malice-valour",
-      "date": "Late Summer Yr 2",
+      "date": "During the retreat",
+      "era": "malice-valour",
+      "track": "black-sun",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Valour"
+      ],
+      "certainty": "inferred",
+      "locator": "Valour · Nathair’s captive",
+      "note": "Nathair and Sumur question the captive Cywen about Corban. Her brother still believes she died at Dun Carreg.",
+      "refs": [
+        16,
+        15
+      ]
+    },
+    {
+      "id": "bn-defy",
+      "name": "Maquin refuses to kill",
+      "t": 175,
+      "segment": "malice-valour",
+      "date": "The arena riot",
       "era": "malice-valour",
       "track": "bright-star",
       "kind": "milestone",
+      "major": false,
       "books": [
         "Valour"
       ],
-      "note": "Separated from Corban after Dun Carreg, fierce Cywen survives Evnis's cruelty and covertly aids Ardan resistance as Nathair's armies sweep north."
+      "certainty": "canonical",
+      "locator": "Valour · The duel with Orgull",
+      "note": "Maquin refuses the fight demanded of him. He and Orgull exploit the ensuing disorder to escape.",
+      "refs": [
+        16
+      ]
     },
     {
       "id": "bn-valour-murias",
-      "name": "Clash at Jerolin & Murias",
-      "t": 188,
+      "name": "The cauldron opens",
+      "t": 189,
       "segment": "malice-valour",
-      "date": "Autumn Year 2",
+      "date": "At Murias",
       "era": "malice-valour",
       "track": "black-sun",
       "kind": "revelation",
@@ -724,14 +1155,21 @@
       "books": [
         "Valour"
       ],
-      "note": "As Nathair collects more of the Seven Treasures, Corban's white-winged encounter with Meical confirms Corban—not Nathair—is the true Bright Star."
+      "certainty": "canonical",
+      "locator": "Valour · The chamber at Murias",
+      "note": "Corban and Nathair converge at the cauldron. Calidus kills Gwenith and Kadoshim take possession of Jehar warriors.",
+      "refs": [
+        16,
+        15,
+        17
+      ]
     },
     {
       "id": "bn-nathair-falls",
-      "name": "Nathair Kneels to Asroth",
-      "t": 212,
+      "name": "Nathair chooses Asroth",
+      "t": 209,
       "segment": "ruin-wrath",
-      "date": "Early Year 3",
+      "date": "After Murias",
       "era": "ruin-wrath",
       "track": "black-sun",
       "kind": "revelation",
@@ -739,14 +1177,20 @@
       "books": [
         "Ruin"
       ],
-      "note": "Realizing Calidus groomed him as Asroth's vessel rather than Elyon's savior, desperate Nathair swears fealty to Asroth and unleashes Kadoshim terror."
+      "certainty": "canonical",
+      "locator": "Ruin · The truth about Calidus",
+      "note": "Nathair learns that his guide serves Asroth and accepts the role of Black Sun. His former certainty that he was the Bright Star collapses.",
+      "refs": [
+        17,
+        15
+      ]
     },
     {
       "id": "bn-gramms-hold",
-      "name": "Battle of Gramm's Hold",
-      "t": 228,
+      "name": "Tukul’s last stand",
+      "t": 216,
       "segment": "ruin-wrath",
-      "date": "Mid Year 3",
+      "date": "On the road to Drassil",
       "era": "ruin-wrath",
       "track": "bright-star",
       "kind": "battle",
@@ -754,71 +1198,246 @@
       "books": [
         "Ruin"
       ],
-      "note": "Ferocious multi-front fighting around Gramm's Hold bloodies Corban's coalition against Jael's Isiltir host while Camlin and Coralen rally survivors."
+      "certainty": "canonical",
+      "locator": "Ruin · The fighting at the hold",
+      "note": "Tukul dies protecting the retreat. Gar loses his father as Corban’s company heads toward the fortress.",
+      "refs": [
+        17,
+        18
+      ]
+    },
+    {
+      "id": "bn-oath",
+      "name": "Corban accepts the oath",
+      "t": 223,
+      "segment": "ruin-wrath",
+      "date": "Under the Great Tree",
+      "era": "ruin-wrath",
+      "track": "bright-star",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Ruin"
+      ],
+      "certainty": "canonical",
+      "locator": "Ruin · Drassil",
+      "note": "Corban accepts the burden of the Bright Star before he knows who devised the prophecy.",
+      "refs": [
+        17,
+        12
+      ]
+    },
+    {
+      "id": "bn-rowan",
+      "name": "The peace meeting collapses",
+      "t": 230,
+      "segment": "ruin-wrath",
+      "date": "During the war in the south",
+      "era": "ruin-wrath",
+      "track": "black-sun",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Ruin"
+      ],
+      "certainty": "inferred",
+      "locator": "Ruin · The rowan-meet",
+      "note": "A bid for peace turns violent. Veradis kills his own father in the confusion and his loyalty to Nathair comes under strain.",
+      "refs": [
+        17
+      ]
+    },
+    {
+      "id": "bn-prophecy",
+      "name": "Meical confesses",
+      "t": 236,
+      "segment": "ruin-wrath",
+      "date": "Before Drassil falls",
+      "era": "ruin-wrath",
+      "track": "ben-elim",
+      "kind": "revelation",
+      "major": false,
+      "books": [
+        "Ruin"
+      ],
+      "certainty": "canonical",
+      "locator": "Ruin · The private meeting in the hall",
+      "note": "Meical tells Corban that he planted the prophecy to direct Asroth’s actions. Corban must decide what duty remains without divine authority.",
+      "refs": [
+        17,
+        19
+      ]
     },
     {
       "id": "bn-drassil-seized",
-      "name": "Nathair Seizes Drassil",
+      "name": "Nathair takes Drassil",
       "t": 244,
       "segment": "ruin-wrath",
-      "date": "Late Year 3",
+      "date": "Fall of Drassil",
       "era": "ruin-wrath",
       "track": "black-sun",
       "kind": "apocalypse",
+      "major": false,
       "books": [
         "Ruin"
       ],
-      "note": "Winning the race to ancient Drassil, Nathair and Calidus claim a stronghold of dread while Corban's warriors are scattered and captured."
+      "certainty": "canonical",
+      "locator": "Ruin · Attack through the tunnels",
+      "note": "The attackers use a secret way into the fortress. Calidus strikes down Meical and the defenders scatter.",
+      "refs": [
+        17,
+        20
+      ]
+    },
+    {
+      "id": "bn-jotun-capture",
+      "name": "Corban captured",
+      "t": 251,
+      "segment": "ruin-wrath",
+      "date": "The retreat",
+      "era": "ruin-wrath",
+      "track": "bright-star",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Ruin"
+      ],
+      "certainty": "canonical",
+      "locator": "Ruin · The Jotun pursuit",
+      "note": "Storm falls defending Corban. The Jotun take him prisoner and he believes his wolven companion dead.",
+      "refs": [
+        17,
+        20
+      ]
     },
     {
       "id": "bn-jotun-captivity",
-      "name": "Corban Among the Jotun",
-      "t": 262,
+      "name": "Corban among the Jotun",
+      "t": 261,
       "segment": "ruin-wrath",
-      "date": "Early Year 4",
+      "date": "Captivity in the north",
       "era": "ruin-wrath",
-      "track": "ben-elim",
+      "track": "bright-star",
       "kind": "convergence",
+      "major": false,
       "books": [
         "Wrath"
       ],
-      "note": "Hauled into the frozen north, Corban earns King Eld's respect when Gar fights a blood-feud duel, bringing bear-riding Jotun warriors south alongside Coralen and Sig."
+      "certainty": "canonical",
+      "locator": "Wrath · The rival giants",
+      "note": "Corban seeks allies among his captors while his scattered companions face Nathair’s occupation of Drassil.",
+      "refs": [
+        20,
+        19
+      ]
+    },
+    {
+      "id": "bn-storm-return",
+      "name": "Storm returns",
+      "t": 268,
+      "segment": "ruin-wrath",
+      "date": "The fight with Mort",
+      "era": "ruin-wrath",
+      "track": "bright-star",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Wrath"
+      ],
+      "certainty": "canonical",
+      "locator": "Wrath · The bear’s charge",
+      "note": "Storm reappears alive and protects Corban. He gains the starstone dagger after the fighting.",
+      "refs": [
+        19
+      ]
     },
     {
       "id": "bn-veradis-breaks",
-      "name": "Veradis Breaks with Nathair",
+      "name": "Veradis faces Nathair",
       "t": 276,
       "segment": "ruin-wrath",
-      "date": "Summer Year 4",
+      "date": "The battle for Drassil",
       "era": "ruin-wrath",
-      "track": "bright-star",
-      "kind": "revelation",
+      "track": "black-sun",
+      "kind": "death",
+      "major": false,
       "books": [
         "Wrath"
       ],
-      "note": "Long blinded by loyalty to his childhood friend, First-Sword Veradis confronts the horror of Asroth's host and rallies disaffected warriors for Drassil."
-    },
-    {
-      "id": "bn-drassil-final",
-      "name": "Battle of Drassil",
-      "t": 291,
-      "segment": "ruin-wrath",
-      "date": "Autumn Year 4",
-      "era": "ruin-wrath",
-      "track": "bright-star",
-      "kind": "battle",
-      "major": true,
-      "books": [
-        "Wrath"
-      ],
-      "note": "Corban and his allies fight at Drassil. On the plain Veradis defeats Nathair and spares him at first, then kills him to save Alcyon.",
+      "certainty": "inferred",
+      "locator": "Wrath · Duel on the plain",
+      "note": "Veradis fights the king he once served. Nathair dies in the arms of his former friend.",
       "refs": [
+        19,
         8
       ]
     },
     {
+      "id": "bn-gateway",
+      "name": "Both hosts cross",
+      "t": 283,
+      "segment": "ruin-wrath",
+      "date": "The great hall",
+      "era": "ruin-wrath",
+      "track": "ben-elim",
+      "kind": "convergence",
+      "major": false,
+      "books": [
+        "Wrath"
+      ],
+      "certainty": "canonical",
+      "locator": "Wrath · Opening the cauldron",
+      "note": "Asroth and his host enter the physical world. The same passage admits the Ben-Elim, including Meical.",
+      "refs": [
+        19
+      ]
+    },
+    {
+      "id": "bn-drassil-final",
+      "name": "Asroth and Meical sealed",
+      "t": 291,
+      "segment": "ruin-wrath",
+      "date": "The Unmaking",
+      "era": "ruin-wrath",
+      "track": "bright-star",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "Wrath"
+      ],
+      "certainty": "canonical",
+      "locator": "Wrath · The battle in the hall",
+      "note": "Corban defeats Calidus. Cywen completes the Unmaking and the two immortal foes are encased together in metal.",
+      "refs": [
+        8,
+        19,
+        21
+      ]
+    },
+    {
+      "id": "bn-dun-seren",
+      "name": "Corban’s new hold",
+      "t": 297,
+      "segment": "ruin-wrath",
+      "date": "After the war",
+      "era": "ruin-wrath",
+      "track": "bright-star",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Wrath"
+      ],
+      "certainty": "canonical",
+      "locator": "Wrath · The survivors’ farewell",
+      "note": "Corban founds Dun Seren, preserving the teaching of arms and healing. It will be the stronghold of the Order of the Bright Star.",
+      "refs": [
+        8,
+        19
+      ]
+    },
+    {
       "id": "bn-benelim-rule",
-      "name": "Order of the Bright Star",
+      "name": "Ben-Elim rule",
       "t": 348,
       "segment": "interregnum",
       "date": "Between the wars",
@@ -829,18 +1448,42 @@
       "books": [
         "A Time of Dread"
       ],
-      "note": "The Ben-Elim rule the Banished Lands after Wrath. By the time A Time of Dread opens, 130 years have passed and the Order of the Bright Star watches for signs of the Kadoshim.",
+      "certainty": "inferred",
+      "locator": "A Time of Dread · The new order of the Banished Lands",
+      "note": "The Ben-Elim impose peace by force. Sig and the Order continue to hunt surviving Kadoshim while a new generation grows up.",
       "refs": [
         9,
-        10
+        10,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "bn-bleda-hostage",
+      "name": "A Sirak hostage",
+      "t": 405,
+      "segment": "blood-bone",
+      "date": "Bleda’s childhood",
+      "era": "blood-bone",
+      "track": "second-gen",
+      "kind": "divergence",
+      "major": false,
+      "books": [
+        "A Time of Dread"
+      ],
+      "certainty": "canonical",
+      "locator": "A Time of Dread · The surrender of Erdene",
+      "note": "The Ben-Elim intervene in the clan fighting. Erdene submits and her son Bleda is taken to be raised among their wards.",
+      "refs": [
+        22
       ]
     },
     {
       "id": "bn-desolation-omen",
-      "name": "Blood Magic in the Desolation",
-      "t": 410,
+      "name": "Drem finds the bodies",
+      "t": 411,
       "segment": "blood-bone",
-      "date": "130 Post-Wrath",
+      "date": "The Desolation",
       "era": "blood-bone",
       "track": "second-gen",
       "kind": "discovery",
@@ -848,56 +1491,144 @@
       "books": [
         "A Time of Dread"
       ],
-      "note": "Finding flayed corpses carved with demonic runes near Gramm's Hold, young Drem warns the Order just as Fritha's warband strikes Starstone Lake."
+      "certainty": "canonical",
+      "locator": "A Time of Dread · The trappers’ discovery",
+      "note": "Drem and his father Olin find evidence of killings in the forest that cannot be explained by the predators they know.",
+      "refs": [
+        14,
+        22
+      ]
+    },
+    {
+      "id": "bn-olin",
+      "name": "Olin’s sword vanishes",
+      "t": 416,
+      "segment": "blood-bone",
+      "date": "The hunt",
+      "era": "blood-bone",
+      "track": "second-gen",
+      "kind": "death",
+      "major": false,
+      "books": [
+        "A Time of Dread"
+      ],
+      "certainty": "canonical",
+      "locator": "A Time of Dread · After the bear attack",
+      "note": "Olin dies and the sword he made disappears. Drem doubts that the white bear caused his father’s wounds.",
+      "refs": [
+        22
+      ]
+    },
+    {
+      "id": "bn-hand",
+      "name": "Asroth loses a hand",
+      "t": 420,
+      "segment": "blood-bone",
+      "date": "First attack on the iron prison",
+      "era": "blood-bone",
+      "track": "black-sun",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "A Time of Dread"
+      ],
+      "certainty": "inferred",
+      "locator": "A Time of Dread · The Great Hall",
+      "note": "The intruders sever Asroth’s hand and escape with it. His body remains trapped at Drassil.",
+      "refs": [
+        22
+      ]
     },
     {
       "id": "bn-riv-drassil",
-      "name": "Riv's Secret at Drassil",
-      "t": 422,
+      "name": "Riv discovers her wings",
+      "t": 426,
       "segment": "blood-bone",
-      "date": "130 Post-Wrath",
+      "date": "After fleeing Drassil",
       "era": "blood-bone",
       "track": "ben-elim",
       "kind": "revelation",
+      "major": false,
       "books": [
         "A Time of Dread"
       ],
-      "note": "Expelled from Drassil's elite guard, fierce young Riv learns she carries ancient nephilim blood linking her to both Ben-Elim and human destiny."
+      "certainty": "canonical",
+      "locator": "A Time of Dread · The hut in Forn",
+      "note": "Riv wakes with wings. Fia explains the forbidden parentage that puts her at odds with the Ben-Elim.",
+      "refs": [
+        22,
+        23
+      ]
     },
     {
-      "id": "bn-bleda-hostage",
-      "name": "Bleda & Fritha in Arcona",
-      "t": 432,
+      "id": "bn-starstone",
+      "name": "Gulla returns",
+      "t": 431,
       "segment": "blood-bone",
-      "date": "Spr 130 Post-Wrath",
+      "date": "At Starstone Lake",
       "era": "blood-bone",
       "track": "second-gen",
-      "kind": "divergence",
+      "kind": "revelation",
+      "major": false,
       "books": [
         "A Time of Dread"
       ],
-      "note": "Taken to Drassil as political surety for the Sirak horsemen, young Bleda witnesses Ben-Elim arrogance firsthand while demon-allied Jin ambushes the Order."
+      "certainty": "canonical",
+      "locator": "A Time of Dread · Fritha’s ritual",
+      "note": "Drem witnesses the creation of a Revenant. Sig’s companions must carry the warning to the Order.",
+      "refs": [
+        22,
+        23
+      ]
     },
     {
       "id": "bn-forn-gathering",
-      "name": "Refuge in Forn Forest",
-      "t": 441,
+      "name": "Fia’s refuge attacked",
+      "t": 437,
       "segment": "blood-bone",
-      "date": "Spr 130 Post-Wrath",
+      "date": "After Starstone Lake",
       "era": "blood-bone",
       "track": "ben-elim",
       "kind": "convergence",
+      "major": false,
       "books": [
         "A Time of Blood"
       ],
-      "note": "After Olin's sacrifice amid demonic snows, wounded Drem reaches Forn Forest's secret sanctuaries, linking up with legendary veteran giantess Sig and Cullen."
+      "certainty": "inferred",
+      "locator": "A Time of Blood · The flight through Forn",
+      "note": "Riv and Bleda face the Ben-Elim hunting them. The split within the angelic ranks turns into open fighting.",
+      "refs": [
+        21,
+        23
+      ]
+    },
+    {
+      "id": "bn-order",
+      "name": "Drem joins the Order",
+      "t": 444,
+      "segment": "blood-bone",
+      "date": "After the Bonefells",
+      "era": "blood-bone",
+      "track": "second-gen",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "A Time of Blood"
+      ],
+      "certainty": "canonical",
+      "locator": "A Time of Blood · Dun Seren",
+      "note": "Drem reaches Dun Seren with Cullen and Keld. His aunt Byrne offers him a place among the defenders.",
+      "refs": [
+        21,
+        23
+      ]
     },
     {
       "id": "bn-starstone-siege",
-      "name": "Siege of Starstone Lake",
-      "t": 448,
+      "name": "The ambush",
+      "t": 451,
       "segment": "blood-bone",
-      "date": "Mid 130 Post-Wrath",
+      "date": "The Order’s counterattack",
       "era": "blood-bone",
       "track": "second-gen",
       "kind": "battle",
@@ -905,14 +1636,19 @@
       "books": [
         "A Time of Blood"
       ],
-      "note": "Kadoshim armies storm Starstone and shatter Ben-Elim complacency; aged giantess Sig unites with Drem, Riv, and Bleda inside Forn Forest."
+      "certainty": "inferred",
+      "locator": "A Time of Blood · The charge against Fritha",
+      "note": "The attack on Fritha’s warband runs into hidden pits. Drem fights Ulf as the Order struggles against the Revenants.",
+      "refs": [
+        21
+      ]
     },
     {
       "id": "bn-veil-torn",
-      "name": "Asroth's Host Returns",
-      "t": 464,
+      "name": "Asroth breaks free",
+      "t": 461,
       "segment": "blood-bone",
-      "date": "Late 130 Post-Wrath",
+      "date": "Second attack on the prison",
       "era": "blood-bone",
       "track": "black-sun",
       "kind": "apocalypse",
@@ -920,142 +1656,309 @@
       "books": [
         "A Time of Blood"
       ],
-      "note": "Using stolen relics and blood sacrifice, Fritha rips open the prison keeping Asroth's generals bound, plunging Arcona and Drassil into existential war."
+      "certainty": "canonical",
+      "locator": "A Time of Blood · The fall of Drassil",
+      "note": "Riv returns as the defenders are deceived at the gate. Fritha and Gulla reach the iron prison and release Asroth.",
+      "refs": [
+        21,
+        24
+      ]
     },
     {
       "id": "bn-courage-arcona",
-      "name": "Defense of Arcona & Forn",
-      "t": 475,
+      "name": "Riv’s council in Forn",
+      "t": 468,
       "segment": "blood-bone",
-      "date": "131 Post-Wrath",
+      "date": "After Drassil",
       "era": "blood-bone",
-      "track": "second-gen",
+      "track": "ben-elim",
       "kind": "convergence",
+      "major": false,
       "books": [
         "A Time of Courage"
       ],
-      "note": "Overcoming a century of bitter distrust, Drem, Riv, Bleda, Meical, and Sig assemble the remnants of the Banished Lands for a desperate counteroffensive."
+      "certainty": "canonical",
+      "locator": "A Time of Courage · The western flight",
+      "note": "Riv and the surviving Ben-Elim plan to join the Order, whose defenders are already under siege.",
+      "refs": [
+        24,
+        12
+      ]
     },
     {
       "id": "bn-dun-seren-fall",
-      "name": "Clash at Dun Seren",
-      "t": 484,
+      "name": "Dun Seren under siege",
+      "t": 474,
       "segment": "blood-bone",
-      "date": "131 Post-Wrath",
-      "era": "blood-bone",
-      "track": "black-sun",
-      "kind": "battle",
-      "books": [
-        "A Time of Courage"
-      ],
-      "note": "Kadoshim armies overwhelm fortified border holds as Riv embraces her winged power and Bleda rides the Sirak cavalry toward the decisive confrontation."
-    },
-    {
-      "id": "bn-second-drassil",
-      "name": "Final War & Asroth's Doom",
-      "t": 493,
-      "segment": "blood-bone",
-      "date": "131 Post-Wrath",
+      "date": "During the council",
       "era": "blood-bone",
       "track": "second-gen",
       "kind": "battle",
+      "major": false,
+      "books": [
+        "A Time of Courage"
+      ],
+      "certainty": "inferred",
+      "locator": "A Time of Courage · The Order’s defense",
+      "note": "Drem and his comrades resist the demon host. Dun Seren survives to receive the victors after the war.",
+      "refs": [
+        24,
+        25
+      ]
+    },
+    {
+      "id": "bn-ripa",
+      "name": "The retreat from Ripa",
+      "t": 481,
+      "segment": "blood-bone",
+      "date": "Before the final battle",
+      "era": "blood-bone",
+      "track": "second-gen",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "A Time of Courage"
+      ],
+      "certainty": "canonical",
+      "locator": "A Time of Courage · The river crossing",
+      "note": "The defense gives way before Asroth. Survivors fall back across the river and join forces with Byrne’s Order.",
+      "refs": [
+        25
+      ]
+    },
+    {
+      "id": "bn-second-drassil",
+      "name": "Asroth falls",
+      "t": 487,
+      "segment": "blood-bone",
+      "date": "The final battle",
+      "era": "blood-bone",
+      "track": "second-gen",
+      "kind": "death",
       "major": true,
       "books": [
         "A Time of Courage"
       ],
-      "note": "In a brutal final reckoning echoing Corban's stand 130 years earlier, Riv and Drem shatter Fritha and Asroth's champions, freeing the Banished Lands from angelic and demonic rule alike."
+      "certainty": "canonical",
+      "locator": "A Time of Courage · The field at Balara",
+      "note": "Byrne binds Asroth. Riv and Cullen wound him, Drem strikes with the starstone sword and Balur delivers the finishing blow.",
+      "refs": [
+        25
+      ]
+    },
+    {
+      "id": "bn-bleda",
+      "name": "Kol kills Bleda",
+      "t": 491,
+      "segment": "blood-bone",
+      "date": "After Asroth falls",
+      "era": "blood-bone",
+      "track": "second-gen",
+      "kind": "death",
+      "major": false,
+      "books": [
+        "A Time of Courage"
+      ],
+      "certainty": "canonical",
+      "locator": "A Time of Courage · The last clash with Jin",
+      "note": "Bleda kills Jin but Kol attacks him while he tends the wounded. The surviving Sirak exact judgment on Kol.",
+      "refs": [
+        25,
+        26
+      ]
+    },
+    {
+      "id": "bn-door",
+      "name": "The doorway closes",
+      "t": 496,
+      "segment": "blood-bone",
+      "date": "Months later",
+      "era": "blood-bone",
+      "track": "ben-elim",
+      "kind": "convergence",
+      "major": false,
+      "books": [
+        "A Time of Courage"
+      ],
+      "certainty": "canonical",
+      "locator": "A Time of Courage · Dun Seren",
+      "note": "Byrne opens a way back to the Otherworld. Meical leads the willing through before Byrne expels the remaining Ben-Elim and Kadoshim.",
+      "refs": [
+        25
+      ]
     }
   ],
   "links": [
     {
       "from": "bn-schism",
-      "to": "bn-nathair-falls",
+      "to": "bn-gateway",
+      "kind": "foreshadow",
+      "certainty": "inferred",
+      "label": "The two hosts",
+      "shortLabel": "The two hosts",
+      "books": [
+        "Malice",
+        "Wrath"
+      ],
+      "note": "The beings divided by the ancient conflict enter through the same opening.",
+      "locator": "Malice · The Writings of Halvor ↔ Wrath · Opening the cauldron",
+      "refs": [
+        6,
+        19
+      ]
+    },
+    {
+      "from": "bn-evnis-oath",
+      "to": "bn-dun-carreg",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Asroth's Vessel",
-      "shortLabel": "Asroth's Vessel",
+      "label": "Betrayal",
+      "shortLabel": "Betrayal",
+      "books": [
+        "Malice"
+      ],
+      "note": "The alliance made in the prologue is exposed at Dun Carreg.",
+      "refs": [
+        11
+      ],
+      "locator": "Malice · The opened gates"
+    },
+    {
+      "from": "bn-nathair-crown",
+      "to": "bn-nathair-falls",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "label": "False calling",
+      "shortLabel": "False calling",
       "books": [
         "Malice",
         "Ruin"
       ],
-      "note": "Banished in the primordial schism, Asroth manipulates Nathair through Calidus to re-enter the mortal realm."
+      "note": "Nathair learns which side Calidus serves.",
+      "refs": [
+        11,
+        15,
+        17
+      ],
+      "locator": "Ruin · The truth about Calidus"
     },
     {
       "from": "bn-treasures",
       "to": "bn-drassil-final",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Seven Relics",
-      "shortLabel": "Seven Relics",
-      "books": [
-        "Backstory / Prologue",
-        "Wrath"
-      ],
-      "note": "Control of the Seven Treasures determines who can tear open or seal the Otherworld veil at Drassil."
-    },
-    {
-      "from": "bn-dun-carreg",
-      "to": "bn-valour-murias",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Exile Forges Hero",
-      "shortLabel": "Exile Forges Hero",
+      "label": "Unmaking",
+      "shortLabel": "Unmaking",
       "books": [
         "Malice",
-        "Valour"
+        "Wrath"
       ],
-      "note": "The fall of Dun Carreg forces young Corban across the Banished Lands, transforming him into the Bright Star."
+      "note": "The gathered Treasures provide the metal that seals the opponents.",
+      "refs": [
+        11,
+        19
+      ],
+      "locator": "Wrath · The battle in the hall"
+    },
+    {
+      "from": "bn-jotun-capture",
+      "to": "bn-storm-return",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Storm survives",
+      "shortLabel": "Storm survives",
+      "books": [
+        "Ruin",
+        "Wrath"
+      ],
+      "note": "The wolven left behind in Ruin returns to save Corban.",
+      "refs": [
+        17,
+        19
+      ],
+      "locator": "Wrath · The bear’s charge"
     },
     {
       "from": "bn-drassil-final",
       "to": "bn-benelim-rule",
       "kind": "time-jump",
       "certainty": "canonical",
-      "label": "130-Year Peace",
-      "shortLabel": "130-Year Peace",
+      "label": "130 years",
+      "shortLabel": "130 years",
       "books": [
         "Wrath",
         "A Time of Dread"
       ],
-      "note": "Victory at Drassil installs the Ben-Elim at the World Tree for 130 years until pride erodes their vigilance."
+      "note": "Gwynne places the later series 130 years after the first.",
+      "refs": [
+        9,
+        13
+      ],
+      "locator": "A Time of Dread · The new order of the Banished Lands"
     },
     {
-      "from": "bn-benelim-rule",
-      "to": "bn-riv-drassil",
+      "from": "bn-hand",
+      "to": "bn-starstone",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Corrupted Guard",
-      "shortLabel": "Corrupted Guard",
+      "label": "Stolen hand",
+      "shortLabel": "Stolen hand",
       "books": [
         "A Time of Dread"
       ],
-      "note": "A century of unchecked Ben-Elim dominance leaves Riv questioning the angelic hierarchy from inside Drassil."
-    },
-    {
-      "from": "bn-desolation-omen",
-      "to": "bn-veil-torn",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Kadoshim Plot",
-      "shortLabel": "Kadoshim Plot",
-      "books": [
-        "A Time of Dread",
-        "A Time of Blood"
+      "note": "Fritha uses the severed hand to bring back Gulla.",
+      "refs": [
+        22
       ],
-      "note": "The blood-magic murders Drem stumbles upon in the Desolation are the opening rites of Fritha's assault on the seal."
+      "locator": "A Time of Dread · Fritha’s ritual"
     },
     {
       "from": "bn-drassil-final",
+      "to": "bn-veil-torn",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "The prison",
+      "shortLabel": "The prison",
+      "books": [
+        "Wrath",
+        "A Time of Blood"
+      ],
+      "note": "Fritha opens the prison created at the end of Wrath.",
+      "refs": [
+        19,
+        21
+      ],
+      "locator": "A Time of Blood · The fall of Drassil"
+    },
+    {
+      "from": "bn-olin",
       "to": "bn-second-drassil",
       "kind": "foreshadow",
       "certainty": "canonical",
-      "label": "Echo of Wrath",
-      "shortLabel": "Echo of Wrath",
+      "label": "Olin’s sword",
+      "shortLabel": "Olin’s sword",
       "books": [
-        "Wrath",
+        "A Time of Dread",
         "A Time of Courage"
       ],
-      "note": "Surviving veterans Sig and Meical carry the lessons of Corban's war 130 years forward into Drem and Riv's final stand."
+      "note": "Drem uses the weapon Olin made against Asroth.",
+      "refs": [
+        22,
+        25
+      ],
+      "locator": "A Time of Courage · The field at Balara"
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "Malice opens with a pact in 1122 and jumps eighteen years to Corban’s youth. The next books use campaign milestones. Gwynne places A Time of Dread 130 years after Wrath.",
+    "uncertainty": "Pan Macmillan describes the gap as one hundred years. This chart follows Gwynne’s own account and his interview. Secondary scene summaries supply relative order within the campaigns, with no exact synchronization of distant fronts.",
+    "refs": [
+      11,
+      12,
+      9,
+      13,
+      14
+    ],
+    "travel": "Read the prophecy first as Halvor records it, then return to it after Meical’s confession. His account changes the meaning of the earlier signs."
+  }
 }

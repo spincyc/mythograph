@@ -19,6 +19,55 @@
     return parts.join(", ");
   }
 
+  // Only unique exact spellings and explicit routeNames bind a route to a card.
+  // Titles, disguises, possessions and look-alikes can be shared by many people.
+  const people = new Map();
+  function indexPeople(items) {
+    people.clear();
+    for (const item of items) {
+      const g = item.geography;
+      if (g?.chart !== "genealogy") continue;
+      // Some diagrams deliberately separate life stages or worlds. Only a
+      // confirmed "same person" edge carries an identity between cards.
+      const accounts = new Map(g.nodes.map((node) => [node.id, new Set([node])]));
+      for (const edge of g.edges || []) {
+        if (edge.kind !== "identity" || edge.certainty !== "canonical") continue;
+        const a = accounts.get(edge.from);
+        for (const n of accounts.get(edge.to)) {
+          a.add(n);
+          accounts.set(n.id, a);
+        }
+      }
+      for (const node of g.nodes) {
+        const account = accounts.get(node.id);
+        const names = [...account].flatMap((n) => [n.name, ...AtlasGenealogy.otherNames(n)]);
+        const person = { item, node, names, account };
+        for (const key of new Set([node.name, ...(node.routeNames || [])])) {
+          people.set(key, people.has(key) ? null : person);
+        }
+      }
+    }
+  }
+
+  function traveler(r) {
+    return !r.members && people.get(r.name);
+  }
+
+  function appearances(name, person) {
+    const results = [];
+    for (const mapItem of MR.shelfItems.length ? MR.shelfItems : [MR.data]) {
+      if (["timeline", "genealogy"].includes(mapItem.geography?.chart)) continue;
+      mapItem.books.forEach((book, bookIdx) => {
+        for (const r of book.routes) {
+          if (person ? traveler(r)?.account === person.account : r.name === name) {
+            results.push({ mapItem, book, bookIdx, name: r.name });
+          }
+        }
+      });
+    }
+    return results;
+  }
+
   function buildMergedCatalog(booksList) {
     if (!booksList.length) return null;
     const ordered = [...new Set(booksList)].sort((a, b) => {
@@ -39,14 +88,19 @@
       const bookIdx = MR.cycles.indexOf(b);
       const bookNum = b.unit === "overview" ? "All" : parts.indexOf(b) + 1;
       for (const r of b.routes) {
-        if (!byName.has(r.name)) byName.set(r.name, []);
-        byName.get(r.name).push({ book: b, bookIdx, bookNum, route: r });
+        const key = traveler(r)?.account || r.name;
+        if (!byName.has(key)) byName.set(key, []);
+        byName.get(key).push({ book: b, bookIdx, bookNum, route: r });
       }
     }
 
     const mergedRoutes = [];
-    for (const [name, apps] of byName) {
+    const mergedName = (apps) => apps[0].route.name;
+    for (const apps of byName.values()) {
+      // Use the first local spelling on the map. Each segment keeps its source name.
+      const name = mergedName(apps);
       const stops = [];
+      const stopNames = [];
       const stopBooks = [];
       const segments = [];
       const memberSet = new Set();
@@ -55,7 +109,10 @@
       for (const { book: b, bookIdx, bookNum, route: r } of apps) {
         if (Array.isArray(r.members)) {
           hasMembers = true;
-          for (const m of r.members) memberSet.add(m);
+          for (const m of r.members) {
+            const group = byName.get(people.get(m)?.account);
+            memberSet.add(group ? mergedName(group) : m);
+          }
         }
         const stopEntries = [];
         for (let si = 0; si < r.stops.length; si++) {
@@ -66,10 +123,13 @@
             const gIdx = stops.length;
             stops.push(s);
             stopBooks.push(b);
+            stopNames.push(r.name);
             stopEntries.push({ name: s, globalIdx: gIdx, continued: false });
           }
         }
         segments.push({
+          name: r.name,
+          aliases: r.aliases,
           book: b,
           bookIdx,
           bookNum,
@@ -95,6 +155,9 @@
         _bookNums: apps.map((a) => a.bookNum),
         _segments: segments,
         _stopBooks: stopBooks,
+        _stopNames: stopNames,
+        _names: [...new Set(apps.flatMap(({ route }) =>
+          [route.name, ...(route.aliases || []), ...(traveler(route)?.names || [])]))],
         _isMultiBook: apps.length > 1,
       });
     }
@@ -215,7 +278,7 @@
       .filter((r) => {
         if (MR.kind === "people" && r.members) return false;
         if (MR.kind === "groups" && !r.members) return false;
-        if (q && !fold(r.name).includes(q)) return false;
+        if (q && !r._names.some((n) => fold(n).includes(q))) return false;
         return true;
       })
       .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
@@ -227,7 +290,8 @@
         .map((r) => {
           const isAdded = activeNames.has(r.name);
           const isGroup = Array.isArray(r.members);
-          const meta = r.stops.length === 1 ? "1 pin" : r.stops.length + " stops";
+          const alias = q && !fold(r.name).includes(q) && r._names.find((n) => fold(n).includes(q));
+          const meta = (alias ? esc(alias) + " · " : "") + (r.stops.length === 1 ? "1 pin" : r.stops.length + " stops");
           const volBadge = MR.mergedCatalog.isMulti
             ? r._books.length > 1
               ? `<span class="roster-vols">${r._books.length} ${selectionLabel().toLowerCase()}</span>`
@@ -318,10 +382,11 @@
         MR.rosterQuery = "";
         if ($("rosterFilter")) $("rosterFilter").value = "";
       }
-      const lookup = (name) => MR.mergedCatalog.routes.find((r) => r.name === name);
-      const kept = [...new Set(keepNames)].map(lookup).filter(Boolean).slice(0, MR.MAX_ROUTES);
+      const lookup = (name) => MR.mergedCatalog.routes.find((r) =>
+        r.name === name || (people.get(name) && traveler(r)?.account === people.get(name).account));
+      const kept = [...new Set(keepNames.map(lookup).filter(Boolean))].slice(0, MR.MAX_ROUTES);
       MR.routes = (kept.length ? kept : [MR.mergedCatalog.routes[0]]).map((r) => ({ ...r }));
-      const nextActiveIdx = MR.routes.findIndex((r) => r.name === prevActiveName);
+      const nextActiveIdx = MR.routes.findIndex((r) => r.name === lookup(prevActiveName)?.name);
       MR.activeRoute = nextActiveIdx >= 0 ? nextActiveIdx : 0;
     } else {
       MR.kind = "all";
@@ -359,18 +424,12 @@
       $("follow").hidden = true;
       return;
     }
-    const allMatches = [];
-    const mapsToScan = MR.shelfItems.length ? MR.shelfItems : [MR.data];
-    for (const w of mapsToScan) {
-      (w.books || []).forEach((b, bIdx) => {
-        if (b.routes.some((r) => r.name === primary.name)) {
-          allMatches.push({ mapItem: w, book: b, bookIdx: bIdx });
-        }
-      });
-    }
-    $("follow").hidden = allMatches.length < 2;
+    const person = traveler(primary);
+    const allMatches = appearances(primary.name, person);
+    const about = person ? `<button type="button" data-person="${esc(primary.name)}">Identity &amp; kin · ${esc(person.node.name)} ↗</button>` : "";
+    $("follow").hidden = !about && allMatches.length < 2;
     if (allMatches.length < 2) {
-      $("follow").innerHTML = "";
+      $("follow").innerHTML = about;
       return;
     }
     const groups = new Map();
@@ -392,11 +451,11 @@
       body += list
         .map(
           (m) =>
-            `<button type="button" data-map-id="${esc(m.mapItem.id)}" data-book-idx="${m.bookIdx}" aria-pressed="${m.mapItem.id === MR.data.id && selSet.has(m.book)}">${esc(m.book.title)}</button>`,
+            `<button type="button" data-map-id="${esc(m.mapItem.id)}" data-book-idx="${m.bookIdx}" aria-pressed="${m.mapItem.id === MR.data.id && selSet.has(m.book)}">${esc(m.book.title)}${m.name !== primary.name ? " · " + esc(m.name) : ""}</button>`,
         )
         .join("");
     }
-    $("follow").innerHTML = `<details><summary>Follow ${esc(primary.name)} across ${allMatches.length} appearances</summary>${body}</details>`;
+    $("follow").innerHTML = about + `<details><summary>Follow ${esc(primary.name)} across ${allMatches.length} appearances</summary>${body}</details>`;
   }
 
   function refresh() {
@@ -441,9 +500,8 @@
           body.push(`<p>Also visits events indexed elsewhere on this sheet · ${esc(other.map((e) => e.name).join(" · "))}</p>`);
         }
         for (const stop of stops) {
-          if (stop.refs?.length) {
-            const urls = stop.refs.map((idx) => link(g.sources[idx], idx)).join("");
-            body.push(`<h4>${esc(stop.name)}</h4>${urls}`);
+          if (stop.locator || stop.refs?.length) {
+            body.push(`<h4>${esc(stop.name)}</h4>${claimLinks(stop)}`);
           }
         }
       }
@@ -493,9 +551,10 @@
               return `<div class="book-seg">
                 <div class="book-seg-head">
                   <span class="book-seg-num">${seg.bookNum}</span>
-                  <h4>${esc(seg.book.title)}</h4>
+                  <h4>${esc(seg.book.title)}${seg.name === r.name ? "" : " · " + esc(seg.name)}</h4>
                   ${seg.time ? `<span class="book-seg-time">${esc(seg.time)}</span>` : ""}
                 </div>
+                ${seg.aliases ? `<p class="muted-meta">Also known as ${esc(seg.aliases.join(", "))}</p>` : ""}
                 ${seg.note ? `<p>${esc(seg.note)}</p>` : ""}
                 <div class="stops">${segStops}</div>
                 ${coverage(seg)}
@@ -526,6 +585,7 @@
         return `<article class="entry" style="--route:${esc(col)}">
           <div class="entry-head"><span class="line"></span><h3>${esc(r.name)}</h3>${isGroup && !r.members.length ? '<span class="roster-badge">group</span>' : ""}</div>
           ${singleBookTag}
+          ${seg?.aliases ? `<p class="muted-meta">Also known as ${esc(seg.aliases.join(", "))}</p>` : ""}
           ${membersHtml}
           ${r.time ? `<p class="time-note">${esc(r.time)}</p>` : ""}
           ${r.note ? `<p>${esc(r.note)}</p>` : ""}
@@ -671,38 +731,107 @@
     const input = $("indexFilter");
     input.oninput = null;
     input.value = "";
+    const modes = $("indexModes");
+    modes.replaceChildren();
+    modes.hidden = true;
+    $("indexGuide").open = false;
+    const guide = timeline && g.chronology;
+    $("indexGuide").hidden = $("sheetChronology").hidden = !guide;
+    const explanation = guide ? [
+      `<h4>${esc(g.calendar || "Chronology")}</h4><p>${esc(guide.basis)}</p>`,
+      guide.travel ? `<h4>Following the jumps</h4><p>${esc(guide.travel)}</p>` : "",
+      `<h4>Where the order is uncertain</h4><p>${esc(guide.uncertainty)}</p>`,
+      claimLinks(guide, "Chronology sources"),
+    ].join("") : "";
+    $("indexChronology").innerHTML = $("sheetChronology").innerHTML = explanation;
     if (index.hidden) return;
 
     $("indexTitle").textContent = (timeline ? "Event index" : "People & entities") + " · " + entries.length;
-    const rows = entries.map((entry) => {
-      const meta = [entry.date || entry.dates, entry.era, entry.epithet].filter(Boolean).join(" · ");
-      const text = fold([entry.name, meta, ...(entry.aliases || [])].join(" "));
-      const attr = timeline ? "data-diag-event" : "data-diag-node";
-      const html = `<button type="button" ${attr}="${esc(entry.id)}">${esc(entry.name)}${meta ? "<small>" + esc(meta) + "</small>" : ""}</button>`;
-      return { text, html };
+    input.placeholder = timeline ? "Find an event, date or passage…" : "Find a name, alias or date…";
+    const narrative = g.warp?.mode === "narrative";
+    const byId = new Map(entries.map((e) => [e.id, e]));
+    const displayRow = (attr, name, meta, extra) => ({
+      text: fold([name, meta, ...extra].join(" ")),
+      html: `<button type="button" ${attr}>${esc(name)}${meta ? "<small>" + esc(meta) + "</small>" : ""}</button>`,
     });
+    const events = entries.map((entry) => {
+      const meta = [entry.date || entry.dates, entry.locator || entry.epithet, confidence(entry)].filter(Boolean).join(" · ");
+      const attr = timeline ? "data-diag-event" : "data-diag-node";
+      return {
+        entry,
+        ...displayRow(`${attr}="${esc(entry.id)}"`, entry.name, meta, [
+          ...(timeline ? entry.books || [] : AtlasGenealogy.otherNames(entry)), entry.era, entry.note, entry.altDate,
+        ]),
+      };
+    });
+    // Use the projected reading and story axes. A dual-clock sheet does not
+    // establish a single chronology across its two frames of reference.
+    if (narrative) events.sort((a, b) => b.entry.at[1] - a.entry.at[1]);
+    const views = [[narrative ? "Story order" : "Events", events]];
+    if (narrative) views.push(["Reading order", [...events].sort((a, b) => a.entry.at[0] - b.entry.at[0])]);
+    if (timeline && g.links?.length) {
+      const links = g.links.map((l, i) => {
+        const from = byId.get(l.from);
+        const to = byId.get(l.to);
+        const label = [from.name, to.name].join(" → ");
+        const meta = [linkLabel(l), l.label, confidence(l)].filter(Boolean).join(" · ");
+        return displayRow(`data-diag-link="${i}"`, label, meta,
+          [from.date, to.date, l.kind, l.locator, l.method, l.note]);
+      });
+      views.push(["Links", links]);
+    }
+    let rows = events;
     function filterIndex() {
       const q = fold(input.value);
       const list = $("indexItems");
       list.innerHTML = rows.filter((r) => r.text.includes(q)).map((r) => r.html).join("") ||
-        '<div class="roster-empty">No matches on this sheet.</div>';
+        '<div class="roster-empty">No matches in this list.</div>';
       list.scrollTop = 0;
+    }
+    if (views.length > 1) {
+      modes.hidden = false;
+      for (const [label, list] of views) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = label;
+        btn.setAttribute("aria-pressed", String(rows === list));
+        btn.onclick = () => {
+          rows = list;
+          for (const b of modes.children) b.setAttribute("aria-pressed", String(b === btn));
+          filterIndex();
+        };
+        modes.append(btn);
+      }
     }
     input.oninput = filterIndex;
     filterIndex();
   }
 
+  function confidence(item) {
+    return item.certainty && item.certainty !== "canonical" ? item.certainty : "";
+  }
+
+  function linkLabel(item) {
+    return (typeof AtlasTimeline !== "undefined" && AtlasTimeline.LINK_META[item.kind]?.label) || item.kind;
+  }
+
   function focusIndexItem(e) {
-    const btn = e.target.closest("[data-diag-node], [data-diag-event]");
+    const btn = e.target.closest("[data-diag-node], [data-diag-event], [data-diag-link]");
     if (!btn) return false;
     if ($("indexItems").contains(btn)) indexTrigger = btn;
+    return focusDiagramEntry(btn.dataset);
+  }
+
+  function focusDiagramEntry({ diagNode, diagEvent, diagLink }) {
     const chart = MR.data.geography.chart;
     const geom = MR.map.prepareWorld(MR.data, chart, { maxLod: 0 });
-    const node = geom.nodeById?.get(btn.dataset.diagNode);
-    const event = geom.eventById?.get(btn.dataset.diagEvent);
-    if (!node && !event) return false;
-    const hit = node ? { kind: "gnode", node, geom } : { kind: "tevent", event, geom };
-    const [a, b] = (node || event).at;
+    const node = geom.nodeById?.get(diagNode);
+    const event = geom.eventById?.get(diagEvent);
+    const relation = geom.links?.find((l) => l._idx === Number(diagLink));
+    if (!node && !event && !relation) return false;
+    const hit = node ? { kind: "gnode", node, geom }
+      : event ? { kind: "tevent", event, geom } : { kind: "tlink", link: relation, geom };
+    const [a, b] = relation ? relation.mid || relation.fromEv.at : (node || event).at;
     const mobile = window.innerWidth <= 720;
     if (mobile) {
       setDrawerCollapsed(true);
@@ -710,17 +839,28 @@
     MR.selectedDiagHit = hit;
     const width = Math.min(420, Math.max(185, (MR.viewW - MR.drawerInsetLeft()) / 1.85));
     const height = width * 2 / 3;
-    MR.fit(MR.clampBoxToWorldAndPanel([a - width / 2, b - height / 2, width, height], [a, b]), false);
+    const box = relation ? linkExtent(relation) : [a - width / 2, b - height / 2, width, height];
+    MR.fit(MR.clampBoxToWorldAndPanel(box, [a, b]), false);
     MR.drawHover?.();
     openDiagramCallout(hit);
     $("hideVisit").focus({ preventScroll: true });
     return true;
   }
 
-  function claimLinks(entry) {
+  function linkExtent(relation) {
+    const points = [relation.fromEv.at, relation.toEv.at, ...(relation.pts || [])];
+    const xs = points.map((pt) => pt[0]);
+    const ys = points.map((pt) => pt[1]);
+    const x = Math.min(...xs) - 96;
+    const y = Math.min(...ys) - 64;
+    return [x, y, Math.max(...xs) + 96 - x, Math.max(...ys) + 64 - y];
+  }
+
+  function claimLinks(entry, heading = "Sources for this entry") {
     const sources = MR.data.geography.sources || [];
     const links = (entry.refs || []).map((i) => link(sources[i], i)).join("");
-    return links ? '<div class="claim-links"><strong>Sources for this entry</strong>' + links + "</div>" : "";
+    const locator = entry.locator ? `<p class="diag-locator">${esc(entry.locator)}</p>` : "";
+    return locator + (links ? `<div class="claim-links"><strong>${esc(heading)}</strong>${links}</div>` : "");
   }
 
   function openDiagramCallout(hit) {
@@ -744,10 +884,29 @@
       if (badges.length) items.push(`<div class="diag-meta">${badges.join("")}</div>`);
       const sub = [n.dates, n.epithet, n.era].filter(Boolean).join(" · ");
       if (sub) items.push(`<div class="diag-meta">${esc(sub)}</div>`);
-      if (n.aliases?.length) items.push(`<div class="diag-meta">Also known as: ${esc(n.aliases.join(", "))}</div>`);
+      const other = (n.aliases || []).filter((a) => !n.forms?.some((f) => f.name === a));
+      if (other.length) items.push(`<div class="diag-meta">Other names · ${esc(other.join(", "))}</div>`);
       if (n.note) items.push(`<p class="diag-note">${esc(n.note)}</p>`);
 
+      if (n.forms?.length) {
+        items.push('<div class="diag-rel-head">Names &amp; changes</div>');
+        for (const form of n.forms) {
+          const what = [form.kind, confidence(form)].filter(Boolean).join(" · ");
+          const refs = form.refs?.length ? claimLinks(form, "Evidence") : "";
+          items.push(`<div class="name-form"><b>${esc(form.name)}</b> · ${esc(what)}<p>${esc(form.context)}</p>${refs}</div>`);
+        }
+      }
       items.push(claimLinks(n));
+      const person = people.get(n.name);
+      if (person?.node.id === n.id) {
+        const matches = appearances(n.name, person);
+        if (matches.length) {
+          items.push('<div class="diag-rel-head">Follow on the maps</div>');
+          for (const m of matches) {
+            items.push(`<button type="button" data-map-id="${esc(m.mapItem.id)}" data-book-idx="${m.bookIdx}" data-traveler="${esc(m.name)}"><span class="vdot"></span><span>${esc(m.name)} · ${esc(m.book.title)} · ${esc(MR.shortMapLabel(m.mapItem))}</span></button>`);
+          }
+        }
+      }
       const adj = geom?.adjById?.get(n.id);
       if (adj) {
         const relBtns = [];
@@ -843,9 +1002,9 @@
           const out = l.from === ev.id;
           const other = out ? l.toEv : l.fromEv;
           const dir = out ? "→" : "←";
-          const lbl = [l.kind, l.label, l.method].filter(Boolean).join(" · ");
+          const lbl = [linkLabel(l), l.label, l.method, confidence(l)].filter(Boolean).join(" · ");
           const col = typeof AtlasTimeline !== "undefined" ? AtlasTimeline.linkColor(c, l.kind) : c.trim;
-          return `<button type="button" data-diag-event="${esc(other.id)}" style="--route:${esc(col)}"><span class="vdot"></span><span>${esc(dir)} ${esc(other.name)} (${esc(lbl)})</span></button>`;
+          return `<button type="button" data-diag-link="${l._idx}" style="--route:${esc(col)}"><span class="vdot"></span><span>${esc(dir)} ${esc(other.name)} · ${esc(lbl)}</span></button>`;
         });
         items.push(`<div class="diag-rel-head">Temporal & Causal Links (${relBtns.length})</div>` + relBtns.join(""));
       }
@@ -861,9 +1020,10 @@
       if (l.note) items.push(`<p class="diag-note">${esc(l.note)}</p>`);
       const col = typeof AtlasTimeline !== "undefined" ? AtlasTimeline.linkColor(c, l.kind) : c.trim;
       const ends = [];
-      if (l.fromEv) ends.push(`<button type="button" data-diag-event="${esc(l.fromEv.id)}" style="--route:${esc(col)}"><span class="vdot"></span><span>From: ${esc(l.fromEv.name)}</span></button>`);
-      if (l.toEv && l.toEv.id !== l.fromEv?.id) ends.push(`<button type="button" data-diag-event="${esc(l.toEv.id)}" style="--route:${esc(col)}"><span class="vdot"></span><span>To: ${esc(l.toEv.name)}</span></button>`);
+      if (l.fromEv) ends.push(`<button type="button" data-diag-event="${esc(l.fromEv.id)}" style="--route:${esc(col)}"><span class="vdot"></span><span>From ${esc([l.fromEv.name, l.fromEv.date].filter(Boolean).join(" · "))}</span></button>`);
+      if (l.toEv && l.toEv.id !== l.fromEv?.id) ends.push(`<button type="button" data-diag-event="${esc(l.toEv.id)}" style="--route:${esc(col)}"><span class="vdot"></span><span>To ${esc([l.toEv.name, l.toEv.date].filter(Boolean).join(" · "))}</span></button>`);
       if (ends.length) items.push(`<div class="diag-rel-head">Linked Events</div>` + ends.join(""));
+      items.push(claimLinks(l));
     } else if (hit.kind === "tspan") {
       const s = hit.span;
       title = s.label;
@@ -885,6 +1045,7 @@
     $("visitName").textContent = title;
     $("visits").innerHTML = items.join("") || "<p class='muted-meta'>No additional notes.</p>";
     el.hidden = false;
+    $("visits").scrollTop = 0;
     const sx = MR.x + pt[0] * MR.scale;
     const sy = MR.y + pt[1] * MR.scale;
     const cw = el.offsetWidth || 280;
@@ -1068,6 +1229,12 @@
     };
 
     $("follow").onclick = (e) => {
+      const person = people.get(e.target.closest("[data-person]")?.dataset.person);
+      if (person) {
+        MR.selectMap(person.item);
+        focusDiagramEntry({ diagNode: person.node.id });
+        return;
+      }
       const btn = e.target.closest("button[data-book-idx]");
       if (!btn) return;
       const mapId = btn.dataset.mapId;
@@ -1163,6 +1330,16 @@
       }
     };
     $("visits").onclick = (e) => {
+      const dest = e.target.closest("[data-traveler]")?.dataset;
+      if (dest) {
+        const target = MR.shelfItems.find((w) => w.id === dest.mapId);
+        const b = target.books[Number(dest.bookIdx)];
+        MR.previousName = dest.traveler;
+        MR.selectMap(target, b.series, b.title);
+        $("callout").hidden = true;
+        ($("drawerToggle").offsetParent ? $("drawerToggle") : $("drawerClose")).focus({ preventScroll: true });
+        return;
+      }
       if (focusIndexItem(e)) return;
       const btn = e.target.closest("[data-route]");
       if (!btn) return;
@@ -1225,6 +1402,7 @@
     };
   }
 
+  MR.indexPeople = indexPeople;
   MR.buildMergedCatalog = buildMergedCatalog;
   MR.renderBooks = renderBooks;
   MR.renderRoster = renderRoster;
@@ -1240,6 +1418,7 @@
   MR.stopPlayback = stopPlayback;
   MR.openCallout = openCallout;
   MR.renderDiagramIndex = renderDiagramIndex;
+  MR.focusDiagramEntry = focusDiagramEntry;
   MR.openDiagramCallout = openDiagramCallout;
   MR.bindJourneyEvents = bindJourneyEvents;
 })(_MR);

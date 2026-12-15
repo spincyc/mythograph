@@ -397,14 +397,18 @@ var _MR = (() => {
     if (citation) {
       return `<a target="_blank" rel="noopener" href="${esc(url.href)}">${index + 1}. ${esc(citation.type)} · ${esc(url.hostname.replace("www.", ""))}<span>${esc(citation.label)}</span></a>`;
     }
-    let title = url.pathname.split("/").filter(Boolean).pop() || "";
+    const host = url.hostname.replace("www.", "");
+    const secondary = /(?:^|\.)(?:wikipedia\.org|fandom\.com|supersummary\.com|litcharts\.com|westeros\.org|tolkiengateway\.net|redrisingwiki\.com|theplenty\.net|tarvalon\.net|encyclopaedia-wot\.org|malazanexplorer\.com)$/.test(host);
+    const text = /(?:^|\.)wikisource\.org$/.test(host) || host === "gutenberg.org";
+    const kind = secondary ? "secondary · " : text ? "text · " : "";
+    const segments = url.pathname.split("/").filter(Boolean);
+    let title = segments.slice(/^(litcharts|supersummary)\.com$/.test(host) ? -2 : -1).join(" / ");
+    if (url.hash) title += " · " + url.hash.slice(1);
     try {
       title = decodeURIComponent(title);
     } catch {}
-    title = title.replace(/\.html?$/, "").replace(/[-_]+/g, " ").trim();
-    if (title.length > 74) title = title.slice(0, 70) + "…";
-    const host = url.hostname.replace("www.", "");
-    return `<a target="_blank" rel="noopener" href="${esc(url.href)}">${index + 1}. ${esc(host)}${title ? "<span>" + esc(title) + "</span>" : ""}</a>`;
+    title = title.replace(/\.html?\b/g, "").replace(/[-_]+/g, " ").trim();
+    return `<a target="_blank" rel="noopener" href="${esc(url.href)}">${index + 1}. ${kind}${esc(host)}${title ? "<span>" + esc(title) + "</span>" : ""}</a>`;
   };
 
   MR.hydrateWorld = function hydrateWorld(item) {

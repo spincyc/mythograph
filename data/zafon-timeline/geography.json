@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "20th-Century Spanish Gregorian Calendar",
+  "calendar": "Barcelona and Madrid · accounts across four novels",
   "sources": [
     "https://en.wikipedia.org/wiki/The_Cemetery_of_Forgotten_Books",
     "https://en.wikipedia.org/wiki/The_Shadow_of_the_Wind",
@@ -14,9 +14,41 @@
     "https://en.wikipedia.org/wiki/The_Labyrinth_of_the_Spirits",
     "https://en.wikipedia.org/wiki/Montju%C3%AFc_Castle",
     "https://www.publishersweekly.com/978-0-06-266869-1",
-    "https://mnlab.uv.es/busquedanovelas/novela_pdf.php?id=303#page=1"
+    "https://mnlab.uv.es/busquedanovelas/novela_pdf.php?id=303#page=1",
+    "https://www.litcharts.com/lit/the-shadow-of-the-wind/summary",
+    "https://www.supersummary.com/the-angels-game/summary/",
+    "https://www.supersummary.com/the-prisoner-of-heaven-carlos-ruiz-zafon/summary/",
+    "https://www.supersummary.com/the-angels-game/part-3-chapter-15-epilogue/",
+    "https://fr.wikipedia.org/wiki/Le_Labyrinthe_des_esprits",
+    "https://analistadelibros.com/el-laberinto-de-los-espiritus-de-carlos/comment-page-1/",
+    "https://enresumen.com/libro/la-sombra-del-viento/",
+    "https://www.litcharts.com/lit/the-shadow-of-the-wind/characters/julian-carax",
+    "https://www.litcharts.com/lit/the-shadow-of-the-wind/characters/ricardo-aldaya-mr-aldaya",
+    "https://www.litcharts.com/lit/the-shadow-of-the-wind/characters/penelope-aldaya",
+    "https://www.litcharts.com/lit/the-shadow-of-the-wind/characters/jorge-aldaya",
+    "https://www.20minutos.es/noticia/369650/0/ruiz/zafon/personajes/",
+    "https://www.penguinrandomhouse.com/books/158824/the-angels-game-by-carlos-ruiz-zafon/readers-guide/",
+    "https://resumenlibro.net/juego-de-angeles/",
+    "https://resumenlibro.net/el-prisionero-del-cielo-el-cementerio-de-los-libros-olvidados-3-carlos-ruiz-zafon/",
+    "https://www.carlosruizzafon.com/descargas_web/primer_capitol/Fragmento-EL_LABERINTO_DE_LOS_ESPIRITUS.pdf",
+    "https://kcls.bibliocommons.com/v2/record/S980C3707765",
+    "https://resumenlibro.es/libro/el-laberinto-de-los-espiritus-carlos-ruiz-zafon.html"
   ],
-  "note": "Four novels follow the Sempere family and their circle in Barcelona. The chart ranges from Marlasca’s story to the 1992 epilogue.",
+  "note": "Across the page the novels follow publication order. Within each novel the arc follows the telling through memories, documents and returns to the present. The vertical scale approximates the dates described.",
+  "chronology": {
+    "basis": "Daniel’s investigation opens in 1945. The second novel turns back to David Martín. The third begins in 1957 before Fermín recalls prison, and the fourth reaches the next generation in 1992.",
+    "uncertainty": "The 1945 epilogue of Martín’s account and the reported attempts on his life are kept as testimony. Fermín’s answer to Daniel about his father and Isabella’s later disclosure tell different stories. Dates for backstories and offstage events are approximate.",
+    "travel": "Read across to follow the order in which the books release information. For instance, the address in the angel at the end of Prisoner leads back into a mystery Labyrinth restarts in 1959.",
+    "refs": [
+      8,
+      9,
+      10,
+      11,
+      7,
+      12,
+      13
+    ]
+  },
   "warp": {
     "mode": "narrative",
     "readingScale": {
@@ -111,7 +143,7 @@
       {
         "t": 50,
         "segment": "zf-origins",
-        "label": "1898–1919",
+        "label": "To 1919",
         "major": true
       },
       {
@@ -179,7 +211,7 @@
     {
       "id": "bk-0",
       "label": "The Shadow of the Wind",
-      "dates": "1900–1966",
+      "dates": "c. 1900–1966",
       "t0": 0,
       "t1": 100,
       "segment": "bk-0",
@@ -188,7 +220,7 @@
     {
       "id": "bk-1",
       "label": "The Angel's Game",
-      "dates": "1898–1930",
+      "dates": "Early 1900s–1945",
       "t0": 100,
       "t1": 200,
       "segment": "bk-1",
@@ -197,7 +229,7 @@
     {
       "id": "bk-2",
       "label": "The Prisoner of Heaven",
-      "dates": "1935–1958",
+      "dates": "c. 1935–1960",
       "t0": 200,
       "t1": 300,
       "segment": "bk-2",
@@ -245,28 +277,11 @@
   ],
   "events": [
     {
-      "id": "zf-marlasca",
-      "name": "Marlasca Writes Lux Aeterna",
-      "t": 10,
-      "segment": "zf-origins",
-      "date": "1898–1908",
-      "era": "zf-origins",
-      "track": "zf-martin",
-      "kind": "death",
-      "major": true,
-      "books": [
-        "The Angel's Game"
-      ],
-      "note": "Backstory of The Angel's Game: grieving lawyer Diego Marlasca writes a synthetic religion for publisher Corelli in the Tower House, loses his mind, and drowns in 1908.",
-      "order": 116.3,
-      "orderSegment": "bk-1"
-    },
-    {
       "id": "zf-births",
-      "name": "Birth of Carax & David Martín",
+      "name": "The Fortuny Household",
       "t": 30,
       "segment": "zf-origins",
-      "date": "1900",
+      "date": "Around 1900",
       "era": "zf-origins",
       "track": "zf-carax",
       "kind": "birth",
@@ -274,13 +289,44 @@
       "books": [
         "The Shadow of the Wind"
       ],
-      "note": "Julián Carax (secret biological son of tycoon Ricardo Aldaya and Sophie Carax) and David Martín are both born in 1900 Barcelona.",
-      "order": 9.1,
-      "orderSegment": "bk-0"
+      "note": "Sophie Carax and the hatter Fortuny raise Julián. The question of who fathered him will change the meaning of his romance with Penélope.",
+      "order": 28,
+      "orderSegment": "bk-0",
+      "certainty": "inferred",
+      "refs": [
+        8,
+        15,
+        16,
+        14
+      ],
+      "locator": "The Shadow of the Wind · The Fortuny inquiry"
+    },
+    {
+      "id": "zf-marlasca",
+      "name": "The Previous Manuscript",
+      "t": 39,
+      "segment": "zf-origins",
+      "date": "A generation earlier",
+      "era": "zf-origins",
+      "track": "zf-martin",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Angel's Game"
+      ],
+      "note": "David connects Lux Aeterna and the initials D.M. to Diego Marlasca. An apparent death by drowning becomes a question rather than an established fact.",
+      "order": 146,
+      "orderSegment": "bk-1",
+      "certainty": "inferred",
+      "refs": [
+        9,
+        21
+      ],
+      "locator": "The Angel's Game · The Marlasca investigation"
     },
     {
       "id": "zf-martin-voz",
-      "name": "David Martín at La Voz",
+      "name": "David at La Voz",
       "t": 56,
       "segment": "zf-origins",
       "date": "1917",
@@ -290,32 +336,45 @@
       "books": [
         "The Angel's Game"
       ],
-      "note": "Opening of The Angel's Game: after his veteran father is gunned down, seventeen-year-old David becomes a pulp feuilletonist under mentor Pedro Vidal and falls for Cristina Sagnier.",
-      "order": 138.8,
-      "orderSegment": "bk-1"
+      "note": "David Martín begins publishing stories at the newspaper with the encouragement of Pedro Vidal. The account is David’s own.",
+      "order": 106,
+      "orderSegment": "bk-1",
+      "refs": [
+        9,
+        19
+      ],
+      "locator": "The Angel's Game · Act I · First story"
     },
     {
       "id": "zf-carax-penelope",
-      "name": "Carax & Penélope's Romance",
+      "name": "An Aldaya Friendship",
       "t": 74,
       "segment": "zf-origins",
-      "date": "1914–1919",
+      "date": "School years to 1919",
       "era": "zf-origins",
       "track": "zf-carax",
       "kind": "convergence",
       "books": [
         "The Shadow of the Wind"
       ],
-      "note": "Unaware they share father Ricardo Aldaya, Julián and Penélope fall in love while schoolmate Miquel Moliner befriends Julián and jealous Francisco Javier Fumero vows lifelong hatred.",
-      "order": 17.3,
-      "orderSegment": "bk-0"
+      "note": "Jorge introduces Julián to his family. Julián and Penélope fall in love unaware that Ricardo Aldaya is father to them both.",
+      "order": 33,
+      "orderSegment": "bk-0",
+      "certainty": "inferred",
+      "refs": [
+        17,
+        18,
+        16,
+        14
+      ],
+      "locator": "The Shadow of the Wind · School and governess accounts"
     },
     {
       "id": "zf-penelope-death",
-      "name": "Carax Flees; Penélope Dies",
+      "name": "Penélope Misses the Train",
       "t": 92,
       "segment": "zf-origins",
-      "date": "1919",
+      "date": "1919 and after",
       "era": "zf-origins",
       "track": "zf-carax",
       "kind": "death",
@@ -323,16 +382,45 @@
       "books": [
         "The Shadow of the Wind"
       ],
-      "note": "Learning of the incestuous pregnancy, Ricardo Aldaya locks Penélope in the mansion where she dies giving birth to stillborn David; waiting in vain at the station, Carax sails to Paris.",
-      "order": 25.5,
-      "orderSegment": "bk-0"
+      "note": "Nuria recovers the older story of a failed elopement. Carax leaves alone for Paris. Confined in the family home, Penélope dies giving birth.",
+      "order": 50,
+      "orderSegment": "bk-0",
+      "certainty": "inferred",
+      "refs": [
+        8,
+        17,
+        14
+      ],
+      "locator": "The Shadow of the Wind · Nuria Monfort · Miquel’s story"
+    },
+    {
+      "id": "zf-samson",
+      "name": "Ignatius B. Samson",
+      "t": 106,
+      "date": "Around 1920",
+      "kind": "milestone",
+      "books": [
+        "The Angel's Game"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        9,
+        20
+      ],
+      "order": 116,
+      "note": "Under a pen name David produces City of the Damned. Success lets him move into the tower house.",
+      "track": "zf-martin",
+      "orderSegment": "bk-1",
+      "segment": "zf-twenties",
+      "era": "zf-twenties",
+      "locator": "The Angel's Game · Act I · Chapters 7–8"
     },
     {
       "id": "zf-corelli-pact",
-      "name": "Corelli Commissions New Faith",
+      "name": "Corelli’s Commission",
       "t": 116,
       "segment": "zf-twenties",
-      "date": "1920–1928",
+      "date": "Late 1920s",
       "era": "zf-twenties",
       "track": "zf-martin",
       "kind": "revelation",
@@ -340,16 +428,45 @@
       "books": [
         "The Angel's Game"
       ],
-      "note": "Afflicted by a brain tumor, David agrees to invent a new religion for sinister Parisian publisher Corelli in Marlasca's Tower House, hiring spirited Isabella Gispert as assistant.",
-      "order": 161.3,
-      "orderSegment": "bk-1"
+      "note": "Facing a terminal diagnosis, David accepts an extraordinary proposal. Andreas Corelli wants him to invent a religion.",
+      "order": 126,
+      "orderSegment": "bk-1",
+      "certainty": "inferred",
+      "refs": [
+        9,
+        20,
+        21
+      ],
+      "locator": "The Angel's Game · Act I · The bargain"
+    },
+    {
+      "id": "zf-assistant",
+      "name": "Isabella at the Tower",
+      "t": 123,
+      "date": "During the commission",
+      "kind": "milestone",
+      "books": [
+        "The Angel's Game"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        19,
+        21
+      ],
+      "order": 136,
+      "note": "The bookseller recommends an aspiring writer as David’s assistant. Isabella begins challenging David’s habits and helping with his investigation.",
+      "track": "zf-martin",
+      "orderSegment": "bk-1",
+      "segment": "zf-twenties",
+      "era": "zf-twenties",
+      "locator": "The Angel's Game · Isabella arrives"
     },
     {
       "id": "zf-puigcerda",
-      "name": "Puigcerdà Ice Tragedy",
+      "name": "Cristina on the Ice",
       "t": 142,
       "segment": "zf-twenties",
-      "date": "Winter 1929–1930",
+      "date": "Winter · Before the return",
       "era": "zf-twenties",
       "track": "zf-martin",
       "kind": "death",
@@ -357,32 +474,66 @@
       "books": [
         "The Angel's Game"
       ],
-      "note": "Climax of The Angel's Game: following murders linked to Corelli and Inspector Grandes's death, Cristina perishes under Puigcerdà's ice and David vanishes into exile while Isabella stays with young Señor Sempere.",
-      "order": 183.8,
-      "orderSegment": "bk-1"
+      "note": "Cristina flees after reading David’s manuscript. He follows her to Puigcerdà but cannot save her when she goes through the ice. His confrontation at the tower comes afterward.",
+      "order": 157,
+      "orderSegment": "bk-1",
+      "certainty": "inferred",
+      "refs": [
+        9,
+        21
+      ],
+      "locator": "The Angel's Game · Cristina at the lake"
+    },
+    {
+      "id": "zf-salvador",
+      "name": "The Photograph",
+      "t": 147,
+      "date": "After Puigcerdà",
+      "kind": "milestone",
+      "books": [
+        "The Angel's Game"
+      ],
+      "refs": [
+        9,
+        11
+      ],
+      "order": 172,
+      "note": "David identifies the man he knew as Ricardo Salvador with Marlasca. A fire at the tower precedes David hiding his manuscript in the Cemetery.",
+      "track": "zf-martin",
+      "certainty": "disputed",
+      "orderSegment": "bk-1",
+      "segment": "zf-twenties",
+      "era": "zf-twenties",
+      "locator": "The Angel's Game · Act III · Return to the tower"
     },
     {
       "id": "zf-nuria-paris",
-      "name": "Nuria Monfort Visits Paris",
+      "name": "Nuria Meets Carax in Paris",
       "t": 164,
       "segment": "zf-twenties",
-      "date": "Summer 1933",
+      "date": "1930s",
       "era": "zf-twenties",
       "track": "zf-carax",
       "kind": "milestone",
       "books": [
         "The Shadow of the Wind"
       ],
-      "note": "Cabestany's translator Nuria Monfort visits Carax in Paris, falls deeply in love with him, and helps publish his final novel before returning to Barcelona.",
-      "order": 33.6,
-      "orderSegment": "bk-0"
+      "note": "Nuria recalls meeting the author through her work for his publisher. She becomes his lover and learns that he still longs for Penélope.",
+      "order": 44,
+      "orderSegment": "bk-0",
+      "certainty": "inferred",
+      "refs": [
+        8,
+        14
+      ],
+      "locator": "The Shadow of the Wind · Nuria Monfort · Paris"
     },
     {
       "id": "zf-daniel-birth",
-      "name": "Birth of Daniel Sempere",
+      "name": "The Child Under Threat",
       "t": 180,
       "segment": "zf-twenties",
-      "date": "1935",
+      "date": "Around 1935",
       "era": "zf-twenties",
       "track": "zf-sempere",
       "kind": "birth",
@@ -390,29 +541,42 @@
       "books": [
         "The Prisoner of Heaven"
       ],
-      "note": "Isabella Gispert marries bookseller Señor Sempere and gives birth to Daniel—linking The Angel's Game directly to the Sempere dynasty.",
-      "order": 214,
-      "orderSegment": "bk-2"
+      "note": "The prison story reaches back to Isabella and her son Daniel. Valls uses the danger to the bookseller’s family to try to control Martín.",
+      "order": 226,
+      "orderSegment": "bk-2",
+      "certainty": "inferred",
+      "refs": [
+        10,
+        14
+      ],
+      "locator": "The Prisoner of Heaven · Valls threatens the family"
     },
     {
       "id": "zf-carax-return",
-      "name": "Carax Summoned Home",
-      "t": 194,
-      "segment": "zf-twenties",
-      "date": "1935–1936",
-      "era": "zf-twenties",
+      "name": "Carax Returns to Barcelona",
+      "t": 204,
+      "segment": "zf-war",
+      "date": "1936",
+      "era": "zf-war",
       "track": "zf-carax",
       "kind": "divergence",
       "books": [
         "The Shadow of the Wind"
       ],
-      "note": "Fighting Jorge Aldaya at Père Lachaise, Carax returns to Barcelona only to discover Penélope's tomb in the abandoned Aldaya mansion as Spain fractures into Civil War.",
-      "order": 41.8,
-      "orderSegment": "bk-0"
+      "note": "Fumero uses Jorge to reach Carax. After their fatal encounter in Paris, Carax returns to Barcelona.",
+      "order": 57,
+      "orderSegment": "bk-0",
+      "certainty": "inferred",
+      "refs": [
+        8,
+        18,
+        14
+      ],
+      "locator": "The Shadow of the Wind · Nuria Monfort · The return"
     },
     {
       "id": "zf-1936-fire",
-      "name": "Poblenou Fire & Moliner Dies",
+      "name": "A Passport & a False Death",
       "t": 214,
       "segment": "zf-war",
       "date": "1936",
@@ -423,16 +587,45 @@
       "books": [
         "The Shadow of the Wind"
       ],
-      "note": "In the chaos of July 1936, loyal friend Miquel Moliner takes Fumero's bullets disguised as Carax; horribly burned in the Poblenou warehouse fire, Carax begins burning all copies of his own books as 'Laín Coubert.'",
-      "order": 50,
-      "orderSegment": "bk-0"
+      "note": "Miquel carries Carax’s papers and dies in his place. The apparent identification of the dead novelist conceals the survival of the real Julián.",
+      "order": 62,
+      "orderSegment": "bk-0",
+      "certainty": "inferred",
+      "refs": [
+        8,
+        14
+      ],
+      "locator": "The Shadow of the Wind · Nuria Monfort · Miquel’s sacrifice"
+    },
+    {
+      "id": "zf-fire",
+      "name": "The Warehouse Fire",
+      "t": 221,
+      "date": "After the substitution",
+      "kind": "milestone",
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        8,
+        15,
+        14
+      ],
+      "order": 67,
+      "note": "Finding Penélope’s tomb drives Carax to burn his books. Disfigured in the fire, he takes the name Laín Coubert from his own fiction.",
+      "track": "zf-carax",
+      "orderSegment": "bk-0",
+      "segment": "zf-war",
+      "era": "zf-war",
+      "locator": "The Shadow of the Wind · Nuria Monfort · The warehouse"
     },
     {
       "id": "zf-1938-alicia",
-      "name": "Barcelona Bombing & Alicia",
+      "name": "Alicia in the Air Raid",
       "t": 234,
       "segment": "zf-war",
-      "date": "Mar 1938",
+      "date": "March 1938",
       "era": "zf-war",
       "track": "zf-regime",
       "kind": "apocalypse",
@@ -440,13 +633,20 @@
       "books": [
         "The Labyrinth of the Spirits"
       ],
-      "note": "Prologue of The Labyrinth of the Spirits: Fascist air raids kill Alicia Gris's parents and leave her permanently scarred in the hip; Fermín pulls her from the rubble before intelligence chief Leandro Montalvo claims her.",
-      "order": 312.5,
-      "orderSegment": "bk-3"
+      "note": "During the bombing of Barcelona Fermín tries to protect the orphaned Alicia Gris. Her injury still troubles her when the narrative returns to her adult life.",
+      "order": 306,
+      "orderSegment": "bk-3",
+      "certainty": "inferred",
+      "refs": [
+        23,
+        24,
+        12
+      ],
+      "locator": "The Labyrinth of the Spirits · Wartime Barcelona"
     },
     {
       "id": "zf-montjuic",
-      "name": "Montjuïc Prison & Valls",
+      "name": "Fermín Remembers Montjuïc",
       "t": 256,
       "segment": "zf-war",
       "date": "1939–1940",
@@ -457,16 +657,66 @@
       "books": [
         "The Prisoner of Heaven"
       ],
-      "note": "Flashback heart of The Prisoner of Heaven: Sadistic director Mauricio Valls forces imprisoned David Martín to edit his manuscripts while Fermín shares David's cell and escapes via a staged death with Salgado's help.",
-      "order": 232,
-      "orderSegment": "bk-2"
+      "note": "Valls forces the imprisoned Martín to work on his writing. Fermín has to watch a different prisoner, his cellmate Sebastián Salgado.",
+      "order": 215,
+      "orderSegment": "bk-2",
+      "certainty": "inferred",
+      "refs": [
+        10,
+        22
+      ],
+      "locator": "The Prisoner of Heaven · Fermín’s prison account"
+    },
+    {
+      "id": "zf-promise",
+      "name": "Martín’s Bargain with Fermín",
+      "t": 261,
+      "date": "During imprisonment",
+      "kind": "milestone",
+      "books": [
+        "The Prisoner of Heaven"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        10,
+        22
+      ],
+      "order": 236,
+      "note": "Martín devises an escape inspired by Dumas. In exchange he asks Fermín to protect Isabella and her young son.",
+      "track": "zf-martin",
+      "orderSegment": "bk-2",
+      "segment": "zf-war",
+      "era": "zf-war",
+      "locator": "The Prisoner of Heaven · The escape plan"
+    },
+    {
+      "id": "zf-escape",
+      "name": "Out of Prison in a Sack",
+      "t": 269,
+      "date": "Around 1940",
+      "kind": "milestone",
+      "books": [
+        "The Prisoner of Heaven"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        10,
+        22
+      ],
+      "order": 246,
+      "note": "Fermín escapes in place of a corpse. The death recorded against his assumed name will later obstruct his marriage.",
+      "track": "zf-sempere",
+      "orderSegment": "bk-2",
+      "segment": "zf-war",
+      "era": "zf-war",
+      "locator": "The Prisoner of Heaven · Montjuïc · Cell thirteen"
     },
     {
       "id": "zf-isabella-death",
-      "name": "Valls Poisons Isabella Gispert",
+      "name": "Two Accounts of Isabella’s Death",
       "t": 274,
       "segment": "zf-war",
-      "date": "1940",
+      "date": "Around 1940",
       "era": "zf-war",
       "track": "zf-sempere",
       "kind": "death",
@@ -474,29 +724,63 @@
       "books": [
         "The Prisoner of Heaven"
       ],
-      "note": "When Isabella refuses Valls's coercive deal over David Martín, Valls has her poisoned—a secret hidden from Daniel for seventeen years until December 1957.",
-      "order": 250,
-      "orderSegment": "bk-2"
+      "note": "The official cause is cholera. Fermín’s account connects her death to the tea she drank when she confronted Valls. Brians later describes symptoms of poisoning.",
+      "order": 252,
+      "orderSegment": "bk-2",
+      "certainty": "inferred",
+      "refs": [
+        10,
+        22
+      ],
+      "locator": "The Prisoner of Heaven · The café and Brians’s testimony"
+    },
+    {
+      "id": "zf-package",
+      "name": "A Parcel for Daniel",
+      "t": 283,
+      "date": "New Year’s Eve 1941 · Report",
+      "kind": "milestone",
+      "books": [
+        "The Prisoner of Heaven"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        10
+      ],
+      "order": 274,
+      "note": "Before the wedding Isaac recounts a visit from Martín after the supposed attempt on his life. The manuscript and letter challenge the story of his death.",
+      "track": "zf-martin",
+      "orderSegment": "bk-2",
+      "segment": "zf-war",
+      "era": "zf-war",
+      "locator": "The Prisoner of Heaven · Isaac’s testimony"
     },
     {
       "id": "zf-stolen-children",
-      "name": "Stolen-Children Network",
+      "name": "Two Sisters Taken",
       "t": 290,
       "segment": "zf-war",
-      "date": "1940–1944",
+      "date": "After the Civil War",
       "era": "zf-war",
       "track": "zf-regime",
       "kind": "revelation",
       "books": [
         "The Labyrinth of the Spirits"
       ],
-      "note": "Uncovered in Book 4: Mauricio Valls and Dr. Sanjuán operate a Francoist baby-trafficking ring targeting Republican prisoners like Víctor Mataix, whose surviving daughter Ariadna triggers the 1959 reckoning.",
-      "order": 327.5,
-      "orderSegment": "bk-3"
+      "note": "The investigation uncovers the forced separation of Víctor Mataix’s daughters. Different households give them new identities.",
+      "order": 335,
+      "orderSegment": "bk-3",
+      "certainty": "inferred",
+      "refs": [
+        25,
+        12,
+        13
+      ],
+      "locator": "The Labyrinth of the Spirits · The prison files and the sisters’ history"
     },
     {
       "id": "zf-1945-dawn",
-      "name": "Dawn 1945: Cemetery of Books",
+      "name": "Daniel Chooses a Book",
       "t": 312,
       "segment": "zf-shadow",
       "date": "Summer 1945",
@@ -507,16 +791,89 @@
       "books": [
         "The Shadow of the Wind"
       ],
-      "note": "Iconic opening of Book 1: Señor Sempere leads grieving Daniel through the mist to Isaac Monfort's Cemetery of Forgotten Books, where Daniel adopts Julián Carax's sole surviving novel.",
-      "order": 58.2,
-      "orderSegment": "bk-0"
+      "note": "His father takes Daniel to the Cemetery of Forgotten Books. Daniel adopts a copy of The Shadow of the Wind by Julián Carax. It is scarce, but Carax wrote several novels.",
+      "order": 4,
+      "orderSegment": "bk-0",
+      "refs": [
+        8,
+        14
+      ],
+      "locator": "The Shadow of the Wind · Opening visit"
+    },
+    {
+      "id": "zf-angel-epilogue",
+      "name": "The Child at the Shore",
+      "t": 314,
+      "date": "1945 · David’s version",
+      "kind": "milestone",
+      "books": [
+        "The Angel's Game"
+      ],
+      "refs": [
+        9,
+        11,
+        21
+      ],
+      "order": 190,
+      "note": "David says he has not aged and Corelli brings him Cristina as a child. The 1945 heading dates the epilogue. Later accounts of prison complicate a literal reading.",
+      "track": "zf-martin",
+      "certainty": "disputed",
+      "orderSegment": "bk-1",
+      "segment": "zf-shadow",
+      "era": "zf-shadow",
+      "locator": "The Angel's Game · Epilogue · 1945"
+    },
+    {
+      "id": "zf-clara",
+      "name": "Reading to Clara",
+      "t": 320,
+      "date": "1945–1949",
+      "kind": "milestone",
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        8,
+        14
+      ],
+      "order": 9,
+      "note": "Barceló’s interest in the book introduces Daniel to Clara. Reading to her becomes the centre of his afternoons.",
+      "track": "zf-sempere",
+      "orderSegment": "bk-0",
+      "segment": "zf-shadow",
+      "era": "zf-shadow",
+      "locator": "The Shadow of the Wind · Days of Ashes"
+    },
+    {
+      "id": "zf-coubert",
+      "name": "A Stranger Wants the Book",
+      "t": 332,
+      "date": "1950–1952",
+      "kind": "milestone",
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        8,
+        15,
+        14
+      ],
+      "order": 14,
+      "note": "A stranger using the name Laín Coubert offers to buy the book to burn it. Daniel retrieves it from Clara and returns it to the Cemetery.",
+      "track": "zf-carax",
+      "orderSegment": "bk-0",
+      "segment": "zf-shadow",
+      "era": "zf-shadow",
+      "locator": "The Shadow of the Wind · Misery and Company"
     },
     {
       "id": "zf-1953-fermin",
-      "name": "Daniel Hires Fermín & Bea",
+      "name": "A Job for Fermín",
       "t": 344,
       "segment": "zf-shadow",
-      "date": "1953–1954",
+      "date": "1953",
       "era": "zf-shadow",
       "track": "zf-sempere",
       "kind": "convergence",
@@ -524,13 +881,63 @@
       "books": [
         "The Shadow of the Wind"
       ],
-      "note": "Coming of age, Daniel rescues destitute Fermín Romero de Torres, hires him at Sempere & Sons, falls for Beatriz Aguilar, and draws brutal Inspector Fumero's lethal focus.",
-      "order": 66.4,
-      "orderSegment": "bk-0"
+      "note": "Daniel persuades his father to employ Fermín Romero de Torres. The former beggar becomes his partner in the search for Carax.",
+      "order": 19,
+      "orderSegment": "bk-0",
+      "certainty": "inferred",
+      "refs": [
+        8,
+        14
+      ],
+      "locator": "The Shadow of the Wind · Fermín joins the shop"
+    },
+    {
+      "id": "zf-bea",
+      "name": "Bea & the House of Mist",
+      "t": 353,
+      "date": "1954",
+      "kind": "milestone",
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        8,
+        14
+      ],
+      "order": 24,
+      "note": "Daniel falls in love with his friend Tomás’s sister. The couple meet in the abandoned Aldaya house while Daniel and Fermín pursue the family’s history.",
+      "track": "zf-sempere",
+      "orderSegment": "bk-0",
+      "segment": "zf-shadow",
+      "era": "zf-shadow",
+      "locator": "The Shadow of the Wind · City of Shadows"
+    },
+    {
+      "id": "zf-manuscript",
+      "name": "Nuria’s Manuscript",
+      "t": 366,
+      "date": "1954–1955",
+      "kind": "milestone",
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        8,
+        14
+      ],
+      "order": 39,
+      "note": "After Nuria’s murder Daniel receives her account of Carax. Her recollections and the stories she heard from Miquel displace Daniel’s narration.",
+      "track": "zf-carax",
+      "orderSegment": "bk-0",
+      "segment": "zf-shadow",
+      "era": "zf-shadow",
+      "locator": "The Shadow of the Wind · City of Shadows to Nuria Monfort"
     },
     {
       "id": "zf-1955-aldaya",
-      "name": "Nuria Killed & Aldaya Climax",
+      "name": "Return to the Aldaya House",
       "t": 372,
       "segment": "zf-shadow",
       "date": "1955",
@@ -541,29 +948,40 @@
       "books": [
         "The Shadow of the Wind"
       ],
-      "note": "Climax of Book 1: Fumero murders Nuria Monfort after she writes the full Carax truth; inside the ruined Aldaya mansion, scarred Julián Carax saves Daniel and kills Fumero.",
-      "order": 74.5,
-      "orderSegment": "bk-0"
+      "note": "Daniel seeks Bea at the mansion. When Fumero arrives, Daniel is shot and Carax intervenes. Fumero dies there.",
+      "order": 75,
+      "orderSegment": "bk-0",
+      "refs": [
+        8,
+        14
+      ],
+      "locator": "The Shadow of the Wind · The Shadow of the Wind · Confrontation"
     },
     {
       "id": "zf-1956-julian",
-      "name": "Daniel & Bea Wed; Son Julián",
+      "name": "Marriage & a Second Julián",
       "t": 392,
       "segment": "zf-shadow",
-      "date": "1956",
+      "date": "1955–1956",
       "era": "zf-shadow",
       "track": "zf-sempere",
       "kind": "birth",
       "books": [
         "The Shadow of the Wind"
       ],
-      "note": "Daniel and Bea marry and welcome son Julián Sempere; rehabilitated Carax begins writing anew under the name Boris Laurent.",
-      "order": 82.7,
-      "orderSegment": "bk-0"
+      "note": "Daniel survives, marries Bea and names their son Julián. The novelist who inspired the name returns to writing.",
+      "order": 83,
+      "orderSegment": "bk-0",
+      "certainty": "inferred",
+      "refs": [
+        8,
+        14
+      ],
+      "locator": "The Shadow of the Wind · After the shooting"
     },
     {
       "id": "zf-1957-salgado",
-      "name": "Dec 1957: Salgado Returns",
+      "name": "The Inscribed Monte Cristo",
       "t": 412,
       "segment": "zf-labyrinth",
       "date": "Dec 1957",
@@ -574,32 +992,64 @@
       "books": [
         "The Prisoner of Heaven"
       ],
-      "note": "Present frame of Book 3: Former Montjuïc inmate Salgado leaves a threat for Fermín, forcing Fermín to reveal David Martín, Mauricio Valls, and Isabella's poisoning; Daniel vows vengeance.",
-      "order": 268,
-      "orderSegment": "bk-2"
+      "note": "A stranger buys a copy of Dumas’s novel and leaves it for Fermín with a dedication and the number thirteen. Daniel presses his friend to explain.",
+      "order": 205,
+      "orderSegment": "bk-2",
+      "refs": [
+        10,
+        22
+      ],
+      "locator": "The Prisoner of Heaven · A Christmas Tale"
+    },
+    {
+      "id": "zf-father",
+      "name": "Daniel Questions Fermín",
+      "t": 416,
+      "date": "December 1957",
+      "kind": "milestone",
+      "books": [
+        "The Prisoner of Heaven"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        10
+      ],
+      "order": 264,
+      "note": "Daniel asks whether Martín was his father. Fermín insists his father is the bookseller. Isabella’s own testimony will reach Daniel in a later novel.",
+      "track": "zf-sempere",
+      "orderSegment": "bk-2",
+      "segment": "zf-labyrinth",
+      "era": "zf-labyrinth",
+      "locator": "The Prisoner of Heaven · Return to the bookshop"
     },
     {
       "id": "zf-1958-wedding",
-      "name": "Fermín Weds Bernarda",
+      "name": "Fermín Marries Bernarda",
       "t": 430,
       "segment": "zf-labyrinth",
-      "date": "Early 1958",
+      "date": "After Christmas 1957",
       "era": "zf-labyrinth",
       "track": "zf-sempere",
       "kind": "milestone",
       "books": [
         "The Prisoner of Heaven"
       ],
-      "note": "Daniel gives Fermín legal identity papers for his wedding to Bernarda while secret-police spymaster Leandro Montalvo deploys scarred Alicia Gris in Madrid.",
-      "order": 286,
-      "orderSegment": "bk-2"
+      "note": "New papers make the wedding possible. Daniel thinks he sees Martín among the guests, but a second glance leaves the question open.",
+      "order": 284,
+      "orderSegment": "bk-2",
+      "certainty": "inferred",
+      "refs": [
+        10,
+        22
+      ],
+      "locator": "The Prisoner of Heaven · The wedding"
     },
     {
       "id": "zf-1959-valls",
-      "name": "Minister Valls Vanishes",
+      "name": "The Missing Minister",
       "t": 452,
       "segment": "zf-labyrinth",
-      "date": "Dec 1959",
+      "date": "1959",
       "era": "zf-labyrinth",
       "track": "zf-regime",
       "kind": "divergence",
@@ -607,19 +1057,67 @@
       "books": [
         "The Labyrinth of the Spirits"
       ],
-      "note": "Opening of Book 4: Haunted by threatening notes, Franco's Culture Minister Valls disappears from his Madrid estate; Montalvo assigns Alicia Gris and police captain Juan Manuel Vargas to trace him.",
-      "order": 342.5,
+      "note": "Leandro Montalvo sends Alicia to find Mauricio Valls. The assignment pairs her with the policeman Juan Manuel Vargas.",
+      "order": 316,
       "orderSegment": "bk-3",
       "refs": [
-        6
-      ]
+        24,
+        6,
+        12
+      ],
+      "locator": "The Labyrinth of the Spirits · Madrid · The assignment"
+    },
+    {
+      "id": "zf-clue",
+      "name": "Mataix’s Book",
+      "t": 456,
+      "date": "During the investigation",
+      "kind": "milestone",
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        24,
+        6,
+        12
+      ],
+      "order": 325,
+      "note": "Alicia finds a volume of Víctor Mataix’s illustrated series in Valls’s study. The search for the author leads back to Barcelona and Montjuïc.",
+      "track": "zf-regime",
+      "orderSegment": "bk-3",
+      "segment": "zf-labyrinth",
+      "era": "zf-labyrinth",
+      "locator": "The Labyrinth of the Spirits · Villa Mercedes · The study"
+    },
+    {
+      "id": "zf-report",
+      "name": "The Official Death",
+      "t": 466,
+      "date": "During the investigation",
+      "kind": "milestone",
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        25,
+        12
+      ],
+      "order": 343,
+      "note": "The press reports a fatal accident. Alicia and Vargas keep investigating after being told to stop. Valls is still a prisoner.",
+      "track": "zf-regime",
+      "orderSegment": "bk-3",
+      "segment": "zf-labyrinth",
+      "era": "zf-labyrinth",
+      "locator": "The Labyrinth of the Spirits · The order to stop"
     },
     {
       "id": "zf-1960-trail",
-      "name": "Vargas Uncovers Stolen Babies",
+      "name": "The Paired Certificates",
       "t": 472,
       "segment": "zf-labyrinth",
-      "date": "Early 1960",
+      "date": "1959–1960",
       "era": "zf-labyrinth",
       "track": "zf-regime",
       "kind": "discovery",
@@ -627,16 +1125,108 @@
       "books": [
         "The Labyrinth of the Spirits"
       ],
-      "note": "Following Víctor Mataix's Labyrinth of the Spirits book to Barcelona, Alicia and Vargas expose the Francoist baby-trafficking ring before regime enforcers assassinate Vargas.",
-      "order": 357.5,
+      "note": "Vargas connects death certificates to new birth registrations on the same dates. These records expose the stolen children. His murder leaves Alicia to pursue the case.",
+      "order": 349,
       "orderSegment": "bk-3",
       "refs": [
-        6
-      ]
+        12,
+        25
+      ],
+      "certainty": "inferred",
+      "locator": "The Labyrinth of the Spirits · Civil Registry"
+    },
+    {
+      "id": "zf-sisters",
+      "name": "The Sisters’ Imposed Names",
+      "t": 475,
+      "date": "The investigation",
+      "kind": "milestone",
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        25,
+        12,
+        13
+      ],
+      "order": 354,
+      "note": "Ariadna Mataix was renamed Victoria Ubach. Her younger sister Sonia was raised as Mercedes Valls. Their different names have concealed their relationship.",
+      "track": "zf-regime",
+      "orderSegment": "bk-3",
+      "segment": "zf-labyrinth",
+      "era": "zf-labyrinth",
+      "locator": "The Labyrinth of the Spirits · Ariadna’s account"
+    },
+    {
+      "id": "zf-notebook",
+      "name": "Isabella’s Notebook",
+      "t": 480,
+      "date": "1960 · Recovered testimony",
+      "kind": "milestone",
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        25,
+        12,
+        13
+      ],
+      "order": 362,
+      "note": "Isabella identifies David Martín as Daniel’s biological father. Her account revises the explanation Daniel heard from Fermín without erasing the father who raised him.",
+      "track": "zf-sempere",
+      "orderSegment": "bk-3",
+      "segment": "zf-labyrinth",
+      "era": "zf-labyrinth",
+      "locator": "The Labyrinth of the Spirits · Isabella’s testimony"
+    },
+    {
+      "id": "zf-angel",
+      "name": "An Address in the Angel",
+      "t": 485,
+      "date": "1960",
+      "kind": "milestone",
+      "books": [
+        "The Prisoner of Heaven"
+      ],
+      "refs": [
+        10,
+        22
+      ],
+      "order": 294,
+      "note": "At Isabella’s grave a small plaster angel breaks open. Daniel finds a slip of paper that points him toward Valls.",
+      "track": "zf-sempere",
+      "orderSegment": "bk-2",
+      "segment": "zf-labyrinth",
+      "era": "zf-labyrinth",
+      "locator": "The Prisoner of Heaven · Epilogue · 1960"
+    },
+    {
+      "id": "zf-address",
+      "name": "The Angel Revisited",
+      "t": 485,
+      "date": "1960",
+      "kind": "milestone",
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        25,
+        12
+      ],
+      "order": 368,
+      "note": "The address concealed at Isabella’s grave connects this investigation to the final scene of The Prisoner of Heaven. It directs Daniel to Valls’s cell.",
+      "track": "zf-sempere",
+      "orderSegment": "bk-3",
+      "segment": "zf-labyrinth",
+      "era": "zf-labyrinth",
+      "locator": "The Labyrinth of the Spirits · The grave at Montjuïc"
     },
     {
       "id": "zf-1960-elpinar",
-      "name": "El Pinar Climax & Valls's End",
+      "name": "Daniel Releases Valls",
       "t": 492,
       "segment": "zf-labyrinth",
       "date": "1960",
@@ -647,19 +1237,43 @@
       "books": [
         "The Labyrinth of the Spirits"
       ],
-      "note": "Climax of Book 4: Alicia defeats assassin Hendaya and topples spymaster Montalvo; Ariadna/Mercedes locks Valls in a secret cell mirroring Montjuïc; Daniel spares Mercedes and chooses grace over revenge.",
-      "order": 372.5,
+      "note": "Daniel finds the captive Valls and refuses to kill him. He lets him go. The man reported dead earlier is later found dead on the metro.",
+      "order": 375,
       "orderSegment": "bk-3",
       "refs": [
-        6
-      ]
+        25,
+        12
+      ],
+      "certainty": "inferred",
+      "locator": "The Labyrinth of the Spirits · The hidden cell and the metro"
+    },
+    {
+      "id": "zf-sant-jordi",
+      "name": "Sant Jordi at the Bookshop",
+      "t": 498,
+      "date": "23 April 1960",
+      "kind": "milestone",
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        25
+      ],
+      "order": 381,
+      "note": "The booksellers prepare for the crowds. Alicia watches the Sempere family and speaks to young Julián before leaving.",
+      "track": "zf-sempere",
+      "orderSegment": "bk-3",
+      "segment": "zf-labyrinth",
+      "era": "zf-labyrinth",
+      "locator": "The Labyrinth of the Spirits · Barcelona · Sant Jordi"
     },
     {
       "id": "zf-1966-dawn",
-      "name": "Dawn 1966: Daniel & Son Julián",
+      "name": "Daniel Leads His Son Inside",
       "t": 528,
       "segment": "zf-circle",
-      "date": "Summer 1966",
+      "date": "1966",
       "era": "zf-circle",
       "track": "zf-sempere",
       "kind": "convergence",
@@ -667,13 +1281,40 @@
       "books": [
         "The Shadow of the Wind"
       ],
-      "note": "Closing scene of Book 1: Twenty-one years after his own initiation, Daniel takes ten-year-old son Julián through the dawn mist into the Cemetery of Forgotten Books.",
-      "order": 90.9,
-      "orderSegment": "bk-0"
+      "note": "Daniel repeats his father’s visit to the Cemetery, this time bringing his son Julián Sempere.",
+      "order": 94,
+      "orderSegment": "bk-0",
+      "refs": [
+        8,
+        14
+      ],
+      "locator": "The Shadow of the Wind · Closing visit"
+    },
+    {
+      "id": "zf-apprentice",
+      "name": "One Julián Helps Another",
+      "t": 552,
+      "date": "After the 1966 visit",
+      "kind": "milestone",
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "certainty": "inferred",
+      "refs": [
+        12,
+        13
+      ],
+      "order": 388,
+      "note": "Julián Sempere seeks out the novelist whose work shaped Daniel’s youth. Carax helps the younger Julián learn how to write the family story.",
+      "track": "zf-sempere",
+      "orderSegment": "bk-3",
+      "segment": "zf-circle",
+      "era": "zf-circle",
+      "locator": "The Labyrinth of the Spirits · Julián Sempere’s account"
     },
     {
       "id": "zf-1992-chronicle",
-      "name": "Julián Writes the Quartet",
+      "name": "The Quartet Comes Full Circle",
       "t": 578,
       "segment": "zf-circle",
       "date": "Epilogue · 1992",
@@ -684,123 +1325,254 @@
       "books": [
         "The Labyrinth of the Spirits"
       ],
-      "note": "The closing frame reaches 1992. Daniel’s son Julián becomes the chronicler of the family’s stories.",
-      "order": 387.5,
+      "note": "Daniel’s son frames the family story as the four volumes of The Cemetery of Forgotten Books. The account has reached a new generation of readers and writers.",
+      "order": 395,
       "orderSegment": "bk-3",
       "refs": [
-        7
-      ]
+        7,
+        12,
+        13
+      ],
+      "locator": "The Labyrinth of the Spirits · Closing frame"
     }
   ],
   "links": [
     {
       "from": "zf-marlasca",
       "to": "zf-corelli-pact",
-      "kind": "causal",
+      "kind": "convergence",
       "certainty": "canonical",
-      "label": "Corelli's cycle",
-      "shortLabel": "Corelli's cycle",
+      "label": "Another commission",
+      "shortLabel": "Another commission",
       "books": [
         "The Angel's Game"
       ],
-      "note": "Corelli recruits David Martín to finish the synthetic gospel Diego Marlasca died writing."
+      "note": "David sees a parallel between his assignment and Marlasca’s earlier manuscript.",
+      "locator": "The Angel's Game · The Marlasca investigation → The Angel's Game · Act I · The bargain",
+      "refs": [
+        9,
+        21,
+        20
+      ]
     },
     {
       "from": "zf-penelope-death",
-      "to": "zf-1936-fire",
+      "to": "zf-fire",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Book-burner born",
-      "shortLabel": "Book-burner born",
+      "label": "The tomb",
+      "shortLabel": "The tomb",
       "books": [
         "The Shadow of the Wind"
       ],
-      "note": "Penélope's hidden death drives Carax's 1936 ruin and transformation into Laín Coubert."
+      "note": "Carax discovers what happened to Penélope and turns against his books.",
+      "locator": "The Shadow of the Wind · Nuria Monfort · Miquel’s story → The Shadow of the Wind · Nuria Monfort · The warehouse",
+      "refs": [
+        8,
+        17,
+        14,
+        15
+      ]
     },
     {
-      "from": "zf-puigcerda",
+      "from": "zf-assistant",
       "to": "zf-daniel-birth",
-      "kind": "causal",
+      "kind": "convergence",
       "certainty": "canonical",
-      "label": "Isabella stays",
-      "shortLabel": "Isabella stays",
+      "label": "Isabella’s family",
+      "shortLabel": "Isabella’s family",
       "books": [
         "The Angel's Game",
         "The Prisoner of Heaven"
       ],
-      "note": "After David flees in 1930, Isabella marries Señor Sempere and bears Daniel."
+      "note": "The apprentice in the tower later becomes the mother of the boy threatened by Valls.",
+      "locator": "The Angel's Game · Isabella arrives → The Prisoner of Heaven · Valls threatens the family",
+      "refs": [
+        19,
+        21,
+        10,
+        14
+      ]
     },
     {
       "from": "zf-montjuic",
       "to": "zf-isabella-death",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Valls's revenge",
-      "shortLabel": "Valls's revenge",
+      "label": "Isabella intervenes",
+      "shortLabel": "Isabella intervenes",
       "books": [
         "The Prisoner of Heaven"
       ],
-      "note": "Isabella's defiance of Valls over David Martín leads Valls to poison her."
+      "note": "Isabella challenges the governor over Martín’s treatment.",
+      "locator": "The Prisoner of Heaven · Fermín’s prison account → The Prisoner of Heaven · The café and Brians’s testimony",
+      "refs": [
+        10,
+        22
+      ]
     },
     {
       "from": "zf-1938-alicia",
       "to": "zf-1960-trail",
-      "kind": "causal",
+      "kind": "convergence",
       "certainty": "canonical",
-      "label": "Fermín's debt",
-      "shortLabel": "Fermín's debt",
+      "label": "A return to Barcelona",
+      "shortLabel": "A return to Barcelona",
       "books": [
         "The Labyrinth of the Spirits"
       ],
-      "note": "The child Fermín rescued in 1938 returns in 1960 to unravel Valls's conspiracy with the Semperes."
+      "note": "The child of the air raid returns as an investigator.",
+      "locator": "The Labyrinth of the Spirits · Wartime Barcelona → The Labyrinth of the Spirits · Civil Registry",
+      "refs": [
+        23,
+        24,
+        12,
+        25
+      ]
     },
     {
-      "from": "zf-montjuic",
-      "to": "zf-1957-salgado",
-      "kind": "causal",
+      "from": "zf-1957-salgado",
+      "to": "zf-montjuic",
+      "kind": "retrograde",
       "certainty": "canonical",
-      "label": "Past resurfaces",
-      "shortLabel": "Past resurfaces",
+      "label": "Back to prison",
+      "shortLabel": "Back to prison",
       "books": [
         "The Prisoner of Heaven"
       ],
-      "note": "Salgado's Dec 1957 visit cracks open Fermín's silent Montjuïc trauma."
+      "note": "Salgado’s visit prompts Fermín to recall his imprisonment.",
+      "locator": "The Prisoner of Heaven · A Christmas Tale → The Prisoner of Heaven · Fermín’s prison account",
+      "refs": [
+        10,
+        22
+      ]
     },
     {
       "from": "zf-stolen-children",
-      "to": "zf-1959-valls",
-      "kind": "causal",
+      "to": "zf-sisters",
+      "kind": "convergence",
       "certainty": "canonical",
-      "label": "Ariadna's trap",
-      "shortLabel": "Ariadna's trap",
+      "label": "Sisters identified",
+      "shortLabel": "Sisters identified",
       "books": [
         "The Labyrinth of the Spirits"
       ],
-      "note": "The 1940s baby-trafficking victims engineer Minister Valls's 1959 abduction."
+      "note": "The investigation reconnects the names imposed on two girls separated as children.",
+      "locator": "The Labyrinth of the Spirits · The prison files and the sisters’ history → The Labyrinth of the Spirits · Ariadna’s account",
+      "refs": [
+        25,
+        12,
+        13
+      ]
     },
     {
       "from": "zf-1945-dawn",
       "to": "zf-1966-dawn",
-      "kind": "time-loop",
+      "kind": "convergence",
       "certainty": "canonical",
-      "label": "21-yr dawn loop",
-      "shortLabel": "21-yr dawn loop",
+      "label": "Father and son",
+      "shortLabel": "Father and son",
       "books": [
         "The Shadow of the Wind"
       ],
-      "note": "Daniel repeats his father's exact 1945 initiation with his own ten-year-old son Julián."
+      "note": "Daniel repeats an initiation he remembers from 1945.",
+      "locator": "The Shadow of the Wind · Opening visit → The Shadow of the Wind · Closing visit",
+      "refs": [
+        8,
+        14
+      ]
     },
     {
-      "from": "zf-1960-elpinar",
+      "from": "zf-apprentice",
       "to": "zf-1992-chronicle",
       "kind": "convergence",
       "certainty": "canonical",
-      "label": "Quartet written",
-      "shortLabel": "Quartet written",
+      "label": "A family chronicle",
+      "shortLabel": "A family chronicle",
       "books": [
         "The Labyrinth of the Spirits"
       ],
-      "note": "Alicia's surviving dossier enables adult Julián Sempere to write the entire cycle."
+      "note": "Carax helps the younger writer develop the family’s story.",
+      "locator": "The Labyrinth of the Spirits · Julián Sempere’s account → The Labyrinth of the Spirits · Closing frame",
+      "refs": [
+        12,
+        13,
+        7
+      ]
+    },
+    {
+      "from": "zf-angel",
+      "to": "zf-address",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "One clue twice",
+      "shortLabel": "One clue twice",
+      "books": [
+        "The Prisoner of Heaven",
+        "The Labyrinth of the Spirits"
+      ],
+      "note": "Two novels return to the same discovery at Isabella’s grave.",
+      "locator": "The Prisoner of Heaven · Epilogue · 1960 → The Labyrinth of the Spirits · The grave at Montjuïc",
+      "refs": [
+        10,
+        22,
+        25,
+        12
+      ]
+    },
+    {
+      "from": "zf-father",
+      "to": "zf-notebook",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "A second account",
+      "shortLabel": "A second account",
+      "books": [
+        "The Prisoner of Heaven",
+        "The Labyrinth of the Spirits"
+      ],
+      "note": "Isabella’s notebook changes how Daniel can read Fermín’s answer.",
+      "locator": "The Prisoner of Heaven · Return to the bookshop → The Labyrinth of the Spirits · Isabella’s testimony",
+      "refs": [
+        10,
+        25,
+        12,
+        13
+      ]
+    },
+    {
+      "from": "zf-report",
+      "to": "zf-1960-elpinar",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "label": "Reported dead",
+      "shortLabel": "Reported dead",
+      "books": [
+        "The Labyrinth of the Spirits"
+      ],
+      "note": "The official announcement precedes Daniel’s meeting with the still living Valls.",
+      "locator": "The Labyrinth of the Spirits · The order to stop → The Labyrinth of the Spirits · The hidden cell and the metro",
+      "refs": [
+        25,
+        12
+      ]
+    },
+    {
+      "from": "zf-manuscript",
+      "to": "zf-nuria-paris",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Nuria takes over",
+      "shortLabel": "Nuria takes over",
+      "books": [
+        "The Shadow of the Wind"
+      ],
+      "note": "Daniel reads the account of the author’s years in Paris.",
+      "locator": "The Shadow of the Wind · City of Shadows to Nuria Monfort → The Shadow of the Wind · Nuria Monfort · Paris",
+      "refs": [
+        8,
+        14
+      ]
     }
   ]
 }

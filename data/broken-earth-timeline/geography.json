@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "Syl Anagist (-40,000 yrs) + Stillness Seasons (Yrs 1–3)",
+  "calendar": "Narrative order and relative story time",
   "sources": [
     "https://en.wikipedia.org/wiki/The_Broken_Earth",
     "https://en.wikipedia.org/wiki/The_Fifth_Season_(novel)",
@@ -27,7 +27,15 @@
     "https://www.supersummary.com/the-obelisk-gate/chapters-17-20-summary/",
     "https://www.supersummary.com/the-stone-sky/prologue-interlude-1-summary/",
     "https://www.supersummary.com/the-stone-sky/chapters-9-11-summary/",
-    "https://www.supersummary.com/the-stone-sky/chapter-12-coda-summary/"
+    "https://www.supersummary.com/the-stone-sky/chapter-12-coda-summary/",
+    "https://www.litcharts.com/lit/the-fifth-season/summary",
+    "https://www.supersummary.com/the-obelisk-gate/chapters-9-12-summary/",
+    "https://www.supersummary.com/the-obelisk-gate/chapters-13-16-summary/",
+    "https://www.litcharts.com/lit/the-fifth-season/chapter-4-syenite-cut-and-polished",
+    "https://www.litcharts.com/lit/the-fifth-season/chapter-6-damaya-grinding-to-a-halt",
+    "https://www.litcharts.com/lit/the-fifth-season/chapter-12-syenite-finds-a-new-toy",
+    "https://www.litcharts.com/lit/the-fifth-season/chapter-14-syenite-breaks-her-toys",
+    "https://www.litcharts.com/lit/the-fifth-season/chapter-22-syenite-fractured"
   ],
   "note": "Read left to right for the order of the selected scenes within each book. Vertical position follows the characters’ lives and the history of the Stillness. Spacing within each book marks the sequence of selected scenes. Each volume arc follows the reading order. Individual routes follow a life in story time.",
   "warp": {
@@ -119,37 +127,37 @@
       {
         "t": 50,
         "segment": "syl-anagist",
-        "label": "~40,000 Yrs Prior",
+        "label": "Syl Anagist",
         "major": true
       },
       {
         "t": 150,
         "segment": "damaya-youth",
-        "label": "~35–30 Yrs Pre-Rift",
+        "label": "Damaya",
         "major": true
       },
       {
         "t": 250,
         "segment": "syenite-years",
-        "label": "~20–10 Yrs Pre-Rift",
+        "label": "Syenite",
         "major": true
       },
       {
         "t": 350,
         "segment": "season-yr1",
-        "label": "Rifting · Year 1",
+        "label": "The Rift",
         "major": true
       },
       {
         "t": 450,
         "segment": "season-yr2",
-        "label": "Season Year 2",
+        "label": "Castrima and Found Moon",
         "major": true
       },
       {
         "t": 550,
         "segment": "stone-sky-yr3",
-        "label": "Season Year 3",
+        "label": "The Moon’s return",
         "major": true
       }
     ]
@@ -190,7 +198,7 @@
     {
       "id": "bk-1",
       "label": "The Obelisk Gate",
-      "dates": "Fifth Season · Years 1–2",
+      "dates": "Tirimo to the siege",
       "t0": 100,
       "t1": 200,
       "segment": "bk-1",
@@ -217,7 +225,7 @@
     {
       "id": "essun-braid",
       "label": "Damaya / Syenite / Essun",
-      "sublabel": "Braided 42-Yr Identity Arc",
+      "sublabel": "Three names, one life",
       "kind": "personal",
       "tint": "#286d8a"
     },
@@ -239,33 +247,30 @@
   "events": [
     {
       "id": "be-niess-tuners",
-      "name": "Syl Anagist Breeds Tuners",
+      "name": "Kelenli meets the tuners",
       "t": 16,
       "segment": "syl-anagist",
-      "date": "~40,000 Yrs Ago",
+      "date": "Ancient Syl Anagist",
       "era": "syl-anagist",
       "track": "earth-deep",
       "kind": "birth",
       "books": [
         "The Stone Sky"
       ],
-      "note": "To tap infinite magic from Earth's living core via the Plutonic Engine, the Conductors of Syl Anagist engineer six Tuners—including Kelenli, Houwha, Gaewha, Remwha, and Bim.",
-      "tRange": [
-        7,
-        25
-      ],
+      "note": "Houwha remembers his work as a tuner. Kelenli arrives to teach the tuners what their engineered society has concealed.",
       "order": 205.0,
       "orderSegment": "bk-2",
       "refs": [
         18
-      ]
+      ],
+      "locator": "The Stone Sky · Prologue and Interlude 1, Syl Anagist Five"
     },
     {
       "id": "be-briar-patch",
       "name": "Tuners Find the Briar Patch",
       "t": 44,
       "segment": "syl-anagist",
-      "date": "~40,000 Yrs Ago",
+      "date": "Before activation",
       "era": "syl-anagist",
       "track": "earth-deep",
       "kind": "revelation",
@@ -273,23 +278,20 @@
       "books": [
         "The Stone Sky"
       ],
-      "note": "Discovering that Syl Anagist's green utopia runs on enslaved, tortured Niess ancestors trapped inside the Briar Patch, Kelenli teaches Houwha and the Tuners to rebel.",
-      "tRange": [
-        35,
-        53
-      ],
+      "note": "The Briar Patch draws power from captive bodies. Houwha understands the fate the city has prepared for the tuners.",
       "order": 230.7,
       "orderSegment": "bk-2",
       "refs": [
         19
-      ]
+      ],
+      "locator": "The Stone Sky · Interlude 5, Syl Anagist One"
     },
     {
       "id": "be-shattering",
-      "name": "Shattering Exiles the Moon",
+      "name": "The Moon is lost",
       "t": 72,
       "segment": "syl-anagist",
-      "date": "~40,000 Yrs Ago",
+      "date": "Activation day",
       "era": "syl-anagist",
       "track": "earth-deep",
       "kind": "apocalypse",
@@ -297,46 +299,42 @@
       "books": [
         "The Stone Sky"
       ],
-      "note": "When Houwha and the Tuners turn the obelisk network against Syl Anagist, Father Earth's fury shatters the world, flings the Moon out of orbit, and inaugurates forty millennia of Fifth Seasons.",
-      "tRange": [
-        63,
-        81
-      ],
+      "note": "The tuners try to redirect the Plutonic Engine. Earth retaliates. The struggle drives the Moon out of its orbit and begins the Seasons.",
       "order": 256.4,
       "orderSegment": "bk-2",
       "refs": [
-        20
-      ]
+        20,
+        3
+      ],
+      "locator": "The Stone Sky · Interlude 6, Syl Anagist Zero"
     },
     {
       "id": "be-hoa-stone-eater",
-      "name": "Houwha Turns to Stone Eater",
+      "name": "Houwha becomes Hoa",
       "t": 90,
       "segment": "syl-anagist",
-      "date": "~40,000 Yrs Ago",
+      "date": "After the Shattering",
       "era": "syl-anagist",
       "track": "earth-deep",
       "kind": "paradox",
       "books": [
         "The Stone Sky"
       ],
-      "note": "Surviving the Shattering by merging with the obelisk network, Houwha (Hoa), Antimony, and Steel become immortal Stone Eaters who wait 40,000 years for the Moon's return.",
-      "tRange": [
-        81,
-        96
-      ],
+      "note": "Houwha survives as a stone eater. The ancient tuner and Essun’s companion Hoa are the same speaker.",
       "order": 269.3,
       "orderSegment": "bk-2",
       "refs": [
-        20
-      ]
+        20,
+        3
+      ],
+      "locator": "The Stone Sky · Interlude 6, aftermath of activation"
     },
     {
       "id": "be-palela-taken",
       "name": "Schaffa Takes Damaya",
       "t": 116,
       "segment": "damaya-youth",
-      "date": "Essun Age ~7",
+      "date": "Childhood",
       "era": "damaya-youth",
       "track": "essun-braid",
       "kind": "divergence",
@@ -344,13 +342,14 @@
       "books": [
         "The Fifth Season"
       ],
-      "note": "After an uncontrolled orogenic instinct exposes her in Palela, terrified parents hand young Damaya over to Guardian Schaffa for transport to the Yumenes Fulcrum.",
+      "note": "Damaya’s family confines her after her power becomes visible. Schaffa takes her away for Fulcrum training.",
       "order": 18.8,
       "orderSegment": "bk-0",
       "refs": [
         9,
         7
-      ]
+      ],
+      "locator": "The Fifth Season · Chapter 2, the barn"
     },
     {
       "id": "be-hand-broken",
@@ -365,16 +364,18 @@
       "books": [
         "The Fifth Season"
       ],
-      "note": "To prove whether Damaya can suppress lethal reflexive orogeny under agony, Schaffa calmly shatters her hand on the road—defining her lifelong trauma and discipline.",
+      "note": "Schaffa breaks Damaya’s hand to test whether she can resist reacting with orogeny under unbearable pain.",
       "order": 32.7,
       "orderSegment": "bk-0",
       "refs": [
-        7
-      ]
+        7,
+        25
+      ],
+      "locator": "The Fifth Season · Chapter 6, Schaffa’s test"
     },
     {
       "id": "be-fulcrum-binof",
-      "name": "Damaya & Binof Enter Deadciv",
+      "name": "Binof and Damaya enter the chamber",
       "t": 166,
       "segment": "damaya-youth",
       "date": "At the Fulcrum",
@@ -384,13 +385,14 @@
       "books": [
         "The Fifth Season"
       ],
-      "note": "Sneaking into a forbidden Deadciv chamber with fearless noble girl Binof (who will grow up to become geomest Tonkee), Damaya glimpses a living obelisk socket.",
+      "note": "Binof leads Damaya into a restricted chamber. The Guardian who finds them behaves as if another will has taken over.",
       "order": 60.4,
       "orderSegment": "bk-0",
       "refs": [
         12,
         7
-      ]
+      ],
+      "locator": "The Fifth Season · Chapter 17, the forbidden chamber"
     },
     {
       "id": "be-ring-test",
@@ -410,14 +412,15 @@
       "refs": [
         12,
         7
-      ]
+      ],
+      "locator": "The Fifth Season · Chapter 17, the first ring"
     },
     {
       "id": "be-allia-mission",
       "name": "Syenite & Alabaster to Allia",
       "t": 214,
       "segment": "syenite-years",
-      "date": "Essun Age ~22",
+      "date": "Four rings",
       "era": "syenite-years",
       "track": "essun-braid",
       "kind": "milestone",
@@ -425,19 +428,21 @@
       "books": [
         "The Fifth Season"
       ],
-      "note": "Ordered to breed a powerful heir and clear coral blocking Allia's harbor, ambitious four-ring Syenite travels east along the Imperial Highway with bitter ten-ring master Alabaster.",
+      "note": "Syenite must clear the harbor at Allia and conceive a child with Alabaster. Neither chose the pairing.",
       "order": 25.8,
       "orderSegment": "bk-0",
       "refs": [
-        7
-      ]
+        7,
+        24
+      ],
+      "locator": "The Fifth Season · Chapter 4, the assignment"
     },
     {
       "id": "be-node-station",
-      "name": "Horror of the Node Maintainer",
+      "name": "The node maintainer",
       "t": 234,
       "segment": "syenite-years",
-      "date": "Imperial Highway",
+      "date": "On the highway",
       "era": "syenite-years",
       "track": "stillness-comms",
       "kind": "revelation",
@@ -445,20 +450,41 @@
       "books": [
         "The Fifth Season"
       ],
-      "note": "Forcing Syenite to witness a drugged, lobotomized child wired into a Fulcrum node station to quell local tremors, Alabaster shatters her faith in the Sanzed Empire forever.",
+      "note": "Alabaster shows Syenite a dead orogene child whose body the Fulcrum used to suppress earthquakes.",
       "order": 39.6,
       "orderSegment": "bk-0",
       "refs": [
         10,
         7
-      ]
+      ],
+      "locator": "The Fifth Season · Chapter 8, the node station"
+    },
+    {
+      "id": "be-harbor",
+      "t": 248,
+      "track": "essun-braid",
+      "kind": "discovery",
+      "name": "The harbor hides an obelisk",
+      "date": "Before Edki’s arrival",
+      "note": "Syenite tries to clear the coral at Allia and finds the obstruction conceals something her usual senses cannot reach.",
+      "segment": "syenite-years",
+      "era": "syenite-years",
+      "books": [
+        "The Fifth Season"
+      ],
+      "locator": "The Fifth Season · Chapter 12, the harbor",
+      "refs": [
+        26
+      ],
+      "order": 50,
+      "orderSegment": "bk-0"
     },
     {
       "id": "be-garnet-obelisk",
-      "name": "Garnet Obelisk Shatters Allia",
+      "name": "The destruction of Allia",
       "t": 256,
       "segment": "syenite-years",
-      "date": "Allia Harbor",
+      "date": "Allia",
       "era": "syenite-years",
       "track": "essun-braid",
       "kind": "battle",
@@ -466,39 +492,64 @@
       "books": [
         "The Fifth Season"
       ],
-      "note": "Betrayed by Allia's Guardian-backed leaders over a buried obelisk, Syenite instinctively channels the rising Garnet Obelisk to obliterate the harbor before Stone Eater Antimony whisks them away.",
+      "note": "A Guardian attacks the pair. Syenite reaches for the garnet obelisk and the town is destroyed.",
       "order": 53.5,
       "orderSegment": "bk-0",
       "refs": [
-        7
-      ]
+        7,
+        27
+      ],
+      "locator": "The Fifth Season · Chapter 14, Edki’s attack"
+    },
+    {
+      "id": "be-antimony",
+      "t": 264,
+      "track": "earth-deep",
+      "kind": "jump",
+      "name": "Antimony saves the pair",
+      "date": "After Allia",
+      "note": "Syenite and Alabaster wake on Meov after Antimony takes them through the rock.",
+      "segment": "syenite-years",
+      "era": "syenite-years",
+      "books": [
+        "The Fifth Season"
+      ],
+      "locator": "The Fifth Season · Meov after Allia",
+      "refs": [
+        1,
+        21
+      ],
+      "order": 57,
+      "orderSegment": "bk-0"
     },
     {
       "id": "be-meov-family",
-      "name": "Exile on Meov & Birth of Coru",
+      "name": "A family on Meov",
       "t": 274,
       "segment": "syenite-years",
-      "date": "~15–12 Yrs Pre-Rift",
+      "date": "Before the raid",
       "era": "syenite-years",
       "track": "essun-braid",
       "kind": "birth",
       "books": [
         "The Fifth Season"
       ],
-      "note": "On the hidden pirate island of Meov where untrained orogenes live free, Syenite builds a loving polyamorous family with Alabaster and Innon and gives birth to son Corundum.",
+      "note": "Syenite and Alabaster make a family with Innon. Their son Corundum grows up outside the Fulcrum.",
       "order": 81.2,
       "orderSegment": "bk-0",
       "refs": [
         14,
-        7
-      ]
+        7,
+        21
+      ],
+      "locator": "The Fifth Season · Meov and the birth of Corundum"
     },
     {
       "id": "be-meov-raid",
-      "name": "Fulcrum Raids Meov; Coru Dies",
+      "name": "The raid on Meov",
       "t": 292,
       "segment": "syenite-years",
-      "date": "~10 Yrs Pre-Rift",
+      "date": "Ten years before the Rift",
       "era": "syenite-years",
       "track": "essun-braid",
       "kind": "death",
@@ -506,20 +557,64 @@
       "books": [
         "The Fifth Season"
       ],
-      "note": "When Schaffa's Fulcrum warships storm Meov and kill Innon, Syenite suffocates infant Coru rather than surrender him to the nodes, breaks Schaffa's skull with an obelisk, and disappears into Tirimo as Essun.",
+      "note": "Innon dies in the assault. Syenite kills Corundum rather than let Schaffa take him to the Fulcrum.",
       "order": 88.1,
       "orderSegment": "bk-0",
       "refs": [
         15,
-        7
-      ]
+        7,
+        28,
+        21
+      ],
+      "locator": "The Fifth Season · Chapter 22, Schaffa returns"
+    },
+    {
+      "id": "be-schaffa-survives",
+      "t": 294,
+      "track": "nassun-track",
+      "kind": "milestone",
+      "name": "Schaffa survives Meov",
+      "date": "Ten years before the Rift",
+      "note": "Schaffa accepts help from Earth to survive underwater. Much of his memory is lost. This flashback precedes his work at Found Moon.",
+      "segment": "syenite-years",
+      "era": "syenite-years",
+      "books": [
+        "The Obelisk Gate"
+      ],
+      "locator": "The Obelisk Gate · Schaffa awakens beneath the sea",
+      "refs": [
+        2,
+        16
+      ],
+      "order": 114,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "be-alabaster-corepoint",
+      "t": 296,
+      "track": "earth-deep",
+      "kind": "revelation",
+      "name": "Alabaster’s earlier journey",
+      "date": "After Meov",
+      "note": "Alabaster tells Essun how Antimony took him to Corepoint and why the missing Moon matters.",
+      "segment": "syenite-years",
+      "era": "syenite-years",
+      "books": [
+        "The Obelisk Gate"
+      ],
+      "locator": "The Obelisk Gate · Chapter 10, Alabaster’s account",
+      "refs": [
+        22
+      ],
+      "order": 153,
+      "orderSegment": "bk-1"
     },
     {
       "id": "be-rifting-day",
       "name": "Alabaster Rifts Yumenes",
       "t": 314,
       "segment": "season-yr1",
-      "date": "Rifting Day · Yr 1",
+      "date": "Rifting day",
       "era": "season-yr1",
       "track": "stillness-comms",
       "kind": "apocalypse",
@@ -527,20 +622,22 @@
       "books": [
         "The Fifth Season"
       ],
-      "note": "Tapping the ancient obelisk network at Yumenes, Alabaster tears a continental magma rift straight across the Stillness—igniting the final, potentially eternal Fifth Season.",
+      "note": "Alabaster cracks the continent. His identity and his purpose emerge much later.",
       "order": 5.0,
       "orderSegment": "bk-0",
       "refs": [
         6,
-        7
-      ]
+        7,
+        21
+      ],
+      "locator": "The Fifth Season · Prologue, Yumenes"
     },
     {
       "id": "be-tirimo-tragedy",
-      "name": "Jija Kills Uche & Takes Nassun",
-      "t": 330,
+      "name": "Essun finds Uche",
+      "t": 314,
       "segment": "season-yr1",
-      "date": "Rifting Day · Yr 1",
+      "date": "Rifting day",
       "era": "season-yr1",
       "track": "essun-braid",
       "kind": "death",
@@ -548,40 +645,84 @@
       "books": [
         "The Fifth Season"
       ],
-      "note": "On the exact day the continent splits, 42-year-old Essun returns home in Tirimo to discover Jija has beaten toddler Uche to death for orogeny and fled south with ten-year-old Nassun.",
+      "note": "Essun finds Uche dead and Nassun missing. The second novel returns to the same loss from Nassun’s side.",
       "order": 11.9,
       "orderSegment": "bk-0",
       "refs": [
         8,
-        7
-      ]
+        7,
+        16
+      ],
+      "locator": "The Fifth Season · Chapter 1, Tirimo"
+    },
+    {
+      "id": "be-nassun-south",
+      "name": "Nassun leaves with Jija",
+      "t": 315,
+      "segment": "season-yr1",
+      "date": "Rifting day onward",
+      "era": "season-yr1",
+      "track": "nassun-track",
+      "kind": "milestone",
+      "books": [
+        "The Obelisk Gate"
+      ],
+      "note": "Nassun finds Uche’s body and realizes that Jija knows she is an orogene. They head south to seek a supposed cure.",
+      "order": 105.0,
+      "orderSegment": "bk-1",
+      "refs": [
+        16
+      ],
+      "locator": "The Obelisk Gate · Opening, Nassun comes home"
+    },
+    {
+      "id": "be-hoa-child",
+      "t": 343,
+      "track": "essun-braid",
+      "kind": "convergence",
+      "name": "Essun finds Hoa",
+      "date": "Outside Tirimo",
+      "note": "A strange child follows Essun. Hoa can sense the trail of her missing daughter.",
+      "segment": "season-yr1",
+      "era": "season-yr1",
+      "books": [
+        "The Fifth Season"
+      ],
+      "locator": "The Fifth Season · The child on the road",
+      "refs": [
+        1,
+        21
+      ],
+      "order": 29,
+      "orderSegment": "bk-0"
     },
     {
       "id": "be-hoa-tonkee",
-      "name": "Essun Joins Hoa & Tonkee",
+      "name": "Tonkee joins Essun and Hoa",
       "t": 358,
       "segment": "season-yr1",
-      "date": "Season Yr 1",
+      "date": "On the road",
       "era": "season-yr1",
       "track": "essun-braid",
       "kind": "milestone",
       "books": [
         "The Fifth Season"
       ],
-      "note": "Accompanied by alabaster-skinned boy Hoa (secretly ancient Stone Eater Houwha) and sharp-tongued geomest Tonkee (grown-up Binof), Essun navigates refugee hysteria southward.",
+      "note": "Essun and Hoa travel with Tonkee, a geomest who knows more about the obelisks than she lets on.",
       "order": 46.5,
       "orderSegment": "bk-0",
       "refs": [
         11,
         7
-      ]
+      ],
+      "locator": "The Fifth Season · Chapter 13, the travelers"
     },
     {
       "id": "be-castrima-arrival",
       "name": "Refugees Descend to Castrima",
       "t": 388,
       "segment": "season-yr1",
-      "date": "Late Year 1",
+      "date": "After Tirimo",
       "era": "season-yr1",
       "track": "stillness-comms",
       "kind": "revelation",
@@ -589,20 +730,21 @@
       "books": [
         "The Fifth Season"
       ],
-      "note": "Ykka leads Essun and her companions into the vast geode beneath Castrima.",
+      "note": "Ykka leads Essun and her companions below ground, where orogenes and stills share a settlement.",
       "order": 74.2,
       "orderSegment": "bk-0",
       "refs": [
         13,
         7
-      ]
+      ],
+      "locator": "The Fifth Season · Chapter 18, the geode"
     },
     {
       "id": "be-reunion",
       "name": "Essun Reunites with Alabaster",
       "t": 396,
       "segment": "season-yr1",
-      "date": "Late Year 1",
+      "date": "Castrima",
       "era": "season-yr1",
       "track": "essun-braid",
       "kind": "revelation",
@@ -610,39 +752,21 @@
       "books": [
         "The Fifth Season"
       ],
-      "note": "Essun finds Alabaster in Castrima’s infirmary. Their conversation returns to the loss of Corundum on Meov.",
+      "note": "Essun finds Alabaster. The reunion joins the three accounts of her life. His question about the Moon opens a much older story.",
       "order": 95.0,
       "orderSegment": "bk-0",
       "refs": [
         15,
         7
-      ]
-    },
-    {
-      "id": "be-nassun-south",
-      "name": "Jija Marches Nassun South",
-      "t": 414,
-      "segment": "season-yr2",
-      "date": "Season Yrs 1–2",
-      "era": "season-yr2",
-      "track": "nassun-track",
-      "kind": "milestone",
-      "books": [
-        "The Obelisk Gate"
       ],
-      "note": "Torn between terrified hatred of orogenes and fierce devotion to his daughter, Jija marches young Nassun hundreds of miles toward the Antarctic rim.",
-      "order": 105.0,
-      "orderSegment": "bk-1",
-      "refs": [
-        16
-      ]
+      "locator": "The Fifth Season · Chapter 23, the infirmary"
     },
     {
       "id": "be-alabaster-teach",
-      "name": "Dying Alabaster Teaches Gate",
+      "name": "Alabaster teaches Essun",
       "t": 434,
       "segment": "season-yr2",
-      "date": "Season Yr 2",
+      "date": "At Castrima",
       "era": "season-yr2",
       "track": "essun-braid",
       "kind": "revelation",
@@ -650,19 +774,21 @@
       "books": [
         "The Obelisk Gate"
       ],
-      "note": "Before his body petrifies completely, Alabaster teaches Essun to perceive silver magic, reveals the vanished Moon's orbit, and entrusts her with opening the Obelisk Gate.",
+      "note": "Alabaster teaches Essun to perceive silver threads of magic while his body turns to stone.",
       "order": 127.5,
       "orderSegment": "bk-1",
       "refs": [
-        16
-      ]
+        16,
+        2
+      ],
+      "locator": "The Obelisk Gate · Alabaster’s lessons in Castrima"
     },
     {
       "id": "be-found-moon",
-      "name": "Schaffa & Steel Train Nassun",
+      "name": "Schaffa shelters Nassun",
       "t": 454,
       "segment": "season-yr2",
-      "date": "Season Yr 2",
+      "date": "At Found Moon",
       "era": "season-yr2",
       "track": "nassun-track",
       "kind": "discovery",
@@ -670,39 +796,121 @@
       "books": [
         "The Obelisk Gate"
       ],
-      "note": "Inside the Antarctic sanctuary of Found Moon, brain-damaged, gentle Schaffa loves Nassun as a daughter while Steel quietly steers her toward pulling the Moon down to destroy Earth.",
+      "note": "Schaffa rejects the idea that Nassun needs curing. She learns that the silver she can draw from his body eases his pain.",
       "order": 150.0,
       "orderSegment": "bk-1",
       "refs": [
-        16
-      ]
+        16,
+        22
+      ],
+      "locator": "The Obelisk Gate · Chapter 9, Nassun and Schaffa"
     },
     {
-      "id": "be-jija-silver",
-      "name": "Nassun Petrifies Jija",
-      "t": 472,
-      "segment": "season-yr2",
-      "date": "Season Yr 2",
-      "era": "season-yr2",
+      "id": "be-eitz",
+      "t": 459,
       "track": "nassun-track",
       "kind": "death",
-      "major": true,
+      "name": "Nassun reaches an obelisk",
+      "date": "At Found Moon",
+      "note": "When Eitz wakes Nassun from a nightmare she reaches for an obelisk and turns him to stone.",
+      "segment": "season-yr2",
+      "era": "season-yr2",
       "books": [
         "The Obelisk Gate"
       ],
-      "note": "Realizing Found Moon cannot 'cure' Nassun, Jija attacks her in despair; Nassun instinctively channels obelisk silver, petrifying her father and sealing her resolve to end the world.",
-      "order": 195.0,
-      "orderSegment": "bk-1",
+      "locator": "The Obelisk Gate · Chapter 12, the nightmare",
+      "refs": [
+        22
+      ],
+      "order": 156,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "be-tonkee-shard",
+      "t": 463,
+      "track": "stillness-comms",
+      "kind": "milestone",
+      "name": "The shard attacks Tonkee",
+      "date": "Castrima control room",
+      "note": "An ancient shard enters Tonkee’s arm. The danger resembles the mechanism that gives Guardians their powers.",
+      "segment": "season-yr2",
+      "era": "season-yr2",
+      "books": [
+        "The Obelisk Gate"
+      ],
+      "locator": "The Obelisk Gate · Chapter 13, the relics",
+      "refs": [
+        23
+      ],
+      "order": 159,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "be-rennanis-siege",
+      "t": 470,
+      "track": "stillness-comms",
+      "kind": "battle",
+      "name": "Rennanis makes its demand",
+      "date": "Before the invasion",
+      "note": "The rival comm’s ultimatum threatens the fragile coexistence of orogenes and stills in Castrima.",
+      "segment": "season-yr2",
+      "era": "season-yr2",
+      "books": [
+        "The Obelisk Gate"
+      ],
+      "locator": "The Obelisk Gate · Chapter 14, the meeting",
+      "refs": [
+        23
+      ],
+      "order": 162,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "be-antarctic-fulcrum",
+      "t": 473,
+      "track": "nassun-track",
+      "kind": "revelation",
+      "name": "The Antarctic Fulcrum",
+      "date": "Before the final attack",
+      "note": "Schaffa takes Nassun to a Fulcrum. Steel offers her a different use for her abilities.",
+      "segment": "season-yr2",
+      "era": "season-yr2",
+      "books": [
+        "The Obelisk Gate"
+      ],
+      "locator": "The Obelisk Gate · Chapter 15, Nassun’s visit",
+      "refs": [
+        23
+      ],
+      "order": 165,
+      "orderSegment": "bk-1"
+    },
+    {
+      "id": "be-alabaster-stone",
+      "t": 485,
+      "track": "essun-braid",
+      "kind": "death",
+      "name": "Alabaster turns to stone",
+      "date": "During the siege",
+      "note": "Essun finds Alabaster completely petrified. Antimony carries his last message.",
+      "segment": "season-yr2",
+      "era": "season-yr2",
+      "books": [
+        "The Obelisk Gate"
+      ],
+      "locator": "The Obelisk Gate · Chapter 18, the infirmary",
       "refs": [
         17
-      ]
+      ],
+      "order": 169,
+      "orderSegment": "bk-1"
     },
     {
       "id": "be-obelisk-gate",
-      "name": "Essun Fires the Obelisk Gate",
+      "name": "Essun opens the Gate",
       "t": 490,
       "segment": "season-yr2",
-      "date": "Late Year 2",
+      "date": "Siege of Castrima",
       "era": "season-yr2",
       "track": "stillness-comms",
       "kind": "battle",
@@ -710,38 +918,41 @@
       "books": [
         "The Obelisk Gate"
       ],
-      "note": "As Rennanis's army invades Castrima's tunnels, Essun seizes the Obelisk Gate, obliterates the besiegers, and breaks the geode—turning her own arm to stone.",
+      "note": "Ykka joins the orogenes’ powers. Stone eaters break the defense and Essun uses the Gate against the invaders. The geode can no longer sustain the comm.",
       "order": 172.5,
       "orderSegment": "bk-1",
       "refs": [
         17
-      ]
+      ],
+      "locator": "The Obelisk Gate · Chapter 19, the siege"
     },
     {
-      "id": "be-rennanis-trek",
-      "name": "Castrima Claims Rennanis",
-      "t": 520,
-      "segment": "stone-sky-yr3",
-      "date": "Season Yr 3",
-      "era": "stone-sky-yr3",
-      "track": "stillness-comms",
-      "kind": "milestone",
+      "id": "be-jija-silver",
+      "name": "Nassun turns Jija to stone",
+      "t": 493,
+      "segment": "season-yr2",
+      "date": "After Jija loses hope",
+      "era": "season-yr2",
+      "track": "nassun-track",
+      "kind": "death",
+      "major": true,
       "books": [
-        "The Stone Sky"
+        "The Obelisk Gate"
       ],
-      "note": "With Castrima ruined, Ykka leads thousands across the ash wastes to occupy deserted Rennanis, where Essun leaves Lerna's quiet love behind to descend toward Corepoint with Hoa, Tonkee, and Hjarka.",
-      "order": 243.6,
-      "orderSegment": "bk-2",
+      "note": "Jija attacks his daughter. Nassun turns him to stone and accepts Steel’s invitation to end the world.",
+      "order": 195.0,
+      "orderSegment": "bk-1",
       "refs": [
-        19
-      ]
+        17
+      ],
+      "locator": "The Obelisk Gate · Chapter 20, Jija’s last attack"
     },
     {
       "id": "be-vehimal-core",
-      "name": "Nassun Rides Core Vehimal",
-      "t": 546,
+      "name": "Nassun crosses the core",
+      "t": 518,
       "segment": "stone-sky-yr3",
-      "date": "Season Yr 3",
+      "date": "Journey to Corepoint",
       "era": "stone-sky-yr3",
       "track": "nassun-track",
       "kind": "jump",
@@ -749,19 +960,81 @@
       "books": [
         "The Stone Sky"
       ],
-      "note": "Determined to save dying Schaffa by ending all suffering, Nassun enters buried Syl Anagist's polar shaft and rides an ancient vehimal straight through the planet's core toward antipodal Corepoint.",
+      "note": "The vehicle carries Nassun and Schaffa through Earth’s core. Earth speaks directly to her as the passage overwhelms Schaffa.",
       "order": 217.9,
       "orderSegment": "bk-2",
       "refs": [
         19
-      ]
+      ],
+      "locator": "The Stone Sky · Chapter 10, the vehimal"
+    },
+    {
+      "id": "be-rennanis-trek",
+      "name": "Castrima reaches Rennanis",
+      "t": 520,
+      "segment": "stone-sky-yr3",
+      "date": "After crossing the desert",
+      "era": "stone-sky-yr3",
+      "track": "stillness-comms",
+      "kind": "milestone",
+      "books": [
+        "The Stone Sky"
+      ],
+      "note": "The displaced comm reaches Rennanis. Essun learns that Nassun intends to use the obelisks.",
+      "order": 243.6,
+      "orderSegment": "bk-2",
+      "refs": [
+        19
+      ],
+      "locator": "The Stone Sky · Chapter 11, arrival at Rennanis"
+    },
+    {
+      "id": "be-journal",
+      "t": 550,
+      "track": "nassun-track",
+      "kind": "discovery",
+      "name": "Nassun reads the journal",
+      "date": "At Corepoint",
+      "note": "With Schaffa unconscious, Nassun reads the account Alabaster left in the city and sees the Moon for herself.",
+      "segment": "stone-sky-yr3",
+      "era": "stone-sky-yr3",
+      "books": [
+        "The Stone Sky"
+      ],
+      "locator": "The Stone Sky · Chapter 12, the apartment",
+      "refs": [
+        20
+      ],
+      "order": 250,
+      "orderSegment": "bk-2"
+    },
+    {
+      "id": "be-crossing",
+      "t": 561,
+      "track": "stillness-comms",
+      "kind": "death",
+      "name": "Hoa carries the travelers",
+      "date": "Before the confrontation",
+      "note": "Opposing stone eaters attack the travelers on the way through Earth. Lerna dies before the group reaches Corepoint.",
+      "segment": "stone-sky-yr3",
+      "era": "stone-sky-yr3",
+      "books": [
+        "The Stone Sky"
+      ],
+      "locator": "The Stone Sky · Chapter 13, journey through Earth",
+      "refs": [
+        20,
+        3
+      ],
+      "order": 275,
+      "orderSegment": "bk-2"
     },
     {
       "id": "be-corepoint-duel",
-      "name": "Corepoint Duel & Essun's Stone",
+      "name": "Essun lets go",
       "t": 572,
       "segment": "stone-sky-yr3",
-      "date": "Final Perigee",
+      "date": "At Corepoint",
       "era": "stone-sky-yr3",
       "track": "essun-braid",
       "kind": "convergence",
@@ -769,19 +1042,20 @@
       "books": [
         "The Stone Sky"
       ],
-      "note": "At antipodal Corepoint as the Moon sweeps past perigee, Essun fights Nassun over the Obelisk Gate—then releases her hold so Nassun won't burn up, turning wholly to stone out of motherly love.",
+      "note": "Essun releases her hold on the Gate to spare Nassun. Her body turns to stone.",
       "order": 282.1,
       "orderSegment": "bk-2",
       "refs": [
         20
-      ]
+      ],
+      "locator": "The Stone Sky · Chapter 13, the competing demands"
     },
     {
       "id": "be-moon-restored",
-      "name": "Nassun Catches Moon; Rebirth",
+      "name": "Nassun returns the Moon",
       "t": 592,
       "segment": "stone-sky-yr3",
-      "date": "Post-Perigee",
+      "date": "After Essun yields",
       "era": "stone-sky-yr3",
       "track": "earth-deep",
       "kind": "convergence",
@@ -789,113 +1063,308 @@
       "books": [
         "The Stone Sky"
       ],
-      "note": "Honoring her mother's last mercy, Nassun uses the Gate to pull the Moon back into orbit—healing Father Earth's 40,000-year rage and ending the Fifth Seasons—while Hoa patiently remakes Essun as a Stone Eater.",
+      "note": "Nassun changes her purpose and brings the Moon back into orbit. The next generation can live without recurring Seasons.",
       "order": 295.0,
       "orderSegment": "bk-2",
       "refs": [
         20
-      ]
+      ],
+      "locator": "The Stone Sky · Chapter 13, Nassun’s decision"
+    },
+    {
+      "id": "be-essun-reborn",
+      "t": 598,
+      "track": "essun-braid",
+      "kind": "birth",
+      "name": "Essun wakes in stone",
+      "date": "After the Moon returns",
+      "note": "Hoa waits beside the geode. As Essun emerges in a new form, his account gives her back the story of her human life.",
+      "segment": "stone-sky-yr3",
+      "era": "stone-sky-yr3",
+      "books": [
+        "The Stone Sky"
+      ],
+      "locator": "The Stone Sky · Coda",
+      "refs": [
+        3,
+        20
+      ],
+      "order": 298,
+      "orderSegment": "bk-2"
     }
   ],
   "links": [
     {
       "from": "be-shattering",
       "to": "be-moon-restored",
-      "kind": "time-loop",
-      "certainty": "canonical",
-      "label": "40k-yr Moon orbit",
-      "shortLabel": "40k-yr Moon orbit",
+      "kind": "causal",
+      "label": "Orbit restored",
+      "shortLabel": "Orbit restored",
       "books": [
         "The Stone Sky"
       ],
-      "note": "The Moon flung away during Syl Anagist's Shattering is caught and restored by Nassun 40,000 years later."
+      "note": "Nassun reverses the ancient loss of the Moon.",
+      "locator": "The Stone Sky · Chapter 13, Nassun’s decision",
+      "refs": [
+        20,
+        3
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "be-hoa-stone-eater",
       "to": "be-hoa-tonkee",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Houwha = Hoa",
-      "shortLabel": "Houwha = Hoa",
+      "kind": "convergence",
+      "label": "Hoa and Houwha",
+      "shortLabel": "Hoa and Houwha",
       "books": [
         "The Stone Sky",
         "The Fifth Season"
       ],
-      "note": "The alabaster boy accompanying Essun is ancient Tuner Houwha, waiting forty millennia to end the Seasons."
+      "note": "Essun and Hoa travel with Tonkee, a geomest who knows more about the obelisks than she lets on.",
+      "locator": "The Fifth Season · Chapter 13, the travelers",
+      "refs": [
+        20,
+        3,
+        11,
+        7
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "be-ring-test",
       "to": "be-allia-mission",
       "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Damaya = Syenite",
-      "shortLabel": "Damaya = Syenite",
+      "label": "Syenite",
+      "shortLabel": "Syenite",
       "books": [
         "The Fifth Season"
       ],
-      "note": "The Fifth Season reveals that childhood Damaya grew into four-ring Fulcrum orogene Syenite."
+      "note": "Syenite must clear the harbor at Allia and conceive a child with Alabaster. Neither chose the pairing.",
+      "locator": "The Fifth Season · Chapter 4, the assignment",
+      "refs": [
+        12,
+        7,
+        24
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "be-meov-raid",
       "to": "be-tirimo-tragedy",
       "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Syenite = Essun",
-      "shortLabel": "Syenite = Essun",
+      "label": "Essun",
+      "shortLabel": "Essun",
       "books": [
         "The Fifth Season"
       ],
-      "note": "Ten years after Meov's destruction, fugitive Syenite lives hidden in Tirimo under the name Essun."
+      "note": "Essun finds Uche dead and Nassun missing. The second novel returns to the same loss from Nassun’s side.",
+      "locator": "The Fifth Season · Chapter 1, Tirimo",
+      "refs": [
+        15,
+        7,
+        28,
+        21,
+        8,
+        16
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "be-fulcrum-binof",
       "to": "be-hoa-tonkee",
       "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "Binof = Tonkee",
-      "shortLabel": "Binof = Tonkee",
+      "label": "Binof and Tonkee",
+      "shortLabel": "Binof and Tonkee",
       "books": [
         "The Fifth Season"
       ],
-      "note": "Curious noble child Binof from Damaya's Fulcrum days returns decades later as Essun's geomest ally Tonkee."
+      "note": "Essun and Hoa travel with Tonkee, a geomest who knows more about the obelisks than she lets on.",
+      "locator": "The Fifth Season · Chapter 13, the travelers",
+      "refs": [
+        12,
+        7,
+        11
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "be-tirimo-tragedy",
       "to": "be-nassun-south",
       "kind": "divergence",
-      "certainty": "canonical",
-      "label": "Mother/Daughter",
-      "shortLabel": "Mother/Daughter",
+      "label": "Another witness",
+      "shortLabel": "Another witness",
       "books": [
         "The Fifth Season",
         "The Obelisk Gate"
       ],
-      "note": "Jija's flight splits Essun and Nassun onto opposite journeys across a dying supercontinent."
+      "note": "Nassun finds Uche’s body and realizes that Jija knows she is an orogene. They head south to seek a supposed cure.",
+      "locator": "The Obelisk Gate · Opening, Nassun comes home",
+      "refs": [
+        8,
+        7,
+        16
+      ],
+      "certainty": "canonical"
     },
     {
-      "from": "be-obelisk-gate",
-      "to": "be-corepoint-duel",
+      "from": "be-meov-raid",
+      "to": "be-schaffa-survives",
+      "kind": "causal",
+      "label": "Survival",
+      "shortLabel": "Survival",
+      "books": [
+        "The Fifth Season",
+        "The Obelisk Gate"
+      ],
+      "note": "Schaffa accepts help from Earth to survive underwater. Much of his memory is lost. This flashback precedes his work at Found Moon.",
+      "locator": "The Obelisk Gate · Schaffa awakens beneath the sea",
+      "refs": [
+        15,
+        7,
+        28,
+        21,
+        2,
+        16
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "be-schaffa-survives",
+      "to": "be-found-moon",
       "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Gate activated",
-      "shortLabel": "Gate activated",
+      "label": "New charge",
+      "shortLabel": "New charge",
+      "books": [
+        "The Obelisk Gate"
+      ],
+      "note": "Schaffa rejects the idea that Nassun needs curing. She learns that the silver she can draw from his body eases his pain.",
+      "locator": "The Obelisk Gate · Chapter 9, Nassun and Schaffa",
+      "refs": [
+        2,
+        16,
+        22
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "be-alabaster-corepoint",
+      "to": "be-journal",
+      "kind": "causal",
+      "label": "His account",
+      "shortLabel": "His account",
       "books": [
         "The Obelisk Gate",
         "The Stone Sky"
       ],
-      "note": "Opening the Obelisk Gate at Castrima alerts both Nassun and Father Earth for Final Perigee."
+      "note": "With Schaffa unconscious, Nassun reads the account Alabaster left in the city and sees the Moon for herself.",
+      "locator": "The Stone Sky · Chapter 12, the apartment",
+      "refs": [
+        22,
+        20
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "be-rifting-day",
+      "to": "be-obelisk-gate",
+      "kind": "causal",
+      "label": "Power for the Gate",
+      "shortLabel": "Power for the Gate",
+      "books": [
+        "The Fifth Season",
+        "The Obelisk Gate"
+      ],
+      "note": "Ykka joins the orogenes’ powers. Stone eaters break the defense and Essun uses the Gate against the invaders. The geode can no longer sustain the comm.",
+      "locator": "The Obelisk Gate · Chapter 19, the siege",
+      "refs": [
+        6,
+        7,
+        21,
+        17
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "be-obelisk-gate",
+      "to": "be-rennanis-trek",
+      "kind": "causal",
+      "label": "Displacement",
+      "shortLabel": "Displacement",
+      "books": [
+        "The Obelisk Gate",
+        "The Stone Sky"
+      ],
+      "note": "The displaced comm reaches Rennanis. Essun learns that Nassun intends to use the obelisks.",
+      "locator": "The Stone Sky · Chapter 11, arrival at Rennanis",
+      "refs": [
+        17,
+        19
+      ],
+      "certainty": "canonical"
     },
     {
       "from": "be-vehimal-core",
       "to": "be-corepoint-duel",
       "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Corepoint clash",
-      "shortLabel": "Corepoint clash",
+      "label": "Corepoint",
+      "shortLabel": "Corepoint",
       "books": [
         "The Stone Sky"
       ],
-      "note": "Nassun emerges from Earth's core directly opposite Essun's expedition at Corepoint."
+      "note": "Essun releases her hold on the Gate to spare Nassun. Her body turns to stone.",
+      "locator": "The Stone Sky · Chapter 13, the competing demands",
+      "refs": [
+        19,
+        20
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "be-corepoint-duel",
+      "to": "be-moon-restored",
+      "kind": "causal",
+      "label": "Choice",
+      "shortLabel": "Choice",
+      "books": [
+        "The Stone Sky"
+      ],
+      "note": "Nassun changes her purpose and brings the Moon back into orbit. The next generation can live without recurring Seasons.",
+      "locator": "The Stone Sky · Chapter 13, Nassun’s decision",
+      "refs": [
+        20
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "from": "be-corepoint-duel",
+      "to": "be-essun-reborn",
+      "kind": "causal",
+      "label": "New form",
+      "shortLabel": "New form",
+      "books": [
+        "The Stone Sky"
+      ],
+      "note": "Hoa waits beside the geode. As Essun emerges in a new form, his account gives her back the story of her human life.",
+      "locator": "The Stone Sky · Coda",
+      "refs": [
+        20,
+        3
+      ],
+      "certainty": "canonical"
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "Read left to right through the chapters. The vertical scale orders the same events in the history of the Stillness. Essun’s route follows one life through the names Damaya, Syenite and Essun.",
+    "uncertainty": "Nassun’s second-volume opening revisits Uche’s death. Her journey overlaps Essun’s stay in Castrima. The final volume counts down to an ancient catastrophe between present-day chapters, so equal horizontal distances do not measure elapsed years.",
+    "refs": [
+      7,
+      16,
+      18,
+      19,
+      20,
+      21
+    ],
+    "travel": "Hoa tells the story to a transformed Essun. The return of the Moon reverses a physical loss in the ancient past. No character travels back to Syl Anagist."
+  }
 }

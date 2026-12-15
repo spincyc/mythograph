@@ -23,7 +23,20 @@
     "https://inherent-vice.com/chapter-diagrams/chapter-19/",
     "https://inherent-vice.com/chapter-diagrams/chapter-20/",
     "https://inherent-vice.com/chapter-diagrams/chapter-21/",
-    "https://thestockholmreview.org/the-strindberg-section/inherent-vice-by-adrian-mchugh/"
+    "https://thestockholmreview.org/the-strindberg-section/inherent-vice-by-adrian-mchugh/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-11/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-2/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-7/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-10/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-1/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-3/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-4/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-5/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-6/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-8/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-9/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-13/",
+    "https://inherent-vice.com/chapter-diagrams/chapter-15/"
   ],
   "note": "The novel gives clues to the spring 1970 calendar. The dates below follow one reconstruction from broadcasts, holidays and chapter breaks. The gap while Doc’s car is in the shop and an extra day near the finals make exact dates uncertain.",
   "clock": {
@@ -33,15 +46,15 @@
     "stepMinor": 50,
     "format": "day",
     "prologue": {
-      "label": "1969 Golden Fang Roots",
-      "dates": "1969 – Early Mar 1970",
+      "label": "Earlier reports",
+      "dates": "Before the case",
       "width": 118,
       "t0": -105,
       "t1": -5
     },
     "phases": [
       {
-        "label": "1969 Golden Fang Roots",
+        "label": "Earlier reports",
         "t0": 0,
         "t1": 100,
         "tone": "dawn"
@@ -68,7 +81,7 @@
     "chimes": [
       {
         "t": 0,
-        "label": "1969 – Early Mar 1970",
+        "label": "Before the case",
         "major": true
       },
       {
@@ -92,7 +105,7 @@
     "ticks": [
       {
         "t": 8,
-        "label": "1969 – Early Mar 1970",
+        "label": "Before the case",
         "major": true
       },
       {
@@ -155,39 +168,40 @@
       "id": "sp-1",
       "label": "Doc’s investigation",
       "track": "doc",
-      "t0": 110,
-      "t1": 394,
+      "t0": 108,
+      "t1": 395,
       "kind": "era",
       "books": [
         "Inherent Vice"
       ],
-      "note": "Shasta visits Doc in March. His final drive comes during the NBA Finals in May.",
+      "note": "The investigation stretches from before Easter to the basketball final.",
       "certainty": "inferred"
     },
     {
       "id": "sp-2",
-      "label": "Shasta's Pacific Voyage",
+      "label": "Shasta’s Absence",
       "track": "wolfmann-shasta",
-      "t0": 128,
-      "t1": 332,
+      "t0": 126,
+      "t1": 312,
       "kind": "voyage",
       "books": [
         "Inherent Vice"
       ],
-      "note": "Shasta describes her voyage to Doc after her return.",
+      "note": "Shasta’s absence ends when Doc hears she is back. Her account follows in chapter 17.",
       "certainty": "inferred"
     },
     {
       "id": "sp-3",
-      "label": "Wolfmann at Chryskylodon",
+      "label": "Wolfmann Missing",
       "track": "wolfmann-shasta",
-      "t0": 140,
-      "t1": 264,
+      "t0": 119,
+      "t1": 303,
       "kind": "hibernation",
       "books": [
         "Inherent Vice"
       ],
-      "note": "Late Mar–Mid Apr 1970 — Federal agents detain and reprogram billionaire developer Mickey Wolfmann after his acid epiphany."
+      "note": "Doc follows clues to a treatment center before finding Wolfmann in Las Vegas. His exact movements remain unclear.",
+      "certainty": "inferred"
     },
     {
       "id": "sp-4",
@@ -206,13 +220,14 @@
       "id": "sp-5",
       "label": "1970 NBA Finals (Lakers–Knicks)",
       "track": "lapd-fbi",
-      "t0": 272,
-      "t1": 394,
+      "t0": 249,
+      "t1": 395,
       "kind": "cycle",
       "books": [
         "Inherent Vice"
       ],
-      "note": "The 1970 NBA Finals ran from April 24 through May 8. The broadcasts help anchor the last chapters."
+      "note": "The April 24 to May 8 finals help reconstruct the later chapters.",
+      "certainty": "inferred"
     }
   ],
   "events": [
@@ -220,7 +235,7 @@
       "id": "iv-indelicato-1969",
       "name": "Vincent Indelicato Murdered",
       "t": 16,
-      "date": "1969 (est.)",
+      "date": "Before the case",
       "era": "backstory-1969",
       "track": "lapd-fbi",
       "kind": "death",
@@ -230,29 +245,39 @@
       ],
       "note": "According to Puck, Adrian Prussia passed the contract on Bigfoot’s partner Vincent Indelicato to him. Bigfoot steers Doc toward both men.",
       "refs": [
-        12
+        12,
+        7,
+        10
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "locator": "Ch. 18 · Vincent Indelicato Murdered"
     },
     {
-      "id": "iv-coy-drowns",
-      "name": "Coy Harlingen Fakes Drowning",
+      "id": "iv-coy-overdose",
+      "name": "Coy Reported Dead",
       "t": 42,
-      "date": "Late 1969",
-      "era": "backstory-1969",
+      "date": "Before Hope hires Doc",
       "track": "harlingen",
-      "kind": "divergence",
-      "major": true,
+      "kind": "milestone",
+      "major": false,
       "books": [
         "Inherent Vice"
       ],
-      "note": "Following an overdose, Coy's death is faked by federal handlers and Vigilant California, forcing him underground away from his wife Hope and infant daughter Amethyst."
+      "note": "Hope hears that Coy died of an overdose. An unexplained deposit and a rumor about the Boards make her doubt the report.",
+      "era": "backstory-1969",
+      "locator": "Ch. 2 · Coy Reported Dead",
+      "refs": [
+        18,
+        7,
+        11
+      ],
+      "certainty": "disputed"
     },
     {
       "id": "iv-wolfmann-acid",
-      "name": "Wolfmann Plans Arrepentimiento",
+      "name": "The Free Housing Plan",
       "t": 68,
-      "date": "Early 1970",
+      "date": "Before Las Vegas",
       "era": "backstory-1969",
       "track": "wolfmann-shasta",
       "kind": "revelation",
@@ -260,26 +285,40 @@
       "books": [
         "Inherent Vice"
       ],
-      "note": "Guilt-stricken over paving Southern California, developer Mickey Wolfmann drops acid and vows to build Arrepentimiento, a free Nevada desert community—alarming wife Sloane and federal agencies."
+      "note": "Puck describes Wolfmann’s plan to build a desert town where people could live for free. The project predates Doc’s discovery of it.",
+      "locator": "Ch. 14 · The Free Housing Plan",
+      "refs": [
+        9,
+        7
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "iv-fang-sails",
-      "name": "Schooner Golden Fang Sails",
+      "name": "The Schooner’s Past",
       "t": 88,
-      "date": "Early Mar 1970",
+      "date": "Earlier history",
       "era": "backstory-1969",
       "track": "golden-fang",
       "kind": "milestone",
       "books": [
         "Inherent Vice"
       ],
-      "note": "Maritime lawyer Sauncho Smilax tracks rumors of the ghostly ex-smuggling schooner bearing twenty kilos of Indochinese heroin toward Southern California."
+      "note": "Sauncho recounts the schooner’s history. The name later leads to a cartel and a dental enterprise.",
+      "locator": "Ch. 7 · The Schooner’s Past",
+      "refs": [
+        19,
+        7,
+        20,
+        17
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "iv-shasta-visits",
-      "name": "Shasta Visits Gordita Beach",
-      "t": 112,
-      "date": "Tue Mar 24, 1970",
+      "name": "Shasta Visits Doc",
+      "t": 108,
+      "date": "c. Mar 24, 1970",
       "era": "holy-week-mar",
       "track": "doc",
       "kind": "milestone",
@@ -287,17 +326,19 @@
       "books": [
         "Inherent Vice"
       ],
-      "note": "On the Tuesday before Easter, Doc Sportello's ex-girlfriend Shasta visits in straight 'flatland' clothes, claiming Sloane Wolfmann and lover Riggs Warbling plan to commit Mickey to a loony bin.",
+      "note": "Shasta warns Doc of a plan involving Mickey Wolfmann and his wife Sloane. This Tuesday is the starting point of the reconstruction.",
       "certainty": "inferred",
       "refs": [
+        21,
         7
-      ]
+      ],
+      "locator": "Ch. 1 · Shasta Visits Doc"
     },
     {
       "id": "iv-chick-planet",
-      "name": "Tariq & Chick Planet Sap-Job",
-      "t": 134,
-      "date": "Wed Mar 25, 1970",
+      "name": "The Chick Planet Raid",
+      "t": 119,
+      "date": "c. Mar 25",
       "era": "holy-week-mar",
       "track": "doc",
       "kind": "death",
@@ -305,17 +346,19 @@
       "books": [
         "Inherent Vice"
       ],
-      "note": "Hired separately by ex-con Tariq Khalil to collect a debt from Aryan bodyguard Glen Charlock, Doc visits Chick Planet Massage, gets knocked cold from behind, and wakes beside Charlock's shot corpse.",
+      "note": "Tariq asks Doc to collect a debt from Glen Charlock. The trail to Chick Planet leaves Doc unconscious and Glen dead.",
       "certainty": "inferred",
       "refs": [
+        21,
         7
-      ]
+      ],
+      "locator": "Ch. 1 · The Chick Planet Raid"
     },
     {
       "id": "iv-parker-center",
-      "name": "Bigfoot Grills Doc at LAPD",
-      "t": 156,
-      "date": "Thu Mar 26, 1970",
+      "name": "Bigfoot Questions Doc",
+      "t": 126,
+      "date": "After the raid",
       "era": "holy-week-mar",
       "track": "lapd-fbi",
       "kind": "convergence",
@@ -323,52 +366,179 @@
       "books": [
         "Inherent Vice"
       ],
-      "note": "Flat-top LAPD detective and TV pitchman Bigfoot Bjornsen arrests Doc for Charlock's murder, noting Mickey Wolfmann and Shasta have both vanished into thin air.",
+      "note": "Bigfoot questions Doc about the killing and Wolfmann’s disappearance. Shasta has also vanished.",
       "certainty": "inferred",
       "refs": [
+        18,
         7
-      ]
+      ],
+      "locator": "Ch. 2 · Bigfoot Questions Doc"
     },
     {
       "id": "iv-easter-hope",
-      "name": "Easter Weekend & Hope's Plea",
-      "t": 182,
-      "date": "Mar 28–29, 1970",
+      "name": "Hope Hires Doc",
+      "t": 133,
+      "date": "Before Easter",
       "era": "holy-week-mar",
       "track": "harlingen",
       "kind": "milestone",
       "books": [
         "Inherent Vice"
       ],
-      "note": "Over Easter weekend, recovering addict Hope Harlingen convinces Doc that her supposedly drowned husband Coy is alive after spotting his smile in a TV crowd.",
+      "note": "Hope asks Doc to look into Coy’s reported death and the strange payment.",
       "certainty": "inferred",
       "refs": [
+        18,
         7
-      ]
+      ],
+      "locator": "Ch. 2 · Hope Hires Doc"
+    },
+    {
+      "id": "iv-dub",
+      "name": "Dubonnet’s Warning",
+      "t": 141,
+      "date": "Before Easter",
+      "track": "lapd-fbi",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Pat Dubonnet suggests Bigfoot may be too close to the missing developer to investigate him.",
+      "era": "holy-week-mar",
+      "locator": "Ch. 3 · Dubonnet’s Warning",
+      "refs": [
+        22,
+        7
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "iv-ucla-arpanet",
-      "name": "UCLA ARPAnet & Golden Fang",
-      "t": 214,
-      "date": "Early Apr 1970",
-      "era": "april-labyrinth",
+      "name": "Fritz Shows ARPAnet",
+      "t": 149,
+      "date": "c. Mar 27",
+      "era": "holy-week-mar",
       "track": "doc",
       "kind": "discovery",
       "major": true,
       "books": [
         "Inherent Vice"
       ],
-      "note": "Using early UCLA ARPAnet terminals and dental-clinic clues, Doc learns the Golden Fang is simultaneously a schooner, an Indochinese heroin cartel, a dentist tax-shelter, and an elite rehab network.",
+      "note": "At Doc’s former workplace Fritz shows him access to ARPAnet. The network will return on the final day.",
       "certainty": "inferred",
       "refs": [
+        23,
         7
-      ]
+      ],
+      "locator": "Ch. 4 · Fritz Shows ARPAnet"
+    },
+    {
+      "id": "iv-sloane",
+      "name": "Visiting Sloane",
+      "t": 157,
+      "date": "Before Easter",
+      "track": "wolfmann-shasta",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Doc finds police officers at Sloane’s home and considers how they might be connected to the disappearance.",
+      "era": "holy-week-mar",
+      "locator": "Ch. 5 · Visiting Sloane",
+      "refs": [
+        24,
+        7
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "iv-fbi",
+      "name": "Penny & the FBI",
+      "t": 165,
+      "date": "Before Easter",
+      "track": "lapd-fbi",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Penny arranges a meeting with federal agents. They have questions about the raid.",
+      "era": "holy-week-mar",
+      "locator": "Ch. 6 · Penny & the FBI",
+      "refs": [
+        25,
+        7
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "iv-jade",
+      "name": "Jade Leads Doc to Coy",
+      "t": 172,
+      "date": "Before Easter",
+      "track": "harlingen",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Jade brings Doc to Coy, alive and anxious for news of his wife and daughter. This happens before the photograph in Topanga.",
+      "era": "holy-week-mar",
+      "locator": "Ch. 6 · Jade Leads Doc to Coy",
+      "refs": [
+        25,
+        7
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "iv-lemuria",
+      "name": "The Lemuria Vision",
+      "t": 183,
+      "date": "Easter weekend",
+      "track": "golden-fang",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "An unexplained break at sea prompts the story of Lemuria. Under the influence of acid Doc sees Shasta aboard the Golden Fang.",
+      "era": "holy-week-mar",
+      "locator": "Ch. 7 · The Lemuria Vision",
+      "refs": [
+        19,
+        7,
+        11
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "iv-vigilant",
+      "name": "Coy’s New Employer",
+      "t": 193,
+      "date": "Late March",
+      "track": "harlingen",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Doc learns that Coy works with Vigilant California. The group’s connection to Wolfmann’s disappearance emerges later.",
+      "era": "holy-week-mar",
+      "locator": "Ch. 8 · Coy’s New Employer",
+      "refs": [
+        26,
+        7
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "iv-coy-topanga",
-      "name": "Coy Spotted Alive in Topanga",
-      "t": 228,
-      "date": "Early Apr 1970",
+      "name": "A Photograph of Coy",
+      "t": 207,
+      "date": "c. Apr 1",
       "era": "april-labyrinth",
       "track": "harlingen",
       "kind": "revelation",
@@ -376,17 +546,79 @@
       "books": [
         "Inherent Vice"
       ],
-      "note": "At a foggy Topanga house party, Doc catches Coy playing with surf band The Boards; Coy whispers he is trapped informing for Vigilant California and begs Doc to help him go home.",
+      "note": "Doc and Denis pose as journalists. Farley develops a photograph of Coy and Doc shows it to Bigfoot.",
       "certainty": "inferred",
       "refs": [
+        27,
         7
-      ]
+      ],
+      "locator": "Ch. 9 · A Photograph of Coy"
+    },
+    {
+      "id": "iv-cartel",
+      "name": "The Cartel Warning",
+      "t": 218,
+      "date": "Early April",
+      "track": "golden-fang",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Jason Velveeta warns Doc about a heroin cartel that shares the ship’s name.",
+      "era": "april-labyrinth",
+      "locator": "Ch. 10 · The Cartel Warning",
+      "refs": [
+        20,
+        7
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "iv-postcard",
+      "name": "Shasta’s Postcard",
+      "t": 229,
+      "date": "Early April",
+      "track": "golden-fang",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "A postcard from Shasta leads Doc to the Golden Fang offices and Dr Blatnoyd. Japonica takes the dentist to a house where he disappears.",
+      "era": "april-labyrinth",
+      "locator": "Ch. 11 · Shasta’s Postcard",
+      "refs": [
+        17,
+        7
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "iv-gap",
+      "name": "The Dart in the Shop",
+      "t": 249,
+      "date": "Early to late April?",
+      "track": "doc",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "The Dart goes into the shop. The implied pause between broadcasts is far longer than the brief interval described by the narrator.",
+      "era": "april-labyrinth",
+      "locator": "Ch. 11 · The Dart in the Shop",
+      "refs": [
+        17,
+        7
+      ],
+      "certainty": "disputed"
     },
     {
       "id": "iv-ojai-chryskylodon",
-      "name": "Ojai Chryskylodon Infiltration",
-      "t": 278,
-      "date": "Late April 1970",
+      "name": "Doc at Chryskylodon",
+      "t": 269,
+      "date": "Late April",
       "era": "april-labyrinth",
       "track": "golden-fang",
       "kind": "discovery",
@@ -397,33 +629,56 @@
       "note": "At Chryskylodon, Doc spots Coy and learns of Sloane’s donation. He suspects that the Golden Fang profits from both addiction and recovery.",
       "certainty": "inferred",
       "refs": [
-        7,
-        8
-      ]
+        8,
+        7
+      ],
+      "locator": "Ch. 12 · Doc at Chryskylodon"
     },
     {
       "id": "iv-blatnoyd-slain",
-      "name": "Dr. Rudy Blatnoyd Murdered",
-      "t": 292,
-      "date": "Late April 1970",
+      "name": "News of Blatnoyd’s Death",
+      "t": 279,
+      "date": "Late April",
       "era": "april-labyrinth",
       "track": "golden-fang",
       "kind": "death",
       "books": [
         "Inherent Vice"
       ],
-      "note": "Vampiric dentist Rudy Blatnoyd—linked to both the Golden Fang cartel and underage parties—turns up murdered, tightening Bigfoot's pressure on Doc.",
+      "note": "Bigfoot questions Doc about the dentist’s death. Puck’s account of what happened comes six chapters later.",
       "certainty": "inferred",
       "refs": [
+        8,
         7,
-        8
-      ]
+        12
+      ],
+      "locator": "Ch. 12 · News of Blatnoyd’s Death"
+    },
+    {
+      "id": "iv-puck",
+      "name": "Bigfoot Names Puck",
+      "t": 289,
+      "date": "Late April",
+      "track": "lapd-fbi",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Bigfoot suggests Puck Beaverton may be connected to Coy’s supposed overdose.",
+      "era": "april-labyrinth",
+      "locator": "Ch. 13 · Bigfoot Names Puck",
+      "refs": [
+        28,
+        7
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "iv-las-vegas",
-      "name": "Las Vegas Kismet & FBI Guard",
-      "t": 307,
-      "date": "Late Apr–May 1, 1970",
+      "name": "Wolfmann at the Kismet",
+      "t": 303,
+      "date": "Late April to May 1",
       "era": "may-finals",
       "track": "wolfmann-shasta",
       "kind": "convergence",
@@ -434,15 +689,56 @@
       "note": "In Las Vegas Doc finds Wolfmann under FBI guard at the Kismet. Puck tells him about the free housing project in the desert.",
       "certainty": "inferred",
       "refs": [
-        7,
-        9
-      ]
+        9,
+        7
+      ],
+      "locator": "Ch. 14 · Wolfmann at the Kismet"
+    },
+    {
+      "id": "iv-site",
+      "name": "Arrepentimiento",
+      "t": 307,
+      "date": "After the Kismet",
+      "track": "wolfmann-shasta",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Doc and Tito find the abandoned project in the desert. Riggs Warbling is living in one of the units.",
+      "era": "may-finals",
+      "locator": "Ch. 14 · Arrepentimiento",
+      "refs": [
+        9,
+        7
+      ],
+      "certainty": "inferred"
+    },
+    {
+      "id": "iv-news",
+      "name": "News of Shasta",
+      "t": 312,
+      "date": "c. May 2",
+      "track": "wolfmann-shasta",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Several people alert Doc to Shasta’s return. The conversation about her voyage comes later.",
+      "era": "may-finals",
+      "locator": "Ch. 15 · News of Shasta",
+      "refs": [
+        29,
+        7
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "iv-playoffs",
       "name": "Playoffs & Manson Coverage",
-      "t": 319,
-      "date": "c. May 4, 1970",
+      "t": 318,
+      "date": "c. May 4",
       "era": "may-finals",
       "track": "lapd-fbi",
       "kind": "apocalypse",
@@ -453,15 +749,57 @@
       "note": "Chapter 16 refers to the playoffs and the Manson case. A proposed date of May 4 coincides with the Kent State shootings. The chapter does not report the shootings.",
       "certainty": "inferred",
       "refs": [
+        10,
         7,
-        10
-      ]
+        3
+      ],
+      "locator": "Ch. 16 · Playoffs & Manson Coverage"
+    },
+    {
+      "id": "iv-file",
+      "name": "The Sealed File",
+      "t": 324,
+      "date": "An extra day?",
+      "track": "doc",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Doc gets the file connecting Adrian Prussia to Indelicato. A next-day transition here resists the calendar inferred from the games.",
+      "era": "may-finals",
+      "locator": "Ch. 16 · The Sealed File",
+      "refs": [
+        10,
+        7
+      ],
+      "certainty": "disputed"
+    },
+    {
+      "id": "iv-confession",
+      "name": "Coy Explains the Deal",
+      "t": 329,
+      "date": "Same uncertain day",
+      "track": "harlingen",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Coy recounts his recruitment, treatment and new teeth. Doc learns of Shasta’s role in the deal.",
+      "era": "may-finals",
+      "locator": "Ch. 17 · Coy Explains the Deal",
+      "refs": [
+        11,
+        7
+      ],
+      "certainty": "disputed"
     },
     {
       "id": "iv-shasta-returns",
       "name": "Shasta Tells Her Story",
-      "t": 332,
-      "date": "Early May 1970",
+      "t": 334,
+      "date": "Same uncertain day",
       "era": "may-finals",
       "track": "wolfmann-shasta",
       "kind": "convergence",
@@ -469,18 +807,20 @@
       "books": [
         "Inherent Vice"
       ],
-      "note": "During a visit to Doc, Shasta recounts her time with Wolfmann and her connection to Coy.",
-      "certainty": "inferred",
+      "note": "Shasta describes Wolfmann, Coy and the voyage. Her account of seeing Doc recalls his earlier vision of her.",
+      "certainty": "disputed",
       "refs": [
+        11,
         7,
-        11
-      ]
+        19
+      ],
+      "locator": "Ch. 17 · Shasta Tells Her Story"
     },
     {
       "id": "iv-prussia-shootout",
-      "name": "Doc Kills Prussia & Beaverton",
-      "t": 347,
-      "date": "c. May 5, 1970",
+      "name": "Doc Escapes Prussia",
+      "t": 344,
+      "date": "c. May 5",
       "era": "may-finals",
       "track": "doc",
       "kind": "battle",
@@ -491,15 +831,36 @@
       "note": "Doc escapes after killing Puck and Prussia. He sees Bigfoot taking heroin from Prussia’s car. Later he discovers that Bigfoot planted it in his own trunk.",
       "certainty": "inferred",
       "refs": [
-        7,
-        12
-      ]
+        12,
+        7
+      ],
+      "locator": "Ch. 18 · Doc Escapes Prussia"
+    },
+    {
+      "id": "iv-fenway",
+      "name": "Terms with Fenway",
+      "t": 352,
+      "date": "c. May 6",
+      "track": "doc",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "At a private club Doc offers Crocker Fenway the heroin in exchange for Coy’s freedom. The collection is arranged separately.",
+      "era": "may-finals",
+      "locator": "Ch. 19 · Terms with Fenway",
+      "refs": [
+        13,
+        7
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "iv-heroin-trade",
       "name": "20-Kilo Heroin Trade for Coy",
       "t": 362,
-      "date": "c. May 7, 1970",
+      "date": "c. May 7",
       "era": "may-finals",
       "track": "golden-fang",
       "kind": "convergence",
@@ -510,16 +871,17 @@
       "note": "Doc negotiates Coy’s release with Fenway and returns the heroin to a family sent to collect it. He sees Bigfoot following their car.",
       "certainty": "inferred",
       "refs": [
-        7,
         13,
+        7,
         16
-      ]
+      ],
+      "locator": "Ch. 19 · 20-Kilo Heroin Trade for Coy"
     },
     {
       "id": "iv-fang-boarded",
       "name": "Coast Guard Boards the Fang",
       "t": 374,
-      "date": "c. May 8, 1970",
+      "date": "c. May 8",
       "era": "may-finals",
       "track": "golden-fang",
       "kind": "milestone",
@@ -529,15 +891,16 @@
       "note": "Doc and Sauncho watch the pursuit at sea. After three boats leave the Golden Fang, the Coast Guard boards the abandoned schooner.",
       "certainty": "inferred",
       "refs": [
-        7,
-        14
-      ]
+        14,
+        7
+      ],
+      "locator": "Ch. 20 · Coast Guard Boards the Fang"
     },
     {
       "id": "iv-coy-reunited",
-      "name": "Coy Freed to Hope & Amethyst",
-      "t": 384,
-      "date": "c. May 8, 1970",
+      "name": "Coy Back Home",
+      "t": 383,
+      "date": "c. May 8",
       "era": "may-finals",
       "track": "harlingen",
       "kind": "milestone",
@@ -548,14 +911,35 @@
       "note": "Doc learns that Coy has been freed and has rejoined Hope and Amethyst.",
       "certainty": "inferred",
       "refs": [
-        7,
-        14
-      ]
+        14,
+        7
+      ],
+      "locator": "Ch. 20 · Coy Back Home"
+    },
+    {
+      "id": "iv-sparky",
+      "name": "Sparky on Surveillance",
+      "t": 389,
+      "date": "Final day",
+      "track": "doc",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Inherent Vice"
+      ],
+      "note": "Doc asks Sparky to look for Trillium’s hospital records. Their conversation turns to the prospect of universal surveillance.",
+      "era": "may-finals",
+      "locator": "Ch. 21 · Sparky on Surveillance",
+      "refs": [
+        15,
+        7
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "iv-game7-fog",
-      "name": "Game 7 & Driving Into the Fog",
-      "t": 394,
+      "name": "Game 7 & the Fog",
+      "t": 395,
       "date": "c. May 8, 1970",
       "era": "may-finals",
       "track": "doc",
@@ -564,98 +948,131 @@
       "books": [
         "Inherent Vice"
       ],
-      "note": "On Friday, May 8 (Willis Reed's Game 7 triumph over the Lakers), Doc drives down a fog-blinded Santa Monica freeway in a convoy of glowing taillights, waiting for the mist to lift.",
+      "note": "The reference to the Lakers’ loss in Game 7 helps date the ending. Doc drives into the fog, uncertain of what comes next.",
       "certainty": "inferred",
       "refs": [
+        15,
         7,
-        15
-      ]
+        2
+      ],
+      "locator": "Ch. 21 · Game 7 & the Fog"
     }
   ],
   "links": [
     {
-      "from": "iv-indelicato-1969",
-      "to": "iv-prussia-shootout",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Bigfoot's setup",
-      "shortLabel": "Bigfoot's setup",
+      "from": "iv-easter-hope",
+      "to": "iv-coy-overdose",
+      "kind": "retrograde",
+      "certainty": "inferred",
+      "label": "Hope’s account",
+      "shortLabel": "Hope’s account",
       "books": [
         "Inherent Vice"
       ],
-      "note": "Bigfoot steers Doc into Adrian Prussia's orbit to avenge his murdered partner Indelicato."
+      "note": "Hope describes the supposed overdose.",
+      "refs": [
+        18
+      ],
+      "locator": "Ch. 2 · Coy Reported Dead"
     },
     {
-      "from": "iv-coy-drowns",
-      "to": "iv-coy-topanga",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Faked death clue",
-      "shortLabel": "Faked death clue",
+      "from": "iv-lemuria",
+      "to": "iv-shasta-returns",
+      "kind": "foreshadow",
+      "certainty": "inferred",
+      "label": "Two visions",
+      "shortLabel": "Two visions",
       "books": [
         "Inherent Vice"
       ],
-      "note": "Coy's staged 1969 drowning leads to Hope's plea and Doc finding him alive in Topanga."
+      "note": "The visions appear in separate chapters. The dates of the experiences are uncertain.",
+      "refs": [
+        19,
+        11
+      ],
+      "locator": "Ch. 17 · Shasta Tells Her Story"
     },
     {
-      "from": "iv-wolfmann-acid",
-      "to": "iv-las-vegas",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "FBI brainwash",
-      "shortLabel": "FBI brainwash",
+      "from": "iv-confession",
+      "to": "iv-vigilant",
+      "kind": "retrograde",
+      "certainty": "inferred",
+      "label": "Coy looks back",
+      "shortLabel": "Coy looks back",
       "books": [
         "Inherent Vice"
       ],
-      "note": "Mickey's plan to give away his wealth provokes his federal detention and reprogramming."
+      "note": "Coy explains his role in the organization.",
+      "refs": [
+        26,
+        11
+      ],
+      "locator": "Ch. 8 · Coy’s New Employer"
     },
     {
-      "from": "iv-shasta-visits",
-      "to": "iv-chick-planet",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Case ignites",
-      "shortLabel": "Case ignites",
+      "from": "iv-ucla-arpanet",
+      "to": "iv-sparky",
+      "kind": "foreshadow",
+      "certainty": "inferred",
+      "label": "ARPAnet",
+      "shortLabel": "ARPAnet",
       "books": [
         "Inherent Vice"
       ],
-      "note": "Shasta's Tuesday-night warning pulls Doc into Chick Planet Massage the next evening."
-    },
-    {
-      "from": "iv-ojai-chryskylodon",
-      "to": "iv-heroin-trade",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Fang exposed",
-      "shortLabel": "Fang exposed",
-      "books": [
-        "Inherent Vice"
+      "note": "An investigative tool becomes a prospect of mass surveillance.",
+      "refs": [
+        23,
+        15
       ],
-      "note": "Connecting Chryskylodon to the Golden Fang cartel sets up Doc's deal with Crocker Fenway."
+      "locator": "Ch. 21 · Sparky on Surveillance"
     },
     {
       "from": "iv-prussia-shootout",
-      "to": "iv-heroin-trade",
+      "to": "iv-fenway",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Bigfoot plants heroin",
-      "shortLabel": "Heroin planted",
+      "certainty": "inferred",
+      "label": "The stolen heroin",
+      "shortLabel": "The stolen heroin",
       "books": [
         "Inherent Vice"
       ],
-      "note": "Doc discovers the heroin that Bigfoot planted in his car and uses it to negotiate with Fenway."
+      "note": "The heroin that Bigfoot plants gives Doc something to trade.",
+      "refs": [
+        12,
+        13
+      ],
+      "locator": "Ch. 19 · Terms with Fenway"
     },
     {
       "from": "iv-heroin-trade",
       "to": "iv-coy-reunited",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Coy's freedom",
-      "shortLabel": "Coy's freedom",
+      "certainty": "inferred",
+      "label": "Coy’s release",
+      "shortLabel": "Coy’s release",
       "books": [
         "Inherent Vice"
       ],
-      "note": "Doc asks Fenway to free Coy as a condition of returning the heroin."
+      "note": "Coy’s freedom is a condition of returning the heroin.",
+      "refs": [
+        13,
+        14
+      ],
+      "locator": "Ch. 20 · Coy Back Home"
     }
-  ]
+  ],
+  "chronology": {
+    "basis": "The 2009 novel supplies chapter order. The Pynchon Wiki reconstruction counts forward from a Tuesday before Easter and backward from the May 8 basketball final. Earlier reports are grouped without claiming a sequence among them.",
+    "uncertainty": "In chapter 11 a few days of repairs would have to cover nearly three weeks. Chapters 16–17 also seem to fit an extra day between May 4 and 5. Both intervals are shown without assigning them a definitive duration.",
+    "refs": [
+      7,
+      17,
+      10,
+      11,
+      12,
+      15,
+      2
+    ],
+    "travel": "Compare Doc’s vision in chapter 7 with Shasta’s account in chapter 17. Each describes seeing the other. Their apparent simultaneity is left open."
+  }
 }

@@ -465,6 +465,53 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         assert mobile["ordinals"] == ["All", "1", "2", "3"] and mobile["picked"] == "3 of 3", mobile
         assert mobile["count"] >= 26 and mobile["parts"] == ["part"] * 3, mobile
 
+        # A chronology and a reading sequence are distinct indexes of the same events.
+        order = eval_js(cdp, sid, """(() => {
+            const rows = () => [...document.querySelectorAll('#indexItems [data-diag-event]')].map(b=>b.dataset.diagEvent);
+            const modes = document.querySelectorAll('#indexModes button');
+            const story = rows();
+            modes[1].click();
+            const reading = rows();
+            modes[2].click();
+            document.querySelector('#indexItems [data-diag-link]').click();
+            const endpoints = document.querySelectorAll('#visits [data-diag-event]').length;
+            document.querySelector('#visits [data-diag-event]').click();
+            const located = !!document.querySelector('#visits .diag-locator');
+            return {story, reading, endpoints, located};
+        })()""")
+        assert order["story"] != order["reading"] and sorted(order["story"]) == sorted(order["reading"])
+        assert order["endpoints"] == 2 and order["located"], order
+
+        # First observation of the newly opened sheet used to dismiss a searched card.
+        eval_js(cdp, sid, """(() => {
+            document.getElementById('back').click();
+            document.getElementById('searchAll').click();
+            const q = document.getElementById('query');
+            q.value = 'Cotillion';
+            q.dispatchEvent(new Event('input', {bubbles: true}));
+        })()""")
+        cdp.pump(0.5)
+        eval_js(cdp, sid, "document.querySelector('#matches [data-hit]').click()")
+        cdp.pump(0.8)
+        identity = eval_js(cdp, sid, """(() => {
+            const answer = {
+                name: document.getElementById('visitName').textContent,
+                open: !document.getElementById('callout').hidden,
+                forms: [...document.querySelectorAll('#visits .name-form b')].map(b=>b.textContent),
+                travelers: [...new Set([...document.querySelectorAll('#visits [data-traveler]')].map(b=>b.dataset.traveler))],
+            };
+            document.querySelector('#visits [data-traveler="Dancer"]').click();
+            answer.route = _MR.routes[0].name;
+            answer.follow = document.getElementById('follow').textContent.includes('Cotillion');
+            document.querySelector('#follow [data-person]').click();
+            answer.back = document.getElementById('visitName').textContent;
+            return answer;
+        })()""")
+        assert identity["open"] and identity["name"] == identity["back"] == "Dancer / Cotillion", identity
+        assert sorted(identity["travelers"]) == ["Cotillion", "Dancer"] and identity["route"] == "Dancer", identity
+        assert identity["forms"] == ["Dorin Rav", "Dancer", "Cotillion", "The Rope"] and identity["follow"], identity
+        print("Mobile identity, routes and chronology links", identity)
+
         # Verify 0 console/page errors and 0 404s
         errs = eval_js(cdp, sid, "window.__errs")
         print("Page errors:", errs, "404s:", cdp.missing_paths)
