@@ -1,0 +1,850 @@
+{
+  "title": "Who received the message, and which future followed?",
+  "summary": "The transmission graph traces content, copies and access separately. The fork diagram tracks the conditions under which an outcome is asserted. Together they distinguish a recorded warning from its delivery and from its fulfilment.",
+  "targets": [
+    "data/bible/dra.txt",
+    "atlas/bible/reader.js",
+    "studies/letters/index.html",
+    "studies/loops/index.html"
+  ],
+  "confidence": "high for primary reports, conditional readings and model extensions explicitly marked",
+  "sources": [
+    {
+      "label": "Stoker, Dracula XVII",
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap17",
+      "locator": "Mina and Seward, entries for 29 and 30 September",
+      "type": "primary"
+    },
+    {
+      "label": "2 Kings 11",
+      "url": "https://ebible.org/engDRA/2SA11.htm#V14",
+      "locator": "Douay-Rheims 1899, 2 Samuel 11:14–18",
+      "type": "primary"
+    },
+    {
+      "label": "1 Kings 23",
+      "url": "https://ebible.org/engDRA/1SA23.htm#V10",
+      "locator": "Douay-Rheims 1899, 1 Samuel 23:9–13",
+      "type": "primary"
+    },
+    {
+      "label": "Dickens, Stave III",
+      "url": "https://www.gutenberg.org/files/46/46-h/46-h.htm#link3",
+      "locator": "A Christmas Carol, Tiny Tim’s future",
+      "type": "primary"
+    },
+    {
+      "label": "Dickens, Stave IV",
+      "url": "https://www.gutenberg.org/files/46/46-h/46-h.htm#link4",
+      "locator": "A Christmas Carol, Cratchit house and churchyard",
+      "type": "primary"
+    },
+    {
+      "label": "Dickens, Stave V",
+      "url": "https://www.gutenberg.org/files/46/46-h/46-h.htm#link5",
+      "locator": "A Christmas Carol, concluding report on Tim",
+      "type": "primary"
+    },
+    {
+      "label": "W3C PROV-O",
+      "url": "https://www.w3.org/TR/prov-o/",
+      "locator": "Starting Point terms for entities, activities, agents and derivation",
+      "type": "primary"
+    },
+    {
+      "label": "W3C SCXML",
+      "url": "https://www.w3.org/TR/scxml/",
+      "locator": "state, transition, event and condition",
+      "type": "primary"
+    }
+  ],
+  "limits": "The diagrams borrow the distinction between entity and activity from PROV-O and the transition structure from SCXML. They are proposed atlas representations with no standards-conformance claim. A projected branch need not imply a fictional parallel universe.",
+  "wave": 4,
+  "status": "proposal",
+  "contract": {
+    "schema": "JSON Schema draft 2020-12. Apply each archetypes[i].schema to each individual example in that entry. Apply stated cross-record invariants after validation.",
+    "schemaSource": "https://json-schema.org/draft/2020-12/json-schema-validation",
+    "refs": "Zero-based indices into this dossier’s sources. Retain owner when merging with geography or book sources.",
+    "anchors": "Repository path followed by a local record key or passage. Expansion paths are proposals and are not live atlas sheets.",
+    "evidence": {
+      "primary": "Source observation or direct report of what a speaker asserts.",
+      "secondary": "Scholarship or commentary.",
+      "inferred": "A grouping or interpretation of observed passages.",
+      "disputed": "Conflicting descriptions or unresolved alternatives."
+    },
+    "design": "Each grammar and its visual rules are inferred engineering proposals. Examples are bounded passage samples."
+  },
+  "archetypes": [
+    {
+      "id": "transmission",
+      "name": "Epistolary and testimony transmission graph",
+      "question": "Which witness could have known a proposition, in what form, and when?",
+      "distinction": "An epistemic board compares beliefs. This graph instead follows changes in a document, its medium, its custody and the evidence that a recipient actually encountered it. The same claim can travel through many carriers.",
+      "encoding": "Use one lane for a content key, separate rows for material carriers, and labelled terminals for participants. An open arrow denotes sending, a marked endpoint denotes attested receipt or access, and a fork denotes derivation into a new carrier. Keep an explicit gap where receipt is inferred. Follow the three roles of agent, entity and activity in PROV-O.",
+      "interaction": "Allow a reader to follow the proposition, one physical instance or one recipient. In a collision-free margin show the scene establishing the selected step. Switching to access-only mode hides destinations that were merely intended.",
+      "readings": [
+        [
+          "Dracula",
+          "Mina’s transcript makes the words portable while the emotional force of the recorded voice remains a point of difference. Keep Seward’s recording, Mina’s hearing and the typed copy separate.",
+          [
+            0,
+            6
+          ]
+        ],
+        [
+          "2 Kings",
+          "The carrier of David’s letter is also its subject. Sending by Urias establishes carriage, while Joab’s following action can support an inference about receipt. Neither establishes what Urias read.",
+          [
+            1
+          ]
+        ]
+      ],
+      "invariants": [
+        "Every carrier reference resolves to the local carrier table. The content key may repeat across carriers.",
+        "A transcription creates a different carrier whose parent exists. A recipient named on a dispatch acquires no read edge by default.",
+        "A dependency can transmit an assertion only under the recorded modality. A gap cannot close merely because the same text appears later."
+      ],
+      "test": "In the Urias case, asking who carried the letter yields Urias. Asking who read the letter returns no directly attested reader in this sample. In Dracula, selecting the written carrier excludes the sound of the voice.",
+      "examples": [
+        {
+          "archetype": "transmission",
+          "work": "Dracula",
+          "edition": "Bram Stoker, Gutenberg 345",
+          "anchors": [
+            "research/expansion/dracula.json#collate"
+          ],
+          "carriers": [
+            {
+              "id": "wax",
+              "locator": "XVII · 29 September, Seward’s study",
+              "refs": [
+                0
+              ],
+              "evidence": "primary",
+              "medium": "phonograph cylinders",
+              "contentKey": "seward-diary"
+            },
+            {
+              "id": "typescript",
+              "locator": "XVII · 29 September, Mina reports making a typed copy",
+              "refs": [
+                0
+              ],
+              "evidence": "primary",
+              "medium": "typed pages",
+              "contentKey": "seward-diary",
+              "derivedFrom": "wax"
+            }
+          ],
+          "actions": [
+            {
+              "id": "record",
+              "locator": "XVII · 29 September, Seward identifies his diary",
+              "refs": [
+                0
+              ],
+              "evidence": "primary",
+              "order": 1,
+              "actor": "Dr Seward",
+              "kind": "compose",
+              "carrier": "wax",
+              "claim": "Seward uses the phonograph to keep a diary."
+            },
+            {
+              "id": "hear",
+              "locator": "XVII · 29 September, Mina describes the effect of listening",
+              "refs": [
+                0
+              ],
+              "evidence": "primary",
+              "order": 2,
+              "actor": "Mina Harker",
+              "kind": "hear",
+              "carrier": "wax",
+              "claim": "Mina hears Seward’s emotion in the recording."
+            },
+            {
+              "id": "type",
+              "locator": "XVII · 29 September, copying the cylinders",
+              "refs": [
+                0
+              ],
+              "evidence": "primary",
+              "order": 3,
+              "actor": "Mina Harker",
+              "kind": "transcribe",
+              "carrier": "wax",
+              "output": "typescript",
+              "claim": "She transcribes the words."
+            },
+            {
+              "id": "retrieve",
+              "locator": "XVII · 30 September, diary dates",
+              "refs": [
+                0
+              ],
+              "evidence": "primary",
+              "order": 4,
+              "actor": "Dr Seward",
+              "kind": "report",
+              "carrier": "typescript",
+              "claim": "Seward credits the typed record with making dates retrievable."
+            }
+          ]
+        },
+        {
+          "archetype": "transmission",
+          "work": "2 Kings",
+          "edition": "Douay-Rheims 1899 American Edition",
+          "anchors": [
+            "data/bible/dra.txt#2SA 11:14–18"
+          ],
+          "carriers": [
+            {
+              "id": "letter",
+              "locator": "2SA 11:14–15",
+              "refs": [
+                1
+              ],
+              "evidence": "primary",
+              "medium": "letter",
+              "contentKey": "instruction-to-joab"
+            }
+          ],
+          "actions": [
+            {
+              "id": "write",
+              "locator": "2SA 11:14–15",
+              "refs": [
+                1
+              ],
+              "evidence": "primary",
+              "order": 1,
+              "actor": "David",
+              "kind": "compose",
+              "carrier": "letter",
+              "claim": "The letter concerns Urias."
+            },
+            {
+              "id": "send",
+              "locator": "2SA 11:14",
+              "refs": [
+                1
+              ],
+              "evidence": "primary",
+              "order": 2,
+              "actor": "David",
+              "kind": "dispatch",
+              "carrier": "letter",
+              "recipient": "Joab",
+              "claim": "Joab is the addressee."
+            },
+            {
+              "id": "bear",
+              "locator": "2SA 11:14",
+              "refs": [
+                1
+              ],
+              "evidence": "primary",
+              "order": 3,
+              "actor": "Urias",
+              "kind": "carry",
+              "carrier": "letter",
+              "claim": "Urias carries the letter."
+            },
+            {
+              "id": "receipt",
+              "locator": "2SA 11:14–15 and 11:16",
+              "refs": [
+                1
+              ],
+              "evidence": "inferred",
+              "order": 4,
+              "actor": "Joab",
+              "kind": "receive",
+              "carrier": "letter",
+              "claim": "Joab’s subsequent action supports delivery, while his reading is not separately narrated."
+            }
+          ]
+        }
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "archetype": {
+            "const": "transmission"
+          },
+          "work": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "carriers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "medium": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "contentKey": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 7
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "evidence": {
+                  "type": "string",
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "inferred",
+                    "disputed"
+                  ]
+                },
+                "derivedFrom": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "medium",
+                "contentKey",
+                "locator",
+                "refs",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "actor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "compose",
+                    "dispatch",
+                    "carry",
+                    "receive",
+                    "hear",
+                    "read",
+                    "transcribe",
+                    "report",
+                    "act"
+                  ]
+                },
+                "carrier": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "claim": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 7
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "evidence": {
+                  "type": "string",
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "inferred",
+                    "disputed"
+                  ]
+                },
+                "recipient": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "output": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "order",
+                "actor",
+                "kind",
+                "carrier",
+                "claim",
+                "locator",
+                "refs",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "archetype",
+          "work",
+          "edition",
+          "anchors",
+          "carriers",
+          "actions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "guarded-fork",
+      "name": "World and outcome state machine",
+      "question": "Was the consequence witnessed, foreseen, forestalled or left open?",
+      "distinction": "A phase-space diagram locates a point in a parameter field. A fork diagram requires a prior state, an event, a guard and a target. A transition records the world or account within which the relation holds.",
+      "encoding": "Align shared prefixes once. Label paths “reported”, “predicted”, “enacted”, “averted” or “open”. Write each guard beside its split. Use an unfilled terminal for a forecast and a filled terminal for a narrated result. Loopbacks point to existing state IDs. A changed account can show the same characters without forcing state identity.",
+      "interaction": "Follow the enacted path first. Inspect one forecast at a time and preserve the source of the prediction. Branch filtering recomputes reachable states from the same initial key. Give each alternative a separate return path to its witness.",
+      "readings": [
+        [
+          "1 Kings",
+          "The oracle answers David in Ceila. David leaves, and Saul declines to depart after learning of it. The condition of remaining in Ceila is an interpretation based on the contrasted passages.",
+          [
+            2,
+            7
+          ]
+        ],
+        [
+          "A Christmas Carol",
+          "A conditional warning, a vision of mourning and a final report take different routes from the same household. The fourth stave also stages a question about whether the future can change.",
+          [
+            3,
+            4,
+            5
+          ]
+        ]
+      ],
+      "invariants": [
+        "The start and both endpoints of every transition must exist. Keep guard, witness and outcome status independent.",
+        "Only enacted edges advance a default historical cursor. A vision can be witnessed as a vision without making its contents a fact of that world.",
+        "Keep a visited set keyed by state and active account. Show cycles without infinite expansion. Contradictory terminal states cannot silently coalesce."
+      ],
+      "test": "The enacted path ends with Saul’s departure abandoned and with Tiny Tim alive in the respective fixtures. The forecast path remains inspectable even when it diverges from the ending.",
+      "examples": [
+        {
+          "archetype": "guarded-fork",
+          "work": "1 Kings",
+          "edition": "Douay-Rheims 1899 American Edition",
+          "anchors": [
+            "data/bible/dra.txt#1SA 23:9–13"
+          ],
+          "start": "ceila",
+          "states": [
+            {
+              "id": "ceila",
+              "locator": "1SA 23:9–10",
+              "refs": [
+                2
+              ],
+              "evidence": "primary",
+              "label": "David in Ceila",
+              "scope": "narrated"
+            },
+            {
+              "id": "surrender",
+              "locator": "1SA 23:11–12",
+              "refs": [
+                2
+              ],
+              "evidence": "primary",
+              "label": "Saul comes and the townsmen deliver David",
+              "scope": "oracle"
+            },
+            {
+              "id": "departure",
+              "locator": "1SA 23:13",
+              "refs": [
+                2
+              ],
+              "evidence": "primary",
+              "label": "David and his men leave",
+              "scope": "narrated"
+            },
+            {
+              "id": "withdrawal",
+              "locator": "1SA 23:13",
+              "refs": [
+                2
+              ],
+              "evidence": "primary",
+              "label": "Saul abandons coming out",
+              "scope": "narrated"
+            }
+          ],
+          "transitions": [
+            {
+              "id": "conditional",
+              "locator": "1SA 23:11–12 and 23:13",
+              "refs": [
+                2
+              ],
+              "evidence": "inferred",
+              "from": "ceila",
+              "to": "surrender",
+              "event": "Oracle consulted",
+              "guard": "David remains available for surrender in Ceila",
+              "witness": "Divine replies as narrated",
+              "mode": "predicted"
+            },
+            {
+              "id": "depart",
+              "locator": "1SA 23:13",
+              "refs": [
+                2
+              ],
+              "evidence": "primary",
+              "from": "ceila",
+              "to": "departure",
+              "event": "Company withdraws",
+              "guard": "After the consultation",
+              "witness": "Narrator",
+              "mode": "enacted"
+            },
+            {
+              "id": "forego",
+              "locator": "1SA 23:13",
+              "refs": [
+                2
+              ],
+              "evidence": "primary",
+              "from": "departure",
+              "to": "withdrawal",
+              "event": "Saul learns of the departure",
+              "guard": "David has escaped",
+              "witness": "Narrator",
+              "mode": "enacted"
+            }
+          ]
+        },
+        {
+          "archetype": "guarded-fork",
+          "work": "A Christmas Carol",
+          "edition": "Charles Dickens, Gutenberg 46",
+          "anchors": [
+            "Stave III · Cratchits",
+            "Stave IV · churchyard",
+            "Stave V · coda"
+          ],
+          "start": "household",
+          "states": [
+            {
+              "id": "household",
+              "locator": "III · Christmas meal",
+              "refs": [
+                3
+              ],
+              "evidence": "primary",
+              "label": "Tiny Tim at the table",
+              "scope": "Christmas Present"
+            },
+            {
+              "id": "loss",
+              "locator": "III · conditional warning and IV · mourning family",
+              "refs": [
+                3,
+                4
+              ],
+              "evidence": "primary",
+              "label": "Tim’s death",
+              "scope": "vision"
+            },
+            {
+              "id": "change",
+              "locator": "V · Scrooge on Christmas morning",
+              "refs": [
+                5
+              ],
+              "evidence": "primary",
+              "label": "Scrooge changes his conduct",
+              "scope": "narrated"
+            },
+            {
+              "id": "life",
+              "locator": "V · closing report",
+              "refs": [
+                5
+              ],
+              "evidence": "primary",
+              "label": "Tim survives",
+              "scope": "narrated"
+            }
+          ],
+          "transitions": [
+            {
+              "id": "warning",
+              "locator": "III · response to Scrooge",
+              "refs": [
+                3
+              ],
+              "evidence": "primary",
+              "from": "household",
+              "to": "loss",
+              "event": "Scrooge asks about Tim",
+              "guard": "Present conditions remain unchanged",
+              "witness": "Ghost of Christmas Present",
+              "mode": "predicted"
+            },
+            {
+              "id": "reform",
+              "locator": "IV · promise at the grave and V · waking",
+              "refs": [
+                4,
+                5
+              ],
+              "evidence": "primary",
+              "from": "household",
+              "to": "change",
+              "event": "Scrooge wakes and acts on his promise",
+              "guard": "Following the final vision",
+              "witness": "Narrator",
+              "mode": "enacted"
+            },
+            {
+              "id": "coda",
+              "locator": "V · explicit report of survival",
+              "refs": [
+                5
+              ],
+              "evidence": "primary",
+              "from": "change",
+              "to": "life",
+              "event": "Final report",
+              "guard": "In the narrated conclusion",
+              "witness": "Narrator",
+              "mode": "enacted"
+            }
+          ]
+        }
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "archetype": {
+            "const": "guarded-fork"
+          },
+          "work": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "start": {
+            "type": "string",
+            "minLength": 1
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "scope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 7
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "evidence": {
+                  "type": "string",
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "inferred",
+                    "disputed"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "scope",
+                "locator",
+                "refs",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "event": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "guard": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "witness": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "reported",
+                    "predicted",
+                    "enacted",
+                    "averted",
+                    "open"
+                  ]
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 7
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "evidence": {
+                  "type": "string",
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "inferred",
+                    "disputed"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "from",
+                "to",
+                "event",
+                "guard",
+                "witness",
+                "mode",
+                "locator",
+                "refs",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "archetype",
+          "work",
+          "edition",
+          "anchors",
+          "start",
+          "states",
+          "transitions"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

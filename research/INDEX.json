@@ -801,6 +801,56 @@
       ],
       "confidence": "high for cited passages, interpretive for layouts",
       "summary": "Two evidence matrices and two graphs of reported knowledge separate a visible sign from the person who assigns it meaning."
+    },
+    {
+      "path": "research/diagrams/grammar-itinerary-ledger.json",
+      "brief": "research/diagrams/grammar-itinerary-ledger.md",
+      "track": "diagrams",
+      "wave": 4,
+      "status": "review-ready",
+      "title": "When did the traveller stop, and what actually changed hands?",
+      "targets": [
+        "odyssey",
+        "odyssey-timeline",
+        "moby-dick-timeline",
+        "data/bible/travels/acts.json",
+        "data/bible/dra.txt"
+      ],
+      "confidence": "high for the selected passages, proposed for rendering",
+      "summary": "The itinerary uses two independently meaningful axes. The ledger distinguishes an offer, a measured transfer and a later claim. Neither should give a reader a spurious speed or balance."
+    },
+    {
+      "path": "research/diagrams/grammar-testimony-forks.json",
+      "brief": "research/diagrams/grammar-testimony-forks.md",
+      "track": "diagrams",
+      "wave": 4,
+      "status": "review-ready",
+      "title": "Who received the message, and which future followed?",
+      "targets": [
+        "data/bible/dra.txt",
+        "atlas/bible/reader.js",
+        "studies/letters/index.html",
+        "studies/loops/index.html"
+      ],
+      "confidence": "high for primary reports, conditional readings and model extensions explicitly marked",
+      "summary": "The transmission graph traces content, copies and access separately. The fork diagram tracks the conditions under which an outcome is asserted. Together they distinguish a recorded warning from its delivery and from its fulfilment."
+    },
+    {
+      "path": "research/diagrams/grammar-score-concordance.json",
+      "brief": "research/diagrams/grammar-score-concordance.md",
+      "track": "diagrams",
+      "wave": 4,
+      "status": "review-ready",
+      "title": "A score for cues and a concordance for recurrence",
+      "targets": [
+        "moby-dick-timeline",
+        "studies/whale/index.html",
+        "studies/psalms/index.html",
+        "studies/voices/index.html",
+        "data/bible/dra.txt"
+      ],
+      "confidence": "high for the edition-specific cue positions and computed token offsets, interpretive for motifs",
+      "summary": "A stage direction, a character’s recollection and a word repeated on the page are different observations. The score holds performance cues apart from reports. The concordance lets a reader test how a token rule changes a motif count."
     }
   ],
   "batches": [
@@ -916,6 +966,16 @@
         "research/diagrams/plates-orders.json",
         "research/diagrams/plates-transitions.json",
         "research/diagrams/plates-witnesses.json"
+      ]
+    },
+    {
+      "wave": 4,
+      "title": "Define six additional diagram grammars and twelve example datasets",
+      "findings": "Each proposed grammar separates its measurements from the marks. Use the schemas for shape checks and the supplied invariants for relationships, chronology, conservation or textual offsets.",
+      "paths": [
+        "research/diagrams/grammar-itinerary-ledger.json",
+        "research/diagrams/grammar-testimony-forks.json",
+        "research/diagrams/grammar-score-concordance.json"
       ]
     }
   ]

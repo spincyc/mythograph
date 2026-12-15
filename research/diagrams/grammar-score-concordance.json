@@ -1,0 +1,1701 @@
+{
+  "title": "A score for cues and a concordance for recurrence",
+  "summary": "A stage direction, a character’s recollection and a word repeated on the page are different observations. The score holds performance cues apart from reports. The concordance lets a reader test how a token rule changes a motif count.",
+  "targets": [
+    "moby-dick-timeline",
+    "studies/whale/index.html",
+    "studies/psalms/index.html",
+    "studies/voices/index.html",
+    "data/bible/dra.txt"
+  ],
+  "confidence": "high for the edition-specific cue positions and computed token offsets, interpretive for motifs",
+  "sources": [
+    {
+      "label": "Hamlet, 1.1",
+      "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/1/1/",
+      "locator": "Folger, through-line numbers 0007, 0046, 0151–0172",
+      "type": "primary"
+    },
+    {
+      "label": "The Tempest, 1.2",
+      "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/1/2/",
+      "locator": "Folger, through-line numbers 0522–0554",
+      "type": "primary"
+    },
+    {
+      "label": "Melville, ch. 36",
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0036",
+      "locator": "Moby-Dick, The Quarter-Deck",
+      "type": "primary"
+    },
+    {
+      "label": "Melville, ch. 99",
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0099",
+      "locator": "Moby-Dick, The Doubloon",
+      "type": "primary"
+    },
+    {
+      "label": "Melville, ch. 133",
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0133",
+      "locator": "Moby-Dick, first day of the chase",
+      "type": "primary"
+    },
+    {
+      "label": "Melville, ch. 135",
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0135",
+      "locator": "Moby-Dick, third day of the chase",
+      "type": "primary"
+    },
+    {
+      "label": "Psalm 118",
+      "url": "https://ebible.org/engDRA/PSA118.htm#V1",
+      "locator": "Douay-Rheims 1899, verses 1–16",
+      "type": "primary"
+    },
+    {
+      "label": "TEI P5, stage",
+      "url": "https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-stage.html",
+      "locator": "stage directions in performance texts",
+      "type": "primary"
+    },
+    {
+      "label": "W3C Web Annotation Data Model",
+      "url": "https://www.w3.org/TR/annotation-model/",
+      "locator": "section on text position selectors",
+      "type": "primary"
+    }
+  ],
+  "limits": "Folger through-line numbers identify the source positions. Cue rows sample selected entries. The concordance is exhaustive only within its named rows, edition and vocabulary. Its offsets count tokens, unlike the character offsets of the Web Annotation text position selector.",
+  "wave": 4,
+  "status": "proposal",
+  "contract": {
+    "schema": "JSON Schema draft 2020-12. Apply each archetypes[i].schema to each individual example in that entry. Apply stated cross-record invariants after validation.",
+    "schemaSource": "https://json-schema.org/draft/2020-12/json-schema-validation",
+    "refs": "Zero-based indices into this dossier’s sources. Retain owner when merging with geography or book sources.",
+    "anchors": "Repository path followed by a local record key or passage. Expansion paths are proposals and are not live atlas sheets.",
+    "evidence": {
+      "primary": "Source observation or direct report of what a speaker asserts.",
+      "secondary": "Scholarship or commentary.",
+      "inferred": "A grouping or interpretation of observed passages.",
+      "disputed": "Conflicting descriptions or unresolved alternatives."
+    },
+    "design": "Each grammar and its visual rules are inferred engineering proposals. Examples are bounded passage samples."
+  },
+  "archetypes": [
+    {
+      "id": "acoustic-score",
+      "name": "Acoustic and structural rhythm score",
+      "question": "Which sound is cued, which is imitated and which is only recalled?",
+      "distinction": "A timeline aligns events in a fictional chronology. A score puts printed cues and responses on parallel staves at their source positions and preserves a reference back to the earlier sound.",
+      "encoding": "Use Folger through-line number on x. Stack staves for music, environmental cues, vocal imitation and witness reports. Use a solid attack mark for a direction, an outlined note for sung imitation, an open bracket for reported interruption and a backward tie for a recollection. This preserves TEI’s distinction between stage direction and speech.",
+      "interaction": "Solo a sound or a witness. Clicking a tie highlights both the cue and later report. Step by printed position with exact locator text. A synthetic rhythm preview requires a labelled rate supplied by the reader and is disabled by default.",
+      "readings": [
+        [
+          "Hamlet",
+          "Barnardo reports midnight and remembers a previous bell. A cockcrow is explicitly cued before the later references to it. Counting all mentions as attacks would multiply that cue.",
+          [
+            0,
+            7
+          ]
+        ],
+        [
+          "The Tempest",
+          "Ariel enters playing and singing. The dispersed refrain imitates dogs. Ferdinand marks an interruption and a resumption. The later knell is represented within the song.",
+          [
+            1,
+            7
+          ]
+        ]
+      ],
+      "invariants": [
+        "Store order within coincident source positions separately from time in seconds. A source position cannot establish tempo.",
+        "Each echo points to an earlier or same-position source cue in this edition. A report may remain untied if the sound lies outside the excerpt.",
+        "An imitated or reported sound does not require an offstage physical source."
+      ],
+      "test": "Filter Hamlet to directly cued cockcrows and count one. Restoring reports adds Barnardo and Marcellus without adding another attack. The Tempest has two separate dog imitations in the first song.",
+      "examples": [
+        {
+          "archetype": "acoustic-score",
+          "work": "Hamlet",
+          "edition": "Folger Shakespeare Library, 1.1",
+          "anchors": [
+            "research/expansion/hamlet.json#apparition"
+          ],
+          "axis": "Folger through-line",
+          "cues": [
+            {
+              "id": "midnight",
+              "locator": "1.1 · 0007",
+              "refs": [
+                0
+              ],
+              "evidence": "primary",
+              "line": 7,
+              "lane": "report",
+              "kind": "reported",
+              "agent": "Barnardo",
+              "sound": "midnight stroke"
+            },
+            {
+              "id": "one",
+              "locator": "1.1 · 0046",
+              "refs": [
+                0
+              ],
+              "evidence": "primary",
+              "line": 46,
+              "lane": "report",
+              "kind": "reported",
+              "agent": "Barnardo",
+              "sound": "bell at one recalled from a previous watch"
+            },
+            {
+              "id": "cock",
+              "locator": "1.1 · direction following 0151",
+              "refs": [
+                0
+              ],
+              "evidence": "primary",
+              "line": 151,
+              "lane": "ambient",
+              "kind": "direction",
+              "agent": "stage direction",
+              "sound": "cockcrow"
+            },
+            {
+              "id": "barnardo",
+              "locator": "1.1 · 0162",
+              "refs": [
+                0
+              ],
+              "evidence": "primary",
+              "line": 162,
+              "lane": "report",
+              "kind": "reported",
+              "agent": "Barnardo",
+              "sound": "cockcrow",
+              "echoOf": "cock"
+            },
+            {
+              "id": "marcellus",
+              "locator": "1.1 · 0172",
+              "refs": [
+                0
+              ],
+              "evidence": "primary",
+              "line": 172,
+              "lane": "report",
+              "kind": "reported",
+              "agent": "Marcellus",
+              "sound": "cockcrow",
+              "echoOf": "cock"
+            }
+          ]
+        },
+        {
+          "archetype": "acoustic-score",
+          "work": "The Tempest",
+          "edition": "Folger Shakespeare Library, 1.2",
+          "anchors": [
+            "research/expansion/tempest.json#song"
+          ],
+          "axis": "Folger through-line",
+          "cues": [
+            {
+              "id": "music",
+              "locator": "1.2 · entrance following 0522",
+              "refs": [
+                1
+              ],
+              "evidence": "primary",
+              "line": 522,
+              "lane": "music",
+              "kind": "direction",
+              "agent": "Ariel",
+              "sound": "instrument and voice"
+            },
+            {
+              "id": "dogs-1",
+              "locator": "1.2 · 0530",
+              "refs": [
+                1
+              ],
+              "evidence": "primary",
+              "line": 530,
+              "lane": "imitation",
+              "kind": "sung",
+              "agent": "dispersed burden",
+              "sound": "dog bark"
+            },
+            {
+              "id": "dogs-2",
+              "locator": "1.2 · 0532",
+              "refs": [
+                1
+              ],
+              "evidence": "primary",
+              "line": 532,
+              "lane": "imitation",
+              "kind": "sung",
+              "agent": "dispersed burden",
+              "sound": "dog bark",
+              "echoOf": "dogs-1"
+            },
+            {
+              "id": "rooster",
+              "locator": "1.2 · 0534–0535",
+              "refs": [
+                1
+              ],
+              "evidence": "primary",
+              "line": 535,
+              "lane": "imitation",
+              "kind": "sung",
+              "agent": "Ariel",
+              "sound": "cockcrow"
+            },
+            {
+              "id": "pause",
+              "locator": "1.2 · 0536–0537",
+              "refs": [
+                1
+              ],
+              "evidence": "primary",
+              "line": 537,
+              "lane": "report",
+              "kind": "interruption",
+              "agent": "Ferdinand",
+              "sound": "music ceases"
+            },
+            {
+              "id": "return",
+              "locator": "1.2 · 0544",
+              "refs": [
+                1
+              ],
+              "evidence": "primary",
+              "line": 544,
+              "lane": "report",
+              "kind": "resumption",
+              "agent": "Ferdinand",
+              "sound": "music returns"
+            },
+            {
+              "id": "knell",
+              "locator": "1.2 · 0551–0552",
+              "refs": [
+                1
+              ],
+              "evidence": "primary",
+              "line": 552,
+              "lane": "imitation",
+              "kind": "sung",
+              "agent": "burden within",
+              "sound": "knell"
+            }
+          ]
+        }
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "archetype": {
+            "const": "acoustic-score"
+          },
+          "work": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "axis": {
+            "type": "string",
+            "enum": [
+              "Folger through-line"
+            ]
+          },
+          "cues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "lane": {
+                  "type": "string",
+                  "enum": [
+                    "music",
+                    "ambient",
+                    "imitation",
+                    "report"
+                  ]
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "direction",
+                    "sung",
+                    "reported",
+                    "interruption",
+                    "resumption"
+                  ]
+                },
+                "agent": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sound": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 8
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "evidence": {
+                  "type": "string",
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "inferred",
+                    "disputed"
+                  ]
+                },
+                "echoOf": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "line",
+                "lane",
+                "kind",
+                "agent",
+                "sound",
+                "locator",
+                "refs",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "archetype",
+          "work",
+          "edition",
+          "anchors",
+          "axis",
+          "cues"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "motif-concordance",
+      "name": "Lexical parallelism grid with reversible concordance",
+      "question": "Where do repeated terms occur and how much does the counting rule matter?",
+      "distinction": "A static matrix can hold totals. A concordance aligns variable-length passages, stores every matching token offset and recomputes totals when a reader combines forms. Every cell can open the exact sequence that produced it.",
+      "encoding": "Rows are source units. Columns are query terms with a row-local strip of tick positions. Place each occurrence at (offset + 0.5) / tokenCount. An empty cell is a measured zero in a processed row. Give unavailable rows a hatch and exclude them from denominators. Print both the token denominator and the raw count.",
+      "interaction": "Toggle raw counts or occurrences per 1,000 tokens. Select a term to reveal its offsets in document order. Normalize singular and plural only on explicit request. Revalidate the row digest before jumping into another edition. A shared term can suggest a comparison without proving a shared motif.",
+      "readings": [
+        [
+          "Moby-Dick",
+          "Chapter 36 uses gold and coin while the sampled body contains no exact “doubloon”. Chapter 99 contains 11 singular and six plural instances. The object has an earlier narrative presence than this particular label in the sampled chapters.",
+          [
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        [
+          "Psalm 118",
+          "In verses 1–16 the exact form “way” occurs three times. Adding “ways” raises the combined count to six. These are deliberately separate columns. Preserve the published eight-term study as its own query.",
+          [
+            6,
+            8
+          ]
+        ]
+      ],
+      "invariants": [
+        "All rows use the same ordered terms within a fixture. Rows are addressed by passage and exact edition.",
+        "Offsets are zero-based distinct ascending integers strictly below the row token count. A compound query returns the union of offsets.",
+        "Hash UTF-8 tokens joined by one ASCII space without a trailing newline. A digest mismatch requires recounting that row."
+      ],
+      "test": "For Melville ch. 99 the merged singular and plural total is 17 in 2,526 tokens. For Psalm 118:16 the term words has a hit and way has zero. Reversing a merge restores the exact original per-term offsets.",
+      "examples": [
+        {
+          "archetype": "motif-concordance",
+          "work": "Moby-Dick",
+          "edition": "Herman Melville, Gutenberg HTML 2701",
+          "anchors": [
+            "data/moby-dick-timeline/geography.json#md-quarter-deck",
+            "data/moby-dick-timeline/geography.json#coin",
+            "data/moby-dick-timeline/geography.json#md-chase-day3"
+          ],
+          "scope": "Chapters 36, 99, 133 and 135. Parse with BeautifulSoup and lxml. From each named chapter anchor find the next h2. Join p.get_text() with one space for all following p elements whose preceding h2 is that heading. Exclude chapter titles and epilogue.",
+          "tokenizer": "Python lower() followed by re.findall with [a-z]+",
+          "rows": [
+            {
+              "id": "ch-36",
+              "locator": "Chapter 36 · body paragraphs only",
+              "refs": [
+                2
+              ],
+              "evidence": "primary",
+              "tokens": 2846,
+              "sha256": "b438150fc25a895aac6a578a8b95d6542778d6cfe0803dfa9c6fd0eb29fb39ba",
+              "positions": [
+                {
+                  "term": "gold",
+                  "offsets": [
+                    619,
+                    661,
+                    729,
+                    789,
+                    809
+                  ]
+                },
+                {
+                  "term": "coin",
+                  "offsets": [
+                    625
+                  ]
+                },
+                {
+                  "term": "doubloon",
+                  "offsets": []
+                },
+                {
+                  "term": "doubloons",
+                  "offsets": []
+                },
+                {
+                  "term": "white",
+                  "offsets": [
+                    608,
+                    746,
+                    763,
+                    783,
+                    816,
+                    829,
+                    840,
+                    899,
+                    918,
+                    1034,
+                    1186,
+                    1254,
+                    1312,
+                    1357,
+                    1602,
+                    1650,
+                    1656,
+                    2799
+                  ]
+                },
+                {
+                  "term": "whale",
+                  "offsets": [
+                    450,
+                    512,
+                    609,
+                    748,
+                    765,
+                    784,
+                    817,
+                    830,
+                    900,
+                    919,
+                    1187,
+                    1255,
+                    1313,
+                    1358,
+                    1603,
+                    1651,
+                    1657,
+                    1841,
+                    2800
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-99",
+              "locator": "Chapter 99 · body paragraphs only",
+              "refs": [
+                3
+              ],
+              "evidence": "primary",
+              "tokens": 2526,
+              "sha256": "151ba2928031cb5ad86990c2b34f442e0c8ac88808094492a467976d2ff76742",
+              "positions": [
+                {
+                  "term": "gold",
+                  "offsets": [
+                    122,
+                    240,
+                    441,
+                    651,
+                    778,
+                    989,
+                    1059,
+                    1646,
+                    1897,
+                    2486,
+                    2490
+                  ]
+                },
+                {
+                  "term": "coin",
+                  "offsets": [
+                    123,
+                    493,
+                    589,
+                    814,
+                    923,
+                    1215,
+                    2104
+                  ]
+                },
+                {
+                  "term": "doubloon",
+                  "offsets": [
+                    151,
+                    235,
+                    329,
+                    466,
+                    1078,
+                    1317,
+                    1596,
+                    1782,
+                    2040,
+                    2359,
+                    2473
+                  ]
+                },
+                {
+                  "term": "doubloons",
+                  "offsets": [
+                    1029,
+                    1036,
+                    1041,
+                    1045,
+                    1049,
+                    1053
+                  ]
+                },
+                {
+                  "term": "white",
+                  "offsets": [
+                    364,
+                    1832,
+                    2410
+                  ]
+                },
+                {
+                  "term": "whale",
+                  "offsets": [
+                    365,
+                    1652,
+                    1833,
+                    2411
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-133",
+              "locator": "Chapter 133 · body paragraphs only",
+              "refs": [
+                4
+              ],
+              "evidence": "primary",
+              "tokens": 3638,
+              "sha256": "7e7f6eff9af45c428de6047ba0fcff9de693484c58d760a396554203a38a49d1",
+              "positions": [
+                {
+                  "term": "gold",
+                  "offsets": [
+                    3536,
+                    3572
+                  ]
+                },
+                {
+                  "term": "coin",
+                  "offsets": []
+                },
+                {
+                  "term": "doubloon",
+                  "offsets": [
+                    522,
+                    528,
+                    3063,
+                    3529
+                  ]
+                },
+                {
+                  "term": "doubloons",
+                  "offsets": []
+                },
+                {
+                  "term": "white",
+                  "offsets": [
+                    540,
+                    839,
+                    930,
+                    987,
+                    1032,
+                    1234,
+                    1345,
+                    1405,
+                    1412,
+                    1437,
+                    1658,
+                    1682,
+                    2032,
+                    2327,
+                    2517,
+                    2544,
+                    3552
+                  ]
+                },
+                {
+                  "term": "whale",
+                  "offsets": [
+                    60,
+                    79,
+                    373,
+                    426,
+                    541,
+                    571,
+                    931,
+                    984,
+                    1033,
+                    1063,
+                    1106,
+                    1285,
+                    1553,
+                    1607,
+                    1683,
+                    1735,
+                    1932,
+                    1975,
+                    2124,
+                    2143,
+                    2156,
+                    2241,
+                    2328,
+                    2497,
+                    2518,
+                    2851,
+                    3009,
+                    3553
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-135",
+              "locator": "Chapter 135 · body paragraphs only",
+              "refs": [
+                5
+              ],
+              "evidence": "primary",
+              "tokens": 4642,
+              "sha256": "b82b445caa3f8fd5058dd1ed7fe7116e7efb5dd1e5f54ec6be149bdda92ba0cf",
+              "positions": [
+                {
+                  "term": "gold",
+                  "offsets": [
+                    773
+                  ]
+                },
+                {
+                  "term": "coin",
+                  "offsets": []
+                },
+                {
+                  "term": "doubloon",
+                  "offsets": [
+                    566
+                  ]
+                },
+                {
+                  "term": "doubloons",
+                  "offsets": []
+                },
+                {
+                  "term": "white",
+                  "offsets": [
+                    677,
+                    961,
+                    1186,
+                    1542,
+                    2137,
+                    2770,
+                    2967,
+                    3185,
+                    3909,
+                    4616
+                  ]
+                },
+                {
+                  "term": "whale",
+                  "offsets": [
+                    47,
+                    962,
+                    1170,
+                    1187,
+                    1497,
+                    1543,
+                    1814,
+                    1882,
+                    2088,
+                    2206,
+                    2253,
+                    2404,
+                    2771,
+                    2793,
+                    2911,
+                    2968,
+                    2980,
+                    2997,
+                    3040,
+                    3186,
+                    3272,
+                    3360,
+                    3425,
+                    3528,
+                    3530,
+                    3651,
+                    3693,
+                    3737,
+                    3864,
+                    3984,
+                    4139,
+                    4198,
+                    4211
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "archetype": "motif-concordance",
+          "work": "Psalm 118",
+          "edition": "Douay-Rheims 1899 American Edition",
+          "anchors": [
+            "data/bible/dra.txt#PSA 118:1–16",
+            "studies/psalms/index.html"
+          ],
+          "scope": "One line per verse, PSA 118:1–16. Remove the reference and any initial ALEPH. or BETH. heading with its following space.",
+          "tokenizer": "Python lower() followed by re.findall with [a-z]+",
+          "rows": [
+            {
+              "id": "v-1",
+              "locator": "PSA 118:1",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "tokens": 15,
+              "sha256": "13ffd5691aa3b08e4b7aa5dfcab679735a2569dd7e1fef0c14500e8af0ef43f6",
+              "positions": [
+                {
+                  "term": "law",
+                  "offsets": [
+                    11
+                  ]
+                },
+                {
+                  "term": "testimonies",
+                  "offsets": []
+                },
+                {
+                  "term": "commandments",
+                  "offsets": []
+                },
+                {
+                  "term": "justifications",
+                  "offsets": []
+                },
+                {
+                  "term": "judgments",
+                  "offsets": []
+                },
+                {
+                  "term": "way",
+                  "offsets": [
+                    6
+                  ]
+                },
+                {
+                  "term": "ways",
+                  "offsets": []
+                },
+                {
+                  "term": "words",
+                  "offsets": []
+                }
+              ]
+            },
+            {
+              "id": "v-2",
+              "locator": "PSA 118:2",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "tokens": 14,
+              "sha256": "1978226f9e0f651d750ba3f25186378105bf978edd7f7137fe39ffe69dd9fd22",
+              "positions": [
+                {
+                  "term": "law",
+                  "offsets": []
+                },
+                {
+                  "term": "testimonies",
+                  "offsets": [
+                    6
+                  ]
+                },
+                {
+                  "term": "commandments",
+                  "offsets": []
+                },
+                {
+                  "term": "justifications",
+                  "offsets": []
+                },
+                {
+                  "term": "judgments",
+                  "offsets": []
+                },
+                {
+                  "term": "way",
+                  "offsets": []
+                },
+                {
+                  "term": "ways",
+                  "offsets": []
+                },
+                {
+                  "term": "words",
+                  "offsets": []
+                }
+              ]
+            },
+            {
+              "id": "v-3",
+              "locator": "PSA 118:3",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "tokens": 11,
+              "sha256": "a29325e0765518b20ad7f1f527df07e5d9f50029f506c3357b79578f0e881b17",
+              "positions": [
+                {
+                  "term": "law",
+                  "offsets": []
+                },
+                {
+                  "term": "testimonies",
+                  "offsets": []
+                },
+                {
+                  "term": "commandments",
+                  "offsets": []
+                },
+                {
+                  "term": "justifications",
+                  "offsets": []
+                },
+                {
+                  "term": "judgments",
+                  "offsets": []
+                },
+                {
+                  "term": "way",
+                  "offsets": []
+                },
+                {
+                  "term": "ways",
+                  "offsets": [
+                    10
+                  ]
+                },
+                {
+                  "term": "words",
+                  "offsets": []
+                }
+              ]
+            },
+            {
+              "id": "v-4",
+              "locator": "PSA 118:4",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "tokens": 10,
+              "sha256": "9743bb843832a7b7874aa0a00910f10e3d3cb09beb995333d5d0d75daa54be89",
+              "positions": [
+                {
+                  "term": "law",
+                  "offsets": []
+                },
+                {
+                  "term": "testimonies",
+                  "offsets": []
+                },
+                {
+                  "term": "commandments",
+                  "offsets": [
+                    4
+                  ]
+                },
+                {
+                  "term": "justifications",
+                  "offsets": []
+                },
+                {
+                  "term": "judgments",
+                  "offsets": []
+                },
+                {
+                  "term": "way",
+                  "offsets": []
+                },
+                {
+                  "term": "ways",
+                  "offsets": []
+                },
+                {
+                  "term": "words",
+                  "offsets": []
+                }
+              ]
+            },
+            {
+              "id": "v-5",
+              "locator": "PSA 118:5",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "tokens": 11,
+              "sha256": "d5f5eddaff87a3644804458fea8aba14bc54fd4efd93ea7e18c96d9070874802",
+              "positions": [
+                {
+                  "term": "law",
+                  "offsets": []
+                },
+                {
+                  "term": "testimonies",
+                  "offsets": []
+                },
+                {
+                  "term": "commandments",
+                  "offsets": []
+                },
+                {
+                  "term": "justifications",
+                  "offsets": [
+                    10
+                  ]
+                },
+                {
+                  "term": "judgments",
+                  "offsets": []
+                },
+                {
+                  "term": "way",
+                  "offsets": []
+                },
+                {
+                  "term": "ways",
+                  "offsets": [
+                    3
+                  ]
+                },
+                {
+                  "term": "words",
+                  "offsets": []
+                }
+              ]
+            },
+            {
+              "id": "v-6",
+              "locator": "PSA 118:6",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "tokens": 14,
+              "sha256": "90a1d51b503a0f297238b323526b528d23fcd12f76b9373dd86b9a9cf13fee37",
+              "positions": [
+                {
+                  "term": "law",
+                  "offsets": []
+                },
+                {
+                  "term": "testimonies",
+                  "offsets": []
+                },
+                {
+                  "term": "commandments",
+                  "offsets": [
+                    13
+                  ]
+                },
+                {
+                  "term": "justifications",
+                  "offsets": []
+                },
+                {
+                  "term": "judgments",
+                  "offsets": []
+                },
+                {
+                  "term": "way",
+                  "offsets": []
+                },
+                {
+                  "term": "ways",
+                  "offsets": []
+                },
+                {
+                  "term": "words",
+                  "offsets": []
+                }
+              ]
+            },
+            {
+              "id": "v-7",
+              "locator": "PSA 118:7",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "tokens": 18,
+              "sha256": "54389276446927d623e22b0449b9c12f7860d54266c9a2f9f6d047586c0e9315",
+              "positions": [
+                {
+                  "term": "law",
+                  "offsets": []
+                },
+                {
+                  "term": "testimonies",
+                  "offsets": []
+                },
+                {
+                  "term": "commandments",
+                  "offsets": []
+                },
+                {
+                  "term": "justifications",
+                  "offsets": []
+                },
+                {
+                  "term": "judgments",
+                  "offsets": [
+                    14
+                  ]
+                },
+                {
+                  "term": "way",
+                  "offsets": []
+                },
+                {
+                  "term": "ways",
+                  "offsets": []
+                },
+                {
+                  "term": "words",
+                  "offsets": []
+                }
+              ]
+            },
+            {
+              "id": "v-8",
+              "locator": "PSA 118:8",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "tokens": 12,
+              "sha256": "af4c3ce4d9db6c9b02a45cd4e09af849033fa65c1338c9b4339b9a96ca41a513",
+              "positions": [
+                {
+                  "term": "law",
+                  "offsets": []
+                },
+                {
+                  "term": "testimonies",
+                  "offsets": []
+                },
+                {
+                  "term": "commandments",
+                  "offsets": []
+                },
+                {
+                  "term": "justifications",
+                  "offsets": [
+                    4
+                  ]
+                },
+                {
+                  "term": "judgments",
+                  "offsets": []
+                },
+                {
+                  "term": "way",
+                  "offsets": []
+                },
+                {
+                  "term": "ways",
+                  "offsets": []
+                },
+                {
+                  "term": "words",
+                  "offsets": []
+                }
+              ]
+            },
+            {
+              "id": "v-9",
+              "locator": "PSA 118:9",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "tokens": 13,
+              "sha256": "442d44dda15a27776083222e0e28493ede521846524957bbb2daaea13e71ae11",
+              "positions": [
+                {
+                  "term": "law",
+                  "offsets": []
+                },
+                {
+                  "term": "testimonies",
+                  "offsets": []
+                },
+                {
+                  "term": "commandments",
+                  "offsets": []
+                },
+                {
+                  "term": "justifications",
+                  "offsets": []
+                },
+                {
+                  "term": "judgments",
+                  "offsets": []
+                },
+                {
+                  "term": "way",
+                  "offsets": [
+                    8
+                  ]
+                },
+                {
+                  "term": "ways",
+                  "offsets": []
+                },
+                {
+                  "term": "words",
+                  "offsets": [
+                    12
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "v-10",
+              "locator": "PSA 118:10",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "tokens": 16,
+              "sha256": "0b12bf68f219d72ab471e337baa3bd80347ecd72e97889b672b8b0dbefe9f796",
+              "positions": [
+                {
+                  "term": "law",
+                  "offsets": []
+                },
+                {
+                  "term": "testimonies",
+                  "offsets": []
+                },
+                {
+                  "term": "commandments",
+                  "offsets": [
+                    15
+                  ]
+                },
+                {
+                  "term": "justifications",
+                  "offsets": []
+                },
+                {
+                  "term": "judgments",
+                  "offsets": []
+                },
+                {
+                  "term": "way",
+                  "offsets": []
+                },
+                {
+                  "term": "ways",
+                  "offsets": []
+                },
+                {
+                  "term": "words",
+                  "offsets": []
+                }
+              ]
+            },
+            {
+              "id": "v-11",
+              "locator": "PSA 118:11",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "tokens": 15,
+              "sha256": "9724f108144e82cae220dfe2ea882820bd8311bbd0019cf7a406c334e8641009",
+              "positions": [
+                {
+                  "term": "law",
+                  "offsets": []
+                },
+                {
+                  "term": "testimonies",
+                  "offsets": []
+                },
+                {
+                  "term": "commandments",
+                  "offsets": []
+                },
+                {
+                  "term": "justifications",
+                  "offsets": []
+                },
+                {
+                  "term": "judgments",
+                  "offsets": []
+                },
+                {
+                  "term": "way",
+                  "offsets": []
+                },
+                {
+                  "term": "ways",
+                  "offsets": []
+                },
+                {
+                  "term": "words",
+                  "offsets": [
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "v-12",
+              "locator": "PSA 118:12",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "tokens": 9,
+              "sha256": "f4c3831af8b79652e30e1b60e7302fa5331cf8715bbc1b57cc5515596b8c77d0",
+              "positions": [
+                {
+                  "term": "law",
+                  "offsets": []
+                },
+                {
+                  "term": "testimonies",
+                  "offsets": []
+                },
+                {
+                  "term": "commandments",
+                  "offsets": []
+                },
+                {
+                  "term": "justifications",
+                  "offsets": [
+                    8
+                  ]
+                },
+                {
+                  "term": "judgments",
+                  "offsets": []
+                },
+                {
+                  "term": "way",
+                  "offsets": []
+                },
+                {
+                  "term": "ways",
+                  "offsets": []
+                },
+                {
+                  "term": "words",
+                  "offsets": []
+                }
+              ]
+            },
+            {
+              "id": "v-13",
+              "locator": "PSA 118:13",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "tokens": 12,
+              "sha256": "f71a72624d7cb498c449aea086a5f784e420cfa88460ddec777ba6a1abfe9c07",
+              "positions": [
+                {
+                  "term": "law",
+                  "offsets": []
+                },
+                {
+                  "term": "testimonies",
+                  "offsets": []
+                },
+                {
+                  "term": "commandments",
+                  "offsets": []
+                },
+                {
+                  "term": "justifications",
+                  "offsets": []
+                },
+                {
+                  "term": "judgments",
+                  "offsets": [
+                    8
+                  ]
+                },
+                {
+                  "term": "way",
+                  "offsets": []
+                },
+                {
+                  "term": "ways",
+                  "offsets": []
+                },
+                {
+                  "term": "words",
+                  "offsets": []
+                }
+              ]
+            },
+            {
+              "id": "v-14",
+              "locator": "PSA 118:14",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "tokens": 14,
+              "sha256": "7207e22119f65b407420333c0904016f6fff9cc7c8ccaa0d73757d878fa039cf",
+              "positions": [
+                {
+                  "term": "law",
+                  "offsets": []
+                },
+                {
+                  "term": "testimonies",
+                  "offsets": [
+                    9
+                  ]
+                },
+                {
+                  "term": "commandments",
+                  "offsets": []
+                },
+                {
+                  "term": "justifications",
+                  "offsets": []
+                },
+                {
+                  "term": "judgments",
+                  "offsets": []
+                },
+                {
+                  "term": "way",
+                  "offsets": [
+                    6
+                  ]
+                },
+                {
+                  "term": "ways",
+                  "offsets": []
+                },
+                {
+                  "term": "words",
+                  "offsets": []
+                }
+              ]
+            },
+            {
+              "id": "v-15",
+              "locator": "PSA 118:15",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "tokens": 12,
+              "sha256": "93304849eee90d670e2c9f69ad0db2abcba7ec8890a457a4014adc776e3e8128",
+              "positions": [
+                {
+                  "term": "law",
+                  "offsets": []
+                },
+                {
+                  "term": "testimonies",
+                  "offsets": []
+                },
+                {
+                  "term": "commandments",
+                  "offsets": [
+                    5
+                  ]
+                },
+                {
+                  "term": "justifications",
+                  "offsets": []
+                },
+                {
+                  "term": "judgments",
+                  "offsets": []
+                },
+                {
+                  "term": "way",
+                  "offsets": []
+                },
+                {
+                  "term": "ways",
+                  "offsets": [
+                    11
+                  ]
+                },
+                {
+                  "term": "words",
+                  "offsets": []
+                }
+              ]
+            },
+            {
+              "id": "v-16",
+              "locator": "PSA 118:16",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "tokens": 12,
+              "sha256": "7fc95440c2790c37932cdd053d2992e8c5c25a43dc07b88b80cf869b8996ab48",
+              "positions": [
+                {
+                  "term": "law",
+                  "offsets": []
+                },
+                {
+                  "term": "testimonies",
+                  "offsets": []
+                },
+                {
+                  "term": "commandments",
+                  "offsets": []
+                },
+                {
+                  "term": "justifications",
+                  "offsets": [
+                    5
+                  ]
+                },
+                {
+                  "term": "judgments",
+                  "offsets": []
+                },
+                {
+                  "term": "way",
+                  "offsets": []
+                },
+                {
+                  "term": "ways",
+                  "offsets": []
+                },
+                {
+                  "term": "words",
+                  "offsets": [
+                    11
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "archetype": {
+            "const": "motif-concordance"
+          },
+          "work": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "tokenizer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "tokens": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "positions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "term": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "offsets": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "minItems": 0
+                      }
+                    },
+                    "required": [
+                      "term",
+                      "offsets"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 8
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "evidence": {
+                  "type": "string",
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "inferred",
+                    "disputed"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "tokens",
+                "sha256",
+                "positions",
+                "locator",
+                "refs",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "archetype",
+          "work",
+          "edition",
+          "anchors",
+          "tokenizer",
+          "scope",
+          "rows"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

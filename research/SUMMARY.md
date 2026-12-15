@@ -111,3 +111,11 @@ The twenty proposals cover eight requested families. Start with a plate whose qu
 * [What can a circle mean?](diagrams/plates-orders.md) · [data](diagrams/plates-orders.json) — Two cosmologies and two mandalas give circles distinct jobs. They mark recurrence, moral enclosure, the claims of a verse and the offices awarded to five travellers.
 * [Passages, pauses and reversals](diagrams/plates-transitions.md) · [data](diagrams/plates-transitions.json) — Two flows and two categorical phase diagrams distinguish a completed transit, a plan, a counterfactual and a correction to a forecast.
 * [Recognition, interpretation and testimony](diagrams/plates-witnesses.md) · [data](diagrams/plates-witnesses.json) — Two evidence matrices and two graphs of reported knowledge separate a visible sign from the person who assigns it meaning.
+
+### Define six additional diagram grammars and twelve example datasets
+
+Each proposed grammar separates its measurements from the marks. Use the schemas for shape checks and the supplied invariants for relationships, chronology, conservation or textual offsets.
+
+* [When did the traveller stop, and what actually changed hands?](diagrams/grammar-itinerary-ledger.md) · [data](diagrams/grammar-itinerary-ledger.json) — The itinerary uses two independently meaningful axes. The ledger distinguishes an offer, a measured transfer and a later claim. Neither should give a reader a spurious speed or balance.
+* [Who received the message, and which future followed?](diagrams/grammar-testimony-forks.md) · [data](diagrams/grammar-testimony-forks.json) — The transmission graph traces content, copies and access separately. The fork diagram tracks the conditions under which an outcome is asserted. Together they distinguish a recorded warning from its delivery and from its fulfilment.
+* [A score for cues and a concordance for recurrence](diagrams/grammar-score-concordance.md) · [data](diagrams/grammar-score-concordance.json) — A stage direction, a character’s recollection and a word repeated on the page are different observations. The score holds performance cues apart from reports. The concordance lets a reader test how a token rule changes a motif count.

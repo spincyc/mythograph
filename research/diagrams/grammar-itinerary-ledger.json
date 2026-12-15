@@ -1,0 +1,762 @@
+{
+  "title": "When did the traveller stop, and what actually changed hands?",
+  "summary": "The itinerary uses two independently meaningful axes. The ledger distinguishes an offer, a measured transfer and a later claim. Neither should give a reader a spurious speed or balance.",
+  "targets": [
+    "odyssey",
+    "odyssey-timeline",
+    "moby-dick-timeline",
+    "data/bible/travels/acts.json",
+    "data/bible/dra.txt"
+  ],
+  "confidence": "high for the selected passages, proposed for rendering",
+  "sources": [
+    {
+      "label": "Homer, Odyssey V",
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap05",
+      "locator": "Butler, raft construction, voyage and storm",
+      "type": "primary"
+    },
+    {
+      "label": "Homer, Odyssey VI",
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap06",
+      "locator": "Butler, Ulysses addresses Nausicaa",
+      "type": "primary"
+    },
+    {
+      "label": "Acts 28",
+      "url": "https://ebible.org/engDRA/ACT28.htm#V11",
+      "locator": "Douay-Rheims 1899, 28:11–14",
+      "type": "primary"
+    },
+    {
+      "label": "Genesis 23",
+      "url": "https://ebible.org/engDRA/GEN23.htm#V13",
+      "locator": "Douay-Rheims 1899, 23:13–20",
+      "type": "primary"
+    },
+    {
+      "label": "Melville, ch. 36",
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0036",
+      "locator": "Moby-Dick, The Quarter-Deck, Ahab’s offer and the mast",
+      "type": "primary"
+    },
+    {
+      "label": "Melville, ch. 99",
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0099",
+      "locator": "Moby-Dick, The Doubloon, crew look at the coin",
+      "type": "primary"
+    },
+    {
+      "label": "Melville, ch. 133",
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0133",
+      "locator": "Moby-Dick, The Chase—First Day, first sighting and renewed terms",
+      "type": "primary"
+    },
+    {
+      "label": "Marey, La méthode graphique",
+      "url": "https://fr.wikisource.org/wiki/La_m%C3%A9thode_graphique/II",
+      "locator": "1885 ed., ch. II, fig. 7, Paris–Lyon, after Ibry",
+      "type": "primary"
+    }
+  ],
+  "limits": "The itinerary uses locally scoped day counts and ordinal stops. The ledger covers the stated passages only. Prices, holdings and promises have distinct units and no modern currency conversion.",
+  "wave": 4,
+  "status": "proposal",
+  "contract": {
+    "schema": "JSON Schema draft 2020-12. Apply each archetypes[i].schema to each individual example in that entry. Apply stated cross-record invariants after validation.",
+    "schemaSource": "https://json-schema.org/draft/2020-12/json-schema-validation",
+    "refs": "Zero-based indices into this dossier’s sources. Retain owner when merging with geography or book sources.",
+    "anchors": "Repository path followed by a local record key or passage. Expansion paths are proposals and are not live atlas sheets.",
+    "evidence": {
+      "primary": "Source observation or direct report of what a speaker asserts.",
+      "secondary": "Scholarship or commentary.",
+      "inferred": "A grouping or interpretation of observed passages.",
+      "disputed": "Conflicting descriptions or unresolved alternatives."
+    },
+    "design": "Each grammar and its visual rules are inferred engineering proposals. Examples are bounded passage samples."
+  },
+  "archetypes": [
+    {
+      "id": "marey-itinerary",
+      "name": "Marey space–time itinerary",
+      "question": "Where does elapsed time accumulate while a traveller stays in one place?",
+      "distinction": "A braid groups people by session. Here each row is a stable place or distance along one ordered itinerary and each line belongs to a traveller. A horizontal segment records a supported stay, even when no new event occurs.",
+      "encoding": "Following Marey’s Paris–Lyon example, put local time on x and stop position on y. With ordinal stops, print the word “sequence” and suppress the speed scale. Different time origins require separate aligned panels with explicit breaks. A sighting is an open sightline ending short of the station row. An uncertain transition gets a broken connector.",
+      "interaction": "Selecting a stop isolates all visits with their local clocks. Brushing an interval highlights dwell lengths, while the map shows only attested locations. The accessible list contains the same order, role and clock origin.",
+      "readings": [
+        [
+          "Odyssey",
+          "Separate the construction days from the voyage count. The eighteenth-day view of mountains is a sighting. The later address to Nausicaa supplies a retrospective total in a distinct voice.",
+          [
+            0,
+            1,
+            7
+          ]
+        ],
+        [
+          "Acts",
+          "The port sequence uses Paul’s stored zero-based visit indices 69–72. The three-day stay at Syracusa and the invitation at Puteoli are different kinds of testimony.",
+          [
+            2
+          ]
+        ]
+      ],
+      "invariants": [
+        "IDs are unique within each itinerary. Treat a row as an ordered stop key, never a geographic coordinate.",
+        "An end value must be at least the start. Compare times only within the same clock and unit. A new origin requires a visible break.",
+        "A sighting or requested stay adds no arrival or measured stay. Distances and calibrated elapsed observations are required before enabling speed."
+      ],
+      "test": "Filter to confirmed stays. Syracusa remains for three days. The request at Puteoli and the offshore view of Scheria stay outside that total.",
+      "examples": [
+        {
+          "archetype": "marey-itinerary",
+          "work": "Odyssey",
+          "edition": "Samuel Butler, Gutenberg 1727",
+          "anchors": [
+            "data/odyssey-timeline/geography.json#od-day7-12-ogygia",
+            "data/odyssey-timeline/geography.json#od-day29-31-storm",
+            "data/odyssey/places.json#Scheria"
+          ],
+          "traveller": "Odysseus",
+          "ordinate": "stop-sequence",
+          "samples": [
+            {
+              "id": "build",
+              "locator": "V · raft complete after four days",
+              "refs": [
+                0
+              ],
+              "evidence": "primary",
+              "order": 1,
+              "row": 1,
+              "place": "Ogygia",
+              "clock": "building days",
+              "unit": "day",
+              "position": 0,
+              "end": 4,
+              "kind": "dwell"
+            },
+            {
+              "id": "leave",
+              "locator": "V · fifth day departure",
+              "refs": [
+                0
+              ],
+              "evidence": "primary",
+              "order": 2,
+              "row": 1,
+              "place": "Ogygia",
+              "clock": "construction day number",
+              "unit": "day",
+              "position": 5,
+              "kind": "departure"
+            },
+            {
+              "id": "coast",
+              "locator": "V · Phaeacian heights visible on the eighteenth day",
+              "refs": [
+                0
+              ],
+              "evidence": "primary",
+              "order": 3,
+              "row": 2,
+              "place": "Scheria",
+              "clock": "day at sea",
+              "unit": "day",
+              "position": 18,
+              "kind": "sighting"
+            },
+            {
+              "id": "report",
+              "locator": "VI · retrospective voyage duration in speech to Nausicaa",
+              "refs": [
+                1
+              ],
+              "evidence": "primary",
+              "order": 4,
+              "row": 2,
+              "place": "Scheria",
+              "clock": "sea days recalled by Ulysses",
+              "unit": "day",
+              "position": 20,
+              "kind": "report"
+            }
+          ]
+        },
+        {
+          "archetype": "marey-itinerary",
+          "work": "Acts of the Apostles",
+          "edition": "Douay-Rheims 1899 American Edition",
+          "anchors": [
+            "data/bible/travels/acts.json#paul",
+            "data/bible/dra.txt#ACT 28:11–14"
+          ],
+          "traveller": "Paul",
+          "ordinate": "stop-sequence",
+          "samples": [
+            {
+              "id": "melita",
+              "locator": "ACT 28:11 · departure after three months",
+              "refs": [
+                2
+              ],
+              "evidence": "primary",
+              "order": 1,
+              "row": 1,
+              "place": "Melita",
+              "clock": "elapsed on island",
+              "unit": "month",
+              "position": 3,
+              "kind": "departure",
+              "visit": 69
+            },
+            {
+              "id": "syracusa",
+              "locator": "ACT 28:12 · stay",
+              "refs": [
+                2
+              ],
+              "evidence": "primary",
+              "order": 2,
+              "row": 2,
+              "place": "Syracusa",
+              "clock": "since Syracusa arrival",
+              "unit": "day",
+              "position": 0,
+              "end": 3,
+              "kind": "dwell",
+              "visit": 70
+            },
+            {
+              "id": "rhegium",
+              "locator": "ACT 28:13 · south wind after one day",
+              "refs": [
+                2
+              ],
+              "evidence": "primary",
+              "order": 3,
+              "row": 3,
+              "place": "Rhegium",
+              "clock": "since Rhegium arrival",
+              "unit": "day",
+              "position": 1,
+              "kind": "elapsed",
+              "visit": 71
+            },
+            {
+              "id": "puteoli",
+              "locator": "ACT 28:13 · second day",
+              "refs": [
+                2
+              ],
+              "evidence": "primary",
+              "order": 4,
+              "row": 4,
+              "place": "Puteoli",
+              "clock": "second day in the sailing report",
+              "unit": "day",
+              "position": 2,
+              "kind": "arrival",
+              "visit": 72
+            },
+            {
+              "id": "request",
+              "locator": "ACT 28:14 · invitation",
+              "refs": [
+                2
+              ],
+              "evidence": "primary",
+              "order": 5,
+              "row": 4,
+              "place": "Puteoli",
+              "clock": "invitation length",
+              "unit": "day",
+              "position": 0,
+              "end": 7,
+              "kind": "requested-dwell",
+              "visit": 72
+            }
+          ]
+        }
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "archetype": {
+            "const": "marey-itinerary"
+          },
+          "work": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "traveller": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ordinate": {
+            "type": "string",
+            "enum": [
+              "stop-sequence",
+              "distance"
+            ]
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "row": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "place": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "clock": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "month",
+                    "hour"
+                  ]
+                },
+                "position": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "departure",
+                    "dwell",
+                    "sighting",
+                    "arrival",
+                    "report",
+                    "requested-dwell",
+                    "elapsed"
+                  ]
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 7
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "evidence": {
+                  "type": "string",
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "inferred",
+                    "disputed"
+                  ]
+                },
+                "end": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "visit": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "distance": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "distanceUnit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "order",
+                "row",
+                "place",
+                "clock",
+                "unit",
+                "position",
+                "kind",
+                "locator",
+                "refs",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "archetype",
+          "work",
+          "edition",
+          "anchors",
+          "traveller",
+          "ordinate",
+          "samples"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "resource-ledger",
+      "name": "Resource and consequence ledger",
+      "question": "Does a stated price, reward or condition actually transfer an asset?",
+      "distinction": "A flow shows connected parties. The ledger retains an ordered history for each asset and maintains independently filterable columns for valuation, custody, entitlement and settlement. A claim against a thing and the thing itself can occupy different rows.",
+      "encoding": "Put events on rows. Print asset, amount, unit, parties and condition in adjacent columns. A closed pair of entries indicates a transfer. Use an open bracket for an outstanding offer, an eye for an observation and a named claim for entitlement. A consequence opens below its triggering entry.",
+      "interaction": "Toggle between observed transfers and all commitments. A balance requires an opening amount and complete postings for the same asset and unit. Otherwise show the evidenced change only. Select a change to find its condition and source.",
+      "readings": [
+        [
+          "Genesis",
+          "Ephron’s valuation and Abraham’s weighing of silver describe one amount at two stages. The property is secured separately, followed by burial.",
+          [
+            3
+          ]
+        ],
+        [
+          "Moby-Dick",
+          "Ahab’s first offer, a later observation of the mounted coin and his renewed terms do not establish a payout. The tenfold promise names a conditional distribution.",
+          [
+            4,
+            5,
+            6
+          ]
+        ]
+      ],
+      "invariants": [
+        "Only transfer rows create equal and opposite entries in one unit. Never add a valuation to a payment.",
+        "Treat a multiplier as a condition on value, not as observed coin quantity. Keep physical and legal units separate.",
+        "Every predecessor exists and precedes its dependent row. Suppress net holdings when opening balances are unknown."
+      ],
+      "test": "The Genesis silver outflow totals 400 sicles in the selected passage. The Melville sample has no attested payout. Toggling promises cannot increase observed transfers.",
+      "examples": [
+        {
+          "archetype": "resource-ledger",
+          "work": "Genesis",
+          "edition": "Douay-Rheims 1899 American Edition",
+          "anchors": [
+            "data/bible/dra.txt#GEN 23:13–20"
+          ],
+          "opening": "unknown",
+          "entries": [
+            {
+              "id": "price",
+              "locator": "GEN 23:15",
+              "refs": [
+                3
+              ],
+              "evidence": "primary",
+              "order": 1,
+              "asset": "silver",
+              "kind": "valuation",
+              "actor": "Ephron",
+              "object": "field",
+              "amount": 400,
+              "unit": "sicle"
+            },
+            {
+              "id": "pay",
+              "locator": "GEN 23:16",
+              "refs": [
+                3
+              ],
+              "evidence": "primary",
+              "order": 2,
+              "asset": "silver",
+              "kind": "transfer",
+              "actor": "Abraham",
+              "object": "Ephron",
+              "amount": 400,
+              "unit": "sicle",
+              "predecessor": "price"
+            },
+            {
+              "id": "possession",
+              "locator": "GEN 23:17–18,20",
+              "refs": [
+                3
+              ],
+              "evidence": "primary",
+              "order": 3,
+              "asset": "field, cave and trees",
+              "kind": "transfer",
+              "actor": "Ephron",
+              "object": "Abraham",
+              "predecessor": "pay"
+            },
+            {
+              "id": "burial",
+              "locator": "GEN 23:19",
+              "refs": [
+                3
+              ],
+              "evidence": "primary",
+              "order": 4,
+              "asset": "cave",
+              "kind": "consequence",
+              "actor": "Abraham",
+              "object": "burial of Sara",
+              "predecessor": "possession"
+            }
+          ]
+        },
+        {
+          "archetype": "resource-ledger",
+          "work": "Moby-Dick",
+          "edition": "Gutenberg 2701",
+          "anchors": [
+            "data/moby-dick-timeline/geography.json#md-quarter-deck",
+            "data/moby-dick-timeline/geography.json#coin"
+          ],
+          "opening": "unknown",
+          "entries": [
+            {
+              "id": "offer",
+              "locator": "36 · quarter-deck",
+              "refs": [
+                4
+              ],
+              "evidence": "primary",
+              "order": 1,
+              "asset": "doubloon",
+              "kind": "offer",
+              "actor": "Ahab",
+              "object": "crew",
+              "amount": 1,
+              "unit": "coin",
+              "condition": "Find the described whale."
+            },
+            {
+              "id": "mast",
+              "locator": "99 · opening observation at the mast",
+              "refs": [
+                5
+              ],
+              "evidence": "primary",
+              "order": 2,
+              "asset": "doubloon",
+              "kind": "observation",
+              "actor": "narrator",
+              "object": "mainmast",
+              "amount": 1,
+              "unit": "coin",
+              "predecessor": "offer"
+            },
+            {
+              "id": "claim",
+              "locator": "133 · first sighting",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "order": 3,
+              "asset": "doubloon",
+              "kind": "claim",
+              "actor": "Ahab",
+              "object": "Ahab",
+              "predecessor": "offer"
+            },
+            {
+              "id": "renew",
+              "locator": "133 · end of first day",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "order": 4,
+              "asset": "doubloon",
+              "kind": "offer",
+              "actor": "Ahab",
+              "object": "crew",
+              "condition": "First sighting on the day the whale is killed.",
+              "predecessor": "claim"
+            },
+            {
+              "id": "tenfold",
+              "locator": "133 · alternative offer",
+              "refs": [
+                6
+              ],
+              "evidence": "primary",
+              "order": 5,
+              "asset": "reward value",
+              "kind": "offer",
+              "actor": "Ahab",
+              "object": "crew collectively",
+              "amount": 10,
+              "unit": "multiple of coin value",
+              "condition": "Ahab again sights the whale on that day.",
+              "predecessor": "renew"
+            }
+          ]
+        }
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "archetype": {
+            "const": "resource-ledger"
+          },
+          "work": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "opening": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "specified"
+            ]
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "asset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "valuation",
+                    "transfer",
+                    "claim",
+                    "offer",
+                    "observation",
+                    "consequence"
+                  ]
+                },
+                "actor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "object": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 7
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "evidence": {
+                  "type": "string",
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "inferred",
+                    "disputed"
+                  ]
+                },
+                "amount": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "predecessor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "condition": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "order",
+                "asset",
+                "kind",
+                "actor",
+                "object",
+                "locator",
+                "refs",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "archetype",
+          "work",
+          "edition",
+          "anchors",
+          "opening",
+          "entries"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
