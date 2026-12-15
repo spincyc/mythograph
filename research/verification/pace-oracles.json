@@ -1,0 +1,170 @@
+{
+  "title": "How far can a marching column go?",
+  "targets": [
+    "war-and-peace",
+    "monte-cristo"
+  ],
+  "summary": "An exhausted column, a demanding individual task and four litter bearers give three different tests. Changing the traveller or leg invalidates a speed comparison before arithmetic begins.",
+  "confidence": "Direct measurements in the named translations. Modern conversions and every predicate are conditional.",
+  "citations": [
+    {
+      "type": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/2600/pg2600.txt",
+      "label": "Leo Tolstoy, War and Peace, Louise and Aylmer Maude, Gutenberg 2600, XIV.5 and XV.4"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0067",
+      "type": "primary",
+      "label": "Alexandre Dumas père, The Count of Monte Cristo, English text in five volumes, Project Gutenberg 1184 · Chapter 67"
+    },
+    {
+      "type": "secondary",
+      "url": "https://www.nist.gov/system/files/documents/2024/01/14/NIST%20HB%2044%202024%20Appendix%20C%20General%20Tables%20of%20Units%20of%20Measurement.pdf#page=10",
+      "label": "NIST Handbook 44 (2024), Appendix C, Units of Length, international mile row"
+    }
+  ],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/2600/pg2600.txt",
+    "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0067",
+    "https://www.nist.gov/system/files/documents/2024/01/14/NIST%20HB%2044%202024%20Appendix%20C%20General%20Tables%20of%20Units%20of%20Measurement.pdf#page=10"
+  ],
+  "observations": [
+    {
+      "id": "march",
+      "evidence": "primary",
+      "locator": "Book XV, chapter IV, narrator on exhaustion after Tarutino",
+      "value": 27,
+      "unit": "mile/day",
+      "relation": "reported sustained rate at limit",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "id": "walk",
+      "evidence": "primary",
+      "locator": "Book XIV, chapter V, tasks assigned to Tikhon",
+      "value": 30,
+      "unit": "mile/day",
+      "relation": "strictly above in proposed assignment",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "id": "carry",
+      "evidence": "primary",
+      "locator": "Chapter 67, Villefort on convalescence, passage from Paris to Châlons",
+      "value": 6,
+      "unit": "league/day",
+      "relation": "reported rate",
+      "refs": [
+        1
+      ]
+    }
+  ],
+  "conversion": {
+    "evidence": "inferred",
+    "assume": "Read English translation miles as international miles for a scenario comparison only.",
+    "kilometresPerMile": 1.609344,
+    "refs": [
+      2
+    ],
+    "exclude": "Unspecified league, original Russian units, change of speaker, change of formation, instantaneous speed"
+  },
+  "oracles": [
+    {
+      "id": "wp.column",
+      "sheet": "research/expansion-v2/war-and-peace.json",
+      "collection": "war-and-peace",
+      "kind": "max_daily_travel_km",
+      "operands": [
+        "b15c4"
+      ],
+      "operandScopes": [
+        "/readingIndex/320"
+      ],
+      "locator": "Book XV, chapter IV, narrator on exhaustion after Tarutino",
+      "claim": "The narrator says the men cannot further increase the rate of 27 miles per day. Treat this as a conditional bound on sustained pace in this passage.",
+      "refs": [
+        0,
+        2
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "subject": "Russian column",
+      "scope": "retreat pursuit, reported sustained pace",
+      "unit": "km/day",
+      "operator": "atMost",
+      "value": 43.452288,
+      "control": 43.452288,
+      "counterexample": {
+        "mutation": "raise the sustained rate",
+        "observed": 43.5,
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "wp.walker",
+      "sheet": "research/expansion-v2/war-and-peace.json",
+      "collection": "war-and-peace",
+      "kind": "reported_capacity",
+      "operands": [
+        "b14c5"
+      ],
+      "operandScopes": [
+        "/readingIndex/302"
+      ],
+      "locator": "Book XIV, chapter V, tasks assigned to Tikhon",
+      "claim": "The more-than-thirty-mile walk characterizes a difficult assignment. It supplies a strict lower threshold for the described task, with no evidence that he did this daily.",
+      "refs": [
+        0,
+        2
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "subject": "Tikhon",
+      "scope": "hypothetical one-day task",
+      "unit": "km/day",
+      "operator": "above",
+      "value": 48.28032,
+      "control": 48.3,
+      "counterexample": {
+        "mutation": "substitute the formation’s sustained pace",
+        "observed": 43.452288,
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "mc.litter",
+      "sheet": "research/expansion/monte-cristo.json",
+      "collection": "monte-cristo",
+      "kind": "reported_pace",
+      "operands": [
+        "secret"
+      ],
+      "operandScopes": [
+        "/events/79"
+      ],
+      "locator": "Chapter 67, Villefort on convalescence, passage from Paris to Châlons",
+      "claim": "Four bearers move the litter at six leagues per day. The number attaches to the overland account before the river passage. The chapter event addresses the telling.",
+      "refs": [
+        1
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "subject": "Villefort’s bearers",
+      "scope": "Paris to Châlons, litter",
+      "unit": "league/day",
+      "operator": "equals",
+      "value": 6,
+      "control": 6,
+      "counterexample": {
+        "mutation": "multiply by the number of carriers",
+        "observed": 24,
+        "expected": "fail"
+      }
+    }
+  ],
+  "program": "from decimal import Decimal\nfrom pathlib import Path\nimport json\ndef evaluate(row, subject, scope, unit, observation):\n    if (subject,scope,unit)!=(row['subject'],row['scope'],row['unit']):return 'unresolved'\n    if type(observation) not in (int,float):return 'unresolved'\n    a=Decimal(str(observation))\n    if not a.is_finite() or a<0:return 'unresolved'\n    b=Decimal(str(row['value']))\n    ok={'atMost':a<=b,'above':a>b,'equals':a==b}[row['operator']]\n    return 'pass' if ok else 'fail'\nrows=json.loads(Path('research/verification/pace-oracles.json').read_text())['oracles']\nfor r in rows:\n    source=json.loads(Path(r['sheet']).read_text())\n    section,position=r['operandScopes'][0].strip('/').split('/')\n    assert source[section][int(position)]['id']==r['operands'][0]\n    scope=[r['subject'],r['scope'],r['unit']]\n    assert evaluate(r,*scope,r['control'])=='pass'\n    assert evaluate(r,*scope,r['counterexample']['observed'])=='fail'\n    assert evaluate(r,r['subject'],'another leg',r['unit'],r['control'])=='unresolved'\nassert Decimal('1.609344')*27==Decimal(str(rows[0]['value']))\nassert Decimal('1.609344')*30==Decimal(str(rows[1]['value']))\nprint('3 controls, 3 mutations, 3 scope guards passed')"
+}

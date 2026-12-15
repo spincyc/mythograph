@@ -2,7 +2,21 @@
 
 Spoilers throughout. The [index](INDEX.json) pairs each analytical brief with structured evidence. The audit baseline is [a27137e](https://github.com/spincyc/mythograph/tree/a27137ebc4820d3baa693905627d3e682ca89366). This edition contains 53 timelines, 18 genealogies and 74 geographic sheets. The eight studies and the Douay-Rheims reader have separate entry points.
 
-## Where to start
+## Using Waves 8–14 with the dynamic engine
+
+The index now holds **133 dossier pairs**. The 64 new pairs use the [dynamic atlas](https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25) as the live-data baseline. The earlier audit findings below describe their original snapshot. Confirm a finding still reproduces before changing an engine or atlas record.
+
+|Start here|What can be tested|What still needs evidence|
+|---|---|---|
+|[Expansion ranking](expansion-v2/ranking-broad.md)|25 starters, 1,200 reading entries, 1,291 selected events, 687 places, 721 cast cards and 75 proposed plates|1,084 events carry primary labels, 186 secondary, 18 disputed and 3 inferred. Check the edition and source scope before import.|
+|[Map audit](cartography/map-audit.md)|24,199 adjacent stop pairs across 74 sheets, including all declared panel crossings|The 55 [fictional constraints](cartography/fictional-constraints.md) are selective. Confirm both the textual endpoints and the map scale before relocating a stop.|
+|[Dublin](scenes/ulysses.md), [Winden](scenes/dark.md) and [Gospels](scenes/gospel-harmony.md)|Complete partitions of the selected Joyce text and Gospel verses, plus all 26 Dark episode addresses|Paragraph and guide coverage cannot prove exact minutes, birthdays or every transfer. [Season three dialogue checks](verification/citation-oracles.md#completing-the-dialogue-check-for-dark) supplement the first two seasons.|
+|[POV index](scenes/asoiaf.md), [campaigns](scenes/malazan.md), [Severian](scenes/solar-cycle.md) and [Hadrian](scenes/sun-eater.md)|344 POV headings, ten campaign volumes and two ledgers with 58 comparisons|Full-text discrepancy and travel collation remain open where only extracts or guides could be checked.|
+|[Coverage manifest](diagrams-v2/plates-public-records.md) and [palette proofs](craft/accessible-palettes.md)|All 53 timeline collections have a live or proposed analytical plate. Six grammar briefs provide 18 reference scenes.|Reference compilers and print calculations still require browser, accessibility and paper proofing.|
+|[Cross-sheet protocol](unification-deep/cross-sheet-graph.md)|A read-only graph program replays all 364 links in the 15 comparative atlases.|The links describe a proposed protocol. Keep both endpoint witnesses even when they open the same underlying event.|
+|[Citation audit](verification/citation-oracles.md) and [live verification](verification/kingdoms-oracles.md)|673 checks including the [pace supplement](verification/pace-oracles.md). All have positive and negative inputs. 391 are scoped assertions and 282 are editorial reviews.|Run the expansionFixtureVerifier in the citation JSON, the pace program and the four Python blocks in the live cohort briefs. A passing fixture validates its predicate. Canon decisions still require the cited passage.|
+
+## Starting points for Waves 1–7
 
 The [engineering backlog](improvements/backlog.md) ranks 41 findings. Its [structured register](improvements/backlog.json) gives each of the 53 collections a failing selection case and a passage to check. Reproduce the [timeline picker](improvements/selection.md) and [book-scoped journey](improvements/companions.md) failures first. The 15 highest-priority entries include both interaction defects and textual corrections.
 
@@ -338,3 +352,13 @@ The 37 starters supply 353 checks with positive and broken inputs. The citation 
 * [Wave 5 starters · Verification oracles](verification/legacy-expansion-oracles.md) · [data](verification/legacy-expansion-oracles.json) — Targeted regression checks for 12 expansion starters with local operand paths, edition witnesses, passing fixtures and deliberately broken inputs. Each comparison stays within one work and one relation.
 * [Wave 8 starters · Verification oracles](verification/broad-expansion-oracles.md) · [data](verification/broad-expansion-oracles.json) — Targeted regression checks for 25 expansion starters with local operand paths, edition witnesses, passing fixtures and deliberately broken inputs. Each comparison stays within one work and one relation.
 * [Which primary links actually reach the passage?](verification/citation-oracles.md) · [data](verification/citation-oracles.json) — Check 128 register labels, 161 sheet source arrays and 37 starter bibliographies. 913 events rely entirely on recognized secondary hosts. All 217 distinct Gutenberg fragments checked in sheet geography files have HTML targets. Sixteen secondary checks extend the Dark dialogue index to season three.
+
+### Test chronology, kinship, space and citations across the live collections
+
+All 317 live and Bible checks have a passing control and a deliberately failing mutation. Of these, 95 enforce the stated scope and 222 request review. The Milkwater estimate applies to one reported march. Do not propagate it to other journeys. Three additional expansion pace tests reject a change of scope, including a transfer from the column to a single walker.
+
+* [Canon oracles · Contested succession, campaigns and dynastic records](verification/kingdoms-oracles.md) · [data](verification/kingdoms-oracles.json) — 96 checks for 13 timelines, 7 genealogies and 18 maps. The map register scan resolved 16,827 stop references. Each rule includes a passing fixture and a failing mutation.
+* [Canon oracles · Frames, remembered journeys and thresholds](verification/thresholds-oracles.md) · [data](verification/thresholds-oracles.json) — 46 checks for 12 timelines, 2 genealogies and 16 maps. The map register scan resolved 3,976 stop references. Each rule includes a passing fixture and a failing mutation.
+* [Canon oracles · Time delay, incarnations and loops](verification/futures-oracles.md) · [data](verification/futures-oracles.json) — 96 checks for 12 timelines, 6 genealogies and 24 maps. The map register scan resolved 7,460 stop references. Each rule includes a passing fixture and a failing mutation.
+* [Canon oracles · Travel, testimony and the Douay-Rheims witness](verification/journeys-oracles.md) · [data](verification/journeys-oracles.json) — 79 checks for 16 timelines, 3 genealogies and 16 maps plus the indexed Douay-Rheims Bible. The map register scan resolved 4,257 stop references. Each rule includes a passing fixture and a failing mutation.
+* [How far can a marching column go?](verification/pace-oracles.md) · [data](verification/pace-oracles.json) — An exhausted column, a demanding individual task and four litter bearers give three different tests. Changing the traveller or leg invalidates a speed comparison before arithmetic begins.

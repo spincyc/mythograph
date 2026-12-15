@@ -1,0 +1,3470 @@
+{
+  "title": "Canon oracles · Travel, testimony and the Douay-Rheims witness",
+  "targets": [
+    "odyssey-timeline",
+    "odyssey-genealogy",
+    "odyssey",
+    "divine-comedy-timeline",
+    "divine-comedy",
+    "journey-to-the-west-timeline",
+    "journey-to-the-west",
+    "moby-dick-timeline",
+    "moby-dick",
+    "ulysses-timeline",
+    "ulysses",
+    "mrs-dalloway-timeline",
+    "mrs-dalloway",
+    "zafon-timeline",
+    "zafon-genealogy",
+    "zafon",
+    "pirate-freedom-timeline",
+    "pirate-freedom",
+    "blood-meridian-timeline",
+    "blood-meridian",
+    "border-trilogy-timeline",
+    "border-trilogy",
+    "suttree-timeline",
+    "suttree",
+    "outer-dark-timeline",
+    "outer-dark",
+    "gravitys-rainbow-timeline",
+    "gravitys-rainbow",
+    "mason-dixon-timeline",
+    "mason-dixon",
+    "vineland-timeline",
+    "vineland-genealogy",
+    "vineland",
+    "inherent-vice-timeline",
+    "inherent-vice",
+    "bible"
+  ],
+  "summary": "79 checks for 16 timelines, 3 genealogies and 16 maps plus the indexed Douay-Rheims Bible. The map register scan resolved 4,257 stop references. Each rule includes a passing fixture and a failing mutation.",
+  "confidence": "Selected witness checks. Primary labels apply to the named passage or official supplemental record. Earlier Mythograph collations supply many of the edition links. A sample may cover only one endpoint. Cross-scene inferences, derivative route joins and genealogical interpretations require review. No claim of full text coverage.",
+  "wave": 14,
+  "track": "verification",
+  "collections": [
+    "odyssey",
+    "divine-comedy",
+    "journey-to-the-west",
+    "moby-dick",
+    "ulysses",
+    "mrs-dalloway",
+    "zafon",
+    "pirate-freedom",
+    "blood-meridian",
+    "border-trilogy",
+    "suttree",
+    "outer-dark",
+    "gravitys-rainbow",
+    "mason-dixon",
+    "vineland",
+    "inherent-vice",
+    "bible"
+  ],
+  "counts": {
+    "kinds": {
+      "must_precede": 21,
+      "citation_role": 17,
+      "distinct_entities": 4,
+      "same_entity_forms": 5,
+      "disputed_parentage": 7,
+      "must_be_co_located": 17,
+      "must_be_distinct_realms": 1,
+      "must_overlap": 1,
+      "forbidden_merges": 2,
+      "disputed_pair": 3,
+      "compass_constraints": 1
+    },
+    "evidence": {
+      "primary": 26,
+      "secondary": 40,
+      "disputed": 10,
+      "inferred": 3
+    },
+    "force": {
+      "assert": 43,
+      "review": 36
+    },
+    "stopReferences": 4257
+  },
+  "contract": {
+    "version": 1,
+    "scope": "Collection and sheet IDs follow data/. Paths and references are zero based. See the paired brief for the adapter.",
+    "evidence": {
+      "primary": "Edition or authorial record at locator",
+      "secondary": "Atlas, commentary or register",
+      "inferred": "Interpretation, estimate or cross-witness join",
+      "disputed": "Unresolved choice or competing testimony"
+    },
+    "verdict": "Missing inputs are untested. For complete normalized observations evaluate the predicate. A review failure creates a research ticket. An assert failure blocks only the named scope.",
+    "predicate": {
+      "must_precede": "Strictly increasing local ranks in operand order. A repeated event ID has ordered subscene roles.",
+      "citation_role": "The exact fixture URL lies on a supporting host and is classified secondary.",
+      "distinct_entities": "All person keys differ.",
+      "same_entity_forms": "One canonical person key for the specified occurrence keys.",
+      "disputed_parentage": "Global resolution state must remain open. Preserve separate parent witnesses.",
+      "must_be_co_located": "One place key at the stated resolution. If place is specified require that exact key.",
+      "must_be_distinct_realms": "All realm keys differ.",
+      "must_overlap": "Nonempty intersection of closed intervals on the named axis.",
+      "forbidden_merges": "All keys in the specified scope differ.",
+      "disputed_pair": "Global resolution state must remain open. Scoped alternatives may be retained.",
+      "compass_constraints": "Sign of local eastings relative to origin, in operand order."
+    }
+  },
+  "supportingHosts": [
+    "fandom.com",
+    "wikipedia.org",
+    "westeros.org",
+    "tolkiengateway.net",
+    "theplenty.net",
+    "wikibooks.org",
+    "wiktionary.org",
+    "wikiquote.org",
+    "wikia.com",
+    "sf-encyclopedia.com"
+  ],
+  "oracles": [
+    {
+      "id": "odyssey.must_precede.1",
+      "collection": "odyssey",
+      "sheet": "odyssey-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "od-polyphemus",
+        "od-day33-apologoi"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Book IX / Books VIII, IX",
+      "claim": "Odysseus experiences the Cyclops encounter before relating it at the Phaeacian court.",
+      "refs": [
+        0,
+        1
+      ],
+      "control": [
+        236,
+        459
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          459,
+          236
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "odyssey.citation_role.1",
+      "collection": "odyssey",
+      "sheet": "odyssey-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/2"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Book IX / Books VIII, IX",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        2,
+        0,
+        1
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Odyssey",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Odyssey",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 0,
+      "replacementScope": "Homer, Odyssey, tr. Samuel Butler, Project Gutenberg 1727, Book IX"
+    },
+    {
+      "id": "odyssey.distinct_entities.1",
+      "collection": "odyssey",
+      "sheet": "odyssey-genealogy",
+      "kind": "distinct_entities",
+      "operands": [
+        "cronus",
+        "rhea"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Theogony 133–138, 453–491 / Theogony 453–491",
+      "claim": "Preserve Cronus and Rhea as distinct people when expanding the household.",
+      "refs": [
+        3
+      ],
+      "control": [
+        "cronus",
+        "rhea"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "cronus",
+          "cronus"
+        ],
+        "expected": "fail"
+      },
+      "path": "/unions/0/partners"
+    },
+    {
+      "id": "odyssey.same_entity_forms.1",
+      "collection": "odyssey",
+      "sheet": "odyssey-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "zeus",
+        "zeus#/forms/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Odyssey I, V and XXIV · The councils",
+      "claim": "Resolve Swan to Zeus only in the specified occurrence. In one account Zeus takes this form to approach Leda. Apollodorus also records an alternative mother for Helen.",
+      "refs": [
+        3
+      ],
+      "control": [
+        "zeus",
+        "zeus"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "zeus",
+          "zeus#split"
+        ],
+        "expected": "fail"
+      },
+      "form": "Swan"
+    },
+    {
+      "id": "odyssey.disputed_parentage.1",
+      "collection": "odyssey",
+      "sheet": "odyssey-genealogy",
+      "kind": "disputed_parentage",
+      "operands": [
+        "zeus",
+        "arcesius"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "locator": "Odyssey I, V and XXIV · The councils / Odyssey XVI and Ovid, Metamorphoses XIII · Ulysses’s speech",
+      "claim": "Ovid’s Ulysses claims Jupiter as his great-grandfather. Homer’s single-son succession stops at Arcesius. Keep the relationship qualified.",
+      "refs": [
+        3
+      ],
+      "control": "open",
+      "counterexample": {
+        "mutation": "promote one resolution to unconditional canon",
+        "observed": "resolved",
+        "expected": "fail"
+      },
+      "path": "/edges/7",
+      "edgeKind": "divine"
+    },
+    {
+      "id": "odyssey.disputed_parentage.2",
+      "collection": "odyssey",
+      "sheet": "odyssey-genealogy",
+      "kind": "disputed_parentage",
+      "operands": [
+        "oebalus",
+        "icarius"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "locator": "Library 1.9.5 and 3.10.3–4 / Odyssey I, IV and Library 3.10.4–6",
+      "claim": "The Library gives Oebalus or Perieres as father of the brothers. Keep the relationship qualified.",
+      "refs": [
+        3
+      ],
+      "control": "open",
+      "counterexample": {
+        "mutation": "promote one resolution to unconditional canon",
+        "observed": "resolved",
+        "expected": "fail"
+      },
+      "path": "/edges/11",
+      "edgeKind": "parent"
+    },
+    {
+      "id": "odyssey.disputed_parentage.3",
+      "collection": "odyssey",
+      "sheet": "odyssey-genealogy",
+      "kind": "disputed_parentage",
+      "operands": [
+        "oebalus",
+        "tyndareus"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "locator": "Library 1.9.5 and 3.10.3–4 / Odyssey XI, XXIV and Library 3.10.5–7",
+      "claim": "The Library gives Oebalus or Perieres as father of the brothers. Keep the relationship qualified.",
+      "refs": [
+        3
+      ],
+      "control": "open",
+      "counterexample": {
+        "mutation": "promote one resolution to unconditional canon",
+        "observed": "resolved",
+        "expected": "fail"
+      },
+      "path": "/edges/12",
+      "edgeKind": "parent"
+    },
+    {
+      "id": "odyssey.disputed_parentage.4",
+      "collection": "odyssey",
+      "sheet": "odyssey-genealogy",
+      "kind": "disputed_parentage",
+      "operands": [
+        "leda",
+        "helen"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "locator": "Odyssey XI and Library 3.10.6–7 / Odyssey IV, XV and Library 3.10.7",
+      "claim": "Leda or Nemesis Keep the relationship qualified.",
+      "refs": [
+        3
+      ],
+      "control": "open",
+      "counterexample": {
+        "mutation": "promote one resolution to unconditional canon",
+        "observed": "resolved",
+        "expected": "fail"
+      },
+      "path": "/edges/36",
+      "edgeKind": "parent"
+    },
+    {
+      "id": "odyssey.disputed_parentage.5",
+      "collection": "odyssey",
+      "sheet": "odyssey-genealogy",
+      "kind": "disputed_parentage",
+      "operands": [
+        "circe",
+        "telegonus"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "locator": "Odyssey X–XII and Epitome 7.16 / Theogony 1011–1016, Telegony fragments and Epitome 7.36",
+      "claim": "Mother in Apollodorus Keep the relationship qualified.",
+      "refs": [
+        3
+      ],
+      "control": "open",
+      "counterexample": {
+        "mutation": "promote one resolution to unconditional canon",
+        "observed": "resolved",
+        "expected": "fail"
+      },
+      "path": "/edges/49",
+      "edgeKind": "parent"
+    },
+    {
+      "id": "odyssey.must_be_co_located.1",
+      "collection": "odyssey",
+      "sheet": "odyssey",
+      "kind": "must_be_co_located",
+      "operands": [
+        "odyssey-00.json#/routes/0/stops/19",
+        "odyssey-00.json#/routes/1/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Odyssey — Full Poem (Books I–XXIV) · Odysseus · stop 20 / The Odyssey — Full Poem (Books I–XXIV) · Telemachus · stop 1",
+      "claim": "Both route references resolve to Palace of Odysseus at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        4
+      ],
+      "control": [
+        "Palace of Odysseus",
+        "Palace of Odysseus"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Palace of Odysseus",
+          "Palace of Odysseus#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Palace of Odysseus",
+      "index": "settlements",
+      "scan": {
+        "stops": 305,
+        "keys": 38,
+        "repeatedKeys": 36,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "divine-comedy.must_precede.1",
+      "collection": "divine-comedy",
+      "sheet": "divine-comedy-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "dc-antipodal-flip",
+        "dc-purg-dawn"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Inferno XXXIV / Purgatorio I, II",
+      "claim": "The turn at Earth’s centre comes before the new hemisphere’s dawn. Civil dates need their own reconciliation.",
+      "refs": [
+        5,
+        6,
+        7
+      ],
+      "control": [
+        130,
+        210
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          210,
+          130
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "divine-comedy.citation_role.1",
+      "collection": "divine-comedy",
+      "sheet": "divine-comedy-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/4"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Inferno XXXIV / Purgatorio I, II",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        8,
+        5,
+        7
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Divine_Comedy",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Divine_Comedy",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 5,
+      "replacementScope": "Dante, Commedia, H. W. Longfellow translation, Project Gutenberg, Inferno XXXIV"
+    },
+    {
+      "id": "divine-comedy.must_be_co_located.1",
+      "collection": "divine-comedy",
+      "sheet": "divine-comedy",
+      "kind": "must_be_co_located",
+      "operands": [
+        "divine-01.json#/routes/3/stops/0",
+        "divine-01.json#/routes/4/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Inferno · Beatrice · stop 1 / Inferno · Virgin Mary · stop 1",
+      "claim": "Both route references resolve to The Empyrean · Celestial Rose at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        9
+      ],
+      "control": [
+        "The Empyrean · Celestial Rose",
+        "The Empyrean · Celestial Rose"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "The Empyrean · Celestial Rose",
+          "The Empyrean · Celestial Rose#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "The Empyrean · Celestial Rose",
+      "index": "settlements",
+      "scan": {
+        "stops": 332,
+        "keys": 64,
+        "repeatedKeys": 63,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "journey-to-the-west.must_precede.1",
+      "collection": "journey-to-the-west",
+      "sheet": "journey-to-the-west-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "court",
+        "jttw-apotheosis"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Chapter 100",
+      "claim": "The Tang court inspects the credentials before the return to Vulture Peak and conferral of honors.",
+      "refs": [
+        10,
+        11
+      ],
+      "control": [
+        586,
+        594
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          594,
+          586
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "journey-to-the-west.citation_role.1",
+      "collection": "journey-to-the-west",
+      "sheet": "journey-to-the-west-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Chapter 100",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        12,
+        10,
+        11
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Journey_to_the_West",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Journey_to_the_West",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 10,
+      "replacementScope": "西遊記, Chinese Wikisource text, chapter 100"
+    },
+    {
+      "id": "journey-to-the-west.must_be_distinct_realms.1",
+      "collection": "journey-to-the-west",
+      "sheet": "journey-to-the-west-timeline",
+      "kind": "must_be_distinct_realms",
+      "operands": [
+        "Heaven",
+        "earth"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Journey to the West, ch. 4, monkeys at Flower-Fruit Mountain",
+      "claim": "Model the paired elapsed-time reports on distinct realm clocks.",
+      "refs": [
+        13
+      ],
+      "control": [
+        "Heaven",
+        "earth"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "Heaven",
+          "Heaven"
+        ],
+        "expected": "fail"
+      },
+      "scope": "clock labels",
+      "event": "stables"
+    },
+    {
+      "id": "journey-to-the-west.must_be_co_located.1",
+      "collection": "journey-to-the-west",
+      "sheet": "journey-to-the-west",
+      "kind": "must_be_co_located",
+      "operands": [
+        "jttw-01.json#/routes/0/stops/6",
+        "jttw-01.json#/routes/4/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Havoc in Heaven & Origins (Ch. 1–12) · Sun Wukong (Monkey King) · stop 7 / Havoc in Heaven & Origins (Ch. 1–12) · Jade Emperor · stop 1",
+      "claim": "Both route references resolve to Heavenly Palace (Jade Emperor's Court) at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        14
+      ],
+      "control": [
+        "Heavenly Palace (Jade Emperor's Court)",
+        "Heavenly Palace (Jade Emperor's Court)"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Heavenly Palace (Jade Emperor's Court)",
+          "Heavenly Palace (Jade Emperor's Court)#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Heavenly Palace (Jade Emperor's Court)",
+      "index": "estimates",
+      "scan": {
+        "stops": 509,
+        "keys": 52,
+        "repeatedKeys": 50,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "moby-dick.must_precede.1",
+      "collection": "moby-dick",
+      "sheet": "moby-dick-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "md-chase-day1",
+        "md-chase-day2",
+        "md-chase-day3"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Chapter 133 / Chapter 134 / Chapter 135",
+      "claim": "The first chase day precedes the second and the third follows. Keep chapter ordinals independent of any inferred calendar date.",
+      "refs": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "control": [
+        516,
+        544,
+        572
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          572,
+          544,
+          516
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "moby-dick.citation_role.1",
+      "collection": "moby-dick",
+      "sheet": "moby-dick-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Chapter 133 / Chapter 134 / Chapter 135",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        19,
+        15,
+        18
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Moby-Dick",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Moby-Dick",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 15,
+      "replacementScope": "Herman Melville, Moby-Dick, Project Gutenberg 2701, ch. 133, The Chase, First Day"
+    },
+    {
+      "id": "moby-dick.must_be_co_located.1",
+      "collection": "moby-dick",
+      "sheet": "moby-dick",
+      "kind": "must_be_co_located",
+      "operands": [
+        "md-01.json#/routes/0/stops/5",
+        "md-01.json#/routes/1/stops/10"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Loomings & The Atlantic Crossing (Ch. 1–50) · Ishmael · stop 6 / Loomings & The Atlantic Crossing (Ch. 1–50) · Queequeg · stop 11",
+      "claim": "Both route references resolve to River Plate Ground at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        20
+      ],
+      "control": [
+        "River Plate Ground",
+        "River Plate Ground"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "River Plate Ground",
+          "River Plate Ground#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "River Plate Ground",
+      "index": "estimates",
+      "scan": {
+        "stops": 261,
+        "keys": 26,
+        "repeatedKeys": 21,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "ulysses.must_overlap.1",
+      "collection": "ulysses",
+      "sheet": "ulysses-timeline",
+      "kind": "must_overlap",
+      "operands": [
+        "ul-ep1",
+        "ul-ep4"
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "locator": "Episode 1 / Episode 4",
+      "claim": "The Gilbert hour table aligns Stephen’s and Bloom’s opening episodes in the eight o’clock band. A simultaneous gesture would need additional proof.",
+      "refs": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "control": [
+        [
+          480,
+          480
+        ],
+        [
+          480,
+          480
+        ]
+      ],
+      "counterexample": {
+        "mutation": "separate closed buckets",
+        "observed": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "expected": "fail"
+      },
+      "axis": "Gilbert hour band"
+    },
+    {
+      "id": "ulysses.citation_role.1",
+      "collection": "ulysses",
+      "sheet": "ulysses-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/1"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Episode 1 / Episode 4",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        25,
+        21,
+        24
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Ulysses_(novel)",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Ulysses_(novel)",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 21,
+      "replacementScope": "James Joyce, Ulysses, Project Gutenberg 4300, episode 1"
+    },
+    {
+      "id": "ulysses.must_be_co_located.1",
+      "collection": "ulysses",
+      "sheet": "ulysses",
+      "kind": "must_be_co_located",
+      "operands": [
+        "bloomsday-full.json#/routes/0/stops/0",
+        "bloomsday-full.json#/routes/1/stops/21"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Bloomsday — 16 June 1904 (Full Day) · Leopold Bloom · stop 1 / Bloomsday — 16 June 1904 (Full Day) · Stephen Dedalus · stop 22",
+      "claim": "Both route references resolve to 7 Eccles Street at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        26
+      ],
+      "control": [
+        "7 Eccles Street",
+        "7 Eccles Street"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "7 Eccles Street",
+          "7 Eccles Street#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "7 Eccles Street",
+      "index": "settlements",
+      "scan": {
+        "stops": 328,
+        "keys": 62,
+        "repeatedKeys": 57,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "mrs-dalloway.must_precede.1",
+      "collection": "mrs-dalloway",
+      "sheet": "mrs-dalloway-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "mdal-1000-flowers",
+        "mdal-1130-chimes"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Harcourt · p. 4 / Harcourt · pp. 73–74",
+      "claim": "The unnamed opening hour comes before the half-hour during Elizabeth’s entrance. Leave the proposed ten o’clock reading adjustable.",
+      "refs": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "control": [
+        600,
+        690
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          690,
+          600
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "mrs-dalloway.citation_role.1",
+      "collection": "mrs-dalloway",
+      "sheet": "mrs-dalloway-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Harcourt · p. 4 / Harcourt · pp. 73–74",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        33,
+        27,
+        32
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Mrs_Dalloway",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Mrs_Dalloway",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 27,
+      "replacementScope": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 4"
+    },
+    {
+      "id": "mrs-dalloway.must_be_co_located.1",
+      "collection": "mrs-dalloway",
+      "sheet": "mrs-dalloway",
+      "kind": "must_be_co_located",
+      "operands": [
+        "dalloway-00.json#/routes/0/stops/0",
+        "dalloway-00.json#/routes/3/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "A Day in June — Full Day · Clarissa Dalloway · stop 1 / A Day in June — Full Day · Peter Walsh · stop 1",
+      "claim": "Both route references resolve to Clarissa’s House (Dean’s Yard) at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        34
+      ],
+      "control": [
+        "Clarissa’s House (Dean’s Yard)",
+        "Clarissa’s House (Dean’s Yard)"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Clarissa’s House (Dean’s Yard)",
+          "Clarissa’s House (Dean’s Yard)#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Clarissa’s House (Dean’s Yard)",
+      "index": "settlements",
+      "scan": {
+        "stops": 256,
+        "keys": 36,
+        "repeatedKeys": 35,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "zafon.must_precede.1",
+      "collection": "zafon",
+      "sheet": "zafon-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "zf-martin-voz",
+        "zf-1957-salgado"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "The Angel's Game · Act I · First story / The Prisoner of Heaven · A Christmas Tale",
+      "claim": "Martín’s first newspaper story belongs to the earlier Barcelona. Preserve the jump from 1917 to the Christmas strand of 1957.",
+      "refs": [
+        35,
+        36,
+        37
+      ],
+      "control": [
+        56,
+        412
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          412,
+          56
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "zafon.citation_role.1",
+      "collection": "zafon",
+      "sheet": "zafon-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "The Angel's Game · Act I · First story / The Prisoner of Heaven · A Christmas Tale",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        38,
+        35,
+        37
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/The_Cemetery_of_Forgotten_Books",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/The_Cemetery_of_Forgotten_Books",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 35,
+      "replacementScope": "Carlos Ruiz Zafón, The Angel’s Game, excerpt of opening paragraph"
+    },
+    {
+      "id": "zafon.distinct_entities.1",
+      "collection": "zafon",
+      "sheet": "zafon-genealogy",
+      "kind": "distinct_entities",
+      "operands": [
+        "juan-sempere",
+        "isabella-gispert"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Shadow · Opening visit and Labyrinth · Isabella’s notebook / Prisoner · The café and Labyrinth · Isabella’s notebook",
+      "claim": "Preserve Señor Sempere and Isabella Gispert as distinct people when expanding the household.",
+      "refs": [
+        39
+      ],
+      "control": [
+        "juan-sempere",
+        "isabella-gispert"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "juan-sempere",
+          "juan-sempere"
+        ],
+        "expected": "fail"
+      },
+      "path": "/unions/0/partners"
+    },
+    {
+      "id": "zafon.same_entity_forms.1",
+      "collection": "zafon",
+      "sheet": "zafon-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "david-martin",
+        "david-martin#/forms/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Angel’s Game · Act I, chapter 7 and Labyrinth · The notebook",
+      "claim": "Resolve Ignatius B. Samson to David Martín only in the specified occurrence. David writes his contracted crime series under this name.",
+      "refs": [
+        39
+      ],
+      "control": [
+        "david-martin",
+        "david-martin"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "david-martin",
+          "david-martin#split"
+        ],
+        "expected": "fail"
+      },
+      "form": "Ignatius B. Samson"
+    },
+    {
+      "id": "zafon.must_be_co_located.1",
+      "collection": "zafon",
+      "sheet": "zafon",
+      "kind": "must_be_co_located",
+      "operands": [
+        "shadow-of-the-wind.json#/routes/0/stops/0",
+        "shadow-of-the-wind.json#/routes/1/stops/2"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Shadow of the Wind · Daniel Sempere · stop 1 / The Shadow of the Wind · Fermín Romero de Torres · stop 3",
+      "claim": "Both route references resolve to Sempere & Sons at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        40
+      ],
+      "control": [
+        "Sempere & Sons",
+        "Sempere & Sons"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Sempere & Sons",
+          "Sempere & Sons#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Sempere & Sons",
+      "index": "estimates",
+      "scan": {
+        "stops": 559,
+        "keys": 67,
+        "repeatedKeys": 61,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "pirate-freedom.must_precede.1",
+      "collection": "pirate-freedom",
+      "sheet": "pirate-freedom-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "pf-nj-cuba",
+        "pf-monastery"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Ch. 1 · The Monastery / Ch. 1 · farm work",
+      "claim": "Chris’s move from New Jersey to Cuba precedes his work at the monastery. This local sequence needs no model for the later displacement.",
+      "refs": [
+        41,
+        42
+      ],
+      "control": [
+        18,
+        68
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          68,
+          18
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "pirate-freedom.citation_role.1",
+      "collection": "pirate-freedom",
+      "sheet": "pirate-freedom-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Ch. 1 · The Monastery / Ch. 1 · farm work",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        43,
+        41,
+        42
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Pirate_Freedom",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Pirate_Freedom",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 41,
+      "replacementScope": "Gene Wolfe, Pirate Freedom, Tor Books, publisher’s excerpt, ch. 1"
+    },
+    {
+      "id": "pirate-freedom.must_be_co_located.1",
+      "collection": "pirate-freedom",
+      "sheet": "pirate-freedom",
+      "kind": "must_be_co_located",
+      "operands": [
+        "pirate-freedom.json#/routes/0/stops/8",
+        "pirate-freedom.json#/routes/1/stops/2"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Pirate Freedom · Chris · stop 9 / Pirate Freedom · Brother Ignacio · stop 3",
+      "claim": "Both route references resolve to Hispaniola Buccaneer Coast at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        44
+      ],
+      "control": [
+        "Hispaniola Buccaneer Coast",
+        "Hispaniola Buccaneer Coast"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Hispaniola Buccaneer Coast",
+          "Hispaniola Buccaneer Coast#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Hispaniola Buccaneer Coast",
+      "index": "estimates",
+      "scan": {
+        "stops": 108,
+        "keys": 23,
+        "repeatedKeys": 20,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "blood-meridian.must_precede.1",
+      "collection": "blood-meridian",
+      "sheet": "blood-meridian-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "bm-leonids",
+        "bm-runaway"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Ch. 1 · Birth Under the Leonids / Ch. 1 · Leaving Tennessee",
+      "claim": "The boy’s birth precedes his flight at fourteen. Testing the order requires no modern identification of the meteor shower.",
+      "refs": [
+        45,
+        46
+      ],
+      "control": [
+        16,
+        55
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          55,
+          16
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "blood-meridian.citation_role.1",
+      "collection": "blood-meridian",
+      "sheet": "blood-meridian-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Ch. 1 · Birth Under the Leonids / Ch. 1 · Leaving Tennessee",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        47,
+        45,
+        46
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Blood_Meridian",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Blood_Meridian",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 45,
+      "replacementScope": "Cormac McCarthy, Blood Meridian, Vintage edition, ch. I, licensed preview after introduction"
+    },
+    {
+      "id": "blood-meridian.must_be_co_located.1",
+      "collection": "blood-meridian",
+      "sheet": "blood-meridian",
+      "kind": "must_be_co_located",
+      "operands": [
+        "bm-01.json#/routes/0/stops/8",
+        "bm-01.json#/routes/1/stops/2"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Blood Meridian · The Kid (The Man) · stop 9 / Blood Meridian · Judge Holden · stop 3",
+      "claim": "Both route references resolve to Chihuahua City at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        48
+      ],
+      "control": [
+        "Chihuahua City",
+        "Chihuahua City"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Chihuahua City",
+          "Chihuahua City#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Chihuahua City",
+      "index": "settlements",
+      "scan": {
+        "stops": 245,
+        "keys": 38,
+        "repeatedKeys": 30,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "border-trilogy.must_precede.1",
+      "collection": "border-trilogy",
+      "sheet": "border-trilogy-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "bt-wolf-trapped",
+        "bt-wolf-trapped"
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "locator": "The Crossing · I · Campfire trap",
+      "claim": "The brothers’ early home memories precede Billy’s discovery of the trapped wolf. Keep the first mapped stop distinct from the first scene.",
+      "refs": [
+        49,
+        50
+      ],
+      "control": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      },
+      "roles": [
+        "early home recalled",
+        "wolf caught"
+      ],
+      "axis": "embedded sequence"
+    },
+    {
+      "id": "border-trilogy.citation_role.1",
+      "collection": "border-trilogy",
+      "sheet": "border-trilogy-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "The Crossing · I · Campfire trap",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        51,
+        49,
+        50
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/The_Border_Trilogy",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/The_Border_Trilogy",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 49,
+      "replacementScope": "Cormac McCarthy, The Crossing, Vintage, opening excerpt"
+    },
+    {
+      "id": "border-trilogy.must_be_co_located.1",
+      "collection": "border-trilogy",
+      "sheet": "border-trilogy",
+      "kind": "must_be_co_located",
+      "operands": [
+        "bt-03.json#/routes/0/stops/3",
+        "bt-03.json#/routes/1/stops/6"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Cities of the Plain · John Grady Cole · stop 4 / Cities of the Plain · Billy Parham · stop 7",
+      "claim": "Both route references resolve to Ciudad Juárez at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        52
+      ],
+      "control": [
+        "Ciudad Juárez",
+        "Ciudad Juárez"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Ciudad Juárez",
+          "Ciudad Juárez#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Ciudad Juárez",
+      "index": "settlements",
+      "scan": {
+        "stops": 231,
+        "keys": 45,
+        "repeatedKeys": 38,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "suttree.must_precede.1",
+      "collection": "suttree",
+      "sheet": "suttree-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "sut-stillborn",
+        "sut-bridge-suicide"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Suttree · pp. 13–14 in Sepich’s index / Suttree · pp. 7–29 in Sepich’s index",
+      "claim": "The memory of the stillborn twin reaches back before the bridge scene. The order of recall reverses the order of experience.",
+      "refs": [
+        53,
+        54
+      ],
+      "control": [
+        24,
+        133
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          133,
+          24
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "suttree.citation_role.1",
+      "collection": "suttree",
+      "sheet": "suttree-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Suttree · pp. 13–14 in Sepich’s index / Suttree · pp. 7–29 in Sepich’s index",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        55,
+        53,
+        54
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Suttree",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Suttree",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 53,
+      "replacementScope": "Cormac McCarthy, Suttree, opening river sequence and visit from the uncle, licensed preview"
+    },
+    {
+      "id": "suttree.must_be_co_located.1",
+      "collection": "suttree",
+      "sheet": "suttree",
+      "kind": "must_be_co_located",
+      "operands": [
+        "suttree-01.json#/routes/0/stops/4",
+        "suttree-01.json#/routes/1/stops/5"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Suttree · Cornelius Suttree · stop 5 / Suttree · Gene Harrogate (The City Mouse) · stop 6",
+      "claim": "Both route references resolve to McAnally Flats at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        56
+      ],
+      "control": [
+        "McAnally Flats",
+        "McAnally Flats"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "McAnally Flats",
+          "McAnally Flats#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "McAnally Flats",
+      "index": "settlements",
+      "scan": {
+        "stops": 156,
+        "keys": 33,
+        "repeatedKeys": 28,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "outer-dark.must_precede.1",
+      "collection": "outer-dark",
+      "sheet": "outer-dark-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "od-visitor",
+        "od-birth"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Outer Dark · pp. 6–9 in Sepich’s index / Outer Dark · pp. 10–15 in Sepich’s index",
+      "claim": "The tinker’s cabin visit comes before the delivery. Preserve the difference between Rinthy’s later calendar report and the opening sequence.",
+      "refs": [
+        57,
+        58
+      ],
+      "control": [
+        84,
+        108
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          108,
+          84
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "outer-dark.citation_role.1",
+      "collection": "outer-dark",
+      "sheet": "outer-dark-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Outer Dark · pp. 6–9 in Sepich’s index / Outer Dark · pp. 10–15 in Sepich’s index",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        59,
+        57,
+        58
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Outer_Dark",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Outer_Dark",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 57,
+      "replacementScope": "Cormac McCarthy, Outer Dark, opening cabin sequences, licensed preview"
+    },
+    {
+      "id": "outer-dark.must_be_co_located.1",
+      "collection": "outer-dark",
+      "sheet": "outer-dark",
+      "kind": "must_be_co_located",
+      "operands": [
+        "od-01.json#/routes/0/stops/6",
+        "od-01.json#/routes/1/stops/5"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Outer Dark · Culla Holme · stop 7 / Outer Dark · Rinthy Holme · stop 6",
+      "claim": "Both route references resolve to Mill-Town & County Seat at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        60
+      ],
+      "control": [
+        "Mill-Town & County Seat",
+        "Mill-Town & County Seat"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Mill-Town & County Seat",
+          "Mill-Town & County Seat#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Mill-Town & County Seat",
+      "index": "settlements",
+      "scan": {
+        "stops": 109,
+        "keys": 19,
+        "repeatedKeys": 18,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "gravitys-rainbow.must_precede.1",
+      "collection": "gravitys-rainbow",
+      "sheet": "gravitys-rainbow-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "gr-banana-breakfast",
+        "gr-banana-breakfast"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "I · Opening evacuation dream",
+      "claim": "Pirate’s evacuation dream precedes his waking in the London house. Do not geocode its full course as an actual street itinerary.",
+      "refs": [
+        61,
+        62
+      ],
+      "control": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      },
+      "roles": [
+        "evacuation dream",
+        "waking"
+      ],
+      "axis": "embedded sequence"
+    },
+    {
+      "id": "gravitys-rainbow.citation_role.1",
+      "collection": "gravitys-rainbow",
+      "sheet": "gravitys-rainbow-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "I · Opening evacuation dream",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        63,
+        61,
+        62
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Gravity%27s_Rainbow",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Gravity%27s_Rainbow",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 61,
+      "replacementScope": "Thomas Pynchon, Gravity’s Rainbow, Part I, Beyond the Zero. Penguin Random House excerpt, ISBN 9781101594650."
+    },
+    {
+      "id": "gravitys-rainbow.must_be_co_located.1",
+      "collection": "gravitys-rainbow",
+      "sheet": "gravitys-rainbow",
+      "kind": "must_be_co_located",
+      "operands": [
+        "gr-01.json#/routes/0/stops/1",
+        "gr-01.json#/routes/1/stops/1"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Part I: Beyond the Zero · Tyrone Slothrop · stop 2 / Part I: Beyond the Zero · Pirate Prentice · stop 2",
+      "claim": "Both route references resolve to London at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        64
+      ],
+      "control": [
+        "London",
+        "London"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "London",
+          "London#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "London",
+      "index": "settlements",
+      "scan": {
+        "stops": 256,
+        "keys": 37,
+        "repeatedKeys": 32,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "mason-dixon.must_precede.1",
+      "collection": "mason-dixon",
+      "sheet": "mason-dixon-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "md-eleven-days",
+        "md-frame-opens"
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "locator": "I · Calendar recollections / I · Ch. 1 · LeSpark house",
+      "claim": "The statutory calendar change precedes the LeSpark house gathering. Keep the missing days available separately as a narrated detour.",
+      "refs": [
+        65,
+        66,
+        67
+      ],
+      "control": [
+        24,
+        418
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          418,
+          24
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "mason-dixon.citation_role.1",
+      "collection": "mason-dixon",
+      "sheet": "mason-dixon-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "I · Calendar recollections / I · Ch. 1 · LeSpark house",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        68,
+        65,
+        67
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Mason_%26_Dixon",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Mason_%26_Dixon",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 65,
+      "replacementScope": "Thomas Pynchon, Mason & Dixon, Part I ch. 1, opening, licensed preview"
+    },
+    {
+      "id": "mason-dixon.must_be_co_located.1",
+      "collection": "mason-dixon",
+      "sheet": "mason-dixon",
+      "kind": "must_be_co_located",
+      "operands": [
+        "md-01.json#/routes/3/stops/4",
+        "md-01.json#/routes/10/stops/3"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Part I: Latitudes and Departures · Rev. Wicks Cherrycoke · stop 5 / Part I: Latitudes and Departures · Learned English Dog (Fang) · stop 4",
+      "claim": "Both route references resolve to Philadelphia at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        69
+      ],
+      "control": [
+        "Philadelphia",
+        "Philadelphia"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Philadelphia",
+          "Philadelphia#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Philadelphia",
+      "index": "settlements",
+      "scan": {
+        "stops": 263,
+        "keys": 38,
+        "repeatedKeys": 36,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "vineland.must_precede.1",
+      "collection": "vineland",
+      "sheet": "vineland-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "vl-cucumber-jump",
+        "vl-cucumber-jump"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Ch. 1 · Zoyd’s Televised Jump",
+      "claim": "Zoyd wakes before making the televised jump. The benefit deadline supplies an upper window for the obligation alone.",
+      "refs": [
+        70,
+        71
+      ],
+      "control": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      },
+      "roles": [
+        "waking",
+        "jump"
+      ],
+      "axis": "embedded sequence"
+    },
+    {
+      "id": "vineland.citation_role.1",
+      "collection": "vineland",
+      "sheet": "vineland-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Ch. 1 · Zoyd’s Televised Jump",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        72,
+        70,
+        71
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Vineland",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Vineland",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 70,
+      "replacementScope": "Thomas Pynchon, Vineland, Penguin preview, ch. 1"
+    },
+    {
+      "id": "vineland.distinct_entities.1",
+      "collection": "vineland",
+      "sheet": "vineland-genealogy",
+      "kind": "distinct_entities",
+      "operands": [
+        "webb-traverse",
+        "mayva-dash"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Against the Day · The Colorado mines / Against the Day · The Traverse household in Colorado",
+      "claim": "Preserve Webb Traverse and Mayva Dash as distinct people when expanding the household.",
+      "refs": [
+        73
+      ],
+      "control": [
+        "webb-traverse",
+        "mayva-dash"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "webb-traverse",
+          "webb-traverse"
+        ],
+        "expected": "fail"
+      },
+      "path": "/unions/0/partners"
+    },
+    {
+      "id": "vineland.same_entity_forms.1",
+      "collection": "vineland",
+      "sheet": "vineland-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "mayva-dash",
+        "mayva-dash#/forms/1"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Against the Day · The Traverse household in Colorado",
+      "claim": "Resolve Mayva Traverse to Mayva Dash only in the specified occurrence. The children’s mother appears under her married name.",
+      "refs": [
+        73
+      ],
+      "control": [
+        "mayva-dash",
+        "mayva-dash"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "mayva-dash",
+          "mayva-dash#split"
+        ],
+        "expected": "fail"
+      },
+      "form": "Mayva Traverse"
+    },
+    {
+      "id": "vineland.disputed_parentage.1",
+      "collection": "vineland",
+      "sheet": "vineland-genealogy",
+      "kind": "disputed_parentage",
+      "operands": [
+        "brock-vond",
+        "prairie-wheeler"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "locator": "Vineland · Chapters 10 and 15 · Oregon and the clearing / Vineland · Chapters 7–10 and 15 · Following Frenesi",
+      "claim": "Vond says he is Prairie’s father. Prairie rejects him. Zoyd is the father who raises her. Keep the relationship qualified.",
+      "refs": [
+        73
+      ],
+      "control": "open",
+      "counterexample": {
+        "mutation": "promote one resolution to unconditional canon",
+        "observed": "resolved",
+        "expected": "fail"
+      },
+      "path": "/edges/1",
+      "edgeKind": "secret-parent"
+    },
+    {
+      "id": "vineland.forbidden_merges.1",
+      "collection": "vineland",
+      "sheet": "vineland-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "takeshi",
+        "brock-vond"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Vineland · Chapters 9 and 15 · Tokyo and the retreat / Vineland · Chapters 10 and 15 · Oregon and the clearing",
+      "claim": "Keep the substitution endpoints separately addressable. Takeshi uses Vond’s card. DL mistakes him for the man she expected in Tokyo.",
+      "refs": [
+        73
+      ],
+      "control": [
+        "takeshi",
+        "brock-vond"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "takeshi",
+          "takeshi"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/13",
+      "edgeKind": "substitution",
+      "scope": "node identity"
+    },
+    {
+      "id": "vineland.must_be_co_located.1",
+      "collection": "vineland",
+      "sheet": "vineland",
+      "kind": "must_be_co_located",
+      "operands": [
+        "vl-01.json#/routes/0/stops/6",
+        "vl-01.json#/routes/1/stops/5"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Vineland · Zoyd Wheeler · stop 7 / Vineland · Prairie Wheeler · stop 6",
+      "claim": "Both route references resolve to Los Angeles at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        74
+      ],
+      "control": [
+        "Los Angeles",
+        "Los Angeles"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Los Angeles",
+          "Los Angeles#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Los Angeles",
+      "index": "settlements",
+      "scan": {
+        "stops": 185,
+        "keys": 33,
+        "repeatedKeys": 27,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "inherent-vice.must_precede.1",
+      "collection": "inherent-vice",
+      "sheet": "inherent-vice-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "iv-shasta-visits",
+        "iv-shasta-visits"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Ch. 1 · Shasta Visits Doc",
+      "claim": "Shasta’s prior separation from Doc predates her opening visit. Its duration cannot pin down the reconstructed Tuesday.",
+      "refs": [
+        75,
+        76
+      ],
+      "control": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      },
+      "roles": [
+        "last encounter before absence",
+        "visit"
+      ],
+      "axis": "embedded sequence"
+    },
+    {
+      "id": "inherent-vice.citation_role.1",
+      "collection": "inherent-vice",
+      "sheet": "inherent-vice-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Ch. 1 · Shasta Visits Doc",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        77,
+        75,
+        76
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Inherent_Vice",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Inherent_Vice",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 75,
+      "replacementScope": "Thomas Pynchon, Inherent Vice, Penguin excerpt, first chapter"
+    },
+    {
+      "id": "inherent-vice.must_be_co_located.1",
+      "collection": "inherent-vice",
+      "sheet": "inherent-vice",
+      "kind": "must_be_co_located",
+      "operands": [
+        "iv-01.json#/routes/0/stops/1",
+        "iv-01.json#/routes/1/stops/1"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Inherent Vice · Larry \"Doc\" Sportello · stop 2 / Inherent Vice · Shasta Fay Hepworth · stop 2",
+      "claim": "Both route references resolve to Doc Sportello's Office (Gordita Beach) at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        78
+      ],
+      "control": [
+        "Doc Sportello's Office (Gordita Beach)",
+        "Doc Sportello's Office (Gordita Beach)"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Doc Sportello's Office (Gordita Beach)",
+          "Doc Sportello's Office (Gordita Beach)#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Doc Sportello's Office (Gordita Beach)",
+      "index": "estimates",
+      "scan": {
+        "stops": 154,
+        "keys": 29,
+        "repeatedKeys": 27,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "bible.must_precede.1",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "must_precede",
+      "operands": [
+        "GEN 1:3",
+        "GEN 1:16"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "GEN 1:3 / GEN 1:16",
+      "claim": "Light precedes the two great luminaries in this account. Preserve both creative acts.",
+      "refs": [
+        79,
+        80
+      ],
+      "control": [
+        3,
+        16
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          16,
+          3
+        ],
+        "expected": "fail"
+      },
+      "axis": "narrated episode order",
+      "scope": "dra.txt"
+    },
+    {
+      "id": "bible.must_precede.2",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "must_precede",
+      "operands": [
+        "ACT 13:4",
+        "ACT 13:13",
+        "ACT 13:14",
+        "ACT 13:51",
+        "ACT 14:25"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "ACT 13:4 / ACT 13:13 / ACT 13:14 / ACT 13:51 / ACT 14:25",
+      "claim": "Keep the first mission’s passage to Cyprus, arrival at Perge, visit to Pisidian Antioch, move to Iconium and return to the sending community in this order.",
+      "refs": [
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "control": [
+        32080,
+        32089,
+        32090,
+        32127,
+        32153
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          32153,
+          32127,
+          32090,
+          32089,
+          32080
+        ],
+        "expected": "fail"
+      },
+      "axis": "narrated episode order",
+      "scope": "dra.txt"
+    },
+    {
+      "id": "bible.must_precede.3",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "must_precede",
+      "operands": [
+        "LUK 2:4",
+        "LUK 2:7",
+        "LUK 2:22",
+        "LUK 2:39"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "LUK 2:4 / LUK 2:7 / LUK 2:22 / LUK 2:39",
+      "claim": "The travel to Bethlehem precedes the birth and presentation. The return to Nazareth belongs to Luke’s sequence.",
+      "refs": [
+        86,
+        87,
+        88,
+        89
+      ],
+      "control": [
+        29691,
+        29694,
+        29709,
+        29726
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          29726,
+          29709,
+          29694,
+          29691
+        ],
+        "expected": "fail"
+      },
+      "axis": "narrated episode order",
+      "scope": "dra.txt"
+    },
+    {
+      "id": "bible.must_precede.4",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "must_precede",
+      "operands": [
+        "MAT 2:13",
+        "MAT 2:14",
+        "MAT 2:19",
+        "MAT 2:23"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "MAT 2:13 / MAT 2:14 / MAT 2:19 / MAT 2:23",
+      "claim": "Retain the two angelic instructions bracketing the flight. Settlement at Nazareth follows the return from Egypt in Matthew.",
+      "refs": [
+        90,
+        91,
+        92,
+        93
+      ],
+      "control": [
+        27898,
+        27899,
+        27904,
+        27908
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          27908,
+          27904,
+          27899,
+          27898
+        ],
+        "expected": "fail"
+      },
+      "axis": "narrated episode order",
+      "scope": "dra.txt"
+    },
+    {
+      "id": "bible.must_precede.5",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "must_precede",
+      "operands": [
+        "JOH 2:1",
+        "JOH 2:12",
+        "JOH 2:13",
+        "JOH 2:15"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "JOH 2:1 / JOH 2:12 / JOH 2:13 / JOH 2:15",
+      "claim": "Keep Cana and Capharnaum before the Jerusalem temple action in John’s witness alone.",
+      "refs": [
+        94,
+        95,
+        96,
+        97
+      ],
+      "control": [
+        30810,
+        30821,
+        30822,
+        30824
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          30824,
+          30822,
+          30821,
+          30810
+        ],
+        "expected": "fail"
+      },
+      "axis": "narrated episode order",
+      "scope": "dra.txt"
+    },
+    {
+      "id": "bible.must_precede.6",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "must_precede",
+      "operands": [
+        "MAR 11:11",
+        "MAR 11:12",
+        "MAR 11:15",
+        "MAR 11:20"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "MAR 11:11 / MAR 11:12 / MAR 11:15 / MAR 11:20",
+      "claim": "Mark places the temple action between the two fig-tree scenes.",
+      "refs": [
+        98,
+        99,
+        100,
+        101
+      ],
+      "control": [
+        29365,
+        29366,
+        29369,
+        29374
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          29374,
+          29369,
+          29366,
+          29365
+        ],
+        "expected": "fail"
+      },
+      "axis": "narrated episode order",
+      "scope": "dra.txt"
+    },
+    {
+      "id": "bible.disputed_pair.1",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "disputed_pair",
+      "operands": [
+        "JOH 2:15",
+        "MAR 11:15"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "locator": "JOH 2:15 / MAR 11:15",
+      "claim": "Leave event identity open across John’s early and Mark’s late temple actions. Do not deduplicate by shared motif.",
+      "refs": [
+        97,
+        100
+      ],
+      "control": "open",
+      "counterexample": {
+        "mutation": "promote one resolution to unconditional canon",
+        "observed": "resolved",
+        "expected": "fail"
+      },
+      "scope": "dra.txt"
+    },
+    {
+      "id": "bible.disputed_pair.2",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "disputed_pair",
+      "operands": [
+        "ACT 9:7",
+        "ACT 22:9"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "locator": "ACT 9:7 / ACT 22:9",
+      "claim": "Retain distinct reports of what the companions heard on the road. A shared encounter need not have a single hearing predicate.",
+      "refs": [
+        102,
+        103
+      ],
+      "control": "open",
+      "counterexample": {
+        "mutation": "promote one resolution to unconditional canon",
+        "observed": "resolved",
+        "expected": "fail"
+      },
+      "scope": "dra.txt"
+    },
+    {
+      "id": "bible.disputed_pair.3",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "disputed_pair",
+      "operands": [
+        "ACT 15:2",
+        "GAL 2:1"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "locator": "ACT 15:2 / GAL 2:1",
+      "claim": "A visit to Jerusalem with Barnabas is insufficient to identify Paul’s retrospective visit uniquely with the meeting in Acts 15.",
+      "refs": [
+        104,
+        105
+      ],
+      "control": "open",
+      "counterexample": {
+        "mutation": "promote one resolution to unconditional canon",
+        "observed": "resolved",
+        "expected": "fail"
+      },
+      "scope": "dra.txt"
+    },
+    {
+      "id": "bible.compass_constraints.1",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "compass_constraints",
+      "operands": [
+        "Bethel@Gen.12.8-Zec",
+        "Ai@Gen.12.8-Isa"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "GEN 12:8",
+      "claim": "From the tent Bethel is west and Hai east. Use local eastings only and leave the modern site identification open.",
+      "refs": [
+        106,
+        107
+      ],
+      "control": [
+        -1,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reflect both signs through the tent",
+        "observed": [
+          1,
+          -1
+        ],
+        "expected": "fail"
+      },
+      "origin": "GEN 12:8#tent",
+      "scope": "index.json entity keys",
+      "axis": "east positive",
+      "predicate": "x0 < 0 < x1"
+    },
+    {
+      "id": "bible.must_be_co_located.1",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "must_be_co_located",
+      "operands": [
+        "GEN 12:8",
+        "GEN 13:3"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "GEN 12:8 / GEN 13:3–4",
+      "claim": "Abram returns to the earlier campsite between Bethel and Hai. Do not turn its city-level index alias into an exact tent coordinate.",
+      "refs": [
+        106,
+        108,
+        109
+      ],
+      "control": [
+        "GEN 12:8#tent",
+        "GEN 12:8#tent"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "GEN 12:8#tent",
+          "GEN 12:8#tent#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "dra.txt"
+    },
+    {
+      "id": "bible.forbidden_merges.1",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "forbidden_merges",
+      "operands": [
+        "Antioch@Act.6.5-Gal",
+        "Antioch@Act.13.14-2Ti"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "ACT 13:1, 13–14 / 14:25",
+      "claim": "The sending community and Antioch in Pisidia have different roles on this journey. The return refers to the sending community.",
+      "refs": [
+        110,
+        83,
+        85
+      ],
+      "control": [
+        "Antioch@Act.6.5-Gal",
+        "Antioch@Act.13.14-2Ti"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "Antioch@Act.6.5-Gal",
+          "Antioch@Act.6.5-Gal"
+        ],
+        "expected": "fail"
+      },
+      "scope": "index.json entity keys"
+    },
+    {
+      "id": "bible.distinct_entities.1",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "distinct_entities",
+      "operands": [
+        "Paul@Act.7.58-2Pe",
+        "Saul@1Sa.9.2-Act"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "ACT 13:9, 21",
+      "claim": "Paul’s earlier name cannot merge the speaker with the ancient king he mentions.",
+      "refs": [
+        111,
+        112
+      ],
+      "control": [
+        "Paul@Act.7.58-2Pe",
+        "Saul@1Sa.9.2-Act"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "Paul@Act.7.58-2Pe",
+          "Paul@Act.7.58-2Pe"
+        ],
+        "expected": "fail"
+      },
+      "scope": "index.json entity keys"
+    },
+    {
+      "id": "bible.same_entity_forms.1",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "same_entity_forms",
+      "operands": [
+        "Paul@Act.7.58-2Pe",
+        "Paul@Act.7.58-2Pe#/aliases/0"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "ACT 13:9",
+      "claim": "Resolve Saul to Paul in this verse.",
+      "refs": [
+        111
+      ],
+      "control": [
+        "Paul@Act.7.58-2Pe",
+        "Paul@Act.7.58-2Pe"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Paul@Act.7.58-2Pe",
+          "Paul@Act.7.58-2Pe#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "index.json entity keys"
+    },
+    {
+      "id": "bible.same_entity_forms.2",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "same_entity_forms",
+      "operands": [
+        "Abraham@Gen.11.26-1Pe",
+        "Abraham@Gen.11.26-1Pe#/aliases/0"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "GEN 17:5",
+      "claim": "Resolve Abram to Abraham in this verse.",
+      "refs": [
+        113
+      ],
+      "control": [
+        "Abraham@Gen.11.26-1Pe",
+        "Abraham@Gen.11.26-1Pe"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Abraham@Gen.11.26-1Pe",
+          "Abraham@Gen.11.26-1Pe#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "index.json entity keys"
+    },
+    {
+      "id": "bible.disputed_parentage.1",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "disputed_parentage",
+      "operands": [
+        "MAT 1:16",
+        "LUK 3:23"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "locator": "MAT 1:16 / LUK 3:23",
+      "claim": "Retain Jacob and Heli in the respective genealogies around Joseph. Neither harmonized biological assignment follows from the pair alone.",
+      "refs": [
+        114,
+        115
+      ],
+      "control": "open",
+      "counterexample": {
+        "mutation": "promote one resolution to unconditional canon",
+        "observed": "resolved",
+        "expected": "fail"
+      },
+      "subject": "Joseph@Mat.1.16-Jhn",
+      "scope": "dra.txt"
+    },
+    {
+      "id": "bible.citation_role.1",
+      "collection": "bible",
+      "sheet": "bible",
+      "kind": "citation_role",
+      "operands": [
+        "ACT 13:9"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "ACT 13:9",
+      "claim": "A chapter summary cannot certify the name pairing. Use the indexed DRA line or the parallel DRBO verse.",
+      "refs": [
+        116,
+        111
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Acts_13",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote chapter summary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Acts_13",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 116,
+      "replacementScope": "DRBO · Acts 13:9",
+      "scope": "synthetic URL fixture"
+    }
+  ],
+  "citations": [
+    {
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap09",
+      "type": "primary",
+      "label": "Homer, Odyssey, tr. Samuel Butler, Project Gutenberg 1727, Book IX"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/odyssey-timeline/geography.json",
+      "type": "secondary",
+      "label": "odyssey-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Odyssey",
+      "type": "secondary",
+      "label": "odyssey-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/odyssey-genealogy/geography.json",
+      "type": "secondary",
+      "label": "odyssey-genealogy · node locators, unions, typed edges and forms"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/odyssey/odyssey-00.json",
+      "type": "secondary",
+      "label": "odyssey · The Odyssey — Full Poem (Books I–XXIV) · itinerary register"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1001/1001-h/1001-h.htm#CantoI.XXXIV",
+      "type": "primary",
+      "label": "Dante, Commedia, H. W. Longfellow translation, Project Gutenberg, Inferno XXXIV"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.II",
+      "type": "primary",
+      "label": "Dante, Commedia, H. W. Longfellow translation, Project Gutenberg, Purgatorio II"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/divine-comedy-timeline/geography.json",
+      "type": "secondary",
+      "label": "divine-comedy-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Divine_Comedy",
+      "type": "secondary",
+      "label": "divine-comedy-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/divine-comedy/divine-01.json",
+      "type": "secondary",
+      "label": "divine-comedy · Inferno · itinerary register"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC100%E5%9B%9E",
+      "type": "primary",
+      "label": "西遊記, Chinese Wikisource text, chapter 100"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/journey-to-the-west-timeline/geography.json",
+      "type": "secondary",
+      "label": "journey-to-the-west-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Journey_to_the_West",
+      "type": "secondary",
+      "label": "journey-to-the-west-timeline · supporting index"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC004%E5%9B%9E",
+      "type": "primary",
+      "label": "西遊記, Chinese Wikisource text, chapter 4"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/journey-to-the-west/jttw-01.json",
+      "type": "secondary",
+      "label": "journey-to-the-west · Havoc in Heaven & Origins (Ch. 1–12) · itinerary register"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0133",
+      "type": "primary",
+      "label": "Herman Melville, Moby-Dick, Project Gutenberg 2701, ch. 133, The Chase, First Day"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0134",
+      "type": "primary",
+      "label": "Herman Melville, Moby-Dick, Project Gutenberg 2701, ch. 134, The Chase, Second Day"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0135",
+      "type": "primary",
+      "label": "Herman Melville, Moby-Dick, Project Gutenberg 2701, ch. 135, The Chase, Third Day"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/moby-dick-timeline/geography.json",
+      "type": "secondary",
+      "label": "moby-dick-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Moby-Dick",
+      "type": "secondary",
+      "label": "moby-dick-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/moby-dick/md-01.json",
+      "type": "secondary",
+      "label": "moby-dick · Loomings & The Atlantic Crossing (Ch. 1–50) · itinerary register"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap01",
+      "type": "primary",
+      "label": "James Joyce, Ulysses, Project Gutenberg 4300, episode 1"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap04",
+      "type": "primary",
+      "label": "James Joyce, Ulysses, Project Gutenberg 4300, episode 4"
+    },
+    {
+      "url": "https://pajari.kapsi.fi/Luennot/pdf/gilbert__schema_for_ulysses.pdf#page=1",
+      "type": "secondary",
+      "label": "Gilbert schema, hour table, derivative transcription, row order only"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/ulysses-timeline/geography.json",
+      "type": "secondary",
+      "label": "ulysses-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Ulysses_(novel)",
+      "type": "secondary",
+      "label": "ulysses-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/ulysses/bloomsday-full.json",
+      "type": "secondary",
+      "label": "ulysses · Bloomsday — 16 June 1904 (Full Day) · itinerary register"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_4",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 4"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_5",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 5"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_71",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 71"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_72",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 72"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_73",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 73"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/mrs-dalloway-timeline/geography.json",
+      "type": "secondary",
+      "label": "mrs-dalloway-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mrs_Dalloway",
+      "type": "secondary",
+      "label": "mrs-dalloway-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/mrs-dalloway/dalloway-00.json",
+      "type": "secondary",
+      "label": "mrs-dalloway · A Day in June — Full Day · itinerary register"
+    },
+    {
+      "url": "https://www.bookbrowse.com/reviews/index.cfm/book_number/2289/the-angels-game",
+      "type": "primary",
+      "label": "Carlos Ruiz Zafón, The Angel’s Game, excerpt of opening paragraph"
+    },
+    {
+      "url": "https://media.public.gr/Books-PDF/9781780222851-0944290.pdf",
+      "type": "primary",
+      "label": "Carlos Ruiz Zafón, The Prisoner of Heaven, English sample, epigraph and part 1"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/zafon-timeline/geography.json",
+      "type": "secondary",
+      "label": "zafon-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/The_Cemetery_of_Forgotten_Books",
+      "type": "secondary",
+      "label": "zafon-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/zafon-genealogy/geography.json",
+      "type": "secondary",
+      "label": "zafon-genealogy · node locators, unions, typed edges and forms"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/zafon/shadow-of-the-wind.json",
+      "type": "secondary",
+      "label": "zafon · The Shadow of the Wind · itinerary register"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9780765318794/piratefreedom/",
+      "type": "primary",
+      "label": "Gene Wolfe, Pirate Freedom, Tor Books, publisher’s excerpt, ch. 1"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/pirate-freedom-timeline/geography.json",
+      "type": "secondary",
+      "label": "pirate-freedom-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Pirate_Freedom",
+      "type": "secondary",
+      "label": "pirate-freedom-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/pirate-freedom/pirate-freedom.json",
+      "type": "secondary",
+      "label": "pirate-freedom · Pirate Freedom · itinerary register"
+    },
+    {
+      "url": "https://www.everand.com/book/769250292/Blood-Meridian-Or-the-Evening-Redness-in-the-West",
+      "type": "primary",
+      "label": "Cormac McCarthy, Blood Meridian, Vintage edition, ch. I, licensed preview after introduction"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/blood-meridian-timeline/geography.json",
+      "type": "secondary",
+      "label": "blood-meridian-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Blood_Meridian",
+      "type": "secondary",
+      "label": "blood-meridian-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/blood-meridian/bm-01.json",
+      "type": "secondary",
+      "label": "blood-meridian · Blood Meridian · itinerary register"
+    },
+    {
+      "url": "https://prhcomics.com/book/?isbn=9780679760849",
+      "type": "primary",
+      "label": "Cormac McCarthy, The Crossing, Vintage, opening excerpt"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/border-trilogy-timeline/geography.json",
+      "type": "secondary",
+      "label": "border-trilogy-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/The_Border_Trilogy",
+      "type": "secondary",
+      "label": "border-trilogy-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/border-trilogy/bt-03.json",
+      "type": "secondary",
+      "label": "border-trilogy · Cities of the Plain · itinerary register"
+    },
+    {
+      "url": "https://www.everand.com/book/769512366/Suttree",
+      "type": "primary",
+      "label": "Cormac McCarthy, Suttree, opening river sequence and visit from the uncle, licensed preview"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/suttree-timeline/geography.json",
+      "type": "secondary",
+      "label": "suttree-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Suttree",
+      "type": "secondary",
+      "label": "suttree-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/suttree/suttree-01.json",
+      "type": "secondary",
+      "label": "suttree · Suttree · itinerary register"
+    },
+    {
+      "url": "https://www.everand.com/book/769510658/Outer-Dark",
+      "type": "primary",
+      "label": "Cormac McCarthy, Outer Dark, opening cabin sequences, licensed preview"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/outer-dark-timeline/geography.json",
+      "type": "secondary",
+      "label": "outer-dark-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Outer_Dark",
+      "type": "secondary",
+      "label": "outer-dark-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/outer-dark/od-01.json",
+      "type": "secondary",
+      "label": "outer-dark · Outer Dark · itinerary register"
+    },
+    {
+      "url": "https://penguinrandomhouselibrary.com/book/?isbn=9781101594650",
+      "type": "primary",
+      "label": "Thomas Pynchon, Gravity’s Rainbow, Part I, Beyond the Zero. Penguin Random House excerpt, ISBN 9781101594650."
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/gravitys-rainbow-timeline/geography.json",
+      "type": "secondary",
+      "label": "gravitys-rainbow-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Gravity%27s_Rainbow",
+      "type": "secondary",
+      "label": "gravitys-rainbow-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/gravitys-rainbow/gr-01.json",
+      "type": "secondary",
+      "label": "gravitys-rainbow · Part I: Beyond the Zero · itinerary register"
+    },
+    {
+      "url": "https://www.everand.com/book/769153173/Mason-Dixon",
+      "type": "primary",
+      "label": "Thomas Pynchon, Mason & Dixon, Part I ch. 1, opening, licensed preview"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/apgb/Geo2/24/23/section/1.",
+      "type": "primary",
+      "label": "Calendar (New Style) Act 1750, 24 Geo. II c. 23 §1"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/mason-dixon-timeline/geography.json",
+      "type": "secondary",
+      "label": "mason-dixon-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mason_%26_Dixon",
+      "type": "secondary",
+      "label": "mason-dixon-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/mason-dixon/md-01.json",
+      "type": "secondary",
+      "label": "mason-dixon · Part I: Latitudes and Departures · itinerary register"
+    },
+    {
+      "url": "https://www.everand.com/book/769196257/Vineland-The-inspiration-for-One-Battle-After-Another",
+      "type": "primary",
+      "label": "Thomas Pynchon, Vineland, Penguin preview, ch. 1"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/vineland-timeline/geography.json",
+      "type": "secondary",
+      "label": "vineland-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Vineland",
+      "type": "secondary",
+      "label": "vineland-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/vineland-genealogy/geography.json",
+      "type": "secondary",
+      "label": "vineland-genealogy · node locators, unions, typed edges and forms"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/vineland/vl-01.json",
+      "type": "secondary",
+      "label": "vineland · Vineland · itinerary register"
+    },
+    {
+      "url": "https://prhcomics.com/book/?isbn=9780143117568",
+      "type": "primary",
+      "label": "Thomas Pynchon, Inherent Vice, Penguin excerpt, first chapter"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/inherent-vice-timeline/geography.json",
+      "type": "secondary",
+      "label": "inherent-vice-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Inherent_Vice",
+      "type": "secondary",
+      "label": "inherent-vice-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/inherent-vice/iv-01.json",
+      "type": "secondary",
+      "label": "inherent-vice · Inherent Vice · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L3",
+      "type": "primary",
+      "label": "Douay-Rheims · GEN 1:3"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L16",
+      "type": "primary",
+      "label": "Douay-Rheims · GEN 1:16"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32080",
+      "type": "primary",
+      "label": "Douay-Rheims · ACT 13:4"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32089",
+      "type": "primary",
+      "label": "Douay-Rheims · ACT 13:13"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32090",
+      "type": "primary",
+      "label": "Douay-Rheims · ACT 13:14"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32127",
+      "type": "primary",
+      "label": "Douay-Rheims · ACT 13:51"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32153",
+      "type": "primary",
+      "label": "Douay-Rheims · ACT 14:25"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29691",
+      "type": "primary",
+      "label": "Douay-Rheims · LUK 2:4"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29694",
+      "type": "primary",
+      "label": "Douay-Rheims · LUK 2:7"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29709",
+      "type": "primary",
+      "label": "Douay-Rheims · LUK 2:22"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29726",
+      "type": "primary",
+      "label": "Douay-Rheims · LUK 2:39"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L27898",
+      "type": "primary",
+      "label": "Douay-Rheims · MAT 2:13"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L27899",
+      "type": "primary",
+      "label": "Douay-Rheims · MAT 2:14"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L27904",
+      "type": "primary",
+      "label": "Douay-Rheims · MAT 2:19"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L27908",
+      "type": "primary",
+      "label": "Douay-Rheims · MAT 2:23"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L30810",
+      "type": "primary",
+      "label": "Douay-Rheims · JOH 2:1"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L30821",
+      "type": "primary",
+      "label": "Douay-Rheims · JOH 2:12"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L30822",
+      "type": "primary",
+      "label": "Douay-Rheims · JOH 2:13"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L30824",
+      "type": "primary",
+      "label": "Douay-Rheims · JOH 2:15"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29365",
+      "type": "primary",
+      "label": "Douay-Rheims · MAR 11:11"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29366",
+      "type": "primary",
+      "label": "Douay-Rheims · MAR 11:12"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29369",
+      "type": "primary",
+      "label": "Douay-Rheims · MAR 11:15"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29374",
+      "type": "primary",
+      "label": "Douay-Rheims · MAR 11:20"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L31937",
+      "type": "primary",
+      "label": "Douay-Rheims · ACT 9:7"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32425",
+      "type": "primary",
+      "label": "Douay-Rheims · ACT 22:9"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32157",
+      "type": "primary",
+      "label": "Douay-Rheims · ACT 15:2"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L33793",
+      "type": "primary",
+      "label": "Douay-Rheims · GAL 2:1"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L307",
+      "type": "primary",
+      "label": "Douay-Rheims · GEN 12:8"
+    },
+    {
+      "url": "https://www.drbo.org/chapter/01012.htm",
+      "type": "primary",
+      "label": "DRBO · Genesis 12:8"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L322",
+      "type": "primary",
+      "label": "Douay-Rheims · GEN 13:3"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L323",
+      "type": "primary",
+      "label": "Douay-Rheims · GEN 13:4"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32077",
+      "type": "primary",
+      "label": "Douay-Rheims · ACT 13:1"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32085",
+      "type": "primary",
+      "label": "Douay-Rheims · ACT 13:9"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32097",
+      "type": "primary",
+      "label": "Douay-Rheims · ACT 13:21"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L403",
+      "type": "primary",
+      "label": "Douay-Rheims · GEN 17:5"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L27876",
+      "type": "primary",
+      "label": "Douay-Rheims · MAT 1:16"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29762",
+      "type": "primary",
+      "label": "Douay-Rheims · LUK 3:23"
+    },
+    {
+      "url": "https://www.drbo.org/chapter/51013.htm",
+      "type": "primary",
+      "label": "DRBO · Acts 13:9"
+    }
+  ],
+  "sources": [
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap09",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/odyssey-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Odyssey",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/odyssey-genealogy/geography.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/odyssey/odyssey-00.json",
+    "https://www.gutenberg.org/files/1001/1001-h/1001-h.htm#CantoI.XXXIV",
+    "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.II",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/divine-comedy-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Divine_Comedy",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/divine-comedy/divine-01.json",
+    "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC100%E5%9B%9E",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/journey-to-the-west-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Journey_to_the_West",
+    "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC004%E5%9B%9E",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/journey-to-the-west/jttw-01.json",
+    "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0133",
+    "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0134",
+    "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0135",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/moby-dick-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Moby-Dick",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/moby-dick/md-01.json",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap01",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap04",
+    "https://pajari.kapsi.fi/Luennot/pdf/gilbert__schema_for_ulysses.pdf#page=1",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/ulysses-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Ulysses_(novel)",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/ulysses/bloomsday-full.json",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_4",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_5",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_71",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_72",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_73",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/mrs-dalloway-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Mrs_Dalloway",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/mrs-dalloway/dalloway-00.json",
+    "https://www.bookbrowse.com/reviews/index.cfm/book_number/2289/the-angels-game",
+    "https://media.public.gr/Books-PDF/9781780222851-0944290.pdf",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/zafon-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/The_Cemetery_of_Forgotten_Books",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/zafon-genealogy/geography.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/zafon/shadow-of-the-wind.json",
+    "https://us.macmillan.com/books/9780765318794/piratefreedom/",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/pirate-freedom-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Pirate_Freedom",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/pirate-freedom/pirate-freedom.json",
+    "https://www.everand.com/book/769250292/Blood-Meridian-Or-the-Evening-Redness-in-the-West",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/blood-meridian-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Blood_Meridian",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/blood-meridian/bm-01.json",
+    "https://prhcomics.com/book/?isbn=9780679760849",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/border-trilogy-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/The_Border_Trilogy",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/border-trilogy/bt-03.json",
+    "https://www.everand.com/book/769512366/Suttree",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/suttree-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Suttree",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/suttree/suttree-01.json",
+    "https://www.everand.com/book/769510658/Outer-Dark",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/outer-dark-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Outer_Dark",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/outer-dark/od-01.json",
+    "https://penguinrandomhouselibrary.com/book/?isbn=9781101594650",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/gravitys-rainbow-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Gravity%27s_Rainbow",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/gravitys-rainbow/gr-01.json",
+    "https://www.everand.com/book/769153173/Mason-Dixon",
+    "https://www.legislation.gov.uk/apgb/Geo2/24/23/section/1.",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/mason-dixon-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Mason_%26_Dixon",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/mason-dixon/md-01.json",
+    "https://www.everand.com/book/769196257/Vineland-The-inspiration-for-One-Battle-After-Another",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/vineland-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Vineland",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/vineland-genealogy/geography.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/vineland/vl-01.json",
+    "https://prhcomics.com/book/?isbn=9780143117568",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/inherent-vice-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Inherent_Vice",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/inherent-vice/iv-01.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L3",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L16",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32080",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32089",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32090",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32127",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32153",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29691",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29694",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29709",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29726",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L27898",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L27899",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L27904",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L27908",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L30810",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L30821",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L30822",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L30824",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29365",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29366",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29369",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29374",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L31937",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32425",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32157",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L33793",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L307",
+    "https://www.drbo.org/chapter/01012.htm",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L322",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L323",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32077",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32085",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L32097",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L403",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L27876",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bible/dra.txt#L29762",
+    "https://www.drbo.org/chapter/51013.htm"
+  ]
+}

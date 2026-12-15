@@ -1,0 +1,3779 @@
+{
+  "title": "Canon oracles · Time delay, incarnations and loops",
+  "targets": [
+    "solar-cycle-timeline",
+    "solar-cycle-genealogy",
+    "urth",
+    "solar-whorl",
+    "solar-blue-green",
+    "sun-eater-timeline",
+    "sun-eater",
+    "sun-eater-emesh",
+    "sun-eater-worlds",
+    "broken-earth-timeline",
+    "broken-earth-genealogy",
+    "broken-earth",
+    "dune-timeline",
+    "dune-genealogy",
+    "dune-arrakis",
+    "dune-imperium",
+    "foundation-timeline",
+    "foundation",
+    "foundation-trantor",
+    "hyperion-timeline",
+    "hyperion-genealogy",
+    "hyperion-web",
+    "hyperion",
+    "three-body-timeline",
+    "three-body-sol",
+    "three-body-galaxy",
+    "expanse-timeline",
+    "expanse",
+    "expanse-rings",
+    "firefall-timeline",
+    "firefall",
+    "rifters-timeline",
+    "rifters-abyss",
+    "rifters",
+    "red-rising-timeline",
+    "red-rising-genealogy",
+    "red-rising",
+    "red-rising-mars",
+    "red-rising-mercury",
+    "dark-timeline",
+    "dark-genealogy",
+    "dark-winden"
+  ],
+  "summary": "96 checks for 12 timelines, 6 genealogies and 24 maps. The map register scan resolved 7,460 stop references. Each rule includes a passing fixture and a failing mutation.",
+  "confidence": "Selected witness checks. Primary labels apply to the named passage or official supplemental record. Earlier Mythograph collations supply many of the edition links. A sample may cover only one endpoint. Cross-scene inferences, derivative route joins and genealogical interpretations require review. No claim of full text coverage.",
+  "wave": 14,
+  "track": "verification",
+  "collections": [
+    "solar-cycle",
+    "sun-eater",
+    "broken-earth",
+    "dune",
+    "foundation",
+    "hyperion",
+    "three-body",
+    "expanse",
+    "firefall",
+    "rifters",
+    "red-rising",
+    "dark"
+  ],
+  "counts": {
+    "kinds": {
+      "must_precede": 8,
+      "citation_role": 12,
+      "distinct_entities": 6,
+      "forbidden_merges": 23,
+      "same_entity_forms": 14,
+      "disputed_pair": 4,
+      "must_be_co_located": 24,
+      "min_gap": 2,
+      "known_cycles": 2,
+      "disputed_parentage": 1
+    },
+    "evidence": {
+      "inferred": 6,
+      "secondary": 81,
+      "disputed": 5,
+      "primary": 4
+    },
+    "force": {
+      "review": 80,
+      "assert": 16
+    },
+    "stopReferences": 7460
+  },
+  "contract": {
+    "version": 1,
+    "scope": "Collection and sheet IDs follow data/. Paths and references are zero based. See the paired brief for the adapter.",
+    "evidence": {
+      "primary": "Edition or authorial record at locator",
+      "secondary": "Atlas, commentary or register",
+      "inferred": "Interpretation, estimate or cross-witness join",
+      "disputed": "Unresolved choice or competing testimony"
+    },
+    "verdict": "Missing inputs are untested. For complete normalized observations evaluate the predicate. A review failure creates a research ticket. An assert failure blocks only the named scope.",
+    "predicate": {
+      "must_precede": "Strictly increasing local ranks in operand order. A repeated event ID has ordered subscene roles.",
+      "citation_role": "The exact fixture URL lies on a supporting host and is classified secondary.",
+      "distinct_entities": "All person keys differ.",
+      "forbidden_merges": "All keys in the specified scope differ.",
+      "same_entity_forms": "One canonical person key for the specified occurrence keys.",
+      "disputed_pair": "Global resolution state must remain open. Scoped alternatives may be retained.",
+      "must_be_co_located": "One place key at the stated resolution. If place is specified require that exact key.",
+      "min_gap": "Observed gap in unit is at least value.",
+      "known_cycles": "All required directed [from,to,kind] triples occur before equivalence grouping.",
+      "disputed_parentage": "Global resolution state must remain open. Preserve separate parent witnesses."
+    }
+  },
+  "supportingHosts": [
+    "fandom.com",
+    "wikipedia.org",
+    "westeros.org",
+    "tolkiengateway.net",
+    "theplenty.net",
+    "wikibooks.org",
+    "wiktionary.org",
+    "wikiquote.org",
+    "wikia.com",
+    "sf-encyclopedia.com"
+  ],
+  "oracles": [
+    {
+      "id": "solar-cycle.must_precede.1",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "sc-necropolis",
+        "sc-thecla-exile"
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "locator": "Shadow · opening necropolis scene / Shadow · Thecla’s cell and Palaemon’s sentence",
+      "claim": "The necropolis incident precedes the sentence of exile. The gate as a portent belongs to the narrating Severian’s interpretation.",
+      "refs": [
+        0,
+        1
+      ],
+      "control": [
+        203,
+        219
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          219,
+          203
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "solar-cycle.citation_role.1",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Shadow · opening necropolis scene / Shadow · Thecla’s cell and Palaemon’s sentence",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        2,
+        0,
+        1
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/The_Book_of_the_New_Sun",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/The_Book_of_the_New_Sun",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 0,
+      "replacementScope": "Gene Wolfe, Shadow & Claw, The Shadow of the Torturer, Macmillan excerpt"
+    },
+    {
+      "id": "solar-cycle.distinct_entities.1",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-genealogy",
+      "kind": "distinct_entities",
+      "operands": [
+        "old_boatman",
+        "dorcas"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Shadow · Lake of Birds and Citadel · old Nessus / Shadow · Lake of Birds and Citadel · Ouen’s locket",
+      "claim": "Preserve Old Boatman and Dorcas as distinct people when expanding the household.",
+      "refs": [
+        3
+      ],
+      "control": [
+        "old_boatman",
+        "dorcas"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "old_boatman",
+          "old_boatman"
+        ],
+        "expected": "fail"
+      },
+      "path": "/unions/0/partners"
+    },
+    {
+      "id": "solar-cycle.forbidden_merges.1",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "old_autarch",
+        "severian"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Claw · House Absolute and Citadel · captivity / New Sun · Thrax and the succession, then Urth · the return from Yesod",
+      "claim": "Keep the composite endpoints separately addressable. Alzabo mind-fusion",
+      "refs": [
+        3
+      ],
+      "control": [
+        "old_autarch",
+        "severian"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "old_autarch",
+          "old_autarch"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/1",
+      "edgeKind": "composite",
+      "scope": "node identity"
+    },
+    {
+      "id": "solar-cycle.forbidden_merges.2",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "thecla",
+        "severian"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Shadow · the prisoner and Claw · Vodalus’s feast / New Sun · Thrax and the succession, then Urth · the return from Yesod",
+      "claim": "Keep the composite endpoints separately addressable. Alzabo meal of Thecla",
+      "refs": [
+        3
+      ],
+      "control": [
+        "thecla",
+        "severian"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "thecla",
+          "thecla"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/2",
+      "edgeKind": "composite",
+      "scope": "node identity"
+    },
+    {
+      "id": "solar-cycle.same_entity_forms.1",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "severian_apu_punchau",
+        "severian"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Claw · Stone Town and Urth · the tomb / New Sun · Thrax and the succession, then Urth · the return from Yesod",
+      "claim": "Keep both scene identities for Apu-Punchau and Severian while linking their person records.",
+      "refs": [
+        3
+      ],
+      "control": [
+        "severian_apu_punchau",
+        "severian_apu_punchau"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "severian_apu_punchau",
+          "severian_apu_punchau#split"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/3"
+    },
+    {
+      "id": "solar-cycle.same_entity_forms.2",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "severian",
+        "severian_flood"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "New Sun · Thrax and the succession, then Urth · the return from Yesod / Urth · Valeria’s throne and the flood",
+      "claim": "Keep both scene identities for Severian and The New Sun while linking their person records.",
+      "refs": [
+        3
+      ],
+      "control": [
+        "severian",
+        "severian"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "severian",
+          "severian#split"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/4"
+    },
+    {
+      "id": "solar-cycle.forbidden_merges.3",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "maytera_rose",
+        "maytera_marble"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Lake · Rose’s room and Caldé · the confession / Lake · Rose’s room, Exodus · Hammerstone’s recognition and Return · the eye",
+      "claim": "Keep the composite endpoints separately addressable. Transplanted parts & memory",
+      "refs": [
+        3
+      ],
+      "control": [
+        "maytera_rose",
+        "maytera_marble"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "maytera_rose",
+          "maytera_rose"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/9",
+      "edgeKind": "composite",
+      "scope": "node identity"
+    },
+    {
+      "id": "solar-cycle.forbidden_merges.4",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "scylla",
+        "chenille"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Lake · Limna and Return · the grave of Cilinia / Lake · at Limna and Exodus · Tussah’s daughter",
+      "claim": "Keep the possession endpoints separately addressable. Mainframe riding",
+      "refs": [
+        3
+      ],
+      "control": [
+        "scylla",
+        "chenille"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "scylla",
+          "scylla"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/10",
+      "edgeKind": "possession",
+      "scope": "node identity"
+    },
+    {
+      "id": "solar-cycle.forbidden_merges.5",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "kypris",
+        "chenille"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Lake · Chenille after Orpine’s funeral / Lake · at Limna and Exodus · Tussah’s daughter",
+      "claim": "Keep the possession endpoints separately addressable. Mainframe riding",
+      "refs": [
+        3
+      ],
+      "control": [
+        "kypris",
+        "chenille"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "kypris",
+          "kypris"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/11",
+      "edgeKind": "possession",
+      "scope": "node identity"
+    },
+    {
+      "id": "solar-cycle.disputed_pair.1",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-genealogy",
+      "kind": "disputed_pair",
+      "operands": [
+        "kypris",
+        "hyacinth"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "locator": "Lake · Chenille after Orpine’s funeral / Nightside · Blood’s house and Exodus · release from vows",
+      "claim": "Possible possession Keep the relationship qualified.",
+      "refs": [
+        3
+      ],
+      "control": "open",
+      "counterexample": {
+        "mutation": "promote one resolution to unconditional canon",
+        "observed": "resolved",
+        "expected": "fail"
+      },
+      "path": "/edges/12",
+      "edgeKind": "possession"
+    },
+    {
+      "id": "solar-cycle.forbidden_merges.6",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "mucor",
+        "chenille"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Nightside · Blood’s villa and Lake · Crane’s explanation / Lake · at Limna and Exodus · Tussah’s daughter",
+      "claim": "Keep the possession endpoints separately addressable. Enters Chenille",
+      "refs": [
+        3
+      ],
+      "control": [
+        "mucor",
+        "chenille"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "mucor",
+          "mucor"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/13",
+      "edgeKind": "possession",
+      "scope": "node identity"
+    },
+    {
+      "id": "solar-cycle.forbidden_merges.7",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "sinew",
+        "krait"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "On Blue’s Waters · the voyage and Return · Jahlee’s confession / On Blue’s Waters · the pit and Return · Jahlee on Lizard",
+      "claim": "Keep the composite endpoints separately addressable. Influence through Jahlee’s feeding",
+      "refs": [
+        3
+      ],
+      "control": [
+        "sinew",
+        "krait"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "sinew",
+          "sinew"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/17",
+      "edgeKind": "composite",
+      "scope": "node identity"
+    },
+    {
+      "id": "solar-cycle.forbidden_merges.8",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "patera_silk",
+        "silkhorn"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Nightside · ball court and Exodus · Tussah’s succession / On Blue’s Waters · Gaon, In Green’s Jungles · Blanko and Return · Remora’s garden",
+      "claim": "Keep the composite endpoints separately addressable. Silk’s body",
+      "refs": [
+        3
+      ],
+      "control": [
+        "patera_silk",
+        "silkhorn"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "patera_silk",
+          "patera_silk"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/20",
+      "edgeKind": "composite",
+      "scope": "node identity"
+    },
+    {
+      "id": "solar-cycle.forbidden_merges.9",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "moly",
+        "maytera_marble"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Long Sun · Hammerstone remembers Moly / Lake · Rose’s room, Exodus · Hammerstone’s recognition and Return · the eye",
+      "claim": "Keep the substitution endpoints separately addressable. Name claimed by Marble",
+      "refs": [
+        3
+      ],
+      "control": [
+        "moly",
+        "maytera_marble"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "moly",
+          "moly"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/23",
+      "edgeKind": "substitution",
+      "scope": "node identity"
+    },
+    {
+      "id": "solar-cycle.forbidden_merges.10",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "scylla",
+        "oreb"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Lake · Limna and Return · the grave of Cilinia / Return · meeting Great Scylla and finding the grave",
+      "claim": "Keep the possession endpoints separately addressable. Carries a fragment",
+      "refs": [
+        3
+      ],
+      "control": [
+        "scylla",
+        "oreb"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "scylla",
+          "scylla"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/25",
+      "edgeKind": "possession",
+      "scope": "node identity"
+    },
+    {
+      "id": "solar-cycle.must_be_co_located.1",
+      "collection": "solar-cycle",
+      "sheet": "urth",
+      "kind": "must_be_co_located",
+      "operands": [
+        "new-01.json#/routes/0/stops/2",
+        "new-01.json#/routes/4/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Shadow of the Torturer · Severian · stop 3 / The Shadow of the Torturer · Thecla · stop 1",
+      "claim": "Both route references resolve to Matachin Tower at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        4
+      ],
+      "control": [
+        "Matachin Tower",
+        "Matachin Tower"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Matachin Tower",
+          "Matachin Tower#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Matachin Tower",
+      "index": "settlements",
+      "scan": {
+        "stops": 383,
+        "keys": 63,
+        "repeatedKeys": 60,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "solar-cycle.must_be_co_located.2",
+      "collection": "solar-cycle",
+      "sheet": "solar-whorl",
+      "kind": "must_be_co_located",
+      "operands": [
+        "books/long-02.json#/routes/0/stops/6",
+        "books/long-02.json#/routes/1/stops/5"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Lake of the Long Sun · Patera Silk · stop 7 / Lake of the Long Sun · Oreb · stop 6",
+      "claim": "Both route references resolve to Viron Gate at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        5
+      ],
+      "control": [
+        "Viron Gate",
+        "Viron Gate"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Viron Gate",
+          "Viron Gate#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Viron Gate",
+      "index": "settlements",
+      "scan": {
+        "stops": 275,
+        "keys": 23,
+        "repeatedKeys": 21,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "solar-cycle.must_be_co_located.3",
+      "collection": "solar-cycle",
+      "sheet": "solar-blue-green",
+      "kind": "must_be_co_located",
+      "operands": [
+        "books/short-01.json#/routes/0/stops/1",
+        "books/short-01.json#/routes/2/stops/1"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "On Blue's Waters · Horn · stop 2 / On Blue's Waters · Nettle · stop 2",
+      "claim": "Both route references resolve to New Viron at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        6
+      ],
+      "control": [
+        "New Viron",
+        "New Viron"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "New Viron",
+          "New Viron#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "New Viron",
+      "index": "settlements",
+      "scan": {
+        "stops": 146,
+        "keys": 18,
+        "repeatedKeys": 16,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "sun-eater.min_gap.1",
+      "collection": "sun-eater",
+      "sheet": "sun-eater-timeline",
+      "kind": "min_gap",
+      "operands": [
+        "hadrian-born-delos",
+        "pharaoh"
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "locator": "Empire · ch. 1 and Highmatter biography / Howling · ch. 1",
+      "claim": "From 29 September 16117 to November 16219 at least 102 calendar years have passed. Do not attach that lower bound to waking age.",
+      "refs": [
+        7,
+        8,
+        9
+      ],
+      "control": 102,
+      "counterexample": {
+        "mutation": "subtract a unit from lower bound",
+        "observed": 101,
+        "expected": "fail"
+      },
+      "value": 102,
+      "unit": "ISD year",
+      "roles": [
+        "birth",
+        "Okoyo date check"
+      ]
+    },
+    {
+      "id": "sun-eater.citation_role.1",
+      "collection": "sun-eater",
+      "sheet": "sun-eater-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Empire · ch. 1 and Highmatter biography / Howling · ch. 1",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        10,
+        7,
+        9
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Christopher_Ruocchio",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Christopher_Ruocchio",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 7,
+      "replacementScope": "Highmatter Books, Hadrian Marlowe, Willing Conscript, official lore profile"
+    },
+    {
+      "id": "sun-eater.must_be_co_located.1",
+      "collection": "sun-eater",
+      "sheet": "sun-eater",
+      "kind": "must_be_co_located",
+      "operands": [
+        "sun-02.json#/routes/0/stops/2",
+        "sun-02.json#/routes/1/stops/2"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Howling Dark · Hadrian Marlowe · stop 3 / Howling Dark · Red Company · stop 3",
+      "claim": "Both route references resolve to Vorgossos at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        11
+      ],
+      "control": [
+        "Vorgossos",
+        "Vorgossos"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Vorgossos",
+          "Vorgossos#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Vorgossos",
+      "index": "settlements",
+      "scan": {
+        "stops": 628,
+        "keys": 52,
+        "repeatedKeys": 36,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "sun-eater.must_be_co_located.2",
+      "collection": "sun-eater",
+      "sheet": "sun-eater-emesh",
+      "kind": "must_be_co_located",
+      "operands": [
+        "books/emesh-01.json#/routes/0/stops/8",
+        "books/emesh-01.json#/routes/4/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Empire of Silence · Hadrian Marlowe · stop 9 / Empire of Silence · Ulakiel Field Visit · stop 1",
+      "claim": "Both route references resolve to Borosevo Castle at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        12
+      ],
+      "control": [
+        "Borosevo Castle",
+        "Borosevo Castle"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Borosevo Castle",
+          "Borosevo Castle#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Borosevo Castle",
+      "index": "settlements",
+      "scan": {
+        "stops": 142,
+        "keys": 16,
+        "repeatedKeys": 15,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "sun-eater.must_be_co_located.3",
+      "collection": "sun-eater",
+      "sheet": "sun-eater-worlds",
+      "kind": "must_be_co_located",
+      "operands": [
+        "books/worlds-02.json#/routes/0/stops/0",
+        "books/worlds-02.json#/routes/1/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Howling Dark · Hadrian Marlowe · stop 1 / Howling Dark · Vorgossos Landing Party · stop 1",
+      "claim": "Both route references resolve to Seawall Landing at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        13
+      ],
+      "control": [
+        "Seawall Landing",
+        "Seawall Landing"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Seawall Landing",
+          "Seawall Landing#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Seawall Landing",
+      "index": "settlements",
+      "scan": {
+        "stops": 450,
+        "keys": 44,
+        "repeatedKeys": 41,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "broken-earth.disputed_pair.1",
+      "collection": "broken-earth",
+      "sheet": "broken-earth-timeline",
+      "kind": "disputed_pair",
+      "operands": [
+        "be-rifting-day",
+        "be-tirimo-tragedy"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "locator": "The Fifth Season · Prologue, Yumenes / The Fifth Season · Chapter 1, Tirimo",
+      "claim": "Keep the rift and Tirimo loss on separate witness tracks. A shared day position alone cannot certify a simultaneous instant.",
+      "refs": [
+        14,
+        15,
+        16
+      ],
+      "control": "open",
+      "counterexample": {
+        "mutation": "promote one resolution to unconditional canon",
+        "observed": "resolved",
+        "expected": "fail"
+      },
+      "issue": "simultaneity"
+    },
+    {
+      "id": "broken-earth.citation_role.1",
+      "collection": "broken-earth",
+      "sheet": "broken-earth-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "The Fifth Season · Prologue, Yumenes / The Fifth Season · Chapter 1, Tirimo",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        17,
+        14,
+        15
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/The_Broken_Earth",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/The_Broken_Earth",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 14,
+      "replacementScope": "Orbit edition pointer. N. K. Jemisin, The Fifth Season, prologue."
+    },
+    {
+      "id": "broken-earth.distinct_entities.1",
+      "collection": "broken-earth",
+      "sheet": "broken-earth-genealogy",
+      "kind": "distinct_entities",
+      "operands": [
+        "syenite",
+        "alabaster"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Fifth Season · the assignment and Meov / The Obelisk Gate · the last lessons in Castrima",
+      "claim": "Preserve Syenite and Alabaster as distinct people when expanding the household.",
+      "refs": [
+        18
+      ],
+      "control": [
+        "syenite",
+        "alabaster"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "syenite",
+          "syenite"
+        ],
+        "expected": "fail"
+      },
+      "path": "/unions/0/partners"
+    },
+    {
+      "id": "broken-earth.same_entity_forms.1",
+      "collection": "broken-earth",
+      "sheet": "broken-earth-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "damaya",
+        "syenite"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Fifth Season · chapters 2 and 17 / The Fifth Season · the assignment and Meov",
+      "claim": "Keep both scene identities for Damaya and Syenite while linking their person records.",
+      "refs": [
+        18
+      ],
+      "control": [
+        "damaya",
+        "damaya"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "damaya",
+          "damaya#split"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/0"
+    },
+    {
+      "id": "broken-earth.same_entity_forms.2",
+      "collection": "broken-earth",
+      "sheet": "broken-earth-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "syenite",
+        "essun"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Fifth Season · the assignment and Meov / The Stone Sky · the coda",
+      "claim": "Keep both scene identities for Syenite and Essun while linking their person records.",
+      "refs": [
+        18
+      ],
+      "control": [
+        "syenite",
+        "syenite"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "syenite",
+          "syenite#split"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/1"
+    },
+    {
+      "id": "broken-earth.same_entity_forms.3",
+      "collection": "broken-earth",
+      "sheet": "broken-earth-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "houwha",
+        "hoa"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Stone Sky · Syl Anagist Zero / The Stone Sky · the ancient names revealed",
+      "claim": "Keep both scene identities for Houwha and Hoa while linking their person records.",
+      "refs": [
+        18
+      ],
+      "control": [
+        "houwha",
+        "houwha"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "houwha",
+          "houwha#split"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/4"
+    },
+    {
+      "id": "broken-earth.same_entity_forms.4",
+      "collection": "broken-earth",
+      "sheet": "broken-earth-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "remwha",
+        "steel"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Stone Sky · Syl Anagist Zero / The Stone Sky · the ancient names revealed",
+      "claim": "Keep both scene identities for Remwha and Steel while linking their person records.",
+      "refs": [
+        18
+      ],
+      "control": [
+        "remwha",
+        "remwha"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "remwha",
+          "remwha#split"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/5"
+    },
+    {
+      "id": "broken-earth.same_entity_forms.5",
+      "collection": "broken-earth",
+      "sheet": "broken-earth-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "gaewha",
+        "antimony"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Stone Sky · Syl Anagist Zero / The Stone Sky · the ancient names revealed",
+      "claim": "Keep both scene identities for Gaewha and Antimony while linking their person records.",
+      "refs": [
+        18
+      ],
+      "control": [
+        "gaewha",
+        "gaewha"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "gaewha",
+          "gaewha#split"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/6"
+    },
+    {
+      "id": "broken-earth.must_be_co_located.1",
+      "collection": "broken-earth",
+      "sheet": "broken-earth",
+      "kind": "must_be_co_located",
+      "operands": [
+        "be-01.json#/routes/0/stops/2",
+        "be-01.json#/routes/4/stops/4"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Fifth Season · Tirimo Refugees · stop 3 / The Fifth Season · Essun · stop 5",
+      "claim": "Both route references resolve to Castrima at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        19
+      ],
+      "control": [
+        "Castrima",
+        "Castrima"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Castrima",
+          "Castrima#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Castrima",
+      "index": "settlements",
+      "scan": {
+        "stops": 280,
+        "keys": 43,
+        "repeatedKeys": 40,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "dune.must_precede.1",
+      "collection": "dune",
+      "sheet": "dune-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "gom-jabbar",
+        "atreides-arrakis"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Dune · Book I, Caladan / Dune · Book I, transfer of Arrakis",
+      "claim": "Paul’s test on Caladan precedes the move to Arrakis. Irulan’s effort to place his story on Arrakis changes the opening emphasis.",
+      "refs": [
+        20,
+        21
+      ],
+      "control": [
+        192,
+        206
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          206,
+          192
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "dune.citation_role.1",
+      "collection": "dune",
+      "sheet": "dune-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Dune · Book I, Caladan / Dune · Book I, transfer of Arrakis",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        22,
+        20,
+        21
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Dune_(franchise)",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Dune_(franchise)",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 20,
+      "replacementScope": "Frank Herbert, Dune, Book I, Everand excerpt"
+    },
+    {
+      "id": "dune.distinct_entities.1",
+      "collection": "dune",
+      "sheet": "dune-genealogy",
+      "kind": "distinct_entities",
+      "operands": [
+        "baron_harkonnen",
+        "bg_mother_jessica"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Dune · the Emperor’s audience / Children of Dune · Leto’s account of the breeding records",
+      "claim": "Preserve Baron Vladimir Harkonnen and Tanidia Nerus as distinct people when expanding the household.",
+      "refs": [
+        23
+      ],
+      "control": [
+        "baron_harkonnen",
+        "bg_mother_jessica"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "baron_harkonnen",
+          "baron_harkonnen"
+        ],
+        "expected": "fail"
+      },
+      "path": "/unions/0/partners"
+    },
+    {
+      "id": "dune.same_entity_forms.1",
+      "collection": "dune",
+      "sheet": "dune-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "paul_atreides",
+        "paul_atreides#/forms/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Children of Dune · the desert encounter with Leto",
+      "claim": "Resolve Usul to Paul Atreides only in the specified occurrence. Stilgar bestows this private sietch name.",
+      "refs": [
+        23
+      ],
+      "control": [
+        "paul_atreides",
+        "paul_atreides"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "paul_atreides",
+          "paul_atreides#split"
+        ],
+        "expected": "fail"
+      },
+      "form": "Usul"
+    },
+    {
+      "id": "dune.forbidden_merges.1",
+      "collection": "dune",
+      "sheet": "dune-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "baron_harkonnen",
+        "alia_atreides"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Dune · the Emperor’s audience / Children of Dune · the confrontation in the temple",
+      "claim": "Keep the possession endpoints separately addressable. The Baron's genetic ego-memory seized control of pre-born Alia during her Regency in Children of Dune.",
+      "refs": [
+        23
+      ],
+      "control": [
+        "baron_harkonnen",
+        "alia_atreides"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "baron_harkonnen",
+          "baron_harkonnen"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/4",
+      "edgeKind": "possession",
+      "scope": "node identity"
+    },
+    {
+      "id": "dune.forbidden_merges.2",
+      "collection": "dune",
+      "sheet": "dune-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "duncan_original",
+        "duncan_hayt"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Dune · the ecological testing station / Dune Messiah · the command to kill Paul",
+      "claim": "Keep the clone endpoints separately addressable. Grown from Duncan's dead cells by the Bene Tleilax and gifted to Paul.",
+      "refs": [
+        23
+      ],
+      "control": [
+        "duncan_original",
+        "duncan_hayt"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "duncan_original",
+          "duncan_original"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/10",
+      "edgeKind": "clone",
+      "scope": "node identity"
+    },
+    {
+      "id": "dune.forbidden_merges.3",
+      "collection": "dune",
+      "sheet": "dune-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "duncan_hayt",
+        "duncan_millennia"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Dune Messiah · the command to kill Paul / God Emperor of Dune · the death of one Duncan and arrival of the next",
+      "claim": "Keep the clone endpoints separately addressable. After Hayt, Leto commissions successive versions of the original Duncan.",
+      "refs": [
+        23
+      ],
+      "control": [
+        "duncan_hayt",
+        "duncan_millennia"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "duncan_hayt",
+          "duncan_hayt"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/11",
+      "edgeKind": "clone",
+      "scope": "node identity"
+    },
+    {
+      "id": "dune.forbidden_merges.4",
+      "collection": "dune",
+      "sheet": "dune-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "duncan_millennia",
+        "duncan_gammu"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "God Emperor of Dune · the death of one Duncan and arrival of the next / Heretics of Dune · Teg’s training and the encounter with Murbella",
+      "claim": "Keep the composite endpoints separately addressable. The ghola raised on Gammu gains memories from previous gholas.",
+      "refs": [
+        23
+      ],
+      "control": [
+        "duncan_millennia",
+        "duncan_gammu"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "duncan_millennia",
+          "duncan_millennia"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/13",
+      "edgeKind": "composite",
+      "scope": "node identity"
+    },
+    {
+      "id": "dune.forbidden_merges.5",
+      "collection": "dune",
+      "sheet": "dune-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "miles_teg",
+        "miles_teg_ghola"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Heretics of Dune · the T-probe and the battle for Rakis / Chapterhouse: Dune · Sheeana’s intervention and the campaign at Junction",
+      "claim": "Keep the clone endpoints separately addressable. Regrown by the Bene Gesserit on Chapterhouse and awakened by Sheeana.",
+      "refs": [
+        23
+      ],
+      "control": [
+        "miles_teg",
+        "miles_teg_ghola"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "miles_teg",
+          "miles_teg"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/18",
+      "edgeKind": "clone",
+      "scope": "node identity"
+    },
+    {
+      "id": "dune.disputed_pair.1",
+      "collection": "dune",
+      "sheet": "dune-genealogy",
+      "kind": "disputed_pair",
+      "operands": [
+        "bg_mother_jessica",
+        "mohiam"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "locator": "Children of Dune · Leto’s account of the breeding records / Dune · Paul’s test on Caladan",
+      "claim": "The later prequels identify Nerus with Mohiam. The six original novels do not establish that alias. Keep the relationship qualified.",
+      "refs": [
+        23
+      ],
+      "control": "open",
+      "counterexample": {
+        "mutation": "promote one resolution to unconditional canon",
+        "observed": "resolved",
+        "expected": "fail"
+      },
+      "path": "/edges/32",
+      "edgeKind": "identity"
+    },
+    {
+      "id": "dune.must_be_co_located.1",
+      "collection": "dune",
+      "sheet": "dune-arrakis",
+      "kind": "must_be_co_located",
+      "operands": [
+        "books/dune-01.json#/routes/0/stops/0",
+        "books/dune-01.json#/routes/1/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Dune · Paul Atreides · stop 1 / Dune · Flight into the Desert · stop 1",
+      "claim": "Both route references resolve to Arrakeen at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        24
+      ],
+      "control": [
+        "Arrakeen",
+        "Arrakeen"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Arrakeen",
+          "Arrakeen#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Arrakeen",
+      "index": "settlements",
+      "scan": {
+        "stops": 232,
+        "keys": 26,
+        "repeatedKeys": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "dune.must_be_co_located.2",
+      "collection": "dune",
+      "sheet": "dune-imperium",
+      "kind": "must_be_co_located",
+      "operands": [
+        "books/imperium-01.json#/routes/0/stops/1",
+        "books/imperium-01.json#/routes/1/stops/1"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Dune · House Atreides Migration · stop 2 / Dune · Imperial Court Expedition · stop 2",
+      "claim": "Both route references resolve to Arrakis (Rakis) at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        25
+      ],
+      "control": [
+        "Arrakis (Rakis)",
+        "Arrakis (Rakis)"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Arrakis (Rakis)",
+          "Arrakis (Rakis)#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Arrakis (Rakis)",
+      "index": "settlements",
+      "scan": {
+        "stops": 177,
+        "keys": 14,
+        "repeatedKeys": 13,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "foundation.must_precede.1",
+      "collection": "foundation",
+      "sheet": "foundation-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "seldon-trial",
+        "seldon-death"
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "locator": "Foundation · Part I, The Psychohistorians / Forward the Foundation · Epilogue and the Encyclopedia entry opening Foundation",
+      "claim": "Seldon appears at trial before his recorded death. The Encyclopedia’s dual year labels cannot justify a fixed offset across his life.",
+      "refs": [
+        26,
+        27
+      ],
+      "control": [
+        294,
+        298
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          298,
+          294
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "foundation.citation_role.1",
+      "collection": "foundation",
+      "sheet": "foundation-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Foundation · Part I, The Psychohistorians / Forward the Foundation · Epilogue and the Encyclopedia entry opening Foundation",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        28,
+        26,
+        27
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Foundation_series",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Foundation_series",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 26,
+      "replacementScope": "Isaac Asimov, Foundation, ISBN 9780553803716, licensed excerpt via AbeBooks"
+    },
+    {
+      "id": "foundation.must_be_co_located.1",
+      "collection": "foundation",
+      "sheet": "foundation",
+      "kind": "must_be_co_located",
+      "operands": [
+        "books/01-prelude-to-foundation.json#/routes/0/stops/1",
+        "books/01-prelude-to-foundation.json#/routes/1/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Prelude to Foundation · Hari Seldon · stop 2 / Prelude to Foundation · Dors Venabili · stop 1",
+      "claim": "Both route references resolve to Trantor at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        29
+      ],
+      "control": [
+        "Trantor",
+        "Trantor"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Trantor",
+          "Trantor#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Trantor",
+      "index": "settlements",
+      "scan": {
+        "stops": 223,
+        "keys": 30,
+        "repeatedKeys": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "foundation.must_be_co_located.2",
+      "collection": "foundation",
+      "sheet": "foundation-trantor",
+      "kind": "must_be_co_located",
+      "operands": [
+        "books/01-prelude-to-foundation.json#/routes/0/stops/0",
+        "books/02-forward-the-foundation.json#/routes/2/stops/4"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Prelude to Foundation · Hari Seldon · stop 1 / Forward the Foundation · Raych Seldon · stop 5",
+      "claim": "Both route references resolve to Imperial Spaceport at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        30,
+        31
+      ],
+      "control": [
+        "Imperial Spaceport",
+        "Imperial Spaceport"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Imperial Spaceport",
+          "Imperial Spaceport#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Imperial Spaceport",
+      "index": "settlements",
+      "scan": {
+        "stops": 175,
+        "keys": 17,
+        "repeatedKeys": 16,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "hyperion.must_precede.1",
+      "collection": "hyperion",
+      "sheet": "hyperion-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "rachel-merlin-sickness",
+        "severn-dreams"
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "locator": "Hyperion · The Scholar’s Tale / The Fall of Hyperion · Gladstone’s appointment of Severn",
+      "claim": "Rachel’s original visit to the Sphinx predates Severn’s reports of her regression. Sol’s recollection and the child’s apparent age use different clocks.",
+      "refs": [
+        32,
+        33
+      ],
+      "control": [
+        163,
+        216
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          216,
+          163
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "hyperion.citation_role.1",
+      "collection": "hyperion",
+      "sheet": "hyperion-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Hyperion · The Scholar’s Tale / The Fall of Hyperion · Gladstone’s appointment of Severn",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        34,
+        32,
+        33
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Hyperion_Cantos",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Hyperion_Cantos",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 32,
+      "replacementScope": "Dan Simmons, The Fall of Hyperion, opening scenes, Everand excerpt"
+    },
+    {
+      "id": "hyperion.distinct_entities.1",
+      "collection": "hyperion",
+      "sheet": "hyperion-genealogy",
+      "kind": "distinct_entities",
+      "operands": [
+        "sol_weintraub",
+        "sarai_weintraub"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Hyperion · The Scholar’s Tale",
+      "claim": "Preserve Sol Weintraub and Sarai Weintraub as distinct people when expanding the household.",
+      "refs": [
+        35
+      ],
+      "control": [
+        "sol_weintraub",
+        "sarai_weintraub"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "sol_weintraub",
+          "sol_weintraub"
+        ],
+        "expected": "fail"
+      },
+      "path": "/unions/0/partners"
+    },
+    {
+      "id": "hyperion.same_entity_forms.1",
+      "collection": "hyperion",
+      "sheet": "hyperion-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "rachel_merlin",
+        "rachel_weintraub"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Hyperion · The Scholar’s Tale / The Fall of Hyperion · the two Rachels",
+      "claim": "Keep both scene identities for Rachel Weintraub and Rachel / Moneta while linking their person records.",
+      "refs": [
+        35
+      ],
+      "control": [
+        "rachel_merlin",
+        "rachel_merlin"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "rachel_merlin",
+          "rachel_merlin#split"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/0"
+    },
+    {
+      "id": "hyperion.forbidden_merges.1",
+      "collection": "hyperion",
+      "sheet": "hyperion-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "johnny_cybrid",
+        "joseph_severn"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Hyperion · The Detective’s Tale / The Fall of Hyperion · the dreams reported to Gladstone",
+      "claim": "Keep the composite endpoints separately addressable. Two distinct cybrids draw on versions of a reconstructed persona.",
+      "refs": [
+        35
+      ],
+      "control": [
+        "johnny_cybrid",
+        "joseph_severn"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "johnny_cybrid",
+          "johnny_cybrid"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/7",
+      "edgeKind": "composite",
+      "scope": "node identity"
+    },
+    {
+      "id": "hyperion.forbidden_merges.2",
+      "collection": "hyperion",
+      "sheet": "hyperion-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "paul_dure",
+        "lenar_hoyt"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Hyperion · The Priest’s Tale and Duré’s journal / Hyperion · The Priest’s Tale",
+      "claim": "Keep the composite endpoints separately addressable. The Bikura give Hoyt a second cruciform, the one that belonged to Duré.",
+      "refs": [
+        35
+      ],
+      "control": [
+        "paul_dure",
+        "lenar_hoyt"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "paul_dure",
+          "paul_dure"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/9",
+      "edgeKind": "composite",
+      "scope": "node identity"
+    },
+    {
+      "id": "hyperion.forbidden_merges.3",
+      "collection": "hyperion",
+      "sheet": "hyperion-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "lenar_hoyt",
+        "paul_dure"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Hyperion · The Priest’s Tale / Hyperion · The Priest’s Tale and Duré’s journal",
+      "claim": "Keep the composite endpoints separately addressable. After Hoyt dies near the Tombs, Duré returns in his body and becomes Pope Teilhard I.",
+      "refs": [
+        35
+      ],
+      "control": [
+        "lenar_hoyt",
+        "paul_dure"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "lenar_hoyt",
+          "lenar_hoyt"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/10",
+      "edgeKind": "composite",
+      "scope": "node identity"
+    },
+    {
+      "id": "hyperion.same_entity_forms.2",
+      "collection": "hyperion",
+      "sheet": "hyperion-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "lenar_hoyt",
+        "pope_julius_xiv"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Hyperion · The Priest’s Tale / The Rise of Endymion · the conclave",
+      "claim": "Keep both scene identities for Father Lenar Hoyt and Pope Julius XIV while linking their person records.",
+      "refs": [
+        35
+      ],
+      "control": [
+        "lenar_hoyt",
+        "lenar_hoyt"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "lenar_hoyt",
+          "lenar_hoyt#split"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/11"
+    },
+    {
+      "id": "hyperion.forbidden_merges.4",
+      "collection": "hyperion",
+      "sheet": "hyperion-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "paul_dure",
+        "pope_julius_xiv"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Hyperion · The Priest’s Tale and Duré’s journal / The Rise of Endymion · the conclave",
+      "claim": "Keep the composite endpoints separately addressable. The two cruciforms cause Duré and Hoyt to return in turn. The conspirators repeatedly kill Duré to restore Hoyt to the papacy.",
+      "refs": [
+        35
+      ],
+      "control": [
+        "paul_dure",
+        "pope_julius_xiv"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "paul_dure",
+          "paul_dure"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/12",
+      "edgeKind": "composite",
+      "scope": "node identity"
+    },
+    {
+      "id": "hyperion.known_cycles.1",
+      "collection": "hyperion",
+      "sheet": "hyperion-genealogy",
+      "kind": "known_cycles",
+      "operands": [
+        "rachel_merlin",
+        "rachel_weintraub",
+        "rachel_merlin"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Hyperion · The Scholar’s Tale / The Fall of Hyperion · the two Rachels",
+      "claim": "Preserve both Rachel’s continuity forward and Moneta’s return. Test the directed walk before grouping forms.",
+      "refs": [
+        35
+      ],
+      "control": [
+        [
+          "rachel_merlin",
+          "rachel_weintraub",
+          "identity"
+        ],
+        [
+          "rachel_weintraub",
+          "rachel_merlin",
+          "time-loop"
+        ]
+      ],
+      "counterexample": {
+        "mutation": "remove return edge",
+        "observed": [
+          [
+            "rachel_merlin",
+            "rachel_weintraub",
+            "identity"
+          ]
+        ],
+        "expected": "fail"
+      },
+      "required": [
+        [
+          "rachel_merlin",
+          "rachel_weintraub",
+          "identity"
+        ],
+        [
+          "rachel_weintraub",
+          "rachel_merlin",
+          "time-loop"
+        ]
+      ]
+    },
+    {
+      "id": "hyperion.must_be_co_located.1",
+      "collection": "hyperion",
+      "sheet": "hyperion-web",
+      "kind": "must_be_co_located",
+      "operands": [
+        "books/web-01.json#/routes/0/stops/1",
+        "books/web-01.json#/routes/1/stops/2"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Hyperion · The Shrike Pilgrims · stop 2 / Hyperion · Yggdrasil Treeship Voyage · stop 3",
+      "claim": "Both route references resolve to Hyperion at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        36
+      ],
+      "control": [
+        "Hyperion",
+        "Hyperion"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Hyperion",
+          "Hyperion#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Hyperion",
+      "index": "settlements",
+      "scan": {
+        "stops": 343,
+        "keys": 32,
+        "repeatedKeys": 25,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "hyperion.must_be_co_located.2",
+      "collection": "hyperion",
+      "sheet": "hyperion",
+      "kind": "must_be_co_located",
+      "operands": [
+        "books/hyp-01.json#/routes/0/stops/7",
+        "books/hyp-01.json#/routes/2/stops/7"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Hyperion · The Shrike Pilgrims · stop 8 / Hyperion · The Consul · stop 8",
+      "claim": "Both route references resolve to Valley of the Time Tombs at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        37
+      ],
+      "control": [
+        "Valley of the Time Tombs",
+        "Valley of the Time Tombs"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Valley of the Time Tombs",
+          "Valley of the Time Tombs#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Valley of the Time Tombs",
+      "index": "settlements",
+      "scan": {
+        "stops": 314,
+        "keys": 24,
+        "repeatedKeys": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "three-body.must_precede.1",
+      "collection": "three-body",
+      "sheet": "three-body-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "4d-ring-gravity-broadcast",
+        "galactic-humans-founded"
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "locator": "Death's End · Part II, The Final Ten Minutes, Gravity and Blue Space / Death's End · Table of Eras",
+      "claim": "The transmission by Gravity precedes the crew’s Galaxy Era. Preserve Earth’s independent reception history.",
+      "refs": [
+        38,
+        39
+      ],
+      "control": [
+        295,
+        402
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          402,
+          295
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "three-body.citation_role.1",
+      "collection": "three-body",
+      "sheet": "three-body-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Death's End · Part II, The Final Ten Minutes, Gravity and Blue Space / Death's End · Table of Eras",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        40,
+        38,
+        39
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Remembrance_of_Earth%27s_Past",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Remembrance_of_Earth%27s_Past",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 38,
+      "replacementScope": "Cixin Liu, Death’s End, trans. Ken Liu, Tor 2016, Table of Eras, Macmillan preview"
+    },
+    {
+      "id": "three-body.must_be_co_located.1",
+      "collection": "three-body",
+      "sheet": "three-body-sol",
+      "kind": "must_be_co_located",
+      "operands": [
+        "tb-01.json#/routes/0/stops/0",
+        "tb-01.json#/routes/2/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Three-Body Problem · Red Coast Base Personnel · stop 1 / The Three-Body Problem · Operation Guzheng Strike Team · stop 1",
+      "claim": "Both route references resolve to Beijing at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        41
+      ],
+      "control": [
+        "Beijing",
+        "Beijing"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Beijing",
+          "Beijing#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Beijing",
+      "index": "settlements",
+      "scan": {
+        "stops": 197,
+        "keys": 32,
+        "repeatedKeys": 28,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "three-body.must_be_co_located.2",
+      "collection": "three-body",
+      "sheet": "three-body-galaxy",
+      "kind": "must_be_co_located",
+      "operands": [
+        "gal-01.json#/routes/0/stops/0",
+        "gal-01.json#/routes/1/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Three-Body Problem · Red Coast Signal · stop 1 / The Three-Body Problem · Ye Wenjie · stop 1",
+      "claim": "Both route references resolve to Sol at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        42
+      ],
+      "control": [
+        "Sol",
+        "Sol"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Sol",
+          "Sol#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Sol",
+      "index": "settlements",
+      "scan": {
+        "stops": 111,
+        "keys": 19,
+        "repeatedKeys": 18,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "expanse.min_gap.1",
+      "collection": "expanse",
+      "sheet": "expanse-timeline",
+      "kind": "min_gap",
+      "operands": [
+        "julie-scorpuli",
+        "julie-scorpuli"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Leviathan Wakes · Prologue, Julie",
+      "claim": "The prologue reopens eight days after capture. Measure capture to the framing present, separate from the duration of Julie’s silence.",
+      "refs": [
+        43,
+        44
+      ],
+      "control": 8,
+      "counterexample": {
+        "mutation": "subtract a unit from lower bound",
+        "observed": 7,
+        "expected": "fail"
+      },
+      "value": 8,
+      "unit": "day",
+      "roles": [
+        "Scopuli captured",
+        "framing present"
+      ]
+    },
+    {
+      "id": "expanse.citation_role.1",
+      "collection": "expanse",
+      "sheet": "expanse-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Leviathan Wakes · Prologue, Julie",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        45,
+        43,
+        44
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/The_Expanse_(novel_series)",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/The_Expanse_(novel_series)",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 43,
+      "replacementScope": "James S. A. Corey, Leviathan Wakes, Prologue, excerpt via Worlds Without End"
+    },
+    {
+      "id": "expanse.must_be_co_located.1",
+      "collection": "expanse",
+      "sheet": "expanse",
+      "kind": "must_be_co_located",
+      "operands": [
+        "exp-02.json#/routes/19/stops/2",
+        "exp-03.json#/routes/0/stops/3"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Caliban's War · The Investigator (Proto-Miller) · stop 3 / Abaddon's Gate · Rocinante Crew · stop 4",
+      "claim": "Both route references resolve to Sol Ring Gate at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        46,
+        47
+      ],
+      "control": [
+        "Sol Ring Gate",
+        "Sol Ring Gate"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Sol Ring Gate",
+          "Sol Ring Gate#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Sol Ring Gate",
+      "index": "settlements",
+      "scan": {
+        "stops": 705,
+        "keys": 38,
+        "repeatedKeys": 35,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "expanse.must_be_co_located.2",
+      "collection": "expanse",
+      "sheet": "expanse-rings",
+      "kind": "must_be_co_located",
+      "operands": [
+        "rings-03.json#/routes/0/stops/0",
+        "rings-03.json#/routes/1/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Abaddon's Gate · Rocinante Crew · stop 1 / Abaddon's Gate · Behemoth Command · stop 1",
+      "claim": "Both route references resolve to Sol System at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        48
+      ],
+      "control": [
+        "Sol System",
+        "Sol System"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Sol System",
+          "Sol System#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Sol System",
+      "index": "settlements",
+      "scan": {
+        "stops": 649,
+        "keys": 28,
+        "repeatedKeys": 25,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "firefall.must_precede.1",
+      "collection": "firefall",
+      "sheet": "firefall-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "burns-caulfield-reroute",
+        "wake"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Blindsight · briefing, pp. 29–30 / Blindsight · awakening, pp. 12–14",
+      "claim": "The course changes during suspended travel. Siri learns why after waking, so a later briefing supplies the earlier event.",
+      "refs": [
+        49,
+        50,
+        51
+      ],
+      "control": [
+        132,
+        141
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          141,
+          132
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "firefall.citation_role.1",
+      "collection": "firefall",
+      "sheet": "firefall-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Blindsight · briefing, pp. 29–30 / Blindsight · awakening, pp. 12–14",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        52,
+        49,
+        51
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Blindsight_(Watts_novel)",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Blindsight_(Watts_novel)",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 49,
+      "replacementScope": "Peter Watts, Blindsight, Feedbooks PDF, p. 12, Nebraska Library Commission copy"
+    },
+    {
+      "id": "firefall.must_be_co_located.1",
+      "collection": "firefall",
+      "sheet": "firefall",
+      "kind": "must_be_co_located",
+      "operands": [
+        "ff-01.json#/routes/0/stops/0",
+        "ff-01.json#/routes/1/stops/12"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Blindsight · Theseus Crew · stop 1 / Blindsight · Siri Keeton · stop 13",
+      "claim": "Both route references resolve to Earth at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        53
+      ],
+      "control": [
+        "Earth",
+        "Earth"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Earth",
+          "Earth#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Earth",
+      "index": "settlements",
+      "scan": {
+        "stops": 186,
+        "keys": 24,
+        "repeatedKeys": 21,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "rifters.must_precede.1",
+      "collection": "rifters",
+      "sheet": "rifters-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "cascadia-tsunami-ascent",
+        "quarantined-continent"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Maelstrom · Mermaid, pp. 14–15 / β-Max · ’lawbreaker, pp. 10–12",
+      "claim": "Desjardins looks back from the continental frame to Clarke’s earlier ascent. The five-year recollection has year precision only.",
+      "refs": [
+        54,
+        55
+      ],
+      "control": [
+        111,
+        205
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          205,
+          111
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "rifters.citation_role.1",
+      "collection": "rifters",
+      "sheet": "rifters-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Maelstrom · Mermaid, pp. 14–15 / β-Max · ’lawbreaker, pp. 10–12",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        56,
+        54,
+        55
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Starfish_(novel)",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Starfish_(novel)",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 54,
+      "replacementScope": "Peter Watts, βehemoth, Feedbooks PDF p. 11"
+    },
+    {
+      "id": "rifters.must_be_co_located.1",
+      "collection": "rifters",
+      "sheet": "rifters-abyss",
+      "kind": "must_be_co_located",
+      "operands": [
+        "abyss-01.json#/routes/0/stops/0",
+        "abyss-01.json#/routes/1/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Starfish · Beebe Station Crew · stop 1 / Starfish · Main Street dive · stop 1",
+      "claim": "Both route references resolve to Beebe lounge at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        57
+      ],
+      "control": [
+        "Beebe lounge",
+        "Beebe lounge"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Beebe lounge",
+          "Beebe lounge#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Beebe lounge",
+      "index": "settlements",
+      "scan": {
+        "stops": 56,
+        "keys": 14,
+        "repeatedKeys": 11,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "rifters.must_be_co_located.2",
+      "collection": "rifters",
+      "sheet": "rifters",
+      "kind": "must_be_co_located",
+      "operands": [
+        "rif-01.json#/routes/1/stops/0",
+        "rif-01.json#/routes/3/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Starfish · Ken Lubin · stop 1 / Starfish · Achilles Desjardins · stop 1",
+      "claim": "Both route references resolve to San Francisco at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        58
+      ],
+      "control": [
+        "San Francisco",
+        "San Francisco"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "San Francisco",
+          "San Francisco#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "San Francisco",
+      "index": "settlements",
+      "scan": {
+        "stops": 171,
+        "keys": 28,
+        "repeatedKeys": 26,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "red-rising.must_precede.1",
+      "collection": "red-rising",
+      "sheet": "red-rising-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "laurel",
+        "mercury-iron-rain"
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "locator": "Red Rising · Chapter 3 · The Laurel / Iron Gold · The Fall of Mercury",
+      "claim": "The Laurel dispute precedes Darrow’s Mercury campaign. An older narrator leaves room for intervening time off page.",
+      "refs": [
+        59,
+        60,
+        61
+      ],
+      "control": [
+        104,
+        286
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          286,
+          104
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "red-rising.citation_role.1",
+      "collection": "red-rising",
+      "sheet": "red-rising-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Red Rising · Chapter 3 · The Laurel / Iron Gold · The Fall of Mercury",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        62,
+        59,
+        61
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Red_Rising",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Red_Rising",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 59,
+      "replacementScope": "Pierce Brown, Red Rising 1, Everand excerpt"
+    },
+    {
+      "id": "red-rising.distinct_entities.1",
+      "collection": "red-rising",
+      "sheet": "red-rising-genealogy",
+      "kind": "distinct_entities",
+      "operands": [
+        "dale_lykos",
+        "deanna_lykos"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Red Rising · ch. 4, Darrow recalls the hanging / Golden Son · return to Lykos and Morning Star · family reunion",
+      "claim": "Preserve Dale O'Lykos and Deanna O'Lykos as distinct people when expanding the household.",
+      "refs": [
+        63
+      ],
+      "control": [
+        "dale_lykos",
+        "deanna_lykos"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "dale_lykos",
+          "dale_lykos"
+        ],
+        "expected": "fail"
+      },
+      "path": "/unions/0/partners"
+    },
+    {
+      "id": "red-rising.same_entity_forms.1",
+      "collection": "red-rising",
+      "sheet": "red-rising-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "darrow",
+        "darrow#/forms/1"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Red Rising · chs. 9–14, Morning Star · Phobos and Iron Gold · the prison on Earth",
+      "claim": "Resolve Darrow au Andromedus to Darrow of Lykos only in the specified occurrence. Mickey changes his body so he can enter the Institute as a Gold. The Sons supply the family history.",
+      "refs": [
+        63
+      ],
+      "control": [
+        "darrow",
+        "darrow"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "darrow",
+          "darrow#split"
+        ],
+        "expected": "fail"
+      },
+      "form": "Darrow au Andromedus"
+    },
+    {
+      "id": "red-rising.forbidden_merges.1",
+      "collection": "red-rising",
+      "sheet": "red-rising-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "adrius_augustus",
+        "abomination"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Red Rising · ch. 41, Golden Son · ch. 51 and Morning Star · execution on Luna / Dark Age · chs. 55–57, Virginia and the puzzles",
+      "claim": "Keep the clone endpoints separately addressable. Lilath followed instructions left by Adrius to create a clone.",
+      "refs": [
+        63
+      ],
+      "control": [
+        "adrius_augustus",
+        "abomination"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "adrius_augustus",
+          "adrius_augustus"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/4",
+      "edgeKind": "clone",
+      "scope": "node identity"
+    },
+    {
+      "id": "red-rising.disputed_parentage.1",
+      "collection": "red-rising",
+      "sheet": "red-rising-genealogy",
+      "kind": "disputed_parentage",
+      "operands": [
+        "volsung_fa",
+        "sefi_quiet"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "locator": "Dark Age · ch. 76 and Light Bringer · chs. 47 and 76 / Morning Star · ch. 34 and Dark Age · ch. 76",
+      "claim": "Fá claims Sefi as his daughter. Sefi’s recollection of hunting alongside her brother and father sits uneasily with Ragnar’s account. Keep the relationship qualified.",
+      "refs": [
+        63
+      ],
+      "control": "open",
+      "counterexample": {
+        "mutation": "promote one resolution to unconditional canon",
+        "observed": "resolved",
+        "expected": "fail"
+      },
+      "path": "/edges/22",
+      "edgeKind": "parent"
+    },
+    {
+      "id": "red-rising.must_be_co_located.1",
+      "collection": "red-rising",
+      "sheet": "red-rising",
+      "kind": "must_be_co_located",
+      "operands": [
+        "rr-01.json#/routes/0/stops/2",
+        "rr-01.json#/routes/1/stops/2"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Red Rising · Darrow of Lykos · stop 3 / Red Rising · Darrow's Carving & Insertion · stop 3",
+      "claim": "Both route references resolve to Agea at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        64
+      ],
+      "control": [
+        "Agea",
+        "Agea"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Agea",
+          "Agea#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Agea",
+      "index": "settlements",
+      "scan": {
+        "stops": 869,
+        "keys": 56,
+        "repeatedKeys": 51,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "red-rising.must_be_co_located.2",
+      "collection": "red-rising",
+      "sheet": "red-rising-mars",
+      "kind": "must_be_co_located",
+      "operands": [
+        "books/mars-01.json#/routes/14/stops/1",
+        "books/mars-02.json#/routes/0/stops/3"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Red Rising · Quicksilver · stop 2 / Golden Son · Darrow of Lykos · stop 4",
+      "claim": "Both route references resolve to Phobos at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        65,
+        66
+      ],
+      "control": [
+        "Phobos",
+        "Phobos"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Phobos",
+          "Phobos#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Phobos",
+      "index": "estimates",
+      "scan": {
+        "stops": 416,
+        "keys": 24,
+        "repeatedKeys": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "red-rising.must_be_co_located.3",
+      "collection": "red-rising",
+      "sheet": "red-rising-mercury",
+      "kind": "must_be_co_located",
+      "operands": [
+        "books/mercury-04.json#/routes/0/stops/0",
+        "books/mercury-04.json#/routes/1/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Iron Gold · Darrow of Lykos · stop 1 / Iron Gold · Howler Vanguard · stop 1",
+      "claim": "Both route references resolve to Caliban Orbital Approach at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        67
+      ],
+      "control": [
+        "Caliban Orbital Approach",
+        "Caliban Orbital Approach"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Caliban Orbital Approach",
+          "Caliban Orbital Approach#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Caliban Orbital Approach",
+      "index": "estimates",
+      "scan": {
+        "stops": 216,
+        "keys": 14,
+        "repeatedKeys": 14,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "dark.disputed_pair.1",
+      "collection": "dark",
+      "sheet": "dark-timeline",
+      "kind": "disputed_pair",
+      "operands": [
+        "dk-o1971-crash",
+        "dk-o1971-rescue"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "locator": "S3E7–8 · Tannhaus family argument / S3E8 · rainy road",
+      "claim": "The crash and the averted crash occupy incompatible outcomes of the origin-world road scene. Never force them into a single journey.",
+      "refs": [
+        68,
+        69
+      ],
+      "control": "open",
+      "counterexample": {
+        "mutation": "promote one resolution to unconditional canon",
+        "observed": "resolved",
+        "expected": "fail"
+      },
+      "issue": "exclusive branches"
+    },
+    {
+      "id": "dark.citation_role.1",
+      "collection": "dark",
+      "sheet": "dark-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/1"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "S3E7–8 · Tannhaus family argument / S3E8 · rainy road",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        70,
+        68,
+        69
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Dark_(TV_series)",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Dark_(TV_series)",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 68,
+      "replacementScope": "Dark, S3E7–8. Netflix series edition. Subscription may be required."
+    },
+    {
+      "id": "dark.distinct_entities.1",
+      "collection": "dark",
+      "sheet": "dark-genealogy",
+      "kind": "distinct_entities",
+      "operands": [
+        "anatol",
+        "greta"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Netflix genealogy · Helge’s parents / Season 1 · Greta confides in Noah",
+      "claim": "Preserve Anatol Veliev and Greta Doppler as distinct people when expanding the household.",
+      "refs": [
+        71
+      ],
+      "control": [
+        "anatol",
+        "greta"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "anatol",
+          "anatol"
+        ],
+        "expected": "fail"
+      },
+      "path": "/unions/0/partners"
+    },
+    {
+      "id": "dark.same_entity_forms.1",
+      "collection": "dark",
+      "sheet": "dark-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "mikkel",
+        "michael"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "S1E1–3 and S2E6 · the caves / S1E5 and S2E6 · letter and anniversary",
+      "claim": "Keep both scene identities for Mikkel Nielsen and Michael Kahnwald while linking their person records.",
+      "refs": [
+        71
+      ],
+      "control": [
+        "mikkel",
+        "mikkel"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "mikkel",
+          "mikkel#split"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/12"
+    },
+    {
+      "id": "dark.same_entity_forms.2",
+      "collection": "dark",
+      "sheet": "dark-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "jonas",
+        "adam"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "S1E10, S2E4 and S3E6–8 · identity revelations and branches / S2E4 and S3E8 · scarred traveler and Claudia",
+      "claim": "Keep both scene identities for Jonas Kahnwald and Adam (Old Jonas) while linking their person records.",
+      "refs": [
+        71
+      ],
+      "control": [
+        "jonas",
+        "jonas"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "jonas",
+          "jonas#split"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/13"
+    },
+    {
+      "id": "dark.forbidden_merges.1",
+      "collection": "dark",
+      "sheet": "dark-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "martha",
+        "alt-martha"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "S2E8 · the Kahnwald house / S3E1 and S3E6–8 · the sphere and the fork",
+      "claim": "Keep the world-split endpoints separately addressable. Mirror World",
+      "refs": [
+        71
+      ],
+      "control": [
+        "martha",
+        "alt-martha"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "martha",
+          "martha"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/14",
+      "edgeKind": "world-split",
+      "scope": "node identity"
+    },
+    {
+      "id": "dark.same_entity_forms.3",
+      "collection": "dark",
+      "sheet": "dark-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "alt-martha",
+        "eva"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "S3E1 and S3E6–8 · the sphere and the fork / S3E6–8 · the floor diagram and the shooting",
+      "claim": "Keep both scene identities for Alt-Martha Nielsen and Eva (Old Alt-Martha) while linking their person records.",
+      "refs": [
+        71
+      ],
+      "control": [
+        "alt-martha",
+        "alt-martha"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "alt-martha",
+          "alt-martha#split"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/16"
+    },
+    {
+      "id": "dark.forbidden_merges.2",
+      "collection": "dark",
+      "sheet": "dark-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "claudia",
+        "alt-claudia"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "S2E7 and S3E7–8 · Egon, her counterpart and Adam / S3E7 · the two Claudias",
+      "claim": "Keep the world-split endpoints separately addressable. World B double",
+      "refs": [
+        71
+      ],
+      "control": [
+        "claudia",
+        "alt-claudia"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "claudia",
+          "claudia"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/17",
+      "edgeKind": "world-split",
+      "scope": "node identity"
+    },
+    {
+      "id": "dark.forbidden_merges.3",
+      "collection": "dark",
+      "sheet": "dark-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "hg-clockmaker",
+        "hg-tannhaus"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "S1E10 and S3E7 · device and infant / S3E7–8 · bunker experiment and the bridge",
+      "claim": "Keep the world-split endpoints separately addressable. Counterparts",
+      "refs": [
+        71
+      ],
+      "control": [
+        "hg-clockmaker",
+        "hg-tannhaus"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "hg-clockmaker",
+          "hg-clockmaker"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/27",
+      "edgeKind": "world-split",
+      "scope": "node identity"
+    },
+    {
+      "id": "dark.known_cycles.1",
+      "collection": "dark",
+      "sheet": "dark-genealogy",
+      "kind": "known_cycles",
+      "operands": [
+        "charlotte",
+        "elisabeth",
+        "charlotte"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "S2E8 and S3E7 · the bunker and stolen infant / S2E8 and S3E7 · bunker window and abduction",
+      "claim": "Charlotte and Elisabeth are each the other’s mother. Preserve both bootstrap arcs and both household links.",
+      "refs": [
+        71
+      ],
+      "control": [
+        [
+          "charlotte",
+          "elisabeth",
+          "bootstrap"
+        ],
+        [
+          "elisabeth",
+          "charlotte",
+          "bootstrap"
+        ]
+      ],
+      "counterexample": {
+        "mutation": "remove return edge",
+        "observed": [
+          [
+            "charlotte",
+            "elisabeth",
+            "bootstrap"
+          ]
+        ],
+        "expected": "fail"
+      },
+      "required": [
+        [
+          "charlotte",
+          "elisabeth",
+          "bootstrap"
+        ],
+        [
+          "elisabeth",
+          "charlotte",
+          "bootstrap"
+        ]
+      ]
+    },
+    {
+      "id": "dark.must_be_co_located.1",
+      "collection": "dark",
+      "sheet": "dark-winden",
+      "kind": "must_be_co_located",
+      "operands": [
+        "season-1.json#/routes/0/stops/2",
+        "season-1.json#/routes/1/stops/2"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Season 1 (Nov 2019 · 1986 · 1953) · Jonas Kahnwald · stop 3 / Season 1 (Nov 2019 · 1986 · 1953) · Mikkel Nielsen · stop 3",
+      "claim": "Both route references resolve to Winden Caves at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        72
+      ],
+      "control": [
+        "Winden Caves",
+        "Winden Caves"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Winden Caves",
+          "Winden Caves#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Winden Caves",
+      "index": "settlements",
+      "scan": {
+        "stops": 116,
+        "keys": 24,
+        "repeatedKeys": 21,
+        "unresolved": 0
+      }
+    }
+  ],
+  "citations": [
+    {
+      "url": "https://us.macmillan.com/books/9781250827043/shadowclaw/",
+      "type": "primary",
+      "label": "Gene Wolfe, Shadow & Claw, The Shadow of the Torturer, Macmillan excerpt"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/solar-cycle-timeline/geography.json",
+      "type": "secondary",
+      "label": "solar-cycle-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/The_Book_of_the_New_Sun",
+      "type": "secondary",
+      "label": "solar-cycle-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/solar-cycle-genealogy/geography.json",
+      "type": "secondary",
+      "label": "solar-cycle-genealogy · node locators, unions, typed edges and forms"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/urth/new-01.json",
+      "type": "secondary",
+      "label": "urth · The Shadow of the Torturer · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/solar-whorl/books/long-02.json",
+      "type": "secondary",
+      "label": "solar-whorl · Lake of the Long Sun · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/solar-blue-green/books/short-01.json",
+      "type": "secondary",
+      "label": "solar-blue-green · On Blue's Waters · itinerary register"
+    },
+    {
+      "url": "https://www.highmatterbooks.com/lore/series-a/a001-hadrian-marlowe",
+      "type": "primary",
+      "label": "Highmatter Books, Hadrian Marlowe, Willing Conscript, official lore profile"
+    },
+    {
+      "url": "https://astrapublishinghouse.com/howling-dark-read-now/",
+      "type": "primary",
+      "label": "Christopher Ruocchio, Howling Dark, chapter 1, The Red Company, Astra excerpt"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sun-eater-timeline/geography.json",
+      "type": "secondary",
+      "label": "sun-eater-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Christopher_Ruocchio",
+      "type": "secondary",
+      "label": "sun-eater-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sun-eater/sun-02.json",
+      "type": "secondary",
+      "label": "sun-eater · Howling Dark · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sun-eater-emesh/books/emesh-01.json",
+      "type": "secondary",
+      "label": "sun-eater-emesh · Empire of Silence · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sun-eater-worlds/books/worlds-02.json",
+      "type": "secondary",
+      "label": "sun-eater-worlds · Howling Dark · itinerary register"
+    },
+    {
+      "url": "https://www.hachettebookgroup.com/titles/n-k-jemisin/the-fifth-season/9780316229296/",
+      "type": "secondary",
+      "label": "Orbit edition pointer. N. K. Jemisin, The Fifth Season, prologue."
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/broken-earth-timeline/geography.json",
+      "type": "secondary",
+      "label": "broken-earth-timeline · event register"
+    },
+    {
+      "url": "https://giskard.cc/book/the-fifth-season-n-k-jemisin",
+      "type": "secondary",
+      "label": "The Fifth Season · third-party opening text, check against Orbit"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/The_Broken_Earth",
+      "type": "secondary",
+      "label": "broken-earth-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/broken-earth-genealogy/geography.json",
+      "type": "secondary",
+      "label": "broken-earth-genealogy · node locators, unions, typed edges and forms"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/broken-earth/be-01.json",
+      "type": "secondary",
+      "label": "broken-earth · The Fifth Season · itinerary register"
+    },
+    {
+      "url": "https://www.everand.com/book/768014327/Dune",
+      "type": "primary",
+      "label": "Frank Herbert, Dune, Book I, Everand excerpt"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dune-timeline/geography.json",
+      "type": "secondary",
+      "label": "dune-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Dune_(franchise)",
+      "type": "secondary",
+      "label": "dune-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dune-genealogy/geography.json",
+      "type": "secondary",
+      "label": "dune-genealogy · node locators, unions, typed edges and forms"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dune-arrakis/books/dune-01.json",
+      "type": "secondary",
+      "label": "dune-arrakis · Dune · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dune-imperium/books/imperium-01.json",
+      "type": "secondary",
+      "label": "dune-imperium · Dune · itinerary register"
+    },
+    {
+      "url": "https://www.abebooks.com/9780553803716/Foundation-Asimov-Isaac-0553803719/plp",
+      "type": "primary",
+      "label": "Isaac Asimov, Foundation, ISBN 9780553803716, licensed excerpt via AbeBooks"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/foundation-timeline/geography.json",
+      "type": "secondary",
+      "label": "foundation-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Foundation_series",
+      "type": "secondary",
+      "label": "foundation-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/foundation/books/01-prelude-to-foundation.json",
+      "type": "secondary",
+      "label": "foundation · Prelude to Foundation · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/foundation-trantor/books/01-prelude-to-foundation.json",
+      "type": "secondary",
+      "label": "foundation-trantor · Prelude to Foundation · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/foundation-trantor/books/02-forward-the-foundation.json",
+      "type": "secondary",
+      "label": "foundation-trantor · Forward the Foundation · itinerary register"
+    },
+    {
+      "url": "https://www.everand.com/book/769299578/The-Fall-of-Hyperion",
+      "type": "primary",
+      "label": "Dan Simmons, The Fall of Hyperion, opening scenes, Everand excerpt"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/hyperion-timeline/geography.json",
+      "type": "secondary",
+      "label": "hyperion-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Hyperion_Cantos",
+      "type": "secondary",
+      "label": "hyperion-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/hyperion-genealogy/geography.json",
+      "type": "secondary",
+      "label": "hyperion-genealogy · node locators, unions, typed edges and forms"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/hyperion-web/books/web-01.json",
+      "type": "secondary",
+      "label": "hyperion-web · Hyperion · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/hyperion/books/hyp-01.json",
+      "type": "secondary",
+      "label": "hyperion · Hyperion · itinerary register"
+    },
+    {
+      "url": "https://books.google.com/books?id=A_1oCAAAQBAJ&pg=PA7",
+      "type": "primary",
+      "label": "Cixin Liu, Death’s End, trans. Ken Liu, Tor 2016, Table of Eras, Macmillan preview"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/three-body-timeline/geography.json",
+      "type": "secondary",
+      "label": "three-body-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Remembrance_of_Earth%27s_Past",
+      "type": "secondary",
+      "label": "three-body-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/three-body-sol/tb-01.json",
+      "type": "secondary",
+      "label": "three-body-sol · The Three-Body Problem · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/three-body-galaxy/gal-01.json",
+      "type": "secondary",
+      "label": "three-body-galaxy · The Three-Body Problem · itinerary register"
+    },
+    {
+      "url": "https://www.worldswithoutend.com/novel.asp?ID=2988",
+      "type": "primary",
+      "label": "James S. A. Corey, Leviathan Wakes, Prologue, excerpt via Worlds Without End"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/expanse-timeline/geography.json",
+      "type": "secondary",
+      "label": "expanse-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/The_Expanse_(novel_series)",
+      "type": "secondary",
+      "label": "expanse-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/expanse/exp-02.json",
+      "type": "secondary",
+      "label": "expanse · Caliban's War · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/expanse/exp-03.json",
+      "type": "secondary",
+      "label": "expanse · Abaddon's Gate · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/expanse-rings/rings-03.json",
+      "type": "secondary",
+      "label": "expanse-rings · Abaddon's Gate · itinerary register"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=12",
+      "type": "primary",
+      "label": "Peter Watts, Blindsight, Feedbooks PDF, p. 12, Nebraska Library Commission copy"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=30",
+      "type": "primary",
+      "label": "Peter Watts, Blindsight, Feedbooks PDF, p. 30, Nebraska Library Commission copy"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/firefall-timeline/geography.json",
+      "type": "secondary",
+      "label": "firefall-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Blindsight_(Watts_novel)",
+      "type": "secondary",
+      "label": "firefall-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/firefall/ff-01.json",
+      "type": "secondary",
+      "label": "firefall · Blindsight · itinerary register"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Behemoth.pdf#page=11",
+      "type": "primary",
+      "label": "Peter Watts, βehemoth, Feedbooks PDF p. 11"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/rifters-timeline/geography.json",
+      "type": "secondary",
+      "label": "rifters-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Starfish_(novel)",
+      "type": "secondary",
+      "label": "rifters-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/rifters-abyss/abyss-01.json",
+      "type": "secondary",
+      "label": "rifters-abyss · Starfish · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/rifters/rif-01.json",
+      "type": "secondary",
+      "label": "rifters · Starfish · itinerary register"
+    },
+    {
+      "url": "https://www.everand.com/book/769546524/Red-Rising",
+      "type": "primary",
+      "label": "Pierce Brown, Red Rising 1, Everand excerpt"
+    },
+    {
+      "url": "https://www.everand.com/book/769887304/Iron-Gold",
+      "type": "primary",
+      "label": "Pierce Brown, Iron Gold, opening and Part I, Everand excerpt"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising-timeline/geography.json",
+      "type": "secondary",
+      "label": "red-rising-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Red_Rising",
+      "type": "secondary",
+      "label": "red-rising-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising-genealogy/geography.json",
+      "type": "secondary",
+      "label": "red-rising-genealogy · node locators, unions, typed edges and forms"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising/rr-01.json",
+      "type": "secondary",
+      "label": "red-rising · Red Rising · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising-mars/books/mars-01.json",
+      "type": "secondary",
+      "label": "red-rising-mars · Red Rising · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising-mars/books/mars-02.json",
+      "type": "secondary",
+      "label": "red-rising-mars · Golden Son · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising-mercury/books/mercury-04.json",
+      "type": "secondary",
+      "label": "red-rising-mercury · Iron Gold · itinerary register"
+    },
+    {
+      "url": "https://www.netflix.com/title/80100172",
+      "type": "primary",
+      "label": "Dark, S3E7–8. Netflix series edition. Subscription may be required."
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dark-timeline/geography.json",
+      "type": "secondary",
+      "label": "dark-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Dark_(TV_series)",
+      "type": "secondary",
+      "label": "dark-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dark-genealogy/geography.json",
+      "type": "secondary",
+      "label": "dark-genealogy · node locators, unions, typed edges and forms"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dark-winden/season-1.json",
+      "type": "secondary",
+      "label": "dark-winden · Season 1 (Nov 2019 · 1986 · 1953) · itinerary register"
+    }
+  ],
+  "sources": [
+    "https://us.macmillan.com/books/9781250827043/shadowclaw/",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/solar-cycle-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/The_Book_of_the_New_Sun",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/solar-cycle-genealogy/geography.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/urth/new-01.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/solar-whorl/books/long-02.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/solar-blue-green/books/short-01.json",
+    "https://www.highmatterbooks.com/lore/series-a/a001-hadrian-marlowe",
+    "https://astrapublishinghouse.com/howling-dark-read-now/",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sun-eater-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Christopher_Ruocchio",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sun-eater/sun-02.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sun-eater-emesh/books/emesh-01.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sun-eater-worlds/books/worlds-02.json",
+    "https://www.hachettebookgroup.com/titles/n-k-jemisin/the-fifth-season/9780316229296/",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/broken-earth-timeline/geography.json",
+    "https://giskard.cc/book/the-fifth-season-n-k-jemisin",
+    "https://en.wikipedia.org/wiki/The_Broken_Earth",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/broken-earth-genealogy/geography.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/broken-earth/be-01.json",
+    "https://www.everand.com/book/768014327/Dune",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dune-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Dune_(franchise)",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dune-genealogy/geography.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dune-arrakis/books/dune-01.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dune-imperium/books/imperium-01.json",
+    "https://www.abebooks.com/9780553803716/Foundation-Asimov-Isaac-0553803719/plp",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/foundation-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Foundation_series",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/foundation/books/01-prelude-to-foundation.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/foundation-trantor/books/01-prelude-to-foundation.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/foundation-trantor/books/02-forward-the-foundation.json",
+    "https://www.everand.com/book/769299578/The-Fall-of-Hyperion",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/hyperion-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Hyperion_Cantos",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/hyperion-genealogy/geography.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/hyperion-web/books/web-01.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/hyperion/books/hyp-01.json",
+    "https://books.google.com/books?id=A_1oCAAAQBAJ&pg=PA7",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/three-body-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Remembrance_of_Earth%27s_Past",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/three-body-sol/tb-01.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/three-body-galaxy/gal-01.json",
+    "https://www.worldswithoutend.com/novel.asp?ID=2988",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/expanse-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/The_Expanse_(novel_series)",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/expanse/exp-02.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/expanse/exp-03.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/expanse-rings/rings-03.json",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=12",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=30",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/firefall-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Blindsight_(Watts_novel)",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/firefall/ff-01.json",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Behemoth.pdf#page=11",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/rifters-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Starfish_(novel)",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/rifters-abyss/abyss-01.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/rifters/rif-01.json",
+    "https://www.everand.com/book/769546524/Red-Rising",
+    "https://www.everand.com/book/769887304/Iron-Gold",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Red_Rising",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising-genealogy/geography.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising/rr-01.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising-mars/books/mars-01.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising-mars/books/mars-02.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising-mercury/books/mercury-04.json",
+    "https://www.netflix.com/title/80100172",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dark-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Dark_(TV_series)",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dark-genealogy/geography.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dark-winden/season-1.json"
+  ]
+}

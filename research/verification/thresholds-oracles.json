@@ -1,0 +1,2037 @@
+{
+  "title": "Canon oracles · Frames, remembered journeys and thresholds",
+  "targets": [
+    "green-bone-timeline",
+    "green-bone-genealogy",
+    "green-bone-janloon",
+    "green-bone",
+    "wizard-knight-timeline",
+    "wizard-knight-worlds",
+    "wizard-knight-mythgarthr",
+    "sorcerers-house-timeline",
+    "sorcerers-house",
+    "gormenghast-timeline",
+    "gormenghast",
+    "gormenghast-outer",
+    "babel-timeline",
+    "babel",
+    "piranesi-timeline",
+    "piranesi",
+    "bas-lag-timeline",
+    "bas-lag-new-crobuzon",
+    "bas-lag",
+    "little-big-timeline",
+    "little-big-genealogy",
+    "little-big",
+    "aegypt-timeline",
+    "aegypt",
+    "between-two-fires-timeline",
+    "between-two-fires",
+    "coldfire-timeline",
+    "coldfire",
+    "dying-earth-timeline",
+    "dying-earth"
+  ],
+  "summary": "46 checks for 12 timelines, 2 genealogies and 16 maps. The map register scan resolved 3,976 stop references. Each rule includes a passing fixture and a failing mutation.",
+  "confidence": "Selected witness checks. Primary labels apply to the named passage or official supplemental record. Earlier Mythograph collations supply many of the edition links. A sample may cover only one endpoint. Cross-scene inferences, derivative route joins and genealogical interpretations require review. No claim of full text coverage.",
+  "wave": 14,
+  "track": "verification",
+  "collections": [
+    "green-bone",
+    "wizard-knight",
+    "sorcerers-house",
+    "gormenghast",
+    "babel",
+    "piranesi",
+    "bas-lag",
+    "little-big",
+    "aegypt",
+    "between-two-fires",
+    "coldfire",
+    "dying-earth"
+  ],
+  "counts": {
+    "kinds": {
+      "must_precede": 12,
+      "citation_role": 12,
+      "distinct_entities": 2,
+      "same_entity_forms": 2,
+      "must_be_co_located": 16,
+      "min_gap": 1,
+      "forbidden_merges": 1
+    },
+    "evidence": {
+      "inferred": 5,
+      "secondary": 33,
+      "primary": 8
+    },
+    "force": {
+      "review": 26,
+      "assert": 20
+    },
+    "stopReferences": 3976
+  },
+  "contract": {
+    "version": 1,
+    "scope": "Collection and sheet IDs follow data/. Paths and references are zero based. See the paired brief for the adapter.",
+    "evidence": {
+      "primary": "Edition or authorial record at locator",
+      "secondary": "Atlas, commentary or register",
+      "inferred": "Interpretation, estimate or cross-witness join",
+      "disputed": "Unresolved choice or competing testimony"
+    },
+    "verdict": "Missing inputs are untested. For complete normalized observations evaluate the predicate. A review failure creates a research ticket. An assert failure blocks only the named scope.",
+    "predicate": {
+      "must_precede": "Strictly increasing local ranks in operand order. A repeated event ID has ordered subscene roles.",
+      "citation_role": "The exact fixture URL lies on a supporting host and is classified secondary.",
+      "distinct_entities": "All person keys differ.",
+      "same_entity_forms": "One canonical person key for the specified occurrence keys.",
+      "must_be_co_located": "One place key at the stated resolution. If place is specified require that exact key.",
+      "min_gap": "Observed gap in unit is at least value.",
+      "forbidden_merges": "All keys in the specified scope differ."
+    }
+  },
+  "supportingHosts": [
+    "fandom.com",
+    "wikipedia.org",
+    "westeros.org",
+    "tolkiengateway.net",
+    "theplenty.net",
+    "wikibooks.org",
+    "wiktionary.org",
+    "wikiquote.org",
+    "wikia.com",
+    "sf-encyclopedia.com"
+  ],
+  "oracles": [
+    {
+      "id": "green-bone.must_precede.1",
+      "collection": "green-bone",
+      "sheet": "green-bone-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "gb-lan-ambushed",
+        "gb-hilo-pillar"
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "locator": "Jade City · The club attack / Jade City · The succession",
+      "claim": "Lan’s loss precedes the succession. Compare No Peak’s officeholders in the three cast lists before requiring a day for Hilo’s accession.",
+      "refs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "control": [
+        245,
+        254
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          254,
+          245
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "green-bone.citation_role.1",
+      "collection": "green-bone",
+      "sheet": "green-bone-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Jade City · The club attack / Jade City · The succession",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        4,
+        0,
+        3
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Jade_City_(novel)",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Jade_City_(novel)",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 0,
+      "replacementScope": "Fonda Lee, Jade City principal characters, No Peak, p. 1"
+    },
+    {
+      "id": "green-bone.distinct_entities.1",
+      "collection": "green-bone",
+      "sheet": "green-bone-genealogy",
+      "kind": "distinct_entities",
+      "operands": [
+        "kaul-du",
+        "kaul-ria"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Jade War · No Peak clan list / Jade City · No Peak clan list",
+      "claim": "Preserve Kaul Du and Kaul Wan Riamasan as distinct people when expanding the household.",
+      "refs": [
+        5
+      ],
+      "control": [
+        "kaul-du",
+        "kaul-ria"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "kaul-du",
+          "kaul-du"
+        ],
+        "expected": "fail"
+      },
+      "path": "/unions/0/partners"
+    },
+    {
+      "id": "green-bone.same_entity_forms.1",
+      "collection": "green-bone",
+      "sheet": "green-bone-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "kaul-wen",
+        "kaul-wen#/forms/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Jade Legacy · Replacing her brother",
+      "claim": "Resolve Maik Wenruxian to Kaul Wen only in the specified occurrence. Wen is introduced as Kehn and Tar’s sister.",
+      "refs": [
+        5
+      ],
+      "control": [
+        "kaul-wen",
+        "kaul-wen"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "kaul-wen",
+          "kaul-wen#split"
+        ],
+        "expected": "fail"
+      },
+      "form": "Maik Wenruxian"
+    },
+    {
+      "id": "green-bone.must_be_co_located.1",
+      "collection": "green-bone",
+      "sheet": "green-bone-janloon",
+      "kind": "must_be_co_located",
+      "operands": [
+        "jan-01.json#/routes/0/stops/1",
+        "jan-01.json#/routes/1/stops/2"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Jade City · Kaul Hiloshudon (Hilo) · stop 2 / Jade City · Kaul Shaelinsan (Shae) · stop 3",
+      "claim": "Both route references resolve to Kaul Estate at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        6
+      ],
+      "control": [
+        "Kaul Estate",
+        "Kaul Estate"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Kaul Estate",
+          "Kaul Estate#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Kaul Estate",
+      "index": "settlements",
+      "scan": {
+        "stops": 147,
+        "keys": 31,
+        "repeatedKeys": 26,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "green-bone.must_be_co_located.2",
+      "collection": "green-bone",
+      "sheet": "green-bone",
+      "kind": "must_be_co_located",
+      "operands": [
+        "gb-01.json#/routes/0/stops/1",
+        "gb-01.json#/routes/1/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Jade City · Kaul Shaelinsan (Shae) · stop 2 / Jade City · Kaul Hiloshudon (Hilo) · stop 1",
+      "claim": "Both route references resolve to Janloon at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        7
+      ],
+      "control": [
+        "Janloon",
+        "Janloon"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Janloon",
+          "Janloon#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Janloon",
+      "index": "settlements",
+      "scan": {
+        "stops": 115,
+        "keys": 14,
+        "repeatedKeys": 11,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "wizard-knight.must_precede.1",
+      "collection": "wizard-knight",
+      "sheet": "wizard-knight-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "wk-minnesota",
+        "wk-letter"
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "locator": "The Knight · Chapter 1, Ben’s departure / The Wizard · Final address to Ben",
+      "claim": "The cabin and Ben’s departure precede the letter’s closing address. The salutation frames memories of multiple periods.",
+      "refs": [
+        8,
+        9
+      ],
+      "control": [
+        12,
+        495
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          495,
+          12
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "wizard-knight.citation_role.1",
+      "collection": "wizard-knight",
+      "sheet": "wizard-knight-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "The Knight · Chapter 1, Ben’s departure / The Wizard · Final address to Ben",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        10,
+        8,
+        9
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/The_Wizard_Knight",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/The_Wizard_Knight",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 8,
+      "replacementScope": "Gene Wolfe, The Knight 1, Macmillan excerpt"
+    },
+    {
+      "id": "wizard-knight.must_be_co_located.1",
+      "collection": "wizard-knight",
+      "sheet": "wizard-knight-worlds",
+      "kind": "must_be_co_located",
+      "operands": [
+        "books/wk-01.json#/routes/0/stops/3",
+        "books/wk-01.json#/routes/1/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Knight · Sir Able of the High Heart · stop 4 / The Knight · Sir Ravd of Redhall · stop 1",
+      "claim": "Both route references resolve to Irringsmouth & Celidon at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        11
+      ],
+      "control": [
+        "Irringsmouth & Celidon",
+        "Irringsmouth & Celidon"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Irringsmouth & Celidon",
+          "Irringsmouth & Celidon#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Irringsmouth & Celidon",
+      "index": "settlements",
+      "scan": {
+        "stops": 121,
+        "keys": 18,
+        "repeatedKeys": 14,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "wizard-knight.must_be_co_located.2",
+      "collection": "wizard-knight",
+      "sheet": "wizard-knight-mythgarthr",
+      "kind": "must_be_co_located",
+      "operands": [
+        "books/wk-01.json#/routes/9/stops/0",
+        "books/wk-01.json#/routes/10/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Knight · Lord Beel · stop 1 / The Knight · Princess Morcaine · stop 1",
+      "claim": "Both route references resolve to Kingsdoom at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        12
+      ],
+      "control": [
+        "Kingsdoom",
+        "Kingsdoom"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Kingsdoom",
+          "Kingsdoom#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Kingsdoom",
+      "index": "settlements",
+      "scan": {
+        "stops": 133,
+        "keys": 20,
+        "repeatedKeys": 17,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "sorcerers-house.must_precede.1",
+      "collection": "sorcerers-house",
+      "sheet": "sorcerers-house-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "sh-arrival",
+        "sh-arrival"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "The Sorcerer's House · Letter 1 · Bax Writes to Shell",
+      "claim": "Bax made his promise to write before his release and writes to Shell afterward. Keep planned contact with George outside the fulfilled interval.",
+      "refs": [
+        13,
+        14
+      ],
+      "control": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      },
+      "roles": [
+        "promise",
+        "letter written"
+      ],
+      "axis": "embedded sequence"
+    },
+    {
+      "id": "sorcerers-house.citation_role.1",
+      "collection": "sorcerers-house",
+      "sheet": "sorcerers-house-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "The Sorcerer's House · Letter 1 · Bax Writes to Shell",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        15,
+        13,
+        14
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/The_Sorcerer%27s_House",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/The_Sorcerer%27s_House",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 13,
+      "replacementScope": "Gene Wolfe, The Sorcerer’s House, Tor, 2010, letter 1"
+    },
+    {
+      "id": "sorcerers-house.must_be_co_located.1",
+      "collection": "sorcerers-house",
+      "sheet": "sorcerers-house",
+      "kind": "must_be_co_located",
+      "operands": [
+        "sh-01.json#/routes/0/stops/2",
+        "sh-01.json#/routes/1/stops/2"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Sorcerer's House · Baxter \"Bax\" Dunn · stop 3 / The Sorcerer's House · George Dunn (Twin Brother) · stop 3",
+      "claim": "Both route references resolve to Front Porch at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        16
+      ],
+      "control": [
+        "Front Porch",
+        "Front Porch"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Front Porch",
+          "Front Porch#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Front Porch",
+      "index": "settlements",
+      "scan": {
+        "stops": 166,
+        "keys": 28,
+        "repeatedKeys": 27,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "gormenghast.must_precede.1",
+      "collection": "gormenghast",
+      "sheet": "gormenghast-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "gh-birth",
+        "gh-seven"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Titus Groan · The news reaches Flay / Gormenghast · Chapter 1",
+      "claim": "The birth announcement in Titus Groan precedes the seven-year-old Earl’s introduction in Gormenghast.",
+      "refs": [
+        17,
+        18
+      ],
+      "control": [
+        105,
+        306
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          306,
+          105
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "gormenghast.citation_role.1",
+      "collection": "gormenghast",
+      "sheet": "gormenghast-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Titus Groan · The news reaches Flay / Gormenghast · Chapter 1",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        19,
+        17,
+        18
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Titus_Groan",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Titus_Groan",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 17,
+      "replacementScope": "Gormenghast, One, I–II, printed p. 1"
+    },
+    {
+      "id": "gormenghast.min_gap.1",
+      "collection": "gormenghast",
+      "sheet": "gormenghast-timeline",
+      "kind": "min_gap",
+      "operands": [
+        "gh-birth",
+        "gh-seven"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Titus Groan · The news reaches Flay / Gormenghast · Chapter 1",
+      "claim": "Titus has reached seven by the opening of the second novel. Bound elapsed age from birth.",
+      "refs": [
+        17,
+        18
+      ],
+      "control": 7,
+      "counterexample": {
+        "mutation": "move Titus below the opening age",
+        "observed": 6,
+        "expected": "fail"
+      },
+      "unit": "year",
+      "value": 7
+    },
+    {
+      "id": "gormenghast.must_be_co_located.1",
+      "collection": "gormenghast",
+      "sheet": "gormenghast",
+      "kind": "must_be_co_located",
+      "operands": [
+        "gh-01.json#/routes/0/stops/4",
+        "gh-01.json#/routes/2/stops/6"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Titus Groan · Titus Groan · stop 5 / Titus Groan · Fuchsia Groan · stop 7",
+      "claim": "Both route references resolve to Great Hall of Groan at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        20
+      ],
+      "control": [
+        "Great Hall of Groan",
+        "Great Hall of Groan"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Great Hall of Groan",
+          "Great Hall of Groan#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Great Hall of Groan",
+      "index": "settlements",
+      "scan": {
+        "stops": 237,
+        "keys": 44,
+        "repeatedKeys": 37,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "gormenghast.must_be_co_located.2",
+      "collection": "gormenghast",
+      "sheet": "gormenghast-outer",
+      "kind": "must_be_co_located",
+      "operands": [
+        "out-01.json#/routes/0/stops/1",
+        "out-01.json#/routes/1/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Titus Groan · Keda · stop 2 / Titus Groan · Mr. Flay · stop 1",
+      "claim": "Both route references resolve to Gormenghast Castle at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        21
+      ],
+      "control": [
+        "Gormenghast Castle",
+        "Gormenghast Castle"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Gormenghast Castle",
+          "Gormenghast Castle#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Gormenghast Castle",
+      "index": "settlements",
+      "scan": {
+        "stops": 172,
+        "keys": 35,
+        "repeatedKeys": 27,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "babel.must_precede.1",
+      "collection": "babel",
+      "sheet": "babel-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "bab-market",
+        "bab-theft"
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "locator": "Senlin Ascends · The market below the Tower / Senlin Ascends · The bag",
+      "claim": "The loss of Marya comes before the incident with the bag. Preserve the train warnings as an earlier layer.",
+      "refs": [
+        22,
+        23
+      ],
+      "control": [
+        206,
+        217
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          217,
+          206
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "babel.citation_role.1",
+      "collection": "babel",
+      "sheet": "babel-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Senlin Ascends · The market below the Tower / Senlin Ascends · The bag",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        24,
+        22,
+        23
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Senlin_Ascends",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Senlin_Ascends",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 22,
+      "replacementScope": "Senlin Ascends, opening train corridor and traveler instructions"
+    },
+    {
+      "id": "babel.must_be_co_located.1",
+      "collection": "babel",
+      "sheet": "babel",
+      "kind": "must_be_co_located",
+      "operands": [
+        "babel-01.json#/routes/3/stops/6",
+        "babel-02.json#/routes/0/stops/11"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Senlin Ascends · Edith Winters · stop 7 / Arm of the Sphinx · Thomas Senlin · stop 12",
+      "claim": "Both route references resolve to The Sphinx's Lair at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        25,
+        26
+      ],
+      "control": [
+        "The Sphinx's Lair",
+        "The Sphinx's Lair"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "The Sphinx's Lair",
+          "The Sphinx's Lair#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "The Sphinx's Lair",
+      "index": "settlements",
+      "scan": {
+        "stops": 516,
+        "keys": 56,
+        "repeatedKeys": 55,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "piranesi.must_precede.1",
+      "collection": "piranesi",
+      "sheet": "piranesi-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "pir-j1-start",
+        "pir-j3-weeping"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Part One · My Journals",
+      "claim": "The beginning recorded in journal one precedes the weeping in journal three. The numbering records sequence even across changes of year-name.",
+      "refs": [
+        27,
+        28
+      ],
+      "control": [
+        14,
+        86
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          86,
+          14
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "piranesi.citation_role.1",
+      "collection": "piranesi",
+      "sheet": "piranesi-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Part One · My Journals",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        29,
+        27,
+        28
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Piranesi_(novel)",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Piranesi_(novel)",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 27,
+      "replacementScope": "Susanna Clarke, Piranesi, Bloomsbury, Part One. Licensed preview, opening through My Journals."
+    },
+    {
+      "id": "piranesi.must_be_co_located.1",
+      "collection": "piranesi",
+      "sheet": "piranesi",
+      "kind": "must_be_co_located",
+      "operands": [
+        "piranesi.json#/routes/0/stops/2",
+        "piranesi.json#/routes/1/stops/3"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Piranesi · Piranesi (Matthew Rose Sorensen) · stop 3 / Piranesi · Valentine Ketterley (The Other) · stop 4",
+      "claim": "Both route references resolve to First Vestibule at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        30
+      ],
+      "control": [
+        "First Vestibule",
+        "First Vestibule"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "First Vestibule",
+          "First Vestibule#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "First Vestibule",
+      "index": "settlements",
+      "scan": {
+        "stops": 132,
+        "keys": 37,
+        "repeatedKeys": 27,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "bas-lag.must_precede.1",
+      "collection": "bas-lag",
+      "sheet": "bas-lag-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "bl-terpsichoria",
+        "bl-armada-capture"
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "locator": "The Scar · Terpsichoria · the outward voyage / The Scar · Boarding the ship",
+      "claim": "Bellis leaves port on Terpsichoria before the boarding. The sailing sample alone cannot date the capture.",
+      "refs": [
+        31,
+        32
+      ],
+      "control": [
+        205,
+        213
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          213,
+          205
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "bas-lag.citation_role.1",
+      "collection": "bas-lag",
+      "sheet": "bas-lag-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "The Scar · Terpsichoria · the outward voyage / The Scar · Boarding the ship",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        33,
+        31,
+        32
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Bas-Lag",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Bas-Lag",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 31,
+      "replacementScope": "The Scar, ch. 1, sailing from Qé Banssa"
+    },
+    {
+      "id": "bas-lag.must_be_co_located.1",
+      "collection": "bas-lag",
+      "sheet": "bas-lag-new-crobuzon",
+      "kind": "must_be_co_located",
+      "operands": [
+        "nc-01.json#/routes/0/stops/6",
+        "nc-01.json#/routes/1/stops/7"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Perdido Street Station · Isaac Dan der Grimnebulin · stop 7 / Perdido Street Station · Lin · stop 8",
+      "claim": "Both route references resolve to Perdido Street Station at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        34
+      ],
+      "control": [
+        "Perdido Street Station",
+        "Perdido Street Station"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Perdido Street Station",
+          "Perdido Street Station#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Perdido Street Station",
+      "index": "settlements",
+      "scan": {
+        "stops": 382,
+        "keys": 43,
+        "repeatedKeys": 39,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "bas-lag.must_be_co_located.2",
+      "collection": "bas-lag",
+      "sheet": "bas-lag",
+      "kind": "must_be_co_located",
+      "operands": [
+        "bl-01.json#/routes/0/stops/4",
+        "bl-01.json#/routes/1/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Perdido Street Station · Yagharek · stop 5 / Perdido Street Station · Isaac Dan der Grimnebulin · stop 1",
+      "claim": "Both route references resolve to New Crobuzon at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        35
+      ],
+      "control": [
+        "New Crobuzon",
+        "New Crobuzon"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "New Crobuzon",
+          "New Crobuzon#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "New Crobuzon",
+      "index": "settlements",
+      "scan": {
+        "stops": 273,
+        "keys": 34,
+        "repeatedKeys": 31,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "little-big.must_precede.1",
+      "collection": "little-big",
+      "sheet": "little-big-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "lb-first-sight",
+        "lb-smoky-walk"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Book One: Edgewood · Chapter 1 · At first sight / Book One: Edgewood · Chapter 1 · the walk",
+      "claim": "The remembered first sight of Alice predates Smoky’s bridal walk even though the walk opens the account.",
+      "refs": [
+        36,
+        37
+      ],
+      "control": [
+        211,
+        222
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          222,
+          211
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "little-big.citation_role.1",
+      "collection": "little-big",
+      "sheet": "little-big-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Book One: Edgewood · Chapter 1 · At first sight / Book One: Edgewood · Chapter 1 · the walk",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        38,
+        36,
+        37
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Little,_Big",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Little,_Big",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 36,
+      "replacementScope": "John Crowley, Little, Big, anniversary sample, I.1, walk and first meeting"
+    },
+    {
+      "id": "little-big.distinct_entities.1",
+      "collection": "little-big",
+      "sheet": "little-big-genealogy",
+      "kind": "distinct_entities",
+      "operands": [
+        "john-drinkwater",
+        "violet-bramble"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Book One · The history of Edgewood / Book One · The visit to England",
+      "claim": "Preserve John Drinkwater and Violet Bramble as distinct people when expanding the household.",
+      "refs": [
+        39
+      ],
+      "control": [
+        "john-drinkwater",
+        "violet-bramble"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "john-drinkwater",
+          "john-drinkwater"
+        ],
+        "expected": "fail"
+      },
+      "path": "/unions/0/partners"
+    },
+    {
+      "id": "little-big.same_entity_forms.1",
+      "collection": "little-big",
+      "sheet": "little-big-genealogy",
+      "kind": "same_entity_forms",
+      "operands": [
+        "august-drinkwater",
+        "august-drinkwater#/forms/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Book Two · The bargain with the kingfisher",
+      "claim": "Resolve Grandfather Trout to August Drinkwater only in the specified occurrence. August survives his apparent drowning as the talking trout in the pond.",
+      "refs": [
+        39
+      ],
+      "control": [
+        "august-drinkwater",
+        "august-drinkwater"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "august-drinkwater",
+          "august-drinkwater#split"
+        ],
+        "expected": "fail"
+      },
+      "form": "Grandfather Trout"
+    },
+    {
+      "id": "little-big.forbidden_merges.1",
+      "collection": "little-big",
+      "sheet": "little-big-genealogy",
+      "kind": "forbidden_merges",
+      "operands": [
+        "changeling",
+        "lilac"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Book Two · The winter solstice / Book Two · The exchange and Book Six · The visit",
+      "claim": "Keep the substitution endpoints separately addressable. The fairies carry Lilac away and leave a different being in her crib.",
+      "refs": [
+        39
+      ],
+      "control": [
+        "changeling",
+        "lilac"
+      ],
+      "counterexample": {
+        "mutation": "merge second key into first",
+        "observed": [
+          "changeling",
+          "changeling"
+        ],
+        "expected": "fail"
+      },
+      "path": "/edges/4",
+      "edgeKind": "substitution",
+      "scope": "node identity"
+    },
+    {
+      "id": "little-big.must_be_co_located.1",
+      "collection": "little-big",
+      "sheet": "little-big",
+      "kind": "must_be_co_located",
+      "operands": [
+        "book-01.json#/routes/0/stops/15",
+        "book-01.json#/routes/1/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Book One: Edgewood · Evan \"Smoky\" Barnable · stop 16 / Book One: Edgewood · Daily Alice Drinkwater · stop 1",
+      "claim": "Both route references resolve to Edgewood House at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        40
+      ],
+      "control": [
+        "Edgewood House",
+        "Edgewood House"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Edgewood House",
+          "Edgewood House#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Edgewood House",
+      "index": "estimates",
+      "scan": {
+        "stops": 392,
+        "keys": 52,
+        "repeatedKeys": 47,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "aegypt.must_precede.1",
+      "collection": "aegypt",
+      "sheet": "aegypt-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "ae-continental-flight",
+        "ae-trebon"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Love & Sleep · Historical context · Dee’s diary, 21 September / Love & Sleep · Historical context · Dee’s diary, 14 September",
+      "claim": "Read Dee’s departure from Mortlake in 1583 before his 1586 arrival at Třeboň. The dates belong to the diary strand alone.",
+      "refs": [
+        41,
+        42
+      ],
+      "control": [
+        110,
+        149
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          149,
+          110
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "aegypt.citation_role.1",
+      "collection": "aegypt",
+      "sheet": "aegypt-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Love & Sleep · Historical context · Dee’s diary, 21 September / Love & Sleep · Historical context · Dee’s diary, 14 September",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        43,
+        41,
+        42
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/%C3%86gypt",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/%C3%86gypt",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 41,
+      "replacementScope": "John Dee, Private Diary, ed. J. O. Halliwell, Camden Society, 1842, p. 21"
+    },
+    {
+      "id": "aegypt.must_be_co_located.1",
+      "collection": "aegypt",
+      "sheet": "aegypt",
+      "kind": "must_be_co_located",
+      "operands": [
+        "aegypt-01.json#/routes/0/stops/5",
+        "aegypt-01.json#/routes/1/stops/4"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "The Solitudes (Ægypt) · Pierce Moffett · stop 6 / The Solitudes (Ægypt) · Rosie Rasmussen · stop 5",
+      "claim": "Both route references resolve to Blackbury Jambs at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        44
+      ],
+      "control": [
+        "Blackbury Jambs",
+        "Blackbury Jambs"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Blackbury Jambs",
+          "Blackbury Jambs#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Blackbury Jambs",
+      "index": "estimates",
+      "scan": {
+        "stops": 357,
+        "keys": 37,
+        "repeatedKeys": 32,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "between-two-fires.must_precede.1",
+      "collection": "between-two-fires",
+      "sheet": "between-two-fires-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "btf-normandy-rescue",
+        "btf-grave"
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "locator": "Chapter 1 · Parsnip / Chapter 2 · the broken cross",
+      "claim": "The Normandy encounter leads into the burial episode. Use the chapter break as a navigation aid and leave the exact hour open.",
+      "refs": [
+        45,
+        46,
+        47
+      ],
+      "control": [
+        206,
+        214
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          214,
+          206
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "between-two-fires.citation_role.1",
+      "collection": "between-two-fires",
+      "sheet": "between-two-fires-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Chapter 1 · Parsnip / Chapter 2 · the broken cross",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        48,
+        45,
+        47
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Between_Two_Fires_(novel)",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Between_Two_Fires_(novel)",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 45,
+      "replacementScope": "Between Two Fires, opening Normandy scene, unburied dead"
+    },
+    {
+      "id": "between-two-fires.must_be_co_located.1",
+      "collection": "between-two-fires",
+      "sheet": "between-two-fires",
+      "kind": "must_be_co_located",
+      "operands": [
+        "between-two-fires.json#/routes/0/stops/31",
+        "between-two-fires.json#/routes/1/stops/25"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Between Two Fires · Thomas de Givras · stop 32 / Between Two Fires · Delphine · stop 26",
+      "claim": "Both route references resolve to Palais des Papes at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        49
+      ],
+      "control": [
+        "Palais des Papes",
+        "Palais des Papes"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Palais des Papes",
+          "Palais des Papes#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Palais des Papes",
+      "index": "settlements",
+      "scan": {
+        "stops": 197,
+        "keys": 41,
+        "repeatedKeys": 38,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "coldfire.must_precede.1",
+      "collection": "coldfire",
+      "sheet": "coldfire-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "cf-seedship-awake",
+        "cf-halos"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "Nightborn: Coldfire Rising · Opening · Lise wakes / Nightborn: Coldfire Rising · Observation chamber · Halos III",
+      "claim": "Lise wakes before the observation-room explanation of the voyage. The voyage’s length cannot be recovered from the duration of the briefing.",
+      "refs": [
+        50,
+        51
+      ],
+      "control": [
+        13,
+        29
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          29,
+          13
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "coldfire.citation_role.1",
+      "collection": "coldfire",
+      "sheet": "coldfire-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "Nightborn: Coldfire Rising · Opening · Lise wakes / Nightborn: Coldfire Rising · Observation chamber · Halos III",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        52,
+        50,
+        51
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Coldfire_Trilogy",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Coldfire_Trilogy",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 50,
+      "replacementScope": "Nightborn, Year 1, awakening and observation chamber"
+    },
+    {
+      "id": "coldfire.must_be_co_located.1",
+      "collection": "coldfire",
+      "sheet": "coldfire",
+      "kind": "must_be_co_located",
+      "operands": [
+        "coldfire-01.json#/routes/0/stops/2",
+        "coldfire-01.json#/routes/1/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Black Sun Rising · Damien Kilcannon Vryce · stop 3 / Black Sun Rising · Gerald Tarrant · stop 1",
+      "claim": "Both route references resolve to Jaggonath at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        53
+      ],
+      "control": [
+        "Jaggonath",
+        "Jaggonath"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Jaggonath",
+          "Jaggonath#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Jaggonath",
+      "index": "settlements",
+      "scan": {
+        "stops": 399,
+        "keys": 45,
+        "repeatedKeys": 43,
+        "unresolved": 0
+      }
+    },
+    {
+      "id": "dying-earth.must_precede.1",
+      "collection": "dying-earth",
+      "sheet": "dying-earth-timeline",
+      "kind": "must_precede",
+      "operands": [
+        "de-first-banish",
+        "de-botched-spell"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "locator": "The Eyes of the Overworld · The Overworld · Cutz / The Eyes of the Overworld · The Manse of Iucounu · the mispronunciation",
+      "claim": "Cugel’s initial removal precedes the later failed reversal. The second expulsion is recalled at the opening of the sequel.",
+      "refs": [
+        54,
+        55
+      ],
+      "control": [
+        313,
+        394
+      ],
+      "counterexample": {
+        "mutation": "swap temporal ranks",
+        "observed": [
+          394,
+          313
+        ],
+        "expected": "fail"
+      },
+      "axis": "local story sequence",
+      "sample": "t rank projection"
+    },
+    {
+      "id": "dying-earth.citation_role.1",
+      "collection": "dying-earth",
+      "sheet": "dying-earth-timeline",
+      "kind": "citation_role",
+      "operands": [
+        "/sources/0"
+      ],
+      "evidence": "secondary",
+      "force": "assert",
+      "locator": "The Eyes of the Overworld · The Overworld · Cutz / The Eyes of the Overworld · The Manse of Iucounu · the mispronunciation",
+      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
+      "refs": [
+        56,
+        54,
+        55
+      ],
+      "control": [
+        "https://en.wikipedia.org/wiki/Dying_Earth_(series)",
+        "secondary"
+      ],
+      "counterexample": {
+        "mutation": "promote supporting index to primary",
+        "observed": [
+          "https://en.wikipedia.org/wiki/Dying_Earth_(series)",
+          "primary"
+        ],
+        "expected": "fail"
+      },
+      "replacementRef": 54,
+      "replacementScope": "Cugel, The Skybreak Spatterlight, ch. I, first paragraph"
+    },
+    {
+      "id": "dying-earth.must_be_co_located.1",
+      "collection": "dying-earth",
+      "sheet": "dying-earth",
+      "kind": "must_be_co_located",
+      "operands": [
+        "de-04.json#/routes/0/stops/0",
+        "de-04.json#/routes/2/stops/0"
+      ],
+      "evidence": "secondary",
+      "force": "review",
+      "locator": "Rhialto the Marvellous · Conclave of the 21st Aeon · stop 1 / Rhialto the Marvellous · Expedition of the Flamberge · stop 1",
+      "claim": "Both route references resolve to Boumergarth at gazetteer resolution. Keep the visits independent.",
+      "refs": [
+        57
+      ],
+      "control": [
+        "Boumergarth",
+        "Boumergarth"
+      ],
+      "counterexample": {
+        "mutation": "detach second key",
+        "observed": [
+          "Boumergarth",
+          "Boumergarth#split"
+        ],
+        "expected": "fail"
+      },
+      "scope": "same gazetteer key",
+      "register": "places.json",
+      "place": "Boumergarth",
+      "index": "settlements",
+      "scan": {
+        "stops": 237,
+        "keys": 48,
+        "repeatedKeys": 43,
+        "unresolved": 0
+      }
+    }
+  ],
+  "citations": [
+    {
+      "url": "https://www.fondalee.com/wp-content/uploads/2019/07/List-of-Principal-Characters-in-Jade-City.pdf#page=1",
+      "type": "primary",
+      "label": "Fonda Lee, Jade City principal characters, No Peak, p. 1"
+    },
+    {
+      "url": "https://www.fondalee.com/wp-content/uploads/2019/07/List-of-Principal-Characters-in-Jade-War.pdf#page=1",
+      "type": "primary",
+      "label": "Fonda Lee, Jade War principal characters, No Peak, p. 1"
+    },
+    {
+      "url": "https://www.fondalee.com/wp-content/uploads/2022/05/List-of-Principal-Characters-in-Jade-Legacy.pdf#page=1",
+      "type": "primary",
+      "label": "Fonda Lee, Jade Legacy principal characters, No Peak, p. 1"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/green-bone-timeline/geography.json",
+      "type": "secondary",
+      "label": "green-bone-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Jade_City_(novel)",
+      "type": "secondary",
+      "label": "green-bone-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/green-bone-genealogy/geography.json",
+      "type": "secondary",
+      "label": "green-bone-genealogy · node locators, unions, typed edges and forms"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/green-bone-janloon/jan-01.json",
+      "type": "secondary",
+      "label": "green-bone-janloon · Jade City · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/green-bone/gb-01.json",
+      "type": "secondary",
+      "label": "green-bone · Jade City · itinerary register"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781250210401/theknight/",
+      "type": "primary",
+      "label": "Gene Wolfe, The Knight 1, Macmillan excerpt"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/wizard-knight-timeline/geography.json",
+      "type": "secondary",
+      "label": "wizard-knight-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/The_Wizard_Knight",
+      "type": "secondary",
+      "label": "wizard-knight-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/wizard-knight-worlds/books/wk-01.json",
+      "type": "secondary",
+      "label": "wizard-knight-worlds · The Knight · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/wizard-knight-mythgarthr/books/wk-01.json",
+      "type": "secondary",
+      "label": "wizard-knight-mythgarthr · The Knight · itinerary register"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781429991773/thesorcerershouse/",
+      "type": "primary",
+      "label": "Gene Wolfe, The Sorcerer’s House, Tor, 2010, letter 1"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sorcerers-house-timeline/geography.json",
+      "type": "secondary",
+      "label": "sorcerers-house-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/The_Sorcerer%27s_House",
+      "type": "secondary",
+      "label": "sorcerers-house-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sorcerers-house/sh-01.json",
+      "type": "secondary",
+      "label": "sorcerers-house · The Sorcerer's House · itinerary register"
+    },
+    {
+      "url": "https://cdn.penguin.co.uk/dam-assets/books/9780749394820/9780749394820-sample.pdf#page=8",
+      "type": "primary",
+      "label": "Gormenghast, One, I–II, printed p. 1"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/gormenghast-timeline/geography.json",
+      "type": "secondary",
+      "label": "gormenghast-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Titus_Groan",
+      "type": "secondary",
+      "label": "gormenghast-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/gormenghast/gh-01.json",
+      "type": "secondary",
+      "label": "gormenghast · Titus Groan · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/gormenghast-outer/out-01.json",
+      "type": "secondary",
+      "label": "gormenghast-outer · Titus Groan · itinerary register"
+    },
+    {
+      "url": "https://universeinwords.blogspot.com/2015/05/spotlight-senlin-ascends-by-josiah.html",
+      "type": "primary",
+      "label": "Senlin Ascends, opening train corridor and traveler instructions"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/babel-timeline/geography.json",
+      "type": "secondary",
+      "label": "babel-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Senlin_Ascends",
+      "type": "secondary",
+      "label": "babel-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/babel/babel-01.json",
+      "type": "secondary",
+      "label": "babel · Senlin Ascends · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/babel/babel-02.json",
+      "type": "secondary",
+      "label": "babel · Arm of the Sphinx · itinerary register"
+    },
+    {
+      "url": "https://www.everand.com/book/471698878/Piranesi",
+      "type": "primary",
+      "label": "Susanna Clarke, Piranesi, Bloomsbury, Part One. Licensed preview, opening through My Journals."
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/piranesi-timeline/geography.json",
+      "type": "secondary",
+      "label": "piranesi-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Piranesi_(novel)",
+      "type": "secondary",
+      "label": "piranesi-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/piranesi/piranesi.json",
+      "type": "secondary",
+      "label": "piranesi · Piranesi · itinerary register"
+    },
+    {
+      "url": "https://www.everand.com/book/769299797/The-Scar",
+      "type": "primary",
+      "label": "The Scar, ch. 1, sailing from Qé Banssa"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bas-lag-timeline/geography.json",
+      "type": "secondary",
+      "label": "bas-lag-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Bas-Lag",
+      "type": "secondary",
+      "label": "bas-lag-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bas-lag-new-crobuzon/nc-01.json",
+      "type": "secondary",
+      "label": "bas-lag-new-crobuzon · Perdido Street Station · itinerary register"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bas-lag/bl-01.json",
+      "type": "secondary",
+      "label": "bas-lag · Perdido Street Station · itinerary register"
+    },
+    {
+      "url": "https://littlebig25.com/LB25bk1ch1.pdf",
+      "type": "primary",
+      "label": "John Crowley, Little, Big, anniversary sample, I.1, walk and first meeting"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/little-big-timeline/geography.json",
+      "type": "secondary",
+      "label": "little-big-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Little,_Big",
+      "type": "secondary",
+      "label": "little-big-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/little-big-genealogy/geography.json",
+      "type": "secondary",
+      "label": "little-big-genealogy · node locators, unions, typed edges and forms"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/little-big/book-01.json",
+      "type": "secondary",
+      "label": "little-big · Book One: Edgewood · itinerary register"
+    },
+    {
+      "url": "https://web.english.upenn.edu/~cavitch/pdf-library/Dee_Private_Diary.pdf#page=27",
+      "type": "primary",
+      "label": "John Dee, Private Diary, ed. J. O. Halliwell, Camden Society, 1842, p. 21"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/aegypt-timeline/geography.json",
+      "type": "secondary",
+      "label": "aegypt-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/%C3%86gypt",
+      "type": "secondary",
+      "label": "aegypt-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/aegypt/aegypt-01.json",
+      "type": "secondary",
+      "label": "aegypt · The Solitudes (Ægypt) · itinerary register"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781250439208/betweentwofires/",
+      "type": "primary",
+      "label": "Between Two Fires, opening Normandy scene, unburied dead"
+    },
+    {
+      "url": "https://www.hachette.co.uk/titles/christopher-buehlman/between-two-fires/9781399638364/",
+      "type": "secondary",
+      "label": "Hachette synopsis, year of the encounter"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/between-two-fires-timeline/geography.json",
+      "type": "secondary",
+      "label": "between-two-fires-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Between_Two_Fires_(novel)",
+      "type": "secondary",
+      "label": "between-two-fires-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/between-two-fires/between-two-fires.json",
+      "type": "secondary",
+      "label": "between-two-fires · Between Two Fires · itinerary register"
+    },
+    {
+      "url": "https://www.everand.com/book/770624513/Nightborn-Coldfire-Rising",
+      "type": "primary",
+      "label": "Nightborn, Year 1, awakening and observation chamber"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/coldfire-timeline/geography.json",
+      "type": "secondary",
+      "label": "coldfire-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Coldfire_Trilogy",
+      "type": "secondary",
+      "label": "coldfire-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/coldfire/coldfire-01.json",
+      "type": "secondary",
+      "label": "coldfire · Black Sun Rising · itinerary register"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781466821965/cugeltheskybreakspatterlight/",
+      "type": "primary",
+      "label": "Cugel, The Skybreak Spatterlight, ch. I, first paragraph"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dying-earth-timeline/geography.json",
+      "type": "secondary",
+      "label": "dying-earth-timeline · event register"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Dying_Earth_(series)",
+      "type": "secondary",
+      "label": "dying-earth-timeline · supporting index"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dying-earth/de-04.json",
+      "type": "secondary",
+      "label": "dying-earth · Rhialto the Marvellous · itinerary register"
+    }
+  ],
+  "sources": [
+    "https://www.fondalee.com/wp-content/uploads/2019/07/List-of-Principal-Characters-in-Jade-City.pdf#page=1",
+    "https://www.fondalee.com/wp-content/uploads/2019/07/List-of-Principal-Characters-in-Jade-War.pdf#page=1",
+    "https://www.fondalee.com/wp-content/uploads/2022/05/List-of-Principal-Characters-in-Jade-Legacy.pdf#page=1",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/green-bone-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Jade_City_(novel)",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/green-bone-genealogy/geography.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/green-bone-janloon/jan-01.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/green-bone/gb-01.json",
+    "https://us.macmillan.com/books/9781250210401/theknight/",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/wizard-knight-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/The_Wizard_Knight",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/wizard-knight-worlds/books/wk-01.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/wizard-knight-mythgarthr/books/wk-01.json",
+    "https://us.macmillan.com/books/9781429991773/thesorcerershouse/",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sorcerers-house-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/The_Sorcerer%27s_House",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sorcerers-house/sh-01.json",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780749394820/9780749394820-sample.pdf#page=8",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/gormenghast-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Titus_Groan",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/gormenghast/gh-01.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/gormenghast-outer/out-01.json",
+    "https://universeinwords.blogspot.com/2015/05/spotlight-senlin-ascends-by-josiah.html",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/babel-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Senlin_Ascends",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/babel/babel-01.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/babel/babel-02.json",
+    "https://www.everand.com/book/471698878/Piranesi",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/piranesi-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Piranesi_(novel)",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/piranesi/piranesi.json",
+    "https://www.everand.com/book/769299797/The-Scar",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bas-lag-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Bas-Lag",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bas-lag-new-crobuzon/nc-01.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bas-lag/bl-01.json",
+    "https://littlebig25.com/LB25bk1ch1.pdf",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/little-big-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Little,_Big",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/little-big-genealogy/geography.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/little-big/book-01.json",
+    "https://web.english.upenn.edu/~cavitch/pdf-library/Dee_Private_Diary.pdf#page=27",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/aegypt-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/%C3%86gypt",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/aegypt/aegypt-01.json",
+    "https://us.macmillan.com/books/9781250439208/betweentwofires/",
+    "https://www.hachette.co.uk/titles/christopher-buehlman/between-two-fires/9781399638364/",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/between-two-fires-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Between_Two_Fires_(novel)",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/between-two-fires/between-two-fires.json",
+    "https://www.everand.com/book/770624513/Nightborn-Coldfire-Rising",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/coldfire-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Coldfire_Trilogy",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/coldfire/coldfire-01.json",
+    "https://us.macmillan.com/books/9781466821965/cugeltheskybreakspatterlight/",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dying-earth-timeline/geography.json",
+    "https://en.wikipedia.org/wiki/Dying_Earth_(series)",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dying-earth/de-04.json"
+  ]
+}
