@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 234 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 237 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -41,6 +41,12 @@ Race messengers against their reports and test a pedigree against written testim
 Compare what survives a siege or a wreck, who can read a landscape and how witnesses date the ends of worlds. Desktop and touch replays check destinations separately from the proposed camera movements. Chromium opened all 40 destinations in this batch, including 14 Douay-Rheims verses. The complete twelve-tour replay covers 118 stops. Find the browser command in the final brief.
 
 [campaigns](tours-v2/campaigns.md) · [shadow](tours-v2/shadow.md) · [deep-time](tours-v2/deep-time.md) · [sea](tours-v2/sea.md) · [Baseline 7edf9e2](https://github.com/spincyc/mythograph/tree/7edf9e27f456c055e5f14b13d79aec6768dbd323)
+
+### Wave 24 · Read Melville, Dante and Homer against full editions
+
+The 135 numbered chapters of Moby-Dick yield 3,087 matches for twelve exact forms. Follow encounters and changes of speaker across all 100 cantos of the Comedy, keeping imprecise astronomical hours open. The two Homeric epics span 48 books. The Abantes account for a ten-ship discrepancy between the Greek catalogue and Butler’s translation. Each JSON includes a full-text replay in addition to its offline controls.
+
+[moby-dick](scenes-v2/moby-dick.md) · [divine-comedy](scenes-v2/divine-comedy.md) · [homer](scenes-v2/homer.md) · [Baseline 8e5e1cc](https://github.com/spincyc/mythograph/tree/8e5e1ccf4c69729922f7f3328c3ff97ae81150cf)
 
 ## Waves 15–21
 

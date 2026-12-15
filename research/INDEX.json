@@ -5334,6 +5334,59 @@
       ],
       "confidence": "The Gutenberg files of Dryden and Butler and the bundled Douay-Rheims were read directly. File lines count from the header. The comparison is editorial. The Gospel crossing is a separate episode, and no modern coordinates are assumed for Homeric islands.",
       "summary": "Who keeps a ship afloat? Begin with a city imagined as a vessel. Follow a fleet out of Tyre, a solitary raft out of Ogygia and three sleepers aboard ships in trouble. Return to the waterfront to hear what the pilots have lost."
+    },
+    {
+      "path": "research/scenes-v2/moby-dick.json",
+      "brief": "research/scenes-v2/moby-dick.md",
+      "track": "scenes-v2",
+      "wave": 24,
+      "status": "review-ready",
+      "baseline": "8e5e1ccf4c69729922f7f3328c3ff97ae81150cf",
+      "title": "Moby-Dick | Who heard the answer?",
+      "targets": [
+        "moby-dick",
+        "moby-dick-timeline",
+        "moby-dick-ledger",
+        "motif-concordance"
+      ],
+      "confidence": "Direct HTML token hashes and plain-text spans. The partition, readings, camera centres and comparison of meetings are editorial. No chase longitude is printed.",
+      "summary": "Read 135 chapters as 17 movements. Nine encounters carry different kinds of news. A 12-term concordance locates 3,087 hits in 213,343 tokens and keeps the Epilogue separate."
+    },
+    {
+      "path": "research/scenes-v2/divine-comedy.json",
+      "brief": "research/scenes-v2/divine-comedy.md",
+      "track": "scenes-v2",
+      "wave": 24,
+      "status": "review-ready",
+      "baseline": "8e5e1ccf4c69729922f7f3328c3ff97ae81150cf",
+      "title": "Dante’s moving sky and the voices of the Comedy",
+      "targets": [
+        "divine-comedy",
+        "divine-comedy-timeline",
+        "divine-comedy-cosmology",
+        "ephemeris"
+      ],
+      "confidence": "High for the line grids and cited words. Names, voice breaks and astronomical interpretations require editorial judgment. A time window groups scenes and cannot establish an hour for each canto.",
+      "summary": "Align all 14,233 verse positions in Italian and English. Follow the speakers through 100 cantos, change clocks at the centre of the earth and compare four horizons before the pilgrimage leaves measurable time."
+    },
+    {
+      "path": "research/scenes-v2/homer.json",
+      "brief": "research/scenes-v2/homer.md",
+      "track": "scenes-v2",
+      "wave": 24,
+      "status": "review-ready",
+      "baseline": "8e5e1ccf4c69729922f7f3328c3ff97ae81150cf",
+      "title": "Homer | Two counts at the muster, two times at the hearth",
+      "targets": [
+        "iliad",
+        "iliad-timeline",
+        "iliad-ledger",
+        "odyssey",
+        "odyssey-timeline",
+        "odyssey-itinerary"
+      ],
+      "confidence": "The English partition covers both poems. Each Catalogue entry has separate Greek and English locators. Disguise, retrospective and descriptive categories remain editorial, as do cross-language search windows.",
+      "summary": "888 scenes across 48 books. The Abantes account for the difference between 1,186 Greek ships and 1,196 in Butler. Compare the shield panels with a nested account of the scar."
     }
   ],
   "batches": [
@@ -5959,6 +6012,17 @@
         "research/tours-v2/shadow.json",
         "research/tours-v2/deep-time.json",
         "research/tours-v2/sea.json"
+      ]
+    },
+    {
+      "wave": 24,
+      "baseline": "8e5e1ccf4c69729922f7f3328c3ff97ae81150cf",
+      "title": "Read Melville, Dante and Homer against full editions",
+      "findings": "The 135 numbered chapters of Moby-Dick yield 3,087 matches for twelve exact forms. Follow encounters and changes of speaker across all 100 cantos of the Comedy, keeping imprecise astronomical hours open. The two Homeric epics span 48 books. The Abantes account for a ten-ship discrepancy between the Greek catalogue and Butler’s translation. Each JSON includes a full-text replay in addition to its offline controls.",
+      "paths": [
+        "research/scenes-v2/moby-dick.json",
+        "research/scenes-v2/divine-comedy.json",
+        "research/scenes-v2/homer.json"
       ]
     }
   ]
