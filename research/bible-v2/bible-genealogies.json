@@ -1,0 +1,2420 @@
+{
+  "id": "bible-genealogies",
+  "title": "From Noe to David and two lineages of Jesus",
+  "summary": "Follow the Table of Nations, Jacob’s households and the Davidic house. Matthew gives three fourteens but lists 41 positions along the direct line under the stated counting rule. Luke runs back through Adam to God in 77 positions.",
+  "confidence": "Directly checked in the bundled 1899 text. Alignments, compressed generations and name equivalences are editorial. No biological harmonization is assumed.",
+  "targets": [
+    "atlas/bible",
+    "genealogy",
+    "witness comparison"
+  ],
+  "baseline": "c4562dced876b97cfa2183e0d76da9deca4d531b",
+  "edition": {
+    "name": "Douay-Rheims 1899",
+    "path": "data/bible/dra.txt",
+    "sha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0",
+    "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt",
+    "fragment": "Append #L and the one-based line keyed by verse in lines."
+  },
+  "schema": {
+    "nodes": [
+      "id",
+      "label",
+      "verse",
+      "x",
+      "y"
+    ],
+    "edges": [
+      "from",
+      "to",
+      "relation",
+      "verses",
+      "evidence"
+    ],
+    "edgeId": "from + \"/\" + relation + \"/\" + to",
+    "views": "Prefix before first hyphen. Coordinates are grid units within each independent view. Names at nodes are exact substrings of the cited verse. A relation can span several verses.",
+    "evidence": {
+      "primary": "Wording or relationship in the local witness. This describes the passage alone.",
+      "inferred": "Editorial alignment, selection, display, spelling bridge or ambiguous antecedent.",
+      "disputed": "Incompatible readings if equated. Preserve separate witness nodes and typed edges.",
+      "secondary": "No guides used."
+    },
+    "direction": "Older to younger except husband-of and sibling-of, read in the stated direction. Gospel reading order is stored separately.",
+    "viewsById": {
+      "t": "Genesis 10",
+      "p": "Patriarchs and Israel",
+      "r": "Ruth 4",
+      "c": "1 Paralipomenon 2–3",
+      "s": "2 Kings 3 and 5",
+      "m": "Matthew 1",
+      "l": "Luke 3"
+    },
+    "relations": {
+      "lists": "The source lists the second name under the first. This includes groups and eponyms.",
+      "begot": "Generation formula, potentially compressed.",
+      "son": "The second name is listed as son of the first.",
+      "daughter": "The second name is listed as daughter of the first.",
+      "of": "Luke’s ancestry formula with older position first.",
+      "divine-origin": "Luke’s terminal attribution to God.",
+      "origin-candidate": "Proposed antecedent of a relative clause."
+    }
+  },
+  "table": {
+    "chapter": [
+      "GEN 10:1",
+      "GEN 10:2",
+      "GEN 10:3",
+      "GEN 10:4",
+      "GEN 10:5",
+      "GEN 10:6",
+      "GEN 10:7",
+      "GEN 10:8",
+      "GEN 10:9",
+      "GEN 10:10",
+      "GEN 10:11",
+      "GEN 10:12",
+      "GEN 10:13",
+      "GEN 10:14",
+      "GEN 10:15",
+      "GEN 10:16",
+      "GEN 10:17",
+      "GEN 10:18",
+      "GEN 10:19",
+      "GEN 10:20",
+      "GEN 10:21",
+      "GEN 10:22",
+      "GEN 10:23",
+      "GEN 10:24",
+      "GEN 10:25",
+      "GEN 10:26",
+      "GEN 10:27",
+      "GEN 10:28",
+      "GEN 10:29",
+      "GEN 10:30",
+      "GEN 10:31",
+      "GEN 10:32"
+    ],
+    "roots": [
+      "t-japheth",
+      "t-cham",
+      "t-sem"
+    ],
+    "context": [
+      {
+        "id": "t-islands",
+        "verses": [
+          "GEN 10:5"
+        ],
+        "detail": "Language and island distribution"
+      },
+      {
+        "id": "t-cities",
+        "verses": [
+          "GEN 10:9",
+          "GEN 10:10",
+          "GEN 10:11",
+          "GEN 10:12"
+        ],
+        "detail": "Nemrod’s kingdom and Assur’s buildings. Keep the builder outside the pedigree of Sem pending identification."
+      },
+      {
+        "id": "t-limits",
+        "verses": [
+          "GEN 10:19"
+        ],
+        "detail": "Chanaan’s boundary from Sidon"
+      },
+      {
+        "id": "t-tongues",
+        "verses": [
+          "GEN 10:20",
+          "GEN 10:21"
+        ],
+        "detail": "Kindreds and Sem as father of all the children of Heber"
+      },
+      {
+        "id": "t-dwellings",
+        "verses": [
+          "GEN 10:30",
+          "GEN 10:31",
+          "GEN 10:32"
+        ],
+        "detail": "Messa to Sephar and two summaries"
+      }
+    ],
+    "ambiguity": {
+      "verse": "GEN 10:14",
+      "evidence": "inferred",
+      "source": "t-chasluim",
+      "alternative": "t-mesraim",
+      "targets": [
+        "t-philistines",
+        "t-capthorim"
+      ],
+      "rule": "Render the relative clause with a bracket. Nearest antecedent is a display choice. Suppress both candidate edges in the literal list view."
+    }
+  },
+  "nameForms": [
+    {
+      "node": "p-abram",
+      "form": "Abraham",
+      "verses": [
+        "GEN 17:5"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "node": "p-sarai",
+      "form": "Sara",
+      "verses": [
+        "GEN 17:15"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "node": "p-jacob",
+      "form": "Israel",
+      "verses": [
+        "GEN 32:28"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "node": "p-benjamin",
+      "form": "Benoni",
+      "verses": [
+        "GEN 35:18"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "node": "m-25",
+      "form": "Manesses",
+      "verses": [
+        "MAT 1:10"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "tribes": {
+    "sons": [
+      "p-ruben",
+      "p-simeon",
+      "p-levi",
+      "p-juda",
+      "p-issachar",
+      "p-zabulon",
+      "p-joseph",
+      "p-benjamin",
+      "p-dan",
+      "p-nephtali",
+      "p-gad",
+      "p-aser"
+    ],
+    "blessing": [
+      {
+        "node": "p-ruben",
+        "verses": [
+          "GEN 49:3",
+          "GEN 49:4"
+        ]
+      },
+      {
+        "node": "p-simeon",
+        "verses": [
+          "GEN 49:5",
+          "GEN 49:6",
+          "GEN 49:7"
+        ]
+      },
+      {
+        "node": "p-levi",
+        "verses": [
+          "GEN 49:5",
+          "GEN 49:6",
+          "GEN 49:7"
+        ]
+      },
+      {
+        "node": "p-juda",
+        "verses": [
+          "GEN 49:8",
+          "GEN 49:9",
+          "GEN 49:10",
+          "GEN 49:11",
+          "GEN 49:12"
+        ]
+      },
+      {
+        "node": "p-zabulon",
+        "verses": [
+          "GEN 49:13"
+        ]
+      },
+      {
+        "node": "p-issachar",
+        "verses": [
+          "GEN 49:14",
+          "GEN 49:15"
+        ]
+      },
+      {
+        "node": "p-dan",
+        "verses": [
+          "GEN 49:16",
+          "GEN 49:17"
+        ]
+      },
+      {
+        "node": "p-gad",
+        "verses": [
+          "GEN 49:19"
+        ]
+      },
+      {
+        "node": "p-aser",
+        "verses": [
+          "GEN 49:20"
+        ]
+      },
+      {
+        "node": "p-nephtali",
+        "verses": [
+          "GEN 49:21"
+        ]
+      },
+      {
+        "node": "p-joseph",
+        "verses": [
+          "GEN 49:22",
+          "GEN 49:23",
+          "GEN 49:24",
+          "GEN 49:25",
+          "GEN 49:26"
+        ]
+      },
+      {
+        "node": "p-benjamin",
+        "verses": [
+          "GEN 49:27"
+        ]
+      }
+    ],
+    "scope": [
+      "GEN 35:22",
+      "GEN 35:23",
+      "GEN 35:24",
+      "GEN 35:25",
+      "GEN 35:26",
+      "GEN 49:1",
+      "GEN 49:2",
+      "GEN 49:18",
+      "GEN 49:28"
+    ],
+    "allotments": [
+      "p-ruben",
+      "p-simeon",
+      "p-juda",
+      "p-issachar",
+      "p-zabulon",
+      "p-benjamin",
+      "p-dan",
+      "p-nephtali",
+      "p-gad",
+      "p-aser",
+      "p-manasses",
+      "p-ephraim"
+    ],
+    "allotmentEvidence": "inferred",
+    "allotmentRefs": [
+      "GEN 48:5",
+      "GEN 48:6",
+      "JOS 14:2",
+      "JOS 14:3",
+      "JOS 14:4"
+    ]
+  },
+  "reading": {
+    "m": [
+      "m-01",
+      "m-02",
+      "m-03",
+      "m-04",
+      "m-05",
+      "m-06",
+      "m-07",
+      "m-08",
+      "m-09",
+      "m-10",
+      "m-11",
+      "m-12",
+      "m-13",
+      "m-14",
+      "m-15",
+      "m-16",
+      "m-17",
+      "m-18",
+      "m-19",
+      "m-20",
+      "m-21",
+      "m-22",
+      "m-23",
+      "m-24",
+      "m-25",
+      "m-26",
+      "m-27",
+      "m-28",
+      "m-29",
+      "m-30",
+      "m-31",
+      "m-32",
+      "m-33",
+      "m-34",
+      "m-35",
+      "m-36",
+      "m-37",
+      "m-38",
+      "m-39",
+      "m-40",
+      "m-41"
+    ],
+    "l": [
+      "l-01",
+      "l-02",
+      "l-03",
+      "l-04",
+      "l-05",
+      "l-06",
+      "l-07",
+      "l-08",
+      "l-09",
+      "l-10",
+      "l-11",
+      "l-12",
+      "l-13",
+      "l-14",
+      "l-15",
+      "l-16",
+      "l-17",
+      "l-18",
+      "l-19",
+      "l-20",
+      "l-21",
+      "l-22",
+      "l-23",
+      "l-24",
+      "l-25",
+      "l-26",
+      "l-27",
+      "l-28",
+      "l-29",
+      "l-30",
+      "l-31",
+      "l-32",
+      "l-33",
+      "l-34",
+      "l-35",
+      "l-36",
+      "l-37",
+      "l-38",
+      "l-39",
+      "l-40",
+      "l-41",
+      "l-42",
+      "l-43",
+      "l-44",
+      "l-45",
+      "l-46",
+      "l-47",
+      "l-48",
+      "l-49",
+      "l-50",
+      "l-51",
+      "l-52",
+      "l-53",
+      "l-54",
+      "l-55",
+      "l-56",
+      "l-57",
+      "l-58",
+      "l-59",
+      "l-60",
+      "l-61",
+      "l-62",
+      "l-63",
+      "l-64",
+      "l-65",
+      "l-66",
+      "l-67",
+      "l-68",
+      "l-69",
+      "l-70",
+      "l-71",
+      "l-72",
+      "l-73",
+      "l-74",
+      "l-75",
+      "l-76",
+      "l-77"
+    ]
+  },
+  "counts": {
+    "m": {
+      "header": [
+        "MAT 1:1"
+      ],
+      "declaredAt": [
+        "MAT 1:17"
+      ],
+      "declared": [
+        14,
+        14,
+        14
+      ],
+      "positions": 41,
+      "begotStepsOnSpine": 39,
+      "displayBands": [
+        [
+          "m-01",
+          "m-14"
+        ],
+        [
+          "m-15",
+          "m-28"
+        ],
+        [
+          "m-28",
+          "m-41"
+        ]
+      ],
+      "displayEvidence": "inferred",
+      "rule": "Count Jechonias at both sides of the displacement for this illustration. The final slot follows Mary’s maternity and Joseph’s marriage. No Joseph begot Jesus edge."
+    },
+    "l": {
+      "positions": 77,
+      "throughAdamInclusive": 76,
+      "throughAbrahamInclusive": 56,
+      "throughDavidInclusive": 43,
+      "stepsIncludingDivineTerminal": 76,
+      "rule": "Read upward. Count every role once per occurrence, including the second Jesus. The final step to God has its own type."
+    }
+  },
+  "compare": {
+    "evidence": "inferred",
+    "columns": [
+      "m",
+      "l"
+    ],
+    "order": "Ancestor first. Within each block zip by ordinal with null padding on the shorter side. Only the named anchors align. Other rows are packing, never identity or elapsed time.",
+    "anchors": [
+      [
+        "m-01",
+        "l-56"
+      ],
+      [
+        "m-02",
+        "l-55"
+      ],
+      [
+        "m-03",
+        "l-54"
+      ],
+      [
+        "m-04",
+        "l-53"
+      ],
+      [
+        "m-05",
+        "l-52"
+      ],
+      [
+        "m-06",
+        "l-51"
+      ],
+      [
+        "m-07",
+        "l-50"
+      ],
+      [
+        "m-08",
+        "l-49"
+      ],
+      [
+        "m-09",
+        "l-48"
+      ],
+      [
+        "m-10",
+        "l-47"
+      ],
+      [
+        "m-11",
+        "l-46"
+      ],
+      [
+        "m-12",
+        "l-45"
+      ],
+      [
+        "m-13",
+        "l-44"
+      ],
+      [
+        "m-14",
+        "l-43"
+      ],
+      [
+        "m-29",
+        "l-22"
+      ],
+      [
+        "m-30",
+        "l-21"
+      ],
+      [
+        "m-40",
+        "l-02"
+      ],
+      [
+        "m-41",
+        "l-01"
+      ]
+    ],
+    "rows": [
+      [
+        null,
+        "l-77"
+      ],
+      [
+        null,
+        "l-76"
+      ],
+      [
+        null,
+        "l-75"
+      ],
+      [
+        null,
+        "l-74"
+      ],
+      [
+        null,
+        "l-73"
+      ],
+      [
+        null,
+        "l-72"
+      ],
+      [
+        null,
+        "l-71"
+      ],
+      [
+        null,
+        "l-70"
+      ],
+      [
+        null,
+        "l-69"
+      ],
+      [
+        null,
+        "l-68"
+      ],
+      [
+        null,
+        "l-67"
+      ],
+      [
+        null,
+        "l-66"
+      ],
+      [
+        null,
+        "l-65"
+      ],
+      [
+        null,
+        "l-64"
+      ],
+      [
+        null,
+        "l-63"
+      ],
+      [
+        null,
+        "l-62"
+      ],
+      [
+        null,
+        "l-61"
+      ],
+      [
+        null,
+        "l-60"
+      ],
+      [
+        null,
+        "l-59"
+      ],
+      [
+        null,
+        "l-58"
+      ],
+      [
+        null,
+        "l-57"
+      ],
+      [
+        "m-01",
+        "l-56"
+      ],
+      [
+        "m-02",
+        "l-55"
+      ],
+      [
+        "m-03",
+        "l-54"
+      ],
+      [
+        "m-04",
+        "l-53"
+      ],
+      [
+        "m-05",
+        "l-52"
+      ],
+      [
+        "m-06",
+        "l-51"
+      ],
+      [
+        "m-07",
+        "l-50"
+      ],
+      [
+        "m-08",
+        "l-49"
+      ],
+      [
+        "m-09",
+        "l-48"
+      ],
+      [
+        "m-10",
+        "l-47"
+      ],
+      [
+        "m-11",
+        "l-46"
+      ],
+      [
+        "m-12",
+        "l-45"
+      ],
+      [
+        "m-13",
+        "l-44"
+      ],
+      [
+        "m-14",
+        "l-43"
+      ],
+      [
+        "m-15",
+        "l-42"
+      ],
+      [
+        "m-16",
+        "l-41"
+      ],
+      [
+        "m-17",
+        "l-40"
+      ],
+      [
+        "m-18",
+        "l-39"
+      ],
+      [
+        "m-19",
+        "l-38"
+      ],
+      [
+        "m-20",
+        "l-37"
+      ],
+      [
+        "m-21",
+        "l-36"
+      ],
+      [
+        "m-22",
+        "l-35"
+      ],
+      [
+        "m-23",
+        "l-34"
+      ],
+      [
+        "m-24",
+        "l-33"
+      ],
+      [
+        "m-25",
+        "l-32"
+      ],
+      [
+        "m-26",
+        "l-31"
+      ],
+      [
+        "m-27",
+        "l-30"
+      ],
+      [
+        "m-28",
+        "l-29"
+      ],
+      [
+        null,
+        "l-28"
+      ],
+      [
+        null,
+        "l-27"
+      ],
+      [
+        null,
+        "l-26"
+      ],
+      [
+        null,
+        "l-25"
+      ],
+      [
+        null,
+        "l-24"
+      ],
+      [
+        null,
+        "l-23"
+      ],
+      [
+        "m-29",
+        "l-22"
+      ],
+      [
+        "m-30",
+        "l-21"
+      ],
+      [
+        "m-31",
+        "l-20"
+      ],
+      [
+        "m-32",
+        "l-19"
+      ],
+      [
+        "m-33",
+        "l-18"
+      ],
+      [
+        "m-34",
+        "l-17"
+      ],
+      [
+        "m-35",
+        "l-16"
+      ],
+      [
+        "m-36",
+        "l-15"
+      ],
+      [
+        "m-37",
+        "l-14"
+      ],
+      [
+        "m-38",
+        "l-13"
+      ],
+      [
+        "m-39",
+        "l-12"
+      ],
+      [
+        null,
+        "l-11"
+      ],
+      [
+        null,
+        "l-10"
+      ],
+      [
+        null,
+        "l-09"
+      ],
+      [
+        null,
+        "l-08"
+      ],
+      [
+        null,
+        "l-07"
+      ],
+      [
+        null,
+        "l-06"
+      ],
+      [
+        null,
+        "l-05"
+      ],
+      [
+        null,
+        "l-04"
+      ],
+      [
+        null,
+        "l-03"
+      ],
+      [
+        "m-40",
+        "l-02"
+      ],
+      [
+        "m-41",
+        "l-01"
+      ]
+    ]
+  },
+  "bridges": [
+    {
+      "id": "mesram",
+      "nodes": [
+        "t-mesram",
+        "t-mesraim"
+      ],
+      "detail": "Compare the two forms when expanding Cham. Keep the source nodes separate.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "noe",
+      "nodes": [
+        "t-noe",
+        "p-noe"
+      ],
+      "detail": "Compare the table with the continuous patriarchal line.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "sem",
+      "nodes": [
+        "t-sem",
+        "p-sem"
+      ],
+      "detail": "Compare the table with the continuous patriarchal line.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "arphaxad",
+      "nodes": [
+        "t-arphaxad",
+        "p-arphaxad"
+      ],
+      "detail": "Compare the table with the continuous patriarchal line.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "sale",
+      "nodes": [
+        "t-sale",
+        "p-sale"
+      ],
+      "detail": "Compare the table with the continuous patriarchal line.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "heber",
+      "nodes": [
+        "t-heber",
+        "p-heber"
+      ],
+      "detail": "Compare the table with the continuous patriarchal line.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "phaleg",
+      "nodes": [
+        "t-phaleg",
+        "p-phaleg"
+      ],
+      "detail": "Compare the table with the continuous patriarchal line.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "judah",
+      "nodes": [
+        "p-juda",
+        "c-juda",
+        "m-04",
+        "l-53"
+      ],
+      "detail": "Genesis and Paralipomenon use Juda where both Gospel lists use Judas.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "ruth-phares",
+      "nodes": [
+        "p-phares",
+        "r-phares",
+        "c-phares",
+        "m-05",
+        "l-52"
+      ],
+      "detail": "Compare by position in the closing line of Ruth. Retain each spelling.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "ruth-esron",
+      "nodes": [
+        "r-esron",
+        "c-hesron",
+        "m-06",
+        "l-51"
+      ],
+      "detail": "Compare by position in the closing line of Ruth. Retain each spelling.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "ruth-aram",
+      "nodes": [
+        "r-aram",
+        "c-ram",
+        "m-07",
+        "l-50"
+      ],
+      "detail": "Compare by position in the closing line of Ruth. Retain each spelling.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "ruth-aminadab",
+      "nodes": [
+        "r-aminadab",
+        "c-aminadab",
+        "m-08",
+        "l-49"
+      ],
+      "detail": "Compare by position in the closing line of Ruth. Retain each spelling.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "ruth-nahasson",
+      "nodes": [
+        "r-nahasson",
+        "c-nahasson",
+        "m-09",
+        "l-48"
+      ],
+      "detail": "Compare by position in the closing line of Ruth. Retain each spelling.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "ruth-salmon",
+      "nodes": [
+        "r-salmon",
+        "c-salma",
+        "m-10",
+        "l-47"
+      ],
+      "detail": "Compare by position in the closing line of Ruth. Retain each spelling.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "ruth-booz",
+      "nodes": [
+        "r-booz",
+        "c-boot",
+        "m-11",
+        "l-46"
+      ],
+      "detail": "Compare by position in the closing line of Ruth. Retain each spelling.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "ruth-obed",
+      "nodes": [
+        "r-obed",
+        "c-obed",
+        "m-12",
+        "l-45"
+      ],
+      "detail": "Compare by position in the closing line of Ruth. Retain each spelling.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "ruth-isai",
+      "nodes": [
+        "r-isai",
+        "c-isai",
+        "m-13",
+        "l-44"
+      ],
+      "detail": "Compare by position in the closing line of Ruth. Retain each spelling.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "ruth-david",
+      "nodes": [
+        "r-david",
+        "c-david",
+        "m-14",
+        "l-43",
+        "s-david"
+      ],
+      "detail": "Compare by position in the closing line of Ruth. Retain each spelling.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "maternity",
+      "nodes": [
+        "r-ruth",
+        "m-ruth",
+        "r-obed",
+        "m-12"
+      ],
+      "detail": "The neighbours speak of a son born to Noemi. Read beside Ruth’s delivery and Matthew’s identification.",
+      "evidence": "inferred",
+      "verses": [
+        "RUT 4:13",
+        "RUT 4:14",
+        "RUT 4:15",
+        "RUT 4:16",
+        "RUT 4:17",
+        "MAT 1:5"
+      ]
+    },
+    {
+      "id": "abigail",
+      "nodes": [
+        "c-daniel",
+        "s-cheleab"
+      ],
+      "detail": "The second son at Hebron by Abigail has different names. The texts alone do not settle whether they are aliases.",
+      "evidence": "disputed",
+      "verses": [
+        "1CH 3:1",
+        "2SA 3:3"
+      ]
+    },
+    {
+      "id": "bethsabee",
+      "nodes": [
+        "m-wife-of-urias",
+        "s-bethsabee",
+        "c-bethsabee"
+      ],
+      "detail": "Matthew leaves the woman unnamed. Compare the wife of Urias and the mother of Solomon.",
+      "evidence": "inferred",
+      "verses": [
+        "2SA 11:3",
+        "2SA 12:24",
+        "1CH 3:5",
+        "MAT 1:6"
+      ]
+    },
+    {
+      "id": "david-fork",
+      "nodes": [
+        "m-14",
+        "m-15",
+        "l-43",
+        "l-42",
+        "c-solomon",
+        "c-nathan"
+      ],
+      "detail": "Different branches via Solomon and Nathan. Both appear among the four sons by Bethsabee.",
+      "evidence": "disputed",
+      "verses": [
+        "1CH 3:5",
+        "MAT 1:6",
+        "LUK 3:31"
+      ]
+    },
+    {
+      "id": "joram",
+      "nodes": [
+        "m-20",
+        "m-21",
+        "c-joram",
+        "c-ochozias",
+        "c-joas",
+        "c-amasias",
+        "c-azarias"
+      ],
+      "detail": "Aligning Ozias with Azarias leaves three intervening names in Paralipomenon. Do not interpolate them into Matthew.",
+      "evidence": "inferred",
+      "verses": [
+        "1CH 3:11",
+        "1CH 3:12",
+        "MAT 1:8"
+      ]
+    },
+    {
+      "id": "josias",
+      "nodes": [
+        "m-27",
+        "m-28",
+        "c-josias",
+        "c-joakim",
+        "c-jechonias"
+      ],
+      "detail": "A direct begot formula in Matthew spans Joakim in the royal list.",
+      "evidence": "disputed",
+      "verses": [
+        "1CH 3:15",
+        "1CH 3:16",
+        "MAT 1:11"
+      ]
+    },
+    {
+      "id": "salathiel",
+      "nodes": [
+        "m-28",
+        "m-29",
+        "l-23",
+        "l-22",
+        "c-salathiel"
+      ],
+      "detail": "Matthew and Paralipomenon list Jechonias before Salathiel. Luke gives Neri.",
+      "evidence": "disputed",
+      "verses": [
+        "1CH 3:17",
+        "MAT 1:12",
+        "LUK 3:27"
+      ]
+    },
+    {
+      "id": "zorobabel",
+      "nodes": [
+        "m-29",
+        "m-30",
+        "l-22",
+        "l-21",
+        "c-phadaia",
+        "c-zorobabel"
+      ],
+      "detail": "Both Gospels give Salathiel. Paralipomenon gives Phadaia and lists Salathiel separately.",
+      "evidence": "disputed",
+      "verses": [
+        "1CH 3:17",
+        "1CH 3:18",
+        "1CH 3:19",
+        "MAT 1:12",
+        "LUK 3:27"
+      ]
+    },
+    {
+      "id": "exit",
+      "nodes": [
+        "m-30",
+        "m-31",
+        "l-21",
+        "l-20"
+      ],
+      "detail": "Abiud and Reza continue distinct branches after two matching names.",
+      "evidence": "inferred",
+      "verses": []
+    },
+    {
+      "id": "joseph",
+      "nodes": [
+        "m-39",
+        "m-40",
+        "l-03",
+        "l-02"
+      ],
+      "detail": "Jacob and Heli occupy the prior position. Neither passage identifies Heli as Mary’s father.",
+      "evidence": "disputed",
+      "verses": [
+        "MAT 1:16",
+        "LUK 3:23"
+      ]
+    },
+    {
+      "id": "birth",
+      "nodes": [
+        "m-40",
+        "m-mary",
+        "m-41",
+        "l-02",
+        "l-01"
+      ],
+      "detail": "Marriage plus birth and supposed sonship require different edge types.",
+      "evidence": "inferred",
+      "verses": [
+        "MAT 1:16",
+        "MAT 1:18",
+        "LUK 3:23"
+      ]
+    },
+    {
+      "id": "cainan",
+      "nodes": [
+        "t-arphaxad",
+        "t-sale",
+        "p-arphaxad",
+        "p-sale",
+        "l-65",
+        "l-64",
+        "l-63"
+      ],
+      "detail": "Luke inserts a Cainan between Arphaxad and Sale compared with both Genesis lists. Keep the earlier Cainan separate.",
+      "evidence": "disputed",
+      "verses": [
+        "GEN 10:24",
+        "GEN 11:12",
+        "LUK 3:35",
+        "LUK 3:36",
+        "LUK 3:37"
+      ]
+    }
+  ],
+  "royal": {
+    "scope": [
+      "1CH 3:1",
+      "1CH 3:2",
+      "1CH 3:3",
+      "1CH 3:4",
+      "1CH 3:5",
+      "1CH 3:6",
+      "1CH 3:7",
+      "1CH 3:8",
+      "1CH 3:9",
+      "1CH 3:10",
+      "1CH 3:11",
+      "1CH 3:12",
+      "1CH 3:13",
+      "1CH 3:14",
+      "1CH 3:15",
+      "1CH 3:16",
+      "1CH 3:17",
+      "1CH 3:18",
+      "1CH 3:19",
+      "1CH 3:20",
+      "1CH 3:21",
+      "1CH 3:22",
+      "1CH 3:23",
+      "1CH 3:24",
+      "2SA 3:2",
+      "2SA 3:3",
+      "2SA 3:4",
+      "2SA 3:5",
+      "2SA 5:13",
+      "2SA 5:14",
+      "2SA 5:15",
+      "2SA 5:16"
+    ],
+    "sonsByCity": {
+      "c": {
+        "Hebron": [
+          "c-amnon",
+          "c-daniel",
+          "c-absalom",
+          "c-adonias",
+          "c-saphatias",
+          "c-jethrahem"
+        ],
+        "Jerusalem": [
+          "c-simmaa",
+          "c-sobab",
+          "c-nathan",
+          "c-solomon",
+          "c-jebaar",
+          "c-elisama",
+          "c-eliphaleeh",
+          "c-noge",
+          "c-nepheg",
+          "c-japhia",
+          "c-elisama2",
+          "c-eliada",
+          "c-elipheleth"
+        ]
+      },
+      "s": {
+        "Hebron": [
+          "s-amnon",
+          "s-cheleab",
+          "s-absalom",
+          "s-adonias",
+          "s-saphathia",
+          "s-jethraam"
+        ],
+        "Jerusalem": [
+          "s-samua",
+          "s-sobab",
+          "s-nathan",
+          "s-solomon",
+          "s-jebahar",
+          "s-elisua",
+          "s-nepheg",
+          "s-japhia",
+          "s-elisama",
+          "s-elioda",
+          "s-eliphaleth"
+        ]
+      }
+    },
+    "countTension": {
+      "evidence": "disputed",
+      "verse": "1CH 3:22",
+      "stated": 6,
+      "named": 5,
+      "rule": "No placeholder sixth person. Show the stated number beside five names."
+    }
+  },
+  "lines": {
+    "GEN 5:3": 109,
+    "GEN 5:6": 112,
+    "GEN 5:9": 115,
+    "GEN 5:12": 118,
+    "GEN 5:15": 121,
+    "GEN 5:18": 124,
+    "GEN 5:21": 127,
+    "GEN 5:25": 131,
+    "GEN 5:30": 136,
+    "GEN 5:32": 138,
+    "GEN 10:1": 236,
+    "GEN 10:2": 237,
+    "GEN 10:3": 238,
+    "GEN 10:4": 239,
+    "GEN 10:5": 240,
+    "GEN 10:6": 241,
+    "GEN 10:7": 242,
+    "GEN 10:8": 243,
+    "GEN 10:9": 244,
+    "GEN 10:10": 245,
+    "GEN 10:11": 246,
+    "GEN 10:12": 247,
+    "GEN 10:13": 248,
+    "GEN 10:14": 249,
+    "GEN 10:15": 250,
+    "GEN 10:16": 251,
+    "GEN 10:17": 252,
+    "GEN 10:18": 253,
+    "GEN 10:19": 254,
+    "GEN 10:20": 255,
+    "GEN 10:21": 256,
+    "GEN 10:22": 257,
+    "GEN 10:23": 258,
+    "GEN 10:24": 259,
+    "GEN 10:25": 260,
+    "GEN 10:26": 261,
+    "GEN 10:27": 262,
+    "GEN 10:28": 263,
+    "GEN 10:29": 264,
+    "GEN 10:30": 265,
+    "GEN 10:31": 266,
+    "GEN 10:32": 267,
+    "GEN 11:10": 277,
+    "GEN 11:12": 279,
+    "GEN 11:14": 281,
+    "GEN 11:16": 283,
+    "GEN 11:18": 285,
+    "GEN 11:20": 287,
+    "GEN 11:22": 289,
+    "GEN 11:24": 291,
+    "GEN 11:27": 294,
+    "GEN 11:29": 296,
+    "GEN 16:15": 397,
+    "GEN 17:5": 403,
+    "GEN 17:15": 413,
+    "GEN 21:3": 517,
+    "GEN 25:1": 660,
+    "GEN 25:2": 661,
+    "GEN 25:21": 680,
+    "GEN 25:22": 681,
+    "GEN 25:23": 682,
+    "GEN 25:24": 683,
+    "GEN 25:25": 684,
+    "GEN 32:28": 957,
+    "GEN 35:18": 1030,
+    "GEN 35:22": 1034,
+    "GEN 35:23": 1035,
+    "GEN 35:24": 1036,
+    "GEN 35:25": 1037,
+    "GEN 35:26": 1038,
+    "GEN 46:8": 1395,
+    "GEN 46:12": 1399,
+    "GEN 46:15": 1402,
+    "GEN 46:20": 1407,
+    "GEN 48:1": 1453,
+    "GEN 48:2": 1454,
+    "GEN 48:3": 1455,
+    "GEN 48:4": 1456,
+    "GEN 48:5": 1457,
+    "GEN 48:6": 1458,
+    "GEN 49:1": 1475,
+    "GEN 49:2": 1476,
+    "GEN 49:3": 1477,
+    "GEN 49:4": 1478,
+    "GEN 49:5": 1479,
+    "GEN 49:6": 1480,
+    "GEN 49:7": 1481,
+    "GEN 49:8": 1482,
+    "GEN 49:9": 1483,
+    "GEN 49:10": 1484,
+    "GEN 49:11": 1485,
+    "GEN 49:12": 1486,
+    "GEN 49:13": 1487,
+    "GEN 49:14": 1488,
+    "GEN 49:15": 1489,
+    "GEN 49:16": 1490,
+    "GEN 49:17": 1491,
+    "GEN 49:18": 1492,
+    "GEN 49:19": 1493,
+    "GEN 49:20": 1494,
+    "GEN 49:21": 1495,
+    "GEN 49:22": 1496,
+    "GEN 49:23": 1497,
+    "GEN 49:24": 1498,
+    "GEN 49:25": 1499,
+    "GEN 49:26": 1500,
+    "GEN 49:27": 1501,
+    "GEN 49:28": 1502,
+    "JOS 14:2": 6187,
+    "JOS 14:3": 6188,
+    "JOS 14:4": 6189,
+    "RUT 4:13": 7199,
+    "RUT 4:14": 7200,
+    "RUT 4:15": 7201,
+    "RUT 4:16": 7202,
+    "RUT 4:17": 7203,
+    "RUT 4:18": 7204,
+    "RUT 4:19": 7205,
+    "RUT 4:20": 7206,
+    "RUT 4:21": 7207,
+    "RUT 4:22": 7208,
+    "2SA 3:2": 8080,
+    "2SA 3:3": 8081,
+    "2SA 3:4": 8082,
+    "2SA 3:5": 8083,
+    "2SA 5:13": 8142,
+    "2SA 5:14": 8143,
+    "2SA 5:15": 8144,
+    "2SA 5:16": 8145,
+    "2SA 11:3": 8259,
+    "2SA 12:24": 8307,
+    "1CH 2:3": 10307,
+    "1CH 2:4": 10308,
+    "1CH 2:5": 10309,
+    "1CH 2:9": 10313,
+    "1CH 2:10": 10314,
+    "1CH 2:11": 10315,
+    "1CH 2:12": 10316,
+    "1CH 2:13": 10317,
+    "1CH 2:14": 10318,
+    "1CH 2:15": 10319,
+    "1CH 3:1": 10360,
+    "1CH 3:2": 10361,
+    "1CH 3:3": 10362,
+    "1CH 3:4": 10363,
+    "1CH 3:5": 10364,
+    "1CH 3:6": 10365,
+    "1CH 3:7": 10366,
+    "1CH 3:8": 10367,
+    "1CH 3:9": 10368,
+    "1CH 3:10": 10369,
+    "1CH 3:11": 10370,
+    "1CH 3:12": 10371,
+    "1CH 3:13": 10372,
+    "1CH 3:14": 10373,
+    "1CH 3:15": 10374,
+    "1CH 3:16": 10375,
+    "1CH 3:17": 10376,
+    "1CH 3:18": 10377,
+    "1CH 3:19": 10378,
+    "1CH 3:20": 10379,
+    "1CH 3:21": 10380,
+    "1CH 3:22": 10381,
+    "1CH 3:23": 10382,
+    "1CH 3:24": 10383,
+    "MAT 1:1": 27861,
+    "MAT 1:2": 27862,
+    "MAT 1:3": 27863,
+    "MAT 1:4": 27864,
+    "MAT 1:5": 27865,
+    "MAT 1:6": 27866,
+    "MAT 1:7": 27867,
+    "MAT 1:8": 27868,
+    "MAT 1:9": 27869,
+    "MAT 1:10": 27870,
+    "MAT 1:11": 27871,
+    "MAT 1:12": 27872,
+    "MAT 1:13": 27873,
+    "MAT 1:14": 27874,
+    "MAT 1:15": 27875,
+    "MAT 1:16": 27876,
+    "MAT 1:17": 27877,
+    "MAT 1:18": 27878,
+    "LUK 3:23": 29762,
+    "LUK 3:24": 29763,
+    "LUK 3:25": 29764,
+    "LUK 3:26": 29765,
+    "LUK 3:27": 29766,
+    "LUK 3:28": 29767,
+    "LUK 3:29": 29768,
+    "LUK 3:30": 29769,
+    "LUK 3:31": 29770,
+    "LUK 3:32": 29771,
+    "LUK 3:33": 29772,
+    "LUK 3:34": 29773,
+    "LUK 3:35": 29774,
+    "LUK 3:36": 29775,
+    "LUK 3:37": 29776,
+    "LUK 3:38": 29777
+  },
+  "nodes": [
+    ["t-noe", "Noe", "GEN 10:1", 0, 0],
+    ["t-sem", "Sem", "GEN 10:1", 0, 1],
+    ["t-cham", "Cham", "GEN 10:1", 1, 1],
+    ["t-japheth", "Japheth", "GEN 10:1", 2, 1],
+    ["t-gomer", "Gomer", "GEN 10:2", 0, 2],
+    ["t-magog", "Magog", "GEN 10:2", 1, 2],
+    ["t-madai", "Madai", "GEN 10:2", 2, 2],
+    ["t-javan", "Javan", "GEN 10:2", 3, 2],
+    ["t-thubal", "Thubal", "GEN 10:2", 4, 2],
+    ["t-mosoch", "Mosoch", "GEN 10:2", 5, 2],
+    ["t-thiras", "Thiras", "GEN 10:2", 6, 2],
+    ["t-ascenez", "Ascenez", "GEN 10:3", 0, 3],
+    ["t-riphath", "Riphath", "GEN 10:3", 1, 3],
+    ["t-thogorma", "Thogorma", "GEN 10:3", 2, 3],
+    ["t-elisa", "Elisa", "GEN 10:4", 3, 3],
+    ["t-tharsis", "Tharsis", "GEN 10:4", 4, 3],
+    ["t-cetthim", "Cetthim", "GEN 10:4", 5, 3],
+    ["t-dodanim", "Dodanim", "GEN 10:4", 6, 3],
+    ["t-chus", "Chus", "GEN 10:6", 7, 2],
+    ["t-mesram", "Mesram", "GEN 10:6", 8, 2],
+    ["t-phuth", "Phuth", "GEN 10:6", 9, 2],
+    ["t-chanaan", "Chanaan", "GEN 10:6", 10, 2],
+    ["t-saba-chus", "Saba", "GEN 10:7", 7, 3],
+    ["t-hevila-chus", "Hevila", "GEN 10:7", 8, 3],
+    ["t-sabatha", "Sabatha", "GEN 10:7", 9, 3],
+    ["t-regma", "Regma", "GEN 10:7", 10, 3],
+    ["t-sabatacha", "Sabatacha", "GEN 10:7", 11, 3],
+    ["t-saba-regma", "Saba", "GEN 10:7", 0, 4],
+    ["t-dadan", "Dadan", "GEN 10:7", 1, 4],
+    ["t-nemrod", "Nemrod", "GEN 10:8", 12, 3],
+    ["t-mesraim", "Mesraim", "GEN 10:13", 11, 2],
+    ["t-ludim", "Ludim", "GEN 10:13", 13, 3],
+    ["t-anamim", "Anamim", "GEN 10:13", 14, 3],
+    ["t-laabim", "Laabim", "GEN 10:13", 15, 3],
+    ["t-nepthuim", "Nepthuim", "GEN 10:13", 16, 3],
+    ["t-phetrusim", "Phetrusim", "GEN 10:14", 17, 3],
+    ["t-chasluim", "Chasluim", "GEN 10:14", 18, 3],
+    ["t-philistines", "Philistines", "GEN 10:14", 2, 4],
+    ["t-capthorim", "Capthorim", "GEN 10:14", 3, 4],
+    ["t-sidon", "Sidon", "GEN 10:15", 19, 3],
+    ["t-hethite", "Hethite", "GEN 10:15", 20, 3],
+    ["t-jebusite", "Jebusite", "GEN 10:16", 21, 3],
+    ["t-amorrhite", "Amorrhite", "GEN 10:16", 22, 3],
+    ["t-gergesite", "Gergesite", "GEN 10:16", 23, 3],
+    ["t-hevite", "Hevite", "GEN 10:17", 24, 3],
+    ["t-aracite", "Aracite", "GEN 10:17", 25, 3],
+    ["t-sinite", "Sinite", "GEN 10:17", 26, 3],
+    ["t-aradian", "Aradian", "GEN 10:18", 27, 3],
+    ["t-samarite", "Samarite", "GEN 10:18", 28, 3],
+    ["t-hamathite", "Hamathite", "GEN 10:18", 29, 3],
+    ["t-elam", "Elam", "GEN 10:22", 12, 2],
+    ["t-assur", "Assur", "GEN 10:22", 13, 2],
+    ["t-arphaxad", "Arphaxad", "GEN 10:22", 14, 2],
+    ["t-lud", "Lud", "GEN 10:22", 15, 2],
+    ["t-aram", "Aram", "GEN 10:22", 16, 2],
+    ["t-us", "Us", "GEN 10:23", 30, 3],
+    ["t-hull", "Hull", "GEN 10:23", 31, 3],
+    ["t-gether", "Gether", "GEN 10:23", 32, 3],
+    ["t-mess", "Mess", "GEN 10:23", 33, 3],
+    ["t-sale", "Sale", "GEN 10:24", 34, 3],
+    ["t-heber", "Heber", "GEN 10:24", 4, 4],
+    ["t-phaleg", "Phaleg", "GEN 10:25", 0, 5],
+    ["t-jectan", "Jectan", "GEN 10:25", 1, 5],
+    ["t-elmodad", "Elmodad", "GEN 10:26", 0, 6],
+    ["t-saleph", "Saleph", "GEN 10:26", 1, 6],
+    ["t-asarmoth", "Asarmoth", "GEN 10:26", 2, 6],
+    ["t-jare", "Jare", "GEN 10:26", 3, 6],
+    ["t-aduram", "Aduram", "GEN 10:27", 4, 6],
+    ["t-uzal", "Uzal", "GEN 10:27", 5, 6],
+    ["t-decla", "Decla", "GEN 10:27", 6, 6],
+    ["t-ebal", "Ebal", "GEN 10:28", 7, 6],
+    ["t-abimael", "Abimael", "GEN 10:28", 8, 6],
+    ["t-saba-jectan", "Saba", "GEN 10:28", 9, 6],
+    ["t-ophir", "Ophir", "GEN 10:29", 10, 6],
+    ["t-hevila-jectan", "Hevila", "GEN 10:29", 11, 6],
+    ["t-jobab", "Jobab", "GEN 10:29", 12, 6],
+    ["p-adam", "Adam", "GEN 5:3", 0, 0],
+    ["p-seth", "Seth", "GEN 5:3", 0, 1],
+    ["p-enos", "Enos", "GEN 5:6", 0, 2],
+    ["p-cainan", "Cainan", "GEN 5:9", 0, 3],
+    ["p-malaleel", "Malaleel", "GEN 5:12", 0, 4],
+    ["p-jared", "Jared", "GEN 5:15", 0, 5],
+    ["p-henoch", "Henoch", "GEN 5:18", 0, 6],
+    ["p-mathusala", "Mathusala", "GEN 5:21", 0, 7],
+    ["p-lamech", "Lamech", "GEN 5:25", 0, 8],
+    ["p-noe", "Noe", "GEN 5:30", 0, 9],
+    ["p-sem", "Sem", "GEN 5:32", 0, 10],
+    ["p-arphaxad", "Arphaxad", "GEN 11:10", 0, 11],
+    ["p-sale", "Sale", "GEN 11:12", 0, 12],
+    ["p-heber", "Heber", "GEN 11:14", 0, 13],
+    ["p-phaleg", "Phaleg", "GEN 11:16", 0, 14],
+    ["p-reu", "Reu", "GEN 11:18", 0, 15],
+    ["p-sarug", "Sarug", "GEN 11:20", 0, 16],
+    ["p-nachor", "Nachor", "GEN 11:22", 0, 17],
+    ["p-thare", "Thare", "GEN 11:24", 0, 18],
+    ["p-abram", "Abram", "GEN 11:27", 0, 19],
+    ["p-younger-nachor", "Nachor", "GEN 11:27", 1, 19],
+    ["p-aran", "Aran", "GEN 11:27", 2, 19],
+    ["p-lot", "Lot", "GEN 11:27", 0, 20],
+    ["p-sarai", "Sarai", "GEN 11:29", 3, 19],
+    ["p-agar", "Agar", "GEN 16:15", 4, 19],
+    ["p-cetura", "Cetura", "GEN 25:1", 5, 19],
+    ["p-ismael", "Ismael", "GEN 16:15", 1, 20],
+    ["p-isaac", "Isaac", "GEN 21:3", 2, 20],
+    ["p-zamran", "Zamran", "GEN 25:2", 3, 20],
+    ["p-jecsan", "Jecsan", "GEN 25:2", 4, 20],
+    ["p-madan", "Madan", "GEN 25:2", 5, 20],
+    ["p-madian", "Madian", "GEN 25:2", 6, 20],
+    ["p-jesboc", "Jesboc", "GEN 25:2", 7, 20],
+    ["p-sue", "Sue", "GEN 25:2", 8, 20],
+    ["p-rebecca", "Rebecca", "GEN 25:21", 9, 20],
+    ["p-esau", "Esau", "GEN 25:25", 0, 21],
+    ["p-jacob", "Jacob", "GEN 25:25", 1, 21],
+    ["p-lia", "Lia", "GEN 35:23", 2, 21],
+    ["p-ruben", "Ruben", "GEN 35:23", 0, 22],
+    ["p-simeon", "Simeon", "GEN 35:23", 1, 22],
+    ["p-levi", "Levi", "GEN 35:23", 2, 22],
+    ["p-juda", "Juda", "GEN 35:23", 3, 22],
+    ["p-issachar", "Issachar", "GEN 35:23", 4, 22],
+    ["p-zabulon", "Zabulon", "GEN 35:23", 5, 22],
+    ["p-rachel", "Rachel", "GEN 35:24", 3, 21],
+    ["p-joseph", "Joseph", "GEN 35:24", 6, 22],
+    ["p-benjamin", "Benjamin", "GEN 35:24", 7, 22],
+    ["p-bala", "Bala", "GEN 35:25", 4, 21],
+    ["p-dan", "Dan", "GEN 35:25", 8, 22],
+    ["p-nephtali", "Nephtali", "GEN 35:25", 9, 22],
+    ["p-zelpha", "Zelpha", "GEN 35:26", 5, 21],
+    ["p-gad", "Gad", "GEN 35:26", 10, 22],
+    ["p-aser", "Aser", "GEN 35:26", 11, 22],
+    ["p-dina", "Dina", "GEN 46:15", 12, 22],
+    ["p-aseneth", "Aseneth", "GEN 46:20", 13, 22],
+    ["p-manasses", "Manasses", "GEN 46:20", 0, 23],
+    ["p-ephraim", "Ephraim", "GEN 46:20", 1, 23],
+    ["p-her", "Her", "GEN 46:12", 2, 23],
+    ["p-onan", "Onan", "GEN 46:12", 3, 23],
+    ["p-sela", "Sela", "GEN 46:12", 4, 23],
+    ["p-phares", "Phares", "GEN 46:12", 5, 23],
+    ["p-zara", "Zara", "GEN 46:12", 6, 23],
+    ["r-phares", "Phares", "RUT 4:18", 0, 0],
+    ["r-esron", "Esron", "RUT 4:18", 0, 1],
+    ["r-aram", "Aram", "RUT 4:19", 0, 2],
+    ["r-aminadab", "Aminadab", "RUT 4:19", 0, 3],
+    ["r-nahasson", "Nahasson", "RUT 4:20", 0, 4],
+    ["r-salmon", "Salmon", "RUT 4:20", 0, 5],
+    ["r-booz", "Booz", "RUT 4:21", 0, 6],
+    ["r-obed", "Obed", "RUT 4:21", 0, 7],
+    ["r-isai", "Isai", "RUT 4:22", 0, 8],
+    ["r-david", "David", "RUT 4:22", 0, 9],
+    ["r-ruth", "Ruth", "RUT 4:13", 1, 6],
+    ["c-juda", "Juda", "1CH 2:3", 0, 0],
+    ["c-thamar", "Thamar", "1CH 2:4", 1, 0],
+    ["c-phares", "Phares", "1CH 2:4", 0, 1],
+    ["c-zara", "Zara", "1CH 2:4", 1, 1],
+    ["c-hesron", "Hesron", "1CH 2:5", 0, 2],
+    ["c-ram", "Ram", "1CH 2:9", 0, 3],
+    ["c-aminadab", "Aminadab", "1CH 2:10", 0, 4],
+    ["c-nahasson", "Nahasson", "1CH 2:10", 0, 5],
+    ["c-salma", "Salma", "1CH 2:11", 0, 6],
+    ["c-boot", "Boot", "1CH 2:11", 0, 7],
+    ["c-obed", "Obed", "1CH 2:12", 0, 8],
+    ["c-isai", "Isai", "1CH 2:12", 0, 9],
+    ["c-david", "David", "1CH 2:15", 0, 10],
+    ["s-david", "David", "2SA 3:2", 0, 0],
+    ["c-achinoam", "Achinoam", "1CH 3:1", 1, 10],
+    ["c-amnon", "Amnon", "1CH 3:1", 0, 11],
+    ["c-abigail", "Abigail", "1CH 3:1", 2, 10],
+    ["c-daniel", "Daniel", "1CH 3:1", 1, 11],
+    ["c-maacha", "Maacha", "1CH 3:2", 3, 10],
+    ["c-absalom", "Absalom", "1CH 3:2", 2, 11],
+    ["c-aggith", "Aggith", "1CH 3:2", 4, 10],
+    ["c-adonias", "Adonias", "1CH 3:2", 3, 11],
+    ["c-abital", "Abital", "1CH 3:3", 5, 10],
+    ["c-saphatias", "Saphatias", "1CH 3:3", 4, 11],
+    ["c-egla", "Egla", "1CH 3:3", 6, 10],
+    ["c-jethrahem", "Jethrahem", "1CH 3:3", 5, 11],
+    ["c-bethsabee", "Bethsabee", "1CH 3:5", 7, 10],
+    ["c-simmaa", "Simmaa", "1CH 3:5", 6, 11],
+    ["c-sobab", "Sobab", "1CH 3:5", 7, 11],
+    ["c-nathan", "Nathan", "1CH 3:5", 8, 11],
+    ["c-solomon", "Solomon", "1CH 3:5", 9, 11],
+    ["c-jebaar", "Jebaar", "1CH 3:6", 10, 11],
+    ["c-elisama", "Elisama", "1CH 3:6", 11, 11],
+    ["c-eliphaleeh", "Eliphaleeh", "1CH 3:7", 12, 11],
+    ["c-noge", "Noge", "1CH 3:7", 13, 11],
+    ["c-nepheg", "Nepheg", "1CH 3:7", 14, 11],
+    ["c-japhia", "Japhia", "1CH 3:7", 15, 11],
+    ["c-elisama2", "Elisama", "1CH 3:8", 16, 11],
+    ["c-eliada", "Eliada", "1CH 3:8", 17, 11],
+    ["c-elipheleth", "Elipheleth", "1CH 3:8", 18, 11],
+    ["s-achinoam", "Achinoam", "2SA 3:2", 1, 0],
+    ["s-amnon", "Amnon", "2SA 3:2", 0, 1],
+    ["s-abigail", "Abigail", "2SA 3:3", 2, 0],
+    ["s-cheleab", "Cheleab", "2SA 3:3", 1, 1],
+    ["s-maacha", "Maacha", "2SA 3:3", 3, 0],
+    ["s-absalom", "Absalom", "2SA 3:3", 2, 1],
+    ["s-haggith", "Haggith", "2SA 3:4", 4, 0],
+    ["s-adonias", "Adonias", "2SA 3:4", 3, 1],
+    ["s-abital", "Abital", "2SA 3:4", 5, 0],
+    ["s-saphathia", "Saphathia", "2SA 3:4", 4, 1],
+    ["s-egla", "Egla", "2SA 3:5", 6, 0],
+    ["s-jethraam", "Jethraam", "2SA 3:5", 5, 1],
+    ["s-samua", "Samua", "2SA 5:14", 6, 1],
+    ["s-sobab", "Sobab", "2SA 5:14", 7, 1],
+    ["s-nathan", "Nathan", "2SA 5:14", 8, 1],
+    ["s-solomon", "Solomon", "2SA 5:14", 9, 1],
+    ["s-jebahar", "Jebahar", "2SA 5:15", 10, 1],
+    ["s-elisua", "Elisua", "2SA 5:15", 11, 1],
+    ["s-nepheg", "Nepheg", "2SA 5:15", 12, 1],
+    ["s-japhia", "Japhia", "2SA 5:16", 13, 1],
+    ["s-elisama", "Elisama", "2SA 5:16", 14, 1],
+    ["s-elioda", "Elioda", "2SA 5:16", 15, 1],
+    ["s-eliphaleth", "Eliphaleth", "2SA 5:16", 16, 1],
+    ["s-bethsabee", "Bethsabee", "2SA 12:24", 7, 0],
+    ["c-sister", "Thamar", "1CH 3:9", 19, 11],
+    ["c-roboam", "Roboam", "1CH 3:10", 0, 12],
+    ["c-abia", "Abia", "1CH 3:10", 0, 13],
+    ["c-asa", "Asa", "1CH 3:10", 0, 14],
+    ["c-josaphat", "Josaphat", "1CH 3:10", 0, 15],
+    ["c-joram", "Joram", "1CH 3:11", 0, 16],
+    ["c-ochozias", "Ochozias", "1CH 3:11", 0, 17],
+    ["c-joas", "Joas", "1CH 3:11", 0, 18],
+    ["c-amasias", "Amasias", "1CH 3:12", 0, 19],
+    ["c-azarias", "Azarias", "1CH 3:12", 0, 20],
+    ["c-joathan", "Joathan", "1CH 3:12", 0, 21],
+    ["c-achaz", "Achaz", "1CH 3:13", 0, 22],
+    ["c-ezechias", "Ezechias", "1CH 3:13", 0, 23],
+    ["c-manasses", "Manasses", "1CH 3:13", 0, 24],
+    ["c-amen", "Amen", "1CH 3:14", 0, 25],
+    ["c-josias", "Josias", "1CH 3:14", 0, 26],
+    ["c-johanan", "Johanan", "1CH 3:15", 0, 27],
+    ["c-joakim", "Joakim", "1CH 3:15", 1, 27],
+    ["c-sedecias", "Sedecias", "1CH 3:15", 2, 27],
+    ["c-sellum", "Sellum", "1CH 3:15", 3, 27],
+    ["c-jechonias", "Jechonias", "1CH 3:16", 0, 28],
+    ["c-sedecias2", "Sedecias", "1CH 3:16", 1, 28],
+    ["c-asir", "Asir", "1CH 3:17", 0, 29],
+    ["c-salathiel", "Salathiel", "1CH 3:17", 1, 29],
+    ["c-melchiram", "Melchiram", "1CH 3:18", 2, 29],
+    ["c-phadaia", "Phadaia", "1CH 3:18", 3, 29],
+    ["c-senneser", "Senneser", "1CH 3:18", 4, 29],
+    ["c-jecemia", "Jecemia", "1CH 3:18", 5, 29],
+    ["c-sama", "Sama", "1CH 3:18", 6, 29],
+    ["c-nadabia", "Nadabia", "1CH 3:18", 7, 29],
+    ["c-zorobabel", "Zorobabel", "1CH 3:19", 0, 30],
+    ["c-semei", "Semei", "1CH 3:19", 1, 30],
+    ["c-mosollam", "Mosollam", "1CH 3:19", 0, 31],
+    ["c-hananias", "Hananias", "1CH 3:19", 1, 31],
+    ["c-salomith", "Salomith", "1CH 3:19", 2, 31],
+    ["c-hasaba", "Hasaba", "1CH 3:20", 3, 31],
+    ["c-ohol", "Ohol", "1CH 3:20", 4, 31],
+    ["c-barachias", "Barachias", "1CH 3:20", 5, 31],
+    ["c-hasadias", "Hasadias", "1CH 3:20", 6, 31],
+    ["c-josabhesed", "Josabhesed", "1CH 3:20", 7, 31],
+    ["c-phaltias", "Phaltias", "1CH 3:21", 0, 32],
+    ["c-jeseias", "Jeseias", "1CH 3:21", 0, 33],
+    ["c-raphaia", "Raphaia", "1CH 3:21", 0, 34],
+    ["c-arnan", "Arnan", "1CH 3:21", 0, 35],
+    ["c-obdia", "Obdia", "1CH 3:21", 0, 36],
+    ["c-sechenias", "Sechenias", "1CH 3:21", 0, 37],
+    ["c-semeia", "Semeia", "1CH 3:22", 0, 38],
+    ["c-hattus", "Hattus", "1CH 3:22", 0, 39],
+    ["c-jegaal", "Jegaal", "1CH 3:22", 1, 39],
+    ["c-baria", "Baria", "1CH 3:22", 2, 39],
+    ["c-naaria", "Naaria", "1CH 3:22", 3, 39],
+    ["c-saphat", "Saphat", "1CH 3:22", 4, 39],
+    ["c-elioenai", "Elioenai", "1CH 3:23", 0, 40],
+    ["c-ezechias2", "Ezechias", "1CH 3:23", 1, 40],
+    ["c-ezricam", "Ezricam", "1CH 3:23", 2, 40],
+    ["c-oduia", "Oduia", "1CH 3:24", 0, 41],
+    ["c-eliasub", "Eliasub", "1CH 3:24", 1, 41],
+    ["c-pheleia", "Pheleia", "1CH 3:24", 2, 41],
+    ["c-accub", "Accub", "1CH 3:24", 3, 41],
+    ["c-johanan2", "Johanan", "1CH 3:24", 4, 41],
+    ["c-dalaia", "Dalaia", "1CH 3:24", 5, 41],
+    ["c-anani", "Anani", "1CH 3:24", 6, 41],
+    ["m-01", "Abraham", "MAT 1:2", 0, 0],
+    ["m-02", "Isaac", "MAT 1:2", 0, 1],
+    ["m-03", "Jacob", "MAT 1:2", 0, 2],
+    ["m-04", "Judas", "MAT 1:2", 0, 3],
+    ["m-05", "Phares", "MAT 1:3", 0, 4],
+    ["m-06", "Esron", "MAT 1:3", 0, 5],
+    ["m-07", "Aram", "MAT 1:3", 0, 6],
+    ["m-08", "Aminadab", "MAT 1:4", 0, 7],
+    ["m-09", "Naasson", "MAT 1:4", 0, 8],
+    ["m-10", "Salmon", "MAT 1:4", 0, 9],
+    ["m-11", "Booz", "MAT 1:5", 0, 10],
+    ["m-12", "Obed", "MAT 1:5", 0, 11],
+    ["m-13", "Jesse", "MAT 1:5", 0, 12],
+    ["m-14", "David", "MAT 1:6", 0, 13],
+    ["m-15", "Solomon", "MAT 1:6", 0, 14],
+    ["m-16", "Roboam", "MAT 1:7", 0, 15],
+    ["m-17", "Abia", "MAT 1:7", 0, 16],
+    ["m-18", "Asa", "MAT 1:7", 0, 17],
+    ["m-19", "Josaphat", "MAT 1:8", 0, 18],
+    ["m-20", "Joram", "MAT 1:8", 0, 19],
+    ["m-21", "Ozias", "MAT 1:8", 0, 20],
+    ["m-22", "Joatham", "MAT 1:9", 0, 21],
+    ["m-23", "Achaz", "MAT 1:9", 0, 22],
+    ["m-24", "Ezechias", "MAT 1:9", 0, 23],
+    ["m-25", "Manasses", "MAT 1:10", 0, 24],
+    ["m-26", "Amon", "MAT 1:10", 0, 25],
+    ["m-27", "Josias", "MAT 1:10", 0, 26],
+    ["m-28", "Jechonias", "MAT 1:11", 0, 27],
+    ["m-29", "Salathiel", "MAT 1:12", 0, 28],
+    ["m-30", "Zorobabel", "MAT 1:12", 0, 29],
+    ["m-31", "Abiud", "MAT 1:13", 0, 30],
+    ["m-32", "Eliacim", "MAT 1:13", 0, 31],
+    ["m-33", "Azor", "MAT 1:13", 0, 32],
+    ["m-34", "Sadoc", "MAT 1:14", 0, 33],
+    ["m-35", "Achim", "MAT 1:14", 0, 34],
+    ["m-36", "Eliud", "MAT 1:14", 0, 35],
+    ["m-37", "Eleazar", "MAT 1:15", 0, 36],
+    ["m-38", "Mathan", "MAT 1:15", 0, 37],
+    ["m-39", "Jacob", "MAT 1:15", 0, 38],
+    ["m-40", "Joseph", "MAT 1:16", 0, 39],
+    ["m-41", "Jesus", "MAT 1:16", 0, 40],
+    ["l-01", "Jesus", "LUK 3:23", 0, 76],
+    ["l-02", "Joseph", "LUK 3:23", 0, 75],
+    ["l-03", "Heli", "LUK 3:23", 0, 74],
+    ["l-04", "Mathat", "LUK 3:23", 0, 73],
+    ["l-05", "Levi", "LUK 3:24", 0, 72],
+    ["l-06", "Melchi", "LUK 3:24", 0, 71],
+    ["l-07", "Janne", "LUK 3:24", 0, 70],
+    ["l-08", "Joseph", "LUK 3:24", 0, 69],
+    ["l-09", "Mathathias", "LUK 3:25", 0, 68],
+    ["l-10", "Amos", "LUK 3:25", 0, 67],
+    ["l-11", "Nahum", "LUK 3:25", 0, 66],
+    ["l-12", "Hesli", "LUK 3:25", 0, 65],
+    ["l-13", "Nagge", "LUK 3:25", 0, 64],
+    ["l-14", "Mahath", "LUK 3:26", 0, 63],
+    ["l-15", "Mathathias", "LUK 3:26", 0, 62],
+    ["l-16", "Semei", "LUK 3:26", 0, 61],
+    ["l-17", "Joseph", "LUK 3:26", 0, 60],
+    ["l-18", "Juda", "LUK 3:26", 0, 59],
+    ["l-19", "Joanna", "LUK 3:27", 0, 58],
+    ["l-20", "Reza", "LUK 3:27", 0, 57],
+    ["l-21", "Zorobabel", "LUK 3:27", 0, 56],
+    ["l-22", "Salathiel", "LUK 3:27", 0, 55],
+    ["l-23", "Neri", "LUK 3:27", 0, 54],
+    ["l-24", "Melchi", "LUK 3:28", 0, 53],
+    ["l-25", "Addi", "LUK 3:28", 0, 52],
+    ["l-26", "Cosan", "LUK 3:28", 0, 51],
+    ["l-27", "Helmadan", "LUK 3:28", 0, 50],
+    ["l-28", "Her", "LUK 3:28", 0, 49],
+    ["l-29", "Jesus", "LUK 3:29", 0, 48],
+    ["l-30", "Eliezer", "LUK 3:29", 0, 47],
+    ["l-31", "Jorim", "LUK 3:29", 0, 46],
+    ["l-32", "Mathat", "LUK 3:29", 0, 45],
+    ["l-33", "Levi", "LUK 3:29", 0, 44],
+    ["l-34", "Simeon", "LUK 3:30", 0, 43],
+    ["l-35", "Judas", "LUK 3:30", 0, 42],
+    ["l-36", "Joseph", "LUK 3:30", 0, 41],
+    ["l-37", "Jona", "LUK 3:30", 0, 40],
+    ["l-38", "Eliakim", "LUK 3:30", 0, 39],
+    ["l-39", "Melea", "LUK 3:31", 0, 38],
+    ["l-40", "Menna", "LUK 3:31", 0, 37],
+    ["l-41", "Mathatha", "LUK 3:31", 0, 36],
+    ["l-42", "Nathan", "LUK 3:31", 0, 35],
+    ["l-43", "David", "LUK 3:31", 0, 34],
+    ["l-44", "Jesse", "LUK 3:32", 0, 33],
+    ["l-45", "Obed", "LUK 3:32", 0, 32],
+    ["l-46", "Booz", "LUK 3:32", 0, 31],
+    ["l-47", "Salmon", "LUK 3:32", 0, 30],
+    ["l-48", "Naasson", "LUK 3:32", 0, 29],
+    ["l-49", "Aminadab", "LUK 3:33", 0, 28],
+    ["l-50", "Aram", "LUK 3:33", 0, 27],
+    ["l-51", "Esron", "LUK 3:33", 0, 26],
+    ["l-52", "Phares", "LUK 3:33", 0, 25],
+    ["l-53", "Judas", "LUK 3:33", 0, 24],
+    ["l-54", "Jacob", "LUK 3:34", 0, 23],
+    ["l-55", "Isaac", "LUK 3:34", 0, 22],
+    ["l-56", "Abraham", "LUK 3:34", 0, 21],
+    ["l-57", "Thare", "LUK 3:34", 0, 20],
+    ["l-58", "Nachor", "LUK 3:34", 0, 19],
+    ["l-59", "Sarug", "LUK 3:35", 0, 18],
+    ["l-60", "Ragau", "LUK 3:35", 0, 17],
+    ["l-61", "Phaleg", "LUK 3:35", 0, 16],
+    ["l-62", "Heber", "LUK 3:35", 0, 15],
+    ["l-63", "Sale", "LUK 3:35", 0, 14],
+    ["l-64", "Cainan", "LUK 3:36", 0, 13],
+    ["l-65", "Arphaxad", "LUK 3:36", 0, 12],
+    ["l-66", "Sem", "LUK 3:36", 0, 11],
+    ["l-67", "Noe", "LUK 3:36", 0, 10],
+    ["l-68", "Lamech", "LUK 3:36", 0, 9],
+    ["l-69", "Mathusale", "LUK 3:37", 0, 8],
+    ["l-70", "Henoch", "LUK 3:37", 0, 7],
+    ["l-71", "Jared", "LUK 3:37", 0, 6],
+    ["l-72", "Malaleel", "LUK 3:37", 0, 5],
+    ["l-73", "Cainan", "LUK 3:37", 0, 4],
+    ["l-74", "Henos", "LUK 3:38", 0, 3],
+    ["l-75", "Seth", "LUK 3:38", 0, 2],
+    ["l-76", "Adam", "LUK 3:38", 0, 1],
+    ["l-77", "God", "LUK 3:38", 0, 0],
+    ["m-thamar", "Thamar", "MAT 1:3", 1, 3],
+    ["m-rahab", "Rahab", "MAT 1:5", 1, 9],
+    ["m-ruth", "Ruth", "MAT 1:5", 1, 10],
+    ["m-wife-of-urias", "her that had been the wife of Urias", "MAT 1:6", 1, 13],
+    ["m-mary", "Mary", "MAT 1:16", 1, 39],
+    ["m-zara", "Zara", "MAT 1:3", 1, 4]
+  ],
+  "edges": [
+    ["t-noe", "t-sem", "lists", ["GEN 10:1"], "primary"],
+    ["t-noe", "t-cham", "lists", ["GEN 10:1"], "primary"],
+    ["t-noe", "t-japheth", "lists", ["GEN 10:1"], "primary"],
+    ["t-japheth", "t-gomer", "lists", ["GEN 10:2"], "primary"],
+    ["t-japheth", "t-magog", "lists", ["GEN 10:2"], "primary"],
+    ["t-japheth", "t-madai", "lists", ["GEN 10:2"], "primary"],
+    ["t-japheth", "t-javan", "lists", ["GEN 10:2"], "primary"],
+    ["t-japheth", "t-thubal", "lists", ["GEN 10:2"], "primary"],
+    ["t-japheth", "t-mosoch", "lists", ["GEN 10:2"], "primary"],
+    ["t-japheth", "t-thiras", "lists", ["GEN 10:2"], "primary"],
+    ["t-gomer", "t-ascenez", "lists", ["GEN 10:3"], "primary"],
+    ["t-gomer", "t-riphath", "lists", ["GEN 10:3"], "primary"],
+    ["t-gomer", "t-thogorma", "lists", ["GEN 10:3"], "primary"],
+    ["t-javan", "t-elisa", "lists", ["GEN 10:4"], "primary"],
+    ["t-javan", "t-tharsis", "lists", ["GEN 10:4"], "primary"],
+    ["t-javan", "t-cetthim", "lists", ["GEN 10:4"], "primary"],
+    ["t-javan", "t-dodanim", "lists", ["GEN 10:4"], "primary"],
+    ["t-cham", "t-chus", "lists", ["GEN 10:6"], "primary"],
+    ["t-cham", "t-mesram", "lists", ["GEN 10:6"], "primary"],
+    ["t-cham", "t-phuth", "lists", ["GEN 10:6"], "primary"],
+    ["t-cham", "t-chanaan", "lists", ["GEN 10:6"], "primary"],
+    ["t-chus", "t-saba-chus", "lists", ["GEN 10:7"], "primary"],
+    ["t-chus", "t-hevila-chus", "lists", ["GEN 10:7"], "primary"],
+    ["t-chus", "t-sabatha", "lists", ["GEN 10:7"], "primary"],
+    ["t-chus", "t-regma", "lists", ["GEN 10:7"], "primary"],
+    ["t-chus", "t-sabatacha", "lists", ["GEN 10:7"], "primary"],
+    ["t-regma", "t-saba-regma", "lists", ["GEN 10:7"], "primary"],
+    ["t-regma", "t-dadan", "lists", ["GEN 10:7"], "primary"],
+    ["t-chus", "t-nemrod", "lists", ["GEN 10:8"], "primary"],
+    ["t-mesraim", "t-ludim", "lists", ["GEN 10:13"], "primary"],
+    ["t-mesraim", "t-anamim", "lists", ["GEN 10:13"], "primary"],
+    ["t-mesraim", "t-laabim", "lists", ["GEN 10:13"], "primary"],
+    ["t-mesraim", "t-nepthuim", "lists", ["GEN 10:13"], "primary"],
+    ["t-mesraim", "t-phetrusim", "lists", ["GEN 10:13", "GEN 10:14"], "primary"],
+    ["t-mesraim", "t-chasluim", "lists", ["GEN 10:13", "GEN 10:14"], "primary"],
+    ["t-chasluim", "t-philistines", "origin-candidate", ["GEN 10:14"], "inferred"],
+    ["t-chasluim", "t-capthorim", "origin-candidate", ["GEN 10:14"], "inferred"],
+    ["t-chanaan", "t-sidon", "lists", ["GEN 10:15"], "primary"],
+    ["t-chanaan", "t-hethite", "lists", ["GEN 10:15"], "primary"],
+    ["t-chanaan", "t-jebusite", "lists", ["GEN 10:15", "GEN 10:16"], "primary"],
+    ["t-chanaan", "t-amorrhite", "lists", ["GEN 10:15", "GEN 10:16"], "primary"],
+    ["t-chanaan", "t-gergesite", "lists", ["GEN 10:15", "GEN 10:16"], "primary"],
+    ["t-chanaan", "t-hevite", "lists", ["GEN 10:15", "GEN 10:16", "GEN 10:17"], "primary"],
+    ["t-chanaan", "t-aracite", "lists", ["GEN 10:15", "GEN 10:16", "GEN 10:17"], "primary"],
+    ["t-chanaan", "t-sinite", "lists", ["GEN 10:15", "GEN 10:16", "GEN 10:17"], "primary"],
+    ["t-chanaan", "t-aradian", "lists", ["GEN 10:15", "GEN 10:16", "GEN 10:17", "GEN 10:18"], "primary"],
+    ["t-chanaan", "t-samarite", "lists", ["GEN 10:15", "GEN 10:16", "GEN 10:17", "GEN 10:18"], "primary"],
+    ["t-chanaan", "t-hamathite", "lists", ["GEN 10:15", "GEN 10:16", "GEN 10:17", "GEN 10:18"], "primary"],
+    ["t-sem", "t-elam", "lists", ["GEN 10:22"], "primary"],
+    ["t-sem", "t-assur", "lists", ["GEN 10:22"], "primary"],
+    ["t-sem", "t-arphaxad", "lists", ["GEN 10:22"], "primary"],
+    ["t-sem", "t-lud", "lists", ["GEN 10:22"], "primary"],
+    ["t-sem", "t-aram", "lists", ["GEN 10:22"], "primary"],
+    ["t-aram", "t-us", "lists", ["GEN 10:23"], "primary"],
+    ["t-aram", "t-hull", "lists", ["GEN 10:23"], "primary"],
+    ["t-aram", "t-gether", "lists", ["GEN 10:23"], "primary"],
+    ["t-aram", "t-mess", "lists", ["GEN 10:23"], "primary"],
+    ["t-arphaxad", "t-sale", "lists", ["GEN 10:24"], "primary"],
+    ["t-sale", "t-heber", "lists", ["GEN 10:24"], "primary"],
+    ["t-heber", "t-phaleg", "lists", ["GEN 10:25"], "primary"],
+    ["t-heber", "t-jectan", "lists", ["GEN 10:25"], "primary"],
+    ["t-jectan", "t-elmodad", "lists", ["GEN 10:26"], "primary"],
+    ["t-jectan", "t-saleph", "lists", ["GEN 10:26"], "primary"],
+    ["t-jectan", "t-asarmoth", "lists", ["GEN 10:26"], "primary"],
+    ["t-jectan", "t-jare", "lists", ["GEN 10:26"], "primary"],
+    ["t-jectan", "t-aduram", "lists", ["GEN 10:26", "GEN 10:27"], "primary"],
+    ["t-jectan", "t-uzal", "lists", ["GEN 10:26", "GEN 10:27"], "primary"],
+    ["t-jectan", "t-decla", "lists", ["GEN 10:26", "GEN 10:27"], "primary"],
+    ["t-jectan", "t-ebal", "lists", ["GEN 10:26", "GEN 10:27", "GEN 10:28"], "primary"],
+    ["t-jectan", "t-abimael", "lists", ["GEN 10:26", "GEN 10:27", "GEN 10:28"], "primary"],
+    ["t-jectan", "t-saba-jectan", "lists", ["GEN 10:26", "GEN 10:27", "GEN 10:28"], "primary"],
+    ["t-jectan", "t-ophir", "lists", ["GEN 10:26", "GEN 10:27", "GEN 10:28", "GEN 10:29"], "primary"],
+    ["t-jectan", "t-hevila-jectan", "lists", ["GEN 10:26", "GEN 10:27", "GEN 10:28", "GEN 10:29"], "primary"],
+    ["t-jectan", "t-jobab", "lists", ["GEN 10:26", "GEN 10:27", "GEN 10:28", "GEN 10:29"], "primary"],
+    ["p-adam", "p-seth", "begot", ["GEN 5:3"], "primary"],
+    ["p-seth", "p-enos", "begot", ["GEN 5:6"], "primary"],
+    ["p-enos", "p-cainan", "begot", ["GEN 5:9"], "primary"],
+    ["p-cainan", "p-malaleel", "begot", ["GEN 5:12"], "primary"],
+    ["p-malaleel", "p-jared", "begot", ["GEN 5:15"], "primary"],
+    ["p-jared", "p-henoch", "begot", ["GEN 5:18"], "primary"],
+    ["p-henoch", "p-mathusala", "begot", ["GEN 5:21"], "primary"],
+    ["p-mathusala", "p-lamech", "begot", ["GEN 5:25"], "primary"],
+    ["p-lamech", "p-noe", "begot", ["GEN 5:30"], "primary"],
+    ["p-noe", "p-sem", "begot", ["GEN 5:32"], "primary"],
+    ["p-sem", "p-arphaxad", "begot", ["GEN 11:10"], "primary"],
+    ["p-arphaxad", "p-sale", "begot", ["GEN 11:12"], "primary"],
+    ["p-sale", "p-heber", "begot", ["GEN 11:14"], "primary"],
+    ["p-heber", "p-phaleg", "begot", ["GEN 11:16"], "primary"],
+    ["p-phaleg", "p-reu", "begot", ["GEN 11:18"], "primary"],
+    ["p-reu", "p-sarug", "begot", ["GEN 11:20"], "primary"],
+    ["p-sarug", "p-nachor", "begot", ["GEN 11:22"], "primary"],
+    ["p-nachor", "p-thare", "begot", ["GEN 11:24"], "primary"],
+    ["p-thare", "p-abram", "begot", ["GEN 11:27"], "primary"],
+    ["p-thare", "p-younger-nachor", "begot", ["GEN 11:27"], "primary"],
+    ["p-thare", "p-aran", "begot", ["GEN 11:27"], "primary"],
+    ["p-aran", "p-lot", "begot", ["GEN 11:27"], "primary"],
+    ["p-abram", "p-sarai", "husband-of", ["GEN 11:29"], "primary"],
+    ["p-abram", "p-cetura", "husband-of", ["GEN 17:5", "GEN 25:1"], "primary"],
+    ["p-abram", "p-ismael", "father-of", ["GEN 16:15"], "primary"],
+    ["p-agar", "p-ismael", "mother-of", ["GEN 16:15"], "primary"],
+    ["p-abram", "p-isaac", "father-of", ["GEN 17:5", "GEN 17:15", "GEN 21:3"], "primary"],
+    ["p-sarai", "p-isaac", "mother-of", ["GEN 17:5", "GEN 17:15", "GEN 21:3"], "primary"],
+    ["p-abram", "p-zamran", "father-of", ["GEN 17:5", "GEN 25:1", "GEN 25:2"], "primary"],
+    ["p-cetura", "p-zamran", "mother-of", ["GEN 17:5", "GEN 25:1", "GEN 25:2"], "primary"],
+    ["p-abram", "p-jecsan", "father-of", ["GEN 17:5", "GEN 25:1", "GEN 25:2"], "primary"],
+    ["p-cetura", "p-jecsan", "mother-of", ["GEN 17:5", "GEN 25:1", "GEN 25:2"], "primary"],
+    ["p-abram", "p-madan", "father-of", ["GEN 17:5", "GEN 25:1", "GEN 25:2"], "primary"],
+    ["p-cetura", "p-madan", "mother-of", ["GEN 17:5", "GEN 25:1", "GEN 25:2"], "primary"],
+    ["p-abram", "p-madian", "father-of", ["GEN 17:5", "GEN 25:1", "GEN 25:2"], "primary"],
+    ["p-cetura", "p-madian", "mother-of", ["GEN 17:5", "GEN 25:1", "GEN 25:2"], "primary"],
+    ["p-abram", "p-jesboc", "father-of", ["GEN 17:5", "GEN 25:1", "GEN 25:2"], "primary"],
+    ["p-cetura", "p-jesboc", "mother-of", ["GEN 17:5", "GEN 25:1", "GEN 25:2"], "primary"],
+    ["p-abram", "p-sue", "father-of", ["GEN 17:5", "GEN 25:1", "GEN 25:2"], "primary"],
+    ["p-cetura", "p-sue", "mother-of", ["GEN 17:5", "GEN 25:1", "GEN 25:2"], "primary"],
+    ["p-isaac", "p-rebecca", "husband-of", ["GEN 25:21"], "primary"],
+    ["p-isaac", "p-esau", "father-of", ["GEN 25:21", "GEN 25:22", "GEN 25:23", "GEN 25:24", "GEN 25:25"], "primary"],
+    ["p-rebecca", "p-esau", "mother-of", ["GEN 25:21", "GEN 25:22", "GEN 25:23", "GEN 25:24", "GEN 25:25"], "primary"],
+    ["p-isaac", "p-jacob", "father-of", ["GEN 25:21", "GEN 25:22", "GEN 25:23", "GEN 25:24", "GEN 25:25"], "primary"],
+    ["p-rebecca", "p-jacob", "mother-of", ["GEN 25:21", "GEN 25:22", "GEN 25:23", "GEN 25:24", "GEN 25:25"], "primary"],
+    ["p-jacob", "p-ruben", "father-of", ["GEN 35:22", "GEN 35:23"], "primary"],
+    ["p-lia", "p-ruben", "mother-of", ["GEN 35:22", "GEN 35:23"], "primary"],
+    ["p-jacob", "p-simeon", "father-of", ["GEN 35:22", "GEN 35:23"], "primary"],
+    ["p-lia", "p-simeon", "mother-of", ["GEN 35:22", "GEN 35:23"], "primary"],
+    ["p-jacob", "p-levi", "father-of", ["GEN 35:22", "GEN 35:23"], "primary"],
+    ["p-lia", "p-levi", "mother-of", ["GEN 35:22", "GEN 35:23"], "primary"],
+    ["p-jacob", "p-juda", "father-of", ["GEN 35:22", "GEN 35:23"], "primary"],
+    ["p-lia", "p-juda", "mother-of", ["GEN 35:22", "GEN 35:23"], "primary"],
+    ["p-jacob", "p-issachar", "father-of", ["GEN 35:22", "GEN 35:23"], "primary"],
+    ["p-lia", "p-issachar", "mother-of", ["GEN 35:22", "GEN 35:23"], "primary"],
+    ["p-jacob", "p-zabulon", "father-of", ["GEN 35:22", "GEN 35:23"], "primary"],
+    ["p-lia", "p-zabulon", "mother-of", ["GEN 35:22", "GEN 35:23"], "primary"],
+    ["p-jacob", "p-joseph", "father-of", ["GEN 35:22", "GEN 35:24"], "primary"],
+    ["p-rachel", "p-joseph", "mother-of", ["GEN 35:22", "GEN 35:24"], "primary"],
+    ["p-jacob", "p-benjamin", "father-of", ["GEN 35:22", "GEN 35:24"], "primary"],
+    ["p-rachel", "p-benjamin", "mother-of", ["GEN 35:22", "GEN 35:24"], "primary"],
+    ["p-jacob", "p-dan", "father-of", ["GEN 35:22", "GEN 35:25"], "primary"],
+    ["p-bala", "p-dan", "mother-of", ["GEN 35:22", "GEN 35:25"], "primary"],
+    ["p-jacob", "p-nephtali", "father-of", ["GEN 35:22", "GEN 35:25"], "primary"],
+    ["p-bala", "p-nephtali", "mother-of", ["GEN 35:22", "GEN 35:25"], "primary"],
+    ["p-jacob", "p-gad", "father-of", ["GEN 35:22", "GEN 35:26"], "primary"],
+    ["p-zelpha", "p-gad", "mother-of", ["GEN 35:22", "GEN 35:26"], "primary"],
+    ["p-jacob", "p-aser", "father-of", ["GEN 35:22", "GEN 35:26"], "primary"],
+    ["p-zelpha", "p-aser", "mother-of", ["GEN 35:22", "GEN 35:26"], "primary"],
+    ["p-jacob", "p-dina", "daughter", ["GEN 46:8", "GEN 46:15"], "primary"],
+    ["p-lia", "p-dina", "mother-of", ["GEN 46:8", "GEN 46:15"], "primary"],
+    ["p-joseph", "p-manasses", "father-of", ["GEN 46:20"], "primary"],
+    ["p-aseneth", "p-manasses", "mother-of", ["GEN 46:20"], "primary"],
+    ["p-joseph", "p-ephraim", "father-of", ["GEN 46:20"], "primary"],
+    ["p-aseneth", "p-ephraim", "mother-of", ["GEN 46:20"], "primary"],
+    ["p-jacob", "p-manasses", "reckons-as-son", ["GEN 48:1", "GEN 48:2", "GEN 48:3", "GEN 48:4", "GEN 48:5"], "primary"],
+    ["p-jacob", "p-ephraim", "reckons-as-son", ["GEN 48:1", "GEN 48:2", "GEN 48:3", "GEN 48:4", "GEN 48:5"], "primary"],
+    ["p-juda", "p-her", "lists", ["GEN 46:12"], "primary"],
+    ["p-juda", "p-onan", "lists", ["GEN 46:12"], "primary"],
+    ["p-juda", "p-sela", "lists", ["GEN 46:12"], "primary"],
+    ["p-juda", "p-phares", "lists", ["GEN 46:12"], "primary"],
+    ["p-juda", "p-zara", "lists", ["GEN 46:12"], "primary"],
+    ["r-phares", "r-esron", "begot", ["RUT 4:18"], "primary"],
+    ["r-esron", "r-aram", "begot", ["RUT 4:19"], "primary"],
+    ["r-aram", "r-aminadab", "begot", ["RUT 4:19"], "primary"],
+    ["r-aminadab", "r-nahasson", "begot", ["RUT 4:20"], "primary"],
+    ["r-nahasson", "r-salmon", "begot", ["RUT 4:20"], "primary"],
+    ["r-salmon", "r-booz", "begot", ["RUT 4:21"], "primary"],
+    ["r-booz", "r-obed", "begot", ["RUT 4:21"], "primary"],
+    ["r-obed", "r-isai", "begot", ["RUT 4:22"], "primary"],
+    ["r-isai", "r-david", "begot", ["RUT 4:22"], "primary"],
+    ["r-booz", "r-ruth", "husband-of", ["RUT 4:13"], "primary"],
+    ["r-ruth", "r-obed", "mother-of", ["RUT 4:13", "RUT 4:14", "RUT 4:15", "RUT 4:16", "RUT 4:17"], "primary"],
+    ["c-juda", "c-phares", "lists", ["1CH 2:3", "1CH 2:4"], "primary"],
+    ["c-thamar", "c-phares", "mother-of", ["1CH 2:3", "1CH 2:4"], "primary"],
+    ["c-juda", "c-zara", "lists", ["1CH 2:3", "1CH 2:4"], "primary"],
+    ["c-thamar", "c-zara", "mother-of", ["1CH 2:3", "1CH 2:4"], "primary"],
+    ["c-phares", "c-hesron", "lists", ["1CH 2:5"], "primary"],
+    ["c-hesron", "c-ram", "lists", ["1CH 2:9"], "primary"],
+    ["c-ram", "c-aminadab", "lists", ["1CH 2:10"], "primary"],
+    ["c-aminadab", "c-nahasson", "lists", ["1CH 2:10"], "primary"],
+    ["c-nahasson", "c-salma", "lists", ["1CH 2:11"], "primary"],
+    ["c-salma", "c-boot", "lists", ["1CH 2:11"], "primary"],
+    ["c-boot", "c-obed", "lists", ["1CH 2:12"], "primary"],
+    ["c-obed", "c-isai", "lists", ["1CH 2:12"], "primary"],
+    ["c-isai", "c-david", "lists", ["1CH 2:13", "1CH 2:14", "1CH 2:15"], "primary"],
+    ["c-david", "c-amnon", "son", ["1CH 3:1"], "primary"],
+    ["c-achinoam", "c-amnon", "mother-of", ["1CH 3:1"], "primary"],
+    ["c-david", "c-daniel", "son", ["1CH 3:1"], "primary"],
+    ["c-abigail", "c-daniel", "mother-of", ["1CH 3:1"], "primary"],
+    ["c-david", "c-absalom", "son", ["1CH 3:1", "1CH 3:2"], "primary"],
+    ["c-maacha", "c-absalom", "mother-of", ["1CH 3:1", "1CH 3:2"], "primary"],
+    ["c-david", "c-adonias", "son", ["1CH 3:1", "1CH 3:2"], "primary"],
+    ["c-aggith", "c-adonias", "mother-of", ["1CH 3:1", "1CH 3:2"], "primary"],
+    ["c-david", "c-saphatias", "son", ["1CH 3:1", "1CH 3:2", "1CH 3:3"], "primary"],
+    ["c-abital", "c-saphatias", "mother-of", ["1CH 3:1", "1CH 3:2", "1CH 3:3"], "primary"],
+    ["c-david", "c-jethrahem", "son", ["1CH 3:1", "1CH 3:2", "1CH 3:3"], "primary"],
+    ["c-egla", "c-jethrahem", "mother-of", ["1CH 3:1", "1CH 3:2", "1CH 3:3"], "primary"],
+    ["c-david", "c-simmaa", "son", ["1CH 3:5"], "primary"],
+    ["c-bethsabee", "c-simmaa", "mother-of", ["1CH 3:5"], "primary"],
+    ["c-david", "c-sobab", "son", ["1CH 3:5"], "primary"],
+    ["c-bethsabee", "c-sobab", "mother-of", ["1CH 3:5"], "primary"],
+    ["c-david", "c-nathan", "son", ["1CH 3:5"], "primary"],
+    ["c-bethsabee", "c-nathan", "mother-of", ["1CH 3:5"], "primary"],
+    ["c-david", "c-solomon", "son", ["1CH 3:5"], "primary"],
+    ["c-bethsabee", "c-solomon", "mother-of", ["1CH 3:5"], "primary"],
+    ["c-david", "c-jebaar", "son", ["1CH 3:5", "1CH 3:6"], "primary"],
+    ["c-david", "c-elisama", "son", ["1CH 3:5", "1CH 3:6"], "primary"],
+    ["c-david", "c-eliphaleeh", "son", ["1CH 3:5", "1CH 3:6", "1CH 3:7"], "primary"],
+    ["c-david", "c-noge", "son", ["1CH 3:5", "1CH 3:6", "1CH 3:7"], "primary"],
+    ["c-david", "c-nepheg", "son", ["1CH 3:5", "1CH 3:6", "1CH 3:7"], "primary"],
+    ["c-david", "c-japhia", "son", ["1CH 3:5", "1CH 3:6", "1CH 3:7"], "primary"],
+    ["c-david", "c-elisama2", "son", ["1CH 3:5", "1CH 3:6", "1CH 3:7", "1CH 3:8"], "primary"],
+    ["c-david", "c-eliada", "son", ["1CH 3:5", "1CH 3:6", "1CH 3:7", "1CH 3:8"], "primary"],
+    ["c-david", "c-elipheleth", "son", ["1CH 3:5", "1CH 3:6", "1CH 3:7", "1CH 3:8"], "primary"],
+    ["s-david", "s-amnon", "son", ["2SA 3:2"], "primary"],
+    ["s-achinoam", "s-amnon", "mother-of", ["2SA 3:2"], "primary"],
+    ["s-david", "s-cheleab", "son", ["2SA 3:2", "2SA 3:3"], "primary"],
+    ["s-abigail", "s-cheleab", "mother-of", ["2SA 3:2", "2SA 3:3"], "primary"],
+    ["s-david", "s-absalom", "son", ["2SA 3:2", "2SA 3:3"], "primary"],
+    ["s-maacha", "s-absalom", "mother-of", ["2SA 3:2", "2SA 3:3"], "primary"],
+    ["s-david", "s-adonias", "son", ["2SA 3:2", "2SA 3:3", "2SA 3:4"], "primary"],
+    ["s-haggith", "s-adonias", "mother-of", ["2SA 3:2", "2SA 3:3", "2SA 3:4"], "primary"],
+    ["s-david", "s-saphathia", "son", ["2SA 3:2", "2SA 3:3", "2SA 3:4"], "primary"],
+    ["s-abital", "s-saphathia", "mother-of", ["2SA 3:2", "2SA 3:3", "2SA 3:4"], "primary"],
+    ["s-david", "s-jethraam", "son", ["2SA 3:2", "2SA 3:3", "2SA 3:4", "2SA 3:5"], "primary"],
+    ["s-egla", "s-jethraam", "mother-of", ["2SA 3:2", "2SA 3:3", "2SA 3:4", "2SA 3:5"], "primary"],
+    ["s-david", "s-samua", "son", ["2SA 5:13", "2SA 5:14"], "primary"],
+    ["s-david", "s-sobab", "son", ["2SA 5:13", "2SA 5:14"], "primary"],
+    ["s-david", "s-nathan", "son", ["2SA 5:13", "2SA 5:14"], "primary"],
+    ["s-david", "s-solomon", "son", ["2SA 5:13", "2SA 5:14"], "primary"],
+    ["s-david", "s-jebahar", "son", ["2SA 5:13", "2SA 5:14", "2SA 5:15"], "primary"],
+    ["s-david", "s-elisua", "son", ["2SA 5:13", "2SA 5:14", "2SA 5:15"], "primary"],
+    ["s-david", "s-nepheg", "son", ["2SA 5:13", "2SA 5:14", "2SA 5:15"], "primary"],
+    ["s-david", "s-japhia", "son", ["2SA 5:13", "2SA 5:14", "2SA 5:15", "2SA 5:16"], "primary"],
+    ["s-david", "s-elisama", "son", ["2SA 5:13", "2SA 5:14", "2SA 5:15", "2SA 5:16"], "primary"],
+    ["s-david", "s-elioda", "son", ["2SA 5:13", "2SA 5:14", "2SA 5:15", "2SA 5:16"], "primary"],
+    ["s-david", "s-eliphaleth", "son", ["2SA 5:13", "2SA 5:14", "2SA 5:15", "2SA 5:16"], "primary"],
+    ["s-bethsabee", "s-solomon", "mother-of", ["2SA 12:24"], "primary"],
+    ["c-amnon", "c-sister", "sibling-of", ["1CH 3:1", "1CH 3:2", "1CH 3:3", "1CH 3:4", "1CH 3:5", "1CH 3:6", "1CH 3:7", "1CH 3:8", "1CH 3:9"], "primary"],
+    ["c-solomon", "c-roboam", "lists", ["1CH 3:10"], "primary"],
+    ["c-roboam", "c-abia", "lists", ["1CH 3:10"], "primary"],
+    ["c-abia", "c-asa", "lists", ["1CH 3:10"], "primary"],
+    ["c-asa", "c-josaphat", "lists", ["1CH 3:10"], "primary"],
+    ["c-josaphat", "c-joram", "lists", ["1CH 3:10", "1CH 3:11"], "primary"],
+    ["c-joram", "c-ochozias", "lists", ["1CH 3:11"], "primary"],
+    ["c-ochozias", "c-joas", "lists", ["1CH 3:11"], "primary"],
+    ["c-joas", "c-amasias", "lists", ["1CH 3:11", "1CH 3:12"], "primary"],
+    ["c-amasias", "c-azarias", "lists", ["1CH 3:12"], "primary"],
+    ["c-azarias", "c-joathan", "lists", ["1CH 3:12"], "primary"],
+    ["c-joathan", "c-achaz", "lists", ["1CH 3:12", "1CH 3:13"], "primary"],
+    ["c-achaz", "c-ezechias", "lists", ["1CH 3:13"], "primary"],
+    ["c-ezechias", "c-manasses", "lists", ["1CH 3:13"], "primary"],
+    ["c-manasses", "c-amen", "lists", ["1CH 3:14"], "primary"],
+    ["c-amen", "c-josias", "lists", ["1CH 3:14"], "primary"],
+    ["c-josias", "c-johanan", "lists", ["1CH 3:15"], "primary"],
+    ["c-josias", "c-joakim", "lists", ["1CH 3:15"], "primary"],
+    ["c-josias", "c-sedecias", "lists", ["1CH 3:15"], "primary"],
+    ["c-josias", "c-sellum", "lists", ["1CH 3:15"], "primary"],
+    ["c-joakim", "c-jechonias", "lists", ["1CH 3:16"], "primary"],
+    ["c-joakim", "c-sedecias2", "lists", ["1CH 3:16"], "primary"],
+    ["c-jechonias", "c-asir", "lists", ["1CH 3:17"], "primary"],
+    ["c-jechonias", "c-salathiel", "lists", ["1CH 3:17"], "primary"],
+    ["c-jechonias", "c-melchiram", "lists", ["1CH 3:17", "1CH 3:18"], "primary"],
+    ["c-jechonias", "c-phadaia", "lists", ["1CH 3:17", "1CH 3:18"], "primary"],
+    ["c-jechonias", "c-senneser", "lists", ["1CH 3:17", "1CH 3:18"], "primary"],
+    ["c-jechonias", "c-jecemia", "lists", ["1CH 3:17", "1CH 3:18"], "primary"],
+    ["c-jechonias", "c-sama", "lists", ["1CH 3:17", "1CH 3:18"], "primary"],
+    ["c-jechonias", "c-nadabia", "lists", ["1CH 3:17", "1CH 3:18"], "primary"],
+    ["c-phadaia", "c-zorobabel", "lists", ["1CH 3:19"], "primary"],
+    ["c-phadaia", "c-semei", "lists", ["1CH 3:19"], "primary"],
+    ["c-zorobabel", "c-mosollam", "lists", ["1CH 3:19"], "primary"],
+    ["c-zorobabel", "c-hananias", "lists", ["1CH 3:19"], "primary"],
+    ["c-zorobabel", "c-salomith", "lists", ["1CH 3:19"], "primary"],
+    ["c-zorobabel", "c-hasaba", "lists", ["1CH 3:19", "1CH 3:20"], "primary"],
+    ["c-zorobabel", "c-ohol", "lists", ["1CH 3:19", "1CH 3:20"], "primary"],
+    ["c-zorobabel", "c-barachias", "lists", ["1CH 3:19", "1CH 3:20"], "primary"],
+    ["c-zorobabel", "c-hasadias", "lists", ["1CH 3:19", "1CH 3:20"], "primary"],
+    ["c-zorobabel", "c-josabhesed", "lists", ["1CH 3:19", "1CH 3:20"], "primary"],
+    ["c-hananias", "c-phaltias", "lists", ["1CH 3:21"], "primary"],
+    ["c-phaltias", "c-jeseias", "lists", ["1CH 3:21"], "primary"],
+    ["c-jeseias", "c-raphaia", "lists", ["1CH 3:21"], "primary"],
+    ["c-raphaia", "c-arnan", "lists", ["1CH 3:21"], "primary"],
+    ["c-arnan", "c-obdia", "lists", ["1CH 3:21"], "primary"],
+    ["c-obdia", "c-sechenias", "lists", ["1CH 3:21"], "primary"],
+    ["c-sechenias", "c-semeia", "lists", ["1CH 3:22"], "primary"],
+    ["c-semeia", "c-hattus", "lists", ["1CH 3:22"], "primary"],
+    ["c-semeia", "c-jegaal", "lists", ["1CH 3:22"], "primary"],
+    ["c-semeia", "c-baria", "lists", ["1CH 3:22"], "primary"],
+    ["c-semeia", "c-naaria", "lists", ["1CH 3:22"], "primary"],
+    ["c-semeia", "c-saphat", "lists", ["1CH 3:22"], "primary"],
+    ["c-naaria", "c-elioenai", "lists", ["1CH 3:23"], "primary"],
+    ["c-naaria", "c-ezechias2", "lists", ["1CH 3:23"], "primary"],
+    ["c-naaria", "c-ezricam", "lists", ["1CH 3:23"], "primary"],
+    ["c-elioenai", "c-oduia", "lists", ["1CH 3:24"], "primary"],
+    ["c-elioenai", "c-eliasub", "lists", ["1CH 3:24"], "primary"],
+    ["c-elioenai", "c-pheleia", "lists", ["1CH 3:24"], "primary"],
+    ["c-elioenai", "c-accub", "lists", ["1CH 3:24"], "primary"],
+    ["c-elioenai", "c-johanan2", "lists", ["1CH 3:24"], "primary"],
+    ["c-elioenai", "c-dalaia", "lists", ["1CH 3:24"], "primary"],
+    ["c-elioenai", "c-anani", "lists", ["1CH 3:24"], "primary"],
+    ["m-01", "m-02", "begot", ["MAT 1:2"], "primary"],
+    ["m-02", "m-03", "begot", ["MAT 1:2"], "primary"],
+    ["m-03", "m-04", "begot", ["MAT 1:2"], "primary"],
+    ["m-04", "m-05", "begot", ["MAT 1:3"], "primary"],
+    ["m-05", "m-06", "begot", ["MAT 1:3"], "primary"],
+    ["m-06", "m-07", "begot", ["MAT 1:3"], "primary"],
+    ["m-07", "m-08", "begot", ["MAT 1:4"], "primary"],
+    ["m-08", "m-09", "begot", ["MAT 1:4"], "primary"],
+    ["m-09", "m-10", "begot", ["MAT 1:4"], "primary"],
+    ["m-10", "m-11", "begot", ["MAT 1:5"], "primary"],
+    ["m-11", "m-12", "begot", ["MAT 1:5"], "primary"],
+    ["m-12", "m-13", "begot", ["MAT 1:5"], "primary"],
+    ["m-13", "m-14", "begot", ["MAT 1:6"], "primary"],
+    ["m-14", "m-15", "begot", ["MAT 1:6"], "primary"],
+    ["m-15", "m-16", "begot", ["MAT 1:7"], "primary"],
+    ["m-16", "m-17", "begot", ["MAT 1:7"], "primary"],
+    ["m-17", "m-18", "begot", ["MAT 1:7"], "primary"],
+    ["m-18", "m-19", "begot", ["MAT 1:8"], "primary"],
+    ["m-19", "m-20", "begot", ["MAT 1:8"], "primary"],
+    ["m-20", "m-21", "begot", ["MAT 1:8"], "primary"],
+    ["m-21", "m-22", "begot", ["MAT 1:9"], "primary"],
+    ["m-22", "m-23", "begot", ["MAT 1:9"], "primary"],
+    ["m-23", "m-24", "begot", ["MAT 1:9"], "primary"],
+    ["m-24", "m-25", "begot", ["MAT 1:10"], "primary"],
+    ["m-25", "m-26", "begot", ["MAT 1:10"], "primary"],
+    ["m-26", "m-27", "begot", ["MAT 1:10"], "primary"],
+    ["m-27", "m-28", "begot", ["MAT 1:11"], "primary"],
+    ["m-28", "m-29", "begot", ["MAT 1:12"], "primary"],
+    ["m-29", "m-30", "begot", ["MAT 1:12"], "primary"],
+    ["m-30", "m-31", "begot", ["MAT 1:13"], "primary"],
+    ["m-31", "m-32", "begot", ["MAT 1:13"], "primary"],
+    ["m-32", "m-33", "begot", ["MAT 1:13"], "primary"],
+    ["m-33", "m-34", "begot", ["MAT 1:14"], "primary"],
+    ["m-34", "m-35", "begot", ["MAT 1:14"], "primary"],
+    ["m-35", "m-36", "begot", ["MAT 1:14"], "primary"],
+    ["m-36", "m-37", "begot", ["MAT 1:15"], "primary"],
+    ["m-37", "m-38", "begot", ["MAT 1:15"], "primary"],
+    ["m-38", "m-39", "begot", ["MAT 1:15"], "primary"],
+    ["m-39", "m-40", "begot", ["MAT 1:16"], "primary"],
+    ["l-02", "l-01", "supposed-father", ["LUK 3:23"], "primary"],
+    ["l-03", "l-02", "of", ["LUK 3:23"], "primary"],
+    ["l-04", "l-03", "of", ["LUK 3:23"], "primary"],
+    ["l-05", "l-04", "of", ["LUK 3:24"], "primary"],
+    ["l-06", "l-05", "of", ["LUK 3:24"], "primary"],
+    ["l-07", "l-06", "of", ["LUK 3:24"], "primary"],
+    ["l-08", "l-07", "of", ["LUK 3:24"], "primary"],
+    ["l-09", "l-08", "of", ["LUK 3:25"], "primary"],
+    ["l-10", "l-09", "of", ["LUK 3:25"], "primary"],
+    ["l-11", "l-10", "of", ["LUK 3:25"], "primary"],
+    ["l-12", "l-11", "of", ["LUK 3:25"], "primary"],
+    ["l-13", "l-12", "of", ["LUK 3:25"], "primary"],
+    ["l-14", "l-13", "of", ["LUK 3:26"], "primary"],
+    ["l-15", "l-14", "of", ["LUK 3:26"], "primary"],
+    ["l-16", "l-15", "of", ["LUK 3:26"], "primary"],
+    ["l-17", "l-16", "of", ["LUK 3:26"], "primary"],
+    ["l-18", "l-17", "of", ["LUK 3:26"], "primary"],
+    ["l-19", "l-18", "of", ["LUK 3:27"], "primary"],
+    ["l-20", "l-19", "of", ["LUK 3:27"], "primary"],
+    ["l-21", "l-20", "of", ["LUK 3:27"], "primary"],
+    ["l-22", "l-21", "of", ["LUK 3:27"], "primary"],
+    ["l-23", "l-22", "of", ["LUK 3:27"], "primary"],
+    ["l-24", "l-23", "of", ["LUK 3:28"], "primary"],
+    ["l-25", "l-24", "of", ["LUK 3:28"], "primary"],
+    ["l-26", "l-25", "of", ["LUK 3:28"], "primary"],
+    ["l-27", "l-26", "of", ["LUK 3:28"], "primary"],
+    ["l-28", "l-27", "of", ["LUK 3:28"], "primary"],
+    ["l-29", "l-28", "of", ["LUK 3:29"], "primary"],
+    ["l-30", "l-29", "of", ["LUK 3:29"], "primary"],
+    ["l-31", "l-30", "of", ["LUK 3:29"], "primary"],
+    ["l-32", "l-31", "of", ["LUK 3:29"], "primary"],
+    ["l-33", "l-32", "of", ["LUK 3:29"], "primary"],
+    ["l-34", "l-33", "of", ["LUK 3:30"], "primary"],
+    ["l-35", "l-34", "of", ["LUK 3:30"], "primary"],
+    ["l-36", "l-35", "of", ["LUK 3:30"], "primary"],
+    ["l-37", "l-36", "of", ["LUK 3:30"], "primary"],
+    ["l-38", "l-37", "of", ["LUK 3:30"], "primary"],
+    ["l-39", "l-38", "of", ["LUK 3:31"], "primary"],
+    ["l-40", "l-39", "of", ["LUK 3:31"], "primary"],
+    ["l-41", "l-40", "of", ["LUK 3:31"], "primary"],
+    ["l-42", "l-41", "of", ["LUK 3:31"], "primary"],
+    ["l-43", "l-42", "of", ["LUK 3:31"], "primary"],
+    ["l-44", "l-43", "of", ["LUK 3:32"], "primary"],
+    ["l-45", "l-44", "of", ["LUK 3:32"], "primary"],
+    ["l-46", "l-45", "of", ["LUK 3:32"], "primary"],
+    ["l-47", "l-46", "of", ["LUK 3:32"], "primary"],
+    ["l-48", "l-47", "of", ["LUK 3:32"], "primary"],
+    ["l-49", "l-48", "of", ["LUK 3:33"], "primary"],
+    ["l-50", "l-49", "of", ["LUK 3:33"], "primary"],
+    ["l-51", "l-50", "of", ["LUK 3:33"], "primary"],
+    ["l-52", "l-51", "of", ["LUK 3:33"], "primary"],
+    ["l-53", "l-52", "of", ["LUK 3:33"], "primary"],
+    ["l-54", "l-53", "of", ["LUK 3:34"], "primary"],
+    ["l-55", "l-54", "of", ["LUK 3:34"], "primary"],
+    ["l-56", "l-55", "of", ["LUK 3:34"], "primary"],
+    ["l-57", "l-56", "of", ["LUK 3:34"], "primary"],
+    ["l-58", "l-57", "of", ["LUK 3:34"], "primary"],
+    ["l-59", "l-58", "of", ["LUK 3:35"], "primary"],
+    ["l-60", "l-59", "of", ["LUK 3:35"], "primary"],
+    ["l-61", "l-60", "of", ["LUK 3:35"], "primary"],
+    ["l-62", "l-61", "of", ["LUK 3:35"], "primary"],
+    ["l-63", "l-62", "of", ["LUK 3:35"], "primary"],
+    ["l-64", "l-63", "of", ["LUK 3:36"], "primary"],
+    ["l-65", "l-64", "of", ["LUK 3:36"], "primary"],
+    ["l-66", "l-65", "of", ["LUK 3:36"], "primary"],
+    ["l-67", "l-66", "of", ["LUK 3:36"], "primary"],
+    ["l-68", "l-67", "of", ["LUK 3:36"], "primary"],
+    ["l-69", "l-68", "of", ["LUK 3:37"], "primary"],
+    ["l-70", "l-69", "of", ["LUK 3:37"], "primary"],
+    ["l-71", "l-70", "of", ["LUK 3:37"], "primary"],
+    ["l-72", "l-71", "of", ["LUK 3:37"], "primary"],
+    ["l-73", "l-72", "of", ["LUK 3:37"], "primary"],
+    ["l-74", "l-73", "of", ["LUK 3:38"], "primary"],
+    ["l-75", "l-74", "of", ["LUK 3:38"], "primary"],
+    ["l-76", "l-75", "of", ["LUK 3:38"], "primary"],
+    ["l-77", "l-76", "divine-origin", ["LUK 3:38"], "primary"],
+    ["m-thamar", "m-05", "mother-of", ["MAT 1:3"], "primary"],
+    ["m-rahab", "m-11", "mother-of", ["MAT 1:5"], "primary"],
+    ["m-ruth", "m-12", "mother-of", ["MAT 1:5"], "primary"],
+    ["m-wife-of-urias", "m-15", "mother-of", ["MAT 1:6"], "primary"],
+    ["m-mary", "m-41", "mother-of", ["MAT 1:16"], "primary"],
+    ["m-04", "m-zara", "begot", ["MAT 1:3"], "primary"],
+    ["m-thamar", "m-zara", "mother-of", ["MAT 1:3"], "primary"],
+    ["m-40", "m-mary", "husband-of", ["MAT 1:16"], "primary"]
+  ],
+  "selfCheck": "import copy,hashlib,json,re\nfrom collections import Counter\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\nd=json.loads(Path('research/bible-v2/bible-genealogies.json').read_text())\nraw=Path('data/bible/dra.txt').read_bytes()\nlines=raw.decode().splitlines()\nv={s.split(' ',2)[0]+' '+s.split(' ',2)[1]:s.split(' ',2)[2] for s in lines}\ndef check(d):\n assert hashlib.sha256(raw).hexdigest()==d['edition']['sha256']=='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0','edition'\n refs=d['lines']\n assert len(refs)==199 and all(lines[j-1]==r+' '+v[r] for r,j in refs.items()),'locator'\n N={i:name for i,name,*_ in d['nodes']}\n assert len(N)==len(d['nodes'])==399,'occurrence'\n assert len({(i[0],x,y) for i,name,r,x,y in d['nodes']})==len(N),'layout'\n assert all(r in refs and name in v[r] for i,name,r,x,y in d['nodes']),'node verse'\n assert all(a['node'] in N and any(a['form'] in v[r] for r in a['verses']) for a in d['nameForms']),'forms'\n assert all(set(a['nodes'])<=N.keys() and set(a['verses'])<=refs.keys() for a in d['bridges']),'bridge'\n E={(a,b,k) for a,b,k,rr,ev in d['edges']}\n assert len(E)==len(d['edges'])==418 and all(a in N and b in N and a[0]==b[0] and rr and set(rr)<=refs.keys() and ev in ['primary','inferred'] for a,b,k,rr,ev in d['edges']),'edge'\n def kids(a,rel):\n  return [b for x,b,k,*_ in d['edges'] if x==a and k==rel]\n assert d['table']['chapter']==['GEN 10:'+str(i) for i in range(1,33)],'table'\n for r,n in [('t-noe',3),('t-japheth',7),('t-cham',4),('t-sem',5),('t-chus',6),('t-chanaan',11),('t-jectan',13),('t-mesraim',6)]:assert len(kids(r,'lists'))==n,'table branches'\n assert all('Saba' in [N[b] for b in kids('t-'+i,'lists')] for i in ['chus','regma','jectan']),'saba'\n assert kids('t-chasluim','origin-candidate')==['t-philistines','t-capthorim'] and all(ev=='inferred' for a,b,k,rr,ev in d['edges'] if k=='origin-candidate'),'relative'\n t=d['tribes']\n assert t['sons']==kids('p-jacob','father-of') and len(set(t['sons']))==12,'sons'\n assert Counter(b for a,b,k in E if k=='mother-of' and b in t['sons'])==Counter(t['sons']),'mothers'\n assert {r['node'] for r in t['blessing']}==set(t['sons']) and all(N[r['node']] in v[r['verses'][0]] for r in t['blessing']),'blessing'\n assert len(t['allotments'])==12 and set(t['allotments'])==(set(t['sons'])-{'p-levi','p-joseph'})|{'p-manasses','p-ephraim'},'allotments'\n assert kids('p-jacob','reckons-as-son')==kids('p-joseph','father-of')==['p-manasses','p-ephraim'],'reckoning'\n for k,count in [('c',13),('s',11)]:\n  h=d['royal']['sonsByCity'][k]\n  assert [len(h['Hebron']),len(h['Jerusalem'])]==[6,count] and h['Hebron']+h['Jerusalem']==kids(k+'-david','son'),'David'\n assert 'c-zorobabel' in kids('c-phadaia','lists') and 'c-salathiel' in kids('c-jechonias','lists'),'royal paternity'\n assert len(kids('c-semeia','lists'))==5 and 'six in number' in v['1CH 3:22'],'Semeia'\n m,l=d['reading']['m'],d['reading']['l']\n M=['Abraham']+[w for i in range(2,17) for w in re.findall(r'begot (\\w+)',v['MAT 1:'+str(i)])]+['Jesus']\n L=['Jesus','Joseph']+[w for i in range(23,39) for w in re.findall(r'was of (\\w+)',v['LUK 3:'+str(i)])]\n assert [N[i] for i in m]==M and [N[i] for i in l]==L and len(set(m+l))==118,'reading'\n assert all(kids(a,'begot')[:1]==[b] for a,b in zip(m,m[1:-1])),'begot'\n assert not kids('m-40','begot') and kids('m-40','husband-of')==['m-mary'] and kids('m-mary','mother-of')==['m-41'],'marriage'\n assert kids('l-02','supposed-father')==['l-01'] and 'as it was supposed' in v['LUK 3:23'],'qualification'\n assert all((a,b,'of') in E for a,b in zip(l[2:-1],l[1:])) and ('l-77','l-76','divine-origin') in E,'Luke'\n cm,cl=d['counts']['m'],d['counts']['l']\n assert cm['positions']==len(m)==41 and cm['declared']==[14]*v['MAT 1:17'].count('fourteen')==[14]*3,'count'\n assert [m.index(y)-m.index(x)+1 for x,y in cm['displayBands']]==cm['declared'] and cm['displayEvidence']=='inferred','bands'\n assert cl['positions']==len(l)==77 and cl['throughAdamInclusive']==L.index('Adam')+1==76 and cl['throughDavidInclusive']==L.index('David')+1==43 and cl['throughAbrahamInclusive']==L.index('Abraham')+1==56,'terminal'\n rows=d['compare']['rows']\n assert [a for a,b in rows if a]==m and [b for a,b in rows if b]==l[::-1],'columns'\n assert len(d['compare']['anchors'])==18 and all([a,b] in rows and N[a]==N[b] for a,b in d['compare']['anchors']),'anchors'\n assert all(x['evidence']=='disputed' for x in d['bridges'] if x['id'] in ('joseph','salathiel','zorobabel','cainan')),'witness'\ncheck(d)\ncases=[('edition',['edition','sha256'],''),('locator',['lines','MAT 1:17'],1),('occurrence',['nodes',1,0],'t-noe'),('relative',['edges',next(j for j,e in enumerate(d['edges']) if e[2]=='origin-candidate'),4],'primary'),('allotments',['tribes','allotments',-1],'p-levi'),('royal paternity',['edges',next(j for j,e in enumerate(d['edges']) if e[1]=='c-zorobabel'),0],'c-salathiel'),('marriage',['edges',next(j for j,e in enumerate(d['edges']) if e[0]=='m-40'),2],'begot'),('qualification',['edges',next(j for j,e in enumerate(d['edges']) if e[0]=='l-02'),2],'of'),('count',['counts','m','positions'],42),('terminal',['counts','l','throughAdamInclusive'],77),('columns',['compare','rows',-1,1],'l-29'),('witness',['bridges',next(j for j,e in enumerate(d['bridges']) if e['id']=='joseph'),'evidence'],'primary')]\nfor label,path,value in cases:\n bad=copy.deepcopy(d)\n q=bad\n for key in path[:-1]:q=q[key]\n q[path[-1]]=value\n try:check(bad)\n except AssertionError as exc:\n  if str(exc)!=label:raise\n else:raise AssertionError('accepted '+label)\nprint('bible-genealogies: 399 nodes, 418 edges, 199 locators, 12 mutations rejected')\n"
+}

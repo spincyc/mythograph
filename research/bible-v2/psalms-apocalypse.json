@@ -1,0 +1,3941 @@
+{
+  "id": "psalms-apocalypse",
+  "baseline": "c4562dced876b97cfa2183e0d76da9deca4d531b",
+  "title": "The Psalter’s missing titles and the measured city",
+  "targets": [
+    "bible/PSA",
+    "bible/REV",
+    "bible/1SA",
+    "bible/2SA"
+  ],
+  "summary": "Compare 150 openings with a second witness for 43 absent titles and acclamations. Follow 21 actions through the Apocalypse, then read the twelve gates and foundations in plan and section.",
+  "confidence": "Primary for the local readings and individually located Gutenberg supplements. Historical alignments, text segmentation and the equal spacing of gates are editorial.",
+  "sources": {
+    "dra": {
+      "evidence": "primary",
+      "edition": "1899 Douay-Rheims American Edition, eBible verse transcription",
+      "path": "data/bible/dra.txt",
+      "sha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt",
+      "locator": "Use the CODE chapter:verse prefix, or #L plus the one-based line. Reader form bible.html#CODE/chapter:verse/Timeline."
+    },
+    "pg8300": {
+      "evidence": "primary",
+      "edition": "The Bible, Douay-Rheims, Complete, Project Gutenberg 8300, updated 29 April 2026",
+      "url": "https://www.gutenberg.org/cache/epub/8300/pg8300.txt",
+      "sha256": "65ffc9eff384c1c8ffe1cbd2bf58964b228f8057c516ac7594196068f6a65c4b",
+      "locator": "One-based inclusive lines, including front matter. Only supplementary opening labels are extracted. Remove a printed verse prefix and join wrapped lines with one space."
+    },
+    "ascents": {
+      "evidence": "secondary",
+      "url": "https://bible.usccb.org/bible/psalms/120",
+      "locator": "NABRE note on 120:1. The series is 120–134 here. The identification with a specific flight of steps is interpretive."
+    },
+    "titles": {
+      "evidence": "secondary",
+      "url": "https://bible.usccb.org/bible/psalms/0?bk=Psalms&ch=",
+      "locator": "Introduction, paragraphs on numbering and superscriptions. Technical terms can be obscure."
+    }
+  },
+  "fields": {
+    "openings": "Primary verse witnesses in local order. Null localTitle means no separable heading or Alleluia prefix identified here. Role and boundaries inferred. names and cues are selected literal search keys, never composer or tune IDs. gradual is the one-based PG series position.",
+    "otherOpenings": "PG labels where localTitle is null. Linked by psalm ID, never copied into the verse.",
+    "instrumentMentions": "Primary lexical hits, including ensemble terms. Exclude instruments of death at PSA 7:14. No implied performance direction.",
+    "occasions": "Heading witness joins by psalm ID. Citation targets are primary. Evidence describes only the relation. An empty targets list withholds a narrative match.",
+    "cycles": "Primary actions in narration order. Endpoints inclusive. Range cuts, UI labels and interruptions inferred.",
+    "city": "The stated measurements and materials are primary. The diagram is a proposed normalized projection."
+  },
+  "openings": [
+    {
+      "id": "psa-001",
+      "refs": [
+        "PSA 1:1"
+      ],
+      "firstLine": 14042,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-002",
+      "refs": [
+        "PSA 2:1"
+      ],
+      "firstLine": 14048,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-003",
+      "refs": [
+        "PSA 3:1"
+      ],
+      "firstLine": 14061,
+      "role": "heading",
+      "localTitle": "The psalm of David when he fled from the face of his son Absalom.",
+      "names": [
+        "David",
+        "Absalom"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-004",
+      "refs": [
+        "PSA 4:1"
+      ],
+      "firstLine": 14070,
+      "role": "heading",
+      "localTitle": "Unto the end, in verses. A psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "in verses",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-005",
+      "refs": [
+        "PSA 5:1"
+      ],
+      "firstLine": 14080,
+      "role": "heading",
+      "localTitle": "Unto the end, for her that obtaineth the inheritance. A psalm of David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "for her that obtaineth the inheritance",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-006",
+      "refs": [
+        "PSA 6:1"
+      ],
+      "firstLine": 14093,
+      "role": "heading",
+      "localTitle": "Unto the end, in verses, a psalm for David, for the octave.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "in verses",
+        "psalm",
+        "octave"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-007",
+      "refs": [
+        "PSA 7:1"
+      ],
+      "firstLine": 14104,
+      "role": "heading",
+      "localTitle": "The psalm of David which he sung to the Lord for the words of Chusi the son of Jemini. [2 Kings 16]",
+      "names": [
+        "David",
+        "Chusi"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-008",
+      "refs": [
+        "PSA 8:1"
+      ],
+      "firstLine": 14122,
+      "role": "heading",
+      "localTitle": "Unto the end, for the presses: a psalm of David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "presses",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-009",
+      "refs": [
+        "PSA 9:1"
+      ],
+      "firstLine": 14132,
+      "role": "heading",
+      "localTitle": "Unto the end, for the hidden things of the Son. A psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "for the hidden",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-010",
+      "refs": [
+        "PSA 10:1"
+      ],
+      "firstLine": 14171,
+      "role": "heading",
+      "localTitle": "Unto the end. A psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-011",
+      "refs": [
+        "PSA 11:1"
+      ],
+      "firstLine": 14179,
+      "role": "heading",
+      "localTitle": "Unto the end; for the octave, a psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "octave",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-012",
+      "refs": [
+        "PSA 12:1"
+      ],
+      "firstLine": 14188,
+      "role": "heading",
+      "localTitle": "Unto the end, a psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-013",
+      "refs": [
+        "PSA 13:1"
+      ],
+      "firstLine": 14194,
+      "role": "heading",
+      "localTitle": "Unto the end, a psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-014",
+      "refs": [
+        "PSA 14:1"
+      ],
+      "firstLine": 14201,
+      "role": "heading",
+      "localTitle": "A psalm of David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-015",
+      "refs": [
+        "PSA 15:1"
+      ],
+      "firstLine": 14206,
+      "role": "heading",
+      "localTitle": "The inscription of a title to David himself.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "inscription of a title"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-016",
+      "refs": [
+        "PSA 16:1"
+      ],
+      "firstLine": 14217,
+      "role": "heading",
+      "localTitle": "The prayer of David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "prayer"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-017",
+      "refs": [
+        "PSA 17:1"
+      ],
+      "firstLine": 14232,
+      "role": "heading",
+      "localTitle": "Unto the end, for David the servant of the Lord, who spoke to the Lord the words of this canticle, in the day that the Lord delivered him from the hands of all his enemies, and from the hand of Saul. [2 Kings 22]",
+      "names": [
+        "David",
+        "Saul"
+      ],
+      "cues": [
+        "Unto the end",
+        "canticle"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-018",
+      "refs": [
+        "PSA 18:1"
+      ],
+      "firstLine": 14283,
+      "role": "heading",
+      "localTitle": "Unto the end. A psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-019",
+      "refs": [
+        "PSA 19:1"
+      ],
+      "firstLine": 14298,
+      "role": "heading",
+      "localTitle": "Unto the end. A psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-020",
+      "refs": [
+        "PSA 20:1"
+      ],
+      "firstLine": 14307,
+      "role": "heading",
+      "localTitle": "Unto the end. A psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-021",
+      "refs": [
+        "PSA 21:1"
+      ],
+      "firstLine": 14321,
+      "role": "heading",
+      "localTitle": "Unto the end, for the morning protection, a psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "morning protection",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-022",
+      "refs": [
+        "PSA 22:1"
+      ],
+      "firstLine": 14353,
+      "role": "heading",
+      "localTitle": "A psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-023",
+      "refs": [
+        "PSA 23:1"
+      ],
+      "firstLine": 14359,
+      "role": "heading",
+      "localTitle": "On the first day of the week, a psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "first day of the week",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-024",
+      "refs": [
+        "PSA 24:1"
+      ],
+      "firstLine": 14369,
+      "role": "heading",
+      "localTitle": "Unto the end, a psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-025",
+      "refs": [
+        "PSA 25:1"
+      ],
+      "firstLine": 14391,
+      "role": "heading",
+      "localTitle": "Unto the end, a psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-026",
+      "refs": [
+        "PSA 26:1"
+      ],
+      "firstLine": 14403,
+      "role": "heading",
+      "localTitle": "The psalm of David before he was anointed.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-027",
+      "refs": [
+        "PSA 27:1"
+      ],
+      "firstLine": 14417,
+      "role": "heading",
+      "localTitle": "A psalm for David himself.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-028",
+      "refs": [
+        "PSA 28:1"
+      ],
+      "firstLine": 14426,
+      "role": "heading",
+      "localTitle": "A psalm for David, at the finishing of the tabernacle.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-029",
+      "refs": [
+        "PSA 29:1"
+      ],
+      "firstLine": 14437,
+      "role": "heading",
+      "localTitle": "A psalm of a canticle, at the dedication of David’s house.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "psalm",
+        "canticle"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-030",
+      "refs": [
+        "PSA 30:1"
+      ],
+      "firstLine": 14450,
+      "role": "heading",
+      "localTitle": "Unto the end, a psalm for David, in an ecstasy.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-031",
+      "refs": [
+        "PSA 31:1"
+      ],
+      "firstLine": 14475,
+      "role": "heading",
+      "localTitle": "To David himself, understanding.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "understanding"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-032",
+      "refs": [
+        "PSA 32:1"
+      ],
+      "firstLine": 14486,
+      "role": "heading",
+      "localTitle": "A psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-033",
+      "refs": [
+        "PSA 33:1"
+      ],
+      "firstLine": 14508,
+      "role": "heading",
+      "localTitle": "For David, when he changed his countenance before Achimelech, who dismissed him, and he went his way. [1 Kings 21]",
+      "names": [
+        "David",
+        "Achimelech"
+      ],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-034",
+      "refs": [
+        "PSA 34:1"
+      ],
+      "firstLine": 14531,
+      "role": "heading",
+      "localTitle": "For David himself.",
+      "names": [
+        "David"
+      ],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-035",
+      "refs": [
+        "PSA 35:1"
+      ],
+      "firstLine": 14559,
+      "role": "heading",
+      "localTitle": "Unto the end, for the servant of God, David himself.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-036",
+      "refs": [
+        "PSA 36:1"
+      ],
+      "firstLine": 14572,
+      "role": "heading",
+      "localTitle": "A psalm for David himself.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-037",
+      "refs": [
+        "PSA 37:1"
+      ],
+      "firstLine": 14612,
+      "role": "heading",
+      "localTitle": "A psalm for David, for a remembrance of the sabbath.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "psalm",
+        "sabbath"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-038",
+      "refs": [
+        "PSA 38:1"
+      ],
+      "firstLine": 14635,
+      "role": "heading",
+      "localTitle": "Unto the end, for Idithun himself, a canticle of David.",
+      "names": [
+        "Idithun",
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "canticle"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-039",
+      "refs": [
+        "PSA 39:1"
+      ],
+      "firstLine": 14649,
+      "role": "heading",
+      "localTitle": "Unto the end, a psalm for David himself.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-040",
+      "refs": [
+        "PSA 40:1"
+      ],
+      "firstLine": 14667,
+      "role": "heading",
+      "localTitle": "Unto the end, a psalm for David himself.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-041",
+      "refs": [
+        "PSA 41:1"
+      ],
+      "firstLine": 14681,
+      "role": "heading",
+      "localTitle": "Unto the end, understanding for the sons of Core.",
+      "names": [
+        "sons of Core"
+      ],
+      "cues": [
+        "Unto the end",
+        "understanding"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-042",
+      "refs": [
+        "PSA 42:1"
+      ],
+      "firstLine": 14693,
+      "role": "heading",
+      "localTitle": "A psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-043",
+      "refs": [
+        "PSA 43:1"
+      ],
+      "firstLine": 14699,
+      "role": "heading",
+      "localTitle": "Unto the end, for the sons of Core, to give understanding.",
+      "names": [
+        "sons of Core"
+      ],
+      "cues": [
+        "Unto the end",
+        "understanding"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-044",
+      "refs": [
+        "PSA 44:1"
+      ],
+      "firstLine": 14725,
+      "role": "heading",
+      "localTitle": "Unto the end, for them that shall be changed, for the sons of Core, for understanding. A canticle for the Beloved.",
+      "names": [
+        "sons of Core"
+      ],
+      "cues": [
+        "Unto the end",
+        "shall be changed",
+        "understanding",
+        "canticle"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-045",
+      "refs": [
+        "PSA 45:1"
+      ],
+      "firstLine": 14743,
+      "role": "heading",
+      "localTitle": "Unto the end, for the sons of Core, for the hidden.",
+      "names": [
+        "sons of Core"
+      ],
+      "cues": [
+        "Unto the end",
+        "for the hidden"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-046",
+      "refs": [
+        "PSA 46:1"
+      ],
+      "firstLine": 14755,
+      "role": "heading",
+      "localTitle": "Unto the end, for the sons of Core.",
+      "names": [
+        "sons of Core"
+      ],
+      "cues": [
+        "Unto the end"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-047",
+      "refs": [
+        "PSA 47:1"
+      ],
+      "firstLine": 14765,
+      "role": "heading",
+      "localTitle": "A psalm of a canticle, for the sons of Core, on the second day of the week.",
+      "names": [
+        "sons of Core"
+      ],
+      "cues": [
+        "psalm",
+        "canticle",
+        "second day of the week"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-048",
+      "refs": [
+        "PSA 48:1"
+      ],
+      "firstLine": 14780,
+      "role": "heading",
+      "localTitle": "Unto the end, a psalm for the sons of Core.",
+      "names": [
+        "sons of Core"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-049",
+      "refs": [
+        "PSA 49:1"
+      ],
+      "firstLine": 14801,
+      "role": "heading",
+      "localTitle": "A psalm for Asaph.",
+      "names": [
+        "Asaph"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-050",
+      "refs": [
+        "PSA 50:1",
+        "PSA 50:2"
+      ],
+      "firstLine": 14824,
+      "role": "heading",
+      "localTitle": "Unto the end, a psalm of David, When Nathan the prophet came to him after he had sinned with Bethsabee.",
+      "names": [
+        "David",
+        "Nathan",
+        "Bethsabee"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-051",
+      "refs": [
+        "PSA 51:1",
+        "PSA 51:2"
+      ],
+      "firstLine": 14845,
+      "role": "heading",
+      "localTitle": "Unto the end, understanding for David, When Doeg the Edomite came and told Saul David went to the house of Achimelech. [1 Kings 22]",
+      "names": [
+        "David",
+        "Doeg",
+        "Saul",
+        "David",
+        "Achimelech"
+      ],
+      "cues": [
+        "Unto the end",
+        "understanding"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-052",
+      "refs": [
+        "PSA 52:1"
+      ],
+      "firstLine": 14856,
+      "role": "heading",
+      "localTitle": "Unto the end, for Maeleth, understandings to David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "Maeleth",
+        "understandings"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-053",
+      "refs": [
+        "PSA 53:1",
+        "PSA 53:2"
+      ],
+      "firstLine": 14863,
+      "role": "heading",
+      "localTitle": "Unto the end, In verses, understanding for David. When the men of Ziph had come and said to Saul: Is not David hidden with us?",
+      "names": [
+        "David",
+        "Saul",
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "In verses",
+        "understanding"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-054",
+      "refs": [
+        "PSA 54:1"
+      ],
+      "firstLine": 14872,
+      "role": "heading",
+      "localTitle": "Unto the end, in verses, understanding for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "in verses",
+        "understanding"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-055",
+      "refs": [
+        "PSA 55:1"
+      ],
+      "firstLine": 14896,
+      "role": "heading",
+      "localTitle": "Unto the end, for a people that is removed at a distance from the sanctuary for David, for an inscription of a title (or pillar) when the Philistines held him in Geth.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "for a people that is removed at a distance from the sanctuary",
+        "inscription of a title"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-056",
+      "refs": [
+        "PSA 56:1"
+      ],
+      "firstLine": 14909,
+      "role": "heading",
+      "localTitle": "Unto the end, destroy not, for David, for an inscription of a title, when he fled from Saul into the cave. [1 Kings 24]",
+      "names": [
+        "David",
+        "Saul"
+      ],
+      "cues": [
+        "Unto the end",
+        "destroy not",
+        "inscription of a title"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-057",
+      "refs": [
+        "PSA 57:1"
+      ],
+      "firstLine": 14921,
+      "role": "heading",
+      "localTitle": "Unto the end, destroy not, for David, for an inscription of a title.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "destroy not",
+        "inscription of a title"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-058",
+      "refs": [
+        "PSA 58:1"
+      ],
+      "firstLine": 14933,
+      "role": "heading",
+      "localTitle": "Unto the end, destroy not, for David for an inscription of It title, when Saul sent and watched his house to kill him.",
+      "names": [
+        "David",
+        "Saul"
+      ],
+      "cues": [
+        "Unto the end",
+        "destroy not",
+        "inscription of It title"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-059",
+      "refs": [
+        "PSA 59:1",
+        "PSA 59:2"
+      ],
+      "firstLine": 14951,
+      "role": "heading",
+      "localTitle": "Unto the end, for them that shall be changed, for the inscription of a title, to David himself, for doctrine, When he set fire to Mesopotamia of Syria and Sobal and Joab returned and slew of Edom, in the vale of the saltpits, twelve thousand men.",
+      "names": [
+        "David",
+        "Joab"
+      ],
+      "cues": [
+        "Unto the end",
+        "shall be changed",
+        "inscription of a title"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-060",
+      "refs": [
+        "PSA 60:1"
+      ],
+      "firstLine": 14965,
+      "role": "heading",
+      "localTitle": "Unto the end, in hymns, for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "in hymns"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-061",
+      "refs": [
+        "PSA 61:1"
+      ],
+      "firstLine": 14974,
+      "role": "heading",
+      "localTitle": "Unto the end, for Idithun, a psalm of David.",
+      "names": [
+        "Idithun",
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-062",
+      "refs": [
+        "PSA 62:1"
+      ],
+      "firstLine": 14987,
+      "role": "heading",
+      "localTitle": "A psalm of David when he was in the desert of Edom.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-063",
+      "refs": [
+        "PSA 63:1"
+      ],
+      "firstLine": 14999,
+      "role": "heading",
+      "localTitle": "Unto the end, a psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-064",
+      "refs": [
+        "PSA 64:1"
+      ],
+      "firstLine": 15010,
+      "role": "heading",
+      "localTitle": "To the end, a psalm of David. The canticle of Jeremias and Ezechiel to the people of the captivity, when they began to go out.",
+      "names": [
+        "David",
+        "Jeremias",
+        "Ezechiel"
+      ],
+      "cues": [
+        "To the end",
+        "psalm",
+        "canticle"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-065",
+      "refs": [
+        "PSA 65:1"
+      ],
+      "firstLine": 15024,
+      "role": "heading",
+      "localTitle": "Unto the end, a canticle of a psalm of the resurrection.",
+      "names": [],
+      "cues": [
+        "Unto the end",
+        "canticle",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-066",
+      "refs": [
+        "PSA 66:1"
+      ],
+      "firstLine": 15044,
+      "role": "heading",
+      "localTitle": "Unto the end, in, hymns, a psalm of a canticle for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "in, hymns",
+        "psalm",
+        "canticle"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-067",
+      "refs": [
+        "PSA 67:1"
+      ],
+      "firstLine": 15052,
+      "role": "heading",
+      "localTitle": "Unto the end, a psalm of a canticle for David himself.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm",
+        "canticle"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-068",
+      "refs": [
+        "PSA 68:1"
+      ],
+      "firstLine": 15088,
+      "role": "heading",
+      "localTitle": "Unto the end, for them that shall be changed; for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "shall be changed"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-069",
+      "refs": [
+        "PSA 69:1"
+      ],
+      "firstLine": 15125,
+      "role": "heading",
+      "localTitle": "Unto the end, a psalm for David, to bring to remembrance that the Lord saved him.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-070",
+      "refs": [
+        "PSA 70:1"
+      ],
+      "firstLine": 15131,
+      "role": "heading",
+      "localTitle": "A psalm for David. Of the sons of Jonadab, and the former captives.",
+      "names": [
+        "David",
+        "sons of Jonadab",
+        "former captives"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-071",
+      "refs": [
+        "PSA 71:1"
+      ],
+      "firstLine": 15155,
+      "role": "heading",
+      "localTitle": "A psalm on Solomon.",
+      "names": [
+        "Solomon"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-072",
+      "refs": [
+        "PSA 72:1"
+      ],
+      "firstLine": 15175,
+      "role": "heading",
+      "localTitle": "A psalm for Asaph.",
+      "names": [
+        "Asaph"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-073",
+      "refs": [
+        "PSA 73:1"
+      ],
+      "firstLine": 15203,
+      "role": "heading",
+      "localTitle": "Understanding for Asaph.",
+      "names": [
+        "Asaph"
+      ],
+      "cues": [
+        "Understanding"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-074",
+      "refs": [
+        "PSA 74:1"
+      ],
+      "firstLine": 15226,
+      "role": "heading",
+      "localTitle": "Unto the end, corrupt not, a psalm of a canticle for Asaph.",
+      "names": [
+        "Asaph"
+      ],
+      "cues": [
+        "Unto the end",
+        "corrupt not",
+        "psalm",
+        "canticle"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-075",
+      "refs": [
+        "PSA 75:1"
+      ],
+      "firstLine": 15237,
+      "role": "heading",
+      "localTitle": "Unto the end, in praises, a psalm for Asaph: a canticle to the Assyrians.",
+      "names": [
+        "Asaph"
+      ],
+      "cues": [
+        "Unto the end",
+        "in praises",
+        "psalm",
+        "canticle"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-076",
+      "refs": [
+        "PSA 76:1"
+      ],
+      "firstLine": 15250,
+      "role": "heading",
+      "localTitle": "Unto the end, for Idithun, a psalm of Asaph.",
+      "names": [
+        "Idithun",
+        "Asaph"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-077",
+      "refs": [
+        "PSA 77:1"
+      ],
+      "firstLine": 15271,
+      "role": "heading",
+      "localTitle": "Understanding for Asaph.",
+      "names": [
+        "Asaph"
+      ],
+      "cues": [
+        "Understanding"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-078",
+      "refs": [
+        "PSA 78:1"
+      ],
+      "firstLine": 15343,
+      "role": "heading",
+      "localTitle": "A psalm for Asaph.",
+      "names": [
+        "Asaph"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-079",
+      "refs": [
+        "PSA 79:1"
+      ],
+      "firstLine": 15356,
+      "role": "heading",
+      "localTitle": "Unto the end, for them that shall he changed, a testimony for Asaph, a psalm.",
+      "names": [
+        "Asaph"
+      ],
+      "cues": [
+        "Unto the end",
+        "shall he changed",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-080",
+      "refs": [
+        "PSA 80:1"
+      ],
+      "firstLine": 15376,
+      "role": "heading",
+      "localTitle": "Unto the end, for the winepresses, a psalm for Asaph himself.",
+      "names": [
+        "Asaph"
+      ],
+      "cues": [
+        "Unto the end",
+        "winepresses",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-081",
+      "refs": [
+        "PSA 81:1"
+      ],
+      "firstLine": 15393,
+      "role": "heading",
+      "localTitle": "A psalm for Asaph.",
+      "names": [
+        "Asaph"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-082",
+      "refs": [
+        "PSA 82:1"
+      ],
+      "firstLine": 15401,
+      "role": "heading",
+      "localTitle": "A canticle of a psalm for Asaph.",
+      "names": [
+        "Asaph"
+      ],
+      "cues": [
+        "canticle",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-083",
+      "refs": [
+        "PSA 83:1"
+      ],
+      "firstLine": 15420,
+      "role": "heading",
+      "localTitle": "Unto the end, for the winepresses, a psalm for the sons of Core.",
+      "names": [
+        "sons of Core"
+      ],
+      "cues": [
+        "Unto the end",
+        "winepresses",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-084",
+      "refs": [
+        "PSA 84:1"
+      ],
+      "firstLine": 15433,
+      "role": "heading",
+      "localTitle": "Unto the end, for the sons of Core, a psalm.",
+      "names": [
+        "sons of Core"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-085",
+      "refs": [
+        "PSA 85:1"
+      ],
+      "firstLine": 15447,
+      "role": "heading",
+      "localTitle": "A prayer for David himself.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "prayer"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-086",
+      "refs": [
+        "PSA 86:1"
+      ],
+      "firstLine": 15464,
+      "role": "heading",
+      "localTitle": "For the sons of Core, a psalm of a canticle.",
+      "names": [
+        "sons of Core"
+      ],
+      "cues": [
+        "psalm",
+        "canticle"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-087",
+      "refs": [
+        "PSA 87:1"
+      ],
+      "firstLine": 15471,
+      "role": "heading",
+      "localTitle": "A canticle of a psalm for the sons of Core: unto the end, for Maheleth, to answer understanding of Eman the Ezrahite.",
+      "names": [
+        "sons of Core",
+        "Eman"
+      ],
+      "cues": [
+        "canticle",
+        "psalm",
+        "unto the end",
+        "Maheleth",
+        "to answer",
+        "understanding"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-088",
+      "refs": [
+        "PSA 88:1"
+      ],
+      "firstLine": 15490,
+      "role": "heading",
+      "localTitle": "Of understanding, for Ethan the Ezrahite.",
+      "names": [
+        "Ethan"
+      ],
+      "cues": [
+        "understanding"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-089",
+      "refs": [
+        "PSA 89:1"
+      ],
+      "firstLine": 15543,
+      "role": "heading",
+      "localTitle": "A prayer of Moses the man of God.",
+      "names": [
+        "Moses"
+      ],
+      "cues": [
+        "prayer"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-090",
+      "refs": [
+        "PSA 90:1"
+      ],
+      "firstLine": 15560,
+      "role": "heading",
+      "localTitle": "The praise of a canticle for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "canticle"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-091",
+      "refs": [
+        "PSA 91:1"
+      ],
+      "firstLine": 15576,
+      "role": "heading",
+      "localTitle": "A psalm of a canticle on the sabbath day.",
+      "names": [],
+      "cues": [
+        "psalm",
+        "canticle",
+        "sabbath day"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-092",
+      "refs": [
+        "PSA 92:1"
+      ],
+      "firstLine": 15592,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-093",
+      "refs": [
+        "PSA 93:1"
+      ],
+      "firstLine": 15597,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-094",
+      "refs": [
+        "PSA 94:1"
+      ],
+      "firstLine": 15620,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-095",
+      "refs": [
+        "PSA 95:1"
+      ],
+      "firstLine": 15631,
+      "role": "heading",
+      "localTitle": "A canticle for David himself, when the house was built after the captivity.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "canticle"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-096",
+      "refs": [
+        "PSA 96:1"
+      ],
+      "firstLine": 15644,
+      "role": "heading",
+      "localTitle": "For the same David, when his land was restored again to him.",
+      "names": [
+        "David"
+      ],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-097",
+      "refs": [
+        "PSA 97:1"
+      ],
+      "firstLine": 15656,
+      "role": "heading",
+      "localTitle": "A psalm for David himself.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-098",
+      "refs": [
+        "PSA 98:1"
+      ],
+      "firstLine": 15665,
+      "role": "heading",
+      "localTitle": "A psalm for David himself.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-099",
+      "refs": [
+        "PSA 99:1"
+      ],
+      "firstLine": 15674,
+      "role": "heading",
+      "localTitle": "A psalm of praise.",
+      "names": [],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-100",
+      "refs": [
+        "PSA 100:1"
+      ],
+      "firstLine": 15679,
+      "role": "heading",
+      "localTitle": "A psalm for David himself.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-101",
+      "refs": [
+        "PSA 101:1"
+      ],
+      "firstLine": 15687,
+      "role": "heading",
+      "localTitle": "The prayer of the poor man, when he was anxious, and poured out his supplication before the Lord.",
+      "names": [
+        "poor man"
+      ],
+      "cues": [
+        "prayer"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-102",
+      "refs": [
+        "PSA 102:1"
+      ],
+      "firstLine": 15716,
+      "role": "heading",
+      "localTitle": "For David himself.",
+      "names": [
+        "David"
+      ],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-103",
+      "refs": [
+        "PSA 103:1"
+      ],
+      "firstLine": 15738,
+      "role": "heading",
+      "localTitle": "For David himself.",
+      "names": [
+        "David"
+      ],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-104",
+      "refs": [
+        "PSA 104:1"
+      ],
+      "firstLine": 15773,
+      "role": "acclamation",
+      "localTitle": "Alleluia.",
+      "names": [],
+      "cues": [
+        "Alleluia"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-105",
+      "refs": [
+        "PSA 105:1"
+      ],
+      "firstLine": 15818,
+      "role": "acclamation",
+      "localTitle": "Alleluia.",
+      "names": [],
+      "cues": [
+        "Alleluia"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-106",
+      "refs": [
+        "PSA 106:1"
+      ],
+      "firstLine": 15866,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-107",
+      "refs": [
+        "PSA 107:1"
+      ],
+      "firstLine": 15909,
+      "role": "heading",
+      "localTitle": "A canticle of a psalm for David himself.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "canticle",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-108",
+      "refs": [
+        "PSA 108:1"
+      ],
+      "firstLine": 15923,
+      "role": "heading",
+      "localTitle": "Unto the end, a psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-109",
+      "refs": [
+        "PSA 109:1"
+      ],
+      "firstLine": 15954,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-110",
+      "refs": [
+        "PSA 110:1"
+      ],
+      "firstLine": 15961,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-111",
+      "refs": [
+        "PSA 111:1"
+      ],
+      "firstLine": 15971,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-112",
+      "refs": [
+        "PSA 112:1"
+      ],
+      "firstLine": 15981,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-113",
+      "refs": [
+        "PSA 113:1"
+      ],
+      "firstLine": 15990,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-114",
+      "refs": [
+        "PSA 114:1"
+      ],
+      "firstLine": 16016,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-115",
+      "refs": [
+        "PSA 115:1"
+      ],
+      "firstLine": 16025,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-116",
+      "refs": [
+        "PSA 116:1"
+      ],
+      "firstLine": 16035,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-117",
+      "refs": [
+        "PSA 117:1"
+      ],
+      "firstLine": 16037,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-118",
+      "refs": [
+        "PSA 118:1"
+      ],
+      "firstLine": 16066,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-119",
+      "refs": [
+        "PSA 119:1"
+      ],
+      "firstLine": 16242,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": 1
+    },
+    {
+      "id": "psa-120",
+      "refs": [
+        "PSA 120:1"
+      ],
+      "firstLine": 16249,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": 2
+    },
+    {
+      "id": "psa-121",
+      "refs": [
+        "PSA 121:1"
+      ],
+      "firstLine": 16257,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": 3
+    },
+    {
+      "id": "psa-122",
+      "refs": [
+        "PSA 122:1"
+      ],
+      "firstLine": 16266,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": 4
+    },
+    {
+      "id": "psa-123",
+      "refs": [
+        "PSA 123:1"
+      ],
+      "firstLine": 16270,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": 5
+    },
+    {
+      "id": "psa-124",
+      "refs": [
+        "PSA 124:1"
+      ],
+      "firstLine": 16278,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": 6
+    },
+    {
+      "id": "psa-125",
+      "refs": [
+        "PSA 125:1"
+      ],
+      "firstLine": 16283,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": 7
+    },
+    {
+      "id": "psa-126",
+      "refs": [
+        "PSA 126:1"
+      ],
+      "firstLine": 16290,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": 8
+    },
+    {
+      "id": "psa-127",
+      "refs": [
+        "PSA 127:1"
+      ],
+      "firstLine": 16295,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": 9
+    },
+    {
+      "id": "psa-128",
+      "refs": [
+        "PSA 128:1"
+      ],
+      "firstLine": 16301,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": 10
+    },
+    {
+      "id": "psa-129",
+      "refs": [
+        "PSA 129:1"
+      ],
+      "firstLine": 16309,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": 11
+    },
+    {
+      "id": "psa-130",
+      "refs": [
+        "PSA 130:1"
+      ],
+      "firstLine": 16317,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": 12
+    },
+    {
+      "id": "psa-131",
+      "refs": [
+        "PSA 131:1"
+      ],
+      "firstLine": 16320,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": 13
+    },
+    {
+      "id": "psa-132",
+      "refs": [
+        "PSA 132:1"
+      ],
+      "firstLine": 16338,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": 14
+    },
+    {
+      "id": "psa-133",
+      "refs": [
+        "PSA 133:1"
+      ],
+      "firstLine": 16341,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": 15
+    },
+    {
+      "id": "psa-134",
+      "refs": [
+        "PSA 134:1"
+      ],
+      "firstLine": 16344,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-135",
+      "refs": [
+        "PSA 135:1"
+      ],
+      "firstLine": 16365,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-136",
+      "refs": [
+        "PSA 136:1"
+      ],
+      "firstLine": 16392,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-137",
+      "refs": [
+        "PSA 137:1"
+      ],
+      "firstLine": 16401,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-138",
+      "refs": [
+        "PSA 138:1"
+      ],
+      "firstLine": 16409,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-139",
+      "refs": [
+        "PSA 139:1"
+      ],
+      "firstLine": 16433,
+      "role": "heading",
+      "localTitle": "Unto the end, a psalm for David.",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "Unto the end",
+        "psalm"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-140",
+      "refs": [
+        "PSA 140:1"
+      ],
+      "firstLine": 16447,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-141",
+      "refs": [
+        "PSA 141:1"
+      ],
+      "firstLine": 16457,
+      "role": "heading",
+      "localTitle": "Of understanding for David. A prayer when he was in the cave. [1 Kings 24]",
+      "names": [
+        "David"
+      ],
+      "cues": [
+        "understanding",
+        "prayer"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-142",
+      "refs": [
+        "PSA 142:1"
+      ],
+      "firstLine": 16465,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-143",
+      "refs": [
+        "PSA 143:1"
+      ],
+      "firstLine": 16477,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-144",
+      "refs": [
+        "PSA 144:1"
+      ],
+      "firstLine": 16492,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-145",
+      "refs": [
+        "PSA 145:1"
+      ],
+      "firstLine": 16513,
+      "role": "heading",
+      "localTitle": "Alleluia, of Aggeus and Zacharias.",
+      "names": [
+        "Aggeus",
+        "Zacharias"
+      ],
+      "cues": [
+        "Alleluia"
+      ],
+      "gradual": null
+    },
+    {
+      "id": "psa-146",
+      "refs": [
+        "PSA 146:1"
+      ],
+      "firstLine": 16523,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-147",
+      "refs": [
+        "PSA 147:1"
+      ],
+      "firstLine": 16534,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-148",
+      "refs": [
+        "PSA 148:1"
+      ],
+      "firstLine": 16543,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-149",
+      "refs": [
+        "PSA 149:1"
+      ],
+      "firstLine": 16557,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    },
+    {
+      "id": "psa-150",
+      "refs": [
+        "PSA 150:1"
+      ],
+      "firstLine": 16566,
+      "role": "none",
+      "localTitle": null,
+      "names": [],
+      "cues": [],
+      "gradual": null
+    }
+  ],
+  "instrumentMentions": [
+    {
+      "ref": "PSA 32:2",
+      "terms": [
+        "harp",
+        "psaltery",
+        "instrument",
+        "strings"
+      ]
+    },
+    {
+      "ref": "PSA 42:5",
+      "terms": [
+        "harp"
+      ]
+    },
+    {
+      "ref": "PSA 46:6",
+      "terms": [
+        "trumpet"
+      ]
+    },
+    {
+      "ref": "PSA 48:5",
+      "terms": [
+        "psaltery"
+      ]
+    },
+    {
+      "ref": "PSA 56:9",
+      "terms": [
+        "psaltery",
+        "harp"
+      ]
+    },
+    {
+      "ref": "PSA 67:26",
+      "terms": [
+        "singers",
+        "timbrels"
+      ]
+    },
+    {
+      "ref": "PSA 70:22",
+      "terms": [
+        "instruments",
+        "psaltery",
+        "harp"
+      ]
+    },
+    {
+      "ref": "PSA 80:3",
+      "terms": [
+        "timbrel",
+        "psaltery",
+        "harp"
+      ]
+    },
+    {
+      "ref": "PSA 80:4",
+      "terms": [
+        "trumpet"
+      ]
+    },
+    {
+      "ref": "PSA 91:4",
+      "terms": [
+        "instrument",
+        "strings",
+        "psaltery",
+        "harp"
+      ]
+    },
+    {
+      "ref": "PSA 97:5",
+      "terms": [
+        "harp",
+        "harp"
+      ]
+    },
+    {
+      "ref": "PSA 97:6",
+      "terms": [
+        "trumpets"
+      ]
+    },
+    {
+      "ref": "PSA 107:3",
+      "terms": [
+        "psaltery",
+        "harp"
+      ]
+    },
+    {
+      "ref": "PSA 136:2",
+      "terms": [
+        "instruments"
+      ]
+    },
+    {
+      "ref": "PSA 143:9",
+      "terms": [
+        "psaltery",
+        "instrument",
+        "strings"
+      ]
+    },
+    {
+      "ref": "PSA 146:7",
+      "terms": [
+        "harp"
+      ]
+    },
+    {
+      "ref": "PSA 149:3",
+      "terms": [
+        "choir",
+        "timbrel",
+        "psaltery"
+      ]
+    },
+    {
+      "ref": "PSA 150:3",
+      "terms": [
+        "trumpet",
+        "psaltery",
+        "harp"
+      ]
+    },
+    {
+      "ref": "PSA 150:4",
+      "terms": [
+        "timbrel",
+        "choir",
+        "strings",
+        "organs"
+      ]
+    },
+    {
+      "ref": "PSA 150:5",
+      "terms": [
+        "cymbals",
+        "cymbals"
+      ]
+    }
+  ],
+  "otherOpenings": [
+    {
+      "id": "psa-092",
+      "lines": [
+        62664,
+        62665
+      ],
+      "title": "Praise in the way of a canticle, for David himself, on the day before the sabbath, when the earth was founded."
+    },
+    {
+      "id": "psa-093",
+      "lines": [
+        62688,
+        62688
+      ],
+      "title": "A psalm for David himself on the fourth day of the week."
+    },
+    {
+      "id": "psa-094",
+      "lines": [
+        62773,
+        62773
+      ],
+      "title": "Praise of a canticle for David himself."
+    },
+    {
+      "id": "psa-106",
+      "lines": [
+        63652,
+        63652
+      ],
+      "title": "Alleluia."
+    },
+    {
+      "id": "psa-109",
+      "lines": [
+        63940,
+        63940
+      ],
+      "title": "A psalm for David."
+    },
+    {
+      "id": "psa-110",
+      "lines": [
+        63968,
+        63968
+      ],
+      "title": "Alleluia."
+    },
+    {
+      "id": "psa-111",
+      "lines": [
+        64006,
+        64006
+      ],
+      "title": "Alleluia, of the returning of Aggeus and Zacharias."
+    },
+    {
+      "id": "psa-112",
+      "lines": [
+        64049,
+        64049
+      ],
+      "title": "Alleluia."
+    },
+    {
+      "id": "psa-113",
+      "lines": [
+        64082,
+        64082
+      ],
+      "title": "Alleluia."
+    },
+    {
+      "id": "psa-114",
+      "lines": [
+        64161,
+        64161
+      ],
+      "title": "Alleluia."
+    },
+    {
+      "id": "psa-115",
+      "lines": [
+        64193,
+        64193
+      ],
+      "title": "Alleluia."
+    },
+    {
+      "id": "psa-116",
+      "lines": [
+        64227,
+        64227
+      ],
+      "title": "Alleluia."
+    },
+    {
+      "id": "psa-117",
+      "lines": [
+        64241,
+        64241
+      ],
+      "title": "Alleluia."
+    },
+    {
+      "id": "psa-118",
+      "lines": [
+        64332,
+        64332
+      ],
+      "title": "Alleluia."
+    },
+    {
+      "id": "psa-119",
+      "lines": [
+        64903,
+        64903
+      ],
+      "title": "A gradual canticle."
+    },
+    {
+      "id": "psa-120",
+      "lines": [
+        64940,
+        64940
+      ],
+      "title": "A gradual canticle."
+    },
+    {
+      "id": "psa-121",
+      "lines": [
+        64969,
+        64969
+      ],
+      "title": "A gradual canticle."
+    },
+    {
+      "id": "psa-122",
+      "lines": [
+        65001,
+        65001
+      ],
+      "title": "A gradual canticle."
+    },
+    {
+      "id": "psa-123",
+      "lines": [
+        65022,
+        65022
+      ],
+      "title": "A gradual canticle."
+    },
+    {
+      "id": "psa-124",
+      "lines": [
+        65050,
+        65050
+      ],
+      "title": "A gradual canticle."
+    },
+    {
+      "id": "psa-125",
+      "lines": [
+        65071,
+        65071
+      ],
+      "title": "A gradual canticle."
+    },
+    {
+      "id": "psa-126",
+      "lines": [
+        65095,
+        65095
+      ],
+      "title": "A gradual canticle of Solomon."
+    },
+    {
+      "id": "psa-127",
+      "lines": [
+        65122,
+        65122
+      ],
+      "title": "A gradual canticle."
+    },
+    {
+      "id": "psa-128",
+      "lines": [
+        65144,
+        65144
+      ],
+      "title": "A gradual canticle."
+    },
+    {
+      "id": "psa-129",
+      "lines": [
+        65173,
+        65173
+      ],
+      "title": "A gradual canticle."
+    },
+    {
+      "id": "psa-130",
+      "lines": [
+        65200,
+        65200
+      ],
+      "title": "A gradual canticle of David."
+    },
+    {
+      "id": "psa-131",
+      "lines": [
+        65215,
+        65215
+      ],
+      "title": "A gradual canticle."
+    },
+    {
+      "id": "psa-132",
+      "lines": [
+        65279,
+        65279
+      ],
+      "title": "A gradual canticle of David."
+    },
+    {
+      "id": "psa-133",
+      "lines": [
+        65294,
+        65294
+      ],
+      "title": "A gradual canticle."
+    },
+    {
+      "id": "psa-134",
+      "lines": [
+        65310,
+        65310
+      ],
+      "title": "Alleluia."
+    },
+    {
+      "id": "psa-135",
+      "lines": [
+        65376,
+        65376
+      ],
+      "title": "Alleluia."
+    },
+    {
+      "id": "psa-136",
+      "lines": [
+        65457,
+        65457
+      ],
+      "title": "A psalm of David, for Jeremias."
+    },
+    {
+      "id": "psa-137",
+      "lines": [
+        65497,
+        65497
+      ],
+      "title": "For David himself."
+    },
+    {
+      "id": "psa-138",
+      "lines": [
+        65530,
+        65530
+      ],
+      "title": "Unto the end, a psalm of David."
+    },
+    {
+      "id": "psa-140",
+      "lines": [
+        65669,
+        65669
+      ],
+      "title": "A psalm of David."
+    },
+    {
+      "id": "psa-142",
+      "lines": [
+        65754,
+        65754
+      ],
+      "title": "A psalm of David, when his son Absalom pursued him. [2 Kings 17.]"
+    },
+    {
+      "id": "psa-143",
+      "lines": [
+        65800,
+        65800
+      ],
+      "title": "A psalm of David against Goliath."
+    },
+    {
+      "id": "psa-144",
+      "lines": [
+        65853,
+        65853
+      ],
+      "title": "Praise, for David himself."
+    },
+    {
+      "id": "psa-146",
+      "lines": [
+        65958,
+        65958
+      ],
+      "title": "Alleluia."
+    },
+    {
+      "id": "psa-147",
+      "lines": [
+        65998,
+        65998
+      ],
+      "title": "Alleluia."
+    },
+    {
+      "id": "psa-148",
+      "lines": [
+        66034,
+        66034
+      ],
+      "title": "Alleluia."
+    },
+    {
+      "id": "psa-149",
+      "lines": [
+        66079,
+        66079
+      ],
+      "title": "Alleluia."
+    },
+    {
+      "id": "psa-150",
+      "lines": [
+        66114,
+        66114
+      ],
+      "title": "Alleluia."
+    }
+  ],
+  "occasions": [
+    {
+      "id": "occasion-003",
+      "psalm": "psa-003",
+      "source": "dra",
+      "evidence": "inferred",
+      "targets": [
+        "2SA 15:14"
+      ],
+      "note": "David orders flight from Absalom. The title gives no stop along the way."
+    },
+    {
+      "id": "occasion-007",
+      "psalm": "psa-007",
+      "source": "dra",
+      "evidence": "disputed",
+      "targets": [
+        "2SA 16:5",
+        "2SA 16:7",
+        "2SA 16:11",
+        "2SA 16:16"
+      ],
+      "note": "The title names Chusi son of Jemini and points to 2 Kings 16. The curse is spoken by Semei, called a son of Jemini. Chusai the Arachite greets Absalom. Keep the three labels separate."
+    },
+    {
+      "id": "occasion-017",
+      "psalm": "psa-017",
+      "source": "dra",
+      "evidence": "primary",
+      "targets": [
+        "2SA 22:1",
+        "2SA 22:2"
+      ],
+      "note": "The printed cross-reference leads to the matching delivery formula. Align the heading first. The openings of the songs differ."
+    },
+    {
+      "id": "occasion-026",
+      "psalm": "psa-026",
+      "source": "dra",
+      "evidence": "inferred",
+      "targets": [
+        "1SA 16:13",
+        "2SA 2:4",
+        "2SA 5:3"
+      ],
+      "note": "Before anointing can delimit several windows. Samuel, Juda and the ancients of Israel anoint David in different scenes."
+    },
+    {
+      "id": "occasion-028",
+      "psalm": "psa-028",
+      "source": "dra",
+      "evidence": "inferred",
+      "targets": [
+        "2SA 6:17"
+      ],
+      "note": "The ark enters the pitched tabernacle. The heading supplies no unique building ID."
+    },
+    {
+      "id": "occasion-029",
+      "psalm": "psa-029",
+      "source": "dra",
+      "evidence": "inferred",
+      "targets": [
+        "2SA 5:11"
+      ],
+      "note": "Hiram’s workers build David a house. The narrative link stops short of identifying a dedication ceremony."
+    },
+    {
+      "id": "occasion-033",
+      "psalm": "psa-033",
+      "source": "dra",
+      "evidence": "disputed",
+      "targets": [
+        "1SA 21:1",
+        "1SA 21:10",
+        "1SA 21:13",
+        "1SA 21:14"
+      ],
+      "note": "The title has Achimelech. In the linked chapter Achimelech is priest at Nobe, Achis king of Geth. David changes his countenance in the Geth episode."
+    },
+    {
+      "id": "occasion-050",
+      "psalm": "psa-050",
+      "source": "dra",
+      "evidence": "inferred",
+      "targets": [
+        "2SA 11:3",
+        "2SA 11:4",
+        "2SA 12:1"
+      ],
+      "note": "Keep the Bethsabee encounter and the later visit from Nathan as ordered anchors."
+    },
+    {
+      "id": "occasion-051",
+      "psalm": "psa-051",
+      "source": "dra",
+      "evidence": "primary",
+      "targets": [
+        "1SA 22:9"
+      ],
+      "note": "The bracket names 1 Kings 22. Doeg reports seeing David with Achimelech."
+    },
+    {
+      "id": "occasion-053",
+      "psalm": "psa-053",
+      "source": "dra",
+      "evidence": "inferred",
+      "targets": [
+        "1SA 23:19",
+        "1SA 26:1"
+      ],
+      "note": "Two reports from Ziph. The wording of the question favors the first, without excluding the second as a parallel."
+    },
+    {
+      "id": "occasion-055",
+      "psalm": "psa-055",
+      "source": "dra",
+      "evidence": "inferred",
+      "targets": [
+        "1SA 21:10",
+        "1SA 21:12",
+        "1SA 21:13"
+      ],
+      "note": "David fears Achis at Geth. The title describes detention more explicitly than this scene."
+    },
+    {
+      "id": "occasion-056",
+      "psalm": "psa-056",
+      "source": "dra",
+      "evidence": "primary",
+      "targets": [
+        "1SA 24:1",
+        "1SA 24:4"
+      ],
+      "note": "Bracketed 1 Kings 24 places the cave near Engaddi. Keep Odollam in 1 Kings 22 separate."
+    },
+    {
+      "id": "occasion-058",
+      "psalm": "psa-058",
+      "source": "dra",
+      "evidence": "inferred",
+      "targets": [
+        "1SA 19:11"
+      ],
+      "note": "Saul posts guards at the house. Michol warns David."
+    },
+    {
+      "id": "occasion-059",
+      "psalm": "psa-059",
+      "source": "dra",
+      "evidence": "disputed",
+      "targets": [
+        "2SA 8:3",
+        "2SA 8:13",
+        "2SA 8:14",
+        "1CH 18:12"
+      ],
+      "note": "Psalm 59:2 names Joab, Edom and twelve thousand. The David account names Syria and eighteen thousand before mentioning Edom. Paralipomenon has Abisai, Edom and eighteen thousand. Do not sum or reconcile."
+    },
+    {
+      "id": "occasion-062",
+      "psalm": "psa-062",
+      "source": "dra",
+      "evidence": "inferred",
+      "targets": [],
+      "note": "No match assigned. The heading specifies the desert of Edom. A reference to a garrison in Edom would not place the singer there."
+    },
+    {
+      "id": "occasion-064",
+      "psalm": "psa-064",
+      "source": "dra",
+      "evidence": "inferred",
+      "targets": [
+        "EZR 1:3"
+      ],
+      "note": "The permission to leave for Jerusalem gives context for the captivity language, without dating the song."
+    },
+    {
+      "id": "occasion-095",
+      "psalm": "psa-095",
+      "source": "dra",
+      "evidence": "inferred",
+      "targets": [
+        "EZR 6:15"
+      ],
+      "note": "Compare completion of the house after captivity. Preserve David in the heading as a distinct association."
+    },
+    {
+      "id": "occasion-096",
+      "psalm": "psa-096",
+      "source": "dra",
+      "evidence": "inferred",
+      "targets": [
+        "2SA 19:15",
+        "2SA 19:40"
+      ],
+      "note": "A possible royal return after Absalom. The heading gives no route."
+    },
+    {
+      "id": "occasion-141",
+      "psalm": "psa-141",
+      "source": "dra",
+      "evidence": "primary",
+      "targets": [
+        "1SA 24:4"
+      ],
+      "note": "The bracket again names 1 Kings 24. The prayer and Psalm 56 retain independent IDs."
+    },
+    {
+      "id": "occasion-142",
+      "psalm": "psa-142",
+      "source": "pg8300",
+      "evidence": "primary",
+      "targets": [
+        "2SA 17:22",
+        "2SA 17:24"
+      ],
+      "note": "PG gives a pursuit by Absalom and explicitly points to 2 Kings 17. Compare the two crossings."
+    },
+    {
+      "id": "occasion-143",
+      "psalm": "psa-143",
+      "source": "pg8300",
+      "evidence": "inferred",
+      "targets": [
+        "1SA 17:4",
+        "1SA 17:50"
+      ],
+      "note": "PG names Goliath. Connect the named opponent and the outcome only in comparison mode."
+    },
+    {
+      "id": "occasion-145",
+      "psalm": "psa-145",
+      "source": "dra",
+      "evidence": "inferred",
+      "targets": [
+        "EZR 5:1"
+      ],
+      "note": "The prophets Aggeus and Zacharias occur together in the rebuilding narrative."
+    }
+  ],
+  "rivalReadings": [
+    {
+      "id": "saltpits",
+      "relation": "disputed",
+      "witnesses": [
+        {
+          "ref": "PSA 59:2",
+          "agent": "Joab",
+          "people": "Edom",
+          "count": 12000,
+          "words": "twelve thousand"
+        },
+        {
+          "ref": "2SA 8:13",
+          "agent": "David",
+          "people": "Syria",
+          "count": 18000,
+          "words": "eighteen thousand"
+        },
+        {
+          "ref": "1CH 18:12",
+          "agent": "Abisai",
+          "people": "Edomites",
+          "count": 18000,
+          "words": "eighteen thousand"
+        }
+      ]
+    },
+    {
+      "id": "geth",
+      "relation": "disputed",
+      "witnesses": [
+        {
+          "ref": "PSA 33:1",
+          "name": "Achimelech",
+          "role": "dismisses David"
+        },
+        {
+          "ref": "1SA 21:1",
+          "name": "Achimelech",
+          "role": "priest at Nobe"
+        },
+        {
+          "ref": "1SA 21:10",
+          "name": "Achis",
+          "role": "king of Geth"
+        }
+      ]
+    },
+    {
+      "id": "jemini",
+      "relation": "disputed",
+      "witnesses": [
+        {
+          "ref": "PSA 7:1",
+          "name": "Chusi",
+          "role": "son of Jemini"
+        },
+        {
+          "ref": "2SA 16:5",
+          "name": "Semei",
+          "role": "curses David"
+        },
+        {
+          "ref": "2SA 16:16",
+          "name": "Chusai",
+          "role": "David’s friend"
+        }
+      ]
+    }
+  ],
+  "acrostics": [
+    {
+      "psalm": "psa-009",
+      "localAnchor": "PSA 9:1",
+      "evidence": "secondary",
+      "numbering": "NABRE",
+      "number": 9,
+      "source": "https://bible.usccb.org/bible/psalms/9",
+      "locator": "Psalm note",
+      "reading": "One incomplete alphabet spanning NABRE 9 and 10. The second part starts locally at PSA 9:22."
+    },
+    {
+      "psalm": "psa-024",
+      "localAnchor": "PSA 24:1",
+      "evidence": "secondary",
+      "numbering": "NABRE",
+      "number": 25,
+      "source": "https://bible.usccb.org/bible/psalms/25",
+      "locator": "Psalm note",
+      "reading": "Verse sequence with an additional closing pe line in the note on 25:22."
+    },
+    {
+      "psalm": "psa-033",
+      "localAnchor": "PSA 33:1",
+      "evidence": "secondary",
+      "numbering": "NABRE",
+      "number": 34,
+      "source": "https://bible.usccb.org/bible/psalms/34",
+      "locator": "Psalm note",
+      "reading": "The note reports a gap and a reversal. Do not regularize."
+    },
+    {
+      "psalm": "psa-036",
+      "localAnchor": "PSA 36:1",
+      "evidence": "secondary",
+      "numbering": "NABRE",
+      "number": 37,
+      "source": "https://bible.usccb.org/bible/psalms/37",
+      "locator": "Psalm note",
+      "reading": "Successive sections carry the letter pattern."
+    },
+    {
+      "psalm": "psa-110",
+      "localAnchor": "PSA 110:1",
+      "evidence": "secondary",
+      "numbering": "NABRE",
+      "number": 111,
+      "source": "https://bible.usccb.org/bible/psalms/111",
+      "locator": "Psalm note",
+      "reading": "Alphabetic praise. The ten local verse numbers cannot index the letters one for one."
+    },
+    {
+      "psalm": "psa-111",
+      "localAnchor": "PSA 111:1",
+      "evidence": "secondary",
+      "numbering": "NABRE",
+      "number": 112,
+      "source": "https://bible.usccb.org/bible/psalms/112",
+      "locator": "Psalm note",
+      "reading": "Alphabetic companion on the righteous person."
+    },
+    {
+      "psalm": "psa-118",
+      "localAnchor": "PSA 118:1",
+      "evidence": "secondary",
+      "numbering": "NABRE",
+      "number": 119,
+      "source": "https://bible.usccb.org/bible/psalms/119",
+      "locator": "Psalm note",
+      "reading": "Eight lines per letter. Only here does the local edition mark all stanza initials by name."
+    },
+    {
+      "psalm": "psa-144",
+      "localAnchor": "PSA 144:1",
+      "evidence": "secondary",
+      "numbering": "NABRE",
+      "number": 145,
+      "source": "https://bible.usccb.org/bible/psalms/145",
+      "locator": "Psalm note",
+      "reading": "Alphabetic hymn. Keep both clauses about the kingdom and fidelity in local PSA 144:13."
+    }
+  ],
+  "stanzas": [
+    {
+      "id": "alphabet-01",
+      "letter": "ALEPH",
+      "start": "PSA 118:1",
+      "end": "PSA 118:8",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-02",
+      "letter": "BETH",
+      "start": "PSA 118:9",
+      "end": "PSA 118:16",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-03",
+      "letter": "GIMEL",
+      "start": "PSA 118:17",
+      "end": "PSA 118:24",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-04",
+      "letter": "DALETH",
+      "start": "PSA 118:25",
+      "end": "PSA 118:32",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-05",
+      "letter": "HE",
+      "start": "PSA 118:33",
+      "end": "PSA 118:40",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-06",
+      "letter": "VAU",
+      "start": "PSA 118:41",
+      "end": "PSA 118:48",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-07",
+      "letter": "ZAIN",
+      "start": "PSA 118:49",
+      "end": "PSA 118:56",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-08",
+      "letter": "HETH",
+      "start": "PSA 118:57",
+      "end": "PSA 118:64",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-09",
+      "letter": "TETH",
+      "start": "PSA 118:65",
+      "end": "PSA 118:72",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-10",
+      "letter": "JOD",
+      "start": "PSA 118:73",
+      "end": "PSA 118:80",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-11",
+      "letter": "CAPH",
+      "start": "PSA 118:81",
+      "end": "PSA 118:88",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-12",
+      "letter": "LAMED",
+      "start": "PSA 118:89",
+      "end": "PSA 118:96",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-13",
+      "letter": "MEM",
+      "start": "PSA 118:97",
+      "end": "PSA 118:104",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-14",
+      "letter": "NUN",
+      "start": "PSA 118:105",
+      "end": "PSA 118:112",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-15",
+      "letter": "SAMECH",
+      "start": "PSA 118:113",
+      "end": "PSA 118:120",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-16",
+      "letter": "AIN",
+      "start": "PSA 118:121",
+      "end": "PSA 118:128",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-17",
+      "letter": "PHE",
+      "start": "PSA 118:129",
+      "end": "PSA 118:136",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-18",
+      "letter": "SADE",
+      "start": "PSA 118:137",
+      "end": "PSA 118:144",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-19",
+      "letter": "COPH",
+      "start": "PSA 118:145",
+      "end": "PSA 118:152",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-20",
+      "letter": "RES",
+      "start": "PSA 118:153",
+      "end": "PSA 118:160",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-21",
+      "letter": "SIN",
+      "start": "PSA 118:161",
+      "end": "PSA 118:168",
+      "evidence": "primary"
+    },
+    {
+      "id": "alphabet-22",
+      "letter": "TAU",
+      "start": "PSA 118:169",
+      "end": "PSA 118:176",
+      "evidence": "primary"
+    }
+  ],
+  "gradualFocus": [
+    {
+      "psalm": "psa-119",
+      "ref": "PSA 119:5",
+      "focus": "Prolonged sojourn",
+      "evidence": "inferred"
+    },
+    {
+      "psalm": "psa-120",
+      "ref": "PSA 120:8",
+      "focus": "Going out and returning",
+      "evidence": "inferred"
+    },
+    {
+      "psalm": "psa-121",
+      "ref": "PSA 121:4",
+      "focus": "Tribes ascend",
+      "evidence": "inferred"
+    },
+    {
+      "psalm": "psa-122",
+      "ref": "PSA 122:2",
+      "focus": "Servants watch hands",
+      "evidence": "inferred"
+    },
+    {
+      "psalm": "psa-123",
+      "ref": "PSA 123:7",
+      "focus": "Broken snare",
+      "evidence": "inferred"
+    },
+    {
+      "psalm": "psa-124",
+      "ref": "PSA 124:2",
+      "focus": "Encircling mountains",
+      "evidence": "inferred"
+    },
+    {
+      "psalm": "psa-125",
+      "ref": "PSA 125:7",
+      "focus": "Sheaves brought home",
+      "evidence": "inferred"
+    },
+    {
+      "psalm": "psa-126",
+      "ref": "PSA 126:1",
+      "focus": "House and watch",
+      "evidence": "inferred"
+    },
+    {
+      "psalm": "psa-127",
+      "ref": "PSA 127:5",
+      "focus": "Blessing from Sion",
+      "evidence": "inferred"
+    },
+    {
+      "psalm": "psa-128",
+      "ref": "PSA 128:6",
+      "focus": "Grass on roofs",
+      "evidence": "inferred"
+    },
+    {
+      "psalm": "psa-129",
+      "ref": "PSA 129:1",
+      "focus": "Cry from the depths",
+      "evidence": "inferred"
+    },
+    {
+      "psalm": "psa-130",
+      "ref": "PSA 130:2",
+      "focus": "Weaned child",
+      "evidence": "inferred"
+    },
+    {
+      "psalm": "psa-131",
+      "ref": "PSA 131:8",
+      "focus": "Ark and resting place",
+      "evidence": "inferred"
+    },
+    {
+      "psalm": "psa-132",
+      "ref": "PSA 132:3",
+      "focus": "Dew on Sion",
+      "evidence": "inferred"
+    },
+    {
+      "psalm": "psa-133",
+      "ref": "PSA 133:2",
+      "focus": "Hands lifted by night",
+      "evidence": "inferred"
+    }
+  ],
+  "cycles": [
+    {
+      "id": "seal-1",
+      "series": "seal",
+      "ordinal": 1,
+      "start": "REV 6:1",
+      "end": "REV 6:2",
+      "key": "white horse",
+      "reading": "A crown and conquest"
+    },
+    {
+      "id": "seal-2",
+      "series": "seal",
+      "ordinal": 2,
+      "start": "REV 6:3",
+      "end": "REV 6:4",
+      "key": "red",
+      "reading": "Peace taken away"
+    },
+    {
+      "id": "seal-3",
+      "series": "seal",
+      "ordinal": 3,
+      "start": "REV 6:5",
+      "end": "REV 6:6",
+      "key": "scales",
+      "reading": "Wheat and barley priced"
+    },
+    {
+      "id": "seal-4",
+      "series": "seal",
+      "ordinal": 4,
+      "start": "REV 6:7",
+      "end": "REV 6:8",
+      "key": "Death",
+      "reading": "Pale horse followed by hell"
+    },
+    {
+      "id": "seal-5",
+      "series": "seal",
+      "ordinal": 5,
+      "start": "REV 6:9",
+      "end": "REV 6:11",
+      "key": "under the altar",
+      "reading": "The slain receive white robes"
+    },
+    {
+      "id": "seal-6",
+      "series": "seal",
+      "ordinal": 6,
+      "start": "REV 6:12",
+      "end": "REV 6:17",
+      "key": "earthquake",
+      "reading": "Sun, moon and stars disturbed"
+    },
+    {
+      "id": "seal-7",
+      "series": "seal",
+      "ordinal": 7,
+      "start": "REV 8:1",
+      "end": "REV 8:1",
+      "key": "silence",
+      "reading": "About half an hour"
+    },
+    {
+      "id": "trumpet-1",
+      "series": "trumpet",
+      "ordinal": 1,
+      "start": "REV 8:7",
+      "end": "REV 8:7",
+      "key": "hail",
+      "reading": "Fire on the earth"
+    },
+    {
+      "id": "trumpet-2",
+      "series": "trumpet",
+      "ordinal": 2,
+      "start": "REV 8:8",
+      "end": "REV 8:9",
+      "key": "mountain",
+      "reading": "Sea and ships struck"
+    },
+    {
+      "id": "trumpet-3",
+      "series": "trumpet",
+      "ordinal": 3,
+      "start": "REV 8:10",
+      "end": "REV 8:11",
+      "key": "Wormwood",
+      "reading": "Star falls on inland waters"
+    },
+    {
+      "id": "trumpet-4",
+      "series": "trumpet",
+      "ordinal": 4,
+      "start": "REV 8:12",
+      "end": "REV 8:12",
+      "key": "sun",
+      "reading": "Light diminished"
+    },
+    {
+      "id": "trumpet-5",
+      "series": "trumpet",
+      "ordinal": 5,
+      "start": "REV 9:1",
+      "end": "REV 9:11",
+      "key": "locusts",
+      "reading": "The pit opens for the five-month torment"
+    },
+    {
+      "id": "trumpet-6",
+      "series": "trumpet",
+      "ordinal": 6,
+      "start": "REV 9:13",
+      "end": "REV 9:21",
+      "key": "Euphrates",
+      "reading": "Four angels released"
+    },
+    {
+      "id": "trumpet-7",
+      "series": "trumpet",
+      "ordinal": 7,
+      "start": "REV 11:15",
+      "end": "REV 11:19",
+      "key": "kingdom",
+      "reading": "Heavenly proclamation and opened temple"
+    },
+    {
+      "id": "vial-1",
+      "series": "vial",
+      "ordinal": 1,
+      "start": "REV 16:2",
+      "end": "REV 16:2",
+      "key": "wound",
+      "reading": "Earth and the marked"
+    },
+    {
+      "id": "vial-2",
+      "series": "vial",
+      "ordinal": 2,
+      "start": "REV 16:3",
+      "end": "REV 16:3",
+      "key": "sea",
+      "reading": "All sea life dies"
+    },
+    {
+      "id": "vial-3",
+      "series": "vial",
+      "ordinal": 3,
+      "start": "REV 16:4",
+      "end": "REV 16:7",
+      "key": "rivers",
+      "reading": "Fresh waters turn to blood"
+    },
+    {
+      "id": "vial-4",
+      "series": "vial",
+      "ordinal": 4,
+      "start": "REV 16:8",
+      "end": "REV 16:9",
+      "key": "sun",
+      "reading": "Scorching heat"
+    },
+    {
+      "id": "vial-5",
+      "series": "vial",
+      "ordinal": 5,
+      "start": "REV 16:10",
+      "end": "REV 16:11",
+      "key": "seat",
+      "reading": "Dark kingdom of the beast"
+    },
+    {
+      "id": "vial-6",
+      "series": "vial",
+      "ordinal": 6,
+      "start": "REV 16:12",
+      "end": "REV 16:16",
+      "key": "Euphrates",
+      "reading": "Dry passage and gathering at Armagedon"
+    },
+    {
+      "id": "vial-7",
+      "series": "vial",
+      "ordinal": 7,
+      "start": "REV 16:17",
+      "end": "REV 16:21",
+      "key": "air",
+      "reading": "The city divides and hail falls"
+    }
+  ],
+  "interruptions": [
+    {
+      "after": "seal-6",
+      "start": "REV 7:1",
+      "end": "REV 7:17",
+      "focus": "The numbered tribes and unnumbered multitude"
+    },
+    {
+      "after": "seal-7",
+      "start": "REV 8:2",
+      "end": "REV 8:6",
+      "focus": "Trumpets distributed, incense at the altar"
+    },
+    {
+      "after": "trumpet-4",
+      "start": "REV 8:13",
+      "end": "REV 8:13",
+      "focus": "The eagle announces three woes"
+    },
+    {
+      "after": "trumpet-5",
+      "start": "REV 9:12",
+      "end": "REV 9:12",
+      "focus": "First woe past"
+    },
+    {
+      "after": "trumpet-6",
+      "start": "REV 10:1",
+      "end": "REV 11:14",
+      "focus": "The book, the temple and two witnesses, second woe past"
+    },
+    {
+      "after": "trumpet-7",
+      "start": "REV 12:1",
+      "end": "REV 16:1",
+      "focus": "Woman, dragon and intervening visions, vials given at 15:7 and ordered poured at 16:1"
+    }
+  ],
+  "city": {
+    "id": "new-jerusalem",
+    "measure": {
+      "ref": "REV 21:16",
+      "plan": "foursquare",
+      "equal": [
+        "length",
+        "height",
+        "breadth"
+      ],
+      "value": 12000,
+      "unit": "furlongs"
+    },
+    "wall": {
+      "ref": "REV 21:17",
+      "value": 144,
+      "unit": "cubits",
+      "axis": null
+    },
+    "gates": {
+      "refs": [
+        "REV 21:12",
+        "REV 21:13",
+        "REV 21:21",
+        "REV 21:25"
+      ],
+      "perSide": {
+        "east": 3,
+        "north": 3,
+        "south": 3,
+        "west": 3
+      },
+      "pearls": 12,
+      "angels": 12,
+      "inscriptions": "tribes",
+      "closedByDay": false
+    },
+    "foundations": {
+      "refs": [
+        "REV 21:14",
+        "REV 21:19",
+        "REV 21:20"
+      ],
+      "inscriptions": "apostles",
+      "stones": [
+        "jasper",
+        "sapphire",
+        "chalcedony",
+        "emerald",
+        "sardonyx",
+        "sardius",
+        "chrysolite",
+        "beryl",
+        "topaz",
+        "chrysoprasus",
+        "jacinth",
+        "amethyst"
+      ]
+    },
+    "features": [
+      {
+        "ref": "REV 21:9",
+        "reading": "A vial angel speaks, ordinal unspecified"
+      },
+      {
+        "ref": "REV 21:10",
+        "reading": "Mountain viewpoint and descending city"
+      },
+      {
+        "ref": "REV 21:15",
+        "reading": "Golden reed"
+      },
+      {
+        "ref": "REV 21:18",
+        "reading": "Jasper wall and gold city"
+      },
+      {
+        "ref": "REV 21:21",
+        "reading": "Gold street"
+      },
+      {
+        "ref": "REV 21:22",
+        "reading": "No separate temple seen"
+      },
+      {
+        "ref": "REV 21:23",
+        "reading": "The Lamb is the lamp"
+      },
+      {
+        "ref": "REV 22:1",
+        "reading": "River flows from the throne"
+      },
+      {
+        "ref": "REV 22:2",
+        "reading": "Tree of life on both banks, twelve fruits and monthly yield"
+      }
+    ],
+    "projection": {
+      "evidence": "inferred",
+      "frame": "Unit cube, [x east,y north,z up] from southwest base. Draw plan xy and elevation xz. Wall measure displayed separately. No assigned tribes, apostles or side for the river.",
+      "gatePoints": [
+        {
+          "id": "east-1",
+          "xyz": [
+            1,
+            0.25,
+            0
+          ]
+        },
+        {
+          "id": "east-2",
+          "xyz": [
+            1,
+            0.5,
+            0
+          ]
+        },
+        {
+          "id": "east-3",
+          "xyz": [
+            1,
+            0.75,
+            0
+          ]
+        },
+        {
+          "id": "north-1",
+          "xyz": [
+            0.25,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "north-2",
+          "xyz": [
+            0.5,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "north-3",
+          "xyz": [
+            0.75,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "south-1",
+          "xyz": [
+            0.25,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "south-2",
+          "xyz": [
+            0.5,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "south-3",
+          "xyz": [
+            0.75,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "west-1",
+          "xyz": [
+            0,
+            0.25,
+            0
+          ]
+        },
+        {
+          "id": "west-2",
+          "xyz": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        {
+          "id": "west-3",
+          "xyz": [
+            0,
+            0.75,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "selfCheck": "import re\nfrom hashlib import sha256\nfrom pathlib import Path\ndef read_verses(path):\n    raw=Path(path).read_bytes()\n    if sha256(raw).hexdigest()!='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0':\n        raise AssertionError('DRA edition')\n    verses={}\n    for i,row in enumerate(raw.decode('utf8').splitlines(),1):\n        b,cv,words=row.split(' ',2)\n        verses[b+' '+cv]=(i,words)\n    return verses\nV=read_verses('data/bible/dra.txt')\ndef label(n):return f'psa-{n:03d}'\ndef opening(n):\n    # Selected mixed verses have one sentence of heading, except 70.\n    mixed={12,13,14,15,16,22,23,24,25,26,27,28,31,32,34,36,42,49,52,65,70,72,73,77,78,81,85,86,89,90,95,96,97,98,100,102,103,104,105}\n    v=f'PSA {n}:1'\n    i,words=V[v]\n    refs=[v]\n    title=None\n    if n in (50,51,53,59):\n        refs.append(f'PSA {n}:2')\n        title=words+' '+V[refs[1]][1]\n    elif n in mixed:\n        title='.'.join(words.split('.')[:2 if n==70 else 1])+'.'\n    elif 3<=n<=91 or 95<=n<=105 or n in (107,108,139,141,145):\n        title=words\n    role='none' if not title else 'acclamation' if n in (104,105) else 'heading'\n    names=re.findall(r'\\b(?:Absalom|Achimelech|Chusi|Saul|Doeg|Nathan|Bethsabee|Joab|David|Asaph|sons of Core|Idithun|Eman|Ethan|Moses|Solomon|Aggeus|Zacharias|Jeremias|Ezechiel|sons of Jonadab|former captives|poor man)\\b',title or '')\n    cues=re.findall(r'\\b(?:(?:Un)?to the end|in,? (?:verses|hymns|praises)|for her that obtaineth the inheritance|for a people that is removed at a distance from the sanctuary|octave|(?:wine)?presses|destroy not|corrupt not|Mae?heleth|Maeleth|to answer|morning protection|hidden things of the Son|for the hidden|shall (?:be|he) changed|sabbath(?: day)?|(?:first|second) day of the week|Alleluia|canticle|psalm|prayer|understandings?|inscription of (?:a|It) title)\\b',title or '',re.I)\n    return dict(id=label(n),refs=refs,firstLine=i,role=role,localTitle=title,names=names,cues=cues,gradual=n-118 if 119<=n<=133 else None)\ndef instruments():\n    pat=r'\\b(?:cymbals?|trumpets?|psaltery|harps?|timbrels?|choirs?|organs|strings|singers?|instruments?)\\b'\n    return [{'ref':v,'terms':re.findall(pat,s,re.I)} for v,(_,s) in V.items() if v.startswith('PSA ') and v!='PSA 7:14' and re.search(pat,s,re.I)]\nimport copy,json,os\ndef need(ok,what):\n    if not ok:raise AssertionError(what)\ndef verify(d):\n    need(d['openings']==[opening(i) for i in range(1,151)],'local openings')\n    need(d['instrumentMentions']==instruments(),'instrument lexicon')\n    empty=[r['id'] for r in d['openings'][2:] if not r['localTitle']]\n    pg=d['otherOpenings']\n    need([r['id'] for r in pg]==empty and len(pg)==43,'PG coverage')\n    need([r['id'] for r in pg if r['title'].startswith('A gradual canticle')]==[label(i) for i in range(119,134)],'ascents')\n    need([r['psalm'] for r in d['gradualFocus'] if r['ref'] in V]==[label(i) for i in range(119,134)],'ascent links')\n    if os.getenv('MYTHOGRAPH_PG8300'):\n        raw=Path(os.environ['MYTHOGRAPH_PG8300']).read_bytes()\n        need(sha256(raw).hexdigest()==d['sources']['pg8300']['sha256'],'PG edition')\n        lines=raw.decode('utf8').splitlines()\n        for row in pg:\n            i,j=row['lines']\n            text=re.sub(r'^\\d+:1\\. ','',' '.join(lines[i-1:j]))\n            need(text.startswith(row['title']),'PG line')\n    for e in d['occasions']:\n        need(all(ref in V for ref in e['targets']),'occasion refs')\n        if e['psalm'] in ('psa-007','psa-033','psa-059'):\n            need(e['evidence']=='disputed' and len(e['targets'])==4,'rival readings')\n    for group in d['rivalReadings']:\n        need(group['relation']=='disputed' and len(group['witnesses'])==3,'witness count')\n        for row in group['witnesses']:\n            text=V[row['ref']][1]\n            if 'count' in row:\n                need(row['agent'] in text and row['people'] in text and row['words'] in text and row['count']=={'twelve thousand':12000,'eighteen thousand':18000}[row['words']],'saltpits witnesses')\n            else:need(row['name'] in text,'name witnesses')\n    need([t['psalm'] for t in d['acrostics'] if t['evidence']=='secondary' and t['localAnchor'] in V]==[label(i) for i in [9,24,33,36,110,111,118,144]],'acrostic status')\n    need(len(d['stanzas'])==22,'alphabet count')\n    for i,row in enumerate(d['stanzas']):\n        a=8*i+1\n        need(row==dict(id=f'alphabet-{i+1:02d}',letter=V[f'PSA 118:{a}'][1].split('.')[0],start=f'PSA 118:{a}',end=f'PSA 118:{a+7}',evidence='primary') and row['end'] in V,'stanza bounds')\n    blocks=d['cycles']\n    gaps={x['after']:x for x in d['interruptions']}\n    need(len(blocks)==21 and len(gaps)==len(d['interruptions'])==6,'cycles')\n    rev={i:t for ref,(i,t) in V.items() if ref.startswith('REV ')}\n    prev=V['REV 6:1'][0]-1\n    for j,x in enumerate(blocks):\n        kind=['seal','trumpet','vial'][j//7]\n        ordinal=j%7+1\n        need((x['series'],x['ordinal'],x['id'])==(kind,ordinal,f'{kind}-{ordinal}'),'cycle order')\n        cue='one of the seven seals' if j==0 else ['first','second','third','fourth','fifth','sixth','seventh'][ordinal-1]\n        text=V[x['start']][1]\n        need(cue in text and kind in text,'opening action')\n        passage=[rev[i] for i in range(V[x['start']][0],V[x['end']][0]+1)]\n        need(any(x['key'] in s for s in passage),'event cue')\n        for r in [x]+([gaps[x['id']]] if x['id'] in gaps else []):\n            need(V[r['start']][0]==prev+1 and V[r['end']][0]>prev,'vision coverage')\n            prev=V[r['end']][0]\n    need(prev==V['REV 16:21'][0],'vision end')\n    city=d['city']\n    need(city['measure']['value']==12000 and city['measure']['unit']=='furlongs' and city['wall']['value']==144 and city['wall']['unit']=='cubits' and city['wall']['axis'] is None,'measurement')\n    need(all(x['ref'] in V for x in city['features']),'feature refs')\n    stones=city['foundations']['stones']\n    need(len(stones)==12 and all(x in V['REV 21:'+str(19+int(i>=4))][1] for i,x in enumerate(stones)),'stone names')\n    grid=city['projection']\n    need(grid['evidence']=='inferred' and len(grid['gatePoints'])==12,'gate count')\n    for point in grid['gatePoints']:\n        side,i=point['id'].split('-')\n        s=int(i)/4\n        need(point['xyz']=={'east':[1,s,0],'north':[s,1,0],'south':[s,0,0],'west':[0,s,0]}[side],'gate edge')\n    for k,h in {'sources': '430a24c1b5e18a77c4b0d173cc2431fd29b396c7feba88a8cfd79ec0c237b442', 'otherOpenings': 'ba74ed4fe4933c6e4c50e5b56536acf3ed61949b29fb883fdce7e50a65d74716', 'rivalReadings': '968f46134539deff4601c13d9fee37be57d1f8c1014a7e90778d249179a56619', 'occasions': '7869f2cb67bd6f08e3f06363ad4ab0b321e3d7ab24eb5a45ddffe75843dce146', 'acrostics': 'bc6d830187e40668e062aed967ae0efd1d2e867a537ae5d7651b3c11b35f4101', 'gradualFocus': '325a5a35cb486c69a048c3efecf43bc141c26f6d32b3aaae087777cdbc84b4f2', 'cycles': '29d99b552dc2407ba7ff841b4c955e02ffc5876859a677fce76adb6bbb506eaf', 'interruptions': '5bd6aa095675dd628e46ed4f15952bb8991613be89a98fa900d50aefc4481b1c', 'city': 'dca3960ccb6dfec277fd4dbcf4eec7a25a08c1ecbdb2367013f531db6522cb9b'}.items():\n        need(sha256(json.dumps(d[k],sort_keys=True).encode()).hexdigest()==h,'reviewed '+k)\nd=json.loads(Path('research/bible-v2/psalms-apocalypse.json').read_text())\nverify(d)\ncases=[\n('local openings',('openings',118,'localTitle'),'A gradual canticle.'),\n('instrument lexicon',('instrumentMentions',0,'ref'),'PSA 7:14'),\n('ascents',('otherOpenings',14,'title'),'Alleluia.'),\n('rival readings',('occasions',13,'evidence'),'primary'),\n('saltpits witnesses',('rivalReadings',0,'witnesses',0,'count'),18000),\n('acrostic status',('acrostics',0,'evidence'),'primary'),\n('stanza bounds',('stanzas',21,'end'),'PSA 118:175'),\n('cycle order',('cycles',6,'ordinal'),6),\n('opening action',('cycles',7,'start'),'REV 8:2'),\n('vision coverage',('interruptions',0,'end'),'REV 7:16'),\n('measurement',('city','wall','axis'),'height'),\n('stone names',('city','foundations','stones',2),'diamond'),\n('gate edge',('city','projection','gatePoints',0,'xyz'),[0,0.25,0])]\nfor reason,path,value in cases:\n    bad=copy.deepcopy(d)\n    pointer=bad\n    for k in path[:-1]:pointer=pointer[k]\n    pointer[path[-1]]=value\n    try:verify(bad)\n    except AssertionError as failure:need(str(failure)==reason,'unexpected rejection '+str(failure))\n    else:raise AssertionError('mutation survived '+reason)\nprint('psalms-apocalypse: 150 openings, 21 actions, 13 mutations rejected')\n"
+}

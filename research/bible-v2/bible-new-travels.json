@@ -1,0 +1,3043 @@
+{
+  "id": "bible-new-travels",
+  "baseline": "c4562dced876b97cfa2183e0d76da9deca4d531b",
+  "title": "Eight journeys inside the existing Bible tracks",
+  "summary": "Audit 165 live tracks and 1,585 stops. Eight episode routes add 124 stops keyed to 113 route verses. The reader can follow a household, a mantle or a choir through changes of company.",
+  "targets": [
+    "atlas/bible/travel.js",
+    "tools/bible.js",
+    "data/bible/travels"
+  ],
+  "confidence": "Primary for the Douay-Rheims narrative. Stage divisions, track identities and inherited map pins are editorial. Regional pins imply no survey accuracy.",
+  "source": {
+    "edition": "1899 Douay-Rheims",
+    "sha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0",
+    "text": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt",
+    "places": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/index.json",
+    "schema": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/tools/bible.js#L194-L243",
+    "tracks": "https://github.com/spincyc/mythograph/tree/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/travels"
+  },
+  "audit": {
+    "acts.json": {
+      "tracks": 18,
+      "stops": 237,
+      "unplaced": 14,
+      "breaks": 26
+    },
+    "exodus.json": {
+      "tracks": 12,
+      "stops": 171,
+      "unplaced": 23,
+      "breaks": 22
+    },
+    "gospels.json": {
+      "tracks": 10,
+      "stops": 224,
+      "unplaced": 64,
+      "breaks": 8
+    },
+    "kingdom.json": {
+      "tracks": 28,
+      "stops": 300,
+      "unplaced": 86,
+      "breaks": 22
+    },
+    "patriarchs.json": {
+      "tracks": 18,
+      "stops": 146,
+      "unplaced": 28,
+      "breaks": 15
+    },
+    "prophets.json": {
+      "tracks": 50,
+      "stops": 250,
+      "unplaced": 34,
+      "breaks": 49
+    },
+    "return.json": {
+      "tracks": 29,
+      "stops": 257,
+      "unplaced": 80,
+      "breaks": 20
+    }
+  },
+  "interpretation": {
+    "type": "inferred",
+    "policy": "Order within a verse follows the clauses or list order. Link only adjacent mapped rows, breaking before gap. Use longitude then latitude. Repeated coordinates can denote continued presence. A null coordinate never licenses interpolation.",
+    "withheld": [
+      [
+        "JON 1:3",
+        "Tharsis",
+        "intended only"
+      ],
+      [
+        "ACT 8:26",
+        "Gaza",
+        "road direction"
+      ],
+      [
+        "ACT 11:5",
+        "Joppe",
+        "retrospective report"
+      ],
+      [
+        "1MA 5:52",
+        "Bethsan",
+        "opposite the city"
+      ]
+    ]
+  },
+  "routes": [
+    {
+      "id": "david-pursuit",
+      "name": "David in flight",
+      "title": "Between the window and the end of pursuit",
+      "note": "Follow changes of refuge. Regional pins identify a vicinity, never the precise cave or hilltop. End when Saul stops searching.",
+      "sources": [
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7714",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7770",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7812",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7839"
+      ],
+      "stages": [
+        [
+          1,
+          "1SA 19:12",
+          "Flight from home"
+        ],
+        [
+          6,
+          "1SA 21:1",
+          "Shelter and expulsion"
+        ],
+        [
+          11,
+          "1SA 23:5",
+          "Two sides of the mountain"
+        ],
+        [
+          17,
+          "1SA 24:4",
+          "The last encounters"
+        ]
+      ],
+      "stops": [
+        [
+          "1SA 19:12",
+          "Window",
+          null,
+          "David escapes through a window."
+        ],
+        [
+          "1SA 19:18",
+          "Ramatha",
+          null,
+          "He reports to Samuel."
+        ],
+        [
+          "1SA 19:18",
+          "Najoth",
+          null,
+          "The two settle together."
+        ],
+        [
+          "1SA 20:1",
+          "Meeting with Jonathan",
+          null,
+          "He flees again and asks why Saul seeks his life."
+        ],
+        [
+          "1SA 20:24",
+          "Field",
+          null,
+          "David hides while Saul sits down to eat."
+        ],
+        [
+          "1SA 21:1",
+          "Nobe",
+          "Nob@1Sa.21.1-Isa",
+          "The priest asks why he is alone."
+        ],
+        [
+          "1SA 21:10",
+          "Geth",
+          "Gath@Jos.11.22-Mic",
+          "David seeks Achis for the first time on this route."
+        ],
+        [
+          "1SA 22:1",
+          "Odollam",
+          "Adullam@Gen.38.1-Mic",
+          "His family joins him at the cave."
+        ],
+        [
+          "1SA 22:3",
+          "Maspha of Moab",
+          "Moab@Gen.19.37b-Zep",
+          "He seeks protection for his parents. The pin covers Moab."
+        ],
+        [
+          "1SA 22:5",
+          "Forest of Haret",
+          "Hereth@1Sa.22.5",
+          "David leaves the hold at Gad’s urging."
+        ],
+        [
+          "1SA 23:5",
+          "Ceila",
+          "Keilah@Jos.15.44-Neh",
+          "The city he helps cannot secure him."
+        ],
+        [
+          "1SA 23:13",
+          "No settled refuge",
+          null,
+          "About six hundred leave with him."
+        ],
+        [
+          "1SA 23:14",
+          "Desert of Ziph",
+          "Ziph@Jos.15.55-Psa",
+          "Saul continues the search."
+        ],
+        [
+          "1SA 23:24",
+          "Desert of Maon",
+          "Maon@Jos.15.55-1Sa",
+          "The fugitives are now in the plain."
+        ],
+        [
+          "1SA 23:26",
+          "Mountain divide",
+          null,
+          "Opposite slopes keep the parties apart until Saul turns back."
+        ],
+        [
+          "1SA 24:1",
+          "Engaddi",
+          "Engedi@Gen.14.7-Ezk",
+          "David occupies strongholds."
+        ],
+        [
+          "1SA 24:4",
+          "Inside the cave",
+          null,
+          "Saul enters the cave where David is hiding."
+        ],
+        [
+          "1SA 24:23",
+          "Safer places",
+          null,
+          "Saul heads home. David goes up with his men."
+        ],
+        [
+          "1SA 25:1",
+          "Wilderness of Pharan",
+          null,
+          "The notice of Samuel’s burial precedes another move."
+        ],
+        [
+          "1SA 26:1",
+          "Hachila",
+          "Hachilah@1Sa.23.19-",
+          "The men of Ziph report a hiding place."
+        ],
+        [
+          "1SA 26:7",
+          "Night camp",
+          null,
+          "David and Abisai find Saul asleep."
+        ],
+        [
+          "1SA 26:13",
+          "Distant hilltop",
+          null,
+          "David puts space between them."
+        ],
+        [
+          "1SA 27:2",
+          "Geth again",
+          "Gath@Jos.11.22-Mic",
+          "David rejoins Achis with six hundred men. Saul hears and stops the pursuit."
+        ]
+      ]
+    },
+    {
+      "id": "mantle-crossings",
+      "name": "Elias and Eliseus",
+      "title": "Two cross and one returns",
+      "note": "Track the mantle from the field to the spring and beyond. The Jordan has no named ford. The outward and return crossings have different participants.",
+      "sources": [
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9403",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9550",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9562"
+      ],
+      "stages": [
+        [
+          1,
+          "1KI 19:19",
+          "The call"
+        ],
+        [
+          3,
+          "2KI 2:1",
+          "Together"
+        ],
+        [
+          9,
+          "2KI 2:13",
+          "Eliseus alone"
+        ]
+      ],
+      "stops": [
+        [
+          "1KI 19:19",
+          "Ploughed field",
+          null,
+          "Elias casts the mantle on Eliseus."
+        ],
+        [
+          "1KI 19:21",
+          "Return to the oxen",
+          null,
+          "Eliseus feeds the people and follows Elias."
+        ],
+        [
+          "2KI 2:1",
+          "Galgal",
+          "Gilgal@2Ki.2.1-",
+          "The final shared departure begins here.",
+          "gap"
+        ],
+        [
+          "2KI 2:2",
+          "Bethel",
+          "Bethel@Gen.12.8-Zec",
+          "Eliseus refuses to stay behind."
+        ],
+        [
+          "2KI 2:4",
+          "Jericho",
+          "Jericho@Num.22.1-Heb",
+          "The request and refusal recur."
+        ],
+        [
+          "2KI 2:7",
+          "Jordan bank",
+          null,
+          "Two stand by the water as fifty watch at a distance."
+        ],
+        [
+          "2KI 2:8",
+          "Far bank",
+          null,
+          "Both cross after Elias strikes the water with the mantle."
+        ],
+        [
+          "2KI 2:11",
+          "Separation",
+          null,
+          "A fiery chariot parts them. A whirlwind takes Elias up."
+        ],
+        [
+          "2KI 2:13",
+          "Jordan bank again",
+          null,
+          "Eliseus retrieves the fallen mantle and turns back."
+        ],
+        [
+          "2KI 2:14",
+          "Return crossing",
+          null,
+          "This edition records two blows before Eliseus crosses."
+        ],
+        [
+          "2KI 2:18",
+          "Jericho",
+          "Jericho@Num.22.1-Heb",
+          "The unsuccessful search party returns to Eliseus here."
+        ],
+        [
+          "2KI 2:21",
+          "Spring",
+          null,
+          "He goes out and casts salt into the water."
+        ],
+        [
+          "2KI 2:23",
+          "Road up to Bethel",
+          "Bethel@Gen.12.8-Zec",
+          "He meets boys on the ascent."
+        ],
+        [
+          "2KI 2:25",
+          "Mount Carmel",
+          "Carmel_Mount@1Ki.18.19-2Ki",
+          "The first movement of the final verse takes him to the mountain."
+        ],
+        [
+          "2KI 2:25",
+          "Samaria",
+          "Samaria@1Ki.13.32-Act",
+          "The same verse closes with his return."
+        ]
+      ]
+    },
+    {
+      "id": "jonas-descent",
+      "name": "Jonas",
+      "title": "Down into the ship and out of the city",
+      "note": "Tharsis is the intended destination. Keep it off the track. The three days in the fish and the three-day size of the city measure different things.",
+      "sources": [
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L22878",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L22892",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L22905"
+      ],
+      "stages": [
+        [
+          1,
+          "JON 1:3",
+          "Withdrawal"
+        ],
+        [
+          4,
+          "JON 2:1",
+          "Confinement"
+        ],
+        [
+          6,
+          "JON 3:3",
+          "Entry and exit"
+        ]
+      ],
+      "stops": [
+        [
+          "JON 1:3",
+          "Joppe",
+          "Joppa@Jos.19.46-Act",
+          "Jonas pays the fare for Tharsis."
+        ],
+        [
+          "JON 1:5",
+          "Ship interior",
+          null,
+          "He goes below and sleeps."
+        ],
+        [
+          "JON 1:15",
+          "Sea",
+          null,
+          "The sailors cast him overboard."
+        ],
+        [
+          "JON 2:1",
+          "Inside the fish",
+          null,
+          "Three days and three nights elapse."
+        ],
+        [
+          "JON 2:11",
+          "Dry land",
+          null,
+          "The text gives no place name for the landing."
+        ],
+        [
+          "JON 3:3",
+          "Ninive",
+          "Nineveh@Gen.10.11-Luk",
+          "He goes to a city described as three days’ journey.",
+          "gap"
+        ],
+        [
+          "JON 3:4",
+          "Inside Ninive",
+          "Nineveh@Gen.10.11-Luk",
+          "He enters one day’s journey and announces forty days."
+        ],
+        [
+          "JON 4:5",
+          "East of the city",
+          null,
+          "He leaves and builds a booth to watch."
+        ],
+        [
+          "JON 4:6",
+          "Under the ivy",
+          null,
+          "The plant adds shade above his head."
+        ]
+      ]
+    },
+    {
+      "id": "nehemias-inspection",
+      "name": "Nehemias",
+      "title": "A night inspection and a public circuit",
+      "note": "The first loop returns by the valley gate. Later Nehemias follows the second choir. Keep micro-sites as ordered labels without invented street coordinates.",
+      "sources": [
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L12293",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L12316",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L12656"
+      ],
+      "stages": [
+        [
+          1,
+          "NEH 1:1",
+          "Royal mission"
+        ],
+        [
+          4,
+          "NEH 2:13",
+          "By night"
+        ],
+        [
+          11,
+          "NEH 12:37",
+          "Behind the second choir"
+        ]
+      ],
+      "stops": [
+        [
+          "NEH 1:1",
+          "Castle of Susa",
+          "Susa@Ezr.4.9-Dan",
+          "The account opens at Susa."
+        ],
+        [
+          "NEH 2:9",
+          "Beyond the river",
+          null,
+          "He delivers the king’s letters to the governors."
+        ],
+        [
+          "NEH 2:11",
+          "Jerusalem",
+          "Jerusalem@Gen.14.18-Rev",
+          "He spends three days here."
+        ],
+        [
+          "NEH 2:13",
+          "Valley gate",
+          null,
+          "He rides out by night."
+        ],
+        [
+          "NEH 2:13",
+          "Dragon fountain",
+          null,
+          "He passes before the fountain."
+        ],
+        [
+          "NEH 2:13",
+          "Dung gate",
+          null,
+          "He inspects the damage."
+        ],
+        [
+          "NEH 2:14",
+          "Fountain gate",
+          null,
+          "The inspection continues past another gate."
+        ],
+        [
+          "NEH 2:14",
+          "King’s aqueduct",
+          null,
+          "There is no room for his animal to pass."
+        ],
+        [
+          "NEH 2:15",
+          "Torrent",
+          null,
+          "He ascends by the torrent to view the wall."
+        ],
+        [
+          "NEH 2:15",
+          "Valley gate",
+          null,
+          "He retraces his way and returns."
+        ],
+        [
+          "NEH 12:37",
+          "Tower of the furnaces",
+          null,
+          "The second choir takes the opposite side with Nehemias following.",
+          "gap"
+        ],
+        [
+          "NEH 12:37",
+          "Broad wall",
+          null,
+          "The procession reaches the broad wall."
+        ],
+        [
+          "NEH 12:38",
+          "Gate of Ephraim",
+          null,
+          "The choir passes above the gate."
+        ],
+        [
+          "NEH 12:38",
+          "Old gate",
+          null,
+          "The list continues to the old gate."
+        ],
+        [
+          "NEH 12:38",
+          "Fish gate",
+          null,
+          "The fish gate precedes the towers."
+        ],
+        [
+          "NEH 12:38",
+          "Tower of Hananeel",
+          null,
+          "The first tower follows the fish gate."
+        ],
+        [
+          "NEH 12:38",
+          "Tower of Emath",
+          null,
+          "The second tower precedes the flock gate."
+        ],
+        [
+          "NEH 12:38",
+          "Flock gate",
+          null,
+          "The choir reaches the flock gate."
+        ],
+        [
+          "NEH 12:38",
+          "Watch gate",
+          null,
+          "The choir halts."
+        ],
+        [
+          "NEH 12:39",
+          "House of God",
+          null,
+          "Both choirs and Nehemias stand here."
+        ]
+      ]
+    },
+    {
+      "id": "judas-galaad",
+      "name": "Judas Machabeus",
+      "title": "From the Jordan to the return of the families",
+      "note": "Stay within 1 Machabees 5. The two mentions of Bosor remain separate occurrences. The ford and the plain opposite Bethsan have no precise pin.",
+      "sources": [
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26655",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26666",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26676"
+      ],
+      "stages": [
+        [
+          1,
+          "1MA 5:24",
+          "Outward crossing"
+        ],
+        [
+          6,
+          "1MA 5:35",
+          "Cities and torrent"
+        ],
+        [
+          13,
+          "1MA 5:45",
+          "Families on the road"
+        ]
+      ],
+      "stops": [
+        [
+          "1MA 5:24",
+          "Jordan",
+          null,
+          "Judas and Jonathan cross together."
+        ],
+        [
+          "1MA 5:24",
+          "Desert",
+          null,
+          "Three days of travel follow."
+        ],
+        [
+          "1MA 5:25",
+          "Meeting with the Nabutheans",
+          null,
+          "They hear news from Galaad."
+        ],
+        [
+          "1MA 5:28",
+          "Bosor",
+          null,
+          "The army turns into the desert and takes the city."
+        ],
+        [
+          "1MA 5:29",
+          "Fortress",
+          null,
+          "The company arrives after a night march."
+        ],
+        [
+          "1MA 5:35",
+          "Maspha",
+          null,
+          "Judas turns aside to take Maspha."
+        ],
+        [
+          "1MA 5:36",
+          "Casbon",
+          null,
+          "The first city listed in this verse."
+        ],
+        [
+          "1MA 5:36",
+          "Mageth",
+          null,
+          "Second in the list. The verse supplies no distance."
+        ],
+        [
+          "1MA 5:36",
+          "Bosor again",
+          null,
+          "The name recurs among the cities of Galaad."
+        ],
+        [
+          "1MA 5:42",
+          "Near the torrent",
+          null,
+          "Judas approaches the water."
+        ],
+        [
+          "1MA 5:43",
+          "Far bank",
+          null,
+          "He crosses first and the people follow."
+        ],
+        [
+          "1MA 5:44",
+          "Carnaim",
+          null,
+          "The account records the destruction of the temple."
+        ],
+        [
+          "1MA 5:45",
+          "Galaad",
+          "Gilead@Gen.31.21-Zec",
+          "The returning party now includes wives and children."
+        ],
+        [
+          "1MA 5:46",
+          "Ephron",
+          null,
+          "The road runs through the city."
+        ],
+        [
+          "1MA 5:51",
+          "Through Ephron",
+          null,
+          "The party passes through after the city falls."
+        ],
+        [
+          "1MA 5:52",
+          "Jordan return",
+          null,
+          "The party crosses the river again."
+        ],
+        [
+          "1MA 5:52",
+          "Plain opposite Bethsan",
+          null,
+          "The text places them across from the city."
+        ],
+        [
+          "1MA 5:53",
+          "Juda",
+          "Judea@Ezr.9.9-1Th",
+          "Judas brings up the stragglers on the way."
+        ],
+        [
+          "1MA 5:54",
+          "Mount Sion",
+          "Jerusalem@Gen.14.18-Rev",
+          "They go up with offerings. The pin identifies Jerusalem."
+        ]
+      ]
+    },
+    {
+      "id": "noemi-household",
+      "name": "Ruth and Noemi",
+      "title": "Who travels on each leg?",
+      "note": "Begin with Noemi’s household. Ruth joins the story in Moab. The road divides the party before the harvest reunites it with Bethlehem.",
+      "sources": [
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7124",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7130",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7148"
+      ],
+      "stages": [
+        [
+          1,
+          "RUT 1:1",
+          "The household leaves"
+        ],
+        [
+          4,
+          "RUT 1:7",
+          "Three become two"
+        ],
+        [
+          8,
+          "RUT 2:3",
+          "Ruth goes out and returns"
+        ]
+      ],
+      "stops": [
+        [
+          "RUT 1:1",
+          "Bethlehem Juda",
+          "Bethlehem@Gen.35.16-Jhn",
+          "Famine sends Noemi, her husband and two sons away."
+        ],
+        [
+          "RUT 1:2",
+          "Moab",
+          "Moab@Gen.19.37b-Zep",
+          "The family settles in Moab."
+        ],
+        [
+          "RUT 1:4",
+          "Marriages in Moab",
+          "Moab@Gen.19.37b-Zep",
+          "Ruth and Orpha enter the story here."
+        ],
+        [
+          "RUT 1:7",
+          "Road to Juda",
+          null,
+          "Noemi leaves with both daughters-in-law."
+        ],
+        [
+          "RUT 1:14",
+          "Parting",
+          null,
+          "Orpha returns. Ruth stays close to Noemi."
+        ],
+        [
+          "RUT 1:19",
+          "Bethlehem",
+          "Bethlehem@Gen.35.16-Jhn",
+          "The two arrive together."
+        ],
+        [
+          "RUT 1:22",
+          "Harvest begins",
+          "Bethlehem@Gen.35.16-Jhn",
+          "The summary dates the same arrival to the barley harvest."
+        ],
+        [
+          "RUT 2:3",
+          "Field of Booz",
+          null,
+          "Ruth gleans behind the reapers."
+        ],
+        [
+          "RUT 2:18",
+          "Back in the city",
+          "Bethlehem@Gen.35.16-Jhn",
+          "She shows Noemi what she has brought."
+        ],
+        [
+          "RUT 2:23",
+          "Harvest fields",
+          null,
+          "She continues through barley and wheat."
+        ],
+        [
+          "RUT 3:6",
+          "Barnfloor",
+          null,
+          "Ruth follows Noemi’s directions."
+        ],
+        [
+          "RUT 3:15",
+          "Into the city",
+          "Bethlehem@Gen.35.16-Jhn",
+          "She carries six measures of barley."
+        ],
+        [
+          "RUT 3:16",
+          "With Noemi",
+          null,
+          "She reports what happened."
+        ]
+      ]
+    },
+    {
+      "id": "philip-seven",
+      "name": "Philip the Deacon",
+      "title": "The chariot and the house",
+      "note": "Acts calls the later host the evangelist and one of the seven. Deacon is an editorial label. Do not infer that Philip reached Gaza or travelled with the eunuch to Ethiopia.",
+      "sources": [
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31821",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31917",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31930"
+      ],
+      "stages": [
+        [
+          1,
+          "ACT 6:5",
+          "Selection and preaching"
+        ],
+        [
+          3,
+          "ACT 8:27",
+          "The road"
+        ],
+        [
+          8,
+          "ACT 8:40",
+          "After the separation"
+        ]
+      ],
+      "stops": [
+        [
+          "ACT 6:5",
+          "The seven",
+          "Jerusalem@Gen.14.18-Rev",
+          "Philip is chosen with Stephen and five others. The city follows from context."
+        ],
+        [
+          "ACT 8:5",
+          "Samaria",
+          "Samaria@1Ki.13.32-Act",
+          "Philip preaches in the city.",
+          "gap"
+        ],
+        [
+          "ACT 8:27",
+          "Desert road",
+          null,
+          "He acts on the instruction to take the road toward Gaza."
+        ],
+        [
+          "ACT 8:30",
+          "Beside the chariot",
+          null,
+          "He runs up and hears Isaias being read."
+        ],
+        [
+          "ACT 8:31",
+          "Chariot invitation",
+          null,
+          "The reader asks Philip to sit beside him."
+        ],
+        [
+          "ACT 8:38",
+          "Water by the road",
+          null,
+          "They go down into the water for baptism."
+        ],
+        [
+          "ACT 8:39",
+          "Separation",
+          null,
+          "Philip is taken away and the eunuch continues."
+        ],
+        [
+          "ACT 8:40",
+          "Azotus",
+          "Ashdod@Jos.11.22-Act",
+          "Philip is found here.",
+          "gap"
+        ],
+        [
+          "ACT 8:40",
+          "Intervening cities",
+          null,
+          "He preaches in the cities along the way. No names are given."
+        ],
+        [
+          "ACT 8:40",
+          "Caesarea",
+          "Caesarea@Act.8.40-",
+          "The verse ends with his arrival."
+        ],
+        [
+          "ACT 21:8",
+          "Philip’s house",
+          "Caesarea@Act.8.40-",
+          "A later party lodges with the evangelist. This is a new witness to residence.",
+          "gap"
+        ]
+      ]
+    },
+    {
+      "id": "peter-coast",
+      "name": "Peter on the coast",
+      "title": "From the upper room to the prison gate",
+      "note": "The vision and the report in Acts 11 recall events. Do not replay them as a second coastal trip. The last destination in Acts 12 stays open.",
+      "sources": [
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31962",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31982",
+        "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L32023"
+      ],
+      "stages": [
+        [
+          1,
+          "ACT 9:32",
+          "A summons from Joppe"
+        ],
+        [
+          4,
+          "ACT 10:9",
+          "From one household to another"
+        ],
+        [
+          9,
+          "ACT 11:2",
+          "Testimony and confinement"
+        ]
+      ],
+      "stops": [
+        [
+          "ACT 9:32",
+          "Lydda",
+          "Lod@1Ch.8.12-Act",
+          "Peter visits the local saints."
+        ],
+        [
+          "ACT 9:39",
+          "Upper room at Joppe",
+          "Joppa@Jos.19.46-Act",
+          "The two men bring him to the widows."
+        ],
+        [
+          "ACT 9:43",
+          "Simon’s house",
+          "Joppa@Jos.19.46-Act",
+          "He stays with a tanner for many days."
+        ],
+        [
+          "ACT 10:9",
+          "Higher part of the house",
+          null,
+          "He goes up to pray about the sixth hour."
+        ],
+        [
+          "ACT 10:21",
+          "Down to the men",
+          null,
+          "He comes down to speak with the visitors."
+        ],
+        [
+          "ACT 10:23",
+          "Departure from Joppe",
+          "Joppa@Jos.19.46-Act",
+          "The next day local brethren accompany him."
+        ],
+        [
+          "ACT 10:24",
+          "Caesarea",
+          "Caesarea@Act.8.40-",
+          "He enters the city the following day."
+        ],
+        [
+          "ACT 10:25",
+          "Cornelius receives Peter",
+          "Caesarea@Act.8.40-",
+          "Cornelius meets him on entry."
+        ],
+        [
+          "ACT 11:2",
+          "Jerusalem",
+          "Jerusalem@Gen.14.18-Rev",
+          "His arrival prompts a challenge."
+        ],
+        [
+          "ACT 12:4",
+          "Prison",
+          null,
+          "Herod has Peter imprisoned.",
+          "gap"
+        ],
+        [
+          "ACT 12:10",
+          "Iron gate",
+          null,
+          "The gate opens as Peter and the angel leave."
+        ],
+        [
+          "ACT 12:10",
+          "One street",
+          null,
+          "After a street the angel departs."
+        ],
+        [
+          "ACT 12:12",
+          "House of Mary",
+          null,
+          "He finds a community gathered in prayer."
+        ],
+        [
+          "ACT 12:17",
+          "Another place",
+          null,
+          "He leaves without a named destination."
+        ]
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "id": "david-pursuit",
+      "liveTracks": [
+        "david"
+      ],
+      "additionalReferences": [
+        "1SA 20:24",
+        "1SA 23:13",
+        "1SA 23:26",
+        "1SA 24:4",
+        "1SA 24:23",
+        "1SA 26:13",
+        "1SA 27:2"
+      ],
+      "stopEvidence": [
+        {
+          "id": "david-pursuit-01",
+          "refs": [
+            "1SA 19:12"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "david-pursuit-02",
+          "refs": [
+            "1SA 19:18"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "david-pursuit-03",
+          "refs": [
+            "1SA 19:18"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "david-pursuit-04",
+          "refs": [
+            "1SA 20:1"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "david-pursuit-05",
+          "refs": [
+            "1SA 20:24"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "david-pursuit-06",
+          "refs": [
+            "1SA 21:1"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.233,
+            31.7996
+          ]
+        },
+        {
+          "id": "david-pursuit-07",
+          "refs": [
+            "1SA 21:10"
+          ],
+          "placement": "inferred",
+          "at": [
+            34.8439,
+            31.6935
+          ]
+        },
+        {
+          "id": "david-pursuit-08",
+          "refs": [
+            "1SA 22:1"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.0,
+            31.65
+          ]
+        },
+        {
+          "id": "david-pursuit-09",
+          "refs": [
+            "1SA 22:3"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.7828,
+            31.4968
+          ]
+        },
+        {
+          "id": "david-pursuit-10",
+          "refs": [
+            "1SA 22:5"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.0293,
+            31.6215
+          ]
+        },
+        {
+          "id": "david-pursuit-11",
+          "refs": [
+            "1SA 23:5"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.0028,
+            31.6142
+          ]
+        },
+        {
+          "id": "david-pursuit-12",
+          "refs": [
+            "1SA 23:13"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "david-pursuit-13",
+          "refs": [
+            "1SA 23:14"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.1333,
+            31.4833
+          ]
+        },
+        {
+          "id": "david-pursuit-14",
+          "refs": [
+            "1SA 23:24"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.1167,
+            31.4167
+          ]
+        },
+        {
+          "id": "david-pursuit-15",
+          "refs": [
+            "1SA 23:26",
+            "1SA 23:28"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "david-pursuit-16",
+          "refs": [
+            "1SA 24:1"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.3924,
+            31.4615
+          ]
+        },
+        {
+          "id": "david-pursuit-17",
+          "refs": [
+            "1SA 24:4"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "david-pursuit-18",
+          "refs": [
+            "1SA 24:23"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "david-pursuit-19",
+          "refs": [
+            "1SA 25:1"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "david-pursuit-20",
+          "refs": [
+            "1SA 26:1"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.2167,
+            31.4666
+          ]
+        },
+        {
+          "id": "david-pursuit-21",
+          "refs": [
+            "1SA 26:7",
+            "1SA 26:3"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "david-pursuit-22",
+          "refs": [
+            "1SA 26:13"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "david-pursuit-23",
+          "refs": [
+            "1SA 27:2",
+            "1SA 27:4"
+          ],
+          "placement": "inferred",
+          "at": [
+            34.8439,
+            31.6935
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mantle-crossings",
+      "liveTracks": [
+        "elias",
+        "eliseus"
+      ],
+      "additionalReferences": [
+        "1KI 19:21",
+        "2KI 2:7",
+        "2KI 2:11",
+        "2KI 2:13",
+        "2KI 2:21"
+      ],
+      "stopEvidence": [
+        {
+          "id": "mantle-crossings-01",
+          "refs": [
+            "1KI 19:19"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "mantle-crossings-02",
+          "refs": [
+            "1KI 19:21"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "mantle-crossings-03",
+          "refs": [
+            "2KI 2:1"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.2226,
+            32.0297
+          ]
+        },
+        {
+          "id": "mantle-crossings-04",
+          "refs": [
+            "2KI 2:2"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.221,
+            31.9305
+          ]
+        },
+        {
+          "id": "mantle-crossings-05",
+          "refs": [
+            "2KI 2:4"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.4439,
+            31.8706
+          ]
+        },
+        {
+          "id": "mantle-crossings-06",
+          "refs": [
+            "2KI 2:7"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "mantle-crossings-07",
+          "refs": [
+            "2KI 2:8"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "mantle-crossings-08",
+          "refs": [
+            "2KI 2:11"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "mantle-crossings-09",
+          "refs": [
+            "2KI 2:13"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "mantle-crossings-10",
+          "refs": [
+            "2KI 2:14"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "mantle-crossings-11",
+          "refs": [
+            "2KI 2:18"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.4439,
+            31.8706
+          ]
+        },
+        {
+          "id": "mantle-crossings-12",
+          "refs": [
+            "2KI 2:21"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "mantle-crossings-13",
+          "refs": [
+            "2KI 2:23"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.221,
+            31.9305
+          ]
+        },
+        {
+          "id": "mantle-crossings-14",
+          "refs": [
+            "2KI 2:25"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.0498,
+            32.7294
+          ]
+        },
+        {
+          "id": "mantle-crossings-15",
+          "refs": [
+            "2KI 2:25"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.1979,
+            32.2802
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jonas-descent",
+      "liveTracks": [
+        "jonas"
+      ],
+      "additionalReferences": [
+        "JON 1:5",
+        "JON 2:1",
+        "JON 3:4",
+        "JON 4:6"
+      ],
+      "stopEvidence": [
+        {
+          "id": "jonas-descent-01",
+          "refs": [
+            "JON 1:3"
+          ],
+          "placement": "inferred",
+          "at": [
+            34.7504,
+            32.0535
+          ]
+        },
+        {
+          "id": "jonas-descent-02",
+          "refs": [
+            "JON 1:5"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "jonas-descent-03",
+          "refs": [
+            "JON 1:15"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "jonas-descent-04",
+          "refs": [
+            "JON 2:1"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "jonas-descent-05",
+          "refs": [
+            "JON 2:11"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "jonas-descent-06",
+          "refs": [
+            "JON 3:3"
+          ],
+          "placement": "inferred",
+          "at": [
+            43.1529,
+            36.3594
+          ]
+        },
+        {
+          "id": "jonas-descent-07",
+          "refs": [
+            "JON 3:4"
+          ],
+          "placement": "inferred",
+          "at": [
+            43.1529,
+            36.3594
+          ]
+        },
+        {
+          "id": "jonas-descent-08",
+          "refs": [
+            "JON 4:5"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "jonas-descent-09",
+          "refs": [
+            "JON 4:6"
+          ],
+          "placement": "unplaced",
+          "at": null
+        }
+      ]
+    },
+    {
+      "id": "nehemias-inspection",
+      "liveTracks": [
+        "nehemias"
+      ],
+      "additionalReferences": [
+        "NEH 2:9",
+        "NEH 2:13",
+        "NEH 2:14",
+        "NEH 12:37",
+        "NEH 12:38",
+        "NEH 12:39"
+      ],
+      "stopEvidence": [
+        {
+          "id": "nehemias-inspection-01",
+          "refs": [
+            "NEH 1:1"
+          ],
+          "placement": "inferred",
+          "at": [
+            48.2579,
+            32.1892
+          ]
+        },
+        {
+          "id": "nehemias-inspection-02",
+          "refs": [
+            "NEH 2:9"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-03",
+          "refs": [
+            "NEH 2:11"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.2349,
+            31.7774
+          ]
+        },
+        {
+          "id": "nehemias-inspection-04",
+          "refs": [
+            "NEH 2:13"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-05",
+          "refs": [
+            "NEH 2:13"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-06",
+          "refs": [
+            "NEH 2:13"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-07",
+          "refs": [
+            "NEH 2:14"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-08",
+          "refs": [
+            "NEH 2:14"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-09",
+          "refs": [
+            "NEH 2:15"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-10",
+          "refs": [
+            "NEH 2:15"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-11",
+          "refs": [
+            "NEH 12:37"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-12",
+          "refs": [
+            "NEH 12:37"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-13",
+          "refs": [
+            "NEH 12:38"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-14",
+          "refs": [
+            "NEH 12:38"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-15",
+          "refs": [
+            "NEH 12:38"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-16",
+          "refs": [
+            "NEH 12:38"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-17",
+          "refs": [
+            "NEH 12:38"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-18",
+          "refs": [
+            "NEH 12:38"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-19",
+          "refs": [
+            "NEH 12:38"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "nehemias-inspection-20",
+          "refs": [
+            "NEH 12:39"
+          ],
+          "placement": "unplaced",
+          "at": null
+        }
+      ]
+    },
+    {
+      "id": "judas-galaad",
+      "liveTracks": [
+        "judas-machabeus-first",
+        "judas-machabeus-second"
+      ],
+      "additionalReferences": [
+        "1MA 5:25",
+        "1MA 5:42",
+        "1MA 5:43",
+        "1MA 5:51"
+      ],
+      "stopEvidence": [
+        {
+          "id": "judas-galaad-01",
+          "refs": [
+            "1MA 5:24"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "judas-galaad-02",
+          "refs": [
+            "1MA 5:24"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "judas-galaad-03",
+          "refs": [
+            "1MA 5:25"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "judas-galaad-04",
+          "refs": [
+            "1MA 5:28"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "judas-galaad-05",
+          "refs": [
+            "1MA 5:29"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "judas-galaad-06",
+          "refs": [
+            "1MA 5:35"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "judas-galaad-07",
+          "refs": [
+            "1MA 5:36"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "judas-galaad-08",
+          "refs": [
+            "1MA 5:36"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "judas-galaad-09",
+          "refs": [
+            "1MA 5:36"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "judas-galaad-10",
+          "refs": [
+            "1MA 5:42"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "judas-galaad-11",
+          "refs": [
+            "1MA 5:43"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "judas-galaad-12",
+          "refs": [
+            "1MA 5:44"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "judas-galaad-13",
+          "refs": [
+            "1MA 5:45"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.7242,
+            32.0425
+          ]
+        },
+        {
+          "id": "judas-galaad-14",
+          "refs": [
+            "1MA 5:46"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "judas-galaad-15",
+          "refs": [
+            "1MA 5:51"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "judas-galaad-16",
+          "refs": [
+            "1MA 5:52"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "judas-galaad-17",
+          "refs": [
+            "1MA 5:52"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "judas-galaad-18",
+          "refs": [
+            "1MA 5:53"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.2349,
+            31.7774
+          ]
+        },
+        {
+          "id": "judas-galaad-19",
+          "refs": [
+            "1MA 5:54"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.2349,
+            31.7774
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noemi-household",
+      "liveTracks": [
+        "ruth",
+        "noemi"
+      ],
+      "additionalReferences": [
+        "RUT 1:7",
+        "RUT 1:14",
+        "RUT 3:16"
+      ],
+      "stopEvidence": [
+        {
+          "id": "noemi-household-01",
+          "refs": [
+            "RUT 1:1",
+            "RUT 1:2"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.2103,
+            31.7054
+          ]
+        },
+        {
+          "id": "noemi-household-02",
+          "refs": [
+            "RUT 1:2"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.7828,
+            31.4968
+          ]
+        },
+        {
+          "id": "noemi-household-03",
+          "refs": [
+            "RUT 1:4"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.7828,
+            31.4968
+          ]
+        },
+        {
+          "id": "noemi-household-04",
+          "refs": [
+            "RUT 1:7"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "noemi-household-05",
+          "refs": [
+            "RUT 1:14"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "noemi-household-06",
+          "refs": [
+            "RUT 1:19"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.2103,
+            31.7054
+          ]
+        },
+        {
+          "id": "noemi-household-07",
+          "refs": [
+            "RUT 1:22"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.2103,
+            31.7054
+          ]
+        },
+        {
+          "id": "noemi-household-08",
+          "refs": [
+            "RUT 2:3"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "noemi-household-09",
+          "refs": [
+            "RUT 2:18",
+            "RUT 1:19"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.2103,
+            31.7054
+          ]
+        },
+        {
+          "id": "noemi-household-10",
+          "refs": [
+            "RUT 2:23"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "noemi-household-11",
+          "refs": [
+            "RUT 3:6"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "noemi-household-12",
+          "refs": [
+            "RUT 3:15",
+            "RUT 1:19"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.2103,
+            31.7054
+          ]
+        },
+        {
+          "id": "noemi-household-13",
+          "refs": [
+            "RUT 3:16"
+          ],
+          "placement": "unplaced",
+          "at": null
+        }
+      ]
+    },
+    {
+      "id": "philip-seven",
+      "liveTracks": [
+        "philip-evangelist"
+      ],
+      "additionalReferences": [
+        "ACT 8:30",
+        "ACT 8:31",
+        "ACT 8:39",
+        "ACT 21:8"
+      ],
+      "stopEvidence": [
+        {
+          "id": "philip-seven-01",
+          "refs": [
+            "ACT 6:5",
+            "ACT 8:1"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.2349,
+            31.7774
+          ]
+        },
+        {
+          "id": "philip-seven-02",
+          "refs": [
+            "ACT 8:5"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.1979,
+            32.2802
+          ]
+        },
+        {
+          "id": "philip-seven-03",
+          "refs": [
+            "ACT 8:27",
+            "ACT 8:26"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "philip-seven-04",
+          "refs": [
+            "ACT 8:30"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "philip-seven-05",
+          "refs": [
+            "ACT 8:31"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "philip-seven-06",
+          "refs": [
+            "ACT 8:38"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "philip-seven-07",
+          "refs": [
+            "ACT 8:39"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "philip-seven-08",
+          "refs": [
+            "ACT 8:40"
+          ],
+          "placement": "inferred",
+          "at": [
+            34.6351,
+            31.803
+          ]
+        },
+        {
+          "id": "philip-seven-09",
+          "refs": [
+            "ACT 8:40"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "philip-seven-10",
+          "refs": [
+            "ACT 8:40"
+          ],
+          "placement": "inferred",
+          "at": [
+            34.8922,
+            32.4995
+          ]
+        },
+        {
+          "id": "philip-seven-11",
+          "refs": [
+            "ACT 21:8"
+          ],
+          "placement": "inferred",
+          "at": [
+            34.8922,
+            32.4995
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peter-coast",
+      "liveTracks": [
+        "peter",
+        "cornelius-messengers"
+      ],
+      "additionalReferences": [
+        "ACT 9:39",
+        "ACT 10:9",
+        "ACT 10:21",
+        "ACT 10:23",
+        "ACT 10:25",
+        "ACT 12:4",
+        "ACT 12:10",
+        "ACT 12:12"
+      ],
+      "stopEvidence": [
+        {
+          "id": "peter-coast-01",
+          "refs": [
+            "ACT 9:32"
+          ],
+          "placement": "inferred",
+          "at": [
+            34.8953,
+            31.9514
+          ]
+        },
+        {
+          "id": "peter-coast-02",
+          "refs": [
+            "ACT 9:39",
+            "ACT 9:38",
+            "ACT 9:36"
+          ],
+          "placement": "inferred",
+          "at": [
+            34.7504,
+            32.0535
+          ]
+        },
+        {
+          "id": "peter-coast-03",
+          "refs": [
+            "ACT 9:43"
+          ],
+          "placement": "inferred",
+          "at": [
+            34.7504,
+            32.0535
+          ]
+        },
+        {
+          "id": "peter-coast-04",
+          "refs": [
+            "ACT 10:9",
+            "ACT 10:6"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "peter-coast-05",
+          "refs": [
+            "ACT 10:21",
+            "ACT 10:17"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "peter-coast-06",
+          "refs": [
+            "ACT 10:23"
+          ],
+          "placement": "inferred",
+          "at": [
+            34.7504,
+            32.0535
+          ]
+        },
+        {
+          "id": "peter-coast-07",
+          "refs": [
+            "ACT 10:24"
+          ],
+          "placement": "inferred",
+          "at": [
+            34.8922,
+            32.4995
+          ]
+        },
+        {
+          "id": "peter-coast-08",
+          "refs": [
+            "ACT 10:25",
+            "ACT 10:24"
+          ],
+          "placement": "inferred",
+          "at": [
+            34.8922,
+            32.4995
+          ]
+        },
+        {
+          "id": "peter-coast-09",
+          "refs": [
+            "ACT 11:2"
+          ],
+          "placement": "inferred",
+          "at": [
+            35.2349,
+            31.7774
+          ]
+        },
+        {
+          "id": "peter-coast-10",
+          "refs": [
+            "ACT 12:4"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "peter-coast-11",
+          "refs": [
+            "ACT 12:10"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "peter-coast-12",
+          "refs": [
+            "ACT 12:10"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "peter-coast-13",
+          "refs": [
+            "ACT 12:12"
+          ],
+          "placement": "unplaced",
+          "at": null
+        },
+        {
+          "id": "peter-coast-14",
+          "refs": [
+            "ACT 12:17"
+          ],
+          "placement": "unplaced",
+          "at": null
+        }
+      ]
+    }
+  ],
+  "verses": {
+    "1SA 19:12": {
+      "type": "primary",
+      "line": 7714,
+      "contains": "She let him down through a window. And he went and fled away and escaped.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7714"
+    },
+    "1SA 19:18": {
+      "type": "primary",
+      "line": 7720,
+      "contains": "But David fled and escaped, and came to Samuel in Ramatha, and told him all that Saul had done to him: and he and Samuel went and dwelt in Najoth.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7720"
+    },
+    "1SA 20:1": {
+      "type": "primary",
+      "line": 7727,
+      "contains": "But David fled from Najoth, which is in Ramatha, and came and said to Jonathan: What have I done? what is my iniquity, and what is my sin against thy father, that he seeketh my life?",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7727"
+    },
+    "1SA 20:24": {
+      "type": "primary",
+      "line": 7750,
+      "contains": "So David was hid in the field, and the new moon came, and the king sat down to eat bread.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7750"
+    },
+    "1SA 21:1": {
+      "type": "primary",
+      "line": 7770,
+      "contains": "And David came to Nobe to Achimelech the priest: and Achimelech was astonished at David’s coming. And he said to him: Why art thou alone, and no man with thee?",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7770"
+    },
+    "1SA 21:10": {
+      "type": "primary",
+      "line": 7779,
+      "contains": "And David arose and fled that day from the face of Saul: and came to Achis the king of Geth:",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7779"
+    },
+    "1SA 22:1": {
+      "type": "primary",
+      "line": 7785,
+      "contains": "David therefore went from thence and fled to the cave of Odollam. And when his brethren, and all his father’s house had heard of it, they went down to him thither;",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7785"
+    },
+    "1SA 22:3": {
+      "type": "primary",
+      "line": 7787,
+      "contains": "And David departed from thence into Maspha of Moab: and he said to the king of Moab: Let my father and my mother tarry with you, I beseech thee, till I know what God will do for me.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7787"
+    },
+    "1SA 22:5": {
+      "type": "primary",
+      "line": 7789,
+      "contains": "And Gad the prophet said to David: Abide not in the hold, depart, and go into the land of Juda. And David departed, and came into the forest of Haret.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7789"
+    },
+    "1SA 23:5": {
+      "type": "primary",
+      "line": 7812,
+      "contains": "David therefore, and his men, went to Ceila, and fought against the Philistines, and brought away their cattle, and made a great slaughter of them: and David saved the inhabitants of Ceila.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7812"
+    },
+    "1SA 23:13": {
+      "type": "primary",
+      "line": 7820,
+      "contains": "Then David and his men, who were about six hundred, arose, and departing from Ceila, wandered up and down uncertain where they should stay: and it was told Saul that David was fled from Ceila, and had escaped: wherefore he forbore to go out.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7820"
+    },
+    "1SA 23:14": {
+      "type": "primary",
+      "line": 7821,
+      "contains": "But David abode in the desert in strong holds, and he remained in a mountain of the desert of Ziph, in a woody hill. And Saul sought him always: but the Lord delivered him not into his hands.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7821"
+    },
+    "1SA 23:24": {
+      "type": "primary",
+      "line": 7831,
+      "contains": "And they arose and went to Ziph before Saul: and David and his men were in the desert of Maon, in the plain at the right hand of Jesimon.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7831"
+    },
+    "1SA 23:26": {
+      "type": "primary",
+      "line": 7833,
+      "contains": "And Saul went on this side of the mountain: and David and his men were on the other side of the mountain: and David despaired of being able to escape from the face of Saul: and Saul and his men encompassed David and his men round about to take them.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7833"
+    },
+    "1SA 23:28": {
+      "type": "primary",
+      "line": 7835,
+      "contains": "Wherefore Saul returned, leaving the pursuit of David, and went to meet the Philistines. For this cause they called that place, the Rock of division.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7835"
+    },
+    "1SA 24:1": {
+      "type": "primary",
+      "line": 7836,
+      "contains": "Then David went up from thence, and dwelt in strong holds of Engaddi.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7836"
+    },
+    "1SA 24:4": {
+      "type": "primary",
+      "line": 7839,
+      "contains": "And he came to the sheepcotes, which were in his way. And there was a cave, into which Saul went, to ease nature: now David and his men lay hid in the inner part of the cave.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7839"
+    },
+    "1SA 24:23": {
+      "type": "primary",
+      "line": 7858,
+      "contains": "And David swore to Saul. So Saul went home: and David and his men went up into safer places.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7858"
+    },
+    "1SA 25:1": {
+      "type": "primary",
+      "line": 7859,
+      "contains": "And Samuel died, and all Israel was gathered together, and they mourned for him, and buried him in his house in Ramatha. And David rose and went down into the wilderness of Pharan.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7859"
+    },
+    "1SA 26:1": {
+      "type": "primary",
+      "line": 7903,
+      "contains": "And the men of Ziph came to Saul in Gabaa, saying: Behold David is hid in the hill of Hachila, which is over against the wilderness.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7903"
+    },
+    "1SA 26:7": {
+      "type": "primary",
+      "line": 7909,
+      "contains": "So David and Abisai came to the people by night, and found Saul lying and sleeping in the tent, and his spear fixed in the ground at his head: and Abner and the people sleeping round about him.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7909"
+    },
+    "1SA 26:3": {
+      "type": "primary",
+      "line": 7905,
+      "contains": "And Saul encamped in Gabaa Hachila, which was over against the wilderness in the way: and David abode in the wilderness. And seeing that Saul was come after him into the wilderness,",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7905"
+    },
+    "1SA 26:13": {
+      "type": "primary",
+      "line": 7915,
+      "contains": "And when David was gone over to the other side. and stood on the top of the hill afar off, and a good space was between them,",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7915"
+    },
+    "1SA 27:2": {
+      "type": "primary",
+      "line": 7929,
+      "contains": "And David arose and went away, both he and the six hundred men that were with him, to Achis the son of Maoch, king of Geth.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7929"
+    },
+    "1SA 27:4": {
+      "type": "primary",
+      "line": 7931,
+      "contains": "And it was told Saul that David was fled to Geth, and he sought no more after him.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7931"
+    },
+    "1KI 19:19": {
+      "type": "primary",
+      "line": 9403,
+      "contains": "And Elias departing from thence, found Eliseus the son of Saphat, ploughing with twelve yoke of oxen: and he was one of them that were ploughing with twelve yoke of oxen: and when Elias came up to him, he cast his mantle upon him.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9403"
+    },
+    "1KI 19:21": {
+      "type": "primary",
+      "line": 9405,
+      "contains": "And returning back from him, he took a yoke of oxen, and killed them, and boiled the flesh with the plough of the oxen, and gave to the people, and they ate: and rising up he went away, and followed Elias, and ministered to him.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9405"
+    },
+    "2KI 2:1": {
+      "type": "primary",
+      "line": 9550,
+      "contains": "And it came to pass, when the Lord would take up Elias into heaven by a whirlwind, that Elias and Eliseus were going from Galgal.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9550"
+    },
+    "2KI 2:2": {
+      "type": "primary",
+      "line": 9551,
+      "contains": "And Elias said to Eliseus: Stay thou here, because the Lord hath sent me as far as Bethel. And Eliseus said to him: As the Lord liveth, and as thy soul liveth, I will not leave thee. And when they were come down to Bethel,",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9551"
+    },
+    "2KI 2:4": {
+      "type": "primary",
+      "line": 9553,
+      "contains": "And Elias said to Eliseus: Stay here because the Lord hath sent me to Jericho. And he said: As the Lord liveth, and as thy soul liveth, I will not leave thee. And when they were come to Jericho,",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9553"
+    },
+    "2KI 2:7": {
+      "type": "primary",
+      "line": 9556,
+      "contains": "And fifty men of the sons of the prophets followed them, and stood in sight at a distance: but they two stood by the Jordan.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9556"
+    },
+    "2KI 2:8": {
+      "type": "primary",
+      "line": 9557,
+      "contains": "And Elias took his mantle and folded it together, and struck the waters, and they were divided hither and thither, and they both passed over on dry ground.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9557"
+    },
+    "2KI 2:11": {
+      "type": "primary",
+      "line": 9560,
+      "contains": "And as they went on, walking and talking together, behold a fiery chariot, and fiery horses parted them both asunder: and Elias went up by a whirlwind into heaven.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9560"
+    },
+    "2KI 2:13": {
+      "type": "primary",
+      "line": 9562,
+      "contains": "And he took up the mantle of Elias, that fell from him: and going back, he stood upon the bank of the Jordan,",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9562"
+    },
+    "2KI 2:14": {
+      "type": "primary",
+      "line": 9563,
+      "contains": "And he struck the waters with the mantle of Elias, that had fallen from him, and they were not divided. And he said: Where is now the God of Elias? And he struck the waters, and they were divided, hither and thither, and Eliseus passed over.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9563"
+    },
+    "2KI 2:18": {
+      "type": "primary",
+      "line": 9567,
+      "contains": "And they came back to him: for he abode at Jericho, and he said to them: Did I not say to you: Do not send?",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9567"
+    },
+    "2KI 2:21": {
+      "type": "primary",
+      "line": 9570,
+      "contains": "He went out to the spring of the waters, and cast the salt into it, and said: Thus saith the Lord: I have healed these waters, and there shall be no more in them death or barrenness.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9570"
+    },
+    "2KI 2:23": {
+      "type": "primary",
+      "line": 9572,
+      "contains": "And he went up from thence to Bethel: and as he was going up by the way, little boys came out of the city and mocked him, saying: Go up, thou bald head; go up, thou bald head.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9572"
+    },
+    "2KI 2:25": {
+      "type": "primary",
+      "line": 9574,
+      "contains": "And from thence he went to mount Carmel, and from thence he returned to Samaria.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L9574"
+    },
+    "JON 1:3": {
+      "type": "primary",
+      "line": 22878,
+      "contains": "And Jonas rose up to flee into Tharsis from the face of the Lord, and he went down to Joppe, and found a ship going to Tharsis: and he paid the fare thereof, and went down into it, to go with them to Tharsis from the face of the Lord.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L22878"
+    },
+    "JON 1:5": {
+      "type": "primary",
+      "line": 22880,
+      "contains": "And the mariners were afraid, and the men cried to their god: and they cast forth the wares that were in the ship, into the sea, to lighten it of them: and Jonas went down into the inner part of the ship, and fell into a deep sleep.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L22880"
+    },
+    "JON 1:15": {
+      "type": "primary",
+      "line": 22890,
+      "contains": "And they took Jonas, and cast him into the sea, and the sea ceased from raging.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L22890"
+    },
+    "JON 2:1": {
+      "type": "primary",
+      "line": 22892,
+      "contains": "Now the Lord prepared a great fish to swallow up Jonas: and Jonas was in the belly of the fish three days and three nights.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L22892"
+    },
+    "JON 2:11": {
+      "type": "primary",
+      "line": 22902,
+      "contains": "And the Lord spoke to the fish: and it vomited out Jonas upon the dry land.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L22902"
+    },
+    "JON 3:3": {
+      "type": "primary",
+      "line": 22905,
+      "contains": "And Jonas arose, and went to Ninive, according to the word of the Lord: now Ninive was a great city of three days’ journey.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L22905"
+    },
+    "JON 3:4": {
+      "type": "primary",
+      "line": 22906,
+      "contains": "And Jonas began to enter into the city one day’s journey: and he cried, and said: Yet forty days, and Ninive shall be destroyed.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L22906"
+    },
+    "JON 4:5": {
+      "type": "primary",
+      "line": 22917,
+      "contains": "Then Jonas went out of the city, and sat toward the east side of the city: and he made himself a booth there, and he sat under it in the shadow, till he might see what would befall the city.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L22917"
+    },
+    "JON 4:6": {
+      "type": "primary",
+      "line": 22918,
+      "contains": "And the Lord God prepared an ivy, and it came up over the head of Jonas, to be a shadow over his head, and to cover him (for he was fatigued), and Jonas was exceeding glad of the ivy.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L22918"
+    },
+    "NEH 1:1": {
+      "type": "primary",
+      "line": 12293,
+      "contains": "The words of Nehemias the son of Helchias. And it came to pass in the month of Casleu, in the twentieth year, as I was in the castle of Susa,",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L12293"
+    },
+    "NEH 2:9": {
+      "type": "primary",
+      "line": 12312,
+      "contains": "And I came to the governors of the country beyond the river, and gave them the king’s letters. And the king had sent with me captains of soldiers, and horsemen.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L12312"
+    },
+    "NEH 2:11": {
+      "type": "primary",
+      "line": 12314,
+      "contains": "And I came to Jerusalem, and was there three days.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L12314"
+    },
+    "NEH 2:13": {
+      "type": "primary",
+      "line": 12316,
+      "contains": "And I went out by night by the gate of the valley, and before the dragon fountain, and to the dung gate, and I viewed the wall of Jerusalem which was broken down, and the gates thereof which were consumed with fire.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L12316"
+    },
+    "NEH 2:14": {
+      "type": "primary",
+      "line": 12317,
+      "contains": "And I passed to the gate of the fountain, and to the king’s aqueduct, and there was no place for the beast on which I rode to pass.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L12317"
+    },
+    "NEH 2:15": {
+      "type": "primary",
+      "line": 12318,
+      "contains": "And I went up in the night by the torrent, and viewed the wall, and going back I came to the gate of the valley, and returned.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L12318"
+    },
+    "NEH 12:37": {
+      "type": "primary",
+      "line": 12656,
+      "contains": "And the second choir of them that gave thanks went on the opposite side, and I after them, and the half of the people upon the wall, and upon the tower of the furnaces, even to the broad wall,",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L12656"
+    },
+    "NEH 12:38": {
+      "type": "primary",
+      "line": 12657,
+      "contains": "And above the gate of Ephraim, and above the old gate, and above the fish gate and the tower of Hananeel, and the tower of Emath, and even to the flock gate: and they stood still in the watch gate.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L12657"
+    },
+    "NEH 12:39": {
+      "type": "primary",
+      "line": 12658,
+      "contains": "And the two choirs of them that gave praise stood still at the house of God, and I and the half of the magistrates with me.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L12658"
+    },
+    "1MA 5:24": {
+      "type": "primary",
+      "line": 26655,
+      "contains": "And Judas Machabeus, and Jonathan his brother passed over the Jordan, and went three days’ journey through the desert.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26655"
+    },
+    "1MA 5:25": {
+      "type": "primary",
+      "line": 26656,
+      "contains": "And the Nabutheans met them, and received them in a peaceable manner, and told them all that happened to their brethren in the land of Galaad,",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26656"
+    },
+    "1MA 5:28": {
+      "type": "primary",
+      "line": 26659,
+      "contains": "Then Judas and his army suddenly turned their march into the desert, to Bosor, and took the city: and he slew every male by the edge of the sword, and took all their spoils, and burnt it with fire.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26659"
+    },
+    "1MA 5:29": {
+      "type": "primary",
+      "line": 26660,
+      "contains": "And they removed from thence by night, and went till they came to the fortress.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26660"
+    },
+    "1MA 5:35": {
+      "type": "primary",
+      "line": 26666,
+      "contains": "And Judas turned aside to Maspha, and assaulted, and took it, and he slew every male thereof, and took the spoils thereof, and burnt it with fire.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26666"
+    },
+    "1MA 5:36": {
+      "type": "primary",
+      "line": 26667,
+      "contains": "From thence he marched, and took Casbon, and Mageth, and Bosor, and the rest of the cities of Galaad.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26667"
+    },
+    "1MA 5:42": {
+      "type": "primary",
+      "line": 26673,
+      "contains": "Now when Judas came near the torrent of water, he set the scribes of the people by the torrent, and commanded them, saying: Suffer no man to stay behind: but let all come to the battle.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26673"
+    },
+    "1MA 5:43": {
+      "type": "primary",
+      "line": 26674,
+      "contains": "And he passed over to them first, and all the people after him, and all the heathens were discomfited before them, and they threw away their weapons, and fled to the temple that was in Carnaim.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26674"
+    },
+    "1MA 5:44": {
+      "type": "primary",
+      "line": 26675,
+      "contains": "And he took that city, and the temple he burnt with fire, with all things that were therein: and Carnaim was subdued, and could not stand against the face of Judas.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26675"
+    },
+    "1MA 5:45": {
+      "type": "primary",
+      "line": 26676,
+      "contains": "And Judas gathered together all the Israelites that were in the land of Galaad, from the least even to the greatest, and their wives, and children, and an army exceeding great, to come into the land of Juda.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26676"
+    },
+    "1MA 5:46": {
+      "type": "primary",
+      "line": 26677,
+      "contains": "And they came as far as Ephron: now this was a great city situate in the way, strongly fortified, and there was no means to turn from it on the right hand or on the left, but the way was through the midst of it.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26677"
+    },
+    "1MA 5:51": {
+      "type": "primary",
+      "line": 26682,
+      "contains": "And they slew every male with the edge of the sword, and he razed the city, and took the spoils thereof, and passed through all the city over them that were slain.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26682"
+    },
+    "1MA 5:52": {
+      "type": "primary",
+      "line": 26683,
+      "contains": "Then they passed over the Jordan to the great plain that is over against Bethsan.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26683"
+    },
+    "1MA 5:53": {
+      "type": "primary",
+      "line": 26684,
+      "contains": "And Judas gathered together the hindmost, and he exhorted the people all the way through, till they came into the land of Juda.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26684"
+    },
+    "1MA 5:54": {
+      "type": "primary",
+      "line": 26685,
+      "contains": "And they went up to mount Sion with joy and gladness, and offered holocausts, because not one of them was slain, till they had returned in peace.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L26685"
+    },
+    "RUT 1:1": {
+      "type": "primary",
+      "line": 7124,
+      "contains": "In the days of one of the judges, when the judges ruled, there came a famine in the land. And a certain man of Bethlehem Juda, went to sojourn in the land of Moab with his wife and his two sons.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7124"
+    },
+    "RUT 1:2": {
+      "type": "primary",
+      "line": 7125,
+      "contains": "He was named Elimelech, and his wife, Noemi: and his two sons, the one Mahalon, and the other Chelion, Ephrathites of Bethlehem Juda. And entering into the country of Moab, they abode there.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7125"
+    },
+    "RUT 1:4": {
+      "type": "primary",
+      "line": 7127,
+      "contains": "And they took wives of the women of Moab, of which one was called Orpha, and the other Ruth. And they dwelt there ten years.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7127"
+    },
+    "RUT 1:7": {
+      "type": "primary",
+      "line": 7130,
+      "contains": "Wherefore she went forth out of the place of her sojournment, with both her daughters in law: and being now in the way to return into the land of Juda,",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7130"
+    },
+    "RUT 1:14": {
+      "type": "primary",
+      "line": 7137,
+      "contains": "And they lifted up their voice, and began to weep again: Orpha kissed her mother in law and returned: Ruth stuck close to her mother in law.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7137"
+    },
+    "RUT 1:19": {
+      "type": "primary",
+      "line": 7142,
+      "contains": "So they went together and came to Bethlehem. And when they were come into the city, the report was quickly spread among all: and the women said: This is that Noemi.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7142"
+    },
+    "RUT 1:22": {
+      "type": "primary",
+      "line": 7145,
+      "contains": "So Noemi came with Ruth the Moabitess her daughter in law, from the land of her sojournment: and returned into Bethlehem, in the beginning of the barley harvest.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7145"
+    },
+    "RUT 2:3": {
+      "type": "primary",
+      "line": 7148,
+      "contains": "She went therefore and gleaned the ears of corn after the reapers. And it happened that the owner of that field was Booz, who was of the kindred of Elimelech.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7148"
+    },
+    "RUT 2:18": {
+      "type": "primary",
+      "line": 7163,
+      "contains": "Which she took up and returned into the city, and shewed it to her mother in law: moreover she brought out, and gave her of the remains of her meat, wherewith she had been filled.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7163"
+    },
+    "RUT 2:23": {
+      "type": "primary",
+      "line": 7168,
+      "contains": "So she kept close to the maids of Booz: and continued to glean with them, till all the barley and the wheat were laid up in the barns.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7168"
+    },
+    "RUT 3:6": {
+      "type": "primary",
+      "line": 7174,
+      "contains": "And she went down to the barnfloor, and did all that her mother in law had bid her.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7174"
+    },
+    "RUT 3:15": {
+      "type": "primary",
+      "line": 7183,
+      "contains": "And again he said: Spread thy mantle, wherewith thou art covered, and hold it with both hands. And when she spread it and held it, he measured six measures of barley, and laid it upon her. And she carried it and went into the city,",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7183"
+    },
+    "RUT 3:16": {
+      "type": "primary",
+      "line": 7184,
+      "contains": "And came to her mother in law; who said to her: What hast thou done, daughter? And she told her all that the man had done to her.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L7184"
+    },
+    "ACT 6:5": {
+      "type": "primary",
+      "line": 31821,
+      "contains": "And the saying was liked by all the multitude. And they chose Stephen, a man full of faith, and of the Holy Ghost, and Philip, and Prochorus, and Nicanor, and Timon, and Parmenas, and Nicolas, a proselyte of Antioch.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31821"
+    },
+    "ACT 8:1": {
+      "type": "primary",
+      "line": 31891,
+      "contains": "And at that time there was raised a great persecution against the church which was at Jerusalem; and they were all dispersed through the countries of Judea, and Samaria, except the apostles.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31891"
+    },
+    "ACT 8:5": {
+      "type": "primary",
+      "line": 31895,
+      "contains": "And Philip going down to the city of Samaria, preached Christ unto them.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31895"
+    },
+    "ACT 8:27": {
+      "type": "primary",
+      "line": 31917,
+      "contains": "And rising up, he went. And behold a man of Ethiopia, an eunuch, of great authority under Candace the queen of the Ethiopians, who had charge over all her treasures, had come to Jerusalem to adore.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31917"
+    },
+    "ACT 8:26": {
+      "type": "primary",
+      "line": 31916,
+      "contains": "Now an angel of the Lord spoke to Philip, saying: Arise, go towards the south, to the way that goeth down from Jerusalem into Gaza: this is desert.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31916"
+    },
+    "ACT 8:30": {
+      "type": "primary",
+      "line": 31920,
+      "contains": "And Philip running thither, heard him reading the prophet Isaias. And he said: Thinkest thou that thou understandest what thou readest?",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31920"
+    },
+    "ACT 8:31": {
+      "type": "primary",
+      "line": 31921,
+      "contains": "Who said: And how can I, unless some man shew me? And he desired Philip that he would come up and sit with him.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31921"
+    },
+    "ACT 8:38": {
+      "type": "primary",
+      "line": 31928,
+      "contains": "And he commanded the chariot to stand still; and they went down into the water, both Philip and the eunuch: and he baptized him.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31928"
+    },
+    "ACT 8:39": {
+      "type": "primary",
+      "line": 31929,
+      "contains": "And when they were come up out of the water, the Spirit of the Lord took away Philip; and the eunuch saw him no more. And he went on his way rejoicing.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31929"
+    },
+    "ACT 8:40": {
+      "type": "primary",
+      "line": 31930,
+      "contains": "But Philip was found in Azotus; and passing through, he preached the gospel to all the cities, till he came to Caesarea.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31930"
+    },
+    "ACT 21:8": {
+      "type": "primary",
+      "line": 32384,
+      "contains": "And the next day departing, we came to Caesarea. And entering into the house of Philip the evangelist, who was one of the seven, we abode with him.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L32384"
+    },
+    "ACT 9:32": {
+      "type": "primary",
+      "line": 31962,
+      "contains": "And it came to pass that Peter, as he passed through, visiting all, came to the saints who dwelt at Lydda.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31962"
+    },
+    "ACT 9:39": {
+      "type": "primary",
+      "line": 31969,
+      "contains": "And Peter rising up, went with them. And when he was come, they brought him into the upper chamber. And all the widows stood about him weeping, and shewing him the coats and garments which Dorcas made them.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31969"
+    },
+    "ACT 9:38": {
+      "type": "primary",
+      "line": 31968,
+      "contains": "And forasmuch as Lydda was nigh to Joppe, the disciples hearing that Peter was there, sent unto him two men, desiring him that he would not be slack to come unto them.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31968"
+    },
+    "ACT 9:36": {
+      "type": "primary",
+      "line": 31966,
+      "contains": "And in Joppe there was a certain disciple named Tabitha, which by interpretation is called Dorcas. This woman was full of good works and almsdeeds which she did.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31966"
+    },
+    "ACT 9:43": {
+      "type": "primary",
+      "line": 31973,
+      "contains": "And it came to pass, that he abode many days in Joppe, with one Simon a tanner.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31973"
+    },
+    "ACT 10:9": {
+      "type": "primary",
+      "line": 31982,
+      "contains": "And on the next day, whilst they were going on their journey, and drawing nigh to the city, Peter went up to the higher parts of the house to pray, about the sixth hour.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31982"
+    },
+    "ACT 10:6": {
+      "type": "primary",
+      "line": 31979,
+      "contains": "He lodgeth with one Simon a tanner, whose house is by the sea side. He will tell thee what thou must do.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31979"
+    },
+    "ACT 10:21": {
+      "type": "primary",
+      "line": 31994,
+      "contains": "Then Peter, going down to the men, said: Behold, I am he whom you seek; what is the cause for which you are come?",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31994"
+    },
+    "ACT 10:17": {
+      "type": "primary",
+      "line": 31990,
+      "contains": "Now, whilst Peter was doubting within himself, what the vision that he had seen should mean, behold the men who were sent from Cornelius, inquiring for Simon’s house, stood at the gate.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31990"
+    },
+    "ACT 10:23": {
+      "type": "primary",
+      "line": 31996,
+      "contains": "Then bringing them in, he lodged them. And the day following he arose, and went with them: and some of the brethren from Joppe accompanied him.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31996"
+    },
+    "ACT 10:24": {
+      "type": "primary",
+      "line": 31997,
+      "contains": "And the morrow after, he entered into Caesarea. And Cornelius waited for them, having called together his kinsmen and special friends.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31997"
+    },
+    "ACT 10:25": {
+      "type": "primary",
+      "line": 31998,
+      "contains": "And it came to pass, that when Peter was come in, Cornelius came to meet him, Cornelius came to meet him, and falling at his feet adored.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L31998"
+    },
+    "ACT 11:2": {
+      "type": "primary",
+      "line": 32023,
+      "contains": "And when Peter was come up to Jerusalem, they that were of the circumcision contended with him,",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L32023"
+    },
+    "ACT 12:4": {
+      "type": "primary",
+      "line": 32055,
+      "contains": "And when he had apprehended him, he cast him into prison, delivering him to four files of soldiers to be kept, intending, after the pasch, to bring him forth to the people.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L32055"
+    },
+    "ACT 12:10": {
+      "type": "primary",
+      "line": 32061,
+      "contains": "And passing through the first and the second ward, they came to the iron gate that leadeth to the city, which of itself opened to them. And going out, they passed on through one street: and immediately the angel departed from him.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L32061"
+    },
+    "ACT 12:12": {
+      "type": "primary",
+      "line": 32063,
+      "contains": "And considering, he came to the house of Mary the mother of John, who was surnamed Mark, where many were gathered together and praying.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L32063"
+    },
+    "ACT 12:17": {
+      "type": "primary",
+      "line": 32068,
+      "contains": "But he beckoning to them with his hand to hold their peace, told how the Lord had brought him out of prison, and he said: Tell these things to James, and to the brethren. And going out, he went into another place.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L32068"
+    },
+    "ACT 11:5": {
+      "type": "primary",
+      "line": 32026,
+      "contains": "I was in the city of Joppe praying, and I saw in an ecstasy of mind a vision, a certain vessel descending, as it were a great sheet let down from heaven by four corners, and it came even unto me.",
+      "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L32026"
+    }
+  },
+  "selfCheck": "from pathlib import Path\nimport json, copy, hashlib, subprocess\nif not __debug__: raise RuntimeError(\"Enable assertions\")\np=Path('data/bible')\nd=json.loads(Path('research/bible-v2/bible-new-travels.json').read_text())\ntext=(p/'dra.txt').read_bytes()\nassert hashlib.sha256(text).hexdigest()==d['source']['sha256']\nlines=text.decode().splitlines()\nsites={e['key']:e['at'] for e in json.loads((p/'index.json').read_text())['entities'] if e.get('at') and e.get('place')}\nfiles={f.name:json.loads(f.read_text()) for f in p.glob('travels/*.json')}\nlive={t['id']:t for ts in files.values() for t in ts}\nassert len(live)==165 and sum(len(t['stops']) for t in live.values())==1585\nfor f,ts in files.items():\n    assert d['audit'][f]==dict(tracks=len(ts),stops=sum(len(t['stops']) for t in ts),unplaced=sum(s[2] is None for t in ts for s in t['stops']),breaks=sum(len(s)==5 for t in ts for s in t['stops']))\ndef check(x):\n    assert len(x['routes'])==len(x['comparison'])==8, 'coverage'\n    for r,w in x['verses'].items():\n        assert w['type']=='primary' and lines[w['line']-1]==r+' '+w['contains'] and w['url']==x['source']['text']+'#L'+str(w['line']), 'edition'\n    for t,a in zip(x['routes'],x['comparison']):\n        assert t['id']==a['id'] and t['id'] not in live,'collision'\n        old={s[0] for k in a['liveTracks'] for s in live[k]['stops']}\n        stops=t['stops']\n        assert set(a['additionalReferences'])=={s[0] for s in stops}-old and a['additionalReferences'],'new references'\n        assert len(stops)==len(a['stopEvidence']), 'join'\n        for i,(s,w) in enumerate(zip(stops,a['stopEvidence']),1):\n            assert w['id']==t['id']+'-%02d'%i and s[0]==w['refs'][0] and all(r in x['verses'] for r in w['refs']), 'witness'\n            assert (s[2] is None and w['placement']=='unplaced' and w['at'] is None) or (s[2] in sites and w['at']==sites[s[2]] and w['placement']=='inferred'), 'placement'\n        assert all(stops[i-1][0]==r for i,r,label in t['stages']), 'stage'\n    R={t['id']:t['stops'] for t in x['routes']}\n    assert len(R)==8 and sum(map(len,R.values()))==124, 'size'\n    assert R['peter-coast'][-1][2] is None and all(s[0]!='ACT 11:5' for s in R['peter-coast']), 'recollection'\n    assert R['philip-seven'][7][4:]==['gap'], 'separation'\n    assert all(s[2] is None for s in R['jonas-descent'][1:5]), 'invented landfall'\n    assert R['nehemias-inspection'][3][1]==R['nehemias-inspection'][9][1], 'gate return'\n    assert all(s[0].startswith('1MA 5:') for s in R['judas-galaad']), 'witness boundary'\ncheck(d)\nfor path,value,reason in [\n (['routes',0,'id'],'david','collision'),\n (['routes',3,'stops',9,1],'Fish gate','gate return'),\n (['routes',6,'stops',7],d['routes'][6]['stops'][7][:4],'separation'),\n (['routes',2,'stops',4,2],'Nineveh@Gen.10.11-Luk','placement'),\n (['verses','ACT 8:40','line'],1,'edition'),\n (['routes',7,'stages',1,1],'ACT 10:24','stage')]:\n    x=copy.deepcopy(d)\n    target=x\n    for k in path[:-1]: target=target[k]\n    target[path[-1]]=value\n    try: check(x)\n    except AssertionError as e: assert str(e)==reason,(e,reason)\n    else: raise AssertionError('accepted '+reason)\njs=\"\"\"\nconst b=require('./tools/bible'), source=b.source()\nconst books=b.canon.map(({code})=>({code,chapters:source[code]}))\nconst entities=require('./data/bible/index.json').entities\nconst routes=JSON.parse(require('node:fs').readFileSync(0,'utf8'))\nconst compiled=b.compileTravels(books,entities,routes)\nrequire('node:assert/strict').equal(compiled.length,173)\n\"\"\"\nsubprocess.run(['node','-e',js],input=json.dumps(list(live.values())+d['routes']),text=True,check=True)\nprint('173 tracks compiled, 124 proposed stops, 6 mutations rejected')\n"
+}

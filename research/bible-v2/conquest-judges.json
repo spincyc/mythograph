@@ -1,0 +1,4156 @@
+{
+  "id": "conquest-judges",
+  "title": "The lots at Silo, cities of refuge and the clocks of Judges",
+  "baseline": "c4562dced876b97cfa2183e0d76da9deca4d531b",
+  "summary": "Follow thirteen territorial shares and 49 city-name occurrences against a declared 48. Test a 410-year serial reading against Samson’s tenure, then trace Noemi’s changing household.",
+  "confidence": "Direct readings of the bundled verses. Spatial links use editorial controls. Ruben’s city count and the starting years of regional cycles remain unresolved.",
+  "targets": [
+    "atlas/bible",
+    "data/bible/books/JOS.json",
+    "data/bible/books/JDG.json",
+    "data/bible/books/RUT.json"
+  ],
+  "source": {
+    "edition": "Douay-Rheims 1899",
+    "path": "data/bible/dra.txt",
+    "sha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0",
+    "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt#L{line}",
+    "pinSource": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/index.json",
+    "coordinates": "[longitude, latitude] in degrees. Candidate only, even when the source and name agree. Null leaves a graph node without a map pin. Mixed entries need review."
+  },
+  "rules": {
+    "primary": "Names, order of mention, labels and numerals from the cited verses. Each heading and inventory has its own scope.",
+    "secondary": "Coordinates from bundled place entries. No external geographic validation.",
+    "inferred": "Track segmentation, normalized share IDs, side, regional focus, narrative links, test offsets and node matches are editorial.",
+    "disputed": "Preserve incompatible counts or reports as independent selectable witnesses."
+  },
+  "shares": [
+    {
+      "id": "ruben",
+      "bank": "east",
+      "span": "JOS 13:15-23",
+      "siloLot": null
+    },
+    {
+      "id": "gad",
+      "bank": "east",
+      "span": "JOS 13:24-28",
+      "siloLot": null
+    },
+    {
+      "id": "manasses-e",
+      "bank": "east",
+      "span": "JOS 13:29-32",
+      "siloLot": null
+    },
+    {
+      "id": "juda",
+      "bank": "west",
+      "span": "JOS 15:1-63",
+      "siloLot": null
+    },
+    {
+      "id": "ephraim",
+      "bank": "west",
+      "span": "JOS 16:5-10",
+      "siloLot": null
+    },
+    {
+      "id": "manasses-w",
+      "bank": "west",
+      "span": "JOS 17:1-18",
+      "siloLot": null
+    },
+    {
+      "id": "benjamin",
+      "bank": "west",
+      "span": "JOS 18:11-28",
+      "siloLot": 1
+    },
+    {
+      "id": "simeon",
+      "bank": "west",
+      "span": "JOS 19:1-9",
+      "siloLot": 2
+    },
+    {
+      "id": "zabulon",
+      "bank": "west",
+      "span": "JOS 19:10-16",
+      "siloLot": 3
+    },
+    {
+      "id": "issachar",
+      "bank": "west",
+      "span": "JOS 19:17-23",
+      "siloLot": 4
+    },
+    {
+      "id": "aser",
+      "bank": "west",
+      "span": "JOS 19:24-31",
+      "siloLot": 5
+    },
+    {
+      "id": "nephtali",
+      "bank": "west",
+      "span": "JOS 19:32-39",
+      "siloLot": 6
+    },
+    {
+      "id": "dan",
+      "bank": "west",
+      "span": "JOS 19:40-48",
+      "siloLot": 7
+    }
+  ],
+  "boundaryTracks": [
+    {
+      "id": "ruben-south",
+      "shares": [
+        "ruben"
+      ],
+      "mentions": [
+        {
+          "id": "ruben-south-1",
+          "ref": "JOS 13:16",
+          "label": "Aroer",
+          "pin": null
+        },
+        {
+          "id": "ruben-south-2",
+          "ref": "JOS 13:16",
+          "label": "Arnon",
+          "pin": {
+            "key": "Arnon@Num.21.13-Jer",
+            "at": [
+              35.677,
+              31.4288
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 13:16"
+          }
+        },
+        {
+          "id": "ruben-south-3",
+          "ref": "JOS 13:16",
+          "label": "Medaba",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "ruben-settlements",
+      "shares": [
+        "ruben"
+      ],
+      "mentions": [
+        {
+          "id": "ruben-settlements-1",
+          "ref": "JOS 13:17",
+          "label": "Hesebon",
+          "pin": {
+            "key": "Heshbon@Num.21.25-Jer",
+            "at": [
+              35.809,
+              31.8005
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 13:17"
+          }
+        },
+        {
+          "id": "ruben-settlements-2",
+          "ref": "JOS 13:17",
+          "label": "Dibon",
+          "pin": {
+            "key": "Dibon@Num.21.30-Jer",
+            "at": [
+              35.7828,
+              31.4968
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 13:17"
+          }
+        },
+        {
+          "id": "ruben-settlements-3",
+          "ref": "JOS 13:17",
+          "label": "Bamothbaal",
+          "pin": null
+        },
+        {
+          "id": "ruben-settlements-4",
+          "ref": "JOS 13:17",
+          "label": "Baalmaon",
+          "pin": null
+        },
+        {
+          "id": "ruben-settlements-5",
+          "ref": "JOS 13:18",
+          "label": "Jassa",
+          "pin": null
+        },
+        {
+          "id": "ruben-settlements-6",
+          "ref": "JOS 13:18",
+          "label": "Cidimoth",
+          "pin": null
+        },
+        {
+          "id": "ruben-settlements-7",
+          "ref": "JOS 13:18",
+          "label": "Mephaath",
+          "pin": {
+            "key": "Mephaath@Jos.13.18-Jer",
+            "at": [
+              35.9333,
+              31.85
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 13:18"
+          }
+        },
+        {
+          "id": "ruben-settlements-8",
+          "ref": "JOS 13:19",
+          "label": "Cariathaim",
+          "pin": {
+            "key": "Kiriathaim@Gen.14.5-Amo",
+            "at": [
+              35.7,
+              31.5833
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 13:19"
+          }
+        },
+        {
+          "id": "ruben-settlements-9",
+          "ref": "JOS 13:19",
+          "label": "Sabama",
+          "pin": null
+        },
+        {
+          "id": "ruben-settlements-10",
+          "ref": "JOS 13:19",
+          "label": "Sarathasar",
+          "pin": null
+        },
+        {
+          "id": "ruben-settlements-11",
+          "ref": "JOS 13:20",
+          "label": "Bethphogor",
+          "pin": null
+        },
+        {
+          "id": "ruben-settlements-12",
+          "ref": "JOS 13:20",
+          "label": "Asedoth",
+          "pin": null
+        },
+        {
+          "id": "ruben-settlements-13",
+          "ref": "JOS 13:20",
+          "label": "Phasga",
+          "pin": null
+        },
+        {
+          "id": "ruben-settlements-14",
+          "ref": "JOS 13:20",
+          "label": "Bethiesimoth",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "ruben-river",
+      "shares": [
+        "ruben"
+      ],
+      "mentions": [
+        {
+          "id": "ruben-river-1",
+          "ref": "JOS 13:23",
+          "label": "Jordan",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "gad-extent",
+      "shares": [
+        "gad"
+      ],
+      "mentions": [
+        {
+          "id": "gad-extent-1",
+          "ref": "JOS 13:25",
+          "label": "Jaser",
+          "pin": null
+        },
+        {
+          "id": "gad-extent-2",
+          "ref": "JOS 13:25",
+          "label": "Galaad",
+          "pin": {
+            "key": "Gilead@Gen.31.21-Zec",
+            "at": [
+              35.7242,
+              32.0425
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 13:25"
+          }
+        },
+        {
+          "id": "gad-extent-3",
+          "ref": "JOS 13:25",
+          "label": "Ammon",
+          "pin": {
+            "key": "Ammon@Gen.19.38-Zep",
+            "at": [
+              35.9241,
+              31.9502
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 13:25"
+          }
+        },
+        {
+          "id": "gad-extent-4",
+          "ref": "JOS 13:25",
+          "label": "Aroer",
+          "pin": null
+        },
+        {
+          "id": "gad-extent-5",
+          "ref": "JOS 13:25",
+          "label": "Rabba",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "gad-limits",
+      "shares": [
+        "gad"
+      ],
+      "mentions": [
+        {
+          "id": "gad-limits-1",
+          "ref": "JOS 13:26",
+          "label": "Hesebon",
+          "pin": {
+            "key": "Heshbon@Num.21.25-Jer",
+            "at": [
+              35.809,
+              31.8005
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 13:26"
+          }
+        },
+        {
+          "id": "gad-limits-2",
+          "ref": "JOS 13:26",
+          "label": "Ramoth",
+          "pin": null
+        },
+        {
+          "id": "gad-limits-3",
+          "ref": "JOS 13:26",
+          "label": "Masphe",
+          "pin": null
+        },
+        {
+          "id": "gad-limits-4",
+          "ref": "JOS 13:26",
+          "label": "Betonim",
+          "pin": {
+            "key": "Betonim@Jos.13.26",
+            "at": [
+              35.7063,
+              32.0105
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 13:26"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gad-second",
+      "shares": [
+        "gad"
+      ],
+      "mentions": [
+        {
+          "id": "gad-second-1",
+          "ref": "JOS 13:26",
+          "label": "Manaim",
+          "pin": {
+            "key": "Mahanaim@Gen.32.2-1Ch",
+            "at": [
+              35.6329,
+              32.2147
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 13:26"
+          }
+        },
+        {
+          "id": "gad-second-2",
+          "ref": "JOS 13:26",
+          "label": "Dabir",
+          "pin": {
+            "key": "Lo-debar@Jos.13.26-Amo",
+            "at": [
+              35.7836,
+              32.6625
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 13:26"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gad-valley",
+      "shares": [
+        "gad"
+      ],
+      "mentions": [
+        {
+          "id": "gad-valley-1",
+          "ref": "JOS 13:27",
+          "label": "Betharan",
+          "pin": null
+        },
+        {
+          "id": "gad-valley-2",
+          "ref": "JOS 13:27",
+          "label": "Bethnemra",
+          "pin": null
+        },
+        {
+          "id": "gad-valley-3",
+          "ref": "JOS 13:27",
+          "label": "Socoth",
+          "pin": null
+        },
+        {
+          "id": "gad-valley-4",
+          "ref": "JOS 13:27",
+          "label": "Saphon",
+          "pin": null
+        },
+        {
+          "id": "gad-valley-5",
+          "ref": "JOS 13:27",
+          "label": "Jordan",
+          "pin": null
+        },
+        {
+          "id": "gad-valley-6",
+          "ref": "JOS 13:27",
+          "label": "Cenereth",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "manasses-e-extent",
+      "shares": [
+        "manasses-e"
+      ],
+      "mentions": [
+        {
+          "id": "manasses-e-extent-1",
+          "ref": "JOS 13:30",
+          "label": "Manaim",
+          "pin": {
+            "key": "Mahanaim@Gen.32.2-1Ch",
+            "at": [
+              35.6329,
+              32.2147
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 13:30"
+          }
+        },
+        {
+          "id": "manasses-e-extent-2",
+          "ref": "JOS 13:30",
+          "label": "Basan",
+          "pin": {
+            "key": "Bashan@Num.21.33-Zec",
+            "at": [
+              35.9373,
+              32.8001
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 13:30"
+          }
+        },
+        {
+          "id": "manasses-e-extent-3",
+          "ref": "JOS 13:31",
+          "label": "Galaad",
+          "pin": {
+            "key": "Gilead@Gen.31.21-Zec",
+            "at": [
+              35.7242,
+              32.0425
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 13:31"
+          }
+        },
+        {
+          "id": "manasses-e-extent-4",
+          "ref": "JOS 13:31",
+          "label": "Astaroth",
+          "pin": null
+        },
+        {
+          "id": "manasses-e-extent-5",
+          "ref": "JOS 13:31",
+          "label": "Edrai",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "juda-south",
+      "shares": [
+        "juda"
+      ],
+      "mentions": [
+        {
+          "id": "juda-south-1",
+          "ref": "JOS 15:1",
+          "label": "Edom",
+          "pin": {
+            "key": "Edom@Gen.32.3-Mal",
+            "at": [
+              35.6063,
+              30.7347
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 15:1"
+          }
+        },
+        {
+          "id": "juda-south-2",
+          "ref": "JOS 15:1",
+          "label": "desert of Sin",
+          "pin": null
+        },
+        {
+          "id": "juda-south-3",
+          "ref": "JOS 15:2",
+          "label": "most salt sea",
+          "pin": null
+        },
+        {
+          "id": "juda-south-4",
+          "ref": "JOS 15:3",
+          "label": "ascent of the Scorpion",
+          "pin": null
+        },
+        {
+          "id": "juda-south-5",
+          "ref": "JOS 15:3",
+          "label": "Sina",
+          "pin": null
+        },
+        {
+          "id": "juda-south-6",
+          "ref": "JOS 15:3",
+          "label": "Cadesbarne",
+          "pin": null
+        },
+        {
+          "id": "juda-south-7",
+          "ref": "JOS 15:3",
+          "label": "Esron",
+          "pin": null
+        },
+        {
+          "id": "juda-south-8",
+          "ref": "JOS 15:3",
+          "label": "Addar",
+          "pin": {
+            "key": "Addar@Jos.15.3",
+            "at": [
+              34.7187,
+              30.9522
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 15:3"
+          }
+        },
+        {
+          "id": "juda-south-9",
+          "ref": "JOS 15:3",
+          "label": "Carcaa",
+          "pin": null
+        },
+        {
+          "id": "juda-south-10",
+          "ref": "JOS 15:4",
+          "label": "Asemona",
+          "pin": null
+        },
+        {
+          "id": "juda-south-11",
+          "ref": "JOS 15:4",
+          "label": "torrent of Egypt",
+          "pin": null
+        },
+        {
+          "id": "juda-south-12",
+          "ref": "JOS 15:4",
+          "label": "great sea",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "juda-east",
+      "shares": [
+        "juda"
+      ],
+      "mentions": [
+        {
+          "id": "juda-east-1",
+          "ref": "JOS 15:5",
+          "label": "most salt sea",
+          "pin": null
+        },
+        {
+          "id": "juda-east-2",
+          "ref": "JOS 15:5",
+          "label": "Jordan",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "juda-north",
+      "shares": [
+        "juda"
+      ],
+      "mentions": [
+        {
+          "id": "juda-north-1",
+          "ref": "JOS 15:5",
+          "label": "Jordan",
+          "pin": null
+        },
+        {
+          "id": "juda-north-2",
+          "ref": "JOS 15:6",
+          "label": "Beth-Hagla",
+          "pin": null
+        },
+        {
+          "id": "juda-north-3",
+          "ref": "JOS 15:6",
+          "label": "Beth-Araba",
+          "pin": null
+        },
+        {
+          "id": "juda-north-4",
+          "ref": "JOS 15:6",
+          "label": "stone of Boen",
+          "pin": null
+        },
+        {
+          "id": "juda-north-5",
+          "ref": "JOS 15:7",
+          "label": "Debara",
+          "pin": null
+        },
+        {
+          "id": "juda-north-6",
+          "ref": "JOS 15:7",
+          "label": "valley of Achor",
+          "pin": null
+        },
+        {
+          "id": "juda-north-7",
+          "ref": "JOS 15:7",
+          "label": "Galgal",
+          "pin": {
+            "key": "Gilgal@Deu.11.30-Mic",
+            "at": [
+              35.5185,
+              31.8638
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 15:7"
+          }
+        },
+        {
+          "id": "juda-north-8",
+          "ref": "JOS 15:7",
+          "label": "Adommin",
+          "pin": null
+        },
+        {
+          "id": "juda-north-9",
+          "ref": "JOS 15:7",
+          "label": "fountain of the sun",
+          "pin": null
+        },
+        {
+          "id": "juda-north-10",
+          "ref": "JOS 15:7",
+          "label": "Rogel",
+          "pin": null
+        },
+        {
+          "id": "juda-north-11",
+          "ref": "JOS 15:8",
+          "label": "Ennom",
+          "pin": null
+        },
+        {
+          "id": "juda-north-12",
+          "ref": "JOS 15:8",
+          "label": "Jerusalem",
+          "pin": {
+            "key": "Jerusalem@Gen.14.18-Rev",
+            "at": [
+              35.2349,
+              31.7774
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 15:8"
+          }
+        },
+        {
+          "id": "juda-north-13",
+          "ref": "JOS 15:8",
+          "label": "Geennom",
+          "pin": null
+        },
+        {
+          "id": "juda-north-14",
+          "ref": "JOS 15:8",
+          "label": "Raphaim",
+          "pin": null
+        },
+        {
+          "id": "juda-north-15",
+          "ref": "JOS 15:9",
+          "label": "Nephtoa",
+          "pin": null
+        },
+        {
+          "id": "juda-north-16",
+          "ref": "JOS 15:9",
+          "label": "Ephron",
+          "pin": null
+        },
+        {
+          "id": "juda-north-17",
+          "ref": "JOS 15:9",
+          "label": "Baala",
+          "pin": null
+        },
+        {
+          "id": "juda-north-18",
+          "ref": "JOS 15:9",
+          "label": "Cariathiarim",
+          "pin": {
+            "key": "Kiriath-jearim@Jos.9.17-Jer",
+            "at": [
+              34.9938,
+              31.7711
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 15:9"
+          }
+        },
+        {
+          "id": "juda-north-19",
+          "ref": "JOS 15:10",
+          "label": "Baala",
+          "pin": null
+        },
+        {
+          "id": "juda-north-20",
+          "ref": "JOS 15:10",
+          "label": "Seir",
+          "pin": null
+        },
+        {
+          "id": "juda-north-21",
+          "ref": "JOS 15:10",
+          "label": "Jarim",
+          "pin": null
+        },
+        {
+          "id": "juda-north-22",
+          "ref": "JOS 15:10",
+          "label": "Cheslon",
+          "pin": null
+        },
+        {
+          "id": "juda-north-23",
+          "ref": "JOS 15:10",
+          "label": "Bethsames",
+          "pin": {
+            "key": "Beth-shemesh@Jos.15.10-2Ch",
+            "at": [
+              34.9766,
+              31.7527
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 15:10"
+          }
+        },
+        {
+          "id": "juda-north-24",
+          "ref": "JOS 15:10",
+          "label": "Thamna",
+          "pin": null
+        },
+        {
+          "id": "juda-north-25",
+          "ref": "JOS 15:11",
+          "label": "Accaron",
+          "pin": {
+            "key": "Ekron@Jos.13.3-Zec",
+            "at": [
+              34.8521,
+              31.7776
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 15:11"
+          }
+        },
+        {
+          "id": "juda-north-26",
+          "ref": "JOS 15:11",
+          "label": "Sechrona",
+          "pin": null
+        },
+        {
+          "id": "juda-north-27",
+          "ref": "JOS 15:11",
+          "label": "mount Baala",
+          "pin": null
+        },
+        {
+          "id": "juda-north-28",
+          "ref": "JOS 15:11",
+          "label": "Jebneel",
+          "pin": null
+        },
+        {
+          "id": "juda-north-29",
+          "ref": "JOS 15:11",
+          "label": "great sea",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "juda-coast",
+      "shares": [
+        "juda"
+      ],
+      "mentions": [
+        {
+          "id": "juda-coast-1",
+          "ref": "JOS 15:47",
+          "label": "Azotus",
+          "pin": {
+            "key": "Ashdod@Jos.11.22-Act",
+            "at": [
+              34.6351,
+              31.803
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 15:47"
+          }
+        },
+        {
+          "id": "juda-coast-2",
+          "ref": "JOS 15:47",
+          "label": "Gaza",
+          "pin": {
+            "key": "Gaza@Gen.10.19-Act",
+            "at": [
+              34.4334,
+              31.5248
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 15:47"
+          }
+        },
+        {
+          "id": "juda-coast-3",
+          "ref": "JOS 15:47",
+          "label": "torrent of Egypt",
+          "pin": null
+        },
+        {
+          "id": "juda-coast-4",
+          "ref": "JOS 15:47",
+          "label": "great sea",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "joseph-joint",
+      "shares": [
+        "ephraim",
+        "manasses-w"
+      ],
+      "mentions": [
+        {
+          "id": "joseph-joint-1",
+          "ref": "JOS 16:1",
+          "label": "Jordan",
+          "pin": null
+        },
+        {
+          "id": "joseph-joint-2",
+          "ref": "JOS 16:1",
+          "label": "Jericho",
+          "pin": {
+            "key": "Jericho@Num.22.1-Heb",
+            "at": [
+              35.4439,
+              31.8706
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 16:1"
+          }
+        },
+        {
+          "id": "joseph-joint-3",
+          "ref": "JOS 16:1",
+          "label": "Bethel",
+          "pin": {
+            "key": "Bethel@Gen.12.8-Zec",
+            "at": [
+              35.221,
+              31.9305
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 16:1"
+          }
+        },
+        {
+          "id": "joseph-joint-4",
+          "ref": "JOS 16:2",
+          "label": "Bethel",
+          "pin": {
+            "key": "Bethel@Gen.12.8-Zec",
+            "at": [
+              35.221,
+              31.9305
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 16:2"
+          }
+        },
+        {
+          "id": "joseph-joint-5",
+          "ref": "JOS 16:2",
+          "label": "Luza",
+          "pin": null
+        },
+        {
+          "id": "joseph-joint-6",
+          "ref": "JOS 16:2",
+          "label": "Archi",
+          "pin": null
+        },
+        {
+          "id": "joseph-joint-7",
+          "ref": "JOS 16:2",
+          "label": "Ataroth",
+          "pin": {
+            "key": "Ataroth@Jos.16.2-",
+            "at": [
+              35.1283,
+              31.8589
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 16:2"
+          }
+        },
+        {
+          "id": "joseph-joint-8",
+          "ref": "JOS 16:3",
+          "label": "Jephleti",
+          "pin": null
+        },
+        {
+          "id": "joseph-joint-9",
+          "ref": "JOS 16:3",
+          "label": "Beth-horon the nether",
+          "pin": null
+        },
+        {
+          "id": "joseph-joint-10",
+          "ref": "JOS 16:3",
+          "label": "Gazer",
+          "pin": {
+            "key": "Gezer@Jos.10.33-1Ch",
+            "at": [
+              34.9225,
+              31.8761
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 16:3"
+          }
+        },
+        {
+          "id": "joseph-joint-11",
+          "ref": "JOS 16:3",
+          "label": "great sea",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "ephraim-east",
+      "shares": [
+        "ephraim"
+      ],
+      "mentions": [
+        {
+          "id": "ephraim-east-1",
+          "ref": "JOS 16:5",
+          "label": "Ataroth-addar",
+          "pin": {
+            "key": "Ataroth-addar@Jos.16.5-",
+            "at": [
+              35.1283,
+              31.8589
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 16:5"
+          }
+        },
+        {
+          "id": "ephraim-east-2",
+          "ref": "JOS 16:5",
+          "label": "Beth-horon the upper",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "ephraim-arc",
+      "shares": [
+        "ephraim"
+      ],
+      "mentions": [
+        {
+          "id": "ephraim-arc-1",
+          "ref": "JOS 16:6",
+          "label": "sea",
+          "pin": null
+        },
+        {
+          "id": "ephraim-arc-2",
+          "ref": "JOS 16:6",
+          "label": "Machmethath",
+          "pin": null
+        },
+        {
+          "id": "ephraim-arc-3",
+          "ref": "JOS 16:6",
+          "label": "Thanath-selo",
+          "pin": null
+        },
+        {
+          "id": "ephraim-arc-4",
+          "ref": "JOS 16:6",
+          "label": "Janoe",
+          "pin": null
+        },
+        {
+          "id": "ephraim-arc-5",
+          "ref": "JOS 16:7",
+          "label": "Ataroth",
+          "pin": {
+            "key": "Ataroth@Jos.16.2-",
+            "at": [
+              35.1283,
+              31.8589
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 16:7"
+          }
+        },
+        {
+          "id": "ephraim-arc-6",
+          "ref": "JOS 16:7",
+          "label": "Naaratha",
+          "pin": null
+        },
+        {
+          "id": "ephraim-arc-7",
+          "ref": "JOS 16:7",
+          "label": "Jericho",
+          "pin": {
+            "key": "Jericho@Num.22.1-Heb",
+            "at": [
+              35.4439,
+              31.8706
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 16:7"
+          }
+        },
+        {
+          "id": "ephraim-arc-8",
+          "ref": "JOS 16:7",
+          "label": "Jordan",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "ephraim-outlet",
+      "shares": [
+        "ephraim"
+      ],
+      "mentions": [
+        {
+          "id": "ephraim-outlet-1",
+          "ref": "JOS 16:8",
+          "label": "Taphua",
+          "pin": null
+        },
+        {
+          "id": "ephraim-outlet-2",
+          "ref": "JOS 16:8",
+          "label": "valley of reeds",
+          "pin": null
+        },
+        {
+          "id": "ephraim-outlet-3",
+          "ref": "JOS 16:8",
+          "label": "most salt sea",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "manasses-w-border",
+      "shares": [
+        "manasses-w"
+      ],
+      "mentions": [
+        {
+          "id": "manasses-w-border-1",
+          "ref": "JOS 17:7",
+          "label": "Aser",
+          "pin": null
+        },
+        {
+          "id": "manasses-w-border-2",
+          "ref": "JOS 17:7",
+          "label": "Machmethath",
+          "pin": null
+        },
+        {
+          "id": "manasses-w-border-3",
+          "ref": "JOS 17:7",
+          "label": "Sichem",
+          "pin": {
+            "key": "Shechem@Gen.12.6-Act",
+            "at": [
+              35.2818,
+              32.2137
+            ],
+            "mixed": true,
+            "evidence": "secondary",
+            "ref": "JOS 17:7"
+          }
+        },
+        {
+          "id": "manasses-w-border-4",
+          "ref": "JOS 17:7",
+          "label": "Taphua",
+          "pin": null
+        },
+        {
+          "id": "manasses-w-border-5",
+          "ref": "JOS 17:9",
+          "label": "valley of the reeds",
+          "pin": null
+        },
+        {
+          "id": "manasses-w-border-6",
+          "ref": "JOS 17:9",
+          "label": "sea",
+          "pin": null
+        },
+        {
+          "id": "manasses-w-border-7",
+          "ref": "JOS 17:10",
+          "label": "Aser",
+          "pin": null
+        },
+        {
+          "id": "manasses-w-border-8",
+          "ref": "JOS 17:10",
+          "label": "Issachar",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "manasses-w-enclaves",
+      "shares": [
+        "manasses-w"
+      ],
+      "mentions": [
+        {
+          "id": "manasses-w-enclaves-1",
+          "ref": "JOS 17:11",
+          "label": "Bethsan",
+          "pin": {
+            "key": "Beth-shean@Jos.17.11-1Ch",
+            "at": [
+              35.5031,
+              32.5042
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 17:11"
+          }
+        },
+        {
+          "id": "manasses-w-enclaves-2",
+          "ref": "JOS 17:11",
+          "label": "Jeblaam",
+          "pin": null
+        },
+        {
+          "id": "manasses-w-enclaves-3",
+          "ref": "JOS 17:11",
+          "label": "Dor",
+          "pin": {
+            "key": "Dor@Jos.11.2-1Ch",
+            "at": [
+              34.9189,
+              32.6132
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 17:11"
+          }
+        },
+        {
+          "id": "manasses-w-enclaves-4",
+          "ref": "JOS 17:11",
+          "label": "Endor",
+          "pin": {
+            "key": "En-dor@Jos.17.11-Psa",
+            "at": [
+              35.3857,
+              32.6257
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 17:11"
+          }
+        },
+        {
+          "id": "manasses-w-enclaves-5",
+          "ref": "JOS 17:11",
+          "label": "Thenac",
+          "pin": null
+        },
+        {
+          "id": "manasses-w-enclaves-6",
+          "ref": "JOS 17:11",
+          "label": "Mageddo",
+          "pin": {
+            "key": "Megiddo@Jos.12.21-Rev",
+            "at": [
+              35.1823,
+              32.5842
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 17:11"
+          }
+        },
+        {
+          "id": "manasses-w-enclaves-7",
+          "ref": "JOS 17:11",
+          "label": "Nopheth",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "benjamin-north",
+      "shares": [
+        "benjamin"
+      ],
+      "mentions": [
+        {
+          "id": "benjamin-north-1",
+          "ref": "JOS 18:12",
+          "label": "Jordan",
+          "pin": null
+        },
+        {
+          "id": "benjamin-north-2",
+          "ref": "JOS 18:12",
+          "label": "Jericho",
+          "pin": {
+            "key": "Jericho@Num.22.1-Heb",
+            "at": [
+              35.4439,
+              31.8706
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 18:12"
+          }
+        },
+        {
+          "id": "benjamin-north-3",
+          "ref": "JOS 18:12",
+          "label": "Bethaven",
+          "pin": {
+            "key": "Beth-aven@Jos.7.2-Hos",
+            "at": [
+              35.2531,
+              31.8957
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 18:12"
+          }
+        },
+        {
+          "id": "benjamin-north-4",
+          "ref": "JOS 18:13",
+          "label": "Luza",
+          "pin": null
+        },
+        {
+          "id": "benjamin-north-5",
+          "ref": "JOS 18:13",
+          "label": "Bethel",
+          "pin": {
+            "key": "Bethel@Gen.12.8-Zec",
+            "at": [
+              35.221,
+              31.9305
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 18:13"
+          }
+        },
+        {
+          "id": "benjamin-north-6",
+          "ref": "JOS 18:13",
+          "label": "Ataroth-addar",
+          "pin": {
+            "key": "Ataroth-addar@Jos.16.5-",
+            "at": [
+              35.1283,
+              31.8589
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 18:13"
+          }
+        },
+        {
+          "id": "benjamin-north-7",
+          "ref": "JOS 18:13",
+          "label": "nether Beth-horon",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "benjamin-west",
+      "shares": [
+        "benjamin"
+      ],
+      "mentions": [
+        {
+          "id": "benjamin-west-1",
+          "ref": "JOS 18:14",
+          "label": "Beth-horon",
+          "pin": null
+        },
+        {
+          "id": "benjamin-west-2",
+          "ref": "JOS 18:14",
+          "label": "Cariathbaal",
+          "pin": null
+        },
+        {
+          "id": "benjamin-west-3",
+          "ref": "JOS 18:14",
+          "label": "Cariathiarim",
+          "pin": {
+            "key": "Kiriath-jearim@Jos.9.17-Jer",
+            "at": [
+              34.9938,
+              31.7711
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 18:14"
+          }
+        }
+      ]
+    },
+    {
+      "id": "benjamin-south",
+      "shares": [
+        "benjamin"
+      ],
+      "mentions": [
+        {
+          "id": "benjamin-south-1",
+          "ref": "JOS 18:15",
+          "label": "Cariathiarim",
+          "pin": {
+            "key": "Kiriath-jearim@Jos.9.17-Jer",
+            "at": [
+              34.9938,
+              31.7711
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 18:15"
+          }
+        },
+        {
+          "id": "benjamin-south-2",
+          "ref": "JOS 18:15",
+          "label": "Nephtoa",
+          "pin": null
+        },
+        {
+          "id": "benjamin-south-3",
+          "ref": "JOS 18:16",
+          "label": "Ennom",
+          "pin": null
+        },
+        {
+          "id": "benjamin-south-4",
+          "ref": "JOS 18:16",
+          "label": "Raphaim",
+          "pin": null
+        },
+        {
+          "id": "benjamin-south-5",
+          "ref": "JOS 18:16",
+          "label": "Geennom",
+          "pin": null
+        },
+        {
+          "id": "benjamin-south-6",
+          "ref": "JOS 18:16",
+          "label": "Jebusite",
+          "pin": null
+        },
+        {
+          "id": "benjamin-south-7",
+          "ref": "JOS 18:16",
+          "label": "Rogel",
+          "pin": null
+        },
+        {
+          "id": "benjamin-south-8",
+          "ref": "JOS 18:17",
+          "label": "Ensemes",
+          "pin": null
+        },
+        {
+          "id": "benjamin-south-9",
+          "ref": "JOS 18:18",
+          "label": "Adommim",
+          "pin": null
+        },
+        {
+          "id": "benjamin-south-10",
+          "ref": "JOS 18:18",
+          "label": "Abenboen",
+          "pin": null
+        },
+        {
+          "id": "benjamin-south-11",
+          "ref": "JOS 18:19",
+          "label": "Bethhagla",
+          "pin": null
+        },
+        {
+          "id": "benjamin-south-12",
+          "ref": "JOS 18:19",
+          "label": "most salt sea",
+          "pin": null
+        },
+        {
+          "id": "benjamin-south-13",
+          "ref": "JOS 18:19",
+          "label": "Jordan",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "simeon-enclaves",
+      "shares": [
+        "simeon"
+      ],
+      "mentions": [
+        {
+          "id": "simeon-enclaves-1",
+          "ref": "JOS 19:2",
+          "label": "Bersabee",
+          "pin": {
+            "key": "Beersheba@Gen.21.14-Amo",
+            "at": [
+              34.8409,
+              31.245
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:2"
+          }
+        },
+        {
+          "id": "simeon-enclaves-2",
+          "ref": "JOS 19:2",
+          "label": "Sabee",
+          "pin": null
+        },
+        {
+          "id": "simeon-enclaves-3",
+          "ref": "JOS 19:2",
+          "label": "Molada",
+          "pin": null
+        },
+        {
+          "id": "simeon-enclaves-4",
+          "ref": "JOS 19:3",
+          "label": "Hasersual",
+          "pin": null
+        },
+        {
+          "id": "simeon-enclaves-5",
+          "ref": "JOS 19:3",
+          "label": "Bala",
+          "pin": null
+        },
+        {
+          "id": "simeon-enclaves-6",
+          "ref": "JOS 19:3",
+          "label": "Asem",
+          "pin": null
+        },
+        {
+          "id": "simeon-enclaves-7",
+          "ref": "JOS 19:4",
+          "label": "Eltholad",
+          "pin": null
+        },
+        {
+          "id": "simeon-enclaves-8",
+          "ref": "JOS 19:4",
+          "label": "Bethul",
+          "pin": null
+        },
+        {
+          "id": "simeon-enclaves-9",
+          "ref": "JOS 19:4",
+          "label": "Harma",
+          "pin": null
+        },
+        {
+          "id": "simeon-enclaves-10",
+          "ref": "JOS 19:5",
+          "label": "Siceleg",
+          "pin": {
+            "key": "Ziklag@Jos.15.31-Neh",
+            "at": [
+              34.8736,
+              31.3776
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:5"
+          }
+        },
+        {
+          "id": "simeon-enclaves-11",
+          "ref": "JOS 19:5",
+          "label": "Bethmarchaboth",
+          "pin": null
+        },
+        {
+          "id": "simeon-enclaves-12",
+          "ref": "JOS 19:5",
+          "label": "Hasersusa",
+          "pin": null
+        },
+        {
+          "id": "simeon-enclaves-13",
+          "ref": "JOS 19:6",
+          "label": "Bethlebaoth",
+          "pin": null
+        },
+        {
+          "id": "simeon-enclaves-14",
+          "ref": "JOS 19:6",
+          "label": "Sarohen",
+          "pin": null
+        },
+        {
+          "id": "simeon-enclaves-15",
+          "ref": "JOS 19:7",
+          "label": "Ain",
+          "pin": null
+        },
+        {
+          "id": "simeon-enclaves-16",
+          "ref": "JOS 19:7",
+          "label": "Remmon",
+          "pin": {
+            "key": "Rimmon@Jos.15.32-1Ch",
+            "at": [
+              34.8649,
+              31.3712
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:7"
+          }
+        },
+        {
+          "id": "simeon-enclaves-17",
+          "ref": "JOS 19:7",
+          "label": "Athor",
+          "pin": null
+        },
+        {
+          "id": "simeon-enclaves-18",
+          "ref": "JOS 19:7",
+          "label": "Asan",
+          "pin": null
+        },
+        {
+          "id": "simeon-enclaves-19",
+          "ref": "JOS 19:8",
+          "label": "Baalath Beer Ramath",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "zabulon-sea",
+      "shares": [
+        "zabulon"
+      ],
+      "mentions": [
+        {
+          "id": "zabulon-sea-1",
+          "ref": "JOS 19:10",
+          "label": "Sarid",
+          "pin": {
+            "key": "Sarid@Jos.19.10-",
+            "at": [
+              35.1967,
+              32.6898
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:10"
+          }
+        },
+        {
+          "id": "zabulon-sea-2",
+          "ref": "JOS 19:11",
+          "label": "sea",
+          "pin": null
+        },
+        {
+          "id": "zabulon-sea-3",
+          "ref": "JOS 19:11",
+          "label": "Merala",
+          "pin": null
+        },
+        {
+          "id": "zabulon-sea-4",
+          "ref": "JOS 19:11",
+          "label": "Debbaseth",
+          "pin": null
+        },
+        {
+          "id": "zabulon-sea-5",
+          "ref": "JOS 19:11",
+          "label": "Jeconam",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "zabulon-east",
+      "shares": [
+        "zabulon"
+      ],
+      "mentions": [
+        {
+          "id": "zabulon-east-1",
+          "ref": "JOS 19:12",
+          "label": "Sarid",
+          "pin": {
+            "key": "Sarid@Jos.19.10-",
+            "at": [
+              35.1967,
+              32.6898
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:12"
+          }
+        },
+        {
+          "id": "zabulon-east-2",
+          "ref": "JOS 19:12",
+          "label": "Ceseleththabor",
+          "pin": null
+        },
+        {
+          "id": "zabulon-east-3",
+          "ref": "JOS 19:12",
+          "label": "Dabereth",
+          "pin": null
+        },
+        {
+          "id": "zabulon-east-4",
+          "ref": "JOS 19:12",
+          "label": "Japhie",
+          "pin": null
+        },
+        {
+          "id": "zabulon-east-5",
+          "ref": "JOS 19:13",
+          "label": "Gethhepher",
+          "pin": null
+        },
+        {
+          "id": "zabulon-east-6",
+          "ref": "JOS 19:13",
+          "label": "Thacasin",
+          "pin": null
+        },
+        {
+          "id": "zabulon-east-7",
+          "ref": "JOS 19:13",
+          "label": "Remmon",
+          "pin": {
+            "key": "Dimnah@Jos.19.13-1Ch",
+            "at": [
+              35.3214,
+              32.7818
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:13"
+          }
+        },
+        {
+          "id": "zabulon-east-8",
+          "ref": "JOS 19:13",
+          "label": "Amthar",
+          "pin": null
+        },
+        {
+          "id": "zabulon-east-9",
+          "ref": "JOS 19:13",
+          "label": "Noa",
+          "pin": null
+        },
+        {
+          "id": "zabulon-east-10",
+          "ref": "JOS 19:14",
+          "label": "Hanathon",
+          "pin": null
+        },
+        {
+          "id": "zabulon-east-11",
+          "ref": "JOS 19:14",
+          "label": "Jephtahel",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "issachar-settlements",
+      "shares": [
+        "issachar"
+      ],
+      "mentions": [
+        {
+          "id": "issachar-settlements-1",
+          "ref": "JOS 19:18",
+          "label": "Jezrael",
+          "pin": null
+        },
+        {
+          "id": "issachar-settlements-2",
+          "ref": "JOS 19:18",
+          "label": "Casaloth",
+          "pin": null
+        },
+        {
+          "id": "issachar-settlements-3",
+          "ref": "JOS 19:18",
+          "label": "Sunem",
+          "pin": null
+        },
+        {
+          "id": "issachar-settlements-4",
+          "ref": "JOS 19:19",
+          "label": "Hapharaim",
+          "pin": null
+        },
+        {
+          "id": "issachar-settlements-5",
+          "ref": "JOS 19:19",
+          "label": "Seen",
+          "pin": null
+        },
+        {
+          "id": "issachar-settlements-6",
+          "ref": "JOS 19:19",
+          "label": "Anaharath",
+          "pin": {
+            "key": "Anaharath@Jos.19.19",
+            "at": [
+              35.3974,
+              32.607
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:19"
+          }
+        },
+        {
+          "id": "issachar-settlements-7",
+          "ref": "JOS 19:20",
+          "label": "Rabboth",
+          "pin": null
+        },
+        {
+          "id": "issachar-settlements-8",
+          "ref": "JOS 19:20",
+          "label": "Cesion",
+          "pin": null
+        },
+        {
+          "id": "issachar-settlements-9",
+          "ref": "JOS 19:20",
+          "label": "Abes",
+          "pin": null
+        },
+        {
+          "id": "issachar-settlements-10",
+          "ref": "JOS 19:21",
+          "label": "Rameth",
+          "pin": null
+        },
+        {
+          "id": "issachar-settlements-11",
+          "ref": "JOS 19:21",
+          "label": "Engannim",
+          "pin": null
+        },
+        {
+          "id": "issachar-settlements-12",
+          "ref": "JOS 19:21",
+          "label": "Enhadda",
+          "pin": null
+        },
+        {
+          "id": "issachar-settlements-13",
+          "ref": "JOS 19:21",
+          "label": "Bethpheses",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "issachar-border",
+      "shares": [
+        "issachar"
+      ],
+      "mentions": [
+        {
+          "id": "issachar-border-1",
+          "ref": "JOS 19:22",
+          "label": "Thabor",
+          "pin": null
+        },
+        {
+          "id": "issachar-border-2",
+          "ref": "JOS 19:22",
+          "label": "Sehesima",
+          "pin": null
+        },
+        {
+          "id": "issachar-border-3",
+          "ref": "JOS 19:22",
+          "label": "Bethsames",
+          "pin": {
+            "key": "Beth-shemesh@Jos.19.22",
+            "at": [
+              35.5046,
+              32.4064
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:22"
+          }
+        },
+        {
+          "id": "issachar-border-4",
+          "ref": "JOS 19:22",
+          "label": "Jordan",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "aser-turn",
+      "shares": [
+        "aser"
+      ],
+      "mentions": [
+        {
+          "id": "aser-turn-1",
+          "ref": "JOS 19:25",
+          "label": "Halcath",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-2",
+          "ref": "JOS 19:25",
+          "label": "Chali",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-3",
+          "ref": "JOS 19:25",
+          "label": "Beten",
+          "pin": {
+            "key": "Beten@Jos.19.25",
+            "at": [
+              35.2708,
+              32.9347
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:25"
+          }
+        },
+        {
+          "id": "aser-turn-4",
+          "ref": "JOS 19:25",
+          "label": "Axaph",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-5",
+          "ref": "JOS 19:26",
+          "label": "Elmelech",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-6",
+          "ref": "JOS 19:26",
+          "label": "Amaad",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-7",
+          "ref": "JOS 19:26",
+          "label": "Messal",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-8",
+          "ref": "JOS 19:26",
+          "label": "Carmel",
+          "pin": {
+            "key": "Carmel@Jos.12.22-Nam",
+            "at": [
+              35.1333,
+              31.4333
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:26"
+          }
+        },
+        {
+          "id": "aser-turn-9",
+          "ref": "JOS 19:26",
+          "label": "Sihor",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-10",
+          "ref": "JOS 19:26",
+          "label": "Labanath",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-11",
+          "ref": "JOS 19:27",
+          "label": "Bethdagon",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-12",
+          "ref": "JOS 19:27",
+          "label": "Zabulon",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-13",
+          "ref": "JOS 19:27",
+          "label": "Jephthael",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-14",
+          "ref": "JOS 19:27",
+          "label": "Bethemec",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-15",
+          "ref": "JOS 19:27",
+          "label": "Nehiel",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-16",
+          "ref": "JOS 19:27",
+          "label": "Cabul",
+          "pin": {
+            "key": "Cabul@Jos.19.27",
+            "at": [
+              35.2118,
+              32.8657
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:27"
+          }
+        },
+        {
+          "id": "aser-turn-17",
+          "ref": "JOS 19:28",
+          "label": "Abaran",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-18",
+          "ref": "JOS 19:28",
+          "label": "Rohob",
+          "pin": {
+            "key": "Rehob@Jos.19.28",
+            "at": [
+              35.165,
+              33.1258
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:28"
+          }
+        },
+        {
+          "id": "aser-turn-19",
+          "ref": "JOS 19:28",
+          "label": "Hamon",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-20",
+          "ref": "JOS 19:28",
+          "label": "Cana",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-21",
+          "ref": "JOS 19:28",
+          "label": "Sidon",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-22",
+          "ref": "JOS 19:29",
+          "label": "Horma",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-23",
+          "ref": "JOS 19:29",
+          "label": "Tyre",
+          "pin": {
+            "key": "Tyre@Jos.19.29-Act",
+            "at": [
+              35.1926,
+              33.2758
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:29"
+          }
+        },
+        {
+          "id": "aser-turn-24",
+          "ref": "JOS 19:29",
+          "label": "Hosa",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-25",
+          "ref": "JOS 19:29",
+          "label": "sea",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-26",
+          "ref": "JOS 19:29",
+          "label": "Achziba",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-27",
+          "ref": "JOS 19:30",
+          "label": "Amma",
+          "pin": null
+        },
+        {
+          "id": "aser-turn-28",
+          "ref": "JOS 19:30",
+          "label": "Aphec",
+          "pin": {
+            "key": "Aphek@Jos.13.4-Jdg",
+            "at": [
+              35.8658,
+              34.0661
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:30"
+          }
+        },
+        {
+          "id": "aser-turn-29",
+          "ref": "JOS 19:30",
+          "label": "Rohob",
+          "pin": {
+            "key": "Rehob@Jos.19.30-1Ch",
+            "at": [
+              35.212,
+              32.9554
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nephtali-border",
+      "shares": [
+        "nephtali"
+      ],
+      "mentions": [
+        {
+          "id": "nephtali-border-1",
+          "ref": "JOS 19:33",
+          "label": "Heleph",
+          "pin": {
+            "key": "Heleph@Jos.19.33",
+            "at": [
+              35.3322,
+              33.1344
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:33"
+          }
+        },
+        {
+          "id": "nephtali-border-2",
+          "ref": "JOS 19:33",
+          "label": "Elon",
+          "pin": null
+        },
+        {
+          "id": "nephtali-border-3",
+          "ref": "JOS 19:33",
+          "label": "Saananim",
+          "pin": null
+        },
+        {
+          "id": "nephtali-border-4",
+          "ref": "JOS 19:33",
+          "label": "Adami",
+          "pin": null
+        },
+        {
+          "id": "nephtali-border-5",
+          "ref": "JOS 19:33",
+          "label": "Neceb",
+          "pin": null
+        },
+        {
+          "id": "nephtali-border-6",
+          "ref": "JOS 19:33",
+          "label": "Jebnael",
+          "pin": null
+        },
+        {
+          "id": "nephtali-border-7",
+          "ref": "JOS 19:33",
+          "label": "Lecum",
+          "pin": null
+        },
+        {
+          "id": "nephtali-border-8",
+          "ref": "JOS 19:33",
+          "label": "Jordan",
+          "pin": null
+        },
+        {
+          "id": "nephtali-border-9",
+          "ref": "JOS 19:34",
+          "label": "Azanotthabor",
+          "pin": null
+        },
+        {
+          "id": "nephtali-border-10",
+          "ref": "JOS 19:34",
+          "label": "Hucuca",
+          "pin": null
+        },
+        {
+          "id": "nephtali-border-11",
+          "ref": "JOS 19:34",
+          "label": "Zabulon",
+          "pin": null
+        },
+        {
+          "id": "nephtali-border-12",
+          "ref": "JOS 19:34",
+          "label": "Aser",
+          "pin": null
+        },
+        {
+          "id": "nephtali-border-13",
+          "ref": "JOS 19:34",
+          "label": "Juda",
+          "pin": null
+        },
+        {
+          "id": "nephtali-border-14",
+          "ref": "JOS 19:34",
+          "label": "Jordan",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "dan-extent",
+      "shares": [
+        "dan"
+      ],
+      "mentions": [
+        {
+          "id": "dan-extent-1",
+          "ref": "JOS 19:41",
+          "label": "Saraa",
+          "pin": {
+            "key": "Zorah@Jos.15.33-Neh",
+            "at": [
+              34.9693,
+              31.7621
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:41"
+          }
+        },
+        {
+          "id": "dan-extent-2",
+          "ref": "JOS 19:41",
+          "label": "Esthaol",
+          "pin": null
+        },
+        {
+          "id": "dan-extent-3",
+          "ref": "JOS 19:41",
+          "label": "Hirsemes",
+          "pin": null
+        },
+        {
+          "id": "dan-extent-4",
+          "ref": "JOS 19:42",
+          "label": "Selebin",
+          "pin": null
+        },
+        {
+          "id": "dan-extent-5",
+          "ref": "JOS 19:42",
+          "label": "Aialon",
+          "pin": {
+            "key": "Aijalon@Jos.10.12-2Ch",
+            "at": [
+              35.0254,
+              31.8412
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:42"
+          }
+        },
+        {
+          "id": "dan-extent-6",
+          "ref": "JOS 19:42",
+          "label": "Jethela",
+          "pin": null
+        },
+        {
+          "id": "dan-extent-7",
+          "ref": "JOS 19:43",
+          "label": "Elon",
+          "pin": {
+            "key": "Elon@Jos.19.43",
+            "at": [
+              35.1165,
+              31.9738
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:43"
+          }
+        },
+        {
+          "id": "dan-extent-8",
+          "ref": "JOS 19:43",
+          "label": "Themna",
+          "pin": null
+        },
+        {
+          "id": "dan-extent-9",
+          "ref": "JOS 19:43",
+          "label": "Acron",
+          "pin": null
+        },
+        {
+          "id": "dan-extent-10",
+          "ref": "JOS 19:44",
+          "label": "Elthece",
+          "pin": null
+        },
+        {
+          "id": "dan-extent-11",
+          "ref": "JOS 19:44",
+          "label": "Gebbethon",
+          "pin": null
+        },
+        {
+          "id": "dan-extent-12",
+          "ref": "JOS 19:44",
+          "label": "Balaath",
+          "pin": null
+        },
+        {
+          "id": "dan-extent-13",
+          "ref": "JOS 19:45",
+          "label": "Jud",
+          "pin": null
+        },
+        {
+          "id": "dan-extent-14",
+          "ref": "JOS 19:45",
+          "label": "Bane",
+          "pin": null
+        },
+        {
+          "id": "dan-extent-15",
+          "ref": "JOS 19:45",
+          "label": "Barach",
+          "pin": null
+        },
+        {
+          "id": "dan-extent-16",
+          "ref": "JOS 19:45",
+          "label": "Gethremmon",
+          "pin": null
+        },
+        {
+          "id": "dan-extent-17",
+          "ref": "JOS 19:46",
+          "label": "Mejarcon",
+          "pin": null
+        },
+        {
+          "id": "dan-extent-18",
+          "ref": "JOS 19:46",
+          "label": "Arecon",
+          "pin": null
+        },
+        {
+          "id": "dan-extent-19",
+          "ref": "JOS 19:46",
+          "label": "Joppe",
+          "pin": {
+            "key": "Joppa@Jos.19.46-Act",
+            "at": [
+              34.7504,
+              32.0535
+            ],
+            "mixed": false,
+            "evidence": "secondary",
+            "ref": "JOS 19:46"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dan-conquest",
+      "shares": [
+        "dan"
+      ],
+      "mentions": [
+        {
+          "id": "dan-conquest-1",
+          "ref": "JOS 19:47",
+          "label": "Lesem",
+          "pin": null
+        },
+        {
+          "id": "dan-conquest-2",
+          "ref": "JOS 19:47",
+          "label": "Lesem Dan",
+          "pin": null
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "division",
+      "evidence": "primary",
+      "refs": [
+        "JOS 13:7",
+        "JOS 13:8",
+        "JOS 14:3",
+        "JOS 14:4",
+        "JOS 18:7"
+      ],
+      "reading": "Joseph divides between Manasses and Ephraim. Levi has towns with suburbs. Two and a half territorial shares lie east."
+    },
+    {
+      "id": "survey",
+      "evidence": "primary",
+      "refs": [
+        "JOS 18:1",
+        "JOS 18:2",
+        "JOS 18:4",
+        "JOS 18:5",
+        "JOS 18:9",
+        "JOS 18:10",
+        "JOS 19:50",
+        "JOS 19:51"
+      ],
+      "reading": "Seven lots at Silo follow a written survey. Keep Josue’s own grant separate."
+    },
+    {
+      "id": "hebron",
+      "evidence": "primary",
+      "refs": [
+        "JOS 14:13",
+        "JOS 15:13",
+        "JOS 21:11",
+        "JOS 21:12",
+        "JOS 21:13"
+      ],
+      "reading": "Juda contains Hebron. Aaron receives town and suburbs, Caleb retains fields and villages."
+    },
+    {
+      "id": "inner",
+      "evidence": "primary",
+      "refs": [
+        "JOS 19:2",
+        "JOS 19:9",
+        "JOS 15:28"
+      ],
+      "reading": "Simeon inside Juda. Highlight Bersabee in both lists."
+    },
+    {
+      "id": "joseph",
+      "evidence": "primary",
+      "refs": [
+        "JOS 16:4",
+        "JOS 16:9",
+        "JOS 17:3",
+        "JOS 17:4",
+        "JOS 17:5",
+        "JOS 17:6",
+        "JOS 17:8",
+        "JOS 17:9",
+        "JOS 17:10",
+        "JOS 17:11"
+      ],
+      "reading": "Keep the daughters’ inheritance, Ephraim’s enclaves and Manasses holdings in Issachar and Aser. Show Ephraim south of the torrent and Manasses north."
+    },
+    {
+      "id": "seam",
+      "evidence": "inferred",
+      "refs": [
+        "JOS 15:6",
+        "JOS 15:7",
+        "JOS 15:9",
+        "JOS 18:15",
+        "JOS 18:16",
+        "JOS 18:19"
+      ],
+      "reading": "Compare Juda north and Benjamin south in opposite order along Beth-Hagla or Bethhagla, Rogel, Nephtoa, Cariathiarim. Keep both texts."
+    },
+    {
+      "id": "city",
+      "evidence": "disputed",
+      "refs": [
+        "JOS 15:63",
+        "JOS 18:28",
+        "JDG 1:8",
+        "JDG 1:21"
+      ],
+      "reading": "Jerusalem appears in Benjamin’s list. Keep Juda’s capture and the competing cohabitation notices in separate layers. No unique continuous occupation follows."
+    },
+    {
+      "id": "dan",
+      "evidence": "disputed",
+      "refs": [
+        "JOS 19:40",
+        "JOS 19:47",
+        "JDG 18:1",
+        "JDG 18:27",
+        "JDG 18:29"
+      ],
+      "reading": "Compare a seventh lot followed by Lesem Dan with no lot yet and the renaming of Lais. Avoid merging these episodes by name alone."
+    },
+    {
+      "id": "limits",
+      "evidence": "primary",
+      "refs": [
+        "JOS 13:1",
+        "JOS 13:13",
+        "JOS 16:10",
+        "JOS 17:12",
+        "JOS 17:13",
+        "JOS 21:41",
+        "JOS 21:42",
+        "JOS 21:43"
+      ],
+      "reading": "Display the completion formula alongside remaining inhabitants and tribute."
+    },
+    {
+      "id": "outlet",
+      "evidence": "inferred",
+      "refs": [
+        "JOS 16:8",
+        "JOS 17:9",
+        "JOS 17:10"
+      ],
+      "reading": "The most salt sea in Ephraim’s account and the unqualified sea in Manasses must retain their own labels. Leave the outlet unjoined."
+    },
+    {
+      "id": "ruben-count",
+      "evidence": "disputed",
+      "refs": [
+        "JOS 21:36",
+        "JOS 21:38",
+        "JOS 21:39",
+        "1CH 6:78",
+        "1CH 6:79"
+      ],
+      "reading": "Five surface names accompany a declared four in Ruben. Show the parallel Bosor, Jassa, Cademoth, Mephaath in a separate column without emending Josue."
+    },
+    {
+      "id": "names",
+      "evidence": "inferred",
+      "refs": [
+        "DEU 4:43",
+        "JOS 20:8",
+        "JOS 21:7",
+        "JOS 21:27",
+        "JOS 21:37"
+      ],
+      "reading": "Use Gad as the host ID for Cad and Gad. Cross-reference Golan and Gaulon by Basan. Leave Bosor and Gaulon unpinned."
+    }
+  ],
+  "leviteLots": [
+    {
+      "id": "aaron",
+      "refs": [
+        "JOS 21:4",
+        "JOS 21:19"
+      ],
+      "declared": 13,
+      "groups": [
+        {
+          "id": "aaron-juda+simeon",
+          "hosts": [
+            "juda",
+            "simeon"
+          ],
+          "declared": 9,
+          "cities": [
+            {
+              "id": "lev-13-1",
+              "label": "Hebron",
+              "ref": "JOS 21:13",
+              "refuge": "JOS 20:7",
+              "pin": {
+                "key": "Hebron@Gen.13.18-Neh",
+                "at": [
+                  35.0941,
+                  31.5358
+                ],
+                "mixed": false,
+                "evidence": "secondary",
+                "ref": "JOS 21:13"
+              }
+            },
+            {
+              "id": "lev-13-2",
+              "label": "Lobna",
+              "ref": "JOS 21:13",
+              "refuge": null,
+              "pin": {
+                "key": "Libnah@Jos.10.29-Jer",
+                "at": [
+                  34.8467,
+                  31.5649
+                ],
+                "mixed": false,
+                "evidence": "secondary",
+                "ref": "JOS 21:13"
+              }
+            },
+            {
+              "id": "lev-14-1",
+              "label": "Jether",
+              "ref": "JOS 21:14",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-14-2",
+              "label": "Estemo",
+              "ref": "JOS 21:14",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-15-1",
+              "label": "Holon",
+              "ref": "JOS 21:15",
+              "refuge": null,
+              "pin": {
+                "key": "Holon@Jos.15.51-1Ch",
+                "at": [
+                  34.95,
+                  31.5833
+                ],
+                "mixed": false,
+                "evidence": "secondary",
+                "ref": "JOS 21:15"
+              }
+            },
+            {
+              "id": "lev-15-2",
+              "label": "Dabir",
+              "ref": "JOS 21:15",
+              "refuge": null,
+              "pin": {
+                "key": "Debir@Jos.10.38-1Ch",
+                "at": [
+                  34.9667,
+                  31.4167
+                ],
+                "mixed": false,
+                "evidence": "secondary",
+                "ref": "JOS 21:15"
+              }
+            },
+            {
+              "id": "lev-16-1",
+              "label": "Ain",
+              "ref": "JOS 21:16",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-16-2",
+              "label": "Jeta",
+              "ref": "JOS 21:16",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-16-3",
+              "label": "Bethsames",
+              "ref": "JOS 21:16",
+              "refuge": null,
+              "pin": {
+                "key": "Beth-shemesh@Jos.15.10-2Ch",
+                "at": [
+                  34.9766,
+                  31.7527
+                ],
+                "mixed": false,
+                "evidence": "secondary",
+                "ref": "JOS 21:16"
+              }
+            }
+          ]
+        },
+        {
+          "id": "aaron-benjamin",
+          "hosts": [
+            "benjamin"
+          ],
+          "declared": 4,
+          "cities": [
+            {
+              "id": "lev-17-1",
+              "label": "Gabaon",
+              "ref": "JOS 21:17",
+              "refuge": null,
+              "pin": {
+                "key": "Gibeon@Jos.9.3-Ezk",
+                "at": [
+                  35.1849,
+                  31.8468
+                ],
+                "mixed": true,
+                "evidence": "secondary",
+                "ref": "JOS 21:17"
+              }
+            },
+            {
+              "id": "lev-17-2",
+              "label": "Gabae",
+              "ref": "JOS 21:17",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-18-1",
+              "label": "Anathoth",
+              "ref": "JOS 21:18",
+              "refuge": null,
+              "pin": {
+                "key": "Anathoth@Jos.21.18-Jer",
+                "at": [
+                  35.2635,
+                  31.8129
+                ],
+                "mixed": false,
+                "evidence": "secondary",
+                "ref": "JOS 21:18"
+              }
+            },
+            {
+              "id": "lev-18-2",
+              "label": "Almon",
+              "ref": "JOS 21:18",
+              "refuge": null,
+              "pin": {
+                "key": "Alemeth@Jos.21.18-1Ch",
+                "at": [
+                  35.2876,
+                  31.8284
+                ],
+                "mixed": false,
+                "evidence": "secondary",
+                "ref": "JOS 21:18"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caath-rest",
+      "refs": [
+        "JOS 21:5",
+        "JOS 21:26"
+      ],
+      "declared": 10,
+      "groups": [
+        {
+          "id": "caath-rest-ephraim",
+          "hosts": [
+            "ephraim"
+          ],
+          "declared": 4,
+          "cities": [
+            {
+              "id": "lev-21-1",
+              "label": "Sichem",
+              "ref": "JOS 21:21",
+              "refuge": "JOS 20:7",
+              "pin": {
+                "key": "Shechem@Gen.12.6-Act",
+                "at": [
+                  35.2818,
+                  32.2137
+                ],
+                "mixed": true,
+                "evidence": "secondary",
+                "ref": "JOS 21:21"
+              }
+            },
+            {
+              "id": "lev-21-2",
+              "label": "Cater",
+              "ref": "JOS 21:21",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-22-1",
+              "label": "Cibsaim",
+              "ref": "JOS 21:22",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-22-2",
+              "label": "Beth-horon",
+              "ref": "JOS 21:22",
+              "refuge": null,
+              "pin": null
+            }
+          ]
+        },
+        {
+          "id": "caath-rest-dan",
+          "hosts": [
+            "dan"
+          ],
+          "declared": 4,
+          "cities": [
+            {
+              "id": "lev-23-1",
+              "label": "Eltheco",
+              "ref": "JOS 21:23",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-23-2",
+              "label": "Gabathon",
+              "ref": "JOS 21:23",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-24-1",
+              "label": "Aialon",
+              "ref": "JOS 21:24",
+              "refuge": null,
+              "pin": {
+                "key": "Aijalon@Jos.10.12-2Ch",
+                "at": [
+                  35.0254,
+                  31.8412
+                ],
+                "mixed": false,
+                "evidence": "secondary",
+                "ref": "JOS 21:24"
+              }
+            },
+            {
+              "id": "lev-24-2",
+              "label": "Gethremmon",
+              "ref": "JOS 21:24",
+              "refuge": null,
+              "pin": null
+            }
+          ]
+        },
+        {
+          "id": "caath-rest-manasses-w",
+          "hosts": [
+            "manasses-w"
+          ],
+          "declared": 2,
+          "cities": [
+            {
+              "id": "lev-25-1",
+              "label": "Thanac",
+              "ref": "JOS 21:25",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-25-2",
+              "label": "Gethremmon",
+              "ref": "JOS 21:25",
+              "refuge": null,
+              "pin": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gerson",
+      "refs": [
+        "JOS 21:6",
+        "JOS 21:33"
+      ],
+      "declared": 13,
+      "groups": [
+        {
+          "id": "gerson-manasses-e",
+          "hosts": [
+            "manasses-e"
+          ],
+          "declared": 2,
+          "cities": [
+            {
+              "id": "lev-27-1",
+              "label": "Gaulon",
+              "ref": "JOS 21:27",
+              "refuge": "JOS 20:8",
+              "pin": null
+            },
+            {
+              "id": "lev-27-2",
+              "label": "Bosra",
+              "ref": "JOS 21:27",
+              "refuge": null,
+              "pin": null
+            }
+          ]
+        },
+        {
+          "id": "gerson-issachar",
+          "hosts": [
+            "issachar"
+          ],
+          "declared": 4,
+          "cities": [
+            {
+              "id": "lev-28-1",
+              "label": "Cesion",
+              "ref": "JOS 21:28",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-28-2",
+              "label": "Dabereth",
+              "ref": "JOS 21:28",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-29-1",
+              "label": "Jaramoth",
+              "ref": "JOS 21:29",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-29-2",
+              "label": "Engannim",
+              "ref": "JOS 21:29",
+              "refuge": null,
+              "pin": null
+            }
+          ]
+        },
+        {
+          "id": "gerson-aser",
+          "hosts": [
+            "aser"
+          ],
+          "declared": 4,
+          "cities": [
+            {
+              "id": "lev-30-1",
+              "label": "Masal",
+              "ref": "JOS 21:30",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-30-2",
+              "label": "Abdon",
+              "ref": "JOS 21:30",
+              "refuge": null,
+              "pin": {
+                "key": "Abdon@Jos.19.28-1Ch",
+                "at": [
+                  35.1462,
+                  33.0478
+                ],
+                "mixed": false,
+                "evidence": "secondary",
+                "ref": "JOS 21:30"
+              }
+            },
+            {
+              "id": "lev-31-1",
+              "label": "Helcath",
+              "ref": "JOS 21:31",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-31-2",
+              "label": "Rohob",
+              "ref": "JOS 21:31",
+              "refuge": null,
+              "pin": {
+                "key": "Rehob@Jos.19.30-1Ch",
+                "at": [
+                  35.212,
+                  32.9554
+                ],
+                "mixed": false,
+                "evidence": "secondary",
+                "ref": "JOS 21:31"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gerson-nephtali",
+          "hosts": [
+            "nephtali"
+          ],
+          "declared": 3,
+          "cities": [
+            {
+              "id": "lev-32-1",
+              "label": "Cedes",
+              "ref": "JOS 21:32",
+              "refuge": "JOS 20:7",
+              "pin": {
+                "key": "Kedesh@Jos.12.22-1Ch",
+                "at": [
+                  35.5336,
+                  33.113
+                ],
+                "mixed": false,
+                "evidence": "secondary",
+                "ref": "JOS 21:32"
+              }
+            },
+            {
+              "id": "lev-32-2",
+              "label": "Hammoth Dor",
+              "ref": "JOS 21:32",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-32-3",
+              "label": "Carthan",
+              "ref": "JOS 21:32",
+              "refuge": null,
+              "pin": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "merari",
+      "refs": [
+        "JOS 21:7",
+        "JOS 21:38"
+      ],
+      "declared": 12,
+      "groups": [
+        {
+          "id": "merari-zabulon",
+          "hosts": [
+            "zabulon"
+          ],
+          "declared": 4,
+          "cities": [
+            {
+              "id": "lev-34-1",
+              "label": "Jecnam",
+              "ref": "JOS 21:34",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-34-2",
+              "label": "Cartha",
+              "ref": "JOS 21:34",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-35-1",
+              "label": "Damna",
+              "ref": "JOS 21:35",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-35-2",
+              "label": "Naalol",
+              "ref": "JOS 21:35",
+              "refuge": null,
+              "pin": null
+            }
+          ]
+        },
+        {
+          "id": "merari-ruben",
+          "hosts": [
+            "ruben"
+          ],
+          "declared": 4,
+          "cities": [
+            {
+              "id": "lev-36-1",
+              "label": "Bosor",
+              "ref": "JOS 21:36",
+              "refuge": "JOS 20:8",
+              "pin": null
+            },
+            {
+              "id": "lev-36-2",
+              "label": "Miser",
+              "ref": "JOS 21:36",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-36-3",
+              "label": "Jaser",
+              "ref": "JOS 21:36",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-36-4",
+              "label": "Jethson",
+              "ref": "JOS 21:36",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-36-5",
+              "label": "Mephaath",
+              "ref": "JOS 21:36",
+              "refuge": null,
+              "pin": null
+            }
+          ]
+        },
+        {
+          "id": "merari-gad",
+          "hosts": [
+            "gad"
+          ],
+          "declared": 4,
+          "cities": [
+            {
+              "id": "lev-37-1",
+              "label": "Ramoth",
+              "ref": "JOS 21:37",
+              "refuge": "JOS 20:8",
+              "pin": {
+                "key": "Ramoth@Gen.31.47-Hos",
+                "at": [
+                  36.0056,
+                  32.5653
+                ],
+                "mixed": false,
+                "evidence": "secondary",
+                "ref": "JOS 20:8"
+              }
+            },
+            {
+              "id": "lev-37-2",
+              "label": "Manaim",
+              "ref": "JOS 21:37",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-37-3",
+              "label": "Hesebon",
+              "ref": "JOS 21:37",
+              "refuge": null,
+              "pin": null
+            },
+            {
+              "id": "lev-37-4",
+              "label": "Jaser",
+              "ref": "JOS 21:37",
+              "refuge": null,
+              "pin": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "refugeStages": [
+    {
+      "id": "unintentional",
+      "ref": "JOS 20:3"
+    },
+    {
+      "id": "gate-hearing",
+      "ref": "JOS 20:4"
+    },
+    {
+      "id": "protection",
+      "ref": "JOS 20:5"
+    },
+    {
+      "id": "judgment-and-high-priest-death-before-return",
+      "ref": "JOS 20:6"
+    },
+    {
+      "id": "strangers-included",
+      "ref": "JOS 20:9"
+    }
+  ],
+  "cycles": [
+    {
+      "id": "chusan",
+      "kind": "service",
+      "years": 8,
+      "ref": "JDG 3:8",
+      "focus": "Mesopotamia / Syria",
+      "focusRef": "JDG 3:10"
+    },
+    {
+      "id": "othoniel",
+      "kind": "rest",
+      "years": 40,
+      "ref": "JDG 3:11",
+      "focus": "Israel",
+      "focusRef": "JDG 3:9"
+    },
+    {
+      "id": "eglon",
+      "kind": "service",
+      "years": 18,
+      "ref": "JDG 3:14",
+      "focus": "Moab / city of palm trees",
+      "focusRef": "JDG 3:13"
+    },
+    {
+      "id": "aod",
+      "kind": "rest",
+      "years": 80,
+      "ref": "JDG 3:30",
+      "focus": "Mount Ephraim",
+      "focusRef": "JDG 3:27"
+    },
+    {
+      "id": "samgar",
+      "kind": "defence",
+      "years": null,
+      "ref": "JDG 3:31",
+      "focus": "Philistine encounter",
+      "focusRef": "JDG 5:6"
+    },
+    {
+      "id": "jaban",
+      "kind": "oppression",
+      "years": 20,
+      "ref": "JDG 4:3",
+      "focus": "Asor / Haroseth",
+      "focusRef": "JDG 4:2"
+    },
+    {
+      "id": "debbora-barac",
+      "kind": "rest",
+      "years": 40,
+      "ref": "JDG 5:32",
+      "focus": "Nephtali / Zabulon",
+      "focusRef": "JDG 4:6"
+    },
+    {
+      "id": "madian",
+      "kind": "oppression",
+      "years": 7,
+      "ref": "JDG 6:1",
+      "focus": "Jezrael",
+      "focusRef": "JDG 6:33"
+    },
+    {
+      "id": "gedeon",
+      "kind": "rest",
+      "years": 40,
+      "ref": "JDG 8:28",
+      "focus": "Ephra",
+      "focusRef": "JDG 6:11"
+    },
+    {
+      "id": "abimelech",
+      "kind": "reign",
+      "years": 3,
+      "ref": "JDG 9:22",
+      "focus": "Sichem",
+      "focusRef": "JDG 9:6"
+    },
+    {
+      "id": "thola",
+      "kind": "judge",
+      "years": 23,
+      "ref": "JDG 10:2",
+      "focus": "Samir of mount Ephraim",
+      "focusRef": "JDG 10:1"
+    },
+    {
+      "id": "jair",
+      "kind": "judge",
+      "years": 22,
+      "ref": "JDG 10:3",
+      "focus": "Galaad",
+      "focusRef": "JDG 10:4"
+    },
+    {
+      "id": "ammon",
+      "kind": "oppression",
+      "years": 18,
+      "ref": "JDG 10:8",
+      "focus": "Galaad / incursions west",
+      "focusRef": "JDG 10:9"
+    },
+    {
+      "id": "jephte",
+      "kind": "judge",
+      "years": 6,
+      "ref": "JDG 12:7",
+      "focus": "Galaad / Manasses",
+      "focusRef": "JDG 11:29"
+    },
+    {
+      "id": "abesan",
+      "kind": "judge",
+      "years": 7,
+      "ref": "JDG 12:9",
+      "focus": "Bethlehem unspecified",
+      "focusRef": "JDG 12:8"
+    },
+    {
+      "id": "ahialon",
+      "kind": "judge",
+      "years": 10,
+      "ref": "JDG 12:11",
+      "focus": "Zabulon",
+      "focusRef": "JDG 12:12"
+    },
+    {
+      "id": "abdon",
+      "kind": "judge",
+      "years": 8,
+      "ref": "JDG 12:14",
+      "focus": "Pharathon / Ephraim",
+      "focusRef": "JDG 12:15"
+    },
+    {
+      "id": "philistines",
+      "kind": "oppression",
+      "years": 40,
+      "ref": "JDG 13:1",
+      "focus": "Dan / Saraa",
+      "focusRef": "JDG 13:2"
+    },
+    {
+      "id": "samson",
+      "kind": "judge",
+      "years": 20,
+      "ref": "JDG 15:20",
+      "focus": "Dan / Saraa–Esthaol",
+      "focusRef": "JDG 13:25"
+    }
+  ],
+  "synchronisms": [
+    {
+      "id": "restart",
+      "evidence": "primary",
+      "refs": [
+        "JDG 1:1",
+        "JDG 2:6",
+        "JDG 2:8"
+      ],
+      "reading": "After an opening following Josue’s death, Josue sends the people away and his death is recounted."
+    },
+    {
+      "id": "song",
+      "evidence": "primary",
+      "refs": [
+        "JDG 3:31",
+        "JDG 4:1",
+        "JDG 4:4",
+        "JDG 4:5",
+        "JDG 5:1",
+        "JDG 5:6",
+        "JDG 5:7"
+      ],
+      "reading": "Samgar follows Aod. The song pairs Samgar’s and Jahel’s days. Debbora already judges under oppression. Leave her tenure unmeasured."
+    },
+    {
+      "id": "theatres",
+      "evidence": "primary",
+      "refs": [
+        "JDG 5:14",
+        "JDG 5:15",
+        "JDG 5:16",
+        "JDG 5:17",
+        "JDG 5:18"
+      ],
+      "reading": "Contrast Zabulon and Nephtali with divided Ruben, Galaad beyond the Jordan, Dan at ships and Aser by the coast."
+    },
+    {
+      "id": "successions",
+      "evidence": "primary",
+      "refs": [
+        "JDG 10:1",
+        "JDG 10:3",
+        "JDG 12:8",
+        "JDG 12:11",
+        "JDG 12:13"
+      ],
+      "reading": "Order Abimelech → Thola → Jair and Jephte → Abesan → Ahialon → Abdon. Gaps are unmeasured."
+    },
+    {
+      "id": "dual-front",
+      "evidence": "primary",
+      "refs": [
+        "JDG 10:7",
+        "JDG 10:8",
+        "JDG 10:9",
+        "JDG 10:17"
+      ],
+      "reading": "Philistines and Ammon are named together. The eighteen-year notice singles out those beyond the Jordan, followed by Ammon moving west."
+    },
+    {
+      "id": "samson",
+      "evidence": "primary",
+      "refs": [
+        "JDG 13:1",
+        "JDG 13:5",
+        "JDG 13:24",
+        "JDG 14:4",
+        "JDG 15:11",
+        "JDG 15:20",
+        "JDG 16:31"
+      ],
+      "reading": "Samson begins deliverance under Philistine rule. The narrator places twenty judging years in their days and reports twenty again at burial."
+    },
+    {
+      "id": "speech",
+      "evidence": "primary",
+      "refs": [
+        "JDG 11:12",
+        "JDG 11:13",
+        "JDG 11:14",
+        "JDG 11:26"
+      ],
+      "reading": "Jephte cites three hundred years in a territorial exchange. A retrospective claim gets no additional bar."
+    },
+    {
+      "id": "coda",
+      "evidence": "primary",
+      "refs": [
+        "JDG 17:6",
+        "JDG 18:30",
+        "JDG 20:27",
+        "JDG 20:28"
+      ],
+      "reading": "Show the kingless setting and Jonathan and Phinees notices without assigning an interval after Samson."
+    },
+    {
+      "id": "serial-test",
+      "evidence": "inferred",
+      "refs": [
+        "JOS 5:6",
+        "2SA 5:4",
+        "1KI 6:1"
+      ],
+      "reading": "On whole-year arithmetic, even 40 wilderness years plus 410 plus David’s 40 make 490 before other intervals. The temple’s 480th year supplies a further stress test, with its own counting assumptions."
+    }
+  ],
+  "scenarios": {
+    "evidence": "inferred",
+    "unit": "year offsets [start,end), relative to an arbitrary beginning of the Philistine forty. Neither layout dates an event.",
+    "serialized": 410,
+    "repeatedSamson": 430,
+    "underSinglePhilistinePeriod": 390,
+    "elapsedYears": null,
+    "layouts": [
+      {
+        "id": "late-start",
+        "philistines": [
+          0,
+          40
+        ],
+        "samson": [
+          20,
+          40
+        ],
+        "ammon": [
+          -49,
+          -31
+        ],
+        "jephte": [
+          -31,
+          -25
+        ],
+        "abesan": [
+          -25,
+          -18
+        ],
+        "ahialon": [
+          -18,
+          -8
+        ],
+        "abdon": [
+          -8,
+          0
+        ]
+      },
+      {
+        "id": "paired-start",
+        "philistines": [
+          0,
+          40
+        ],
+        "samson": [
+          20,
+          40
+        ],
+        "ammon": [
+          0,
+          18
+        ],
+        "jephte": [
+          18,
+          24
+        ],
+        "abesan": [
+          24,
+          31
+        ],
+        "ahialon": [
+          31,
+          41
+        ],
+        "abdon": [
+          41,
+          49
+        ]
+      }
+    ]
+  },
+  "ruth": {
+    "frame": "RUT 1:1",
+    "judge": null,
+    "stops": [
+      {
+        "id": "departure",
+        "refs": [
+          "RUT 1:1",
+          "RUT 1:2"
+        ],
+        "place": "Bethlehem Juda",
+        "actors": [
+          "Elimelech",
+          "Noemi",
+          "Mahalon",
+          "Chelion"
+        ],
+        "note": "Famine",
+        "pin": {
+          "key": "Bethlehem@Gen.35.16-Jhn",
+          "at": [
+            35.2103,
+            31.7054
+          ],
+          "mixed": false,
+          "evidence": "secondary",
+          "ref": "RUT 1:1"
+        }
+      },
+      {
+        "id": "arrival",
+        "refs": [
+          "RUT 1:2",
+          "RUT 1:3"
+        ],
+        "place": "Moab",
+        "actors": [
+          "Elimelech",
+          "Noemi",
+          "Mahalon",
+          "Chelion"
+        ],
+        "note": "Death of Elimelech",
+        "pin": {
+          "key": "Moab@Gen.19.37b-Zep",
+          "at": [
+            35.7828,
+            31.4968
+          ],
+          "mixed": false,
+          "evidence": "secondary",
+          "ref": "RUT 1:2"
+        }
+      },
+      {
+        "id": "sojourn",
+        "refs": [
+          "RUT 1:4",
+          "RUT 1:5"
+        ],
+        "place": "Moab",
+        "actors": [
+          "Noemi",
+          "Mahalon",
+          "Chelion",
+          "Orpha",
+          "Ruth"
+        ],
+        "note": "Marriages, ten years and death of both sons",
+        "pin": {
+          "key": "Moab@Gen.19.37b-Zep",
+          "at": [
+            35.7828,
+            31.4968
+          ],
+          "mixed": false,
+          "evidence": "secondary",
+          "ref": "RUT 1:4"
+        }
+      },
+      {
+        "id": "road",
+        "refs": [
+          "RUT 1:6",
+          "RUT 1:7"
+        ],
+        "place": "Unnamed road to Juda",
+        "actors": [
+          "Noemi",
+          "Orpha",
+          "Ruth"
+        ],
+        "note": "The three women set out",
+        "pin": null
+      },
+      {
+        "id": "branch",
+        "refs": [
+          "RUT 1:14",
+          "RUT 1:15",
+          "RUT 1:16"
+        ],
+        "place": "Unnamed parting",
+        "actors": [
+          "Orpha"
+        ],
+        "note": "Orpha turns back to her people",
+        "pin": null
+      },
+      {
+        "id": "return",
+        "refs": [
+          "RUT 1:19",
+          "RUT 1:22"
+        ],
+        "place": "Bethlehem",
+        "actors": [
+          "Noemi",
+          "Ruth"
+        ],
+        "note": "Barley harvest begins",
+        "pin": {
+          "key": "Bethlehem@Gen.35.16-Jhn",
+          "at": [
+            35.2103,
+            31.7054
+          ],
+          "mixed": false,
+          "evidence": "secondary",
+          "ref": "RUT 1:19"
+        }
+      },
+      {
+        "id": "field",
+        "refs": [
+          "RUT 2:3",
+          "RUT 2:4"
+        ],
+        "place": "Field of Booz",
+        "actors": [
+          "Ruth",
+          "Booz"
+        ],
+        "note": "Gleaning and arrival of the owner",
+        "pin": null
+      },
+      {
+        "id": "evening",
+        "refs": [
+          "RUT 2:17",
+          "RUT 2:18"
+        ],
+        "place": "City",
+        "actors": [
+          "Ruth",
+          "Noemi"
+        ],
+        "note": "Barley and food brought home",
+        "pin": null
+      },
+      {
+        "id": "season",
+        "refs": [
+          "RUT 2:23"
+        ],
+        "place": "Harvest work",
+        "actors": [
+          "Ruth"
+        ],
+        "note": "Gleaning through barley and wheat storage",
+        "pin": null
+      },
+      {
+        "id": "floor",
+        "refs": [
+          "RUT 3:2",
+          "RUT 3:6",
+          "RUT 3:7"
+        ],
+        "place": "Barnfloor",
+        "actors": [
+          "Ruth",
+          "Booz"
+        ],
+        "note": "Night by the sheaves",
+        "pin": null
+      },
+      {
+        "id": "home",
+        "refs": [
+          "RUT 3:14",
+          "RUT 3:15",
+          "RUT 3:16"
+        ],
+        "place": "City",
+        "actors": [
+          "Ruth",
+          "Noemi"
+        ],
+        "note": "Return with six measures",
+        "pin": null
+      },
+      {
+        "id": "gate",
+        "refs": [
+          "RUT 4:1",
+          "RUT 4:2",
+          "RUT 4:3",
+          "RUT 4:10"
+        ],
+        "place": "Gate",
+        "actors": [
+          "Booz"
+        ],
+        "note": "Kinsman and elders hear the land and marriage matter",
+        "pin": null
+      },
+      {
+        "id": "child",
+        "refs": [
+          "RUT 4:13",
+          "RUT 4:16",
+          "RUT 4:17",
+          "RUT 4:22"
+        ],
+        "place": "Household",
+        "actors": [
+          "Ruth",
+          "Booz",
+          "Noemi",
+          "Obed"
+        ],
+        "note": "Obed leads to Isai and David",
+        "pin": null
+      }
+    ],
+    "edges": [
+      "departure arrival",
+      "arrival sojourn",
+      "sojourn road",
+      "road branch",
+      "road return",
+      "return field",
+      "field evening",
+      "evening season",
+      "season floor",
+      "floor home",
+      "home gate",
+      "gate child"
+    ]
+  },
+  "lineByRef": {
+    "DEU 4:43": 5043,
+    "JOS 5:6": 5937,
+    "JOS 13:1": 6153,
+    "JOS 13:7": 6159,
+    "JOS 13:8": 6160,
+    "JOS 13:13": 6165,
+    "JOS 13:15": 6167,
+    "JOS 13:16": 6168,
+    "JOS 13:17": 6169,
+    "JOS 13:18": 6170,
+    "JOS 13:19": 6171,
+    "JOS 13:20": 6172,
+    "JOS 13:23": 6175,
+    "JOS 13:24": 6176,
+    "JOS 13:25": 6177,
+    "JOS 13:26": 6178,
+    "JOS 13:27": 6179,
+    "JOS 13:28": 6180,
+    "JOS 13:29": 6181,
+    "JOS 13:30": 6182,
+    "JOS 13:31": 6183,
+    "JOS 13:32": 6184,
+    "JOS 14:3": 6188,
+    "JOS 14:4": 6189,
+    "JOS 14:13": 6198,
+    "JOS 15:1": 6201,
+    "JOS 15:2": 6202,
+    "JOS 15:3": 6203,
+    "JOS 15:4": 6204,
+    "JOS 15:5": 6205,
+    "JOS 15:6": 6206,
+    "JOS 15:7": 6207,
+    "JOS 15:8": 6208,
+    "JOS 15:9": 6209,
+    "JOS 15:10": 6210,
+    "JOS 15:11": 6211,
+    "JOS 15:13": 6213,
+    "JOS 15:28": 6228,
+    "JOS 15:47": 6247,
+    "JOS 15:63": 6263,
+    "JOS 16:1": 6264,
+    "JOS 16:2": 6265,
+    "JOS 16:3": 6266,
+    "JOS 16:4": 6267,
+    "JOS 16:5": 6268,
+    "JOS 16:6": 6269,
+    "JOS 16:7": 6270,
+    "JOS 16:8": 6271,
+    "JOS 16:9": 6272,
+    "JOS 16:10": 6273,
+    "JOS 17:1": 6274,
+    "JOS 17:3": 6276,
+    "JOS 17:4": 6277,
+    "JOS 17:5": 6278,
+    "JOS 17:6": 6279,
+    "JOS 17:7": 6280,
+    "JOS 17:8": 6281,
+    "JOS 17:9": 6282,
+    "JOS 17:10": 6283,
+    "JOS 17:11": 6284,
+    "JOS 17:12": 6285,
+    "JOS 17:13": 6286,
+    "JOS 17:18": 6291,
+    "JOS 18:1": 6292,
+    "JOS 18:2": 6293,
+    "JOS 18:4": 6295,
+    "JOS 18:5": 6296,
+    "JOS 18:7": 6298,
+    "JOS 18:9": 6300,
+    "JOS 18:10": 6301,
+    "JOS 18:11": 6302,
+    "JOS 18:12": 6303,
+    "JOS 18:13": 6304,
+    "JOS 18:14": 6305,
+    "JOS 18:15": 6306,
+    "JOS 18:16": 6307,
+    "JOS 18:17": 6308,
+    "JOS 18:18": 6309,
+    "JOS 18:19": 6310,
+    "JOS 18:28": 6319,
+    "JOS 19:1": 6320,
+    "JOS 19:2": 6321,
+    "JOS 19:3": 6322,
+    "JOS 19:4": 6323,
+    "JOS 19:5": 6324,
+    "JOS 19:6": 6325,
+    "JOS 19:7": 6326,
+    "JOS 19:8": 6327,
+    "JOS 19:9": 6328,
+    "JOS 19:10": 6329,
+    "JOS 19:11": 6330,
+    "JOS 19:12": 6331,
+    "JOS 19:13": 6332,
+    "JOS 19:14": 6333,
+    "JOS 19:16": 6335,
+    "JOS 19:17": 6336,
+    "JOS 19:18": 6337,
+    "JOS 19:19": 6338,
+    "JOS 19:20": 6339,
+    "JOS 19:21": 6340,
+    "JOS 19:22": 6341,
+    "JOS 19:23": 6342,
+    "JOS 19:24": 6343,
+    "JOS 19:25": 6344,
+    "JOS 19:26": 6345,
+    "JOS 19:27": 6346,
+    "JOS 19:28": 6347,
+    "JOS 19:29": 6348,
+    "JOS 19:30": 6349,
+    "JOS 19:31": 6350,
+    "JOS 19:32": 6351,
+    "JOS 19:33": 6352,
+    "JOS 19:34": 6353,
+    "JOS 19:39": 6358,
+    "JOS 19:40": 6359,
+    "JOS 19:41": 6360,
+    "JOS 19:42": 6361,
+    "JOS 19:43": 6362,
+    "JOS 19:44": 6363,
+    "JOS 19:45": 6364,
+    "JOS 19:46": 6365,
+    "JOS 19:47": 6366,
+    "JOS 19:48": 6367,
+    "JOS 19:50": 6369,
+    "JOS 19:51": 6370,
+    "JOS 20:3": 6373,
+    "JOS 20:4": 6374,
+    "JOS 20:5": 6375,
+    "JOS 20:6": 6376,
+    "JOS 20:7": 6377,
+    "JOS 20:8": 6378,
+    "JOS 20:9": 6379,
+    "JOS 21:4": 6383,
+    "JOS 21:5": 6384,
+    "JOS 21:6": 6385,
+    "JOS 21:7": 6386,
+    "JOS 21:9": 6388,
+    "JOS 21:10": 6389,
+    "JOS 21:11": 6390,
+    "JOS 21:12": 6391,
+    "JOS 21:13": 6392,
+    "JOS 21:14": 6393,
+    "JOS 21:15": 6394,
+    "JOS 21:16": 6395,
+    "JOS 21:17": 6396,
+    "JOS 21:18": 6397,
+    "JOS 21:19": 6398,
+    "JOS 21:21": 6400,
+    "JOS 21:22": 6401,
+    "JOS 21:23": 6402,
+    "JOS 21:24": 6403,
+    "JOS 21:25": 6404,
+    "JOS 21:26": 6405,
+    "JOS 21:27": 6406,
+    "JOS 21:28": 6407,
+    "JOS 21:29": 6408,
+    "JOS 21:30": 6409,
+    "JOS 21:31": 6410,
+    "JOS 21:32": 6411,
+    "JOS 21:33": 6412,
+    "JOS 21:34": 6413,
+    "JOS 21:35": 6414,
+    "JOS 21:36": 6415,
+    "JOS 21:37": 6416,
+    "JOS 21:38": 6417,
+    "JOS 21:39": 6418,
+    "JOS 21:41": 6420,
+    "JOS 21:42": 6421,
+    "JOS 21:43": 6422,
+    "JDG 1:1": 6506,
+    "JDG 1:8": 6513,
+    "JDG 1:21": 6526,
+    "JDG 2:6": 6547,
+    "JDG 2:8": 6549,
+    "JDG 3:8": 6572,
+    "JDG 3:9": 6573,
+    "JDG 3:10": 6574,
+    "JDG 3:11": 6575,
+    "JDG 3:13": 6577,
+    "JDG 3:14": 6578,
+    "JDG 3:27": 6591,
+    "JDG 3:30": 6594,
+    "JDG 3:31": 6595,
+    "JDG 4:1": 6596,
+    "JDG 4:2": 6597,
+    "JDG 4:3": 6598,
+    "JDG 4:4": 6599,
+    "JDG 4:5": 6600,
+    "JDG 4:6": 6601,
+    "JDG 5:1": 6620,
+    "JDG 5:6": 6625,
+    "JDG 5:7": 6626,
+    "JDG 5:14": 6633,
+    "JDG 5:15": 6634,
+    "JDG 5:16": 6635,
+    "JDG 5:17": 6636,
+    "JDG 5:18": 6637,
+    "JDG 5:32": 6651,
+    "JDG 6:1": 6652,
+    "JDG 6:11": 6662,
+    "JDG 6:33": 6684,
+    "JDG 8:28": 6744,
+    "JDG 9:6": 6757,
+    "JDG 9:22": 6773,
+    "JDG 10:1": 6809,
+    "JDG 10:2": 6810,
+    "JDG 10:3": 6811,
+    "JDG 10:4": 6812,
+    "JDG 10:7": 6815,
+    "JDG 10:8": 6816,
+    "JDG 10:9": 6817,
+    "JDG 10:17": 6825,
+    "JDG 11:12": 6838,
+    "JDG 11:13": 6839,
+    "JDG 11:14": 6840,
+    "JDG 11:26": 6852,
+    "JDG 11:29": 6855,
+    "JDG 12:7": 6873,
+    "JDG 12:8": 6874,
+    "JDG 12:9": 6875,
+    "JDG 12:11": 6877,
+    "JDG 12:12": 6878,
+    "JDG 12:13": 6879,
+    "JDG 12:14": 6880,
+    "JDG 12:15": 6881,
+    "JDG 13:1": 6882,
+    "JDG 13:2": 6883,
+    "JDG 13:5": 6886,
+    "JDG 13:24": 6905,
+    "JDG 13:25": 6906,
+    "JDG 14:4": 6910,
+    "JDG 15:11": 6937,
+    "JDG 15:20": 6946,
+    "JDG 16:31": 6977,
+    "JDG 17:6": 6983,
+    "JDG 18:1": 6991,
+    "JDG 18:27": 7017,
+    "JDG 18:29": 7019,
+    "JDG 18:30": 7020,
+    "JDG 20:27": 7078,
+    "JDG 20:28": 7079,
+    "RUT 1:1": 7124,
+    "RUT 1:2": 7125,
+    "RUT 1:3": 7126,
+    "RUT 1:4": 7127,
+    "RUT 1:5": 7128,
+    "RUT 1:6": 7129,
+    "RUT 1:7": 7130,
+    "RUT 1:14": 7137,
+    "RUT 1:15": 7138,
+    "RUT 1:16": 7139,
+    "RUT 1:19": 7142,
+    "RUT 1:22": 7145,
+    "RUT 2:3": 7148,
+    "RUT 2:4": 7149,
+    "RUT 2:17": 7162,
+    "RUT 2:18": 7163,
+    "RUT 2:23": 7168,
+    "RUT 3:2": 7170,
+    "RUT 3:6": 7174,
+    "RUT 3:7": 7175,
+    "RUT 3:14": 7182,
+    "RUT 3:15": 7183,
+    "RUT 3:16": 7184,
+    "RUT 4:1": 7187,
+    "RUT 4:2": 7188,
+    "RUT 4:3": 7189,
+    "RUT 4:10": 7196,
+    "RUT 4:13": 7199,
+    "RUT 4:16": 7202,
+    "RUT 4:17": 7203,
+    "RUT 4:22": 7208,
+    "2SA 5:4": 8133,
+    "1KI 6:1": 8894,
+    "1CH 6:78": 10530,
+    "1CH 6:79": 10531
+  },
+  "selfCheck": "import copy, hashlib, json, re\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Assertions required')\nd=json.loads(Path('research/bible-v2/conquest-judges.json').read_text())\nraw=Path('data/bible/dra.txt').read_bytes()\nassert hashlib.sha256(raw).hexdigest()==d['source']['sha256']=='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0'\nlines=raw.decode().splitlines()\nents={x['key']:x for x in json.loads(Path('data/bible/index.json').read_text())['entities']}\ndef check(z):\n    loc=z['lineByRef']\n    for r,n in loc.items():\n        assert lines[n-1].startswith(r+' '),'line'\n    def verse(r): return lines[loc[r]-1]\n    for k in ('relations','synchronisms','shares','refugeStages','cycles','ruth'):\n        assert set(re.findall(r'(?:JOS|JDG|RUT|1KI|2SA|DEU|1CH) [0-9]+:[0-9]+',json.dumps(z[k])))<=loc.keys(),'reference'\n    shares={s['id'] for s in z['shares']}\n    assert len(shares)==13 and [s['id'] for s in z['shares'] if s['bank']=='east']==['ruben','gad','manasses-e'],'shares'\n    assert [s['siloLot'] for s in z['shares']]==[None]*6+list(range(1,8)),'order'\n    tracks=z['boundaryTracks']\n    assert {s for t in tracks for s in t['shares']}==shares,'coverage'\n    marks=[m for t in tracks for m in t['mentions']]\n    assert len(tracks)==30 and len({m['id'] for m in marks})==len(marks)==265,'marks'\n    lots=z['leviteLots']\n    groups=[g for l in lots for g in l['groups']]\n    cities=[c for g in groups for c in g['cities']]\n    assert [l['declared'] for l in lots]==[13,10,13,12] and 'forty-eight' in verse('JOS 21:39'),'totals'\n    assert all(sum(g['declared'] for g in l['groups'])==l['declared'] for l in lots),'subtotal'\n    assert {h for g in groups for h in g['hosts']}==shares,'hosts'\n    assert [(g['id'],g['declared'],len(g['cities'])) for g in groups if g['declared']!=len(g['cities'])]==[('merari-ruben',4,5)],'Ruben'\n    assert len({c['id'] for c in cities})==len(cities)==49,'occurrences'\n    assert [c['label'] for c in cities if c['ref']=='JOS 21:36']==['Bosor','Miser','Jaser','Jethson','Mephaath'],'names'\n    assert [c['label'] for c in cities if c['refuge']]==['Hebron','Sichem','Gaulon','Cedes','Bosor','Ramoth'],'refuges'\n    for c in cities:\n        if c['refuge']: assert c['label'] in verse(c['refuge']) and 'refuge' in verse(c['ref']),'refuge pair'\n    for m in marks+cities:\n        assert m['label'] in verse(m['ref']),'spelling'\n    for m in marks+cities+z['ruth']['stops']:\n        p=m['pin']\n        if p:\n            e=ents[p['key']]\n            assert e['place'] and p['at']==e['at'] and p['mixed']==e.get('mixed',False) and loc[p['ref']]-1 in e['refs'] and p['evidence']=='secondary','pin'\n    y={x['id']:x['years'] for x in z['cycles']}\n    years={3:'three',6:'six',7:'seven',8:'eight',10:'ten',18:'eighteen',20:'twenty',22:'two and twenty',23:'three and twenty',40:'forty',80:'eighty'}\n    assert len(y)==len(z['cycles'])==19 and y['samgar'] is None,'tenures'\n    for x in z['cycles']:\n        if x['years']: assert years[x['years']]+' years' in verse(x['ref']),'numeral'\n    s=z['scenarios']\n    total=sum(a for a in y.values() if a)\n    assert s['serialized']==total==410 and s['repeatedSamson']==total+y['samson']==430 and s['underSinglePhilistinePeriod']==total-y['samson']==390,'sums'\n    assert s['elapsedYears'] is None and 'in the days of the Philistines' in verse('JDG 15:20') and 'twenty years' in verse('JDG 16:31'),'datable'\n    assert len(s['layouts'])==2 and [l['ammon'][0] for l in s['layouts']]==[-49,0],'layouts'\n    for l in s['layouts']:\n        chain='ammon jephte abesan ahialon abdon'.split()\n        for k in chain+['samson','philistines']: assert l[k][1]-l[k][0]==y[k],'width'\n        for a,b in zip(chain,chain[1:]): assert l[a][1]<=l[b][0],'succession'\n        assert l['philistines'][0]<=l['samson'][0]<l['samson'][1]<=l['philistines'][1],'overlap'\n    route=z['ruth']\n    stops={x['id']:x for x in route['stops']}\n    assert len(stops)==13 and route['judge'] is None and 'one of the judges' in verse(route['frame']),'frame'\n    assert all(a in stops and b in stops for a,b in map(str.split,route['edges'])) and len(route['edges'])==12,'itinerary'\n    assert 'road branch' in route['edges'] and 'road return' in route['edges'] and stops['return']['actors']==['Noemi','Ruth'] and stops['branch']['actors']==['Orpha'],'parting'\n    assert stops['departure']['pin']['key']==stops['return']['pin']['key']=='Bethlehem@Gen.35.16-Jhn' and not stops['road']['pin'],'Bethlehem'\ncheck(d)\nfor label,mutate in [\n    ('line',lambda z:z['lineByRef'].update({'JOS 21:36':1})),\n    ('order',lambda z:z['shares'][-1].update(siloLot=6)),\n    ('spelling',lambda z:z['boundaryTracks'][0]['mentions'][0].update(label='Jerusalem')),\n    ('Ruben',lambda z:z['leviteLots'][-1]['groups'][1]['cities'].pop()),\n    ('refuges',lambda z:z['leviteLots'][0]['groups'][0]['cities'][0].update(refuge=None)),\n    ('pin',lambda z:z['ruth']['stops'][0]['pin'].update(at=[0,0])),\n    ('overlap',lambda z:z['scenarios']['layouts'][0].update(samson=[40,60])),\n    ('datable',lambda z:z['scenarios'].update(elapsedYears=410)),\n    ('parting',lambda z:z['ruth']['stops'][5]['actors'].append('Orpha'))]:\n    z=copy.deepcopy(d)\n    mutate(z)\n    try: check(z)\n    except AssertionError as exc: assert str(exc)==label,(label,str(exc))\n    else: raise AssertionError('accepted '+label)\nprint('conquest-judges: 13 shares, 265 mentions, 49 city names, 6 refuges, 2 layouts, 13 Ruth stops, 9 rejections')\n"
+}

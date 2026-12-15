@@ -1,0 +1,3447 @@
+{
+  "id": "exile-maccabees",
+  "baseline": "c4562dced876b97cfa2183e0d76da9deca4d531b",
+  "wave": 22,
+  "title": "Who passes the gate? Exile, return and the two books of Machabees",
+  "summary": "Trace the errand to Rages, Judith’s return, the audiences at Susan and the dedication of Jerusalem. Compare parallel campaigns and distinguish succession in command from priesthood and royal claims.",
+  "confidence": "Primary for readings of the bundled 1899 text. Routes follow narration. Plans are schematic and disputed events retain separate witnesses.",
+  "targets": [
+    "atlas/bible",
+    "testimony-forks",
+    "plan-section",
+    "itinerary-ledger"
+  ],
+  "source": {
+    "edition": "Douay-Rheims 1899, bundled transcription",
+    "path": "data/bible/dra.txt",
+    "sha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0",
+    "url": "https://github.com/spincyc/mythograph/blob/c4562dced876b97cfa2183e0d76da9deca4d531b/data/bible/dra.txt",
+    "locator": "refs are inclusive verse spans. Append #L{firstLine}-L{lastLine} from witnesses to url. Lines start at 1."
+  },
+  "evidence": {
+    "primary": "Claim as reported in the cited passage, including speech, letters and dreams.",
+    "secondary": "No secondary reconstructions used.",
+    "inferred": "Drawing, candidate link or inferred identity. No surveyed positions.",
+    "disputed": "Conflicting readings or unresolved correspondence. Keep all alternatives visible."
+  },
+  "media": [
+    {
+      "id": "captivity",
+      "actor": "elder and household",
+      "place": "Ninive",
+      "action": "Arrival in captivity",
+      "evidence": "primary",
+      "refs": [
+        "TOB 1:11"
+      ]
+    },
+    {
+      "id": "loan",
+      "actor": "elder",
+      "place": "Rages",
+      "action": "Ten talents to Gabelus against a note",
+      "evidence": "primary",
+      "refs": [
+        "TOB 1:16-17",
+        "TOB 4:21"
+      ]
+    },
+    {
+      "id": "sara",
+      "actor": "Sara",
+      "place": "Rages",
+      "action": "Reproach at home",
+      "evidence": "primary",
+      "refs": [
+        "TOB 3:7"
+      ]
+    },
+    {
+      "id": "ecbatana",
+      "actor": "guide",
+      "place": "mount of Ecbatana",
+      "action": "Description of the location of Rages",
+      "evidence": "primary",
+      "refs": [
+        "TOB 5:8"
+      ]
+    },
+    {
+      "id": "first-night",
+      "actor": "younger and guide",
+      "place": "Tigris",
+      "action": "First lodging on the journey",
+      "evidence": "primary",
+      "refs": [
+        "TOB 5:20-22",
+        "TOB 6:1"
+      ]
+    },
+    {
+      "id": "provision",
+      "actor": "younger and guide",
+      "place": "Rages",
+      "action": "Fish salted for the journey to Rages",
+      "evidence": "primary",
+      "refs": [
+        "TOB 6:6"
+      ]
+    },
+    {
+      "id": "lodging",
+      "actor": "younger and guide",
+      "place": "Raguel’s house",
+      "action": "Raguel asks Tobias to stay two weeks",
+      "evidence": "primary",
+      "refs": [
+        "TOB 6:10-11",
+        "TOB 7:1",
+        "TOB 8:23"
+      ]
+    },
+    {
+      "id": "collection",
+      "actor": "Raphael and four servants",
+      "place": "Rages",
+      "action": "Collect the loan and invite Gabelus",
+      "evidence": "primary",
+      "refs": [
+        "TOB 9:3-6"
+      ]
+    },
+    {
+      "id": "guest",
+      "actor": "Gabelus",
+      "place": "Raguel’s house",
+      "action": "Tobias at table",
+      "evidence": "primary",
+      "refs": [
+        "TOB 9:7-8"
+      ]
+    },
+    {
+      "id": "return",
+      "actor": "younger and household",
+      "place": "Charan",
+      "action": "Midway to Ninive on day eleven",
+      "evidence": "primary",
+      "refs": [
+        "TOB 10:10",
+        "TOB 11:1"
+      ]
+    },
+    {
+      "id": "advance",
+      "actor": "younger and Raphael",
+      "place": "parents’ home",
+      "action": "Advance party and reunion",
+      "evidence": "primary",
+      "refs": [
+        "TOB 11:3-6",
+        "TOB 11:10-11"
+      ]
+    },
+    {
+      "id": "late",
+      "actor": "Sara and household",
+      "place": "parents’ home",
+      "action": "Arrival after seven days",
+      "evidence": "primary",
+      "refs": [
+        "TOB 11:18"
+      ]
+    },
+    {
+      "id": "resettle",
+      "actor": "younger and household",
+      "place": "parents-in-law",
+      "action": "Leave Ninive after his mother’s death",
+      "evidence": "primary",
+      "refs": [
+        "TOB 14:14-15"
+      ]
+    }
+  ],
+  "mediaReading": {
+    "evidence": "inferred",
+    "tracks": [
+      [
+        "captivity",
+        "loan"
+      ],
+      [
+        "first-night",
+        "lodging",
+        "return",
+        "advance"
+      ],
+      [
+        "collection",
+        "guest"
+      ],
+      [
+        "return",
+        "late"
+      ],
+      [
+        "resettle"
+      ]
+    ],
+    "annotations": [
+      "sara",
+      "ecbatana",
+      "provision"
+    ],
+    "joinHouseToTown": null,
+    "rule": "Keep Sara’s reported city and the separate collection journey in view. No independent Ecbatana stop or modern identification for Charan."
+  },
+  "judith": [
+    {
+      "id": "mandate",
+      "actor": "Nabuchodonosor",
+      "place": "Ninive",
+      "action": "Western mandate to Holofernes from the Assyrian king",
+      "evidence": "primary",
+      "refs": [
+        "JDT 1:5",
+        "JDT 2:4-5"
+      ]
+    },
+    {
+      "id": "ange",
+      "actor": "Holofernes",
+      "place": "Ange and Melothus",
+      "action": "From the Assyrian frontier",
+      "evidence": "primary",
+      "refs": [
+        "JDT 2:12-13"
+      ]
+    },
+    {
+      "id": "river",
+      "actor": "Holofernes",
+      "place": "Euphrates",
+      "action": "Passage into Mesopotamia and description of extent",
+      "evidence": "primary",
+      "refs": [
+        "JDT 2:14-15"
+      ]
+    },
+    {
+      "id": "harvest",
+      "actor": "Holofernes",
+      "place": "Damascus plains",
+      "action": "Harvest season",
+      "evidence": "primary",
+      "refs": [
+        "JDT 2:17"
+      ]
+    },
+    {
+      "id": "pause",
+      "actor": "Holofernes",
+      "place": "Gabaa",
+      "action": "Thirty-day halt",
+      "evidence": "primary",
+      "refs": [
+        "JDT 3:14-15"
+      ]
+    },
+    {
+      "id": "pass",
+      "actor": "Eliachim",
+      "place": "Esdrelon near Dothain",
+      "action": "Concern for the approaches to Jerusalem",
+      "evidence": "primary",
+      "refs": [
+        "JDT 4:3-5"
+      ]
+    },
+    {
+      "id": "achior",
+      "actor": "Achior",
+      "place": "Bethulia",
+      "action": "Carried in by the inhabitants",
+      "evidence": "primary",
+      "refs": [
+        "JDT 6:7-10"
+      ]
+    },
+    {
+      "id": "hill",
+      "actor": "Holofernes",
+      "place": "Behlma to Chelmon",
+      "action": "Hillside facing Dothain",
+      "evidence": "primary",
+      "refs": [
+        "JDT 7:1-3"
+      ]
+    },
+    {
+      "id": "south",
+      "actor": "inhabitants",
+      "place": "south aqueduct",
+      "action": "Loss of supply outside town",
+      "evidence": "primary",
+      "refs": [
+        "JDT 7:6"
+      ]
+    },
+    {
+      "id": "reserves",
+      "actor": "inhabitants",
+      "place": "springs and cisterns",
+      "action": "Reserves exhausted after twenty days of watch",
+      "evidence": "primary",
+      "refs": [
+        "JDT 7:7",
+        "JDT 7:10-11"
+      ]
+    },
+    {
+      "id": "wait",
+      "actor": "Ozias",
+      "place": "Bethulia",
+      "action": "Proposes five days of waiting",
+      "evidence": "primary",
+      "refs": [
+        "JDT 7:23-25"
+      ]
+    },
+    {
+      "id": "out",
+      "actor": "Judith and maid",
+      "place": "city gate",
+      "action": "Downhill at daybreak",
+      "evidence": "primary",
+      "refs": [
+        "JDT 10:6",
+        "JDT 10:10-11"
+      ]
+    },
+    {
+      "id": "audience",
+      "actor": "Judith",
+      "place": "tent of Holofernes",
+      "action": "First presentation",
+      "evidence": "primary",
+      "refs": [
+        "JDT 10:16"
+      ]
+    },
+    {
+      "id": "prayer",
+      "actor": "Judith",
+      "place": "valley of Bethulia",
+      "action": "Permission for three days and nighttime washing at a fountain",
+      "evidence": "primary",
+      "refs": [
+        "JDT 12:4-7"
+      ]
+    },
+    {
+      "id": "valley",
+      "actor": "Judith and maid",
+      "place": "camp and valley",
+      "action": "Return carrying the head of Holofernes",
+      "evidence": "primary",
+      "refs": [
+        "JDT 13:10-12"
+      ]
+    },
+    {
+      "id": "in",
+      "actor": "Judith and maid",
+      "place": "city gate",
+      "action": "Call from a distance and reception",
+      "evidence": "primary",
+      "refs": [
+        "JDT 13:12-16"
+      ]
+    },
+    {
+      "id": "visit",
+      "actor": "Joachim",
+      "place": "Bethulia",
+      "action": "Arrival from Jerusalem",
+      "evidence": "primary",
+      "refs": [
+        "JDT 15:9"
+      ]
+    },
+    {
+      "id": "thanks",
+      "actor": "people",
+      "place": "Jerusalem",
+      "action": "Worship after victory",
+      "evidence": "primary",
+      "refs": [
+        "JDT 16:22"
+      ]
+    },
+    {
+      "id": "home",
+      "actor": "Judith",
+      "place": "Bethulia",
+      "action": "Home and eventual burial",
+      "evidence": "primary",
+      "refs": [
+        "JDT 16:25",
+        "JDT 16:28"
+      ]
+    }
+  ],
+  "susan": {
+    "layout": {
+      "evidence": "inferred",
+      "units": "Schematic grid, x right and y down. Draw only listed relations. Disconnected groups have no asserted adjacency.",
+      "xy": {
+        "street": [
+          0,
+          3
+        ],
+        "gate": [
+          2,
+          3
+        ],
+        "court": [
+          4,
+          3
+        ],
+        "door": [
+          6,
+          3
+        ],
+        "throne": [
+          8,
+          3
+        ],
+        "doors": [
+          6,
+          2
+        ],
+        "women": [
+          0,
+          0
+        ],
+        "chamber": [
+          2,
+          0
+        ],
+        "second": [
+          4,
+          0
+        ],
+        "gardenCourt": [
+          6,
+          0
+        ],
+        "palace": [
+          8,
+          0
+        ],
+        "banquet": [
+          1,
+          6
+        ],
+        "trees": [
+          4,
+          6
+        ],
+        "amanHouse": [
+          6,
+          6
+        ],
+        "cityGates": [
+          8,
+          6
+        ],
+        "presence": [
+          8,
+          5
+        ]
+      }
+    },
+    "relations": [
+      {
+        "id": "royal",
+        "start": "gardenCourt",
+        "end": "gardenCourt",
+        "relation": "Public feast and pavement",
+        "evidence": "primary",
+        "refs": [
+          "EST 1:2",
+          "EST 1:5-6"
+        ]
+      },
+      {
+        "id": "vasthi",
+        "start": "palace",
+        "end": "palace",
+        "relation": "Women’s feast",
+        "evidence": "primary",
+        "refs": [
+          "EST 1:9"
+        ]
+      },
+      {
+        "id": "egeus",
+        "start": "women",
+        "end": "women",
+        "relation": "Custody and Mardochai’s walk outside",
+        "evidence": "primary",
+        "refs": [
+          "EST 2:3",
+          "EST 2:8",
+          "EST 2:11"
+        ]
+      },
+      {
+        "id": "evening",
+        "start": "women",
+        "end": "chamber",
+        "relation": "Entry to king’s chamber",
+        "evidence": "primary",
+        "refs": [
+          "EST 2:13"
+        ]
+      },
+      {
+        "id": "morning",
+        "start": "chamber",
+        "end": "second",
+        "relation": "Return barred without recall",
+        "evidence": "primary",
+        "refs": [
+          "EST 2:14"
+        ]
+      },
+      {
+        "id": "porters",
+        "start": "gate",
+        "end": "gate",
+        "relation": "Mardochai and first entry",
+        "evidence": "primary",
+        "refs": [
+          "EST 2:19-21"
+        ]
+      },
+      {
+        "id": "sackcloth",
+        "start": "street",
+        "end": "gate",
+        "relation": "Blocked at gate",
+        "evidence": "primary",
+        "refs": [
+          "EST 4:1-2",
+          "EST 4:6"
+        ]
+      },
+      {
+        "id": "risk",
+        "start": "court",
+        "end": "court",
+        "relation": "Uncalled entry carries death unless spared",
+        "evidence": "primary",
+        "refs": [
+          "EST 4:11"
+        ]
+      },
+      {
+        "id": "sight",
+        "start": "court",
+        "end": "door",
+        "relation": "Inner court faces hall",
+        "evidence": "primary",
+        "refs": [
+          "EST 5:1"
+        ]
+      },
+      {
+        "id": "axis",
+        "start": "door",
+        "end": "throne",
+        "relation": "King sits opposite door",
+        "evidence": "primary",
+        "refs": [
+          "EST 5:1"
+        ]
+      },
+      {
+        "id": "mercy",
+        "start": "court",
+        "end": "throne",
+        "relation": "King extends sceptre and Esther kisses its top",
+        "evidence": "primary",
+        "refs": [
+          "EST 5:2"
+        ]
+      },
+      {
+        "id": "aman",
+        "start": "court",
+        "end": "court",
+        "relation": "Aman waits until admitted",
+        "evidence": "primary",
+        "refs": [
+          "EST 6:4-5"
+        ]
+      },
+      {
+        "id": "honour",
+        "start": "street",
+        "end": "gate",
+        "relation": "Mardochai returns after procession",
+        "evidence": "primary",
+        "refs": [
+          "EST 6:10-12"
+        ]
+      },
+      {
+        "id": "exit",
+        "start": "banquet",
+        "end": "trees",
+        "relation": "King leaves banquet",
+        "evidence": "primary",
+        "refs": [
+          "EST 7:7"
+        ]
+      },
+      {
+        "id": "reentry",
+        "start": "trees",
+        "end": "banquet",
+        "relation": "King returns",
+        "evidence": "primary",
+        "refs": [
+          "EST 7:8"
+        ]
+      },
+      {
+        "id": "gibbet",
+        "start": "amanHouse",
+        "end": "amanHouse",
+        "relation": "Fifty cubits reported",
+        "evidence": "primary",
+        "refs": [
+          "EST 7:9"
+        ]
+      },
+      {
+        "id": "again",
+        "start": "presence",
+        "end": "presence",
+        "relation": "Another sign of clemency before the king",
+        "evidence": "primary",
+        "refs": [
+          "EST 8:4"
+        ]
+      },
+      {
+        "id": "faint",
+        "start": "doors",
+        "end": "throne",
+        "relation": "Through successive doors with two maids. King leaves throne and lays sceptre on Esther’s neck",
+        "evidence": "primary",
+        "refs": [
+          "EST 15:4-11",
+          "EST 15:14-15"
+        ]
+      },
+      {
+        "id": "edict",
+        "start": "cityGates",
+        "end": "cityGates",
+        "relation": "Royal account places gibbets before the city gates",
+        "evidence": "primary",
+        "refs": [
+          "EST 16:18"
+        ]
+      }
+    ],
+    "additions": [
+      {
+        "id": "interpret",
+        "subject": "Dream explained",
+        "evidence": "primary",
+        "refs": [
+          "EST 10:4-13"
+        ],
+        "comparison": {
+          "evidence": "inferred",
+          "refs": [
+            "EST 11:2-12"
+          ]
+        }
+      },
+      {
+        "id": "letter",
+        "subject": "Transmission of Phurim epistle",
+        "evidence": "primary",
+        "refs": [
+          "EST 11:1"
+        ],
+        "comparison": {
+          "evidence": "inferred",
+          "refs": [
+            "EST 9:28"
+          ]
+        }
+      },
+      {
+        "id": "dream",
+        "subject": "Mardochai in Susan",
+        "evidence": "primary",
+        "refs": [
+          "EST 11:2-12"
+        ],
+        "comparison": {
+          "evidence": "inferred",
+          "refs": [
+            "EST 10:4-13"
+          ]
+        }
+      },
+      {
+        "id": "plot",
+        "subject": "Court conspiracy",
+        "evidence": "primary",
+        "refs": [
+          "EST 12:1-6"
+        ],
+        "comparison": {
+          "evidence": "inferred",
+          "refs": [
+            "EST 2:21-23"
+          ]
+        }
+      },
+      {
+        "id": "first",
+        "subject": "Letter against the Jews",
+        "evidence": "primary",
+        "refs": [
+          "EST 13:1-7"
+        ],
+        "comparison": {
+          "evidence": "inferred",
+          "refs": [
+            "EST 3:13"
+          ]
+        }
+      },
+      {
+        "id": "prayer",
+        "subject": "Mardochai and Israel",
+        "evidence": "primary",
+        "refs": [
+          "EST 13:8-18"
+        ],
+        "comparison": {
+          "evidence": "inferred",
+          "refs": [
+            "EST 4:1-3"
+          ]
+        }
+      },
+      {
+        "id": "queen",
+        "subject": "Esther’s prayer",
+        "evidence": "primary",
+        "refs": [
+          "EST 14:1-19"
+        ],
+        "comparison": {
+          "evidence": "inferred",
+          "refs": [
+            "EST 4:16"
+          ]
+        }
+      },
+      {
+        "id": "audience",
+        "subject": "Petition and throne scene",
+        "evidence": "primary",
+        "refs": [
+          "EST 15:1-19"
+        ],
+        "comparison": {
+          "evidence": "inferred",
+          "refs": [
+            "EST 5:1-2"
+          ]
+        }
+      },
+      {
+        "id": "second",
+        "subject": "Letter of reversal",
+        "evidence": "primary",
+        "refs": [
+          "EST 16:1-24"
+        ],
+        "comparison": {
+          "evidence": "inferred",
+          "refs": [
+            "EST 8:11-14"
+          ]
+        }
+      }
+    ]
+  },
+  "jerusalem": {
+    "approach": [
+      {
+        "id": "court",
+        "landmark": "castle of Susa",
+        "evidence": "primary",
+        "refs": [
+          "NEH 1:1"
+        ]
+      },
+      {
+        "id": "letters",
+        "landmark": "governors beyond river",
+        "evidence": "primary",
+        "refs": [
+          "NEH 2:5-9"
+        ]
+      },
+      {
+        "id": "arrival",
+        "landmark": "Jerusalem",
+        "evidence": "primary",
+        "refs": [
+          "NEH 2:11"
+        ]
+      },
+      {
+        "id": "exit",
+        "landmark": "valley gate past dragon fountain to dung gate",
+        "evidence": "primary",
+        "refs": [
+          "NEH 2:13"
+        ]
+      },
+      {
+        "id": "limit",
+        "landmark": "fountain gate and king’s aqueduct, mount cannot pass",
+        "evidence": "primary",
+        "refs": [
+          "NEH 2:14"
+        ]
+      },
+      {
+        "id": "return",
+        "landmark": "torrent then valley gate",
+        "evidence": "primary",
+        "refs": [
+          "NEH 2:15"
+        ]
+      }
+    ],
+    "workOrder": [
+      {
+        "id": "flock",
+        "parties": "Eliasib and priests",
+        "landmark": "flock gate",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:1"
+        ]
+      },
+      {
+        "id": "hundred",
+        "parties": "priests",
+        "landmark": "tower of a hundred cubits",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:1"
+        ]
+      },
+      {
+        "id": "hananeel",
+        "parties": "priests",
+        "landmark": "tower of Hananeel",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:1"
+        ]
+      },
+      {
+        "id": "jericho",
+        "parties": "men of Jericho and Zachur",
+        "landmark": "next stretch",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:2"
+        ]
+      },
+      {
+        "id": "fish",
+        "parties": "sons of Asnaa",
+        "landmark": "fish gate",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:3"
+        ]
+      },
+      {
+        "id": "thecuites",
+        "parties": "Marimuth to Thecuites",
+        "landmark": "next stretches",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:3-5"
+        ]
+      },
+      {
+        "id": "old",
+        "parties": "Joiada and Mosollam",
+        "landmark": "old gate",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:6"
+        ]
+      },
+      {
+        "id": "broadStreet",
+        "parties": "Meltias to Ananias",
+        "landmark": "wall of the broad street",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:7-8"
+        ]
+      },
+      {
+        "id": "raphaia",
+        "parties": "Raphaia to Hattus",
+        "landmark": "house frontage",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:9-10"
+        ]
+      },
+      {
+        "id": "furnaces",
+        "parties": "Melchias and Hasub",
+        "landmark": "tower of the furnaces",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:11"
+        ]
+      },
+      {
+        "id": "daughters",
+        "parties": "Sellum and daughters",
+        "landmark": "next stretch",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:12"
+        ]
+      },
+      {
+        "id": "valley",
+        "parties": "Hanun and inhabitants of Zanoe",
+        "landmark": "gate of the valley",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:13"
+        ]
+      },
+      {
+        "id": "dunghill",
+        "parties": "Melchias son of Rechab",
+        "landmark": "gate of the dunghill",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:14"
+        ]
+      },
+      {
+        "id": "fountain",
+        "parties": "Sellum son of Cholhoza",
+        "landmark": "gate of the fountain",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:15"
+        ]
+      },
+      {
+        "id": "steps",
+        "parties": "Sellum son of Cholhoza",
+        "landmark": "Siloe to steps of city of David",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:15"
+        ]
+      },
+      {
+        "id": "tomb",
+        "parties": "Nehemias son of Azboc",
+        "landmark": "sepulchre of David to house of the mighty",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:16"
+        ]
+      },
+      {
+        "id": "ascent",
+        "parties": "Levites to Aser",
+        "landmark": "ascent of strong corner",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:17-19"
+        ]
+      },
+      {
+        "id": "eliasib",
+        "parties": "Baruch and Merimuth",
+        "landmark": "house of Eliasib",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:20-21"
+        ]
+      },
+      {
+        "id": "bend",
+        "parties": "priests to Bennui",
+        "landmark": "house of Azarias to corner",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:22-24"
+        ]
+      },
+      {
+        "id": "tower",
+        "parties": "Phalel then Phadaia",
+        "landmark": "projecting tower and court of prison",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:25"
+        ]
+      },
+      {
+        "id": "water",
+        "parties": "Nathinites in Ophel",
+        "landmark": "opposite water gate toward east",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:26"
+        ]
+      },
+      {
+        "id": "templeWall",
+        "parties": "Thecuites",
+        "landmark": "wall of the temple",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:27"
+        ]
+      },
+      {
+        "id": "horse",
+        "parties": "priests",
+        "landmark": "upward from horse gate",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:28"
+        ]
+      },
+      {
+        "id": "east",
+        "parties": "Sadoc and Semaia",
+        "landmark": "east gate named by keeper",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:29"
+        ]
+      },
+      {
+        "id": "judgment",
+        "parties": "Hanania to Melcias",
+        "landmark": "opposite judgment gate",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:30"
+        ]
+      },
+      {
+        "id": "dock",
+        "parties": "goldsmiths and merchants",
+        "landmark": "chamber of the corner of the dock gate",
+        "evidence": "primary",
+        "refs": [
+          "NEH 3:31"
+        ]
+      }
+    ],
+    "measure": {
+      "evidence": "primary",
+      "start": "valley",
+      "end": "dunghill",
+      "cubits": 1000,
+      "refs": [
+        "NEH 3:13"
+      ]
+    },
+    "completion": {
+      "evidence": "primary",
+      "days": 52,
+      "month": "Elul",
+      "day": 25,
+      "refs": [
+        "NEH 6:15"
+      ]
+    },
+    "dedication": [
+      {
+        "choir": "right",
+        "id": "dunghill",
+        "landmark": "dunghill gate",
+        "evidence": "primary",
+        "refs": [
+          "NEH 12:31"
+        ]
+      },
+      {
+        "choir": "right",
+        "id": "fountain",
+        "landmark": "fountain gate",
+        "evidence": "primary",
+        "refs": [
+          "NEH 12:35"
+        ]
+      },
+      {
+        "choir": "right",
+        "id": "steps",
+        "landmark": "stairs of the city of David",
+        "evidence": "primary",
+        "refs": [
+          "NEH 12:36"
+        ]
+      },
+      {
+        "choir": "right",
+        "id": "water",
+        "landmark": "water gate",
+        "evidence": "primary",
+        "refs": [
+          "NEH 12:36"
+        ]
+      },
+      {
+        "choir": "opposite",
+        "id": "furnaces",
+        "landmark": "tower of the furnaces",
+        "evidence": "primary",
+        "refs": [
+          "NEH 12:37"
+        ]
+      },
+      {
+        "choir": "opposite",
+        "id": "broad",
+        "landmark": "broad wall",
+        "evidence": "primary",
+        "refs": [
+          "NEH 12:37"
+        ]
+      },
+      {
+        "choir": "opposite",
+        "id": "ephraim",
+        "landmark": "gate of Ephraim",
+        "evidence": "primary",
+        "refs": [
+          "NEH 12:38"
+        ]
+      },
+      {
+        "choir": "opposite",
+        "id": "old",
+        "landmark": "old gate",
+        "evidence": "primary",
+        "refs": [
+          "NEH 12:38"
+        ]
+      },
+      {
+        "choir": "opposite",
+        "id": "fish",
+        "landmark": "fish gate",
+        "evidence": "primary",
+        "refs": [
+          "NEH 12:38"
+        ]
+      },
+      {
+        "choir": "opposite",
+        "id": "hananeel",
+        "landmark": "tower of Hananeel",
+        "evidence": "primary",
+        "refs": [
+          "NEH 12:38"
+        ]
+      },
+      {
+        "choir": "opposite",
+        "id": "emath",
+        "landmark": "tower of Emath",
+        "evidence": "primary",
+        "refs": [
+          "NEH 12:38"
+        ]
+      },
+      {
+        "choir": "opposite",
+        "id": "flock",
+        "landmark": "flock gate",
+        "evidence": "primary",
+        "refs": [
+          "NEH 12:38"
+        ]
+      },
+      {
+        "choir": "opposite",
+        "id": "watch",
+        "landmark": "watch gate",
+        "evidence": "primary",
+        "refs": [
+          "NEH 12:38"
+        ]
+      },
+      {
+        "choir": "both",
+        "id": "house",
+        "landmark": "house of God",
+        "evidence": "primary",
+        "refs": [
+          "NEH 12:39"
+        ]
+      }
+    ],
+    "layout": {
+      "evidence": "inferred",
+      "rule": "Draw the ordered repairs as an open arc. Join each choir independently to house. Shared keys align matching landmarks. Keep unmatched stations in their own lane.",
+      "optionalLinks": [
+        [
+          "dock",
+          "flock"
+        ],
+        [
+          "hundred",
+          "emath"
+        ],
+        [
+          "broadStreet",
+          "broad"
+        ]
+      ],
+      "defaultLinks": []
+    }
+  },
+  "campaigns": [
+    {
+      "id": "plunder",
+      "actor": "Antiochus",
+      "place": "Egypt to Jerusalem",
+      "action": "Sanctuary plundered",
+      "evidence": "primary",
+      "refs": [
+        "1MA 1:21-23"
+      ]
+    },
+    {
+      "id": "mountain",
+      "actor": "Mathathias",
+      "place": "Modin to mountains",
+      "action": "Flight with sons",
+      "evidence": "primary",
+      "refs": [
+        "1MA 2:1",
+        "1MA 2:27-28"
+      ]
+    },
+    {
+      "id": "descent",
+      "actor": "Judas",
+      "place": "Bethoron",
+      "action": "Descent to plain",
+      "evidence": "primary",
+      "refs": [
+        "1MA 3:16",
+        "1MA 3:24"
+      ]
+    },
+    {
+      "id": "emmaus",
+      "actor": "Judas and opponents",
+      "place": "Maspha and Emmaus",
+      "action": "Separate assembly and royal camp",
+      "evidence": "primary",
+      "refs": [
+        "1MA 3:40",
+        "1MA 3:46",
+        "1MA 4:3"
+      ]
+    },
+    {
+      "id": "lysias",
+      "actor": "Lysias",
+      "place": "Bethoron",
+      "action": "Encampment",
+      "evidence": "primary",
+      "refs": [
+        "1MA 4:28-29"
+      ]
+    },
+    {
+      "id": "cleanse",
+      "actor": "Judas and army",
+      "place": "mount Sion",
+      "action": "New altar, Casleu 25 in year 148",
+      "evidence": "primary",
+      "refs": [
+        "1MA 4:37-38",
+        "1MA 4:52-53"
+      ]
+    },
+    {
+      "id": "south",
+      "actor": "Judas",
+      "place": "Idumea and Ammon",
+      "action": "Return to Judea after Gazer",
+      "evidence": "primary",
+      "refs": [
+        "1MA 5:3",
+        "1MA 5:6-8"
+      ]
+    },
+    {
+      "id": "north",
+      "actor": "Simon",
+      "place": "Galilee to Ptolemais gate",
+      "action": "Families brought to Judea",
+      "evidence": "primary",
+      "refs": [
+        "1MA 5:17",
+        "1MA 5:21-23",
+        "1MA 5:55"
+      ]
+    },
+    {
+      "id": "east",
+      "actor": "Judas and Jonathan",
+      "place": "Jordan to Bosor",
+      "action": "Three desert days, then Bosor and fortress, later Maspha and another mention of Bosor",
+      "evidence": "primary",
+      "refs": [
+        "1MA 5:24-29",
+        "1MA 5:35-36"
+      ]
+    },
+    {
+      "id": "torrent",
+      "actor": "Judas",
+      "place": "Raphon vicinity and Carnaim",
+      "action": "Crossing and fall of temple",
+      "evidence": "primary",
+      "refs": [
+        "1MA 5:37",
+        "1MA 5:42-44"
+      ]
+    },
+    {
+      "id": "convoy",
+      "actor": "Judas and families",
+      "place": "Ephron to Sion",
+      "action": "Return across Jordan opposite Bethsan",
+      "evidence": "primary",
+      "refs": [
+        "1MA 5:45-46",
+        "1MA 5:51-54"
+      ]
+    },
+    {
+      "id": "parallel",
+      "actor": "Joseph and Azarias",
+      "place": "Jamnia",
+      "action": "Contemporary reverse at Judean border",
+      "evidence": "primary",
+      "refs": [
+        "1MA 5:55-60"
+      ]
+    },
+    {
+      "id": "azotus",
+      "actor": "Judas",
+      "place": "Chebron via Samaria to Azotus",
+      "action": "Return to Juda",
+      "evidence": "primary",
+      "refs": [
+        "1MA 5:65-68"
+      ]
+    },
+    {
+      "id": "persia",
+      "actor": "Antiochus",
+      "place": "Elymais toward Babylonia",
+      "action": "Repulse then news in Persia and death",
+      "evidence": "primary",
+      "refs": [
+        "1MA 6:1-5",
+        "1MA 6:16"
+      ]
+    },
+    {
+      "id": "eupator",
+      "actor": "royal side",
+      "place": "Idumea to Bethsura",
+      "action": "Bethzacharam opposite royal camp, Jerusalem siege and return to Antioch",
+      "evidence": "primary",
+      "refs": [
+        "1MA 6:31-32",
+        "1MA 6:48-49",
+        "1MA 6:63"
+      ]
+    },
+    {
+      "id": "adarsa",
+      "actor": "Nicanor and Judas",
+      "place": "Capharsalama and Sion",
+      "action": "Later camps near Bethoron and at Adarsa, Nicanor dies on Adar 13",
+      "evidence": "primary",
+      "refs": [
+        "1MA 7:31-33",
+        "1MA 7:39-43"
+      ]
+    },
+    {
+      "id": "laisa",
+      "actor": "Bacchides and Judas",
+      "place": "Berea and Laisa",
+      "action": "Pursuit to mount Azotus, death of Judas and burial at Modin",
+      "evidence": "primary",
+      "refs": [
+        "1MA 9:2-5",
+        "1MA 9:15-19"
+      ]
+    },
+    {
+      "id": "asphar",
+      "actor": "Jonathan and Simon",
+      "place": "Thecua",
+      "action": "Refuge by lake Asphar",
+      "evidence": "primary",
+      "refs": [
+        "1MA 9:33"
+      ]
+    },
+    {
+      "id": "joppe",
+      "actor": "Jonathan",
+      "place": "Joppe to Azotus and Ascalon",
+      "action": "Return to Jerusalem",
+      "evidence": "primary",
+      "refs": [
+        "1MA 10:75-76",
+        "1MA 10:84-87"
+      ]
+    },
+    {
+      "id": "grant",
+      "actor": "royal letter",
+      "place": "Apherema, Lydda and Ramatha",
+      "action": "Transfer out of Samaria",
+      "evidence": "primary",
+      "refs": [
+        "1MA 11:32-34"
+      ]
+    },
+    {
+      "id": "damascus",
+      "actor": "Jonathan",
+      "place": "Ascalon via Gaza to Damascus",
+      "action": "Hostages sent separately to Jerusalem",
+      "evidence": "primary",
+      "refs": [
+        "1MA 11:60-62"
+      ]
+    },
+    {
+      "id": "garrison",
+      "actor": "Simon",
+      "place": "Bethsura",
+      "action": "Takes city while Jonathan goes against generals",
+      "evidence": "primary",
+      "refs": [
+        "1MA 11:63-66"
+      ]
+    },
+    {
+      "id": "captive",
+      "actor": "Jonathan",
+      "place": "Bethsan to Ptolemais",
+      "action": "Captivity, death near Bascama and burial at Modin",
+      "evidence": "primary",
+      "refs": [
+        "1MA 12:40-41",
+        "1MA 12:47-48",
+        "1MA 13:23-25"
+      ]
+    },
+    {
+      "id": "castle",
+      "actor": "Simon and people",
+      "place": "Gaza and Jerusalem",
+      "action": "Siege and subsequent castle entry in year 171",
+      "evidence": "primary",
+      "refs": [
+        "1MA 13:43",
+        "1MA 13:49-51"
+      ]
+    },
+    {
+      "id": "media",
+      "actor": "Demetrius",
+      "place": "Media",
+      "action": "Arsaces takes the king into custody",
+      "evidence": "primary",
+      "refs": [
+        "1MA 14:1-3"
+      ]
+    },
+    {
+      "id": "dora",
+      "actor": "Tryphon",
+      "place": "Dora to Orthosias",
+      "action": "Flight by sea",
+      "evidence": "primary",
+      "refs": [
+        "1MA 15:10-11",
+        "1MA 15:25",
+        "1MA 15:37"
+      ]
+    },
+    {
+      "id": "cedron",
+      "actor": "Simon’s sons",
+      "place": "Modin and Cedron",
+      "action": "John pursues to Cedron, flight to fields of Azotus",
+      "evidence": "primary",
+      "refs": [
+        "1MA 16:2-5",
+        "1MA 16:9-10"
+      ]
+    },
+    {
+      "id": "doch",
+      "actor": "Simon and sons",
+      "place": "Jericho and Doch",
+      "action": "Killings reported to John in Gazara",
+      "evidence": "primary",
+      "refs": [
+        "1MA 16:14-16",
+        "1MA 16:21"
+      ]
+    },
+    {
+      "id": "nanea",
+      "actor": "Antiochus in letter",
+      "place": "temple of Nanea in Persia",
+      "action": "Leader killed within",
+      "evidence": "primary",
+      "refs": [
+        "2MA 1:13-16"
+      ]
+    },
+    {
+      "id": "royal",
+      "actor": "Antiochus",
+      "place": "Joppe to Jerusalem",
+      "action": "Second Egyptian expedition and later return to Antioch",
+      "evidence": "primary",
+      "refs": [
+        "2MA 4:21",
+        "2MA 5:1",
+        "2MA 5:11",
+        "2MA 5:21"
+      ]
+    },
+    {
+      "id": "flight",
+      "actor": "Nicanor",
+      "place": "Antioch",
+      "action": "Return alone",
+      "evidence": "primary",
+      "refs": [
+        "2MA 8:34-35",
+        "2MA 9:3"
+      ]
+    },
+    {
+      "id": "persepolis",
+      "actor": "Antiochus",
+      "place": "Persepolis to near Ecbatana",
+      "action": "News received, later death in mountains",
+      "evidence": "primary",
+      "refs": [
+        "2MA 9:1-3",
+        "2MA 9:28-29"
+      ]
+    },
+    {
+      "id": "restore",
+      "actor": "Machabeus",
+      "place": "temple and city",
+      "action": "Sacrifice after two years, Casleu 25",
+      "evidence": "primary",
+      "refs": [
+        "2MA 10:1-5"
+      ]
+    },
+    {
+      "id": "gazara",
+      "actor": "Timotheus",
+      "place": "Gazara",
+      "action": "Killed after capture of fortress",
+      "evidence": "primary",
+      "refs": [
+        "2MA 10:32",
+        "2MA 10:37"
+      ]
+    },
+    {
+      "id": "bethsura",
+      "actor": "Lysias",
+      "place": "Bethsura",
+      "action": "Siege in narrow place, five furlongs from Jerusalem in this account",
+      "evidence": "primary",
+      "refs": [
+        "2MA 11:5"
+      ]
+    },
+    {
+      "id": "ports",
+      "actor": "Judas",
+      "place": "Joppe and Jamnia",
+      "action": "Harbour fires",
+      "evidence": "primary",
+      "refs": [
+        "2MA 12:3-9"
+      ]
+    },
+    {
+      "id": "characa",
+      "actor": "Machabeus",
+      "place": "Casphin to Characa",
+      "action": "Seven hundred and fifty furlongs",
+      "evidence": "primary",
+      "refs": [
+        "2MA 12:13",
+        "2MA 12:17"
+      ]
+    },
+    {
+      "id": "carnion",
+      "actor": "Judas",
+      "place": "Carnion to Ephron",
+      "action": "Timotheus released before march",
+      "evidence": "primary",
+      "refs": [
+        "2MA 12:21",
+        "2MA 12:24-27"
+      ]
+    },
+    {
+      "id": "weeks",
+      "actor": "Judas and company",
+      "place": "Scythopolis to Jerusalem",
+      "action": "Return before feast of weeks",
+      "evidence": "primary",
+      "refs": [
+        "2MA 12:29-31"
+      ]
+    },
+    {
+      "id": "sabbath",
+      "actor": "Judas",
+      "place": "Odollam",
+      "action": "After Pentecost, Gorgias escapes to Maresa separately",
+      "evidence": "primary",
+      "refs": [
+        "2MA 12:32",
+        "2MA 12:35",
+        "2MA 12:38"
+      ]
+    },
+    {
+      "id": "peace",
+      "actor": "Eupator and Lysias",
+      "place": "Modin and Bethsura",
+      "action": "Judas at Modin, settlement and report of revolt at Antioch, discontent in Ptolemais",
+      "evidence": "primary",
+      "refs": [
+        "2MA 13:1",
+        "2MA 13:14",
+        "2MA 13:19",
+        "2MA 13:22-26"
+      ]
+    },
+    {
+      "id": "landing",
+      "actor": "Demetrius",
+      "place": "Tripolis",
+      "action": "Arrival by sea",
+      "evidence": "primary",
+      "refs": [
+        "2MA 14:1-2"
+      ]
+    },
+    {
+      "id": "samaria",
+      "actor": "Nicanor and Judas",
+      "place": "Jerusalem and Samaria",
+      "action": "Friendship, royal order, death of Nicanor and return to Jerusalem. Adar 13 commemorated",
+      "evidence": "primary",
+      "refs": [
+        "2MA 14:22-27",
+        "2MA 15:1",
+        "2MA 15:28-31",
+        "2MA 15:37"
+      ]
+    }
+  ],
+  "succession": {
+    "nodes": {
+      "math": "Mathathias",
+      "john": "John Gaddis",
+      "simon": "Simon Thasi",
+      "judas": "Judas Machabeus",
+      "eleazar": "Eleazar Abaron",
+      "jon": "Jonathan Apphus",
+      "sonJohn": "John son of Simon",
+      "sonJudas": "Judas son of Simon",
+      "sonMath": "Mathathias son of Simon",
+      "sel": "Seleucus",
+      "old": "Antiochus father of the Illustrious",
+      "ill": "Antiochus the Illustrious",
+      "eup": "Antiochus Eupator",
+      "lys": "Lysias",
+      "phil": "Philip",
+      "dem": "Demetrius son of Seleucus",
+      "alex": "Alexander at Ptolemais",
+      "younger": "Demetrius son of Demetrius",
+      "ptol": "Ptolemee of Egypt",
+      "child": "Antiochus son of Alexander",
+      "try": "Tryphon",
+      "isles": "Antiochus writing from the isles",
+      "abobus": "Ptolemee son of Abobus"
+    },
+    "edges": [
+      {
+        "start": "math",
+        "relation": "father",
+        "end": "john",
+        "evidence": "primary",
+        "refs": [
+          "1MA 2:1-2"
+        ],
+        "id": "math.father.john"
+      },
+      {
+        "start": "math",
+        "relation": "father",
+        "end": "simon",
+        "evidence": "primary",
+        "refs": [
+          "1MA 2:1-3"
+        ],
+        "id": "math.father.simon"
+      },
+      {
+        "start": "math",
+        "relation": "father",
+        "end": "judas",
+        "evidence": "primary",
+        "refs": [
+          "1MA 2:1-4"
+        ],
+        "id": "math.father.judas"
+      },
+      {
+        "start": "math",
+        "relation": "father",
+        "end": "eleazar",
+        "evidence": "primary",
+        "refs": [
+          "1MA 2:1-5"
+        ],
+        "id": "math.father.eleazar"
+      },
+      {
+        "start": "math",
+        "relation": "father",
+        "end": "jon",
+        "evidence": "primary",
+        "refs": [
+          "1MA 2:1-5"
+        ],
+        "id": "math.father.jon"
+      },
+      {
+        "start": "math",
+        "relation": "recommends-counsel",
+        "end": "simon",
+        "evidence": "primary",
+        "refs": [
+          "1MA 2:65"
+        ],
+        "id": "math.recommends-counsel.simon"
+      },
+      {
+        "start": "math",
+        "relation": "command",
+        "end": "judas",
+        "evidence": "primary",
+        "refs": [
+          "1MA 2:66",
+          "1MA 3:1"
+        ],
+        "id": "math.command.judas"
+      },
+      {
+        "start": "judas",
+        "relation": "command",
+        "end": "jon",
+        "evidence": "primary",
+        "refs": [
+          "1MA 9:28-31"
+        ],
+        "id": "judas.command.jon"
+      },
+      {
+        "start": "jon",
+        "relation": "command",
+        "end": "simon",
+        "evidence": "primary",
+        "refs": [
+          "1MA 13:8"
+        ],
+        "id": "jon.command.simon"
+      },
+      {
+        "start": "simon",
+        "relation": "command",
+        "end": "sonJohn",
+        "evidence": "primary",
+        "refs": [
+          "1MA 13:54"
+        ],
+        "id": "simon.command.sonJohn"
+      },
+      {
+        "start": "jon",
+        "relation": "priesthood",
+        "end": "simon",
+        "evidence": "primary",
+        "refs": [
+          "1MA 14:17"
+        ],
+        "id": "jon.priesthood.simon"
+      },
+      {
+        "start": "simon",
+        "relation": "priesthood",
+        "end": "sonJohn",
+        "evidence": "primary",
+        "refs": [
+          "1MA 16:21-24"
+        ],
+        "id": "simon.priesthood.sonJohn"
+      },
+      {
+        "start": "simon",
+        "relation": "father",
+        "end": "sonJohn",
+        "evidence": "primary",
+        "refs": [
+          "1MA 13:54"
+        ],
+        "id": "simon.father.sonJohn"
+      },
+      {
+        "start": "simon",
+        "relation": "father",
+        "end": "sonMath",
+        "evidence": "primary",
+        "refs": [
+          "1MA 16:14"
+        ],
+        "id": "simon.father.sonMath"
+      },
+      {
+        "start": "simon",
+        "relation": "father",
+        "end": "sonJudas",
+        "evidence": "primary",
+        "refs": [
+          "1MA 16:14"
+        ],
+        "id": "simon.father.sonJudas"
+      },
+      {
+        "start": "abobus",
+        "relation": "kills",
+        "end": "simon",
+        "evidence": "primary",
+        "refs": [
+          "1MA 16:11-16"
+        ],
+        "id": "abobus.kills.simon"
+      },
+      {
+        "start": "old",
+        "relation": "father",
+        "end": "ill",
+        "evidence": "primary",
+        "refs": [
+          "1MA 1:11"
+        ],
+        "id": "old.father.ill"
+      },
+      {
+        "start": "sel",
+        "relation": "crown",
+        "end": "ill",
+        "evidence": "primary",
+        "refs": [
+          "2MA 4:7"
+        ],
+        "id": "sel.crown.ill"
+      },
+      {
+        "start": "ill",
+        "relation": "appoints-regent",
+        "end": "phil",
+        "evidence": "primary",
+        "refs": [
+          "1MA 6:14"
+        ],
+        "id": "ill.appoints-regent.phil"
+      },
+      {
+        "start": "ill",
+        "relation": "father",
+        "end": "eup",
+        "evidence": "primary",
+        "refs": [
+          "1MA 6:15"
+        ],
+        "id": "ill.father.eup"
+      },
+      {
+        "start": "ill",
+        "relation": "crown",
+        "end": "eup",
+        "evidence": "primary",
+        "refs": [
+          "1MA 6:16-17"
+        ],
+        "id": "ill.crown.eup"
+      },
+      {
+        "start": "lys",
+        "relation": "installs",
+        "end": "eup",
+        "evidence": "primary",
+        "refs": [
+          "1MA 6:17"
+        ],
+        "id": "lys.installs.eup"
+      },
+      {
+        "start": "eup",
+        "relation": "appoints",
+        "end": "lys",
+        "evidence": "primary",
+        "refs": [
+          "2MA 10:10-11"
+        ],
+        "id": "eup.appoints.lys"
+      },
+      {
+        "start": "sel",
+        "relation": "father",
+        "end": "dem",
+        "evidence": "primary",
+        "refs": [
+          "1MA 7:1"
+        ],
+        "id": "sel.father.dem"
+      },
+      {
+        "start": "eup",
+        "relation": "crown",
+        "end": "dem",
+        "evidence": "primary",
+        "refs": [
+          "1MA 7:1-4"
+        ],
+        "id": "eup.crown.dem"
+      },
+      {
+        "start": "ill",
+        "relation": "father",
+        "end": "alex",
+        "evidence": "primary",
+        "refs": [
+          "1MA 10:1"
+        ],
+        "id": "ill.father.alex"
+      },
+      {
+        "start": "alex",
+        "relation": "confers-priesthood",
+        "end": "jon",
+        "evidence": "primary",
+        "refs": [
+          "1MA 10:18-21"
+        ],
+        "id": "alex.confers-priesthood.jon"
+      },
+      {
+        "start": "dem",
+        "relation": "crown",
+        "end": "alex",
+        "evidence": "primary",
+        "refs": [
+          "1MA 10:49-53"
+        ],
+        "id": "dem.crown.alex"
+      },
+      {
+        "start": "dem",
+        "relation": "father",
+        "end": "younger",
+        "evidence": "primary",
+        "refs": [
+          "1MA 10:67"
+        ],
+        "id": "dem.father.younger"
+      },
+      {
+        "start": "ptol",
+        "relation": "backs",
+        "end": "younger",
+        "evidence": "primary",
+        "refs": [
+          "1MA 11:9-13"
+        ],
+        "id": "ptol.backs.younger"
+      },
+      {
+        "start": "alex",
+        "relation": "crown",
+        "end": "younger",
+        "evidence": "primary",
+        "refs": [
+          "1MA 11:13-19"
+        ],
+        "id": "alex.crown.younger"
+      },
+      {
+        "start": "younger",
+        "relation": "confirms-priesthood",
+        "end": "jon",
+        "evidence": "primary",
+        "refs": [
+          "1MA 11:27",
+          "1MA 11:30-32"
+        ],
+        "id": "younger.confirms-priesthood.jon"
+      },
+      {
+        "start": "alex",
+        "relation": "father",
+        "end": "child",
+        "evidence": "primary",
+        "refs": [
+          "1MA 11:39"
+        ],
+        "id": "alex.father.child"
+      },
+      {
+        "start": "child",
+        "relation": "contests",
+        "end": "younger",
+        "evidence": "primary",
+        "refs": [
+          "1MA 11:54-55"
+        ],
+        "id": "child.contests.younger"
+      },
+      {
+        "start": "child",
+        "relation": "confirms-priesthood",
+        "end": "jon",
+        "evidence": "primary",
+        "refs": [
+          "1MA 11:57"
+        ],
+        "id": "child.confirms-priesthood.jon"
+      },
+      {
+        "start": "child",
+        "relation": "appoints",
+        "end": "simon",
+        "evidence": "primary",
+        "refs": [
+          "1MA 11:57-59"
+        ],
+        "id": "child.appoints.simon"
+      },
+      {
+        "start": "child",
+        "relation": "crown",
+        "end": "try",
+        "evidence": "primary",
+        "refs": [
+          "1MA 13:31-32"
+        ],
+        "id": "child.crown.try"
+      },
+      {
+        "start": "younger",
+        "relation": "confirms-priesthood",
+        "end": "simon",
+        "evidence": "primary",
+        "refs": [
+          "1MA 14:38"
+        ],
+        "id": "younger.confirms-priesthood.simon"
+      },
+      {
+        "start": "isles",
+        "relation": "contests",
+        "end": "try",
+        "evidence": "primary",
+        "refs": [
+          "1MA 15:1-3",
+          "1MA 15:10-11"
+        ],
+        "id": "isles.contests.try"
+      },
+      {
+        "start": "isles",
+        "relation": "breaks-covenant",
+        "end": "simon",
+        "evidence": "primary",
+        "refs": [
+          "1MA 15:25-28"
+        ],
+        "id": "isles.breaks-covenant.simon"
+      }
+    ],
+    "identity": {
+      "evidence": "inferred",
+      "rule": "Name continuity within a reign is editorial. Father edges transmit the narrator’s claims. Antiochus in 1MA 15:1 is called son of Demetrius without specifying which Demetrius. Leave the parent edge unassigned.",
+      "refs": [
+        "1MA 15:1"
+      ]
+    },
+    "clocks": [
+      {
+        "id": "137",
+        "event": "Illustrious reigns",
+        "evidence": "primary",
+        "refs": [
+          "1MA 1:11"
+        ]
+      },
+      {
+        "id": "146",
+        "event": "Mathathias dies",
+        "evidence": "primary",
+        "refs": [
+          "1MA 2:70"
+        ]
+      },
+      {
+        "id": "148",
+        "event": "Altar",
+        "evidence": "primary",
+        "refs": [
+          "1MA 4:52-53"
+        ]
+      },
+      {
+        "id": "149",
+        "event": "Death of Antiochus",
+        "evidence": "primary",
+        "refs": [
+          "1MA 6:16"
+        ]
+      },
+      {
+        "id": "151",
+        "event": "Demetrius on coast",
+        "evidence": "primary",
+        "refs": [
+          "1MA 7:1"
+        ]
+      },
+      {
+        "id": "160",
+        "event": "Alexander at Ptolemais and Jonathan vested",
+        "evidence": "primary",
+        "refs": [
+          "1MA 10:1",
+          "1MA 10:20-21"
+        ]
+      },
+      {
+        "id": "165",
+        "event": "Younger Demetrius arrives",
+        "evidence": "primary",
+        "refs": [
+          "1MA 10:67"
+        ]
+      },
+      {
+        "id": "167",
+        "event": "Younger Demetrius reigns",
+        "evidence": "primary",
+        "refs": [
+          "1MA 11:19"
+        ]
+      },
+      {
+        "id": "170",
+        "event": "First year under Simon",
+        "evidence": "primary",
+        "refs": [
+          "1MA 13:41-42"
+        ]
+      },
+      {
+        "id": "172",
+        "event": "Third year under Simon",
+        "evidence": "primary",
+        "refs": [
+          "1MA 14:27"
+        ]
+      },
+      {
+        "id": "174",
+        "event": "Antiochus enters",
+        "evidence": "primary",
+        "refs": [
+          "1MA 15:10"
+        ]
+      },
+      {
+        "id": "177",
+        "event": "Simon in Jericho",
+        "evidence": "primary",
+        "refs": [
+          "1MA 16:14"
+        ]
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "id": "adar",
+      "evidence": "disputed",
+      "comment": "Keep the two projected dates for destruction.",
+      "alternatives": [
+        {
+          "evidence": "primary",
+          "reading": "13 Adar",
+          "refs": [
+            "EST 3:13"
+          ]
+        },
+        {
+          "evidence": "primary",
+          "reading": "14 Adar",
+          "refs": [
+            "EST 13:6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audience",
+      "evidence": "disputed",
+      "comment": "Do not interpolate the second gesture into the shorter account.",
+      "alternatives": [
+        {
+          "evidence": "primary",
+          "reading": "Queen kisses sceptre",
+          "refs": [
+            "EST 5:1-2"
+          ]
+        },
+        {
+          "evidence": "primary",
+          "reading": "King touches her neck with sceptre",
+          "refs": [
+            "EST 15:9-15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aman",
+      "evidence": "disputed",
+      "comment": "Preserve descriptors by voice.",
+      "alternatives": [
+        {
+          "evidence": "primary",
+          "reading": "Race of Agag",
+          "refs": [
+            "EST 3:1"
+          ]
+        },
+        {
+          "evidence": "primary",
+          "reading": "Bugite",
+          "refs": [
+            "EST 12:6"
+          ]
+        },
+        {
+          "evidence": "primary",
+          "reading": "Macedonian",
+          "refs": [
+            "EST 16:10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antiochus",
+      "evidence": "disputed",
+      "comment": "Uncertain identification of the letter’s leader. Keep three endings separate.",
+      "alternatives": [
+        {
+          "evidence": "primary",
+          "reading": "Elymais repulse, news in Persia, death in year 149",
+          "refs": [
+            "1MA 6:1-5",
+            "1MA 6:16"
+          ]
+        },
+        {
+          "evidence": "primary",
+          "reading": "Leader slain in temple of Nanea",
+          "refs": [
+            "2MA 1:13-16"
+          ]
+        },
+        {
+          "evidence": "primary",
+          "reading": "Persepolis repulse, Ecbatana news, death in mountains",
+          "refs": [
+            "2MA 9:1-3",
+            "2MA 9:28"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timotheus",
+      "evidence": "disputed",
+      "comment": "Do not equate the two Timotheus records without a separate identity argument.",
+      "alternatives": [
+        {
+          "evidence": "primary",
+          "reading": "Killed at Gazara",
+          "refs": [
+            "2MA 10:32",
+            "2MA 10:37"
+          ]
+        },
+        {
+          "evidence": "primary",
+          "reading": "Released unharmed",
+          "refs": [
+            "2MA 12:24-25"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nicanor",
+      "evidence": "disputed",
+      "comment": "Negotiations have incompatible motives if identified.",
+      "alternatives": [
+        {
+          "evidence": "primary",
+          "reading": "Deceit and avoidance",
+          "refs": [
+            "1MA 7:29-30"
+          ]
+        },
+        {
+          "evidence": "primary",
+          "reading": "Real affection before royal intervention",
+          "refs": [
+            "2MA 14:22-27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "evidence": "disputed",
+      "comment": "Render claims as speech, without drawing a settled border.",
+      "alternatives": [
+        {
+          "evidence": "primary",
+          "reading": "Royal claim to Joppe, Gazara and Jerusalem castle",
+          "refs": [
+            "1MA 15:28-29"
+          ]
+        },
+        {
+          "evidence": "primary",
+          "reading": "Simon asserts inheritance and offers compensation",
+          "refs": [
+            "1MA 15:33-35"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": {
+    "TOB 1:11": {
+      "firstLine": 23498,
+      "lastLine": 23498
+    },
+    "TOB 1:16-17": {
+      "firstLine": 23503,
+      "lastLine": 23504
+    },
+    "TOB 4:21": {
+      "firstLine": 23581,
+      "lastLine": 23581
+    },
+    "TOB 3:7": {
+      "firstLine": 23542,
+      "lastLine": 23542
+    },
+    "TOB 5:8": {
+      "firstLine": 23591,
+      "lastLine": 23591
+    },
+    "TOB 5:20-22": {
+      "firstLine": 23603,
+      "lastLine": 23605
+    },
+    "TOB 6:1": {
+      "firstLine": 23612,
+      "lastLine": 23612
+    },
+    "TOB 6:6": {
+      "firstLine": 23617,
+      "lastLine": 23617
+    },
+    "TOB 6:10-11": {
+      "firstLine": 23621,
+      "lastLine": 23622
+    },
+    "TOB 7:1": {
+      "firstLine": 23634,
+      "lastLine": 23634
+    },
+    "TOB 8:23": {
+      "firstLine": 23676,
+      "lastLine": 23676
+    },
+    "TOB 9:3-6": {
+      "firstLine": 23680,
+      "lastLine": 23683
+    },
+    "TOB 9:7-8": {
+      "firstLine": 23684,
+      "lastLine": 23685
+    },
+    "TOB 10:10": {
+      "firstLine": 23699,
+      "lastLine": 23699
+    },
+    "TOB 11:1": {
+      "firstLine": 23703,
+      "lastLine": 23703
+    },
+    "TOB 11:3-6": {
+      "firstLine": 23705,
+      "lastLine": 23708
+    },
+    "TOB 11:10-11": {
+      "firstLine": 23712,
+      "lastLine": 23713
+    },
+    "TOB 11:18": {
+      "firstLine": 23720,
+      "lastLine": 23720
+    },
+    "TOB 14:14-15": {
+      "firstLine": 23782,
+      "lastLine": 23783
+    },
+    "JDT 1:5": {
+      "firstLine": 23790,
+      "lastLine": 23790
+    },
+    "JDT 2:4-5": {
+      "firstLine": 23801,
+      "lastLine": 23802
+    },
+    "JDT 2:12-13": {
+      "firstLine": 23809,
+      "lastLine": 23810
+    },
+    "JDT 2:14-15": {
+      "firstLine": 23811,
+      "lastLine": 23812
+    },
+    "JDT 2:17": {
+      "firstLine": 23814,
+      "lastLine": 23814
+    },
+    "JDT 3:14-15": {
+      "firstLine": 23829,
+      "lastLine": 23830
+    },
+    "JDT 4:3-5": {
+      "firstLine": 23833,
+      "lastLine": 23835
+    },
+    "JDT 6:7-10": {
+      "firstLine": 23882,
+      "lastLine": 23885
+    },
+    "JDT 7:1-3": {
+      "firstLine": 23897,
+      "lastLine": 23899
+    },
+    "JDT 7:6": {
+      "firstLine": 23902,
+      "lastLine": 23902
+    },
+    "JDT 7:7": {
+      "firstLine": 23903,
+      "lastLine": 23903
+    },
+    "JDT 7:10-11": {
+      "firstLine": 23906,
+      "lastLine": 23907
+    },
+    "JDT 7:23-25": {
+      "firstLine": 23919,
+      "lastLine": 23921
+    },
+    "JDT 10:6": {
+      "firstLine": 23980,
+      "lastLine": 23980
+    },
+    "JDT 10:10-11": {
+      "firstLine": 23984,
+      "lastLine": 23985
+    },
+    "JDT 10:16": {
+      "firstLine": 23990,
+      "lastLine": 23990
+    },
+    "JDT 12:4-7": {
+      "firstLine": 24019,
+      "lastLine": 24022
+    },
+    "JDT 13:10-12": {
+      "firstLine": 24045,
+      "lastLine": 24047
+    },
+    "JDT 13:12-16": {
+      "firstLine": 24047,
+      "lastLine": 24051
+    },
+    "JDT 15:9": {
+      "firstLine": 24093,
+      "lastLine": 24093
+    },
+    "JDT 16:22": {
+      "firstLine": 24121,
+      "lastLine": 24121
+    },
+    "JDT 16:25": {
+      "firstLine": 24124,
+      "lastLine": 24124
+    },
+    "JDT 16:28": {
+      "firstLine": 24127,
+      "lastLine": 24127
+    },
+    "EST 1:2": {
+      "firstLine": 12698,
+      "lastLine": 12698
+    },
+    "EST 1:5-6": {
+      "firstLine": 12701,
+      "lastLine": 12702
+    },
+    "EST 1:9": {
+      "firstLine": 12705,
+      "lastLine": 12705
+    },
+    "EST 2:3": {
+      "firstLine": 12721,
+      "lastLine": 12721
+    },
+    "EST 2:8": {
+      "firstLine": 12726,
+      "lastLine": 12726
+    },
+    "EST 2:11": {
+      "firstLine": 12729,
+      "lastLine": 12729
+    },
+    "EST 2:13": {
+      "firstLine": 12731,
+      "lastLine": 12731
+    },
+    "EST 2:14": {
+      "firstLine": 12732,
+      "lastLine": 12732
+    },
+    "EST 2:19-21": {
+      "firstLine": 12737,
+      "lastLine": 12739
+    },
+    "EST 4:1-2": {
+      "firstLine": 12757,
+      "lastLine": 12758
+    },
+    "EST 4:6": {
+      "firstLine": 12762,
+      "lastLine": 12762
+    },
+    "EST 4:11": {
+      "firstLine": 12767,
+      "lastLine": 12767
+    },
+    "EST 5:1": {
+      "firstLine": 12774,
+      "lastLine": 12774
+    },
+    "EST 5:2": {
+      "firstLine": 12775,
+      "lastLine": 12775
+    },
+    "EST 6:4-5": {
+      "firstLine": 12791,
+      "lastLine": 12792
+    },
+    "EST 6:10-12": {
+      "firstLine": 12797,
+      "lastLine": 12799
+    },
+    "EST 7:7": {
+      "firstLine": 12808,
+      "lastLine": 12808
+    },
+    "EST 7:8": {
+      "firstLine": 12809,
+      "lastLine": 12809
+    },
+    "EST 7:9": {
+      "firstLine": 12810,
+      "lastLine": 12810
+    },
+    "EST 8:4": {
+      "firstLine": 12815,
+      "lastLine": 12815
+    },
+    "EST 15:4-11": {
+      "firstLine": 12932,
+      "lastLine": 12939
+    },
+    "EST 15:14-15": {
+      "firstLine": 12942,
+      "lastLine": 12943
+    },
+    "EST 16:18": {
+      "firstLine": 12965,
+      "lastLine": 12965
+    },
+    "EST 10:4-13": {
+      "firstLine": 12864,
+      "lastLine": 12873
+    },
+    "EST 11:1": {
+      "firstLine": 12874,
+      "lastLine": 12874
+    },
+    "EST 11:2-12": {
+      "firstLine": 12875,
+      "lastLine": 12885
+    },
+    "EST 12:1-6": {
+      "firstLine": 12886,
+      "lastLine": 12891
+    },
+    "EST 13:1-7": {
+      "firstLine": 12892,
+      "lastLine": 12898
+    },
+    "EST 13:8-18": {
+      "firstLine": 12899,
+      "lastLine": 12909
+    },
+    "EST 14:1-19": {
+      "firstLine": 12910,
+      "lastLine": 12928
+    },
+    "EST 15:1-19": {
+      "firstLine": 12929,
+      "lastLine": 12947
+    },
+    "EST 16:1-24": {
+      "firstLine": 12948,
+      "lastLine": 12971
+    },
+    "EST 9:28": {
+      "firstLine": 12856,
+      "lastLine": 12856
+    },
+    "EST 2:21-23": {
+      "firstLine": 12739,
+      "lastLine": 12741
+    },
+    "EST 3:13": {
+      "firstLine": 12754,
+      "lastLine": 12754
+    },
+    "EST 4:1-3": {
+      "firstLine": 12757,
+      "lastLine": 12759
+    },
+    "EST 4:16": {
+      "firstLine": 12772,
+      "lastLine": 12772
+    },
+    "EST 5:1-2": {
+      "firstLine": 12774,
+      "lastLine": 12775
+    },
+    "EST 8:11-14": {
+      "firstLine": 12822,
+      "lastLine": 12825
+    },
+    "NEH 3:1": {
+      "firstLine": 12324,
+      "lastLine": 12324
+    },
+    "NEH 3:2": {
+      "firstLine": 12325,
+      "lastLine": 12325
+    },
+    "NEH 3:3": {
+      "firstLine": 12326,
+      "lastLine": 12326
+    },
+    "NEH 3:3-5": {
+      "firstLine": 12326,
+      "lastLine": 12328
+    },
+    "NEH 3:6": {
+      "firstLine": 12329,
+      "lastLine": 12329
+    },
+    "NEH 3:7-8": {
+      "firstLine": 12330,
+      "lastLine": 12331
+    },
+    "NEH 3:9-10": {
+      "firstLine": 12332,
+      "lastLine": 12333
+    },
+    "NEH 3:11": {
+      "firstLine": 12334,
+      "lastLine": 12334
+    },
+    "NEH 3:12": {
+      "firstLine": 12335,
+      "lastLine": 12335
+    },
+    "NEH 3:13": {
+      "firstLine": 12336,
+      "lastLine": 12336
+    },
+    "NEH 3:14": {
+      "firstLine": 12337,
+      "lastLine": 12337
+    },
+    "NEH 3:15": {
+      "firstLine": 12338,
+      "lastLine": 12338
+    },
+    "NEH 3:16": {
+      "firstLine": 12339,
+      "lastLine": 12339
+    },
+    "NEH 3:17-19": {
+      "firstLine": 12340,
+      "lastLine": 12342
+    },
+    "NEH 3:20-21": {
+      "firstLine": 12343,
+      "lastLine": 12344
+    },
+    "NEH 3:22-24": {
+      "firstLine": 12345,
+      "lastLine": 12347
+    },
+    "NEH 3:25": {
+      "firstLine": 12348,
+      "lastLine": 12348
+    },
+    "NEH 3:26": {
+      "firstLine": 12349,
+      "lastLine": 12349
+    },
+    "NEH 3:27": {
+      "firstLine": 12350,
+      "lastLine": 12350
+    },
+    "NEH 3:28": {
+      "firstLine": 12351,
+      "lastLine": 12351
+    },
+    "NEH 3:29": {
+      "firstLine": 12352,
+      "lastLine": 12352
+    },
+    "NEH 3:30": {
+      "firstLine": 12353,
+      "lastLine": 12353
+    },
+    "NEH 3:31": {
+      "firstLine": 12354,
+      "lastLine": 12354
+    },
+    "NEH 1:1": {
+      "firstLine": 12293,
+      "lastLine": 12293
+    },
+    "NEH 2:5-9": {
+      "firstLine": 12308,
+      "lastLine": 12312
+    },
+    "NEH 2:11": {
+      "firstLine": 12314,
+      "lastLine": 12314
+    },
+    "NEH 2:13": {
+      "firstLine": 12316,
+      "lastLine": 12316
+    },
+    "NEH 2:14": {
+      "firstLine": 12317,
+      "lastLine": 12317
+    },
+    "NEH 2:15": {
+      "firstLine": 12318,
+      "lastLine": 12318
+    },
+    "NEH 6:15": {
+      "firstLine": 12411,
+      "lastLine": 12411
+    },
+    "NEH 12:31": {
+      "firstLine": 12650,
+      "lastLine": 12650
+    },
+    "NEH 12:35": {
+      "firstLine": 12654,
+      "lastLine": 12654
+    },
+    "NEH 12:36": {
+      "firstLine": 12655,
+      "lastLine": 12655
+    },
+    "NEH 12:37": {
+      "firstLine": 12656,
+      "lastLine": 12656
+    },
+    "NEH 12:38": {
+      "firstLine": 12657,
+      "lastLine": 12657
+    },
+    "NEH 12:39": {
+      "firstLine": 12658,
+      "lastLine": 12658
+    },
+    "1MA 1:21-23": {
+      "firstLine": 26394,
+      "lastLine": 26396
+    },
+    "1MA 2:1": {
+      "firstLine": 26441,
+      "lastLine": 26441
+    },
+    "1MA 2:27-28": {
+      "firstLine": 26467,
+      "lastLine": 26468
+    },
+    "1MA 3:16": {
+      "firstLine": 26526,
+      "lastLine": 26526
+    },
+    "1MA 3:24": {
+      "firstLine": 26534,
+      "lastLine": 26534
+    },
+    "1MA 3:40": {
+      "firstLine": 26550,
+      "lastLine": 26550
+    },
+    "1MA 3:46": {
+      "firstLine": 26556,
+      "lastLine": 26556
+    },
+    "1MA 4:3": {
+      "firstLine": 26573,
+      "lastLine": 26573
+    },
+    "1MA 4:28-29": {
+      "firstLine": 26598,
+      "lastLine": 26599
+    },
+    "1MA 4:37-38": {
+      "firstLine": 26607,
+      "lastLine": 26608
+    },
+    "1MA 4:52-53": {
+      "firstLine": 26622,
+      "lastLine": 26623
+    },
+    "1MA 5:3": {
+      "firstLine": 26634,
+      "lastLine": 26634
+    },
+    "1MA 5:6-8": {
+      "firstLine": 26637,
+      "lastLine": 26639
+    },
+    "1MA 5:17": {
+      "firstLine": 26648,
+      "lastLine": 26648
+    },
+    "1MA 5:21-23": {
+      "firstLine": 26652,
+      "lastLine": 26654
+    },
+    "1MA 5:55": {
+      "firstLine": 26686,
+      "lastLine": 26686
+    },
+    "1MA 5:24-29": {
+      "firstLine": 26655,
+      "lastLine": 26660
+    },
+    "1MA 5:35-36": {
+      "firstLine": 26666,
+      "lastLine": 26667
+    },
+    "1MA 5:37": {
+      "firstLine": 26668,
+      "lastLine": 26668
+    },
+    "1MA 5:42-44": {
+      "firstLine": 26673,
+      "lastLine": 26675
+    },
+    "1MA 5:45-46": {
+      "firstLine": 26676,
+      "lastLine": 26677
+    },
+    "1MA 5:51-54": {
+      "firstLine": 26682,
+      "lastLine": 26685
+    },
+    "1MA 5:55-60": {
+      "firstLine": 26686,
+      "lastLine": 26691
+    },
+    "1MA 5:65-68": {
+      "firstLine": 26696,
+      "lastLine": 26699
+    },
+    "1MA 6:1-5": {
+      "firstLine": 26700,
+      "lastLine": 26704
+    },
+    "1MA 6:16": {
+      "firstLine": 26715,
+      "lastLine": 26715
+    },
+    "1MA 6:31-32": {
+      "firstLine": 26730,
+      "lastLine": 26731
+    },
+    "1MA 6:48-49": {
+      "firstLine": 26747,
+      "lastLine": 26748
+    },
+    "1MA 6:63": {
+      "firstLine": 26762,
+      "lastLine": 26762
+    },
+    "1MA 7:31-33": {
+      "firstLine": 26793,
+      "lastLine": 26795
+    },
+    "1MA 7:39-43": {
+      "firstLine": 26801,
+      "lastLine": 26805
+    },
+    "1MA 9:2-5": {
+      "firstLine": 26846,
+      "lastLine": 26849
+    },
+    "1MA 9:15-19": {
+      "firstLine": 26859,
+      "lastLine": 26863
+    },
+    "1MA 9:33": {
+      "firstLine": 26877,
+      "lastLine": 26877
+    },
+    "1MA 10:75-76": {
+      "firstLine": 26992,
+      "lastLine": 26993
+    },
+    "1MA 10:84-87": {
+      "firstLine": 27001,
+      "lastLine": 27004
+    },
+    "1MA 11:32-34": {
+      "firstLine": 27038,
+      "lastLine": 27040
+    },
+    "1MA 11:60-62": {
+      "firstLine": 27066,
+      "lastLine": 27068
+    },
+    "1MA 11:63-66": {
+      "firstLine": 27069,
+      "lastLine": 27072
+    },
+    "1MA 12:40-41": {
+      "firstLine": 27120,
+      "lastLine": 27121
+    },
+    "1MA 12:47-48": {
+      "firstLine": 27127,
+      "lastLine": 27128
+    },
+    "1MA 13:23-25": {
+      "firstLine": 27157,
+      "lastLine": 27159
+    },
+    "1MA 13:43": {
+      "firstLine": 27177,
+      "lastLine": 27177
+    },
+    "1MA 13:49-51": {
+      "firstLine": 27183,
+      "lastLine": 27185
+    },
+    "1MA 14:1-3": {
+      "firstLine": 27189,
+      "lastLine": 27191
+    },
+    "1MA 15:10-11": {
+      "firstLine": 27247,
+      "lastLine": 27248
+    },
+    "1MA 15:25": {
+      "firstLine": 27262,
+      "lastLine": 27262
+    },
+    "1MA 15:37": {
+      "firstLine": 27274,
+      "lastLine": 27274
+    },
+    "1MA 16:2-5": {
+      "firstLine": 27280,
+      "lastLine": 27283
+    },
+    "1MA 16:9-10": {
+      "firstLine": 27287,
+      "lastLine": 27288
+    },
+    "1MA 16:14-16": {
+      "firstLine": 27292,
+      "lastLine": 27294
+    },
+    "1MA 16:21": {
+      "firstLine": 27299,
+      "lastLine": 27299
+    },
+    "2MA 1:13-16": {
+      "firstLine": 27315,
+      "lastLine": 27318
+    },
+    "2MA 4:21": {
+      "firstLine": 27432,
+      "lastLine": 27432
+    },
+    "2MA 5:1": {
+      "firstLine": 27462,
+      "lastLine": 27462
+    },
+    "2MA 5:11": {
+      "firstLine": 27472,
+      "lastLine": 27472
+    },
+    "2MA 5:21": {
+      "firstLine": 27482,
+      "lastLine": 27482
+    },
+    "2MA 8:34-35": {
+      "firstLine": 27595,
+      "lastLine": 27596
+    },
+    "2MA 9:3": {
+      "firstLine": 27600,
+      "lastLine": 27600
+    },
+    "2MA 9:1-3": {
+      "firstLine": 27598,
+      "lastLine": 27600
+    },
+    "2MA 9:28-29": {
+      "firstLine": 27625,
+      "lastLine": 27626
+    },
+    "2MA 10:1-5": {
+      "firstLine": 27627,
+      "lastLine": 27631
+    },
+    "2MA 10:32": {
+      "firstLine": 27658,
+      "lastLine": 27658
+    },
+    "2MA 10:37": {
+      "firstLine": 27663,
+      "lastLine": 27663
+    },
+    "2MA 11:5": {
+      "firstLine": 27669,
+      "lastLine": 27669
+    },
+    "2MA 12:3-9": {
+      "firstLine": 27705,
+      "lastLine": 27711
+    },
+    "2MA 12:13": {
+      "firstLine": 27715,
+      "lastLine": 27715
+    },
+    "2MA 12:17": {
+      "firstLine": 27719,
+      "lastLine": 27719
+    },
+    "2MA 12:21": {
+      "firstLine": 27723,
+      "lastLine": 27723
+    },
+    "2MA 12:24-27": {
+      "firstLine": 27726,
+      "lastLine": 27729
+    },
+    "2MA 12:29-31": {
+      "firstLine": 27731,
+      "lastLine": 27733
+    },
+    "2MA 12:32": {
+      "firstLine": 27734,
+      "lastLine": 27734
+    },
+    "2MA 12:35": {
+      "firstLine": 27737,
+      "lastLine": 27737
+    },
+    "2MA 12:38": {
+      "firstLine": 27740,
+      "lastLine": 27740
+    },
+    "2MA 13:1": {
+      "firstLine": 27749,
+      "lastLine": 27749
+    },
+    "2MA 13:14": {
+      "firstLine": 27762,
+      "lastLine": 27762
+    },
+    "2MA 13:19": {
+      "firstLine": 27767,
+      "lastLine": 27767
+    },
+    "2MA 13:22-26": {
+      "firstLine": 27770,
+      "lastLine": 27774
+    },
+    "2MA 14:1-2": {
+      "firstLine": 27775,
+      "lastLine": 27776
+    },
+    "2MA 14:22-27": {
+      "firstLine": 27796,
+      "lastLine": 27801
+    },
+    "2MA 15:1": {
+      "firstLine": 27821,
+      "lastLine": 27821
+    },
+    "2MA 15:28-31": {
+      "firstLine": 27848,
+      "lastLine": 27851
+    },
+    "2MA 15:37": {
+      "firstLine": 27857,
+      "lastLine": 27857
+    },
+    "1MA 2:1-2": {
+      "firstLine": 26441,
+      "lastLine": 26442
+    },
+    "1MA 2:1-3": {
+      "firstLine": 26441,
+      "lastLine": 26443
+    },
+    "1MA 2:1-4": {
+      "firstLine": 26441,
+      "lastLine": 26444
+    },
+    "1MA 2:1-5": {
+      "firstLine": 26441,
+      "lastLine": 26445
+    },
+    "1MA 2:65": {
+      "firstLine": 26505,
+      "lastLine": 26505
+    },
+    "1MA 2:66": {
+      "firstLine": 26506,
+      "lastLine": 26506
+    },
+    "1MA 3:1": {
+      "firstLine": 26511,
+      "lastLine": 26511
+    },
+    "1MA 9:28-31": {
+      "firstLine": 26872,
+      "lastLine": 26875
+    },
+    "1MA 13:8": {
+      "firstLine": 27142,
+      "lastLine": 27142
+    },
+    "1MA 13:54": {
+      "firstLine": 27188,
+      "lastLine": 27188
+    },
+    "1MA 14:17": {
+      "firstLine": 27205,
+      "lastLine": 27205
+    },
+    "1MA 16:21-24": {
+      "firstLine": 27299,
+      "lastLine": 27302
+    },
+    "1MA 16:14": {
+      "firstLine": 27292,
+      "lastLine": 27292
+    },
+    "1MA 16:11-16": {
+      "firstLine": 27289,
+      "lastLine": 27294
+    },
+    "1MA 1:11": {
+      "firstLine": 26384,
+      "lastLine": 26384
+    },
+    "2MA 4:7": {
+      "firstLine": 27418,
+      "lastLine": 27418
+    },
+    "1MA 6:14": {
+      "firstLine": 26713,
+      "lastLine": 26713
+    },
+    "1MA 6:15": {
+      "firstLine": 26714,
+      "lastLine": 26714
+    },
+    "1MA 6:16-17": {
+      "firstLine": 26715,
+      "lastLine": 26716
+    },
+    "1MA 6:17": {
+      "firstLine": 26716,
+      "lastLine": 26716
+    },
+    "2MA 10:10-11": {
+      "firstLine": 27636,
+      "lastLine": 27637
+    },
+    "1MA 7:1": {
+      "firstLine": 26763,
+      "lastLine": 26763
+    },
+    "1MA 7:1-4": {
+      "firstLine": 26763,
+      "lastLine": 26766
+    },
+    "1MA 10:1": {
+      "firstLine": 26918,
+      "lastLine": 26918
+    },
+    "1MA 10:18-21": {
+      "firstLine": 26935,
+      "lastLine": 26938
+    },
+    "1MA 10:49-53": {
+      "firstLine": 26966,
+      "lastLine": 26970
+    },
+    "1MA 10:67": {
+      "firstLine": 26984,
+      "lastLine": 26984
+    },
+    "1MA 11:9-13": {
+      "firstLine": 27015,
+      "lastLine": 27019
+    },
+    "1MA 11:13-19": {
+      "firstLine": 27019,
+      "lastLine": 27025
+    },
+    "1MA 11:27": {
+      "firstLine": 27033,
+      "lastLine": 27033
+    },
+    "1MA 11:30-32": {
+      "firstLine": 27036,
+      "lastLine": 27038
+    },
+    "1MA 11:39": {
+      "firstLine": 27045,
+      "lastLine": 27045
+    },
+    "1MA 11:54-55": {
+      "firstLine": 27060,
+      "lastLine": 27061
+    },
+    "1MA 11:57": {
+      "firstLine": 27063,
+      "lastLine": 27063
+    },
+    "1MA 11:57-59": {
+      "firstLine": 27063,
+      "lastLine": 27065
+    },
+    "1MA 13:31-32": {
+      "firstLine": 27165,
+      "lastLine": 27166
+    },
+    "1MA 14:38": {
+      "firstLine": 27226,
+      "lastLine": 27226
+    },
+    "1MA 15:1-3": {
+      "firstLine": 27238,
+      "lastLine": 27240
+    },
+    "1MA 15:25-28": {
+      "firstLine": 27262,
+      "lastLine": 27265
+    },
+    "1MA 15:1": {
+      "firstLine": 27238,
+      "lastLine": 27238
+    },
+    "1MA 2:70": {
+      "firstLine": 26510,
+      "lastLine": 26510
+    },
+    "1MA 10:20-21": {
+      "firstLine": 26937,
+      "lastLine": 26938
+    },
+    "1MA 11:19": {
+      "firstLine": 27025,
+      "lastLine": 27025
+    },
+    "1MA 13:41-42": {
+      "firstLine": 27175,
+      "lastLine": 27176
+    },
+    "1MA 14:27": {
+      "firstLine": 27215,
+      "lastLine": 27215
+    },
+    "1MA 15:10": {
+      "firstLine": 27247,
+      "lastLine": 27247
+    },
+    "EST 13:6": {
+      "firstLine": 12897,
+      "lastLine": 12897
+    },
+    "EST 15:9-15": {
+      "firstLine": 12937,
+      "lastLine": 12943
+    },
+    "EST 3:1": {
+      "firstLine": 12742,
+      "lastLine": 12742
+    },
+    "EST 12:6": {
+      "firstLine": 12891,
+      "lastLine": 12891
+    },
+    "EST 16:10": {
+      "firstLine": 12957,
+      "lastLine": 12957
+    },
+    "2MA 9:28": {
+      "firstLine": 27625,
+      "lastLine": 27625
+    },
+    "2MA 12:24-25": {
+      "firstLine": 27726,
+      "lastLine": 27727
+    },
+    "1MA 7:29-30": {
+      "firstLine": 26791,
+      "lastLine": 26792
+    },
+    "1MA 15:28-29": {
+      "firstLine": 27265,
+      "lastLine": 27266
+    },
+    "1MA 15:33-35": {
+      "firstLine": 27270,
+      "lastLine": 27272
+    }
+  },
+  "selfCheck": "import json, hashlib, copy\nfrom pathlib import Path\nif not __debug__: raise RuntimeError(\"Enable assertions\")\nd=json.loads(Path(\"research/bible-v2/exile-maccabees.json\").read_text())\nraw=Path(\"data/bible/dra.txt\").read_bytes()\nassert hashlib.sha256(raw).hexdigest()==d[\"source\"][\"sha256\"]==\"f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0\"\nlines=raw.decode().splitlines()\ndef validate(x):\n    w=x[\"witnesses\"]\n    used=set()\n    def walk(a):\n        if isinstance(a,dict):\n            used.update(a.get(\"refs\",[]))\n            for v in a.values(): walk(v)\n        if isinstance(a,list):\n            for v in a: walk(v)\n    walk(x)\n    assert used==set(w),\"coverage\"\n    for k,r in w.items():\n        start,_,end=k.partition(\"-\")\n        end=start.rsplit(\":\",1)[0]+\":\"+end if end else start\n        i,j=r[\"firstLine\"],r[\"lastLine\"]\n        assert 1<=i<=j<=len(lines) and lines[i-1].startswith(start+\" \") and lines[j-1].startswith(end+\" \"),\"locator\"\n    def keyed(a):\n        b={v[\"id\"]:v for v in a}\n        assert len(a)==len(b),\"unique\"\n        return b\n    m=keyed(x[\"media\"])\n    assert m[\"collection\"][\"actor\"]==\"Raphael and four servants\" and \"TOB 9:3-6\" in m[\"collection\"][\"refs\"],\"proxy\"\n    t=x[\"mediaReading\"]\n    assert sorted(sum(t[\"tracks\"],[])+t[\"annotations\"])==sorted(list(m)+[\"return\"]),\"itinerary\"\n    assert \"ecbatana\" in t[\"annotations\"] and t[\"joinHouseToTown\"] is None,\"mount\"\n    assert list(keyed(x[\"judith\"]))[-8:-3]==[\"out\",\"audience\",\"prayer\",\"valley\",\"in\"],\"gate\"\n    s=x[\"susan\"]\n    assert all(a[k] in s[\"layout\"][\"xy\"] for a in s[\"relations\"] for k in [\"start\",\"end\"]),\"plan\"\n    assert keyed(s[\"relations\"])[\"sight\"][\"end\"]==\"door\",\"sight\"\n    def spans(a): return [i for v in a for k in v[\"refs\"] for i in range(w[k][\"firstLine\"],w[k][\"lastLine\"]+1)]\n    assert spans(s[\"additions\"])==list(range(w[\"EST 10:4-13\"][\"firstLine\"],w[\"EST 16:1-24\"][\"lastLine\"]+1)),\"additions\"\n    n=x[\"jerusalem\"]\n    assert sorted(set(spans(n[\"workOrder\"])))==[i for i,v in enumerate(lines,1) if v.startswith(\"NEH 3:\")],\"repairs\"\n    assert list(keyed(n[\"workOrder\"]))[-1]==\"dock\" and not n[\"layout\"][\"defaultLinks\"],\"closure\"\n    assert n[\"measure\"][\"cubits\"]==1000 and n[\"completion\"][\"days\"]==52,\"units\"\n    assert [v[\"id\"] for v in n[\"dedication\"] if v[\"choir\"]==\"opposite\"]==\"furnaces broad ephraim old fish hananeel emath flock watch\".split(),\"choir\"\n    assert len(keyed(x[\"campaigns\"]))==43,\"campaigns\"\n    g=x[\"succession\"]\n    assert all(v[k] in g[\"nodes\"] for v in g[\"edges\"] for k in [\"start\",\"end\"]),\"identity\"\n    assert [(v[\"start\"],v[\"end\"]) for v in g[\"edges\"] if v[\"relation\"]==\"priesthood\"]==[(\"jon\",\"simon\"),(\"simon\",\"sonJohn\")],\"office\"\n    assert all(v[\"relation\"]!=\"father\" or v[\"end\"]!=\"isles\" for v in g[\"edges\"]),\"parent\"\n    assert len(keyed(x[\"comparisons\"])[\"antiochus\"][\"alternatives\"])==3,\"witness\"\nvalidate(d)\ncases=[\n(\"locator\",[\"witnesses\",\"NEH 3:31\",\"firstLine\"],1),\n(\"proxy\",[\"media\",7,\"actor\"],\"younger\"),\n(\"mount\",[\"mediaReading\",\"joinHouseToTown\"],\"Ecbatana\"),\n(\"gate\",[\"judith\",11,\"id\"],\"skip\"),\n(\"sight\",[\"susan\",\"relations\",8,\"end\"],\"trees\"),\n(\"additions\",[\"susan\",\"additions\",0,\"refs\"],[\"EST 5:1\"]),\n(\"closure\",[\"jerusalem\",\"layout\",\"defaultLinks\"],[[\"dock\",\"flock\"]]),\n(\"units\",[\"jerusalem\",\"measure\",\"cubits\"],52),\n(\"choir\",[\"jerusalem\",\"dedication\",6,\"choir\"],\"right\"),\n(\"office\",[\"succession\",\"edges\",7,\"relation\"],\"priesthood\"),\n(\"witness\",[\"comparisons\",3,\"alternatives\"],d[\"comparisons\"][3][\"alternatives\"][1:])]\nfor reason,path,value in cases:\n    bad=copy.deepcopy(d)\n    p=bad\n    for k in path[:-1]: p=p[k]\n    p[path[-1]]=value\n    try: validate(bad)\n    except AssertionError as e: assert str(e)==reason,(reason,str(e))\n    else: raise AssertionError(reason)\nprint(d[\"id\"],len(d[\"witnesses\"]),\"spans verified,\",len(cases),\"mutations rejected\")\n"
+}

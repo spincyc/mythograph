@@ -4983,6 +4983,109 @@
       ],
       "confidence": "Passes establish consistency with the checked source edition. They do not certify every literary assertion, restore inaccessible texts, prove timing on other hardware or demonstrate assistive technology support.",
       "summary": "Run all 82 companion checks in separate Python processes. Optional replays exercise 18 datasets against six schemas and all 226 reader destinations in a local web build."
+    },
+    {
+      "path": "research/bible-v2/pentateuch-exodus.json",
+      "brief": "research/bible-v2/pentateuch-exodus.md",
+      "track": "bible-v2",
+      "wave": 22,
+      "status": "review-ready",
+      "baseline": "c4562dced876b97cfa2183e0d76da9deca4d531b",
+      "title": "Forty-two stations, four households and the moving sanctuary",
+      "targets": [
+        "atlas/bible",
+        "exodus",
+        "abraham",
+        "isaac",
+        "jacob",
+        "joseph",
+        "plan-section"
+      ],
+      "confidence": "High for the cited wording and order within each passage. Cross-witness alignments, modern pins and the sanctuary layout remain proposals.",
+      "summary": "Follow all 42 Numbers 33 stations alongside three other route witnesses. Compare the four patriarchs’ returns and burials, then lift the Tabernacle coverings to check the dimensions against Exodus."
+    },
+    {
+      "path": "research/bible-v2/conquest-judges.json",
+      "brief": "research/bible-v2/conquest-judges.md",
+      "track": "bible-v2",
+      "wave": 22,
+      "status": "review-ready",
+      "baseline": "c4562dced876b97cfa2183e0d76da9deca4d531b",
+      "title": "The lots at Silo, cities of refuge and the clocks of Judges",
+      "targets": [
+        "atlas/bible",
+        "data/bible/books/JOS.json",
+        "data/bible/books/JDG.json",
+        "data/bible/books/RUT.json"
+      ],
+      "confidence": "Direct readings of the bundled verses. Spatial links use editorial controls. Ruben’s city count and the starting years of regional cycles remain unresolved.",
+      "summary": "Follow thirteen territorial shares and 49 city-name occurrences against a declared 48. Test a 410-year serial reading against Samson’s tenure, then trace Noemi’s changing household."
+    },
+    {
+      "path": "research/bible-v2/exile-maccabees.json",
+      "brief": "research/bible-v2/exile-maccabees.md",
+      "track": "bible-v2",
+      "wave": 22,
+      "status": "review-ready",
+      "baseline": "c4562dced876b97cfa2183e0d76da9deca4d531b",
+      "title": "Who passes the gate? Exile, return and the two books of Machabees",
+      "targets": [
+        "atlas/bible",
+        "testimony-forks",
+        "plan-section",
+        "itinerary-ledger"
+      ],
+      "confidence": "Primary for readings of the bundled 1899 text. Routes follow narration. Plans are schematic and disputed events retain separate witnesses.",
+      "summary": "Trace the errand to Rages, Judith’s return, the audiences at Susan and the dedication of Jerusalem. Compare parallel campaigns and distinguish succession in command from priesthood and royal claims."
+    },
+    {
+      "path": "research/bible-v2/bible-genealogies.json",
+      "brief": "research/bible-v2/bible-genealogies.md",
+      "track": "bible-v2",
+      "wave": 22,
+      "status": "review-ready",
+      "baseline": "c4562dced876b97cfa2183e0d76da9deca4d531b",
+      "title": "From Noe to David and two lineages of Jesus",
+      "targets": [
+        "atlas/bible",
+        "genealogy",
+        "witness comparison"
+      ],
+      "confidence": "Directly checked in the bundled 1899 text. Alignments, compressed generations and name equivalences are editorial. No biological harmonization is assumed.",
+      "summary": "Follow the Table of Nations, Jacob’s households and the Davidic house. Matthew gives three fourteens but lists 41 positions along the direct line under the stated counting rule. Luke runs back through Adam to God in 77 positions."
+    },
+    {
+      "path": "research/bible-v2/psalms-apocalypse.json",
+      "brief": "research/bible-v2/psalms-apocalypse.md",
+      "track": "bible-v2",
+      "wave": 22,
+      "status": "review-ready",
+      "baseline": "c4562dced876b97cfa2183e0d76da9deca4d531b",
+      "title": "The Psalter’s missing titles and the measured city",
+      "targets": [
+        "bible/PSA",
+        "bible/REV",
+        "bible/1SA",
+        "bible/2SA"
+      ],
+      "confidence": "Primary for the local readings and individually located Gutenberg supplements. Historical alignments, text segmentation and the equal spacing of gates are editorial.",
+      "summary": "Compare 150 openings with a second witness for 43 absent titles and acclamations. Follow 21 actions through the Apocalypse, then read the twelve gates and foundations in plan and section."
+    },
+    {
+      "path": "research/bible-v2/bible-new-travels.json",
+      "brief": "research/bible-v2/bible-new-travels.md",
+      "track": "bible-v2",
+      "wave": 22,
+      "status": "review-ready",
+      "baseline": "c4562dced876b97cfa2183e0d76da9deca4d531b",
+      "title": "Eight journeys inside the existing Bible tracks",
+      "targets": [
+        "atlas/bible/travel.js",
+        "tools/bible.js",
+        "data/bible/travels"
+      ],
+      "confidence": "Primary for the Douay-Rheims narrative. Stage divisions, track identities and inherited map pins are editorial. Regional pins imply no survey accuracy.",
+      "summary": "Audit 165 live tracks and 1,585 stops. Eight episode routes add 124 stops keyed to 113 route verses. The reader can follow a household, a mantle or a choir through changes of company."
     }
   ],
   "batches": [
@@ -5558,6 +5661,20 @@
         "research/verification-v2/live-comparisons.json",
         "research/verification-v2/reference-oracles.json",
         "research/verification-v2/runner.json"
+      ]
+    },
+    {
+      "wave": 22,
+      "baseline": "c4562dced876b97cfa2183e0d76da9deca4d531b",
+      "title": "Follow the wilderness camps, rival pedigrees and scriptural journeys",
+      "findings": "Compare all 42 Numbers 33 stations, thirteen territorial shares, six refuge cities and two possible regional chronologies. Keep the two Gospel lineages, the Esther additions and competing accounts of succession distinct. The Psalter ledger separates 150 local openings from supplementary headings. Eight episode routes compile alongside 165 existing tracks. The checks use the bundled Douay-Rheims edition and preserve gaps where the text leaves a location open.",
+      "paths": [
+        "research/bible-v2/pentateuch-exodus.json",
+        "research/bible-v2/conquest-judges.json",
+        "research/bible-v2/exile-maccabees.json",
+        "research/bible-v2/bible-genealogies.json",
+        "research/bible-v2/psalms-apocalypse.json",
+        "research/bible-v2/bible-new-travels.json"
       ]
     }
   ]

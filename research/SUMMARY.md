@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 216 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 222 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -13,6 +13,16 @@ Start with the [verification runner](verification-v2/runner.md) to replay the ch
 | Reader controls | [Tours and bookmarks](ux-v2/tours-and-bookmarks.md) and [keyboard navigation](ux-v2/a11y-spatial.md) | Spoiler filtering starts off. User testing with assistive technology remains open. |
 
 The original [a27137e baseline](https://github.com/spincyc/mythograph/tree/a27137ebc4820d3baa693905627d3e682ca89366) applies to the first audits. Historical counts below refer to their respective editions.
+
+## Waves 22–28
+
+Research begins at [c4562dc](https://github.com/spincyc/mythograph/tree/c4562dced876b97cfa2183e0d76da9deca4d531b). Each entry links its own starting revision. From the repository root run the embedded Python checks with assertions enabled. Some checks also use Node. Inspect the code before running it.
+
+### Wave 22 · Follow the wilderness camps, rival pedigrees and scriptural journeys
+
+Compare all 42 Numbers 33 stations, thirteen territorial shares, six refuge cities and two possible regional chronologies. Keep the two Gospel lineages, the Esther additions and competing accounts of succession distinct. The Psalter ledger separates 150 local openings from supplementary headings. Eight episode routes compile alongside 165 existing tracks. The checks use the bundled Douay-Rheims edition and preserve gaps where the text leaves a location open.
+
+[pentateuch-exodus](bible-v2/pentateuch-exodus.md) · [conquest-judges](bible-v2/conquest-judges.md) · [exile-maccabees](bible-v2/exile-maccabees.md) · [bible-genealogies](bible-v2/bible-genealogies.md) · [psalms-apocalypse](bible-v2/psalms-apocalypse.md) · [bible-new-travels](bible-v2/bible-new-travels.md) · [Baseline c4562dc](https://github.com/spincyc/mythograph/tree/c4562dced876b97cfa2183e0d76da9deca4d531b)
 
 ## Waves 15–21
 
