@@ -1,0 +1,502 @@
+{
+  "id": "expansion-v7/jataka-tales",
+  "title": "Jātaka Tales | A road can turn back between births",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "summary": "Read four double narratives in the 1880 volume. Separate the occasion for each telling, the embedded journey and the closing identifications. Reject a misassigned Gutenberg number.",
+  "targets": [
+    "jataka-tales",
+    "jataka-tales-births",
+    "jataka-tales-roles",
+    "jataka-tales-water"
+  ],
+  "confidence": "Four numbered stories in the English first volume translated by T. W. Rhys Davids from the Pāli edition of V. Fausböll. Verify the title leaf at L36–64. The digital catalogue also credits Childers. No Pāli collation or claim to cover the entire collection.",
+  "sources": {
+    "J": {
+      "pg": 51880,
+      "citation": "Buddhist Birth Stories, or, Jātaka Tales · volume I, London, Trübner, 1880",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/51880/pg51880.txt",
+      "catalogue": "https://www.gutenberg.org/ebooks/51880",
+      "rights": "Public domain in the US per Gutenberg.",
+      "sha256": "3b4a869f6c29d097f3a4d02afd54ae871e352866ccc6a865f6bb5ca954f4b4fd",
+      "lastLine": 17549
+    },
+    "X": {
+      "evidence": "secondary",
+      "url": "https://www.gutenberg.org/ebooks/34889",
+      "citation": "Gutenberg 34889 · Reminiscences of the Old 4th Michigan Infantry",
+      "rights": "Rejected catalogue match. No narrative evidence used."
+    }
+  },
+  "limits": "[Gutenberg 34889](https://www.gutenberg.org/ebooks/34889) is an unrelated Michigan infantry narrative. Use [51880](https://www.gutenberg.org/ebooks/51880) for these four stories. The primary label identifies what this English book says. The identifications are internal claims in a religious narrative. Never convert them to verified historical identities or calendar dates.",
+  "anchors": [
+    {
+      "id": "friends",
+      "source": "J",
+      "locator": "1",
+      "lines": [
+        7502,
+        7518
+      ],
+      "place": "Jetavana",
+      "people": [
+        "Teacher",
+        "Anātha Piṇḍika"
+      ],
+      "reading": "A merchant brings his friends to the Teacher near Sāvatthi.",
+      "voice": "occasion",
+      "evidence": "primary",
+      "sha256": "0c3ecd5058eac0fe1879430a90ed61dce884ec2d2414baf63a3bda547311a656"
+    },
+    {
+      "id": "split",
+      "source": "J",
+      "locator": "1",
+      "lines": [
+        7649,
+        7665
+      ],
+      "place": "Benares",
+      "people": [
+        "wise merchant",
+        "foolish merchant"
+      ],
+      "reading": "Two merchants prepare caravans. The wise merchant anticipates supply difficulties.",
+      "voice": "past",
+      "evidence": "primary",
+      "sha256": "cc9025691cd973d97b09436cd827d4027dec63c6c4baa18782be817b37d2d417"
+    },
+    {
+      "id": "discard",
+      "source": "J",
+      "locator": "1",
+      "lines": [
+        7756,
+        7769
+      ],
+      "place": "wilderness",
+      "people": [
+        "foolish merchant"
+      ],
+      "reading": "The first merchant discards water and the party perishes.",
+      "voice": "past",
+      "evidence": "primary",
+      "sha256": "f820cd0b4d74e354983a51ebc4a0e61937fd6adba2a44bc14c889ca8c2e2b378"
+    },
+    {
+      "id": "retain",
+      "source": "J",
+      "locator": "1",
+      "lines": [
+        7772,
+        7796
+      ],
+      "place": "wilderness",
+      "people": [
+        "wise merchant"
+      ],
+      "reading": "The second merchant leaves later and refuses to throw away his supply.",
+      "voice": "past",
+      "evidence": "primary",
+      "sha256": "a25bcbe5fec8f63615e898daee943a591355ff6aa07e39f647e5105f26445e39"
+    },
+    {
+      "id": "mart",
+      "source": "J",
+      "locator": "1",
+      "lines": [
+        7855,
+        7867
+      ],
+      "place": "camp → mart → home",
+      "people": [
+        "wise merchant"
+      ],
+      "reading": "After finding the first caravan the party reaches market and returns home.",
+      "voice": "past",
+      "evidence": "primary",
+      "sha256": "8fbc830705294ccff0b382da446cd4f5defc4b05961c4d5dba649b21557d65e5"
+    },
+    {
+      "id": "one",
+      "source": "J",
+      "locator": "1",
+      "lines": [
+        7894,
+        7897
+      ],
+      "place": null,
+      "people": [
+        "wise merchant",
+        "Teacher",
+        "foolish merchant",
+        "Devadatta"
+      ],
+      "reading": "The two merchants are identified with the Teacher and Devadatta respectively.",
+      "voice": "identification",
+      "evidence": "primary",
+      "sha256": "8a045accf584c12a6529980c36554c411ab0f6334bdd86be751ea8f925dceec0"
+    },
+    {
+      "id": "monk",
+      "source": "J",
+      "locator": "2",
+      "lines": [
+        7917,
+        7931
+      ],
+      "place": "Jetavana → forest → Jetavana",
+      "people": [
+        "discouraged monk"
+      ],
+      "reading": "A monk abandons his efforts in the forest and returns.",
+      "voice": "occasion",
+      "evidence": "primary",
+      "sha256": "6db07cee841c3a128b9d2429cd7b3ac503088c796e3357cc2c02baa4a0a1899f"
+    },
+    {
+      "id": "loop",
+      "source": "J",
+      "locator": "2",
+      "lines": [
+        7999,
+        8015
+      ],
+      "place": "desert camp",
+      "people": [
+        "leader",
+        "pilot"
+      ],
+      "reading": "Water is discarded. The pilot sleeps and the carts reach the same camp again.",
+      "voice": "past",
+      "evidence": "primary",
+      "sha256": "71d38e8dcb07fb5ba9eab1375d3f0f0a4904ac3b8ad03a880b908628fff90bf8"
+    },
+    {
+      "id": "spring",
+      "source": "J",
+      "locator": "2",
+      "lines": [
+        8017,
+        8042
+      ],
+      "place": "camp → market",
+      "people": [
+        "leader",
+        "page"
+      ],
+      "reading": "Grass suggests water. The page breaks through rock and the party can continue.",
+      "voice": "past",
+      "evidence": "primary",
+      "sha256": "5754fa7f8e6184341343fcfccea33fc33c5cdc1e2e1b81a79494549a9fef440e"
+    },
+    {
+      "id": "two",
+      "source": "J",
+      "locator": "2",
+      "lines": [
+        8054,
+        8062
+      ],
+      "place": null,
+      "people": [
+        "leader",
+        "Teacher",
+        "page",
+        "discouraged monk"
+      ],
+      "reading": "The page is the discouraged monk. The Teacher was the leader.",
+      "voice": "identification",
+      "evidence": "primary",
+      "sha256": "3ad52ee788ac47efe7feff073fc0a1df9b543d48073f1a4c82fa741dbb6269f2"
+    },
+    {
+      "id": "lesson",
+      "source": "J",
+      "locator": "3",
+      "lines": [
+        8077,
+        8089
+      ],
+      "place": "Sāvatthi",
+      "people": [
+        "Teacher",
+        "monk in No. 3"
+      ],
+      "reading": "The Teacher warns a monk against regret like the trader’s.",
+      "voice": "occasion",
+      "evidence": "primary",
+      "sha256": "6b09f20163075615dc075725d40684d3ed341fd90a2f539f411ba92f7475021c"
+    },
+    {
+      "id": "cross",
+      "source": "J",
+      "locator": "3",
+      "lines": [
+        8093,
+        8100
+      ],
+      "place": "Tēla-vāha → Andhapura",
+      "people": [
+        "wise dealer",
+        "foolish dealer"
+      ],
+      "reading": "Two dealers cross and divide the streets between them.",
+      "voice": "past",
+      "evidence": "primary",
+      "sha256": "aed44f76212160d2972f518ab5017788625b7ac9895bfa539b950ad5c3096c48"
+    },
+    {
+      "id": "boat",
+      "source": "J",
+      "locator": "3",
+      "lines": [
+        8153,
+        8165
+      ],
+      "place": "river",
+      "people": [
+        "wise dealer",
+        "boatman"
+      ],
+      "reading": "The dealer gives the boatman his remaining eight pennies.",
+      "voice": "past",
+      "evidence": "primary",
+      "sha256": "2cbefaa84927ef36b9be587d320bc336d52e46ce3bee86a271edf29c1e72a4cb"
+    },
+    {
+      "id": "three",
+      "source": "J",
+      "locator": "3",
+      "lines": [
+        8204,
+        8206
+      ],
+      "place": null,
+      "people": [
+        "Teacher",
+        "wise dealer",
+        "foolish dealer",
+        "Devadatta"
+      ],
+      "reading": "The closing formula pairs the dealers with the Teacher and Devadatta.",
+      "voice": "identification",
+      "evidence": "primary",
+      "sha256": "1541a9f266a35514a56e4c8b34329c00f42d5dcb4c503faa7ec3eb2f2433a9b9"
+    },
+    {
+      "id": "canes",
+      "source": "J",
+      "locator": "20",
+      "lines": [
+        10420,
+        10433
+      ],
+      "place": "Kosala → Ketaka wood",
+      "people": [
+        "Teacher",
+        "monks"
+      ],
+      "reading": "Monks ask why the canes near the lake are hollow.",
+      "voice": "occasion",
+      "evidence": "primary",
+      "sha256": "481561ec51268a4ffad8a531a973d518c7a67e5bb9d03feb6c9ce66f999cbad5"
+    },
+    {
+      "id": "pond",
+      "source": "J",
+      "locator": "20",
+      "lines": [
+        10437,
+        10452
+      ],
+      "place": "forest → pond",
+      "people": [
+        "monkey king",
+        "water demon"
+      ],
+      "reading": "The troop waits beside the pond. A demon lives in the water.",
+      "voice": "past",
+      "evidence": "primary",
+      "sha256": "b3f8457ea179c1a77492295f373031b0d7b02ff79a53a9fae8a254c97fb73f06"
+    },
+    {
+      "id": "drink",
+      "source": "J",
+      "locator": "20",
+      "lines": [
+        10536,
+        10544
+      ],
+      "place": "bank → forest",
+      "people": [
+        "monkey king",
+        "troop"
+      ],
+      "reading": "The monkeys drink through canes from the bank and go back to the forest.",
+      "voice": "past",
+      "evidence": "primary",
+      "sha256": "104f83f84b44059dc69b12d6297c9ba10f15b2e575ccc22672a9c259958b0cc5"
+    },
+    {
+      "id": "twenty",
+      "source": "J",
+      "locator": "20",
+      "lines": [
+        10548,
+        10553
+      ],
+      "place": null,
+      "people": [
+        "monkey king",
+        "Teacher",
+        "water demon",
+        "Devadatta"
+      ],
+      "reading": "The monkey king is the Teacher. The demon is Devadatta.",
+      "voice": "identification",
+      "evidence": "primary",
+      "sha256": "78740a364d6f6d9943d05448b3d60d9507275ca8c9a67a9c0655e7f133ae6d51"
+    }
+  ],
+  "lanes": [
+    {
+      "name": "1",
+      "anchors": [
+        "friends",
+        "split",
+        "discard",
+        "retain",
+        "mart",
+        "one"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "2",
+      "anchors": [
+        "monk",
+        "loop",
+        "spring",
+        "two"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "3",
+      "anchors": [
+        "lesson",
+        "cross",
+        "boat",
+        "three"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "20",
+      "anchors": [
+        "canes",
+        "pond",
+        "drink",
+        "twenty"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "relations": [
+    {
+      "source": "wise merchant",
+      "link": "identified with",
+      "target": "Teacher",
+      "anchor": "one",
+      "evidence": "primary"
+    },
+    {
+      "source": "foolish merchant",
+      "link": "identified with",
+      "target": "Devadatta",
+      "anchor": "one",
+      "evidence": "primary"
+    },
+    {
+      "source": "page",
+      "link": "identified with",
+      "target": "discouraged monk",
+      "anchor": "two",
+      "evidence": "primary"
+    },
+    {
+      "source": "leader",
+      "link": "identified with",
+      "target": "Teacher",
+      "anchor": "two",
+      "evidence": "primary"
+    },
+    {
+      "source": "wise dealer",
+      "link": "identified with",
+      "target": "Teacher",
+      "anchor": "three",
+      "evidence": "primary"
+    },
+    {
+      "source": "foolish dealer",
+      "link": "identified with",
+      "target": "Devadatta",
+      "anchor": "three",
+      "evidence": "primary"
+    },
+    {
+      "source": "monkey king",
+      "link": "identified with",
+      "target": "Teacher",
+      "anchor": "twenty",
+      "evidence": "primary"
+    },
+    {
+      "source": "water demon",
+      "link": "identified with",
+      "target": "Devadatta",
+      "anchor": "twenty",
+      "evidence": "primary"
+    }
+  ],
+  "campVisits": [
+    "camp",
+    "night road",
+    "camp"
+  ],
+  "pondEntry": false,
+  "orderAcrossBirths": null,
+  "rejectedPG": 34889,
+  "dispute": {
+    "evidence": "disputed",
+    "claim": "Is the monk in No. 3 the disappointed merchant reborn?",
+    "decision": "The comparison in the opening and the naming at the close do different work. Only the latter supplies a rebirth edge.",
+    "anchors": [
+      "lesson",
+      "three"
+    ]
+  },
+  "plates": [
+    {
+      "grammar": "itinerary",
+      "name": "Water on the road",
+      "brief": "Separate the two caravans of No. 1 from the loop of No. 2. The pond has a bank stop only.",
+      "evidence": "inferred"
+    },
+    {
+      "grammar": "timeline",
+      "name": "Return to the question",
+      "brief": "Use a strip per story. Step into the earlier birth and then return to the sermon. Do not interpolate years between lives.",
+      "evidence": "inferred"
+    },
+    {
+      "grammar": "matrix",
+      "name": "Who was whom?",
+      "brief": "Use separate rows for each past role. Enable a cell only on reaching the closing identification.",
+      "evidence": "inferred"
+    }
+  ],
+  "selfCheck": "import copy, json, hashlib, os\nfrom pathlib import Path\nif not __debug__:\n    raise RuntimeError(\"Enable Python assertions\")\nd = json.loads(Path('research/expansion-v7/jataka-tales.json').read_text(encoding='utf-8'))\ndef check(x):\n    src, rows = x['sources'], x['anchors']\n    a = {r['id']:r for r in rows}\n    assert list(a) == [\"friends\",\"split\",\"discard\",\"retain\",\"mart\",\"one\",\"monk\",\"loop\",\"spring\",\"two\",\"lesson\",\"cross\",\"boat\",\"three\",\"canes\",\"pond\",\"drink\",\"twenty\"] and len(a) == len(rows)\n    assert x['id'] == 'expansion-v7/jataka-tales' and x['targets'] == [\"jataka-tales\",\"jataka-tales-births\",\"jataka-tales-roles\",\"jataka-tales-water\"]\n    assert list(src) == [\"J\",\"X\"]\n    assert [s['url'] for s in src.values()] == [\"https://www.gutenberg.org/cache/epub/51880/pg51880.txt\",\"https://www.gutenberg.org/ebooks/34889\"]\n    assert all(s['rights'] and s['citation'] for s in src.values())\n    assert [r['evidence'] for r in rows] == [\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\"]\n    assert all(r['locator'] and r['voice'] and r['reading'] and r['source'] in src for r in rows)\n    assert all(r['evidence'] != 'primary' or src[r['source']]['evidence'] == 'primary' for r in rows)\n    assert all(r['evidence'] == 'inferred' and len(r['anchors']) >= 2 and set(r['anchors']) <= a.keys() for r in x['lanes'])\n    assert len(x['lanes']) == 4\n    for r in x['relations']:\n        assert r['anchor'] in a and r['evidence'] == a[r['anchor']]['evidence']\n        assert {r['source'], r['target']} <= set(a[r['anchor']]['people']) and r['source'] != r['target']\n    assert len(x['relations']) == 8\n    assert x['dispute']['evidence'] == 'disputed' and set(x['dispute']['anchors']) <= a.keys()\n    assert len(x['plates']) == 3 and all(p['evidence']=='inferred' and p['brief'] for p in x['plates'])\n    for key,meta in src.items():\n        if 'pg' not in meta: continue\n        n = meta['pg']\n        assert meta['catalogue'] == f'https://www.gutenberg.org/ebooks/{n}'\n        assert meta['url'] == f'https://www.gutenberg.org/cache/epub/{n}/pg{n}.txt'\n        spans = [r for r in rows if r['source'] == key]\n        assert all(1 <= r['lines'][0] <= r['lines'][1] <= meta['lastLine'] and len(r['sha256']) == 64 for r in spans)\n        if os.getenv('MYTHOGRAPH_TEXTS'):\n            raw = (Path(os.environ['MYTHOGRAPH_TEXTS']) / f'pg{n}.txt').read_bytes()\n            assert hashlib.sha256(raw).hexdigest() == meta['sha256']\n            lines = raw.decode('utf-8-sig').splitlines()\n            for r in spans:\n                lo,hi = r['lines']\n                assert hashlib.sha256('\\n'.join(lines[lo-1:hi]).encode()).hexdigest() == r['sha256']\n    assert src['J']['pg']==51880 and x['rejectedPG']==34889 and not any(r['source']=='X' for r in rows)\n    for lane in x['lanes']:\n        group = [a[k] for k in lane['anchors']]\n        assert all(r['locator']==lane['name'] for r in group)\n        assert group[0]['voice']=='occasion' and group[-1]['voice']=='identification'\n        assert all(r['voice']=='past' for r in group[1:-1])\n    assert all(a[r['anchor']]['voice']=='identification' for r in x['relations'])\n    assert {r['source']:r['target'] for r in x['relations']} == {'wise merchant':'Teacher','foolish merchant':'Devadatta','page':'discouraged monk','leader':'Teacher','wise dealer':'Teacher','foolish dealer':'Devadatta','monkey king':'Teacher','water demon':'Devadatta'}\n    assert x['campVisits'][0]==x['campVisits'][2] and x['pondEntry'] is False\n    assert x['orderAcrossBirths'] is None\n    payload = {k:v for k,v in x.items() if k != 'selfCheck'}\n    assert hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest() == '12504eb513348b987e01425494fe6441c98db20be1fa75af067df80fe74259a6', 'digest'\ncheck(d)\nmutations = [\n    lambda x: x['anchors'].append(x['anchors'][0]),\n    lambda x: x['anchors'][0].update(evidence='inferred'),\n    lambda x: x['lanes'][0]['anchors'].append('ghost'),\n    lambda x: x['relations'][0].update(target='ghost'),\n    lambda x: x['dispute'].update(evidence='primary'),\n    lambda x: x['plates'][1].update(evidence='primary'),\n    lambda x: x['sources']['J'].update(pg=34889),\n    lambda x: x['lanes'][1]['anchors'].append('pond'),\n    lambda x: x['relations'][2].update(target='Teacher'),\n    lambda x: x['campVisits'].__setitem__(2,'market'),\n    lambda x: x.update(pondEntry=True),\n    lambda x: x.update(orderAcrossBirths=[1,2,3,20]),\n]\nfor mutate in mutations:\n    bad = copy.deepcopy(d)\n    mutate(bad)\n    try:\n        check(bad)\n    except AssertionError as err:\n        if err.args == ('digest',): raise\n    else:\n        raise AssertionError('mutation accepted')\nprint('PASS', len(mutations))"
+}

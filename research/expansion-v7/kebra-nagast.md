@@ -64,7 +64,7 @@ Selected chapters 22–86 in Budge. The sequence preserves the interruption betw
 
 ## Replay
 
-For optional edition checks, set `MYTHOGRAPH_W38_SOURCES` to a directory of the cited HTML responses saved as the source key plus `.htm` (for example `B22.htm`). Hash the raw bytes before decoding. A changed digest calls for review of the page, including any wrapper changes.
+For optional edition checks, set `MYTHOGRAPH_W38_SOURCES` to a directory of the cited HTML responses saved as the source key plus `.htm` (for example `B22.htm`). The host adds a different script to each response. The replay decodes UTF-8, extracts nonempty paragraphs and level 1–3 headings with the standard library HTML parser, separates inline text runs by spaces, collapses whitespace and joins the blocks with LF. It hashes the resulting UTF-8 bytes without a final newline. Changes to the chapter body require review. Scripts and navigation outside the text remain outside the digest.
 
 High for the sequence and name changes in Budge. The identifications of sites and alignment of journey reports remain open. Run in a trusted checkout from the repository root. The offline controls check the proposed structure and bind the cited observations and source records to a SHA-256 digest. They do not refetch the witnesses.
 

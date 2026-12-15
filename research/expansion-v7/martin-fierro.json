@@ -1,0 +1,511 @@
+{
+  "id": "expansion-v7/martin-fierro",
+  "title": "Martín Fierro | What did the crossing cost?",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "summary": "Set two Spanish poems against Fierro’s ten-year reckoning. Track a promised relief, two kinds of absence and the late disclosure of Cruz’s son.",
+  "targets": [
+    "martin-fierro",
+    "martin-fierro-years",
+    "martin-fierro-kin",
+    "martin-fierro-voices"
+  ],
+  "confidence": "Two Spanish texts by José Hernández, referenced independently by canto and file line. The reconstruction covers selected turns in the singers’ accounts. No modern boundary, measured frontier post or English translation has been certified.",
+  "sources": {
+    "I": {
+      "pg": 14765,
+      "citation": "El Gaucho Martín Fierro · 1872 poem",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/14765/pg14765.txt",
+      "catalogue": "https://www.gutenberg.org/ebooks/14765",
+      "rights": "Public domain in the US per Gutenberg.",
+      "sha256": "5c5e06392f16923b673787c9d2befec093daadf7d0c1e72329543af54d24df26",
+      "lastLine": 3274
+    },
+    "V": {
+      "pg": 15066,
+      "citation": "La Vuelta de Martín Fierro · 1879 continuation",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/15066/pg15066.txt",
+      "catalogue": "https://www.gutenberg.org/ebooks/15066",
+      "rights": "Public domain in the US per Gutenberg.",
+      "sha256": "9f28e02fd61ef9587239302ec25dd01c19bffe0b0145a29b8787fd45f9485f03",
+      "lastLine": 6948
+    }
+  },
+  "limits": "Place labels describe the pampas in the poems. Fierro uses “desierto” for inhabited territory. Do not draw empty land or use his hostile terms for Indigenous people as population labels. The poem’s account of Black and Indigenous people calls for attributed speech and a visible warning about racism and violence. Do not turn the poet, Fierro, Cruz and the closing narrative voice into one speaker.",
+  "anchors": [
+    {
+      "id": "home",
+      "source": "I",
+      "locator": "III",
+      "lines": [
+        514,
+        530
+      ],
+      "place": "rancho",
+      "people": [
+        "Fierro",
+        "children"
+      ],
+      "reading": "The singer remembers his family and property and anticipates the ruin awaiting him.",
+      "voice": "anticipation",
+      "evidence": "primary",
+      "sha256": "8c7b701361ef4ff8a3973257b84d9a11cf8185d2c53ae7b0a8c5fbd334820f15"
+    },
+    {
+      "id": "roundup",
+      "source": "I",
+      "locator": "III",
+      "lines": [
+        540,
+        554
+      ],
+      "place": "gathering",
+      "people": [
+        "judge",
+        "Fierro"
+      ],
+      "reading": "Fierro is singing when the justice of the peace rounds up men.",
+      "voice": "narration",
+      "evidence": "primary",
+      "sha256": "ef62ff9b3dc1c711e1a91f55a83faa7f3f1bbd7202af12aed4f01aaa4eb22bf7"
+    },
+    {
+      "id": "term",
+      "source": "I",
+      "locator": "III",
+      "lines": [
+        604,
+        610
+      ],
+      "place": "frontier assignment",
+      "people": [
+        "judge",
+        "Fierro"
+      ],
+      "reading": "The judge promises relief in six months.",
+      "voice": "promise",
+      "evidence": "primary",
+      "sha256": "eb239c0e596d7fe8ebe81e15b58109509c9049a7b08455c282de4f7c818bea4f"
+    },
+    {
+      "id": "post",
+      "source": "I",
+      "locator": "III",
+      "lines": [
+        613,
+        640
+      ],
+      "place": "frontier",
+      "people": [
+        "Fierro"
+      ],
+      "reading": "Fierro lists what he brings with him and sets off for service.",
+      "voice": "narration",
+      "evidence": "primary",
+      "sha256": "20b9d23f7a5d946064513bc3f8a152038f03e21d4797dc2b1d6d55b579e41c8b"
+    },
+    {
+      "id": "ruin",
+      "source": "I",
+      "locator": "VI",
+      "lines": [
+        1456,
+        1491
+      ],
+      "place": "home district",
+      "people": [
+        "Fierro"
+      ],
+      "reading": "He deserts, reaches his home district after three years and finds the ruined site.",
+      "voice": "recollection",
+      "evidence": "primary",
+      "sha256": "c8a4905b98263e3df25a71dada79f9479ea3f1bdbdedd0e7b535b68a8bcc6982"
+    },
+    {
+      "id": "ally",
+      "source": "I",
+      "locator": "IX",
+      "lines": [
+        2329,
+        2342
+      ],
+      "place": "open country",
+      "people": [
+        "Cruz",
+        "Fierro"
+      ],
+      "reading": "Cruz takes Fierro’s side against the patrol.",
+      "voice": "narration",
+      "evidence": "primary",
+      "sha256": "781363e35e0567220aedb7f17c77acbcef5893f387b9672fd97f6d8366049297"
+    },
+    {
+      "id": "break",
+      "source": "I",
+      "locator": "XIII",
+      "lines": [
+        3202,
+        3216
+      ],
+      "place": null,
+      "people": [
+        "singer"
+      ],
+      "reading": "The singer breaks the guitar.",
+      "voice": "frame",
+      "evidence": "primary",
+      "sha256": "89d007256ad303bb87df3aed415d07ee3e7987f5881bcf37b6e5085659a9cb34"
+    },
+    {
+      "id": "cross",
+      "source": "I",
+      "locator": "XIII",
+      "lines": [
+        3227,
+        3248
+      ],
+      "place": "estancia → frontier → pampa",
+      "people": [
+        "Cruz",
+        "Fierro"
+      ],
+      "reading": "Both cross. The closing voice leaves their fate open.",
+      "voice": "frame",
+      "evidence": "primary",
+      "sha256": "a8435eb8001ccba0dec91c97b32801594681e75d538f193bbd1ed26287f56a2b"
+    },
+    {
+      "id": "resume",
+      "source": "V",
+      "locator": "II",
+      "lines": [
+        561,
+        567
+      ],
+      "place": "pampa",
+      "people": [
+        "Fierro",
+        "Cruz"
+      ],
+      "reading": "The crossing is retold from inside the travelling party.",
+      "voice": "recollection",
+      "evidence": "primary",
+      "sha256": "99e4d3bd8f771f38d7fc2bc2694782a1807391c6b78cecf0d91e5d09c4d07829"
+    },
+    {
+      "id": "apart",
+      "source": "V",
+      "locator": "III",
+      "lines": [
+        824,
+        842
+      ],
+      "place": "across frontier",
+      "people": [
+        "Cruz",
+        "Fierro"
+      ],
+      "reading": "Their enforced separation lasts about two years or more in Fierro’s account.",
+      "voice": "narration",
+      "evidence": "primary",
+      "sha256": "617ff06e331c577f8b7fa84c613f1b7445ed60d75beb20c028baf2efb74a9120"
+    },
+    {
+      "id": "charge",
+      "source": "V",
+      "locator": "VI",
+      "lines": [
+        1517,
+        1547
+      ],
+      "place": "across frontier",
+      "people": [
+        "Cruz",
+        "Fierro",
+        "unnamed son"
+      ],
+      "reading": "Cruz asks Fierro to find the son he left behind. Cruz dies.",
+      "voice": "narration",
+      "evidence": "primary",
+      "sha256": "df6c41df35a3f7f6120e22a373779a55a99347983d413a6953609e9cbc0de7ad"
+    },
+    {
+      "id": "flight",
+      "source": "V",
+      "locator": "X",
+      "lines": [
+        2147,
+        2164
+      ],
+      "place": "pampa",
+      "people": [
+        "Fierro",
+        "captive woman"
+      ],
+      "reading": "Fierro offers his horse to the woman.",
+      "voice": "narration",
+      "evidence": "primary",
+      "sha256": "142711a8d537ed85209667c5ee0ed8b344530d39bd97d3de26fc6284178d9b23"
+    },
+    {
+      "id": "part",
+      "source": "V",
+      "locator": "X",
+      "lines": [
+        2373,
+        2387
+      ],
+      "place": "estancia",
+      "people": [
+        "Fierro",
+        "captive woman"
+      ],
+      "reading": "They reach an estancia and part.",
+      "voice": "narration",
+      "evidence": "primary",
+      "sha256": "3eb2eae34ab01120f8e57a7d03a11513b33cf4b21027e51dcae0fe0b22f0d2b4"
+    },
+    {
+      "id": "reckon",
+      "source": "V",
+      "locator": "XI",
+      "lines": [
+        2421,
+        2436
+      ],
+      "place": null,
+      "people": [
+        "Fierro"
+      ],
+      "reading": "The singer qualifies his sum of three years in service, two as a fugitive and five beyond the line.",
+      "voice": "retrospect",
+      "evidence": "primary",
+      "sha256": "74ac6ce29529ff5bbe0ef4ae763604a4c5f677918a4c1a2e07c372b8c3bb0a8f"
+    },
+    {
+      "id": "sons",
+      "source": "V",
+      "locator": "XI",
+      "lines": [
+        2487,
+        2512
+      ],
+      "place": "horse race",
+      "people": [
+        "Fierro",
+        "sons"
+      ],
+      "reading": "The two sons present hear his name and approach without recognizing his appearance.",
+      "voice": "narration",
+      "evidence": "primary",
+      "sha256": "889367fe6d952064bfad81d0780c9d54ebe097d9721353e1d6dee9cfe29c8646"
+    },
+    {
+      "id": "name",
+      "source": "V",
+      "locator": "XX",
+      "lines": [
+        4182,
+        4222
+      ],
+      "place": "gathering",
+      "people": [
+        "Picardía",
+        "Fierro",
+        "sons"
+      ],
+      "reading": "Another voice enters under the name Picardía.",
+      "voice": "frame",
+      "evidence": "primary",
+      "sha256": "fb6b006c5f85bf68a78c7d9279911bacae928324776c05f389710958afd1abfc"
+    },
+    {
+      "id": "father",
+      "source": "V",
+      "locator": "XXVI",
+      "lines": [
+        5061,
+        5083
+      ],
+      "place": null,
+      "people": [
+        "Picardía",
+        "Cruz"
+      ],
+      "reading": "Picardía relates learning that Sergeant Cruz was his father.",
+      "voice": "recollection",
+      "evidence": "primary",
+      "sha256": "1f89eda4006637102d5f22cdbe5b0e9f094441c165705ed177fb8cd2bd2f60ec"
+    },
+    {
+      "id": "audience",
+      "source": "V",
+      "locator": "XXXI",
+      "lines": [
+        6518,
+        6529
+      ],
+      "place": null,
+      "people": [
+        "Fierro",
+        "sons",
+        "Picardía"
+      ],
+      "reading": "Fierro addresses his sons and Cruz’s son before their separation.",
+      "voice": "frame",
+      "evidence": "primary",
+      "sha256": "ae3f05fc8461dfb3827d3697024e2fe78e752ce1c73a1db219f6470a428c13e5"
+    },
+    {
+      "id": "disperse",
+      "source": "V",
+      "locator": "XXXIII",
+      "lines": [
+        6783,
+        6799
+      ],
+      "place": null,
+      "people": [
+        "Fierro",
+        "sons",
+        "Picardía"
+      ],
+      "reading": "The four separate. An agreement to change names is disclosed, a promise withheld.",
+      "voice": "frame",
+      "evidence": "primary",
+      "sha256": "69f09810d1beff812241a24c6ffa47a1c53b196e2184a5b058432952fcad1e39"
+    }
+  ],
+  "lanes": [
+    {
+      "name": "First poem",
+      "anchors": [
+        "home",
+        "roundup",
+        "term",
+        "post",
+        "ruin",
+        "ally",
+        "break",
+        "cross"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "Return",
+      "anchors": [
+        "resume",
+        "apart",
+        "charge",
+        "flight",
+        "part",
+        "reckon",
+        "sons"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "Filial disclosure",
+      "anchors": [
+        "charge",
+        "name",
+        "father",
+        "audience",
+        "disperse"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "relations": [
+    {
+      "source": "judge",
+      "link": "promises relief to",
+      "target": "Fierro",
+      "anchor": "term",
+      "evidence": "primary"
+    },
+    {
+      "source": "Cruz",
+      "link": "sides with",
+      "target": "Fierro",
+      "anchor": "ally",
+      "evidence": "primary"
+    },
+    {
+      "source": "Cruz",
+      "link": "entrusts request to",
+      "target": "Fierro",
+      "anchor": "charge",
+      "evidence": "primary"
+    },
+    {
+      "source": "Fierro",
+      "link": "father of",
+      "target": "sons",
+      "anchor": "sons",
+      "evidence": "primary"
+    },
+    {
+      "source": "Cruz",
+      "link": "father of",
+      "target": "Picardía",
+      "anchor": "father",
+      "evidence": "primary"
+    }
+  ],
+  "reckoning": {
+    "anchor": "reckon",
+    "evidence": "primary",
+    "service": 3,
+    "fugitive": 2,
+    "beyond": 5,
+    "total": 10,
+    "unit": "years",
+    "reliefPromiseMonths": 6,
+    "separation": {
+      "anchor": "apart",
+      "within": "beyond",
+      "estimate": 2,
+      "qualifier": "about, at least"
+    }
+  },
+  "closingParty": [
+    "Fierro",
+    "first son",
+    "second son",
+    "Picardía"
+  ],
+  "destinations": null,
+  "aliases": null,
+  "dispute": {
+    "evidence": "disputed",
+    "claim": "Does the separation increase the total time away to twelve years?",
+    "decision": "Count it inside the five years already included in the singer’s sum. Keep his estimate on a relative axis.",
+    "anchors": [
+      "apart",
+      "reckon"
+    ]
+  },
+  "plates": [
+    {
+      "grammar": "itinerary",
+      "name": "Companions at the crossing",
+      "brief": "Use a schematic route. Split the first homecoming from the return over the frontier. Keep the four final departures open.",
+      "evidence": "inferred"
+    },
+    {
+      "grammar": "timeline",
+      "name": "Compare intervals",
+      "brief": "Show the unfulfilled six-month promise above the three-year bar. Nest the uncertain separation in the last bar.",
+      "evidence": "inferred"
+    },
+    {
+      "grammar": "genealogy",
+      "name": "A son without a name",
+      "brief": "Show Cruz’s unnamed son first. Reveal the link to Picardía in XXVI, with an explicit pointer back to VI.",
+      "evidence": "inferred"
+    }
+  ],
+  "selfCheck": "import copy, json, hashlib, os\nfrom pathlib import Path\nif not __debug__:\n    raise RuntimeError(\"Enable Python assertions\")\nd = json.loads(Path('research/expansion-v7/martin-fierro.json').read_text(encoding='utf-8'))\ndef check(x):\n    src, rows = x['sources'], x['anchors']\n    a = {r['id']:r for r in rows}\n    assert list(a) == [\"home\",\"roundup\",\"term\",\"post\",\"ruin\",\"ally\",\"break\",\"cross\",\"resume\",\"apart\",\"charge\",\"flight\",\"part\",\"reckon\",\"sons\",\"name\",\"father\",\"audience\",\"disperse\"] and len(a) == len(rows)\n    assert x['id'] == 'expansion-v7/martin-fierro' and x['targets'] == [\"martin-fierro\",\"martin-fierro-years\",\"martin-fierro-kin\",\"martin-fierro-voices\"]\n    assert list(src) == [\"I\",\"V\"]\n    assert [s['url'] for s in src.values()] == [\"https://www.gutenberg.org/cache/epub/14765/pg14765.txt\",\"https://www.gutenberg.org/cache/epub/15066/pg15066.txt\"]\n    assert all(s['rights'] and s['citation'] for s in src.values())\n    assert [r['evidence'] for r in rows] == [\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\",\"primary\"]\n    assert all(r['locator'] and r['voice'] and r['reading'] and r['source'] in src for r in rows)\n    assert all(r['evidence'] != 'primary' or src[r['source']]['evidence'] == 'primary' for r in rows)\n    assert all(r['evidence'] == 'inferred' and len(r['anchors']) >= 2 and set(r['anchors']) <= a.keys() for r in x['lanes'])\n    assert len(x['lanes']) == 3\n    for r in x['relations']:\n        assert r['anchor'] in a and r['evidence'] == a[r['anchor']]['evidence']\n        assert {r['source'], r['target']} <= set(a[r['anchor']]['people']) and r['source'] != r['target']\n    assert len(x['relations']) == 5\n    assert x['dispute']['evidence'] == 'disputed' and set(x['dispute']['anchors']) <= a.keys()\n    assert len(x['plates']) == 3 and all(p['evidence']=='inferred' and p['brief'] for p in x['plates'])\n    for key,meta in src.items():\n        if 'pg' not in meta: continue\n        n = meta['pg']\n        assert meta['catalogue'] == f'https://www.gutenberg.org/ebooks/{n}'\n        assert meta['url'] == f'https://www.gutenberg.org/cache/epub/{n}/pg{n}.txt'\n        spans = [r for r in rows if r['source'] == key]\n        assert all(1 <= r['lines'][0] <= r['lines'][1] <= meta['lastLine'] and len(r['sha256']) == 64 for r in spans)\n        if os.getenv('MYTHOGRAPH_TEXTS'):\n            raw = (Path(os.environ['MYTHOGRAPH_TEXTS']) / f'pg{n}.txt').read_bytes()\n            assert hashlib.sha256(raw).hexdigest() == meta['sha256']\n            lines = raw.decode('utf-8-sig').splitlines()\n            for r in spans:\n                lo,hi = r['lines']\n                assert hashlib.sha256('\\n'.join(lines[lo-1:hi]).encode()).hexdigest() == r['sha256']\n    r=x['reckoning']\n    assert [r[k] for k in ('service','fugitive','beyond')]==[3,2,5]\n    assert r['total']==r['service']+r['fugitive']+r['beyond'] and r['reliefPromiseMonths']==6\n    assert r['separation']['within']=='beyond' and r['separation']['estimate']==2\n    assert a['cross']['source']=='I' and a['resume']['source']=='V' and a['cross']['voice']=='frame'\n    assert a['term']['voice']=='promise' and a['father']['locator']=='XXVI'\n    assert x['relations'][-1]['source']=='Cruz' and x['relations'][-1]['target']=='Picardía'\n    assert len(set(x['closingParty']))==4 and x['destinations'] is None and x['aliases'] is None\n    payload = {k:v for k,v in x.items() if k != 'selfCheck'}\n    assert hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest() == 'f90b561cef3475496719ed0617035fac48c4a78c9ee03ff7593d4dc5184bc172', 'digest'\ncheck(d)\nmutations = [\n    lambda x: x['anchors'].append(x['anchors'][0]),\n    lambda x: x['anchors'][0].update(evidence='inferred'),\n    lambda x: x['lanes'][0]['anchors'].append('ghost'),\n    lambda x: x['relations'][0].update(target='ghost'),\n    lambda x: x['dispute'].update(evidence='primary'),\n    lambda x: x['plates'][1].update(evidence='primary'),\n    lambda x: x['reckoning'].update(total=12),\n    lambda x: x['reckoning']['separation'].update(within='fugitive'),\n    lambda x: x['anchors'][2].update(voice='completed'),\n    lambda x: x['anchors'][16].update(locator='VI'),\n    lambda x: x['closingParty'].pop(),\n    lambda x: x.update(aliases=['unknown']),\n]\nfor mutate in mutations:\n    bad = copy.deepcopy(d)\n    mutate(bad)\n    try:\n        check(bad)\n    except AssertionError as err:\n        if err.args == ('digest',): raise\n    else:\n        raise AssertionError('mutation accepted')\nprint('PASS', len(mutations))"
+}
