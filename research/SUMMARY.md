@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 258 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 263 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -77,6 +77,12 @@ The first five starters index 745 reading units and 307 selected passages across
 Replay 374 passages across Dead Souls, Germinal, The Golden Ass, Middlemarch and The Woman in White. Compare the spoken and calculated prices in Gogol, distinguish the three mine depths in Zola and test the altered register against its copy in Collins. Six sample datasets pass the Wave 17 schemas.
 
 [dead-souls](expansion-v4/dead-souls.md) · [germinal](expansion-v4/germinal.md) · [golden-ass](expansion-v4/golden-ass.md) · [middlemarch](expansion-v4/middlemarch.md) · [woman-in-white](expansion-v4/woman-in-white.md) · [Baseline 470c465](https://github.com/spincyc/mythograph/tree/470c4655218c9e1405b0cdec11593f8bb841244e)
+
+### Wave 25 · Count the march, mark the days and follow the telling
+
+The five dossiers carry 379 passage records. Xenophon’s rolls have changing scopes. Crusoe’s post, journal and ship dates disagree. The Lusiads and Táin separate voyage or catalogue order from the action. Six biblical parallels in Jane Eyre resolve to the expected verses in the local reader. Each dossier includes a tested Wave 17 dataset.
+
+[anabasis](expansion-v4/anabasis.md) · [robinson-crusoe](expansion-v4/robinson-crusoe.md) · [lusiads](expansion-v4/lusiads.md) · [tain](expansion-v4/tain.md) · [jane-eyre](expansion-v4/jane-eyre.md) · [Baseline c14b71e](https://github.com/spincyc/mythograph/tree/c14b71e1c71d30418534795daca13b6ee6ff6dd8)
 
 ## Waves 15–21
 

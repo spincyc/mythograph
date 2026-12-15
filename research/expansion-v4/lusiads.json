@@ -1,0 +1,2506 @@
+{
+  "id": "lusiads",
+  "title": "The Lusiads | The voyage told twice",
+  "summary": "Read the ten books of Mickle’s Lusiad with a second cursor for voyage order. Separate the captain’s history at Melinda, the pilot’s diversion, the Catual’s pictures and a globe full of places the fleet never visits.",
+  "confidence": "The English verse and editorial apparatus were checked directly in PG 32528. Claims about Portuguese readings come through notes and remain secondary. No Portuguese text or navigation log collated. Geographic alignment and frame joins are editorial.",
+  "targets": [
+    "lusiads",
+    "lusiads-timeline",
+    "lusiads-genealogy",
+    "lusiads-route",
+    "lusiads-sky",
+    "lusiads-globe"
+  ],
+  "baseline": "c14b71e1c71d30418534795daca13b6ee6ff6dd8",
+  "rank": {
+    "source": "research/expansion-v3/ranking.md",
+    "position": 16,
+    "score": 42
+  },
+  "citations": [
+    {
+      "type": "primary",
+      "label": "Luís de Camões, The Lusiad, translated by William Julius Mickle, revised by E. Richmond Hodges, fifth edition, London, 1877. PG 32528 lines 56–83.",
+      "url": "https://www.gutenberg.org/cache/epub/32528/pg32528.txt"
+    }
+  ],
+  "edition": {
+    "id": "pg32528",
+    "evidence": "primary",
+    "url": "https://www.gutenberg.org/cache/epub/32528/pg32528.txt",
+    "sha256": "370af2900c620b935e0c6cc80297776a49444b2486639cbecefbfc8e780edf13",
+    "bytes": 1045418,
+    "lines": 20012,
+    "rule": "Raw UTF-8 splitlines from header, closed ranges starting at one. Verse spans exclude arguments, terminal prose, the dissertation and endnotes. Keep the seven printed lines after marker 680 visible as a distinct tail. Neither physical lines nor indentation supply Portuguese stanza numbers. Passage hashes use LF between lines with no added terminator."
+  },
+  "geography": {
+    "credit": "GeoNames CC BY 4.0",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://download.geonames.org/export/dump/cities1000.zip",
+    "member": "cities1000.txt",
+    "memberSHA256": "e2c1c027a38a429251efe9a183345fe560856700daa72389071d9a95345987e8",
+    "scope": "Modern town centres in decimal degrees. Town-level only. No surveyed anchorage, landfall, historical shoreline or route derived. GeoNames entries are secondary. Aligning a spelling and assigning a narrative role is inferred.",
+    "malindi": {
+      "evidence": "secondary",
+      "url": "https://museums.or.ke/the-portuguese-chapel/",
+      "locator": "Opening paragraph on Vasco da Gama’s arrival at Malindi. Compare the edition’s east African city in note 160 at 14087."
+    },
+    "ancient": {
+      "evidence": "secondary",
+      "source": "https://pleiades.stoa.org/places",
+      "member": "pleiades-places-latest.csv.gz",
+      "sha256": "f3c995ed6b5f5adb3ed49af0c8c1f9a7a008084114e015018334a2890391e5b3",
+      "credit": "Pleiades contributors, representative points for classical comparisons only. No anchorage or archaeological boundary inferred."
+    }
+  },
+  "readingIndex": [
+    {
+      "id": "lusiads-01",
+      "book": 1,
+      "heading": "BOOK I.",
+      "headingLine": 2962,
+      "argument": [
+        2964,
+        2977
+      ],
+      "lines": [
+        2978,
+        3834
+      ],
+      "editorialTitle": "The council and the pilot",
+      "anchors": [
+        "opening",
+        "council",
+        "opposition",
+        "verdict",
+        "harbour",
+        "italics",
+        "swerve",
+        "miss",
+        "mombas"
+      ]
+    },
+    {
+      "id": "lusiads-02",
+      "book": 2,
+      "heading": "BOOK II.",
+      "headingLine": 3841,
+      "argument": [
+        3843,
+        3856
+      ],
+      "lines": [
+        3857,
+        4720
+      ],
+      "editorialTitle": "The false shrine and the host",
+      "anchors": [
+        "evening",
+        "shrine",
+        "report",
+        "bar",
+        "future",
+        "warning",
+        "melinda",
+        "greeting"
+      ]
+    },
+    {
+      "id": "lusiads-03",
+      "book": 3,
+      "heading": "BOOK III.",
+      "headingLine": 4728,
+      "argument": [
+        4730,
+        4752
+      ],
+      "lines": [
+        4753,
+        5952
+      ],
+      "editorialTitle": "Vasco tells Portugal’s past",
+      "anchors": [
+        "reply",
+        "lusus",
+        "henry",
+        "ourique",
+        "lisbon",
+        "learning",
+        "union",
+        "inez",
+        "succession"
+      ]
+    },
+    {
+      "id": "lusiads-04",
+      "book": 4,
+      "heading": "BOOK IV.",
+      "headingLine": 5971,
+      "argument": [
+        5973,
+        5998
+      ],
+      "lines": [
+        5999,
+        6850
+      ],
+      "editorialTitle": "The commission and its critics",
+      "anchors": [
+        "john",
+        "nunio",
+        "rivers",
+        "commission",
+        "brother",
+        "shore",
+        "protest"
+      ]
+    },
+    {
+      "id": "lusiads-05",
+      "book": 5,
+      "heading": "BOOK V.",
+      "headingLine": 6858,
+      "argument": [
+        6860,
+        6877
+      ],
+      "lines": [
+        6878,
+        7744
+      ],
+      "editorialTitle": "The remembered outward passage",
+      "anchors": [
+        "departure",
+        "madeira",
+        "cape-green",
+        "stars",
+        "cloud",
+        "spirit",
+        "adamastor",
+        "north",
+        "catchup"
+      ]
+    },
+    {
+      "id": "lusiads-06",
+      "book": 6,
+      "heading": "BOOK VI.",
+      "headingLine": 7752,
+      "argument": [
+        7754,
+        7773
+      ],
+      "lines": [
+        7774,
+        8561
+      ],
+      "editorialTitle": "Veloso’s interrupted story",
+      "anchors": [
+        "parting",
+        "winds",
+        "veloso",
+        "interruption",
+        "india"
+      ]
+    },
+    {
+      "id": "lusiads-07",
+      "book": 7,
+      "heading": "BOOK VII.",
+      "headingLine": 8596,
+      "argument": [
+        8598,
+        8613
+      ],
+      "lines": [
+        8614,
+        9375
+      ],
+      "editorialTitle": "At the court of Calicut",
+      "anchors": [
+        "calicut",
+        "welcome",
+        "mozaide",
+        "audience",
+        "flags"
+      ]
+    },
+    {
+      "id": "lusiads-08",
+      "book": 8,
+      "heading": "BOOK VIII.",
+      "headingLine": 9385,
+      "argument": [
+        9387,
+        9408
+      ],
+      "lines": [
+        9409,
+        10139
+      ],
+      "editorialTitle": "Paulus interprets the flags",
+      "anchors": [
+        "caption",
+        "dream",
+        "detention"
+      ]
+    },
+    {
+      "id": "lusiads-09",
+      "book": 9,
+      "heading": "BOOK IX.",
+      "headingLine": 10147,
+      "argument": [
+        10149,
+        10163
+      ],
+      "lines": [
+        10164,
+        11308
+      ],
+      "editorialTitle": "Captivity and the floating island",
+      "anchors": [
+        "battle",
+        "release",
+        "homeward",
+        "appeal",
+        "island",
+        "gloss"
+      ]
+    },
+    {
+      "id": "lusiads-10",
+      "book": 10,
+      "heading": "BOOK X.",
+      "headingLine": 11613,
+      "argument": [
+        11615,
+        11632
+      ],
+      "lines": [
+        11633,
+        12800
+      ],
+      "editorialTitle": "The song, the globe and the Tagus",
+      "anchors": [
+        "twilight",
+        "song",
+        "malacca",
+        "diu",
+        "ascent",
+        "outer",
+        "belt",
+        "wanderers",
+        "earth",
+        "ports",
+        "thomas",
+        "mecon",
+        "west",
+        "return",
+        "appeal-king"
+      ]
+    }
+  ],
+  "chronology": [
+    {
+      "id": "opening",
+      "book": 1,
+      "lines": [
+        2978,
+        2993
+      ],
+      "passageSHA256": "9e2468b71f82bbfc3da46cd49c67da087cf36411960bfa354fe487856a705cd2",
+      "evidence": "primary",
+      "mode": "proem",
+      "scene": "The announced arc runs from Lisbon toward Asia. The poet also announces the wars to be sung."
+    },
+    {
+      "id": "council",
+      "book": 1,
+      "lines": [
+        3124,
+        3131
+      ],
+      "passageSHA256": "1b262521fa0df071d10af53a2170b6c0705ddb23eba69a0135f06f0a99e8207a",
+      "evidence": "primary",
+      "mode": "divine",
+      "scene": "The fleet is already moving when Jove summons the celestial senate."
+    },
+    {
+      "id": "opposition",
+      "book": 1,
+      "lines": [
+        3209,
+        3232
+      ],
+      "passageSHA256": "263b277974bcb018661e5aafaf4d687e0e6bc01d14cb9a4d1907ab1834779d53",
+      "evidence": "primary",
+      "mode": "divine",
+      "scene": "Bacchus disputes the decision while Venus addresses Jove."
+    },
+    {
+      "id": "verdict",
+      "book": 1,
+      "lines": [
+        3279,
+        3292
+      ],
+      "passageSHA256": "82d93734df91ed604f7de02180568caf4483bf079d03d809e90d24fb61d55184",
+      "evidence": "primary",
+      "mode": "divine",
+      "scene": "The proposal to send Maia’s son wins Jove’s assent."
+    },
+    {
+      "id": "harbour",
+      "book": 1,
+      "lines": [
+        3384,
+        3389
+      ],
+      "passageSHA256": "a4ae21187206a9fd3ea2ea53139181cd6782cdd5d6947169f6936f42a825270d",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "Traders name Mozambique as home port and offer a pilot for the Indian passage."
+    },
+    {
+      "id": "italics",
+      "book": 1,
+      "lines": [
+        3662,
+        3689
+      ],
+      "passageSHA256": "dfbc30ec16f78282bab6d0c1d76bc29e48908fc05e30c8afe4a67b670383623f",
+      "evidence": "primary",
+      "mode": "version",
+      "scene": "The printed bombardment includes italicized material marked by the editor at note 111. The closing line changes style within the line."
+    },
+    {
+      "id": "swerve",
+      "book": 1,
+      "lines": [
+        3743,
+        3758
+      ],
+      "passageSHA256": "00563ed423517f2ded912fe10c1bcfc4195cf6237a7ec7cbe0be511c0c0c3d5c",
+      "evidence": "primary",
+      "mode": "proposal",
+      "scene": "The pilot presents Quiloa as Christian and Vasco orders a turn toward it."
+    },
+    {
+      "id": "miss",
+      "book": 1,
+      "lines": [
+        3760,
+        3775
+      ],
+      "passageSHA256": "908b7cc7ece81fbe4ae947a6286704d06eaa0abf63fcb8f1b7fc7c945c64d775",
+      "evidence": "primary",
+      "mode": "divine",
+      "scene": "Venus raises a storm and the pilot sees his plan frustrated. The intended call fails."
+    },
+    {
+      "id": "mombas",
+      "book": 1,
+      "lines": [
+        3797,
+        3804
+      ],
+      "passageSHA256": "6b86165c6948124153bc18b175f31150ff79195a999a62bb8a69f49a733ac1f5",
+      "evidence": "primary",
+      "mode": "voyage",
+      "scene": "The narrator identifies town and island as Mombas."
+    },
+    {
+      "id": "evening",
+      "book": 2,
+      "lines": [
+        3902,
+        3911
+      ],
+      "passageSHA256": "023948541829fdda0b398cece3a3d9b30873c50f1cb1ea97d20da34b67489c5c",
+      "evidence": "primary",
+      "mode": "plan",
+      "scene": "With darkness hiding the rocks Vasco defers the approach until morning."
+    },
+    {
+      "id": "shrine",
+      "book": 2,
+      "lines": [
+        3949,
+        3969
+      ],
+      "passageSHA256": "7835a4b2676533a3afd5bae663b2cab08605a132252a845c0a1fbf3d83f45972",
+      "evidence": "primary",
+      "mode": "mask",
+      "scene": "The disguised god constructs a shrine. The heralds kneel before the apparent priest."
+    },
+    {
+      "id": "report",
+      "book": 2,
+      "lines": [
+        3971,
+        3988
+      ],
+      "passageSHA256": "696ab8d4d2d2374419842f2efd9f59a2767cd0183379942257b8d296973da81b",
+      "evidence": "primary",
+      "mode": "report",
+      "scene": "At sunrise the heralds bring the report aboard. Vasco trusts what they took for familiar rites."
+    },
+    {
+      "id": "bar",
+      "book": 2,
+      "lines": [
+        4023,
+        4042
+      ],
+      "passageSHA256": "b1d90244c4923713dbb8e5c5fde035c2bb6b9776115fe0190ac90be7182d0af6",
+      "evidence": "primary",
+      "mode": "divine",
+      "scene": "The goddess and nymphs push the flagship back from the bar."
+    },
+    {
+      "id": "future",
+      "book": 2,
+      "lines": [
+        4244,
+        4256
+      ],
+      "passageSHA256": "d8c18f50472507b982252e88fd2aae79cd181a28f7ac854eb51529466d5a94e1",
+      "evidence": "primary",
+      "mode": "forecast",
+      "scene": "Jove names Goa, Calicut and Cochin in a forecast. This is no movement of the present fleet."
+    },
+    {
+      "id": "warning",
+      "book": 2,
+      "lines": [
+        4321,
+        4329
+      ],
+      "passageSHA256": "6ccaacb309e4402d31b109d3677e65d1bfa2c4401cca6485e3bc4eb88dc0a18d",
+      "evidence": "primary",
+      "mode": "dream",
+      "scene": "Maia’s son urges the sleeping captain to depart."
+    },
+    {
+      "id": "melinda",
+      "book": 2,
+      "lines": [
+        4406,
+        4418
+      ],
+      "passageSHA256": "6afc8e3ba09354a7b1f459d873f6c3c665c24256c386d1305409ed77dfec1d5d",
+      "evidence": "primary",
+      "mode": "voyage",
+      "scene": "The fleet makes for Melinda. Dawn and Taurus accompany the first sight of the coast."
+    },
+    {
+      "id": "greeting",
+      "book": 2,
+      "lines": [
+        4595,
+        4602
+      ],
+      "passageSHA256": "60753f65de41435d681bb184ecdcb0d79929bdac793d7f0fe2b1855b17894d61",
+      "evidence": "primary",
+      "mode": "voyage",
+      "scene": "Vasco leaves his fleet by barge to meet the ruler on the water."
+    },
+    {
+      "id": "reply",
+      "book": 3,
+      "lines": [
+        4774,
+        4789
+      ],
+      "passageSHA256": "dbb53c9d0b1478b254f5d44af5b96605caf317438da18405de2bc00eee3f2e16",
+      "evidence": "primary",
+      "mode": "frame",
+      "scene": "At his host’s request Vasco begins a long account of his own country and anticipates doubt about self-praise."
+    },
+    {
+      "id": "lusus",
+      "book": 3,
+      "lines": [
+        4929,
+        4933
+      ],
+      "passageSHA256": "698c817fb01bb56e2ce1ed5ad8d637a12c18dd9b03756ef5fb71dd7a915cf621",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "Vasco leaves the relation between Lusus and Bacchus open."
+    },
+    {
+      "id": "henry",
+      "book": 3,
+      "lines": [
+        4959,
+        4974
+      ],
+      "passageSHA256": "6aed165b36bde2d7f4d5f3b30e0f968b22b07044d52fe0ddc056dc759c108e90",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "The tale gives Henry a Hungarian origin, Teresa as bride, land in dower and a son."
+    },
+    {
+      "id": "ourique",
+      "book": 3,
+      "lines": [
+        5083,
+        5088
+      ],
+      "passageSHA256": "d82468595e7921768109f39380ea293bbf4265cc99275f0f73718d062abbcd76",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "The scene of battle shifts to Ourique within Vasco’s story."
+    },
+    {
+      "id": "lisbon",
+      "book": 3,
+      "lines": [
+        5233,
+        5242
+      ],
+      "passageSHA256": "db22dd9cf59862bebe6005e7d3312df3e6796ab1562fdf141e2e8b01180354f9",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "Lisbon falls within the dynasty’s history. The ships at Melinda have not sailed back."
+    },
+    {
+      "id": "learning",
+      "book": 3,
+      "lines": [
+        5541,
+        5546
+      ],
+      "passageSHA256": "b1e06bedf371c893be99044d11a9e10c690bf291fdb321e6943373e10d25111b",
+      "evidence": "primary",
+      "mode": "comparison",
+      "scene": "Coimbra is figured as another Athens."
+    },
+    {
+      "id": "union",
+      "book": 3,
+      "lines": [
+        5744,
+        5756
+      ],
+      "passageSHA256": "7ad471b88e80cc3834a8bf9987d60143222d46f4b67e5250ca93d2e0307ded22",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "The narrator asserts an already contracted private marriage. Inez is brought before the king."
+    },
+    {
+      "id": "inez",
+      "book": 3,
+      "lines": [
+        5841,
+        5850
+      ],
+      "passageSHA256": "905408442378e3714d781d3c081e7264aee6280840590303bf7f53835be911d2",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "Inez is killed. Her later proclamation as queen enters in anticipation."
+    },
+    {
+      "id": "succession",
+      "book": 3,
+      "lines": [
+        5904,
+        5911
+      ],
+      "passageSHA256": "0cd29aa9e72df0e44871df7171198b88d6b22a15bda7b5c832c9da97991061a9",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "Fernando succeeds Pedro the Just."
+    },
+    {
+      "id": "john",
+      "book": 4,
+      "lines": [
+        6008,
+        6018
+      ],
+      "passageSHA256": "6964400c689522867ba8f460f7c54a189323ed58b6ee7521ffac0d0d9803f75a",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "After Fernando dies another son of Pedro appears as king, John."
+    },
+    {
+      "id": "nunio",
+      "book": 4,
+      "lines": [
+        6294,
+        6300
+      ],
+      "passageSHA256": "d2f1bbb68f5345056e2d697e5afe76c0dae28da7ccab4803056468959288a32a",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "Nunio plunges into the fighting."
+    },
+    {
+      "id": "rivers",
+      "book": 4,
+      "lines": [
+        6590,
+        6598
+      ],
+      "passageSHA256": "6e3bc610761a8d2cd8fd4e95e5c7d5e31c376797e621085f00f95bca22e47bfe",
+      "evidence": "primary",
+      "mode": "dream",
+      "scene": "The Ganges speaks of a brother and promises eventual conquest at a cost."
+    },
+    {
+      "id": "commission",
+      "book": 4,
+      "lines": [
+        6629,
+        6638
+      ],
+      "passageSHA256": "f19ec566b24c53603b1874f7e0056c4897545f1493dba55563f4cf322aa8860b",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "The monarch names Vasco to lead the enterprise and Vasco accepts."
+    },
+    {
+      "id": "brother",
+      "book": 4,
+      "lines": [
+        6653,
+        6662
+      ],
+      "passageSHA256": "4f5a8b5caeb78a29bd5b55547ad8306bf4825076ffa05cf441ee59eccb8252e3",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "Paulus asks to share his brother’s danger. Coëllo joins the appeal."
+    },
+    {
+      "id": "shore",
+      "book": 4,
+      "lines": [
+        6759,
+        6770
+      ],
+      "passageSHA256": "7e67644dac775994530a4a51e6de0c116df485db24b7a42e82a0c69b1b9145a0",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "Those leaving walk on while their families grieve on shore."
+    },
+    {
+      "id": "protest",
+      "book": 4,
+      "lines": [
+        6776,
+        6791
+      ],
+      "passageSHA256": "d559c4cdfd2fdc2ee908f20554c0d60ca70285ec53964bb796a169348532e4b0",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "The old speaker on the strand challenges the pursuit of fame before the ships leave."
+    },
+    {
+      "id": "departure",
+      "book": 5,
+      "lines": [
+        6878,
+        6895
+      ],
+      "passageSHA256": "0f9941cf71915d163104436598f224ffe4750a4da6ed833a06b2bf1a1f627f39",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "The old speaker is still on the beach as the fleet sails. The sun is in Leo and the Tagus fades."
+    },
+    {
+      "id": "madeira",
+      "book": 5,
+      "lines": [
+        6908,
+        6913
+      ],
+      "passageSHA256": "b3f8a67280c3ddca37fec90e7d3e50d7ec78618d0b9af5d7757b998486e926d2",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "The fleet turns from Madeira’s coast."
+    },
+    {
+      "id": "cape-green",
+      "book": 5,
+      "lines": [
+        6931,
+        6952
+      ],
+      "passageSHA256": "d25d9d482943879d6b96f6fd1233f5dd6af442c05c1be95d29003fae6409a1c9",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "The narrative names the Cape of Green and Jago’s island as the ships continue along Africa."
+    },
+    {
+      "id": "stars",
+      "book": 5,
+      "lines": [
+        6990,
+        7014
+      ],
+      "passageSHA256": "933408ae5ca24e39a3f3ec23182984daf34cb40294bf7b66ba7b47062459a49a",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "Northern markers sink and a cross rises in the south. The passage supplies no measured latitude."
+    },
+    {
+      "id": "cloud",
+      "book": 5,
+      "lines": [
+        7190,
+        7201
+      ],
+      "passageSHA256": "3982ee506486e3802f5a8ae032ab7dc4ad8f6890e4ffd47c664e7c06781bb259",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "Cloud obscures moon and stars above the prow."
+    },
+    {
+      "id": "spirit",
+      "book": 5,
+      "lines": [
+        7317,
+        7323
+      ],
+      "passageSHA256": "e9035a2773f052a74758cd02e447442a63aaff8bb7fa9aa38782ba3f9c069f2a",
+      "evidence": "primary",
+      "mode": "apparition",
+      "scene": "The apparition identifies itself with the Cape of Tempests."
+    },
+    {
+      "id": "adamastor",
+      "book": 5,
+      "lines": [
+        7356,
+        7376
+      ],
+      "passageSHA256": "b5a8f5f42375882b2198b54ff96837c38386db3c5d79f64b70c81a2713f2d779",
+      "evidence": "primary",
+      "mode": "nested",
+      "scene": "Adamastor gives his name and begins his own history inside Vasco’s narrative."
+    },
+    {
+      "id": "north",
+      "book": 5,
+      "lines": [
+        7473,
+        7483
+      ],
+      "passageSHA256": "d702530622ff88cab507ae701920bc7a38f96a17cfe1415d53f30c965c18b135",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "The northward turn lowers the southern pole as the island of Holy Cross recedes."
+    },
+    {
+      "id": "catchup",
+      "book": 5,
+      "lines": [
+        7629,
+        7641
+      ],
+      "passageSHA256": "dd9c52b28976a6a83c40c2cac2cf0b1bdd034401188df1d19a26d0518dbaf93c",
+      "evidence": "primary",
+      "mode": "frame",
+      "scene": "Quiloa, Mozambique and Mombassa recur in a compressed recollection. The narrative catches up with the host’s port."
+    },
+    {
+      "id": "parting",
+      "book": 6,
+      "lines": [
+        7800,
+        7818
+      ],
+      "passageSHA256": "208b7b768acb4a21b04c720f6b0cca84d1ac2bc6a0f9546326c41dd1a4d05221",
+      "evidence": "primary",
+      "mode": "voyage",
+      "scene": "Pilots embark, Vasco renews friendship and the fleet heads out toward the rising sun."
+    },
+    {
+      "id": "winds",
+      "book": 6,
+      "lines": [
+        8033,
+        8040
+      ],
+      "passageSHA256": "3237f82afe1ae3ca009c36c8eb9aacc429c9dc32fbbfe998fd78140255629c65",
+      "evidence": "primary",
+      "mode": "divine",
+      "scene": "Neptune’s mandate concerning the winds is already given while Proteus tries to speak."
+    },
+    {
+      "id": "veloso",
+      "book": 6,
+      "lines": [
+        8074,
+        8091
+      ],
+      "passageSHA256": "96f0f62d4d0adedc26551073e6bc30e436e6bb464b753e1c9e2083952bc48be5",
+      "evidence": "primary",
+      "mode": "nested",
+      "scene": "Veloso begins the account of the twelve of England."
+    },
+    {
+      "id": "interruption",
+      "book": 6,
+      "lines": [
+        8322,
+        8338
+      ],
+      "passageSHA256": "156c375dbb06b6c9c5737c74bc075e9e1ccb7742a2e57e133b9b99ca3d6e6696",
+      "evidence": "primary",
+      "mode": "voyage",
+      "scene": "The tale breaks off. Vanishing stars and the master’s order return attention to the ship."
+    },
+    {
+      "id": "india",
+      "book": 6,
+      "lines": [
+        8507,
+        8516
+      ],
+      "passageSHA256": "3e09e9c034c9cf0414cd86c9d2121be391e93825e879957cefa945b350de1674",
+      "evidence": "primary",
+      "mode": "sighting",
+      "scene": "The lookout calls land and the pilot identifies India. The captain kneels before reaching port."
+    },
+    {
+      "id": "calicut",
+      "book": 7,
+      "lines": [
+        8717,
+        8726
+      ],
+      "passageSHA256": "02e95322b4868e94ef0264d592681c3a0462eef0ca302f1d591441252a133068",
+      "evidence": "primary",
+      "mode": "voyage",
+      "scene": "The towers of Calicut come into focus and local boats direct the fleet."
+    },
+    {
+      "id": "welcome",
+      "book": 7,
+      "lines": [
+        8769,
+        8780
+      ],
+      "passageSHA256": "e9ab38d94bb9c96640e0c0c4733622dfa3d19c9b669a96638aba74e146a00a61",
+      "evidence": "primary",
+      "mode": "voyage",
+      "scene": "A visitor recognizes the ships and addresses Vasco in a language he recognizes."
+    },
+    {
+      "id": "mozaide",
+      "book": 7,
+      "lines": [
+        8808,
+        8813
+      ],
+      "passageSHA256": "1e7a3d6bf58a3330a866618f7ae623037f704833e4e084bc67a79d50c3d16291",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "Mozaide gives his name and identifies his connection to the court."
+    },
+    {
+      "id": "audience",
+      "book": 7,
+      "lines": [
+        9158,
+        9171
+      ],
+      "passageSHA256": "0726f755746cd2c93517f9424ae55fb32599f9b3627e178db1ea5eb0cb934e0a",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "The ruler assigns a seat to the captain while his train stands farther off. Vasco begins the embassy."
+    },
+    {
+      "id": "flags",
+      "book": 7,
+      "lines": [
+        9270,
+        9277
+      ],
+      "passageSHA256": "1a4b89c24edc273d3f2e73cdcc9471a5e9ac25643d5dac7b4c480d833fb0294a",
+      "evidence": "primary",
+      "mode": "image",
+      "scene": "Paulus receives the visitor and the narrative turns toward painted flags."
+    },
+    {
+      "id": "caption",
+      "book": 8,
+      "lines": [
+        9409,
+        9433
+      ],
+      "passageSHA256": "75224adb23070aa59d2ad0937ef5f264522537c182e593756883e5a1ef04bd69",
+      "evidence": "primary",
+      "mode": "image",
+      "scene": "The Catual sees an image. Paulus explains Lusus through an interpreter, again allowing son or companion."
+    },
+    {
+      "id": "dream",
+      "book": 8,
+      "lines": [
+        9797,
+        9804
+      ],
+      "passageSHA256": "05eb42971d9e1c50cc1ce10e6adc5ddab3382b0d0f5c93a3796e57f43c583d44",
+      "evidence": "primary",
+      "mode": "mask",
+      "scene": "Bacchus takes another form and appears to a sleeping priest. Keep this encounter separate from the shrine."
+    },
+    {
+      "id": "detention",
+      "book": 8,
+      "lines": [
+        10134,
+        10139
+      ],
+      "passageSHA256": "f1f087249c6f549ea39b0d2d3e52443eb318238b6f86cf4f05b60e97930ddcf7",
+      "evidence": "primary",
+      "mode": "version",
+      "scene": "The printed eighth book leaves Vasco a captive while Mozaide acts on his behalf."
+    },
+    {
+      "id": "battle",
+      "book": 9,
+      "lines": [
+        10248,
+        10261
+      ],
+      "passageSHA256": "e050ab5de659e16ef45a4f877cfb94be0dd5723019f0412e384622a8f4ff9f1b",
+      "evidence": "primary",
+      "mode": "version",
+      "scene": "The naval confrontation in Mickle’s substituted opening is witnessed from land."
+    },
+    {
+      "id": "release",
+      "book": 9,
+      "lines": [
+        10463,
+        10476
+      ],
+      "passageSHA256": "26304a3600f9c869b5d8571ccd9168686e090b5220aca7362bf64735f46d7aa5",
+      "evidence": "primary",
+      "mode": "version",
+      "scene": "In this rendering the standard is displayed and Vasco returns to his fleet."
+    },
+    {
+      "id": "homeward",
+      "book": 9,
+      "lines": [
+        10513,
+        10524
+      ],
+      "passageSHA256": "cdfde96f407bf36c87a7ef837d024aa08ff75c3d0423c7f67d1d0602692b6c00",
+      "evidence": "primary",
+      "mode": "voyage",
+      "scene": "The coast recedes and the ships point toward the Cape. Their heading does not attest a stop."
+    },
+    {
+      "id": "appeal",
+      "book": 9,
+      "lines": [
+        10647,
+        10654
+      ],
+      "passageSHA256": "b2605552d110ba501f3f2c3d7e217d65f032cfcc7465ce9f07be5c0ab84c6d39",
+      "evidence": "primary",
+      "mode": "divine",
+      "scene": "Venus asks her son for help."
+    },
+    {
+      "id": "island",
+      "book": 9,
+      "lines": [
+        10762,
+        10783
+      ],
+      "passageSHA256": "a6e1669b06cfbec7b24bd07fb239947cdba90db874994173127c35fe02557bd3",
+      "evidence": "primary",
+      "mode": "allegory",
+      "scene": "The floating island is fixed in place as it comes into view. The ships enter its bay."
+    },
+    {
+      "id": "gloss",
+      "book": 9,
+      "lines": [
+        11264,
+        11272
+      ],
+      "passageSHA256": "9bee130e2afe3ca00d52b5a2ff53defb6654e43d55326908e7f7805a182e5226",
+      "evidence": "primary",
+      "mode": "allegory",
+      "scene": "The island and its pleasures are explained through honour and renown."
+    },
+    {
+      "id": "twilight",
+      "book": 10,
+      "lines": [
+        11633,
+        11648
+      ],
+      "passageSHA256": "10e506c69c285cffdee4438401a9ec3648240c860a570ef50793a7a482be662c",
+      "evidence": "primary",
+      "mode": "setting",
+      "scene": "The last book opens in twilight. The moon is short of full."
+    },
+    {
+      "id": "song",
+      "book": 10,
+      "lines": [
+        11732,
+        11749
+      ],
+      "passageSHA256": "5981127d288ecb7d4026e916daa634884ab7b0e376f52afc6529f9dc761beddc",
+      "evidence": "primary",
+      "mode": "forecast",
+      "scene": "The singer projects a later generation of victories, beginning with Pacheco."
+    },
+    {
+      "id": "malacca",
+      "book": 10,
+      "lines": [
+        11928,
+        11942
+      ],
+      "passageSHA256": "b1396895c9c4119a08a41409549681d85642930b952118bbd37c3d8ea2ebf1ef",
+      "evidence": "primary",
+      "mode": "forecast",
+      "scene": "Goa and Malacca are linked in the singer’s account of further expansion."
+    },
+    {
+      "id": "diu",
+      "book": 10,
+      "lines": [
+        12040,
+        12046
+      ],
+      "passageSHA256": "a1963bbc747016f19e9f4edde9fc610769f2936b9a648781add486694df9c528",
+      "evidence": "primary",
+      "mode": "forecast",
+      "scene": "The song names Diu in the praise of Nunio."
+    },
+    {
+      "id": "ascent",
+      "book": 10,
+      "lines": [
+        12155,
+        12177
+      ],
+      "passageSHA256": "2a91bac108dbe09afccdd77ff1203ea77a5d8cd396d391c43a4b30067ee6d2e9",
+      "evidence": "primary",
+      "mode": "vision",
+      "scene": "The guide leads the company to a summit where a transparent globe appears."
+    },
+    {
+      "id": "outer",
+      "book": 10,
+      "lines": [
+        12197,
+        12210
+      ],
+      "passageSHA256": "c5320d6db696fbd86e1c9795f4dc5c00042b006b672271b7381fe568029b9cdd",
+      "evidence": "primary",
+      "mode": "vision",
+      "scene": "The Empyrean surrounds a rapidly moving sphere."
+    },
+    {
+      "id": "belt",
+      "book": 10,
+      "lines": [
+        12215,
+        12228
+      ],
+      "passageSHA256": "60fa619b91d51e985b05a9aaf608b6a8bf6611ee7982f25b1e20a203a507cc86",
+      "evidence": "primary",
+      "mode": "vision",
+      "scene": "The crystal and starry heavens frame the zodiac’s twelve figures."
+    },
+    {
+      "id": "wanderers",
+      "book": 10,
+      "lines": [
+        12246,
+        12257
+      ],
+      "passageSHA256": "3f97286c5c0ac248ff0885ef0c70678c8dbaa7dfe8b5fdddf410d83b52fd67d2",
+      "evidence": "primary",
+      "mode": "vision",
+      "scene": "Seven lights are enumerated inward from Saturn to Diana."
+    },
+    {
+      "id": "earth",
+      "book": 10,
+      "lines": [
+        12265,
+        12271
+      ],
+      "passageSHA256": "a2640ba1973aa49937bd91924d056fe1979eb48426b0a5c6d7184ee0a3db4c14",
+      "evidence": "primary",
+      "mode": "vision",
+      "scene": "Earth occupies the centre of the displayed system."
+    },
+    {
+      "id": "ports",
+      "book": 10,
+      "lines": [
+        12340,
+        12359
+      ],
+      "passageSHA256": "0b98d091a84593a50ca1715be04c4fa96960cd875268f02f856b068ba7c01810",
+      "evidence": "primary",
+      "mode": "vision",
+      "scene": "Suez, Jidda and Aden belong to the guided panorama."
+    },
+    {
+      "id": "thomas",
+      "book": 10,
+      "lines": [
+        12427,
+        12436
+      ],
+      "passageSHA256": "0f418b82e73f69ae3dbcb5cb7d0eb2e960595270588b35f392f34f29abcebb38",
+      "evidence": "primary",
+      "mode": "nested",
+      "scene": "The guide interrupts the geographic survey with an account of Thomas in India."
+    },
+    {
+      "id": "mecon",
+      "book": 10,
+      "lines": [
+        12567,
+        12577
+      ],
+      "passageSHA256": "489bfebdc4a3257d7e81998c0a7f0ffb4a835b66886fd67e5d29c1fbccc0802a",
+      "evidence": "primary",
+      "mode": "forecast",
+      "scene": "The Mecon passage links the river to a shipwreck still to come from the travellers’ standpoint."
+    },
+    {
+      "id": "west",
+      "book": 10,
+      "lines": [
+        12700,
+        12712
+      ],
+      "passageSHA256": "d6feb7a795e177305ad53667448f234367362ba2001a3bb14b2e3e850b30bc7d",
+      "evidence": "primary",
+      "mode": "forecast",
+      "scene": "Magalhaens is projected onto a westward route in rivalry with Vasco."
+    },
+    {
+      "id": "return",
+      "book": 10,
+      "lines": [
+        12734,
+        12758
+      ],
+      "passageSHA256": "0bf246754b0b91391e9c4741c440ba57069958cef862856fd374eee3dd2627c1",
+      "evidence": "primary",
+      "mode": "voyage",
+      "scene": "The goddess bids the company sail and the Tagus receives the fleet."
+    },
+    {
+      "id": "appeal-king",
+      "book": 10,
+      "lines": [
+        12764,
+        12793
+      ],
+      "passageSHA256": "1bd3470de10390df708c5ad84449d66b0f32134a7c9ca9aa8f981537e5cf47d6",
+      "evidence": "primary",
+      "mode": "address",
+      "scene": "The poet turns from the ships to his own reception and addresses Sebastian."
+    }
+  ],
+  "gazetteer": [
+    {
+      "id": "lisbon",
+      "name": "Lisbon",
+      "form": "Lisbon",
+      "country": "PT",
+      "geoNames": 2267057,
+      "url": "https://www.geonames.org/2267057/",
+      "lat": 38.72509,
+      "lon": -9.1498,
+      "feature": "PPLC",
+      "role": "frame",
+      "pgLine": 2978,
+      "alignment": "Name or alternate field"
+    },
+    {
+      "id": "ourique",
+      "name": "Ourique",
+      "form": "Ourique",
+      "country": "PT",
+      "geoNames": 2265386,
+      "url": "https://www.geonames.org/2265386/",
+      "lat": 37.6539,
+      "lon": -8.22569,
+      "feature": "PPLA2",
+      "role": "history",
+      "pgLine": 5084,
+      "alignment": "Name or alternate field"
+    },
+    {
+      "id": "coimbra",
+      "name": "Coimbra",
+      "form": "Coimbra",
+      "country": "PT",
+      "geoNames": 2740637,
+      "url": "https://www.geonames.org/2740637/",
+      "lat": 40.20686,
+      "lon": -8.41996,
+      "feature": "PPLA",
+      "role": "history",
+      "pgLine": 5541,
+      "alignment": "Name or alternate field"
+    },
+    {
+      "id": "mozambique",
+      "name": "Mozambique",
+      "form": "Mozambique",
+      "country": "MZ",
+      "geoNames": 1037390,
+      "url": "https://www.geonames.org/1037390/",
+      "lat": -15.03466,
+      "lon": 40.73447,
+      "feature": "PPL",
+      "role": "voyage",
+      "pgLine": 3385,
+      "alignment": "Name or alternate field"
+    },
+    {
+      "id": "mombasa",
+      "name": "Mombasa",
+      "form": "Mombas",
+      "country": "KE",
+      "geoNames": 186301,
+      "url": "https://www.geonames.org/186301/",
+      "lat": -4.05466,
+      "lon": 39.66359,
+      "feature": "PPLA",
+      "role": "approach",
+      "pgLine": 3800,
+      "alignment": "Mombassa also occurs in V at 7630 and in the alternate field"
+    },
+    {
+      "id": "malindi",
+      "name": "Malindi",
+      "form": "Melinda",
+      "country": "KE",
+      "geoNames": 187968,
+      "url": "https://www.geonames.org/187968/",
+      "lat": -3.21799,
+      "lon": 40.11692,
+      "feature": "PPL",
+      "role": "voyage",
+      "pgLine": 4417,
+      "alignment": "Malindi alignment by context and National Museums of Kenya"
+    },
+    {
+      "id": "kozhikode",
+      "name": "Kozhikode",
+      "form": "Calicut",
+      "country": "IN",
+      "geoNames": 1265873,
+      "url": "https://www.geonames.org/1265873/",
+      "lat": 11.24802,
+      "lon": 75.7804,
+      "feature": "PPLA2",
+      "role": "voyage",
+      "pgLine": 8721,
+      "alignment": "Name or alternate field"
+    },
+    {
+      "id": "kochi",
+      "name": "Kochi",
+      "form": "Cochin",
+      "country": "IN",
+      "geoNames": 1273874,
+      "url": "https://www.geonames.org/1273874/",
+      "lat": 9.93988,
+      "lon": 76.26022,
+      "feature": "PPL",
+      "role": "forecast",
+      "pgLine": 4255,
+      "alignment": "Name or alternate field"
+    },
+    {
+      "id": "diu",
+      "name": "Diu",
+      "form": "Diu",
+      "country": "IN",
+      "geoNames": 1272502,
+      "url": "https://www.geonames.org/1272502/",
+      "lat": 20.71405,
+      "lon": 70.98224,
+      "feature": "PPL",
+      "role": "forecast",
+      "pgLine": 12043,
+      "alignment": "Name or alternate field"
+    },
+    {
+      "id": "malacca",
+      "name": "Malacca",
+      "form": "Malacca",
+      "country": "MY",
+      "geoNames": 1734759,
+      "url": "https://www.geonames.org/1734759/",
+      "lat": 2.196,
+      "lon": 102.2405,
+      "feature": "PPLA",
+      "role": "forecast",
+      "pgLine": 11936,
+      "alignment": "Name or alternate field"
+    },
+    {
+      "id": "suez",
+      "name": "Suez",
+      "form": "Suez",
+      "country": "EG",
+      "geoNames": 359796,
+      "url": "https://www.geonames.org/359796/",
+      "lat": 29.97371,
+      "lon": 32.52627,
+      "feature": "PPLA",
+      "role": "vision",
+      "pgLine": 12340,
+      "alignment": "Name or alternate field"
+    },
+    {
+      "id": "jeddah",
+      "name": "Jeddah",
+      "form": "Jidda",
+      "country": "SA",
+      "geoNames": 105343,
+      "url": "https://www.geonames.org/105343/",
+      "lat": 21.49012,
+      "lon": 39.18624,
+      "feature": "PPL",
+      "role": "vision",
+      "pgLine": 12358,
+      "alignment": "Name or alternate field"
+    },
+    {
+      "id": "aden",
+      "name": "Aden",
+      "form": "Aden",
+      "country": "YE",
+      "geoNames": 415189,
+      "url": "https://www.geonames.org/415189/",
+      "lat": 12.77957,
+      "lon": 45.03852,
+      "feature": "PPLA",
+      "role": "vision",
+      "pgLine": 12358,
+      "alignment": "Name or alternate field"
+    }
+  ],
+  "allusions": [
+    {
+      "id": "pl-599588",
+      "name": "Delos (island)",
+      "form": "Delian",
+      "pgLine": 10778,
+      "url": "https://pleiades.stoa.org/places/599588",
+      "lat": 37.392022211,
+      "lon": 25.2702389005,
+      "precision": "precise",
+      "authors": "Foss, C., G. Reger, B. Kiesling, S. Gillies, C. de Lisle, J. Becker, T. Elliott, C. Bouras, R. Talbert, R. Scott Smith, G. Hawes, jfu",
+      "role": "comparison"
+    },
+    {
+      "id": "pl-550595",
+      "name": "Ilium/Troia",
+      "form": "Troy",
+      "pgLine": 3742,
+      "url": "https://pleiades.stoa.org/places/550595",
+      "lat": 39.9574380796,
+      "lon": 26.2385156164,
+      "precision": "precise",
+      "authors": "Foss, C., G. Reger, S. Mitchell, DARMC, B. Kiesling, S. Gillies, J. Åhlfeldt, J. Becker, S. Costa, T. Elliott, P. Motylewicz, R. Talbert, R. Scott Smith, G. Hawes",
+      "role": "comparison"
+    },
+    {
+      "id": "pl-579885",
+      "name": "Athenae",
+      "form": "Athens",
+      "pgLine": 5543,
+      "url": "https://pleiades.stoa.org/places/579885",
+      "lat": 37.9716474729,
+      "lon": 23.7239547968,
+      "precision": "related",
+      "authors": "Traill, J., B. Kiesling, S. Gillies, C. Lee, J. Becker, R. L Browning, J. Åhlfeldt, C. Bouras, G. Hawes, R. Talbert, C. de Lisle, A. Mitchell, A. Rabinowitz, T. Elliott, P. Motylewicz, A. Kissinger, E. Shea, R. Scott Smith, S. Wright, DARMC, R. Horne, E. Yılandiloğlu",
+      "role": "comparison"
+    }
+  ],
+  "cast": [
+    {
+      "id": "vasco",
+      "name": "Vasco de Gama"
+    },
+    {
+      "id": "paulus",
+      "name": "Paulus"
+    },
+    {
+      "id": "coello",
+      "name": "Coëllo"
+    },
+    {
+      "id": "host",
+      "name": "King of Melinda"
+    },
+    {
+      "id": "emmanuel",
+      "name": "Emmanuel"
+    },
+    {
+      "id": "sebastian",
+      "name": "Sebastian"
+    },
+    {
+      "id": "shore",
+      "name": "Old speaker"
+    },
+    {
+      "id": "veloso",
+      "name": "Veloso"
+    },
+    {
+      "id": "adamastor",
+      "name": "Adamastor"
+    },
+    {
+      "id": "earth",
+      "name": "Earth"
+    },
+    {
+      "id": "titan",
+      "name": "Titan"
+    },
+    {
+      "id": "giant",
+      "name": "Hundred-handed giant"
+    },
+    {
+      "id": "jove",
+      "name": "Jove"
+    },
+    {
+      "id": "venus",
+      "name": "Venus"
+    },
+    {
+      "id": "bacchus",
+      "name": "Bacchus"
+    },
+    {
+      "id": "maia",
+      "name": "Maia"
+    },
+    {
+      "id": "mercury",
+      "name": "Mercury"
+    },
+    {
+      "id": "love",
+      "name": "Love"
+    },
+    {
+      "id": "neptune",
+      "name": "Neptune"
+    },
+    {
+      "id": "lusus",
+      "name": "Lusus"
+    },
+    {
+      "id": "count",
+      "name": "Count Henry"
+    },
+    {
+      "id": "teresa",
+      "name": "Teresa"
+    },
+    {
+      "id": "alonzo",
+      "name": "Alonzo Enriquez"
+    },
+    {
+      "id": "brave",
+      "name": "Alonzo the Brave"
+    },
+    {
+      "id": "pedro",
+      "name": "Pedro the Just"
+    },
+    {
+      "id": "inez",
+      "name": "Inez"
+    },
+    {
+      "id": "fernando",
+      "name": "Fernando"
+    },
+    {
+      "id": "john",
+      "name": "John"
+    },
+    {
+      "id": "mozaide",
+      "name": "Mozaide"
+    },
+    {
+      "id": "catual",
+      "name": "Catual"
+    },
+    {
+      "id": "ruler",
+      "name": "Zamoreem"
+    },
+    {
+      "id": "singer",
+      "name": "Prophetic singer"
+    },
+    {
+      "id": "guide",
+      "name": "Guide on the summit"
+    },
+    {
+      "id": "pacheco",
+      "name": "Pacheco"
+    },
+    {
+      "id": "ganges",
+      "name": "Ganges"
+    },
+    {
+      "id": "indus",
+      "name": "Indus"
+    },
+    {
+      "id": "henry",
+      "name": "Henry the navigator"
+    },
+    {
+      "id": "poet",
+      "name": "Poet"
+    },
+    {
+      "id": "crew",
+      "name": "Shipmates on watch"
+    }
+  ],
+  "edges": [
+    {
+      "id": "vasco-brother-paulus",
+      "left": "vasco",
+      "right": "paulus",
+      "relation": "brother",
+      "lines": [
+        6653,
+        6657
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "coello-joins-vasco",
+      "left": "coello",
+      "right": "vasco",
+      "relation": "joins",
+      "lines": [
+        6653,
+        6662
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "host-greets-vasco",
+      "left": "host",
+      "right": "vasco",
+      "relation": "greets",
+      "lines": [
+        4629,
+        4636
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "emmanuel-commissions-vasco",
+      "left": "emmanuel",
+      "right": "vasco",
+      "relation": "commissions",
+      "lines": [
+        6629,
+        6634
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "poet-addresses-sebastian",
+      "left": "poet",
+      "right": "sebastian",
+      "relation": "addresses",
+      "lines": [
+        12764,
+        12773
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "shore-warns-vasco",
+      "left": "shore",
+      "right": "vasco",
+      "relation": "warns",
+      "lines": [
+        6776,
+        6790
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "veloso-narrates-to-crew",
+      "left": "veloso",
+      "right": "crew",
+      "relation": "narrates-to",
+      "lines": [
+        8082,
+        8089
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "earth-mother-adamastor",
+      "left": "earth",
+      "right": "adamastor",
+      "relation": "mother",
+      "lines": [
+        7356,
+        7363
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "titan-father-adamastor",
+      "left": "titan",
+      "right": "adamastor",
+      "relation": "father",
+      "lines": [
+        7356,
+        7363
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "giant-twin-adamastor",
+      "left": "giant",
+      "right": "adamastor",
+      "relation": "twin",
+      "lines": [
+        7356,
+        7363
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "adamastor-narrates-to-vasco",
+      "left": "adamastor",
+      "right": "vasco",
+      "relation": "narrates-to",
+      "lines": [
+        7356,
+        7363
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "jove-father-venus",
+      "left": "jove",
+      "right": "venus",
+      "relation": "father",
+      "lines": [
+        4189,
+        4192
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "jove-father-bacchus",
+      "left": "jove",
+      "right": "bacchus",
+      "relation": "father",
+      "lines": [
+        3519,
+        3523
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maia-mother-mercury",
+      "left": "maia",
+      "right": "mercury",
+      "relation": "mother",
+      "lines": [
+        4289,
+        4294
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "venus-mother-love",
+      "left": "venus",
+      "right": "love",
+      "relation": "mother",
+      "lines": [
+        10647,
+        10653
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "mercury-warns-vasco",
+      "left": "mercury",
+      "right": "vasco",
+      "relation": "warns",
+      "lines": [
+        4321,
+        4329
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "count-spouse-teresa",
+      "left": "count",
+      "right": "teresa",
+      "relation": "spouse",
+      "lines": [
+        4963,
+        4968
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "count-father-alonzo",
+      "left": "count",
+      "right": "alonzo",
+      "relation": "father",
+      "lines": [
+        4971,
+        4974
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "teresa-mother-alonzo",
+      "left": "teresa",
+      "right": "alonzo",
+      "relation": "mother",
+      "lines": [
+        14319,
+        14326
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "brave-father-pedro",
+      "left": "brave",
+      "right": "pedro",
+      "relation": "father",
+      "lines": [
+        5744,
+        5749
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "pedro-secret-marriage-inez",
+      "left": "pedro",
+      "right": "inez",
+      "relation": "secret-marriage",
+      "lines": [
+        5744,
+        5756
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "pedro-father-fernando",
+      "left": "pedro",
+      "right": "fernando",
+      "relation": "father",
+      "lines": [
+        5904,
+        5908
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "pedro-father-john",
+      "left": "pedro",
+      "right": "john",
+      "relation": "father",
+      "lines": [
+        6013,
+        6016
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "fernando-predecessor-john",
+      "left": "fernando",
+      "right": "john",
+      "relation": "predecessor",
+      "lines": [
+        6008,
+        6018
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "paulus-interprets-for-catual",
+      "left": "paulus",
+      "right": "catual",
+      "relation": "interprets-for",
+      "lines": [
+        9409,
+        9419
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "ruler-receives-vasco",
+      "left": "ruler",
+      "right": "vasco",
+      "relation": "receives",
+      "lines": [
+        9158,
+        9168
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "mozaide-assists-vasco",
+      "left": "mozaide",
+      "right": "vasco",
+      "relation": "assists",
+      "lines": [
+        10134,
+        10139
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "singer-foretells-pacheco",
+      "left": "singer",
+      "right": "pacheco",
+      "relation": "foretells",
+      "lines": [
+        11732,
+        11749
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "guide-leads-vasco",
+      "left": "guide",
+      "right": "vasco",
+      "relation": "leads",
+      "lines": [
+        12155,
+        12170
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "ganges-brother-indus",
+      "left": "ganges",
+      "right": "indus",
+      "relation": "brother",
+      "lines": [
+        6590,
+        6598
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "plates": [
+    {
+      "id": "lusiads-route",
+      "grammar": "nested itinerary",
+      "evidence": "inferred",
+      "sequence": [
+        "departure",
+        "madeira",
+        "cape-green",
+        "stars",
+        "cloud",
+        "spirit",
+        "north",
+        "harbour",
+        "miss",
+        "mombas",
+        "bar",
+        "melinda",
+        "greeting",
+        "parting",
+        "india",
+        "calicut",
+        "audience",
+        "detention",
+        "release",
+        "homeward",
+        "island",
+        "return"
+      ],
+      "frames": [
+        {
+          "id": "history",
+          "entry": "reply",
+          "exit": "catchup",
+          "hold": "melinda"
+        },
+        {
+          "id": "giant",
+          "entry": "spirit",
+          "exit": "adamastor",
+          "hold": "cloud"
+        },
+        {
+          "id": "watch",
+          "entry": "veloso",
+          "exit": "interruption",
+          "hold": "parting"
+        },
+        {
+          "id": "banners",
+          "entry": "flags",
+          "exit": "caption",
+          "hold": "calicut"
+        },
+        {
+          "id": "song",
+          "entry": "song",
+          "exit": "diu",
+          "hold": "island"
+        },
+        {
+          "id": "globe",
+          "entry": "ascent",
+          "exit": "west",
+          "hold": "island"
+        }
+      ],
+      "disallowed": [
+        "swerve",
+        "future",
+        "malacca",
+        "ports",
+        "west"
+      ],
+      "links": [
+        {
+          "fromEvent": "catchup",
+          "recalls": [
+            "miss",
+            "harbour",
+            "mombas"
+          ]
+        },
+        {
+          "fromEvent": "reply",
+          "recalls": [
+            "commission",
+            "departure"
+          ]
+        }
+      ],
+      "layout": "Place anchors at x=72+52×ordinal. Put voyage at y=100, remembered travel at 200, nested speakers at 300 and forecasts at 400. Scrub by raw line or voyage index. Pin the host while Vasco speaks. Dotted arcs mark references. Quiloa is an unfulfilled branch. The island has no ground coordinates."
+    },
+    {
+      "id": "lusiads-sky",
+      "grammar": "ephemeris",
+      "schema": "research/diagrams-v3/ephemeris.json#/schema",
+      "dataset": {
+        "id": "lusiads-sky",
+        "work": "The Lusiad",
+        "unit": "scene",
+        "end": 6,
+        "zero": "First selected evening in reading order. The scene index crosses a retrospective.",
+        "scope": "lusiads-timeline",
+        "access": "PG 32528 checked directly. Quarter-turns are conventional labels for dusk and dawn. No local civil hour, longitude, lunar fraction or cross-scene simultaneity.",
+        "citations": [
+          {
+            "type": "primary",
+            "label": "Luís de Camões, The Lusiad, translated by William Julius Mickle, revised by E. Richmond Hodges, fifth edition, London, 1877. PG 32528 lines 56–83.",
+            "url": "https://www.gutenberg.org/cache/epub/32528/pg32528.txt"
+          }
+        ],
+        "ringOrder": [
+          {
+            "id": "deck",
+            "label": "Local horizon",
+            "kind": "horizon",
+            "offset": 0,
+            "source": {
+              "evidence": "inferred",
+              "refs": [
+                0
+              ],
+              "locator": "PG 32528 lines 3902–3911"
+            }
+          },
+          {
+            "id": "zodiac",
+            "label": "Named sign",
+            "kind": "zodiac"
+          }
+        ],
+        "relations": [],
+        "observations": [
+          {
+            "id": "evening",
+            "at": 0,
+            "title": "Rocks in the dark",
+            "liveEvent": null,
+            "reads": [
+              {
+                "ring": "deck",
+                "value": {
+                  "kind": "angle",
+                  "degrees": 270
+                },
+                "source": {
+                  "evidence": "inferred",
+                  "refs": [
+                    0
+                  ],
+                  "locator": "PG 32528 lines 3902–3911"
+                }
+              }
+            ],
+            "note": "Proposed landing postponed."
+          },
+          {
+            "id": "report",
+            "at": 1,
+            "title": "Return from the shrine",
+            "liveEvent": null,
+            "reads": [
+              {
+                "ring": "deck",
+                "value": {
+                  "kind": "angle",
+                  "degrees": 90
+                },
+                "source": {
+                  "evidence": "inferred",
+                  "refs": [
+                    0
+                  ],
+                  "locator": "PG 32528 lines 3971–3988"
+                }
+              }
+            ],
+            "note": "The spies sail back at sunrise."
+          },
+          {
+            "id": "melinda",
+            "at": 2,
+            "title": "Melinda",
+            "liveEvent": null,
+            "reads": [
+              {
+                "ring": "deck",
+                "value": {
+                  "kind": "angle",
+                  "degrees": 90
+                },
+                "source": {
+                  "evidence": "inferred",
+                  "refs": [
+                    0
+                  ],
+                  "locator": "PG 32528 lines 4406–4418"
+                }
+              },
+              {
+                "ring": "zodiac",
+                "value": {
+                  "kind": "sign",
+                  "sign": "Taurus"
+                },
+                "source": {
+                  "evidence": "primary",
+                  "refs": [
+                    0
+                  ],
+                  "locator": "PG 32528 lines 4406–4418"
+                }
+              }
+            ],
+            "note": "The edition identifies the feast in note 161."
+          },
+          {
+            "id": "departure",
+            "at": 3,
+            "title": "Departure recalled",
+            "liveEvent": null,
+            "reads": [
+              {
+                "ring": "zodiac",
+                "value": {
+                  "kind": "sign",
+                  "sign": "Leo"
+                },
+                "source": {
+                  "evidence": "primary",
+                  "refs": [
+                    0
+                  ],
+                  "locator": "PG 32528 lines 6878–6895"
+                }
+              }
+            ],
+            "note": "Past action inside a later speech. No local hour."
+          },
+          {
+            "id": "parting",
+            "at": 4,
+            "title": "Out from Melinda",
+            "liveEvent": null,
+            "reads": [
+              {
+                "ring": "deck",
+                "value": {
+                  "kind": "angle",
+                  "degrees": 90
+                },
+                "source": {
+                  "evidence": "inferred",
+                  "refs": [
+                    0
+                  ],
+                  "locator": "PG 32528 lines 7800–7818"
+                }
+              }
+            ],
+            "note": "The pilot steers toward the rising sun."
+          },
+          {
+            "id": "battle",
+            "at": 5,
+            "title": "Battle opening",
+            "liveEvent": null,
+            "reads": [
+              {
+                "ring": "deck",
+                "value": {
+                  "kind": "angle",
+                  "degrees": 90
+                },
+                "source": {
+                  "evidence": "inferred",
+                  "refs": [
+                    0
+                  ],
+                  "locator": "PG 32528 lines 10164–10168"
+                }
+              }
+            ],
+            "note": "Mickle’s substituted opening begins at dawn."
+          },
+          {
+            "id": "twilight",
+            "at": 6,
+            "title": "Banquet on the island",
+            "liveEvent": null,
+            "reads": [
+              {
+                "ring": "deck",
+                "value": {
+                  "kind": "angle",
+                  "degrees": 270
+                },
+                "source": {
+                  "evidence": "inferred",
+                  "refs": [
+                    0
+                  ],
+                  "locator": "PG 32528 lines 11633–11648"
+                }
+              }
+            ],
+            "note": "The moon is not yet full. Degree of illumination unknown."
+          }
+        ]
+      },
+      "evidence": "inferred",
+      "rule": "Rotate the selected local dial only. Compare Taurus and Leo in reading order, then switch to journey order. Never convert the mountain Taurus at 8834 into a celestial observation."
+    },
+    {
+      "id": "lusiads-globe",
+      "grammar": "concentric spheres",
+      "evidence": "inferred",
+      "anchors": [
+        "ascent",
+        "outer",
+        "belt",
+        "wanderers",
+        "earth",
+        "ports",
+        "thomas",
+        "mecon",
+        "west"
+      ],
+      "outsideIn": [
+        "Empyrean",
+        "rapid sphere",
+        "crystal heaven",
+        "fixed stars",
+        "Saturn",
+        "Jove",
+        "Mars",
+        "Apollo",
+        "Queen of Love",
+        "Hermes",
+        "Diana",
+        "Earth"
+      ],
+      "layout": "Place Earth at (360,360) on a 720 square. Draw ring i, zero based inward, at radius 330−27i. Emphasize the twelve figures on the starry belt in equal editorial sectors. Fix the Empyrean and label other motion without assigning periods. Switch to the geographic survey with a separate scroll rail. Pin Thomas as a nested account.",
+      "reject": "Do not move the ship on the globe, turn a future voyage into a landfall, or infer planetary distances from the graphic."
+    }
+  ],
+  "households": [
+    {
+      "id": "voyagers",
+      "people": [
+        "vasco",
+        "paulus"
+      ],
+      "evidence": "inferred",
+      "rule": "Coëllo is a companion. No third brother inferred."
+    },
+    {
+      "id": "founders",
+      "people": [
+        "count",
+        "teresa",
+        "alonzo"
+      ],
+      "evidence": "inferred",
+      "rule": "Distinguish title holder Henry from navigator Henry painted at 9737–9753. The son’s name comes from note 201 at 14319."
+    },
+    {
+      "id": "crown",
+      "people": [
+        "brave",
+        "pedro",
+        "inez",
+        "fernando",
+        "john"
+      ],
+      "evidence": "inferred",
+      "rule": "Two sons of Pedro. Assign no mother from this sequence. The marriage is presented as secret in the English verse."
+    },
+    {
+      "id": "giants",
+      "people": [
+        "earth",
+        "titan",
+        "giant",
+        "adamastor"
+      ],
+      "evidence": "inferred",
+      "rule": "Story within the captain’s voyage. The personified Earth has a separate role from the astronomical centre."
+    },
+    {
+      "id": "divine",
+      "people": [
+        "jove",
+        "venus",
+        "love",
+        "bacchus"
+      ],
+      "evidence": "inferred",
+      "rule": "Mythic relationships as voiced here. The possible Lusus connection stays in the alternatives table."
+    }
+  ],
+  "variants": [
+    {
+      "id": "founder",
+      "evidence": "disputed",
+      "winner": null,
+      "witnesses": [
+        {
+          "lines": [
+            4959,
+            4966
+          ],
+          "evidence": "primary",
+          "reading": "Henry comes from Hungary."
+        },
+        {
+          "lines": [
+            14280,
+            14291
+          ],
+          "evidence": "secondary",
+          "reading": "Note 196 prefers a Burgundian genealogy, also recording Lorraine and Constantinople traditions. No independent chronicle was collated."
+        }
+      ]
+    },
+    {
+      "id": "lusus",
+      "evidence": "disputed",
+      "winner": null,
+      "witnesses": [
+        {
+          "lines": [
+            4930,
+            4932
+          ],
+          "evidence": "primary",
+          "speaker": "vasco",
+          "alternatives": [
+            "son of Bacchus",
+            "companion of Bacchus"
+          ]
+        },
+        {
+          "lines": [
+            9422,
+            9429
+          ],
+          "evidence": "primary",
+          "speaker": "paulus",
+          "alternatives": [
+            "son of Bacchus",
+            "companion of Bacchus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "captives",
+      "evidence": "disputed",
+      "winner": null,
+      "witnesses": [
+        {
+          "lines": [
+            [
+              10134,
+              10139
+            ],
+            [
+              10463,
+              10476
+            ]
+          ],
+          "evidence": "primary",
+          "reading": "The English Vasco is detained and returns under the displayed standard."
+        },
+        {
+          "lines": [
+            [
+              17409,
+              17419
+            ],
+            [
+              17421,
+              17424
+            ]
+          ],
+          "evidence": "secondary",
+          "reading": "The editor reports detention of the factors and a hostage seizure by Gama in the Portuguese account. He says Mickle changed the ending of VIII and replaced seventeen stanzas of IX with about three hundred lines. No exact final replacement line supplied."
+        }
+      ]
+    }
+  ],
+  "apparatus": [
+    {
+      "lines": [
+        318,
+        325
+      ],
+      "evidence": "primary",
+      "scope": "The editor identifies two longer interpolations."
+    },
+    {
+      "lines": [
+        13697,
+        13698
+      ],
+      "evidence": "primary",
+      "scope": "Note 111 marks the italic addition in I. At 3689 the underscore closes mid-line."
+    },
+    {
+      "lines": [
+        5954,
+        5966
+      ],
+      "evidence": "primary",
+      "scope": "Prose following Book III verse."
+    },
+    {
+      "lines": [
+        8563,
+        8591
+      ],
+      "evidence": "primary",
+      "scope": "Translator’s commentary after VI."
+    },
+    {
+      "lines": [
+        11313,
+        11608
+      ],
+      "evidence": "primary",
+      "scope": "Dissertation following IX, with other verse specimens."
+    },
+    {
+      "lines": [
+        12794,
+        12800
+      ],
+      "evidence": "primary",
+      "scope": "Separate printed quotation following marker 680. Attribution unresolved here. Preserve as tail only."
+    },
+    {
+      "lines": [
+        12810,
+        12813
+      ],
+      "evidence": "primary",
+      "scope": "Endnotes begin here."
+    },
+    {
+      "lines": [
+        14087,
+        14091
+      ],
+      "evidence": "primary",
+      "scope": "Notes 160–162 identify Melinda’s region, Ascension Day and Christ."
+    },
+    {
+      "lines": [
+        15248,
+        15248
+      ],
+      "evidence": "primary",
+      "scope": "Note 324 identifies the brother as Indus."
+    },
+    {
+      "lines": [
+        15338,
+        15338
+      ],
+      "evidence": "primary",
+      "scope": "Note 335 links Leo with July. No calculation of a civil date."
+    }
+  ],
+  "selfCheck": "import copy, os, json, hashlib, re, csv, gzip\nfrom pathlib import Path as P\ndigest=lambda x:hashlib.sha256(x).hexdigest()\ndef verify(d,replay=False):\n    ri=d[\"readingIndex\"]\n    assert [r[\"book\"] for r in ri]==list(range(1,11)) and [r[\"headingLine\"] for r in ri]==[2962,3841,4728,5971,6858,7752,8596,9385,10147,11613],\"headers\"\n    assert ri[8][\"lines\"]==[10164,11308] and ri[9][\"lines\"]==[11633,12800],\"appendix\"\n    ev={e[\"id\"]:e for e in d[\"chronology\"]}\n    assert len(ev)==len(d[\"chronology\"])==76\n    for r in ri:\n        a,b=r[\"lines\"]\n        assert r[\"anchors\"] and r[\"anchors\"]==[k for k,x in ev.items() if x[\"book\"]==r[\"book\"]]\n        for k in r[\"anchors\"]:\n            x,y=ev[k][\"lines\"]\n            assert a<=x<=y<=b and ev[k][\"evidence\"]==\"primary\",\"span\"\n    g={x[\"id\"]:x for x in d[\"gazetteer\"]}\n    assert len(g)==len(set(x[\"geoNames\"] for x in g.values()))==13 and g[\"malindi\"][\"geoNames\"]==187968 and g[\"kozhikode\"][\"geoNames\"]==1265873\n    assert len(d[\"allusions\"])==3 and all(x[\"role\"]==\"comparison\" for x in d[\"allusions\"]),\"simile\"\n    ids={x[\"id\"] for x in d[\"cast\"]}\n    assert len(ids)==39 and len(d[\"edges\"])==30 and all({e[\"left\"],e[\"right\"]}<=ids and e[\"left\"]!=e[\"right\"] for e in d[\"edges\"])\n    assert {e[\"right\"] for e in d[\"edges\"] if e[\"left\"]==\"pedro\" and e[\"relation\"]==\"father\"}=={\"fernando\",\"john\"} and not any(e[\"right\"]==\"lusus\" and e[\"relation\"]==\"father\" for e in d[\"edges\"]),\"kin\"\n    assert all(x[\"winner\"] is None and x[\"evidence\"]==\"disputed\" for x in d[\"variants\"]) and d[\"variants\"][2][\"witnesses\"][1][\"evidence\"]==\"secondary\",\"edition\"\n    route,sky,globe=d[\"plates\"]\n    seq=route[\"sequence\"]\n    assert len(seq)==len(set(seq)) and set(seq)<=ev.keys() and not set(seq)&set(route[\"disallowed\"]) and seq.index(\"departure\")<seq.index(\"harbour\")<seq.index(\"melinda\")<seq.index(\"calicut\")<seq.index(\"return\"),\"voyage\"\n    assert route[\"frames\"][0][\"hold\"]==\"melinda\" and route[\"frames\"][-1][\"hold\"]==\"island\",\"frame\"\n    obs=sky[\"dataset\"][\"observations\"]\n    assert [(x[\"id\"],y[\"value\"][\"sign\"]) for x in obs for y in x[\"reads\"] if y[\"ring\"]==\"zodiac\"]==[(\"melinda\",\"Taurus\"),(\"departure\",\"Leo\")],\"signs\"\n    assert all(y[\"source\"][\"evidence\"]==\"inferred\" for x in obs for y in x[\"reads\"] if y[\"ring\"]==\"deck\"),\"angles\"\n    assert globe[\"outsideIn\"][-8:]==[\"Saturn\",\"Jove\",\"Mars\",\"Apollo\",\"Queen of Love\",\"Hermes\",\"Diana\",\"Earth\"],\"globe\"\n    if replay:\n        folder=P(os.environ[\"MYTHOGRAPH_PG_DIR\"])\n        raw=(folder/\"32528.txt\").read_bytes()\n        assert digest(raw)==d[\"edition\"][\"sha256\"],\"edition hash\"\n        lines=[\"\"]+raw.decode().splitlines()\n        assert [(i,s) for i,s in enumerate(lines) if i>2957 and re.fullmatch(\"BOOK [IVX]+[.]\",s)]==[(r[\"headingLine\"],r[\"heading\"]) for r in ri]\n        for x in ev.values():\n            a,b=x[\"lines\"]\n            assert digest(chr(10).join(lines[a:b+1]).encode())==x[\"passageSHA256\"],\"passage\"\n        for x in g.values(): assert x[\"form\"] in lines[x[\"pgLine\"]]\n        db=folder/\"cities1000.txt\"\n        if db.exists():\n            assert digest(db.read_bytes())==d[\"geography\"][\"memberSHA256\"]\n            wanted={str(x[\"geoNames\"]):x for x in g.values()}\n            with db.open(encoding=\"utf8\") as file:\n                for row in file:\n                    k=row.split(chr(9),1)[0]\n                    if k not in wanted: continue\n                    x=wanted.pop(k)\n                    f=row.split(chr(9))\n                    assert (f[1],float(f[4]),float(f[5]),f[7],f[8])==(x[\"name\"],x[\"lat\"],x[\"lon\"],x[\"feature\"],x[\"country\"])\n            assert not wanted\n        pl=folder/d[\"geography\"][\"ancient\"][\"member\"]\n        if pl.exists():\n            assert digest(pl.read_bytes())==d[\"geography\"][\"ancient\"][\"sha256\"]\n            wanted={x[\"id\"][3:]:x for x in d[\"allusions\"]}\n            with gzip.open(pl,\"rt\",encoding=\"utf8\") as stream:\n                for r in csv.DictReader(stream):\n                    if r[\"id\"] in wanted:\n                        x=wanted.pop(r[\"id\"])\n                        assert x[\"form\"] in lines[x[\"pgLine\"]] and (x[\"name\"],x[\"lat\"],x[\"lon\"])==(r[\"title\"],float(r[\"reprLat\"]),float(r[\"reprLong\"]))\n            assert not wanted\n    assert digest(json.dumps({k:v for k,v in d.items() if k!=\"selfCheck\"},sort_keys=True).encode())==\"9bac65273c6501753f9d09e9db341cf14f3237382ce2c07199b7738ba3212f63\",\"snapshot\"\nd=json.loads(P(\"research/expansion-v4/lusiads.json\").read_text())\nverify(d,bool(os.getenv(\"MYTHOGRAPH_PG_DIR\")))\ncases=[(\"headers\",lambda d:d[\"readingIndex\"][0].update(headingLine=2729)),(\"appendix\",lambda d:d[\"readingIndex\"][8].update(lines=[10164,11608])),(\"span\",lambda d:d[\"chronology\"][0].update(lines=[1,2])),(\"simile\",lambda d:d[\"allusions\"][0].update(role=\"arrival\")),(\"kin\",lambda d:next(x for x in d[\"edges\"] if x[\"id\"]==\"pedro-father-john\").update(left=\"fernando\")),(\"edition\",lambda d:d[\"variants\"][2][\"witnesses\"][1].update(evidence=\"primary\")),(\"voyage\",lambda d:d[\"plates\"][0][\"sequence\"].append(\"swerve\")),(\"frame\",lambda d:d[\"plates\"][0][\"frames\"][0].update(hold=\"lisbon\")),(\"signs\",lambda d:d[\"plates\"][1][\"dataset\"][\"observations\"][2][\"reads\"][1][\"value\"].update(sign=\"Leo\")),(\"angles\",lambda d:d[\"plates\"][1][\"dataset\"][\"observations\"][0][\"reads\"][0][\"source\"].update(evidence=\"primary\")),(\"globe\",lambda d:d[\"plates\"][2][\"outsideIn\"].reverse())]\nfor reason,mutate in cases:\n    bad=copy.deepcopy(d)\n    mutate(bad)\n    try: verify(bad)\n    except AssertionError as err: assert str(err)==reason,(reason,err)\n    else: raise AssertionError(reason)\nprint(\"lusiads\",len(cases),\"mutations rejected\")\n"
+}
