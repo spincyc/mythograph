@@ -6374,6 +6374,39 @@
       ],
       "confidence": "Computed on compiled command attributes and explicit adjacent surfaces. The broad survey is a stress test. No pixel-level or WCAG certification, printer profile, or observer study. Six grammars have contractual tests only.",
       "summary": "Audit 65 live sheets at default and 326 preset views in three styles. Test 18 proposed cells separately. Two builders leave 231 non-neutral paint uses in Ink. Each candidate retains its command locator and conditional remedy."
+    },
+    {
+      "path": "research/unification-v3/corpus-taxonomy.json",
+      "brief": "research/unification-v3/corpus-taxonomy.md",
+      "track": "unification-v3",
+      "wave": 28,
+      "status": "review-ready",
+      "baseline": "3ae7ff0f1cd41e3d51b64a08699d0837a17f295d",
+      "title": "A reader’s catalogue of 144 collections",
+      "targets": [
+        "data/collection.json",
+        "data/bible/dra.txt",
+        "research/expansion-v3/ranking.json",
+        "research/INDEX.json"
+      ],
+      "confidence": "Primary for the local map registry and source passages explicitly checked. Catalogue hooks, placement, era, proposed form matches and reading order are inferred. Series access follows the individual dossiers. The five overlapping starter and live IDs retain both roles.",
+      "summary": "Search all 228 live sheets and 262 proposed plates by story structure and scale. Open 39 paired readings while keeping variant tellings and editorial comparisons distinct."
+    },
+    {
+      "path": "research/verification-v3/master-runner.json",
+      "brief": "research/verification-v3/master-runner.md",
+      "track": "verification-v3",
+      "wave": 28,
+      "status": "review-ready",
+      "baseline": "3ae7ff0f1cd41e3d51b64a08699d0837a17f295d",
+      "title": "Research verification and engineering priorities for 297 dossiers",
+      "targets": [
+        "research/INDEX.json",
+        "research/SUMMARY.md",
+        "research/unification-v3/corpus-taxonomy.json"
+      ],
+      "confidence": "Manifest entries measure exact repository bytes and embedded programs. The roadmap is an editorial priority estimate. Scores describe first integrations or regression checks and carry no claim of implementation or measured reader traffic.",
+      "summary": "Replay the 79 Wave 22–27 checks and the Wave 28 catalogue in isolated Python processes. Reject 15 runner mutations. Rank one engineering follow-up for each of the 297 pairs in Waves 1–28."
     }
   ],
   "batches": [
@@ -7455,6 +7488,16 @@
         "research/craft-v2/cartographic-ornament.json",
         "research/craft-v2/print-export-spec.json",
         "research/craft-v2/theme-proofing-20.json"
+      ]
+    },
+    {
+      "wave": 28,
+      "baseline": "3ae7ff0f1cd41e3d51b64a08699d0837a17f295d",
+      "title": "Browse 144 collections and verify the complete research index",
+      "findings": "Filter 228 live sheets and 262 proposed plates separately. Follow 39 paired readings from their two passage locators. The master runner checks 79 Wave 22–27 dossiers and the catalogue, rejects 15 deliberate errors of its own and reconciles the ranked engineering table with all 297 indexed briefs.",
+      "paths": [
+        "research/unification-v3/corpus-taxonomy.json",
+        "research/verification-v3/master-runner.json"
       ]
     }
   ]

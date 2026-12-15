@@ -1,8 +1,8 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 295 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 297 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
 
-Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
+Explore the [catalogue of 144 collections](unification-v3/corpus-taxonomy.md) or start with the [master runner and ranked engineering table](verification-v3/master-runner.md). The [earlier runner](verification-v2/runner.md) covers Waves 15–21. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
 | Area | Where to start | Limit |
 |---|---|---|
@@ -125,6 +125,12 @@ The last four insets supply 127 controls. A Barcelona building and its literary 
 Three path labels and a 14-obstacle callout exercise the placement rules. Eighteen ornament instances pass the byte budget and 72 browser comparisons. Three print states reopen and one PNG reaches 8,400 pixels. The 60 theme cells pair 42 live probes with 18 Wave 17 fixtures. Review 231 coloured Ink uses separately from conditional foreground tests. Press proofing remains open.
 
 [typography-and-labels](craft-v2/typography-and-labels.md) · [cartographic-ornament](craft-v2/cartographic-ornament.md) · [print-export-spec](craft-v2/print-export-spec.md) · [theme-proofing-20](craft-v2/theme-proofing-20.md) · [Baseline 2d3a726](https://github.com/spincyc/mythograph/tree/2d3a72685b3542cd3685d5c6c31c6056dad907a5)
+
+### Wave 28 · Browse 144 collections and verify the complete research index
+
+Filter 228 live sheets and 262 proposed plates separately. Follow 39 paired readings from their two passage locators. The master runner checks 79 Wave 22–27 dossiers and the catalogue, rejects 15 deliberate errors of its own and reconciles the ranked engineering table with all 297 indexed briefs.
+
+[corpus-taxonomy](unification-v3/corpus-taxonomy.md) · [master-runner](verification-v3/master-runner.md) · [Baseline 3ae7ff0](https://github.com/spincyc/mythograph/tree/3ae7ff0f1cd41e3d51b64a08699d0837a17f295d)
 
 ## Waves 15–21
 
