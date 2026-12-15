@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 313 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 317 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
 
 Explore the [catalogue of 144 collections](unification-v3/corpus-taxonomy.md) or start with the [master runner and ranked engineering table](verification-v3/master-runner.md). The [earlier runner](verification-v2/runner.md) covers Waves 15–21. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -48,6 +48,12 @@ The five reading indices contain 282 evidence rows. Compare the two Jaffa mileag
 Grammars 21–26 supply eighteen Draft 2020-12 datasets. Replay nested voices, thread switches, officeholders, aligned readings, conditional paths and changes of audience. The six programs reject 75 structural and semantic mutations. Some modern examples depend on previews or guides.
 
 [recursion](diagrams-v4/recursion.md) · [interlace](diagrams-v4/interlace.md) · [census](diagrams-v4/census.md) · [lexicon](diagrams-v4/lexicon.md) · [topology](diagrams-v4/topology.md) · [rhetoric](diagrams-v4/rhetoric.md) · [Baseline 53a10de](https://github.com/spincyc/mythograph/tree/53a10de042876893150921b32f1e91ccaf1586dd)
+
+### Wave 31 · Separate what the stage shows from what the audience hears
+
+Four starters cover five plays in 239 anchors. Trace a handkerchief, distinguish offers from payments in the bond ledger, replay a letter behind glass and compare two accounts of action beyond the stage. Exact file lines refer to the named English editions.
+
+[othello](expansion-v6/othello.md) · [merchant-of-venice](expansion-v6/merchant-of-venice.md) · [dolls-house](expansion-v6/dolls-house.md) · [euripides](expansion-v6/euripides.md) · [Baseline 0c072fc](https://github.com/spincyc/mythograph/tree/0c072fc5f17d77ea0df2f41479109a8dea889fd2)
 
 ## Waves 22–28
 
