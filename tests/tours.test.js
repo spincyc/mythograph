@@ -9,6 +9,8 @@ const AtlasTimelineLayout = require("../atlas/render/timeline-layout");
 const AtlasGenealogy = require("../atlas/render/genealogy");
 const AtlasDiagram = require("../atlas/render/diagram");
 const { version, tours } = require("../data/tours.json");
+const { atlases } = require("../data/comparisons.json");
+const entries = atlases.flatMap((atlas) => atlas.entries);
 const maps = new Set(require("../data/collection.json").maps);
 const stops = tours.flatMap((tour) => tour.stops);
 
@@ -56,22 +58,70 @@ test("all fourteen tours keep their ordered stops, sources and inclusive reading
   }
 });
 
-test("Bible stops resolve to the cited verses in the bundled 73-book Douay-Rheims", () => {
+test("every tour stop and comparison card declares its evidence and destination type", () => {
+  assert.equal(atlases.length, 25);
+  assert.equal(entries.length, 226);
+  const evidence = new Set(["primary", "secondary", "inferred", "disputed"]);
+  for (const card of entries) {
+    assert.ok(evidence.has(card.evidence), card.deepLinkHash);
+    assert.equal(card.chart === "bible", !!card.bibleRef, card.deepLinkHash);
+  }
+  for (const stop of stops) {
+    assert.ok(evidence.has(stop.source.evidence), stop.id);
+    assert.equal(stop.kind === "bible", !!stop.bibleRef, stop.id);
+  }
+});
+
+// A tour can join several ranges. Its deep link can land inside any of them.
+function tourVerses(locator, code, name, lengths) {
+  const [citation] = locator.split(". Compare ");
+  const header = /^Douay-Rheims(?: 1899)?, (.+?) (\d+:.+)$/.exec(citation);
+  assert.ok(header, locator);
+  const [, book, ranges] = header;
+  assert.ok([name, code, name + " (" + code + ")"].includes(book), locator);
+  const citations = [];
+  let chapter;
+  for (const part of ranges.split(/, | and /)) {
+    const span = /^(?:([1-9]\d*):)?([1-9]\d*)(?:–([1-9]\d*))?$/.exec(part);
+    assert.ok(span, locator);
+    const [, c, start, end = start] = span;
+    chapter = c ?? chapter;
+    assert.ok(+start <= +end && +end <= lengths[chapter - 1], locator);
+    for (let v = +start; v <= +end; v++) citations.push(chapter + ":" + v);
+  }
+  return citations;
+}
+
+test("all 98 Bible links land in the printed Douay-Rheims passages", () => {
   const lengths = chapterLengths();
+  const books = new Map(require("../data/bible/canon.json").map(({ code, name }) => [code, name]));
   const lines = fs.readFileSync(path.join(__dirname, "../data/bible/dra.txt"), "utf8").split("\n");
+  assert.equal(books.size, 73);
   assert.equal(Object.keys(lengths).length, 73);
+  const cards = entries.filter((s) => s.chart === "bible");
   const verses = stops.filter((s) => s.kind === "bible");
+  assert.equal(cards.length, 59);
   assert.equal(verses.length, 39);
-  for (const { id, bibleRef, worldId, deepLinkHash, readingThreshold } of verses) {
-    const { code, cv } = bibleRef;
+  for (const entry of [...cards, ...verses]) {
+    const { bibleRef: { code, cv }, worldId, deepLinkHash, id } = entry;
+    assert.ok(books.has(code), deepLinkHash);
+    assert.equal(deepLinkHash, `#bible/${code}/${cv}`, deepLinkHash);
+    assert.match(cv, /^[1-9]\d*:[1-9]\d*$/, deepLinkHash);
+    const [chapter, verse] = cv.split(":").map(Number);
+    assert.ok(verse <= lengths[code]?.[chapter - 1], deepLinkHash);
+    if (entry.chart === "bible") {
+      assert.equal(worldId, "engDRA", deepLinkHash);
+      assert.equal(entry.locator, books.get(code) + " " + cv, deepLinkHash);
+      assert.equal(entry.targetLabel.split(" · ")[0], entry.locator, deepLinkHash);
+      continue;
+    }
     assert.equal(worldId, undefined, id);
-    assert.equal(deepLinkHash, `#bible/${code}/${cv}`, id);
     assert.equal(`bible.html#${code}/${cv}`, steps.get(id).route, id);
     assert.ok(lines[steps.get(id).line - 1].startsWith(`${code} ${cv} `), id);
-    assert.match(cv, /^[1-9]\d*:[1-9]\d*$/, id);
-    const [chapter, verse] = cv.split(":").map(Number);
-    assert.ok(verse <= lengths[code]?.[chapter - 1], id);
-    assert.deepEqual(readingThreshold, { [`engDRA.${code}`]: chapter }, id);
+    const cited = tourVerses(entry.source.locator, code, books.get(code), lengths[code]);
+    assert.ok(cited.includes(cv), id);
+    const last = Math.max(...cited.map((ref) => Number(ref.split(":")[0])));
+    assert.deepEqual(entry.readingThreshold, { [`engDRA.${code}`]: last }, id);
   }
 });
 
@@ -94,47 +144,84 @@ function checkRoute(reader, world, hash, target) {
   assert.equal(reader.formatHashRoute(worldId, params), hash);
   reader.data = world;
   if (!reader.isDynamicChart()) return assert.equal(hasParams, false, hash);
-  assert.equal(params.event ?? params.node ?? params.item ?? params.preset, target, hash);
+  if (target !== undefined) assert.equal(params.event ?? params.node ?? params.item ?? params.preset, target, hash);
+  const g = world.geography;
+  const allowed = {
+    timeline: ["preset", "proj", "event"],
+    genealogy: ["preset", "mode", "focus", "depth", "lens", "node"],
+    diagram: ["preset", "mode", "focus", "lens", "step", "item"],
+  }[g.chart];
+  for (const key of Object.keys(params)) assert.ok(allowed.includes(key), hash + " / " + key);
   reader.dynamicView = null;
   reader.dynamicControls = reader.describeDynamicControls();
   assert.ok(reader.applyDynamicParams(params, { fromHash: true }), hash);
-  const g = world.geography;
+  const controls = reader.dynamicControls;
   const view = reader.dynamicView;
   if (params.preset) {
-    const matches = reader.dynamicControls.presets.filter((p) => p.id === params.preset);
+    const matches = controls.presets.filter((p) => p.id === params.preset);
     assert.equal(matches.length, 1, hash);
     const { id, label, note, ...settings } = matches[0];
     for (const [key, value] of Object.entries(settings)) {
       assert.deepEqual(structuredClone(view[key]), value, hash + " / " + key);
     }
   }
+  // The reader accepts labels and clamps some values. Published links must
+  // use exact option IDs and keep all supplied settings after normalization.
+  if (params.proj) {
+    assert.ok(controls.projections.some((p) => p.id === params.proj), hash);
+    assert.equal(view.projection === "default" ? controls.defaultProjection : view.projection, params.proj, hash);
+  }
+  if (params.mode) {
+    assert.ok(controls.modes.some((m) => m.id === params.mode), hash);
+    assert.equal(view.mode ?? controls.defaultMode, params.mode, hash);
+  }
   if (params.lens) {
-    assert.ok(reader.dynamicControls.lenses.some((l) => l.id === params.lens), hash);
-    assert.equal(view.lens, params.lens, hash);
+    assert.ok(controls.lenses.some((l) => l.id === params.lens), hash);
+    assert.equal(g.chart === "genealogy" ? view.edgeLens : view.lens, params.lens, hash);
+  }
+  if (params.focus) {
+    const choices = g.chart === "genealogy" ? g.nodes : controls.entities;
+    assert.ok(choices.some((e) => e.id === params.focus), hash);
+    assert.equal(view.focusId, params.focus, hash);
+  }
+  if (params.step) assert.ok(controls.scrubber, hash);
+  for (const key of ["step", "depth"]) {
+    if (!(key in params)) continue;
+    assert.ok(Number.isInteger(view[key]), hash);
+    assert.equal(String(view[key]), params[key], hash);
   }
   if (g.chart === "timeline") {
-    assert.ok(AtlasTimelineLayout.prepare(g, view).eventById.has(params.event), hash);
+    const { eventById } = AtlasTimelineLayout.prepare(g, view);
+    assert.ok(eventById.size && (params.event || params.preset), hash);
+    if (params.event) assert.ok(eventById.has(params.event), hash);
   } else if (g.chart === "genealogy") {
     const { nodeById } = AtlasGenealogy.prepare(g, view);
     assert.ok(nodeById.size && (params.node || params.preset), hash);
     if (params.node) assert.ok(nodeById.has(params.node), hash);
-    if (params.focus) assert.equal(view.focusId, params.focus, hash);
     if (view.focusId) assert.ok(nodeById.has(view.focusId), hash);
   } else {
     const scene = AtlasDiagram.prepare(g, view);
     AtlasDiagram.buildScene({}, g, scene, world, { dynamicView: view });
-    assert.ok(scene.hitById.size && (params.item || params.preset), hash);
+    assert.ok(scene.hitById.size && (params.item || params.preset || params.step), hash);
     if (params.item) assert.ok(scene.hitById.has(params.item), hash);
   }
 }
 
-test("every sheet stop opens an existing map, event, node or preset in the live collection", () => {
+test("every sheet link in all 25 atlases and 14 tours resolves in the compiled reader", () => {
   const reader = loadReader();
   const atlas = stops.filter((s) => s.kind !== "bible");
-  const ids = [...new Set(atlas.map((s) => s.worldId))];
+  const cards = entries.filter((e) => e.chart !== "bible");
+  const ids = [...new Set([...atlas, ...cards].map((s) => s.worldId))];
+  assert.equal(cards.length, 167);
   assert.equal(atlas.length, 93);
   for (const id of ids) assert.ok(maps.has(`${id}/map.json`), id);
   const worlds = new Map(compile({ ids }).worlds.map((w) => [w.id, w]));
+  for (const { chart, worldId, deepLinkHash } of cards) {
+    const world = worlds.get(worldId);
+    assert.ok(world, worldId);
+    assert.equal(world.geography.chart, chart, deepLinkHash);
+    checkRoute(reader, world, deepLinkHash);
+  }
   for (const { id, kind, bibleRef, worldId, deepLinkHash } of atlas) {
     const world = worlds.get(worldId);
     const step = steps.get(id);
@@ -155,7 +242,24 @@ test("every sheet stop opens an existing map, event, node or preset in the live 
       assert.equal(route.stops[stopIndex], placeKey, id);
     }
   }
-  const itinerary = worlds.get("odyssey-itinerary");
-  checkRoute(reader, itinerary, "#odyssey-itinerary?item=scheria-sighting", "scheria-sighting");
-  assert.throws(() => checkRoute(reader, itinerary, "#odyssey-itinerary?item=missing", "missing"), /item=missing/);
+  // Exercise selectors that have no live example, and catch parameters that
+  // would otherwise be ignored while the rest of a valid link still opens.
+  const check = (hash) => checkRoute(reader, worlds.get(reader.parseHashRoute(hash).worldId), hash);
+  check("#odyssey-itinerary?item=scheria-sighting");
+  check("#odyssey-timeline?proj=story&event=od-day32-nausicaa");
+  for (const hash of [
+    "#odyssey-itinerary?item=missing",
+    "#odyssey-itinerary?item=scheria-sighting&preset=missing",
+    "#odyssey-itinerary?item=scheria-sighting&lens=missing",
+    "#odyssey-timeline?event=missing",
+    "#odyssey-timeline?event=missing&event=od-day32-nausicaa",
+    "#odyssey-timeline?proj=&event=od-day32-nausicaa",
+    "#odyssey-timeline?proj=missing&event=od-day32-nausicaa",
+    "#odyssey-timeline?event=od-day32-nausicaa&mode=cone",
+    "#odyssey-genealogy?node=missing",
+    "#odyssey-genealogy?mode=missing&node=nausicaa",
+    "#odyssey-genealogy?mode=cone&focus=missing&node=nausicaa",
+    "#odyssey-genealogy?mode=cone&focus=nausicaa&depth=9&node=nausicaa",
+    "#mrs-dalloway-mandala?step=9999",
+  ]) assert.throws(() => check(hash), assert.AssertionError, hash);
 });
