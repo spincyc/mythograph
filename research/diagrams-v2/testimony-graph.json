@@ -1,0 +1,937 @@
+{
+  "title": "Testimony · An encounter is not assent",
+  "targets": [
+    "testimony-graph"
+  ],
+  "summary": "Trace what crosses a boundary, who receives it and what the next witness does. An answer, a repetition and a refusal each require their own observation.",
+  "confidence": "Proposed geometry with deterministic Node-tested scene fixtures. Browser typography and interaction need integration tests.",
+  "citations": [
+    {
+      "url": "https://ebible.org/engDRA/GEN45.htm",
+      "type": "primary",
+      "label": "Douay-Rheims, GEN45"
+    },
+    {
+      "url": "https://www.genji-monogatari.com/en/volumes/volume_23/",
+      "type": "primary",
+      "label": "The Tale of Genji, chapter 23"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/15474/pg15474.txt",
+      "type": "primary",
+      "label": "Ganguli, Mahabharata I"
+    }
+  ],
+  "sources": [
+    "https://ebible.org/engDRA/GEN45.htm",
+    "https://www.genji-monogatari.com/en/volumes/volume_23/",
+    "https://www.gutenberg.org/cache/epub/15474/pg15474.txt"
+  ],
+  "grammar": "testimony-graph",
+  "evidence": "inferred",
+  "schemaSource": "research/diagrams/grammar-testimony-forks.json#/archetypes/0/schema",
+  "inputDiscriminator": "transmission",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "archetype": {
+        "const": "transmission"
+      },
+      "work": {
+        "type": "string",
+        "minLength": 1
+      },
+      "edition": {
+        "type": "string",
+        "minLength": 1
+      },
+      "anchors": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1
+      },
+      "carriers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "medium": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contentKey": {
+              "type": "string",
+              "minLength": 1
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "evidence": {
+              "type": "string",
+              "enum": [
+                "primary",
+                "secondary",
+                "inferred",
+                "disputed"
+              ]
+            },
+            "derivedFrom": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "medium",
+            "contentKey",
+            "locator",
+            "refs",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "actions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "actor": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "compose",
+                "dispatch",
+                "carry",
+                "receive",
+                "hear",
+                "read",
+                "transcribe",
+                "report",
+                "act"
+              ]
+            },
+            "carrier": {
+              "type": "string",
+              "minLength": 1
+            },
+            "claim": {
+              "type": "string",
+              "minLength": 1
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "evidence": {
+              "type": "string",
+              "enum": [
+                "primary",
+                "secondary",
+                "inferred",
+                "disputed"
+              ]
+            },
+            "recipient": {
+              "type": "string",
+              "minLength": 1
+            },
+            "output": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "order",
+            "actor",
+            "kind",
+            "carrier",
+            "claim",
+            "locator",
+            "refs",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "archetype",
+      "work",
+      "edition",
+      "anchors",
+      "carriers",
+      "actions"
+    ],
+    "additionalProperties": false
+  },
+  "layout": "All coordinates are CSS pixels from the upper left. Scroll below the scene size. Keep the key in a separate pane with 32 px rows and width equal to maximum text advance plus 48 px. Draw only markers on the plot. The focused row owns the full label and locator. Each hit target is a 24 px square centred on its mark. Group intersecting squares into connected components. A hit on a member opens a chooser for that group in original key order. Tab follows key order. Keep x and y fixed during focus or filtering.",
+  "formulae": "The nth action occupies x = 120 + 136(n−1). Each carrier owns a row at y = 72 + 132j. A terminal 54 px lower names the actor. Route output to its own row through a right elbow. Input rows sort by order and use unique positive integers.",
+  "primitives": {
+    "point": "SVG circle or Canvas arc of radius 5. Fill with paper for report, sighting, predicted, open, requested-dwell, offer and claim. Otherwise use current ink. Always print the semantic shape token in the key.",
+    "segment": "Polyline or moveTo and lineTo for each vertex. Stroke 1.5 px. Dash [5,3] on broken, predicted, open, reported and averted paths. Add an open chevron at directed endpoints. Draw paths first.",
+    "focus": "Use rect or strokeRect of size 18 centred on the anchor with a 2 px stroke and 2 px paper halo.",
+    "key": "SVG text or Canvas fillText at 14 px. Output the same ordered labels and locators as HTML buttons. Scale the backing store by devicePixelRatio and invert the viewport transform before hit testing."
+  },
+  "interaction": {
+    "initial": {
+      "selected": "first mark",
+      "lens": "all",
+      "assumptions": [],
+      "playing": false
+    },
+    "playhead": "Step one key row with no wrap. Stop on manual focus, at end or on reduced motion. A nominal 750 ms per step is interface pacing only.",
+    "lens": "Filter access to receive, hear and read. Leave reports in the source strip.",
+    "assumptionFlip": "Toggle a possible recipient as a dashed preview. No action or receipt count changes.",
+    "persistence": "Recompute derived styles from immutable rows. Keep a hidden selection as a labelled outline. Reset clears lens and assumptions and restores focus by ID. Export the settled scene with key and active assumptions."
+  },
+  "invariants": [
+    "Every carrier reference resolves to the local carrier table. The content key may repeat across carriers.",
+    "A transcription creates a different carrier whose parent exists. A recipient named on a dispatch acquires no read edge by default.",
+    "A dependency can transmit an assertion only under the recorded modality. A gap cannot close merely because the same text appears later."
+  ],
+  "examples": [
+    {
+      "work": "Joseph lives",
+      "edition": "Douay-Rheims 1899",
+      "anchors": [
+        "data/bible/dra.txt#GEN 45:26"
+      ],
+      "carriers": [
+        {
+          "id": "w",
+          "locator": "GEN 45:26",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "medium": "spoken report",
+          "contentKey": "Joseph lives"
+        }
+      ],
+      "actions": [
+        {
+          "id": "a1",
+          "locator": "GEN 45:26",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "order": 1,
+          "actor": "brothers",
+          "kind": "report",
+          "carrier": "w",
+          "claim": "Joseph lives and governs."
+        },
+        {
+          "id": "a2",
+          "locator": "GEN 45:26",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "order": 2,
+          "actor": "Jacob",
+          "kind": "hear",
+          "carrier": "w",
+          "claim": "Initial disbelief."
+        },
+        {
+          "id": "a3",
+          "locator": "GEN 45:27",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "order": 3,
+          "actor": "brothers",
+          "kind": "report",
+          "carrier": "w",
+          "claim": "They recount the sequence."
+        },
+        {
+          "id": "a4",
+          "locator": "GEN 45:28",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "order": 4,
+          "actor": "Jacob",
+          "kind": "act",
+          "carrier": "w",
+          "claim": "Intends to travel."
+        }
+      ],
+      "archetype": "transmission"
+    },
+    {
+      "work": "First warbler",
+      "edition": "Reiwa, original",
+      "anchors": [
+        "research/expansion-v2/genji.json#send"
+      ],
+      "carriers": [
+        {
+          "id": "w",
+          "locator": "23 · 23010202",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "medium": "poem",
+          "contentKey": "First warbler"
+        }
+      ],
+      "actions": [
+        {
+          "id": "a1",
+          "locator": "23 · 23010202",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "order": 1,
+          "actor": "Akashi lady",
+          "kind": "compose",
+          "carrier": "w",
+          "claim": "Requests first call."
+        },
+        {
+          "id": "a2",
+          "locator": "23 · 23010205",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "order": 2,
+          "actor": "Genji",
+          "kind": "act",
+          "carrier": "w",
+          "claim": "Prompts personal response."
+        },
+        {
+          "id": "a3",
+          "locator": "23 · 23010207",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "order": 3,
+          "actor": "daughter",
+          "kind": "act",
+          "carrier": "w",
+          "claim": "Answers in verse."
+        }
+      ],
+      "archetype": "transmission"
+    },
+    {
+      "work": "At the sacrifice",
+      "edition": "Ganguli",
+      "anchors": [
+        "research/expansion-v2/mahabharata.json#sauti"
+      ],
+      "carriers": [
+        {
+          "id": "w",
+          "locator": "I.I",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "medium": "recitation",
+          "contentKey": "At the sacrifice"
+        }
+      ],
+      "actions": [
+        {
+          "id": "a1",
+          "locator": "I.I",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "order": 1,
+          "actor": "Vaisampayana",
+          "kind": "report",
+          "carrier": "w",
+          "claim": "Recites the epic at the sacrifice."
+        },
+        {
+          "id": "a2",
+          "locator": "I.I",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "order": 2,
+          "actor": "Sauti",
+          "kind": "hear",
+          "carrier": "w",
+          "claim": "Attends the performance."
+        },
+        {
+          "id": "a3",
+          "locator": "I.I",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "order": 3,
+          "actor": "Sauti",
+          "kind": "report",
+          "carrier": "w",
+          "claim": "Describes the earlier occasion in Naimisha."
+        }
+      ],
+      "archetype": "transmission"
+    }
+  ],
+  "expectedScenes": [
+    {
+      "width": 960,
+      "height": 240,
+      "marks": [
+        {
+          "id": "a1",
+          "x": 120,
+          "y": 72,
+          "shape": "report",
+          "key": 1
+        },
+        {
+          "id": "a1-who",
+          "x": 120,
+          "y": 126,
+          "shape": "actor",
+          "key": 2
+        },
+        {
+          "id": "a2",
+          "x": 256,
+          "y": 72,
+          "shape": "hear",
+          "key": 3
+        },
+        {
+          "id": "a2-who",
+          "x": 256,
+          "y": 126,
+          "shape": "actor",
+          "key": 4
+        },
+        {
+          "id": "a3",
+          "x": 392,
+          "y": 72,
+          "shape": "report",
+          "key": 5
+        },
+        {
+          "id": "a3-who",
+          "x": 392,
+          "y": 126,
+          "shape": "actor",
+          "key": 6
+        },
+        {
+          "id": "a4",
+          "x": 528,
+          "y": 72,
+          "shape": "act",
+          "key": 7
+        },
+        {
+          "id": "a4-who",
+          "x": 528,
+          "y": 126,
+          "shape": "actor",
+          "key": 8
+        }
+      ],
+      "paths": [
+        {
+          "id": "a1",
+          "points": [
+            [
+              120,
+              126
+            ],
+            [
+              120,
+              72
+            ]
+          ],
+          "style": "report"
+        },
+        {
+          "id": "a2",
+          "points": [
+            [
+              256,
+              72
+            ],
+            [
+              256,
+              126
+            ]
+          ],
+          "style": "hear"
+        },
+        {
+          "id": "a3",
+          "points": [
+            [
+              392,
+              126
+            ],
+            [
+              392,
+              72
+            ]
+          ],
+          "style": "report"
+        },
+        {
+          "id": "a4",
+          "points": [
+            [
+              528,
+              126
+            ],
+            [
+              528,
+              72
+            ]
+          ],
+          "style": "act"
+        }
+      ],
+      "hits": [
+        [
+          "a1"
+        ],
+        [
+          "a1-who"
+        ],
+        [
+          "a2"
+        ],
+        [
+          "a2-who"
+        ],
+        [
+          "a3"
+        ],
+        [
+          "a3-who"
+        ],
+        [
+          "a4"
+        ],
+        [
+          "a4-who"
+        ]
+      ],
+      "labels": [
+        {
+          "id": "a1",
+          "x": 20,
+          "y": 36,
+          "text": "Joseph lives and governs."
+        },
+        {
+          "id": "a1-who",
+          "x": 20,
+          "y": 68,
+          "text": "brothers"
+        },
+        {
+          "id": "a2",
+          "x": 20,
+          "y": 100,
+          "text": "Initial disbelief."
+        },
+        {
+          "id": "a2-who",
+          "x": 20,
+          "y": 132,
+          "text": "Jacob"
+        },
+        {
+          "id": "a3",
+          "x": 20,
+          "y": 164,
+          "text": "They recount the sequence."
+        },
+        {
+          "id": "a3-who",
+          "x": 20,
+          "y": 196,
+          "text": "brothers"
+        },
+        {
+          "id": "a4",
+          "x": 20,
+          "y": 228,
+          "text": "Intends to travel."
+        },
+        {
+          "id": "a4-who",
+          "x": 20,
+          "y": 260,
+          "text": "Jacob"
+        }
+      ]
+    },
+    {
+      "width": 960,
+      "height": 240,
+      "marks": [
+        {
+          "id": "a1",
+          "x": 120,
+          "y": 72,
+          "shape": "compose",
+          "key": 1
+        },
+        {
+          "id": "a1-who",
+          "x": 120,
+          "y": 126,
+          "shape": "actor",
+          "key": 2
+        },
+        {
+          "id": "a2",
+          "x": 256,
+          "y": 72,
+          "shape": "act",
+          "key": 3
+        },
+        {
+          "id": "a2-who",
+          "x": 256,
+          "y": 126,
+          "shape": "actor",
+          "key": 4
+        },
+        {
+          "id": "a3",
+          "x": 392,
+          "y": 72,
+          "shape": "act",
+          "key": 5
+        },
+        {
+          "id": "a3-who",
+          "x": 392,
+          "y": 126,
+          "shape": "actor",
+          "key": 6
+        }
+      ],
+      "paths": [
+        {
+          "id": "a1",
+          "points": [
+            [
+              120,
+              126
+            ],
+            [
+              120,
+              72
+            ]
+          ],
+          "style": "compose"
+        },
+        {
+          "id": "a2",
+          "points": [
+            [
+              256,
+              126
+            ],
+            [
+              256,
+              72
+            ]
+          ],
+          "style": "act"
+        },
+        {
+          "id": "a3",
+          "points": [
+            [
+              392,
+              126
+            ],
+            [
+              392,
+              72
+            ]
+          ],
+          "style": "act"
+        }
+      ],
+      "hits": [
+        [
+          "a1"
+        ],
+        [
+          "a1-who"
+        ],
+        [
+          "a2"
+        ],
+        [
+          "a2-who"
+        ],
+        [
+          "a3"
+        ],
+        [
+          "a3-who"
+        ]
+      ],
+      "labels": [
+        {
+          "id": "a1",
+          "x": 20,
+          "y": 36,
+          "text": "Requests first call."
+        },
+        {
+          "id": "a1-who",
+          "x": 20,
+          "y": 68,
+          "text": "Akashi lady"
+        },
+        {
+          "id": "a2",
+          "x": 20,
+          "y": 100,
+          "text": "Prompts personal response."
+        },
+        {
+          "id": "a2-who",
+          "x": 20,
+          "y": 132,
+          "text": "Genji"
+        },
+        {
+          "id": "a3",
+          "x": 20,
+          "y": 164,
+          "text": "Answers in verse."
+        },
+        {
+          "id": "a3-who",
+          "x": 20,
+          "y": 196,
+          "text": "daughter"
+        }
+      ]
+    },
+    {
+      "width": 960,
+      "height": 240,
+      "marks": [
+        {
+          "id": "a1",
+          "x": 120,
+          "y": 72,
+          "shape": "report",
+          "key": 1
+        },
+        {
+          "id": "a1-who",
+          "x": 120,
+          "y": 126,
+          "shape": "actor",
+          "key": 2
+        },
+        {
+          "id": "a2",
+          "x": 256,
+          "y": 72,
+          "shape": "hear",
+          "key": 3
+        },
+        {
+          "id": "a2-who",
+          "x": 256,
+          "y": 126,
+          "shape": "actor",
+          "key": 4
+        },
+        {
+          "id": "a3",
+          "x": 392,
+          "y": 72,
+          "shape": "report",
+          "key": 5
+        },
+        {
+          "id": "a3-who",
+          "x": 392,
+          "y": 126,
+          "shape": "actor",
+          "key": 6
+        }
+      ],
+      "paths": [
+        {
+          "id": "a1",
+          "points": [
+            [
+              120,
+              126
+            ],
+            [
+              120,
+              72
+            ]
+          ],
+          "style": "report"
+        },
+        {
+          "id": "a2",
+          "points": [
+            [
+              256,
+              72
+            ],
+            [
+              256,
+              126
+            ]
+          ],
+          "style": "hear"
+        },
+        {
+          "id": "a3",
+          "points": [
+            [
+              392,
+              126
+            ],
+            [
+              392,
+              72
+            ]
+          ],
+          "style": "report"
+        }
+      ],
+      "hits": [
+        [
+          "a1"
+        ],
+        [
+          "a1-who"
+        ],
+        [
+          "a2"
+        ],
+        [
+          "a2-who"
+        ],
+        [
+          "a3"
+        ],
+        [
+          "a3-who"
+        ]
+      ],
+      "labels": [
+        {
+          "id": "a1",
+          "x": 20,
+          "y": 36,
+          "text": "Recites the epic at the sacrifice."
+        },
+        {
+          "id": "a1-who",
+          "x": 20,
+          "y": 68,
+          "text": "Vaisampayana"
+        },
+        {
+          "id": "a2",
+          "x": 20,
+          "y": 100,
+          "text": "Attends the performance."
+        },
+        {
+          "id": "a2-who",
+          "x": 20,
+          "y": 132,
+          "text": "Sauti"
+        },
+        {
+          "id": "a3",
+          "x": 20,
+          "y": 164,
+          "text": "Describes the earlier occasion in Naimisha."
+        },
+        {
+          "id": "a3-who",
+          "x": 20,
+          "y": 196,
+          "text": "Sauti"
+        }
+      ]
+    }
+  ],
+  "tests": [
+    "One explicit hearing coexists with disbelief.",
+    "The response changes the speaker without creating a copy of the incoming poem.",
+    "The later speaker was the earlier listener."
+  ]
+}

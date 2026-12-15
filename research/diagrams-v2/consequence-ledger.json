@@ -1,0 +1,1142 @@
+{
+  "title": "Ledger · What can be posted?",
+  "targets": [
+    "consequence-ledger"
+  ],
+  "summary": "A promise, a sighting and a command have different consequences from a completed transfer. Keep verbal claims beside their own witness even when no opening balance survives.",
+  "confidence": "Proposed geometry with deterministic Node-tested scene fixtures. Browser typography and interaction need integration tests.",
+  "citations": [
+    {
+      "url": "https://ebible.org/engDRA/GEN42.htm",
+      "type": "primary",
+      "label": "Douay-Rheims, GEN42"
+    },
+    {
+      "url": "https://ebible.org/engDRA/GEN45.htm",
+      "type": "primary",
+      "label": "Douay-Rheims, GEN45"
+    },
+    {
+      "url": "https://ebible.org/engDRA/MAT25.htm",
+      "type": "primary",
+      "label": "Douay-Rheims, MAT25"
+    }
+  ],
+  "sources": [
+    "https://ebible.org/engDRA/GEN42.htm",
+    "https://ebible.org/engDRA/GEN45.htm",
+    "https://ebible.org/engDRA/MAT25.htm"
+  ],
+  "grammar": "consequence-ledger",
+  "evidence": "inferred",
+  "schemaSource": "research/diagrams/grammar-itinerary-ledger.json#/archetypes/1/schema",
+  "inputDiscriminator": "resource-ledger",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "archetype": {
+        "const": "resource-ledger"
+      },
+      "work": {
+        "type": "string",
+        "minLength": 1
+      },
+      "edition": {
+        "type": "string",
+        "minLength": 1
+      },
+      "anchors": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1
+      },
+      "opening": {
+        "type": "string",
+        "enum": [
+          "unknown",
+          "specified"
+        ]
+      },
+      "entries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "asset": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "valuation",
+                "transfer",
+                "claim",
+                "offer",
+                "observation",
+                "consequence"
+              ]
+            },
+            "actor": {
+              "type": "string",
+              "minLength": 1
+            },
+            "object": {
+              "type": "string",
+              "minLength": 1
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "evidence": {
+              "type": "string",
+              "enum": [
+                "primary",
+                "secondary",
+                "inferred",
+                "disputed"
+              ]
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "predecessor": {
+              "type": "string",
+              "minLength": 1
+            },
+            "condition": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "order",
+            "asset",
+            "kind",
+            "actor",
+            "object",
+            "locator",
+            "refs",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "archetype",
+      "work",
+      "edition",
+      "anchors",
+      "opening",
+      "entries"
+    ],
+    "additionalProperties": false
+  },
+  "layout": "All coordinates are CSS pixels from the upper left. Scroll below the scene size. Keep the key in a separate pane with 32 px rows and width equal to maximum text advance plus 48 px. Draw only markers on the plot. The focused row owns the full label and locator. Each hit target is a 24 px square centred on its mark. Group intersecting squares into connected components. A hit on a member opens a chooser for that group in original key order. Tab follows key order. Keep x and y fixed during focus or filtering.",
+  "formulae": "On row i from zero set y = 72 + 56i. Use x = 120 for agent, 480 for asset and 840 for counterpart. Pair only completed transfers. The middle mark connects to the side key for the amount and locator.",
+  "primitives": {
+    "point": "SVG circle or Canvas arc of radius 5. Fill with paper for report, sighting, predicted, open, requested-dwell, offer and claim. Otherwise use current ink. Always print the semantic shape token in the key.",
+    "segment": "Polyline or moveTo and lineTo for each vertex. Stroke 1.5 px. Dash [5,3] on broken, predicted, open, reported and averted paths. Add an open chevron at directed endpoints. Draw paths first.",
+    "focus": "Use rect or strokeRect of size 18 centred on the anchor with a 2 px stroke and 2 px paper halo.",
+    "key": "SVG text or Canvas fillText at 14 px. Output the same ordered labels and locators as HTML buttons. Scale the backing store by devicePixelRatio and invert the viewport transform before hit testing."
+  },
+  "interaction": {
+    "initial": {
+      "selected": "first mark",
+      "lens": "all",
+      "assumptions": [],
+      "playing": false
+    },
+    "playhead": "Step one key row with no wrap. Stop on manual focus, at end or on reduced motion. A nominal 750 ms per step is interface pacing only.",
+    "lens": "Filter one asset and compute deltas from preceding accepted transfers through the cursor. Preserve other rows as pale slots.",
+    "assumptionFlip": "Preview numeric claims in a separate subtotal. Switching back clears that subtotal without reversing any entry.",
+    "persistence": "Recompute derived styles from immutable rows. Keep a hidden selection as a labelled outline. Reset clears lens and assumptions and restores focus by ID. Export the settled scene with key and active assumptions."
+  },
+  "invariants": [
+    "Only transfer rows create equal and opposite entries in one unit. Never add a valuation to a payment.",
+    "Treat a multiplier as a condition on value, not as observed coin quantity. Keep physical and legal units separate.",
+    "Every predecessor exists and precedes its dependent row. Suppress net holdings when opening balances are unknown."
+  ],
+  "examples": [
+    {
+      "work": "Genesis · money returned",
+      "anchors": [
+        "data/bible/dra.txt#GEN 42:25"
+      ],
+      "edition": "Douay-Rheims, American edition, 1899",
+      "opening": "unknown",
+      "entries": [
+        {
+          "id": "e1",
+          "locator": "GEN 42:25",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "order": 1,
+          "asset": "money",
+          "kind": "transfer",
+          "actor": "servants",
+          "object": "sacks"
+        },
+        {
+          "id": "e2",
+          "locator": "GEN 42:27",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "order": 2,
+          "asset": "money",
+          "kind": "observation",
+          "actor": "brother",
+          "object": "one sack"
+        },
+        {
+          "id": "e3",
+          "locator": "GEN 42:28",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "order": 3,
+          "asset": "money",
+          "kind": "claim",
+          "actor": "brother",
+          "object": "companions"
+        },
+        {
+          "id": "e4",
+          "locator": "GEN 42:35",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "order": 4,
+          "asset": "money",
+          "kind": "observation",
+          "actor": "family",
+          "object": "all sacks"
+        }
+      ],
+      "archetype": "resource-ledger"
+    },
+    {
+      "work": "Genesis · provisions",
+      "anchors": [
+        "data/bible/dra.txt#GEN 45:21"
+      ],
+      "edition": "Douay-Rheims, American edition, 1899",
+      "opening": "unknown",
+      "entries": [
+        {
+          "id": "e1",
+          "locator": "GEN 45:21",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "order": 1,
+          "asset": "wagons",
+          "kind": "transfer",
+          "actor": "Joseph",
+          "object": "brothers"
+        },
+        {
+          "id": "e2",
+          "locator": "GEN 45:22",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "order": 2,
+          "asset": "silver",
+          "kind": "transfer",
+          "actor": "Joseph",
+          "object": "Benjamin",
+          "amount": 300,
+          "unit": "piece"
+        },
+        {
+          "id": "e3",
+          "locator": "GEN 45:22",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "order": 3,
+          "asset": "robes",
+          "kind": "transfer",
+          "actor": "Joseph",
+          "object": "Benjamin",
+          "amount": 5,
+          "unit": "robe"
+        },
+        {
+          "id": "e4",
+          "locator": "GEN 45:27",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "order": 4,
+          "asset": "wagons",
+          "kind": "observation",
+          "actor": "Jacob",
+          "object": "wagons"
+        }
+      ],
+      "archetype": "resource-ledger"
+    },
+    {
+      "work": "Matthew · entrusted property",
+      "anchors": [
+        "data/bible/dra.txt#MAT 25:15"
+      ],
+      "edition": "Douay-Rheims, American edition, 1899",
+      "opening": "unknown",
+      "entries": [
+        {
+          "id": "e1",
+          "locator": "MAT 25:15",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "order": 1,
+          "asset": "capital",
+          "kind": "transfer",
+          "actor": "master",
+          "object": "first",
+          "amount": 5,
+          "unit": "talent"
+        },
+        {
+          "id": "e2",
+          "locator": "MAT 25:15",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "order": 2,
+          "asset": "capital",
+          "kind": "transfer",
+          "actor": "master",
+          "object": "second",
+          "amount": 2,
+          "unit": "talent"
+        },
+        {
+          "id": "e3",
+          "locator": "MAT 25:15",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "order": 3,
+          "asset": "capital",
+          "kind": "transfer",
+          "actor": "master",
+          "object": "third",
+          "amount": 1,
+          "unit": "talent"
+        },
+        {
+          "id": "e4",
+          "locator": "MAT 25:20",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "order": 4,
+          "asset": "gain",
+          "kind": "claim",
+          "actor": "first",
+          "object": "master",
+          "amount": 5,
+          "unit": "talent"
+        },
+        {
+          "id": "e5",
+          "locator": "MAT 25:28",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "order": 5,
+          "asset": "reassignment order",
+          "kind": "consequence",
+          "actor": "master",
+          "object": "holder of ten",
+          "amount": 1,
+          "unit": "talent"
+        }
+      ],
+      "archetype": "resource-ledger"
+    }
+  ],
+  "expectedScenes": [
+    {
+      "width": 960,
+      "height": 316,
+      "marks": [
+        {
+          "id": "e1",
+          "x": 480,
+          "y": 72,
+          "shape": "transfer",
+          "key": 1
+        },
+        {
+          "id": "e1-out",
+          "x": 120,
+          "y": 72,
+          "shape": "out",
+          "key": 2
+        },
+        {
+          "id": "e1-in",
+          "x": 840,
+          "y": 72,
+          "shape": "in",
+          "key": 3
+        },
+        {
+          "id": "e2",
+          "x": 480,
+          "y": 128,
+          "shape": "observation",
+          "key": 4
+        },
+        {
+          "id": "e3",
+          "x": 480,
+          "y": 184,
+          "shape": "claim",
+          "key": 5
+        },
+        {
+          "id": "e4",
+          "x": 480,
+          "y": 240,
+          "shape": "observation",
+          "key": 6
+        }
+      ],
+      "paths": [
+        {
+          "id": "e1",
+          "points": [
+            [
+              120,
+              72
+            ],
+            [
+              480,
+              72
+            ],
+            [
+              840,
+              72
+            ]
+          ],
+          "style": "transfer"
+        },
+        {
+          "id": "e2",
+          "points": [
+            [
+              456,
+              116
+            ],
+            [
+              444,
+              116
+            ],
+            [
+              444,
+              140
+            ],
+            [
+              456,
+              140
+            ]
+          ],
+          "style": "open"
+        },
+        {
+          "id": "e3",
+          "points": [
+            [
+              456,
+              172
+            ],
+            [
+              444,
+              172
+            ],
+            [
+              444,
+              196
+            ],
+            [
+              456,
+              196
+            ]
+          ],
+          "style": "open"
+        },
+        {
+          "id": "e4",
+          "points": [
+            [
+              456,
+              228
+            ],
+            [
+              444,
+              228
+            ],
+            [
+              444,
+              252
+            ],
+            [
+              456,
+              252
+            ]
+          ],
+          "style": "open"
+        }
+      ],
+      "hits": [
+        [
+          "e1"
+        ],
+        [
+          "e1-out"
+        ],
+        [
+          "e1-in"
+        ],
+        [
+          "e2"
+        ],
+        [
+          "e3"
+        ],
+        [
+          "e4"
+        ]
+      ],
+      "labels": [
+        {
+          "id": "e1",
+          "x": 20,
+          "y": 36,
+          "text": "servants / money / uncounted /  / sacks"
+        },
+        {
+          "id": "e1-out",
+          "x": 20,
+          "y": 68,
+          "text": "servants"
+        },
+        {
+          "id": "e1-in",
+          "x": 20,
+          "y": 100,
+          "text": "sacks"
+        },
+        {
+          "id": "e2",
+          "x": 20,
+          "y": 132,
+          "text": "brother / money / uncounted /  / one sack"
+        },
+        {
+          "id": "e3",
+          "x": 20,
+          "y": 164,
+          "text": "brother / money / uncounted /  / companions"
+        },
+        {
+          "id": "e4",
+          "x": 20,
+          "y": 196,
+          "text": "family / money / uncounted /  / all sacks"
+        }
+      ]
+    },
+    {
+      "width": 960,
+      "height": 316,
+      "marks": [
+        {
+          "id": "e1",
+          "x": 480,
+          "y": 72,
+          "shape": "transfer",
+          "key": 1
+        },
+        {
+          "id": "e1-out",
+          "x": 120,
+          "y": 72,
+          "shape": "out",
+          "key": 2
+        },
+        {
+          "id": "e1-in",
+          "x": 840,
+          "y": 72,
+          "shape": "in",
+          "key": 3
+        },
+        {
+          "id": "e2",
+          "x": 480,
+          "y": 128,
+          "shape": "transfer",
+          "key": 4
+        },
+        {
+          "id": "e2-out",
+          "x": 120,
+          "y": 128,
+          "shape": "out",
+          "key": 5
+        },
+        {
+          "id": "e2-in",
+          "x": 840,
+          "y": 128,
+          "shape": "in",
+          "key": 6
+        },
+        {
+          "id": "e3",
+          "x": 480,
+          "y": 184,
+          "shape": "transfer",
+          "key": 7
+        },
+        {
+          "id": "e3-out",
+          "x": 120,
+          "y": 184,
+          "shape": "out",
+          "key": 8
+        },
+        {
+          "id": "e3-in",
+          "x": 840,
+          "y": 184,
+          "shape": "in",
+          "key": 9
+        },
+        {
+          "id": "e4",
+          "x": 480,
+          "y": 240,
+          "shape": "observation",
+          "key": 10
+        }
+      ],
+      "paths": [
+        {
+          "id": "e1",
+          "points": [
+            [
+              120,
+              72
+            ],
+            [
+              480,
+              72
+            ],
+            [
+              840,
+              72
+            ]
+          ],
+          "style": "transfer"
+        },
+        {
+          "id": "e2",
+          "points": [
+            [
+              120,
+              128
+            ],
+            [
+              480,
+              128
+            ],
+            [
+              840,
+              128
+            ]
+          ],
+          "style": "transfer"
+        },
+        {
+          "id": "e3",
+          "points": [
+            [
+              120,
+              184
+            ],
+            [
+              480,
+              184
+            ],
+            [
+              840,
+              184
+            ]
+          ],
+          "style": "transfer"
+        },
+        {
+          "id": "e4",
+          "points": [
+            [
+              456,
+              228
+            ],
+            [
+              444,
+              228
+            ],
+            [
+              444,
+              252
+            ],
+            [
+              456,
+              252
+            ]
+          ],
+          "style": "open"
+        }
+      ],
+      "hits": [
+        [
+          "e1"
+        ],
+        [
+          "e1-out"
+        ],
+        [
+          "e1-in"
+        ],
+        [
+          "e2"
+        ],
+        [
+          "e2-out"
+        ],
+        [
+          "e2-in"
+        ],
+        [
+          "e3"
+        ],
+        [
+          "e3-out"
+        ],
+        [
+          "e3-in"
+        ],
+        [
+          "e4"
+        ]
+      ],
+      "labels": [
+        {
+          "id": "e1",
+          "x": 20,
+          "y": 36,
+          "text": "Joseph / wagons / uncounted /  / brothers"
+        },
+        {
+          "id": "e1-out",
+          "x": 20,
+          "y": 68,
+          "text": "Joseph"
+        },
+        {
+          "id": "e1-in",
+          "x": 20,
+          "y": 100,
+          "text": "brothers"
+        },
+        {
+          "id": "e2",
+          "x": 20,
+          "y": 132,
+          "text": "Joseph / silver / 300 / piece / Benjamin"
+        },
+        {
+          "id": "e2-out",
+          "x": 20,
+          "y": 164,
+          "text": "Joseph"
+        },
+        {
+          "id": "e2-in",
+          "x": 20,
+          "y": 196,
+          "text": "Benjamin"
+        },
+        {
+          "id": "e3",
+          "x": 20,
+          "y": 228,
+          "text": "Joseph / robes / 5 / robe / Benjamin"
+        },
+        {
+          "id": "e3-out",
+          "x": 20,
+          "y": 260,
+          "text": "Joseph"
+        },
+        {
+          "id": "e3-in",
+          "x": 20,
+          "y": 292,
+          "text": "Benjamin"
+        },
+        {
+          "id": "e4",
+          "x": 20,
+          "y": 324,
+          "text": "Jacob / wagons / uncounted /  / wagons"
+        }
+      ]
+    },
+    {
+      "width": 960,
+      "height": 372,
+      "marks": [
+        {
+          "id": "e1",
+          "x": 480,
+          "y": 72,
+          "shape": "transfer",
+          "key": 1
+        },
+        {
+          "id": "e1-out",
+          "x": 120,
+          "y": 72,
+          "shape": "out",
+          "key": 2
+        },
+        {
+          "id": "e1-in",
+          "x": 840,
+          "y": 72,
+          "shape": "in",
+          "key": 3
+        },
+        {
+          "id": "e2",
+          "x": 480,
+          "y": 128,
+          "shape": "transfer",
+          "key": 4
+        },
+        {
+          "id": "e2-out",
+          "x": 120,
+          "y": 128,
+          "shape": "out",
+          "key": 5
+        },
+        {
+          "id": "e2-in",
+          "x": 840,
+          "y": 128,
+          "shape": "in",
+          "key": 6
+        },
+        {
+          "id": "e3",
+          "x": 480,
+          "y": 184,
+          "shape": "transfer",
+          "key": 7
+        },
+        {
+          "id": "e3-out",
+          "x": 120,
+          "y": 184,
+          "shape": "out",
+          "key": 8
+        },
+        {
+          "id": "e3-in",
+          "x": 840,
+          "y": 184,
+          "shape": "in",
+          "key": 9
+        },
+        {
+          "id": "e4",
+          "x": 480,
+          "y": 240,
+          "shape": "claim",
+          "key": 10
+        },
+        {
+          "id": "e5",
+          "x": 480,
+          "y": 296,
+          "shape": "consequence",
+          "key": 11
+        }
+      ],
+      "paths": [
+        {
+          "id": "e1",
+          "points": [
+            [
+              120,
+              72
+            ],
+            [
+              480,
+              72
+            ],
+            [
+              840,
+              72
+            ]
+          ],
+          "style": "transfer"
+        },
+        {
+          "id": "e2",
+          "points": [
+            [
+              120,
+              128
+            ],
+            [
+              480,
+              128
+            ],
+            [
+              840,
+              128
+            ]
+          ],
+          "style": "transfer"
+        },
+        {
+          "id": "e3",
+          "points": [
+            [
+              120,
+              184
+            ],
+            [
+              480,
+              184
+            ],
+            [
+              840,
+              184
+            ]
+          ],
+          "style": "transfer"
+        },
+        {
+          "id": "e4",
+          "points": [
+            [
+              456,
+              228
+            ],
+            [
+              444,
+              228
+            ],
+            [
+              444,
+              252
+            ],
+            [
+              456,
+              252
+            ]
+          ],
+          "style": "open"
+        },
+        {
+          "id": "e5",
+          "points": [
+            [
+              456,
+              284
+            ],
+            [
+              444,
+              284
+            ],
+            [
+              444,
+              308
+            ],
+            [
+              456,
+              308
+            ]
+          ],
+          "style": "open"
+        }
+      ],
+      "hits": [
+        [
+          "e1"
+        ],
+        [
+          "e1-out"
+        ],
+        [
+          "e1-in"
+        ],
+        [
+          "e2"
+        ],
+        [
+          "e2-out"
+        ],
+        [
+          "e2-in"
+        ],
+        [
+          "e3"
+        ],
+        [
+          "e3-out"
+        ],
+        [
+          "e3-in"
+        ],
+        [
+          "e4"
+        ],
+        [
+          "e5"
+        ]
+      ],
+      "labels": [
+        {
+          "id": "e1",
+          "x": 20,
+          "y": 36,
+          "text": "master / capital / 5 / talent / first"
+        },
+        {
+          "id": "e1-out",
+          "x": 20,
+          "y": 68,
+          "text": "master"
+        },
+        {
+          "id": "e1-in",
+          "x": 20,
+          "y": 100,
+          "text": "first"
+        },
+        {
+          "id": "e2",
+          "x": 20,
+          "y": 132,
+          "text": "master / capital / 2 / talent / second"
+        },
+        {
+          "id": "e2-out",
+          "x": 20,
+          "y": 164,
+          "text": "master"
+        },
+        {
+          "id": "e2-in",
+          "x": 20,
+          "y": 196,
+          "text": "second"
+        },
+        {
+          "id": "e3",
+          "x": 20,
+          "y": 228,
+          "text": "master / capital / 1 / talent / third"
+        },
+        {
+          "id": "e3-out",
+          "x": 20,
+          "y": 260,
+          "text": "master"
+        },
+        {
+          "id": "e3-in",
+          "x": 20,
+          "y": 292,
+          "text": "third"
+        },
+        {
+          "id": "e4",
+          "x": 20,
+          "y": 324,
+          "text": "first / gain / 5 / talent / master"
+        },
+        {
+          "id": "e5",
+          "x": 20,
+          "y": 356,
+          "text": "master / reassignment order / 1 / talent / holder of ten"
+        }
+      ]
+    }
+  ],
+  "tests": [
+    "Four mentions yield one quantity-free custody edge.",
+    "Benjamin receives two different counted units. Never add pieces and robes.",
+    "Eight talents leave the master at the opening. Do not post the later instruction as a settled transfer."
+  ]
+}

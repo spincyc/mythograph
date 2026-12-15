@@ -1,0 +1,757 @@
+{
+  "title": "Marey · Comparing stops without inventing speeds",
+  "targets": [
+    "itinerary-marey"
+  ],
+  "summary": "A ship passes opposite Chios but reaches Samos. A seven-day stay in Tyre and a single day in Ptolemais have separate origins. Draw each claim on its own terms.",
+  "confidence": "Proposed geometry with deterministic Node-tested scene fixtures. Browser typography and interaction need integration tests.",
+  "citations": [
+    {
+      "url": "https://ebible.org/engDRA/ACT20.htm",
+      "type": "primary",
+      "label": "Douay-Rheims, ACT20"
+    },
+    {
+      "url": "https://ebible.org/engDRA/ACT21.htm",
+      "type": "primary",
+      "label": "Douay-Rheims, ACT21"
+    },
+    {
+      "url": "https://ebible.org/engDRA/JON02.htm",
+      "type": "primary",
+      "label": "Douay-Rheims, JON02"
+    },
+    {
+      "url": "https://ebible.org/engDRA/JON03.htm",
+      "type": "primary",
+      "label": "Douay-Rheims, JON03"
+    }
+  ],
+  "sources": [
+    "https://ebible.org/engDRA/ACT20.htm",
+    "https://ebible.org/engDRA/ACT21.htm",
+    "https://ebible.org/engDRA/JON02.htm",
+    "https://ebible.org/engDRA/JON03.htm"
+  ],
+  "grammar": "itinerary-marey",
+  "evidence": "inferred",
+  "schemaSource": "research/diagrams/grammar-itinerary-ledger.json#/archetypes/0/schema",
+  "inputDiscriminator": "marey-itinerary",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "archetype": {
+        "const": "marey-itinerary"
+      },
+      "work": {
+        "type": "string",
+        "minLength": 1
+      },
+      "edition": {
+        "type": "string",
+        "minLength": 1
+      },
+      "anchors": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1
+      },
+      "traveller": {
+        "type": "string",
+        "minLength": 1
+      },
+      "ordinate": {
+        "type": "string",
+        "enum": [
+          "stop-sequence",
+          "distance"
+        ]
+      },
+      "samples": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "row": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "place": {
+              "type": "string",
+              "minLength": 1
+            },
+            "clock": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "day",
+                "month",
+                "hour"
+              ]
+            },
+            "position": {
+              "type": "number",
+              "minimum": 0
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "departure",
+                "dwell",
+                "sighting",
+                "arrival",
+                "report",
+                "requested-dwell",
+                "elapsed"
+              ]
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "evidence": {
+              "type": "string",
+              "enum": [
+                "primary",
+                "secondary",
+                "inferred",
+                "disputed"
+              ]
+            },
+            "end": {
+              "type": "number",
+              "minimum": 0
+            },
+            "visit": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "distance": {
+              "type": "number",
+              "minimum": 0
+            },
+            "distanceUnit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "order",
+            "row",
+            "place",
+            "clock",
+            "unit",
+            "position",
+            "kind",
+            "locator",
+            "refs",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "archetype",
+      "work",
+      "edition",
+      "anchors",
+      "traveller",
+      "ordinate",
+      "samples"
+    ],
+    "additionalProperties": false
+  },
+  "layout": "All coordinates are CSS pixels from the upper left. Scroll below the scene size. Keep the key in a separate pane with 32 px rows and width equal to maximum text advance plus 48 px. Draw only markers on the plot. The focused row owns the full label and locator. Each hit target is a 24 px square centred on its mark. Group intersecting squares into connected components. A hit on a member opens a chooser for that group in original key order. Tab follows key order. Keep x and y fixed during focus or filtering.",
+  "formulae": "Order panels by first occurrence of the clock and unit pair. Panel j starts at x = 100 + 300j. Normalize within its domain, including zero and all endpoints, to 240 px. Row r uses y = 48 + 60r. Horizontal spans mark stays. A sighting sits 12 px above its lane.",
+  "primitives": {
+    "point": "SVG circle or Canvas arc of radius 5. Fill with paper for report, sighting, predicted, open, requested-dwell, offer and claim. Otherwise use current ink. Always print the semantic shape token in the key.",
+    "segment": "Polyline or moveTo and lineTo for each vertex. Stroke 1.5 px. Dash [5,3] on broken, predicted, open, reported and averted paths. Add an open chevron at directed endpoints. Draw paths first.",
+    "focus": "Use rect or strokeRect of size 18 centred on the anchor with a 2 px stroke and 2 px paper halo.",
+    "key": "SVG text or Canvas fillText at 14 px. Output the same ordered labels and locators as HTML buttons. Scale the backing store by devicePixelRatio and invert the viewport transform before hit testing."
+  },
+  "interaction": {
+    "initial": {
+      "selected": "first mark",
+      "lens": "all",
+      "assumptions": [],
+      "playing": false
+    },
+    "playhead": "Step one key row with no wrap. Stop on manual focus, at end or on reduced motion. A nominal 750 ms per step is interface pacing only.",
+    "lens": "Solo one clock and dim other panels. A departure adjacent to a stay retains its own key.",
+    "assumptionFlip": "When a user treats a report as a possible visit, add only a hollow preview on the row. The elapsed series stays unchanged.",
+    "persistence": "Recompute derived styles from immutable rows. Keep a hidden selection as a labelled outline. Reset clears lens and assumptions and restores focus by ID. Export the settled scene with key and active assumptions."
+  },
+  "invariants": [
+    "IDs are unique within each itinerary. Treat a row as an ordered stop key, never a geographic coordinate.",
+    "An end value must be at least the start. Compare times only within the same clock and unit. A new origin requires a visible break.",
+    "A sighting or requested stay adds no arrival or measured stay. Distances and calibrated elapsed observations are required before enabling speed."
+  ],
+  "examples": [
+    {
+      "work": "Acts · Aegean",
+      "anchors": [
+        "data/bible/dra.txt#ACT 20:14"
+      ],
+      "edition": "Douay-Rheims, American edition, 1899",
+      "traveller": "Paul and company",
+      "ordinate": "stop-sequence",
+      "samples": [
+        {
+          "id": "s1",
+          "locator": "ACT 20:14",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "order": 1,
+          "row": 1,
+          "place": "Mitylene",
+          "clock": "from Mitylene",
+          "unit": "day",
+          "position": 0,
+          "kind": "arrival"
+        },
+        {
+          "id": "s2",
+          "locator": "ACT 20:15",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "order": 2,
+          "row": 2,
+          "place": "opposite Chios",
+          "clock": "from Mitylene",
+          "unit": "day",
+          "position": 1,
+          "kind": "sighting"
+        },
+        {
+          "id": "s3",
+          "locator": "ACT 20:15",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "order": 3,
+          "row": 3,
+          "place": "Samos",
+          "clock": "from Mitylene",
+          "unit": "day",
+          "position": 2,
+          "kind": "arrival"
+        },
+        {
+          "id": "s4",
+          "locator": "ACT 20:15",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "order": 4,
+          "row": 4,
+          "place": "Miletus",
+          "clock": "from Mitylene",
+          "unit": "day",
+          "position": 3,
+          "kind": "arrival"
+        }
+      ],
+      "archetype": "marey-itinerary"
+    },
+    {
+      "work": "Acts · coastal stays",
+      "anchors": [
+        "data/bible/dra.txt#ACT 21:4"
+      ],
+      "edition": "Douay-Rheims, American edition, 1899",
+      "traveller": "Paul and company",
+      "ordinate": "stop-sequence",
+      "samples": [
+        {
+          "id": "s1",
+          "locator": "ACT 21:4",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "order": 1,
+          "row": 1,
+          "place": "Tyre",
+          "clock": "Tyre stay",
+          "unit": "day",
+          "position": 0,
+          "kind": "dwell",
+          "end": 7
+        },
+        {
+          "id": "s2",
+          "locator": "ACT 21:5",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "order": 2,
+          "row": 1,
+          "place": "Tyre",
+          "clock": "Tyre stay",
+          "unit": "day",
+          "position": 7,
+          "kind": "departure"
+        },
+        {
+          "id": "s3",
+          "locator": "ACT 21:7",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "order": 3,
+          "row": 2,
+          "place": "Ptolemais",
+          "clock": "Ptolemais stay",
+          "unit": "day",
+          "position": 0,
+          "kind": "dwell",
+          "end": 1
+        },
+        {
+          "id": "s4",
+          "locator": "ACT 21:8",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "order": 4,
+          "row": 2,
+          "place": "Ptolemais",
+          "clock": "Ptolemais stay",
+          "unit": "day",
+          "position": 1,
+          "kind": "departure"
+        }
+      ],
+      "archetype": "marey-itinerary"
+    },
+    {
+      "work": "Jonas · durations",
+      "anchors": [
+        "data/bible/dra.txt#JON 2:1"
+      ],
+      "edition": "Douay-Rheims, American edition, 1899",
+      "traveller": "Jonas",
+      "ordinate": "stop-sequence",
+      "samples": [
+        {
+          "id": "s1",
+          "locator": "JON 2:1",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "order": 1,
+          "row": 1,
+          "place": "fish",
+          "clock": "inside fish",
+          "unit": "day",
+          "position": 0,
+          "kind": "dwell",
+          "end": 3
+        },
+        {
+          "id": "s2",
+          "locator": "JON 3:3",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "order": 2,
+          "row": 2,
+          "place": "Ninive",
+          "clock": "reported city extent",
+          "unit": "day",
+          "position": 3,
+          "kind": "report"
+        },
+        {
+          "id": "s3",
+          "locator": "JON 3:4",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "order": 3,
+          "row": 2,
+          "place": "Ninive",
+          "clock": "entry",
+          "unit": "day",
+          "position": 1,
+          "kind": "elapsed"
+        },
+        {
+          "id": "s4",
+          "locator": "JON 3:4",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "order": 4,
+          "row": 2,
+          "place": "Ninive",
+          "clock": "announced interval",
+          "unit": "day",
+          "position": 40,
+          "kind": "report"
+        }
+      ],
+      "archetype": "marey-itinerary"
+    }
+  ],
+  "expectedScenes": [
+    {
+      "width": 960,
+      "height": 352,
+      "marks": [
+        {
+          "id": "s1",
+          "x": 100,
+          "y": 108,
+          "shape": "arrival",
+          "key": 1
+        },
+        {
+          "id": "s2",
+          "x": 180,
+          "y": 156,
+          "shape": "sighting",
+          "key": 2
+        },
+        {
+          "id": "s3",
+          "x": 260,
+          "y": 228,
+          "shape": "arrival",
+          "key": 3
+        },
+        {
+          "id": "s4",
+          "x": 340,
+          "y": 288,
+          "shape": "arrival",
+          "key": 4
+        }
+      ],
+      "paths": [
+        {
+          "id": "s2",
+          "points": [
+            [
+              100,
+              108
+            ],
+            [
+              180,
+              156
+            ]
+          ],
+          "style": "broken"
+        },
+        {
+          "id": "s3",
+          "points": [
+            [
+              180,
+              156
+            ],
+            [
+              260,
+              228
+            ]
+          ],
+          "style": "broken"
+        },
+        {
+          "id": "s4",
+          "points": [
+            [
+              260,
+              228
+            ],
+            [
+              340,
+              288
+            ]
+          ],
+          "style": "route"
+        }
+      ],
+      "hits": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ],
+        [
+          "s3"
+        ],
+        [
+          "s4"
+        ]
+      ],
+      "labels": [
+        {
+          "id": "s1",
+          "x": 20,
+          "y": 36,
+          "text": "Mitylene / from Mitylene"
+        },
+        {
+          "id": "s2",
+          "x": 20,
+          "y": 68,
+          "text": "opposite Chios / from Mitylene"
+        },
+        {
+          "id": "s3",
+          "x": 20,
+          "y": 100,
+          "text": "Samos / from Mitylene"
+        },
+        {
+          "id": "s4",
+          "x": 20,
+          "y": 132,
+          "text": "Miletus / from Mitylene"
+        }
+      ]
+    },
+    {
+      "width": 960,
+      "height": 240,
+      "marks": [
+        {
+          "id": "s1",
+          "x": 100,
+          "y": 108,
+          "shape": "dwell",
+          "key": 1
+        },
+        {
+          "id": "s2",
+          "x": 340,
+          "y": 108,
+          "shape": "departure",
+          "key": 2
+        },
+        {
+          "id": "s3",
+          "x": 400,
+          "y": 168,
+          "shape": "dwell",
+          "key": 3
+        },
+        {
+          "id": "s4",
+          "x": 640,
+          "y": 168,
+          "shape": "departure",
+          "key": 4
+        }
+      ],
+      "paths": [
+        {
+          "id": "s1",
+          "points": [
+            [
+              100,
+              108
+            ],
+            [
+              340,
+              108
+            ]
+          ],
+          "style": "stay"
+        },
+        {
+          "id": "s3",
+          "points": [
+            [
+              400,
+              168
+            ],
+            [
+              640,
+              168
+            ]
+          ],
+          "style": "stay"
+        }
+      ],
+      "hits": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ],
+        [
+          "s3"
+        ],
+        [
+          "s4"
+        ]
+      ],
+      "labels": [
+        {
+          "id": "s1",
+          "x": 20,
+          "y": 36,
+          "text": "Tyre / Tyre stay"
+        },
+        {
+          "id": "s2",
+          "x": 20,
+          "y": 68,
+          "text": "Tyre / Tyre stay"
+        },
+        {
+          "id": "s3",
+          "x": 20,
+          "y": 100,
+          "text": "Ptolemais / Ptolemais stay"
+        },
+        {
+          "id": "s4",
+          "x": 20,
+          "y": 132,
+          "text": "Ptolemais / Ptolemais stay"
+        }
+      ]
+    },
+    {
+      "width": 1304,
+      "height": 240,
+      "marks": [
+        {
+          "id": "s1",
+          "x": 100,
+          "y": 108,
+          "shape": "dwell",
+          "key": 1
+        },
+        {
+          "id": "s2",
+          "x": 640,
+          "y": 168,
+          "shape": "report",
+          "key": 2
+        },
+        {
+          "id": "s3",
+          "x": 940,
+          "y": 168,
+          "shape": "elapsed",
+          "key": 3
+        },
+        {
+          "id": "s4",
+          "x": 1240,
+          "y": 168,
+          "shape": "report",
+          "key": 4
+        }
+      ],
+      "paths": [
+        {
+          "id": "s1",
+          "points": [
+            [
+              100,
+              108
+            ],
+            [
+              340,
+              108
+            ]
+          ],
+          "style": "stay"
+        }
+      ],
+      "hits": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ],
+        [
+          "s3"
+        ],
+        [
+          "s4"
+        ]
+      ],
+      "labels": [
+        {
+          "id": "s1",
+          "x": 20,
+          "y": 36,
+          "text": "fish / inside fish"
+        },
+        {
+          "id": "s2",
+          "x": 20,
+          "y": 68,
+          "text": "Ninive / reported city extent"
+        },
+        {
+          "id": "s3",
+          "x": 20,
+          "y": 100,
+          "text": "Ninive / entry"
+        },
+        {
+          "id": "s4",
+          "x": 20,
+          "y": 132,
+          "text": "Ninive / announced interval"
+        }
+      ]
+    }
+  ],
+  "tests": [
+    "Three day steps do not produce a Chios landing.",
+    "No diagonal may connect the Tyre departure to a Ptolemais arrival.",
+    "The last two reports cannot extend the stay in the fish."
+  ]
+}

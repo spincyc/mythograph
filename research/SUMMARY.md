@@ -279,3 +279,13 @@ Read each return to Dublin by textual position before grouping encounters. Thirt
 * [Ulysses · A passage ledger for streets, clocks and travelling objects](scenes/ulysses.md) · [data](scenes/ulysses.json) — 335 reading ranges cover 7,046 numbered paragraphs. Three passages stage one candidate tram boarding. Separate the newspaper, the leaflet and the racehorse before tracing the wagers.
 * [Severian’s two tellings and the limits of perfect recall](scenes/solar-cycle.md) · [data](scenes/solar-cycle.json) — Thirty-one comparisons test who spoke, what changed hands, what the narrator could see and what he remembers writing. Five are strong local conflict candidates. Several other apparent discrepancies survive a change of scope.
 * [Hadrian’s corrections, mistaken identities and inherited reports](scenes/sun-eater.md) · [data](scenes/sun-eater.json) — One recalled listener changes inside a sentence. Gibson’s alleged death crosses three novels. Crispin’s reported children and the refusal of an heir require different predicates. The ledger tests 27 pairs and supplies a search index for 502 guide chapters.
+
+## Wave 11 · Analytical plates and grammar specifications
+
+### Compile travel, custody and testimony into inspectable scenes
+
+Nine new inputs preserve the Wave 4 discriminators. Compare each reference compiler’s output with the supplied marks, paths, hit groups and label key. A report can be inspected without changing a balance or completing a journey.
+
+* [Marey · Comparing stops without inventing speeds](diagrams-v2/itinerary-marey.md) · [data](diagrams-v2/itinerary-marey.json) — A ship passes opposite Chios but reaches Samos. A seven-day stay in Tyre and a single day in Ptolemais have separate origins. Draw each claim on its own terms.
+* [Ledger · What can be posted?](diagrams-v2/consequence-ledger.md) · [data](diagrams-v2/consequence-ledger.json) — A promise, a sighting and a command have different consequences from a completed transfer. Keep verbal claims beside their own witness even when no opening balance survives.
+* [Testimony · An encounter is not assent](diagrams-v2/testimony-graph.md) · [data](diagrams-v2/testimony-graph.json) — Trace what crosses a boundary, who receives it and what the next witness does. An answer, a repetition and a refusal each require their own observation.
