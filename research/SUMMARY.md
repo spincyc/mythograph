@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 297 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 302 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
 
 Explore the [catalogue of 144 collections](unification-v3/corpus-taxonomy.md) or start with the [master runner and ranked engineering table](verification-v3/master-runner.md). The [earlier runner](verification-v2/runner.md) covers Waves 15–21. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -13,6 +13,16 @@ Explore the [catalogue of 144 collections](unification-v3/corpus-taxonomy.md) or
 | Reader controls | [Tours and bookmarks](ux-v2/tours-and-bookmarks.md) and [keyboard navigation](ux-v2/a11y-spatial.md) | Spoiler filtering starts off. User testing with assistive technology remains open. |
 
 The original [a27137e baseline](https://github.com/spincyc/mythograph/tree/a27137ebc4820d3baa693905627d3e682ca89366) applies to the first audits. Historical counts below refer to their respective editions.
+
+## Waves 29–35
+
+The [starting revision](https://github.com/spincyc/mythograph/tree/dcb46f12ad942e4956854f6e875b8c890b36ed22) contains 297 pairs. For each new file, inspect the Python in `selfCheck` and run it from the repository root with assertions enabled. The controls include intentionally broken copies. Counts in earlier sections remain historical.
+
+### Wave 29 · Read campaigns, seasons and paired Lives
+
+Five starters link 269 passage anchors to 75 Pleiades controls and fifteen proposed plates. Preserve missing section markers, distinguish captured ships from prisoners, and leave the gap after Caesar open in Plutarch. The witnesses are English translations.
+
+[herodotus](expansion-v5/herodotus.md) · [thucydides](expansion-v5/thucydides.md) · [gallic-war](expansion-v5/gallic-war.md) · [tacitus](expansion-v5/tacitus.md) · [parallel-lives](expansion-v5/parallel-lives.md) · [Baseline dcb46f1](https://github.com/spincyc/mythograph/tree/dcb46f12ad942e4956854f6e875b8c890b36ed22)
 
 ## Waves 22–28
 

@@ -1,0 +1,2567 @@
+{
+  "id": "tacitus",
+  "title": "Tacitus · The Annals | Who heard the evidence?",
+  "summary": "Compare adoption with acclamation, break the Rhine route into separate returning parties and test the prosecution of Libo against a document whose authorship he denied. The index keeps 721 sections and three breaks visible.",
+  "baseline": "dcb46f12ad942e4956854f6e875b8c890b36ed22",
+  "targets": [
+    "tacitus",
+    "tacitus-timeline",
+    "tacitus-genealogy",
+    "tacitus-testimony",
+    "tacitus-rhine"
+  ],
+  "confidence": "Direct inspection of the cited English passages. Wikisource describes its witness as based on Church and Brodribb (1876) and lacks a backing scan. No Latin collation or independent validation of the reported events. CE bands, ancient place matches and grouping decisions are editorial.",
+  "source": {
+    "type": "primary",
+    "title": "Tacitus, The Annals. Wikisource text based on Church and Brodribb, 1876",
+    "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)",
+    "scope": "All twelve surviving book pages in this translation. Preserve its section numbers, including 5.6–11. Printed page and line numbers unavailable.",
+    "lines": "Book-local derived lines, one-based inclusive. In each numbered h3 parent section, for each p in DOM order, take BeautifulSoup html.parser get_text() with no separator, split and rejoin with single spaces, skip empty strings. Keep Latin links and edition notes. UTF-8, LF including final LF for textSHA256, no final LF for anchor SHA256. HTML hash records fetched bytes, which can change with page chrome.",
+    "index": "Each section number n resolves to book URL plus #n, id b{book}.{n}, local lines sectionStarts[n−1] through the line preceding the next start or the final book line. Section counts include note-bearing sections. CE spans follow Wikisource contents, not event dates."
+  },
+  "books": [
+    {
+      "id": "b1",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1",
+      "revision": "https://en.wikisource.org/w/index.php?oldid=16472770",
+      "htmlSHA256": "48c2a5689acc61c266d50406590378ef6c422e8073c3cf3abeff24dfb9c619ac",
+      "textSHA256": "5f940d300f6769a9085dcf92e9e6a068043b45976034aaa44bb4e05ca172e0b9",
+      "sections": 81,
+      "lines": 106,
+      "ceBand": "14–15",
+      "bandType": "secondary",
+      "sectionStarts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        37,
+        39,
+        40,
+        42,
+        43,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        52,
+        54,
+        55,
+        56,
+        57,
+        59,
+        60,
+        61,
+        62,
+        64,
+        66,
+        67,
+        69,
+        70,
+        71,
+        72,
+        73,
+        75,
+        77,
+        79,
+        80,
+        81,
+        82,
+        83,
+        85,
+        87,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        99,
+        100,
+        102,
+        103,
+        104,
+        105,
+        106
+      ]
+    },
+    {
+      "id": "b2",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2",
+      "revision": "https://en.wikisource.org/w/index.php?oldid=5525221",
+      "htmlSHA256": "02dc8ad2120d27927a77484c6a106eb7589fc32c08ecf236b6efb3ac5ddb2f4b",
+      "textSHA256": "99f91cc05a45a8be7bba32330fa5e9054e3edfd11a75da34166dba586c35f345",
+      "sections": 88,
+      "lines": 88,
+      "ceBand": "16–19",
+      "bandType": "secondary",
+      "sectionStarts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88
+      ]
+    },
+    {
+      "id": "b3",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_3",
+      "revision": "https://en.wikisource.org/w/index.php?oldid=3755509",
+      "htmlSHA256": "4ebdab6aef8be75c3f788fab0b19b03fe55569240edc9fad1c511923f678c2dd",
+      "textSHA256": "ba3370ed27d7841655ad0ceec82541e262e9b20689c38bd01b7bc35aad5bcd18",
+      "sections": 76,
+      "lines": 76,
+      "ceBand": "20–22",
+      "bandType": "secondary",
+      "sectionStarts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ]
+    },
+    {
+      "id": "b4",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_4",
+      "revision": "https://en.wikisource.org/w/index.php?oldid=12910221",
+      "htmlSHA256": "7b5fdc7572ab0db4f1cf7568dd9ed49d5311b820a6d715ff1cea1d8ba937bb65",
+      "textSHA256": "9e438ded1be0c5125ca585d0d37dc7bb9ba6117331f91e8c4d2ef6630d4917e6",
+      "sections": 75,
+      "lines": 77,
+      "ceBand": "23–28",
+      "bandType": "secondary",
+      "sectionStarts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ]
+    },
+    {
+      "id": "b5",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_5",
+      "revision": "https://en.wikisource.org/w/index.php?oldid=12622594",
+      "htmlSHA256": "0c99038547bc916dc1ef9d739db0a8b7251685ec6268872753aa3d01adcfb03c",
+      "textSHA256": "64b8e34db25df4d2bfec88df15335ad5521b758812b9bb99afab8171b2be3cc5",
+      "sections": 11,
+      "lines": 12,
+      "ceBand": "29–31",
+      "bandType": "secondary",
+      "sectionStarts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "b6",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_6",
+      "revision": "https://en.wikisource.org/w/index.php?oldid=11374012",
+      "htmlSHA256": "960d1702b85e0c7e6d44c101db6e54fd1b43fe04e5cd3a1ef4d20b861fc6c3fa",
+      "textSHA256": "deee19e3d635f70c064cccdd2e0e0e934d743d630a22fbcf73aea602b451495e",
+      "sections": 51,
+      "lines": 54,
+      "ceBand": "32–37",
+      "bandType": "secondary",
+      "sectionStarts": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54
+      ]
+    },
+    {
+      "id": "b11",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_11",
+      "revision": "https://en.wikisource.org/w/index.php?oldid=3764418",
+      "htmlSHA256": "35213ddcdaca3c264603918e280da79e4d99260a47cad475e23679e8d074e22e",
+      "textSHA256": "3664a859fa349d26d8230189528417384f9882656d861e4b3e250814573d8b91",
+      "sections": 38,
+      "lines": 50,
+      "ceBand": "47–48",
+      "bandType": "secondary",
+      "sectionStarts": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        26,
+        27,
+        29,
+        30,
+        32,
+        35,
+        37,
+        38,
+        39,
+        40,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50
+      ]
+    },
+    {
+      "id": "b12",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12",
+      "revision": "https://en.wikisource.org/w/index.php?oldid=3773637",
+      "htmlSHA256": "5f24a114d2d396d0243d2c923adfcf911ba829daec93bc49f3d4edb230bd0746",
+      "textSHA256": "083e77d835a7dc1fb8923dba14dba139b2cc2aff8cdcbdc8d311e771de42c54f",
+      "sections": 69,
+      "lines": 69,
+      "ceBand": "48–54",
+      "bandType": "secondary",
+      "sectionStarts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69
+      ]
+    },
+    {
+      "id": "b13",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_13",
+      "revision": "https://en.wikisource.org/w/index.php?oldid=12622598",
+      "htmlSHA256": "f4ed9dc23faec8b9ade51b14bae11fd4a0ee980d583a6551fe65d41e19698448",
+      "textSHA256": "cdc6645ce1779d2bb1d0a6d69b67370131b8d5798927d839721492b071b52708",
+      "sections": 58,
+      "lines": 58,
+      "ceBand": "54–58",
+      "bandType": "secondary",
+      "sectionStarts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ]
+    },
+    {
+      "id": "b14",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_14",
+      "revision": "https://en.wikisource.org/w/index.php?oldid=15882026",
+      "htmlSHA256": "c60de28b3236832f85a1f204c3d1506f9ae4fc9e8c4d150400a173a2bc15c8d5",
+      "textSHA256": "fa4d3993b113ed2457a213be60e5bc0bc4deb5703d201ab08882ac161928d8d1",
+      "sections": 65,
+      "lines": 65,
+      "ceBand": "59–62",
+      "bandType": "secondary",
+      "sectionStarts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65
+      ]
+    },
+    {
+      "id": "b15",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_15",
+      "revision": "https://en.wikisource.org/w/index.php?oldid=15815493",
+      "htmlSHA256": "aa652140308a3372a827a4cb527340ff178d01932d1a96f42daa5ec7867ca99f",
+      "textSHA256": "3dcc317bd4164d862233a3ba32228b32c9cab4760f076ef055d82ee661f001f3",
+      "sections": 74,
+      "lines": 74,
+      "ceBand": "62–65",
+      "bandType": "secondary",
+      "sectionStarts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ]
+    },
+    {
+      "id": "b16",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_16",
+      "revision": "https://en.wikisource.org/w/index.php?oldid=13622161",
+      "htmlSHA256": "a8d4dd0013e404a4c5204d87f75d0480a2d2544cef9dd4d56bf036160a7a6f60",
+      "textSHA256": "0055b7bff4d13fb7c455a09e3e6c2beef46aa4df24c768c7e752e39051f135ec",
+      "sections": 35,
+      "lines": 36,
+      "ceBand": "65–66",
+      "bandType": "secondary",
+      "sectionStarts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "sejanus",
+      "type": "secondary",
+      "after": "b5.5",
+      "before": "b5.6",
+      "note": "Book 5 line 6 marks a loss across the Book 5/6 boundary. This translation retains the older numbering in the resumed fragment."
+    },
+    {
+      "id": "caligula",
+      "type": "secondary",
+      "after": "b6.51",
+      "before": "b11.1",
+      "missingBooks": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "note": "Contents mark Books 7–10 lost. The narrative resumes with Claudius already in power. Do not draw a witnessed transfer from Caius to Claudius."
+    },
+    {
+      "id": "break",
+      "type": "secondary",
+      "after": "b16.35",
+      "before": null,
+      "note": "Book 16 line 36 records the interruption in the scene with Thrasea. Stop before the end of Nero’s reign."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "adopt",
+      "type": "primary",
+      "section": "b1.3",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#3",
+      "lines": [
+        3,
+        3
+      ],
+      "sha256": "d4c4f2ab896ded671d8f1af844003457d103ef2d6e560f315496459cd6a137bc",
+      "claim": "Augustus adopts Tiberius and requires the adoption of Germanicus, son of Drusus and commander of eight Rhine legions."
+    },
+    {
+      "id": "nola",
+      "type": "primary",
+      "section": "b1.5",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#5",
+      "lines": [
+        5,
+        5
+      ],
+      "sha256": "2c3cb8cedfbbc1d9b3877579cc4a52679b5c07dc3296edf444ecd4273c1243d5",
+      "claim": "The report pairs Augustus’s death with the succession of Tiberius. Whether he arrived at Nola in time remains open."
+    },
+    {
+      "id": "mutiny",
+      "type": "primary",
+      "section": "b1.31",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#31",
+      "lines": [
+        40,
+        41
+      ],
+      "sha256": "6baf3417656fa9a03c7cc4d19ab03d5f03765f241e35d77081f005a52e3ff2ad",
+      "claim": "Germanicus oversees two commands. The fifth and twenty-first start the mutiny, joined by the first and twentieth."
+    },
+    {
+      "id": "wife",
+      "type": "primary",
+      "section": "b1.33",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#33",
+      "lines": [
+        43,
+        43
+      ],
+      "sha256": "008f03513cfc366008b999b1beb5d631943a9923e19ba837cae660835c8256e5",
+      "claim": "Agrippina, granddaughter of Augustus, is married to Germanicus."
+    },
+    {
+      "id": "altar",
+      "type": "primary",
+      "section": "b1.39",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#39",
+      "lines": [
+        50,
+        51
+      ],
+      "sha256": "a6b708fcb772fd28e455766949fe928941bbc24fcc7d49289694ca7b81df300e",
+      "claim": "The first and twentieth winter at the Altar of the Ubii. Plancus survives the encounter."
+    },
+    {
+      "id": "exit",
+      "type": "primary",
+      "section": "b1.40",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#40",
+      "lines": [
+        52,
+        53
+      ],
+      "sha256": "ad6a3284a9dc49dd85d09e245034fe73fc833966f92765543434c33eb8edecb8",
+      "claim": "Germanicus persuades his pregnant wife to depart with their son."
+    },
+    {
+      "id": "child",
+      "type": "primary",
+      "section": "b1.41",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#41",
+      "lines": [
+        54,
+        54
+      ],
+      "sha256": "6654a295c94c1e5ca2e04d0a3d4bec8fd0816676f726a6abd652a1a5371620ef",
+      "claim": "The soldiers call Agrippina’s small son Caligula."
+    },
+    {
+      "id": "cross",
+      "type": "primary",
+      "section": "b1.49",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#49",
+      "lines": [
+        64,
+        65
+      ],
+      "sha256": "17592119d6cec7f98492678cac27f646b751f76ceb7745037d4d91be9a066907",
+      "claim": "Germanicus orders a crossing with 12,000 legionaries, 26 allied cohorts and eight cavalry squadrons. These are different units."
+    },
+    {
+      "id": "spring",
+      "type": "primary",
+      "section": "b1.55",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#55",
+      "lines": [
+        72,
+        72
+      ],
+      "sha256": "8577146c4ab0e8f0f4a333574c06ed4eb9f4a353e5cc3cfe93ecd5f2de65bfd1",
+      "claim": "The spring expedition anticipates summer and a triumph is decreed while war continues."
+    },
+    {
+      "id": "join",
+      "type": "primary",
+      "section": "b1.60",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#60",
+      "lines": [
+        80,
+        80
+      ],
+      "sha256": "a8da36a913473000306820ed86ae4c2674489fb95cf92f1af8c3a58bad43ff41",
+      "claim": "Caecina takes forty cohorts, Pedo cavalry, Germanicus four legions afloat. All meet at the Amisia and the account reaches the country between Amisia and Luppia."
+    },
+    {
+      "id": "split",
+      "type": "primary",
+      "section": "b1.63",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#63",
+      "lines": [
+        83,
+        84
+      ],
+      "sha256": "c3224d5c0aa98667e80772722a5279d24022eb5b09b2efcaedc7ba8b022a6a98",
+      "claim": "Back at the Amisia, Germanicus takes ship. Some cavalry are directed toward the Rhine along the coast and Caecina toward Long Bridges."
+    },
+    {
+      "id": "bridge",
+      "type": "primary",
+      "section": "b1.69",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#69",
+      "lines": [
+        92,
+        92
+      ],
+      "sha256": "b58f3e06ff84c23d0091f2d594fe8825a8ee2b8fb0b2cdc43187267abd4cc5dd",
+      "claim": "Agrippina keeps the Rhine bridge open against a report of disaster. Tacitus attributes the greeting at the bridge end to Pliny."
+    },
+    {
+      "id": "law",
+      "type": "primary",
+      "section": "b1.72",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#72",
+      "lines": [
+        95,
+        95
+      ],
+      "sha256": "bbb3a1b221fb136d60d415fa06948bbff007066706c7cc68e3f316c641100433",
+      "claim": "The historian traces treason accusations from deeds to writings and reports Tiberius’s response to Macer."
+    },
+    {
+      "id": "statue",
+      "type": "primary",
+      "section": "b1.73",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#73",
+      "lines": [
+        96,
+        96
+      ],
+      "sha256": "8a28bdb28854b1822f527320f21b3c95f70ce0861ef27ef6d393c5207a64f016",
+      "claim": "Tiberius answers allegations against Falanius and Rubrius, including a sale that encompassed a statue."
+    },
+    {
+      "id": "marcellus",
+      "type": "primary",
+      "section": "b1.74",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#74",
+      "lines": [
+        97,
+        98
+      ],
+      "sha256": "6cb392fd85565d653d223419a8f13e3c881f6e674eb5c3184a822d1745cb05ad",
+      "claim": "Marcellus is acquitted on treason. The extortion question goes to a commission."
+    },
+    {
+      "id": "fleet",
+      "type": "primary",
+      "section": "b2.6",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#6",
+      "lines": [
+        6,
+        6
+      ],
+      "sha256": "db6e2c10a20cc690efb4c582f95f13438225db68d86818aa5c860fab75d2e37b",
+      "claim": "The island of the Batavi is the rendezvous. A thousand vessels are called for."
+    },
+    {
+      "id": "bank",
+      "type": "primary",
+      "section": "b2.8",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#8",
+      "lines": [
+        8,
+        8
+      ],
+      "sha256": "95fbf5ba726372b97454550acd9aac113b262760175badc217707b805e5e5658",
+      "claim": "Germanicus leaves the fleet on the left bank of the Amisia with the troops destined for the right."
+    },
+    {
+      "id": "brothers",
+      "type": "primary",
+      "section": "b2.9",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#9",
+      "lines": [
+        9,
+        9
+      ],
+      "sha256": "e9ee856f4f71a981b1c186d4dbac96f5684df26d39446d646d1f0e3ecfe7e7d1",
+      "claim": "Arminius and Flavus, brothers on opposite sides, speak across the Visurgis."
+    },
+    {
+      "id": "storm",
+      "type": "primary",
+      "section": "b2.23",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#23",
+      "lines": [
+        23,
+        23
+      ],
+      "sha256": "8cd81daca39b2b2b047c399f19b618a933a35bb4e918781af772a5edcba50535",
+      "claim": "Some legions return by land and most by sea from the Amisia. A storm disperses the ships."
+    },
+    {
+      "id": "return",
+      "type": "primary",
+      "section": "b2.24",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#24",
+      "lines": [
+        24,
+        24
+      ],
+      "sha256": "d205d94beff8a64197591a03c3f44533c7fdcb53964ffb99605f77af0de49529",
+      "claim": "Repaired ships recover survivors. Reports of marvels come from those returning."
+    },
+    {
+      "id": "recall",
+      "type": "primary",
+      "section": "b2.26",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#26",
+      "lines": [
+        26,
+        26
+      ],
+      "sha256": "78bb0002c25b1149115217ae8cfe7880dfe9ccc34b06c26553099013b0802675",
+      "claim": "Tiberius urges Germanicus to return. The requested extra campaign recedes."
+    },
+    {
+      "id": "catus",
+      "type": "primary",
+      "section": "b2.27",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#27",
+      "lines": [
+        27,
+        27
+      ],
+      "sha256": "7ae6634cf5191ea65382f1239ba3afdfa3ef8651f3064e850f5fe65c8f5ea4ef",
+      "claim": "Tacitus says Catus encouraged Libo’s consultations."
+    },
+    {
+      "id": "inform",
+      "type": "primary",
+      "section": "b2.28",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#28",
+      "lines": [
+        28,
+        28
+      ],
+      "sha256": "a0cecfd40aac532d2badac838929d1e5b3325b3af36cd9dff084af557ad39bb4",
+      "claim": "Catus uses Flaccus as intermediary. Junius informs Trio and Trio seeks an inquiry."
+    },
+    {
+      "id": "hearing",
+      "type": "primary",
+      "section": "b2.29",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#29",
+      "lines": [
+        29,
+        29
+      ],
+      "sha256": "d2ac998965c976ea62d02a39f36a0646a730d19b4404fcde9dd49f0f9f14b043",
+      "claim": "Tiberius reads out charges and accusers. Two explanations of Libo’s condition circulate."
+    },
+    {
+      "id": "paper",
+      "type": "primary",
+      "section": "b2.30",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#30",
+      "lines": [
+        30,
+        30
+      ],
+      "sha256": "87733ba41016f3b2068ef6fd2da848f33c34db07dc9771e2d0e0a28c9914df86",
+      "claim": "Vibius presents charges. The attributed handwriting is denied. Tiberius orders a sale of slaves for questioning under torture."
+    },
+    {
+      "id": "posthumous",
+      "type": "primary",
+      "section": "b2.31",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#31",
+      "lines": [
+        31,
+        31
+      ],
+      "sha256": "8d4455ed0a9ad6eca9b86dd97deb2097fb0f5ec93efca9d06b89212b5ece5256",
+      "claim": "Libo dies. Proceedings continue and Tiberius claims he would have intervened."
+    },
+    {
+      "id": "rewards",
+      "type": "primary",
+      "section": "b2.32",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#32",
+      "lines": [
+        32,
+        32
+      ],
+      "sha256": "8e04144869f3905724f6ee03b56c83510b92db633e49775bdf17f5e20d7cc81d",
+      "claim": "Accusers share the property. A motion associates 13 September with Libo’s death."
+    },
+    {
+      "id": "triumph",
+      "type": "primary",
+      "section": "b2.41",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#41",
+      "lines": [
+        41,
+        41
+      ],
+      "sha256": "4f1e520e943cc8a40f82f78882d66b14bb8b303dd8454d15a8a9947bc43b2888",
+      "claim": "After statues at Bovillae the account moves to 26 May and Germanicus’s triumph. The procession represents rivers and battles."
+    },
+    {
+      "id": "body",
+      "type": "primary",
+      "section": "b2.73",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#73",
+      "lines": [
+        73,
+        73
+      ],
+      "sha256": "742ed8f20378c58a9988c1e711d1d49ff1979ef4c46a23a087e339ce5a902417",
+      "claim": "Accounts disagree about signs of poisoning on Germanicus’s body at Antioch."
+    },
+    {
+      "id": "charge",
+      "type": "primary",
+      "section": "b3.13",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_3#13",
+      "lines": [
+        13,
+        13
+      ],
+      "sha256": "88995dd8b7b081679a0d8d1ecf5cabd336f0a7dc0f2ea56cafb6c72aa131bdf6",
+      "claim": "Trio introduces the earlier Spanish charges. Servaeus, Veranius and Vitellius allege poisoning among other charges."
+    },
+    {
+      "id": "defence",
+      "type": "primary",
+      "section": "b3.14",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_3#14",
+      "lines": [
+        14,
+        14
+      ],
+      "sha256": "b23afba59e17ac3fb87abe238999760ce436c43e2a06b9fb44b6b77adb5729ad",
+      "claim": "Tacitus regards the poisoning case as inadequately supported while distinguishing other charges."
+    },
+    {
+      "id": "piso",
+      "type": "primary",
+      "section": "b3.15",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_3#15",
+      "lines": [
+        15,
+        15
+      ],
+      "sha256": "c130e329309efcd43fe7c1bc14e6a724cc0a561cb6c6296fae74259403fc3e97",
+      "claim": "Piso is found dead after sealing a paper."
+    },
+    {
+      "id": "letter",
+      "type": "primary",
+      "section": "b3.16",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_3#16",
+      "lines": [
+        16,
+        16
+      ],
+      "sha256": "af98a2a90d361392d5742dfe9e7d3659c9cc7313f62744436cb2a1a8eb469a4d",
+      "claim": "Tacitus declines to affirm reports of a letter of instruction or an executioner."
+    },
+    {
+      "id": "cordus",
+      "type": "primary",
+      "section": "b4.34",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_4#34",
+      "lines": [
+        34,
+        34
+      ],
+      "sha256": "37af1bcecd54c2f71d2daf16073aceda1231b5a019b2e846e4261de485bb105e",
+      "claim": "Secundus and Natta accuse Cremutius Cordus over his historical writing."
+    },
+    {
+      "id": "copies",
+      "type": "primary",
+      "section": "b4.35",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_4#35",
+      "lines": [
+        35,
+        35
+      ],
+      "sha256": "5e9ecdb7e0c07da7a540976cdd5c03cdacf3f026223dba7cab0ce2d8c5db264c",
+      "claim": "A decree orders burning. Concealed copies reach publication."
+    },
+    {
+      "id": "augusta",
+      "type": "primary",
+      "section": "b5.1",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_5#1",
+      "lines": [
+        1,
+        1
+      ],
+      "sha256": "893fb3b28e443d6bca98339c9cdd5b12a31d5e611c4f9f0ef720c14256a9dd23",
+      "claim": "The death notice of Julia Augusta recounts her change of family and marriage history."
+    },
+    {
+      "id": "delay",
+      "type": "primary",
+      "section": "b5.5",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_5#5",
+      "lines": [
+        5,
+        5
+      ],
+      "sha256": "b2999a167370bd4e29c5b1ec0e4520894c789007dfa800415a8f49a3cc4f2a54",
+      "claim": "The Senate stops short of final sentence before the break."
+    },
+    {
+      "id": "resume",
+      "type": "primary",
+      "section": "b5.6",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_5#6",
+      "lines": [
+        7,
+        7
+      ],
+      "sha256": "3349d4a4262f71d0113abede5d540bfbf1f830f3ea09c1cd8727592fcfc23dc0",
+      "claim": "The surviving speech opens in progress after the gap."
+    },
+    {
+      "id": "candidates",
+      "type": "primary",
+      "section": "b6.46",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_6#46",
+      "lines": [
+        49,
+        49
+      ],
+      "sha256": "897431c15fc894a5e269ad5aebce9f3bea8c75397ee9601992421dfb4172b7e4",
+      "claim": "Tiberius considers two grandsons and Claudius."
+    },
+    {
+      "id": "alarm",
+      "type": "primary",
+      "section": "b6.50",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_6#50",
+      "lines": [
+        53,
+        53
+      ],
+      "sha256": "fb40c11ef3b73a6cf26acb56c1f2b8131bca6ea0db8cb432c407798dc6c9a1a8",
+      "claim": "At Misenum on 16 March Caius receives congratulations before news that Tiberius is recovering."
+    },
+    {
+      "id": "end",
+      "type": "primary",
+      "section": "b6.51",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_6#51",
+      "lines": [
+        54,
+        54
+      ],
+      "sha256": "67f29b9f1dafa19c9743d40673e3cbe847e211d3fcb7ca4e0a4e772aa8db6f89",
+      "claim": "The historian closes his account of Tiberius."
+    },
+    {
+      "id": "arrest",
+      "type": "primary",
+      "section": "b11.1",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_11#1",
+      "lines": [
+        1,
+        1
+      ],
+      "sha256": "37ea57774c0dbab2c373533b025bb7d4f1f11ac2282eb0a70f7d92eb35d24934",
+      "claim": "Asiaticus is taken at Baiae and brought to Rome under Claudius."
+    },
+    {
+      "id": "chamber",
+      "type": "primary",
+      "section": "b11.2",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_11#2",
+      "lines": [
+        2,
+        2
+      ],
+      "sha256": "85c7e54bb098dfbbb75df06ae73d85a5849147c66140c16ee026195c4fe9aba5",
+      "claim": "His hearing occurs in the emperor’s chamber."
+    },
+    {
+      "id": "retrospect",
+      "type": "primary",
+      "section": "b11.29",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_11#29",
+      "lines": [
+        39,
+        39
+      ],
+      "sha256": "9c105e26bb25a908512118260e1c3999ac363a87dcc8d49a70680b90c724d422",
+      "claim": "The narrator refers back to an account of Caius’s assassination absent from the surviving sequence."
+    },
+    {
+      "id": "messalina",
+      "type": "primary",
+      "section": "b11.38",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_11#38",
+      "lines": [
+        50,
+        50
+      ],
+      "sha256": "4bb55842a3728991c0a7c9a8b9e317c4b1aa1b8ada65fb9e85f0a425e1a02413",
+      "claim": "Claudius hears of Messalina’s death without the identity of the agent."
+    },
+    {
+      "id": "younger",
+      "type": "primary",
+      "section": "b12.1",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#1",
+      "lines": [
+        1,
+        1
+      ],
+      "sha256": "c1ab561bb352d38d7d1eaa5c9d90e8afb301dff0a927e6a9a8859d1b7216d6bf",
+      "claim": "Julia Agrippina, daughter of Germanicus, is among the marriage candidates."
+    },
+    {
+      "id": "match",
+      "type": "primary",
+      "section": "b12.3",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#3",
+      "lines": [
+        3,
+        3
+      ],
+      "sha256": "c44e0fca9b9a94e88f36182832d9c1a8a356d5c20b14ffa90e2280bc63d3bccd",
+      "claim": "She proposes her son Domitius for Claudius’s daughter Octavia."
+    },
+    {
+      "id": "preference",
+      "type": "primary",
+      "section": "b12.25",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#25",
+      "lines": [
+        25,
+        25
+      ],
+      "sha256": "342a7fc877e81691e07c0ba7c44238df2347d88a92d2a6fcaf9f6d5369aee64a",
+      "claim": "Pallas invokes earlier adoptions. Claudius favours Domitius over his own son."
+    },
+    {
+      "id": "rename",
+      "type": "primary",
+      "section": "b12.26",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#26",
+      "lines": [
+        26,
+        26
+      ],
+      "sha256": "e683e2bd1176093e0f4755e9806d0d02edf5a4f24eda3f89e093806ddc5772ed",
+      "claim": "Domitius takes the name Nero by adoption. Britannicus loses support."
+    },
+    {
+      "id": "palace",
+      "type": "primary",
+      "section": "b12.68",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#68",
+      "lines": [
+        68,
+        68
+      ],
+      "sha256": "e1aead8a06f018ce0deb40ecfbec86a2879d46f0fa3e93b3d2996664ae5e11f7",
+      "claim": "Agrippina detains Britannicus and his sisters as the palace issues favourable bulletins."
+    },
+    {
+      "id": "acclaim",
+      "type": "primary",
+      "section": "b12.69",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_12#69",
+      "lines": [
+        69,
+        69
+      ],
+      "sha256": "0f9114fcb4b70d8864eb585dfae0f511b2fd12e375d6ab384254d6ba3f182cc7",
+      "claim": "At noon on 13 October Nero comes out. Some reportedly ask about Britannicus. The soldiers acclaim and the Senate follows."
+    },
+    {
+      "id": "funeral",
+      "type": "primary",
+      "section": "b13.17",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_13#17",
+      "lines": [
+        17,
+        17
+      ],
+      "sha256": "ee8b5291b2a437915eaa33165e1ff3376fe856e8399e74f1c7dda2853c581995",
+      "claim": "Britannicus dies and is buried the same night."
+    },
+    {
+      "id": "rivals",
+      "type": "primary",
+      "section": "b14.2",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_14#2",
+      "lines": [
+        2,
+        2
+      ],
+      "sha256": "025d7b930522e313fb4e0cebddab224fd0e73e61c6311bdd349c51151e9513cd",
+      "claim": "Cluvius and Fabius Rusticus attribute the alleged initiative to opposite parties. Tacitus records a preference in the tradition."
+    },
+    {
+      "id": "fire",
+      "type": "primary",
+      "section": "b15.38",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_15#38",
+      "lines": [
+        38,
+        38
+      ],
+      "sha256": "c38ec95cb4bd7379e283e4b27ae4d5186206e2742cb9b73e77425e2da8d18750",
+      "claim": "Different authors assign the fire to accident or imperial design."
+    },
+    {
+      "id": "absence",
+      "type": "primary",
+      "section": "b16.22",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_16#22",
+      "lines": [
+        22,
+        22
+      ],
+      "sha256": "af48e6becb0fb68f1e650402f72bef8f607ff5299a5c1ee55ce287e47e24aaac",
+      "claim": "Thrasea’s nonattendance figures in the accusation."
+    },
+    {
+      "id": "daughter",
+      "type": "primary",
+      "section": "b16.30",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_16#30",
+      "lines": [
+        30,
+        30
+      ],
+      "sha256": "990dfe80cdcb15751d737e03c76dd3aa9057b0b1f99a350daa2758d6c3c7b3f0",
+      "claim": "Servilia is named in connection with an inquiry about her family’s safety."
+    },
+    {
+      "id": "family",
+      "type": "primary",
+      "section": "b16.32",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_16#32",
+      "lines": [
+        32,
+        32
+      ],
+      "sha256": "cd655325e0868694ed1d656989a44e7d7748e3b6c8ee1e29158e803529301d78",
+      "claim": "Soranus asks to separate his daughter’s case from his own. Egnatius appears as witness."
+    },
+    {
+      "id": "sentence",
+      "type": "primary",
+      "section": "b16.33",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_16#33",
+      "lines": [
+        33,
+        33
+      ],
+      "sha256": "2c5d90aeee5628f179927a235616ab0d5bd6ab3624efaca72ea0c17864bfc364",
+      "claim": "The Senate’s decisions distinguish those allowed a choice of death from those banished."
+    },
+    {
+      "id": "stop",
+      "type": "primary",
+      "section": "b16.35",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_16#35",
+      "lines": [
+        35,
+        35
+      ],
+      "sha256": "ac6be2fa5ed245e71bda867b479777b3881a95803d3e143217a94a03a8a91a7a",
+      "claim": "Thrasea turns toward Demetrius as the witness breaks off."
+    }
+  ],
+  "disputes": [
+    {
+      "id": "d-nola",
+      "type": "disputed",
+      "anchor": "nola",
+      "alternatives": [
+        "Augustus living at arrival",
+        "Already dead"
+      ],
+      "resolution": null
+    },
+    {
+      "id": "d-hearing",
+      "type": "disputed",
+      "anchor": "hearing",
+      "alternatives": [
+        "Libo disabled by fear",
+        "Illness feigned"
+      ],
+      "resolution": null
+    },
+    {
+      "id": "d-paper",
+      "type": "disputed",
+      "anchor": "paper",
+      "alternatives": [
+        "Prosecution attributes the paper to Libo",
+        "Libo denies it"
+      ],
+      "resolution": null
+    },
+    {
+      "id": "d-body",
+      "type": "disputed",
+      "anchor": "body",
+      "alternatives": [
+        "Signs of poisoning seen",
+        "Signs denied"
+      ],
+      "resolution": null
+    },
+    {
+      "id": "d-rivals",
+      "type": "disputed",
+      "anchor": "rivals",
+      "alternatives": [
+        "Cluvius names Agrippina as initiator",
+        "Fabius Rusticus names Nero"
+      ],
+      "resolution": null
+    },
+    {
+      "id": "d-fire",
+      "type": "disputed",
+      "anchor": "fire",
+      "alternatives": [
+        "Accident",
+        "Imperial design"
+      ],
+      "resolution": null
+    }
+  ],
+  "gazetteerBasis": {
+    "type": "secondary",
+    "title": "Pleiades places, reprLong and reprLat, WGS84",
+    "url": "https://atlantides.org/downloads/pleiades/dumps/pleiades-places-latest.csv.gz",
+    "sha256": "f3c995ed6b5f5adb3ed49af0c8c1f9a7a008084114e015018334a2890391e5b3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "limit": "Record creators credited per row. Matches inferred. Use river points as labels only. Neither crossings nor itineraries have surveyed coordinates here."
+  },
+  "places": [
+    {
+      "id": "rome",
+      "type": "inferred",
+      "anchor": "arrest",
+      "label": "Roma",
+      "url": "https://pleiades.stoa.org/places/423025",
+      "creators": "L. Quilici, S. Quilici Gigli",
+      "lonLat": [
+        12.4916896601,
+        41.8898697465
+      ],
+      "use": "settlement-context"
+    },
+    {
+      "id": "nola",
+      "type": "inferred",
+      "anchor": "nola",
+      "label": "Nola",
+      "url": "https://pleiades.stoa.org/places/432981",
+      "creators": "N. Purcell",
+      "lonLat": [
+        14.524545,
+        40.926823
+      ],
+      "use": "settlement-context"
+    },
+    {
+      "id": "rhine",
+      "type": "inferred",
+      "anchor": "mutiny",
+      "label": "Rhenus (river)",
+      "url": "https://pleiades.stoa.org/places/109277",
+      "creators": "C. Haselgrove, J. Kunow",
+      "lonLat": [
+        7.46057338683,
+        49.6380760082
+      ],
+      "use": "river-label"
+    },
+    {
+      "id": "altar",
+      "type": "inferred",
+      "anchor": "altar",
+      "label": "Ara Ubiorum/Col. Claudia Ara Agrippinensium",
+      "url": "https://pleiades.stoa.org/places/108751",
+      "creators": "J. Kunow, C. Haselgrove",
+      "lonLat": [
+        6.9599065,
+        50.940662
+      ],
+      "use": "settlement-context"
+    },
+    {
+      "id": "ems",
+      "type": "inferred",
+      "anchor": "join",
+      "label": "Amisia (river)",
+      "url": "https://pleiades.stoa.org/places/98910",
+      "creators": "J.H.F. Bloemers",
+      "lonLat": [
+        7.59011234866,
+        52.486785235
+      ],
+      "use": "river-label"
+    },
+    {
+      "id": "lippe",
+      "type": "inferred",
+      "anchor": "join",
+      "label": "Lupia (river)",
+      "url": "https://pleiades.stoa.org/places/109125",
+      "creators": "C. Haselgrove, J. Kunow",
+      "lonLat": [
+        7.71440103501,
+        51.6877535583
+      ],
+      "use": "river-label"
+    },
+    {
+      "id": "weser",
+      "type": "inferred",
+      "anchor": "brothers",
+      "label": "Visurgis (river)",
+      "url": "https://pleiades.stoa.org/places/99060",
+      "creators": "J.H.F. Bloemers",
+      "lonLat": [
+        9.09547053576,
+        52.4768817845
+      ],
+      "use": "river-label"
+    },
+    {
+      "id": "bovillae",
+      "type": "inferred",
+      "anchor": "triumph",
+      "label": "Bovillae",
+      "url": "https://pleiades.stoa.org/places/422852",
+      "creators": "L. Quilici, S. Quilici Gigli",
+      "lonLat": [
+        12.617018,
+        41.76587
+      ],
+      "use": "settlement-context"
+    },
+    {
+      "id": "antioch",
+      "type": "inferred",
+      "anchor": "body",
+      "label": "Antiochia/Theoupolis",
+      "url": "https://pleiades.stoa.org/places/658381",
+      "creators": "T. Sinclair, P.-L. Gatier",
+      "lonLat": [
+        36.1768423667,
+        36.2158868
+      ],
+      "use": "settlement-context"
+    },
+    {
+      "id": "misenum",
+      "type": "inferred",
+      "anchor": "alarm",
+      "label": "Misenum",
+      "url": "https://pleiades.stoa.org/places/432941",
+      "creators": "N. Purcell",
+      "lonLat": [
+        14.084884,
+        40.786279
+      ],
+      "use": "settlement-context"
+    },
+    {
+      "id": "baiae",
+      "type": "inferred",
+      "anchor": "arrest",
+      "label": "Baiae",
+      "url": "https://pleiades.stoa.org/places/432716",
+      "creators": "N. Purcell",
+      "lonLat": [
+        14.0702734022,
+        40.8173606854
+      ],
+      "use": "settlement-context"
+    }
+  ],
+  "cast": [
+    {
+      "id": "aug",
+      "label": "Augustus"
+    },
+    {
+      "id": "tib",
+      "label": "Tiberius"
+    },
+    {
+      "id": "drusus",
+      "label": "Drusus the elder"
+    },
+    {
+      "id": "g",
+      "label": "Germanicus"
+    },
+    {
+      "id": "ae",
+      "label": "Agrippina the elder"
+    },
+    {
+      "id": "caius",
+      "label": "Caius Caesar (Caligula)"
+    },
+    {
+      "id": "claudius",
+      "label": "Claudius"
+    },
+    {
+      "id": "ay",
+      "label": "Julia Agrippina"
+    },
+    {
+      "id": "nero",
+      "label": "Domitius, later Nero"
+    },
+    {
+      "id": "brit",
+      "label": "Britannicus"
+    },
+    {
+      "id": "oct",
+      "label": "Octavia"
+    },
+    {
+      "id": "silius",
+      "label": "Caius Silius"
+    },
+    {
+      "id": "caecina",
+      "label": "Aulus Caecina"
+    },
+    {
+      "id": "pedo",
+      "label": "Pedo"
+    },
+    {
+      "id": "arminius",
+      "label": "Arminius"
+    },
+    {
+      "id": "flavus",
+      "label": "Flavus"
+    },
+    {
+      "id": "libo",
+      "label": "Libo Drusus"
+    },
+    {
+      "id": "catus",
+      "label": "Firmius Catus"
+    },
+    {
+      "id": "flaccus",
+      "label": "Flaccus Vescularius"
+    },
+    {
+      "id": "junius",
+      "label": "Junius"
+    },
+    {
+      "id": "trio",
+      "label": "Fulcinius Trio"
+    },
+    {
+      "id": "vibius",
+      "label": "Caius Vibius"
+    },
+    {
+      "id": "piso",
+      "label": "Piso, defendant"
+    },
+    {
+      "id": "cordus",
+      "label": "Cremutius Cordus"
+    },
+    {
+      "id": "sec",
+      "label": "Satrius Secundus"
+    },
+    {
+      "id": "natta",
+      "label": "Pinarius Natta"
+    },
+    {
+      "id": "soranus",
+      "label": "Barea Soranus"
+    },
+    {
+      "id": "servilia",
+      "label": "Servilia"
+    },
+    {
+      "id": "egnatius",
+      "label": "Publius Egnatius"
+    }
+  ],
+  "links": [
+    {
+      "id": "e1",
+      "start": "aug",
+      "relation": "adopts",
+      "end": "tib",
+      "anchor": "adopt",
+      "type": "primary"
+    },
+    {
+      "id": "e2",
+      "start": "tib",
+      "relation": "adopts",
+      "end": "g",
+      "anchor": "adopt",
+      "type": "primary"
+    },
+    {
+      "id": "e3",
+      "start": "drusus",
+      "relation": "parent",
+      "end": "g",
+      "anchor": "adopt",
+      "type": "primary"
+    },
+    {
+      "id": "e4",
+      "start": "aug",
+      "relation": "grandparent",
+      "end": "ae",
+      "anchor": "wife",
+      "type": "primary"
+    },
+    {
+      "id": "e5",
+      "start": "ae",
+      "relation": "spouse",
+      "end": "g",
+      "anchor": "wife",
+      "type": "primary"
+    },
+    {
+      "id": "e6",
+      "start": "ae",
+      "relation": "parent",
+      "end": "caius",
+      "anchor": "child",
+      "type": "inferred"
+    },
+    {
+      "id": "e7",
+      "start": "g",
+      "relation": "parent",
+      "end": "caius",
+      "anchor": "exit",
+      "type": "inferred"
+    },
+    {
+      "id": "e8",
+      "start": "g",
+      "relation": "parent",
+      "end": "ay",
+      "anchor": "younger",
+      "type": "primary"
+    },
+    {
+      "id": "e9",
+      "start": "claudius",
+      "relation": "uncle",
+      "end": "ay",
+      "anchor": "match",
+      "type": "primary"
+    },
+    {
+      "id": "e10",
+      "start": "ay",
+      "relation": "parent",
+      "end": "nero",
+      "anchor": "match",
+      "type": "primary"
+    },
+    {
+      "id": "e11",
+      "start": "claudius",
+      "relation": "parent",
+      "end": "oct",
+      "anchor": "match",
+      "type": "primary"
+    },
+    {
+      "id": "e12",
+      "start": "claudius",
+      "relation": "parent",
+      "end": "brit",
+      "anchor": "preference",
+      "type": "primary"
+    },
+    {
+      "id": "e13",
+      "start": "claudius",
+      "relation": "adopts",
+      "end": "nero",
+      "anchor": "rename",
+      "type": "primary"
+    },
+    {
+      "id": "e14",
+      "start": "aug",
+      "relation": "succeeded-by",
+      "end": "tib",
+      "anchor": "nola",
+      "type": "primary"
+    },
+    {
+      "id": "e15",
+      "start": "claudius",
+      "relation": "succeeded-by",
+      "end": "nero",
+      "anchor": "acclaim",
+      "type": "primary"
+    },
+    {
+      "id": "e16",
+      "start": "g",
+      "relation": "commands",
+      "end": "silius",
+      "anchor": "mutiny",
+      "type": "primary"
+    },
+    {
+      "id": "e17",
+      "start": "g",
+      "relation": "commands",
+      "end": "caecina",
+      "anchor": "mutiny",
+      "type": "primary"
+    },
+    {
+      "id": "e18",
+      "start": "g",
+      "relation": "commands",
+      "end": "pedo",
+      "anchor": "join",
+      "type": "primary"
+    },
+    {
+      "id": "e19",
+      "start": "arminius",
+      "relation": "brother",
+      "end": "flavus",
+      "anchor": "brothers",
+      "type": "primary"
+    },
+    {
+      "id": "e20",
+      "start": "catus",
+      "relation": "prompts",
+      "end": "libo",
+      "anchor": "catus",
+      "type": "primary"
+    },
+    {
+      "id": "e21",
+      "start": "catus",
+      "relation": "informs",
+      "end": "flaccus",
+      "anchor": "inform",
+      "type": "primary"
+    },
+    {
+      "id": "e22",
+      "start": "flaccus",
+      "relation": "relays-to",
+      "end": "tib",
+      "anchor": "inform",
+      "type": "primary"
+    },
+    {
+      "id": "e23",
+      "start": "junius",
+      "relation": "informs",
+      "end": "trio",
+      "anchor": "inform",
+      "type": "primary"
+    },
+    {
+      "id": "e24",
+      "start": "trio",
+      "relation": "accuses",
+      "end": "libo",
+      "anchor": "paper",
+      "type": "primary"
+    },
+    {
+      "id": "e25",
+      "start": "vibius",
+      "relation": "accuses",
+      "end": "libo",
+      "anchor": "paper",
+      "type": "primary"
+    },
+    {
+      "id": "e26",
+      "start": "trio",
+      "relation": "accuses",
+      "end": "piso",
+      "anchor": "charge",
+      "type": "primary"
+    },
+    {
+      "id": "e27",
+      "start": "sec",
+      "relation": "accuses",
+      "end": "cordus",
+      "anchor": "cordus",
+      "type": "primary"
+    },
+    {
+      "id": "e28",
+      "start": "natta",
+      "relation": "accuses",
+      "end": "cordus",
+      "anchor": "cordus",
+      "type": "primary"
+    },
+    {
+      "id": "e29",
+      "start": "soranus",
+      "relation": "parent",
+      "end": "servilia",
+      "anchor": "daughter",
+      "type": "primary"
+    },
+    {
+      "id": "e30",
+      "start": "egnatius",
+      "relation": "witness-against",
+      "end": "soranus",
+      "anchor": "family",
+      "type": "primary"
+    }
+  ],
+  "plates": [
+    {
+      "id": "tacitus-genealogy",
+      "grammar": "genealogy",
+      "type": "inferred",
+      "title": "The two adoptions",
+      "layout": "Generations top to bottom. Solid parent lines, double adoption lines, horizontal office transfers with arrowheads. Carry one person ID through a name change. Insert an open band between 6 and 11.",
+      "control": "Toggle birth, legal family and office independently. Step from the palace bulletin to the cohort and then the Senate.",
+      "anchors": [
+        "adopt",
+        "nola",
+        "wife",
+        "exit",
+        "child",
+        "augusta",
+        "candidates",
+        "alarm",
+        "end",
+        "arrest",
+        "retrospect",
+        "younger",
+        "match",
+        "preference",
+        "rename",
+        "palace",
+        "acclaim",
+        "funeral"
+      ],
+      "steps": [
+        {
+          "anchor": "nola",
+          "person": "tib",
+          "stage": "reported ruler"
+        },
+        {
+          "anchor": "alarm",
+          "person": "caius",
+          "stage": "premature congratulations"
+        },
+        {
+          "anchor": "arrest",
+          "person": "claudius",
+          "stage": "already ruling after gap"
+        },
+        {
+          "anchor": "rename",
+          "person": "nero",
+          "stage": "adopted"
+        },
+        {
+          "anchor": "palace",
+          "person": "brit",
+          "stage": "detained"
+        },
+        {
+          "anchor": "acclaim",
+          "person": "nero",
+          "stage": "acclaimed"
+        }
+      ],
+      "counterexample": "Giving Nero a second node at 12.26 breaks the thread from Domitius. A direct transfer from Tiberius to Claudius bridges missing books."
+    },
+    {
+      "id": "tacitus-testimony",
+      "grammar": "testimony",
+      "type": "inferred",
+      "title": "The contested paper",
+      "layout": "Columns for informant, intermediary, hearing, disposition. Direct links are solid. Allegations use hollow endpoints. Dissent and withheld judgment stay beside the item.",
+      "control": "Filter by accuser. Keep Trio’s two prosecutions separate. Reveal rewards only after advancing past the death of Libo.",
+      "anchors": [
+        "law",
+        "statue",
+        "marcellus",
+        "catus",
+        "inform",
+        "hearing",
+        "paper",
+        "posthumous",
+        "rewards",
+        "body",
+        "charge",
+        "defence",
+        "piso",
+        "letter",
+        "cordus",
+        "copies",
+        "chamber",
+        "absence",
+        "daughter",
+        "family",
+        "sentence",
+        "stop"
+      ],
+      "records": [
+        {
+          "case": "marcellus",
+          "item": "treason",
+          "state": "acquitted",
+          "anchor": "marcellus"
+        },
+        {
+          "case": "marcellus",
+          "item": "extortion",
+          "state": "referred",
+          "anchor": "marcellus"
+        },
+        {
+          "case": "libo",
+          "item": "handwriting",
+          "state": "denied",
+          "anchor": "paper"
+        },
+        {
+          "case": "libo",
+          "item": "slave testimony",
+          "state": "coercion ordered",
+          "anchor": "paper"
+        },
+        {
+          "case": "libo",
+          "item": "proceedings",
+          "state": "continue after death",
+          "anchor": "posthumous"
+        },
+        {
+          "case": "piso",
+          "item": "poison",
+          "state": "inadequately supported",
+          "anchor": "defence"
+        },
+        {
+          "case": "piso",
+          "item": "imperial letter",
+          "state": "unconfirmed hearsay",
+          "anchor": "letter"
+        },
+        {
+          "case": "cordus",
+          "item": "history",
+          "state": "copies survive decree",
+          "anchor": "copies"
+        },
+        {
+          "case": "asiaticus",
+          "item": "venue",
+          "state": "private hearing",
+          "anchor": "chamber"
+        },
+        {
+          "case": "soranus",
+          "item": "witness",
+          "state": "client accused of taking money",
+          "anchor": "family"
+        }
+      ],
+      "counterexample": "A prosecution that continues after death cannot be terminated automatically by the death mark. The extortion referral is separate from acquittal."
+    },
+    {
+      "id": "tacitus-rhine",
+      "grammar": "map",
+      "type": "inferred",
+      "title": "Which party came back?",
+      "layout": "Use three reading strips beside a context map. Label river features without routing through representative points. Draw arrows between ordinal stops only. Dashed arrows show orders.",
+      "control": "Pick a commander at the Amisia. Split his party from the other two. Toggle the report of disaster and the evidence of returns independently.",
+      "anchors": [
+        "mutiny",
+        "altar",
+        "cross",
+        "spring",
+        "join",
+        "split",
+        "bridge",
+        "fleet",
+        "bank",
+        "brothers",
+        "storm",
+        "return",
+        "recall",
+        "triumph"
+      ],
+      "tracks": [
+        {
+          "id": "c1",
+          "party": "caecina",
+          "phase": "join",
+          "anchor": "join",
+          "via": "Bructeri → Amisia",
+          "mode": "40 cohorts",
+          "status": "reported"
+        },
+        {
+          "id": "c2",
+          "party": "pedo",
+          "phase": "join",
+          "anchor": "join",
+          "via": "Frisii → Amisia",
+          "mode": "cavalry",
+          "status": "reported"
+        },
+        {
+          "id": "c3",
+          "party": "g",
+          "phase": "join",
+          "anchor": "join",
+          "via": "lakes → Amisia",
+          "mode": "4 legions by ship",
+          "status": "reported"
+        },
+        {
+          "id": "c4",
+          "party": "g",
+          "phase": "split",
+          "anchor": "split",
+          "via": "Amisia → fleet",
+          "mode": "ship",
+          "status": "reported"
+        },
+        {
+          "id": "c5",
+          "party": "some cavalry",
+          "phase": "split",
+          "anchor": "split",
+          "via": "coast → Rhine",
+          "mode": "cavalry",
+          "status": "ordered"
+        },
+        {
+          "id": "c6",
+          "party": "caecina",
+          "phase": "split",
+          "anchor": "split",
+          "via": "Long Bridges",
+          "mode": "overland",
+          "status": "advised"
+        },
+        {
+          "id": "c7",
+          "party": "some legions",
+          "phase": "later",
+          "anchor": "storm",
+          "via": "winter quarters",
+          "mode": "overland",
+          "status": "dispatched"
+        },
+        {
+          "id": "c8",
+          "party": "most legions",
+          "phase": "later",
+          "anchor": "storm",
+          "via": "Amisia → ocean",
+          "mode": "fleet",
+          "status": "dispersed"
+        }
+      ],
+      "counterexample": "The later storm is not the cause of the earlier bridge rumour. Do not assign all cavalry to Pedo for the return or treat a reported loss as total."
+    }
+  ],
+  "chronology": [
+    {
+      "id": "time-nola",
+      "anchor": "nola",
+      "type": "inferred",
+      "ce": 14,
+      "local": "accession report"
+    },
+    {
+      "id": "time-cross",
+      "anchor": "cross",
+      "type": "inferred",
+      "ce": 14,
+      "local": "after the mutiny"
+    },
+    {
+      "id": "time-spring",
+      "anchor": "spring",
+      "type": "inferred",
+      "ce": 15,
+      "local": "opening of spring"
+    },
+    {
+      "id": "time-bridge",
+      "anchor": "bridge",
+      "type": "inferred",
+      "ce": 15,
+      "local": "return"
+    },
+    {
+      "id": "time-storm",
+      "anchor": "storm",
+      "type": "inferred",
+      "ce": 16,
+      "local": "high summer"
+    },
+    {
+      "id": "time-rewards",
+      "anchor": "rewards",
+      "type": "inferred",
+      "ce": 16,
+      "local": "13 September, commemorated date of death"
+    },
+    {
+      "id": "time-triumph",
+      "anchor": "triumph",
+      "type": "inferred",
+      "ce": 17,
+      "local": "26 May"
+    },
+    {
+      "id": "time-body",
+      "anchor": "body",
+      "type": "inferred",
+      "ce": 19,
+      "local": "funeral"
+    },
+    {
+      "id": "time-charge",
+      "anchor": "charge",
+      "type": "inferred",
+      "ce": 20,
+      "local": "Piso before the Senate"
+    },
+    {
+      "id": "time-augusta",
+      "anchor": "augusta",
+      "type": "inferred",
+      "ce": 29,
+      "local": "consuls Rubellius and Fufius"
+    },
+    {
+      "id": "time-alarm",
+      "anchor": "alarm",
+      "type": "inferred",
+      "ce": 37,
+      "local": "16 March, presumed death"
+    },
+    {
+      "id": "time-acclaim",
+      "anchor": "acclaim",
+      "type": "inferred",
+      "ce": 54,
+      "local": "13 October, noon at the gates"
+    },
+    {
+      "id": "time-stop",
+      "anchor": "stop",
+      "type": "inferred",
+      "ce": 66,
+      "local": "unfinished scene"
+    }
+  ],
+  "calendarBasis": "CE alignment uses book bands from the contents and relative progression within them. Day and month labels for Libo, the triumph, the presumed death and the palace opening are textual. No proleptic calendar conversion.",
+  "selfCheck": "import json,copy,re\nfrom pathlib import Path\ndoc=json.loads(Path('research/expansion-v5/tacitus.json').read_text())\ndef check(d):\n b={x['id']:x for x in d['books']}\n assert [x['sections'] for x in b.values()]==[81,88,76,75,11,51,38,69,58,65,74,35]\n for x in b.values():\n  p=x['sectionStarts']\n  assert p[0]==1 and p==sorted(set(p)) and len(p)==x['sections'] and p[-1]<=x['lines']\n assert d['gaps'][1]['missingBooks']==[7,8,9,10] and d['gaps'][0]['before']=='b5.6' and d['gaps'][-1]['before'] is None\n a={x['id']:x for x in d['anchors']}\n assert len(a)==len(d['anchors'])>=50\n for x in a.values():\n  book,n=x['section'].split('.'); z=b[book];v=z['sectionStarts']+[z['lines']+1];i=int(n)\n  l,h=x['lines'];assert v[i-1]<=l<=h<v[i] and x['url']==z['url']+'#'+n and re.fullmatch('[a-f0-9]{64}',x['sha256'])\n assert [x['ce'] for x in d['chronology'] if x['anchor'] in a]==[14,14,15,15,16,16,17,19,20,29,37,54,66]\n assert {x['anchor'] for x in d['disputes'] if x['resolution'] is None and len(set(x['alternatives']))==2}=={'nola','hearing','paper','body','rivals','fire'}\n ids={x['id']for x in d['cast']};assert len(ids)==29\n links=set()\n for e in d['links']:\n  assert e['anchor'] in a and {e['start'],e['end']}<=ids\n  links.add((e['start'],e['relation'],e['end']))\n assert {x for x in links if x[1]=='adopts'}=={('aug','adopts','tib'),('tib','adopts','g'),('claudius','adopts','nero')}\n assert {x for x in links if x[1]=='succeeded-by'}=={('aug','succeeded-by','tib'),('claudius','succeeded-by','nero')}\n assert {p['id']for p in d['places']if p['use']=='river-label'}=={'ems','weser','rhine','lippe'}\n assert all(p['anchor'] in a and len(p['lonLat'])==2 and p['creators'] for p in d['places'])\n g,t,m=d['plates']\n assert all(set(p['anchors'])<=a.keys() for p in (g,t,m))\n assert [s['person']for s in g['steps']]==['tib','caius','claudius','nero','brit','nero']\n r={(x['case'],x['item']):x['state'] for x in t['records']}\n assert r['marcellus','treason']=='acquitted' and r['marcellus','extortion']=='referred'\n assert r['libo','handwriting']=='denied' and r['libo','proceedings']=='continue after death' and r['piso','imperial letter']=='unconfirmed hearsay'\n assert [x['phase']for x in m['tracks']]==['join']*3+['split']*3+['later']*2\n assert [x['status'] for x in m['tracks'][4:]]==['ordered','advised','dispatched','dispersed']\ncheck(doc)\nbad=[('chronology',3,'ce',16),('books',0,'sectionStarts',1,1),('gaps',1,'missingBooks',[7,8,9]),('anchors',0,'lines',[1,1]),('disputes',2,'resolution','proved'),('links',1,'relation','parent'),('places',2,'use','crossing'),('plates',0,'steps',5,'person','brit'),('plates',1,'records',1,'state','acquitted'),('plates',1,'records',2,'state','proved'),('plates',2,'tracks',4,'status','reported')]\nfor *steps,key,replacement in bad:\n d=copy.deepcopy(doc);q=d\n for k in steps:q=q[k]\n q[key]=replacement\n try:check(d)\n except AssertionError:continue\n raise RuntimeError(steps)\nprint('Tacitus: 721 indexed sections, positive control passed,',len(bad),'mutations rejected')\n"
+}
