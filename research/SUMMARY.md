@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 222 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 226 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -23,6 +23,12 @@ Research begins at [c4562dc](https://github.com/spincyc/mythograph/tree/c4562dce
 Compare all 42 Numbers 33 stations, thirteen territorial shares, six refuge cities and two possible regional chronologies. Keep the two Gospel lineages, the Esther additions and competing accounts of succession distinct. The Psalter ledger separates 150 local openings from supplementary headings. Eight episode routes compile alongside 165 existing tracks. The checks use the bundled Douay-Rheims edition and preserve gaps where the text leaves a location open.
 
 [pentateuch-exodus](bible-v2/pentateuch-exodus.md) · [conquest-judges](bible-v2/conquest-judges.md) · [exile-maccabees](bible-v2/exile-maccabees.md) · [bible-genealogies](bible-v2/bible-genealogies.md) · [psalms-apocalypse](bible-v2/psalms-apocalypse.md) · [bible-new-travels](bible-v2/bible-new-travels.md) · [Baseline c4562dc](https://github.com/spincyc/mythograph/tree/c4562dced876b97cfa2183e0d76da9deca4d531b)
+
+### Wave 23 · Tour enclosure, daily time, disputed descent and debt
+
+Four guided readings connect 30 atlas stops with ten Douay-Rheims verses. All 40 destinations opened in a local Chromium build. The day tour distinguishes an office from a clock time. The other tours ask who controls an entrance, a family claim or a transfer of property.
+
+[enclosure](tours-v2/enclosure.md) · [days](tours-v2/days.md) · [loops](tours-v2/loops.md) · [honour](tours-v2/honour.md) · [Baseline 542e917](https://github.com/spincyc/mythograph/tree/542e91773fdba05ab39e1af51f006202962aa65e)
 
 ## Waves 15–21
 

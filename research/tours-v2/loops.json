@@ -1,0 +1,208 @@
+{
+  "id": "loops",
+  "title": "Broken Bloodlines, Impostors & Loops",
+  "summary": "Test a pair of borrowed hands, a scar, an orchard and a Paris address before following two mothers around a circle in Winden.",
+  "confidence": "Genesis is checked in the bundled Douay-Rheims. Homer and Dumas are checked against the cited Gutenberg plain-text lines. Dark uses episode recaps and live atlas records only. No video, scripts or timestamps were verified. Progress counts Genesis chapters, Odyssey books, Dumas chapters and Dark episodes in broadcast order.",
+  "conclusion": "Isaac hears one son and feels another. Benedetto supplies a father’s name in place of his own. Charlotte and Elisabeth force a harder choice. Can you draw a family line that returns to its starting point while giving each birth and each act of care a separate place?",
+  "steps": [
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "GEN 27:22",
+      "prompt": "Close your eyes with Isaac. Which clue would you trust more, the familiar voice or the hands you can touch? Find the person who prepared the second clue.",
+      "camera": "Hold the paired judgments in verse 22 and scroll back to the skins in verse 16.",
+      "locator": "Douay-Rheims, Genesis 27:16–24",
+      "url": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L750",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.GEN": 27
+      },
+      "id": "loops-01",
+      "route": "bible.html#GEN/27:22",
+      "display": "Genesis 27:22",
+      "line": 750,
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L750"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "odyssey-timeline",
+      "target": "od-day39-scar",
+      "prompt": "Euryclea also reaches for a body. Before her hands release the foot, how far back has the storyteller taken you?",
+      "camera": "Select the washing scene on Ithaca and trace its recollection to the hunt on Parnassus.",
+      "locator": "Butler, Odyssey XIX, PG 1727 L8696–8765",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "evidence": "primary",
+      "requires": {
+        "odyssey": 19
+      },
+      "id": "loops-02",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/odyssey-timeline/geography.json",
+      "pointer": "/events/37",
+      "route": "#odyssey-timeline?event=od-day39-scar"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "odyssey-matrix",
+      "target": "scar-recurrence",
+      "prompt": "The same scar now comes with an inventory of fruit trees. Which part of the proof could Laertes have supplied himself?",
+      "camera": "Keep both scar cells visible. Shift emphasis from the basin to the orchard and its second sign.",
+      "locator": "Butler, Odyssey XIX and XXIV, PG 1727 L8761–8765 and L10643–10661",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "evidence": "primary",
+      "requires": {
+        "odyssey": 24
+      },
+      "id": "loops-03",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/odyssey-matrix/geography.json",
+      "pointer": "/dynamic/presets/0",
+      "route": "#odyssey-matrix?preset=scar-recurrence"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "GEN 37:33",
+      "prompt": "A son once deceived his father with a kid’s skin. Now Jacob recognises his own son’s coat. At what word does recognition turn into a guess about Joseph’s fate?",
+      "camera": "Frame the blood in verse 31 beside Jacob’s conclusion in verse 33.",
+      "locator": "Douay-Rheims, Genesis 27:16–23 and 37:31–33",
+      "url": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L1117",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.GEN": 37
+      },
+      "id": "loops-04",
+      "route": "bible.html#GEN/37:33",
+      "display": "Genesis 37:33",
+      "line": 1117,
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L1117"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "GEN 38:25",
+      "prompt": "Thamar sends objects to a man who can identify them. What makes his answer riskier for him than Jacob’s answer was?",
+      "camera": "Pair the pledge in verse 18 with the three objects and Juda’s acknowledgment in verses 25–26.",
+      "locator": "Douay-Rheims, Genesis 38:17–18 and 38:25–26",
+      "url": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L1145",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.GEN": 38
+      },
+      "id": "loops-05",
+      "route": "bible.html#GEN/38:25",
+      "display": "Genesis 38:25",
+      "line": 1145,
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L1145"
+    },
+    {
+      "chart": "map",
+      "sheet": "monte-cristo",
+      "target": "",
+      "prompt": "Remember No. 28. Before you know what happened here, what does Bertuccio’s reaction to the drive tell you about the place?",
+      "camera": "Find the Auteuil pin near Paris. Read the Rue de la Fontaine label without inferring a precise house footprint.",
+      "locator": "Dumas, The Count of Monte Cristo, ch. 43, PG 1184 L23254–23271",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "evidence": "primary",
+      "requires": {
+        "monte-cristo": 43
+      },
+      "id": "loops-06",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/monte-cristo/geography.json",
+      "pointer": "",
+      "route": "#monte-cristo"
+    },
+    {
+      "chart": "genealogy",
+      "sheet": "monte-cristo-genealogy",
+      "target": "benedetto-secret-paternity",
+      "prompt": "Andrea recites a lineage reaching back to Florence. Which details would the major have to repeat to make the performance work? What link should vanish if you show blood relatives alone?",
+      "camera": "Start at Benedetto and distinguish the Cavalcanti claim from foster care and biological parents.",
+      "locator": "Dumas, The Count of Monte Cristo, chs. 56 and 110, PG 1184 L31000–31021 and L57749–57776",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "evidence": "primary",
+      "requires": {
+        "monte-cristo": 110
+      },
+      "id": "loops-07",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/monte-cristo-genealogy/geography.json",
+      "pointer": "/dynamic/presets/1",
+      "route": "#monte-cristo-genealogy?preset=benedetto-secret-paternity"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "monte-cristo-board",
+      "target": "auteuil-cavalcanti-trap",
+      "prompt": "Return to the address you saved. What changes in court when the accused gives the name of the man prosecuting him?",
+      "camera": "Follow the judicial connection from Benedetto to Villefort. Keep the competing Cavalcanti story in view.",
+      "locator": "Dumas, The Count of Monte Cristo, ch. 110, PG 1184 L57749–57782",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "evidence": "primary",
+      "requires": {
+        "monte-cristo": 110
+      },
+      "id": "loops-08",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/monte-cristo-board/geography.json",
+      "pointer": "/dynamic/presets/3",
+      "route": "#monte-cristo-board?preset=auteuil-cavalcanti-trap"
+    },
+    {
+      "chart": "genealogy",
+      "sheet": "dark-genealogy",
+      "target": "charlotte-elisabeth-paradox",
+      "prompt": "Try reading only the mother links, starting at Charlotte. Where do you arrive after two generations? Would erasing either link preserve what Noah learns?",
+      "camera": "Fit Charlotte and Elisabeth together and follow each maternity edge once. Keep Noah visible as the second parent.",
+      "locator": "Dark S2E8, Endings and Beginnings, Noah’s discovery, episode 8 section of The Nerd Daily recap",
+      "url": "https://thenerddaily.com/dark-season-2-recap-review/",
+      "evidence": "secondary",
+      "requires": {
+        "dark": 18
+      },
+      "id": "loops-09",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/dark-genealogy/geography.json",
+      "pointer": "/dynamic/presets/0",
+      "route": "#dark-genealogy?preset=charlotte-elisabeth-paradox"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "dark-timeline",
+      "target": "dk-a2041-abduct",
+      "prompt": "Follow the infant rather than her name. Who carries her away, and how many ages of Charlotte does this one scene require? Which relationship could a calendar show that the family tree leaves out?",
+      "camera": "Select the 2041 abduction and follow the backward transfer toward Tannhaus in the 1971 lane.",
+      "locator": "Dark S3E7, Between the Time, removal of baby Charlotte and placement with Tannhaus, Show Snob recap",
+      "url": "https://showsnob.com/2020/07/03/dark-season-3-episode-7-recap/",
+      "evidence": "secondary",
+      "requires": {
+        "dark": 25
+      },
+      "id": "loops-10",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/dark-timeline/geography.json",
+      "pointer": "/events/41",
+      "route": "#dark-timeline?event=dk-a2041-abduct"
+    }
+  ],
+  "baseline": "542e91773fdba05ab39e1af51f006202962aa65e",
+  "spoilersHidden": false,
+  "targets": [
+    "bible",
+    "odyssey-timeline",
+    "odyssey-matrix",
+    "monte-cristo",
+    "monte-cristo-genealogy",
+    "monte-cristo-board",
+    "dark-genealogy",
+    "dark-timeline"
+  ],
+  "order": [
+    "loops-01",
+    "loops-02",
+    "loops-03",
+    "loops-04",
+    "loops-05",
+    "loops-06",
+    "loops-07",
+    "loops-08",
+    "loops-09",
+    "loops-10"
+  ],
+  "navigation": "Use a fresh load for each stop. Save a return token before crossing to bible.html. Map camera instructions are reader prompts. Restore focus to the stop on return. Progress is optional and inclusive. Require every listed threshold when enabled and hide unreviewed steps with no threshold.",
+  "selfCheck": "import json, copy, hashlib\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\ndef read(p):return json.loads(Path(p).read_text())\ntour=read('research/tours-v2/loops.json')\npages={p.parent.name:p for p in Path('data').glob('*/geography.json')}\nbooks={b['code']:b['name'] for b in read('data/bible/canon.json')}\nlines=Path('data/bible/dra.txt').read_text().splitlines()\nassert len(pages)>=228 and len(books)==73 and len(lines)==35811\nassert hashlib.sha256(Path('data/bible/dra.txt').read_bytes()).hexdigest()=='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0'\ndef eligible(needs,progress,on):\n    return not on or bool(needs) and all(progress.get(k,0)>=v for k,v in needs.items())\ndef check(d):\n    ids=[s['id'] for s in d['steps']]\n    assert 8<=len(ids)<=14 and ids==d['order'] and len(set(ids))==len(ids),'sequence'\n    assert d['spoilersHidden'] is False,'default'\n    assert {s['chart'] for s in d['steps']}==set(['bible', 'diagram', 'genealogy', 'map', 'timeline']),'forms'\n    for s in d['steps']:\n        sheet,target,chart=s['sheet'],s['target'],s['chart']\n        assert s['prompt'].strip() and s['camera'].strip() and s['locator'].strip() and s['url'].startswith('https://'),'context'\n        assert s['evidence'] in ('primary','secondary','inferred','disputed'),'classification'\n        req=s['requires']\n        assert all(type(n)==int and n>0 for n in req.values()) and eligible(req,{},False) and not eligible(req,{},True),'gate'\n        if req:\n            assert eligible(req,req,True) and all(not eligible(req,{**req,k:n-1},True) for k,n in req.items()),'boundary'\n        if chart=='bible':\n            assert sheet=='bible' and 1<=s['line']<=len(lines) and lines[s['line']-1].startswith(target+' '),'verse'\n            code,cv=target.split()\n            assert books[code]+' '+cv==s['display'],'verse'\n            route='bible.html#'+code+'/'+cv\n            path='data/bible/dra.txt#L'+str(s['line'])\n        else:\n            assert sheet in pages,'sheet'\n            p=pages[sheet]\n            g=read(p)\n            assert g.get('chart','land') in (('land','stars','elevation') if chart=='map' else (chart,)),'chart'\n            route='#'+sheet\n            path=str(p)\n            if chart=='map':\n                assert not target and s['pointer']=='','map'\n            else:\n                t=chart=='timeline'\n                arr=g['events'] if t else g['dynamic']['presets']\n                match=[i for i,r in enumerate(arr) if r['id']==target]\n                assert len(match)==1 and s['pointer']==('/events/' if t else '/dynamic/presets/')+str(match[0]),'focus'\n                route+=('?event=' if t else '?preset=')+target\n        assert s['route']==route,'route'\n        assert s['source']=='https://github.com/spincyc/mythograph/blob/'+d['baseline']+'/'+path,'source'\ncheck(tour)\nb=next(i for i,s in enumerate(tour['steps']) if s['chart']=='bible')\nj=next(i for i,s in enumerate(tour['steps']) if s['chart'] in ('timeline','diagram','genealogy'))\ntests=[(b,'target','ACT 99:999','verse'),(j,'target','no-such-id','focus'),(j,'sheet','void','sheet'),(0,'route','#missing','route'),(1,'requires',{'book':0},'gate'),(1,'id',tour['steps'][0]['id'],'sequence'),(2,'camera','','context')]\nfor i,key,value,reason in tests:\n    x=copy.deepcopy(tour)\n    x['steps'][i][key]=value\n    try: check(x)\n    except AssertionError as e: assert str(e)==reason,(e,reason)\n    else: raise AssertionError('accepted '+reason)\nprint(tour['id'],len(tour['steps']),'destinations, 7 mutations rejected')\n"
+}

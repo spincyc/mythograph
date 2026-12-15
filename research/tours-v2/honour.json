@@ -1,0 +1,208 @@
+{
+  "id": "honour",
+  "title": "Economics of Honour, Spoils & Debt",
+  "summary": "Begin beside Achilles’ tent, where Briseis has no say in her departure. Follow a gift between families, a division of spoils and a reward that changes hands only in speech. End with a receipted bill and a parable of forgiveness.",
+  "confidence": "Passages checked in the public-domain Gutenberg text files and the bundled 1899 Douay-Rheims. Line numbers count from the file header. The comparisons and framing are editorial. No common exchange rate is assumed.",
+  "conclusion": "Go back to Briseis leaving the tent. Who could agree to the exchange? For every entry, record who sets the terms, who can refuse and what actually changes hands. Leave room for a person whose consent the account never sought.",
+  "steps": [
+    {
+      "chart": "map",
+      "sheet": "iliad",
+      "target": "",
+      "prompt": "Follow the heralds to Achilles’ tent. Briseis goes unwillingly. Whose injury does Achilles name when he turns to the sea?",
+      "camera": "Frame Achilles’ Tent, the Seashore of Achilles and the Achaean Assembly together.",
+      "locator": "Butler, The Iliad, PG 2199, Book I, L369–401",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "evidence": "primary",
+      "requires": {
+        "iliad": 1
+      },
+      "id": "honour-01",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/iliad/geography.json",
+      "pointer": "",
+      "route": "#iliad"
+    },
+    {
+      "chart": "genealogy",
+      "sheet": "iliad-genealogy",
+      "target": "lycian-pedigree-panel",
+      "prompt": "Find the younger Glaucus. His grandfather once gave a cup to his host. What does the grandson preserve when he accepts armour worth nine cattle for armour worth a hundred?",
+      "camera": "Trace Bellerophon through Hippolochus to Glaucus. Keep the older Glaucus visible above them.",
+      "locator": "Butler, The Iliad, PG 2199, Book VI, L3350–3386",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "evidence": "primary",
+      "requires": {
+        "iliad": 6
+      },
+      "id": "honour-02",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/iliad-genealogy/geography.json",
+      "pointer": "/dynamic/presets/1",
+      "route": "#iliad-genealogy?preset=lycian-pedigree-panel"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "iliad-ledger",
+      "target": "unaccepted-offers-audit",
+      "prompt": "Compare Chryses’ ransom with the embassy’s ten talents. Who refuses each offer, and how much gold has moved by the time the envoys report back?",
+      "camera": "Show the two open offers together and hold the gold total in view.",
+      "locator": "Butler, The Iliad, PG 2199, Books I and IX, L94–114, 4820–4835, 5162–5166",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "evidence": "primary",
+      "requires": {
+        "iliad": 9
+      },
+      "id": "honour-03",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/iliad-ledger/geography.json",
+      "pointer": "/dynamic/presets/1",
+      "route": "#iliad-ledger?preset=unaccepted-offers-audit"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "iliad-timeline",
+      "target": "il-reconciliation",
+      "prompt": "Watch Ulysses weigh the gold in public. At which line can you record a transfer? Look again at the way the narrator counts Briseis.",
+      "camera": "Center the reconciliation on the Achaean track and keep the earlier embassy to its left.",
+      "locator": "Butler, The Iliad, PG 2199, Book XIX, L11259–11268",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "evidence": "primary",
+      "requires": {
+        "iliad": 19
+      },
+      "id": "honour-04",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/iliad-timeline/geography.json",
+      "pointer": "/events/23",
+      "route": "#iliad-timeline?event=il-reconciliation"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "GEN 14:23",
+      "prompt": "Abram refuses even a thread lest someone claim to have enriched him. Does his refusal bind Aner, Escol and Mambre too?",
+      "camera": "Center verse 23 between the king’s offer and the exceptions in verse 24.",
+      "locator": "Douay-Rheims 1899, GEN 14:21–24",
+      "url": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L360",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.GEN": 14
+      },
+      "id": "honour-05",
+      "route": "bible.html#GEN/14:23",
+      "display": "Genesis 14:23",
+      "line": 360,
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L360"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "1SA 30:24",
+      "prompt": "Two hundred exhausted men stayed behind. Read the objection at Besor, then identify the service David counts when he divides the spoils equally.",
+      "camera": "Hold the challenge in verse 22 above the ruling in verse 24 and the statute below.",
+      "locator": "Douay-Rheims 1899, 1 Kings (1SA) 30:21–25",
+      "url": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L7999",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.1SA": 30
+      },
+      "id": "honour-06",
+      "route": "bible.html#1SA/30:24",
+      "display": "1 Kings 30:24",
+      "line": 7999,
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L7999"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "moby-dick-timeline",
+      "target": "md-quarter-deck",
+      "prompt": "Listen for the conditions Ahab announces as he displays the coin. If the crew can see the gold on the mast, who has actually been paid?",
+      "camera": "Open the Quarter-Deck event on Ahab’s track, keeping the chapter marker legible.",
+      "locator": "Melville, Moby-Dick, PG 2701, Ch. 36, L6718–6738",
+      "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+      "evidence": "primary",
+      "requires": {
+        "moby-dick": 36
+      },
+      "id": "honour-07",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/moby-dick-timeline/geography.json",
+      "pointer": "/events/8",
+      "route": "#moby-dick-timeline?event=md-quarter-deck"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "moby-dick-ledger",
+      "target": "ahab-day1-self-claim",
+      "prompt": "Tashtego says he saw the whale almost simultaneously. Who judges the difference? Follow the coin into the new promise and name the condition that could multiply it tenfold.",
+      "camera": "Start on Ahab’s first-day claim, then advance to the renewed offer while watching custody.",
+      "locator": "Melville, Moby-Dick, PG 2701, Ch. 133, L20840–20849, 21145–21150",
+      "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+      "evidence": "primary",
+      "requires": {
+        "moby-dick": 133
+      },
+      "id": "honour-08",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/moby-dick-ledger/geography.json",
+      "pointer": "/dynamic/presets/3",
+      "route": "#moby-dick-ledger?preset=ahab-day1-self-claim"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "monte-cristo-timeline",
+      "target": "mc-morrel-saved",
+      "prompt": "Open Julie’s red purse before the clock strikes eleven. Separate the receipt for 287,000 francs from the diamond. Which object closes an obligation, and which gives Julie a future?",
+      "camera": "Isolate the Marseille event at Morrel & Son and keep the purse disclosure ahead of the harbour news.",
+      "locator": "Dumas, The Count of Monte Cristo, PG 1184, Ch. 30, L14128–14179",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "evidence": "primary",
+      "requires": {
+        "monte-cristo": 30
+      },
+      "id": "honour-09",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/monte-cristo-timeline/geography.json",
+      "pointer": "/events/20",
+      "route": "#monte-cristo-timeline?event=mc-morrel-saved"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "MAT 18:28",
+      "prompt": "The forgiven servant becomes a creditor. Compare the two pleas for patience. What obligation does the king think remains after he has cancelled the debt?",
+      "camera": "Center verse 28 and compare the pleas in verses 26 and 29 before moving down to verse 33.",
+      "locator": "Douay-Rheims 1899, MAT 18:24–34",
+      "url": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L28470",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.MAT": 18
+      },
+      "id": "honour-10",
+      "route": "bible.html#MAT/18:28",
+      "display": "Matthew 18:28",
+      "line": 28470,
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L28470"
+    }
+  ],
+  "baseline": "542e91773fdba05ab39e1af51f006202962aa65e",
+  "spoilersHidden": false,
+  "targets": [
+    "iliad",
+    "iliad-genealogy",
+    "iliad-ledger",
+    "iliad-timeline",
+    "bible",
+    "moby-dick-timeline",
+    "moby-dick-ledger",
+    "monte-cristo-timeline"
+  ],
+  "order": [
+    "honour-01",
+    "honour-02",
+    "honour-03",
+    "honour-04",
+    "honour-05",
+    "honour-06",
+    "honour-07",
+    "honour-08",
+    "honour-09",
+    "honour-10"
+  ],
+  "navigation": "Use a fresh load for each stop. Save a return token before crossing to bible.html. Map camera instructions are reader prompts. Restore focus to the stop on return. Progress is optional and inclusive. Require every listed threshold when enabled and hide unreviewed steps with no threshold.",
+  "selfCheck": "import json, copy, hashlib\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\ndef read(p):return json.loads(Path(p).read_text())\ntour=read('research/tours-v2/honour.json')\npages={p.parent.name:p for p in Path('data').glob('*/geography.json')}\nbooks={b['code']:b['name'] for b in read('data/bible/canon.json')}\nlines=Path('data/bible/dra.txt').read_text().splitlines()\nassert len(pages)>=228 and len(books)==73 and len(lines)==35811\nassert hashlib.sha256(Path('data/bible/dra.txt').read_bytes()).hexdigest()=='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0'\ndef eligible(needs,progress,on):\n    return not on or bool(needs) and all(progress.get(k,0)>=v for k,v in needs.items())\ndef check(d):\n    ids=[s['id'] for s in d['steps']]\n    assert 8<=len(ids)<=14 and ids==d['order'] and len(set(ids))==len(ids),'sequence'\n    assert d['spoilersHidden'] is False,'default'\n    assert {s['chart'] for s in d['steps']}==set(['bible', 'diagram', 'genealogy', 'map', 'timeline']),'forms'\n    for s in d['steps']:\n        sheet,target,chart=s['sheet'],s['target'],s['chart']\n        assert s['prompt'].strip() and s['camera'].strip() and s['locator'].strip() and s['url'].startswith('https://'),'context'\n        assert s['evidence'] in ('primary','secondary','inferred','disputed'),'classification'\n        req=s['requires']\n        assert all(type(n)==int and n>0 for n in req.values()) and eligible(req,{},False) and not eligible(req,{},True),'gate'\n        if req:\n            assert eligible(req,req,True) and all(not eligible(req,{**req,k:n-1},True) for k,n in req.items()),'boundary'\n        if chart=='bible':\n            assert sheet=='bible' and 1<=s['line']<=len(lines) and lines[s['line']-1].startswith(target+' '),'verse'\n            code,cv=target.split()\n            assert books[code]+' '+cv==s['display'],'verse'\n            route='bible.html#'+code+'/'+cv\n            path='data/bible/dra.txt#L'+str(s['line'])\n        else:\n            assert sheet in pages,'sheet'\n            p=pages[sheet]\n            g=read(p)\n            assert g.get('chart','land') in (('land','stars','elevation') if chart=='map' else (chart,)),'chart'\n            route='#'+sheet\n            path=str(p)\n            if chart=='map':\n                assert not target and s['pointer']=='','map'\n            else:\n                t=chart=='timeline'\n                arr=g['events'] if t else g['dynamic']['presets']\n                match=[i for i,r in enumerate(arr) if r['id']==target]\n                assert len(match)==1 and s['pointer']==('/events/' if t else '/dynamic/presets/')+str(match[0]),'focus'\n                route+=('?event=' if t else '?preset=')+target\n        assert s['route']==route,'route'\n        assert s['source']=='https://github.com/spincyc/mythograph/blob/'+d['baseline']+'/'+path,'source'\ncheck(tour)\nb=next(i for i,s in enumerate(tour['steps']) if s['chart']=='bible')\nj=next(i for i,s in enumerate(tour['steps']) if s['chart'] in ('timeline','diagram','genealogy'))\ntests=[(b,'target','ACT 99:999','verse'),(j,'target','no-such-id','focus'),(j,'sheet','void','sheet'),(0,'route','#missing','route'),(1,'requires',{'book':0},'gate'),(1,'id',tour['steps'][0]['id'],'sequence'),(2,'camera','','context')]\nfor i,key,value,reason in tests:\n    x=copy.deepcopy(tour)\n    x['steps'][i][key]=value\n    try: check(x)\n    except AssertionError as e: assert str(e)==reason,(e,reason)\n    else: raise AssertionError('accepted '+reason)\nprint(tour['id'],len(tour['steps']),'destinations, 7 mutations rejected')\n"
+}

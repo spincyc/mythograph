@@ -1,0 +1,207 @@
+{
+  "id": "days",
+  "title": "One Day in Two Cities & Seven Monastic Days",
+  "summary": "Follow a watch through Dublin, listen for a second clock in London and test what the abbey’s bells can tell us about a death.",
+  "confidence": "Checked Butler, Joyce and Woolf against the linked Gutenberg HTML and the Psalm against the bundled text. Eco stops rely on the local sheets and Wave 15 abbey audit. No continuous copyrighted text was inspected for this tour. Reading units are books for Homer, episodes for Joyce, one complete novel for Woolf, chapters for Psalms and days for Eco, including the coda with day seven.",
+  "conclusion": "Conmee gives us a minute, Clarissa a delay, and the abbey two successive Nights. Return to the disk in Dublin. Keep both appearances in reading order even if you decide that the disk fell only once.",
+  "steps": [
+    {
+      "chart": "genealogy",
+      "sheet": "odyssey-genealogy",
+      "target": "odysseus-laertes-cone",
+      "prompt": "How many years of waiting can one short line hide? Telemachus has his mother’s word for the identity of the absent man. Carry that gap into Stephen’s morning.",
+      "camera": "Fit Penelope, Odysseus and Telemachus. Isolate the father–son connection.",
+      "locator": "Butler, Odyssey I, Telemachus answers the visitor about his father, PG 1727 HTML lines 902–913",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727-images.html#chap01",
+      "evidence": "primary",
+      "requires": {
+        "odyssey": 1
+      },
+      "id": "days-01",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/odyssey-genealogy/geography.json",
+      "pointer": "/dynamic/presets/0",
+      "route": "#odyssey-genealogy?preset=odysseus-laertes-cone"
+    },
+    {
+      "chart": "map",
+      "sheet": "ulysses",
+      "target": "",
+      "prompt": "Listen to Mulligan turn shaving into a ceremony. If all you heard were the Latin and the summons up the stairs, how closely could you date this morning?",
+      "camera": "Start at Martello Tower on the coast. Keep the distance to central Dublin visible.",
+      "locator": "Joyce, Ulysses 1, opening stairhead scene, PG 4300 HTML lines 375–391",
+      "url": "https://www.gutenberg.org/cache/epub/4300/pg4300-images.html#chap01",
+      "evidence": "primary",
+      "requires": {
+        "ulysses": 1
+      },
+      "id": "days-02",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/ulysses/geography.json",
+      "pointer": "",
+      "route": "#ulysses"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "ulysses-timeline",
+      "target": "ul-ep10-sync",
+      "prompt": "Conmee checks the time. Which action earns the mark at five to three? Follow his thought about the Dignam boy until his attention shifts.",
+      "camera": "Center Conmee’s watch mark, keeping the following sequence of small intervals visible.",
+      "locator": "Ulysses 10, section 1, first paragraph, PG 4300 HTML lines 15858–15863",
+      "url": "https://www.gutenberg.org/cache/epub/4300/pg4300-images.html#chap10",
+      "evidence": "primary",
+      "requires": {
+        "ulysses": 10
+      },
+      "id": "days-03",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/ulysses-timeline/geography.json",
+      "pointer": "/events/16",
+      "route": "#ulysses-timeline?event=ul-ep10-sync"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "ulysses-matrix",
+      "target": "wandering-rocks-hub",
+      "prompt": "Miss Dunne’s scene flashes a six. Rochford demonstrates a six and then a four. Try reading the two sixes as one action. How many minutes can the repeated image actually prove?",
+      "camera": "Open the nineteen vignettes and compare the seventh and ninth without advancing the dial.",
+      "locator": "Ulysses 10, sections 7 and 9, PG 4300 HTML lines 16695, 16931–16932 and 16962. The shared action is a proposed join.",
+      "url": "https://www.gutenberg.org/cache/epub/4300/pg4300-images.html#chap10",
+      "evidence": "inferred",
+      "requires": {
+        "ulysses": 10
+      },
+      "id": "days-04",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/ulysses-matrix/geography.json",
+      "pointer": "/dynamic/presets/1",
+      "route": "#ulysses-matrix?preset=wandering-rocks-hub"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "mrs-dalloway-mandala",
+      "target": "exact-noon-double",
+      "prompt": "What exactly coincides at noon? Find the dress on the bed and the couple walking down Harley Street. Does the stroke also time the doctor’s later decision?",
+      "camera": "Hold the noon chord and compare Clarissa with the Warren Smiths. Leave the consultation open.",
+      "locator": "Woolf, Mrs. Dalloway, PG 71865 p. 142, HTML lines 4378–4389",
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_142",
+      "evidence": "primary",
+      "requires": {
+        "mrs-dalloway": 1
+      },
+      "id": "days-05",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/mrs-dalloway-mandala/geography.json",
+      "pointer": "/dynamic/presets/1",
+      "route": "#mrs-dalloway-mandala?preset=exact-noon-double"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "mrs-dalloway-timeline",
+      "target": "mdal-1530-window",
+      "prompt": "Watch Clarissa’s neighbor move away. Wait for the second clock. Which survives if you cover the hour on the dial, the two-minute delay or the label 15:32?",
+      "camera": "Keep the window event centered. Trace the half hour and the anonymous second clock as two listening positions.",
+      "locator": "Mrs. Dalloway, PG 71865 pp. 192–194, HTML lines 5845–5879. The lag is explicit and the displayed hour inferred.",
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_192",
+      "evidence": "inferred",
+      "requires": {
+        "mrs-dalloway": 1
+      },
+      "id": "days-06",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/mrs-dalloway-timeline/geography.json",
+      "pointer": "/events/18",
+      "route": "#mrs-dalloway-timeline?event=mdal-1530-window"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "PSA 118:164",
+      "prompt": "Read the number as a frequency. What else would you need before you could turn these acts of praise into a schedule of named offices?",
+      "camera": "Select verse 164 in the Douay numbering. Keep the daily repetition in view.",
+      "locator": "Douay-Rheims 1899, PSA 118:164",
+      "url": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L16229",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.PSA": 118
+      },
+      "id": "days-07",
+      "route": "bible.html#PSA/118:164",
+      "display": "Psalms 118:164",
+      "line": 16229,
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L16229"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "name-of-the-rose-timeline",
+      "target": "nr-d2-matins",
+      "prompt": "Venantius is found in the vat. Write down the chapter heading, the office being sung when the alarm comes and the unknown time of death separately. Which of those does the dial encode?",
+      "camera": "Select the second-day discovery. Read Matins as a chapter address and compare the reported shift to Lauds.",
+      "locator": "Eco, The Name of the Rose, Second Day, Matins, choir and alarm. Local event nr-d2-matins and Wave 15 abbey audit, discovery discussion.",
+      "url": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/name-of-the-rose-timeline/geography.json",
+      "evidence": "secondary",
+      "requires": {
+        "name-of-the-rose": 2
+      },
+      "id": "days-08",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/name-of-the-rose-timeline/geography.json",
+      "pointer": "/events/11",
+      "route": "#name-of-the-rose-timeline?event=nr-d2-matins"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "name-of-the-rose-testimony",
+      "target": "confrontation-finis-africae",
+      "prompt": "William has heard a prophetic sequence in the deaths. When he confronts Jorge, which parts of his explanation still depend on events he never saw?",
+      "camera": "Focus the first Night confrontation in Finis Africae and trace the trumpet hypothesis back through the disclosures.",
+      "locator": "The Name of the Rose, Seventh Day, first Night, exchange with Jorge. Local testimony preset, act-11.",
+      "url": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/name-of-the-rose-testimony/geography.json",
+      "evidence": "secondary",
+      "requires": {
+        "name-of-the-rose": 7
+      },
+      "id": "days-09",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/name-of-the-rose-testimony/geography.json",
+      "pointer": "/dynamic/presets/4",
+      "route": "#name-of-the-rose-testimony?preset=confrontation-finis-africae"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "name-of-the-rose-timeline",
+      "target": "nr-d7-night2",
+      "prompt": "Two headings say Night. Follow the fire from one heading to the next and then to the Last Page. Where would a clock face mislead a reader about the duration?",
+      "camera": "Pair both Night entries and retain the Last Page at the edge as a retrospective frame.",
+      "locator": "The Name of the Rose, Seventh Day, second Night and Last Page. Local events nr-d7-night1, nr-d7-night2 and nr-last-page.",
+      "url": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/name-of-the-rose-timeline/geography.json",
+      "evidence": "secondary",
+      "requires": {
+        "name-of-the-rose": 7
+      },
+      "id": "days-10",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/name-of-the-rose-timeline/geography.json",
+      "pointer": "/events/38",
+      "route": "#name-of-the-rose-timeline?event=nr-d7-night2"
+    }
+  ],
+  "baseline": "542e91773fdba05ab39e1af51f006202962aa65e",
+  "spoilersHidden": false,
+  "targets": [
+    "odyssey-genealogy",
+    "ulysses",
+    "ulysses-timeline",
+    "ulysses-matrix",
+    "mrs-dalloway-mandala",
+    "mrs-dalloway-timeline",
+    "bible",
+    "name-of-the-rose-timeline",
+    "name-of-the-rose-testimony"
+  ],
+  "order": [
+    "days-01",
+    "days-02",
+    "days-03",
+    "days-04",
+    "days-05",
+    "days-06",
+    "days-07",
+    "days-08",
+    "days-09",
+    "days-10"
+  ],
+  "navigation": "Use a fresh load for each stop. Save a return token before crossing to bible.html. Map camera instructions are reader prompts. Restore focus to the stop on return. Progress is optional and inclusive. Require every listed threshold when enabled and hide unreviewed steps with no threshold.",
+  "selfCheck": "import json, copy, hashlib\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\ndef read(p):return json.loads(Path(p).read_text())\ntour=read('research/tours-v2/days.json')\npages={p.parent.name:p for p in Path('data').glob('*/geography.json')}\nbooks={b['code']:b['name'] for b in read('data/bible/canon.json')}\nlines=Path('data/bible/dra.txt').read_text().splitlines()\nassert len(pages)>=228 and len(books)==73 and len(lines)==35811\nassert hashlib.sha256(Path('data/bible/dra.txt').read_bytes()).hexdigest()=='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0'\ndef eligible(needs,progress,on):\n    return not on or bool(needs) and all(progress.get(k,0)>=v for k,v in needs.items())\ndef check(d):\n    ids=[s['id'] for s in d['steps']]\n    assert 8<=len(ids)<=14 and ids==d['order'] and len(set(ids))==len(ids),'sequence'\n    assert d['spoilersHidden'] is False,'default'\n    assert {s['chart'] for s in d['steps']}==set(['bible', 'diagram', 'genealogy', 'map', 'timeline']),'forms'\n    for s in d['steps']:\n        sheet,target,chart=s['sheet'],s['target'],s['chart']\n        assert s['prompt'].strip() and s['camera'].strip() and s['locator'].strip() and s['url'].startswith('https://'),'context'\n        assert s['evidence'] in ('primary','secondary','inferred','disputed'),'classification'\n        req=s['requires']\n        assert all(type(n)==int and n>0 for n in req.values()) and eligible(req,{},False) and not eligible(req,{},True),'gate'\n        if req:\n            assert eligible(req,req,True) and all(not eligible(req,{**req,k:n-1},True) for k,n in req.items()),'boundary'\n        if chart=='bible':\n            assert sheet=='bible' and 1<=s['line']<=len(lines) and lines[s['line']-1].startswith(target+' '),'verse'\n            code,cv=target.split()\n            assert books[code]+' '+cv==s['display'],'verse'\n            route='bible.html#'+code+'/'+cv\n            path='data/bible/dra.txt#L'+str(s['line'])\n        else:\n            assert sheet in pages,'sheet'\n            p=pages[sheet]\n            g=read(p)\n            assert g.get('chart','land') in (('land','stars','elevation') if chart=='map' else (chart,)),'chart'\n            route='#'+sheet\n            path=str(p)\n            if chart=='map':\n                assert not target and s['pointer']=='','map'\n            else:\n                t=chart=='timeline'\n                arr=g['events'] if t else g['dynamic']['presets']\n                match=[i for i,r in enumerate(arr) if r['id']==target]\n                assert len(match)==1 and s['pointer']==('/events/' if t else '/dynamic/presets/')+str(match[0]),'focus'\n                route+=('?event=' if t else '?preset=')+target\n        assert s['route']==route,'route'\n        assert s['source']=='https://github.com/spincyc/mythograph/blob/'+d['baseline']+'/'+path,'source'\ncheck(tour)\nb=next(i for i,s in enumerate(tour['steps']) if s['chart']=='bible')\nj=next(i for i,s in enumerate(tour['steps']) if s['chart'] in ('timeline','diagram','genealogy'))\ntests=[(b,'target','ACT 99:999','verse'),(j,'target','no-such-id','focus'),(j,'sheet','void','sheet'),(0,'route','#missing','route'),(1,'requires',{'book':0},'gate'),(1,'id',tour['steps'][0]['id'],'sequence'),(2,'camera','','context')]\nfor i,key,value,reason in tests:\n    x=copy.deepcopy(tour)\n    x['steps'][i][key]=value\n    try: check(x)\n    except AssertionError as e: assert str(e)==reason,(e,reason)\n    else: raise AssertionError('accepted '+reason)\nprint(tour['id'],len(tour['steps']),'destinations, 7 mutations rejected')\n"
+}

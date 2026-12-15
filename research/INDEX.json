@@ -5086,6 +5086,91 @@
       ],
       "confidence": "Primary for the Douay-Rheims narrative. Stage divisions, track identities and inherited map pins are editorial. Regional pins imply no survey accuracy.",
       "summary": "Audit 165 live tracks and 1,585 stops. Eight episode routes add 124 stops keyed to 113 route verses. The reader can follow a household, a mantle or a choir through changes of company."
+    },
+    {
+      "path": "research/tours-v2/enclosure.json",
+      "brief": "research/tours-v2/enclosure.md",
+      "track": "tours-v2",
+      "wave": 23,
+      "status": "review-ready",
+      "baseline": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "title": "Architecture of Enclosure",
+      "targets": [
+        "bible",
+        "odyssey-timeline",
+        "dracula",
+        "dracula-testimony",
+        "monte-cristo-timeline",
+        "monte-cristo",
+        "odyssey-genealogy",
+        "odyssey-matrix"
+      ],
+      "confidence": "Checked the bundled Douay-Rheims and the complete plain-text files for Gutenberg 1727 (Butler, 2 November 2026), 345 (24 September 2025) and 1184 (25 October 2026). Line numbers count from the first file line. Comparisons and camera directions are editorial. The maps supply relative context, with no claim to surveyed interiors.",
+      "summary": "Follow a door from the outside of Noah’s ark to the gates of the New Jerusalem. A cave, two prisons and a marriage chamber change what it means to be admitted."
+    },
+    {
+      "path": "research/tours-v2/days.json",
+      "brief": "research/tours-v2/days.md",
+      "track": "tours-v2",
+      "wave": 23,
+      "status": "review-ready",
+      "baseline": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "title": "One Day in Two Cities & Seven Monastic Days",
+      "targets": [
+        "odyssey-genealogy",
+        "ulysses",
+        "ulysses-timeline",
+        "ulysses-matrix",
+        "mrs-dalloway-mandala",
+        "mrs-dalloway-timeline",
+        "bible",
+        "name-of-the-rose-timeline",
+        "name-of-the-rose-testimony"
+      ],
+      "confidence": "Checked Butler, Joyce and Woolf against the linked Gutenberg HTML and the Psalm against the bundled text. Eco stops rely on the local sheets and Wave 15 abbey audit. No continuous copyrighted text was inspected for this tour. Reading units are books for Homer, episodes for Joyce, one complete novel for Woolf, chapters for Psalms and days for Eco, including the coda with day seven.",
+      "summary": "Follow a watch through Dublin, listen for a second clock in London and test what the abbey’s bells can tell us about a death."
+    },
+    {
+      "path": "research/tours-v2/loops.json",
+      "brief": "research/tours-v2/loops.md",
+      "track": "tours-v2",
+      "wave": 23,
+      "status": "review-ready",
+      "baseline": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "title": "Broken Bloodlines, Impostors & Loops",
+      "targets": [
+        "bible",
+        "odyssey-timeline",
+        "odyssey-matrix",
+        "monte-cristo",
+        "monte-cristo-genealogy",
+        "monte-cristo-board",
+        "dark-genealogy",
+        "dark-timeline"
+      ],
+      "confidence": "Genesis is checked in the bundled Douay-Rheims. Homer and Dumas are checked against the cited Gutenberg plain-text lines. Dark uses episode recaps and live atlas records only. No video, scripts or timestamps were verified. Progress counts Genesis chapters, Odyssey books, Dumas chapters and Dark episodes in broadcast order.",
+      "summary": "Test a pair of borrowed hands, a scar, an orchard and a Paris address before following two mothers around a circle in Winden."
+    },
+    {
+      "path": "research/tours-v2/honour.json",
+      "brief": "research/tours-v2/honour.md",
+      "track": "tours-v2",
+      "wave": 23,
+      "status": "review-ready",
+      "baseline": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "title": "Economics of Honour, Spoils & Debt",
+      "targets": [
+        "iliad",
+        "iliad-genealogy",
+        "iliad-ledger",
+        "iliad-timeline",
+        "bible",
+        "moby-dick-timeline",
+        "moby-dick-ledger",
+        "monte-cristo-timeline"
+      ],
+      "confidence": "Passages checked in the public-domain Gutenberg text files and the bundled 1899 Douay-Rheims. Line numbers count from the file header. The comparisons and framing are editorial. No common exchange rate is assumed.",
+      "summary": "Begin beside Achilles’ tent, where Briseis has no say in her departure. Follow a gift between families, a division of spoils and a reward that changes hands only in speech. End with a receipted bill and a parable of forgiveness."
     }
   ],
   "batches": [
@@ -5675,6 +5760,18 @@
         "research/bible-v2/bible-genealogies.json",
         "research/bible-v2/psalms-apocalypse.json",
         "research/bible-v2/bible-new-travels.json"
+      ]
+    },
+    {
+      "wave": 23,
+      "baseline": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "title": "Tour enclosure, daily time, disputed descent and debt",
+      "findings": "Four guided readings connect 30 atlas stops with ten Douay-Rheims verses. All 40 destinations opened in a local Chromium build. The day tour distinguishes an office from a clock time. The other tours ask who controls an entrance, a family claim or a transfer of property.",
+      "paths": [
+        "research/tours-v2/enclosure.json",
+        "research/tours-v2/days.json",
+        "research/tours-v2/loops.json",
+        "research/tours-v2/honour.json"
       ]
     }
   ]

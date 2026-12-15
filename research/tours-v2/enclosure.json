@@ -1,0 +1,208 @@
+{
+  "id": "enclosure",
+  "title": "Architecture of Enclosure",
+  "summary": "Follow a door from the outside of Noah’s ark to the gates of the New Jerusalem. A cave, two prisons and a marriage chamber change what it means to be admitted.",
+  "confidence": "Checked the bundled Douay-Rheims and the complete plain-text files for Gutenberg 1727 (Butler, 2 November 2026), 345 (24 September 2025) and 1184 (25 October 2026). Line numbers count from the first file line. Comparisons and camera directions are editorial. The maps supply relative context, with no claim to surveyed interiors.",
+  "conclusion": "Return to the hand outside the ark. For each threshold name who controls it, who benefits and what can cross without a body. A letter can imply escape, a bed can establish identity, and a city can leave every gate open while still naming conditions for entry.",
+  "steps": [
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "GEN 7:16",
+      "prompt": "Imagine the ark from the shore. Who makes the last movement that seals it, and on which side of the door does the verse place that action?",
+      "camera": "Hold the final clause in view after the animals have entered.",
+      "locator": "Douay-Rheims 1899, GEN 7:16",
+      "url": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L176",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.GEN": 7
+      },
+      "id": "enclosure-01",
+      "route": "bible.html#GEN/7:16",
+      "display": "Genesis 7:16",
+      "line": 176,
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L176"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "odyssey-timeline",
+      "target": "od-polyphemus",
+      "prompt": "Move into the cave with Odysseus. When the Cyclops removes the stone, why does leaving still depend on getting the sheep through the doorway?",
+      "camera": "Select the Polyphemus episode in the wanderings. Keep the return to the ship within the narrated memory.",
+      "locator": "Butler, Odyssey IX, PG 1727 L3989–4000, 4156–4201",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "evidence": "primary",
+      "requires": {
+        "odyssey": 9
+      },
+      "id": "enclosure-02",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/odyssey-timeline/geography.json",
+      "pointer": "/events/6",
+      "route": "#odyssey-timeline?event=od-polyphemus"
+    },
+    {
+      "chart": "map",
+      "sheet": "dracula",
+      "target": "",
+      "prompt": "Follow Harker from the pass to the castle. His southern window seems to open onto a whole landscape. Which part of that view makes the window a useless exit?",
+      "camera": "Frame Borgo Pass with Castle Dracula. Read the precipice in the journal without assigning it a measured height on the map.",
+      "locator": "Stoker, Dracula II, Harker, 8 May, PG 345 L1101–1119",
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+      "evidence": "primary",
+      "requires": {
+        "dracula": 2
+      },
+      "id": "enclosure-03",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/dracula/geography.json",
+      "pointer": "",
+      "route": "#dracula"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "dracula-testimony",
+      "target": "dr-gaps-and-coercion",
+      "prompt": "Stay inside the castle while Harker writes himself out of it. Which of the three letters would put him in Bistritz, and who sets the date?",
+      "camera": "Trace the coerced letter group from the May entry to the June dates. Leave the later wire aside.",
+      "locator": "Stoker, Dracula IV, Harker, 19 May, PG 345 L1656–1681",
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+      "evidence": "primary",
+      "requires": {
+        "dracula": 4
+      },
+      "id": "enclosure-04",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/dracula-testimony/geography.json",
+      "pointer": "/dynamic/presets/1",
+      "route": "#dracula-testimony?preset=dr-gaps-and-coercion"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "monte-cristo-timeline",
+      "target": "mc-faria-tunnel",
+      "prompt": "Trade the window for a tunnel. Faria reaches another dungeon. What becomes possible for both prisoners once the two cells communicate?",
+      "camera": "Center the meeting on the prison track. Stop before the later escape and leave the year approximate.",
+      "locator": "Dumas, The Count of Monte Cristo, chapters 15–16, PG 1184 L6701–6747, 6989–7004",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "evidence": "primary",
+      "requires": {
+        "monte-cristo": 16
+      },
+      "id": "enclosure-05",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/monte-cristo-timeline/geography.json",
+      "pointer": "/events/13",
+      "route": "#monte-cristo-timeline?event=mc-faria-tunnel"
+    },
+    {
+      "chart": "map",
+      "sheet": "monte-cristo",
+      "target": "",
+      "prompt": "Trace the passage from the Château d’If to Tiboulen. Why must Dantès first get inside something smaller than his cell to pass the prison walls?",
+      "camera": "Keep the fortress and the Isle of Tiboulen together. Distinguish the plunge into the sea from the later landfall.",
+      "locator": "Dumas, The Count of Monte Cristo, chapters 20–21, PG 1184 L9312–9324, 9473–9501, 9573–9592",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "evidence": "primary",
+      "requires": {
+        "monte-cristo": 21
+      },
+      "id": "enclosure-06",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/monte-cristo/geography.json",
+      "pointer": "",
+      "route": "#monte-cristo"
+    },
+    {
+      "chart": "genealogy",
+      "sheet": "odyssey-genealogy",
+      "target": "odysseus-laertes-cone",
+      "prompt": "At Ithaca, follow the family from Telemachus to each parent. Why can the son call this stranger father while his mother still sits across the room?",
+      "camera": "Isolate Odysseus, Penelope and Telemachus in the descent view. Treat the family ties as the reader’s knowledge.",
+      "locator": "Butler, Odyssey XXIII, PG 1727 L10127–10158",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "evidence": "primary",
+      "requires": {
+        "odyssey": 23
+      },
+      "id": "enclosure-07",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/odyssey-genealogy/geography.json",
+      "pointer": "/dynamic/presets/0",
+      "route": "#odyssey-genealogy?preset=odysseus-laertes-cone"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "odyssey-matrix",
+      "target": "penelope-counter-test",
+      "prompt": "Rebuild the room in the order Odysseus describes it. What would have to happen to the olive tree for the bed to pass through the doors? Who else has seen it?",
+      "camera": "Read the order, construction account and embrace in sequence. Pause on the door-keeping maid in Penelope’s reply.",
+      "locator": "Butler, Odyssey XXIII, PG 1727 L10205–10251",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "evidence": "primary",
+      "requires": {
+        "odyssey": 23
+      },
+      "id": "enclosure-08",
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/odyssey-matrix/geography.json",
+      "pointer": "/dynamic/presets/2",
+      "route": "#odyssey-matrix?preset=penelope-counter-test"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "REV 21:25",
+      "prompt": "Leave the guarded bedroom for a city without night. How does the absence of darkness change the daily work of shutting a gate?",
+      "camera": "Set the gate clause beside its explanation at the end of the verse.",
+      "locator": "Douay-Rheims 1899, REV 21:25",
+      "url": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L35788",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.REV": 21
+      },
+      "id": "enclosure-09",
+      "route": "bible.html#REV/21:25",
+      "display": "Apocalypse 21:25",
+      "line": 35788,
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L35788"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "REV 21:27",
+      "prompt": "Now read the entry condition. What function of the closed door has passed to the book of life? Compare this last threshold with the ark.",
+      "camera": "Keep verse 25 nearby and finish on the final reference to the book.",
+      "locator": "Douay-Rheims 1899, REV 21:27",
+      "url": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L35790",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.REV": 21
+      },
+      "id": "enclosure-10",
+      "route": "bible.html#REV/21:27",
+      "display": "Apocalypse 21:27",
+      "line": 35790,
+      "source": "https://github.com/spincyc/mythograph/blob/542e91773fdba05ab39e1af51f006202962aa65e/data/bible/dra.txt#L35790"
+    }
+  ],
+  "baseline": "542e91773fdba05ab39e1af51f006202962aa65e",
+  "spoilersHidden": false,
+  "targets": [
+    "bible",
+    "odyssey-timeline",
+    "dracula",
+    "dracula-testimony",
+    "monte-cristo-timeline",
+    "monte-cristo",
+    "odyssey-genealogy",
+    "odyssey-matrix"
+  ],
+  "order": [
+    "enclosure-01",
+    "enclosure-02",
+    "enclosure-03",
+    "enclosure-04",
+    "enclosure-05",
+    "enclosure-06",
+    "enclosure-07",
+    "enclosure-08",
+    "enclosure-09",
+    "enclosure-10"
+  ],
+  "navigation": "Use a fresh load for each stop. Save a return token before crossing to bible.html. Map camera instructions are reader prompts. Restore focus to the stop on return. Progress is optional and inclusive. Require every listed threshold when enabled and hide unreviewed steps with no threshold.",
+  "selfCheck": "import json, copy, hashlib\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\ndef read(p):return json.loads(Path(p).read_text())\ntour=read('research/tours-v2/enclosure.json')\npages={p.parent.name:p for p in Path('data').glob('*/geography.json')}\nbooks={b['code']:b['name'] for b in read('data/bible/canon.json')}\nlines=Path('data/bible/dra.txt').read_text().splitlines()\nassert len(pages)>=228 and len(books)==73 and len(lines)==35811\nassert hashlib.sha256(Path('data/bible/dra.txt').read_bytes()).hexdigest()=='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0'\ndef eligible(needs,progress,on):\n    return not on or bool(needs) and all(progress.get(k,0)>=v for k,v in needs.items())\ndef check(d):\n    ids=[s['id'] for s in d['steps']]\n    assert 8<=len(ids)<=14 and ids==d['order'] and len(set(ids))==len(ids),'sequence'\n    assert d['spoilersHidden'] is False,'default'\n    assert {s['chart'] for s in d['steps']}==set(['bible', 'diagram', 'genealogy', 'map', 'timeline']),'forms'\n    for s in d['steps']:\n        sheet,target,chart=s['sheet'],s['target'],s['chart']\n        assert s['prompt'].strip() and s['camera'].strip() and s['locator'].strip() and s['url'].startswith('https://'),'context'\n        assert s['evidence'] in ('primary','secondary','inferred','disputed'),'classification'\n        req=s['requires']\n        assert all(type(n)==int and n>0 for n in req.values()) and eligible(req,{},False) and not eligible(req,{},True),'gate'\n        if req:\n            assert eligible(req,req,True) and all(not eligible(req,{**req,k:n-1},True) for k,n in req.items()),'boundary'\n        if chart=='bible':\n            assert sheet=='bible' and 1<=s['line']<=len(lines) and lines[s['line']-1].startswith(target+' '),'verse'\n            code,cv=target.split()\n            assert books[code]+' '+cv==s['display'],'verse'\n            route='bible.html#'+code+'/'+cv\n            path='data/bible/dra.txt#L'+str(s['line'])\n        else:\n            assert sheet in pages,'sheet'\n            p=pages[sheet]\n            g=read(p)\n            assert g.get('chart','land') in (('land','stars','elevation') if chart=='map' else (chart,)),'chart'\n            route='#'+sheet\n            path=str(p)\n            if chart=='map':\n                assert not target and s['pointer']=='','map'\n            else:\n                t=chart=='timeline'\n                arr=g['events'] if t else g['dynamic']['presets']\n                match=[i for i,r in enumerate(arr) if r['id']==target]\n                assert len(match)==1 and s['pointer']==('/events/' if t else '/dynamic/presets/')+str(match[0]),'focus'\n                route+=('?event=' if t else '?preset=')+target\n        assert s['route']==route,'route'\n        assert s['source']=='https://github.com/spincyc/mythograph/blob/'+d['baseline']+'/'+path,'source'\ncheck(tour)\nb=next(i for i,s in enumerate(tour['steps']) if s['chart']=='bible')\nj=next(i for i,s in enumerate(tour['steps']) if s['chart'] in ('timeline','diagram','genealogy'))\ntests=[(b,'target','ACT 99:999','verse'),(j,'target','no-such-id','focus'),(j,'sheet','void','sheet'),(0,'route','#missing','route'),(1,'requires',{'book':0},'gate'),(1,'id',tour['steps'][0]['id'],'sequence'),(2,'camera','','context')]\nfor i,key,value,reason in tests:\n    x=copy.deepcopy(tour)\n    x['steps'][i][key]=value\n    try: check(x)\n    except AssertionError as e: assert str(e)==reason,(e,reason)\n    else: raise AssertionError('accepted '+reason)\nprint(tour['id'],len(tour['steps']),'destinations, 7 mutations rejected')\n"
+}
