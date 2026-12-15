@@ -3076,7 +3076,7 @@ const AtlasGenealogy = ((base) => {
     const isVerticalEdge = (e) => {
       if (e.certainty === "false-belief") return false;
       if (VERTICAL_EDGE_KINDS.has(e.kind)) return true;
-      if (e.kind === "composite" || e.kind === "kin") {
+      if (e.kind === "composite") {
         const a = rawById.get(e.from), b = rawById.get(e.to);
         const isMutual = mutualPairs.has(`${e.to}->${e.from}`);
         if (a && b && !isMutual && b.at[1] - a.at[1] > 24) return true;
@@ -4042,10 +4042,14 @@ const AtlasGenealogy = ((base) => {
         if (resolved && resolved.form) {
           const f = resolved.form;
           const r = n._rect;
-          if (f.kind === "title" || f.kind === "alias") {
+          if (f.name === n.name) {
+            const alternate = n.forms?.find((form) => form.name && form.name !== n.name);
+            r.displayName = n.name;
+            if (alternate) r.sub = `${alternate.name} · ${alternate.kind || "name"}`;
+          } else if (f.kind === "title" || f.kind === "alias") {
             r.displayName = n.name;
             r.sub = `${f.name} · ${f.kind}`;
-          } else if (f.name !== n.name) {
+          } else {
             r.displayName = f.name;
             r.sub = `${n.name} · ${f.kind}`;
           }
