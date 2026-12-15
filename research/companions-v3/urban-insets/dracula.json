@@ -1,0 +1,1650 @@
+{
+  "id": "dracula",
+  "title": "Dracula · The carters’ London and Mina’s Whitby",
+  "targets": [
+    "dracula"
+  ],
+  "baseline": "ba105d67466b6f605f2ff619cf3a0bdef863b3f1",
+  "summary": "Split the live Mile End and Bermondsey marker, reconcile the fifty boxes and trace Mina’s crossing from West Cliff to St Mary’s. Keep Walworth available as a competing label.",
+  "confidence": "Complete English Gutenberg narrative. Modern gazetteers, heritage records and an 1891 street index supply reference points. The requested 1893 setting is an editorial map date. No georeferenced fictional doorways or period cadastral reconstruction.",
+  "sources": {
+    "pg": {
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+      "sha256": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28",
+      "type": "primary",
+      "label": "Stoker, Dracula, Grosset & Dunlap, PG 345, revision 24 September 2025",
+      "lineCount": 15853
+    },
+    "gb": {
+      "url": "https://download.geonames.org/export/dump/GB.zip",
+      "sha256": "177ed0d6ec4b163226d8fd48a1f6027d62dd1fdc077a7206dd92fde07a6640b1",
+      "type": "secondary",
+      "label": "GeoNames CC BY 4.0, hash of extracted GB.txt, modern WGS84, fields 1, 2, 5, 6 and 8"
+    },
+    "map": {
+      "url": "https://www.oldmapsonline.org/en/webs/bcd8d8b7-8118-4c03-8133-f05bc4d6a7d7",
+      "type": "secondary",
+      "label": "Catalogue, OS 25 inch London LXXVII, 1893–94, published 1897, Bermondsey, London and Stepney. Sheet metadata only. No geometry digitized."
+    },
+    "walk": {
+      "url": "https://www.bramstokerestate.com/guides/london-printable-walk.pdf#page=5",
+      "type": "secondary",
+      "label": "Bram Stoker Estate London guide, pp. 5–6, stops 5–8. No. 138 proposed. No. 347 outside real numbering."
+    },
+    "essay": {
+      "url": "https://www.literarylondon.org/the-literary-london-journal/archive-of-the-literary-london-journal/issue-2-1/london-in-dracula-dracula-in-london/",
+      "type": "secondary",
+      "label": "Literary London Society, London in Dracula, discussion of the 21 boxes, Chicksand Street, Jamaica Lane and Junior Athenaeum hypothesis."
+    },
+    "c": {
+      "url": "https://census1891.com/streets-c.php",
+      "type": "secondary",
+      "label": "The Streets of London 1891 · Chicksand Street, Christ Church, Whitechapel"
+    },
+    "j": {
+      "url": "https://census1891.com/streets-j.php",
+      "type": "secondary",
+      "label": "The Streets of London 1891 · Jamaica Road, St James, Bermondsey. No Jamaica Lane in the consulted list."
+    },
+    "p": {
+      "url": "https://census1891.com/streets-p.php",
+      "type": "secondary",
+      "label": "The Streets of London 1891 · Piccadilly, St James, Westminster"
+    },
+    "w": {
+      "url": "https://census1891.com/streets-w.php",
+      "type": "secondary",
+      "label": "The Streets of London 1891 · Walworth Road, Newington"
+    }
+  },
+  "scope": "Use primary for literary wording and secondary for external records. Controls and radii are editorial matches in metres, not measurement errors. A listed building is a registration point. No doorway, seat, warehouse, bridge alignment or parcel boundary inferred. All lines one-based inclusive with headers and blanks. SHA-256 over raw input bytes, excerpts as UTF-8 with LF between lines and no trailing LF.",
+  "scenes": {
+    "deed": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "II",
+      "lines": [
+        967,
+        985
+      ],
+      "sha256": "1e0c53f3b0849c28c94c2a206427592fb0bf0dbb55f5d153c32eaef817c6ab76",
+      "note": "Carfax stands off a by-road at Purfleet, a walled holding of about twenty acres."
+    },
+    "arrival": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "VI",
+      "lines": [
+        2541,
+        2547
+      ],
+      "sha256": "64f32bed3fbc15a328e48436136a103474fdd493927d9cbeb844e6709fc8c884",
+      "note": "Station to the Crescent by carriage. Mina describes the Esk."
+    },
+    "view": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "VI",
+      "lines": [
+        2551,
+        2563
+      ],
+      "sha256": "e22a2753ea58415ddea8843ff48dce8b5c66a74cf53b2e2adec07cb1abea1f4f",
+      "note": "Abbey above town with parish church and graveyard between."
+    },
+    "lights": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "VI",
+      "lines": [
+        2571,
+        2576
+      ],
+      "sha256": "f6da954f0b093e56bd4936ddd7123c65f0c2fd7e344977f67f2aa3381d7ec88c",
+      "note": "Two piers with lights frame the harbour entrance."
+    },
+    "landfall": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "VII",
+      "lines": [
+        3194,
+        3205
+      ],
+      "sha256": "f7fdc2f01d0b045e2bd31da4711e8deed57092795484bbbf936bc2aa57e5ebbd",
+      "note": "The schooner grounds below East Cliff at Tate Hill Pier."
+    },
+    "sight": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "VIII",
+      "lines": [
+        3664,
+        3679
+      ],
+      "sha256": "04c583f0226ea8ed7946ee7d367a2a7da4c8e1cb235d5949c2b50f13c0de0d70",
+      "note": "One o’clock. From the Crescent by North Terrace to West Cliff. Mina spots Lucy across the harbour."
+    },
+    "cross": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "VIII",
+      "lines": [
+        3682,
+        3689
+      ],
+      "sha256": "96aed1b84db6584233d64cdf1846ccac98b303059ec29b8551bfecb066226791",
+      "note": "Down to the pier, along the fish market, across the bridge and up the steps."
+    },
+    "order": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "VIII",
+      "lines": [
+        3904,
+        3922
+      ],
+      "sha256": "d46f74c7d3f4fb27ff1716ac5b30f966400b793f75af4e6624869de4c11cbe9d",
+      "note": "Billington directs fifty cases via King’s Cross goods station to the chapel near Purfleet."
+    },
+    "receipt": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "VIII",
+      "lines": [
+        3943,
+        3955
+      ],
+      "sha256": "237aca700bf8d0776ca710edbff53a36349cfa7e6d692d03440cbe0d8fccf12d",
+      "note": "Carrier confirms delivery in accordance with instructions."
+    },
+    "berkeley": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XI",
+      "lines": [
+        5392,
+        5395
+      ],
+      "sha256": "8c124e52453f738a85d37f387e381ec5d3e9b7eef42b74212746890ff6b66996",
+      "note": "Van Helsing at the Berkeley."
+    },
+    "wrong": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XI",
+      "lines": [
+        5757,
+        5761
+      ],
+      "sha256": "3cd8911158de8f610ce7e4bf2615d81eae14425ef6519271533eb8f9947afece",
+      "note": "A telegram goes to Carfax in Sussex in error."
+    },
+    "workers": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XII",
+      "lines": [
+        6365,
+        6369
+      ],
+      "sha256": "9c9fdd7cf75bde93e3a2dc3b044fcff1ed2c1b40ffee35917361d019168eb4c1",
+      "note": "Jack Smollet in Great Walworth, Thomas Snelling in Bethnal Green."
+    },
+    "row": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XIII",
+      "lines": [
+        6980,
+        6994
+      ],
+      "sha256": "2af6df5b899d62edc25afc3285f0c6ae4e60bb722b232b08539e2e363ac52044",
+      "note": "Bus to Hyde Park Corner, pause in the Row, then Piccadilly and the carriage outside Guiliano’s."
+    },
+    "park": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XIII",
+      "lines": [
+        7020,
+        7031
+      ],
+      "sha256": "67f7f5c2fff364f15895d12323716bea7746b9fca5bf4d988628a1121805c5f3",
+      "note": "After the sighting the Harkers sit in Green Park."
+    },
+    "hill": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XIII",
+      "lines": [
+        7177,
+        7180
+      ],
+      "sha256": "7bacb68125b80218f0d7dfd3c787cfcbef057dff0fccd7b8a27888476ea3baf3",
+      "note": "The narrator locates the tomb by reference to sunrise over Hampstead Hill."
+    },
+    "heath": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XIII",
+      "lines": [
+        7243,
+        7247
+      ],
+      "sha256": "a021f1332b66430d8e4e22de64b027a82ab58b30d034db1aec38779c314f9913",
+      "note": "The report names Shooter’s Hill side of Hampstead Heath."
+    },
+    "inn": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XV",
+      "lines": [
+        7988,
+        7999
+      ],
+      "sha256": "19aa6d732186bf4aec2a339a312c28c72dbce08a89ff9eceac03bde2f2117fd2",
+      "note": "About ten they leave Jack Straw’s Castle. Seward is uncertain of the route to the churchyard."
+    },
+    "cab": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XV",
+      "lines": [
+        8127,
+        8134
+      ],
+      "sha256": "79c0bd6c02e19e82522ef051c4f8274c7dbbf8866ec5d5776d5bff4f14ac56bf",
+      "note": "At the Heath’s edge they leave the child and later take a cab near the Spaniards."
+    },
+    "kingstead": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XV",
+      "lines": [
+        8384,
+        8386
+      ],
+      "sha256": "f0d7d4bbe368b3c2b77b7da780df565671c23a4a93ce79b1b6911cd2bdcb6edc",
+      "note": "Van Helsing names the churchyard."
+    },
+    "train": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XVII",
+      "lines": [
+        8956,
+        8959
+      ],
+      "sha256": "dfafc12a34eb24aba9c20c964178c9f6e28df339e58bec52a6e2dd59a1d50275",
+      "note": "The journey to Liverpool Street."
+    },
+    "transfer": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XVII",
+      "lines": [
+        8974,
+        8981
+      ],
+      "sha256": "b4a82c0f834d894ace6c04c0f3c44388b63fbb94387de43baff4ae0a43092194",
+      "note": "Underground toward Fenchurch Street, then arrival at the asylum."
+    },
+    "count": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XIX",
+      "lines": [
+        10265,
+        10269
+      ],
+      "sha256": "081a6a36070be6ed876aa78a376d978718f9655b2a034c35a3be36115b6a8e24",
+      "note": "Only twenty-nine of fifty remain at Carfax."
+    },
+    "south": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XX",
+      "lines": [
+        10619,
+        10630
+      ],
+      "sha256": "447f956dd0ad22ae4b2095a36d19700c7ba991a86e800831beefedc6d9f87c1a",
+      "note": "Joseph Smollet in Walworth identifies two deliveries of six, Chicksand Street and Jamaica Lane."
+    },
+    "bloxam": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XX",
+      "lines": [
+        10683,
+        10696
+      ],
+      "sha256": "dac40f9695d22918e1257af146c64aed0942ffa3f4fb97b3164f4fa81bc8a15e",
+      "note": "A Walworth lead for Sam Bloxam."
+    },
+    "nine": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XX",
+      "lines": [
+        10725,
+        10734
+      ],
+      "sha256": "96a8bf61daaaabc6e050e16439e83f5cdd04a51ff67d394d930af80cbf24648d",
+      "note": "Two journeys, nine boxes altogether, a white church recalled."
+    },
+    "west": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XX",
+      "lines": [
+        10787,
+        10795
+      ],
+      "sha256": "7a3ea777607b374baefc8f01bed6ad97e772c1fd77f722157dced18358e7ac3f",
+      "note": "Harker walks west from Piccadilly Circus past the Junior Constitutional."
+    },
+    "agents": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XX",
+      "lines": [
+        10816,
+        10823
+      ],
+      "sha256": "52b1c95a741facbe0cc9ae9de09d10f07de77349cfb44ea3340a4c9c52698b5a",
+      "note": "The Berkeley directory sends Harker to Sackville Street."
+    },
+    "return": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XX",
+      "lines": [
+        10860,
+        10863
+      ],
+      "sha256": "010877ef2c6a319a734107d0c222ea0917ec62a90cc042b725ae4df4d0eeb5ad",
+      "note": "Return to Purfleet by rail."
+    },
+    "number": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XX",
+      "lines": [
+        11152,
+        11159
+      ],
+      "sha256": "16ed4386ce4d026a45a991b5893d423fef3cb9dccd27c0b126339a6c10797c7c",
+      "note": "Sale of 347 Piccadilly to Count de Ville."
+    },
+    "switch": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XXII",
+      "lines": [
+        11995,
+        12007
+      ],
+      "sha256": "b7a87953ce085f4ecb8711e5b3bc519fa56c33d46781ad3873dc163c05f2cc24",
+      "note": "The Professor names Bermondsey, Morris says Walworth."
+    },
+    "plan": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XXII",
+      "lines": [
+        12032,
+        12036
+      ],
+      "sha256": "9c606c78317f0ea692df238ea3957ed64828a10458484da897eba893b82295d2",
+      "note": "The proposed division of labour uses Walworth and Mile End."
+    },
+    "vigil": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XXII",
+      "lines": [
+        12190,
+        12212
+      ],
+      "sha256": "77449702b6613a95a9b35c47446f432228e13f10ed559dc5502d874fc81c4e40",
+      "note": "From Fenchurch Street by cab to Arlington Street, then into Green Park to watch."
+    },
+    "eight": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XXII",
+      "lines": [
+        12250,
+        12255
+      ],
+      "sha256": "c3b219fb06f032399e12a794e4f305c99058f762b16447533a85a243cd8cf975",
+      "note": "Eight of the expected nine lie in the dining room."
+    },
+    "titles": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XXII",
+      "lines": [
+        12267,
+        12271
+      ],
+      "sha256": "26a56297cafb81e2cfb381e27e83a416be47da30bd3e62d158460bb7446d8a58",
+      "note": "Deeds for Piccadilly, Mile End and Bermondsey."
+    },
+    "pair": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XXIII",
+      "lines": [
+        12408,
+        12415
+      ],
+      "sha256": "6fba67c598fca7fcab8b6b76c48309e535e523345793b141d159194a1f97a9de",
+      "note": "Godalming reports two sites each with six."
+    },
+    "guess": {
+      "source": "pg",
+      "evidence": "primary",
+      "chapter": "XXIII",
+      "lines": [
+        12424,
+        12434
+      ],
+      "sha256": "b9553dcd651c55369de054870c80e5f96649b64c64824504ffc0c014de9deb7f",
+      "note": "Van Helsing reconstructs a southern crossing, Bermondsey before Mile End."
+    }
+  },
+  "controls": [
+    {
+      "id": "station",
+      "panel": "whitby",
+      "label": "Whitby Railway Station",
+      "lat": 54.48468,
+      "lon": -0.61488,
+      "radiusM": 90,
+      "scene": "arrival",
+      "url": "https://www.geonames.org/6953877/",
+      "locator": "RSTN · GB.txt",
+      "scope": "Railway reference, no platform assigned",
+      "evidence": "inferred",
+      "geonameId": 6953877,
+      "at": [
+        602.75,
+        846.91
+      ]
+    },
+    {
+      "id": "abbey",
+      "panel": "whitby",
+      "label": "Whitby Abbey",
+      "lat": 54.48836,
+      "lon": -0.60741,
+      "radiusM": 80,
+      "scene": "view",
+      "url": "https://www.geonames.org/6941806/",
+      "locator": "CH · GB.txt",
+      "scope": "Ruin precinct",
+      "evidence": "inferred",
+      "geonameId": 6941806,
+      "at": [
+        989.17,
+        519.18
+      ]
+    },
+    {
+      "id": "west-light",
+      "panel": "whitby",
+      "label": "Whitby West Pier Lighthouse (historical)",
+      "lat": 54.49284,
+      "lon": -0.61292,
+      "radiusM": 70,
+      "scene": "lights",
+      "url": "https://www.geonames.org/11694343/",
+      "locator": "LTHSE · GB.txt",
+      "scope": "Historic lighthouse reference, no modern extension assumed",
+      "evidence": "inferred",
+      "geonameId": 11694343,
+      "at": [
+        704.14,
+        120.21
+      ]
+    },
+    {
+      "id": "east-light",
+      "panel": "whitby",
+      "label": "Whitby East Pier Lighthouse (historical)",
+      "lat": 54.49285,
+      "lon": -0.61184,
+      "radiusM": 70,
+      "scene": "lights",
+      "url": "https://www.geonames.org/11694344/",
+      "locator": "LTHSE · GB.txt",
+      "scope": "Historic lighthouse reference",
+      "evidence": "inferred",
+      "geonameId": 11694344,
+      "at": [
+        760.01,
+        119.32
+      ]
+    },
+    {
+      "id": "arch",
+      "panel": "west",
+      "label": "Wellington Arch",
+      "lat": 51.50255,
+      "lon": -0.15089,
+      "radiusM": 150,
+      "scene": "row",
+      "url": "https://www.geonames.org/11428715/",
+      "locator": "ARCH · GB.txt",
+      "scope": "Wellington Arch registers the Hyde Park Corner district, no bus stop pin",
+      "evidence": "inferred",
+      "geonameId": 11428715,
+      "at": [
+        322.98,
+        783.25
+      ]
+    },
+    {
+      "id": "green",
+      "panel": "west",
+      "label": "Green Park",
+      "lat": 51.50413,
+      "lon": -0.14415,
+      "radiusM": 410,
+      "scene": "park",
+      "url": "https://www.geonames.org/7303425/",
+      "locator": "PRK · GB.txt",
+      "scope": "Park interior, seat unknown",
+      "evidence": "inferred",
+      "geonameId": 7303425,
+      "at": [
+        645.05,
+        661.95
+      ]
+    },
+    {
+      "id": "circus",
+      "panel": "west",
+      "label": "Piccadilly Circus",
+      "lat": 51.5099,
+      "lon": -0.1347,
+      "radiusM": 95,
+      "scene": "west",
+      "url": "https://www.geonames.org/6944338/",
+      "locator": "RDJCT · GB.txt",
+      "scope": "Junction reference",
+      "evidence": "inferred",
+      "geonameId": 6944338,
+      "at": [
+        1096.62,
+        218.97
+      ]
+    },
+    {
+      "id": "street",
+      "panel": "west",
+      "label": "Piccadilly",
+      "lat": 51.50832,
+      "lon": -0.13965,
+      "radiusM": 180,
+      "scene": "west",
+      "url": "https://www.geonames.org/6615534/",
+      "locator": "ST · GB.txt",
+      "scope": "Street axis only",
+      "evidence": "inferred",
+      "geonameId": 6615534,
+      "at": [
+        860.08,
+        340.27
+      ]
+    },
+    {
+      "id": "village",
+      "panel": "heath",
+      "label": "Hampstead",
+      "lat": 51.55744,
+      "lon": -0.18213,
+      "radiusM": 700,
+      "scene": "hill",
+      "url": "https://www.geonames.org/2647553/",
+      "locator": "PPL · GB.txt",
+      "scope": "Hampstead neighbourhood",
+      "evidence": "inferred",
+      "geonameId": 2647553,
+      "at": [
+        526.85,
+        732.63
+      ]
+    },
+    {
+      "id": "common",
+      "panel": "heath",
+      "label": "Hampstead Heath",
+      "lat": 51.56411,
+      "lon": -0.16917,
+      "radiusM": 900,
+      "scene": "cab",
+      "url": "https://www.geonames.org/6618525/",
+      "locator": "PRK · GB.txt",
+      "scope": "Heath area, unknown handoff",
+      "evidence": "inferred",
+      "geonameId": 6618525,
+      "at": [
+        892.92,
+        429.57
+      ]
+    },
+    {
+      "id": "king",
+      "panel": "freight",
+      "label": "London Kings Cross",
+      "lat": 51.5321,
+      "lon": -0.1233,
+      "radiusM": 850,
+      "scene": "order",
+      "url": "https://www.geonames.org/2645474/",
+      "locator": "RSTN · GB.txt",
+      "scope": "Terminal vicinity, passenger station reference only. No goods platform inferred",
+      "evidence": "inferred",
+      "geonameId": 2645474,
+      "at": [
+        448.62,
+        136.05
+      ]
+    },
+    {
+      "id": "fen",
+      "panel": "freight",
+      "label": "Fenchurch Street Railway Station",
+      "lat": 51.51167,
+      "lon": -0.07881,
+      "radiusM": 130,
+      "scene": "vigil",
+      "url": "https://www.geonames.org/2649565/",
+      "locator": "RSTN · GB.txt",
+      "scope": "Rail approach only. No Underground station deduced",
+      "evidence": "inferred",
+      "geonameId": 2649565,
+      "at": [
+        843.81,
+        427.62
+      ]
+    },
+    {
+      "id": "liverpool",
+      "panel": "freight",
+      "label": "Liverpool Street Railway Station",
+      "lat": 51.5186,
+      "lon": -0.0813,
+      "radiusM": 160,
+      "scene": "train",
+      "url": "https://www.geonames.org/2644208/",
+      "locator": "RSTN · GB.txt",
+      "scope": "Rail terminus",
+      "evidence": "inferred",
+      "geonameId": 2644208,
+      "at": [
+        821.69,
+        328.72
+      ]
+    },
+    {
+      "id": "walworth",
+      "panel": "freight",
+      "label": "Walworth",
+      "lat": 51.48333,
+      "lon": -0.1,
+      "radiusM": 1000,
+      "scene": "workers",
+      "url": "https://www.geonames.org/2634821/",
+      "locator": "PPLX · GB.txt",
+      "scope": "District for workers and inquiry",
+      "evidence": "inferred",
+      "geonameId": 2634821,
+      "at": [
+        655.59,
+        832.09
+      ]
+    },
+    {
+      "id": "bermondsey",
+      "panel": "freight",
+      "label": "Bermondsey",
+      "lat": 51.49794,
+      "lon": -0.06607,
+      "radiusM": 1100,
+      "scene": "south",
+      "url": "https://www.geonames.org/2655853/",
+      "locator": "PPL · GB.txt",
+      "scope": "District for Jamaica Lane, no inferred Jamaica Road match",
+      "evidence": "inferred",
+      "geonameId": 2655853,
+      "at": [
+        956.98,
+        623.57
+      ]
+    },
+    {
+      "id": "bethnal",
+      "panel": "freight",
+      "label": "Bethnal Green",
+      "lat": 51.52718,
+      "lon": -0.06109,
+      "radiusM": 950,
+      "scene": "workers",
+      "url": "https://www.geonames.org/6690989/",
+      "locator": "PPLX · GB.txt",
+      "scope": "Snelling’s district",
+      "evidence": "inferred",
+      "geonameId": 6690989,
+      "at": [
+        1001.22,
+        206.27
+      ]
+    },
+    {
+      "id": "purfleet",
+      "panel": "purfleet",
+      "label": "Purfleet-on-Thames",
+      "lat": 51.4839,
+      "lon": 0.24247,
+      "radiusM": 1500,
+      "scene": "deed",
+      "url": "https://www.geonames.org/2639845/",
+      "locator": "PPL · GB.txt",
+      "scope": "Town vicinity only",
+      "evidence": "inferred",
+      "geonameId": 2639845,
+      "at": [
+        739.82,
+        456.7
+      ]
+    },
+    {
+      "id": "purfleet-rail",
+      "panel": "purfleet",
+      "label": "Purfleet Railway Station",
+      "lat": 51.481,
+      "lon": 0.237,
+      "radiusM": 130,
+      "scene": "return",
+      "url": "https://www.geonames.org/6953390/",
+      "locator": "RSTN · GB.txt",
+      "scope": "Railway reference, no assertion about goods arrival",
+      "evidence": "inferred",
+      "geonameId": 6953390,
+      "at": [
+        651.63,
+        531.78
+      ]
+    },
+    {
+      "id": "crescent",
+      "panel": "whitby",
+      "label": "6 Royal Crescent – West Cliff",
+      "lat": 54.4897641,
+      "lon": -0.6187869,
+      "radiusM": 140,
+      "scene": "arrival",
+      "url": "https://www.bramstokerestate.com/resources/self-guided-walks/whitby",
+      "locator": "Bram Stoker Estate · JSON-LD itemListElement position 1 · item.geo",
+      "scope": "Royal Crescent context. No. 6 concerns Stoker, not a room assignment.",
+      "evidence": "inferred",
+      "at": [
+        400.65,
+        394.14
+      ]
+    },
+    {
+      "id": "overlook",
+      "panel": "whitby",
+      "label": "West Cliff – the view towards East Cliff",
+      "lat": 54.4901,
+      "lon": -0.6154,
+      "radiusM": 110,
+      "scene": "sight",
+      "url": "https://www.bramstokerestate.com/resources/self-guided-walks/whitby",
+      "locator": "Bram Stoker Estate · JSON-LD itemListElement position 2 · item.geo",
+      "scope": "West Cliff observation sector",
+      "evidence": "inferred",
+      "at": [
+        575.85,
+        364.23
+      ]
+    },
+    {
+      "id": "pier",
+      "panel": "whitby",
+      "label": "Pier Road – the historical library area",
+      "lat": 54.4891,
+      "lon": -0.6133,
+      "radiusM": 170,
+      "scene": "cross",
+      "url": "https://www.bramstokerestate.com/resources/self-guided-walks/whitby",
+      "locator": "Bram Stoker Estate · JSON-LD itemListElement position 3 · item.geo",
+      "scope": "Pier Road and quayside zone, no market frontage",
+      "evidence": "inferred",
+      "at": [
+        684.48,
+        453.28
+      ]
+    },
+    {
+      "id": "tate",
+      "panel": "whitby",
+      "label": "Tate Hill Sands and the 199 Steps – Dracula comes ashore",
+      "lat": 54.48899,
+      "lon": -0.61166,
+      "radiusM": 130,
+      "scene": "landfall",
+      "url": "https://www.bramstokerestate.com/resources/self-guided-walks/whitby",
+      "locator": "Bram Stoker Estate · JSON-LD itemListElement position 4 · item.geo",
+      "scope": "Tate Hill Sands and pier vicinity. No wreck coordinate.",
+      "evidence": "inferred",
+      "at": [
+        769.32,
+        463.08
+      ]
+    },
+    {
+      "id": "jeweller",
+      "panel": "west",
+      "label": "115 Piccadilly – Giuliano’s – Harker recognises Dracula",
+      "lat": 51.5047,
+      "lon": -0.1472,
+      "radiusM": 95,
+      "scene": "row",
+      "url": "https://www.bramstokerestate.com/resources/self-guided-walks/london",
+      "locator": "Bram Stoker Estate · JSON-LD itemListElement position 6 · item.geo",
+      "scope": "Historical shop at 115 Piccadilly. Edition spells the name Guiliano.",
+      "evidence": "inferred",
+      "at": [
+        499.3,
+        618.19
+      ]
+    },
+    {
+      "id": "hotel",
+      "panel": "west",
+      "label": "The original Berkeley Hotel – Van Helsing’s London base",
+      "lat": 51.5071,
+      "lon": -0.14225,
+      "radiusM": 100,
+      "scene": "agents",
+      "url": "https://www.bramstokerestate.com/resources/self-guided-walks/london",
+      "locator": "Bram Stoker Estate · JSON-LD itemListElement position 7 · item.geo",
+      "scope": "Original Berkeley site, not a later hotel",
+      "evidence": "inferred",
+      "at": [
+        735.84,
+        433.94
+      ]
+    },
+    {
+      "id": "park-edge",
+      "panel": "west",
+      "label": "Green Park – Mina and Jonathan’s refuge",
+      "lat": 51.5056,
+      "lon": -0.1415,
+      "radiusM": 180,
+      "scene": "vigil",
+      "url": "https://www.bramstokerestate.com/resources/self-guided-walks/london",
+      "locator": "Bram Stoker Estate · JSON-LD itemListElement position 8 · item.geo",
+      "scope": "Green Park approach. No bench or address.",
+      "evidence": "inferred",
+      "at": [
+        771.68,
+        549.1
+      ]
+    },
+    {
+      "id": "stairs",
+      "panel": "whitby",
+      "label": "Church Stairs, nineteenth-century fabric in a much older ascent",
+      "lat": 54.488848,
+      "lon": -0.611246,
+      "radiusM": 70,
+      "scene": "cross",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1316348",
+      "locator": "Historic England 1316348 · Location, National Grid Reference",
+      "scope": "Church Stairs, nineteenth-century fabric in a much older ascent",
+      "evidence": "inferred",
+      "gridRef": "NZ9006011277",
+      "at": [
+        790.73,
+        475.73
+      ]
+    },
+    {
+      "id": "church",
+      "panel": "whitby",
+      "label": "St Mary’s church, use Location NGR",
+      "lat": 54.488985,
+      "lon": -0.609852,
+      "radiusM": 85,
+      "scene": "sight",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1055865",
+      "locator": "Historic England 1055865 · Location, National Grid Reference",
+      "scope": "St Mary’s church, use Location NGR. Legacy line has easting six metres farther east. No seat pin",
+      "evidence": "inferred",
+      "gridRef": "NZ9015011294",
+      "at": [
+        862.84,
+        463.52
+      ]
+    },
+    {
+      "id": "bridge",
+      "panel": "whitby",
+      "label": "Crossing vicinity",
+      "lat": 54.486963,
+      "lon": -0.613039,
+      "radiusM": 90,
+      "scene": "cross",
+      "url": "https://www.heritagegateway.org.uk/Gateway/Results_Single.aspx?resourceID=19191&uid=1609ac21-0104-4f03-9d72-d7e95d08c7a5",
+      "locator": "Historic England 899413 · Location, National Grid Reference",
+      "scope": "Crossing vicinity. The present 1909 bridge replaced the 1834 bridge",
+      "evidence": "inferred",
+      "gridRef": "NZ8994811065",
+      "at": [
+        697.98,
+        643.6
+      ]
+    },
+    {
+      "id": "jack",
+      "panel": "heath",
+      "label": "Jack Straw’s Castle site",
+      "lat": 51.56278,
+      "lon": -0.180131,
+      "radiusM": 70,
+      "scene": "inn",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1113189",
+      "locator": "Historic England 1113189 · Location, National Grid Reference",
+      "scope": "Jack Straw’s Castle site. The current fabric dates from 1962–64",
+      "evidence": "inferred",
+      "gridRef": "TQ2624486447",
+      "at": [
+        583.32,
+        490.0
+      ]
+    },
+    {
+      "id": "spaniards",
+      "panel": "heath",
+      "label": "Spaniards Inn vicinity only",
+      "lat": 51.569853,
+      "lon": -0.174106,
+      "radiusM": 95,
+      "scene": "cab",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1064863",
+      "locator": "Historic England 1064863 · Location, National Grid Reference",
+      "scope": "Spaniards Inn vicinity only",
+      "evidence": "inferred",
+      "gridRef": "TQ2664287244",
+      "at": [
+        753.5,
+        168.62
+      ]
+    },
+    {
+      "id": "walworth-road",
+      "panel": "freight",
+      "label": "Walworth Road terrace 140, 142, 150 and 152",
+      "lat": 51.490891,
+      "lon": -0.097761,
+      "radiusM": 90,
+      "scene": "south",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1386026",
+      "locator": "Historic England 1386026 · Location, National Grid Reference",
+      "scope": "Walworth Road terrace 140, 142, 150 and 152. Streetscape control only",
+      "evidence": "inferred",
+      "gridRef": "TQ3216178598",
+      "at": [
+        675.47,
+        724.18
+      ]
+    },
+    {
+      "id": "brick",
+      "panel": "freight",
+      "label": "Brick Lane former chapel",
+      "lat": 51.519401,
+      "lon": -0.07207,
+      "radiusM": 70,
+      "scene": "south",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1240697",
+      "locator": "Historic England 1240697 · Location, National Grid Reference",
+      "scope": "Brick Lane former chapel. Registration only. Omit later synagogue and mosque labels",
+      "evidence": "inferred",
+      "gridRef": "TQ3386181815",
+      "at": [
+        903.68,
+        317.29
+      ]
+    },
+    {
+      "id": "chicksand",
+      "panel": "freight",
+      "label": "Chicksand Street",
+      "lat": 51.518538926941,
+      "lon": -0.069463846280737,
+      "radiusM": 250,
+      "scene": "south",
+      "url": "https://postcodebyaddress.co.uk/chicksand-street/409315",
+      "locator": "Geography Chicksand Street · latitude and longitude",
+      "scope": "Modern street reference only. See 1891 C index. Do not use the suburb of Mile End as a replacement.",
+      "evidence": "inferred",
+      "at": [
+        926.83,
+        329.59
+      ]
+    }
+  ],
+  "projection": "Local equirectangular WGS84. North up, east right. For each panel X = 700 + (lon-lon0)*111320*cos(lat0 radians)/mpp. Y = 480 - (lat-lat0)*111320/mpp. Radius in pixels = radiusM/mpp. Clip uncertainty circles and draw clipped labels in the margin. Historic England NGRs converted EPSG:27700 to EPSG:4326 via pyproj 3.8, rounded to six decimals. Omit metric routes between panels.",
+  "panels": {
+    "whitby": {
+      "lat0": 54.4888,
+      "lon0": -0.613,
+      "mpp": 1.25,
+      "viewBox": [
+        0,
+        0,
+        1400,
+        960
+      ]
+    },
+    "west": {
+      "lat0": 51.5065,
+      "lon0": -0.143,
+      "mpp": 1.45,
+      "viewBox": [
+        0,
+        0,
+        1400,
+        960
+      ]
+    },
+    "heath": {
+      "lat0": 51.563,
+      "lon0": -0.176,
+      "mpp": 2.45,
+      "viewBox": [
+        0,
+        0,
+        1400,
+        960
+      ]
+    },
+    "freight": {
+      "lat0": 51.508,
+      "lon0": -0.095,
+      "mpp": 7.8,
+      "viewBox": [
+        0,
+        0,
+        1400,
+        960
+      ]
+    },
+    "purfleet": {
+      "lat0": 51.483,
+      "lon0": 0.24,
+      "mpp": 4.3,
+      "viewBox": [
+        0,
+        0,
+        1400,
+        960
+      ]
+    }
+  },
+  "unlocated": [
+    {
+      "id": "carfax",
+      "label": "Carfax and its chapel",
+      "reference": "purfleet",
+      "scene": "deed",
+      "at": null
+    },
+    {
+      "id": "asylum",
+      "label": "Seward’s asylum",
+      "reference": "purfleet",
+      "scene": "transfer",
+      "at": null
+    },
+    {
+      "id": "tomb",
+      "label": "Kingstead churchyard and Westenra tomb",
+      "reference": "common",
+      "scene": "kingstead",
+      "at": null
+    },
+    {
+      "id": "west-house",
+      "label": "347 Piccadilly",
+      "reference": "street",
+      "scene": "number",
+      "at": null
+    },
+    {
+      "id": "south-house",
+      "label": "Jamaica Lane",
+      "reference": "bermondsey",
+      "scene": "south",
+      "at": null
+    },
+    {
+      "id": "east-house",
+      "label": "197 Chicksand Street",
+      "reference": "chicksand",
+      "scene": "south",
+      "at": null
+    },
+    {
+      "id": "office",
+      "label": "Estate agents, Sackville Street",
+      "reference": "hotel",
+      "scene": "agents",
+      "at": null
+    },
+    {
+      "id": "seat",
+      "label": "Favourite seat",
+      "reference": "church",
+      "scene": "sight",
+      "at": null
+    },
+    {
+      "id": "rooms",
+      "label": "Lucy’s rooms",
+      "reference": "crescent",
+      "scene": "arrival",
+      "at": null
+    }
+  ],
+  "variants": [
+    {
+      "id": "south",
+      "scenes": [
+        "south",
+        "switch",
+        "plan",
+        "titles",
+        "pair",
+        "guess"
+      ],
+      "rule": "Plot one southern deposit. Default Bermondsey from Smollet’s notebook and deeds. Show Walworth as alternate wording of the plan. Keep Walworth carrier interviews active independently. The final two sixes do not name districts.",
+      "evidence": "disputed"
+    },
+    {
+      "id": "smollet",
+      "scenes": [
+        "workers",
+        "south"
+      ],
+      "rule": "Jack appears in the report and Joseph at interview. Preserve both strings. No forced personal identity.",
+      "evidence": "disputed"
+    },
+    {
+      "id": "club",
+      "scenes": [
+        "west",
+        "number",
+        "vigil"
+      ],
+      "rule": "Do not equate the Junior Constitutional with the Junior Athenaeum suggested in the Literary London essay. The Estate guide suggests No. 138. These are research leads only.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "telegram",
+      "scenes": [
+        "wrong",
+        "deed"
+      ],
+      "rule": "Sussex is the telegram’s erroneous destination, not a competing estate.",
+      "evidence": "primary"
+    }
+  ],
+  "ledger": {
+    "received": 50,
+    "carfax": 29,
+    "east": 6,
+    "south": 6,
+    "westDelivered": 9,
+    "westFound": 8,
+    "missing": 1,
+    "southOptions": [
+      "bermondsey",
+      "walworth"
+    ],
+    "choose": 1,
+    "sources": [
+      "order",
+      "receipt",
+      "count",
+      "south",
+      "nine",
+      "eight",
+      "titles",
+      "pair"
+    ]
+  },
+  "legs": [
+    {
+      "id": "l01",
+      "track": "arrival",
+      "mode": "carriage",
+      "scene": "arrival",
+      "start": "station",
+      "end": "rooms",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l02",
+      "track": "night",
+      "mode": "walk",
+      "scene": "sight",
+      "start": "rooms",
+      "end": "overlook",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l03",
+      "track": "view",
+      "mode": "sightline",
+      "scene": "sight",
+      "start": "overlook",
+      "end": "seat",
+      "evidence": "inferred",
+      "render": "observation"
+    },
+    {
+      "id": "l04",
+      "track": "night",
+      "mode": "walk",
+      "scene": "cross",
+      "start": "overlook",
+      "end": "pier",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l05",
+      "track": "night",
+      "mode": "walk",
+      "scene": "cross",
+      "start": "pier",
+      "end": "bridge",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l06",
+      "track": "night",
+      "mode": "walk",
+      "scene": "cross",
+      "start": "bridge",
+      "end": "stairs",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l07",
+      "track": "night",
+      "mode": "walk",
+      "scene": "cross",
+      "start": "stairs",
+      "end": "seat",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l08",
+      "track": "ship",
+      "mode": "grounding",
+      "scene": "landfall",
+      "start": "tate",
+      "end": null,
+      "evidence": "inferred",
+      "render": "annotation"
+    },
+    {
+      "id": "l09",
+      "track": "freight",
+      "mode": "dispatch",
+      "scene": "order",
+      "start": "station",
+      "end": "king",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l10",
+      "track": "freight",
+      "mode": "dispatch",
+      "scene": "order",
+      "start": "king",
+      "end": "carfax",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l11",
+      "track": "freight",
+      "mode": "delivery",
+      "scene": "south",
+      "start": "carfax",
+      "end": "east-house",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l12",
+      "track": "freight",
+      "mode": "delivery",
+      "scene": "south",
+      "start": "carfax",
+      "end": "south-house",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l13",
+      "track": "freight",
+      "mode": "delivery",
+      "scene": "nine",
+      "start": "carfax",
+      "end": "west-house",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l14",
+      "track": "harkers",
+      "mode": "walk",
+      "scene": "row",
+      "start": "arch",
+      "end": "jeweller",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l15",
+      "track": "harkers",
+      "mode": "walk",
+      "scene": "park",
+      "start": "jeweller",
+      "end": "green",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l16",
+      "track": "seward",
+      "mode": "walk",
+      "scene": "inn",
+      "start": "jack",
+      "end": "tomb",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l17",
+      "track": "seward",
+      "mode": "walk",
+      "scene": "cab",
+      "start": "tomb",
+      "end": "common",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l18",
+      "track": "seward",
+      "mode": "walk",
+      "scene": "cab",
+      "start": "common",
+      "end": "spaniards",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l19",
+      "track": "harker",
+      "mode": "inquiry",
+      "scene": "south",
+      "start": "walworth",
+      "end": null,
+      "evidence": "inferred",
+      "render": "annotation"
+    },
+    {
+      "id": "l20",
+      "track": "harker",
+      "mode": "inquiry",
+      "scene": "bloxam",
+      "start": "walworth",
+      "end": null,
+      "evidence": "inferred",
+      "render": "annotation"
+    },
+    {
+      "id": "l21",
+      "track": "harker",
+      "mode": "walk",
+      "scene": "west",
+      "start": "circus",
+      "end": "west-house",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l22",
+      "track": "harker",
+      "mode": "directory",
+      "scene": "agents",
+      "start": "hotel",
+      "end": "office",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l23",
+      "track": "watch",
+      "mode": "cab",
+      "scene": "vigil",
+      "start": "fen",
+      "end": "park-edge",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l24",
+      "track": "watch",
+      "mode": "sightline",
+      "scene": "vigil",
+      "start": "park-edge",
+      "end": "west-house",
+      "evidence": "inferred",
+      "render": "observation"
+    },
+    {
+      "id": "l25",
+      "track": "inference",
+      "mode": "conjecture",
+      "scene": "guess",
+      "start": "carfax",
+      "end": "south-house",
+      "evidence": "inferred",
+      "render": "sequence"
+    },
+    {
+      "id": "l26",
+      "track": "inference",
+      "mode": "conjecture",
+      "scene": "guess",
+      "start": "south-house",
+      "end": "east-house",
+      "evidence": "inferred",
+      "render": "sequence"
+    }
+  ],
+  "legRule": "Arrows give narrative sequence between reference areas only. Null points end at the label rail. Null end means a visit. The station at Whitby is a context marker for rail dispatch. Van Helsing’s river passage is conjectural. Never route a walk along a sightline.",
+  "live": [
+    {
+      "path": "data/dracula/places.json",
+      "pointer": "/settlements/Whitby/at",
+      "value": [
+        330.2,
+        91.2
+      ],
+      "targets": [
+        "station",
+        "abbey"
+      ]
+    },
+    {
+      "path": "data/dracula/places.json",
+      "pointer": "/settlements/East Cliff Churchyard/at",
+      "value": [
+        336,
+        87
+      ],
+      "targets": [
+        "church",
+        "stairs",
+        "seat"
+      ]
+    },
+    {
+      "path": "data/dracula/places.json",
+      "pointer": "/settlements/Hampstead/at",
+      "value": [
+        341,
+        210
+      ],
+      "targets": [
+        "jack",
+        "spaniards",
+        "common"
+      ]
+    },
+    {
+      "path": "data/dracula/places.json",
+      "pointer": "/settlements/Westenra Tomb/at",
+      "value": [
+        347,
+        204
+      ],
+      "targets": [
+        "tomb"
+      ]
+    },
+    {
+      "path": "data/dracula/places.json",
+      "pointer": "/settlements/Piccadilly (347 Piccadilly)/at",
+      "value": [
+        340,
+        226
+      ],
+      "targets": [
+        "west-house",
+        "street"
+      ]
+    },
+    {
+      "path": "data/dracula/places.json",
+      "pointer": "/settlements/Mile End & Bermondsey/at",
+      "value": [
+        355,
+        215
+      ],
+      "targets": [
+        "east-house",
+        "south-house"
+      ]
+    },
+    {
+      "path": "data/dracula/places.json",
+      "pointer": "/settlements/Carfax (Purfleet)/at",
+      "value": [
+        370,
+        220
+      ],
+      "targets": [
+        "carfax",
+        "purfleet"
+      ]
+    },
+    {
+      "path": "data/dracula/places.json",
+      "pointer": "/details/Walworth (Carrier Inquiry)/at",
+      "value": [
+        347,
+        234
+      ],
+      "targets": [
+        "walworth",
+        "walworth-road"
+      ]
+    },
+    {
+      "path": "data/dracula/dracula-01.json",
+      "pointer": "/routes/2/stops/8",
+      "value": "Whitby",
+      "targets": [
+        "station"
+      ]
+    },
+    {
+      "path": "data/dracula/dracula-01.json",
+      "pointer": "/routes/3/stops/2",
+      "value": "East Cliff Churchyard",
+      "targets": [
+        "church"
+      ]
+    },
+    {
+      "path": "data/dracula/dracula-02.json",
+      "pointer": "/routes/0/stops/7",
+      "value": "Mile End & Bermondsey",
+      "targets": [
+        "east-house",
+        "south-house"
+      ]
+    },
+    {
+      "path": "data/dracula/dracula-02.json",
+      "pointer": "/routes/5/stops/4",
+      "value": "Mile End & Bermondsey",
+      "targets": [
+        "east-house",
+        "south-house"
+      ]
+    },
+    {
+      "path": "data/dracula/dracula-02.json",
+      "pointer": "/routes/7/stops/2",
+      "value": "Piccadilly (347 Piccadilly)",
+      "targets": [
+        "west-house"
+      ]
+    },
+    {
+      "path": "data/dracula/dracula-03.json",
+      "pointer": "/routes/0/stops/0",
+      "value": "Piccadilly (347 Piccadilly)",
+      "targets": [
+        "west-house"
+      ]
+    }
+  ],
+  "selfCheck": "import json,hashlib,math,pathlib,os,copy\nP=pathlib.Path\nd=json.loads(P('research/companions-v3/urban-insets/dracula.json').read_text())\ndef validate(x):\n c={q['id']:q for q in x['controls']}\n a={q['id']:q for q in x['unlocated']}\n s=x['scenes']\n assert len(c)==len(x['controls'])==33 and len(a)==9 and len(s)==36\n assert not set(c)&set(a)\n for z in c.values():\n  p=x['panels'][z['panel']]\n  i,j=z['at']\n  assert 0<i<1400 and 0<j<960 and z['radiusM']>0 and z['scene'] in s\n  assert abs(700+(z['lon']-p['lon0'])*111320*math.cos(math.radians(p['lat0']))/p['mpp']-i)<.01\n  assert abs(480-(z['lat']-p['lat0'])*111320/p['mpp']-j)<.01\n assert all(q['at'] is None and q['reference'] in c for q in a.values())\n assert a['south-house']['reference']=='bermondsey' and a['east-house']['reference']=='chicksand'\n assert c['purfleet']['lon']>0 and c['chicksand']['lon']<0 and c['west-light']['lon']<c['east-light']['lon']\n assert x['variants'][0]['evidence']=='disputed'\n l=x['ledger']\n assert l['choose']==1 and l['southOptions']==['bermondsey','walworth']\n assert l['east']==l['south']==6 and l['received']==50==l['carfax']+l['east']+l['south']+l['westDelivered']\n assert l['westFound']==8 and l['missing']==1==l['westDelivered']-l['westFound']\n assert [q['end'] for q in x['legs'] if q['track']=='night']==['overlook','pier','bridge','stairs','seat']\n assert [q['end'] for q in x['legs'] if q['mode']=='delivery']==['east-house','south-house','west-house']\n for q in x['legs']:\n  assert q['scene'] in s and q['start'] in c|a and (q['end'] is None or q['end'] in c|a)\n  if q['mode']=='sightline':assert q['render']=='observation'\n for q in x['live']:\n  v=json.loads(P(q['path']).read_text())\n  for t in q['pointer'].split('/')[1:]:v=v[int(t)] if isinstance(v,list) else v[t]\n  assert v==q['value'] and all(k in c|a for k in q['targets'])\nvalidate(d)\ntests=[('controls/0/lat',54),('controls/0/radiusM',0),('unlocated/3/at',[100,100]),('unlocated/4/reference','walworth'),('variants/0/evidence','primary'),('ledger/choose',2),('ledger/westFound',9),('legs/2/render','sequence'),('legs/4/end','seat'),('live/0/value',[0,0])]\nfor path,v in tests:\n x=copy.deepcopy(d)\n p=x\n keys=[int(k) if k.isdigit() else k for k in path.split('/')]\n for k in keys[:-1]:p=p[k]\n p[keys[-1]]=v\n try:validate(x)\n except AssertionError:continue\n raise AssertionError(path)\nif os.getenv('MYTHOGRAPH_URBAN_DIR'):\n base=P(os.environ['MYTHOGRAPH_URBAN_DIR'])\n for k,name in [('pg','345.txt'),('gb','GB.txt')]:\n  assert hashlib.sha256((base/name).read_bytes()).hexdigest()==d['sources'][k]['sha256']\n l=['']+(base/'345.txt').read_text().splitlines()\n for q in d['scenes'].values():\n  i,j=q['lines']\n  assert hashlib.sha256(chr(10).join(l[i:j+1]).encode()).hexdigest()==q['sha256']\n g={str(q['geonameId']):q for q in d['controls'] if 'geonameId' in q}\n for row in (base/'GB.txt').open():\n  r=row.split(chr(9))\n  if r[0] in g:\n   q=g.pop(r[0])\n   assert [q['label'],q['lat'],q['lon']]==[r[1],float(r[4]),float(r[5])]\n assert not g\nprint('dracula · 33 controls, 36 scenes, 10 mutations rejected')\n"
+}

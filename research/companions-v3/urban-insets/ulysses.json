@@ -1,0 +1,1465 @@
+{
+  "id": "ulysses",
+  "title": "Ulysses | Two numbers for Davy Byrne’s",
+  "summary": "Retrace Bloom’s Westland Row crossing and his lunch detour on Duke Street. Compare two misaligned Ithaca addresses with the 1904 directory and see why a counter, a tea window and a station need separate marks.",
+  "baseline": "ba105d67466b6f605f2ff619cf3a0bdef863b3f1",
+  "targets": [
+    "ulysses"
+  ],
+  "confidence": "Direct checks of PG 4300 and selected 1904 Thom’s scan columns. Coordinates use modern gazetteers and scaled guide diagrams. The directory nominally records October 1903. Radii and connecting geometry are editorial. No occupancy check for 16 June or parcel survey.",
+  "sources": {
+    "pg": {
+      "url": "https://www.gutenberg.org/cache/epub/4300/pg4300.txt",
+      "sha256": "e03094626f9528cf3fc287a49d6edbdbf47cd40483cb13ceb301e74e15ebbf9e",
+      "type": "primary",
+      "edition": "PG 4300 UTF-8, updated 27 November 2025. One-based inclusive splitlines, blanks included."
+    },
+    "thoms": {
+      "type": "primary",
+      "url": "https://riverrun.org.uk/tools/1904_Thoms_Part_3_1399-2259.pdf.zip",
+      "member": "1904_Thoms_Part_3_1399-2259.pdf",
+      "sha256": "705276907e74cff833ca2ab3e9c255b9e92b23b0230317fc512967c0daf5fcda",
+      "edition": "1904, Part 3. Scans of Clive Hart’s copy. Page and column checked visually using the image after OCR search. Hash is for the extracted PDF.",
+      "catalogue": "https://riverrun.org.uk/joycetools.html"
+    },
+    "guide": {
+      "type": "secondary",
+      "url": "https://riverrun.org.uk/JJD2.pdf",
+      "sha256": "0af609592f63c4e0aec660635ffb9eb1abab30d3bddcbb297087506c48df69be",
+      "edition": "Gunn and Hart with Beck, James Joyce’s Dublin, revised online edition, 2022. PDF 17 on the nominal 25 October 1903 cutoff, 39 and 48 on the walks, 121 and 141 on address differences."
+    },
+    "ie": {
+      "type": "secondary",
+      "url": "https://download.geonames.org/export/dump/IE.zip",
+      "member": "IE.txt",
+      "sha256": "e7f834218318b5594856a0adf6ed8c21a30eea8636ec483859eab8b00249284a",
+      "credit": "GeoNames, CC BY 4.0, modern WGS84 reference only."
+    },
+    "joyce-project": {
+      "type": "secondary",
+      "url": "https://www.joyceproject.com/notes/1U-bJZUBeQi-aLQfd6-b",
+      "locator": "Eccles Street vacancy, report via Gifford, indexed excerpt."
+    },
+    "live": {
+      "type": "inferred",
+      "url": "data/ulysses/places.json",
+      "locator": "Original sheet anchors only"
+    }
+  },
+  "panel": {
+    "viewBox": [
+      0,
+      0,
+      2600,
+      2800
+    ],
+    "origin": [
+      53.348,
+      -6.257
+    ],
+    "center": [
+      1300,
+      1400
+    ],
+    "eastMPerDegree": 66600,
+    "northMPerDegree": 111280,
+    "unitsPerM": 1,
+    "method": "Local linear WGS84 approximation. Add east metres to x and subtract north metres from y. Round only display centres to 0.1. Radius in panel units equals radiusM. Live pixels are selection anchors, never inputs.",
+    "closeups": {
+      "westland": [
+        1620,
+        1740,
+        340,
+        490
+      ],
+      "duke": [
+        1010,
+        1990,
+        370,
+        220
+      ]
+    },
+    "policy": "At overview stack overlapping callouts. At detail keep independent centres and hatched halos. Click cycles within a halo. Never substitute a registry number for the literary reading."
+  },
+  "calibration": {
+    "9": {
+      "pdf": 39,
+      "anchor": "sweny",
+      "pixel": [
+        258,
+        510
+      ],
+      "pixelsPer100M": 59
+    },
+    "16": {
+      "pdf": 48,
+      "anchor": "byrne",
+      "pixel": [
+        383,
+        738
+      ],
+      "pixelsPer100M": 88
+    },
+    "16n": {
+      "pdf": 48,
+      "anchor": "bridge",
+      "pixel": [
+        400,
+        198
+      ],
+      "pixelsPer100M": 88
+    }
+  },
+  "calibrationNote": "Gunn and Hart maps 9 and 16, rendered with pdftoppm -scale-to 1030. Read marker centres and 100 m scale by eye from top left. Assume north up. Translate local offsets from the named anchor. South-positive pixel y. No geodetic fit. Map 16 uses separate local ties north and south.",
+  "controls": [
+    {
+      "id": "eccles",
+      "label": "7 Eccles Street",
+      "radiusM": 30,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 17,
+        "lines": [
+          28120,
+          28123
+        ],
+        "sha256": "d55a2814550e222092ff8c8e831c15be717b83dba032418af4df30d2452cebfa"
+      },
+      "note": "Historical house site. The surviving doorway is elsewhere. A vacancy permits fiction without proving a tenant.",
+      "lat": 53.357816,
+      "lon": -6.264493,
+      "at": [
+        801.0,
+        307.7
+      ],
+      "coordinate": {
+        "url": "https://en.wikipedia.org/wiki/7_Eccles_Street",
+        "locator": "Coordinates, decimal pair",
+        "evidence": "secondary"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/7 Eccles Street",
+        "at": [
+          415.3,
+          300.7
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 84,
+        "page": 1482,
+        "column": 1,
+        "entry": "Eccles Street, 7 vacant between Rose Smith at 6 and R. Woods at 8. Letter box at Nelson Street."
+      }
+    },
+    {
+      "id": "gpo",
+      "label": "General Post Office",
+      "radiusM": 50,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 7,
+        "lines": [
+          5494,
+          5496
+        ],
+        "sha256": "778d118026cd3e45a212dfb3db2779ba2a881f90b041c872f0f92a4d0b2342fe"
+      },
+      "note": "Porch scene. Use a building halo.",
+      "geonameId": 11749844,
+      "lat": 53.34935,
+      "lon": -6.26076,
+      "at": [
+        1049.6,
+        1249.8
+      ],
+      "coordinate": {
+        "source": "ie",
+        "name": "General Post Office Dublin",
+        "feature": "PO",
+        "url": "https://www.geonames.org/11749844/",
+        "evidence": "secondary"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/GPO & Nelson’s Pillar",
+        "at": [
+          432.6,
+          359.7
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 119,
+        "page": 1517,
+        "column": 1,
+        "entry": "Henry Street, General Post Office before the Sackville Street intersection."
+      }
+    },
+    {
+      "id": "pillar",
+      "label": "Nelson’s Pillar",
+      "radiusM": 25,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 7,
+        "lines": [
+          5475,
+          5478
+        ],
+        "sha256": "fb9018986d007e82f5c0133d9cb089ca3bd1cae11da0f0c4d3ac14ea5cff3afc"
+      },
+      "note": "Tram landmark. Separate from the GPO even though the sheet shares one anchor.",
+      "lat": 53.349806,
+      "lon": -6.26025,
+      "at": [
+        1083.5,
+        1199.0
+      ],
+      "coordinate": {
+        "url": "https://en.wikipedia.org/wiki/Nelson%27s_Pillar",
+        "locator": "Coordinates, decimal pair",
+        "evidence": "secondary"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/GPO & Nelson’s Pillar",
+        "at": [
+          432.6,
+          359.7
+        ]
+      }
+    },
+    {
+      "id": "bridge",
+      "label": "O’Connell Bridge",
+      "radiusM": 45,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          7231,
+          7233
+        ],
+        "sha256": "8b29ddb127e8fd2db85a411f8828f6f42c484885d2bb9a0340522f8148f59c20"
+      },
+      "note": "Bloom steps onto the bridge. Centreline reference.",
+      "geonameId": 11822735,
+      "lat": 53.34715,
+      "lon": -6.25924,
+      "at": [
+        1150.8,
+        1494.6
+      ],
+      "coordinate": {
+        "source": "ie",
+        "name": "O’Connell Bridge",
+        "feature": "BDG",
+        "url": "https://www.geonames.org/11822735/",
+        "evidence": "secondary"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/O’Connell Bridge",
+        "at": [
+          437.6,
+          373.5
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 19,
+        "page": 1417,
+        "column": 3,
+        "entry": "O’Connell Bridge immediately before Auburn Street heading."
+      }
+    },
+    {
+      "id": "lemon",
+      "label": "Lemon’s, Lower Sackville Street",
+      "radiusM": 45,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          7181,
+          7182
+        ],
+        "sha256": "bcffb35cbecb1a193406fe8f5050b26af337ed003f57100d547e52181c278f5c"
+      },
+      "note": "Joyce uses O’Connell Street Lower at 28462. Preserve the directory’s Sackville heading, PDF 184 column 3.",
+      "lat": 53.347834,
+      "lon": -6.260196,
+      "at": [
+        1087.1,
+        1418.5
+      ],
+      "coordinate": {
+        "source": "guide",
+        "evidence": "inferred",
+        "map": "16n",
+        "marker": 1,
+        "pixel": [
+          344,
+          131
+        ],
+        "url": "https://riverrun.org.uk/JJD2.pdf#page=48"
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 186,
+        "page": 1584,
+        "column": 2,
+        "entry": "Lower Sackville Street, 49 Lemon and Co., confectioners."
+      }
+    },
+    {
+      "id": "trinity",
+      "label": "Trinity College",
+      "radiusM": 110,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 10,
+        "lines": [
+          11028,
+          11031
+        ],
+        "sha256": "cf19298eeada6ff1edcd6c865d932f97ff8c5e701f56f744aa921f807090fc09"
+      },
+      "note": "Tourist sightline across College Green. Campus reference.",
+      "geonameId": 6949210,
+      "lat": 53.3444,
+      "lon": -6.25833,
+      "at": [
+        1211.4,
+        1800.6
+      ],
+      "coordinate": {
+        "source": "ie",
+        "name": "Trinity College",
+        "feature": "UNIP",
+        "url": "https://www.geonames.org/6949210/",
+        "evidence": "secondary"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/Trinity College",
+        "at": [
+          447.5,
+          396.3
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 60,
+        "page": 1458,
+        "column": 1,
+        "entry": "College Green, Trinity before Bank of Ireland."
+      }
+    },
+    {
+      "id": "bank",
+      "label": "Bank of Ireland",
+      "radiusM": 70,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 10,
+        "lines": [
+          11028,
+          11031
+        ],
+        "sha256": "cf19298eeada6ff1edcd6c865d932f97ff8c5e701f56f744aa921f807090fc09"
+      },
+      "note": "Object of the tourists’ gaze. No entry.",
+      "geonameId": 12382192,
+      "lat": 53.34477,
+      "lon": -6.2601,
+      "at": [
+        1093.5,
+        1759.4
+      ],
+      "coordinate": {
+        "source": "ie",
+        "name": "Bank of Ireland",
+        "feature": "BANK",
+        "url": "https://www.geonames.org/12382192/",
+        "evidence": "secondary"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/details/Bank of Ireland",
+        "at": [
+          434.3,
+          390.8
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 60,
+        "page": 1458,
+        "column": 1,
+        "entry": "College Green, Bank of Ireland after Trinity."
+      }
+    },
+    {
+      "id": "byrne",
+      "label": "Davy Byrne’s",
+      "radiusM": 22,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          8135,
+          8136
+        ],
+        "sha256": "fd6e157d015653c4382299ea52d62ec0b54a66758768500e40e369aced583e4c"
+      },
+      "note": "Use 21 for the historical location. Keep the number given by Ithaca as a second reading.",
+      "lat": 53.34185,
+      "lon": -6.25934,
+      "at": [
+        1144.2,
+        2084.4
+      ],
+      "coordinate": {
+        "url": "https://en.wikipedia.org/wiki/Davy_Byrne%27s_pub",
+        "locator": "Coordinates, decimal pair",
+        "evidence": "secondary"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/Davy Byrne’s",
+        "at": [
+          436.5,
+          411.3
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 82,
+        "page": 1480,
+        "column": 2,
+        "entry": "Duke Street, David Byrne at 21. Ellen Temple occupies 14."
+      }
+    },
+    {
+      "id": "brown",
+      "label": "Brown Thomas",
+      "radiusM": 35,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          7982,
+          7985
+        ],
+        "sha256": "6536921cd4983058083b48007ab7fe3da2c953f7322b66b963cc7702421cea1b"
+      },
+      "note": "Window shopping cue, before Combridge.",
+      "lat": 53.34231,
+      "lon": -6.259289,
+      "at": [
+        1147.6,
+        2033.2
+      ],
+      "coordinate": {
+        "source": "guide",
+        "evidence": "inferred",
+        "map": "16",
+        "marker": 13,
+        "pixel": [
+          386,
+          693
+        ],
+        "url": "https://riverrun.org.uk/JJD2.pdf#page=48"
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 107,
+        "page": 1505,
+        "column": 3,
+        "entry": "Grafton Street 15–17, Brown, Thomas and Co. Also on Duke Street."
+      }
+    },
+    {
+      "id": "combridge",
+      "label": "Combridge’s corner",
+      "radiusM": 30,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          8009,
+          8012
+        ],
+        "sha256": "9560f1a3ab7d94a2f77aabb5ca7a7e65f79a54264e05ac8df558e46941b46e6d"
+      },
+      "note": "Use the corner by 20 for the turn.",
+      "lat": 53.342146,
+      "lon": -6.259494,
+      "at": [
+        1133.9,
+        2051.4
+      ],
+      "coordinate": {
+        "source": "guide",
+        "evidence": "inferred",
+        "map": "16",
+        "marker": 14,
+        "pixel": [
+          374,
+          709
+        ],
+        "url": "https://riverrun.org.uk/JJD2.pdf#page=48"
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 107,
+        "page": 1505,
+        "column": 3,
+        "entry": "Grafton Street 18 and 20, Combridge. Duke Street intersects after 20."
+      }
+    },
+    {
+      "id": "burton",
+      "label": "Burton restaurant",
+      "radiusM": 28,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          8026,
+          8028
+        ],
+        "sha256": "5c27e27f80a6ac1d762396a793bbe430c9bccffe2297303478de59ef866b4c5e"
+      },
+      "note": "Different business from Byrne’s, east along the same street. Bloom turns back.",
+      "lat": 53.341809,
+      "lon": -6.258965,
+      "at": [
+        1169.1,
+        2088.9
+      ],
+      "coordinate": {
+        "source": "guide",
+        "evidence": "inferred",
+        "map": "16",
+        "marker": 16,
+        "pixel": [
+          405,
+          742
+        ],
+        "url": "https://riverrun.org.uk/JJD2.pdf#page=48"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/Burton Restaurant",
+        "at": [
+          444.2,
+          413.6
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 82,
+        "page": 1480,
+        "column": 2,
+        "entry": "Duke Street 18, Burton hotel and billiard rooms."
+      }
+    },
+    {
+      "id": "grafton",
+      "label": "Grafton Street",
+      "radiusM": 100,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          7975,
+          7978
+        ],
+        "sha256": "bfbeb03dc6513fef0eee7eba52911e82562f717b612b11ecd01cfe3016a898f7"
+      },
+      "note": "Street label only. No route snap to a street centroid.",
+      "geonameId": 6949197,
+      "lat": 53.3414,
+      "lon": -6.26028,
+      "at": [
+        1081.6,
+        2134.4
+      ],
+      "coordinate": {
+        "source": "ie",
+        "name": "Grafton Street",
+        "feature": "ST",
+        "url": "https://www.geonames.org/6949197/",
+        "evidence": "secondary"
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 107,
+        "page": 1505,
+        "column": 2,
+        "entry": "Grafton Street, College Green to Stephen’s Green North."
+      }
+    },
+    {
+      "id": "stewart",
+      "label": "Stewart institution",
+      "radiusM": 45,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          8690,
+          8692
+        ],
+        "sha256": "ec9c67806562a86ee439a8203c64d85b5e822093d076fa061dc0dfca5d889e69"
+      },
+      "note": "Map 16 places the passing figure on Molesworth Street. Keep the identification secondary.",
+      "lat": 53.34138,
+      "lon": -6.256576,
+      "at": [
+        1328.2,
+        2136.7
+      ],
+      "coordinate": {
+        "source": "guide",
+        "evidence": "inferred",
+        "map": "16",
+        "marker": 23,
+        "pixel": [
+          545,
+          784
+        ],
+        "url": "https://riverrun.org.uk/JJD2.pdf#page=48"
+      }
+    },
+    {
+      "id": "doran",
+      "label": "Doran’s public house",
+      "radiusM": 45,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          8710,
+          8712
+        ],
+        "sha256": "5d99c829336b80661a228dad351c7ba849281b12499b143a6bf21882dda10f13"
+      },
+      "note": "Molesworth Street on map 16. Passing a pub does not imply a visit.",
+      "lat": 53.341268,
+      "lon": -6.25574,
+      "at": [
+        1383.9,
+        2149.1
+      ],
+      "coordinate": {
+        "source": "guide",
+        "evidence": "inferred",
+        "map": "16",
+        "marker": 24,
+        "pixel": [
+          594,
+          795
+        ],
+        "url": "https://riverrun.org.uk/JJD2.pdf#page=48"
+      }
+    },
+    {
+      "id": "museum",
+      "label": "National Museum",
+      "radiusM": 85,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          8744,
+          8755
+        ],
+        "sha256": "9eb0f8751794dd8c3e28019bf58c9ea58fddb1ba1ef68da2cb6616d9c353f482"
+      },
+      "note": "Building marker. Bloom heads for the gate after thinking about the library.",
+      "lat": 53.340257,
+      "lon": -6.254835,
+      "at": [
+        1444.2,
+        2261.6
+      ],
+      "coordinate": {
+        "source": "guide",
+        "evidence": "inferred",
+        "map": "16",
+        "marker": 26,
+        "pixel": [
+          647,
+          894
+        ],
+        "url": "https://riverrun.org.uk/JJD2.pdf#page=48"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/National Museum",
+        "at": [
+          455.0,
+          422.5
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 126,
+        "page": 1524,
+        "column": 1,
+        "entry": "Kildare Street, Museum of Science and Art in the Leinster House group."
+      }
+    },
+    {
+      "id": "library",
+      "label": "National Library of Ireland",
+      "radiusM": 60,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 17,
+        "lines": [
+          29338,
+          29341
+        ],
+        "sha256": "db69ae5bc6c210932fd337b74d5dc3f348d9f216352cbc1c96380e35fbaf9605"
+      },
+      "note": "Ithaca proposes a meeting. Gunn and Hart PDF 141 give 9. The scan groups the library without its own number.",
+      "lat": 53.34111,
+      "lon": -6.25444,
+      "at": [
+        1470.5,
+        2166.7
+      ],
+      "coordinate": {
+        "url": "https://en.wikipedia.org/wiki/National_Library_of_Ireland",
+        "locator": "Coordinates, decimal pair",
+        "evidence": "secondary"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/National Library",
+        "at": [
+          456.7,
+          416.4
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 126,
+        "page": 1524,
+        "column": 1,
+        "entry": "Kildare Street, Library under Leinster House before Kildare Place. Church of Ireland Training College at 10 and 11."
+      }
+    },
+    {
+      "id": "hospital",
+      "label": "National Maternity Hospital",
+      "radiusM": 80,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 14,
+        "lines": [
+          19876,
+          19879
+        ],
+        "sha256": "c6e43cb4ba94780bf258b773a1a6f298d6b32badbc3f829e4ac7f41125a31eba"
+      },
+      "note": "Campus centre. Contrast concordance at 29340 with the library on the preceding line.",
+      "lat": 53.339681,
+      "lon": -6.246308,
+      "at": [
+        2012.1,
+        2325.7
+      ],
+      "coordinate": {
+        "url": "https://en.wikipedia.org/wiki/National_Maternity_Hospital,_Dublin",
+        "locator": "Coordinates, decimal pair",
+        "evidence": "secondary"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/Holles Street Hospital",
+        "at": [
+          490.5,
+          426.2
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 121,
+        "page": 1519,
+        "column": 2,
+        "entry": "Holles Street 29, 30 and 31, National Maternity Hospital."
+      }
+    },
+    {
+      "id": "square",
+      "label": "Merrion Square",
+      "radiusM": 170,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 10,
+        "lines": [
+          12191,
+          12197
+        ],
+        "sha256": "d5b2648c4bb0a5ab69b0076ae16e684145f1ca75a23dc49605bfd4a5513e4449"
+      },
+      "note": "Area label only. The square centre is not the pavement.",
+      "geonameId": 6690999,
+      "lat": 53.33979,
+      "lon": -6.24916,
+      "at": [
+        1822.1,
+        2313.6
+      ],
+      "coordinate": {
+        "source": "ie",
+        "name": "Merrion Square",
+        "feature": "CMN",
+        "url": "https://www.geonames.org/6690999/",
+        "evidence": "secondary"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/Merrion Square",
+        "at": [
+          478.6,
+          425.9
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 147,
+        "page": 1545,
+        "column": 1,
+        "entry": "Merrion Square South, between Fitzwilliam Street Lower and Merrion Street Upper."
+      }
+    },
+    {
+      "id": "sweny",
+      "label": "Sweny’s pharmacy",
+      "radiusM": 25,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 5,
+        "lines": [
+          3851,
+          3864
+        ],
+        "sha256": "bf642a90f0896592a68843180eeed90aa9fb7156b6ec5815d4d7a674ddb78f04"
+      },
+      "note": "Shop anchor for map 9. Compare the retrospect at 28464–66.",
+      "lat": 53.34188,
+      "lon": -6.25056,
+      "at": [
+        1728.9,
+        2081.0
+      ],
+      "coordinate": {
+        "url": "https://en.wikipedia.org/wiki/Sweny%27s_Pharmacy",
+        "locator": "Coordinates, decimal pair",
+        "evidence": "secondary"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/Sweny’s Pharmacy",
+        "at": [
+          472.9,
+          411.0
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 136,
+        "page": 1534,
+        "column": 1,
+        "entry": "Lincoln Place 1, F. W. Sweny and Co., dispensing chemists."
+      }
+    },
+    {
+      "id": "tea",
+      "label": "Belfast and Oriental Tea",
+      "radiusM": 40,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 5,
+        "lines": [
+          3274,
+          3276
+        ],
+        "sha256": "aa4f93ad26b4b5268dd92b0c5b524edc54e26e4f25e0c603204cf3258eba5153"
+      },
+      "note": "West window from which the crossing begins.",
+      "lat": 53.343769,
+      "lon": -6.249797,
+      "at": [
+        1779.7,
+        1870.8
+      ],
+      "coordinate": {
+        "source": "guide",
+        "evidence": "inferred",
+        "map": "9",
+        "marker": 8,
+        "pixel": [
+          288,
+          386
+        ],
+        "url": "https://riverrun.org.uk/JJD2.pdf#page=39"
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 220,
+        "page": 1618,
+        "column": 1,
+        "entry": "Westland Row 6, Belfast and Oriental Tea."
+      }
+    },
+    {
+      "id": "post",
+      "label": "Westland Row Post Office",
+      "radiusM": 40,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 5,
+        "lines": [
+          3309,
+          3331
+        ],
+        "sha256": "c41944d78f02f44912b638d37e01d6669693a61d1293326b9a8f59eb682dfb42"
+      },
+      "note": "East counter. Same block as the rail company. The tea window has a separate marker.",
+      "lat": 53.343738,
+      "lon": -6.249389,
+      "at": [
+        1806.9,
+        1874.3
+      ],
+      "coordinate": {
+        "source": "guide",
+        "evidence": "inferred",
+        "map": "9",
+        "marker": 9,
+        "pixel": [
+          304,
+          388
+        ],
+        "url": "https://riverrun.org.uk/JJD2.pdf#page=39"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/Westland Row Post Office",
+        "at": [
+          479.8,
+          397.7
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 221,
+        "page": 1619,
+        "column": 1,
+        "entry": "Westland Row 49 and 50, Postal Telegraph Office."
+      }
+    },
+    {
+      "id": "chapel",
+      "label": "All Hallows",
+      "radiusM": 50,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 5,
+        "lines": [
+          3682,
+          3684
+        ],
+        "sha256": "ad38ee933d332ad1f19efa0e6874d57e15a262fa8f138d5aa43732db53cc646c"
+      },
+      "note": "Back door in the text. The coordinate marks the church.",
+      "lat": 53.34311,
+      "lon": -6.249,
+      "at": [
+        1832.8,
+        1944.2
+      ],
+      "coordinate": {
+        "url": "https://en.wikipedia.org/wiki/St_Andrew%27s_Church,_Westland_Row,_Dublin",
+        "locator": "Coordinates, decimal pair",
+        "evidence": "secondary"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/All Hallows Church",
+        "at": [
+          476.9,
+          401.2
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 221,
+        "page": 1619,
+        "column": 1,
+        "entry": "Westland Row, St Andrew’s or All Hallows before the presbytery."
+      }
+    },
+    {
+      "id": "westland",
+      "label": "Westland Row station",
+      "radiusM": 120,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 14,
+        "lines": [
+          19578,
+          19580
+        ],
+        "sha256": "917bf83457493db7650646284f66ac5510b9f35cde3b2a44a1b0caae9e38213a"
+      },
+      "note": "Modern Pearse station footprint. The line reports a meeting instruction.",
+      "geonameId": 12508702,
+      "lat": 53.3432,
+      "lon": -6.24772,
+      "at": [
+        1918.0,
+        1934.1
+      ],
+      "coordinate": {
+        "source": "ie",
+        "name": "Dublin Pearse Station",
+        "feature": "RSTN",
+        "url": "https://www.geonames.org/12508702/",
+        "evidence": "secondary"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/Westland Row Station",
+        "at": [
+          482.1,
+          401.5
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 221,
+        "page": 1619,
+        "column": 1,
+        "entry": "Westland Row 48–52, railway companies."
+      }
+    },
+    {
+      "id": "amiens",
+      "label": "Amiens Street terminus",
+      "radiusM": 135,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 16,
+        "lines": [
+          25769,
+          25773
+        ],
+        "sha256": "21a5c5997cbc58432b6fd7eb7d96aa3e366ccf7a0bedfa558f3a0f69bfc64e00"
+      },
+      "note": "Modern Connolly station. The pair walk toward it. See Mullett 45 and Bergin 46 at Montgomery Street on PDF 14, col. 1.",
+      "geonameId": 6949115,
+      "lat": 53.3517,
+      "lon": -6.24917,
+      "at": [
+        1821.5,
+        988.3
+      ],
+      "coordinate": {
+        "source": "ie",
+        "name": "Dublin Connolly railway station",
+        "feature": "RSTN",
+        "url": "https://www.geonames.org/6949115/",
+        "evidence": "secondary"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/Amiens Street Station",
+        "at": [
+          485.1,
+          343.1
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 13,
+        "page": 1411,
+        "column": 3,
+        "entry": "Amiens Street, North Star 26–30, Loop Line 31–33 and Signal House 36."
+      }
+    },
+    {
+      "id": "custom",
+      "label": "Custom House",
+      "radiusM": 95,
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 16,
+        "lines": [
+          25844,
+          25848
+        ],
+        "sha256": "99ed96fbbd4b44aeb2b3c11a8434b7a57ec72573406cdebc532bdb0b205b8fce"
+      },
+      "note": "They pass behind the building. No interior stop.",
+      "geonameId": 12382196,
+      "lat": 53.34866,
+      "lon": -6.25317,
+      "at": [
+        1555.1,
+        1326.6
+      ],
+      "coordinate": {
+        "source": "ie",
+        "name": "Custom House",
+        "feature": "CSTM",
+        "url": "https://www.geonames.org/12382196/",
+        "evidence": "secondary"
+      },
+      "live": {
+        "path": "data/ulysses/places.json",
+        "pointer": "/settlements/Custom House",
+        "at": [
+          462.4,
+          365.2
+        ]
+      },
+      "directory": {
+        "source": "thoms",
+        "evidence": "primary",
+        "pdf": 28,
+        "page": 1426,
+        "column": 3,
+        "entry": "Custom House list of offices before Beresford Place Lane."
+      }
+    }
+  ],
+  "disputes": [
+    {
+      "id": "duke",
+      "evidence": "disputed",
+      "control": "byrne",
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 17,
+        "lines": [
+          28460,
+          28462
+        ],
+        "sha256": "8604deb52306884ae645e0d24bfd5155e60913f265ef6bf7034880d5b6abb322"
+      },
+      "joyce": 14,
+      "directory": 21,
+      "guidePage": 121,
+      "decision": "Keep both. The guide suggests a copying slip because both entries were second in their subsections. Motive is unproved."
+    },
+    {
+      "id": "kildare",
+      "evidence": "disputed",
+      "control": "library",
+      "literary": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 17,
+        "lines": [
+          29338,
+          29341
+        ],
+        "sha256": "db69ae5bc6c210932fd337b74d5dc3f348d9f216352cbc1c96380e35fbaf9605"
+      },
+      "joyce": 10,
+      "guide": 9,
+      "directoryAtTen": "Church of Ireland Training College",
+      "guidePage": 141,
+      "decision": "Number 9 is secondary. The scan gives institutional sequence and the rival occupant at 10–11."
+    }
+  ],
+  "legs": [
+    {
+      "id": "tea-to-post",
+      "route": "lotus",
+      "start": "tea",
+      "end": "post",
+      "span": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 5,
+        "lines": [
+          3274,
+          3331
+        ],
+        "sha256": "43c923ed14f0690009dd143d8456f134f16e15f9495a0feaa031e6b9df277953"
+      },
+      "evidence": "inferred",
+      "geometry": "schematic chord",
+      "chordM": 27.4
+    },
+    {
+      "id": "post-to-chapel",
+      "route": "lotus",
+      "start": "post",
+      "end": "chapel",
+      "span": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 5,
+        "lines": [
+          3309,
+          3684
+        ],
+        "sha256": "3c94f1a7e6b5534bdc14ceb1bc06449af50f9ba003a709715c91c58c6baea6eb"
+      },
+      "evidence": "inferred",
+      "geometry": "ordered gap",
+      "chordM": 74.5
+    },
+    {
+      "id": "chapel-to-sweny",
+      "route": "lotus",
+      "start": "chapel",
+      "end": "sweny",
+      "span": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 5,
+        "lines": [
+          3682,
+          3864
+        ],
+        "sha256": "e7030f887518e985f37857ad62d0c4fdc48507d7e0439b1d944d3dc6b9ffc431"
+      },
+      "evidence": "inferred",
+      "geometry": "schematic chord",
+      "chordM": 171.8
+    },
+    {
+      "id": "lemon-to-bridge",
+      "route": "lunch",
+      "start": "lemon",
+      "end": "bridge",
+      "span": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          7181,
+          7233
+        ],
+        "sha256": "264951546b122b5aa38947e8e86c97a9dbd81d0cad04dc2f4983b039a708ca1e"
+      },
+      "evidence": "inferred",
+      "geometry": "schematic chord",
+      "chordM": 99.2
+    },
+    {
+      "id": "bridge-to-brown",
+      "route": "lunch",
+      "start": "bridge",
+      "end": "brown",
+      "span": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          7231,
+          7985
+        ],
+        "sha256": "146a4864fe5c0cdfd6e30fd741998d7149a2cd62ab91aec5f772fd1974465874"
+      },
+      "evidence": "inferred",
+      "geometry": "ordered gap",
+      "chordM": 538.6
+    },
+    {
+      "id": "brown-to-combridge",
+      "route": "lunch",
+      "start": "brown",
+      "end": "combridge",
+      "span": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          7982,
+          8012
+        ],
+        "sha256": "5fa2473c7cf53a4d8afc591f260ee54c9422eee13adab5ca6a1d65fae9b23478"
+      },
+      "evidence": "inferred",
+      "geometry": "schematic chord",
+      "chordM": 22.8
+    },
+    {
+      "id": "combridge-to-burton",
+      "route": "lunch",
+      "start": "combridge",
+      "end": "burton",
+      "span": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          8009,
+          8028
+        ],
+        "sha256": "064707781578a0c73c6cd243112d4c9d7d352324ab805fde2c1b9c4c0b69e62f"
+      },
+      "evidence": "inferred",
+      "geometry": "schematic chord",
+      "chordM": 51.4
+    },
+    {
+      "id": "burton-to-byrne",
+      "route": "lunch",
+      "start": "burton",
+      "end": "byrne",
+      "span": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          8026,
+          8136
+        ],
+        "sha256": "9b68c98f3d00124b6e1d3aa4141144abb5ff6ca66dc2e59c777887a79b58a650"
+      },
+      "evidence": "inferred",
+      "geometry": "schematic chord",
+      "chordM": 25.3
+    },
+    {
+      "id": "byrne-to-stewart",
+      "route": "lunch",
+      "start": "byrne",
+      "end": "stewart",
+      "span": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          8135,
+          8692
+        ],
+        "sha256": "bfe7162d1db1366b5c6cdce927b4b8a700f4480471ea51774adec2091ac2c829"
+      },
+      "evidence": "inferred",
+      "geometry": "ordered gap",
+      "chordM": 191.3
+    },
+    {
+      "id": "stewart-to-doran",
+      "route": "lunch",
+      "start": "stewart",
+      "end": "doran",
+      "span": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          8690,
+          8712
+        ],
+        "sha256": "7e4750ffeee9019f1d18fb9e0ec1985e63fb45dfc6e8d950d9ce022bb15a57ce"
+      },
+      "evidence": "inferred",
+      "geometry": "schematic chord",
+      "chordM": 57.1
+    },
+    {
+      "id": "doran-to-museum",
+      "route": "lunch",
+      "start": "doran",
+      "end": "museum",
+      "span": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 8,
+        "lines": [
+          8710,
+          8755
+        ],
+        "sha256": "23ca0480aaaa3ff54cd03c24ea72f5bf2f3721beef1f65fedbaf706e2354a466"
+      },
+      "evidence": "inferred",
+      "geometry": "schematic chord",
+      "chordM": 127.6
+    },
+    {
+      "id": "amiens-to-custom",
+      "route": "eumaeus",
+      "start": "amiens",
+      "end": "custom",
+      "span": {
+        "source": "pg",
+        "evidence": "primary",
+        "episode": 16,
+        "lines": [
+          25769,
+          25848
+        ],
+        "sha256": "84e36aac8a03d8a624b3882a97ed4dad463052dab32c64619bced6e92004ae87"
+      },
+      "evidence": "inferred",
+      "geometry": "ordered gap",
+      "chordM": 430.6
+    }
+  ],
+  "routeRule": "Bloom is the walker in episodes 5 and 8. Bloom and Stephen walk together in 16. Chords measure separation between anchors, never actual walked distance. Break the stroke at ordered gaps. Keep coincident uncertainty halos independent.",
+  "selfCheck": "import copy,hashlib,json,math,os,re\nfrom pathlib import Path\ndef sha(b):return hashlib.sha256(b).hexdigest()\nd=json.loads(Path('research/companions-v3/urban-insets/ulysses.json').read_text())\nlive=json.loads(Path('data/ulysses/places.json').read_text())\nbase=os.getenv('MYTHOGRAPH_URBAN_DIR')\nif base:\n raw=Path(base,'4300.txt').read_bytes()\n dump=Path(base,'IE.txt').read_bytes()\n assert sha(raw)==d['sources']['pg']['sha256'] and sha(dump)==d['sources']['ie']['sha256']\n lines=raw.decode().splitlines()\n heads=[i for i,x in enumerate(lines,1) if re.fullmatch(r'\\[ \\d+ \\]',x)]\n assert len(heads)==18\n geo={int(x.split('\\t')[0]):x.split('\\t') for x in dump.decode().splitlines()}\ndef verify(p):\n C={x['id']:x for x in p['controls']}\n assert len(C)==len(p['controls'])==25\n assert sum('directory' in x for x in C.values())==22 and sum('live' in x for x in C.values())==18\n assert p['panel']['origin']==[53.348,-6.257]\n def check(r):\n  a,b=r['lines']\n  assert 0<a<=b and r['evidence']=='primary' and len(r['sha256'])==64\n  if base:\n   assert sha('\\n'.join(lines[a-1:b]).encode())==r['sha256']\n   assert sum(i<=a for i in heads)==sum(i<=b for i in heads)==r['episode']\n for x in C.values():\n  check(x['literary'])\n  assert 20<=x['radiusM']<=180\n  a,b=x['lat'],x['lon']\n  assert 53.33<a<53.36 and -6.27<b<-6.24\n  assert x['at']==[round(1300+(b+6.257)*66600,1),round(1400-(a-53.348)*111280,1)]\n  if 'live' in x:\n   r=x['live'];_,k,v=r['pointer'].split('/')\n   assert r['path']=='data/ulysses/places.json' and live[k][v]['at']==r['at']\n  if 'directory' in x:\n   t=x['directory']\n   assert t['page']==1398+t['pdf'] and t['column'] in [1,2,3] and t['evidence']=='primary'\n  c=x['coordinate']\n  if 'map' in c:\n   v=p['calibration'][c['map']];o=C[v['anchor']];i,j=c['pixel'];u,z=v['pixel'];m=100/v['pixelsPer100M']\n   assert c['evidence']=='inferred'\n   assert (a,b)==(round(o['lat']-(j-z)*m/111280,6),round(o['lon']+(i-u)*m/66600,6))\n  if 'geonameId' in x:\n   assert str(x['geonameId']) in c['url']\n   if base:\n    row=geo[x['geonameId']]\n    assert (row[1],float(row[4]),float(row[5]),row[7])==(c['name'],a,b,c['feature'])\n assert C['eccles']['directory']['page']==1482 and '7 vacant' in C['eccles']['directory']['entry']\n assert C['gpo']['live']==C['pillar']['live'] and C['gpo']['at']!=C['pillar']['at']\n assert C['tea']['lon']<C['post']['lon'] and C['byrne']['lon']<C['burton']['lon']\n a,b=p['disputes']\n assert (a['joyce'],a['directory'],b['joyce'],b['guide'])==(14,21,10,9)\n assert 'Training College' in b['directoryAtTen']\n for x in p['disputes']:check(x['literary']);assert x['evidence']=='disputed'\n assert len({x['id'] for x in p['legs']})==len(p['legs'])==12\n for r in p['legs']:\n  u,v=C[r['start']],C[r['end']]\n  assert r['id']==u['id']+'-to-'+v['id'] and r['evidence']=='inferred'\n  assert r['span']['lines']==[u['literary']['lines'][0],v['literary']['lines'][1]]\n  check(r['span'])\n  assert r['chordM']==round(math.dist(u['at'],v['at']),1)\n  if r['start']=='post':assert r['geometry']=='ordered gap'\nverify(d)\nfor path,v in [('controls.0.at',[0,0]),('controls.1.geonameId',12),('controls.2.live.at',[1,1]),('controls.0.directory.page',1481),('controls.7.radiusM',0),('controls.19.coordinate.evidence','primary'),('disputes.0.joyce',21),('disputes.1.guide',10),('legs.1.geometry','street'),('legs.3.end','bank'),('legs.0.chordM',0),('controls.10.literary.lines',[1,1])]:\n q=copy.deepcopy(d)\n *parts,k=path.split('.')\n x=q\n for j in parts:x=x[int(j) if j.isdigit() else j]\n x[k]=v\n try:verify(q)\n except AssertionError:continue\n raise ValueError(path)\nprint('Ulysses: 25 controls, 12 legs, 12 mutations rejected. Raw replay',bool(base))\n"
+}

@@ -1,0 +1,2932 @@
+{
+  "id": "mrs-dalloway",
+  "baseline": "ba105d67466b6f605f2ff619cf3a0bdef863b3f1",
+  "title": "Mrs Dalloway | A house in Brook Street",
+  "summary": "Set the flower errand beside Richard’s return, separate the Smiths’ lodgings from Peter’s hotel, and recover a missing street from a 1920s plan. A moving ambulance and its stationary listener need different tracks.",
+  "targets": [
+    "mrs-dalloway",
+    "mrs-dalloway-timeline",
+    "mrs-dalloway-score"
+  ],
+  "confidence": "Full PG 71865. Names and order primary, WGS84 references from GeoNames, historic centreline samples and fitted coordinates inferred. The period map is undated after 1922. No exact household parcels, bell audibility contours, day of month or ambulance identity established.",
+  "sources": [
+    {
+      "id": "pg",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway. PG 71865 updated 4 August 2026",
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865.txt",
+      "sha256": "949709f2afc38690e88703238b24d3f521d627ebacccf8ac82f972a82d4a622b",
+      "locator": "UTF-8 splitlines, 1-based inclusive, header retained. Hash original bytes. Passage hashes use LF joins without a terminal LF."
+    },
+    {
+      "id": "gb",
+      "type": "secondary",
+      "url": "https://download.geonames.org/export/dump/GB.zip",
+      "label": "GeoNames GB.txt, CC BY 4.0",
+      "sha256": "177ed0d6ec4b163226d8fd48a1f6027d62dd1fdc077a7206dd92fde07a6640b1",
+      "locator": "Decompressed country file, tab fields 1, 2, 5, 6 and 8. Modern controls only."
+    },
+    {
+      "id": "plan",
+      "type": "primary",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/1920s_Bartholomew_Fire_Brigade_Map_of_London%2C_England_-_Geographicus_-_London-bartholomew.jpg",
+      "record": "https://commons.wikimedia.org/wiki/File:1920s_Bartholomew_Fire_Brigade_Map_of_London,_England_-_Geographicus_-_London-bartholomew.jpg",
+      "label": "Bartholomew’s Plan of London, fire brigade issue, Geographicus via Commons. Undated after 1922.",
+      "sha256": "e11399604696606a9e137173cc2fedb6f547ba9972ffd328586763fc4724f594",
+      "locator": "9000 × 6715 original. Coordinates in cropPx are relative to the 1830 × 1580 crop starting at original pixel (3250,2420), right and down. Landmarks are manual readings. Paper seams and generalization preclude frontage precision."
+    },
+    {
+      "id": "shop",
+      "url": "https://www.hatchards.co.uk/shop/piccadilly",
+      "label": "Hatchards Piccadilly",
+      "locator": "Address, 187 Piccadilly. Modern reference only.",
+      "type": "secondary"
+    },
+    {
+      "id": "archive",
+      "url": "https://housefraserarchive.ac.uk/company/?id=c0512",
+      "label": "House of Fraser Archive, Army & Navy Co-operative Society Ltd",
+      "locator": "Company history, opening Victoria Street premises and post-war membership. Street corroboration only.",
+      "type": "secondary"
+    }
+  ],
+  "registration": {
+    "ties": [
+      {
+        "geonameId": 2654409,
+        "name": "Buckingham Palace",
+        "lat": 51.50094,
+        "lon": -0.14289,
+        "feature": "PAL",
+        "url": "https://www.geonames.org/2654409/",
+        "cropPx": [
+          515,
+          1367
+        ],
+        "residualM": 25.5
+      },
+      {
+        "geonameId": 12402338,
+        "name": "Victoria Memorial",
+        "lat": 51.50186,
+        "lon": -0.14059,
+        "feature": "MNMT",
+        "url": "https://www.geonames.org/12402338/",
+        "cropPx": [
+          558,
+          1332
+        ],
+        "residualM": 40.4
+      },
+      {
+        "geonameId": 6618994,
+        "name": "Big Ben",
+        "lat": 51.5006,
+        "lon": -0.12465,
+        "feature": "MNMT",
+        "url": "https://www.geonames.org/6618994/",
+        "cropPx": [
+          911,
+          1374
+        ],
+        "residualM": 9.9
+      },
+      {
+        "geonameId": 6618996,
+        "name": "Westminster Abbey",
+        "lat": 51.49937,
+        "lon": -0.12846,
+        "feature": "CH",
+        "url": "https://www.geonames.org/6618996/",
+        "cropPx": [
+          844,
+          1423
+        ],
+        "residualM": 46.3
+      },
+      {
+        "geonameId": 6619832,
+        "name": "Trafalgar Square",
+        "lat": 51.50805,
+        "lon": -0.12816,
+        "feature": "SQR",
+        "url": "https://www.geonames.org/6619832/",
+        "cropPx": [
+          834,
+          1128
+        ],
+        "residualM": 42.8
+      },
+      {
+        "geonameId": 6697862,
+        "name": "British Museum",
+        "lat": 51.51945,
+        "lon": -0.12708,
+        "feature": "MUS",
+        "url": "https://www.geonames.org/6697862/",
+        "cropPx": [
+          876,
+          730
+        ],
+        "residualM": 23.9
+      },
+      {
+        "geonameId": 10858976,
+        "name": "Russell Square",
+        "lat": 51.52153,
+        "lon": -0.1263,
+        "feature": "PPL",
+        "url": "https://www.geonames.org/10858976/",
+        "cropPx": [
+          892,
+          647
+        ],
+        "residualM": 16.6
+      },
+      {
+        "geonameId": 6954787,
+        "name": "Regent's Park Underground Station",
+        "lat": 51.5236,
+        "lon": -0.14687,
+        "feature": "MTRO",
+        "url": "https://www.geonames.org/6954787/",
+        "cropPx": [
+          439,
+          591
+        ],
+        "residualM": 51.7
+      },
+      {
+        "geonameId": 2640727,
+        "name": "Oxford Circus Underground Station",
+        "lat": 51.51517,
+        "lon": -0.14181,
+        "feature": "MTRO",
+        "url": "https://www.geonames.org/2640727/",
+        "cropPx": [
+          562,
+          862
+        ],
+        "residualM": 40.2
+      },
+      {
+        "geonameId": 6954824,
+        "name": "Tottenham Court Road Underground Station",
+        "lat": 51.51644,
+        "lon": -0.13095,
+        "feature": "MTRO",
+        "url": "https://www.geonames.org/6954824/",
+        "cropPx": [
+          801,
+          822
+        ],
+        "residualM": 47.8
+      },
+      {
+        "geonameId": 6954719,
+        "name": "Holborn Underground Station",
+        "lat": 51.51733,
+        "lon": -0.1201,
+        "feature": "MTRO",
+        "url": "https://www.geonames.org/6954719/",
+        "cropPx": [
+          1009,
+          788
+        ],
+        "residualM": 51.9
+      },
+      {
+        "geonameId": 11428715,
+        "name": "Wellington Arch",
+        "lat": 51.50255,
+        "lon": -0.15089,
+        "feature": "ARCH",
+        "url": "https://www.geonames.org/11428715/",
+        "cropPx": [
+          355,
+          1288
+        ],
+        "residualM": 55.7
+      }
+    ],
+    "lat": [
+      51.540210101930576,
+      2.0261703017195078e-07,
+      -2.8932393066569934e-05
+    ],
+    "lon": [
+      -0.16804777257118178,
+      4.632323217663098e-05,
+      7.795310122944836e-07
+    ],
+    "method": "Unweighted least squares on digitized anchors. Multiply each coefficient row by [1,x,y]. Residual metres use 111200 north and 69200 east per degree. In-sample fit only.",
+    "rmsM": 40.4
+  },
+  "policy": "Use radiusM as a minimum editorial search buffer around each representative point. It is neither a statistical error nor the extent of a street or district. For uncertain house and shop locations keep the full named corridor available. Round coordinates to five decimals only for interoperability. Period points use the affine fit. Modern points use the country dump unchanged. All fictional site placements inferred.",
+  "controls": [
+    {
+      "geonameId": 6618994,
+      "name": "Big Ben",
+      "lat": 51.5006,
+      "lon": -0.12465,
+      "feature": "MNMT",
+      "url": "https://www.geonames.org/6618994/",
+      "source": "gb",
+      "id": "clock",
+      "radiusM": 35,
+      "note": "Big Ben marks Clarissa’s crossing. Treat the chime as sound.",
+      "lines": [
+        134,
+        137
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Big Ben & Parliament/at",
+        "expected": [
+          872.2,
+          745.2
+        ]
+      }
+    },
+    {
+      "geonameId": 6618996,
+      "name": "Westminster Abbey",
+      "lat": 51.49937,
+      "lon": -0.12846,
+      "feature": "CH",
+      "url": "https://www.geonames.org/6618996/",
+      "source": "gb",
+      "id": "abbey",
+      "radiusM": 120,
+      "note": "Registration landmark beside Dean’s Yard. Abbey itself is contextual.",
+      "lines": [
+        3848,
+        3851
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Westminster Abbey/at",
+        "expected": [
+          838.4,
+          770.4
+        ]
+      }
+    },
+    {
+      "name": "Victoria Street",
+      "lat": 51.49805,
+      "lon": -0.13513,
+      "cropPx": [
+        686,
+        1462
+      ],
+      "source": "plan",
+      "id": "victoria",
+      "radiusM": 380,
+      "note": "Clarissa crosses Victoria Street. The text gives no intersection.",
+      "lines": [
+        136,
+        137
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Victoria Street/at",
+        "expected": [
+          773.4,
+          805.3
+        ]
+      }
+    },
+    {
+      "name": "Army and Navy Stores",
+      "lat": 51.49737,
+      "lon": -0.13812,
+      "cropPx": [
+        621,
+        1485
+      ],
+      "source": "plan",
+      "id": "stores",
+      "radiusM": 180,
+      "note": "Army and Navy Stores, tobacco department. Victoria Street proxy per archive.",
+      "lines": [
+        4252,
+        4256
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Army & Navy Stores/at",
+        "expected": [
+          739.6,
+          809.1
+        ]
+      }
+    },
+    {
+      "geonameId": 7303426,
+      "name": "St James's Park",
+      "lat": 51.50323,
+      "lon": -0.13392,
+      "feature": "PRK",
+      "url": "https://www.geonames.org/7303426/",
+      "source": "gb",
+      "id": "james",
+      "radiusM": 340,
+      "note": "Clarissa continues a remembered argument in St James’s Park.",
+      "lines": [
+        228,
+        239
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/St. James’s Park/at",
+        "expected": [
+          756.5,
+          708.5
+        ]
+      }
+    },
+    {
+      "geonameId": 2654409,
+      "name": "Buckingham Palace",
+      "lat": 51.50094,
+      "lon": -0.14289,
+      "feature": "PAL",
+      "url": "https://www.geonames.org/2654409/",
+      "source": "gb",
+      "id": "palace",
+      "radiusM": 130,
+      "note": "Crowd at Buckingham Palace gates. Palace centroid.",
+      "lines": [
+        602,
+        606
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Buckingham Palace/at",
+        "expected": [
+          663.8,
+          731.7
+        ]
+      }
+    },
+    {
+      "geonameId": 12402338,
+      "name": "Victoria Memorial",
+      "lat": 51.50186,
+      "lon": -0.14059,
+      "feature": "MNMT",
+      "url": "https://www.geonames.org/12402338/",
+      "source": "gb",
+      "id": "memorial",
+      "radiusM": 50,
+      "note": "Richard looks at the Victoria Memorial.",
+      "lines": [
+        3833,
+        3839
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "geonameId": 7303425,
+      "name": "Green Park",
+      "lat": 51.50413,
+      "lon": -0.14415,
+      "feature": "PRK",
+      "url": "https://www.geonames.org/7303425/",
+      "source": "gb",
+      "id": "green",
+      "radiusM": 300,
+      "note": "Richard crosses Green Park.",
+      "lines": [
+        3809,
+        3814
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Green Park/at",
+        "expected": [
+          620.4,
+          673.6
+        ]
+      }
+    },
+    {
+      "geonameId": 6697762,
+      "name": "Whitehall",
+      "lat": 51.50538,
+      "lon": -0.12664,
+      "feature": "RD",
+      "url": "https://www.geonames.org/6697762/",
+      "source": "gb",
+      "id": "whitehall",
+      "radiusM": 350,
+      "note": "Peter falls in step on Whitehall. Road sample, no Cenotaph pinpoint.",
+      "lines": [
+        1674,
+        1682
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Whitehall (The Cenotaph)/at",
+        "expected": [
+          852.9,
+          710.4
+        ]
+      }
+    },
+    {
+      "geonameId": 6619832,
+      "name": "Trafalgar Square",
+      "lat": 51.50805,
+      "lon": -0.12816,
+      "feature": "SQR",
+      "url": "https://www.geonames.org/6619832/",
+      "source": "gb",
+      "id": "trafalgar",
+      "radiusM": 110,
+      "note": "The square overwhelms Peter.",
+      "lines": [
+        1714,
+        1717
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Trafalgar Square/at",
+        "expected": [
+          830.0,
+          603.9
+        ]
+      }
+    },
+    {
+      "geonameId": 12519732,
+      "name": "Haymarket",
+      "lat": 51.50884,
+      "lon": -0.13201,
+      "feature": "RD",
+      "url": "https://www.geonames.org/12519732/",
+      "source": "gb",
+      "id": "haymarket",
+      "radiusM": 170,
+      "note": "Young woman crosses in the direction of the Haymarket.",
+      "lines": [
+        1730,
+        1733
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "geonameId": 6615534,
+      "name": "Piccadilly",
+      "lat": 51.50832,
+      "lon": -0.13965,
+      "feature": "ST",
+      "url": "https://www.geonames.org/6615534/",
+      "source": "gb",
+      "id": "piccadilly",
+      "radiusM": 260,
+      "note": "Park gates and a view of Piccadilly. Gate left unnamed.",
+      "lines": [
+        259,
+        260
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Piccadilly/at",
+        "expected": [
+          681.8,
+          607.8
+        ]
+      }
+    },
+    {
+      "name": "Hatchards",
+      "lat": 51.50904,
+      "lon": -0.13714,
+      "cropPx": [
+        649,
+        1082
+      ],
+      "source": "plan",
+      "id": "hatchards",
+      "radiusM": 110,
+      "note": "Bookshop window. Approximate Piccadilly frontage using shop address.",
+      "lines": [
+        294,
+        299
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Hatchards/at",
+        "expected": [
+          715.6,
+          592.3
+        ]
+      }
+    },
+    {
+      "name": "Bond Street",
+      "lat": 51.5102,
+      "lon": -0.1431,
+      "cropPx": [
+        521,
+        1041
+      ],
+      "source": "plan",
+      "id": "bond",
+      "radiusM": 380,
+      "note": "Bond Street corridor, representative midpoint south of the plan seam.",
+      "lines": [
+        336,
+        340
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Mulberry’s Florist (Bond St)/at",
+        "expected": [
+          652.9,
+          542.0
+        ]
+      }
+    },
+    {
+      "name": "Mulberry’s, Bond Street",
+      "lat": 51.51103,
+      "lon": -0.14387,
+      "cropPx": [
+        505,
+        1012
+      ],
+      "source": "plan",
+      "id": "mulberry",
+      "radiusM": 440,
+      "note": "Fictional florist reached by Clarissa. Do not infer a house number.",
+      "lines": [
+        393,
+        398
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Mulberry’s Florist (Bond St)/at",
+        "expected": [
+          652.9,
+          542.0
+        ]
+      }
+    },
+    {
+      "geonameId": 12519725,
+      "name": "St. James’s Street",
+      "lat": 51.50654,
+      "lon": -0.13931,
+      "feature": "RD",
+      "url": "https://www.geonames.org/12519725/",
+      "source": "gb",
+      "id": "st-james-street",
+      "radiusM": 180,
+      "note": "The car crosses Piccadilly and turns down St James’s Street.",
+      "lines": [
+        579,
+        581
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/St. James’s Street/at",
+        "expected": [
+          697.5,
+          638.8
+        ]
+      }
+    },
+    {
+      "geonameId": 8030780,
+      "name": "The Mall",
+      "lat": 51.50492,
+      "lon": -0.13323,
+      "feature": "RD",
+      "url": "https://www.geonames.org/8030780/",
+      "source": "gb",
+      "id": "mall",
+      "radiusM": 340,
+      "note": "The car enters the Mall.",
+      "lines": [
+        630,
+        634
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "Brook Street",
+      "lat": 51.51232,
+      "lon": -0.14756,
+      "cropPx": [
+        426,
+        967
+      ],
+      "source": "plan",
+      "id": "brook",
+      "radiusM": 390,
+      "note": "Lady Bruton’s house is in Brook Street. Address unknown.",
+      "lines": [
+        3553,
+        3559
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Brook Street/at",
+        "expected": [
+          612.0,
+          511.0
+        ]
+      }
+    },
+    {
+      "name": "Conduit Street",
+      "lat": 51.51075,
+      "lon": -0.14339,
+      "cropPx": [
+        515,
+        1022
+      ],
+      "source": "plan",
+      "id": "conduit",
+      "radiusM": 190,
+      "note": "Richard leaves Hugh at a Conduit Street corner.",
+      "lines": [
+        3767,
+        3771
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "geonameId": 10942793,
+      "name": "Regent St",
+      "lat": 51.51128,
+      "lon": -0.139,
+      "feature": "RD",
+      "url": "https://www.geonames.org/10942793/",
+      "source": "gb",
+      "id": "regent-street",
+      "radiusM": 295,
+      "note": "The young woman crosses Piccadilly and continues up Regent Street.",
+      "lines": [
+        1768,
+        1772
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Regent Street/at",
+        "expected": [
+          705.9,
+          538.1
+        ]
+      }
+    },
+    {
+      "geonameId": 6690578,
+      "name": "Oxford Street",
+      "lat": 51.51475,
+      "lon": -0.14608,
+      "feature": "ST",
+      "url": "https://www.geonames.org/6690578/",
+      "source": "gb",
+      "id": "oxford",
+      "radiusM": 560,
+      "note": "Shop clock above Oxford Street. No identified frontage.",
+      "lines": [
+        3371,
+        3376
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Oxford Street/at",
+        "expected": [
+          732.4,
+          453.0
+        ]
+      }
+    },
+    {
+      "name": "Oxford Street crossing",
+      "lat": 51.51538,
+      "lon": -0.14134,
+      "cropPx": [
+        562,
+        862
+      ],
+      "source": "plan",
+      "id": "oxford-cross",
+      "radiusM": 170,
+      "note": "Route-based Oxford crossing near Oxford Circus.",
+      "lines": [
+        1775,
+        1780
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Oxford Circus/at",
+        "expected": [
+          663.8,
+          464.6
+        ]
+      }
+    },
+    {
+      "name": "Great Portland Street",
+      "lat": 51.51675,
+      "lon": -0.14078,
+      "cropPx": [
+        575,
+        815
+      ],
+      "source": "plan",
+      "id": "great-portland",
+      "radiusM": 310,
+      "note": "She crosses Great Portland Street before turning into an unnamed street.",
+      "lines": [
+        1775,
+        1780
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "geonameId": 6619474,
+      "name": "Regent’s Park",
+      "lat": 51.53075,
+      "lon": -0.15415,
+      "feature": "PRK",
+      "url": "https://www.geonames.org/6619474/",
+      "source": "gb",
+      "id": "regents",
+      "radiusM": 780,
+      "note": "Regent’s Park area, Peter’s arrival.",
+      "lines": [
+        1822,
+        1825
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Regent’s Park/at",
+        "expected": [
+          534.9,
+          197.4
+        ]
+      }
+    },
+    {
+      "name": "Broad Walk",
+      "lat": 51.52979,
+      "lon": -0.14849,
+      "cropPx": [
+        416,
+        363
+      ],
+      "source": "plan",
+      "id": "broad",
+      "radiusM": 670,
+      "note": "Broad Walk axis, no precise seat. The plan places the walk east of the Royal Botanic Gardens.",
+      "lines": [
+        683,
+        684
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Broad Walk/at",
+        "expected": [
+          581.8,
+          209.1
+        ]
+      }
+    },
+    {
+      "geonameId": 6954787,
+      "name": "Regent's Park Underground Station",
+      "lat": 51.5236,
+      "lon": -0.14687,
+      "feature": "MTRO",
+      "url": "https://www.geonames.org/6954787/",
+      "source": "gb",
+      "id": "tube",
+      "radiusM": 90,
+      "note": "Singer opposite Regent’s Park station. Station is a reference, no side assigned.",
+      "lines": [
+        2665,
+        2672
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Regent’s Park Tube Station/at",
+        "expected": [
+          607.1,
+          302.0
+        ]
+      }
+    },
+    {
+      "name": "Portland Place",
+      "lat": 51.52038,
+      "lon": -0.14467,
+      "cropPx": [
+        493,
+        689
+      ],
+      "source": "plan",
+      "id": "portland",
+      "radiusM": 285,
+      "note": "Portland Place, the Smiths crossing after hearing the singer.",
+      "lines": [
+        2722,
+        2732
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Portland Place/at",
+        "expected": [
+          624.0,
+          356.2
+        ]
+      }
+    },
+    {
+      "name": "Harley Street",
+      "lat": 51.51793,
+      "lon": -0.14706,
+      "cropPx": [
+        440,
+        773
+      ],
+      "source": "plan",
+      "id": "harley",
+      "radiusM": 450,
+      "note": "Harley Street, appointment at noon. No verified clinic address.",
+      "lines": [
+        3072,
+        3080
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Harley Street (Bradshaw’s Clinic)/at",
+        "expected": [
+          595.1,
+          371.7
+        ]
+      }
+    },
+    {
+      "name": "Tottenham Court Road",
+      "lat": 51.51947,
+      "lon": -0.1333,
+      "cropPx": [
+        738,
+        722
+      ],
+      "source": "plan",
+      "id": "tcr",
+      "radiusM": 460,
+      "note": "Ambulance crosses Tottenham Court Road. Street sample only.",
+      "lines": [
+        4982,
+        4986
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Tottenham Court Road/at",
+        "expected": [
+          768.6,
+          387.1
+        ]
+      }
+    },
+    {
+      "name": "Smiths’ lodgings",
+      "lat": 51.51979,
+      "lon": -0.13206,
+      "cropPx": [
+        765,
+        711
+      ],
+      "source": "plan",
+      "id": "smiths",
+      "radiusM": 500,
+      "note": "Lodgings off Tottenham Court Road. Composite with Bloomsbury at 4911.",
+      "lines": [
+        2885,
+        2886
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Bloomsbury Lodgings/at",
+        "expected": [
+          795.1,
+          398.8
+        ]
+      }
+    },
+    {
+      "geonameId": 6697862,
+      "name": "British Museum",
+      "lat": 51.51945,
+      "lon": -0.12708,
+      "feature": "MUS",
+      "url": "https://www.geonames.org/6697862/",
+      "source": "gb",
+      "id": "museum",
+      "radiusM": 170,
+      "note": "Peter stands by a pillar-box opposite the British Museum. Museum centroid.",
+      "lines": [
+        4996,
+        4999
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "geonameId": 2655333,
+      "name": "Bloomsbury",
+      "lat": 51.52228,
+      "lon": -0.12252,
+      "feature": "PPLX",
+      "url": "https://www.geonames.org/2655333/",
+      "source": "gb",
+      "id": "hotel",
+      "radiusM": 800,
+      "note": "Peter’s hotel somewhere in Bloomsbury. District proxy only.",
+      "lines": [
+        5175,
+        5179
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Bloomsbury Hotel/at",
+        "expected": [
+          848.1,
+          336.8
+        ]
+      }
+    },
+    {
+      "name": "Bedford Place",
+      "lat": 51.51983,
+      "lon": -0.12437,
+      "cropPx": [
+        931,
+        711
+      ],
+      "source": "plan",
+      "id": "bedford",
+      "radiusM": 125,
+      "note": "Bedford Place leading into Russell Square.",
+      "lines": [
+        5342,
+        5346
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "geonameId": 10858976,
+      "name": "Russell Square",
+      "lat": 51.52153,
+      "lon": -0.1263,
+      "feature": "PPL",
+      "url": "https://www.geonames.org/10858976/",
+      "source": "gb",
+      "id": "russell",
+      "radiusM": 165,
+      "note": "Russell Square at the end of the visual axis.",
+      "lines": [
+        5343,
+        5346
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "Dean’s Yard",
+      "lat": 51.4982,
+      "lon": -0.12805,
+      "cropPx": [
+        839,
+        1458
+      ],
+      "source": "plan",
+      "id": "deans",
+      "radiusM": 155,
+      "note": "Richard enters Dean’s Yard approaching home. Yard precinct only.",
+      "lines": [
+        3848,
+        3853
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Clarissa’s House (Dean’s Yard)/at",
+        "expected": [
+          828.8,
+          793.6
+        ]
+      }
+    },
+    {
+      "geonameId": 11983716,
+      "name": "Westminster Cathedral",
+      "lat": 51.49609,
+      "lon": -0.1397,
+      "feature": "CH",
+      "url": "https://www.geonames.org/11983716/",
+      "source": "gb",
+      "id": "cathedral",
+      "radiusM": 100,
+      "note": "Miss Kilman sees Westminster Cathedral’s tower. Distinct from the Abbey.",
+      "lines": [
+        4380,
+        4385
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "geonameId": 6640323,
+      "name": "Strand",
+      "lat": 51.51126,
+      "lon": -0.11924,
+      "feature": "RD",
+      "url": "https://www.geonames.org/6640323/",
+      "source": "gb",
+      "id": "strand",
+      "radiusM": 420,
+      "note": "Elizabeth extends the ride up the Strand.",
+      "lines": [
+        4472,
+        4476
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Strand/at",
+        "expected": [
+          942.0,
+          542.0
+        ]
+      }
+    },
+    {
+      "name": "Chancery Lane at Fleet Street",
+      "lat": 51.51415,
+      "lon": -0.11249,
+      "cropPx": [
+        1184,
+        909
+      ],
+      "source": "plan",
+      "id": "chancery",
+      "radiusM": 150,
+      "note": "She gets off at Chancery Lane. Southern junction inferred from Fleet Street.",
+      "lines": [
+        4483,
+        4487
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Chancery Lane/at",
+        "expected": [
+          1025.1,
+          464.6
+        ]
+      }
+    },
+    {
+      "geonameId": 11552738,
+      "name": "Ludgate Hill",
+      "lat": 51.51396,
+      "lon": -0.10216,
+      "feature": "PPL",
+      "url": "https://www.geonames.org/11552738/",
+      "source": "gb",
+      "id": "fleet",
+      "radiusM": 245,
+      "note": "Elizabeth looks up Fleet Street and walks a short way.",
+      "lines": [
+        4510,
+        4516
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/Fleet Street/at",
+        "expected": [
+          1074.5,
+          485.9
+        ]
+      }
+    },
+    {
+      "geonameId": 6618004,
+      "name": "St Paul’s Cathedral",
+      "lat": 51.51386,
+      "lon": -0.0983,
+      "feature": "CH",
+      "url": "https://www.geonames.org/6618004/",
+      "source": "gb",
+      "id": "paul",
+      "radiusM": 110,
+      "note": "St Paul’s is a direction, no arrival established for Elizabeth.",
+      "lines": [
+        4524,
+        4528
+      ],
+      "evidence": "inferred",
+      "live": {
+        "path": "data/mrs-dalloway/places.json",
+        "pointer": "/settlements/St. Paul’s Cathedral/at",
+        "expected": [
+          1187.8,
+          491.7
+        ]
+      }
+    },
+    {
+      "geonameId": 7117499,
+      "name": "Ludgate Circus",
+      "lat": 51.51417,
+      "lon": -0.10445,
+      "feature": "ST",
+      "url": "https://www.geonames.org/7117499/",
+      "source": "gb",
+      "id": "ludgate",
+      "radiusM": 100,
+      "note": "Aircraft over Ludgate Circus.",
+      "lines": [
+        921,
+        923
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "panels": [
+    {
+      "id": "westminster",
+      "topLeft": [
+        51.51232,
+        -0.14756
+      ],
+      "metresPerUnit": 1.7,
+      "viewBox": [
+        0,
+        0,
+        1133,
+        1262
+      ],
+      "points": {
+        "clock": [
+          1032.6,
+          866.6
+        ],
+        "abbey": [
+          877.5,
+          947.1
+        ],
+        "victoria": [
+          606.0,
+          1033.4
+        ],
+        "stores": [
+          484.3,
+          1077.9
+        ],
+        "james": [
+          655.2,
+          694.6
+        ],
+        "palace": [
+          290.1,
+          844.4
+        ],
+        "memorial": [
+          383.7,
+          784.2
+        ],
+        "green": [
+          238.8,
+          635.7
+        ],
+        "whitehall": [
+          951.6,
+          554.0
+        ],
+        "trafalgar": [
+          889.7,
+          379.3
+        ],
+        "haymarket": [
+          733.0,
+          327.6
+        ],
+        "piccadilly": [
+          422.0,
+          361.6
+        ],
+        "hatchards": [
+          524.2,
+          314.6
+        ],
+        "bond": [
+          281.5,
+          238.7
+        ],
+        "mulberry": [
+          250.2,
+          184.4
+        ],
+        "st-james-street": [
+          435.8,
+          478.1
+        ],
+        "mall": [
+          683.3,
+          584.0
+        ],
+        "brook": [
+          100.0,
+          100.0
+        ],
+        "conduit": [
+          269.7,
+          202.7
+        ],
+        "regent-street": [
+          448.4,
+          168.0
+        ],
+        "deans": [
+          894.2,
+          1023.6
+        ],
+        "cathedral": [
+          419.9,
+          1161.6
+        ]
+      }
+    },
+    {
+      "id": "regents",
+      "topLeft": [
+        51.53075,
+        -0.15415
+      ],
+      "metresPerUnit": 1.8,
+      "viewBox": [
+        0,
+        0,
+        714,
+        1189
+      ],
+      "points": {
+        "regents": [
+          100.0,
+          100.0
+        ],
+        "broad": [
+          317.6,
+          159.3
+        ],
+        "tube": [
+          379.9,
+          541.7
+        ],
+        "portland": [
+          464.5,
+          740.6
+        ],
+        "harley": [
+          372.6,
+          892.0
+        ],
+        "oxford": [
+          410.2,
+          1088.4
+        ],
+        "oxford-cross": [
+          592.5,
+          1049.5
+        ],
+        "great-portland": [
+          614.0,
+          964.9
+        ]
+      }
+    },
+    {
+      "id": "bloomsbury",
+      "topLeft": [
+        51.52228,
+        -0.1333
+      ],
+      "metresPerUnit": 1.15,
+      "viewBox": [
+        0,
+        0,
+        849,
+        474
+      ],
+      "points": {
+        "tcr": [
+          100.0,
+          371.7
+        ],
+        "smiths": [
+          174.6,
+          340.8
+        ],
+        "museum": [
+          474.3,
+          373.6
+        ],
+        "hotel": [
+          748.7,
+          100.0
+        ],
+        "bedford": [
+          637.4,
+          336.9
+        ],
+        "russell": [
+          521.2,
+          172.5
+        ]
+      }
+    },
+    {
+      "id": "strand",
+      "topLeft": [
+        51.51417,
+        -0.12816
+      ],
+      "metresPerUnit": 2.0,
+      "viewBox": [
+        0,
+        0,
+        1234,
+        689
+      ],
+      "points": {
+        "whitehall": [
+          152.6,
+          588.7
+        ],
+        "trafalgar": [
+          100.0,
+          440.3
+        ],
+        "strand": [
+          408.6,
+          261.8
+        ],
+        "chancery": [
+          642.2,
+          101.1
+        ],
+        "fleet": [
+          999.6,
+          111.7
+        ],
+        "paul": [
+          1133.2,
+          117.2
+        ],
+        "ludgate": [
+          920.4,
+          100.0
+        ]
+      }
+    }
+  ],
+  "projection": "Local equirectangular WGS84. x=100+(lon−west)×69200/metresPerUnit, y=100+(north−lat)×111200/metresPerUnit. topLeft stores [north,west] at (100,100). Radius in units is radiusM/metresPerUnit. Clip broad bands to neatline with continuation chevrons. Pair repeated controls by ID. Inter-panel edges use labels at the margins. Scale bar 200 m.",
+  "review": [
+    {
+      "live": {
+        "path": "data/mrs-dalloway/dalloway-02.json",
+        "pointer": "/routes/9/stops",
+        "expected": [
+          "Bruton Street (Lady Bruton’s)"
+        ]
+      },
+      "lines": [
+        3553,
+        3559
+      ],
+      "action": "Replace Lady Bruton’s Bruton Street attribution with Brook Street, also explicit at 3681–3683. No numbered property."
+    },
+    {
+      "live": {
+        "path": "data/mrs-dalloway/dalloway-02.json",
+        "pointer": "/routes/7/stops",
+        "expected": [
+          "Big Ben & Parliament",
+          "St. James’s Park",
+          "Buckingham Palace",
+          "Green Park",
+          "Bruton Street (Lady Bruton’s)",
+          "Bond Street Florist",
+          "Piccadilly",
+          "Green Park",
+          "Buckingham Palace",
+          "St. James’s Park",
+          "Victoria Street",
+          "Clarissa’s House (Dean’s Yard)"
+        ]
+      },
+      "lines": [
+        3767,
+        3774
+      ],
+      "action": "Begin the departure at Brook Street and allow a Conduit Street corner. No supplied Bond Street florist identity for Richard."
+    },
+    {
+      "live": {
+        "path": "data/mrs-dalloway/dalloway-01.json",
+        "pointer": "/routes/0/stops",
+        "expected": [
+          "Clarissa’s House (Dean’s Yard)",
+          "Victoria Street",
+          "St. James’s Park",
+          "Buckingham Palace",
+          "Green Park",
+          "Piccadilly",
+          "Hatchards",
+          "Mulberry’s Florist (Bond St)",
+          "Piccadilly",
+          "Green Park",
+          "Buckingham Palace",
+          "St. James’s Park",
+          "Victoria Street",
+          "Clarissa’s House (Dean’s Yard)"
+        ]
+      },
+      "lines": [
+        228,
+        260
+      ],
+      "action": "No mandatory Palace or Green Park pins between St James’s Park and the Piccadilly view. Show a dashed gap."
+    },
+    {
+      "live": {
+        "path": "data/mrs-dalloway/dalloway-02.json",
+        "pointer": "/routes/0/stops",
+        "expected": [
+          "Clarissa’s House (Dean’s Yard)",
+          "Whitehall (The Cenotaph)",
+          "Trafalgar Square",
+          "Regent Street",
+          "Oxford Circus",
+          "Portland Place",
+          "Broad Walk",
+          "Regent’s Park",
+          "Lincoln’s Inn",
+          "Bloomsbury Hotel"
+        ]
+      },
+      "lines": [
+        1775,
+        1780
+      ],
+      "action": "Use Great Portland Street for the pursued woman’s crossing. Reserve Portland Place for the Smiths."
+    },
+    {
+      "live": {
+        "path": "data/mrs-dalloway/dalloway-03.json",
+        "pointer": "/routes/6/stops",
+        "expected": [
+          "Bloomsbury Hotel",
+          "Tottenham Court Road",
+          "Trafalgar Square",
+          "Whitehall (The Cenotaph)",
+          "Clarissa’s House (Dean’s Yard)"
+        ]
+      },
+      "lines": [
+        5342,
+        5362
+      ],
+      "action": "Add Bedford Place and Russell Square as a sightline before Westminster. An ambulance on Tottenham Court Road belongs to an earlier scene."
+    }
+  ],
+  "date": [
+    {
+      "lines": [
+        148,
+        154
+      ],
+      "cue": "Middle of June"
+    },
+    {
+      "lines": [
+        2355,
+        2356
+      ],
+      "cue": "Peter’s five-year comparison ends in 1923"
+    },
+    {
+      "lines": [
+        3681,
+        3683
+      ],
+      "cue": "Wednesday in Brook Street"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "clarissa",
+      "live": {
+        "path": "data/mrs-dalloway/dalloway-01.json",
+        "pointer": "/routes/0/name",
+        "expected": "Clarissa Dalloway"
+      },
+      "legs": [
+        {
+          "id": "clarissa-1",
+          "from": "victoria",
+          "to": "james",
+          "atLines": [
+            136,
+            228
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "clarissa-2",
+          "from": "james",
+          "to": "piccadilly",
+          "atLines": [
+            228,
+            260
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "clarissa-3",
+          "from": "piccadilly",
+          "to": "hatchards",
+          "atLines": [
+            260,
+            294
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "clarissa-4",
+          "from": "hatchards",
+          "to": "bond",
+          "atLines": [
+            294,
+            315
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "clarissa-5",
+          "from": "bond",
+          "to": "mulberry",
+          "atLines": [
+            315,
+            394
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        }
+      ]
+    },
+    {
+      "id": "car",
+      "live": {
+        "path": "data/mrs-dalloway/dalloway-01.json",
+        "pointer": "/routes/1/name",
+        "expected": "The Motor Car"
+      },
+      "legs": [
+        {
+          "id": "car-1",
+          "from": "mulberry",
+          "to": "piccadilly",
+          "atLines": [
+            437,
+            517
+          ],
+          "mode": "motor",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "car-2",
+          "from": "piccadilly",
+          "to": "st-james-street",
+          "atLines": [
+            517,
+            579
+          ],
+          "mode": "motor",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "car-3",
+          "from": "st-james-street",
+          "to": "mall",
+          "atLines": [
+            579,
+            632
+          ],
+          "mode": "motor",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        }
+      ]
+    },
+    {
+      "id": "peter",
+      "live": {
+        "path": "data/mrs-dalloway/dalloway-02.json",
+        "pointer": "/routes/0/name",
+        "expected": "Peter Walsh"
+      },
+      "legs": [
+        {
+          "id": "peter-1",
+          "from": "victoria",
+          "to": "whitehall",
+          "atLines": [
+            1606,
+            1676
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "peter-2",
+          "from": "whitehall",
+          "to": "trafalgar",
+          "atLines": [
+            1676,
+            1714
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "peter-3",
+          "from": "trafalgar",
+          "to": "haymarket",
+          "atLines": [
+            1714,
+            1731
+          ],
+          "mode": "view",
+          "evidence": "inferred",
+          "render": "sightline"
+        },
+        {
+          "id": "peter-4",
+          "from": "haymarket",
+          "to": "piccadilly",
+          "atLines": [
+            1731,
+            1769
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "peter-5",
+          "from": "piccadilly",
+          "to": "regent-street",
+          "atLines": [
+            1769,
+            1769
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "peter-6",
+          "from": "regent-street",
+          "to": "oxford-cross",
+          "atLines": [
+            1769,
+            1775
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "peter-7",
+          "from": "oxford-cross",
+          "to": "great-portland",
+          "atLines": [
+            1775,
+            1776
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "peter-8",
+          "from": "great-portland",
+          "to": "regents",
+          "atLines": [
+            1776,
+            1822
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        }
+      ]
+    },
+    {
+      "id": "smiths",
+      "live": {
+        "path": "data/mrs-dalloway/dalloway-02.json",
+        "pointer": "/routes/3/name",
+        "expected": "The Warren Smiths"
+      },
+      "legs": [
+        {
+          "id": "smiths-1",
+          "from": "broad",
+          "to": "tube",
+          "atLines": [
+            684,
+            2665
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "smiths-2",
+          "from": "tube",
+          "to": "portland",
+          "atLines": [
+            2665,
+            2730
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "smiths-3",
+          "from": "portland",
+          "to": "harley",
+          "atLines": [
+            2730,
+            3077
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        }
+      ]
+    },
+    {
+      "id": "richard",
+      "live": {
+        "path": "data/mrs-dalloway/dalloway-02.json",
+        "pointer": "/routes/7/name",
+        "expected": "Richard Dalloway"
+      },
+      "legs": [
+        {
+          "id": "richard-1",
+          "from": "brook",
+          "to": "conduit",
+          "atLines": [
+            3557,
+            3769
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "richard-2",
+          "from": "conduit",
+          "to": "green",
+          "atLines": [
+            3769,
+            3810
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "richard-3",
+          "from": "green",
+          "to": "palace",
+          "atLines": [
+            3810,
+            3833
+          ],
+          "mode": "view",
+          "evidence": "inferred",
+          "render": "sightline"
+        },
+        {
+          "id": "richard-4",
+          "from": "palace",
+          "to": "memorial",
+          "atLines": [
+            3833,
+            3838
+          ],
+          "mode": "view",
+          "evidence": "inferred",
+          "render": "sightline"
+        },
+        {
+          "id": "richard-5",
+          "from": "memorial",
+          "to": "deans",
+          "atLines": [
+            3838,
+            3848
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        }
+      ]
+    },
+    {
+      "id": "elizabeth",
+      "live": {
+        "path": "data/mrs-dalloway/dalloway-03.json",
+        "pointer": "/routes/0/name",
+        "expected": "Elizabeth Dalloway"
+      },
+      "legs": [
+        {
+          "id": "elizabeth-1",
+          "from": "victoria",
+          "to": "whitehall",
+          "atLines": [
+            4419,
+            4454
+          ],
+          "mode": "bus",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "elizabeth-2",
+          "from": "whitehall",
+          "to": "strand",
+          "atLines": [
+            4454,
+            4472
+          ],
+          "mode": "bus",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "elizabeth-3",
+          "from": "strand",
+          "to": "chancery",
+          "atLines": [
+            4472,
+            4484
+          ],
+          "mode": "bus",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "elizabeth-4",
+          "from": "chancery",
+          "to": "fleet",
+          "atLines": [
+            4484,
+            4510
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "elizabeth-5",
+          "from": "fleet",
+          "to": "strand",
+          "atLines": [
+            4510,
+            4546
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        }
+      ]
+    },
+    {
+      "id": "evening",
+      "live": {
+        "path": "data/mrs-dalloway/dalloway-03.json",
+        "pointer": "/routes/6/name",
+        "expected": "Peter Walsh"
+      },
+      "legs": [
+        {
+          "id": "evening-1",
+          "from": "hotel",
+          "to": "bedford",
+          "atLines": [
+            5178,
+            5343
+          ],
+          "mode": "walk",
+          "evidence": "inferred",
+          "render": "dashed-order"
+        },
+        {
+          "id": "evening-2",
+          "from": "bedford",
+          "to": "russell",
+          "atLines": [
+            5343,
+            5343
+          ],
+          "mode": "view",
+          "evidence": "inferred",
+          "render": "sightline"
+        }
+      ]
+    }
+  ],
+  "scope": "All legs order cues only. Views do not reset the traveler’s last known position. Peter’s pursuit follows the woman’s reported movements. Leave unnamed turnings open. After Elizabeth alights show a walk, then a heading toward St Paul’s and return to the Strand. Her Westminster bus at 4566–4567 supplies no intermediate return stops.",
+  "links": [
+    {
+      "source": "clock",
+      "target": "victoria",
+      "kind": "sound",
+      "lines": [
+        134,
+        137
+      ],
+      "note": "Chimes at Clarissa’s crossing.",
+      "evidence": "primary"
+    },
+    {
+      "source": "mall",
+      "target": "broad",
+      "kind": "shared sound",
+      "lines": [
+        676,
+        684
+      ],
+      "note": "The aircraft links observers. No ground transfer.",
+      "evidence": "primary"
+    },
+    {
+      "source": "clock",
+      "target": "harley",
+      "kind": "simultaneous",
+      "lines": [
+        3072,
+        3080
+      ],
+      "note": "Noon overlaps dress and appointment.",
+      "evidence": "primary"
+    },
+    {
+      "source": "clock",
+      "target": "deans",
+      "kind": "sound",
+      "lines": [
+        3848,
+        3855
+      ],
+      "note": "Richard approaches home as the hour sounds.",
+      "evidence": "primary"
+    },
+    {
+      "source": "fleet",
+      "target": "paul",
+      "kind": "heading",
+      "lines": [
+        4510,
+        4517
+      ],
+      "note": "Elizabeth walks only a little way.",
+      "evidence": "primary"
+    },
+    {
+      "source": "tcr",
+      "target": "museum",
+      "kind": "sound",
+      "lines": [
+        4982,
+        4999
+      ],
+      "note": "Peter by the pillar-box hears the ambulance. Its passenger is unidentified.",
+      "evidence": "primary"
+    }
+  ],
+  "context": [
+    {
+      "lines": [
+        314,
+        320
+      ],
+      "note": "A turn back toward Bond Street after Hatchards matters."
+    },
+    {
+      "lines": [
+        436,
+        445
+      ],
+      "note": "The crowd spreads a rumour, no new car route to Oxford Street."
+    },
+    {
+      "lines": [
+        516,
+        520
+      ],
+      "note": "The occupant remains uncertain."
+    },
+    {
+      "lines": [
+        2698,
+        2723
+      ],
+      "note": "Rezia waits and the Smiths cross."
+    },
+    {
+      "lines": [
+        3681,
+        3684
+      ],
+      "note": "Second Brook Street witness."
+    },
+    {
+      "lines": [
+        4449,
+        4455
+      ],
+      "note": "Elizabeth rides along Whitehall."
+    },
+    {
+      "lines": [
+        4546,
+        4548
+      ],
+      "note": "Turn down the Strand."
+    },
+    {
+      "lines": [
+        4566,
+        4567
+      ],
+      "note": "Westminster omnibus boarded."
+    },
+    {
+      "lines": [
+        4911,
+        4920
+      ],
+      "note": "The Smiths’ window is in Bloomsbury."
+    },
+    {
+      "lines": [
+        4957,
+        4975
+      ],
+      "note": "Transition to Peter’s view leaves the passenger unnamed."
+    },
+    {
+      "lines": [
+        5362,
+        5385
+      ],
+      "note": "Peter heads toward Westminster. Street left unnamed."
+    }
+  ],
+  "passages": [
+    {
+      "lines": [
+        134,
+        137
+      ],
+      "sha256": "05b3f38d73f0730db15b3114ad17eb3d0f5427b0f3b9f07637cb42ae36a1a5d2",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        136,
+        136
+      ],
+      "sha256": "f9c1ba089891e12b6abc75177039bf2818cbcb91ab15c737d16be522c7e2f08f",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        136,
+        137
+      ],
+      "sha256": "b7aa924f1b1f1c95520fec409bec82a8c147d413c3f5dec912c7bf6804e030e7",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        148,
+        154
+      ],
+      "sha256": "236439047f1434508e4814e83aa10b30abc93529c57e59e223d7ea7142c0764f",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        228,
+        228
+      ],
+      "sha256": "9a3f5caf5e785931c0766447184e17008b79f80d0ee1f781dde9d6cc5b8d1209",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        228,
+        239
+      ],
+      "sha256": "2d7e833f1b600eebfb984f9e2e572af7946c6cc2aa2cf7df72a389ab53c2df46",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        228,
+        260
+      ],
+      "sha256": "c828a71e39d665d81603a5c368434591dfe0ba1f2e1ae271bb31be10b601afa5",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        259,
+        260
+      ],
+      "sha256": "d2fee17f60382f4c4acb602cea79bc220a115b83a27a670522ab7cd2270630b2",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        260,
+        260
+      ],
+      "sha256": "0d5d71f8947a8f6c7b84528fb62d52a41dca429c858149ccb0edee524b214e2f",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        294,
+        294
+      ],
+      "sha256": "d6f854cd10c91adfb677b122fb9556eed7943b7e20b1a9e92ca91908edc2ac8a",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        294,
+        299
+      ],
+      "sha256": "5865e2909be9c5c365427290cdfe7a8cbf03976274d782ae1b9443c668428997",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        314,
+        320
+      ],
+      "sha256": "4f61eaa43f204c4bfdb1c4f693a8b3dc017fe51f629b96f7b01be456e087317b",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        315,
+        315
+      ],
+      "sha256": "f956bead236df6439139afa031d495dab6a8bbfc73c440c15c552407f26880f6",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        336,
+        340
+      ],
+      "sha256": "dff2078031205d35f4cb20f29a15513a38cfe5a89e0d17ccad6300618512a3af",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        393,
+        398
+      ],
+      "sha256": "cfdacfff07e1d6e94530f61ed306be15204d4b25a6a353a4e99b62187707d313",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        394,
+        394
+      ],
+      "sha256": "21271fdcdcd37d45295131c2929f37ae0dfaf0b5d440a9512060d4b5707677c2",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        436,
+        445
+      ],
+      "sha256": "7ebf2daed7c98f5d416288b86c3e63b8698f00c0a448901bd90e2f2cc80932ec",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        437,
+        437
+      ],
+      "sha256": "0f969f6c5cf47967409c070ce0b3518c701b7ee08559c38c1330715cc720a285",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        516,
+        520
+      ],
+      "sha256": "a4b792b0bf6831e089c740173b340714ae4b3f8fd16f91128264805004f426b3",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        517,
+        517
+      ],
+      "sha256": "290e9464427fbb00dd0e2be0cff081b95589382ad6639a0641150dbe63844ec2",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        579,
+        579
+      ],
+      "sha256": "ff6f4495d85673ebd83a7061cc4d66e5be98335840b8a53fc3dcd4733b48cb40",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        579,
+        581
+      ],
+      "sha256": "f55450574873d2835e657e185b749a60088978607502bcbdec811069c76d0cc3",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        602,
+        606
+      ],
+      "sha256": "9a01ab0906e8f2462c2a094f8ea1466cd274948730e0a26471817d64a69da77b",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        630,
+        634
+      ],
+      "sha256": "2c8616422f66a841e4cc4d8f74bd4b5aa2a35cead794dcbcd91698469f9a3da7",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        632,
+        632
+      ],
+      "sha256": "99d931582072c5122e6680fe5a376fa821931b6121943b5bb72bb7b7ccf26b71",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        676,
+        684
+      ],
+      "sha256": "fdd4270eaf4f6998e11fadd842ad8bed82c39c7bba5c95201880cd407a0e6397",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        683,
+        684
+      ],
+      "sha256": "099f2fe2fcbd4e09f426ddaaf3a13b8e4353141f12bdfcba46feb4eac1643183",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        684,
+        684
+      ],
+      "sha256": "432e2d091efc15d5dcb369bf276c92472ad355b07124600caaa317eb18c3e782",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        921,
+        923
+      ],
+      "sha256": "83df185c040e78ebbf3151acb02d0b9a8e8997e76cad637004d41d9719997031",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        1606,
+        1606
+      ],
+      "sha256": "e2aa98e5c7d8a4e7819876b8099277563d12e3198334c50474855813bd966c8f",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        1674,
+        1682
+      ],
+      "sha256": "a902181dbf9023a95dd70e0792e34c080eec66d59159d22574a737fe0d65ab22",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        1676,
+        1676
+      ],
+      "sha256": "e5aa98dfd81b0f84afd26a513ec7aeec61896503f0a53b9440504da01a5f10a9",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        1714,
+        1714
+      ],
+      "sha256": "f65df96f65305954d91382b92b969d6faad759d307157ec7ae030b3407bf9b23",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        1714,
+        1717
+      ],
+      "sha256": "0a0322040423827821ac59ca118c03d24cb6dfac3a4f2f73c8cbc2529bb26d55",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        1730,
+        1733
+      ],
+      "sha256": "e995d83993bb46d01ee6c344c8780fe968a693af6be85a4ccd8cabd729bbdee8",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        1731,
+        1731
+      ],
+      "sha256": "661ca4a156854ea324f7e4dcdcd6856672affecfd84b3255e6756215f7a34506",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        1768,
+        1772
+      ],
+      "sha256": "3b92587ca459a2791aa9ec30569ac51814513452329bc0b5b3c7f54af2108eb7",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        1769,
+        1769
+      ],
+      "sha256": "ab57c9b4479b2a31b2936cc56ceecc8fb352d7feea851c38e876bf168400156a",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        1775,
+        1775
+      ],
+      "sha256": "f8b2c296e6ac3508b40df806dec67c2e144c8092614e95b16ee0fd8dafdca0dd",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        1775,
+        1780
+      ],
+      "sha256": "088a94967b3d7430c7e44470ed1f6f262cd887eea015c2f4507e3a70f1fb9eb6",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        1776,
+        1776
+      ],
+      "sha256": "35920a428c98c894cbf280d06cb4381e2868fe1235e361bd47466a9e3a6080a6",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        1822,
+        1822
+      ],
+      "sha256": "e07590168c563e601f04765c99b437f8450f70cf6aa5e53a5d1bd318509160cd",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        1822,
+        1825
+      ],
+      "sha256": "ce9e73f648be6c2c863ce08309b4788e19930921f04971a473334ec559b60e43",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        2355,
+        2356
+      ],
+      "sha256": "991cce5f274963e25d8bfc27a6428c40e36d86279ec6bb3242989eb68c0ad782",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        2665,
+        2665
+      ],
+      "sha256": "ac9ac475973f70321dfa1d42b26f9ca751c48241eff2b45a3735b16be268dea3",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        2665,
+        2672
+      ],
+      "sha256": "fb1c3d53aaa32bbee55aeeda9d149738a32d8d6f6c6f2bd3c3403ad72a7d8b78",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        2698,
+        2723
+      ],
+      "sha256": "a2a6fb5973c69a938f86a8f369d85e72b7408b9601988f9f46ecaa0208608b75",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        2722,
+        2732
+      ],
+      "sha256": "e13b4140e632334e476bf466a4454a9d2898d6aad56104bb4a6c59b35cd14742",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        2730,
+        2730
+      ],
+      "sha256": "53a8542ddbf895549d15e061cfa402db18e280c553149a89fe9155b014ce0ff8",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        2885,
+        2886
+      ],
+      "sha256": "2de61c3dd5900d90222d0b9d456cc55cab48b61e2a61c94195baefbc98cfa353",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3072,
+        3080
+      ],
+      "sha256": "b0817a36026fd472655b4b55d3032dcbc51b25a477fb847f53565d252d9e4332",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3077,
+        3077
+      ],
+      "sha256": "9290c2ad8dc90e95acb6c3de1cda976dc61d64b36516d54f57f2216980c76629",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3371,
+        3376
+      ],
+      "sha256": "8eb714e04503043d823662cf12944256831c738652f7b40095fe5a1aae27b917",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3553,
+        3559
+      ],
+      "sha256": "dafc90e77d55905cb76b34ca41e7ec29ac48e8477c86697863a1ca6b853d516c",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3557,
+        3557
+      ],
+      "sha256": "03ded74c20c18a9fe4755b72da4c386f71efaf6c28466e7c819c9b6bd04a3492",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3681,
+        3683
+      ],
+      "sha256": "88aa9b57216d1fcfe474981d987e83395f42dd9fb00aaa1f826a455b2b876dd8",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3681,
+        3684
+      ],
+      "sha256": "c8f2107b0b3144e1c527520fb230857bfe92cf999b76abd1bea0f82a1b876109",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3767,
+        3771
+      ],
+      "sha256": "7c760ae951c185a343a7faad40d252074cbd6ebe85d2a437ae6a1e77c3f07b66",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3767,
+        3774
+      ],
+      "sha256": "3af045470aba69d11f9c74568862a33ca9c56be3af48f11382b1cb080adb2743",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3769,
+        3769
+      ],
+      "sha256": "4bcd17c5c7ff1c03ba9927f8c5a3e5ba3debc1c3024c7ed3d4d880c442cefdf6",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3809,
+        3814
+      ],
+      "sha256": "d7f7e64264e55f6c898f2c4a1ef522585acf6ee2dd28c2676b6d334c899401a1",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3810,
+        3810
+      ],
+      "sha256": "cca81b00a416fac91363fe254aef8fd919e96e859454c46e33cd0e0b092f979d",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3833,
+        3833
+      ],
+      "sha256": "0fa5600fe89ee450f1ab8ad07f89506ab2b4a6d5d8cb9015cecfb8ea50ee5390",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3833,
+        3839
+      ],
+      "sha256": "d620b108fc63b31857db37bfeb022e8b510372aac9b5211c7c448988f57aa048",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3838,
+        3838
+      ],
+      "sha256": "5c29b7df4e3577850f88b5fbe68918985799dcf87cfef98148fb940f9938d376",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3848,
+        3848
+      ],
+      "sha256": "1fd59b228a591dc675e08ca811b4725b394fa789df6729728846237af2be584b",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3848,
+        3851
+      ],
+      "sha256": "53ec317f4e178123e04289fda485a5997c245a108fe806b0b27236fd0b347282",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3848,
+        3853
+      ],
+      "sha256": "415fda6b3a4f388e65010d403b8341a92b8d51a03f889e6d675a46eac5c00bdb",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        3848,
+        3855
+      ],
+      "sha256": "8e8e8e588e0a5b8c7ba4ba0f17b6bedf03eb5d01827cc51dcf278bca1d4f84a3",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4252,
+        4256
+      ],
+      "sha256": "208478e4e5b182a009ba971eb87c23ba7c65b9f0107ae4b7d4028de84f298f74",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4380,
+        4385
+      ],
+      "sha256": "296a7e19af6a436447f5169aa7774ad52de9a81739182bebb2a7a703618ed4f4",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4419,
+        4419
+      ],
+      "sha256": "28f93a6d589a1c7db8176f0f431a6f466553a16db7350bf681a5f229c6878262",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4449,
+        4455
+      ],
+      "sha256": "770c0e1b77c6782366e75b7ae0742a03bed9aff18768eb42802d552056f6e312",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4454,
+        4454
+      ],
+      "sha256": "03db46c30bb7f7658deea084ba26a4beb9a311b2b59e4a78cda619e7309d7f06",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4472,
+        4472
+      ],
+      "sha256": "6a00c93671c946e3814499ac90cc7cc75fb43490d0d32cb90b85d238e113c702",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4472,
+        4476
+      ],
+      "sha256": "8db6caf84316842824aee482b078b877881d810ec9e7a408eedef1a1ee2523d7",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4483,
+        4487
+      ],
+      "sha256": "2e03a3657019214dd414647d9b5e059b970491b73fcf213af3a1e5abea636d95",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4484,
+        4484
+      ],
+      "sha256": "485f4232bd749fd3a271140491b3131e010842543e7ad7d2f765e4a27101df30",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4510,
+        4510
+      ],
+      "sha256": "efd660ea74e7bca972d137d4fbf73a410c3a5d3ae490e3fd2cff98c26e425bcd",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4510,
+        4516
+      ],
+      "sha256": "1e02d96347d108b7d417e19dbad34e0f2121bdb8dc6f6937dc2d0042d405c979",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4510,
+        4517
+      ],
+      "sha256": "dafa3c8dc0c1ff6c4a3dff899cc33472b3e5570bee5525142042a043fd0d7ac6",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4524,
+        4528
+      ],
+      "sha256": "91f85cf277de8f8d66a3c8a454b3198d8690715cbcc2bedb37d123f3b8a77490",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4546,
+        4546
+      ],
+      "sha256": "37be424bb5ba0efb3b0161359cedc4709f73a7c13ab22b4bc3918a692d906356",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4546,
+        4548
+      ],
+      "sha256": "c008070c9086f5fd4b0179da35db17760f4729513c57d8b03fb86784195668b1",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4566,
+        4567
+      ],
+      "sha256": "be248bd3ac863a184c80d5dbe623a40226ad5e2224624198a4f63270bb58cf6a",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4911,
+        4920
+      ],
+      "sha256": "29e4047c167a763367dc7e2bf410c66974175f5ec461bef693121cb9872b4c9b",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4957,
+        4975
+      ],
+      "sha256": "e5121d96e4199f819f612feca8ff59936ebf4b329d490271962d13035d755c3e",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4982,
+        4986
+      ],
+      "sha256": "9977b22fff25e8815f7b56b64bb95bec07f4ba97582d2de0a91ebc2ff7ca106e",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4982,
+        4999
+      ],
+      "sha256": "9b422526bcd8030edb10a078eb28469cdc15a7ad995f68abdff8e632701412f2",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        4996,
+        4999
+      ],
+      "sha256": "3d8a91a4fff69eb02e8db4e0c673449a091e30e121a69fb4259eec6f7951e29b",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        5175,
+        5179
+      ],
+      "sha256": "99eb8dfb846c9ef99a372aef8189881b1cefe3dae54a794a98109deb154c5e5b",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        5178,
+        5178
+      ],
+      "sha256": "a00807401f1b3b0fb72c0f163dccbbd382fb64aff4e5eb7f391b94802d32db4e",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        5342,
+        5346
+      ],
+      "sha256": "40268ead18d2b10aae702151b539327b233dcd3ebd2eb730029b9d94b1e3a81f",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        5342,
+        5362
+      ],
+      "sha256": "1339100b3100524a8ff0e45754b18e483fbfd449ca7c8e7ddf70af8ea2084180",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        5343,
+        5343
+      ],
+      "sha256": "4cffcf786fca0da94dfdabe71d8a7351b2ae4c373a7a3ff53b971f73f12104ec",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        5343,
+        5346
+      ],
+      "sha256": "7ae799de8234476c2c4583d6abf7f924442da6c0d26b654be7f86d8b19eb55a6",
+      "evidence": "primary"
+    },
+    {
+      "lines": [
+        5362,
+        5385
+      ],
+      "sha256": "36f7ca1bf520c048f8fb620b9d0261a8d61dcdb687eb618cb71eae5d1d78afc2",
+      "evidence": "primary"
+    }
+  ],
+  "selfCheck": "from pathlib import Path\nimport copy,os,json,hashlib,math\nd=json.loads(Path('research/companions-v3/urban-insets/mrs-dalloway.json').read_text())\nsha=lambda b:hashlib.sha256(b).hexdigest()\ndef check(x):\n C={r['id']:r for r in x['controls']};T=x['registration'];pts=set()\n assert len(C)==41 and len(T['ties'])==12\n def fit(z):return [sum(v*w for v,w in zip(T[k],[1,*z['cropPx']])) for k in ('lat','lon')]\n for t in T['ties']:\n  lt,ln=fit(t)\n  assert round(math.hypot((lt-t['lat'])*111200,(ln-t['lon'])*69200),1)==t['residualM']\n assert round(math.sqrt(sum(t['residualM']**2 for t in T['ties'])/12),1)==T['rmsM']==40.4\n for p in x['panels']:\n  n,w=p['topLeft'];s=p['metresPerUnit']\n  for k,(a,b) in p['points'].items():\n   pts.add(k);r=C[k];assert 0<a<p['viewBox'][2] and 0<b<p['viewBox'][3]\n   assert [a,b]==[round(100+(r['lon']-w)*69200/s,1),round(100+(n-r['lat'])*111200/s,1)]\n assert pts==set(C)\n for r in C.values():\n  assert 30<=r['radiusM']<=900\n  if r['source']=='plan':assert [r['lat'],r['lon']]==[round(v,5) for v in fit(r)]\n assert min(C[k]['radiusM'] for k in ('hotel','smiths','mulberry','harley'))>=400\n assert C['brook']['lines']==[3553,3559] and C['brook']['live']['pointer']=='/settlements/Brook Street/at'\n assert C['tube']['geonameId']==6954787\n for r in [*C.values(),*x['review'],*x['tracks']]:\n  if 'live' not in r:continue\n  v=r['live'];q=json.load(open(v['path']))\n  for p in v['pointer'][1:].split('/'):q=q[int(p)] if type(q)==list else q[p]\n  assert q==v['expected']\n L={r['id']:r['legs']for r in x['tracks']}\n assert sum(map(len,L.values()))==31\n hashes={tuple(r['lines']):r['sha256']for r in x['passages']}\n assert len(hashes)==97\n for group in [list(C.values()),x['review'],x['date'],x['links'],x['context']]:assert all(tuple(r['lines']) in hashes for r in group)\n for track in L.values():\n  for j,r in enumerate(track):\n   assert {r['from'],r['to']}<=set(C) and (j==0 or track[j-1]['to']==r['from'])\n   assert all((k,k) in hashes for k in r['atLines'])\n assert L['elizabeth'][-1]['mode']=='walk' and L['elizabeth'][-1]['to']=='strand'\n assert L['peter'][-2]['to']=='great-portland' and L['smiths'][-1]['from']=='portland'\n assert x['links'][-1]['kind']=='sound' and x['links'][-1]['source']=='tcr'\ncheck(d)\nif os.getenv('MYTHOGRAPH_URBAN_DIR'):\n base=Path(os.environ['MYTHOGRAPH_URBAN_DIR'])\n for i,f in enumerate(['71865.txt','GB.txt']):assert sha((base/f).read_bytes())==d['sources'][i]['sha256']\n t=(base/'71865.txt').read_text().splitlines()\n for p in d['passages']:\n  l,h=p['lines'];assert sha('\\n'.join(t[l-1:h]).encode())==p['sha256']\n assert 'Brook Street' in t[3556] and 'Dean’s Yard' in t[3847] and 'Tottenham Court Road' in t[4983]\n refs=[r for r in d['controls']+d['registration']['ties'] if 'geonameId' in r];ids={str(r['geonameId']) for r in refs}\n db={z[0]:z for z in (l.split('\\t') for l in (base/'GB.txt').open()) if z[0] in ids}\n for r in refs:\n  q=db[str(r['geonameId'])];assert [float(q[4]),float(q[5]),q[1]]==[r['lat'],r['lon'],r['name']]\nfor path,v in [(('controls',0,'lat'),51.51),(('controls',14,'radiusM'),35),(('controls',17,'lines'),[3681,3684]),(('controls',25,'geonameId'),6954796),(('panels',2,'points','museum'),[0,0]),(('registration','lat',0),51.5),(('tracks',5,'legs',4,'mode'),'bus'),(('tracks',2,'legs',6,'to'),'portland'),(('links',5,'kind'),'walk'),(('review',0,'live','expected'),['Brook Street'])]:\n y=copy.deepcopy(d);r=y\n for k in path[:-1]:r=r[k]\n r[path[-1]]=v\n try:check(y)\n except AssertionError:pass\n else:raise AssertionError(path)\nprint('Mrs Dalloway 41 controls, 31 legs, 10 mutations passed')\n"
+}

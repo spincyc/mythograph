@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 283 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 287 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -107,6 +107,12 @@ The epic crosswalk resolves 149 cards and seven episode destinations. Chromium a
 Five blueprints position 352 cards and distinguish 487 typed relationships. Compare two Ables and the two Storm Knights. Preserve split testimony and manuscript identities across Pirate Freedom and Ægypt. The Broken Earth and Red Rising companions retain all 80 live node IDs. All ten existing presets opened correctly in the browser.
 
 [pirate-freedom-genealogy](companions-v3/lineages/pirate-freedom-genealogy.md) · [wizard-knight-genealogy](companions-v3/lineages/wizard-knight-genealogy.md) · [aegypt-genealogy](companions-v3/lineages/aegypt-genealogy.md) · [broken-earth-genealogy](companions-v3/lineages/broken-earth-genealogy.md) · [red-rising-genealogy](companions-v3/lineages/red-rising-genealogy.md) · [Baseline a378e53](https://github.com/spincyc/mythograph/tree/a378e53ee7a74dcec3aadada62d3a4bfdbf513d6)
+
+### Wave 26 · Street evidence in London, Whitby, Paris, Marseille and Dublin
+
+Four insets contain 126 controls and 78 route legs. Compare 22 street entries directly with the 1904 Thom’s scan. Retain both numbers for David Byrne’s and separate Brook Street from Bruton Street. Later street changes limit Rue du Helder to a corridor. The Dracula itinerary distinguishes carrier searches from cache reports.
+
+[dracula](companions-v3/urban-insets/dracula.md) · [monte-cristo](companions-v3/urban-insets/monte-cristo.md) · [ulysses](companions-v3/urban-insets/ulysses.md) · [mrs-dalloway](companions-v3/urban-insets/mrs-dalloway.md) · [Baseline ba105d6](https://github.com/spincyc/mythograph/tree/ba105d67466b6f605f2ff619cf3a0bdef863b3f1)
 
 ## Waves 15–21
 

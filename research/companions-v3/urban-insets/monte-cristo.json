@@ -1,0 +1,1225 @@
+{
+  "id": "monte-cristo",
+  "baseline": "ba105d67466b6f605f2ff619cf3a0bdef863b3f1",
+  "title": "The Count of Monte Cristo • Two entrances and two islands",
+  "summary": "Compare the Count’s Paris households with the sailor’s Marseille. Separate passage times, reported addresses and rival landfalls from modern survey points.",
+  "confidence": "High for PG lines, directory number range and recorded coordinates. Approximate corridors for the houses. Tiboulen unresolved.",
+  "targets": [
+    "data/monte-cristo/places.json",
+    "data/monte-cristo/mc-01.json",
+    "data/monte-cristo/mc-03.json"
+  ],
+  "sources": {
+    "1184.txt": {
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "sha256": "99245b8f3f6b637a3670d37305bb1ba52003f05797b6638571562999fd623f9c",
+      "evidence": "primary"
+    },
+    "FR.txt": {
+      "url": "https://download.geonames.org/export/dump/FR.zip",
+      "sha256": "a0abc7e577d66cf4c0134d831f4cb24a9e13b57e9569d5adcedb3d8a39f08c82",
+      "evidence": "secondary"
+    },
+    "paris.gz": {
+      "url": "https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-75.csv.gz",
+      "sha256": "b52283ed0d74e6969e682fdf2e2a2efdfff6d5617f34f097d3bb4a601bab4e9e",
+      "evidence": "primary"
+    },
+    "mars.gz": {
+      "url": "https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-13.csv.gz",
+      "sha256": "38f5a2bc8abf94157a77e95924cdd0bbe6c8459e3c81183385c745975fa8a42b",
+      "evidence": "primary"
+    },
+    "lazare": {
+      "url": "https://fr.wikisource.org/wiki/Dictionnaire_administratif_et_historique_des_rues_de_Paris_et_de_ses_monuments/Helder_(rue_du)",
+      "locator": "1844, Helder (rue du), opening entry. Boulevard des Italiens to Rue Taitbout. Last numbers 27 and 20, length 188 m.",
+      "evidence": "primary"
+    },
+    "cut": {
+      "url": "https://vergue.com/post/591/Rue-du-Helder.html",
+      "locator": "Caption to Marville street view, c.1866. Street shortened by 43 m in 1868.",
+      "evidence": "secondary"
+    },
+    "village": {
+      "url": "https://www.histoire-auteuil-passy.org/histoire-du-xvie/histoire-generale-du-xvie-arrondissement-de-paris",
+      "locator": "Auteuil and Passy, description around annexation in 1860. Rue de la Fontaine linked the villages.",
+      "evidence": "secondary"
+    },
+    "merger": {
+      "url": "https://fr.wikipedia.org/wiki/Rue_Jean-de-La-Fontaine_%28Paris%29",
+      "locator": "Historique, 1865 merger of roads. No continuous numbering inferred.",
+      "evidence": "secondary"
+    },
+    "axis": {
+      "url": "https://www.marseille.fr/epresse/documents/thesaurus/documents/34884/DP90anscanebiere.pdf#page=5",
+      "locator": "Municipal history of La Canebière, 1927 unification with Noailles and Meilhan.",
+      "evidence": "secondary"
+    },
+    "walk": {
+      "url": "https://www.marseille-tourisme.com/decouvrez-marseille/culture-et-patrimoine/allees-de-meilhan-marseille-1er-fr-2799544/",
+      "locator": "Allées de Meilhan, historic promenade.",
+      "evidence": "secondary"
+    }
+  },
+  "passages": {
+    "arrival": {
+      "lines": [
+        178,
+        188
+      ],
+      "chapter": 1,
+      "reading": "The lookout signals the Pharaon, 24 February 1815. A pilot rounds If.",
+      "sha256": "17246e35841f90934809f0d98ea402b7ebda92f5299fdfa4ce91509f3973758b",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "land": {
+      "lines": [
+        610,
+        622
+      ],
+      "chapter": 1,
+      "reading": "Edmond goes ashore by La Canebière.",
+      "sha256": "68ac7fe0ca5044a539c2db20b16d2a9e181a77e289848b3dbbdc76345bbfb6ec",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "home": {
+      "lines": [
+        635,
+        639
+      ],
+      "chapter": 2,
+      "reading": "Three consecutive streets lead home to his father.",
+      "sha256": "c6802879f0f23a9d585755a10704d8facc8bd0d8deca5dc6e4be2dbadb362725",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "settlement": {
+      "lines": [
+        1009,
+        1013
+      ],
+      "chapter": 3,
+      "reading": "Village at the Catalans.",
+      "sha256": "5c1adc7de87e028394c41c7a7d7bada8f22509572d504c896ff9c78fd52ec97c",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "chain": {
+      "lines": [
+        3519,
+        3533
+      ],
+      "chapter": 8,
+      "reading": "Custody boat clears the harbor chain.",
+      "sha256": "dd5f14d1308fc687983625219c71fe1cd3bfeffbd220041d160eec5f1a013473",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "point": {
+      "lines": [
+        3571,
+        3575
+      ],
+      "chapter": 8,
+      "reading": "Ratonneau to starboard, prisoner looks toward Mercédès.",
+      "sha256": "f1470ad7dd630d7d76684d8125190f95bf04c140c967a22c30fad083a6dbffde",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "prison": {
+      "lines": [
+        3625,
+        3629
+      ],
+      "chapter": 8,
+      "reading": "Fortress revealed within a hundred yards.",
+      "sha256": "19404519d22287f83031dd9657c682359cc30d8aed88dfded7f3899c5f9d7867",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "bearing": {
+      "lines": [
+        9522,
+        9534
+      ],
+      "chapter": 21,
+      "reading": "Inhabited islands rejected. Planier on the right and Tiboulen to the left.",
+      "sha256": "0df92b74025abc77f5652a1cbab501ff625f80ccd253dfc23eb86af458400064",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "landfall": {
+      "lines": [
+        9590,
+        9594
+      ],
+      "chapter": 21,
+      "reading": "Tiboulen reached. Lemaire remains a plan.",
+      "sha256": "7857f633dfac1ac5b86ff6bf53334fd5495e5918d38d7be24f207b1bc386b86d",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "purse": {
+      "lines": [
+        14153,
+        14157
+      ],
+      "chapter": 30,
+      "reading": "Julie reports No. 15, fifth floor.",
+      "sha256": "45435ad64b34ad7b46fa5429336c64ea278e8862b24e786e3cb8a38de4e8c230",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "date": {
+      "lines": [
+        20944,
+        20944
+      ],
+      "chapter": 38,
+      "reading": "21 May, half past ten, No. 27.",
+      "sha256": "452a7306f48545a5dd2833fa04296616ad1ac9fd393977eb4034074cf7f0690e",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "breakfast": {
+      "lines": [
+        20950,
+        20953
+      ],
+      "chapter": 39,
+      "reading": "Albert prepares for the Count.",
+      "sha256": "a88805b0fde087efe569e526befb21a79a723084366722cd8cecdb1bdf5b6529",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "year": {
+      "lines": [
+        21284,
+        21284
+      ],
+      "chapter": 39,
+      "reading": "Dialogue dates the gathering to 1838.",
+      "sha256": "235b68b84df38f8b7906471a3f2e0056af58ad9314d52d16157dbb9a9f3418fa",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "six": {
+      "lines": [
+        23009,
+        23014
+      ],
+      "chapter": 42,
+      "reading": "Six minutes to the Count’s town house.",
+      "sha256": "4d7fdc53364575190f2de6576d782c1ad40ff75119f4e039798a31efae0a7082",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "doors": {
+      "lines": [
+        23016,
+        23025
+      ],
+      "chapter": 42,
+      "reading": "Right ascending Champs-Élysées. A second entrance on Rue de Ponthieu.",
+      "sha256": "44a97fa94e8c08afa8354e9487cde749ee20475f202dcd42c085f7ac759c9f2b",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "card": {
+      "lines": [
+        23044,
+        23047
+      ],
+      "chapter": 42,
+      "reading": "Engraver and first card to Danglars, No. 7.",
+      "sha256": "69972e627af3845bd524486d9e6a8688e395c50305116fc2a061492d93745769",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "pitch": {
+      "lines": [
+        23100,
+        23104
+      ],
+      "chapter": 42,
+      "reading": "Notary describes a situation near Passy in the Bois.",
+      "sha256": "1a5ea4011b81c2005fcad96cd4ae7ea29554a72104e3616653f306e194b15c8d",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "drive": {
+      "lines": [
+        23251,
+        23261
+      ],
+      "chapter": 43,
+      "reading": "Twenty minutes to Auteuil village with Bertuccio.",
+      "sha256": "cb5ab64be376206fcebcefea65d1a479c4b35ef5353011b593a772829588deac",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "night": {
+      "lines": [
+        23263,
+        23271
+      ],
+      "chapter": 43,
+      "reading": "Stop at 28 Rue de la Fontaine on the village edge.",
+      "sha256": "2bb50b8326f723dadee6699b6cda8c7553a2ba8311168bd9a3f22c26eec649f6",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "visit": {
+      "lines": [
+        26437,
+        26440
+      ],
+      "chapter": 47,
+      "reading": "Villefort drives to No. 30.",
+      "sha256": "d8da10fc6c46189516decf4edbee5fce932f997836dc53d98c771fbefc5c6728",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "wall": {
+      "lines": [
+        27619,
+        27627
+      ],
+      "chapter": 51,
+      "reading": "Enclosed garden roughly two thirds along the street.",
+      "sha256": "a854f0e42971feb6bc8c0a1926ffbf9e70ba14353dea4359e6887c8626ecafd3",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "direction": {
+      "lines": [
+        43714,
+        43717
+      ],
+      "chapter": 78,
+      "reading": "Apparent direction of a pedestrian between gate and church.",
+      "sha256": "ddc853635ae7706ec8e8c80051471b4299edae5874f1b2e09e76ad762eb09f2b",
+      "evidence": "primary",
+      "source": "1184.txt"
+    },
+    "trial": {
+      "lines": [
+        57770,
+        57777
+      ],
+      "chapter": 110,
+      "reading": "Benedetto identifies No. 28 and reports birth on 27 September 1817.",
+      "sha256": "e0a6a5cc77aaed4ad2690f5e420ea1c6c241fd10f05fc27146008068e1f4b284",
+      "evidence": "primary",
+      "source": "1184.txt"
+    }
+  },
+  "projection": {
+    "method": "Local equirectangular on WGS84 degrees. Origin [latitude,longitude] at frame center. East x, south y. Multiply longitude delta by cosine of origin latitude. 111195 metres per degree before scaling. Round to 0.01 px.",
+    "frame": [
+      1500,
+      1100
+    ],
+    "panels": {
+      "paris": [
+        48.86,
+        2.31,
+        0.14
+      ],
+      "mars": [
+        43.25,
+        5.32,
+        0.08
+      ]
+    },
+    "units": "Panel array ends with pixels per metre. radiusM encodes editorial search extent, never a survey error or guaranteed containment."
+  },
+  "controls": [
+    {
+      "id": "helder",
+      "lat": 48.872435,
+      "lon": 2.335056,
+      "panel": "paris",
+      "at": [
+        1006.62,
+        356.42
+      ],
+      "radiusM": 130,
+      "passages": [
+        "date",
+        "breakfast",
+        "year"
+      ],
+      "history": [
+        "lazare",
+        "cut"
+      ],
+      "note": "Last surviving odd end as proxy for former No. 27",
+      "evidence": "inferred",
+      "addressId": "75109_4521_00017",
+      "source": "paris.gz",
+      "name": "17 Rue du Helder",
+      "position": "parcelle"
+    },
+    {
+      "id": "south",
+      "lat": 48.871341,
+      "lon": 2.334721,
+      "panel": "paris",
+      "at": [
+        1003.19,
+        373.45
+      ],
+      "radiusM": 45,
+      "passages": [
+        "date"
+      ],
+      "history": [
+        "lazare"
+      ],
+      "note": "Boulevard end gives orientation only",
+      "evidence": "inferred",
+      "addressId": "75109_4521_00001",
+      "source": "paris.gz",
+      "name": "1 Rue du Helder",
+      "position": "parcelle"
+    },
+    {
+      "id": "count",
+      "lat": 48.869875,
+      "lon": 2.308448,
+      "panel": "paris",
+      "at": [
+        734.1,
+        396.27
+      ],
+      "radiusM": 440,
+      "passages": [
+        "six",
+        "doors",
+        "visit"
+      ],
+      "history": [],
+      "note": "Modern number match only. Ascending right side constrains the avenue",
+      "evidence": "inferred",
+      "addressId": "75108_1733_00030",
+      "source": "paris.gz",
+      "name": "30 Avenue des Champs Élysées",
+      "position": "parcelle"
+    },
+    {
+      "id": "back",
+      "lat": 48.871,
+      "lon": 2.308802,
+      "panel": "paris",
+      "at": [
+        737.73,
+        378.76
+      ],
+      "radiusM": 440,
+      "passages": [
+        "doors"
+      ],
+      "history": [],
+      "note": "Rear street proxy. No number supplied",
+      "evidence": "inferred",
+      "addressId": "75108_7612_00028",
+      "source": "paris.gz",
+      "name": "28 Rue de Ponthieu",
+      "position": "parcelle"
+    },
+    {
+      "id": "bank",
+      "lat": 48.872192,
+      "lon": 2.333525,
+      "panel": "paris",
+      "at": [
+        990.94,
+        360.2
+      ],
+      "radiusM": 260,
+      "passages": [
+        "card"
+      ],
+      "history": [],
+      "note": "Danglars address number match only",
+      "evidence": "inferred",
+      "addressId": "75109_1949_00007",
+      "source": "paris.gz",
+      "name": "7 Rue de la Chaussée d'Antin",
+      "position": "parcelle"
+    },
+    {
+      "id": "royal",
+      "lat": 48.86373,
+      "lon": 2.33712,
+      "panel": "paris",
+      "at": [
+        1027.76,
+        491.93
+      ],
+      "radiusM": 220,
+      "passages": [
+        "card"
+      ],
+      "history": [],
+      "note": "Palais Royal precinct, no shop pin",
+      "evidence": "inferred",
+      "geonameId": 11592069,
+      "record": 143440,
+      "source": "FR.txt",
+      "name": "Le Palais Royal",
+      "url": "https://www.geonames.org/11592069/"
+    },
+    {
+      "id": "garden",
+      "lat": 48.871388,
+      "lon": 2.315855,
+      "panel": "paris",
+      "at": [
+        809.97,
+        372.72
+      ],
+      "radiusM": 950,
+      "passages": [
+        "wall"
+      ],
+      "history": [],
+      "note": "Faubourg corridor, no house number",
+      "evidence": "inferred",
+      "addressId": "75108_3518_00100",
+      "source": "paris.gz",
+      "name": "100 Rue du Faubourg Saint-Honoré",
+      "position": "parcelle"
+    },
+    {
+      "id": "wood",
+      "lat": 48.86267,
+      "lon": 2.24882,
+      "panel": "paris",
+      "at": [
+        123.41,
+        508.44
+      ],
+      "radiusM": 2100,
+      "passages": [
+        "pitch"
+      ],
+      "history": [],
+      "note": "Notary’s description only",
+      "evidence": "inferred",
+      "geonameId": 3032063,
+      "record": 64723,
+      "source": "FR.txt",
+      "name": "Bois de Boulogne",
+      "url": "https://www.geonames.org/3032063/"
+    },
+    {
+      "id": "village",
+      "lat": 48.84694,
+      "lon": 2.26366,
+      "panel": "paris",
+      "at": [
+        275.4,
+        753.31
+      ],
+      "radiusM": 900,
+      "passages": [
+        "drive"
+      ],
+      "history": [
+        "village"
+      ],
+      "note": "Auteuil village approach",
+      "evidence": "inferred",
+      "geonameId": 6545275,
+      "record": 109915,
+      "source": "FR.txt",
+      "name": "Auteuil",
+      "url": "https://www.geonames.org/6545275/"
+    },
+    {
+      "id": "fontaine",
+      "lat": 48.85001,
+      "lon": 2.26956,
+      "panel": "paris",
+      "at": [
+        335.82,
+        705.52
+      ],
+      "radiusM": 740,
+      "passages": [
+        "night",
+        "trial"
+      ],
+      "history": [
+        "village",
+        "merger"
+      ],
+      "note": "Historic street corridor for No. 28",
+      "evidence": "inferred",
+      "geonameId": 13731981,
+      "record": 174821,
+      "source": "FR.txt",
+      "name": "Rue Jean-de-La-Fontaine",
+      "url": "https://www.geonames.org/13731981/"
+    },
+    {
+      "id": "modern",
+      "lat": 48.85165,
+      "lon": 2.273256,
+      "panel": "paris",
+      "at": [
+        373.68,
+        679.99
+      ],
+      "radiusM": 740,
+      "passages": [
+        "night"
+      ],
+      "history": [
+        "merger"
+      ],
+      "note": "Modern number comparison only, hidden by default",
+      "evidence": "inferred",
+      "addressId": "75116_5249_00028",
+      "source": "paris.gz",
+      "name": "28 Rue Jean de la Fontaine",
+      "position": "parcelle"
+    },
+    {
+      "id": "gate",
+      "lat": 48.86912,
+      "lon": 2.35566,
+      "panel": "paris",
+      "at": [
+        1217.64,
+        408.03
+      ],
+      "radiusM": 75,
+      "passages": [
+        "direction"
+      ],
+      "history": [],
+      "note": "Porte Saint-Martin as apparent origin",
+      "evidence": "inferred",
+      "geonameId": 6696428,
+      "record": 116737,
+      "source": "FR.txt",
+      "name": "Porte Saint-Martin",
+      "url": "https://www.geonames.org/6696428/"
+    },
+    {
+      "id": "madeleine",
+      "lat": 48.8707,
+      "lon": 2.3247,
+      "panel": "paris",
+      "at": [
+        900.55,
+        383.43
+      ],
+      "radiusM": 145,
+      "passages": [
+        "direction"
+      ],
+      "history": [],
+      "note": "Square near church as direction only",
+      "evidence": "inferred",
+      "geonameId": 6954116,
+      "record": 117808,
+      "source": "FR.txt",
+      "name": "Place de la Madeleine",
+      "url": "https://www.geonames.org/6954116/"
+    },
+    {
+      "id": "lookout",
+      "lat": 43.28436,
+      "lon": 5.37132,
+      "panel": "mars",
+      "at": [
+        1082.52,
+        244.35
+      ],
+      "radiusM": 150,
+      "passages": [
+        "arrival"
+      ],
+      "history": [],
+      "note": "Hill reference only, avoid modern basilica silhouette",
+      "evidence": "inferred",
+      "geonameId": 11496469,
+      "record": 143104,
+      "source": "FR.txt",
+      "name": "Basilique Notre-Dame de la Garde",
+      "url": "https://www.geonames.org/11496469/"
+    },
+    {
+      "id": "if",
+      "lat": 43.27982,
+      "lon": 5.32585,
+      "panel": "mars",
+      "at": [
+        787.9,
+        284.73
+      ],
+      "radiusM": 85,
+      "passages": [
+        "prison",
+        "arrival"
+      ],
+      "history": [],
+      "note": "Fortress, no cell location",
+      "evidence": "inferred",
+      "geonameId": 3012909,
+      "record": 45657,
+      "source": "FR.txt",
+      "name": "Château d'If",
+      "url": "https://www.geonames.org/3012909/"
+    },
+    {
+      "id": "island",
+      "lat": 43.27984,
+      "lon": 5.32607,
+      "panel": "mars",
+      "at": [
+        789.33,
+        284.56
+      ],
+      "radiusM": 170,
+      "passages": [
+        "arrival"
+      ],
+      "history": [],
+      "note": "Island surrounding fortress",
+      "evidence": "inferred",
+      "geonameId": 3012908,
+      "record": 45656,
+      "source": "FR.txt",
+      "name": "Île d'If",
+      "url": "https://www.geonames.org/3012908/"
+    },
+    {
+      "id": "port",
+      "lat": 43.29589,
+      "lon": 5.37395,
+      "panel": "mars",
+      "at": [
+        1099.56,
+        141.78
+      ],
+      "radiusM": 450,
+      "passages": [
+        "chain"
+      ],
+      "history": [],
+      "note": "Port basin, no precise quay",
+      "evidence": "inferred",
+      "geonameId": 2969187,
+      "record": 2092,
+      "source": "FR.txt",
+      "name": "Old Port of Marseille",
+      "url": "https://www.geonames.org/2969187/"
+    },
+    {
+      "id": "canebiere",
+      "lat": 43.295496,
+      "lon": 5.374616,
+      "panel": "mars",
+      "at": [
+        1103.87,
+        145.29
+      ],
+      "radiusM": 155,
+      "passages": [
+        "land",
+        "home"
+      ],
+      "history": [
+        "axis"
+      ],
+      "note": "Lower street",
+      "evidence": "inferred",
+      "addressId": "13201_1689_00001",
+      "source": "mars.gz",
+      "name": "1 Voie la canebiere",
+      "position": "entrée"
+    },
+    {
+      "id": "noailles",
+      "lat": 43.297928,
+      "lon": 5.382429,
+      "panel": "mars",
+      "at": [
+        1154.5,
+        123.65
+      ],
+      "radiusM": 180,
+      "passages": [
+        "home"
+      ],
+      "history": [
+        "axis"
+      ],
+      "note": "Middle corridor",
+      "evidence": "inferred",
+      "addressId": "13201_1689_00102",
+      "source": "mars.gz",
+      "name": "102 Voie la canebiere",
+      "position": "entrée"
+    },
+    {
+      "id": "meilhan",
+      "lat": 43.298753,
+      "lon": 5.38519,
+      "panel": "mars",
+      "at": [
+        1172.39,
+        116.31
+      ],
+      "radiusM": 245,
+      "passages": [
+        "home",
+        "purse"
+      ],
+      "history": [
+        "axis",
+        "walk"
+      ],
+      "note": "Upper promenade, avoid modern No. 15",
+      "evidence": "inferred",
+      "addressId": "13201_1689_00174",
+      "source": "mars.gz",
+      "name": "174 Voie la canebiere",
+      "position": "entrée"
+    },
+    {
+      "id": "catalans",
+      "lat": 43.291464,
+      "lon": 5.355679,
+      "panel": "mars",
+      "at": [
+        981.17,
+        181.15
+      ],
+      "radiusM": 375,
+      "passages": [
+        "settlement",
+        "point"
+      ],
+      "history": [],
+      "note": "Village and coastline proxy, no cottage pin",
+      "evidence": "inferred",
+      "addressId": "13207_1841_00013",
+      "source": "mars.gz",
+      "name": "13 Rue des catalans",
+      "position": "entrée"
+    },
+    {
+      "id": "ratonneau",
+      "lat": 43.28284,
+      "lon": 5.30894,
+      "panel": "mars",
+      "at": [
+        678.34,
+        257.87
+      ],
+      "radiusM": 1450,
+      "passages": [
+        "point",
+        "bearing"
+      ],
+      "history": [],
+      "note": "Sighted to starboard",
+      "evidence": "inferred",
+      "geonameId": 2984368,
+      "record": 17223,
+      "source": "FR.txt",
+      "name": "Île Ratonneau",
+      "url": "https://www.geonames.org/2984368/"
+    },
+    {
+      "id": "pomegue",
+      "lat": 43.27076,
+      "lon": 5.29901,
+      "panel": "mars",
+      "at": [
+        614.0,
+        365.33
+      ],
+      "radiusM": 1450,
+      "passages": [
+        "bearing"
+      ],
+      "history": [],
+      "note": "Inhabited island avoided",
+      "evidence": "inferred",
+      "geonameId": 2986438,
+      "record": 19286,
+      "source": "FR.txt",
+      "name": "Île Pomègues",
+      "url": "https://www.geonames.org/2986438/"
+    },
+    {
+      "id": "planier",
+      "lat": 43.19884,
+      "lon": 5.23061,
+      "panel": "mars",
+      "at": [
+        170.82,
+        1005.1
+      ],
+      "radiusM": 180,
+      "passages": [
+        "bearing"
+      ],
+      "history": [],
+      "note": "Light bearing only, no tower reconstruction",
+      "evidence": "inferred",
+      "geonameId": 12097132,
+      "record": 146316,
+      "source": "FR.txt",
+      "name": "Planier Light",
+      "url": "https://www.geonames.org/12097132/"
+    },
+    {
+      "id": "west",
+      "lat": 43.27944,
+      "lon": 5.28667,
+      "panel": "mars",
+      "at": [
+        534.05,
+        288.11
+      ],
+      "radiusM": 180,
+      "passages": [
+        "bearing",
+        "landfall"
+      ],
+      "history": [],
+      "note": "Western namesake near Ratonneau",
+      "evidence": "disputed",
+      "geonameId": 2972626,
+      "record": 5512,
+      "source": "FR.txt",
+      "name": "Îlot Tiboulen",
+      "url": "https://www.geonames.org/2972626/"
+    },
+    {
+      "id": "south-islet",
+      "lat": 43.21406,
+      "lon": 5.32691,
+      "panel": "mars",
+      "at": [
+        794.77,
+        869.71
+      ],
+      "radiusM": 195,
+      "passages": [
+        "bearing",
+        "landfall"
+      ],
+      "history": [],
+      "note": "Southern namesake close to Maire",
+      "evidence": "disputed",
+      "geonameId": 2972627,
+      "record": 5513,
+      "source": "FR.txt",
+      "name": "Île Tiboulen",
+      "url": "https://www.geonames.org/2972627/"
+    },
+    {
+      "id": "maire",
+      "lat": 43.21105,
+      "lon": 5.33571,
+      "panel": "mars",
+      "at": [
+        851.79,
+        896.48
+      ],
+      "radiusM": 535,
+      "passages": [
+        "bearing",
+        "landfall"
+      ],
+      "history": [],
+      "note": "Possible Lemaire, unrealized destination",
+      "evidence": "inferred",
+      "geonameId": 2996639,
+      "record": 29438,
+      "source": "FR.txt",
+      "name": "Île Maire",
+      "url": "https://www.geonames.org/2996639/"
+    }
+  ],
+  "rejectCoarse": {
+    "2977899": [
+      10770,
+      "Fort Saint-Nicolas",
+      43.28333,
+      5.35
+    ],
+    "2979378": [
+      12245,
+      "Fort Saint-Jean",
+      43.28333,
+      5.35
+    ],
+    "2987420": [
+      20262,
+      "Anse du Pharo",
+      43.28333,
+      5.35
+    ],
+    "3028257": [
+      60935,
+      "Anse des Catalans",
+      43.28333,
+      5.35
+    ]
+  },
+  "legs": [
+    {
+      "id": "homecoming",
+      "stops": [
+        "canebiere",
+        "noailles",
+        "meilhan"
+      ],
+      "mode": "walk",
+      "minutes": null,
+      "passages": [
+        "land",
+        "home"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "custody",
+      "stops": [
+        "port",
+        "if"
+      ],
+      "mode": "boat",
+      "minutes": null,
+      "passages": [
+        "chain",
+        "point",
+        "prison"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "west-option",
+      "stops": [
+        "if",
+        "west"
+      ],
+      "mode": "alternate swim",
+      "minutes": null,
+      "passages": [
+        "bearing",
+        "landfall"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "south-option",
+      "stops": [
+        "if",
+        "south-islet"
+      ],
+      "mode": "alternate swim",
+      "minutes": null,
+      "passages": [
+        "bearing",
+        "landfall"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "debut",
+      "stops": [
+        "helder",
+        "count"
+      ],
+      "mode": "coach",
+      "minutes": 6,
+      "passages": [
+        "breakfast",
+        "six",
+        "doors"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "delivery",
+      "stops": [
+        "royal",
+        "bank"
+      ],
+      "mode": "card transfer",
+      "minutes": null,
+      "passages": [
+        "card"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "drive",
+      "stops": [
+        "count",
+        "village"
+      ],
+      "mode": "coach",
+      "minutes": 20,
+      "passages": [
+        "drive"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "halt",
+      "stops": [
+        "village",
+        "fontaine"
+      ],
+      "mode": "coach",
+      "minutes": null,
+      "passages": [
+        "night",
+        "trial"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "street",
+      "stops": [
+        "gate",
+        "madeleine"
+      ],
+      "mode": "apparent direction",
+      "minutes": null,
+      "passages": [
+        "direction"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "live": [
+    {
+      "pointer": "/settlements/Rue du Helder (Morcerf House)/at",
+      "current": [
+        321.3,
+        219.8
+      ],
+      "controls": [
+        "helder"
+      ]
+    },
+    {
+      "pointer": "/settlements/Champs-Élysées (Count's House)/at",
+      "current": [
+        309.3,
+        223.8
+      ],
+      "controls": [
+        "count",
+        "back"
+      ]
+    },
+    {
+      "pointer": "/settlements/Chaussée d'Antin (Danglars House)/at",
+      "current": [
+        326.3,
+        224.8
+      ],
+      "controls": [
+        "bank"
+      ]
+    },
+    {
+      "pointer": "/settlements/Faubourg Saint-Honoré (Villefort House)/at",
+      "current": [
+        312.3,
+        231.8
+      ],
+      "controls": [
+        "garden"
+      ]
+    },
+    {
+      "pointer": "/settlements/Auteuil (28 Rue de la Fontaine)/at",
+      "current": [
+        302.3,
+        230.8
+      ],
+      "controls": [
+        "village",
+        "fontaine"
+      ]
+    },
+    {
+      "pointer": "/details/Notre-Dame de la Garde/at",
+      "current": [
+        431.5,
+        532
+      ],
+      "controls": [
+        "lookout"
+      ]
+    },
+    {
+      "pointer": "/settlements/Château d'If/at",
+      "current": [
+        418,
+        542
+      ],
+      "controls": [
+        "if",
+        "island"
+      ]
+    },
+    {
+      "pointer": "/settlements/Isle of Tiboulen/at",
+      "current": [
+        410,
+        551
+      ],
+      "controls": [
+        "west",
+        "south-islet"
+      ]
+    },
+    {
+      "pointer": "/settlements/La Canebière & Allées de Meilhan/at",
+      "current": [
+        437.5,
+        523
+      ],
+      "controls": [
+        "canebiere",
+        "noailles",
+        "meilhan"
+      ]
+    },
+    {
+      "pointer": "/settlements/Les Catalans/at",
+      "current": [
+        427.5,
+        534
+      ],
+      "controls": [
+        "catalans"
+      ]
+    }
+  ],
+  "display": {
+    "reveal": "Gate each passage by chapter. Delay the No. 28 birth disclosure until 110. Separate controls and passages when a location recurs.",
+    "geometry": "Dotted sequence only. Custody uses offshore sight references without a landing at Catalans. Use two mutually exclusive swim hypotheses. Omit the guide line to Maire. Keep sight rays and road directions distinct from travel.",
+    "precision": "All street numbers from BAN are modern control labels. No historic building footprints. Preserve the two street entrances as a shared property, never a measured lot. Coarse rejected points store [FR row, name, lat, lon].",
+    "access": "Full UTF-8 PG 1184, update 25 October 2026. Inclusive raw lines from 1, passage hashes on LF-joined lines without a trailing LF. Coordinates from GeoNames FR.txt fields 5 and 6 and French Base Adresse Nationale lat and lon fields. No cadastral georeferencing."
+  },
+  "selfCheck": "import json,math,hashlib,copy,os,pathlib,gzip,csv\nd=json.load(open('research/companions-v3/urban-insets/monte-cristo.json'))\ndef digest(b):return hashlib.sha256(b).hexdigest()\ndef check(q):\n c={z['id']:z for z in q['controls']}\n assert len(c)==len(q['controls'])==27 and len(q['passages'])==23\n assert c['helder']['addressId']=='75109_4521_00017' and c['helder']['history']==['lazare','cut'] and c['helder']['radiusM']>=100\n assert c['fontaine']['geonameId']==13731981 and c['modern']['addressId']=='75116_5249_00028'\n assert c['count']['lat']<c['back']['lat'] and c['count']['addressId']!=c['back']['addressId']\n assert c['if']['geonameId']==3012909 and c['island']['geonameId']==3012908\n assert c['canebiere']['lon']<c['noailles']['lon']<c['meilhan']['lon']\n assert len(q['rejectCoarse'])==4 and all(v[2:]==[43.28333,5.35] for v in q['rejectCoarse'].values())\n for v in c.values():\n  a,b,m=q['projection']['panels'][v['panel']]\n  x,y=v['at']\n  assert 0<x<1500 and 0<y<1100 and v['radiusM']>0\n  assert abs(x-750-(v['lon']-b)*111195*math.cos(math.radians(a))*m)<.006 and abs(y-550+(v['lat']-a)*111195*m)<.006\n  assert set(v['passages'])<=q['passages'].keys() and set(v['history']+[v['source']])<=q['sources'].keys()\n for k in ['west','south-islet']: assert c[k]['evidence']=='disputed'\n assert c['west']['lon']<c['if']['lon'] and c['south-islet']['lat']<c['west']['lat']-.05\n assert q['passages']['trial']['chapter']==110 and q['passages']['landfall']['lines']==[9590,9594]\n assert all(v['evidence']=='primary' and 1<=v['lines'][0]<=v['lines'][1] for v in q['passages'].values())\n assert len(q['legs'])==9\n for z in q['legs']:\n  assert set(z['stops'])<=c.keys() and set(z['passages'])<=q['passages'].keys() and len({c[k]['panel'] for k in z['stops']})==1\n  assert z['minutes']==dict(debut=6,drive=20).get(z['id'])\n  assert not {'maire','modern','catalans'}&set(z['stops'])\n assert [v['stops'] for v in q['legs'] if v['mode']=='alternate swim']==[['if','west'],['if','south-islet']]\n pl=json.load(open(q['targets'][0]))\n assert len(q['live'])==10\n for z in q['live']:\n  _,t,k,f=z['pointer'].split('/')\n  assert pl[t][k][f]==z['current'] and set(z['controls'])<=c.keys()\n assert q['live'][7]['controls']==['west','south-islet']\n for name,key in zip(q['targets'][1:],['Isle of Tiboulen','Auteuil (28 Rue de la Fontaine)']):assert key in json.load(open(name))['routes'][0]['stops']\ncheck(d)\nbad=[('controls',0,'radiusM',1),('controls',2,'lon',3),('controls',14,'geonameId',3012908),('controls',24,'evidence','primary'),('passages','trial','chapter',43),('passages','landfall','lines',[9591,9594]),('legs',2,'stops',['if','maire']),('legs',6,'minutes',6),('live',7,'controls',['west']),('live',2,'current',[0,0])]\nfor a,b,k,v in bad:\n m=copy.deepcopy(d);m[a][b][k]=v\n try:check(m)\n except AssertionError:continue\n raise AssertionError(k)\nif os.getenv('MYTHOGRAPH_URBAN_DIR'):\n root=pathlib.Path(os.environ['MYTHOGRAPH_URBAN_DIR'])\n for f in ['1184.txt','FR.txt']:\n  assert digest((root/f).read_bytes())==d['sources'][f]['sha256']\n lines=(root/'1184.txt').read_text().splitlines()\n for z in d['passages'].values():\n  a,b=z['lines']\n  assert digest(chr(10).join(lines[a-1:b]).encode())==z['sha256']\n rows=(root/'FR.txt').read_text().splitlines()\n for z in d['controls']:\n  if 'geonameId' in z:\n   w=rows[z['record']-1].split(chr(9))\n   assert [int(w[0]),w[1],float(w[4]),float(w[5])]==[z['geonameId'],z['name'],z['lat'],z['lon']]\n for f in ['paris.gz','mars.gz']:\n  if (root/f).exists():\n   assert digest((root/f).read_bytes())==d['sources'][f]['sha256']\n   refs={v['addressId']:(v['lat'],v['lon']) for v in d['controls'] if v['source']==f}\n   assert refs=={r['id']:(float(r['lat']),float(r['lon'])) for r in csv.DictReader(gzip.open(root/f,'rt'),delimiter=';') if r['id'] in refs}\nprint('monte-cristo: 27 controls, 23 passages, 10 mutations rejected')"
+}

@@ -6179,6 +6179,66 @@
       ],
       "confidence": "Primary within the two Spanish cast lists and public Golden Son sample. Extended pedigrees use guides. Live-only joins remain inferred. No complete licensed novels inspected.",
       "summary": "Separate the sons of Atlas from two holders of the Storm Knight title. Expand Romulus and Dido’s seven children and compare Core wardship, patronage and ancestry."
+    },
+    {
+      "path": "research/companions-v3/urban-insets/dracula.json",
+      "brief": "research/companions-v3/urban-insets/dracula.md",
+      "track": "companions-v3/urban-insets",
+      "wave": 26,
+      "status": "review-ready",
+      "baseline": "ba105d67466b6f605f2ff619cf3a0bdef863b3f1",
+      "title": "Dracula · The carters’ London and Mina’s Whitby",
+      "targets": [
+        "dracula"
+      ],
+      "confidence": "Complete English Gutenberg narrative. Modern gazetteers, heritage records and an 1891 street index supply reference points. The requested 1893 setting is an editorial map date. No georeferenced fictional doorways or period cadastral reconstruction.",
+      "summary": "Split the live Mile End and Bermondsey marker, reconcile the fifty boxes and trace Mina’s crossing from West Cliff to St Mary’s. Keep Walworth available as a competing label."
+    },
+    {
+      "path": "research/companions-v3/urban-insets/monte-cristo.json",
+      "brief": "research/companions-v3/urban-insets/monte-cristo.md",
+      "track": "companions-v3/urban-insets",
+      "wave": 26,
+      "status": "review-ready",
+      "baseline": "ba105d67466b6f605f2ff619cf3a0bdef863b3f1",
+      "title": "The Count of Monte Cristo • Two entrances and two islands",
+      "targets": [
+        "data/monte-cristo/places.json",
+        "data/monte-cristo/mc-01.json",
+        "data/monte-cristo/mc-03.json"
+      ],
+      "confidence": "High for PG lines, directory number range and recorded coordinates. Approximate corridors for the houses. Tiboulen unresolved.",
+      "summary": "Compare the Count’s Paris households with the sailor’s Marseille. Separate passage times, reported addresses and rival landfalls from modern survey points."
+    },
+    {
+      "path": "research/companions-v3/urban-insets/ulysses.json",
+      "brief": "research/companions-v3/urban-insets/ulysses.md",
+      "track": "companions-v3/urban-insets",
+      "wave": 26,
+      "status": "review-ready",
+      "baseline": "ba105d67466b6f605f2ff619cf3a0bdef863b3f1",
+      "title": "Ulysses | Two numbers for Davy Byrne’s",
+      "targets": [
+        "ulysses"
+      ],
+      "confidence": "Direct checks of PG 4300 and selected 1904 Thom’s scan columns. Coordinates use modern gazetteers and scaled guide diagrams. The directory nominally records October 1903. Radii and connecting geometry are editorial. No occupancy check for 16 June or parcel survey.",
+      "summary": "Retrace Bloom’s Westland Row crossing and his lunch detour on Duke Street. Compare two misaligned Ithaca addresses with the 1904 directory and see why a counter, a tea window and a station need separate marks."
+    },
+    {
+      "path": "research/companions-v3/urban-insets/mrs-dalloway.json",
+      "brief": "research/companions-v3/urban-insets/mrs-dalloway.md",
+      "track": "companions-v3/urban-insets",
+      "wave": 26,
+      "status": "review-ready",
+      "baseline": "ba105d67466b6f605f2ff619cf3a0bdef863b3f1",
+      "title": "Mrs Dalloway | A house in Brook Street",
+      "targets": [
+        "mrs-dalloway",
+        "mrs-dalloway-timeline",
+        "mrs-dalloway-score"
+      ],
+      "confidence": "Full PG 71865. Names and order primary, WGS84 references from GeoNames, historic centreline samples and fitted coordinates inferred. The period map is undated after 1922. No exact household parcels, bell audibility contours, day of month or ambulance identity established.",
+      "summary": "Set the flower errand beside Richard’s return, separate the Smiths’ lodgings from Peter’s hotel, and recover a missing street from a 1920s plan. A moving ambulance and its stationary listener need different tracks."
     }
   ],
   "batches": [
@@ -7224,6 +7284,18 @@
         "research/companions-v3/lineages/aegypt-genealogy.json",
         "research/companions-v3/lineages/broken-earth-genealogy.json",
         "research/companions-v3/lineages/red-rising-genealogy.json"
+      ]
+    },
+    {
+      "wave": 26,
+      "baseline": "ba105d67466b6f605f2ff619cf3a0bdef863b3f1",
+      "title": "Street evidence in London, Whitby, Paris, Marseille and Dublin",
+      "findings": "Four insets contain 126 controls and 78 route legs. Compare 22 street entries directly with the 1904 Thom’s scan. Retain both numbers for David Byrne’s and separate Brook Street from Bruton Street. Later street changes limit Rue du Helder to a corridor. The Dracula itinerary distinguishes carrier searches from cache reports.",
+      "paths": [
+        "research/companions-v3/urban-insets/dracula.json",
+        "research/companions-v3/urban-insets/monte-cristo.json",
+        "research/companions-v3/urban-insets/ulysses.json",
+        "research/companions-v3/urban-insets/mrs-dalloway.json"
       ]
     }
   ]
