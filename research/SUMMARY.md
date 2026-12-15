@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 241 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 245 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -53,6 +53,12 @@ The 135 numbered chapters of Moby-Dick yield 3,087 matches for twelve exact form
 Lost maps 121 episode slots onto two distinct 120-entry orders. Twin Peaks links 48 television installments and Fire Walk with Me. Low Town distinguishes three novels from a novella and two titles for the opening book. The Empty Throne follows the Roost across Those Above and Those Below. The screen studies use episode guides and distributor records. Both Polansky dossiers distinguish inspected excerpts from later events reported in secondary sources.
 
 [lost](scenes-v2/lost.md) · [twin-peaks](scenes-v2/twin-peaks.md) · [low-town](scenes-v2/low-town.md) · [empty-throne](scenes-v2/empty-throne.md) · [Baseline 67f58d6](https://github.com/spincyc/mythograph/tree/67f58d6ee95ba08b1ce0e0495e54bd465a8e7a0b)
+
+### Wave 24 · Synchronize four epic chronologies
+
+Compare 570 days on two Middle-earth calendars. The Wheel of Time register connects 15 volumes and 181 chapter units in Books 7–11. The six Dune novels supply distinct tests for travel, agency and memory. Reorder the 23 numbered chapters of The Fifth Season and compare twelve historical Seasons. Each study identifies which readings rely on guides or excerpts.
+
+[middle-earth](scenes-v2/middle-earth.md) · [wheel-of-time](scenes-v2/wheel-of-time.md) · [dune](scenes-v2/dune.md) · [broken-earth](scenes-v2/broken-earth.md) · [Baseline 8dbec58](https://github.com/spincyc/mythograph/tree/8dbec5821960d37c76f04686fd4a39712bbb1f45)
 
 ## Waves 15–21
 

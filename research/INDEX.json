@@ -5458,6 +5458,73 @@
       ],
       "confidence": "Primary for sampled openings. Secondary for the later plot. Schematic placement and connections across editions are editorial.",
       "summary": "Read Daniel Polansky’s two novels through the Roost’s waterworks, the competing names of its inhabitants and two campaigns whose clocks run at different scales."
+    },
+    {
+      "path": "research/scenes-v2/middle-earth.json",
+      "brief": "research/scenes-v2/middle-earth.md",
+      "track": "scenes-v2",
+      "wave": 24,
+      "status": "review-ready",
+      "baseline": "8dbec5821960d37c76f04686fd4a39712bbb1f45",
+      "title": "Middle-earth through the War of the Ring, day by day",
+      "targets": [
+        "middle-earth-timeline",
+        "middle-earth-genealogy",
+        "middle-earth",
+        "middle-earth-beleriand"
+      ],
+      "confidence": "Secondary chronology and variant reports. Calendar calculations and chapter alignment inferred. Primary access confined to repository data.",
+      "summary": "Shire and Gondor dates from Gandalf’s April visit through Bywater, simultaneous threads, lunar tensions and First Age family alternatives."
+    },
+    {
+      "path": "research/scenes-v2/wheel-of-time.json",
+      "brief": "research/scenes-v2/wheel-of-time.md",
+      "track": "scenes-v2",
+      "wave": 24,
+      "status": "review-ready",
+      "baseline": "8dbec5821960d37c76f04686fd4a39712bbb1f45",
+      "title": "The Wheel of Time | When the other threads catch up",
+      "targets": [
+        "wheel-of-time-timeline",
+        "wheel-of-time",
+        "wheel-of-time-cosmology",
+        "wheel-of-time-genealogy"
+      ],
+      "confidence": "Secondary chapter recaps and a chronology FAQ. The copyrighted novels were unavailable for direct comparison. No primary text, edition pages, quotations, word offsets or absolute dates are claimed. Only the local atlas identifiers, coordinates and reading slots were directly checked. Cross-chapter joins are editorial.",
+      "summary": "Trace all fourteen volume transitions from New Spring to A Memory of Light. Compare 181 chapter units across Books 7–11, separate ten remote scenes tied to the Cleansing, and test two incompatible day counts."
+    },
+    {
+      "path": "research/scenes-v2/dune.json",
+      "brief": "research/scenes-v2/dune.md",
+      "track": "scenes-v2",
+      "wave": 24,
+      "status": "review-ready",
+      "baseline": "8dbec5821960d37c76f04686fd4a39712bbb1f45",
+      "title": "Dune · Imperial time, desert crossings and the lives of memory",
+      "targets": [
+        "dune-timeline",
+        "dune-arrakis",
+        "dune-imperium",
+        "dune-genealogy"
+      ],
+      "confidence": "High for cited excerpt wording and live IDs. Provisional for transcription numerals and synopsis-only transitions. No full-series collation.",
+      "summary": "Six novels linked to 52 atlas events. Compare the Guild calendar with elapsed reigns, test a projected southern journey, and follow Duncan and Teg across bodies without turning memory into kinship."
+    },
+    {
+      "path": "research/scenes-v2/broken-earth.json",
+      "brief": "research/scenes-v2/broken-earth.md",
+      "track": "scenes-v2",
+      "wave": 24,
+      "status": "review-ready",
+      "baseline": "8dbec5821960d37c76f04686fd4a39712bbb1f45",
+      "title": "The Broken Earth | One life in three readings",
+      "targets": [
+        "broken-earth",
+        "broken-earth-timeline",
+        "broken-earth-genealogy"
+      ],
+      "confidence": "Secondary chapter alignment. No complete copyrighted text or primary novel passages inspected. Author synopsis directly checked only as paratext. No pagination, quotes or offsets asserted. Atlas geometry, chapter joins and visibility rules are editorial.",
+      "summary": "Reorder every chapter of The Fifth Season along one life. Trace two paths to Corepoint and compare twelve recorded Seasons with the current Rift."
     }
   ],
   "batches": [
@@ -6106,6 +6173,18 @@
         "research/scenes-v2/twin-peaks.json",
         "research/scenes-v2/low-town.json",
         "research/scenes-v2/empty-throne.json"
+      ]
+    },
+    {
+      "wave": 24,
+      "baseline": "8dbec5821960d37c76f04686fd4a39712bbb1f45",
+      "title": "Synchronize four epic chronologies",
+      "findings": "Compare 570 days on two Middle-earth calendars. The Wheel of Time register connects 15 volumes and 181 chapter units in Books 7–11. The six Dune novels supply distinct tests for travel, agency and memory. Reorder the 23 numbered chapters of The Fifth Season and compare twelve historical Seasons. Each study identifies which readings rely on guides or excerpts.",
+      "paths": [
+        "research/scenes-v2/middle-earth.json",
+        "research/scenes-v2/wheel-of-time.json",
+        "research/scenes-v2/dune.json",
+        "research/scenes-v2/broken-earth.json"
       ]
     }
   ]
