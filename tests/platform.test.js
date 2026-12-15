@@ -5,7 +5,7 @@ const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { compile, library } = require("../tools/data");
 const { plan, sheets } = require("../tools/export");
-const { renderHTML, buildSite } = require("../tools/build");
+const { renderHTML, renderThumbSVG, buildSite } = require("../tools/build");
 const journeys = require("../atlas/journeys");
 const map = require("../atlas/cartography");
 
@@ -60,6 +60,26 @@ test("shape and data omissions compile to a complete offline map with no raster 
   assert.match(p.ground, /href="#tree/);
   assert.doesNotMatch(p.ground, /<path d="" id="land"/);
   assert.match(map.svg("", [0, 0, 1, 960], "", 256), /width="1" height="256"/);
+});
+
+test("every shelf thumbnail stays below 12,000 UTF-8 bytes", (t) => {
+  const { worlds } = compile();
+  assert.equal(worlds.length, 228);
+  let largest = { id: "", bytes: 0 };
+  for (const world of worlds) {
+    const svg = renderThumbSVG(world);
+    const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(new Set(ids).size, ids.length, world.id + " duplicate thumbnail ID");
+    for (const [, ref] of svg.matchAll(/(?:href="#|url\(#)([\w-]+)/g)) {
+      assert.ok(ids.includes(ref), world.id + " missing thumbnail reference " + ref);
+    }
+    const bytes = Buffer.byteLength(svg, "utf8");
+    if (bytes > largest.bytes) largest = { id: world.id, bytes };
+    assert.equal(renderThumbSVG(world), svg, `${world.id} thumbnail is deterministic`);
+  }
+  const report = `Largest thumbnail among ${worlds.length} sheets is ${largest.id} at ${largest.bytes} bytes`;
+  t.diagnostic(report);
+  assert.ok(largest.bytes < 12000, report);
 });
 
 test("standalone and collection compiles agree, including layer order and anchors", () => {
@@ -1686,7 +1706,7 @@ test("Diagram v3 engine ships all 8 archetypes across 16 live plates with 3-them
   const pSlate = map.plate({ ...inherited, assets: model.shared }, "slate");
   assert.doesNotMatch(pSlate.ground, /[a-z-]+="(?:NaN|undefined|Infinity|null)"/i, "inherited diagram style renders clean SVG");
 
-  // Verify lazy site build, thumbnails < 14 KB, manifest metadata, and shelfCounts preservation with diagram sheets
+  // Verify lazy site build, thumbnails, manifest metadata, and shelfCounts preservation with diagram sheets
   const siteModel = library({
     ids: ["ulysses", "ulysses-timeline", "ulysses-matrix", "malazan", "malazan-cosmology", "malazan-chain-flow"],
     reliefTier: "none",
@@ -1705,7 +1725,7 @@ test("Diagram v3 engine ships all 8 archetypes across 16 live plates with 3-them
   for (const id of ["ulysses-matrix", "malazan-cosmology", "malazan-chain-flow"]) {
     const thumb = fs.readFileSync(path.join(siteDir, "thumbs", id + ".svg"), "utf8");
     assert.match(thumb, /<svg/);
-    assert.ok(thumb.length < 14000, `${id} thumbnail stays under 14 KB`);
+    assert.ok(Buffer.byteLength(thumb, "utf8") < 12000, id + " site thumbnail exceeds budget");
   }
 
   // Validation rejects unknown diagram archetype and terrain on diagram charts

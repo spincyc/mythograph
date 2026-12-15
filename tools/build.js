@@ -567,6 +567,102 @@ function ptsInBox(pts, x0, y0, x1, y1) {
   return maxX >= x0 && minX <= x1 && maxY >= y0 && minY <= y1;
 }
 
+// Encode only the integer segments generated below. Leave decimals, arcs and
+// other commands alone so no second rounding can affect a thumbnail.
+function compactThumbPath(d) {
+  let x = 0, y = 0, mx = 0, my = 0, control = null, prev = "", out = "";
+  for (const segment of d.match(/[MLQHVZ][^MLQHVZ]*/g)) {
+    const cmd = segment[0];
+    if (cmd === "Z") {
+      x = mx;
+      y = my;
+      control = null;
+      prev = "Z";
+      out += "Z";
+      continue;
+    }
+    const args = segment.slice(1).split(/[ ,]/).map(Number);
+    if (args.length !== ({ M: 2, L: 2, Q: 4, H: 1, V: 1 })[cmd] || !args.every(Number.isSafeInteger)) return d;
+    const u = cmd === "V" ? x : cmd === "H" ? args[0] : args.at(-2);
+    const v = cmd === "H" ? y : args.at(-1);
+    let best = segment;
+    const consider = (letter, ...coords) => {
+      const candidate = letter + coords.join(" ").replaceAll(" -", "-");
+      if (candidate.length < best.length) best = candidate;
+    };
+    if (cmd === "L" && u === x) {
+      consider("V", v);
+      consider("v", v - y);
+    }
+    if (cmd === "L" && v === y) {
+      consider("H", u);
+      consider("h", u - x);
+    }
+    // T infers its control by reflecting the previous one through the joint.
+    if (cmd === "Q" && control && 2 * x - control[0] === args[0] && 2 * y - control[1] === args[1]) {
+      consider("T", u, v);
+      consider("t", u - x, v - y);
+    }
+    consider(cmd.toLowerCase(), ...args.map((a, i) => a - (cmd === "V" || i % 2 ? y : x)));
+    // A minus already separates values, so the repeated command is optional.
+    out += best[0] === prev && best[1] === "-" ? best.slice(1) : best;
+    prev = best[0] === "M" ? "L" : best[0] === "m" ? "l" : best[0];
+    control = cmd === "Q" ? args : null;
+    x = u;
+    y = v;
+    if (cmd === "M") {
+      mx = x;
+      my = y;
+    }
+  }
+  return out;
+}
+
+// Apply only after choosing map detail, which depends on original path lengths.
+function compactThumbSVG(svg, chart) {
+  const bytes = Buffer.byteLength(svg);
+  if (bytes < 10000) return svg;
+  let packed = svg.replace(/ d="(M[MLQHVZ0-9 ,-]+)"/g, (_, d) => ` d="${compactThumbPath(d)}"`);
+  if (chart === "land") {
+    // Omit the repeated radius only in uniform settlement layers.
+    let layer = 0;
+    packed = packed.replace(/<g (fill="[^>]+)>((?:<circle [^>]+\/>)+)<\/g>/g, (group, paint, pins) => {
+      const radii = [...pins.matchAll(/ r="([\d.]+)"/g)];
+      if (!radii.length || radii.some(r => r[1] !== radii[0][1])) return group;
+      const id = "t" + layer++;
+      const rule = `<style>.${id} circle{r:${radii[0][1]}px}</style>`;
+      const compact = `${rule}<g class="${id}" ${paint}>${pins.replaceAll(radii[0][0], "")}</g>`;
+      return compact.length < group.length ? compact : group;
+    });
+    // Every stroked coast uses the same join. Put it on the source path.
+    packed = packed.replace('<path id="c" ', '<path id="c" stroke-linejoin="round" ')
+      .replace(/(<use href="#c" [^>]+) stroke-linejoin="round"/g, "$1");
+  }
+  if (chart === "stars") {
+    // Isolated <img> documents. Only literal colours and numbers enter CSS.
+    const stroke = packed.match(/ stroke="(#[\da-f]{6})" stroke-width="([\d.]+)" opacity="\.95"/i);
+    if (stroke) {
+      const css = `.b{stroke:${stroke[1]};stroke-width:${stroke[2]};opacity:.95}.d{fill:#040b14;opacity:.4}.h{fill:#fff;opacity:.24}`;
+      packed = packed.replace("<defs>", `<defs><style>${css}</style>`)
+        .replaceAll(stroke[0], ' class="b"')
+        .replaceAll(' fill="#040b14" opacity=".4"', ' class="d"')
+        .replaceAll(' fill="#fff" opacity=".24"', ' class="h"');
+    }
+  }
+  if (chart === "genealogy") {
+    // Keep the rectangles in place, sharing their dimensions through local styles.
+    const cards = new Map();
+    packed = packed.replace(/ width="([\d.]+)" height="([\d.]+)" rx="([\d.]+)"/g, (_, w, h, rx) => {
+      const size = `width:${w}px;height:${h}px;rx:${rx}px`;
+      if (!cards.has(size)) cards.set(size, "r" + cards.size);
+      return ` class="${cards.get(size)}"`;
+    });
+    const css = Array.from(cards, ([size, id]) => `.${id}{${size}}`).join("");
+    if (css) packed = packed.replace(">", `><style>${css}</style>`);
+  }
+  return Buffer.byteLength(packed) < bytes ? packed : svg;
+}
+
 function renderThumbSVG(world) {
   const [vx, vy, vw, vh] = world.preview || [0, 0, 1400, 960];
   const chart = world.geography?.chart || "land";
@@ -1447,7 +1543,8 @@ function renderThumbSVG(world) {
   body += `<rect x="${r(vx + inset)}" y="${r(vy + inset)}" width="${r(vw - inset * 2)}" height="${r(vh - inset * 2)}" fill="none" stroke="${esc(c.pen || "#312212")}" stroke-width="${sw(0.65)}" opacity=".34"/>`;
 
   const defTag = defs ? `<defs>${defs}</defs>` : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="${r(vx)} ${r(vy)} ${r(vw)} ${r(vh)}" preserveAspectRatio="xMidYMid slice">${defTag}${body}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="${r(vx)} ${r(vy)} ${r(vw)} ${r(vh)}" preserveAspectRatio="xMidYMid slice">${defTag}${body}</svg>`;
+  return compactThumbSVG(svg, chart);
 }
 
 // ─────────────── Model Deduplication & Compact Search v2 ───────────────
@@ -1866,7 +1963,7 @@ function buildSite(data, dir, options = {}) {
     const isFirstInShelf = !seenShelfTitles.has(w.title);
     if (isFirstInShelf) seenShelfTitles.add(w.title);
 
-    // Emit pure-Node SVG cover thumbnail (< 10 KB, crisp at all DPRs).
+    // Emit pure-Node SVG cover thumbnail (crisp at all DPRs).
     const thumbFile = `thumbs/${w.id}.svg`;
     fs.writeFileSync(path.join(dir, thumbFile), renderThumbSVG(w));
 
