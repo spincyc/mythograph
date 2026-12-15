@@ -146,3 +146,11 @@ Keep a promised freedom, the custody of a chart and an invitation to an estate s
 * [The Tempest · An island made of reports](expansion/tempest.md) · [data](expansion/tempest.json) — Three groups cross the same island under different illusions. Distinguish where the castaways think their shipmates are from Ariel’s account of their dispersal.
 * [Treasure Island · A chart whose value changes](expansion/treasure-island.md) · [data](expansion/treasure-island.json) — The bearings on Flint’s chart stay readable after the hoard moves. Distinguish the marked chart, an unmarked copy and the reported relocation of the treasure.
 * [Pride and Prejudice](expansion/pride-prejudice.md) · [data](expansion/pride-prejudice.json) — Separate proposals, property and mobility. The same few miles can be walked, refused, watched or discussed in a letter, with very different consequences for reputation.
+
+### Track concealed histories in Dumas and Dickens
+
+All twelve starters are now paired. They index 464 reading units across the selected editions. Their event tables and gazetteers are selective, with a separate place for reported locations, alternate versions and missing transfers.
+
+* [The Count of Monte Cristo](expansion/monte-cristo.md) · [data](expansion/monte-cristo.json) — A returned prisoner moves through several households as a sponsor, witness and stranger. Follow evidence across aliases and preserve dates that contradict the later testimony.
+* [Great Expectations](expansion/great-expectations.md) · [data](expansion/great-expectations.json) — Pip is wrong about where his fortune comes from and unusually careful about concealing the fortune he makes possible for Herbert. Read the two gifts as asymmetric transfers.
+* [A Tale of Two Cities](expansion/tale-two-cities.md) · [data](expansion/tale-two-cities.json) — Two documents compete over who inherits a debt. A letter brings Darnay back to France. A buried statement turns the very parent who saves him into an accuser.
