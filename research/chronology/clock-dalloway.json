@@ -1,0 +1,695 @@
+{
+  "title": "Mrs Dalloway | Which clock sounded?",
+  "summary": "The strongest overlooked calibration is a two-minute lag between two clocks. Keep the measured lag even when the precise hour is reconstructed.",
+  "targets": [
+    "mrs-dalloway-timeline"
+  ],
+  "confidence": "high on wording and relative lag, moderate on projected hours",
+  "observations": [
+    {
+      "event": "mdal-1000-flowers",
+      "refs": [
+        0,
+        1
+      ],
+      "locator": "Harcourt · 4, 5",
+      "evidence": "primary",
+      "source": "Big Ben",
+      "measurement": "unnumbered-hour",
+      "note": "The pause precedes the warning and hour. No stroke count.",
+      "track": "mdal-clarissa"
+    },
+    {
+      "event": "mdal-1100-plane",
+      "refs": [
+        2
+      ],
+      "locator": "Harcourt · 30",
+      "evidence": "primary",
+      "source": "unnamed bells",
+      "measurement": "count",
+      "note": "Eleven strokes during the aeroplane passage.",
+      "minute": 660
+    },
+    {
+      "event": "mdal-visit-peter",
+      "refs": [
+        3
+      ],
+      "locator": "Harcourt · 59",
+      "evidence": "primary",
+      "source": "Clarissa",
+      "measurement": "character-estimate",
+      "note": "She calls this an eleven o’clock interruption. The text need not make it simultaneous with the plane.",
+      "reportedMinute": 660
+    },
+    {
+      "event": "mdal-1130-chimes",
+      "refs": [
+        4,
+        5,
+        6
+      ],
+      "locator": "Harcourt · 71, 72, 73",
+      "evidence": "primary",
+      "source": "Big Ben",
+      "measurement": "half-hour",
+      "note": "Elizabeth enters, Clarissa calls, Peter repeats her words outside. Keep a single half hour across the shift.",
+      "minute": 690
+    },
+    {
+      "event": "mdal-1130-chimes",
+      "refs": [
+        7,
+        8
+      ],
+      "locator": "Harcourt · 74, 75",
+      "evidence": "primary",
+      "source": "St Margaret’s",
+      "measurement": "half-hour",
+      "note": "Peter hears another voice at the same stated time and remembers an unidentified room.",
+      "minute": 690
+    },
+    {
+      "event": "mdal-quarter",
+      "refs": [
+        9,
+        10
+      ],
+      "locator": "Harcourt · 105, 106",
+      "evidence": "primary",
+      "source": "unnamed clock",
+      "measurement": "quarter",
+      "note": "The vision of Evans gives way to Peter’s view of the couple.",
+      "minute": 705
+    },
+    {
+      "event": "mdal-1200-bradshaw",
+      "refs": [
+        11
+      ],
+      "locator": "Harcourt · 142",
+      "evidence": "primary",
+      "source": "Big Ben and other clocks",
+      "measurement": "hour",
+      "note": "Clarissa lays down the dress as the Smiths walk along Harley Street.",
+      "minute": 720
+    },
+    {
+      "event": "mdal-1330-lunch",
+      "refs": [
+        12,
+        13
+      ],
+      "locator": "Harcourt · 154, 155",
+      "evidence": "primary",
+      "source": "Oxford Street commercial clock",
+      "measurement": "announcement",
+      "note": "The shift from Harley Street to the commercial dial precedes the lunch scene. Distinguish transition from first bite.",
+      "minute": 810
+    },
+    {
+      "event": "mdal-1500-roses",
+      "refs": [
+        14
+      ],
+      "locator": "Harcourt · 178",
+      "evidence": "primary",
+      "source": "Big Ben",
+      "measurement": "hour",
+      "note": "Richard enters as Clarissa hears three.",
+      "minute": 900
+    },
+    {
+      "event": "mdal-1530-window",
+      "refs": [
+        16,
+        15
+      ],
+      "locator": "Harcourt · 191, 192",
+      "evidence": "primary",
+      "source": "Big Ben",
+      "measurement": "half-hour",
+      "note": "Elizabeth has left. The neighbour and the half hour belong to Clarissa’s viewpoint.",
+      "proposedTrack": "mdal-clarissa",
+      "projection": {
+        "evidence": "inferred",
+        "minute": 930,
+        "refs": [
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "event": "mdal-1530-window",
+      "refs": [
+        17,
+        18
+      ],
+      "locator": "Harcourt · 193, 194",
+      "evidence": "primary",
+      "source": "unnamed second clock",
+      "measurement": "relative",
+      "note": "An explicitly late clock interrupts with practical tasks. Its name is unsupplied.",
+      "relativeTo": "Big Ben at p. 192",
+      "lagMinutes": 2,
+      "projection": {
+        "evidence": "inferred",
+        "minute": 932,
+        "refs": [
+          14,
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "event": "mdal-1630-omnibus",
+      "refs": [
+        19
+      ],
+      "locator": "Harcourt · 208",
+      "evidence": "primary",
+      "source": "Elizabeth",
+      "measurement": "unanswered-question",
+      "note": "Looking for a clock supplies no reading."
+    },
+    {
+      "event": "mdal-six",
+      "refs": [
+        22,
+        20
+      ],
+      "locator": "Harcourt · 226, 227",
+      "evidence": "primary",
+      "source": "unnamed clock",
+      "measurement": "count",
+      "note": "Rezia counts up to six following the fall.",
+      "count": 6,
+      "projection": {
+        "evidence": "inferred",
+        "minute": 1080,
+        "refs": [
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "event": "mdal-1805-ambulance",
+      "refs": [
+        23
+      ],
+      "locator": "Harcourt · 229",
+      "evidence": "primary",
+      "source": "ambulance",
+      "measurement": "non-clock",
+      "note": "Peter hears a vehicle. The identity of the patient is unreported."
+    },
+    {
+      "event": "mdal-envelope",
+      "refs": [
+        24,
+        21
+      ],
+      "locator": "Harcourt · 234, 235",
+      "evidence": "primary",
+      "source": "Peter",
+      "measurement": "upper-bound",
+      "note": "Peter works back from a letter received by six.",
+      "latestReportedMinute": 1080
+    },
+    {
+      "event": "mdal-0030-epiphany",
+      "refs": [
+        25,
+        26
+      ],
+      "locator": "Harcourt · 283, 284",
+      "evidence": "primary",
+      "source": "unnamed clock",
+      "measurement": "open-count",
+      "note": "The text gives three beats and continues the striking. Neither a completed count nor the name of the clock is given.",
+      "minimumBeats": 3
+    }
+  ],
+  "memoryThreads": [
+    {
+      "target": "mdal-fountain",
+      "association": "inferred",
+      "appearances": [
+        {
+          "order": 1,
+          "page": 10,
+          "refs": [
+            27
+          ],
+          "evidence": "primary",
+          "perspective": "Clarissa",
+          "note": "The break appears as prior history."
+        },
+        {
+          "order": 2,
+          "page": 88,
+          "refs": [
+            28
+          ],
+          "evidence": "primary",
+          "perspective": "Peter",
+          "note": "He wakes and searches for a past scene."
+        },
+        {
+          "order": 3,
+          "page": 96,
+          "refs": [
+            29
+          ],
+          "evidence": "primary",
+          "perspective": "Peter",
+          "note": "Sally carries the request for a three o’clock meeting."
+        },
+        {
+          "order": 4,
+          "page": 97,
+          "refs": [
+            30
+          ],
+          "evidence": "primary",
+          "perspective": "Peter",
+          "note": "He recalls the impasse."
+        },
+        {
+          "order": 5,
+          "page": 285,
+          "refs": [
+            31
+          ],
+          "evidence": "primary",
+          "perspective": "Sally and Peter",
+          "note": "The night after the break returns during the party."
+        }
+      ]
+    },
+    {
+      "target": "mdal-bourton-kiss",
+      "association": "inferred",
+      "appearances": [
+        {
+          "order": 1,
+          "page": 51,
+          "refs": [
+            32
+          ],
+          "evidence": "primary",
+          "perspective": "Clarissa",
+          "note": "Anticipation and the Othello line precede the kiss."
+        },
+        {
+          "order": 2,
+          "page": 52,
+          "refs": [
+            33
+          ],
+          "evidence": "primary",
+          "perspective": "Clarissa",
+          "note": "Sally kisses Clarissa."
+        },
+        {
+          "order": 3,
+          "page": 260,
+          "refs": [
+            34
+          ],
+          "evidence": "primary",
+          "perspective": "Clarissa",
+          "note": "Sally returns under a married name."
+        },
+        {
+          "order": 4,
+          "page": 281,
+          "refs": [
+            35
+          ],
+          "evidence": "primary",
+          "perspective": "Clarissa",
+          "note": "The remembered line returns while she thinks about the young man."
+        }
+      ]
+    },
+    {
+      "target": "mdal-wwi-evans",
+      "association": "inferred",
+      "appearances": [
+        {
+          "order": 1,
+          "page": 36,
+          "refs": [
+            36
+          ],
+          "evidence": "primary",
+          "perspective": "Septimus",
+          "note": "Evans appears behind railings."
+        },
+        {
+          "order": 2,
+          "page": 99,
+          "refs": [
+            37
+          ],
+          "evidence": "primary",
+          "perspective": "Rezia",
+          "note": "She identifies Evans as dead."
+        },
+        {
+          "order": 3,
+          "page": 105,
+          "refs": [
+            9
+          ],
+          "evidence": "primary",
+          "perspective": "Septimus",
+          "note": "He sees Evans advancing."
+        },
+        {
+          "order": 4,
+          "page": 130,
+          "refs": [
+            38
+          ],
+          "evidence": "primary",
+          "perspective": "war retrospective",
+          "note": "The timing of the death relative to the Armistice is supplied."
+        },
+        {
+          "order": 5,
+          "page": 140,
+          "refs": [
+            39
+          ],
+          "evidence": "primary",
+          "perspective": "Septimus",
+          "note": "He hears the voice again."
+        },
+        {
+          "order": 6,
+          "page": 220,
+          "refs": [
+            40
+          ],
+          "evidence": "primary",
+          "perspective": "Septimus",
+          "note": "His call receives no answer."
+        },
+        {
+          "order": 7,
+          "page": 224,
+          "refs": [
+            41
+          ],
+          "evidence": "primary",
+          "perspective": "papers",
+          "note": "The name recurs in the inventory of messages."
+        }
+      ]
+    }
+  ],
+  "method": {
+    "refs": [
+      42
+    ],
+    "locator": "Diary, 15 October 1923",
+    "evidence": "primary",
+    "note": "Woolf describes revealing the past in instalments. Order each appearance by the page of telling."
+  },
+  "rules": [
+    "Only minute fields on observations are direct local readings. Nest reconstructed values under projection. Never derive a minute from the digits in an event ID.",
+    "Use the existing sync-noon for an explicit parallel. Keep sync-amb optional. Do not propagate its clock to the leap.",
+    "Expose a separate track for the remembered appointment on p. 96. Never synchronize it with the present-day roses on p. 178."
+  ],
+  "wave": 1,
+  "track": "chronology",
+  "citations": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_4",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 4"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_5",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 5"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_30",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 30"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_59",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 59"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_71",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 71"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_72",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 72"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_73",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 73"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_74",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 74"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_75",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 75"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_105",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 105"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_106",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 106"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_142",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 142"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_154",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 154"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_155",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 155"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_178",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 178"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_192",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 192"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_191",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 191"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_193",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 193"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_194",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 194"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_208",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 208"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_227",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 227"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_235",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 235"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_226",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 226"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_229",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 229"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_234",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 234"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_283",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 283"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_284",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 284"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_10",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 10"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_88",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 88"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_96",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 96"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_97",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 97"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_285",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 285"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_51",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 51"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_52",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 52"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_260",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 260"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_281",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 281"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_36",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 36"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_99",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 99"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_130",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 130"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_140",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 140"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_220",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 220"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_224",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 224"
+    },
+    {
+      "url": "https://www.filmeducation.org/pdf/resources/secondary/thehours-4.pdf#page=6",
+      "type": "primary",
+      "label": "Virginia Woolf, A Writer’s Diary, 15 October 1923, reproduced by Film Education"
+    }
+  ],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_4",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_5",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_30",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_59",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_71",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_72",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_73",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_74",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_75",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_105",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_106",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_142",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_154",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_155",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_178",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_192",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_191",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_193",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_194",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_208",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_227",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_235",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_226",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_229",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_234",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_283",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_284",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_10",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_88",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_96",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_97",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_285",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_51",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_52",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_260",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_281",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_36",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_99",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_130",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_140",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_220",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_224",
+    "https://www.filmeducation.org/pdf/resources/secondary/thehours-4.pdf#page=6"
+  ],
+  "refsScope": "Zero-based into this dossier’s sources. Resolve by URL against each target geography.sources before import. Proposed joins are research annotations, not engine link kinds."
+}
