@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 287 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 291 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -113,6 +113,12 @@ Five blueprints position 352 cards and distinguish 487 typed relationships. Comp
 Four insets contain 126 controls and 78 route legs. Compare 22 street entries directly with the 1904 Thom’s scan. Retain both numbers for David Byrne’s and separate Brook Street from Bruton Street. Later street changes limit Rue du Helder to a corridor. The Dracula itinerary distinguishes carrier searches from cache reports.
 
 [dracula](companions-v3/urban-insets/dracula.md) · [monte-cristo](companions-v3/urban-insets/monte-cristo.md) · [ulysses](companions-v3/urban-insets/ulysses.md) · [mrs-dalloway](companions-v3/urban-insets/mrs-dalloway.md) · [Baseline ba105d6](https://github.com/spincyc/mythograph/tree/ba105d67466b6f605f2ff619cf3a0bdef863b3f1)
+
+### Wave 26 · Follow changing streets in Barcelona, Los Angeles, Knoxville and London
+
+The last four insets supply 127 controls. A Barcelona building and its literary café have separate histories. Leave Gordita Beach open. The Knoxville comparison preserves the 38 m difference between Citico readings. Keep a fictional London grid separate from civil archives and the Mittelbau-Dora memorial. Copyrighted passage access varies by work.
+
+[zafon](companions-v3/urban-insets/zafon.md) · [inherent-vice](companions-v3/urban-insets/inherent-vice.md) · [suttree](companions-v3/urban-insets/suttree.md) · [gravitys-rainbow](companions-v3/urban-insets/gravitys-rainbow.md) · [Baseline 3310385](https://github.com/spincyc/mythograph/tree/3310385c74207afa2e04332fb30eedcb9d919f36)
 
 ## Waves 15–21
 

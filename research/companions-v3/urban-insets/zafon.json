@@ -1,0 +1,1082 @@
+{
+  "id": "zafon",
+  "title": "Barcelona after dawn • The Gothic Quarter and El Raval, 1945–57",
+  "summary": "Follow Daniel through the arch and back to the shop. Compare the fictional café with Casa Martí’s archive and restore the pension pickup before the 1957 dinner.",
+  "baseline": "3310385c74207afa2e04332fb30eedcb9d919f36",
+  "confidence": "High for opening excerpt, municipal coordinates and café chronology. Partial Spanish witness for 1957. Doorways of fictional buildings remain unresolved.",
+  "targets": [
+    "data/zafon/places.json",
+    "data/zafon/shadow-of-the-wind.json",
+    "data/zafon/prisoner-of-heaven.json",
+    "data/zafon-timeline/vol-01-the-shadow-of-the-wind.json",
+    "data/zafon-timeline/vol-03-the-prisoner-of-heaven.json"
+  ],
+  "sources": {
+    "shadow": {
+      "url": "https://www.carlosruizzafon.com/descargas_web/primer_capitol/la_sombra_del_viento.pdf",
+      "evidence": "primary",
+      "locator": "La sombra del viento, author-hosted eight-page Spanish sample including El Cementerio de los Libros Olvidados and Días de ceniza 1",
+      "sha256": "391fa74ae10e017b3a55484e375f7886f1271a9028788380d86d65101b69cfb0",
+      "file": "shadow.pdf"
+    },
+    "english": {
+      "url": "https://www.penguinrandomhouse.com/articles/the-shadow-of-the-wind-excerpt/",
+      "evidence": "primary",
+      "locator": "Penguin Press excerpt, 24 June 2020, café paragraph"
+    },
+    "prison": {
+      "url": "https://tavapy.gov.py/biblioteca/wp-content/uploads/2023/01/Ruiz-ZafonC-El-prisionero-del-cielo.pdf",
+      "evidence": "primary",
+      "locator": "Spanish text in a library-hosted Le Libros transcription. Only selected passages inspected. Unverified editorial provenance"
+    },
+    "publisher": {
+      "url": "https://www.weidenfeldandnicolson.co.uk/titles/carlos-ruiz-zafon/the-prisoner-of-heaven/9781780222851/",
+      "evidence": "secondary",
+      "locator": "Publisher synopsis, Christmas 1957, visitor to the shop"
+    },
+    "city": {
+      "url": "https://opendata-ajuntament.barcelona.cat/data/api/3/action/datastore_search?resource_id=661fe190-67c8-423a-b8eb-8140f547fde2&limit=20000&filters=%7B%22districte%22%3A1%7D",
+      "evidence": "primary",
+      "locator": "Ajuntament de Barcelona, taula-segimon, district 1, building addresses, WGS84 fields",
+      "sha256": "57780ea670e644b81170fe8d1ebc23878cf1c43a7f64cfb07a6047ab78dbe380",
+      "file": "city.json"
+    },
+    "geo": {
+      "url": "https://download.geonames.org/export/dump/ES.zip",
+      "evidence": "secondary",
+      "locator": "ES.txt, UTF-8, rows from 1, fields 1, 2, 5, 6",
+      "sha256": "5f9749a3103311ab4314b6ecb2230ae5e046e2c095aa609d1a667eeeb0893a51",
+      "file": "ES.txt"
+    },
+    "plans": {
+      "url": "https://ajuntament.barcelona.cat/arxiumunicipal/arxiucontemporani/ca/difusio/el-contemporani-pams/els-quatre-gats",
+      "evidence": "secondary",
+      "locator": "AMCB Q127, 769-X, 1895–96. Archive describes Montsió 3 and files drawings under 3 bis"
+    },
+    "history": {
+      "url": "https://bcnroc.ajuntament.barcelona.cat/jspui/bitstream/11703/91773/19/B1375A_Fitxes-7.pdf#page=26",
+      "evidence": "secondary",
+      "locator": "Municipal heritage inventory, p. 26, Els Quatre Gats, Notícies històriques"
+    },
+    "library": {
+      "url": "https://cataleg.ateneubcn.org/",
+      "evidence": "primary",
+      "locator": "Ateneu Barcelonès catalogue masthead, Canuda 6"
+    },
+    "clara": {
+      "url": "https://www.litcharts.com/lit/the-shadow-of-the-wind/days-of-ashes-chapter-2",
+      "evidence": "secondary",
+      "locator": "Days of Ashes 2, opening summary"
+    },
+    "doria": {
+      "url": "https://www.coacv.org/docs/noticias/13896/20200621_ABC_Ruiz_Zafon.pdf#page=1",
+      "evidence": "secondary",
+      "locator": "Sergi Doria, ABC Nacional, 21 June 2020, p. 54, entries 1–4"
+    },
+    "walk": {
+      "url": "https://www.turismoliterario.com/rutas/ruta-literaria-la-sombra-del-viento/",
+      "evidence": "secondary",
+      "locator": "Los puntos del recorrido, guided tour stops 1–8"
+    },
+    "atlas": {
+      "url": "data/zafon/shadow-of-the-wind.json",
+      "evidence": "inferred",
+      "locator": "/routes/0, /routes/1 and /routes/23 are implementation references only"
+    }
+  },
+  "bounds": "No complete novel collated. Spanish opening checked on PDF pages counted from cover. English café paragraph consulted independently. Prisoner chapters sampled through web text including the dinner and return from the flashback. No commercial pagination implied. No offsets. Modern controls are not 1945 parcel evidence.",
+  "readings": {
+    "flat": {
+      "source": "shadow",
+      "evidence": "primary",
+      "locator": "p2",
+      "reading": "Santa Ana apartment above the shop next to the church square. No number supplied here"
+    },
+    "dawn": {
+      "source": "shadow",
+      "evidence": "primary",
+      "locator": "pp2–3",
+      "reading": "June 1945. Five in the morning at home, Santa Mónica at dawn, then through Arco del Teatro into the Raval"
+    },
+    "adopt": {
+      "source": "shadow",
+      "evidence": "primary",
+      "locator": "pp3–4",
+      "reading": "Father admits Daniel to the Cemetery, where he selects Carax’s novel"
+    },
+    "midnight": {
+      "source": "shadow",
+      "evidence": "primary",
+      "locator": "pp4–5",
+      "reading": "Back in the flat, Daniel reads through the cathedral chimes"
+    },
+    "cafe": {
+      "source": "shadow",
+      "evidence": "primary",
+      "locator": "p6",
+      "reading": "Father suggests Montsió after closing. Daniel recalls his parents meeting there in 1932"
+    },
+    "minutes": {
+      "source": "english",
+      "evidence": "primary",
+      "locator": "Els-Quatre-Gats-paragraph",
+      "reading": "Five minutes on foot in the English version. The Spanish sample describes proximity without a number"
+    },
+    "invite": {
+      "source": "shadow",
+      "evidence": "primary",
+      "locator": "p8",
+      "reading": "Barceló requests a meeting at the Ateneo library the following Sunday"
+    },
+    "meeting": {
+      "source": "clara",
+      "evidence": "secondary",
+      "locator": "Days-of-Ashes-2",
+      "reading": "Daniel meets Clara at the library"
+    },
+    "square": {
+      "source": "doria",
+      "evidence": "secondary",
+      "locator": "§3",
+      "reading": "Nuria lives at the edge of Sant Felip Neri. The bench is empty after her death"
+    },
+    "shop": {
+      "source": "prison",
+      "evidence": "primary",
+      "locator": "I.1",
+      "reading": "December 1957, the shop window fails to attract customers"
+    },
+    "visitor": {
+      "source": "publisher",
+      "evidence": "secondary",
+      "locator": "opening-synopsis",
+      "reading": "A stranger comes to the shop before Fermín’s wedding"
+    },
+    "pickup": {
+      "source": "prison",
+      "evidence": "primary",
+      "locator": "I.12-pdf45",
+      "reading": "After nine Daniel collects Fermín at his lodgings in Joaquín Costa"
+    },
+    "dinner": {
+      "source": "prison",
+      "evidence": "primary",
+      "locator": "I.12-pdf45",
+      "reading": "They walk to Can Lluís at Cera 49"
+    },
+    "frame": {
+      "source": "prison",
+      "evidence": "primary",
+      "locator": "II.10-Barcelona-1957",
+      "reading": "The restaurant returns to focus when Fermín breaks into Daniel’s imagined prison scene"
+    },
+    "guide": {
+      "source": "walk",
+      "evidence": "secondary",
+      "locator": "stops1–8",
+      "reading": "Public walking tour addresses are reception evidence only"
+    },
+    "base": {
+      "source": "atlas",
+      "evidence": "inferred",
+      "locator": "routes0,1,23",
+      "reading": "Modern control or live layer comparison only"
+    }
+  },
+  "controls": [
+    {
+      "name": "Santa Anna",
+      "source": "city",
+      "addressId": 7033,
+      "streetCode": "313006",
+      "modernNumber": "27",
+      "pointer": "/estimates/Sempere & Sons",
+      "current": [
+        557.4,
+        499.6
+      ],
+      "id": "shop",
+      "lat": 41.3856464,
+      "lon": 2.171821,
+      "at": [
+        679.53,
+        278.49
+      ],
+      "radiusM": 110,
+      "readings": [
+        "flat",
+        "midnight",
+        "shop",
+        "visitor"
+      ],
+      "evidence": "inferred",
+      "use": "corridor"
+    },
+    {
+      "name": "Església de Santa Anna",
+      "source": "city",
+      "addressId": 32544,
+      "streetCode": "700556",
+      "modernNumber": null,
+      "id": "church",
+      "lat": 41.3859291,
+      "lon": 2.1714737,
+      "at": [
+        654.61,
+        251.46
+      ],
+      "radiusM": 40,
+      "readings": [
+        "flat"
+      ],
+      "evidence": "inferred",
+      "use": "reference"
+    },
+    {
+      "name": "Santa Anna",
+      "source": "city",
+      "addressId": 157121,
+      "streetCode": "313006",
+      "modernNumber": "1",
+      "id": "exit",
+      "lat": 41.3848486,
+      "lon": 2.1709515,
+      "at": [
+        617.14,
+        354.78
+      ],
+      "radiusM": 40,
+      "readings": [
+        "dawn"
+      ],
+      "evidence": "inferred",
+      "use": "reference"
+    },
+    {
+      "name": "Rambla",
+      "source": "city",
+      "addressId": 58704,
+      "streetCode": "34308",
+      "modernNumber": "134",
+      "id": "turn",
+      "lat": 41.3848253,
+      "lon": 2.1708079,
+      "at": [
+        606.84,
+        357.01
+      ],
+      "radiusM": 45,
+      "readings": [
+        "dawn"
+      ],
+      "evidence": "inferred",
+      "use": "reference"
+    },
+    {
+      "name": "La Rambla",
+      "source": "geo",
+      "geonameId": 6457275,
+      "record": 50218,
+      "url": "https://www.geonames.org/6457275/",
+      "id": "rambla",
+      "lat": 41.38035,
+      "lon": 2.17393,
+      "at": [
+        830.85,
+        784.97
+      ],
+      "radiusM": 80,
+      "readings": [
+        "dawn"
+      ],
+      "evidence": "inferred",
+      "use": "reference"
+    },
+    {
+      "name": "Rambla",
+      "source": "city",
+      "addressId": 169125,
+      "streetCode": "34308",
+      "modernNumber": "25",
+      "pointer": "/settlements/Rambla de Santa Mónica/at",
+      "current": [
+        592.8,
+        576.0
+      ],
+      "id": "monica",
+      "lat": 41.3784156,
+      "lon": 2.1754326,
+      "at": [
+        938.67,
+        969.95
+      ],
+      "radiusM": 90,
+      "readings": [
+        "dawn"
+      ],
+      "evidence": "inferred",
+      "use": "reference"
+    },
+    {
+      "name": "Arc del Teatre",
+      "source": "city",
+      "addressId": 6975,
+      "streetCode": "21306",
+      "modernNumber": "1",
+      "id": "arch",
+      "lat": 41.3783659,
+      "lon": 2.1752485,
+      "at": [
+        925.46,
+        974.71
+      ],
+      "radiusM": 35,
+      "readings": [
+        "dawn"
+      ],
+      "evidence": "inferred",
+      "use": "reference"
+    },
+    {
+      "name": "Arc del Teatre",
+      "source": "city",
+      "addressId": 1416,
+      "streetCode": "21306",
+      "modernNumber": "19",
+      "pointer": "/estimates/Cemetery of Forgotten Books",
+      "current": [
+        577.5,
+        570.7
+      ],
+      "id": "corridor",
+      "lat": 41.3773792,
+      "lon": 2.174427,
+      "at": [
+        866.51,
+        1069.06
+      ],
+      "radiusM": 210,
+      "readings": [
+        "dawn",
+        "adopt"
+      ],
+      "evidence": "inferred",
+      "use": "corridor"
+    },
+    {
+      "name": "Arc del Teatre",
+      "source": "city",
+      "addressId": 4960,
+      "streetCode": "21306",
+      "modernNumber": "52",
+      "id": "deep",
+      "lat": 41.3759816,
+      "lon": 2.1731705,
+      "at": [
+        776.36,
+        1202.71
+      ],
+      "radiusM": 50,
+      "readings": [
+        "dawn"
+      ],
+      "evidence": "inferred",
+      "use": "reference"
+    },
+    {
+      "name": "el Raval",
+      "source": "geo",
+      "geonameId": 3123673,
+      "record": 32977,
+      "url": "https://www.geonames.org/3123673/",
+      "pointer": "/settlements/El Raval/at",
+      "current": [
+        537.4,
+        547.6
+      ],
+      "id": "raval",
+      "lat": 41.38042,
+      "lon": 2.1686,
+      "at": [
+        448.42,
+        778.28
+      ],
+      "radiusM": 600,
+      "readings": [
+        "dawn"
+      ],
+      "evidence": "inferred",
+      "use": "reference"
+    },
+    {
+      "name": "Montsió",
+      "source": "city",
+      "addressId": 127640,
+      "streetCode": "218300",
+      "modernNumber": "3",
+      "pointer": "/settlements/Els Quatre Gats/at",
+      "current": [
+        573.4,
+        500.4
+      ],
+      "id": "cafe",
+      "lat": 41.3856614,
+      "lon": 2.173485,
+      "at": [
+        798.92,
+        277.05
+      ],
+      "radiusM": 25,
+      "readings": [
+        "cafe",
+        "minutes"
+      ],
+      "evidence": "inferred",
+      "use": "reference"
+    },
+    {
+      "name": "Canuda",
+      "source": "city",
+      "addressId": 148589,
+      "streetCode": "61402",
+      "modernNumber": "6",
+      "pointer": "/settlements/Ateneu Barcelonès/at",
+      "current": [
+        558.7,
+        510.2
+      ],
+      "id": "library",
+      "lat": 41.384648,
+      "lon": 2.1716436,
+      "at": [
+        666.8,
+        373.96
+      ],
+      "radiusM": 35,
+      "readings": [
+        "invite",
+        "meeting"
+      ],
+      "evidence": "inferred",
+      "use": "reference"
+    },
+    {
+      "name": "Catedral de Barcelona",
+      "source": "geo",
+      "geonameId": 6954075,
+      "record": 56688,
+      "url": "https://www.geonames.org/6954075/",
+      "pointer": "/details/Barcelona Cathedral/at",
+      "current": [
+        590.8,
+        516.4
+      ],
+      "id": "cathedral",
+      "lat": 41.38411,
+      "lon": 2.17621,
+      "at": [
+        994.45,
+        425.41
+      ],
+      "radiusM": 70,
+      "readings": [
+        "midnight"
+      ],
+      "evidence": "inferred",
+      "use": "reference"
+    },
+    {
+      "name": "Sant Felip Neri",
+      "source": "city",
+      "addressId": 160263,
+      "streetCode": "300401",
+      "modernNumber": null,
+      "pointer": "/settlements/Plaça de Sant Felip Neri/at",
+      "current": [
+        581.5,
+        521.8
+      ],
+      "id": "neri",
+      "lat": 41.3834469,
+      "lon": 2.1752089,
+      "at": [
+        922.62,
+        488.82
+      ],
+      "radiusM": 65,
+      "readings": [
+        "square"
+      ],
+      "evidence": "inferred",
+      "use": "reference"
+    },
+    {
+      "name": "Església de Sant Felip Neri",
+      "source": "city",
+      "addressId": 40878,
+      "streetCode": "700569",
+      "modernNumber": null,
+      "id": "neri-church",
+      "lat": 41.3834718,
+      "lon": 2.1748022,
+      "at": [
+        893.44,
+        486.44
+      ],
+      "radiusM": 30,
+      "readings": [
+        "square"
+      ],
+      "evidence": "inferred",
+      "use": "reference"
+    },
+    {
+      "name": "Joaquín Costa",
+      "source": "city",
+      "addressId": 55667,
+      "streetCode": "167709",
+      "modernNumber": "27",
+      "pointer": "/estimates/Fermín's Pension",
+      "current": [
+        520.6,
+        529.8
+      ],
+      "id": "pension",
+      "lat": 41.3821138,
+      "lon": 2.1661946,
+      "at": [
+        275.82,
+        616.3
+      ],
+      "radiusM": 280,
+      "readings": [
+        "pickup"
+      ],
+      "evidence": "inferred",
+      "use": "corridor"
+    },
+    {
+      "name": "Cera",
+      "source": "city",
+      "addressId": 28863,
+      "streetCode": "76501",
+      "modernNumber": "49",
+      "pointer": "/settlements/Can Lluís/at",
+      "current": [
+        524.0,
+        558.2
+      ],
+      "id": "dinner",
+      "lat": 41.3781132,
+      "lon": 2.1653061,
+      "at": [
+        212.07,
+        998.87
+      ],
+      "radiusM": 25,
+      "readings": [
+        "dinner",
+        "frame"
+      ],
+      "evidence": "inferred",
+      "use": "reference"
+    },
+    {
+      "name": "Rambla",
+      "source": "city",
+      "addressId": 156791,
+      "streetCode": "34308",
+      "modernNumber": "9",
+      "id": "tour",
+      "lat": 41.377502,
+      "lon": 2.175856,
+      "at": [
+        969.05,
+        1057.32
+      ],
+      "radiusM": 25,
+      "readings": [
+        "guide"
+      ],
+      "evidence": "inferred",
+      "use": "context"
+    },
+    {
+      "name": "Plaça Reial",
+      "source": "geo",
+      "geonameId": 6452727,
+      "record": 49696,
+      "url": "https://www.geonames.org/6452727/",
+      "pointer": "/settlements/Plaça Reial/at",
+      "current": [
+        583.5,
+        551.1
+      ],
+      "id": "royal",
+      "lat": 41.38004,
+      "lon": 2.17525,
+      "at": [
+        925.57,
+        814.62
+      ],
+      "radiusM": 70,
+      "readings": [
+        "guide"
+      ],
+      "evidence": "inferred",
+      "use": "context"
+    },
+    {
+      "name": "Call",
+      "source": "city",
+      "addressId": 5133,
+      "streetCode": "55909",
+      "modernNumber": "10",
+      "id": "call",
+      "lat": 41.3821027,
+      "lon": 2.1757987,
+      "at": [
+        964.94,
+        617.37
+      ],
+      "radiusM": 85,
+      "readings": [
+        "guide"
+      ],
+      "evidence": "inferred",
+      "use": "context"
+    },
+    {
+      "name": "Basilica of Santa Maria del Mar",
+      "source": "geo",
+      "geonameId": 6452741,
+      "record": 49710,
+      "url": "https://www.geonames.org/6452741/",
+      "pointer": "/settlements/Santa Maria del Mar/at",
+      "current": [
+        628.2,
+        519.1
+      ],
+      "id": "mar",
+      "lat": 41.38354,
+      "lon": 2.18187,
+      "at": [
+        1400.56,
+        479.92
+      ],
+      "radiusM": 65,
+      "readings": [
+        "guide"
+      ],
+      "evidence": "inferred",
+      "use": "context"
+    },
+    {
+      "name": "Montcada",
+      "source": "city",
+      "addressId": 28459,
+      "streetCode": "217501",
+      "modernNumber": "15",
+      "pointer": "/estimates/Asilo de Santa Lucía",
+      "current": [
+        611.5,
+        515.6
+      ],
+      "id": "montcada",
+      "lat": 41.3851561,
+      "lon": 2.1808362,
+      "at": [
+        1326.39,
+        325.38
+      ],
+      "radiusM": 180,
+      "readings": [
+        "guide"
+      ],
+      "evidence": "inferred",
+      "use": "corridor"
+    },
+    {
+      "name": "Mercado de La Boqueria",
+      "source": "geo",
+      "geonameId": 6457239,
+      "record": 50204,
+      "url": "https://www.geonames.org/6457239/",
+      "pointer": "/details/Mercat de la Boqueria/at",
+      "current": [
+        558.7,
+        535.1
+      ],
+      "id": "market",
+      "lat": 41.38182,
+      "lon": 2.17201,
+      "at": [
+        693.09,
+        644.4
+      ],
+      "radiusM": 80,
+      "readings": [
+        "base"
+      ],
+      "evidence": "inferred",
+      "use": "context"
+    },
+    {
+      "name": "Gran Teatre del Liceu",
+      "source": "geo",
+      "geonameId": 6944037,
+      "record": 56549,
+      "url": "https://www.geonames.org/6944037/",
+      "pointer": "/settlements/Gran Teatre del Liceu/at",
+      "current": [
+        570.8,
+        549.3
+      ],
+      "id": "liceu",
+      "lat": 41.38016,
+      "lon": 2.1734,
+      "at": [
+        792.82,
+        803.14
+      ],
+      "radiusM": 65,
+      "readings": [
+        "base"
+      ],
+      "evidence": "inferred",
+      "use": "context"
+    },
+    {
+      "name": "Barri Gòtic",
+      "source": "geo",
+      "geonameId": 6544577,
+      "record": 55651,
+      "url": "https://www.geonames.org/6544577/",
+      "id": "gothic",
+      "lat": 41.38364,
+      "lon": 2.17628,
+      "at": [
+        999.47,
+        470.36
+      ],
+      "radiusM": 510,
+      "readings": [
+        "base"
+      ],
+      "evidence": "inferred",
+      "use": "context"
+    },
+    {
+      "name": "Plaça de Catalunya",
+      "source": "geo",
+      "geonameId": 6269513,
+      "record": 40828,
+      "url": "https://www.geonames.org/6269513/",
+      "pointer": "/settlements/Plaça de Catalunya/at",
+      "current": [
+        548.0,
+        488.9
+      ],
+      "id": "catalunya",
+      "lat": 41.38705,
+      "lon": 2.16997,
+      "at": [
+        546.72,
+        144.27
+      ],
+      "radiusM": 150,
+      "readings": [
+        "base"
+      ],
+      "evidence": "inferred",
+      "use": "context"
+    },
+    {
+      "name": "Monument a Colom",
+      "source": "geo",
+      "geonameId": 6452890,
+      "record": 49829,
+      "url": "https://www.geonames.org/6452890/",
+      "pointer": "/details/Mirador de Colom/at",
+      "current": [
+        600.2,
+        588.4
+      ],
+      "id": "colom",
+      "lat": 41.37581,
+      "lon": 2.17779,
+      "at": [
+        1107.82,
+        1219.12
+      ],
+      "radiusM": 40,
+      "readings": [
+        "base"
+      ],
+      "evidence": "inferred",
+      "use": "context"
+    },
+    {
+      "name": "Drassanes Reials",
+      "source": "geo",
+      "geonameId": 3213010,
+      "record": 40490,
+      "url": "https://www.geonames.org/3213010/",
+      "id": "drassanes",
+      "lat": 41.3752,
+      "lon": 2.17658,
+      "at": [
+        1021.0,
+        1277.45
+      ],
+      "radiusM": 110,
+      "readings": [
+        "base"
+      ],
+      "evidence": "inferred",
+      "use": "context"
+    },
+    {
+      "name": "Güell Palace",
+      "source": "geo",
+      "geonameId": 6452874,
+      "record": 49819,
+      "url": "https://www.geonames.org/6452874/",
+      "id": "guell",
+      "lat": 41.37882,
+      "lon": 2.17439,
+      "at": [
+        863.86,
+        931.28
+      ],
+      "radiusM": 40,
+      "readings": [
+        "base"
+      ],
+      "evidence": "inferred",
+      "use": "context"
+    }
+  ],
+  "projection": {
+    "frame": [
+      1600,
+      1350
+    ],
+    "origin": [
+      41.3815,
+      2.1735
+    ],
+    "pxM": 0.86,
+    "method": "Equirectangular at origin latitude, north up. 111195 metres per degree. Frame center at origin. radiusM is an editorial search extent, independent of measurement precision."
+  },
+  "comparison": {
+    "cafe": {
+      "sources": [
+        "plans",
+        "history"
+      ],
+      "closed": 1903,
+      "reopened": "1978-09-24",
+      "fiction": [
+        1932,
+        1945
+      ],
+      "physical": "Casa Martí",
+      "servingDuringWindow": false
+    },
+    "shop": {
+      "liveNumber": 27,
+      "primaryNumber": null,
+      "church": "church"
+    },
+    "cemetery": {
+      "publicEntrance": null,
+      "band": [
+        "arch",
+        "corridor",
+        "deep"
+      ]
+    },
+    "dinner": {
+      "live": [
+        "dinner",
+        "pension"
+      ],
+      "text": [
+        "pension",
+        "dinner"
+      ],
+      "evidence": "disputed",
+      "reason": "Live stop sequence reverses the chapter 12 pickup. Preserve live order for comparison only."
+    }
+  },
+  "legs": [
+    {
+      "id": "dawn",
+      "controls": [
+        "shop",
+        "exit",
+        "turn",
+        "rambla",
+        "monica",
+        "arch",
+        "corridor"
+      ],
+      "readings": [
+        "flat",
+        "dawn",
+        "adopt"
+      ],
+      "mode": "interpolated street alignment, fade after arch",
+      "evidence": "inferred"
+    },
+    {
+      "id": "chimes",
+      "controls": [
+        "cathedral",
+        "shop"
+      ],
+      "readings": [
+        "midnight"
+      ],
+      "mode": "sound only",
+      "evidence": "inferred"
+    },
+    {
+      "id": "booksellers",
+      "controls": [
+        "shop",
+        "cafe"
+      ],
+      "readings": [
+        "cafe",
+        "minutes"
+      ],
+      "mode": "walk, English duration only",
+      "evidence": "inferred"
+    },
+    {
+      "id": "sunday",
+      "controls": [
+        "shop",
+        "library"
+      ],
+      "readings": [
+        "invite",
+        "meeting"
+      ],
+      "mode": "arrival known through guide, origin inferred",
+      "evidence": "inferred"
+    },
+    {
+      "id": "dinner",
+      "controls": [
+        "pension",
+        "dinner"
+      ],
+      "readings": [
+        "pickup",
+        "dinner",
+        "frame"
+      ],
+      "mode": "walk, no named intermediate road",
+      "evidence": "inferred"
+    },
+    {
+      "id": "tour",
+      "controls": [
+        "tour",
+        "royal",
+        "call",
+        "shop",
+        "mar",
+        "montcada",
+        "cafe",
+        "library"
+      ],
+      "readings": [
+        "guide"
+      ],
+      "mode": "modern reception, disabled by default",
+      "evidence": "inferred"
+    }
+  ],
+  "joins": [
+    {
+      "target": 1,
+      "pointer": "/routes/23/stops/0",
+      "label": "Sempere & Sons"
+    },
+    {
+      "target": 1,
+      "pointer": "/routes/23/stops/1",
+      "label": "Rambla de Santa Mónica"
+    },
+    {
+      "target": 1,
+      "pointer": "/routes/23/stops/2",
+      "label": "Cemetery of Forgotten Books"
+    },
+    {
+      "target": 1,
+      "pointer": "/routes/0/stops/4",
+      "label": "Els Quatre Gats"
+    },
+    {
+      "target": 1,
+      "pointer": "/routes/0/stops/5",
+      "label": "Plaça Reial"
+    },
+    {
+      "target": 1,
+      "pointer": "/routes/0/stops/9",
+      "label": "Ateneu Barcelonès"
+    },
+    {
+      "target": 1,
+      "pointer": "/routes/0/stops/10",
+      "label": "Plaça de Sant Felip Neri"
+    },
+    {
+      "target": 2,
+      "pointer": "/routes/0/stops/0",
+      "label": "Sempere & Sons"
+    },
+    {
+      "target": 2,
+      "pointer": "/routes/0/stops/1",
+      "label": "Can Lluís"
+    },
+    {
+      "target": 2,
+      "pointer": "/routes/0/stops/2",
+      "label": "Fermín's Pension"
+    },
+    {
+      "target": 3,
+      "pointer": "/routes/0/stops/0",
+      "label": "Daniel Chooses a Book"
+    },
+    {
+      "target": 3,
+      "pointer": "/routes/0/stops/1",
+      "label": "Reading to Clara"
+    },
+    {
+      "target": 3,
+      "pointer": "/routes/0/stops/7",
+      "label": "Nuria’s Manuscript"
+    },
+    {
+      "target": 4,
+      "pointer": "/routes/0/stops/0",
+      "label": "The Inscribed Monte Cristo"
+    },
+    {
+      "target": 4,
+      "pointer": "/routes/0/stops/1",
+      "label": "Fermín Remembers Montjuïc"
+    }
+  ],
+  "selfCheck": "import json,math,pathlib,os,copy,hashlib\nd=json.load(open('research/companions-v3/urban-insets/zafon.json'))\nL=[json.load(open(f)) for f in d['targets']]\ndef pointer(t,p):\n for j in p[1:].split('/'):t=t[int(j)] if isinstance(t,list) else t[j]\n return t\ndef check(q):\n c={z['id']:z for z in q['controls']}\n assert len(c)==len(q['controls'])==29 and sum('pointer' in v for v in c.values())==17\n for z in c.values():\n  assert z['evidence']=='inferred' and z['radiusM']>0 and set(z['readings'])<=q['readings'].keys()\n  x,y=z['at']\n  assert 0<x<1600 and 0<y<1350\n  assert abs(x-800-(z['lon']-2.1735)*111195*.86*math.cos(math.radians(41.3815)))<.006\n  assert abs(y-675+(z['lat']-41.3815)*111195*.86)<.006\n  if 'pointer' in z:assert pointer(L[0],z['pointer'])==z['current']\n assert len(q['joins'])==15\n for j in q['joins']:assert pointer(L[j['target']],j['pointer'])==j['label']\n for r in q['readings'].values():assert q['sources'][r['source']]['evidence']==r['evidence']\n assert q['readings']['minutes']['source']=='english' and q['readings']['meeting']['evidence']=='secondary'\n A=q['comparison']\n assert A['shop']['primaryNumber']==None and 'Santa Anna 27' in L[1]['routes'][23]['note']\n assert A['cemetery']['publicEntrance']==None and c['corridor']['use']=='corridor'\n assert c['arch']['lon']>c['corridor']['lon']>c['deep']['lon'] and c['corridor']['radiusM']>=180\n assert c['cafe']['addressId']==127640 and A['cafe']['reopened']=='1978-09-24' and A['cafe']['closed']==1903 and A['cafe']['servingDuringWindow'] is False\n assert c['dinner']['modernNumber']=='49' and c['pension']['radiusM']>=200\n assert [c[k]['pointer'].split('/')[2] for k in A['dinner']['live']]==L[2]['routes'][0]['stops'][1:3]\n t={v['id']:v for v in q['legs']}\n for v in t.values():assert set(v['controls'])<=c.keys() and set(v['readings'])<=q['readings'].keys()\n assert t['dinner']['controls']==A['dinner']['text']==['pension','dinner']\n assert t['chimes']['mode']=='sound only' and t['dawn']['controls'][-2:]==['arch','corridor']\n assert 'tour' not in t['dawn']['controls'] and t['tour']['controls'][0]=='tour'\ncheck(d)\ncases=[('controls',0,'lat',41.1),('controls',7,'use','door'),('controls',7,'radiusM',1),('comparison','cafe','servingDuringWindow',True),('comparison','shop','primaryNumber',27),('comparison','cemetery','publicEntrance',19),('legs',4,'controls',['dinner','pension']),('legs',1,'mode','walk'),('readings','minutes','source','shadow'),('readings','meeting','evidence','primary'),('joins',2,'label','New gate')]\nfor f,i,k,x in cases:\n m=copy.deepcopy(d);m[f][i][k]=x\n try:check(m)\n except AssertionError:continue\n raise AssertionError(k)\nif os.getenv('MYTHOGRAPH_URBAN_DIR'):\n root=pathlib.Path(os.environ['MYTHOGRAPH_URBAN_DIR'])\n for k in ['geo','city','shadow']:\n  s=d['sources'][k];p=root/s['file']\n  if k!='geo' and not p.exists():continue\n  assert hashlib.sha256(p.read_bytes()).hexdigest()==s['sha256']\n  if k=='geo':\n   rows=p.read_text().splitlines()\n   for z in d['controls']:\n    if z['source']==k:\n     r=rows[z['record']-1].split(chr(9))\n     assert [int(r[0]),r[1],float(r[4]),float(r[5])]==[z['geonameId'],z['name'],z['lat'],z['lon']]\n  if k=='city':\n   rows={v['_id']:v for v in json.load(open(p))['result']['records']}\n   for z in d['controls']:\n    if z['source']==k:\n     r=rows[z['addressId']]\n     assert [r['nom_carrer'],r['codi_carrer'],float(r['latitud_wgs84']),float(r['longitud_wgs84'])]==[z['name'],z['streetCode'],z['lat'],z['lon']]\nprint('zafon: 29 controls, 15 live stops, 11 mutations rejected')"
+}

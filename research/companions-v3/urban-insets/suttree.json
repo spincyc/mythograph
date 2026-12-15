@@ -1,0 +1,1126 @@
+{
+  "id": "suttree",
+  "title": "Suttree | The streets under the expressway",
+  "targets": [
+    "suttree",
+    "suttree-timeline",
+    "suttree-concordance"
+  ],
+  "baseline": "3310385c74207afa2e04332fb30eedcb9d919f36",
+  "summary": "Reconstruct the McAnally street grid before clearance. Separate Comer’s upstairs room and the Huddle from the waterfront, then follow the change from a rented room to a district under demolition.",
+  "confidence": "Selected Sanborn images inspected directly. The Library of Congress catalogs these volumes under 1951 with corrections through October 1950. Base sheets vary in age. No continuous licensed access to the novel. All literary references are secondary guide locators, with no edition equivalence or text offsets assumed. Coordinates and street reconstructions cannot identify fictional doors.",
+  "sources": {
+    "us": {
+      "url": "https://download.geonames.org/export/dump/US.zip",
+      "locator": "US.txt, GeoNames CC BY 4.0. Modern WGS84 controls only.",
+      "evidence": "secondary",
+      "sha256": "0c811274218b2d12bc1c3dd04ae8f8ce8d7e8fcdfa69c99b8fcf847ce7b6bd80"
+    },
+    "sep": {
+      "url": "https://www.johnsepich.com/documents/suttree_content_of_divisions.pdf",
+      "locator": "John Emil Sepich, Contents of Divisions, rev. 11-09. PDF pages 1–5, page bands keyed as printed in the index.",
+      "evidence": "secondary",
+      "sha256": "3e41cea721e2e7658fd45fd3dc7beb38fa1da436a3074f945738f35a84023b14"
+    },
+    "khp": {
+      "url": "https://knoxvillehistoryproject.org/wordpress/wp-content/uploads/2025/02/Mechanicsville-Lonsdale-Driving-Tour.pdf",
+      "locator": "Knoxville History Project, PDF 8 Western Avenue, 12 Texas Avenue, and University Avenue stops.",
+      "evidence": "secondary",
+      "sha256": "276e7c785ad760e3657089022f5689d9032de1347eb393fd6d1f2bd0730532bd"
+    },
+    "flats": {
+      "url": "https://web.utk.edu/~wmorgan/Suttree/mcanally.htm",
+      "locator": "Morgan, McAnally, boundary paragraph and caption citing p. 463. Public indexed extract.",
+      "evidence": "secondary"
+    },
+    "home": {
+      "url": "https://web.utk.edu/~wmorgan/Suttree/suthome.htm",
+      "locator": "Morgan, view east from Henley, pp. 9–10 and 115. Public indexed extract.",
+      "evidence": "secondary"
+    },
+    "regas": {
+      "url": "https://web.utk.edu/~wmorgan/Suttree/regas.htm",
+      "locator": "Morgan, restaurant caption, p. 302. Public indexed extract.",
+      "evidence": "secondary"
+    },
+    "comer": {
+      "url": "https://insideofknoxville.com/2025/11/ghost-walking-the-streets-of-knoxville-prize-steers-peddlers-pool-halls/",
+      "locator": "Fouche Block, second floor and rear stairs opposite Tennessee Theatre.",
+      "evidence": "secondary"
+    },
+    "huddle": {
+      "url": "https://insideofknoxville.com/2016/05/new-event-space-221-holds-grand-opening-tonight/",
+      "locator": "The lower level at 221 Cumberland, 1950s tenancy.",
+      "evidence": "secondary"
+    },
+    "live": {
+      "url": "data/suttree/places.json",
+      "locator": "Map control points",
+      "evidence": "inferred"
+    },
+    "cbd": {
+      "url": "https://tile.loc.gov/storage-services/service/gmd/gmd396m/g3964m/g3964km/g3964km_g08331195001/08331_01_1950-cbd.jp2",
+      "locator": "1917 base. Congested district, Gay, Front, Market Square and river. No presumption of 1951 tenants.",
+      "evidence": "primary",
+      "sha256": "ecde36f35c338ee9a1a4f856ff070e15128cc373fdddb10356ad7a340836f0fc",
+      "catalog": "https://www.loc.gov/item/sanborn08331_006/"
+    },
+    "key": {
+      "url": "https://tile.loc.gov/storage-services/service/gmd/gmd396m/g3964m/g3964km/g3964km_g08331195001A/08331_01A_1950-0000.jp2",
+      "locator": "November 1948 key. Vol. 1A, sheet 88 west of sheet 91.",
+      "evidence": "primary",
+      "sha256": "354e3f2d9ca38e06bd388d2bdb94af90e7725b0096c2ef47661f1950bfd564e2",
+      "catalog": "https://www.loc.gov/item/sanborn08331_007/"
+    },
+    "88": {
+      "url": "https://tile.loc.gov/storage-services/service/gmd/gmd396m/g3964m/g3964km/g3964km_g08331195001A/08331_01A_1950-0088.jp2",
+      "locator": "Sheet 88, May 1924 base. University, 22nd, Citico, Leslie, Webster and Ailor.",
+      "evidence": "primary",
+      "sha256": "e67ed034c1f16d67b9815cb408bf36017dfb363a8bc77a49aa37b5b66265107f",
+      "catalog": "https://www.loc.gov/item/sanborn08331_007/"
+    },
+    "91": {
+      "url": "https://tile.loc.gov/storage-services/service/gmd/gmd396m/g3964m/g3964km/g3964km_g08331195001A/08331_01A_1950-0091.jp2",
+      "locator": "Sheet 91. University crosses Clyde and Western. Citico at left. College Homes Project north of Western.",
+      "evidence": "primary",
+      "sha256": "1d20e71f947f14f0a9047245795c68330daf2d29b1845fc659d452a630230ee5",
+      "catalog": "https://www.loc.gov/item/sanborn08331_007/"
+    }
+  },
+  "panel": {
+    "viewBox": [
+      0,
+      0,
+      5900,
+      3500
+    ],
+    "origin": [
+      35.966,
+      -83.94
+    ],
+    "centre": [
+      2700,
+      1700
+    ],
+    "unitsPerM": 1,
+    "eastMPerDegree": 90200,
+    "northMPerDegree": 110940,
+    "formula": "Add east metres to x and subtract north metres from y. WGS84 local linear approximation. RadiusM is an editorial search radius, larger for a reach, district, street or inferred site.",
+    "closeups": {
+      "flats": [
+        2020,
+        1410,
+        920,
+        825
+      ],
+      "city": [
+        4050,
+        1070,
+        1400,
+        1670
+      ]
+    },
+    "layers": [
+      "base grid",
+      "story sites",
+      "clearance",
+      "modern ties"
+    ]
+  },
+  "calibration": {
+    "88": {
+      "tie": "u2100",
+      "pixel": [
+        730,
+        762
+      ],
+      "height": 1100,
+      "metersPerPixel": 0.715,
+      "angle": 36
+    },
+    "91": {
+      "tie": "u1900",
+      "pixel": [
+        205,
+        596
+      ],
+      "height": 1100,
+      "metersPerPixel": 0.715,
+      "angle": 39
+    }
+  },
+  "method": "Read each sheet image at 1100 pixels high, origin upper left. Take about 171 px per 400 ft from the scale bar. Rotate the rightward page axis north of east with the compass, then translate via a modern Census address interpolation. The two independent estimates at Citico are a closure check. Do not snap them into one falsely precise point.",
+  "controls": [
+    {
+      "id": "u2100",
+      "label": "2100 University NW",
+      "lat": 35.9645042,
+      "lon": -83.943314,
+      "radiusM": 65,
+      "at": [
+        2401.1,
+        1865.9
+      ],
+      "coordinate": {
+        "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=2100%20University%20Ave%20Knoxville%20TN&benchmark=Public_AR_Current&format=json",
+        "locator": "2100 UNIVERSITY AVE, KNOXVILLE, TN, 37921",
+        "evidence": "secondary",
+        "tigerLine": {
+          "side": "L",
+          "tigerLineId": "606758242"
+        },
+        "method": "Modern Census street-range interpolation"
+      },
+      "witnesses": [
+        "88"
+      ],
+      "note": "Sheet 88 label on the south side, east of 22nd. Modern tie only.",
+      "status": "context"
+    },
+    {
+      "id": "u1900",
+      "label": "1900 block, University NW",
+      "lat": 35.9657774,
+      "lon": -83.9410908,
+      "radiusM": 85,
+      "at": [
+        2601.6,
+        1724.7
+      ],
+      "coordinate": {
+        "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1900%20University%20Ave%20Knoxville%20TN&benchmark=Public_AR_Current&format=json",
+        "locator": "1900 UNIVERSITY AVE, KNOXVILLE, TN, 37921",
+        "evidence": "secondary",
+        "tigerLine": {
+          "side": "L",
+          "tigerLineId": "42620004"
+        },
+        "method": "Modern Census street-range interpolation"
+      },
+      "witnesses": [
+        "91"
+      ],
+      "note": "Approximate block end west of Clyde. Block tie, not a verified occupied number.",
+      "status": "context"
+    },
+    {
+      "id": "u24",
+      "label": "24th at University",
+      "lat": 35.961958,
+      "lon": -83.947652,
+      "radiusM": 105,
+      "at": [
+        2009.8,
+        2148.4
+      ],
+      "coordinate": {
+        "evidence": "inferred",
+        "source": "88",
+        "pixel": [
+          55,
+          760
+        ]
+      },
+      "witnesses": [
+        "88",
+        "key"
+      ],
+      "note": "Historical grid control. No claim of a character visit or of destruction of this individual corner.",
+      "status": "historic-grid"
+    },
+    {
+      "id": "u23",
+      "label": "23rd at University",
+      "lat": 35.962965,
+      "lon": -83.945946,
+      "radiusM": 105,
+      "at": [
+        2163.7,
+        2036.7
+      ],
+      "coordinate": {
+        "evidence": "inferred",
+        "source": "88",
+        "pixel": [
+          321,
+          760
+        ]
+      },
+      "witnesses": [
+        "88",
+        "key"
+      ],
+      "note": "Historical grid control. No claim of a character visit or of destruction of this individual corner.",
+      "status": "historic-grid"
+    },
+    {
+      "id": "u22",
+      "label": "22nd at University",
+      "lat": 35.963946,
+      "lon": -83.944285,
+      "radiusM": 105,
+      "at": [
+        2313.5,
+        1927.9
+      ],
+      "coordinate": {
+        "evidence": "inferred",
+        "source": "88",
+        "pixel": [
+          580,
+          760
+        ]
+      },
+      "witnesses": [
+        "88",
+        "key"
+      ],
+      "note": "Historical grid control. No claim of a character visit or of destruction of this individual corner.",
+      "status": "historic-grid"
+    },
+    {
+      "id": "leslie",
+      "label": "22nd at Leslie",
+      "lat": 35.964723,
+      "lon": -83.945087,
+      "radiusM": 105,
+      "at": [
+        2241.2,
+        1841.7
+      ],
+      "coordinate": {
+        "evidence": "inferred",
+        "source": "88",
+        "pixel": [
+          569,
+          603
+        ]
+      },
+      "witnesses": [
+        "88",
+        "key"
+      ],
+      "note": "Historical grid control. No claim of a character visit or of destruction of this individual corner.",
+      "status": "historic-grid"
+    },
+    {
+      "id": "webster",
+      "label": "Webster near 22nd",
+      "lat": 35.965241,
+      "lon": -83.945736,
+      "radiusM": 105,
+      "at": [
+        2182.6,
+        1784.2
+      ],
+      "coordinate": {
+        "evidence": "inferred",
+        "source": "88",
+        "pixel": [
+          550,
+          490
+        ]
+      },
+      "witnesses": [
+        "88",
+        "key"
+      ],
+      "note": "Historical grid control. No claim of a character visit or of destruction of this individual corner.",
+      "status": "historic-grid"
+    },
+    {
+      "id": "ailor",
+      "label": "22nd at Ailor",
+      "lat": 35.963116,
+      "lon": -83.943426,
+      "radiusM": 105,
+      "at": [
+        2391.0,
+        2020.0
+      ],
+      "coordinate": {
+        "evidence": "inferred",
+        "source": "88",
+        "pixel": [
+          592,
+          928
+        ]
+      },
+      "witnesses": [
+        "88",
+        "key"
+      ],
+      "note": "Historical grid control. No claim of a character visit or of destruction of this individual corner.",
+      "status": "historic-grid"
+    },
+    {
+      "id": "citico",
+      "label": "Citico at University",
+      "lat": 35.965086,
+      "lon": -83.942384,
+      "radiusM": 105,
+      "at": [
+        2485.0,
+        1801.4
+      ],
+      "coordinate": {
+        "evidence": "inferred",
+        "source": "88",
+        "pixel": [
+          878,
+          758
+        ]
+      },
+      "witnesses": [
+        "88",
+        "key"
+      ],
+      "note": "Historical grid control. No claim of a character visit or of destruction of this individual corner.",
+      "status": "historic-grid"
+    },
+    {
+      "id": "citico-check",
+      "label": "Citico east-sheet tie",
+      "lat": 35.965184,
+      "lon": -83.941979,
+      "radiusM": 105,
+      "at": [
+        2521.5,
+        1790.5
+      ],
+      "coordinate": {
+        "evidence": "inferred",
+        "source": "91",
+        "pixel": [
+          60,
+          597
+        ]
+      },
+      "witnesses": [
+        "91",
+        "key"
+      ],
+      "note": "Historical grid control. No claim of a character visit or of destruction of this individual corner.",
+      "status": "check-only"
+    },
+    {
+      "id": "clyde",
+      "label": "Clyde at University",
+      "lat": 35.965956,
+      "lon": -83.94082,
+      "radiusM": 105,
+      "at": [
+        2626.0,
+        1704.9
+      ],
+      "coordinate": {
+        "evidence": "inferred",
+        "source": "91",
+        "pixel": [
+          249,
+          596
+        ]
+      },
+      "witnesses": [
+        "91",
+        "key"
+      ],
+      "note": "Historical grid control. No claim of a character visit or of destruction of this individual corner.",
+      "status": "historic-grid"
+    },
+    {
+      "id": "western",
+      "label": "Western at University",
+      "lat": 35.966728,
+      "lon": -83.939773,
+      "radiusM": 105,
+      "at": [
+        2720.5,
+        1619.2
+      ],
+      "coordinate": {
+        "evidence": "inferred",
+        "source": "91",
+        "pixel": [
+          427,
+          586
+        ]
+      },
+      "witnesses": [
+        "91",
+        "key"
+      ],
+      "note": "Historical grid control. No claim of a character visit or of destruction of this individual corner.",
+      "status": "historic-grid"
+    },
+    {
+      "id": "college-homes",
+      "label": "College Homes Project",
+      "lat": 35.968925,
+      "lon": -83.940605,
+      "radiusM": 105,
+      "at": [
+        2645.4,
+        1375.5
+      ],
+      "coordinate": {
+        "evidence": "inferred",
+        "source": "91",
+        "pixel": [
+          560,
+          255
+        ]
+      },
+      "witnesses": [
+        "91",
+        "key"
+      ],
+      "note": "Historical grid control. No claim of a character visit or of destruction of this individual corner.",
+      "status": "historic-grid"
+    },
+    {
+      "id": "flats",
+      "label": "McAnally Flats",
+      "lat": 35.964692,
+      "lon": -83.944952,
+      "radiusM": 465,
+      "at": [
+        2253.3,
+        1845.1
+      ],
+      "coordinate": {
+        "evidence": "inferred",
+        "source": "88",
+        "pixel": [
+          580,
+          617
+        ]
+      },
+      "witnesses": [
+        "88",
+        "91",
+        "khp",
+        "flats",
+        "sep"
+      ],
+      "note": "District focus near Leslie, not a surveyed boundary. Rental pp. 379–385, clearance pp. 463–464.",
+      "status": "district",
+      "live": {
+        "pointer": "/settlements/McAnally Flats",
+        "at": [
+          445.0,
+          408.0
+        ]
+      }
+    },
+    {
+      "id": "college",
+      "label": "Knoxville College",
+      "lat": 35.9698,
+      "lon": -83.94185,
+      "radiusM": 200,
+      "at": [
+        2533.1,
+        1278.4
+      ],
+      "coordinate": {
+        "url": "https://www.geonames.org/4634952/",
+        "locator": "Knoxville College",
+        "evidence": "secondary",
+        "feature": "SCH"
+      },
+      "witnesses": [
+        "key",
+        "khp"
+      ],
+      "note": "Regional orientation for Mechanicsville. Preserve the distinction from McAnally.",
+      "status": "context",
+      "geonameId": 4634952,
+      "live": {
+        "pointer": "/settlements/Mechanicsville",
+        "at": [
+          412.0,
+          369.0
+        ]
+      }
+    },
+    {
+      "id": "prince",
+      "label": "Prince Building",
+      "lat": 35.9660824,
+      "lon": -83.9348693,
+      "radiusM": 65,
+      "at": [
+        3162.8,
+        1690.9
+      ],
+      "coordinate": {
+        "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1549%20Western%20Ave%20Knoxville%20TN&benchmark=Public_AR_Current&format=json",
+        "locator": "1549 WESTERN AVE, KNOXVILLE, TN, 37921",
+        "evidence": "secondary",
+        "tigerLine": {
+          "side": "R",
+          "tigerLineId": "42620125"
+        },
+        "method": "Modern Census street-range interpolation"
+      },
+      "witnesses": [
+        "khp"
+      ],
+      "note": "Tour stop at College and Western. Historical control for the approach.",
+      "status": "context"
+    },
+    {
+      "id": "west",
+      "label": "West Inn candidate",
+      "lat": 35.9781452,
+      "lon": -83.9649208,
+      "radiusM": 230,
+      "at": [
+        452.1,
+        352.6
+      ],
+      "coordinate": {
+        "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=2517%20Texas%20Ave%20Knoxville%20TN&benchmark=Public_AR_Current&format=json",
+        "locator": "2517 TEXAS AVE, KNOXVILLE, TN, 37921",
+        "evidence": "secondary",
+        "tigerLine": {
+          "side": "R",
+          "tigerLineId": "42662226"
+        },
+        "method": "Modern Census street-range interpolation"
+      },
+      "witnesses": [
+        "khp",
+        "sep"
+      ],
+      "note": "PDF 12 proposes the West End Country Club. Keep the fictional name and conditional identification separate.",
+      "status": "candidate"
+    },
+    {
+      "id": "grand",
+      "label": "Grand Avenue corridor",
+      "lat": 35.9602442,
+      "lon": -83.9382409,
+      "radiusM": 480,
+      "at": [
+        2858.7,
+        2338.5
+      ],
+      "coordinate": {
+        "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1920%20Grand%20Ave%20Knoxville%20TN&benchmark=Public_AR_Current&format=json",
+        "locator": "1920 GRAND AVE SW, KNOXVILLE, TN, 37916",
+        "evidence": "secondary",
+        "tigerLine": {
+          "side": "L",
+          "tigerLineId": "42620087"
+        },
+        "method": "Modern Census street-range interpolation"
+      },
+      "witnesses": [
+        "sep"
+      ],
+      "note": "Modern sample of the street named in pp. 80–84. J-Bone’s house number remains unknown.",
+      "status": "corridor"
+    },
+    {
+      "id": "huddle",
+      "label": "The Huddle",
+      "lat": 35.9629842,
+      "lon": -83.9159712,
+      "radiusM": 65,
+      "at": [
+        4867.4,
+        2034.6
+      ],
+      "coordinate": {
+        "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=221%20Cumberland%20Ave%20Knoxville%20TN&benchmark=Public_AR_Current&format=json",
+        "locator": "221 CUMBERLAND AVE, KNOXVILLE, TN, 37902",
+        "evidence": "secondary",
+        "tigerLine": {
+          "side": "R",
+          "tigerLineId": "42622807"
+        },
+        "method": "Modern Census street-range interpolation"
+      },
+      "witnesses": [
+        "huddle",
+        "cbd",
+        "sep"
+      ],
+      "note": "Lower floor on Cumberland near Gay. Separate the live composite from Front Avenue.",
+      "status": "site",
+      "live": {
+        "pointer": "/settlements/The Huddle & Front Street Taverns",
+        "at": [
+          546.0,
+          462.0
+        ]
+      }
+    },
+    {
+      "id": "regas",
+      "label": "Regas",
+      "lat": 35.9701223,
+      "lon": -83.9221021,
+      "radiusM": 70,
+      "at": [
+        4314.4,
+        1242.7
+      ],
+      "coordinate": {
+        "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=318%20N%20Gay%20St%20Knoxville%20TN&benchmark=Public_AR_Current&format=json",
+        "locator": "318 N GAY ST, KNOXVILLE, TN, 37917",
+        "evidence": "secondary",
+        "tigerLine": {
+          "side": "R",
+          "tigerLineId": "42619926"
+        },
+        "method": "Modern Census street-range interpolation"
+      },
+      "witnesses": [
+        "regas"
+      ],
+      "note": "Morgan locates dinner with J-Bone on p. 302.",
+      "status": "site"
+    },
+    {
+      "id": "theatre",
+      "label": "Tennessee Theatre block",
+      "lat": 35.9641739,
+      "lon": -83.917582,
+      "radiusM": 60,
+      "at": [
+        4722.1,
+        1902.6
+      ],
+      "coordinate": {
+        "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=604%20S%20Gay%20St%20Knoxville%20TN&benchmark=Public_AR_Current&format=json",
+        "locator": "604 S GAY ST, KNOXVILLE, TN, 37902",
+        "evidence": "secondary",
+        "tigerLine": {
+          "side": "L",
+          "tigerLineId": "42663181"
+        },
+        "method": "Modern Census street-range interpolation"
+      },
+      "witnesses": [
+        "comer",
+        "cbd"
+      ],
+      "note": "Opposite Comer’s. Address used as a block reference for a sightline.",
+      "status": "context",
+      "live": {
+        "pointer": "/settlements/Gay Street",
+        "at": [
+          530.0,
+          442.0
+        ]
+      }
+    },
+    {
+      "id": "comer",
+      "label": "Comer’s pool hall",
+      "lat": 35.964174,
+      "lon": -83.91795,
+      "radiusM": 65,
+      "at": [
+        4688.9,
+        1902.6
+      ],
+      "coordinate": {
+        "evidence": "inferred",
+        "basis": "Offset about 33 m west from theatre block to the opposite frontage at Clinch. Fouche Block identification from the local history article."
+      },
+      "witnesses": [
+        "comer",
+        "cbd",
+        "sep"
+      ],
+      "note": "Upstairs via alley, pp. 234–237. Do not mark the theatre itself as the pool hall.",
+      "status": "site",
+      "live": {
+        "pointer": "/settlements/Comer's Pool Hall",
+        "at": [
+          532.0,
+          428.0
+        ]
+      }
+    },
+    {
+      "id": "market",
+      "label": "Market Square",
+      "lat": 35.96536,
+      "lon": -83.91963,
+      "radiusM": 110,
+      "at": [
+        4537.4,
+        1771.0
+      ],
+      "coordinate": {
+        "url": "https://www.geonames.org/4639528/",
+        "locator": "Market Square",
+        "evidence": "secondary",
+        "feature": "PRK"
+      },
+      "witnesses": [
+        "cbd",
+        "sep"
+      ],
+      "note": "Market control for comparison with the fish sale at pp. 63–71. The index does not identify a stall.",
+      "status": "context",
+      "geonameId": 4639528,
+      "live": {
+        "pointer": "/settlements/Market Square",
+        "at": [
+          515.0,
+          435.0
+        ]
+      }
+    },
+    {
+      "id": "court",
+      "label": "Knox County Courthouse",
+      "lat": 35.96119,
+      "lon": -83.91657,
+      "radiusM": 90,
+      "at": [
+        4813.4,
+        2233.6
+      ],
+      "coordinate": {
+        "url": "https://www.geonames.org/4634932/",
+        "locator": "Knox County Courthouse",
+        "evidence": "secondary",
+        "feature": "BLDG"
+      },
+      "witnesses": [
+        "cbd",
+        "sep"
+      ],
+      "note": "Civic reference only. The detention at pp. 84–86 does not establish this building as the cell.",
+      "status": "context",
+      "geonameId": 4634932,
+      "live": {
+        "pointer": "/settlements/City Jail & Courthouse",
+        "at": [
+          526.0,
+          456.0
+        ]
+      }
+    },
+    {
+      "id": "gay",
+      "label": "Gay Street Bridge",
+      "lat": 35.95842,
+      "lon": -83.91407,
+      "radiusM": 120,
+      "at": [
+        5038.9,
+        2540.9
+      ],
+      "coordinate": {
+        "url": "https://www.geonames.org/4624471/",
+        "locator": "Gay Street Bridge",
+        "evidence": "secondary",
+        "feature": "BDG"
+      },
+      "witnesses": [
+        "home",
+        "sep"
+      ],
+      "note": "Drowning, Morgan p. 9 and Sepich pp. 7–29.",
+      "status": "site",
+      "geonameId": 4624471,
+      "live": {
+        "pointer": "/settlements/Gay Street Bridge",
+        "at": [
+          538.0,
+          479.0
+        ]
+      }
+    },
+    {
+      "id": "henley",
+      "label": "Henley Street Bridge",
+      "lat": 35.95675,
+      "lon": -83.91768,
+      "radiusM": 140,
+      "at": [
+        4713.3,
+        2726.2
+      ],
+      "coordinate": {
+        "url": "https://www.geonames.org/4628792/",
+        "locator": "Henley Street Bridge",
+        "evidence": "secondary",
+        "feature": "BDG"
+      },
+      "witnesses": [
+        "home"
+      ],
+      "note": "Morgan’s eastward camera position. Keep distinct from the drowning site.",
+      "status": "context",
+      "geonameId": 4628792,
+      "live": {
+        "pointer": "/settlements/Henley Street Bridge",
+        "at": [
+          517.0,
+          513.0
+        ]
+      }
+    },
+    {
+      "id": "first",
+      "label": "First Creek mouth",
+      "lat": 35.96036,
+      "lon": -83.91268,
+      "radiusM": 95,
+      "at": [
+        5164.3,
+        2325.7
+      ],
+      "coordinate": {
+        "url": "https://www.geonames.org/4622336/",
+        "locator": "First Creek",
+        "evidence": "secondary",
+        "feature": "STM"
+      },
+      "witnesses": [
+        "home",
+        "cbd"
+      ],
+      "note": "Morgan p. 115, confluence reference. Do not transfer the upstream live label as a river-mouth coordinate.",
+      "status": "context",
+      "geonameId": 4622336,
+      "live": {
+        "pointer": "/settlements/First Creek",
+        "at": [
+          566.0,
+          432.0
+        ]
+      }
+    },
+    {
+      "id": "boat",
+      "label": "Houseboat reach",
+      "lat": 35.9586,
+      "lon": -83.9162,
+      "radiusM": 300,
+      "at": [
+        4846.8,
+        2521.0
+      ],
+      "coordinate": {
+        "evidence": "inferred",
+        "basis": "Approximate north bank between bridge longitudes. Morgan’s Volunteer Landing interpretation. Mobile mooring, extend uncertainty east toward First Creek."
+      },
+      "witnesses": [
+        "home",
+        "sep"
+      ],
+      "note": "Opening pp. 7–29 and return pp. 465–467. Draw a reach, never a permanent berth.",
+      "status": "reach",
+      "live": {
+        "pointer": "/settlements/Suttree's Houseboat (Tennessee River)",
+        "at": [
+          576.0,
+          470.0
+        ]
+      }
+    }
+  ],
+  "readings": [
+    {
+      "id": "opening",
+      "pdf": 1,
+      "pages": [
+        7,
+        29
+      ],
+      "controls": [
+        "gay",
+        "boat"
+      ],
+      "source": "sep",
+      "evidence": "secondary",
+      "scope": "River opening. Morgan supplies bridge identification."
+    },
+    {
+      "id": "night",
+      "pdf": 1,
+      "pages": [
+        72,
+        80
+      ],
+      "controls": [
+        "huddle",
+        "west"
+      ],
+      "source": "sep",
+      "evidence": "secondary",
+      "scope": "Two drinking stops. Texas address conditional."
+    },
+    {
+      "id": "arrest",
+      "pdf": 1,
+      "pages": [
+        80,
+        86
+      ],
+      "controls": [
+        "grand"
+      ],
+      "source": "sep",
+      "evidence": "secondary",
+      "scope": "Grand, then custody. Address absent."
+    },
+    {
+      "id": "pool",
+      "pdf": 2,
+      "pages": [
+        234,
+        237
+      ],
+      "controls": [
+        "comer"
+      ],
+      "source": "sep",
+      "evidence": "secondary",
+      "scope": "Watching pool players."
+    },
+    {
+      "id": "leonard",
+      "pdf": 3,
+      "pages": [
+        241,
+        245
+      ],
+      "controls": [
+        "huddle"
+      ],
+      "source": "sep",
+      "evidence": "secondary",
+      "scope": "Meeting Leonard."
+    },
+    {
+      "id": "rental",
+      "pdf": 4,
+      "pages": [
+        379,
+        385
+      ],
+      "controls": [
+        "flats"
+      ],
+      "source": "sep",
+      "evidence": "secondary",
+      "scope": "Rented room, no street address."
+    },
+    {
+      "id": "roads",
+      "pdf": 5,
+      "pages": [
+        448,
+        464
+      ],
+      "controls": [
+        "flats"
+      ],
+      "source": "sep",
+      "evidence": "secondary",
+      "scope": "Recovery and demolition."
+    },
+    {
+      "id": "double",
+      "pdf": 5,
+      "pages": [
+        465,
+        467
+      ],
+      "controls": [
+        "boat"
+      ],
+      "source": "sep",
+      "evidence": "secondary",
+      "scope": "Return and discovery of the dead stranger."
+    }
+  ],
+  "legs": [
+    {
+      "id": "huddle-west",
+      "start": "huddle",
+      "end": "west",
+      "witness": "night",
+      "evidence": "inferred",
+      "mode": "ellipsis",
+      "drawStreetPath": false
+    },
+    {
+      "id": "west-grand",
+      "start": "west",
+      "end": "grand",
+      "witness": "arrest",
+      "evidence": "inferred",
+      "mode": "ellipsis",
+      "drawStreetPath": false
+    },
+    {
+      "id": "comer-theatre",
+      "start": "comer",
+      "end": "theatre",
+      "witness": "pool",
+      "evidence": "inferred",
+      "mode": "sightline",
+      "drawStreetPath": false
+    },
+    {
+      "id": "flats-boat",
+      "start": "flats",
+      "end": "boat",
+      "witness": "double",
+      "evidence": "inferred",
+      "mode": "narrative transition",
+      "drawStreetPath": false
+    }
+  ],
+  "variants": [
+    {
+      "id": "edge-name",
+      "evidence": "disputed",
+      "witnesses": {
+        "flats": "Morgan uses Tellico Avenue and Twenty-second Street in a rough perimeter.",
+        "88": "Sheet 88 labels Citico at University.",
+        "91": "Sheet 91 repeats Citico."
+      },
+      "decision": "No automatic Tellico to Citico alias. A loose perimeter and an observed crossing need not denote the same feature. Do not close a polygon."
+    }
+  ],
+  "links": {
+    "timeline": {
+      "4": "sut-bridge-suicide",
+      "5": "sut-drinking",
+      "12": "sut-leonard-father",
+      "24": "sut-settle",
+      "35": "sut-mcanally-razed",
+      "36": "sut-dead-double"
+    },
+    "concordance": "Typhoid, McAnally Razed & Exit (pp. 440–471)",
+    "passage54": {
+      "from": "The Huddle & Front Street Taverns",
+      "to": "McAnally Flats",
+      "via": [
+        [
+          512,
+          448
+        ],
+        [
+          478,
+          426
+        ]
+      ],
+      "mode": "land"
+    }
+  },
+  "selfCheck": "import os,json,copy,hashlib,math\nfrom pathlib import Path\ndef read(p):return json.loads(Path(p).read_text())\nd=read('research/companions-v3/urban-insets/suttree.json')\nlive=read('data/suttree/places.json')['settlements']\nevents=read('data/suttree-timeline/geography.json')['events']\nbase=os.getenv('MYTHOGRAPH_URBAN_DIR')\nids={str(x['geonameId']) for x in d['controls'] if 'geonameId' in x}\nif base:\n h=hashlib.sha256();G={}\n with Path(base,'US.txt').open('rb') as src:\n  for line in src:\n   h.update(line)\n   k=line.partition(b'\\t')[0].decode()\n   if k in ids:G[k]=line.decode().split('\\t')\n assert h.hexdigest()==d['sources']['us']['sha256'] and set(G)==ids\ndef verify(p):\n C={x['id']:x for x in p['controls']}\n assert len(C)==len(p['controls'])==28 and len(ids)==6\n assert sum('live' in x for x in C.values())==11\n assert p['sources']['sep']['evidence']=='secondary'\n for k,x in C.items():\n  a,b=x['lat'],x['lon'];c=x['coordinate']\n  assert 35.95<a<35.98 and -83.97<b<-83.91 and 50<=x['radiusM']<=500\n  assert x['at']==[round(2700+(b+83.94)*90200,1),round(1700-(a-35.966)*110940,1)]\n  assert all(y in p['sources'] for y in x['witnesses'])\n  if 'live' in x:\n   v=x['live'];assert v['pointer'].startswith('/settlements/') and v['at']==live[v['pointer'].split('/')[-1]]['at']\n  if 'pixel' in c:\n   v=p['calibration'][c['source']];o=C[v['tie']];z=math.radians(v['angle']);i,j=c['pixel'];u,w=v['pixel']\n   assert c['evidence']=='inferred' and p['sources'][c['source']]['evidence']=='primary'\n   assert a==round(o['lat']+v['metersPerPixel']*((i-u)*math.sin(z)-(j-w)*math.cos(z))/110940,6)\n   assert b==round(o['lon']+v['metersPerPixel']*((i-u)*math.cos(z)+(j-w)*math.sin(z))/90200,6)\n  if 'geonameId' in x:\n   n=str(x['geonameId']);assert n in ids and n in c['url']\n   if base:assert (a,b)==tuple(map(float,G[n][4:6]))\n assert 20<math.dist(C['citico']['at'],C['citico-check']['at'])<50 and C['citico-check']['status']=='check-only'\n assert C['west']['status']=='candidate' and C['boat']['status']=='reach' and C['flats']['radiusM']>=400\n assert C['comer']['lon']<C['theatre']['lon'] and C['henley']['lon']<C['gay']['lon']<C['first']['lon']\n assert p['variants'][0]['evidence']=='disputed'\n R={x['id']:x for x in p['readings']}\n assert len(R)==8 and R['roads']['pages']==[448,464] and R['double']['pages']==[465,467]\n for x in R.values():assert x['evidence']=='secondary' and set(x['controls'])<=set(C)\n assert len(p['legs'])==4\n for x in p['legs']:assert not x['drawStreetPath'] and x['start'] in C and x['end'] in C and x['witness'] in R\n assert p['links']['passage54']==read('data/suttree/passages.json')[54]\n assert p['links']['concordance']==read('data/suttree-concordance/geography.json')['stops'][7]['name']\n assert p['links']['timeline']=={str(i):events[i]['id'] for i in (4,5,12,24,35,36)}\nverify(d)\nfor path,v in [('controls.0.at',[0,0]),('controls.2.coordinate.evidence','primary'),('controls.13.radiusM',55),('controls.16.status','site'),('controls.27.status','site'),('controls.13.live.at',[40,70]),('calibration.88.angle',0),('readings.6.pages',[450,460]),('sources.sep.evidence','primary'),('legs.0.drawStreetPath',True),('variants.0.evidence','primary'),('links.timeline.35','sut-dead-double')]:\n q=copy.deepcopy(d)\n *parts,k=path.split('.')\n x=q\n for j in parts:x=x[int(j) if isinstance(x,list) else j]\n x[k]=v\n try:verify(q)\n except AssertionError:continue\n raise ValueError(path)\nprint('Suttree: 28 controls, 12 mutations rejected, US replay',bool(base))\n"
+}

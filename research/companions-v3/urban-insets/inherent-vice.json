@@ -1,0 +1,1242 @@
+{
+  "id": "inherent-vice",
+  "title": "Inherent Vice | Finding Gordita in the fog",
+  "targets": [
+    "inherent-vice",
+    "inherent-vice-timeline",
+    "inherent-vice-board"
+  ],
+  "baseline": "3310385c74207afa2e04332fb30eedcb9d919f36",
+  "summary": "Follow the 1970 investigation from a fictional beach to Hermosa jazz, the harbor crossing and the civic center. Compare the freeways Doc remembers with the exit he might miss.",
+  "confidence": "High for modern GeoNames reference coordinates and the opening excerpt. Chapter notes supply later literary links. Historical positions and plotting radii are approximate.",
+  "access": "Penguin Random House, ISBN 9780143117568, online opening excerpt only. No access to a complete licensed novel. All page numbers belong to the secondary Pynchon Wiki annotations, with no edition conversion. Live sheet labels document existing choices. No film geography, token offsets, author addresses, street survey or assumption of unchanged 1970 footprints.",
+  "geo": {
+    "url": "https://download.geonames.org/export/dump/US.zip",
+    "member": "US.txt",
+    "sha256": "0c811274218b2d12bc1c3dd04ae8f8ce8d7e8fcdfa69c99b8fcf847ce7b6bd80",
+    "credit": "GeoNames CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "fields": "Columns 1,2,5,6,8. WGS84. Resolve https://www.geonames.org/{geonameId}/. Radius in metres is an editorial drawing allowance around a modern reference point, never a measured error or a district outline."
+  },
+  "projection": {
+    "viewBox": [
+      0,
+      0,
+      1400,
+      960
+    ],
+    "formula": "North up, each panel independent. x=700+111320*cos(lat0 in radians)*(lon-lon0)/mpp, y=480-111320*(lat-lat0)/mpp. Round to .01 px. Divide radiusM by mpp for halo radius. Keep label offsets separate.",
+    "interaction": "Show one halo on focus. Stack labels when boxes touch. Link panels by named tabs. A dashed sequence conveys order only. No interpolated street tracks."
+  },
+  "panels": {
+    "shore": {
+      "lat0": 33.86224,
+      "lon0": -118.40105,
+      "mpp": 8.25
+    },
+    "airport": {
+      "lat0": 33.929455,
+      "lon0": -118.38452,
+      "mpp": 10.0
+    },
+    "basin": {
+      "lat0": 33.8971,
+      "lon0": -118.264515,
+      "mpp": 14.0
+    },
+    "port": {
+      "lat0": 33.74231,
+      "lon0": -118.27123,
+      "mpp": 13.0
+    },
+    "civic": {
+      "lat0": 34.052005,
+      "lon0": -118.239675,
+      "mpp": 2.25
+    },
+    "west": {
+      "lat0": 33.99348,
+      "lon0": -118.4698,
+      "mpp": 7.25
+    },
+    "uptown": {
+      "lat0": 34.078575,
+      "lon0": -118.388415,
+      "mpp": 10.25
+    }
+  },
+  "controls": [
+    {
+      "id": "manhattan",
+      "panel": "shore",
+      "radiusM": 1200,
+      "geonameId": 5370082,
+      "label": "Manhattan Beach",
+      "lat": 33.88474,
+      "lon": -118.41091,
+      "feature": "PPL",
+      "role": "literary comparison",
+      "at": [
+        589.52,
+        176.4
+      ]
+    },
+    {
+      "id": "man-pier",
+      "panel": "shore",
+      "radiusM": 250,
+      "geonameId": 5370086,
+      "label": "Manhattan Beach Municipal Pier",
+      "lat": 33.88363,
+      "lon": -118.41369,
+      "feature": "",
+      "role": "literary comparison",
+      "at": [
+        558.37,
+        191.38
+      ]
+    },
+    {
+      "id": "mira",
+      "panel": "shore",
+      "radiusM": 260,
+      "geonameId": 5373489,
+      "label": "Mira Costa High School",
+      "lat": 33.87405,
+      "lon": -118.38887,
+      "feature": "SCH",
+      "role": "literary comparison",
+      "at": [
+        836.47,
+        320.64
+      ]
+    },
+    {
+      "id": "hermosa",
+      "panel": "shore",
+      "radiusM": 1200,
+      "geonameId": 5356521,
+      "label": "Hermosa Beach",
+      "lat": 33.86224,
+      "lon": -118.39952,
+      "feature": "PPL",
+      "role": "literary comparison",
+      "at": [
+        717.14,
+        480.0
+      ]
+    },
+    {
+      "id": "her-pier",
+      "panel": "shore",
+      "radiusM": 280,
+      "geonameId": 5356524,
+      "label": "Hermosa Beach Municipal Pier",
+      "lat": 33.8614,
+      "lon": -118.40396,
+      "feature": "",
+      "role": "literary comparison",
+      "at": [
+        667.39,
+        491.33
+      ]
+    },
+    {
+      "id": "her-hall",
+      "panel": "shore",
+      "radiusM": 110,
+      "geonameId": 5356545,
+      "label": "Hermosa Beach City Hall",
+      "lat": 33.86363,
+      "lon": -118.39591,
+      "feature": "BLDG",
+      "role": "context",
+      "at": [
+        757.59,
+        461.24
+      ]
+    },
+    {
+      "id": "king",
+      "panel": "shore",
+      "radiusM": 750,
+      "geonameId": 5363222,
+      "label": "King Harbor",
+      "lat": 33.84585,
+      "lon": -118.39896,
+      "feature": "",
+      "role": "context",
+      "at": [
+        723.42,
+        701.16
+      ]
+    },
+    {
+      "id": "redondo",
+      "panel": "shore",
+      "radiusM": 1200,
+      "geonameId": 5386785,
+      "label": "Redondo Beach",
+      "lat": 33.84918,
+      "lon": -118.38841,
+      "feature": "PPL",
+      "role": "context",
+      "at": [
+        841.63,
+        656.22
+      ]
+    },
+    {
+      "id": "red-pier",
+      "panel": "shore",
+      "radiusM": 330,
+      "geonameId": 5386789,
+      "label": "Redondo Beach Municipal Pier",
+      "lat": 33.83974,
+      "lon": -118.3923,
+      "feature": "",
+      "role": "context",
+      "at": [
+        798.04,
+        783.6
+      ]
+    },
+    {
+      "id": "red-hall",
+      "panel": "shore",
+      "radiusM": 130,
+      "geonameId": 5386787,
+      "label": "Redondo Beach City Hall",
+      "lat": 33.84557,
+      "lon": -118.38869,
+      "feature": "BLDG",
+      "role": "context",
+      "at": [
+        838.49,
+        704.93
+      ]
+    },
+    {
+      "id": "segundo",
+      "panel": "airport",
+      "radiusM": 1500,
+      "geonameId": 5345860,
+      "label": "El Segundo",
+      "lat": 33.91918,
+      "lon": -118.41647,
+      "feature": "PPL",
+      "role": "context",
+      "at": [
+        404.89,
+        594.38
+      ]
+    },
+    {
+      "id": "seg-hall",
+      "panel": "airport",
+      "radiusM": 130,
+      "geonameId": 5345862,
+      "label": "El Segundo City Hall",
+      "lat": 33.92057,
+      "lon": -118.41563,
+      "feature": "BLDG",
+      "role": "context",
+      "at": [
+        412.65,
+        578.91
+      ]
+    },
+    {
+      "id": "lax",
+      "panel": "airport",
+      "radiusM": 3000,
+      "geonameId": 5368418,
+      "label": "Los Angeles International Airport",
+      "lat": 33.94251,
+      "lon": -118.40897,
+      "feature": "AIRP",
+      "role": "literary comparison",
+      "at": [
+        474.17,
+        334.67
+      ]
+    },
+    {
+      "id": "hawthorne",
+      "panel": "airport",
+      "radiusM": 1900,
+      "geonameId": 5355828,
+      "label": "Hawthorne",
+      "lat": 33.9164,
+      "lon": -118.35257,
+      "feature": "PPL",
+      "role": "context",
+      "at": [
+        995.11,
+        625.33
+      ]
+    },
+    {
+      "id": "gardena",
+      "panel": "basin",
+      "radiusM": 1800,
+      "geonameId": 5351549,
+      "label": "Gardena",
+      "lat": 33.88835,
+      "lon": -118.30896,
+      "feature": "PPL",
+      "role": "literary comparison",
+      "at": [
+        406.66,
+        549.57
+      ]
+    },
+    {
+      "id": "compton",
+      "panel": "basin",
+      "radiusM": 2100,
+      "geonameId": 5339066,
+      "label": "Compton",
+      "lat": 33.89585,
+      "lon": -118.22007,
+      "feature": "PPL",
+      "role": "literary comparison",
+      "at": [
+        993.34,
+        489.94
+      ]
+    },
+    {
+      "id": "channel",
+      "panel": "basin",
+      "radiusM": 900,
+      "geonameId": 5343580,
+      "label": "Dominguez Channel",
+      "lat": 33.85363,
+      "lon": -118.27785,
+      "feature": "CNL",
+      "role": "literary comparison",
+      "at": [
+        611.99,
+        825.65
+      ]
+    },
+    {
+      "id": "watts",
+      "panel": "basin",
+      "radiusM": 1400,
+      "geonameId": 5407558,
+      "label": "Watts",
+      "lat": 33.94057,
+      "lon": -118.24285,
+      "feature": "PPLX",
+      "role": "literary comparison",
+      "at": [
+        842.99,
+        134.35
+      ]
+    },
+    {
+      "id": "towers",
+      "panel": "basin",
+      "radiusM": 150,
+      "geonameId": 5407566,
+      "label": "Watts Tower",
+      "lat": 33.9389,
+      "lon": -118.24146,
+      "feature": "",
+      "role": "context",
+      "at": [
+        852.16,
+        147.63
+      ]
+    },
+    {
+      "id": "pedro",
+      "panel": "port",
+      "radiusM": 1800,
+      "geonameId": 5392528,
+      "label": "San Pedro",
+      "lat": 33.73585,
+      "lon": -118.29229,
+      "feature": "PPLX",
+      "role": "literary comparison",
+      "at": [
+        550.04,
+        535.32
+      ]
+    },
+    {
+      "id": "bridge",
+      "panel": "port",
+      "radiusM": 850,
+      "geonameId": 5406436,
+      "label": "Vincent Thomas Bridge",
+      "lat": 33.74946,
+      "lon": -118.27146,
+      "feature": "BDG",
+      "role": "literary comparison",
+      "at": [
+        698.36,
+        418.77
+      ]
+    },
+    {
+      "id": "terminal",
+      "panel": "port",
+      "radiusM": 2100,
+      "geonameId": 5401658,
+      "label": "Terminal Island",
+      "lat": 33.75696,
+      "lon": -118.24813,
+      "feature": "ISL",
+      "role": "literary comparison",
+      "at": [
+        864.49,
+        354.55
+      ]
+    },
+    {
+      "id": "fermin",
+      "panel": "port",
+      "radiusM": 250,
+      "geonameId": 5383956,
+      "label": "Point Fermin",
+      "lat": 33.7046,
+      "lon": -118.29433,
+      "feature": "CAPE",
+      "role": "context",
+      "at": [
+        535.51,
+        802.91
+      ]
+    },
+    {
+      "id": "beacon",
+      "panel": "port",
+      "radiusM": 100,
+      "geonameId": 5383959,
+      "label": "Point Fermin Lighthouse",
+      "lat": 33.70542,
+      "lon": -118.29365,
+      "feature": "LTHSE",
+      "role": "context",
+      "at": [
+        540.36,
+        795.89
+      ]
+    },
+    {
+      "id": "wilmington",
+      "panel": "port",
+      "radiusM": 1600,
+      "geonameId": 5409802,
+      "label": "Wilmington",
+      "lat": 33.78002,
+      "lon": -118.26257,
+      "feature": "PPLX",
+      "role": "context",
+      "at": [
+        761.66,
+        157.09
+      ]
+    },
+    {
+      "id": "parker",
+      "panel": "civic",
+      "radiusM": 150,
+      "geonameId": 5381221,
+      "label": "Parker Center",
+      "lat": 34.05196,
+      "lon": -118.24063,
+      "feature": "BLDG",
+      "role": "context",
+      "at": [
+        660.85,
+        482.23
+      ]
+    },
+    {
+      "id": "hall",
+      "panel": "civic",
+      "radiusM": 130,
+      "geonameId": 5368373,
+      "label": "Los Angeles City Hall",
+      "lat": 34.05362,
+      "lon": -118.24285,
+      "feature": "BLDG",
+      "role": "context",
+      "at": [
+        569.85,
+        400.1
+      ]
+    },
+    {
+      "id": "station",
+      "panel": "civic",
+      "radiusM": 190,
+      "geonameId": 5404647,
+      "label": "Union Station",
+      "lat": 34.05622,
+      "lon": -118.2365,
+      "feature": "RSTN",
+      "role": "context",
+      "at": [
+        830.15,
+        271.46
+      ]
+    },
+    {
+      "id": "tokyo",
+      "panel": "civic",
+      "radiusM": 520,
+      "geonameId": 5367260,
+      "label": "Little Tokyo",
+      "lat": 34.04779,
+      "lon": -118.24118,
+      "feature": "PPLX",
+      "role": "context",
+      "at": [
+        638.31,
+        688.54
+      ]
+    },
+    {
+      "id": "venice",
+      "panel": "west",
+      "radiusM": 1500,
+      "geonameId": 5405841,
+      "label": "Venice",
+      "lat": 33.99084,
+      "lon": -118.46008,
+      "feature": "PPLX",
+      "role": "literary comparison",
+      "at": [
+        823.74,
+        520.54
+      ]
+    },
+    {
+      "id": "ven-pier",
+      "panel": "west",
+      "radiusM": 350,
+      "geonameId": 5405850,
+      "label": "Venice Fishing Pier",
+      "lat": 33.97751,
+      "lon": -118.46925,
+      "feature": "",
+      "role": "context",
+      "at": [
+        707.0,
+        725.21
+      ]
+    },
+    {
+      "id": "marina",
+      "panel": "west",
+      "radiusM": 1200,
+      "geonameId": 5387234,
+      "label": "Marina del Rey",
+      "lat": 33.97501,
+      "lon": -118.44813,
+      "feature": "HBR",
+      "role": "context",
+      "at": [
+        975.87,
+        763.6
+      ]
+    },
+    {
+      "id": "sm-hall",
+      "panel": "west",
+      "radiusM": 90,
+      "geonameId": 5393221,
+      "label": "Santa Monica City Hall",
+      "lat": 34.01195,
+      "lon": -118.49147,
+      "feature": "BLDG",
+      "role": "literary comparison",
+      "at": [
+        424.13,
+        196.4
+      ]
+    },
+    {
+      "id": "sm-civic",
+      "panel": "west",
+      "radiusM": 160,
+      "geonameId": 5393225,
+      "label": "Santa Monica Civic Auditorium",
+      "lat": 34.0089,
+      "lon": -118.48925,
+      "feature": "BLDG",
+      "role": "context",
+      "at": [
+        452.39,
+        243.23
+      ]
+    },
+    {
+      "id": "boelter",
+      "panel": "uptown",
+      "radiusM": 350,
+      "geonameId": 5329777,
+      "label": "Boelter Hall",
+      "lat": 34.06862,
+      "lon": -118.44286,
+      "feature": "BLDG",
+      "role": "literary comparison",
+      "at": [
+        210.24,
+        588.12
+      ]
+    },
+    {
+      "id": "westwood",
+      "panel": "uptown",
+      "radiusM": 620,
+      "geonameId": 5408545,
+      "label": "Westwood Village",
+      "lat": 34.05945,
+      "lon": -118.44425,
+      "feature": "PPLX",
+      "role": "literary comparison",
+      "at": [
+        197.74,
+        687.71
+      ]
+    },
+    {
+      "id": "beverly",
+      "panel": "uptown",
+      "radiusM": 140,
+      "geonameId": 5328042,
+      "label": "Beverly Hills City Hall",
+      "lat": 34.07279,
+      "lon": -118.40036,
+      "feature": "BLDG",
+      "role": "context",
+      "at": [
+        592.55,
+        542.83
+      ]
+    },
+    {
+      "id": "marmont",
+      "panel": "uptown",
+      "radiusM": 130,
+      "geonameId": 6517447,
+      "label": "Chateau Marmont",
+      "lat": 34.0977,
+      "lon": -118.3686,
+      "feature": "HTL",
+      "role": "literary comparison",
+      "at": [
+        878.24,
+        272.29
+      ]
+    },
+    {
+      "id": "hancock",
+      "panel": "uptown",
+      "radiusM": 1700,
+      "geonameId": 5355165,
+      "label": "Hancock Park",
+      "lat": 34.06779,
+      "lon": -118.33258,
+      "feature": "PPLX",
+      "role": "literary comparison",
+      "at": [
+        1202.26,
+        597.13
+      ]
+    }
+  ],
+  "history": [
+    {
+      "context": "man-pier",
+      "url": "https://www.manhattanbeach.gov/residents/about-us/history",
+      "note": "City history, 1920 dedication. This pier provides the coastal comparison.",
+      "evidence": "secondary"
+    },
+    {
+      "context": "her-pier",
+      "url": "https://www.hermosabeach.gov/home/showpublisheddocument/8532/638422042923400000#page=101",
+      "note": "City survey, pier history. The old concrete pier came down in 1961. Use only the axis.",
+      "evidence": "secondary"
+    },
+    {
+      "context": "hermosa",
+      "url": "https://www.hermosabeachhistoricalsociety.org/_files/ugd/e614b0_589ec82e7e5e4e45850f1433118b6316.pdf#page=1",
+      "note": "Strand Walking Tour stop 22, Lighthouse at 30 Pier Avenue. Address card only.",
+      "evidence": "secondary"
+    },
+    {
+      "context": "hermosa",
+      "url": "https://www.hermosabeach.gov/home/showpublisheddocument/8532/638422042923400000#page=107",
+      "note": "City survey, Lighthouse and the jazz shows established after Rumsey settled in Hermosa in 1949.",
+      "evidence": "secondary"
+    },
+    {
+      "context": "bridge",
+      "url": "https://portoflosangeles.org/about/history/historical-port-landmarks",
+      "note": "Port landmarks, Vincent Thomas Bridge opened in 1963.",
+      "evidence": "secondary"
+    },
+    {
+      "context": "parker",
+      "url": "https://www.laconservancy.org/learn/historic-places/parker-center/",
+      "note": "Police Facilities Building opened 1955, demolished 2019. Show former site.",
+      "evidence": "secondary"
+    },
+    {
+      "context": "boelter",
+      "url": "https://newsroom.ucla.edu/releases/internet-50-symposium-ucla",
+      "note": "UCLA, October 29, 1969 transmission from room 3420. Independent context for the network.",
+      "evidence": "secondary"
+    },
+    {
+      "context": "sm-hall",
+      "url": "https://www.laconservancy.org/learn/historic-places/zuckys/",
+      "note": "Zucky’s, 431 Wilshire Blvd, Santa Monica. Place Details date the building to the 1950s and signage to 1962. Address card in the west panel margin, separate from the City Hall pin.",
+      "evidence": "secondary"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "rent",
+      "chapter": 1,
+      "locator": "Excerpt, Shasta and Doc discuss rent",
+      "context": [
+        "hancock"
+      ],
+      "claim": "Hancock Park enters the conversation. No visit follows from naming the district.",
+      "evidence": "primary",
+      "url": "https://prhcomics.com/book/?isbn=9780143117568"
+    },
+    {
+      "id": "memory",
+      "chapter": 1,
+      "locator": "Excerpt, fog recollection",
+      "context": [],
+      "claim": "Pasadena Freeway belongs to a remembered ride.",
+      "evidence": "primary",
+      "url": "https://prhcomics.com/book/?isbn=9780143117568"
+    },
+    {
+      "id": "threshold",
+      "chapter": 1,
+      "locator": "Excerpt, approach to Beachfront Drive and Cadillac",
+      "context": [],
+      "claim": "The two stop before the brighter road. Western belongs to the purchase history of the car.",
+      "evidence": "primary",
+      "url": "https://prhcomics.com/book/?isbn=9780143117568"
+    },
+    {
+      "id": "bench",
+      "chapter": 1,
+      "locator": "Excerpt, after the car leaves",
+      "context": [],
+      "claim": "Doc sits on the Esplanade with lights uphill behind him.",
+      "evidence": "primary",
+      "url": "https://prhcomics.com/book/?isbn=9780143117568"
+    },
+    {
+      "id": "model",
+      "chapter": 1,
+      "locator": "Annotation p. 6",
+      "context": [
+        "manhattan",
+        "man-pier"
+      ],
+      "claim": "Manhattan Beach is proposed as a model for Gordita.",
+      "evidence": "secondary",
+      "url": "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Chapter_1#Page_6"
+    },
+    {
+      "id": "school",
+      "chapter": 1,
+      "locator": "Annotation p. 11",
+      "context": [
+        "mira"
+      ],
+      "claim": "The annotation identifies Mira Costa High in Manhattan Beach.",
+      "evidence": "secondary",
+      "url": "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Chapter_1#Page_11"
+    },
+    {
+      "id": "compare",
+      "chapter": 1,
+      "locator": "Annotation p. 17",
+      "context": [
+        "gardena",
+        "compton",
+        "watts"
+      ],
+      "claim": "A comparison brings Gardena and Compton into view. Watts enters as a historical reference.",
+      "evidence": "secondary",
+      "url": "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Chapter_1#Page_17"
+    },
+    {
+      "id": "drain",
+      "chapter": 2,
+      "locator": "Annotation p. 20",
+      "context": [
+        "channel",
+        "lax"
+      ],
+      "claim": "Dominguez Channel is the geographical comparison. One sample point cannot encode its course.",
+      "evidence": "secondary",
+      "url": "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Chapter_2#Page_20"
+    },
+    {
+      "id": "network",
+      "chapter": 4,
+      "locator": "Annotation p. 53",
+      "context": [
+        "boelter",
+        "westwood"
+      ],
+      "claim": "A description of the network names UCLA. A terminal need not be there to reach a remote file.",
+      "evidence": "secondary",
+      "url": "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Chapter_4#Page_53"
+    },
+    {
+      "id": "crossing",
+      "chapter": 6,
+      "locator": "Annotation p. 80",
+      "context": [
+        "pedro",
+        "bridge",
+        "terminal"
+      ],
+      "claim": "The note groups San Pedro, Terminal Island and the Vincent Thomas Bridge.",
+      "evidence": "secondary",
+      "url": "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Chapter_6#Page_80"
+    },
+    {
+      "id": "deli",
+      "chapter": 7,
+      "locator": "Annotation p. 96",
+      "context": [
+        "sm-hall"
+      ],
+      "claim": "Fritz and Doc head for Zucky’s. Open the address card from Santa Monica.",
+      "evidence": "secondary",
+      "url": "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Chapter_7#Page_96"
+    },
+    {
+      "id": "walk",
+      "chapter": 10,
+      "locator": "Annotation p. 158",
+      "context": [
+        "marmont"
+      ],
+      "claim": "The annotator questions how the walk past the hotel connects to Hollywood Boulevard.",
+      "evidence": "secondary",
+      "url": "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Chapter_10#Page_158"
+    },
+    {
+      "id": "cinema",
+      "chapter": 12,
+      "locator": "Annotation p. 204",
+      "context": [
+        "hermosa"
+      ],
+      "claim": "Hermosa Theater double bill provides local context. Keep the date provisional.",
+      "evidence": "secondary",
+      "url": "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Chapter_12#Page_204"
+    },
+    {
+      "id": "double",
+      "chapter": 15,
+      "locator": "Annotation p. 256",
+      "context": [
+        "manhattan"
+      ],
+      "claim": "Manhattan Beach is itself named. Preserve the distinction between the real town and its fictional double.",
+      "evidence": "secondary",
+      "url": "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Chapter_15#Page_256"
+    },
+    {
+      "id": "evening",
+      "chapter": 15,
+      "locator": "Annotation p. 264",
+      "context": [
+        "venice"
+      ],
+      "claim": "Doc drives up to Venice one evening.",
+      "evidence": "secondary",
+      "url": "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Chapter_15#Page_264"
+    },
+    {
+      "id": "club",
+      "chapter": 17,
+      "locator": "Annotation p. 297",
+      "context": [
+        "hermosa",
+        "her-pier"
+      ],
+      "claim": "The Lighthouse refers to the Hermosa jazz venue.",
+      "evidence": "secondary",
+      "url": "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Chapter_17#Page_297"
+    },
+    {
+      "id": "pier-ave",
+      "chapter": 17,
+      "locator": "Annotation p. 299",
+      "context": [
+        "hermosa"
+      ],
+      "claim": "Pier Avenue and Pacific Coast Highway frame the annotation on distance.",
+      "evidence": "secondary",
+      "url": "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Chapter_17#Page_299"
+    },
+    {
+      "id": "game",
+      "chapter": 21,
+      "locator": "Annotation p. 364",
+      "context": [],
+      "claim": "The annotation dates the final Knicks–Lakers game to May 8, 1970.",
+      "evidence": "secondary",
+      "url": "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Chapter_21#Page_364"
+    },
+    {
+      "id": "freeway",
+      "chapter": 21,
+      "locator": "Annotation p. 367",
+      "context": [],
+      "claim": "Doc enters the Santa Monica Freeway.",
+      "evidence": "secondary",
+      "url": "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Chapter_21#Page_367"
+    },
+    {
+      "id": "exit",
+      "chapter": 21,
+      "locator": "Annotation p. 368",
+      "context": [
+        "manhattan"
+      ],
+      "claim": "The southbound San Diego Freeway and possible missed Gordita exit leave the final turn unresolved.",
+      "evidence": "secondary",
+      "url": "https://inherent-vice.pynchonwiki.com/wiki/index.php?title=Chapter_21#Page_368"
+    }
+  ],
+  "legs": [
+    {
+      "id": "departure",
+      "scenes": [
+        "threshold",
+        "bench"
+      ],
+      "intent": "Street threshold to bench after Shasta leaves. Keep the Esplanade on an unscaled fictional strip.",
+      "evidence": "inferred",
+      "geometry": null
+    },
+    {
+      "id": "harbor",
+      "scenes": [
+        "crossing"
+      ],
+      "intent": "Diagram San Pedro, bridge, island from west to east. This is physical connectivity only.",
+      "evidence": "inferred",
+      "geometry": null
+    },
+    {
+      "id": "information",
+      "scenes": [
+        "network",
+        "deli"
+      ],
+      "intent": "Crosscut the network explanation and the later meal. Send a message icon across panels.",
+      "evidence": "inferred",
+      "geometry": null
+    },
+    {
+      "id": "gap",
+      "scenes": [
+        "walk"
+      ],
+      "intent": "Stop at Chateau Marmont. Annotator contests onward connection.",
+      "evidence": "inferred",
+      "geometry": null
+    },
+    {
+      "id": "closing",
+      "scenes": [
+        "game",
+        "freeway",
+        "exit"
+      ],
+      "intent": "Santa Monica Freeway to San Diego Freeway south. Fade at the decision point. Never snap to an exit.",
+      "evidence": "inferred",
+      "geometry": null
+    }
+  ],
+  "live": [
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/settlements/Hermosa Beach/at",
+      "value": [
+        612,
+        598
+      ],
+      "target": "hermosa",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/settlements/Redondo Beach/at",
+      "value": [
+        624,
+        632
+      ],
+      "target": "redondo",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/settlements/El Segundo/at",
+      "value": [
+        583,
+        476
+      ],
+      "target": "segundo",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/settlements/LAX/at",
+      "value": [
+        595,
+        438
+      ],
+      "target": "lax",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/settlements/LAPD Parker Center/at",
+      "value": [
+        849,
+        238
+      ],
+      "target": "parker",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/settlements/UCLA ~1 Westwood/at",
+      "value": [
+        539,
+        205
+      ],
+      "target": "westwood",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/settlements/Venice/at",
+      "value": [
+        501,
+        359
+      ],
+      "target": "venice",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/settlements/Marina del Rey/at",
+      "value": [
+        534,
+        379
+      ],
+      "target": "marina",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/settlements/San Pedro Harbor/at",
+      "value": [
+        796,
+        814
+      ],
+      "target": "pedro",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/settlements/Watts/at",
+      "value": [
+        841,
+        440
+      ],
+      "target": "watts",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/details/Gordita Beach Pier/at",
+      "value": [
+        576,
+        544
+      ],
+      "target": "model",
+      "mode": "card"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/details/Zucky's Delicatessen (Santa Monica)/at",
+      "value": [
+        474,
+        306
+      ],
+      "target": "deli",
+      "mode": "card"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/details/ARPAnet Terminal (Boelter Hall)/at",
+      "value": [
+        544,
+        210
+      ],
+      "target": "network",
+      "mode": "card"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/details/Los Angeles City Hall/at",
+      "value": [
+        844,
+        232
+      ],
+      "target": "hall",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/details/Union Station/at",
+      "value": [
+        866,
+        230
+      ],
+      "target": "station",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/details/King Harbor/at",
+      "value": [
+        618,
+        628
+      ],
+      "target": "king",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/details/Point Fermin/at",
+      "value": [
+        790,
+        844
+      ],
+      "target": "fermin",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice/places.json",
+      "pointer": "/details/Watts Towers/at",
+      "value": [
+        848,
+        446
+      ],
+      "target": "towers",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice/iv-01.json",
+      "pointer": "/routes/0/stops/0",
+      "value": "Doc's House (Gordita Beach)",
+      "target": "threshold",
+      "mode": "card"
+    },
+    {
+      "path": "data/inherent-vice/iv-01.json",
+      "pointer": "/routes/0/stops/1",
+      "value": "Doc Sportello's Office (Gordita Beach)",
+      "target": "model",
+      "mode": "card"
+    },
+    {
+      "path": "data/inherent-vice/iv-01.json",
+      "pointer": "/routes/0/stops/2",
+      "value": "Channel View Estates",
+      "target": "drain",
+      "mode": "card"
+    },
+    {
+      "path": "data/inherent-vice/iv-01.json",
+      "pointer": "/routes/0/stops/3",
+      "value": "Chick Planet Massage",
+      "target": "drain",
+      "mode": "card"
+    },
+    {
+      "path": "data/inherent-vice/iv-01.json",
+      "pointer": "/routes/0/stops/4",
+      "value": "LAPD Parker Center",
+      "target": "parker",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice-timeline/geography.json",
+      "pointer": "/events/4/id",
+      "value": "iv-shasta-visits",
+      "target": "threshold",
+      "mode": "card"
+    },
+    {
+      "path": "data/inherent-vice-timeline/geography.json",
+      "pointer": "/events/5/id",
+      "value": "iv-chick-planet",
+      "target": "drain",
+      "mode": "card"
+    },
+    {
+      "path": "data/inherent-vice-timeline/geography.json",
+      "pointer": "/events/6/id",
+      "value": "iv-parker-center",
+      "target": "parker",
+      "mode": "context"
+    },
+    {
+      "path": "data/inherent-vice-timeline/geography.json",
+      "pointer": "/events/9/id",
+      "value": "iv-ucla-arpanet",
+      "target": "network",
+      "mode": "card"
+    },
+    {
+      "path": "data/inherent-vice-timeline/geography.json",
+      "pointer": "/events/12/id",
+      "value": "iv-jade",
+      "target": "crossing",
+      "mode": "card"
+    },
+    {
+      "path": "data/inherent-vice-timeline/geography.json",
+      "pointer": "/events/35/id",
+      "value": "iv-game7-fog",
+      "target": "exit",
+      "mode": "card"
+    },
+    {
+      "path": "data/inherent-vice-board/geography.json",
+      "pointer": "/stops/14/name",
+      "value": "ARPAnet & Fritz Drybeam",
+      "target": "network",
+      "mode": "card"
+    }
+  ],
+  "selfCheck": "import copy,json,os,math,hashlib\nfrom pathlib import Path\nd=json.loads(Path('research/companions-v3/urban-insets/inherent-vice.json').read_text())\ndef check(z):\n C={v['id']:v for v in z['controls']}\n S={v['id']:v for v in z['scenes']}\n assert len(C)==len(z['controls'])==39 and len(S)==len(z['scenes'])==20\n assert len({c['geonameId'] for c in C.values()})==39\n for k,c in C.items():\n  p=z['panels'][c['panel']]\n  r=c['radiusM']/p['mpp']\n  x,y=c['at']\n  assert r>0 and r<x<1400-r and r<y<960-r\n  assert abs(700+111320*math.cos(math.radians(p['lat0']))*(c['lon']-p['lon0'])/p['mpp']-x)<0.006\n  assert abs(480-111320*(c['lat']-p['lat0'])/p['mpp']-y)<0.006\n assert C['pedro']['lon']<C['bridge']['lon']<C['terminal']['lon']\n assert C['hancock']['feature']=='PPLX' and C['her-pier']['geonameId']==5356524\n assert {k for k,s in S.items() if s['evidence']=='primary'}=={'rent','memory','threshold','bench'}\n assert not S['bench']['context'] and S['club']['context']==['hermosa','her-pier']\n for s in S.values():\n  assert set(s['context'])<=C.keys() and s['url'].startswith('https://') and 'lat' not in s\n assert len(z['history'])==8 and all(h['context'] in C for h in z['history'])\n assert len(z['legs'])==5 and z['legs'][-1]['scenes']==['game','freeway','exit']\n for e in z['legs']:assert e['geometry'] is None and set(e['scenes'])<=S.keys()\n assert len(z['live'])==30\n for b in z['live']:\n  assert b['target'] in (S if b['mode']=='card' else C)\n  v=json.load(open(b['path']))\n  for a in b['pointer'][1:].split('/'):v=v[int(a)] if isinstance(v,list) else v[a.replace('~1','/')]\n  assert v==b['value']\ncheck(d)\nfor table,i,key,value in [('controls',0,'lon',0),('controls',4,'radiusM',-1),('controls',23,'at',[0,0]),('scenes',4,'evidence','primary'),('scenes',3,'context',['manhattan']),('scenes',15,'context',['beacon']),('legs',4,'geometry',['man-pier']),('live',0,'value',[]),('live',10,'mode','context')]:\n z=copy.deepcopy(d)\n z[table][i][key]=value\n try:check(z)\n except AssertionError:continue\n raise AssertionError((table,i,key))\nif os.getenv('MYTHOGRAPH_URBAN_DIR'):\n pending={str(c['geonameId']).encode():c for c in d['controls']}\n h=hashlib.sha256()\n with (Path(os.environ['MYTHOGRAPH_URBAN_DIR'])/'US.txt').open('rb') as f:\n  for line in f:\n   h.update(line)\n   g=line.partition(bytes([9]))[0]\n   if g in pending:\n    c=pending.pop(g)\n    t=line.decode().split(chr(9))\n    assert [c['label'],c['lat'],c['lon'],c['feature']]==[t[1],float(t[4]),float(t[5]),t[7]]\n assert not pending and h.hexdigest()==d['geo']['sha256']\nprint('inherent-vice: 39 controls, 20 scenes, 30 live links, 9 mutations rejected')\n"
+}
