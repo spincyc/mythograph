@@ -48,6 +48,12 @@ Compare descent and return across witnesses. Preserve narrative supplements, tra
 
 [gilgamesh](expansion-v3/gilgamesh.md) · [ramayana](expansion-v3/ramayana.md) · [shahnameh](expansion-v3/shahnameh.md) · [popol-vuh](expansion-v3/popol-vuh.md) · [oresteia](expansion-v3/oresteia.md) · [argonautica](expansion-v3/argonautica.md) · [Baseline 5d556a7](https://github.com/spincyc/mythograph/tree/5d556a796de8977cc9ae2c4f5d88d938cf9afbfa)
 
+### Wave 19 · Pilgrimages, framed tales, courts and stages
+
+Keep pilgrimage order, story frames, recitation, changes of scene and edition variants visible in their own reading layers. This batch indexes 237 reading units, 259 event anchors, 95 places, 124 cast cards, 82 relations and 18 proposed plates.
+
+[canterbury-tales](expansion-v3/canterbury-tales.md) · [decameron](expansion-v3/decameron.md) · [orlando-furioso](expansion-v3/orlando-furioso.md) · [heike](expansion-v3/heike.md) · [macbeth](expansion-v3/macbeth.md) · [king-lear](expansion-v3/king-lear.md) · [Baseline 6c2adfc](https://github.com/spincyc/mythograph/tree/6c2adfc75adfe1fae6b1180d93d19a4cbbc438b9)
+
 ## Using Waves 8–14 with the dynamic engine
 
 Waves 1–14 contributed **133 dossier pairs**. The 64 new pairs use the [dynamic atlas](https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25) as the live-data baseline. The earlier audit findings below describe their original snapshot. Confirm a finding still reproduces before changing an engine or atlas record.
