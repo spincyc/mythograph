@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 399 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 408 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
@@ -61,6 +61,12 @@ The other twenty sheets add 39 genealogy cards and 98 events. Check the 180th me
 Guy Gavriel Kay supplement, part one. Seven novels contribute 205 observations. Reconstruct the interruption beside the Latham twice, follow the boys across the square in Tigana and compare a supposed return to a deliberate wait in Ysabel. Direct readings cover authorized selections.
 
 [the-summer-tree](kay/the-summer-tree.md) · [the-wandering-fire](kay/the-wandering-fire.md) · [the-darkest-road](kay/the-darkest-road.md) · [tigana](kay/tigana.md) · [a-song-for-arbonne](kay/a-song-for-arbonne.md) · [the-lions-of-al-rassan](kay/the-lions-of-al-rassan.md) · [ysabel](kay/ysabel.md)
+
+### Wave 39 · Follow witnesses across Sarantium, Kitai and the Middle Sea
+
+Guy Gavriel Kay supplement, part two. Nine novels add 199 observations. Trace the maker’s choices and a later viewer’s interpretation of a mosaic, compare conflicting accounts in Kitai, and distinguish who went ashore from who sent the boat.
+
+[sailing-to-sarantium](kay/sailing-to-sarantium.md) · [lord-of-emperors](kay/lord-of-emperors.md) · [the-last-light-of-the-sun](kay/the-last-light-of-the-sun.md) · [under-heaven](kay/under-heaven.md) · [river-of-stars](kay/river-of-stars.md) · [children-of-earth-and-sky](kay/children-of-earth-and-sky.md) · [a-brightness-long-ago](kay/a-brightness-long-ago.md) · [all-the-seas-of-the-world](kay/all-the-seas-of-the-world.md) · [written-on-the-dark](kay/written-on-the-dark.md)
 
 ## Waves 29–35
 

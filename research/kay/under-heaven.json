@@ -1,0 +1,357 @@
+{
+  "id": "kay/under-heaven",
+  "title": "Under Heaven · The road west and the horses that stay behind",
+  "summary": "Reconstruct the visits to Kuala Nor by lunar phase, distinguish Iron Gate from Jade Gate and separate the promise of 250 horses from travel and physical custody.",
+  "confidence": "Direct readings cover the HarperCollins sample’s contents, character list and selected passages of I–II. Later travel and protection rely on synopsis and criticism. No whole-book concordance, map tracing or page transfer across editions.",
+  "targets": [
+    "under-heaven",
+    "under-heaven-itinerary",
+    "under-heaven-forks",
+    "under-heaven-ledger"
+  ],
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "edition": {
+    "author": "Guy Gavriel Kay",
+    "book": "Under Heaven",
+    "rights": "Copyrighted. Public previews support the listed observations only. No passage text or map image is included.",
+    "locators": "Chapter and scene in each linked edition. US paperback pagination does not transfer to the electronic excerpts."
+  },
+  "sources": [
+    {
+      "id": "uk",
+      "title": "HarperCollins · Under Heaven, LitRes sample, 9780007342020",
+      "url": "https://litres.com/book/guy-gavriel-kay/under-heaven-39809065/read/",
+      "scope": "text"
+    },
+    {
+      "id": "us",
+      "title": "Penguin Random House · Ace paperback, 9780451463890",
+      "url": "https://www.penguinrandomhouse.com/books/304315/under-heaven-by-guy-gavriel-kay/",
+      "scope": "paratext"
+    },
+    {
+      "id": "site",
+      "title": "Bright Weavings · Under Heaven overview",
+      "url": "https://brightweavings.com/books/books/under-heaven/",
+      "scope": "paratext"
+    },
+    {
+      "id": "snyder",
+      "title": "Midori Snyder · review, reprinted by Bright Weavings",
+      "url": "https://brightweavings.com/review-by-novelist-midori-snyder/",
+      "scope": "critical"
+    },
+    {
+      "id": "poem",
+      "title": "Guy Gavriel Kay · The Big Idea, May 2010",
+      "url": "https://whatever.scalzi.com/2010/05/10/the-big-idea-guy-gavriel-kay/",
+      "scope": "paratext"
+    },
+    {
+      "id": "moon",
+      "title": "Far Beyond Reality · interview, March 2013",
+      "url": "https://farbeyondreality.com/2013/03/19/author-interview-guy-gavriel-kay/",
+      "scope": "interview"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "parts",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "Table of Contents, Parts One–Four",
+      "claim": "The listed part breaks precede chapters I, IX, XV and XXIII. An epilogue follows XXVII.",
+      "firstChapters": [
+        1,
+        9,
+        15,
+        23
+      ],
+      "lastChapter": 27,
+      "epilogue": true
+    },
+    {
+      "id": "sons",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "Principal Characters · The Shen Family",
+      "claim": "Shen Gao’s sons are ordered by seniority. His daughter’s position among them remains open.",
+      "father": "Shen Gao",
+      "sons": [
+        "Shen Liu",
+        "Shen Tai",
+        "Shen Chao"
+      ],
+      "daughter": "Shen Li-Mei",
+      "daughterRank": null
+    },
+    {
+      "id": "courts",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "Principal Characters · Imperial Family and West",
+      "claim": "Cheng-wan joins two courts by descent and marriage.",
+      "name": "Cheng-wan",
+      "alias": "White Jade Princess",
+      "father": "Taizu",
+      "spouse": "Sangrama the Lion"
+    },
+    {
+      "id": "contrast",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "I · opening, North District and cabin",
+      "claim": "Dawn ends Tai’s nights out in Xinan and starts work by Kuala Nor. Ghosts remain audible through seasons when birds fall silent.",
+      "past": "Xinan",
+      "present": "Kuala Nor",
+      "nightVoices": [
+        "ghosts"
+      ]
+    },
+    {
+      "id": "counts",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "I · mixed bones, victory and reflection on Iron Gate",
+      "claim": "The cost of one engagement and the accumulated remains have different scopes. Tai does not sort the dead by army.",
+      "battle": 40000,
+      "accumulationExclusiveLowerBound": 100000,
+      "sortedBySide": false
+    },
+    {
+      "id": "mourning",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "I · Shen Gao’s retirement and disclosures by the Wai",
+      "claim": "Tai remembers his father’s misgivings shared with younger sons in retirement. Two years after the death, Tai still observes mourning.",
+      "deathYearsBack": 2,
+      "eldestConfidant": false
+    },
+    {
+      "id": "isle",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "I · ruined fort, first spring and two winters",
+      "claim": "Tai starts on the island. Hard soil limits digging. The milder second winter leaves water open for rites by boat when conditions permit.",
+      "firstWinterCrossing": "ice",
+      "secondWinterCrossing": "boat",
+      "weatherDependent": true
+    },
+    {
+      "id": "forts",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "I · spring night, moon and competing supplies",
+      "claim": "The southern and eastern visits are deliberately staggered. Each side contributes to the same household.",
+      "fullMoon": [
+        "Tagur",
+        "south",
+        "chimney"
+      ],
+      "afterNewMoon": [
+        "Iron Gate",
+        "east",
+        "floor"
+      ],
+      "jointCall": false
+    },
+    {
+      "id": "stars",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "I · Weaver Maid and remembered verse",
+      "claim": "Tai reconsiders a poem of celestial separation associated with the Ninth Dynasty.",
+      "dynasty": 9,
+      "mode": "recollection"
+    },
+    {
+      "id": "end",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "I · thoughts of Li-Mei after the frost poem and later anticipation of examinations",
+      "claim": "Tai has a date for his own mourning to end. His sister observes a shorter period. He cannot place her with certainty.",
+      "month": 7,
+      "phase": "full",
+      "examTakenHere": false,
+      "womenMourningDays": 90,
+      "sisterConfirmedLocation": null
+    },
+    {
+      "id": "bytsan",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "II · Bytsan’s bow, reassignment and farewell",
+      "claim": "The letter is in Tai’s hands. Bytsan anticipates a new posting at Dosmad. The princess decreed the gift with royal approval.",
+      "giftCount": 250,
+      "presentObject": "letter",
+      "futurePosting": "Dosmad Fortress",
+      "recipient": "Shen Tai"
+    },
+    {
+      "id": "terrain",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "II · Bytsan looks back at the cabin",
+      "claim": "Three rows of graves stand west of Tai’s cabin. The newcomers appear from the eastern approach.",
+      "rows": 3,
+      "moundsFromCabin": "west",
+      "arrivalFrom": "east"
+    },
+    {
+      "id": "turn",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "II · Chou Yan recalls Shen Chao and the orchard",
+      "claim": "Yan leaves Xinan expecting a visit to the family home near the Wai. He learns Tai’s actual location there and continues west after two nights.",
+      "projectedDaysToEstate": 10,
+      "estateNights": 2,
+      "informant": "Shen Chao"
+    },
+    {
+      "id": "gates",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "II · alternative imperial highway and arrival at the fort",
+      "claim": "Chou Yan and Wan-si take the direct western track. The northern road leads toward Jade Gate and its comforts.",
+      "party": [
+        "Chou Yan",
+        "Wan-si"
+      ],
+      "route": [
+        "Xinan",
+        "Shen estate",
+        "Iron Gate",
+        "Kuala Nor"
+      ],
+      "alternative": "Jade Gate"
+    },
+    {
+      "id": "advice",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "II · commander’s hospitality and last defile",
+      "claim": "Two nights at the fort precede advice on overnight stops. The travellers press on and emerge in the afternoon.",
+      "fortNights": 2,
+      "advisedNightsBeyond": 3,
+      "desiredArrival": "morning",
+      "actualArrival": "third afternoon"
+    },
+    {
+      "id": "verse",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "II · mounted greeting and entrance into the cabin",
+      "claim": "Yan quotes both passes at the reunion. Tai treats his friend’s arrival as a counterexample to the poem.",
+      "kind": "literary allusion",
+      "witness": "Chou Yan"
+    },
+    {
+      "id": "terms",
+      "source": "us",
+      "evidence": "secondary",
+      "locator": "Book Description, last paragraph",
+      "claim": "The publisher specifies personal collection of the Sardians.",
+      "claimant": "Shen Tai",
+      "proxy": false,
+      "breed": "Sardian"
+    },
+    {
+      "id": "east",
+      "source": "site",
+      "evidence": "secondary",
+      "locator": "Overview, final plot paragraph",
+      "claim": "The synopsis turns Tai east toward the imperial capital.",
+      "heading": "east",
+      "stages": null
+    },
+    {
+      "id": "protection",
+      "source": "snyder",
+      "evidence": "secondary",
+      "locator": "Paragraphs on the journey and Kanlin protection",
+      "claim": "Snyder identifies Wei Song as Tai’s protector during the wider journey.",
+      "escort": "Wei Song"
+    },
+    {
+      "id": "seed",
+      "source": "poem",
+      "evidence": "secondary",
+      "locator": "Kay’s closing account of Du Fu and the translator’s note",
+      "claim": "Kay connects the opening to a poem about conscription and a modern family anecdote about gathering remains.",
+      "poet": "Du Fu",
+      "historicalLens": "Tang"
+    },
+    {
+      "id": "model",
+      "source": "moon",
+      "evidence": "secondary",
+      "locator": "One-moon answer and following reading-list question",
+      "claim": "Kay identifies Li Bai as an inspiration. The interviewer names the fictional poet Sima Zian.",
+      "model": "Li Bai",
+      "character": "Sima Zian",
+      "identity": false
+    },
+    {
+      "id": "reading",
+      "source": "uk",
+      "evidence": "inferred",
+      "locator": "I · lake supplies, read against II · royal gift",
+      "claim": "The same labor that helps sustain Tai also makes his service visible to courts beyond the lake.",
+      "basedOn": [
+        "forts",
+        "bytsan"
+      ]
+    }
+  ],
+  "crosswalk": {
+    "otherBook": "kay/river-of-stars",
+    "samePersonIds": [],
+    "fixedYearOffset": null,
+    "historicalCoordinates": false
+  },
+  "plates": [
+    {
+      "id": "visits",
+      "title": "Who visits the cabin?",
+      "grammar": "itinerary",
+      "anchors": [
+        "forts",
+        "terrain",
+        "isle"
+      ],
+      "design": "Put the cabin at the centre. Switch between full moon, morning after new moon and exceptional visits. In winter draw the island crossing separately for each year. Leave unmeasured distances blank.",
+      "counterexample": "An arrival from the east after a southern supply visit can be Yan’s party. It need not be an early call by Iron Gate.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "passes",
+      "title": "Two passes in a poem",
+      "grammar": "forks",
+      "anchors": [
+        "turn",
+        "gates",
+        "advice",
+        "verse"
+      ],
+      "design": "Follow Yan from the estate. Let readers turn on the northern road he considers, then compare the commander’s proposed stops to his party’s actual arrival.",
+      "counterexample": "A pass named in a greeting supplies no visit. A night recommended in the canyon supplies no overnight stay.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "pledge",
+      "title": "When does the gift move?",
+      "grammar": "ledger",
+      "anchors": [
+        "courts",
+        "bytsan",
+        "terms",
+        "east",
+        "protection"
+      ],
+      "design": "Keep the princess’s decree, the letter reaching Tai and the condition for release in separate rows. Place Tai’s eastward movement on a second track. Leave the eventual handover date open.",
+      "counterexample": "Counting the horses as cargo accompanying Tai would turn a right to collect into a delivery.",
+      "evidence": "inferred"
+    }
+  ],
+  "selfCheck": "from pathlib import Path\nfrom copy import deepcopy\nfrom urllib.parse import urlsplit\nimport json\nif not __debug__: raise RuntimeError(\"Enable assertions\")\nd=json.loads(Path(\"research/kay/under-heaven.json\").read_text())\ndef unique(rows):\n    result={r['id']:r for r in rows}\n    assert len(result)==len(rows)\n    return result\ndef check(x):\n    assert x['id']=='kay/under-heaven'\n    sources=unique(x['sources'])\n    a=unique(x['anchors'])\n    diagrams=unique(x['plates'])\n    assert set(sources)=={r['source'] for r in a.values()}\n    assert len(a)==22 and len(diagrams)==3\n    assert all(urlsplit(s['url']).scheme=='https' and urlsplit(s['url']).hostname for s in sources.values())\n    for r in a.values():\n        assert r['locator'].strip() and r['claim'].strip()\n        assert r['evidence'] in {'primary','secondary','inferred','disputed'}\n        if r['evidence']=='primary':assert sources[r['source']]['scope']=='text'\n        if sources[r['source']]['scope'] in ('critical','interview','paratext'):assert r['evidence'] in ('secondary','disputed')\n    for p in diagrams.values():\n        assert p['evidence']=='inferred' and p['counterexample'].strip()\n        assert set(p['anchors'])<=a.keys() and len(set(p['anchors']))>=3\n    assert x['crosswalk']['samePersonIds']==[] and x['crosswalk']['fixedYearOffset'] is None\n    assert x['crosswalk']['historicalCoordinates'] is False\n    assert a['sons']['sons']==['Shen Liu','Shen Tai','Shen Chao'] and a['sons']['daughterRank'] is None\n    assert a['courts']['spouse']=='Sangrama the Lion' and a['courts']['father']=='Taizu'\n    assert a['counts']['battle']==40000 and a['counts']['accumulationExclusiveLowerBound']==100000 and not a['counts']['sortedBySide']\n    assert a['stars']['dynasty']==9 and a['end']['month']==7\n    assert a['isle']['firstWinterCrossing']=='ice' and a['isle']['secondWinterCrossing']=='boat'\n    assert a['forts']['fullMoon']==['Tagur','south','chimney'] and a['forts']['afterNewMoon']==['Iron Gate','east','floor']\n    assert not a['forts']['jointCall'] and a['terrain']['moundsFromCabin']=='west'\n    assert a['gates']['route']==['Xinan','Shen estate','Iron Gate','Kuala Nor'] and a['gates']['alternative'] not in a['gates']['route']\n    assert a['gates']['party']==['Chou Yan','Wan-si'] and a['protection']['escort']=='Wei Song'\n    assert a['advice']['advisedNightsBeyond']==3 and a['advice']['actualArrival']=='third afternoon'\n    assert a['bytsan']['giftCount']==250 and a['bytsan']['presentObject']=='letter'\n    assert not a['terms']['proxy'] and a['terms']['claimant']==a['bytsan']['recipient']==a['sons']['sons'][1]\n    assert not a['model']['identity'] and a['seed']['historicalLens']=='Tang'\n    assert a['reading']['evidence']=='inferred' and set(a['reading']['basedOn'])<=a.keys()\n    assert a['end']['womenMourningDays']==90 and a['end']['sisterConfirmedLocation'] is None\ncheck(d)\nedits=[\n    ('end','sisterConfirmedLocation','Xinan'),('sons','daughterRank',4),('courts','spouse','Taizu'),('counts','battle',100000),\n    ('stars','dynasty',12),('isle','secondWinterCrossing','ice'),('forts','jointCall',True),\n    ('terrain','moundsFromCabin','east'),('gates','route',['Xinan','Jade Gate','Kuala Nor']),\n    ('gates','party',['Chou Yan','Wei Song']),('advice','actualArrival','morning'),\n    ('bytsan','presentObject','horses'),('terms','proxy',True),('model','identity',True),\n    ('reading','evidence','primary'),('east','evidence','primary'),('pledge','anchors',['bytsan','terms','missing'])\n]\nn=0\nfor node,key,value in edits:\n    y=deepcopy(d)\n    r=y['crosswalk'] if node=='crosswalk' else unique(y['anchors']+y['plates'])[node]\n    assert r[key]!=value\n    r[key]=value\n    try:check(y)\n    except AssertionError:n+=1\n    else:raise AssertionError((node,key,value))\nprint('PASS',n)\n"
+}

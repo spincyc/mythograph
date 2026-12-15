@@ -1,0 +1,446 @@
+{
+  "id": "kay/river-of-stars",
+  "title": "River of Stars · A magistrate’s record, a flower relay and a letter",
+  "summary": "Compare two accounts of an autumn encounter, synchronize Lin Shan’s spring festival and trace a father’s letter to Chunyu. The book description and the embedded memoir assign responsibility differently.",
+  "confidence": "Direct evidence covers selected passages of I, II and VIII and the UK character list. The author’s interview and reviews contextualize the later arc. Neither the ending nor continuous intervening travel was checked against a full edition.",
+  "targets": [
+    "river-of-stars",
+    "river-of-stars-testimony",
+    "river-of-stars-itinerary",
+    "river-of-stars-epistemic"
+  ],
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "edition": {
+    "author": "Guy Gavriel Kay",
+    "book": "River of Stars",
+    "rights": "Copyrighted. Public previews support the listed observations only. No passage text or map image is included.",
+    "locators": "Chapter and scene in each linked edition. US paperback pagination does not transfer to the electronic excerpts."
+  },
+  "sources": [
+    {
+      "id": "roc",
+      "title": "Roc · first printing, April 2013, chapter I sample at Fantasy Café",
+      "url": "https://www.fantasybookcafe.com/wp-content/uploads/2013/02/river-of-stars-chapter1-excerpt.pdf",
+      "scope": "text"
+    },
+    {
+      "id": "penguin",
+      "title": "Penguin Publishing Group · Everand preview, 9781101608937",
+      "url": "https://www.everand.com/book/768305462/River-of-Stars",
+      "scope": "text"
+    },
+    {
+      "id": "uk",
+      "title": "HarperCollins · LitRes preview, 9780007521920",
+      "url": "https://litres.com/book/guy-gavriel-kay/river-of-stars-39804025/read/",
+      "scope": "text"
+    },
+    {
+      "id": "chunyu",
+      "title": "Bright Weavings · reading passage from chapter VIII",
+      "url": "https://brightweavings.com/hsriver/",
+      "scope": "text"
+    },
+    {
+      "id": "blurb",
+      "title": "Penguin Random House · Berkley paperback, 9780451416094",
+      "url": "https://www.penguinrandomhouse.com/books/312448/river-of-stars-by-guy-gavriel-kay/",
+      "scope": "paratext"
+    },
+    {
+      "id": "interview",
+      "title": "Fantasy Café · Kristen interviews Kay, March 2013",
+      "url": "https://www.fantasybookcafe.com/2013/03/interview-with-guy-gavriel-kay/",
+      "scope": "interview"
+    },
+    {
+      "id": "das",
+      "title": "Indrapramit Das · Strange Horizons review, reprinted by Bright Weavings",
+      "url": "https://brightweavings.com/review-by-indrapramit-das-for-strange-horizons/",
+      "scope": "critical"
+    },
+    {
+      "id": "locus",
+      "title": "Locus · River of Stars review, reprinted by Bright Weavings",
+      "url": "https://brightweavings.com/review-river-of-stars_add/",
+      "scope": "critical"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "structure",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "Table of Contents · parts One–Five",
+      "claim": "Five parts divide thirty chapters into uneven groups.",
+      "starts": [
+        1,
+        7,
+        13,
+        20,
+        25
+      ],
+      "last": 30
+    },
+    {
+      "id": "roles",
+      "source": "uk",
+      "evidence": "primary",
+      "locator": "Principal Characters · introductory parenthesis, Elsewhere in Kitai",
+      "claim": "An initial role can change. Lin Kuo’s only child is Shan and the list identifies Qi Wai as her husband.",
+      "parent": "Lin Kuo",
+      "child": "Lin Shan",
+      "spouse": "Qi Wai",
+      "completeRoster": false
+    },
+    {
+      "id": "home",
+      "source": "roc",
+      "evidence": "primary",
+      "locator": "I · bamboo grove, departure of Teacher Tuan",
+      "claim": "Late autumn. The only local school shut two weeks earlier. Ren Daiyan is a clerk’s second son in Shengdu at the western edge of the Twelfth Dynasty.",
+      "season": "late autumn",
+      "dynasty": 12,
+      "rank": 2,
+      "schoolClosedWeeksEarlier": 2
+    },
+    {
+      "id": "lessons",
+      "source": "roc",
+      "evidence": "primary",
+      "locator": "I · historical lessons after the failed harvest",
+      "claim": "Tuan Lung tells his pupils of the earlier greatness of Xinan and Tagur. The account is a teacher’s version of a vanished order.",
+      "speaker": "Tuan Lung",
+      "oldCapital": "Xinan",
+      "formerRival": "Tagur"
+    },
+    {
+      "id": "printing",
+      "source": "roc",
+      "evidence": "primary",
+      "locator": "I · private gift remembered in the grove",
+      "claim": "Tuan associates block printing with access to texts even at the western margin. Failed harvests have nevertheless removed the means to pay for teaching.",
+      "bookAvailable": true,
+      "classesContinue": false
+    },
+    {
+      "id": "parents",
+      "source": "roc",
+      "evidence": "primary",
+      "locator": "I · Wang’s request at the yamen and preparation at home",
+      "claim": "Wang asks Ren Yuan for his younger son. Daiyan discovers his family knew more about his routine than he supposed.",
+      "parent": "Ren Yuan",
+      "child": "Ren Daiyan",
+      "office": "Shengdu"
+    },
+    {
+      "id": "forest",
+      "source": "roc",
+      "evidence": "primary",
+      "locator": "I · party leaves after midday through final look back",
+      "claim": "The party sets out east to investigate a death. Daiyan leaves the road for the forest.",
+      "route": [
+        "Shengdu",
+        "eastern path",
+        "forest"
+      ],
+      "intendedInquiry": "Guan Family Village",
+      "arrivalByDaiyan": null
+    },
+    {
+      "id": "dispatch",
+      "source": "roc",
+      "evidence": "primary",
+      "locator": "I · narrator interrupts the scene to discuss legends and Wang’s papers",
+      "claim": "The sub-prefect records the encounter in a dispatch and later draws on saved writings for his memoir. The memoir preserves the youth’s age despite a variant.",
+      "author": "Wang Fuyin",
+      "recordedAge": 15,
+      "legendAge": 12,
+      "sequence": [
+        "dispatch",
+        "memoir"
+      ],
+      "independentWitnesses": 1
+    },
+    {
+      "id": "attribution",
+      "source": "roc",
+      "evidence": "primary",
+      "locator": "I · paragraph on the precision of the memoir",
+      "claim": "Wang distinguishes seven men in the encounter from the deaths caused by Daiyan alone. He assigns one death to another member of the party.",
+      "total": 7,
+      "others": 1
+    },
+    {
+      "id": "publicity",
+      "source": "blurb",
+      "evidence": "disputed",
+      "locator": "Book Description · introductory paragraph on Ren Daiyan",
+      "claim": "Publisher copy attributes all seven deaths to Daiyan. This conflicts with the distinction maintained in the memoir.",
+      "attributesToDaiyan": 7,
+      "opposedBy": "attribution"
+    },
+    {
+      "id": "frontiers",
+      "source": "penguin",
+      "evidence": "primary",
+      "locator": "II · opening, treaty and prospective march",
+      "claim": "The Xiaolu hold the Fourteen Prefectures. The expedition described here concerns the Kislik. The narrative turns back to an earlier spring.",
+      "treatyParty": "Xiaolu",
+      "prefectures": 14,
+      "campaign": "Kislik",
+      "orderInText": [
+        "march",
+        "festival"
+      ],
+      "orderInStory": [
+        "festival",
+        "march"
+      ]
+    },
+    {
+      "id": "relay",
+      "source": "penguin",
+      "evidence": "primary",
+      "locator": "II · festival streets and imperial postal express",
+      "claim": "A rapid equestrian relay can carry flowers east from Yenling to Hanjin in a day and a night. Six stations intervene.",
+      "cargo": "peonies",
+      "route": [
+        "Yenling",
+        "Hanjin"
+      ],
+      "intermediateStations": 6,
+      "time": "a day and a night",
+      "modality": "possible"
+    },
+    {
+      "id": "access",
+      "source": "penguin",
+      "evidence": "primary",
+      "locator": "II · Wei garden and festival crowds",
+      "claim": "Paid entry regulates the garden. Crowding temporarily limits enforcement of restrictions on women’s movement.",
+      "event": "Peony Festival",
+      "durationWeeks": 2,
+      "permanentChange": false
+    },
+    {
+      "id": "walk",
+      "source": "penguin",
+      "evidence": "primary",
+      "locator": "II · Shan and her father amid morning crowds",
+      "claim": "Shan walks back from the wall with her father along Long Life Temple Road. She wears a crimson peony and carries a yellow one.",
+      "place": "Yenling",
+      "party": [
+        "Lin Shan",
+        "Lin Kuo"
+      ],
+      "onFoot": true
+    },
+    {
+      "id": "song",
+      "source": "penguin",
+      "evidence": "primary",
+      "locator": "II · Shan’s education and the comparison with peonies",
+      "claim": "Shan likens fitting fresh words to familiar melodies in ci to the grafting that produces the prized flowers.",
+      "form": "ci",
+      "operation": "grafting"
+    },
+    {
+      "id": "interval",
+      "source": "penguin",
+      "evidence": "primary",
+      "locator": "II · two peonies before the switch to Xi Wengao",
+      "claim": "Shan’s betrothal belongs to the preceding winter. The festival morning falls two and a half years after Daiyan entered the forest.",
+      "start": "forest",
+      "end": "walk",
+      "years": 2.5,
+      "stage": "betrothed"
+    },
+    {
+      "id": "chunyu",
+      "source": "chunyu",
+      "evidence": "primary",
+      "locator": "VIII · opening, rain and the market",
+      "claim": "The men cross the Great River in the morning. After dark they reach a familiar inn near the market at the centre of Chunyu, close to the north bank.",
+      "stops": [
+        "Great River",
+        "north bank",
+        "Chunyu",
+        "inn"
+      ],
+      "season": "spring",
+      "party": [
+        "Ren Daiyan",
+        "Zhao Ziji"
+      ],
+      "sameYearAsFestival": null
+    },
+    {
+      "id": "letter",
+      "source": "chunyu",
+      "evidence": "primary",
+      "locator": "VIII · letter left on the table, signed Ren Yuan",
+      "claim": "Wang suggested a place Daiyan might frequent. Ren Yuan sent a letter there. The innkeeper delivers it to his son.",
+      "lead": "Wang Fuyin",
+      "sender": "Ren Yuan",
+      "lastHand": "innkeeper",
+      "addressee": "Ren Daiyan",
+      "daysInTransit": null
+    },
+    {
+      "id": "effect",
+      "source": "chunyu",
+      "evidence": "primary",
+      "locator": "VIII · after the signature",
+      "claim": "Daiyan had hoped his father assumed him dead. He feels the force of the judgment his father refrains from making.",
+      "assumption": "Daiyan’s hope",
+      "confirmedDead": false
+    },
+    {
+      "id": "shelter",
+      "source": "chunyu",
+      "evidence": "primary",
+      "locator": "VIII · Pan opens the gate and Bian leads the men indoors",
+      "claim": "Young Shao Pan and his older sister Shao Bian help the men in different ways. Pan offers entry. Bian manages the conversation outside.",
+      "siblings": [
+        "Shao Pan",
+        "Shao Bian"
+      ],
+      "route": [
+        "lane",
+        "yard",
+        "room"
+      ],
+      "streetSpeaker": "Shao Bian"
+    },
+    {
+      "id": "reversal",
+      "source": "chunyu",
+      "evidence": "primary",
+      "locator": "VIII · Bian on her father and the mine",
+      "claim": "Bian says her father lost his teaching post after her brother fled forced labor. Now the father keeps watch at a mine.",
+      "teacher": "Shao siblings’ father",
+      "form": "testimony"
+    },
+    {
+      "id": "sardia",
+      "source": "chunyu",
+      "evidence": "primary",
+      "locator": "VIII · conversation about red hair",
+      "claim": "Bian qualifies her family’s report of western origins. Daiyan recalls the former reputation of horses from Sardia.",
+      "reportedOrigin": "Sardia",
+      "confirmed": false,
+      "linkToEarlierHerd": null
+    },
+    {
+      "id": "pan",
+      "source": "chunyu",
+      "evidence": "primary",
+      "locator": "VIII · exchange after the soldiers move on",
+      "claim": "Pan protests at what Bian told the men. Ziji suggests she supplied cover for his being outdoors. His explanation remains a reading of her intentions.",
+      "speaker": "Zhao Ziji",
+      "confirmedIntent": false
+    },
+    {
+      "id": "distance",
+      "source": "interview",
+      "evidence": "secondary",
+      "locator": "Introduction and answer about Li Qingzhao and Yue Fei",
+      "claim": "The interviewer places the books about four centuries apart. Kay emphasizes the freedom to invent encounters in Kitai.",
+      "approximateCenturies": 4,
+      "historicalLens": "Song"
+    },
+    {
+      "id": "models",
+      "source": "das",
+      "evidence": "secondary",
+      "locator": "Review · first paragraph and discussion of the two protagonists",
+      "claim": "Das links Shan’s concern with repetition to storytelling and names historical inspirations for both protagonists.",
+      "models": [
+        [
+          "Lin Shan",
+          "Li Qingzhao"
+        ],
+        [
+          "Ren Daiyan",
+          "Yue Fei"
+        ]
+      ],
+      "samePerson": false
+    },
+    {
+      "id": "later",
+      "source": "locus",
+      "evidence": "secondary",
+      "locator": "Review · discussion of the capital and Lady Lin Shan",
+      "claim": "The critic places the fall of Hanjin at the centre of the wider arc and draws attention to Shan’s influence at court.",
+      "place": "Hanjin",
+      "year": null
+    },
+    {
+      "id": "test",
+      "source": "roc",
+      "evidence": "inferred",
+      "locator": "I · memoir digression, compared with chapter VIII’s inn scene",
+      "claim": "Wang’s earlier observation and later information about Daiyan make him a useful point of contact between public memory and family correspondence.",
+      "basedOn": [
+        "dispatch",
+        "letter"
+      ]
+    }
+  ],
+  "crosswalk": {
+    "otherBook": "kay/under-heaven",
+    "samePersonIds": [],
+    "fixedYearOffset": null,
+    "historicalCoordinates": false
+  },
+  "plates": [
+    {
+      "id": "record",
+      "title": "How many independent witnesses?",
+      "grammar": "testimony",
+      "anchors": [
+        "dispatch",
+        "attribution",
+        "publicity",
+        "letter"
+      ],
+      "design": "Start at the roadside. Branch toward the official account, its reuse in the memoir and the publisher’s summary. Preserve each speaker and the age variant. Give the letter its own recipient.",
+      "counterexample": "Two records from Wang do not add up to two independent observers. A publisher’s total cannot resolve a disagreement inside the story.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "flowers",
+      "title": "Two routes for peonies",
+      "grammar": "itinerary",
+      "anchors": [
+        "walk",
+        "access",
+        "relay",
+        "song",
+        "interval"
+      ],
+      "design": "Trace the father and daughter within Yenling. Switch to a regional strip for the flowers carried by post. Keep six unnamed station markers and a conditional travel time. Show Shan’s thought about grafting beside her own flowers.",
+      "counterexample": "The relay’s endpoint cannot place Shan in Hanjin that night. The novel has supplied two different carriers.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "door",
+      "title": "Who can vouch for a traveller?",
+      "grammar": "epistemic",
+      "anchors": [
+        "chunyu",
+        "letter",
+        "effect",
+        "shelter",
+        "reversal",
+        "pan"
+      ],
+      "design": "Place the inn, lane, household and street in separate columns. Highlight who can identify Daiyan at each threshold. Let Pan and Ziji explain Bian’s words independently. Show Wang’s suggestion as a lead until the letter reaches its reader.",
+      "counterexample": "The father learns a plausible address. The narrative gives no time of posting and no direct witness to the entire delivery.",
+      "evidence": "inferred"
+    }
+  ],
+  "selfCheck": "from pathlib import Path\nfrom copy import deepcopy\nfrom urllib.parse import urlsplit\nimport json\nif not __debug__: raise RuntimeError(\"Enable assertions\")\nd=json.loads(Path(\"research/kay/river-of-stars.json\").read_text())\ndef unique(rows):\n    result={r['id']:r for r in rows}\n    assert len(result)==len(rows)\n    return result\ndef check(x):\n    assert x['id']=='kay/river-of-stars'\n    sources=unique(x['sources'])\n    a=unique(x['anchors'])\n    diagrams=unique(x['plates'])\n    assert set(sources)=={r['source'] for r in a.values()}\n    assert len(a)==27 and len(diagrams)==3\n    assert all(urlsplit(s['url']).scheme=='https' and urlsplit(s['url']).hostname for s in sources.values())\n    for r in a.values():\n        assert r['locator'].strip() and r['claim'].strip()\n        assert r['evidence'] in {'primary','secondary','inferred','disputed'}\n        if r['evidence']=='primary':assert sources[r['source']]['scope']=='text'\n        if sources[r['source']]['scope'] in ('critical','interview','paratext'):assert r['evidence'] in ('secondary','disputed')\n    for p in diagrams.values():\n        assert p['evidence']=='inferred' and p['counterexample'].strip()\n        assert set(p['anchors'])<=a.keys() and len(set(p['anchors']))>=3\n    assert x['crosswalk']['samePersonIds']==[] and x['crosswalk']['fixedYearOffset'] is None\n    assert x['crosswalk']['historicalCoordinates'] is False\n    assert a['home']['dynasty']==12 and a['home']['rank']==2 and a['lessons']['oldCapital']=='Xinan'\n    assert a['roles']['spouse']=='Qi Wai' and a['interval']['stage']=='betrothed'\n    assert a['dispatch']['recordedAge']==15 and a['dispatch']['legendAge']==12\n    assert a['dispatch']['sequence']==['dispatch','memoir'] and a['dispatch']['independentWitnesses']==1\n    assert a['attribution']['total']==a['publicity']['attributesToDaiyan']==7 and a['attribution']['others']==1\n    assert a['publicity']['evidence']=='disputed' and a['publicity']['opposedBy']=='attribution'\n    assert a['frontiers']['orderInStory']==['festival','march']==list(reversed(a['frontiers']['orderInText']))\n    assert a['interval']['years']==2.5 and (a['interval']['start'],a['interval']['end'])==('forest','walk')\n    assert a['relay']['route']==[a['walk']['place'],'Hanjin'] and a['relay']['intermediateStations']==6\n    assert a['relay']['modality']=='possible' and a['relay']['cargo']=='peonies' and a['walk']['onFoot']\n    assert a['letter']['sender']==a['parents']['parent']=='Ren Yuan' and a['letter']['lastHand']=='innkeeper'\n    assert a['letter']['lead']==a['dispatch']['author'] and a['letter']['daysInTransit'] is None\n    assert a['shelter']['streetSpeaker']=='Shao Bian' and a['pan']['confirmedIntent'] is False\n    assert a['chunyu']['sameYearAsFestival'] is None and a['sardia']['linkToEarlierHerd'] is None\n    assert not a['models']['samePerson'] and a['distance']['historicalLens']=='Song'\n    assert a['test']['evidence']=='inferred' and set(a['test']['basedOn'])<=a.keys()\ncheck(d)\nedits=[\n    ('home','dynasty',9),('interval','stage','married'),('dispatch','recordedAge',12),\n    ('dispatch','independentWitnesses',2),('attribution','others',0),('publicity','evidence','secondary'),\n    ('frontiers','orderInStory',['march','festival']),('interval','years',2),('relay','cargo','Lin Shan'),\n    ('relay','intermediateStations',5),('letter','sender','Wang Fuyin'),('letter','daysInTransit',1),\n    ('pan','confirmedIntent',True),('chunyu','sameYearAsFestival',True),('sardia','linkToEarlierHerd',True),\n    ('models','samePerson',True),('crosswalk','fixedYearOffset',400),('door','evidence','primary')\n]\nn=0\nfor node,key,value in edits:\n    y=deepcopy(d)\n    r=y['crosswalk'] if node=='crosswalk' else unique(y['anchors']+y['plates'])[node]\n    assert r[key]!=value\n    r[key]=value\n    try:check(y)\n    except AssertionError:n+=1\n    else:raise AssertionError((node,key,value))\nprint('PASS',n)\n"
+}

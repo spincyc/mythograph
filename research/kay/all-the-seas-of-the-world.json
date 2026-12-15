@@ -1,0 +1,645 @@
+{
+  "id": "kay/all-the-seas-of-the-world",
+  "title": "All the Seas of the World · Who actually went ashore?",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "summary": "Follow four people from the ship to the beach and keep Rafel on deck. Nadia’s growing interest in the Silver Wake measures a form of independence that she distinguishes from having a home.",
+  "targets": [
+    "all-the-seas-of-the-world",
+    "all-the-seas-of-the-world-timeline",
+    "all-the-seas-of-the-world-genealogy",
+    "all-the-seas-of-the-world-itinerary",
+    "all-the-seas-of-the-world-ledger",
+    "all-the-seas-of-the-world-testimony"
+  ],
+  "confidence": "Direct reading of the publisher’s Chapter I sample. Other narration and biographical parallels are secondary. Geography is schematic and the tracks preserve narrative order within selected strands.",
+  "fullTextRead": false,
+  "edition": {
+    "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+    "isbn": "9780593441053",
+    "sha256": "a730f95294fb52d63988f4f9877540e43a58b27c6a6a75a9816860f73f922af4",
+    "count": 50,
+    "paperbackDate": "18 April 2023",
+    "unitRule": "Use the first .book-detail-excerpt in the publisher HTML. Remove .excerpt-copyright. Convert br and paragraph ends to LF, then read text without inserting inline spaces. Split lines, drop blanks and join whitespace runs within each line with a single space. Count the chapter heading and dividers. Hash inclusive one-based units joined with LF in UTF-8, dropping the terminal LF."
+  },
+  "sources": [
+    {
+      "id": "sample",
+      "label": "Penguin Random House Retail · Chapter I excerpt",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "evidence": "primary"
+    },
+    {
+      "id": "catalogue",
+      "label": "Publisher synopsis",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "evidence": "secondary"
+    },
+    {
+      "id": "author",
+      "label": "Ariel Gordon, Winnipeg Free Press · 14 July 2023",
+      "url": "https://www.winnipegfreepress.com/arts-and-life/2023/07/14/kay-brings-new-book-about-exile-home-to-winnipeg",
+      "evidence": "secondary"
+    },
+    {
+      "id": "review",
+      "label": "Ray Thompson, Historical Novel Society",
+      "url": "https://historicalnovelsociety.org/reviews/all-the-seas-of-the-world/",
+      "evidence": "secondary"
+    },
+    {
+      "id": "critic",
+      "label": "Anne F. Wilson, BSFA Review 19",
+      "url": "https://www.bsfa.co.uk/BSFA-Review-All-the-Seas-of-the-World-by-Guy-Gavriel-Kay/",
+      "evidence": "secondary"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "home",
+      "claim": "The opening distinguishes memories that fade from those that persist. Hearing music in another city prompts a possible walk. Childhood abduction is another example of displacement.",
+      "mode": "reflection",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "locator": "Chapter I · units 2–7",
+      "span": [
+        2,
+        7
+      ],
+      "sha256": "96d2a674eacaa2354b4d83a10baf12adf92f09ef33b38d0f87b76f1ab9eed96d"
+    },
+    {
+      "id": "tell",
+      "claim": "The teller considers print in Seressa and a public storyteller as alternative vehicles for the tale. Several lives compete for the opening.",
+      "mode": "alternative",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "locator": "Chapter I · units 8–11",
+      "span": [
+        8,
+        11
+      ],
+      "sha256": "f095ebee0bd5a71d65a43a89d7dd016d53ccd39309448f08b1e4df1b6e799ecb"
+    },
+    {
+      "id": "where",
+      "claim": "A ship reaches a bay near Abeneven on the Majriti coast. The white moon is visible before the second rises.",
+      "mode": "scene",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "locator": "Chapter I · units 12–13",
+      "span": [
+        12,
+        13
+      ],
+      "sha256": "3afa98d7709b03b3b75b9445ba9e9d8a252b179aaf24d853bce1b04178a1f779"
+    },
+    {
+      "id": "boat",
+      "claim": "The spring landing party consists of three men and one woman. Other people await them on the beach.",
+      "mode": "scene",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "locator": "Chapter I · unit 14",
+      "span": [
+        14,
+        14
+      ],
+      "sha256": "7b18d5b59470cc96f7064b2bba031e4a8ec2c0bccdbb920c7c7c6a3e1b4057a1"
+    },
+    {
+      "id": "inland",
+      "claim": "Nadia sees Ghazzali al-Siyab leave. His future circuit toward Abeneven includes two days south and two east before a northward turn. The duration of that last part is open.",
+      "mode": "plan",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "locator": "Chapter I · units 16–19",
+      "span": [
+        16,
+        19
+      ],
+      "sha256": "0cfcee407a93285872935c0c7ef36debcad23cd47354718d57cec6f8fe04aa3b"
+    },
+    {
+      "id": "freedom",
+      "claim": "Nadia was born inland. Remembering her enslavement by Dhiyan ibn Anash, she separates the skills she acquired from the absence of choice about how to use them.",
+      "mode": "memory",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "locator": "Chapter I · units 21–22",
+      "span": [
+        21,
+        22
+      ],
+      "sha256": "5c22c5f17fa03ac963504be41e3c44c2a42fedfdde9234e3f5fd6c1574a500bb"
+    },
+    {
+      "id": "share",
+      "claim": "Rafel ben Natan sheltered Nadia aboard the Silver Wake. She moved from guard to partner. Trade crosses both coasts. Rafel also serves the khalif of Almassar on occasion.",
+      "mode": "memory",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "locator": "Chapter I · units 24–25",
+      "span": [
+        24,
+        25
+      ],
+      "sha256": "3c1f7b36876bee7bcfb56cda2165840b42e66f281ffcf150e33fefe012e2dcf9"
+    },
+    {
+      "id": "away",
+      "claim": "Nadia has twice left the ship to avoid Batiara. She describes a break between the person she was there and her present self.",
+      "mode": "memory",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "locator": "Chapter I · units 26–29",
+      "span": [
+        26,
+        29
+      ],
+      "sha256": "56f124da10544a81489138aa7ac95956295779ac109f8355a768bb865f056675"
+    },
+    {
+      "id": "bank",
+      "claim": "Some profits stay with others on both shores. Rafel handles the arrangements for both partners.",
+      "mode": "habit",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "locator": "Chapter I · units 30–31",
+      "span": [
+        30,
+        31
+      ],
+      "sha256": "654541547468448bfaebac4ac28406fa7a8432fa0568b22fb0cb01898734828f"
+    },
+    {
+      "id": "offer",
+      "claim": "Two figures approach the partners in Almassar. Rafel later imagines retirement, regular trade and a buyout as possible futures.",
+      "mode": "memory",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "locator": "Chapter I · units 32–33",
+      "span": [
+        32,
+        33
+      ],
+      "sha256": "4aa522edcaa0bd0a6b3a8f7a588f7c2a26aaa85167374a485f1b93c2e5f3c43c"
+    },
+    {
+      "id": "equity",
+      "claim": "The original backers of the ship have been bought out. After three years Nadia’s stake approaches a quarter. She distinguishes freedom from a home.",
+      "mode": "account",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "locator": "Chapter I · units 34–35",
+      "span": [
+        34,
+        35
+      ],
+      "sha256": "b18886f0bd14994ab3f18fede05d42d8a9941c5bc606867358fe3a194843808c"
+    },
+    {
+      "id": "rumour",
+      "claim": "Nadia has heard of two or perhaps three sons. She knows of payments to Sillina outside Almassar and of Rafel’s parents there. His marital status eludes her.",
+      "mode": "report",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "locator": "Chapter I · unit 38",
+      "span": [
+        38,
+        38
+      ],
+      "sha256": "149169769fcca9c58ab908c31830357d31bc96a05857a7ba70c34c7c69df77a1"
+    },
+    {
+      "id": "split",
+      "claim": "One man is returning to the ship. Another has left with the inland party. The remaining man and Nadia expect to continue toward Abeneven.",
+      "mode": "plan",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "locator": "Chapter I · units 39–42",
+      "span": [
+        39,
+        42
+      ],
+      "sha256": "fa44ce15d0812d90a0c34dad4fe1e582181524dd0ee54780a5d54bc7e11186f9"
+    },
+    {
+      "id": "deck",
+      "claim": "Rafel watches from the railing and loses sight of the boat before it reaches land. His confidence in the party supplies no eyewitness account of its arrival.",
+      "mode": "witness",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "locator": "Chapter I · unit 45",
+      "span": [
+        45,
+        45
+      ],
+      "sha256": "335d9a24a4318260c29f5b348e38fc1951ee0aa8d1c8c7f091e7b9b11209925c"
+    },
+    {
+      "id": "east",
+      "claim": "The boat returns. Elie and Rafel take the Silver Wake east. Abeneven is the stated destination. A customary palace visit lies ahead.",
+      "mode": "scene",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "locator": "Chapter I · units 46–48",
+      "span": [
+        46,
+        48
+      ],
+      "sha256": "2e64d5f1329404f2595ff0e36cf17375c8ed622399d238e4a964ac2656e7d596"
+    },
+    {
+      "id": "support",
+      "claim": "Rafel counts two children for whom he is responsible. His parents took him into exile before his brother’s birth. Sillina and Marsena remain possible places to retire.",
+      "mode": "memory",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
+      "locator": "Chapter I · units 49–50",
+      "span": [
+        49,
+        50
+      ],
+      "sha256": "bdae5d4abc109021d6e1906b7e6463e78f052e46801036ec4973b0f8dfbbd00a"
+    },
+    {
+      "id": "catalogue-party",
+      "claim": "The synopsis counts two and includes an exiled merchant among the people arriving. It also links this book to A Brightness Long Ago and Children of Earth and Sky.",
+      "evidence": "secondary",
+      "source": "catalogue",
+      "locator": "About · coastal landing and arrivals",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053"
+    },
+    {
+      "id": "author-home",
+      "claim": "Kay describes an interest in the different experiences of forced departure and in sustaining narrative drive.",
+      "evidence": "secondary",
+      "source": "author",
+      "locator": "First answer on the book’s concerns",
+      "url": "https://www.winnipegfreepress.com/arts-and-life/2023/07/14/kay-brings-new-book-about-exile-home-to-winnipeg"
+    },
+    {
+      "id": "author-order",
+      "claim": "Kay says the related works can stand alone and that different reading orders have different effects.",
+      "evidence": "secondary",
+      "source": "author",
+      "locator": "Second answer on linked books",
+      "url": "https://www.winnipegfreepress.com/arts-and-life/2023/07/14/kay-brings-new-book-about-exile-home-to-winnipeg"
+    },
+    {
+      "id": "renaming",
+      "claim": "Thompson connects the partners to a later struggle over the corsairs’ city and identifies Lenia Serrana as the name Nadia reclaims.",
+      "evidence": "secondary",
+      "source": "review",
+      "locator": "Opening and penultimate paragraphs · commission and name",
+      "url": "https://historicalnovelsociety.org/reviews/all-the-seas-of-the-world/"
+    },
+    {
+      "id": "friction",
+      "claim": "Wilson describes difficulty reading without A Brightness Long Ago and finds the self-conscious opening distancing.",
+      "evidence": "secondary",
+      "source": "critic",
+      "locator": "Paragraphs on the previous book and the meditation on exile",
+      "url": "https://www.bsfa.co.uk/BSFA-Review-All-the-Seas-of-the-World-by-Guy-Gavriel-Kay/"
+    }
+  ],
+  "places": [
+    {
+      "name": "Silver Wake",
+      "role": "vessel",
+      "anchors": [
+        "share"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "Majriti beach",
+      "role": "landing",
+      "anchors": [
+        "boat"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "Abeneven",
+      "role": "destination",
+      "anchors": [
+        "split"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "Sillina",
+      "role": "parents’ residence",
+      "anchors": [
+        "rumour"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "Almassar",
+      "role": "commission",
+      "anchors": [
+        "offer"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "Batiara",
+      "role": "avoided",
+      "anchors": [
+        "away"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "Marsena",
+      "role": "possible retirement",
+      "anchors": [
+        "support"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "relations": [
+    {
+      "from": "Rafel",
+      "role": "business partner",
+      "to": "Nadia",
+      "anchors": [
+        "share"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "Rafel",
+      "role": "sibling",
+      "to": "younger brother",
+      "anchors": [
+        "support"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "parents",
+      "role": "parents",
+      "to": "Rafel",
+      "anchors": [
+        "support"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "Rafel",
+      "role": "responsible for",
+      "to": "two children",
+      "anchors": [
+        "support"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "khalif",
+      "role": "occasional employer",
+      "to": "Rafel",
+      "anchors": [
+        "share"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "Dhiyan",
+      "role": "former enslaver",
+      "to": "Nadia",
+      "anchors": [
+        "freedom"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "journey": [
+    {
+      "from": "Silver Wake",
+      "to": "Majriti beach",
+      "traveler": "four passengers",
+      "mode": "observed",
+      "anchors": [
+        "boat",
+        "split"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "Majriti beach",
+      "to": "Silver Wake",
+      "traveler": "one rower",
+      "mode": "observed",
+      "anchors": [
+        "split",
+        "east"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "Majriti beach",
+      "to": "Abeneven",
+      "traveler": "Nadia and companion",
+      "mode": "planned",
+      "anchors": [
+        "split"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "Majriti beach",
+      "to": "Abeneven",
+      "traveler": "Ghazzali",
+      "mode": "planned",
+      "anchors": [
+        "inland"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "Silver Wake",
+      "to": "Abeneven",
+      "traveler": "Rafel",
+      "mode": "underway",
+      "anchors": [
+        "deck",
+        "east"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "Silver Wake",
+      "to": "Marsena",
+      "traveler": "Rafel",
+      "mode": "possible",
+      "anchors": [
+        "support"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "tracks": [
+    {
+      "name": "landing",
+      "anchors": [
+        "where",
+        "boat",
+        "inland",
+        "split"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "deck",
+      "anchors": [
+        "deck",
+        "east"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "partnership",
+      "anchors": [
+        "freedom",
+        "share",
+        "equity"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "possible beginnings",
+      "anchors": [
+        "home",
+        "tell"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "notes": [
+    {
+      "name": "A party and a partnership",
+      "reading": "The publisher’s two-person landing and the four passengers in the scene produce different maps. Start with the count in **boat**, reconcile each passenger in **split** and change viewpoint at **deck**. The two commercial partners occupy different places.",
+      "anchors": [
+        "catalogue-party",
+        "boat",
+        "split",
+        "deck",
+        "share"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "The unpriced part of the ship",
+      "reading": "The share is a moving quantity. The only figure bounds it from above. A possible sale would alter the business partnership, but Nadia’s two previous decisions to wait out calls in Batiara already show how she exercises agency. Keep the imagined sale off the transaction ledger.",
+      "anchors": [
+        "away",
+        "offer",
+        "equity",
+        "bank"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "Competing openings",
+      "reading": "Kay describes linked books that work in several orders. Wilson records what a reader can miss. Offer an optional link back to A Brightness Long Ago and let the scene stand alone. Preserve Nadia’s later name behind a spoiler control sourced to the review.",
+      "anchors": [
+        "tell",
+        "author-home",
+        "author-order",
+        "friction",
+        "renaming"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "plates": [
+    {
+      "grammar": "itinerary",
+      "name": "Four passengers, three paths",
+      "instruction": "Split the passengers at the beach and keep a separate track for Rafel. Stop the two inland paths before arrival.",
+      "counterexample": "The ship’s stated destination cannot place Nadia inside the city.",
+      "anchors": [
+        "boat",
+        "inland",
+        "split",
+        "deck",
+        "east"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "grammar": "ledger",
+      "name": "A share increasing",
+      "instruction": "Keep capital, profit custody and a possible purchase on different rows. Use an open bound for the fraction.",
+      "counterexample": "Almost a quarter cannot be posted as exactly 25 percent.",
+      "anchors": [
+        "share",
+        "bank",
+        "offer",
+        "equity"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "grammar": "testimony",
+      "name": "Who are his dependents?",
+      "instruction": "Compare Nadia’s hearsay with Rafel’s own account of responsibility.",
+      "counterexample": "Two dependents do not establish that he has two sons.",
+      "anchors": [
+        "rumour",
+        "support"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "disputes": [
+    {
+      "anchors": [
+        "catalogue-party",
+        "boat"
+      ],
+      "question": "How many people land?",
+      "decision": "Prefer the scene for headcount. The publisher summary describes a smaller group and gives the merchant a different position.",
+      "evidence": "disputed"
+    }
+  ],
+  "constraints": {
+    "landed": 4,
+    "split": [
+      1,
+      1,
+      2
+    ],
+    "rafelLocation": "deck",
+    "days": [
+      2,
+      2,
+      null
+    ],
+    "shareUpperExclusive": 0.25,
+    "exactShare": null,
+    "dependents": 2,
+    "sons": null
+  },
+  "selfCheck": "from pathlib import Path\nfrom copy import deepcopy\nfrom hashlib import sha256\nimport json,os\nif not __debug__:raise RuntimeError('Enable assertions')\nd=json.loads(Path('research/kay/all-the-seas-of-the-world.json').read_text())\ndef digest(raw):return sha256(raw.encode('utf8')).hexdigest()\ndef check(x):\n    assert x['id']=='kay/all-the-seas-of-the-world'\n    s={v['id']:v for v in x['sources']}\n    a={v['id']:v for v in x['anchors']}\n    assert len(s)==len(x['sources']) and len(a)==len(x['anchors'])\n    assert len(x['plates'])==3\n    for p in a.values():\n        assert p['source'] in s and p['url']==s[p['source']]['url'] and p['locator']\n        assert p['evidence']==s[p['source']]['evidence']\n        if p['evidence']=='primary':\n            l,r=p['span']\n            assert p['source']=='sample' and 1<l<=r<=x['edition']['count']\n            assert len(p['sha256'])==64\n        else:assert p['evidence']=='secondary' and 'span' not in p\n    assert x['fullTextRead'] is False\n    for k in ('places','relations','journey','tracks','plates','notes','disputes'):\n        for r in x[k]:\n            assert r['anchors'] and set(r['anchors'])<=set(a)\n            assert r['evidence']==('disputed' if k=='disputes' else 'inferred')\n    names={p['name'] for p in x['places']}\n    assert all({j['from'],j['to']}<=names and j['from']!=j['to'] for j in x['journey'])\n    assert all(p['counterexample'] for p in x['plates'])\n    assert len(set(x['disputes'][0]['anchors']))==2\n    c=x['constraints']\n    assert c['landed']==sum(c['split'])==4 and c['split']==[1,1,2]\n    assert c['rafelLocation']=='deck' and c['days']==[2,2,None]\n    assert c['shareUpperExclusive']==.25 and c['exactShare'] is None\n    assert c['dependents']==2 and c['sons'] is None\n    assert a['boat']['span']==[14,14] and a['deck']['span']==[45,45]\n    assert [r['mode'] for r in x['journey']]==['observed','observed','planned','planned','underway','possible']\n    assert x['relations'][-1]['role']=='former enslaver'\n    assert digest(json.dumps({k:v for k,v in x.items() if k!='selfCheck'},sort_keys=True))=='91869a7e82246c553ebd90d7c69efdaeb7e7b3d01181afb22bfd2ec0ed0cf2cd'\ncheck(d)\nif os.getenv('MYTHOGRAPH_KAY_DIR'):\n    raw=(Path(os.environ['MYTHOGRAPH_KAY_DIR'])/(d['edition']['isbn']+'.txt')).read_text(encoding='utf8')\n    lines=raw.splitlines()\n    assert len(lines)==d['edition']['count'] and digest('\\n'.join(lines))==d['edition']['sha256']\n    for a in d['anchors']:\n        if a['evidence']=='primary':\n            l,r=a['span']\n            assert digest('\\n'.join(lines[l-1:r]))==a['sha256']\nfaults=[lambda x,k=k,v=v:x['constraints'].update({k:v}) for k,v in [['landed', 2], ['rafelLocation', 'beach'], ['days', [2, 2, 2]], ['exactShare', 0.25], ['sons', 2]]]+[\n    lambda x:x.update(fullTextRead=True),\n    lambda x:x['anchors'][0].update(span=[0,2]),\n    lambda x:x['anchors'][-1].update(evidence='primary'),\n    lambda x:x['disputes'][0]['anchors'].pop(),\n    lambda x:x['plates'][0].update(counterexample=''),\n    lambda x:x['relations'][-1].update(role='father'),\n    lambda x:x['journey'][-1].update(mode='completed'),\n    lambda x:x['tracks'][0]['anchors'].append('missing'),\n]\nn=0\nfor fault in faults:\n    x=deepcopy(d)\n    fault(x)\n    try:check(x)\n    except AssertionError:n+=1\n    else:raise AssertionError('accepted mutation')\nassert n==len(faults)\nprint('PASS',n)\n"
+}

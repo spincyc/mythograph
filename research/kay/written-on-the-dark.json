@@ -1,0 +1,643 @@
+{
+  "id": "kay/written-on-the-dark",
+  "title": "Written on the Dark · The bell heard twice",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "summary": "Two accounts of the third bells put a poet and a provost on opposite sides of a door. Compare the tavern names, the absent father and the moment Thierry begins listening to the voice behind the question.",
+  "targets": [
+    "written-on-the-dark",
+    "written-on-the-dark-timeline",
+    "written-on-the-dark-genealogy",
+    "written-on-the-dark-score",
+    "written-on-the-dark-testimony",
+    "written-on-the-dark-forks"
+  ],
+  "confidence": "Direct reading of the publisher’s Chapter I sample. Other narration and biographical parallels are secondary. Geography is schematic and the tracks preserve narrative order within selected strands.",
+  "fullTextRead": false,
+  "edition": {
+    "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+    "isbn": "9780593954034",
+    "sha256": "25f70dfea3cfb1c687ac911800616f6ffcef3b9114a77a7a2589486a951dc06c",
+    "count": 65,
+    "paperbackDate": "28 April 2026",
+    "unitRule": "Use the first .book-detail-excerpt in the publisher HTML. Remove .excerpt-copyright. Convert br and paragraph ends to LF, then read text without inserting inline spaces. Split lines, drop blanks and join whitespace runs within each line with a single space. Count the chapter heading and dividers. Hash inclusive one-based units joined with LF in UTF-8, dropping the terminal LF."
+  },
+  "sources": [
+    {
+      "id": "sample",
+      "label": "Penguin Random House Retail · Chapter I excerpt",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "evidence": "primary"
+    },
+    {
+      "id": "catalogue",
+      "label": "Publisher synopsis",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "evidence": "secondary"
+    },
+    {
+      "id": "author",
+      "label": "Ben Sigurdson, Winnipeg Free Press · 5 June 2025",
+      "url": "https://www.winnipegfreepress.com/arts-and-life/2025/06/05/fantasy-adjacent-historical-fiction-finds-fans-worldwide",
+      "evidence": "secondary"
+    },
+    {
+      "id": "review",
+      "label": "Judith Starkston, Historical Novel Society",
+      "url": "https://historicalnovelsociety.org/reviews/written-on-the-dark/",
+      "evidence": "secondary"
+    },
+    {
+      "id": "critic",
+      "label": "Publishers Weekly · Written on the Dark",
+      "url": "https://www2.publishersweekly.com/978-0-593-95398-3",
+      "evidence": "secondary"
+    },
+    {
+      "id": "parallel",
+      "label": "Same publisher excerpt · ISBN 9780593953983",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593953983",
+      "evidence": "primary",
+      "sha256": "25f70dfea3cfb1c687ac911800616f6ffcef3b9114a77a7a2589486a951dc06c"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "winter",
+      "claim": "The winter superlative is qualified by a thought. Bells mark a decision about leaving the room on a freezing night.",
+      "mode": "scene",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · units 2–5",
+      "span": [
+        2,
+        5
+      ],
+      "sha256": "cf92ebb77cb4540bf9e1f7e5320de1f028a7be1056951e11e0df2e6a4bcbdf24"
+    },
+    {
+      "id": "silvy",
+      "claim": "Silvy has lent her bed and taken the candle upstairs to Anni and Eudes. Thierry values the trust between them and their agreed limits on intimacy.",
+      "mode": "scene",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · unit 6",
+      "span": [
+        6,
+        6
+      ],
+      "sha256": "9c17e95e9af4ca462323f9155d68591ae65ca58bc7c468377d4ff00306272ef5"
+    },
+    {
+      "id": "count",
+      "claim": "Already awake when the third bells sounded, the poet recalls composing in darkness and rising to write by candle. The thought of changing over time interrupts his self-definition.",
+      "mode": "habit",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · units 7–8",
+      "span": [
+        7,
+        8
+      ],
+      "sha256": "5ee267ef2f5f11a67ebf95cabc3f7d6b47051fb9b9e08975047e721cfcc220c3"
+    },
+    {
+      "id": "voice",
+      "claim": "Thierry Villar weighs a local reputation in Orane against a hope of wider recognition. Naming people in poems wins both laughter and enemies.",
+      "mode": "reflection",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · units 9–10",
+      "span": [
+        9,
+        10
+      ],
+      "sha256": "9f9ab0538010ea6e05da89366ef34c6cd16734a53f2613d92156f801d0a0b4f4"
+    },
+    {
+      "id": "mule",
+      "claim": "Thierry recalls earlier drinking and dice at The Mule. He imagines what Eudes might say about him.",
+      "mode": "memory",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · units 11–12",
+      "span": [
+        11,
+        12
+      ],
+      "sha256": "8800dbd4edbb07e6e2499d4f8d7cd40ddd9657e4a24e755c11977861a648d8b0"
+    },
+    {
+      "id": "river",
+      "claim": "The river is frozen. Wolves are said to enter the city. No encounter with Thierry is given.",
+      "mode": "report",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · unit 13",
+      "span": [
+        13,
+        13
+      ],
+      "sha256": "b3afc9f3cf9bacec0cb57c616df607e8d8694ff5925822fae64767126db1b582"
+    },
+    {
+      "id": "arrival",
+      "claim": "His father Rochon Larraigne died after a fall. The child came to Orane with his mother. The pious stepfather belongs to his later family. A gambling debt informs the planned theft.",
+      "mode": "memory",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · units 14–15",
+      "span": [
+        14,
+        15
+      ],
+      "sha256": "be597bab7bfcf29bdbb81a37102ac151591729aa64b9d0308ca77599f2c297d3"
+    },
+    {
+      "id": "love",
+      "claim": "A past exchange with Silvy connects his love of Orane with vulnerability to loss. Her question interrupts the usual ease of his replies.",
+      "mode": "memory",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · units 17–21",
+      "span": [
+        17,
+        21
+      ],
+      "sha256": "5af20e5ada1e7eac9af0e74da21dac5def07ba8e09d0bc1d96e3996c2d2ec913"
+    },
+    {
+      "id": "country",
+      "claim": "He identifies with his adopted city and professes unfamiliarity with the countryside. He sets civic attachment beside an intended offense against a sacred place.",
+      "mode": "reflection",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · units 24–26",
+      "span": [
+        24,
+        26
+      ],
+      "sha256": "3b4bdff9fcb7601d69da2c8be1c18186162e775cc556c641c66be717e59307bb"
+    },
+    {
+      "id": "door",
+      "claim": "The speaker anticipates how Silvy might challenge his description of the evening. He leaves the room and goes downstairs.",
+      "mode": "scene",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · units 27–30",
+      "span": [
+        27,
+        30
+      ],
+      "sha256": "f92e484fa89a1cbb3290477c48ec9674b13a31253decd9f0ebb5f870d3200ef6"
+    },
+    {
+      "id": "lamb",
+      "claim": "The perspective shifts to Robbin de Vaux waiting outside The Lamb on the south bank. He hears the end of the three bells.",
+      "mode": "scene",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · units 32–35",
+      "span": [
+        32,
+        35
+      ],
+      "sha256": "723b270a58c58b5ce29420a6ff5e7eff00dc37529bef801772827a88c20a21a3"
+    },
+    {
+      "id": "body",
+      "claim": "The provost remembers being summoned to see an identified body across the river. The reader has yet to learn the name in this passage.",
+      "mode": "memory",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · units 37–40",
+      "span": [
+        37,
+        40
+      ],
+      "sha256": "29796e7798f3a19f92edf84dc2501f7c57d979759bed240cb272d7bb2ea94a50"
+    },
+    {
+      "id": "morning",
+      "claim": "De Vaux fears an outbreak of violence when news spreads. He considers civil war a possibility.",
+      "mode": "forecast",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · units 41–43",
+      "span": [
+        41,
+        43
+      ],
+      "sha256": "7853da3c95f9e5c278f33ecb7b30d17e9068c50c1251e9c2a9c2a7f8ce2a2686"
+    },
+    {
+      "id": "meeting",
+      "claim": "The account places Villar outside The Lamb. The provost addresses him by name. Villar recognizes the voice. A report about Lambert Maar reaches him through de Vaux.",
+      "mode": "scene",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · units 44–49",
+      "span": [
+        44,
+        49
+      ],
+      "sha256": "a9bb0920505e58be8a2a185922b9b33bef804e53f19016d28697980f7e26ae61"
+    },
+    {
+      "id": "strain",
+      "claim": "Villar hears tension behind a familiar voice. A summary gives de Vaux two decades of warfare and five years in his current post.",
+      "mode": "witness",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · units 51–57",
+      "span": [
+        51,
+        57
+      ],
+      "sha256": "2819b21654ba7c59ec6b41c4120d116108fcb890b264463ec42c13d050e0e067"
+    },
+    {
+      "id": "question",
+      "claim": "Villar asks about the unease he hears. A pause and a short laugh precede the provost’s acknowledgment.",
+      "mode": "scene",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · units 58–64",
+      "span": [
+        58,
+        64
+      ],
+      "sha256": "492311286be331db4f737f0f6a70292ca082f473e733a2486d3126e185c86555"
+    },
+    {
+      "id": "hope",
+      "claim": "That acknowledgment changes Villar’s estimate of his prospects. The Châtelet, Gallows Hill and his mother grieving belong to a feared future.",
+      "mode": "imagined",
+      "evidence": "primary",
+      "source": "sample",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034",
+      "locator": "Chapter I · unit 65",
+      "span": [
+        65,
+        65
+      ],
+      "sha256": "caa06586b1d035871537fd7c74309aac094967e73b4991c1d136389bcb036b82"
+    },
+    {
+      "id": "pair",
+      "claim": "The publisher distinguishes an aristocratic fellow poet from a young woman intent on healing the king.",
+      "evidence": "secondary",
+      "source": "catalogue",
+      "locator": "About · poet and young woman",
+      "url": "https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034"
+    },
+    {
+      "id": "analogy",
+      "claim": "Sigurdson identifies François Villon and a ducal killing as inspirations. Kay insists that fiction leaves space between historical persons and his characters.",
+      "evidence": "secondary",
+      "source": "author",
+      "locator": "Interview · paragraph naming Villon and Kay’s response on method",
+      "url": "https://www.winnipegfreepress.com/arts-and-life/2025/06/05/fantasy-adjacent-historical-fiction-finds-fans-worldwide"
+    },
+    {
+      "id": "murder",
+      "claim": "Starkston connects the poet with a royal murder investigation and places Ferrieres within the longer historical fantasy setting.",
+      "evidence": "secondary",
+      "source": "review",
+      "locator": "Opening three paragraphs · royal investigation and queen",
+      "url": "https://historicalnovelsociety.org/reviews/written-on-the-dark/"
+    },
+    {
+      "id": "flight",
+      "claim": "The review links Villar’s writing for the investigation with a later flight into the country.",
+      "evidence": "secondary",
+      "source": "critic",
+      "locator": "Review · second paragraph on the provost’s commission",
+      "url": "https://www2.publishersweekly.com/978-0-593-95398-3"
+    }
+  ],
+  "places": [
+    {
+      "name": "Orane",
+      "role": "adopted city",
+      "anchors": [
+        "arrival"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "The Mule",
+      "role": "earlier evening",
+      "anchors": [
+        "mule"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "Silvy’s room",
+      "role": "building unresolved",
+      "anchors": [
+        "silvy"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "stairs",
+      "role": "interior",
+      "anchors": [
+        "door"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "The Lamb",
+      "role": "south bank",
+      "anchors": [
+        "lamb"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "opposite bank",
+      "role": "report",
+      "anchors": [
+        "body"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "Châtelet",
+      "role": "fear",
+      "anchors": [
+        "hope"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "Gallows Hill",
+      "role": "fear",
+      "anchors": [
+        "hope"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "relations": [
+    {
+      "from": "Rochon Larraigne",
+      "role": "father",
+      "to": "Villar",
+      "anchors": [
+        "arrival"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "mother",
+      "role": "mother",
+      "to": "Villar",
+      "anchors": [
+        "arrival"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "Silvy",
+      "role": "friend",
+      "to": "Villar",
+      "anchors": [
+        "silvy"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "de Vaux",
+      "role": "questions",
+      "to": "Villar",
+      "anchors": [
+        "meeting"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "mother’s husband",
+      "role": "stepfather",
+      "to": "Villar",
+      "anchors": [
+        "arrival"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "journey": [
+    {
+      "from": "Silvy’s room",
+      "to": "stairs",
+      "traveler": "Villar",
+      "mode": "observed",
+      "anchors": [
+        "door"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "stairs",
+      "to": "The Lamb",
+      "traveler": "Villar",
+      "mode": "scene cut",
+      "anchors": [
+        "door",
+        "meeting"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "opposite bank",
+      "to": "The Lamb",
+      "traveler": "de Vaux",
+      "mode": "inferred",
+      "anchors": [
+        "body",
+        "lamb"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "The Lamb",
+      "to": "Châtelet",
+      "traveler": "Villar",
+      "mode": "imagined",
+      "anchors": [
+        "hope"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "Châtelet",
+      "to": "Gallows Hill",
+      "traveler": "Villar",
+      "mode": "imagined",
+      "anchors": [
+        "hope"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "tracks": [
+    {
+      "name": "Villar",
+      "anchors": [
+        "silvy",
+        "count",
+        "door",
+        "meeting",
+        "strain",
+        "question",
+        "hope"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "de Vaux",
+      "anchors": [
+        "body",
+        "lamb",
+        "meeting",
+        "question"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "childhood",
+      "anchors": [
+        "arrival"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "anticipated",
+      "anchors": [
+        "morning",
+        "hope"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "notes": [
+    {
+      "name": "Two tavern labels",
+      "reading": "The two publisher records preserve the same text. The Mule occurs in a memory of the evening. The Lamb belongs to the provost’s scene and the meeting. One can place the meeting confidently and still leave the earlier room without an address. The overlap of Eudes and the domestic details makes the question worth checking against a print witness.",
+      "anchors": [
+        "mule",
+        "silvy",
+        "door",
+        "lamb",
+        "meeting"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "What a poet hears",
+      "reading": "The earlier exchange shows Silvy asking why the city matters. Outside, Villar briefly loses the ease on which his public reputation depends. Asking the provost about the tension in his voice does something a witty answer could not have done. It gives him a reason for hope.",
+      "anchors": [
+        "love",
+        "voice",
+        "meeting",
+        "strain",
+        "question",
+        "hope"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "name": "An adopted city",
+      "reading": "His family migrated to Orane. He later imagines the countryside as foreign territory. The reviewer describes a later departure there. Mark it as a secondary extension and keep the city distinct from Paris. A shared religion or a comparison with Sarantium supplies no exact calendar link to earlier books.",
+      "anchors": [
+        "arrival",
+        "country",
+        "flight",
+        "analogy",
+        "murder"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "plates": [
+    {
+      "grammar": "score",
+      "name": "Bells and laughter",
+      "instruction": "Use parallel rows for the third bells and align the voices only at the meeting. Leave elapsed time open.",
+      "counterexample": "Three bells cannot be equated to 03:00.",
+      "anchors": [
+        "count",
+        "lamb",
+        "meeting",
+        "question"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "grammar": "testimony",
+      "name": "Two signs",
+      "instruction": "Pin each tavern name to its speaker and display the unknown room assignment between them.",
+      "counterexample": "Repeating the same publisher feed cannot settle a print variant.",
+      "anchors": [
+        "mule",
+        "silvy",
+        "door",
+        "lamb",
+        "meeting"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "grammar": "forks",
+      "name": "Destinations of fear",
+      "instruction": "Separate the provost’s public forecast from the poet’s private one. Put the reviewed flight in a third layer.",
+      "counterexample": "No prison journey has happened in the excerpt.",
+      "anchors": [
+        "morning",
+        "hope",
+        "flight"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "disputes": [
+    {
+      "anchors": [
+        "mule",
+        "lamb"
+      ],
+      "question": "Where was the room?",
+      "decision": "Keep the earlier and later labels. The scene does not establish either a change of inn between the room and the street or an editorial correction.",
+      "evidence": "disputed"
+    }
+  ],
+  "constraints": {
+    "bells": 3,
+    "hour": null,
+    "meeting": "The Lamb",
+    "roomInn": null,
+    "incarcerated": null,
+    "serviceYears": 5,
+    "warYears": 20
+  },
+  "selfCheck": "from pathlib import Path\nfrom copy import deepcopy\nfrom hashlib import sha256\nimport json,os\nif not __debug__:raise RuntimeError('Enable assertions')\nd=json.loads(Path('research/kay/written-on-the-dark.json').read_text())\ndef digest(raw):return sha256(raw.encode('utf8')).hexdigest()\ndef check(x):\n    assert x['id']=='kay/written-on-the-dark'\n    s={v['id']:v for v in x['sources']}\n    a={v['id']:v for v in x['anchors']}\n    assert len(s)==len(x['sources']) and len(a)==len(x['anchors'])\n    assert len(x['plates'])==3\n    for p in a.values():\n        assert p['source'] in s and p['url']==s[p['source']]['url'] and p['locator']\n        assert p['evidence']==s[p['source']]['evidence']\n        if p['evidence']=='primary':\n            l,r=p['span']\n            assert p['source']=='sample' and 1<l<=r<=x['edition']['count']\n            assert len(p['sha256'])==64\n        else:assert p['evidence']=='secondary' and 'span' not in p\n    assert x['fullTextRead'] is False\n    for k in ('places','relations','journey','tracks','plates','notes','disputes'):\n        for r in x[k]:\n            assert r['anchors'] and set(r['anchors'])<=set(a)\n            assert r['evidence']==('disputed' if k=='disputes' else 'inferred')\n    names={p['name'] for p in x['places']}\n    assert all({j['from'],j['to']}<=names and j['from']!=j['to'] for j in x['journey'])\n    assert all(p['counterexample'] for p in x['plates'])\n    assert len(set(x['disputes'][0]['anchors']))==2\n    c=x['constraints']\n    assert c['bells']==3 and c['hour'] is None\n    assert c['meeting']=='The Lamb' and c['roomInn'] is None\n    assert c['incarcerated'] is None and c['serviceYears']==5 and c['warYears']==20\n    assert a['mule']['span']==[11,12] and a['lamb']['span']==[32,35]\n    assert [r['mode'] for r in x['journey']]==['observed','scene cut','inferred','imagined','imagined']\n    assert x['relations'][-1]['role']=='stepfather'\n    assert digest(json.dumps({k:v for k,v in x.items() if k!='selfCheck'},sort_keys=True))=='01f0ad633acfeccc965d05e5ab4f48403804694f119e4503f5087b8998708254'\ncheck(d)\nif os.getenv('MYTHOGRAPH_KAY_DIR'):\n    raw=(Path(os.environ['MYTHOGRAPH_KAY_DIR'])/(d['edition']['isbn']+'.txt')).read_text(encoding='utf8')\n    lines=raw.splitlines()\n    assert len(lines)==d['edition']['count'] and digest('\\n'.join(lines))==d['edition']['sha256']\n    for a in d['anchors']:\n        if a['evidence']=='primary':\n            l,r=a['span']\n            assert digest('\\n'.join(lines[l-1:r]))==a['sha256']\nfaults=[lambda x,k=k,v=v:x['constraints'].update({k:v}) for k,v in [['bells', 2], ['hour', 3], ['meeting', 'The Mule'], ['roomInn', 'The Lamb'], ['incarcerated', True]]]+[\n    lambda x:x.update(fullTextRead=True),\n    lambda x:x['anchors'][0].update(span=[0,2]),\n    lambda x:x['anchors'][-1].update(evidence='primary'),\n    lambda x:x['disputes'][0]['anchors'].pop(),\n    lambda x:x['plates'][0].update(counterexample=''),\n    lambda x:x['relations'][-1].update(role='father'),\n    lambda x:x['journey'][-1].update(mode='completed'),\n    lambda x:x['tracks'][0]['anchors'].append('missing'),\n]\nn=0\nfor fault in faults:\n    x=deepcopy(d)\n    fault(x)\n    try:check(x)\n    except AssertionError:n+=1\n    else:raise AssertionError('accepted mutation')\nassert n==len(faults)\nprint('PASS',n)\n"
+}
