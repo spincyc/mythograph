@@ -3,7 +3,7 @@
   "archetype": "itinerary",
   "preferDark": false,
   "kicker": "MYTHOGRAPH · MAREY SPACE-TIME ITINERARY · PLATE I",
-  "subtitle": "Homer (Books I–XVI) · Calibrated Local Clocks, Confirmed Dwells, Offshore Sightings & Declined Invitations",
+  "subtitle": "Homer (Books I–XVI) · Calibrated Local Clocks, Confirmed Dwells, Offshore Sightings & Invitations",
   "edition": "Samuel Butler (Gutenberg 1727) · Perseus Odyssey",
   "note": "Marey space-time itinerary separating Homer's distinct temporal regimes across four aligned panels divided by explicit scale breaks: retrospective Apologoi months on Aeaea and Thrinacia, Ogygia's four-day raft construction clock, the sighting of Scheria on day eighteen and Odysseus's later account of twenty days at sea, and the Telemachy-to-Ithaca convergence. Ordinal stop spacing suppresses fabricated sailing speeds, and offshore sightings or unaccepted invitations never inflate confirmed dwell totals.",
   "sources": [
@@ -14,7 +14,14 @@
     "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap10",
     "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap12",
     "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap13",
-    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0136"
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0136",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap07",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap08",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap09",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap11",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap02",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap15",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap16"
   ],
   "stops": [
     { "name": "Ithaca (Palace & Eumaeus)", "at": [124, 212], "major": true, "note": "Homeward terminus where Odysseus (Day 35) and Telemachus (Day 37) finally converge." },
@@ -22,7 +29,7 @@
     { "name": "Sparta (Menelaus's Hall)", "at": [124, 380], "major": true, "note": "Menelaus reports Proteus's news of Ogygia and invites Telemachus to stay ten or twelve days (Book IV, Butler). Telemachus declines." },
     { "name": "Aeaea (Circe's Isle)", "at": [124, 464], "note": "One full year confirmed retrospective dwell before the Nekyia (Book X)." },
     { "name": "Thrinacia (Sun's Isle)", "at": [124, 548], "note": "One full month pinned by contrary south and east winds (Book XII)." },
-    { "name": "Ogygia (Calypso's Isle)", "at": [124, 632], "major": true, "note": "Seven-year captivity reported; four local raft-building days and fifth-day departure (Book V)." },
+    { "name": "Ogygia (Calypso's Isle)", "at": [124, 632], "major": true, "note": "Odysseus reports seven years with Calypso in Book VII. The four days of raft construction and fifth-day launch appear in Book V." },
     { "name": "Scheria (Phaeacian Coast)", "at": [124, 716], "major": true, "note": "Mountains sighted offshore on Day 18; twenty sea-days recalled to Nausicaa; two-day royal stay." }
   ],
   "spec": {
@@ -49,7 +56,7 @@
       { "id": "sparta", "name": "Sparta", "row": 3, "sublabel": "Menelaus's Hall", "note": "The feast marks a confirmed stay (Days 5–6). Telemachus declines another ten or twelve days (Book IV, Butler)." },
       { "id": "aeaea", "name": "Aeaea", "row": 4, "sublabel": "Circe's Isle", "note": "Retrospective Apologoi stay of one full year recounted at Scheria (Book X)." },
       { "id": "thrinacia", "name": "Thrinacia", "row": 5, "sublabel": "Cattle of the Sun", "note": "One full month detained by contrary winds before the crew slaughters Helios's cattle (Book XII)." },
-      { "id": "ogygia", "name": "Ogygia", "row": 6, "sublabel": "Calypso's Isle", "note": "Seven-year reported detention, four-day raft construction dwell, and fifth-day launch (Book V)." },
+      { "id": "ogygia", "name": "Ogygia", "row": 6, "sublabel": "Calypso's Isle", "note": "Odysseus reports seven years with Calypso in Book VII. The four days of raft construction and fifth-day launch appear in Book V." },
       { "id": "scheria", "name": "Scheria", "row": 7, "sublabel": "Phaeacian Coast", "note": "Day 18 mountain sighting, Book VI 20-day sea report, and two-day Phaeacian hospitality." }
     ],
     "travelers": [
@@ -115,9 +122,9 @@
         "kind": "report",
         "label": "7 yr reported",
         "locator": "Books VII & XII · nine days adrift, then seven-year detention",
-        "note": "Reported retrospectively to Queen Arete rather than logged day-by-day on the same clock.",
+        "note": "Odysseus tells Arete in Book VII that he spent seven years with Calypso. He describes drifting nine days and reaching Ogygia on the tenth at the end of Book XII.",
         "evidence": "primary",
-        "refs": [5, 7]
+        "refs": [8, 5, 7]
       },
       {
         "id": "ogygia-build",
@@ -211,9 +218,9 @@
         "kind": "dwell",
         "label": "2 d · Alcinous",
         "locator": "Books VI–XIII · Phaeacian games, Apologoi and gifts",
-        "note": "Confirmed two-day royal stay culminating in the Apologoi recitation and night embarkation.",
+        "note": "The chart counts the interval from the meeting with Nausicaa through the games, the recital and the preparations for departure. The ship sails after sunset.",
         "evidence": "primary",
-        "refs": [1, 6]
+        "refs": [1, 8, 9, 10, 11, 5, 6]
       },
       {
         "id": "alcinous-invite",
@@ -226,13 +233,12 @@
         "clock": "day at sea",
         "unit": "day",
         "position": 22,
-        "end": 25,
         "kind": "requested-dwell",
-        "label": "Req. stay (declined)",
-        "locator": "Book VII & Book XI · Alcinous offers house and extended stay",
-        "note": "Requested stay excluded from confirmed dwell totals: Odysseus insists on returning to Ithaca.",
+        "label": "Offer of a home",
+        "locator": "Book VII · a home on Scheria, Book XI · stay until tomorrow, Book XIII · sailing",
+        "note": "Alcinous offers a house and land if Odysseus marries Nausicaa. Odysseus hopes to reach home. During the recital Alcinous asks him to wait until the next day for gifts. A year is Odysseus’s hypothetical example.",
         "evidence": "primary",
-        "refs": [6, 7]
+        "refs": [8, 11, 6, 7]
       },
       {
         "id": "tel-depart",
@@ -247,12 +253,12 @@
         "position": 2,
         "kind": "departure",
         "label": "Day 2 · Night sail",
-        "locator": "Book II · assembly and night embarkation with Mentor-Athena",
-        "note": "Telemachus slips out of Ithaca after the assembly to seek news of his father.",
+        "locator": "Book II · night embarkation, Book III · arrival at Pylos",
+        "note": "After the assembly, Telemachus sails by night with Athena in Mentor’s form. Book III opens with the landing at Pylos.",
         "evidence": "primary",
         "breakBefore": true,
         "breakLabel": "ITHACA CLOCK",
-        "refs": [2]
+        "refs": [12, 2]
       },
       {
         "id": "tel-pylos",
@@ -342,9 +348,9 @@
         "kind": "arrival",
         "label": "Day 37 · Reunion",
         "locator": "Books XV–XVI · evades Asteris ambush and meets Odysseus at Eumaeus's farm",
-        "note": "Converges on Ithaca two days after Odysseus's landfall to launch the palace reckoning.",
+        "note": "Telemachus lands on Ithaca at the end of Book XV. He meets his father at Eumaeus’s farm in Book XVI. The two-day gap from Odysseus’s landing is reconstructed.",
         "evidence": "primary",
-        "refs": [7]
+        "refs": [13, 14, 7]
       }
     ]
   },
@@ -396,13 +402,13 @@
       {
         "id": "confirmed-dwells-only",
         "label": "Confirmed Dwells Only",
-        "note": "Isolates the six verified stays (Aeaea, Thrinacia, Ogygia build, Scheria court, Pylos, Sparta) while excluding offshore sightings and declined invitations.",
+        "note": "Isolates the six verified stays (Aeaea, Thrinacia, Ogygia build, Scheria court, Pylos, Sparta) while excluding offshore sightings and invitations.",
         "mode": "dwells"
       },
       {
         "id": "verified-landfalls",
         "label": "Verified Stops & Landfalls",
-        "note": "Dims the day 18 offshore sighting, the later report of twenty days at sea and the declined invitations.",
+        "note": "Dims the day 18 offshore sighting, the later report of twenty days at sea and the invitations.",
         "mode": "verified-only"
       },
       {

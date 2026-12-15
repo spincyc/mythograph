@@ -9,13 +9,17 @@
     "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm",
     "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0136",
     "https://en.wikipedia.org/wiki/Odyssey",
-    "https://www.britannica.com/topic/Odyssey-epic-by-Homer"
+    "https://www.britannica.com/topic/Odyssey-epic-by-Homer",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap16",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap19",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap23",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap24"
   ],
   "stops": [
     { "name": "Bk XVI · Change of Appearance", "at": [210, 196], "major": true, "note": "Book XVI (Eumaeus's hut): After Eumaeus leaves, Athena alters the stranger's appearance; Telemachus doubts this can be his father." },
     { "name": "Bk XVI · Divine Assistance", "at": [306, 196], "note": "Book XVI: Odysseus explains Athena's transformation rather than offering a bodily token." },
     { "name": "Bk XVI · Shared Tears", "at": [402, 196], "note": "Book XVI: Father and son embrace and weep aloud." },
-    { "name": "Bk XIX · Foot Washing", "at": [512, 196], "major": true, "note": "Book XIX (Hearth): Eurycleia washes the beggar's feet following the hunt narrative." },
+    { "name": "Bk XIX · Foot Washing", "at": [512, 196], "major": true, "note": "Book XIX · Eurycleia begins washing the stranger’s leg. Her discovery prompts the account of the hunt." },
     { "name": "Bk XIX · Scar Felt", "at": [608, 196], "major": true, "note": "Book XIX: Unplanned tactile recognition — Eurycleia touches the Parnassus boar-hunt scar." },
     { "name": "Bk XIX · Foot Drops", "at": [704, 196], "note": "Book XIX: Eurycleia drops his foot into the bronze basin, overturning the water; Odysseus silences her." },
     { "name": "Bk XXIII · Order to Move Bed", "at": [814, 196], "major": true, "note": "Book XXIII (Hall): Penelope sets an active counter-test, ordering Eurycleia to move the bedstead outside." },
@@ -23,7 +27,7 @@
     { "name": "Bk XXIII · Acknowledgement", "at": [1006, 196], "note": "Book XXIII: Penelope yields her overt defence and embraces Odysseus (no timestamp given for earlier private suspicion)." },
     { "name": "Bk XXIV · Request for Proof", "at": [1116, 196], "major": true, "note": "Book XXIV (Orchard): Laertes explicitly asks the stranger for a clear, convincing sign." },
     { "name": "Bk XXIV · Scar & Orchard Trees", "at": [1212, 196], "major": true, "note": "Book XXIV · Odysseus displays his boar scar. He then recalls 13 pear, 10 apple and 40 fig trees given, 50 rows of vines promised." },
-    { "name": "Bk XXIV · Strength Gives Way", "at": [1308, 196], "note": "Book XXIV: Laertes's knees and heart give way as he recognises both signs and clasps his son." }
+    { "name": "Bk XXIV · Strength Gives Way", "at": [1308, 196], "note": "Book XXIV · Laertes embraces his son. Odysseus supports him as his strength gives way." }
   ],
   "spec": {
     "title": "The Odyssey — Four Ways to Recognise a Returning Man",
@@ -154,7 +158,7 @@
         "location": "Book XIX · Footbath & Hunt",
         "accentColor": "#9c3224",
         "badges": ["Book XIX", "Evidence", "Motif: Scar"],
-        "note": "Following the Parnassus boar-hunt narrative, Eurycleia's hands know the white-tusk scar by touch before Odysseus consents to disclosure."
+        "note": "Eurycleia feels the scar as she begins washing the stranger. The narrator turns back to the boar hunt before describing her reaction at the hearth."
       },
       {
         "id": "spill", "index": 6, "roman": "VI", "group": "eurycleia",
@@ -213,11 +217,11 @@
       {
         "id": "knees", "index": 12, "roman": "XII", "group": "laertes",
         "numeral": "XXIV · RESPONSE",
-        "title": ["Strength", "Gives Way"], "sublabel": "Laertes faints in joy",
+        "title": ["Strength", "Gives Way"], "sublabel": "Laertes needs support",
         "location": "Book XXIV · Orchard Garden",
         "accentColor": "#3e7d5f",
         "badges": ["Book XXIV", "Response", "Overt Act"],
-        "note": "Laertes's knees and heart fail him on hearing the exact trees; Odysseus catches his fainting father in his arms."
+        "note": "Laertes recognizes the proofs and embraces Odysseus, who keeps his father from fainting."
       }
     ],
     "rows": [
@@ -281,7 +285,7 @@
         { "glyph": "heart", "label": "Acceptance", "variant": "Arms & tears", "note": "Penelope owns the secret tokens and embraces him." },
         { "glyph": "trumpet", "label": "Spoken Demand", "variant": "'Give a sign'", "note": "Laertes insists on a manifest proof before believing." },
         { "glyph": "blood", "label": "Scar & Trees", "variant": "13 pear, 10 apple", "note": "Bodily scar paired with exact boyhood orchard count." },
-        { "glyph": "heart", "label": "Fainting Joy", "variant": "Caught by son", "note": "Laertes's strength gives way in his son's arms." }
+        { "glyph": "heart", "label": "Strength fails", "variant": "Caught by son", "note": "Laertes's strength gives way in his son's arms." }
       ],
       "initiative": [
         { "value": 0.16, "label": "Odysseus/Athena", "sublabel": "Witness passive", "color": "#286482", "note": "Athena and Odysseus initiate disclosure; Telemachus sets no test." },
@@ -301,7 +305,7 @@
         { "text": ["Athena shifts form;", "Telemachus doubts"], "note": "Book XVI: Change of appearance after Eumaeus leaves." },
         { "text": ["Explains Athena's", "divine hand"], "note": "Book XVI: Odysseus accounts for the change without a physical token." },
         { "text": ["Father & son weep", "together in hut"], "note": "Book XVI: Shared tears conclude the first reunion." },
-        { "text": ["Nurse washes the", "stranger's leg"], "note": "Book XIX: Footbath follows the Parnassus hunt narrative." },
+        { "text": ["Nurse washes the", "stranger's leg"], "note": "Book XIX · The foot washing frames the story of the Parnassus hunt." },
         { "text": ["Hand feels boar", "scar unasked"], "note": "Book XIX: Unplanned tactile recognition of the scar." },
         { "text": ["Foot drops; bronze", "basin spills"], "note": "Book XIX: Basin overturns as Eurycleia lets go." },
         { "text": ["Orders nurse to", "move bridal bed"], "note": "Book XXIII: Penelope sets an explicit structural trap." },
@@ -309,7 +313,7 @@
         { "text": ["Penelope embraces", "returning king"], "note": "Book XXIII: Overt acknowledgement (no timestamp for earlier suspicion)." },
         { "text": ["Laertes asks for", "convincing sign"], "note": "Book XXIV: Father explicitly requests proof in the garden." },
         { "text": ["Shows scar & names", "gifted trees"], "note": "Book XXIV · Odysseus shows his scar and recalls the trees given and vines promised." },
-        { "text": ["Laertes's knees &", "heart give way"], "note": "Book XXIV: Recognises both signs and collapses into Odysseus's arms." }
+        { "text": ["Laertes loses", "his strength"], "note": "Book XXIV · Laertes embraces Odysseus, who supports him." }
       ],
       "role": [
         { "text": ["Encounter", "Doubt voiced"], "tag": { "group": "E", "code": "XVI · Step 1" }, "note": "Opening encounter in Eumaeus's hut." },
@@ -345,9 +349,9 @@
           "note": "Peaks on the three material sign columns — Scar Felt (XIX), Olive Bed (XXIII), and Scar & Trees (XXIV) where both motifs converge."
         },
         {
-          "id": "somatic-uptake", "label": "Overt Bodily Shock", "sublabel": "Tears, drop, knees", "color": "#b57d18",
+          "id": "somatic-uptake", "label": "Overt Bodily Shock", "sublabel": "Tears, drop, embrace", "color": "#b57d18",
           "weights": [1.0, 1.2, 3.2, 0.8, 2.4, 3.4, 1.2, 2.2, 3.3, 1.4, 2.4, 3.6],
-          "note": "Every witness ends in a distinct bodily sign of recognition: shared tears (XVI), dropped foot & basin (XIX), tearful embrace (XXIII), and knees giving way (XXIV)."
+          "note": "Every witness ends in a distinct bodily sign of recognition: shared tears (XVI), dropped foot & basin (XIX), tearful embrace (XXIII), and loss of strength (XXIV)."
         }
       ],
       "clasps": [
@@ -401,7 +405,7 @@
             { "col": 2, "tag": "Shared tears", "note": "Book XVI: Telemachus clasps his father and weeps." },
             { "col": 5, "tag": "Foot drops", "note": "Book XIX: Eurycleia lets go; the bronze cauldron overturns." },
             { "col": 8, "tag": "Embrace", "note": "Book XXIII: Penelope yields and throws her arms around him." },
-            { "col": 11, "tag": "Knees yield", "note": "Book XXIV: Laertes's knees and heart fail in joy." }
+            { "col": 11, "tag": "Strength fails", "note": "Book XXIV · Laertes needs his son’s support." }
           ]
         }
       ]
@@ -476,7 +480,7 @@
         { "value": 8, "id": "accept", "label": "XXIII · Acknowledgement", "detail": "Penelope · Response · Overt embrace (no prior timestamp)" },
         { "value": 9, "id": "father", "label": "XXIV · Request for Proof", "detail": "Laertes · Encounter · Father explicitly asks for a sign" },
         { "value": 10, "id": "orchard", "label": "XXIV · Scar and Trees", "detail": "Laertes · Evidence · Scar shown + boyhood orchard counted" },
-        { "value": 11, "id": "knees", "label": "XXIV · Strength Gives Way", "detail": "Laertes · Response · Knees fail on recognising both signs" }
+        { "value": 11, "id": "knees", "label": "XXIV · Strength Gives Way", "detail": "Laertes · Response · Strength fails on recognising both signs" }
       ]
     },
     "lenses": [
