@@ -1,0 +1,3377 @@
+{
+  "title": "Time in transit · Feedback, deep time, delay, voyages and missing days",
+  "targets": [
+    "dark-timeline",
+    "outer-wilds",
+    "covenant-timeline",
+    "pirate-freedom-timeline",
+    "hyperion-timeline",
+    "borges",
+    "stormlight",
+    "engDRA",
+    "paradise-lost",
+    "wheel-of-time-timeline",
+    "eddas",
+    "dying-earth-timeline",
+    "culture",
+    "three-body-timeline",
+    "coldfire-timeline",
+    "firefall-timeline",
+    "expanse-timeline",
+    "sun-eater-timeline",
+    "aeneid",
+    "odyssey-timeline",
+    "bas-lag-timeline",
+    "tempest",
+    "blood-meridian-timeline",
+    "aegypt-timeline",
+    "suttree-timeline",
+    "moby-dick-timeline",
+    "obra-dinn",
+    "divine-comedy-timeline",
+    "journey-to-the-west-timeline",
+    "mason-dixon-timeline",
+    "ulysses-timeline",
+    "mrs-dalloway-timeline",
+    "inherent-vice-timeline",
+    "vineland-timeline",
+    "anathem",
+    "name-of-the-rose"
+  ],
+  "summary": "Five walks separate the age of a message, the time a passenger experiences, the duration of a crossing and the calendar that names the destination. A backward journey and a self-causing record require different tests.",
+  "confidence": "Addresses checked against local records. Evidence class follows each cited witness. Alignments and controls are editorial interpretations.",
+  "scope": "Keep quantities on their stated clocks. Compare transitions only after specifying the subject being timed, the measuring witness, the endpoints and whether the value was anticipated or observed. No invented common epoch is required.",
+  "baseline": "2b37264714503e9594810ba2f6384fc356373f25",
+  "registry": "research/unification-deep/cross-sheet-graph.json",
+  "conventions": {
+    "citationIndex": "Zero-based refs into this file. Primary covers what an edition, excerpt, embedded document, screen transcript or artefact reports. Check each source’s access and language. Secondary marks a guide or critical account. Disputed leaves alternatives open. Atlas links, facet assignments, grouping and controls are inferred.",
+    "anchors": "Paths are repository relative. Resolve RFC 6901 pointers only after checking localId against the addressed record’s id. If positions drift, resolve by that ID within the same table. A line number is a one-based hint for the Bible. Verify book, chapter and verse against the prefix instead of trusting the line alone.",
+    "links": "Keys use the cross-sheet graph. URL fragments are proposed routes. Preserve each endpoint ID in history outside the fragment. Distinct passages can share one focus key. A context link is an entrance to a related card. The separate locator and provenance pointer identify the actual passage used in the comparison.",
+    "witnesses": "Observations belong to their sources. Exceptions are explicit. A transcript attests words without certifying the shot. A cast list gives a state without dating the transfer. A story within a story retains its speaker. No inference licenses entity merging or shared calendar conversion."
+  },
+  "navigation": {
+    "order": "Traverse order in either direction. Save the caller’s view, assumptions and selected row. Restore on back. Read edges in the specified direction when reporting the comparative inference.",
+    "filter": "Keep a link only if both rows remain eligible. A hidden middle row breaks the path. Never connect its neighbours automatically. Resolve duplicate event keys by endpoint ID and passage, preserving each witness.",
+    "test": "With disputed or secondary rows hidden, preserve the initial ordering of remaining endpoints and show any gap. A return trip restores exact endpoint ID, including when two rows share a live event."
+  },
+  "sources": [
+    "https://www.netflix.com/title/80100172",
+    "https://8flix.com/assets/transcripts/d/tt5753856/Dark-GERMAN-episode-script-transcript-season-2-03-Ghosts.pdf#page=23",
+    "https://dark.netflix.io/version/1653376168543/js/2.js",
+    "https://hushbugger.github.io/outerwilds/text/",
+    "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=8",
+    "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=9",
+    "https://us.macmillan.com/books/9780765318794/piratefreedom/",
+    "https://www.everand.com/book/769299578/The-Fall-of-Hyperion",
+    "https://mercaba.org/SANLUIS/ALiteratura/Literatura%20contempor%C3%A1nea/Borges/Jorge%20Luis%20Borges%20-%20Ficciones%201956.pdf",
+    "https://www.brandonsanderson.com/blogs/blog/the-way-of-kings-prelude",
+    "https://ebible.org/engDRA/GEN02.htm#V2",
+    "https://www.gutenberg.org/cache/epub/26/pg26.txt",
+    "https://ebible.org/engDRA/ECC01.htm#V9",
+    "https://us.macmillan.com/books/9781250862051/theeyeoftheworld/",
+    "https://us.macmillan.com/books/9780312854287/lordofchaos/",
+    "https://www.gutenberg.org/cache/epub/14726/pg14726.txt",
+    "https://www.gutenberg.org/files/14726/14726-h/14726-h.htm",
+    "https://us.macmillan.com/books/9781466821965/cugeltheskybreakspatterlight/",
+    "https://bingebooks.com/book/the-hydrogen-sonata",
+    "https://www.shubang.net/book/165_4355.html",
+    "https://www.everand.com/book/770624513/Nightborn-Coldfire-Rising",
+    "https://www.everand.com/book/769540419/Hyperion",
+    "https://www.shubang.net/book/165_4354.html",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=24",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=133",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=80",
+    "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-453-31942-4.pdf",
+    "https://astrapublishinghouse.com/howling-dark-read-now/",
+    "https://www.baen.com/Chapters/A9781982193324/A9781982193324___5.htm",
+    "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap10",
+    "https://www.everand.com/book/769299797/The-Scar",
+    "https://ebible.org/engDRA/ACT27.htm#V27",
+    "https://ebible.org/engDRA/ACT27.htm#V39",
+    "https://ebible.org/engDRA/ACT27.htm#V44",
+    "https://ebible.org/engDRA/ACT28.htm#V1",
+    "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/",
+    "https://us.macmillan.com/books/9781466821965/cugeltheskybreakspatterlight/",
+    "https://www.everand.com/book/769250292/Blood-Meridian-Or-the-Evening-Redness-in-the-West",
+    "https://www.everand.com/book/587272993/D%C3%A6monomania",
+    "https://www.everand.com/book/769512366/Suttree",
+    "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2H_EPIL",
+    "https://obradinn.com/",
+    "https://ebible.org/engDRA/JOS10.htm#V13",
+    "https://ebible.org/engDRA/ISA38.htm#V8",
+    "https://www.gutenberg.org/files/1001/1001-h/1001-h.htm#CantoI.XXXIV",
+    "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC031%E5%9B%9E",
+    "https://www.everand.com/book/769153173/Mason-Dixon",
+    "https://www.legislation.gov.uk/apgb/Geo2/24/23/section/1.",
+    "https://shipwrecklibrary.com/wp-content/uploads/levy_mason_and_dixon.pdf#page=69",
+    "https://www.academia.edu/74546706/Childhood_as_a_Metaphor_Motif_and_Narrative_Device_in_Mason_and_Dixon",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap10",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_193",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_194",
+    "https://prhcomics.com/book/?isbn=9780143117568",
+    "https://www.everand.com/book/769196257/Vineland-The-inspiration-for-One-Battle-After-Another",
+    "https://www.perlego.com/book/3523335/anathem-pdf",
+    "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf"
+  ],
+  "citations": [
+    {
+      "url": "https://www.netflix.com/title/80100172",
+      "type": "primary",
+      "label": "Dark, Netflix series, German audio, S2E3, Tannhaus and Claudia"
+    },
+    {
+      "url": "https://8flix.com/assets/transcripts/d/tt5753856/Dark-GERMAN-episode-script-transcript-season-2-03-Ghosts.pdf#page=23",
+      "type": "secondary",
+      "label": "German transcript of S2E3, cues 253–274, independent transcription"
+    },
+    {
+      "url": "https://dark.netflix.io/version/1653376168543/js/2.js",
+      "type": "secondary",
+      "label": "Dark · S2E6, attic encounter, Netflix guide O08E1"
+    },
+    {
+      "url": "https://hushbugger.github.io/outerwilds/text/",
+      "type": "primary",
+      "label": "Outer Wilds · English game strings as transcribed by Hushbugger, unofficial textual witness"
+    },
+    {
+      "url": "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=8",
+      "type": "primary",
+      "label": "Stephen R. Donaldson, Fatal Revenant, What Has Gone Before, final manuscript PDF p. 8"
+    },
+    {
+      "url": "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=9",
+      "type": "primary",
+      "label": "Stephen R. Donaldson, Fatal Revenant, What Has Gone Before, final manuscript PDF p. 9"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9780765318794/piratefreedom/",
+      "type": "primary",
+      "label": "Gene Wolfe, Pirate Freedom, Tor Books, publisher’s excerpt, ch. 1"
+    },
+    {
+      "url": "https://www.everand.com/book/769299578/The-Fall-of-Hyperion",
+      "type": "primary",
+      "label": "Dan Simmons, The Fall of Hyperion, opening scenes, Everand excerpt"
+    },
+    {
+      "url": "https://mercaba.org/SANLUIS/ALiteratura/Literatura%20contempor%C3%A1nea/Borges/Jorge%20Luis%20Borges%20-%20Ficciones%201956.pdf",
+      "type": "primary",
+      "label": "Jorge Luis Borges, Ficciones, Emecé collection with expanded Artificios, contents and Spanish text"
+    },
+    {
+      "url": "https://www.brandonsanderson.com/blogs/blog/the-way-of-kings-prelude",
+      "type": "primary",
+      "label": "Brandon Sanderson, The Way of Kings, Prelude"
+    },
+    {
+      "url": "https://ebible.org/engDRA/GEN02.htm#V2",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition · Genesis 2:2"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/26/pg26.txt",
+      "type": "primary",
+      "label": "Milton, Paradise Lost, twelve-book text, Gutenberg 26"
+    },
+    {
+      "url": "https://ebible.org/engDRA/ECC01.htm#V9",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition · Ecclesiastes 1:9"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781250862051/theeyeoftheworld/",
+      "type": "primary",
+      "label": "Robert Jordan, The Eye of the World, ch. 1, An Empty Road, Tor excerpt."
+    },
+    {
+      "url": "https://us.macmillan.com/books/9780312854287/lordofchaos/",
+      "type": "primary",
+      "label": "Lord of Chaos, ch. 1, Rand with the Andorans"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/14726/pg14726.txt",
+      "type": "primary",
+      "label": "Poetic Edda, trans. Benjamin Thorpe, Norrœna edition, 1906, Gutenberg 14726"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/14726/14726-h/14726-h.htm",
+      "type": "primary",
+      "label": "Prose Edda selections, trans. I. A. Blackwell, same volume, §§1–72"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781466821965/cugeltheskybreakspatterlight/",
+      "type": "primary",
+      "label": "Cugel, The Skybreak Spatterlight, ch. I, sea at the opening and pond in the afternoon"
+    },
+    {
+      "url": "https://bingebooks.com/book/the-hydrogen-sonata",
+      "type": "primary",
+      "label": "Banks, The Hydrogen Sonata, opening exchange at Ablate"
+    },
+    {
+      "url": "https://www.shubang.net/book/165_4355.html",
+      "type": "primary",
+      "label": "Death’s End, VI, Our Star, after the accident, English reading text, unofficial transcription"
+    },
+    {
+      "url": "https://www.everand.com/book/770624513/Nightborn-Coldfire-Rising",
+      "type": "primary",
+      "label": "Nightborn, Year 1, awakening and observation chamber"
+    },
+    {
+      "url": "https://www.everand.com/book/769540419/Hyperion",
+      "type": "primary",
+      "label": "Dan Simmons, Hyperion, Prologue and opening chapter, Everand excerpt"
+    },
+    {
+      "url": "https://www.shubang.net/book/165_4354.html",
+      "type": "primary",
+      "label": "Death’s End, VI, Our Star, Galaxy 409, English reading text, unofficial transcription"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=24",
+      "type": "primary",
+      "label": "Peter Watts, Blindsight, Feedbooks PDF, p. 24, Nebraska Library Commission copy"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=133",
+      "type": "primary",
+      "label": "Peter Watts, Blindsight, Feedbooks PDF, p. 133, Nebraska Library Commission copy"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=80",
+      "type": "primary",
+      "label": "Peter Watts, Blindsight, Feedbooks PDF, p. 80, Nebraska Library Commission copy"
+    },
+    {
+      "url": "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-453-31942-4.pdf",
+      "type": "primary",
+      "label": "James S. A. Corey, Persepolis erhebt sich, Heyne, ISBN 978-3-453-31942-4. Publisher’s German sample, chapter 1, printed pp. 20–25."
+    },
+    {
+      "url": "https://astrapublishinghouse.com/howling-dark-read-now/",
+      "type": "primary",
+      "label": "Christopher Ruocchio, Howling Dark, chapter 1, The Red Company, Astra excerpt"
+    },
+    {
+      "url": "https://www.baen.com/Chapters/A9781982193324/A9781982193324___5.htm",
+      "type": "primary",
+      "label": "Christopher Ruocchio, Disquiet Gods, Baen eARC, chapter 1"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "type": "primary",
+      "label": "Virgil, Aeneid, translated by John Dryden, Project Gutenberg 228, books 1–12"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap10",
+      "type": "primary",
+      "label": "The Odyssey · Book X, Butler, approach to Ithaca and return to Aeolus"
+    },
+    {
+      "url": "https://www.everand.com/book/769299797/The-Scar",
+      "type": "primary",
+      "label": "The Scar, ch. 1, sailing from Qé Banssa"
+    },
+    {
+      "url": "https://ebible.org/engDRA/ACT27.htm#V27",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition · Acts 27:27"
+    },
+    {
+      "url": "https://ebible.org/engDRA/ACT27.htm#V39",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition · Acts 27:39"
+    },
+    {
+      "url": "https://ebible.org/engDRA/ACT27.htm#V44",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition · Acts 27:44"
+    },
+    {
+      "url": "https://ebible.org/engDRA/ACT28.htm#V1",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition · Acts 28:1"
+    },
+    {
+      "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/",
+      "type": "primary",
+      "label": "William Shakespeare, The Tempest, Folger Shakespeare Library online edition, acts 1–5 and Epilogue"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781466821965/cugeltheskybreakspatterlight/",
+      "type": "primary",
+      "label": "Cugel, The Skybreak Spatterlight, ch. I, first paragraph"
+    },
+    {
+      "url": "https://www.everand.com/book/769250292/Blood-Meridian-Or-the-Evening-Redness-in-the-West",
+      "type": "primary",
+      "label": "Cormac McCarthy, Blood Meridian, Vintage edition, ch. I, licensed preview after introduction"
+    },
+    {
+      "url": "https://www.everand.com/book/587272993/D%C3%A6monomania",
+      "type": "primary",
+      "label": "John Crowley, Dæmonomania, ISBN 9781468303971, opening, Everand excerpt"
+    },
+    {
+      "url": "https://www.everand.com/book/769512366/Suttree",
+      "type": "primary",
+      "label": "Cormac McCarthy, Suttree, opening river sequence and visit from the uncle, licensed preview"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2H_EPIL",
+      "type": "primary",
+      "label": "Herman Melville, Moby-Dick, Project Gutenberg 2701, Epilogue"
+    },
+    {
+      "url": "https://obradinn.com/",
+      "type": "primary",
+      "label": "3909 · departure notice and dispatch to Falmouth"
+    },
+    {
+      "url": "https://ebible.org/engDRA/JOS10.htm#V13",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition · Josue 10:13"
+    },
+    {
+      "url": "https://ebible.org/engDRA/ISA38.htm#V8",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition · Isaias 38:8"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1001/1001-h/1001-h.htm#CantoI.XXXIV",
+      "type": "primary",
+      "label": "Dante, Commedia, H. W. Longfellow translation, Project Gutenberg, Inferno XXXIV"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC031%E5%9B%9E",
+      "type": "primary",
+      "label": "西遊記, Chinese Wikisource text, chapter 31"
+    },
+    {
+      "url": "https://www.everand.com/book/769153173/Mason-Dixon",
+      "type": "primary",
+      "label": "Thomas Pynchon, Mason & Dixon, Part I ch. 1, opening, licensed preview"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/apgb/Geo2/24/23/section/1.",
+      "type": "primary",
+      "label": "Calendar (New Style) Act 1750, 24 Geo. II c. 23 §1"
+    },
+    {
+      "url": "https://shipwrecklibrary.com/wp-content/uploads/levy_mason_and_dixon.pdf#page=69",
+      "type": "secondary",
+      "label": "Toby Levy, Mason & Dixon notes, PDF pp. 69–70, ch. 56"
+    },
+    {
+      "url": "https://www.academia.edu/74546706/Childhood_as_a_Metaphor_Motif_and_Narrative_Device_in_Mason_and_Dixon",
+      "type": "secondary",
+      "label": "Childhood as a Metaphor, discussion and quotation of ch. 56"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap10",
+      "type": "primary",
+      "label": "James Joyce, Ulysses, Project Gutenberg 4300, episode 10"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_193",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 193"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_194",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt, Project Gutenberg 71865, p. 194"
+    },
+    {
+      "url": "https://prhcomics.com/book/?isbn=9780143117568",
+      "type": "primary",
+      "label": "Thomas Pynchon, Inherent Vice, Penguin excerpt, first chapter"
+    },
+    {
+      "url": "https://www.everand.com/book/769196257/Vineland-The-inspiration-for-One-Battle-After-Another",
+      "type": "primary",
+      "label": "Thomas Pynchon, Vineland, Penguin preview, ch. 1"
+    },
+    {
+      "url": "https://www.perlego.com/book/3523335/anathem-pdf",
+      "type": "primary",
+      "label": "Neal Stephenson, Anathem, Atlantic edition, preview of Provener and contents"
+    },
+    {
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf",
+      "type": "primary",
+      "label": "Umberto Eco, The Name of the Rose, English text, Naturally, a Manuscript through Last Page"
+    }
+  ],
+  "endpoints": {
+    "bootstrap-book": {
+      "work": "Dark",
+      "key": "event/dark-timeline/dk-a1953-tannhaus",
+      "kind": "timeline",
+      "collection": "dark",
+      "sheet": "dark-timeline",
+      "event": "dk-a1953-tannhaus",
+      "localId": "dk-a1953-tannhaus",
+      "path": "data/dark-timeline/geography.json",
+      "pointer": "/events/10",
+      "atlasLocator": "S1E9 · watchmaker’s shop",
+      "locator": "S2E3 · Ghosts · German dialogue, transcript cues 253–274, 00:22:21–00:23:35",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/clock-dark.json",
+        "pointer": "/primaryWitness",
+        "role": "evidence"
+      },
+      "id": "bootstrap-book",
+      "refs": [
+        0,
+        1
+      ],
+      "observation": "Tannhaus describes receiving a book before composing it. The transcript supplies the dialogue. The nearby live card concerns a device.",
+      "facet": "text arrives first",
+      "readingCue": "Separate the reported content from the itinerary of a copy."
+    },
+    "bootstrap-letter": {
+      "work": "Dark",
+      "key": "event/dark-timeline/dk-a2019-michael",
+      "kind": "timeline",
+      "collection": "dark",
+      "sheet": "dark-timeline",
+      "event": "dk-a2019-michael",
+      "localId": "dk-a2019-michael",
+      "path": "data/dark-timeline/geography.json",
+      "pointer": "/events/28",
+      "atlasLocator": "S1E1 · letter and S2E6 · attic conversation",
+      "locator": "S2E6, attic encounter, Netflix guide O08E1",
+      "evidence": "secondary",
+      "match": "context",
+      "provenance": {
+        "path": "research/unification/comparisons.json",
+        "pointer": "/endpoints/letter",
+        "role": "evidence"
+      },
+      "id": "bootstrap-letter",
+      "refs": [
+        2
+      ],
+      "observation": "The official guide connects Jonas’s intervention to Michael’s letter.",
+      "facet": "feedback claim",
+      "readingCue": "The letter must retain its own carrier and source class."
+    },
+    "bootstrap-offset": {
+      "work": "Outer Wilds",
+      "key": "event/outer-wilds/white",
+      "kind": "starter",
+      "collection": "outer-wilds",
+      "localId": "white",
+      "path": "research/expansion-v2/outer-wilds.json",
+      "pointer": "/events/25",
+      "locator": "English text 1319–1323, 2886–2894",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "bootstrap-offset",
+      "refs": [
+        3
+      ],
+      "observation": "The log describes an arrival earlier than departure.",
+      "facet": "negative interval",
+      "readingCue": "Is the discrepancy deliberately used to produce an earlier input?"
+    },
+    "bootstrap-plan": {
+      "work": "Outer Wilds",
+      "key": "event/outer-wilds/cycle",
+      "kind": "starter",
+      "collection": "outer-wilds",
+      "localId": "cycle",
+      "path": "research/expansion-v2/outer-wilds.json",
+      "pointer": "/events/49",
+      "locator": "English text 1047–1049, 2879–2880",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "bootstrap-plan",
+      "refs": [
+        3
+      ],
+      "observation": "The recorded project anticipates feedback across an interval.",
+      "facet": "designed return",
+      "readingCue": "Test the proposal against its stated conditions."
+    },
+    "bootstrap-switch": {
+      "work": "Outer Wilds",
+      "key": "event/outer-wilds/disable",
+      "kind": "starter",
+      "collection": "outer-wilds",
+      "localId": "disable",
+      "path": "research/expansion-v2/outer-wilds.json",
+      "pointer": "/events/51",
+      "locator": "English text 2881",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "bootstrap-switch",
+      "refs": [
+        3
+      ],
+      "observation": "The text states what removing the core would disable.",
+      "facet": "conditional break",
+      "readingCue": "A condition for breaking a process need not describe an enacted ending."
+    },
+    "bootstrap-staff": {
+      "work": "The Chronicles of Thomas Covenant",
+      "key": "event/covenant-timeline/tc-staff-recovered",
+      "kind": "timeline",
+      "collection": "covenant",
+      "sheet": "covenant-timeline",
+      "event": "tc-staff-recovered",
+      "localId": "tc-staff-recovered",
+      "path": "data/covenant-timeline/geography.json",
+      "pointer": "/events/34",
+      "atlasLocator": "The Runes of the Earth · The Waynhim’s refuge",
+      "locator": "Fatal Revenant, What Has Gone Before, PDF pp. 8–9, caesure and Waynhim",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-realms.json",
+        "pointer": "/analyses/1/observations/7",
+        "role": "evidence"
+      },
+      "id": "bootstrap-staff",
+      "refs": [
+        4,
+        5
+      ],
+      "observation": "Linden retrieves the Staff more than three thousand years in the past and returns to her present in the recap.",
+      "facet": "recovery",
+      "readingCue": "Check whether retrieval explains the object’s original creation."
+    },
+    "bootstrap-havana": {
+      "work": "Pirate Freedom",
+      "key": "event/pirate-freedom-timeline/pf-gate-slip",
+      "kind": "timeline",
+      "collection": "pirate-freedom",
+      "sheet": "pirate-freedom-timeline",
+      "event": "pf-gate-slip",
+      "localId": "pf-gate-slip",
+      "path": "data/pirate-freedom-timeline/geography.json",
+      "pointer": "/events/2",
+      "atlasLocator": "Ch. 1–2 · outside the monastery",
+      "locator": "Ch. 1 · road, farmer, town and missing house",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/clock-america.json",
+        "pointer": "/works/4/passages/5",
+        "role": "evidence"
+      },
+      "id": "bootstrap-havana",
+      "refs": [
+        6
+      ],
+      "observation": "Chris notices an altered route to Havana and cannot locate the family home.",
+      "facet": "displacement",
+      "readingCue": "Missing landmarks do not establish a closed path."
+    },
+    "bootstrap-child": {
+      "work": "Hyperion Cantos",
+      "key": "event/hyperion-timeline/severn-dreams",
+      "kind": "timeline",
+      "collection": "hyperion",
+      "sheet": "hyperion-timeline",
+      "event": "severn-dreams",
+      "localId": "severn-dreams",
+      "path": "data/hyperion-timeline/geography.json",
+      "pointer": "/events/11",
+      "atlasLocator": "The Fall of Hyperion · Gladstone’s appointment of Severn",
+      "locator": "The Fall of Hyperion, Gladstone questions Severn about his dream of the pilgrims",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-delay.json",
+        "pointer": "/analyses/1/observations/5",
+        "role": "evidence"
+      },
+      "id": "bootstrap-child",
+      "refs": [
+        7
+      ],
+      "observation": "Severn reports a five-day-old Rachel whose age continues to fall.",
+      "facet": "decreasing age",
+      "readingCue": "Test whether the decreasing variable ever supplies its own cause."
+    },
+    "bootstrap-eves": {
+      "work": "Borges",
+      "key": "event/borges/eves",
+      "kind": "starter",
+      "collection": "borges",
+      "localId": "eves",
+      "path": "research/expansion-v2/borges.json",
+      "pointer": "/events/13",
+      "locator": "Examen de la obra de Herbert Quain · PDF leaf 30–31",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "bootstrap-eves",
+      "refs": [
+        8
+      ],
+      "observation": "An invented book orders possible antecedents behind one outcome.",
+      "facet": "reverse exposition",
+      "readingCue": "A reading sequence can run backward with no time travel at all."
+    },
+    "bootstrap-night": {
+      "work": "Stormlight",
+      "key": "event/stormlight/survive",
+      "kind": "starter",
+      "collection": "stormlight",
+      "localId": "survive",
+      "path": "research/expansion-v2/stormlight.json",
+      "pointer": "/timeline/events/0",
+      "locator": "Prelude, after battle",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "bootstrap-night",
+      "refs": [
+        9
+      ],
+      "observation": "Kalak considers refusing a return in the Prelude.",
+      "facet": "refusal contemplated",
+      "readingCue": "An expected recurrence is a counterexample to inferring that a choice has already been made."
+    },
+    "deep-seventh": {
+      "work": "Douay-Rheims",
+      "key": "verse/engDRA/GEN/2%3A2",
+      "kind": "verse",
+      "collection": "engDRA",
+      "localId": "GEN 2:2",
+      "path": "data/bible/dra.txt",
+      "line": 33,
+      "locator": "Genesis 2:2",
+      "evidence": "primary",
+      "edition": "engDRA",
+      "code": "GEN",
+      "chapter": 2,
+      "verse": 2,
+      "match": "passage",
+      "id": "deep-seventh",
+      "refs": [
+        10
+      ],
+      "observation": "A seventh day marks completion and rest.",
+      "facet": "rest",
+      "readingCue": "Compare direct narration with a later telling inside another work."
+    },
+    "deep-angel": {
+      "work": "Paradise Lost",
+      "key": "event/paradise-lost/creation",
+      "kind": "starter",
+      "collection": "paradise-lost",
+      "localId": "creation",
+      "path": "research/expansion-v2/paradise-lost.json",
+      "pointer": "/timeline/events/18",
+      "locator": "Book 7 · days of creation, ending 581–592",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "deep-angel",
+      "refs": [
+        11
+      ],
+      "observation": "Raphael recounts creation through the seventh day.",
+      "facet": "retrospect",
+      "readingCue": "Keep the audience’s day outside the narrated creation."
+    },
+    "deep-cycle": {
+      "work": "Douay-Rheims",
+      "key": "verse/engDRA/ECC/1%3A9",
+      "kind": "verse",
+      "collection": "engDRA",
+      "localId": "ECC 1:9",
+      "path": "data/bible/dra.txt",
+      "line": 17495,
+      "locator": "Ecclesiastes 1:9",
+      "evidence": "primary",
+      "edition": "engDRA",
+      "code": "ECC",
+      "chapter": 1,
+      "verse": 9,
+      "match": "passage",
+      "id": "deep-cycle",
+      "refs": [
+        12
+      ],
+      "observation": "The speaker describes future occurrences through earlier ones.",
+      "facet": "recurrence",
+      "readingCue": "Test recurrence as an assertion before assigning a period."
+    },
+    "deep-age": {
+      "work": "The Wheel of Time",
+      "key": "event/wheel-of-time-timeline/wot-winternight",
+      "kind": "timeline",
+      "collection": "wheel-of-time",
+      "sheet": "wheel-of-time-timeline",
+      "event": "wot-winternight",
+      "localId": "wot-winternight",
+      "path": "data/wheel-of-time-timeline/geography.json",
+      "pointer": "/events/9",
+      "atlasLocator": "The Eye of the World · chapter 5 and the return",
+      "locator": "Ch. 1, recurrence and the fading of memory",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/diagrams/plates-orders.json",
+        "pointer": "/plates/0/nodes/6",
+        "role": "evidence"
+      },
+      "id": "deep-age",
+      "refs": [
+        13
+      ],
+      "observation": "The opening describes an Age returning after accounts of its origin have faded.",
+      "facet": "fading memory",
+      "readingCue": "What survives a cycle if memory does not?"
+    },
+    "deep-year": {
+      "work": "The Wheel of Time",
+      "key": "event/wheel-of-time-timeline/wot-strike",
+      "kind": "timeline",
+      "collection": "wheel-of-time",
+      "sheet": "wheel-of-time-timeline",
+      "event": "wot-strike",
+      "localId": "wot-strike",
+      "path": "data/wheel-of-time-timeline/geography.json",
+      "pointer": "/events/1",
+      "atlasLocator": "The Eye of the World · prologue, Lews Therin and Ishamael",
+      "locator": "Lord of Chaos, ch. 1, Rand with the Andorans",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/scene-anchors.json",
+        "pointer": "/cases/0/observation",
+        "role": "evidence"
+      },
+      "id": "deep-year",
+      "refs": [
+        14
+      ],
+      "observation": "In a later scene the Andorans place the earlier crisis at least three millennia in the past.",
+      "facet": "lower bound",
+      "readingCue": "A remembered interval constrains a past episode without timing a full turn."
+    },
+    "deep-sink": {
+      "work": "Poetic and Prose Eddas",
+      "key": "event/eddas/sink",
+      "kind": "starter",
+      "collection": "eddas",
+      "localId": "sink",
+      "path": "research/expansion-v2/eddas.json",
+      "pointer": "/timeline/events/8",
+      "locator": "The Vala'S Prophecy · 56",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "deep-sink",
+      "refs": [
+        15
+      ],
+      "observation": "The poetic witness describes the earth sinking.",
+      "facet": "submergence",
+      "readingCue": "Follow the returning object."
+    },
+    "deep-pieces": {
+      "work": "Poetic and Prose Eddas",
+      "key": "event/eddas/tables",
+      "kind": "starter",
+      "collection": "eddas",
+      "localId": "tables",
+      "path": "research/expansion-v2/eddas.json",
+      "pointer": "/timeline/events/9",
+      "locator": "The Vala'S Prophecy · 57–60",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "deep-pieces",
+      "refs": [
+        15
+      ],
+      "observation": "The gods recover their golden game pieces.",
+      "facet": "recovered objects",
+      "readingCue": "Compare survival with a distinct account in another witness."
+    },
+    "deep-gods": {
+      "work": "Poetic and Prose Eddas",
+      "key": "event/eddas/return",
+      "kind": "starter",
+      "collection": "eddas",
+      "localId": "return",
+      "path": "research/expansion-v2/eddas.json",
+      "pointer": "/timeline/events/58",
+      "locator": "The Renovation Of The Universe · §67",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "deep-gods",
+      "refs": [
+        16
+      ],
+      "observation": "The prose account brings returning gods and survivors to Asgard’s former site.",
+      "facet": "returning actors",
+      "readingCue": "Keep the two texts side by side."
+    },
+    "deep-red": {
+      "work": "The Dying Earth",
+      "key": "event/dying-earth-timeline/de-flutic-scales",
+      "kind": "timeline",
+      "collection": "dying-earth",
+      "sheet": "dying-earth-timeline",
+      "event": "de-flutic-scales",
+      "localId": "de-flutic-scales",
+      "path": "data/dying-earth-timeline/geography.json",
+      "pointer": "/events/23",
+      "atlasLocator": "Cugel's Saga · I · Flutic",
+      "locator": "Cugel, The Skybreak Spatterlight, ch. I, sea at the opening and pond in the afternoon",
+      "evidence": "primary",
+      "match": "context",
+      "id": "deep-red",
+      "refs": [
+        17
+      ],
+      "observation": "Cugel sees a red sun reflected in the sea. A later afternoon view places it behind dark clouds.",
+      "facet": "visible age",
+      "readingCue": "An observable color carries no extinction date."
+    },
+    "deep-test": {
+      "work": "Outer Wilds",
+      "key": "event/outer-wilds/station",
+      "kind": "starter",
+      "collection": "outer-wilds",
+      "localId": "station",
+      "path": "research/expansion-v2/outer-wilds.json",
+      "pointer": "/events/45",
+      "locator": "English text 2849–2855",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "deep-test",
+      "refs": [
+        3
+      ],
+      "observation": "The ship log records an unsuccessful test.",
+      "facet": "failed intervention",
+      "readingCue": "A failed intervention complicates the next causal reading."
+    },
+    "deep-end": {
+      "work": "Outer Wilds",
+      "key": "event/outer-wilds/natural",
+      "kind": "starter",
+      "collection": "outer-wilds",
+      "localId": "natural",
+      "path": "research/expansion-v2/outer-wilds.json",
+      "pointer": "/events/46",
+      "locator": "English text 2856",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "deep-end",
+      "refs": [
+        3
+      ],
+      "observation": "The log attributes the stellar ending to the star’s own life history.",
+      "facet": "natural end",
+      "readingCue": "Distinguish a local explanation from a cosmic measurement."
+    },
+    "deep-past": {
+      "work": "The Culture",
+      "key": "event/culture/preserve",
+      "kind": "starter",
+      "collection": "culture",
+      "localId": "preserve",
+      "path": "research/expansion-v2/culture.json",
+      "pointer": "/timeline/events/29",
+      "locator": "Opening, surviving fragment",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "deep-past",
+      "refs": [
+        18
+      ],
+      "observation": "The narration turns back two millennia to the destruction of a planet.",
+      "facet": "planetary retrospect",
+      "readingCue": "Keep the temporal jump at the point of narration."
+    },
+    "deep-clock": {
+      "work": "Remembrance of Earth's Past",
+      "key": "event/three-body-timeline/death-line-rupture",
+      "kind": "timeline",
+      "collection": "three-body",
+      "sheet": "three-body-timeline",
+      "event": "death-line-rupture",
+      "localId": "death-line-rupture",
+      "path": "data/three-body-timeline/geography.json",
+      "pointer": "/events/42",
+      "atlasLocator": "Death's End · Part VI, the return from Planet Gray",
+      "locator": "Part VI, About Seventeen Billion Years After the Beginning of Time, wake-up and dating readout",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-galaxy.json",
+        "pointer": "/analyses/0/observations/9",
+        "role": "evidence"
+      },
+      "id": "deep-clock",
+      "refs": [
+        19
+      ],
+      "observation": "Guan Yifan gives sixteen days aboard. The later estimate gives 18,903,729 Earth years with a stated 0.4 percent error.",
+      "facet": "measurement",
+      "readingCue": "Retain the uncertainty when shortening the display."
+    },
+    "flight-survey": {
+      "work": "The Coldfire Trilogy",
+      "key": "event/coldfire-timeline/cf-halos",
+      "kind": "timeline",
+      "collection": "coldfire",
+      "sheet": "coldfire-timeline",
+      "event": "cf-halos",
+      "localId": "cf-halos",
+      "path": "data/coldfire-timeline/geography.json",
+      "pointer": "/events/1",
+      "atlasLocator": "Nightborn: Coldfire Rising · Observation chamber · Halos III",
+      "locator": "Nightborn, Year 1, awakening and observation chamber",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/scene-anchors.json",
+        "pointer": "/cases/2/observation",
+        "role": "evidence"
+      },
+      "id": "flight-survey",
+      "refs": [
+        20
+      ],
+      "observation": "Lise expects a five-year assessment. Case supplies a range of forty thousand light-years from Earth.",
+      "facet": "intended duration",
+      "readingCue": "The range is attached to the setting and cannot time the assessment."
+    },
+    "flight-order": {
+      "work": "Hyperion Cantos",
+      "key": "event/hyperion-timeline/final-pilgrimage-begins",
+      "kind": "timeline",
+      "collection": "hyperion",
+      "sheet": "hyperion-timeline",
+      "event": "final-pilgrimage-begins",
+      "localId": "final-pilgrimage-begins",
+      "path": "data/hyperion-timeline/geography.json",
+      "pointer": "/events/9",
+      "atlasLocator": "Hyperion · Prologue and the sea of grass",
+      "locator": "Hyperion, Prologue, Gladstone’s message to the Consul",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-delay.json",
+        "pointer": "/analyses/1/observations/0",
+        "role": "evidence"
+      },
+      "id": "flight-order",
+      "refs": [
+        21
+      ],
+      "observation": "The evacuation and the Consul’s rendezvous receive separate predictions in one message.",
+      "facet": "predicted debt",
+      "readingCue": "Keep two subjects despite one speaker."
+    },
+    "flight-approach": {
+      "work": "Hyperion Cantos",
+      "key": "event/hyperion-timeline/final-pilgrimage-begins",
+      "kind": "timeline",
+      "collection": "hyperion",
+      "sheet": "hyperion-timeline",
+      "event": "final-pilgrimage-begins",
+      "localId": "final-pilgrimage-begins",
+      "path": "data/hyperion-timeline/geography.json",
+      "pointer": "/events/9",
+      "atlasLocator": "Hyperion · Prologue and the sea of grass",
+      "locator": "Hyperion, first chapter, Het Masteen wakes the Consul",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-delay.json",
+        "pointer": "/analyses/1/observations/1",
+        "role": "evidence"
+      },
+      "id": "flight-approach",
+      "refs": [
+        21
+      ],
+      "observation": "Het Masteen gives a range of two light-minutes and five hours of remaining travel.",
+      "facet": "remaining range",
+      "readingCue": "Range differs from the time already spent in fugue."
+    },
+    "flight-ship": {
+      "work": "Remembrance of Earth's Past",
+      "key": "event/three-body-timeline/halo-lightspeed-escape",
+      "kind": "timeline",
+      "collection": "three-body",
+      "sheet": "three-body-timeline",
+      "event": "halo-lightspeed-escape",
+      "localId": "halo-lightspeed-escape",
+      "path": "data/three-body-timeline/geography.json",
+      "pointer": "/events/39",
+      "atlasLocator": "Death's End · Part V, Pluto and The Two-Dimensional Solar System",
+      "locator": "Part VI, Galaxy Era 409, Our Star, ship AI and deceleration",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-galaxy.json",
+        "pointer": "/analyses/0/observations/4",
+        "role": "evidence"
+      },
+      "id": "flight-ship",
+      "refs": [
+        22
+      ],
+      "observation": "The crossing takes 52 ship hours. AA discusses 286 elapsed years while the ship reports 286.5 light-years.",
+      "facet": "proper time",
+      "readingCue": "Keep the distance precision and the rounded dialogue distinct."
+    },
+    "flight-terminal": {
+      "work": "Remembrance of Earth's Past",
+      "key": "event/three-body-timeline/dx3906-planet-blue",
+      "kind": "timeline",
+      "collection": "three-body",
+      "sheet": "three-body-timeline",
+      "event": "dx3906-planet-blue",
+      "localId": "dx3906-planet-blue",
+      "path": "data/three-body-timeline/geography.json",
+      "pointer": "/events/40",
+      "atlasLocator": "Death's End · Part VI, Our Star",
+      "locator": "Part VI, Our Star, planetary approach",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-galaxy.json",
+        "pointer": "/analyses/0/observations/5",
+        "role": "evidence"
+      },
+      "id": "flight-terminal",
+      "refs": [
+        22
+      ],
+      "observation": "An eight-day sublight approach covers sixty AU.",
+      "facet": "subsequent leg",
+      "readingCue": "Do not attach this approach time to the interstellar crossing."
+    },
+    "flight-pause": {
+      "work": "Firefall",
+      "key": "event/firefall-timeline/jim-call",
+      "kind": "timeline",
+      "collection": "firefall",
+      "sheet": "firefall-timeline",
+      "event": "jim-call",
+      "localId": "jim-call",
+      "path": "data/firefall-timeline/geography.json",
+      "pointer": "/events/6",
+      "atlasLocator": "Blindsight · pp. 23–26",
+      "locator": "Blindsight, Feedbooks p. 24, Jim Moore call",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-delay.json",
+        "pointer": "/analyses/0/observations/0",
+        "role": "evidence"
+      },
+      "id": "flight-pause",
+      "refs": [
+        23
+      ],
+      "observation": "Siri interprets a pause of nearly three seconds. Jim qualifies the location guess.",
+      "facet": "inferred distance",
+      "readingCue": "Separate a conversational pause from a stated transmission estimate."
+    },
+    "flight-out": {
+      "work": "Firefall",
+      "key": "event/firefall-timeline/bates-scrambler-capture",
+      "kind": "timeline",
+      "collection": "firefall",
+      "sheet": "firefall-timeline",
+      "event": "bates-scrambler-capture",
+      "localId": "bates-scrambler-capture",
+      "path": "data/firefall-timeline/geography.json",
+      "pointer": "/events/15",
+      "atlasLocator": "Blindsight · pp. 124–129 and 136–140",
+      "locator": "Blindsight p. 133, Cunningham on reporting to Earth",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-delay.json",
+        "pointer": "/analyses/0/observations/6",
+        "role": "evidence"
+      },
+      "id": "flight-out",
+      "refs": [
+        24
+      ],
+      "observation": "Cunningham gives seven months in each direction to Earth.",
+      "facet": "one way",
+      "readingCue": "Test a predicted round trip against another speaker."
+    },
+    "flight-back": {
+      "work": "Firefall",
+      "key": "event/firefall-timeline/inside",
+      "kind": "timeline",
+      "collection": "firefall",
+      "sheet": "firefall-timeline",
+      "event": "inside",
+      "localId": "inside",
+      "path": "data/firefall-timeline/geography.json",
+      "pointer": "/events/13",
+      "atlasLocator": "Blindsight · pp. 82–90",
+      "locator": "Blindsight p. 80, Bates after the field assignment, before entry",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-delay.json",
+        "pointer": "/analyses/0/observations/5",
+        "role": "evidence"
+      },
+      "id": "flight-back",
+      "refs": [
+        25
+      ],
+      "observation": "Bates puts feedback at fourteen months.",
+      "facet": "feedback",
+      "readingCue": "Ask whether waiting for acknowledgment would help a decision."
+    },
+    "flight-replay": {
+      "work": "The Expanse",
+      "key": "event/expanse-timeline/transport-union-boom",
+      "kind": "timeline",
+      "collection": "expanse",
+      "sheet": "expanse-timeline",
+      "event": "transport-union-boom",
+      "localId": "transport-union-boom",
+      "path": "data/expanse-timeline/geography.json",
+      "pointer": "/events/34",
+      "atlasLocator": "Persepolis Rising · The Union at the opening of the novel",
+      "locator": "Ch. 1, Drummer, pp. 20, 22–23, TSL-5 and delayed channel",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/diagrams/plates-transitions.json",
+        "pointer": "/plates/0/nodes/6",
+        "role": "evidence"
+      },
+      "id": "flight-replay",
+      "refs": [
+        26
+      ],
+      "observation": "Drummer receives information already more than four hours old.",
+      "facet": "aged recording",
+      "readingCue": "An old log does not tell us how long every signal took to travel."
+    },
+    "flight-cancel": {
+      "work": "The Expanse",
+      "key": "event/expanse-timeline/transport-union-boom",
+      "kind": "timeline",
+      "collection": "expanse",
+      "sheet": "expanse-timeline",
+      "event": "transport-union-boom",
+      "localId": "transport-union-boom",
+      "path": "data/expanse-timeline/geography.json",
+      "pointer": "/events/34",
+      "atlasLocator": "Persepolis Rising · The Union at the opening of the novel",
+      "locator": "Ch. 1, pp. 24–25, traffic recording and braking",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/diagrams/plates-transitions.json",
+        "pointer": "/plates/0/nodes/4",
+        "role": "evidence"
+      },
+      "id": "flight-cancel",
+      "refs": [
+        26
+      ],
+      "observation": "A permission is reversed in the recorded exchange.",
+      "facet": "clearance",
+      "readingCue": "Leave an unrealized passage out of the transit count."
+    },
+    "flight-lived": {
+      "work": "The Sun Eater",
+      "key": "event/sun-eater-timeline/pharaoh",
+      "kind": "timeline",
+      "collection": "sun-eater",
+      "sheet": "sun-eater-timeline",
+      "event": "pharaoh",
+      "localId": "pharaoh",
+      "path": "data/sun-eater-timeline/geography.json",
+      "pointer": "/events/7",
+      "atlasLocator": "Howling · ch. 1",
+      "locator": "Howling Dark 1, date exchange with Okoyo and Hadrian’s response",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-hadrian.json",
+        "pointer": "/analyses/0/observations/3",
+        "role": "evidence"
+      },
+      "id": "flight-lived",
+      "refs": [
+        27
+      ],
+      "observation": "Hadrian reports remembering twelve of forty-eight years since Emesh.",
+      "facet": "lived interval",
+      "readingCue": "Check that experience belongs to the traveller and elapsed years to the external account."
+    },
+    "flight-message": {
+      "work": "The Sun Eater",
+      "key": "event/sun-eater-timeline/fire-school",
+      "kind": "timeline",
+      "collection": "sun-eater",
+      "sheet": "sun-eater-timeline",
+      "event": "fire-school",
+      "localId": "fire-school",
+      "path": "data/sun-eater-timeline/geography.json",
+      "pointer": "/events/34",
+      "atlasLocator": "Disquiet · ch. 1",
+      "locator": "Disquiet Gods, Baen eARC 1, paragraphs p95, p115 and p166",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-hadrian.json",
+        "pointer": "/analyses/0/observations/13",
+        "role": "evidence"
+      },
+      "id": "flight-message",
+      "refs": [
+        28
+      ],
+      "observation": "Albé’s wait for entry lasts three years. News of Hadrian’s father is over a century old.",
+      "facet": "aged information",
+      "readingCue": "Store messenger access delay separately from the age of news."
+    },
+    "voyages-river": {
+      "work": "The Aeneid",
+      "key": "event/aeneid/river",
+      "kind": "starter",
+      "collection": "aeneid",
+      "localId": "river",
+      "path": "research/expansion/aeneid.json",
+      "pointer": "/timeline/events/40",
+      "locator": "Book 8",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "voyages-river",
+      "refs": [
+        29
+      ],
+      "observation": "The river directs Aeneas toward Evander.",
+      "facet": "direction",
+      "readingCue": "A direction can be available before an arrival."
+    },
+    "voyages-bag": {
+      "work": "The Odyssey",
+      "key": "event/odyssey-timeline/od-aeolus-laestryg",
+      "kind": "timeline",
+      "collection": "odyssey",
+      "sheet": "odyssey-timeline",
+      "event": "od-aeolus-laestryg",
+      "localId": "od-aeolus-laestryg",
+      "path": "data/odyssey-timeline/geography.json",
+      "pointer": "/events/7",
+      "atlasLocator": "Book X",
+      "locator": "Book X, Butler, approach to Ithaca and return to Aeolus",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/unification/comparisons.json",
+        "pointer": "/endpoints/winds",
+        "role": "evidence"
+      },
+      "id": "voyages-bag",
+      "refs": [
+        30
+      ],
+      "observation": "The tenth day brings land in sight before the ship is driven back.",
+      "facet": "reversal",
+      "readingCue": "Inspect the sighting without adding a landfall."
+    },
+    "voyages-ship": {
+      "work": "The Bas-Lag Trilogy",
+      "key": "event/bas-lag-timeline/bl-terpsichoria",
+      "kind": "timeline",
+      "collection": "bas-lag",
+      "sheet": "bas-lag-timeline",
+      "event": "bl-terpsichoria",
+      "localId": "bl-terpsichoria",
+      "path": "data/bas-lag-timeline/geography.json",
+      "pointer": "/events/13",
+      "atlasLocator": "The Scar · Terpsichoria · the outward voyage",
+      "locator": "The Scar, ch. 1, sailing from Qé Banssa",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/scene-anchors.json",
+        "pointer": "/cases/8/observation",
+        "role": "evidence"
+      },
+      "id": "voyages-ship",
+      "refs": [
+        31
+      ],
+      "observation": "Bellis counts three ships in two days and sees the coast on the second evening.",
+      "facet": "coastline",
+      "readingCue": "Use a local voyage clock, separate from any boarding date."
+    },
+    "voyages-sense": {
+      "work": "Douay-Rheims",
+      "key": "verse/engDRA/ACT/27%3A27",
+      "kind": "verse",
+      "collection": "engDRA",
+      "localId": "ACT 27:27",
+      "path": "data/bible/dra.txt",
+      "line": 32594,
+      "locator": "Acts 27:27",
+      "evidence": "primary",
+      "edition": "engDRA",
+      "code": "ACT",
+      "chapter": 27,
+      "verse": 27,
+      "match": "passage",
+      "id": "voyages-sense",
+      "refs": [
+        32
+      ],
+      "observation": "During the fourteenth night the sailors suspect land.",
+      "facet": "approach",
+      "readingCue": "Watch what becomes knowable in daylight."
+    },
+    "voyages-light": {
+      "work": "Douay-Rheims",
+      "key": "verse/engDRA/ACT/27%3A39",
+      "kind": "verse",
+      "collection": "engDRA",
+      "localId": "ACT 27:39",
+      "path": "data/bible/dra.txt",
+      "line": 32606,
+      "locator": "Acts 27:39",
+      "evidence": "primary",
+      "edition": "engDRA",
+      "code": "ACT",
+      "chapter": 27,
+      "verse": 39,
+      "match": "passage",
+      "id": "voyages-light",
+      "refs": [
+        33
+      ],
+      "observation": "A creek is visible although the land remains unidentified.",
+      "facet": "unknown shore",
+      "readingCue": "What has to happen before a stop is confirmed?"
+    },
+    "voyages-landing": {
+      "work": "Douay-Rheims",
+      "key": "verse/engDRA/ACT/27%3A44",
+      "kind": "verse",
+      "collection": "engDRA",
+      "localId": "ACT 27:44",
+      "path": "data/bible/dra.txt",
+      "line": 32611,
+      "locator": "Acts 27:44",
+      "evidence": "primary",
+      "edition": "engDRA",
+      "code": "ACT",
+      "chapter": 27,
+      "verse": 44,
+      "match": "passage",
+      "id": "voyages-landing",
+      "refs": [
+        34
+      ],
+      "observation": "All reach land safely by different means.",
+      "facet": "arrival",
+      "readingCue": "Keep arrival distinct from identification."
+    },
+    "voyages-name": {
+      "work": "Douay-Rheims",
+      "key": "verse/engDRA/ACT/28%3A1",
+      "kind": "verse",
+      "collection": "engDRA",
+      "localId": "ACT 28:1",
+      "path": "data/bible/dra.txt",
+      "line": 32612,
+      "locator": "Acts 28:1",
+      "evidence": "primary",
+      "edition": "engDRA",
+      "code": "ACT",
+      "chapter": 28,
+      "verse": 1,
+      "match": "passage",
+      "id": "voyages-name",
+      "refs": [
+        35
+      ],
+      "observation": "The island’s name is learned after escape.",
+      "facet": "identification",
+      "readingCue": "Carry the same place across the chapter break."
+    },
+    "voyages-hidden": {
+      "work": "The Tempest",
+      "key": "event/tempest/ship",
+      "kind": "starter",
+      "collection": "tempest",
+      "localId": "ship",
+      "path": "research/expansion/tempest.json",
+      "pointer": "/timeline/events/4",
+      "locator": "Scene 1.2 · line 269",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "voyages-hidden",
+      "refs": [
+        36
+      ],
+      "observation": "Ariel separates the hidden ship from the departing fleet.",
+      "facet": "concealed vessel",
+      "readingCue": "One report can describe vessels with different fates."
+    },
+    "voyages-again": {
+      "work": "The Dying Earth",
+      "key": "event/dying-earth-timeline/de-flutic-scales",
+      "kind": "timeline",
+      "collection": "dying-earth",
+      "sheet": "dying-earth-timeline",
+      "event": "de-flutic-scales",
+      "localId": "de-flutic-scales",
+      "path": "data/dying-earth-timeline/geography.json",
+      "pointer": "/events/23",
+      "atlasLocator": "Cugel's Saga · I · Flutic",
+      "locator": "Cugel, The Skybreak Spatterlight, ch. I, first paragraph",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/scene-anchors.json",
+        "pointer": "/cases/3/observation",
+        "role": "evidence"
+      },
+      "id": "voyages-again",
+      "refs": [
+        37
+      ],
+      "observation": "Cugel’s retrospect counts a second removal across the Ocean of Sighs to Shanglestone Strand.",
+      "facet": "counted displacement",
+      "readingCue": "A repeated account at a volume seam must not create a third crossing."
+    },
+    "voyages-boat": {
+      "work": "Blood Meridian",
+      "key": "event/blood-meridian-timeline/bm-orleans",
+      "kind": "timeline",
+      "collection": "blood-meridian",
+      "sheet": "blood-meridian-timeline",
+      "event": "bm-orleans",
+      "localId": "bm-orleans",
+      "path": "data/blood-meridian-timeline/geography.json",
+      "pointer": "/events/2",
+      "atlasLocator": "Ch. 1 · New Orleans",
+      "locator": "I · flatboat for New Orleans",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/clock-america.json",
+        "pointer": "/works/3/passages/3",
+        "role": "evidence"
+      },
+      "id": "voyages-boat",
+      "refs": [
+        38
+      ],
+      "observation": "The flatboat passage toward New Orleans lasts forty-two days.",
+      "facet": "duration",
+      "readingCue": "An interval can be exact while intermediate stops remain unknown."
+    },
+    "voyages-junction": {
+      "work": "The Ægypt Cycle",
+      "key": "event/aegypt-timeline/ae-bus-ny",
+      "kind": "timeline",
+      "collection": "aegypt",
+      "sheet": "aegypt-timeline",
+      "event": "ae-bus-ny",
+      "localId": "ae-bus-ny",
+      "path": "data/aegypt-timeline/geography.json",
+      "pointer": "/events/31",
+      "atlasLocator": "Dæmonomania · opening bus ride",
+      "locator": "Dæmonomania, opening river description and later Butterman’s account",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-histories.json",
+        "pointer": "/analyses/1/observations/7",
+        "role": "evidence"
+      },
+      "id": "voyages-junction",
+      "refs": [
+        39
+      ],
+      "observation": "The Blackbury and Shadow meet. Water passes Cascadia before Conurbana.",
+      "facet": "river order",
+      "readingCue": "Keep the river alignment independent of the bus route."
+    },
+    "voyages-body": {
+      "work": "Suttree",
+      "key": "event/suttree-timeline/sut-bridge-suicide",
+      "kind": "timeline",
+      "collection": "suttree",
+      "sheet": "suttree-timeline",
+      "event": "sut-bridge-suicide",
+      "localId": "sut-bridge-suicide",
+      "path": "data/suttree-timeline/geography.json",
+      "pointer": "/events/4",
+      "atlasLocator": "Suttree · pp. 7–29 in Sepich’s index",
+      "locator": "First river section · rescue boats",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/clock-america.json",
+        "pointer": "/works/1/passages/2",
+        "role": "evidence"
+      },
+      "id": "voyages-body",
+      "refs": [
+        40
+      ],
+      "observation": "Suttree sees a dead man taken aboard.",
+      "facet": "recovery site",
+      "readingCue": "A place of discovery cannot resolve the place of death."
+    },
+    "voyages-rescue": {
+      "work": "Moby-Dick",
+      "key": "event/moby-dick-timeline/md-epilogue",
+      "kind": "timeline",
+      "collection": "moby-dick",
+      "sheet": "moby-dick-timeline",
+      "event": "md-epilogue",
+      "localId": "md-epilogue",
+      "path": "data/moby-dick-timeline/geography.json",
+      "pointer": "/events/44",
+      "atlasLocator": "Epilogue · The second day",
+      "locator": "Epilogue · coffin and returning Rachel",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/clock-america.json",
+        "pointer": "/works/5/passages/8",
+        "role": "evidence"
+      },
+      "id": "voyages-rescue",
+      "refs": [
+        41
+      ],
+      "observation": "The returning Rachel is seen on the survivor’s second day.",
+      "facet": "survivor time",
+      "readingCue": "Restart the count after the chase."
+    },
+    "voyages-dispatch": {
+      "work": "Return of the Obra Dinn",
+      "key": "place/obra-dinn/falmouth",
+      "kind": "starter",
+      "collection": "obra-dinn",
+      "localId": "falmouth",
+      "path": "research/expansion-v2/obra-dinn.json",
+      "pointer": "/gazetteer/2",
+      "locator": "Dispatch, 14 October 1807",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "voyages-dispatch",
+      "refs": [
+        42
+      ],
+      "observation": "The dated dispatch places the investigation at Falmouth.",
+      "facet": "administrative record",
+      "readingCue": "A location in an order cannot fill in the vessel’s undocumented trajectory."
+    },
+    "calendar-sun": {
+      "work": "Douay-Rheims",
+      "key": "verse/engDRA/JOS/10%3A13",
+      "kind": "verse",
+      "collection": "engDRA",
+      "localId": "JOS 10:13",
+      "path": "data/bible/dra.txt",
+      "line": 6075,
+      "locator": "Josue 10:13",
+      "evidence": "primary",
+      "edition": "engDRA",
+      "code": "JOS",
+      "chapter": 10,
+      "verse": 13,
+      "match": "passage",
+      "id": "calendar-sun",
+      "refs": [
+        43
+      ],
+      "observation": "The account describes the sun delaying its setting for the space of a day.",
+      "facet": "extended daylight",
+      "readingCue": "Test whether a change in observed sky implies a change in civil labels."
+    },
+    "calendar-dial": {
+      "work": "Douay-Rheims",
+      "key": "verse/engDRA/ISA/38%3A8",
+      "kind": "verse",
+      "collection": "engDRA",
+      "localId": "ISA 38:8",
+      "path": "data/bible/dra.txt",
+      "line": 18568,
+      "locator": "Isaias 38:8",
+      "evidence": "primary",
+      "edition": "engDRA",
+      "code": "ISA",
+      "chapter": 38,
+      "verse": 8,
+      "match": "passage",
+      "id": "calendar-dial",
+      "refs": [
+        44
+      ],
+      "observation": "The passage counts ten lines backward on the dial.",
+      "facet": "reversed sign",
+      "readingCue": "Keep the instrument’s divisions distinct from hours."
+    },
+    "calendar-turn": {
+      "work": "The Divine Comedy",
+      "key": "event/divine-comedy-timeline/dc-antipodal-flip",
+      "kind": "timeline",
+      "collection": "divine-comedy",
+      "sheet": "divine-comedy-timeline",
+      "event": "dc-antipodal-flip",
+      "localId": "dc-antipodal-flip",
+      "path": "data/divine-comedy-timeline/geography.json",
+      "pointer": "/events/17",
+      "atlasLocator": "Inferno XXXIV",
+      "locator": "Inferno XXXIV · 94–96, 103–118",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/clock-dante.json",
+        "pointer": "/observations/2",
+        "role": "evidence"
+      },
+      "id": "calendar-turn",
+      "refs": [
+        45
+      ],
+      "observation": "Virgil identifies morning here and evening in the other hemisphere.",
+      "facet": "opposed horizons",
+      "readingCue": "A changed horizon need not move a body back through its own past."
+    },
+    "calendar-office": {
+      "work": "Journey to the West",
+      "key": "event/journey-to-the-west-timeline/jttw-yellow-robe",
+      "kind": "timeline",
+      "collection": "journey-to-the-west",
+      "sheet": "journey-to-the-west-timeline",
+      "event": "jttw-yellow-robe",
+      "localId": "jttw-yellow-robe",
+      "path": "data/journey-to-the-west-timeline/geography.json",
+      "pointer": "/events/20",
+      "atlasLocator": "Chapters 28–31",
+      "locator": "Ch. 31, roll call of lunar mansions and the Jade Emperor’s ruling",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-realms.json",
+        "pointer": "/analyses/0/observations/2",
+        "role": "evidence"
+      },
+      "id": "calendar-office",
+      "refs": [
+        46
+      ],
+      "observation": "The official report counts thirteen days. The emperor equates them with thirteen years below.",
+      "facet": "calendar ratio",
+      "readingCue": "Keep the conversion scoped to the two realms."
+    },
+    "calendar-frame": {
+      "work": "Mason & Dixon",
+      "key": "event/mason-dixon-timeline/md-frame-opens",
+      "kind": "timeline",
+      "collection": "mason-dixon",
+      "sheet": "mason-dixon-timeline",
+      "event": "md-frame-opens",
+      "localId": "md-frame-opens",
+      "path": "data/mason-dixon-timeline/geography.json",
+      "pointer": "/events/32",
+      "atlasLocator": "I · Ch. 1 · LeSpark house",
+      "locator": "I · ch. 1 · snow and the LeSpark gathering",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/clock-pynchon.json",
+        "pointer": "/frames/0",
+        "role": "evidence"
+      },
+      "id": "calendar-frame",
+      "refs": [
+        47
+      ],
+      "observation": "The gathering belongs to Christmastide in 1786.",
+      "facet": "season",
+      "readingCue": "Do not infer a day for the storyteller from a day in the story."
+    },
+    "calendar-law": {
+      "work": "Mason & Dixon",
+      "key": "event/mason-dixon-timeline/md-eleven-days",
+      "kind": "timeline",
+      "collection": "mason-dixon",
+      "sheet": "mason-dixon-timeline",
+      "event": "md-eleven-days",
+      "localId": "md-eleven-days",
+      "path": "data/mason-dixon-timeline/geography.json",
+      "pointer": "/events/0",
+      "atlasLocator": "I · Calendar recollections",
+      "locator": "Calendar Act §1",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/clock-pynchon.json",
+        "pointer": "/civil",
+        "role": "evidence"
+      },
+      "id": "calendar-law",
+      "refs": [
+        48
+      ],
+      "observation": "The statute makes 14 September 1752 follow 2 September by one natural day.",
+      "facet": "civil rule",
+      "readingCue": "Compare the statutory sequence with a disputed report about its missing numbers."
+    },
+    "calendar-library": {
+      "work": "Mason & Dixon",
+      "key": "event/mason-dixon-timeline/md-lost-eleven-detour",
+      "kind": "timeline",
+      "collection": "mason-dixon",
+      "sheet": "mason-dixon-timeline",
+      "event": "md-lost-eleven-detour",
+      "localId": "md-lost-eleven-detour",
+      "path": "data/mason-dixon-timeline/geography.json",
+      "pointer": "/events/1",
+      "atlasLocator": "II · Ch. 56 · Library",
+      "locator": "II · ch. 56 · library and vanished mark",
+      "evidence": "disputed",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/clock-pynchon.json",
+        "pointer": "/frames/3",
+        "role": "evidence"
+      },
+      "id": "calendar-library",
+      "refs": [
+        49,
+        50
+      ],
+      "observation": "Chapter notes attribute access to otherwise unavailable books to Mason. Dixon cannot inspect the claimed evidence.",
+      "facet": "disputed report",
+      "readingCue": "A claim about the omitted labels need not become an extra public date."
+    },
+    "calendar-watch": {
+      "work": "Ulysses",
+      "key": "event/ulysses-timeline/ul-ep10-sync",
+      "kind": "timeline",
+      "collection": "ulysses",
+      "sheet": "ulysses-timeline",
+      "event": "ul-ep10-sync",
+      "localId": "ul-ep10-sync",
+      "path": "data/ulysses-timeline/geography.json",
+      "pointer": "/events/16",
+      "atlasLocator": "Episode 10 · Section 1",
+      "locator": "Episode 10 · section 1 ¶1",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/clock-ulysses.json",
+        "pointer": "/episodes/9",
+        "role": "evidence"
+      },
+      "id": "calendar-watch",
+      "refs": [
+        51
+      ],
+      "observation": "Conmee puts away his watch at five minutes to three.",
+      "facet": "instrument",
+      "readingCue": "The episode’s schematic hour is a separate editorial key."
+    },
+    "calendar-lag": {
+      "work": "Mrs Dalloway",
+      "key": "event/mrs-dalloway-timeline/mdal-1530-window",
+      "kind": "timeline",
+      "collection": "mrs-dalloway",
+      "sheet": "mrs-dalloway-timeline",
+      "event": "mdal-1530-window",
+      "localId": "mdal-1530-window",
+      "path": "data/mrs-dalloway-timeline/geography.json",
+      "pointer": "/events/18",
+      "atlasLocator": "Harcourt · pp. 185–191",
+      "locator": "Harcourt · 193, 194",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/clock-dalloway.json",
+        "pointer": "/observations/10",
+        "role": "evidence"
+      },
+      "id": "calendar-lag",
+      "refs": [
+        52,
+        53
+      ],
+      "observation": "The unnamed second clock is two minutes behind Big Ben.",
+      "facet": "instrument lag",
+      "readingCue": "Preserve the relative lag even if the absolute minute is hidden."
+    },
+    "calendar-tuesday": {
+      "work": "Inherent Vice",
+      "key": "event/inherent-vice-timeline/iv-shasta-visits",
+      "kind": "timeline",
+      "collection": "inherent-vice",
+      "sheet": "inherent-vice-timeline",
+      "event": "iv-shasta-visits",
+      "localId": "iv-shasta-visits",
+      "path": "data/inherent-vice-timeline/geography.json",
+      "pointer": "/events/4",
+      "atlasLocator": "Ch. 1 · Shasta Visits Doc",
+      "locator": "Inherent Vice 1, opening paragraph and Pipeline",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/order-late-reports.json",
+        "pointer": "/claims/4",
+        "role": "evidence"
+      },
+      "id": "calendar-tuesday",
+      "refs": [
+        54
+      ],
+      "observation": "Denis and a recurring pizza deal supply a Tuesday cue.",
+      "facet": "weekday cue",
+      "readingCue": "A weekday does not identify a day of the month."
+    },
+    "calendar-deadline": {
+      "work": "Vineland",
+      "key": "event/vineland-timeline/vl-cucumber-jump",
+      "kind": "timeline",
+      "collection": "vineland",
+      "sheet": "vineland-timeline",
+      "event": "vl-cucumber-jump",
+      "localId": "vl-cucumber-jump",
+      "path": "data/vineland-timeline/geography.json",
+      "pointer": "/events/16",
+      "atlasLocator": "Ch. 1 · Zoyd’s Televised Jump",
+      "locator": "Ch. 1 · blue jays, disability notice",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/clock-america.json",
+        "pointer": "/works/0/passages/0",
+        "role": "evidence"
+      },
+      "id": "calendar-deadline",
+      "refs": [
+        55
+      ],
+      "observation": "Zoyd has less than a week until the annual demonstration is due.",
+      "facet": "upper bound",
+      "readingCue": "A deadline restricts the latest possible date without selecting a day."
+    },
+    "calendar-chime": {
+      "work": "Anathem",
+      "key": "event/anathem/chime",
+      "kind": "starter",
+      "collection": "anathem",
+      "localId": "chime",
+      "path": "research/expansion-v2/anathem.json",
+      "pointer": "/timeline/events/5",
+      "locator": "Chime",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "calendar-chime",
+      "refs": [
+        56
+      ],
+      "observation": "Provener interrupts the interview.",
+      "facet": "audible interruption",
+      "readingCue": "Compare the sound with a visible count."
+    },
+    "calendar-face": {
+      "work": "Anathem",
+      "key": "event/anathem/dial",
+      "kind": "starter",
+      "collection": "anathem",
+      "localId": "dial",
+      "path": "research/expansion-v2/anathem.json",
+      "pointer": "/timeline/events/8",
+      "locator": "Garden entry",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "calendar-face",
+      "refs": [
+        56
+      ],
+      "observation": "The south dial gives ten minutes remaining.",
+      "facet": "remaining interval",
+      "readingCue": "Retain the countdown’s explicit direction."
+    },
+    "calendar-lauds": {
+      "work": "The Name of the Rose",
+      "key": "event/name-of-the-rose/doubt",
+      "kind": "starter",
+      "collection": "name-of-the-rose",
+      "localId": "doubt",
+      "path": "research/expansion-v2/name-of-the-rose.json",
+      "pointer": "/events/39",
+      "locator": "Day 6 · Lauds",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "calendar-lauds",
+      "refs": [
+        57
+      ],
+      "observation": "Adso doubts whether the hour really is Lauds.",
+      "facet": "uncertain office",
+      "readingCue": "A section heading can be more definite than its narrator."
+    }
+  },
+  "atlases": [
+    {
+      "id": "bootstrap",
+      "title": "Bootstrap and predestination loops",
+      "question": "What comes back, and does an earlier version actually depend on the return?",
+      "interpretation": "Start at the book identified by Tannhaus. A report that its text came to him before he wrote it supports an inquiry about provenance. An edition, a copy, a set of plans and instructions conveyed in conversation can each have different journeys. Put the letter on a separate path. Its feedback claim comes through an official guide, so the primary-only view cannot silently keep that edge. The game log in Outer Wilds also distinguishes an observed temporal inversion from a design for feeding information back.",
+      "evidence": "inferred",
+      "view": {
+        "grammar": "fork-tree",
+        "layout": "Give each state a local date lane, a personal rank and an information version. Add a return arc only where the later information is attested as an input.",
+        "action": "Switch the proposed object from content to physical carrier and back. Keep unproven dependency links open and show a question mark at the missing step."
+      },
+      "order": [
+        "bootstrap-book",
+        "bootstrap-letter",
+        "bootstrap-offset",
+        "bootstrap-plan",
+        "bootstrap-switch",
+        "bootstrap-staff",
+        "bootstrap-havana",
+        "bootstrap-child",
+        "bootstrap-eves",
+        "bootstrap-night"
+      ],
+      "links": [
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "bootstrap-book",
+          "to": "bootstrap-letter",
+          "reversible": true,
+          "forward": "#dark-timeline?view=timeline&focus=event%2Fdark-timeline%2Fdk-a2019-michael&from=event%2Fdark-timeline%2Fdk-a1953-tannhaus",
+          "back": "#dark-timeline?view=timeline&focus=event%2Fdark-timeline%2Fdk-a1953-tannhaus&from=event%2Fdark-timeline%2Fdk-a2019-michael",
+          "comparison": [
+            "text arrives first",
+            "feedback claim"
+          ],
+          "prompt": "Separate the reported content from the itinerary of a copy.",
+          "refs": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "bootstrap-letter",
+          "to": "bootstrap-offset",
+          "reversible": true,
+          "forward": "#outer-wilds?view=evidence&focus=event%2Fouter-wilds%2Fwhite&from=event%2Fdark-timeline%2Fdk-a2019-michael",
+          "back": "#dark-timeline?view=timeline&focus=event%2Fdark-timeline%2Fdk-a2019-michael&from=event%2Fouter-wilds%2Fwhite",
+          "comparison": [
+            "feedback claim",
+            "negative interval"
+          ],
+          "prompt": "The letter must retain its own carrier and source class.",
+          "refs": [
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "bootstrap-offset",
+          "to": "bootstrap-plan",
+          "reversible": true,
+          "forward": "#outer-wilds?view=evidence&focus=event%2Fouter-wilds%2Fcycle&from=event%2Fouter-wilds%2Fwhite",
+          "back": "#outer-wilds?view=evidence&focus=event%2Fouter-wilds%2Fwhite&from=event%2Fouter-wilds%2Fcycle",
+          "comparison": [
+            "negative interval",
+            "designed return"
+          ],
+          "prompt": "Is the discrepancy deliberately used to produce an earlier input?",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "bootstrap-plan",
+          "to": "bootstrap-switch",
+          "reversible": true,
+          "forward": "#outer-wilds?view=evidence&focus=event%2Fouter-wilds%2Fdisable&from=event%2Fouter-wilds%2Fcycle",
+          "back": "#outer-wilds?view=evidence&focus=event%2Fouter-wilds%2Fcycle&from=event%2Fouter-wilds%2Fdisable",
+          "comparison": [
+            "designed return",
+            "conditional break"
+          ],
+          "prompt": "Test the proposal against its stated conditions.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "bootstrap-switch",
+          "to": "bootstrap-staff",
+          "reversible": true,
+          "forward": "#covenant-timeline?view=timeline&focus=event%2Fcovenant-timeline%2Ftc-staff-recovered&from=event%2Fouter-wilds%2Fdisable",
+          "back": "#outer-wilds?view=evidence&focus=event%2Fouter-wilds%2Fdisable&from=event%2Fcovenant-timeline%2Ftc-staff-recovered",
+          "comparison": [
+            "conditional break",
+            "recovery"
+          ],
+          "prompt": "A condition for breaking a process need not describe an enacted ending.",
+          "refs": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "bootstrap-staff",
+          "to": "bootstrap-havana",
+          "reversible": true,
+          "forward": "#pirate-freedom-timeline?view=timeline&focus=event%2Fpirate-freedom-timeline%2Fpf-gate-slip&from=event%2Fcovenant-timeline%2Ftc-staff-recovered",
+          "back": "#covenant-timeline?view=timeline&focus=event%2Fcovenant-timeline%2Ftc-staff-recovered&from=event%2Fpirate-freedom-timeline%2Fpf-gate-slip",
+          "comparison": [
+            "recovery",
+            "displacement"
+          ],
+          "prompt": "Check whether retrieval explains the object’s original creation.",
+          "refs": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "bootstrap-havana",
+          "to": "bootstrap-child",
+          "reversible": true,
+          "forward": "#hyperion-timeline?view=timeline&focus=event%2Fhyperion-timeline%2Fsevern-dreams&from=event%2Fpirate-freedom-timeline%2Fpf-gate-slip",
+          "back": "#pirate-freedom-timeline?view=timeline&focus=event%2Fpirate-freedom-timeline%2Fpf-gate-slip&from=event%2Fhyperion-timeline%2Fsevern-dreams",
+          "comparison": [
+            "displacement",
+            "decreasing age"
+          ],
+          "prompt": "Missing landmarks do not establish a closed path.",
+          "refs": [
+            6,
+            7
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "bootstrap-child",
+          "to": "bootstrap-eves",
+          "reversible": true,
+          "forward": "#borges?view=evidence&focus=event%2Fborges%2Feves&from=event%2Fhyperion-timeline%2Fsevern-dreams",
+          "back": "#hyperion-timeline?view=timeline&focus=event%2Fhyperion-timeline%2Fsevern-dreams&from=event%2Fborges%2Feves",
+          "comparison": [
+            "decreasing age",
+            "reverse exposition"
+          ],
+          "prompt": "Test whether the decreasing variable ever supplies its own cause.",
+          "refs": [
+            7,
+            8
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "bootstrap-eves",
+          "to": "bootstrap-night",
+          "reversible": true,
+          "forward": "#stormlight?view=evidence&focus=event%2Fstormlight%2Fsurvive&from=event%2Fborges%2Feves",
+          "back": "#borges?view=evidence&focus=event%2Fborges%2Feves&from=event%2Fstormlight%2Fsurvive",
+          "comparison": [
+            "reverse exposition",
+            "refusal contemplated"
+          ],
+          "prompt": "A reading sequence can run backward with no time travel at all.",
+          "refs": [
+            8,
+            9
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "endpoints": [
+            "bootstrap-book",
+            "bootstrap-letter"
+          ],
+          "expected": "Filtering secondary evidence removes the letter comparison. The dialogue retains a transcription caveat.",
+          "evidence": "inferred",
+          "refs": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "endpoints": [
+            "bootstrap-offset",
+            "bootstrap-plan",
+            "bootstrap-switch"
+          ],
+          "expected": "Timing, intention and the hypothetical interruption stay separate under either direction of traversal.",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "endpoints": [
+            "bootstrap-staff",
+            "bootstrap-child",
+            "bootstrap-eves"
+          ],
+          "expected": "Opening a past, counting down an age and reversing exposition generate no bootstrap edge by themselves.",
+          "evidence": "inferred",
+          "refs": [
+            4,
+            5,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deep",
+      "title": "Deep time and dying earths",
+      "question": "How does an ending become observable from within a world?",
+      "interpretation": "The seer can report disappearance and return. Cugel can see an old sun in the sea. The game log can reinterpret a failed intervention against a natural end. Those are different ways of warranting an epoch boundary. Retain the small visual clue in Vance even when the display spans millions of external years elsewhere. Present the two accounts of the returning gods as parallel witnesses to a single renewal.",
+      "evidence": "inferred",
+      "view": {
+        "grammar": "phase",
+        "layout": "Set origin, exhaustion, rupture and return in categorical columns. Render observations below the phases and any numerical measurements in an attached local strip.",
+        "action": "Toggle the presence of a returning person, object or pattern. Keep creation, exhaustion and recurrence independently selectable."
+      },
+      "order": [
+        "deep-seventh",
+        "deep-angel",
+        "deep-cycle",
+        "deep-age",
+        "deep-year",
+        "deep-sink",
+        "deep-pieces",
+        "deep-gods",
+        "deep-red",
+        "deep-test",
+        "deep-end",
+        "deep-past",
+        "deep-clock"
+      ],
+      "links": [
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "deep-seventh",
+          "to": "deep-angel",
+          "reversible": true,
+          "forward": "#paradise-lost?view=evidence&focus=event%2Fparadise-lost%2Fcreation&from=verse%2FengDRA%2FGEN%2F2%253A2",
+          "back": "#engDRA?view=reader&focus=verse%2FengDRA%2FGEN%2F2%253A2&from=event%2Fparadise-lost%2Fcreation",
+          "comparison": [
+            "rest",
+            "retrospect"
+          ],
+          "prompt": "Compare direct narration with a later telling inside another work.",
+          "refs": [
+            10,
+            11
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "deep-angel",
+          "to": "deep-cycle",
+          "reversible": true,
+          "forward": "#engDRA?view=reader&focus=verse%2FengDRA%2FECC%2F1%253A9&from=event%2Fparadise-lost%2Fcreation",
+          "back": "#paradise-lost?view=evidence&focus=event%2Fparadise-lost%2Fcreation&from=verse%2FengDRA%2FECC%2F1%253A9",
+          "comparison": [
+            "retrospect",
+            "recurrence"
+          ],
+          "prompt": "Keep the audience’s day outside the narrated creation.",
+          "refs": [
+            11,
+            12
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "deep-cycle",
+          "to": "deep-age",
+          "reversible": true,
+          "forward": "#wheel-of-time-timeline?view=timeline&focus=event%2Fwheel-of-time-timeline%2Fwot-winternight&from=verse%2FengDRA%2FECC%2F1%253A9",
+          "back": "#engDRA?view=reader&focus=verse%2FengDRA%2FECC%2F1%253A9&from=event%2Fwheel-of-time-timeline%2Fwot-winternight",
+          "comparison": [
+            "recurrence",
+            "fading memory"
+          ],
+          "prompt": "Test recurrence as an assertion before assigning a period.",
+          "refs": [
+            12,
+            13
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "deep-age",
+          "to": "deep-year",
+          "reversible": true,
+          "forward": "#wheel-of-time-timeline?view=timeline&focus=event%2Fwheel-of-time-timeline%2Fwot-strike&from=event%2Fwheel-of-time-timeline%2Fwot-winternight",
+          "back": "#wheel-of-time-timeline?view=timeline&focus=event%2Fwheel-of-time-timeline%2Fwot-winternight&from=event%2Fwheel-of-time-timeline%2Fwot-strike",
+          "comparison": [
+            "fading memory",
+            "lower bound"
+          ],
+          "prompt": "What survives a cycle if memory does not?",
+          "refs": [
+            13,
+            14
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "deep-year",
+          "to": "deep-sink",
+          "reversible": true,
+          "forward": "#eddas?view=evidence&focus=event%2Feddas%2Fsink&from=event%2Fwheel-of-time-timeline%2Fwot-strike",
+          "back": "#wheel-of-time-timeline?view=timeline&focus=event%2Fwheel-of-time-timeline%2Fwot-strike&from=event%2Feddas%2Fsink",
+          "comparison": [
+            "lower bound",
+            "submergence"
+          ],
+          "prompt": "A remembered interval constrains a past episode without timing a full turn.",
+          "refs": [
+            14,
+            15
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "deep-sink",
+          "to": "deep-pieces",
+          "reversible": true,
+          "forward": "#eddas?view=evidence&focus=event%2Feddas%2Ftables&from=event%2Feddas%2Fsink",
+          "back": "#eddas?view=evidence&focus=event%2Feddas%2Fsink&from=event%2Feddas%2Ftables",
+          "comparison": [
+            "submergence",
+            "recovered objects"
+          ],
+          "prompt": "Follow the returning object.",
+          "refs": [
+            15
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "deep-pieces",
+          "to": "deep-gods",
+          "reversible": true,
+          "forward": "#eddas?view=evidence&focus=event%2Feddas%2Freturn&from=event%2Feddas%2Ftables",
+          "back": "#eddas?view=evidence&focus=event%2Feddas%2Ftables&from=event%2Feddas%2Freturn",
+          "comparison": [
+            "recovered objects",
+            "returning actors"
+          ],
+          "prompt": "Compare survival with a distinct account in another witness.",
+          "refs": [
+            15,
+            16
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "deep-gods",
+          "to": "deep-red",
+          "reversible": true,
+          "forward": "#dying-earth-timeline?view=timeline&focus=event%2Fdying-earth-timeline%2Fde-flutic-scales&from=event%2Feddas%2Freturn",
+          "back": "#eddas?view=evidence&focus=event%2Feddas%2Freturn&from=event%2Fdying-earth-timeline%2Fde-flutic-scales",
+          "comparison": [
+            "returning actors",
+            "visible age"
+          ],
+          "prompt": "Keep the two texts side by side.",
+          "refs": [
+            16,
+            17
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "deep-red",
+          "to": "deep-test",
+          "reversible": true,
+          "forward": "#outer-wilds?view=evidence&focus=event%2Fouter-wilds%2Fstation&from=event%2Fdying-earth-timeline%2Fde-flutic-scales",
+          "back": "#dying-earth-timeline?view=timeline&focus=event%2Fdying-earth-timeline%2Fde-flutic-scales&from=event%2Fouter-wilds%2Fstation",
+          "comparison": [
+            "visible age",
+            "failed intervention"
+          ],
+          "prompt": "An observable color carries no extinction date.",
+          "refs": [
+            17,
+            3
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "deep-test",
+          "to": "deep-end",
+          "reversible": true,
+          "forward": "#outer-wilds?view=evidence&focus=event%2Fouter-wilds%2Fnatural&from=event%2Fouter-wilds%2Fstation",
+          "back": "#outer-wilds?view=evidence&focus=event%2Fouter-wilds%2Fstation&from=event%2Fouter-wilds%2Fnatural",
+          "comparison": [
+            "failed intervention",
+            "natural end"
+          ],
+          "prompt": "A failed intervention complicates the next causal reading.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "deep-end",
+          "to": "deep-past",
+          "reversible": true,
+          "forward": "#culture?view=evidence&focus=event%2Fculture%2Fpreserve&from=event%2Fouter-wilds%2Fnatural",
+          "back": "#outer-wilds?view=evidence&focus=event%2Fouter-wilds%2Fnatural&from=event%2Fculture%2Fpreserve",
+          "comparison": [
+            "natural end",
+            "planetary retrospect"
+          ],
+          "prompt": "Distinguish a local explanation from a cosmic measurement.",
+          "refs": [
+            3,
+            18
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "deep-past",
+          "to": "deep-clock",
+          "reversible": true,
+          "forward": "#three-body-timeline?view=timeline&focus=event%2Fthree-body-timeline%2Fdeath-line-rupture&from=event%2Fculture%2Fpreserve",
+          "back": "#culture?view=evidence&focus=event%2Fculture%2Fpreserve&from=event%2Fthree-body-timeline%2Fdeath-line-rupture",
+          "comparison": [
+            "planetary retrospect",
+            "measurement"
+          ],
+          "prompt": "Keep the temporal jump at the point of narration.",
+          "refs": [
+            18,
+            19
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "endpoints": [
+            "deep-seventh",
+            "deep-angel"
+          ],
+          "expected": "One creation account in each work remains independently addressable even when the day labels coincide.",
+          "evidence": "inferred",
+          "refs": [
+            10,
+            11
+          ]
+        },
+        {
+          "endpoints": [
+            "deep-sink",
+            "deep-pieces",
+            "deep-gods"
+          ],
+          "expected": "The two Edda witnesses cannot generate two sequential destructions of one world.",
+          "evidence": "inferred",
+          "refs": [
+            15,
+            16
+          ]
+        },
+        {
+          "endpoints": [
+            "deep-red",
+            "deep-clock"
+          ],
+          "expected": "Only the external estimate on the final row carries the stated numerical error. The sun’s visible appearance supplies no date.",
+          "evidence": "inferred",
+          "refs": [
+            17,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flight",
+      "title": "Relativistic flight and light-lag",
+      "question": "Which readings belong to a traveller, a signal, an observer or an institution?",
+      "interpretation": "Measure three different separations. The elapsed years in the other frame of Halo’s crossing are discussed alongside an independent distance. A conversation with a long return path constrains who can decide in time. An archive delivered late to a school adds a third separation between a death and its report. Hibernation, projected time debt and communication delay must never overwrite one another. An operational clue is whether switching the protagonist changes the interval even though the vessel stays fixed.",
+      "evidence": "inferred",
+      "view": {
+        "grammar": "itinerary-marey",
+        "layout": "Display elapsed time on parallel calibrated strips for ship, outside observer and receiver. Label range with distance units in a separate field. Draw projections with open endpoints.",
+        "action": "Compare one-way delay to feedback, then temporarily collapse the receiver strip. Suppress derived speeds whenever the distance and duration measure different segments."
+      },
+      "order": [
+        "flight-survey",
+        "flight-order",
+        "flight-approach",
+        "flight-ship",
+        "flight-terminal",
+        "flight-pause",
+        "flight-out",
+        "flight-back",
+        "flight-replay",
+        "flight-cancel",
+        "flight-lived",
+        "flight-message"
+      ],
+      "links": [
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "flight-survey",
+          "to": "flight-order",
+          "reversible": true,
+          "forward": "#hyperion-timeline?view=timeline&focus=event%2Fhyperion-timeline%2Ffinal-pilgrimage-begins&from=event%2Fcoldfire-timeline%2Fcf-halos",
+          "back": "#coldfire-timeline?view=timeline&focus=event%2Fcoldfire-timeline%2Fcf-halos&from=event%2Fhyperion-timeline%2Ffinal-pilgrimage-begins",
+          "comparison": [
+            "intended duration",
+            "predicted debt"
+          ],
+          "prompt": "The range is attached to the setting and cannot time the assessment.",
+          "refs": [
+            20,
+            21
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "flight-order",
+          "to": "flight-approach",
+          "reversible": true,
+          "forward": "#hyperion-timeline?view=timeline&focus=event%2Fhyperion-timeline%2Ffinal-pilgrimage-begins&from=event%2Fhyperion-timeline%2Ffinal-pilgrimage-begins",
+          "back": "#hyperion-timeline?view=timeline&focus=event%2Fhyperion-timeline%2Ffinal-pilgrimage-begins&from=event%2Fhyperion-timeline%2Ffinal-pilgrimage-begins",
+          "comparison": [
+            "predicted debt",
+            "remaining range"
+          ],
+          "prompt": "Keep two subjects despite one speaker.",
+          "refs": [
+            21
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "flight-approach",
+          "to": "flight-ship",
+          "reversible": true,
+          "forward": "#three-body-timeline?view=timeline&focus=event%2Fthree-body-timeline%2Fhalo-lightspeed-escape&from=event%2Fhyperion-timeline%2Ffinal-pilgrimage-begins",
+          "back": "#hyperion-timeline?view=timeline&focus=event%2Fhyperion-timeline%2Ffinal-pilgrimage-begins&from=event%2Fthree-body-timeline%2Fhalo-lightspeed-escape",
+          "comparison": [
+            "remaining range",
+            "proper time"
+          ],
+          "prompt": "Range differs from the time already spent in fugue.",
+          "refs": [
+            21,
+            22
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "flight-ship",
+          "to": "flight-terminal",
+          "reversible": true,
+          "forward": "#three-body-timeline?view=timeline&focus=event%2Fthree-body-timeline%2Fdx3906-planet-blue&from=event%2Fthree-body-timeline%2Fhalo-lightspeed-escape",
+          "back": "#three-body-timeline?view=timeline&focus=event%2Fthree-body-timeline%2Fhalo-lightspeed-escape&from=event%2Fthree-body-timeline%2Fdx3906-planet-blue",
+          "comparison": [
+            "proper time",
+            "subsequent leg"
+          ],
+          "prompt": "Keep the distance precision and the rounded dialogue distinct.",
+          "refs": [
+            22
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "flight-terminal",
+          "to": "flight-pause",
+          "reversible": true,
+          "forward": "#firefall-timeline?view=timeline&focus=event%2Ffirefall-timeline%2Fjim-call&from=event%2Fthree-body-timeline%2Fdx3906-planet-blue",
+          "back": "#three-body-timeline?view=timeline&focus=event%2Fthree-body-timeline%2Fdx3906-planet-blue&from=event%2Ffirefall-timeline%2Fjim-call",
+          "comparison": [
+            "subsequent leg",
+            "inferred distance"
+          ],
+          "prompt": "Do not attach this approach time to the interstellar crossing.",
+          "refs": [
+            22,
+            23
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "flight-pause",
+          "to": "flight-out",
+          "reversible": true,
+          "forward": "#firefall-timeline?view=timeline&focus=event%2Ffirefall-timeline%2Fbates-scrambler-capture&from=event%2Ffirefall-timeline%2Fjim-call",
+          "back": "#firefall-timeline?view=timeline&focus=event%2Ffirefall-timeline%2Fjim-call&from=event%2Ffirefall-timeline%2Fbates-scrambler-capture",
+          "comparison": [
+            "inferred distance",
+            "one way"
+          ],
+          "prompt": "Separate a conversational pause from a stated transmission estimate.",
+          "refs": [
+            23,
+            24
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "flight-out",
+          "to": "flight-back",
+          "reversible": true,
+          "forward": "#firefall-timeline?view=timeline&focus=event%2Ffirefall-timeline%2Finside&from=event%2Ffirefall-timeline%2Fbates-scrambler-capture",
+          "back": "#firefall-timeline?view=timeline&focus=event%2Ffirefall-timeline%2Fbates-scrambler-capture&from=event%2Ffirefall-timeline%2Finside",
+          "comparison": [
+            "one way",
+            "feedback"
+          ],
+          "prompt": "Test a predicted round trip against another speaker.",
+          "refs": [
+            24,
+            25
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "flight-back",
+          "to": "flight-replay",
+          "reversible": true,
+          "forward": "#expanse-timeline?view=timeline&focus=event%2Fexpanse-timeline%2Ftransport-union-boom&from=event%2Ffirefall-timeline%2Finside",
+          "back": "#firefall-timeline?view=timeline&focus=event%2Ffirefall-timeline%2Finside&from=event%2Fexpanse-timeline%2Ftransport-union-boom",
+          "comparison": [
+            "feedback",
+            "aged recording"
+          ],
+          "prompt": "Ask whether waiting for acknowledgment would help a decision.",
+          "refs": [
+            25,
+            26
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "flight-replay",
+          "to": "flight-cancel",
+          "reversible": true,
+          "forward": "#expanse-timeline?view=timeline&focus=event%2Fexpanse-timeline%2Ftransport-union-boom&from=event%2Fexpanse-timeline%2Ftransport-union-boom",
+          "back": "#expanse-timeline?view=timeline&focus=event%2Fexpanse-timeline%2Ftransport-union-boom&from=event%2Fexpanse-timeline%2Ftransport-union-boom",
+          "comparison": [
+            "aged recording",
+            "clearance"
+          ],
+          "prompt": "An old log does not tell us how long every signal took to travel.",
+          "refs": [
+            26
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "flight-cancel",
+          "to": "flight-lived",
+          "reversible": true,
+          "forward": "#sun-eater-timeline?view=timeline&focus=event%2Fsun-eater-timeline%2Fpharaoh&from=event%2Fexpanse-timeline%2Ftransport-union-boom",
+          "back": "#expanse-timeline?view=timeline&focus=event%2Fexpanse-timeline%2Ftransport-union-boom&from=event%2Fsun-eater-timeline%2Fpharaoh",
+          "comparison": [
+            "clearance",
+            "lived interval"
+          ],
+          "prompt": "Leave an unrealized passage out of the transit count.",
+          "refs": [
+            26,
+            27
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "flight-lived",
+          "to": "flight-message",
+          "reversible": true,
+          "forward": "#sun-eater-timeline?view=timeline&focus=event%2Fsun-eater-timeline%2Ffire-school&from=event%2Fsun-eater-timeline%2Fpharaoh",
+          "back": "#sun-eater-timeline?view=timeline&focus=event%2Fsun-eater-timeline%2Fpharaoh&from=event%2Fsun-eater-timeline%2Ffire-school",
+          "comparison": [
+            "lived interval",
+            "aged information"
+          ],
+          "prompt": "Check that experience belongs to the traveller and elapsed years to the external account.",
+          "refs": [
+            27,
+            28
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "endpoints": [
+            "flight-out",
+            "flight-back"
+          ],
+          "expected": "Doubling the seven-month estimate agrees with fourteen. Both values remain attributed estimates.",
+          "evidence": "inferred",
+          "refs": [
+            24,
+            25
+          ]
+        },
+        {
+          "endpoints": [
+            "flight-ship",
+            "flight-terminal"
+          ],
+          "expected": "The 52-hour and eight-day observations bind to different legs and the AU range stays with the second.",
+          "evidence": "inferred",
+          "refs": [
+            22
+          ]
+        },
+        {
+          "endpoints": [
+            "flight-survey",
+            "flight-message"
+          ],
+          "expected": "The five-year assessment and three-year wait generate no transit speed. Neither is a measured light delay.",
+          "evidence": "inferred",
+          "refs": [
+            20,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voyages",
+      "title": "Maritime and riverine odysseys",
+      "question": "Which observations justify a landing, and which only put land within sight?",
+      "interpretation": "In Acts the crew suspect land before they recognize it by name. Bellis’s coastline is visible from a moving ship. Suttree witnesses a retrieval, yet the position of an earlier death remains unresolved. Build the water layer from these local verbs of seeing, holding, reaching and recovering. Test departures and reassessments separately. A vessel marked missing can remain visible in an administrative file without any known path between its dated entries.",
+      "evidence": "inferred",
+      "view": {
+        "grammar": "itinerary-marey",
+        "layout": "Give each account a route panel and a second band for observed land, reported position, landing and identification. Draw a break where a record resumes after silence.",
+        "action": "Require an actual arrival predicate before adding a visit. Let the reader toggle documents and names independently of vessels."
+      },
+      "order": [
+        "voyages-river",
+        "voyages-bag",
+        "voyages-ship",
+        "voyages-sense",
+        "voyages-light",
+        "voyages-landing",
+        "voyages-name",
+        "voyages-hidden",
+        "voyages-again",
+        "voyages-boat",
+        "voyages-junction",
+        "voyages-body",
+        "voyages-rescue",
+        "voyages-dispatch"
+      ],
+      "links": [
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "voyages-river",
+          "to": "voyages-bag",
+          "reversible": true,
+          "forward": "#odyssey-timeline?view=timeline&focus=event%2Fodyssey-timeline%2Fod-aeolus-laestryg&from=event%2Faeneid%2Friver",
+          "back": "#aeneid?view=evidence&focus=event%2Faeneid%2Friver&from=event%2Fodyssey-timeline%2Fod-aeolus-laestryg",
+          "comparison": [
+            "direction",
+            "reversal"
+          ],
+          "prompt": "A direction can be available before an arrival.",
+          "refs": [
+            29,
+            30
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "voyages-bag",
+          "to": "voyages-ship",
+          "reversible": true,
+          "forward": "#bas-lag-timeline?view=timeline&focus=event%2Fbas-lag-timeline%2Fbl-terpsichoria&from=event%2Fodyssey-timeline%2Fod-aeolus-laestryg",
+          "back": "#odyssey-timeline?view=timeline&focus=event%2Fodyssey-timeline%2Fod-aeolus-laestryg&from=event%2Fbas-lag-timeline%2Fbl-terpsichoria",
+          "comparison": [
+            "reversal",
+            "coastline"
+          ],
+          "prompt": "Inspect the sighting without adding a landfall.",
+          "refs": [
+            30,
+            31
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "voyages-ship",
+          "to": "voyages-sense",
+          "reversible": true,
+          "forward": "#engDRA?view=reader&focus=verse%2FengDRA%2FACT%2F27%253A27&from=event%2Fbas-lag-timeline%2Fbl-terpsichoria",
+          "back": "#bas-lag-timeline?view=timeline&focus=event%2Fbas-lag-timeline%2Fbl-terpsichoria&from=verse%2FengDRA%2FACT%2F27%253A27",
+          "comparison": [
+            "coastline",
+            "approach"
+          ],
+          "prompt": "Use a local voyage clock, separate from any boarding date.",
+          "refs": [
+            31,
+            32
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "voyages-sense",
+          "to": "voyages-light",
+          "reversible": true,
+          "forward": "#engDRA?view=reader&focus=verse%2FengDRA%2FACT%2F27%253A39&from=verse%2FengDRA%2FACT%2F27%253A27",
+          "back": "#engDRA?view=reader&focus=verse%2FengDRA%2FACT%2F27%253A27&from=verse%2FengDRA%2FACT%2F27%253A39",
+          "comparison": [
+            "approach",
+            "unknown shore"
+          ],
+          "prompt": "Watch what becomes knowable in daylight.",
+          "refs": [
+            32,
+            33
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "voyages-light",
+          "to": "voyages-landing",
+          "reversible": true,
+          "forward": "#engDRA?view=reader&focus=verse%2FengDRA%2FACT%2F27%253A44&from=verse%2FengDRA%2FACT%2F27%253A39",
+          "back": "#engDRA?view=reader&focus=verse%2FengDRA%2FACT%2F27%253A39&from=verse%2FengDRA%2FACT%2F27%253A44",
+          "comparison": [
+            "unknown shore",
+            "arrival"
+          ],
+          "prompt": "What has to happen before a stop is confirmed?",
+          "refs": [
+            33,
+            34
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "voyages-landing",
+          "to": "voyages-name",
+          "reversible": true,
+          "forward": "#engDRA?view=reader&focus=verse%2FengDRA%2FACT%2F28%253A1&from=verse%2FengDRA%2FACT%2F27%253A44",
+          "back": "#engDRA?view=reader&focus=verse%2FengDRA%2FACT%2F27%253A44&from=verse%2FengDRA%2FACT%2F28%253A1",
+          "comparison": [
+            "arrival",
+            "identification"
+          ],
+          "prompt": "Keep arrival distinct from identification.",
+          "refs": [
+            34,
+            35
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "voyages-name",
+          "to": "voyages-hidden",
+          "reversible": true,
+          "forward": "#tempest?view=evidence&focus=event%2Ftempest%2Fship&from=verse%2FengDRA%2FACT%2F28%253A1",
+          "back": "#engDRA?view=reader&focus=verse%2FengDRA%2FACT%2F28%253A1&from=event%2Ftempest%2Fship",
+          "comparison": [
+            "identification",
+            "concealed vessel"
+          ],
+          "prompt": "Carry the same place across the chapter break.",
+          "refs": [
+            35,
+            36
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "voyages-hidden",
+          "to": "voyages-again",
+          "reversible": true,
+          "forward": "#dying-earth-timeline?view=timeline&focus=event%2Fdying-earth-timeline%2Fde-flutic-scales&from=event%2Ftempest%2Fship",
+          "back": "#tempest?view=evidence&focus=event%2Ftempest%2Fship&from=event%2Fdying-earth-timeline%2Fde-flutic-scales",
+          "comparison": [
+            "concealed vessel",
+            "counted displacement"
+          ],
+          "prompt": "One report can describe vessels with different fates.",
+          "refs": [
+            36,
+            37
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "voyages-again",
+          "to": "voyages-boat",
+          "reversible": true,
+          "forward": "#blood-meridian-timeline?view=timeline&focus=event%2Fblood-meridian-timeline%2Fbm-orleans&from=event%2Fdying-earth-timeline%2Fde-flutic-scales",
+          "back": "#dying-earth-timeline?view=timeline&focus=event%2Fdying-earth-timeline%2Fde-flutic-scales&from=event%2Fblood-meridian-timeline%2Fbm-orleans",
+          "comparison": [
+            "counted displacement",
+            "duration"
+          ],
+          "prompt": "A repeated account at a volume seam must not create a third crossing.",
+          "refs": [
+            37,
+            38
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "voyages-boat",
+          "to": "voyages-junction",
+          "reversible": true,
+          "forward": "#aegypt-timeline?view=timeline&focus=event%2Faegypt-timeline%2Fae-bus-ny&from=event%2Fblood-meridian-timeline%2Fbm-orleans",
+          "back": "#blood-meridian-timeline?view=timeline&focus=event%2Fblood-meridian-timeline%2Fbm-orleans&from=event%2Faegypt-timeline%2Fae-bus-ny",
+          "comparison": [
+            "duration",
+            "river order"
+          ],
+          "prompt": "An interval can be exact while intermediate stops remain unknown.",
+          "refs": [
+            38,
+            39
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "voyages-junction",
+          "to": "voyages-body",
+          "reversible": true,
+          "forward": "#suttree-timeline?view=timeline&focus=event%2Fsuttree-timeline%2Fsut-bridge-suicide&from=event%2Faegypt-timeline%2Fae-bus-ny",
+          "back": "#aegypt-timeline?view=timeline&focus=event%2Faegypt-timeline%2Fae-bus-ny&from=event%2Fsuttree-timeline%2Fsut-bridge-suicide",
+          "comparison": [
+            "river order",
+            "recovery site"
+          ],
+          "prompt": "Keep the river alignment independent of the bus route.",
+          "refs": [
+            39,
+            40
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "voyages-body",
+          "to": "voyages-rescue",
+          "reversible": true,
+          "forward": "#moby-dick-timeline?view=timeline&focus=event%2Fmoby-dick-timeline%2Fmd-epilogue&from=event%2Fsuttree-timeline%2Fsut-bridge-suicide",
+          "back": "#suttree-timeline?view=timeline&focus=event%2Fsuttree-timeline%2Fsut-bridge-suicide&from=event%2Fmoby-dick-timeline%2Fmd-epilogue",
+          "comparison": [
+            "recovery site",
+            "survivor time"
+          ],
+          "prompt": "A place of discovery cannot resolve the place of death.",
+          "refs": [
+            40,
+            41
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "voyages-rescue",
+          "to": "voyages-dispatch",
+          "reversible": true,
+          "forward": "#obra-dinn?view=evidence&focus=place%2Fobra-dinn%2Ffalmouth&from=event%2Fmoby-dick-timeline%2Fmd-epilogue",
+          "back": "#moby-dick-timeline?view=timeline&focus=event%2Fmoby-dick-timeline%2Fmd-epilogue&from=place%2Fobra-dinn%2Ffalmouth",
+          "comparison": [
+            "survivor time",
+            "administrative record"
+          ],
+          "prompt": "Restart the count after the chase.",
+          "refs": [
+            41,
+            42
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "endpoints": [
+            "voyages-sense",
+            "voyages-light",
+            "voyages-landing",
+            "voyages-name"
+          ],
+          "expected": "The four observations yield a single identified island. Recognition follows arrival in the selected verse order.",
+          "evidence": "inferred",
+          "refs": [
+            32,
+            33,
+            34,
+            35
+          ]
+        },
+        {
+          "endpoints": [
+            "voyages-bag",
+            "voyages-ship",
+            "voyages-junction"
+          ],
+          "expected": "No landfall is generated from sight alone. The bus inherits no river segment.",
+          "evidence": "inferred",
+          "refs": [
+            30,
+            31,
+            39
+          ]
+        },
+        {
+          "endpoints": [
+            "voyages-again",
+            "voyages-rescue"
+          ],
+          "expected": "The second displacement and second day afloat stay in different ordinal sequences.",
+          "evidence": "inferred",
+          "refs": [
+            37,
+            41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar",
+      "title": "Calendars, ephemerides and missing days",
+      "question": "Which discontinuities belong to labels, which to observers and which to the narrated sky?",
+      "interpretation": "Keep a successor rule for dates and a separate relation for elapsed time. The September statute changes the printed civil sequence. The disputed library episode in Mason & Dixon makes the suppressed labels narratable without revoking the rule. In Dante the turn changes the relation between the observer and the sky. In Woolf the evidence is a lag between instruments. Flattening these examples to a single hour offset would lose the mechanism of every one.",
+      "evidence": "inferred",
+      "view": {
+        "grammar": "performance-score",
+        "layout": "Stack civil labels above local time observations and put appointments in a third band. Hollow marks indicate anticipated hours. Show a broken ruler only on the affected scale.",
+        "action": "Advance one local observation at a time. Toggle the civil labels on the September sequence, with a separate control for the library account."
+      },
+      "order": [
+        "calendar-sun",
+        "calendar-dial",
+        "calendar-turn",
+        "calendar-office",
+        "calendar-frame",
+        "calendar-law",
+        "calendar-library",
+        "calendar-watch",
+        "calendar-lag",
+        "calendar-tuesday",
+        "calendar-deadline",
+        "calendar-chime",
+        "calendar-face",
+        "calendar-lauds"
+      ],
+      "links": [
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "calendar-sun",
+          "to": "calendar-dial",
+          "reversible": true,
+          "forward": "#engDRA?view=reader&focus=verse%2FengDRA%2FISA%2F38%253A8&from=verse%2FengDRA%2FJOS%2F10%253A13",
+          "back": "#engDRA?view=reader&focus=verse%2FengDRA%2FJOS%2F10%253A13&from=verse%2FengDRA%2FISA%2F38%253A8",
+          "comparison": [
+            "extended daylight",
+            "reversed sign"
+          ],
+          "prompt": "Test whether a change in observed sky implies a change in civil labels.",
+          "refs": [
+            43,
+            44
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "calendar-dial",
+          "to": "calendar-turn",
+          "reversible": true,
+          "forward": "#divine-comedy-timeline?view=timeline&focus=event%2Fdivine-comedy-timeline%2Fdc-antipodal-flip&from=verse%2FengDRA%2FISA%2F38%253A8",
+          "back": "#engDRA?view=reader&focus=verse%2FengDRA%2FISA%2F38%253A8&from=event%2Fdivine-comedy-timeline%2Fdc-antipodal-flip",
+          "comparison": [
+            "reversed sign",
+            "opposed horizons"
+          ],
+          "prompt": "Keep the instrument’s divisions distinct from hours.",
+          "refs": [
+            44,
+            45
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "calendar-turn",
+          "to": "calendar-office",
+          "reversible": true,
+          "forward": "#journey-to-the-west-timeline?view=timeline&focus=event%2Fjourney-to-the-west-timeline%2Fjttw-yellow-robe&from=event%2Fdivine-comedy-timeline%2Fdc-antipodal-flip",
+          "back": "#divine-comedy-timeline?view=timeline&focus=event%2Fdivine-comedy-timeline%2Fdc-antipodal-flip&from=event%2Fjourney-to-the-west-timeline%2Fjttw-yellow-robe",
+          "comparison": [
+            "opposed horizons",
+            "calendar ratio"
+          ],
+          "prompt": "A changed horizon need not move a body back through its own past.",
+          "refs": [
+            45,
+            46
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "calendar-office",
+          "to": "calendar-frame",
+          "reversible": true,
+          "forward": "#mason-dixon-timeline?view=timeline&focus=event%2Fmason-dixon-timeline%2Fmd-frame-opens&from=event%2Fjourney-to-the-west-timeline%2Fjttw-yellow-robe",
+          "back": "#journey-to-the-west-timeline?view=timeline&focus=event%2Fjourney-to-the-west-timeline%2Fjttw-yellow-robe&from=event%2Fmason-dixon-timeline%2Fmd-frame-opens",
+          "comparison": [
+            "calendar ratio",
+            "season"
+          ],
+          "prompt": "Keep the conversion scoped to the two realms.",
+          "refs": [
+            46,
+            47
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "calendar-frame",
+          "to": "calendar-law",
+          "reversible": true,
+          "forward": "#mason-dixon-timeline?view=timeline&focus=event%2Fmason-dixon-timeline%2Fmd-eleven-days&from=event%2Fmason-dixon-timeline%2Fmd-frame-opens",
+          "back": "#mason-dixon-timeline?view=timeline&focus=event%2Fmason-dixon-timeline%2Fmd-frame-opens&from=event%2Fmason-dixon-timeline%2Fmd-eleven-days",
+          "comparison": [
+            "season",
+            "civil rule"
+          ],
+          "prompt": "Do not infer a day for the storyteller from a day in the story.",
+          "refs": [
+            47,
+            48
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "calendar-law",
+          "to": "calendar-library",
+          "reversible": true,
+          "forward": "#mason-dixon-timeline?view=timeline&focus=event%2Fmason-dixon-timeline%2Fmd-lost-eleven-detour&from=event%2Fmason-dixon-timeline%2Fmd-eleven-days",
+          "back": "#mason-dixon-timeline?view=timeline&focus=event%2Fmason-dixon-timeline%2Fmd-eleven-days&from=event%2Fmason-dixon-timeline%2Fmd-lost-eleven-detour",
+          "comparison": [
+            "civil rule",
+            "disputed report"
+          ],
+          "prompt": "Compare the statutory sequence with a disputed report about its missing numbers.",
+          "refs": [
+            48,
+            49,
+            50
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "calendar-library",
+          "to": "calendar-watch",
+          "reversible": true,
+          "forward": "#ulysses-timeline?view=timeline&focus=event%2Fulysses-timeline%2Ful-ep10-sync&from=event%2Fmason-dixon-timeline%2Fmd-lost-eleven-detour",
+          "back": "#mason-dixon-timeline?view=timeline&focus=event%2Fmason-dixon-timeline%2Fmd-lost-eleven-detour&from=event%2Fulysses-timeline%2Ful-ep10-sync",
+          "comparison": [
+            "disputed report",
+            "instrument"
+          ],
+          "prompt": "A claim about the omitted labels need not become an extra public date.",
+          "refs": [
+            49,
+            50,
+            51
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "calendar-watch",
+          "to": "calendar-lag",
+          "reversible": true,
+          "forward": "#mrs-dalloway-timeline?view=timeline&focus=event%2Fmrs-dalloway-timeline%2Fmdal-1530-window&from=event%2Fulysses-timeline%2Ful-ep10-sync",
+          "back": "#ulysses-timeline?view=timeline&focus=event%2Fulysses-timeline%2Ful-ep10-sync&from=event%2Fmrs-dalloway-timeline%2Fmdal-1530-window",
+          "comparison": [
+            "instrument",
+            "instrument lag"
+          ],
+          "prompt": "The episode’s schematic hour is a separate editorial key.",
+          "refs": [
+            51,
+            52,
+            53
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "calendar-lag",
+          "to": "calendar-tuesday",
+          "reversible": true,
+          "forward": "#inherent-vice-timeline?view=timeline&focus=event%2Finherent-vice-timeline%2Fiv-shasta-visits&from=event%2Fmrs-dalloway-timeline%2Fmdal-1530-window",
+          "back": "#mrs-dalloway-timeline?view=timeline&focus=event%2Fmrs-dalloway-timeline%2Fmdal-1530-window&from=event%2Finherent-vice-timeline%2Fiv-shasta-visits",
+          "comparison": [
+            "instrument lag",
+            "weekday cue"
+          ],
+          "prompt": "Preserve the relative lag even if the absolute minute is hidden.",
+          "refs": [
+            52,
+            53,
+            54
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "calendar-tuesday",
+          "to": "calendar-deadline",
+          "reversible": true,
+          "forward": "#vineland-timeline?view=timeline&focus=event%2Fvineland-timeline%2Fvl-cucumber-jump&from=event%2Finherent-vice-timeline%2Fiv-shasta-visits",
+          "back": "#inherent-vice-timeline?view=timeline&focus=event%2Finherent-vice-timeline%2Fiv-shasta-visits&from=event%2Fvineland-timeline%2Fvl-cucumber-jump",
+          "comparison": [
+            "weekday cue",
+            "upper bound"
+          ],
+          "prompt": "A weekday does not identify a day of the month.",
+          "refs": [
+            54,
+            55
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "calendar-deadline",
+          "to": "calendar-chime",
+          "reversible": true,
+          "forward": "#anathem?view=evidence&focus=event%2Fanathem%2Fchime&from=event%2Fvineland-timeline%2Fvl-cucumber-jump",
+          "back": "#vineland-timeline?view=timeline&focus=event%2Fvineland-timeline%2Fvl-cucumber-jump&from=event%2Fanathem%2Fchime",
+          "comparison": [
+            "upper bound",
+            "audible interruption"
+          ],
+          "prompt": "A deadline restricts the latest possible date without selecting a day.",
+          "refs": [
+            55,
+            56
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "calendar-chime",
+          "to": "calendar-face",
+          "reversible": true,
+          "forward": "#anathem?view=evidence&focus=event%2Fanathem%2Fdial&from=event%2Fanathem%2Fchime",
+          "back": "#anathem?view=evidence&focus=event%2Fanathem%2Fchime&from=event%2Fanathem%2Fdial",
+          "comparison": [
+            "audible interruption",
+            "remaining interval"
+          ],
+          "prompt": "Compare the sound with a visible count.",
+          "refs": [
+            56
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "calendar-face",
+          "to": "calendar-lauds",
+          "reversible": true,
+          "forward": "#name-of-the-rose?view=evidence&focus=event%2Fname-of-the-rose%2Fdoubt&from=event%2Fanathem%2Fdial",
+          "back": "#anathem?view=evidence&focus=event%2Fanathem%2Fdial&from=event%2Fname-of-the-rose%2Fdoubt",
+          "comparison": [
+            "remaining interval",
+            "uncertain office"
+          ],
+          "prompt": "Retain the countdown’s explicit direction.",
+          "refs": [
+            56,
+            57
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "endpoints": [
+            "calendar-law",
+            "calendar-library"
+          ],
+          "expected": "Moving forward one natural day after 2 September reaches 14 September under the stated rule. The reported visit never alters that successor.",
+          "evidence": "inferred",
+          "refs": [
+            48,
+            49,
+            50
+          ]
+        },
+        {
+          "endpoints": [
+            "calendar-watch",
+            "calendar-lag"
+          ],
+          "expected": "The first reading belongs to Conmee. The two-minute lag belongs to an unnamed London clock. No cross-city synchronization follows.",
+          "evidence": "inferred",
+          "refs": [
+            51,
+            52,
+            53
+          ]
+        },
+        {
+          "endpoints": [
+            "calendar-office",
+            "calendar-lauds",
+            "calendar-face"
+          ],
+          "expected": "A realm conversion cannot be applied to the monastic hours or the dial. Each has a separate denominator.",
+          "evidence": "inferred",
+          "refs": [
+            46,
+            57,
+            56
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "timeline": [
+      "aegypt",
+      "bas-lag",
+      "blood-meridian",
+      "coldfire",
+      "covenant",
+      "dark",
+      "divine-comedy",
+      "dying-earth",
+      "expanse",
+      "firefall",
+      "hyperion",
+      "inherent-vice",
+      "journey-to-the-west",
+      "mason-dixon",
+      "moby-dick",
+      "mrs-dalloway",
+      "odyssey",
+      "pirate-freedom",
+      "sun-eater",
+      "suttree",
+      "three-body",
+      "ulysses",
+      "vineland",
+      "wheel-of-time"
+    ],
+    "verse": [
+      "engDRA"
+    ],
+    "starter": [
+      "aeneid",
+      "anathem",
+      "borges",
+      "culture",
+      "eddas",
+      "name-of-the-rose",
+      "obra-dinn",
+      "outer-wilds",
+      "paradise-lost",
+      "stormlight",
+      "tempest"
+    ]
+  },
+  "counts": {
+    "endpoints": 63,
+    "atlases": 5,
+    "citations": 58,
+    "links": 58
+  }
+}

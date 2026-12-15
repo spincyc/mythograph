@@ -1,0 +1,3801 @@
+{
+  "title": "Witnesses and forms · Archives, houses, selves, maps and editorial frames",
+  "targets": [
+    "elderlings-timeline",
+    "solar-cycle-timeline",
+    "black-company-timeline",
+    "first-law-timeline",
+    "empire-of-salt-timeline",
+    "engDRA",
+    "hamlet",
+    "borges",
+    "the-wire",
+    "brothers-karamazov",
+    "rashomon",
+    "name-of-the-rose",
+    "piranesi-timeline",
+    "gormenghast-timeline",
+    "babel-timeline",
+    "invisible-cities",
+    "house-of-leaves",
+    "odyssey-timeline",
+    "earthsea-timeline",
+    "malazan-timeline",
+    "dune-timeline",
+    "culture",
+    "metamorphoses",
+    "broken-earth-timeline",
+    "hundred-years",
+    "treasure-island",
+    "little-big-timeline",
+    "second-apocalypse-timeline",
+    "gravitys-rainbow-timeline",
+    "obra-dinn",
+    "mahabharata",
+    "don-quixote",
+    "frankenstein",
+    "wizard-knight-timeline",
+    "sorcerers-house-timeline",
+    "zafon-timeline",
+    "middle-earth-timeline",
+    "locked-tomb"
+  ],
+  "summary": "Five comparative walks separate changes to a document, the reachability of a room, recognition of a person, authority over a map and responsibility for transmission.",
+  "confidence": "Addresses checked against local records. Evidence class follows each cited witness. Alignments and controls are editorial interpretations.",
+  "scope": "The comparison unit is a reported act of reading, remembering or crossing. A hidden identity and an absent map label pose different questions. Keep revisions, doubtful attributions and changed viewpoints visible in their original contexts. No row treats a second account as independent merely because it appears later.",
+  "baseline": "2b37264714503e9594810ba2f6384fc356373f25",
+  "registry": "research/unification-deep/cross-sheet-graph.json",
+  "conventions": {
+    "citationIndex": "Zero-based refs into this file. Primary covers what an edition, excerpt, embedded document, screen transcript or artefact reports. Check each source’s access and language. Secondary marks a guide or critical account. Disputed leaves alternatives open. Atlas links, facet assignments, grouping and controls are inferred.",
+    "anchors": "Paths are repository relative. Resolve RFC 6901 pointers only after checking localId against the addressed record’s id. If positions drift, resolve by that ID within the same table. A line number is a one-based hint for the Bible. Verify book, chapter and verse against the prefix instead of trusting the line alone.",
+    "links": "Keys use the cross-sheet graph. URL fragments are proposed routes. Preserve each endpoint ID in history outside the fragment. Distinct passages can share one focus key. A context link is an entrance to a related card. The separate locator and provenance pointer identify the actual passage used in the comparison.",
+    "witnesses": "Observations belong to their sources. Exceptions are explicit. A transcript attests words without certifying the shot. A cast list gives a state without dating the transfer. A story within a story retains its speaker. No inference licenses entity merging or shared calendar conversion."
+  },
+  "navigation": {
+    "order": "Traverse order in either direction. Save the caller’s view, assumptions and selected row. Restore on back. Read edges in the specified direction when reporting the comparative inference.",
+    "filter": "Keep a link only if both rows remain eligible. A hidden middle row breaks the path. Never connect its neighbours automatically. Resolve duplicate event keys by endpoint ID and passage, preserving each witness.",
+    "test": "With disputed or secondary rows hidden, preserve the initial ordering of remaining endpoints and show any gap. A return trip restores exact endpoint ID, including when two rows share a live event."
+  },
+  "sources": [
+    "https://prhcomics.com/book/?isbn=9780593722824",
+    "https://us.macmillan.com/books/9781250827043/shadowclaw/",
+    "https://us.macmillan.com/books/9781429966344/theurthofthenewsun/",
+    "https://us.macmillan.com/books/9781466831124/dreamsofsteel/",
+    "https://joeabercrombie.com/books/the-blade-itself/",
+    "https://catalogue.immateriel.fr/resources/ad/80/e807ba258f59d69f9dda532139ca.epub",
+    "https://ebible.org/engDRA/JER36.htm#V4",
+    "https://ebible.org/engDRA/JER36.htm#V23",
+    "https://ebible.org/engDRA/JER36.htm#V32",
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/",
+    "https://mercaba.org/SANLUIS/ALiteratura/Literatura%20contempor%C3%A1nea/Borges/Jorge%20Luis%20Borges%20-%20Ficciones%201956.pdf",
+    "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?tv-show=the-wire&episode=s05e10",
+    "https://itunes.apple.com/lookup?id=286103630&entity=tvEpisode&country=us",
+    "https://www.gutenberg.org/cache/epub/28054/pg28054-images.html",
+    "https://thesuccessfulscreenwriter.com/wp-content/uploads/Rashomon-Continuity-Script.pdf",
+    "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf",
+    "https://www.everand.com/book/471698878/Piranesi",
+    "https://www.shelf-awareness.com/readers/2020-09-15/the_joining_of_three_tides.html",
+    "https://www.fadedpage.com/books/20240108/html.php",
+    "https://universeinwords.blogspot.com/2015/05/spotlight-senlin-ascends-by-josiah.html",
+    "https://worldswithoutend.com/novel.asp?ID=27918",
+    "https://learningfromqatar.net/sites/default/files/documents/italo-calvino-invisible-cities.pdf",
+    "https://insight.randomhouse.com/widget/v4/?isbn=9780375420528",
+    "https://sites.lafayette.edu/belletts/files/2010/07/House-of-Leaves.pdf",
+    "https://essexmyth.wordpress.com/wp-content/uploads/2015/03/jorge-luis-borges-labyrinths.pdf",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap02",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241618042/9780241618042-sample.pdf",
+    "https://us.macmillan.com/books/9780765348814/houseofchains/",
+    "https://www.everand.com/book/766527096/Heretics-of-Dune",
+    "https://bingebooks.com/book/excession",
+    "https://www.poetryintranslation.com/PITBR/Latin/Metamorph.php",
+    "https://www.poetryintranslation.com/PITBR/Latin/Metamorph4.php",
+    "https://ebible.org/engDRA/LUK24.htm#V16",
+    "https://es.everand.com/book/833347526/El-cielo-de-piedra-La-Tierra-Fragmentada-3",
+    "https://openlibrary.org/books/OL25941433M/The_Fifth_Season",
+    "https://etheses.bham.ac.uk/id/eprint/13395/12/Katz2023PhD.pdf#page=115",
+    "https://writingexcuses.com/19-46-an-interview-on-structure-with-n-k-jemisin/",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP10.HTM",
+    "https://ebible.org/engDRA/JOS18.htm#V4",
+    "https://ebible.org/engDRA/JOS18.htm#V9",
+    "https://www.gutenberg.org/cache/epub/120/pg120.txt",
+    "https://littlebig25.com/LB25bk1ch1.pdf",
+    "https://www.grimdarkmagazine.com/excerpt-the-unholy-consult-by-r-scott-bakker-what-has-come-before/",
+    "https://penguinrandomhouselibrary.com/book/?isbn=9781101594650",
+    "https://obradinn.com/img/shots/Book-03.png",
+    "https://gametoolforge.com/obra-dinn/folio/deck.png",
+    "https://ebible.org/engDRA/LUK01.htm#V2",
+    "https://ebible.org/engDRA/LUK01.htm#V3",
+    "https://www.gutenberg.org/cache/epub/15474/pg15474.txt",
+    "https://www.gutenberg.org/cache/epub/15475/pg15475.txt",
+    "https://www.gutenberg.org/cache/epub/996/pg996.txt",
+    "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap24",
+    "https://us.macmillan.com/books/9781250210401/theknight/",
+    "https://us.macmillan.com/books/9781429991773/thesorcerershouse/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-41-44/",
+    "https://www.carlosruizzafon.com/descargas_web/primer_capitol/Fragmento-EL_LABERINTO_DE_LOS_ESPIRITUS.pdf",
+    "https://www.everand.com/book/574409308/The-Fellowship-Of-The-Ring-Being-the-First-Part-of-The-Lord-of-the-Rings",
+    "https://insight.randomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780375420528&pPageID=9",
+    "https://bingebooks.com/book/nona-the-ninth"
+  ],
+  "citations": [
+    {
+      "url": "https://prhcomics.com/book/?isbn=9780593722824",
+      "type": "primary",
+      "label": "Robin Hobb, Assassin’s Apprentice, Del Rey sample, chapter 1, The Earliest History"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781250827043/shadowclaw/",
+      "type": "primary",
+      "label": "Gene Wolfe, Shadow & Claw, The Shadow of the Torturer, Macmillan excerpt"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781429966344/theurthofthenewsun/",
+      "type": "primary",
+      "label": "The Solar Cycle · The Urth of the New Sun I, opening account of the duplicate"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781466831124/dreamsofsteel/",
+      "type": "primary",
+      "label": "Glen Cook, Dreams of Steel, chapter 1, Lady’s preamble"
+    },
+    {
+      "url": "https://joeabercrombie.com/books/the-blade-itself/",
+      "type": "primary",
+      "label": "Joe Abercrombie, The Blade Itself, author’s excerpt, The End"
+    },
+    {
+      "url": "https://catalogue.immateriel.fr/resources/ad/80/e807ba258f59d69f9dda532139ca.epub",
+      "type": "primary",
+      "label": "C. F. Iggulden, Darien, tr. Benjamin Kuntzer, Bragelonne, ISBN 9791028111878, French EPUB sample, part 1, chapters 1 and 2"
+    },
+    {
+      "url": "https://ebible.org/engDRA/JER36.htm#V4",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition · Jeremias 36:4"
+    },
+    {
+      "url": "https://ebible.org/engDRA/JER36.htm#V23",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition · Jeremias 36:23"
+    },
+    {
+      "url": "https://ebible.org/engDRA/JER36.htm#V32",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition · Jeremias 36:32"
+    },
+    {
+      "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/",
+      "type": "primary",
+      "label": "William Shakespeare, Hamlet, Folger Shakespeare Library online edition, acts 1–5"
+    },
+    {
+      "url": "https://mercaba.org/SANLUIS/ALiteratura/Literatura%20contempor%C3%A1nea/Borges/Jorge%20Luis%20Borges%20-%20Ficciones%201956.pdf",
+      "type": "primary",
+      "label": "Jorge Luis Borges, Ficciones, Emecé collection with expanded Artificios, contents and Spanish text"
+    },
+    {
+      "url": "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?tv-show=the-wire&episode=s05e10",
+      "type": "primary",
+      "label": "The Wire · S05E10 dialogue in unofficial Springfield transcript"
+    },
+    {
+      "url": "https://itunes.apple.com/lookup?id=286103630&entity=tvEpisode&country=us",
+      "type": "secondary",
+      "label": "HBO via Apple · US season 5 catalogue, episode numbers, titles and long descriptions"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/28054/pg28054-images.html",
+      "type": "primary",
+      "label": "Fyodor Dostoyevsky, The Brothers Karamazov, trans. Constance Garnett, Lowell Press, Project Gutenberg 28054"
+    },
+    {
+      "url": "https://thesuccessfulscreenwriter.com/wp-content/uploads/Rashomon-Continuity-Script.pdf",
+      "type": "primary",
+      "label": "Rashomon · The Continuity Script, Kurosawa and Hashimoto, numbered shots 1–407"
+    },
+    {
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf",
+      "type": "primary",
+      "label": "Umberto Eco, The Name of the Rose, English text, Naturally, a Manuscript through Last Page"
+    },
+    {
+      "url": "https://www.everand.com/book/471698878/Piranesi",
+      "type": "primary",
+      "label": "Susanna Clarke, Piranesi, Bloomsbury, Part One. Licensed preview, opening through My Journals."
+    },
+    {
+      "url": "https://www.shelf-awareness.com/readers/2020-09-15/the_joining_of_three_tides.html",
+      "type": "primary",
+      "label": "Susanna Clarke, Piranesi, Bloomsbury, Part One. Shelf Awareness excerpt, The Joining of Three Tides."
+    },
+    {
+      "url": "https://www.fadedpage.com/books/20240108/html.php",
+      "type": "primary",
+      "label": "Mervyn Peake, Titus Groan, 1946, chapter texts in Distributed Proofreaders Canada ebook 20240108."
+    },
+    {
+      "url": "https://universeinwords.blogspot.com/2015/05/spotlight-senlin-ascends-by-josiah.html",
+      "type": "primary",
+      "label": "Senlin Ascends, opening train corridor and traveler instructions"
+    },
+    {
+      "url": "https://worldswithoutend.com/novel.asp?ID=27918",
+      "type": "primary",
+      "label": "Josiah Bancroft, Senlin Ascends, 2013 text excerpt reproduced by Worlds Without End."
+    },
+    {
+      "url": "https://learningfromqatar.net/sites/default/files/documents/italo-calvino-invisible-cities.pdf",
+      "type": "primary",
+      "label": "Italo Calvino, Invisible Cities, William Weaver translation, contents, chapters I–IX and intervening dialogues"
+    },
+    {
+      "url": "https://insight.randomhouse.com/widget/v4/?isbn=9780375420528",
+      "type": "primary",
+      "label": "Mark Z. Danielewski, House of Leaves, Pantheon, ISBN 9780375420528, publisher Look Inside sample"
+    },
+    {
+      "url": "https://sites.lafayette.edu/belletts/files/2010/07/House-of-Leaves.pdf",
+      "type": "secondary",
+      "label": "Steven Belletto, Rescuing Interpretation with Mark Danielewski, Genre, esp. 101–107 and 115"
+    },
+    {
+      "url": "https://essexmyth.wordpress.com/wp-content/uploads/2015/03/jorge-luis-borges-labyrinths.pdf",
+      "type": "primary",
+      "label": "Yates and Irby edition, The House of Asterion, separate English excerpt"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap02",
+      "type": "primary",
+      "label": "Homer, Odyssey, Samuel Butler, book 2"
+    },
+    {
+      "url": "https://cdn.penguin.co.uk/dam-assets/books/9780241618042/9780241618042-sample.pdf",
+      "type": "primary",
+      "label": "Ursula K. Le Guin, A Wizard of Earthsea, Penguin sample ISBN 9780241618042, ch. 1, Warriors in the Mist, printed pp. 7–23."
+    },
+    {
+      "url": "https://us.macmillan.com/books/9780765348814/houseofchains/",
+      "type": "primary",
+      "label": "Steven Erikson, House of Chains, Tor prologue, ISBN 9780765348814"
+    },
+    {
+      "url": "https://www.everand.com/book/766527096/Heretics-of-Dune",
+      "type": "primary",
+      "label": "Frank Herbert, Heretics of Dune, opening Gammu scene, Everand excerpt"
+    },
+    {
+      "url": "https://bingebooks.com/book/excession",
+      "type": "primary",
+      "label": "Banks, Excession, opening signals and Elench drone"
+    },
+    {
+      "url": "https://www.poetryintranslation.com/PITBR/Latin/Metamorph.php",
+      "type": "primary",
+      "label": "Ovid, Metamorphoses, trans. A. S. Kline, book 1"
+    },
+    {
+      "url": "https://www.poetryintranslation.com/PITBR/Latin/Metamorph4.php",
+      "type": "primary",
+      "label": "Ovid, Metamorphoses, trans. A. S. Kline, book 4"
+    },
+    {
+      "url": "https://ebible.org/engDRA/LUK24.htm#V16",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition · Luke 24:16"
+    },
+    {
+      "url": "https://es.everand.com/book/833347526/El-cielo-de-piedra-La-Tierra-Fragmentada-3",
+      "type": "primary",
+      "label": "El cielo de piedra, trans. David Tejera Expósito, ch. 1, Tú, despiertas y sueñas, opening address"
+    },
+    {
+      "url": "https://openlibrary.org/books/OL25941433M/The_Fifth_Season",
+      "type": "secondary",
+      "label": "Orbit 2015 first edition contents, catalog transcription"
+    },
+    {
+      "url": "https://etheses.bham.ac.uk/id/eprint/13395/12/Katz2023PhD.pdf#page=115",
+      "type": "secondary",
+      "label": "Stephanie Katz, Birmingham PhD, 2023, printed pp. 113–115, chapter structure"
+    },
+    {
+      "url": "https://writingexcuses.com/19-46-an-interview-on-structure-with-n-k-jemisin/",
+      "type": "secondary",
+      "label": "Jemisin on parallel scenes and the single protagonist, Writing Excuses 19.46"
+    },
+    {
+      "url": "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP10.HTM",
+      "type": "primary",
+      "label": "Gabriel García Márquez, Cien años de soledad, chapter 10, Duke bilingual transcription"
+    },
+    {
+      "url": "https://ebible.org/engDRA/JOS18.htm#V4",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition · Josue 18:4"
+    },
+    {
+      "url": "https://ebible.org/engDRA/JOS18.htm#V9",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition · Josue 18:9"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/120/pg120.txt",
+      "type": "primary",
+      "label": "Robert Louis Stevenson, Treasure Island, Project Gutenberg 120, Louis Rhead illustrated edition, text transcription"
+    },
+    {
+      "url": "https://littlebig25.com/LB25bk1ch1.pdf",
+      "type": "primary",
+      "label": "Little, Big · Little, Big I.1, Smoky turns his map"
+    },
+    {
+      "url": "https://www.grimdarkmagazine.com/excerpt-the-unholy-consult-by-r-scott-bakker-what-has-come-before/",
+      "type": "primary",
+      "label": "R. Scott Bakker, The Unholy Consult, What Has Come Before, Achamian’s search and the Library of Sauglish"
+    },
+    {
+      "url": "https://penguinrandomhouselibrary.com/book/?isbn=9781101594650",
+      "type": "primary",
+      "label": "Thomas Pynchon, Gravity’s Rainbow, Part I, Beyond the Zero. Penguin Random House excerpt, ISBN 9781101594650."
+    },
+    {
+      "url": "https://obradinn.com/img/shots/Book-03.png",
+      "type": "primary",
+      "label": "3909 · book plan, main deck and upper portion of gun deck"
+    },
+    {
+      "url": "https://gametoolforge.com/obra-dinn/folio/deck.png",
+      "type": "primary",
+      "label": "Book · four-level deck plan, third-party image reproduction"
+    },
+    {
+      "url": "https://ebible.org/engDRA/LUK01.htm#V2",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition · Luke 1:2"
+    },
+    {
+      "url": "https://ebible.org/engDRA/LUK01.htm#V3",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition · Luke 1:3"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/15474/pg15474.txt",
+      "type": "primary",
+      "label": "Ganguli, Mahabharata, volume 1, Gutenberg 15474"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/15475/pg15475.txt",
+      "type": "primary",
+      "label": "Ganguli, Mahabharata, volume 2, Gutenberg 15475"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/996/pg996.txt",
+      "type": "primary",
+      "label": "Miguel de Cervantes, Don Quixote, trans. John Ormsby, Gutenberg 996, parts I–II"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap24",
+      "type": "primary",
+      "label": "Mary Shelley, Frankenstein, revised narrative, Project Gutenberg 84 · Chapter 24"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781250210401/theknight/",
+      "type": "primary",
+      "label": "Gene Wolfe, The Knight 1, Macmillan excerpt"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781429991773/thesorcerershouse/",
+      "type": "primary",
+      "label": "Gene Wolfe, The Sorcerer’s House, Tor, 2010, letter 1"
+    },
+    {
+      "url": "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-41-44/",
+      "type": "secondary",
+      "label": "The Duchy of Cumberbatch, letters 41–44, return and signature"
+    },
+    {
+      "url": "https://www.carlosruizzafon.com/descargas_web/primer_capitol/Fragmento-EL_LABERINTO_DE_LOS_ESPIRITUS.pdf",
+      "type": "primary",
+      "label": "Carlos Ruiz Zafón, El Laberinto de los Espíritus, Planeta excerpt, opening and printed p. 28"
+    },
+    {
+      "url": "https://www.everand.com/book/574409308/The-Fellowship-Of-The-Ring-Being-the-First-Part-of-The-Lord-of-the-Rings",
+      "type": "primary",
+      "label": "The Fellowship of the Ring, Prologue, Note on the Shire Records, Findegil’s copy"
+    },
+    {
+      "url": "https://insight.randomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780375420528&pPageID=9",
+      "type": "primary",
+      "label": "Pantheon, foreword vii, publisher preview image 9"
+    },
+    {
+      "url": "https://bingebooks.com/book/nona-the-ninth",
+      "type": "primary",
+      "label": "Muir, Nona the Ninth, Tor preview, chapter 1"
+    }
+  ],
+  "endpoints": {
+    "archive-memory": {
+      "work": "The Realm of the Elderlings",
+      "key": "event/elderlings-timeline/re-buckkeep-arrival",
+      "kind": "timeline",
+      "collection": "elderlings",
+      "sheet": "elderlings-timeline",
+      "event": "re-buckkeep-arrival",
+      "localId": "re-buckkeep-arrival",
+      "path": "data/elderlings-timeline/geography.json",
+      "pointer": "/events/1",
+      "atlasLocator": "Assassin's Apprentice · Moonseye and Buckkeep",
+      "locator": "Assassin’s Apprentice 1, history of names, spoiled page, Moonseye",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/order-other-fantasy.json",
+        "pointer": "/claims/1",
+        "role": "evidence"
+      },
+      "id": "archive-memory",
+      "refs": [
+        0
+      ],
+      "observation": "The historian doubts how much of the remembered childhood account comes from repetition by others.",
+      "facet": "rehearsed memory",
+      "readingCue": "What kind of first person would claim the opposite?"
+    },
+    "archive-perfect": {
+      "work": "The Solar Cycle",
+      "key": "event/solar-cycle-timeline/sc-necropolis",
+      "kind": "timeline",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-timeline",
+      "event": "sc-necropolis",
+      "localId": "sc-necropolis",
+      "path": "data/solar-cycle-timeline/geography.json",
+      "pointer": "/events/5",
+      "atlasLocator": "Shadow · opening necropolis scene",
+      "locator": "The Shadow of the Torturer 1, wait by the gate and Eata’s entry",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-eras.json",
+        "pointer": "/analyses/5/observations/1",
+        "role": "evidence"
+      },
+      "id": "archive-perfect",
+      "refs": [
+        1
+      ],
+      "observation": "Severian claims complete retention while reconstructing a scene at the gate.",
+      "facet": "claimed retention",
+      "readingCue": "A declared faculty does not verify a later duplicate."
+    },
+    "archive-duplicate": {
+      "work": "The Solar Cycle",
+      "key": "event/solar-cycle-timeline/sc-autarch-memoir",
+      "kind": "timeline",
+      "collection": "solar-cycle",
+      "sheet": "solar-cycle-timeline",
+      "event": "sc-autarch-memoir",
+      "localId": "sc-autarch-memoir",
+      "path": "data/solar-cycle-timeline/geography.json",
+      "pointer": "/events/25",
+      "atlasLocator": "Citadel · final pages and Urth · opening log",
+      "locator": "The Urth of the New Sun I, opening account of the duplicate",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/unification/comparisons.json",
+        "pointer": "/endpoints/copy",
+        "role": "evidence"
+      },
+      "id": "archive-duplicate",
+      "refs": [
+        2
+      ],
+      "observation": "Severian distinguishes a copy written from memory aboard ship from the original in Ultan’s library.",
+      "facet": "reproduction",
+      "readingCue": "Compare a reconstruction whose author flags its weaknesses."
+    },
+    "archive-annalist": {
+      "work": "The Black Company",
+      "key": "event/black-company-timeline/bc-lady-taglios",
+      "kind": "timeline",
+      "collection": "black-company",
+      "sheet": "black-company-timeline",
+      "event": "bc-lady-taglios",
+      "localId": "bc-lady-taglios",
+      "path": "data/black-company-timeline/geography.json",
+      "pointer": "/events/20",
+      "atlasLocator": "Dreams of Steel · The Taglian army",
+      "locator": "Dreams of Steel 1, opening and signature",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/order-annalists.json",
+        "pointer": "/claims/5",
+        "role": "evidence"
+      },
+      "id": "archive-annalist",
+      "refs": [
+        3
+      ],
+      "observation": "Lady acknowledges gaps and conjecture in a belated account signed with two offices.",
+      "facet": "declared gap",
+      "readingCue": "An acknowledged gap differs from a counterfactual remark."
+    },
+    "archive-father": {
+      "work": "The First Law",
+      "key": "event/first-law-timeline/fl-river",
+      "kind": "timeline",
+      "collection": "first-law",
+      "sheet": "first-law-timeline",
+      "event": "fl-river",
+      "localId": "fl-river",
+      "path": "data/first-law-timeline/geography.json",
+      "pointer": "/events/6",
+      "atlasLocator": "The Blade Itself · The pursuit by Shanka",
+      "locator": "The Blade Itself, The End, opening pursuit and gorge",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/order-other-fantasy.json",
+        "pointer": "/claims/0",
+        "role": "evidence"
+      },
+      "id": "archive-father",
+      "refs": [
+        4
+      ],
+      "observation": "Logen imagines what his father would have advised before the fall.",
+      "facet": "conditional voice",
+      "readingCue": "Do not create an earlier conversation."
+    },
+    "archive-soldier": {
+      "work": "Empire of Salt",
+      "key": "event/empire-of-salt-timeline/es-tellius-exile",
+      "kind": "timeline",
+      "collection": "empire-of-salt",
+      "sheet": "empire-of-salt-timeline",
+      "event": "es-tellius-exile",
+      "localId": "es-tellius-exile",
+      "path": "data/empire-of-salt-timeline/geography.json",
+      "pointer": "/events/1",
+      "atlasLocator": "Darien · The old swordsman’s past",
+      "locator": "Darien I.2 Le nouveau, opening paragraphs",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/order-other-fantasy.json",
+        "pointer": "/claims/10",
+        "role": "evidence"
+      },
+      "id": "archive-soldier",
+      "refs": [
+        5
+      ],
+      "observation": "The estimate of at least forty years depends on a report of prior military service in the French witness.",
+      "facet": "hearsay",
+      "readingCue": "Ask which interval would survive removal of hearsay."
+    },
+    "archive-register": {
+      "work": "Douay-Rheims",
+      "key": "verse/engDRA/JER/36%3A4",
+      "kind": "verse",
+      "collection": "engDRA",
+      "localId": "JER 36:4",
+      "path": "data/bible/dra.txt",
+      "line": 20016,
+      "locator": "Jeremias 36:4",
+      "evidence": "primary",
+      "edition": "engDRA",
+      "code": "JER",
+      "chapter": 36,
+      "verse": 4,
+      "match": "passage",
+      "id": "archive-register",
+      "refs": [
+        6
+      ],
+      "observation": "Baruch writes at Jeremias’s dictation.",
+      "facet": "dictation",
+      "readingCue": "Follow the physical carrier through destruction."
+    },
+    "archive-burn": {
+      "work": "Douay-Rheims",
+      "key": "verse/engDRA/JER/36%3A23",
+      "kind": "verse",
+      "collection": "engDRA",
+      "localId": "JER 36:23",
+      "path": "data/bible/dra.txt",
+      "line": 20035,
+      "locator": "Jeremias 36:23",
+      "evidence": "primary",
+      "edition": "engDRA",
+      "code": "JER",
+      "chapter": 36,
+      "verse": 23,
+      "match": "passage",
+      "id": "archive-burn",
+      "refs": [
+        7
+      ],
+      "observation": "The account describes the cutting and burning of the volume.",
+      "facet": "destruction",
+      "readingCue": "Can the work survive the destruction of a witness?"
+    },
+    "archive-renew": {
+      "work": "Douay-Rheims",
+      "key": "verse/engDRA/JER/36%3A32",
+      "kind": "verse",
+      "collection": "engDRA",
+      "localId": "JER 36:32",
+      "path": "data/bible/dra.txt",
+      "line": 20044,
+      "locator": "Jeremias 36:32",
+      "evidence": "primary",
+      "edition": "engDRA",
+      "code": "JER",
+      "chapter": 36,
+      "verse": 32,
+      "match": "passage",
+      "id": "archive-renew",
+      "refs": [
+        8
+      ],
+      "observation": "A new volume records the earlier words and additional material.",
+      "facet": "replacement with additions",
+      "readingCue": "Different contents alone do not prove forgery."
+    },
+    "archive-orders": {
+      "work": "Hamlet",
+      "key": "event/hamlet/swap",
+      "kind": "starter",
+      "collection": "hamlet",
+      "localId": "swap",
+      "path": "research/expansion/hamlet.json",
+      "pointer": "/timeline/events/32",
+      "locator": "Scene 5.2 · line 53",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "archive-orders",
+      "refs": [
+        9
+      ],
+      "observation": "Hamlet explains his replacement of written instructions.",
+      "facet": "declared substitution",
+      "readingCue": "Contrast first-person agency with discrepant editions."
+    },
+    "archive-first": {
+      "work": "Borges",
+      "key": "event/borges/mirror",
+      "kind": "starter",
+      "collection": "borges",
+      "localId": "mirror",
+      "path": "research/expansion-v2/borges.json",
+      "pointer": "/events/0",
+      "locator": "Tlön, Uqbar, Orbis Tertius · PDF leaf 3–4",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "archive-first",
+      "refs": [
+        10
+      ],
+      "observation": "An initial search fails to recover Bioy’s remembered article.",
+      "facet": "failed lookup",
+      "readingCue": "Preserve the unsuccessful lookup."
+    },
+    "archive-second": {
+      "work": "Borges",
+      "key": "event/borges/copy",
+      "kind": "starter",
+      "collection": "borges",
+      "localId": "copy",
+      "path": "research/expansion-v2/borges.json",
+      "pointer": "/events/1",
+      "locator": "Tlön, Uqbar, Orbis Tertius · PDF leaf 4–5",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "archive-second",
+      "refs": [
+        10
+      ],
+      "observation": "A second copy gives access to the entry.",
+      "facet": "copy difference",
+      "readingCue": "What does a claim about notes prove if no one else has inspected them?"
+    },
+    "archive-notes": {
+      "work": "The Wire",
+      "key": "event/the-wire/notebook",
+      "kind": "starter",
+      "collection": "the-wire",
+      "localId": "notebook",
+      "path": "research/expansion-v2/the-wire.json",
+      "pointer": "/events/78",
+      "locator": "S05E10 · -30- · transcript 424–424",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "archive-notes",
+      "refs": [
+        11,
+        12
+      ],
+      "observation": "A claim is defended by reference to notes.",
+      "facet": "appeal to notes",
+      "readingCue": "Compare the colleague’s report about their support."
+    },
+    "archive-empty": {
+      "work": "The Wire",
+      "key": "event/the-wire/empty",
+      "kind": "starter",
+      "collection": "the-wire",
+      "localId": "empty",
+      "path": "research/expansion-v2/the-wire.json",
+      "pointer": "/events/79",
+      "locator": "S05E10 · -30- · transcript 543–546",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "archive-empty",
+      "refs": [
+        11,
+        12
+      ],
+      "observation": "A colleague describes the pad as empty.",
+      "facet": "countertestimony",
+      "readingCue": "A conflicting witness does not automatically settle motive."
+    },
+    "archive-defense": {
+      "work": "The Brothers Karamazov",
+      "key": "event/brothers-karamazov/rebut",
+      "kind": "starter",
+      "collection": "brothers-karamazov",
+      "localId": "rebut",
+      "path": "research/expansion-v2/brothers-karamazov.json",
+      "pointer": "/timeline/events/43",
+      "locator": "12.11 ¶2 and 12.12 ¶4",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "archive-defense",
+      "refs": [
+        13
+      ],
+      "observation": "The defense disputes both the contents and the entry account.",
+      "facet": "legal objection",
+      "readingCue": "A challenge to one account remains distinct from a positive reconstruction."
+    },
+    "archive-voice": {
+      "work": "Rashomon",
+      "key": "event/rashomon/alone",
+      "kind": "starter",
+      "collection": "rashomon",
+      "localId": "alone",
+      "path": "research/expansion-v2/rashomon.json",
+      "pointer": "/events/29",
+      "locator": "Continuity shots 298–303",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "archive-voice",
+      "refs": [
+        14
+      ],
+      "observation": "Through the medium, the husband attributes his death to his own action.",
+      "facet": "mediated statement",
+      "readingCue": "Compare the intermediary’s role with an eyewitness changing his scope."
+    },
+    "archive-finder": {
+      "work": "Rashomon",
+      "key": "event/rashomon/revision",
+      "kind": "starter",
+      "collection": "rashomon",
+      "localId": "revision",
+      "path": "research/expansion-v2/rashomon.json",
+      "pointer": "/events/31",
+      "locator": "Continuity shots 306–310",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "archive-finder",
+      "refs": [
+        14
+      ],
+      "observation": "The finder discloses a wider view than he first acknowledged.",
+      "facet": "revised scope",
+      "readingCue": "Keep the earlier statement separately retrievable."
+    },
+    "houses-count": {
+      "work": "The Name of the Rose",
+      "key": "event/name-of-the-rose/plan",
+      "kind": "starter",
+      "collection": "name-of-the-rose",
+      "localId": "plan",
+      "path": "research/expansion-v2/name-of-the-rose.json",
+      "pointer": "/events/20",
+      "locator": "Day 3 · Nones",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "houses-count",
+      "refs": [
+        15
+      ],
+      "observation": "Adso’s reconstruction yields fifty-six rooms.",
+      "facet": "inventory",
+      "readingCue": "How many can actually be entered?"
+    },
+    "houses-mirror": {
+      "work": "The Name of the Rose",
+      "key": "event/name-of-the-rose/mirror",
+      "kind": "starter",
+      "collection": "name-of-the-rose",
+      "localId": "mirror",
+      "path": "research/expansion-v2/name-of-the-rose.json",
+      "pointer": "/events/30",
+      "locator": "Day 4 · After Compline",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "houses-mirror",
+      "refs": [
+        15
+      ],
+      "observation": "The pair reach the hidden room’s threshold without crossing it.",
+      "facet": "known obstacle",
+      "readingCue": "Knowledge of the room and knowledge of entry can differ."
+    },
+    "houses-unlock": {
+      "work": "The Name of the Rose",
+      "key": "event/name-of-the-rose/unlock",
+      "kind": "starter",
+      "collection": "name-of-the-rose",
+      "localId": "unlock",
+      "path": "research/expansion-v2/name-of-the-rose.json",
+      "pointer": "/events/46",
+      "locator": "Day 6 · After Compline",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "houses-unlock",
+      "refs": [
+        15
+      ],
+      "observation": "The instruction for opening the way becomes intelligible.",
+      "facet": "changed access",
+      "readingCue": "A linguistic solution can change reachability with fixed geometry."
+    },
+    "houses-extent": {
+      "work": "Piranesi",
+      "key": "event/piranesi-timeline/pir-2017-western",
+      "kind": "timeline",
+      "collection": "piranesi",
+      "sheet": "piranesi-timeline",
+      "event": "pir-2017-western",
+      "localId": "pir-2017-western",
+      "path": "data/piranesi-timeline/geography.json",
+      "pointer": "/events/12",
+      "atlasLocator": "Part One · My Journals",
+      "locator": "Part One · description of the World",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/clock-piranesi.json",
+        "pointer": "/readings/1",
+        "role": "evidence"
+      },
+      "id": "houses-extent",
+      "refs": [
+        16
+      ],
+      "observation": "The diarist reports an extent of 960 halls to the west.",
+      "facet": "extent",
+      "readingCue": "A reported reach does not locate a last wall."
+    },
+    "houses-volume": {
+      "work": "Piranesi",
+      "key": "event/piranesi-timeline/pir-three-tides",
+      "kind": "timeline",
+      "collection": "piranesi",
+      "sheet": "piranesi-timeline",
+      "event": "pir-three-tides",
+      "localId": "pir-three-tides",
+      "path": "data/piranesi-timeline/geography.json",
+      "pointer": "/events/14",
+      "atlasLocator": "Part One · Ninth Vestibule",
+      "locator": "Part One, middle staircase and revised calculation",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/diagrams/plates-transitions.json",
+        "pointer": "/plates/3/nodes/5",
+        "role": "evidence"
+      },
+      "id": "houses-volume",
+      "refs": [
+        17
+      ],
+      "observation": "The tide calculation is corrected after the water arrives.",
+      "facet": "revised forecast",
+      "readingCue": "Keep movement of water distinct from permanent closure."
+    },
+    "houses-rule": {
+      "work": "Gormenghast",
+      "key": "event/gormenghast-timeline/gh-lineage",
+      "kind": "timeline",
+      "collection": "gormenghast",
+      "sheet": "gormenghast-timeline",
+      "event": "gh-lineage",
+      "localId": "gh-lineage",
+      "path": "data/gormenghast-timeline/geography.json",
+      "pointer": "/events/0",
+      "atlasLocator": "Titus Groan · The hereditary rituals",
+      "locator": "The Hall of the Bright Carvings, evening gong, scrolls and privilege",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/diagrams/plates-conflicts.json",
+        "pointer": "/plates/1/nodes/2",
+        "role": "evidence"
+      },
+      "id": "houses-rule",
+      "refs": [
+        18
+      ],
+      "observation": "A scroll permits specified access to the battlements under calendar conditions.",
+      "facet": "ritual permission",
+      "readingCue": "Can a rule fail without a door changing?"
+    },
+    "houses-instruction": {
+      "work": "The Books of Babel",
+      "key": "event/babel-timeline/bab-market",
+      "kind": "timeline",
+      "collection": "babel",
+      "sheet": "babel-timeline",
+      "event": "bab-market",
+      "localId": "bab-market",
+      "path": "data/babel-timeline/geography.json",
+      "pointer": "/events/2",
+      "atlasLocator": "Senlin Ascends · The market below the Tower",
+      "locator": "Senlin Ascends, opening train corridor and traveler instructions",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/scene-anchors.json",
+        "pointer": "/cases/6/observation",
+        "role": "evidence"
+      },
+      "id": "houses-instruction",
+      "refs": [
+        19
+      ],
+      "observation": "Senlin asks Marya to rehearse an instruction about companions while still on the train.",
+      "facet": "precaution",
+      "readingCue": "Distinguish a rule about visibility from visibility in the actual crowd."
+    },
+    "houses-gap": {
+      "work": "The Books of Babel",
+      "key": "event/babel-timeline/bab-market",
+      "kind": "timeline",
+      "collection": "babel",
+      "sheet": "babel-timeline",
+      "event": "bab-market",
+      "localId": "bab-market",
+      "path": "data/babel-timeline/geography.json",
+      "pointer": "/events/2",
+      "atlasLocator": "Senlin Ascends · The market below the Tower",
+      "locator": "Market entry, lost tracks and the butcher’s stall",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/diagrams/plates-transitions.json",
+        "pointer": "/plates/1/nodes/1",
+        "role": "evidence"
+      },
+      "id": "houses-gap",
+      "refs": [
+        20
+      ],
+      "observation": "Movement through openings in the market crowd costs Senlin his orientation.",
+      "facet": "perception",
+      "readingCue": "An available route can still be illegible."
+    },
+    "houses-lake": {
+      "work": "Invisible Cities",
+      "key": "event/invisible-cities/c20",
+      "kind": "starter",
+      "collection": "invisible-cities",
+      "localId": "c20",
+      "path": "research/expansion-v2/invisible-cities.json",
+      "pointer": "/events/20",
+      "locator": "Chapter 3 · Eyes 1",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "houses-lake",
+      "refs": [
+        21
+      ],
+      "observation": "Valdrada’s lake doubles actions in reflection.",
+      "facet": "reflection",
+      "readingCue": "The reflected city adds an image layer without guaranteeing a traversable second shore."
+    },
+    "houses-tapes": {
+      "work": "House of Leaves",
+      "key": "event/house-of-leaves/tapes",
+      "kind": "starter",
+      "collection": "house-of-leaves",
+      "localId": "tapes",
+      "path": "research/expansion-v2/house-of-leaves.json",
+      "pointer": "/timeline/events/10",
+      "locator": "p. xviii",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "houses-tapes",
+      "refs": [
+        22
+      ],
+      "observation": "Johnny fixes measuring tapes to his own room.",
+      "facet": "preparation",
+      "readingCue": "Check which observer owns the measurement."
+    },
+    "houses-inch": {
+      "work": "House of Leaves",
+      "key": "event/house-of-leaves/first",
+      "kind": "starter",
+      "collection": "house-of-leaves",
+      "localId": "first",
+      "path": "research/expansion-v2/house-of-leaves.json",
+      "pointer": "/timeline/events/15",
+      "locator": "p. 32 via Belletto p. 105",
+      "evidence": "secondary",
+      "match": "passage",
+      "id": "houses-inch",
+      "refs": [
+        23
+      ],
+      "observation": "Belletto discusses an initial quarter-inch excess in Will’s investigation.",
+      "facet": "mediated measurement",
+      "readingCue": "A reported discrepancy in the film narrative cannot be reassigned to Johnny’s room."
+    },
+    "houses-door": {
+      "work": "Borges",
+      "key": "event/borges/doors",
+      "kind": "starter",
+      "collection": "borges",
+      "localId": "doors",
+      "path": "research/expansion-v2/borges.json",
+      "pointer": "/events/39",
+      "locator": "The House of Asterion · opening",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "houses-door",
+      "refs": [
+        24
+      ],
+      "observation": "Asterion insists that his doors are open.",
+      "facet": "open threshold",
+      "readingCue": "Test availability against a remembered excursion."
+    },
+    "houses-street": {
+      "work": "Borges",
+      "key": "event/borges/outside",
+      "kind": "starter",
+      "collection": "borges",
+      "localId": "outside",
+      "path": "research/expansion-v2/borges.json",
+      "pointer": "/events/40",
+      "locator": "The House of Asterion · opening",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "houses-street",
+      "refs": [
+        24
+      ],
+      "observation": "An excursion to the street ends in retreat.",
+      "facet": "voluntary return",
+      "readingCue": "Staying inside is insufficient evidence of a locked exit."
+    },
+    "selves-mentor": {
+      "work": "The Odyssey",
+      "key": "event/odyssey-timeline/od-day2-assembly",
+      "kind": "timeline",
+      "collection": "odyssey",
+      "sheet": "odyssey-timeline",
+      "event": "od-day2-assembly",
+      "localId": "od-day2-assembly",
+      "path": "data/odyssey-timeline/geography.json",
+      "pointer": "/events/21",
+      "atlasLocator": "Book II",
+      "locator": "Book 2 · After the human Mentor addresses the assembly, Athena borrows his voice on the shore.",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/genealogy/odyssey-appearances.json",
+        "pointer": "/appearances/1",
+        "role": "evidence"
+      },
+      "id": "selves-mentor",
+      "refs": [
+        25
+      ],
+      "observation": "Athena borrows Mentor’s voice after the human Mentor has spoken.",
+      "facet": "borrowed voice",
+      "readingCue": "Separate model and performer."
+    },
+    "selves-prince": {
+      "work": "The Odyssey",
+      "key": "event/odyssey-timeline/od-day2-assembly",
+      "kind": "timeline",
+      "collection": "odyssey",
+      "sheet": "odyssey-timeline",
+      "event": "od-day2-assembly",
+      "localId": "od-day2-assembly",
+      "path": "data/odyssey-timeline/geography.json",
+      "pointer": "/events/21",
+      "atlasLocator": "Book II",
+      "locator": "Book 2 · She recruits a crew and obtains a ship from Noemon while the prince is back among the suitors.",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/genealogy/odyssey-appearances.json",
+        "pointer": "/appearances/2",
+        "role": "evidence"
+      },
+      "id": "selves-prince",
+      "refs": [
+        25
+      ],
+      "observation": "Athena recruits a crew in Telemachus’s guise.",
+      "facet": "intervening guise",
+      "readingCue": "Keep Telemachus available as a distinct person."
+    },
+    "selves-again": {
+      "work": "The Odyssey",
+      "key": "event/odyssey-timeline/od-day2-assembly",
+      "kind": "timeline",
+      "collection": "odyssey",
+      "sheet": "odyssey-timeline",
+      "event": "od-day2-assembly",
+      "localId": "od-day2-assembly",
+      "path": "data/odyssey-timeline/geography.json",
+      "pointer": "/events/21",
+      "atlasLocator": "Book II",
+      "locator": "Book 2 · She calls Telemachus out for departure, following the recruitment.",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/genealogy/odyssey-appearances.json",
+        "pointer": "/appearances/3",
+        "role": "evidence"
+      },
+      "id": "selves-again",
+      "refs": [
+        25
+      ],
+      "observation": "She resumes the Mentor appearance for the departure summons.",
+      "facet": "resumed guise",
+      "readingCue": "Measure appearances and labels independently."
+    },
+    "selves-name": {
+      "work": "Earthsea",
+      "key": "event/earthsea-timeline/es-ogion-names-ged",
+      "kind": "timeline",
+      "collection": "earthsea",
+      "sheet": "earthsea-timeline",
+      "event": "es-ogion-names-ged",
+      "localId": "es-ogion-names-ged",
+      "path": "data/earthsea-timeline/geography.json",
+      "pointer": "/events/10",
+      "atlasLocator": "A Wizard of Earthsea · The naming in the stream",
+      "locator": "Ch. 1, p. 22, Passage at the source of the Ar",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/diagrams/plates-conflicts.json",
+        "pointer": "/plates/3/nodes/6",
+        "role": "evidence"
+      },
+      "id": "selves-name",
+      "refs": [
+        26
+      ],
+      "observation": "Ogion whispers Ged’s true name across the Passage.",
+      "facet": "naming",
+      "readingCue": "A ritual name need not create a second body."
+    },
+    "selves-shorn": {
+      "work": "Malazan",
+      "key": "event/malazan-timeline/mal-trull-shorn",
+      "kind": "timeline",
+      "collection": "malazan",
+      "sheet": "malazan-timeline",
+      "event": "mal-trull-shorn",
+      "localId": "mal-trull-shorn",
+      "path": "data/malazan-timeline/geography.json",
+      "pointer": "/events/29",
+      "atlasLocator": "House of Chains · Tor prologue, Trull chained to the wall",
+      "locator": "House of Chains, prologue heading and ritual",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/order-annalists.json",
+        "pointer": "/claims/0",
+        "role": "evidence"
+      },
+      "id": "selves-shorn",
+      "refs": [
+        27
+      ],
+      "observation": "A rite removes Trull from the family’s social reckoning.",
+      "facet": "excluded kin",
+      "readingCue": "A discarded affiliation does not erase earlier descent."
+    },
+    "selves-ghola": {
+      "work": "Dune",
+      "key": "event/dune-timeline/duncan-replacement",
+      "kind": "timeline",
+      "collection": "dune",
+      "sheet": "dune-timeline",
+      "event": "duncan-replacement",
+      "localId": "duncan-replacement",
+      "path": "data/dune-timeline/geography.json",
+      "pointer": "/events/30",
+      "atlasLocator": "God Emperor of Dune · Moneo receives the ghola",
+      "locator": "Heretics of Dune, Gammu courtyard, Lucilla watching the child",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-eras.json",
+        "pointer": "/analyses/0/observations/3",
+        "role": "evidence"
+      },
+      "id": "selves-ghola",
+      "refs": [
+        28
+      ],
+      "observation": "Lucilla sees an apparently young child against approximately 3,500 years of service across successive ghola lives.",
+      "facet": "serial embodiment",
+      "readingCue": "Which number belongs to the observed body?"
+    },
+    "selves-copy": {
+      "work": "The Culture",
+      "key": "event/culture/copy",
+      "kind": "starter",
+      "collection": "culture",
+      "localId": "copy",
+      "path": "research/expansion-v2/culture.json",
+      "pointer": "/timeline/events/16",
+      "locator": "Displacer interrogation",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "selves-copy",
+      "refs": [
+        29
+      ],
+      "observation": "The captor describes a copy leaving in a twin.",
+      "facet": "reported copy",
+      "readingCue": "Keep the copy claim attributed to the captor."
+    },
+    "selves-tree": {
+      "work": "Metamorphoses",
+      "key": "event/metamorphoses/laurel",
+      "kind": "starter",
+      "collection": "metamorphoses",
+      "localId": "laurel",
+      "path": "research/expansion-v2/metamorphoses.json",
+      "pointer": "/timeline/events/3",
+      "locator": "Book 1 · 438–567",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "selves-tree",
+      "refs": [
+        30
+      ],
+      "observation": "Daphne becomes laurel during pursuit.",
+      "facet": "one transformed",
+      "readingCue": "Compare one changing form with two subjects sharing a result."
+    },
+    "selves-merge": {
+      "work": "Metamorphoses",
+      "key": "event/metamorphoses/merge",
+      "kind": "starter",
+      "collection": "metamorphoses",
+      "localId": "merge",
+      "path": "research/expansion-v2/metamorphoses.json",
+      "pointer": "/timeline/events/23",
+      "locator": "Book 4 · 274–388",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "selves-merge",
+      "refs": [
+        31
+      ],
+      "observation": "Salmacis and Hermaphroditus come to share one form.",
+      "facet": "two transformed",
+      "readingCue": "Preserve each earlier actor even where the represented body count changes."
+    },
+    "selves-recognition": {
+      "work": "Douay-Rheims",
+      "key": "verse/engDRA/LUK/24%3A16",
+      "kind": "verse",
+      "collection": "engDRA",
+      "localId": "LUK 24:16",
+      "path": "data/bible/dra.txt",
+      "line": 30721,
+      "locator": "Luke 24:16",
+      "evidence": "primary",
+      "edition": "engDRA",
+      "code": "LUK",
+      "chapter": 24,
+      "verse": 16,
+      "match": "passage",
+      "id": "selves-recognition",
+      "refs": [
+        32
+      ],
+      "observation": "The companions are prevented from recognizing the person beside them.",
+      "facet": "failed recognition",
+      "readingCue": "Recognition by a witness can change without a biological transition."
+    },
+    "selves-address": {
+      "work": "The Broken Earth",
+      "key": "event/broken-earth-timeline/be-obelisk-gate",
+      "kind": "timeline",
+      "collection": "broken-earth",
+      "sheet": "broken-earth-timeline",
+      "event": "be-obelisk-gate",
+      "localId": "be-obelisk-gate",
+      "path": "data/broken-earth-timeline/geography.json",
+      "pointer": "/events/31",
+      "atlasLocator": "The Obelisk Gate · Chapter 19, the siege",
+      "locator": "El cielo de piedra, trans. David Tejera Expósito, ch. 1, Tú, despiertas y sueñas, opening address",
+      "evidence": "primary",
+      "match": "context",
+      "id": "selves-address",
+      "refs": [
+        33
+      ],
+      "observation": "The opening of the Spanish witness addresses Essun as the person who opened the Obelisk Gate.",
+      "facet": "address",
+      "readingCue": "Check the scope of a second-person address before joining all narrative threads."
+    },
+    "selves-threads": {
+      "work": "The Broken Earth",
+      "key": "event/broken-earth-timeline/be-tirimo-tragedy",
+      "kind": "timeline",
+      "collection": "broken-earth",
+      "sheet": "broken-earth-timeline",
+      "event": "be-tirimo-tragedy",
+      "localId": "be-tirimo-tragedy",
+      "path": "data/broken-earth-timeline/geography.json",
+      "pointer": "/events/18",
+      "atlasLocator": "The Fifth Season · Chapter 1, Tirimo",
+      "locator": "The Fifth Season, chs. 1–23 · Katz pp. 113–115 and author interview on structure",
+      "evidence": "secondary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/projections.json",
+        "pointer": "/chapterThreads",
+        "role": "evidence"
+      },
+      "id": "selves-threads",
+      "refs": [
+        34,
+        35,
+        36
+      ],
+      "observation": "Critical collation and an author interview relate Damaya, Syenite and Essun as strands of one protagonist.",
+      "facet": "critical reconstruction",
+      "readingCue": "Require an additional warrant for each proposed cross-thread join."
+    },
+    "selves-alternate": {
+      "work": "One Hundred Years of Solitude",
+      "key": "event/hundred-years/switch",
+      "kind": "starter",
+      "collection": "hundred-years",
+      "localId": "switch",
+      "path": "research/expansion-v2/hundred-years.json",
+      "pointer": "/events/28",
+      "locator": "Chapter 10, rows 3–4",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "selves-alternate",
+      "refs": [
+        37
+      ],
+      "observation": "Úrsula suspects that childhood labels moved between the twins.",
+      "facet": "exchange suspected",
+      "readingCue": "A suspicion about labels is no warrant to fuse two siblings."
+    },
+    "maps-order": {
+      "work": "Douay-Rheims",
+      "key": "verse/engDRA/JOS/18%3A4",
+      "kind": "verse",
+      "collection": "engDRA",
+      "localId": "JOS 18:4",
+      "path": "data/bible/dra.txt",
+      "line": 6295,
+      "locator": "Josue 18:4",
+      "evidence": "primary",
+      "edition": "engDRA",
+      "code": "JOS",
+      "chapter": 18,
+      "verse": 4,
+      "match": "passage",
+      "id": "maps-order",
+      "refs": [
+        38
+      ],
+      "observation": "Josue orders representatives to mark out the land and report back.",
+      "facet": "commission",
+      "readingCue": "Do the instructions specify a map projection?"
+    },
+    "maps-book": {
+      "work": "Douay-Rheims",
+      "key": "verse/engDRA/JOS/18%3A9",
+      "kind": "verse",
+      "collection": "engDRA",
+      "localId": "JOS 18:9",
+      "path": "data/bible/dra.txt",
+      "line": 6300,
+      "locator": "Josue 18:9",
+      "evidence": "primary",
+      "edition": "engDRA",
+      "code": "JOS",
+      "chapter": 18,
+      "verse": 9,
+      "match": "passage",
+      "id": "maps-book",
+      "refs": [
+        39
+      ],
+      "observation": "The survey divides the territory into seven parts and returns in written form.",
+      "facet": "written survey",
+      "readingCue": "A written division can remain unprojected."
+    },
+    "maps-chart": {
+      "work": "Treasure Island",
+      "key": "event/treasure-island/chart",
+      "kind": "starter",
+      "collection": "treasure-island",
+      "localId": "chart",
+      "path": "research/expansion/treasure-island.json",
+      "pointer": "/timeline/events/6",
+      "locator": "Chapter 6",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "maps-chart",
+      "refs": [
+        40
+      ],
+      "observation": "The packet yields a marked chart.",
+      "facet": "marked witness",
+      "readingCue": "Compare what the next reader receives."
+    },
+    "maps-copy": {
+      "work": "Treasure Island",
+      "key": "event/treasure-island/copy",
+      "kind": "starter",
+      "collection": "treasure-island",
+      "localId": "copy",
+      "path": "research/expansion/treasure-island.json",
+      "pointer": "/timeline/events/12",
+      "locator": "Chapter 12",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "maps-copy",
+      "refs": [
+        40
+      ],
+      "observation": "Silver sees a version stripped of marks.",
+      "facet": "suppressed marks",
+      "readingCue": "The copy changes what can be read."
+    },
+    "maps-move": {
+      "work": "Treasure Island",
+      "key": "event/treasure-island/move",
+      "kind": "starter",
+      "collection": "treasure-island",
+      "localId": "move",
+      "path": "research/expansion/treasure-island.json",
+      "pointer": "/timeline/events/37",
+      "locator": "Chapter 33",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "maps-move",
+      "refs": [
+        40
+      ],
+      "observation": "Livesey explains Ben’s earlier relocation of the treasure.",
+      "facet": "changed referent",
+      "readingCue": "Separate the time of removal from its explanation."
+    },
+    "maps-label": {
+      "work": "Little, Big",
+      "key": "event/little-big-timeline/lb-smoky-walk",
+      "kind": "timeline",
+      "collection": "little-big",
+      "sheet": "little-big-timeline",
+      "event": "lb-smoky-walk",
+      "localId": "lb-smoky-walk",
+      "path": "data/little-big-timeline/geography.json",
+      "pointer": "/events/8",
+      "atlasLocator": "Book One: Edgewood · Chapter 1 · the walk",
+      "locator": "Little, Big I.1, Smoky turns his map",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/unification/comparisons.json",
+        "pointer": "/endpoints/map",
+        "role": "evidence"
+      },
+      "id": "maps-label",
+      "refs": [
+        41
+      ],
+      "observation": "Smoky can identify a cluster of towns on the map while Edgewood lacks a label.",
+      "facet": "missing label",
+      "readingCue": "A lookup failure can coexist with an actual journey."
+    },
+    "maps-dream": {
+      "work": "The Second Apocalypse",
+      "key": "event/second-apocalypse-timeline/sa-map-dream",
+      "kind": "timeline",
+      "collection": "second-apocalypse",
+      "sheet": "second-apocalypse-timeline",
+      "event": "sa-map-dream",
+      "localId": "sa-map-dream",
+      "path": "data/second-apocalypse-timeline/geography.json",
+      "pointer": "/events/40",
+      "atlasLocator": "The White-Luck Warrior · Chapter 1, the library dream",
+      "locator": "The Unholy Consult, What Has Come Before, Achamian and the Skin-Eaters",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/order-other-fantasy.json",
+        "pointer": "/claims/8",
+        "role": "evidence"
+      },
+      "id": "maps-dream",
+      "refs": [
+        42
+      ],
+      "observation": "The recap distinguishes twenty years spent studying Dreams from knowledge of where a map lies.",
+      "facet": "reported location",
+      "readingCue": "Presence in a record and access to its referent differ."
+    },
+    "maps-pins": {
+      "work": "Gravity's Rainbow",
+      "key": "event/gravitys-rainbow-timeline/gr-poisson-map",
+      "kind": "timeline",
+      "collection": "gravitys-rainbow",
+      "sheet": "gravitys-rainbow-timeline",
+      "event": "gr-poisson-map",
+      "localId": "gr-poisson-map",
+      "path": "data/gravitys-rainbow-timeline/geography.json",
+      "pointer": "/events/9",
+      "atlasLocator": "I · Bloat photographs the map",
+      "locator": "Part I, Bloat photographs the wall beside Slothrop’s desk",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/diagrams/plates-conflicts.json",
+        "pointer": "/plates/2/nodes/0",
+        "role": "evidence"
+      },
+      "id": "maps-pins",
+      "refs": [
+        43
+      ],
+      "observation": "The wall by Slothrop’s desk carries names and colors.",
+      "facet": "office display",
+      "readingCue": "Inspect what a photograph can preserve."
+    },
+    "maps-photo": {
+      "work": "Gravity's Rainbow",
+      "key": "event/gravitys-rainbow-timeline/gr-poisson-map",
+      "kind": "timeline",
+      "collection": "gravitys-rainbow",
+      "sheet": "gravitys-rainbow-timeline",
+      "event": "gr-poisson-map",
+      "localId": "gr-poisson-map",
+      "path": "data/gravitys-rainbow-timeline/geography.json",
+      "pointer": "/events/9",
+      "atlasLocator": "I · Bloat photographs the map",
+      "locator": "Part I, Bloat photographs the wall beside Slothrop’s desk",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/diagrams/plates-conflicts.json",
+        "pointer": "/plates/2/nodes/1",
+        "role": "evidence"
+      },
+      "id": "maps-photo",
+      "refs": [
+        43
+      ],
+      "observation": "Bloat photographs the display.",
+      "facet": "copying",
+      "readingCue": "Check whether the photograph by itself licenses a statistical interpretation."
+    },
+    "maps-grid": {
+      "work": "Gravity's Rainbow",
+      "key": "event/gravitys-rainbow-timeline/gr-poisson-map",
+      "kind": "timeline",
+      "collection": "gravitys-rainbow",
+      "sheet": "gravitys-rainbow-timeline",
+      "event": "gr-poisson-map",
+      "localId": "gr-poisson-map",
+      "path": "data/gravitys-rainbow-timeline/geography.json",
+      "pointer": "/events/9",
+      "atlasLocator": "I · Bloat photographs the map",
+      "locator": "Part I, the passage contrasting Mexico and Pointsman over coffee · Part I, Mexico responds to Pointsman’s request for a local prediction",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/diagrams/plates-conflicts.json",
+        "pointer": "/plates/2/nodes/4",
+        "role": "evidence"
+      },
+      "id": "maps-grid",
+      "refs": [
+        43
+      ],
+      "observation": "Mexico discusses distributions over squares.",
+      "facet": "distribution",
+      "readingCue": "The aggregated description cannot predict one event in one cell."
+    },
+    "maps-carpet": {
+      "work": "Invisible Cities",
+      "key": "event/invisible-cities/c35",
+      "kind": "starter",
+      "collection": "invisible-cities",
+      "localId": "c35",
+      "path": "research/expansion-v2/invisible-cities.json",
+      "pointer": "/events/38",
+      "locator": "Chapter 6 · Sky 1",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "maps-carpet",
+      "refs": [
+        21
+      ],
+      "observation": "In Eudoxia a carpet and a city compete as models for one another.",
+      "facet": "competing model",
+      "readingCue": "Allow a reversible representational relation."
+    },
+    "maps-globes": {
+      "work": "Invisible Cities",
+      "key": "event/invisible-cities/c12",
+      "kind": "starter",
+      "collection": "invisible-cities",
+      "localId": "c12",
+      "path": "research/expansion-v2/invisible-cities.json",
+      "pointer": "/events/12",
+      "locator": "Chapter 2 · Desire 4",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "maps-globes",
+      "refs": [
+        21
+      ],
+      "observation": "Fedora preserves unrealized alternatives in glass.",
+      "facet": "counterfactual model",
+      "readingCue": "Which plan describes an actual built space?"
+    },
+    "maps-deck": {
+      "work": "Return of the Obra Dinn",
+      "key": "place/obra-dinn/main",
+      "kind": "starter",
+      "collection": "obra-dinn",
+      "localId": "main",
+      "path": "research/expansion-v2/obra-dinn.json",
+      "pointer": "/gazetteer/4",
+      "locator": "Book plan · Main deck",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "maps-deck",
+      "refs": [
+        44,
+        45
+      ],
+      "observation": "The investigation book presents the main deck in plan.",
+      "facet": "deck plan",
+      "readingCue": "A diagram of structure does not alone certify who occupied a cabin."
+    },
+    "frames-prior": {
+      "work": "Douay-Rheims",
+      "key": "verse/engDRA/LUK/1%3A2",
+      "kind": "verse",
+      "collection": "engDRA",
+      "localId": "LUK 1:2",
+      "path": "data/bible/dra.txt",
+      "line": 29609,
+      "locator": "Luke 1:2",
+      "evidence": "primary",
+      "edition": "engDRA",
+      "code": "LUK",
+      "chapter": 1,
+      "verse": 2,
+      "match": "passage",
+      "id": "frames-prior",
+      "refs": [
+        46
+      ],
+      "observation": "The writer identifies earlier eyewitnesses and ministers as transmitters.",
+      "facet": "transmission",
+      "readingCue": "Trace the direction of delivery before assigning authorship."
+    },
+    "frames-reader": {
+      "work": "Douay-Rheims",
+      "key": "verse/engDRA/LUK/1%3A3",
+      "kind": "verse",
+      "collection": "engDRA",
+      "localId": "LUK 1:3",
+      "path": "data/bible/dra.txt",
+      "line": 29610,
+      "locator": "Luke 1:3",
+      "evidence": "primary",
+      "edition": "engDRA",
+      "code": "LUK",
+      "chapter": 1,
+      "verse": 3,
+      "match": "passage",
+      "id": "frames-reader",
+      "refs": [
+        47
+      ],
+      "observation": "The project of an ordered account is addressed to Theophilus.",
+      "facet": "addressee",
+      "readingCue": "Address alone does not establish receipt."
+    },
+    "frames-forest": {
+      "work": "Mahabharata",
+      "key": "event/mahabharata/sauti",
+      "kind": "starter",
+      "collection": "mahabharata",
+      "localId": "sauti",
+      "path": "research/expansion-v2/mahabharata.json",
+      "pointer": "/timeline/events/0",
+      "locator": "Book 1 · I",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "frames-forest",
+      "refs": [
+        48
+      ],
+      "observation": "Sauti reports hearing Vaisampayana.",
+      "facet": "outer hearing",
+      "readingCue": "Separate the present audience from an audience remembered."
+    },
+    "frames-sacrifice": {
+      "work": "Mahabharata",
+      "key": "event/mahabharata/snake",
+      "kind": "starter",
+      "collection": "mahabharata",
+      "localId": "snake",
+      "path": "research/expansion-v2/mahabharata.json",
+      "pointer": "/timeline/events/1",
+      "locator": "Book 1 · I",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "frames-sacrifice",
+      "refs": [
+        48
+      ],
+      "observation": "Janamejaya hosts the recitation Sauti heard.",
+      "facet": "earlier audience",
+      "readingCue": "A report nested within the performance has yet another witness."
+    },
+    "frames-report": {
+      "work": "Mahabharata",
+      "key": "event/mahabharata/vision",
+      "kind": "starter",
+      "collection": "mahabharata",
+      "localId": "vision",
+      "path": "research/expansion-v2/mahabharata.json",
+      "pointer": "/timeline/events/15",
+      "locator": "Book 6 · II–III",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "frames-report",
+      "refs": [
+        49
+      ],
+      "observation": "Vyasa enables Sanjaya’s reporting.",
+      "facet": "privileged witness",
+      "readingCue": "Do not attribute the same access to every performer in the chain."
+    },
+    "frames-dialogue": {
+      "work": "Mahabharata",
+      "key": "event/mahabharata/instruction",
+      "kind": "starter",
+      "collection": "mahabharata",
+      "localId": "instruction",
+      "path": "research/expansion-v2/mahabharata.json",
+      "pointer": "/timeline/events/18",
+      "locator": "Book 6 · XXV–XLII",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "frames-dialogue",
+      "refs": [
+        49
+      ],
+      "observation": "Sanjaya recounts the dialogue of Arjuna and Krishna.",
+      "facet": "quoted dialogue",
+      "readingCue": "Keep the interlocutors distinct from the mediator."
+    },
+    "frames-papers": {
+      "work": "Don Quixote",
+      "key": "event/don-quixote/papers",
+      "kind": "starter",
+      "collection": "don-quixote",
+      "localId": "papers",
+      "path": "research/expansion-v2/don-quixote.json",
+      "pointer": "/timeline/events/9",
+      "locator": "I.IX",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "frames-papers",
+      "refs": [
+        50
+      ],
+      "observation": "A buyer obtains papers and engages a Morisco translator.",
+      "facet": "translation",
+      "readingCue": "How can a rival continuation enter the world of these records?"
+    },
+    "frames-proof": {
+      "work": "Don Quixote",
+      "key": "event/don-quixote/print",
+      "kind": "starter",
+      "collection": "don-quixote",
+      "localId": "print",
+      "path": "research/expansion-v2/don-quixote.json",
+      "pointer": "/timeline/events/124",
+      "locator": "II.LXII",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "frames-proof",
+      "refs": [
+        50
+      ],
+      "observation": "The knight sees a competing second part in proof.",
+      "facet": "print encountered",
+      "readingCue": "Separate the rival book from the production of the first account."
+    },
+    "frames-revision": {
+      "work": "Frankenstein",
+      "key": "event/frankenstein/correction",
+      "kind": "starter",
+      "collection": "frankenstein",
+      "localId": "correction",
+      "path": "research/expansion/frankenstein.json",
+      "pointer": "/events/41",
+      "locator": "Chapter 24",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "frames-revision",
+      "refs": [
+        51
+      ],
+      "observation": "Walton reports that Victor has corrected the account.",
+      "facet": "self-correction",
+      "readingCue": "Place the correction after the utterance even when displaying it at its source."
+    },
+    "frames-recipient": {
+      "work": "The Wizard Knight",
+      "key": "event/wizard-knight-timeline/wk-letter",
+      "kind": "timeline",
+      "collection": "wizard-knight",
+      "sheet": "wizard-knight-timeline",
+      "event": "wk-letter",
+      "localId": "wk-letter",
+      "path": "data/wizard-knight-timeline/geography.json",
+      "pointer": "/events/37",
+      "atlasLocator": "The Wizard · Final address to Ben",
+      "locator": "The Knight 1, Dear Ben, opening paragraphs",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/dual-histories.json",
+        "pointer": "/analyses/0/observations/0",
+        "role": "evidence"
+      },
+      "id": "frames-recipient",
+      "refs": [
+        52
+      ],
+      "observation": "Able hopes his account will reach Ben after a long interval.",
+      "facet": "projected delivery",
+      "readingCue": "Keep hope of delivery distinct from the time of the cabin episode."
+    },
+    "frames-promise": {
+      "work": "The Sorcerer's House",
+      "key": "event/sorcerers-house-timeline/sh-arrival",
+      "kind": "timeline",
+      "collection": "sorcerers-house",
+      "sheet": "sorcerers-house-timeline",
+      "event": "sh-arrival",
+      "localId": "sh-arrival",
+      "path": "data/sorcerers-house-timeline/geography.json",
+      "pointer": "/events/0",
+      "atlasLocator": "The Sorcerer's House · Letter 1 · Bax Writes to Shell",
+      "locator": "The Sorcerer’s House 1, salutation, opening and return address",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/order-late-reports.json",
+        "pointer": "/claims/0",
+        "role": "evidence"
+      },
+      "id": "frames-promise",
+      "refs": [
+        53
+      ],
+      "observation": "Bax writes from the inn to Shell and recalls an earlier promise to write.",
+      "facet": "letter",
+      "readingCue": "Compare a signed letter with a disputed later attribution."
+    },
+    "frames-signature": {
+      "work": "The Sorcerer's House",
+      "key": "event/sorcerers-house-timeline/sh-final-letter",
+      "kind": "timeline",
+      "collection": "sorcerers-house",
+      "sheet": "sorcerers-house-timeline",
+      "event": "sh-final-letter",
+      "localId": "sh-final-letter",
+      "path": "data/sorcerers-house-timeline/geography.json",
+      "pointer": "/events/26",
+      "atlasLocator": "The Sorcerer's House · Letter 44 · Home · Signed George",
+      "locator": "Letter 44 in relation to 41–43",
+      "evidence": "disputed",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/order-late-reports.json",
+        "pointer": "/claims/3",
+        "role": "evidence"
+      },
+      "id": "frames-signature",
+      "refs": [
+        54
+      ],
+      "observation": "A guide suggests Bax as an alternative to George’s printed attribution.",
+      "facet": "attribution challenged",
+      "readingCue": "A contested writer cannot replace the signature on the source layer."
+    },
+    "frames-volume": {
+      "work": "The Cemetery of Forgotten Books",
+      "key": "event/zafon-timeline/zf-1992-chronicle",
+      "kind": "timeline",
+      "collection": "zafon",
+      "sheet": "zafon-timeline",
+      "event": "zf-1992-chronicle",
+      "localId": "zf-1992-chronicle",
+      "path": "data/zafon-timeline/geography.json",
+      "pointer": "/events/46",
+      "atlasLocator": "The Labyrinth of the Spirits · Closing frame",
+      "locator": "El Laberinto de los Espíritus, opening dream, then attribution on printed p. 28",
+      "evidence": "primary",
+      "match": "context",
+      "provenance": {
+        "path": "research/chronology/order-frames.json",
+        "pointer": "/claims/7",
+        "role": "evidence"
+      },
+      "id": "frames-volume",
+      "refs": [
+        55
+      ],
+      "observation": "Fermín begins a story in an opening that also attributes a fourth volume to Julián Carax, Paris, 1992.",
+      "facet": "embedded imprint",
+      "readingCue": "The date on the attributed volume belongs to the object."
+    },
+    "frames-copyist": {
+      "work": "The Lord of the Rings",
+      "key": "event/middle-earth-timeline/me-sam-sails",
+      "kind": "timeline",
+      "collection": "middle-earth",
+      "sheet": "middle-earth-timeline",
+      "event": "me-sam-sails",
+      "localId": "me-sam-sails",
+      "path": "data/middle-earth-timeline/geography.json",
+      "pointer": "/events/61",
+      "atlasLocator": "The Return of the King · Appendix B, Shire year 1482",
+      "locator": "The Fellowship of the Ring, Prologue, Note on the Shire Records, Findegil’s copy",
+      "evidence": "primary",
+      "match": "context",
+      "id": "frames-copyist",
+      "refs": [
+        56
+      ],
+      "observation": "The Shire record note associates Findegil’s copy with a prior copy of the Red Book, including material retained in this line.",
+      "facet": "copy genealogy",
+      "readingCue": "Preserve intermediaries even under a claim of exact copying."
+    },
+    "frames-editor": {
+      "work": "House of Leaves",
+      "key": "event/house-of-leaves/omit",
+      "kind": "starter",
+      "collection": "house-of-leaves",
+      "localId": "omit",
+      "path": "research/expansion-v2/house-of-leaves.json",
+      "pointer": "/timeline/events/1",
+      "locator": "p. vii",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "frames-editor",
+      "refs": [
+        57
+      ],
+      "observation": "The Editors describe omissions in an earlier version.",
+      "facet": "editorial omissions",
+      "readingCue": "A claim about a previous edition must remain attributable."
+    },
+    "frames-papers2": {
+      "work": "House of Leaves",
+      "key": "event/house-of-leaves/scraps",
+      "kind": "starter",
+      "collection": "house-of-leaves",
+      "localId": "scraps",
+      "path": "research/expansion-v2/house-of-leaves.json",
+      "pointer": "/timeline/events/7",
+      "locator": "p. xvii",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "frames-papers2",
+      "refs": [
+        22
+      ],
+      "observation": "Johnny inventories the surfaces carrying the text.",
+      "facet": "physical remains",
+      "readingCue": "A mixed archive need not have a single production date."
+    },
+    "frames-record": {
+      "work": "The Locked Tomb",
+      "key": "event/locked-tomb/record",
+      "kind": "starter",
+      "collection": "locked-tomb",
+      "localId": "record",
+      "path": "research/expansion-v2/locked-tomb.json",
+      "pointer": "/timeline/events/32",
+      "locator": "Chapter 1, first line",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "frames-record",
+      "refs": [
+        58
+      ],
+      "observation": "An interview opens with a recorder in Nona the Ninth.",
+      "facet": "recording",
+      "readingCue": "Keep a parallel written medium available."
+    },
+    "frames-pencil": {
+      "work": "The Locked Tomb",
+      "key": "event/locked-tomb/paper",
+      "kind": "starter",
+      "collection": "locked-tomb",
+      "localId": "paper",
+      "path": "research/expansion-v2/locked-tomb.json",
+      "pointer": "/timeline/events/34",
+      "locator": "Chapter 1, pencil",
+      "evidence": "primary",
+      "match": "passage",
+      "id": "frames-pencil",
+      "refs": [
+        58
+      ],
+      "observation": "Nona asks about Camilla’s separate writing.",
+      "facet": "notes",
+      "readingCue": "A recording and notes taken together need independent provenance."
+    }
+  },
+  "atlases": [
+    {
+      "id": "archive",
+      "title": "Unreliable chroniclers and forged archives",
+      "question": "What evidence would distinguish a doubtful memory, a reconstructed text and a deliberate substitution?",
+      "interpretation": "Read the strongest contradiction first. A witness reporting two versions of a document can establish a difference without establishing intent. Hamlet describes his own substitution. A second encyclopedia containing an entry absent from the first supplies a different kind of evidence. Test the distinction by removing all claims about motivation and seeing which document comparisons still hold. The comparison also needs a category for a tempting reconstruction for which nobody reports a document at all.",
+      "evidence": "inferred",
+      "view": {
+        "grammar": "testimony-graph",
+        "layout": "Use rows for the remembered scene, the reporting act, the carrier and the proposed interpretation. Draw explicit replacements in a different style from doubts about recollection.",
+        "action": "Toggle intent, then hide late testimony. Preserve the original fact of testimony even when its content has been challenged."
+      },
+      "order": [
+        "archive-memory",
+        "archive-perfect",
+        "archive-duplicate",
+        "archive-annalist",
+        "archive-father",
+        "archive-soldier",
+        "archive-register",
+        "archive-burn",
+        "archive-renew",
+        "archive-orders",
+        "archive-first",
+        "archive-second",
+        "archive-notes",
+        "archive-empty",
+        "archive-defense",
+        "archive-voice",
+        "archive-finder"
+      ],
+      "links": [
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "archive-memory",
+          "to": "archive-perfect",
+          "reversible": true,
+          "forward": "#solar-cycle-timeline?view=timeline&focus=event%2Fsolar-cycle-timeline%2Fsc-necropolis&from=event%2Felderlings-timeline%2Fre-buckkeep-arrival",
+          "back": "#elderlings-timeline?view=timeline&focus=event%2Felderlings-timeline%2Fre-buckkeep-arrival&from=event%2Fsolar-cycle-timeline%2Fsc-necropolis",
+          "comparison": [
+            "rehearsed memory",
+            "claimed retention"
+          ],
+          "prompt": "What kind of first person would claim the opposite?",
+          "refs": [
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "archive-perfect",
+          "to": "archive-duplicate",
+          "reversible": true,
+          "forward": "#solar-cycle-timeline?view=timeline&focus=event%2Fsolar-cycle-timeline%2Fsc-autarch-memoir&from=event%2Fsolar-cycle-timeline%2Fsc-necropolis",
+          "back": "#solar-cycle-timeline?view=timeline&focus=event%2Fsolar-cycle-timeline%2Fsc-necropolis&from=event%2Fsolar-cycle-timeline%2Fsc-autarch-memoir",
+          "comparison": [
+            "claimed retention",
+            "reproduction"
+          ],
+          "prompt": "A declared faculty does not verify a later duplicate.",
+          "refs": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "archive-duplicate",
+          "to": "archive-annalist",
+          "reversible": true,
+          "forward": "#black-company-timeline?view=timeline&focus=event%2Fblack-company-timeline%2Fbc-lady-taglios&from=event%2Fsolar-cycle-timeline%2Fsc-autarch-memoir",
+          "back": "#solar-cycle-timeline?view=timeline&focus=event%2Fsolar-cycle-timeline%2Fsc-autarch-memoir&from=event%2Fblack-company-timeline%2Fbc-lady-taglios",
+          "comparison": [
+            "reproduction",
+            "declared gap"
+          ],
+          "prompt": "Compare a reconstruction whose author flags its weaknesses.",
+          "refs": [
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "archive-annalist",
+          "to": "archive-father",
+          "reversible": true,
+          "forward": "#first-law-timeline?view=timeline&focus=event%2Ffirst-law-timeline%2Ffl-river&from=event%2Fblack-company-timeline%2Fbc-lady-taglios",
+          "back": "#black-company-timeline?view=timeline&focus=event%2Fblack-company-timeline%2Fbc-lady-taglios&from=event%2Ffirst-law-timeline%2Ffl-river",
+          "comparison": [
+            "declared gap",
+            "conditional voice"
+          ],
+          "prompt": "An acknowledged gap differs from a counterfactual remark.",
+          "refs": [
+            3,
+            4
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "archive-father",
+          "to": "archive-soldier",
+          "reversible": true,
+          "forward": "#empire-of-salt-timeline?view=timeline&focus=event%2Fempire-of-salt-timeline%2Fes-tellius-exile&from=event%2Ffirst-law-timeline%2Ffl-river",
+          "back": "#first-law-timeline?view=timeline&focus=event%2Ffirst-law-timeline%2Ffl-river&from=event%2Fempire-of-salt-timeline%2Fes-tellius-exile",
+          "comparison": [
+            "conditional voice",
+            "hearsay"
+          ],
+          "prompt": "Do not create an earlier conversation.",
+          "refs": [
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "archive-soldier",
+          "to": "archive-register",
+          "reversible": true,
+          "forward": "#engDRA?view=reader&focus=verse%2FengDRA%2FJER%2F36%253A4&from=event%2Fempire-of-salt-timeline%2Fes-tellius-exile",
+          "back": "#empire-of-salt-timeline?view=timeline&focus=event%2Fempire-of-salt-timeline%2Fes-tellius-exile&from=verse%2FengDRA%2FJER%2F36%253A4",
+          "comparison": [
+            "hearsay",
+            "dictation"
+          ],
+          "prompt": "Ask which interval would survive removal of hearsay.",
+          "refs": [
+            5,
+            6
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "archive-register",
+          "to": "archive-burn",
+          "reversible": true,
+          "forward": "#engDRA?view=reader&focus=verse%2FengDRA%2FJER%2F36%253A23&from=verse%2FengDRA%2FJER%2F36%253A4",
+          "back": "#engDRA?view=reader&focus=verse%2FengDRA%2FJER%2F36%253A4&from=verse%2FengDRA%2FJER%2F36%253A23",
+          "comparison": [
+            "dictation",
+            "destruction"
+          ],
+          "prompt": "Follow the physical carrier through destruction.",
+          "refs": [
+            6,
+            7
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "archive-burn",
+          "to": "archive-renew",
+          "reversible": true,
+          "forward": "#engDRA?view=reader&focus=verse%2FengDRA%2FJER%2F36%253A32&from=verse%2FengDRA%2FJER%2F36%253A23",
+          "back": "#engDRA?view=reader&focus=verse%2FengDRA%2FJER%2F36%253A23&from=verse%2FengDRA%2FJER%2F36%253A32",
+          "comparison": [
+            "destruction",
+            "replacement with additions"
+          ],
+          "prompt": "Can the work survive the destruction of a witness?",
+          "refs": [
+            7,
+            8
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "archive-renew",
+          "to": "archive-orders",
+          "reversible": true,
+          "forward": "#hamlet?view=evidence&focus=event%2Fhamlet%2Fswap&from=verse%2FengDRA%2FJER%2F36%253A32",
+          "back": "#engDRA?view=reader&focus=verse%2FengDRA%2FJER%2F36%253A32&from=event%2Fhamlet%2Fswap",
+          "comparison": [
+            "replacement with additions",
+            "declared substitution"
+          ],
+          "prompt": "Different contents alone do not prove forgery.",
+          "refs": [
+            8,
+            9
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "archive-orders",
+          "to": "archive-first",
+          "reversible": true,
+          "forward": "#borges?view=evidence&focus=event%2Fborges%2Fmirror&from=event%2Fhamlet%2Fswap",
+          "back": "#hamlet?view=evidence&focus=event%2Fhamlet%2Fswap&from=event%2Fborges%2Fmirror",
+          "comparison": [
+            "declared substitution",
+            "failed lookup"
+          ],
+          "prompt": "Contrast first-person agency with discrepant editions.",
+          "refs": [
+            9,
+            10
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "archive-first",
+          "to": "archive-second",
+          "reversible": true,
+          "forward": "#borges?view=evidence&focus=event%2Fborges%2Fcopy&from=event%2Fborges%2Fmirror",
+          "back": "#borges?view=evidence&focus=event%2Fborges%2Fmirror&from=event%2Fborges%2Fcopy",
+          "comparison": [
+            "failed lookup",
+            "copy difference"
+          ],
+          "prompt": "Preserve the unsuccessful lookup.",
+          "refs": [
+            10
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "archive-second",
+          "to": "archive-notes",
+          "reversible": true,
+          "forward": "#the-wire?view=evidence&focus=event%2Fthe-wire%2Fnotebook&from=event%2Fborges%2Fcopy",
+          "back": "#borges?view=evidence&focus=event%2Fborges%2Fcopy&from=event%2Fthe-wire%2Fnotebook",
+          "comparison": [
+            "copy difference",
+            "appeal to notes"
+          ],
+          "prompt": "What does a claim about notes prove if no one else has inspected them?",
+          "refs": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "archive-notes",
+          "to": "archive-empty",
+          "reversible": true,
+          "forward": "#the-wire?view=evidence&focus=event%2Fthe-wire%2Fempty&from=event%2Fthe-wire%2Fnotebook",
+          "back": "#the-wire?view=evidence&focus=event%2Fthe-wire%2Fnotebook&from=event%2Fthe-wire%2Fempty",
+          "comparison": [
+            "appeal to notes",
+            "countertestimony"
+          ],
+          "prompt": "Compare the colleague’s report about their support.",
+          "refs": [
+            11,
+            12
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "archive-empty",
+          "to": "archive-defense",
+          "reversible": true,
+          "forward": "#brothers-karamazov?view=evidence&focus=event%2Fbrothers-karamazov%2Frebut&from=event%2Fthe-wire%2Fempty",
+          "back": "#the-wire?view=evidence&focus=event%2Fthe-wire%2Fempty&from=event%2Fbrothers-karamazov%2Frebut",
+          "comparison": [
+            "countertestimony",
+            "legal objection"
+          ],
+          "prompt": "A conflicting witness does not automatically settle motive.",
+          "refs": [
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "archive-defense",
+          "to": "archive-voice",
+          "reversible": true,
+          "forward": "#rashomon?view=evidence&focus=event%2Frashomon%2Falone&from=event%2Fbrothers-karamazov%2Frebut",
+          "back": "#brothers-karamazov?view=evidence&focus=event%2Fbrothers-karamazov%2Frebut&from=event%2Frashomon%2Falone",
+          "comparison": [
+            "legal objection",
+            "mediated statement"
+          ],
+          "prompt": "A challenge to one account remains distinct from a positive reconstruction.",
+          "refs": [
+            13,
+            14
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "archive-voice",
+          "to": "archive-finder",
+          "reversible": true,
+          "forward": "#rashomon?view=evidence&focus=event%2Frashomon%2Frevision&from=event%2Frashomon%2Falone",
+          "back": "#rashomon?view=evidence&focus=event%2Frashomon%2Falone&from=event%2Frashomon%2Frevision",
+          "comparison": [
+            "mediated statement",
+            "revised scope"
+          ],
+          "prompt": "Compare the intermediary’s role with an eyewitness changing his scope.",
+          "refs": [
+            14
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "endpoints": [
+            "archive-memory",
+            "archive-perfect",
+            "archive-duplicate"
+          ],
+          "expected": "A filter for confidence in memory must not collapse copy and original into one physical object.",
+          "evidence": "inferred",
+          "refs": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "endpoints": [
+            "archive-father",
+            "archive-soldier"
+          ],
+          "expected": "Disabling conjecture removes the imagined exchange and no unconditional forty-year estimate appears.",
+          "evidence": "inferred",
+          "refs": [
+            4,
+            5
+          ]
+        },
+        {
+          "endpoints": [
+            "archive-register",
+            "archive-burn",
+            "archive-renew",
+            "archive-orders"
+          ],
+          "expected": "The roll can be destroyed while a new version persists. Only Hamlet’s local claim here explicitly describes a substituted instruction.",
+          "evidence": "inferred",
+          "refs": [
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "endpoints": [
+            "archive-notes",
+            "archive-empty",
+            "archive-voice",
+            "archive-finder"
+          ],
+          "expected": "An empty-pad report and a revised account are both counterevidence. They have different witnesses and targets.",
+          "evidence": "inferred",
+          "refs": [
+            11,
+            12,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "houses",
+      "title": "Impossible architecture and labyrinths",
+      "question": "Can a complete inventory of spaces predict the next move?",
+      "interpretation": "Begin with the most quantitative description. Adso can count rooms while remaining unable to reconstruct all their connections. At the opposite extreme a visitor can know that a door is open and still choose to retreat. The geometry of the building, the knowledge of a traveler and the permission to move need three independent layers. At a second scale compare a hall count, an optical doubled city and a building whose instability enters through an editor’s own preparations.",
+      "evidence": "inferred",
+      "view": {
+        "grammar": "matrix",
+        "layout": "Use rows for spaces and columns for present, observed, represented, permitted and crossed. Put counts on the spaces and timestamps on the crossings.",
+        "action": "Select the mirror before and after the solution. Compare that change with a changed observer or a reported measurement."
+      },
+      "order": [
+        "houses-count",
+        "houses-mirror",
+        "houses-unlock",
+        "houses-extent",
+        "houses-volume",
+        "houses-rule",
+        "houses-instruction",
+        "houses-gap",
+        "houses-lake",
+        "houses-tapes",
+        "houses-inch",
+        "houses-door",
+        "houses-street"
+      ],
+      "links": [
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "houses-count",
+          "to": "houses-mirror",
+          "reversible": true,
+          "forward": "#name-of-the-rose?view=evidence&focus=event%2Fname-of-the-rose%2Fmirror&from=event%2Fname-of-the-rose%2Fplan",
+          "back": "#name-of-the-rose?view=evidence&focus=event%2Fname-of-the-rose%2Fplan&from=event%2Fname-of-the-rose%2Fmirror",
+          "comparison": [
+            "inventory",
+            "known obstacle"
+          ],
+          "prompt": "How many can actually be entered?",
+          "refs": [
+            15
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "houses-mirror",
+          "to": "houses-unlock",
+          "reversible": true,
+          "forward": "#name-of-the-rose?view=evidence&focus=event%2Fname-of-the-rose%2Funlock&from=event%2Fname-of-the-rose%2Fmirror",
+          "back": "#name-of-the-rose?view=evidence&focus=event%2Fname-of-the-rose%2Fmirror&from=event%2Fname-of-the-rose%2Funlock",
+          "comparison": [
+            "known obstacle",
+            "changed access"
+          ],
+          "prompt": "Knowledge of the room and knowledge of entry can differ.",
+          "refs": [
+            15
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "houses-unlock",
+          "to": "houses-extent",
+          "reversible": true,
+          "forward": "#piranesi-timeline?view=timeline&focus=event%2Fpiranesi-timeline%2Fpir-2017-western&from=event%2Fname-of-the-rose%2Funlock",
+          "back": "#name-of-the-rose?view=evidence&focus=event%2Fname-of-the-rose%2Funlock&from=event%2Fpiranesi-timeline%2Fpir-2017-western",
+          "comparison": [
+            "changed access",
+            "extent"
+          ],
+          "prompt": "A linguistic solution can change reachability with fixed geometry.",
+          "refs": [
+            15,
+            16
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "houses-extent",
+          "to": "houses-volume",
+          "reversible": true,
+          "forward": "#piranesi-timeline?view=timeline&focus=event%2Fpiranesi-timeline%2Fpir-three-tides&from=event%2Fpiranesi-timeline%2Fpir-2017-western",
+          "back": "#piranesi-timeline?view=timeline&focus=event%2Fpiranesi-timeline%2Fpir-2017-western&from=event%2Fpiranesi-timeline%2Fpir-three-tides",
+          "comparison": [
+            "extent",
+            "revised forecast"
+          ],
+          "prompt": "A reported reach does not locate a last wall.",
+          "refs": [
+            16,
+            17
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "houses-volume",
+          "to": "houses-rule",
+          "reversible": true,
+          "forward": "#gormenghast-timeline?view=timeline&focus=event%2Fgormenghast-timeline%2Fgh-lineage&from=event%2Fpiranesi-timeline%2Fpir-three-tides",
+          "back": "#piranesi-timeline?view=timeline&focus=event%2Fpiranesi-timeline%2Fpir-three-tides&from=event%2Fgormenghast-timeline%2Fgh-lineage",
+          "comparison": [
+            "revised forecast",
+            "ritual permission"
+          ],
+          "prompt": "Keep movement of water distinct from permanent closure.",
+          "refs": [
+            17,
+            18
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "houses-rule",
+          "to": "houses-instruction",
+          "reversible": true,
+          "forward": "#babel-timeline?view=timeline&focus=event%2Fbabel-timeline%2Fbab-market&from=event%2Fgormenghast-timeline%2Fgh-lineage",
+          "back": "#gormenghast-timeline?view=timeline&focus=event%2Fgormenghast-timeline%2Fgh-lineage&from=event%2Fbabel-timeline%2Fbab-market",
+          "comparison": [
+            "ritual permission",
+            "precaution"
+          ],
+          "prompt": "Can a rule fail without a door changing?",
+          "refs": [
+            18,
+            19
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "houses-instruction",
+          "to": "houses-gap",
+          "reversible": true,
+          "forward": "#babel-timeline?view=timeline&focus=event%2Fbabel-timeline%2Fbab-market&from=event%2Fbabel-timeline%2Fbab-market",
+          "back": "#babel-timeline?view=timeline&focus=event%2Fbabel-timeline%2Fbab-market&from=event%2Fbabel-timeline%2Fbab-market",
+          "comparison": [
+            "precaution",
+            "perception"
+          ],
+          "prompt": "Distinguish a rule about visibility from visibility in the actual crowd.",
+          "refs": [
+            19,
+            20
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "houses-gap",
+          "to": "houses-lake",
+          "reversible": true,
+          "forward": "#invisible-cities?view=evidence&focus=event%2Finvisible-cities%2Fc20&from=event%2Fbabel-timeline%2Fbab-market",
+          "back": "#babel-timeline?view=timeline&focus=event%2Fbabel-timeline%2Fbab-market&from=event%2Finvisible-cities%2Fc20",
+          "comparison": [
+            "perception",
+            "reflection"
+          ],
+          "prompt": "An available route can still be illegible.",
+          "refs": [
+            20,
+            21
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "houses-lake",
+          "to": "houses-tapes",
+          "reversible": true,
+          "forward": "#house-of-leaves?view=evidence&focus=event%2Fhouse-of-leaves%2Ftapes&from=event%2Finvisible-cities%2Fc20",
+          "back": "#invisible-cities?view=evidence&focus=event%2Finvisible-cities%2Fc20&from=event%2Fhouse-of-leaves%2Ftapes",
+          "comparison": [
+            "reflection",
+            "preparation"
+          ],
+          "prompt": "The reflected city adds an image layer without guaranteeing a traversable second shore.",
+          "refs": [
+            21,
+            22
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "houses-tapes",
+          "to": "houses-inch",
+          "reversible": true,
+          "forward": "#house-of-leaves?view=evidence&focus=event%2Fhouse-of-leaves%2Ffirst&from=event%2Fhouse-of-leaves%2Ftapes",
+          "back": "#house-of-leaves?view=evidence&focus=event%2Fhouse-of-leaves%2Ftapes&from=event%2Fhouse-of-leaves%2Ffirst",
+          "comparison": [
+            "preparation",
+            "mediated measurement"
+          ],
+          "prompt": "Check which observer owns the measurement.",
+          "refs": [
+            22,
+            23
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "houses-inch",
+          "to": "houses-door",
+          "reversible": true,
+          "forward": "#borges?view=evidence&focus=event%2Fborges%2Fdoors&from=event%2Fhouse-of-leaves%2Ffirst",
+          "back": "#house-of-leaves?view=evidence&focus=event%2Fhouse-of-leaves%2Ffirst&from=event%2Fborges%2Fdoors",
+          "comparison": [
+            "mediated measurement",
+            "open threshold"
+          ],
+          "prompt": "A reported discrepancy in the film narrative cannot be reassigned to Johnny’s room.",
+          "refs": [
+            23,
+            24
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "houses-door",
+          "to": "houses-street",
+          "reversible": true,
+          "forward": "#borges?view=evidence&focus=event%2Fborges%2Foutside&from=event%2Fborges%2Fdoors",
+          "back": "#borges?view=evidence&focus=event%2Fborges%2Fdoors&from=event%2Fborges%2Foutside",
+          "comparison": [
+            "open threshold",
+            "voluntary return"
+          ],
+          "prompt": "Test availability against a remembered excursion.",
+          "refs": [
+            24
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "endpoints": [
+            "houses-count",
+            "houses-mirror",
+            "houses-unlock"
+          ],
+          "expected": "The count remains 56 before and after the solution. Discovering a room need not add a passage.",
+          "evidence": "inferred",
+          "refs": [
+            15
+          ]
+        },
+        {
+          "endpoints": [
+            "houses-extent",
+            "houses-volume"
+          ],
+          "expected": "The forecast correction changes the water layer only. The reported westward extent remains on the place layer.",
+          "evidence": "inferred",
+          "refs": [
+            16,
+            17
+          ]
+        },
+        {
+          "endpoints": [
+            "houses-instruction",
+            "houses-gap"
+          ],
+          "expected": "The two rows share a live destination yet preserve different locators in history.",
+          "evidence": "inferred",
+          "refs": [
+            19,
+            20
+          ]
+        },
+        {
+          "endpoints": [
+            "houses-tapes",
+            "houses-inch"
+          ],
+          "expected": "Primary-only mode hides the quarter-inch reading while retaining Johnny’s act of measurement.",
+          "evidence": "inferred",
+          "refs": [
+            22,
+            23
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selves",
+      "title": "Divided selves, gholas and metamorphosis",
+      "question": "When does a second name imply another body or another person?",
+      "interpretation": "Start with three appearances in Odyssey II. The two Mentor scenes surround a Telemachus appearance. A single uninterrupted bar for Mentor would silently erase the recruitment. Now move in the opposite direction from several labels for a person to an apparent child placed against a long sequence of lives. Neither identity of appearance nor a long history of service decides whether records should be joined. Keep affiliation, role and kinship independent of physical form.",
+      "evidence": "inferred",
+      "view": {
+        "grammar": "epistemic",
+        "layout": "Render a row per person, an interval per form and a separate diamond at each act of naming or recognition. Leave role-only changes off the body axis.",
+        "action": "Toggle appearances, kinship, addresses to the reader and testimony about copies. An uncertain equivalence opens a comparison panel."
+      },
+      "order": [
+        "selves-mentor",
+        "selves-prince",
+        "selves-again",
+        "selves-name",
+        "selves-shorn",
+        "selves-ghola",
+        "selves-copy",
+        "selves-tree",
+        "selves-merge",
+        "selves-recognition",
+        "selves-address",
+        "selves-threads",
+        "selves-alternate"
+      ],
+      "links": [
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "selves-mentor",
+          "to": "selves-prince",
+          "reversible": true,
+          "forward": "#odyssey-timeline?view=timeline&focus=event%2Fodyssey-timeline%2Fod-day2-assembly&from=event%2Fodyssey-timeline%2Fod-day2-assembly",
+          "back": "#odyssey-timeline?view=timeline&focus=event%2Fodyssey-timeline%2Fod-day2-assembly&from=event%2Fodyssey-timeline%2Fod-day2-assembly",
+          "comparison": [
+            "borrowed voice",
+            "intervening guise"
+          ],
+          "prompt": "Separate model and performer.",
+          "refs": [
+            25
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "selves-prince",
+          "to": "selves-again",
+          "reversible": true,
+          "forward": "#odyssey-timeline?view=timeline&focus=event%2Fodyssey-timeline%2Fod-day2-assembly&from=event%2Fodyssey-timeline%2Fod-day2-assembly",
+          "back": "#odyssey-timeline?view=timeline&focus=event%2Fodyssey-timeline%2Fod-day2-assembly&from=event%2Fodyssey-timeline%2Fod-day2-assembly",
+          "comparison": [
+            "intervening guise",
+            "resumed guise"
+          ],
+          "prompt": "Keep Telemachus available as a distinct person.",
+          "refs": [
+            25
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "selves-again",
+          "to": "selves-name",
+          "reversible": true,
+          "forward": "#earthsea-timeline?view=timeline&focus=event%2Fearthsea-timeline%2Fes-ogion-names-ged&from=event%2Fodyssey-timeline%2Fod-day2-assembly",
+          "back": "#odyssey-timeline?view=timeline&focus=event%2Fodyssey-timeline%2Fod-day2-assembly&from=event%2Fearthsea-timeline%2Fes-ogion-names-ged",
+          "comparison": [
+            "resumed guise",
+            "naming"
+          ],
+          "prompt": "Measure appearances and labels independently.",
+          "refs": [
+            25,
+            26
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "selves-name",
+          "to": "selves-shorn",
+          "reversible": true,
+          "forward": "#malazan-timeline?view=timeline&focus=event%2Fmalazan-timeline%2Fmal-trull-shorn&from=event%2Fearthsea-timeline%2Fes-ogion-names-ged",
+          "back": "#earthsea-timeline?view=timeline&focus=event%2Fearthsea-timeline%2Fes-ogion-names-ged&from=event%2Fmalazan-timeline%2Fmal-trull-shorn",
+          "comparison": [
+            "naming",
+            "excluded kin"
+          ],
+          "prompt": "A ritual name need not create a second body.",
+          "refs": [
+            26,
+            27
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "selves-shorn",
+          "to": "selves-ghola",
+          "reversible": true,
+          "forward": "#dune-timeline?view=timeline&focus=event%2Fdune-timeline%2Fduncan-replacement&from=event%2Fmalazan-timeline%2Fmal-trull-shorn",
+          "back": "#malazan-timeline?view=timeline&focus=event%2Fmalazan-timeline%2Fmal-trull-shorn&from=event%2Fdune-timeline%2Fduncan-replacement",
+          "comparison": [
+            "excluded kin",
+            "serial embodiment"
+          ],
+          "prompt": "A discarded affiliation does not erase earlier descent.",
+          "refs": [
+            27,
+            28
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "selves-ghola",
+          "to": "selves-copy",
+          "reversible": true,
+          "forward": "#culture?view=evidence&focus=event%2Fculture%2Fcopy&from=event%2Fdune-timeline%2Fduncan-replacement",
+          "back": "#dune-timeline?view=timeline&focus=event%2Fdune-timeline%2Fduncan-replacement&from=event%2Fculture%2Fcopy",
+          "comparison": [
+            "serial embodiment",
+            "reported copy"
+          ],
+          "prompt": "Which number belongs to the observed body?",
+          "refs": [
+            28,
+            29
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "selves-copy",
+          "to": "selves-tree",
+          "reversible": true,
+          "forward": "#metamorphoses?view=evidence&focus=event%2Fmetamorphoses%2Flaurel&from=event%2Fculture%2Fcopy",
+          "back": "#culture?view=evidence&focus=event%2Fculture%2Fcopy&from=event%2Fmetamorphoses%2Flaurel",
+          "comparison": [
+            "reported copy",
+            "one transformed"
+          ],
+          "prompt": "Keep the copy claim attributed to the captor.",
+          "refs": [
+            29,
+            30
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "selves-tree",
+          "to": "selves-merge",
+          "reversible": true,
+          "forward": "#metamorphoses?view=evidence&focus=event%2Fmetamorphoses%2Fmerge&from=event%2Fmetamorphoses%2Flaurel",
+          "back": "#metamorphoses?view=evidence&focus=event%2Fmetamorphoses%2Flaurel&from=event%2Fmetamorphoses%2Fmerge",
+          "comparison": [
+            "one transformed",
+            "two transformed"
+          ],
+          "prompt": "Compare one changing form with two subjects sharing a result.",
+          "refs": [
+            30,
+            31
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "selves-merge",
+          "to": "selves-recognition",
+          "reversible": true,
+          "forward": "#engDRA?view=reader&focus=verse%2FengDRA%2FLUK%2F24%253A16&from=event%2Fmetamorphoses%2Fmerge",
+          "back": "#metamorphoses?view=evidence&focus=event%2Fmetamorphoses%2Fmerge&from=verse%2FengDRA%2FLUK%2F24%253A16",
+          "comparison": [
+            "two transformed",
+            "failed recognition"
+          ],
+          "prompt": "Preserve each earlier actor even where the represented body count changes.",
+          "refs": [
+            31,
+            32
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "selves-recognition",
+          "to": "selves-address",
+          "reversible": true,
+          "forward": "#broken-earth-timeline?view=timeline&focus=event%2Fbroken-earth-timeline%2Fbe-obelisk-gate&from=verse%2FengDRA%2FLUK%2F24%253A16",
+          "back": "#engDRA?view=reader&focus=verse%2FengDRA%2FLUK%2F24%253A16&from=event%2Fbroken-earth-timeline%2Fbe-obelisk-gate",
+          "comparison": [
+            "failed recognition",
+            "address"
+          ],
+          "prompt": "Recognition by a witness can change without a biological transition.",
+          "refs": [
+            32,
+            33
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "selves-address",
+          "to": "selves-threads",
+          "reversible": true,
+          "forward": "#broken-earth-timeline?view=timeline&focus=event%2Fbroken-earth-timeline%2Fbe-tirimo-tragedy&from=event%2Fbroken-earth-timeline%2Fbe-obelisk-gate",
+          "back": "#broken-earth-timeline?view=timeline&focus=event%2Fbroken-earth-timeline%2Fbe-obelisk-gate&from=event%2Fbroken-earth-timeline%2Fbe-tirimo-tragedy",
+          "comparison": [
+            "address",
+            "critical reconstruction"
+          ],
+          "prompt": "Check the scope of a second-person address before joining all narrative threads.",
+          "refs": [
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "selves-threads",
+          "to": "selves-alternate",
+          "reversible": true,
+          "forward": "#hundred-years?view=evidence&focus=event%2Fhundred-years%2Fswitch&from=event%2Fbroken-earth-timeline%2Fbe-tirimo-tragedy",
+          "back": "#broken-earth-timeline?view=timeline&focus=event%2Fbroken-earth-timeline%2Fbe-tirimo-tragedy&from=event%2Fhundred-years%2Fswitch",
+          "comparison": [
+            "critical reconstruction",
+            "exchange suspected"
+          ],
+          "prompt": "Require an additional warrant for each proposed cross-thread join.",
+          "refs": [
+            34,
+            35,
+            36,
+            37
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "endpoints": [
+            "selves-mentor",
+            "selves-prince",
+            "selves-again"
+          ],
+          "expected": "The result has three appearance intervals and two borrowed labels for one performer. Neither human model disappears.",
+          "evidence": "inferred",
+          "refs": [
+            25
+          ]
+        },
+        {
+          "endpoints": [
+            "selves-shorn",
+            "selves-name",
+            "selves-ghola"
+          ],
+          "expected": "Changing social membership, acquiring a ritual name and inhabiting a sequence of lives retain different edge types.",
+          "evidence": "inferred",
+          "refs": [
+            27,
+            26,
+            28
+          ]
+        },
+        {
+          "endpoints": [
+            "selves-tree",
+            "selves-merge"
+          ],
+          "expected": "A transformation view can change body count while leaving the earlier cast cards addressable.",
+          "evidence": "inferred",
+          "refs": [
+            30,
+            31
+          ]
+        },
+        {
+          "endpoints": [
+            "selves-address",
+            "selves-threads",
+            "selves-alternate"
+          ],
+          "expected": "The primary-only view retains the Spanish address and the suspicion. The critical alignment stays a separate, suppressible reading.",
+          "evidence": "inferred",
+          "refs": [
+            33,
+            34,
+            35,
+            36,
+            37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maps",
+      "title": "In-universe maps and cartographers",
+      "question": "Does the representation document a route, persuade a reader or control access?",
+      "interpretation": "Begin with a survey turned into writing, where the medium may remain unspecified. Read a treasure chart at three dates, once when its marks matter, once after marks are omitted and once after the underlying treasure has moved. A copied mark and a current state of the world need independent clocks. Compare this asymmetry to an unlabelled destination, a model of alleyways and a possible city given form without being built.",
+      "evidence": "inferred",
+      "view": {
+        "grammar": "motif-concordance",
+        "layout": "Set object versions on the horizontal axis and depicted, omitted, inferred and subsequently changed features on the vertical. Show custody and ground truth as parallel bands.",
+        "action": "Lock a location and substitute a different document. Then keep the document and advance the scene. Present a missing label as an explicit observation."
+      },
+      "order": [
+        "maps-order",
+        "maps-book",
+        "maps-chart",
+        "maps-copy",
+        "maps-move",
+        "maps-label",
+        "maps-dream",
+        "maps-pins",
+        "maps-photo",
+        "maps-grid",
+        "maps-carpet",
+        "maps-globes",
+        "maps-deck"
+      ],
+      "links": [
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "maps-order",
+          "to": "maps-book",
+          "reversible": true,
+          "forward": "#engDRA?view=reader&focus=verse%2FengDRA%2FJOS%2F18%253A9&from=verse%2FengDRA%2FJOS%2F18%253A4",
+          "back": "#engDRA?view=reader&focus=verse%2FengDRA%2FJOS%2F18%253A4&from=verse%2FengDRA%2FJOS%2F18%253A9",
+          "comparison": [
+            "commission",
+            "written survey"
+          ],
+          "prompt": "Do the instructions specify a map projection?",
+          "refs": [
+            38,
+            39
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "maps-book",
+          "to": "maps-chart",
+          "reversible": true,
+          "forward": "#treasure-island?view=evidence&focus=event%2Ftreasure-island%2Fchart&from=verse%2FengDRA%2FJOS%2F18%253A9",
+          "back": "#engDRA?view=reader&focus=verse%2FengDRA%2FJOS%2F18%253A9&from=event%2Ftreasure-island%2Fchart",
+          "comparison": [
+            "written survey",
+            "marked witness"
+          ],
+          "prompt": "A written division can remain unprojected.",
+          "refs": [
+            39,
+            40
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "maps-chart",
+          "to": "maps-copy",
+          "reversible": true,
+          "forward": "#treasure-island?view=evidence&focus=event%2Ftreasure-island%2Fcopy&from=event%2Ftreasure-island%2Fchart",
+          "back": "#treasure-island?view=evidence&focus=event%2Ftreasure-island%2Fchart&from=event%2Ftreasure-island%2Fcopy",
+          "comparison": [
+            "marked witness",
+            "suppressed marks"
+          ],
+          "prompt": "Compare what the next reader receives.",
+          "refs": [
+            40
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "maps-copy",
+          "to": "maps-move",
+          "reversible": true,
+          "forward": "#treasure-island?view=evidence&focus=event%2Ftreasure-island%2Fmove&from=event%2Ftreasure-island%2Fcopy",
+          "back": "#treasure-island?view=evidence&focus=event%2Ftreasure-island%2Fcopy&from=event%2Ftreasure-island%2Fmove",
+          "comparison": [
+            "suppressed marks",
+            "changed referent"
+          ],
+          "prompt": "The copy changes what can be read.",
+          "refs": [
+            40
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "maps-move",
+          "to": "maps-label",
+          "reversible": true,
+          "forward": "#little-big-timeline?view=timeline&focus=event%2Flittle-big-timeline%2Flb-smoky-walk&from=event%2Ftreasure-island%2Fmove",
+          "back": "#treasure-island?view=evidence&focus=event%2Ftreasure-island%2Fmove&from=event%2Flittle-big-timeline%2Flb-smoky-walk",
+          "comparison": [
+            "changed referent",
+            "missing label"
+          ],
+          "prompt": "Separate the time of removal from its explanation.",
+          "refs": [
+            40,
+            41
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "maps-label",
+          "to": "maps-dream",
+          "reversible": true,
+          "forward": "#second-apocalypse-timeline?view=timeline&focus=event%2Fsecond-apocalypse-timeline%2Fsa-map-dream&from=event%2Flittle-big-timeline%2Flb-smoky-walk",
+          "back": "#little-big-timeline?view=timeline&focus=event%2Flittle-big-timeline%2Flb-smoky-walk&from=event%2Fsecond-apocalypse-timeline%2Fsa-map-dream",
+          "comparison": [
+            "missing label",
+            "reported location"
+          ],
+          "prompt": "A lookup failure can coexist with an actual journey.",
+          "refs": [
+            41,
+            42
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "maps-dream",
+          "to": "maps-pins",
+          "reversible": true,
+          "forward": "#gravitys-rainbow-timeline?view=timeline&focus=event%2Fgravitys-rainbow-timeline%2Fgr-poisson-map&from=event%2Fsecond-apocalypse-timeline%2Fsa-map-dream",
+          "back": "#second-apocalypse-timeline?view=timeline&focus=event%2Fsecond-apocalypse-timeline%2Fsa-map-dream&from=event%2Fgravitys-rainbow-timeline%2Fgr-poisson-map",
+          "comparison": [
+            "reported location",
+            "office display"
+          ],
+          "prompt": "Presence in a record and access to its referent differ.",
+          "refs": [
+            42,
+            43
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "maps-pins",
+          "to": "maps-photo",
+          "reversible": true,
+          "forward": "#gravitys-rainbow-timeline?view=timeline&focus=event%2Fgravitys-rainbow-timeline%2Fgr-poisson-map&from=event%2Fgravitys-rainbow-timeline%2Fgr-poisson-map",
+          "back": "#gravitys-rainbow-timeline?view=timeline&focus=event%2Fgravitys-rainbow-timeline%2Fgr-poisson-map&from=event%2Fgravitys-rainbow-timeline%2Fgr-poisson-map",
+          "comparison": [
+            "office display",
+            "copying"
+          ],
+          "prompt": "Inspect what a photograph can preserve.",
+          "refs": [
+            43
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "maps-photo",
+          "to": "maps-grid",
+          "reversible": true,
+          "forward": "#gravitys-rainbow-timeline?view=timeline&focus=event%2Fgravitys-rainbow-timeline%2Fgr-poisson-map&from=event%2Fgravitys-rainbow-timeline%2Fgr-poisson-map",
+          "back": "#gravitys-rainbow-timeline?view=timeline&focus=event%2Fgravitys-rainbow-timeline%2Fgr-poisson-map&from=event%2Fgravitys-rainbow-timeline%2Fgr-poisson-map",
+          "comparison": [
+            "copying",
+            "distribution"
+          ],
+          "prompt": "Check whether the photograph by itself licenses a statistical interpretation.",
+          "refs": [
+            43
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "maps-grid",
+          "to": "maps-carpet",
+          "reversible": true,
+          "forward": "#invisible-cities?view=evidence&focus=event%2Finvisible-cities%2Fc35&from=event%2Fgravitys-rainbow-timeline%2Fgr-poisson-map",
+          "back": "#gravitys-rainbow-timeline?view=timeline&focus=event%2Fgravitys-rainbow-timeline%2Fgr-poisson-map&from=event%2Finvisible-cities%2Fc35",
+          "comparison": [
+            "distribution",
+            "competing model"
+          ],
+          "prompt": "The aggregated description cannot predict one event in one cell.",
+          "refs": [
+            43,
+            21
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "maps-carpet",
+          "to": "maps-globes",
+          "reversible": true,
+          "forward": "#invisible-cities?view=evidence&focus=event%2Finvisible-cities%2Fc12&from=event%2Finvisible-cities%2Fc35",
+          "back": "#invisible-cities?view=evidence&focus=event%2Finvisible-cities%2Fc35&from=event%2Finvisible-cities%2Fc12",
+          "comparison": [
+            "competing model",
+            "counterfactual model"
+          ],
+          "prompt": "Allow a reversible representational relation.",
+          "refs": [
+            21
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "maps-globes",
+          "to": "maps-deck",
+          "reversible": true,
+          "forward": "#obra-dinn?view=evidence&focus=place%2Fobra-dinn%2Fmain&from=event%2Finvisible-cities%2Fc12",
+          "back": "#invisible-cities?view=evidence&focus=event%2Finvisible-cities%2Fc12&from=place%2Fobra-dinn%2Fmain",
+          "comparison": [
+            "counterfactual model",
+            "deck plan"
+          ],
+          "prompt": "Which plan describes an actual built space?",
+          "refs": [
+            21,
+            44,
+            45
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "endpoints": [
+            "maps-order",
+            "maps-book"
+          ],
+          "expected": "Seven written divisions are visible without any synthetic polygons.",
+          "evidence": "inferred",
+          "refs": [
+            38,
+            39
+          ]
+        },
+        {
+          "endpoints": [
+            "maps-chart",
+            "maps-copy",
+            "maps-move"
+          ],
+          "expected": "A copy missing the marks remains a separate record after the treasure’s location changes. The explanation occurs later than the removal it describes.",
+          "evidence": "inferred",
+          "refs": [
+            40
+          ]
+        },
+        {
+          "endpoints": [
+            "maps-pins",
+            "maps-photo",
+            "maps-grid"
+          ],
+          "expected": "The three contextual rows use one timeline card. Back navigation must restore the office display, its copy and the grid independently.",
+          "evidence": "inferred",
+          "refs": [
+            43
+          ]
+        },
+        {
+          "endpoints": [
+            "maps-globes",
+            "maps-deck"
+          ],
+          "expected": "The projection layer distinguishes a plan of a vessel from a hypothetical city. No automatic route is drawn through an unrealized alternative.",
+          "evidence": "inferred",
+          "refs": [
+            21,
+            44,
+            45
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frames",
+      "title": "Nested editorial frames",
+      "question": "Whose authority reaches the innermost quotation?",
+      "interpretation": "Trace the route backward from the reading situation. A frame can be an assertion of eyewitness transmission, a recollection of hearing another performance, an act of translation or an intervention in another speaker’s notes. These actions have distinct directions. A corrector can act on the record of his own speech after the speech itself. The supposed author in a title and the custodian of loose material also occupy separate positions. Let each level open from the address of its host passage.",
+      "evidence": "inferred",
+      "view": {
+        "grammar": "testimony-graph",
+        "layout": "Give each performance or writing act its own node. Nest quotation, translation, correction and material custody on separate edges. Preserve unresolved recipients as open ends.",
+        "action": "Collapse the outermost frame. Show a warning whenever the inner account can no longer identify its source or date. Reopen the same level on return."
+      },
+      "order": [
+        "frames-prior",
+        "frames-reader",
+        "frames-forest",
+        "frames-sacrifice",
+        "frames-report",
+        "frames-dialogue",
+        "frames-papers",
+        "frames-proof",
+        "frames-revision",
+        "frames-recipient",
+        "frames-promise",
+        "frames-signature",
+        "frames-volume",
+        "frames-copyist",
+        "frames-editor",
+        "frames-papers2",
+        "frames-record",
+        "frames-pencil"
+      ],
+      "links": [
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-prior",
+          "to": "frames-reader",
+          "reversible": true,
+          "forward": "#engDRA?view=reader&focus=verse%2FengDRA%2FLUK%2F1%253A3&from=verse%2FengDRA%2FLUK%2F1%253A2",
+          "back": "#engDRA?view=reader&focus=verse%2FengDRA%2FLUK%2F1%253A2&from=verse%2FengDRA%2FLUK%2F1%253A3",
+          "comparison": [
+            "transmission",
+            "addressee"
+          ],
+          "prompt": "Trace the direction of delivery before assigning authorship.",
+          "refs": [
+            46,
+            47
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-reader",
+          "to": "frames-forest",
+          "reversible": true,
+          "forward": "#mahabharata?view=evidence&focus=event%2Fmahabharata%2Fsauti&from=verse%2FengDRA%2FLUK%2F1%253A3",
+          "back": "#engDRA?view=reader&focus=verse%2FengDRA%2FLUK%2F1%253A3&from=event%2Fmahabharata%2Fsauti",
+          "comparison": [
+            "addressee",
+            "outer hearing"
+          ],
+          "prompt": "Address alone does not establish receipt.",
+          "refs": [
+            47,
+            48
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-forest",
+          "to": "frames-sacrifice",
+          "reversible": true,
+          "forward": "#mahabharata?view=evidence&focus=event%2Fmahabharata%2Fsnake&from=event%2Fmahabharata%2Fsauti",
+          "back": "#mahabharata?view=evidence&focus=event%2Fmahabharata%2Fsauti&from=event%2Fmahabharata%2Fsnake",
+          "comparison": [
+            "outer hearing",
+            "earlier audience"
+          ],
+          "prompt": "Separate the present audience from an audience remembered.",
+          "refs": [
+            48
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-sacrifice",
+          "to": "frames-report",
+          "reversible": true,
+          "forward": "#mahabharata?view=evidence&focus=event%2Fmahabharata%2Fvision&from=event%2Fmahabharata%2Fsnake",
+          "back": "#mahabharata?view=evidence&focus=event%2Fmahabharata%2Fsnake&from=event%2Fmahabharata%2Fvision",
+          "comparison": [
+            "earlier audience",
+            "privileged witness"
+          ],
+          "prompt": "A report nested within the performance has yet another witness.",
+          "refs": [
+            48,
+            49
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-report",
+          "to": "frames-dialogue",
+          "reversible": true,
+          "forward": "#mahabharata?view=evidence&focus=event%2Fmahabharata%2Finstruction&from=event%2Fmahabharata%2Fvision",
+          "back": "#mahabharata?view=evidence&focus=event%2Fmahabharata%2Fvision&from=event%2Fmahabharata%2Finstruction",
+          "comparison": [
+            "privileged witness",
+            "quoted dialogue"
+          ],
+          "prompt": "Do not attribute the same access to every performer in the chain.",
+          "refs": [
+            49
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-dialogue",
+          "to": "frames-papers",
+          "reversible": true,
+          "forward": "#don-quixote?view=evidence&focus=event%2Fdon-quixote%2Fpapers&from=event%2Fmahabharata%2Finstruction",
+          "back": "#mahabharata?view=evidence&focus=event%2Fmahabharata%2Finstruction&from=event%2Fdon-quixote%2Fpapers",
+          "comparison": [
+            "quoted dialogue",
+            "translation"
+          ],
+          "prompt": "Keep the interlocutors distinct from the mediator.",
+          "refs": [
+            49,
+            50
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-papers",
+          "to": "frames-proof",
+          "reversible": true,
+          "forward": "#don-quixote?view=evidence&focus=event%2Fdon-quixote%2Fprint&from=event%2Fdon-quixote%2Fpapers",
+          "back": "#don-quixote?view=evidence&focus=event%2Fdon-quixote%2Fpapers&from=event%2Fdon-quixote%2Fprint",
+          "comparison": [
+            "translation",
+            "print encountered"
+          ],
+          "prompt": "How can a rival continuation enter the world of these records?",
+          "refs": [
+            50
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-proof",
+          "to": "frames-revision",
+          "reversible": true,
+          "forward": "#frankenstein?view=evidence&focus=event%2Ffrankenstein%2Fcorrection&from=event%2Fdon-quixote%2Fprint",
+          "back": "#don-quixote?view=evidence&focus=event%2Fdon-quixote%2Fprint&from=event%2Ffrankenstein%2Fcorrection",
+          "comparison": [
+            "print encountered",
+            "self-correction"
+          ],
+          "prompt": "Separate the rival book from the production of the first account.",
+          "refs": [
+            50,
+            51
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-revision",
+          "to": "frames-recipient",
+          "reversible": true,
+          "forward": "#wizard-knight-timeline?view=timeline&focus=event%2Fwizard-knight-timeline%2Fwk-letter&from=event%2Ffrankenstein%2Fcorrection",
+          "back": "#frankenstein?view=evidence&focus=event%2Ffrankenstein%2Fcorrection&from=event%2Fwizard-knight-timeline%2Fwk-letter",
+          "comparison": [
+            "self-correction",
+            "projected delivery"
+          ],
+          "prompt": "Place the correction after the utterance even when displaying it at its source.",
+          "refs": [
+            51,
+            52
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-recipient",
+          "to": "frames-promise",
+          "reversible": true,
+          "forward": "#sorcerers-house-timeline?view=timeline&focus=event%2Fsorcerers-house-timeline%2Fsh-arrival&from=event%2Fwizard-knight-timeline%2Fwk-letter",
+          "back": "#wizard-knight-timeline?view=timeline&focus=event%2Fwizard-knight-timeline%2Fwk-letter&from=event%2Fsorcerers-house-timeline%2Fsh-arrival",
+          "comparison": [
+            "projected delivery",
+            "letter"
+          ],
+          "prompt": "Keep hope of delivery distinct from the time of the cabin episode.",
+          "refs": [
+            52,
+            53
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-promise",
+          "to": "frames-signature",
+          "reversible": true,
+          "forward": "#sorcerers-house-timeline?view=timeline&focus=event%2Fsorcerers-house-timeline%2Fsh-final-letter&from=event%2Fsorcerers-house-timeline%2Fsh-arrival",
+          "back": "#sorcerers-house-timeline?view=timeline&focus=event%2Fsorcerers-house-timeline%2Fsh-arrival&from=event%2Fsorcerers-house-timeline%2Fsh-final-letter",
+          "comparison": [
+            "letter",
+            "attribution challenged"
+          ],
+          "prompt": "Compare a signed letter with a disputed later attribution.",
+          "refs": [
+            53,
+            54
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-signature",
+          "to": "frames-volume",
+          "reversible": true,
+          "forward": "#zafon-timeline?view=timeline&focus=event%2Fzafon-timeline%2Fzf-1992-chronicle&from=event%2Fsorcerers-house-timeline%2Fsh-final-letter",
+          "back": "#sorcerers-house-timeline?view=timeline&focus=event%2Fsorcerers-house-timeline%2Fsh-final-letter&from=event%2Fzafon-timeline%2Fzf-1992-chronicle",
+          "comparison": [
+            "attribution challenged",
+            "embedded imprint"
+          ],
+          "prompt": "A contested writer cannot replace the signature on the source layer.",
+          "refs": [
+            54,
+            55
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-volume",
+          "to": "frames-copyist",
+          "reversible": true,
+          "forward": "#middle-earth-timeline?view=timeline&focus=event%2Fmiddle-earth-timeline%2Fme-sam-sails&from=event%2Fzafon-timeline%2Fzf-1992-chronicle",
+          "back": "#zafon-timeline?view=timeline&focus=event%2Fzafon-timeline%2Fzf-1992-chronicle&from=event%2Fmiddle-earth-timeline%2Fme-sam-sails",
+          "comparison": [
+            "embedded imprint",
+            "copy genealogy"
+          ],
+          "prompt": "The date on the attributed volume belongs to the object.",
+          "refs": [
+            55,
+            56
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-copyist",
+          "to": "frames-editor",
+          "reversible": true,
+          "forward": "#house-of-leaves?view=evidence&focus=event%2Fhouse-of-leaves%2Fomit&from=event%2Fmiddle-earth-timeline%2Fme-sam-sails",
+          "back": "#middle-earth-timeline?view=timeline&focus=event%2Fmiddle-earth-timeline%2Fme-sam-sails&from=event%2Fhouse-of-leaves%2Fomit",
+          "comparison": [
+            "copy genealogy",
+            "editorial omissions"
+          ],
+          "prompt": "Preserve intermediaries even under a claim of exact copying.",
+          "refs": [
+            56,
+            57
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-editor",
+          "to": "frames-papers2",
+          "reversible": true,
+          "forward": "#house-of-leaves?view=evidence&focus=event%2Fhouse-of-leaves%2Fscraps&from=event%2Fhouse-of-leaves%2Fomit",
+          "back": "#house-of-leaves?view=evidence&focus=event%2Fhouse-of-leaves%2Fomit&from=event%2Fhouse-of-leaves%2Fscraps",
+          "comparison": [
+            "editorial omissions",
+            "physical remains"
+          ],
+          "prompt": "A claim about a previous edition must remain attributable.",
+          "refs": [
+            57,
+            22
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-papers2",
+          "to": "frames-record",
+          "reversible": true,
+          "forward": "#locked-tomb?view=evidence&focus=event%2Flocked-tomb%2Frecord&from=event%2Fhouse-of-leaves%2Fscraps",
+          "back": "#house-of-leaves?view=evidence&focus=event%2Fhouse-of-leaves%2Fscraps&from=event%2Flocked-tomb%2Frecord",
+          "comparison": [
+            "physical remains",
+            "recording"
+          ],
+          "prompt": "A mixed archive need not have a single production date.",
+          "refs": [
+            22,
+            58
+          ]
+        },
+        {
+          "kind": "compare",
+          "evidence": "inferred",
+          "from": "frames-record",
+          "to": "frames-pencil",
+          "reversible": true,
+          "forward": "#locked-tomb?view=evidence&focus=event%2Flocked-tomb%2Fpaper&from=event%2Flocked-tomb%2Frecord",
+          "back": "#locked-tomb?view=evidence&focus=event%2Flocked-tomb%2Frecord&from=event%2Flocked-tomb%2Fpaper",
+          "comparison": [
+            "recording",
+            "notes"
+          ],
+          "prompt": "Keep a parallel written medium available.",
+          "refs": [
+            58
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "endpoints": [
+            "frames-forest",
+            "frames-sacrifice",
+            "frames-report",
+            "frames-dialogue"
+          ],
+          "expected": "The same first-book section can support two different performances. The inner dialogue keeps its Book 6 address.",
+          "evidence": "inferred",
+          "refs": [
+            48,
+            49
+          ]
+        },
+        {
+          "endpoints": [
+            "frames-papers",
+            "frames-proof",
+            "frames-revision"
+          ],
+          "expected": "Translation of acquired papers, encounter with a rival publication and correction by a speaker never share a single authorship edge.",
+          "evidence": "inferred",
+          "refs": [
+            50,
+            51
+          ]
+        },
+        {
+          "endpoints": [
+            "frames-promise",
+            "frames-signature",
+            "frames-volume"
+          ],
+          "expected": "Suppressing the proposed author leaves the signature intact. The Paris year never dates the embedded childhood.",
+          "evidence": "inferred",
+          "refs": [
+            53,
+            54,
+            55
+          ]
+        },
+        {
+          "endpoints": [
+            "frames-copyist",
+            "frames-editor",
+            "frames-papers2",
+            "frames-record",
+            "frames-pencil"
+          ],
+          "expected": "Distinct documentary carriers retain separate IDs even where a source describes one as an exact copy.",
+          "evidence": "inferred",
+          "refs": [
+            56,
+            57,
+            22,
+            58
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "timeline": [
+      "babel",
+      "black-company",
+      "broken-earth",
+      "dune",
+      "earthsea",
+      "elderlings",
+      "empire-of-salt",
+      "first-law",
+      "gormenghast",
+      "gravitys-rainbow",
+      "little-big",
+      "malazan",
+      "middle-earth",
+      "odyssey",
+      "piranesi",
+      "second-apocalypse",
+      "solar-cycle",
+      "sorcerers-house",
+      "wizard-knight",
+      "zafon"
+    ],
+    "verse": [
+      "engDRA"
+    ],
+    "starter": [
+      "borges",
+      "brothers-karamazov",
+      "culture",
+      "don-quixote",
+      "frankenstein",
+      "hamlet",
+      "house-of-leaves",
+      "hundred-years",
+      "invisible-cities",
+      "locked-tomb",
+      "mahabharata",
+      "metamorphoses",
+      "name-of-the-rose",
+      "obra-dinn",
+      "rashomon",
+      "the-wire",
+      "treasure-island"
+    ]
+  },
+  "counts": {
+    "endpoints": 74,
+    "atlases": 5,
+    "citations": 59,
+    "links": 69
+  }
+}

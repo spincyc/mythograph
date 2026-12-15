@@ -317,3 +317,14 @@ Check 3,150 pair distances and redundant encodings before moving from the four n
 * [Reading a slope, a sounding, a star and a cut](craft/engraving-and-relief.md) · [data](craft/engraving-and-relief.json) — Of 792 blocks, 196 explicitly request no hatch but reach the survey fallback in the SVG logic. Keep architectural texture distinct from slope, source soundings distinct from water tint and generated stars outside the catalogue.
 * [Can the reader follow ten tracks with the colour removed?](craft/accessible-palettes.md) · [data](craft/accessible-palettes.json) — Four solid papers and 84 category swatches meet ordinary AA contrast. The closest genealogy pairs still need redundant marks. Look up every pair under five viewing models and check the installed surface separately.
 * [From a settled view to a measured wall folio](craft/print-editions.md) · [data](craft/print-editions.json) — Fit the 1400 × 960 scene into three measured layouts, preserve the selected state and assemble six tile plans from a single master. A2 needs type larger than twelve scene units to print at twelve points.
+
+## Wave 13 · Comparison and cross-sheet traversal
+
+### Link 15 comparative atlases and verify reversible paths
+
+Across 53 timeline collections, 37 starters and the Douay-Rheims Bible, 197 endpoints supply 182 comparisons. The graph program resolves the address, origin and destination for every one of the 364 URLs.
+
+* [Public authority · Walls, claimants, patrons, contagion and oracles](unification-deep/atlases-power.md) · [data](unification-deep/atlases-power.json) — Five comparisons isolate the moment a report becomes actionable. Test the authority of a roster, the direction of a gift, the duration of a siege, the limits of a diagnosis and the consequences of hearing a forecast.
+* [Time in transit · Feedback, deep time, delay, voyages and missing days](unification-deep/atlases-time.md) · [data](unification-deep/atlases-time.json) — Five walks separate the age of a message, the time a passenger experiences, the duration of a crossing and the calendar that names the destination. A backward journey and a self-causing record require different tests.
+* [Witnesses and forms · Archives, houses, selves, maps and editorial frames](unification-deep/atlases-reading.md) · [data](unification-deep/atlases-reading.json) — Five comparative walks separate changes to a document, the reachability of a room, recognition of a person, authority over a map and responsibility for transmission.
+* [A round trip from an identity to a passage](unification-deep/cross-sheet-graph.md) · [data](unification-deep/cross-sheet-graph.json) — Resolve 161 sheets, 37 starters and 35,811 verses. A six-edge test opens the washing scene in Butler from Odysseus’s disguise and can retrace the exact path.

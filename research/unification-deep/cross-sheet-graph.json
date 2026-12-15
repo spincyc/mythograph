@@ -1,0 +1,198 @@
+{
+  "title": "A round trip from an identity to a passage",
+  "targets": [
+    "collection",
+    "engDRA",
+    "expansion",
+    "expansion-v2"
+  ],
+  "confidence": "Reference traversal and structural counts on the dynamic snapshot. The object links cover the washing scene and selected Dublin and Winden objects.",
+  "summary": "Resolve 161 sheets, 37 starters and 35,811 verses. A six-edge test opens the washing scene in Butler from Odysseus’s disguise and can retrace the exact path.",
+  "citations": [
+    {
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap19",
+      "type": "primary",
+      "label": "Butler, Odyssey XIX, washing and recognition"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc6901#section-3",
+      "type": "primary",
+      "label": "RFC 6901 §3, JSON Pointer syntax"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc3986#section-2.1",
+      "type": "primary",
+      "label": "RFC 3986 §2.1, percent encoding"
+    },
+    {
+      "url": "https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25/data",
+      "type": "primary",
+      "label": "Atlas source snapshot"
+    }
+  ],
+  "objects": [
+    {
+      "id": "object/odyssey/footbath",
+      "name": "Washing cauldron",
+      "refs": [
+        0
+      ],
+      "locator": "Book XIX, Euryclea preparing the footbath",
+      "evidence": "primary"
+    }
+  ],
+  "program": "from pathlib import Path\nfrom urllib.parse import quote, unquote, parse_qsl\nfrom collections import defaultdict, Counter, deque\nimport json, re\ndef read(p):\n    return json.loads(Path(p).read_text())\ndef key(*parts):\n    return '/'.join(quote(str(x),safe='') for x in parts)\nnodes, arcs = {}, []\ndef add(kind,path,pointer,*parts):\n    uid = key(kind,*parts)\n    if uid in nodes: raise ValueError(uid)\n    nodes[uid] = dict(path=str(path),pointer=pointer,kind=kind)\n    return uid\ndef link(a,rel,b,witness='atlas',status='inferred'):\n    arcs.append((a,rel,b,witness,status))\ndef observe(a,path,ptr,row,owner,sheet):\n    if not row.get('locator'): return\n    witness = str(path)+'#'+ptr\n    p = add('passage',path,ptr+'/locator',sheet,a)\n    link(a,'attestedAt',p,witness,row.get('evidence','inferred'))\n    refs=owner.get('sources') or owner.get('citations',[])\n    for j in row.get('refs',[]):\n        if type(j)!=int or not 0<=j<len(refs): continue\n        u=refs[j]\n        if isinstance(u,dict): u=u['url']\n        c=key('citation',sheet,j)\n        if c not in nodes:\n            add('citation',path,('/sources/' if owner.get('sources') else '/citations/')+str(j),sheet,j)\n            nodes[c]['url']=u\n        link(p,'cites',c,witness,'inferred')\nfor path in read('data/collection.json')['maps']:\n    m=read(Path('data')/path)\n    s=m['id']\n    gp=Path('data')/s/m['geography']\n    d=read(gp)\n    root=add('sheet',Path('data')/path,'/id',s)\n    for i,actor in enumerate(d.get('dynamic',{}).get('actors',[])):\n        a=add('actor',gp,f'/dynamic/actors/{i}',s,actor['id'])\n        link(a,'in',root)\n    for group,kind in [('events','event'),('nodes','card'),('stops','stop')]:\n        for i,r in enumerate(d.get(group,[])):\n            ptr=f'/{group}/{i}'\n            a=add(kind,gp,ptr,s,r.get('id',i))\n            link(a,'in',root)\n            observe(a,gp,ptr,r,d,s)\n            for tag in r.get('actors',[]):\n                if key('actor',s,tag) in nodes: link(a,'features',key('actor',s,tag))\n            for j,form in enumerate(r.get('forms',[])):\n                f=add('form',gp,ptr+'/forms/'+str(j),s,r['id'],j)\n                link(f,'formOf',a)\n                observe(f,gp,ptr+'/forms/'+str(j),form,d,s)\n            for j,alias in enumerate(r.get('aliases',[])):\n                link(add('alias',gp,ptr+'/aliases/'+str(j),s,r['id'],j),'aliasOf',a)\n    if d.get('chart') not in ('timeline','genealogy','diagram'):\n        pp=gp.parent/m['places']\n        places=read(pp)\n        for group in ['settlements','estimates']:\n            for label in places.get(group,{}):\n                ptr='/'+group+'/'+label.replace('~','~0').replace('/','~1')\n                link(add('place',pp,ptr,s,label),'in',root)\nfor path in sorted(Path('research').glob('expansion*/*.json')):\n    if path.name.startswith('rank'): continue\n    s=path.stem\n    d=read(path)\n    root=add('starter',path,'',s)\n    bykind=defaultdict(set)\n    for kind,ptr in [('place','/gazetteer'),('card','/cast' if 'cast' in d else '/genealogy/nodes'),('event','/events' if 'events' in d else '/timeline/events')]:\n        rows=d\n        for part in ptr[1:].split('/'): rows=rows[part]\n        for i,r in enumerate(rows):\n            a=add(kind,path,ptr+'/'+str(i),s,r['id'])\n            bykind[kind].add(a)\n            link(a,'in',root)\n            observe(a,path,ptr+'/'+str(i),r,d,s)\n            if kind!='event': continue\n            p=key('place',s,r.get('place',''))\n            if p in bykind['place']: link(a,'scene',p)\n            for x in r.get('participants',r.get('people',[])):\n                c=key('card',s,x)\n                if c in bykind['card']:link(a,'features',c)\nfor i,line in enumerate(Path('data/bible/dra.txt').read_text().splitlines(),1):\n    code,v,_=line.split(' ',2)\n    add('verse','data/bible/dra.txt','line '+str(i),'engDRA',code,v)\n# A collection is a browsing scope only. Same titles never merge persons.\nbyTitle={read(Path('data')/f)['title']: read(Path('data')/f)['id'] for f in read('data/collection.json')['maps'] if '-timeline/' in f}\nfor mf in read('data/collection.json')['maps']:\n    m=read(Path('data')/mf)\n    s=m['id']; root=key('sheet',s); parent=key('sheet',byTitle[m['title']])\n    if root!=parent:link(root,'companionTo',parent)\n    gp=Path('data')/s/m['geography']\n    d=read(gp)\n    for i,r in enumerate(d.get('links',[])):\n        link(key('event',s,r['from']),'timelineLink',key('event',s,r['to']),str(gp)+'#/links/'+str(i))\n    for i,r in enumerate(d.get('edges',[])):\n        link(key('card',s,r['from']),'relation.'+r['kind'],key('card',s,r['to']),str(gp)+'#/edges/'+str(i))\n    if d.get('chart')=='diagram':\n        for group in ['lenses','presets']:\n            for i,r in enumerate(d.get('dynamic',{}).get(group,[])):\n                a=add(group,gp,'/dynamic/'+group+'/'+str(i),s,r['id'])\n                link(a,'in',root)\n        continue\n    byLabel={r['name']:r['id'] for r in d.get('nodes',[])+d.get('events',[])}\n    kind={'timeline':'event','genealogy':'card'}.get(d.get('chart'),'place')\n    for f in m['books']:\n        path=gp.parent/f\n        for i,r in enumerate(read(path)['routes']):\n            a=add('route',path,f'/routes/{i}',s,f,r['name'])\n            link(a,'in',root)\n            for j,label in enumerate(r['stops']):\n                b=add('visit',path,f'/routes/{i}/stops/{j}',s,f,r['name'],j)\n                link(b,'in',a)\n                link(b,'at',key(kind,s,label if kind=='place' else byLabel[label]))\n                if j:link(prev,'nextVisit',b)\n                prev=b\npath='research/scenes/ulysses.json'; book=read(path)\nfor i,ep in enumerate(book['episodes']):\n    d=add('episode',path,f'/episodes/{i}','ulysses-matrix',ep['id'])\n    link(d,'opens',key('event','ulysses-timeline',ep['timelineEvent']))\n    link(d,'in',key('sheet','ulysses-matrix'))\nfor i,r in enumerate(book['cast']):\n    add('role',path,f'/cast/{i}','ulysses-timeline',r['id'])\nfor i,r in enumerate(book['scenes']):\n    a=add('scene',path,f'/scenes/{i}','ulysses-timeline',r['id'])\n    link(a,'in',key('episode','ulysses-matrix','ep'+r['id'][:2]))\n    observe(a,path,f'/scenes/{i}',r,book,'ulysses-ledger')\n    for j in r['cast']:link(a,'features',key('role','ulysses-timeline',j))\nfor oid,rows in book['objectStates'].items():\n    ptr='/objectStates/'+oid\n    a=add('object',path,ptr,'ulysses-matrix',oid)\n    if key('lenses','ulysses-matrix',oid) in nodes:link(a,'opens',key('lenses','ulysses-matrix',oid))\n    for i,r in enumerate(rows):\n        b=add('state',path,ptr+'/'+str(i),'ulysses-matrix',r['id'])\n        link(b,'stateOf',a)\n        link(b,'in',key('scene','ulysses-timeline',r['scene']))\n        observe(b,path,ptr+'/'+str(i),r,book,'ulysses-ledger')\npath='research/scenes/dark.json'; dark=read(path)\nfor i,r in enumerate(dark['episodes']):\n    a=add('episode',path,'/episodes/'+str(i),'dark-timeline',r['id'])\n    link(a,'in',key('sheet','dark-timeline'))\nfor i,r in enumerate(dark['events']):\n    a=add('guide',path,'/events/'+str(i),'dark-timeline',r['id'])\n    link(a,'gate',key('episode','dark-timeline',r['gate']),path,'secondary')\nfor i,r in enumerate(dark['custody']):\n    a=add('object',path,'/custody/'+str(i),'dark-timeline',r['id'])\n    for j,row in enumerate(r['rows']):\n        b=add('state',path,f'/custody/{i}/rows/{j}','dark-timeline',row['id'])\n        link(b,'stateOf',a)\n        link(b,'guideEvent',key('guide','dark-timeline',row['event']),path,'secondary')\npath='research/scenes/gospel-harmony.json'\nverseIndex=[x for x in nodes if x.startswith('verse/engDRA/')]\nlookup={v:j for j,v in enumerate(verseIndex)}\nused=set()\nfor i,r in enumerate(read(path)['units']):\n    a=add('pericope',path,'/units/'+str(i),'engDRA',r['id'])\n    for j,t in enumerate(r['passages']):\n        code,addr=t['locator'].split(' ',1)\n        k=lookup[key('verse','engDRA',code,addr.split('-')[0])]\n        b=add('witness',path,f'/units/{i}/passages/{j}','engDRA',r['id'],j)\n        link(a,'parallel',b)\n        for v in verseIndex[k:k+t['verses']]:\n            assert v not in used and v.startswith('verse/engDRA/'+code+'/')\n            used.add(v);link(b,'includes',v,t['url'],'primary')\nassert len(used)==3778\ncompare=[]\nfor path in sorted(Path('research/unification-deep').glob('atlases-*.json')):\n    d=read(path)\n    for id,r in d['endpoints'].items():\n        source=nodes[r['key']]\n        assert r['path']==source['path'],(id,r['path'],source['path'])\n        ref=r['pointer'] if 'pointer' in r else 'line '+str(r['line'])\n        assert source['pointer']==ref,(id,source,ref)\n        a=add('endpoint',path,'/endpoints/'+id,path.stem,id)\n        link(a,'opens',r['key'],str(path)+'#/endpoints/'+id,r['evidence'])\n        observe(a,path,'/endpoints/'+id,r,d,path.stem)\n    for i,t in enumerate(d['atlases']):\n        for j,x in enumerate(t['links']):\n            link(key('endpoint',path.stem,x['from']),'compare',key('endpoint',path.stem,x['to']),str(path)+f'#/atlases/{i}/links/{j}')\n            compare.append((x,d['endpoints'][x['from']]['key'],d['endpoints'][x['to']]['key']))\ne='event/odyssey-timeline/od-day39-scar'\no=add('object','research/unification-deep/cross-sheet-graph.json','/objects/0','odyssey','footbath')\nplace='place/odyssey/Ithaca'\nf='form/odyssey-genealogy/odysseus/1'\nc='card/odyssey-genealogy/odysseus'\nw='Butler XIX, Euryclea at the washing'\nlink(f,'presentAs',e,w,'inferred')\nlink(e,'scene',place,w,'primary')\nlink(place,'hosts',o,w,'inferred')\nlink(o,'usedIn',e,w,'primary')\nlink(o,'attestedAt',key('passage','odyssey-timeline',e),w,'primary')\nfor a,r,b,wit,status in arcs:\n    assert a in nodes and b in nodes,(a,r,b)\nadj=defaultdict(list)\nfor a,r,b,wit,status in arcs:\n    adj[a].append((r,b,wit,status))\n    adj[b].append(('^'+r,a,wit,status))\ndef query(seed,steps,accept=('primary','inferred','secondary','disputed'),witness=None,limit=500):\n    if seed not in nodes or not 0<=len(steps)<=8 or not 1<=limit<=500: raise ValueError('bounds')\n    paths=[(seed,)]\n    for rel in steps:\n        nxt=[]\n        for p in paths:\n            for r,b,wit,status in sorted(adj[p[-1]]):\n                if rel!=r or status not in accept or (witness and wit!=witness): continue\n                nxt.append(p+((r,wit,status),b))\n                if len(nxt)>limit: raise OverflowError('narrow this query')\n        paths=nxt\n    return paths\ndef encode(sheet,view,focus,origin):\n    return '#'+quote(sheet,safe='')+'?'+'&'.join(k+'='+quote(v,safe='') for k,v in [('view',view),('focus',focus),('from',origin)])\ndef parse(s):\n    if not s.startswith('#') or len(s)>4096: raise ValueError('fragment')\n    sheet,raw=s[1:].split('?',1)\n    sheet=unquote(sheet,errors='strict')\n    pairs=parse_qsl(raw,strict_parsing=True,keep_blank_values=True,errors='strict')\n    if [k for k,v in pairs]!=['view','focus','from']: raise ValueError('parameters')\n    view,focus,origin=[v for k,v in pairs]\n    if view not in ['timeline','genealogy','map','diagram','reader','evidence']:raise ValueError('view')\n    if focus not in nodes or origin not in nodes:raise ValueError('unknown key')\n    if (key('sheet',sheet) in nodes and view in ['timeline','genealogy','map','diagram']):\n        d=read(Path('data')/sheet/'geography.json')\n        chart=d.get('chart','map')\n        if view!=chart:raise ValueError('wrong view')\n    if focus.split('/')[1]!=quote(sheet,safe=''):raise ValueError('scope')\n    if encode(sheet,view,focus,origin)!=s:raise ValueError('noncanonical')\n    return sheet,view,focus,origin\nroute=['^formOf','presentAs','scene','hosts','attestedAt','cites']\nresult=query(c,route)\nassert len(result)==1 and nodes[result[0][-1]]['url'].endswith('#chap19')\nassert not query(c,route,accept=('primary',))\nassert query(o,['^hosts','^scene'])[0][-1]==e\nassert len(query(key('object','ulysses-matrix','soap'),['^stateOf','in','in','opens']))>1\nassert len(query(key('object','dark-timeline','O01'),['^stateOf','guideEvent','gate']))>1\nassert len(query(key('verse','engDRA','LUK','1:1'),['^includes','^parallel']))==1\nfor x,src,dst in compare:\n    assert parse(x['forward'])[2:]==(dst,src)\n    assert parse(x['back'])[2:]==(src,dst)\nforward=encode('odyssey-timeline','timeline',e,f)\nback=encode('odyssey-genealogy','genealogy',f,e)\nassert parse(forward)[2:]==parse(back)[2:][::-1]\nfor bad in [forward+'&focus=oops',forward.replace('%2F','/'),forward.replace('timeline?','genealogy?'),forward.replace('view=timeline','view=unknown'),forward.replace('view=timeline','view=genealogy')]:\n    try: parse(bad)\n    except ValueError: continue\n    raise AssertionError(bad)\nprint(json.dumps(dict(counts=dict(Counter(n['kind'] for n in nodes.values())),edgeCount=len(arcs),walk=result[0],links=[forward,back]),ensure_ascii=False))",
+  "expected": {
+    "counts": {
+      "sheet": 161,
+      "place": 4938,
+      "card": 1764,
+      "passage": 7910,
+      "citation": 2580,
+      "alias": 779,
+      "form": 558,
+      "actor": 403,
+      "event": 4301,
+      "stop": 214,
+      "starter": 37,
+      "verse": 35811,
+      "route": 9538,
+      "visit": 39477,
+      "lenses": 109,
+      "presets": 80,
+      "episode": 44,
+      "role": 161,
+      "scene": 335,
+      "object": 17,
+      "state": 120,
+      "guide": 705,
+      "pericope": 238,
+      "witness": 503,
+      "endpoint": 197
+    },
+    "edgeCount": 166023,
+    "walk": [
+      "card/odyssey-genealogy/odysseus",
+      [
+        "^formOf",
+        "atlas",
+        "inferred"
+      ],
+      "form/odyssey-genealogy/odysseus/1",
+      [
+        "presentAs",
+        "Butler XIX, Euryclea at the washing",
+        "inferred"
+      ],
+      "event/odyssey-timeline/od-day39-scar",
+      [
+        "scene",
+        "Butler XIX, Euryclea at the washing",
+        "primary"
+      ],
+      "place/odyssey/Ithaca",
+      [
+        "hosts",
+        "Butler XIX, Euryclea at the washing",
+        "inferred"
+      ],
+      "object/odyssey/footbath",
+      [
+        "attestedAt",
+        "Butler XIX, Euryclea at the washing",
+        "primary"
+      ],
+      "passage/odyssey-timeline/event%2Fodyssey-timeline%2Fod-day39-scar",
+      [
+        "cites",
+        "data/odyssey-timeline/geography.json#/events/37",
+        "inferred"
+      ],
+      "citation/odyssey-timeline/6"
+    ],
+    "links": [
+      "#odyssey-timeline?view=timeline&focus=event%2Fodyssey-timeline%2Fod-day39-scar&from=form%2Fodyssey-genealogy%2Fodysseus%2F1",
+      "#odyssey-genealogy?view=genealogy&focus=form%2Fodyssey-genealogy%2Fodysseus%2F1&from=event%2Fodyssey-timeline%2Fod-day39-scar"
+    ]
+  },
+  "protocol": {
+    "version": 1,
+    "evidence": "inferred",
+    "scope": "The program reads JSON and text files at repository root, writes nothing and checks its worked links. The independent Wave 6 registry supplies complementary studies and verse links. Keep the two registries namespaced, especially citation keys. Exclude diagram sheets from Wave 6 geographic processing.",
+    "types": {
+      "card": "Person or collective",
+      "form": "Form",
+      "alias": "Alias",
+      "actor": "Timeline role",
+      "event": "Event",
+      "place": "Place",
+      "object": "Object",
+      "passage": "Passage locator",
+      "verse": "Bible passage",
+      "citation": "Local citation use",
+      "stop": "Diagram stop"
+    },
+    "query": {
+      "required": [
+        "seed",
+        "steps"
+      ],
+      "optional": [
+        "accept",
+        "witness",
+        "limit"
+      ],
+      "maxSteps": 8,
+      "maxPaths": 500,
+      "reverse": "^ before a predicate",
+      "returns": "Ordered paths alternating scoped node IDs and [predicate, witness, evidence] triples. Sorting uses stored edge tuple order. Exact duplicates preserve multiplicity.",
+      "onOverflow": "Fail the whole query, then narrow it. Never truncate silently."
+    },
+    "url": "#<sheet>?view=<view>&focus=<key>&from=<key>",
+    "routing": "UTF-8 percent encode each raw segment, then each entire parameter. Preserve literal separators in the key until parameter encoding. Decode once per layer. Require canonical order. Reject malformed, surplus, empty or unknown parameters. A from key is a node address only. Never dereference it as a URL.",
+    "views": [
+      "timeline",
+      "genealogy",
+      "map",
+      "diagram",
+      "reader",
+      "evidence"
+    ],
+    "invariants": [
+      "Select records by revision, file and RFC 6901 pointer. Line selectors address dra.txt. Changes of array order require re-resolving by ID or an ambiguous result.",
+      "Keep separate local citations even for identical URLs. Do not merge identical names, theories, person forms or repeated scene references.",
+      "A cross-sheet claim carries scope, evidence and ordered endpoints. Preserve competing claims in separate rows. Reverse traversal changes only direction.",
+      "Return to the supplied origin key. Keep view, projection, zoom and lens per history entry. Direct entry without history resolves the origin’s owning view.",
+      "On unsupported type or stale focus return an evidence inspector with unresolved ID. Never fall through to the first event."
+    ]
+  },
+  "examples": [
+    {
+      "seed": "card/odyssey-genealogy/odysseus",
+      "steps": [
+        "^formOf",
+        "presentAs",
+        "scene",
+        "hosts",
+        "attestedAt",
+        "cites"
+      ],
+      "expectedCount": 1
+    },
+    {
+      "seed": "card/odyssey-genealogy/odysseus",
+      "steps": [
+        "^formOf",
+        "presentAs",
+        "scene",
+        "hosts",
+        "attestedAt",
+        "cites"
+      ],
+      "accept": [
+        "primary"
+      ],
+      "expectedCount": 0
+    }
+  ]
+}
