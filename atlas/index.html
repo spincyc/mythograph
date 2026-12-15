@@ -50,7 +50,10 @@
     <div class="hero">
       <div class="hero-copy">
         <div class="kicker"></div>
-        <h1>Atlas catalogue</h1>
+        <div class="catalog-title">
+          <h1>Atlas catalogue</h1>
+          <button id="openBible" type="button" hidden><svg aria-hidden="true"><use href="#book"/></svg>Douay-Rheims Bible <span>73 books →</span></button>
+        </div>
         <p class="spoilers">Contains spoilers for entire works and series.</p>
       </div>
       <div class="hero-tools">
@@ -397,6 +400,7 @@
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
+<dialog id="bibleDialog" aria-label="Douay-Rheims Bible"></dialog>
 /* DATA_TAG */
 <script>/* LOGIC */</script>
 </body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Douay-Rheims Bible · Mythograph</title>
+<meta name="theme-color" content="#102b2d">
+<style>/* FONTS */
+/* STYLE */</style>
+</head>
+<body>
+<header>
+  <a id="home" href="./index.html" aria-label="Return to Mythograph"><span>‹</span> Mythograph</a>
+  <span class="edition">Douay-Rheims <em>1899</em></span>
+  <button id="openSearch" title="Search all books (/)"><svg viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.6" fill="none"><circle cx="8" cy="8" r="6"/><path d="M12.4 12.4 18 18"/></svg> Search <kbd>/</kbd></button>
+  <button id="openSources">Sources</button>
+</header>
+<div id="toolbar">
+  <button id="openBooks" aria-label="Choose book"><small id="group"></small><span id="book"></span></button>
+  <label>Chapter <select id="chapter"></select></label>
+  <label>Verse <select id="verse"></select></label>
+  <div class="nav-pair"><button id="prev" title="Previous chapter" aria-label="Previous chapter">←</button><button id="next" title="Next chapter" aria-label="Next chapter">→</button></div>
+</div>
+<nav id="modes" aria-label="Bible views"></nav>
+<main>
+  <div id="study" tabindex="-1"><section id="detail"></section></div>
+  <article id="reading" aria-label="Bible text" tabindex="-1">
+    <div class="sourcebar"><strong id="reference"></strong><a id="external" target="_blank" rel="noopener">eBible ↗</a></div>
+    <div id="passage"></div>
+  </article>
+</main>
+<div id="status" role="status" class="sr"></div>
+<dialog id="dialog" aria-labelledby="heading">
+  <div class="dialog-head"><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></div>
+  <div id="dialogBody"></div>
+</dialog>
+<script type="application/json" id="corpus">/* CORPUS */</script>
+<script>/* MAP */
+/* READER */</script>
+</body></html>

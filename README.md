@@ -24,6 +24,12 @@ To create a map, try the [example atlas](https://spincyc.github.io/mythograph/ex
 
 ![Comparing Corban and Veradis in Malice](docs/journeys.jpg)
 
+## Douay-Rheims Bible
+
+The complete atlas includes a separate [Bible reader and source guide](docs/bible.md). Open **Douay-Rheims Bible** in the catalogue or search for *John 3:16*. Read the 73 books of the 1899 American Edition alongside passage timelines, maps, family connections, relationships and chapter charts. **Compare passages across books** puts parallel accounts and differences in wording, chronology and descent together with their verses.
+
+The text covers all 35,811 numbered verses. The name index, kinship proposals and map locations are selective. Unplaced stops interrupt journeys. The standalone atlas includes the reader and text offline.
+
 ## Collection
 
 The 53 literary and screen collections have 145 sheets and 1,128 regional or diagram views. The 651 records include 349 geographical selections, 18 genealogy guides and 284 timeline selections. These counts include companion sheets, overviews, parts and seasons. The table covers the 74 geographical sheets. See the [representation index](docs/representations.md) for genealogies and the [chronology guide](docs/chronology.md) for individual timelines.

@@ -9,6 +9,10 @@ const journeys = require("../atlas/journeys");
 
 function check(options) {
   const model = library({ ...options, reliefTier: "none" });
+  if (model.bible) {
+    const { books } = require("./bible").collection();
+    console.log("Douay-Rheims", books.length, "books,", books.flatMap((b) => b.sections).length, "sections");
+  }
   const outputs = plan(model);
   const totals = [];
   for (const [i, w] of model.worlds.entries()) {

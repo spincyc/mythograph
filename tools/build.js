@@ -6,6 +6,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const { library } = require("./data");
+const { canon, renderBible } = require("./bible");
+const bibleIndex = (data) => data.bible ? { bible: canon.map(({ code, name, title, web }) => [code, name, title, web]) } : {};
 const { cli } = require("./cli");
 const { esc } = require("../atlas/render/base");
 const { otherNames } = require("../atlas/render/genealogy");
@@ -1003,6 +1005,7 @@ function deduplicateModel(data) {
     ...(defLayout.obj ? { layout: defLayout.obj } : {}),
     ...(defJourneys.obj ? { journeys: defJourneys.obj } : {}),
     ...readerCitations(data),
+    ...bibleIndex(data),
     shelfCounts: shelfCounts(data.worlds),
     shared: { grain: data.shared.grain },
     worlds,
@@ -1163,7 +1166,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (req.mode === "navigate") {
-    event.respondWith(staleWhileRevalidate(req, "index.html"));
+    event.respondWith(staleWhileRevalidate(req, url.pathname.endsWith("/bible.html") ? "bible.html" : "index.html"));
     return;
   }
   const p = url.pathname;
@@ -1264,6 +1267,10 @@ function renderHTML(data, options = {}) {
   const rawScripts = loadScripts();
   const rawCss = read("reader.css");
   const compact = deduplicateModel(data);
+  const embedded = data.bible
+    ? '<script type="application/json" id="bible-data">' +
+      JSON.stringify(renderBible(undefined, data.shared.font)).replaceAll("<", "\\u003c") + "</script>"
+    : "";
   const json = JSON.stringify(compact).replaceAll("<", "\\u003c");
   const parts = {
     TITLE: esc(data.title),
@@ -1271,7 +1278,7 @@ function renderHTML(data, options = {}) {
     ICON: encodeURIComponent(read("icon.svg").trim()),
     FONTS: data.shared.font,
     STYLES: shouldMinify ? minifyCSS(rawCss) : rawCss,
-    DATA_TAG: `<script type="application/json" id="atlas-data">${json}</script>`,
+    DATA_TAG: `<script type="application/json" id="atlas-data">${json}</script>${embedded}`,
     LOGIC: shouldMinify ? minifyJS(rawScripts) : rawScripts,
   };
   // One pass prevents template-like text inside a map from being interpreted.
@@ -1390,6 +1397,7 @@ function buildSite(data, dir, options = {}) {
       ...(defLayout.obj ? { layout: defLayout.obj } : {}),
       ...(defJourneys.obj ? { journeys: defJourneys.obj } : {}),
       ...readerCitations(data),
+      ...bibleIndex(data),
       shelfCounts: shelfCounts(data.worlds),
       stats: { books: totalBooks, entries: totalEntries },
       _searchUrl: "data/search.json",
@@ -1461,6 +1469,8 @@ function buildSite(data, dir, options = {}) {
     .replace("<script></script>", '<script defer src="app.js"></script>');
   fs.writeFileSync(path.join(dir, "index.html"), html);
 
+  if (data.bible) fs.writeFileSync(path.join(dir, "bible.html"), renderBible(undefined, data.shared.font));
+
   // Deterministic content-hashed PWA service worker (zero timestamps).
   const shellFiles = [
     "app.css",
@@ -1474,6 +1484,7 @@ function buildSite(data, dir, options = {}) {
     "manifest.webmanifest",
   ];
   const hasher = createHash("sha256");
+  if (data.bible) shellFiles.push("bible.html");
   for (const rel of shellFiles) {
     hasher.update(rel + "\0");
     hasher.update(fs.readFileSync(path.join(dir, rel)));

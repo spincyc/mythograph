@@ -5,6 +5,35 @@
   const INTERACTIVE_TARGET_SELECTOR =
     'button, a, summary, input, textarea, select, [contenteditable="true"], [role="button"], [role="checkbox"], [role="switch"], [role="tab"], [role="option"]';
 
+  function bindBible() {
+    if (!MR.atlasData.bible) return;
+    const dialog = $("bibleDialog");
+    const inline = $("bible-data");
+    const button = $("openBible");
+    button.hidden = false;
+    // A separate document keeps the 73-book text and search index out of the
+    // main page's startup path. In a single-file build, construct it on demand.
+    MR.openBible = (code = "GEN", cv = "1:1") => {
+      if (!MR.atlasData.bible.some(([id]) => id === code) || !/^\d+:\d+$/.test(cv)) return;
+      const fragment = code + "/" + cv;
+      if (!inline) {
+        location.assign("bible.html#" + fragment);
+        return;
+      }
+      const frame = document.createElement("iframe");
+      frame.title = "Douay-Rheims Bible";
+      frame.srcdoc = JSON.parse(inline.textContent).replace("<body>", '<body data-start="' + fragment + '">');
+      dialog.replaceChildren(frame);
+      dialog.showModal();
+      frame.focus();
+    };
+    button.onclick = () => MR.openBible();
+    dialog.onclose = () => dialog.replaceChildren();
+    window.addEventListener("message", (e) => {
+      if (e.data === "close-bible" && e.source === dialog.firstElementChild?.contentWindow) dialog.close();
+    });
+  }
+
   function bindGlobalShortcuts() {
     window.addEventListener("keydown", (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -200,6 +229,7 @@
       offlineBtn.onclick = () => {
         const urls = MR.worlds.flatMap((w) => [w._dataUrl || w._url, w._thumbUrl, w._reliefUrl].filter(Boolean));
         if (MR.atlasData._searchUrl) urls.push(MR.atlasData._searchUrl);
+        if (MR.atlasData.bible) urls.push("bible.html");
         sendSwMessage({ type: "CACHE_ALL", urls }, offlineBtn, "Saving…");
       };
     }
@@ -250,6 +280,7 @@
     MR.bindExplorerEvents();
     MR.bindJourneyEvents();
     MR.bindSearchEvents();
+    bindBible();
     MR.bindExportEvents();
     MR.bindViewportEvents();
     bindGlobalShortcuts();

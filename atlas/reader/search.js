@@ -219,6 +219,23 @@
       MR.searchMatches = identities.concat(buckets[0], buckets[1], buckets[2], buckets[3], buckets[4], buckets[5]);
     }
 
+    if (q && !scopeTitle && MR.atlasData.bible) {
+      const bible = [];
+      const match = q.match(/^(.+?)\s+(\d+)(?::(\d+))?$/);
+      for (const [code, name, title, web] of MR.atlasData.bible) {
+        const keys = [name, title, code, web].map(fold);
+        if (code === "PSA") keys.push("psalm");
+        if (match ? !keys.includes(match[1]) : !keys.some((s) => s.startsWith(q))) continue;
+        const cv = match ? match[2] + ":" + (match[3] || "1") : "1:1";
+        const label = name + (name === title ? "" : " (" + title + ")") + (match ? " " + cv : "");
+        bible.push({ code, cv, label, item: { name: "Douay-Rheims · 1899" }, type: "Bible" });
+      }
+      if (["douay rheims", "douay-rheims", "bible", "the bible", "scripture"].some((s) => s.startsWith(q))) {
+        bible.push({ code: "GEN", cv: "1:1", label: "Douay-Rheims Bible", item: { name: "73 books · 1899" }, type: "Bible" });
+      }
+      if (match || q === "bible") MR.searchMatches.unshift(...bible);
+      else MR.searchMatches.push(...bible);
+    }
     $("matches").classList.remove("is-searching");
     listMatches(0);
   }
@@ -336,6 +353,7 @@
       if (!hit) return;
       $("finder").close();
 
+      if (hit.type === "Bible") return MR.openBible(hit.code, hit.cv);
       const myNav = ++MR.navToken;
       let loaded;
       try {
