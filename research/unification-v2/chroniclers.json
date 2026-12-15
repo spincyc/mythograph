@@ -1,0 +1,619 @@
+{
+  "id": "chroniclers",
+  "ordinal": 22,
+  "title": "Unreliable Chroniclers & Forged Archives",
+  "domain": "Reading, Witnesses & Architecture",
+  "summary": "Thirteen witnesses test what a royal seal, an orderly file, a printed correction or a chronicler’s reservation allows a reader to conclude.",
+  "question": "Which exact claim survives when the authority behind a record is challenged?",
+  "methodNote": "Separate a visible credential from its claimed authority, a repeated report from independent confirmation and a retraction from its explanation. Test one inference per record. Preserve each speaker’s attribution and the local clock. No narrator receives a single reliability score.",
+  "confidence": "Inspected the named Gutenberg and Folger reading texts and the repository’s Douay-Rheims extract. No inaccessible copyrighted passage is needed. Primary labels apply to the fact of an assertion or act within a work. The paired judgments and classifications are inferred. Text line references identify the inspected files and may shift on reissue. Chapter, scene and verse anchors govern.",
+  "targets": [
+    "don-quixote",
+    "dracula-timeline",
+    "engDRA",
+    "hamlet",
+    "king-lear",
+    "monte-cristo-timeline",
+    "odyssey-timeline"
+  ],
+  "citations": [
+    {
+      "id": "stoker",
+      "type": "primary",
+      "label": "Bram Stoker, Dracula, Gutenberg 345, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt"
+    },
+    {
+      "id": "dumas",
+      "type": "primary",
+      "label": "Alexandre Dumas, The Count of Monte Cristo, English reading text, Gutenberg 1184, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt"
+    },
+    {
+      "id": "homer",
+      "type": "primary",
+      "label": "Homer, Odyssey, tr. Samuel Butler, Gutenberg 1727, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt"
+    },
+    {
+      "id": "cervantes",
+      "type": "primary",
+      "label": "Miguel de Cervantes, Don Quixote, tr. John Ormsby, Gutenberg 996, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/996/pg996.txt"
+    },
+    {
+      "id": "dra",
+      "type": "primary",
+      "label": "Douay-Rheims 1899, data/bible/dra.txt and data/bible/canon.json",
+      "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/data/bible/dra.txt"
+    },
+    {
+      "id": "hamlet",
+      "type": "primary",
+      "label": "William Shakespeare, Hamlet, Folger Shakespeare Library reading text, 5.2",
+      "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/5/2/"
+    },
+    {
+      "id": "king-lear",
+      "type": "primary",
+      "label": "William Shakespeare, King Lear, Folger Shakespeare Library reading text, 1.2",
+      "url": "https://www.folger.edu/explore/shakespeares-works/king-lear/read/1/2/"
+    }
+  ],
+  "entries": [
+    {
+      "id": "ring",
+      "sources": [
+        "dra"
+      ],
+      "evidence": "primary",
+      "facet": "royal attribution",
+      "locator": "3 Kings 21:8",
+      "quoteOrFact": "The writer uses Achab’s name and seals the letters with his ring. The writer and the king occupy different roles.",
+      "work": "Douay-Rheims Bible",
+      "worldId": "engDRA",
+      "chart": "bible",
+      "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+      "targetLabel": "3 Kings 21:8 · royal attribution",
+      "bibleRef": {
+        "code": "1KI",
+        "cv": "21:8"
+      },
+      "deepLinkHash": "#bible/1KI/21:8",
+      "linkScope": "direct",
+      "readingTest": {
+        "record": "naboth",
+        "operation": "attribute",
+        "supports": "The narrative assigns the ring to Achab.",
+        "withhold": "Achab personally wrote the letters.",
+        "evidence": "inferred"
+      },
+      "sourceLines": "9456",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/bible.html#1KI/21:8",
+        "line": 9456,
+        "sha256": "d90896f3d1c52e6b4bdc186ee7ed5405701d167288ea68c4f6ed13238836f93d"
+      }
+    },
+    {
+      "id": "elders",
+      "sources": [
+        "dra"
+      ],
+      "evidence": "primary",
+      "facet": "official uptake",
+      "locator": "3 Kings 21:11",
+      "quoteOrFact": "The city’s elders and nobles act as Jezabel commanded in the letters she sent.",
+      "work": "Douay-Rheims Bible",
+      "worldId": "engDRA",
+      "chart": "bible",
+      "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+      "targetLabel": "3 Kings 21:11 · official uptake",
+      "bibleRef": {
+        "code": "1KI",
+        "cv": "21:11"
+      },
+      "deepLinkHash": "#bible/1KI/21:11",
+      "linkScope": "direct",
+      "readingTest": {
+        "record": "naboth",
+        "operation": "act",
+        "supports": "The recipients act on her instruction.",
+        "withhold": "Compliance proves the accusation.",
+        "evidence": "inferred"
+      },
+      "sourceLines": "9459",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/bible.html#1KI/21:11",
+        "line": 9459,
+        "sha256": "8a64684302f7d370bc8fd21d6311eb4eeb2955a92a0c02e26c5dae53ff05dcec"
+      }
+    },
+    {
+      "id": "commission",
+      "sources": [
+        "hamlet"
+      ],
+      "evidence": "primary",
+      "facet": "substitution",
+      "locator": "V.2.35–41, 53–60 · Folger 3753–3759 and 3771–3778",
+      "quoteOrFact": "Hamlet tells Horatio he wrote a new commission and used his father’s signet. He says the replacement went undetected.",
+      "work": "Hamlet",
+      "worldId": "hamlet",
+      "chart": "starter",
+      "targetLabel": "Hamlet explains how he replaced the instructions before the encounter",
+      "localCalendarOrScope": "V.2 · retrospective aboard ship, reported to Horatio",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion/hamlet.json",
+        "pointer": "/timeline/events/32",
+        "eventId": "swap"
+      },
+      "linkScope": "direct",
+      "readingTest": {
+        "record": "commission",
+        "operation": "attribute",
+        "supports": "Hamlet claims authorship of the replacement.",
+        "withhold": "The seal proves Claudius composed this version.",
+        "evidence": "inferred"
+      },
+      "sourceLines": "3753–3759, 3771–3778",
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/research/expansion/hamlet.json#L920-L935",
+        "lines": [
+          920,
+          935
+        ],
+        "offset": 26546,
+        "sha256": "cec770aee6a2d9b42427ec5aacdaea5c304af8ad48bebb6b15b2cb751d503cc5"
+      }
+    },
+    {
+      "id": "edgar",
+      "sources": [
+        "king-lear"
+      ],
+      "evidence": "primary",
+      "facet": "feigned hand",
+      "locator": "I.2.17–21, 55–72 · Folger 0372–0376 and 0410–0427",
+      "quoteOrFact": "Edmund ties his prospects to the letter and his own invention. The text bears Edgar’s name. Gloucester accepts the hand as Edgar’s.",
+      "work": "King Lear",
+      "worldId": "king-lear",
+      "chart": "starter",
+      "targetLabel": "Edmund’s device puts Edgar’s name on a letter about their father’s income",
+      "localCalendarOrScope": "I.2 · audience hears Edmund before Gloucester reads",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion-v3/king-lear.json",
+        "pointer": "/events/5",
+        "eventId": "forgery"
+      },
+      "linkScope": "The starter covers the device through line 60. The recognition of the hand follows at 65–72.",
+      "readingTest": {
+        "record": "edgar",
+        "operation": "attribute",
+        "supports": "Gloucester believes the attribution.",
+        "withhold": "The apparent hand establishes Edgar’s intention.",
+        "evidence": "inferred"
+      },
+      "sourceLines": "0372–0376, 0410–0427",
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/research/expansion-v3/king-lear.json#L443-L459",
+        "lines": [
+          443,
+          459
+        ],
+        "offset": 10157,
+        "sha256": "e94050c90cacabea9c1f4efa54773ceda80eb5ea79d9e4f8b80f09149ad85c3d"
+      }
+    },
+    {
+      "id": "arbor",
+      "sources": [
+        "dumas"
+      ],
+      "evidence": "primary",
+      "facet": "disguised author",
+      "locator": "Ch. 4, Conspiracy, letter read by Fernand",
+      "quoteOrFact": "Danglars disguises his writing and presents the accusation as the work of a loyal informant. Fernand reads it.",
+      "work": "The Count of Monte Cristo",
+      "worldId": "monte-cristo-timeline",
+      "chart": "timeline",
+      "targetLabel": "La Réserve Denunciation (27 February 1815)",
+      "localCalendarOrScope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "deepLinkHash": "#monte-cristo-timeline?event=mc-denunciation",
+      "livePointer": "data/monte-cristo-timeline/geography.json#/events/4",
+      "linkScope": "direct",
+      "readingTest": {
+        "record": "denunciation",
+        "operation": "attribute",
+        "supports": "The narrative identifies the drafter.",
+        "withhold": "An anonymous political description identifies a second witness.",
+        "evidence": "inferred"
+      },
+      "sourceLines": "1701–1716",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#monte-cristo-timeline?event=mc-denunciation",
+        "pointer": "/events/4",
+        "sha256": "23a2a248a0f0917731a5c5f93a6338b9b8234ad994ed9cee76750ad3680b937e"
+      }
+    },
+    {
+      "id": "register",
+      "sources": [
+        "dumas"
+      ],
+      "evidence": "primary",
+      "facet": "dependent corroboration",
+      "locator": "Ch. 28, The Prison Register, inspection of Dantès’s file",
+      "quoteOrFact": "The visitor finds no Noirtier in the examination, compares the certificate and bracketed note, recognizes Villefort’s hand in both and pockets the accusation.",
+      "work": "The Count of Monte Cristo",
+      "worldId": "monte-cristo-timeline",
+      "chart": "timeline",
+      "targetLabel": "Thomson & French Check Boville's File (Summer 1829)",
+      "localCalendarOrScope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "deepLinkHash": "#monte-cristo-timeline?event=mc-boville-dossier",
+      "livePointer": "data/monte-cristo-timeline/geography.json#/events/19",
+      "linkScope": "The live event spans chapters 28–29. Use the file inspection in 28 only.",
+      "readingTest": {
+        "record": "denunciation",
+        "operation": "compare",
+        "supports": "Two official annotations share a hand.",
+        "withhold": "The certificate and bracket independently corroborate one another.",
+        "evidence": "inferred"
+      },
+      "sourceLines": "12917–12973",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#monte-cristo-timeline?event=mc-boville-dossier",
+        "pointer": "/events/19",
+        "sha256": "3b531bd2afc284e8f32abfd7c99769f117ca88db9a43c94fdaf630410aaa00af"
+      }
+    },
+    {
+      "id": "bulletins",
+      "sources": [
+        "dumas"
+      ],
+      "evidence": "primary",
+      "facet": "partial correction",
+      "locator": "Ch. 61, operator scene and successive newspaper reports",
+      "quoteOrFact": "After the Count induces the operator to transmit his signs, Le Messager announces a Spanish rising. Le Moniteur retracts the news and blames fog.",
+      "work": "The Count of Monte Cristo",
+      "worldId": "monte-cristo-timeline",
+      "chart": "timeline",
+      "targetLabel": "Montlhéry False Spanish Telegraph (June 1838)",
+      "localCalendarOrScope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "deepLinkHash": "#monte-cristo-timeline?event=mc-telegraph-signal",
+      "livePointer": "data/monte-cristo-timeline/geography.json#/events/27",
+      "linkScope": "The selected episode and both newspaper reports occur within chapter 61.",
+      "readingTest": {
+        "record": "dispatch",
+        "operation": "correct",
+        "supports": "The second paper withdraws the report of a rising.",
+        "withhold": "Its explanation verifies an innocent weather error.",
+        "evidence": "inferred"
+      },
+      "sourceLines": "33956–33974, 34010–34032",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#monte-cristo-timeline?event=mc-telegraph-signal",
+        "pointer": "/events/27",
+        "sha256": "b2bb21f6f4ee4f19d66c9920d1f2f449c3858fdac1f2c866ab6449de44c28440"
+      }
+    },
+    {
+      "id": "copies",
+      "sources": [
+        "stoker"
+      ],
+      "evidence": "primary",
+      "facet": "shared source",
+      "locator": "Ch. XVII, Mina’s 29 September journal after dinner",
+      "quoteOrFact": "Mina describes chronological ordering and typing from the seventh cylinder. Manifold paper gives her three copies of the diary.",
+      "work": "Dracula",
+      "worldId": "dracula-timeline",
+      "chart": "timeline",
+      "targetLabel": "Wax → Typescript (29–30 Sept)",
+      "localCalendarOrScope": "May 3 – Nov 6 (1893) · Plus Note, 7 Years Later · Primary witness",
+      "deepLinkHash": "#dracula-timeline?event=dr-collate",
+      "livePointer": "data/dracula-timeline/geography.json#/events/22",
+      "linkScope": "direct",
+      "readingTest": {
+        "record": "seward",
+        "operation": "compare",
+        "supports": "Three copies descend from the same transcription.",
+        "withhold": "Three independent listeners attest to the recording.",
+        "evidence": "inferred"
+      },
+      "sourceLines": "9164–9176",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#dracula-timeline?event=dr-collate",
+        "pointer": "/events/22",
+        "sha256": "0f3af4c0890abbf68af0861b9d6ed627eb861c1eb7d8b65c53553fe3f917e527"
+      }
+    },
+    {
+      "id": "safe",
+      "sources": [
+        "stoker"
+      ],
+      "evidence": "primary",
+      "facet": "survival limits",
+      "locator": "Final Note after XXVII, seven years later, papers taken out at home",
+      "quoteOrFact": "Jonathan finds almost all the material typewritten. He excepts later notebooks of Mina, Seward and himself and Van Helsing’s memorandum.",
+      "work": "Dracula",
+      "worldId": "dracula-timeline",
+      "chart": "timeline",
+      "targetLabel": "Final Note (+7 Yr) (Note · 7 Years Later)",
+      "localCalendarOrScope": "May 3 – Nov 6 (1893) · Plus Note, 7 Years Later · Primary witness",
+      "deepLinkHash": "#dracula-timeline?event=dr-final-note",
+      "livePointer": "data/dracula-timeline/geography.json#/events/32",
+      "linkScope": "Use the closing Note for the audit at home following the visit abroad. The live locator’s Transylvania is the travel context.",
+      "readingTest": {
+        "record": "papers",
+        "operation": "reserve",
+        "supports": "Jonathan identifies surviving exceptions and doubts the force of the papers as proof.",
+        "withhold": "Every original is lost or the typescript must be false.",
+        "evidence": "inferred"
+      },
+      "sourceLines": "15411–15426",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#dracula-timeline?event=dr-final-note",
+        "pointer": "/events/32",
+        "sha256": "6bfc15d99c3b7b0b596ab9b0b675b5bb6937580c623653797db6b2f9687a97ea"
+      }
+    },
+    {
+      "id": "hut",
+      "sources": [
+        "homer"
+      ],
+      "evidence": "primary",
+      "facet": "selective disbelief",
+      "locator": "XIV, Eumaeus on travellers, then his response to the Cretan story",
+      "quoteOrFact": "Eumaeus recalls a previous Aetolian informant. He finds the stranger’s misfortunes interesting while refusing to believe the news of Ulysses.",
+      "work": "The Odyssey",
+      "worldId": "odyssey-timeline",
+      "chart": "timeline",
+      "targetLabel": "The Stranger’s Cretan Tale (Day 35)",
+      "localCalendarOrScope": "Forty-day reconstruction with earlier voyages · Primary witness",
+      "deepLinkHash": "#odyssey-timeline?event=od-hut",
+      "livePointer": "data/odyssey-timeline/geography.json#/events/32",
+      "linkScope": "The event locates the telling. Day 35 is a map reconstruction. Butler uses Ulysses for the guest.",
+      "readingTest": {
+        "record": "cretan",
+        "operation": "reserve",
+        "supports": "The listener separates his pleasure from assent to a specific report.",
+        "withhold": "Eumaeus has recognized his guest or certified the other details.",
+        "evidence": "inferred"
+      },
+      "sourceLines": "6210–6218, 6393–6416",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#odyssey-timeline?event=od-hut",
+        "pointer": "/events/32",
+        "sha256": "e22096a5cafa0ccc79ed41b20b5710514b6caa1d654ccab894eb0ffc69618c95"
+      }
+    },
+    {
+      "id": "margin",
+      "sources": [
+        "cervantes"
+      ],
+      "evidence": "primary",
+      "facet": "suspended verdict",
+      "locator": "II.XXIV, first paragraphs following the cave account",
+      "quoteOrFact": "The translator attributes a marginal reservation to Cide Hamete. The note records the account, leaves judgment to the reader and reports a hearsay retraction.",
+      "work": "Don Quixote",
+      "worldId": "don-quixote",
+      "chart": "starter",
+      "targetLabel": "An attributed marginal comment questions the account",
+      "localCalendarOrScope": "Ormsby II.XXIV · editorial layer, outside voyage time",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion-v2/don-quixote.json",
+        "pointer": "/timeline/events/82",
+        "eventId": "margin"
+      },
+      "linkScope": "direct",
+      "readingTest": {
+        "record": "montesinos",
+        "operation": "reserve",
+        "supports": "A chronicler can preserve material while withholding assent.",
+        "withhold": "The reported retraction is a witnessed deathbed statement.",
+        "evidence": "inferred"
+      },
+      "sourceLines": "28768–28790",
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/research/expansion-v2/don-quixote.json#L3345-L3358",
+        "lines": [
+          3345,
+          3358
+        ],
+        "offset": 63862,
+        "sha256": "f3fc40b1cdcc560d5b00b148c57cf79be75a2a8741b4a83a157103c5ba97e717"
+      }
+    },
+    {
+      "id": "tarfe",
+      "sources": [
+        "cervantes"
+      ],
+      "evidence": "primary",
+      "facet": "limited certification",
+      "locator": "II.LXXII, alcalde and notary at the inn",
+      "quoteOrFact": "Don Álvaro Tarfe makes a formal declaration distinguishing the man present from the one in Avellaneda’s book. The narrator questions the weight of this proceeding.",
+      "work": "Don Quixote",
+      "worldId": "don-quixote",
+      "chart": "starter",
+      "targetLabel": "A figure from the rival book distinguishes two pairs",
+      "localCalendarOrScope": "Ormsby II.LXXII · inn encounter on the return",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion-v2/don-quixote.json",
+        "pointer": "/timeline/events/134",
+        "eventId": "tarfe"
+      },
+      "linkScope": "direct",
+      "readingTest": {
+        "record": "tarfe",
+        "operation": "compare",
+        "supports": "This declaration records a distinction between two literary claimants.",
+        "withhold": "The declaration validates every episode in either book.",
+        "evidence": "inferred"
+      },
+      "sourceLines": "42394–42406",
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/research/expansion-v2/don-quixote.json#L4073-L4086",
+        "lines": [
+          4073,
+          4086
+        ],
+        "offset": 80100,
+        "sha256": "e461260cc405dea9b7e8fe0ef089bee2124fa0684bcb2f81ca38212844df7402"
+      }
+    },
+    {
+      "id": "chronicle",
+      "sources": [
+        "dra"
+      ],
+      "evidence": "primary",
+      "facet": "archival recognition",
+      "locator": "Esther 6:2",
+      "quoteOrFact": "The passage read aloud records Mardochai’s disclosure of the plot against Assuerus.",
+      "work": "Douay-Rheims Bible",
+      "worldId": "engDRA",
+      "chart": "bible",
+      "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+      "targetLabel": "Esther 6:2 · archival recognition",
+      "bibleRef": {
+        "code": "EST",
+        "cv": "6:2"
+      },
+      "deepLinkHash": "#bible/EST/6:2",
+      "linkScope": "direct",
+      "readingTest": {
+        "record": "chronicle",
+        "operation": "act",
+        "supports": "His service is on record when the chronicle is read.",
+        "withhold": "Recording service establishes payment of a reward.",
+        "evidence": "inferred"
+      },
+      "sourceLines": "12789",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/bible.html#EST/6:2",
+        "line": 12789,
+        "sha256": "b889b803a3b011f31775d6eebdde4fe91ead1c7c130b914ba2564acc40f3affb"
+      }
+    }
+  ],
+  "reading": [
+    {
+      "id": "credentials",
+      "title": "Ask whose name makes a document work",
+      "members": [
+        "ring",
+        "elders",
+        "commission",
+        "edgar"
+      ],
+      "text": "Start with the two verses in 3 Kings. Put your finger over the writer’s identity and leave the royal name and ring visible. Now turn to the elders. Their compliance survives the revelation of who wrote the orders. Compare Hamlet’s own claim about his commission with Gloucester’s recognition of a familiar hand. One speaker describes a substitution he made. The other believes he can identify a son. A reader asked to judge evidence needs those two verbs."
+    },
+    {
+      "id": "office",
+      "title": "Open the prison file twice",
+      "members": [
+        "arbor",
+        "register",
+        "bulletins"
+      ],
+      "text": "First follow a document into a file. Then let the file disclose what it can about the people who kept it. The examination omits a name. Two distinct annotations point back to one official. The visitor’s own removal of the denunciation changes the material available to the next reader. Finish with the newspaper correction. It can put one public proposition right while offering an account of the error the novel has already given us reason to distrust."
+    },
+    {
+      "id": "readers",
+      "title": "Count independent witnesses before counting copies",
+      "members": [
+        "copies",
+        "safe",
+        "hut"
+      ],
+      "text": "Mina’s three copies make the record easier to distribute. Every copy can also carry the same transcription error. Nothing in the count establishes that an error occurred. Jonathan’s later inventory changes what an outsider could examine. Hold his exceptions on screen. Then take away the paper altogether. Eumaeus can entertain a story and distrust the one detail in it most precious to him. Doubt can attach to a proposition as small as a piece of news."
+    },
+    {
+      "id": "chronicles",
+      "title": "End with three acts of record keeping",
+      "members": [
+        "margin",
+        "tarfe",
+        "chronicle"
+      ],
+      "text": "A marginal voice preserves an episode while declining to guarantee it. A formal declaration at an inn tries to stabilize a literary identity. A royal chronicle returns a past service to attention. Ask what remains unsettled in each. The marvel in the cave, the credit of an entire book and the question of a reward all exceed the narrow claim the record can sustain."
+    }
+  ],
+  "pairs": [
+    {
+      "id": "orders",
+      "first": "ring",
+      "second": "elders",
+      "relation": "same instrument, later compliance"
+    },
+    {
+      "id": "file",
+      "first": "arbor",
+      "second": "register",
+      "relation": "same accusation among the papers"
+    },
+    {
+      "id": "inventory",
+      "first": "copies",
+      "second": "safe",
+      "relation": "collection revisited, individual copies untracked"
+    },
+    {
+      "id": "forms",
+      "first": "margin",
+      "second": "tarfe",
+      "relation": "contrast only, distinct records"
+    }
+  ],
+  "projection": "Give each card a visible work, locus and three labelled columns. The first displays the observation. A button labelled Test this inference reveals the proposed excess claim from withhold beside the supported reading from supports. Prefix the excess claim with Unwarranted and a barred square in every view, including spoken and printed versions. Use a check inside a circle for Supported. Wrap each card to its longest column. At less than 680 px stack the three cells in source order. Keep linkScope visible for contextual destinations.\n\nDefault to all in reading order. Use native radio filters for the five operations, retaining the selected card when possible. Offer paired readings by link ID. Draw solid brackets for orders and file, a dashed collection bracket for inventory, and a dotted comparison bracket for forms. Always write the relation beside the bracket. Keep the paired texts distinct. None of these brackets is an influence arrow. A clear button restores all thirteen rows. Tab reaches each jump and reveal, Enter or Space activates buttons, aria-expanded announces state and a polite status supplies the count. Print every comparison expanded. No animation or network access is needed.\n\nUse the existing comparative entry fields for navigation and retain readingTest as local annotation. Keep local date strings intact. The live archive asks about memory and textual reconstruction. The live frames follows the transmission of embedded speech. This extension shares no jump destination with either one. Its unit is the decision a record can support. A signed, preserved or corrected text can still leave a particular decision open.",
+  "selfCheck": "import json,copy\nfrom pathlib import Path\ndef load_ch(path):return json.loads(Path(path).read_text())\ndef check_ch(d):\n    e=d['entries']\n    assert len(e)==len({x['id'] for x in e})==13\n    existing=load_ch('data/comparisons.json')\n    assert d['domain'] in existing['domains']\n    used={x['deepLinkHash'] for a in existing['atlases'] if a['id'] in ('archive','frames') for x in a['entries']}\n    assert not used.intersection(x['deepLinkHash'] for x in e if x['deepLinkHash'])\n    assert [x['id'] for x in e]==[id for g in d['reading'] for id in g['members']]\n    b=Path('data/bible/dra.txt').read_text().splitlines()\n    canon={x['code']:x['name'] for x in load_ch('data/bible/canon.json')}\n    for x in e:\n        t=x['readingTest']\n        assert x['evidence']=='primary' and t['evidence']=='inferred' and t['supports']!=t['withhold']\n        assert x['sources'] and set(x['sources'])<={a['id'] for a in d['citations']}\n        key=x['worldId']\n        if x['chart']=='timeline':\n            path,pointer=x['livePointer'].split('#')\n            assert path=='data/'+key+'/geography.json'\n            g=load_ch(path)\n            y=g['events'][int(pointer.split('/')[-1])]\n            assert x['targetLabel']==y['name']+' ('+y['date']+')'\n            assert x['deepLinkHash']=='#'+key+'?event='+y['id']\n            assert x['localCalendarOrScope']==g['calendar']+' · Primary witness'\n        elif x['chart']=='bible':\n            code,cv=x['bibleRef']['code'],x['bibleRef']['cv']\n            assert key=='engDRA' and x['locator']==canon[code]+' '+cv\n            assert b[int(x['sourceLines'])-1].startswith(code+' '+cv+' ')\n            assert x['deepLinkHash']=='#bible/'+code+'/'+cv\n        else:\n            s=x['starter']\n            assert x['chart']=='starter' and x['deepLinkHash'] is None and Path(s['path']).stem==key\n            y=load_ch(s['path'])\n            for part in s['pointer'][1:].split('/'):y=y[int(part)] if isinstance(y,list) else y[part]\n            assert s['eventId']==y['id'] and x['targetLabel']==y.get('name',y.get('label'))\n    r={x['id']:x['readingTest'] for x in e}\n    assert {v['operation'] for v in r.values()}=={'attribute','compare','reserve','correct','act'}\n    assert [k for k in r if r[k]['operation']=='reserve']==['safe','hut','margin']\n    assert [k for k in r if r[k]['operation']=='correct']==['bulletins']\n    assert 'Three independent' in r['copies']['withhold']\n    assert 'hearsay' in e[10]['quoteOrFact']\n    assert [p['id'] for p in d['pairs']]==['orders','file','inventory','forms']\n    for p in d['pairs']:\n        assert p['first']!=p['second']\n        assert (r[p['first']]['record']==r[p['second']]['record'])==(p['id'] in ('orders','file'))\nch=load_ch('research/unification-v2/chroniclers.json')\ncheck_ch(ch)\nfor i,key,val in [(0,'locator','1 Kings 21:8'),(2,'deepLinkHash','#hamlet'),(5,'record','other-file'),(7,'withhold','A transcription.'),(8,'record','seward'),(10,'operation','correct'),(11,'operation','reserve')]:\n    bad=copy.deepcopy(ch)\n    x=bad['entries'][i]\n    (x['readingTest'] if key in ('record','withhold','operation') else x)[key]=val\n    try:check_ch(bad)\n    except AssertionError:pass\n    else:raise AssertionError(key)\n\n\ndef resolveComparisonTargets(d):\n    import json,hashlib,re\n    from pathlib import Path\n    def fetch(p):return json.loads(Path(p).read_text())\n    known=fetch('data/comparisons.json')\n    assert d['domain'] in known['domains'] and d['id'] not in {t['id']for t in known['atlases']}\n    source='https://github.com/spincyc/mythograph/blob/'+d['baseline']+'/'\n    site='https://spincyc.github.io/mythograph/'\n    canon={z['code']:z['name'] for z in fetch('data/bible/canon.json')}\n    lines=Path('data/bible/dra.txt').read_text().splitlines()\n    maps=set(fetch('data/collection.json')['maps'])\n    events=set()\n    def point(root,ptr):\n        for t in ptr.split('/')[1:]:root=root[int(t)] if isinstance(root,list) else root[t]\n        return root\n    def ref(x):\n        w=x['worldId']\n        typ=x['chart']\n        h=x['deepLinkHash']\n        addr=x['destination']\n        if typ=='starter':\n            r=x['starter']\n            f=r['path']\n            assert re.fullmatch(r'research/expansion(?:-v[23])?/[a-z0-9-]+[.]json',f)\n            assert Path(f).stem==w and h is None\n            assert re.fullmatch('/(timeline/)?events/[0-9]+',r['pointer'])\n            obj=point(fetch(f),r['pointer'])\n            assert obj['id']==r['eventId']\n            raw=Path(f).read_text()\n            a,b=addr['lines']\n            assert a<=b and json.JSONDecoder().raw_decode(raw,addr['offset'])[0]==obj\n            assert raw.count(chr(10),0,addr['offset'])+1==a\n            assert raw.count(chr(10),0,json.JSONDecoder().raw_decode(raw,addr['offset'])[1])+1==b\n            url=source+f+'#L'+str(a)+'-L'+str(b)\n        elif typ=='bible':\n            ref=x['bibleRef']\n            code,cv=ref['code'],ref['cv']\n            assert w=='engDRA' and h=='#bible/'+code+'/'+cv and x['locator']==canon[code]+' '+cv\n            obj=lines[addr['line']-1]\n            assert obj.startswith(code+' '+cv+' ')\n            url=site+'bible.html#'+code+'/'+cv\n        else:\n            assert w+'/map.json' in maps and h.partition('?')[0]=='#'+w\n            g=fetch('data/'+w+'/geography.json')\n            assert g['chart']==typ\n            if typ=='timeline':\n                assert x['localCalendarOrScope']==g['calendar']+' · '+x['evidence'].title()+' witness'\n                opts,field=g['events'],'event'\n            else:\n                assert typ in ('diagram','genealogy')\n                opts,field=g['dynamic']['presets'],'preset'\n            obj=point(g,addr['pointer'])\n            assert obj in opts and h=='#'+w+'?'+field+'='+obj['id']\n            url=site+h\n        assert url==addr['url']\n        assert hashlib.sha256(json.dumps(obj,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==addr['sha256']\n    for e in d['entries']:\n        assert e['id'] not in events\n        events.add(e['id'])\n        ref(e)\n        try:ref(dict(e,deepLinkHash='#missing'))\n        except AssertionError:continue\n        raise AssertionError(e['id'])\nimport json\nfrom pathlib import Path\nresolveComparisonTargets(json.loads(Path('research/unification-v2/chroniclers.json').read_text()))\n\nimport json\nfrom pathlib import Path\ndef exerciseRollout():\n    env={}\n    src=json.loads(Path('research/unification-v2/chroniclers.json').read_text())['rollout']\n    exec(src['project'],env)\n    catalogue,links=env['project']()\n    expected=src['observations']\n    assert len(catalogue['atlases'])==expected['total']==25\n    assert sum(len(a['entries']) for a in catalogue['atlases'])==expected['entries']\n    assert len(json.dumps(catalogue,separators=(',',':'),ensure_ascii=False).encode())==expected['projectedBytes']\n    assert sum(x['index'] is None for x in links)==expected['starters']\n    assert len({(x['atlas'],x['entry'])for x in links})==len(links)\n    for r in links:\n        if r['index'] is None:\n            assert '/blob/' in r['url']\n        else:\n            doc=next(a for a in catalogue['atlases'] if a['id']==r['atlas'])\n            e=doc['entries'][r['index']]\n            assert e['chart']!='starter' and e['deepLinkHash']\nexerciseRollout()\n",
+  "baseline": "5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b",
+  "rollout": {
+    "project": "def project():\n    from pathlib import Path\n    import json\n    def load(path):return json.loads(Path(path).read_text())\n    result=load('data/comparisons.json')\n    ids={v['id']for v in result['atlases']}\n    assert len(ids)==15\n    fields={'id','domain','title','question','methodNote'}\n    entryFields={'work','worldId','chart','targetLabel','localCalendarOrScope','locator','quoteOrFact','deepLinkHash','evidence','facet','bibleRef'}\n    books=sorted([load(p)for p in Path('research/unification-v2').glob('*.json')],key=lambda b:b['ordinal'])\n    links=[]\n    for book in books:\n        assert book['id'] not in ids\n        ids.add(book['id'])\n        lens={k:book[k]for k in sorted(fields)}\n        lens['entries']=[]\n        for r in book['entries']:\n            live=r['chart']!='starter'\n            links.append({'atlas':book['id'],'entry':r['id'],'index':len(lens['entries']) if live else None,'url':r['destination']['url']})\n            if live:\n                assert r['deepLinkHash'] and r['evidence'] in ('primary','secondary','disputed')\n                lens['entries'].append({k:r[k]for k in sorted(entryFields) if k in r})\n        assert len(lens['entries'])>=4\n        result['atlases'].append(lens)\n    return result,links\n",
+    "observations": {
+      "total": 25,
+      "entries": 226,
+      "starters": 44,
+      "projectedBytes": 129060,
+      "baselineBytes": 84011
+    },
+    "evidence": "inferred",
+    "patches": [
+      {
+        "path": "atlas/index.html",
+        "locator": "#openCompare span",
+        "change": "Supply a count from the loaded catalogue or a neutral invitation while loading."
+      },
+      {
+        "path": "atlas/reader/compare.js",
+        "locator": "DOMAIN_TABS, renderDomainPills, openCompare",
+        "change": "Drop the hardcoded 15 and refresh counts when the data change. Leave the loaded total derived from atlases.length."
+      },
+      {
+        "path": "atlas/reader/compare.js",
+        "locator": "renderCompareBody evLabel",
+        "change": "Give inferred a distinct label. Treat unrecognized evidence as unavailable and exclude it from primary-only results."
+      },
+      {
+        "path": "tests/dynamic-visual-forms.test.js",
+        "locator": "15 cross-corpus comparative atlases",
+        "change": "Expect 25 unique IDs, validate the projected count and reject any starter without a registered sheet in the reader array."
+      },
+      {
+        "path": "tools/build.js",
+        "locator": "readComparisonsData, comparisons embed and data/comparisons.json output",
+        "change": "Keep authoring citations, digests and pending links in the research register. Emit only the tested projection to the lazy and embedded readers."
+      }
+    ]
+  }
+}

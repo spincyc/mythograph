@@ -1,0 +1,616 @@
+{
+  "id": "law",
+  "ordinal": 23,
+  "title": "Labyrinths of Law & Bureaucracy",
+  "domain": "Power & Institutions",
+  "targets": [
+    "monte-cristo-timeline",
+    "kafka",
+    "heike",
+    "don-quixote",
+    "tale-two-cities",
+    "dracula-timeline",
+    "iliad-timeline",
+    "engDRA",
+    "divine-comedy-timeline"
+  ],
+  "citations": [
+    {
+      "id": "pope",
+      "type": "primary",
+      "label": "Homer, Iliad, Alexander Pope translation, Gutenberg 6130, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/6130/pg6130.txt"
+    },
+    {
+      "id": "dumas",
+      "type": "primary",
+      "label": "Alexandre Dumas, The Count of Monte Cristo, English text, Gutenberg 1184, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt"
+    },
+    {
+      "id": "stoker",
+      "type": "primary",
+      "label": "Bram Stoker, Dracula, Gutenberg 345, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt"
+    },
+    {
+      "id": "dante",
+      "type": "primary",
+      "label": "Dante, Purgatorio, H. W. Longfellow translation, Gutenberg 1002, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/1002/pg1002.txt"
+    },
+    {
+      "id": "dickens",
+      "type": "primary",
+      "label": "Charles Dickens, A Tale of Two Cities, Gutenberg 98, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/98/pg98.txt"
+    },
+    {
+      "id": "cervantes",
+      "type": "primary",
+      "label": "Cervantes, Don Quixote, John Ormsby translation, Gutenberg 996, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/996/pg996.txt"
+    },
+    {
+      "id": "dra",
+      "type": "primary",
+      "label": "Douay-Rheims 1899, local verse index in canon.json",
+      "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/data/bible/dra.txt"
+    },
+    {
+      "id": "C15",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 15, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_f%C3%BCnfzehnte_Kapitel"
+    },
+    {
+      "id": "g034",
+      "type": "primary",
+      "label": "日本古典文学摘集, 平家物語, 原文 034 足摺",
+      "url": "https://www.koten.net/heike/gen/034/"
+    }
+  ],
+  "entries": [
+    {
+      "id": "review",
+      "work": "The Count of Monte Cristo",
+      "worldId": "monte-cristo-timeline",
+      "chart": "timeline",
+      "targetLabel": "Inspector Visit & Prisoner No. 34 (30 July 1816)",
+      "localCalendarOrScope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "deepLinkHash": "#monte-cristo-timeline?event=mc-inspector-no34",
+      "livePointer": "data/monte-cristo-timeline/geography.json#/events/9",
+      "linkScope": "direct",
+      "sources": [
+        "dumas"
+      ],
+      "evidence": "primary",
+      "locator": "Ch. 14, inspector’s visit",
+      "sourceLines": "5752–5788",
+      "facet": "narrower undertaking",
+      "quoteOrFact": "Dantès asks for a trial. The inspector counts seventeen months of captivity and promises only to examine the case.",
+      "model": {
+        "evidence": "inferred",
+        "actor": "Dantès",
+        "seeks": "Trial",
+        "authority": "Inspector",
+        "action": "undertake review",
+        "effect": "partial",
+        "limit": "No hearing date follows from the promise.",
+        "interval": {
+          "value": 17,
+          "unit": "month",
+          "scope": "reported captivity"
+        }
+      },
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#monte-cristo-timeline?event=mc-inspector-no34",
+        "pointer": "/events/9",
+        "sha256": "bc2d6696b81940ffda5241e69314bd8e5601e4b2d69700f1d33faa42b0987633"
+      }
+    },
+    {
+      "id": "archive",
+      "work": "The Count of Monte Cristo",
+      "worldId": "monte-cristo-timeline",
+      "chart": "timeline",
+      "targetLabel": "Thomson & French Check Boville's File (Summer 1829)",
+      "localCalendarOrScope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "deepLinkHash": "#monte-cristo-timeline?event=mc-boville-dossier",
+      "livePointer": "data/monte-cristo-timeline/geography.json#/events/19",
+      "linkScope": "direct",
+      "sources": [
+        "dumas"
+      ],
+      "evidence": "primary",
+      "locator": "Ch. 28, The Prison Register",
+      "sourceLines": "12917–12965",
+      "facet": "adverse reuse",
+      "quoteOrFact": "The visitor sees Morrel’s application of 10 April 1815, now incriminating under the restored monarchy. He identifies Villefort’s hand in the bracket and speculates about the second hand.",
+      "model": {
+        "evidence": "inferred",
+        "actor": "English visitor",
+        "seeks": "Read file",
+        "authority": "Boville",
+        "action": "disclose",
+        "effect": "open",
+        "limit": "File access years later gives no retrospective relief. The second hand remains conjectural for this reader.",
+        "interval": null
+      },
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#monte-cristo-timeline?event=mc-boville-dossier",
+        "pointer": "/events/19",
+        "sha256": "3b531bd2afc284e8f32abfd7c99769f117ca88db9a43c94fdaf630410aaa00af"
+      }
+    },
+    {
+      "id": "pardon",
+      "work": "The Castle",
+      "worldId": "kafka",
+      "chart": "starter",
+      "targetLabel": "Olga explains why the father cannot obtain pardon for a denied offense",
+      "localCalendarOrScope": "1926 printed order, Olga’s undated retrospect · Primary witness",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion-v3/kafka.json",
+        "pointer": "/events/40",
+        "eventId": "pardon"
+      },
+      "linkScope": "direct",
+      "sources": [
+        "C15"
+      ],
+      "evidence": "primary",
+      "locator": "Kap. 15, S. 408–410",
+      "sourceLines": "German print pp. 408–410",
+      "facet": "missing premise",
+      "quoteOrFact": "Olga reports that officials ask what there is to forgive. Their denial of any actionable offense frustrates her father’s attempts to obtain pardon.",
+      "model": {
+        "evidence": "inferred",
+        "actor": "Olga’s father",
+        "seeks": "Pardon",
+        "authority": "Castle officials",
+        "action": "deny premise",
+        "effect": "blocked",
+        "limit": "A nonexistent case in the officials’ account cannot supply an acquittal.",
+        "interval": null
+      },
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/research/expansion-v3/kafka.json#L1311-L1329",
+        "lines": [
+          1311,
+          1329
+        ],
+        "offset": 35184,
+        "sha256": "20c411e889731597c9e4a7e6072302c1ffd177c967b26025fd70a0eefcea4fd2"
+      }
+    },
+    {
+      "id": "omitted",
+      "work": "The Tale of the Heike",
+      "worldId": "heike",
+      "chart": "starter",
+      "targetLabel": "The text names Naritsune and Yasuyori. Shunkan cannot find his name.",
+      "localCalendarOrScope": "Book III, arrival at Kikai · Primary witness",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion-v3/heike.json",
+        "pointer": "/events/8",
+        "eventId": "read"
+      },
+      "linkScope": "direct",
+      "sources": [
+        "g034"
+      ],
+      "evidence": "primary",
+      "locator": "Book III, 034 足摺, g0-0016 through 22",
+      "sourceLines": "g0-0016–g0-0022",
+      "facet": "limited coverage",
+      "quoteOrFact": "The arriving text names Naritsune and Yasuyori. Shunkan searches it repeatedly for his own name.",
+      "model": {
+        "evidence": "inferred",
+        "actor": "Shunkan",
+        "seeks": "Inclusion in clemency",
+        "authority": "Written order",
+        "action": "enumerate",
+        "effect": "blocked",
+        "limit": "The document arrives. Its coverage excludes the reader. No cause for omission is supplied by the name search.",
+        "interval": null
+      },
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/research/expansion-v3/heike.json#L506-L519",
+        "lines": [
+          506,
+          519
+        ],
+        "offset": 13305,
+        "sha256": "2ca92b6c4b5ae00f31945f83deaf5b42c1d662aa59c211b0ccfc0eb0dd2ef48d"
+      }
+    },
+    {
+      "id": "declaration",
+      "work": "Don Quixote",
+      "worldId": "don-quixote",
+      "chart": "starter",
+      "targetLabel": "A figure from the rival book distinguishes two pairs",
+      "localCalendarOrScope": "Part II, inn on the return journey · Primary witness",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion-v2/don-quixote.json",
+        "pointer": "/timeline/events/134",
+        "eventId": "tarfe"
+      },
+      "linkScope": "direct",
+      "sources": [
+        "cervantes"
+      ],
+      "evidence": "primary",
+      "locator": "II.LXXII, encounter at the inn",
+      "sourceLines": "42392–42407",
+      "facet": "attestation",
+      "quoteOrFact": "An alcalde and notary arrive by chance. Don Quixote secures Tarfe’s formal declaration distinguishing him from the knight in the rival continuation. The narrator mocks its utility.",
+      "model": {
+        "evidence": "inferred",
+        "actor": "Don Quixote",
+        "seeks": "Declaration",
+        "authority": "Alcalde",
+        "action": "register",
+        "effect": "open",
+        "limit": "Attestation does not settle literary authorship.",
+        "interval": null
+      },
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/research/expansion-v2/don-quixote.json#L4073-L4086",
+        "lines": [
+          4073,
+          4086
+        ],
+        "offset": 80100,
+        "sha256": "e461260cc405dea9b7e8fe0ef089bee2124fa0684bcb2f81ca38212844df7402"
+      }
+    },
+    {
+      "id": "barrier",
+      "work": "A Tale of Two Cities",
+      "worldId": "tale-two-cities",
+      "chart": "starter",
+      "targetLabel": "Authorities commit Darnay to La Force",
+      "localCalendarOrScope": "Book III, return to Paris · Primary witness",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion/tale-two-cities.json",
+        "pointer": "/events/34",
+        "eventId": "arrest"
+      },
+      "linkScope": "direct",
+      "sources": [
+        "dickens"
+      ],
+      "evidence": "primary",
+      "locator": "III.1, Paris barrier",
+      "sourceLines": "10560–10578",
+      "facet": "status exclusion",
+      "quoteOrFact": "Darnay invokes a written appeal and voluntary return. The officer denies rights to emigrants and hands a paper to Defarge under instructions of secrecy.",
+      "model": {
+        "evidence": "inferred",
+        "actor": "Darnay",
+        "seeks": "Answer appeal now",
+        "authority": "Officer",
+        "action": "classify",
+        "effect": "blocked",
+        "limit": "Attribute the exclusion to this speaker. Avoid historical legal generalization.",
+        "interval": null
+      },
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/research/expansion/tale-two-cities.json#L2251-L2270",
+        "lines": [
+          2251,
+          2270
+        ],
+        "offset": 49720,
+        "sha256": "a7ce5497e46f3f361006dcbb2302a34f172346e0fa6fa574fde0f9b451af93ac"
+      }
+    },
+    {
+      "id": "status",
+      "work": "Dracula",
+      "worldId": "dracula-timeline",
+      "chart": "timeline",
+      "targetLabel": "347 Piccadilly: 8/9 (3 Oct PM)",
+      "localCalendarOrScope": "May 3 – Nov 6 (1893) · Plus Note, 7 Years Later · Primary witness",
+      "deepLinkHash": "#dracula-timeline?event=dr-piccadilly-eight",
+      "livePointer": "data/dracula-timeline/geography.json#/events/25",
+      "linkScope": "Context only. The marker tracks the box count at 347 Piccadilly. The discussion precedes that count in the same episode.",
+      "sources": [
+        "stoker"
+      ],
+      "evidence": "primary",
+      "locator": "Ch. XXII, Jonathan Harker’s journal, 3 October",
+      "sourceLines": "12191–12223",
+      "facet": "informal deference",
+      "quoteOrFact": "Godalming expects his title to carry weight and imagines professional censure for Harker as a solicitor. Harker observes a policeman nod.",
+      "model": {
+        "evidence": "inferred",
+        "actor": "Godalming",
+        "seeks": "Unchallenged access",
+        "authority": "Policeman",
+        "action": "acquiesce",
+        "effect": "informal",
+        "limit": "The nod cannot establish a warrant or the cause of the officer’s response.",
+        "interval": null
+      },
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#dracula-timeline?event=dr-piccadilly-eight",
+        "pointer": "/events/25",
+        "sha256": "eff4ffbc49c164e8e04b15ab43e71d3a9891535ce7a27ffad34a3290f53d9120"
+      }
+    },
+    {
+      "id": "plea",
+      "work": "Iliad",
+      "worldId": "iliad-timeline",
+      "chart": "timeline",
+      "targetLabel": "Day 1 · Chryses Refused at the Ships (Day 1)",
+      "localCalendarOrScope": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure · Primary witness",
+      "deepLinkHash": "#iliad-timeline?event=il-chryses-refused",
+      "livePointer": "data/iliad-timeline/geography.json#/events/4",
+      "linkScope": "direct",
+      "sources": [
+        "pope"
+      ],
+      "evidence": "primary",
+      "locator": "Book I, opening supplication of Chryses",
+      "sourceLines": "2089–2112",
+      "facet": "split audience",
+      "quoteOrFact": "Chryses addresses the host, especially the two kings. The Greeks assent to the return of his daughter. Agamemnon repulses him.",
+      "model": {
+        "evidence": "inferred",
+        "actor": "Chryses",
+        "seeks": "Return of daughter",
+        "authority": "Host and Agamemnon",
+        "action": "override",
+        "effect": "blocked",
+        "limit": "Collective assent confers no effective release at this moment.",
+        "interval": null
+      },
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#iliad-timeline?event=il-chryses-refused",
+        "pointer": "/events/4",
+        "sha256": "b2e4dbbf3646d0a7f3460c245ff1f972bceac41f5586659cdeeafb2662cdab29"
+      }
+    },
+    {
+      "id": "audience",
+      "work": "Douay-Rheims Bible",
+      "worldId": "engDRA",
+      "chart": "bible",
+      "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+      "deepLinkHash": "#bible/EST/4:11",
+      "bibleRef": {
+        "code": "EST",
+        "cv": "4:11"
+      },
+      "linkScope": "direct",
+      "targetLabel": "Esther 4:11 · exception",
+      "sources": [
+        "dra"
+      ],
+      "evidence": "primary",
+      "locator": "Esther 4:11",
+      "sourceLines": "12767",
+      "facet": "exception",
+      "quoteOrFact": "Esther describes the mortal risk of entering the inner court uncalled, the king’s exception by golden sceptre and thirty days without a summons.",
+      "model": {
+        "evidence": "inferred",
+        "actor": "Esther",
+        "seeks": "Royal access",
+        "authority": "King",
+        "action": "reserve exception",
+        "effect": "conditional",
+        "limit": "The absence of a summons supplies no minimum waiting period.",
+        "interval": {
+          "value": 30,
+          "unit": "day",
+          "scope": "since last summons"
+        }
+      },
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/bible.html#EST/4:11",
+        "line": 12767,
+        "sha256": "22d6fc2fe5002f67a841b49504ebde749ca15cb248b7665443b032c932d297df"
+      }
+    },
+    {
+      "id": "gate",
+      "work": "Divine Comedy",
+      "worldId": "divine-comedy-timeline",
+      "chart": "timeline",
+      "targetLabel": "Lucia & the Seven Marks (Apr 11 · Morning)",
+      "localCalendarOrScope": "Easter 1300 · reconstructed hours · Primary witness",
+      "deepLinkHash": "#divine-comedy-timeline?event=dc-lucia-gate",
+      "livePointer": "data/divine-comedy-timeline/geography.json#/events/22",
+      "linkScope": "Gate episode in Purgatorio IX. The sheet reconstructs the hour. The angel explains his authority after marking Dante.",
+      "sources": [
+        "dante"
+      ],
+      "evidence": "primary",
+      "locator": "Purgatorio IX, keys and charge from Peter",
+      "sourceLines": "1777–1796",
+      "facet": "delegated discretion",
+      "quoteOrFact": "The angel says both keys are required. Peter instructs him to favor admission for those prostrate before him. He opens the gate.",
+      "model": {
+        "evidence": "inferred",
+        "actor": "Pilgrims",
+        "seeks": "Entry",
+        "authority": "Angel under Peter",
+        "action": "admit",
+        "effect": "open",
+        "limit": "Theological analogy only. Discretion coexists with required conditions.",
+        "interval": null
+      },
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#divine-comedy-timeline?event=dc-lucia-gate",
+        "pointer": "/events/22",
+        "sha256": "7c88821ff945fc0403bcbbd5aa50a594af739762239dc6b467a89ced24761641"
+      }
+    },
+    {
+      "id": "referral",
+      "work": "Douay-Rheims Bible",
+      "worldId": "engDRA",
+      "chart": "bible",
+      "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+      "deepLinkHash": "#bible/EXO/18:26",
+      "bibleRef": {
+        "code": "EXO",
+        "cv": "18:26"
+      },
+      "linkScope": "direct",
+      "targetLabel": "Exodus 18:26 · division of work",
+      "sources": [
+        "dra"
+      ],
+      "evidence": "primary",
+      "locator": "Exodus 18:26",
+      "sourceLines": "2024",
+      "facet": "division of work",
+      "quoteOrFact": "Judges resolve easier cases and refer the more difficult ones to Moses.",
+      "model": {
+        "evidence": "inferred",
+        "actor": "People",
+        "seeks": "Adjudication",
+        "authority": "Judges and Moses",
+        "action": "route",
+        "effect": "rule",
+        "limit": "A distribution of work gives no measured reduction in waiting time.",
+        "interval": null
+      },
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/bible.html#EXO/18:26",
+        "line": 2024,
+        "sha256": "fcad0f62b37026130d6fda408edbfa847f3eecd41f9147db64094d0c6f5b9334"
+      }
+    },
+    {
+      "id": "succession",
+      "work": "Douay-Rheims Bible",
+      "worldId": "engDRA",
+      "chart": "bible",
+      "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+      "deepLinkHash": "#bible/ACT/24:27",
+      "bibleRef": {
+        "code": "ACT",
+        "cv": "24:27"
+      },
+      "linkScope": "direct",
+      "targetLabel": "Acts 24:27 · continuing custody",
+      "sources": [
+        "dra"
+      ],
+      "evidence": "primary",
+      "locator": "Acts 24:27",
+      "sourceLines": "32508",
+      "facet": "continuing custody",
+      "quoteOrFact": "After two years Portius Festus succeeds Felix. Felix leaves Paul bound to please the Jews.",
+      "model": {
+        "evidence": "inferred",
+        "actor": "Paul",
+        "seeks": "Change in custody at succession",
+        "authority": "Felix",
+        "action": "carry over",
+        "effect": "unchanged",
+        "limit": "Paul’s position is observed. The verse records no new petition or term of sentence.",
+        "interval": {
+          "value": 2,
+          "unit": "year",
+          "scope": "succession interval"
+        }
+      },
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/bible.html#ACT/24:27",
+        "line": 32508,
+        "sha256": "470c78b547252c1bfe2ff5865f57ea618e83a72f5dfb72886fc79271d08caab2"
+      }
+    }
+  ],
+  "summary": "A prisoner secures a promise. A visitor reads a file. The distance between those two small successes reveals who can make a case move. Twelve encounters trace how a request can change shape on its way through an office.",
+  "question": "Who controls the next step after a person gets an audience, a name on paper or a sympathetic reply?",
+  "methodNote": "Freeze each passage at its own procedural boundary. Compare the requested act with the act performed. For rules and observers the first column names the stake. It need not imply a spoken petition. No verdict axis.",
+  "confidence": "Primary passage checks in the cited English editions, German Kafka, Japanese Heike and local Douay-Rheims text. Source lines count from the first line of each Gutenberg plain text download. Kafka uses print pages and Heike uses section anchors. No complete collation across editions. Institutional roles, limits and access categories are inferred. The two opposed responses in Homer coexist in one witness. Godalming’s causal claim and the visitor’s attribution remain character judgments. No historical law or authorial intent is inferred.",
+  "reading": [
+    {
+      "ids": [
+        "review",
+        "archive"
+      ],
+      "text": "Begin at the cell. The inspector answers a request for a trial with a smaller promise. Reopen the file in a different capacity. Its reader can now compare handwriting, but a later act of reading cannot repair the years already spent waiting."
+    },
+    {
+      "ids": [
+        "pardon",
+        "omitted",
+        "declaration"
+      ],
+      "text": "Ask what has to be written. The Castle’s officials deny a premise that a petitioner needs. Shunkan can read the very order that leaves him out. Don Quixote gets his declaration and the narrator questions the gain. These are three distinct ways for a record to fail its reader."
+    },
+    {
+      "ids": [
+        "barrier",
+        "status",
+        "plea"
+      ],
+      "text": "Follow the audience. The officer labels Darnay an emigrant. Godalming trusts the social effect of a title. Chryses wins the crowd and loses the person whose assent matters. In each scene, show whose view is being reported."
+    },
+    {
+      "ids": [
+        "audience",
+        "gate",
+        "referral",
+        "succession"
+      ],
+      "text": "End with delegated authority. Compare a king’s personal exception to a charge to err toward admission. Exodus assigns hard cases upward. Acts replaces the official while the prisoner remains bound. Who has changed position in the last pair?"
+    }
+  ],
+  "projection": {
+    "evidence": "inferred",
+    "id": "law-access",
+    "columns": [
+      "actor",
+      "seeks",
+      "authority",
+      "action",
+      "effect",
+      "limit"
+    ],
+    "order": "reading",
+    "default": "paired",
+    "modes": [
+      "paired",
+      "office",
+      "interval"
+    ],
+    "groupBy": "effect",
+    "pin": [
+      "review",
+      "archive"
+    ],
+    "empty": "No duration stated here",
+    "comparison": "Intervals remain local. Disable shared length scales and elapsed-time sorting."
+  },
+  "counterexamples": [
+    "review — No hearing date follows from the promise.",
+    "archive — File access years later gives no retrospective relief. The second hand remains conjectural for this reader.",
+    "pardon — A nonexistent case in the officials’ account cannot supply an acquittal.",
+    "omitted — The document arrives. Its coverage excludes the reader. No cause for omission is supplied by the name search.",
+    "declaration — Attestation does not settle literary authorship.",
+    "barrier — Attribute the exclusion to this speaker. Avoid historical legal generalization.",
+    "status — The nod cannot establish a warrant or the cause of the officer’s response.",
+    "plea — Collective assent confers no effective release at this moment.",
+    "audience — The absence of a summons supplies no minimum waiting period.",
+    "gate — Theological analogy only. Discretion coexists with required conditions.",
+    "referral — A distribution of work gives no measured reduction in waiting time.",
+    "succession — Paul’s position is observed. The verse records no new petition or term of sentence."
+  ],
+  "selfCheck": "import json,copy,pathlib\ndef readlaw(path):return json.loads(pathlib.Path(path).read_text())\ndef lawcheck(d):\n rows=d['entries']\n assert d['ordinal']==23 and d['id']=='law'\n assert [r['id'] for r in rows]==[i for stop in d['reading'] for i in stop['ids']]\n assert len({r['id'] for r in rows})==len(rows)==12\n assert d['projection']['pin']==['review','archive']\n sources={c['id'] for c in d['citations'] if c['type']=='primary'}\n expected=dict(review='partial',archive='open',pardon='blocked',omitted='blocked',declaration='open',barrier='blocked',status='informal',plea='blocked',audience='conditional',gate='open',referral='rule',succession='unchanged')\n intervals={'review':(17,'month','reported captivity'),'audience':(30,'day','since last summons'),'succession':(2,'year','succession interval')}\n verses=pathlib.Path('data/bible/dra.txt').read_text().splitlines()\n for r in rows:\n  m=r['model']\n  assert r['evidence']=='primary' and r['sources'] and set(r['sources'])<=sources\n  assert m['evidence']=='inferred' and m['effect']==expected[r['id']] and m['limit']\n  x=m['interval']\n  assert (None if x is None else (x['value'],x['unit'],x['scope']))==intervals.get(r['id'])\n  if r['chart']=='timeline':\n   path,idx=r['livePointer'].split('#/events/')\n   g=readlaw(path)\n   assert r['deepLinkHash']=='#'+r['worldId']+'?event='+g['events'][int(idx)]['id']\n   assert r['localCalendarOrScope']==g['calendar']+' · Primary witness'\n   if r['id']=='status':assert r['linkScope'].startswith('Context only')\n  elif r['chart']=='starter':\n   assert r['deepLinkHash'] is None\n   a=r['starter']\n   obj=readlaw(a['path'])\n   for key in a['pointer'].strip('/').split('/'):obj=obj[int(key)] if isinstance(obj,list) else obj[key]\n   assert obj['id']==a['eventId']\n  else:\n   b=r['bibleRef']\n   assert verses[int(r['sourceLines'])-1].startswith(b['code']+' '+b['cv']+' ')\n   assert r['deepLinkHash']=='#bible/'+b['code']+'/'+b['cv']\nlawdata=readlaw('research/unification-v2/law.json')\nlawcheck(lawdata)\nfor i,k,v in [(0,'effect','open'),(2,'effect','acquitted'),(8,'interval',{'value':30,'unit':'day','scope':'deadline'}),(10,'interval',{'value':0,'unit':'day','scope':'time saved'}),(11,'effect','released')]:\n trial=copy.deepcopy(lawdata)\n trial['entries'][i]['model'][k]=v\n try:lawcheck(trial)\n except AssertionError:pass\n else:raise AssertionError((i,k))\n\n\ndef resolveComparisonTargets(d):\n    import json,hashlib,re\n    from pathlib import Path\n    def fetch(p):return json.loads(Path(p).read_text())\n    known=fetch('data/comparisons.json')\n    assert d['domain'] in known['domains'] and d['id'] not in {t['id']for t in known['atlases']}\n    source='https://github.com/spincyc/mythograph/blob/'+d['baseline']+'/'\n    site='https://spincyc.github.io/mythograph/'\n    canon={z['code']:z['name'] for z in fetch('data/bible/canon.json')}\n    lines=Path('data/bible/dra.txt').read_text().splitlines()\n    maps=set(fetch('data/collection.json')['maps'])\n    events=set()\n    def point(root,ptr):\n        for t in ptr.split('/')[1:]:root=root[int(t)] if isinstance(root,list) else root[t]\n        return root\n    def ref(x):\n        w=x['worldId']\n        typ=x['chart']\n        h=x['deepLinkHash']\n        addr=x['destination']\n        if typ=='starter':\n            r=x['starter']\n            f=r['path']\n            assert re.fullmatch(r'research/expansion(?:-v[23])?/[a-z0-9-]+[.]json',f)\n            assert Path(f).stem==w and h is None\n            assert re.fullmatch('/(timeline/)?events/[0-9]+',r['pointer'])\n            obj=point(fetch(f),r['pointer'])\n            assert obj['id']==r['eventId']\n            raw=Path(f).read_text()\n            a,b=addr['lines']\n            assert a<=b and json.JSONDecoder().raw_decode(raw,addr['offset'])[0]==obj\n            assert raw.count(chr(10),0,addr['offset'])+1==a\n            assert raw.count(chr(10),0,json.JSONDecoder().raw_decode(raw,addr['offset'])[1])+1==b\n            url=source+f+'#L'+str(a)+'-L'+str(b)\n        elif typ=='bible':\n            ref=x['bibleRef']\n            code,cv=ref['code'],ref['cv']\n            assert w=='engDRA' and h=='#bible/'+code+'/'+cv and x['locator']==canon[code]+' '+cv\n            obj=lines[addr['line']-1]\n            assert obj.startswith(code+' '+cv+' ')\n            url=site+'bible.html#'+code+'/'+cv\n        else:\n            assert w+'/map.json' in maps and h.partition('?')[0]=='#'+w\n            g=fetch('data/'+w+'/geography.json')\n            assert g['chart']==typ\n            if typ=='timeline':\n                assert x['localCalendarOrScope']==g['calendar']+' · '+x['evidence'].title()+' witness'\n                opts,field=g['events'],'event'\n            else:\n                assert typ in ('diagram','genealogy')\n                opts,field=g['dynamic']['presets'],'preset'\n            obj=point(g,addr['pointer'])\n            assert obj in opts and h=='#'+w+'?'+field+'='+obj['id']\n            url=site+h\n        assert url==addr['url']\n        assert hashlib.sha256(json.dumps(obj,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==addr['sha256']\n    for e in d['entries']:\n        assert e['id'] not in events\n        events.add(e['id'])\n        ref(e)\n        try:ref(dict(e,deepLinkHash='#missing'))\n        except AssertionError:continue\n        raise AssertionError(e['id'])\nimport json\nfrom pathlib import Path\nresolveComparisonTargets(json.loads(Path('research/unification-v2/law.json').read_text()))\n",
+  "baseline": "5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b"
+}

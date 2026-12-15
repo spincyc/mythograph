@@ -84,6 +84,12 @@ The 2 study designs connect 68 evidence rows to 8 interactive plates. Offline Ch
 
 [deceptive-maps](studies-v2/deceptive-maps.md) · [winds](studies-v2/winds.md) · [shipwrecks](unification-v2/shipwrecks.md) · [underworlds](unification-v2/underworlds.md) · [late-letters](unification-v2/late-letters.md) · [homecomings](unification-v2/homecomings.md) · [Baseline 7b98391](https://github.com/spincyc/mythograph/tree/7b9839198fcd817a689c44932e546b735bba0bc4)
 
+### Wave 20 · Compare trials, objects, feasts, archives, law and omens
+
+The 6 comparative atlases pair 29 sheet links with 19 Douay-Rheims verses and 28 starter events. The sheet selections and standalone Bible references were checked in Chromium on the local web build. Starter links point to exact JSON lines at this batch’s baseline.
+
+[trials](unification-v2/trials.md) · [objects](unification-v2/objects.md) · [feasts](unification-v2/feasts.md) · [chroniclers](unification-v2/chroniclers.md) · [law](unification-v2/law.md) · [omens](unification-v2/omens.md) · [Baseline 5f7f5b4](https://github.com/spincyc/mythograph/tree/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b)
+
 ## Using Waves 8–14 with the dynamic engine
 
 Waves 1–14 contributed **133 dossier pairs**. The 64 new pairs use the [dynamic atlas](https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25) as the live-data baseline. The earlier audit findings below describe their original snapshot. Confirm a finding still reproduces before changing an engine or atlas record.

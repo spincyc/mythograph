@@ -1,0 +1,603 @@
+{
+  "id": "trials",
+  "ordinal": 17,
+  "domain": "Power & Institutions",
+  "title": "Trials, Inquisitions & Confessions",
+  "summary": "Read thirteen passages as separate records of what someone said, where it was heard and what the forum decided. Justine’s confession follows condemnation. Orestes admits the deed and walks free.",
+  "question": "When does an admission settle a case, and who has authority to turn a statement into a decision?",
+  "methodNote": "For each passage distinguish the speaker, the person whose case is at issue, the forum and the disposition. Compare opposing reports without merging them. A private reconstruction, a compelled admission and a vote have separate evidentiary roles. Conditions and outcomes are local to these narratives.",
+  "confidence": "Primary passages checked in the named editions, including chapter 97 in Chinese, the bundled Douay-Rheims and the English translations by Garnett and Smyth. The Name of the Rose uses two chapter guides. No licensed complete Eco text was available for this check. Disputed marks incompatible accounts. The procedural comparison is editorial and makes no external historical or legal claim.",
+  "citations": [
+    {
+      "id": "mc",
+      "type": "primary",
+      "label": "Alexandre Dumas, The Count of Monte Cristo, English, Gutenberg 1184, chapters 86 and 110",
+      "url": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm"
+    },
+    {
+      "id": "fr",
+      "type": "primary",
+      "label": "Mary Shelley, Frankenstein, revised narrative, Gutenberg 84, chapter 8",
+      "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap08"
+    },
+    {
+      "id": "bk",
+      "type": "primary",
+      "label": "Fyodor Dostoyevsky, The Brothers Karamazov, trans. Constance Garnett, Gutenberg 28054, XI.8 and XII.2,14",
+      "url": "https://www.gutenberg.org/cache/epub/28054/pg28054-images.html"
+    },
+    {
+      "id": "or",
+      "type": "primary",
+      "label": "Aeschylus, Eumenides, trans. Herbert Weir Smyth, Loeb 1926, Theoi, 582–596 and 734–752",
+      "url": "https://www.theoi.com/Text/AeschylusEumenides.html"
+    },
+    {
+      "id": "jw",
+      "type": "primary",
+      "label": "Journey to the West, Chinese Wikisource, chapter 97, Kou Hong with the officials",
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC097%E5%9B%9E"
+    },
+    {
+      "id": "DAN13:54",
+      "type": "primary",
+      "label": "Douay-Rheims 1899, data/bible/dra.txt, DAN 13:54",
+      "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/data/bible/dra.txt#L22383"
+    },
+    {
+      "id": "DAN13:58",
+      "type": "primary",
+      "label": "Douay-Rheims 1899, data/bible/dra.txt, DAN 13:58",
+      "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/data/bible/dra.txt#L22387"
+    },
+    {
+      "id": "ACT25:12",
+      "type": "primary",
+      "label": "Douay-Rheims 1899, data/bible/dra.txt, ACT 25:12",
+      "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/data/bible/dra.txt#L32520"
+    },
+    {
+      "id": "ss",
+      "type": "secondary",
+      "label": "SuperSummary, Eco, The Name of the Rose, Fifth Day, Nones Summary",
+      "url": "https://www.supersummary.com/the-name-of-the-rose/fifth-day/"
+    },
+    {
+      "id": "lc",
+      "type": "secondary",
+      "label": "LitCharts, The Name of the Rose, Fifth Day, Remigio before Bernard",
+      "url": "https://www.litcharts.com/lit/the-name-of-the-rose/fifth-day"
+    }
+  ],
+  "entries": [
+    {
+      "id": "appeal",
+      "work": "Douay-Rheims Bible",
+      "sources": [
+        "ACT25:12"
+      ],
+      "quoteOrFact": "After consulting the council, Festus tells Paul he will go to Caesar in consequence of his appeal.",
+      "evidence": "primary",
+      "facet": "jurisdiction",
+      "speaker": "Festus",
+      "caseKey": "paul",
+      "forum": "Festus and council",
+      "stage": "appeal",
+      "disposition": "referral",
+      "counterexample": "Referral does not decide guilt.",
+      "passageLocator": "Acts 25:12",
+      "worldId": "engDRA",
+      "chart": "bible",
+      "targetLabel": "Acts 25:12 · Festus",
+      "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+      "locator": "Acts 25:12",
+      "deepLinkHash": "#bible/ACT/25:12",
+      "bibleRef": {
+        "code": "ACT",
+        "cv": "25:12"
+      },
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/bible.html#ACT/25:12",
+        "line": 32520,
+        "sha256": "f5490d047d7a29c20ef5209f5ead0bec87fe642791be6d193f302827a3ff429f"
+      }
+    },
+    {
+      "id": "peers",
+      "work": "The Count of Monte Cristo",
+      "sources": [
+        "mc"
+      ],
+      "quoteOrFact": "Haydée seeks a hearing and documentary evidence is read. Beauchamp reports that the committee answers the president’s question against Morcerf unanimously.",
+      "evidence": "primary",
+      "facet": "jurisdiction",
+      "speaker": "Beauchamp reporting the committee",
+      "caseKey": "morcerf",
+      "forum": "Peers’ committee of inquiry",
+      "stage": "vote",
+      "disposition": "adverse-finding",
+      "counterexample": "Do not treat this vote as a judgment by the Assizes.",
+      "passageLocator": "86, The Trial, Beauchamp’s account from Haydée’s written request to the closing vote",
+      "worldId": "monte-cristo-timeline",
+      "chart": "timeline",
+      "targetLabel": "House of Peers & Haydée's Testimony (August 1838)",
+      "localCalendarOrScope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "locator": "Chapter 84 · Chapter 85 · Chapter 86",
+      "deepLinkHash": "#monte-cristo-timeline?event=mc-peers-hearing",
+      "anchor": {
+        "path": "data/monte-cristo-timeline/geography.json",
+        "pointer": "/events/31",
+        "eventId": "mc-peers-hearing",
+        "localDate": "August 1838",
+        "atlasCertainty": null
+      },
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#monte-cristo-timeline?event=mc-peers-hearing",
+        "pointer": "/events/31",
+        "sha256": "db615abdd2b7f574b769868cbfb0310d2d68ed81524efb791beeaeec568bb4e7"
+      }
+    },
+    {
+      "id": "assizes",
+      "work": "The Count of Monte Cristo",
+      "sources": [
+        "mc"
+      ],
+      "quoteOrFact": "Villefort acknowledges Andrea’s accusations against him. The president adjourns Andrea’s case for new inquiries and a different magistrate.",
+      "evidence": "primary",
+      "facet": "jurisdiction",
+      "speaker": "Villefort and the president",
+      "caseKey": "andrea",
+      "forum": "Assizes",
+      "stage": "admission",
+      "disposition": "adjourned",
+      "counterexample": "Villefort’s admission cannot convict or acquit Andrea.",
+      "passageLocator": "110, The Indictment, Andrea identifies his father through the adjournment",
+      "admittingParty": "villefort",
+      "worldId": "monte-cristo-timeline",
+      "chart": "timeline",
+      "targetLabel": "Assizes Trial & Villefort's Collapse (September 1838)",
+      "localCalendarOrScope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "locator": "Chapter 107 · Chapter 108 · Chapter 110 · Chapter 111",
+      "deepLinkHash": "#monte-cristo-timeline?event=mc-assizes-confession",
+      "anchor": {
+        "path": "data/monte-cristo-timeline/geography.json",
+        "pointer": "/events/35",
+        "eventId": "mc-assizes-confession",
+        "localDate": "September 1838",
+        "atlasCertainty": null
+      },
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#monte-cristo-timeline?event=mc-assizes-confession",
+        "pointer": "/events/35",
+        "sha256": "2e9125951725d8c3f5e06255c33f67e666057904657a6a03ca36781c17b036f5"
+      }
+    },
+    {
+      "id": "mastic",
+      "work": "Douay-Rheims Bible",
+      "sources": [
+        "DAN13:54"
+      ],
+      "quoteOrFact": "The first elder places the supposed encounter under a mastic tree.",
+      "evidence": "disputed",
+      "facet": "contradiction",
+      "speaker": "First elder",
+      "caseKey": "susanna",
+      "forum": "Daniel’s separate examinations",
+      "stage": "answer",
+      "disposition": null,
+      "counterexample": "Do not present mastic as a verified scene location.",
+      "passageLocator": "Daniel 13:54",
+      "opposed": "holm",
+      "claim": "mastic",
+      "worldId": "engDRA",
+      "chart": "bible",
+      "targetLabel": "Daniel 13:54 · First elder",
+      "localCalendarOrScope": "Douay-Rheims 1899 · Disputed witness",
+      "locator": "Daniel 13:54",
+      "deepLinkHash": "#bible/DAN/13:54",
+      "bibleRef": {
+        "code": "DAN",
+        "cv": "13:54"
+      },
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/bible.html#DAN/13:54",
+        "line": 22383,
+        "sha256": "0ac6ec6ab9e22654ab33869fab9540611695311692e166d7678e1fb31a728c31"
+      }
+    },
+    {
+      "id": "holm",
+      "work": "Douay-Rheims Bible",
+      "sources": [
+        "DAN13:58"
+      ],
+      "quoteOrFact": "The second elder answers the corresponding question with a holm tree.",
+      "evidence": "disputed",
+      "facet": "contradiction",
+      "speaker": "Second elder",
+      "caseKey": "susanna",
+      "forum": "Daniel’s separate examinations",
+      "stage": "answer",
+      "disposition": null,
+      "counterexample": "These two answers cannot be treated as corroboration.",
+      "passageLocator": "Daniel 13:58",
+      "opposed": "mastic",
+      "claim": "holm",
+      "worldId": "engDRA",
+      "chart": "bible",
+      "targetLabel": "Daniel 13:58 · Second elder",
+      "localCalendarOrScope": "Douay-Rheims 1899 · Disputed witness",
+      "locator": "Daniel 13:58",
+      "deepLinkHash": "#bible/DAN/13:58",
+      "bibleRef": {
+        "code": "DAN",
+        "cv": "13:58"
+      },
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/bible.html#DAN/13:58",
+        "line": 22387,
+        "sha256": "202080bf3cb1f748b576531065390a183976f910cbde21a1911a2ff05f80761e"
+      }
+    },
+    {
+      "id": "private",
+      "work": "The Brothers Karamazov",
+      "sources": [
+        "bk"
+      ],
+      "quoteOrFact": "Smerdyakov tells Ivan the door was opened to him later. He rejects Grigory’s claim that it already stood open.",
+      "evidence": "disputed",
+      "facet": "contradiction",
+      "speaker": "Smerdyakov",
+      "caseKey": "dmitri",
+      "forum": "Private interview with Ivan",
+      "stage": "reconstruction",
+      "disposition": null,
+      "counterexample": "A private statement cannot be placed on the witness stand.",
+      "passageLocator": "XI.8 ¶102 and ¶106, Smerdyakov’s account and Ivan’s objection",
+      "opposed": "sworn",
+      "claim": "opened-later",
+      "worldId": "brothers-karamazov",
+      "chart": "starter",
+      "targetLabel": "Smerdyakov describes later admission to house",
+      "localCalendarOrScope": "Case reconstructed in XI.8 · trial sequence XII, distinct clock · Disputed witness",
+      "locator": "11.8 ¶102",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion-v2/brothers-karamazov.json",
+        "pointer": "/timeline/events/33",
+        "eventId": "confess"
+      },
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/research/expansion-v2/brothers-karamazov.json#L1986-L1998",
+        "lines": [
+          1986,
+          1998
+        ],
+        "offset": 40760,
+        "sha256": "c0bc67d2c440178dc987b165b513d59272db64aa61255d0aa711a530d6dce47d"
+      }
+    },
+    {
+      "id": "sworn",
+      "work": "The Brothers Karamazov",
+      "sources": [
+        "bk"
+      ],
+      "quoteOrFact": "Grigory maintains his evidence about the open door. The defence probes the reliability of his perception.",
+      "evidence": "disputed",
+      "facet": "contradiction",
+      "speaker": "Grigory",
+      "caseKey": "dmitri",
+      "forum": "Trial of Dmitri",
+      "stage": "testimony",
+      "disposition": null,
+      "counterexample": "Do not replace an eyewitness claim with the private account.",
+      "passageLocator": "XII.2 ¶5, examination of Grigory and subsequent cross-examination",
+      "opposed": "private",
+      "claim": "open-earlier",
+      "worldId": "brothers-karamazov",
+      "chart": "starter",
+      "targetLabel": "Grigory insists the house door was open",
+      "localCalendarOrScope": "Case reconstructed in XI.8 · trial sequence XII, distinct clock · Disputed witness",
+      "locator": "12.2 ¶5",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion-v2/brothers-karamazov.json",
+        "pointer": "/timeline/events/37",
+        "eventId": "swear"
+      },
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/research/expansion-v2/brothers-karamazov.json#L2038-L2050",
+        "lines": [
+          2038,
+          2050
+        ],
+        "offset": 41894,
+        "sha256": "b33f86a8980051ef474cc8b7d63674ae168b26e55404d016e6511aca4f278a76"
+      }
+    },
+    {
+      "id": "jury",
+      "work": "The Brothers Karamazov",
+      "sources": [
+        "bk"
+      ],
+      "quoteOrFact": "The jury answers guilty without qualification. Dmitri still repudiates responsibility for his father’s death.",
+      "evidence": "primary",
+      "facet": "contradiction",
+      "speaker": "Jury foreman",
+      "caseKey": "dmitri",
+      "forum": "Trial of Dmitri",
+      "stage": "verdict",
+      "disposition": "convicted",
+      "counterexample": "The verdict does not erase the conflict over the door.",
+      "passageLocator": "XII.14, foreman’s repeated answer and Dmitri’s protest",
+      "worldId": "brothers-karamazov",
+      "chart": "starter",
+      "targetLabel": "The jury convicts Dmitri",
+      "localCalendarOrScope": "Case reconstructed in XI.8 · trial sequence XII, distinct clock · Primary witness",
+      "locator": "12.14",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion-v2/brothers-karamazov.json",
+        "pointer": "/timeline/events/44",
+        "eventId": "verdict"
+      },
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/research/expansion-v2/brothers-karamazov.json#L2129-L2141",
+        "lines": [
+          2129,
+          2141
+        ],
+        "offset": 43978,
+        "sha256": "e151e25b3b0e02e580da78b12d04f22e9d460ab4d9356955798e79310d280116"
+      }
+    },
+    {
+      "id": "remigio",
+      "work": "The Name of the Rose",
+      "sources": [
+        "ss",
+        "lc"
+      ],
+      "quoteOrFact": "Under Bernard Gui’s threat of torture, Remigio reverses his denial and falsely accepts responsibility for the abbey murders.",
+      "evidence": "secondary",
+      "facet": "pressure",
+      "speaker": "Remigio",
+      "caseKey": "remigio",
+      "forum": "Bernard Gui’s inquiry",
+      "stage": "compelled-admission",
+      "disposition": null,
+      "counterexample": "The Dolcinite material cannot independently establish the murder charge.",
+      "passageLocator": "Fifth Day, Nones, interrogation of Remigio",
+      "pressure": "threat",
+      "worldId": "name-of-the-rose-timeline",
+      "chart": "timeline",
+      "targetLabel": "V Nones · Remigio’s Coerced Confession (Day V · Nones (14:00–15:00))",
+      "localCalendarOrScope": "Nov 1327 · Canonical Hours · Secondary witness",
+      "locator": "Day 5 · Nones",
+      "deepLinkHash": "#name-of-the-rose-timeline?event=nr-d5-nones",
+      "anchor": {
+        "path": "data/name-of-the-rose-timeline/geography.json",
+        "pointer": "/events/28",
+        "eventId": "nr-d5-nones",
+        "localDate": "Day V · Nones (14:00–15:00)",
+        "atlasCertainty": "disputed"
+      },
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#name-of-the-rose-timeline?event=nr-d5-nones",
+        "pointer": "/events/28",
+        "sha256": "7b1a6477dfe40913be555f56333e59d83c023cddd9551f83edc63cba30d50c85"
+      }
+    },
+    {
+      "id": "justine",
+      "work": "Frankenstein",
+      "sources": [
+        "fr"
+      ],
+      "quoteOrFact": "The ballots condemn Justine. Later she explains to Elizabeth that her confessor pressed her after condemnation and that she confessed falsely to obtain absolution.",
+      "evidence": "primary",
+      "facet": "pressure",
+      "speaker": "Justine",
+      "caseKey": "justine",
+      "forum": "Geneva court, then prison",
+      "stage": "retraction",
+      "disposition": "already-condemned",
+      "counterexample": "Do not feed the subsequent confession into the earlier vote.",
+      "passageLocator": "Chapter 8, black ballots followed by the prison conversation",
+      "pressure": "after-condemnation",
+      "context": "Starter anchor covers the trial. The retraction is in the prison visit later in the same chapter.",
+      "worldId": "frankenstein",
+      "chart": "starter",
+      "targetLabel": "Justine is condemned despite Elizabeth’s defense",
+      "localCalendarOrScope": "Victor’s account · Geneva, chapter 8 · verdict before prison conversation · Primary witness",
+      "locator": "Chapter 8",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion/frankenstein.json",
+        "pointer": "/events/17",
+        "eventId": "trial"
+      },
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/research/expansion/frankenstein.json#L1961-L1980",
+        "lines": [
+          1961,
+          1980
+        ],
+        "offset": 40891,
+        "sha256": "e28f9ee751a6976e3d2499ba7bf746edf09910b9c80df2ca562c2774f6065574"
+      }
+    },
+    {
+      "id": "deed",
+      "work": "The Oresteia",
+      "sources": [
+        "or"
+      ],
+      "quoteOrFact": "Questioned by the Erinyes, Orestes acknowledges killing his mother. He invokes the oracle when asked whose advice he followed.",
+      "evidence": "primary",
+      "facet": "decision",
+      "speaker": "Orestes",
+      "caseKey": "orestes",
+      "forum": "Athenian hearing",
+      "stage": "admission",
+      "disposition": null,
+      "counterexample": "Acknowledging the act cannot populate the verdict field.",
+      "passageLocator": "Eumenides 582–596, especially 588",
+      "worldId": "oresteia",
+      "chart": "starter",
+      "targetLabel": "Questioned by the Erinyes, Orestes acknowledges the act",
+      "localCalendarOrScope": "Eumenides · Athenian hearing, dramatic order · Primary witness",
+      "locator": "E 582–596",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion-v3/oresteia.json",
+        "pointer": "/events/26",
+        "eventId": "confession"
+      },
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/research/expansion-v3/oresteia.json#L655-L671",
+        "lines": [
+          655,
+          671
+        ],
+        "offset": 16618,
+        "sha256": "84161f03628bc9288ef08217677873dbb1a32280241640a30720d040bfa25f4e"
+      }
+    },
+    {
+      "id": "tie",
+      "work": "The Oresteia",
+      "sources": [
+        "or"
+      ],
+      "quoteOrFact": "Athena states the rule favoring Orestes on equality, then declares an acquittal on equal casts.",
+      "evidence": "primary",
+      "facet": "decision",
+      "speaker": "Athena",
+      "caseKey": "orestes",
+      "forum": "Athenian hearing",
+      "stage": "verdict",
+      "disposition": "acquitted",
+      "counterexample": "No jury headcount or pre-Athena split is stated.",
+      "passageLocator": "Eumenides 734–743 and 752",
+      "tally": "equal",
+      "jurorCount": null,
+      "worldId": "oresteia",
+      "chart": "starter",
+      "targetLabel": "Equal casts bring acquittal",
+      "localCalendarOrScope": "Eumenides · Athenian hearing, dramatic order · Primary witness",
+      "locator": "E 752",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion-v3/oresteia.json",
+        "pointer": "/events/31",
+        "eventId": "verdict"
+      },
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b/research/expansion-v3/oresteia.json#L743-L762",
+        "lines": [
+          743,
+          762
+        ],
+        "offset": 18919,
+        "sha256": "6695ab1ab1057d63550a0aff8b2c1d13fa65d95e9e3c1f9924df67f65733cb24"
+      }
+    },
+    {
+      "id": "kou",
+      "work": "Journey to the West",
+      "sources": [
+        "jw"
+      ],
+      "quoteOrFact": "The prefect says the pilgrims were released before their host was restored. Kou Hong then clears the four of responsibility and identifies robbers.",
+      "evidence": "primary",
+      "facet": "decision",
+      "speaker": "Prefect, then Kou Hong",
+      "caseKey": "pilgrims",
+      "forum": "Officials at the Kou residence",
+      "stage": "confirmation",
+      "disposition": "already-released",
+      "counterexample": "Kou’s testimony cannot cause a release the prefect places earlier.",
+      "passageLocator": "Chapter 97, Kou Hong restored, prefect explains the release before Kou’s reply",
+      "context": "The live summary compresses the sequence. Read the closing dialogue of chapter 97 for the order.",
+      "worldId": "journey-to-the-west-timeline",
+      "chart": "timeline",
+      "targetLabel": "A Benefactor’s Testimony (Ch. 96–97)",
+      "localCalendarOrScope": "Novel chronology · Zhenguan years 13–27 · Primary witness",
+      "locator": "Chapters 96–97",
+      "deepLinkHash": "#journey-to-the-west-timeline?event=kou",
+      "anchor": {
+        "path": "data/journey-to-the-west-timeline/geography.json",
+        "pointer": "/events/42",
+        "eventId": "kou",
+        "localDate": "Ch. 96–97",
+        "atlasCertainty": null
+      },
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#journey-to-the-west-timeline?event=kou",
+        "pointer": "/events/42",
+        "sha256": "2f650948d111ec428d1ab9264d8e32b26a5557c4c45652b09cc8552d58347962"
+      }
+    }
+  ],
+  "targets": [
+    "engDRA",
+    "monte-cristo-timeline",
+    "brothers-karamazov",
+    "name-of-the-rose-timeline",
+    "frankenstein",
+    "oresteia",
+    "journey-to-the-west-timeline"
+  ],
+  "sequence": [
+    "appeal",
+    "peers",
+    "assizes",
+    "mastic",
+    "holm",
+    "private",
+    "sworn",
+    "jury",
+    "remigio",
+    "justine",
+    "deed",
+    "tie",
+    "kou"
+  ],
+  "projection": {
+    "evidence": "inferred",
+    "layout": "Group by facet, then case. Three columns identify speakers and venues, testimony, and procedural effects. Keep opposing cards visible side by side. Draw a bracket between them with no winner. Print a dash with the words no decision here for null.",
+    "selection": "Selecting a speaker highlights all rows in that case while retaining each forum. Jump to the actual vote only when the verdict row exists. Pin two cases across works without joining clocks.",
+    "mobile": "Stack rows in the same order. Read the speaker, forum, claim, disposition, provenance and local calendar. On a disputed card include a link to the opposing witness. In print repeat the case name and locator.",
+    "before": [
+      {
+        "caseKey": "remigio",
+        "earlier": "denial",
+        "later": "threatened confession"
+      },
+      {
+        "caseKey": "justine",
+        "earlier": "condemnation",
+        "later": "confession"
+      },
+      {
+        "caseKey": "pilgrims",
+        "earlier": "release",
+        "later": "Kou’s testimony"
+      },
+      {
+        "caseKey": "orestes",
+        "earlier": "admission",
+        "later": "acquittal"
+      }
+    ],
+    "rule": "Only connect time within a case. Pressure, identity of the speaker and jurisdiction remain independent of the verdict."
+  },
+  "selfCheck": "import json,copy\nfrom pathlib import Path\ndef loadTrial(path):return json.loads(Path(path).read_text())\natlas=loadTrial('research/unification-v2/trials.json')\ndef checkTrial(x):\n    rows={a['id']:a for a in x['entries']}\n    sources={a['id']:a['type'] for a in x['citations']}\n    assert len(rows)==len(x['entries'])==13 and list(rows)==x['sequence']\n    assert {a['worldId'] for a in rows.values()}==set(x['targets'])\n    assert [a['id'] for a in rows.values() if a['evidence']=='secondary']==['remigio']\n    assert {a['id'] for a in rows.values() if a['evidence']=='disputed'}=={'mastic','holm','private','sworn'}\n    for a in rows.values():\n        assert a['speaker'] and a['forum'] and a['counterexample']\n        assert {sources[s] for s in a['sources']}==({'secondary'} if a['evidence']=='secondary' else {'primary'})\n        if a['evidence']=='disputed':\n            b=rows[a['opposed']]\n            assert b['opposed']==a['id'] and b['claim']!=a['claim'] and b['caseKey']==a['caseKey']\n        if a['chart']=='bible':\n            b=a['bibleRef']\n            assert a['deepLinkHash']=='#bible/'+b['code']+'/'+b['cv']\n            assert a['sources']==[b['code']+b['cv']]\n            p=Path('data/bible/dra.txt')\n            if p.exists():\n                line=int(next(c['url'].split('#L')[-1] for c in x['citations'] if c['id']==a['sources'][0]))\n                assert p.read_text().splitlines()[line-1].startswith(b['code']+' '+b['cv']+' ')\n            continue\n        z=a.get('starter',a.get('anchor'))\n        if a['chart']=='timeline':assert a['deepLinkHash']=='#'+a['worldId']+'?event='+z['eventId']\n        else:assert a['chart']=='starter' and a['deepLinkHash'] is None\n        if not Path(z['path']).is_file():\n            assert a['chart']=='timeline'\n            continue\n        g=loadTrial(z['path'])\n        v=g\n        for t in z['pointer'].split('/')[1:]:v=v[int(t) if isinstance(v,list) else t]\n        assert v['id']==z['eventId'] and v['locator']==a['locator']\n        if a['chart']=='timeline': assert a['localCalendarOrScope']==g['calendar']+' · '+a['evidence'].title()+' witness'\n    assert rows['assizes']['admittingParty']!=rows['assizes']['caseKey'] and rows['assizes']['disposition']=='adjourned'\n    assert rows['deed']['disposition']==None and rows['tie']['disposition']=='acquitted' and rows['tie']['jurorCount']==None\n    assert rows['jury']['disposition']=='convicted' and rows['appeal']['disposition']=='referral'\n    assert rows['kou']['disposition']=='already-released' and rows['justine']['disposition']=='already-condemned'\n    assert rows['remigio']['disposition']==None and rows['remigio']['pressure']=='threat'\n    assert {v['caseKey']:v['earlier'] for v in x['projection']['before']}=={'remigio':'denial','justine':'condemnation','pilgrims':'release','orestes':'admission'}\ncheckTrial(atlas)\nfor k,f,v in [('holm','claim','mastic'),('sworn','opposed','holm'),('deed','disposition','convicted'),('appeal','disposition','acquitted'),('assizes','admittingParty','andrea'),('justine','disposition','pending'),('kou','disposition','released-now'),('remigio','evidence','primary'),('tie','jurorCount',12)]:\n    bad=copy.deepcopy(atlas)\n    next(a for a in bad['entries'] if a['id']==k)[f]=v\n    try:checkTrial(bad)\n    except AssertionError:continue\n    raise AssertionError(k)\n\n\ndef resolveComparisonTargets(d):\n    import json,hashlib,re\n    from pathlib import Path\n    def fetch(p):return json.loads(Path(p).read_text())\n    known=fetch('data/comparisons.json')\n    assert d['domain'] in known['domains'] and d['id'] not in {t['id']for t in known['atlases']}\n    source='https://github.com/spincyc/mythograph/blob/'+d['baseline']+'/'\n    site='https://spincyc.github.io/mythograph/'\n    canon={z['code']:z['name'] for z in fetch('data/bible/canon.json')}\n    lines=Path('data/bible/dra.txt').read_text().splitlines()\n    maps=set(fetch('data/collection.json')['maps'])\n    events=set()\n    def point(root,ptr):\n        for t in ptr.split('/')[1:]:root=root[int(t)] if isinstance(root,list) else root[t]\n        return root\n    def ref(x):\n        w=x['worldId']\n        typ=x['chart']\n        h=x['deepLinkHash']\n        addr=x['destination']\n        if typ=='starter':\n            r=x['starter']\n            f=r['path']\n            assert re.fullmatch(r'research/expansion(?:-v[23])?/[a-z0-9-]+[.]json',f)\n            assert Path(f).stem==w and h is None\n            assert re.fullmatch('/(timeline/)?events/[0-9]+',r['pointer'])\n            obj=point(fetch(f),r['pointer'])\n            assert obj['id']==r['eventId']\n            raw=Path(f).read_text()\n            a,b=addr['lines']\n            assert a<=b and json.JSONDecoder().raw_decode(raw,addr['offset'])[0]==obj\n            assert raw.count(chr(10),0,addr['offset'])+1==a\n            assert raw.count(chr(10),0,json.JSONDecoder().raw_decode(raw,addr['offset'])[1])+1==b\n            url=source+f+'#L'+str(a)+'-L'+str(b)\n        elif typ=='bible':\n            ref=x['bibleRef']\n            code,cv=ref['code'],ref['cv']\n            assert w=='engDRA' and h=='#bible/'+code+'/'+cv and x['locator']==canon[code]+' '+cv\n            obj=lines[addr['line']-1]\n            assert obj.startswith(code+' '+cv+' ')\n            url=site+'bible.html#'+code+'/'+cv\n        else:\n            assert w+'/map.json' in maps and h.partition('?')[0]=='#'+w\n            g=fetch('data/'+w+'/geography.json')\n            assert g['chart']==typ\n            if typ=='timeline':\n                assert x['localCalendarOrScope']==g['calendar']+' · '+x['evidence'].title()+' witness'\n                opts,field=g['events'],'event'\n            else:\n                assert typ in ('diagram','genealogy')\n                opts,field=g['dynamic']['presets'],'preset'\n            obj=point(g,addr['pointer'])\n            assert obj in opts and h=='#'+w+'?'+field+'='+obj['id']\n            url=site+h\n        assert url==addr['url']\n        assert hashlib.sha256(json.dumps(obj,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==addr['sha256']\n    for e in d['entries']:\n        assert e['id'] not in events\n        events.add(e['id'])\n        ref(e)\n        try:ref(dict(e,deepLinkHash='#missing'))\n        except AssertionError:continue\n        raise AssertionError(e['id'])\nimport json\nfrom pathlib import Path\nresolveComparisonTargets(json.loads(Path('research/unification-v2/trials.json').read_text()))\n",
+  "baseline": "5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b"
+}
