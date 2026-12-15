@@ -271,10 +271,10 @@ test("all 65 analytical diagrams across all 14 archetypes expose dynamic control
   }
 });
 
-test("15 cross-corpus comparative atlases validate cleanly against live sheets and Douay-Rheims Bible", () => {
+test("25 cross-corpus comparative atlases validate cleanly against live sheets and Douay-Rheims Bible", () => {
   const cmp = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "comparisons.json"), "utf8"));
   const colSet = new Set(require("../data/collection.json").maps.map((m) => m.split("/")[0]));
-  assert.equal(cmp.atlases.length, 15);
+  assert.equal(cmp.atlases.length, 25);
   let totalEntries = 0;
   for (const atlas of cmp.atlases) {
     assert.ok(atlas.id && atlas.title && atlas.question && atlas.methodNote);
