@@ -225,3 +225,12 @@ Four works supply 174 event anchors. Compare courtroom clocks, repeated dawns, c
 * [The Master and Margarita · The hour repeated, the dawn reread](expansion-v2/master-and-margarita.md) · [data](expansion-v2/master-and-margarita.json) — Woland speaks, Ivan dreams and Margarita reads. A repeated hour and two dawns link Moscow to Yershalaim, while a separate pair of awakenings controls what counts as simultaneity.
 * [Pedro Páramo · Who is listening in Comala?](expansion-v2/pedro-paramo.md) · [data](expansion-v2/pedro-paramo.json) — Juan hears a guide claim kinship. Eduviges doubts the identification. A later grave conversation changes the audience for the opening journey. Track the three disclosures separately from the Páramo line.
 * [House of Leaves · The record and the opening](expansion-v2/house-of-leaves.md) · [data](expansion-v2/house-of-leaves.json) — A contents page, an editorial claim about missing chapters, and a narrator who changes a detail all give different routes into the same record. Preserve the dimensional readings as observations attached to successive surveys.
+
+### Separate world histories from ships, offices and memories
+
+The 128 selected occurrences include 58 primary anchors. Keep guide-mediated scenes under review. A 3,700-year window in the Anathem projection spans several Millenarian periods.
+
+* [The Culture · Who sent the all-clear?](expansion-v2/culture.md) · [data](expansion-v2/culture.json) — Open a relay inside another relay, then compare a copied drone with a fugitive Mind. A hull, a speaker and a communications address can have different histories.
+* [Stormlight · Five returns to a single night](expansion-v2/stormlight.md) · [data](expansion-v2/stormlight.json) — Compare the five prologues at the treaty feast. Align Kaladin’s recovery with Dalinar’s earlier chapter, and separate the ten Radiant orders from the powers they share.
+* [The Locked Tomb · Read the struck names](expansion-v2/locked-tomb.md) · [data](expansion-v2/locked-tomb.json) — The Third sends two heirs with one cavalier. A crossed-out cavalier returns as a carer, and three incompatible memories interrupt one scene. Keep body, voice, office and roster separate.
+* [Anathem · What a wall measures](expansion-v2/anathem.md) · [data](expansion-v2/anathem.json) — Trace the walk through two libraries against the different rates at which communities open. The final voyage tests three incompatible accounts of one traveller’s presence.
