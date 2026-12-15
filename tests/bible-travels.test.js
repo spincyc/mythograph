@@ -89,6 +89,24 @@ test("journeys span books, with recollections in journey order and separate rout
   for (const ref of ["EXO 14:22", "JOS 3:17"]) assert.equal(stops("exodus", ref)[0][2], null);
 });
 
+test("episode routes keep repeated stops, unplaced crossings and breaks in the narrative", () => {
+  const labels = (id, ref) => stops(id, ref).map(([, label]) => label);
+  assert.deepEqual(labels("david-pursuit", "1SA 19:18"), ["Ramatha", "Najoth"]);
+  inOrder("mantle-crossings", "1KI 19:19", "2KI 2:8", "2KI 2:13", "2KI 2:14");
+  assert.equal(stops("jonas-descent", "JON 2:11")[0][2], null);
+  assert.equal(labels("nehemias-inspection", "NEH 2:13")[0], "Valley gate");
+  assert.equal(labels("nehemias-inspection", "NEH 2:15").at(-1), "Valley gate");
+  assert.deepEqual(labels("judas-galaad", "1MA 5:52"), ["Jordan return", "Plain opposite Bethsan"]);
+  assert.ok(stops("judas-galaad", "1MA 5:52").every((row) => row[2] === null));
+  for (const ref of ["RUT 1:19", "RUT 1:22"]) {
+    assert.equal(entities[stops("noemi-household", ref)[0][2]]?.key, "Bethlehem@Gen.35.16-Jhn");
+  }
+  assert.deepEqual(labels("philip-seven", "ACT 8:40"), ["Azotus", "Intervening cities", "Caesarea"]);
+  assert.equal(stops("philip-seven", "ACT 8:40")[0][4], "gap");
+  assert.ok(byId.get("peter-coast").stops.every(([at]) => addresses[at] !== "ACT 11:5"));
+  assert.equal(stops("peter-coast", "ACT 12:17")[0][2], null);
+});
+
 test("the four Gospel accounts keep their own sequence and uncertain locations", () => {
   for (const [id, code] of Object.entries({ matthew: "MAT", mark: "MAR", luke: "LUK", john: "JOH" })) {
     const route = byId.get("jesus-" + id);
@@ -343,7 +361,7 @@ test("scoped Bible journey search opens the local book’s first stop and step a
     assert.deepEqual(fragment(), [row.track, row.step], `${row.track} step in ${row.onlyBook}`);
   }
 
-  // Verify every single (route, distinct stop book) pair across all 165 routes (219 combinations).
+  // Verify each route in every book where it has a stop.
   let totalPairs = 0;
   for (const route of travels) {
     const distinctBooks = [...new Set(route.stops.map(([at]) => verses[at].book))];
@@ -356,7 +374,7 @@ test("scoped Bible journey search opens the local book’s first stop and step a
       assert.deepEqual(fragment(), [route.id, expectedStep], `${route.id} step in ${book.code}`);
     }
   }
-  assert.equal(totalPairs, 219);
+  assert.equal(totalPairs, 228);
 
   // Exact display name ranks before alias inside Bible traveler search too.
   const saulHtml = journey.forSearch("Saul", null);
