@@ -1,0 +1,3829 @@
+{
+  "id": "banished-genealogy",
+  "baseline": "4e6c52f664ba45a07d3506acce02d7728c08751f",
+  "title": "The Banished Lands · What survives a name?",
+  "summary": "Trace two branches from Dun Carreg to Dun Seren. Compare Riv’s changing household in three cast lists and the rival accounts of Erdene’s death.",
+  "confidence": "Direct English sample passages and cast lists plus a German publisher excerpt. Wrath uses the publisher synopsis. No complete novels, page equivalence across translations or exact first reveal chapters claimed.",
+  "targets": [
+    "banished",
+    "banished-timeline",
+    "banished-hierarchy",
+    "banished-genealogy"
+  ],
+  "scope": "Wave 1 new-households separates kin, testimony and office. No Banished graph in research/genealogy. Extend the live Valour hierarchy beyond pp. ix–xi and its office question. Book access gates are conservative through-volume checkpoints. All coordinates and link selections are inferred. Existing sheets serve navigation only.",
+  "citations": [
+    {
+      "id": "M",
+      "label": "John Gwynne · Malice · BingeBooks English sample",
+      "type": "primary",
+      "url": "https://bingebooks.com/book/malice"
+    },
+    {
+      "id": "V",
+      "label": "John Gwynne · Valour · Tor 2014, Waterstones preview",
+      "type": "primary",
+      "url": "https://cdn.waterstones.com/special/pdf/9780230758469.pdf#page=3"
+    },
+    {
+      "id": "R",
+      "label": "John Gwynne · Ruin · BingeBooks English sample",
+      "type": "primary",
+      "url": "https://bingebooks.com/book/ruin-1"
+    },
+    {
+      "id": "W",
+      "label": "John Gwynne · Wrath · Pan Macmillan synopsis",
+      "type": "secondary",
+      "url": "https://www.panmacmillan.com/authors/john-gwynne/wrath/9781447259701"
+    },
+    {
+      "id": "D",
+      "label": "John Gwynne · A Time of Dread · BingeBooks English sample",
+      "type": "primary",
+      "url": "https://bingebooks.com/book/a-time-of-dread"
+    },
+    {
+      "id": "B",
+      "label": "John Gwynne · A Time of Blood · BingeBooks English sample",
+      "type": "primary",
+      "url": "https://bingebooks.com/book/a-time-of-blood"
+    },
+    {
+      "id": "C",
+      "label": "John Gwynne · A Time of Courage · BingeBooks English sample",
+      "type": "primary",
+      "url": "https://bingebooks.com/book/a-time-of-courage"
+    },
+    {
+      "id": "G",
+      "label": "Die Zeit der Finsternis · A Time of Courage, German sample, Wolfgang Thon",
+      "type": "primary",
+      "url": "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-7341-6196-4.pdf"
+    }
+  ],
+  "witnesses": {
+    "fair": {
+      "source": "M",
+      "locator": "Corban at the opening fair, royal arrival and silver piece before the pugil-ring",
+      "evidence": "primary"
+    },
+    "ardan": {
+      "source": "V",
+      "locator": "Cast ix, Ardan from Anwarth through Mordwyr",
+      "evidence": "primary"
+    },
+    "sack": {
+      "source": "V",
+      "locator": "Cast ix–x, Ardan, Evnis, Pendathran, Thannon and Vonn",
+      "evidence": "primary"
+    },
+    "giants": {
+      "source": "V",
+      "locator": "Cast x, Benoth, Balur through Uthas",
+      "evidence": "primary"
+    },
+    "queen": {
+      "source": "V",
+      "locator": "Cast x, Cambren, Geraint and Morcant",
+      "evidence": "primary"
+    },
+    "dom": {
+      "source": "V",
+      "locator": "Cast xi, Domhain, Conall to Roisin",
+      "evidence": "primary"
+    },
+    "north": {
+      "source": "V",
+      "locator": "Cast xi–xii, Isiltir, Gerda through Wulf",
+      "evidence": "primary"
+    },
+    "nar": {
+      "source": "V",
+      "locator": "Cast xii, Narvon, Owain and Uthan",
+      "evidence": "primary"
+    },
+    "ripa": {
+      "source": "V",
+      "locator": "Cast xii–xiii, Tenebral, Ektor to Veradis",
+      "evidence": "primary"
+    },
+    "isles": {
+      "source": "V",
+      "locator": "Cast xiii, Three Islands, Calidus and both Lykos shieldmen",
+      "evidence": "primary"
+    },
+    "king": {
+      "source": "R",
+      "locator": "Opening Ulfilas scene, Ildaer greets Jael in the Desolation",
+      "evidence": "primary"
+    },
+    "raid": {
+      "source": "W",
+      "locator": "Synopsis, Jotun captivity paragraph",
+      "evidence": "secondary"
+    },
+    "clans": {
+      "source": "D",
+      "locator": "Cast, Arcona, Jin and Uldin, Sirak entries Altan through Hexa",
+      "evidence": "primary"
+    },
+    "court": {
+      "source": "D",
+      "locator": "Cast, Elgin, Madoc and Queen Nara of Ardain",
+      "evidence": "primary"
+    },
+    "ice": {
+      "source": "D",
+      "locator": "Cast, Kergard entries Aed, Drem, Fritha, Hask and Olin",
+      "evidence": "primary"
+    },
+    "cover": {
+      "source": "D",
+      "locator": "Cast, Aphra, Dalmae and Riv at Drassil",
+      "evidence": "primary"
+    },
+    "lines": {
+      "source": "D",
+      "locator": "Cast, Dun Seren entries Byrne, Cullen, Tain",
+      "evidence": "primary"
+    },
+    "betroth": {
+      "source": "B",
+      "locator": "Cast, Cheren and Sirak, Jin through Yul",
+      "evidence": "primary"
+    },
+    "sisters": {
+      "source": "B",
+      "locator": "Cast, Land of the Faithful, Aphra and Riv",
+      "evidence": "primary"
+    },
+    "other": {
+      "source": "B",
+      "locator": "Cast, Avi, Hadran, Elise and Morn in their respective factions",
+      "evidence": "primary"
+    },
+    "sirak": {
+      "source": "C",
+      "locator": "Cast, Arcona, Cheren and Sirak, Jin, Bleda, Gerel and Yul",
+      "evidence": "primary"
+    },
+    "actual": {
+      "source": "C",
+      "locator": "Cast, Land of the Faithful, Riv and Aphra, Ben-Elim entry Kol",
+      "evidence": "primary"
+    },
+    "order": {
+      "source": "C",
+      "locator": "Cast, Order of the Bright Star, Byrne, Cullen and Drem",
+      "evidence": "primary"
+    },
+    "mine": {
+      "source": "C",
+      "locator": "Opening Drem scene at Starstone Lake, Balur explains his sole oath",
+      "evidence": "primary"
+    },
+    "jin": {
+      "source": "C",
+      "locator": "Jin at Drassil’s gates after the opening Drem scene, memory of her father and Bleda’s mother",
+      "evidence": "primary"
+    },
+    "echo": {
+      "source": "G",
+      "locator": "PDF pp. 22, 74–75, Jin’s memory and Bleda’s recollection of his mother",
+      "evidence": "primary"
+    },
+    "riv": {
+      "source": "G",
+      "locator": "PDF pp. 32, 46 and 49, Riv corrects her first thought and identifies Aphra",
+      "evidence": "primary"
+    },
+    "morn": {
+      "source": "G",
+      "locator": "PDF pp. 62–64, Bune identifies Morn and Fritha proposes a bond in battle",
+      "evidence": "primary"
+    }
+  },
+  "eras": [
+    {
+      "id": "malice",
+      "order": 0,
+      "label": "Malice",
+      "scope": "Through Malice",
+      "minimumBook": 1
+    },
+    {
+      "id": "valour",
+      "order": 1,
+      "label": "Valour",
+      "scope": "Through Valour",
+      "minimumBook": 2
+    },
+    {
+      "id": "ruin",
+      "order": 2,
+      "label": "Ruin",
+      "scope": "Through Ruin",
+      "minimumBook": 3
+    },
+    {
+      "id": "wrath",
+      "order": 3,
+      "label": "Wrath",
+      "scope": "Through Wrath",
+      "minimumBook": 4
+    },
+    {
+      "id": "dread",
+      "order": 4,
+      "label": "A Time of Dread",
+      "scope": "Through A Time of Dread",
+      "minimumBook": 5
+    },
+    {
+      "id": "blood",
+      "order": 5,
+      "label": "A Time of Blood",
+      "scope": "Through A Time of Blood",
+      "minimumBook": 6
+    },
+    {
+      "id": "courage",
+      "order": 6,
+      "label": "A Time of Courage",
+      "scope": "Through A Time of Courage",
+      "minimumBook": 7
+    }
+  ],
+  "nodes": [
+    {
+      "id": "gwenith",
+      "label": "Gwenith",
+      "panel": "ardan",
+      "at": [
+        130,
+        145
+      ],
+      "kind": "person",
+      "witness": "fair",
+      "first": 1,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/12/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "thannon",
+      "label": "Thannon",
+      "panel": "ardan",
+      "at": [
+        410,
+        145
+      ],
+      "kind": "person",
+      "witness": "fair",
+      "first": 1,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/13/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "corban",
+      "label": "Corban",
+      "panel": "ardan",
+      "at": [
+        690,
+        145
+      ],
+      "kind": "person",
+      "witness": "fair",
+      "first": 1,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/0/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "brenin",
+      "label": "Brenin",
+      "panel": "ardan",
+      "at": [
+        970,
+        145
+      ],
+      "kind": "person",
+      "witness": "fair",
+      "first": 1,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/25/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "alona",
+      "label": "Alona",
+      "panel": "ardan",
+      "at": [
+        1250,
+        145
+      ],
+      "kind": "person",
+      "witness": "fair",
+      "first": 1,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/26/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "edana",
+      "label": "Edana",
+      "panel": "ardan",
+      "at": [
+        130,
+        355
+      ],
+      "kind": "person",
+      "witness": "fair",
+      "first": 1,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/11/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "cywen",
+      "label": "Cywen",
+      "panel": "ardan",
+      "at": [
+        410,
+        355
+      ],
+      "kind": "person",
+      "witness": "ardan",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/2/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "marrock",
+      "label": "Marrock",
+      "panel": "ardan",
+      "at": [
+        690,
+        355
+      ],
+      "kind": "person",
+      "witness": "ardan",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/17/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "mordwyr",
+      "label": "Mordwyr",
+      "panel": "ardan",
+      "at": [
+        970,
+        355
+      ],
+      "kind": "person",
+      "witness": "ardan",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/23/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "dath",
+      "label": "Dath",
+      "panel": "ardan",
+      "at": [
+        1250,
+        355
+      ],
+      "kind": "person",
+      "witness": "ardan",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/10/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "bethan",
+      "label": "Bethan",
+      "panel": "ardan",
+      "at": [
+        130,
+        565
+      ],
+      "kind": "person",
+      "witness": "ardan",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/24/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "anwarth",
+      "label": "Anwarth",
+      "panel": "ardan",
+      "at": [
+        410,
+        565
+      ],
+      "kind": "person",
+      "witness": "ardan",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/20/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "farrell",
+      "label": "Farrell",
+      "panel": "ardan",
+      "at": [
+        690,
+        565
+      ],
+      "kind": "person",
+      "witness": "ardan",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/20/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "evnis",
+      "label": "Evnis",
+      "panel": "ardan",
+      "at": [
+        970,
+        565
+      ],
+      "kind": "person",
+      "witness": "sack",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/3/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "vonn",
+      "label": "Vonn",
+      "panel": "ardan",
+      "at": [
+        1250,
+        565
+      ],
+      "kind": "person",
+      "witness": "sack",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/21/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "pendathran",
+      "label": "Pendathran",
+      "panel": "ardan",
+      "at": [
+        130,
+        775
+      ],
+      "kind": "person",
+      "witness": "sack",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/28/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "eremon",
+      "label": "Eremon",
+      "panel": "court",
+      "at": [
+        130,
+        145
+      ],
+      "kind": "person",
+      "witness": "dom",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/29/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "roisin",
+      "label": "Roisin",
+      "panel": "court",
+      "at": [
+        410,
+        145
+      ],
+      "kind": "person",
+      "witness": "dom",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/32/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "nara",
+      "label": "Nara · Domhain",
+      "panel": "court",
+      "at": [
+        690,
+        145
+      ],
+      "kind": "person",
+      "witness": "dom",
+      "first": 2
+    },
+    {
+      "id": "halion",
+      "label": "Halion",
+      "panel": "court",
+      "at": [
+        970,
+        145
+      ],
+      "kind": "person",
+      "witness": "dom",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/18/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "conall",
+      "label": "Conall",
+      "panel": "court",
+      "at": [
+        1250,
+        145
+      ],
+      "kind": "person",
+      "witness": "dom",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/19/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "coralen",
+      "label": "Coralen",
+      "panel": "court",
+      "at": [
+        130,
+        355
+      ],
+      "kind": "person",
+      "witness": "dom",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/10/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "maeve",
+      "label": "Maeve",
+      "panel": "court",
+      "at": [
+        410,
+        355
+      ],
+      "kind": "person",
+      "witness": "dom",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/30/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "lorcan",
+      "label": "Lorcan",
+      "panel": "court",
+      "at": [
+        690,
+        355
+      ],
+      "kind": "person",
+      "witness": "dom",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/31/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "quinn",
+      "label": "Quinn",
+      "panel": "court",
+      "at": [
+        970,
+        355
+      ],
+      "kind": "person",
+      "witness": "dom",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/33/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "rhin",
+      "label": "Rhin",
+      "panel": "court",
+      "at": [
+        1250,
+        355
+      ],
+      "kind": "person",
+      "witness": "queen",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/45/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "geraint",
+      "label": "Geraint",
+      "panel": "court",
+      "at": [
+        130,
+        565
+      ],
+      "kind": "person",
+      "witness": "queen",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/49/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "morcant",
+      "label": "Morcant",
+      "panel": "court",
+      "at": [
+        410,
+        565
+      ],
+      "kind": "person",
+      "witness": "queen",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/47/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "owain",
+      "label": "Owain",
+      "panel": "court",
+      "at": [
+        690,
+        565
+      ],
+      "kind": "person",
+      "witness": "nar",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/52/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "uthan",
+      "label": "Uthan",
+      "panel": "court",
+      "at": [
+        970,
+        565
+      ],
+      "kind": "person",
+      "witness": "nar",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/53/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "gerda",
+      "label": "Gerda",
+      "panel": "north",
+      "at": [
+        130,
+        145
+      ],
+      "kind": "person",
+      "witness": "north",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/73/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "romar",
+      "label": "Romar",
+      "panel": "north",
+      "at": [
+        410,
+        145
+      ],
+      "kind": "person",
+      "witness": "north",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/58/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "varick",
+      "label": "Varick",
+      "panel": "north",
+      "at": [
+        690,
+        145
+      ],
+      "kind": "person",
+      "witness": "north",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/74/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "haelan",
+      "label": "Haelan",
+      "panel": "north",
+      "at": [
+        970,
+        145
+      ],
+      "kind": "person",
+      "witness": "north",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/70/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "jael",
+      "label": "Jael",
+      "panel": "north",
+      "at": [
+        1250,
+        145
+      ],
+      "kind": "person",
+      "witness": "north",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/59/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "kastell",
+      "label": "Kastell",
+      "panel": "north",
+      "at": [
+        130,
+        355
+      ],
+      "kind": "person",
+      "witness": "north",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/4/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "maquin",
+      "label": "Maquin",
+      "panel": "north",
+      "at": [
+        410,
+        355
+      ],
+      "kind": "person",
+      "witness": "north",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/56/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "ulfilas",
+      "label": "Ulfilas",
+      "panel": "north",
+      "at": [
+        690,
+        355
+      ],
+      "kind": "person",
+      "witness": "north",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/72/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "gramm",
+      "label": "Gramm",
+      "panel": "north",
+      "at": [
+        970,
+        355
+      ],
+      "kind": "person",
+      "witness": "north",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/55/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "orgull",
+      "label": "Orgull",
+      "panel": "north",
+      "at": [
+        1250,
+        355
+      ],
+      "kind": "person",
+      "witness": "north",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/60/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "wulf",
+      "label": "Wulf",
+      "panel": "north",
+      "at": [
+        130,
+        565
+      ],
+      "kind": "person",
+      "witness": "north",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/56/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "isiltir",
+      "label": "Isiltir",
+      "panel": "north",
+      "at": [
+        410,
+        565
+      ],
+      "kind": "crown",
+      "witness": "king",
+      "first": 3
+    },
+    {
+      "id": "aquilus",
+      "label": "Aquilus",
+      "panel": "north",
+      "at": [
+        690,
+        565
+      ],
+      "kind": "person",
+      "witness": "ripa",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/65/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "fidele",
+      "label": "Fidele",
+      "panel": "north",
+      "at": [
+        970,
+        565
+      ],
+      "kind": "person",
+      "witness": "ripa",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/66/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "nathair",
+      "label": "Nathair",
+      "panel": "north",
+      "at": [
+        1250,
+        565
+      ],
+      "kind": "person",
+      "witness": "ripa",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/7/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "lamar",
+      "label": "Lamar",
+      "panel": "north",
+      "at": [
+        130,
+        775
+      ],
+      "kind": "person",
+      "witness": "ripa",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/74/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "ektor",
+      "label": "Ektor",
+      "panel": "north",
+      "at": [
+        410,
+        775
+      ],
+      "kind": "person",
+      "witness": "ripa",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/75/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "veradis",
+      "label": "Veradis",
+      "panel": "north",
+      "at": [
+        690,
+        775
+      ],
+      "kind": "person",
+      "witness": "ripa",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/1/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "krelis",
+      "label": "Krelis",
+      "panel": "north",
+      "at": [
+        970,
+        775
+      ],
+      "kind": "person",
+      "witness": "ripa",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/73/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "orcus",
+      "label": "Orcus",
+      "panel": "north",
+      "at": [
+        1250,
+        775
+      ],
+      "kind": "person",
+      "witness": "ripa",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/70/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "lykos",
+      "label": "Lykos",
+      "panel": "isles",
+      "at": [
+        130,
+        145
+      ],
+      "kind": "person",
+      "witness": "isles",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/78/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "deinon",
+      "label": "Deinon",
+      "panel": "isles",
+      "at": [
+        410,
+        145
+      ],
+      "kind": "person",
+      "witness": "isles",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/77/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "thaan",
+      "label": "Thaan",
+      "panel": "isles",
+      "at": [
+        690,
+        145
+      ],
+      "kind": "person",
+      "witness": "isles",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/87/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "calidus",
+      "label": "Calidus",
+      "panel": "isles",
+      "at": [
+        970,
+        145
+      ],
+      "kind": "person",
+      "witness": "isles",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/79/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "balur",
+      "label": "Balur One-Eye",
+      "panel": "isles",
+      "at": [
+        1250,
+        145
+      ],
+      "kind": "person",
+      "witness": "giants",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/65/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "ethlinn",
+      "label": "Ethlinn",
+      "panel": "isles",
+      "at": [
+        130,
+        355
+      ],
+      "kind": "person",
+      "witness": "giants",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/66/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "nemain",
+      "label": "Nemain",
+      "panel": "isles",
+      "at": [
+        410,
+        355
+      ],
+      "kind": "person",
+      "witness": "giants",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/63/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "sreng",
+      "label": "Sreng",
+      "panel": "isles",
+      "at": [
+        690,
+        355
+      ],
+      "kind": "person",
+      "witness": "giants",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/64/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "uthas",
+      "label": "Uthas",
+      "panel": "isles",
+      "at": [
+        970,
+        355
+      ],
+      "kind": "person",
+      "witness": "giants",
+      "first": 2,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/46/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "salach",
+      "label": "Salach",
+      "panel": "isles",
+      "at": [
+        1250,
+        355
+      ],
+      "kind": "person",
+      "witness": "giants",
+      "first": 2,
+      "live": {
+        "path": "data/banished/valour.json",
+        "pointer": "/routes/58/name",
+        "minimumBook": 2
+      }
+    },
+    {
+      "id": "jotun",
+      "label": "Jotun",
+      "panel": "isles",
+      "at": [
+        130,
+        565
+      ],
+      "kind": "collective",
+      "witness": "raid",
+      "first": 4
+    },
+    {
+      "id": "byrne",
+      "label": "Byrne",
+      "panel": "order",
+      "at": [
+        130,
+        145
+      ],
+      "kind": "person",
+      "witness": "lines",
+      "first": 5
+    },
+    {
+      "id": "cullen",
+      "label": "Cullen",
+      "panel": "order",
+      "at": [
+        410,
+        145
+      ],
+      "kind": "person",
+      "witness": "lines",
+      "first": 5,
+      "live": {
+        "path": "data/banished/dread.json",
+        "pointer": "/routes/3/name",
+        "minimumBook": 5
+      }
+    },
+    {
+      "id": "tain",
+      "label": "Tain",
+      "panel": "order",
+      "at": [
+        690,
+        145
+      ],
+      "kind": "person",
+      "witness": "lines",
+      "first": 5
+    },
+    {
+      "id": "alcyon",
+      "label": "Alcyon",
+      "panel": "order",
+      "at": [
+        970,
+        145
+      ],
+      "kind": "person",
+      "witness": "lines",
+      "first": 5,
+      "live": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/80/name",
+        "minimumBook": 1
+      }
+    },
+    {
+      "id": "olin",
+      "label": "Olin",
+      "panel": "order",
+      "at": [
+        1250,
+        145
+      ],
+      "kind": "person",
+      "witness": "ice",
+      "first": 5,
+      "live": {
+        "path": "data/banished/dread.json",
+        "pointer": "/routes/1/name",
+        "minimumBook": 5
+      }
+    },
+    {
+      "id": "drem",
+      "label": "Drem",
+      "panel": "order",
+      "at": [
+        130,
+        355
+      ],
+      "kind": "person",
+      "witness": "ice",
+      "first": 5,
+      "live": {
+        "path": "data/banished/dread.json",
+        "pointer": "/routes/0/name",
+        "minimumBook": 5
+      }
+    },
+    {
+      "id": "hask",
+      "label": "Hask",
+      "panel": "order",
+      "at": [
+        410,
+        355
+      ],
+      "kind": "person",
+      "witness": "ice",
+      "first": 5
+    },
+    {
+      "id": "fritha",
+      "label": "Fritha",
+      "panel": "order",
+      "at": [
+        690,
+        355
+      ],
+      "kind": "person",
+      "witness": "ice",
+      "first": 5,
+      "live": {
+        "path": "data/banished/dread.json",
+        "pointer": "/routes/10/name",
+        "minimumBook": 5
+      }
+    },
+    {
+      "id": "calder",
+      "label": "Calder",
+      "panel": "order",
+      "at": [
+        970,
+        355
+      ],
+      "kind": "person",
+      "witness": "ice",
+      "first": 5
+    },
+    {
+      "id": "aed",
+      "label": "Aed",
+      "panel": "order",
+      "at": [
+        1250,
+        355
+      ],
+      "kind": "person",
+      "witness": "ice",
+      "first": 5
+    },
+    {
+      "id": "nara-ardain",
+      "label": "Nara · Ardain",
+      "panel": "order",
+      "at": [
+        130,
+        565
+      ],
+      "kind": "person",
+      "witness": "court",
+      "first": 5
+    },
+    {
+      "id": "elgin",
+      "label": "Elgin",
+      "panel": "order",
+      "at": [
+        410,
+        565
+      ],
+      "kind": "person",
+      "witness": "court",
+      "first": 5
+    },
+    {
+      "id": "madoc",
+      "label": "Madoc",
+      "panel": "order",
+      "at": [
+        690,
+        565
+      ],
+      "kind": "person",
+      "witness": "court",
+      "first": 5,
+      "live": {
+        "path": "data/banished/ruin.json",
+        "pointer": "/routes/51/name",
+        "minimumBook": 3
+      }
+    },
+    {
+      "id": "gulla",
+      "label": "Gulla",
+      "panel": "order",
+      "at": [
+        970,
+        565
+      ],
+      "kind": "person",
+      "witness": "other",
+      "first": 6
+    },
+    {
+      "id": "morn",
+      "label": "Morn",
+      "panel": "order",
+      "at": [
+        1250,
+        565
+      ],
+      "kind": "person",
+      "witness": "other",
+      "first": 6
+    },
+    {
+      "id": "arn",
+      "label": "Arn",
+      "panel": "order",
+      "at": [
+        130,
+        775
+      ],
+      "kind": "person",
+      "witness": "other",
+      "first": 6
+    },
+    {
+      "id": "elise",
+      "label": "Elise",
+      "panel": "order",
+      "at": [
+        410,
+        775
+      ],
+      "kind": "person",
+      "witness": "other",
+      "first": 6
+    },
+    {
+      "id": "dalmae",
+      "label": "Dalmae",
+      "panel": "faith",
+      "at": [
+        130,
+        145
+      ],
+      "kind": "person",
+      "witness": "cover",
+      "first": 5
+    },
+    {
+      "id": "aphra",
+      "label": "Aphra",
+      "panel": "faith",
+      "at": [
+        410,
+        145
+      ],
+      "kind": "person",
+      "witness": "cover",
+      "first": 5,
+      "live": {
+        "path": "data/banished/dread.json",
+        "pointer": "/routes/7/name",
+        "minimumBook": 5
+      }
+    },
+    {
+      "id": "riv",
+      "label": "Riv",
+      "panel": "faith",
+      "at": [
+        690,
+        145
+      ],
+      "kind": "person",
+      "witness": "cover",
+      "first": 5,
+      "live": {
+        "path": "data/banished/dread.json",
+        "pointer": "/routes/6/name",
+        "minimumBook": 5
+      }
+    },
+    {
+      "id": "fia",
+      "label": "Fia",
+      "panel": "faith",
+      "at": [
+        970,
+        145
+      ],
+      "kind": "person",
+      "witness": "other",
+      "first": 6
+    },
+    {
+      "id": "avi",
+      "label": "Avi",
+      "panel": "faith",
+      "at": [
+        1250,
+        145
+      ],
+      "kind": "person",
+      "witness": "other",
+      "first": 6
+    },
+    {
+      "id": "hadran",
+      "label": "Hadran",
+      "panel": "faith",
+      "at": [
+        130,
+        355
+      ],
+      "kind": "person",
+      "witness": "other",
+      "first": 6
+    },
+    {
+      "id": "kol",
+      "label": "Kol",
+      "panel": "faith",
+      "at": [
+        410,
+        355
+      ],
+      "kind": "person",
+      "witness": "other",
+      "first": 6,
+      "live": {
+        "path": "data/banished/dread.json",
+        "pointer": "/routes/13/name",
+        "minimumBook": 5
+      }
+    },
+    {
+      "id": "erdene",
+      "label": "Erdene",
+      "panel": "horses",
+      "at": [
+        130,
+        145
+      ],
+      "kind": "person",
+      "witness": "clans",
+      "first": 5
+    },
+    {
+      "id": "altan",
+      "label": "Altan",
+      "panel": "horses",
+      "at": [
+        410,
+        145
+      ],
+      "kind": "person",
+      "witness": "clans",
+      "first": 5
+    },
+    {
+      "id": "bleda",
+      "label": "Bleda",
+      "panel": "horses",
+      "at": [
+        690,
+        145
+      ],
+      "kind": "person",
+      "witness": "clans",
+      "first": 5,
+      "live": {
+        "path": "data/banished/dread.json",
+        "pointer": "/routes/8/name",
+        "minimumBook": 5
+      }
+    },
+    {
+      "id": "hexa",
+      "label": "Hexa",
+      "panel": "horses",
+      "at": [
+        970,
+        145
+      ],
+      "kind": "person",
+      "witness": "clans",
+      "first": 5
+    },
+    {
+      "id": "uldin",
+      "label": "Uldin",
+      "panel": "horses",
+      "at": [
+        1250,
+        145
+      ],
+      "kind": "person",
+      "witness": "clans",
+      "first": 5
+    },
+    {
+      "id": "jin",
+      "label": "Jin",
+      "panel": "horses",
+      "at": [
+        130,
+        355
+      ],
+      "kind": "person",
+      "witness": "clans",
+      "first": 5,
+      "live": {
+        "path": "data/banished/dread.json",
+        "pointer": "/routes/9/name",
+        "minimumBook": 5
+      }
+    },
+    {
+      "id": "ellac",
+      "label": "Ellac",
+      "panel": "horses",
+      "at": [
+        410,
+        355
+      ],
+      "kind": "person",
+      "witness": "clans",
+      "first": 5
+    },
+    {
+      "id": "ben-elim",
+      "label": "Ben-Elim",
+      "panel": "horses",
+      "at": [
+        690,
+        355
+      ],
+      "kind": "collective",
+      "witness": "clans",
+      "first": 5,
+      "live": {
+        "path": "data/banished/dread.json",
+        "pointer": "/routes/18/name",
+        "minimumBook": 5
+      }
+    },
+    {
+      "id": "ruga",
+      "label": "Ruga",
+      "panel": "horses",
+      "at": [
+        970,
+        355
+      ],
+      "kind": "person",
+      "witness": "betroth",
+      "first": 6
+    },
+    {
+      "id": "tuld",
+      "label": "Tuld",
+      "panel": "horses",
+      "at": [
+        1250,
+        355
+      ],
+      "kind": "person",
+      "witness": "betroth",
+      "first": 6
+    },
+    {
+      "id": "mirim",
+      "label": "Mirim",
+      "panel": "horses",
+      "at": [
+        130,
+        565
+      ],
+      "kind": "person",
+      "witness": "betroth",
+      "first": 6
+    },
+    {
+      "id": "yul",
+      "label": "Yul",
+      "panel": "horses",
+      "at": [
+        410,
+        565
+      ],
+      "kind": "person",
+      "witness": "betroth",
+      "first": 6
+    },
+    {
+      "id": "gerel",
+      "label": "Gerel",
+      "panel": "horses",
+      "at": [
+        690,
+        565
+      ],
+      "kind": "person",
+      "witness": "sirak",
+      "first": 7
+    }
+  ],
+  "edges": [
+    {
+      "id": "gwenith-parent-corban",
+      "kind": "parent",
+      "to": "corban",
+      "era": "malice",
+      "witness": "fair",
+      "evidence": "primary",
+      "note": "",
+      "first": 1,
+      "last": 7,
+      "from": "gwenith"
+    },
+    {
+      "id": "thannon-parent-corban",
+      "kind": "parent",
+      "to": "corban",
+      "era": "malice",
+      "witness": "fair",
+      "evidence": "primary",
+      "note": "",
+      "first": 1,
+      "last": 7,
+      "from": "thannon"
+    },
+    {
+      "id": "brenin-parent-edana",
+      "kind": "parent",
+      "to": "edana",
+      "era": "malice",
+      "witness": "fair",
+      "evidence": "primary",
+      "note": "",
+      "first": 1,
+      "last": 7,
+      "from": "brenin"
+    },
+    {
+      "id": "alona-parent-edana",
+      "kind": "parent",
+      "to": "edana",
+      "era": "malice",
+      "witness": "fair",
+      "evidence": "primary",
+      "note": "",
+      "first": 1,
+      "last": 7,
+      "from": "alona"
+    },
+    {
+      "id": "gwenith-parent-cywen",
+      "kind": "parent",
+      "to": "cywen",
+      "era": "valour",
+      "witness": "ardan",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "gwenith"
+    },
+    {
+      "id": "thannon-parent-cywen",
+      "kind": "parent",
+      "to": "cywen",
+      "era": "valour",
+      "witness": "ardan",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "thannon"
+    },
+    {
+      "id": "corban-sibling-cywen",
+      "kind": "sibling",
+      "to": "cywen",
+      "era": "valour",
+      "witness": "ardan",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "corban"
+    },
+    {
+      "id": "edana-cousin-marrock",
+      "kind": "cousin",
+      "to": "marrock",
+      "era": "valour",
+      "witness": "ardan",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "edana"
+    },
+    {
+      "id": "mordwyr-parent-dath",
+      "kind": "parent",
+      "to": "dath",
+      "era": "valour",
+      "witness": "ardan",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "mordwyr"
+    },
+    {
+      "id": "mordwyr-parent-bethan",
+      "kind": "parent",
+      "to": "bethan",
+      "era": "valour",
+      "witness": "ardan",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "mordwyr"
+    },
+    {
+      "id": "anwarth-parent-farrell",
+      "kind": "parent",
+      "to": "farrell",
+      "era": "valour",
+      "witness": "ardan",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "anwarth"
+    },
+    {
+      "id": "farrell-friend-corban",
+      "kind": "friend",
+      "to": "corban",
+      "era": "valour",
+      "witness": "ardan",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "farrell"
+    },
+    {
+      "id": "dath-friend-corban",
+      "kind": "friend",
+      "to": "corban",
+      "era": "valour",
+      "witness": "ardan",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "dath"
+    },
+    {
+      "id": "evnis-parent-vonn",
+      "kind": "parent",
+      "to": "vonn",
+      "era": "valour",
+      "witness": "sack",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "evnis"
+    },
+    {
+      "id": "evnis-kills-brenin",
+      "kind": "kills",
+      "to": "brenin",
+      "era": "valour",
+      "witness": "sack",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "evnis"
+    },
+    {
+      "id": "evnis-holds-captive-pendathran",
+      "kind": "holds-captive",
+      "to": "pendathran",
+      "era": "valour",
+      "witness": "sack",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "evnis"
+    },
+    {
+      "id": "nathair-kills-thannon",
+      "kind": "kills",
+      "to": "thannon",
+      "era": "valour",
+      "witness": "sack",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "nathair"
+    },
+    {
+      "id": "eremon-parent-halion",
+      "kind": "parent",
+      "to": "halion",
+      "era": "valour",
+      "witness": "dom",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "eremon"
+    },
+    {
+      "id": "eremon-parent-conall",
+      "kind": "parent",
+      "to": "conall",
+      "era": "valour",
+      "witness": "dom",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "eremon"
+    },
+    {
+      "id": "eremon-parent-coralen",
+      "kind": "parent",
+      "to": "coralen",
+      "era": "valour",
+      "witness": "dom",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "eremon"
+    },
+    {
+      "id": "eremon-parent-maeve",
+      "kind": "parent",
+      "to": "maeve",
+      "era": "valour",
+      "witness": "dom",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "eremon"
+    },
+    {
+      "id": "eremon-parent-lorcan",
+      "kind": "parent",
+      "to": "lorcan",
+      "era": "valour",
+      "witness": "dom",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "eremon"
+    },
+    {
+      "id": "roisin-parent-lorcan",
+      "kind": "parent",
+      "to": "lorcan",
+      "era": "valour",
+      "witness": "dom",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "roisin"
+    },
+    {
+      "id": "nara-parent-coralen",
+      "kind": "parent",
+      "to": "coralen",
+      "era": "valour",
+      "witness": "dom",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "nara"
+    },
+    {
+      "id": "halion-sibling-conall",
+      "kind": "sibling",
+      "to": "conall",
+      "era": "valour",
+      "witness": "dom",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "halion"
+    },
+    {
+      "id": "coralen-half-sibling-halion",
+      "kind": "half-sibling",
+      "to": "halion",
+      "era": "valour",
+      "witness": "dom",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "coralen"
+    },
+    {
+      "id": "coralen-half-sibling-conall",
+      "kind": "half-sibling",
+      "to": "conall",
+      "era": "valour",
+      "witness": "dom",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "coralen"
+    },
+    {
+      "id": "maeve-half-sibling-coralen",
+      "kind": "half-sibling",
+      "to": "coralen",
+      "era": "valour",
+      "witness": "dom",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "maeve"
+    },
+    {
+      "id": "maeve-half-sibling-halion",
+      "kind": "half-sibling",
+      "to": "halion",
+      "era": "valour",
+      "witness": "dom",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "maeve"
+    },
+    {
+      "id": "maeve-half-sibling-conall",
+      "kind": "half-sibling",
+      "to": "conall",
+      "era": "valour",
+      "witness": "dom",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "maeve"
+    },
+    {
+      "id": "conall-sides-with-evnis",
+      "kind": "sides-with",
+      "to": "evnis",
+      "era": "valour",
+      "witness": "dom",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "conall"
+    },
+    {
+      "id": "halion-first-sword-edana",
+      "kind": "first-sword",
+      "to": "edana",
+      "era": "valour",
+      "witness": "dom",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "halion"
+    },
+    {
+      "id": "quinn-first-sword-eremon",
+      "kind": "first-sword",
+      "to": "eremon",
+      "era": "valour",
+      "witness": "dom",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "quinn"
+    },
+    {
+      "id": "geraint-battlechief-rhin",
+      "kind": "battlechief",
+      "to": "rhin",
+      "era": "valour",
+      "witness": "queen",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "geraint"
+    },
+    {
+      "id": "morcant-first-sword-rhin",
+      "kind": "first-sword",
+      "to": "rhin",
+      "era": "valour",
+      "witness": "queen",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "morcant"
+    },
+    {
+      "id": "owain-parent-uthan",
+      "kind": "parent",
+      "to": "uthan",
+      "era": "valour",
+      "witness": "nar",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "owain"
+    },
+    {
+      "id": "evnis-kills-uthan",
+      "kind": "kills",
+      "to": "uthan",
+      "era": "valour",
+      "witness": "nar",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "evnis"
+    },
+    {
+      "id": "gerda-parent-haelan",
+      "kind": "parent",
+      "to": "haelan",
+      "era": "valour",
+      "witness": "north",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "gerda"
+    },
+    {
+      "id": "varick-sibling-gerda",
+      "kind": "sibling",
+      "to": "gerda",
+      "era": "valour",
+      "witness": "north",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "varick"
+    },
+    {
+      "id": "varick-uncle-haelan",
+      "kind": "uncle",
+      "to": "haelan",
+      "era": "valour",
+      "witness": "north",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "varick"
+    },
+    {
+      "id": "romar-uncle-jael",
+      "kind": "uncle",
+      "to": "jael",
+      "era": "valour",
+      "witness": "north",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "romar"
+    },
+    {
+      "id": "romar-uncle-kastell",
+      "kind": "uncle",
+      "to": "kastell",
+      "era": "valour",
+      "witness": "north",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "romar"
+    },
+    {
+      "id": "jael-cousin-kastell",
+      "kind": "cousin",
+      "to": "kastell",
+      "era": "valour",
+      "witness": "north",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "jael"
+    },
+    {
+      "id": "maquin-shieldman-kastell",
+      "kind": "shieldman",
+      "to": "kastell",
+      "era": "valour",
+      "witness": "north",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "maquin"
+    },
+    {
+      "id": "ulfilas-shieldman-jael",
+      "kind": "shieldman",
+      "to": "jael",
+      "era": "valour",
+      "witness": "north",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "ulfilas"
+    },
+    {
+      "id": "gramm-parent-orgull",
+      "kind": "parent",
+      "to": "orgull",
+      "era": "valour",
+      "witness": "north",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "gramm"
+    },
+    {
+      "id": "gramm-parent-wulf",
+      "kind": "parent",
+      "to": "wulf",
+      "era": "valour",
+      "witness": "north",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "gramm"
+    },
+    {
+      "id": "orgull-sibling-wulf",
+      "kind": "sibling",
+      "to": "wulf",
+      "era": "valour",
+      "witness": "north",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "orgull"
+    },
+    {
+      "id": "jael-holds-isiltir",
+      "kind": "holds",
+      "to": "isiltir",
+      "era": "ruin",
+      "witness": "king",
+      "evidence": "primary",
+      "note": "",
+      "first": 3,
+      "last": 7,
+      "from": "jael"
+    },
+    {
+      "id": "aquilus-parent-nathair",
+      "kind": "parent",
+      "to": "nathair",
+      "era": "valour",
+      "witness": "ripa",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "aquilus"
+    },
+    {
+      "id": "fidele-parent-nathair",
+      "kind": "parent",
+      "to": "nathair",
+      "era": "valour",
+      "witness": "ripa",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "fidele"
+    },
+    {
+      "id": "lamar-parent-ektor",
+      "kind": "parent",
+      "to": "ektor",
+      "era": "valour",
+      "witness": "ripa",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "lamar"
+    },
+    {
+      "id": "lamar-parent-krelis",
+      "kind": "parent",
+      "to": "krelis",
+      "era": "valour",
+      "witness": "ripa",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "lamar"
+    },
+    {
+      "id": "lamar-parent-veradis",
+      "kind": "parent",
+      "to": "veradis",
+      "era": "valour",
+      "witness": "ripa",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "lamar"
+    },
+    {
+      "id": "ektor-sibling-krelis",
+      "kind": "sibling",
+      "to": "krelis",
+      "era": "valour",
+      "witness": "ripa",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "ektor"
+    },
+    {
+      "id": "ektor-sibling-veradis",
+      "kind": "sibling",
+      "to": "veradis",
+      "era": "valour",
+      "witness": "ripa",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "ektor"
+    },
+    {
+      "id": "veradis-sibling-krelis",
+      "kind": "sibling",
+      "to": "krelis",
+      "era": "valour",
+      "witness": "ripa",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "veradis"
+    },
+    {
+      "id": "veradis-first-sword-nathair",
+      "kind": "first-sword",
+      "to": "nathair",
+      "era": "valour",
+      "witness": "ripa",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "veradis"
+    },
+    {
+      "id": "orcus-shieldman-fidele",
+      "kind": "shieldman",
+      "to": "fidele",
+      "era": "valour",
+      "witness": "ripa",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "orcus"
+    },
+    {
+      "id": "deinon-sibling-thaan",
+      "kind": "sibling",
+      "to": "thaan",
+      "era": "valour",
+      "witness": "isles",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "deinon"
+    },
+    {
+      "id": "deinon-shieldman-lykos",
+      "kind": "shieldman",
+      "to": "lykos",
+      "era": "valour",
+      "witness": "isles",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "deinon"
+    },
+    {
+      "id": "thaan-shieldman-lykos",
+      "kind": "shieldman",
+      "to": "lykos",
+      "era": "valour",
+      "witness": "isles",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "thaan"
+    },
+    {
+      "id": "calidus-spymaster-lykos",
+      "kind": "spymaster",
+      "to": "lykos",
+      "era": "valour",
+      "witness": "isles",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "calidus"
+    },
+    {
+      "id": "calidus-counsellor-nathair",
+      "kind": "counsellor",
+      "to": "nathair",
+      "era": "valour",
+      "witness": "isles",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "calidus"
+    },
+    {
+      "id": "balur-parent-ethlinn",
+      "kind": "parent",
+      "to": "ethlinn",
+      "era": "valour",
+      "witness": "giants",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "balur"
+    },
+    {
+      "id": "sreng-shieldmaiden-nemain",
+      "kind": "shieldmaiden",
+      "to": "nemain",
+      "era": "valour",
+      "witness": "giants",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "sreng"
+    },
+    {
+      "id": "salach-shieldman-uthas",
+      "kind": "shieldman",
+      "to": "uthas",
+      "era": "valour",
+      "witness": "giants",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "salach"
+    },
+    {
+      "id": "uthas-ally-rhin",
+      "kind": "ally",
+      "to": "rhin",
+      "era": "valour",
+      "witness": "giants",
+      "evidence": "primary",
+      "note": "",
+      "first": 2,
+      "last": 7,
+      "from": "uthas"
+    },
+    {
+      "id": "jotun-holds-captive-corban",
+      "kind": "holds-captive",
+      "to": "corban",
+      "era": "wrath",
+      "witness": "raid",
+      "evidence": "secondary",
+      "note": "",
+      "first": 4,
+      "last": 7,
+      "from": "jotun"
+    },
+    {
+      "id": "corban-ancestor-cullen",
+      "kind": "ancestor",
+      "to": "cullen",
+      "era": "dread",
+      "witness": "lines",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "corban"
+    },
+    {
+      "id": "coralen-ancestor-cullen",
+      "kind": "ancestor",
+      "to": "cullen",
+      "era": "dread",
+      "witness": "lines",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "coralen"
+    },
+    {
+      "id": "cywen-ancestor-byrne",
+      "kind": "ancestor",
+      "to": "byrne",
+      "era": "dread",
+      "witness": "lines",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "cywen"
+    },
+    {
+      "id": "veradis-ancestor-byrne",
+      "kind": "ancestor",
+      "to": "byrne",
+      "era": "dread",
+      "witness": "lines",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "veradis"
+    },
+    {
+      "id": "alcyon-parent-tain",
+      "kind": "parent",
+      "to": "tain",
+      "era": "dread",
+      "witness": "lines",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "alcyon"
+    },
+    {
+      "id": "olin-parent-drem",
+      "kind": "parent",
+      "to": "drem",
+      "era": "dread",
+      "witness": "ice",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "olin"
+    },
+    {
+      "id": "hask-grandparent-fritha",
+      "kind": "grandparent",
+      "to": "fritha",
+      "era": "dread",
+      "witness": "ice",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "hask"
+    },
+    {
+      "id": "calder-parent-aed",
+      "kind": "parent",
+      "to": "aed",
+      "era": "dread",
+      "witness": "ice",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "calder"
+    },
+    {
+      "id": "madoc-first-sword-nara-ardain",
+      "kind": "first-sword",
+      "to": "nara-ardain",
+      "era": "dread",
+      "witness": "court",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "madoc"
+    },
+    {
+      "id": "elgin-battlechief-nara-ardain",
+      "kind": "battlechief",
+      "to": "nara-ardain",
+      "era": "dread",
+      "witness": "court",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "elgin"
+    },
+    {
+      "id": "dalmae-parent-aphra",
+      "kind": "parent",
+      "to": "aphra",
+      "era": "dread",
+      "witness": "cover",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "dalmae"
+    },
+    {
+      "id": "fia-parent-avi",
+      "kind": "parent",
+      "to": "avi",
+      "era": "blood",
+      "witness": "other",
+      "evidence": "primary",
+      "note": "",
+      "first": 6,
+      "last": 7,
+      "from": "fia"
+    },
+    {
+      "id": "hadran-guardian-riv",
+      "kind": "guardian",
+      "to": "riv",
+      "era": "blood",
+      "witness": "other",
+      "evidence": "primary",
+      "note": "",
+      "first": 6,
+      "last": 7,
+      "from": "hadran"
+    },
+    {
+      "id": "hadran-loyal-to-kol",
+      "kind": "loyal-to",
+      "to": "kol",
+      "era": "blood",
+      "witness": "other",
+      "evidence": "primary",
+      "note": "",
+      "first": 6,
+      "last": 7,
+      "from": "hadran"
+    },
+    {
+      "id": "arn-parent-elise",
+      "kind": "parent",
+      "to": "elise",
+      "era": "blood",
+      "witness": "other",
+      "evidence": "primary",
+      "note": "",
+      "first": 6,
+      "last": 7,
+      "from": "arn"
+    },
+    {
+      "id": "gulla-parent-morn",
+      "kind": "parent",
+      "to": "morn",
+      "era": "blood",
+      "witness": "other",
+      "evidence": "primary",
+      "note": "",
+      "first": 6,
+      "last": 7,
+      "from": "gulla"
+    },
+    {
+      "id": "erdene-parent-bleda",
+      "kind": "parent",
+      "to": "bleda",
+      "era": "dread",
+      "witness": "clans",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "erdene"
+    },
+    {
+      "id": "erdene-parent-altan",
+      "kind": "parent",
+      "to": "altan",
+      "era": "dread",
+      "witness": "clans",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "erdene"
+    },
+    {
+      "id": "erdene-parent-hexa",
+      "kind": "parent",
+      "to": "hexa",
+      "era": "dread",
+      "witness": "clans",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "erdene"
+    },
+    {
+      "id": "altan-sibling-bleda",
+      "kind": "sibling",
+      "to": "bleda",
+      "era": "dread",
+      "witness": "clans",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "altan"
+    },
+    {
+      "id": "altan-sibling-hexa",
+      "kind": "sibling",
+      "to": "hexa",
+      "era": "dread",
+      "witness": "clans",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "altan"
+    },
+    {
+      "id": "hexa-sibling-bleda",
+      "kind": "sibling",
+      "to": "bleda",
+      "era": "dread",
+      "witness": "clans",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "hexa"
+    },
+    {
+      "id": "uldin-parent-jin",
+      "kind": "parent",
+      "to": "jin",
+      "era": "dread",
+      "witness": "clans",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "uldin"
+    },
+    {
+      "id": "ben-elim-ward-of-order-bleda",
+      "kind": "ward-of-order",
+      "to": "bleda",
+      "era": "dread",
+      "witness": "clans",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "ben-elim"
+    },
+    {
+      "id": "ben-elim-ward-of-order-jin",
+      "kind": "ward-of-order",
+      "to": "jin",
+      "era": "dread",
+      "witness": "clans",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "ben-elim"
+    },
+    {
+      "id": "ellac-guards-bleda",
+      "kind": "guards",
+      "to": "bleda",
+      "era": "dread",
+      "witness": "clans",
+      "evidence": "primary",
+      "note": "",
+      "first": 5,
+      "last": 7,
+      "from": "ellac"
+    },
+    {
+      "id": "ruga-guards-bleda",
+      "kind": "guards",
+      "to": "bleda",
+      "era": "blood",
+      "witness": "betroth",
+      "evidence": "primary",
+      "note": "",
+      "first": 6,
+      "last": 7,
+      "from": "ruga"
+    },
+    {
+      "id": "tuld-guards-bleda",
+      "kind": "guards",
+      "to": "bleda",
+      "era": "blood",
+      "witness": "betroth",
+      "evidence": "primary",
+      "note": "",
+      "first": 6,
+      "last": 7,
+      "from": "tuld"
+    },
+    {
+      "id": "mirim-guards-bleda",
+      "kind": "guards",
+      "to": "bleda",
+      "era": "blood",
+      "witness": "betroth",
+      "evidence": "primary",
+      "note": "",
+      "first": 6,
+      "last": 7,
+      "from": "mirim"
+    },
+    {
+      "id": "gerel-guards-jin",
+      "kind": "guards",
+      "to": "jin",
+      "era": "courage",
+      "witness": "sirak",
+      "evidence": "primary",
+      "note": "",
+      "first": 7,
+      "last": 7,
+      "from": "gerel"
+    },
+    {
+      "id": "yul-sworn-to-bleda",
+      "kind": "sworn-to",
+      "to": "bleda",
+      "era": "courage",
+      "witness": "sirak",
+      "evidence": "primary",
+      "note": "",
+      "first": 7,
+      "last": 7,
+      "from": "yul"
+    },
+    {
+      "id": "bleda-kills-uldin",
+      "kind": "kills",
+      "to": "uldin",
+      "era": "courage",
+      "witness": "sirak",
+      "evidence": "primary",
+      "note": "",
+      "first": 7,
+      "last": 7,
+      "from": "bleda"
+    },
+    {
+      "id": "bleda-succeeds-erdene",
+      "kind": "succeeds",
+      "to": "erdene",
+      "era": "courage",
+      "witness": "sirak",
+      "evidence": "primary",
+      "note": "",
+      "first": 7,
+      "last": 7,
+      "from": "bleda"
+    },
+    {
+      "id": "jin-succeeds-uldin",
+      "kind": "succeeds",
+      "to": "uldin",
+      "era": "courage",
+      "witness": "sirak",
+      "evidence": "primary",
+      "note": "",
+      "first": 7,
+      "last": 7,
+      "from": "jin"
+    },
+    {
+      "id": "aphra-parent-riv",
+      "kind": "parent",
+      "to": "riv",
+      "era": "courage",
+      "witness": "actual",
+      "evidence": "primary",
+      "note": "",
+      "first": 7,
+      "last": 7,
+      "from": "aphra"
+    },
+    {
+      "id": "kol-parent-riv",
+      "kind": "parent",
+      "to": "riv",
+      "era": "courage",
+      "witness": "actual",
+      "evidence": "primary",
+      "note": "",
+      "first": 7,
+      "last": 7,
+      "from": "kol"
+    },
+    {
+      "id": "byrne-aunt-drem",
+      "kind": "aunt",
+      "to": "drem",
+      "era": "courage",
+      "witness": "order",
+      "evidence": "primary",
+      "note": "",
+      "first": 7,
+      "last": 7,
+      "from": "byrne"
+    },
+    {
+      "id": "balur-protects-ethlinn",
+      "kind": "protects",
+      "to": "ethlinn",
+      "era": "courage",
+      "witness": "mine",
+      "evidence": "primary",
+      "note": "",
+      "first": 7,
+      "last": 7,
+      "from": "balur"
+    },
+    {
+      "id": "fritha-battle-sister-morn",
+      "kind": "battle-sister",
+      "to": "morn",
+      "era": "courage",
+      "witness": "morn",
+      "evidence": "primary",
+      "note": "",
+      "first": 7,
+      "last": 7,
+      "from": "fritha"
+    },
+    {
+      "id": "dalmae-reported-parent-riv",
+      "kind": "reported-parent",
+      "to": "riv",
+      "era": "dread",
+      "witness": "cover",
+      "evidence": "primary",
+      "note": "Initial family account only.",
+      "first": 5,
+      "last": 6,
+      "from": "dalmae"
+    },
+    {
+      "id": "aphra-reported-sibling-riv",
+      "kind": "reported-sibling",
+      "to": "riv",
+      "era": "dread",
+      "witness": "cover",
+      "evidence": "primary",
+      "note": "Retained explicitly by the Blood cast. See sisters.",
+      "first": 5,
+      "last": 6,
+      "from": "aphra"
+    },
+    {
+      "id": "bleda-betrothed-jin",
+      "kind": "betrothed",
+      "to": "jin",
+      "era": "blood",
+      "witness": "betroth",
+      "evidence": "primary",
+      "note": "Former engagement in Courage. No marriage.",
+      "first": 6,
+      "last": 6,
+      "from": "bleda"
+    },
+    {
+      "id": "yul-first-sword-erdene",
+      "kind": "first-sword",
+      "to": "erdene",
+      "era": "blood",
+      "witness": "betroth",
+      "evidence": "primary",
+      "note": "",
+      "first": 6,
+      "last": 6,
+      "from": "yul"
+    },
+    {
+      "id": "uldin-death-claim-erdene",
+      "kind": "death-claim",
+      "to": "erdene",
+      "era": "courage",
+      "witness": "sirak",
+      "evidence": "disputed",
+      "note": "Mutually exclusive accounts. Never aggregate as two deaths.",
+      "first": 7,
+      "last": 7,
+      "from": "uldin"
+    },
+    {
+      "id": "jin-death-claim-erdene",
+      "kind": "death-claim",
+      "to": "erdene",
+      "era": "courage",
+      "witness": "jin",
+      "evidence": "disputed",
+      "note": "Mutually exclusive accounts. Never aggregate as two deaths.",
+      "first": 7,
+      "last": 7,
+      "from": "jin"
+    }
+  ],
+  "unions": [
+    {
+      "id": "brenin-house",
+      "kind": "marriage",
+      "partners": [
+        "brenin",
+        "alona"
+      ],
+      "children": [
+        "edana"
+      ],
+      "witness": "fair",
+      "era": "malice",
+      "scope": "Recorded union only. No inheritance priority inferred."
+    },
+    {
+      "id": "thannon-house",
+      "kind": "marriage",
+      "partners": [
+        "thannon",
+        "gwenith"
+      ],
+      "children": [
+        "corban",
+        "cywen"
+      ],
+      "witness": "ardan",
+      "era": "valour",
+      "scope": "Recorded union only. No inheritance priority inferred."
+    },
+    {
+      "id": "eremon-house",
+      "kind": "marriage",
+      "partners": [
+        "eremon",
+        "roisin"
+      ],
+      "children": [
+        "lorcan"
+      ],
+      "witness": "dom",
+      "era": "valour",
+      "scope": "Recorded union only. No inheritance priority inferred."
+    },
+    {
+      "id": "romar-house",
+      "kind": "estranged",
+      "partners": [
+        "romar",
+        "gerda"
+      ],
+      "children": [],
+      "witness": "north",
+      "era": "valour",
+      "scope": "Recorded union only. No inheritance priority inferred."
+    },
+    {
+      "id": "aquilus-house",
+      "kind": "widowed",
+      "partners": [
+        "aquilus",
+        "fidele"
+      ],
+      "children": [
+        "nathair"
+      ],
+      "witness": "ripa",
+      "era": "valour",
+      "scope": "Recorded union only. No inheritance priority inferred."
+    }
+  ],
+  "layout": {
+    "viewBox": [
+      0,
+      0,
+      1400,
+      960
+    ],
+    "card": [
+      196,
+      62
+    ],
+    "bands": [
+      "ardan",
+      "court",
+      "north",
+      "isles",
+      "order",
+      "faith",
+      "horses"
+    ],
+    "basis": "Inferred card centres on independent paged panels. Open cross-panel targets in a second viewport and draw a labeled portal at the edge. Route long edges via 84 px column gutters. Keep all coordinates on rewind."
+  },
+  "reveal": {
+    "axis": "Last book completed, 0–7. A conservative hold until each sampled register can safely be shown.",
+    "visibility": "Intersect preset with first <= volume <= last, then suppress any edge missing a visible endpoint. Include unions from their era only. Clear tooltips, search, links, hidden labels and accessible names on rewind. Gate map links by their own minimumBook as well.",
+    "traversal": "Traverse only parent for immediate descent. Ancestor and grandparent are explicit jumps. Aunts, cousins, wards, guards, offices, oaths, half-siblings and reported kin never generate a parent.",
+    "symmetric": [
+      "sibling",
+      "half-sibling",
+      "cousin",
+      "friend",
+      "betrothed",
+      "reported-sibling",
+      "battle-sister"
+    ],
+    "wardDirection": "Host collective to ward. No adoptive parentage.",
+    "defaultVolume": 0
+  },
+  "variants": [
+    {
+      "id": "household",
+      "witnesses": [
+        "cover",
+        "sisters",
+        "actual",
+        "riv"
+      ],
+      "evidence": "primary",
+      "rule": "Show the public account through Blood. At Courage replace the two reported Riv links with two named parents. Keep Dalmae as Aphra’s mother. The earlier account remains available as testimony."
+    },
+    {
+      "id": "erdene",
+      "witnesses": [
+        "sirak",
+        "jin",
+        "echo"
+      ],
+      "evidence": "disputed",
+      "rule": "The Courage cast assigns the killing to Uldin. Jin remembers doing it herself. The German Bleda passage also places Jin over Erdene. Select one account at a time, default unresolved."
+    },
+    {
+      "id": "span",
+      "witnesses": [
+        "lines",
+        "order"
+      ],
+      "evidence": "inferred",
+      "rule": "No intermediate generations supplied for Cullen or Byrne. Do not infer that Byrne is Olin’s sister from her being Drem’s aunt. Keep the two Naras separate."
+    }
+  ],
+  "presets": [
+    {
+      "id": "kin",
+      "label": "Attested family only",
+      "eras": [
+        "malice",
+        "valour",
+        "dread",
+        "blood",
+        "courage"
+      ],
+      "edgeIds": [
+        "gwenith-parent-corban",
+        "thannon-parent-corban",
+        "brenin-parent-edana",
+        "alona-parent-edana",
+        "gwenith-parent-cywen",
+        "thannon-parent-cywen",
+        "corban-sibling-cywen",
+        "edana-cousin-marrock",
+        "mordwyr-parent-dath",
+        "mordwyr-parent-bethan",
+        "anwarth-parent-farrell",
+        "evnis-parent-vonn",
+        "eremon-parent-halion",
+        "eremon-parent-conall",
+        "eremon-parent-coralen",
+        "eremon-parent-maeve",
+        "eremon-parent-lorcan",
+        "roisin-parent-lorcan",
+        "nara-parent-coralen",
+        "halion-sibling-conall",
+        "coralen-half-sibling-halion",
+        "coralen-half-sibling-conall",
+        "maeve-half-sibling-coralen",
+        "maeve-half-sibling-halion",
+        "maeve-half-sibling-conall",
+        "owain-parent-uthan",
+        "gerda-parent-haelan",
+        "varick-sibling-gerda",
+        "varick-uncle-haelan",
+        "romar-uncle-jael",
+        "romar-uncle-kastell",
+        "jael-cousin-kastell",
+        "gramm-parent-orgull",
+        "gramm-parent-wulf",
+        "orgull-sibling-wulf",
+        "aquilus-parent-nathair",
+        "fidele-parent-nathair",
+        "lamar-parent-ektor",
+        "lamar-parent-krelis",
+        "lamar-parent-veradis",
+        "ektor-sibling-krelis",
+        "ektor-sibling-veradis",
+        "veradis-sibling-krelis",
+        "deinon-sibling-thaan",
+        "balur-parent-ethlinn",
+        "corban-ancestor-cullen",
+        "coralen-ancestor-cullen",
+        "cywen-ancestor-byrne",
+        "veradis-ancestor-byrne",
+        "alcyon-parent-tain",
+        "olin-parent-drem",
+        "hask-grandparent-fritha",
+        "calder-parent-aed",
+        "dalmae-parent-aphra",
+        "fia-parent-avi",
+        "arn-parent-elise",
+        "gulla-parent-morn",
+        "erdene-parent-bleda",
+        "erdene-parent-altan",
+        "erdene-parent-hexa",
+        "altan-sibling-bleda",
+        "altan-sibling-hexa",
+        "hexa-sibling-bleda",
+        "uldin-parent-jin",
+        "aphra-parent-riv",
+        "kol-parent-riv",
+        "byrne-aunt-drem"
+      ],
+      "unionIds": [
+        "brenin-house",
+        "thannon-house",
+        "eremon-house",
+        "romar-house",
+        "aquilus-house"
+      ],
+      "layout": "bands",
+      "includeInferred": false,
+      "selection": "multi"
+    },
+    {
+      "id": "branches",
+      "label": "Across the time jump",
+      "eras": [
+        "malice",
+        "valour",
+        "dread",
+        "courage"
+      ],
+      "edgeIds": [
+        "gwenith-parent-corban",
+        "thannon-parent-corban",
+        "gwenith-parent-cywen",
+        "thannon-parent-cywen",
+        "corban-sibling-cywen",
+        "eremon-parent-coralen",
+        "nara-parent-coralen",
+        "maeve-half-sibling-coralen",
+        "lamar-parent-veradis",
+        "ektor-sibling-veradis",
+        "corban-ancestor-cullen",
+        "coralen-ancestor-cullen",
+        "cywen-ancestor-byrne",
+        "veradis-ancestor-byrne",
+        "olin-parent-drem",
+        "byrne-aunt-drem"
+      ],
+      "unionIds": [],
+      "layout": "bands",
+      "includeInferred": false,
+      "selection": "multi"
+    },
+    {
+      "id": "riv",
+      "label": "Who raised Riv?",
+      "eras": [
+        "dread",
+        "blood",
+        "courage"
+      ],
+      "edgeIds": [
+        "dalmae-parent-aphra",
+        "fia-parent-avi",
+        "hadran-guardian-riv",
+        "hadran-loyal-to-kol",
+        "aphra-parent-riv",
+        "kol-parent-riv",
+        "dalmae-reported-parent-riv",
+        "aphra-reported-sibling-riv"
+      ],
+      "unionIds": [],
+      "layout": "bands",
+      "includeInferred": false,
+      "selection": "multi"
+    },
+    {
+      "id": "steppe",
+      "label": "The two heirs",
+      "eras": [
+        "dread",
+        "blood",
+        "courage"
+      ],
+      "edgeIds": [
+        "erdene-parent-bleda",
+        "erdene-parent-altan",
+        "erdene-parent-hexa",
+        "altan-sibling-bleda",
+        "altan-sibling-hexa",
+        "hexa-sibling-bleda",
+        "uldin-parent-jin",
+        "ben-elim-ward-of-order-bleda",
+        "ben-elim-ward-of-order-jin",
+        "ellac-guards-bleda",
+        "ruga-guards-bleda",
+        "tuld-guards-bleda",
+        "mirim-guards-bleda",
+        "gerel-guards-jin",
+        "yul-sworn-to-bleda",
+        "bleda-kills-uldin",
+        "bleda-succeeds-erdene",
+        "jin-succeeds-uldin",
+        "bleda-betrothed-jin",
+        "yul-first-sword-erdene"
+      ],
+      "unionIds": [],
+      "layout": "bands",
+      "includeInferred": false,
+      "selection": "multi"
+    },
+    {
+      "id": "office",
+      "label": "Service and the crown",
+      "eras": [
+        "valour",
+        "ruin",
+        "wrath",
+        "dread",
+        "blood",
+        "courage"
+      ],
+      "edgeIds": [
+        "farrell-friend-corban",
+        "dath-friend-corban",
+        "evnis-kills-brenin",
+        "evnis-holds-captive-pendathran",
+        "nathair-kills-thannon",
+        "conall-sides-with-evnis",
+        "halion-first-sword-edana",
+        "quinn-first-sword-eremon",
+        "geraint-battlechief-rhin",
+        "morcant-first-sword-rhin",
+        "evnis-kills-uthan",
+        "maquin-shieldman-kastell",
+        "ulfilas-shieldman-jael",
+        "jael-holds-isiltir",
+        "veradis-first-sword-nathair",
+        "orcus-shieldman-fidele",
+        "deinon-shieldman-lykos",
+        "thaan-shieldman-lykos",
+        "calidus-spymaster-lykos",
+        "calidus-counsellor-nathair",
+        "sreng-shieldmaiden-nemain",
+        "salach-shieldman-uthas",
+        "uthas-ally-rhin",
+        "jotun-holds-captive-corban",
+        "madoc-first-sword-nara-ardain",
+        "elgin-battlechief-nara-ardain",
+        "hadran-guardian-riv",
+        "hadran-loyal-to-kol",
+        "ben-elim-ward-of-order-bleda",
+        "ben-elim-ward-of-order-jin",
+        "ellac-guards-bleda",
+        "ruga-guards-bleda",
+        "tuld-guards-bleda",
+        "mirim-guards-bleda",
+        "gerel-guards-jin",
+        "yul-sworn-to-bleda",
+        "bleda-kills-uldin",
+        "bleda-succeeds-erdene",
+        "jin-succeeds-uldin",
+        "balur-protects-ethlinn",
+        "fritha-battle-sister-morn",
+        "bleda-betrothed-jin",
+        "yul-first-sword-erdene"
+      ],
+      "unionIds": [],
+      "layout": "bands",
+      "includeInferred": false,
+      "selection": "multi"
+    },
+    {
+      "id": "comparison",
+      "label": "Erdene · competing accounts",
+      "eras": [
+        "courage"
+      ],
+      "edgeIds": [
+        "uldin-death-claim-erdene",
+        "jin-death-claim-erdene"
+      ],
+      "unionIds": [],
+      "layout": "bands",
+      "includeInferred": false,
+      "selection": "exclusive"
+    },
+    {
+      "id": "all",
+      "label": "All uncontested connections",
+      "eras": [
+        "malice",
+        "valour",
+        "ruin",
+        "wrath",
+        "dread",
+        "blood",
+        "courage"
+      ],
+      "edgeIds": [
+        "gwenith-parent-corban",
+        "thannon-parent-corban",
+        "brenin-parent-edana",
+        "alona-parent-edana",
+        "gwenith-parent-cywen",
+        "thannon-parent-cywen",
+        "corban-sibling-cywen",
+        "edana-cousin-marrock",
+        "mordwyr-parent-dath",
+        "mordwyr-parent-bethan",
+        "anwarth-parent-farrell",
+        "farrell-friend-corban",
+        "dath-friend-corban",
+        "evnis-parent-vonn",
+        "evnis-kills-brenin",
+        "evnis-holds-captive-pendathran",
+        "nathair-kills-thannon",
+        "eremon-parent-halion",
+        "eremon-parent-conall",
+        "eremon-parent-coralen",
+        "eremon-parent-maeve",
+        "eremon-parent-lorcan",
+        "roisin-parent-lorcan",
+        "nara-parent-coralen",
+        "halion-sibling-conall",
+        "coralen-half-sibling-halion",
+        "coralen-half-sibling-conall",
+        "maeve-half-sibling-coralen",
+        "maeve-half-sibling-halion",
+        "maeve-half-sibling-conall",
+        "conall-sides-with-evnis",
+        "halion-first-sword-edana",
+        "quinn-first-sword-eremon",
+        "geraint-battlechief-rhin",
+        "morcant-first-sword-rhin",
+        "owain-parent-uthan",
+        "evnis-kills-uthan",
+        "gerda-parent-haelan",
+        "varick-sibling-gerda",
+        "varick-uncle-haelan",
+        "romar-uncle-jael",
+        "romar-uncle-kastell",
+        "jael-cousin-kastell",
+        "maquin-shieldman-kastell",
+        "ulfilas-shieldman-jael",
+        "gramm-parent-orgull",
+        "gramm-parent-wulf",
+        "orgull-sibling-wulf",
+        "jael-holds-isiltir",
+        "aquilus-parent-nathair",
+        "fidele-parent-nathair",
+        "lamar-parent-ektor",
+        "lamar-parent-krelis",
+        "lamar-parent-veradis",
+        "ektor-sibling-krelis",
+        "ektor-sibling-veradis",
+        "veradis-sibling-krelis",
+        "veradis-first-sword-nathair",
+        "orcus-shieldman-fidele",
+        "deinon-sibling-thaan",
+        "deinon-shieldman-lykos",
+        "thaan-shieldman-lykos",
+        "calidus-spymaster-lykos",
+        "calidus-counsellor-nathair",
+        "balur-parent-ethlinn",
+        "sreng-shieldmaiden-nemain",
+        "salach-shieldman-uthas",
+        "uthas-ally-rhin",
+        "jotun-holds-captive-corban",
+        "corban-ancestor-cullen",
+        "coralen-ancestor-cullen",
+        "cywen-ancestor-byrne",
+        "veradis-ancestor-byrne",
+        "alcyon-parent-tain",
+        "olin-parent-drem",
+        "hask-grandparent-fritha",
+        "calder-parent-aed",
+        "madoc-first-sword-nara-ardain",
+        "elgin-battlechief-nara-ardain",
+        "dalmae-parent-aphra",
+        "fia-parent-avi",
+        "hadran-guardian-riv",
+        "hadran-loyal-to-kol",
+        "arn-parent-elise",
+        "gulla-parent-morn",
+        "erdene-parent-bleda",
+        "erdene-parent-altan",
+        "erdene-parent-hexa",
+        "altan-sibling-bleda",
+        "altan-sibling-hexa",
+        "hexa-sibling-bleda",
+        "uldin-parent-jin",
+        "ben-elim-ward-of-order-bleda",
+        "ben-elim-ward-of-order-jin",
+        "ellac-guards-bleda",
+        "ruga-guards-bleda",
+        "tuld-guards-bleda",
+        "mirim-guards-bleda",
+        "gerel-guards-jin",
+        "yul-sworn-to-bleda",
+        "bleda-kills-uldin",
+        "bleda-succeeds-erdene",
+        "jin-succeeds-uldin",
+        "aphra-parent-riv",
+        "kol-parent-riv",
+        "byrne-aunt-drem",
+        "balur-protects-ethlinn",
+        "fritha-battle-sister-morn",
+        "dalmae-reported-parent-riv",
+        "aphra-reported-sibling-riv",
+        "bleda-betrothed-jin",
+        "yul-first-sword-erdene"
+      ],
+      "unionIds": [
+        "brenin-house",
+        "thannon-house",
+        "eremon-house",
+        "romar-house",
+        "aquilus-house"
+      ],
+      "layout": "bands",
+      "includeInferred": false,
+      "selection": "multi"
+    }
+  ],
+  "crosswalk": [
+    {
+      "path": "data/banished-timeline/geography.json",
+      "pointer": "/events/3/id",
+      "value": "bn-fair",
+      "minimumBook": 1,
+      "preset": "kin"
+    },
+    {
+      "path": "data/banished-timeline/geography.json",
+      "pointer": "/events/9/id",
+      "value": "bn-haldis-fidele",
+      "minimumBook": 2,
+      "preset": "office"
+    },
+    {
+      "path": "data/banished-timeline/geography.json",
+      "pointer": "/events/14/id",
+      "value": "bn-gramms-hold",
+      "minimumBook": 3,
+      "preset": "kin"
+    },
+    {
+      "path": "data/banished-timeline/geography.json",
+      "pointer": "/events/20/id",
+      "value": "bn-jotun-captivity",
+      "minimumBook": 4,
+      "preset": "office"
+    },
+    {
+      "path": "data/banished-timeline/geography.json",
+      "pointer": "/events/27/id",
+      "value": "bn-bleda-hostage",
+      "minimumBook": 5,
+      "preset": "steppe"
+    },
+    {
+      "path": "data/banished-timeline/geography.json",
+      "pointer": "/events/34/id",
+      "value": "bn-order",
+      "minimumBook": 6,
+      "preset": "branches"
+    },
+    {
+      "path": "data/banished-timeline/geography.json",
+      "pointer": "/events/41/id",
+      "value": "bn-bleda",
+      "minimumBook": 7,
+      "preset": "steppe"
+    },
+    {
+      "path": "data/banished-hierarchy/geography.json",
+      "pointer": "/stops/0/name",
+      "value": "King Brenin of Ardan (Slain)",
+      "node": "brenin",
+      "minimumBook": 2,
+      "preset": "all"
+    },
+    {
+      "path": "data/banished-hierarchy/geography.json",
+      "pointer": "/stops/1/name",
+      "value": "Princess Edana (Fugitive Heir)",
+      "node": "edana",
+      "minimumBook": 2,
+      "preset": "all"
+    },
+    {
+      "path": "data/banished-hierarchy/geography.json",
+      "pointer": "/stops/2/name",
+      "value": "Queen Rhin of Cambren",
+      "node": "rhin",
+      "minimumBook": 2,
+      "preset": "all"
+    },
+    {
+      "path": "data/banished-hierarchy/geography.json",
+      "pointer": "/stops/3/name",
+      "value": "Pendathran (Captive Battlechief)",
+      "node": "pendathran",
+      "minimumBook": 2,
+      "preset": "all"
+    },
+    {
+      "path": "data/banished-hierarchy/geography.json",
+      "pointer": "/stops/4/name",
+      "value": "Halion (Domhain · Edana's First-sword)",
+      "node": "halion",
+      "minimumBook": 2,
+      "preset": "all"
+    },
+    {
+      "path": "data/banished-hierarchy/geography.json",
+      "pointer": "/stops/5/name",
+      "value": "Geraint (Cambren Battlechief)",
+      "node": "geraint",
+      "minimumBook": 2,
+      "preset": "all"
+    },
+    {
+      "path": "data/banished-hierarchy/geography.json",
+      "pointer": "/stops/6/name",
+      "value": "Evnis (Regicide & Counsellor)",
+      "node": "evnis",
+      "minimumBook": 2,
+      "preset": "all"
+    },
+    {
+      "path": "data/banished-hierarchy/geography.json",
+      "pointer": "/stops/7/name",
+      "value": "Conall (Domhain · Sides w/ Evnis)",
+      "node": "conall",
+      "minimumBook": 2,
+      "preset": "all"
+    },
+    {
+      "path": "data/banished-hierarchy/geography.json",
+      "pointer": "/stops/8/name",
+      "value": "Vonn (Evnis's Son in Flight)",
+      "node": "vonn",
+      "minimumBook": 2,
+      "preset": "all"
+    }
+  ],
+  "review": [
+    {
+      "path": "data/banished/dread.json",
+      "pointer": "/routes/7/note",
+      "witness": "actual",
+      "action": "Keep the elder-sister label in the Dread view. Change it only in the later register."
+    },
+    {
+      "path": "data/banished/dread.json",
+      "pointer": "/routes/3/note",
+      "witness": "lines",
+      "action": "Include Coralen beside Corban in the descendant overlay without filling missing generations."
+    }
+  ],
+  "selfCheck": "import copy,json\nfrom pathlib import Path\nd=json.loads(Path('research/companions-v3/lineages/banished-genealogy.json').read_text())\ndef resolve(v):\n q=json.loads(Path(v['path']).read_text())\n for k in v['pointer'].strip('/').split('/'):q=q[int(k)] if isinstance(q,list) else q[k]\n return q\ndef verify(x):\n for key in ['nodes','edges','presets','citations','eras','unions']:\n  assert len(x[key])==len({v['id'] for v in x[key]})\n n={a['id']:a for a in x['nodes']}\n e={a['id']:a for a in x['edges']}\n w=x['witnesses']\n eras=[a['id'] for a in x['eras']]\n for a in w.values():assert any(c['id']==a['source'] and c['type']==a['evidence'] for c in x['citations'])\n assert len(n)==98 and len(e)==114 and len(eras)==7\n for a in n.values():\n  assert a['witness'] in w\n  if 'live' in a:assert resolve(a['live'])==a['label']\n  i,j=a['at']\n  assert 98<=i<=1302 and 31<=j<=929\n  assert all(b==a or a['panel']!=b['panel'] or abs(i-b['at'][0])>=196 or abs(j-b['at'][1])>=62 for b in n.values())\n for a in x['crosswalk']:assert resolve(a)==a['value'] and ('node' not in a or a['node'] in n)\n for a in e.values():\n  f,t=a['from'],a['to']\n  assert a['id']=='-'.join([f,a['kind'],t]) and f!=t and f in n and t in n\n  assert max(n[f]['first'],n[t]['first'])<=a['first']<=a['last']<=7 and eras[a['first']-1]==a['era']\n  assert a['evidence']==('disputed' if a['kind']=='death-claim' else w[a['witness']]['evidence'])\n for u in x['unions']:\n  for p in u['partners']:\n   assert p in n and all(p+'-parent-'+k in e for k in u['children'])\n assert set(e)=={k for p in x['presets'] for k in p['edgeIds']}\n presets={p['id']:p for p in x['presets']}\n for p in presets.values():\n  assert all(e[k]['era'] in p['eras'] for k in p['edgeIds'])\n assert all(e[k]['kind'] in 'parent ancestor grandparent sibling half-sibling cousin aunt uncle'.split() for k in presets['kin']['edgeIds'])\n assert presets['comparison']['selection']=='exclusive'\n assert set(presets['comparison']['edgeIds'])=={'uldin-death-claim-erdene','jin-death-claim-erdene'}\n assert not set(presets['all']['edgeIds'])&set(presets['comparison']['edgeIds'])\n assert {a['from'] for a in e.values() if a['kind']=='ancestor' and a['to']=='byrne'}=={'cywen','veradis'}\n assert {a['from'] for a in e.values() if a['kind']=='ancestor' and a['to']=='cullen'}=={'corban','coralen'}\n assert {k for k in e if k.endswith('-parent-drem')}=={'olin-parent-drem'}\n for v in [0,5,6,7,5]:\n  assert {k for k,a in e.items() if a['to']=='riv' and a['first']<=v<=a['last'] and a['kind']!='guardian'}==(set() if v==0 else {'aphra-parent-riv','kol-parent-riv'} if v==7 else {'aphra-reported-sibling-riv','dalmae-reported-parent-riv'})\nverify(d)\nfor case in ['ward','early','late','double','generation','union','mutation','join','coordinate','rank','evidence','aunt']:\n x=copy.deepcopy(d)\n def edge(k):return next(a for a in x['edges'] if a['id']==k)\n if case=='ward':x['presets'][0]['edgeIds'].append('ben-elim-ward-of-order-jin')\n if case=='early':edge('kol-parent-riv').update(first=6,era='blood')\n if case=='late':edge('aphra-reported-sibling-riv')['last']=7\n if case=='double':x['presets'][5]['selection']='multi'\n if case=='generation':edge('corban-ancestor-cullen')['kind']='parent'\n if case=='union':x['unions'][2]['children'].append('coralen')\n if case=='mutation':x['crosswalk'][0]['value']='bn-invented'\n if case=='join':next(a for a in x['nodes'] if a['id']=='corban')['live']['pointer']='/routes/1/name'\n if case=='coordinate':x['nodes'][0]['at']=x['nodes'][1]['at']\n if case=='rank':x['presets'][0]['edgeIds'].append('halion-first-sword-edana')\n if case=='evidence':edge('jotun-holds-captive-corban')['evidence']='primary'\n if case=='aunt':edge('byrne-aunt-drem')['kind']='parent'\n try:verify(x)\n except AssertionError:continue\n raise AssertionError(case)\nprint('banished-genealogy · 98 nodes, 114 edges, 12 mutations rejected')\n"
+}

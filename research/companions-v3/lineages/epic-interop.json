@@ -1,0 +1,4642 @@
+{
+  "id": "epic-interop",
+  "baseline": "4e6c52f664ba45a07d3506acce02d7728c08751f",
+  "title": "Three epic families | Who can cross the page?",
+  "summary": "Bind 149 genealogy cards to 128 scoped identities. Follow Odysseus between a night excursion, his Ithacan family and a survivor’s testimony. Keep Roman roles, disguises and extensions distinct.",
+  "targets": [
+    "iliad-genealogy",
+    "iliad-timeline",
+    "odyssey-genealogy",
+    "odyssey-timeline",
+    "aeneid-genealogy",
+    "aeneid-timeline"
+  ],
+  "confidence": "Exact live card and event IDs. Identity is editorial. Primary observations refer to three English editions. The Pelops extension and an unnamed father in the shipwreck report limit automatic joins.",
+  "editions": [
+    {
+      "id": "iliad",
+      "pg": 2199,
+      "translator": "Butler",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "sha256": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077",
+      "lines": 14948
+    },
+    {
+      "id": "odyssey",
+      "pg": 1727,
+      "translator": "Butler",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "sha256": "b167ce5e348bf805dfe4355dff2eae5c2e522b11cce003a6f98bb65a753bbc69",
+      "lines": 12244
+    },
+    {
+      "id": "aeneid",
+      "pg": 228,
+      "translator": "Dryden",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "sha256": "398117fc34d7876e681e1feae1ebabfc72485be17f819779796d3dcfe886a504",
+      "lines": 14872
+    }
+  ],
+  "anchors": [
+    {
+      "id": "il-apollo",
+      "edition": "iliad",
+      "book": 1,
+      "lines": [
+        97,
+        104
+      ],
+      "sha256": "98894d525697fa3d3be68426fb3e579593a21af6f1c8d1046fdd7e4c7197d7ac",
+      "evidence": "primary",
+      "observation": "Chryses invokes Apollo as Jove’s son."
+    },
+    {
+      "id": "il-juno",
+      "edition": "iliad",
+      "book": 1,
+      "lines": [
+        577,
+        580
+      ],
+      "sha256": "8127d408e762d03f08d8280cbf335b1e7752ff8242a98990bfd9a1f83a119aee",
+      "evidence": "primary",
+      "observation": "Jove addresses Juno as his wife."
+    },
+    {
+      "id": "staff",
+      "edition": "iliad",
+      "book": 2,
+      "lines": [
+        737,
+        744
+      ],
+      "sha256": "0448742552f4abe884296832cfa0548b15b323aa10a751f13afe796630f90634",
+      "evidence": "primary",
+      "observation": "Jove is son of Saturn. The path of the staff through Mercury, Pelops, Atreus and Thyestes terminates at Agamemnon. Custody is not proof of paternity."
+    },
+    {
+      "id": "laertes",
+      "edition": "iliad",
+      "book": 2,
+      "lines": [
+        791,
+        798
+      ],
+      "sha256": "256aaf2fdde10929965288b19f82c0c423dcb70554ac848665c6613608ea8868",
+      "evidence": "primary",
+      "observation": "Minerva addresses Ulysses as the son of Laertes."
+    },
+    {
+      "id": "two",
+      "edition": "iliad",
+      "book": 2,
+      "lines": [
+        1108,
+        1112
+      ],
+      "sha256": "22b7dca25d38d284c01a840aba8172233a23114f3baeaa9c2a1fa54d55de4703",
+      "evidence": "primary",
+      "observation": "The Locrian commander and the son of Telamon are explicitly contrasted."
+    },
+    {
+      "id": "duel",
+      "edition": "iliad",
+      "book": 3,
+      "lines": [
+        1703,
+        1705
+      ],
+      "sha256": "2ce80cb6da76447a9584b07c146584434a9973cfaf1d17bdaed352811945336e",
+      "evidence": "primary",
+      "observation": "Helen is at stake in the terms for Menelaus and Alexandrus."
+    },
+    {
+      "id": "minerva",
+      "edition": "iliad",
+      "book": 5,
+      "lines": [
+        2358,
+        2360
+      ],
+      "sha256": "d8024765390b77544119680be2c0979adba112a53dca64e87d480ecb996cff7c",
+      "evidence": "primary",
+      "observation": "Pallas Minerva assists Diomed."
+    },
+    {
+      "id": "child",
+      "edition": "iliad",
+      "book": 6,
+      "lines": [
+        3521,
+        3530
+      ],
+      "sha256": "6c57897f723322aa2b1b9c7e0ff2a4e4cf2b8bd330b22494d5f242c26e62c5f0",
+      "evidence": "primary",
+      "observation": "Andromache meets Hector. Their child has distinct household and public names."
+    },
+    {
+      "id": "scouts",
+      "edition": "iliad",
+      "book": 10,
+      "lines": [
+        5688,
+        5691
+      ],
+      "sha256": "ec2765b351e3f4e8fd642f0c9231ed0b34762027f3b1c2a0c775c3175419c533",
+      "evidence": "primary",
+      "observation": "The listener hopes to hear Ulysses and Diomed returning together."
+    },
+    {
+      "id": "parents",
+      "edition": "iliad",
+      "book": 20,
+      "lines": [
+        11631,
+        11636
+      ],
+      "sha256": "f3a891b825351d566078ae6c94a4b5954811064325043fc9efa47d29842a9204",
+      "evidence": "primary",
+      "observation": "The speaker opposes Peleus and Thetis to his own parents Anchises and Venus."
+    },
+    {
+      "id": "recital",
+      "edition": "iliad",
+      "book": 20,
+      "lines": [
+        11639,
+        11658
+      ],
+      "sha256": "0d404b78183acb54481294f0ca842cbdb6ed151a6bf914ea249aeda8e7cf4c2e",
+      "evidence": "primary",
+      "observation": "Aeneas traces Dardanus through Tros. The line divides through Ilus and Assaracus, reaching Hector and the speaker."
+    },
+    {
+      "id": "rescue",
+      "edition": "iliad",
+      "book": 20,
+      "lines": [
+        11726,
+        11731
+      ],
+      "sha256": "cb55f21dd9eb9baf0e3d9dcea5a22564470d6751b3de0bec1eecae80724252af",
+      "evidence": "primary",
+      "observation": "Neptune carries Aeneas out of Achilles’ reach."
+    },
+    {
+      "id": "od-council",
+      "edition": "odyssey",
+      "book": 1,
+      "lines": [
+        413,
+        419
+      ],
+      "sha256": "1ab453d338f7bf043111c19800e0cf3c3e48d83119ecf1033e91c5afc5a643ae",
+      "evidence": "primary",
+      "observation": "The council mentions Mercury. Minerva addresses her father as son of Saturn."
+    },
+    {
+      "id": "od-cyclops",
+      "edition": "odyssey",
+      "book": 1,
+      "lines": [
+        438,
+        441
+      ],
+      "sha256": "837cde04dc42123af8e85621fa58e2f333dda03a5b89e680d542fc5e2aed1cde",
+      "evidence": "primary",
+      "observation": "Neptune’s grievance is tied to his son Polyphemus and Ulysses."
+    },
+    {
+      "id": "od-minerva",
+      "edition": "odyssey",
+      "book": 2,
+      "lines": [
+        994,
+        995
+      ],
+      "sha256": "9935ffbc66f70145d13612419b4167954852789e6798436c1f269339f0cea748",
+      "evidence": "primary",
+      "observation": "Minerva is named as Jove’s daughter."
+    },
+    {
+      "id": "brothers",
+      "edition": "odyssey",
+      "book": 3,
+      "lines": [
+        1236,
+        1244
+      ],
+      "sha256": "5b18bf98369347ab7439386da7080080295784f0b3c2a3a0147509ed7d3facff",
+      "evidence": "primary",
+      "observation": "Nestor names Menelaus and Agamemnon as the disagreeing sons of Atreus."
+    },
+    {
+      "id": "od-apollo",
+      "edition": "odyssey",
+      "book": 3,
+      "lines": [
+        1357,
+        1361
+      ],
+      "sha256": "a37f9914687b296fbe2580ccca38dfd3e926d379eec46be8a5597ec1c1aeb168",
+      "evidence": "primary",
+      "observation": "The death of Phrontis is attributed to Apollo."
+    },
+    {
+      "id": "wreck",
+      "edition": "odyssey",
+      "book": 4,
+      "lines": [
+        1962,
+        1970
+      ],
+      "sha256": "61244f39f3d7322b493eb982125a0691d184dd2c4e03d0aea190777590143f9b",
+      "evidence": "primary",
+      "observation": "Proteus tells of the loss of Ajax at sea. This passage does not give his father."
+    },
+    {
+      "id": "sparta",
+      "edition": "odyssey",
+      "book": 4,
+      "lines": [
+        2019,
+        2022
+      ],
+      "sha256": "d4724b0fde1478a630457d3d44386a7068f379af35130977cbdcd98a2ee4e791",
+      "evidence": "primary",
+      "observation": "Menelaus’s exceptional destiny is explained by marriage to Helen."
+    },
+    {
+      "id": "od-horse",
+      "edition": "odyssey",
+      "book": 8,
+      "lines": [
+        3708,
+        3718
+      ],
+      "sha256": "6d305ee7d8942b5479ac430d2a80480869b36c2ff03f2d973f210cd164890cc4",
+      "evidence": "primary",
+      "observation": "Demodocus sings of the concealed company with Ulysses."
+    },
+    {
+      "id": "self",
+      "edition": "odyssey",
+      "book": 9,
+      "lines": [
+        3814,
+        3816
+      ],
+      "sha256": "fbcb89752a3f7d80b74416990f9988afd0a95596d30bfb61e64bae2a05cb15d0",
+      "evidence": "primary",
+      "observation": "The guest identifies himself by name and patronymic."
+    },
+    {
+      "id": "shades",
+      "edition": "odyssey",
+      "book": 11,
+      "lines": [
+        5173,
+        5178
+      ],
+      "sha256": "78226a661e172b922d56dd853a904268b043f6ea50c71a6b393e88efd0d51423",
+      "evidence": "primary",
+      "observation": "Achilles approaches with Patroclus, Antilochus and Ajax."
+    },
+    {
+      "id": "silence",
+      "edition": "odyssey",
+      "book": 11,
+      "lines": [
+        5231,
+        5234
+      ],
+      "sha256": "d2f1e87568be51417388d2820b25ce36fdf85d322e581528cdf220a940881b53",
+      "evidence": "primary",
+      "observation": "The shade refusing conversation is distinguished by his father Telamon."
+    },
+    {
+      "id": "od-juno",
+      "edition": "odyssey",
+      "book": 15,
+      "lines": [
+        6643,
+        6645
+      ],
+      "sha256": "9f0a9225ed61e7e458e00e2a715b785bce51af2b58f30b05c34ef1678f08ff4d",
+      "evidence": "primary",
+      "observation": "Menelaus names Juno as Jove’s wife."
+    },
+    {
+      "id": "ae-juno",
+      "edition": "aeneid",
+      "book": 1,
+      "lines": [
+        154,
+        168
+      ],
+      "sha256": "d7477346f7bf10995d1adef5ff76d2b8960c7cc51717fe26a50adb5e126b6f73",
+      "evidence": "primary",
+      "observation": "Juno invokes Pallas and describes herself as sister and wife of Jove. Dryden leaves the offender unnamed here."
+    },
+    {
+      "id": "future",
+      "edition": "aeneid",
+      "book": 1,
+      "lines": [
+        472,
+        478
+      ],
+      "sha256": "12b6293c07da1e41d37cee68c1214972432aab7c50fe99e8a8ed7555d86eeb3f",
+      "evidence": "primary",
+      "observation": "The reign of Ascanius under the name Iulus is prospective."
+    },
+    {
+      "id": "painting",
+      "edition": "aeneid",
+      "book": 1,
+      "lines": [
+        792,
+        795
+      ],
+      "sha256": "c9ed04234200482d355a6ee81f126e3990f4c7ca120f3453aebe3c34898744c6",
+      "evidence": "primary",
+      "observation": "The picture evokes Achilles, Hector and Priam."
+    },
+    {
+      "id": "recognition",
+      "edition": "aeneid",
+      "book": 1,
+      "lines": [
+        998,
+        999
+      ],
+      "sha256": "db95225a07343cb33a355521cd4b1d696e0aa3a140a383f2a324417578e38dda",
+      "evidence": "primary",
+      "observation": "Dido asks if the visitor is the child of Venus and Anchises."
+    },
+    {
+      "id": "borrowed",
+      "edition": "aeneid",
+      "book": 1,
+      "lines": [
+        1091,
+        1096
+      ],
+      "sha256": "7bd3dda1a1266267f85ab9c2e97fd3a7088349723cf249f309a56d00218961cb",
+      "evidence": "primary",
+      "observation": "The God of Love takes the shape of Iulus. Ascanius is still separately present."
+    },
+    {
+      "id": "ae-horse",
+      "edition": "aeneid",
+      "book": 2,
+      "lines": [
+        1562,
+        1566
+      ],
+      "sha256": "3b6bd45291141313e3b99a7e8c923efa81604654d1213f9795fbfcbc7c742a06",
+      "evidence": "primary",
+      "observation": "Ulysses emerges in Aeneas’s account of the horse."
+    },
+    {
+      "id": "homeland",
+      "edition": "aeneid",
+      "book": 3,
+      "lines": [
+        2587,
+        2593
+      ],
+      "sha256": "3affeb3bd21824a2ef4f32658ccc225500dd0f3ef740c3a59b729e95769047d2",
+      "evidence": "primary",
+      "observation": "The household gods locate Dardanus’s birth in Italy."
+    },
+    {
+      "id": "andromache",
+      "edition": "aeneid",
+      "book": 3,
+      "lines": [
+        2750,
+        2759
+      ],
+      "sha256": "32ebfceedfc3ea056ae5cf42b38c1068351c3049f5ba941c6b64820087299d6f",
+      "evidence": "primary",
+      "observation": "Helenus, Priam’s son, and Andromache are reported together before the former husband’s rites."
+    },
+    {
+      "id": "boy",
+      "edition": "aeneid",
+      "book": 3,
+      "lines": [
+        3004,
+        3016
+      ],
+      "sha256": "1483c32750037385c3e1326c8e09281a6c3b523d9ec5f5c70fc06e626116a3fc",
+      "evidence": "primary",
+      "observation": "Hector’s wife gives a gift to Aeneas’s son, remembering the lost Astyanax through resemblance."
+    },
+    {
+      "id": "companion",
+      "edition": "aeneid",
+      "book": 3,
+      "lines": [
+        3190,
+        3195
+      ],
+      "sha256": "765779529e72ce33825680df5b37da4c89ea03677b176974f4f8fa051c40ca93",
+      "evidence": "primary",
+      "observation": "Achaemenides tells the Trojans he left Ithaca with Ulysses and was left in the cave."
+    },
+    {
+      "id": "hermes",
+      "edition": "aeneid",
+      "book": 4,
+      "lines": [
+        3719,
+        3727
+      ],
+      "sha256": "5ce9231fe8a3182d9b7679404d176b66715d0f2b66a7120a0afe66b3f1ff58dc",
+      "evidence": "primary",
+      "observation": "Hermes departs on the divine errand."
+    },
+    {
+      "id": "saturn",
+      "edition": "aeneid",
+      "book": 7,
+      "lines": [
+        7209,
+        7218
+      ],
+      "sha256": "91ea70153ff49fe8c350f25c7817100af9488fe37aef2286412106e0f3c46f4b",
+      "evidence": "primary",
+      "observation": "Latinus invokes Saturn’s hospitality and a received tradition of Dardanus’s migration."
+    },
+    {
+      "id": "mortal",
+      "edition": "aeneid",
+      "book": 8,
+      "lines": [
+        8775,
+        8782
+      ],
+      "sha256": "6a5772fad9d92577d14f7f7dc2f10d0e39972b8149bc0ee5edcf141e201b1a6e",
+      "evidence": "primary",
+      "observation": "Evander’s Pallas has a Sabine mother. This is a mortal son."
+    }
+  ],
+  "access": "Complete PG cache files. Raw byte SHA-256. Physical lines including headers count from 1 inclusive. Passage hashes join decoded lines with LF and no terminal break. No independent Greek or Latin collation here.",
+  "integration": {
+    "root": "https://spincyc.github.io/mythograph/",
+    "files": [
+      {
+        "sheet": "aeneid-genealogy",
+        "url": "https://github.com/spincyc/mythograph/blob/4e6c52f664ba45a07d3506acce02d7728c08751f/data/aeneid-genealogy/geography.json"
+      },
+      {
+        "sheet": "aeneid-timeline",
+        "url": "https://github.com/spincyc/mythograph/blob/4e6c52f664ba45a07d3506acce02d7728c08751f/data/aeneid-timeline/geography.json"
+      },
+      {
+        "sheet": "iliad-genealogy",
+        "url": "https://github.com/spincyc/mythograph/blob/4e6c52f664ba45a07d3506acce02d7728c08751f/data/iliad-genealogy/geography.json"
+      },
+      {
+        "sheet": "iliad-timeline",
+        "url": "https://github.com/spincyc/mythograph/blob/4e6c52f664ba45a07d3506acce02d7728c08751f/data/iliad-timeline/geography.json"
+      },
+      {
+        "sheet": "odyssey-genealogy",
+        "url": "https://github.com/spincyc/mythograph/blob/4e6c52f664ba45a07d3506acce02d7728c08751f/data/odyssey-genealogy/geography.json"
+      },
+      {
+        "sheet": "odyssey-timeline",
+        "url": "https://github.com/spincyc/mythograph/blob/4e6c52f664ba45a07d3506acce02d7728c08751f/data/odyssey-timeline/geography.json"
+      }
+    ],
+    "hashHandler": "https://github.com/spincyc/mythograph/blob/4e6c52f664ba45a07d3506acce02d7728c08751f/atlas/reader/main.js#L329-L372",
+    "focus": "https://github.com/spincyc/mythograph/blob/4e6c52f664ba45a07d3506acce02d7728c08751f/atlas/reader/journeys-ui.js#L931-L982",
+    "contract": [
+      "Index (sheet, local node id) to one scoped ID. Resolve only curated keys, never an unqualified name.",
+      "Prefer a destination card. Offer a separately labelled scene when only a timeline episode is available. No synthetic genealogy URLs.",
+      "Carry local edge IDs, evidence and status under their original sheet. Do not union parent sets across works. Keep source and return hash on a history stack.",
+      "Retain the card coordinates in native sheet units. Let focusDiagramEntry resolve the rendered view. A null association is a missing card, never an absence claim."
+    ],
+    "sameSheet": {
+      "steps": [
+        "#aeneid-genealogy?node=aeneas",
+        "#iliad-genealogy?node=hector",
+        "#iliad-genealogy?node=priam"
+      ],
+      "observed": "hector",
+      "expected": "priam",
+      "remedy": "When handling a hash in the already open chart dispatch the node branch used on a sheet change. Within the existing app use focusDiagramEntry({diagNode:id}) for local transitions. A fresh load also works."
+    }
+  },
+  "destinations": [
+    {
+      "work": "iliad",
+      "person": "epic-nereus",
+      "sheet": "iliad-genealogy",
+      "id": "nereus",
+      "kind": "node",
+      "label": "Nereus",
+      "at": [
+        122,
+        122
+      ],
+      "locator": "Books I.538, XVIII.52",
+      "pointer": "/nodes/0",
+      "hash": "#iliad-genealogy?node=nereus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-poseidon",
+      "sheet": "iliad-genealogy",
+      "id": "poseidon",
+      "kind": "node",
+      "label": "Poseidon",
+      "at": [
+        308,
+        122
+      ],
+      "locator": "Books XIII.10, XX.290",
+      "pointer": "/nodes/1",
+      "hash": "#iliad-genealogy?node=poseidon"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-hera",
+      "sheet": "iliad-genealogy",
+      "id": "hera",
+      "kind": "node",
+      "label": "Hera",
+      "at": [
+        512,
+        122
+      ],
+      "locator": "Books I.551, XIV.153",
+      "pointer": "/nodes/2",
+      "hash": "#iliad-genealogy?node=hera"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-zeus",
+      "sheet": "iliad-genealogy",
+      "id": "zeus",
+      "kind": "node",
+      "label": "Zeus",
+      "at": [
+        712,
+        122
+      ],
+      "locator": "Books I.528, VI.198, XX.215",
+      "pointer": "/nodes/3",
+      "hash": "#iliad-genealogy?node=zeus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-leto",
+      "sheet": "iliad-genealogy",
+      "id": "leto",
+      "kind": "node",
+      "label": "Leto",
+      "at": [
+        972,
+        122
+      ],
+      "locator": "Books I.9, XX.40",
+      "pointer": "/nodes/4",
+      "hash": "#iliad-genealogy?node=leto"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-dione",
+      "sheet": "iliad-genealogy",
+      "id": "dione",
+      "kind": "node",
+      "label": "Dione",
+      "at": [
+        1188,
+        122
+      ],
+      "locator": "Book V.370–381",
+      "pointer": "/nodes/5",
+      "hash": "#iliad-genealogy?node=dione"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-thetis",
+      "sheet": "iliad-genealogy",
+      "id": "thetis",
+      "kind": "node",
+      "label": "Thetis",
+      "at": [
+        122,
+        214
+      ],
+      "locator": "Books I.357, XVIII.35, XXIV.89",
+      "pointer": "/nodes/6",
+      "hash": "#iliad-genealogy?node=thetis"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-athena",
+      "sheet": "iliad-genealogy",
+      "id": "athena",
+      "kind": "node",
+      "label": "Athena",
+      "at": [
+        372,
+        214
+      ],
+      "locator": "Books I.194, V.1, XXII.226",
+      "pointer": "/nodes/7",
+      "hash": "#iliad-genealogy?node=athena"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-hephaestus",
+      "sheet": "iliad-genealogy",
+      "id": "hephaestus",
+      "kind": "node",
+      "label": "Hephaestus",
+      "at": [
+        588,
+        214
+      ],
+      "locator": "Books I.571, XVIII.369, XXI.330",
+      "pointer": "/nodes/8",
+      "hash": "#iliad-genealogy?node=hephaestus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-apollo",
+      "sheet": "iliad-genealogy",
+      "id": "apollo",
+      "kind": "node",
+      "label": "Apollo",
+      "at": [
+        972,
+        214
+      ],
+      "locator": "Books I.9, XVI.788, XXIV.31",
+      "pointer": "/nodes/9",
+      "hash": "#iliad-genealogy?node=apollo"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-aphrodite",
+      "sheet": "iliad-genealogy",
+      "id": "aphrodite",
+      "kind": "node",
+      "label": "Aphrodite",
+      "at": [
+        1188,
+        214
+      ],
+      "locator": "Books II.820, III.380, V.370",
+      "pointer": "/nodes/10",
+      "hash": "#iliad-genealogy?node=aphrodite"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-aeacus",
+      "sheet": "iliad-genealogy",
+      "id": "aeacus",
+      "kind": "node",
+      "label": "Aeacus",
+      "at": [
+        104,
+        352
+      ],
+      "locator": "Book XXI.189",
+      "pointer": "/nodes/11",
+      "hash": "#iliad-genealogy?node=aeacus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-peleus",
+      "sheet": "iliad-genealogy",
+      "id": "peleus",
+      "kind": "node",
+      "label": "Peleus",
+      "at": [
+        104,
+        468
+      ],
+      "locator": "Books I.1, XXIII.89, XXIV.486",
+      "pointer": "/nodes/12",
+      "hash": "#iliad-genealogy?node=peleus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-achilles",
+      "sheet": "iliad-genealogy",
+      "id": "achilles",
+      "kind": "node",
+      "label": "Achilles",
+      "at": [
+        104,
+        586
+      ],
+      "locator": "Books I.1, XVIII–XXIV",
+      "pointer": "/nodes/13",
+      "hash": "#iliad-genealogy?node=achilles"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-menoetius",
+      "sheet": "iliad-genealogy",
+      "id": "menoetius",
+      "kind": "node",
+      "label": "Menoetius",
+      "at": [
+        104,
+        718
+      ],
+      "locator": "Books XI.765, XXIII.85",
+      "pointer": "/nodes/14",
+      "hash": "#iliad-genealogy?node=menoetius"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-patroclus",
+      "sheet": "iliad-genealogy",
+      "id": "patroclus",
+      "kind": "node",
+      "label": "Patroclus",
+      "at": [
+        104,
+        846
+      ],
+      "locator": "Books XVI.1–867, XXIII.65",
+      "pointer": "/nodes/15",
+      "hash": "#iliad-genealogy?node=patroclus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-pelops",
+      "sheet": "iliad-genealogy",
+      "id": "pelops",
+      "kind": "node",
+      "label": "Pelops",
+      "at": [
+        250,
+        352
+      ],
+      "locator": "Book II.104–105",
+      "pointer": "/nodes/16",
+      "hash": "#iliad-genealogy?node=pelops"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-atreus",
+      "sheet": "iliad-genealogy",
+      "id": "atreus",
+      "kind": "node",
+      "label": "Atreus",
+      "at": [
+        250,
+        468
+      ],
+      "locator": "Books I.16, II.105",
+      "pointer": "/nodes/17",
+      "hash": "#iliad-genealogy?node=atreus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-agamemnon",
+      "sheet": "iliad-genealogy",
+      "id": "agamemnon",
+      "kind": "node",
+      "label": "Agamemnon",
+      "at": [
+        250,
+        586
+      ],
+      "locator": "Books I.7, IX.115, XIX.78",
+      "pointer": "/nodes/18",
+      "hash": "#iliad-genealogy?node=agamemnon"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-tydeus",
+      "sheet": "iliad-genealogy",
+      "id": "tydeus",
+      "kind": "node",
+      "label": "Tydeus",
+      "at": [
+        250,
+        718
+      ],
+      "locator": "Books IV.372, VI.222",
+      "pointer": "/nodes/19",
+      "hash": "#iliad-genealogy?node=tydeus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-diomedes",
+      "sheet": "iliad-genealogy",
+      "id": "diomedes",
+      "kind": "node",
+      "label": "Diomedes",
+      "at": [
+        250,
+        846
+      ],
+      "locator": "Books V.1, VI.119–236",
+      "pointer": "/nodes/20",
+      "hash": "#iliad-genealogy?node=diomedes"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-telamon",
+      "sheet": "iliad-genealogy",
+      "id": "telamon",
+      "kind": "node",
+      "label": "Telamon",
+      "at": [
+        396,
+        352
+      ],
+      "locator": "Book II.557",
+      "pointer": "/nodes/21",
+      "hash": "#iliad-genealogy?node=telamon"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-ajax-telamon",
+      "sheet": "iliad-genealogy",
+      "id": "ajax-telamon",
+      "kind": "node",
+      "label": "Ajax son of Telamon",
+      "at": [
+        396,
+        468
+      ],
+      "locator": "Books II.557, VII.182, XV.674",
+      "pointer": "/nodes/22",
+      "hash": "#iliad-genealogy?node=ajax-telamon"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-menelaus",
+      "sheet": "iliad-genealogy",
+      "id": "menelaus",
+      "kind": "node",
+      "label": "Menelaus",
+      "at": [
+        396,
+        586
+      ],
+      "locator": "Books III.21, XVII.1",
+      "pointer": "/nodes/23",
+      "hash": "#iliad-genealogy?node=menelaus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-oileus",
+      "sheet": "iliad-genealogy",
+      "id": "oileus",
+      "kind": "node",
+      "label": "Oileus",
+      "at": [
+        396,
+        718
+      ],
+      "locator": "Book II.527",
+      "pointer": "/nodes/24",
+      "hash": "#iliad-genealogy?node=oileus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-ajax-oileus",
+      "sheet": "iliad-genealogy",
+      "id": "ajax-oileus",
+      "kind": "node",
+      "label": "Ajax son of Oileus",
+      "at": [
+        396,
+        846
+      ],
+      "locator": "Books II.527, XIII.66",
+      "pointer": "/nodes/25",
+      "hash": "#iliad-genealogy?node=ajax-oileus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-dardanus",
+      "sheet": "iliad-genealogy",
+      "id": "dardanus",
+      "kind": "node",
+      "label": "Dardanus",
+      "at": [
+        752,
+        338
+      ],
+      "locator": "Book XX.215–218",
+      "pointer": "/nodes/26",
+      "hash": "#iliad-genealogy?node=dardanus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-erichthonius",
+      "sheet": "iliad-genealogy",
+      "id": "erichthonius",
+      "kind": "node",
+      "label": "Erichthonius",
+      "at": [
+        752,
+        412
+      ],
+      "locator": "Book XX.219–229",
+      "pointer": "/nodes/27",
+      "hash": "#iliad-genealogy?node=erichthonius"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-tros",
+      "sheet": "iliad-genealogy",
+      "id": "tros",
+      "kind": "node",
+      "label": "Tros",
+      "at": [
+        752,
+        486
+      ],
+      "locator": "Book XX.230–232",
+      "pointer": "/nodes/28",
+      "hash": "#iliad-genealogy?node=tros"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-ilus",
+      "sheet": "iliad-genealogy",
+      "id": "ilus",
+      "kind": "node",
+      "label": "Ilus",
+      "at": [
+        584,
+        560
+      ],
+      "locator": "Books XX.232, XXIV.349",
+      "pointer": "/nodes/29",
+      "hash": "#iliad-genealogy?node=ilus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-ganymede",
+      "sheet": "iliad-genealogy",
+      "id": "ganymede",
+      "kind": "node",
+      "label": "Ganymede",
+      "at": [
+        752,
+        560
+      ],
+      "locator": "Book XX.232–235",
+      "pointer": "/nodes/30",
+      "hash": "#iliad-genealogy?node=ganymede"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-assaracus",
+      "sheet": "iliad-genealogy",
+      "id": "assaracus",
+      "kind": "node",
+      "label": "Assaracus",
+      "at": [
+        928,
+        560
+      ],
+      "locator": "Book XX.232, 239",
+      "pointer": "/nodes/31",
+      "hash": "#iliad-genealogy?node=assaracus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-laomedon",
+      "sheet": "iliad-genealogy",
+      "id": "laomedon",
+      "kind": "node",
+      "label": "Laomedon",
+      "at": [
+        584,
+        636
+      ],
+      "locator": "Books XX.236–238, XXI.443",
+      "pointer": "/nodes/32",
+      "hash": "#iliad-genealogy?node=laomedon"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-capys",
+      "sheet": "iliad-genealogy",
+      "id": "capys",
+      "kind": "node",
+      "label": "Capys",
+      "at": [
+        928,
+        636
+      ],
+      "locator": "Book XX.239",
+      "pointer": "/nodes/33",
+      "hash": "#iliad-genealogy?node=capys"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-priam",
+      "sheet": "iliad-genealogy",
+      "id": "priam",
+      "kind": "node",
+      "label": "Priam",
+      "at": [
+        584,
+        712
+      ],
+      "locator": "Books III.146, XX.237, XXIV.477",
+      "pointer": "/nodes/34",
+      "hash": "#iliad-genealogy?node=priam"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-hecuba",
+      "sheet": "iliad-genealogy",
+      "id": "hecuba",
+      "kind": "node",
+      "label": "Hecuba",
+      "at": [
+        752,
+        712
+      ],
+      "locator": "Books VI.251, XXII.79, XXIV.747",
+      "pointer": "/nodes/35",
+      "hash": "#iliad-genealogy?node=hecuba"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-anchises",
+      "sheet": "iliad-genealogy",
+      "id": "anchises",
+      "kind": "node",
+      "label": "Anchises",
+      "at": [
+        928,
+        712
+      ],
+      "locator": "Books II.819, XX.239",
+      "pointer": "/nodes/36",
+      "hash": "#iliad-genealogy?node=anchises"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-hector",
+      "sheet": "iliad-genealogy",
+      "id": "hector",
+      "kind": "node",
+      "label": "Hector",
+      "at": [
+        554,
+        792
+      ],
+      "locator": "Books VI.390, XXII.366, XXIV.804",
+      "pointer": "/nodes/37",
+      "hash": "#iliad-genealogy?node=hector"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-andromache",
+      "sheet": "iliad-genealogy",
+      "id": "andromache",
+      "kind": "node",
+      "label": "Andromache",
+      "at": [
+        690,
+        792
+      ],
+      "locator": "Books VI.394, XXIV.723",
+      "pointer": "/nodes/38",
+      "hash": "#iliad-genealogy?node=andromache"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-paris",
+      "sheet": "iliad-genealogy",
+      "id": "paris",
+      "kind": "node",
+      "label": "Paris",
+      "at": [
+        818,
+        792
+      ],
+      "locator": "Books III.16, VI.313, VII.2",
+      "pointer": "/nodes/39",
+      "hash": "#iliad-genealogy?node=paris"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-aeneas",
+      "sheet": "iliad-genealogy",
+      "id": "aeneas",
+      "kind": "node",
+      "label": "Aeneas",
+      "at": [
+        944,
+        792
+      ],
+      "locator": "Books II.820, XX.200–340",
+      "pointer": "/nodes/40",
+      "hash": "#iliad-genealogy?node=aeneas"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-astyanax",
+      "sheet": "iliad-genealogy",
+      "id": "astyanax",
+      "kind": "node",
+      "label": "Astyanax",
+      "at": [
+        622,
+        872
+      ],
+      "locator": "Books VI.402–403, XXII.500",
+      "pointer": "/nodes/41",
+      "hash": "#iliad-genealogy?node=astyanax"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-helen",
+      "sheet": "iliad-genealogy",
+      "id": "helen",
+      "kind": "node",
+      "label": "Helen",
+      "at": [
+        818,
+        872
+      ],
+      "locator": "Books III.121–244, XXIV.761–775",
+      "pointer": "/nodes/42",
+      "hash": "#iliad-genealogy?node=helen"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-sisyphus",
+      "sheet": "iliad-genealogy",
+      "id": "sisyphus",
+      "kind": "node",
+      "label": "Sisyphus",
+      "at": [
+        1124,
+        352
+      ],
+      "locator": "Book VI.153",
+      "pointer": "/nodes/43",
+      "hash": "#iliad-genealogy?node=sisyphus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-glaucus-sisyphus",
+      "sheet": "iliad-genealogy",
+      "id": "glaucus-sisyphus",
+      "kind": "node",
+      "label": "Glaucus son of Sisyphus",
+      "at": [
+        1124,
+        456
+      ],
+      "locator": "Book VI.154–155",
+      "pointer": "/nodes/44",
+      "hash": "#iliad-genealogy?node=glaucus-sisyphus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-bellerophon",
+      "sheet": "iliad-genealogy",
+      "id": "bellerophon",
+      "kind": "node",
+      "label": "Bellerophon",
+      "at": [
+        1124,
+        560
+      ],
+      "locator": "Book VI.155–205",
+      "pointer": "/nodes/45",
+      "hash": "#iliad-genealogy?node=bellerophon"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-hippolochus",
+      "sheet": "iliad-genealogy",
+      "id": "hippolochus",
+      "kind": "node",
+      "label": "Hippolochus",
+      "at": [
+        1124,
+        672
+      ],
+      "locator": "Book VI.197, 206",
+      "pointer": "/nodes/46",
+      "hash": "#iliad-genealogy?node=hippolochus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-glaucus-hippolochus",
+      "sheet": "iliad-genealogy",
+      "id": "glaucus-hippolochus",
+      "kind": "node",
+      "label": "Glaucus son of Hippolochus",
+      "at": [
+        1124,
+        796
+      ],
+      "locator": "Book VI.119–236",
+      "pointer": "/nodes/47",
+      "hash": "#iliad-genealogy?node=glaucus-hippolochus"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-chryses",
+      "sheet": "iliad-genealogy",
+      "id": "chryses",
+      "kind": "node",
+      "label": "Chryses",
+      "at": [
+        1292,
+        352
+      ],
+      "locator": "Book I.11–42, 441",
+      "pointer": "/nodes/48",
+      "hash": "#iliad-genealogy?node=chryses"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-chryseis",
+      "sheet": "iliad-genealogy",
+      "id": "chryseis",
+      "kind": "node",
+      "label": "Chryseis",
+      "at": [
+        1292,
+        456
+      ],
+      "locator": "Book I.111, 430–446",
+      "pointer": "/nodes/49",
+      "hash": "#iliad-genealogy?node=chryseis"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-laodameia",
+      "sheet": "iliad-genealogy",
+      "id": "laodameia",
+      "kind": "node",
+      "label": "Laodameia",
+      "at": [
+        1292,
+        672
+      ],
+      "locator": "Book VI.197–199",
+      "pointer": "/nodes/50",
+      "hash": "#iliad-genealogy?node=laodameia"
+    },
+    {
+      "work": "iliad",
+      "person": "epic-sarpedon",
+      "sheet": "iliad-genealogy",
+      "id": "sarpedon",
+      "kind": "node",
+      "label": "Sarpedon",
+      "at": [
+        1292,
+        796
+      ],
+      "locator": "Books VI.199, XII.309, XVI.431",
+      "pointer": "/nodes/51",
+      "hash": "#iliad-genealogy?node=sarpedon"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-cronus",
+      "sheet": "odyssey-genealogy",
+      "id": "cronus",
+      "kind": "node",
+      "label": "Cronus",
+      "at": [
+        444.9,
+        120
+      ],
+      "locator": "Theogony 133–138, 453–491",
+      "pointer": "/nodes/0",
+      "hash": "#odyssey-genealogy?node=cronus"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-rhea",
+      "sheet": "odyssey-genealogy",
+      "id": "rhea",
+      "kind": "node",
+      "label": "Rhea",
+      "at": [
+        566.1,
+        120
+      ],
+      "locator": "Theogony 453–491",
+      "pointer": "/nodes/1",
+      "hash": "#odyssey-genealogy?node=rhea"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-hyperion",
+      "sheet": "odyssey-genealogy",
+      "id": "hyperion",
+      "kind": "node",
+      "label": "Hyperion",
+      "at": [
+        837.9,
+        120
+      ],
+      "locator": "Theogony 371–374 and Odyssey I",
+      "pointer": "/nodes/2",
+      "hash": "#odyssey-genealogy?node=hyperion"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-atlas",
+      "sheet": "odyssey-genealogy",
+      "id": "atlas",
+      "kind": "node",
+      "label": "Atlas",
+      "at": [
+        704,
+        120
+      ],
+      "locator": "Odyssey I · Athena’s appeal",
+      "pointer": "/nodes/3",
+      "hash": "#odyssey-genealogy?node=atlas"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-phorcys",
+      "sheet": "odyssey-genealogy",
+      "id": "phorcys",
+      "kind": "node",
+      "label": "Phorcys",
+      "at": [
+        959.2,
+        120
+      ],
+      "locator": "Odyssey I and XIII",
+      "pointer": "/nodes/4",
+      "hash": "#odyssey-genealogy?node=phorcys"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-eurymedon",
+      "sheet": "odyssey-genealogy",
+      "id": "eurymedon",
+      "kind": "node",
+      "label": "Eurymedon",
+      "at": [
+        1054.1,
+        355
+      ],
+      "locator": "Odyssey VII · Athena names Arete’s ancestors",
+      "pointer": "/nodes/5",
+      "hash": "#odyssey-genealogy?node=eurymedon"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-zeus",
+      "sheet": "odyssey-genealogy",
+      "id": "zeus",
+      "kind": "node",
+      "label": "Zeus",
+      "at": [
+        515.6,
+        187.5
+      ],
+      "locator": "Odyssey I, V and XXIV · The councils",
+      "pointer": "/nodes/6",
+      "hash": "#odyssey-genealogy?node=zeus"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-poseidon",
+      "sheet": "odyssey-genealogy",
+      "id": "poseidon",
+      "kind": "node",
+      "label": "Poseidon",
+      "at": [
+        403.6,
+        187.5
+      ],
+      "locator": "Odyssey I, VII, IX and XI",
+      "pointer": "/nodes/7",
+      "hash": "#odyssey-genealogy?node=poseidon"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-hades",
+      "sheet": "odyssey-genealogy",
+      "id": "hades",
+      "kind": "node",
+      "label": "Hades",
+      "at": [
+        747.5,
+        187.5
+      ],
+      "locator": "Odyssey X–XI · Instructions and descent",
+      "pointer": "/nodes/8",
+      "hash": "#odyssey-genealogy?node=hades"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-hera",
+      "sheet": "odyssey-genealogy",
+      "id": "hera",
+      "kind": "node",
+      "label": "Hera",
+      "at": [
+        622.7,
+        187.5
+      ],
+      "locator": "Theogony 453–491, 921–923 and Odyssey XII",
+      "pointer": "/nodes/9",
+      "hash": "#odyssey-genealogy?node=hera"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-helios",
+      "sheet": "odyssey-genealogy",
+      "id": "helios",
+      "kind": "node",
+      "label": "Helios",
+      "at": [
+        873.6,
+        187.5
+      ],
+      "locator": "Theogony 371–374, 956–962 and Odyssey I, X, XII",
+      "pointer": "/nodes/10",
+      "hash": "#odyssey-genealogy?node=helios"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-perse",
+      "sheet": "odyssey-genealogy",
+      "id": "perse",
+      "kind": "node",
+      "label": "Perse",
+      "at": [
+        989.3,
+        187.5
+      ],
+      "locator": "Odyssey X and Theogony 956–962",
+      "pointer": "/nodes/11",
+      "hash": "#odyssey-genealogy?node=perse"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-thoosa",
+      "sheet": "odyssey-genealogy",
+      "id": "thoosa",
+      "kind": "node",
+      "label": "Thoosa",
+      "at": [
+        1179.6,
+        355
+      ],
+      "locator": "Odyssey I · Zeus explains Poseidon’s anger",
+      "pointer": "/nodes/12",
+      "hash": "#odyssey-genealogy?node=thoosa"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-periboea",
+      "sheet": "odyssey-genealogy",
+      "id": "periboea",
+      "kind": "node",
+      "label": "Periboea",
+      "at": [
+        1026,
+        460.4
+      ],
+      "locator": "Odyssey VII · The royal house of Scheria",
+      "pointer": "/nodes/13",
+      "hash": "#odyssey-genealogy?node=periboea"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-tyro",
+      "sheet": "odyssey-genealogy",
+      "id": "tyro",
+      "kind": "node",
+      "label": "Tyro",
+      "at": [
+        1299,
+        355
+      ],
+      "locator": "Odyssey XI · The women among the dead",
+      "pointer": "/nodes/14",
+      "hash": "#odyssey-genealogy?node=tyro"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-pelops",
+      "sheet": "odyssey-genealogy",
+      "id": "pelops",
+      "kind": "node",
+      "label": "Pelops",
+      "at": [
+        664,
+        355
+      ],
+      "locator": "Iliad II · The sceptre and Epitome 2.10",
+      "pointer": "/nodes/15",
+      "hash": "#odyssey-genealogy?node=pelops"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-oebalus",
+      "sheet": "odyssey-genealogy",
+      "id": "oebalus",
+      "kind": "node",
+      "label": "Oebalus",
+      "at": [
+        776,
+        355
+      ],
+      "locator": "Library 1.9.5 and 3.10.3–4",
+      "pointer": "/nodes/16",
+      "hash": "#odyssey-genealogy?node=oebalus"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-athena",
+      "sheet": "odyssey-genealogy",
+      "id": "athena",
+      "kind": "node",
+      "label": "Athena",
+      "at": [
+        438.9,
+        255
+      ],
+      "locator": "Odyssey I–IV, VI–VIII, XIII, XXII and XXIV",
+      "pointer": "/nodes/17",
+      "hash": "#odyssey-genealogy?node=athena"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-hermes",
+      "sheet": "odyssey-genealogy",
+      "id": "hermes",
+      "kind": "node",
+      "label": "Hermes",
+      "at": [
+        572.7,
+        255
+      ],
+      "locator": "Odyssey V, X, XIX and XXIV · Library 1.9.16",
+      "pointer": "/nodes/18",
+      "hash": "#odyssey-genealogy?node=hermes"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-apollo",
+      "sheet": "odyssey-genealogy",
+      "id": "apollo",
+      "kind": "node",
+      "label": "Apollo",
+      "at": [
+        695.9,
+        255
+      ],
+      "locator": "Theogony 918–920 and Odyssey VII, XXI–XXII",
+      "pointer": "/nodes/19",
+      "hash": "#odyssey-genealogy?node=apollo"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-artemis",
+      "sheet": "odyssey-genealogy",
+      "id": "artemis",
+      "kind": "node",
+      "label": "Artemis",
+      "at": [
+        840.6,
+        255
+      ],
+      "locator": "Theogony 918–920 and Odyssey VI",
+      "pointer": "/nodes/20",
+      "hash": "#odyssey-genealogy?node=artemis"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-minos",
+      "sheet": "odyssey-genealogy",
+      "id": "minos",
+      "kind": "node",
+      "label": "Minos",
+      "at": [
+        978.6,
+        255
+      ],
+      "locator": "Odyssey XI, XIX and Library 3.1.1",
+      "pointer": "/nodes/21",
+      "hash": "#odyssey-genealogy?node=minos"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-arcesius",
+      "sheet": "odyssey-genealogy",
+      "id": "arcesius",
+      "kind": "node",
+      "label": "Arcesius",
+      "at": [
+        224.4,
+        355
+      ],
+      "locator": "Odyssey XVI and Ovid, Metamorphoses XIII · Ulysses’s speech",
+      "pointer": "/nodes/22",
+      "hash": "#odyssey-genealogy?node=arcesius"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-laertes",
+      "sheet": "odyssey-genealogy",
+      "id": "laertes",
+      "kind": "node",
+      "label": "Laertes",
+      "at": [
+        248.3,
+        486.8
+      ],
+      "locator": "Odyssey XVI and XXIV · The orchard",
+      "pointer": "/nodes/23",
+      "hash": "#odyssey-genealogy?node=laertes"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-autolycus",
+      "sheet": "odyssey-genealogy",
+      "id": "autolycus",
+      "kind": "node",
+      "label": "Autolycus",
+      "at": [
+        358.8,
+        355
+      ],
+      "locator": "Odyssey XIX · The scar and Library 1.9.16",
+      "pointer": "/nodes/24",
+      "hash": "#odyssey-genealogy?node=autolycus"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-anticlea",
+      "sheet": "odyssey-genealogy",
+      "id": "anticlea",
+      "kind": "node",
+      "label": "Anticlea",
+      "at": [
+        354.7,
+        486.8
+      ],
+      "locator": "Odyssey XI, XV and XIX",
+      "pointer": "/nodes/25",
+      "hash": "#odyssey-genealogy?node=anticlea"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-icarius",
+      "sheet": "odyssey-genealogy",
+      "id": "icarius",
+      "kind": "node",
+      "label": "Icarius",
+      "at": [
+        112.1,
+        355
+      ],
+      "locator": "Odyssey I, IV and Library 3.10.4–6",
+      "pointer": "/nodes/26",
+      "hash": "#odyssey-genealogy?node=icarius"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-tyndareus",
+      "sheet": "odyssey-genealogy",
+      "id": "tyndareus",
+      "kind": "node",
+      "label": "Tyndareus",
+      "at": [
+        786.6,
+        430.3
+      ],
+      "locator": "Odyssey XI, XXIV and Library 3.10.5–7",
+      "pointer": "/nodes/27",
+      "hash": "#odyssey-genealogy?node=tyndareus"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-leda",
+      "sheet": "odyssey-genealogy",
+      "id": "leda",
+      "kind": "node",
+      "label": "Leda",
+      "at": [
+        890.6,
+        430.3
+      ],
+      "locator": "Odyssey XI and Library 3.10.6–7",
+      "pointer": "/nodes/28",
+      "hash": "#odyssey-genealogy?node=leda"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-atreus",
+      "sheet": "odyssey-genealogy",
+      "id": "atreus",
+      "kind": "node",
+      "label": "Atreus",
+      "at": [
+        549.4,
+        430.3
+      ],
+      "locator": "Iliad II and Epitome 2.10–16",
+      "pointer": "/nodes/29",
+      "hash": "#odyssey-genealogy?node=atreus"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-thyestes",
+      "sheet": "odyssey-genealogy",
+      "id": "thyestes",
+      "kind": "node",
+      "label": "Thyestes",
+      "at": [
+        668,
+        430.3
+      ],
+      "locator": "Epitome 2.10–14 and Odyssey IV",
+      "pointer": "/nodes/30",
+      "hash": "#odyssey-genealogy?node=thyestes"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-nausithous",
+      "sheet": "odyssey-genealogy",
+      "id": "nausithous",
+      "kind": "node",
+      "label": "Nausithous",
+      "at": [
+        1231.9,
+        565.8
+      ],
+      "locator": "Odyssey VI–VII",
+      "pointer": "/nodes/31",
+      "hash": "#odyssey-genealogy?node=nausithous"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-rhexenor",
+      "sheet": "odyssey-genealogy",
+      "id": "rhexenor",
+      "kind": "node",
+      "label": "Rhexenor",
+      "at": [
+        1267.2,
+        671.2
+      ],
+      "locator": "Odyssey VII · Athena’s account",
+      "pointer": "/nodes/32",
+      "hash": "#odyssey-genealogy?node=rhexenor"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-neleus",
+      "sheet": "odyssey-genealogy",
+      "id": "neleus",
+      "kind": "node",
+      "label": "Neleus",
+      "at": [
+        1142.3,
+        460.4
+      ],
+      "locator": "Odyssey XI · Tyro and Chloris",
+      "pointer": "/nodes/33",
+      "hash": "#odyssey-genealogy?node=neleus"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-odysseus",
+      "sheet": "odyssey-genealogy",
+      "id": "odysseus",
+      "kind": "node",
+      "label": "Odysseus",
+      "at": [
+        249.7,
+        618.5
+      ],
+      "locator": "Odyssey IV, IX, XIII–XIV, XVI, XIX and XXIV",
+      "pointer": "/nodes/34",
+      "hash": "#odyssey-genealogy?node=odysseus"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-ctimene",
+      "sheet": "odyssey-genealogy",
+      "id": "ctimene",
+      "kind": "node",
+      "label": "Ctimene",
+      "at": [
+        191.9,
+        750.3
+      ],
+      "locator": "Odyssey XV.361–370 and scholia to X.441",
+      "pointer": "/nodes/35",
+      "hash": "#odyssey-genealogy?node=ctimene"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-eurylochus",
+      "sheet": "odyssey-genealogy",
+      "id": "eurylochus",
+      "kind": "node",
+      "label": "Eurylochus",
+      "at": [
+        313.3,
+        750.3
+      ],
+      "locator": "Odyssey X, XII and scholia to X.441",
+      "pointer": "/nodes/36",
+      "hash": "#odyssey-genealogy?node=eurylochus"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-penelope",
+      "sheet": "odyssey-genealogy",
+      "id": "penelope",
+      "kind": "node",
+      "label": "Penelope",
+      "at": [
+        119.7,
+        618.5
+      ],
+      "locator": "Odyssey I, II, XIX, XXI and XXIII",
+      "pointer": "/nodes/37",
+      "hash": "#odyssey-genealogy?node=penelope"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-iphthime",
+      "sheet": "odyssey-genealogy",
+      "id": "iphthime",
+      "kind": "node",
+      "label": "Iphthime",
+      "at": [
+        136.1,
+        486.8
+      ],
+      "locator": "Odyssey IV · Penelope’s dream",
+      "pointer": "/nodes/38",
+      "hash": "#odyssey-genealogy?node=iphthime"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-agamemnon",
+      "sheet": "odyssey-genealogy",
+      "id": "agamemnon",
+      "kind": "node",
+      "label": "Agamemnon",
+      "at": [
+        647.8,
+        656.1
+      ],
+      "locator": "Odyssey III, XI and XXIV",
+      "pointer": "/nodes/39",
+      "hash": "#odyssey-genealogy?node=agamemnon"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-menelaus",
+      "sheet": "odyssey-genealogy",
+      "id": "menelaus",
+      "kind": "node",
+      "label": "Menelaus",
+      "at": [
+        661.4,
+        505.6
+      ],
+      "locator": "Odyssey III–IV",
+      "pointer": "/nodes/40",
+      "hash": "#odyssey-genealogy?node=menelaus"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-helen",
+      "sheet": "odyssey-genealogy",
+      "id": "helen",
+      "kind": "node",
+      "label": "Helen of Sparta",
+      "at": [
+        783.4,
+        505.6
+      ],
+      "locator": "Odyssey IV, XV and Library 3.10.7",
+      "pointer": "/nodes/41",
+      "hash": "#odyssey-genealogy?node=helen"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-clytemnestra",
+      "sheet": "odyssey-genealogy",
+      "id": "clytemnestra",
+      "kind": "node",
+      "label": "Clytemnestra",
+      "at": [
+        772,
+        656.1
+      ],
+      "locator": "Odyssey III, XI, XXIV and Epitome 2.16",
+      "pointer": "/nodes/42",
+      "hash": "#odyssey-genealogy?node=clytemnestra"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-aegisthus",
+      "sheet": "odyssey-genealogy",
+      "id": "aegisthus",
+      "kind": "node",
+      "label": "Aegisthus",
+      "at": [
+        720.1,
+        580.9
+      ],
+      "locator": "Odyssey I, III, IV and Epitome 2.14",
+      "pointer": "/nodes/43",
+      "hash": "#odyssey-genealogy?node=aegisthus"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-alcinous",
+      "sheet": "odyssey-genealogy",
+      "id": "alcinous",
+      "kind": "node",
+      "label": "Alcinous",
+      "at": [
+        1079.8,
+        776.6
+      ],
+      "locator": "Odyssey VII–VIII and XIII",
+      "pointer": "/nodes/44",
+      "hash": "#odyssey-genealogy?node=alcinous"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-arete",
+      "sheet": "odyssey-genealogy",
+      "id": "arete",
+      "kind": "node",
+      "label": "Arete",
+      "at": [
+        1262.9,
+        776.6
+      ],
+      "locator": "Odyssey VII · The appeal for passage",
+      "pointer": "/nodes/45",
+      "hash": "#odyssey-genealogy?node=arete"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-nestor",
+      "sheet": "odyssey-genealogy",
+      "id": "nestor",
+      "kind": "node",
+      "label": "Nestor",
+      "at": [
+        1116.6,
+        565.8
+      ],
+      "locator": "Odyssey III and XI",
+      "pointer": "/nodes/46",
+      "hash": "#odyssey-genealogy?node=nestor"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-circe",
+      "sheet": "odyssey-genealogy",
+      "id": "circe",
+      "kind": "node",
+      "label": "Circe",
+      "at": [
+        376.5,
+        618.5
+      ],
+      "locator": "Odyssey X–XII and Epitome 7.16",
+      "pointer": "/nodes/47",
+      "hash": "#odyssey-genealogy?node=circe"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-polyphemus",
+      "sheet": "odyssey-genealogy",
+      "id": "polyphemus",
+      "kind": "node",
+      "label": "Polyphemus",
+      "at": [
+        1289.8,
+        460.4
+      ],
+      "locator": "Odyssey I and IX",
+      "pointer": "/nodes/48",
+      "hash": "#odyssey-genealogy?node=polyphemus"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-telemachus",
+      "sheet": "odyssey-genealogy",
+      "id": "telemachus",
+      "kind": "node",
+      "label": "Telemachus",
+      "at": [
+        190.5,
+        882
+      ],
+      "locator": "Odyssey II–IV, XVI and XXII",
+      "pointer": "/nodes/49",
+      "hash": "#odyssey-genealogy?node=telemachus"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-orestes",
+      "sheet": "odyssey-genealogy",
+      "id": "orestes",
+      "kind": "node",
+      "label": "Orestes",
+      "at": [
+        655.3,
+        806.7
+      ],
+      "locator": "Odyssey I, III and Epitome 6.24",
+      "pointer": "/nodes/50",
+      "hash": "#odyssey-genealogy?node=orestes"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-iphigenia",
+      "sheet": "odyssey-genealogy",
+      "id": "iphigenia",
+      "kind": "node",
+      "label": "Iphigenia",
+      "at": [
+        783.4,
+        806.7
+      ],
+      "locator": "Epitome 2.16, 3.22 and Iliad IX",
+      "pointer": "/nodes/51",
+      "hash": "#odyssey-genealogy?node=iphigenia"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-electra",
+      "sheet": "odyssey-genealogy",
+      "id": "electra",
+      "kind": "node",
+      "label": "Electra",
+      "at": [
+        720,
+        882
+      ],
+      "locator": "Epitome 2.16, 6.24 and Iliad IX",
+      "pointer": "/nodes/52",
+      "hash": "#odyssey-genealogy?node=electra"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-hermione",
+      "sheet": "odyssey-genealogy",
+      "id": "hermione",
+      "kind": "node",
+      "label": "Hermione",
+      "at": [
+        800,
+        731.4
+      ],
+      "locator": "Odyssey IV · The double wedding",
+      "pointer": "/nodes/53",
+      "hash": "#odyssey-genealogy?node=hermione"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-megapenthes",
+      "sheet": "odyssey-genealogy",
+      "id": "megapenthes",
+      "kind": "node",
+      "label": "Megapenthes",
+      "at": [
+        663.8,
+        731.4
+      ],
+      "locator": "Odyssey IV · The double wedding",
+      "pointer": "/nodes/54",
+      "hash": "#odyssey-genealogy?node=megapenthes"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-nausicaa",
+      "sheet": "odyssey-genealogy",
+      "id": "nausicaa",
+      "kind": "node",
+      "label": "Nausicaa",
+      "at": [
+        1173.6,
+        882
+      ],
+      "locator": "Odyssey VI–VII",
+      "pointer": "/nodes/55",
+      "hash": "#odyssey-genealogy?node=nausicaa"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-pisistratus",
+      "sheet": "odyssey-genealogy",
+      "id": "pisistratus",
+      "kind": "node",
+      "label": "Pisistratus",
+      "at": [
+        1117.5,
+        671.2
+      ],
+      "locator": "Odyssey III, IV and XV",
+      "pointer": "/nodes/56",
+      "hash": "#odyssey-genealogy?node=pisistratus"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-telegonus",
+      "sheet": "odyssey-genealogy",
+      "id": "telegonus",
+      "kind": "node",
+      "label": "Telegonus",
+      "at": [
+        302.5,
+        882
+      ],
+      "locator": "Theogony 1011–1016, Telegony fragments and Epitome 7.36",
+      "pointer": "/nodes/57",
+      "hash": "#odyssey-genealogy?node=telegonus"
+    },
+    {
+      "work": "odyssey",
+      "person": "epic-calypso",
+      "sheet": "odyssey-genealogy",
+      "id": "calypso",
+      "kind": "node",
+      "label": "Calypso",
+      "at": [
+        1240,
+        187.5
+      ],
+      "locator": "Odyssey I, V and VII",
+      "pointer": "/nodes/58",
+      "hash": "#odyssey-genealogy?node=calypso"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-zeus",
+      "sheet": "aeneid-genealogy",
+      "id": "jupiter",
+      "kind": "node",
+      "label": "Jupiter",
+      "at": [
+        215,
+        130
+      ],
+      "locator": "Books I, IV, XII",
+      "pointer": "/nodes/0",
+      "hash": "#aeneid-genealogy?node=jupiter"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-hera",
+      "sheet": "aeneid-genealogy",
+      "id": "juno",
+      "kind": "node",
+      "label": "Juno",
+      "at": [
+        400,
+        130
+      ],
+      "locator": "Books I, IV, VII, XII",
+      "pointer": "/nodes/1",
+      "hash": "#aeneid-genealogy?node=juno"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-cronus",
+      "sheet": "aeneid-genealogy",
+      "id": "saturn",
+      "kind": "node",
+      "label": "Saturn",
+      "at": [
+        740,
+        130
+      ],
+      "locator": "Books VII, VIII",
+      "pointer": "/nodes/2",
+      "hash": "#aeneid-genealogy?node=saturn"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-aphrodite",
+      "sheet": "aeneid-genealogy",
+      "id": "venus",
+      "kind": "node",
+      "label": "Venus",
+      "at": [
+        530,
+        212
+      ],
+      "locator": "Books I, II, VIII, XII",
+      "pointer": "/nodes/3",
+      "hash": "#aeneid-genealogy?node=venus"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-cupid",
+      "sheet": "aeneid-genealogy",
+      "id": "cupid",
+      "kind": "node",
+      "label": "Cupid",
+      "at": [
+        690,
+        212
+      ],
+      "locator": "Book I",
+      "pointer": "/nodes/4",
+      "hash": "#aeneid-genealogy?node=cupid"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-belus",
+      "sheet": "aeneid-genealogy",
+      "id": "belus",
+      "kind": "node",
+      "label": "Belus",
+      "at": [
+        1068,
+        130
+      ],
+      "locator": "Book I",
+      "pointer": "/nodes/5",
+      "hash": "#aeneid-genealogy?node=belus"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-pygmalion",
+      "sheet": "aeneid-genealogy",
+      "id": "pygmalion",
+      "kind": "node",
+      "label": "Pygmalion",
+      "at": [
+        924,
+        214
+      ],
+      "locator": "Book I",
+      "pointer": "/nodes/6",
+      "hash": "#aeneid-genealogy?node=pygmalion"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-anna",
+      "sheet": "aeneid-genealogy",
+      "id": "anna",
+      "kind": "node",
+      "label": "Anna",
+      "at": [
+        1052,
+        214
+      ],
+      "locator": "Book IV",
+      "pointer": "/nodes/7",
+      "hash": "#aeneid-genealogy?node=anna"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-dido",
+      "sheet": "aeneid-genealogy",
+      "id": "dido",
+      "kind": "node",
+      "label": "Dido",
+      "at": [
+        1182,
+        214
+      ],
+      "locator": "Books I, IV, VI",
+      "pointer": "/nodes/8",
+      "hash": "#aeneid-genealogy?node=dido"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-sychaeus",
+      "sheet": "aeneid-genealogy",
+      "id": "sychaeus",
+      "kind": "node",
+      "label": "Sychaeus",
+      "at": [
+        1312,
+        214
+      ],
+      "locator": "Books I, IV, VI",
+      "pointer": "/nodes/9",
+      "hash": "#aeneid-genealogy?node=sychaeus"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-dardanus",
+      "sheet": "aeneid-genealogy",
+      "id": "dardanus",
+      "kind": "node",
+      "label": "Dardanus",
+      "at": [
+        250,
+        336
+      ],
+      "locator": "Books III, VII, VIII",
+      "pointer": "/nodes/10",
+      "hash": "#aeneid-genealogy?node=dardanus"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-priam",
+      "sheet": "aeneid-genealogy",
+      "id": "priam",
+      "kind": "node",
+      "label": "Priam",
+      "at": [
+        215,
+        444
+      ],
+      "locator": "Books II, III",
+      "pointer": "/nodes/11",
+      "hash": "#aeneid-genealogy?node=priam"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-anchises",
+      "sheet": "aeneid-genealogy",
+      "id": "anchises",
+      "kind": "node",
+      "label": "Anchises",
+      "at": [
+        435,
+        444
+      ],
+      "locator": "Books II, III, V, VI",
+      "pointer": "/nodes/12",
+      "hash": "#aeneid-genealogy?node=anchises"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-hector",
+      "sheet": "aeneid-genealogy",
+      "id": "hector",
+      "kind": "node",
+      "label": "Hector",
+      "at": [
+        88,
+        574
+      ],
+      "locator": "Books II, III",
+      "pointer": "/nodes/13",
+      "hash": "#aeneid-genealogy?node=hector"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-andromache",
+      "sheet": "aeneid-genealogy",
+      "id": "andromache",
+      "kind": "node",
+      "label": "Andromache",
+      "at": [
+        216,
+        574
+      ],
+      "locator": "Book III",
+      "pointer": "/nodes/14",
+      "hash": "#aeneid-genealogy?node=andromache"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-helenus",
+      "sheet": "aeneid-genealogy",
+      "id": "helenus",
+      "kind": "node",
+      "label": "Helenus",
+      "at": [
+        342,
+        574
+      ],
+      "locator": "Book III",
+      "pointer": "/nodes/15",
+      "hash": "#aeneid-genealogy?node=helenus"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-creusa",
+      "sheet": "aeneid-genealogy",
+      "id": "creusa",
+      "kind": "node",
+      "label": "Creusa",
+      "at": [
+        452,
+        574
+      ],
+      "locator": "Book II",
+      "pointer": "/nodes/16",
+      "hash": "#aeneid-genealogy?node=creusa"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-aeneas",
+      "sheet": "aeneid-genealogy",
+      "id": "aeneas",
+      "kind": "node",
+      "label": "Aeneas",
+      "at": [
+        562,
+        574
+      ],
+      "locator": "Books I–XII",
+      "pointer": "/nodes/17",
+      "hash": "#aeneid-genealogy?node=aeneas"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-astyanax",
+      "sheet": "aeneid-genealogy",
+      "id": "astyanax",
+      "kind": "node",
+      "label": "Astyanax",
+      "at": [
+        152,
+        712
+      ],
+      "locator": "Book III",
+      "pointer": "/nodes/18",
+      "hash": "#aeneid-genealogy?node=astyanax"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-ascanius",
+      "sheet": "aeneid-genealogy",
+      "id": "ascanius",
+      "kind": "node",
+      "label": "Ascanius",
+      "at": [
+        508,
+        712
+      ],
+      "locator": "Books I, II, V, VII, IX",
+      "pointer": "/nodes/19",
+      "hash": "#aeneid-genealogy?node=ascanius"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-faunus",
+      "sheet": "aeneid-genealogy",
+      "id": "faunus",
+      "kind": "node",
+      "label": "Faunus",
+      "at": [
+        740,
+        336
+      ],
+      "locator": "Book VII",
+      "pointer": "/nodes/20",
+      "hash": "#aeneid-genealogy?node=faunus"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-marica",
+      "sheet": "aeneid-genealogy",
+      "id": "marica",
+      "kind": "node",
+      "label": "Marica",
+      "at": [
+        912,
+        336
+      ],
+      "locator": "Book VII",
+      "pointer": "/nodes/21",
+      "hash": "#aeneid-genealogy?node=marica"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-latinus",
+      "sheet": "aeneid-genealogy",
+      "id": "latinus",
+      "kind": "node",
+      "label": "Latinus",
+      "at": [
+        740,
+        452
+      ],
+      "locator": "Books VII, XI, XII",
+      "pointer": "/nodes/22",
+      "hash": "#aeneid-genealogy?node=latinus"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-amata",
+      "sheet": "aeneid-genealogy",
+      "id": "amata",
+      "kind": "node",
+      "label": "Amata",
+      "at": [
+        912,
+        452
+      ],
+      "locator": "Books VII, XII",
+      "pointer": "/nodes/23",
+      "hash": "#aeneid-genealogy?node=amata"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-lavinia",
+      "sheet": "aeneid-genealogy",
+      "id": "lavinia",
+      "kind": "node",
+      "label": "Lavinia",
+      "at": [
+        834,
+        574
+      ],
+      "locator": "Books VI, VII, XII",
+      "pointer": "/nodes/24",
+      "hash": "#aeneid-genealogy?node=lavinia"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-silvius",
+      "sheet": "aeneid-genealogy",
+      "id": "silvius",
+      "kind": "node",
+      "label": "Silvius",
+      "at": [
+        736,
+        712
+      ],
+      "locator": "Book VI · Anchises’s Vision",
+      "pointer": "/nodes/25",
+      "hash": "#aeneid-genealogy?node=silvius"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-romulus",
+      "sheet": "aeneid-genealogy",
+      "id": "romulus",
+      "kind": "node",
+      "label": "Romulus",
+      "at": [
+        924,
+        712
+      ],
+      "locator": "Books I, VI, VIII · Visions",
+      "pointer": "/nodes/26",
+      "hash": "#aeneid-genealogy?node=romulus"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-julius-caesar",
+      "sheet": "aeneid-genealogy",
+      "id": "julius-caesar",
+      "kind": "node",
+      "label": "Julius Caesar",
+      "at": [
+        736,
+        846
+      ],
+      "locator": "Books I, VI · Visions",
+      "pointer": "/nodes/27",
+      "hash": "#aeneid-genealogy?node=julius-caesar"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-augustus",
+      "sheet": "aeneid-genealogy",
+      "id": "augustus",
+      "kind": "node",
+      "label": "Augustus Caesar",
+      "at": [
+        924,
+        846
+      ],
+      "locator": "Books VI, VIII · Visions",
+      "pointer": "/nodes/28",
+      "hash": "#aeneid-genealogy?node=augustus"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-daunus",
+      "sheet": "aeneid-genealogy",
+      "id": "daunus",
+      "kind": "node",
+      "label": "Daunus",
+      "at": [
+        1208,
+        344
+      ],
+      "locator": "Books X, XII",
+      "pointer": "/nodes/29",
+      "hash": "#aeneid-genealogy?node=daunus"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-turnus",
+      "sheet": "aeneid-genealogy",
+      "id": "turnus",
+      "kind": "node",
+      "label": "Turnus",
+      "at": [
+        1124,
+        456
+      ],
+      "locator": "Books VII, IX–XII",
+      "pointer": "/nodes/30",
+      "hash": "#aeneid-genealogy?node=turnus"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-juturna",
+      "sheet": "aeneid-genealogy",
+      "id": "juturna",
+      "kind": "node",
+      "label": "Juturna",
+      "at": [
+        1292,
+        456
+      ],
+      "locator": "Book XII",
+      "pointer": "/nodes/31",
+      "hash": "#aeneid-genealogy?node=juturna"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-evander",
+      "sheet": "aeneid-genealogy",
+      "id": "evander",
+      "kind": "node",
+      "label": "Evander",
+      "at": [
+        1124,
+        588
+      ],
+      "locator": "Books VIII, XI",
+      "pointer": "/nodes/32",
+      "hash": "#aeneid-genealogy?node=evander"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-mezentius",
+      "sheet": "aeneid-genealogy",
+      "id": "mezentius",
+      "kind": "node",
+      "label": "Mezentius",
+      "at": [
+        1292,
+        588
+      ],
+      "locator": "Books VII, VIII, X",
+      "pointer": "/nodes/33",
+      "hash": "#aeneid-genealogy?node=mezentius"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-pallas-evander",
+      "sheet": "aeneid-genealogy",
+      "id": "pallas",
+      "kind": "node",
+      "label": "Pallas",
+      "at": [
+        1124,
+        706
+      ],
+      "locator": "Books VIII, X, XI",
+      "pointer": "/nodes/34",
+      "hash": "#aeneid-genealogy?node=pallas"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-lausus",
+      "sheet": "aeneid-genealogy",
+      "id": "lausus",
+      "kind": "node",
+      "label": "Lausus",
+      "at": [
+        1292,
+        706
+      ],
+      "locator": "Books VII, X",
+      "pointer": "/nodes/35",
+      "hash": "#aeneid-genealogy?node=lausus"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-metabus",
+      "sheet": "aeneid-genealogy",
+      "id": "metabus",
+      "kind": "node",
+      "label": "Metabus",
+      "at": [
+        1124,
+        846
+      ],
+      "locator": "Book XI",
+      "pointer": "/nodes/36",
+      "hash": "#aeneid-genealogy?node=metabus"
+    },
+    {
+      "work": "aeneid",
+      "person": "epic-camilla",
+      "sheet": "aeneid-genealogy",
+      "id": "camilla",
+      "kind": "node",
+      "label": "Camilla",
+      "at": [
+        1292,
+        846
+      ],
+      "locator": "Books VII, XI",
+      "pointer": "/nodes/37",
+      "hash": "#aeneid-genealogy?node=camilla"
+    },
+    {
+      "work": "iliad",
+      "sheet": "iliad-timeline",
+      "id": "il-doloneia-raid",
+      "kind": "event",
+      "label": "Night 25 · Night Raid on Rhesus",
+      "pointer": "/events/17",
+      "hash": "#iliad-timeline?event=il-doloneia-raid"
+    },
+    {
+      "work": "aeneid",
+      "sheet": "aeneid-timeline",
+      "id": "aen-etna-achaemenides",
+      "kind": "event",
+      "label": "First Italian Port & Etna Coast",
+      "pointer": "/events/12",
+      "hash": "#aeneid-timeline?event=aen-etna-achaemenides"
+    },
+    {
+      "work": "odyssey",
+      "sheet": "odyssey-timeline",
+      "id": "od-shades",
+      "kind": "event",
+      "label": "Achilles Asks About His Son",
+      "pointer": "/events/11",
+      "hash": "#odyssey-timeline?event=od-shades"
+    },
+    {
+      "work": "odyssey",
+      "sheet": "odyssey-timeline",
+      "id": "od-proteus",
+      "kind": "event",
+      "label": "Proteus on Pharos",
+      "pointer": "/events/17",
+      "hash": "#odyssey-timeline?event=od-proteus"
+    },
+    {
+      "work": "aeneid",
+      "sheet": "aeneid-timeline",
+      "id": "aen-storm",
+      "kind": "event",
+      "label": "Juno’s Storm off Sicily",
+      "pointer": "/events/0",
+      "hash": "#aeneid-timeline?event=aen-storm"
+    },
+    {
+      "work": "aeneid",
+      "sheet": "aeneid-timeline",
+      "id": "aen-wooden-horse",
+      "kind": "event",
+      "label": "Wooden Horse & Sack of Troy",
+      "pointer": "/events/5",
+      "hash": "#aeneid-timeline?event=aen-wooden-horse"
+    },
+    {
+      "work": "odyssey",
+      "sheet": "odyssey-timeline",
+      "id": "od-trojan-horse",
+      "kind": "event",
+      "label": "Wooden Horse & Sack of Troy",
+      "pointer": "/events/2",
+      "hash": "#odyssey-timeline?event=od-trojan-horse"
+    }
+  ],
+  "identities": [
+    {
+      "id": "epic-achilles",
+      "local": {
+        "iliad": "#iliad-genealogy?node=achilles"
+      },
+      "aliases": [],
+      "context": [
+        "od-shades"
+      ],
+      "anchors": [
+        "parents",
+        "rescue",
+        "shades",
+        "painting"
+      ],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-aeacus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=aeacus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-aegisthus",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=aegisthus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-aeneas",
+      "local": {
+        "iliad": "#iliad-genealogy?node=aeneas",
+        "aeneid": "#aeneid-genealogy?node=aeneas"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [
+        "parents",
+        "recital",
+        "rescue",
+        "recognition"
+      ],
+      "evidence": "inferred",
+      "rule": "shared character"
+    },
+    {
+      "id": "epic-agamemnon",
+      "local": {
+        "iliad": "#iliad-genealogy?node=agamemnon",
+        "odyssey": "#odyssey-genealogy?node=agamemnon"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [
+        "staff",
+        "brothers"
+      ],
+      "evidence": "inferred",
+      "rule": "shared character"
+    },
+    {
+      "id": "epic-ajax-oileus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=ajax-oileus"
+      },
+      "aliases": [],
+      "context": [
+        "od-proteus"
+      ],
+      "anchors": [
+        "two",
+        "wreck"
+      ],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-ajax-telamon",
+      "local": {
+        "iliad": "#iliad-genealogy?node=ajax-telamon"
+      },
+      "aliases": [],
+      "context": [
+        "od-shades"
+      ],
+      "anchors": [
+        "two",
+        "shades",
+        "silence"
+      ],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-alcinous",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=alcinous"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-amata",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=amata"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-anchises",
+      "local": {
+        "iliad": "#iliad-genealogy?node=anchises",
+        "aeneid": "#aeneid-genealogy?node=anchises"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [
+        "parents",
+        "recognition"
+      ],
+      "evidence": "inferred",
+      "rule": "shared character"
+    },
+    {
+      "id": "epic-andromache",
+      "local": {
+        "iliad": "#iliad-genealogy?node=andromache",
+        "aeneid": "#aeneid-genealogy?node=andromache"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [
+        "child",
+        "andromache",
+        "boy"
+      ],
+      "evidence": "inferred",
+      "rule": "shared character"
+    },
+    {
+      "id": "epic-anna",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=anna"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-anticlea",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=anticlea"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-aphrodite",
+      "local": {
+        "iliad": "#iliad-genealogy?node=aphrodite",
+        "aeneid": "#aeneid-genealogy?node=venus"
+      },
+      "aliases": [
+        "Venus"
+      ],
+      "context": [],
+      "anchors": [
+        "parents",
+        "recognition"
+      ],
+      "evidence": "inferred",
+      "rule": "parallel divine roles"
+    },
+    {
+      "id": "epic-apollo",
+      "local": {
+        "iliad": "#iliad-genealogy?node=apollo",
+        "odyssey": "#odyssey-genealogy?node=apollo"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [
+        "il-apollo",
+        "od-apollo"
+      ],
+      "evidence": "inferred",
+      "rule": "parallel divine roles"
+    },
+    {
+      "id": "epic-arcesius",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=arcesius"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-arete",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=arete"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-artemis",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=artemis"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-ascanius",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=ascanius"
+      },
+      "aliases": [
+        "Iulus"
+      ],
+      "context": [],
+      "anchors": [
+        "future",
+        "borrowed",
+        "boy"
+      ],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-assaracus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=assaracus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-astyanax",
+      "local": {
+        "iliad": "#iliad-genealogy?node=astyanax",
+        "aeneid": "#aeneid-genealogy?node=astyanax"
+      },
+      "aliases": [
+        "Scamandrius"
+      ],
+      "context": [],
+      "anchors": [
+        "child",
+        "boy"
+      ],
+      "evidence": "inferred",
+      "rule": "shared character"
+    },
+    {
+      "id": "epic-athena",
+      "local": {
+        "iliad": "#iliad-genealogy?node=athena",
+        "odyssey": "#odyssey-genealogy?node=athena"
+      },
+      "aliases": [
+        "Minerva",
+        "Pallas Minerva"
+      ],
+      "context": [
+        "aen-storm"
+      ],
+      "anchors": [
+        "minerva",
+        "od-minerva",
+        "ae-juno"
+      ],
+      "evidence": "inferred",
+      "rule": "parallel divine roles"
+    },
+    {
+      "id": "epic-atlas",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=atlas"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-atreus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=atreus",
+        "odyssey": "#odyssey-genealogy?node=atreus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [
+        "staff",
+        "brothers"
+      ],
+      "evidence": "inferred",
+      "rule": "shared character"
+    },
+    {
+      "id": "epic-augustus",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=augustus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-autolycus",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=autolycus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-bellerophon",
+      "local": {
+        "iliad": "#iliad-genealogy?node=bellerophon"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-belus",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=belus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-calypso",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=calypso"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-camilla",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=camilla"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-capys",
+      "local": {
+        "iliad": "#iliad-genealogy?node=capys"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-chryseis",
+      "local": {
+        "iliad": "#iliad-genealogy?node=chryseis"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-chryses",
+      "local": {
+        "iliad": "#iliad-genealogy?node=chryses"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-circe",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=circe"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-clytemnestra",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=clytemnestra"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-creusa",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=creusa"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-cronus",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=cronus",
+        "aeneid": "#aeneid-genealogy?node=saturn"
+      },
+      "aliases": [
+        "Saturn"
+      ],
+      "context": [],
+      "anchors": [
+        "od-council",
+        "saturn"
+      ],
+      "evidence": "inferred",
+      "rule": "parallel divine roles"
+    },
+    {
+      "id": "epic-ctimene",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=ctimene"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-cupid",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=cupid"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [
+        "borrowed"
+      ],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-dardanus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=dardanus",
+        "aeneid": "#aeneid-genealogy?node=dardanus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [
+        "recital",
+        "homeland",
+        "saturn"
+      ],
+      "evidence": "inferred",
+      "rule": "shared character"
+    },
+    {
+      "id": "epic-daunus",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=daunus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-dido",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=dido"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-diomedes",
+      "local": {
+        "iliad": "#iliad-genealogy?node=diomedes"
+      },
+      "aliases": [
+        "Diomed"
+      ],
+      "context": [
+        "il-doloneia-raid"
+      ],
+      "anchors": [
+        "minerva",
+        "scouts"
+      ],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-dione",
+      "local": {
+        "iliad": "#iliad-genealogy?node=dione"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-electra",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=electra"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-erichthonius",
+      "local": {
+        "iliad": "#iliad-genealogy?node=erichthonius"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-eurylochus",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=eurylochus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-eurymedon",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=eurymedon"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-evander",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=evander"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-faunus",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=faunus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-ganymede",
+      "local": {
+        "iliad": "#iliad-genealogy?node=ganymede"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-glaucus-hippolochus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=glaucus-hippolochus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-glaucus-sisyphus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=glaucus-sisyphus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-hades",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=hades"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-hector",
+      "local": {
+        "iliad": "#iliad-genealogy?node=hector",
+        "aeneid": "#aeneid-genealogy?node=hector"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [
+        "child",
+        "recital",
+        "painting",
+        "boy"
+      ],
+      "evidence": "inferred",
+      "rule": "shared character"
+    },
+    {
+      "id": "epic-hecuba",
+      "local": {
+        "iliad": "#iliad-genealogy?node=hecuba"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-helen",
+      "local": {
+        "iliad": "#iliad-genealogy?node=helen",
+        "odyssey": "#odyssey-genealogy?node=helen"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [
+        "duel",
+        "sparta"
+      ],
+      "evidence": "inferred",
+      "rule": "shared character"
+    },
+    {
+      "id": "epic-helenus",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=helenus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-helios",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=helios"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-hephaestus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=hephaestus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-hera",
+      "local": {
+        "iliad": "#iliad-genealogy?node=hera",
+        "odyssey": "#odyssey-genealogy?node=hera",
+        "aeneid": "#aeneid-genealogy?node=juno"
+      },
+      "aliases": [
+        "Juno"
+      ],
+      "context": [],
+      "anchors": [
+        "il-juno",
+        "od-juno",
+        "ae-juno"
+      ],
+      "evidence": "inferred",
+      "rule": "parallel divine roles"
+    },
+    {
+      "id": "epic-hermes",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=hermes"
+      },
+      "aliases": [
+        "Mercury"
+      ],
+      "context": [],
+      "anchors": [
+        "staff",
+        "od-council",
+        "hermes"
+      ],
+      "evidence": "inferred",
+      "rule": "parallel divine roles"
+    },
+    {
+      "id": "epic-hermione",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=hermione"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-hippolochus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=hippolochus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-hyperion",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=hyperion"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-icarius",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=icarius"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-ilus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=ilus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-iphigenia",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=iphigenia"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-iphthime",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=iphthime"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-julius-caesar",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=julius-caesar"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-juturna",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=juturna"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-laertes",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=laertes"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-laodameia",
+      "local": {
+        "iliad": "#iliad-genealogy?node=laodameia"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-laomedon",
+      "local": {
+        "iliad": "#iliad-genealogy?node=laomedon"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-latinus",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=latinus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-lausus",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=lausus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-lavinia",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=lavinia"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-leda",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=leda"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-leto",
+      "local": {
+        "iliad": "#iliad-genealogy?node=leto"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-marica",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=marica"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-megapenthes",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=megapenthes"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-menelaus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=menelaus",
+        "odyssey": "#odyssey-genealogy?node=menelaus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [
+        "duel",
+        "brothers"
+      ],
+      "evidence": "inferred",
+      "rule": "shared character"
+    },
+    {
+      "id": "epic-menoetius",
+      "local": {
+        "iliad": "#iliad-genealogy?node=menoetius"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-metabus",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=metabus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-mezentius",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=mezentius"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-minos",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=minos"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-nausicaa",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=nausicaa"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-nausithous",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=nausithous"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-neleus",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=neleus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-nereus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=nereus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-nestor",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=nestor"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-odysseus",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=odysseus"
+      },
+      "aliases": [
+        "Ulysses"
+      ],
+      "context": [
+        "il-doloneia-raid",
+        "aen-etna-achaemenides",
+        "aen-wooden-horse",
+        "od-trojan-horse"
+      ],
+      "anchors": [
+        "laertes",
+        "scouts",
+        "self",
+        "od-horse",
+        "ae-horse",
+        "companion"
+      ],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-oebalus",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=oebalus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-oileus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=oileus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-orestes",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=orestes"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-pallas-evander",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=pallas"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [
+        "mortal"
+      ],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-paris",
+      "local": {
+        "iliad": "#iliad-genealogy?node=paris"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-patroclus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=patroclus"
+      },
+      "aliases": [],
+      "context": [
+        "od-shades"
+      ],
+      "anchors": [
+        "shades"
+      ],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-peleus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=peleus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-pelops",
+      "local": {
+        "iliad": "#iliad-genealogy?node=pelops",
+        "odyssey": "#odyssey-genealogy?node=pelops"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [
+        "staff"
+      ],
+      "evidence": "inferred",
+      "rule": "extension on Odyssey"
+    },
+    {
+      "id": "epic-penelope",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=penelope"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-periboea",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=periboea"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-perse",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=perse"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-phorcys",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=phorcys"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-pisistratus",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=pisistratus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-polyphemus",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=polyphemus"
+      },
+      "aliases": [],
+      "context": [
+        "aen-etna-achaemenides"
+      ],
+      "anchors": [
+        "od-cyclops",
+        "companion"
+      ],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-poseidon",
+      "local": {
+        "iliad": "#iliad-genealogy?node=poseidon",
+        "odyssey": "#odyssey-genealogy?node=poseidon"
+      },
+      "aliases": [
+        "Neptune"
+      ],
+      "context": [],
+      "anchors": [
+        "rescue",
+        "od-cyclops"
+      ],
+      "evidence": "inferred",
+      "rule": "parallel divine roles"
+    },
+    {
+      "id": "epic-priam",
+      "local": {
+        "iliad": "#iliad-genealogy?node=priam",
+        "aeneid": "#aeneid-genealogy?node=priam"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [
+        "recital",
+        "painting"
+      ],
+      "evidence": "inferred",
+      "rule": "shared character"
+    },
+    {
+      "id": "epic-pygmalion",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=pygmalion"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-rhea",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=rhea"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-rhexenor",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=rhexenor"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-romulus",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=romulus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-sarpedon",
+      "local": {
+        "iliad": "#iliad-genealogy?node=sarpedon"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-silvius",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=silvius"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-sisyphus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=sisyphus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-sychaeus",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=sychaeus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-telamon",
+      "local": {
+        "iliad": "#iliad-genealogy?node=telamon"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-telegonus",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=telegonus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-telemachus",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=telemachus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-thetis",
+      "local": {
+        "iliad": "#iliad-genealogy?node=thetis"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-thoosa",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=thoosa"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-thyestes",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=thyestes"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-tros",
+      "local": {
+        "iliad": "#iliad-genealogy?node=tros"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-turnus",
+      "local": {
+        "aeneid": "#aeneid-genealogy?node=turnus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-tydeus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=tydeus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-tyndareus",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=tyndareus"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-tyro",
+      "local": {
+        "odyssey": "#odyssey-genealogy?node=tyro"
+      },
+      "aliases": [],
+      "context": [],
+      "anchors": [],
+      "evidence": "inferred",
+      "rule": "local card"
+    },
+    {
+      "id": "epic-zeus",
+      "local": {
+        "iliad": "#iliad-genealogy?node=zeus",
+        "odyssey": "#odyssey-genealogy?node=zeus",
+        "aeneid": "#aeneid-genealogy?node=jupiter"
+      },
+      "aliases": [
+        "Jove",
+        "Jupiter"
+      ],
+      "context": [],
+      "anchors": [
+        "staff",
+        "od-council",
+        "ae-juno"
+      ],
+      "evidence": "inferred",
+      "rule": "parallel divine roles"
+    }
+  ],
+  "paths": [
+    {
+      "id": "read-odysseus",
+      "person": "epic-odysseus",
+      "stops": [
+        {
+          "hash": "#iliad-timeline?event=il-doloneia-raid",
+          "focus": "context"
+        },
+        {
+          "hash": "#odyssey-genealogy?node=odysseus",
+          "focus": "card"
+        },
+        {
+          "hash": "#odyssey-timeline?event=od-trojan-horse",
+          "focus": "context"
+        },
+        {
+          "hash": "#aeneid-timeline?event=aen-wooden-horse",
+          "focus": "context"
+        },
+        {
+          "hash": "#aeneid-timeline?event=aen-etna-achaemenides",
+          "focus": "context"
+        }
+      ]
+    },
+    {
+      "id": "read-zeus",
+      "person": "epic-zeus",
+      "stops": [
+        {
+          "hash": "#iliad-genealogy?node=zeus",
+          "focus": "card"
+        },
+        {
+          "hash": "#odyssey-genealogy?node=zeus",
+          "focus": "card"
+        },
+        {
+          "hash": "#aeneid-genealogy?node=jupiter",
+          "focus": "card"
+        }
+      ]
+    },
+    {
+      "id": "read-hera",
+      "person": "epic-hera",
+      "stops": [
+        {
+          "hash": "#iliad-genealogy?node=hera",
+          "focus": "card"
+        },
+        {
+          "hash": "#odyssey-genealogy?node=hera",
+          "focus": "card"
+        },
+        {
+          "hash": "#aeneid-genealogy?node=juno",
+          "focus": "card"
+        }
+      ]
+    },
+    {
+      "id": "read-athena",
+      "person": "epic-athena",
+      "stops": [
+        {
+          "hash": "#iliad-genealogy?node=athena",
+          "focus": "card"
+        },
+        {
+          "hash": "#odyssey-genealogy?node=athena",
+          "focus": "card"
+        },
+        {
+          "hash": "#aeneid-timeline?event=aen-storm",
+          "focus": "context"
+        }
+      ]
+    },
+    {
+      "id": "read-aeneas",
+      "person": "epic-aeneas",
+      "stops": [
+        {
+          "hash": "#iliad-genealogy?node=aeneas",
+          "focus": "card"
+        },
+        {
+          "hash": "#aeneid-genealogy?node=aeneas",
+          "focus": "card"
+        }
+      ]
+    },
+    {
+      "id": "read-patroclus",
+      "person": "epic-patroclus",
+      "stops": [
+        {
+          "hash": "#iliad-genealogy?node=patroclus",
+          "focus": "card"
+        },
+        {
+          "hash": "#odyssey-timeline?event=od-shades",
+          "focus": "context"
+        }
+      ]
+    },
+    {
+      "id": "read-ajax-telamon",
+      "person": "epic-ajax-telamon",
+      "stops": [
+        {
+          "hash": "#iliad-genealogy?node=ajax-telamon",
+          "focus": "card"
+        },
+        {
+          "hash": "#odyssey-timeline?event=od-shades",
+          "focus": "context"
+        }
+      ]
+    },
+    {
+      "id": "read-ajax-oileus",
+      "person": "epic-ajax-oileus",
+      "stops": [
+        {
+          "hash": "#iliad-genealogy?node=ajax-oileus",
+          "focus": "card"
+        },
+        {
+          "hash": "#odyssey-timeline?event=od-proteus",
+          "focus": "context"
+        }
+      ]
+    },
+    {
+      "id": "read-polyphemus",
+      "person": "epic-polyphemus",
+      "stops": [
+        {
+          "hash": "#odyssey-genealogy?node=polyphemus",
+          "focus": "card"
+        },
+        {
+          "hash": "#aeneid-timeline?event=aen-etna-achaemenides",
+          "focus": "context"
+        }
+      ]
+    },
+    {
+      "id": "read-astyanax",
+      "person": "epic-astyanax",
+      "stops": [
+        {
+          "hash": "#iliad-genealogy?node=astyanax",
+          "focus": "card"
+        },
+        {
+          "hash": "#aeneid-genealogy?node=astyanax",
+          "focus": "card"
+        }
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "ajax",
+      "pair": [
+        "ajax-telamon",
+        "ajax-oileus"
+      ],
+      "anchors": [
+        "two",
+        "silence",
+        "wreck"
+      ],
+      "why": "Different fathers. The son of Telamon is explicit in XI. Assigning the wreck in IV to the other Ajax is an inference. Do not use the unqualified name as a key."
+    },
+    {
+      "id": "pallas",
+      "pair": [
+        "athena",
+        "pallas-evander"
+      ],
+      "anchors": [
+        "minerva",
+        "ae-juno",
+        "mortal"
+      ],
+      "why": "The divine role at the start of the Aeneid and the mortal in VIII share a name."
+    },
+    {
+      "id": "boys",
+      "pair": [
+        "ascanius",
+        "astyanax"
+      ],
+      "anchors": [
+        "boy",
+        "child"
+      ],
+      "why": "A resemblance motivates the gift. It does not change the recipient’s parents."
+    },
+    {
+      "id": "borrow",
+      "pair": [
+        "cupid",
+        "ascanius"
+      ],
+      "anchors": [
+        "borrowed",
+        "future"
+      ],
+      "why": "Borrowed appearance has a scene window. Iulus is an alias of Ascanius alone."
+    },
+    {
+      "id": "glaucus",
+      "pair": [
+        "glaucus-sisyphus",
+        "glaucus-hippolochus"
+      ],
+      "anchors": [],
+      "why": "The Iliad sheet distinguishes generations by father. Preserve both local cards. No passage claim here."
+    }
+  ],
+  "browserReplay": "import json,sys,shutil,os\nfrom pathlib import Path\nfrom http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer\nfrom threading import Thread\nfrom functools import partial\nfrom playwright.sync_api import sync_playwright\nif not __debug__:raise RuntimeError('Enable Python assertions')\nroot=Path(sys.argv[1]).resolve()\nclass Quiet(SimpleHTTPRequestHandler):\n    def log_message(self,*args):pass\ndef replay(origin):\n    p=Path('research/companions-v3/lineages/epic-interop.json')\n    rows=json.loads(p.read_text())['destinations']\n    refs=[x['hash'] for x in rows]\n    import itertools\n    refs=[r for group in itertools.zip_longest(*[[h for h in refs if h.startswith(\"#\"+w+\"-\")] for w in (\"iliad\",\"odyssey\",\"aeneid\")]) for r in group if r]\n    issues=[]\n    def probe(h,wait=True):\n        page.goto(origin+'/'+h,wait_until='domcontentloaded')\n        sheet,query=h[1:].split('?')\n        k,v=query.split('=')\n        if wait:\n            page.wait_for_function('([s,k,id])=>window._MR?.data?.id===s && _MR.selectedDiagHit?.[k]?.id===id',arg=[sheet,k,v])\n        return page.evaluate('k=>window._MR?.selectedDiagHit?.[k]?.id || null',k)\n    with sync_playwright() as pw:\n        b=pw.chromium.launch(executable_path=shutil.which('chromium'))\n        try:\n            page=b.new_page(service_workers='block')\n            page.set_default_timeout(2400)\n            page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) else r.abort())\n            for idx,h in enumerate(refs):\n                if idx % 40==0:print(idx,h,flush=True)\n                try:\n                    if page.url.split('#')[-1].split('?')[0]==h[1:].split('?')[0]:page.goto('about:blank')\n                    probe(h)\n                except Exception as e:\n                    issues.append([h,str(e)[:150]])\n                    if len(issues)>3:break\n            probe('#aeneid-genealogy?node=aeneas')\n            h='#iliad-genealogy?node=hector'\n            probe(h)\n            try:probe('#iliad-genealogy?node=priam')\n            except Exception:pass\n            after=page.evaluate('()=>[location.hash,_MR.selectedDiagHit?.node?.id||null]')\n            print(len(refs),'destinations',issues,'same sheet',after,flush=True)\n            assert not issues\n        finally:b.close()\nwith ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root))) as server:\n    worker=Thread(target=server.serve_forever,daemon=True)\n    worker.start()\n    try:replay('http://127.0.0.1:%d/'%server.server_port)\n    finally:server.shutdown()\n",
+  "selfCheck": "import json,hashlib,os,copy\nfrom pathlib import Path\nif not __debug__:raise RuntimeError('Enable Python assertions')\nd=json.loads(Path('research/companions-v3/lineages/epic-interop.json').read_text())\ndef sha(b):return hashlib.sha256(b).hexdigest()\nlive={s['sheet']:json.loads(Path('data',s['sheet'],'geography.json').read_text()) for s in d['integration']['files']}\ndef verify(x):\n    dest={q['hash']:q for q in x['destinations']}\n    assert len(dest)==len(x['destinations'])==156\n    ids={q['id']:q for q in x['identities']}\n    assert len(ids)==len(x['identities'])==128\n    assert sum(len(g['local'])>1 for g in ids.values())==19\n    assert {g['id'] for g in ids.values() if len(g['local'])==3}=={'epic-zeus','epic-hera'}\n    cues={q['id']:q for q in x['anchors']}\n    assert len(cues)==len(x['anchors'])==37\n    actual=set()\n    for h,r in dest.items():\n        _,table,i=r['pointer'].split('/')\n        assert table==r['kind']+'s' and r['sheet'].startswith(r['work']+'-')\n        source=live[r['sheet']][table][int(i)]\n        assert (r['id'],r['label'])==(source['id'],source['name'])\n        assert h=='#'+r['sheet']+'?'+r['kind']+'='+r['id']\n        if r['kind']=='node':\n            actual.add((r['sheet'],r['id']))\n            assert r['at']==source['at'] and r['locator']==source['locator']\n            assert ids[r['person']]['local'][r['work']]==h\n    assert actual=={(s,n['id']) for s,g in live.items() for n in g.get('nodes',[])}\n    assert sum(len(i['local']) for i in ids.values())==len(actual)==149\n    for i in ids.values():\n        assert set(i['anchors'])<=set(cues)\n        if len(i['local'])>1:assert i['anchors']\n        assert set(i['context'])<={v['id'] for v in dest.values() if v['kind']=='event'}\n    assert ids['epic-pelops']['rule']=='extension on Odyssey'\n    assert 'aeneid' not in ids['epic-athena']['local']\n    assert ids['epic-pallas-evander']['local']=={'aeneid':'#aeneid-genealogy?node=pallas'}\n    assert ids['epic-ascanius']['aliases']==['Iulus'] and not ids['epic-cupid']['aliases']\n    assert len(x['exclusions'])==5\n    for rule in x['exclusions']:\n        a,b=rule['pair']\n        assert a!=b and set(rule['anchors'])<=set(cues) and all('epic-'+v in ids for v in [a,b])\n    assert len(x['paths'])==10\n    for path in x['paths']:\n        person=ids[path['person']]\n        for stop in path['stops']:\n            loc=dest[stop['hash']]\n            if stop['focus']=='card':assert loc['kind']=='node' and loc['person']==path['person']\n            else:assert stop['focus']=='context' and loc['id'] in person['context']\n    assert x['integration']['sameSheet']['expected']=='priam'\n    assert cues['two']['lines']==[1108,1112] and cues['silence']['book']==11\nverify(d)\ntests=[('destinations.0.at',[0,0]),('destinations.0.hash','#iliad-genealogy?node=unknown'),('destinations.1.pointer','/nodes/0'),('exclusions.0.pair',['ajax-telamon']*2),('paths.0.stops.0.focus','card'),('paths.0.stops.1.hash','#odyssey-genealogy?node=zeus'),('paths.6.stops.1.hash','#odyssey-timeline?event=od-proteus'),('integration.sameSheet.expected','hector'),('anchors.4.lines',[1108,1108])]\nfor name,field,value in [('epic-pelops','rule','primary in Odyssey'),('epic-cupid','aliases',['Iulus']),('epic-athena','local',{'aeneid':'#aeneid-genealogy?node=pallas'})]:\n    j=next(i for i,q in enumerate(d['identities']) if q['id']==name)\n    tests.append((f'identities.{j}.{field}',value))\nfor path,val in tests:\n    bad=copy.deepcopy(d)\n    q=bad\n    *parts,last=path.split('.')\n    for k in parts:q=q[int(k) if k.isdigit() else k]\n    q[last]=val\n    try:verify(bad)\n    except AssertionError:continue\n    raise AssertionError(path)\nif os.environ.get('MYTHOGRAPH_EPIC_DIR'):\n    for w in d['editions']:\n        raw=(Path(os.environ['MYTHOGRAPH_EPIC_DIR'])/(str(w['pg'])+'.txt')).read_bytes()\n        assert sha(raw)==w['sha256']\n        t=raw.decode().splitlines()\n        assert len(t)==w['lines']\n        for a in d['anchors']:\n            if a['edition']!=w['id']:continue\n            lo,hi=a['lines']\n            assert sha('\\n'.join(t[lo-1:hi]).encode())==a['sha256']\nprint('149 cards, seven contextual events, 12 rejected mutations')\n"
+}

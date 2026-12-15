@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 273 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 278 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -95,6 +95,12 @@ The twenty named starter dossiers now cover 22 Gutenberg editions. Compare the t
 The named batches omit five entries from the Wave 19 top twenty. This supplement adds ranks 9, 10, 15, 17 and 20. The selection field in this INDEX batch crosswalks 25 dossiers to 27 full Gutenberg files, including the named extras at ranks 21, 22, 23, 25, 27, 32 and 38. File hashes cover 455,875 lines including headers. The Jacob and Grimmelshausen editions abridge their sources. Follow the documented gaps.
 
 [moll-flanders](expansion-v4/moll-flanders.md) · [hindoo-tales](expansion-v4/hindoo-tales.md) · [last-man](expansion-v4/last-man.md) · [simplicissimus](expansion-v4/simplicissimus.md) · [grettir](expansion-v4/grettir.md) · [Baseline c52f2f3](https://github.com/spincyc/mythograph/tree/c52f2f3df095b3fd8e1e9d47458529a3edb9fd81)
+
+### Wave 26 · Follow shared epic names and disputed family ties
+
+The epic crosswalk resolves 149 cards and seven episode destinations. Chromium also reproduces stale selection when a node changes on the same sheet. The First Law, Banished Lands, Covenant and two separate McCarthy views supply 326 positioned cards and 395 typed links. Controls distinguish kin, custody, office, payment and reported claims.
+
+[epic-interop](companions-v3/lineages/epic-interop.md) · [first-law-genealogy](companions-v3/lineages/first-law-genealogy.md) · [banished-genealogy](companions-v3/lineages/banished-genealogy.md) · [covenant-genealogy](companions-v3/lineages/covenant-genealogy.md) · [mccarthy-genealogies](companions-v3/lineages/mccarthy-genealogies.md) · [Baseline 4e6c52f](https://github.com/spincyc/mythograph/tree/4e6c52f664ba45a07d3506acce02d7728c08751f)
 
 ## Waves 15–21
 

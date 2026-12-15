@@ -6005,6 +6005,95 @@
       ],
       "confidence": "Full English text inspected. The judgments, magic and chronology belong to this narrative. No Old Norse collation, historical reconstruction of Icelandic law or geographic precision below a named feature.",
       "summary": "Track the disputed term of outlawry, separate the journeys of head and body, then follow a half-brother through a second ordeal in Constantinople."
+    },
+    {
+      "path": "research/companions-v3/lineages/epic-interop.json",
+      "brief": "research/companions-v3/lineages/epic-interop.md",
+      "track": "companions-v3/lineages",
+      "wave": 26,
+      "status": "review-ready",
+      "baseline": "4e6c52f664ba45a07d3506acce02d7728c08751f",
+      "title": "Three epic families | Who can cross the page?",
+      "targets": [
+        "iliad-genealogy",
+        "iliad-timeline",
+        "odyssey-genealogy",
+        "odyssey-timeline",
+        "aeneid-genealogy",
+        "aeneid-timeline"
+      ],
+      "confidence": "Exact live card and event IDs. Identity is editorial. Primary observations refer to three English editions. The Pelops extension and an unnamed father in the shipwreck report limit automatic joins.",
+      "summary": "Bind 149 genealogy cards to 128 scoped identities. Follow Odysseus between a night excursion, his Ithacan family and a survivor’s testimony. Keep Roman roles, disguises and extensions distinct."
+    },
+    {
+      "path": "research/companions-v3/lineages/first-law-genealogy.json",
+      "brief": "research/companions-v3/lineages/first-law-genealogy.md",
+      "track": "companions-v3/lineages",
+      "wave": 26,
+      "status": "review-ready",
+      "baseline": "4e6c52f664ba45a07d3506acce02d7728c08751f",
+      "title": "The First Law | Who inherits the North?",
+      "targets": [
+        "first-law",
+        "first-law-theaters",
+        "first-law-timeline",
+        "first-law-genealogy"
+      ],
+      "confidence": "Primary for the named entries in Alianza’s Spanish cast list. Rereads, recaps and indexed family entries remain secondary. Live-only continuity is inferred. No complete licensed texts.",
+      "summary": "Compare Scale’s named heir with the contest over the Dogman’s protectorate. Trace the royal daughters and Carlot’s Sipani alliance and test Bayaz’s failed coalition against his library recruits."
+    },
+    {
+      "path": "research/companions-v3/lineages/banished-genealogy.json",
+      "brief": "research/companions-v3/lineages/banished-genealogy.md",
+      "track": "companions-v3/lineages",
+      "wave": 26,
+      "status": "review-ready",
+      "baseline": "4e6c52f664ba45a07d3506acce02d7728c08751f",
+      "title": "The Banished Lands · What survives a name?",
+      "targets": [
+        "banished",
+        "banished-timeline",
+        "banished-hierarchy",
+        "banished-genealogy"
+      ],
+      "confidence": "Direct English sample passages and cast lists plus a German publisher excerpt. Wrath uses the publisher synopsis. No complete novels, page equivalence across translations or exact first reveal chapters claimed.",
+      "summary": "Trace two branches from Dun Carreg to Dun Seren. Compare Riv’s changing household in three cast lists and the rival accounts of Erdene’s death."
+    },
+    {
+      "path": "research/companions-v3/lineages/covenant-genealogy.json",
+      "brief": "research/companions-v3/lineages/covenant-genealogy.md",
+      "track": "companions-v3/lineages",
+      "wave": 26,
+      "status": "review-ready",
+      "baseline": "4e6c52f664ba45a07d3506acce02d7728c08751f",
+      "title": "The Chronicles of Thomas Covenant · Who inherits the Land?",
+      "targets": [
+        "covenant",
+        "covenant-phase",
+        "covenant-timeline",
+        "covenant-genealogy"
+      ],
+      "confidence": "Mixed. Author excerpts and retrospective directly checked. Full novels unavailable. Late revelations and portions of the Old Lords and Mithil pedigrees depend on secondary evidence.",
+      "summary": "Follow two children of Thomas, three different kinds of inheritance in the Land and two riders whose appearances mislead Linden across ten novels."
+    },
+    {
+      "path": "research/companions-v3/lineages/mccarthy-genealogies.json",
+      "brief": "research/companions-v3/lineages/mccarthy-genealogies.md",
+      "track": "companions-v3/lineages",
+      "wave": 26,
+      "status": "review-ready",
+      "baseline": "4e6c52f664ba45a07d3506acce02d7728c08751f",
+      "title": "McCarthy | Two families called by other names",
+      "targets": [
+        "blood-meridian",
+        "blood-meridian-timeline",
+        "blood-meridian-genealogy",
+        "border-trilogy",
+        "border-trilogy-timeline",
+        "border-trilogy-genealogy"
+      ],
+      "confidence": "Direct checks limited to public novel excerpts. Later events use chapter guides and criticism. No complete copyrighted volume, draft, film or archival genealogy consulted. Placements and reveal gates are inferred. Live atlas strings serve navigation alone.",
+      "summary": "Toggle uncle and caregiver at the Cross Fours, then compare a refused claim of fatherhood with two sons in Holden’s tale. Two independent sheets link passage evidence to the live route and timeline records."
     }
   ],
   "batches": [
@@ -7025,6 +7114,19 @@
           }
         ]
       }
+    },
+    {
+      "wave": 26,
+      "baseline": "4e6c52f664ba45a07d3506acce02d7728c08751f",
+      "title": "Follow shared epic names and disputed family ties",
+      "findings": "The epic crosswalk resolves 149 cards and seven episode destinations. Chromium also reproduces stale selection when a node changes on the same sheet. The First Law, Banished Lands, Covenant and two separate McCarthy views supply 326 positioned cards and 395 typed links. Controls distinguish kin, custody, office, payment and reported claims.",
+      "paths": [
+        "research/companions-v3/lineages/epic-interop.json",
+        "research/companions-v3/lineages/first-law-genealogy.json",
+        "research/companions-v3/lineages/banished-genealogy.json",
+        "research/companions-v3/lineages/covenant-genealogy.json",
+        "research/companions-v3/lineages/mccarthy-genealogies.json"
+      ]
     }
   ]
 }
