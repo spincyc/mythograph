@@ -1,0 +1,828 @@
+{
+  "id": "expansion-v7/kalevala",
+  "title": "Kalevala | Who receives the Sampo?",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "summary": "Track a promised exchange through nine locks and three roots. When the Sampo breaks, its pieces enter several stories of prosperity and loss. One singer still imagines bringing it back.",
+  "targets": [
+    "kalevala",
+    "kalevala-timeline",
+    "kalevala-genealogy"
+  ],
+  "confidence": "High for the English line references. The map follows names in Crawford and leaves geographic correspondences open.",
+  "edition": {
+    "title": "Elias Lönnrot, Kalevala · John Martin Crawford, PG 5186",
+    "year": 1888,
+    "scope": "The [Gutenberg record](https://www.gutenberg.org/ebooks/5186) identifies compiler and translator. Count UTF-8 lines from one, including headings and blank lines in the 8 July 2025 update. The JSON indexes all fifty runes from each heading to just before the next or the epilogue. Set KALEVALA_5186 to the raw text path for optional digest and heading replay. Lines 1066–1074 acknowledge comparisons with German and Hungarian renderings. No claim here extends to an individual singer’s performance or to Finnish wording.",
+    "territory": "US",
+    "status": "public-domain printed text",
+    "termSource": "term",
+    "exclusions": "No modern translations, editorial additions, digital images or site markup cleared."
+  },
+  "sources": {
+    "edition": {
+      "title": "Elias Lönnrot, Kalevala · John Martin Crawford, PG 5186",
+      "url": "https://www.gutenberg.org/cache/epub/5186/pg5186.txt",
+      "evidence": "primary"
+    },
+    "term": {
+      "title": "Duke Center for the Study of the Public Domain · US copyright terms",
+      "url": "https://cspd.law.duke.edu/publicdomainday/chart/",
+      "evidence": "secondary"
+    }
+  },
+  "cast": [
+    "louhi",
+    "wainamoinen",
+    "daughter",
+    "ilmarinen",
+    "lemminkainen",
+    "ahto"
+  ],
+  "places": [
+    "Pohyola",
+    "Northland",
+    "Forge",
+    "Copper mountain",
+    "Ship",
+    "Alue waters",
+    "Wainola shore",
+    "Wainola",
+    "Horizon"
+  ],
+  "anchors": [
+    {
+      "id": "offer",
+      "source": "edition",
+      "locator": "4185–4204",
+      "actors": [
+        "louhi",
+        "wainamoinen",
+        "daughter"
+      ],
+      "place": "Pohyola",
+      "claim": "Louhi offers a return home and a daughter in exchange for the work.",
+      "mode": "offer",
+      "evidence": "primary",
+      "lines": [
+        4185,
+        4204
+      ],
+      "rune": "VII",
+      "passageSha256": "e8b54a9b7ad34c950d9db4b62a51373fb633bddb7263a20af93e0814cf1c2263"
+    },
+    {
+      "id": "proxy",
+      "source": "edition",
+      "locator": "4206–4226",
+      "actors": [
+        "wainamoinen",
+        "ilmarinen",
+        "louhi"
+      ],
+      "place": "Pohyola",
+      "claim": "The singer volunteers the smith. Louhi names completion as a condition.",
+      "mode": "speech",
+      "evidence": "primary",
+      "lines": [
+        4206,
+        4226
+      ],
+      "rune": "VII",
+      "passageSha256": "f985a96cf9d16fce3b1ed0eee5f316b04f06dbb512be945fec683e0365cc7d1b"
+    },
+    {
+      "id": "wind",
+      "source": "edition",
+      "locator": "5391–5417",
+      "actors": [
+        "ilmarinen",
+        "wainamoinen"
+      ],
+      "place": "Northland",
+      "claim": "A sung storm transports the smith to the northern woods.",
+      "mode": "narration",
+      "evidence": "primary",
+      "lines": [
+        5391,
+        5417
+      ],
+      "rune": "X",
+      "passageSha256": "e49af9ccbff56b837c224e1c6d9ff3c208e4122846aa73fe2fd073374bc524f8"
+    },
+    {
+      "id": "make",
+      "source": "edition",
+      "locator": "5658–5676",
+      "actors": [
+        "ilmarinen"
+      ],
+      "place": "Forge",
+      "claim": "The finished device yields flour, salt and money. Eating, market and storage supply another threefold list.",
+      "mode": "narration",
+      "evidence": "primary",
+      "lines": [
+        5658,
+        5676
+      ],
+      "rune": "X",
+      "passageSha256": "21b9619a25eada29569a441d314137f07bea7d15d32b9372e2669136b36b32ee"
+    },
+    {
+      "id": "lock",
+      "source": "edition",
+      "locator": "5678–5688",
+      "actors": [
+        "louhi"
+      ],
+      "place": "Copper mountain",
+      "claim": "Louhi secures the Sampo with nine locks and three roots, including one below the seabed.",
+      "mode": "narration",
+      "evidence": "primary",
+      "lines": [
+        5678,
+        5688
+      ],
+      "rune": "X",
+      "passageSha256": "0b8d4ae9feff6da1d1511e56b3a218646db804d71862a32ca2fe0683229d354f"
+    },
+    {
+      "id": "decline",
+      "source": "edition",
+      "locator": "5690–5721",
+      "actors": [
+        "daughter",
+        "ilmarinen"
+      ],
+      "place": "Pohyola",
+      "claim": "The daughter resists departure, invoking her freedom and the harvest.",
+      "mode": "reply",
+      "evidence": "primary",
+      "lines": [
+        5690,
+        5721
+      ],
+      "rune": "X",
+      "passageSha256": "c8fd094166bf8d751700529b6c4ac643316521f2531729479c215d3bf9f82c84"
+    },
+    {
+      "id": "report",
+      "source": "edition",
+      "locator": "20237–20250",
+      "actors": [
+        "ilmarinen"
+      ],
+      "place": "Pohyola",
+      "claim": "The smith describes grinding over three days.",
+      "mode": "report",
+      "evidence": "primary",
+      "lines": [
+        20237,
+        20250
+      ],
+      "rune": "XXXVIII",
+      "passageSha256": "7afb2eb84f9833865dcd6909ff59b381d6a671ea8aebbb09f5b03a442f6ac6da"
+    },
+    {
+      "id": "project",
+      "source": "edition",
+      "locator": "20271–20302",
+      "actors": [
+        "ilmarinen",
+        "wainamoinen"
+      ],
+      "place": "Copper mountain",
+      "claim": "The smith puts one root in a cataract. His companion proposes a vessel.",
+      "mode": "speech",
+      "evidence": "primary",
+      "lines": [
+        20271,
+        20302
+      ],
+      "rune": "XXXIX",
+      "passageSha256": "7800e66bccdc7bebaa07b31bcb0012124813be93e6955fb4d7f6a16a2990a564"
+    },
+    {
+      "id": "third",
+      "source": "edition",
+      "locator": "20643–20673",
+      "actors": [
+        "lemminkainen",
+        "wainamoinen",
+        "ilmarinen"
+      ],
+      "place": "Ship",
+      "claim": "The prospective third member identifies the steersman and rower. He receives assent.",
+      "mode": "narration",
+      "evidence": "primary",
+      "lines": [
+        20643,
+        20673
+      ],
+      "rune": "XXXIX",
+      "passageSha256": "03973ffeb5b86466a4ef04fc82ca4984196260ec1d8cfdbf116f3c2a28d50155"
+    },
+    {
+      "id": "share",
+      "source": "edition",
+      "locator": "21348–21377",
+      "actors": [
+        "wainamoinen",
+        "louhi"
+      ],
+      "place": "Pohyola",
+      "claim": "A request to divide the treasure meets refusal.",
+      "mode": "negotiation",
+      "evidence": "primary",
+      "lines": [
+        21348,
+        21377
+      ],
+      "rune": "XLII",
+      "passageSha256": "2ddecb353526c24482ecf7c9c61b500bd32d02f03ae972f8bf8e2e216c12c1e3"
+    },
+    {
+      "id": "open",
+      "source": "edition",
+      "locator": "21406–21431",
+      "actors": [
+        "wainamoinen",
+        "ilmarinen"
+      ],
+      "place": "Copper mountain",
+      "claim": "Sleep, song and the treatment of hinges precede the opening.",
+      "mode": "narration",
+      "evidence": "primary",
+      "lines": [
+        21406,
+        21431
+      ],
+      "rune": "XLII",
+      "passageSha256": "fd044f8b2d0994d754398622cb1e001cfe1f759b981fffc87dfc986e825e7672"
+    },
+    {
+      "id": "lift",
+      "source": "edition",
+      "locator": "21453–21482",
+      "actors": [
+        "lemminkainen",
+        "wainamoinen",
+        "ilmarinen"
+      ],
+      "place": "Ship",
+      "claim": "The object resists until an ox and plough loosen the roots. The vessel receives it.",
+      "mode": "narration",
+      "evidence": "primary",
+      "lines": [
+        21453,
+        21482
+      ],
+      "rune": "XLII",
+      "passageSha256": "48b826b7af6dd68d890d6a13f5c8d56576095ed4caa510b981e8cdc11fd4bb3a"
+    },
+    {
+      "id": "notice",
+      "source": "edition",
+      "locator": "21623–21636",
+      "actors": [
+        "louhi"
+      ],
+      "place": "Copper mountain",
+      "claim": "The empty chamber confirms the loss for Louhi.",
+      "mode": "narration",
+      "evidence": "primary",
+      "lines": [
+        21623,
+        21636
+      ],
+      "rune": "XLII",
+      "passageSha256": "2ff46cb2632ca7b633aaae396e394b66797afaa4010069c440ebb91fa1ad7da0"
+    },
+    {
+      "id": "refuse",
+      "source": "edition",
+      "locator": "22069–22082",
+      "actors": [
+        "louhi",
+        "wainamoinen"
+      ],
+      "place": "Ship",
+      "claim": "Another proposal fails and Louhi seizes the Sampo.",
+      "mode": "narration",
+      "evidence": "primary",
+      "lines": [
+        22069,
+        22082
+      ],
+      "rune": "XLIII",
+      "passageSha256": "2ebca38a3ae40538414f6e5e34186ea57039c48b334ce23add87a366b5ac468a"
+    },
+    {
+      "id": "break",
+      "source": "edition",
+      "locator": "22119–22132",
+      "actors": [
+        "louhi",
+        "ahto"
+      ],
+      "place": "Alue waters",
+      "claim": "The Sampo breaks. The sea gains riches.",
+      "mode": "narration",
+      "evidence": "primary",
+      "lines": [
+        22119,
+        22132
+      ],
+      "rune": "XLIII",
+      "passageSha256": "44589523bcf6aaf5f0529c4f2ad5c24fc5bbea5f265e12ecf3d7001fc488e323"
+    },
+    {
+      "id": "drift",
+      "source": "edition",
+      "locator": "22134–22149",
+      "actors": [
+        "wainamoinen"
+      ],
+      "place": "Wainola shore",
+      "claim": "Drifting pieces prompt a forecast of abundance.",
+      "mode": "narration",
+      "evidence": "primary",
+      "lines": [
+        22134,
+        22149
+      ],
+      "rune": "XLIII",
+      "passageSha256": "abc6a58a84bf0826537856225f89a8432ef5250398cd4ba325cbb058e720d0cb"
+    },
+    {
+      "id": "north",
+      "source": "edition",
+      "locator": "22220–22228",
+      "actors": [
+        "louhi"
+      ],
+      "place": "Pohyola",
+      "claim": "Louhi returns with remnants and the account explains scarcity.",
+      "mode": "narration",
+      "evidence": "primary",
+      "lines": [
+        22220,
+        22228
+      ],
+      "rune": "XLIII",
+      "passageSha256": "8e3f9ba7cf7b7dbd339d66e2e3a3a114c3e0d874aa09a8cc5d370dd321c7110b"
+    },
+    {
+      "id": "recover",
+      "source": "edition",
+      "locator": "22230–22250",
+      "actors": [
+        "wainamoinen"
+      ],
+      "place": "Wainola shore",
+      "claim": "The singer gathers fragments and asks for plenty.",
+      "mode": "narration",
+      "evidence": "primary",
+      "lines": [
+        22230,
+        22250
+      ],
+      "rune": "XLIII",
+      "passageSha256": "ee8c89e3df05ffb849cdd6868aac3fce9d2f7d18e36fd904a5bb53347f7275ad"
+    },
+    {
+      "id": "future",
+      "source": "edition",
+      "locator": "25260–25273",
+      "actors": [
+        "wainamoinen"
+      ],
+      "place": "Wainola",
+      "claim": "The singer imagines returning with the Sampo.",
+      "mode": "forecast",
+      "evidence": "primary",
+      "lines": [
+        25260,
+        25273
+      ],
+      "rune": "L",
+      "passageSha256": "8fca471e17227ab8cbc1b559f8b2e9542f5eb0e62f8ea9031c44286cc797f331"
+    },
+    {
+      "id": "sail",
+      "source": "edition",
+      "locator": "25275–25288",
+      "actors": [
+        "wainamoinen"
+      ],
+      "place": "Horizon",
+      "claim": "His vessel reaches a distant anchorage.",
+      "mode": "narration",
+      "evidence": "primary",
+      "lines": [
+        25275,
+        25288
+      ],
+      "rune": "L",
+      "passageSha256": "0020b2ae851ae7eee48880723b79dc56b1f72f955cf9ae97913bce241f085212"
+    }
+  ],
+  "reading": {
+    "evidence": "inferred",
+    "ordering": "Selected passages follow print order. Use the raw file lines below, inclusive.",
+    "sequence": [
+      "offer",
+      "proxy",
+      "wind",
+      "make",
+      "lock",
+      "decline",
+      "report",
+      "project",
+      "third",
+      "share",
+      "open",
+      "lift",
+      "notice",
+      "refuse",
+      "break",
+      "drift",
+      "north",
+      "recover",
+      "future",
+      "sail"
+    ],
+    "coordinates": null,
+    "elapsedHours": null
+  },
+  "model": {
+    "evidence": "inferred",
+    "rawSha256": "e98322160b0161120f0d0ceda251ca7f12a38915d33db6d9517734f4489d6017",
+    "runes": [
+      {
+        "rune": "I",
+        "first": 1238,
+        "title": "BIRTH OF WAINAMOINEN.",
+        "last": 1515
+      },
+      {
+        "rune": "II",
+        "first": 1516,
+        "title": "WAINAMOINEN’S SOWING.",
+        "last": 1949
+      },
+      {
+        "rune": "III",
+        "first": 1950,
+        "title": "WAINAMOINEN AND YOUKAHAINEN.",
+        "last": 2644
+      },
+      {
+        "rune": "IV",
+        "first": 2645,
+        "title": "THE FATE OF AINO.",
+        "last": 3271
+      },
+      {
+        "rune": "V",
+        "first": 3272,
+        "title": "WAINAVOINEN’S LAMENTATION.",
+        "last": 3558
+      },
+      {
+        "rune": "VI",
+        "first": 3559,
+        "title": "WAINAMOINEN’S HAPLESS JOURNEY.",
+        "last": 3830
+      },
+      {
+        "rune": "VII",
+        "first": 3831,
+        "title": "WAINAMOINEN’S RESCUE.",
+        "last": 4259
+      },
+      {
+        "rune": "VIII",
+        "first": 4260,
+        "title": "MAIDEN OF THE RAINBOW.",
+        "last": 4569
+      },
+      {
+        "rune": "IX",
+        "first": 4570,
+        "title": "ORIGIN OF IRON.",
+        "last": 5194
+      },
+      {
+        "rune": "X",
+        "first": 5195,
+        "title": "ILMARINEN FORGES THE SAMPO.",
+        "last": 5786
+      },
+      {
+        "rune": "XI",
+        "first": 5787,
+        "title": "LEMMINKAINEN’S LAMENT.",
+        "last": 6267
+      },
+      {
+        "rune": "XII",
+        "first": 6268,
+        "title": "KYLLIKKI’S BROKEN VOW.",
+        "last": 6834
+      },
+      {
+        "rune": "XIII",
+        "first": 6835,
+        "title": "LEMMINIKAINEN’S SECOND WOOING.",
+        "last": 7158
+      },
+      {
+        "rune": "XIV",
+        "first": 7159,
+        "title": "DEATH OF LEMMINKAINEN.",
+        "last": 7691
+      },
+      {
+        "rune": "XV",
+        "first": 7692,
+        "title": "LEMMINKAINEN’S RESTORATION.",
+        "last": 8450
+      },
+      {
+        "rune": "XVI",
+        "first": 8451,
+        "title": "WAINAMOINEN’S BOAT-BUILDING.",
+        "last": 8952
+      },
+      {
+        "rune": "XVII",
+        "first": 8953,
+        "title": "WAINAMOINEN FINDS THE LOST-WORD.",
+        "last": 9578
+      },
+      {
+        "rune": "XVIII",
+        "first": 9579,
+        "title": "THE RIVAL SUITORS.",
+        "last": 10352
+      },
+      {
+        "rune": "XIX",
+        "first": 10353,
+        "title": "ILMARINEN’S WOOING.",
+        "last": 10929
+      },
+      {
+        "rune": "XX",
+        "first": 10930,
+        "title": "THE BREWING OF BEER.",
+        "last": 11619
+      },
+      {
+        "rune": "XXI",
+        "first": 11620,
+        "title": "ILMARINEN’S WEDDING-FEAST.",
+        "last": 12079
+      },
+      {
+        "rune": "XXII",
+        "first": 12080,
+        "title": "THE BRIDE’S FAREWELL.",
+        "last": 12615
+      },
+      {
+        "rune": "XXIII",
+        "first": 12616,
+        "title": "OSMOTAR THE BRIDE-ADVISER.",
+        "last": 13523
+      },
+      {
+        "rune": "XXIV",
+        "first": 13524,
+        "title": "THE BRIDE’S FAREWELL.",
+        "last": 14067
+      },
+      {
+        "rune": "XXV",
+        "first": 14068,
+        "title": "WAINAMOINEN’S WEDDING-SONGS.",
+        "last": 14756
+      },
+      {
+        "rune": "XXVI",
+        "first": 14757,
+        "title": "ORIGIN OF THE SERPENT.",
+        "last": 15558
+      },
+      {
+        "rune": "XXVII",
+        "first": 15559,
+        "title": "THE UNWELCOME GUEST.",
+        "last": 15999
+      },
+      {
+        "rune": "XXVIII",
+        "first": 16000,
+        "title": "THE MOTHER’S COUNSEL.",
+        "last": 16311
+      },
+      {
+        "rune": "XXIX",
+        "first": 16312,
+        "title": "THE ISLE OF REFUGE.",
+        "last": 16950
+      },
+      {
+        "rune": "XXX",
+        "first": 16951,
+        "title": "THE FROST-FIEND.",
+        "last": 17467
+      },
+      {
+        "rune": "XXXI",
+        "first": 17468,
+        "title": "KULLERWOINEN SON OF EVIL.",
+        "last": 17877
+      },
+      {
+        "rune": "XXXII",
+        "first": 17878,
+        "title": "KULLERVO AS A SHEPHERD.",
+        "last": 18379
+      },
+      {
+        "rune": "XXXIII",
+        "first": 18380,
+        "title": "KULLERVO AND THE CHEAT-CAKE.",
+        "last": 18675
+      },
+      {
+        "rune": "XXXIV",
+        "first": 18676,
+        "title": "KULLERVO FINDS HIS TRIBE-FOLK.",
+        "last": 18933
+      },
+      {
+        "rune": "XXXV",
+        "first": 18934,
+        "title": "KULLERVO’S EVIL DEEDS.",
+        "last": 19325
+      },
+      {
+        "rune": "XXXVI",
+        "first": 19326,
+        "title": "KULLERWOINEN’S VICTORY AND DEATH.",
+        "last": 19693
+      },
+      {
+        "rune": "XXXVII",
+        "first": 19694,
+        "title": "ILMARINEN’S BRIDE OF GOLD.",
+        "last": 19945
+      },
+      {
+        "rune": "XXXVIII",
+        "first": 19946,
+        "title": "ILMARINEN’S FRUITLESS WOOING.",
+        "last": 20266
+      },
+      {
+        "rune": "XXXIX",
+        "first": 20267,
+        "title": "WAINAMOINEN’S SAILING.",
+        "last": 20697
+      },
+      {
+        "rune": "XL",
+        "first": 20698,
+        "title": "BIRTH OF THE HARP.",
+        "last": 21053
+      },
+      {
+        "rune": "XLI",
+        "first": 21054,
+        "title": "WAINAMOINEN’S HARP-SONGS.",
+        "last": 21314
+      },
+      {
+        "rune": "XLII",
+        "first": 21315,
+        "title": "CAPTURE OF THE SAMPO.",
+        "last": 21871
+      },
+      {
+        "rune": "XLIII",
+        "first": 21872,
+        "title": "THE SAMPO LOST IN THE SEA.",
+        "last": 22282
+      },
+      {
+        "rune": "XLIV",
+        "first": 22283,
+        "title": "BIRTH OF THE SECOND HARP.",
+        "last": 22600
+      },
+      {
+        "rune": "XLV",
+        "first": 22601,
+        "title": "BIRTH OF THE NINE DISEASES.",
+        "last": 22912
+      },
+      {
+        "rune": "XLVI",
+        "first": 22913,
+        "title": "OTSO THE HONEY-EATER.",
+        "last": 23514
+      },
+      {
+        "rune": "XLVII",
+        "first": 23515,
+        "title": "LOUHI STEALS SUN, MOON, AND FIRE.",
+        "last": 23895
+      },
+      {
+        "rune": "XLVIII",
+        "first": 23896,
+        "title": "CAPTURE OF THE FIRE-FISH.",
+        "last": 24245
+      },
+      {
+        "rune": "XLIX",
+        "first": 24246,
+        "title": "RESTORATION OF THE SUN AND MOON.",
+        "last": 24737
+      },
+      {
+        "rune": "L",
+        "first": 24738,
+        "title": "MARIATTA—WAINAMOINEN’S DEPARTURE.",
+        "last": 25294
+      }
+    ],
+    "custody": [
+      "make",
+      "lock",
+      "open",
+      "lift",
+      "break"
+    ],
+    "branches": [
+      [
+        "break",
+        "drift",
+        "recover"
+      ],
+      [
+        "break",
+        "north"
+      ]
+    ],
+    "locks": 9,
+    "roots": 3,
+    "spouseAtDecline": null,
+    "restored": null
+  },
+  "disputes": [
+    {
+      "evidence": "disputed",
+      "limit": "The second root has different settings in X and XXXIX. A single surveyed position would erase the discrepancy. No total mass or number of fragments is given."
+    }
+  ],
+  "plates": [
+    {
+      "title": "Who committed whom?",
+      "anchors": [
+        "offer",
+        "proxy",
+        "wind",
+        "decline"
+      ],
+      "design": "Draw promise arrows from their speakers. Select the daughter to hear her answer before adding a marriage edge.",
+      "evidence": "inferred"
+    },
+    {
+      "title": "Two mountains",
+      "anchors": [
+        "lock",
+        "project",
+        "open",
+        "lift"
+      ],
+      "design": "Toggle the second root between two labels on the same schematic cross-section. Advance through access and movement separately.",
+      "evidence": "inferred"
+    },
+    {
+      "title": "After the break",
+      "anchors": [
+        "break",
+        "drift",
+        "north",
+        "recover",
+        "future"
+      ],
+      "design": "Split the object ledger into sea, north and shore. Leave all widths equal and show the future song in a different tense.",
+      "evidence": "inferred"
+    }
+  ],
+  "selfCheck": "from pathlib import Path\nimport json, copy, hashlib, os\nif not __debug__: raise RuntimeError(\"Enable assertions\")\nd=json.loads(Path(\"research/expansion-v7/kalevala.json\").read_text(encoding=\"utf-8\"))\ndef check(x):\n a={r['id']:r for r in x['anchors']}\n assert len(a)==len(x['anchors'])==20\n assert x['edition']['year']==1888 and x['edition']['status']=='public-domain printed text' and x['edition']['territory']=='US'\n r=x['reading']\n assert list(a)==r['sequence'] and r['coordinates'] is None and r['elapsedHours'] is None\n assert r['evidence']==x['model']['evidence']=='inferred' and x['disputes'][0]['evidence']=='disputed'\n assert x['cast']==list(dict.fromkeys(c for row in a.values() for c in row['actors']))\n assert x['places']==list(dict.fromkeys(row['place'] for row in a.values()))\n assert set(x['sources'])=={row['source'] for row in a.values()}|{'term','edition'}\n for row in a.values():\n  src=x['sources'][row['source']]\n  assert src['url'].startswith('https://') and row['locator'] and row['claim'] and row['mode']\n  assert row['evidence']==src['evidence'] and row['evidence'] in ('primary','secondary')\n assert len(x['plates'])==3\n for p in x['plates']:\n  assert p['evidence']=='inferred' and p['anchors'] and set(p['anchors'])<=set(a)\n m=x['model']\n u=m['runes']\n assert len(u)==50 and u[0]['first']==1238 and u[-1]['last']==25294\n assert all(v['last']+1==w['first'] for v,w in zip(u,u[1:]))\n for row in a.values():\n  l,h=row['lines']\n  assert row['locator']==f'{l}–{h}' and [v['rune'] for v in u if v['first']<=l<=h<=v['last']]==[row['rune']]\n assert (m['roots'],m['locks'])==(3,9) and m['spouseAtDecline'] is None\n assert m['custody']==['make','lock','open','lift','break'] and m['branches']==[['break','drift','recover'],['break','north']]\n assert m['restored'] is None and a['future']['mode']=='forecast'\n assert a['project']['mode']=='speech' and a['lock']['mode']=='narration'\n reviewed=[x['sources'],x['anchors']]\n encoded=json.dumps(reviewed,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()\n assert hashlib.sha256(encoded).hexdigest()=='52c9b2fcf60ab345e619e9b1b628f0a142d28fa85e260f8516b745e98c7280fb'\ncheck(d)\nmutations=[\n ('source URL drift',lambda x:x['sources']['edition'].update(url='https://example.org/other-edition')),\n ('claim drift',lambda x:x['anchors'][0].update(claim='a different account')),\n ('dangling place',lambda x:x['anchors'][0].update(place='absent')),\n ('missing source',lambda x:x['anchors'][0].update(source='lost')),\n ('upgrade design',lambda x:x['plates'][0].update(evidence='primary')),\n ('broken plate',lambda x:x['plates'][1]['anchors'].append('lost')),\n ('fabricated clock',lambda x:x['reading'].update(elapsedHours=12)),\n ('duplicate id',lambda x:x['anchors'].append(x['anchors'][0])),\n ('settled dispute',lambda x:x['disputes'][0].update(evidence='primary')),\n ('lock and root count',lambda x:x['model'].update(roots=9)),\n ('premature marriage',lambda x:x['model'].update(spouseAtDecline='ilmarinen')),\n ('wrong rune',lambda x:x['anchors'][0].update(rune='I')),\n ('reassembled',lambda x:x['model'].update(restored=True)),\n ('erased north',lambda x:x['model']['branches'].pop()),\n]\nfor label,change in mutations:\n bad=copy.deepcopy(d)\n change(bad)\n try: check(bad)\n except (AssertionError, KeyError): pass\n else: raise AssertionError(label)\nif os.getenv('KALEVALA_5186'):\n raw=Path(os.environ['KALEVALA_5186']).read_bytes()\n assert hashlib.sha256(raw).hexdigest()==d['model']['rawSha256']\n lines=raw.decode().splitlines()\n for v in d['model']['runes']:\n  i=v['first']-1\n  assert lines[i:i+2]==['RUNE '+v['rune']+'.',v['title']]\n for row in d['anchors']:\n  l,h=row['lines']\n  assert hashlib.sha256(('\\n'.join(lines[l-1:h])).encode()).hexdigest()==row['passageSha256']\nprint('PASS',len(mutations))\n"
+}
