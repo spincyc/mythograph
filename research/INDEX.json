@@ -7554,6 +7554,44 @@
       ],
       "confidence": "High for checked-in identities, compact JSON deltas and reproducible baseline counts. Proposed destinations, sequencing and byte reserves require engineering review and measurements after integration.",
       "summary": "Assign all 362 pairs to five engineering stages and 17 lanes, preserve 297 reviewed priorities, budget the first release and schedule shared catalogue changes after independent tests."
+    },
+    {
+      "path": "research/audit-v3/comparisons-25-audit.json",
+      "brief": "research/audit-v3/comparisons-25-audit.md",
+      "track": "audit-v3",
+      "wave": 36,
+      "status": "review-ready",
+      "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+      "title": "Where 226 comparison cards and 132 proposed tour stops land",
+      "targets": [
+        "data/comparisons.json",
+        "atlas/reader/compare.js",
+        "atlas/reader/main.js",
+        "atlas/reader/dynamic-ui.js",
+        "atlas/bible/reader.js",
+        "research/ux-v2/tours-and-bookmarks.json",
+        "research/tours-v2"
+      ],
+      "confidence": "High for file identities, verse lines, parameter transfer and reader branches at this revision. Browser visibility and external claims require separate review.",
+      "summary": "All eleven comparison corrections landed. Seven historical pointers shifted. Two tour checks now fail although their event hashes still resolve. The reader labels inferred evidence Primary and has no direct Bible hash handler."
+    },
+    {
+      "path": "research/audit-v3/bible-travels-and-citations-audit.json",
+      "brief": "research/audit-v3/bible-travels-and-citations-audit.md",
+      "track": "audit-v3",
+      "wave": 36,
+      "status": "review-ready",
+      "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+      "title": "Eight journeys, a missing chapter and four era labels",
+      "targets": [
+        "data/bible/travels",
+        "data/moby-dick-concordance",
+        "atlas/render/genealogy.js",
+        "tests/canon-oracles.test.js",
+        "tools/check.js"
+      ],
+      "confidence": "High for Git objects, local text, renderer probes and token positions. Three external secondary sources could not be read. No historical geolocation is certified.",
+      "summary": "Check 124 stops against 104 Douay addresses, trace 2,270 source references and distinguish the four live Melville rows from a verified fifth. Four era cards expose future names or omit uncertainty."
     }
   ],
   "batches": [
@@ -8832,6 +8870,16 @@
       "paths": [
         "research/verification-v4/corpus-integrity-audit.json",
         "research/verification-v4/master-integration-index.json"
+      ]
+    },
+    {
+      "wave": 36,
+      "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+      "title": "Audit reader destinations, scripture and engineering changes",
+      "findings": "The audit covers 96 changed engineering paths, 226 comparison cards, 132 proposed tour stops and 124 new Bible stops. Seven historical offsets moved. The reader mislabels inferred evidence. Chapter 96 remains unavailable on the live concordance, and this revision has no canon linter under tools/.",
+      "paths": [
+        "research/audit-v3/comparisons-25-audit.json",
+        "research/audit-v3/bible-travels-and-citations-audit.json"
       ]
     }
   ]

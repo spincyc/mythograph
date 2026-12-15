@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 364 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 366 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
@@ -15,6 +15,16 @@ Explore the [catalogue of 144 collections](unification-v3/corpus-taxonomy.md) or
 | Reader controls | [Tours and bookmarks](ux-v2/tours-and-bookmarks.md) and [keyboard navigation](ux-v2/a11y-spatial.md) | Spoiler filtering starts off. User testing with assistive technology remains open. |
 
 The original [a27137e baseline](https://github.com/spincyc/mythograph/tree/a27137ebc4820d3baa693905627d3e682ca89366) applies to the first audits. Historical counts below refer to their respective editions.
+
+## Waves 36–40
+
+The [engineering baseline](https://github.com/spincyc/mythograph/tree/44e8bd58c057771bb9ca1416b1f7bb99342aa932) is the Wave 35 tree. Each later batch uses that same reference. The checks run offline from the repository root. Review the Python in `selfCheck` before running it with assertions enabled.
+
+### Wave 36 · Audit reader destinations, scripture and engineering changes
+
+The audit covers 96 changed engineering paths, 226 comparison cards, 132 proposed tour stops and 124 new Bible stops. Seven historical offsets moved. The reader mislabels inferred evidence. Chapter 96 remains unavailable on the live concordance, and this revision has no canon linter under tools/.
+
+[comparisons-25-audit](audit-v3/comparisons-25-audit.md) · [bible-travels-and-citations-audit](audit-v3/bible-travels-and-citations-audit.md)
 
 ## Waves 29–35
 

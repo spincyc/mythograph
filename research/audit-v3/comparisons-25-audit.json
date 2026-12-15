@@ -1,0 +1,4420 @@
+{
+  "id": "comparisons-25-audit",
+  "title": "Where 226 comparison cards and 132 proposed tour stops land",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "targets": [
+    "data/comparisons.json",
+    "atlas/reader/compare.js",
+    "atlas/reader/main.js",
+    "atlas/reader/dynamic-ui.js",
+    "atlas/bible/reader.js",
+    "research/ux-v2/tours-and-bookmarks.json",
+    "research/tours-v2"
+  ],
+  "confidence": "High for file identities, verse lines, parameter transfer and reader branches at this revision. Browser visibility and external claims require separate review.",
+  "summary": "All eleven comparison corrections landed. Seven historical pointers shifted. Two tour checks now fail although their event hashes still resolve. The reader labels inferred evidence Primary and has no direct Bible hash handler.",
+  "evidence": {
+    "primary": "Checked-in code, catalogue and bundled text are the direct witnesses for the behavior reported here.",
+    "secondary": "The previous comparison and tour reviews supply historical expectations. Each row preserves the originating witness classification.",
+    "inferred": "Navigation remedies and camera positions remain editorial.",
+    "disputed": "Retain opposed testimony and disputed dates independently of the evidence class of a passage."
+  },
+  "rows": [
+    {
+      "key": "siege/0",
+      "route": "#bible/2KI/6:24",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "4 Kings 6:24",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 9696,
+      "verseSha256": "6c15c9320141c98d16df161d6ab07d9843fb4a56ce98190d414146977f82ce20",
+      "standalone": "bible.html#2KI/6:24"
+    },
+    {
+      "key": "siege/1",
+      "route": "#bible/2KI/6:25",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "4 Kings 6:25",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 9697,
+      "verseSha256": "8e8a45d292d881a26b1f49b778b976a109908a25ab7bccf84f5de84d54ce0c0e",
+      "standalone": "bible.html#2KI/6:25"
+    },
+    {
+      "key": "siege/2",
+      "route": "#black-company-timeline?event=bc-siege",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Bleak Seasons 1 → 2 → 4",
+      "scope": "Relative time in the ten selected Annals · Primary witness",
+      "calendar": "Relative time in the ten selected Annals",
+      "localDate": "During Lady’s campaign",
+      "dateCertainty": "canonical",
+      "targetLocator": "Bleak Seasons · The first siege sequence",
+      "pointer": "/events/21"
+    },
+    {
+      "key": "siege/3",
+      "route": "#black-company-flow?preset=dejagore-false-death",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Bleak Seasons · Dejagore siege and split custody of the Annals",
+      "scope": "Company Annals attrition flow · Primary witness",
+      "state": {
+        "step": 5,
+        "lens": "croaker-captivity"
+      },
+      "pointer": "/dynamic/presets/1"
+    },
+    {
+      "key": "siege/4",
+      "route": "#red-rising-timeline?event=mercury-iron-rain",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Iron Gold, The Fall of Mercury, closing descent",
+      "scope": "The fall of Octavia and the Solar War · Primary witness",
+      "calendar": "The fall of Octavia and the Solar War",
+      "localDate": "Ten years after Octavia",
+      "dateCertainty": "canonical",
+      "targetLocator": "Iron Gold · The Fall of Mercury",
+      "pointer": "/events/25"
+    },
+    {
+      "key": "siege/5",
+      "route": "#red-rising-timeline?event=mercury-iron-rain",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Iron Gold, Part I, Darrow, Via Triumphia",
+      "scope": "The fall of Octavia and the Solar War · Primary witness",
+      "calendar": "The fall of Octavia and the Solar War",
+      "localDate": "Ten years after Octavia",
+      "dateCertainty": "canonical",
+      "targetLocator": "Iron Gold · The Fall of Mercury",
+      "pointer": "/events/25"
+    },
+    {
+      "key": "siege/6",
+      "route": "#red-rising-mercury",
+      "chart": "land",
+      "evidence": "primary",
+      "locator": "Iron Gold & Dark Age · Heliopolis, Tyche, and the Ladon",
+      "scope": "753–754 PCE · Planetary theater chart"
+    },
+    {
+      "key": "siege/7",
+      "route": "#malazan-chain-flow?preset=refugee-sanctuary-arc",
+      "chart": "diagram",
+      "evidence": "secondary",
+      "locator": "Deadhouse Gates · Seven Cities march to Aren",
+      "scope": "1164 BS on this plate · Secondary estimate",
+      "state": {
+        "lens": "secondary"
+      },
+      "pointer": "/dynamic/presets/3"
+    },
+    {
+      "key": "succession/0",
+      "route": "#bible/1KI/1:5",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "3 Kings 1:5",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 8719,
+      "verseSha256": "10568aefc445dcbf618efc29211302568f6c6627979f228354c970eafcd1966b",
+      "standalone": "bible.html#1KI/1:5"
+    },
+    {
+      "key": "succession/1",
+      "route": "#bible/1KI/1:39",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "3 Kings 1:39",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 8753,
+      "verseSha256": "de8066fff33eb45b122ced805a00e5e26e741f744b48969aa74304a8636d2302",
+      "standalone": "bible.html#1KI/1:39"
+    },
+    {
+      "key": "succession/2",
+      "route": "#bible/1CH/29:22",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "1 Paralipomenon 29:22",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 11182,
+      "verseSha256": "a12752a9d4a1834d8a13117cc16aa191c200fd7a04ae4e24a5f499b7da41364c",
+      "standalone": "bible.html#1CH/29:22"
+    },
+    {
+      "key": "succession/3",
+      "route": "#elric-timeline?event=el-regent",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Elric of Melniboné, Book One, opening court on the Ruby Throne",
+      "scope": "DAW story order, 1977 · Primary witness",
+      "calendar": "DAW story order, 1977",
+      "localDate": "Before the voyages",
+      "dateCertainty": null,
+      "targetLocator": "Elric of Melniboné · Yyrkoon spared",
+      "pointer": "/events/6"
+    },
+    {
+      "key": "succession/4",
+      "route": "#banished-timeline?event=bn-dun-carreg",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Cast, p. ix, Ardan, Brenin to Evnis",
+      "scope": "Halvor’s tradition, the God-War and its aftermath · Primary witness",
+      "calendar": "Halvor’s tradition, the God-War and its aftermath",
+      "localDate": "Fall of Ardan’s stronghold",
+      "dateCertainty": "canonical",
+      "targetLocator": "Malice · The opened gates",
+      "pointer": "/events/7"
+    },
+    {
+      "key": "succession/5",
+      "route": "#green-bone-timeline?event=gb-hilo-pillar",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Jade City, Jade War and Jade Legacy, principal character lists, No Peak",
+      "scope": "Generations of the Kaul family · Primary witness",
+      "calendar": "Generations of the Kaul family",
+      "localDate": "After Lan’s death",
+      "dateCertainty": null,
+      "targetLocator": "Jade City · The succession",
+      "pointer": "/events/8"
+    },
+    {
+      "key": "succession/6",
+      "route": "#asoiaf-timeline?event=asoiaf-ned-death",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "A Clash of Kings, Tyrion I · Compare the next board for the letter. This link opens A Game of Thrones, Arya V.",
+      "scope": "After the Conquest · Primary witness",
+      "calendar": "After the Conquest",
+      "localDate": "298 AC",
+      "dateCertainty": "inferred",
+      "targetLocator": "A Game of Thrones · Arya V, the Great Sept",
+      "pointer": "/events/23"
+    },
+    {
+      "key": "succession/7",
+      "route": "#asoiaf-board?preset=seal-to-bargain-spine",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "A Clash of Kings · Tyrion I, Small Council letter and dispute",
+      "scope": "299 AC · Constitutional authority plate",
+      "state": {
+        "mode": "chain-only"
+      },
+      "pointer": "/dynamic/presets/2"
+    },
+    {
+      "key": "succession/8",
+      "route": "#dune-board?preset=caladan-opening-briefing",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Dune, Book I · Caladan, Paul recalls Hawat on the grant",
+      "scope": "10191 AG · Primary Caladan briefing",
+      "state": {
+        "mode": "caladan-briefing"
+      },
+      "pointer": "/dynamic/presets/0"
+    },
+    {
+      "key": "succession/9",
+      "route": "#red-rising-timeline?event=fall-of-luna",
+      "chart": "timeline",
+      "evidence": "secondary",
+      "locator": "Morning Star 63–64, Silence and Hail",
+      "scope": "The fall of Octavia and the Solar War · Secondary witness",
+      "calendar": "The fall of Octavia and the Solar War",
+      "localDate": "The fall of Octavia",
+      "dateCertainty": "canonical",
+      "targetLocator": "Morning Star · The bunker on Luna",
+      "pointer": "/events/21"
+    },
+    {
+      "key": "succession/10",
+      "route": "#malazan-timeline?event=mal-midnight-tides",
+      "chart": "timeline",
+      "evidence": "secondary",
+      "locator": "Midnight Tides 11 and 25, imperial proclamation and campaign",
+      "scope": "Burn’s Sleep and relative sequence · Secondary witness",
+      "calendar": "Burn’s Sleep and relative sequence",
+      "localDate": "c. 1161 BS · disputed",
+      "dateCertainty": "disputed",
+      "targetLocator": "Midnight Tides · fall of the royal city",
+      "pointer": "/events/28"
+    },
+    {
+      "key": "patronage/0",
+      "route": "#bible/EST/6:2",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Esther 6:2",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 12789,
+      "verseSha256": "fc1fa6c701d4db68d8da18470fa7fac0120a3c1e8edffb5d34c0ae8078220c63",
+      "standalone": "bible.html#EST/6:2"
+    },
+    {
+      "key": "patronage/1",
+      "route": "#bible/EST/6:3",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Esther 6:3",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 12790,
+      "verseSha256": "112dd312abd616cbafcac751751202dcf489e26e4088b67db42da03273cfa3ae",
+      "standalone": "bible.html#EST/6:3"
+    },
+    {
+      "key": "patronage/2",
+      "route": "#banished-timeline?event=bn-dun-carreg",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Cast, p. ix, Ardan, Brenin to Evnis",
+      "scope": "Halvor’s tradition, the God-War and its aftermath · Primary witness",
+      "calendar": "Halvor’s tradition, the God-War and its aftermath",
+      "localDate": "Fall of Ardan’s stronghold",
+      "dateCertainty": "canonical",
+      "targetLocator": "Malice · The opened gates",
+      "pointer": "/events/7"
+    },
+    {
+      "key": "patronage/3",
+      "route": "#banished-hierarchy?preset=evnis-cambren-coalition",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Valour · Ardan, Brenin, Evnis, and Cambren entries",
+      "scope": "Valour Cast of Characters pp. ix–xi · Primary roster",
+      "state": {
+        "lens": "era:cambren-coup",
+        "focusId": "evnis"
+      },
+      "pointer": "/dynamic/presets/3"
+    },
+    {
+      "key": "patronage/4",
+      "route": "#border-trilogy-timeline?event=bt-purisima",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "All the Pretty Horses II, horse work, the trough conversation, introduction to Alfonsa before the chess game, Rawlins’s warning",
+      "scope": "20th-Century US–Mexico Borderlands Gregorian Chronology · Primary witness",
+      "calendar": "20th-Century US–Mexico Borderlands Gregorian Chronology",
+      "localDate": "At the ranch",
+      "dateCertainty": "inferred",
+      "targetLocator": "All the Pretty Horses · II · La Purísima",
+      "pointer": "/events/4"
+    },
+    {
+      "key": "patronage/5",
+      "route": "#hyperion-timeline?event=final-pilgrimage-begins",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Prologue, treeship rendezvous and intelligence caveat",
+      "scope": "Before and after the Fall of the WorldWeb (AF) · Primary witness",
+      "calendar": "Before and after the Fall of the WorldWeb (AF)",
+      "localDate": "Eve of the Fall",
+      "dateCertainty": null,
+      "targetLocator": "Hyperion · Prologue and the sea of grass",
+      "pointer": "/events/9"
+    },
+    {
+      "key": "patronage/6",
+      "route": "#hyperion-epistemic?preset=suspicion-boundary-rule",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Hyperion, Prologue · Gladstone's intelligence warning to the Consul",
+      "scope": "Pre-Fall WorldWeb · Primary prologue epistemic scope",
+      "state": {
+        "lens": "z-uncertainty",
+        "focusId": "claim-4"
+      },
+      "pointer": "/dynamic/presets/1"
+    },
+    {
+      "key": "patronage/7",
+      "route": "#first-law-board?preset=debt-leash-chain",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "The First Law cycle · Banking house loans and royal appointments",
+      "scope": "Union Years (AU) · Institutional leverage board",
+      "state": {
+        "mode": "chain-only"
+      },
+      "pointer": "/dynamic/presets/0"
+    },
+    {
+      "key": "patronage/8",
+      "route": "#elderlings-board?preset=buckkeep-crown-hub",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Assassin's Apprentice to Assassin's Fate · King's Man obligations",
+      "scope": "Six Duchies relative chronology · Faction board",
+      "state": {
+        "focusId": "buckkeep-crown",
+        "hops": 1
+      },
+      "pointer": "/dynamic/presets/4"
+    },
+    {
+      "key": "patronage/9",
+      "route": "#inherent-vice-board?preset=golden-fang-hub",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Inherent Vice · Dental syndicate, schooner, and rumor hypotheses",
+      "scope": "Spring 1970 Southern California · Evidence board",
+      "state": {
+        "focusId": "golden-fang",
+        "hops": 1
+      },
+      "pointer": "/dynamic/presets/3"
+    },
+    {
+      "key": "pestilence/0",
+      "route": "#bible/2SA/24:15",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "2 Kings 24:15",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 8704,
+      "verseSha256": "d33a67967f9b8bae8cee9f64f916dac7e88c173c0d1712f310df8ea071b96f06",
+      "standalone": "bible.html#2SA/24:15"
+    },
+    {
+      "key": "pestilence/1",
+      "route": "#bible/2SA/24:16",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "2 Kings 24:16",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 8705,
+      "verseSha256": "ff4d153a6bc0b6ebdfbc92469fe67d9a49e77b90d2381526d6ab02708fc66dda",
+      "standalone": "bible.html#2SA/24:16"
+    },
+    {
+      "key": "pestilence/2",
+      "route": "#between-two-fires-timeline?event=btf-normandy-rescue",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Between Two Fires, opening Normandy scene, unburied dead",
+      "scope": "Historical dates and the pilgrimage of 1348 · Primary witness",
+      "calendar": "Historical dates and the pilgrimage of 1348",
+      "localDate": "1348 · Normandy",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 1 · Parsnip",
+      "pointer": "/events/5"
+    },
+    {
+      "key": "pestilence/3",
+      "route": "#between-two-fires",
+      "chart": "land",
+      "evidence": "primary",
+      "locator": "Between Two Fires · Normandy through Paris to Avignon",
+      "scope": "1348 · France · Year only, no conversion"
+    },
+    {
+      "key": "pestilence/4",
+      "route": "#rifters-timeline?event=lubin-surfaces-west-coast",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Maelstrom, Warhorse opening, PDF p. 117",
+      "scope": "Book sequence · five years between Maelstrom and β-Max · Primary witness",
+      "calendar": "Book sequence · five years between Maelstrom and β-Max",
+      "localDate": "More than a month waiting",
+      "dateCertainty": null,
+      "targetLocator": "Maelstrom · Warhorse, pp. 117–120",
+      "pointer": "/events/16"
+    },
+    {
+      "key": "pestilence/5",
+      "route": "#rifters",
+      "chart": "land",
+      "evidence": "primary",
+      "locator": "Maelstrom · Juan de Fuca Ridge, Vancouver Island, and West Coast",
+      "scope": "Near-future Rifters sequence · Regional chart"
+    },
+    {
+      "key": "oracles/0",
+      "route": "#bible/JON/3:4",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Jonas 3:4",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 22906,
+      "verseSha256": "9e7bc743a74776ace3d743764875c047cd20021758e38fcaee71372e70a6c0e9",
+      "standalone": "bible.html#JON/3:4"
+    },
+    {
+      "key": "oracles/1",
+      "route": "#bible/JON/3:10",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Jonas 3:10",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 22912,
+      "verseSha256": "9132b6f0f77e99253426fc0b52181d4cda697383dccaf3b000e237853daa94a7",
+      "standalone": "bible.html#JON/3:10"
+    },
+    {
+      "key": "oracles/2",
+      "route": "#bible/MAT/26:34",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Matthew 26:34",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 28803,
+      "verseSha256": "01eb8b8dae634621e1bbd6f27ff482291360c0c79bcdd0ca3866448a4f047f67",
+      "standalone": "bible.html#MAT/26:34"
+    },
+    {
+      "key": "oracles/3",
+      "route": "#bible/MAT/26:75",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Matthew 26:75",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 28844,
+      "verseSha256": "7d2dc6bb0c29a68cfd869e9ecd5967fcc239fd061575aa71a2790ec8d29ae6ac",
+      "standalone": "bible.html#MAT/26:75"
+    },
+    {
+      "key": "oracles/4",
+      "route": "#outer-dark-timeline?event=od-eclipse",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "First cabin scene · prophet and darkening sun",
+      "scope": "Relative time on the siblings’ roads · Primary witness",
+      "calendar": "Relative time on the siblings’ roads",
+      "localDate": "Before the birth",
+      "dateCertainty": "inferred",
+      "targetLocator": "Outer Dark · pp. 5–6 in Sepich’s index",
+      "pointer": "/events/1"
+    },
+    {
+      "key": "oracles/5",
+      "route": "#foundation-timeline?event=first-seldon-crisis",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Prologue, recurring crises and imperial opposition",
+      "scope": "Galactic Era (G.E.) and Foundation Era (F.E.) · Primary witness",
+      "calendar": "Galactic Era (G.E.) and Foundation Era (F.E.)",
+      "localDate": "50 F.E.",
+      "dateCertainty": null,
+      "targetLocator": "Foundation · Part II, The Encyclopedists",
+      "pointer": "/events/18"
+    },
+    {
+      "key": "oracles/6",
+      "route": "#foundation-timeline?event=fifth-crisis-mule",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Prologue, Mule and Bayta Darell",
+      "scope": "Galactic Era (G.E.) and Foundation Era (F.E.) · Primary witness",
+      "calendar": "Galactic Era (G.E.) and Foundation Era (F.E.)",
+      "localDate": "Around 300 F.E.",
+      "dateCertainty": "inferred",
+      "targetLocator": "Foundation and Empire · Part II, the Vault during the invasion",
+      "pointer": "/events/27"
+    },
+    {
+      "key": "oracles/7",
+      "route": "#foundation-phase?preset=mule-exception",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Foundation's Edge Prologue · Crises I–IV vs. the Mule's outlier break",
+      "scope": "1–498 F.E. (Foundation Era) · Phase-space plate",
+      "state": {
+        "step": 2,
+        "focusId": "fall"
+      },
+      "pointer": "/dynamic/presets/0"
+    },
+    {
+      "key": "bootstrap/0",
+      "route": "#dark-timeline?event=dk-a1953-tannhaus",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "S2E3 · Ghosts · German dialogue, transcript cues 253–274, 00:22:21–00:23:35",
+      "scope": "Winden · 1888–2053 · Three worlds · Primary witness",
+      "calendar": "Winden · 1888–2053 · Three worlds",
+      "localDate": "Nov 1953",
+      "dateCertainty": null,
+      "targetLocator": "S1E9 · watchmaker’s shop",
+      "pointer": "/events/10"
+    },
+    {
+      "key": "bootstrap/1",
+      "route": "#dark-timeline?event=dk-a2019-michael",
+      "chart": "timeline",
+      "evidence": "secondary",
+      "locator": "S2E6, attic encounter, Netflix guide O08E1",
+      "scope": "Winden · 1888–2053 · Three worlds · Secondary witness",
+      "calendar": "Winden · 1888–2053 · Three worlds",
+      "localDate": "Jun 20–21, 2019",
+      "dateCertainty": null,
+      "targetLocator": "S1E1 · letter and S2E6 · attic conversation",
+      "pointer": "/events/28"
+    },
+    {
+      "key": "bootstrap/2",
+      "route": "#dark-mandala?preset=bootstrap-paradox-chords",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Dark, seasons 1–3 · Mikkel, Jonas, Martha, Charlotte, the Unknown and Claudia",
+      "scope": "1888–2053 · 33-Year Triquetra across Worlds A & B",
+      "state": {
+        "mode": "chords"
+      },
+      "pointer": "/dynamic/presets/3"
+    },
+    {
+      "key": "bootstrap/3",
+      "route": "#dark-genealogy?preset=charlotte-elisabeth-paradox",
+      "chart": "genealogy",
+      "evidence": "primary",
+      "locator": "Dark, Seasons 2–3 · Doppler lineage across 1971–2053",
+      "scope": "Winden Knot genealogy · Multi-era pedigree",
+      "state": {
+        "mode": "cone",
+        "focusId": "charlotte",
+        "direction": "both",
+        "depth": 2,
+        "edgeLens": "all",
+        "showForms": false
+      },
+      "pointer": "/dynamic/presets/0"
+    },
+    {
+      "key": "bootstrap/4",
+      "route": "#covenant-timeline?event=tc-staff-recovered",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Fatal Revenant, What Has Gone Before, PDF pp. 8–9, caesure and Waynhim",
+      "scope": "Earth days and Land years · Primary witness",
+      "calendar": "Earth days and Land years",
+      "localDate": "Over 3,000 Land years back",
+      "dateCertainty": null,
+      "targetLocator": "The Runes of the Earth · The Waynhim’s refuge",
+      "pointer": "/events/34"
+    },
+    {
+      "key": "bootstrap/5",
+      "route": "#covenant-phase?preset=linden-waynhim-retrograde",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Fatal Revenant recap · Linden's retrograde jump for the Staff of Law",
+      "scope": "Earth days vs. Land epochs · Dual-clock phase space",
+      "state": {
+        "step": 6,
+        "focusId": "waynhim-jump"
+      },
+      "pointer": "/dynamic/presets/2"
+    },
+    {
+      "key": "bootstrap/6",
+      "route": "#pirate-freedom-timeline?event=pf-gate-slip",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ch. 1 · road, farmer, town and missing house",
+      "scope": "Near-future Cuba and the late 17th century · Primary witness",
+      "calendar": "Near-future Cuba and the late 17th century",
+      "localDate": "Late 17th century",
+      "dateCertainty": "inferred",
+      "targetLocator": "Ch. 1–2 · outside the monastery",
+      "pointer": "/events/2"
+    },
+    {
+      "key": "bootstrap/7",
+      "route": "#hyperion-timeline?event=severn-dreams",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "The Fall of Hyperion, Gladstone questions Severn about his dream of the pilgrims",
+      "scope": "Before and after the Fall of the WorldWeb (AF) · Primary witness",
+      "calendar": "Before and after the Fall of the WorldWeb (AF)",
+      "localDate": "During the siege",
+      "dateCertainty": null,
+      "targetLocator": "The Fall of Hyperion · Gladstone’s appointment of Severn",
+      "pointer": "/events/11"
+    },
+    {
+      "key": "bootstrap/8",
+      "route": "#solar-cycle-timeline?event=sc-tzadkiel-ship",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "The Urth of the New Sun I, The Mainmast, coffer and sails",
+      "scope": "Urth and Ushas · Shipboard time · Blue and Green · Primary witness",
+      "calendar": "Urth and Ushas · Shipboard time · Blue and Green",
+      "localDate": "After a decade as Autarch",
+      "dateCertainty": null,
+      "targetLocator": "Urth · the ship’s company",
+      "pointer": "/events/26"
+    },
+    {
+      "key": "deep/0",
+      "route": "#bible/GEN/2:2",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Genesis 2:2",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 33,
+      "verseSha256": "a403e5e8b9fa2537c926ef37f678cb9958a6231c03e2134e339d9213fdf55c5c",
+      "standalone": "bible.html#GEN/2:2"
+    },
+    {
+      "key": "deep/1",
+      "route": "#bible/ECC/1:9",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Ecclesiastes 1:9",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 17495,
+      "verseSha256": "d93035e392bb22903a55b7dd440cde80ed26e861491ebf206089a0d97c902f21",
+      "standalone": "bible.html#ECC/1:9"
+    },
+    {
+      "key": "deep/2",
+      "route": "#wheel-of-time-timeline?event=wot-winternight",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ch. 1, recurrence and the fading of memory",
+      "scope": "After the Breaking, Free Years and New Era · Primary witness",
+      "calendar": "After the Breaking, Free Years and New Era",
+      "localDate": "Winternight · 998 NE",
+      "dateCertainty": "inferred",
+      "targetLocator": "The Eye of the World · chapter 5 and the return",
+      "pointer": "/events/9"
+    },
+    {
+      "key": "deep/3",
+      "route": "#wheel-of-time-cosmology?preset=fading-story-to-oblivion",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "The Eye of the World, ch. 1 · An Empty Road opening wind",
+      "scope": "Third Age (NE) · Cosmological recurrence plate",
+      "state": {
+        "focusId": "oblivion-node",
+        "filterIds": [
+          "kin",
+          "scar"
+        ]
+      },
+      "pointer": "/dynamic/presets/1"
+    },
+    {
+      "key": "deep/4",
+      "route": "#wheel-of-time-timeline?event=wot-strike",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Lord of Chaos, ch. 1, Rand with the Andorans",
+      "scope": "After the Breaking, Free Years and New Era · Primary witness",
+      "calendar": "After the Breaking, Free Years and New Era",
+      "localDate": "End of the War of Power",
+      "dateCertainty": "inferred",
+      "targetLocator": "The Eye of the World · prologue, Lews Therin and Ishamael",
+      "pointer": "/events/1"
+    },
+    {
+      "key": "deep/5",
+      "route": "#dying-earth-timeline?event=de-flutic-scales",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Cugel, The Skybreak Spatterlight, ch. I, sea at the opening and pond in the afternoon",
+      "scope": "Earlier aeons and the twenty-first aeon · Primary witness",
+      "calendar": "Earlier aeons and the twenty-first aeon",
+      "localDate": "I · back in the north",
+      "dateCertainty": null,
+      "targetLocator": "Cugel's Saga · I · Flutic",
+      "pointer": "/events/23"
+    },
+    {
+      "key": "deep/6",
+      "route": "#three-body-timeline?event=death-line-rupture",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Part VI, About Seventeen Billion Years After the Beginning of Time, wake-up and dating readout",
+      "scope": "Death's End Nine-Era Table · Primary witness",
+      "calendar": "Death's End Nine-Era Table",
+      "localDate": "About 18.9 million outside years",
+      "dateCertainty": null,
+      "targetLocator": "Death's End · Part VI, the return from Planet Gray",
+      "pointer": "/events/42"
+    },
+    {
+      "key": "deep/7",
+      "route": "#three-body-phase?preset=sanctuary-escape-paths",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Death's End · Dual-vector foil collapse, black domain, and pocket universe",
+      "scope": "Death's End Nine-Era Table · Phase-space plate",
+      "state": {
+        "lens": "tr"
+      },
+      "pointer": "/dynamic/presets/3"
+    },
+    {
+      "key": "flight/0",
+      "route": "#coldfire-timeline?event=cf-halos",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Nightborn, Year 1, awakening and observation chamber",
+      "scope": "Erna · AS means After the Sacrifice · Primary witness",
+      "calendar": "Erna · AS means After the Sacrifice",
+      "localDate": "Briefing in orbit",
+      "dateCertainty": null,
+      "targetLocator": "Nightborn: Coldfire Rising · Observation chamber · Halos III",
+      "pointer": "/events/1"
+    },
+    {
+      "key": "flight/1",
+      "route": "#hyperion-timeline?event=final-pilgrimage-begins",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Hyperion, Prologue, Gladstone’s message to the Consul",
+      "scope": "Before and after the Fall of the WorldWeb (AF) · Primary witness",
+      "calendar": "Before and after the Fall of the WorldWeb (AF)",
+      "localDate": "Eve of the Fall",
+      "dateCertainty": null,
+      "targetLocator": "Hyperion · Prologue and the sea of grass",
+      "pointer": "/events/9"
+    },
+    {
+      "key": "flight/2",
+      "route": "#hyperion-timeline?event=final-pilgrimage-begins",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Hyperion, first chapter, Het Masteen wakes the Consul",
+      "scope": "Before and after the Fall of the WorldWeb (AF) · Primary witness",
+      "calendar": "Before and after the Fall of the WorldWeb (AF)",
+      "localDate": "Eve of the Fall",
+      "dateCertainty": null,
+      "targetLocator": "Hyperion · Prologue and the sea of grass",
+      "pointer": "/events/9"
+    },
+    {
+      "key": "flight/3",
+      "route": "#three-body-timeline?event=dx3906-planet-blue",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Part VI, Galaxy Era 409, Our Star, ship AI and deceleration",
+      "scope": "Death's End Nine-Era Table · Primary witness",
+      "calendar": "Death's End Nine-Era Table",
+      "localDate": "Galaxy year 409",
+      "dateCertainty": null,
+      "targetLocator": "Death's End · Part VI, Our Star",
+      "pointer": "/events/40"
+    },
+    {
+      "key": "flight/4",
+      "route": "#three-body-timeline?event=dx3906-planet-blue",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Part VI, Our Star, planetary approach",
+      "scope": "Death's End Nine-Era Table · Primary witness",
+      "calendar": "Death's End Nine-Era Table",
+      "localDate": "Galaxy year 409",
+      "dateCertainty": null,
+      "targetLocator": "Death's End · Part VI, Our Star",
+      "pointer": "/events/40"
+    },
+    {
+      "key": "flight/5",
+      "route": "#firefall-timeline?event=jim-call",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Blindsight, Feedbooks p. 24, Jim Moore call",
+      "scope": "Gregorian Common Era (CE), anchored to February 13, 2082 Firefall · Primary witness",
+      "calendar": "Gregorian Common Era (CE), anchored to February 13, 2082 Firefall",
+      "localDate": "After Firefall",
+      "dateCertainty": null,
+      "targetLocator": "Blindsight · pp. 23–26",
+      "pointer": "/events/6"
+    },
+    {
+      "key": "flight/6",
+      "route": "#firefall-timeline?event=bates-scrambler-capture",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Blindsight p. 133, Cunningham on reporting to Earth",
+      "scope": "Gregorian Common Era (CE), anchored to February 13, 2082 Firefall · Primary witness",
+      "calendar": "Gregorian Common Era (CE), anchored to February 13, 2082 Firefall",
+      "localDate": "After Szpindel",
+      "dateCertainty": null,
+      "targetLocator": "Blindsight · pp. 124–129 and 136–140",
+      "pointer": "/events/15"
+    },
+    {
+      "key": "flight/7",
+      "route": "#firefall-timeline?event=inside",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Blindsight p. 80, Bates after the field assignment, before entry",
+      "scope": "Gregorian Common Era (CE), anchored to February 13, 2082 Firefall · Primary witness",
+      "calendar": "Gregorian Common Era (CE), anchored to February 13, 2082 Firefall",
+      "localDate": "Before the captures",
+      "dateCertainty": null,
+      "targetLocator": "Blindsight · pp. 82–90",
+      "pointer": "/events/13"
+    },
+    {
+      "key": "flight/8",
+      "route": "#expanse-timeline?event=transport-union-boom",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ch. 1, Drummer, pp. 20, 22–23, TSL-5 and delayed channel",
+      "scope": "Nine novels in sequence, with elapsed intervals · Primary witness",
+      "calendar": "Nine novels in sequence, with elapsed intervals",
+      "localDate": "Almost three decades",
+      "dateCertainty": null,
+      "targetLocator": "Persepolis Rising · The Union at the opening of the novel",
+      "pointer": "/events/34"
+    },
+    {
+      "key": "flight/9",
+      "route": "#expanse-flow?preset=medina-revocation",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Persepolis Rising, ch. 1 · Drummer inspects TSL-5 recording (pp. 20–25)",
+      "scope": "Persepolis Rising ch. 1 · Delayed-channel flow plate",
+      "state": {
+        "step": 4,
+        "focusId": "clearance-revoked"
+      },
+      "pointer": "/dynamic/presets/1"
+    },
+    {
+      "key": "flight/10",
+      "route": "#sun-eater-timeline?event=pharaoh",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Howling Dark 1, date exchange with Okoyo and Hadrian’s response",
+      "scope": "Imperial Standard Date and Hadrian’s lived years · Primary witness",
+      "calendar": "Imperial Standard Date and Hadrian’s lived years",
+      "localDate": "ISD 16219",
+      "dateCertainty": null,
+      "targetLocator": "Howling · ch. 1",
+      "pointer": "/events/7"
+    },
+    {
+      "key": "flight/11",
+      "route": "#sun-eater-timeline?event=fire-school",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Disquiet Gods, Baen eARC 1, paragraphs p95, p115 and p166",
+      "scope": "Imperial Standard Date and Hadrian’s lived years · Primary witness",
+      "calendar": "Imperial Standard Date and Hadrian’s lived years",
+      "localDate": "616 years lived",
+      "dateCertainty": null,
+      "targetLocator": "Disquiet · ch. 1",
+      "pointer": "/events/34"
+    },
+    {
+      "key": "voyages/0",
+      "route": "#odyssey-timeline?event=od-aeolus-laestryg",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Book X, Butler, approach to Ithaca and return to Aeolus",
+      "scope": "Forty-day reconstruction with earlier voyages · Primary witness",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "Before Ogygia",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book X",
+      "pointer": "/events/7"
+    },
+    {
+      "key": "voyages/1",
+      "route": "#bas-lag-timeline?event=bl-terpsichoria",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "The Scar, ch. 1, sailing from Qé Banssa",
+      "scope": "Anno Urbis (AU) and relative scene order · Primary witness",
+      "calendar": "Anno Urbis (AU) and relative scene order",
+      "localDate": "c. 1780 AU",
+      "dateCertainty": "inferred",
+      "targetLocator": "The Scar · Terpsichoria · the outward voyage",
+      "pointer": "/events/13"
+    },
+    {
+      "key": "voyages/2",
+      "route": "#bible/ACT/27:27",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Acts 27:27",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 32594,
+      "verseSha256": "cab1739cf2dd1c2839bf9834d9972d7e7a229c0ee0b5b87ae60463dee9c78c26",
+      "standalone": "bible.html#ACT/27:27"
+    },
+    {
+      "key": "voyages/3",
+      "route": "#bible/ACT/27:39",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Acts 27:39",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 32606,
+      "verseSha256": "58d88b5af6328eacf526bf3b8f7a20cada57e6038e7e4af88de199a11929b511",
+      "standalone": "bible.html#ACT/27:39"
+    },
+    {
+      "key": "voyages/4",
+      "route": "#bible/ACT/27:44",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Acts 27:44",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 32611,
+      "verseSha256": "32a6bd4b471e0446688ae3f955473b2ed53d6dbbd496c65e8b38c17fe6a3339c",
+      "standalone": "bible.html#ACT/27:44"
+    },
+    {
+      "key": "voyages/5",
+      "route": "#bible/ACT/28:1",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Acts 28:1",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 32612,
+      "verseSha256": "3fbacbfdba98782f07c442d83bf01189f3997be588a4046a73344dcaa8c37b2d",
+      "standalone": "bible.html#ACT/28:1"
+    },
+    {
+      "key": "voyages/6",
+      "route": "#dying-earth-timeline?event=de-flutic-scales",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Cugel, The Skybreak Spatterlight, ch. I, first paragraph",
+      "scope": "Earlier aeons and the twenty-first aeon · Primary witness",
+      "calendar": "Earlier aeons and the twenty-first aeon",
+      "localDate": "I · back in the north",
+      "dateCertainty": null,
+      "targetLocator": "Cugel's Saga · I · Flutic",
+      "pointer": "/events/23"
+    },
+    {
+      "key": "voyages/7",
+      "route": "#blood-meridian-timeline?event=bm-orleans",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "I · flatboat for New Orleans",
+      "scope": "19th-Century US–Mexico Borderlands Gregorian Chronology · Primary witness",
+      "calendar": "19th-Century US–Mexico Borderlands Gregorian Chronology",
+      "localDate": "Before Texas",
+      "dateCertainty": "inferred",
+      "targetLocator": "Ch. 1 · New Orleans",
+      "pointer": "/events/2"
+    },
+    {
+      "key": "voyages/8",
+      "route": "#aegypt-timeline?event=ae-bus-ny",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Dæmonomania, opening river description and later Butterman’s account",
+      "scope": "Renaissance history, Kraft’s fiction and Pierce’s lifetime · Primary witness",
+      "calendar": "Renaissance history, Kraft’s fiction and Pierce’s lifetime",
+      "localDate": "Midway through events",
+      "dateCertainty": "inferred",
+      "targetLocator": "Dæmonomania · opening bus ride",
+      "pointer": "/events/31"
+    },
+    {
+      "key": "voyages/9",
+      "route": "#suttree-timeline?event=sut-bridge-suicide",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "First river section · rescue boats",
+      "scope": "Mid-20th-Century Knoxville Seasonal & Civic Chronology · Primary witness",
+      "calendar": "Mid-20th-Century Knoxville Seasonal & Civic Chronology",
+      "localDate": "c. 1951, opening",
+      "dateCertainty": "inferred",
+      "targetLocator": "Suttree · pp. 7–29 in Sepich’s index",
+      "pointer": "/events/4"
+    },
+    {
+      "key": "voyages/10",
+      "route": "#moby-dick-timeline?event=md-epilogue",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Epilogue · coffin and returning Rachel",
+      "scope": "Voyage sequence and chapter numbers · Primary witness",
+      "calendar": "Voyage sequence and chapter numbers",
+      "localDate": "Second day afloat",
+      "dateCertainty": null,
+      "targetLocator": "Epilogue · The second day",
+      "pointer": "/events/44"
+    },
+    {
+      "key": "voyages/11",
+      "route": "#moby-dick-matrix?preset=rachel-coffin-mercy",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Moby-Dick, ch. 52 (Albatross), ch. 128 (Rachel), and Epilogue",
+      "scope": "Pequod voyage chapters · Nine-gam structural matrix",
+      "state": {
+        "step": 7,
+        "focusId": "g08",
+        "filterIds": [
+          "coffin"
+        ]
+      },
+      "pointer": "/dynamic/presets/3"
+    },
+    {
+      "key": "calendar/0",
+      "route": "#bible/JOS/10:13",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Josue 10:13",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 6075,
+      "verseSha256": "79d375c40cd42b77fc576d1d10d7f6f311ae6148213cd040ee7728fee6572543",
+      "standalone": "bible.html#JOS/10:13"
+    },
+    {
+      "key": "calendar/1",
+      "route": "#bible/ISA/38:8",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Isaias 38:8",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 18568,
+      "verseSha256": "626a522532bc349cc819c9943679fa919299c93801c0ceb61a0d44027e25b917",
+      "standalone": "bible.html#ISA/38:8"
+    },
+    {
+      "key": "calendar/2",
+      "route": "#divine-comedy-timeline?event=dc-antipodal-flip",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Inferno XXXIV · 94–96, 103–118",
+      "scope": "Easter 1300 · reconstructed hours · Primary witness",
+      "calendar": "Easter 1300 · reconstructed hours",
+      "localDate": "Apr 9 · Southern morning",
+      "dateCertainty": "inferred",
+      "targetLocator": "Inferno XXXIV",
+      "pointer": "/events/17"
+    },
+    {
+      "key": "calendar/3",
+      "route": "#journey-to-the-west-timeline?event=jttw-yellow-robe",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ch. 31, roll call of lunar mansions and the Jade Emperor’s ruling",
+      "scope": "Novel chronology · Zhenguan years 13–27 · Primary witness",
+      "calendar": "Novel chronology · Zhenguan years 13–27",
+      "localDate": "Ch. 28–31",
+      "dateCertainty": null,
+      "targetLocator": "Chapters 28–31",
+      "pointer": "/events/20"
+    },
+    {
+      "key": "calendar/4",
+      "route": "#mason-dixon-timeline?event=md-frame-opens",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "I · ch. 1 · snow and the LeSpark gathering",
+      "scope": "Dual Julian/Gregorian Calendar · Primary witness",
+      "calendar": "Dual Julian/Gregorian Calendar",
+      "localDate": "Christmastide 1786",
+      "dateCertainty": "inferred",
+      "targetLocator": "I · Ch. 1 · LeSpark house",
+      "pointer": "/events/32"
+    },
+    {
+      "key": "calendar/5",
+      "route": "#mason-dixon-timeline?event=md-eleven-days",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Calendar Act §1",
+      "scope": "Dual Julian/Gregorian Calendar · Primary witness",
+      "calendar": "Dual Julian/Gregorian Calendar",
+      "localDate": "Sept 2–14, 1752",
+      "dateCertainty": "canonical",
+      "targetLocator": "I · Calendar recollections",
+      "pointer": "/events/0"
+    },
+    {
+      "key": "calendar/6",
+      "route": "#mason-dixon-timeline?event=md-lost-eleven-detour",
+      "chart": "timeline",
+      "evidence": "disputed",
+      "locator": "II · ch. 56 · library and vanished mark",
+      "scope": "Dual Julian/Gregorian Calendar · Disputed witness",
+      "calendar": "Dual Julian/Gregorian Calendar",
+      "localDate": "Sept 1752, as told",
+      "dateCertainty": "disputed",
+      "targetLocator": "II · Ch. 56 · Library",
+      "pointer": "/events/1"
+    },
+    {
+      "key": "calendar/7",
+      "route": "#ulysses-timeline?event=ul-ep10-sync",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Episode 10 · section 1 ¶1",
+      "scope": "Bloomsday · approximate hours · Primary witness",
+      "calendar": "Bloomsday · approximate hours",
+      "localDate": "Jun 16 · 14:55",
+      "dateCertainty": "canonical",
+      "targetLocator": "Episode 10 · Section 1",
+      "pointer": "/events/16"
+    },
+    {
+      "key": "calendar/8",
+      "route": "#mrs-dalloway-timeline?event=mdal-1530-window",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Harcourt · 193, 194",
+      "scope": "London clock · reconstructed · Primary witness",
+      "calendar": "London clock · reconstructed",
+      "localDate": "Jun 1923 · ~15:30",
+      "dateCertainty": "inferred",
+      "targetLocator": "Harcourt · pp. 185–194",
+      "pointer": "/events/18"
+    },
+    {
+      "key": "calendar/9",
+      "route": "#mrs-dalloway-mandala?step=930",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Mrs Dalloway · Harcourt pp. 192–194 · Window opposite",
+      "scope": "June 1923 Westminster clock · 18 deg/hr focalization mandala",
+      "state": {
+        "step": 930
+      },
+      "pointer": "/dynamic/scrubber/stops/8"
+    },
+    {
+      "key": "calendar/10",
+      "route": "#inherent-vice-timeline?event=iv-shasta-visits",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Inherent Vice 1, opening paragraph and Pipeline",
+      "scope": "Spring 1970 Southern California Clock · Primary witness",
+      "calendar": "Spring 1970 Southern California Clock",
+      "localDate": "c. Mar 24, 1970",
+      "dateCertainty": "inferred",
+      "targetLocator": "Ch. 1 · Shasta Visits Doc",
+      "pointer": "/events/4"
+    },
+    {
+      "key": "calendar/11",
+      "route": "#vineland-timeline?event=vl-cucumber-jump",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ch. 1 · blue jays, disability notice",
+      "scope": "20th-Century California Labor & Counterculture Chronology · Primary witness",
+      "calendar": "20th-Century California Labor & Counterculture Chronology",
+      "localDate": "Summer 1984",
+      "dateCertainty": "inferred",
+      "targetLocator": "Ch. 1 · Zoyd’s Televised Jump",
+      "pointer": "/events/16"
+    },
+    {
+      "key": "archive/0",
+      "route": "#elderlings-timeline?event=re-buckkeep-arrival",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Assassin’s Apprentice 1, history of names, spoiled page, Moonseye",
+      "scope": "Relative sequence across the Six Duchies and the Rain Wilds · Primary witness",
+      "calendar": "Relative sequence across the Six Duchies and the Rain Wilds",
+      "localDate": "Fitz at six",
+      "dateCertainty": "canonical",
+      "targetLocator": "Assassin's Apprentice · Moonseye and Buckkeep",
+      "pointer": "/events/1"
+    },
+    {
+      "key": "archive/1",
+      "route": "#solar-cycle-timeline?event=sc-necropolis",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "The Shadow of the Torturer 1, wait by the gate and Eata’s entry",
+      "scope": "Urth and Ushas · Shipboard time · Blue and Green · Primary witness",
+      "calendar": "Urth and Ushas · Shipboard time · Blue and Green",
+      "localDate": "Apprenticeship",
+      "dateCertainty": null,
+      "targetLocator": "Shadow · opening necropolis scene",
+      "pointer": "/events/5"
+    },
+    {
+      "key": "archive/2",
+      "route": "#solar-cycle-timeline?event=sc-autarch-memoir",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "The Urth of the New Sun I, opening account of the duplicate",
+      "scope": "Urth and Ushas · Shipboard time · Blue and Green · Primary witness",
+      "calendar": "Urth and Ushas · Shipboard time · Blue and Green",
+      "localDate": "Before the trial",
+      "dateCertainty": null,
+      "targetLocator": "Citadel · final pages and Urth · opening log",
+      "pointer": "/events/25"
+    },
+    {
+      "key": "archive/3",
+      "route": "#solar-cycle-epistemic?preset=narrator-mask-veil",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "The Book of the New Sun · Claims of total recall against narrative seams",
+      "scope": "Urth & Ushas · Epistemic containment plate",
+      "state": {
+        "mode": "narrator-mask"
+      },
+      "pointer": "/dynamic/presets/0"
+    },
+    {
+      "key": "archive/4",
+      "route": "#black-company-timeline?event=bc-lady-taglios",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Dreams of Steel 1, opening and signature",
+      "scope": "Relative time in the ten selected Annals · Primary witness",
+      "calendar": "Relative time in the ten selected Annals",
+      "localDate": "During the siege",
+      "dateCertainty": "canonical",
+      "targetLocator": "Dreams of Steel · The Taglian army",
+      "pointer": "/events/20"
+    },
+    {
+      "key": "archive/5",
+      "route": "#first-law-timeline?event=fl-river",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "The Blade Itself, The End, opening pursuit and gorge",
+      "scope": "Union years (AU) · Primary witness",
+      "calendar": "Union years (AU)",
+      "localDate": "575 AU",
+      "dateCertainty": "canonical",
+      "targetLocator": "The Blade Itself · The pursuit by Shanka",
+      "pointer": "/events/6"
+    },
+    {
+      "key": "archive/6",
+      "route": "#empire-of-salt-timeline?event=es-tellius-exile",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Darien I.2 Le nouveau, opening paragraphs",
+      "scope": "Three crises in Darien · Primary witness",
+      "calendar": "Three crises in Darien",
+      "localDate": "Before Darien",
+      "dateCertainty": "inferred",
+      "targetLocator": "Darien · The old swordsman’s past",
+      "pointer": "/events/1"
+    },
+    {
+      "key": "archive/7",
+      "route": "#bible/JER/36:4",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Jeremias 36:4",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 20016,
+      "verseSha256": "73b9b148e2038062311b3e5785673f2b8751b9330bc9f5a6d03acfe123a36c10",
+      "standalone": "bible.html#JER/36:4"
+    },
+    {
+      "key": "archive/8",
+      "route": "#bible/JER/36:23",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Jeremias 36:23",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 20035,
+      "verseSha256": "8b7419e763c701d3f1d83da08ec628e488910c7363a4aa561962f1ab971a53df",
+      "standalone": "bible.html#JER/36:23"
+    },
+    {
+      "key": "archive/9",
+      "route": "#bible/JER/36:32",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Jeremias 36:32",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 20044,
+      "verseSha256": "15065b9ae739fc44aa18eae60f633db6adc5d49925cfe221959efc0c5a6ddd82",
+      "standalone": "bible.html#JER/36:32"
+    },
+    {
+      "key": "archive/10",
+      "route": "#piranesi-timeline?event=pir-j3-weeping",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Part I, My Journals, notebook 3",
+      "scope": "House years and Gregorian journal entries · Primary witness",
+      "calendar": "House years and Gregorian journal entries",
+      "localDate": "Day 30, month 12 · Weeping",
+      "dateCertainty": null,
+      "targetLocator": "Part One · My Journals",
+      "pointer": "/events/7"
+    },
+    {
+      "key": "houses/0",
+      "route": "#piranesi-timeline?event=pir-2017-western",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Part One · description of the World",
+      "scope": "House years and Gregorian journal entries · Primary witness",
+      "calendar": "House years and Gregorian journal entries",
+      "localDate": "Western journey · c. 2017",
+      "dateCertainty": "inferred",
+      "targetLocator": "Part One · My Journals",
+      "pointer": "/events/12"
+    },
+    {
+      "key": "houses/1",
+      "route": "#piranesi-timeline?event=pir-three-tides",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Part One, middle staircase and revised calculation",
+      "scope": "House years and Gregorian journal entries · Primary witness",
+      "calendar": "House years and Gregorian journal entries",
+      "localDate": "First Day of the Fifth Month (May 1, 2018, estimated)",
+      "dateCertainty": "inferred",
+      "targetLocator": "Part One · Ninth Vestibule",
+      "pointer": "/events/14"
+    },
+    {
+      "key": "houses/2",
+      "route": "#piranesi",
+      "chart": "elevation",
+      "evidence": "primary",
+      "locator": "Piranesi · Upper Cloud Halls, Statue Vestibules, and Imprisoned Ocean",
+      "scope": "House spatial tiers · Architectural elevation plate"
+    },
+    {
+      "key": "houses/3",
+      "route": "#gormenghast-timeline?event=gh-lineage",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "The Hall of the Bright Carvings, evening gong, scrolls and privilege",
+      "scope": "Titus’s age and the Earling · Primary witness",
+      "calendar": "Titus’s age and the Earling",
+      "localDate": "Before Titus",
+      "dateCertainty": "inferred",
+      "targetLocator": "Titus Groan · The hereditary rituals",
+      "pointer": "/events/0"
+    },
+    {
+      "key": "houses/4",
+      "route": "#gormenghast-matrix?preset=countess-departures-lens",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Titus Groan · Bright Carvings, Christening, and Library occasions",
+      "scope": "Titus Groan (1946) · Ritual-authority matrix",
+      "state": {
+        "lens": "departures"
+      },
+      "pointer": "/dynamic/presets/1"
+    },
+    {
+      "key": "houses/5",
+      "route": "#babel-timeline?event=bab-market",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Senlin Ascends, opening train corridor and traveler instructions",
+      "scope": "The ascent and the divided crew · Primary witness",
+      "calendar": "The ascent and the divided crew",
+      "localDate": "Honeymoon",
+      "dateCertainty": null,
+      "targetLocator": "Senlin Ascends · The market below the Tower",
+      "pointer": "/events/2"
+    },
+    {
+      "key": "houses/6",
+      "route": "#babel-timeline?event=bab-market",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Market entry, lost tracks and the butcher’s stall",
+      "scope": "The ascent and the divided crew · Primary witness",
+      "calendar": "The ascent and the divided crew",
+      "localDate": "Honeymoon",
+      "dateCertainty": null,
+      "targetLocator": "Senlin Ascends · The market below the Tower",
+      "pointer": "/events/2"
+    },
+    {
+      "key": "houses/7",
+      "route": "#babel-flow?preset=market-separation-split",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Senlin Ascends · Train corridor through market stalls to the lost trunk",
+      "scope": "Senlin Ascends opening · Itinerary flow plate",
+      "state": {
+        "mode": "active-only",
+        "step": 5
+      },
+      "pointer": "/dynamic/presets/0"
+    },
+    {
+      "key": "houses/8",
+      "route": "#babel",
+      "chart": "elevation",
+      "evidence": "primary",
+      "locator": "The Books of Babel · Market base, Baths, Parlor, and upper tiers",
+      "scope": "Published Ringdom directory · Elevation cutaway"
+    },
+    {
+      "key": "selves/0",
+      "route": "#odyssey-timeline?event=od-day2-assembly",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Book 2 · After the human Mentor addresses the assembly, Athena borrows his voice on the shore.",
+      "scope": "Forty-day reconstruction with earlier voyages · Primary witness",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "Year 10 · Day 2",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book II",
+      "pointer": "/events/21"
+    },
+    {
+      "key": "selves/1",
+      "route": "#odyssey-timeline?event=od-day2-assembly",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Book 2 · She recruits a crew and obtains a ship from Noemon while the prince is back among the suitors.",
+      "scope": "Forty-day reconstruction with earlier voyages · Primary witness",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "Year 10 · Day 2",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book II",
+      "pointer": "/events/21"
+    },
+    {
+      "key": "selves/2",
+      "route": "#odyssey-timeline?event=od-day2-assembly",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Book 2 · She calls Telemachus out for departure, following the recruitment.",
+      "scope": "Forty-day reconstruction with earlier voyages · Primary witness",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "Year 10 · Day 2",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book II",
+      "pointer": "/events/21"
+    },
+    {
+      "key": "selves/3",
+      "route": "#odyssey-matrix?preset=four-evidence-signs",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "The Odyssey · Telemachus, Eurycleia, Penelope, and Laertes scenes",
+      "scope": "Odyssey Books XVI, XIX, XXIII, XXIV · Recognition matrix",
+      "state": {
+        "focusId": "orchard",
+        "filterIds": [
+          "god",
+          "scar",
+          "bed",
+          "orchard"
+        ]
+      },
+      "pointer": "/dynamic/presets/3"
+    },
+    {
+      "key": "selves/4",
+      "route": "#earthsea-epistemic?preset=stated-naming-acts",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "A Wizard of Earthsea, ch. 1 (p. 22) · Ogion whispers Ged's true name",
+      "scope": "Earthsea naming rite · Epistemic speech-act plate",
+      "state": {
+        "mode": "tier-1"
+      },
+      "pointer": "/dynamic/presets/1"
+    },
+    {
+      "key": "selves/5",
+      "route": "#malazan-timeline?event=mal-trull-shorn",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "House of Chains, prologue heading and ritual",
+      "scope": "Burn’s Sleep and relative sequence · Primary witness",
+      "calendar": "Burn’s Sleep and relative sequence",
+      "localDate": "After Letheras · disputed",
+      "dateCertainty": "disputed",
+      "targetLocator": "House of Chains · Tor prologue, Trull chained to the wall",
+      "pointer": "/events/29"
+    },
+    {
+      "key": "selves/6",
+      "route": "#malazan-genealogy?preset=silverfox-composite-cone",
+      "chart": "genealogy",
+      "evidence": "primary",
+      "locator": "Gardens of the Moon & Memories of Ice · Tattersail, Nightchill, Bellurdan",
+      "scope": "Burn's Sleep genealogy · Ontological lineage cone",
+      "state": {
+        "mode": "cone",
+        "focusId": "silverfox",
+        "direction": "ancestors",
+        "depth": 2,
+        "edgeLens": "all",
+        "showForms": true
+      },
+      "pointer": "/dynamic/presets/3"
+    },
+    {
+      "key": "selves/7",
+      "route": "#dune-timeline?event=teg-globe",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Heretics of Dune, opening Gammu courtyard · Lucilla observes the child before the linked restoration",
+      "scope": "Before Guild (BG) and After Guild (AG), then elapsed time · Primary witness",
+      "calendar": "Before Guild (BG) and After Guild (AG), then elapsed time",
+      "localDate": "Parallel to events on Rakis",
+      "dateCertainty": null,
+      "targetLocator": "Heretics of Dune · Refuge in the no-globe",
+      "pointer": "/events/40"
+    },
+    {
+      "key": "selves/8",
+      "route": "#bible/LUK/24:16",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Luke 24:16",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 30721,
+      "verseSha256": "d6eae50a6ee58beddedff41936a544d5b61d9033bcac43b06befab88c9fb1863",
+      "standalone": "bible.html#LUK/24:16"
+    },
+    {
+      "key": "selves/9",
+      "route": "#broken-earth-timeline?event=be-obelisk-gate",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "El cielo de piedra, trans. David Tejera Expósito, ch. 1, Tú, despiertas y sueñas, opening address",
+      "scope": "Narrative order and relative story time · Primary witness",
+      "calendar": "Narrative order and relative story time",
+      "localDate": "Siege of Castrima",
+      "dateCertainty": null,
+      "targetLocator": "The Obelisk Gate · Chapter 19, the siege",
+      "pointer": "/events/31"
+    },
+    {
+      "key": "selves/10",
+      "route": "#broken-earth-timeline?event=be-tirimo-tragedy",
+      "chart": "timeline",
+      "evidence": "secondary",
+      "locator": "The Fifth Season, chs. 1–23 · Katz pp. 113–115 and author interview on structure",
+      "scope": "Narrative order and relative story time · Secondary witness",
+      "calendar": "Narrative order and relative story time",
+      "localDate": "Rifting day",
+      "dateCertainty": null,
+      "targetLocator": "The Fifth Season · Chapter 1, Tirimo",
+      "pointer": "/events/18"
+    },
+    {
+      "key": "selves/11",
+      "route": "#solar-cycle-genealogy?preset=blue-green-silkhorn-panel",
+      "chart": "genealogy",
+      "evidence": "primary",
+      "locator": "The Book of the Short Sun · Horn, Patera Silk, and SilkHorn",
+      "scope": "Blue & Green genealogy · Ontological overlay panel",
+      "state": {
+        "mode": "panel",
+        "panelId": "blue-green",
+        "edgeLens": "all",
+        "showForms": true
+      },
+      "pointer": "/dynamic/presets/4"
+    },
+    {
+      "key": "maps/0",
+      "route": "#bible/JOS/18:4",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Josue 18:4",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 6295,
+      "verseSha256": "dbee23e2dc76b0f3e30febccc700fe621860f6f9834bf2d9ab9afecaca316bc6",
+      "standalone": "bible.html#JOS/18:4"
+    },
+    {
+      "key": "maps/1",
+      "route": "#bible/JOS/18:9",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Josue 18:9",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 6300,
+      "verseSha256": "c80facc38ee106c230fb42cc31f12d3fd5bb35b0798737143ff0204f32971028",
+      "standalone": "bible.html#JOS/18:9"
+    },
+    {
+      "key": "maps/2",
+      "route": "#little-big-timeline?event=lb-smoky-walk",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Little, Big I.1, Smoky turns his map",
+      "scope": "Six books, family generations and the Tale · Primary witness",
+      "calendar": "Six books, family generations and the Tale",
+      "localDate": "June · before the wedding",
+      "dateCertainty": null,
+      "targetLocator": "Book One: Edgewood · Chapter 1 · the walk",
+      "pointer": "/events/8"
+    },
+    {
+      "key": "maps/3",
+      "route": "#second-apocalypse-timeline?event=sa-map-dream",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "The Unholy Consult, What Has Come Before, Achamian and the Skin-Eaters",
+      "scope": "Year of the Tusk · Primary witness",
+      "calendar": "Year of the Tusk",
+      "localDate": "Spring 4132",
+      "dateCertainty": "inferred",
+      "targetLocator": "The White-Luck Warrior · Chapter 1, the library dream",
+      "pointer": "/events/40"
+    },
+    {
+      "key": "maps/4",
+      "route": "#gravitys-rainbow-timeline?event=gr-poisson-map",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Part I, Bloat photographs the wall beside Slothrop’s desk",
+      "scope": "Gregorian & Christian Liturgical Chronology · Primary witness",
+      "calendar": "Gregorian & Christian Liturgical Chronology",
+      "localDate": "Advent 1944",
+      "dateCertainty": "inferred",
+      "targetLocator": "I · Bloat photographs the map",
+      "pointer": "/events/9"
+    },
+    {
+      "key": "maps/5",
+      "route": "#gravitys-rainbow-timeline?event=gr-poisson-map",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Part I, Bloat photographs the wall beside Slothrop’s desk",
+      "scope": "Gregorian & Christian Liturgical Chronology · Primary witness",
+      "calendar": "Gregorian & Christian Liturgical Chronology",
+      "localDate": "Advent 1944",
+      "dateCertainty": "inferred",
+      "targetLocator": "I · Bloat photographs the map",
+      "pointer": "/events/9"
+    },
+    {
+      "key": "maps/6",
+      "route": "#gravitys-rainbow-timeline?event=gr-poisson-map",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Part I, the passage contrasting Mexico and Pointsman over coffee · Part I, Mexico responds to Pointsman’s request for a local prediction",
+      "scope": "Gregorian & Christian Liturgical Chronology · Primary witness",
+      "calendar": "Gregorian & Christian Liturgical Chronology",
+      "localDate": "Advent 1944",
+      "dateCertainty": "inferred",
+      "targetLocator": "I · Bloat photographs the map",
+      "pointer": "/events/9"
+    },
+    {
+      "key": "maps/7",
+      "route": "#gravitys-rainbow-phase?preset=excluded-middle-domain",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Gravity's Rainbow, Part I · Beyond the Zero (GR 64 mathematical gloss)",
+      "scope": "Advent 1944 London · Epistemic phase-space plate",
+      "state": {
+        "lens": "br",
+        "focusId": "middle"
+      },
+      "pointer": "/dynamic/presets/4"
+    },
+    {
+      "key": "frames/0",
+      "route": "#bible/LUK/1:2",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Luke 1:2",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 29609,
+      "verseSha256": "a92843a77cf8daf3be44afee13f4086c81e356cc59f7f8260db15e759f7a1273",
+      "standalone": "bible.html#LUK/1:2"
+    },
+    {
+      "key": "frames/1",
+      "route": "#bible/LUK/1:3",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Luke 1:3",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "line": 29610,
+      "verseSha256": "18fa6d3800ff314015cd28435ac17213fbcb75fa4ff09a408c87594b504d5b1d",
+      "standalone": "bible.html#LUK/1:3"
+    },
+    {
+      "key": "frames/2",
+      "route": "#wizard-knight-timeline?event=wk-letter",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "The Knight 1, Dear Ben, opening paragraphs",
+      "scope": "Able’s time and the time of his companions · Primary witness",
+      "calendar": "Able’s time and the time of his companions",
+      "localDate": "Frame of the story",
+      "dateCertainty": null,
+      "targetLocator": "The Wizard · Final address to Ben",
+      "pointer": "/events/37"
+    },
+    {
+      "key": "frames/3",
+      "route": "#sorcerers-house-timeline?event=sh-arrival",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "The Sorcerer’s House 1, salutation, opening and return address",
+      "scope": "Letters 1–44 · Tor, 2010 · Primary witness",
+      "calendar": "Letters 1–44 · Tor, 2010",
+      "localDate": "Letter 1",
+      "dateCertainty": null,
+      "targetLocator": "The Sorcerer's House · Letter 1 · Bax Writes to Shell",
+      "pointer": "/events/0"
+    },
+    {
+      "key": "frames/4",
+      "route": "#sorcerers-house-timeline?event=sh-final-letter",
+      "chart": "timeline",
+      "evidence": "disputed",
+      "locator": "Letter 44 in relation to 41–43",
+      "scope": "Letters 1–44 · Tor, 2010 · Disputed witness",
+      "calendar": "Letters 1–44 · Tor, 2010",
+      "localDate": "Letter 44",
+      "dateCertainty": "disputed",
+      "targetLocator": "The Sorcerer's House · Letter 44 · Home · Signed George",
+      "pointer": "/events/26"
+    },
+    {
+      "key": "frames/5",
+      "route": "#zafon-timeline?event=zf-1992-chronicle",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "El Laberinto de los Espíritus, opening dream, then attribution on printed p. 28",
+      "scope": "Barcelona and Madrid · accounts across four novels · Primary witness",
+      "calendar": "Barcelona and Madrid · accounts across four novels",
+      "localDate": "Epilogue · 1992",
+      "dateCertainty": null,
+      "targetLocator": "The Labyrinth of the Spirits · Closing frame",
+      "pointer": "/events/46"
+    },
+    {
+      "key": "frames/6",
+      "route": "#zafon-epistemic?preset=bibliographic-imprints-tier1",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "The Shadow of the Wind to The Labyrinth of the Spirits · Manuscripts & editions",
+      "scope": "Barcelona & Madrid frames · Epistemic custody plate",
+      "state": {
+        "mode": "tier-1",
+        "lens": "z-carax"
+      },
+      "pointer": "/dynamic/presets/1"
+    },
+    {
+      "key": "frames/7",
+      "route": "#middle-earth-timeline?event=me-sam-sails",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "The Fellowship of the Ring, Prologue, Note on the Shire Records, Findegil’s copy",
+      "scope": "Years of the Trees and Ages of Middle-earth · Primary witness",
+      "calendar": "Years of the Trees and Ages of Middle-earth",
+      "localDate": "Sep 22, FoA 61",
+      "dateCertainty": "inferred",
+      "targetLocator": "The Return of the King · Appendix B, Shire year 1482",
+      "pointer": "/events/61"
+    },
+    {
+      "key": "shipwrecks/0",
+      "route": "#bible/ACT/27:22",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Acts 27:22",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "forecast",
+      "line": 32589,
+      "verseSha256": "ac2e7994befa70843dcc42fbababf8f2be345d0071577bde337aff607a1265be",
+      "standalone": "bible.html#ACT/27:22"
+    },
+    {
+      "key": "shipwrecks/1",
+      "route": "#bible/ACT/27:41",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Acts 27:41",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "ground",
+      "line": 32608,
+      "verseSha256": "b8bf76397f902420283bd0d9455c3a53cd7f556a3a1a2c1d03e5fabcc50e3b57",
+      "standalone": "bible.html#ACT/27:41"
+    },
+    {
+      "key": "shipwrecks/2",
+      "route": "#dracula-timeline?event=dr-demeter-wreck",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "VII, Dailygraph cutting dated 8 August, file lines 3188–3211",
+      "scope": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later · Primary witness",
+      "proposal": "whitby",
+      "refreshed": [
+        "localCalendarOrScope"
+      ],
+      "calendar": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later",
+      "localDate": "8 August",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 7 · 8 August, Cutting from The Dailygraph, Whitby",
+      "pointer": "/events/10"
+    },
+    {
+      "key": "shipwrecks/3",
+      "route": "#aeneid-timeline?event=aen-libyan-landing",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "I, Libyan haven, Dryden file lines 342–345. Compare 261–268 and 934–941",
+      "scope": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y) · Primary witness",
+      "proposal": "harbour",
+      "calendar": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y)",
+      "localDate": "Year 7 · Book I",
+      "dateCertainty": "canonical",
+      "targetLocator": "Book I",
+      "pointer": "/events/1"
+    },
+    {
+      "key": "shipwrecks/4",
+      "route": "#odyssey-timeline?event=od-day29-31-storm",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "V, Butler file lines 2566–2576 and 2584–2588",
+      "scope": "Forty-day reconstruction with earlier voyages · Primary witness",
+      "proposal": "raft",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "Year 10 · Days 29–31",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book V",
+      "pointer": "/events/26"
+    },
+    {
+      "key": "shipwrecks/5",
+      "route": "#odyssey-timeline?event=od-wreck",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "XII, Butler file lines 5678–5689 and 5711–5715",
+      "scope": "Forty-day reconstruction with earlier voyages · Primary witness",
+      "proposal": "keel",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "After Thrinacia",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book XII",
+      "pointer": "/events/15"
+    },
+    {
+      "key": "shipwrecks/6",
+      "route": "#moby-dick-timeline?event=buoy",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Chapter 126, file lines 20037–20055",
+      "scope": "Voyage sequence and chapter numbers · Primary witness",
+      "proposal": "conversion",
+      "calendar": "Voyage sequence and chapter numbers",
+      "localDate": "Ch. 126",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 126",
+      "pointer": "/events/36"
+    },
+    {
+      "key": "shipwrecks/7",
+      "route": "#moby-dick-timeline?event=md-chase-day3",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Chapter 135, file lines 21919–21931. Compare Epilogue, file lines 21965–21976",
+      "scope": "Voyage sequence and chapter numbers · Primary witness",
+      "proposal": "vortex",
+      "calendar": "Voyage sequence and chapter numbers",
+      "localDate": "Day 3 · Ch. 135",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 135",
+      "pointer": "/events/43"
+    },
+    {
+      "key": "shipwrecks/8",
+      "route": "#bible/2CO/11:25",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "2 Corinthians 11:25",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "thrice",
+      "line": 33726,
+      "verseSha256": "6bf94c7ebcc1909fd8bf4916017f90d94657e467b545648cfc93d9aae48e1821",
+      "standalone": "bible.html#2CO/11:25"
+    },
+    {
+      "key": "underworlds/0",
+      "route": "#bible/1SA/28:14",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "1 Kings 28:14",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "mantle",
+      "line": 7953,
+      "verseSha256": "7b2a6bad35efc86947ed8541a3e8389ca35e0c0670a3985e1cadb80ffbbf5ece",
+      "standalone": "bible.html#1SA/28:14"
+    },
+    {
+      "key": "underworlds/1",
+      "route": "#odyssey-timeline?event=od-nekyia",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Book XI",
+      "scope": "Forty-day reconstruction with earlier voyages · Primary witness",
+      "proposal": "trench",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "Before Ogygia",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book XI",
+      "pointer": "/events/10"
+    },
+    {
+      "key": "underworlds/2",
+      "route": "#aeneid-timeline?event=aen-dido-shades",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Book VI",
+      "scope": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y) · Primary witness",
+      "proposal": "silence",
+      "refreshed": [
+        "targetLabel"
+      ],
+      "calendar": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y)",
+      "localDate": "Book VI",
+      "dateCertainty": "canonical",
+      "targetLocator": "Book VI",
+      "pointer": "/events/22"
+    },
+    {
+      "key": "underworlds/3",
+      "route": "#divine-comedy-timeline?event=dc-gate-limbo",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Inferno II, III, IV",
+      "scope": "Easter 1300 · reconstructed hours · Primary witness",
+      "proposal": "river",
+      "calendar": "Easter 1300 · reconstructed hours",
+      "localDate": "Apr 8 · Evening",
+      "dateCertainty": "inferred",
+      "targetLocator": "Inferno II, III, IV",
+      "pointer": "/events/6"
+    },
+    {
+      "key": "underworlds/4",
+      "route": "#bible/LUK/16:26",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Luke 16:26",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "divide",
+      "line": 30360,
+      "verseSha256": "5a59520ec8251db0f197ff845e60eb64c3f5970d31c9fa0d802d544e0f8287f1",
+      "standalone": "bible.html#LUK/16:26"
+    },
+    {
+      "key": "underworlds/5",
+      "route": "#aeneid-timeline?event=aen-ivory-gate",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Book VI",
+      "scope": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y) · Primary witness",
+      "proposal": "ivory",
+      "refreshed": [
+        "targetLabel"
+      ],
+      "calendar": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y)",
+      "localDate": "Book VI",
+      "dateCertainty": "disputed",
+      "targetLocator": "Book VI",
+      "pointer": "/events/24"
+    },
+    {
+      "key": "underworlds/6",
+      "route": "#journey-to-the-west-timeline?event=jttw-staff-hell",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Chapter 3",
+      "scope": "Novel chronology · Zhenguan years 13–27 · Primary witness",
+      "proposal": "register",
+      "calendar": "Novel chronology · Zhenguan years 13–27",
+      "localDate": "Ch. 3",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 3",
+      "pointer": "/events/1"
+    },
+    {
+      "key": "underworlds/7",
+      "route": "#ulysses-timeline?event=ul-ep6",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Episode 6",
+      "scope": "Bloomsday · approximate hours · Primary witness",
+      "proposal": "burial",
+      "calendar": "Bloomsday · approximate hours",
+      "localDate": "Jun 16 · ~11:00",
+      "dateCertainty": "inferred",
+      "targetLocator": "Episode 6",
+      "pointer": "/events/11"
+    },
+    {
+      "key": "late-letters/0",
+      "route": "#moby-dick-timeline?event=md-gam3-jeroboam",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ch. 71, final exchange with the Jeroboam",
+      "scope": "Voyage sequence and chapter numbers · Primary witness",
+      "proposal": "macey",
+      "calendar": "Voyage sequence and chapter numbers",
+      "localDate": "Ch. 71",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 71",
+      "pointer": "/events/16"
+    },
+    {
+      "key": "late-letters/1",
+      "route": "#dracula-timeline?event=dr-wolf-window",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ch. XI, Antwerp wire of 17 September and Seward’s diary of 18 September",
+      "scope": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later · Primary witness",
+      "proposal": "sussex",
+      "refreshed": [
+        "localCalendarOrScope"
+      ],
+      "calendar": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later",
+      "localDate": "17–18 Sept",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 11 · 17–18 September, Hillingham",
+      "pointer": "/events/17"
+    },
+    {
+      "key": "late-letters/2",
+      "route": "#dracula-timeline?event=dr-postdated",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ch. IV, Harker’s journal for 19 May",
+      "scope": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later · Primary witness",
+      "proposal": "bistritz",
+      "refreshed": [
+        "localCalendarOrScope"
+      ],
+      "calendar": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later",
+      "localDate": "19 May",
+      "dateCertainty": "disputed",
+      "targetLocator": "Chapter 4 · 19 May entry, Castle Dracula",
+      "pointer": "/events/4"
+    },
+    {
+      "key": "late-letters/3",
+      "route": "#dracula-timeline?event=dr-galatz-redirect",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ch. XXV, Smith and Seward on 28 October, then XXVI, 29–30 October",
+      "scope": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later · Primary witness",
+      "proposal": "varna",
+      "refreshed": [
+        "targetLabel",
+        "localCalendarOrScope"
+      ],
+      "calendar": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later",
+      "localDate": "28 Oct",
+      "dateCertainty": null,
+      "targetLocator": "Chapters 25–26 · 28 October wire, 29 October train and 30 October inquiry",
+      "oldPointer": "/events/28",
+      "nowAtOldPointer": "dr-czarina-sails",
+      "pointer": "/events/30"
+    },
+    {
+      "key": "late-letters/4",
+      "route": "#mrs-dalloway-timeline?event=mdal-envelope",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Harcourt pp. 234–235, blue envelope at the hotel",
+      "scope": "London clock · reconstructed · Primary witness",
+      "proposal": "peter",
+      "calendar": "London clock · reconstructed",
+      "localDate": "Around six",
+      "dateCertainty": "inferred",
+      "targetLocator": "Harcourt · pp. 234–235",
+      "pointer": "/events/26"
+    },
+    {
+      "key": "late-letters/5",
+      "route": "#ulysses-timeline?event=ul-ep5",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Episode 5, Westland Row counter and Martha’s letter",
+      "scope": "Bloomsday · approximate hours · Primary witness",
+      "proposal": "flower",
+      "calendar": "Bloomsday · approximate hours",
+      "localDate": "Jun 16 · ~10:00",
+      "dateCertainty": "inferred",
+      "targetLocator": "Episode 5",
+      "pointer": "/events/8"
+    },
+    {
+      "key": "late-letters/6",
+      "route": "#bible/EST/8:10",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Esther 8:10",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "posts",
+      "line": 12821,
+      "verseSha256": "656acc66b41ad57d67c8feea74141e0391858212f332895a78367294d22c0027",
+      "standalone": "bible.html#EST/8:10"
+    },
+    {
+      "key": "late-letters/7",
+      "route": "#bible/1MA/5:14",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "1 Machabees 5:14",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "galilee",
+      "line": 26645,
+      "verseSha256": "2cf311cac90119774c311d0f2a367a4a63043c17cb6fe80346ab862bdd4010aa",
+      "standalone": "bible.html#1MA/5:14"
+    },
+    {
+      "key": "homecomings/0",
+      "route": "#bible/RUT/1:19",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Ruth 1:19",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "bethlehem",
+      "line": 7142,
+      "verseSha256": "4662c347dbd819b256992b54d82b45e076bea5bcc0c2a2fea637a24656e01d93",
+      "standalone": "bible.html#RUT/1:19"
+    },
+    {
+      "key": "homecomings/1",
+      "route": "#bible/RUT/1:20",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Ruth 1:20",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "mara",
+      "line": 7143,
+      "verseSha256": "4570b4293baa0d934bc3d8cfe35c6c689f8a536bf30d241aaf94f8ba716797ef",
+      "standalone": "bible.html#RUT/1:20"
+    },
+    {
+      "key": "homecomings/2",
+      "route": "#odyssey-timeline?event=od-bed",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Book XXIII · Butler file lines 10208–10242",
+      "scope": "Forty-day reconstruction with earlier voyages · Primary witness",
+      "proposal": "bed",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "Day 39",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book XXIII",
+      "pointer": "/events/42"
+    },
+    {
+      "key": "homecomings/3",
+      "route": "#monte-cristo-timeline?event=mc-genoa-yacht",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Chapter 25 · The Unknown, file lines 11189–11247",
+      "scope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "proposal": "rooms",
+      "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
+      "localDate": "May 1829",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 25",
+      "pointer": "/events/17"
+    },
+    {
+      "key": "homecomings/4",
+      "route": "#ulysses-timeline?event=ul-ep17",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Episode 17 · 7 Eccles Street, file lines 28118–28191",
+      "scope": "Bloomsday · approximate hours · Primary witness",
+      "proposal": "key",
+      "calendar": "Bloomsday · approximate hours",
+      "localDate": "Jun 17 · Before the bells",
+      "dateCertainty": "inferred",
+      "targetLocator": "Episode 17",
+      "pointer": "/events/44"
+    },
+    {
+      "key": "homecomings/5",
+      "route": "#bible/LUK/15:20",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Luke 15:20",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "embrace",
+      "line": 30322,
+      "verseSha256": "db27e55e4dd33bce5b3936366bf7c33186be263cea3a81e93683f727468d09e9",
+      "standalone": "bible.html#LUK/15:20"
+    },
+    {
+      "key": "homecomings/6",
+      "route": "#bible/LUK/15:28",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Luke 15:28",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "outside",
+      "line": 30330,
+      "verseSha256": "9963ce6352ad27e01ae5233a7e9ccb77f1cd768f8f7abe8c2c861502d2c73867",
+      "standalone": "bible.html#LUK/15:28"
+    },
+    {
+      "key": "homecomings/7",
+      "route": "#aeneid-timeline?event=aen-ships-acesta",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Book V · Dryden file lines 5400–5486",
+      "scope": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y) · Primary witness",
+      "proposal": "acesta",
+      "calendar": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y)",
+      "localDate": "Year 7 · Book V",
+      "dateCertainty": "canonical",
+      "targetLocator": "Book V.659–766",
+      "pointer": "/events/19"
+    },
+    {
+      "key": "homecomings/8",
+      "route": "#iliad-timeline?event=il-laments-hector",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Book XXIV.718–776 · Butler file lines 14510–14560",
+      "scope": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure · Primary witness",
+      "proposal": "hector",
+      "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
+      "localDate": "Days 41–49",
+      "dateCertainty": null,
+      "targetLocator": "Book XXIV.718–776",
+      "pointer": "/events/30"
+    },
+    {
+      "key": "trials/0",
+      "route": "#bible/ACT/25:12",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Acts 25:12",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "appeal",
+      "line": 32520,
+      "verseSha256": "23ab4a90068409e8e9fddd7639a911fb18dae409686525f4c0d8c87d82740adc",
+      "standalone": "bible.html#ACT/25:12"
+    },
+    {
+      "key": "trials/1",
+      "route": "#monte-cristo-timeline?event=mc-peers-hearing",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Chapter 84 · Chapter 85 · Chapter 86",
+      "scope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "proposal": "peers",
+      "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
+      "localDate": "August 1838",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 84 · Chapter 85 · Chapter 86",
+      "pointer": "/events/31"
+    },
+    {
+      "key": "trials/2",
+      "route": "#monte-cristo-timeline?event=mc-assizes-confession",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Chapter 107 · Chapter 108 · Chapter 110 · Chapter 111",
+      "scope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "proposal": "assizes",
+      "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
+      "localDate": "September 1838",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 107 · Chapter 108 · Chapter 110 · Chapter 111",
+      "pointer": "/events/35"
+    },
+    {
+      "key": "trials/3",
+      "route": "#bible/DAN/13:54",
+      "chart": "bible",
+      "evidence": "disputed",
+      "locator": "Daniel 13:54",
+      "scope": "Douay-Rheims 1899 · Disputed witness",
+      "proposal": "mastic",
+      "line": 22383,
+      "verseSha256": "1fccaaf90fa67cf518a5a9adb2d0f884178cb5bb5fc2bcbcbbfe88338b470847",
+      "standalone": "bible.html#DAN/13:54"
+    },
+    {
+      "key": "trials/4",
+      "route": "#bible/DAN/13:58",
+      "chart": "bible",
+      "evidence": "disputed",
+      "locator": "Daniel 13:58",
+      "scope": "Douay-Rheims 1899 · Disputed witness",
+      "proposal": "holm",
+      "line": 22387,
+      "verseSha256": "d5dc77297f36b63e1460694caba10d94387402fa5d3cb8bee7d10f9ad5816d8b",
+      "standalone": "bible.html#DAN/13:58"
+    },
+    {
+      "key": "trials/5",
+      "route": "#name-of-the-rose-timeline?event=nr-d5-nones",
+      "chart": "timeline",
+      "evidence": "secondary",
+      "locator": "Day 5 · Nones",
+      "scope": "Nov 1327 · Canonical Hours · Secondary witness",
+      "proposal": "remigio",
+      "calendar": "Nov 1327 · Canonical Hours",
+      "localDate": "Day V · Nones (14:00–15:00)",
+      "dateCertainty": "disputed",
+      "targetLocator": "Day 5 · Nones",
+      "oldPointer": "/events/28",
+      "nowAtOldPointer": "nr-d5-sext",
+      "pointer": "/events/29"
+    },
+    {
+      "key": "trials/6",
+      "route": "#journey-to-the-west-timeline?event=kou",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Chapters 96–97",
+      "scope": "Novel chronology · Zhenguan years 13–27 · Primary witness",
+      "proposal": "kou",
+      "calendar": "Novel chronology · Zhenguan years 13–27",
+      "localDate": "Ch. 96–97",
+      "dateCertainty": null,
+      "targetLocator": "Chapters 96–97",
+      "pointer": "/events/42"
+    },
+    {
+      "key": "objects/0",
+      "route": "#moby-dick-timeline?event=md-quarter-deck",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Chapter 36 · file lines 6718–6738",
+      "scope": "Voyage sequence and chapter numbers · Primary witness",
+      "proposal": "bid",
+      "calendar": "Voyage sequence and chapter numbers",
+      "localDate": "Ch. 36",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 36",
+      "pointer": "/events/8"
+    },
+    {
+      "key": "objects/1",
+      "route": "#moby-dick-timeline?event=coin",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Chapter 99 · file lines 16695–16710, 16724–16758",
+      "scope": "Voyage sequence and chapter numbers · Primary witness",
+      "proposal": "read",
+      "calendar": "Voyage sequence and chapter numbers",
+      "localDate": "Ch. 99",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 99",
+      "pointer": "/events/24"
+    },
+    {
+      "key": "objects/2",
+      "route": "#ulysses-timeline?event=ul-rocks-3",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Episode 10 §3 · file lines 10865–10876",
+      "scope": "Bloomsday · approximate hours · Primary witness",
+      "proposal": "cap",
+      "calendar": "Bloomsday · approximate hours",
+      "localDate": "Jun 16 · Around 15:00–16:00",
+      "dateCertainty": "inferred",
+      "targetLocator": "Episode 10 · Section 3",
+      "pointer": "/events/18"
+    },
+    {
+      "key": "objects/3",
+      "route": "#bible/GEN/44:2",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Genesis 44:2",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "plant",
+      "line": 1327,
+      "verseSha256": "f67700463fe80325c591f19cb9b97429270dda9c2bcc0bf2e3222ed84998f8f9",
+      "standalone": "bible.html#GEN/44:2"
+    },
+    {
+      "key": "objects/4",
+      "route": "#bible/GEN/44:12",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Genesis 44:12",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "find",
+      "line": 1337,
+      "verseSha256": "cced950cde836df260376ccca21d392c759b4bae04b0148dd4d847ae0ab4f525",
+      "standalone": "bible.html#GEN/44:12"
+    },
+    {
+      "key": "objects/5",
+      "route": "#bible/JOS/6:18",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Josue 6:18",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "ban",
+      "line": 5965,
+      "verseSha256": "e9fdb73bfe190e7faab78ffd93e6a0fcc51253b464c1ea4a7c2f72ff3f6a2f9c",
+      "standalone": "bible.html#JOS/6:18"
+    },
+    {
+      "key": "objects/6",
+      "route": "#bible/JOS/7:21",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Josue 7:21",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "hide",
+      "line": 5995,
+      "verseSha256": "e5cd3990a9127b3b0b08e01a7aa560c4da0601d64a75cd4b4936a4aa7ab23f7d",
+      "standalone": "bible.html#JOS/7:21"
+    },
+    {
+      "key": "objects/7",
+      "route": "#monte-cristo-timeline?event=mc-pont-du-gard",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Chapters 26–27 · file lines 11697–11705 and 12531–12563",
+      "scope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "proposal": "purse",
+      "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
+      "localDate": "3 June 1829",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 26 · Chapter 27 · Chapter 44 · Chapter 45",
+      "pointer": "/events/18"
+    },
+    {
+      "key": "feasts/0",
+      "route": "#bible/GEN/43:33",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Genesis 43:33",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "rank",
+      "line": 1324,
+      "verseSha256": "c2e2d24ca12ff8807afece6b6436799fd1c01c9d5bdb87bc4f3e9b493f0f7fa4",
+      "standalone": "bible.html#GEN/43:33"
+    },
+    {
+      "key": "feasts/1",
+      "route": "#odyssey-timeline?event=od-day33-apologoi",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "VIII–IX · Butler file lines 3733–3763 and 3814",
+      "scope": "Forty-day reconstruction with earlier voyages · Primary witness",
+      "proposal": "song",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "Year 10 · Day 33",
+      "dateCertainty": "inferred",
+      "targetLocator": "Books VIII, IX",
+      "pointer": "/events/29"
+    },
+    {
+      "key": "feasts/2",
+      "route": "#aeneid-timeline?event=aen-cupid-banquet",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "I · Dryden file lines 1055–1056 and 1102–1147",
+      "scope": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y) · Primary witness",
+      "proposal": "gifts",
+      "calendar": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y)",
+      "localDate": "Year 7 · Book I",
+      "dateCertainty": "canonical",
+      "targetLocator": "Book I",
+      "pointer": "/events/4"
+    },
+    {
+      "key": "feasts/3",
+      "route": "#bible/JOH/2:9",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "John 2:9",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "origin",
+      "line": 30818,
+      "verseSha256": "80a7b49040b23ac8ab1ee39f15f858f5c4ed5ad06006164461df258d41fb0239",
+      "standalone": "bible.html#JOH/2:9"
+    },
+    {
+      "key": "feasts/4",
+      "route": "#bible/DAN/5:3",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Daniel 5:3",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "vessels",
+      "line": 22112,
+      "verseSha256": "5ca816e95e6d94addbae66598c58fd95c4c03d8389f6f814a804ad43ee919066",
+      "standalone": "bible.html#DAN/5:3"
+    },
+    {
+      "key": "feasts/5",
+      "route": "#asoiaf-timeline?event=asoiaf-purple-wedding",
+      "chart": "timeline",
+      "evidence": "secondary",
+      "locator": "A Storm of Swords · chapter 60, Tyrion VIII · chapter summary",
+      "scope": "After the Conquest · Secondary witness",
+      "proposal": "purple",
+      "calendar": "After the Conquest",
+      "localDate": "300 AC · royal wedding",
+      "dateCertainty": "inferred",
+      "targetLocator": "A Storm of Swords · Tyrion VIII and Sansa V",
+      "pointer": "/events/34"
+    },
+    {
+      "key": "feasts/6",
+      "route": "#monte-cristo-timeline?event=mc-betrothal-arrest",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Chapter 5 · Gutenberg file lines 2012–2020 and 2121–2122",
+      "scope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "proposal": "arrest",
+      "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
+      "localDate": "28 February 1815",
+      "dateCertainty": null,
+      "targetLocator": "Chapters 5–7, 14",
+      "pointer": "/events/5"
+    },
+    {
+      "key": "feasts/7",
+      "route": "#iliad-timeline?event=il-hector-mound",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "XXIV, final paragraph before the closing formula · Butler file lines 14584–14591",
+      "scope": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure · Primary witness",
+      "proposal": "burial",
+      "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
+      "localDate": "Days 50–51",
+      "dateCertainty": null,
+      "targetLocator": "Book XXIV.782–804",
+      "pointer": "/events/31"
+    },
+    {
+      "key": "chroniclers/0",
+      "route": "#bible/1KI/21:8",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "3 Kings 21:8",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "ring",
+      "line": 9456,
+      "verseSha256": "00a9b1ad52d500e11cbb8d7cdcd17ed99815da7c7f5acc345935e736eafbc563",
+      "standalone": "bible.html#1KI/21:8"
+    },
+    {
+      "key": "chroniclers/1",
+      "route": "#bible/1KI/21:11",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "3 Kings 21:11",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "elders",
+      "line": 9459,
+      "verseSha256": "16ffd468e88df84f955023e32b2290861e70f428d9bc5a01b31c832670038aa7",
+      "standalone": "bible.html#1KI/21:11"
+    },
+    {
+      "key": "chroniclers/2",
+      "route": "#monte-cristo-timeline?event=mc-denunciation",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ch. 4, Conspiracy, letter read by Fernand",
+      "scope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "proposal": "arbor",
+      "refreshed": [
+        "targetLabel"
+      ],
+      "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
+      "localDate": "Day before betrothal · disputed",
+      "dateCertainty": "disputed",
+      "targetLocator": "Chapters 1, 3–5, 14, 27",
+      "pointer": "/events/4"
+    },
+    {
+      "key": "chroniclers/3",
+      "route": "#monte-cristo-timeline?event=mc-boville-dossier",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ch. 28, The Prison Register, inspection of Dantès’s file",
+      "scope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "proposal": "register",
+      "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
+      "localDate": "Summer 1829",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 28 · Chapter 29",
+      "pointer": "/events/19"
+    },
+    {
+      "key": "chroniclers/4",
+      "route": "#monte-cristo-timeline?event=mc-telegraph-signal",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ch. 61, operator scene and successive newspaper reports",
+      "scope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "proposal": "bulletins",
+      "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
+      "localDate": "June 1838",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 61 · Chapter 65",
+      "pointer": "/events/27"
+    },
+    {
+      "key": "chroniclers/5",
+      "route": "#dracula-timeline?event=dr-collate",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ch. XVII, Mina’s 29 September journal after dinner",
+      "scope": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later · Primary witness",
+      "proposal": "copies",
+      "refreshed": [
+        "localCalendarOrScope"
+      ],
+      "calendar": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later",
+      "localDate": "29–30 Sept",
+      "dateCertainty": null,
+      "targetLocator": "Chapters 17–18 · 29–30 September, Seward’s Asylum",
+      "oldPointer": "/events/22",
+      "nowAtOldPointer": "dr-shorthand-read",
+      "pointer": "/events/24"
+    },
+    {
+      "key": "chroniclers/6",
+      "route": "#dracula-timeline?event=dr-final-note",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Final Note after XXVII, seven years later, papers taken out at home",
+      "scope": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later · Primary witness",
+      "proposal": "safe",
+      "refreshed": [
+        "localCalendarOrScope"
+      ],
+      "calendar": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later",
+      "localDate": "Note · 7 Years Later",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 27 · Note, seven years later (Jonathan Harker, Transylvania)",
+      "oldPointer": "/events/32",
+      "nowAtOldPointer": "dr-chapel-cleanse",
+      "pointer": "/events/34"
+    },
+    {
+      "key": "chroniclers/7",
+      "route": "#odyssey-timeline?event=od-hut",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "XIV, Eumaeus on travellers, then his response to the Cretan story",
+      "scope": "Forty-day reconstruction with earlier voyages · Primary witness",
+      "proposal": "hut",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "Day 35",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book XIV",
+      "pointer": "/events/32"
+    },
+    {
+      "key": "chroniclers/8",
+      "route": "#bible/EST/6:2",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Esther 6:2",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "chronicle",
+      "line": 12789,
+      "verseSha256": "fc1fa6c701d4db68d8da18470fa7fac0120a3c1e8edffb5d34c0ae8078220c63",
+      "standalone": "bible.html#EST/6:2"
+    },
+    {
+      "key": "law/0",
+      "route": "#monte-cristo-timeline?event=mc-inspector-no34",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ch. 14, inspector’s visit",
+      "scope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "proposal": "review",
+      "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
+      "localDate": "30 July 1816",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 14",
+      "pointer": "/events/9"
+    },
+    {
+      "key": "law/1",
+      "route": "#monte-cristo-timeline?event=mc-boville-dossier",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ch. 28, The Prison Register",
+      "scope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+      "proposal": "archive",
+      "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
+      "localDate": "Summer 1829",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 28 · Chapter 29",
+      "pointer": "/events/19"
+    },
+    {
+      "key": "law/2",
+      "route": "#dracula-timeline?event=dr-piccadilly-eight",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ch. XXII, Jonathan Harker’s journal, 3 October",
+      "scope": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later · Primary witness",
+      "proposal": "status",
+      "refreshed": [
+        "localCalendarOrScope"
+      ],
+      "calendar": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later",
+      "localDate": "3 Oct PM",
+      "dateCertainty": null,
+      "targetLocator": "Chapters 22–23 · 3 October, 347 Piccadilly",
+      "oldPointer": "/events/25",
+      "nowAtOldPointer": "dr-carfax-count",
+      "pointer": "/events/27"
+    },
+    {
+      "key": "law/3",
+      "route": "#iliad-timeline?event=il-chryses-refused",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Book I, opening supplication of Chryses",
+      "scope": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure · Primary witness",
+      "proposal": "plea",
+      "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
+      "localDate": "Day 1",
+      "dateCertainty": null,
+      "targetLocator": "Book I.12–32",
+      "pointer": "/events/4"
+    },
+    {
+      "key": "law/4",
+      "route": "#bible/EST/4:11",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Esther 4:11",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "audience",
+      "line": 12767,
+      "verseSha256": "8780888be7720413f4447f792170bc45b2c598918243c70a3e9557e6b85a2893",
+      "standalone": "bible.html#EST/4:11"
+    },
+    {
+      "key": "law/5",
+      "route": "#divine-comedy-timeline?event=dc-lucia-gate",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Purgatorio IX, keys and charge from Peter",
+      "scope": "Easter 1300 · reconstructed hours · Primary witness",
+      "proposal": "gate",
+      "calendar": "Easter 1300 · reconstructed hours",
+      "localDate": "Apr 11 · Morning",
+      "dateCertainty": "inferred",
+      "targetLocator": "Purgatorio IX",
+      "pointer": "/events/22"
+    },
+    {
+      "key": "law/6",
+      "route": "#bible/EXO/18:26",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Exodus 18:26",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "referral",
+      "line": 2024,
+      "verseSha256": "299436878324f4222365b3a54601002b4aed8899e3a4f789a7db2fd1d2c8e8fa",
+      "standalone": "bible.html#EXO/18:26"
+    },
+    {
+      "key": "law/7",
+      "route": "#bible/ACT/24:27",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Acts 24:27",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "succession",
+      "line": 32508,
+      "verseSha256": "5378bae0e32ea163704983d8755051ad42074a242330064706cb79391128bbe5",
+      "standalone": "bible.html#ACT/24:27"
+    },
+    {
+      "key": "omens/0",
+      "route": "#bible/LUK/23:45",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Luke 23:45",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "sun",
+      "line": 30694,
+      "verseSha256": "3ebc039564bab188b16d9a1962af6c7e84e1515bd6fdff0f2d26fa830cc6e150",
+      "standalone": "bible.html#LUK/23:45"
+    },
+    {
+      "key": "omens/1",
+      "route": "#odyssey-timeline?event=od-prophet",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Book XX, Butler file lines 9187–9211",
+      "scope": "Forty-day reconstruction with earlier voyages · Primary witness",
+      "proposal": "hall",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "Day 39",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book XX",
+      "pointer": "/events/39"
+    },
+    {
+      "key": "omens/2",
+      "route": "#bible/1SA/12:17",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "1 Kings 12:17",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "call",
+      "line": 7473,
+      "verseSha256": "3467c12fdc55bce3779eaead8f751af07479bf6cafe1890fa41235b5b73611f1",
+      "standalone": "bible.html#1SA/12:17"
+    },
+    {
+      "key": "omens/3",
+      "route": "#bible/1SA/12:18",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "1 Kings 12:18",
+      "scope": "Douay-Rheims 1899 · Primary witness",
+      "proposal": "rain",
+      "line": 7474,
+      "verseSha256": "2f72d464478b77c494262010f453b833f46e08baaae95fe90b3d37ddfa61afb5",
+      "standalone": "bible.html#1SA/12:18"
+    },
+    {
+      "key": "omens/4",
+      "route": "#moby-dick-timeline?event=md-typhoon-candles",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Chapter 119, file lines 19333–19344 and 19445–19477",
+      "scope": "Voyage sequence and chapter numbers · Primary witness",
+      "proposal": "lights",
+      "calendar": "Voyage sequence and chapter numbers",
+      "localDate": "Ch. 119",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 119",
+      "pointer": "/events/33"
+    },
+    {
+      "key": "omens/5",
+      "route": "#moby-dick-timeline?event=needle",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Chapter 124, file lines 19726–19749",
+      "scope": "Voyage sequence and chapter numbers · Primary witness",
+      "proposal": "needle",
+      "calendar": "Voyage sequence and chapter numbers",
+      "localDate": "Ch. 124",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 124",
+      "pointer": "/events/35"
+    },
+    {
+      "key": "omens/6",
+      "route": "#iliad-timeline?event=il-dream-muster",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Book II, Butler file lines 898–936, Aulis recalled at the muster",
+      "scope": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure · Primary witness",
+      "proposal": "birds",
+      "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
+      "localDate": "Day 22 · Dawn",
+      "dateCertainty": null,
+      "targetLocator": "Book II.1–877",
+      "pointer": "/events/9"
+    },
+    {
+      "key": "omens/7",
+      "route": "#aeneid-timeline?event=aen-etna-achaemenides",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Book III, first Italian landing, Dryden file lines 3091–3100",
+      "scope": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y) · Primary witness",
+      "proposal": "horses",
+      "calendar": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y)",
+      "localDate": "Year 6 · Sicily",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book III",
+      "pointer": "/events/12"
+    },
+    {
+      "key": "t01/r01",
+      "route": "#odyssey-itinerary?preset=scheria-day18-sighting&lens=sea-clock",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Butler V L2495–2501",
+      "state": {
+        "step": 5,
+        "focusId": "scheria-sighting",
+        "lens": "sea-clock"
+      },
+      "pointer": "/dynamic/presets/2"
+    },
+    {
+      "key": "t01/r02",
+      "route": "#odyssey",
+      "chart": "land",
+      "evidence": "primary",
+      "locator": "Butler VI L2690–2702, 2830–2836",
+      "visit": "data/odyssey/odyssey-02.json#/routes/0/stops/16"
+    },
+    {
+      "key": "t01/r03",
+      "route": "#odyssey-timeline?event=od-day32-nausicaa",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Butler VI L2830–2872",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "Year 10 · Day 32",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book VI",
+      "pointer": "/events/27"
+    },
+    {
+      "key": "t01/r04",
+      "route": "#odyssey-genealogy?mode=cone&focus=nausicaa&depth=1&node=nausicaa",
+      "chart": "genealogy",
+      "evidence": "primary",
+      "locator": "Butler VI L2699–2703, 2940–2959",
+      "state": {
+        "mode": "cone",
+        "focusId": "nausicaa",
+        "depth": 1
+      },
+      "pointer": "/nodes/55"
+    },
+    {
+      "key": "t01/r05",
+      "route": "#odyssey",
+      "chart": "land",
+      "evidence": "primary",
+      "locator": "Butler XIII L5805–5828",
+      "visit": "data/odyssey/odyssey-03.json#/routes/0/stops/1"
+    },
+    {
+      "key": "t01/r06",
+      "route": "bible.html#ACT/27:39",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, Acts 27:39",
+      "line": 32606,
+      "verseSha256": "58d88b5af6328eacf526bf3b8f7a20cada57e6038e7e4af88de199a11929b511",
+      "standalone": "bible.html#ACT/27:39"
+    },
+    {
+      "key": "t01/r07",
+      "route": "bible.html#ACT/27:44",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, Acts 27:44",
+      "line": 32611,
+      "verseSha256": "32a6bd4b471e0446688ae3f955473b2ed53d6dbbd496c65e8b38c17fe6a3339c",
+      "standalone": "bible.html#ACT/27:44"
+    },
+    {
+      "key": "t01/r08",
+      "route": "bible.html#ACT/28:1",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, Acts 28:1",
+      "line": 32612,
+      "verseSha256": "3fbacbfdba98782f07c442d83bf01189f3997be588a4046a73344dcaa8c37b2d",
+      "standalone": "bible.html#ACT/28:1"
+    },
+    {
+      "key": "t02/r09",
+      "route": "#aeneid",
+      "chart": "land",
+      "evidence": "primary",
+      "locator": "Dryden III L2629–2643",
+      "visit": "data/aeneid/aeneid-01.json#/routes/0/stops/6"
+    },
+    {
+      "key": "t02/r10",
+      "route": "bible.html#ACT/27:20",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, Acts 27:20",
+      "line": 32587,
+      "verseSha256": "1c288cbd59e43300ee45f1ecffb6e5bf8fa067910a6f59b5b6ebe855fb8c821e",
+      "standalone": "bible.html#ACT/27:20"
+    },
+    {
+      "key": "t02/r11",
+      "route": "#aeneid-timeline?event=aen-anchises-dies",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Dryden III L3319–3329",
+      "calendar": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y)",
+      "localDate": "Year 7 · Drepanum",
+      "dateCertainty": "canonical",
+      "targetLocator": "Book III",
+      "pointer": "/events/13"
+    },
+    {
+      "key": "t02/r12",
+      "route": "#aeneid-itinerary?preset=carthage-twin-join&lens=carthage",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Dryden III L3330–3335, returning to Book I",
+      "state": {
+        "focusId": "carthage",
+        "step": 8,
+        "lens": "carthage"
+      },
+      "pointer": "/dynamic/presets/4"
+    },
+    {
+      "key": "t02/r13",
+      "route": "#aeneid-genealogy?mode=cone&focus=anchises&depth=1&node=anchises",
+      "chart": "genealogy",
+      "evidence": "primary",
+      "locator": "Dryden VI L6568–6579",
+      "state": {
+        "mode": "cone",
+        "focusId": "anchises",
+        "depth": 1
+      },
+      "pointer": "/nodes/12"
+    },
+    {
+      "key": "t02/r14",
+      "route": "#aeneid-timeline?event=aen-parade-heroes",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Dryden VI L6568–6579, 6683–6735",
+      "calendar": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y)",
+      "localDate": "Future (+1 to +1,160 yrs)",
+      "dateCertainty": "canonical",
+      "targetLocator": "Book VI",
+      "pointer": "/events/23"
+    },
+    {
+      "key": "archives/archives-01",
+      "route": "bible.html#2TH/2:2",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, 2TH 2:2",
+      "line": 34373,
+      "verseSha256": "aa65f7b4bd21a14f2c559798555e459dda92d343b31d725fb7a41fef4ff4c679",
+      "standalone": "bible.html#2TH/2:2"
+    },
+    {
+      "key": "archives/archives-02",
+      "route": "#dracula-timeline?event=dr-postdated",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Stoker, Dracula IV, 19 May entry, PG 345 lines 1656–1681",
+      "calendar": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later",
+      "localDate": "19 May",
+      "dateCertainty": "disputed",
+      "targetLocator": "Chapter 4 · 19 May entry, Castle Dracula",
+      "pointer": "/events/4"
+    },
+    {
+      "key": "archives/archives-03",
+      "route": "#dracula",
+      "chart": "map",
+      "evidence": "primary",
+      "locator": "Dracula IV, 19 and 28 May, PG 345 lines 1656–1663, 1685–1688, 1704–1716"
+    },
+    {
+      "key": "archives/archives-04",
+      "route": "#dracula-testimony?preset=dr-shorthand-provenance",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Dracula IV and XIV, PG 345 lines 1704–1709, 1721–1739, 7438–7459",
+      "state": {
+        "focusId": "shorthand"
+      },
+      "pointer": "/dynamic/presets/3"
+    },
+    {
+      "key": "archives/archives-05",
+      "route": "#monte-cristo-timeline?event=mc-cavalcanti-briefing",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Dumas, The Count of Monte Cristo 55–56, PG 1184 lines 30660–30683, 30707–30723, 31000–31021",
+      "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
+      "localDate": "June 1838",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 46 · Chapter 52 · Chapter 55 · Chapter 56",
+      "pointer": "/events/26"
+    },
+    {
+      "key": "archives/archives-06",
+      "route": "#monte-cristo-board?preset=janina-morcerf-fall",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "The Count of Monte Cristo 86, The Trial, PG 1184 lines 47730–47743",
+      "state": {
+        "focusId": "fernand",
+        "hops": 2
+      },
+      "pointer": "/dynamic/presets/2"
+    },
+    {
+      "key": "archives/archives-07",
+      "route": "#monte-cristo-genealogy?preset=benedetto-secret-paternity",
+      "chart": "genealogy",
+      "evidence": "primary",
+      "locator": "The Count of Monte Cristo 56 and 110, PG 1184 lines 31004–31016 and 57749–57776",
+      "state": {
+        "mode": "cone",
+        "focusId": "benedetto",
+        "direction": "ancestors",
+        "depth": 2,
+        "edgeLens": "all",
+        "showForms": true
+      },
+      "pointer": "/dynamic/presets/1"
+    },
+    {
+      "key": "archives/archives-08",
+      "route": "#monte-cristo-timeline?event=mc-assizes-confession",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "The Count of Monte Cristo 110, The Indictment, PG 1184 lines 57765–57794",
+      "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
+      "localDate": "September 1838",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 107 · Chapter 108 · Chapter 110 · Chapter 111",
+      "pointer": "/events/35"
+    },
+    {
+      "key": "archives/archives-09",
+      "route": "bible.html#2TH/3:17",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, 2TH 3:17",
+      "line": 34404,
+      "verseSha256": "68ddeb5131d6cef16ba39cbafe5bd07faa35e71f36551ed9797d97303ddd67fd",
+      "standalone": "bible.html#2TH/3:17"
+    },
+    {
+      "key": "campaigns/campaigns-01",
+      "route": "bible.html#1MA/9:5",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, 1MA 9:5",
+      "line": 26849,
+      "verseSha256": "eeb9f6bd7346cff25accc347a4a6ffc56e10d7ef9296da3a030bc9734695ff66",
+      "standalone": "bible.html#1MA/9:5"
+    },
+    {
+      "key": "campaigns/campaigns-02",
+      "route": "bible.html#1MA/9:6",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, 1MA 9:6",
+      "line": 26850,
+      "verseSha256": "222970a762e3026f8490e87835fca418dc2a724376c44461e4efc9776f9d263e",
+      "standalone": "bible.html#1MA/9:6"
+    },
+    {
+      "key": "campaigns/campaigns-03",
+      "route": "#iliad-timeline?event=il-wall-built",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Butler, Iliad VII, PG 2199 L4009–4024",
+      "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
+      "localDate": "Days 23–24",
+      "dateCertainty": null,
+      "targetLocator": "Book VII.381–482",
+      "pointer": "/events/14"
+    },
+    {
+      "key": "campaigns/campaigns-04",
+      "route": "#iliad-genealogy?preset=house-of-troy-panel",
+      "chart": "genealogy",
+      "evidence": "primary",
+      "locator": "Butler, Iliad XXII, PG 2199 L12960–12971",
+      "state": {
+        "mode": "panel",
+        "panelId": "house-of-troy",
+        "edgeLens": "all",
+        "showForms": true
+      },
+      "pointer": "/dynamic/presets/0"
+    },
+    {
+      "key": "campaigns/campaigns-05",
+      "route": "#iliad-ledger?preset=book-xxiv-ransom-step",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Butler, Iliad XXIV, PG 2199 L14450–14464",
+      "state": {
+        "step": 8
+      },
+      "pointer": "/dynamic/presets/5"
+    },
+    {
+      "key": "campaigns/campaigns-06",
+      "route": "#odyssey",
+      "chart": "map",
+      "evidence": "primary",
+      "locator": "Butler, Odyssey IX, PG 1727 L3831–3854, 3927–3931"
+    },
+    {
+      "key": "campaigns/campaigns-07",
+      "route": "#odyssey-timeline?event=od-fleet",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Butler, Odyssey X, PG 1727 L4373–4379, 4402–4416",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "Before Ogygia",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book X",
+      "pointer": "/events/8"
+    },
+    {
+      "key": "campaigns/campaigns-08",
+      "route": "#odyssey-itinerary?preset=confirmed-dwells-only",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Butler, Odyssey X, PG 1727 L4410–4416, 4684–4695",
+      "state": {
+        "mode": "dwells"
+      },
+      "pointer": "/dynamic/presets/0"
+    },
+    {
+      "key": "campaigns/campaigns-09",
+      "route": "bible.html#2KI/25:2",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, 2KI 25:1–2",
+      "line": 10222,
+      "verseSha256": "0ae2a36ea27ed3ca5876f5afc4d1d247ef0794b27c888d32570c86b378de9994",
+      "standalone": "bible.html#2KI/25:2"
+    },
+    {
+      "key": "campaigns/campaigns-10",
+      "route": "bible.html#2KI/25:3",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, 2KI 25:3",
+      "line": 10223,
+      "verseSha256": "a3f36b81079e053d21fc3576ef690175688d9fc4bc7599962d4b311effb9c501",
+      "standalone": "bible.html#2KI/25:3"
+    },
+    {
+      "key": "days/days-01",
+      "route": "#odyssey-genealogy?preset=odysseus-laertes-cone",
+      "chart": "genealogy",
+      "evidence": "primary",
+      "locator": "Butler, Odyssey I, Telemachus answers the visitor about his father, PG 1727 HTML lines 902–913",
+      "state": {
+        "mode": "cone",
+        "focusId": "odysseus",
+        "direction": "both",
+        "depth": 2,
+        "edgeLens": "all",
+        "showForms": true
+      },
+      "pointer": "/dynamic/presets/0"
+    },
+    {
+      "key": "days/days-02",
+      "route": "#ulysses",
+      "chart": "map",
+      "evidence": "primary",
+      "locator": "Joyce, Ulysses 1, opening stairhead scene, PG 4300 HTML lines 375–391"
+    },
+    {
+      "key": "days/days-03",
+      "route": "#ulysses-timeline?event=ul-ep10-sync",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Ulysses 10, section 1, first paragraph, PG 4300 HTML lines 15858–15863",
+      "calendar": "Bloomsday · approximate hours",
+      "localDate": "Jun 16 · 14:55",
+      "dateCertainty": "canonical",
+      "targetLocator": "Episode 10 · Section 1",
+      "pointer": "/events/16"
+    },
+    {
+      "key": "days/days-04",
+      "route": "#ulysses-matrix?preset=wandering-rocks-hub",
+      "chart": "diagram",
+      "evidence": "inferred",
+      "locator": "Ulysses 10, sections 7 and 9, PG 4300 HTML lines 16695, 16931–16932 and 16962. The shared action is a proposed join.",
+      "state": {
+        "step": 9,
+        "focusId": "ep10"
+      },
+      "pointer": "/dynamic/presets/1"
+    },
+    {
+      "key": "days/days-05",
+      "route": "#mrs-dalloway-mandala?preset=exact-noon-double",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Woolf, Mrs. Dalloway, PG 71865 p. 142, HTML lines 4378–4389",
+      "state": {
+        "step": 720
+      },
+      "pointer": "/dynamic/presets/1"
+    },
+    {
+      "key": "days/days-06",
+      "route": "#mrs-dalloway-timeline?event=mdal-1530-window",
+      "chart": "timeline",
+      "evidence": "inferred",
+      "locator": "Mrs. Dalloway, PG 71865 pp. 192–194, HTML lines 5845–5879. The lag is explicit and the displayed hour inferred.",
+      "calendar": "London clock · reconstructed",
+      "localDate": "Jun 1923 · ~15:30",
+      "dateCertainty": "inferred",
+      "targetLocator": "Harcourt · pp. 185–194",
+      "pointer": "/events/18"
+    },
+    {
+      "key": "days/days-07",
+      "route": "bible.html#PSA/118:164",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, PSA 118:164",
+      "line": 16229,
+      "verseSha256": "6a01b407fe425305c3b4663764ae45796a39f244307409b812b1c0ef5b460842",
+      "standalone": "bible.html#PSA/118:164"
+    },
+    {
+      "key": "days/days-08",
+      "route": "#name-of-the-rose-timeline?event=nr-d2-matins",
+      "chart": "timeline",
+      "evidence": "secondary",
+      "locator": "Eco, The Name of the Rose, Second Day, Matins, choir and alarm. Local event nr-d2-matins and Wave 15 abbey audit, discovery discussion.",
+      "calendar": "Nov 1327 · Canonical Hours",
+      "localDate": "Day II · Lauds (05:00–06:00)",
+      "dateCertainty": null,
+      "targetLocator": "Day 2 · Matins",
+      "pointer": "/events/11"
+    },
+    {
+      "key": "days/days-09",
+      "route": "#name-of-the-rose-testimony?preset=confrontation-finis-africae",
+      "chart": "diagram",
+      "evidence": "secondary",
+      "locator": "The Name of the Rose, Seventh Day, first Night, exchange with Jorge. Local testimony preset, act-11.",
+      "state": {
+        "step": 18,
+        "focusId": "act-11"
+      },
+      "pointer": "/dynamic/presets/4"
+    },
+    {
+      "key": "days/days-10",
+      "route": "#name-of-the-rose-timeline?event=nr-d7-night2",
+      "chart": "timeline",
+      "evidence": "secondary",
+      "locator": "The Name of the Rose, Seventh Day, second Night and Last Page. Local events nr-d7-night1, nr-d7-night2 and nr-last-page.",
+      "calendar": "Nov 1327 · Canonical Hours",
+      "localDate": "Day VII · Night 2",
+      "dateCertainty": null,
+      "targetLocator": "Day 7 · Night 2",
+      "pointer": "/events/40",
+      "oldPointer": "/events/38",
+      "nowAtOldPointer": "nr-d6-compline"
+    },
+    {
+      "key": "deep-time/deep-time-01",
+      "route": "bible.html#ECC/1:4",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims, Ecclesiastes 1:4–7",
+      "line": 17490,
+      "verseSha256": "97291d134189bf291b9e087f5a76f125b18952e930a5578cba5d05873147ea4f",
+      "standalone": "bible.html#ECC/1:4"
+    },
+    {
+      "key": "deep-time/deep-time-02",
+      "route": "#iliad-genealogy?preset=lycian-pedigree-panel",
+      "chart": "genealogy",
+      "evidence": "primary",
+      "locator": "Butler, Iliad VI, PG 2199 L3302–3313 and L3351–3373",
+      "state": {
+        "mode": "panel",
+        "panelId": "lycia-chryse",
+        "edgeLens": "all",
+        "showForms": false
+      },
+      "pointer": "/dynamic/presets/1"
+    },
+    {
+      "key": "deep-time/deep-time-03",
+      "route": "#moby-dick",
+      "chart": "map",
+      "evidence": "primary",
+      "locator": "Melville, Moby-Dick, ch. 105, PG 2701 L17871–17878"
+    },
+    {
+      "key": "deep-time/deep-time-04",
+      "route": "#dying-earth",
+      "chart": "map",
+      "evidence": "secondary",
+      "locator": "Vance, The Dying Earth, sixth story, Guyal of Sfere, quest for the Curator. Setting and story synopsis."
+    },
+    {
+      "key": "deep-time/deep-time-05",
+      "route": "#dying-earth-timeline?event=de-remote",
+      "chart": "timeline",
+      "evidence": "secondary",
+      "locator": "Vance, The Eyes of the Overworld, ch. 4, The Sorcerer Pharesm, time displacement. Black Gate review of the April 1966 story.",
+      "calendar": "Earlier aeons and the twenty-first aeon",
+      "localDate": "A million years earlier",
+      "dateCertainty": null,
+      "targetLocator": "The Eyes of the Overworld · Chapter 4 · the search for TOTALITY",
+      "pointer": "/events/0"
+    },
+    {
+      "key": "deep-time/deep-time-06",
+      "route": "bible.html#PSA/89:4",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims, Psalms 89:4",
+      "line": 15546,
+      "verseSha256": "d6b66cba7e9ecf66a4b30305fb670cb44eb8473e130130de2e9c8ea66748bd6f",
+      "standalone": "bible.html#PSA/89:4"
+    },
+    {
+      "key": "deep-time/deep-time-07",
+      "route": "#three-body-phase?preset=sanctuary-escape-paths",
+      "chart": "diagram",
+      "evidence": "secondary",
+      "locator": "Liu, Death’s End, part V chapters 4–5, Pluto and the collapse of the Solar System, SuperSummary.",
+      "state": {
+        "lens": "tr"
+      },
+      "pointer": "/dynamic/presets/3"
+    },
+    {
+      "key": "deep-time/deep-time-08",
+      "route": "#three-body-timeline?event=death-line-rupture",
+      "chart": "timeline",
+      "evidence": "secondary",
+      "locator": "Liu, Death’s End, part VI chapters 1–2, Galaxy Year 409 and the return to Planet Blue, SuperSummary.",
+      "calendar": "Death's End Nine-Era Table",
+      "localDate": "About 18.9 million outside years",
+      "dateCertainty": null,
+      "targetLocator": "Death's End · Part VI, the return from Planet Gray",
+      "pointer": "/events/42"
+    },
+    {
+      "key": "deep-time/deep-time-09",
+      "route": "bible.html#PSA/101:27",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims, Psalms 101:26–28",
+      "line": 15713,
+      "verseSha256": "912288ea93feaa336d0e93ad06764e0e1fdd712eae7b43260b321c8e8b186c40",
+      "standalone": "bible.html#PSA/101:27"
+    },
+    {
+      "key": "deep-time/deep-time-10",
+      "route": "bible.html#REV/21:1",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims, Apocalypse 21:1–2",
+      "line": 35764,
+      "verseSha256": "40a7e3f07534338cdb354b444d0a40789f8529ff2f30bfcde954606046b2d312",
+      "standalone": "bible.html#REV/21:1"
+    },
+    {
+      "key": "enclosure/enclosure-01",
+      "route": "bible.html#GEN/7:16",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, GEN 7:16",
+      "line": 176,
+      "verseSha256": "02904181289888ae22a53aedb2126a1c9d5a6f222e9fc5a39316f852af36d6c5",
+      "standalone": "bible.html#GEN/7:16"
+    },
+    {
+      "key": "enclosure/enclosure-02",
+      "route": "#odyssey-timeline?event=od-polyphemus",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Butler, Odyssey IX, PG 1727 L3989–4000, 4156–4201",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "Before Ogygia",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book IX",
+      "pointer": "/events/6"
+    },
+    {
+      "key": "enclosure/enclosure-03",
+      "route": "#dracula",
+      "chart": "map",
+      "evidence": "primary",
+      "locator": "Stoker, Dracula II, Harker, 8 May, PG 345 L1101–1119"
+    },
+    {
+      "key": "enclosure/enclosure-04",
+      "route": "#dracula-testimony?preset=dr-gaps-and-coercion",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Stoker, Dracula IV, Harker, 19 May, PG 345 L1656–1681",
+      "state": {
+        "mode": "disputed-highlight"
+      },
+      "pointer": "/dynamic/presets/1"
+    },
+    {
+      "key": "enclosure/enclosure-05",
+      "route": "#monte-cristo-timeline?event=mc-faria-tunnel",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Dumas, The Count of Monte Cristo, chapters 15–16, PG 1184 L6701–6747, 6989–7004",
+      "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
+      "localDate": "c. 1820–1828",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 15 · Chapter 16",
+      "pointer": "/events/13"
+    },
+    {
+      "key": "enclosure/enclosure-06",
+      "route": "#monte-cristo",
+      "chart": "map",
+      "evidence": "primary",
+      "locator": "Dumas, The Count of Monte Cristo, chapters 20–21, PG 1184 L9312–9324, 9473–9501, 9573–9592"
+    },
+    {
+      "key": "enclosure/enclosure-07",
+      "route": "#odyssey-genealogy?preset=odysseus-laertes-cone",
+      "chart": "genealogy",
+      "evidence": "primary",
+      "locator": "Butler, Odyssey XXIII, PG 1727 L10127–10158",
+      "state": {
+        "mode": "cone",
+        "focusId": "odysseus",
+        "direction": "both",
+        "depth": 2,
+        "edgeLens": "all",
+        "showForms": true
+      },
+      "pointer": "/dynamic/presets/0"
+    },
+    {
+      "key": "enclosure/enclosure-08",
+      "route": "#odyssey-matrix?preset=penelope-counter-test",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Butler, Odyssey XXIII, PG 1727 L10205–10251",
+      "state": {
+        "lens": "penelope",
+        "step": 7
+      },
+      "pointer": "/dynamic/presets/2"
+    },
+    {
+      "key": "enclosure/enclosure-09",
+      "route": "bible.html#REV/21:25",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, REV 21:25",
+      "line": 35788,
+      "verseSha256": "3cafaa6bcb10f05fcfa718583c4afe077a22f2d9f56726266d4cbe20d78f8c70",
+      "standalone": "bible.html#REV/21:25"
+    },
+    {
+      "key": "enclosure/enclosure-10",
+      "route": "bible.html#REV/21:27",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, REV 21:27",
+      "line": 35790,
+      "verseSha256": "365aa6407fe7f7d39ca25e6fe52b5929109cf6fd1eff4f1ad28f22532d8325bb",
+      "standalone": "bible.html#REV/21:27"
+    },
+    {
+      "key": "futures/futures-01",
+      "route": "bible.html#JON/3:4",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims, Jonas 3:3–4",
+      "line": 22906,
+      "verseSha256": "9e7bc743a74776ace3d743764875c047cd20021758e38fcaee71372e70a6c0e9",
+      "standalone": "bible.html#JON/3:4"
+    },
+    {
+      "key": "futures/futures-02",
+      "route": "#iliad-ledger?preset=book-ix-embassy-step",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Butler, Iliad IX, PG 2199 L4921–4953",
+      "state": {
+        "step": 3
+      },
+      "pointer": "/dynamic/presets/4"
+    },
+    {
+      "key": "futures/futures-03",
+      "route": "#iliad-genealogy?preset=tros-branching-cone",
+      "chart": "genealogy",
+      "evidence": "primary",
+      "locator": "Butler, Iliad XX, PG 2199 L11609–11615 and L11651–11658",
+      "state": {
+        "mode": "cone",
+        "focusId": "tros",
+        "direction": "descendants",
+        "depth": 4,
+        "edgeLens": "blood",
+        "showForms": true
+      },
+      "pointer": "/dynamic/presets/2"
+    },
+    {
+      "key": "futures/futures-04",
+      "route": "#iliad-timeline?event=il-aeneas-rescue",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Butler, Iliad XX, PG 2199 L11700–11716 and L11726–11742",
+      "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
+      "localDate": "Day 27 · Morning",
+      "dateCertainty": null,
+      "targetLocator": "Book XX.1–340",
+      "pointer": "/events/24"
+    },
+    {
+      "key": "futures/futures-05",
+      "route": "#aeneid",
+      "chart": "map",
+      "evidence": "primary",
+      "locator": "Dryden, Aeneid III, PG 228 L2749 and L2817–2828"
+    },
+    {
+      "key": "futures/futures-06",
+      "route": "#aeneid-timeline?event=aen-parade-heroes",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Dryden, Aeneid VI, PG 228 L6840–6878",
+      "calendar": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y)",
+      "localDate": "Future (+1 to +1,160 yrs)",
+      "dateCertainty": "canonical",
+      "targetLocator": "Book VI",
+      "pointer": "/events/23"
+    },
+    {
+      "key": "futures/futures-07",
+      "route": "#dark-timeline?event=dk-o1971-rescue",
+      "chart": "timeline",
+      "evidence": "secondary",
+      "locator": "Dark S3E8, The Paradise, roadside warning and return to Tannhaus, TV Guide finale recap",
+      "calendar": "Winden · 1888–2053 · Three worlds",
+      "localDate": "1971 · Revised outcome",
+      "dateCertainty": null,
+      "targetLocator": "S3E8 · rainy road",
+      "pointer": "/events/16"
+    },
+    {
+      "key": "futures/futures-08",
+      "route": "#dark-mandala?preset=untie-the-knot-origin",
+      "chart": "diagram",
+      "evidence": "secondary",
+      "locator": "Dark S3E8, The Paradise, dissolution and final dinner, TV Guide finale recap",
+      "state": {
+        "mode": "untie",
+        "step": 210
+      },
+      "pointer": "/dynamic/presets/4"
+    },
+    {
+      "key": "futures/futures-09",
+      "route": "bible.html#JON/3:10",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims, Jonas 3:5–10",
+      "line": 22912,
+      "verseSha256": "9132b6f0f77e99253426fc0b52181d4cda697383dccaf3b000e237853daa94a7",
+      "standalone": "bible.html#JON/3:10"
+    },
+    {
+      "key": "futures/futures-10",
+      "route": "bible.html#JON/4:11",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims, Jonas 4:5–11",
+      "line": 22923,
+      "verseSha256": "c96aa9c0ba0df6942feb35b8d9014d5a859b7e3bf93e9de4df4043f57f60c344",
+      "standalone": "bible.html#JON/4:11"
+    },
+    {
+      "key": "honour/honour-01",
+      "route": "#iliad",
+      "chart": "map",
+      "evidence": "primary",
+      "locator": "Butler, The Iliad, PG 2199, Book I, L369–401"
+    },
+    {
+      "key": "honour/honour-02",
+      "route": "#iliad-genealogy?preset=lycian-pedigree-panel",
+      "chart": "genealogy",
+      "evidence": "primary",
+      "locator": "Butler, The Iliad, PG 2199, Book VI, L3350–3386",
+      "state": {
+        "mode": "panel",
+        "panelId": "lycia-chryse",
+        "edgeLens": "all",
+        "showForms": false
+      },
+      "pointer": "/dynamic/presets/1"
+    },
+    {
+      "key": "honour/honour-03",
+      "route": "#iliad-ledger?preset=unaccepted-offers-audit",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Butler, The Iliad, PG 2199, Books I and IX, L94–114, 4820–4835, 5162–5166",
+      "state": {
+        "mode": "claims-only"
+      },
+      "pointer": "/dynamic/presets/1"
+    },
+    {
+      "key": "honour/honour-04",
+      "route": "#iliad-timeline?event=il-reconciliation",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Butler, The Iliad, PG 2199, Book XIX, L11259–11268",
+      "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
+      "localDate": "Day 27 · Dawn",
+      "dateCertainty": null,
+      "targetLocator": "Book XIX.40–281",
+      "pointer": "/events/23"
+    },
+    {
+      "key": "honour/honour-05",
+      "route": "bible.html#GEN/14:23",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, GEN 14:21–24",
+      "line": 360,
+      "verseSha256": "081d2466b133bea1061d69dcd189c96b59cd4eed9467b8bce0319b7d17742934",
+      "standalone": "bible.html#GEN/14:23"
+    },
+    {
+      "key": "honour/honour-06",
+      "route": "bible.html#1SA/30:24",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, 1 Kings (1SA) 30:21–25",
+      "line": 7999,
+      "verseSha256": "ddac858ce2973a8ae02e065a4c512bd5086f06688814daa5d18bb1da037792e9",
+      "standalone": "bible.html#1SA/30:24"
+    },
+    {
+      "key": "honour/honour-07",
+      "route": "#moby-dick-timeline?event=md-quarter-deck",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Melville, Moby-Dick, PG 2701, Ch. 36, L6718–6738",
+      "calendar": "Voyage sequence and chapter numbers",
+      "localDate": "Ch. 36",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 36",
+      "pointer": "/events/8"
+    },
+    {
+      "key": "honour/honour-08",
+      "route": "#moby-dick-ledger?preset=ahab-day1-self-claim",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Melville, Moby-Dick, PG 2701, Ch. 133, L20840–20849, 21145–21150",
+      "state": {
+        "step": 5,
+        "focusId": "ahab-self-claim"
+      },
+      "pointer": "/dynamic/presets/3"
+    },
+    {
+      "key": "honour/honour-09",
+      "route": "#monte-cristo-timeline?event=mc-morrel-saved",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Dumas, The Count of Monte Cristo, PG 1184, Ch. 30, L14128–14179",
+      "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
+      "localDate": "5 September 1829",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 30",
+      "pointer": "/events/20"
+    },
+    {
+      "key": "honour/honour-10",
+      "route": "bible.html#MAT/18:28",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, MAT 18:24–34",
+      "line": 28470,
+      "verseSha256": "b369c5113d341766188ac49267894877628430d70c8580044a9da610eb22e0cf",
+      "standalone": "bible.html#MAT/18:28"
+    },
+    {
+      "key": "loops/loops-01",
+      "route": "bible.html#GEN/27:22",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims, Genesis 27:16–24",
+      "line": 750,
+      "verseSha256": "c827e12b0dbd6394f78b15a22ad76a11cb2720a0241197a93c17f264d8c92d45",
+      "standalone": "bible.html#GEN/27:22"
+    },
+    {
+      "key": "loops/loops-02",
+      "route": "#odyssey-timeline?event=od-day39-scar",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Butler, Odyssey XIX, PG 1727 L8696–8765",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "Year 10 · Day 38",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book XIX",
+      "pointer": "/events/37"
+    },
+    {
+      "key": "loops/loops-03",
+      "route": "#odyssey-matrix?preset=scar-recurrence",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Butler, Odyssey XIX and XXIV, PG 1727 L8761–8765 and L10643–10661",
+      "state": {
+        "focusId": "scar",
+        "filterIds": [
+          "scar",
+          "orchard",
+          "boar-scar"
+        ]
+      },
+      "pointer": "/dynamic/presets/0"
+    },
+    {
+      "key": "loops/loops-04",
+      "route": "bible.html#GEN/37:33",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims, Genesis 27:16–23 and 37:31–33",
+      "line": 1117,
+      "verseSha256": "c74509202c3a4abaffc82c94d41390194be1172684f176b4def5fec9a7914062",
+      "standalone": "bible.html#GEN/37:33"
+    },
+    {
+      "key": "loops/loops-05",
+      "route": "bible.html#GEN/38:25",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims, Genesis 38:17–18 and 38:25–26",
+      "line": 1145,
+      "verseSha256": "14adedb66a7d05322acfa2e1518dc5c077adc6ddb877f0a67b0819ec81d3ec70",
+      "standalone": "bible.html#GEN/38:25"
+    },
+    {
+      "key": "loops/loops-06",
+      "route": "#monte-cristo",
+      "chart": "map",
+      "evidence": "primary",
+      "locator": "Dumas, The Count of Monte Cristo, ch. 43, PG 1184 L23254–23271"
+    },
+    {
+      "key": "loops/loops-07",
+      "route": "#monte-cristo-genealogy?preset=benedetto-secret-paternity",
+      "chart": "genealogy",
+      "evidence": "primary",
+      "locator": "Dumas, The Count of Monte Cristo, chs. 56 and 110, PG 1184 L31000–31021 and L57749–57776",
+      "state": {
+        "mode": "cone",
+        "focusId": "benedetto",
+        "direction": "ancestors",
+        "depth": 2,
+        "edgeLens": "all",
+        "showForms": true
+      },
+      "pointer": "/dynamic/presets/1"
+    },
+    {
+      "key": "loops/loops-08",
+      "route": "#monte-cristo-board?preset=auteuil-cavalcanti-trap",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Dumas, The Count of Monte Cristo, ch. 110, PG 1184 L57749–57782",
+      "state": {
+        "focusId": "benedetto",
+        "hops": 2,
+        "filterIds": [
+          "judicial",
+          "marital",
+          "complicity"
+        ]
+      },
+      "pointer": "/dynamic/presets/3"
+    },
+    {
+      "key": "loops/loops-09",
+      "route": "#dark-genealogy?preset=charlotte-elisabeth-paradox",
+      "chart": "genealogy",
+      "evidence": "secondary",
+      "locator": "Dark S2E8, Endings and Beginnings, Noah’s discovery, episode 8 section of The Nerd Daily recap",
+      "state": {
+        "mode": "cone",
+        "focusId": "charlotte",
+        "direction": "both",
+        "depth": 2,
+        "edgeLens": "all",
+        "showForms": false
+      },
+      "pointer": "/dynamic/presets/0"
+    },
+    {
+      "key": "loops/loops-10",
+      "route": "#dark-timeline?event=dk-a2041-abduct",
+      "chart": "timeline",
+      "evidence": "secondary",
+      "locator": "Dark S3E7, Between the Time, removal of baby Charlotte and placement with Tannhaus, Show Snob recap",
+      "calendar": "Winden · 1888–2053 · Three worlds",
+      "localDate": "2041",
+      "dateCertainty": null,
+      "targetLocator": "S3E7 · the empty cradle",
+      "pointer": "/events/41"
+    },
+    {
+      "key": "news/news-01",
+      "route": "bible.html#2SA/18:23",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, 2SA 18:23",
+      "line": 8498,
+      "verseSha256": "d000dfea5da5f325b348ffed10cbb701524a302901336d434c2f8610ba5446e7",
+      "standalone": "bible.html#2SA/18:23"
+    },
+    {
+      "key": "news/news-02",
+      "route": "bible.html#2SA/18:29",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, 2SA 18:29",
+      "line": 8504,
+      "verseSha256": "ebb27113c5f409ac50680e32884efd49256bae037f03b332cd5b286334d13590",
+      "standalone": "bible.html#2SA/18:29"
+    },
+    {
+      "key": "news/news-03",
+      "route": "bible.html#2SA/18:32",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, 2SA 18:32",
+      "line": 8507,
+      "verseSha256": "8ae628d99635b26e94c360a610d570726aac36a61927ad7bddf3ce62092cc3bc",
+      "standalone": "bible.html#2SA/18:32"
+    },
+    {
+      "key": "news/news-04",
+      "route": "#odyssey",
+      "chart": "map",
+      "evidence": "primary",
+      "locator": "Butler, Odyssey XV, PG 1727 L6968–6978"
+    },
+    {
+      "key": "news/news-05",
+      "route": "#odyssey-timeline?event=od-day36-38-reunion",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Butler, Odyssey XVI, PG 1727 L7303–7333",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "Year 10 · Day 37",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book XVI",
+      "pointer": "/events/34"
+    },
+    {
+      "key": "news/news-06",
+      "route": "#monte-cristo-genealogy?preset=noirtier-villefort-panel",
+      "chart": "genealogy",
+      "evidence": "primary",
+      "locator": "Dumas, The Count of Monte Cristo, chapter 7, PG 1184 L3307–3313, 3363–3369",
+      "state": {
+        "mode": "panel",
+        "panelId": "noirtier-villefort",
+        "edgeLens": "all",
+        "showForms": true
+      },
+      "pointer": "/dynamic/presets/3"
+    },
+    {
+      "key": "news/news-07",
+      "route": "#monte-cristo-board?preset=danglars-financial-ruin",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Dumas, The Count of Monte Cristo, chapter 61, PG 1184 L33994–34033",
+      "state": {
+        "focusId": "danglars",
+        "hops": 2,
+        "filterIds": [
+          "financial",
+          "marital"
+        ]
+      },
+      "pointer": "/dynamic/presets/4"
+    },
+    {
+      "key": "news/news-08",
+      "route": "#dracula",
+      "chart": "map",
+      "evidence": "primary",
+      "locator": "Stoker, Dracula XXIV, plan of campaign, PG 345 L13202–13211"
+    },
+    {
+      "key": "news/news-09",
+      "route": "#dracula-timeline?event=dr-galatz-redirect",
+      "chart": "timeline",
+      "evidence": "disputed",
+      "locator": "Stoker, Dracula XXV–XXVI, PG 345 L13771–13786, 14023–14027, 14117–14119",
+      "calendar": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later",
+      "localDate": "28 Oct",
+      "dateCertainty": null,
+      "targetLocator": "Chapters 25–26 · 28 October wire, 29 October train and 30 October inquiry",
+      "pointer": "/events/30",
+      "oldPointer": "/events/28",
+      "nowAtOldPointer": "dr-czarina-sails"
+    },
+    {
+      "key": "news/news-10",
+      "route": "bible.html#ACT/28:15",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, ACT 28:15",
+      "line": 32626,
+      "verseSha256": "36df689cc03ae85e978f286916e6c9d2add0aa0c77f3e29fdc9ee364916bc2f2",
+      "standalone": "bible.html#ACT/28:15"
+    },
+    {
+      "key": "sea/sea-01",
+      "route": "bible.html#EZE/27:8",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, EZE 27:2–9",
+      "line": 21297,
+      "verseSha256": "e5a1f186cbf8806086d030d5132a7ae689a238422afadd1856654f2ec9952287",
+      "standalone": "bible.html#EZE/27:8"
+    },
+    {
+      "key": "sea/sea-02",
+      "route": "#aeneid",
+      "chart": "map",
+      "evidence": "primary",
+      "locator": "Dryden, The Aeneid, PG 228, Book I, L576–619"
+    },
+    {
+      "key": "sea/sea-03",
+      "route": "#aeneid-genealogy?preset=divine-substitutions-web",
+      "chart": "genealogy",
+      "evidence": "primary",
+      "locator": "Dryden, The Aeneid, PG 228, Book I, L1035–1060, 1115–1135",
+      "state": {
+        "mode": "atlas",
+        "edgeLens": "ontological",
+        "showForms": true
+      },
+      "pointer": "/dynamic/presets/3"
+    },
+    {
+      "key": "sea/sea-04",
+      "route": "#odyssey-itinerary?preset=ogygia-raft-clock",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Butler, The Odyssey, PG 1727, Book V, L2467–2493",
+      "state": {
+        "lens": "raft-clock"
+      },
+      "pointer": "/dynamic/presets/4"
+    },
+    {
+      "key": "sea/sea-05",
+      "route": "#odyssey-timeline?event=od-aeolus-laestryg",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Butler, The Odyssey, PG 1727, Book X, L4308–4342",
+      "calendar": "Forty-day reconstruction with earlier voyages",
+      "localDate": "Before Ogygia",
+      "dateCertainty": "inferred",
+      "targetLocator": "Book X",
+      "pointer": "/events/7"
+    },
+    {
+      "key": "sea/sea-06",
+      "route": "bible.html#JON/1:5",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, JON 1:3–7, 12–15",
+      "line": 22880,
+      "verseSha256": "862e0b16ac11e2525187c76c486397b00c6214e473b7be5264c64e043df8e28e",
+      "standalone": "bible.html#JON/1:5"
+    },
+    {
+      "key": "sea/sea-07",
+      "route": "bible.html#MAR/4:38",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, MAR 4:36–40",
+      "line": 29076,
+      "verseSha256": "5155a5e700c0eb019c3bb40594119272769249ae3749ebf95250dcb9973228ef",
+      "standalone": "bible.html#MAR/4:38"
+    },
+    {
+      "key": "sea/sea-08",
+      "route": "#aeneid-timeline?event=aen-palinurus-lost",
+      "chart": "timeline",
+      "evidence": "disputed",
+      "locator": "Dryden, The Aeneid, PG 228, Books V and VI, L5558–5607, 6096–6128",
+      "calendar": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y)",
+      "localDate": "Year 7 · Book V",
+      "dateCertainty": "canonical",
+      "targetLocator": "Book V",
+      "pointer": "/events/20"
+    },
+    {
+      "key": "sea/sea-09",
+      "route": "bible.html#ACT/27:31",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, ACT 27:30–32, 37–38",
+      "line": 32598,
+      "verseSha256": "3f7925d2b0616dc769b1edb56a4246cdb6ea9f739407a2a9e51c4564a68d9002",
+      "standalone": "bible.html#ACT/27:31"
+    },
+    {
+      "key": "sea/sea-10",
+      "route": "bible.html#EZE/27:29",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, EZE 27:25–29",
+      "line": 21318,
+      "verseSha256": "b10013d24c05b62566bde4bab9d59dc0736aacceebfb88d0efbac4a6f8d93110",
+      "standalone": "bible.html#EZE/27:29"
+    },
+    {
+      "key": "shadow/shadow-01",
+      "route": "#moby-dick",
+      "chart": "map",
+      "evidence": "primary",
+      "locator": "Melville, Moby-Dick 7, The Chapel, PG 2701 lines 2075–2105. Ishmael qualifies his recollection of the inscriptions."
+    },
+    {
+      "key": "shadow/shadow-02",
+      "route": "#moby-dick-timeline?event=md-gam8-rachel",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Moby-Dick 128, PG 2701 lines 20288–20301 and 20312–20346",
+      "calendar": "Voyage sequence and chapter numbers",
+      "localDate": "Ch. 128",
+      "dateCertainty": null,
+      "targetLocator": "Chapter 128",
+      "pointer": "/events/37"
+    },
+    {
+      "key": "shadow/shadow-03",
+      "route": "bible.html#JER/31:15",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, JER 31:15–17. Compare Moby-Dick 128, PG 2701 lines 20343–20346.",
+      "line": 19876,
+      "verseSha256": "fdda7613cac4130b35ed906df1ca0398cf12eb73e57b226cf19c11b3c48fea06",
+      "standalone": "bible.html#JER/31:15"
+    },
+    {
+      "key": "shadow/shadow-04",
+      "route": "#outer-dark-testimony?preset=rinthy-search-provenance",
+      "chart": "diagram",
+      "evidence": "secondary",
+      "locator": "McCarthy, Outer Dark, digging scene, Sepich index pp. 29–33, local od-empty-grave and testimony witness w-rinthy",
+      "state": {
+        "focusId": "w-rinthy"
+      },
+      "pointer": "/dynamic/presets/2"
+    },
+    {
+      "key": "shadow/shadow-05",
+      "route": "#border-trilogy-timeline?event=bt-boyd-corrido",
+      "chart": "timeline",
+      "evidence": "secondary",
+      "locator": "McCarthy, The Crossing IV, third journey and corridos, local bt-search and bt-boyd-corrido",
+      "calendar": "20th-Century US–Mexico Borderlands Gregorian Chronology",
+      "localDate": "Reports on the third trip",
+      "dateCertainty": "inferred",
+      "targetLocator": "The Crossing · IV · Corridos",
+      "pointer": "/events/28"
+    },
+    {
+      "key": "shadow/shadow-06",
+      "route": "#little-big-genealogy?preset=trout-faerie-ontological",
+      "chart": "genealogy",
+      "evidence": "secondary",
+      "locator": "Crowley, Little, Big, Book Two, Sophie’s sleeping household, local lb-lilac-stolen",
+      "state": {
+        "mode": "atlas",
+        "edgeLens": "ontological",
+        "showForms": true
+      },
+      "pointer": "/dynamic/presets/3"
+    },
+    {
+      "key": "shadow/shadow-07",
+      "route": "#little-big-timeline?event=lb-lilac-returns",
+      "chart": "timeline",
+      "evidence": "secondary",
+      "locator": "Little, Big, Book Six, chapter 2, A Parliament, local lb-lilac-returns",
+      "calendar": "Six books, family generations and the Tale",
+      "localDate": "Before Midsummer",
+      "dateCertainty": null,
+      "targetLocator": "Book Six: The Fairies' Parliament · Chapter 2 · A Parliament",
+      "pointer": "/events/33"
+    },
+    {
+      "key": "shadow/shadow-08",
+      "route": "#vineland-testimony?preset=film-reel-derivation",
+      "chart": "diagram",
+      "evidence": "secondary",
+      "locator": "Pynchon, Vineland 10, Ditzah’s films, local vl-screening and film-reel-derivation",
+      "state": {
+        "mode": "channel-trace"
+      },
+      "pointer": "/dynamic/presets/2"
+    },
+    {
+      "key": "shadow/shadow-09",
+      "route": "#vineland-genealogy?preset=prairie-frenesi-cone",
+      "chart": "genealogy",
+      "evidence": "secondary",
+      "locator": "Vineland 15, Traverse–Becker reunion, local vl-anderson-reunion",
+      "state": {
+        "mode": "cone",
+        "focusId": "frenesi-gates",
+        "direction": "both",
+        "depth": 2,
+        "edgeLens": "all",
+        "showForms": true
+      },
+      "pointer": "/dynamic/presets/0"
+    },
+    {
+      "key": "shadow/shadow-10",
+      "route": "#moby-dick-matrix?preset=rachel-coffin-mercy",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Moby-Dick 128 and Epilogue, PG 2701 lines 20335–20346 and 21962–21976",
+      "state": {
+        "step": 7,
+        "focusId": "g08",
+        "filterIds": [
+          "coffin"
+        ]
+      },
+      "pointer": "/dynamic/presets/3"
+    },
+    {
+      "key": "vertical/vertical-01",
+      "route": "bible.html#GEN/1:7",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, GEN 1:6–9",
+      "line": 7,
+      "verseSha256": "956c546c59e96657e46c8a144b2239ae7fae03052be07d7ed1441610c46a0d0c",
+      "standalone": "bible.html#GEN/1:7"
+    },
+    {
+      "key": "vertical/vertical-02",
+      "route": "#iliad-timeline?event=il-thetis-petitions-zeus",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Butler, The Iliad, PG 2199, Book I, L527–542",
+      "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
+      "localDate": "Day 21",
+      "dateCertainty": null,
+      "targetLocator": "Book I.493–530",
+      "pointer": "/events/8"
+    },
+    {
+      "key": "vertical/vertical-03",
+      "route": "#iliad",
+      "chart": "map",
+      "evidence": "primary",
+      "locator": "Butler, The Iliad, PG 2199, Book VIII, L4078–4097"
+    },
+    {
+      "key": "vertical/vertical-04",
+      "route": "#iliad-genealogy?preset=divine-parentage-web",
+      "chart": "genealogy",
+      "evidence": "primary",
+      "locator": "Butler, The Iliad, PG 2199, Book XV, L8425–8439",
+      "state": {
+        "mode": "atlas",
+        "edgeLens": "ontological",
+        "showForms": true
+      },
+      "pointer": "/dynamic/presets/4"
+    },
+    {
+      "key": "vertical/vertical-05",
+      "route": "#divine-comedy-cosmology?preset=fraud-two-circles",
+      "chart": "diagram",
+      "evidence": "primary",
+      "locator": "Longfellow, Divine Comedy, PG 1004, Inferno XI, L2142–2156, 2190–2208",
+      "state": {
+        "focusId": "fraud-cat"
+      },
+      "pointer": "/dynamic/presets/1"
+    },
+    {
+      "key": "vertical/vertical-06",
+      "route": "#divine-comedy-timeline?event=dc-antipodal-flip",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Longfellow, Divine Comedy, PG 1004, Inferno XXXIV, L6674–6704, 6718–6748",
+      "calendar": "Easter 1300 · reconstructed hours",
+      "localDate": "Apr 9 · Southern morning",
+      "dateCertainty": "inferred",
+      "targetLocator": "Inferno XXXIV",
+      "pointer": "/events/17"
+    },
+    {
+      "key": "vertical/vertical-07",
+      "route": "#divine-comedy",
+      "chart": "map",
+      "evidence": "primary",
+      "locator": "Longfellow, Divine Comedy, PG 1004, Inferno XXXIV, L6750–6766 and Purgatorio I, L6795–6817"
+    },
+    {
+      "key": "vertical/vertical-08",
+      "route": "#divine-comedy-timeline?event=dc-mobile",
+      "chart": "timeline",
+      "evidence": "primary",
+      "locator": "Longfellow, Divine Comedy, PG 1004, Paradiso XXVII, L18641–18671",
+      "calendar": "Easter 1300 · reconstructed hours",
+      "localDate": "Primum Mobile",
+      "dateCertainty": "inferred",
+      "targetLocator": "Paradiso XXVII",
+      "pointer": "/events/41"
+    },
+    {
+      "key": "vertical/vertical-09",
+      "route": "bible.html#REV/21:10",
+      "chart": "bible",
+      "evidence": "primary",
+      "locator": "Douay-Rheims 1899, REV 21:1–2, 10–11, 16",
+      "line": 35773,
+      "verseSha256": "8a0c0d81ab261e83fd40719337da612bc3d3e2cec57f51054e276b2704bfaa9e",
+      "standalone": "bible.html#REV/21:10"
+    }
+  ],
+  "readerReplay": "const fs=require('node:fs'),assert=require('node:assert/strict');\nconst src=n=>fs.readFileSync('atlas/'+n+'.js','utf8');\nconst read=p=>JSON.parse(fs.readFileSync(p,'utf8'));\nconst {rows}=read('research/audit-v3/comparisons-25-audit.json');\nconst data=read('data/comparisons.json');\nconst dialog={open:false,showModal(){this.open=true},close(){this.open=false}},body={};\nconst $=k=>({compareDialog:dialog,compareBody:body}[k]);\nlet saved=[],focus,view,bible;\nconst MR={$,esc:String,dom:{main:{hidden:true}},comparisonsData:data,navToken:0,\n  worldsById:new Map(read('data/collection.json').maps.map(p=>{const id=p.split('/')[0];return [id,{id,geography:read('data/'+id+'/geography.json')}]})),\n  clamp:(n,l,h)=>Math.min(h,Math.max(l,n)),isDynamicChart:()=>['timeline','diagram','genealogy'].includes(MR.data.geography.chart),\n  openShelf:w=>{MR.data=w;MR.dynamicControls=w.geography.dynamic||{};return true},\n  pushNavReturn:s=>saved.push(s),openBible:(...args)=>bible=args,\n  focusDiagramEntry:x=>focus=x};\nfunction part(s,a,b){let i=s.indexOf(a),j=s.indexOf(b,i+1);assert(i>=0&&j>i);return s.slice(i,j)}\nconst a=src('reader/state'),b=src('reader/dynamic-ui');\nnew Function('MR','$','updateDynamicView',[\n  part(a,'const fold =','const prefersReducedMotion'),'MR.fold=fold;',\n  part(a,'MR.parseHashRoute =','MR.parseHashWorldId ='),\n  part(b,'function defaultDynamicViewFor','function fallbackTimelineControls'),\n  part(b,'function parseBoolParam','function cloneDynamicView'),\n  part(src('reader/main'),'async function syncFromHash','async function boot'),\n  'const clamp=MR.clamp,stopDynamicPlay=()=>{};MR.applyDynamicParams=applyDynamicParams;MR.sync=syncFromHash;'\n].join('\\n'))(MR,$,v=>view=v);\nnew Function('_MR',src('reader/compare').replace('MR.loadComparisons =','MR.entry=openCompareEntry; MR.loadComparisons ='))(MR);\nconst byCode=new Map(read('data/bible/canon.json').map(b=>[b.code,{loc:{}}]));\nfs.readFileSync('data/bible/dra.txt','utf8').trim().split('\\n').forEach((s,i)=>{const [c,v]=s.split(' ');byCode.get(c).loc[v]=i});\nconst resume=new Function('byCode','let document={body:{dataset:{}}},person,current,mode,narrow={matches:false},render=()=>{};'+\n part(src('bible/reader'),'function resumeLocation()','$(\"quickBook\").onclick')+';resumeLocation();return current;');\nasync function sync(hash){global.location={hash};await MR.sync()}\n(async()=>{\n for(const t of data.atlases){\n  await sync('#compare/'+t.id);\n  assert(body.innerHTML.includes(t.title));\n  for(const e of t.entries){\n   assert(body.innerHTML.includes(e.localCalendarOrScope));\n   assert(body.innerHTML.includes('cmp-ev-badge '+e.evidence+'\">'+e.evidence[0].toUpperCase()+e.evidence.slice(1)+'</span>'));\n  }\n  await MR.openCompare(t.id,{primaryOnly:true});\n  t.entries.forEach((e,i)=>assert.equal(body.innerHTML.includes('data-cmp-entry-card=\"'+i+'\"'),e.evidence==='primary'));\n  await MR.openCompare(t.id,{primaryOnly:false});\n  assert.equal(await MR.entry(t.entries.length),false);\n  for(let i=0;i<t.entries.length;i++){\n   const e=t.entries[i],r=rows.find(x=>x.key===t.id+'/'+i);\n   saved=[];focus=view=bible=null;\n   assert(await MR.entry(i));\n   if(e.bibleRef){\n    assert.deepEqual(saved,[]);assert.deepEqual(bible,[e.bibleRef.code,e.bibleRef.cv,'']);\n   }else{\n    assert.equal(MR.data.id,e.worldId);assert.equal(saved[0].entryIdx,i);assert.equal(saved[0].atlasId,t.id);\n    checkState(r);\n   }\n  }\n }\n function checkState(r){\n   const {params}=MR.parseHashRoute(r.route);\n   if(params.event)assert.deepEqual(focus,{diagEvent:params.event});\n   if(params.node)assert.deepEqual(focus,{diagNode:params.node});\n   for(const [k,v] of Object.entries(r.state||{}))assert.deepEqual(view[k],v,r.key+' '+k);\n }\n for(const r of rows){\n   MR.data=focus=view=bible=null;\n   if(r.standalone){\n     if(r.route.startsWith('#')){await sync(r.route);assert(!MR.data&&!bible)}\n     global.location={hash:r.standalone.slice(10)};\n     assert.equal(resume(byCode),r.line-1);\n   }else{\n     await sync(r.route);assert.equal(MR.data.id,r.route.slice(1).split('?')[0]);checkState(r);\n   }\n }\n const first=data.atlases[0];\n first.entries=[{...first.entries[0],evidence:'inferred'},{...first.entries[0],evidence:undefined}];\n await MR.openCompare(first.id);\n assert(body.innerHTML.includes('cmp-ev-badge inferred\">Primary</span>'));\n await MR.openCompare(first.id,{primaryOnly:true});\n assert(!body.innerHTML.includes('data-cmp-entry-card=\"0\"')&&body.innerHTML.includes('data-cmp-entry-card=\"1\"'));\n})().catch(e=>{console.error(e);process.exitCode=1});",
+  "selfCheck": "import json, hashlib, subprocess\nfrom pathlib import Path\nfrom functools import lru_cache\nfrom urllib.parse import parse_qsl\nif not __debug__: raise RuntimeError(\"Enable assertions\")\n@lru_cache(None)\ndef load(p): return json.loads(Path(p).read_text())\ndef sha(t): return hashlib.sha256(t.encode()).hexdigest()\ndef resolve(o,ptr):\n    for k in ptr.split('/')[1:]: o=o[int(k)] if isinstance(o,list) else o[k]\n    return o\ndef locate(items,ident,root):\n    match=[i for i,x in enumerate(items) if x['id']==ident]\n    assert len(match)==1,ident\n    return root+'/'+str(match[0]),items[match[0]]\ndef git(path):\n    return json.loads(subprocess.check_output(['git','show','24e3dd9c56429f42f675ae4d0523153d3b307c4e:'+path]))\nassert not Path('data/tours.json').exists()\ncatalog=load('data/collection.json')['maps']\ncanon={b['code']:b['name'] for b in load('data/bible/canon.json')}\ntext=Path('data/bible/dra.txt').read_bytes()\nassert hashlib.sha256(text).hexdigest()=='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0'\nverses={tuple(t.split(' ',2)[:2]):(i,t) for i,t in enumerate(text.decode().splitlines(),1)}\nassert len(verses)==35811\nbook=load('data/comparisons.json')\nprior=git('data/comparisons.json')['atlases']\nreview={r['id']:r for r in load('research/audit-v2/comparisons-audit.json')['witnesses']}\nux=load('research/ux-v2/tours-and-bookmarks.json')\nfixtures={s['id']:s for s in ux['fixtures']}\ntours={t['id']:[fixtures[k] for k in t['steps']] for t in ux['tours']}\nfor p in sorted(Path('research/tours-v2').glob('*.json')):\n    doc=load(str(p))\n    assert doc['order']==[s['id'] for s in doc['steps']]\n    tours[doc['id']]=doc['steps']\nassert len(tours)==14 and len(book['atlases'])==len({a['id'] for a in book['atlases']})==25\ninputs={}\nfor i,a in enumerate(book['atlases']):\n    assert a['domain'] in book['domains']\n    for j,e in enumerate(a['entries']):\n        key=a['id']+'/'+str(j)\n        if i<15:\n            assert a['id']==prior[i]['id']\n            assert prior[i]['entries'][j]|review[key].get('replaceFields',{})==e\n        inputs[key]=(e,True)\nfor name,steps in tours.items():\n    for s in steps:\n        assert s['requires'] and all(type(k)==int and k>0 for k in s['requires'].values())\n        inputs[name+'/'+s['id']]=(s,False)\nassert len(inputs)==358\ndef record(key,e,live):\n    h=e['deepLinkHash' if live else 'route']\n    ch=e['chart']\n    w=e['worldId' if live else 'sheet']\n    ev=e['evidence']\n    assert ev in {'primary','secondary','inferred','disputed'} and e['locator'].strip()\n    r={'key':key,'route':h,'chart':ch,'evidence':ev,'locator':e['locator']}\n    if live:\n        r['scope']=e['localCalendarOrScope']\n        assert r['scope'].strip()\n        if key not in review:\n            a=load('research/unification-v2/'+key.split('/')[0]+'.json')\n            matches=[s for s in a['entries'] if s.get('deepLinkHash')==h]\n            assert len(matches)==1\n            old=matches[0]\n            diff=[f for f in e if e[f]!=old[f]]\n            assert set(diff)<={'targetLabel','localCalendarOrScope'}\n            r['proposal']=old['id']\n            if diff:r['refreshed']=diff\n    if ch=='bible':\n        if live:\n            b=e['bibleRef']\n            c,v=b['code'],b['cv']\n            assert w=='engDRA' and h=='#bible/'+c+'/'+v and e['locator']==canon[c]+' '+v\n            assert r['scope']=='Douay-Rheims 1899 · '+ev.title()+' witness'\n        elif w=='engDRA':\n            c,v='ACT',e['target']\n            assert e['companion']==[c,v,''] and e['compareKey']=='#bible/ACT/'+v\n        else:\n            c,v=e['target'].split()\n            assert w=='bible' and e['display']==canon[c]+' '+v\n        ln,t=verses[c,v]\n        if live and key in review:assert review[key]['contains'] in t\n        if live and key not in review:assert ln==old['destination']['line'] and sha(json.dumps(t,ensure_ascii=False))==old['destination']['sha256']\n        r.update(line=ln,verseSha256=sha(t),standalone='bible.html#'+c+'/'+v)\n        if not live:assert e['line']==ln and h==r['standalone']\n        return r\n    assert w+'/map.json' in catalog and load('data/'+w+'/map.json')['id']==w\n    g=load('data/'+w+'/geography.json')\n    assert g.get('chart','land') in (['land','stars','elevation'] if ch=='map' else [ch])\n    head,_,query=h.partition('?')\n    items=parse_qsl(query,strict_parsing=True,keep_blank_values=True)\n    q=dict(items)\n    assert head=='#'+w and len(items)==len(q)\n    if ch=='timeline':\n        assert set(q)=={'event'}\n        ptr,t=locate(g['events'],q['event'],'/events')\n        r.update(calendar=g['calendar'],localDate=t['date'],dateCertainty=t.get('certainty'),targetLocator=t['locator'])\n        if live:\n            assert r['scope']==g['calendar']+' · '+ev.title()+' witness'\n            if key not in review:\n                if old['destination']['pointer']!=ptr:\n                    r.update(oldPointer=old['destination']['pointer'],nowAtOldPointer=resolve(g,old['destination']['pointer'])['id'])\n    elif 'preset' in q:\n        assert ch in ('genealogy','diagram')\n        ptr,t=locate(g['dynamic']['presets'],q['preset'],'/dynamic/presets')\n        r['state']={k:v for k,v in t.items() if k not in ('id','label','note')}\n        if 'lens' in e:\n            assert q=={'preset':t['id'],'lens':e['lens']}\n            assert e['lens'] in {z['id'] for z in g['dynamic']['lenses']}\n            assert t['step']==e['step'] and g['spec']['samples'][e['step']]['id']==e['sample']\n            r['state']['lens']=e['lens']\n        else:assert q=={'preset':t['id']}\n    elif 'step' in q:\n        assert key=='calendar/9' and q=={'step':'930'}\n        stops=g['dynamic']['scrubber']['stops']\n        assert len([z for z in stops if z['value']==930])==1\n        r.update(state={'step':930},pointer='/dynamic/scrubber/stops/'+str(next(i for i,z in enumerate(stops) if z['value']==930)))\n        return r\n    elif 'node' in q:\n        assert ch=='genealogy' and q=={'mode':'cone','focus':e['target'],'depth':'1','node':e['target']}\n        ptr,t=locate(g['nodes'],q['node'],'/nodes')\n        r['state']={'mode':'cone','focusId':t['id'],'depth':1}\n    else:\n        assert h==head and ch in ('land','map','elevation')\n        if live:\n            for loc in review[key]['places']:assert resolve(load('data/'+w+'/places.json'),'/'+loc)\n        elif ch=='land':\n            visit=e['visit']\n            route=load(e['path'])['routes'][visit['routeIndex']]\n            assert route['name']==visit['routeName'] and visit['book'] in load('data/'+w+'/map.json')['books']\n            assert resolve(load(e['path']),e['pointer'])==e['target']==visit['placeKey']==route['stops'][visit['stopIndex']]\n            assert route['stops'][:visit['stopIndex']+1].count(e['target'])==visit['occurrence']\n            r['visit']=e['path']+'#'+e['pointer']\n        else:assert e['target']==e['pointer']==''\n        return r\n    r['pointer']=ptr\n    if not live:\n        assert t['id']==e['target']\n        if ptr!=e['pointer']:\n            r.update(oldPointer=e['pointer'],nowAtOldPointer=resolve(g,e['pointer'])['id'])\n    return r\nrows=[record(k,*v) for k,v in inputs.items()]\nd=load('research/audit-v3/comparisons-25-audit.json')\nassert rows==d['rows']\nassert [r['key'] for r in rows if 'oldPointer' in r]==['late-letters/3','trials/5','chroniclers/5','chroniclers/6','law/2','days/days-10','news/news-09']\nassert sum('refreshed' in r for r in rows)==10\nassert sum(r.get('dateCertainty')=='inferred' and r['evidence']=='primary' for r in rows[:226])==44\nsubprocess.run(['node','-e',d['readerReplay']],check=True)\ndef test(k,e,live,expected):assert record(k,e,live)==expected\ncount=0\nfor r in rows:\n    k=r['key']\n    e,live=inputs[k]\n    edits=[{'deepLinkHash' if live else 'route':'#missing'},{'evidence':'unreviewed'}]\n    if live and 'calendar' in r:edits.append({'localCalendarOrScope':'Universal year'})\n    if not live and 'line' in r:edits.append({'line':e['line']+1})\n    if 'state' in r:edits.append({'deepLinkHash' if live else 'route':r['route']+'&step=999999'})\n    for patch in edits:\n        try:test(k,e|patch,live,r)\n        except AssertionError:count+=1\n        else:raise AssertionError((k,patch))\nassert count==957\nprint('PASS',count)\n"
+}

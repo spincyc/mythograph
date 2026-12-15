@@ -1,0 +1,1831 @@
+{
+  "id": "bible-travels-and-citations-audit",
+  "title": "Eight journeys, a missing chapter and four era labels",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "targets": [
+    "data/bible/travels",
+    "data/moby-dick-concordance",
+    "atlas/render/genealogy.js",
+    "tests/canon-oracles.test.js",
+    "tools/check.js"
+  ],
+  "summary": "Check 124 stops against 104 Douay addresses, trace 2,270 source references and distinguish the four live Melville rows from a verified fifth. Four era cards expose future names or omit uncertainty.",
+  "confidence": "High for Git objects, local text, renderer probes and token positions. Three external secondary sources could not be read. No historical geolocation is certified.",
+  "files": [
+    {
+      "path": "atlas/reader/dynamic-ui.js",
+      "blob": "08dad9ad98484a72121098a2ab19d5568e2a59bd"
+    },
+    {
+      "path": "atlas/render/genealogy.js",
+      "blob": "b19e60ec3cbb802be381bf78021d1f0766a3debd"
+    },
+    {
+      "path": "data/aegypt-forks/geography.json",
+      "blob": "4b0f775ca3b4d01f41ed219a79fe8dd6b3bb21da",
+      "refs": [
+        0,
+        0
+      ],
+      "appended": [
+        "https://plato.stanford.edu/archives/spr2023/entries/bruno/"
+      ]
+    },
+    {
+      "path": "data/aeneid-genealogy/geography.json",
+      "blob": "5bf19669848036c4409ed2d6166569a7574ece07",
+      "refs": [
+        44,
+        132
+      ]
+    },
+    {
+      "path": "data/aeneid-genealogy/lineages.json",
+      "blob": "c1d19c7f0fe46ac9f3fd8cece429950cd5d2b210",
+      "refs": [
+        5,
+        21
+      ]
+    },
+    {
+      "path": "data/aeneid-itinerary/geography.json",
+      "blob": "557a1bb6bf6ca945b1d28486f1b1399763bd8cbe",
+      "refs": [
+        17,
+        36
+      ]
+    },
+    {
+      "path": "data/aeneid-itinerary/map.json",
+      "blob": "7f686817342aee8df88c2430ea309f61da49c0b8",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/aeneid-timeline/aeneid-02.json",
+      "blob": "0751a76ceb749126f865568d4131de2b9c66cab3",
+      "refs": [
+        3,
+        9
+      ]
+    },
+    {
+      "path": "data/aeneid-timeline/aeneid-03.json",
+      "blob": "64fcc65c8912881a8ae32a29056d88c9399e8832",
+      "refs": [
+        4,
+        24
+      ]
+    },
+    {
+      "path": "data/aeneid-timeline/geography.json",
+      "blob": "ce3b8989cb8cd1d36817685d207ded550e55dc42",
+      "refs": [
+        49,
+        115
+      ]
+    },
+    {
+      "path": "data/aeneid/aeneid-01.json",
+      "blob": "14b9d91af02140551d45d5dd31db8b6c3b6b9138",
+      "refs": [
+        7,
+        25
+      ]
+    },
+    {
+      "path": "data/aeneid/aeneid-02.json",
+      "blob": "46b2f4b49799b223a8a2d410f8badcd675341b6d",
+      "refs": [
+        6,
+        16
+      ]
+    },
+    {
+      "path": "data/aeneid/aeneid-03.json",
+      "blob": "16a065a47186d52d146dcb114fff148418783264",
+      "refs": [
+        9,
+        35
+      ]
+    },
+    {
+      "path": "data/aeneid/geography.json",
+      "blob": "e07a61e79dbd45bf2fa5b786dbd6537c893ea031",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/aeneid/passages.json",
+      "blob": "9aefb3d593eb443a6a69b713db3a666e21d806dd",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/aeneid/places.json",
+      "blob": "41c58df27d2573b5a36681c94fbea306013d27fe",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/asoiaf-board/geography.json",
+      "blob": "b11130d72fc1a375f727d733b92c287d7ee6860d",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/bas-lag-forks/geography.json",
+      "blob": "59bd1cfec7896eb42f30312b7a7f8f29b79f267a",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/between-two-fires-itinerary/geography.json",
+      "blob": "95404cbda1377fdb7f4da2cbab0546c148b61a09",
+      "refs": [
+        16,
+        32
+      ]
+    },
+    {
+      "path": "data/bible/travels/acts.json",
+      "blob": "7d03e3125d23dbd80efa2c29ea9178884e5bfaf9",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/bible/travels/kingdom.json",
+      "blob": "5f05618c8825ce6dcc39c51d5efd73ecc953213c",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/bible/travels/prophets.json",
+      "blob": "9b1274c0028c5ea3cfb7a205ed65a5768fee331d",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/bible/travels/return.json",
+      "blob": "02289ddaad592a387f543ee806634af8ee496024",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/black-company-genealogy/geography.json",
+      "blob": "9604a4802a997a05cc4688ee38acd4a31aac8fb7",
+      "refs": [
+        19,
+        34
+      ]
+    },
+    {
+      "path": "data/black-company/bc-10.json",
+      "blob": "68f28685dc2c8e34bf57271079ec825149911947",
+      "refs": [
+        16,
+        60
+      ]
+    },
+    {
+      "path": "data/border-trilogy-itinerary/geography.json",
+      "blob": "f02a2a119da609a3075339c47a6a6820078bc073",
+      "refs": [
+        0,
+        0
+      ],
+      "appended": [
+        "https://scholarworks.montana.edu/server/api/core/bitstreams/6ad62fb0-b0b5-4797-80b8-9861297a17e1/content#page=79"
+      ]
+    },
+    {
+      "path": "data/comparisons.json",
+      "blob": "5b34be1476522200b031ffc651d23f7800590f0c",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/dracula-testimony/geography.json",
+      "blob": "3254c9904d0af5e5ca1861bc94d847bea59fb923",
+      "refs": [
+        16,
+        25
+      ],
+      "appended": [
+        "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap11",
+        "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap12"
+      ]
+    },
+    {
+      "path": "data/dracula-timeline/dracula-tl-01.json",
+      "blob": "73ae236b07dfdd5777997c2f87e98e12dc3ad1de",
+      "refs": [
+        3,
+        16
+      ]
+    },
+    {
+      "path": "data/dracula-timeline/dracula-tl-02.json",
+      "blob": "f2116327f68ea19666a9d8ed3be4c93b49439229",
+      "refs": [
+        3,
+        30
+      ]
+    },
+    {
+      "path": "data/dracula-timeline/dracula-tl-03.json",
+      "blob": "0d5633a1ea951a3a8b72b4896a4211f88ce4dcfa",
+      "refs": [
+        2,
+        8
+      ]
+    },
+    {
+      "path": "data/dracula-timeline/geography.json",
+      "blob": "72f004707b66a55520d6a7e61b8f1ce990b242a3",
+      "refs": [
+        47,
+        82
+      ]
+    },
+    {
+      "path": "data/dracula/dracula-01.json",
+      "blob": "69e1074bba026a41a64f6f93018e4e8f02d6bd58",
+      "refs": [
+        7,
+        26
+      ]
+    },
+    {
+      "path": "data/dracula/dracula-02.json",
+      "blob": "aa3455647a46c2933b8e5bc6a53db4a6657b43c0",
+      "refs": [
+        8,
+        65
+      ]
+    },
+    {
+      "path": "data/dracula/dracula-03.json",
+      "blob": "958191b09573fe47dce0537a4278319061d76110",
+      "refs": [
+        7,
+        24
+      ]
+    },
+    {
+      "path": "data/dracula/geography.json",
+      "blob": "1ade0aeffe3b0246dd724f743f82f63d2396b6fb",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/dracula/map.json",
+      "blob": "afaa76536e798f0c74e6f6cedd60bbee179c80f6",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/dune-board/geography.json",
+      "blob": "5ce3178c1858d782144f3597de1250a14ce51674",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/dying-earth-ledger/geography.json",
+      "blob": "bbcc19de5501e0f580a93ddfe01c861405558ec2",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/earthsea-epistemic/geography.json",
+      "blob": "46eb29215a22731f65dae4abebe251cc683fecfc",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/earthsea-genealogy/geography.json",
+      "blob": "5e58fa756815196cd8ebad957490d8defe8cf5b2",
+      "refs": [
+        44,
+        68
+      ]
+    },
+    {
+      "path": "data/elderlings-board/geography.json",
+      "blob": "ff406000aec1ed6edb1d9334a67b14d09dfcc05e",
+      "refs": [
+        0,
+        0
+      ],
+      "appended": [
+        "https://www.supersummary.com/royal-assassin/summary/"
+      ]
+    },
+    {
+      "path": "data/empire-of-salt-board/geography.json",
+      "blob": "6a6cd194af4446cf4494b4ce12c22d02087a0971",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/foundation-phase/geography.json",
+      "blob": "367f6a1197ac7d0987f72fe344749794660bf571",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/gormenghast-genealogy/geography.json",
+      "blob": "082f0c826d4d34ee39f6c8e559ad040ae740ccc2",
+      "refs": [
+        24,
+        43
+      ]
+    },
+    {
+      "path": "data/green-bone-ledger/geography.json",
+      "blob": "3d7820bc5e68e9cac70b24682dfb9d30c003aa47",
+      "refs": [
+        8,
+        16
+      ],
+      "appended": [
+        "https://www.supersummary.com/jade-city/summary/"
+      ]
+    },
+    {
+      "path": "data/iliad-genealogy/geography.json",
+      "blob": "2f39e5781c7b603f128c2c57181372dfb123ad59",
+      "refs": [
+        57,
+        149
+      ]
+    },
+    {
+      "path": "data/iliad-ledger/geography.json",
+      "blob": "c3cfb7bd306c7ad7e47eeb51c0e94ad028b67438",
+      "refs": [
+        9,
+        20
+      ]
+    },
+    {
+      "path": "data/iliad-timeline/geography.json",
+      "blob": "c38932ed62d4100f43f40bdef0e31aeaa43ee430",
+      "refs": [
+        41,
+        98
+      ]
+    },
+    {
+      "path": "data/iliad-timeline/vol-01-the-iliad-full-poem-books-i-xxiv.json",
+      "blob": "becd7b032d1ec94a88038c96d6046e7def31e5c9",
+      "refs": [
+        7,
+        18
+      ]
+    },
+    {
+      "path": "data/iliad-timeline/vol-02-quarrel-and-wall-books-i-xii.json",
+      "blob": "cdf2c851b61cb5a8f7fa7ca1cdd6f8b6209f6377",
+      "refs": [
+        4,
+        11
+      ]
+    },
+    {
+      "path": "data/iliad-timeline/vol-04-hector-and-ransom-books-xix-xxiv.json",
+      "blob": "a890436e13ace83111f9e4ac3ba4c09a0e1b01a1",
+      "refs": [
+        4,
+        16
+      ]
+    },
+    {
+      "path": "data/iliad/geography.json",
+      "blob": "3de6707c7998a073ece25a77f6ce8766a4fd2f77",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/iliad/iliad-00.json",
+      "blob": "399e51fb5eee0be732c110126f5e159e5675cf67",
+      "refs": [
+        12,
+        28
+      ]
+    },
+    {
+      "path": "data/iliad/iliad-01.json",
+      "blob": "ecf14bcbf2f9aaa89ab1bf25d386c137ceb457e9",
+      "refs": [
+        8,
+        20
+      ]
+    },
+    {
+      "path": "data/iliad/iliad-02.json",
+      "blob": "4d12becb68fe6dcc6a654d089b638291701a8c49",
+      "refs": [
+        7,
+        15
+      ]
+    },
+    {
+      "path": "data/iliad/iliad-03.json",
+      "blob": "4b18cf1e58d23d7476a1b3eddfcda9a3b165d7ea",
+      "refs": [
+        6,
+        19
+      ],
+      "appended": [
+        "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=20"
+      ]
+    },
+    {
+      "path": "data/iliad/passages.json",
+      "blob": "82349a6a33971964de52f86d3aa9c3fa9115fdd5",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/iliad/places.json",
+      "blob": "335291cc8cb7628b1ac955fbacf8800ac3e74b46",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/moby-dick-hierarchy/geography.json",
+      "blob": "29fa1ed53c0ab6c2b96b8e0cc4eff3d814f679d2",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/moby-dick-ledger/geography.json",
+      "blob": "d3fb1601c406ad7338e6bb103828bb55eca8a077",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "path": "data/monte-cristo-board/geography.json",
+      "blob": "d4b49bfd0084542f0fae78a0e3cb85b4c58cf90c",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/monte-cristo-genealogy/geography.json",
+      "blob": "b7a9b59d4091a1360454d43ee6b37dadf71723d7",
+      "refs": [
+        41,
+        198
+      ]
+    },
+    {
+      "path": "data/monte-cristo-genealogy/lineages.json",
+      "blob": "dcf027d749746a7cf5fe577cf873a27683f79aee",
+      "refs": [
+        5,
+        42
+      ]
+    },
+    {
+      "path": "data/monte-cristo-timeline/geography.json",
+      "blob": "238078fff95a11a2b1f29e58e67aeff009abe835",
+      "refs": [
+        48,
+        154
+      ]
+    },
+    {
+      "path": "data/monte-cristo-timeline/mc-01.json",
+      "blob": "07379094bb64650b3072ae277390b0ce9346ad4a",
+      "refs": [
+        4,
+        34
+      ]
+    },
+    {
+      "path": "data/monte-cristo-timeline/mc-03.json",
+      "blob": "40fc55cc3991a3beb313e599789f8a32f4366348",
+      "refs": [
+        4,
+        98
+      ]
+    },
+    {
+      "path": "data/monte-cristo/geography.json",
+      "blob": "b32ef7ae3fa7a2a81ad4250c519ca88796ee97b7",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/monte-cristo/mc-01.json",
+      "blob": "8cd91ce617df2a2ad67ef13e282ee21e71360c5c",
+      "refs": [
+        8,
+        47
+      ]
+    },
+    {
+      "path": "data/monte-cristo/mc-03.json",
+      "blob": "ee196d8b72cfd8572db489c02b91c9c5a318343c",
+      "refs": [
+        10,
+        79
+      ]
+    },
+    {
+      "path": "data/mrs-dalloway-mandala/geography.json",
+      "blob": "1b53d06a4471b0f5c89a021141770817abd5329b",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/mrs-dalloway-score/geography.json",
+      "blob": "5cf4bb857f53f8ea3463f7008549382f898c979e",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/name-of-the-rose-testimony/geography.json",
+      "blob": "22061d0af66c40cbbbdea4803e02853b16c7306d",
+      "refs": [
+        22,
+        22
+      ]
+    },
+    {
+      "path": "data/name-of-the-rose-timeline/geography.json",
+      "blob": "3106e0db3709e49890478eb110aa02893a2ab773",
+      "refs": [
+        55,
+        98
+      ]
+    },
+    {
+      "path": "data/name-of-the-rose-timeline/vol-01-days-1-3-arrival-and-first-deaths.json",
+      "blob": "b7c5292dc171dae96f50ab9a761ece52f9b7ea87",
+      "refs": [
+        3,
+        6
+      ]
+    },
+    {
+      "path": "data/name-of-the-rose-timeline/vol-02-days-4-5-cipher-disputation-and-inquisition.json",
+      "blob": "552d1ce1d1b2e8eef34d502bc3d30070a783dbc1",
+      "refs": [
+        3,
+        6
+      ]
+    },
+    {
+      "path": "data/name-of-the-rose-timeline/vol-03-days-6-7-malachi-finis-africae-and-fire.json",
+      "blob": "eb3b5150863b3d2ec3d4bad97865487c6ec6b073",
+      "refs": [
+        3,
+        6
+      ]
+    },
+    {
+      "path": "data/name-of-the-rose/geography.json",
+      "blob": "04b238be14dcbd691d2cd2aa4999770c0e039d3a",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/name-of-the-rose/levels.json",
+      "blob": "b82a3d585e70ea439e7ba65868b59caccd3d7f78",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/name-of-the-rose/passages.json",
+      "blob": "ce66b9fd155488a26216824b037a9324b05d3e47",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/name-of-the-rose/places.json",
+      "blob": "0ab4fe8a7d39d590dd17169d6f29eb60369d0f4f",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/name-of-the-rose/rose-01.json",
+      "blob": "f881c980051412f8e93e7f2532871fa0b30a52fe",
+      "refs": [
+        5,
+        10
+      ]
+    },
+    {
+      "path": "data/name-of-the-rose/rose-02.json",
+      "blob": "be4053eea99f21ade6bf214dabd9ef723ac5a72f",
+      "refs": [
+        6,
+        12
+      ]
+    },
+    {
+      "path": "data/name-of-the-rose/rose-03.json",
+      "blob": "181b66d8ce00702cc23a33b8459e6af85de022b0",
+      "refs": [
+        5,
+        10
+      ]
+    },
+    {
+      "path": "data/odyssey-itinerary/geography.json",
+      "blob": "905fd806a35cd6a778e08d04ae6fbc09d506def2",
+      "refs": [
+        15,
+        20
+      ]
+    },
+    {
+      "path": "data/odyssey-matrix/geography.json",
+      "blob": "c8bceda13232408191108f8c4336fd39d2e761c1",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/outer-dark-testimony/geography.json",
+      "blob": "c26eacbc701de9b0e01ff145e21ea049946d025c",
+      "refs": [
+        1,
+        1
+      ]
+    },
+    {
+      "path": "data/piranesi-concordance/geography.json",
+      "blob": "68192b03e59b9023cb85f2b4dbc7b924a00987fa",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/sun-eater-genealogy/geography.json",
+      "blob": "28db322c9107db1e9d183feb51d376c9a127d8df",
+      "refs": [
+        38,
+        63
+      ]
+    },
+    {
+      "path": "data/suttree-concordance/geography.json",
+      "blob": "92441dab2a4da5f342ae20575b4adfaddea44f4b",
+      "refs": [
+        1,
+        1
+      ]
+    },
+    {
+      "path": "data/ulysses-score/geography.json",
+      "blob": "0b45523e4b5c88b560207907bdf2ce26c31bf5f9",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "data/vineland-testimony/geography.json",
+      "blob": "f2881bbe24320f1024cc16fc77abe232ab34e5a5",
+      "refs": [
+        9,
+        18
+      ],
+      "appended": [
+        "https://journals.uco.es/Esferas/article/download/13014/12512#page=12"
+      ]
+    },
+    {
+      "path": "tests/bible-travels.test.js",
+      "blob": "810dd6015e4bde13b7e8e99f7cf4883ce9ceca81"
+    },
+    {
+      "path": "tests/browser_parity.py",
+      "blob": "eef6c33e0f1e1ebf6266ba2012d843118a1f27a5"
+    },
+    {
+      "path": "tests/canon-oracles.test.js",
+      "blob": "07be48c7a4efee21d90163acd96faf25f7fcd71d"
+    },
+    {
+      "path": "tests/dynamic-visual-forms.test.js",
+      "blob": "da09f704035d4cb0aad78561e71fd356fe1e0c72"
+    }
+  ],
+  "wave24ExactTargets": {
+    "broken-earth": [],
+    "divine-comedy": [],
+    "dune": [],
+    "elderlings": [
+      "elderlings-board"
+    ],
+    "empty-throne": [],
+    "expanse": [],
+    "first-law": [],
+    "homer": [
+      "iliad",
+      "iliad-timeline",
+      "iliad-ledger",
+      "odyssey-itinerary"
+    ],
+    "lost": [],
+    "low-town": [],
+    "middle-earth": [],
+    "moby-dick": [
+      "moby-dick-ledger"
+    ],
+    "twin-peaks": [],
+    "wheel-of-time": []
+  },
+  "routes": [
+    {
+      "id": "philip-seven",
+      "routeSha256": "1f6a5a75b7542fea50f632a55bda572f9b37830158d98869158f9b23a0855370",
+      "stages": [
+        1,
+        3,
+        8
+      ],
+      "witnesses": [
+        [
+          "ACT 6:5",
+          31821,
+          "The seven"
+        ],
+        [
+          "ACT 8:5",
+          31895,
+          "Samaria"
+        ],
+        [
+          "ACT 8:27",
+          31917,
+          "Desert road"
+        ],
+        [
+          "ACT 8:30",
+          31920,
+          "Beside the chariot"
+        ],
+        [
+          "ACT 8:31",
+          31921,
+          "Chariot invitation"
+        ],
+        [
+          "ACT 8:38",
+          31928,
+          "Water by the road"
+        ],
+        [
+          "ACT 8:39",
+          31929,
+          "Separation"
+        ],
+        [
+          "ACT 8:40",
+          31930,
+          "Azotus"
+        ],
+        [
+          "ACT 8:40",
+          31930,
+          "Intervening cities"
+        ],
+        [
+          "ACT 8:40",
+          31930,
+          "Caesarea"
+        ],
+        [
+          "ACT 21:8",
+          32384,
+          "Philip’s house"
+        ]
+      ],
+      "gaps": [
+        2,
+        8,
+        11
+      ],
+      "pinned": [
+        1,
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "peter-coast",
+      "routeSha256": "3e01804baf7e20fd992aec11e0d5414a695c9017b2b3a9ccee01111648ed18b2",
+      "stages": [
+        1,
+        4,
+        9
+      ],
+      "witnesses": [
+        [
+          "ACT 9:32",
+          31962,
+          "Lydda"
+        ],
+        [
+          "ACT 9:39",
+          31969,
+          "Upper room at Joppe"
+        ],
+        [
+          "ACT 9:43",
+          31973,
+          "Simon’s house"
+        ],
+        [
+          "ACT 10:9",
+          31982,
+          "Higher part of the house"
+        ],
+        [
+          "ACT 10:21",
+          31994,
+          "Down to the men"
+        ],
+        [
+          "ACT 10:23",
+          31996,
+          "Departure from Joppe"
+        ],
+        [
+          "ACT 10:24",
+          31997,
+          "Caesarea"
+        ],
+        [
+          "ACT 10:25",
+          31998,
+          "Cornelius receives Peter"
+        ],
+        [
+          "ACT 11:2",
+          32023,
+          "Jerusalem"
+        ],
+        [
+          "ACT 12:4",
+          32055,
+          "Prison"
+        ],
+        [
+          "ACT 12:10",
+          32061,
+          "Iron gate"
+        ],
+        [
+          "ACT 12:10",
+          32061,
+          "One street"
+        ],
+        [
+          "ACT 12:12",
+          32063,
+          "House of Mary"
+        ],
+        [
+          "ACT 12:17",
+          32068,
+          "Another place"
+        ]
+      ],
+      "gaps": [
+        10
+      ],
+      "pinned": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "david-pursuit",
+      "routeSha256": "6b66848f56ae515b3bcbd6a39d9b105cb1c08026d849701ac8c9341deac57d37",
+      "stages": [
+        1,
+        6,
+        11,
+        17
+      ],
+      "witnesses": [
+        [
+          "1SA 19:12",
+          7714,
+          "Window"
+        ],
+        [
+          "1SA 19:18",
+          7720,
+          "Ramatha"
+        ],
+        [
+          "1SA 19:18",
+          7720,
+          "Najoth"
+        ],
+        [
+          "1SA 20:1",
+          7727,
+          "Meeting with Jonathan"
+        ],
+        [
+          "1SA 20:24",
+          7750,
+          "Field"
+        ],
+        [
+          "1SA 21:1",
+          7770,
+          "Nobe"
+        ],
+        [
+          "1SA 21:10",
+          7779,
+          "Geth"
+        ],
+        [
+          "1SA 22:1",
+          7785,
+          "Odollam"
+        ],
+        [
+          "1SA 22:3",
+          7787,
+          "Maspha of Moab"
+        ],
+        [
+          "1SA 22:5",
+          7789,
+          "Forest of Haret"
+        ],
+        [
+          "1SA 23:5",
+          7812,
+          "Ceila"
+        ],
+        [
+          "1SA 23:13",
+          7820,
+          "No settled refuge"
+        ],
+        [
+          "1SA 23:14",
+          7821,
+          "Desert of Ziph"
+        ],
+        [
+          "1SA 23:24",
+          7831,
+          "Desert of Maon"
+        ],
+        [
+          "1SA 23:26",
+          7833,
+          "Mountain divide"
+        ],
+        [
+          "1SA 24:1",
+          7836,
+          "Engaddi"
+        ],
+        [
+          "1SA 24:4",
+          7839,
+          "Inside the cave"
+        ],
+        [
+          "1SA 24:23",
+          7858,
+          "Safer places"
+        ],
+        [
+          "1SA 25:1",
+          7859,
+          "Wilderness of Pharan"
+        ],
+        [
+          "1SA 26:1",
+          7903,
+          "Hachila"
+        ],
+        [
+          "1SA 26:7",
+          7909,
+          "Night camp"
+        ],
+        [
+          "1SA 26:13",
+          7915,
+          "Distant hilltop"
+        ],
+        [
+          "1SA 27:2",
+          7929,
+          "Geth again"
+        ]
+      ],
+      "gaps": [],
+      "pinned": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        16,
+        20,
+        23
+      ]
+    },
+    {
+      "id": "noemi-household",
+      "routeSha256": "013fd8de56d3d6a529ca197a0affa43e5567132e0bb1f51fe941f73bf36ffcaa",
+      "stages": [
+        1,
+        4,
+        8
+      ],
+      "witnesses": [
+        [
+          "RUT 1:1",
+          7124,
+          "Bethlehem Juda"
+        ],
+        [
+          "RUT 1:2",
+          7125,
+          "Moab"
+        ],
+        [
+          "RUT 1:4",
+          7127,
+          "Marriages in Moab"
+        ],
+        [
+          "RUT 1:7",
+          7130,
+          "Road to Juda"
+        ],
+        [
+          "RUT 1:14",
+          7137,
+          "Parting"
+        ],
+        [
+          "RUT 1:19",
+          7142,
+          "Bethlehem"
+        ],
+        [
+          "RUT 1:22",
+          7145,
+          "Harvest begins"
+        ],
+        [
+          "RUT 2:3",
+          7148,
+          "Field of Booz"
+        ],
+        [
+          "RUT 2:18",
+          7163,
+          "Back in the city"
+        ],
+        [
+          "RUT 2:23",
+          7168,
+          "Harvest fields"
+        ],
+        [
+          "RUT 3:6",
+          7174,
+          "Barnfloor"
+        ],
+        [
+          "RUT 3:15",
+          7183,
+          "Into the city"
+        ],
+        [
+          "RUT 3:16",
+          7184,
+          "With Noemi"
+        ]
+      ],
+      "gaps": [],
+      "pinned": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        9,
+        12
+      ]
+    },
+    {
+      "id": "mantle-crossings",
+      "routeSha256": "ab7dd8c3e9a1038ec6e28d12d57b8da490429f722ebf6dec69ce21c04e67aad2",
+      "stages": [
+        1,
+        3,
+        9
+      ],
+      "witnesses": [
+        [
+          "1KI 19:19",
+          9403,
+          "Ploughed field"
+        ],
+        [
+          "1KI 19:21",
+          9405,
+          "Return to the oxen"
+        ],
+        [
+          "2KI 2:1",
+          9550,
+          "Galgal"
+        ],
+        [
+          "2KI 2:2",
+          9551,
+          "Bethel"
+        ],
+        [
+          "2KI 2:4",
+          9553,
+          "Jericho"
+        ],
+        [
+          "2KI 2:7",
+          9556,
+          "Jordan bank"
+        ],
+        [
+          "2KI 2:8",
+          9557,
+          "Far bank"
+        ],
+        [
+          "2KI 2:11",
+          9560,
+          "Separation"
+        ],
+        [
+          "2KI 2:13",
+          9562,
+          "Jordan bank again"
+        ],
+        [
+          "2KI 2:14",
+          9563,
+          "Return crossing"
+        ],
+        [
+          "2KI 2:18",
+          9567,
+          "Jericho"
+        ],
+        [
+          "2KI 2:21",
+          9570,
+          "Spring"
+        ],
+        [
+          "2KI 2:23",
+          9572,
+          "Road up to Bethel"
+        ],
+        [
+          "2KI 2:25",
+          9574,
+          "Mount Carmel"
+        ],
+        [
+          "2KI 2:25",
+          9574,
+          "Samaria"
+        ]
+      ],
+      "gaps": [
+        3
+      ],
+      "pinned": [
+        3,
+        4,
+        5,
+        11,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "jonas-descent",
+      "routeSha256": "0e470eb5972ec9bfb1d8c232cce295bd6f0c4c4b336f57af2d2f8ddbfd34a802",
+      "stages": [
+        1,
+        4,
+        6
+      ],
+      "witnesses": [
+        [
+          "JON 1:3",
+          22878,
+          "Joppe"
+        ],
+        [
+          "JON 1:5",
+          22880,
+          "Ship interior"
+        ],
+        [
+          "JON 1:15",
+          22890,
+          "Sea"
+        ],
+        [
+          "JON 2:1",
+          22892,
+          "Inside the fish"
+        ],
+        [
+          "JON 2:11",
+          22902,
+          "Dry land"
+        ],
+        [
+          "JON 3:3",
+          22905,
+          "Ninive"
+        ],
+        [
+          "JON 3:4",
+          22906,
+          "Inside Ninive"
+        ],
+        [
+          "JON 4:5",
+          22917,
+          "East of the city"
+        ],
+        [
+          "JON 4:6",
+          22918,
+          "Under the ivy"
+        ]
+      ],
+      "gaps": [
+        6
+      ],
+      "pinned": [
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "nehemias-inspection",
+      "routeSha256": "c95543f06fdb6f9319f29e3469b8a330ff26d2cd7478268d8d18254a7ce30edf",
+      "stages": [
+        1,
+        4,
+        11
+      ],
+      "witnesses": [
+        [
+          "NEH 1:1",
+          12293,
+          "Castle of Susa"
+        ],
+        [
+          "NEH 2:9",
+          12312,
+          "Beyond the river"
+        ],
+        [
+          "NEH 2:11",
+          12314,
+          "Jerusalem"
+        ],
+        [
+          "NEH 2:13",
+          12316,
+          "Valley gate"
+        ],
+        [
+          "NEH 2:13",
+          12316,
+          "Dragon fountain"
+        ],
+        [
+          "NEH 2:13",
+          12316,
+          "Dung gate"
+        ],
+        [
+          "NEH 2:14",
+          12317,
+          "Fountain gate"
+        ],
+        [
+          "NEH 2:14",
+          12317,
+          "King’s aqueduct"
+        ],
+        [
+          "NEH 2:15",
+          12318,
+          "Torrent"
+        ],
+        [
+          "NEH 2:15",
+          12318,
+          "Valley gate"
+        ],
+        [
+          "NEH 12:37",
+          12656,
+          "Tower of the furnaces"
+        ],
+        [
+          "NEH 12:37",
+          12656,
+          "Broad wall"
+        ],
+        [
+          "NEH 12:38",
+          12657,
+          "Gate of Ephraim"
+        ],
+        [
+          "NEH 12:38",
+          12657,
+          "Old gate"
+        ],
+        [
+          "NEH 12:38",
+          12657,
+          "Fish gate"
+        ],
+        [
+          "NEH 12:38",
+          12657,
+          "Tower of Hananeel"
+        ],
+        [
+          "NEH 12:38",
+          12657,
+          "Tower of Emath"
+        ],
+        [
+          "NEH 12:38",
+          12657,
+          "Flock gate"
+        ],
+        [
+          "NEH 12:38",
+          12657,
+          "Watch gate"
+        ],
+        [
+          "NEH 12:39",
+          12658,
+          "House of God"
+        ]
+      ],
+      "gaps": [
+        11
+      ],
+      "pinned": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "judas-galaad",
+      "routeSha256": "24278066abb93e177d32ba724fb2939d611194fe547b96b03a7769fca6710832",
+      "stages": [
+        1,
+        6,
+        13
+      ],
+      "witnesses": [
+        [
+          "1MA 5:24",
+          26655,
+          "Jordan"
+        ],
+        [
+          "1MA 5:24",
+          26655,
+          "Desert"
+        ],
+        [
+          "1MA 5:25",
+          26656,
+          "Meeting with the Nabutheans"
+        ],
+        [
+          "1MA 5:28",
+          26659,
+          "Bosor"
+        ],
+        [
+          "1MA 5:29",
+          26660,
+          "Fortress"
+        ],
+        [
+          "1MA 5:35",
+          26666,
+          "Maspha"
+        ],
+        [
+          "1MA 5:36",
+          26667,
+          "Casbon"
+        ],
+        [
+          "1MA 5:36",
+          26667,
+          "Mageth"
+        ],
+        [
+          "1MA 5:36",
+          26667,
+          "Bosor again"
+        ],
+        [
+          "1MA 5:42",
+          26673,
+          "Near the torrent"
+        ],
+        [
+          "1MA 5:43",
+          26674,
+          "Far bank"
+        ],
+        [
+          "1MA 5:44",
+          26675,
+          "Carnaim"
+        ],
+        [
+          "1MA 5:45",
+          26676,
+          "Galaad"
+        ],
+        [
+          "1MA 5:46",
+          26677,
+          "Ephron"
+        ],
+        [
+          "1MA 5:51",
+          26682,
+          "Through Ephron"
+        ],
+        [
+          "1MA 5:52",
+          26683,
+          "Jordan return"
+        ],
+        [
+          "1MA 5:52",
+          26683,
+          "Plain opposite Bethsan"
+        ],
+        [
+          "1MA 5:53",
+          26684,
+          "Juda"
+        ],
+        [
+          "1MA 5:54",
+          26685,
+          "Mount Sion"
+        ]
+      ],
+      "gaps": [],
+      "pinned": [
+        13,
+        18,
+        19
+      ]
+    }
+  ],
+  "melville": [
+    {
+      "id": "ch-36",
+      "liveTokens": 2846,
+      "researchTokens": 2846,
+      "sha256": "b438150fc25a895aac6a578a8b95d6542778d6cfe0803dfa9c6fd0eb29fb39ba",
+      "white": 18,
+      "whale": 19,
+      "adjacentWhiteWhale": 14
+    },
+    {
+      "id": "ch-96",
+      "liveTokens": 0,
+      "researchTokens": 1842,
+      "sha256": "0ee6b4bdb124d6a374ebe600be48ca4da4feb09d2d04a71fd28abb9052648e14",
+      "white": 1,
+      "whale": 2,
+      "adjacentWhiteWhale": 0
+    },
+    {
+      "id": "ch-99",
+      "liveTokens": 2526,
+      "researchTokens": 2526,
+      "sha256": "151ba2928031cb5ad86990c2b34f442e0c8ac88808094492a467976d2ff76742",
+      "white": 3,
+      "whale": 4,
+      "adjacentWhiteWhale": 3
+    },
+    {
+      "id": "ch-133",
+      "liveTokens": 3638,
+      "researchTokens": 3638,
+      "sha256": "7e7f6eff9af45c428de6047ba0fcff9de693484c58d760a396554203a38a49d1",
+      "white": 17,
+      "whale": 28,
+      "adjacentWhiteWhale": 7
+    },
+    {
+      "id": "ch-135",
+      "liveTokens": 4642,
+      "researchTokens": 4642,
+      "sha256": "b82b445caa3f8fd5058dd1ed7fe7116e7efb5dd1e5f54ec6be149bdda92ba0cf",
+      "white": 10,
+      "whale": 33,
+      "adjacentWhiteWhale": 6
+    }
+  ],
+  "eraProbe": [
+    {
+      "sheet": "broken-earth",
+      "id": "houwha",
+      "index": 0,
+      "sub": "Hoa · transformation",
+      "order": 3,
+      "certainty": null
+    },
+    {
+      "sheet": "broken-earth",
+      "id": "damaya",
+      "index": 1,
+      "sub": "Syenite · name",
+      "order": 2,
+      "certainty": null
+    },
+    {
+      "sheet": "sun-eater",
+      "id": "alistair",
+      "index": 1,
+      "sub": "Aleister Marlowe · alias",
+      "order": 1,
+      "certainty": "disputed"
+    },
+    {
+      "sheet": "black-company",
+      "id": "sahra",
+      "index": 1,
+      "sub": "Sarie · alias",
+      "order": 1,
+      "certainty": "inferred"
+    },
+    {
+      "sheet": "foundation",
+      "id": "arkady",
+      "index": 3,
+      "sub": "Arcadia Darell · name",
+      "order": 3,
+      "certainty": null
+    }
+  ],
+  "issues": [
+    {
+      "evidence": "primary",
+      "target": "david-pursuit",
+      "action": "At step 15 extend the citation through 23:28 for the interruption. At step 23 add 27:3–4 for residence and the end of pursuit. Keep these as context without extra movement.",
+      "verses": [
+        "1SA 23:26",
+        "1SA 23:27",
+        "1SA 23:28",
+        "1SA 27:2",
+        "1SA 27:3",
+        "1SA 27:4"
+      ]
+    },
+    {
+      "evidence": "inferred",
+      "target": "philip-seven",
+      "action": "Jerusalem for the selection is contextual. Include 8:26 for the desert road.",
+      "verses": [
+        "ACT 6:5",
+        "ACT 6:7",
+        "ACT 8:26",
+        "ACT 8:27"
+      ]
+    },
+    {
+      "evidence": "inferred",
+      "target": "peter-coast",
+      "action": "The Joppe chamber relies on the preceding summons. Preserve the unplaced departure.",
+      "verses": [
+        "ACT 9:38",
+        "ACT 9:39",
+        "ACT 12:17"
+      ]
+    },
+    {
+      "evidence": "secondary",
+      "target": "ae-campo-stake",
+      "action": "Use SEP for the historical scope or narrow to a literary scene and verify the novel locator.",
+      "verses": []
+    },
+    {
+      "evidence": "disputed",
+      "target": "alistair",
+      "action": "The variant Aleister loses its certainty in the subtitle.",
+      "verses": []
+    },
+    {
+      "evidence": "primary",
+      "target": "ch-96",
+      "action": "Revise the denominator, all six series, scope, footer, stop, scrubber, presets and regression expectation together.",
+      "verses": []
+    },
+    {
+      "evidence": "inferred",
+      "target": "titus-groan-cone",
+      "action": "A layer containing aunts needs a generational label. Distinguish foster ties under blood filtering.",
+      "verses": []
+    },
+    {
+      "evidence": "primary",
+      "target": "aen-jupiter-prophecy",
+      "action": "Extend Book I.257–274 through 279 for Romulus and limitless rule.",
+      "url": "https://www.thelatinlibrary.com/vergil/aen1.shtml"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://plato.stanford.edu/archives/spr2023/entries/bruno/",
+      "evidence": "secondary",
+      "review": "SEP biography confirms Campo de’ Fiori and 17 February 1600. See the state scope warning."
+    },
+    {
+      "url": "https://scholarworks.montana.edu/server/api/core/bitstreams/6ad62fb0-b0b5-4797-80b8-9861297a17e1/content#page=79",
+      "evidence": "secondary",
+      "review": "Montana bitstream unavailable in both transfer attempts. Page 79 remains unconfirmed."
+    },
+    {
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap11",
+      "evidence": "primary",
+      "review": "PG 345 chapter XI has the Antwerp telegram and the 22-hour delay."
+    },
+    {
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap12",
+      "evidence": "primary",
+      "review": "PG 345 chapter XII gives Seward’s 18 September account."
+    },
+    {
+      "url": "https://www.supersummary.com/royal-assassin/summary/",
+      "evidence": "secondary",
+      "review": "HTTP 429. Treat the Fitz revision as secondary pending edition review."
+    },
+    {
+      "url": "https://www.supersummary.com/jade-city/summary/",
+      "evidence": "secondary",
+      "review": "HTTP 429. The Anden refusal cites this with a secondary overview."
+    },
+    {
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=20",
+      "evidence": "primary",
+      "review": "Murray XX, especially 318–339. Aeneas reaches the Caucones."
+    },
+    {
+      "url": "https://journals.uco.es/Esferas/article/download/13014/12512#page=12",
+      "evidence": "secondary",
+      "review": "Esferas PDF page 12 discusses Ditzah’s edited material."
+    }
+  ],
+  "supportingOnly": {
+    "data/aeneid-itinerary/geography.json": [],
+    "data/between-two-fires-itinerary/geography.json": [
+      "btf-commission",
+      "btf-monastery-stay",
+      "btf-shrine-heal",
+      "btf-castle-mirage",
+      "btf-paris-stay",
+      "btf-paris-flight",
+      "btf-burgundy-stay",
+      "btf-island-dead",
+      "btf-cottage-vigil",
+      "btf-convent-gap",
+      "btf-avignon-entry",
+      "btf-prison-dwell",
+      "btf-grand-tinel",
+      "btf-hell-report",
+      "btf-normandy-return"
+    ],
+    "data/dracula-testimony/geography.json": [],
+    "data/green-bone-ledger/geography.json": [],
+    "data/iliad-ledger/geography.json": [],
+    "data/moby-dick-ledger/geography.json": [],
+    "data/name-of-the-rose-testimony/geography.json": [],
+    "data/odyssey-itinerary/geography.json": [],
+    "data/vineland-testimony/geography.json": [
+      "vl-a1",
+      "vl-a3",
+      "vl-a4",
+      "vl-a5",
+      "vl-a9"
+    ]
+  },
+  "from": "24e3dd9c56429f42f675ae4d0523153d3b307c4e",
+  "selfCheck": "import copy, hashlib, json, re, subprocess\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\ndef git(*args): return subprocess.check_output(['git',*args],text=True).strip()\ndef read(p): return json.loads(Path(p).read_text())\ndef digest(v): return hashlib.sha256(json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()\nold='24e3dd9c56429f42f675ae4d0523153d3b307c4e'\nbase='44e8bd58c057771bb9ca1416b1f7bb99342aa932'\npin='c4562dced876b97cfa2183e0d76da9deca4d531b'\npath='research/audit-v3/bible-travels-and-citations-audit.json'\ndef descend(v):\n if isinstance(v,dict):\n  yield v\n  for q in v.values(): yield from descend(q)\n elif isinstance(v,list):\n  for q in v: yield from descend(q)\ndef count(x):\n src=x.get('sources',[]) if type(x)==dict else []\n rows=[r for r in descend(x) if 'refs' in r]\n assert all(type(i)==int and 0<=i<len(src) for r in rows for i in r['refs'])\n return [len(rows),sum(len(r['refs']) for r in rows)]\ndef scan():\n files=[]\n before, after = {}, {}\n for p in git('diff','--name-only',old,base,'--','.',':!research').splitlines():\n  r={'path':p,'blob':git('rev-parse',base+':'+p)}\n  assert git('hash-object',p)==r['blob'],p\n  if p.endswith('.json'):\n   a=before[p]=json.loads(git('show',old+':'+p))\n   b=after[p]=read(p)\n   r['refs']=count(b)\n   if isinstance(b,dict) and b.get('sources'):\n    s=a['sources']\n    assert b['sources'][:len(s)]==s\n    if len(b['sources'])>len(s):r['appended']=b['sources'][len(s):]\n  files.append(r)\n assert len(files)==96 and len(after)==90\n assert [sum(r['refs'][i] for r in files if 'refs' in r) for i in (0,1)]==[813,2270]\n assert not git('ls-tree',base,'tools/lint-canon.js')\n assert not git('diff','--name-only',old,base,'--','tools','data/moby-dick-concordance')\n scenes={}\n for p in sorted(Path('research/scenes-v2').glob('*.json')):\n  scenes[p.stem]=[i for i in read(p)['targets'] if any(f.startswith('data/'+i+'/') for f in after)]\n assert len(scenes)==14\n return files,scenes,before,after\nfiles,scenes,before,after=scan()\nlines=Path('data/bible/dra.txt').read_text().splitlines()\nassert git('show',pin+':data/bible/dra.txt').splitlines()==lines\nline={' '.join(s.split()[:2]):i for i,s in enumerate(lines,1)}\nassert len(line)==len(lines)==35811\ndef routeAudit():\n out=[]\n for p,b in after.items():\n  if not p.startswith('data/bible/travels/'):continue\n  a=before[p]\n  assert b[:len(a)]==a\n  for r in b[len(a):]:\n   ss=r['stops']\n   assert len(r['stages'])==len(r['sources'])\n   for (i,v,_),u in zip(r['stages'],r['sources']):\n    assert ss[i-1][0]==v\n    assert u=='https://github.com/spincyc/mythograph/blob/'+pin+'/data/bible/dra.txt#L'+str(line[v])\n   out.append(dict(id=r['id'],routeSha256=digest(r),stages=[x[0] for x in r['stages']],witnesses=[[s[0],line[s[0]],s[1]] for s in ss],gaps=[i for i,s in enumerate(ss,1) if s[4:]==['gap']],pinned=[i for i,s in enumerate(ss,1) if s[2]!=None]))\n return out\nroutes=routeAudit()\ndef geo(w): return read('data/'+w+'/geography.json')\ndef melville(rows):\n grid=read('research/scenes-v2/moby-dick.json')['concordance']['rows']\n sample=[grid[i-1] for i in [36,96,99,133,135]]\n extra=next(r['supplement'] for r in read('research/audit-v2/diagrams-65-audit.json')['records'] if r['id']=='moby-dick-concordance')\n assert len(rows)==5\n cross=[]\n for i,(r,w) in enumerate(zip(rows,sample)):\n  assert r['id']==w['id'] and r['refs']==[i]\n  terms=w['positions'][:6]\n  if r['id']=='ch-96':\n   assert r['unavailable'] and r['tokens']==0 and r['positions']==[] and 'sha256' not in r\n   assert extra['sha256']==w['sha256'] and extra['tokens']==w['tokens']==1842\n   assert extra['offsets']=={a['term']:a['offsets'] for a in terms}\n  else:\n   assert r['sha256']==w['sha256'] and r['tokens']==w['tokens'] and r['positions']==terms and not r.get('unavailable')\n  white,whale=[t['offsets'] for t in terms[-2:]]\n  cross.append(dict(id=w['id'],liveTokens=r['tokens'],researchTokens=w['tokens'],sha256=w['sha256'],white=len(white),whale=len(whale),adjacentWhiteWhale=sum(k+1 in whale for k in white)))\n assert sum(x['liveTokens'] for x in cross)==13652 and sum(x['researchTokens'] for x in cross)==15494\n return cross\nrows=geo('moby-dick-concordance')['spec']['rows']\nprobes=\"\"\"const renderer=require('./atlas/render/genealogy')\nconst cases=[['broken-earth','houwha',0],['broken-earth','damaya',1],['sun-eater','alistair',1],['black-company','sahra',1],['foundation','arkady',3]]\nconsole.log(JSON.stringify(cases.map(([sheet,id,index])=>{\n const g=require('./data/'+sheet+'-genealogy/geography.json')\n const n=renderer.prepare(g,{mode:'era',eraIndex:index,eraMode:'progressive',showForms:false}).nodes.find(n=>n.id===id)\n const f=n.forms.find(f=>n._rect.sub.startsWith(f.name+' ·'))\n return {sheet,id,index,sub:n._rect.sub,order:f.eraOrder,certainty:f.certainty||null}\n})))\"\"\"\ncards=json.loads(subprocess.check_output(['node','-e',probes]))\ndef safe(c):\n assert c['order']<=c['index']\n assert not c['certainty'] or c['certainty'] in c['sub']\ndef byid(rows,key):\n a=[r for r in rows if r['id']==key]\n assert len(a)==1\n return a[0]\ndef controls(db):\n def g(k): return db['data/'+k+'/geography.json']\n def act(k,id):return byid(g(k+'-testimony')['spec']['actions'],id)\n for key,w in [('aeneid',154.4),('dracula',156.5),('monte-cristo',97.1)]:assert g(key)['scale']['width']==w\n assert 'width' not in g('iliad')['scale']\n prophecy=byid(g('aeneid-timeline')['events'],'aen-jupiter-prophecy')\n assert prophecy['locator']=='Book I.257–274' and 'empire without bound' in prophecy['note']\n il=db['data/iliad/iliad-03.json']\n a=next(r for r in il['routes'] if r['name']=='Aeneas')\n assert a['stops']==['Trojan Plain'] and il['sources'][a['refs'][-1]].endswith(':book=20')\n for key in ('dispatch','receive'):\n  row=act('dracula','act-carfax-'+key)\n  assert row['transmission']=='delayed' and row['evidence']=='primary'\n  assert [g('dracula-testimony')['sources'][i].split('#')[-1] for i in row['refs']]==['chap11','chap12']\n assert act('name-of-the-rose','act-benno-handoff')['recipient']=='Malachi'\n assert act('name-of-the-rose','act-9')['evidence']=='disputed'\n assert act('vineland','vl-a6')['evidence']=='secondary'\n assert byid(g('green-bone-ledger')['spec']['entries'],'anden-refusal')['evidence']=='secondary'\n for s in ['piranesi','suttree']:\n  spec=g(s+'-concordance')['spec']\n  assert all(r['unavailable'] and r['tokens']==0 and 'sha256' not in r for r in spec['units'])\n  assert all(r['unavailable'] and not any(k.lower().endswith('offsets') for k in r) for r in spec['cells'])\nfrom urllib.parse import urlsplit\ndef flagged(data):\n hosts={'en.wikipedia.org','www.supersummary.com','vineland.pynchonwiki.com'}\n return {p:[r['id'] for r in descend(x) if r.get('evidence')=='primary' and r.get('refs') and all(urlsplit(x['sources'][i]).hostname in hosts for i in r['refs'])] for p,x in data.items() if any(r.get('evidence')=='primary' and r.get('refs') for r in descend(x))}\nd=read(path)\ndef check(x):\n assert x['from']==old and x['baseline']==base\n assert x['supportingOnly']==flagged(after) and sum(map(len,x['supportingOnly'].values()))==20\n assert files==x['files'] and x['wave24ExactTargets']==scenes\n assert x['routes']==routes and len(routes)==8\n assert x['melville']==melville(rows)\n assert x['eraProbe']==cards\n assert [u for f in files for u in f.get('appended',[])]==[s['url'] for s in x['sources']]\n assert [s['evidence'] for s in x['sources']]==['secondary']*2+['primary']*2+['secondary']*2+['primary','secondary']\n assert {r['evidence'] for r in x['issues']}=={'primary','secondary','inferred','disputed'}\n assert all(' '.join(lines[line[v]-1].split()[:2])==v for r in x['issues'] for v in r.get('verses',[]))\ncheck(d)\ncontrols(after)\nsafe(cards[-1])\nn=0\ndef reject(fn,arg):\n global n\n try: fn(arg)\n except AssertionError: n+=1\n else: raise AssertionError('mutation accepted')\nfor i,r in enumerate(routes):\n x=copy.deepcopy(d)\n x['routes'][i]['witnesses'][0][1]+=1\n reject(check,x)\nfor keys,val in [(('files',0,'blob'),'bad'),(('routes',0,'gaps'),[]),(('routes',6,'pinned'),[1,2,3]),(('sources',4,'evidence'),'primary'),(('wave24ExactTargets','dune'),['dune-board'])]:\n x=copy.deepcopy(d)\n q=x\n for k in keys[:-1]:q=q[k]\n q[keys[-1]]=val\n reject(check,x)\nfor i,k,v in [(1,'tokens',1842),(1,'unavailable',False),(0,'sha256','bad'),(2,'positions',[])]:\n x=copy.deepcopy(rows)\n x[i][k]=v\n reject(melville,x)\nfor sheet,kind,id,key,val in [('dracula','actions','act-carfax-receive','refs',[10]),('name-of-the-rose','actions','act-9','evidence','primary'),('vineland','actions','vl-a6','evidence','primary'),('green-bone','entries','anden-refusal','evidence','primary')]:\n x=copy.deepcopy(after)\n suffix='-ledger' if kind=='entries' else '-testimony'\n byid(x['data/'+sheet+suffix+'/geography.json']['spec'][kind],id)[key]=val\n reject(controls,x)\nx=copy.deepcopy(after['data/iliad/iliad-03.json'])\nx['routes'][-1]['refs']=[0,2]\nreject(controls,{**after,'data/iliad/iliad-03.json':x})\nx['routes'][-1]['refs']=[0,len(x['sources'])]\nreject(count,x)\nfor c in cards[:-1]:\n x=copy.deepcopy(cards[-1])\n x.update(order=c['order'],index=c['index'],certainty=c['certainty'],sub=c['sub'])\n reject(safe,x)\nassert n==27\nprint('PASS',n)\n"
+}
