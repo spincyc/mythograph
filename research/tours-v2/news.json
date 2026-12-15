@@ -1,0 +1,215 @@
+{
+  "id": "news",
+  "title": "When News Travels Slower Than Ships",
+  "summary": "Race a ship against its own news. Follow two runners, two messengers on Ithaca, an intercepted letter and a market correction before testing a rail timetable against a ship that changes ports.",
+  "confidence": "Direct checks against the bundled Douay-Rheims and Gutenberg plain text from line one, editions 1727 (Butler, 2 November 2026), 1184 (25 October 2026) and 345 (24 September 2025). Progress uses book or chapter numbers. Map framing is editorial. The live Galatz receipt date conflicts with Seward’s diary.",
+  "conclusion": "Give the voyage, the report, its receipt and the response four separate places on the page. A ship can outrun its recall, a false report can outrun a correction, and a stationary listener can act on a perfectly prompt report from the wrong port.",
+  "steps": [
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "2SA 18:23",
+      "prompt": "Start with a footrace. Achimaas takes the shorter way and passes Chusai. Which question would you ask him at the gate?",
+      "camera": "Follow the two runners in the last clause of 2 Kings 18:23.",
+      "locator": "Douay-Rheims 1899, 2SA 18:23",
+      "url": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L8498",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.2SA": 18
+      },
+      "id": "news-01",
+      "route": "bible.html#2SA/18:23",
+      "display": "2 Kings 18:23",
+      "line": 8498,
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L8498"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "2SA 18:29",
+      "prompt": "The first runner has arrived. Can the king decide whether Absalom is safe from that report alone?",
+      "camera": "Set David’s question beside the limits of Achimaas’s answer.",
+      "locator": "Douay-Rheims 1899, 2SA 18:29",
+      "url": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L8504",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.2SA": 18
+      },
+      "id": "news-02",
+      "route": "bible.html#2SA/18:29",
+      "display": "2 Kings 18:29",
+      "line": 8504,
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L8504"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "2SA 18:32",
+      "prompt": "Listen to the same question put to Chusai. What does his indirect reply finally let the king understand?",
+      "camera": "Keep the repeated question visible and pause on the comparison with the king’s enemies.",
+      "locator": "Douay-Rheims 1899, 2SA 18:32",
+      "url": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L8507",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.2SA": 18
+      },
+      "id": "news-03",
+      "route": "bible.html#2SA/18:32",
+      "display": "2 Kings 18:32",
+      "line": 8507,
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L8507"
+    },
+    {
+      "chart": "map",
+      "sheet": "odyssey",
+      "target": "",
+      "prompt": "Sail back from Pylos with Telemachus. At Ithaca he tells the crew to continue without him. How many different arrivals might his mother hear about?",
+      "camera": "Frame Pylos and Ithaca, then hold on Ithaca with the town and farm as separate narrative destinations.",
+      "locator": "Butler, Odyssey XV, PG 1727 L6968–6978",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "evidence": "primary",
+      "requires": {
+        "odyssey": 15
+      },
+      "id": "news-04",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/odyssey/geography.json",
+      "pointer": "",
+      "route": "#odyssey"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "odyssey-timeline",
+      "target": "od-day36-38-reunion",
+      "prompt": "The crew’s servant meets Eumaeus on the way to Penelope. Compare their audiences. Then watch Amphinomus look out at the harbour. Which proposed message has the returning ship just made pointless?",
+      "camera": "Hold the Book XVI reunion while following the simultaneous action in town. Treat the day count as editorial.",
+      "locator": "Butler, Odyssey XVI, PG 1727 L7303–7333",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "evidence": "primary",
+      "requires": {
+        "odyssey": 16
+      },
+      "id": "news-05",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/odyssey-timeline/geography.json",
+      "pointer": "/events/34",
+      "route": "#odyssey-timeline?event=od-day36-38-reunion"
+    },
+    {
+      "chart": "genealogy",
+      "sheet": "monte-cristo-genealogy",
+      "target": "noirtier-villefort-panel",
+      "prompt": "A letter reaches a reader who recognizes its address. Trace Villefort to Noirtier. Why does that relationship make the courier’s knowledge so important?",
+      "camera": "Center the father and son in the Villefort household and compare their surnames with the envelope.",
+      "locator": "Dumas, The Count of Monte Cristo, chapter 7, PG 1184 L3307–3313, 3363–3369",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "evidence": "primary",
+      "requires": {
+        "monte-cristo": 7
+      },
+      "id": "news-06",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/monte-cristo-genealogy/geography.json",
+      "pointer": "/dynamic/presets/3",
+      "route": "#monte-cristo-genealogy?preset=noirtier-villefort-panel"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "monte-cristo-board",
+      "target": "danglars-financial-ruin",
+      "prompt": "Reconstruct the relay from Debray to the baroness to Danglars. Who has already acted before the evening paper appears? What can the next morning’s correction no longer undo?",
+      "camera": "Stay on the Spanish funds branch. Separate the sale loss from the comparison after the rebound.",
+      "locator": "Dumas, The Count of Monte Cristo, chapter 61, PG 1184 L33994–34033",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "evidence": "primary",
+      "requires": {
+        "monte-cristo": 61
+      },
+      "id": "news-07",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/monte-cristo-board/geography.json",
+      "pointer": "/dynamic/presets/4",
+      "route": "#monte-cristo-board?preset=danglars-financial-ruin"
+    },
+    {
+      "chart": "map",
+      "sheet": "dracula",
+      "target": "",
+      "prompt": "Test Van Helsing’s arithmetic. He allows three days by land against at least three weeks at sea. Which destination must the two journeys share for that advantage to matter?",
+      "camera": "Frame the Black Sea with Varna and Galatz both visible. Mark Varna mentally as the predicted interception.",
+      "locator": "Stoker, Dracula XXIV, plan of campaign, PG 345 L13202–13211",
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+      "evidence": "primary",
+      "requires": {
+        "dracula": 24
+      },
+      "id": "news-08",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/dracula/geography.json",
+      "pointer": "",
+      "route": "#dracula"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "dracula-timeline",
+      "target": "dr-galatz-redirect",
+      "prompt": "Check the live alternate date against the telegram and Seward. He reacts on 28 October, writes from the train on the 29th and nears Galatz on the 30th. Which date belongs to the news, and which to the travellers?",
+      "camera": "Select the diversion event. Flag the sheet’s 30 October receipt as disputed and keep the diary’s 28 October reaction visible.",
+      "locator": "Stoker, Dracula XXV–XXVI, PG 345 L13771–13786, 14023–14027, 14117–14119",
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+      "evidence": "disputed",
+      "requires": {
+        "dracula": 26
+      },
+      "id": "news-09",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/dracula-timeline/geography.json",
+      "pointer": "/events/28",
+      "route": "#dracula-timeline?event=dr-galatz-redirect"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "ACT 28:15",
+      "prompt": "Reverse the race. The brethren hear of Paul and come out to meet him. What evidence shows that news arrived ahead of him, even though the verse gives no messenger’s speed?",
+      "camera": "Pause at Appii Forum and the Three Taverns before the party reaches Rome.",
+      "locator": "Douay-Rheims 1899, ACT 28:15",
+      "url": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L32626",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.ACT": 28
+      },
+      "id": "news-10",
+      "route": "bible.html#ACT/28:15",
+      "display": "Acts 28:15",
+      "line": 32626,
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L32626"
+    }
+  ],
+  "plainTextEditions": {
+    "1184": {
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "sha256": "99245b8f3f6b637a3670d37305bb1ba52003f05797b6638571562999fd623f9c",
+      "lines": 61657
+    }
+  },
+  "baseline": "80eadf80f4adced698f8548948072c047146b58e",
+  "spoilersHidden": false,
+  "targets": [
+    "bible",
+    "odyssey",
+    "odyssey-timeline",
+    "monte-cristo-genealogy",
+    "monte-cristo-board",
+    "dracula",
+    "dracula-timeline"
+  ],
+  "order": [
+    "news-01",
+    "news-02",
+    "news-03",
+    "news-04",
+    "news-05",
+    "news-06",
+    "news-07",
+    "news-08",
+    "news-09",
+    "news-10"
+  ],
+  "navigation": "Use a fresh load for each stop. Save a return token before crossing to bible.html. Map camera instructions are reader prompts. Restore focus to the stop on return. Progress is optional and inclusive. Require every listed threshold when enabled and hide unreviewed steps with no threshold.",
+  "selfCheck": "import json, copy, hashlib\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\ndef read(p):return json.loads(Path(p).read_text())\ntour=read('research/tours-v2/news.json')\npages={p.parent.name:p for p in Path('data').glob('*/geography.json')}\nbooks={b['code']:b['name'] for b in read('data/bible/canon.json')}\nlines=Path('data/bible/dra.txt').read_text().splitlines()\nassert len(pages)>=228 and len(books)==73 and len(lines)==35811\nassert hashlib.sha256(Path('data/bible/dra.txt').read_bytes()).hexdigest()=='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0'\ndef eligible(needs,progress,on):\n    return not on or bool(needs) and all(progress.get(k,0)>=v for k,v in needs.items())\ndef check(d):\n    ids=[s['id'] for s in d['steps']]\n    assert 8<=len(ids)<=14 and ids==d['order'] and len(set(ids))==len(ids),'sequence'\n    assert d['spoilersHidden'] is False,'default'\n    assert {s['chart'] for s in d['steps']}==set(['bible', 'diagram', 'genealogy', 'map', 'timeline']),'forms'\n    for s in d['steps']:\n        sheet,target,chart=s['sheet'],s['target'],s['chart']\n        assert s['prompt'].strip() and s['camera'].strip() and s['locator'].strip() and s['url'].startswith('https://'),'context'\n        assert s['evidence'] in ('primary','secondary','inferred','disputed'),'classification'\n        req=s['requires']\n        assert all(type(n)==int and n>0 for n in req.values()) and eligible(req,{},False) and not eligible(req,{},True),'gate'\n        if req:\n            assert eligible(req,req,True) and all(not eligible(req,{**req,k:n-1},True) for k,n in req.items()),'boundary'\n        if chart=='bible':\n            assert sheet=='bible' and 1<=s['line']<=len(lines) and lines[s['line']-1].startswith(target+' '),'verse'\n            code,cv=target.split()\n            assert books[code]+' '+cv==s['display'],'verse'\n            route='bible.html#'+code+'/'+cv\n            path='data/bible/dra.txt#L'+str(s['line'])\n        else:\n            assert sheet in pages,'sheet'\n            p=pages[sheet]\n            g=read(p)\n            assert g.get('chart','land') in (('land','stars','elevation') if chart=='map' else (chart,)),'chart'\n            route='#'+sheet\n            path=str(p)\n            if chart=='map':\n                assert not target and s['pointer']=='','map'\n            else:\n                t=chart=='timeline'\n                arr=g['events'] if t else g['dynamic']['presets']\n                match=[i for i,r in enumerate(arr) if r['id']==target]\n                assert len(match)==1 and s['pointer']==('/events/' if t else '/dynamic/presets/')+str(match[0]),'focus'\n                route+=('?event=' if t else '?preset=')+target\n        assert s['route']==route,'route'\n        assert s['source']=='https://github.com/spincyc/mythograph/blob/'+d['baseline']+'/'+path,'source'\ncheck(tour)\nb=next(i for i,s in enumerate(tour['steps']) if s['chart']=='bible')\nj=next(i for i,s in enumerate(tour['steps']) if s['chart'] in ('timeline','diagram','genealogy'))\ntests=[(b,'target','ACT 99:999','verse'),(j,'target','no-such-id','focus'),(j,'sheet','void','sheet'),(0,'route','#missing','route'),(1,'requires',{'book':0},'gate'),(1,'id',tour['steps'][0]['id'],'sequence'),(2,'camera','','context')]\nfor i,key,value,reason in tests:\n    x=copy.deepcopy(tour)\n    x['steps'][i][key]=value\n    try: check(x)\n    except AssertionError as e: assert str(e)==reason,(e,reason)\n    else: raise AssertionError('accepted '+reason)\nprint(tour['id'],len(tour['steps']),'destinations, 7 mutations rejected')\n"
+}

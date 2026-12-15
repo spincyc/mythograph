@@ -1,0 +1,195 @@
+{
+  "id": "archives",
+  "title": "Unreliable Chroniclers & Forged Archives",
+  "summary": "Read a warning about a letter, follow Jonathan’s coerced correspondence and compare two uses of a birth register in Paris.",
+  "confidence": "Primary passages checked in the bundled Douay-Rheims and the linked Gutenberg plain texts. The questions compare fictional claims and a scriptural warning. They leave historical authorship and the authenticity of any surviving manuscript open. Progress counts chapters.",
+  "conclusion": "A hand can identify a writer. A letter can still describe a journey that never happened. When two accounts agree, ask who supplied the details to each speaker before counting witnesses.",
+  "steps": [
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "2TH 2:2",
+      "prompt": "An alarming letter claims to come from the writers. Which two other channels could carry the same alarm? Keep the purported sender separate from the news.",
+      "camera": "Center the three means of transmission in the warning.",
+      "locator": "Douay-Rheims 1899, 2TH 2:2",
+      "url": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L34373",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.2TH": 2
+      },
+      "id": "archives-01",
+      "route": "bible.html#2TH/2:2",
+      "display": "2 Thessalonians 2:2",
+      "line": 34373,
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L34373"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "dracula-timeline",
+      "target": "dr-postdated",
+      "prompt": "Start with the date at the top of Jonathan’s entry. When does he say the request came? Lay out all three June dates beside it. Could his handwriting clear him of writing under pressure?",
+      "camera": "Select the May entry and compare its reading position with the three requested dates.",
+      "locator": "Stoker, Dracula IV, 19 May entry, PG 345 lines 1656–1681",
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+      "evidence": "primary",
+      "requires": {
+        "dracula": 4
+      },
+      "id": "archives-02",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/dracula-timeline/geography.json",
+      "pointer": "/events/4",
+      "route": "#dracula-timeline?event=dr-postdated"
+    },
+    {
+      "chart": "map",
+      "sheet": "dracula",
+      "target": "",
+      "prompt": "Trace the third letter’s claim of arrival at Bistritz. Now return to the castle window. How far can Jonathan actually follow his messages when he throws them through the bars?",
+      "camera": "Hold Castle Dracula and Bistritz together. Keep the supposed departure off the traveled route.",
+      "locator": "Dracula IV, 19 and 28 May, PG 345 lines 1656–1663, 1685–1688, 1704–1716",
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+      "evidence": "primary",
+      "requires": {
+        "dracula": 4
+      },
+      "id": "archives-03",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/dracula/geography.json",
+      "pointer": "",
+      "route": "#dracula"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "dracula-testimony",
+      "target": "dr-shorthand-provenance",
+      "prompt": "The Count destroys a message in unfamiliar signs. Later Van Helsing admits he cannot read shorthand. How does Mina give him access? Keep the burned letter and the surviving diary on separate paths.",
+      "camera": "Focus the shorthand notebook. Compare the handoff of a typed copy with the blocked private letter.",
+      "locator": "Dracula IV and XIV, PG 345 lines 1704–1709, 1721–1739, 7438–7459",
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+      "evidence": "primary",
+      "requires": {
+        "dracula": 14
+      },
+      "id": "archives-04",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/dracula-testimony/geography.json",
+      "pointer": "/dynamic/presets/3",
+      "route": "#dracula-testimony?preset=dr-shorthand-provenance"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "monte-cristo-timeline",
+      "target": "mc-cavalcanti-briefing",
+      "prompt": "The major cannot confidently supply his son’s name. Who can produce both the birth register and the marriage certificate? Watch how quickly the young man fills out the story.",
+      "camera": "Isolate the Cavalcanti introductions inside the grouped Paris event. Read the two interviews in chapter order.",
+      "locator": "Dumas, The Count of Monte Cristo 55–56, PG 1184 lines 30660–30683, 30707–30723, 31000–31021",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "evidence": "primary",
+      "requires": {
+        "monte-cristo": 56
+      },
+      "id": "archives-05",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/monte-cristo-timeline/geography.json",
+      "pointer": "/events/26",
+      "route": "#monte-cristo-timeline?event=mc-cavalcanti-briefing"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "monte-cristo-board",
+      "target": "janina-morcerf-fall",
+      "prompt": "Haydée opens a satchel. Which document could establish her identity? Which addresses the accusation against the French officer? Try removing one at a time.",
+      "camera": "Follow Haydée into the hearing and separate the birth and baptism records from the record of sale.",
+      "locator": "The Count of Monte Cristo 86, The Trial, PG 1184 lines 47730–47743",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "evidence": "primary",
+      "requires": {
+        "monte-cristo": 86
+      },
+      "id": "archives-06",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/monte-cristo-board/geography.json",
+      "pointer": "/dynamic/presets/2",
+      "route": "#monte-cristo-board?preset=janina-morcerf-fall"
+    },
+    {
+      "chart": "genealogy",
+      "sheet": "monte-cristo-genealogy",
+      "target": "benedetto-secret-paternity",
+      "prompt": "Compare Andrea’s polished family story with his answer in court. Keep the name of each claimed father next to the audience that heard it. Which version advertises wealth?",
+      "camera": "Focus Benedetto’s parentage and compare the Cavalcanti persona with the Villefort connection.",
+      "locator": "The Count of Monte Cristo 56 and 110, PG 1184 lines 31004–31016 and 57749–57776",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "evidence": "primary",
+      "requires": {
+        "monte-cristo": 110
+      },
+      "id": "archives-07",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/monte-cristo-genealogy/geography.json",
+      "pointer": "/dynamic/presets/1",
+      "route": "#monte-cristo-genealogy?preset=benedetto-secret-paternity"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "monte-cristo-timeline",
+      "target": "mc-assizes-confession",
+      "prompt": "The president asks how Andrea knows the details of his own burial. Mark where an eyewitness enters the account. What would you need to check the asylum number?",
+      "camera": "Keep the Assizes selected and trace the narrated return to Auteuil without moving the hearing into infancy.",
+      "locator": "The Count of Monte Cristo 110, The Indictment, PG 1184 lines 57765–57794",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "evidence": "primary",
+      "requires": {
+        "monte-cristo": 110
+      },
+      "id": "archives-08",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/monte-cristo-timeline/geography.json",
+      "pointer": "/events/35",
+      "route": "#monte-cristo-timeline?event=mc-assizes-confession"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "2TH 3:17",
+      "prompt": "Return to the warning about letters. The closing greeting offers a sign. After Jonathan’s three letters, what could a reader still doubt even after recognizing the hand?",
+      "camera": "Hold the handwritten salutation and recall the warning at 2TH 2:2.",
+      "locator": "Douay-Rheims 1899, 2TH 3:17",
+      "url": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L34404",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.2TH": 3
+      },
+      "id": "archives-09",
+      "route": "bible.html#2TH/3:17",
+      "display": "2 Thessalonians 3:17",
+      "line": 34404,
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L34404"
+    }
+  ],
+  "plainTextEditions": {
+    "1184": {
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "sha256": "99245b8f3f6b637a3670d37305bb1ba52003f05797b6638571562999fd623f9c",
+      "lines": 61657
+    }
+  },
+  "baseline": "80eadf80f4adced698f8548948072c047146b58e",
+  "spoilersHidden": false,
+  "targets": [
+    "bible",
+    "dracula-timeline",
+    "dracula",
+    "dracula-testimony",
+    "monte-cristo-timeline",
+    "monte-cristo-board",
+    "monte-cristo-genealogy"
+  ],
+  "order": [
+    "archives-01",
+    "archives-02",
+    "archives-03",
+    "archives-04",
+    "archives-05",
+    "archives-06",
+    "archives-07",
+    "archives-08",
+    "archives-09"
+  ],
+  "navigation": "Use a fresh load for each stop. Save a return token before crossing to bible.html. Map camera instructions are reader prompts. Restore focus to the stop on return. Progress is optional and inclusive. Require every listed threshold when enabled and hide unreviewed steps with no threshold.",
+  "selfCheck": "import json, copy, hashlib\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\ndef read(p):return json.loads(Path(p).read_text())\ntour=read('research/tours-v2/archives.json')\npages={p.parent.name:p for p in Path('data').glob('*/geography.json')}\nbooks={b['code']:b['name'] for b in read('data/bible/canon.json')}\nlines=Path('data/bible/dra.txt').read_text().splitlines()\nassert len(pages)>=228 and len(books)==73 and len(lines)==35811\nassert hashlib.sha256(Path('data/bible/dra.txt').read_bytes()).hexdigest()=='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0'\ndef eligible(needs,progress,on):\n    return not on or bool(needs) and all(progress.get(k,0)>=v for k,v in needs.items())\ndef check(d):\n    ids=[s['id'] for s in d['steps']]\n    assert 8<=len(ids)<=14 and ids==d['order'] and len(set(ids))==len(ids),'sequence'\n    assert d['spoilersHidden'] is False,'default'\n    assert {s['chart'] for s in d['steps']}==set(['bible', 'diagram', 'genealogy', 'map', 'timeline']),'forms'\n    for s in d['steps']:\n        sheet,target,chart=s['sheet'],s['target'],s['chart']\n        assert s['prompt'].strip() and s['camera'].strip() and s['locator'].strip() and s['url'].startswith('https://'),'context'\n        assert s['evidence'] in ('primary','secondary','inferred','disputed'),'classification'\n        req=s['requires']\n        assert all(type(n)==int and n>0 for n in req.values()) and eligible(req,{},False) and not eligible(req,{},True),'gate'\n        if req:\n            assert eligible(req,req,True) and all(not eligible(req,{**req,k:n-1},True) for k,n in req.items()),'boundary'\n        if chart=='bible':\n            assert sheet=='bible' and 1<=s['line']<=len(lines) and lines[s['line']-1].startswith(target+' '),'verse'\n            code,cv=target.split()\n            assert books[code]+' '+cv==s['display'],'verse'\n            route='bible.html#'+code+'/'+cv\n            path='data/bible/dra.txt#L'+str(s['line'])\n        else:\n            assert sheet in pages,'sheet'\n            p=pages[sheet]\n            g=read(p)\n            assert g.get('chart','land') in (('land','stars','elevation') if chart=='map' else (chart,)),'chart'\n            route='#'+sheet\n            path=str(p)\n            if chart=='map':\n                assert not target and s['pointer']=='','map'\n            else:\n                t=chart=='timeline'\n                arr=g['events'] if t else g['dynamic']['presets']\n                match=[i for i,r in enumerate(arr) if r['id']==target]\n                assert len(match)==1 and s['pointer']==('/events/' if t else '/dynamic/presets/')+str(match[0]),'focus'\n                route+=('?event=' if t else '?preset=')+target\n        assert s['route']==route,'route'\n        assert s['source']=='https://github.com/spincyc/mythograph/blob/'+d['baseline']+'/'+path,'source'\ncheck(tour)\nb=next(i for i,s in enumerate(tour['steps']) if s['chart']=='bible')\nj=next(i for i,s in enumerate(tour['steps']) if s['chart'] in ('timeline','diagram','genealogy'))\ntests=[(b,'target','ACT 99:999','verse'),(j,'target','no-such-id','focus'),(j,'sheet','void','sheet'),(0,'route','#missing','route'),(1,'requires',{'book':0},'gate'),(1,'id',tour['steps'][0]['id'],'sequence'),(2,'camera','','context')]\nfor i,key,value,reason in tests:\n    x=copy.deepcopy(tour)\n    x['steps'][i][key]=value\n    try: check(x)\n    except AssertionError as e: assert str(e)==reason,(e,reason)\n    else: raise AssertionError('accepted '+reason)\nprint(tour['id'],len(tour['steps']),'destinations, 7 mutations rejected')\n"
+}

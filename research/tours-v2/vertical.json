@@ -1,0 +1,200 @@
+{
+  "id": "vertical",
+  "title": "Vertical Worlds & Cosmogonies",
+  "summary": "Start between two bodies of water. Rise to Olympus, descend through Dante’s circles and turn at the centre of the earth. At each crossing, find the speaker who decides what counts as up.",
+  "confidence": "Checked against the bundled Douay-Rheims and the full Gutenberg texts in Butler and Longfellow, counting lines from the file header. Each cosmology belongs to its speaker. Map distances and comparative links are editorial. The Divine Comedy thresholds count cantos continuously across the three canticles.",
+  "conclusion": "Draw two arrows on the last scene, one for John and one for the city. Compare them with the pilgrim climbing away from Lucifer. Before joining any two of these worlds, ask where the observer stands and what determines the direction of travel.",
+  "steps": [
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "GEN 1:7",
+      "prompt": "Sketch the two bodies of water before you draw any land. Which part of your sketch receives the name Heaven on the second day?",
+      "camera": "Keep the separation in verse 7 between the command above and the naming in verse 8.",
+      "locator": "Douay-Rheims 1899, GEN 1:6–9",
+      "url": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L7",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.GEN": 1
+      },
+      "id": "vertical-01",
+      "route": "bible.html#GEN/1:7",
+      "display": "Genesis 1:7",
+      "line": 7,
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L7"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "iliad-timeline",
+      "target": "il-thetis-petitions-zeus",
+      "prompt": "Trace Thetis from beneath the sea to the highest ridges of Olympus. What private obligation does she carry across that distance?",
+      "camera": "Center the petition on the divine track, with the earlier quarrel visible below or beside it.",
+      "locator": "Butler, The Iliad, PG 2199, Book I, L527–542",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "evidence": "primary",
+      "requires": {
+        "iliad": 1
+      },
+      "id": "vertical-02",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/iliad-timeline/geography.json",
+      "pointer": "/events/8",
+      "route": "#iliad-timeline?event=il-thetis-petitions-zeus"
+    },
+    {
+      "chart": "map",
+      "sheet": "iliad",
+      "target": "",
+      "prompt": "Start on Olympus. Jove gives one comparison of depths and then imagines pulling up the earth and sea on a chain. Which interval below Hades matches the height of heaven above earth?",
+      "camera": "Frame Mount Olympus and the sea west of the ships. Leave Tartarus off the surface map.",
+      "locator": "Butler, The Iliad, PG 2199, Book VIII, L4078–4097",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "evidence": "primary",
+      "requires": {
+        "iliad": 8
+      },
+      "id": "vertical-03",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/iliad/geography.json",
+      "pointer": "",
+      "route": "#iliad"
+    },
+    {
+      "chart": "genealogy",
+      "sheet": "iliad-genealogy",
+      "target": "divine-parentage-web",
+      "prompt": "Find Poseidon and Zeus, called Neptune and Jove in Butler. Neptune names a third brother in his account of the lots. Which two places remain common to all three?",
+      "camera": "Keep both Olympians in the same frame. Supply Hades from the speech, since this chart has no node for him.",
+      "locator": "Butler, The Iliad, PG 2199, Book XV, L8425–8439",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "evidence": "primary",
+      "requires": {
+        "iliad": 15
+      },
+      "id": "vertical-04",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/iliad-genealogy/geography.json",
+      "pointer": "/dynamic/presets/4",
+      "route": "#iliad-genealogy?preset=divine-parentage-web"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "divine-comedy-cosmology",
+      "target": "fraud-two-circles",
+      "prompt": "Follow Virgil’s division of fraud. What extra bond must be broken to put a soul in the smallest circle, at the very point of the universe?",
+      "camera": "Follow the fork from fraud to circles VIII and IX, ending on the innermost disk.",
+      "locator": "Longfellow, Divine Comedy, PG 1004, Inferno XI, L2142–2156, 2190–2208",
+      "url": "https://www.gutenberg.org/cache/epub/1004/pg1004.txt",
+      "evidence": "primary",
+      "requires": {
+        "divine-comedy": 11
+      },
+      "id": "vertical-05",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/divine-comedy-cosmology/geography.json",
+      "pointer": "/dynamic/presets/1",
+      "route": "#divine-comedy-cosmology?preset=fraud-two-circles"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "divine-comedy-timeline",
+      "target": "dc-antipodal-flip",
+      "prompt": "Virgil turns around on Lucifer’s body. Dante sees legs pointing up and thinks he may be heading back. What stayed fixed while evening became morning?",
+      "camera": "Hold the reversal between the ice and the hidden passage, with both time labels in view.",
+      "locator": "Longfellow, Divine Comedy, PG 1004, Inferno XXXIV, L6674–6704, 6718–6748",
+      "url": "https://www.gutenberg.org/cache/epub/1004/pg1004.txt",
+      "evidence": "primary",
+      "requires": {
+        "divine-comedy": 34
+      },
+      "id": "vertical-06",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/divine-comedy-timeline/geography.json",
+      "pointer": "/events/17",
+      "route": "#divine-comedy-timeline?event=dc-antipodal-flip"
+    },
+    {
+      "chart": "map",
+      "sheet": "divine-comedy",
+      "target": "",
+      "prompt": "Follow the stream by ear, then look up through the opening. Which four stars can the pilgrim now see, and which familiar sign of the northern sky has vanished?",
+      "camera": "Begin at Judecca and move to the Antipodean Shore. Pause there before climbing the terraces.",
+      "locator": "Longfellow, Divine Comedy, PG 1004, Inferno XXXIV, L6750–6766 and Purgatorio I, L6795–6817",
+      "url": "https://www.gutenberg.org/cache/epub/1004/pg1004.txt",
+      "evidence": "primary",
+      "requires": {
+        "divine-comedy": 35
+      },
+      "id": "vertical-07",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/divine-comedy/geography.json",
+      "pointer": "",
+      "route": "#divine-comedy"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "divine-comedy-timeline",
+      "target": "dc-mobile",
+      "prompt": "Dante cannot say where in the swiftest heaven he arrives. How can Beatrice still explain the measure of time from here?",
+      "camera": "Locate the transition out of the fixed stars and hold the measure of time event before the Empyrean.",
+      "locator": "Longfellow, Divine Comedy, PG 1004, Paradiso XXVII, L18641–18671",
+      "url": "https://www.gutenberg.org/cache/epub/1004/pg1004.txt",
+      "evidence": "primary",
+      "requires": {
+        "divine-comedy": 94
+      },
+      "id": "vertical-08",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/divine-comedy-timeline/geography.json",
+      "pointer": "/events/41",
+      "route": "#divine-comedy-timeline?event=dc-mobile"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "REV 21:10",
+      "prompt": "What happened to the sea from the first stop? Now follow John up the mountain and Jerusalem down from heaven. Which three dimensions agree when the city is measured?",
+      "camera": "Read verse 10 against the opening vision, then move to the reed and the equal dimensions at verse 16.",
+      "locator": "Douay-Rheims 1899, REV 21:1–2, 10–11, 16",
+      "url": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L35773",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.REV": 21
+      },
+      "id": "vertical-09",
+      "route": "bible.html#REV/21:10",
+      "display": "Apocalypse 21:10",
+      "line": 35773,
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L35773"
+    }
+  ],
+  "plainTextEditions": {
+    "2199": {
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "sha256": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077",
+      "lines": 14948
+    },
+    "1004": {
+      "url": "https://www.gutenberg.org/cache/epub/1004/pg1004.txt",
+      "sha256": "c233a7ef9444890cb7f16071ff54d997307a3c60dcd6506cfd415bae2430eac2",
+      "lines": 20379
+    }
+  },
+  "baseline": "80eadf80f4adced698f8548948072c047146b58e",
+  "spoilersHidden": false,
+  "targets": [
+    "bible",
+    "iliad-timeline",
+    "iliad",
+    "iliad-genealogy",
+    "divine-comedy-cosmology",
+    "divine-comedy-timeline",
+    "divine-comedy"
+  ],
+  "order": [
+    "vertical-01",
+    "vertical-02",
+    "vertical-03",
+    "vertical-04",
+    "vertical-05",
+    "vertical-06",
+    "vertical-07",
+    "vertical-08",
+    "vertical-09"
+  ],
+  "navigation": "Use a fresh load for each stop. Save a return token before crossing to bible.html. Map camera instructions are reader prompts. Restore focus to the stop on return. Progress is optional and inclusive. Require every listed threshold when enabled and hide unreviewed steps with no threshold.",
+  "selfCheck": "import json, copy, hashlib\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\ndef read(p):return json.loads(Path(p).read_text())\ntour=read('research/tours-v2/vertical.json')\npages={p.parent.name:p for p in Path('data').glob('*/geography.json')}\nbooks={b['code']:b['name'] for b in read('data/bible/canon.json')}\nlines=Path('data/bible/dra.txt').read_text().splitlines()\nassert len(pages)>=228 and len(books)==73 and len(lines)==35811\nassert hashlib.sha256(Path('data/bible/dra.txt').read_bytes()).hexdigest()=='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0'\ndef eligible(needs,progress,on):\n    return not on or bool(needs) and all(progress.get(k,0)>=v for k,v in needs.items())\ndef check(d):\n    ids=[s['id'] for s in d['steps']]\n    assert 8<=len(ids)<=14 and ids==d['order'] and len(set(ids))==len(ids),'sequence'\n    assert d['spoilersHidden'] is False,'default'\n    assert {s['chart'] for s in d['steps']}==set(['bible', 'diagram', 'genealogy', 'map', 'timeline']),'forms'\n    for s in d['steps']:\n        sheet,target,chart=s['sheet'],s['target'],s['chart']\n        assert s['prompt'].strip() and s['camera'].strip() and s['locator'].strip() and s['url'].startswith('https://'),'context'\n        assert s['evidence'] in ('primary','secondary','inferred','disputed'),'classification'\n        req=s['requires']\n        assert all(type(n)==int and n>0 for n in req.values()) and eligible(req,{},False) and not eligible(req,{},True),'gate'\n        if req:\n            assert eligible(req,req,True) and all(not eligible(req,{**req,k:n-1},True) for k,n in req.items()),'boundary'\n        if chart=='bible':\n            assert sheet=='bible' and 1<=s['line']<=len(lines) and lines[s['line']-1].startswith(target+' '),'verse'\n            code,cv=target.split()\n            assert books[code]+' '+cv==s['display'],'verse'\n            route='bible.html#'+code+'/'+cv\n            path='data/bible/dra.txt#L'+str(s['line'])\n        else:\n            assert sheet in pages,'sheet'\n            p=pages[sheet]\n            g=read(p)\n            assert g.get('chart','land') in (('land','stars','elevation') if chart=='map' else (chart,)),'chart'\n            route='#'+sheet\n            path=str(p)\n            if chart=='map':\n                assert not target and s['pointer']=='','map'\n            else:\n                t=chart=='timeline'\n                arr=g['events'] if t else g['dynamic']['presets']\n                match=[i for i,r in enumerate(arr) if r['id']==target]\n                assert len(match)==1 and s['pointer']==('/events/' if t else '/dynamic/presets/')+str(match[0]),'focus'\n                route+=('?event=' if t else '?preset=')+target\n        assert s['route']==route,'route'\n        assert s['source']=='https://github.com/spincyc/mythograph/blob/'+d['baseline']+'/'+path,'source'\ncheck(tour)\nb=next(i for i,s in enumerate(tour['steps']) if s['chart']=='bible')\nj=next(i for i,s in enumerate(tour['steps']) if s['chart'] in ('timeline','diagram','genealogy'))\ntests=[(b,'target','ACT 99:999','verse'),(j,'target','no-such-id','focus'),(j,'sheet','void','sheet'),(0,'route','#missing','route'),(1,'requires',{'book':0},'gate'),(1,'id',tour['steps'][0]['id'],'sequence'),(2,'camera','','context')]\nfor i,key,value,reason in tests:\n    x=copy.deepcopy(tour)\n    x['steps'][i][key]=value\n    try: check(x)\n    except AssertionError as e: assert str(e)==reason,(e,reason)\n    else: raise AssertionError('accepted '+reason)\nprint(tour['id'],len(tour['steps']),'destinations, 7 mutations rejected')\n"
+}

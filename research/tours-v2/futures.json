@@ -1,0 +1,215 @@
+{
+  "id": "futures",
+  "title": "Branching Futures & Averted Ruins",
+  "summary": "Leave Ninive with forty days to live. Compare Achilles’ two futures, a miniature Troy and a road in Winden before returning to hear what happened to the city.",
+  "confidence": "Checked directly in the bundled Douay-Rheims and the cited Gutenberg translations. The Dark finale uses the TV Guide recap and atlas records only, without access to video or a script. Progress counts Jonas chapters, epic books and broadcast episodes of Dark.",
+  "conclusion": "A warning can succeed when the event it predicts never happens. Return to the forty days. Would you file the destruction of Ninive under city history, under the speech of Jonas, or under both with different labels?",
+  "steps": [
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "JON 3:4",
+      "prompt": "Stop at the end of the proclamation. If you were keeping the city’s calendar, what would you write forty days ahead, and in whose voice?",
+      "camera": "Hold the entry into Ninive and the forty-day warning together. Pause before the response.",
+      "locator": "Douay-Rheims, Jonas 3:3–4",
+      "url": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L22906",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.JON": 3
+      },
+      "id": "futures-01",
+      "route": "bible.html#JON/3:4",
+      "display": "Jonas 3:4",
+      "line": 22906,
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L22906"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "iliad-ledger",
+      "target": "book-ix-embassy-step",
+      "prompt": "Try pricing the two futures Thetis offers Achilles. Which good on his list can never be bought back, even with every gift in the embassy?",
+      "camera": "Fit the embassy offer and its unaccepted status. Leave Achilles’ account visible.",
+      "locator": "Butler, Iliad IX, PG 2199 L4921–4953",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "evidence": "primary",
+      "requires": {
+        "iliad": 9
+      },
+      "id": "futures-02",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/iliad-ledger/geography.json",
+      "pointer": "/dynamic/presets/4",
+      "route": "#iliad-ledger?preset=book-ix-embassy-step"
+    },
+    {
+      "chart": "genealogy",
+      "sheet": "iliad-genealogy",
+      "target": "tros-branching-cone",
+      "prompt": "Achilles thinks Priam’s sons stand between Aeneas and the throne. Follow both lines back to Tros. How much of this family could outlive Priam’s branch?",
+      "camera": "Split the view at Ilus and Assaracus. Follow Priam to Hector and Anchises to Aeneas.",
+      "locator": "Butler, Iliad XX, PG 2199 L11609–11615 and L11651–11658",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "evidence": "primary",
+      "requires": {
+        "iliad": 20
+      },
+      "id": "futures-03",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/iliad-genealogy/geography.json",
+      "pointer": "/dynamic/presets/2",
+      "route": "#iliad-genealogy?preset=tros-branching-cone"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "iliad-timeline",
+      "target": "il-aeneas-rescue",
+      "prompt": "Neptune says Aeneas is destined to survive. Why does the god still have to intervene? Separate the rescue you can date from the reign he predicts.",
+      "camera": "Hold the rescue event in the battle track and look back toward the pedigree recital.",
+      "locator": "Butler, Iliad XX, PG 2199 L11700–11716 and L11726–11742",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "evidence": "primary",
+      "requires": {
+        "iliad": 20
+      },
+      "id": "futures-04",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/iliad-timeline/geography.json",
+      "pointer": "/events/24",
+      "route": "#iliad-timeline?event=il-aeneas-rescue"
+    },
+    {
+      "chart": "map",
+      "sheet": "aeneid",
+      "target": "",
+      "prompt": "In a different poem, Aeneas embraces the Scaean gate again. How far has the name travelled? What does this smaller Troy allow the survivors to keep?",
+      "camera": "Frame Troy and Buthrotum together, then centre the replica in Epirus. Keep both place labels distinct.",
+      "locator": "Dryden, Aeneid III, PG 228 L2749 and L2817–2828",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "evidence": "primary",
+      "requires": {
+        "aeneid": 3
+      },
+      "id": "futures-05",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/aeneid/geography.json",
+      "pointer": "",
+      "route": "#aeneid"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "aeneid-timeline",
+      "target": "aen-parade-heroes",
+      "prompt": "The rescued man now sees future Rome. Watch the young companion of Marcellus. Which future can Anchises imagine for him but cannot promise?",
+      "camera": "Select the parade in Book VI and keep the prophetic horizon distinct from the date of the visit.",
+      "locator": "Dryden, Aeneid VI, PG 228 L6840–6878",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "evidence": "primary",
+      "requires": {
+        "aeneid": 6
+      },
+      "id": "futures-06",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/aeneid-timeline/geography.json",
+      "pointer": "/events/23",
+      "route": "#aeneid-timeline?event=aen-parade-heroes"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "dark-timeline",
+      "target": "dk-o1971-rescue",
+      "prompt": "Imagine writing two entries for the same bridge on the same night. Which small decision by Marek separates the accident from a reconciliation?",
+      "camera": "Compare the two 1971 outcomes in the Origin World lane. Keep the intervention in view.",
+      "locator": "Dark S3E8, The Paradise, roadside warning and return to Tannhaus, TV Guide finale recap",
+      "url": "https://www.tvguide.com/news/dark-season-3-ending-explained-recap/",
+      "evidence": "secondary",
+      "requires": {
+        "dark": 26
+      },
+      "id": "futures-07",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/dark-timeline/geography.json",
+      "pointer": "/events/16",
+      "route": "#dark-timeline?event=dk-o1971-rescue"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "dark-mandala",
+      "target": "untie-the-knot-origin",
+      "prompt": "Hold on to the names of the two people who gave the warning. Can you still find a world in which their meeting happens once the family gets home safely?",
+      "camera": "Watch the two outer worlds dissolve. End on the remaining Origin World and recall its dinner guests.",
+      "locator": "Dark S3E8, The Paradise, dissolution and final dinner, TV Guide finale recap",
+      "url": "https://www.tvguide.com/news/dark-season-3-ending-explained-recap/",
+      "evidence": "secondary",
+      "requires": {
+        "dark": 26
+      },
+      "id": "futures-08",
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/dark-mandala/geography.json",
+      "pointer": "/dynamic/presets/4",
+      "route": "#dark-mandala?preset=untie-the-knot-origin"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "JON 3:10",
+      "prompt": "Return to the city calendar. What did the people change between the warning and this sentence? Circle the verb that tells you what God saw.",
+      "camera": "Read verses 8–10 together, moving from the king’s uncertainty to the narrator’s report.",
+      "locator": "Douay-Rheims, Jonas 3:5–10",
+      "url": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L22912",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.JON": 3
+      },
+      "id": "futures-09",
+      "route": "bible.html#JON/3:10",
+      "display": "Jonas 3:10",
+      "line": 22912,
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L22912"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "JON 4:11",
+      "prompt": "Jonas grieves for a plant. Count who else enters the last question, including those who could never have read the warning. Whose survival would your calendar record?",
+      "camera": "Pair the lost ivy in verse 10 with the people and beasts in the closing question.",
+      "locator": "Douay-Rheims, Jonas 4:5–11",
+      "url": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L22923",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.JON": 4
+      },
+      "id": "futures-10",
+      "route": "bible.html#JON/4:11",
+      "display": "Jonas 4:11",
+      "line": 22923,
+      "source": "https://github.com/spincyc/mythograph/blob/80eadf80f4adced698f8548948072c047146b58e/data/bible/dra.txt#L22923"
+    }
+  ],
+  "plainTextEditions": {
+    "2199": {
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "sha256": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077",
+      "lines": 14948
+    }
+  },
+  "baseline": "80eadf80f4adced698f8548948072c047146b58e",
+  "spoilersHidden": false,
+  "targets": [
+    "bible",
+    "iliad-ledger",
+    "iliad-genealogy",
+    "iliad-timeline",
+    "aeneid",
+    "aeneid-timeline",
+    "dark-timeline",
+    "dark-mandala"
+  ],
+  "order": [
+    "futures-01",
+    "futures-02",
+    "futures-03",
+    "futures-04",
+    "futures-05",
+    "futures-06",
+    "futures-07",
+    "futures-08",
+    "futures-09",
+    "futures-10"
+  ],
+  "navigation": "Use a fresh load for each stop. Save a return token before crossing to bible.html. Map camera instructions are reader prompts. Restore focus to the stop on return. Progress is optional and inclusive. Require every listed threshold when enabled and hide unreviewed steps with no threshold.",
+  "selfCheck": "import json, copy, hashlib\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\ndef read(p):return json.loads(Path(p).read_text())\ntour=read('research/tours-v2/futures.json')\npages={p.parent.name:p for p in Path('data').glob('*/geography.json')}\nbooks={b['code']:b['name'] for b in read('data/bible/canon.json')}\nlines=Path('data/bible/dra.txt').read_text().splitlines()\nassert len(pages)>=228 and len(books)==73 and len(lines)==35811\nassert hashlib.sha256(Path('data/bible/dra.txt').read_bytes()).hexdigest()=='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0'\ndef eligible(needs,progress,on):\n    return not on or bool(needs) and all(progress.get(k,0)>=v for k,v in needs.items())\ndef check(d):\n    ids=[s['id'] for s in d['steps']]\n    assert 8<=len(ids)<=14 and ids==d['order'] and len(set(ids))==len(ids),'sequence'\n    assert d['spoilersHidden'] is False,'default'\n    assert {s['chart'] for s in d['steps']}==set(['bible', 'diagram', 'genealogy', 'map', 'timeline']),'forms'\n    for s in d['steps']:\n        sheet,target,chart=s['sheet'],s['target'],s['chart']\n        assert s['prompt'].strip() and s['camera'].strip() and s['locator'].strip() and s['url'].startswith('https://'),'context'\n        assert s['evidence'] in ('primary','secondary','inferred','disputed'),'classification'\n        req=s['requires']\n        assert all(type(n)==int and n>0 for n in req.values()) and eligible(req,{},False) and not eligible(req,{},True),'gate'\n        if req:\n            assert eligible(req,req,True) and all(not eligible(req,{**req,k:n-1},True) for k,n in req.items()),'boundary'\n        if chart=='bible':\n            assert sheet=='bible' and 1<=s['line']<=len(lines) and lines[s['line']-1].startswith(target+' '),'verse'\n            code,cv=target.split()\n            assert books[code]+' '+cv==s['display'],'verse'\n            route='bible.html#'+code+'/'+cv\n            path='data/bible/dra.txt#L'+str(s['line'])\n        else:\n            assert sheet in pages,'sheet'\n            p=pages[sheet]\n            g=read(p)\n            assert g.get('chart','land') in (('land','stars','elevation') if chart=='map' else (chart,)),'chart'\n            route='#'+sheet\n            path=str(p)\n            if chart=='map':\n                assert not target and s['pointer']=='','map'\n            else:\n                t=chart=='timeline'\n                arr=g['events'] if t else g['dynamic']['presets']\n                match=[i for i,r in enumerate(arr) if r['id']==target]\n                assert len(match)==1 and s['pointer']==('/events/' if t else '/dynamic/presets/')+str(match[0]),'focus'\n                route+=('?event=' if t else '?preset=')+target\n        assert s['route']==route,'route'\n        assert s['source']=='https://github.com/spincyc/mythograph/blob/'+d['baseline']+'/'+path,'source'\ncheck(tour)\nb=next(i for i,s in enumerate(tour['steps']) if s['chart']=='bible')\nj=next(i for i,s in enumerate(tour['steps']) if s['chart'] in ('timeline','diagram','genealogy'))\ntests=[(b,'target','ACT 99:999','verse'),(j,'target','no-such-id','focus'),(j,'sheet','void','sheet'),(0,'route','#missing','route'),(1,'requires',{'book':0},'gate'),(1,'id',tour['steps'][0]['id'],'sequence'),(2,'camera','','context')]\nfor i,key,value,reason in tests:\n    x=copy.deepcopy(tour)\n    x['steps'][i][key]=value\n    try: check(x)\n    except AssertionError as e: assert str(e)==reason,(e,reason)\n    else: raise AssertionError('accepted '+reason)\nprint(tour['id'],len(tour['steps']),'destinations, 7 mutations rejected')\n"
+}

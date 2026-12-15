@@ -5171,6 +5171,87 @@
       ],
       "confidence": "Passages checked in the public-domain Gutenberg text files and the bundled 1899 Douay-Rheims. Line numbers count from the file header. The comparisons and framing are editorial. No common exchange rate is assumed.",
       "summary": "Begin beside Achilles’ tent, where Briseis has no say in her departure. Follow a gift between families, a division of spoils and a reward that changes hands only in speech. End with a receipted bill and a parable of forgiveness."
+    },
+    {
+      "path": "research/tours-v2/news.json",
+      "brief": "research/tours-v2/news.md",
+      "track": "tours-v2",
+      "wave": 23,
+      "status": "review-ready",
+      "baseline": "80eadf80f4adced698f8548948072c047146b58e",
+      "title": "When News Travels Slower Than Ships",
+      "targets": [
+        "bible",
+        "odyssey",
+        "odyssey-timeline",
+        "monte-cristo-genealogy",
+        "monte-cristo-board",
+        "dracula",
+        "dracula-timeline"
+      ],
+      "confidence": "Direct checks against the bundled Douay-Rheims and Gutenberg plain text from line one, editions 1727 (Butler, 2 November 2026), 1184 (25 October 2026) and 345 (24 September 2025). Progress uses book or chapter numbers. Map framing is editorial. The live Galatz receipt date conflicts with Seward’s diary.",
+      "summary": "Race a ship against its own news. Follow two runners, two messengers on Ithaca, an intercepted letter and a market correction before testing a rail timetable against a ship that changes ports."
+    },
+    {
+      "path": "research/tours-v2/archives.json",
+      "brief": "research/tours-v2/archives.md",
+      "track": "tours-v2",
+      "wave": 23,
+      "status": "review-ready",
+      "baseline": "80eadf80f4adced698f8548948072c047146b58e",
+      "title": "Unreliable Chroniclers & Forged Archives",
+      "targets": [
+        "bible",
+        "dracula-timeline",
+        "dracula",
+        "dracula-testimony",
+        "monte-cristo-timeline",
+        "monte-cristo-board",
+        "monte-cristo-genealogy"
+      ],
+      "confidence": "Primary passages checked in the bundled Douay-Rheims and the linked Gutenberg plain texts. The questions compare fictional claims and a scriptural warning. They leave historical authorship and the authenticity of any surviving manuscript open. Progress counts chapters.",
+      "summary": "Read a warning about a letter, follow Jonathan’s coerced correspondence and compare two uses of a birth register in Paris."
+    },
+    {
+      "path": "research/tours-v2/futures.json",
+      "brief": "research/tours-v2/futures.md",
+      "track": "tours-v2",
+      "wave": 23,
+      "status": "review-ready",
+      "baseline": "80eadf80f4adced698f8548948072c047146b58e",
+      "title": "Branching Futures & Averted Ruins",
+      "targets": [
+        "bible",
+        "iliad-ledger",
+        "iliad-genealogy",
+        "iliad-timeline",
+        "aeneid",
+        "aeneid-timeline",
+        "dark-timeline",
+        "dark-mandala"
+      ],
+      "confidence": "Checked directly in the bundled Douay-Rheims and the cited Gutenberg translations. The Dark finale uses the TV Guide recap and atlas records only, without access to video or a script. Progress counts Jonas chapters, epic books and broadcast episodes of Dark.",
+      "summary": "Leave Ninive with forty days to live. Compare Achilles’ two futures, a miniature Troy and a road in Winden before returning to hear what happened to the city."
+    },
+    {
+      "path": "research/tours-v2/vertical.json",
+      "brief": "research/tours-v2/vertical.md",
+      "track": "tours-v2",
+      "wave": 23,
+      "status": "review-ready",
+      "baseline": "80eadf80f4adced698f8548948072c047146b58e",
+      "title": "Vertical Worlds & Cosmogonies",
+      "targets": [
+        "bible",
+        "iliad-timeline",
+        "iliad",
+        "iliad-genealogy",
+        "divine-comedy-cosmology",
+        "divine-comedy-timeline",
+        "divine-comedy"
+      ],
+      "confidence": "Checked against the bundled Douay-Rheims and the full Gutenberg texts in Butler and Longfellow, counting lines from the file header. Each cosmology belongs to its speaker. Map distances and comparative links are editorial. The Divine Comedy thresholds count cantos continuously across the three canticles.",
+      "summary": "Start between two bodies of water. Rise to Olympus, descend through Dante’s circles and turn at the centre of the earth. At each crossing, find the speaker who decides what counts as up."
     }
   ],
   "batches": [
@@ -5772,6 +5853,18 @@
         "research/tours-v2/days.json",
         "research/tours-v2/loops.json",
         "research/tours-v2/honour.json"
+      ]
+    },
+    {
+      "wave": 23,
+      "baseline": "80eadf80f4adced698f8548948072c047146b58e",
+      "title": "Follow news, forged papers, alternative futures and vertical worlds",
+      "findings": "Race messengers against their reports and test a pedigree against written testimony. Follow Ninive beyond a threatened deadline and compare Dante’s reversal of direction with other ways of describing the heavens. Chromium opened all 38 destinations in this batch, including 11 Douay-Rheims verses.",
+      "paths": [
+        "research/tours-v2/news.json",
+        "research/tours-v2/archives.json",
+        "research/tours-v2/futures.json",
+        "research/tours-v2/vertical.json"
       ]
     }
   ]

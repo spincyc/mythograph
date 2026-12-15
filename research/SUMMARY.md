@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 226 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 230 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -29,6 +29,12 @@ Compare all 42 Numbers 33 stations, thirteen territorial shares, six refuge citi
 Four guided readings connect 30 atlas stops with ten Douay-Rheims verses. All 40 destinations opened in a local Chromium build. The day tour distinguishes an office from a clock time. The other tours ask who controls an entrance, a family claim or a transfer of property.
 
 [enclosure](tours-v2/enclosure.md) · [days](tours-v2/days.md) · [loops](tours-v2/loops.md) · [honour](tours-v2/honour.md) · [Baseline 542e917](https://github.com/spincyc/mythograph/tree/542e91773fdba05ab39e1af51f006202962aa65e)
+
+### Wave 23 · Follow news, forged papers, alternative futures and vertical worlds
+
+Race messengers against their reports and test a pedigree against written testimony. Follow Ninive beyond a threatened deadline and compare Dante’s reversal of direction with other ways of describing the heavens. Chromium opened all 38 destinations in this batch, including 11 Douay-Rheims verses.
+
+[news](tours-v2/news.md) · [archives](tours-v2/archives.md) · [futures](tours-v2/futures.md) · [vertical](tours-v2/vertical.md) · [Baseline 80eadf8](https://github.com/spincyc/mythograph/tree/80eadf80f4adced698f8548948072c047146b58e)
 
 ## Waves 15–21
 
