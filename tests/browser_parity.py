@@ -275,13 +275,13 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         print("Multi-sheet chart filter check:", {"elevCount": len(chart_filter["elev"]), "surveyCount": len(chart_filter["survey"]), "genCount": len(chart_filter["gen"]), "tlCount": len(chart_filter["tl"])})
         assert "The Solar Cycle" in chart_filter["elev"] and "The Rifters Trilogy" in chart_filter["elev"], chart_filter["elev"]
         assert "Foundation" in chart_filter["survey"] and "Mrs Dalloway" in chart_filter["survey"], chart_filter["survey"]
-        assert "Dark" in chart_filter["gen"] and "The Solar Cycle" in chart_filter["gen"] and "Piranesi" not in chart_filter["gen"], chart_filter["gen"]
-        assert len(chart_filter["gen"]) == 18, f"Expected 18 curated v2 genealogies, got {len(chart_filter['gen'])}"
-        assert "Earthsea" not in chart_filter["gen"] and "Ulysses" not in chart_filter["gen"], chart_filter["gen"]
-        assert "Dark" in chart_filter["tl"] and "Piranesi" in chart_filter["tl"] and len(chart_filter["tl"]) == 53, len(chart_filter["tl"])
+        assert "Dark" in chart_filter["gen"] and "The Solar Cycle" in chart_filter["gen"] and "Earthsea" in chart_filter["gen"] and "Piranesi" not in chart_filter["gen"], chart_filter["gen"]
+        assert len(chart_filter["gen"]) == 26, f"Expected 26 curated genealogies, got {len(chart_filter['gen'])}"
+        assert "Ulysses" not in chart_filter["gen"], chart_filter["gen"]
+        assert "Dark" in chart_filter["tl"] and "Piranesi" in chart_filter["tl"] and len(chart_filter["tl"]) == 58, len(chart_filter["tl"])
 
         assert chart_filter["selected"][0] == "timeline" and "earthsea-timeline" in chart_filter["selected"][1], chart_filter["selected"]
-        assert chart_filter["selected"][2] == "6 books · 2 sheets", chart_filter["selected"]
+        assert chart_filter["selected"][2] == "6 books · 4 sheets", chart_filter["selected"]
 
         # Test global search (v3 compact search.json, async hydration + O(N) bucketing)
         eval_js(cdp, sid, "document.getElementById('searchAll').click()")

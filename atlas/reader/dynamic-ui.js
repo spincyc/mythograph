@@ -2186,45 +2186,67 @@
     renderNavBackPill();
   }
 
-  async function navigateCrossSheet(targetWorld, applyTargetFn = null, opts = {}) {
-    if (!targetWorld) return false;
+  function navigateCrossSheet(targetWorld, applyTargetFn = null, opts = {}) {
+    if (!targetWorld) return Promise.resolve(false);
     const snap = opts.skipSnapshot ? null : captureNavSnapshot();
     const myToken = ++MR.navToken;
-    try {
-      await MR.ensureWorldLoaded(targetWorld);
-    } catch (err) {
-      if (myToken === MR.navToken) {
-        console.error(err);
-        MR.showToast(
-          "Could not load " + (targetWorld.name || targetWorld.id) + ". Retaining current view.",
-          4200,
-        );
+    const finish = (inShelf) => {
+      if (snap && snap.worldId !== targetWorld.id) {
+        pushNavReturn(snap);
       }
-      return false;
-    }
-    if (myToken !== MR.navToken) return false;
+      if ($("callout")) $("callout").hidden = true;
+      MR.selectedDiagHit = null;
+      if (opts.previousName) MR.previousName = opts.previousName;
+      if (inShelf) {
+        MR.selectMap(targetWorld, opts.series ?? null, opts.bookTitles ?? null);
+      }
+      if (typeof applyTargetFn === "function") {
+        applyTargetFn(targetWorld);
+      }
+      renderNavBackPill();
+      return true;
+    };
 
-    if (snap && snap.worldId !== targetWorld.id) {
-      pushNavReturn(snap);
+    const inShelf = Boolean(MR.shelfItems?.some((w) => w.id === targetWorld.id));
+    if (inShelf && (targetWorld._loaded || !targetWorld._url)) {
+      MR.hydrateWorld?.(targetWorld);
+      return Promise.resolve(finish(true));
     }
-    if ($("callout")) $("callout").hidden = true;
-    MR.selectedDiagHit = null;
 
-    if (opts.previousName) MR.previousName = opts.previousName;
-    if (MR.shelfItems?.some((w) => w.id === targetWorld.id)) {
-      MR.selectMap(targetWorld, opts.series ?? null, opts.bookTitles ?? null);
-    } else {
+    return (async () => {
+      try {
+        await MR.ensureWorldLoaded(targetWorld);
+      } catch (err) {
+        if (myToken === MR.navToken) {
+          console.error(err);
+          MR.showToast(
+            "Could not load " + (targetWorld.name || targetWorld.id) + ". Retaining current view.",
+            4200,
+          );
+        }
+        return false;
+      }
+      if (myToken !== MR.navToken) return false;
+
+      if (MR.shelfItems?.some((w) => w.id === targetWorld.id)) {
+        return finish(true);
+      }
+      if (snap && snap.worldId !== targetWorld.id) {
+        pushNavReturn(snap);
+      }
+      if ($("callout")) $("callout").hidden = true;
+      MR.selectedDiagHit = null;
+      if (opts.previousName) MR.previousName = opts.previousName;
       const opened = await MR.openShelf(targetWorld, opts.series ?? null, { preserveReturnStack: true });
       if (!opened) return false;
       if (opts.previousName) MR.previousName = opts.previousName;
       if (opts.bookTitles) MR.selectMap(targetWorld, opts.series ?? null, opts.bookTitles);
-    }
-
-    if (typeof applyTargetFn === "function") {
-      applyTargetFn(targetWorld);
-    }
-    renderNavBackPill();
-    return true;
+      if (typeof applyTargetFn === "function") {
+        applyTargetFn(targetWorld);
+      }
+      renderNavBackPill();
+      return true;
+    })();
   }
 
   async function navigateBack() {
