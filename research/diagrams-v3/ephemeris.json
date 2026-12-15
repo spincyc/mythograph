@@ -1,0 +1,2006 @@
+{
+  "title": "Ephemeris · Which sky does the witness see?",
+  "grammar": "ephemeris",
+  "number": 20,
+  "targets": [
+    "divine-comedy-timeline",
+    "middle-earth-timeline",
+    "outer-wilds"
+  ],
+  "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+  "summary": "A shared dial distinguishes textual observations from projected angles. Opposite horizons, disputed moonlight and unmeasured orbital bearings require different rules for synchronization.",
+  "confidence": "Dante checked in Longfellow. Tolkien mediated by calendar and lunar studies. Game dialogue via transcription, periods from player measurements. Geometry and interactions are proposals.",
+  "citations": [
+    {
+      "type": "primary",
+      "label": "Dante, Divine Comedy, H. W. Longfellow, Project Gutenberg 1004 (2024-10-29), canticle, canto and verse",
+      "url": "https://www.gutenberg.org/cache/epub/1004/pg1004.txt"
+    },
+    {
+      "type": "secondary",
+      "label": "Moon Phases in The Lord of the Rings · S.R. 1419 entries, quotations and interpretation",
+      "url": "https://shire-reckoning.com/moon.html"
+    },
+    {
+      "type": "secondary",
+      "label": "Paul Sarando, Shire Reckoning · Appendix D, Shire and Gondor month tables, New Reckoning",
+      "url": "https://psarando.github.io/shire-reckoning/"
+    },
+    {
+      "type": "secondary",
+      "label": "The Shire Reckoning Project · Moria gate, January 13, Tale of Years and illumination conflict",
+      "url": "https://shirereckoningproject.wordpress.com/2021/01/03/3019-01-13-magic-moonlight-on-the-west-gate-of-moria/"
+    },
+    {
+      "type": "secondary",
+      "label": "Paul Sarando, Simulation · Great Years, shared March 25",
+      "url": "https://psarando.github.io/shire-reckoning/Middle-earth-simulation.html"
+    },
+    {
+      "type": "primary",
+      "label": "Outer Wilds · Hushbugger English transcription, numeric keys in lang_en.json",
+      "url": "https://hushbugger.github.io/outerwilds/text/lang_en.json"
+    },
+    {
+      "type": "secondary",
+      "label": "Evan_3104, community map timestamp means · Hourglass Twins and Timber Hearth",
+      "url": "https://www.reddit.com/r/outerwilds/comments/1s2qqng/outer_wilds_planets_verify_kepler_3rd_law/"
+    },
+    {
+      "type": "secondary",
+      "label": "W3C, WCAG 2.2 · contrast minimum",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+    },
+    {
+      "type": "secondary",
+      "label": "W3C, WCAG 2.2 · non-text contrast",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+    }
+  ],
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "work": {
+        "type": "string",
+        "minLength": 1
+      },
+      "unit": {
+        "enum": [
+          "scene",
+          "day",
+          "second",
+          "hour"
+        ]
+      },
+      "end": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "zero": {
+        "type": "string",
+        "minLength": 1
+      },
+      "access": {
+        "type": "string",
+        "minLength": 1
+      },
+      "scope": {
+        "type": "string",
+        "minLength": 1
+      },
+      "ringOrder": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "horizon"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "offset": {
+                  "type": "number",
+                  "minimum": 0,
+                  "exclusiveMaximum": 360
+                },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "evidence": {
+                      "enum": [
+                        "primary",
+                        "secondary",
+                        "inferred",
+                        "disputed"
+                      ]
+                    },
+                    "refs": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "evidence",
+                    "refs",
+                    "locator"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "kind",
+                "id",
+                "label",
+                "offset",
+                "source"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "moon"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "zodiac"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "calendar"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "era": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "months": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9-]*$"
+                      },
+                      "days": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "days"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "kind",
+                "id",
+                "label",
+                "era",
+                "months"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "tide"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "medium": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "id",
+                "label",
+                "medium"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "orbit"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "period": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "origin": {
+                  "oneOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "exclusiveMaximum": 360
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "evidence": {
+                      "enum": [
+                        "primary",
+                        "secondary",
+                        "inferred",
+                        "disputed"
+                      ]
+                    },
+                    "refs": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "evidence",
+                    "refs",
+                    "locator"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "kind",
+                "id",
+                "label",
+                "period",
+                "origin",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "minItems": 2
+      },
+      "observations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "at": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "liveEvent": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "ring": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "value": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "angle"
+                          },
+                          "degrees": {
+                            "type": "number",
+                            "minimum": 0,
+                            "exclusiveMaximum": 360
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "degrees"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "date"
+                          },
+                          "month": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9-]*$"
+                          },
+                          "day": {
+                            "type": "integer",
+                            "minimum": 1
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "month",
+                          "day"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "phase"
+                          },
+                          "phase": {
+                            "enum": [
+                              "new",
+                              "waxing-crescent",
+                              "waxing",
+                              "full",
+                              "waning",
+                              "waning-crescent",
+                              "near-full"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "phase"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "sign"
+                          },
+                          "sign": {
+                            "enum": [
+                              "Aries",
+                              "Taurus",
+                              "Gemini",
+                              "Cancer",
+                              "Leo",
+                              "Virgo",
+                              "Libra",
+                              "Scorpio",
+                              "Sagittarius",
+                              "Capricorn",
+                              "Aquarius",
+                              "Pisces"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "sign"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "flow"
+                          },
+                          "state": {
+                            "enum": [
+                              "rising",
+                              "falling",
+                              "slack",
+                              "high",
+                              "low",
+                              "reversal-reported"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "state"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "bearing"
+                          },
+                          "degrees": {
+                            "type": "number",
+                            "minimum": 0,
+                            "exclusiveMaximum": 360
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "degrees"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": "object",
+                    "properties": {
+                      "evidence": {
+                        "enum": [
+                          "primary",
+                          "secondary",
+                          "inferred",
+                          "disputed"
+                        ]
+                      },
+                      "refs": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true
+                      },
+                      "locator": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "evidence",
+                      "refs",
+                      "locator"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "ring",
+                  "value",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "at",
+            "title",
+            "liveEvent",
+            "reads",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "relations": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "alternatives"
+                },
+                "members": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "minItems": 2,
+                  "uniqueItems": true
+                },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "evidence": {
+                      "enum": [
+                        "primary",
+                        "secondary",
+                        "inferred",
+                        "disputed"
+                      ]
+                    },
+                    "refs": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "evidence",
+                    "refs",
+                    "locator"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "kind",
+                "members",
+                "source"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "syzygy"
+                },
+                "first": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "second": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "center": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "evidence": {
+                      "enum": [
+                        "primary",
+                        "secondary",
+                        "inferred",
+                        "disputed"
+                      ]
+                    },
+                    "refs": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "evidence",
+                    "refs",
+                    "locator"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "kind",
+                "first",
+                "second",
+                "center",
+                "source"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "window"
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "halfWidth": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 180
+                },
+                "clock": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "evidence": {
+                      "enum": [
+                        "primary",
+                        "secondary",
+                        "inferred",
+                        "disputed"
+                      ]
+                    },
+                    "refs": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "evidence",
+                    "refs",
+                    "locator"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "kind",
+                "target",
+                "halfWidth",
+                "clock",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "minItems": 0
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "primary",
+                "secondary"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            }
+          },
+          "required": [
+            "type",
+            "label",
+            "url"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "id",
+      "work",
+      "unit",
+      "end",
+      "zero",
+      "access",
+      "scope",
+      "ringOrder",
+      "observations",
+      "relations",
+      "citations"
+    ],
+    "additionalProperties": false
+  },
+  "datasets": [
+    {
+      "id": "dante-sky",
+      "work": "Divine Comedy",
+      "unit": "scene",
+      "end": 5,
+      "zero": "First selected lunar recollection in reading order. Scene spacing has no duration.",
+      "scope": "divine-comedy-timeline",
+      "access": "Longfellow full text inspected. Hours are equal-quarter editorial translations of relations. The western quarter at dawn is supplied by symmetry. Do not fix a civil date.",
+      "citations": [
+        {
+          "type": "primary",
+          "label": "Dante, Divine Comedy, H. W. Longfellow, Project Gutenberg 1004 (2024-10-29), canticle, canto and verse",
+          "url": "https://www.gutenberg.org/cache/epub/1004/pg1004.txt"
+        }
+      ],
+      "ringOrder": [
+        {
+          "id": "mount",
+          "label": "Mountain",
+          "kind": "horizon",
+          "offset": 0,
+          "source": {
+            "evidence": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Purgatorio II.1–9, IV.67–75, XXVII.1–6"
+          }
+        },
+        {
+          "id": "jerusalem",
+          "label": "Jerusalem",
+          "kind": "horizon",
+          "offset": 180,
+          "source": {
+            "evidence": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Purgatorio II.1–9, IV.67–75, XXVII.1–6"
+          }
+        },
+        {
+          "id": "ganges",
+          "label": "Ganges",
+          "kind": "horizon",
+          "offset": 270,
+          "source": {
+            "evidence": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Purgatorio II.1–9, IV.67–75, XXVII.1–6"
+          }
+        },
+        {
+          "id": "ebro",
+          "label": "Ebro",
+          "kind": "horizon",
+          "offset": 90,
+          "source": {
+            "evidence": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Purgatorio II.1–9, IV.67–75, XXVII.1–6"
+          }
+        },
+        {
+          "id": "moon",
+          "label": "Reported lunar appearance",
+          "kind": "moon"
+        },
+        {
+          "id": "zodiac",
+          "label": "Sign named in the passage",
+          "kind": "zodiac"
+        }
+      ],
+      "relations": [],
+      "observations": [
+        {
+          "id": "round",
+          "at": 0,
+          "title": "Virgil recalls the forest",
+          "liveEvent": null,
+          "reads": [
+            {
+              "ring": "moon",
+              "value": {
+                "kind": "phase",
+                "phase": "near-full"
+              },
+              "source": {
+                "evidence": "primary",
+                "refs": [
+                  0
+                ],
+                "locator": "Inferno XX.124–129 · round the previous night"
+              }
+            }
+          ],
+          "note": "The lunar appearance belongs to the previous night. No exact opposition is asserted."
+        },
+        {
+          "id": "fishes",
+          "at": 1,
+          "title": "Before sunrise",
+          "liveEvent": "dc-purg-dawn",
+          "reads": [
+            {
+              "ring": "zodiac",
+              "value": {
+                "kind": "sign",
+                "sign": "Pisces"
+              },
+              "source": {
+                "evidence": "primary",
+                "refs": [
+                  0
+                ],
+                "locator": "Purgatorio I.19–21"
+              }
+            }
+          ],
+          "note": "The eastern planet veils Pisces. Venus is the inferred identification. No solar longitude follows."
+        },
+        {
+          "id": "dawn",
+          "at": 2,
+          "title": "Dawn on the mountain",
+          "liveEvent": "dc-purg-dawn",
+          "reads": [
+            {
+              "ring": "mount",
+              "value": {
+                "kind": "angle",
+                "degrees": 90
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ],
+                "locator": "Purgatorio II.1–9, calibrated against XXVII.1–6"
+              }
+            },
+            {
+              "ring": "jerusalem",
+              "value": {
+                "kind": "angle",
+                "degrees": 270
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ],
+                "locator": "Purgatorio II.1–9, calibrated against XXVII.1–6"
+              }
+            },
+            {
+              "ring": "ganges",
+              "value": {
+                "kind": "angle",
+                "degrees": 0
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ],
+                "locator": "Purgatorio II.1–9, calibrated against XXVII.1–6"
+              }
+            },
+            {
+              "ring": "ebro",
+              "value": {
+                "kind": "angle",
+                "degrees": 180
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ],
+                "locator": "Purgatorio II.1–9, calibrated against XXVII.1–6"
+              }
+            },
+            {
+              "ring": "zodiac",
+              "value": {
+                "kind": "sign",
+                "sign": "Libra"
+              },
+              "source": {
+                "evidence": "primary",
+                "refs": [
+                  0
+                ],
+                "locator": "Purgatorio II.4–6"
+              }
+            }
+          ],
+          "note": "Night rises at the Ganges with the Scales. The western quarter is noon on this dial."
+        },
+        {
+          "id": "meridian",
+          "at": 3,
+          "title": "Sun on the meridian",
+          "liveEvent": "dc-ante-purgatory",
+          "reads": [
+            {
+              "ring": "mount",
+              "value": {
+                "kind": "angle",
+                "degrees": 180
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ],
+                "locator": "Purgatorio IV.67–75, 136–139"
+              }
+            },
+            {
+              "ring": "jerusalem",
+              "value": {
+                "kind": "angle",
+                "degrees": 0
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ],
+                "locator": "Purgatorio IV.67–75, 136–139"
+              }
+            },
+            {
+              "ring": "ganges",
+              "value": {
+                "kind": "angle",
+                "degrees": 90
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ],
+                "locator": "Purgatorio IV.67–75, 136–139"
+              }
+            },
+            {
+              "ring": "ebro",
+              "value": {
+                "kind": "angle",
+                "degrees": 270
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ],
+                "locator": "Purgatorio IV.67–75, 136–139"
+              }
+            }
+          ],
+          "note": "Night reaches Morocco. Keep the Ebro as a separate western proxy, with no geographic identity implied."
+        },
+        {
+          "id": "decline",
+          "at": 4,
+          "title": "Waning disk sets",
+          "liveEvent": "dc-pride",
+          "reads": [
+            {
+              "ring": "moon",
+              "value": {
+                "kind": "phase",
+                "phase": "waning"
+              },
+              "source": {
+                "evidence": "primary",
+                "refs": [
+                  0
+                ],
+                "locator": "Purgatorio X.10–16"
+              }
+            }
+          ],
+          "note": "The moon sets during ascent through the narrow passage. No numerical illumination or solar hour follows."
+        },
+        {
+          "id": "fire",
+          "at": 5,
+          "title": "Evening at the fire",
+          "liveEvent": "dc-wall-of-fire",
+          "reads": [
+            {
+              "ring": "mount",
+              "value": {
+                "kind": "angle",
+                "degrees": 270
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ],
+                "locator": "Purgatorio XXVII.1–6"
+              }
+            },
+            {
+              "ring": "jerusalem",
+              "value": {
+                "kind": "angle",
+                "degrees": 90
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ],
+                "locator": "Purgatorio XXVII.1–6"
+              }
+            },
+            {
+              "ring": "ganges",
+              "value": {
+                "kind": "angle",
+                "degrees": 180
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ],
+                "locator": "Purgatorio XXVII.1–6"
+              }
+            },
+            {
+              "ring": "ebro",
+              "value": {
+                "kind": "angle",
+                "degrees": 0
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ],
+                "locator": "Purgatorio XXVII.1–6"
+              }
+            },
+            {
+              "ring": "zodiac",
+              "value": {
+                "kind": "sign",
+                "sign": "Libra"
+              },
+              "source": {
+                "evidence": "primary",
+                "refs": [
+                  0
+                ],
+                "locator": "Purgatorio XXVII.1–6"
+              }
+            }
+          ],
+          "note": "At Jerusalem first light, Ganges noon and Ebro beneath Libra. This is a later scene, not a measured twelve-hour climb."
+        }
+      ]
+    },
+    {
+      "id": "fellowship-moon",
+      "work": "The Lord of the Rings",
+      "unit": "day",
+      "end": 84,
+      "zero": "Afteryule 1, SR 1419 = Narvinyë 1, TA 3019. Count whole days from zero. No Gregorian mapping.",
+      "scope": "middle-earth-timeline",
+      "access": "Full copyrighted volumes unavailable. Dated phase reports and chapter pointers mediated by the cited commentaries. No almanac, lunar period or definitive correction adopted. Calendar labels cover the shared prefix only.",
+      "ringOrder": [
+        {
+          "id": "shire",
+          "label": "Shire",
+          "kind": "calendar",
+          "era": "SR 1419",
+          "months": [
+            {
+              "id": "afteryule",
+              "days": 30
+            },
+            {
+              "id": "solmath",
+              "days": 30
+            },
+            {
+              "id": "rethe",
+              "days": 30
+            }
+          ]
+        },
+        {
+          "id": "stewards",
+          "label": "Gondor · Stewards",
+          "kind": "calendar",
+          "era": "TA 3019",
+          "months": [
+            {
+              "id": "narvinye",
+              "days": 30
+            },
+            {
+              "id": "nenime",
+              "days": 30
+            },
+            {
+              "id": "sulime",
+              "days": 30
+            }
+          ]
+        },
+        {
+          "id": "moon",
+          "label": "Reported lunar appearance",
+          "kind": "moon"
+        }
+      ],
+      "relations": [
+        {
+          "kind": "alternatives",
+          "members": [
+            "gate-annal",
+            "gate-model"
+          ],
+          "source": {
+            "evidence": "disputed",
+            "refs": [
+              0,
+              2
+            ],
+            "locator": "West-gate of Moria · January 13 and 14"
+          }
+        }
+      ],
+      "citations": [
+        {
+          "type": "secondary",
+          "label": "Moon Phases in The Lord of the Rings · S.R. 1419 entries, quotations and interpretation",
+          "url": "https://shire-reckoning.com/moon.html"
+        },
+        {
+          "type": "secondary",
+          "label": "Paul Sarando, Shire Reckoning · Appendix D, Shire and Gondor month tables, New Reckoning",
+          "url": "https://psarando.github.io/shire-reckoning/"
+        },
+        {
+          "type": "secondary",
+          "label": "The Shire Reckoning Project · Moria gate, January 13, Tale of Years and illumination conflict",
+          "url": "https://shirereckoningproject.wordpress.com/2021/01/03/3019-01-13-magic-moonlight-on-the-west-gate-of-moria/"
+        },
+        {
+          "type": "secondary",
+          "label": "Paul Sarando, Simulation · Great Years, shared March 25",
+          "url": "https://psarando.github.io/shire-reckoning/Middle-earth-simulation.html"
+        }
+      ],
+      "observations": [
+        {
+          "id": "hollin",
+          "at": 7,
+          "title": "Approach to Redhorn",
+          "liveEvent": null,
+          "reads": [
+            {
+              "ring": "shire",
+              "value": {
+                "kind": "date",
+                "month": "afteryule",
+                "day": 8
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  1
+                ],
+                "locator": "Appendix D via calendar tables · first three months, before Tuilérë"
+              }
+            },
+            {
+              "ring": "stewards",
+              "value": {
+                "kind": "date",
+                "month": "narvinye",
+                "day": 8
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  1
+                ],
+                "locator": "Appendix D via calendar tables · first three months, before Tuilérë"
+              }
+            },
+            {
+              "ring": "moon",
+              "value": {
+                "kind": "phase",
+                "phase": "full"
+              },
+              "source": {
+                "evidence": "secondary",
+                "refs": [
+                  0
+                ],
+                "locator": "S.R. 1419 January 8 · Fellowship II.3"
+              }
+            }
+          ],
+          "note": "Full moon in the mountain approach."
+        },
+        {
+          "id": "gate-annal",
+          "at": 12,
+          "title": "West-gate · annal",
+          "liveEvent": null,
+          "reads": [
+            {
+              "ring": "shire",
+              "value": {
+                "kind": "date",
+                "month": "afteryule",
+                "day": 13
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  1
+                ],
+                "locator": "Appendix D via calendar tables · first three months, before Tuilérë"
+              }
+            },
+            {
+              "ring": "stewards",
+              "value": {
+                "kind": "date",
+                "month": "narvinye",
+                "day": 13
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  1
+                ],
+                "locator": "Appendix D via calendar tables · first three months, before Tuilérë"
+              }
+            },
+            {
+              "ring": "moon",
+              "value": {
+                "kind": "phase",
+                "phase": "waning"
+              },
+              "source": {
+                "evidence": "disputed",
+                "refs": [
+                  0,
+                  2
+                ],
+                "locator": "January 13 vs January 14 · Fellowship II.4 and Appendix B"
+              }
+            }
+          ],
+          "note": "Appendix B places entry on the 13th. The waning phase poses an illumination problem on a west-facing cliff."
+        },
+        {
+          "id": "gate-model",
+          "at": 13,
+          "title": "West-gate · alternative",
+          "liveEvent": null,
+          "reads": [
+            {
+              "ring": "shire",
+              "value": {
+                "kind": "date",
+                "month": "afteryule",
+                "day": 14
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  1
+                ],
+                "locator": "Appendix D via calendar tables · first three months, before Tuilérë"
+              }
+            },
+            {
+              "ring": "stewards",
+              "value": {
+                "kind": "date",
+                "month": "narvinye",
+                "day": 14
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  1
+                ],
+                "locator": "Appendix D via calendar tables · first three months, before Tuilérë"
+              }
+            },
+            {
+              "ring": "moon",
+              "value": {
+                "kind": "phase",
+                "phase": "waning"
+              },
+              "source": {
+                "evidence": "disputed",
+                "refs": [
+                  0,
+                  2
+                ],
+                "locator": "January 14 · proposed solution to II.4"
+              }
+            }
+          ],
+          "note": "An after-midnight hypothesis for the same entry. No second visit."
+        },
+        {
+          "id": "lorien",
+          "at": 14,
+          "title": "Beyond Moria",
+          "liveEvent": "me-khazad-dum",
+          "reads": [
+            {
+              "ring": "shire",
+              "value": {
+                "kind": "date",
+                "month": "afteryule",
+                "day": 15
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  1
+                ],
+                "locator": "Appendix D via calendar tables · first three months, before Tuilérë"
+              }
+            },
+            {
+              "ring": "stewards",
+              "value": {
+                "kind": "date",
+                "month": "narvinye",
+                "day": 15
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  1
+                ],
+                "locator": "Appendix D via calendar tables · first three months, before Tuilérë"
+              }
+            },
+            {
+              "ring": "moon",
+              "value": {
+                "kind": "phase",
+                "phase": "waning-crescent"
+              },
+              "source": {
+                "evidence": "secondary",
+                "refs": [
+                  0
+                ],
+                "locator": "January 15–16 · Fellowship II.6"
+              }
+            }
+          ],
+          "note": "The late-rising moon is described as nearly spent. Compare the following pre-dawn sighting."
+        },
+        {
+          "id": "river",
+          "at": 51,
+          "title": "River camp",
+          "liveEvent": null,
+          "reads": [
+            {
+              "ring": "shire",
+              "value": {
+                "kind": "date",
+                "month": "solmath",
+                "day": 22
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  1
+                ],
+                "locator": "Appendix D via calendar tables · first three months, before Tuilérë"
+              }
+            },
+            {
+              "ring": "stewards",
+              "value": {
+                "kind": "date",
+                "month": "nenime",
+                "day": 22
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  1
+                ],
+                "locator": "Appendix D via calendar tables · first three months, before Tuilérë"
+              }
+            },
+            {
+              "ring": "moon",
+              "value": {
+                "kind": "phase",
+                "phase": "waxing-crescent"
+              },
+              "source": {
+                "evidence": "secondary",
+                "refs": [
+                  0
+                ],
+                "locator": "February 22–23 · Fellowship II.9"
+              }
+            }
+          ],
+          "note": "The thin moon makes elapsed time conspicuous after Lórien."
+        },
+        {
+          "id": "captives",
+          "at": 55,
+          "title": "After the company divides",
+          "liveEvent": "me-amon-hen",
+          "reads": [
+            {
+              "ring": "shire",
+              "value": {
+                "kind": "date",
+                "month": "solmath",
+                "day": 26
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  1
+                ],
+                "locator": "Appendix D via calendar tables · first three months, before Tuilérë"
+              }
+            },
+            {
+              "ring": "stewards",
+              "value": {
+                "kind": "date",
+                "month": "nenime",
+                "day": 26
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  1
+                ],
+                "locator": "Appendix D via calendar tables · first three months, before Tuilérë"
+              }
+            },
+            {
+              "ring": "moon",
+              "value": {
+                "kind": "phase",
+                "phase": "waxing-crescent"
+              },
+              "source": {
+                "evidence": "secondary",
+                "refs": [
+                  0
+                ],
+                "locator": "February 26 · Two Towers III.3"
+              }
+            }
+          ],
+          "note": "Merry and Pippin’s sky after capture. The linked event is contextual."
+        },
+        {
+          "id": "emyn",
+          "at": 58,
+          "title": "Emyn Muil",
+          "liveEvent": null,
+          "reads": [
+            {
+              "ring": "shire",
+              "value": {
+                "kind": "date",
+                "month": "solmath",
+                "day": 29
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  1
+                ],
+                "locator": "Appendix D via calendar tables · first three months, before Tuilérë"
+              }
+            },
+            {
+              "ring": "stewards",
+              "value": {
+                "kind": "date",
+                "month": "nenime",
+                "day": 29
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  1
+                ],
+                "locator": "Appendix D via calendar tables · first three months, before Tuilérë"
+              }
+            },
+            {
+              "ring": "moon",
+              "value": {
+                "kind": "phase",
+                "phase": "waxing-crescent"
+              },
+              "source": {
+                "evidence": "secondary",
+                "refs": [
+                  0
+                ],
+                "locator": "February 29 · Two Towers IV.1"
+              }
+            }
+          ],
+          "note": "The day after this observation is Solmath 30."
+        },
+        {
+          "id": "faramir",
+          "at": 67,
+          "title": "Moonset in Ithilien",
+          "liveEvent": "me-faramir",
+          "reads": [
+            {
+              "ring": "shire",
+              "value": {
+                "kind": "date",
+                "month": "rethe",
+                "day": 8
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  1
+                ],
+                "locator": "Appendix D via calendar tables · first three months, before Tuilérë"
+              }
+            },
+            {
+              "ring": "stewards",
+              "value": {
+                "kind": "date",
+                "month": "sulime",
+                "day": 8
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  1
+                ],
+                "locator": "Appendix D via calendar tables · first three months, before Tuilérë"
+              }
+            },
+            {
+              "ring": "moon",
+              "value": {
+                "kind": "phase",
+                "phase": "full"
+              },
+              "source": {
+                "evidence": "secondary",
+                "refs": [
+                  0
+                ],
+                "locator": "March 8 · Two Towers IV.6"
+              }
+            }
+          ],
+          "note": "A second reported full moon, sixty calendar days after the Hollin observation. The text supplies no exact period."
+        },
+        {
+          "id": "reckoning",
+          "at": 84,
+          "title": "Fall of the Tower",
+          "liveEvent": "me-mount-doom",
+          "reads": [
+            {
+              "ring": "shire",
+              "value": {
+                "kind": "date",
+                "month": "rethe",
+                "day": 25
+              },
+              "source": {
+                "evidence": "secondary",
+                "refs": [
+                  1,
+                  3
+                ],
+                "locator": "Appendix D · fall of Barad-dûr, March 25"
+              }
+            },
+            {
+              "ring": "stewards",
+              "value": {
+                "kind": "date",
+                "month": "sulime",
+                "day": 25
+              },
+              "source": {
+                "evidence": "secondary",
+                "refs": [
+                  1,
+                  3
+                ],
+                "locator": "Appendix D · fall of Barad-dûr, March 25"
+              }
+            }
+          ],
+          "note": "Rethe 25 and Súlimë 25 coincide. The later New Reckoning commemorates the date as Yestarë. No phase is asserted here."
+        }
+      ]
+    },
+    {
+      "id": "twins-syzygy",
+      "work": "Outer Wilds",
+      "unit": "second",
+      "end": 1320,
+      "zero": "Nominal loop start in the project design, 22 minutes × 60. See Yarrow 1047–1049. Endpoint is a boundary, not a fresh loop.",
+      "scope": "outer-wilds",
+      "access": "English game strings read via an unofficial transcription. Primary labels refer to the transcribed utterances only. No game capture, orientation telemetry or sand rate. Period means are player measurements.",
+      "citations": [
+        {
+          "type": "primary",
+          "label": "Outer Wilds · Hushbugger English transcription, numeric keys in lang_en.json",
+          "url": "https://hushbugger.github.io/outerwilds/text/lang_en.json"
+        },
+        {
+          "type": "secondary",
+          "label": "Evan_3104, community map timestamp means · Hourglass Twins and Timber Hearth",
+          "url": "https://www.reddit.com/r/outerwilds/comments/1s2qqng/outer_wilds_planets_verify_kepler_3rd_law/"
+        }
+      ],
+      "ringOrder": [
+        {
+          "id": "loop",
+          "label": "Nominal program",
+          "kind": "orbit",
+          "period": 1320,
+          "origin": 0,
+          "source": {
+            "evidence": "primary",
+            "refs": [
+              0
+            ],
+            "locator": "Yarrow 1047–1049 · 22 minutes converted to seconds"
+          }
+        },
+        {
+          "id": "twins",
+          "label": "Twin system around Sun",
+          "kind": "orbit",
+          "period": 111.5,
+          "origin": null,
+          "source": {
+            "evidence": "secondary",
+            "refs": [
+              1
+            ],
+            "locator": "Recorded means, first two planetary periods"
+          }
+        },
+        {
+          "id": "hearth",
+          "label": "Timber Hearth around Sun",
+          "kind": "orbit",
+          "period": 251.2,
+          "origin": null,
+          "source": {
+            "evidence": "secondary",
+            "refs": [
+              1
+            ],
+            "locator": "Recorded means, first two planetary periods"
+          }
+        },
+        {
+          "id": "ash",
+          "label": "Ash Twin",
+          "kind": "tide",
+          "medium": "sand"
+        },
+        {
+          "id": "ember",
+          "label": "Ember Twin",
+          "kind": "tide",
+          "medium": "sand"
+        }
+      ],
+      "relations": [
+        {
+          "kind": "syzygy",
+          "first": "twins",
+          "second": "hearth",
+          "center": "Sun",
+          "source": {
+            "evidence": "inferred",
+            "refs": [
+              1
+            ],
+            "locator": "Map means · uniform planar model only"
+          }
+        },
+        {
+          "kind": "window",
+          "target": "Shared point between the Twins",
+          "halfWidth": 5,
+          "clock": null,
+          "source": {
+            "evidence": "primary",
+            "refs": [
+              0
+            ],
+            "locator": "Poke and Clary 312, 325, 328 · log 2506, 2508, 2513, 2892"
+          }
+        }
+      ],
+      "observations": [
+        {
+          "id": "start",
+          "at": 0,
+          "title": "Send order received",
+          "liveEvent": null,
+          "reads": [
+            {
+              "ring": "loop",
+              "value": {
+                "kind": "bearing",
+                "degrees": 0
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ],
+                "locator": "1047–1049 · editorial zero"
+              }
+            }
+          ],
+          "note": "The proposed program measures a loop, independent of the player’s first input."
+        },
+        {
+          "id": "column",
+          "at": null,
+          "title": "Chert reports transfer",
+          "liveEvent": null,
+          "reads": [
+            {
+              "ring": "ash",
+              "value": {
+                "kind": "flow",
+                "state": "falling"
+              },
+              "source": {
+                "evidence": "primary",
+                "refs": [
+                  0
+                ],
+                "locator": "Chert · 1997 and 2052"
+              }
+            },
+            {
+              "ring": "ember",
+              "value": {
+                "kind": "flow",
+                "state": "rising"
+              },
+              "source": {
+                "evidence": "primary",
+                "refs": [
+                  0
+                ],
+                "locator": "Chert · 1997 and 2052"
+              }
+            }
+          ],
+          "note": "From Ash to Ember. Neither a transfer rate nor a unique timestamp follows."
+        },
+        {
+          "id": "reverse",
+          "at": null,
+          "title": "Longer horizon",
+          "liveEvent": null,
+          "reads": [
+            {
+              "ring": "ash",
+              "value": {
+                "kind": "flow",
+                "state": "reversal-reported"
+              },
+              "source": {
+                "evidence": "primary",
+                "refs": [
+                  0
+                ],
+                "locator": "Chert · 1997 and 2052"
+              }
+            },
+            {
+              "ring": "ember",
+              "value": {
+                "kind": "flow",
+                "state": "reversal-reported"
+              },
+              "source": {
+                "evidence": "primary",
+                "refs": [
+                  0
+                ],
+                "locator": "Chert · 1997 and 2052"
+              }
+            }
+          ],
+          "note": "Chert’s eventual reversal has no established occurrence inside this loop."
+        },
+        {
+          "id": "boundary",
+          "at": 1320,
+          "title": "Nominal cycle boundary",
+          "liveEvent": null,
+          "reads": [
+            {
+              "ring": "loop",
+              "value": {
+                "kind": "bearing",
+                "degrees": 0
+              },
+              "source": {
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ],
+                "locator": "1047–1049 · completed turn"
+              }
+            }
+          ],
+          "note": "Unwrapped count = 1. This is the intended project interval. The Sun Station’s proposed trigger is not asserted as successful."
+        }
+      ]
+    }
+  ],
+  "selfCheck": "import json,math,copy\nfrom pathlib import Path\nd=json.loads(Path('research/diagrams-v3/ephemeris.json').read_text())\ndef validate(a):\n    rings={r['id']:r for r in a['ringOrder']}\n    assert len(rings)==len(a['ringOrder'])\n    events=a['observations']\n    assert len({e['id'] for e in events})==len(events)\n    def witness(src):\n        assert all(0<=k<len(a['citations']) for k in src['refs'])\n        if src['evidence']=='primary':\n            assert all(a['citations'][k]['type']=='primary' for k in src['refs'])\n    if a['scope'].endswith('-timeline'):\n        targets={e['id'] for e in json.loads(Path('data',a['scope'],'geography.json').read_text())['events']}\n        assert all(e['liveEvent'] is None or e['liveEvent'] in targets for e in events)\n    for r in rings.values():\n        if 'source' in r:witness(r['source'])\n        if r['kind']=='calendar':\n            assert a['unit']=='day' and len({m['id'] for m in r['months']})==len(r['months'])\n            assert sum(m['days'] for m in r['months'])>a['end']\n        if r['kind']=='orbit':assert r['period']>0 and a['unit']!='scene'\n    for z in a['relations']:\n        witness(z['source'])\n        if z['kind']=='alternatives':\n            assert set(z['members'])<={e['id'] for e in events} and z['source']['evidence']=='disputed'\n        elif z['kind']=='syzygy':\n            assert z['first']!=z['second'] and all(rings[z[k]]['kind']=='orbit' for k in ('first','second'))\n        elif z['clock'] is not None:assert rings[z['clock']]['kind']=='orbit'\n    for e in events:\n        t=e['at']\n        assert t is None or 0<=t<=a['end']\n        assert len({q['ring'] for q in e['reads']})==len(e['reads'])\n        offsets=set()\n        for q in e['reads']:\n            witness(q['source'])\n            r=rings[q['ring']]\n            v=q['value']\n            assert v['kind']==dict(horizon='angle',calendar='date',orbit='bearing',tide='flow',zodiac='sign',moon='phase')[r['kind']]\n            if v['kind']=='date':\n                start=0\n                for m in r['months']:\n                    if m['id']==v['month']:break\n                    start+=m['days']\n                else:raise AssertionError('month')\n                assert 1<=v['day']<=m['days'] and start+v['day']-1==t\n            if v['kind']=='angle':offsets.add((v['degrees']-r['offset'])%360)\n            if v['kind']=='bearing':\n                assert r['origin'] is not None and t is not None\n                assert abs((r['origin']+360*t/r['period']-v['degrees']+180)%360-180)<1e-7\n        assert len(offsets)<=1\n    if a['id']=='twins-syzygy':\n        assert a['end']==1320 and a['relations'][1]['clock'] is None and a['relations'][1]['halfWidth']==5\n        assert rings['twins']['origin'] is rings['hearth']['origin'] is None\n        assert [e['at'] for e in events]==[0,None,None,1320]\n        assert [q['value']['state'] for q in events[1]['reads']]==['falling','rising']\n        beat=1/abs(1/rings['twins']['period']-1/rings['hearth']['period'])\n        assert round(beat/2,3)==100.246\n    if a['id']=='fellowship-moon':\n        assert [e['at'] for e in events[1:3]]==[12,13]\n        assert all(e['reads'][-1]['source']['evidence']=='disputed' for e in events[1:3])\ndatasets=d['datasets']\nassert len({a['id'] for a in datasets})==len(datasets)==3\nfor a in datasets:validate(a)\nfor ix,path,bad in [(0,'observations/2/reads/1/value/degrees',90),(1,'observations/6/reads/0/value/day',31),(1,'observations/2/reads/2/source/evidence','primary'),(2,'ringOrder/1/origin',0),(2,'observations/2/at',1100),(2,'relations/1/clock','twins'),(2,'observations/1/reads/1/value/state','falling')]:\n    a=copy.deepcopy(datasets[ix])\n    cur=a\n    chain=path.split('/')\n    for k in chain[:-1]:cur=cur[int(k)] if isinstance(cur,list) else cur[k]\n    cur[chain[-1]]=bad\n    try:validate(a)\n    except AssertionError:pass\n    else:raise AssertionError(path)\nprint('Ephemeris: 3 controls and 7 rejected mutations')\n"
+}

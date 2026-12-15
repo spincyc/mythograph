@@ -1,0 +1,1824 @@
+{
+  "title": "Blocking | Who can see the listener?",
+  "grammar": "blocking",
+  "number": 19,
+  "summary": "Across 27 snapshots, the stage or film frame, the audible cue and the observer’s identification can give different answers. Preserve the conflicts across four forest accounts.",
+  "confidence": "Folger lines and continuity shots checked directly. Zones are schematic. Edges marked inferred are editorial. No performance or film frames collated.",
+  "targets": [
+    "hamlet",
+    "tempest",
+    "rashomon"
+  ],
+  "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+  "citations": [
+    {
+      "type": "primary",
+      "label": "Hamlet, Folger online edition, 3.2",
+      "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/2/"
+    },
+    {
+      "type": "primary",
+      "label": "Hamlet, Folger online edition, 3.4",
+      "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/4/"
+    },
+    {
+      "type": "primary",
+      "label": "The Tempest, Folger online edition, 3.2",
+      "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/3/2/"
+    },
+    {
+      "type": "primary",
+      "label": "The Tempest, Folger online edition, 3.3",
+      "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/3/3/"
+    },
+    {
+      "type": "primary",
+      "label": "Rashomon, English continuity document attributed to Kurosawa and Hashimoto, shots 1–407, third-party copy",
+      "url": "https://thesuccessfulscreenwriter.com/wp-content/uploads/Rashomon-Continuity-Script.pdf"
+    },
+    {
+      "type": "primary",
+      "label": "W3C WCAG 2.2, SC 1.4.3 and 1.4.11",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "title",
+      "sources",
+      "actors",
+      "zones",
+      "frames",
+      "beats"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sources": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "url",
+            "label",
+            "type"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "primary",
+                "secondary"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      },
+      "actors": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "label"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      },
+      "zones": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "label"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      },
+      "frames": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "label"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      },
+      "beats": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "frame",
+            "source",
+            "locator",
+            "caption",
+            "basis",
+            "action",
+            "focus",
+            "slots",
+            "access"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "frame": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "caption": {
+              "type": "string",
+              "minLength": 1
+            },
+            "basis": {
+              "type": "string",
+              "enum": [
+                "primary",
+                "secondary",
+                "inferred",
+                "disputed"
+              ]
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "start",
+                "enter",
+                "exit",
+                "move",
+                "reveal",
+                "hide",
+                "aside",
+                "call",
+                "cut",
+                "observe"
+              ]
+            },
+            "focus": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "slots": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "actor",
+                  "zone",
+                  "state",
+                  "basis"
+                ],
+                "properties": {
+                  "actor": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "zone": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "open",
+                      "screened",
+                      "invisible",
+                      "offstage",
+                      "body"
+                    ]
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "inferred",
+                      "disputed"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "uniqueItems": true
+            },
+            "access": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "object",
+                "required": [
+                  "observer",
+                  "target",
+                  "channel",
+                  "value",
+                  "basis"
+                ],
+                "properties": {
+                  "observer": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "target": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "channel": {
+                    "type": "string",
+                    "enum": [
+                      "see",
+                      "hear",
+                      "identify"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "no",
+                      "unknown"
+                    ]
+                  },
+                  "basis": {
+                    "type": "string",
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "inferred",
+                      "disputed"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "datasets": [
+    {
+      "id": "hamlet-blocking",
+      "title": "The court looks back",
+      "sources": [
+        {
+          "id": "h2",
+          "type": "primary",
+          "label": "Hamlet, Folger online edition, 3.2",
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/2/"
+        },
+        {
+          "id": "h4",
+          "type": "primary",
+          "label": "Hamlet, Folger online edition, 3.4",
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/4/"
+        }
+      ],
+      "actors": [
+        {
+          "id": "ham",
+          "label": "Hamlet"
+        },
+        {
+          "id": "hor",
+          "label": "Horatio"
+        },
+        {
+          "id": "king",
+          "label": "Claudius"
+        },
+        {
+          "id": "oph",
+          "label": "Ophelia"
+        },
+        {
+          "id": "luc",
+          "label": "Lucianus"
+        },
+        {
+          "id": "player",
+          "label": "Player King"
+        },
+        {
+          "id": "queen",
+          "label": "Gertrude"
+        },
+        {
+          "id": "pol",
+          "label": "Polonius"
+        },
+        {
+          "id": "ghost",
+          "label": "Ghost"
+        }
+      ],
+      "zones": [
+        {
+          "id": "court",
+          "label": "Court"
+        },
+        {
+          "id": "stage",
+          "label": "Inset play"
+        },
+        {
+          "id": "room",
+          "label": "Chamber"
+        },
+        {
+          "id": "screen",
+          "label": "Arras"
+        },
+        {
+          "id": "within",
+          "label": "Within"
+        },
+        {
+          "id": "portal",
+          "label": "Portal"
+        }
+      ],
+      "frames": [
+        {
+          "id": "show",
+          "label": "Court and inset performance"
+        },
+        {
+          "id": "closet",
+          "label": "Gertrude’s chamber"
+        }
+      ],
+      "beats": [
+        {
+          "id": "charge",
+          "frame": "show",
+          "source": "h2",
+          "locator": "3.2.83–92",
+          "caption": "Hamlet asks Horatio to watch his uncle.",
+          "action": "start",
+          "focus": "ham",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "ham",
+              "zone": "court",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "hor",
+              "zone": "court",
+              "state": "open",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "hor",
+              "target": "ham",
+              "channel": "hear",
+              "value": "yes",
+              "basis": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "rise",
+          "frame": "show",
+          "source": "h2",
+          "locator": "3.2.282–291 and retrospective 312–316",
+          "caption": "Lucianus performs the poisoning. Claudius rises and Ophelia remarks on it. Horatio later confirms his attention.",
+          "action": "observe",
+          "focus": "king",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "ham",
+              "zone": "court",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "hor",
+              "zone": "court",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "king",
+              "zone": "court",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "oph",
+              "zone": "court",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "luc",
+              "zone": "stage",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "player",
+              "zone": "stage",
+              "state": "open",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "oph",
+              "target": "king",
+              "channel": "see",
+              "value": "yes",
+              "basis": "primary"
+            },
+            {
+              "observer": "hor",
+              "target": "king",
+              "channel": "see",
+              "value": "yes",
+              "basis": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "lights",
+          "frame": "show",
+          "source": "h2",
+          "locator": "3.2.295–296, exit after line 296",
+          "caption": "The company withdraws except Hamlet and Horatio.",
+          "action": "exit",
+          "focus": "king",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "ham",
+              "zone": "court",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "hor",
+              "zone": "court",
+              "state": "open",
+              "basis": "primary"
+            }
+          ],
+          "access": []
+        },
+        {
+          "id": "confirm",
+          "frame": "show",
+          "source": "h2",
+          "locator": "3.2.312–316",
+          "caption": "Horatio reports noting the king during the talk of poisoning.",
+          "action": "observe",
+          "focus": "hor",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "ham",
+              "zone": "court",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "hor",
+              "zone": "court",
+              "state": "open",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "ham",
+              "target": "hor",
+              "channel": "hear",
+              "value": "yes",
+              "basis": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "within",
+          "frame": "closet",
+          "source": "h4",
+          "locator": "3.4.6–10 before the hiding direction",
+          "caption": "Gertrude hears Hamlet approaching from within.",
+          "action": "cut",
+          "focus": "ham",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "ham",
+              "zone": "within",
+              "state": "offstage",
+              "basis": "primary"
+            },
+            {
+              "actor": "queen",
+              "zone": "room",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "pol",
+              "zone": "room",
+              "state": "open",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "queen",
+              "target": "ham",
+              "channel": "hear",
+              "value": "yes",
+              "basis": "primary"
+            },
+            {
+              "observer": "queen",
+              "target": "ham",
+              "channel": "see",
+              "value": "no",
+              "basis": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "cover",
+          "frame": "closet",
+          "source": "h4",
+          "locator": "3.4.10, before Hamlet enters",
+          "caption": "At the withdrawal cue Polonius hides.",
+          "action": "hide",
+          "focus": "pol",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "ham",
+              "zone": "within",
+              "state": "offstage",
+              "basis": "primary"
+            },
+            {
+              "actor": "queen",
+              "zone": "room",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "pol",
+              "zone": "screen",
+              "state": "screened",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "queen",
+              "target": "pol",
+              "channel": "identify",
+              "value": "yes",
+              "basis": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "arrive",
+          "frame": "closet",
+          "source": "h4",
+          "locator": "3.4.10–12, entrance",
+          "caption": "Hamlet arrives. The concealed listener may hear the exchange.",
+          "action": "enter",
+          "focus": "ham",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "ham",
+              "zone": "room",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "queen",
+              "zone": "room",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "pol",
+              "zone": "screen",
+              "state": "screened",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "pol",
+              "target": "ham",
+              "channel": "hear",
+              "value": "yes",
+              "basis": "inferred"
+            },
+            {
+              "observer": "ham",
+              "target": "pol",
+              "channel": "see",
+              "value": "no",
+              "basis": "inferred"
+            },
+            {
+              "observer": "queen",
+              "target": "pol",
+              "channel": "identify",
+              "value": "yes",
+              "basis": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "frame": "closet",
+          "source": "h4",
+          "locator": "3.4.27–32",
+          "caption": "Polonius echoes the appeal for help. Hamlet questions the identity behind the cloth. Snapshot at the call.",
+          "action": "call",
+          "focus": "pol",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "ham",
+              "zone": "room",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "queen",
+              "zone": "room",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "pol",
+              "zone": "screen",
+              "state": "screened",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "pol",
+              "target": "queen",
+              "channel": "hear",
+              "value": "yes",
+              "basis": "inferred"
+            },
+            {
+              "observer": "ham",
+              "target": "pol",
+              "channel": "hear",
+              "value": "yes",
+              "basis": "inferred"
+            },
+            {
+              "observer": "ham",
+              "target": "pol",
+              "channel": "see",
+              "value": "no",
+              "basis": "inferred"
+            },
+            {
+              "observer": "ham",
+              "target": "pol",
+              "channel": "identify",
+              "value": "unknown",
+              "basis": "primary"
+            }
+          ]
+        },
+        {
+          "id": "discover",
+          "frame": "closet",
+          "source": "h4",
+          "locator": "3.4.37–40",
+          "caption": "The body comes into view.",
+          "action": "reveal",
+          "focus": "pol",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "ham",
+              "zone": "room",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "queen",
+              "zone": "room",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "pol",
+              "zone": "room",
+              "state": "body",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "ham",
+              "target": "pol",
+              "channel": "see",
+              "value": "yes",
+              "basis": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "apparition",
+          "frame": "closet",
+          "source": "h4",
+          "locator": "3.4.117 and 144–156",
+          "caption": "Hamlet addresses the Ghost. Gertrude denies both sight and sound.",
+          "action": "enter",
+          "focus": "ghost",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "ham",
+              "zone": "room",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "queen",
+              "zone": "room",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "pol",
+              "zone": "room",
+              "state": "body",
+              "basis": "primary"
+            },
+            {
+              "actor": "ghost",
+              "zone": "portal",
+              "state": "open",
+              "basis": "inferred"
+            }
+          ],
+          "access": [
+            {
+              "observer": "ham",
+              "target": "ghost",
+              "channel": "see",
+              "value": "yes",
+              "basis": "primary"
+            },
+            {
+              "observer": "queen",
+              "target": "ghost",
+              "channel": "see",
+              "value": "no",
+              "basis": "primary"
+            },
+            {
+              "observer": "queen",
+              "target": "ghost",
+              "channel": "hear",
+              "value": "no",
+              "basis": "primary"
+            }
+          ]
+        },
+        {
+          "id": "depart",
+          "frame": "closet",
+          "source": "h4",
+          "locator": "3.4.156, exit",
+          "caption": "The Ghost leaves through the portal.",
+          "action": "exit",
+          "focus": "ghost",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "ham",
+              "zone": "room",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "queen",
+              "zone": "room",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "pol",
+              "zone": "room",
+              "state": "body",
+              "basis": "primary"
+            }
+          ],
+          "access": []
+        }
+      ]
+    },
+    {
+      "id": "tempest-blocking",
+      "title": "An audible disguise",
+      "sources": [
+        {
+          "id": "t2",
+          "type": "primary",
+          "label": "The Tempest, Folger online edition, 3.2",
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/3/2/"
+        },
+        {
+          "id": "t3",
+          "type": "primary",
+          "label": "The Tempest, Folger online edition, 3.3",
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/3/3/"
+        }
+      ],
+      "actors": [
+        {
+          "id": "ar",
+          "label": "Ariel"
+        },
+        {
+          "id": "cal",
+          "label": "Caliban"
+        },
+        {
+          "id": "trin",
+          "label": "Trinculo"
+        },
+        {
+          "id": "steph",
+          "label": "Stephano"
+        },
+        {
+          "id": "pro",
+          "label": "Prospero"
+        },
+        {
+          "id": "al",
+          "label": "Alonso"
+        },
+        {
+          "id": "ant",
+          "label": "Antonio"
+        },
+        {
+          "id": "seb",
+          "label": "Sebastian"
+        }
+      ],
+      "zones": [
+        {
+          "id": "ground",
+          "label": "Island"
+        },
+        {
+          "id": "side",
+          "label": "Apart"
+        },
+        {
+          "id": "above",
+          "label": "Above"
+        },
+        {
+          "id": "table",
+          "label": "Banquet"
+        }
+      ],
+      "frames": [
+        {
+          "id": "plot",
+          "label": "Conspirators"
+        },
+        {
+          "id": "feast",
+          "label": "Court party"
+        }
+      ],
+      "beats": [
+        {
+          "id": "plot",
+          "frame": "plot",
+          "source": "t2",
+          "locator": "3.2.38–45 before entrance",
+          "caption": "The three prepare for the story.",
+          "action": "start",
+          "focus": "cal",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "cal",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "trin",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "steph",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            }
+          ],
+          "access": []
+        },
+        {
+          "id": "mimic",
+          "frame": "plot",
+          "source": "t2",
+          "locator": "3.2.45–55",
+          "caption": "Invisible Ariel imitates Trinculo. Caliban addresses the wrong speaker.",
+          "action": "enter",
+          "focus": "ar",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "cal",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "trin",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "steph",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "ar",
+              "zone": "ground",
+              "state": "invisible",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "cal",
+              "target": "ar",
+              "channel": "hear",
+              "value": "yes",
+              "basis": "inferred"
+            },
+            {
+              "observer": "cal",
+              "target": "ar",
+              "channel": "see",
+              "value": "no",
+              "basis": "primary"
+            },
+            {
+              "observer": "cal",
+              "target": "ar",
+              "channel": "identify",
+              "value": "no",
+              "basis": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "separate",
+          "frame": "plot",
+          "source": "t2",
+          "locator": "3.2.57 and 69–83",
+          "caption": "Trinculo stands apart as the interruption recurs.",
+          "action": "move",
+          "focus": "trin",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "cal",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "trin",
+              "zone": "side",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "steph",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "ar",
+              "zone": "ground",
+              "state": "invisible",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "steph",
+              "target": "ar",
+              "channel": "hear",
+              "value": "yes",
+              "basis": "inferred"
+            },
+            {
+              "observer": "steph",
+              "target": "ar",
+              "channel": "identify",
+              "value": "no",
+              "basis": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "aside",
+          "frame": "plot",
+          "source": "t2",
+          "locator": "3.2.127",
+          "caption": "Ariel resolves to tell his master. No completed communication is shown.",
+          "action": "aside",
+          "focus": "ar",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "cal",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "trin",
+              "zone": "side",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "steph",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "ar",
+              "zone": "ground",
+              "state": "invisible",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "cal",
+              "target": "ar",
+              "channel": "hear",
+              "value": "unknown",
+              "basis": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "pipe",
+          "frame": "plot",
+          "source": "t2",
+          "locator": "3.2.136–142",
+          "caption": "Instrumental music provokes an appeal for the invisible musician to appear.",
+          "action": "call",
+          "focus": "ar",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "cal",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "trin",
+              "zone": "side",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "steph",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "ar",
+              "zone": "ground",
+              "state": "invisible",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "trin",
+              "target": "ar",
+              "channel": "hear",
+              "value": "yes",
+              "basis": "primary"
+            },
+            {
+              "observer": "steph",
+              "target": "ar",
+              "channel": "see",
+              "value": "no",
+              "basis": "primary"
+            },
+            {
+              "observer": "steph",
+              "target": "ar",
+              "channel": "hear",
+              "value": "yes",
+              "basis": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "whisper",
+          "frame": "feast",
+          "source": "t3",
+          "locator": "3.3.13–22",
+          "caption": "Antonio and Sebastian exchange asides. Alonso’s access is left open.",
+          "action": "cut",
+          "focus": "ant",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "al",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "ant",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "seb",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "seb",
+              "target": "ant",
+              "channel": "hear",
+              "value": "yes",
+              "basis": "inferred"
+            },
+            {
+              "observer": "al",
+              "target": "ant",
+              "channel": "hear",
+              "value": "unknown",
+              "basis": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "overlook",
+          "frame": "feast",
+          "source": "t3",
+          "locator": "3.3 after line 22 through 24",
+          "caption": "Prospero appears above, invisible, as music introduces the banquet.",
+          "action": "enter",
+          "focus": "pro",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "al",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "ant",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "seb",
+              "zone": "ground",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "pro",
+              "zone": "above",
+              "state": "invisible",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "al",
+              "target": "pro",
+              "channel": "see",
+              "value": "no",
+              "basis": "primary"
+            }
+          ]
+        },
+        {
+          "id": "harpy",
+          "frame": "feast",
+          "source": "t3",
+          "locator": "3.3.69–73 and 102–105",
+          "caption": "The group approaches the table. Ariel appears as a Harpy. Prospero later praises the performance.",
+          "action": "enter",
+          "focus": "ar",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "al",
+              "zone": "table",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "ant",
+              "zone": "table",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "seb",
+              "zone": "table",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "pro",
+              "zone": "above",
+              "state": "invisible",
+              "basis": "primary"
+            },
+            {
+              "actor": "ar",
+              "zone": "table",
+              "state": "open",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "pro",
+              "target": "ar",
+              "channel": "see",
+              "value": "yes",
+              "basis": "inferred"
+            },
+            {
+              "observer": "al",
+              "target": "ar",
+              "channel": "identify",
+              "value": "unknown",
+              "basis": "inferred"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rashomon-blocking",
+      "title": "Four incompatible clearings",
+      "sources": [
+        {
+          "id": "r",
+          "type": "primary",
+          "label": "Rashomon, English continuity document attributed to Kurosawa and Hashimoto, shots 1–407, third-party copy",
+          "url": "https://thesuccessfulscreenwriter.com/wp-content/uploads/Rashomon-Continuity-Script.pdf"
+        }
+      ],
+      "actors": [
+        {
+          "id": "bandit",
+          "label": "Tajomaru"
+        },
+        {
+          "id": "woman",
+          "label": "Wife"
+        },
+        {
+          "id": "man",
+          "label": "Husband"
+        },
+        {
+          "id": "wood",
+          "label": "Woodcutter"
+        },
+        {
+          "id": "medium",
+          "label": "Medium"
+        },
+        {
+          "id": "other",
+          "label": "Unidentified presence"
+        },
+        {
+          "id": "listener",
+          "label": "Commoner"
+        }
+      ],
+      "zones": [
+        {
+          "id": "front",
+          "label": "Foreground"
+        },
+        {
+          "id": "back",
+          "label": "Background"
+        },
+        {
+          "id": "forest",
+          "label": "Clearing"
+        },
+        {
+          "id": "bush",
+          "label": "Cover"
+        },
+        {
+          "id": "court",
+          "label": "Courtyard"
+        },
+        {
+          "id": "gate",
+          "label": "Gate"
+        }
+      ],
+      "frames": [
+        {
+          "id": "bandit",
+          "label": "Tajomaru’s version"
+        },
+        {
+          "id": "wife",
+          "label": "Wife’s version"
+        },
+        {
+          "id": "court",
+          "label": "Testimony in court"
+        },
+        {
+          "id": "husband",
+          "label": "Husband via medium"
+        },
+        {
+          "id": "gate",
+          "label": "Exchange at the gate"
+        },
+        {
+          "id": "wood",
+          "label": "Woodcutter’s version"
+        }
+      ],
+      "beats": [
+        {
+          "id": "first",
+          "frame": "bandit",
+          "source": "r",
+          "locator": "185–186",
+          "caption": "Tajomaru approaches the bound man as the woman lowers her eyes. In this version he frees the man.",
+          "action": "start",
+          "focus": "bandit",
+          "basis": "disputed",
+          "slots": [
+            {
+              "actor": "woman",
+              "zone": "front",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "bandit",
+              "zone": "back",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "man",
+              "zone": "back",
+              "state": "open",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "woman",
+              "target": "bandit",
+              "channel": "see",
+              "value": "unknown",
+              "basis": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "second",
+          "frame": "wife",
+          "source": "r",
+          "locator": "239–241",
+          "caption": "The woman crosses to the foreground and returns to free her husband. He stares at her.",
+          "action": "cut",
+          "focus": "woman",
+          "basis": "disputed",
+          "slots": [
+            {
+              "actor": "woman",
+              "zone": "back",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "man",
+              "zone": "back",
+              "state": "open",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "man",
+              "target": "woman",
+              "channel": "see",
+              "value": "yes",
+              "basis": "primary"
+            }
+          ]
+        },
+        {
+          "id": "lapse",
+          "frame": "court",
+          "source": "r",
+          "locator": "251–252",
+          "caption": "The camera returns to testimony. The woman reports a lapse in awareness.",
+          "action": "cut",
+          "focus": "woman",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "woman",
+              "zone": "court",
+              "state": "open",
+              "basis": "primary"
+            }
+          ],
+          "access": []
+        },
+        {
+          "id": "third",
+          "frame": "husband",
+          "source": "r",
+          "locator": "296–297",
+          "caption": "The returning bandit frees the husband and leaves. The husband looks after him.",
+          "action": "cut",
+          "focus": "bandit",
+          "basis": "disputed",
+          "slots": [
+            {
+              "actor": "bandit",
+              "zone": "forest",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "man",
+              "zone": "forest",
+              "state": "open",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "man",
+              "target": "bandit",
+              "channel": "see",
+              "value": "yes",
+              "basis": "primary"
+            }
+          ]
+        },
+        {
+          "id": "visitor",
+          "frame": "court",
+          "source": "r",
+          "locator": "303–305",
+          "caption": "A motion continues across the cut via the medium. The reported visitor remains unnamed.",
+          "action": "cut",
+          "focus": "medium",
+          "basis": "primary",
+          "slots": [
+            {
+              "actor": "medium",
+              "zone": "court",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "wood",
+              "zone": "court",
+              "state": "open",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "wood",
+              "target": "medium",
+              "channel": "hear",
+              "value": "yes",
+              "basis": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "challenge",
+          "frame": "gate",
+          "source": "r",
+          "locator": "307–310",
+          "caption": "The commoner questions the woodcutter. The transcript assigns the bush account to the commoner mid-exchange.",
+          "action": "cut",
+          "focus": "listener",
+          "basis": "disputed",
+          "slots": [
+            {
+              "actor": "wood",
+              "zone": "gate",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "listener",
+              "zone": "gate",
+              "state": "open",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "listener",
+              "target": "wood",
+              "channel": "hear",
+              "value": "yes",
+              "basis": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "cover",
+          "frame": "wood",
+          "source": "r",
+          "locator": "310–311",
+          "caption": "Conditional reconstruction of the woodcutter looking from cover. The camera shows three people. Attribution rests on the surrounding exchange and shot 311.",
+          "action": "cut",
+          "focus": "wood",
+          "basis": "disputed",
+          "slots": [
+            {
+              "actor": "wood",
+              "zone": "bush",
+              "state": "screened",
+              "basis": "inferred"
+            },
+            {
+              "actor": "bandit",
+              "zone": "forest",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "woman",
+              "zone": "forest",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "man",
+              "zone": "back",
+              "state": "open",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "wood",
+              "target": "woman",
+              "channel": "hear",
+              "value": "yes",
+              "basis": "disputed"
+            },
+            {
+              "observer": "wood",
+              "target": "man",
+              "channel": "see",
+              "value": "yes",
+              "basis": "disputed"
+            },
+            {
+              "observer": "wood",
+              "target": "bandit",
+              "channel": "see",
+              "value": "yes",
+              "basis": "disputed"
+            },
+            {
+              "observer": "bandit",
+              "target": "wood",
+              "channel": "see",
+              "value": "unknown",
+              "basis": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "fourth",
+          "frame": "wood",
+          "source": "r",
+          "locator": "317",
+          "caption": "The wife frees the husband and falls between the men. The observer’s continued location is unspecified.",
+          "action": "move",
+          "focus": "woman",
+          "basis": "disputed",
+          "slots": [
+            {
+              "actor": "bandit",
+              "zone": "back",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "man",
+              "zone": "front",
+              "state": "open",
+              "basis": "primary"
+            },
+            {
+              "actor": "woman",
+              "zone": "forest",
+              "state": "open",
+              "basis": "primary"
+            }
+          ],
+          "access": [
+            {
+              "observer": "man",
+              "target": "woman",
+              "channel": "see",
+              "value": "unknown",
+              "basis": "inferred"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drawing": {
+    "background": "#ffffff",
+    "inks": [
+      "#17283a",
+      "#005b69",
+      "#8b331e"
+    ],
+    "zoneWidth": 184,
+    "slotHeight": 56,
+    "hitSize": 44,
+    "style": {
+      "see": "solid triangle",
+      "hear": "6 4 dash circle",
+      "identify": "2 5 dot diamond"
+    }
+  },
+  "presets": [
+    {
+      "dataset": "hamlet-blocking",
+      "beat": "answer",
+      "observer": "ham",
+      "channel": "identify"
+    },
+    {
+      "dataset": "tempest-blocking",
+      "beat": "mimic",
+      "observer": "cal",
+      "channel": "hear"
+    },
+    {
+      "dataset": "rashomon-blocking",
+      "beat": "cover",
+      "observer": "wood",
+      "channel": "see"
+    }
+  ],
+  "selfCheck": "import json,copy\nfrom pathlib import Path\np=json.loads(Path('research/diagrams-v3/blocking.json').read_text())\ndef ids(a):\n s={x['id'] for x in a}\n assert len(s)==len(a)\n return s\ndef verify(d):\n actors,zones,frames,sources,beats=[ids(d[k]) for k in ('actors','zones','frames','sources','beats')]\n prev={};frame=None\n for i,b in enumerate(d['beats']):\n  assert b['source'] in sources and b['frame'] in frames and b['focus'] in actors\n  s={x['actor']:x['state'] for x in b['slots']}\n  assert len(s)==len(b['slots']) and s.keys()<=actors\n  assert all(x['zone'] in zones for x in b['slots'])\n  a=b['action'];f=b['focus']\n  if i==0: assert a=='start'\n  elif b['frame']!=frame: assert a=='cut'\n  else: assert a not in ('start','cut')\n  if a=='exit':assert f in prev and f not in s\n  else:assert f in s\n  if a=='enter':assert prev.get(f,'offstage')=='offstage' and s[f]!='offstage'\n  if a=='hide':assert s[f]=='screened'\n  if a=='reveal':assert prev[f] in ('screened','invisible') and s[f] in ('open','body')\n  seen=set()\n  for e in b['access']:\n   o,t,c=e['observer'],e['target'],e['channel']\n   assert o!=t and o in s and t in s and s[o]!='body'\n   assert (o,t,c) not in seen\n   seen.add((o,t,c))\n   if c=='see' and e['value']=='yes':assert s[t] in ('open','body')\n   if c=='hear' and e['value']=='yes':assert s[t]!='body'\n  prev=s;frame=b['frame']\nds=p['datasets']\nassert len(ids(ds))==3\nfor d in ds:verify(d)\ndef at(d,k):return next(x for x in d['beats'] if x['id']==k)\nfor n,k,key,i,field,v in [(0,'answer','access',3,'target','king'),(0,'answer','access',2,'value','yes'),(1,'mimic','access',1,'value','yes'),(1,'pipe','slots',0,'zone','unknown'),(2,'cover','access',1,'observer','medium'),(2,'fourth','slots',0,'actor','man')]:\n d=copy.deepcopy(ds[n]);at(d,k)[key][i][field]=v\n try:verify(d)\n except AssertionError:pass\n else:raise ValueError(k)\nassert [at(ds[2],k)['focus'] for k in ['first','second','third','fourth']]==['bandit','woman','bandit','woman']\nassert at(ds[0],'answer')['access'][3]['value']=='unknown'\nassert [e['value'] for e in at(ds[1],'mimic')['access']]==['yes','no','no']\ndef lum(hexcolor):\n x=[int(hexcolor[i:i+2],16)/255 for i in (0,2,4)]\n return sum(c*(a/12.92 if a<=0.04045 else ((a+0.055)/1.055)**2.4) for c,a in zip([.2126,.7152,.0722],x))\nfor ink in p['drawing']['inks']:\n assert (lum('ffffff')+.05)/(lum(ink[1:])+.05)>=4.5\nprint('blocking: 3 datasets, 6 rejected mutations')"
+}

@@ -1,0 +1,1016 @@
+{
+  "title": "What can arrive before the traveller?",
+  "summary": "Equal-time rings compare directed travel budgets, message delivery and a symmetric spacecraft transfer. A calendar inset separates Fogg’s day gain from the schedule.",
+  "confidence": "Primary chapter dates and reported estimates. Travel bounds, graph geometry and spacecraft curves are explicit models. Only a sample was available for Leviathan Wakes.",
+  "grammar": "isochrone",
+  "number": 17,
+  "targets": [
+    "dracula",
+    "dracula-timeline",
+    "verne-east",
+    "expanse",
+    "expanse-timeline"
+  ],
+  "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+  "citations": [
+    {
+      "id": "s7",
+      "type": "primary",
+      "label": "Stoker, Dracula · Gutenberg 345 · ch. 7",
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap07"
+    },
+    {
+      "id": "s11",
+      "type": "primary",
+      "label": "Stoker, Dracula · Gutenberg 345 · ch. 11",
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap11"
+    },
+    {
+      "id": "s24",
+      "type": "primary",
+      "label": "Stoker, Dracula · Gutenberg 345 · ch. 24",
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap24"
+    },
+    {
+      "id": "s25",
+      "type": "primary",
+      "label": "Stoker, Dracula · Gutenberg 345 · ch. 25",
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap25"
+    },
+    {
+      "id": "s26",
+      "type": "primary",
+      "label": "Stoker, Dracula · Gutenberg 345 · ch. 26",
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap26"
+    },
+    {
+      "id": "v3",
+      "type": "primary",
+      "label": "Verne, Around the World in Eighty Days · Towle, Gutenberg 103 · ch. 3",
+      "url": "https://www.gutenberg.org/cache/epub/103/pg103-images.html#chap03"
+    },
+    {
+      "id": "v24",
+      "type": "primary",
+      "label": "Verne, Around the World in Eighty Days · Towle, Gutenberg 103 · ch. 24",
+      "url": "https://www.gutenberg.org/cache/epub/103/pg103-images.html#chap24"
+    },
+    {
+      "id": "v37",
+      "type": "primary",
+      "label": "Verne, Around the World in Eighty Days · Towle, Gutenberg 103 · ch. 37",
+      "url": "https://www.gutenberg.org/cache/epub/103/pg103-images.html#chap37"
+    },
+    {
+      "id": "e1",
+      "type": "primary",
+      "label": "James S. A. Corey, Leviathan Wakes · Orbit, ISBN 9780316129084 · ch. 1, Holden, retailer excerpt",
+      "url": "https://www.abebooks.com/9780316129084/Leviathan-Wakes-Corey-James-S.A-0316129089/plp"
+    },
+    {
+      "id": "sr",
+      "type": "secondary",
+      "label": "Philip Gibbs, The Relativistic Rocket · constant proper acceleration",
+      "url": "https://math.ucr.edu/home/baez/physics/Relativity/SR/Rocket/rocket.html"
+    },
+    {
+      "id": "wcag",
+      "type": "secondary",
+      "label": "W3C WCAG 2.2, criteria 1.4.1, 1.4.3, 1.4.11, 2.1.1, 2.5.8",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    }
+  ],
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Isochrone plate v1",
+    "type": "object",
+    "required": [
+      "id",
+      "work",
+      "frame",
+      "origin",
+      "cutHours",
+      "nodes",
+      "edges",
+      "witnesses",
+      "calendar",
+      "limit"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "work": {
+        "type": "string",
+        "minLength": 1
+      },
+      "frame": {
+        "type": "string",
+        "minLength": 1
+      },
+      "origin": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "cutHours": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minItems": 1
+      },
+      "nodes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/node"
+        },
+        "minItems": 2
+      },
+      "edges": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/edge"
+        },
+        "minItems": 1
+      },
+      "witnesses": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/witness"
+        },
+        "minItems": 1
+      },
+      "calendar": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/phase"
+        },
+        "minItems": 0
+      },
+      "limit": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "additionalProperties": false,
+    "$defs": {
+      "node": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "witness": {
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "locator",
+          "claim",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "enum": [
+              "primary",
+              "secondary",
+              "disputed",
+              "inferred"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "phase": {
+        "type": "object",
+        "required": [
+          "witness",
+          "eastDegrees",
+          "clock"
+        ],
+        "properties": {
+          "witness": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "eastDegrees": {
+            "type": "number",
+            "minimum": -360,
+            "maximum": 360
+          },
+          "clock": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "edge": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "origin",
+              "destination",
+              "mode",
+              "witness",
+              "kind",
+              "lowHours",
+              "highHours",
+              "basis"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "origin": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "destination": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "mode": {
+                "enum": [
+                  "rail",
+                  "sea",
+                  "mixed",
+                  "wire",
+                  "ship",
+                  "light"
+                ]
+              },
+              "witness": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "kind": {
+                "enum": [
+                  "range"
+                ]
+              },
+              "lowHours": {
+                "type": "number",
+                "minimum": 0
+              },
+              "highHours": {
+                "type": "number",
+                "minimum": 0
+              },
+              "basis": {
+                "enum": [
+                  "planned",
+                  "reported",
+                  "inferred"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "origin",
+              "destination",
+              "mode",
+              "witness",
+              "kind"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "origin": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "destination": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "mode": {
+                "enum": [
+                  "rail",
+                  "sea",
+                  "mixed",
+                  "wire",
+                  "ship",
+                  "light"
+                ]
+              },
+              "witness": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "kind": {
+                "enum": [
+                  "unknown"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "origin",
+              "destination",
+              "mode",
+              "witness",
+              "kind",
+              "distanceKm",
+              "properAcceleration",
+              "basis"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "origin": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "destination": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "mode": {
+                "enum": [
+                  "rail",
+                  "sea",
+                  "mixed",
+                  "wire",
+                  "ship",
+                  "light"
+                ]
+              },
+              "witness": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "kind": {
+                "enum": [
+                  "flip"
+                ]
+              },
+              "distanceKm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "properAcceleration": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "basis": {
+                "enum": [
+                  "inferred"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "origin",
+              "destination",
+              "mode",
+              "witness",
+              "kind",
+              "distanceKm",
+              "basis"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "origin": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "destination": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "mode": {
+                "enum": [
+                  "rail",
+                  "sea",
+                  "mixed",
+                  "wire",
+                  "ship",
+                  "light"
+                ]
+              },
+              "witness": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "kind": {
+                "enum": [
+                  "signal"
+                ]
+              },
+              "distanceKm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "basis": {
+                "enum": [
+                  "inferred"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "datasets": [
+    {
+      "id": "dracula-dispatch",
+      "work": "Dracula",
+      "frame": "Local date bins × 24 nominal hours, 1893 display convention only",
+      "origin": "london",
+      "cutHours": [
+        24,
+        48,
+        72,
+        96,
+        144,
+        240
+      ],
+      "nodes": [
+        {
+          "id": "london",
+          "label": "London"
+        },
+        {
+          "id": "varna",
+          "label": "Varna"
+        },
+        {
+          "id": "galatz",
+          "label": "Galatz"
+        },
+        {
+          "id": "strait",
+          "label": "Bosphorus"
+        },
+        {
+          "id": "dardanelles",
+          "label": "Dardanelles"
+        },
+        {
+          "id": "antwerp",
+          "label": "Antwerp"
+        },
+        {
+          "id": "seward",
+          "label": "Seward"
+        }
+      ],
+      "edges": [
+        {
+          "id": "express",
+          "origin": "london",
+          "destination": "varna",
+          "mode": "rail",
+          "witness": "train",
+          "kind": "range",
+          "lowHours": 48,
+          "highHours": 96,
+          "basis": "inferred"
+        },
+        {
+          "id": "cable",
+          "origin": "london",
+          "destination": "varna",
+          "mode": "wire",
+          "witness": "report",
+          "kind": "range",
+          "lowHours": 0,
+          "highHours": 24,
+          "basis": "inferred"
+        },
+        {
+          "id": "redirect-rail",
+          "origin": "varna",
+          "destination": "galatz",
+          "mode": "rail",
+          "witness": "inquiry",
+          "kind": "range",
+          "lowHours": 0,
+          "highHours": 48,
+          "basis": "inferred"
+        },
+        {
+          "id": "demeter-first",
+          "origin": "varna",
+          "destination": "strait",
+          "mode": "sea",
+          "witness": "voyage",
+          "kind": "range",
+          "lowHours": 96,
+          "highHours": 144,
+          "basis": "inferred"
+        },
+        {
+          "id": "demeter-next",
+          "origin": "strait",
+          "destination": "dardanelles",
+          "mode": "sea",
+          "witness": "voyage",
+          "kind": "range",
+          "lowHours": 0,
+          "highHours": 48,
+          "basis": "inferred"
+        },
+        {
+          "id": "delay-only",
+          "origin": "antwerp",
+          "destination": "seward",
+          "mode": "wire",
+          "witness": "misroute",
+          "kind": "unknown"
+        },
+        {
+          "id": "sailing",
+          "origin": "london",
+          "destination": "galatz",
+          "mode": "sea",
+          "witness": "redirect",
+          "kind": "unknown"
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "train",
+          "source": "s25",
+          "locator": "Harker, 15 October",
+          "claim": "Charing Cross on 12 Oct via Paris. The Varna entry is dated 15 Oct.",
+          "evidence": "primary"
+        },
+        {
+          "id": "report",
+          "source": "s25",
+          "locator": "Rufus Smith and Seward, 28 October",
+          "claim": "London dispatch and Varna reaction bear the same date. One o’clock refers to the vessel report.",
+          "evidence": "primary"
+        },
+        {
+          "id": "inquiry",
+          "source": "s26",
+          "locator": "Seward, 29–30 October",
+          "claim": "On train on 29 Oct, near Galatz next morning. Inquiry there on 30 Oct.",
+          "evidence": "primary"
+        },
+        {
+          "id": "misroute",
+          "source": "s11",
+          "locator": "Antwerp telegram, 17 September and Seward, 18 September",
+          "claim": "Misaddressed via Sussex. Twenty-two hours late measures excess over expectation. Total transmission time unavailable.",
+          "evidence": "primary"
+        },
+        {
+          "id": "voyage",
+          "source": "s7",
+          "locator": "Demeter log, written 18 July",
+          "claim": "Departs Varna 6 July, enters Bosphorus 11 July, passes through Dardanelles 12 July.",
+          "evidence": "primary"
+        },
+        {
+          "id": "outbound",
+          "source": "s24",
+          "locator": "Mina, 5 October, report at five",
+          "claim": "Czarina Catherine is a sailing vessel already at sea. Her clearance gives Varna.",
+          "evidence": "primary"
+        },
+        {
+          "id": "redirect",
+          "source": "s25",
+          "locator": "28 October telegram",
+          "claim": "Actual reported port Galatz. No asserted arrival at Varna for this ship.",
+          "evidence": "primary"
+        },
+        {
+          "id": "rejected",
+          "source": "s25",
+          "locator": "28 October diary versus dr-galatz-redirect.altDate",
+          "claim": "The live 30 Oct receipt conflicts with Seward. Retain it only as a rejected editorial reading.",
+          "evidence": "disputed"
+        }
+      ],
+      "calendar": [],
+      "limit": "Public HTML consulted. Each trip has its own departure epoch. Filter to one service before routing. Nominal bounds ignore UTC offsets and cannot prove precise elapsed hours."
+    },
+    {
+      "id": "verne-east",
+      "work": "Around the World in Eighty Days",
+      "frame": "Reform Club timetable in 24-hour days · elapsed from London",
+      "origin": "start",
+      "cutHours": [
+        168,
+        480,
+        960,
+        1248,
+        1536,
+        1920
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "London outward"
+        },
+        {
+          "id": "suez",
+          "label": "Suez"
+        },
+        {
+          "id": "bombay",
+          "label": "Bombay"
+        },
+        {
+          "id": "calcutta",
+          "label": "Calcutta"
+        },
+        {
+          "id": "hong-kong",
+          "label": "Hong Kong"
+        },
+        {
+          "id": "yokohama",
+          "label": "Yokohama"
+        },
+        {
+          "id": "san-francisco",
+          "label": "San Francisco"
+        },
+        {
+          "id": "new-york",
+          "label": "New York"
+        },
+        {
+          "id": "return",
+          "label": "London return"
+        }
+      ],
+      "edges": [
+        {
+          "id": "leg-1",
+          "origin": "start",
+          "destination": "suez",
+          "mode": "mixed",
+          "witness": "budget",
+          "kind": "range",
+          "lowHours": 168,
+          "highHours": 168,
+          "basis": "planned"
+        },
+        {
+          "id": "leg-2",
+          "origin": "suez",
+          "destination": "bombay",
+          "mode": "sea",
+          "witness": "budget",
+          "kind": "range",
+          "lowHours": 312,
+          "highHours": 312,
+          "basis": "planned"
+        },
+        {
+          "id": "leg-3",
+          "origin": "bombay",
+          "destination": "calcutta",
+          "mode": "rail",
+          "witness": "budget",
+          "kind": "range",
+          "lowHours": 72,
+          "highHours": 72,
+          "basis": "planned"
+        },
+        {
+          "id": "leg-4",
+          "origin": "calcutta",
+          "destination": "hong-kong",
+          "mode": "sea",
+          "witness": "budget",
+          "kind": "range",
+          "lowHours": 312,
+          "highHours": 312,
+          "basis": "planned"
+        },
+        {
+          "id": "leg-5",
+          "origin": "hong-kong",
+          "destination": "yokohama",
+          "mode": "sea",
+          "witness": "budget",
+          "kind": "range",
+          "lowHours": 144,
+          "highHours": 144,
+          "basis": "planned"
+        },
+        {
+          "id": "leg-6",
+          "origin": "yokohama",
+          "destination": "san-francisco",
+          "mode": "sea",
+          "witness": "budget",
+          "kind": "range",
+          "lowHours": 528,
+          "highHours": 528,
+          "basis": "planned"
+        },
+        {
+          "id": "leg-7",
+          "origin": "san-francisco",
+          "destination": "new-york",
+          "mode": "rail",
+          "witness": "budget",
+          "kind": "range",
+          "lowHours": 168,
+          "highHours": 168,
+          "basis": "planned"
+        },
+        {
+          "id": "leg-8",
+          "origin": "new-york",
+          "destination": "return",
+          "mode": "mixed",
+          "witness": "budget",
+          "kind": "range",
+          "lowHours": 216,
+          "highHours": 216,
+          "basis": "planned"
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "budget",
+          "source": "v3",
+          "locator": "Newspaper table at Reform Club",
+          "claim": "Eight scheduled legs sum to eighty days. Mixed travel includes both train and steamer.",
+          "evidence": "primary"
+        },
+        {
+          "id": "meridian",
+          "source": "v24",
+          "locator": "General Grant, 23 November",
+          "claim": "At 180° the narrator reports 52 days used and 28 left. Half the longitude does not imply half the days.",
+          "evidence": "primary"
+        },
+        {
+          "id": "correction",
+          "source": "v37",
+          "locator": "Closing explanation of the wager",
+          "claim": "Arrival is Friday 20 Dec in London, Saturday 21 Dec in Fogg’s reckoning. Solar passages count 79 in London and 80 for Fogg. The club return occurs Saturday.",
+          "evidence": "primary"
+        }
+      ],
+      "calendar": [
+        {
+          "witness": "budget",
+          "eastDegrees": 0,
+          "clock": "London departure"
+        },
+        {
+          "witness": "meridian",
+          "eastDegrees": 180,
+          "clock": "Pacific crossing"
+        },
+        {
+          "witness": "correction",
+          "eastDegrees": 360,
+          "clock": "London arrival"
+        }
+      ],
+      "limit": "Public Towle HTML consulted. Travel budget and retrospective meridian counts use separate layers. No implied modern time zone or exact date-line boundary."
+    },
+    {
+      "id": "expanse-rendezvous",
+      "work": "The Expanse · Leviathan Wakes",
+      "frame": "Stationary endpoints in a hypothetical local inertial frame · hours",
+      "origin": "knight",
+      "cutHours": [
+        5e-05,
+        0.25,
+        0.5,
+        1,
+        2,
+        4
+      ],
+      "nodes": [
+        {
+          "id": "knight",
+          "label": "Knight launch scenario"
+        },
+        {
+          "id": "beacon",
+          "label": "Beacon vicinity"
+        },
+        {
+          "id": "canterbury",
+          "label": "Canterbury before diversion"
+        }
+      ],
+      "edges": [
+        {
+          "id": "diversion",
+          "origin": "canterbury",
+          "destination": "knight",
+          "mode": "ship",
+          "witness": "forecast",
+          "kind": "unknown"
+        },
+        {
+          "id": "transfer",
+          "origin": "knight",
+          "destination": "beacon",
+          "mode": "ship",
+          "witness": "assumptions",
+          "kind": "flip",
+          "distanceKm": 50000,
+          "properAcceleration": 9.81,
+          "basis": "inferred"
+        },
+        {
+          "id": "pulse",
+          "origin": "knight",
+          "destination": "beacon",
+          "mode": "light",
+          "witness": "assumptions",
+          "kind": "signal",
+          "distanceKm": 50000,
+          "basis": "inferred"
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "forecast",
+          "source": "e1",
+          "locator": "Ch. 1, bridge, McDowell requests diversion options",
+          "claim": "The proposed Canterbury burn takes most of two days to come within 50,000 km. Holden says the Knight can handle that remaining distance in vacuum.",
+          "evidence": "primary"
+        },
+        {
+          "id": "assumptions",
+          "source": "e1",
+          "locator": "Design experiment on ch. 1 range limit",
+          "claim": "Place the shuttle at the maximum stated separation. Use one illustrative constant proper acceleration of 9.81 m/s² with a symmetric flip. Include the light travel floor.",
+          "evidence": "inferred"
+        },
+        {
+          "id": "equation",
+          "source": "sr",
+          "locator": "Distance and time from rest",
+          "claim": "Apply the constant proper acceleration solution twice with equal half-distances.",
+          "evidence": "secondary"
+        }
+      ],
+      "calendar": [],
+      "limit": "Only the chapter 1 sample was consulted for the forecast. This idealized 50,000 km transfer uses the limiting case of the quoted bound. No measured acceleration, achieved separation, actual flight time, FTL or stationary endpoints are claimed."
+    }
+  ],
+  "selfCheck": "import json,math,heapq,copy\nfrom pathlib import Path\np=json.loads(Path(\"research/diagrams-v3/isochrone.json\").read_text())\nC=299792458\ndef costs(edge):\n    k=edge[\"kind\"]\n    if k==\"unknown\":return None\n    if k==\"range\":\n        a,b=edge[\"lowHours\"],edge[\"highHours\"]\n        assert 0<=a<=b and math.isfinite(b)\n        return a,b\n    d=edge[\"distanceKm\"]*1000\n    assert d>0 and edge[\"basis\"]==\"inferred\"\n    if k==\"signal\": t=d/C\n    else:\n        a=edge[\"properAcceleration\"]\n        assert a>0 and k==\"flip\"\n        t=math.sqrt(4*d/a+(d/C)**2)\n        proper=4*C/a*math.asinh(math.sqrt(a*d)/(2*C))\n        assert d/C<t and 0<proper<=t+1e-9\n    return t/3600,t/3600\ndef reach(row,allowed,end):\n    q=[(0,row[\"origin\"])]\n    dist={}\n    while q:\n        t,n=heapq.heappop(q)\n        if n in dist:continue\n        dist[n]=t\n        for e in row[\"edges\"]:\n            if e[\"id\"] not in allowed or e[\"origin\"]!=n:continue\n            w=costs(e)\n            if w is not None:heapq.heappush(q,(t+w[end],e[\"destination\"]))\n    return dist\ndef validate(row):\n    for k in (\"nodes\",\"edges\",\"witnesses\"):\n        assert len(set(v[\"id\"] for v in row[k]))==len(row[k])\n    nodes={v[\"id\"] for v in row[\"nodes\"]}\n    witnesses={w[\"id\"]:w for w in row[\"witnesses\"]}\n    assert row[\"origin\"] in nodes\n    assert all(w[\"source\"] in {c[\"id\"] for c in p[\"citations\"]} for w in witnesses.values())\n    assert sorted(set(row[\"cutHours\"]))==row[\"cutHours\"] and min(row[\"cutHours\"])>0\n    assert all(x[\"witness\"] in witnesses for x in row[\"calendar\"])\n    for edge in row[\"edges\"]:\n        assert {edge[\"origin\"],edge[\"destination\"]}<=nodes and edge[\"origin\"]!=edge[\"destination\"]\n        assert edge[\"witness\"] in witnesses\n        assert witnesses[edge[\"witness\"]][\"evidence\"]!=\"disputed\"\n        costs(edge)\n    if row[\"id\"]==\"dracula-dispatch\":\n        assert reach(row,[\"express\"],0)[\"varna\"]==48 and reach(row,[\"express\"],1)[\"varna\"]==96\n        assert reach(row,[\"cable\"],1)[\"varna\"]==24\n        assert all(costs(x)==None for x in row[\"edges\"] if x[\"id\"] in {\"delay-only\",\"sailing\"})\n    if row[\"id\"]==\"verne-east\":\n        assert [x[\"eastDegrees\"]*4 for x in row[\"calendar\"]]==[0,720,1440]\n        assert all(x[\"basis\"]==\"planned\" for x in row[\"edges\"])\n        for end in [0,1]:assert reach(row,[x[\"id\"] for x in row[\"edges\"]],end)[\"return\"]==1920\n    if row[\"id\"]==\"expanse-rendezvous\":\n        a=reach(row,[\"transfer\"],0)[\"beacon\"]*3600\n        b=reach(row,[\"pulse\"],0)[\"beacon\"]*3600\n        assert 4515<a<4516 and 0.166<b<0.167\nrows=p[\"datasets\"]\nassert len({r[\"id\"] for r in rows})==3\nfor r in rows:validate(r)\ncases=[(0,\"edges\",0,\"highHours\",47),(0,\"edges\",1,\"witness\",\"rejected\"),(0,\"edges\",2,\"origin\",\"ghost\"),(1,\"edges\",5,\"highHours\",529),(1,\"calendar\",2,\"eastDegrees\",-360),(2,\"edges\",1,\"properAcceleration\",0),(2,\"edges\",1,\"basis\",\"reported\"),(2,\"edges\",2,\"distanceKm\",500)]\nfor i,k,j,a,b in cases:\n    row=copy.deepcopy(rows[i])\n    row[k][j][a]=b\n    try:validate(row)\n    except AssertionError:pass\n    else:raise ValueError((i,k,j,a))\ndef luminance(col):\n    v=[int(col[j:j+2],16)/255 for j in (1,3,5)]\n    return sum(w*(t/12.92 if t<=0.04045 else ((t+0.055)/1.055)**2.4) for t,w in zip(v,[0.2126,0.7152,0.0722]))\nfor color in p[\"drawing\"][\"inks\"]:\n    assert 1.05/(luminance(color)+0.05)>=4.5\nprint(\"Three datasets, eight rejected mutations, all ink contrasts passed\")",
+  "drawing": {
+    "viewBox": [
+      0,
+      0,
+      1200,
+      800
+    ],
+    "center": [
+      390,
+      400
+    ],
+    "radius": 310,
+    "inks": [
+      "#182433",
+      "#00596B",
+      "#963A14"
+    ],
+    "paper": "#FFFFFF",
+    "dash": [
+      7,
+      5
+    ],
+    "minHit": 44
+  },
+  "presets": [
+    {
+      "dataset": "dracula-dispatch",
+      "origin": "london",
+      "edges": [
+        "express",
+        "cable"
+      ],
+      "budgetHours": 24
+    },
+    {
+      "dataset": "dracula-dispatch",
+      "origin": "varna",
+      "edges": [
+        "demeter-first",
+        "demeter-next"
+      ],
+      "budgetHours": 120
+    },
+    {
+      "dataset": "dracula-dispatch",
+      "origin": "antwerp",
+      "edges": [
+        "delay-only"
+      ],
+      "budgetHours": 24
+    },
+    {
+      "dataset": "dracula-dispatch",
+      "origin": "varna",
+      "edges": [
+        "redirect-rail"
+      ],
+      "budgetHours": 24
+    },
+    {
+      "dataset": "dracula-dispatch",
+      "origin": "london",
+      "edges": [
+        "sailing"
+      ],
+      "budgetHours": 120
+    },
+    {
+      "dataset": "verne-east",
+      "origin": "start",
+      "edges": [
+        "leg-1",
+        "leg-2",
+        "leg-3",
+        "leg-4",
+        "leg-5",
+        "leg-6",
+        "leg-7",
+        "leg-8"
+      ],
+      "budgetHours": 1248
+    },
+    {
+      "dataset": "expanse-rendezvous",
+      "origin": "knight",
+      "edges": [
+        "transfer",
+        "pulse"
+      ],
+      "budgetHours": 1
+    },
+    {
+      "dataset": "expanse-rendezvous",
+      "origin": "canterbury",
+      "edges": [
+        "diversion"
+      ],
+      "budgetHours": 48
+    }
+  ]
+}

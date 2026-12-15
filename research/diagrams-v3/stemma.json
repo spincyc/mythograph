@@ -1,0 +1,1055 @@
+{
+  "title": "Stemma and parallel readings",
+  "grammar": "stemma",
+  "summary": "Separate hypotheses of descent from alignment. Swapping the copy text reverses a relative addition while leaving witness order and evidence intact.",
+  "confidence": "Selected edition readings and local Douay-Rheims verses checked directly. The Shakespeare transcriptions vary in normalization. No diplomatic collation of physical books, lost exemplars or determination of Synoptic priority.",
+  "targets": [
+    "frankenstein",
+    "hamlet",
+    "engDRA"
+  ],
+  "citations": [
+    {
+      "id": "pg41445",
+      "label": "Shelley, Frankenstein 1818, PG 41445, physical lines including header",
+      "url": "https://www.gutenberg.org/cache/epub/41445/pg41445.txt",
+      "type": "primary",
+      "sha256": "85a886149fa00299886418735122ffe3948bd9c1a14d9c501047787b5067db88"
+    },
+    {
+      "id": "pg42324",
+      "label": "Shelley, Frankenstein 1831, PG 42324, physical lines including header",
+      "url": "https://www.gutenberg.org/cache/epub/42324/pg42324.txt",
+      "type": "primary",
+      "sha256": "a94b1be5cf19ad0b9965577b86f683f8ee898bb8b0effe964bbd7421cd80abb5"
+    },
+    {
+      "id": "ise-q1-7",
+      "label": "Bevington, Internet Shakespeare Editions, Ham_Q1, 7",
+      "url": "https://internetshakespeare.uvic.ca/doc/Ham_Q1/scene/7/index.html",
+      "type": "primary",
+      "sha256": "d5db9318493d0cbf4468ce58196b0852c77303887136562796c9d78adce3a23a"
+    },
+    {
+      "id": "ise-q2-22",
+      "label": "Bevington, Internet Shakespeare Editions, Ham_Q2, 2.2",
+      "url": "https://internetshakespeare.uvic.ca/doc/Ham_Q2/scene/2.2/index.html",
+      "type": "primary",
+      "sha256": "e9f71165cde74b14ab15703dd03953355ed35973f0d50953e348e7680bbfe2e1"
+    },
+    {
+      "id": "ise-q2-31",
+      "label": "Bevington, Internet Shakespeare Editions, Ham_Q2, 3.1",
+      "url": "https://internetshakespeare.uvic.ca/doc/Ham_Q2/scene/3.1/index.html",
+      "type": "primary",
+      "sha256": "3203f23fcb3f33b0020fce58f39605f26e9ae87491a7d71782af4596499132cf"
+    },
+    {
+      "id": "ise-f1-22",
+      "label": "Bevington, Internet Shakespeare Editions, Ham_F1, 2.2",
+      "url": "https://internetshakespeare.uvic.ca/doc/Ham_F1/scene/2.2/index.html",
+      "type": "primary",
+      "sha256": "c60c716cc85ac6fe172212ec6bbd8efb25676a2acc4821d4dba0e4b8cfb39140"
+    },
+    {
+      "id": "ise-f1-31",
+      "label": "Bevington, Internet Shakespeare Editions, Ham_F1, 3.1",
+      "url": "https://internetshakespeare.uvic.ca/doc/Ham_F1/scene/3.1/index.html",
+      "type": "primary",
+      "sha256": "b0fa2218a48bc17d9e85528979e9df634c42d825fe97660369101dcbebf0ce18"
+    },
+    {
+      "id": "ise",
+      "label": "Bevington, Hamlet, The Texts §§1–4",
+      "url": "https://internetshakespeare.uvic.ca/m/doc/Ham_TextIntro/",
+      "type": "secondary"
+    },
+    {
+      "id": "dra",
+      "label": "Douay-Rheims 1899, local eBible transcription, physical lines",
+      "url": "https://github.com/spincyc/mythograph/blob/be134d7c224d6ffb264c7a81d632bf03e9d35725/data/bible/dra.txt",
+      "type": "primary",
+      "sha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0"
+    },
+    {
+      "id": "tei",
+      "label": "TEI P5 Critical Apparatus, readings and witnesses",
+      "url": "https://tei-c.org/release/doc/tei-p5-doc/en/html/TC.html",
+      "type": "secondary"
+    },
+    {
+      "id": "wcag",
+      "label": "WCAG 2.2 SC 1.4.3 and 1.4.11",
+      "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+      "type": "secondary"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]+$"
+      },
+      "baselineWitness": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]+$"
+      },
+      "witnesses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]+$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "edition": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "edition"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 2,
+        "uniqueItems": true
+      },
+      "hypotheses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]+$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]+$"
+                  },
+                  "parent": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]+$"
+                  },
+                  "child": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]+$"
+                  },
+                  "kind": {
+                    "enum": [
+                      "revision",
+                      "exemplar",
+                      "translation",
+                      "contamination"
+                    ]
+                  },
+                  "evidence": {
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "inferred",
+                      "disputed"
+                    ]
+                  },
+                  "source": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]+$"
+                  },
+                  "locator": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "parent",
+                  "child",
+                  "kind",
+                  "evidence",
+                  "source",
+                  "locator"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "edges"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "loci": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]+$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "readings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "witness": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]+$"
+                  },
+                  "state": {
+                    "enum": [
+                      "present",
+                      "absent",
+                      "lacuna",
+                      "unexamined"
+                    ]
+                  },
+                  "source": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]+$"
+                  },
+                  "locator": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "ordinal": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1
+                  },
+                  "key": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  },
+                  "display": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  },
+                  "form": {
+                    "enum": [
+                      "excerpt",
+                      "gloss",
+                      "none"
+                    ]
+                  },
+                  "evidence": {
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "inferred",
+                      "disputed"
+                    ]
+                  }
+                },
+                "required": [
+                  "witness",
+                  "state",
+                  "source",
+                  "locator",
+                  "ordinal",
+                  "key",
+                  "display",
+                  "form",
+                  "evidence"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "state": {
+                          "const": "present"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "ordinal": {
+                          "type": "integer"
+                        },
+                        "key": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "display": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "form": {
+                          "enum": [
+                            "excerpt",
+                            "gloss"
+                          ]
+                        }
+                      }
+                    },
+                    "else": {
+                      "properties": {
+                        "key": {
+                          "const": null
+                        },
+                        "ordinal": {
+                          "const": null
+                        },
+                        "display": {
+                          "const": null
+                        },
+                        "form": {
+                          "const": "none"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "minItems": 2,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "readings"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "id",
+      "baselineWitness",
+      "witnesses",
+      "hypotheses",
+      "loci"
+    ],
+    "additionalProperties": false,
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "datasets": [
+    {
+      "id": "frankenstein-editions",
+      "baselineWitness": "fr18",
+      "witnesses": [
+        {
+          "id": "fr18",
+          "label": "1818",
+          "edition": "Lackington et al., three volumes"
+        },
+        {
+          "id": "fr31",
+          "label": "1831",
+          "edition": "Colburn and Bentley, revised"
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "independent",
+          "label": "Suspend all dependency judgments",
+          "edges": []
+        },
+        {
+          "id": "authorial",
+          "label": "Revision family, intervening states elided",
+          "edges": [
+            {
+              "id": "early-late",
+              "parent": "fr18",
+              "child": "fr31",
+              "kind": "revision",
+              "source": "pg42324",
+              "locator": "Introduction 254–263, author on alterations. Direct printer’s copy undetermined.",
+              "evidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "loci": [
+        {
+          "id": "introduction",
+          "label": "Signed account of composition",
+          "readings": [
+            {
+              "witness": "fr18",
+              "source": "pg41445",
+              "locator": "Title through Preface and start of Letter I",
+              "ordinal": null,
+              "key": null,
+              "display": null,
+              "form": "none",
+              "state": "absent",
+              "evidence": "primary"
+            },
+            {
+              "witness": "fr31",
+              "source": "pg42324",
+              "locator": "Introduction 232–263",
+              "ordinal": 1,
+              "key": "genesis",
+              "display": "Mary describes the vision and revisions.",
+              "form": "gloss",
+              "state": "present",
+              "evidence": "primary"
+            }
+          ]
+        },
+        {
+          "id": "parentage",
+          "label": "Elizabeth’s parentage",
+          "readings": [
+            {
+              "witness": "fr18",
+              "source": "pg41445",
+              "locator": "I.i 746–758",
+              "ordinal": 1,
+              "key": "niece",
+              "display": "Daughter of Victor’s paternal aunt",
+              "form": "gloss",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "fr31",
+              "source": "pg42324",
+              "locator": "Ch. 1 1039–1052",
+              "ordinal": 2,
+              "key": "milan",
+              "display": "Milanese nobleman and German mother",
+              "form": "gloss",
+              "state": "present",
+              "evidence": "primary"
+            }
+          ]
+        },
+        {
+          "id": "remarriage",
+          "label": "Father requests care before remarrying",
+          "readings": [
+            {
+              "witness": "fr18",
+              "source": "pg41445",
+              "locator": "I.i 750–758",
+              "ordinal": 2,
+              "key": "request",
+              "display": "The widower requests care by letter.",
+              "form": "gloss",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "fr31",
+              "source": "pg42324",
+              "locator": "Ch. 1 1039–1076, foster account",
+              "ordinal": null,
+              "key": null,
+              "display": null,
+              "form": "none",
+              "state": "absent",
+              "evidence": "primary"
+            }
+          ]
+        },
+        {
+          "id": "household",
+          "label": "Entry into the household",
+          "readings": [
+            {
+              "witness": "fr18",
+              "source": "pg41445",
+              "locator": "I.i 760–770",
+              "ordinal": 3,
+              "key": "joins",
+              "display": "Father goes to Italy to collect her.",
+              "form": "gloss",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "fr31",
+              "source": "pg42324",
+              "locator": "Ch. 1 1053–1076",
+              "ordinal": 3,
+              "key": "joins",
+              "display": "Mother brings her home. Cousin becomes a familiar name.",
+              "form": "gloss",
+              "state": "present",
+              "evidence": "primary"
+            }
+          ]
+        },
+        {
+          "id": "animation",
+          "label": "November incipit in Victor’s story",
+          "readings": [
+            {
+              "witness": "fr18",
+              "source": "pg41445",
+              "locator": "I.iv 1425",
+              "ordinal": 4,
+              "key": "november",
+              "display": "a dreary night of November",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "fr31",
+              "source": "pg42324",
+              "locator": "Ch. 5 1790, excluding Introduction 235",
+              "ordinal": 4,
+              "key": "november",
+              "display": "a dreary night of November",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hamlet-prints",
+      "baselineWitness": "q2",
+      "witnesses": [
+        {
+          "id": "q2",
+          "label": "Q2",
+          "edition": "1604, ISE Ham_Q2"
+        },
+        {
+          "id": "q1",
+          "label": "Q1",
+          "edition": "1603, ISE Ham_Q1"
+        },
+        {
+          "id": "f1",
+          "label": "F1",
+          "edition": "1623, ISE Ham_F1"
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "independent",
+          "label": "Suspend all dependency judgments",
+          "edges": []
+        }
+      ],
+      "loci": [
+        {
+          "id": "players",
+          "label": "Self-reproach after the players",
+          "readings": [
+            {
+              "witness": "q2",
+              "source": "ise-q2-22",
+              "locator": "2.2 1511",
+              "ordinal": 1,
+              "key": "rogue",
+              "display": "rogue",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "q1",
+              "source": "ise-q1-7",
+              "locator": "scene 7 1133",
+              "ordinal": 6,
+              "key": "idiot",
+              "display": "dunghill idiote",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "f1",
+              "source": "ise-f1-22",
+              "locator": "2.2 1590",
+              "ordinal": 1,
+              "key": "rogue",
+              "display": "Rogue",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            }
+          ]
+        },
+        {
+          "id": "opening",
+          "label": "Soliloquy pivot",
+          "readings": [
+            {
+              "witness": "q2",
+              "source": "ise-q2-31",
+              "locator": "3.1 1630",
+              "ordinal": 2,
+              "key": "question",
+              "display": "question",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "q1",
+              "source": "ise-q1-7",
+              "locator": "scene 7 836",
+              "ordinal": 1,
+              "key": "point",
+              "display": "point",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "f1",
+              "source": "ise-f1-31",
+              "locator": "3.1 1710",
+              "ordinal": 2,
+              "key": "question",
+              "display": "Question",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            }
+          ]
+        },
+        {
+          "id": "oppression",
+          "label": "Catalogue of wrongs",
+          "readings": [
+            {
+              "witness": "q2",
+              "source": "ise-q2-31",
+              "locator": "3.1 1645",
+              "ordinal": 3,
+              "key": "proud",
+              "display": "proud",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "q1",
+              "source": "ise-q1-7",
+              "locator": "scene 7 846",
+              "ordinal": 2,
+              "key": "rich",
+              "display": "right rich",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "f1",
+              "source": "ise-f1-31",
+              "locator": "3.1 1725",
+              "ordinal": 3,
+              "key": "poor",
+              "display": "poore",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            }
+          ]
+        },
+        {
+          "id": "quietus",
+          "label": "Release",
+          "readings": [
+            {
+              "witness": "q2",
+              "source": "ise-q2-31",
+              "locator": "3.1 1649",
+              "ordinal": 4,
+              "key": "quietus",
+              "display": "quietus",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "q1",
+              "source": "ise-q1-7",
+              "locator": "scene 7 851",
+              "ordinal": 4,
+              "key": "quietus",
+              "display": "Quietus",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "f1",
+              "source": "ise-f1-31",
+              "locator": "3.1 1729",
+              "ordinal": 4,
+              "key": "quietus",
+              "display": "Quietus",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            }
+          ]
+        },
+        {
+          "id": "burden",
+          "label": "Weary life",
+          "readings": [
+            {
+              "witness": "q2",
+              "source": "ise-q2-31",
+              "locator": "3.1 1651",
+              "ordinal": 5,
+              "key": "life",
+              "display": "weary life",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "q1",
+              "source": "ise-q1-7",
+              "locator": "scene 7 850",
+              "ordinal": 3,
+              "key": "life",
+              "display": "weary life",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "f1",
+              "source": "ise-f1-31",
+              "locator": "3.1 1731",
+              "ordinal": 5,
+              "key": "life",
+              "display": "weary life",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            }
+          ]
+        },
+        {
+          "id": "scope",
+          "label": "Universal tail after cowards",
+          "readings": [
+            {
+              "witness": "q2",
+              "source": "ise-q2-31",
+              "locator": "3.1 1657–58",
+              "ordinal": null,
+              "key": null,
+              "display": null,
+              "form": "none",
+              "state": "absent",
+              "evidence": "primary"
+            },
+            {
+              "witness": "q1",
+              "source": "ise-q1-7",
+              "locator": "7 857",
+              "ordinal": 5,
+              "key": "all",
+              "display": "of vs all",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "f1",
+              "source": "ise-f1-31",
+              "locator": "3.1 1737",
+              "ordinal": 6,
+              "key": "all",
+              "display": "of vs all",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dra-baptism",
+      "baselineWitness": "mat",
+      "witnesses": [
+        {
+          "id": "mat",
+          "label": "Matthew",
+          "edition": "DRA 1899 MAT 3:16–17"
+        },
+        {
+          "id": "mar",
+          "label": "Mark",
+          "edition": "DRA 1899 MAR 1:10–11"
+        },
+        {
+          "id": "luk",
+          "label": "Luke",
+          "edition": "DRA 1899 LUK 3:21–22"
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "independent",
+          "label": "Suspend all dependency judgments",
+          "edges": []
+        }
+      ],
+      "loci": [
+        {
+          "id": "prayer",
+          "label": "Prayer at baptism",
+          "readings": [
+            {
+              "witness": "mat",
+              "source": "dra",
+              "locator": "MAT 3:16",
+              "ordinal": null,
+              "key": null,
+              "display": null,
+              "form": "none",
+              "state": "absent",
+              "evidence": "primary"
+            },
+            {
+              "witness": "mar",
+              "source": "dra",
+              "locator": "MAR 1:10",
+              "ordinal": null,
+              "key": null,
+              "display": null,
+              "form": "none",
+              "state": "absent",
+              "evidence": "primary"
+            },
+            {
+              "witness": "luk",
+              "source": "dra",
+              "locator": "LUK 3:21",
+              "ordinal": 1,
+              "key": "praying",
+              "display": "praying",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            }
+          ]
+        },
+        {
+          "id": "dove",
+          "label": "Simile",
+          "readings": [
+            {
+              "witness": "mat",
+              "source": "dra",
+              "locator": "MAT 3:16",
+              "ordinal": 1,
+              "key": "as a dove",
+              "display": "as a dove",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "mar",
+              "source": "dra",
+              "locator": "MAR 1:10",
+              "ordinal": 1,
+              "key": "as a dove",
+              "display": "as a dove",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "luk",
+              "source": "dra",
+              "locator": "LUK 3:22",
+              "ordinal": 2,
+              "key": "as a dove",
+              "display": "as a dove",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            }
+          ]
+        },
+        {
+          "id": "voice",
+          "label": "Address",
+          "readings": [
+            {
+              "witness": "mat",
+              "source": "dra",
+              "locator": "MAT 3:17",
+              "ordinal": 2,
+              "key": "This is",
+              "display": "This is",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "mar",
+              "source": "dra",
+              "locator": "MAR 1:11",
+              "ordinal": 2,
+              "key": "Thou art",
+              "display": "Thou art",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "luk",
+              "source": "dra",
+              "locator": "LUK 3:22",
+              "ordinal": 3,
+              "key": "Thou art",
+              "display": "Thou art",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            }
+          ]
+        },
+        {
+          "id": "pleasure",
+          "label": "Relative or personal pronoun",
+          "readings": [
+            {
+              "witness": "mat",
+              "source": "dra",
+              "locator": "MAT 3:17",
+              "ordinal": 3,
+              "key": "in whom",
+              "display": "in whom",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "mar",
+              "source": "dra",
+              "locator": "MAR 1:11",
+              "ordinal": 3,
+              "key": "in thee",
+              "display": "in thee",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            },
+            {
+              "witness": "luk",
+              "source": "dra",
+              "locator": "LUK 3:22",
+              "ordinal": 4,
+              "key": "in thee",
+              "display": "in thee",
+              "form": "excerpt",
+              "state": "present",
+              "evidence": "primary"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "palette": [
+    "#fffaf0",
+    "#212d3d",
+    "#854211",
+    "#005969"
+  ],
+  "selfCheck": "from pathlib import Path\nimport json,copy,hashlib\nd=json.loads(Path('research/diagrams-v3/stemma.json').read_text())\nsources={c['id']:c for c in d['citations']}\nraw=Path('data/bible/dra.txt').read_bytes()\nassert hashlib.sha256(raw).hexdigest()==sources['dra']['sha256']\nverses={r.split(' ',2)[0]+' '+r.split(' ',2)[1]:r.split(' ',2)[2] for r in raw.decode().splitlines() if r}\ndef validate(a):\n    w={x['id'] for x in a['witnesses']}\n    assert a['baselineWitness'] in w and len(w)==len(a['witnesses'])\n    positions={k:set() for k in w}\n    for t in a['loci']:\n        assert len(t['readings'])==len(w) and {r['witness'] for r in t['readings']}==w\n        for r in t['readings']:\n            assert r['source'] in sources\n            seen=positions[r['witness']]\n            if r['state']=='present':\n                assert r['key'] and r['display'] and r['ordinal'] and r['ordinal'] not in seen\n                seen.add(r['ordinal'])\n                if r['source']=='dra':assert r['display'] in verses[r['locator']]\n            else:assert r['key']==r['ordinal']==r['display']==None\n    for tree in a['hypotheses']:\n        left=w.copy()\n        assert all({e['parent'],e['child']}<=w and e['source'] in sources for e in tree['edges'])\n        while left:\n            heads=left-{e['child'] for e in tree['edges'] if e['parent'] in left}\n            assert heads\n            left-=heads\ndef compare(x,y):\n    if {x['state'],y['state']}-{'present','absent'}:return '?'\n    if x['state']!=y['state']:return '+' if y['state']=='present' else '-'\n    if x['state']=='absent':return '∅'\n    return '=' if x['key']==y['key'] else '≠'\na,b,c=d['datasets']\nfor ex in [a,b,c]:validate(ex)\nu,v=a['loci'][0]['readings']\nassert compare(u,v)=='+' and compare(v,u)=='-' and compare(v,dict(u,state='lacuna'))=='?'\nassert b['loci'][0]['readings'][1]['ordinal']>b['loci'][1]['readings'][1]['ordinal']\nfor i in range(3):\n    x=copy.deepcopy([a,b,c][i])\n    if i==0:x['hypotheses'][1]['edges'][0]['child']='fr18'\n    if i==1:x['loci'][0]['readings'][0]['ordinal']=2\n    if i==2:x['loci'][2]['readings'][0]['locator']='MAR 1:11'\n    try:validate(x)\n    except AssertionError:continue\n    raise AssertionError(i)\ndef lum(h):\n    v=[int(h[i:i+2],16)/255 for i in (1,3,5)]\n    return sum(k*(n/12.92 if n<=0.04045 else ((n+0.055)/1.055)**2.4) for k,n in zip((.2126,.7152,.0722),v))\nfor h in d['palette'][1:]:assert (lum(d['palette'][0])+.05)/(lum(h)+.05)>4.5\nprint('3 apparatuses, 3 mutations, reference reversal, lacuna and contrast passed')\n\ndef inversions(ex,w1,w2):\n    from itertools import combinations\n    rows=[(r['id'],{x['witness']:x['ordinal'] for x in r['readings'] if x['state']=='present'}) for r in ex['loci']]\n    return [(k,l) for (k,p),(l,q) in combinations(rows,2) if {w1,w2}<=p.keys()&q.keys() and (p[w1]-q[w1])*(p[w2]-q[w2])<0]\nassert len(inversions(b,'q1','q2'))==5 and not inversions(b,'q2','f1')\nfor ex,p in zip(d['datasets'],d['presets'],strict=True):\n    assert p['dataset']==ex['id'] and {p['base'],p['order']}<={w['id'] for w in ex['witnesses']}\n    assert p['focus'] in {r['id'] for r in ex['loci']} and p['hypothesis'] in {h['id'] for h in ex['hypotheses']}\n",
+  "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+  "number": 16,
+  "presets": [
+    {
+      "id": "origin-swap",
+      "dataset": "frankenstein-editions",
+      "base": "fr31",
+      "focus": "parentage",
+      "order": "fr18",
+      "hypothesis": "authorial"
+    },
+    {
+      "id": "move-players",
+      "dataset": "hamlet-prints",
+      "base": "q2",
+      "focus": "players",
+      "order": "q1",
+      "hypothesis": "independent"
+    },
+    {
+      "id": "change-pronoun",
+      "dataset": "dra-baptism",
+      "base": "mar",
+      "focus": "voice",
+      "order": "mat",
+      "hypothesis": "independent"
+    }
+  ],
+  "drawing": {
+    "viewBox": [
+      0,
+      0,
+      1400,
+      960
+    ],
+    "rowStep": 58,
+    "rankStep": 62,
+    "columnMin": 210,
+    "labelWidth": 244,
+    "gutterTracks": 4,
+    "hitMinimumCSS": 44,
+    "inkRoles": [
+      "paper",
+      "text",
+      "variant",
+      "alignment"
+    ],
+    "print": "A3 landscape"
+  }
+}

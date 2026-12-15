@@ -1,0 +1,1377 @@
+{
+  "title": "When a narrowing ribbon means rescue",
+  "summary": "A route carries separate stocks, losses and transfers. Compare Tolstoy’s retreat with an independent transcription, keep two versions of Coltaine’s last stand and test why two fewer swimmers means recovery.",
+  "confidence": "Direct checks of the Maude translation and Gutenberg Melville. Malazan counts are secondary and disputed. Drawing, grouping and synthetic geometry are design judgments.",
+  "targets": [
+    "war-and-peace",
+    "malazan",
+    "moby-dick"
+  ],
+  "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+  "citations": [
+    {
+      "id": "tolstoy",
+      "type": "primary",
+      "label": "War and Peace, Maude translation, Gutenberg 2600, XIV.16–17",
+      "url": "https://www.gutenberg.org/cache/epub/2600/pg2600.txt"
+    },
+    {
+      "id": "minard",
+      "type": "secondary",
+      "label": "HistData, Minard.troops, cartographic transcription, returning group 1 rows 17–24",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/HistData/Minard.troops.csv"
+    },
+    {
+      "id": "melville",
+      "type": "primary",
+      "label": "Moby-Dick, Gutenberg 2701, 109, 115, 133–135 and Epilogue",
+      "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt"
+    },
+    {
+      "id": "early",
+      "type": "secondary",
+      "label": "Malazan Wiki, Battle of Bat’rol, force composition",
+      "url": "https://malazan.fandom.com/wiki/Battle_of_Bat%27rol"
+    },
+    {
+      "id": "late",
+      "type": "secondary",
+      "label": "Malazan Explorer, Deadhouse Gates chapter guide, 16, 19–21",
+      "url": "https://www.malazanexplorer.com/pages/sources/02-deadhouse-gates"
+    },
+    {
+      "id": "barrow",
+      "type": "secondary",
+      "label": "SuperSummary, Deadhouse Gates, last stand at Aren",
+      "url": "https://www.supersummary.com/deadhouse-gates/summary/"
+    },
+    {
+      "id": "barrow-two",
+      "type": "secondary",
+      "label": "Malazan Wiki, Battle of Barrow, handover to Duiker",
+      "url": "https://malazan.fandom.com/wiki/Battle_of_Barrow"
+    },
+    {
+      "id": "malazan",
+      "type": "inferred",
+      "label": "Editorial chart anchors only, malazan",
+      "url": "https://github.com/spincyc/mythograph/blob/be134d7c224d6ffb264c7a81d632bf03e9d35725/data/malazan/places.json"
+    },
+    {
+      "id": "moby-dick",
+      "type": "inferred",
+      "label": "Editorial chart anchors only, moby-dick",
+      "url": "https://github.com/spincyc/mythograph/blob/be134d7c224d6ffb264c7a81d632bf03e9d35725/data/moby-dick/places.json"
+    }
+  ],
+  "grammar": "minard",
+  "number": 18,
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "grammar": {
+        "enum": [
+          "minard"
+        ]
+      },
+      "target": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "clock": {
+        "type": "string",
+        "minLength": 1
+      },
+      "access": {
+        "type": "string",
+        "minLength": 1
+      },
+      "routes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "caption": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stops": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "position": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "space": {
+                            "enum": [
+                              "atlas"
+                            ]
+                          },
+                          "sheet": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9-]*$"
+                          },
+                          "pointer": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "space",
+                          "sheet",
+                          "pointer"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "space": {
+                            "enum": [
+                              "transcription"
+                            ]
+                          },
+                          "lon": {
+                            "type": "number",
+                            "minimum": -180,
+                            "maximum": 180
+                          },
+                          "lat": {
+                            "type": "number",
+                            "minimum": -90,
+                            "maximum": 90
+                          }
+                        },
+                        "required": [
+                          "space",
+                          "lon",
+                          "lat"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "space": {
+                            "enum": [
+                              "ordinal"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "space"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "position"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "series": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "cohort": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "metric": {
+                    "enum": [
+                      "stock",
+                      "loss",
+                      "transfer",
+                      "missing",
+                      "surviving"
+                    ]
+                  },
+                  "unit": {
+                    "enum": [
+                      "people",
+                      "barrels",
+                      "boats",
+                      "tonnes",
+                      "rations"
+                    ]
+                  },
+                  "points": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "stop": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9-]*$"
+                        },
+                        "value": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "enum": [
+                                    "count",
+                                    "estimate",
+                                    "gt",
+                                    "lt",
+                                    "atMost",
+                                    "atLeast"
+                                  ]
+                                },
+                                "amount": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "amount"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "enum": [
+                                    "interval"
+                                  ]
+                                },
+                                "low": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "high": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "low",
+                                "high"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "enum": [
+                                    "unknown"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "witnesses": {
+                          "type": "array",
+                          "minItems": 1,
+                          "uniqueItems": true,
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9-]*$"
+                          }
+                        },
+                        "locator": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "evidence": {
+                          "enum": [
+                            "primary",
+                            "secondary",
+                            "disputed",
+                            "inferred"
+                          ]
+                        },
+                        "scope": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "stop",
+                        "value",
+                        "witnesses",
+                        "locator",
+                        "evidence",
+                        "scope"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "cohort",
+                  "metric",
+                  "unit",
+                  "points"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "id",
+            "caption",
+            "stops",
+            "series"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "presets": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "route": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "series": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "stop": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "projection": {
+              "enum": [
+                "ground",
+                "sequence",
+                "ledger"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "route",
+            "series",
+            "stop",
+            "projection"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "id",
+      "grammar",
+      "target",
+      "clock",
+      "access",
+      "routes",
+      "presets"
+    ],
+    "additionalProperties": false
+  },
+  "datasets": [
+    {
+      "id": "minard-retreat",
+      "grammar": "minard",
+      "target": "war-and-peace",
+      "clock": "1812, retreat. Chapter order and transcription vertex order are separate.",
+      "access": "Maude text read directly. The chart transcription is a second account with its own denominator. No identification of row 22 with Tolstoy’s endpoint.",
+      "routes": [
+        {
+          "id": "narrator",
+          "caption": "Moscow to Vyázma, then onward. Place order only.",
+          "stops": [
+            {
+              "id": "moscow",
+              "label": "Moscow",
+              "position": {
+                "space": "ordinal"
+              }
+            },
+            {
+              "id": "vyazma",
+              "label": "Vyázma",
+              "position": {
+                "space": "ordinal"
+              }
+            },
+            {
+              "id": "smolensk",
+              "label": "Smolénsk",
+              "position": {
+                "space": "ordinal"
+              }
+            },
+            {
+              "id": "berezina",
+              "label": "Berëzina",
+              "position": {
+                "space": "ordinal"
+              }
+            },
+            {
+              "id": "vilna",
+              "label": "Vílna",
+              "position": {
+                "space": "ordinal"
+              }
+            }
+          ],
+          "series": [
+            {
+              "id": "french",
+              "cohort": "French army excluding Guards, per narrator",
+              "metric": "stock",
+              "unit": "people",
+              "points": [
+                {
+                  "stop": "moscow",
+                  "value": {
+                    "kind": "estimate",
+                    "amount": 73000
+                  },
+                  "witnesses": [
+                    "tolstoy"
+                  ],
+                  "locator": "XIV.16, second paragraph",
+                  "evidence": "primary",
+                  "scope": "Departure strength in the comparison."
+                },
+                {
+                  "stop": "vyazma",
+                  "value": {
+                    "kind": "estimate",
+                    "amount": 36000
+                  },
+                  "witnesses": [
+                    "tolstoy"
+                  ],
+                  "locator": "XIV.16, second paragraph",
+                  "evidence": "primary",
+                  "scope": "Force remaining under the same exclusion."
+                },
+                {
+                  "stop": "smolensk",
+                  "value": {
+                    "kind": "unknown"
+                  },
+                  "witnesses": [
+                    "tolstoy"
+                  ],
+                  "locator": "XIV.16, second paragraph",
+                  "evidence": "primary",
+                  "scope": "The narrator asserts a pattern. No point census is printed here."
+                },
+                {
+                  "stop": "berezina",
+                  "value": {
+                    "kind": "unknown"
+                  },
+                  "witnesses": [
+                    "tolstoy"
+                  ],
+                  "locator": "XIV.16, second paragraph",
+                  "evidence": "primary",
+                  "scope": "The narrator asserts a pattern. No point census is printed here."
+                },
+                {
+                  "stop": "vilna",
+                  "value": {
+                    "kind": "unknown"
+                  },
+                  "witnesses": [
+                    "tolstoy"
+                  ],
+                  "locator": "XIV.16, second paragraph",
+                  "evidence": "primary",
+                  "scope": "The narrator asserts a pattern. No point census is printed here."
+                }
+              ]
+            },
+            {
+              "id": "fallen",
+              "cohort": "French reported fallen in battle on first leg",
+              "metric": "loss",
+              "unit": "people",
+              "points": [
+                {
+                  "stop": "vyazma",
+                  "value": {
+                    "kind": "atMost",
+                    "amount": 5000
+                  },
+                  "witnesses": [
+                    "tolstoy"
+                  ],
+                  "locator": "XIV.16, second paragraph",
+                  "evidence": "primary",
+                  "scope": "Ceiling across the leg from Moscow. Other absences are unclassified."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cartographer",
+          "caption": "Historical graphic, independent coordinates and cohort",
+          "stops": [
+            {
+              "id": "r17",
+              "label": "Return 17",
+              "position": {
+                "space": "transcription",
+                "lon": 37.7,
+                "lat": 55.7
+              }
+            },
+            {
+              "id": "r18",
+              "label": "Return 18",
+              "position": {
+                "space": "transcription",
+                "lon": 37.5,
+                "lat": 55.7
+              }
+            },
+            {
+              "id": "r19",
+              "label": "Return 19",
+              "position": {
+                "space": "transcription",
+                "lon": 37.0,
+                "lat": 55.0
+              }
+            },
+            {
+              "id": "r20",
+              "label": "Return 20",
+              "position": {
+                "space": "transcription",
+                "lon": 36.8,
+                "lat": 55.0
+              }
+            },
+            {
+              "id": "r21",
+              "label": "Return 21",
+              "position": {
+                "space": "transcription",
+                "lon": 35.4,
+                "lat": 55.3
+              }
+            },
+            {
+              "id": "r22",
+              "label": "Return 22",
+              "position": {
+                "space": "transcription",
+                "lon": 34.3,
+                "lat": 55.2
+              }
+            },
+            {
+              "id": "r23",
+              "label": "Return 23",
+              "position": {
+                "space": "transcription",
+                "lon": 33.3,
+                "lat": 54.8
+              }
+            },
+            {
+              "id": "r24",
+              "label": "Return 24",
+              "position": {
+                "space": "transcription",
+                "lon": 32.0,
+                "lat": 54.6
+              }
+            }
+          ],
+          "series": [
+            {
+              "id": "group-one",
+              "cohort": "Minard returning group 1",
+              "metric": "stock",
+              "unit": "people",
+              "points": [
+                {
+                  "stop": "r17",
+                  "value": {
+                    "kind": "estimate",
+                    "amount": 100000
+                  },
+                  "witnesses": [
+                    "minard"
+                  ],
+                  "locator": "Minard.troops row 17",
+                  "evidence": "secondary",
+                  "scope": "Transcribed survivors at this vertex. Group 1, direction R."
+                },
+                {
+                  "stop": "r18",
+                  "value": {
+                    "kind": "estimate",
+                    "amount": 98000
+                  },
+                  "witnesses": [
+                    "minard"
+                  ],
+                  "locator": "Minard.troops row 18",
+                  "evidence": "secondary",
+                  "scope": "Transcribed survivors at this vertex. Group 1, direction R."
+                },
+                {
+                  "stop": "r19",
+                  "value": {
+                    "kind": "estimate",
+                    "amount": 97000
+                  },
+                  "witnesses": [
+                    "minard"
+                  ],
+                  "locator": "Minard.troops row 19",
+                  "evidence": "secondary",
+                  "scope": "Transcribed survivors at this vertex. Group 1, direction R."
+                },
+                {
+                  "stop": "r20",
+                  "value": {
+                    "kind": "estimate",
+                    "amount": 96000
+                  },
+                  "witnesses": [
+                    "minard"
+                  ],
+                  "locator": "Minard.troops row 20",
+                  "evidence": "secondary",
+                  "scope": "Transcribed survivors at this vertex. Group 1, direction R."
+                },
+                {
+                  "stop": "r21",
+                  "value": {
+                    "kind": "estimate",
+                    "amount": 87000
+                  },
+                  "witnesses": [
+                    "minard"
+                  ],
+                  "locator": "Minard.troops row 21",
+                  "evidence": "secondary",
+                  "scope": "Transcribed survivors at this vertex. Group 1, direction R."
+                },
+                {
+                  "stop": "r22",
+                  "value": {
+                    "kind": "estimate",
+                    "amount": 55000
+                  },
+                  "witnesses": [
+                    "minard"
+                  ],
+                  "locator": "Minard.troops row 22",
+                  "evidence": "secondary",
+                  "scope": "Transcribed survivors at this vertex. Group 1, direction R."
+                },
+                {
+                  "stop": "r23",
+                  "value": {
+                    "kind": "estimate",
+                    "amount": 37000
+                  },
+                  "witnesses": [
+                    "minard"
+                  ],
+                  "locator": "Minard.troops row 23",
+                  "evidence": "secondary",
+                  "scope": "Transcribed survivors at this vertex. Group 1, direction R."
+                },
+                {
+                  "stop": "r24",
+                  "value": {
+                    "kind": "estimate",
+                    "amount": 24000
+                  },
+                  "witnesses": [
+                    "minard"
+                  ],
+                  "locator": "Minard.troops row 24",
+                  "evidence": "secondary",
+                  "scope": "Transcribed survivors at this vertex. Group 1, direction R."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "id": "force",
+          "route": "narrator",
+          "series": "french",
+          "stop": "vyazma",
+          "projection": "sequence"
+        },
+        {
+          "id": "loss-limit",
+          "route": "narrator",
+          "series": "fallen",
+          "stop": "vyazma",
+          "projection": "ledger"
+        },
+        {
+          "id": "original-width",
+          "route": "cartographer",
+          "series": "group-one",
+          "stop": "r22",
+          "projection": "ground"
+        }
+      ]
+    },
+    {
+      "id": "minard-chain",
+      "grammar": "minard",
+      "target": "malazan",
+      "clock": "Deadhouse Gates, chapter sequence within the Chain of Dogs",
+      "access": "No complete licensed text consulted. These are guide claims pending edition checks, including both formulations at the mound. Map positions reuse editorial anchors only.",
+      "routes": [
+        {
+          "id": "chain",
+          "caption": "Civilian column and attrition reports",
+          "stops": [
+            {
+              "id": "hissar",
+              "label": "Hissar",
+              "position": {
+                "space": "atlas",
+                "sheet": "malazan",
+                "pointer": "/settlements/Hissar"
+              }
+            },
+            {
+              "id": "batrol",
+              "label": "Bat’rol",
+              "position": {
+                "space": "atlas",
+                "sheet": "malazan",
+                "pointer": "/estimates/Bat’rol"
+              }
+            },
+            {
+              "id": "vathar",
+              "label": "Vathar River",
+              "position": {
+                "space": "atlas",
+                "sheet": "malazan",
+                "pointer": "/estimates/Vathar River"
+              }
+            },
+            {
+              "id": "sanimon",
+              "label": "Sanimon",
+              "position": {
+                "space": "atlas",
+                "sheet": "malazan",
+                "pointer": "/estimates/Sanimon"
+              }
+            },
+            {
+              "id": "handoff",
+              "label": "Duiker takes charge",
+              "position": {
+                "space": "ordinal"
+              }
+            },
+            {
+              "id": "road",
+              "label": "Aren Way",
+              "position": {
+                "space": "atlas",
+                "sheet": "malazan",
+                "pointer": "/estimates/Aren Way"
+              }
+            },
+            {
+              "id": "gate",
+              "label": "Aren",
+              "position": {
+                "space": "atlas",
+                "sheet": "malazan",
+                "pointer": "/settlements/Aren"
+              }
+            }
+          ],
+          "series": [
+            {
+              "id": "refugees",
+              "cohort": "Civilians being escorted, changing membership",
+              "metric": "stock",
+              "unit": "people",
+              "points": [
+                {
+                  "stop": "batrol",
+                  "value": {
+                    "kind": "gt",
+                    "amount": 40000
+                  },
+                  "witnesses": [
+                    "early"
+                  ],
+                  "locator": "Battle of Bat’rol, opening force description",
+                  "evidence": "secondary",
+                  "scope": "Includes refugees from Hissar and Sialk."
+                },
+                {
+                  "stop": "vathar",
+                  "value": {
+                    "kind": "unknown"
+                  },
+                  "witnesses": [
+                    "late"
+                  ],
+                  "locator": "Chs. 16 and 19, ford and aftermath",
+                  "evidence": "secondary",
+                  "scope": "Loss report only. No retained stock inferred."
+                },
+                {
+                  "stop": "handoff",
+                  "value": {
+                    "kind": "estimate",
+                    "amount": 30000
+                  },
+                  "witnesses": [
+                    "late",
+                    "barrow-two"
+                  ],
+                  "locator": "Ch. 20, Duiker takes charge",
+                  "evidence": "secondary",
+                  "scope": "The civilian transfer precedes entry into Aren."
+                },
+                {
+                  "stop": "gate",
+                  "value": {
+                    "kind": "unknown"
+                  },
+                  "witnesses": [
+                    "late"
+                  ],
+                  "locator": "Ch. 20, Keneb at the gate",
+                  "evidence": "secondary",
+                  "scope": "Duiker reaches safety with the refugees. No second census inferred."
+                }
+              ]
+            },
+            {
+              "id": "ford-loss",
+              "cohort": "Civilian deaths attributed to Vathar",
+              "metric": "loss",
+              "unit": "people",
+              "points": [
+                {
+                  "stop": "vathar",
+                  "value": {
+                    "kind": "gt",
+                    "amount": 20000
+                  },
+                  "witnesses": [
+                    "late"
+                  ],
+                  "locator": "Ch. 19, Vathar retrospect",
+                  "evidence": "secondary",
+                  "scope": "Strict bound on deaths attributed to the crossing."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "barrow",
+          "caption": "Soldiers outside Aren, separate witnesses",
+          "stops": [
+            {
+              "id": "hill",
+              "label": "Burial mound outside Aren",
+              "position": {
+                "space": "ordinal"
+              }
+            }
+          ],
+          "series": [
+            {
+              "id": "strict",
+              "cohort": "Coltaine’s last stand, chapter guide",
+              "metric": "stock",
+              "unit": "people",
+              "points": [
+                {
+                  "stop": "hill",
+                  "value": {
+                    "kind": "lt",
+                    "amount": 400
+                  },
+                  "witnesses": [
+                    "late",
+                    "barrow"
+                  ],
+                  "locator": "Ch. 21, observation from gate tower",
+                  "evidence": "disputed",
+                  "scope": "Explorer gives fewer than 400. The other guide rounds or differs."
+                }
+              ]
+            },
+            {
+              "id": "rounded",
+              "cohort": "Coltaine’s last stand, synopsis",
+              "metric": "stock",
+              "unit": "people",
+              "points": [
+                {
+                  "stop": "hill",
+                  "value": {
+                    "kind": "estimate",
+                    "amount": 400
+                  },
+                  "witnesses": [
+                    "barrow",
+                    "late"
+                  ],
+                  "locator": "SuperSummary, final stand near Aren",
+                  "evidence": "disputed",
+                  "scope": "Synopsis gives 400. Keep alongside the strict upper bound."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "id": "handover",
+          "route": "chain",
+          "series": "refugees",
+          "stop": "handoff",
+          "projection": "sequence"
+        },
+        {
+          "id": "loss-at-ford",
+          "route": "chain",
+          "series": "ford-loss",
+          "stop": "vathar",
+          "projection": "ground"
+        },
+        {
+          "id": "last-stand",
+          "route": "barrow",
+          "series": "strict",
+          "stop": "hill",
+          "projection": "ledger"
+        }
+      ]
+    },
+    {
+      "id": "minard-pequod",
+      "grammar": "minard",
+      "target": "moby-dick",
+      "clock": "Chapters 109 and 115, three chase days, then rescue",
+      "access": "Gutenberg text read directly. Day subdivisions describe sequence at a shared chart estimate. No exact maritime fixes.",
+      "routes": [
+        {
+          "id": "casks",
+          "caption": "Two ships and two cargo scopes",
+          "stops": [
+            {
+              "id": "pump",
+              "label": "Approach to Formosa and Bashee Isles",
+              "position": {
+                "space": "ordinal"
+              }
+            },
+            {
+              "id": "gam",
+              "label": "Encounter with Bachelor",
+              "position": {
+                "space": "ordinal"
+              }
+            }
+          ],
+          "series": [
+            {
+              "id": "leak",
+              "cohort": "Pequod oil leakage",
+              "metric": "loss",
+              "unit": "barrels",
+              "points": [
+                {
+                  "stop": "pump",
+                  "value": {
+                    "kind": "unknown"
+                  },
+                  "witnesses": [
+                    "melville"
+                  ],
+                  "locator": "109, morning pumps",
+                  "evidence": "primary",
+                  "scope": "Oil in the water. No barrels lost can be assigned."
+                }
+              ]
+            },
+            {
+              "id": "display",
+              "cohort": "Bachelor, barrels displayed in three tops",
+              "metric": "stock",
+              "unit": "barrels",
+              "points": [
+                {
+                  "stop": "gam",
+                  "value": {
+                    "kind": "count",
+                    "amount": 6
+                  },
+                  "witnesses": [
+                    "melville"
+                  ],
+                  "locator": "115, account of the basketed tops",
+                  "evidence": "inferred",
+                  "scope": "Two per top times three. Excludes cargo in the hold and every Pequod cask."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chase",
+          "caption": "One estimated map region, successive observations",
+          "stops": [
+            {
+              "id": "one",
+              "label": "First day",
+              "position": {
+                "space": "atlas",
+                "sheet": "moby-dick",
+                "pointer": "/estimates/The Three-Day Chase"
+              }
+            },
+            {
+              "id": "two",
+              "label": "Second day",
+              "position": {
+                "space": "atlas",
+                "sheet": "moby-dick",
+                "pointer": "/estimates/The Three-Day Chase"
+              }
+            },
+            {
+              "id": "seen",
+              "label": "Third day, sighting",
+              "position": {
+                "space": "atlas",
+                "sheet": "moby-dick",
+                "pointer": "/estimates/The Three-Day Chase"
+              }
+            },
+            {
+              "id": "over",
+              "label": "Three tossed out",
+              "position": {
+                "space": "atlas",
+                "sheet": "moby-dick",
+                "pointer": "/estimates/The Three-Day Chase"
+              }
+            },
+            {
+              "id": "return",
+              "label": "Two return",
+              "position": {
+                "space": "atlas",
+                "sheet": "moby-dick",
+                "pointer": "/estimates/The Three-Day Chase"
+              }
+            },
+            {
+              "id": "rescue",
+              "label": "Rachel retrieves Ishmael",
+              "position": {
+                "space": "ordinal"
+              }
+            }
+          ],
+          "series": [
+            {
+              "id": "oars",
+              "cohort": "Ahab’s first-day oar contingent",
+              "metric": "stock",
+              "unit": "people",
+              "points": [
+                {
+                  "stop": "one",
+                  "value": {
+                    "kind": "count",
+                    "amount": 5
+                  },
+                  "witnesses": [
+                    "melville"
+                  ],
+                  "locator": "133, Stubb answers Ahab",
+                  "evidence": "primary",
+                  "scope": "Five men accounted for against five oars. Excludes captain."
+                }
+              ]
+            },
+            {
+              "id": "missing",
+              "cohort": "First-day oar contingent unaccounted for",
+              "metric": "missing",
+              "unit": "people",
+              "points": [
+                {
+                  "stop": "one",
+                  "value": {
+                    "kind": "count",
+                    "amount": 0
+                  },
+                  "witnesses": [
+                    "melville"
+                  ],
+                  "locator": "133, count after pickup",
+                  "evidence": "inferred",
+                  "scope": "Five expected less five accounted for."
+                }
+              ]
+            },
+            {
+              "id": "parsee",
+              "cohort": "Fedallah, reported missing",
+              "metric": "missing",
+              "unit": "people",
+              "points": [
+                {
+                  "stop": "two",
+                  "value": {
+                    "kind": "count",
+                    "amount": 1
+                  },
+                  "witnesses": [
+                    "melville"
+                  ],
+                  "locator": "134, muster",
+                  "evidence": "primary",
+                  "scope": "Missing at roll call. Cause unresolved at that moment."
+                }
+              ]
+            },
+            {
+              "id": "sighting",
+              "cohort": "Fedallah, body observed",
+              "metric": "loss",
+              "unit": "people",
+              "points": [
+                {
+                  "stop": "seen",
+                  "value": {
+                    "kind": "count",
+                    "amount": 1
+                  },
+                  "witnesses": [
+                    "melville"
+                  ],
+                  "locator": "135, whale turns",
+                  "evidence": "primary",
+                  "scope": "The same individual seen on day three. Do not count him twice."
+                }
+              ]
+            },
+            {
+              "id": "swimmers",
+              "cohort": "Third-day oarsmen still outside Ahab’s boat",
+              "metric": "stock",
+              "unit": "people",
+              "points": [
+                {
+                  "stop": "over",
+                  "value": {
+                    "kind": "count",
+                    "amount": 3
+                  },
+                  "witnesses": [
+                    "melville"
+                  ],
+                  "locator": "135, three oarsmen tossed out",
+                  "evidence": "primary",
+                  "scope": "Initial displacement."
+                },
+                {
+                  "stop": "return",
+                  "value": {
+                    "kind": "count",
+                    "amount": 1
+                  },
+                  "witnesses": [
+                    "melville"
+                  ],
+                  "locator": "135, gunwale recovery",
+                  "evidence": "primary",
+                  "scope": "One remains astern and swimming."
+                }
+              ]
+            },
+            {
+              "id": "reboard",
+              "cohort": "Oarsmen back aboard",
+              "metric": "transfer",
+              "unit": "people",
+              "points": [
+                {
+                  "stop": "return",
+                  "value": {
+                    "kind": "count",
+                    "amount": 2
+                  },
+                  "witnesses": [
+                    "melville"
+                  ],
+                  "locator": "135, gunwale recovery",
+                  "evidence": "primary",
+                  "scope": "Two reboard. This drop in swimmers is recovery."
+                }
+              ]
+            },
+            {
+              "id": "wreck",
+              "cohort": "Pequod wreck survivors",
+              "metric": "surviving",
+              "unit": "people",
+              "points": [
+                {
+                  "stop": "rescue",
+                  "value": {
+                    "kind": "count",
+                    "amount": 1
+                  },
+                  "witnesses": [
+                    "melville"
+                  ],
+                  "locator": "Epilogue, opening and rescue",
+                  "evidence": "primary",
+                  "scope": "Ishmael alone survives. The Rachel’s own missing crew are a different cohort."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "id": "oil",
+          "route": "casks",
+          "series": "leak",
+          "stop": "pump",
+          "projection": "ledger"
+        },
+        {
+          "id": "recovery",
+          "route": "chase",
+          "series": "swimmers",
+          "stop": "return",
+          "projection": "sequence"
+        },
+        {
+          "id": "one-survivor",
+          "route": "chase",
+          "series": "wreck",
+          "stop": "rescue",
+          "projection": "ledger"
+        }
+      ]
+    }
+  ],
+  "selfCheck": "import json,math,copy\nfrom pathlib import Path\nd=json.loads(Path(\"research/diagrams-v3/minard.json\").read_text())\ndef uniq(xs):\n ids={i[\"id\"]:i for i in xs}\n assert len(ids)==len(xs)>0\n return ids\ndef verify(data):\n cites=uniq(data[\"citations\"])\n rows=uniq(data[\"datasets\"])\n assert len(rows)==3\n samples={}\n for x in rows.values():\n  routes=uniq(x[\"routes\"])\n  for r in routes.values():\n   stops=list(uniq(r[\"stops\"]))\n   for z in r[\"stops\"]:\n    p=z[\"position\"]\n    if p[\"space\"]==\"atlas\":\n     a=json.loads(Path(\"data\",p[\"sheet\"],\"places.json\").read_text())\n     for part in p[\"pointer\"][1:].split(\"/\"):a=a[part]\n     assert all(math.isfinite(v) for v in a[:2])\n   for l in uniq(r[\"series\"]).values():\n    prev=-1\n    for o in l[\"points\"]:\n     i=stops.index(o[\"stop\"])\n     assert i>prev\n     prev=i\n     refs=o[\"witnesses\"]\n     assert set(refs)<=cites.keys()\n     if o[\"evidence\"]==\"disputed\":assert len(set(refs))>=2\n     if o[\"evidence\"]==\"primary\":assert all(cites[k][\"type\"]==\"primary\" for k in refs)\n     q=o[\"value\"]\n     if q[\"kind\"]==\"unknown\":assert set(q)=={\"kind\"}\n     elif q[\"kind\"]==\"interval\":assert 0<=q[\"low\"]<=q[\"high\"]\n     else:assert type(q[\"amount\"])==int and q[\"amount\"]>=0\n     samples[(x[\"id\"],l[\"id\"],o[\"stop\"])]=(q[\"kind\"],q.get(\"amount\"),l[\"unit\"],l[\"metric\"])\n  for p in uniq(x[\"presets\"]).values():\n   route=routes[p[\"route\"]]\n   assert p[\"stop\"] in [o[\"stop\"] for o in uniq(route[\"series\"])[p[\"series\"]][\"points\"]]\n def q(k):return samples[tuple(k.split())]\n a,b,c=[q(\"minard-retreat \"+s) for s in [\"french moscow\",\"french vyazma\",\"fallen vyazma\"]]\n assert a[1]-b[1]==37000 and c==(\"atMost\",5000,\"people\",\"loss\")\n assert q(\"minard-chain strict hill\")[:2]==(\"lt\",400) and q(\"minard-chain rounded hill\")[:2]==(\"estimate\",400)\n assert q(\"minard-chain ford-loss vathar\")[:2]==(\"gt\",20000)\n assert q(\"minard-pequod leak pump\")==(\"unknown\",None,\"barrels\",\"loss\")\n assert q(\"minard-pequod missing one\")[:2]==(\"count\",0)\n assert q(\"minard-pequod display gam\")[1]==3*2\n assert q(\"minard-pequod swimmers over\")[1]-q(\"minard-pequod reboard return\")[1]==q(\"minard-pequod swimmers return\")[1]==1\n return len(samples)\ndef lum(h):\n a=[int(h[i:i+2],16)/255 for i in (1,3,5)]\n return sum(k*(c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4) for k,c in zip([.2126,.7152,.0722],a))\nfor col in d[\"inks\"]:assert 1.05/(.05+lum(col))>=4.5\ncount=verify(d)\nfor n in range(6):\n bad=copy.deepcopy(d)\n w,m,b=bad[\"datasets\"]\n if n==0:w[\"routes\"][0][\"series\"][1][\"points\"][0][\"value\"][\"amount\"]=37000\n if n==1:m[\"routes\"][1][\"series\"][0][\"points\"][0][\"value\"][\"kind\"]=\"count\"\n if n==2:b[\"routes\"][0][\"series\"][0][\"points\"][0][\"value\"]={\"kind\":\"count\",\"amount\":0}\n if n==3:b[\"routes\"][1][\"series\"][5][\"points\"][0][\"value\"][\"amount\"]=3\n if n==4:m[\"routes\"][0][\"series\"][0][\"points\"][0][\"evidence\"]=\"primary\"\n if n==5:b[\"presets\"][0][\"route\"]=\"chase\"\n try:verify(bad)\n except (AssertionError, KeyError):continue\n raise ValueError(\"mutation accepted \"+str(n))\nprint(count,\"observations, 6 rejected mutations\")\n",
+  "inks": [
+    "#193451",
+    "#874115",
+    "#222222"
+  ],
+  "layout": {
+    "type": "inferred",
+    "world": [
+      1400,
+      960
+    ],
+    "geography": [
+      80,
+      116,
+      1240,
+      450
+    ],
+    "ledger": [
+      80,
+      624,
+      1240,
+      264
+    ],
+    "peakWidth": 44,
+    "hitMin": 24,
+    "fill": "linear thickness, solid count, diagonal hatch estimate, open caps for bounds, gap for unknown",
+    "identity": [
+      "dataset",
+      "route",
+      "series",
+      "stop"
+    ],
+    "cache": [
+      "dataset",
+      "route",
+      "series",
+      "projection",
+      "evidenceFilter",
+      "fontEpoch"
+    ]
+  }
+}

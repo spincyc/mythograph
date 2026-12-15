@@ -3568,6 +3568,104 @@
       ],
       "confidence": "Headless Chromium software raster timings. The 60-card genealogy uses live data. The 480-card stress case measures throughput only. Worker transfer, hardware compositing and device frame pacing remain unmeasured.",
       "summary": "Keep the projected graph and hit geometry together. Repaint a narrow cursor independently. Full redraws of a deliberately crowded 480-card fixture exceed a 60 Hz budget."
+    },
+    {
+      "path": "research/diagrams-v3/plan-section.json",
+      "brief": "research/diagrams-v3/plan-section.md",
+      "track": "diagrams-v3",
+      "wave": 17,
+      "status": "review-ready",
+      "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+      "title": "Plan and section | Can I get there from here?",
+      "targets": [
+        "name-of-the-rose",
+        "piranesi",
+        "obra-dinn"
+      ],
+      "confidence": "Direct text and plan evidence for selected features. Layouts, aggregate paths and snapshots are analytical. Ship unlocks follow a documented play route.",
+      "summary": "A cut through a building shares room identities with a floor plan and an access graph. A sightline, a flood path and a memory can all cross an impassable boundary."
+    },
+    {
+      "path": "research/diagrams-v3/stemma.json",
+      "brief": "research/diagrams-v3/stemma.md",
+      "track": "diagrams-v3",
+      "wave": 17,
+      "status": "review-ready",
+      "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+      "title": "Stemma and parallel readings",
+      "targets": [
+        "frankenstein",
+        "hamlet",
+        "engDRA"
+      ],
+      "confidence": "Selected edition readings and local Douay-Rheims verses checked directly. The Shakespeare transcriptions vary in normalization. No diplomatic collation of physical books, lost exemplars or determination of Synoptic priority.",
+      "summary": "Separate hypotheses of descent from alignment. Swapping the copy text reverses a relative addition while leaving witness order and evidence intact."
+    },
+    {
+      "path": "research/diagrams-v3/isochrone.json",
+      "brief": "research/diagrams-v3/isochrone.md",
+      "track": "diagrams-v3",
+      "wave": 17,
+      "status": "review-ready",
+      "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+      "title": "What can arrive before the traveller?",
+      "targets": [
+        "dracula",
+        "dracula-timeline",
+        "verne-east",
+        "expanse",
+        "expanse-timeline"
+      ],
+      "confidence": "Primary chapter dates and reported estimates. Travel bounds, graph geometry and spacecraft curves are explicit models. Only a sample was available for Leviathan Wakes.",
+      "summary": "Equal-time rings compare directed travel budgets, message delivery and a symmetric spacecraft transfer. A calendar inset separates Fogg’s day gain from the schedule."
+    },
+    {
+      "path": "research/diagrams-v3/minard.json",
+      "brief": "research/diagrams-v3/minard.md",
+      "track": "diagrams-v3",
+      "wave": 17,
+      "status": "review-ready",
+      "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+      "title": "When a narrowing ribbon means rescue",
+      "targets": [
+        "war-and-peace",
+        "malazan",
+        "moby-dick"
+      ],
+      "confidence": "Direct checks of the Maude translation and Gutenberg Melville. Malazan counts are secondary and disputed. Drawing, grouping and synthetic geometry are design judgments.",
+      "summary": "A route carries separate stocks, losses and transfers. Compare Tolstoy’s retreat with an independent transcription, keep two versions of Coltaine’s last stand and test why two fewer swimmers means recovery."
+    },
+    {
+      "path": "research/diagrams-v3/blocking.json",
+      "brief": "research/diagrams-v3/blocking.md",
+      "track": "diagrams-v3",
+      "wave": 17,
+      "status": "review-ready",
+      "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+      "title": "Blocking | Who can see the listener?",
+      "targets": [
+        "hamlet",
+        "tempest",
+        "rashomon"
+      ],
+      "confidence": "Folger lines and continuity shots checked directly. Zones are schematic. Edges marked inferred are editorial. No performance or film frames collated.",
+      "summary": "Across 27 snapshots, the stage or film frame, the audible cue and the observer’s identification can give different answers. Preserve the conflicts across four forest accounts."
+    },
+    {
+      "path": "research/diagrams-v3/ephemeris.json",
+      "brief": "research/diagrams-v3/ephemeris.md",
+      "track": "diagrams-v3",
+      "wave": 17,
+      "status": "review-ready",
+      "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+      "title": "Ephemeris · Which sky does the witness see?",
+      "targets": [
+        "divine-comedy-timeline",
+        "middle-earth-timeline",
+        "outer-wilds"
+      ],
+      "confidence": "Dante checked in Longfellow. Tolkien mediated by calendar and lunar studies. Game dialogue via transcription, periods from player measurements. Geometry and interactions are proposals.",
+      "summary": "A shared dial distinguishes textual observations from projected angles. Opposite horizons, disputed moonlight and unmeasured orbital bearings require different rules for synchronization."
     }
   ],
   "batches": [
@@ -3966,6 +4064,20 @@
         "research/architecture/search-scaling.json",
         "research/architecture/render-performance.json",
         "research/architecture/canvas-layers.json"
+      ]
+    },
+    {
+      "wave": 17,
+      "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+      "title": "Specify six experimental grammars and 18 reference datasets",
+      "findings": "Each grammar includes a draft 2020-12 schema for one dataset. All 18 examples validate. Removing the dataset ID or inserting an unrecognized field fails each schema. Projection checks distinguish missing observations, uncertain witnesses and editorial layout from measurements.",
+      "paths": [
+        "research/diagrams-v3/plan-section.json",
+        "research/diagrams-v3/stemma.json",
+        "research/diagrams-v3/isochrone.json",
+        "research/diagrams-v3/minard.json",
+        "research/diagrams-v3/blocking.json",
+        "research/diagrams-v3/ephemeris.json"
       ]
     }
   ]

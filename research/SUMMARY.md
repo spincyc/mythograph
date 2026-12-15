@@ -18,6 +18,12 @@ The deployed manifest costs 321,593 bytes. A lossless prototype keeps initial sh
 
 [manifest-scaling](architecture/manifest-scaling.md) · [search-scaling](architecture/search-scaling.md) · [render-performance](architecture/render-performance.md) · [canvas-layers](architecture/canvas-layers.md) · [Baseline 86cf59d](https://github.com/spincyc/mythograph/tree/86cf59de6c9df83ddc843500d7f94e1c12ecb4c2)
 
+### Wave 17 · Specify six experimental grammars and 18 reference datasets
+
+Each grammar includes a draft 2020-12 schema for one dataset. All 18 examples validate. Removing the dataset ID or inserting an unrecognized field fails each schema. Projection checks distinguish missing observations, uncertain witnesses and editorial layout from measurements.
+
+[plan-section](diagrams-v3/plan-section.md) · [stemma](diagrams-v3/stemma.md) · [isochrone](diagrams-v3/isochrone.md) · [minard](diagrams-v3/minard.md) · [blocking](diagrams-v3/blocking.md) · [ephemeris](diagrams-v3/ephemeris.md) · [Baseline be134d7](https://github.com/spincyc/mythograph/tree/be134d7c224d6ffb264c7a81d632bf03e9d35725)
+
 ## Using Waves 8–14 with the dynamic engine
 
 Waves 1–14 contributed **133 dossier pairs**. The 64 new pairs use the [dynamic atlas](https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25) as the live-data baseline. The earlier audit findings below describe their original snapshot. Confirm a finding still reproduces before changing an engine or atlas record.

@@ -1,0 +1,1555 @@
+{
+  "title": "Plan and section | Can I get there from here?",
+  "grammar": "plan-section",
+  "number": 15,
+  "summary": "A cut through a building shares room identities with a floor plan and an access graph. A sightline, a flood path and a memory can all cross an impassable boundary.",
+  "confidence": "Direct text and plan evidence for selected features. Layouts, aggregate paths and snapshots are analytical. Ship unlocks follow a documented play route.",
+  "targets": [
+    "name-of-the-rose",
+    "piranesi",
+    "obra-dinn"
+  ],
+  "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+  "citations": [
+    {
+      "type": "primary",
+      "label": "Umberto Eco, The Name of the Rose, English transcription, Weaver text. PDF pages from Contents.",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf"
+    },
+    {
+      "type": "primary",
+      "label": "Susanna Clarke, Piranesi, English Part 1 preview, opening tides and following entry.",
+      "url": "https://bingebooks.com/book/piranesi"
+    },
+    {
+      "type": "primary",
+      "label": "3909, Return of the Obra Dinn, developer book screenshot 03, main deck and time-arrow key.",
+      "url": "https://obradinn.com/img/shots/Book-03.png"
+    },
+    {
+      "type": "primary",
+      "label": "Game book, four deck plans in third-party reproduction. Inspect labels in descending bands.",
+      "url": "https://gametoolforge.com/obra-dinn/folio/deck.png"
+    },
+    {
+      "type": "secondary",
+      "label": "Gemelog, exploration answers 02–05, cargo descent and closing parcel instructions.",
+      "url": "https://gemelog.jp/en/games/return-of-the-obra-dinn/walkthrough/"
+    },
+    {
+      "type": "secondary",
+      "label": "GameTool Forge, chapter VIII Bargain, VIII.1 location.",
+      "url": "https://gametoolforge.com/obra-dinn/walkthrough"
+    },
+    {
+      "type": "secondary",
+      "label": "W3C, WCAG 2.2, SC 1.4.3, 1.4.11, 2.4.7 and 2.5.8.",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    },
+    {
+      "type": "secondary",
+      "label": "JSON Schema project, Draft 2020-12 general meta-schema.",
+      "url": "https://json-schema.org/draft/2020-12/schema"
+    }
+  ],
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "work": {
+        "type": "string",
+        "minLength": 1
+      },
+      "axis": {
+        "type": "string",
+        "minLength": 1
+      },
+      "unit": {
+        "const": "schematic"
+      },
+      "access": {
+        "type": "string",
+        "minLength": 1
+      },
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "type": {
+              "enum": [
+                "primary",
+                "secondary",
+                "inferred",
+                "disputed"
+              ]
+            },
+            "source": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "source",
+            "locator",
+            "scope"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "uniqueItems": false
+      },
+      "levels": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rank": {
+              "type": "integer",
+              "minimum": -128,
+              "maximum": 128
+            },
+            "support": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "rank",
+            "support"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "uniqueItems": false
+      },
+      "sites": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "level": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "domain": {
+              "enum": [
+                "site",
+                "margin"
+              ]
+            },
+            "box": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "support": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "level",
+            "domain",
+            "box",
+            "support"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "uniqueItems": false
+      },
+      "edges": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "src": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "dst": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "kind": {
+              "enum": [
+                "pass",
+                "stairs",
+                "climb",
+                "door",
+                "secret",
+                "sight",
+                "water",
+                "recall"
+              ]
+            },
+            "reverse": {
+              "type": "boolean"
+            },
+            "support": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "id",
+            "src",
+            "dst",
+            "kind",
+            "reverse",
+            "support"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "uniqueItems": false
+      },
+      "scenes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "viewer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "origin": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "usable": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "hazard": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "probe": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "expect": {
+              "enum": [
+                "reachable",
+                "unavailable"
+              ]
+            },
+            "support": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "viewer",
+            "origin",
+            "usable",
+            "blocked",
+            "hazard",
+            "probe",
+            "expect",
+            "support"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "uniqueItems": false
+      },
+      "defaultScene": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "defaultCut": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "id",
+      "work",
+      "axis",
+      "unit",
+      "access",
+      "claims",
+      "levels",
+      "sites",
+      "edges",
+      "scenes",
+      "defaultScene",
+      "defaultCut"
+    ],
+    "additionalProperties": false
+  },
+  "datasets": [
+    {
+      "id": "abbey-threshold",
+      "work": "The Name of the Rose",
+      "axis": "west to east, north above",
+      "unit": "schematic",
+      "access": "Read the cited English scenes. No critical collation or precise dimensions. Boxes are room groups. A reported alternate route never becomes investigator access by default.",
+      "claims": [
+        {
+          "id": "section",
+          "type": "primary",
+          "source": [
+            0
+          ],
+          "locator": "I Prime p9, I Toward Nones and After Nones pp36–37, II Night p88, III Nones pp111–113",
+          "scope": "Three stories. The library survey infers 4 + 8 + 28 + 16 rooms. The hidden center counts once."
+        },
+        {
+          "id": "ossuary",
+          "type": "primary",
+          "source": [
+            0
+          ],
+          "locator": "II Compline pp83–85",
+          "scope": "The investigators descend through the chapel and reach the kitchen behind its fireplace."
+        },
+        {
+          "id": "reflection",
+          "type": "primary",
+          "source": [
+            0
+          ],
+          "locator": "II Night pp89–90, IV After Compline pp166–168",
+          "scope": "A reflection precedes recognition of the enclosed center. The eastern approach through ACAIA cannot continue to the north."
+        },
+        {
+          "id": "threshold",
+          "type": "primary",
+          "source": [
+            0
+          ],
+          "locator": "VI After Compline pp238–240",
+          "scope": "The pair open the mirror with q and r."
+        },
+        {
+          "id": "secret-report",
+          "type": "primary",
+          "source": [
+            0
+          ],
+          "locator": "VII Night 1 p240",
+          "scope": "Jorge reports blocking the separate ascent at both ends."
+        },
+        {
+          "id": "abo",
+          "type": "disputed",
+          "source": [
+            0
+          ],
+          "locator": "VII Night 1 p240 and VII Night 2 p253",
+          "scope": "Jorge pronounces the abbot dead. Adso allows that he may still be dying. The obstruction supplies no time of death."
+        },
+        {
+          "id": "aggregate",
+          "type": "inferred",
+          "source": [
+            0
+          ],
+          "locator": "IV After Compline pp162–168",
+          "scope": "Compress the intervening route to the mirror. This edge counts one represented leg, regardless of the number of rooms."
+        }
+      ],
+      "levels": [
+        {
+          "id": "under",
+          "label": "Below the chapel",
+          "rank": -1,
+          "support": "ossuary"
+        },
+        {
+          "id": "base",
+          "label": "Kitchen and chapel",
+          "rank": 0,
+          "support": "ossuary"
+        },
+        {
+          "id": "writing",
+          "label": "Scriptorium",
+          "rank": 1,
+          "support": "section"
+        },
+        {
+          "id": "library",
+          "label": "Labyrinth",
+          "rank": 2,
+          "support": "section"
+        }
+      ],
+      "sites": [
+        {
+          "id": "chapel",
+          "label": "Chapel altar",
+          "level": "base",
+          "domain": "site",
+          "box": [
+            0,
+            3,
+            3,
+            2
+          ],
+          "support": "ossuary"
+        },
+        {
+          "id": "bones",
+          "label": "Ossuary exit",
+          "level": "under",
+          "domain": "site",
+          "box": [
+            4,
+            3,
+            3,
+            2
+          ],
+          "support": "ossuary"
+        },
+        {
+          "id": "hearth",
+          "label": "Kitchen stair",
+          "level": "base",
+          "domain": "site",
+          "box": [
+            4,
+            3,
+            3,
+            2
+          ],
+          "support": "ossuary"
+        },
+        {
+          "id": "desk",
+          "label": "Scriptorium",
+          "level": "writing",
+          "domain": "site",
+          "box": [
+            4,
+            2,
+            5,
+            3
+          ],
+          "support": "section"
+        },
+        {
+          "id": "east",
+          "label": "East stair head",
+          "level": "library",
+          "domain": "site",
+          "box": [
+            8,
+            3,
+            2,
+            2
+          ],
+          "support": "section"
+        },
+        {
+          "id": "north",
+          "label": "North tower",
+          "level": "library",
+          "domain": "site",
+          "box": [
+            4,
+            0,
+            3,
+            2
+          ],
+          "support": "reflection"
+        },
+        {
+          "id": "glass",
+          "label": "Mirror room",
+          "level": "library",
+          "domain": "site",
+          "box": [
+            4,
+            5,
+            3,
+            2
+          ],
+          "support": "reflection"
+        },
+        {
+          "id": "finis",
+          "label": "South center",
+          "level": "library",
+          "domain": "site",
+          "box": [
+            4,
+            7,
+            3,
+            2
+          ],
+          "support": "threshold"
+        },
+        {
+          "id": "image",
+          "label": "Reflected image",
+          "level": null,
+          "domain": "margin",
+          "box": [
+            0,
+            0,
+            3,
+            1
+          ],
+          "support": "reflection"
+        }
+      ],
+      "edges": [
+        {
+          "id": "skull",
+          "src": "chapel",
+          "dst": "bones",
+          "kind": "secret",
+          "reverse": true,
+          "support": "ossuary"
+        },
+        {
+          "id": "emerge",
+          "src": "bones",
+          "dst": "hearth",
+          "kind": "stairs",
+          "reverse": true,
+          "support": "ossuary"
+        },
+        {
+          "id": "up",
+          "src": "hearth",
+          "dst": "desk",
+          "kind": "stairs",
+          "reverse": true,
+          "support": "ossuary"
+        },
+        {
+          "id": "east-stair",
+          "src": "desk",
+          "dst": "east",
+          "kind": "stairs",
+          "reverse": true,
+          "support": "section"
+        },
+        {
+          "id": "detour",
+          "src": "east",
+          "dst": "glass",
+          "kind": "pass",
+          "reverse": true,
+          "support": "aggregate"
+        },
+        {
+          "id": "acaia",
+          "src": "east",
+          "dst": "north",
+          "kind": "pass",
+          "reverse": true,
+          "support": "reflection"
+        },
+        {
+          "id": "reflect",
+          "src": "glass",
+          "dst": "image",
+          "kind": "sight",
+          "reverse": false,
+          "support": "reflection"
+        },
+        {
+          "id": "mirror",
+          "src": "glass",
+          "dst": "finis",
+          "kind": "door",
+          "reverse": true,
+          "support": "threshold"
+        },
+        {
+          "id": "back-stair",
+          "src": "bones",
+          "dst": "finis",
+          "kind": "secret",
+          "reverse": false,
+          "support": "secret-report"
+        }
+      ],
+      "scenes": [
+        {
+          "id": "lost",
+          "label": "II Night · reflection",
+          "viewer": "investigators",
+          "origin": "glass",
+          "usable": [
+            "reflect"
+          ],
+          "blocked": [],
+          "hazard": [],
+          "probe": "finis",
+          "expect": "unavailable",
+          "support": "reflection"
+        },
+        {
+          "id": "mapped",
+          "label": "IV After Compline · blind room",
+          "viewer": "investigators",
+          "origin": "chapel",
+          "usable": [
+            "skull",
+            "emerge",
+            "up",
+            "east-stair",
+            "detour",
+            "reflect"
+          ],
+          "blocked": [
+            "acaia",
+            "mirror"
+          ],
+          "hazard": [],
+          "probe": "finis",
+          "expect": "unavailable",
+          "support": "reflection"
+        },
+        {
+          "id": "opened",
+          "label": "End VI · letters pressed",
+          "viewer": "investigators",
+          "origin": "chapel",
+          "usable": [
+            "skull",
+            "emerge",
+            "up",
+            "east-stair",
+            "detour",
+            "mirror"
+          ],
+          "blocked": [
+            "acaia",
+            "back-stair"
+          ],
+          "hazard": [],
+          "probe": "finis",
+          "expect": "reachable",
+          "support": "threshold"
+        },
+        {
+          "id": "sealed",
+          "label": "VII.1 · reported stair closure",
+          "viewer": "abbot, reported approach",
+          "origin": "bones",
+          "usable": [],
+          "blocked": [
+            "back-stair"
+          ],
+          "hazard": [],
+          "probe": "finis",
+          "expect": "unavailable",
+          "support": "secret-report"
+        }
+      ],
+      "defaultScene": "lost",
+      "defaultCut": 5
+    },
+    {
+      "id": "three-tides",
+      "work": "Piranesi",
+      "axis": "west to east, separate courtyard inset",
+      "unit": "schematic",
+      "access": "Direct opening preview only. The drawing groups stair mouths by narrative order and wall relation. No navigable whole-House survey, water volume, synchronized head or complete later flood model.",
+      "claims": [
+        {
+          "id": "tiers",
+          "type": "primary",
+          "source": [
+            1
+          ],
+          "locator": "Part 1, Albatross month 5 day 7, three levels paragraph",
+          "scope": "Water below, inhabitable middle, cloud halls above."
+        },
+        {
+          "id": "climbed",
+          "type": "primary",
+          "source": [
+            1
+          ],
+          "locator": "Part 1 opening, Ninth Vestibule, before first arrival",
+          "scope": "Piranesi climbs to the western niche, reported fifteen metres over the pavement. The dimension annotates this climb alone."
+        },
+        {
+          "id": "one",
+          "type": "primary",
+          "source": [
+            1
+          ],
+          "locator": "Opening, first arrival",
+          "scope": "Far eastern source via easternmost staircase, shallow water."
+        },
+        {
+          "id": "two",
+          "type": "primary",
+          "source": [
+            1
+          ],
+          "locator": "Opening, second arrival",
+          "scope": "Western source via westernmost staircase, impact on opposite wall."
+        },
+        {
+          "id": "three",
+          "type": "primary",
+          "source": [
+            1
+          ],
+          "locator": "Opening, third arrival and withdrawal",
+          "scope": "Northern source via middle staircase. The peak overtakes the observer. Acknowledged error in the last two volume estimates."
+        },
+        {
+          "id": "window",
+          "type": "primary",
+          "source": [
+            1
+          ],
+          "locator": "Following entry, day 7, courtyard just before census",
+          "scope": "Piranesi sees the Other opposite. The Other fails to notice him."
+        },
+        {
+          "id": "layout",
+          "type": "inferred",
+          "source": [
+            1
+          ],
+          "locator": "Part 1, opening and subsequent day 7 entry",
+          "scope": "Schematic middle-level assignment. The upper band provides context only. Suppress travel recommendations during the surge. No blocked stair is asserted."
+        }
+      ],
+      "levels": [
+        {
+          "id": "water",
+          "label": "Lower halls",
+          "rank": -1,
+          "support": "tiers"
+        },
+        {
+          "id": "middle",
+          "label": "Middle halls",
+          "rank": 0,
+          "support": "tiers"
+        },
+        {
+          "id": "cloud",
+          "label": "Upper halls",
+          "rank": 1,
+          "support": "tiers"
+        }
+      ],
+      "sites": [
+        {
+          "id": "west",
+          "label": "Western source",
+          "level": "water",
+          "domain": "site",
+          "box": [
+            0,
+            2,
+            3,
+            2
+          ],
+          "support": "two"
+        },
+        {
+          "id": "north",
+          "label": "Northern source",
+          "level": "water",
+          "domain": "site",
+          "box": [
+            4,
+            2,
+            3,
+            2
+          ],
+          "support": "three"
+        },
+        {
+          "id": "far-east",
+          "label": "Far eastern source",
+          "level": "water",
+          "domain": "site",
+          "box": [
+            8,
+            2,
+            3,
+            2
+          ],
+          "support": "one"
+        },
+        {
+          "id": "floor",
+          "label": "Ninth Vestibule",
+          "level": "middle",
+          "domain": "site",
+          "box": [
+            3,
+            2,
+            8,
+            2
+          ],
+          "support": "climbed"
+        },
+        {
+          "id": "niche",
+          "label": "Beehive niche +15 m",
+          "level": "middle",
+          "domain": "site",
+          "box": [
+            0,
+            2,
+            3,
+            2
+          ],
+          "support": "climbed"
+        },
+        {
+          "id": "observer",
+          "label": "Eighteenth SE window",
+          "level": "middle",
+          "domain": "site",
+          "box": [
+            0,
+            7,
+            3,
+            2
+          ],
+          "support": "window"
+        },
+        {
+          "id": "opposite",
+          "label": "Opposite window",
+          "level": "middle",
+          "domain": "site",
+          "box": [
+            8,
+            7,
+            3,
+            2
+          ],
+          "support": "window"
+        },
+        {
+          "id": "mist",
+          "label": "Cloud halls",
+          "level": "cloud",
+          "domain": "site",
+          "box": [
+            0,
+            2,
+            11,
+            2
+          ],
+          "support": "tiers"
+        }
+      ],
+      "edges": [
+        {
+          "id": "ascent",
+          "src": "floor",
+          "dst": "niche",
+          "kind": "climb",
+          "reverse": false,
+          "support": "climbed"
+        },
+        {
+          "id": "easternmost",
+          "src": "far-east",
+          "dst": "floor",
+          "kind": "water",
+          "reverse": false,
+          "support": "one"
+        },
+        {
+          "id": "westernmost",
+          "src": "west",
+          "dst": "floor",
+          "kind": "water",
+          "reverse": false,
+          "support": "two"
+        },
+        {
+          "id": "middle-stair",
+          "src": "north",
+          "dst": "floor",
+          "kind": "water",
+          "reverse": false,
+          "support": "three"
+        },
+        {
+          "id": "crest",
+          "src": "floor",
+          "dst": "niche",
+          "kind": "water",
+          "reverse": false,
+          "support": "three"
+        },
+        {
+          "id": "see",
+          "src": "observer",
+          "dst": "opposite",
+          "kind": "sight",
+          "reverse": false,
+          "support": "window"
+        },
+        {
+          "id": "notice",
+          "src": "opposite",
+          "dst": "observer",
+          "kind": "sight",
+          "reverse": false,
+          "support": "window"
+        }
+      ],
+      "scenes": [
+        {
+          "id": "before",
+          "label": "Before the tides",
+          "viewer": "Piranesi",
+          "origin": "floor",
+          "usable": [
+            "ascent"
+          ],
+          "blocked": [],
+          "hazard": [],
+          "probe": "niche",
+          "expect": "reachable",
+          "support": "climbed"
+        },
+        {
+          "id": "first",
+          "label": "First arrival",
+          "viewer": "Piranesi",
+          "origin": "niche",
+          "usable": [
+            "easternmost"
+          ],
+          "blocked": [],
+          "hazard": [
+            "floor"
+          ],
+          "probe": "floor",
+          "expect": "unavailable",
+          "support": "one"
+        },
+        {
+          "id": "second",
+          "label": "Second arrival",
+          "viewer": "Piranesi",
+          "origin": "niche",
+          "usable": [
+            "westernmost"
+          ],
+          "blocked": [],
+          "hazard": [
+            "floor"
+          ],
+          "probe": "floor",
+          "expect": "unavailable",
+          "support": "two"
+        },
+        {
+          "id": "third",
+          "label": "Peak",
+          "viewer": "Piranesi",
+          "origin": "niche",
+          "usable": [
+            "middle-stair",
+            "crest"
+          ],
+          "blocked": [],
+          "hazard": [
+            "floor",
+            "niche"
+          ],
+          "probe": "floor",
+          "expect": "unavailable",
+          "support": "three"
+        },
+        {
+          "id": "across",
+          "label": "Day 7 · across the court",
+          "viewer": "Piranesi",
+          "origin": "observer",
+          "usable": [
+            "see"
+          ],
+          "blocked": [
+            "notice"
+          ],
+          "hazard": [],
+          "probe": "opposite",
+          "expect": "unavailable",
+          "support": "window"
+        }
+      ],
+      "defaultScene": "before",
+      "defaultCut": 1
+    },
+    {
+      "id": "deck-access",
+      "work": "Return of the Obra Dinn",
+      "axis": "aft to forward, port above",
+      "unit": "schematic",
+      "access": "Inspected official book image and the four-band reproduction. No licensed playthrough. Stage changes reflect a guide route and do not guarantee a unique unlock condition. Memory targets stay in the margin.",
+      "claims": [
+        {
+          "id": "time",
+          "type": "primary",
+          "source": [
+            2
+          ],
+          "locator": "Developer book image 03, upper caption and main deck",
+          "scope": "Printed arrows encode time. They cannot be used as door or ladder symbols."
+        },
+        {
+          "id": "bands",
+          "type": "primary",
+          "source": [
+            3
+          ],
+          "locator": "Four deck plan bands, labels aft to forward",
+          "scope": "Main, gun, orlop and cargo hold. First mate and midshipmen on gun deck. Lazarette aft in hold."
+        },
+        {
+          "id": "gun-open",
+          "type": "secondary",
+          "source": [
+            4
+          ],
+          "locator": "Exploration 02, VII.6 exit",
+          "scope": "Next usable descent reaches gun deck."
+        },
+        {
+          "id": "lower-open",
+          "type": "secondary",
+          "source": [
+            4
+          ],
+          "locator": "Exploration 03 and 04, after IX.1",
+          "scope": "First mate’s cabin and lower deck become available. At the window a sighting enables watch use for III.3."
+        },
+        {
+          "id": "cargo-open",
+          "type": "secondary",
+          "source": [
+            4
+          ],
+          "locator": "VI.1 exit, descent to hold",
+          "scope": "Hold stairs usable on return from this chain."
+        },
+        {
+          "id": "package",
+          "type": "secondary",
+          "source": [
+            4,
+            5
+          ],
+          "locator": "Closing parcel sequence and VIII.1",
+          "scope": "Wrapped remains open VIII.5 and the chain leads to VIII.1 in the lazarette."
+        },
+        {
+          "id": "routes",
+          "type": "inferred",
+          "source": [
+            3,
+            4
+          ],
+          "locator": "Plans and exploration 02–05",
+          "scope": "One connection per deck transition. A room is a focus region. Omitted routes remain unknown. The watch changes records independently of walking."
+        }
+      ],
+      "levels": [
+        {
+          "id": "hold",
+          "label": "Cargo hold",
+          "rank": 0,
+          "support": "bands"
+        },
+        {
+          "id": "orlop",
+          "label": "Orlop deck",
+          "rank": 1,
+          "support": "bands"
+        },
+        {
+          "id": "gun",
+          "label": "Gun deck",
+          "rank": 2,
+          "support": "bands"
+        },
+        {
+          "id": "main",
+          "label": "Main deck",
+          "rank": 3,
+          "support": "time"
+        }
+      ],
+      "sites": [
+        {
+          "id": "quarter",
+          "label": "Captain’s quarters",
+          "level": "main",
+          "domain": "site",
+          "box": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "support": "time"
+        },
+        {
+          "id": "top",
+          "label": "Main deck access",
+          "level": "main",
+          "domain": "site",
+          "box": [
+            3,
+            2,
+            3,
+            2
+          ],
+          "support": "time"
+        },
+        {
+          "id": "battery",
+          "label": "Gun deck access",
+          "level": "gun",
+          "domain": "site",
+          "box": [
+            3,
+            2,
+            3,
+            2
+          ],
+          "support": "bands"
+        },
+        {
+          "id": "mate",
+          "label": "First mate",
+          "level": "gun",
+          "domain": "site",
+          "box": [
+            0,
+            5,
+            2,
+            2
+          ],
+          "support": "bands"
+        },
+        {
+          "id": "mid",
+          "label": "Midshipmen",
+          "level": "gun",
+          "domain": "site",
+          "box": [
+            5,
+            5,
+            3,
+            2
+          ],
+          "support": "bands"
+        },
+        {
+          "id": "lower",
+          "label": "Orlop access",
+          "level": "orlop",
+          "domain": "site",
+          "box": [
+            3,
+            2,
+            3,
+            2
+          ],
+          "support": "bands"
+        },
+        {
+          "id": "cargo",
+          "label": "Cargo hold access",
+          "level": "hold",
+          "domain": "site",
+          "box": [
+            3,
+            2,
+            3,
+            2
+          ],
+          "support": "bands"
+        },
+        {
+          "id": "laz",
+          "label": "Lazarette",
+          "level": "hold",
+          "domain": "site",
+          "box": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "support": "bands"
+        },
+        {
+          "id": "outside",
+          "label": "Outside the window",
+          "level": null,
+          "domain": "margin",
+          "box": [
+            0,
+            0,
+            3,
+            1
+          ],
+          "support": "lower-open"
+        },
+        {
+          "id": "murder",
+          "label": "III.3",
+          "level": null,
+          "domain": "margin",
+          "box": [
+            4,
+            0,
+            3,
+            1
+          ],
+          "support": "lower-open"
+        },
+        {
+          "id": "parcel",
+          "label": "Later parcel",
+          "level": null,
+          "domain": "margin",
+          "box": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "support": "package"
+        },
+        {
+          "id": "bargain",
+          "label": "VIII.5",
+          "level": null,
+          "domain": "margin",
+          "box": [
+            4,
+            2,
+            3,
+            1
+          ],
+          "support": "package"
+        },
+        {
+          "id": "bargain-end",
+          "label": "VIII.1 · lazarette",
+          "level": null,
+          "domain": "margin",
+          "box": [
+            8,
+            2,
+            3,
+            1
+          ],
+          "support": "package"
+        }
+      ],
+      "edges": [
+        {
+          "id": "gun-down",
+          "src": "top",
+          "dst": "battery",
+          "kind": "stairs",
+          "reverse": true,
+          "support": "gun-open"
+        },
+        {
+          "id": "cabin",
+          "src": "battery",
+          "dst": "mate",
+          "kind": "door",
+          "reverse": true,
+          "support": "lower-open"
+        },
+        {
+          "id": "midship",
+          "src": "battery",
+          "dst": "mid",
+          "kind": "door",
+          "reverse": true,
+          "support": "routes"
+        },
+        {
+          "id": "orlop-down",
+          "src": "battery",
+          "dst": "lower",
+          "kind": "stairs",
+          "reverse": true,
+          "support": "lower-open"
+        },
+        {
+          "id": "hold-down",
+          "src": "lower",
+          "dst": "cargo",
+          "kind": "stairs",
+          "reverse": true,
+          "support": "cargo-open"
+        },
+        {
+          "id": "window",
+          "src": "mate",
+          "dst": "outside",
+          "kind": "sight",
+          "reverse": false,
+          "support": "lower-open"
+        },
+        {
+          "id": "watch",
+          "src": "mate",
+          "dst": "murder",
+          "kind": "recall",
+          "reverse": false,
+          "support": "lower-open"
+        },
+        {
+          "id": "wrapped",
+          "src": "parcel",
+          "dst": "bargain",
+          "kind": "recall",
+          "reverse": false,
+          "support": "package"
+        },
+        {
+          "id": "sequence",
+          "src": "bargain",
+          "dst": "bargain-end",
+          "kind": "recall",
+          "reverse": false,
+          "support": "package"
+        }
+      ],
+      "scenes": [
+        {
+          "id": "early",
+          "label": "Return from VII.6",
+          "viewer": "inspector",
+          "origin": "top",
+          "usable": [
+            "gun-down"
+          ],
+          "blocked": [
+            "orlop-down"
+          ],
+          "hazard": [],
+          "probe": "lower",
+          "expect": "unavailable",
+          "support": "gun-open"
+        },
+        {
+          "id": "window-stage",
+          "label": "Return from IX.1",
+          "viewer": "inspector",
+          "origin": "top",
+          "usable": [
+            "gun-down",
+            "cabin",
+            "midship",
+            "orlop-down",
+            "window",
+            "watch"
+          ],
+          "blocked": [
+            "hold-down"
+          ],
+          "hazard": [],
+          "probe": "mate",
+          "expect": "reachable",
+          "support": "lower-open"
+        },
+        {
+          "id": "hold-stage",
+          "label": "Return from VI.1",
+          "viewer": "inspector",
+          "origin": "top",
+          "usable": [
+            "gun-down",
+            "cabin",
+            "midship",
+            "orlop-down",
+            "hold-down",
+            "window",
+            "watch"
+          ],
+          "blocked": [],
+          "hazard": [],
+          "probe": "cargo",
+          "expect": "reachable",
+          "support": "cargo-open"
+        },
+        {
+          "id": "parcel-stage",
+          "label": "After the voyage assessment",
+          "viewer": "inspector",
+          "origin": "parcel",
+          "usable": [
+            "wrapped",
+            "sequence"
+          ],
+          "blocked": [],
+          "hazard": [],
+          "probe": "laz",
+          "expect": "unavailable",
+          "support": "package"
+        }
+      ],
+      "defaultScene": "early",
+      "defaultCut": 3
+    }
+  ],
+  "layout": {
+    "type": "inferred",
+    "sceneKey": [
+      "id",
+      "scene",
+      "focus",
+      "level",
+      "cut",
+      "mode",
+      "camera"
+    ],
+    "projections": [
+      "coupled",
+      "plan",
+      "section",
+      "reach"
+    ],
+    "paper": "#fffdf7",
+    "ink": "#172a38",
+    "open": "#005a59",
+    "blocked": "#822f30",
+    "focus": "#4c3697",
+    "panelGapPx": 24,
+    "cutAxis": "x",
+    "walkKinds": [
+      "pass",
+      "stairs",
+      "climb",
+      "door",
+      "secret"
+    ],
+    "otherKinds": [
+      "sight",
+      "water",
+      "recall"
+    ],
+    "rule": "Every box uses nonmetric [left,top,width,height]. Same site ID across views. Use half-open bounds. Unknown access is distinct from an explicit block. Reject unsupported joins before drawing."
+  },
+  "selfCheck": "import copy,json\nfrom pathlib import Path\nfrom collections import deque\nd=json.loads(Path(\"research/diagrams-v3/plan-section.json\").read_text())\ndef check(x):\n    def index(k):\n        by={a[\"id\"]:a for a in x[k]}\n        assert len(by)==len(x[k])\n        return by\n    claims,levels,sites,edges,scenes=map(index,[\"claims\",\"levels\",\"sites\",\"edges\",\"scenes\"])\n    assert x[\"defaultScene\"] in scenes and len({v[\"rank\"] for v in levels.values()})==len(levels)\n    assert all(0<=i<len(d[\"citations\"]) for c in claims.values() for i in c[\"source\"])\n    assert all(d[\"citations\"][i][\"type\"]==\"primary\" for c in claims.values() if c[\"type\"]==\"primary\" for i in c[\"source\"])\n    assert all(y[\"support\"] in claims for table in [levels,sites,edges,scenes] for y in table.values())\n    walk=set(d[\"layout\"][\"walkKinds\"])\n    cut=0\n    for key,a in sites.items():\n        assert a[\"level\"] in levels if a[\"domain\"]==\"site\" else a[\"level\"] is None\n        l,t,w,h=a[\"box\"]\n        if a[\"domain\"]==\"site\" and l<=x[\"defaultCut\"]<l+w:cut+=1\n        for k,b in sites.items():\n            if k<=key or b[\"level\"]!=a[\"level\"]:continue\n            i,j,p,q=b[\"box\"]\n            assert l+w<=i or i+p<=l or t+h<=j or j+q<=t\n    assert cut\n    for a in edges.values():\n        u,v=a[\"src\"],a[\"dst\"]\n        assert u!=v and {u,v}<=sites.keys()\n        if a[\"kind\"] in walk:\n            assert sites[u][\"level\"] and sites[v][\"level\"]\n            if a[\"kind\"]==\"stairs\":assert sites[u][\"level\"]!=sites[v][\"level\"]\n        else:\n            assert not a[\"reverse\"]\n            if a[\"kind\"]==\"recall\":assert sites[v][\"domain\"]==\"margin\"\n    for s in scenes.values():\n        active,blocked=set(s[\"usable\"]),set(s[\"blocked\"])\n        assert not active&blocked and active|blocked<=edges.keys()\n        assert {s[\"origin\"],s[\"probe\"],*s[\"hazard\"]}<=sites.keys()\n        adj={u:[] for u in sites}\n        for key in sorted(active):\n            a=edges[key]\n            if a[\"kind\"] not in walk:continue\n            adj[a[\"src\"]].append(a[\"dst\"])\n            if a[\"reverse\"]:adj[a[\"dst\"]].append(a[\"src\"])\n        seen={s[\"origin\"]}\n        queue=deque(seen)\n        while queue:\n            for v in adj[queue.popleft()]:\n                if v not in seen:seen.add(v);queue.append(v)\n        assert (s[\"probe\"] in seen)==(s[\"expect\"]==\"reachable\")\n    if x[\"id\"]==\"abbey-threshold\":\n        assert \"acaia\" not in set().union(*(a[\"usable\"] for a in scenes.values()))\n        assert \"mirror\" in scenes[\"mapped\"][\"blocked\"] and \"back-stair\" in scenes[\"sealed\"][\"blocked\"]\n    elif x[\"id\"]==\"three-tides\":\n        assert [scenes[k][\"usable\"][0] for k in [\"first\",\"second\",\"third\"]]==[\"easternmost\",\"westernmost\",\"middle-stair\"]\n        assert \"niche\" in scenes[\"third\"][\"hazard\"] and \"notice\" in scenes[\"across\"][\"blocked\"]\n    else:\n        assert [r[\"id\"] for r in sorted(levels.values(),key=lambda x:-x[\"rank\"])]==[\"main\",\"gun\",\"orlop\",\"hold\"]\n        assert edges[\"wrapped\"][\"kind\"]==edges[\"sequence\"][\"kind\"]==\"recall\"\n        assert \"hold-down\" in scenes[\"window-stage\"][\"blocked\"]\nfor x in d[\"datasets\"]:check(x)\nassert len({x[\"id\"] for x in d[\"datasets\"]})==len(d[\"datasets\"])==3\nbad=[(0,\"scenes\",1,\"blocked\",[\"acaia\"]),(0,\"scenes\",2,\"usable\",[\"reflect\"]),(0,\"edges\",0,\"dst\",\"ghost\"),(1,\"scenes\",3,\"hazard\",[\"floor\"]),(1,\"edges\",5,\"kind\",\"pass\"),(1,\"edges\",1,\"reverse\",True),(2,\"levels\",1,\"rank\",2),(2,\"edges\",7,\"kind\",\"door\"),(2,\"scenes\",1,\"blocked\",[])]\nfor i,k,row,key,value in bad:\n    x=copy.deepcopy(d[\"datasets\"][i])\n    x[k][row][key]=value\n    try:check(x)\n    except AssertionError:continue\n    raise ValueError(\"Mutation survived \"+str((i,k,row,key)))\ndef lum(color):\n    rgb=[int(color[i:i+2],16)/255 for i in [1,3,5]]\n    return sum(w*(c/12.92 if c<=0.04045 else ((c+0.055)/1.055)**2.4) for c,w in zip(rgb,[.2126,.7152,.0722]))\nfor key in [\"ink\",\"open\",\"blocked\",\"focus\"]:\n    contrast=(lum(d[\"layout\"][\"paper\"])+.05)/(lum(d[\"layout\"][key])+.05)\n    assert contrast>=4.5\n    print(key,round(contrast,2))\nprint(\"Three datasets, thirteen probes, nine mutations\")\n"
+}
