@@ -1,0 +1,603 @@
+{
+  "id": "thresholds",
+  "number": 26,
+  "title": "Threshold Guardians & Bridges",
+  "baseline": "b8f27999285bb0d01b113e7682a4e16c52fc9e47",
+  "summary": "Track a gate that opens itself, a messenger who leaves a visitor outside and two separate entrances at one Dublin address. Compare a broken bridge with guarded and navigable crossings.",
+  "targets": [
+    "data/comparisons.json",
+    "tests/canon-oracles.test.js"
+  ],
+  "confidence": "Primary statements in local Douay-Rheims text and Gutenberg English editions. Dante in Longfellow. No archival or original-language collation. Dates on live marks are local display conventions. Comparative categories are inferred.",
+  "atlas": {
+    "id": "thresholds",
+    "title": "Threshold Guardians & Bridges",
+    "domain": "Reading, Witnesses & Architecture",
+    "question": "Who can announce, authorize or actually complete a crossing, and who can come back?",
+    "methodNote": "Follow one traveller, one direction and one threshold per observation. Place speech beside the state of the crossing. Reported routes can be contradicted. Keep an open door distinct from an observed passage. Preserve each local clock and compare no elapsed hours across works.",
+    "entries": [
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Acts 12:10 · opening",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Acts 12:10",
+        "quoteOrFact": "The iron gate to the city opens of itself. The angel leaves after one street.",
+        "deepLinkHash": "#bible/ACT/12:10",
+        "evidence": "primary",
+        "facet": "opening",
+        "bibleRef": {
+          "code": "ACT",
+          "cv": "12:10"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Acts 12:12 · destination",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Acts 12:12",
+        "quoteOrFact": "Peter reaches the house of Mary, mother of John surnamed Mark.",
+        "deepLinkHash": "#bible/ACT/12:12",
+        "evidence": "primary",
+        "facet": "destination",
+        "bibleRef": {
+          "code": "ACT",
+          "cv": "12:12"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Acts 12:13 · knock",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Acts 12:13",
+        "quoteOrFact": "Rhode comes to listen when Peter knocks.",
+        "deepLinkHash": "#bible/ACT/12:13",
+        "evidence": "primary",
+        "facet": "knock",
+        "bibleRef": {
+          "code": "ACT",
+          "cv": "12:13"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Acts 12:14 · recognition",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Acts 12:14",
+        "quoteOrFact": "Joy at recognizing Peter’s voice sends Rhode inside with the news while the gate stays shut.",
+        "deepLinkHash": "#bible/ACT/12:14",
+        "evidence": "primary",
+        "facet": "recognition",
+        "bibleRef": {
+          "code": "ACT",
+          "cv": "12:14"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Acts 12:15 · disputed report",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Acts 12:15",
+        "quoteOrFact": "Those inside challenge Rhode and suggest it is his angel.",
+        "deepLinkHash": "#bible/ACT/12:15",
+        "evidence": "primary",
+        "facet": "disputed report",
+        "bibleRef": {
+          "code": "ACT",
+          "cv": "12:15"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Acts 12:16 · inspection",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Acts 12:16",
+        "quoteOrFact": "Peter persists. They open and see him. The verse ends at their astonishment.",
+        "deepLinkHash": "#bible/ACT/12:16",
+        "evidence": "primary",
+        "facet": "inspection",
+        "bibleRef": {
+          "code": "ACT",
+          "cv": "12:16"
+        }
+      },
+      {
+        "work": "The Divine Comedy",
+        "worldId": "divine-comedy-timeline",
+        "chart": "timeline",
+        "targetLabel": "~07:00 · Malebolge (1,266 Yrs) (Apr 9 · ~07:00)",
+        "localCalendarOrScope": "Easter 1300 · reconstructed hours · Primary witness",
+        "locator": "Inferno XXI",
+        "quoteOrFact": "Malacoda acknowledges a shattered arch, then promises safe passage to another crag he describes as intact.",
+        "deepLinkHash": "#divine-comedy-timeline?event=dc-malebolge-7am",
+        "evidence": "primary",
+        "facet": "promised passage"
+      },
+      {
+        "work": "The Divine Comedy",
+        "worldId": "divine-comedy-timeline",
+        "chart": "timeline",
+        "targetLabel": "The Guide’s Lie (Apr 9 · Morning)",
+        "localCalendarOrScope": "Easter 1300 · reconstructed hours · Primary witness",
+        "locator": "Inferno XXIII",
+        "quoteOrFact": "The friar describes a break and a way up the rubble. Virgil objects to the previous directions.",
+        "deepLinkHash": "#divine-comedy-timeline?event=dc-bridge",
+        "evidence": "primary",
+        "facet": "revised route"
+      },
+      {
+        "work": "The Divine Comedy",
+        "worldId": "divine-comedy-timeline",
+        "chart": "timeline",
+        "targetLabel": "Lucia & the Seven Marks (Apr 11 · Morning)",
+        "localCalendarOrScope": "Easter 1300 · reconstructed hours · Primary witness",
+        "locator": "Purgatorio IX",
+        "quoteOrFact": "After the petition and seven marks, the guardian uses both keys, explains Peter’s instructions and warns against looking back.",
+        "deepLinkHash": "#divine-comedy-timeline?event=dc-lucia-gate",
+        "evidence": "primary",
+        "facet": "delegated judgment"
+      },
+      {
+        "work": "Dracula",
+        "worldId": "dracula-timeline",
+        "chart": "timeline",
+        "targetLabel": "Borgo Pass & Castle (4–5 May)",
+        "localCalendarOrScope": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later · Primary witness",
+        "locator": "Chapter 2 · Jonathan Harker’s journal",
+        "quoteOrFact": "The door opens. Dracula waits for Harker to step across before taking his hand.",
+        "deepLinkHash": "#dracula-timeline?event=dr-borgo",
+        "evidence": "primary",
+        "facet": "invitation"
+      },
+      {
+        "work": "Dracula",
+        "worldId": "dracula-timeline",
+        "chart": "timeline",
+        "targetLabel": "Borgo Pass & Castle (4–5 May)",
+        "localCalendarOrScope": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later · Primary witness",
+        "locator": "Chapter 2 · closing journal passage",
+        "quoteOrFact": "Harker finds the doors locked, recognizes the windows as possible exits and calls himself a prisoner.",
+        "deepLinkHash": "#dracula-timeline?event=dr-borgo",
+        "evidence": "primary",
+        "facet": "exit refused"
+      },
+      {
+        "work": "Ulysses",
+        "worldId": "ulysses-timeline",
+        "chart": "timeline",
+        "targetLabel": "Home · Ep. 17 Ithaca (Jun 17 · Before the bells)",
+        "localCalendarOrScope": "Bloomsday · approximate hours · Primary witness",
+        "locator": "Episode 17 · 7 Eccles Street",
+        "quoteOrFact": "Bloom discovers his key is elsewhere. He goes over the railings and reaches the kitchen by the area door.",
+        "deepLinkHash": "#ulysses-timeline?event=ul-ep17",
+        "evidence": "primary",
+        "facet": "alternate entry"
+      },
+      {
+        "work": "Ulysses",
+        "worldId": "ulysses-timeline",
+        "chart": "timeline",
+        "targetLabel": "Home · Ep. 17 Ithaca (Jun 17 · Before the bells)",
+        "localCalendarOrScope": "Bloomsday · approximate hours · Primary witness",
+        "locator": "Episode 17 · Stephen at the railings",
+        "quoteOrFact": "Stephen sees light below. Four minutes later the candle appears above the hall door. Bloom signals and Stephen enters.",
+        "deepLinkHash": "#ulysses-timeline?event=ul-ep17",
+        "evidence": "primary",
+        "facet": "second entrance"
+      }
+    ]
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "domain": {
+        "type": "string",
+        "minLength": 1
+      },
+      "question": {
+        "type": "string",
+        "minLength": 1
+      },
+      "methodNote": {
+        "type": "string",
+        "minLength": 1
+      },
+      "entries": {
+        "type": "array",
+        "minItems": 5,
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "worldId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "chart": {
+                  "const": "timeline"
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^#[a-z0-9-]+\\?event=[a-z0-9-]+$"
+                },
+                "evidence": {
+                  "const": "primary"
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "work",
+                "worldId",
+                "chart",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "deepLinkHash",
+                "evidence",
+                "facet"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "worldId": {
+                  "const": "engDRA"
+                },
+                "chart": {
+                  "const": "bible"
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^#bible/[A-Z0-9]{3}/[1-9][0-9]*:[1-9][0-9]*$"
+                },
+                "evidence": {
+                  "const": "primary"
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bibleRef": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "pattern": "^[A-Z0-9]{3}$"
+                    },
+                    "cv": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*:[1-9][0-9]*$"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "cv"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "work",
+                "worldId",
+                "chart",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "deepLinkHash",
+                "evidence",
+                "facet",
+                "bibleRef"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "domain",
+      "question",
+      "methodNote",
+      "entries"
+    ],
+    "additionalProperties": false,
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "anchors": [
+    {
+      "id": "iron",
+      "entry": 0,
+      "lines": [
+        32061,
+        32061
+      ],
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/bible/dra.txt#L32061",
+      "verseSha256": "44dafbae9e2d2e266431af15a1dfc8a270e3a034f96d4930a0827a80cc204aec"
+    },
+    {
+      "id": "house",
+      "entry": 1,
+      "lines": [
+        32063,
+        32063
+      ],
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/bible/dra.txt#L32063",
+      "verseSha256": "209f4957b6404dc7fc516105177517e4c7d5dd12411bc5afe96de3010ccca173"
+    },
+    {
+      "id": "listener",
+      "entry": 2,
+      "lines": [
+        32064,
+        32064
+      ],
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/bible/dra.txt#L32064",
+      "verseSha256": "e216e85b531dab32351f652b841bdbc56b92edee1bfaaa8c0f3c7282f0050d05"
+    },
+    {
+      "id": "delay",
+      "entry": 3,
+      "lines": [
+        32065,
+        32065
+      ],
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/bible/dra.txt#L32065",
+      "verseSha256": "c2932f92a554526925fcc8b80c25dae7a9463d45f35d52f57f82b4955bdaa862"
+    },
+    {
+      "id": "doubt",
+      "entry": 4,
+      "lines": [
+        32066,
+        32066
+      ],
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/bible/dra.txt#L32066",
+      "verseSha256": "febe782453fe73a5c36d2a5c905fbdbeb99fa853864f088ebf80bf0207ba8f89"
+    },
+    {
+      "id": "sight",
+      "entry": 5,
+      "lines": [
+        32067,
+        32067
+      ],
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/bible/dra.txt#L32067",
+      "verseSha256": "a25398b8ac77be22abf51137f15c4a02dfe38a970c718d522023aeb7e93d0561"
+    },
+    {
+      "id": "offer",
+      "entry": 6,
+      "lines": [
+        3947,
+        3973
+      ],
+      "url": "https://www.gutenberg.org/cache/epub/1001/pg1001.txt",
+      "sha256": "10fad2f10aaffec3bfe3fd63266544f7fd5bba576cd5c63afe68e8212849754d",
+      "clock": {
+        "date": "Apr 9 · ~07:00",
+        "certainty": "inferred",
+        "locator": "Inferno XXI"
+      }
+    },
+    {
+      "id": "rubble",
+      "entry": 7,
+      "lines": [
+        4375,
+        4397
+      ],
+      "url": "https://www.gutenberg.org/cache/epub/1001/pg1001.txt",
+      "sha256": "10fad2f10aaffec3bfe3fd63266544f7fd5bba576cd5c63afe68e8212849754d",
+      "clock": {
+        "date": "Apr 9 · Morning",
+        "certainty": "inferred",
+        "locator": "Inferno XXIII"
+      }
+    },
+    {
+      "id": "keys",
+      "entry": 8,
+      "lines": [
+        1763,
+        1797
+      ],
+      "url": "https://www.gutenberg.org/cache/epub/1002/pg1002.txt",
+      "sha256": "a84c5036f67ad127f1f39d144215bf116afb842c6b5a6d9a9dcd6f6d94cfdb60",
+      "clock": {
+        "date": "Apr 11 · Morning",
+        "certainty": "inferred",
+        "locator": "Purgatorio IX"
+      }
+    },
+    {
+      "id": "welcome",
+      "entry": 9,
+      "lines": [
+        664,
+        695
+      ],
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+      "sha256": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28",
+      "clock": {
+        "date": "4–5 May",
+        "certainty": "unspecified",
+        "locator": "Chapters 1–2 · 4–8 May, Borgo Pass & Castle Dracula"
+      }
+    },
+    {
+      "id": "egress",
+      "entry": 10,
+      "lines": [
+        1114,
+        1119
+      ],
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+      "sha256": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28",
+      "clock": {
+        "date": "4–5 May",
+        "certainty": "unspecified",
+        "locator": "Chapters 1–2 · 4–8 May, Borgo Pass & Castle Dracula"
+      }
+    },
+    {
+      "id": "host",
+      "entry": 11,
+      "lines": [
+        28118,
+        28170
+      ],
+      "url": "https://www.gutenberg.org/cache/epub/4300/pg4300.txt",
+      "sha256": "e03094626f9528cf3fc287a49d6edbdbf47cd40483cb13ceb301e74e15ebbf9e",
+      "clock": {
+        "date": "Jun 17 · Before the bells",
+        "certainty": "inferred",
+        "locator": "Episode 17"
+      }
+    },
+    {
+      "id": "guest",
+      "entry": 12,
+      "lines": [
+        28172,
+        28190
+      ],
+      "url": "https://www.gutenberg.org/cache/epub/4300/pg4300.txt",
+      "sha256": "e03094626f9528cf3fc287a49d6edbdbf47cd40483cb13ceb301e74e15ebbf9e",
+      "clock": {
+        "date": "Jun 17 · Before the bells",
+        "certainty": "inferred",
+        "locator": "Episode 17"
+      }
+    }
+  ],
+  "starters": [
+    {
+      "id": "gallic-war-cross",
+      "path": "research/expansion-v5/gallic-war.json",
+      "anchor": "cross",
+      "lines": [
+        3372,
+        3375
+      ],
+      "localCalendarOrScope": "IV.18 · within ten days of timber collection",
+      "evidence": "primary",
+      "voice": "narrative",
+      "claim": "Passage and guards at both ends of the first Rhine bridge.",
+      "url": "https://www.gutenberg.org/cache/epub/10657/pg10657.txt",
+      "sha256": "7e1a58776d28d7385752c4be7931f80ad385d6aad28309f56e28f4bcd38f4789"
+    },
+    {
+      "id": "gallic-war-return",
+      "path": "research/expansion-v5/gallic-war.json",
+      "anchor": "return",
+      "lines": [
+        3396,
+        3402
+      ],
+      "localCalendarOrScope": "IV.19 · eighteen days across the Rhine",
+      "evidence": "primary",
+      "voice": "narrative",
+      "claim": "Return into Gaul and removal of that bridge.",
+      "url": "https://www.gutenberg.org/cache/epub/10657/pg10657.txt",
+      "sha256": "7e1a58776d28d7385752c4be7931f80ad385d6aad28309f56e28f4bcd38f4789"
+    },
+    {
+      "id": "marco-polo-bridges",
+      "path": "research/expansion-v5/marco-polo.json",
+      "anchor": "bridges",
+      "lines": [
+        10621,
+        10627
+      ],
+      "localCalendarOrScope": "Volume II, LXXVI · the Queen’s written appeal",
+      "evidence": "primary",
+      "voice": "document",
+      "claim": "The account assigns Kinsay 12,000 stone bridges, allowing travel over the water and navigation below.",
+      "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+      "sha256": "c1ce61dd8c6c6a326c42fb7ac3b1a63767bf1685ec88354f83dd321e1748921c"
+    }
+  ],
+  "protocol": "One-based inclusive UTF-8 splitlines from file start. Verse digest omits line break. An entry number is a zero-based index. Shared events open the same live mark while local evidence stays specific to the facet.",
+  "disputes": [
+    {
+      "type": "disputed",
+      "ids": [
+        "offer",
+        "rubble"
+      ],
+      "issue": "Intact substitute or a broken slope? Retain both speakers."
+    }
+  ],
+  "selfCheck": "import json,hashlib,copy\nfrom pathlib import Path\ndef load(p):return json.loads(Path(p).read_text())\nd=load('research/unification-v4/thresholds.json')\nb=Path('data/bible/dra.txt').read_text().splitlines()\ncol={s.split('/')[0] for s in load('data/collection.json')['maps']}\ndef check(x):\n a=x['atlas'];es=a['entries']\n assert x['number']==26 and a['id']==x['id']=='thresholds' and a['domain'] in load('data/comparisons.json')['domains']\n assert len(es)==len(x['anchors'])==13\n assert len({e['work'] for e in es})==4\n for i,e in enumerate(es):\n  r=x['anchors'][i];w=e['worldId'];url=e['deepLinkHash']\n  assert r['entry']==i and e['evidence']=='primary'\n  if w=='engDRA':\n   ref=e['bibleRef'];cv=ref['cv'];n=r['lines'][0];v=b[n-1]\n   assert ref['code']=='ACT' and e['locator']=='Acts '+cv and url=='#bible/ACT/'+cv\n   assert v.startswith('ACT '+cv+' ') and hashlib.sha256(v.encode()).hexdigest()==r['verseSha256']\n   assert e['chart']=='bible' and e['localCalendarOrScope']=='Douay-Rheims 1899 · Primary witness'\n  else:\n   assert w in col and url.startswith('#'+w+'?event=') and 'bibleRef' not in e\n   g=load('data/'+w+'/geography.json');m=[v for v in g['events'] if v['id']==url.split('=')[1]]\n   assert len(m)==1 and g['chart']==e['chart']=='timeline'\n   v=m[0];assert e['targetLabel']==v['name']+' ('+v['date']+')'\n   assert r['clock']['date']==v['date'] and e['localCalendarOrScope']==g['calendar']+' · Primary witness'\n assert x['disputes'][0]['ids']==['offer','rubble']\n assert len(x['starters'])==3\n for s in x['starters']:\n  z=load(s['path']);anchors=[v for v in z['anchors'] if v['id']==s['anchor']]\n  assert len(anchors)==1 and anchors[0]['lines']==s['lines'] and 'deepLinkHash' not in s\n  assert s['sha256']==(z['source']['sha256'] if z['id']=='gallic-war' else z['edition']['volumes'][1]['sha256'])\ncheck(d)\nfor fn in [lambda x:x['atlas']['entries'][0]['bibleRef'].update(cv='12:14'),lambda x:x['atlas']['entries'][6].update(deepLinkHash='#divine-comedy-timeline?event=dc-bridge'),lambda x:x['atlas']['entries'][-1].update(localCalendarOrScope='Apr 9'),lambda x:x['starters'][0].update(anchor='return'),lambda x:x['disputes'][0]['ids'].pop(),lambda x:x['anchors'][0].update(lines=[1,1])]:\n y=copy.deepcopy(d);fn(y)\n try:check(y)\n except AssertionError:pass\n else:raise AssertionError('mutation survived')\nprint('Thresholds positive and 6 mutations passed')\n"
+}

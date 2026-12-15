@@ -1,0 +1,603 @@
+{
+  "id": "subterranean",
+  "number": 28,
+  "title": "Mines, Sewers & Catacombs",
+  "baseline": "b8f27999285bb0d01b113e7682a4e16c52fc9e47",
+  "summary": "Compare two counts of earth boxes, a cave inventory and an unpaid ransom with three verses of Job. Reopen the argument over mining pay and the strip of cloth recovered from a Paris sewer.",
+  "targets": [
+    "data/comparisons.json",
+    "dracula-timeline",
+    "monte-cristo-timeline",
+    "engDRA"
+  ],
+  "confidence": "Primary at cited verses and English edition passages. No Hebrew, French or manuscript collation. Chronology labels follow local registers. The cross-work sequence is editorial.",
+  "atlas": {
+    "id": "subterranean",
+    "domain": "Reading, Witnesses & Architecture",
+    "title": "Mines, Sewers & Catacombs",
+    "question": "What survives the journey up as evidence, and who gets to name its value?",
+    "methodNote": "Compare a cargo count with a demand, an incomplete inventory and the change of question in Job. Preserve the carrier, unit and speaker at every step. Keep the value of a find separate from the inference drawn from it.",
+    "entries": [
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Job 28:2 · extraction",
+        "localCalendarOrScope": "Douay-Rheims 1899 · poetic sequence, no civil date",
+        "locator": "Job 28:2",
+        "quoteOrFact": "Iron is taken from earth. The verse then describes the transformation of stone by heat.",
+        "deepLinkHash": "#bible/JOB/28:2",
+        "evidence": "primary",
+        "facet": "extraction",
+        "bibleRef": {
+          "code": "JOB",
+          "cv": "28:2"
+        }
+      },
+      {
+        "work": "Dracula",
+        "worldId": "dracula-timeline",
+        "chart": "timeline",
+        "targetLabel": "50 Boxes in Chapel",
+        "localCalendarOrScope": "Jonathan Harker · 25 June morning. Year left open.",
+        "locator": "IV · Harker · lines 1885, 1958–1969",
+        "quoteOrFact": "Harker descends into the vaults and finds the Count on earth in one of fifty boxes. The man’s condition eludes him.",
+        "deepLinkHash": "#dracula-timeline?event=dr-fifty-boxes",
+        "evidence": "primary",
+        "facet": "packing"
+      },
+      {
+        "work": "Dracula",
+        "worldId": "dracula-timeline",
+        "chart": "timeline",
+        "targetLabel": "Carfax: 29 Boxes",
+        "localCalendarOrScope": "Jonathan Harker · 1 October, 5 a.m. entry. The live mark also includes later inquiries.",
+        "locator": "XIX · Harker · lines 10116–10122, 10259–10268",
+        "quoteOrFact": "At Carfax twenty-nine remain of fifty. The count alone gives no destinations for the missing twenty-one.",
+        "deepLinkHash": "#dracula-timeline?event=dr-carfax-count",
+        "evidence": "primary",
+        "facet": "recount"
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Job 28:11 · disclosure",
+        "localCalendarOrScope": "Douay-Rheims 1899 · poetic sequence, no civil date",
+        "locator": "Job 28:11",
+        "quoteOrFact": "A search of the rivers’ depths brings hidden things to light.",
+        "deepLinkHash": "#bible/JOB/28:11",
+        "evidence": "primary",
+        "facet": "disclosure",
+        "bibleRef": {
+          "code": "JOB",
+          "cv": "28:11"
+        }
+      },
+      {
+        "work": "The Count of Monte Cristo",
+        "worldId": "monte-cristo-timeline",
+        "chart": "timeline",
+        "targetLabel": "Spada Treasure on Monte Cristo",
+        "localCalendarOrScope": "Spring 1829 on the timeline. The cave scene uses local narrative order.",
+        "locator": "24 · The Secret Cave · lines 10883–10889, 10907–10914",
+        "quoteOrFact": "Three compartments yield several measures. The coin pile of 25,000 crowns leaves the supply less than half emptied.",
+        "deepLinkHash": "#monte-cristo-timeline?event=mc-treasure-cave",
+        "evidence": "primary",
+        "facet": "inventory"
+      },
+      {
+        "work": "The Count of Monte Cristo",
+        "worldId": "monte-cristo-timeline",
+        "chart": "timeline",
+        "targetLabel": "Piazza del Popolo Execution & Catacombs",
+        "localCalendarOrScope": "Roman carnival · chapter 37. The live mark’s 23 February 1838 label dates a notice. Do not assign it to the release.",
+        "locator": "37 · Saint Sebastian · lines 20252–20276, 20385–20390, 20437–20446",
+        "quoteOrFact": "In the catacombs Vampa acknowledges a price of four thousand piastres. Albert learns he is free without payment of the ransom.",
+        "deepLinkHash": "#monte-cristo-timeline?event=mc-rome-carnival",
+        "evidence": "primary",
+        "facet": "demand"
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Job 28:12 · limit",
+        "localCalendarOrScope": "Douay-Rheims 1899 · poetic sequence, no civil date",
+        "locator": "Job 28:12",
+        "quoteOrFact": "The speaker now asks where wisdom and understanding can be found.",
+        "deepLinkHash": "#bible/JOB/28:12",
+        "evidence": "primary",
+        "facet": "limit",
+        "bibleRef": {
+          "code": "JOB",
+          "cv": "28:12"
+        }
+      }
+    ]
+  },
+  "starters": [
+    {
+      "id": "coal",
+      "path": "research/expansion-v4/germinal.json",
+      "pointer": "/chronology/1",
+      "localCalendarOrScope": "Opening March morning. Five years since Bonnemort worked below, in his account.",
+      "locator": "I.1 · 418–430",
+      "evidence": "primary",
+      "fact": "Bonnemort identifies the black matter he coughs up as coal."
+    },
+    {
+      "id": "tariff",
+      "path": "research/expansion-v4/germinal.json",
+      "pointer": "/chronology/28",
+      "localCalendarOrScope": "Notice proposing Monday 1 December. No absolute year assigned.",
+      "locator": "III.4 · 6602–6616",
+      "evidence": "primary",
+      "fact": "The company presents separate timbering pay as compensation for ten centimes less per tub."
+    },
+    {
+      "id": "reckoning",
+      "path": "research/expansion-v4/germinal.json",
+      "pointer": "/chronology/29",
+      "localCalendarOrScope": "Response at the posting, before implementation.",
+      "locator": "III.4 · 6629–6636",
+      "evidence": "primary",
+      "fact": "The workers reckon they can recover at most eight centimes, before the cost of time."
+    },
+    {
+      "id": "strip",
+      "path": "research/expansion-v3/les-miserables.json",
+      "pointer": "/events/32",
+      "localCalendarOrScope": "June uprising · 6 June 1832 in the starter register.",
+      "locator": "V.3.8 · 64868–64881",
+      "evidence": "primary",
+      "fact": "At the sewer exit Thénardier takes the cloth and keeps all the money."
+    },
+    {
+      "id": "proof",
+      "path": "research/expansion-v3/les-miserables.json",
+      "pointer": "/events/38",
+      "localCalendarOrScope": "Later interview in V.9.4. No absolute date required.",
+      "locator": "V.9.4 · 72074–72085, 72088–72115",
+      "evidence": "primary",
+      "fact": "The fragment intended to prove murder fits the coat of the supposed victim, who is alive."
+    }
+  ],
+  "sources": [
+    {
+      "id": "1184",
+      "type": "primary",
+      "label": "The Count of Monte Cristo, English Gutenberg text",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "sha256": "99245b8f3f6b637a3670d37305bb1ba52003f05797b6638571562999fd623f9c"
+    },
+    {
+      "id": "345",
+      "type": "primary",
+      "label": "Dracula, Bram Stoker",
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+      "sha256": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28"
+    },
+    {
+      "id": "135",
+      "type": "primary",
+      "label": "Les Misérables, Isabel Florence Hapgood",
+      "url": "https://www.gutenberg.org/cache/epub/135/pg135.txt",
+      "sha256": "6cf3b9d6fc5e6f733737425267d3af296d7f99f9b9fd1d255a3ab7689a6346ab"
+    },
+    {
+      "id": "56528",
+      "type": "primary",
+      "label": "Germinal, Havelock Ellis",
+      "url": "https://www.gutenberg.org/cache/epub/56528/pg56528.txt",
+      "sha256": "5419b224014248f2fb4682a89365bf65559c65e31872a3fc535d6d4e2436b4e8"
+    },
+    {
+      "id": "dra",
+      "type": "primary",
+      "label": "Douay-Rheims, local 1899 register",
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/bible/dra.txt#L13609-L13619",
+      "sha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0"
+    }
+  ],
+  "proofs": [
+    {
+      "id": "#bible/JOB/28:2",
+      "source": "dra",
+      "spans": [
+        {
+          "lines": [
+            13609,
+            13609
+          ],
+          "sha256": "f8a89676a27ded76d7939ce7795628f4a9085fcd8bded5f38b585dcd8e24652d"
+        }
+      ]
+    },
+    {
+      "id": "#dracula-timeline?event=dr-fifty-boxes",
+      "source": "345",
+      "spans": [
+        {
+          "lines": [
+            1885,
+            1885
+          ],
+          "sha256": "f69fa002f059ce6237b4cc7cac15e023c6a7687aa0908041ba9c0c155be6afe1"
+        },
+        {
+          "lines": [
+            1958,
+            1969
+          ],
+          "sha256": "cc7763ab63138955866f30abe6a63dc63800758a35583630ef8c2861c133d3de"
+        }
+      ]
+    },
+    {
+      "id": "#dracula-timeline?event=dr-carfax-count",
+      "source": "345",
+      "spans": [
+        {
+          "lines": [
+            10116,
+            10122
+          ],
+          "sha256": "523c4e4ac456baed3d931289381d80d7c8d8472a3c64801a498f5ba8cb680eb2"
+        },
+        {
+          "lines": [
+            10259,
+            10268
+          ],
+          "sha256": "62c969e95444ebce3475e052c8b0d9438d5c83b2ceca1e1970d5615a8b1eb54a"
+        }
+      ]
+    },
+    {
+      "id": "#bible/JOB/28:11",
+      "source": "dra",
+      "spans": [
+        {
+          "lines": [
+            13618,
+            13618
+          ],
+          "sha256": "bfa2f18d422c549c947f55a50e9c6f0cd5b425054b27643aa11af64ca8c740b1"
+        }
+      ]
+    },
+    {
+      "id": "#monte-cristo-timeline?event=mc-treasure-cave",
+      "source": "1184",
+      "spans": [
+        {
+          "lines": [
+            10883,
+            10889
+          ],
+          "sha256": "7e7459619786aa36b0f449d5065605930d9604f372188ea7417080842b1aef34"
+        },
+        {
+          "lines": [
+            10907,
+            10914
+          ],
+          "sha256": "a14f7243ea651d926e3f926ef11c6e64a97f626b167cebd54b8f168de4c92dc8"
+        }
+      ]
+    },
+    {
+      "id": "#monte-cristo-timeline?event=mc-rome-carnival",
+      "source": "1184",
+      "spans": [
+        {
+          "lines": [
+            20252,
+            20276
+          ],
+          "sha256": "dad08c8b8d9d9bbce450b0a96af2386be901f1094643cb1e7437cc5cdf1ce833"
+        },
+        {
+          "lines": [
+            20385,
+            20390
+          ],
+          "sha256": "6cbb2fe9f65237fb80b9780654a0bf716c16b94e0d7a9b3f6471d64c85c19261"
+        },
+        {
+          "lines": [
+            20437,
+            20446
+          ],
+          "sha256": "e69aee73b93568967fade7cd32f1f2ff88645858a288b26c01a96b09aa2cb101"
+        }
+      ]
+    },
+    {
+      "id": "#bible/JOB/28:12",
+      "source": "dra",
+      "spans": [
+        {
+          "lines": [
+            13619,
+            13619
+          ],
+          "sha256": "f655377dd87766c93a01e2cc8b9c34cdc21a6911aa0ae57e7ac56055d9147133"
+        }
+      ]
+    },
+    {
+      "id": "coal",
+      "source": "56528",
+      "spans": [
+        {
+          "lines": [
+            418,
+            430
+          ],
+          "sha256": "f56f4ee8ef9dcf6f8758fd0c15c477bf2aad85b24a634214bf4596417fd7277b"
+        }
+      ]
+    },
+    {
+      "id": "tariff",
+      "source": "56528",
+      "spans": [
+        {
+          "lines": [
+            6602,
+            6616
+          ],
+          "sha256": "1df9274b657b190e8951017f76e58ed3d3074ca7bce6015920ac438f05d29803"
+        }
+      ]
+    },
+    {
+      "id": "reckoning",
+      "source": "56528",
+      "spans": [
+        {
+          "lines": [
+            6629,
+            6636
+          ],
+          "sha256": "910f1a3b6442e14a502e3d1f85c00e36d8c7fe0205aa97cf236b5bc517771908"
+        }
+      ]
+    },
+    {
+      "id": "strip",
+      "source": "135",
+      "spans": [
+        {
+          "lines": [
+            64868,
+            64881
+          ],
+          "sha256": "83a967faad95ddde05387e3b9e9263cb42c2a1c8ad73688f2c394965f4b063b4"
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "source": "135",
+      "spans": [
+        {
+          "lines": [
+            72074,
+            72085
+          ],
+          "sha256": "c3c8ca79031072900ca022ab09ac5db31515bfd7a301368b8964c3db34e0e1a8"
+        },
+        {
+          "lines": [
+            72088,
+            72115
+          ],
+          "sha256": "e37c1d3bbf32ce93bfebc7135c9feace42450f3fd020e35253e44d9bb4ac887c"
+        }
+      ]
+    }
+  ],
+  "locator": "Proof IDs use exact live hashes or stable starter IDs. One-based inclusive UTF-8 splitlines including file headers. Passage digests join lines with LF without adding a terminator.",
+  "ledger": {
+    "type": "inferred",
+    "boxes": [
+      50,
+      29
+    ],
+    "unlocatedAtCount": 21,
+    "ransom": {
+      "demand": 4000,
+      "paid": false,
+      "unit": "piastres"
+    },
+    "crownsComplete": false,
+    "resolvedTariff": null
+  },
+  "disputes": [
+    {
+      "type": "disputed",
+      "readings": [
+        "tariff",
+        "reckoning"
+      ],
+      "subject": "Expected compensation per tub",
+      "resolution": null
+    }
+  ],
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "id",
+      "domain",
+      "title",
+      "question",
+      "methodNote",
+      "entries"
+    ],
+    "properties": {
+      "id": {
+        "const": "subterranean"
+      },
+      "domain": {
+        "const": "Reading, Witnesses & Architecture"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "question": {
+        "type": "string",
+        "minLength": 1
+      },
+      "methodNote": {
+        "type": "string",
+        "minLength": 1
+      },
+      "entries": {
+        "type": "array",
+        "uniqueItems": true,
+        "minItems": 5,
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "work",
+                "worldId",
+                "chart",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "deepLinkHash",
+                "evidence",
+                "facet",
+                "bibleRef"
+              ],
+              "properties": {
+                "work": {
+                  "const": "Douay-Rheims Bible"
+                },
+                "worldId": {
+                  "const": "engDRA"
+                },
+                "chart": {
+                  "const": "bible"
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#bible/JOB/28:[0-9]+$"
+                },
+                "evidence": {
+                  "const": "primary"
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bibleRef": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "cv"
+                  ],
+                  "properties": {
+                    "code": {
+                      "const": "JOB"
+                    },
+                    "cv": {
+                      "type": "string",
+                      "pattern": "^28:[0-9]+$"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "work",
+                "worldId",
+                "chart",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "deepLinkHash",
+                "evidence",
+                "facet"
+              ],
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "worldId": {
+                  "enum": [
+                    "dracula-timeline",
+                    "monte-cristo-timeline"
+                  ]
+                },
+                "chart": {
+                  "const": "timeline"
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#[a-z-]+-timeline[?]event=[a-z-]+$"
+                },
+                "evidence": {
+                  "const": "primary"
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "selfCheck": "import copy,json,hashlib,os\nfrom pathlib import Path\nfrom jsonschema import Draft202012Validator as V\nload=lambda p:json.loads(Path(p).read_text())\nd=load('research/unification-v4/subterranean.json')\nV.check_schema(d['schema']);v=V(d['schema'])\nsha=lambda b:hashlib.sha256(b).hexdigest()\nb=Path('data/bible/dra.txt').read_bytes()\nassert sha(b)==d['sources'][-1]['sha256']\ndef verify(t):\n a=t['atlas'];assert v.is_valid(a),'schema'\n assert a['domain'] in load('data/comparisons.json')['domains']\n proofs={x['id']:x for x in t['proofs']};assert len(proofs)==len(t['proofs'])==12,'proofs'\n assert [e['facet'] for e in a['entries']]==['extraction','packing','recount','disclosure','inventory','demand','limit'],'order'\n for e in a['entries']:\n  h=e['deepLinkHash'];w=e['worldId']\n  if w=='engDRA':\n   r=e['bibleRef'];assert h=='#bible/'+r['code']+'/'+r['cv'],'verse'\n   l=proofs[h]['spans'][0]['lines'][0]\n   assert b.decode().splitlines()[l-1].startswith(r['code']+' '+r['cv']+' '),'text'\n  else:\n   data=load('data/'+w+'/geography.json');assert data['chart']==e['chart']=='timeline'\n   hits=[x for x in data['events'] if '#'+w+'?event='+x['id']==h]\n   assert len(hits)==1 and hits[0]['name']==e['targetLabel'],'event'\n  assert proofs[h]['source']=={'engDRA':'dra','dracula-timeline':'345','monte-cristo-timeline':'1184'}[w],'edition'\n for s in t['starters']:\n  _,table,i=s['pointer'].split('/');x=load(s['path'])[table][int(i)]\n  assert x['id']==s['id'] and s['evidence']==x['evidence']=='primary','pointer'\n  assert 'deepLinkHash' not in s and s['id'] in proofs,'starter'\n  if 'lines' in x:assert x['lines']==proofs[s['id']]['spans'][0]['lines']\n assert {s['id'] for s in t['starters']}=={'coal','tariff','reckoning','strip','proof'}\n led=t['ledger']\n assert led['boxes'][0]-led['boxes'][1]==led['unlocatedAtCount']==21,'boxes'\n assert led['ransom']=={'demand':4000,'paid':False,'unit':'piastres'},'ransom'\n assert led['crownsComplete'] is False and led['resolvedTariff'] is None,'uncertainty'\nverify(d)\nfor s in d['sources']:\n if s['id']!='dra' and not os.getenv('SUBTERRANEAN_TEXTS'):continue\n raw=b if s['id']=='dra' else (Path(os.environ['SUBTERRANEAN_TEXTS'])/s['id']).read_bytes()\n assert sha(raw)==s['sha256']\n lines=raw.decode().splitlines()\n for p in d['proofs']:\n  if p['source']!=s['id']:continue\n  for r in p['spans']:\n   l,h=r['lines'];assert sha(chr(10).join(lines[l-1:h]).encode())==r['sha256']\nfor steps,value,why in [(('atlas','entries',1,'deepLinkHash'),'#dracula-timeline?event=wrong','event'),(('atlas','entries',0,'bibleRef','cv'),'28:3','verse'),(('atlas','entries',3,'evidence'),'inferred','schema'),(('starters',0,'pointer'),'/chronology/0','pointer'),(('ledger','boxes',1),30,'boxes'),(('ledger','ransom','paid'),True,'ransom'),(('ledger','resolvedTariff'),9,'uncertainty'),(('ledger','crownsComplete'),True,'uncertainty')]:\n t=copy.deepcopy(d);x=t\n for k in steps[:-1]:x=x[k]\n x[steps[-1]]=value\n try:verify(t)\n except AssertionError as e:assert str(e)==why\n else:raise AssertionError(steps)\nprint('subterranean: 4 events, 3 verses, 5 starter anchors, 8 mutations rejected')\n"
+}

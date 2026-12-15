@@ -1,0 +1,769 @@
+{
+  "id": "frontiers",
+  "number": 29,
+  "title": "Borderlands & Disputed Frontiers",
+  "baseline": "b8f27999285bb0d01b113e7682a4e16c52fc9e47",
+  "summary": "Edom denies a road, Latinus offers a kingdom and the Jordan threatens to become an argument against the next generation. Ask who has the power to say what a crossing means.",
+  "confidence": "Checked English Gutenberg passages, repository timeline events and local Douay-Rheims text. Mason & Dixon uses only live editorial readings with their original certainty. No novel access for Pynchon, ancient-language collation, cadastral inference or historical border reconstruction.",
+  "targets": [
+    "data/comparisons.json",
+    "mason-dixon-timeline",
+    "aeneid-timeline",
+    "dracula-timeline",
+    "bible",
+    "atlas/reader/compare.js",
+    "tests/canon-oracles.test.js"
+  ],
+  "atlas": {
+    "id": "frontiers",
+    "domain": "Power & Institutions",
+    "title": "Borderlands & Disputed Frontiers",
+    "question": "Who can convert a river, a road or a survey stop into a judgement about belonging?",
+    "methodNote": "Compare passage, authority and membership in separate columns. A sovereign can offer landing without deciding the language of descendants. A feared exclusion in future speech and a speculative journey stay outside the record of completed movement. Preserve local clocks and speaker.",
+    "entries": [
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Numbers 20:17 · limited passage",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Numbers 20:17",
+        "quoteOrFact": "Israel asks to use the common highway and promises to avoid fields, vineyards and well water.",
+        "deepLinkHash": "#bible/NUM/20:17",
+        "evidence": "primary",
+        "facet": "limited passage",
+        "bibleRef": {
+          "code": "NUM",
+          "cv": "20:17"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Numbers 20:19 · revised terms",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Numbers 20:19",
+        "quoteOrFact": "Israel offers payment if people or cattle drink. The offer remains conditional.",
+        "deepLinkHash": "#bible/NUM/20:19",
+        "evidence": "primary",
+        "facet": "revised terms",
+        "bibleRef": {
+          "code": "NUM",
+          "cv": "20:19"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Numbers 20:21 · refusal",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Numbers 20:21",
+        "quoteOrFact": "Edom denies passage and Israel turns another way.",
+        "deepLinkHash": "#bible/NUM/20:21",
+        "evidence": "primary",
+        "facet": "refusal",
+        "bibleRef": {
+          "code": "NUM",
+          "cv": "20:21"
+        }
+      },
+      {
+        "work": "Dracula",
+        "worldId": "dracula-timeline",
+        "chart": "timeline",
+        "targetLabel": "Harker’s Rail Journey",
+        "localCalendarOrScope": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later · Primary witness",
+        "locator": "Chapter 1 · 3 May, Bistritz (Jonathan Harker’s Journal) · PG 345 123–156",
+        "quoteOrFact": "Harker senses a transition from West to East at the Danube. His library notes place a district at three borders and leave the castle unlocated.",
+        "deepLinkHash": "#dracula-timeline?event=dr-rail",
+        "evidence": "primary",
+        "facet": "perceived divide"
+      },
+      {
+        "work": "Mason & Dixon",
+        "worldId": "mason-dixon-timeline",
+        "chart": "timeline",
+        "targetLabel": "The Westward Limit",
+        "localCalendarOrScope": "Dual Julian/Gregorian Calendar · Inferred witness",
+        "locator": "II · Warrior Path · live geography.json 1075–1099",
+        "quoteOrFact": "The timeline places the halt at the Warrior Path. Its precise day is a reconstruction inside the October label.",
+        "deepLinkHash": "#mason-dixon-timeline?event=md-dunkard-halt",
+        "evidence": "inferred",
+        "facet": "survey limit"
+      },
+      {
+        "work": "Mason & Dixon",
+        "worldId": "mason-dixon-timeline",
+        "chart": "timeline",
+        "targetLabel": "An Imagined Extension",
+        "localCalendarOrScope": "Dual Julian/Gregorian Calendar · Disputed witness",
+        "locator": "II · Ch. 73 · Another route · live geography.json 1107–1134",
+        "quoteOrFact": "Cherrycoke’s imagined extension takes the men past the Mississippi. Keep that path separate from survey progress.",
+        "deepLinkHash": "#mason-dixon-timeline?event=md-west",
+        "evidence": "disputed",
+        "facet": "imagined continuation"
+      },
+      {
+        "work": "The Aeneid",
+        "worldId": "aeneid-timeline",
+        "chart": "timeline",
+        "targetLabel": "Latinus’s Offer & Silvia’s Stag",
+        "localCalendarOrScope": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y) · Primary witness",
+        "locator": "Book VII · PG 228 7272–7307",
+        "quoteOrFact": "Latinus grants leave to land and anticipates a foreign son-in-law. The proposed alliance still depends on a meeting.",
+        "deepLinkHash": "#aeneid-timeline?event=aen-latinus-stag",
+        "evidence": "primary",
+        "facet": "grant"
+      },
+      {
+        "work": "The Aeneid",
+        "worldId": "aeneid-timeline",
+        "chart": "timeline",
+        "targetLabel": "Jupiter & Juno Fix the Roman Name",
+        "localCalendarOrScope": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y) · Primary witness",
+        "locator": "Book XII · PG 228 14321–14352",
+        "quoteOrFact": "Juno asks for continuity of Latin speech and name. Jupiter grants it and predicts a people of mixed descent.",
+        "deepLinkHash": "#aeneid-timeline?event=aen-juno-compact",
+        "evidence": "primary",
+        "facet": "name and custom"
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Josue 22:10 · public sign",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Josue 22:10",
+        "quoteOrFact": "A great altar is built near the Jordan.",
+        "deepLinkHash": "#bible/JOS/22:10",
+        "evidence": "primary",
+        "facet": "public sign",
+        "bibleRef": {
+          "code": "JOS",
+          "cv": "22:10"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Josue 22:24 · future speaker",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Josue 22:24",
+        "quoteOrFact": "The builders imagine what one group of children might say to the other.",
+        "deepLinkHash": "#bible/JOS/22:24",
+        "evidence": "primary",
+        "facet": "future speaker",
+        "bibleRef": {
+          "code": "JOS",
+          "cv": "22:24"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Josue 22:25 · anticipated exclusion",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Josue 22:25",
+        "quoteOrFact": "In that imagined challenge the Jordan itself becomes a reason to deny religious membership.",
+        "deepLinkHash": "#bible/JOS/22:25",
+        "evidence": "primary",
+        "facet": "anticipated exclusion",
+        "bibleRef": {
+          "code": "JOS",
+          "cv": "22:25"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Josue 22:27 · posterity",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Josue 22:27",
+        "quoteOrFact": "The builders describe testimony for descendants as the purpose of the altar.",
+        "deepLinkHash": "#bible/JOS/22:27",
+        "evidence": "primary",
+        "facet": "posterity",
+        "bibleRef": {
+          "code": "JOS",
+          "cv": "22:27"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Josue 22:30 · acceptance",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Josue 22:30",
+        "quoteOrFact": "Phinees and the princes accept the builders’ explanation.",
+        "deepLinkHash": "#bible/JOS/22:30",
+        "evidence": "primary",
+        "facet": "acceptance",
+        "bibleRef": {
+          "code": "JOS",
+          "cv": "22:30"
+        }
+      }
+    ]
+  },
+  "policy": {
+    "primary": "Direct textual reading, including the utterance of a prediction.",
+    "secondary": "No external commentary required. Bibliography attached to live marks is not independently promoted.",
+    "inferred": "Editorial alignment or placement by the atlas.",
+    "disputed": "Speculative branch after a halt. Preserve independently of the recorded survey."
+  },
+  "locator": "One-based UTF-8 splitlines with headers, inclusive. Passage hashes join selected lines by LF with no final LF. Repository links are pinned to the proposal baseline.",
+  "links": [
+    {
+      "entry": 0,
+      "mark": "NUM 20:17",
+      "clock": "Numbers 20:17",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/bible/dra.txt#L4323-L4323",
+      "lines": [
+        4323,
+        4323
+      ],
+      "sha256": "ba5add9d65fba38e33bf952c491f73d525786151d5ce40f2b1796dcbb7fcc946",
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0"
+    },
+    {
+      "entry": 1,
+      "mark": "NUM 20:19",
+      "clock": "Numbers 20:19",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/bible/dra.txt#L4325-L4325",
+      "lines": [
+        4325,
+        4325
+      ],
+      "sha256": "9c6867d3998ced0bb70e0e588b52ed686ba4cbb5aaf77a11a063922df6a57f71",
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0"
+    },
+    {
+      "entry": 2,
+      "mark": "NUM 20:21",
+      "clock": "Numbers 20:21",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/bible/dra.txt#L4327-L4327",
+      "lines": [
+        4327,
+        4327
+      ],
+      "sha256": "07ec5c5a9e6941c3b599c477f4e3f320363a77099e274dd8811e7218eecad2e8",
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0"
+    },
+    {
+      "entry": 3,
+      "mark": "dr-rail",
+      "clock": "1–3 May",
+      "path": "data/dracula-timeline/geography.json",
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+      "lines": [
+        123,
+        156
+      ],
+      "sha256": "6620a8e63a9c4fc47629f1349c4d0088d12cfca9aeaaaefaad0f287cecd58f7f",
+      "fileSha256": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28"
+    },
+    {
+      "entry": 4,
+      "mark": "md-dunkard-halt",
+      "clock": "Oct 1767",
+      "path": "data/mason-dixon-timeline/geography.json",
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/mason-dixon-timeline/geography.json#L1075-L1099",
+      "lines": [
+        1075,
+        1099
+      ],
+      "sha256": "951881da5db593dd1b4f68a49aca9d8c04b2f7f079abac0057ff0ad466b1a06f",
+      "fileSha256": "9f4d31e1613204c3a25edb16be33abdcb1b9527c46ae7fb0384c2f23ad2a14f6"
+    },
+    {
+      "entry": 5,
+      "mark": "md-west",
+      "clock": "Imagined after the halt",
+      "path": "data/mason-dixon-timeline/geography.json",
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/mason-dixon-timeline/geography.json#L1107-L1134",
+      "lines": [
+        1107,
+        1134
+      ],
+      "sha256": "d7995cca2b040e4a4060dd99719515852a27ac204834f0322d45b9f804caaaf5",
+      "fileSha256": "9f4d31e1613204c3a25edb16be33abdcb1b9527c46ae7fb0384c2f23ad2a14f6"
+    },
+    {
+      "entry": 6,
+      "mark": "aen-latinus-stag",
+      "clock": "Book VII",
+      "path": "data/aeneid-timeline/geography.json",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "lines": [
+        7272,
+        7307
+      ],
+      "sha256": "4933aacaf3da75a62fc82cd957d2c2371b2278e755ea65be5ae22013f688628b",
+      "fileSha256": "398117fc34d7876e681e1feae1ebabfc72485be17f819779796d3dcfe886a504"
+    },
+    {
+      "entry": 7,
+      "mark": "aen-juno-compact",
+      "clock": "Future Settlement · Book XII",
+      "path": "data/aeneid-timeline/geography.json",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "lines": [
+        14321,
+        14352
+      ],
+      "sha256": "4fde22930a9a32c1e408e937c2e03fd45f6a65c2d57f9902670f7af28be920f9",
+      "fileSha256": "398117fc34d7876e681e1feae1ebabfc72485be17f819779796d3dcfe886a504"
+    },
+    {
+      "entry": 8,
+      "mark": "JOS 22:10",
+      "clock": "Josue 22:10",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/bible/dra.txt#L6432-L6432",
+      "lines": [
+        6432,
+        6432
+      ],
+      "sha256": "2fd49cece7bd2acfd2a65c4b5d20a9f04e642165ff6ebefe8b7d9e72877b4a3e",
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0"
+    },
+    {
+      "entry": 9,
+      "mark": "JOS 22:24",
+      "clock": "Josue 22:24",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/bible/dra.txt#L6446-L6446",
+      "lines": [
+        6446,
+        6446
+      ],
+      "sha256": "6c14be78293fcbc2defc77bdaa45b88613b2442651b552b19b666700984a85f0",
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0"
+    },
+    {
+      "entry": 10,
+      "mark": "JOS 22:25",
+      "clock": "Josue 22:25",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/bible/dra.txt#L6447-L6447",
+      "lines": [
+        6447,
+        6447
+      ],
+      "sha256": "e5808218a45cd9d01738c65c159d5ff4650c91b2cee575f517aaceb8eb0173e0",
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0"
+    },
+    {
+      "entry": 11,
+      "mark": "JOS 22:27",
+      "clock": "Josue 22:27",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/bible/dra.txt#L6449-L6449",
+      "lines": [
+        6449,
+        6449
+      ],
+      "sha256": "cb93b20028750479b8547633fe0e176f3277c95d8886bc0b95ed102a0661a4d9",
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0"
+    },
+    {
+      "entry": 12,
+      "mark": "JOS 22:30",
+      "clock": "Josue 22:30",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/bible/dra.txt#L6452-L6452",
+      "lines": [
+        6452,
+        6452
+      ],
+      "sha256": "3729d59aa668c4c55a324bfc2bc6f1e72b3e0e5ae5b4e841bde1d452847e1e86",
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0"
+    }
+  ],
+  "starters": [
+    {
+      "path": "research/expansion-v5/gallic-war.json",
+      "collection": "anchors",
+      "anchor": "consuls",
+      "clock": "IV.1 · winter under Pompey and Crassus",
+      "state": "reported crossing",
+      "claim": "The Usipetes and Tenchtheri cross near the Rhine mouth.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/10657/pg10657.txt",
+      "lines": [
+        3044,
+        3048
+      ],
+      "sha256": "cfb43ed8208a5958ab034588ddf8d93a564a0819ef54cb3c12f845f6b0e06491",
+      "fileSha256": "7e1a58776d28d7385752c4be7931f80ad385d6aad28309f56e28f4bcd38f4789"
+    },
+    {
+      "path": "research/expansion-v6/pan-tadeusz.json",
+      "collection": "chronology",
+      "anchor": "flight",
+      "clock": "Book X · 1811 frame, spring prospective",
+      "state": "proposed flight",
+      "claim": "The Chamberlain urges flight over the Niemen to the Grand Duchy of Warsaw.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/28240/pg28240.txt",
+      "lines": [
+        7736,
+        7755
+      ],
+      "sha256": "da72e8607abc9feeda559af540d0fa2f5e022542bf3009d73db30aa3477a82e9",
+      "fileSha256": "1dbbb58e998873cd9d2f213385a900682dc0473235827f2a9131f1a3f9517ca6"
+    }
+  ],
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "id",
+      "title",
+      "domain",
+      "question",
+      "methodNote",
+      "entries"
+    ],
+    "properties": {
+      "id": {
+        "const": "frontiers"
+      },
+      "title": {
+        "const": "Borderlands & Disputed Frontiers"
+      },
+      "domain": {
+        "enum": [
+          "Power & Institutions",
+          "Time & Causality",
+          "Reading, Witnesses & Architecture"
+        ]
+      },
+      "question": {
+        "type": "string",
+        "minLength": 1
+      },
+      "methodNote": {
+        "type": "string",
+        "minLength": 1
+      },
+      "entries": {
+        "type": "array",
+        "uniqueItems": true,
+        "minItems": 5,
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "work",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "facet",
+                "worldId",
+                "chart",
+                "deepLinkHash",
+                "evidence"
+              ],
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "worldId": {
+                  "pattern": "^[a-z0-9-]+-timeline$",
+                  "type": "string"
+                },
+                "chart": {
+                  "const": "timeline"
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#[a-z0-9-]+-timeline[?]event=[a-z0-9-]+$"
+                },
+                "evidence": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "inferred",
+                    "disputed"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "work",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "facet",
+                "worldId",
+                "chart",
+                "deepLinkHash",
+                "evidence",
+                "bibleRef"
+              ],
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "worldId": {
+                  "const": "engDRA"
+                },
+                "chart": {
+                  "const": "bible"
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#bible/[A-Z0-9]{3}/[1-9][0-9]*:[1-9][0-9]*$"
+                },
+                "evidence": {
+                  "const": "primary"
+                },
+                "bibleRef": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "cv"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "cv": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "contains": {
+          "type": "object",
+          "required": [
+            "work",
+            "targetLabel",
+            "localCalendarOrScope",
+            "locator",
+            "quoteOrFact",
+            "facet",
+            "worldId",
+            "chart",
+            "deepLinkHash",
+            "evidence",
+            "bibleRef"
+          ],
+          "properties": {
+            "work": {
+              "type": "string",
+              "minLength": 1
+            },
+            "targetLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "localCalendarOrScope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quoteOrFact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facet": {
+              "type": "string",
+              "minLength": 1
+            },
+            "worldId": {
+              "const": "engDRA"
+            },
+            "chart": {
+              "const": "bible"
+            },
+            "deepLinkHash": {
+              "type": "string",
+              "pattern": "^#bible/[A-Z0-9]{3}/[1-9][0-9]*:[1-9][0-9]*$"
+            },
+            "evidence": {
+              "const": "primary"
+            },
+            "bibleRef": {
+              "type": "object",
+              "required": [
+                "code",
+                "cv"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "cv": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "minContains": 2,
+        "allOf": [
+          {
+            "contains": {
+              "type": "object",
+              "required": [
+                "work",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "facet",
+                "worldId",
+                "chart",
+                "deepLinkHash",
+                "evidence"
+              ],
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "worldId": {
+                  "pattern": "^[a-z0-9-]+-timeline$",
+                  "type": "string"
+                },
+                "chart": {
+                  "const": "timeline"
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#[a-z0-9-]+-timeline[?]event=[a-z0-9-]+$"
+                },
+                "evidence": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "inferred",
+                    "disputed"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "minContains": 3
+          }
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "interaction": "Align by issue, never by year. Solid dots for action, open diamonds for speech, dashed extensions for feared and imagined futures. Use labels in ink. Toggle prospective claims without moving the recorded stop. Enter opens the exact event or verse. Escape returns to the source row. Render research anchors as local document links only.",
+  "release": {
+    "holdTogether": [
+      4,
+      5
+    ],
+    "projectNow": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gate": "In atlas/reader/compare.js display Inferred for the halt and Disputed for the projection. Primary only must hide both. Restore focus by original entry index after either filter changes."
+  },
+  "selfCheck": "from pathlib import Path\nimport copy,json,hashlib\nfrom jsonschema import Draft202012Validator,ValidationError\nread=lambda p:json.loads(Path(p).read_text())\nd=read('research/unification-v4/frontiers.json')\nDraft202012Validator.check_schema(d['schema'])\nv=Draft202012Validator(d['schema'])\nworlds=set(read('data/collection.json')['maps'])\ncanon={c['code']:c['name'] for c in read('data/bible/canon.json')}\ndra=Path('data/bible/dra.txt').read_text().splitlines()\nassert d['atlas']['id'] not in {a['id'] for a in read('data/comparisons.json')['atlases']}\ndef check(x):\n    a=x['atlas']\n    v.validate(a)\n    assert len(x['links'])==len(a['entries'])==13\n    r=x['release']\n    assert r['holdTogether']==[4,5]\n    assert r['projectNow']==[i for i,e in enumerate(a['entries']) if e['worldId']!='mason-dixon-timeline']\n    assert all(a['entries'][i]['evidence']=='primary' for i in r['projectNow'])\n    live=set()\n    for i,(e,source) in enumerate(zip(a['entries'],x['links'])):\n        assert i==source['entry']\n        world=e['worldId']\n        badge=e['evidence'].title()+' witness'\n        lo,hi=source['lines']\n        assert 1<=lo<=hi\n        if world=='engDRA':\n            code,cv=[e['bibleRef'][k] for k in ('code','cv')]\n            assert source['mark']==code+' '+cv and dra[lo-1].startswith(code+' '+cv+' ')\n            assert hashlib.sha256(dra[lo-1].encode()).hexdigest()==source['sha256']\n            assert e['deepLinkHash']==f'#bible/{code}/{cv}' and e['locator']==canon[code]+' '+cv\n            assert e['localCalendarOrScope']=='Douay-Rheims 1899 · '+badge\n        else:\n            live.add(world)\n            assert world+'/map.json' in worlds\n            assert source['path']=='data/'+world+'/geography.json'\n            g=read(source['path'])\n            event=next((m for m in g['events'] if m['id']==source['mark']),None)\n            assert event and e['targetLabel']==event['name'] and e['chart']==g['chart'] and event['date']==source['clock']\n            assert e['deepLinkHash']=='#'+world+'?event='+event['id']\n            assert e['localCalendarOrScope']==g['calendar']+' · '+badge\n            assert e['evidence']==(event['certainty'] if world=='mason-dixon-timeline' else 'primary')\n            if world=='mason-dixon-timeline':\n                assert hashlib.sha256(chr(10).join(Path(source['path']).read_text().splitlines()[lo-1:hi]).encode()).hexdigest()==source['sha256']\n    assert len(live)>=2\n    assert [s['state'] for s in x['starters']]==['reported crossing','proposed flight']\n    for s in x['starters']:\n        st=read(s['path'])\n        r=next((r for r in st[s['collection']] if r['id']==s['anchor']),None)\n        assert r and r['lines']==s['lines'] and r.get('claim',r.get('observation'))==s['claim']\n        assert s['url']==st['source']['url'] and s['fileSha256']==st['source']['sha256']\ncheck(d)\ncases=[('entries',4,'deepLinkHash','#mason-dixon-timeline?event=md-west'),('entries',5,'evidence','primary'),('entries',3,'localCalendarOrScope','1893'),('entries',9,'bibleRef',{'code':'JOS','cv':'22:25'}),('links',0,'lines',[4327,4327]),('starters',1,'state','arrival'),('starters',0,'anchor','missing')]\nfor section,i,key,val in cases:\n    x=copy.deepcopy(d)\n    (x['atlas'] if section=='entries' else x)[section][i][key]=val\n    try: check(x)\n    except (ValidationError,AssertionError):continue\n    raise AssertionError(key)\nx=copy.deepcopy(d)\nx['release']['projectNow'].insert(4,4)\ntry:check(x)\nexcept AssertionError:pass\nelse:raise AssertionError('inferred card reached legacy display')\nprint('frontiers 13 links, two starters, eight mutations rejected')\n"
+}

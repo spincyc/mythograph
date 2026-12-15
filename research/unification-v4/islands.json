@@ -1,0 +1,577 @@
+{
+  "id": "islands",
+  "number": 27,
+  "title": "Islands, Prisons & Quarantines",
+  "summary": "An order to release Ulysses, an escape from the Château d’If and a conditional seventh-day review separate freedom to leave from the means to go.",
+  "baseline": "b8f27999285bb0d01b113e7682a4e16c52fc9e47",
+  "confidence": "Direct electronic English texts and local Douay-Rheims verses. Comparative states are inferred. No historical or clinical inference from ritual prescription.",
+  "targets": [
+    "odyssey-timeline",
+    "monte-cristo-timeline",
+    "bible",
+    "data/comparisons.json"
+  ],
+  "atlas": {
+    "id": "islands",
+    "domain": "Power & Institutions",
+    "title": "Islands, Prisons & Quarantines",
+    "question": "What has to change before someone can leave, and who still has authority after the crossing?",
+    "methodNote": "Track permission, means of travel, departure and continuing custody separately. A review can prolong seclusion. An island stay can end while a guard remains. Keep ritual rules distinct from modern quarantine and from narrated voyages.",
+    "entries": [
+      {
+        "work": "The Odyssey",
+        "worldId": "odyssey-timeline",
+        "chart": "timeline",
+        "targetLabel": "Cast Ashore on Ogygia",
+        "localCalendarOrScope": "Forty-day reconstruction with earlier voyages · Primary witness",
+        "locator": "XII and VII, Butler · 5711–5715, 3207–3213",
+        "quoteOrFact": "The tenth night brings Ulysses to Calypso. In a separate telling he counts seven years there and recalls permission to leave in the eighth.",
+        "deepLinkHash": "#odyssey-timeline?event=od-ogygia-exile",
+        "evidence": "primary",
+        "facet": "shelter"
+      },
+      {
+        "work": "The Odyssey",
+        "worldId": "odyssey-timeline",
+        "chart": "timeline",
+        "targetLabel": "Days 7–12 · Hermes at Ogygia",
+        "localCalendarOrScope": "Forty-day reconstruction with earlier voyages · Primary witness",
+        "locator": "V, Butler · 2361–2369, 2384–2392, 2484–2490",
+        "quoteOrFact": "Mercury conveys the order. Calypso has neither ships nor men to send. Ulysses finishes the raft in four days and sails on the fifth.",
+        "deepLinkHash": "#odyssey-timeline?event=od-day7-12-ogygia",
+        "evidence": "primary",
+        "facet": "authorization"
+      },
+      {
+        "work": "The Count of Monte Cristo",
+        "worldId": "monte-cristo-timeline",
+        "chart": "timeline",
+        "targetLabel": "Arrest & Detention",
+        "localCalendarOrScope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+        "locator": "Chapters 8 and 14 · 3471–3474, 3625–3637, 5752–5755",
+        "quoteOrFact": "Dantès recognizes the fortress from the boat. The March 1 chamber scene and his remembered February 28 arrest date different actions.",
+        "deepLinkHash": "#monte-cristo-timeline?event=mc-detention",
+        "evidence": "primary",
+        "facet": "destination withheld"
+      },
+      {
+        "work": "The Count of Monte Cristo",
+        "worldId": "monte-cristo-timeline",
+        "chart": "timeline",
+        "targetLabel": "Faria Dies & Escape Off Tiboulen",
+        "localCalendarOrScope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+        "locator": "Chapters 20 and 21 · 9322–9324, 9472–9483, 9493–9501, 9574–9583, 9900–9920",
+        "quoteOrFact": "Dantès takes the place of the body. After reaching Tiboulen he learns the date from Jacopo. The narrator reckons fourteen years from arrest.",
+        "deepLinkHash": "#monte-cristo-timeline?event=mc-escape-tiboulen",
+        "evidence": "primary",
+        "facet": "escape"
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Leviticus 13:4 · separation",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Leviticus 13:4",
+        "quoteOrFact": "Under the specified conditions the priest orders seven days of seclusion.",
+        "deepLinkHash": "#bible/LEV/13:4",
+        "evidence": "primary",
+        "facet": "separation",
+        "bibleRef": {
+          "code": "LEV",
+          "cv": "13:4"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Leviticus 13:5 · review",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Leviticus 13:5",
+        "quoteOrFact": "At the seventh-day inspection the stated condition leads to seven more days.",
+        "deepLinkHash": "#bible/LEV/13:5",
+        "evidence": "primary",
+        "facet": "review",
+        "bibleRef": {
+          "code": "LEV",
+          "cv": "13:5"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Leviticus 13:6 · conditional declaration",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Leviticus 13:6",
+        "quoteOrFact": "The next inspection can lead to a declaration of cleanness under the specified conditions. The text also requires washing the clothes.",
+        "deepLinkHash": "#bible/LEV/13:6",
+        "evidence": "primary",
+        "facet": "conditional declaration",
+        "bibleRef": {
+          "code": "LEV",
+          "cv": "13:6"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Acts 28:11 · sailing",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Acts 28:11",
+        "quoteOrFact": "After three months the party sails on an Alexandrian ship that wintered on the island.",
+        "deepLinkHash": "#bible/ACT/28:11",
+        "evidence": "primary",
+        "facet": "sailing",
+        "bibleRef": {
+          "code": "ACT",
+          "cv": "28:11"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Acts 28:16 · guard",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Acts 28:16",
+        "quoteOrFact": "At Rome Paul has separate lodging with a soldier guarding him.",
+        "deepLinkHash": "#bible/ACT/28:16",
+        "evidence": "primary",
+        "facet": "guard",
+        "bibleRef": {
+          "code": "ACT",
+          "cv": "28:16"
+        }
+      }
+    ]
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "const": "islands"
+      },
+      "domain": {
+        "enum": [
+          "Power & Institutions",
+          "Time & Causality",
+          "Reading, Witnesses & Architecture"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "question": {
+        "type": "string",
+        "minLength": 1
+      },
+      "methodNote": {
+        "type": "string",
+        "minLength": 1
+      },
+      "entries": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "inferred",
+                    "disputed"
+                  ]
+                },
+                "worldId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "chart": {
+                  "const": "timeline"
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#[a-z0-9-]+[?]event=[a-z0-9-]+$"
+                }
+              },
+              "required": [
+                "work",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "facet",
+                "evidence",
+                "worldId",
+                "chart",
+                "deepLinkHash"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "inferred",
+                    "disputed"
+                  ]
+                },
+                "worldId": {
+                  "const": "engDRA"
+                },
+                "chart": {
+                  "const": "bible"
+                },
+                "bibleRef": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "pattern": "^[A-Z0-9]{3}$",
+                      "type": "string"
+                    },
+                    "cv": {
+                      "pattern": "^[1-9][0-9]*:[1-9][0-9]*$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "cv"
+                  ],
+                  "additionalProperties": false
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#bible/[A-Z0-9]{3}/[1-9][0-9]*:[1-9][0-9]*$"
+                }
+              },
+              "required": [
+                "work",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "facet",
+                "evidence",
+                "worldId",
+                "chart",
+                "bibleRef",
+                "deepLinkHash"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "minItems": 5,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "id",
+      "domain",
+      "title",
+      "question",
+      "methodNote",
+      "entries"
+    ],
+    "additionalProperties": false,
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "links": {
+    "#odyssey-timeline?event=od-ogygia-exile": {
+      "source": "1727",
+      "ranges": [
+        [
+          5711,
+          5715
+        ],
+        [
+          3207,
+          3213
+        ]
+      ],
+      "state": "held",
+      "sha256": "ea9a4a4f23d073caf6f41c3f37ddd6f1b9388d40fdf12cf4d80019b7894c4a72"
+    },
+    "#odyssey-timeline?event=od-day7-12-ogygia": {
+      "source": "1727",
+      "ranges": [
+        [
+          2361,
+          2369
+        ],
+        [
+          2384,
+          2392
+        ],
+        [
+          2484,
+          2490
+        ]
+      ],
+      "state": "permitted",
+      "sha256": "b13dc8b868edb3f126c15f9bad22690d59cd96713d1961459723c418f41faf89"
+    },
+    "#monte-cristo-timeline?event=mc-detention": {
+      "source": "1184",
+      "ranges": [
+        [
+          3471,
+          3474
+        ],
+        [
+          3625,
+          3637
+        ],
+        [
+          5752,
+          5755
+        ]
+      ],
+      "state": "held",
+      "sha256": "766ccf311d5fdfbf67e1390ca65b7b36125862821d780558a328c462cd04cd9d"
+    },
+    "#monte-cristo-timeline?event=mc-escape-tiboulen": {
+      "source": "1184",
+      "ranges": [
+        [
+          9322,
+          9324
+        ],
+        [
+          9472,
+          9483
+        ],
+        [
+          9493,
+          9501
+        ],
+        [
+          9574,
+          9583
+        ],
+        [
+          9900,
+          9920
+        ]
+      ],
+      "state": "escaped",
+      "sha256": "3088c6ce9fb60ea81fd0e6adbbbfdc276cf2edbabda16544d4314d896b6e86f8"
+    },
+    "#bible/LEV/13:4": {
+      "source": "dra",
+      "ranges": [
+        [
+          3053,
+          3053
+        ]
+      ],
+      "state": "held",
+      "sha256": "b7d7786de4d2d3b0718c65e19d70f9761731a06bcbd0e26c4006a0e57b78ec71"
+    },
+    "#bible/LEV/13:5": {
+      "source": "dra",
+      "ranges": [
+        [
+          3054,
+          3054
+        ]
+      ],
+      "state": "renew",
+      "sha256": "64f46e4cc811d3a8ac54e10f1ec585ce330187ddfc64af3052d4781a27317ca8"
+    },
+    "#bible/LEV/13:6": {
+      "source": "dra",
+      "ranges": [
+        [
+          3055,
+          3055
+        ]
+      ],
+      "state": "conditional",
+      "sha256": "93788131327947a73736cb1c8b2041b3f4a9fbce160d04a721bbe731c17c7c9c"
+    },
+    "#bible/ACT/28:11": {
+      "source": "dra",
+      "ranges": [
+        [
+          32622,
+          32622
+        ]
+      ],
+      "state": "sailed",
+      "sha256": "be00fc4eb33ae7a212ee5749f6c0a2f87a79c14815bb443dd33a6cd21c600e43"
+    },
+    "#bible/ACT/28:16": {
+      "source": "dra",
+      "ranges": [
+        [
+          32627,
+          32627
+        ]
+      ],
+      "state": "guarded",
+      "sha256": "c114fd59ca3b58eedc206e3c614af80c144623b4fd25da1b059305f02907dbdc"
+    }
+  },
+  "starters": [
+    {
+      "path": "research/expansion-v3/gulliver.json",
+      "collection": "events",
+      "anchor": "verdict",
+      "clock": "IV.X · assembly reported",
+      "claim": "His master reports the objections of the assembly and the pressure to send Gulliver away.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/829/pg829.txt",
+      "source": "829",
+      "ranges": [
+        [
+          8926,
+          8946
+        ]
+      ],
+      "state": "expulsion",
+      "sha256": "642ff1c359c5d4a3b5843532db80723decd6fb7b4ce4ded3cf8e573adcf175eb"
+    },
+    {
+      "path": "research/expansion-v3/gulliver.json",
+      "collection": "events",
+      "anchor": "canoe",
+      "clock": "IV.X · six weeks",
+      "claim": "With help from the sorrel nag Gulliver finishes his canoe.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/829/pg829.txt",
+      "source": "829",
+      "ranges": [
+        [
+          9017,
+          9021
+        ]
+      ],
+      "state": "means",
+      "sha256": "131d0102d5a329378a80a7f1f912c84060ac5df4e399c13023cf79acd394912d"
+    },
+    {
+      "path": "research/expansion-v3/gulliver.json",
+      "collection": "events",
+      "anchor": "exile",
+      "clock": "15 February 1714–15 · 09:00",
+      "claim": "Gulliver departs under the dual year label.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/829/pg829.txt",
+      "source": "829",
+      "ranges": [
+        [
+          9065,
+          9073
+        ]
+      ],
+      "state": "sailed",
+      "sha256": "6587a415d0b9e3c354be98183df8196d95a0f8a95b2e8bbfa34f1a16ba6ad9b7"
+    },
+    {
+      "path": "research/expansion-v4/robinson-crusoe.json",
+      "collection": "anchors",
+      "anchor": "release",
+      "clock": "19 December 1686 · ship’s account as reported",
+      "claim": "Crusoe calls leaving the island deliverance from a second captivity. He counts twenty-eight years, two months and nineteen days.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/521/pg521.txt",
+      "source": "521",
+      "ranges": [
+        [
+          9279,
+          9285
+        ]
+      ],
+      "state": "sailed",
+      "sha256": "e92e4a11a39beeb221a8f0478650ad364f690b1654984dd2067d0fc9ca0ab1c9"
+    }
+  ],
+  "sources": {
+    "1727": {
+      "title": "Homer, Odyssey, Samuel Butler",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "sha256": "b167ce5e348bf805dfe4355dff2eae5c2e522b11cce003a6f98bb65a753bbc69"
+    },
+    "1184": {
+      "title": "Dumas, The Count of Monte Cristo, English text",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "sha256": "99245b8f3f6b637a3670d37305bb1ba52003f05797b6638571562999fd623f9c"
+    },
+    "829": {
+      "title": "Swift, Gulliver’s Travels",
+      "url": "https://www.gutenberg.org/cache/epub/829/pg829.txt",
+      "sha256": "fca36de3de0d8b831b7588cf1df84639ccf4c503172d6444ee61d1c1b2036edd"
+    },
+    "521": {
+      "title": "Defoe, Robinson Crusoe",
+      "url": "https://www.gutenberg.org/cache/epub/521/pg521.txt",
+      "sha256": "6c5c1dc78db2ecd92905b6dd75779eba2361d7ee38e55300002e5cbedda63778"
+    },
+    "dra": {
+      "title": "Douay-Rheims 1899",
+      "url": "https://github.com/spincyc/mythograph/blob/b8f27999285bb0d01b113e7682a4e16c52fc9e47/data/bible/dra.txt",
+      "sha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0"
+    }
+  },
+  "seal": "d6062eebf670224481099733729c44107be28430b5d75279b0da122fc7b8c7f1",
+  "selfCheck": "from pathlib import Path\nimport hashlib,copy,json,os\nfrom jsonschema import Draft202012Validator,ValidationError\nread=lambda p:json.loads(Path(p).read_text())\nd=read('research/unification-v4/islands.json')\nsha=lambda b:hashlib.sha256(b).hexdigest()\nDraft202012Validator.check_schema(d['schema'])\nv=Draft202012Validator(d['schema'])\nb=Path('data/bible/dra.txt').read_text().splitlines()\nbooks={x['code']:x['name'] for x in read('data/bible/canon.json')}\ng={k:read('data/'+k+'/geography.json') for k in ['odyssey-timeline','monte-cristo-timeline']}\ndb=read('data/comparisons.json')\nassert d['atlas']['domain'] in db['domains']\ndef check(x):\n a=x['atlas'];v.validate(a)\n assert x['number']==27 and a['id']=='islands'\n hashes=[r['deepLinkHash'] for r in a['entries']]\n assert len(hashes)==len(set(hashes))==9 and list(x['links'])==hashes\n assert len(x['starters'])==4\n for r in a['entries']:\n    h=r['deepLinkHash'];ref=x['links'][h];w=r['worldId']\n    assert r['evidence']=='primary'\n    if w=='engDRA':\n        c,cv=r['bibleRef']['code'],r['bibleRef']['cv']\n        assert h==f'#bible/{c}/{cv}' and r['locator']==books[c]+' '+cv\n        assert r['localCalendarOrScope']=='Douay-Rheims 1899 · Primary witness'\n        l=ref['ranges'][0][0];line=b[l-1]\n        assert line.startswith(c+' '+cv+' ') and sha(line.encode())==ref['sha256']\n    else:\n        assert w in g and h.startswith('#'+w+'?event=')\n        events=[e for e in g[w]['events'] if e['id']==h.split('=')[1]]\n        assert len(events)==1 and events[0]['name']==r['targetLabel']\n        assert r['localCalendarOrScope']==g[w]['calendar']+' · Primary witness'\n        assert ref['source']=={'odyssey-timeline':'1727','monte-cristo-timeline':'1184'}[w]\n for s in x['starters']:\n    q=read(s['path'])\n    found=[p for p in q[s['collection']] if p['id']==s['anchor']]\n    assert len(found)==1 and [found[0]['lines']]==s['ranges'] and found[0]['evidence']=='primary'\n    assert q['edition']['sha256']==x['sources'][s['source']]['sha256']\n assert x['links']['#bible/LEV/13:5']['state']=='renew'\n assert x['links']['#bible/ACT/28:16']['state']=='guarded'\n assert x['starters'][2]['clock']=='15 February 1714–15 · 09:00'\n assert sha(json.dumps([a,x['links'],x['starters'],x['sources']],sort_keys=True).encode())==x['seal']\ncheck(d)\nif os.getenv('ISLANDS_DIR'):\n for ref in list(d['links'].values())+d['starters']:\n    n=ref['source']\n    if n=='dra':continue\n    raw=(Path(os.environ['ISLANDS_DIR'])/(n+'.txt')).read_bytes()\n    assert sha(raw)==d['sources'][n]['sha256']\n    t=raw.decode().splitlines()\n    assert sha('\\n'.join(line for a,z in ref['ranges'] for line in t[a-1:z]).encode())==ref['sha256']\nbad=[('atlas.entries.0.worldId','odyssey'),('atlas.entries.1.targetLabel','corrupted'),('atlas.entries.2.evidence','secondary'),('atlas.entries.3.deepLinkHash','#missing'),('atlas.entries.4.bibleRef.cv','13:6'),('atlas.entries.5.localCalendarOrScope','7 days'),('atlas.entries.6.locator','Acts 13:6'),('links.#bible/LEV/13:5.state','free'),('links.#bible/ACT/28:16.state','free'),('starters.1.anchor','verdict'),('starters.2.clock','1715'),('starters.3.ranges',[[1,2]])]\nfor path,z in bad:\n x=copy.deepcopy(d);p=x\n *steps,k=[int(i) if i.isdigit() else i for i in path.split('.')]\n for i in steps:p=p[i]\n p[k]=z\n try:check(x)\n except (AssertionError,ValidationError):continue\n raise RuntimeError(path)\nprint('Islands: schema, 4 timeline marks, 5 verses and 4 starter anchors passed,',len(bad),'mutations rejected')\n"
+}
