@@ -1,0 +1,353 @@
+{
+  "chart": "diagram",
+  "archetype": "forks",
+  "preferDark": false,
+  "kicker": "MYTHOGRAPH · CONDITION & LOOP FORK TREE · PIRATE FREEDOM",
+  "subtitle": "Father Chris, Brother Ignacio & the Closed-Loop Conditions — Enacted Caribbean Arc vs. Averted, Disputed & Prospective Branches",
+  "edition": "GENE WOLFE · PIRATE FREEDOM (2007) · CHS. 1–34 (BETWEEN 1671 PANAMA & 1692 PORT ROYAL)",
+  "sources": [
+    "https://us.macmillan.com/books/9780765318794/piratefreedom/",
+    "https://us.macmillan.com/books/9781429925228/piratefreedom/",
+    "https://en.wikipedia.org/wiki/Pirate_Freedom",
+    "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=PirateFreedom.PirateFreedom",
+    "https://urth.darkrealm.vip/thread/urth/5248"
+  ],
+  "note": "Condition and counterfactual fork tree analyzing the closed-loop paradox of Gene Wolfe's Pirate Freedom (Chs. 1–34). Separates Chris's enacted sequence (monastery novitiate in Cuba -> late-17th-century Havana slip -> marooning on Hispaniola -> command of Magdalena and Veracruz wedding with Novia -> Gulf wreck, priesthood, and flight to Miami) from four distinct non-enacted or contested branches: (1) his father collecting him at school closing (averted after the narrator's Ch. 1 backtrack over omitted summers and holidays); (2) competing theories of Valentin's murder (Lesage vs. older Ignacio); (3) remaining with Novia instead of seeking Burt's Pearl Islands hoard; and (4) Father Chris's prospective Ch. 34 plan to re-enter the monastery as Brother Ignacio and close the loop—which ends mid-flight before verification.",
+  "stops": [
+    { "name": "Cuban Monastery & Chronology Backtrack", "at": [110, 440], "major": true, "note": "Ch. 1: Chris becomes a novice working with Brother Ignacio, then explicitly backtracks to recover omitted holidays and eight-week summers." },
+    { "name": "Colonial Havana Gate Slip", "at": [280, 440], "major": true, "note": "Chs. 1–2: Stepping outside the monastery wall, Chris recognizes late-17th-century Havana (bracketed by 1671 Panama and 1692 Port Royal)." },
+    { "name": "Hispaniola Marooning & Valentin Gate", "at": [450, 440], "major": true, "note": "Chs. 7–9: Refusing piracy leaves Chris ashore with Valentin; Valentin's murder sparks competing theories before Chris commands Magdalena." },
+    { "name": "Veracruz Wedding & Hiring Ignacio", "at": [620, 440], "major": true, "note": "Ch. 34: Chris marries Novia and hires the man he knew as Brother Ignacio to guard her while he sails alone for Burt's hoard." },
+    { "name": "Gulf Wreck & Flight to Miami", "at": [790, 440], "major": true, "note": "Ch. 34: Rescued by fishermen with a radio, Chris enters seminary, becomes a priest, and finishes his manuscript on a flight to Miami." },
+    { "name": "Prospective Closed Loop vs. Open Flight", "at": [960, 440], "major": true, "note": "Ch. 34 closing plan: Father Chris intends to become Ignacio and rejoin Novia, but the manuscript ends before the gate is tested again." }
+  ],
+  "spec": {
+    "work": "Pirate Freedom",
+    "edition": "Gene Wolfe, Pirate Freedom (Tor, 2007) · Chs. 1–34",
+    "anchors": ["pf-nj-cuba", "pf-monastery", "pf-gate-slip", "pf-valentin-dead", "pf-ignacio-guards", "pf-ignacio-plan"],
+    "summary": "Tracks every condition gate required to turn young novice Chris into pirate captain, priest, and prospective Brother Ignacio—separating enacted narrative from averted counterfactuals, disputed guilt, and an unverified closing loop.",
+    "start": "st-monastery",
+    "header": {
+      "kicker": "MYTHOGRAPH · CONDITION & LOOP FORK TREE",
+      "title": "PIRATE FREEDOM · FATHER CHRIS, IGNACIO & LOOP CONDITIONS",
+      "subtitle": "Enacted Caribbean Arc vs. Ch. 1 Backtrack, Disputed Murder & Unverified Closing Loop",
+      "footerLeft": "Sources: Wolfe, Pirate Freedom chs. 1–34; Urth archive #5248. Limit: age (~10), exact slip years, father's motive, and closing loop success remain unverified.",
+      "footerRight": "PIRATE FREEDOM · CLOSED-LOOP FORK GRAMMAR"
+    },
+    "stages": [
+      { "id": "stage-0", "label": "Novitiate & Repair" },
+      { "id": "stage-1", "label": "Gate Slip" },
+      { "id": "stage-2", "label": "Piracy Pivot" },
+      { "id": "stage-3", "label": "Veracruz Guard" },
+      { "id": "stage-4", "label": "Return & Orders" },
+      { "id": "stage-5", "label": "Loop Condition" }
+    ],
+    "gates": [
+      { "stateId": "st-monastery", "label": "Does father collect Chris?" },
+      { "stateId": "st-hispaniola", "label": "Refuse piracy or command?" },
+      { "stateId": "st-veracruz", "label": "Sail alone for Burt's hoard?" },
+      { "stateId": "st-miami", "label": "Does the gate open again?" }
+    ],
+    "states": [
+      {
+        "id": "st-monastery",
+        "label": "Cuban Monastery Novitiate",
+        "subtitle": "Works with Brother Ignacio · Ch. 1",
+        "stage": 0,
+        "scope": "narrated",
+        "kind": "pivot",
+        "locator": "Ch. 1 · The Monastery & explicit backtrack",
+        "evidence": "primary",
+        "note": "Chris moves to Havana (~age 10, approximate), enters school, and explicitly backtracks in Ch. 1 to recover omitted holidays and eight-week summers before visits cease and he stays as a novice with Brother Ignacio."
+      },
+      {
+        "id": "st-modern-stays",
+        "label": "Father Collects Chris",
+        "subtitle": "Modern life · No time slip",
+        "stage": 1,
+        "scope": "counterfactual",
+        "terminal": true,
+        "locator": "Ch. 1 · Families who object may collect sons",
+        "evidence": "inferred",
+        "note": "Counterfactual averted branch: families objecting to the novitiate could fetch their sons when school closed, but Chris's father stopped visiting and never wrote (motive unverified)."
+      },
+      {
+        "id": "st-colonial-havana",
+        "label": "Colonial Havana (Late 17th c.)",
+        "subtitle": "Gate slip · Santa Charita & Burt",
+        "stage": 1,
+        "scope": "narrated",
+        "locator": "Chs. 1–6 · Between 1671 & 1692",
+        "evidence": "primary",
+        "note": "Walking outside the monastery wall, Chris discovers colonial Havana (post-1671 Panama sack, pre-1692 Port Royal quake), sails aboard Santa Charita, meets Estrellita in Spain, and is captured by Captain Burt."
+      },
+      {
+        "id": "st-hispaniola",
+        "label": "Marooned on Hispaniola",
+        "subtitle": "Refuses piracy · Valentin shelters him",
+        "stage": 2,
+        "scope": "narrated",
+        "kind": "pivot",
+        "locator": "Chs. 7–9 · Ashore & Valentin's death",
+        "evidence": "primary",
+        "note": "After freeing captives on a prize ship and refusing to become a pirate, Chris is marooned by Burt and kept alive by French buccaneer Valentin until Valentin is killed."
+      },
+      {
+        "id": "st-valentin-dispute",
+        "label": "Valentin's Killer Disputed",
+        "subtitle": "Lesage vs. older Ignacio theory",
+        "stage": 3,
+        "scope": "disputed",
+        "terminal": true,
+        "locator": "Ch. 8–9 · Urth reader reconsideration #5248",
+        "evidence": "disputed",
+        "note": "Competing readings debate whether Lesage alone killed Valentin or whether an older Ignacio intervened to force Chris onto the Magdalena and preserve the timeline."
+      },
+      {
+        "id": "st-veracruz",
+        "label": "Veracruz Wedding & Ignacio",
+        "subtitle": "Weds Novia · Hires familiar guard",
+        "stage": 3,
+        "scope": "narrated",
+        "kind": "pivot",
+        "locator": "Chs. 10–34 · Magdalena, Río Hato & Veracruz",
+        "evidence": "primary",
+        "note": "Having commanded Magdalena, reconciled Novia's identity vs. Estrellita, survived Río Hato's betrayal, and received Burt's Pearl Islands maps, Chris marries Novia and hires Ignacio to protect her."
+      },
+      {
+        "id": "st-stays-17c",
+        "label": "Remains in 17th-c. Veracruz",
+        "subtitle": "Takes Novia or skips Burt's hoard",
+        "stage": 4,
+        "scope": "counterfactual",
+        "terminal": true,
+        "locator": "Ch. 34 · Unchosen alternative",
+        "evidence": "inferred",
+        "note": "Averted branch: had Chris brought Novia or abandoned Burt's Pearl Islands hoard, no solo Gulf wreck returns him to the modern era and no priest writes the manuscript."
+      },
+      {
+        "id": "st-miami",
+        "label": "Father Chris · Flight to Miami",
+        "subtitle": "Radio rescue · Seminary · Manuscript",
+        "stage": 4,
+        "scope": "narrated",
+        "kind": "pivot",
+        "locator": "Ch. 34 · Gulf wreck & closing confession",
+        "evidence": "primary",
+        "note": "Wrecked alone and rescued by Mexican fishermen with a radio, Chris becomes a Catholic priest, resists visiting his boyhood home, and finishes his manuscript flying to Miami as Cuban politics shift again."
+      },
+      {
+        "id": "st-closed-loop",
+        "label": "Proposed Closed Loop (Ignacio)",
+        "subtitle": "Re-enters order · Returns to Novia",
+        "stage": 5,
+        "scope": "forecast",
+        "locator": "Ch. 34 · Prospective plan only",
+        "evidence": "inferred",
+        "note": "Father Chris's intended resolution: join the Cuban monastery as Brother Ignacio, guide his younger self through the gate, and step into Ignacio's guard post beside Novia in Veracruz."
+      },
+      {
+        "id": "st-open-ending",
+        "label": "Unverified Loop · Ends Mid-Flight",
+        "subtitle": "Arrival & gate reopening unattested",
+        "stage": 5,
+        "scope": "open",
+        "terminal": true,
+        "locator": "Ch. 34 · Final page limit",
+        "evidence": "disputed",
+        "note": "Strict textual limit: the novel closes aboard the Miami flight before Father Chris lands, leaving actual execution of the Ignacio return and its consistency unconfirmed."
+      }
+    ],
+    "transitions": [
+      {
+        "id": "tr-father-collects",
+        "from": "st-monastery",
+        "to": "st-modern-stays",
+        "event": "Father collects Chris",
+        "guard": "If family objects at school closing",
+        "mode": "averted",
+        "witness": "Chris (Ch. 1 backtrack)",
+        "evidence": "inferred",
+        "locator": "Ch. 1 · Omitted summers repaired",
+        "note": "Ch. 1 backtrack shows visits once occurred on holidays and for eight weeks each summer before stopping completely."
+      },
+      {
+        "id": "tr-gate-slip",
+        "from": "st-monastery",
+        "to": "st-colonial-havana",
+        "event": "Walks out monastery gate",
+        "guard": "No parent claims him; becomes novice",
+        "mode": "enacted",
+        "witness": "Chris (Narrator)",
+        "evidence": "primary",
+        "locator": "Chs. 1–2 · pf-gate-slip",
+        "note": "Stepping outside the monastery road places Chris directly in late-17th-century colonial Havana."
+      },
+      {
+        "id": "tr-marooned",
+        "from": "st-colonial-havana",
+        "to": "st-hispaniola",
+        "event": "Burt maroons Chris",
+        "guard": "Refuses pirate oath after Port Royal",
+        "mode": "enacted",
+        "witness": "Chris (Narrator)",
+        "evidence": "primary",
+        "locator": "Chs. 5–8 · pf-marooned",
+        "note": "Chris commands a prize ship and frees captives yet declines piracy, leading Burt to put him ashore on Hispaniola."
+      },
+      {
+        "id": "tr-valentin-doubt",
+        "from": "st-hispaniola",
+        "to": "st-valentin-dispute",
+        "event": "Competing killer theories",
+        "guard": "Lesage vs. time-looping Ignacio?",
+        "mode": "disputed",
+        "witness": "Readers / Urth #5248",
+        "evidence": "disputed",
+        "locator": "Ch. 8–9 · pf-valentin-dead",
+        "note": "The text leaves room for rival accounts of who killed Valentin, making his death a disputed hinge."
+      },
+      {
+        "id": "tr-magdalena-veracruz",
+        "from": "st-hispaniola",
+        "to": "st-veracruz",
+        "event": "Takes Magdalena & weds Novia",
+        "guard": "Seizes Spanish ship; hires Ignacio",
+        "mode": "enacted",
+        "witness": "Chris (Narrator)",
+        "evidence": "primary",
+        "locator": "Chs. 9–34 · pf-veracruz-wedding",
+        "note": "Campaigns at Portobello, Maracaibo, and Río Hato yield Burt's maps; in Veracruz Chris weds Novia and hires Ignacio."
+      },
+      {
+        "id": "tr-skips-hoard",
+        "from": "st-veracruz",
+        "to": "st-stays-17c",
+        "event": "Stays with Novia",
+        "guard": "If he foregoes Pearl Islands hoard",
+        "mode": "averted",
+        "witness": "Counterfactual check",
+        "evidence": "inferred",
+        "locator": "Ch. 34 · Unchosen path",
+        "note": "Had Chris not sailed solo for Burt's treasure, he would never have been wrecked back into the modern era."
+      },
+      {
+        "id": "tr-gulf-wreck",
+        "from": "st-veracruz",
+        "to": "st-miami",
+        "event": "Gulf wreck -> radio rescue",
+        "guard": "Sails alone; leaves Novia with Ignacio",
+        "mode": "enacted",
+        "witness": "Father Chris (Manuscript)",
+        "evidence": "primary",
+        "locator": "Ch. 34 · pf-gulf-return",
+        "note": "Modern fishermen with a radio pull Chris from the Gulf; he becomes a priest and writes his confession."
+      },
+      {
+        "id": "tr-plan-closes",
+        "from": "st-miami",
+        "to": "st-closed-loop",
+        "event": "Plans return as Ignacio",
+        "guard": "If Cuban monastery & gate still hold",
+        "mode": "predicted",
+        "witness": "Father Chris (Prospective)",
+        "evidence": "inferred",
+        "locator": "Ch. 34 · pf-ignacio-plan",
+        "note": "Chris predicts he will enter the monastery as older Brother Ignacio, follow young Chris back, and rejoin Novia."
+      },
+      {
+        "id": "tr-loopback-ignacio",
+        "from": "st-closed-loop",
+        "to": "st-monastery",
+        "event": "Older Chris = Brother Ignacio",
+        "guard": "Bootstrap loop (if plan succeeds)",
+        "mode": "predicted",
+        "witness": "Father Chris (Hypothesized)",
+        "evidence": "inferred",
+        "locator": "Ch. 1 & Ch. 34 · Bootstrap hypothesis",
+        "note": "Closes the causal loop by identifying the monastery's Brother Ignacio and Veracruz's bodyguard with Father Chris himself."
+      },
+      {
+        "id": "tr-ends-midflight",
+        "from": "st-miami",
+        "to": "st-open-ending",
+        "event": "Text ends before landing",
+        "guard": "Actual return never narrated",
+        "mode": "open",
+        "witness": "Textual Limit",
+        "evidence": "disputed",
+        "locator": "Ch. 34 · Closing page",
+        "note": "Because the manuscript stops on the Miami flight, the closed loop remains Father Chris's intention rather than an observed outcome."
+      }
+    ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "All Branches" },
+      { "id": "canonical-only", "label": "Enacted Only" },
+      { "id": "counterfactual", "label": "Counterfactuals & Loop" },
+      { "id": "flip-assumption", "label": "Flip Loop Gate" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Decision Stage",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 6 Narrative Stages",
+      "stops": [
+        { "value": 0, "id": "stage-0", "label": "I · Novitiate & Backtrack", "detail": "Ch. 1 · Omitted summers repaired; Brother Ignacio at monastery" },
+        { "value": 1, "id": "stage-1", "label": "II · Colonial Havana Slip", "detail": "Chs. 1–2 · Enacted 17th-c. crossing vs. averted father pickup" },
+        { "value": 2, "id": "stage-2", "label": "III · Hispaniola Pivot", "detail": "Chs. 7–9 · Refusal of piracy, Valentin & command of Magdalena" },
+        { "value": 3, "id": "stage-3", "label": "IV · Veracruz Guard", "detail": "Ch. 34 · Wedding to Novia, hiring Ignacio & Valentin dispute" },
+        { "value": 4, "id": "stage-4", "label": "V · Wreck & Priesthood", "detail": "Ch. 34 · Radio rescue, seminary & manuscript on Miami flight" },
+        { "value": 5, "id": "stage-5", "label": "VI · Loop Condition", "detail": "Ch. 34 · Prospective Ignacio loopback vs. unverified open ending" }
+      ]
+    },
+    "lenses": [
+      { "id": "all", "label": "All Outcomes", "group": "Branch Modality" },
+      { "id": "enacted", "label": "Enacted Spine", "group": "Branch Modality" },
+      { "id": "predicted", "label": "Prospective Loop", "group": "Branch Modality" },
+      { "id": "averted", "label": "Averted Counterfactuals", "group": "Branch Modality" },
+      { "id": "disputed", "label": "Disputed & Open Limits", "group": "Branch Modality" }
+    ],
+    "clickAction": "trace",
+    "presets": [
+      {
+        "id": "enacted-pirate-spine",
+        "label": "Enacted Spine · Monastery to Miami",
+        "note": "Isolates strictly the narrated sequence enacted by Chris without promoting Father Chris's prospective Ignacio plan to fact.",
+        "mode": "canonical-only"
+      },
+      {
+        "id": "counterfactual-loop-conditions",
+        "label": "Counterfactuals & Bootstrap Plan",
+        "note": "Surfaces every unchosen fork and prospective loopback condition—from the father's vanished visits to the intended Ignacio return.",
+        "mode": "counterfactual"
+      },
+      {
+        "id": "flip-veracruz-departure",
+        "label": "Flip Gate · Chris Stays in Veracruz",
+        "note": "Flips the Veracruz decision gate to test what breaks if Chris never sails alone for Burt's hoard and never becomes Father Chris.",
+        "mode": "flip-assumption",
+        "focusId": "st-veracruz"
+      },
+      {
+        "id": "valentin-and-open-ending",
+        "label": "Disputed & Open · Valentin & Final Page",
+        "note": "Isolates the two epistemic fractures where the novel refuses certainty: Valentin's killer and whether the Miami flight closes the loop.",
+        "lens": "disputed"
+      },
+      {
+        "id": "miami-flight-loop-gate",
+        "label": "Stage VI · Miami Flight & Loopback",
+        "note": "Traces the lineage through Father Chris's closing confession gate to both the prospective Ignacio loopback and the open mid-flight ending.",
+        "step": 5,
+        "focusId": "st-miami"
+      }
+    ]
+  }
+}

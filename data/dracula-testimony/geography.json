@@ -1,0 +1,682 @@
+{
+  "chart": "diagram",
+  "archetype": "testimony",
+  "preferDark": false,
+  "kicker": "MYTHOGRAPH · TESTIMONY & TRANSMISSION GRAPH · BRAM STOKER",
+  "subtitle": "Media Carriers, Medium Shifts, Delayed Disclosure & Witness Access Audit (Chapters 1–27 & Final Note)",
+  "edition": "PROJECT GUTENBERG 345 · PROV-O",
+  "sources": [
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap01",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap04",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap05",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap07",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap08",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap09",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap14",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap17",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap18",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap24",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap25",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap26",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap27",
+    "https://www.w3.org/TR/prov-o/"
+  ],
+  "note": "Traces Dracula’s epistolary evidence across six material media carriers using PROV-O separation of proposition, physical carrier, activity, and witness access: keeping Seward’s wax recording separate from Mina’s hearing and typed derivation, preserving coerced post-dated letters and carried-only custody without forging read edges, and exposing the Varna–Galatz telegram lag and Jonathan’s seven-years-later archive audit.",
+  "stops": [
+    {
+      "name": "Jonathan's Shorthand Journal",
+      "at": [
+        224,
+        244
+      ],
+      "major": true,
+      "note": "Pitman shorthand notebook kept at Castle Dracula (May–June), sealed unread at Buda-Pesth (24 Aug), and transcribed at Exeter (25 Sept)."
+    },
+    {
+      "name": "Dr. Seward's Phonograph Cylinders",
+      "at": [
+        224,
+        272
+      ],
+      "major": true,
+      "note": "Unindexed wax cylinders dictated by Dr. Seward; preserve vocal grief heard by Mina (Ch. 17) but excluded from the typed copy."
+    },
+    {
+      "name": "Lucy's Diary & Letters",
+      "at": [
+        224,
+        300
+      ],
+      "note": "Manuscript letters and diary written May–September before Lucy’s death, later absorbed into Mina’s composite dossier."
+    },
+    {
+      "name": "Demeter Ship's Log",
+      "at": [
+        224,
+        328
+      ],
+      "note": "6 July – 4 August captain’s log carried in a bottle on the wrecked schooner and embedded inside the 8 August Whitby Dailygraph clipping."
+    },
+    {
+      "name": "Lloyd's Shipping Telegrams",
+      "at": [
+        224,
+        356
+      ],
+      "major": true,
+      "note": "Telegraph manifests naming Varna as destination while the Czarina Catherine lands at Galatz on 28 October before the late cable arrives."
+    },
+    {
+      "name": "Mina's Manifold Typescript",
+      "at": [
+        224,
+        384
+      ],
+      "major": true,
+      "note": "Chronological carbon-manifold compilation making dates retrievable (Ch. 17) while leaving almost no authentic original seven years later (Ch. 27 Note)."
+    },
+    {
+      "name": "Mina Harker",
+      "at": [
+        230,
+        520
+      ],
+      "major": true,
+      "note": "Archivist of the campaign: hears Seward’s wax, unseals Jonathan’s shorthand, compiles the manifold typescript, and deduces the Sereth route."
+    },
+    {
+      "name": "Jonathan Harker",
+      "at": [
+        350,
+        520
+      ],
+      "major": true,
+      "note": "Author of the shorthand journal, coerced into post-dated letters on 19 May, and author of the seven-years-later Final Note."
+    },
+    {
+      "name": "Dr. John Seward",
+      "at": [
+        470,
+        520
+      ],
+      "major": true,
+      "note": "Records phonograph wax cylinders and credits Mina’s typed pages with making dates retrievable across accounts."
+    },
+    {
+      "name": "Abraham Van Helsing",
+      "at": [
+        590,
+        520
+      ],
+      "major": true,
+      "note": "Reads Jonathan’s typed journal and Mina’s dossier, leads the council, and coordinates shipping wires across Varna and Galatz."
+    },
+    {
+      "name": "Varna Watch",
+      "at": [
+        710,
+        520
+      ],
+      "note": "Pursuit committee waiting in Varna while the Czarina Catherine slips into Galatz—illustrating delayed and inferred telegraph receipt."
+    },
+    {
+      "name": "Post & Cargo Carriers",
+      "at": [
+        950,
+        520
+      ],
+      "note": "Physical carriers of coerced post-dated letters, the Demeter bottle log, and fifty earth-boxes—custody without any attested read edge."
+    }
+  ],
+  "spec": {
+    "title": "Dracula · Shorthand, Phonograph Wax & Mina’s Composite Typescript",
+    "work": "Dracula",
+    "edition": "Bram Stoker, Project Gutenberg 345 · W3C PROV-O",
+    "anchors": [
+      "dracula.json#collate",
+      "grammar-testimony-forks.json"
+    ],
+    "colophon": "PROV-O audit: open arrows denote dispatch or carriage without implying reading; selecting Mina’s typed copy excludes the vocal grief heard only on Seward’s wax cylinders (Ch. 17).",
+    "propositions": [
+      {
+        "id": "prop:castle-captivity",
+        "key": "castle-captivity",
+        "label": "Castle Captivity & Fifty Boxes",
+        "summary": "Harker’s Transylvania evidence: locked exits, three women, coerced June letters, and fifty earth-boxes in the chapel (Ch. 1–4).",
+        "locator": "Chapters 1–4, 9, 14",
+        "evidence": "primary"
+      },
+      {
+        "id": "prop:seward-lucy-case",
+        "key": "seward-lucy-case",
+        "label": "Lucy’s Decline & Asylum Case",
+        "summary": "Lucy’s letters and Seward’s clinical phonograph diary documenting Whitby, Renfield’s chapel visits, and Hillingham (Ch. 5–17).",
+        "locator": "Chapters 5–17",
+        "evidence": "primary"
+      },
+      {
+        "id": "prop:maritime-cargo",
+        "key": "maritime-cargo",
+        "label": "Demeter Log & Czarina Course",
+        "summary": "Ship logs and Lloyd’s wires tracking Dracula’s two sea voyages and the Varna-vs-Galatz diversion (Ch. 7, 24–26).",
+        "locator": "Chapters 7, 24–26",
+        "evidence": "primary"
+      },
+      {
+        "id": "prop:composite-archive",
+        "key": "composite-archive",
+        "label": "Mina’s Composite Typescript",
+        "summary": "Chronological carbon-manifold synthesis uniting every testimony—audited seven years later in Jonathan’s Final Note (Ch. 17–27).",
+        "locator": "Chapters 17–27 & Note",
+        "evidence": "primary"
+      }
+    ],
+    "carriers": [
+      {
+        "id": "shorthand",
+        "label": "Jonathan's Shorthand Journal",
+        "medium": "Pitman shorthand",
+        "contentKey": "castle-captivity",
+        "locator": "Ch. 1–4, 9, 14 · sealed 24 Aug, typed 25 Sept",
+        "evidence": "primary",
+        "color": "#1f5a7a",
+        "note": "Unreadable to Count Dracula; remains sealed in wax by Mina for a month after Buda-Pesth before Exeter transcription."
+      },
+      {
+        "id": "phonograph",
+        "label": "Dr. Seward's Phonograph Cylinders",
+        "medium": "wax cylinders",
+        "contentKey": "seward-lucy-case",
+        "locator": "Ch. 5–17 · 29 Sept, Seward’s study",
+        "evidence": "primary",
+        "color": "#6a3a7a",
+        "note": "Audio diary preserving vocal emotion and tone without visual date indexing until Mina listens and types it."
+      },
+      {
+        "id": "lucy-papers",
+        "label": "Lucy's Diary & Letters",
+        "medium": "diary & letters",
+        "contentKey": "seward-lucy-case",
+        "locator": "Ch. 5–12 · May – 20 Sept",
+        "evidence": "primary",
+        "color": "#2b6144",
+        "note": "Firsthand correspondence and bedside memorandum collected by Van Helsing and Mina after Lucy’s death."
+      },
+      {
+        "id": "demeter-log",
+        "label": "Demeter Ship's Log",
+        "medium": "log & clipping",
+        "contentKey": "maritime-cargo",
+        "locator": "Ch. 7 · 6 July log inside 8 Aug Dailygraph",
+        "evidence": "primary",
+        "color": "#7c4d1a",
+        "note": "Older 6 July – 4 August Varna voyage log translated and printed retroactively inside the Whitby newspaper report."
+      },
+      {
+        "id": "lloyds-wires",
+        "label": "Lloyd's Shipping Telegrams",
+        "medium": "shipping cables",
+        "contentKey": "maritime-cargo",
+        "locator": "Ch. 24–26 · Varna clearance vs 28 Oct Galatz",
+        "evidence": "primary",
+        "color": "#9c2f24",
+        "note": "Separates announced clearance (Varna) from actual arrival (Galatz) and delayed telegraph receipt (30 Oct)."
+      },
+      {
+        "id": "typescript",
+        "label": "Mina's Manifold Typescript",
+        "medium": "typed pages",
+        "contentKey": "composite-archive",
+        "derivedFrom": "phonograph",
+        "locator": "Ch. 17–27 · 29–30 Sept & Final Note",
+        "evidence": "primary",
+        "color": "#3a5f6b",
+        "note": "Derived textual copy making dates portable and searchable across the committee while stripping vocal tone and original autographs."
+      }
+    ],
+    "witnesses": [
+      {
+        "id": "w:mina-harker",
+        "name": "Mina Harker",
+        "role": "Archivist & Transcriber",
+        "note": "Hears Seward’s wax, unseals Jonathan’s shorthand, and compiles the chronological manifold typescript."
+      },
+      {
+        "id": "w:jonathan-harker",
+        "name": "Jonathan Harker",
+        "role": "Primary Diarist",
+        "note": "Composes the Pitman shorthand journal, writes coerced post-dated letters on 19 May, and audits the archive seven years later."
+      },
+      {
+        "id": "w:dr-seward",
+        "name": "Dr. Seward",
+        "role": "Phonograph Diarist",
+        "note": "Records wax cylinders and confirms Mina’s typed copy renders chronological dates retrievable."
+      },
+      {
+        "id": "w:van-helsing",
+        "name": "Van Helsing",
+        "role": "Investigator & Lead",
+        "note": "Verifies Jonathan’s typed journal, briefs the 30 Sept council, and dispatches shipping cables."
+      },
+      {
+        "id": "w:varna-watch",
+        "name": "Varna Watch",
+        "role": "Delayed Recipients",
+        "note": "Pursuers waiting in Varna under the announced destination; Galatz telegram arrives after Dracula’s box has already landed."
+      },
+      {
+        "id": "w:lucy-westenra",
+        "name": "Lucy Westenra",
+        "role": "Correspondent",
+        "note": "Composes letters and diary entries through 20 September, never living to read Jonathan’s journal or Mina’s compilation."
+      },
+      {
+        "id": "w:cargo-carriers",
+        "name": "Cargo Carriers",
+        "role": "Physical Custody Only",
+        "note": "Dead Demeter captain, shipping clerks, and postal carriers move documents and cargo without any attested read edge."
+      }
+    ],
+    "actions": [
+      {
+        "id": "act-harker-compose",
+        "order": 1,
+        "actor": "Jonathan Harker",
+        "kind": "compose",
+        "carrier": "shorthand",
+        "claim": "Records Castle Dracula captivity and fifty earth-boxes in Pitman shorthand.",
+        "locator": "Ch. 1–4 · 3 May – 30 June",
+        "evidence": "primary",
+        "refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "act-lucy-compose",
+        "order": 2,
+        "actor": "Lucy Westenra",
+        "kind": "compose",
+        "carrier": "lucy-papers",
+        "claim": "Writes letters to Mina and keeps a diary at Whitby and Hillingham.",
+        "locator": "Ch. 5–12 · May – Sept",
+        "evidence": "primary",
+        "refs": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": "act-forged-letters",
+        "order": 3,
+        "actor": "Jonathan Harker",
+        "recipient": "Cargo Carriers",
+        "kind": "forged",
+        "carrier": "shorthand",
+        "transmission": "forged",
+        "claim": "Coerced by Dracula into writing three post-dated June departure letters.",
+        "locator": "Ch. 4 · 19 May entry",
+        "evidence": "disputed",
+        "refs": [
+          1
+        ]
+      },
+      {
+        "id": "act-demeter-carry",
+        "order": 4,
+        "actor": "Cargo Carriers",
+        "kind": "carry",
+        "carrier": "demeter-log",
+        "transmission": "dispatch",
+        "claim": "Dead captain’s bottle carries 6 July Varna log to 8 Aug Dailygraph print.",
+        "locator": "Ch. 7 · 6 July → 8 Aug",
+        "evidence": "primary",
+        "refs": [
+          3
+        ]
+      },
+      {
+        "id": "act-seward-record",
+        "order": 5,
+        "actor": "Dr. Seward",
+        "kind": "compose",
+        "carrier": "phonograph",
+        "claim": "Dictates unindexed clinical notes on Renfield and Lucy onto wax cylinders.",
+        "locator": "Ch. 5–17 · June – 29 Sept",
+        "evidence": "primary",
+        "refs": [
+          2,
+          7
+        ]
+      },
+      {
+        "id": "act-mina-unseal",
+        "order": 6,
+        "actor": "Mina Harker",
+        "kind": "transcribe",
+        "carrier": "shorthand",
+        "output": "typescript",
+        "claim": "Unseals Buda-Pesth notebook (24 Aug) and types Jonathan’s shorthand.",
+        "locator": "Ch. 9, 14 · 24 Aug → 25 Sept",
+        "evidence": "primary",
+        "refs": [
+          5,
+          6
+        ]
+      },
+      {
+        "id": "act-vh-read",
+        "order": 7,
+        "actor": "Van Helsing",
+        "kind": "read",
+        "carrier": "typescript",
+        "claim": "Verifies Jonathan’s typed journal at Exeter and briefs the 30 Sept council.",
+        "locator": "Ch. 14, 18 · 25–30 Sept",
+        "evidence": "primary",
+        "refs": [
+          6,
+          8
+        ]
+      },
+      {
+        "id": "act-mina-hear",
+        "order": 8,
+        "actor": "Mina Harker",
+        "kind": "hear",
+        "carrier": "phonograph",
+        "claim": "Hears raw grief in Seward’s recorded voice—a sensory layer lost in print.",
+        "locator": "Ch. 17 · 29 Sept, study",
+        "evidence": "primary",
+        "refs": [
+          7,
+          13
+        ]
+      },
+      {
+        "id": "act-mina-type",
+        "order": 9,
+        "actor": "Mina Harker",
+        "kind": "transcribe",
+        "carrier": "phonograph",
+        "output": "typescript",
+        "claim": "Transcribes wax cylinders and Lucy’s diary into a manifold typescript.",
+        "locator": "Ch. 17 · 29 Sept",
+        "evidence": "primary",
+        "refs": [
+          7,
+          13
+        ]
+      },
+      {
+        "id": "act-seward-retrieve",
+        "order": 10,
+        "actor": "Dr. Seward",
+        "kind": "report",
+        "carrier": "typescript",
+        "claim": "Credits Mina’s typed archive with making dates retrievable across accounts.",
+        "locator": "Ch. 17 · 30 Sept",
+        "evidence": "primary",
+        "refs": [
+          7
+        ]
+      },
+      {
+        "id": "act-lloyds-dispatch",
+        "order": 11,
+        "actor": "Van Helsing",
+        "recipient": "Varna Watch",
+        "kind": "dispatch",
+        "carrier": "lloyds-wires",
+        "transmission": "delayed",
+        "claim": "Lloyd’s wire names Varna as destination while Dracula diverts to Galatz.",
+        "locator": "Ch. 24–25 · Oct",
+        "evidence": "primary",
+        "refs": [
+          9,
+          10
+        ]
+      },
+      {
+        "id": "act-varna-receive",
+        "order": 12,
+        "actor": "Varna Watch",
+        "kind": "receive",
+        "carrier": "lloyds-wires",
+        "transmission": "delayed",
+        "claim": "Galatz landfall telegram arrives late at Varna after the box is ashore.",
+        "locator": "Ch. 25–26 · 28 → 30 Oct",
+        "evidence": "inferred",
+        "refs": [
+          10,
+          11
+        ]
+      }
+    ],
+    "attributions": [
+      {
+        "id": "attr-wax-vs-type",
+        "label": "Modality: Wax Voice → Typescript",
+        "speaker": "Ch. 17 · Modality Boundary",
+        "carrier": "typescript",
+        "status": "excluded",
+        "locator": "Chapter 17 · 29–30 Sept",
+        "note": "Typed dates travel cleanly; wax voice grief is excluded."
+      },
+      {
+        "id": "attr-coerced-postdate",
+        "label": "Coerced Letters (19 May)",
+        "speaker": "Ch. 4 · Forged Provenance",
+        "carrier": "shorthand",
+        "status": "disputed",
+        "locator": "Chapter 4 · 19 May entry",
+        "note": "June-dated letters coerced on 19 May feign safe departure."
+      },
+      {
+        "id": "attr-varna-galatz-lag",
+        "label": "Varna Wire vs Galatz Landfall",
+        "speaker": "Ch. 24–26 · Telegraph Gap",
+        "carrier": "lloyds-wires",
+        "status": "inferred",
+        "locator": "Chapters 24–26 · 28 → 30 Oct",
+        "note": "Varna wire holds pursuers while ship docks at Galatz."
+      },
+      {
+        "id": "attr-final-note-audit",
+        "label": "Final Note: No Original Left",
+        "speaker": "Ch. 27 Note · Archive Audit",
+        "carrier": "typescript",
+        "status": "disputed",
+        "locator": "Chapter 27 · Note, 7 yr later",
+        "note": "Seven years on, hardly an authentic original remains."
+      }
+    ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "All Testimony"
+      },
+      {
+        "id": "firsthand-only",
+        "label": "Attested Access"
+      },
+      {
+        "id": "disputed-highlight",
+        "label": "Gaps & Coercion"
+      },
+      {
+        "id": "channel-trace",
+        "label": "Derivation Forks"
+      }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Disclosure Step",
+      "min": 0,
+      "max": 11,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 12 Steps",
+      "stops": [
+        {
+          "value": 0,
+          "id": "act-harker-compose",
+          "label": "#1 · Jonathan Harker (compose)",
+          "detail": "Ch. 1–4 · 3 May – 30 June · primary"
+        },
+        {
+          "value": 1,
+          "id": "act-lucy-compose",
+          "label": "#2 · Lucy Westenra (compose)",
+          "detail": "Ch. 5–12 · May – Sept · primary"
+        },
+        {
+          "value": 2,
+          "id": "act-forged-letters",
+          "label": "#3 · Jonathan Harker (forged)",
+          "detail": "Ch. 4 · 19 May entry · disputed"
+        },
+        {
+          "value": 3,
+          "id": "act-demeter-carry",
+          "label": "#4 · Cargo Carriers (carry)",
+          "detail": "Ch. 7 · 6 July → 8 Aug · primary"
+        },
+        {
+          "value": 4,
+          "id": "act-seward-record",
+          "label": "#5 · Dr. Seward (compose)",
+          "detail": "Ch. 5–17 · June – 29 Sept · primary"
+        },
+        {
+          "value": 5,
+          "id": "act-mina-unseal",
+          "label": "#6 · Mina Harker (transcribe)",
+          "detail": "Ch. 9, 14 · 24 Aug → 25 Sept · primary"
+        },
+        {
+          "value": 6,
+          "id": "act-vh-read",
+          "label": "#7 · Van Helsing (read)",
+          "detail": "Ch. 14, 18 · 25–30 Sept · primary"
+        },
+        {
+          "value": 7,
+          "id": "act-mina-hear",
+          "label": "#8 · Mina Harker (hear)",
+          "detail": "Ch. 17 · 29 Sept, study · primary"
+        },
+        {
+          "value": 8,
+          "id": "act-mina-type",
+          "label": "#9 · Mina Harker (transcribe)",
+          "detail": "Ch. 17 · 29 Sept · primary"
+        },
+        {
+          "value": 9,
+          "id": "act-seward-retrieve",
+          "label": "#10 · Dr. Seward (report)",
+          "detail": "Ch. 17 · 30 Sept · primary"
+        },
+        {
+          "value": 10,
+          "id": "act-lloyds-dispatch",
+          "label": "#11 · Van Helsing (dispatch)",
+          "detail": "Ch. 24–25 · Oct · primary"
+        },
+        {
+          "value": 11,
+          "id": "act-varna-receive",
+          "label": "#12 · Varna Watch (receive)",
+          "detail": "Ch. 25–26 · 28 → 30 Oct · inferred"
+        }
+      ]
+    },
+    "lenses": [
+      {
+        "id": "all",
+        "label": "All Carriers & Witnesses",
+        "group": "carrier"
+      },
+      {
+        "id": "shorthand",
+        "label": "Jonathan's Shorthand",
+        "group": "carrier"
+      },
+      {
+        "id": "phonograph",
+        "label": "Seward's Wax Cylinders",
+        "group": "carrier"
+      },
+      {
+        "id": "lucy-papers",
+        "label": "Lucy's Diary & Letters",
+        "group": "carrier"
+      },
+      {
+        "id": "demeter-log",
+        "label": "Demeter Ship's Log",
+        "group": "carrier"
+      },
+      {
+        "id": "lloyds-wires",
+        "label": "Lloyd's Telegrams",
+        "group": "carrier"
+      },
+      {
+        "id": "typescript",
+        "label": "Mina's Typescript",
+        "group": "carrier"
+      },
+      {
+        "id": "w:mina-harker",
+        "label": "Mina Harker",
+        "group": "witness"
+      },
+      {
+        "id": "w:varna-watch",
+        "label": "Varna Watch (Delayed)",
+        "group": "witness"
+      }
+    ],
+    "clickAction": "trace",
+    "presets": [
+      {
+        "id": "dr-attested-access",
+        "label": "Attested Firsthand Access Only",
+        "note": "Filters to directly attested composing, hearing, reading, and transcribing—dimming coerced post-dated letters, carried-only custody, and delayed shipping wires.",
+        "mode": "firsthand-only"
+      },
+      {
+        "id": "dr-gaps-and-coercion",
+        "label": "Coerced Letters & Delayed Wires",
+        "note": "Spotlights epistemic fractures: Dracula’s coerced 19 May post-dated letters, carried-only Demeter bottle custody, and the Varna–Galatz telegraph lag.",
+        "mode": "disputed-highlight"
+      },
+      {
+        "id": "dr-wax-to-typescript",
+        "label": "Wax Voice vs Manifold Typescript",
+        "note": "Traces PROV-O derivation into Mina’s Manifold Typescript (Ch. 17)—keeping Seward’s wax recording and typed copy separate so selecting typescript excludes vocal grief.",
+        "mode": "channel-trace",
+        "focusId": "typescript"
+      },
+      {
+        "id": "dr-shorthand-provenance",
+        "label": "Jonathan’s Shorthand Provenance",
+        "note": "Follows Jonathan’s Pitman shorthand notebook from Castle Dracula captivity and coerced letters through Buda-Pesth sealing to Mina’s 25 Sept transcription.",
+        "focusId": "shorthand"
+      },
+      {
+        "id": "dr-late-galatz-wire",
+        "label": "Step 12 · Late Galatz Telegram",
+        "note": "Scrubs the disclosure cursor to Step 12 and isolates Lloyd’s Shipping Telegrams, exposing why pursuers wait at Varna while the ship docks at Galatz.",
+        "step": 11,
+        "focusId": "lloyds-wires"
+      }
+    ]
+  }
+}

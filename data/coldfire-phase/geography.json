@@ -1,0 +1,674 @@
+{
+  "chart": "diagram",
+  "archetype": "phase-space",
+  "kicker": "MYTHOGRAPH ANALYTICAL FOLIO · PSYCHIC EXCHANGE PHASE SPACE",
+  "subtitle": "C. S. Friedman (Nightborn, Dominion & The Coldfire Trilogy) — Fae Intensity, Sacrificial Exchange & the Inversion at Mount Shaitan",
+  "edition": "FIVE WORKS · ORBITAL ASSESSMENT OVERRUN THROUGH CROWN OF SHADOWS",
+  "preferDark": true,
+  "sources": [
+    "https://www.everand.com/book/770624513/Nightborn-Coldfire-Rising",
+    "https://en.wikipedia.org/wiki/Coldfire_Trilogy",
+    "https://en.wikipedia.org/wiki/Black_Sun_Rising",
+    "https://en.wikipedia.org/wiki/When_True_Night_Falls",
+    "https://en.wikipedia.org/wiki/Crown_of_Shadows",
+    "https://www.patreon.com/csfriedman/posts/history-of-erna-175250867",
+    "https://merentha.org/faq.asp"
+  ],
+  "note": "Two-axis phase-space atlas mapping Fae Intensity & Working Channel (horizontal) against Sacrifice & Moral Cost (vertical) across C. S. Friedman's Erna cycle (Nightborn, Dominion, Black Sun Rising, When True Night Falls, and Crown of Shadows). Preserves three verified distinctions: (1) Nightborn Year 1's 85-year assessment overrun (90 actual vs. 5 scheduled years), where Leo marks tectonics and retrograde moons as tractable while leaving the underlying fae cause unresolved; (2) the separation between Casca's First Sacrifice (0 AS), Tarrant's family sacrifice at Merentha, and his much later Merentha massacre of Andrys's household; and (3) how Tarrant's self-sacrifice against Calesta and the Patriarch's final sacrifice invert predatory exchange into a lasting moral risk for all Working.",
+  "stops": [
+    { "name": "Seedship Assessment Overrun (90 vs. 5 Yrs)", "at": [132, 560], "major": true, "note": "Nightborn Year 1: Leo announces 90 years elapsed against a 5-year assessment plan (85-year excess); environmental risks do not account for the unknown cause." },
+    { "name": "Casca's First Sacrifice (0 AS)", "at": [356, 304], "major": true, "note": "Nightborn & When True Night Falls: botanist Ian Casca's act establishes the founding epoch of the AS calendar and the potency of sacrifice." },
+    { "name": "Founding of the Church (305 AS)", "at": [416, 444], "major": true, "note": "Black Sun Rising background: Gerald Tarrant founds the Church to channel collective human faith into reshaping Erna's fae." },
+    { "name": "Tarrant's Family Sacrifice (Merentha)", "at": [624, 160], "major": true, "note": "Black Sun Rising prologue: Tarrant murders Almea and his children (sparing one heir) to sustain immortal life through dark fae predation." },
+    { "name": "Mastery of Jahanna & Faith (613 AS)", "at": [532, 250], "major": true, "note": "Dominion: Tarrant masters the Forest of Jahanna while knight Faith's null-fae immunity lets her survive without feeding the forest." },
+    { "name": "Crossing the Canopy", "at": [584, 356], "major": true, "note": "Black Sun Rising: crossing the Rakhlands barrier nearly kills the Hunter until priest Damien lets Tarrant feed on his fear." },
+    { "name": "Jenseny Binds the Prince", "at": [490, 260], "major": true, "note": "When True Night Falls: at the crystal palace, tidal-fae prodigy Jenseny traps the body-hopping Prince inside herself at the cost of her life." },
+    { "name": "Thirty-One-Day Reprieve", "at": [672, 286], "major": true, "note": "Crown of Shadows: after Tarrant averts a Church purge and is dragged to Hell, Damien bargains with the Unnamed for 31 mortal-bound days." },
+    { "name": "Mount Shaitan · Self-Sacrifice vs. Calesta", "at": [774, 214], "major": true, "note": "Crown of Shadows: Tarrant confronts the Iezu of sadism with willing self-sacrifice, destroying Calesta and giving rise to Riven Forrest." },
+    { "name": "Patriarch's Sacrifice · Reshaped Fae", "at": [758, 336], "major": true, "note": "Crown of Shadows: the Patriarch gives his life to lock a permanent moral risk into every future Working on Erna." }
+  ],
+  "spec": {
+    "title": "COLDFIRE: FAE INTENSITY, SACRIFICE & MORAL COST",
+    "plotTitle": "I · FAE INTENSITY & WORKING CHANNEL × SACRIFICIAL COST",
+    "plotTag": "EXCHANGE LAW OF ERNA · PREDATION VS. SELF-SACRIFICE",
+    "footerLeft": "Sources: Friedman, Nightborn (Year 1), Dominion, Black Sun Rising, When True Night Falls, Crown of Shadows. Preserves 3 separate sacrifices & Nightborn's unresolved 85-yr excess.",
+    "footerRight": "ARCHETYPE: PHASE-SPACE · CLICK ANY NODE FOR DOSSIER",
+    "xAxis": {
+      "label": "FAE INTENSITY & WORKING CHANNEL ON ERNA",
+      "splitX": 52,
+      "bands": [
+        { "u0": 0, "u1": 28, "scale": "Dormant / Null", "label": "Orbit & Immunity" },
+        { "u0": 28, "u1": 54, "scale": "Solar / Tidal", "label": "Faith & Eastern Isles" },
+        { "u0": 54, "u1": 78, "scale": "Dark / Earth", "label": "Jahanna & Rakhlands" },
+        { "u0": 78, "u1": 100, "scale": "Iezu / World", "label": "Shaitan & Reshaping" }
+      ]
+    },
+    "yAxis": {
+      "label": "SACRIFICE & MORAL COST THRESHOLD",
+      "splitY": 52,
+      "bands": [
+        { "v0": 0, "v1": 26, "lines": ["Unpaid / Masked", "Pre-Landing & Null"] },
+        { "v0": 26, "v1": 52, "lines": ["Vow & Risk", "Church & Memory"] },
+        { "v0": 52, "v1": 76, "lines": ["Self-Sacrifice", "Casca · Jenseny · Jaxom"] },
+        { "v0": 76, "v1": 100, "lines": ["Predatory Pact", "Merentha & Calesta"] }
+      ]
+    },
+    "quadrants": [
+      {
+        "pos": "bl",
+        "tint": "cyan",
+        "opacity": 0.06,
+        "title": "ORBITAL & SHIELDED REGIME",
+        "subtitle": "Assessment delay (90 vs 5 yr) & null-fae immunity",
+        "labelPos": [2, 8],
+        "align": "start"
+      },
+      {
+        "pos": "tl",
+        "tint": "emerald",
+        "opacity": 0.065,
+        "title": "CIVIC & ALTRUISTIC SACRIFICE",
+        "subtitle": "Founding acts of self-gift stabilizing human survival",
+        "labelPos": [2, 95],
+        "align": "start"
+      },
+      {
+        "pos": "tr",
+        "tint": "coral",
+        "opacity": 0.07,
+        "border": "coral",
+        "title": "DARK FAE & PREDATORY DOMINION",
+        "subtitle": "Blood pacts, fear feeding, Iezu parasitism & Shaitan",
+        "labelPos": [54.5, 95.5],
+        "align": "start"
+      },
+      {
+        "pos": "br",
+        "tint": "gold",
+        "opacity": 0.06,
+        "title": "ORTHODOX & TIDAL WORKING",
+        "subtitle": "Collective faith, Church sorcery & Canopy limits",
+        "labelPos": [98, 10],
+        "align": "end"
+      }
+    ],
+    "contours": [
+      {
+        "label": "Tarrant's Predation -> Inversion Arc",
+        "color": "coral",
+        "badgePos": [66, 84],
+        "points": [[44, 38], [72, 92], [60, 74], [78, 68], [90, 82]]
+      },
+      {
+        "label": "Altruistic Counter-Current",
+        "color": "emerald",
+        "badgePos": [28, 72],
+        "points": [[36, 64], [54, 72], [88, 58]]
+      }
+    ],
+    "frontiers": [
+      {
+        "id": "exchange-frontier",
+        "color": "gold",
+        "dash": "long",
+        "label": "EXCHANGE LAW: FAE POWER REQUIRES PROPORTIONAL SACRIFICE",
+        "labelPos": [44, 52],
+        "labelOffsetN": -10,
+        "points": [[4, 18], [28, 40], [54, 58], [78, 74], [98, 86]],
+        "exclusionPolygon": [[60, 78], [60, 100], [98, 100], [98, 78]],
+        "callout": {
+          "id": "assessment-overrun-guard",
+          "x": 2,
+          "y": 56,
+          "w": 176,
+          "h": 92,
+          "kicker": "NIGHTBORN GUARD",
+          "title": "85-YR ASSESSMENT EXCESS",
+          "lines": [
+            "Leo reports 90 yrs vs. 5 yr",
+            "plan (85 yr excess); quakes",
+            "and retrograde moon were",
+            "tractable—cause stays open."
+          ],
+          "note": "Nightborn Year 1 (plates-realms): the 85-year overrun concerns orbital assessment only; it does not establish total voyage time or a confirmed ship motive."
+        }
+      }
+    ],
+    "vectors": [
+      {
+        "from": "orbital-delay",
+        "to": "casca-first",
+        "color": "cyan",
+        "dash": "dashed",
+        "curve": -14,
+        "label": "Landing -> 0 AS",
+        "labelPos": [20, 38]
+      },
+      {
+        "from": "casca-first",
+        "to": "church-305",
+        "color": "emerald",
+        "curve": 12,
+        "label": "305 AS Church",
+        "labelPos": [40, 50]
+      },
+      {
+        "from": "church-305",
+        "to": "merentha-pact",
+        "color": "coral",
+        "curve": -18,
+        "label": "Tarrant's murder pact",
+        "labelPos": [56, 72]
+      },
+      {
+        "from": "merentha-pact",
+        "to": "faith-jahanna",
+        "color": "violet",
+        "curve": 14,
+        "label": "613 AS Jahanna",
+        "labelPos": [66, 86]
+      },
+      {
+        "from": "faith-jahanna",
+        "to": "canopy-crossing",
+        "color": "gold",
+        "curve": -10,
+        "label": "Canopy & Damien's fear",
+        "labelPos": [63, 62]
+      },
+      {
+        "from": "canopy-crossing",
+        "to": "jenseny-prince",
+        "color": "emerald",
+        "curve": 14,
+        "label": "Eastern voyage",
+        "labelPos": [54, 60]
+      },
+      {
+        "from": "jenseny-prince",
+        "to": "hell-reprieve",
+        "color": "coral",
+        "dash": "dashed",
+        "curve": -16,
+        "label": "Purge averted -> 31d",
+        "labelPos": [68, 69]
+      },
+      {
+        "from": "hell-reprieve",
+        "to": "mount-shaitan",
+        "color": "coral",
+        "curve": -12,
+        "label": "Self-sacrifice kills Calesta",
+        "labelPos": [84, 78]
+      },
+      {
+        "from": "mount-shaitan",
+        "to": "jaxom-reshaping",
+        "color": "emerald",
+        "curve": 14,
+        "label": "New Working risk",
+        "labelPos": [92, 68]
+      }
+    ],
+    "entities": [
+      {
+        "id": "orbital-delay",
+        "name": "Seedship Overrun (90 vs. 5 Yrs)",
+        "shortRole": "Nightborn · Unresolved 85-yr excess",
+        "x": 10,
+        "y": 14,
+        "radius": 7.8,
+        "kind": "baseline",
+        "color": "cyan",
+        "fate": "+85 YR GAP",
+        "fateColor": "cyan",
+        "labelOffset": [12, -12],
+        "anchor": "start",
+        "book": "Nightborn",
+        "relatedIds": ["casca-first"],
+        "note": "Nightborn Year 1: Leo announces 90 years elapsed instead of 5 planned assessment years. Earthquakes and a retrograde moon were manageable within schedule, pointing to an unnamed difficulty beyond physical factors."
+      },
+      {
+        "id": "casca-first",
+        "name": "Casca's First Sacrifice (0 AS)",
+        "shortRole": "Origin of AS calendar · Nightmares",
+        "x": 36,
+        "y": 64,
+        "radius": 8.0,
+        "kind": "sanctuary",
+        "color": "emerald",
+        "fate": "EPOCH 0 AS",
+        "fateColor": "emerald",
+        "labelOffset": [-12, -12],
+        "anchor": "end",
+        "book": "Nightborn",
+        "relatedIds": ["orbital-delay", "church-305"],
+        "note": "Botanist Ian Casca's response to lethal manifested nightmares establishes the founding power of sacrifice in human dealings with Erna's fae (distinct from Tarrant's later family sacrifice)."
+      },
+      {
+        "id": "church-305",
+        "name": "Church Founded (305 AS)",
+        "shortRole": "Prophet Gerald Tarrant · Solar Faith",
+        "x": 44,
+        "y": 38,
+        "radius": 7.6,
+        "kind": "cluster",
+        "color": "gold",
+        "fate": "305 AS",
+        "fateColor": "gold",
+        "labelOffset": [12, 14],
+        "anchor": "start",
+        "book": "Black Sun Rising",
+        "relatedIds": ["casca-first", "merentha-pact"],
+        "note": "Gerald Tarrant builds the Church to organize collective human belief against Erna's psychic chaos, centuries before abandoning orthodoxy for personal dark-fae survival."
+      },
+      {
+        "id": "merentha-pact",
+        "name": "Tarrant's Family Sacrifice",
+        "shortRole": "Merentha · Kills Almea & children",
+        "x": 72,
+        "y": 92,
+        "radius": 8.2,
+        "kind": "predator",
+        "color": "coral",
+        "fate": "DAMNATION",
+        "fateColor": "coral",
+        "labelOffset": [-14, -4],
+        "anchor": "end",
+        "book": "Black Sun Rising",
+        "relatedIds": ["church-305", "faith-jahanna"],
+        "note": "Nine centuries before Damien: Tarrant murders his wife Almea and children (sparing one heir) to sustain immortal power. Distinct from the much later Merentha massacre of Andrys's family."
+      },
+      {
+        "id": "faith-jahanna",
+        "name": "Jahanna & Faith's Immunity",
+        "shortRole": "613 AS · Dominion · Null-fae foil",
+        "x": 60,
+        "y": 74,
+        "radius": 7.6,
+        "kind": "bio",
+        "color": "violet",
+        "fate": "613 AS",
+        "fateColor": "violet",
+        "labelOffset": [-12, -12],
+        "anchor": "end",
+        "book": "Dominion",
+        "relatedIds": ["merentha-pact", "canopy-crossing"],
+        "note": "In 613 AS, Tarrant imposes order on the predatory Forest of Jahanna and recruits Amoril, while knight Faith's immunity to fae response lets her escape the Forest's cost."
+      },
+      {
+        "id": "canopy-crossing",
+        "name": "Crossing the Canopy",
+        "shortRole": "Damien shares fear · House of Storms",
+        "x": 66,
+        "y": 54,
+        "radius": 7.6,
+        "kind": "baseline",
+        "color": "gold",
+        "fate": "SHARED COST",
+        "fateColor": "gold",
+        "labelOffset": [12, 14],
+        "anchor": "start",
+        "book": "Black Sun Rising",
+        "relatedIds": ["faith-jahanna", "jenseny-prince"],
+        "note": "The Rakhlands Canopy disrupts Working and nearly kills Tarrant; priest Damien willingly lets the Hunter feed on his fear so they can pursue Ciani's stolen memories."
+      },
+      {
+        "id": "jenseny-prince",
+        "name": "Jenseny Binds the Prince",
+        "shortRole": "Crystal Palace · Tidal-fae sacrifice",
+        "x": 54,
+        "y": 72,
+        "radius": 7.8,
+        "kind": "sanctuary",
+        "color": "emerald",
+        "fate": "BOUND",
+        "fateColor": "emerald",
+        "labelOffset": [-12, 14],
+        "anchor": "end",
+        "book": "When True Night Falls",
+        "relatedIds": ["canopy-crossing", "hell-reprieve"],
+        "note": "After Hesseth dies to save her, young tidal-fae worker Jenseny binds the body-transferring Prince to herself as he enters her, ending his parasitism with her own death."
+      },
+      {
+        "id": "hell-reprieve",
+        "name": "31-Day Reprieve from Hell",
+        "shortRole": "Purge averted · Unnamed's judgment",
+        "x": 78,
+        "y": 68,
+        "radius": 7.8,
+        "kind": "ai",
+        "color": "cyan",
+        "fate": "31 DAYS",
+        "fateColor": "cyan",
+        "labelOffset": [-14, -12],
+        "anchor": "end",
+        "book": "Crown of Shadows",
+        "relatedIds": ["jenseny-prince", "mount-shaitan"],
+        "note": "Having forfeited his standing with the Unnamed by preventing a Church purge, Gerald is dragged to Hell; Damien secures a thirty-one-day release before the immortal pact expires."
+      },
+      {
+        "id": "mount-shaitan",
+        "name": "Mount Shaitan · Calesta Falls",
+        "shortRole": "Self-sacrifice inverts sadism",
+        "x": 90,
+        "y": 82,
+        "radius": 8.4,
+        "kind": "apex",
+        "color": "coral",
+        "fate": "INVERTED",
+        "fateColor": "coral",
+        "labelOffset": [-14, -6],
+        "anchor": "end",
+        "book": "Crown of Shadows",
+        "relatedIds": ["hell-reprieve", "jaxom-reshaping"],
+        "note": "Gerald confronts Calesta—Iezu of sadism—with an act of willing self-sacrifice that Calesta cannot survive; Mother separates Gerald's predatory half into Riven Forrest, returning Gerald to mortal life."
+      },
+      {
+        "id": "jaxom-reshaping",
+        "name": "Patriarch's Reshaping of Fae",
+        "shortRole": "Permanent moral risk in Working",
+        "x": 88,
+        "y": 58,
+        "radius": 8.0,
+        "kind": "sanctuary",
+        "color": "emerald",
+        "fate": "RESHAPED",
+        "fateColor": "emerald",
+        "labelOffset": [-14, 14],
+        "anchor": "end",
+        "book": "Crown of Shadows",
+        "relatedIds": ["mount-shaitan"],
+        "note": "The Patriarch sacrifices his life to make permanent the newly awakened personal danger of Working, altering Erna's exchange law for every sorcerer who follows."
+      }
+    ],
+    "legend": [
+      { "swatch": "dot", "color": "cyan", "label": "Orbital Delay / 31d Reprieve" },
+      { "swatch": "dot", "color": "emerald", "label": "Altruistic / Civic Sacrifice" },
+      { "swatch": "dot", "color": "gold", "label": "Church / Canopy Balance" },
+      { "swatch": "dot", "color": "coral", "label": "Predatory Pact / Calesta" },
+      { "swatch": "dashed", "color": "gold", "label": "Exchange Law Frontier" }
+    ],
+    "sidebar": {
+      "title": "II · FAE EXCHANGE RULES & LIMITS",
+      "tag": "FRIEDMAN · FIVE ERNA WORKS",
+      "sections": [
+        {
+          "kind": "axioms",
+          "heading": "A · FOUR VERIFIED ERNA MECHANICS",
+          "tone": "gold",
+          "items": [
+            {
+              "id": "cf-ax-1",
+              "code": "E1",
+              "tone": "cyan",
+              "title": "85-Year Assessment Overrun",
+              "text": "Nightborn Year 1 records 90 actual vs. 5 planned assessment years; Leo marks quakes and moons tractable, leaving the deeper fae cause open.",
+              "note": "plates-realms: applies strictly to orbital assessment, not total voyage length or ship motive."
+            },
+            {
+              "id": "cf-ax-2",
+              "code": "E2",
+              "tone": "emerald",
+              "title": "Three Distinct Sacrifices",
+              "text": "Casca's First Sacrifice (0 AS), Tarrant's Merentha murder pact, and the later Merentha massacre of Andrys's family are three separate events.",
+              "note": "Verified in coldfire-timeline chronology notes."
+            },
+            {
+              "id": "cf-ax-3",
+              "code": "E3",
+              "tone": "coral",
+              "title": "Predation vs. Self-Gift",
+              "text": "Dark fae amplifies fear and suffering, yet Calesta—an Iezu of sadism—cannot withstand Tarrant's opposing act of willing self-sacrifice.",
+              "note": "Crown of Shadows, Mount Shaitan climax."
+            },
+            {
+              "id": "cf-ax-4",
+              "code": "E4",
+              "tone": "violet",
+              "title": "New Risk Locked Into Working",
+              "text": "The Patriarch's death permanently binds moral and personal peril into Erna's fae, preventing risk-free sorcerous dominion.",
+              "note": "Crown of Shadows finale."
+            }
+          ]
+        },
+        {
+          "kind": "meters",
+          "heading": "B · RELATIVE COST INTENSITY BY ACT",
+          "tone": "coral",
+          "max": 100,
+          "threshold": 60,
+          "thresholdLabel": "Irreversible Threshold",
+          "items": [
+            {
+              "id": "mtr-overrun",
+              "name": "Seedship Delay (90 vs. 5 Yrs)",
+              "status": "Unexplained Excess",
+              "metric": "85 YR",
+              "value": 24,
+              "tone": "cyan",
+              "relatedIds": ["orbital-delay"],
+              "note": "Orbital assessment delay prior to discovering the fae."
+            },
+            {
+              "id": "mtr-casca",
+              "name": "Casca's First Sacrifice",
+              "status": "Epoch 0 AS",
+              "metric": "FOUNDING",
+              "value": 64,
+              "tone": "emerald",
+              "relatedIds": ["casca-first"],
+              "note": "Establishes the special potency of sacrifice in human Working."
+            },
+            {
+              "id": "mtr-merentha",
+              "name": "Tarrant's Merentha Pact",
+              "status": "Predatory Immortality",
+              "metric": "DAMNED",
+              "value": 94,
+              "tone": "coral",
+              "relatedIds": ["merentha-pact"],
+              "note": "Highest predatory moral cost: murdering Almea and children for dark-fae survival."
+            },
+            {
+              "id": "mtr-shaitan",
+              "name": "Mount Shaitan & Reshaping",
+              "status": "Inversion of Exchange",
+              "metric": "31D / NEW LAW",
+              "value": 86,
+              "tone": "violet",
+              "relatedIds": ["mount-shaitan", "jaxom-reshaping"],
+              "note": "Tarrant's self-sacrifice destroys Calesta; Patriarch locks risk into all future Working."
+            }
+          ]
+        },
+        {
+          "kind": "ledger",
+          "heading": "C · SCHOLARLY SCOPE GUARD",
+          "tone": "emerald",
+          "rows": [
+            {
+              "id": "cf-guard-1",
+              "label": "NIGHTBORN",
+              "tone": "cyan",
+              "text": "The 90-year count covers orbital assessment only; it certifies neither total transit time nor the ship's hidden motive."
+            },
+            {
+              "id": "cf-guard-2",
+              "label": "EPILOGUE",
+              "tone": "gold",
+              "italic": true,
+              "text": "After Andrys's confrontation at the Forest library, the young stranger's remark invites doubt over Gerald's apparent death without proving it."
+            }
+          ]
+        }
+      ]
+    },
+    "strip": {
+      "mode": "cascade",
+      "title": "III · FIVE ERNA TURNING POINTS FROM ORBITAL OVERRUN TO RESHAPED FAE",
+      "subtitle": "SEPARATING UNEXPLAINED DELAY, FOUNDING SACRIFICE, DARK DOMINION & MORAL INVERSION",
+      "milestones": [
+        {
+          "id": "ms-orbit",
+          "icon": "dim3",
+          "tone": "cyan",
+          "metric": "YEAR 1",
+          "title": "Orbital Overrun",
+          "subtitle": "90 vs. 5 Assessment Yrs",
+          "transition": "Landing",
+          "transitionTone": "emerald",
+          "relatedIds": ["orbital-delay"],
+          "lines": [
+            "85-yr assessment excess;",
+            "quakes & moons tractable,",
+            "true cause stays open."
+          ],
+          "note": "Nightborn: Coldfire Rising opening briefing."
+        },
+        {
+          "id": "ms-casca",
+          "icon": "dim4",
+          "tone": "emerald",
+          "metric": "0–305 AS",
+          "title": "First Sacrifice",
+          "subtitle": "Casca & Church Founding",
+          "transition": "Fall",
+          "transitionTone": "coral",
+          "relatedIds": ["casca-first", "church-305"],
+          "lines": [
+            "Casca sets the AS calendar;",
+            "Tarrant channels faith",
+            "to steady human minds."
+          ],
+          "note": "Founding of the Church in 305 AS."
+        },
+        {
+          "id": "ms-hunter",
+          "icon": "dim2",
+          "tone": "coral",
+          "metric": "613 AS+",
+          "title": "Dark Dominion",
+          "subtitle": "Merentha & Jahanna",
+          "transition": "Quest",
+          "transitionTone": "gold",
+          "relatedIds": ["merentha-pact", "faith-jahanna", "canopy-crossing"],
+          "lines": [
+            "Hunter sustains life on",
+            "fear; Canopy crossing",
+            "tests alliance with Damien."
+          ],
+          "note": "Dominion and Black Sun Rising."
+        },
+        {
+          "id": "ms-east",
+          "icon": "dim3",
+          "tone": "gold",
+          "metric": "EASTERN SEA",
+          "title": "Tidal & 31d Pact",
+          "subtitle": "Jenseny & Unnamed",
+          "transition": "Shaitan",
+          "transitionTone": "coral",
+          "relatedIds": ["jenseny-prince", "hell-reprieve"],
+          "lines": [
+            "Jenseny binds the Prince;",
+            "averting a purge costs",
+            "Tarrant his Hell pact."
+          ],
+          "note": "When True Night Falls and Crown of Shadows."
+        },
+        {
+          "id": "ms-shaitan",
+          "icon": "dim10",
+          "tone": "violet",
+          "metric": "CLIMAX",
+          "title": "Cost Inverted",
+          "subtitle": "Calesta & Reshaped Fae",
+          "relatedIds": ["mount-shaitan", "jaxom-reshaping"],
+          "lines": [
+            "Self-sacrifice breaks",
+            "Calesta; Patriarch locks",
+            "moral risk into Working."
+          ],
+          "note": "Crown of Shadows closing transformation."
+        }
+      ]
+    }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "Full Exchange Space" },
+      { "id": "frontiers", "label": "Exchange Law" },
+      { "id": "vectors", "label": "Tarrant & Sacrifice Arcs" },
+      { "id": "hidden-strings", "label": "Overrun & Reprieve" },
+      { "id": "raw", "label": "Pure Coordinates" }
+    ],
+    "scrubber": {
+      "kind": "epoch",
+      "label": "Erna Turning Point",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 10 Erna Thresholds",
+      "stops": [
+        { "value": 0, "id": "orbital-delay", "label": "Seedship Overrun (90 vs. 5 Yrs)", "detail": "Nightborn · 85-year assessment excess with unresolved cause" },
+        { "value": 1, "id": "casca-first", "label": "Casca's First Sacrifice (0 AS)", "detail": "Nightborn · Origin of AS calendar & sacrificial potency" },
+        { "value": 2, "id": "church-305", "label": "Church Founded (305 AS)", "detail": "Black Sun Rising · Prophet Tarrant organizes collective faith" },
+        { "value": 3, "id": "merentha-pact", "label": "Tarrant's Family Sacrifice", "detail": "Black Sun Rising · Predatory Merentha pact for dark-fae survival" },
+        { "value": 4, "id": "faith-jahanna", "label": "Jahanna & Faith's Immunity", "detail": "Dominion (613 AS) · Tarrant masters Forest; Faith immune to fae" },
+        { "value": 5, "id": "canopy-crossing", "label": "Crossing the Canopy", "detail": "Black Sun Rising · Damien feeds Tarrant on fear across Rakh barrier" },
+        { "value": 6, "id": "jenseny-prince", "label": "Jenseny Binds the Prince", "detail": "When True Night Falls · Tidal-fae sacrifice at Crystal Palace" },
+        { "value": 7, "id": "hell-reprieve", "label": "31-Day Reprieve from Hell", "detail": "Crown of Shadows · Damien buys 31 days from the Unnamed" },
+        { "value": 8, "id": "mount-shaitan", "label": "Mount Shaitan · Calesta Falls", "detail": "Crown of Shadows · Self-sacrifice destroys the Iezu of sadism" },
+        { "value": 9, "id": "jaxom-reshaping", "label": "Patriarch's Reshaping of Fae", "detail": "Crown of Shadows · Permanent personal risk bound into Working" }
+      ]
+    },
+    "lenses": [
+      { "id": "bl", "label": "Orbital & Shielded Regime", "group": "Fae Regimes" },
+      { "id": "tl", "label": "Civic & Altruistic Sacrifice", "group": "Fae Regimes" },
+      { "id": "tr", "label": "Dark Fae & Predatory Dominion", "group": "Fae Regimes" },
+      { "id": "br", "label": "Orthodox & Tidal Working", "group": "Fae Regimes" }
+    ],
+    "clickAction": "scrub",
+    "presets": [
+      {
+        "id": "nightborn-overrun",
+        "label": "Nightborn · 85-Year Assessment Overrun",
+        "note": "Locks crosshairs on Leo's Year 1 briefing (90 vs. 5 years), showing why quakes and moons do not explain the orbital delay.",
+        "step": 0,
+        "focusId": "orbital-delay"
+      },
+      {
+        "id": "merentha-dark-dominion",
+        "label": "Dark Fae & Predatory Dominion",
+        "note": "Isolates the upper-right quadrant from Tarrant's Merentha family murder through Jahanna to the confrontation on Mount Shaitan.",
+        "lens": "tr",
+        "focusId": "merentha-pact"
+      },
+      {
+        "id": "casca-and-civic-sacrifice",
+        "label": "Casca's First Sacrifice (0 AS)",
+        "note": "Focuses the altruistic sacrifice regime anchoring the AS calendar separately from Tarrant's predatory blood pact.",
+        "lens": "tl",
+        "focusId": "casca-first"
+      },
+      {
+        "id": "mount-shaitan-inversion",
+        "label": "Mount Shaitan · Inversion of Cost",
+        "note": "Traces Tarrant's trajectory from predatory damnation through the 31-day reprieve to willing self-sacrifice against Calesta.",
+        "mode": "vectors",
+        "focusId": "mount-shaitan"
+      },
+      {
+        "id": "exchange-law-frontier",
+        "label": "Exchange Law & Reshaped Fae",
+        "note": "Highlights the diagonal sacrificial exchange frontier crowned by the Patriarch's final sacrifice locking risk into Working.",
+        "mode": "frontiers",
+        "focusId": "jaxom-reshaping"
+      }
+    ]
+  }
+}

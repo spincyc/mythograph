@@ -1912,14 +1912,25 @@ const AtlasGenealogy = ((base) => {
         }
       }
     }
+    const resolveUnionAt = (u, pNodes) => {
+      if (Array.isArray(u.at) && u.at.length >= 2) return u.at;
+      if (!pNodes.length) return [700, 470];
+      let sx = 0,
+        sy = 0;
+      for (const pn of pNodes) {
+        sx += pn._rect ? pn._rect.cx : pn.at[0];
+        sy += pn._rect ? pn._rect.cy : pn.at[1];
+      }
+      return [round(sx / pNodes.length), round(sy / pNodes.length)];
+    };
     // Check if any card's slight widening causes a union segment piercing; if so, revert that card to calibrated origW
     const rawUnions = geo.unions || [];
     const nodeByIdPre = new Map(nodes.map((n) => [n.id, n]));
     for (const u of rawUnions) {
-      const rel = new Set([...u.partners, ...(u.children || [])]);
-      const pNodes = u.partners.map((id) => nodeByIdPre.get(id)).filter(Boolean);
+      const rel = new Set([...(u.partners || []), ...(u.children || [])]);
+      const pNodes = (u.partners || []).map((id) => nodeByIdPre.get(id)).filter(Boolean);
       const cNodes = (u.children || []).map((id) => nodeByIdPre.get(id)).filter(Boolean);
-      const [ux, uy] = u.at;
+      const [ux, uy] = resolveUnionAt(u, pNodes);
       const segs = [];
       for (const pn of pNodes) segs.push([anchorOnRect(pn._rect, ux, uy), [ux, uy]]);
       if (cNodes.length) {
@@ -1966,9 +1977,10 @@ const AtlasGenealogy = ((base) => {
     const capsules = buildCapsules(nodes);
 
     const unions = (geo.unions || []).map((u, idx) => {
-      const partnerNodes = u.partners.map((pid) => nodeById.get(pid)).filter(Boolean);
+      const partnerNodes = (u.partners || []).map((pid) => nodeById.get(pid)).filter(Boolean);
       const childNodes = (u.children || []).map((cid) => nodeById.get(cid)).filter(Boolean);
-      const [ux, uy] = u.at;
+      const uAt = resolveUnionAt(u, partnerNodes);
+      const [ux, uy] = uAt;
       const partnerSegs = partnerNodes.map((pn) => {
         const p0 = anchorOnRect(pn._rect, ux, uy);
         return { node: pn, pts: [p0, [ux, uy]], d: `M${p0[0]} ${p0[1]}L${round(ux)} ${round(uy)}` };
@@ -2000,7 +2012,7 @@ const AtlasGenealogy = ((base) => {
           });
         }
       }
-      return { ...u, _idx: idx, partnerNodes, childNodes, partnerSegs, childDropD, childSegs };
+      return { ...u, at: uAt, _idx: idx, partnerNodes, childNodes, partnerSegs, childDropD, childSegs };
     });
 
     const edges = (geo.edges || [])
@@ -2643,8 +2655,19 @@ const AtlasGenealogy = ((base) => {
       const inC = (u.children || []).filter((id) => inBandIds.has(id));
       if (!inP.length) continue;
       if (inP.length < 2 && !inC.length) continue; // purely external partner link handled by portal
+      const rawAt =
+        Array.isArray(u.at) && u.at.length >= 2
+          ? u.at
+          : (() => {
+              const pts = (u.partners || []).map((id) => rawNodeById.get(id)?.at).filter(Boolean);
+              if (!pts.length) return [700, 470];
+              return [
+                round(pts.reduce((s, p) => s + p[0], 0) / pts.length),
+                round(pts.reduce((s, p) => s + p[1], 0) / pts.length),
+              ];
+            })();
       const built = buildDynamicUnion(
-        { ...u, partners: inP, children: inC, _projAt: projectPt(u.at[0], u.at[1]) },
+        { ...u, at: rawAt, partners: inP, children: inC, _projAt: projectPt(rawAt[0], rawAt[1]) },
         ui,
         nodeById,
         nodes,

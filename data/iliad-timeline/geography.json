@@ -1,0 +1,1263 @@
+{
+  "chart": "timeline",
+  "archetype": "chronicle",
+  "cartouche": [
+    290,
+    36
+  ],
+  "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134",
+    "https://dcc.dickinson.edu/homer-iliad/homer-iliad-xxiv-746-775",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=1",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=2",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=3",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=4",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=5",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=6",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=7",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=8",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=9",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=10",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=11",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=12",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=13",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=14",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=15",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=16",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=17",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=18",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=19",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=20",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=21",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=22",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=23",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=24"
+  ],
+  "note": "Chronological chronicle of the 51-day Wrath of Achilles (Books I–XXIV), separating embedded ancestral memories (left scale break) and the Book XII.1–35 narratorial forecast of the post-war flood erasing the Achaean Wall (right scale break). Switch to Reading Order to snap Book XII's prolepsis back directly ahead of Hector's breach.",
+  "chronology": {
+    "basis": "Follows Homer's explicit day markers across Books I–XXIV (Perseus Greek/Murray text and Butler PG 2199): nine days of plague (I.53), Day 10 quarrel, twelve days of the gods among the Ethiopians to Day 21 (I.425, 493), four principal battle days plus burial truce and funeral games (Days 22–29), the twelve-day abuse of Hector's corpse (XXIV.31), and eleven days of lamentation, pyre, and mound-building (XXIV.664–804).",
+    "uncertainty": "Homeric inclusive counting of the twelve-day interval in Book XXIV.31 and XXIV.413 varies by one to two days across commentators depending on whether it runs from Hector's death (Day 27) or after Patroclus's games (Day 29). Priam's proposed resumption of battle on the twelfth day (XXIV.667) is conditional and remains outside the poem's enacted ending at Hector's mound.",
+    "travel": "Use Reading Order projection to compare Homer's recitation sequence against story time: Glaucus's Lycian pedigree (Book VI), the future erasure of the Achaean Wall (Book XII.1–35), Aeneas's Dardanian pedigree (Book XX), and Patroclus's childhood recollection (Book XXIII) all interrupt the linear 51-day arc.",
+    "refs": [
+      0,
+      1,
+      2,
+      3,
+      14,
+      26
+    ]
+  },
+  "scale": {
+    "unit": "day",
+    "xLeft": 160,
+    "xRight": 1368,
+    "breakGap": 18,
+    "segments": [
+      {
+        "id": "ancestral",
+        "t0": -100,
+        "t1": 0,
+        "weight": 1.25,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "plague-quarrel",
+        "t0": 0,
+        "t1": 21.5,
+        "weight": 1.85,
+        "mode": "linear"
+      },
+      {
+        "id": "four-battles",
+        "t0": 21.5,
+        "t1": 29.5,
+        "weight": 5.3,
+        "mode": "linear"
+      },
+      {
+        "id": "ransom-burial",
+        "t0": 29.5,
+        "t1": 52.5,
+        "weight": 2.0,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "postwar-forecast",
+        "t0": 100,
+        "t1": 150,
+        "weight": 1.15,
+        "mode": "linear"
+      }
+    ]
+  },
+  "axis": {
+    "label": "Story Chronology (Past Recalls · 51-Day Wrath · Post-War Forecast)",
+    "ticks": [
+      {
+        "t": -50,
+        "segment": "ancestral",
+        "label": "Past Recalls",
+        "major": true
+      },
+      {
+        "t": 1,
+        "segment": "plague-quarrel",
+        "label": "Day 1",
+        "major": true
+      },
+      {
+        "t": 10,
+        "segment": "plague-quarrel",
+        "label": "Day 10",
+        "major": true
+      },
+      {
+        "t": 21,
+        "segment": "plague-quarrel",
+        "label": "Day 21",
+        "major": true
+      },
+      {
+        "t": 22.3,
+        "segment": "four-battles",
+        "label": "Day 22",
+        "major": true
+      },
+      {
+        "t": 24,
+        "segment": "four-battles",
+        "label": "Day 24",
+        "major": true
+      },
+      {
+        "t": 25.4,
+        "segment": "four-battles",
+        "label": "Day 25",
+        "major": true
+      },
+      {
+        "t": 26.5,
+        "segment": "four-battles",
+        "label": "Day 26",
+        "major": true
+      },
+      {
+        "t": 27.6,
+        "segment": "four-battles",
+        "label": "Day 27",
+        "major": true
+      },
+      {
+        "t": 28.9,
+        "segment": "four-battles",
+        "label": "Days 28–29",
+        "major": true
+      },
+      {
+        "t": 35,
+        "segment": "ransom-burial",
+        "label": "Days 30–39",
+        "major": true
+      },
+      {
+        "t": 41,
+        "segment": "ransom-burial",
+        "label": "Day 41",
+        "major": true
+      },
+      {
+        "t": 51,
+        "segment": "ransom-burial",
+        "label": "Day 51",
+        "major": true
+      },
+      {
+        "t": 125,
+        "segment": "postwar-forecast",
+        "label": "Post-War",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "ancestral",
+      "label": "Recalled Past",
+      "dates": "Pedigrees & Raids",
+      "t0": -100,
+      "t1": 0,
+      "segment": "ancestral",
+      "kind": "prologue"
+    },
+    {
+      "id": "plague-quarrel",
+      "label": "Plague & Quarrel",
+      "dates": "Days 1–21 · Bk I",
+      "t0": 0,
+      "t1": 21.5,
+      "segment": "plague-quarrel",
+      "kind": "era"
+    },
+    {
+      "id": "four-battles",
+      "label": "Four Days of Battle, Wall & Games",
+      "dates": "Days 22–29 · Books II–XXIII",
+      "t0": 21.5,
+      "t1": 29.5,
+      "segment": "four-battles",
+      "kind": "era"
+    },
+    {
+      "id": "ransom-burial",
+      "label": "Ransom & Funeral",
+      "dates": "Days 30–51 · Bk XXIV",
+      "t0": 29.5,
+      "t1": 52.5,
+      "segment": "ransom-burial",
+      "kind": "epoch"
+    },
+    {
+      "id": "postwar-forecast",
+      "label": "Wall Erasure",
+      "dates": "Post-War · Bk XII",
+      "t0": 100,
+      "t1": 150,
+      "segment": "postwar-forecast",
+      "kind": "apocalypse"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "il-olympus",
+      "label": "Olympus & Gods",
+      "sublabel": "Zeus, Apollo, Hera, Poseidon, Thetis",
+      "kind": "realm",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "il-achaeans",
+      "label": "Achaean Camp",
+      "sublabel": "Achilles, Agamemnon, Patroclus",
+      "kind": "faction",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "il-plain",
+      "label": "Trojan Plain & Wall",
+      "sublabel": "Four Battle Days & Scamander",
+      "kind": "world",
+      "tint": "#b57d18"
+    },
+    {
+      "id": "il-troy",
+      "label": "Troy & Allies",
+      "sublabel": "Priam, Hector, Lycians, Pedigrees",
+      "kind": "faction",
+      "tint": "#2b7a57"
+    }
+  ],
+  "spans": [
+    {
+      "id": "sp-plague",
+      "label": "Nine days of plague",
+      "track": "il-olympus",
+      "t0": 1,
+      "t1": 9.6,
+      "segment": "plague-quarrel",
+      "kind": "war",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "actors": ["apollo", "achilles"],
+      "readingRange": [1, 3],
+      "note": "Apollo rains arrows upon mules, hounds, and Achaeans for nine days before Achilles calls the tenth-day assembly (Book I.53)."
+    },
+    {
+      "id": "sp-ethiopia",
+      "label": "Twelve days: gods in Ethiopia",
+      "track": "il-olympus",
+      "t0": 10.6,
+      "t1": 20.8,
+      "segment": "plague-quarrel",
+      "kind": "voyage",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "actors": ["zeus", "thetis"],
+      "readingRange": [5, 7],
+      "note": "Zeus and the Olympians feast among the blameless Ethiopians by Oceanus until the twelfth dawn (Book I.423–425, 493)."
+    },
+    {
+      "id": "sp-wrath",
+      "label": "Achilles' withdrawal from battle",
+      "track": "il-achaeans",
+      "t0": 10,
+      "t1": 27.0,
+      "segment": "four-battles",
+      "kind": "exile",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall",
+        "Books XIII–XVIII · Patroclus's Aristeia & Achilles' Return",
+        "Books XIX–XXIV · Hector's Death & Priam's Ransom"
+      ],
+      "actors": ["achilles"],
+      "readingRange": [3, 24],
+      "note": "From the seizure of Briseis on Day 10 until the Book XIX assembly on Day 27, Achilles refuses all Achaean combat."
+    },
+    {
+      "id": "sp-twelve-days-hector",
+      "label": "Twelve days: Hector's body preserved",
+      "track": "il-achaeans",
+      "t0": 29.8,
+      "t1": 40.2,
+      "segment": "ransom-burial",
+      "kind": "war",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIX–XXIV · Hector's Death & Priam's Ransom"
+      ],
+      "actors": ["achilles", "hector", "apollo"],
+      "readingRange": [29, 31],
+      "note": "Achilles drags Hector's body around Patroclus's barrow each dawn while Apollo shields the flesh with the golden aegis (Book XXIV.14–31)."
+    },
+    {
+      "id": "sp-nine-mourning",
+      "label": "Nine days wood-gathering & laments",
+      "track": "il-troy",
+      "t0": 41.6,
+      "t1": 49.8,
+      "segment": "ransom-burial",
+      "kind": "era",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIX–XXIV · Hector's Death & Priam's Ransom"
+      ],
+      "actors": ["priam", "hector"],
+      "readingRange": [31, 33],
+      "note": "Under Achilles' eleven-day truce, the Trojans haul timber from Mount Ida for nine days before cremating Hector on the tenth and raising his mound on the eleventh (Book XXIV.664–804)."
+    }
+  ],
+  "events": [
+    {
+      "id": "il-glaucus-pedigree",
+      "name": "Glaucus Recites Bellerophon's Lineage",
+      "shortName": "Glaucus's Lineage",
+      "t": -84,
+      "segment": "ancestral",
+      "date": "Past · Ephyra & Lycia",
+      "era": "ancestral",
+      "track": "il-troy",
+      "kind": "revelation",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book VI.152–211",
+      "refs": [0, 8],
+      "readingOrder": 11,
+      "axisLabel": "Ancestral (Bk VI)",
+      "narrativeRole": "flashback",
+      "actors": ["diomedes"],
+      "note": "Facing Diomedes on the plain, Glaucus son of Hippolochus traces his house from Sisyphus, Glaucus of Ephyra, and Bellerophon in Lycia, uncovering inherited guest-friendship through Oeneus."
+    },
+    {
+      "id": "il-aeneas-pedigree",
+      "name": "Aeneas Recites the Line of Tros",
+      "shortName": "Line of Tros",
+      "t": -54,
+      "segment": "ancestral",
+      "date": "Past · Dardania & Troy",
+      "era": "ancestral",
+      "track": "il-troy",
+      "kind": "revelation",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIX–XXIV · Hector's Death & Priam's Ransom"
+      ],
+      "locator": "Book XX.213–241",
+      "refs": [0, 22],
+      "readingOrder": 25,
+      "axisLabel": "Dardanus (Bk XX)",
+      "narrativeRole": "flashback",
+      "actors": ["achilles"],
+      "note": "Before dueling Achilles, Aeneas recites the two royal branches descending from Zeus, Dardanus, Erichthonius, and Tros through Ilus to Priam and through Assaracus to Anchises."
+    },
+    {
+      "id": "il-patroclus-childhood",
+      "name": "Patroclus's Flight from Opoeis",
+      "shortName": "Patroclus at Opoeis",
+      "t": -26,
+      "segment": "ancestral",
+      "date": "Past · Childhood",
+      "era": "ancestral",
+      "track": "il-achaeans",
+      "kind": "milestone",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIX–XXIV · Hector's Death & Priam's Ransom"
+      ],
+      "locator": "Book XXIII.82–90",
+      "refs": [0, 25],
+      "readingOrder": 29,
+      "axisLabel": "Opoeis (Bk XXIII)",
+      "narrativeRole": "flashback",
+      "actors": ["patroclus", "achilles"],
+      "note": "Patroclus's shade recalls how Menoetius brought him as a boy from Opoeis to Peleus's house after an unwitting killing over dice, binding him to Achilles."
+    },
+    {
+      "id": "il-sacks-thebe-lyrnessus",
+      "name": "Sacks of Thebe & Lyrnessus",
+      "shortName": "Thebe & Lyrnessus",
+      "t": -8,
+      "segment": "ancestral",
+      "date": "Year 9–10 · Pre-Poem",
+      "era": "ancestral",
+      "track": "il-plain",
+      "kind": "battle",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Books I.366–369, II.690–693",
+      "refs": [0, 3, 4],
+      "readingOrder": 4,
+      "axisLabel": "Pre-Poem Raids",
+      "narrativeRole": "prologue",
+      "actors": ["achilles", "agamemnon"],
+      "note": "Prior to Day 1, Achilles sacks Hypoplacian Thebe (capturing Chryseis for Agamemnon) and Lyrnessus (winning Briseis as his own geras)."
+    },
+    {
+      "id": "il-chryses-refused",
+      "name": "Day 1 · Chryses Refused at the Ships",
+      "shortName": "Chryses Refused",
+      "t": 1,
+      "segment": "plague-quarrel",
+      "date": "Day 1",
+      "era": "plague-quarrel",
+      "track": "il-achaeans",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book I.12–32",
+      "refs": [0, 3],
+      "readingOrder": 1,
+      "axisLabel": "Day 1 (Bk I)",
+      "narrativeRole": "main",
+      "actors": ["agamemnon"],
+      "note": "Chryses approaches the Achaean fleet with boundless ransom for Chryseis; Agamemnon harshly dismisses him, opening the structural parallel with Priam's Book XXIV petition."
+    },
+    {
+      "id": "il-apollo-plague",
+      "name": "Days 1–9 · Apollo's Nine-Day Plague",
+      "shortName": "Nine-Day Plague",
+      "t": 5.5,
+      "segment": "plague-quarrel",
+      "date": "Days 1–9",
+      "era": "plague-quarrel",
+      "track": "il-olympus",
+      "kind": "apocalypse",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book I.43–53",
+      "refs": [0, 3],
+      "readingOrder": 2,
+      "axisLabel": "Days 1–9 (Bk I)",
+      "narrativeRole": "main",
+      "actors": ["apollo"],
+      "note": "Answering Chryses' prayer along the surf, Apollo descends like night from Olympus and fires plague-arrows into the camp for nine days."
+    },
+    {
+      "id": "il-quarrel-briseis",
+      "name": "Day 10 · Quarrel & Seizure of Briseis",
+      "shortName": "Quarrel & Briseis",
+      "t": 10,
+      "segment": "plague-quarrel",
+      "date": "Day 10",
+      "era": "plague-quarrel",
+      "track": "il-achaeans",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book I.54–348",
+      "refs": [0, 3],
+      "readingOrder": 3,
+      "axisLabel": "Day 10 (Bk I)",
+      "narrativeRole": "main",
+      "actors": ["achilles", "agamemnon", "patroclus"],
+      "note": "Calchas names Agamemnon's insult as the cause of plague; Agamemnon strips Briseis from Achilles via heralds, igniting Achilles' wrath and withdrawal."
+    },
+    {
+      "id": "il-chryseis-restored",
+      "name": "Days 10–11 · Odysseus Restores Chryseis",
+      "shortName": "Chryseis Restored",
+      "t": 12.6,
+      "segment": "plague-quarrel",
+      "date": "Days 10–11",
+      "era": "plague-quarrel",
+      "track": "il-plain",
+      "kind": "milestone",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book I.430–487",
+      "refs": [0, 3],
+      "readingOrder": 5,
+      "axisLabel": "Days 10–11 (Bk I)",
+      "narrativeRole": "main",
+      "actors": ["odysseus"],
+      "note": "Odysseus sails to Chryse with Chryseis and a sacred hecatomb, returning her unransomed to her father's arms and halting the plague."
+    },
+    {
+      "id": "il-thetis-petitions-zeus",
+      "name": "Day 21 · Thetis Wins Zeus's Nod",
+      "shortName": "Thetis Petitions Zeus",
+      "t": 21,
+      "segment": "plague-quarrel",
+      "date": "Day 21",
+      "era": "plague-quarrel",
+      "track": "il-olympus",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book I.493–530",
+      "refs": [0, 3],
+      "readingOrder": 6,
+      "axisLabel": "Day 21 (Bk I)",
+      "narrativeRole": "main",
+      "actors": ["thetis", "zeus"],
+      "note": "On the twelfth dawn after the quarrel, Zeus returns from Ethiopia; Thetis clasps his knees on Olympus and receives the irrevocable nod honoring Achilles."
+    },
+    {
+      "id": "il-dream-muster",
+      "name": "Day 22 · Deceptive Dream & Muster",
+      "shortName": "Dream & Muster",
+      "t": 21.95,
+      "segment": "four-battles",
+      "date": "Day 22 · Dawn",
+      "era": "four-battles",
+      "track": "il-olympus",
+      "kind": "milestone",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book II.1–877",
+      "refs": [0, 4],
+      "readingOrder": 7,
+      "axisLabel": "Day 22 (Bk II)",
+      "narrativeRole": "main",
+      "actors": ["zeus", "agamemnon", "odysseus"],
+      "note": "Zeus sends a false dream to Agamemnon; after Odysseus halts a rush to the ships, both armies muster in the Catalogue of Ships and at Batieia."
+    },
+    {
+      "id": "il-paris-menelaus-duel",
+      "name": "Day 22 · Helen on the Wall & Duel",
+      "shortName": "Paris–Menelaus Duel",
+      "t": 22.25,
+      "segment": "four-battles",
+      "date": "Day 22 · Morning",
+      "era": "four-battles",
+      "track": "il-troy",
+      "kind": "battle",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book III.121–382",
+      "refs": [0, 5],
+      "readingOrder": 8,
+      "axisLabel": "Day 22 (Bk III)",
+      "narrativeRole": "main",
+      "actors": ["priam", "hector"],
+      "note": "Helen names the Achaean kings for Priam atop the Scaean Gate before Aphrodite snatches Paris from Menelaus's grip into his chamber."
+    },
+    {
+      "id": "il-truce-broken-diomedes",
+      "name": "Day 22 · Truce Broken & Diomedes' Aristeia",
+      "shortName": "Truce Broken · Diomedes",
+      "t": 22.55,
+      "segment": "four-battles",
+      "date": "Day 22 · Midday",
+      "era": "four-battles",
+      "track": "il-plain",
+      "kind": "battle",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Books IV.85–V.863",
+      "refs": [0, 6, 7],
+      "readingOrder": 9,
+      "axisLabel": "Day 22 (Bks IV–V)",
+      "narrativeRole": "main",
+      "actors": ["diomedes"],
+      "note": "Pandarus breaks the truce by wounding Menelaus; Athena empowers Diomedes to sweep the plain and wound both Aphrodite and Ares."
+    },
+    {
+      "id": "il-glaucus-exchange",
+      "name": "Day 22 · Glaucus & Diomedes Exchange Armor",
+      "shortName": "Armor Exchange",
+      "t": 22.8,
+      "segment": "four-battles",
+      "date": "Day 22 · Afternoon",
+      "era": "four-battles",
+      "track": "il-plain",
+      "kind": "convergence",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book VI.119–236",
+      "refs": [0, 8],
+      "readingOrder": 10,
+      "axisLabel": "Day 22 (Bk VI)",
+      "narrativeRole": "main",
+      "actors": ["diomedes"],
+      "note": "Recognizing ancestral guest-friendship between Oeneus and Bellerophon, Diomedes and Glaucus clasp hands and trade bronze armor for gold."
+    },
+    {
+      "id": "il-hector-andromache",
+      "name": "Day 22 · Hector & Andromache at Scaean Gate",
+      "shortName": "Scaean Gate Farewell",
+      "t": 23.05,
+      "segment": "four-battles",
+      "date": "Day 22 · Dusk",
+      "era": "four-battles",
+      "track": "il-troy",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book VI.390–502",
+      "refs": [0, 8],
+      "readingOrder": 12,
+      "axisLabel": "Day 22 (Bk VI)",
+      "narrativeRole": "main",
+      "actors": ["hector"],
+      "note": "Hector meets Andromache and their infant son Scamandrius (called Astyanax by the Trojans) at the Scaean Gate before dueling Telamonian Ajax until nightfall."
+    },
+    {
+      "id": "il-wall-built",
+      "name": "Days 23–24 · Truce & Achaean Wall Built",
+      "shortName": "Achaean Wall Built",
+      "t": 24.0,
+      "segment": "four-battles",
+      "date": "Days 23–24",
+      "era": "four-battles",
+      "track": "il-plain",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book VII.381–482",
+      "refs": [0, 9],
+      "readingOrder": 13,
+      "axisLabel": "Days 23–24 (Bk VII)",
+      "narrativeRole": "main",
+      "actors": ["agamemnon", "poseidon"],
+      "note": "After a day's burial truce (Day 23), the Achaeans raise a fortified wall and palisaded trench around their ships on Day 24 without sacrificing to the gods, angering Poseidon."
+    },
+    {
+      "id": "il-trojan-bivouac",
+      "name": "Day 25 · Battle II & Trojan Watchfires",
+      "shortName": "Battle II · Watchfires",
+      "t": 25.0,
+      "segment": "four-battles",
+      "date": "Day 25",
+      "era": "four-battles",
+      "track": "il-troy",
+      "kind": "battle",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book VIII.1–565",
+      "refs": [0, 10],
+      "readingOrder": 14,
+      "axisLabel": "Day 25 (Bk VIII)",
+      "narrativeRole": "main",
+      "actors": ["zeus", "hector"],
+      "note": "Zeus weighs the golden scales on Mount Ida and drives the Achaeans behind their wall; victorious Trojans bivouac across the plain beside a thousand fires."
+    },
+    {
+      "id": "il-embassy-fails",
+      "name": "Night 25 · Embassy Fails at Achilles' Tent",
+      "shortName": "Embassy Fails",
+      "t": 25.38,
+      "segment": "four-battles",
+      "date": "Night 25",
+      "era": "four-battles",
+      "track": "il-achaeans",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book IX.182–655",
+      "refs": [0, 11],
+      "readingOrder": 15,
+      "axisLabel": "Night 25 (Bk IX)",
+      "narrativeRole": "main",
+      "actors": ["achilles", "odysseus", "agamemnon"],
+      "note": "Odysseus, Phoenix, and Telamonian Ajax carry Agamemnon's lavish offer of gifts and Briseis; Achilles rejects every offer and refuses to return to battle."
+    },
+    {
+      "id": "il-doloneia-raid",
+      "name": "Night 25 · Night Raid on Rhesus",
+      "shortName": "Raid on Rhesus",
+      "t": 25.75,
+      "segment": "four-battles",
+      "date": "Night 25 · Late",
+      "era": "four-battles",
+      "track": "il-plain",
+      "kind": "battle",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book X.299–579",
+      "refs": [0, 12],
+      "readingOrder": 16,
+      "axisLabel": "Night 25 (Bk X)",
+      "narrativeRole": "main",
+      "actors": ["odysseus", "diomedes"],
+      "note": "Odysseus and Diomedes interrogate and slay the Trojan spy Dolon, then raid the sleeping Thracian camp to kill King Rhesus and seize his white horses."
+    },
+    {
+      "id": "il-wall-breached",
+      "name": "Day 26 · Hector Breaches the Wall",
+      "shortName": "Wall Breached",
+      "t": 26.12,
+      "segment": "four-battles",
+      "date": "Day 26 · Noon",
+      "era": "four-battles",
+      "track": "il-plain",
+      "kind": "battle",
+      "major": true,
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book XII.436–471",
+      "refs": [0, 13, 14],
+      "readingOrder": 18,
+      "axisLabel": "Day 26 (Bk XII)",
+      "narrativeRole": "main",
+      "actors": ["hector", "patroclus"],
+      "note": "After Achaean kings are wounded and Patroclus consults Nestor (Book XI), Sarpedon tears down a battlement and Hector smashes the Wall gate with a boulder."
+    },
+    {
+      "id": "il-poseidon-hera-deceive",
+      "name": "Day 26 · Poseidon Rallies & Hera Deceives Zeus",
+      "shortName": "Poseidon & Hera Act",
+      "t": 26.35,
+      "segment": "four-battles",
+      "date": "Day 26 · Afternoon",
+      "era": "four-battles",
+      "track": "il-olympus",
+      "kind": "revelation",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIII–XVIII · Patroclus's Aristeia & Achilles' Return"
+      ],
+      "locator": "Books XIII.10–XIV.353",
+      "refs": [0, 15, 16],
+      "readingOrder": 19,
+      "axisLabel": "Day 26 (Bks XIII–XIV)",
+      "narrativeRole": "main",
+      "actors": ["poseidon", "zeus"],
+      "note": "Poseidon intervenes from Samothrace via Aegae while Hera recruits Sleep on Lemnos and lulls Zeus atop Gargarus Peak, briefly turning the tide."
+    },
+    {
+      "id": "il-protesilaus-ship",
+      "name": "Day 26 · Fire Reaches Protesilaus's Ship",
+      "shortName": "Protesilaus's Ship",
+      "t": 26.55,
+      "segment": "four-battles",
+      "date": "Day 26 · Late",
+      "era": "four-battles",
+      "track": "il-achaeans",
+      "kind": "battle",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIII–XVIII · Patroclus's Aristeia & Achilles' Return"
+      ],
+      "locator": "Book XV.696–746",
+      "refs": [0, 17],
+      "readingOrder": 20,
+      "axisLabel": "Day 26 (Bk XV)",
+      "narrativeRole": "main",
+      "actors": ["hector", "zeus"],
+      "note": "Awakened Zeus restores Apollo and Hector to the assault; Hector lays hold of Protesilaus's sternpost and calls for torches as Ajax leaps across the decks."
+    },
+    {
+      "id": "il-patroclus-fall",
+      "name": "Day 26 · Patroclus Slays Sarpedon & Falls",
+      "shortName": "Death of Patroclus",
+      "t": 26.76,
+      "segment": "four-battles",
+      "date": "Day 26 · Dusk",
+      "era": "four-battles",
+      "track": "il-plain",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIII–XVIII · Patroclus's Aristeia & Achilles' Return"
+      ],
+      "locator": "Books XVI.130–XVII.761",
+      "refs": [0, 18, 19],
+      "readingOrder": 21,
+      "axisLabel": "Day 26 (Bks XVI–XVII)",
+      "narrativeRole": "main",
+      "actors": ["patroclus", "hector", "apollo"],
+      "note": "Wearing Achilles' armor, Patroclus saves the ships and slays Sarpedon before Apollo strikes him down and Hector kills him and strips the armor (Books XVI–XVII)."
+    },
+    {
+      "id": "il-achilles-shield",
+      "name": "Night 26 · Thetis & Hephaestus's Shield",
+      "shortName": "Shield of Achilles",
+      "t": 26.98,
+      "segment": "four-battles",
+      "date": "Night 26",
+      "era": "four-battles",
+      "track": "il-olympus",
+      "kind": "discovery",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIII–XVIII · Patroclus's Aristeia & Achilles' Return"
+      ],
+      "locator": "Book XVIII.1–617",
+      "refs": [0, 20],
+      "readingOrder": 22,
+      "axisLabel": "Night 26 (Bk XVIII)",
+      "narrativeRole": "main",
+      "actors": ["achilles", "thetis"],
+      "note": "Achilles' unarmed shout at the trench recovers Patroclus's body; through the night Hephaestus forges Achilles' cosmic shield and new armor at Thetis's request."
+    },
+    {
+      "id": "il-reconciliation",
+      "name": "Day 27 · Reconciliation & Return of Briseis",
+      "shortName": "Reconciliation",
+      "t": 27.25,
+      "segment": "four-battles",
+      "date": "Day 27 · Dawn",
+      "era": "four-battles",
+      "track": "il-achaeans",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIX–XXIV · Hector's Death & Priam's Ransom"
+      ],
+      "locator": "Book XIX.40–281",
+      "refs": [0, 21],
+      "readingOrder": 23,
+      "axisLabel": "Day 27 (Bk XIX)",
+      "narrativeRole": "main",
+      "actors": ["achilles", "agamemnon", "odysseus"],
+      "note": "Achilles publicly renounces his anger against Agamemnon; Odysseus oversees the oath and formal delivery of Briseis and the promised gifts."
+    },
+    {
+      "id": "il-aeneas-rescue",
+      "name": "Day 27 · Theomachy & Poseidon Saves Aeneas",
+      "shortName": "Aeneas Rescued",
+      "t": 27.48,
+      "segment": "four-battles",
+      "date": "Day 27 · Morning",
+      "era": "four-battles",
+      "track": "il-olympus",
+      "kind": "battle",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIX–XXIV · Hector's Death & Priam's Ransom"
+      ],
+      "locator": "Book XX.1–340",
+      "refs": [0, 22],
+      "readingOrder": 24,
+      "axisLabel": "Day 27 (Bk XX)",
+      "narrativeRole": "main",
+      "actors": ["poseidon", "achilles"],
+      "note": "Zeus releases the gods into battle; Poseidon rescues Aeneas from Achilles in a cloud so the royal line of Dardanus and Tros will survive."
+    },
+    {
+      "id": "il-river-battle",
+      "name": "Day 27 · Achilles Battles River Scamander",
+      "shortName": "River Scamander",
+      "t": 27.7,
+      "segment": "four-battles",
+      "date": "Day 27 · Midday",
+      "era": "four-battles",
+      "track": "il-plain",
+      "kind": "battle",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIX–XXIV · Hector's Death & Priam's Ransom"
+      ],
+      "locator": "Book XXI.211–382",
+      "refs": [0, 23],
+      "readingOrder": 26,
+      "axisLabel": "Day 27 (Bk XXI)",
+      "narrativeRole": "main",
+      "actors": ["achilles"],
+      "note": "Choked with corpses at the ford, the river god Scamander (Xanthus) surges against Achilles until Hera sends Hephaestus's fire to boil the waters back."
+    },
+    {
+      "id": "il-hector-death",
+      "name": "Day 27 · Chase at Twin Springs & Hector's Death",
+      "shortName": "Death of Hector",
+      "t": 27.95,
+      "segment": "four-battles",
+      "date": "Day 27 · Afternoon",
+      "era": "four-battles",
+      "track": "il-troy",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIX–XXIV · Hector's Death & Priam's Ransom"
+      ],
+      "locator": "Book XXII.136–366",
+      "refs": [0, 24],
+      "readingOrder": 27,
+      "axisLabel": "Day 27 (Bk XXII)",
+      "narrativeRole": "main",
+      "actors": ["achilles", "hector"],
+      "note": "Achilles chases Hector three times past the Twin Springs; tricked by Athena in Deiphobus's form, Hector falls outside the Scaean Gate and is dragged to the ships."
+    },
+    {
+      "id": "il-funeral-games",
+      "name": "Days 28–29 · Patroclus's Pyre & Games",
+      "shortName": "Patroclus's Games",
+      "t": 28.9,
+      "segment": "four-battles",
+      "date": "Days 28–29",
+      "era": "four-battles",
+      "track": "il-achaeans",
+      "kind": "milestone",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIX–XXIV · Hector's Death & Priam's Ransom"
+      ],
+      "locator": "Book XXIII.109–897",
+      "refs": [0, 25],
+      "readingOrder": 28,
+      "axisLabel": "Days 28–29 (Bk XXIII)",
+      "narrativeRole": "main",
+      "actors": ["achilles", "patroclus", "odysseus", "diomedes"],
+      "note": "After Patroclus's apparition pleads for swift burial, Achilles burns his pyre on Day 28 and presides over chariot, boxing, wrestling, and spear games on Day 29."
+    },
+    {
+      "id": "il-hector-dragged",
+      "name": "Days 30–39 · Twelve Days of Outrage",
+      "shortName": "Hector Dragged",
+      "t": 34.5,
+      "segment": "ransom-burial",
+      "date": "Days 30–39",
+      "era": "ransom-burial",
+      "track": "il-achaeans",
+      "kind": "milestone",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIX–XXIV · Hector's Death & Priam's Ransom"
+      ],
+      "locator": "Book XXIV.1–31",
+      "refs": [0, 26],
+      "readingOrder": 30,
+      "axisLabel": "Days 30–39 (Bk XXIV)",
+      "narrativeRole": "main",
+      "actors": ["achilles", "hector", "apollo"],
+      "note": "Sleepless Achilles drags Hector three times around Patroclus's tomb until the twelfth dawn, when Apollo protests on Olympus and Zeus summons Thetis and Iris."
+    },
+    {
+      "id": "il-priam-ransom",
+      "name": "Night 40 · Priam Ransoms Hector",
+      "shortName": "Priam's Ransom",
+      "t": 40.8,
+      "segment": "ransom-burial",
+      "date": "Night 40 / Dawn 41",
+      "era": "ransom-burial",
+      "track": "il-achaeans",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIX–XXIV · Hector's Death & Priam's Ransom"
+      ],
+      "locator": "Book XXIV.468–676",
+      "refs": [0, 2, 26],
+      "readingOrder": 31,
+      "axisLabel": "Day 40–41 (Bk XXIV)",
+      "narrativeRole": "main",
+      "actors": ["priam", "achilles", "thetis"],
+      "note": "Guided across the plain by Hermes, Priam kisses Achilles' hands, evokes aged Peleus, weeps with him, recovers Hector's washed body, and secures an eleven-day burial truce."
+    },
+    {
+      "id": "il-laments-hector",
+      "name": "Days 41–49 · Laments of Andromache, Hecuba & Helen",
+      "shortName": "Women's Laments",
+      "t": 46.2,
+      "segment": "ransom-burial",
+      "date": "Days 41–49",
+      "era": "ransom-burial",
+      "track": "il-troy",
+      "kind": "milestone",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIX–XXIV · Hector's Death & Priam's Ransom"
+      ],
+      "locator": "Book XXIV.718–776",
+      "refs": [0, 2, 26],
+      "readingOrder": 32,
+      "axisLabel": "Days 41–49 (Bk XXIV)",
+      "narrativeRole": "main",
+      "actors": ["priam", "hector"],
+      "note": "Inside Priam's palace, Andromache, Hecuba, and Helen lead the formal dirges over Hector while Trojans gather timber from Ida for nine days."
+    },
+    {
+      "id": "il-hector-mound",
+      "name": "Days 50–51 · Cremation & Hector's Mound",
+      "shortName": "Hector's Mound",
+      "t": 51.0,
+      "segment": "ransom-burial",
+      "date": "Days 50–51",
+      "era": "ransom-burial",
+      "track": "il-troy",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIX–XXIV · Hector's Death & Priam's Ransom"
+      ],
+      "locator": "Book XXIV.782–804",
+      "refs": [0, 2, 26],
+      "readingOrder": 33,
+      "axisLabel": "Day 51 (Bk XXIV)",
+      "narrativeRole": "main",
+      "actors": ["priam", "hector"],
+      "note": "On the tenth day Hector is burned; on the eleventh his white bones are placed in a golden urn under piled stones and a feast closes the poem (Book XXIV.804)."
+    },
+    {
+      "id": "il-wall-erasure",
+      "name": "Post-War Forecast · Flood Erases Achaean Wall",
+      "shortName": "Wall Erased by Flood",
+      "t": 125,
+      "segment": "postwar-forecast",
+      "date": "After Troy Falls",
+      "era": "postwar-forecast",
+      "track": "il-olympus",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book XII.1–35",
+      "refs": [0, 14],
+      "readingOrder": 17,
+      "axisLabel": "Post-War (Bk XII.1–35)",
+      "narrativeRole": "vision",
+      "actors": ["poseidon", "apollo", "zeus"],
+      "note": "Narrated immediately before Hector's Day 26 breach: Homer looks beyond the war to Poseidon, Apollo, and Zeus turning eight Ida rivers for nine days to sweep the wall into sand."
+    }
+  ],
+  "links": [
+    {
+      "from": "il-chryses-refused",
+      "to": "il-priam-ransom",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Two fathers, two petitions",
+      "shortLabel": "Two fathers",
+      "channel": "top",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)"
+      ],
+      "locator": "Book I.12–32 → Book XXIV.468–601",
+      "refs": [0, 3, 26],
+      "note": "Chryses' refused ransom in Book I frames Priam's accepted ransom of Hector's corpse in Book XXIV."
+    },
+    {
+      "from": "il-wall-built",
+      "to": "il-wall-breached",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Wall breached in battle",
+      "shortLabel": "Breach",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book VII.433 → Book XII.459",
+      "refs": [0, 9, 14],
+      "note": "Hector bursts the Day 24 fortifications during the fighting of Day 26."
+    },
+    {
+      "from": "il-wall-breached",
+      "to": "il-wall-erasure",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Post-war erasure forecast",
+      "shortLabel": "Prolepsis",
+      "channel": "top",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book XII.1–35 ↔ Book XII.436",
+      "refs": [0, 14],
+      "note": "Book XII opens with the future post-war obliteration of the wall before narrating Hector's wartime breach."
+    },
+    {
+      "from": "il-quarrel-briseis",
+      "to": "il-reconciliation",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Wrath set aside",
+      "shortLabel": "Wrath ends",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)"
+      ],
+      "locator": "Book I.320 → Book XIX.56",
+      "refs": [0, 3, 21],
+      "note": "Agamemnon's seizure of Briseis is formally resolved only after Patroclus's death."
+    },
+    {
+      "from": "il-patroclus-fall",
+      "to": "il-hector-death",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Vengeance for Patroclus",
+      "shortLabel": "Vengeance",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)"
+      ],
+      "locator": "Book XVI.855 → Book XXII.326",
+      "refs": [0, 18, 24],
+      "note": "Patroclus's dying prophecy to Hector is fulfilled the very next day outside the Scaean Gate."
+    },
+    {
+      "from": "il-glaucus-exchange",
+      "to": "il-glaucus-pedigree",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Lycian ancestry recalled",
+      "shortLabel": "Bk VI recall",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books I–XII · The Quarrel & Assault on the Wall"
+      ],
+      "locator": "Book VI.152–211",
+      "refs": [0, 8],
+      "note": "Glaucus's speech reaches back three generations to Ephyra and Lycia, halting combat."
+    },
+    {
+      "from": "il-aeneas-rescue",
+      "to": "il-aeneas-pedigree",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Line of Tros recited",
+      "shortLabel": "Bk XX recall",
+      "books": [
+        "The Iliad — Full Poem (Books I–XXIV)",
+        "Books XIX–XXIV · Hector's Death & Priam's Ransom"
+      ],
+      "locator": "Book XX.213–241",
+      "refs": [0, 22],
+      "note": "Aeneas traces both royal branches from Tros before Poseidon lifts him clear of Achilles."
+    }
+  ],
+  "dynamic": {
+    "defaultProjection": "story",
+    "projections": [
+      "story",
+      "reading"
+    ],
+    "timeUnit": "51-Day Wrath (Days 1–51) + Past & Post-War",
+    "playheadLabel": "Day / Book",
+    "bookOrder": [
+      "Books I–XII · The Quarrel & Assault on the Wall",
+      "Books XIII–XVIII · Patroclus's Aristeia & Achilles' Return",
+      "Books XIX–XXIV · Hector's Death & Priam's Ransom"
+    ],
+    "actors": [
+      { "id": "achilles", "label": "Achilles", "color": "#286d8a", "kind": "character" },
+      { "id": "hector", "label": "Hector", "color": "#2b7a57", "kind": "character" },
+      { "id": "patroclus", "label": "Patroclus", "color": "#4f6d8c", "kind": "character" },
+      { "id": "priam", "label": "Priam", "color": "#742c94", "kind": "character" },
+      { "id": "agamemnon", "label": "Agamemnon", "color": "#9c3543", "kind": "character" },
+      { "id": "odysseus", "label": "Odysseus", "color": "#5b6d16", "kind": "character" },
+      { "id": "diomedes", "label": "Diomedes", "color": "#b57d18", "kind": "character" },
+      { "id": "zeus", "label": "Zeus", "color": "#8c4a1c", "kind": "character" },
+      { "id": "poseidon", "label": "Poseidon", "color": "#1e6e7a", "kind": "character" },
+      { "id": "apollo", "label": "Apollo", "color": "#b85c24", "kind": "character" },
+      { "id": "thetis", "label": "Thetis", "color": "#3c7a9c", "kind": "character" }
+    ],
+    "presets": [
+      {
+        "id": "wall-two-endings-reading",
+        "label": "A Wall with Two Endings (Reading Order)",
+        "note": "Switches to recitation sequence so Book XII.1–35's post-war flood snaps directly ahead of Hector's wartime breach.",
+        "projection": "reading",
+        "trackIds": ["il-plain", "il-olympus"],
+        "fitAxes": true
+      },
+      {
+        "id": "four-days-battle-zoom",
+        "label": "Four Days of Battle (Days 22–29 · Bks II–XXIII)",
+        "note": "Expands the eight dense days from Zeus's dream and the Catalogue through Hector's death and Patroclus's funeral games.",
+        "projection": "story",
+        "domain": [21.5, 29.5],
+        "fitAxes": true
+      },
+      {
+        "id": "two-fathers-petitions",
+        "label": "Two Fathers, Two Petitions (Book I ↔ Book XXIV)",
+        "note": "Frames the bookends of the epic: Chryses' refused ransom and nine-day plague against Priam's night petition and eleven-day funeral.",
+        "projection": "story",
+        "trackIds": ["il-achaeans", "il-troy", "il-olympus"],
+        "fitAxes": false
+      },
+      {
+        "id": "patroclus-crisis-books-13-18",
+        "label": "Patroclus's Aristeia & Shield (Books XIII–XVIII)",
+        "note": "Isolates the climactic afternoon and night of Day 26 from Poseidon and Hera's deception to Hephaestus's forge.",
+        "projection": "story",
+        "books": ["Books XIII–XVIII · Patroclus's Aristeia & Achilles' Return"],
+        "fitAxes": true
+      },
+      {
+        "id": "achilles-wrath-arc",
+        "label": "Achilles' Wrath & Ransom Arc",
+        "note": "Filters to Achilles' thread across the quarrel, failed Embassy, reconciliation, river battle, Hector's death, and Priam's ransom.",
+        "projection": "story",
+        "actor": "achilles",
+        "fitAxes": false
+      }
+    ]
+  }
+}

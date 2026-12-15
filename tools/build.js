@@ -18,9 +18,20 @@ const STUDY_CATALOG = [
   ["whale", "The unpainted whale", "Moby-Dick", "What can an observer really know of a whale?"],
   ["psalms", "An alphabet of prayer", "The Psalms", "Which words recur across the 22 stanzas of Psalm 118?"],
 ];
+const COMPARISONS_PATH = path.join(__dirname, "../data/comparisons.json");
+function readComparisonsData() {
+  if (!fs.existsSync(COMPARISONS_PATH)) return null;
+  return JSON.parse(fs.readFileSync(COMPARISONS_PATH, "utf8"));
+}
+function hasComparisons(data) {
+  if (data?.comparisons === false) return false;
+  const enabled = data?.comparisons === true || Boolean(data?.studies || data?.bible);
+  return enabled && fs.existsSync(COMPARISONS_PATH);
+}
 const companions = (data) => ({
   ...(data.bible ? { travels: travelIndex(), bible: bibleIndex() } : {}),
   ...(data.studies ? { studies: STUDY_CATALOG.map((row) => row.slice()) } : {}),
+  ...(hasComparisons(data) ? { comparisons: true } : {}),
 });
 const { cli } = require("./cli");
 const { esc } = require("../atlas/render/base");
@@ -53,6 +64,7 @@ const READER_MODULES = [
   "explorer.js",
   "journeys-ui.js",
   "dynamic-ui.js",
+  "compare.js",
   "search.js",
   "export.js",
   "main.js",
@@ -1599,19 +1611,25 @@ function buildCompactSearch(worlds) {
   return { v: 3, t, r, g, ...(p.length ? { p } : {}), ...(a.length ? { a } : {}) };
 }
 
-function buildServiceWorker(cacheHash) {
+function buildServiceWorker(cacheHash, extraShell = []) {
+  const shellItems = [
+    "./",
+    "index.html",
+    "app.css",
+    "app.js",
+    "icon.svg",
+    "manifest.webmanifest",
+    "fonts/fonts.css",
+    "fonts/Bold.woff2",
+    "fonts/SemiBoldItalic.woff2",
+    "data/manifest.json",
+    ...extraShell,
+  ]
+    .map((p) => `  ${JSON.stringify(p)},`)
+    .join("\n");
   return `const CACHE_NAME = "mythograph-${cacheHash}";
 const SHELL = [
-  "./",
-  "index.html",
-  "app.css",
-  "app.js",
-  "icon.svg",
-  "manifest.webmanifest",
-  "fonts/fonts.css",
-  "fonts/Bold.woff2",
-  "fonts/SemiBoldItalic.woff2",
-  "data/manifest.json",
+${shellItems}
 ];
 
 self.addEventListener("install", (event) => {
@@ -1776,9 +1794,11 @@ function renderHTML(data, options = {}) {
   const embed = (id, html) =>
     '<script type="application/json" id="' + id + '-data">' +
     JSON.stringify(html).replaceAll("<", "\\u003c") + "</script>";
+  const cmpData = hasComparisons(data) ? readComparisonsData() : null;
   const embedded =
     (data.bible ? embed("bible", renderBible(undefined, data.shared.font)) : "") +
-    (data.studies ? embed("studies", renderStudies(data.shared.font)) : "");
+    (data.studies ? embed("studies", renderStudies(data.shared.font)) : "") +
+    (cmpData ? embed("comparisons", cmpData) : "");
   const json = JSON.stringify(compact).replaceAll("<", "\\u003c");
   const parts = {
     SYMBOLS: read("symbols.svg").trimEnd(),
@@ -1921,6 +1941,10 @@ function buildSite(data, dir, options = {}) {
     });
   }
 
+  const cmpData = hasComparisons(data) ? readComparisonsData() : null;
+  if (cmpData) {
+    fs.writeFileSync(path.join(dir, "data", "comparisons.json"), JSON.stringify(cmpData));
+  }
   fs.writeFileSync(path.join(dir, "data", "search.json"), JSON.stringify(buildCompactSearch(data.worlds)));
   fs.writeFileSync(
     path.join(dir, "data", "manifest.json"),
@@ -1936,6 +1960,7 @@ function buildSite(data, dir, options = {}) {
       shelfCounts: shelfCounts(data.worlds),
       stats: { books: totalUniqueBooks, sheets: data.worlds.length, entries: totalEntries },
       _searchUrl: "data/search.json",
+      ...(cmpData ? { _comparisonsUrl: "data/comparisons.json" } : {}),
       _pwa: true,
       worlds: manifestWorlds,
     }),
@@ -2021,6 +2046,11 @@ function buildSite(data, dir, options = {}) {
     "manifest.webmanifest",
   ];
   const hasher = createHash("sha256");
+  const swExtra = [];
+  if (cmpData) {
+    shellFiles.push("data/comparisons.json");
+    swExtra.push("data/comparisons.json");
+  }
   if (data.bible) shellFiles.push("bible.html");
   if (data.studies) shellFiles.push("studies.html");
   for (const rel of shellFiles) {
@@ -2028,7 +2058,7 @@ function buildSite(data, dir, options = {}) {
     hasher.update(fs.readFileSync(path.join(dir, rel)));
   }
   const cacheHash = hasher.digest("hex").slice(0, 12);
-  fs.writeFileSync(path.join(dir, "sw.js"), buildServiceWorker(cacheHash));
+  fs.writeFileSync(path.join(dir, "sw.js"), buildServiceWorker(cacheHash, swExtra));
 }
 
 function build(options = {}) {

@@ -1586,7 +1586,7 @@
     const ancStr = M.anchors.length
       ? `${M.anchors.join(" · ")} — Multipliers treated as conditions on value, never observed coin counts.`
       : "Valuations, offers, and conditional multipliers are never summed into verified custody transfers.";
-    const fLines = wrapText(ancStr, chrome.rightX - fSplit - 24, 8.2, { italic: true, maxLines: 3 });
+    const fLines = wrapText(ancStr, Math.round((chrome.rightX - fSplit - 28) * 0.88), 8.2, { italic: true, maxLines: 3 });
     fLines.forEach((ln, li) => {
       scene.text(ln, fSplit + 12, footerY + 31 + li * 13, {
         size: 8.2,

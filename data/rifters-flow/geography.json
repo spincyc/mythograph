@@ -1,0 +1,667 @@
+{
+  "chart": "diagram",
+  "archetype": "flow",
+  "preferDark": true,
+  "kicker": "MYTHOGRAPH · CONTAGION, BANDWIDTH & QUARANTINE FLOW PLATE",
+  "subtitle": "Starfish, Maelstrom & βehemoth — From Beebe Station & Cascadia Triage Across the Unaligned Five-Year Gap to Seppuku",
+  "edition": "PETER WATTS · THE RIFTERS TRILOGY (1999–2004) · FEEDBOOKS CC EDITIONS",
+  "sources": [
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Starfish.pdf",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Maelstrom.pdf#page=10",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Maelstrom.pdf#page=117",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Behemoth.pdf#page=11",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Behemoth.pdf#page=14",
+    "https://en.wikipedia.org/wiki/Starfish_(novel)",
+    "https://en.wikipedia.org/wiki/Maelstrom_(Watts_novel)",
+    "https://en.wikipedia.org/wiki/Behemoth_(Watts_novel)"
+  ],
+  "note": "Multi-layer flow and bandwidth plate tracing Peter Watts's The Rifters Trilogy (Starfish, Maelstrom, and βehemoth: β-Max & Seppuku). Charts the collapse of biosphere containment headroom alongside the surge of Maelstrom's adaptive digital wildlife (94 MB breeder through the Lenies online) from Beebe Station on the Juan de Fuca Ridge through the Cascadia nuclear strike, the Oregon beachhead, the Mid-Atlantic Atlantis truce, and the Sudbury reckoning. Strictly preserves the chronological audit from plates-traces: Murphy's next-day visit spans sixteen hours (Maelstrom p. 10), Lubin's island wait carries only a lower bound (> 1 month, p. 117), and Desjardins's five-year count from Clarke's ascent (βehemoth p. 11) uses a different origin than Clarke's five years residing on the Mid-Atlantic Ridge (p. 14).",
+  "stops": [
+    { "name": "Beebe Station (Juan de Fuca)", "at": [172, 622], "major": true, "note": "Starfish pp. 16–37: Deep-sea rifters Clarke and Lubin work three kilometers down beside hydrothermal vents." },
+    { "name": "Scanlon Quarantine & βehemoth Named", "at": [288, 622], "major": true, "note": "Starfish pp. 176–201: After a week in isolation, Rowan tells Scanlon about the rival microbial lifeform βehemoth." },
+    { "name": "Choice of 1211 & Cascadia Blast", "at": [404, 622], "major": true, "note": "Starfish pp. 203–233: Smart-gel 1211 triage triggers the dawn nuclear strike on Beebe, slipping the Cascadia fault." },
+    { "name": "Oregon Beachhead & 16h Day Shift", "at": [524, 622], "major": true, "note": "Maelstrom pp. 10, 14–15, 85–88: Murphy visits Rowan sixteen hours later; Clarke walks east while βehemoth occupies the Oregon shore." },
+    { "name": "Maelstrom Breeder & Lubin's Island", "at": [644, 622], "major": true, "note": "Maelstrom pp. 25–27, 117–120, 254–256: Electronic wildlife amplifies Clarke's notoriety; Lubin waits > 1 month on an island before sparing her." },
+    { "name": "Atlantis Truce (Two 5-Yr Counts)", "at": [812, 622], "major": true, "note": "β-Max pp. 10–21: Explicit gap—Desjardins counts 5 years since Clarke's ascent (p. 11) while Clarke counts 5 years residing on the Mid-Atlantic Ridge (p. 14)." },
+    { "name": "Atlantis Exposed & Flooded Lock", "at": [958, 622], "major": true, "note": "β-Max pp. 45–49, 157–161: βehemoth breaches Atlantic assumptions; corporate standoff ends with Patricia Rowan's death in the lock." },
+    { "name": "Fundy Return & Seppuku Prognosis", "at": [1128, 622], "major": true, "note": "Seppuku pp. 179–255: Clarke and Lubin return ashore; Ouellette reveals ending βehemoth via Seppuku is only the start of biosphere crisis." },
+    { "name": "Sudbury Bastille & Empath", "at": [1338, 622], "major": true, "note": "Seppuku pp. 322–346: Lubin kills Desjardins at Sudbury; the feared dead-man catastrophe does not trigger, leaving an open chance." }
+  ],
+  "spec": {
+    "title": "βEHEMOTH CONTAGION, BANDWIDTH & QUARANTINE FLOW",
+    "colophon": "Limit verified against Watts CC PDFs (Maelstrom pp. 10, 117; βehemoth pp. 11, 14): 16h day shift, >1-month lower bound, and distinct five-year origins yield no common calendar anniversary; schematic containment index implies no quantitative epidemiological model.",
+    "calendar": "The Rifters Trilogy · Starfish -> Maelstrom -> βehemoth (β-Max & Seppuku)",
+    "spanTag": "Beebe Vent -> 5-Yr Gap -> Sudbury",
+    "spineLabel": "CONTAGION SPINE",
+    "spineSublabel": "Site · Phase · PDF",
+    "spineRange": "Starfish to Seppuku",
+    "casualtyRailTitle": "BREACHES & CLOCKS",
+    "casualtyRailSubtitle": "Outbreaks, triage & gaps",
+    "phases": {
+      "abyss": { "label": "Abyssal Isolation", "color": "#2d6a7a" },
+      "triage": { "label": "Nuclear Triage", "color": "#b87618" },
+      "outbreak": { "label": "Pacific Contagion", "color": "#a63429" },
+      "quarantine": { "label": "Continental Quarantine", "color": "#6a3a7a" },
+      "seppuku": { "label": "Seppuku & Reckoning", "color": "#2f6b47" }
+    },
+    "legendEvents": [
+      { "icon": "bolt", "label": "Containment Breach", "color": "#a63429" },
+      { "icon": "diamond", "label": "Clock / Reference Split", "color": "#b87618" },
+      { "icon": "shield", "label": "Armistice / Reprieve", "color": "#2f6b47" }
+    ],
+    "stages": [
+      {
+        "id": "beebe-vent",
+        "place": "Beebe Station",
+        "placeLines": ["Beebe", "Station"],
+        "date": "Rotation I",
+        "chapter": "Starfish pp. 16–37",
+        "weight": 1.0,
+        "strength": 98,
+        "phase": "abyss",
+        "metric": 8,
+        "secondaryMetric": 14,
+        "major": true,
+        "note": "Three kilometers down on the Juan de Fuca Ridge, adapted rifters Clarke and Lubin maintain geothermal generators beside an ancient hydrothermal biome."
+      },
+      {
+        "id": "scanlon-quarantine",
+        "place": "Scanlon Isolation",
+        "placeLines": ["Scanlon", "Isolation"],
+        "date": "1 Wk Alone",
+        "chapter": "Starfish pp. 176–201",
+        "weight": 1.0,
+        "strength": 82,
+        "phase": "abyss",
+        "metric": 22,
+        "secondaryMetric": 24,
+        "major": true,
+        "note": "Back topside in quarantine, psychologist Scanlon learns the name βehemoth from Patricia Rowan—long after corporate authorities first detected the rival lifeform."
+      },
+      {
+        "id": "choice-1211",
+        "place": "Choice of 1211",
+        "placeLines": ["Choice of", "1211"],
+        "date": "Dawn Strike",
+        "chapter": "Starfish pp. 203–233",
+        "weight": 1.05,
+        "strength": 44,
+        "phase": "triage",
+        "metric": 64,
+        "secondaryMetric": 42,
+        "major": true,
+        "note": "Smart-gel 1211 weighs two biospheres and triggers a nuclear strike on Beebe at dawn; shockwaves slip the Cascadia fault while Clarke and Joel sink offshore."
+      },
+      {
+        "id": "oregon-beachhead",
+        "place": "Oregon Beachhead",
+        "placeLines": ["Oregon", "Beachhead"],
+        "date": "+16h / Shore",
+        "chapter": "Maelstrom pp. 10, 85",
+        "weight": 1.05,
+        "strength": 24,
+        "phase": "outbreak",
+        "metric": 86,
+        "secondaryMetric": 68,
+        "major": true,
+        "note": "Murphy visits Rowan the next calendar day (sixteen hours elapsed, p. 10); Clarke climbs east along the seabed as Desjardins confirms βehemoth on the Oregon coast."
+      },
+      {
+        "id": "maelstrom-amp",
+        "place": "Maelstrom & Island",
+        "placeLines": ["Maelstrom", "& Island"],
+        "date": ">1 Mo Wait",
+        "chapter": "Maelstrom pp. 117, 254",
+        "weight": 1.05,
+        "strength": 18,
+        "phase": "outbreak",
+        "metric": 92,
+        "secondaryMetric": 94,
+        "major": true,
+        "note": "Lubin waits more than a month on a coastal island (lower bound only, p. 117) while the 94 MB breeder and digital wildlife amplify Clarke's notoriety across the Net."
+      },
+      {
+        "id": "atlantis-truce",
+        "place": "Atlantis Truce",
+        "placeLines": ["Atlantis", "Truce"],
+        "date": "5 Yrs (x2)",
+        "chapter": "β-Max pp. 11, 14",
+        "weight": 1.28,
+        "breakBefore": true,
+        "breakGap": 28,
+        "breakLabel": "5-YR GAP · 2 ORIGINS",
+        "strength": 36,
+        "phase": "quarantine",
+        "metric": 74,
+        "secondaryMetric": 82,
+        "major": true,
+        "note": "Two unaligned five-year counts (plates-traces): Desjardins counts 5 years back to Clarke's seabed ascent (p. 11), while Clarke counts 5 years residing on the Mid-Atlantic Ridge (p. 14)."
+      },
+      {
+        "id": "atlantis-breach",
+        "place": "Atlantis Exposed",
+        "placeLines": ["Atlantis", "Exposed"],
+        "date": "Lock Flood",
+        "chapter": "β-Max pp. 45, 157",
+        "weight": 1.05,
+        "strength": 20,
+        "phase": "quarantine",
+        "metric": 88,
+        "secondaryMetric": 88,
+        "major": true,
+        "note": "Rowan and Seger discover βehemoth defying deep-Atlantic assumptions; the truce shatters in corporate hostilities and Patricia Rowan dies in the flooded airlock."
+      },
+      {
+        "id": "fundy-seppuku",
+        "place": "Fundy & Seppuku",
+        "placeLines": ["Fundy &", "Seppuku"],
+        "date": "Turncoat",
+        "chapter": "Seppuku pp. 179–255",
+        "weight": 1.08,
+        "strength": 14,
+        "phase": "seppuku",
+        "metric": 96,
+        "secondaryMetric": 98,
+        "major": true,
+        "note": "South Africa deploys the Seppuku countermeasure; Clarke and Lubin land near Fundy where doctor Taka Ouellette explains why killing βehemoth threatens global oxygen collapse."
+      },
+      {
+        "id": "sudbury-reckoning",
+        "place": "Sudbury Bastille",
+        "placeLines": ["Sudbury", "Bastille"],
+        "date": "Empath",
+        "chapter": "Seppuku pp. 322–346",
+        "weight": 1.15,
+        "strength": 48,
+        "phase": "seppuku",
+        "metric": 54,
+        "secondaryMetric": 62,
+        "major": true,
+        "note": "At Sudbury, Clarke and Lubin confront Desjardins's fading control over adaptive electronic foes; Lubin kills Desjardins without triggering the feared catastrophe."
+      }
+    ],
+    "ribbon": {
+      "keyTitle": "CONTAINMENT",
+      "railTitle": "BIOSPHERE CONTAINMENT HEADROOM",
+      "railSubtitle": "Schematic quarantine margin (0–100)",
+      "midY": 318,
+      "maxHalfHeight": 42,
+      "minHeight": 5.0,
+      "maxValue": 100,
+      "gaugeTicks": [100, 50, 20],
+      "legendSamples": [
+        { "phase": "abyss", "swatchH": 15, "label": "98 Deep-Vent Isolation" },
+        { "phase": "outbreak", "swatchH": 5, "label": "18 Pacific & Net Breach" },
+        { "phase": "seppuku", "swatchH": 10, "label": "48 Open Survival Margin" }
+      ],
+      "profile": [
+        { "stage": "beebe-vent", "value": 98, "phase": "abyss", "label": "Isolated", "labelDx": 42 },
+        { "stage": "scanlon-quarantine", "value": 82, "phase": "abyss" },
+        { "stage": "choice-1211", "dx": -6, "value": 74, "phase": "abyss", "fracture": true },
+        { "stage": "choice-1211", "dx": 6, "value": 44, "phase": "triage", "label": "Cascadia", "labelDx": 42 },
+        { "stage": "oregon-beachhead", "dx": 0, "value": 24, "phase": "outbreak", "label": "Beachhead", "labelDx": 44 },
+        { "stage": "maelstrom-amp", "dx": 0, "value": 18, "phase": "outbreak", "label": "Maelstrom", "labelDx": 44 },
+        { "stage": "atlantis-truce", "dx": -6, "value": 36, "phase": "quarantine", "label": "Truce", "labelDx": 38 },
+        { "stage": "atlantis-breach", "dx": 0, "value": 20, "phase": "quarantine", "fracture": true },
+        { "stage": "fundy-seppuku", "dx": 0, "value": 14, "phase": "seppuku", "label": "Seppuku", "labelDx": 40 },
+        { "stage": "sudbury-reckoning", "dx": 0, "value": 48, "phase": "seppuku", "label": "Reprieve", "labelDx": -42 }
+      ],
+      "banners": [
+        { "stage": "scanlon-quarantine", "dx": 10, "yOffset": 18, "phase": "abyss", "lines": ["Deep-Sea Isolation"] },
+        { "stage": "atlantis-truce", "dx": 42, "yOffset": 18, "phase": "quarantine", "lines": ["Continental Quarantine"] }
+      ]
+    },
+    "secondaryRibbon": {
+      "label": "Maelstrom Bandwidth & Wildlife Load",
+      "keyLabel": "Maelstrom Digital Load",
+      "railShort": "Net Wildlife",
+      "color": "#c99446",
+      "maxHeight": 42,
+      "minHeight": 8,
+      "seamGap": 3.5,
+      "maxValue": 100,
+      "profile": [
+        { "stage": "beebe-vent", "value": 14, "label": "Smart-Gel", "labelDx": 44 },
+        { "stage": "scanlon-quarantine", "value": 24 },
+        { "stage": "choice-1211", "value": 42 },
+        { "stage": "oregon-beachhead", "value": 68, "label": "94 MB+", "labelDx": 40 },
+        { "stage": "maelstrom-amp", "value": 94, "label": "Anemone", "labelDx": 42 },
+        { "stage": "atlantis-truce", "value": 82 },
+        { "stage": "atlantis-breach", "value": 88, "label": "Lenies", "labelDx": 40 },
+        { "stage": "fundy-seppuku", "value": 98 },
+        { "stage": "sudbury-reckoning", "value": 62, "label": "Adapted", "labelDx": -42 }
+      ],
+      "banner": { "stage": "maelstrom-amp", "dx": -18, "dy": 4, "value": 94, "text": "Maelstrom Digital Amplification" }
+    },
+    "strands": [
+      {
+        "id": "clarke-ascent",
+        "title": "Lenie Clarke · Seabed Ascent to Mid-Atlantic & Sudbury",
+        "subtitle": "Carrier path from Juan de Fuca -> Oregon -> Atlantis -> Fundy -> Sudbury",
+        "badges": ["Rifter Carrier"],
+        "note": "Surviving the nuclear blast at Beebe, Clarke walks east across the seafloor, reaches Rowan's Atlantic refuge, spends five years on the Ridge, and returns ashore with Lubin.",
+        "color": "#2d6a7a",
+        "minHalf": 6.5,
+        "waypoints": [
+          { "stage": "choice-1211", "dx": 6, "yOffset": -26, "value": 34 },
+          { "stage": "oregon-beachhead", "dx": 0, "yOffset": -62, "value": 34 },
+          { "stage": "atlantis-truce", "dx": 0, "yOffset": -68, "value": 34 },
+          { "stage": "sudbury-reckoning", "dx": -4, "yOffset": -54, "value": 34 }
+        ],
+        "terminal": { "kind": "saved" },
+        "labels": [
+          { "stage": "oregon-beachhead", "dx": 14, "yOffset": -60, "text": "CLARKE SEABED ASCENT", "onRibbon": true, "size": 8.0 }
+        ]
+      },
+      {
+        "id": "lubin-pursuit",
+        "title": "Ken Lubin · > 1 Month Island Wait & Spared Pursuit",
+        "subtitle": "Lower-bound island survival -> boardroom hunt -> ally at Sudbury",
+        "badges": ["> 1 Mo Bound"],
+        "note": "Maelstrom p. 117 records only a lower bound (> 1 month) for Lubin's island survival; after Desjardins reveals the Net's amplification of Clarke, Lubin spares her and joins her in Atlantis and Sudbury.",
+        "color": "#b87618",
+        "hatched": true,
+        "minHalf": 5.5,
+        "waypoints": [
+          { "stage": "oregon-beachhead", "dx": 14, "yOffset": 48, "value": 24 },
+          { "stage": "maelstrom-amp", "dx": 0, "yOffset": 60, "value": 26 },
+          { "stage": "sudbury-reckoning", "dx": -6, "yOffset": 48, "value": 22 }
+        ],
+        "terminal": { "kind": "saved" },
+        "labels": [
+          { "stage": "maelstrom-amp", "dx": 2, "yOffset": 76, "text": "Lubin: >1 mo island bound; spares Clarke", "italic": true }
+        ]
+      },
+      {
+        "id": "seppuku-burn",
+        "title": "Seppuku Countermeasure & Ouellette's Prognosis",
+        "subtitle": "South African intervention threatens secondary biosphere collapse",
+        "badges": ["Prognosis Shift"],
+        "note": "Incoming from South Africa at the close of β-Max, Seppuku targets βehemoth directly, yet Taka Ouellette warns Clarke that eradicating βehemoth after five years of ecological replacement risks catastrophic die-off.",
+        "color": "#a63429",
+        "hatched": true,
+        "minHalf": 7.0,
+        "waypoints": [
+          { "stage": "atlantis-breach", "dx": 6, "yOffset": -54, "value": 36 },
+          { "stage": "fundy-seppuku", "dx": 0, "yOffset": -58, "value": 40 },
+          { "stage": "sudbury-reckoning", "dx": -8, "yOffset": -54, "value": 28 }
+        ],
+        "terminal": { "kind": "zero", "text": "!" },
+        "labels": [
+          { "stage": "fundy-seppuku", "dx": 0, "yOffset": -56, "text": "SEPPUKU RISK", "onRibbon": true, "size": 8.0 }
+        ]
+      }
+    ],
+    "counterThreads": [
+      {
+        "id": "maelstrom-wildlife",
+        "label": "Maelstrom Digital Wildlife (94 MB Breeder & Lenies Online)",
+        "keyLabel": "Maelstrom Wildlife (Net)",
+        "color": "#d49a2a",
+        "outerColor": "#2a1f16",
+        "badges": ["Adaptive Code"],
+        "note": "Electronic predators evolving inside Maelstrom—tracked from 94 megabytes through the Anemone amplification and Bloodhound iterations—outpace Desjardins's quarantine firewalls.",
+        "nodes": [
+          { "stage": "choice-1211", "yOffset": -94, "style": "dashed" },
+          { "stage": "oregon-beachhead", "yOffset": -90, "style": "solid" },
+          { "stage": "maelstrom-amp", "yOffset": -96, "style": "solid" },
+          { "stage": "atlantis-breach", "yOffset": -92, "style": "solid" },
+          { "stage": "fundy-seppuku", "dx": 6, "yOffset": -94, "style": "solid" }
+        ],
+        "notes": [
+          { "stage": "oregon-beachhead", "dx": 28, "yOffset": -104, "text": "94 MB breeder -> Net myth" },
+          { "stage": "atlantis-breach", "dx": 18, "yOffset": -102, "text": "Lenies online persist" }
+        ],
+        "finale": {
+          "stage": "fundy-seppuku",
+          "dx": 8,
+          "yOffset": -94,
+          "glyph": "starburst",
+          "innerGlyph": "arrow",
+          "title": "OUTRUNS WATCH",
+          "quote": "Karma & Parsimony",
+          "align": "start",
+          "textDx": 14,
+          "textDy": -14
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "art-behemoth-strain",
+        "label": "BIOLOGICAL VECTOR · βEHEMOTH MICROBE",
+        "badgeStage": "beebe-vent",
+        "badgeDx": -6,
+        "color": "#a63429",
+        "stops": [
+          { "stage": "scanlon-quarantine", "text": "Named in isolation (Starfish p. 199)", "align": "start", "labelDx": 8, "note": "Rowan discloses the rival hydrothermal lifeform to Scanlon." },
+          { "stage": "oregon-beachhead", "text": "Oregon shore colonized", "align": "middle", "labelDx": 0, "labelDy": -8, "note": "Desjardins confronts confirmed coastal presence alongside Mermaid rumors." },
+          { "stage": "atlantis-breach", "text": "Deep Atlantic assumptions broken", "align": "end", "labelDx": -8, "note": "Evidence of βehemoth reaches Atlantis on the Mid-Atlantic Ridge." }
+        ]
+      },
+      {
+        "id": "art-five-year-clocks",
+        "label": "CHRONOLOGY AUDIT · 16H SHIFT & TWO 5-YR ORIGINS",
+        "badgeStage": "oregon-beachhead",
+        "badgeDx": 10,
+        "color": "#6a3a7a",
+        "stops": [
+          { "stage": "oregon-beachhead", "text": "Next day = 16h elapsed (p. 10)", "align": "start", "labelDx": 6, "note": "Maelstrom Prelude shows a calendar-day shift occurring inside sixteen hours." },
+          { "stage": "atlantis-truce", "text": "Desjardins (ascent) vs. Clarke (Ridge)", "align": "end", "labelDx": -6, "labelDy": -8, "note": "βehemoth pp. 11 & 14: two equal 'five years' labels measure from distinct reference events with travel time between them." }
+        ]
+      }
+    ],
+    "upperCallouts": [
+      {
+        "id": "up-two-fives",
+        "stage": "atlantis-truce",
+        "yOffset": -124,
+        "targetYOffset": -68,
+        "icon": "diamond",
+        "title": "Two Ways to Count 5 Yrs",
+        "lines": ["Desjardins counts ascent (p. 11);", "Clarke counts Ridge stay (p. 14)"],
+        "note": "plates-traces audit: common wording makes the passages cross-references without creating a shared calendar anniversary."
+      },
+      {
+        "id": "up-triage-fail",
+        "stage": "choice-1211",
+        "yOffset": -120,
+        "targetYOffset": -54,
+        "icon": "bolt",
+        "title": "Smart-Gel 1211 Triage",
+        "lines": ["Nuclear sterilization slips", "Cascadia fault at dawn"],
+        "note": "Attempting to sterilize Beebe destroys the station without preventing βehemoth from reaching the Pacific coast."
+      }
+    ],
+    "casualties": [
+      {
+        "id": "cas-cascadia",
+        "stage": "choice-1211",
+        "kind": "bolt",
+        "tier": 0,
+        "major": true,
+        "delta": "BLAST",
+        "pillSide": "right",
+        "title": "Beebe & Cascadia Slip",
+        "lines": ["Dawn strike triggers fault;", "Clarke & Joel sink offshore"],
+        "note": "Starfish pp. 227–239: nuclear containment attempt fails and unleashes a coastal tsunami."
+      },
+      {
+        "id": "cas-beachhead",
+        "stage": "oregon-beachhead",
+        "kind": "bolt",
+        "tier": 1,
+        "major": true,
+        "delta": "16H / COAST",
+        "pillSide": "right",
+        "title": "Oregon Beachhead",
+        "lines": ["βehemoth ashore; Murphy", "visits Rowan 16h later"],
+        "note": "Maelstrom pp. 10, 85–88: calendar day shifts in 16 hours while biological breach hits land."
+      },
+      {
+        "id": "cas-island",
+        "stage": "maelstrom-amp",
+        "kind": "ring",
+        "tier": 0,
+        "delta": ">1 MO",
+        "pillSide": "left",
+        "title": "Lubin Lower Bound",
+        "lines": ["Island wait >1 month;", "Lubin spares Clarke"],
+        "note": "Maelstrom pp. 117, 259–261: lower bound retained without inventing exact days."
+      },
+      {
+        "id": "cas-five-yrs",
+        "stage": "atlantis-truce",
+        "kind": "ring",
+        "tier": 1,
+        "major": true,
+        "delta": "5 YR x2",
+        "pillSide": "right",
+        "title": "Dual 5-Year Reference",
+        "lines": ["Ascent (p. 11) vs. Ridge", "residence (p. 14) distinct"],
+        "note": "β-Max pp. 11 & 14: travel between Pacific ascent and Atlantic Ridge separates the two origins."
+      },
+      {
+        "id": "cas-rowan",
+        "stage": "atlantis-breach",
+        "kind": "bolt",
+        "tier": 0,
+        "delta": "FLOOD",
+        "pillSide": "left",
+        "title": "Rowan Dies in Lock",
+        "lines": ["Atlantic refuge exposed;", "corporate truce collapses"],
+        "note": "β-Max pp. 45–49, 157–161: Clarke shields Patricia Rowan as the compartment floods."
+      },
+      {
+        "id": "cas-sudbury",
+        "stage": "sudbury-reckoning",
+        "kind": "spared",
+        "tier": 1,
+        "align": "end",
+        "delta": "OPEN",
+        "pillSide": "left",
+        "title": "Desjardins Falls at Sudbury",
+        "lines": ["Dead-man disaster fails;", "open future after Seppuku"],
+        "note": "Seppuku pp. 322–346: Lubin kills Desjardins and offers Clarke her hand."
+      }
+    ],
+    "metricSeries": {
+      "label": "CONTAGION & NET",
+      "unit": "%",
+      "domain": [0, 100],
+      "ticks": [100, 50, 0],
+      "color": "#a63429",
+      "fillColor": "#4a2424",
+      "biomes": [
+        { "snapLeft": true, "toStage": "choice-1211", "toDx": -16, "label": "DEEP VENT", "color": "#1e3746" },
+        { "fromStage": "choice-1211", "fromDx": -16, "beforeBreak": 0, "label": "PACIFIC BREACH & MAELSTROM", "color": "#4b2323" },
+        { "afterBreak": 0, "toStage": "fundy-seppuku", "toDx": -16, "label": "QUARANTINE & ATLANTIS", "color": "#382644" },
+        { "fromStage": "fundy-seppuku", "fromDx": -16, "snapRight": true, "label": "SEPPUKU & SUDBURY", "color": "#203b2e" }
+      ],
+      "callouts": [
+        { "stage": "beebe-vent", "value": 8, "label": "Vent Contained", "dy": -7, "align": "start" },
+        { "stage": "maelstrom-amp", "value": 92, "label": "Coast + Net Surge", "dy": -7 },
+        { "stage": "sudbury-reckoning", "value": 54, "label": "Open Reckoning", "dy": 14, "align": "end" }
+      ],
+      "secondary": {
+        "label": "Maelstrom Bandwidth",
+        "shortLabel": "Net load",
+        "domain": [0, 105],
+        "color": "#d49a2a",
+        "callouts": [
+          { "stage": "maelstrom-amp", "value": 94, "label": "Anemone Amplification", "dy": 14 },
+          { "stage": "fundy-seppuku", "value": 98, "label": "Desjardins Overrun", "dy": -7 }
+        ]
+      }
+    },
+    "ledger": {
+      "label": "TRILOGY PHASES",
+      "sublabel": "Containment & Reference",
+      "phases": [
+        {
+          "snapLeft": true,
+          "toStage": "choice-1211",
+          "toDx": -16,
+          "label": "STARFISH · ABYSSAL TRIAGE",
+          "sub": "Beebe vent isolation -> Scanlon quarantine -> 1211 nuclear strike",
+          "fill": "#d7e3e8",
+          "stroke": "#2d6a7a",
+          "text": "#163540"
+        },
+        {
+          "fromStage": "choice-1211",
+          "fromDx": -16,
+          "beforeBreak": 0,
+          "label": "MAELSTROM · BEACHHEAD & NET AMPLIFICATION",
+          "sub": "16h day shift (p. 10) · >1 mo island bound (p. 117) · 94 MB breeder",
+          "badge": { "stage": "oregon-beachhead", "dx": 4, "text": "Breach" },
+          "fill": "#e4beb8",
+          "stroke": "#a63429",
+          "text": "#4c120d",
+          "hatched": true
+        },
+        {
+          "afterBreak": 0,
+          "toStage": "fundy-seppuku",
+          "toDx": -14,
+          "label": "β-MAX · TWO 5-YR COUNTS & ATLANTIS",
+          "sub": "Desjardins ascent (p. 11) vs. Clarke Ridge stay (p. 14)",
+          "fill": "#ddd0e6",
+          "stroke": "#6a3a7a",
+          "text": "#321840"
+        },
+        {
+          "fromStage": "fundy-seppuku",
+          "fromDx": -14,
+          "snapRight": true,
+          "label": "SEPPUKU · PROGNOSIS & SUDBURY",
+          "sub": "Ouellette's warning · Desjardins falls",
+          "fill": "#cbe0d2",
+          "stroke": "#2f6b47",
+          "text": "#173d27"
+        }
+      ]
+    },
+    "mirror": {
+      "upperTrack": { "label": "BIOSPHERE & QUARANTINE", "sublabel": "Physical βehemoth Vector", "color": "#a63429" },
+      "lowerTrack": { "label": "MAELSTROM & TIME CLOCKS", "sublabel": "Digital Wildlife & Origin Audit", "color": "#6a3a7a" },
+      "lowerCardTag": "NET / CLOCK AUDIT",
+      "relationStyles": {
+        "abyss": { "label": "ISOLATED", "icon": "bars", "color": "#2d6a7a" },
+        "breach": { "label": "BREACH", "icon": "bolt", "color": "#a63429" },
+        "bound": { "label": "LOWER BOUND", "icon": "swap", "color": "#b87618" },
+        "split": { "label": "2 ORIGINS", "icon": "star", "color": "#6a3a7a" },
+        "open": { "label": "REPRIEVE", "icon": "shield", "color": "#2f6b47" }
+      },
+      "pairs": [
+        {
+          "id": "rf-1",
+          "anchors": ["beebe-vent", "scanlon-quarantine"],
+          "relation": "abyss",
+          "heading": "I · Beebe Vent & Isolation",
+          "upperSource": "Starfish pp. 16–37, 176–201",
+          "upperText": "Rifters live three kilometers down; Rowan reveals βehemoth to quarantined Scanlon after authorities already knew.",
+          "lowerText": "Smart-gel decision software (1211) prepares to arbitrate between two living systems."
+        },
+        {
+          "id": "rf-2",
+          "anchors": ["choice-1211", "oregon-beachhead"],
+          "relation": "breach",
+          "heading": "II · Cascadia Blast & 16h Day Shift",
+          "upperSource": "Starfish pp. 227–233; Maelstrom pp. 10, 85",
+          "upperText": "Nuclear sterilization slips Cascadia; Clarke ascends east while βehemoth establishes an Oregon beachhead.",
+          "lowerText": "Maelstrom p. 10: Murphy visits Rowan on the following calendar day after just sixteen elapsed hours."
+        },
+        {
+          "id": "rf-3",
+          "anchors": ["maelstrom-amp"],
+          "relation": "bound",
+          "heading": "III · >1 Month Island & 94 MB Breeder",
+          "upperSource": "Maelstrom pp. 25, 117, 254–261",
+          "upperText": "Lubin survives over a month on an island (lower bound only) before hearing Desjardins and sparing Clarke.",
+          "lowerText": "Maelstrom's evolving electronic wildlife amplifies Clarke's notoriety across human crowds and firewalls."
+        },
+        {
+          "id": "rf-4",
+          "anchors": ["atlantis-truce"],
+          "relation": "split",
+          "heading": "IV · Two Ways to Count Five Years",
+          "upperSource": "βehemoth pp. 11 & 14 (plates-traces)",
+          "upperText": "Clarke counts five years residing at Atlantis on the Mid-Atlantic Ridge as the corporate-rifter armistice frays.",
+          "lowerText": "Desjardins counts five years from Clarke's Pacific ascent—two distinct reference origins with transit time between."
+        },
+        {
+          "id": "rf-5",
+          "anchors": ["atlantis-breach"],
+          "relation": "breach",
+          "heading": "V · Deep Atlantic Exposed",
+          "upperSource": "β-Max pp. 45–49, 140–161",
+          "upperText": "βehemoth defies deep-Atlantic confidence limits; hostilities erupt and Patricia Rowan dies in the flooded lock.",
+          "lowerText": "Meanwhile online, the Lenies and their Bloodhound adversaries persist independently of the living woman."
+        },
+        {
+          "id": "rf-6",
+          "anchors": ["fundy-seppuku", "sudbury-reckoning"],
+          "relation": "open",
+          "heading": "VI · Seppuku Warning & Sudbury",
+          "upperSource": "Seppuku pp. 179–346",
+          "upperText": "Ouellette warns that killing βehemoth threatens secondary collapse; Lubin kills Desjardins at Sudbury.",
+          "lowerText": "Desjardins's electronic adversaries outrun his watch; the dead-man catastrophe fails, leaving an open chance."
+        }
+      ]
+    }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "Full Trilogy Flow" },
+      { "id": "active-only", "label": "Hide Future" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Contagion Stage",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 9 Trilogy Stages (Beebe to Sudbury)",
+      "stops": [
+        { "value": 0, "id": "beebe-vent", "label": "Beebe Station", "detail": "Starfish pp. 16–37 · Deep hydrothermal isolation" },
+        { "value": 1, "id": "scanlon-quarantine", "label": "Scanlon Isolation", "detail": "Starfish pp. 176–201 · Rowan names βehemoth" },
+        { "value": 2, "id": "choice-1211", "label": "Choice of 1211", "detail": "Starfish pp. 203–233 · Nuclear strike & Cascadia slip" },
+        { "value": 3, "id": "oregon-beachhead", "label": "Oregon Beachhead", "detail": "Maelstrom pp. 10, 85 · 16h day shift & coastal outbreak" },
+        { "value": 4, "id": "maelstrom-amp", "label": "Maelstrom & Island", "detail": "Maelstrom pp. 117, 254 · >1 mo bound & Net amplification" },
+        { "value": 5, "id": "atlantis-truce", "label": "Atlantis Truce", "detail": "β-Max pp. 11, 14 · Two unaligned five-year counts" },
+        { "value": 6, "id": "atlantis-breach", "label": "Atlantis Exposed", "detail": "β-Max pp. 45, 157 · Deep Atlantic breach & Rowan dies" },
+        { "value": 7, "id": "fundy-seppuku", "label": "Fundy & Seppuku", "detail": "Seppuku pp. 179–255 · Ouellette's changed prognosis" },
+        { "value": 8, "id": "sudbury-reckoning", "label": "Sudbury Bastille", "detail": "Seppuku pp. 322–346 · Desjardins falls; open chance" }
+      ]
+    },
+    "lenses": [
+      { "id": "primary", "label": "Biosphere Containment", "group": "Primary Ribbons" },
+      { "id": "secondary", "label": "Maelstrom Digital Load", "group": "Primary Ribbons" },
+      { "id": "clarke-ascent", "label": "Lenie Clarke Path", "group": "Character Strands" },
+      { "id": "lubin-pursuit", "label": "Ken Lubin (>1 Mo Bound)", "group": "Character Strands" },
+      { "id": "seppuku-burn", "label": "Seppuku Countermeasure", "group": "Character Strands" },
+      { "id": "maelstrom-wildlife", "label": "Maelstrom Wildlife (Net)", "group": "Network & Clocks" },
+      { "id": "art-five-year-clocks", "label": "16h & Dual 5-Yr Clock Audit", "group": "Network & Clocks" }
+    ],
+    "clickAction": "scrub",
+    "presets": [
+      {
+        "id": "cascadia-containment-breach",
+        "label": "Starfish -> Maelstrom · Oregon Breach",
+        "note": "Halts at the Oregon beachhead immediately after smart-gel 1211's nuclear triage fails to contain βehemoth.",
+        "mode": "active-only",
+        "step": 3
+      },
+      {
+        "id": "five-year-clock-split",
+        "label": "Two Ways to Count Five Years (pp. 11 & 14)",
+        "note": "Focuses the five-year scale break separating Desjardins's count from Clarke's Pacific ascent against Clarke's count on the Mid-Atlantic Ridge.",
+        "step": 5,
+        "lens": "art-five-year-clocks"
+      },
+      {
+        "id": "maelstrom-digital-amplification",
+        "label": "Maelstrom · 94 MB Breeder & Lenies Online",
+        "note": "Isolates the evolving electronic wildlife that amplifies Clarke's notoriety and outruns Desjardins's firewalls.",
+        "lens": "maelstrom-wildlife"
+      },
+      {
+        "id": "seppuku-prognosis-shift",
+        "label": "Seppuku · Ouellette's Prognosis Warning",
+        "note": "Focuses the South African Seppuku countermeasure and why eradicating βehemoth risks a second ecological collapse.",
+        "step": 7,
+        "lens": "seppuku-burn"
+      },
+      {
+        "id": "clarke-seabed-to-sudbury",
+        "label": "Lenie Clarke · Seabed Ascent to Sudbury",
+        "note": "Traces Clarke's continuous carrier strand from Juan de Fuca through Oregon and Atlantis to Sudbury.",
+        "lens": "clarke-ascent"
+      }
+    ]
+  }
+}

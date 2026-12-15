@@ -1,0 +1,348 @@
+{
+  "chart": "diagram",
+  "archetype": "testimony",
+  "preferDark": false,
+  "kicker": "MYTHOGRAPH · TESTIMONY & TRANSMISSION GRAPH · PLATE II",
+  "subtitle": "Thomas Pynchon (1990) · 24fps 16mm Footage, Kunoichi Files, Takeshi's Card & the REX 84 Recall",
+  "edition": "Little, Brown (1990) · Chapters 1–15",
+  "note": "Four-stratum PROV-O provenance graph mapping how the 1970 killing of Weed Atman and Frenesi Gates's collaboration with Brock Vond travel into 1984 across 24fps 16mm film reels, Ditzah Pisk Feldman's edited Los Angeles screening, the Kunoichi Sisterhood computer file, Takeshi Fumimota's carried business card, the timeless Thanatoid picnic, and Vond's interrupted REX 84 paternity claim.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vineland",
+    "https://vineland.pynchonwiki.com/wiki/index.php?title=Main_Page",
+    "https://en.wikipedia.org/wiki/Campaign_Against_Marijuana_Planting",
+    "https://en.wikipedia.org/wiki/Humboldt_County,_California",
+    "https://www.w3.org/TR/prov-o/"
+  ],
+  "stops": [
+    { "name": "24fps 16mm Reels (c. 1970)", "at": [220, 270], "major": true, "note": "Raw collective footage filmed during the People's Republic of Rock and Roll occupation." },
+    { "name": "Ditzah's Edited Screening (Ch. 10)", "at": [440, 315], "major": true, "note": "Los Angeles screening restoring Frenesi's 24fps work and connection to Vond for Prairie." },
+    { "name": "Kunoichi Retreat Computer File (Ch. 8)", "at": [620, 355], "note": "Sisterhood archive where Prairie first searches her mother's dossier." },
+    { "name": "Takeshi's Business Card (Chs. 5 & 7)", "at": [780, 390], "note": "Carried by Prairie without reading its Japan Vibrating Palm history; recognized by DL at the wedding." },
+    { "name": "REX 84 Radio Recall & Claim (Ch. 15)", "at": [940, 420], "major": true, "note": "Vond's helicopter paternity claim cut short by federal radio order terminating REX 84 funding." },
+    { "name": "Witness Access Matrix", "at": [1226, 390], "note": "Contrasts Prairie's attested viewing/reading against carriage-only custody and unverified claims." }
+  ],
+  "spec": {
+    "title": "Vineland — 24fps Reels, Federal Files & Witness Access",
+    "work": "Vineland",
+    "edition": "Thomas Pynchon (1990) · Chapters 5–15",
+    "colophon": "PROV-O transmission audit separating filmed frames from off-camera deals, physical card custody from knowledge, and Thanatoid memory from federal radio orders.",
+    "anchors": [
+      "data/vineland-timeline/geography.json#vl-24fps-founded",
+      "data/vineland-timeline/geography.json#vl-kunoichi-archive",
+      "data/vineland-timeline/geography.json#vl-screening",
+      "data/vineland-timeline/geography.json#vl-budget-cut"
+    ],
+    "propositions": [
+      {
+        "id": "prop-weed-death",
+        "key": "weed-shooting",
+        "label": "Killing of Weed Atman (c. 1970)",
+        "summary": "How the informer rumor split PR³ and led Rex Snuvvle to shoot Weed while 24fps cameras rolled.",
+        "locator": "Chapters 10–12",
+        "evidence": "primary"
+      },
+      {
+        "id": "prop-frenesi-file",
+        "key": "frenesi-cover",
+        "label": "Frenesi's Informer File & Cover",
+        "summary": "Frenesi's hidden federal protection with Flash Fletcher versus the Sisterhood archive and DL's testimony.",
+        "locator": "Chapters 5–8",
+        "evidence": "primary"
+      },
+      {
+        "id": "prop-vond-paternity",
+        "key": "vond-claim",
+        "label": "Vond's Paternity Claim & REX 84",
+        "summary": "Brock Vond claims to be Prairie's father in the clearing until a federal radio recall aborts the operation.",
+        "locator": "Chapter 15 · Clearing",
+        "evidence": "disputed"
+      }
+    ],
+    "carriers": [
+      {
+        "id": "reels-24fps",
+        "label": "24fps 16mm Footage",
+        "medium": "16mm film reels",
+        "contentKey": "weed-shooting",
+        "locator": "Chapters 10–12 · PR³ filming",
+        "evidence": "primary",
+        "note": "Camera record shot by the 24fps collective during student revolt and the night Weed is killed.",
+        "color": "#1f5a7a"
+      },
+      {
+        "id": "ditzah-edit",
+        "label": "Ditzah's Edited Screening",
+        "medium": "edited film print",
+        "contentKey": "weed-shooting",
+        "derivedFrom": "reels-24fps",
+        "locator": "Chapter 10 · Los Angeles",
+        "evidence": "primary",
+        "note": "Assembled cut projected by editor Ditzah Pisk Feldman for Prairie, DL, and Takeshi.",
+        "color": "#2b6144"
+      },
+      {
+        "id": "kunoichi-file",
+        "label": "Kunoichi Computer File",
+        "medium": "retreat digital archive",
+        "contentKey": "frenesi-cover",
+        "locator": "Chapter 8 · Kunoichi Retreat",
+        "evidence": "primary",
+        "note": "Database dossier on Frenesi Gates navigated by Prairie at the Sisterhood retreat.",
+        "color": "#6a3a7a"
+      },
+      {
+        "id": "takeshi-card",
+        "label": "Takeshi's Business Card",
+        "medium": "printed business card",
+        "contentKey": "frenesi-cover",
+        "locator": "Chapters 5 & 7 · Card & Wedding",
+        "evidence": "primary",
+        "note": "Handed by Zoyd to Prairie; physically carried to the Wayvone wedding without disclosing DL's Japan debt.",
+        "color": "#7c4d1a"
+      },
+      {
+        "id": "rex84-radio",
+        "label": "REX 84 Radio & Oral Claim",
+        "medium": "helicopter radio & speech",
+        "contentKey": "vond-claim",
+        "locator": "Chapter 15 · Vond's Claim & Recall",
+        "evidence": "disputed",
+        "note": "Combines Vond's unverified oral paternity claim with the incoming federal recall cutting REX 84.",
+        "color": "#9c2f24"
+      }
+    ],
+    "witnesses": [
+      { "id": "w:frenesi", "name": "Frenesi Gates", "role": "24fps & Federal Witness", "color": "#1f5a7a", "note": "Filmed PR³, spread the informer rumor, and entered federal protection under Vond." },
+      { "id": "w:ditzah", "name": "Ditzah Pisk Feldman", "role": "24fps Film Editor", "color": "#2b6144", "note": "Preserves the 24fps footage in Los Angeles and screens it for Prairie in Ch. 10." },
+      { "id": "w:dl", "name": "DL Chastain", "role": "Kunoichi Protector", "color": "#6a3a7a", "note": "Rescued Frenesi from PREP, recognizes Takeshi's card, and guides Prairie through the archive." },
+      { "id": "w:prairie", "name": "Prairie Wheeler", "role": "Daughter & Investigator", "color": "#7c4d1a", "note": "Carries Takeshi's card, reads the Kunoichi file, views Ditzah's reels, and confronts Vond." },
+      { "id": "w:weed", "name": "Weed Atman", "role": "PR³ Leader (Thanatoid)", "color": "#3a5f6b", "note": "Remembers his final days at the Thanatoid gathering and joins Prairie's imagined picnic." },
+      { "id": "w:vond", "name": "Brock Vond", "role": "Federal Prosecutor", "color": "#9c2f24", "note": "Orchestrated PR³'s collapse, claims paternity in Ch. 15, and is recalled by REX 84 budget cut." }
+    ],
+    "actions": [
+      {
+        "id": "vl-a1",
+        "order": 1,
+        "actor": "Frenesi Gates",
+        "kind": "compose",
+        "carrier": "reels-24fps",
+        "claim": "24fps shoots 16mm reels of campus resistance and PR³ secession.",
+        "locator": "Chapters 10–11 · 24fps & PR³",
+        "evidence": "primary",
+        "refs": [0, 1]
+      },
+      {
+        "id": "vl-a2",
+        "order": 2,
+        "actor": "Frenesi Gates",
+        "recipient": "Weed Atman",
+        "kind": "forged",
+        "carrier": "reels-24fps",
+        "claim": "Frenesi circulates an informer rumor dividing Weed Atman from Rex Snuvvle.",
+        "locator": "Chapter 12 · The Informer Rumor",
+        "evidence": "disputed",
+        "transmission": "forged",
+        "refs": [0, 1]
+      },
+      {
+        "id": "vl-a3",
+        "order": 3,
+        "actor": "Ditzah Pisk Feldman",
+        "kind": "transcribe",
+        "carrier": "reels-24fps",
+        "output": "ditzah-edit",
+        "claim": "Ditzah edits and preserves surviving 24fps reels after PR³ dissolves.",
+        "locator": "Chapter 10 · Ditzah's Films",
+        "evidence": "primary",
+        "transmission": "copy",
+        "refs": [0, 1]
+      },
+      {
+        "id": "vl-a4",
+        "order": 4,
+        "actor": "Prairie Wheeler",
+        "recipient": "DL Chastain",
+        "kind": "carry",
+        "carrier": "takeshi-card",
+        "claim": "Prairie carries Takeshi's business card from Zoyd to the Wayvone wedding.",
+        "locator": "Chapters 5 & 7 · Takeshi's Card",
+        "evidence": "primary",
+        "transmission": "dispatch",
+        "refs": [0, 1]
+      },
+      {
+        "id": "vl-a5",
+        "order": 5,
+        "actor": "Prairie Wheeler",
+        "kind": "read",
+        "carrier": "kunoichi-file",
+        "claim": "Prairie queries Frenesi's file at the Kunoichi retreat while DL recounts her own past.",
+        "locator": "Chapter 8 · Frenesi's File",
+        "evidence": "primary",
+        "refs": [0, 1]
+      },
+      {
+        "id": "vl-a6",
+        "order": 6,
+        "actor": "Prairie Wheeler",
+        "kind": "hear",
+        "carrier": "ditzah-edit",
+        "claim": "Prairie watches and hears Ditzah's Los Angeles screening of PR³ and Vond.",
+        "locator": "Chapter 10 · Los Angeles Screening",
+        "evidence": "primary",
+        "refs": [0, 1]
+      },
+      {
+        "id": "vl-a7",
+        "order": 7,
+        "actor": "Weed Atman",
+        "recipient": "Prairie Wheeler",
+        "kind": "hearsay",
+        "carrier": "reels-24fps",
+        "claim": "At an imagined picnic outside ordinary time, Weed and Rex reconstruct the shooting with Prairie.",
+        "locator": "Chapter 12 · The Imagined Picnic",
+        "evidence": "inferred",
+        "transmission": "hearsay",
+        "refs": [0, 1]
+      },
+      {
+        "id": "vl-a8",
+        "order": 8,
+        "actor": "Brock Vond",
+        "recipient": "Prairie Wheeler",
+        "kind": "forged",
+        "carrier": "rex84-radio",
+        "claim": "Descending from a helicopter, Vond claims to be Prairie's father to draw her away.",
+        "locator": "Chapter 15 · Vond's Claim",
+        "evidence": "disputed",
+        "transmission": "forged",
+        "refs": [0, 1]
+      },
+      {
+        "id": "vl-a9",
+        "order": 9,
+        "actor": "Brock Vond",
+        "kind": "intercepted",
+        "carrier": "rex84-radio",
+        "claim": "Federal radio message reports REX 84 budget cut and recalls Vond mid-abduction.",
+        "locator": "Chapter 15 · The Recall Order",
+        "evidence": "primary",
+        "transmission": "intercepted",
+        "refs": [0, 1, 2]
+      }
+    ],
+    "attributions": [
+      {
+        "id": "attr-edit-scope",
+        "label": "Edited 16mm reels omit off-camera deals",
+        "speaker": "Modality Boundary",
+        "carrier": "ditzah-edit",
+        "status": "excluded",
+        "locator": "Chapter 10 · Los Angeles",
+        "note": "Film cuts prove presence behind the camera without recording Frenesi's unfilmed pacts with Vond."
+      },
+      {
+        "id": "attr-card-custody",
+        "label": "Card carriage connects Prairie to DL without prior reading",
+        "speaker": "Custody vs Access",
+        "carrier": "takeshi-card",
+        "status": "attested",
+        "locator": "Chapters 5 & 7",
+        "note": "Prairie bears Takeshi's card in physical custody; DL supplies the missing Japan context at the wedding."
+      },
+      {
+        "id": "attr-picnic-gap",
+        "label": "Imagined picnic lies outside ordinary chronology",
+        "speaker": "Thanatoid Boundary",
+        "carrier": "reels-24fps",
+        "status": "inferred",
+        "locator": "Chapter 12 · Seventh River",
+        "note": "Piece-by-piece Thanatoid reconstruction does not constitute contemporaneous documentary footage."
+      },
+      {
+        "id": "attr-paternity-dispute",
+        "label": "Vond's paternity assertion remains uncorroborated",
+        "speaker": "Clearing Confrontation",
+        "carrier": "rex84-radio",
+        "status": "disputed",
+        "locator": "Chapter 15 · Clearing",
+        "note": "Oral claim asserted under coercion and aborted by the REX 84 funding recall."
+      }
+    ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "All Testimony" },
+      { "id": "firsthand-only", "label": "Attested Access" },
+      { "id": "disputed-highlight", "label": "Rumors & Disputes" },
+      { "id": "channel-trace", "label": "Film & Copies" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Disclosure Step",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 9 Steps",
+      "stops": [
+        { "value": 0, "id": "vl-a1", "label": "1 · 24fps Films PR³", "detail": "Chs. 10–11 · 16mm footage" },
+        { "value": 1, "id": "vl-a2", "label": "2 · Informer Rumor Planted", "detail": "Ch. 12 · Disputed claim" },
+        { "value": 2, "id": "vl-a3", "label": "3 · Ditzah Cuts Print", "detail": "Ch. 10 · Edited copy" },
+        { "value": 3, "id": "vl-a4", "label": "4 · Prairie Carries Card", "detail": "Chs. 5 & 7 · Custody only" },
+        { "value": 4, "id": "vl-a5", "label": "5 · Kunoichi File Accessed", "detail": "Ch. 8 · Attested read" },
+        { "value": 5, "id": "vl-a6", "label": "6 · Los Angeles Screening", "detail": "Ch. 10 · Attested viewing" },
+        { "value": 6, "id": "vl-a7", "label": "7 · Imagined Picnic", "detail": "Ch. 12 · Inferred memory" },
+        { "value": 7, "id": "vl-a8", "label": "8 · Vond's Paternity Claim", "detail": "Ch. 15 · Disputed speech" },
+        { "value": 8, "id": "vl-a9", "label": "9 · REX 84 Radio Recall", "detail": "Ch. 15 · Aborted raid" }
+      ]
+    },
+    "lenses": [
+      { "id": "all", "label": "All Carriers & Witnesses", "group": "Scope" },
+      { "id": "reels-24fps", "label": "24fps 16mm Footage", "group": "Carriers" },
+      { "id": "ditzah-edit", "label": "Ditzah's Edited Print", "group": "Carriers" },
+      { "id": "kunoichi-file", "label": "Kunoichi Computer File", "group": "Carriers" },
+      { "id": "takeshi-card", "label": "Takeshi's Business Card", "group": "Carriers" },
+      { "id": "rex84-radio", "label": "REX 84 Radio & Claim", "group": "Carriers" },
+      { "id": "w:prairie", "label": "Prairie Wheeler", "group": "Witnesses" },
+      { "id": "w:frenesi", "label": "Frenesi Gates", "group": "Witnesses" },
+      { "id": "w:vond", "label": "Brock Vond", "group": "Witnesses" }
+    ],
+    "clickAction": "trace",
+    "presets": [
+      {
+        "id": "attested-archival-access",
+        "label": "Attested File & Film Access",
+        "note": "Isolates Prairie's directly narrated reading of the Kunoichi archive and viewing of Ditzah's edited reels.",
+        "mode": "firsthand-only"
+      },
+      {
+        "id": "rumors-and-vond-claim",
+        "label": "Informer Rumor, Picnic & Vond's Claim",
+        "note": "Highlights every disputed, forged, inferred, and intercepted step—from the informer rumor to the REX 84 radio recall.",
+        "mode": "disputed-highlight"
+      },
+      {
+        "id": "film-reel-derivation",
+        "label": "24fps Raw Footage to Edited Print",
+        "note": "Solos carrier creation and editorial copying from Frenesi's 1970 camera reels to Ditzah Pisk Feldman's screening cut.",
+        "mode": "channel-trace"
+      },
+      {
+        "id": "trace-prairie-provenance",
+        "label": "Witness Trace · Prairie Wheeler",
+        "note": "Runs directed provenance BFS on Prairie to connect Takeshi's card, the Kunoichi file, Ditzah's screening, and Vond's clearing.",
+        "focusId": "w:prairie"
+      },
+      {
+        "id": "step-rex84-recall",
+        "label": "Ch. 15 · REX 84 Budget Recall",
+        "note": "Scrubs disclosure to the closing radio order cutting REX 84 funding and halting Brock Vond.",
+        "step": 8,
+        "focusId": "vl-a9"
+      }
+    ]
+  }
+}

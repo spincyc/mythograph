@@ -1,0 +1,355 @@
+{
+  "chart": "diagram",
+  "archetype": "testimony",
+  "preferDark": true,
+  "kicker": "MYTHOGRAPH · TESTIMONY & TRANSMISSION GRAPH · OUTER DARK",
+  "subtitle": "Rumor, Accusation & the Triune's Wake — Lies at the Cabin, Displaced Mob Blame & Off-Stage Gaps",
+  "edition": "CORMAC MCCARTHY · OUTER DARK (1968) · SEPICH DIVISION INDEX (PP. 3–242)",
+  "sources": [
+    "https://www.everand.com/book/769510658/Outer-Dark",
+    "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=1",
+    "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=3",
+    "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=5",
+    "https://en.wikipedia.org/wiki/Outer_Dark"
+  ],
+  "note": "PROV-O testimony and transmission graph for Cormac McCarthy's Outer Dark (1968), grounded in the opening cabin preview (plates-public-records) and John Sepich's division index (pp. 3–242). Distinguishes firsthand attested witness knowledge (Rinthy exposing the empty grave, the tinker following river tracks, the bearded leader's killing at the second fire) from Culla's falsified reports (dismissing the tinker's bonnets, fabricating the infant's burial), displaced mob hearsay blaming Culla for crimes committed off-road by the italic-interlude Triune, and structural silences (the unwitnessed hanging of the tinker and Culla letting the blind man walk toward the dead swamp unwarned).",
+  "stops": [
+    { "name": "Cabin Doorway · Bonnets & Three-Day Gap", "at": [180, 260], "major": true, "note": "Outer Dark pp. 6–15: Tinker offers bonnets and calls after Culla; Culla dismisses the goods to Rinthy and refuses to send for help three days later." },
+    { "name": "False Burial & Empty Grave", "at": [330, 260], "major": true, "note": "Outer Dark pp. 24–33: Culla disturbs earth with an axe claiming the infant died; Rinthy digs bare-handed and exposes the lie." },
+    { "name": "Tinker's Cart & Wet-Nurse Trail", "at": [480, 260], "major": true, "note": "Outer Dark pp. 19–23, 184–194: Tinker tracks the abandoned infant by the river, finds a nurse, and later refuses Rinthy citing months of costs." },
+    { "name": "Salter's Boots & Italic Interludes", "at": [640, 260], "major": true, "note": "Outer Dark pp. 35–51, 157–183: Missing farm tools and stolen boots connect Culla's flight to the Triune, who take the boots at the first fire." },
+    { "name": "Cheatham Graves, Clark's Store & Drovers", "at": [810, 260], "major": true, "note": "Outer Dark pp. 78–146, 213–227: Exhumed coffins, hanged millhands/Clark, and the hog stampede trigger accusations against wandering Culla." },
+    { "name": "Second Campfire & Unwitnessed Hanging", "at": [980, 260], "major": true, "note": "Outer Dark pp. 229–238: The tinker hangs in a tree in an off-stage gap; the Triune slay the infant before Culla; Rinthy later finds charred bones." },
+    { "name": "Blind Traveler & Dead Swamp Silence", "at": [1140, 260], "major": true, "note": "Outer Dark pp. 239–242: Years later a blind traveler recalls an eclipse outcry; Culla lets him continue toward the swamp without a word." }
+  ],
+  "spec": {
+    "work": "Outer Dark",
+    "title": "RUMOR, ACCUSATION & THE TRIUNE'S WAKE",
+    "subtitle": "Separating Firsthand Access, Falsified Cabin Reports, Displaced Mob Hearsay & Off-Stage Gaps",
+    "kicker": "MYTHOGRAPH · TESTIMONY & TRANSMISSION GRAPH",
+    "edition": "CORMAC MCCARTHY · OUTER DARK (1968) · PP. 3–242",
+    "anchors": ["od-eclipse", "od-visitor", "od-empty-grave", "od-squire-murder", "od-cheatham-graves", "od-campfire-one", "od-tinker-hanged", "od-blind-man"],
+    "colophon": "PROV-O audit: an open arrow marks carriage or rumor without witnessed proof; Culla's false reports, the Triune's off-stage crimes, and Culla's final silence keep explicit epistemic bounds.",
+    "propositions": [
+      {
+        "id": "prop-birth",
+        "key": "birth-exposure",
+        "label": "Infant Born & Abandoned in Woods",
+        "summary": "Culla refuses a midwife 3 days after the tinker's visit, delivers the boy in March, abandons him in the storm, and conceals his survival.",
+        "locator": "pp. 6–25 (od-visitor, od-birth, od-exposure)",
+        "evidence": "primary"
+      },
+      {
+        "id": "prop-triune",
+        "key": "triune-wake",
+        "label": "The Triune's Crimes Trailing Culla",
+        "summary": "Italic interludes reveal three unnamed killers murdering Salter, millhands, and Clark, while local crowds misattribute the trail of bodies to Culla.",
+        "locator": "pp. 35, 50–51, 95, 131–146",
+        "evidence": "primary"
+      },
+      {
+        "id": "prop-clearing",
+        "key": "clearing-reckoning",
+        "label": "Second Fire, Dead Child & Road Echo",
+        "summary": "The tinker is found already hanging off-stage; the bearded leader kills the boy; years later a blind man echoes Culla's eclipse dream before the swamp.",
+        "locator": "pp. 229–242 (od-tinker-hanged, od-blind-man)",
+        "evidence": "primary"
+      }
+    ],
+    "carriers": [
+      {
+        "id": "cr-cabin-lie",
+        "label": "Cabin Talk & False Grave",
+        "medium": "oral + shallow earth",
+        "contentKey": "birth-exposure",
+        "locator": "pp. 6–33",
+        "evidence": "disputed",
+        "note": "Doorway dismissal of the tinker's bonnets, refusal to fetch help three days later, and axe-disturbed earth claimed as a grave."
+      },
+      {
+        "id": "cr-tinker-cart",
+        "label": "Tinker's Cart & Tracks",
+        "medium": "physical custody",
+        "contentKey": "birth-exposure",
+        "locator": "pp. 19–23, 184–194",
+        "evidence": "primary",
+        "note": "Tracks near the river lead the tinker to the infant; nursing trail carries the child across the Appalachian roads for roughly eight months."
+      },
+      {
+        "id": "cr-salter-boots",
+        "label": "Salter's Boots & Farm Tools",
+        "medium": "material evidence",
+        "contentKey": "triune-wake",
+        "locator": "pp. 35–51, 157–183",
+        "evidence": "primary",
+        "note": "Stolen spade/brush hook and Squire Salter's boots physically link Culla's flight to the Triune, who strip the boots off him at the first fire."
+      },
+      {
+        "id": "cr-mob-hearsay",
+        "label": "Town Rumors & Accusations",
+        "medium": "public hearsay",
+        "contentKey": "triune-wake",
+        "derivedFrom": "cr-salter-boots",
+        "locator": "pp. 78–146, 213–227",
+        "evidence": "inferred",
+        "note": "Derived suspicion in Cheatham, at Clark's store, and among hog drovers: crowds see graves, hanged bodies, and Culla fleeing, inferring guilt without witnessing the Triune."
+      },
+      {
+        "id": "cr-clearing-echo",
+        "label": "Dead Fire & Blind Man's Tale",
+        "medium": "charred site + oral memory",
+        "contentKey": "clearing-reckoning",
+        "derivedFrom": "cr-tinker-cart",
+        "locator": "pp. 229–242",
+        "evidence": "inferred",
+        "note": "Combines the unwitnessed hanging of the tinker, the child's charred bones discovered later by Rinthy, and the blind traveler's years-later road recollection."
+      }
+    ],
+    "witnesses": [
+      { "id": "w-culla", "name": "Culla Holme", "role": "Brother · Conceals & Flees", "note": "Dismisses the tinker's goods, fakes the burial, steals Salter's boots, is accused by townsfolk, and lets the blind traveler walk into the swamp unwarned." },
+      { "id": "w-rinthy", "name": "Rinthy Holme", "role": "Sister · Seeks the Child", "note": "Exposes the empty grave bare-handed, testifies to the March birth six months later, confronts the tinker, and finds the small rib cage at the dead fire." },
+      { "id": "w-tinker", "name": "The Tinker", "role": "Peddler & Carrier of Infant", "note": "Offers bonnets at the cabin, rescues the abandoned boy by river tracks, refuses to yield him citing nursing costs, and hangs off-stage at the second fire." },
+      { "id": "w-triune", "name": "The Triune", "role": "Three Italic-Interlude Killers", "note": "Bearded leader, Harmon, and mute companion who steal farm tools, murder Salter and Clark, take Salter's boots, and slay the child." },
+      { "id": "w-crowds", "name": "Townsfolk & Drovers", "role": "Cheatham, Clark's & Cliff Mob", "note": "Local witnesses to exhumed coffins, hanged men, and the hog stampede who pursue Culla on suspicion without ever perceiving the Triune." },
+      { "id": "w-doctor", "name": "Cheatham Doctor", "role": "Medical Witness (p. 147)", "note": "Hears Rinthy's direct account six months after March that her child was born and taken while she has no home." },
+      { "id": "w-blind", "name": "Blind Traveler", "role": "Closing Road Witness (p. 239)", "note": "Recalls a healing preacher and a man's eclipse outcry years later; walks past silent Culla toward the road's end in the swamp." }
+    ],
+    "actions": [
+      {
+        "id": "act-01-bonnets",
+        "order": 1,
+        "actor": "Culla Holme",
+        "recipient": "Rinthy Holme",
+        "kind": "forged",
+        "carrier": "cr-cabin-lie",
+        "claim": "Blanket dismissal of tinker's goods despite offered bonnets; refuses help 3 days later",
+        "locator": "pp. 6–15 (plates-public-records)",
+        "evidence": "disputed",
+        "note": "An offer of bonnets proves nothing about cocoa, yet Culla's sweeping denial masks the visit; three days later he rejects her plea to send for help."
+      },
+      {
+        "id": "act-02-false-grave",
+        "order": 2,
+        "actor": "Culla Holme",
+        "recipient": "Rinthy Holme",
+        "kind": "forged",
+        "carrier": "cr-cabin-lie",
+        "claim": "Disturbs shallow earth with an axe and tells Rinthy the infant died",
+        "locator": "pp. 24–25 (od-lie)",
+        "evidence": "disputed",
+        "note": "Fabricated grave marker designed to end Rinthy's inquiry while the infant is already alive in the tinker's cart."
+      },
+      {
+        "id": "act-03-empty-grave",
+        "order": 3,
+        "actor": "Rinthy Holme",
+        "kind": "read",
+        "carrier": "cr-cabin-lie",
+        "claim": "Digs bare-handed into the shallow earth and exposes Culla's lie",
+        "locator": "pp. 29–33 (od-empty-grave)",
+        "evidence": "primary",
+        "note": "Direct physical verification refuting Culla's report and launching Rinthy's search along the roads."
+      },
+      {
+        "id": "act-04-tinker-rescue",
+        "order": 4,
+        "actor": "The Tinker",
+        "kind": "carry",
+        "carrier": "cr-tinker-cart",
+        "claim": "Follows river tracks to the abandoned boy and carries him to find a wet-nurse",
+        "locator": "pp. 19–23 (od-tinker-rescue)",
+        "evidence": "primary",
+        "note": "Physical custody established by tracks and cry—yet the tinker's vague stay near the cabin never certified his exact location three days after the visit."
+      },
+      {
+        "id": "act-05-boots-transfer",
+        "order": 5,
+        "actor": "Culla Holme",
+        "recipient": "The Triune",
+        "kind": "dispatch",
+        "carrier": "cr-salter-boots",
+        "claim": "Flees with Salter's boots; Triune intercept Salter and later strip the boots at the 1st fire",
+        "locator": "pp. 37–51, 157–183 (od-squire-boots, od-campfire-one)",
+        "evidence": "inferred",
+        "note": "Material trace linking Culla's theft to the Triune's murder of Salter; at the first campfire the bearded leader calls Harmon and redistributes the boots."
+      },
+      {
+        "id": "act-06-mob-rumors",
+        "order": 6,
+        "actor": "Townsfolk & Drovers",
+        "recipient": "Culla Holme",
+        "kind": "transcribe",
+        "carrier": "cr-salter-boots",
+        "output": "cr-mob-hearsay",
+        "claim": "Blame Culla for exhumed coffins in Cheatham, Clark's hanging & the cliff stampede",
+        "locator": "pp. 78–146, 213–227 (od-cheatham-graves, od-hog-stampede)",
+        "evidence": "inferred",
+        "transmission": "hearsay",
+        "note": "Public suspicion converts physical aftermath (coffins, bodies, fugitive appearance) into repeated accusations against Culla without witnessing the Triune."
+      },
+      {
+        "id": "act-07-doctor-report",
+        "order": 7,
+        "actor": "Rinthy Holme",
+        "recipient": "Cheatham Doctor",
+        "kind": "report",
+        "carrier": "cr-tinker-cart",
+        "claim": "Reports March birth six months prior and continuing milk while homeless on the road",
+        "locator": "pp. 147–156 (od-cheatham-doctor)",
+        "evidence": "primary",
+        "note": "Firsthand testimony anchoring the novel's sole explicit seasonal clock (March birth -> six months later)."
+      },
+      {
+        "id": "act-08-tinker-refusal",
+        "order": 8,
+        "actor": "The Tinker",
+        "recipient": "Rinthy Holme",
+        "kind": "report",
+        "carrier": "cr-tinker-cart",
+        "claim": "Invokes months of nursing costs and refuses to surrender the child",
+        "locator": "pp. 184–194 (od-refusal)",
+        "evidence": "primary",
+        "note": "Direct confrontation confirming the boy's survival (~8 months?) while blocking Rinthy's recovery."
+      },
+      {
+        "id": "act-09-second-fire",
+        "order": 9,
+        "actor": "The Triune",
+        "recipient": "Culla Holme",
+        "kind": "transcribe",
+        "carrier": "cr-tinker-cart",
+        "output": "cr-clearing-echo",
+        "claim": "Tinker hangs in off-stage gap; bearded leader rejects Culla's denial and slays the boy",
+        "locator": "pp. 229–238 (od-tinker-hanged, od-infant-slain, od-charred-bones)",
+        "evidence": "primary",
+        "note": "The tinker's hanging occurs in an explicit narrative gap between scenes; Rinthy later arrives at the dead fire and finds only small charred bones."
+      },
+      {
+        "id": "act-10-blind-road",
+        "order": 10,
+        "actor": "Blind Traveler",
+        "recipient": "Culla Holme",
+        "kind": "hear",
+        "carrier": "cr-clearing-echo",
+        "claim": "Recalls healing preacher & eclipse outcry; Culla lets him walk toward the swamp silently",
+        "locator": "pp. 239–242 (od-blind-man, od-dead-swamp)",
+        "evidence": "inferred",
+        "transmission": "delayed",
+        "note": "Years-later oral echo of Culla's opening dream terminates in willful silence as Culla withholds any warning of the swamp ahead."
+      }
+    ],
+    "attributions": [
+      {
+        "id": "attr-bonnet-gap",
+        "label": "Doorway inventory clash: bonnets offered vs. Culla's blanket denial",
+        "speaker": "Cabin Limit (pp. 6–15)",
+        "carrier": "cr-cabin-lie",
+        "status": "disputed",
+        "locator": "pp. 6–15",
+        "note": "Offered bonnets prove nothing about cocoa, nor does the requested helper receive a secure identity in the cabin exchange."
+      },
+      {
+        "id": "attr-displaced-blame",
+        "label": "Displaced blame: crowds accuse Culla while Triune kill in italic interludes",
+        "speaker": "Public Hearsay vs. Interludes",
+        "carrier": "cr-mob-hearsay",
+        "status": "inferred",
+        "locator": "pp. 35, 78–146, 213–227",
+        "note": "Townsfolk at Cheatham, Clark's store, and the hog bluff infer Culla's guilt from proximity and flight, never witnessing the three men."
+      },
+      {
+        "id": "attr-hanging-gap",
+        "label": "Off-stage narrative gap: tinker already hanging before Culla reaches fire",
+        "speaker": "Unwitnessed Interval",
+        "carrier": "cr-clearing-echo",
+        "status": "excluded",
+        "locator": "pp. 229–236",
+        "note": "The last italic passage shows the tinker waking to three men; the hanging itself falls strictly between scenes before Culla arrives."
+      },
+      {
+        "id": "attr-swamp-silence",
+        "label": "Open endpoint: Culla withholds warning as blind man walks toward swamp",
+        "speaker": "Terminal Silence",
+        "carrier": "cr-clearing-echo",
+        "status": "inferred",
+        "locator": "pp. 239–242",
+        "note": "Preserves silence as an explicit open endpoint: the novel closes without narrating what befalls the blind traveler ahead."
+      }
+    ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "All Testimony" },
+      { "id": "firsthand-only", "label": "Attested Access" },
+      { "id": "disputed-highlight", "label": "Lies, Rumors & Gaps" },
+      { "id": "channel-trace", "label": "Carrier Derivations" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Disclosure Step",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 10 Testimony Steps (pp. 3–242)",
+      "stops": [
+        { "value": 0, "id": "act-01-bonnets", "label": "1 · Cabin Bonnet Dismissal", "detail": "pp. 6–15 · Culla denies goods & refuses help after 3 days" },
+        { "value": 1, "id": "act-02-false-grave", "label": "2 · False Axe-Cut Burial", "detail": "pp. 24–25 · Culla fabricates infant's grave" },
+        { "value": 2, "id": "act-03-empty-grave", "label": "3 · Rinthy Exposes Grave", "detail": "pp. 29–33 · Bare-handed verification refutes lie" },
+        { "value": 3, "id": "act-04-tinker-rescue", "label": "4 · Tinker Follows Tracks", "detail": "pp. 19–23 · Takes infant to cart & seeks wet-nurse" },
+        { "value": 4, "id": "act-05-boots-transfer", "label": "5 · Salter's Boots -> Triune", "detail": "pp. 37–51, 157–183 · Material trace & 1st campfire" },
+        { "value": 5, "id": "act-06-mob-rumors", "label": "6 · Mob Rumors & Blame", "detail": "pp. 78–146, 213–227 · Coffins, Clark & stampede hearsay" },
+        { "value": 6, "id": "act-07-doctor-report", "label": "7 · Rinthy & Doctor (6 Mo)", "detail": "pp. 147–156 · Attested March-birth seasonal clock" },
+        { "value": 7, "id": "act-08-tinker-refusal", "label": "8 · Tinker Refuses Child", "detail": "pp. 184–194 · Invokes months of nursing costs" },
+        { "value": 8, "id": "act-09-second-fire", "label": "9 · Second Fire & Gap", "detail": "pp. 229–238 · Unwitnessed hanging & child slain" },
+        { "value": 9, "id": "act-10-blind-road", "label": "10 · Blind Man & Silence", "detail": "pp. 239–242 · Eclipse echo ends at dead swamp" }
+      ]
+    },
+    "lenses": [
+      { "id": "all", "label": "All Carriers & Witnesses", "group": "Provenance" },
+      { "id": "cr-cabin-lie", "label": "Cabin Talk & False Grave", "group": "Carriers" },
+      { "id": "cr-tinker-cart", "label": "Tinker's Cart & Tracks", "group": "Carriers" },
+      { "id": "cr-salter-boots", "label": "Salter's Boots & Tools", "group": "Carriers" },
+      { "id": "cr-mob-hearsay", "label": "Town Rumors & Accusations", "group": "Carriers" },
+      { "id": "w-culla", "label": "Culla Holme", "group": "Witnesses" },
+      { "id": "w-rinthy", "label": "Rinthy Holme", "group": "Witnesses" },
+      { "id": "w-triune", "label": "The Triune", "group": "Witnesses" }
+    ],
+    "clickAction": "trace",
+    "presets": [
+      {
+        "id": "attested-firsthand-witnesses",
+        "label": "Attested Firsthand Access Only",
+        "note": "Isolates directly narrated observation and confrontation (Rinthy's empty grave, doctor's visit, tinker's refusal, second fire) while dimming lies and mob hearsay.",
+        "mode": "firsthand-only"
+      },
+      {
+        "id": "lies-rumors-and-offstage-gaps",
+        "label": "Lies, Displaced Rumors & Silences",
+        "note": "Highlights Culla's falsified cabin reports, displaced town accusations trailing the Triune, and the delayed silence before the dead swamp.",
+        "mode": "disputed-highlight"
+      },
+      {
+        "id": "rinthy-search-provenance",
+        "label": "Rinthy Holme · Provenance Trace",
+        "note": "Traces Rinthy's verified chain from exposing the empty grave through the Cheatham doctor's six-month clock and the tinker's refusal.",
+        "focusId": "w-rinthy"
+      },
+      {
+        "id": "salter-boots-and-triune-wake",
+        "label": "Salter's Boots -> Mob Hearsay Chain",
+        "note": "Follows how stolen physical evidence (Salter's boots and farm tools) branches into town accusations while the Triune strike off-road.",
+        "lens": "cr-salter-boots"
+      },
+      {
+        "id": "second-fire-reckoning",
+        "label": "Step 9 · Second Fire & Unwitnessed Hanging",
+        "note": "Advances disclosure to the clearing where the tinker hangs in an off-stage gap and the bearded leader refutes Culla's denial.",
+        "step": 8,
+        "focusId": "act-09-second-fire"
+      }
+    ]
+  }
+}

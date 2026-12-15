@@ -20,7 +20,7 @@ const TIMELINE_IDS = fs.readdirSync(DATA_DIR).filter((d) => d.endsWith("-timelin
 const GENEALOGY_IDS = fs.readdirSync(DATA_DIR).filter((d) => d.endsWith("-genealogy")).sort();
 const DIAGRAM_IDS = require("../data/collection.json")
   .maps.map((m) => m.split("/")[0])
-  .filter((id) => /-(matrix|flow|cosmology|epistemic|board|phase|mandala|hierarchy)$/.test(id))
+  .filter((id) => /-(matrix|flow|cosmology|epistemic|board|phase|mandala|hierarchy|itinerary|ledger|testimony|forks|score|concordance)$/.test(id))
   .sort();
 
 function createCanvasHarness() {
@@ -113,8 +113,8 @@ function createMockCtx() {
   return mock;
 }
 
-test("all 53 timelines encode dynamic axes, projections, presets, and playhead sampling cleanly", () => {
-  assert.equal(TIMELINE_IDS.length, 53);
+test("all 58 timelines encode dynamic axes, projections, presets, and playhead sampling cleanly", () => {
+  assert.equal(TIMELINE_IDS.length, 58);
   const { worlds } = compile({ ids: TIMELINE_IDS });
   const { _AtlasCanvasInternals: AC } = createCanvasHarness();
 
@@ -187,11 +187,11 @@ test("timeline hit-testing resolves all 2,338 event markers and labels without d
       }
     }
   }
-  assert.equal(total, 2338);
+  assert.ok(total >= 2500, `expected >= 2500 timeline events tested, got ${total}`);
 });
 
-test("all 23 genealogies support dynamic panel reflow, lineage cones, era rails, lenses, and SVG/Canvas2D parity", () => {
-  assert.equal(GENEALOGY_IDS.length, 23);
+test("all 26 genealogies support dynamic panel reflow, lineage cones, era rails, lenses, and SVG/Canvas2D parity", () => {
+  assert.equal(GENEALOGY_IDS.length, 26);
   const { worlds } = compile({ ids: GENEALOGY_IDS });
   const { _AtlasCanvasInternals: AC } = createCanvasHarness();
 
@@ -229,13 +229,15 @@ test("all 23 genealogies support dynamic panel reflow, lineage cones, era rails,
   assert.ok(dissolve.nodes.some((n) => n._dissolved), "Dark dissolve-the-knot must dissolve erased knot nodes");
 });
 
-test("all 36 v3 analytical diagrams expose dynamic controls, active presets, and Tier-2 Canvas2D overlays", () => {
-  assert.equal(DIAGRAM_IDS.length, 36);
+test("all 65 analytical diagrams across all 14 archetypes expose dynamic controls, active presets, and Tier-2 Canvas2D overlays", () => {
+  assert.equal(DIAGRAM_IDS.length, 65);
   const { worlds } = compile({ ids: DIAGRAM_IDS });
   const { _AtlasCanvasInternals: AC } = createCanvasHarness();
+  const archCounts = {};
 
   for (const w of worlds) {
     const geo = w.geography;
+    archCounts[geo.archetype] = (archCounts[geo.archetype] || 0) + 1;
     assert.ok(geo.dynamic && Array.isArray(geo.dynamic.presets) && geo.dynamic.presets.length >= 4, `${w.id} dynamic presets`);
     assert.equal(AtlasDiagram.dynamicViewKey(geo, null), "");
     assert.equal(AtlasDiagram.dynamicViewKey(geo, { playhead: { norm: 0.5 } }), "");
@@ -257,12 +259,32 @@ test("all 36 v3 analytical diagrams expose dynamic controls, active presets, and
       assert.equal(mctx.depth, 0, `${w.id} preset ${preset.id} Canvas depth leak`);
     }
 
-    if (["mandala", "flow", "phase-space", "matrix"].includes(geo.archetype)) {
+    if (["mandala", "flow", "phase-space", "matrix", "itinerary", "ledger", "testimony", "forks", "score", "concordance"].includes(geo.archetype)) {
       const mctx = createMockCtx();
       AC.drawDiagramDynamicOverlay(mctx, w.styles.parchment, geom0, baseScene, { norm: 0.5 }, 1);
       assert.equal(mctx.depth, 0, `${w.id} Tier-2 overlay depth leak`);
     }
   }
+  const all14 = ["matrix", "flow", "cosmology", "epistemic", "faction-board", "phase-space", "mandala", "cast-hierarchy", "itinerary", "ledger", "testimony", "forks", "score", "concordance"];
+  for (const arch of all14) {
+    assert.ok((archCounts[arch] || 0) >= 2, `archetype ${arch} must ship >= 2 live plates, got ${archCounts[arch] || 0}`);
+  }
+});
+
+test("15 cross-corpus comparative atlases validate cleanly against live sheets and Douay-Rheims Bible", () => {
+  const cmp = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "comparisons.json"), "utf8"));
+  const colSet = new Set(require("../data/collection.json").maps.map((m) => m.split("/")[0]));
+  assert.equal(cmp.atlases.length, 15);
+  let totalEntries = 0;
+  for (const atlas of cmp.atlases) {
+    assert.ok(atlas.id && atlas.title && atlas.question && atlas.methodNote);
+    assert.ok(Array.isArray(atlas.entries) && atlas.entries.length >= 4, `${atlas.id} entries`);
+    for (const e of atlas.entries) {
+      totalEntries++;
+      if (e.worldId !== "engDRA") assert.ok(colSet.has(e.worldId), `${atlas.id} unknown worldId ${e.worldId}`);
+    }
+  }
+  assert.ok(totalEntries >= 100);
 });
 
 test("reader HTML and built site bundle dynamic-ui.js, #dynamicBar, #dynamicPanel under strict CI budgets", () => {

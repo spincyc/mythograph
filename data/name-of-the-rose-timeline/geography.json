@@ -1,0 +1,1774 @@
+{
+  "chart": "timeline",
+  "archetype": "clock",
+  "cartouche": [
+    290,
+    36
+  ],
+  "calendar": "Nov 1327 · Canonical Hours",
+  "sources": [
+    "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf",
+    "https://store.veritaspress.com/site/assets/Downloads/305453-the-name-of-the-rose-lis.pdf",
+    "https://www.perlego.com/book/3185823/the-name-of-the-rose-pdf"
+  ],
+  "note": "Projects all seven days of late November 1327 across Eco’s editorial Note estimates for the Benedictine Canonical Hours (Matins 02:30–03:00, Lauds 05:00–06:00, Prime ~07:30, Terce ~09:00, Sext ~12:00, Nones 14:00–15:00, Vespers ~16:30, Compline ~18:00, plus Night), preserving Day III’s combined Lauds–Prime rubric, Adso’s explicit doubt at Day VI Lauds, both distinct Day VII Night sections, and the retrospective frame outside the seven-day grid.",
+  "chronology": {
+    "basis": "Follows William Weaver’s English translation of Umberto Eco’s forty-seven sections spanning seven days of late November 1327, anchored by the editorial Note’s November local liturgical office schedule in minutes from midnight.",
+    "uncertainty": "The Note gives approximate ranges for Matins, Lauds, and Nones and near-hour cues for the other offices; it supplies no independent clock timestamp for arrival, Day VI Lauds carries Adso’s express doubt over the hour, and Day VII divides into two unclocked successive sections both titled Night before the Last Page steps outside the seven-day grid.",
+    "travel": "The editorial frame (Prague 1968), elderly Adso’s Melk Prologue, Fra Dolcino’s 1307 defeat, and Adelmo’s pre-arrival fall sit in the left prologue margin, while the Last Page spans three days of fire and Adso’s much later return.",
+    "refs": [
+      0,
+      1,
+      2
+    ]
+  },
+  "clock": {
+    "t0": 0,
+    "t1": 10080,
+    "stepMajor": 1440,
+    "stepMinor": 360,
+    "format": "HH:MM",
+    "prologue": {
+      "label": "Frame & Past",
+      "dates": "1307 · 1327 · 1968",
+      "width": 122,
+      "t0": -1440,
+      "t1": 0
+    },
+    "phases": [
+      {
+        "label": "Day I · Arrival",
+        "t0": 0,
+        "t1": 1440,
+        "tone": "dawn"
+      },
+      {
+        "label": "Day II · Venantius",
+        "t0": 1440,
+        "t1": 2880,
+        "tone": "morning"
+      },
+      {
+        "label": "Day III · Berengar",
+        "t0": 2880,
+        "t1": 4320,
+        "tone": "noon"
+      },
+      {
+        "label": "Day IV · Cipher",
+        "t0": 4320,
+        "t1": 5760,
+        "tone": "afternoon"
+      },
+      {
+        "label": "Day V · Inquisition",
+        "t0": 5760,
+        "t1": 7200,
+        "tone": "dusk"
+      },
+      {
+        "label": "Day VI · Malachi",
+        "t0": 7200,
+        "t1": 8640,
+        "tone": "evening"
+      },
+      {
+        "label": "Day VII · Fire",
+        "t0": 8640,
+        "t1": 10080,
+        "tone": "night"
+      }
+    ],
+    "chimes": [
+      {
+        "t": 0,
+        "label": "Day I",
+        "major": true
+      },
+      {
+        "t": 1440,
+        "label": "Day II",
+        "major": true
+      },
+      {
+        "t": 2880,
+        "label": "Day III",
+        "major": true
+      },
+      {
+        "t": 4320,
+        "label": "Day IV",
+        "major": true
+      },
+      {
+        "t": 5760,
+        "label": "Day V",
+        "major": true
+      },
+      {
+        "t": 7200,
+        "label": "Day VI",
+        "major": true
+      },
+      {
+        "t": 8640,
+        "label": "Day VII",
+        "major": true
+      }
+    ],
+    "dial": {
+      "startAngle": 15,
+      "sweep": 330,
+      "innerLabel": "Nov 1327 · Seven Days",
+      "secondaryCalendarLabel": "Matins → Compline · 47 Sections"
+    }
+  },
+  "axis": {
+    "ticks": [
+      {
+        "t": 450,
+        "label": "Day I",
+        "sublabel": "Prime–Comp.",
+        "major": true
+      },
+      {
+        "t": 1605,
+        "label": "Day II",
+        "sublabel": "Matins–Night",
+        "major": true
+      },
+      {
+        "t": 3270,
+        "label": "Day III",
+        "sublabel": "Lauds–Night",
+        "major": true
+      },
+      {
+        "t": 4650,
+        "label": "Day IV",
+        "sublabel": "Lauds–Night",
+        "major": true
+      },
+      {
+        "t": 6210,
+        "label": "Day V",
+        "sublabel": "Prime–Comp.",
+        "major": true
+      },
+      {
+        "t": 7365,
+        "label": "Day VI",
+        "sublabel": "Matins–Comp.",
+        "major": true
+      },
+      {
+        "t": 8800,
+        "label": "Day VII",
+        "sublabel": "Night 1 & 2",
+        "major": true
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "id": "nr-inquiry",
+      "label": "William & Adso · Inquiry",
+      "sublabel": "Survey, Cipher & Method",
+      "yTop": 148,
+      "yBottom": 314,
+      "kind": "personal",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "nr-codex",
+      "label": "Poisoned Codex & Library",
+      "sublabel": "Poetics Book II & Finis Africae",
+      "yTop": 321,
+      "yBottom": 513,
+      "kind": "world",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "nr-deaths",
+      "label": "Seven Deaths & Trumpets",
+      "sublabel": "Apparent Apocalypse vs. Cause",
+      "yTop": 520,
+      "yBottom": 695,
+      "kind": "thread",
+      "tint": "#742c94"
+    },
+    {
+      "id": "nr-abbey",
+      "label": "Abbey, Empire & Frame",
+      "sublabel": "Disputation, Inquisition & Melk",
+      "yTop": 702,
+      "yBottom": 922,
+      "kind": "faction",
+      "tint": "#b57d18"
+    }
+  ],
+  "spans": [
+    {
+      "id": "sp-1",
+      "label": "Labyrinth Survey & Mirror Riddle",
+      "track": "nr-inquiry",
+      "t0": 2745,
+      "t1": 8410,
+      "kind": "quest",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar",
+        "Days 4–5 · Cipher, Disputation & Inquisition",
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "note": "From losing their bearings on Day II Night through the 56-room exterior survey (III Nones) and reaching the sealed Mirror (IV After Compline) to unlocking it via ‘quatuor’ (VI After Compline).",
+      "actors": [
+        "william",
+        "adso"
+      ]
+    },
+    {
+      "id": "sp-2",
+      "label": "Poetics Book II · Custody Chain",
+      "track": "nr-codex",
+      "t0": 1605,
+      "t1": 9160,
+      "kind": "location",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar",
+        "Days 4–5 · Cipher, Disputation & Inquisition",
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "note": "Mundane chain of custody of the poisoned Greek codex: Venantius → Berengar → Severinus (unread) → Malachi → Jorge.",
+      "actors": [
+        "venantius",
+        "berengar",
+        "severinus",
+        "malachi",
+        "jorge"
+      ]
+    },
+    {
+      "id": "sp-3",
+      "label": "False Apocalypse-Trumpet Reading",
+      "track": "nr-deaths",
+      "t0": 2460,
+      "t1": 8800,
+      "kind": "era",
+      "certainty": "disputed",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar",
+        "Days 4–5 · Cipher, Disputation & Inquisition",
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "note": "Alinardo’s warning on Day II After Vespers leads William to fit heterogeneous deaths onto Revelation’s Seven Trumpets until Jorge dismantles the illusion on Day VII Night 1.",
+      "actors": [
+        "william",
+        "jorge"
+      ]
+    },
+    {
+      "id": "sp-4",
+      "label": "Imperial–Papal Meeting & Inquisition",
+      "track": "nr-abbey",
+      "t0": 5130,
+      "t1": 6870,
+      "kind": "war",
+      "books": [
+        "Days 4–5 · Cipher, Disputation & Inquisition"
+      ],
+      "note": "Arrival of Minorite and Papal legations, arrest of Salvatore and the peasant girl, apostolic poverty disputation, and Bernard Gui’s coerced confession of Remigio.",
+      "actors": [
+        "gui",
+        "remigio",
+        "william"
+      ]
+    },
+    {
+      "id": "sp-5",
+      "label": "Conflagration & Aftermath",
+      "track": "nr-abbey",
+      "t0": 9160,
+      "t1": 9840,
+      "kind": "era",
+      "books": [
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "note": "Three days and nights of fire consume the Aedificium library; decades later Adso returns to gather surviving parchment fragments.",
+      "actors": [
+        "adso"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "nr-manuscript",
+      "name": "1968 · Naturally, a Manuscript",
+      "shortName": "1968 Frame",
+      "t": -1290,
+      "date": "1968 · Prague Frame",
+      "era": "nr-frame",
+      "track": "nr-abbey",
+      "kind": "milestone",
+      "major": true,
+      "prologue": true,
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar",
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "locator": "Naturally, a Manuscript",
+      "refs": [
+        0,
+        1
+      ],
+      "readingOrder": 1,
+      "axisLabel": "1968 · Frame",
+      "clockValue": -1290,
+      "narrativeRole": "prologue",
+      "actors": [
+        "adso"
+      ],
+      "altCalendarDate": "Prague · 16 Aug 1968 · Abbé Vallet",
+      "note": "The framing editor reports receiving Abbé Vallet’s 1842 French version of Dom Adso of Melk’s fourteenth-century Latin manuscript in Prague."
+    },
+    {
+      "id": "nr-prologue",
+      "name": "Old Adso’s Melk Prologue",
+      "shortName": "Melk Prologue",
+      "t": -960,
+      "date": "Late 14th c. · Melk",
+      "era": "nr-frame",
+      "track": "nr-inquiry",
+      "kind": "milestone",
+      "major": true,
+      "prologue": true,
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar",
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "locator": "Prologue",
+      "refs": [
+        0,
+        1
+      ],
+      "readingOrder": 2,
+      "axisLabel": "Prologue · Melk",
+      "clockValue": -960,
+      "narrativeRole": "prologue",
+      "actors": [
+        "adso",
+        "william"
+      ],
+      "altCalendarDate": "Retrospective frame · Nov 1327",
+      "note": "Elderly Adso at Melk Abbey prepares to leave a faithful account of the seven terrible days of late November 1327 beside his master William of Baskerville."
+    },
+    {
+      "id": "nr-dolcino",
+      "name": "Fra Dolcino’s Defeat (1307)",
+      "shortName": "Dolcino (1307)",
+      "t": -610,
+      "date": "1307 · Recalled",
+      "era": "nr-frame",
+      "track": "nr-abbey",
+      "kind": "battle",
+      "prologue": true,
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar",
+        "Days 4–5 · Cipher, Disputation & Inquisition"
+      ],
+      "locator": "Day 3 · Sext & Day 5 · Nones",
+      "refs": [
+        0
+      ],
+      "readingOrder": 19,
+      "axisLabel": "1307 · Dolcino",
+      "clockValue": -610,
+      "narrativeRole": "flashback",
+      "actors": [
+        "remigio",
+        "gui"
+      ],
+      "altCalendarDate": "Recalled III Sext & V Nones",
+      "note": "Crushing of Fra Dolcino and Margherita’s mountain rebellion; Salvatore and Remigio’s hidden Dolcinite past later hands Bernard Gui a ready heresy pretext."
+    },
+    {
+      "id": "nr-adelmo",
+      "name": "Adelmo’s Fall Before Arrival",
+      "shortName": "Adelmo’s Fall",
+      "t": -230,
+      "date": "Eve of Day I",
+      "era": "nr-frame",
+      "track": "nr-deaths",
+      "kind": "death",
+      "major": true,
+      "prologue": true,
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 1 · Terce & Vespers",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 4,
+      "axisLabel": "Eve · Adelmo",
+      "clockValue": -230,
+      "narrativeRole": "prologue",
+      "actors": [
+        "adelmo",
+        "berengar",
+        "william"
+      ],
+      "altCalendarDate": "1st death · predates inquiry",
+      "note": "Young illuminator Adelmo of Otranto is found dead below the eastern precipice after a night of torment with Berengar; falsely aligned with the First Trumpet (hail and blood)."
+    },
+    {
+      "id": "nr-d1-prime",
+      "name": "I Prime · Brunellus Deduced",
+      "shortName": "I Prime · Horse",
+      "t": 450,
+      "date": "Day I · Prime (~07:30)",
+      "era": "day-1",
+      "track": "nr-inquiry",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 1 · Prime",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 3,
+      "axisLabel": "I Prime",
+      "clockValue": 450,
+      "narrativeRole": "main",
+      "actors": [
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "Prime · ~07:30 (Note)",
+      "note": "Climbing the abbey escarpment, William infers the Abbot’s missing horse Brunellus from hoofprints and bent twigs while noting the octagonal Aedificium silhouette."
+    },
+    {
+      "id": "nr-d1-terce",
+      "name": "I Terce · Abbot’s Commission",
+      "shortName": "I Terce · Abbot",
+      "t": 560,
+      "date": "Day I · Terce (~09:00)",
+      "era": "day-1",
+      "track": "nr-abbey",
+      "kind": "milestone",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 1 · Terce",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 5,
+      "axisLabel": "I Terce",
+      "clockValue": 540,
+      "narrativeRole": "main",
+      "actors": [
+        "william",
+        "adso",
+        "adelmo"
+      ],
+      "altCalendarDate": "Terce · ~09:00 (Note)",
+      "note": "Abbot Abo commissions William to investigate Adelmo’s suspicious death ahead of the Imperial–Papal delegation, but forbids anyone from entering the third-floor Library."
+    },
+    {
+      "id": "nr-d1-sext",
+      "name": "I Sext · Portal & Ubertino",
+      "shortName": "I Sext · Portal",
+      "t": 720,
+      "date": "Day I · Sext (~12:00)",
+      "era": "day-1",
+      "track": "nr-abbey",
+      "kind": "milestone",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 1 · Sext",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 6,
+      "axisLabel": "I Sext",
+      "clockValue": 720,
+      "narrativeRole": "main",
+      "actors": [
+        "adso",
+        "william"
+      ],
+      "altCalendarDate": "Sext · ~12:00 (Note)",
+      "note": "Adso is shaken by the sculpted Apocalypse vision over the abbey church doorway before William confers with his exiled Franciscan friend Ubertino of Casale."
+    },
+    {
+      "id": "nr-d1-nones",
+      "name": "I Toward Nones · Severinus & Well",
+      "shortName": "I Nones · Well",
+      "t": 860,
+      "date": "Day I · Toward Nones (14:00–15:00)",
+      "era": "day-1",
+      "track": "nr-inquiry",
+      "kind": "discovery",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 1 · Toward Nones",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 7,
+      "axisLabel": "I Nones",
+      "clockValue": 860,
+      "narrativeRole": "main",
+      "actors": [
+        "severinus",
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "Nones · 14:00–15:00 (Note)",
+      "note": "Herbalist Severinus leads William and Adso toward the Aedificium kitchens, revealing the interior octagonal well extending upward through the entire building."
+    },
+    {
+      "id": "nr-d1-scrip",
+      "name": "I After Nones · Scriptorium & Jorge",
+      "shortName": "I Scriptorium",
+      "t": 950,
+      "date": "Day I · After Nones (~15:50)",
+      "era": "day-1",
+      "track": "nr-codex",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 1 · After Nones",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 8,
+      "axisLabel": "I Aft. Nones",
+      "clockValue": 950,
+      "narrativeRole": "main",
+      "actors": [
+        "malachi",
+        "jorge",
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "After Nones · ~15:50",
+      "note": "Inside the forty-window Scriptorium, William meets Malachi, Venantius, Berengar, and blind Jorge of Burgos, who sharply condemns laughter and comic marginalia."
+    },
+    {
+      "id": "nr-d1-vespers",
+      "name": "I Vespers · Adelmo’s Fall Reassessed",
+      "shortName": "I Vespers · Cliff",
+      "t": 1020,
+      "date": "Day I · Vespers (~16:30)",
+      "era": "day-1",
+      "track": "nr-deaths",
+      "kind": "revelation",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 1 · Vespers",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 9,
+      "axisLabel": "I Vespers",
+      "clockValue": 990,
+      "narrativeRole": "main",
+      "actors": [
+        "william",
+        "adso",
+        "adelmo"
+      ],
+      "altCalendarDate": "Vespers · ~16:30 (Note)",
+      "note": "Observing the sealed Aedificium tower lancets and the lower precipice wall, William argues Adelmo fell or leapt from the lower slope rather than a locked upper window."
+    },
+    {
+      "id": "nr-d1-compline",
+      "name": "I Compline · Dispute on Laughter",
+      "shortName": "I Compline",
+      "t": 1130,
+      "date": "Day I · Compline (~18:00)",
+      "era": "day-1",
+      "track": "nr-codex",
+      "kind": "milestone",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 1 · Compline",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 10,
+      "axisLabel": "I Compline",
+      "clockValue": 1080,
+      "narrativeRole": "main",
+      "actors": [
+        "jorge",
+        "william"
+      ],
+      "altCalendarDate": "Compline · ~18:00 (Note)",
+      "note": "At supper in the Refectory, Jorge intervenes again to denounce comedy and Christ’s supposed refusal to laugh, foreshadowing his terror of Aristotle’s lost second book."
+    },
+    {
+      "id": "nr-d2-matins",
+      "name": "II Matins · Venantius in Vat",
+      "shortName": "II Matins · Vat",
+      "t": 1605,
+      "date": "Day II · Matins (02:30–03:00)",
+      "era": "day-2",
+      "track": "nr-deaths",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 2 · Matins",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 11,
+      "axisLabel": "II Matins",
+      "clockValue": 165,
+      "narrativeRole": "main",
+      "actors": [
+        "venantius",
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "2nd death · Matins 02:30–03:00",
+      "note": "Greek translator Venantius of Salvemec is discovered head-first in a vat of pig’s blood; his blackened fingers and tongue are not yet recognized as poison."
+    },
+    {
+      "id": "nr-d2-prime",
+      "name": "II Prime · Benno’s Report",
+      "shortName": "II Prime · Benno",
+      "t": 1890,
+      "date": "Day II · Prime",
+      "era": "day-2",
+      "track": "nr-inquiry",
+      "kind": "discovery",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 2 · Prime",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 12,
+      "axisLabel": "II Prime",
+      "clockValue": 450,
+      "narrativeRole": "main",
+      "actors": [
+        "william",
+        "berengar",
+        "adelmo"
+      ],
+      "altCalendarDate": "Prime · ~07:30 (Note)",
+      "note": "William compares conflicting testimonies from Benno and Berengar regarding Adelmo’s desperate final night and a forbidden volume discussed in the Scriptorium."
+    },
+    {
+      "id": "nr-d2-vespers",
+      "name": "II After Vespers · Alinardo’s Trumpets",
+      "shortName": "II Aft. Vespers",
+      "t": 2460,
+      "date": "Day II · After Vespers (~17:00)",
+      "era": "day-2",
+      "track": "nr-deaths",
+      "kind": "divergence",
+      "major": true,
+      "certainty": "disputed",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 2 · After Vespers",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 14,
+      "axisLabel": "II Trumpets",
+      "clockValue": 1020,
+      "narrativeRole": "main",
+      "actors": [
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "After Vespers · trumpet hypothesis",
+      "note": "Centenarian Alinardo of Grottaferrata reveals the ossuary passage into the Aedificium and suggests the deaths follow the Seven Trumpets of the Apocalypse."
+    },
+    {
+      "id": "nr-d2-compline",
+      "name": "II Compline · Greek Book & Cipher Lost",
+      "shortName": "II Compline · Loss",
+      "t": 2555,
+      "date": "Day II · Compline (~18:35)",
+      "era": "day-2",
+      "track": "nr-codex",
+      "kind": "discovery",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 2 · Compline",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 15,
+      "axisLabel": "II Compline",
+      "clockValue": 1115,
+      "narrativeRole": "main",
+      "actors": [
+        "william",
+        "adso",
+        "venantius"
+      ],
+      "altCalendarDate": "Compline · ~18:00 (Note)",
+      "note": "Slipping through the ossuary tunnel to Venantius’s desk, William copies a cryptic Greek cipher before an unseen intruder steals both the volume and William’s spectacles."
+    },
+    {
+      "id": "nr-d2-night",
+      "name": "II Night · Lost in Eastern Tower",
+      "shortName": "II Night · Lost",
+      "t": 2745,
+      "date": "Day II · Night (~21:45)",
+      "era": "day-2",
+      "track": "nr-inquiry",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 2 · Night",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 16,
+      "axisLabel": "II Night",
+      "clockValue": 1305,
+      "narrativeRole": "main",
+      "actors": [
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "Night · East Tower entry",
+      "note": "William and Adso ascend via the East Tower altar stair into the third-floor Library before any exterior survey, encounter the distorting mirror and hallucinogenic fumes, and lose their bearings."
+    },
+    {
+      "id": "nr-d3-lauds",
+      "name": "III Lauds–Prime · Stained Cloth",
+      "shortName": "III Lauds–Prime",
+      "t": 3270,
+      "date": "Day III · Lauds–Prime (05:00–07:30)",
+      "era": "day-3",
+      "track": "nr-deaths",
+      "kind": "discovery",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 3 · From Lauds to Prime",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 17,
+      "axisLabel": "III Lauds–Pr.",
+      "clockValue": 390,
+      "narrativeRole": "main",
+      "actors": [
+        "berengar",
+        "william"
+      ],
+      "altCalendarDate": "Combined rubric · Lauds–Prime",
+      "note": "Eco’s rubric merges Lauds through Prime as Berengar vanishes from choir and a bloodstained cloth is discovered inside his dormitory cell."
+    },
+    {
+      "id": "nr-d3-nones",
+      "name": "III Nones · 56 Rooms",
+      "shortName": "III 56 Rooms",
+      "t": 3750,
+      "date": "Day III · Nones",
+      "era": "day-3",
+      "track": "nr-inquiry",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 3 · Nones",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 20,
+      "axisLabel": "III Nones",
+      "clockValue": 870,
+      "narrativeRole": "main",
+      "actors": [
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "Nones · 4+8+28+16 = 56",
+      "note": "Counting exterior windows (4×5 on heptagonal towers + 4×2 on straight walls), William and Adso deduce 56 library rooms without yet knowing which interior walls hold open doors."
+    },
+    {
+      "id": "nr-d3-compline",
+      "name": "III After Compline · Kitchen Encounter",
+      "shortName": "III Kitchen",
+      "t": 4020,
+      "date": "Day III · After Compline (~19:00)",
+      "era": "day-3",
+      "track": "nr-abbey",
+      "kind": "milestone",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 3 · After Compline",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 21,
+      "axisLabel": "III Aft. Comp.",
+      "clockValue": 1140,
+      "narrativeRole": "main",
+      "actors": [
+        "adso"
+      ],
+      "altCalendarDate": "After Compline · ~19:00",
+      "note": "Following Ubertino’s history of Fra Dolcino, Adso lingers in the darkened Aedificium kitchen and encounters the unnamed village woman."
+    },
+    {
+      "id": "nr-d3-night",
+      "name": "III Night · Berengar in the Balneary",
+      "shortName": "III Night · Bath",
+      "t": 4200,
+      "date": "Day III · Night (~22:00)",
+      "era": "day-3",
+      "track": "nr-deaths",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "locator": "Day 3 · Night",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 22,
+      "axisLabel": "III Night",
+      "clockValue": 1320,
+      "narrativeRole": "main",
+      "actors": [
+        "berengar",
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "3rd death · Night ~22:00",
+      "note": "Berengar of Arundel is discovered drowned in the balneary tub; the third discovery site seems to confirm the Third Trumpet of Revelation (waters)."
+    },
+    {
+      "id": "nr-d4-lauds",
+      "name": "IV Lauds · Blackened Tongue & Fingers",
+      "shortName": "IV Lauds · Poison",
+      "t": 4650,
+      "date": "Day IV · Lauds (05:00–06:00)",
+      "era": "day-4",
+      "track": "nr-codex",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "Days 4–5 · Cipher, Disputation & Inquisition"
+      ],
+      "locator": "Day 4 · Lauds",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 23,
+      "axisLabel": "IV Lauds",
+      "clockValue": 330,
+      "narrativeRole": "main",
+      "actors": [
+        "severinus",
+        "william",
+        "berengar"
+      ],
+      "altCalendarDate": "Lauds · 05:00–06:00 (Note)",
+      "note": "Examining Berengar’s corpse with Severinus, William separates discovery site from cause: black stains on tongue and fingers point to a stolen poison on turned pages."
+    },
+    {
+      "id": "nr-d4-terce",
+      "name": "IV Terce · Zodiac Cipher Decoded",
+      "shortName": "IV Terce · Cipher",
+      "t": 4860,
+      "date": "Day IV · Terce (~09:00)",
+      "era": "day-4",
+      "track": "nr-codex",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Days 4–5 · Cipher, Disputation & Inquisition"
+      ],
+      "locator": "Day 4 · Terce",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 25,
+      "axisLabel": "IV Terce",
+      "clockValue": 540,
+      "narrativeRole": "main",
+      "actors": [
+        "william",
+        "adso",
+        "venantius"
+      ],
+      "altCalendarDate": "Terce · ~09:00 (Note)",
+      "note": "Using Nicholas’s replacement lenses and fire to reveal lemon-juice script, William deciphers Venantius’s zodiac note: ‘Secretum finis Africae manus supra idolum age primum et septimum de quatuor.’"
+    },
+    {
+      "id": "nr-d4-sext",
+      "name": "IV Sext–Nones · Minorites & Bernard Gui",
+      "shortName": "IV Sext–Nones",
+      "t": 5130,
+      "date": "Day IV · Sext–Nones (12:00–14:30)",
+      "era": "day-4",
+      "track": "nr-abbey",
+      "kind": "convergence",
+      "major": true,
+      "books": [
+        "Days 4–5 · Cipher, Disputation & Inquisition"
+      ],
+      "locator": "Day 4 · Sext & Nones",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 26,
+      "axisLabel": "IV Delegations",
+      "clockValue": 810,
+      "narrativeRole": "main",
+      "actors": [
+        "gui",
+        "william"
+      ],
+      "altCalendarDate": "Sext (~12:00) & Nones (14:00–15:00)",
+      "note": "Michael of Cesena’s Franciscan delegation arrives at Sext, followed at Nones by Cardinal Bertrand du Poggetto and inquisitor Bernard Gui with papal archers."
+    },
+    {
+      "id": "nr-d4-compline",
+      "name": "IV Mirror Door",
+      "shortName": "IV Mirror",
+      "t": 5460,
+      "date": "Day IV · After Compline",
+      "era": "day-4",
+      "track": "nr-codex",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "Days 4–5 · Cipher, Disputation & Inquisition"
+      ],
+      "locator": "Day 4 · After Compline",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 29,
+      "axisLabel": "IV Mirror",
+      "clockValue": 1140,
+      "narrativeRole": "main",
+      "actors": [
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "After Compline · threshold locked",
+      "note": "A second compass-and-string survey maps the room-letter mottoes and locates the sealed South Tower Mirror guarding Finis Africae, though the mechanism remains closed."
+    },
+    {
+      "id": "nr-d4-night",
+      "name": "IV Night · Gui Arrests Salvatore & Girl",
+      "shortName": "IV Night · Capture",
+      "t": 5640,
+      "date": "Day IV · Night (~22:00)",
+      "era": "day-4",
+      "track": "nr-abbey",
+      "kind": "milestone",
+      "books": [
+        "Days 4–5 · Cipher, Disputation & Inquisition"
+      ],
+      "locator": "Day 4 · Night",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 30,
+      "axisLabel": "IV Night",
+      "clockValue": 1320,
+      "narrativeRole": "main",
+      "actors": [
+        "gui",
+        "remigio"
+      ],
+      "altCalendarDate": "Night · ~22:00",
+      "note": "Bernard Gui’s archers catch Salvatore and the young peasant woman with a black cock and cat, fabricating a witchcraft charge to break the abbey’s political resistance."
+    },
+    {
+      "id": "nr-d5-prime",
+      "name": "V Prime · Apostolic Poverty Debate",
+      "shortName": "V Prime · Debate",
+      "t": 6210,
+      "date": "Day V · Prime (~07:30)",
+      "era": "day-5",
+      "track": "nr-abbey",
+      "kind": "milestone",
+      "books": [
+        "Days 4–5 · Cipher, Disputation & Inquisition"
+      ],
+      "locator": "Day 5 · Prime",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 31,
+      "axisLabel": "V Prime",
+      "clockValue": 450,
+      "narrativeRole": "main",
+      "actors": [
+        "william",
+        "gui"
+      ],
+      "altCalendarDate": "Prime · ~07:30 (Note)",
+      "note": "Imperial Franciscans and Papal legates clash bitterly in the Chapter House over the poverty of Christ while the murder mystery escalates offstage."
+    },
+    {
+      "id": "nr-d5-terce",
+      "name": "V Terce · Severinus Reports Book",
+      "shortName": "V Terce · Report",
+      "t": 6330,
+      "date": "Day V · Terce (~09:30)",
+      "era": "day-5",
+      "track": "nr-codex",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "Days 4–5 · Cipher, Disputation & Inquisition"
+      ],
+      "locator": "Day 5 · Terce",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 32,
+      "axisLabel": "V Terce",
+      "clockValue": 570,
+      "narrativeRole": "main",
+      "actors": [
+        "severinus",
+        "william"
+      ],
+      "altCalendarDate": "Terce · ~09:00 (Note)",
+      "note": "Severinus slips word to William that he found an unusual Greek-and-Arabic volume hidden in his infirmary; William asks him to lock himself inside until noon."
+    },
+    {
+      "id": "nr-d5-sext",
+      "name": "V Sext · Severinus Slain by Sphere",
+      "shortName": "V Sext · Severinus",
+      "t": 6480,
+      "date": "Day V · Sext (~12:00)",
+      "era": "day-5",
+      "track": "nr-deaths",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Days 4–5 · Cipher, Disputation & Inquisition"
+      ],
+      "locator": "Day 5 · Sext",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 33,
+      "axisLabel": "V Sext",
+      "clockValue": 720,
+      "narrativeRole": "main",
+      "actors": [
+        "severinus",
+        "malachi",
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "4th death · Sext ~12:00",
+      "note": "Severinus is found bludgeoned with an armillary sphere (falsely recalling the Fourth Trumpet of sun, moon, and stars); William and Adso miss the book’s true identity before Benno hands it to Malachi."
+    },
+    {
+      "id": "nr-d5-nones",
+      "name": "V Nones · Remigio’s Coerced Confession",
+      "shortName": "V Nones · Trial",
+      "t": 6630,
+      "date": "Day V · Nones (14:00–15:00)",
+      "era": "day-5",
+      "track": "nr-abbey",
+      "kind": "divergence",
+      "major": true,
+      "certainty": "disputed",
+      "books": [
+        "Days 4–5 · Cipher, Disputation & Inquisition"
+      ],
+      "locator": "Day 5 · Nones",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 34,
+      "axisLabel": "V Trial",
+      "clockValue": 870,
+      "narrativeRole": "main",
+      "actors": [
+        "remigio",
+        "gui"
+      ],
+      "altCalendarDate": "Nones · coerced confession",
+      "note": "Bernard Gui produces Remigio’s hidden Dolcinite letters and threatens torture until the cellarer falsely confesses to the abbey murders, entering a fabricated narrative into the official record."
+    },
+    {
+      "id": "nr-d5-compline",
+      "name": "V Compline · Jorge’s Antichrist Sermon",
+      "shortName": "V Compline · Sermon",
+      "t": 6870,
+      "date": "Day V · Compline (~18:30)",
+      "era": "day-5",
+      "track": "nr-codex",
+      "kind": "milestone",
+      "books": [
+        "Days 4–5 · Cipher, Disputation & Inquisition"
+      ],
+      "locator": "Day 5 · Compline",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 36,
+      "axisLabel": "V Compline",
+      "clockValue": 1110,
+      "narrativeRole": "main",
+      "actors": [
+        "jorge",
+        "adso"
+      ],
+      "altCalendarDate": "Compline · ~18:00 (Note)",
+      "note": "After Benno accepts the post of assistant librarian and Ubertino flees at Vespers, blind Jorge preaches a chilling sermon announcing the imminent arrival of the Antichrist."
+    },
+    {
+      "id": "nr-d6-matins",
+      "name": "VI Matins · Malachi Collapses in Choir",
+      "shortName": "VI Matins · Malachi",
+      "t": 7365,
+      "date": "Day VI · Matins (02:30–03:00)",
+      "era": "day-6",
+      "track": "nr-deaths",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "locator": "Day 6 · Matins",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 37,
+      "axisLabel": "VI Matins",
+      "clockValue": 165,
+      "narrativeRole": "main",
+      "actors": [
+        "malachi",
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "5th death · Matins 02:30–03:00",
+      "note": "Librarian Malachi staggers into the choir and dies whispering of a thousand scorpions (Fifth Trumpet), his tongue and fingers blackened from reading the stolen codex."
+    },
+    {
+      "id": "nr-d6-lauds",
+      "name": "VI Lauds (?) · Adso’s Doubt Over Hour",
+      "shortName": "VI Lauds (?)",
+      "t": 7530,
+      "date": "Day VI · Lauds? (Adso uncertain)",
+      "era": "day-6",
+      "track": "nr-inquiry",
+      "kind": "paradox",
+      "certainty": "disputed",
+      "books": [
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "locator": "Day 6 · Lauds",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 38,
+      "axisLabel": "VI Lauds (?)",
+      "clockValue": 330,
+      "narrativeRole": "main",
+      "actors": [
+        "adso"
+      ],
+      "altCalendarDate": "Adso expressly doubts the hour",
+      "note": "Adso explicitly warns the reader he can no longer swear whether the events after Malachi’s collapse occurred at Lauds or later, breaking the illusion of exact monastic timekeeping."
+    },
+    {
+      "id": "nr-d6-prime",
+      "name": "VI Prime · Nicholas in the Crypt",
+      "shortName": "VI Prime · Crypt",
+      "t": 7680,
+      "date": "Day VI · Prime (~07:30)",
+      "era": "day-6",
+      "track": "nr-abbey",
+      "kind": "discovery",
+      "books": [
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "locator": "Day 6 · Prime",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 39,
+      "axisLabel": "VI Prime",
+      "clockValue": 480,
+      "narrativeRole": "main",
+      "actors": [
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "Prime · ~07:30 (Note)",
+      "note": "Amid the gilded reliquaries of the Treasure Crypt, Nicholas of Morimondo recounts the abbey’s political past and the decades-long succession of librarians leading back to Jorge."
+    },
+    {
+      "id": "nr-d6-terce",
+      "name": "VI Terce · Coena Cypriani Dream",
+      "shortName": "VI Terce · Dream",
+      "t": 7800,
+      "date": "Day VI · Terce (~09:30)",
+      "era": "day-6",
+      "track": "nr-inquiry",
+      "kind": "milestone",
+      "books": [
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "locator": "Day 6 · Terce & After Terce",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 40,
+      "axisLabel": "VI Terce",
+      "clockValue": 600,
+      "narrativeRole": "vision",
+      "actors": [
+        "adso",
+        "william"
+      ],
+      "altCalendarDate": "Terce · ~09:00 (Note)",
+      "note": "During the Dies Irae chant Adso falls into a grotesque feast dream modeled on the Coena Cypriani; William’s interpretation crystallizes the link between laughter, Aristotle, and Finis Africae."
+    },
+    {
+      "id": "nr-d6-sext",
+      "name": "VI Sext · Catalogue & Librarians’ List",
+      "shortName": "VI Sext · Catalogue",
+      "t": 7930,
+      "date": "Day VI · Sext (~12:00)",
+      "era": "day-6",
+      "track": "nr-codex",
+      "kind": "discovery",
+      "books": [
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "locator": "Day 6 · Sext",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 41,
+      "axisLabel": "VI Sext",
+      "clockValue": 730,
+      "narrativeRole": "main",
+      "actors": [
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "Sext · ~12:00 (Note)",
+      "note": "Reviewing the Scriptorium catalogue, William identifies the missing Greek codex shelved in Finis Africae and reconstructs how blind Jorge dominated the librarianship for forty years."
+    },
+    {
+      "id": "nr-d6-nones",
+      "name": "VI Nones · Abbot Dismisses William",
+      "shortName": "VI Nones · Stop",
+      "t": 8080,
+      "date": "Day VI · Nones (14:00–15:00)",
+      "era": "day-6",
+      "track": "nr-abbey",
+      "kind": "milestone",
+      "books": [
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "locator": "Day 6 · Nones",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 42,
+      "axisLabel": "VI Nones",
+      "clockValue": 880,
+      "narrativeRole": "main",
+      "actors": [
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "Nones · inquiry closed",
+      "note": "Fearing scandal and already ensnared by Jorge’s silent counter-move, Abbot Abo formally terminates William’s inquiry and orders him to depart the abbey at dawn."
+    },
+    {
+      "id": "nr-d6-compline",
+      "name": "VI ‘Quatuor’ Unlocks Mirror",
+      "shortName": "VI Quatuor",
+      "t": 8410,
+      "date": "Day VI · After Compline",
+      "era": "day-6",
+      "track": "nr-codex",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "locator": "Day 6 · After Compline",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 44,
+      "axisLabel": "VI Quatuor",
+      "clockValue": 1210,
+      "narrativeRole": "main",
+      "actors": [
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "After Compline · mirror opens",
+      "note": "A linguistic realization changes the reachable graph without moving a wall: ‘primum et septimum de quatuor’ means the first and seventh letters of ‘quatuor’, swinging open the Mirror Door."
+    },
+    {
+      "id": "nr-d7-night1",
+      "name": "VII Night 1 · Jorge & Poetics II",
+      "shortName": "VII Night 1",
+      "t": 8800,
+      "date": "Day VII · Night 1",
+      "era": "day-7",
+      "track": "nr-codex",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "locator": "Day 7 · Night 1",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 45,
+      "axisLabel": "VII Night 1",
+      "clockValue": 160,
+      "narrativeRole": "main",
+      "actors": [
+        "jorge",
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "Section 46 · 1st of two Nights",
+      "note": "Inside Finis Africae, Abbot Abo suffocates in the secret passage (6th death) while Jorge hands William Aristotle’s poisoned Poetics Book II and reveals that the Apocalypse sequence was William’s own false pattern."
+    },
+    {
+      "id": "nr-d7-night2",
+      "name": "VII Night 2 · Book & Fire",
+      "shortName": "VII Night 2",
+      "t": 9160,
+      "date": "Day VII · Night 2",
+      "era": "day-7",
+      "track": "nr-deaths",
+      "kind": "apocalypse",
+      "major": true,
+      "books": [
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "locator": "Day 7 · Night 2",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 46,
+      "axisLabel": "VII Night 2",
+      "clockValue": 520,
+      "narrativeRole": "main",
+      "actors": [
+        "jorge",
+        "william",
+        "adso"
+      ],
+      "altCalendarDate": "Section 47 · 2nd of two Nights",
+      "note": "Second successive section titled Night: Jorge devours the poisoned leaves of Aristotle’s treatise (7th death) and dashes Adso’s oil lamp, igniting the labyrinth library in unstoppable flames."
+    },
+    {
+      "id": "nr-last-page",
+      "name": "Last Page · Ruins",
+      "shortName": "Last Page",
+      "t": 9820,
+      "date": "3-Day Fire & Return",
+      "era": "day-7",
+      "track": "nr-abbey",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "locator": "Last Page",
+      "refs": [
+        0,
+        2
+      ],
+      "readingOrder": 47,
+      "axisLabel": "Last Page",
+      "clockValue": 1180,
+      "narrativeRole": "epilogue",
+      "actors": [
+        "adso"
+      ],
+      "altCalendarDate": "Outside 7-day grid · 3 days fire + return",
+      "note": "The abbey burns for three days and three nights; decades later Adso returns to the charred ruins to gather parchment scraps: ‘Stat rosa pristina nomine, nomina nuda tenemus.’"
+    }
+  ],
+  "links": [
+    {
+      "from": "nr-adelmo",
+      "to": "nr-d1-vespers",
+      "kind": "causal",
+      "certainty": "inferred",
+      "label": "Cliff fall reassessed",
+      "shortLabel": "Cliff fall",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar"
+      ],
+      "note": "William reconstructs Adelmo’s fall from the lower wall rather than the sealed third-floor windows.",
+      "locator": "Day 1 · Terce → Day 1 · Vespers",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "from": "nr-d2-vespers",
+      "to": "nr-d7-night1",
+      "kind": "foreshadow",
+      "certainty": "disputed",
+      "label": "Trumpet illusion tested",
+      "shortLabel": "Trumpets",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar",
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "note": "Alinardo’s Apocalypse-trumpet suggestion shapes William’s inquiry until Jorge proves the pattern accidental inside Finis Africae.",
+      "locator": "Day 2 · After Vespers → Day 7 · Night 1",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "from": "nr-d2-compline",
+      "to": "nr-d4-terce",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Cipher decoded",
+      "shortLabel": "Cipher",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar",
+        "Days 4–5 · Cipher, Disputation & Inquisition"
+      ],
+      "note": "The Greek zodiac note copied from Venantius’s desk yields the Finis Africae mirror riddle under heat and new lenses.",
+      "locator": "Day 2 · Compline → Day 4 · Terce",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "from": "nr-d3-nones",
+      "to": "nr-d4-compline",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "56 rooms mapped",
+      "shortLabel": "56 rooms",
+      "books": [
+        "Days 1–3 · Arrival, Adelmo, Venantius & Berengar",
+        "Days 4–5 · Cipher, Disputation & Inquisition"
+      ],
+      "note": "The exterior window count guides William and Adso to the sealed Mirror Door in the South Tower.",
+      "locator": "Day 3 · Nones → Day 4 · After Compline",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "from": "nr-d4-lauds",
+      "to": "nr-d6-matins",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Same page poison",
+      "shortLabel": "Poison",
+      "books": [
+        "Days 4–5 · Cipher, Disputation & Inquisition",
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "note": "Blackened tongues and fingers link Berengar’s death directly to Malachi’s collapse in choir.",
+      "locator": "Day 4 · Lauds → Day 6 · Matins",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "from": "nr-d4-terce",
+      "to": "nr-d6-compline",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "‘Quatuor’ solved",
+      "shortLabel": "Quatuor",
+      "books": [
+        "Days 4–5 · Cipher, Disputation & Inquisition",
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "note": "Recognizing ‘de quatuor’ as the word itself unlocks the South Tower mirror without altering a wall.",
+      "locator": "Day 4 · Terce → Day 6 · After Compline",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "from": "nr-d5-terce",
+      "to": "nr-d5-sext",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Book stolen & fatal strike",
+      "shortLabel": "Stolen book",
+      "books": [
+        "Days 4–5 · Cipher, Disputation & Inquisition"
+      ],
+      "note": "Severinus’s report of the strange volume makes his infirmary the target within three hours.",
+      "locator": "Day 5 · Terce → Day 5 · Sext",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "from": "nr-d5-nones",
+      "to": "nr-d7-night1",
+      "kind": "foreshadow",
+      "certainty": "disputed",
+      "label": "Coerced confession refuted",
+      "shortLabel": "Refuted",
+      "books": [
+        "Days 4–5 · Cipher, Disputation & Inquisition",
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "note": "William’s reconstruction inside Finis Africae completely overturns the murder confession Bernard Gui extorted from Remigio.",
+      "locator": "Day 5 · Nones → Day 7 · Night 1",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "from": "nr-d6-compline",
+      "to": "nr-d7-night1",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Finis Africae entered",
+      "shortLabel": "Entry",
+      "books": [
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "note": "Crossing the mirror threshold brings William and Adso face to face with blind Jorge.",
+      "locator": "Day 6 · After Compline → Day 7 · Night 1",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "from": "nr-d7-night1",
+      "to": "nr-d7-night2",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Book eaten & fire",
+      "shortLabel": "Fire",
+      "books": [
+        "Days 6–7 · Malachi, Finis Africae & the Fire"
+      ],
+      "note": "Rather than relinquish Aristotle’s treatise on comedy, Jorge swallows its poisoned pages and shatters Adso’s oil lamp.",
+      "locator": "Day 7 · Night 1 → Day 7 · Night 2",
+      "refs": [
+        0
+      ]
+    }
+  ],
+  "dynamic": {
+    "defaultProjection": "clock-strip",
+    "projections": [
+      "clock-strip",
+      "clock-dial",
+      "unrolled",
+      "reading"
+    ],
+    "timeUnit": "November 1327 · Canonical Hours (Minutes)",
+    "playheadLabel": "Office Bell",
+    "bookOrder": [
+      "Days 1–3 · Arrival, Adelmo, Venantius & Berengar",
+      "Days 4–5 · Cipher, Disputation & Inquisition",
+      "Days 6–7 · Malachi, Finis Africae & the Fire"
+    ],
+    "actors": [
+      {
+        "id": "william",
+        "label": "William of Baskerville",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "adso",
+        "label": "Adso of Melk",
+        "color": "#4e7c5a",
+        "kind": "character"
+      },
+      {
+        "id": "jorge",
+        "label": "Jorge of Burgos",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "malachi",
+        "label": "Malachi of Hildesheim",
+        "color": "#742c94",
+        "kind": "character"
+      },
+      {
+        "id": "severinus",
+        "label": "Severinus of Sankt Wendel",
+        "color": "#2b7a57",
+        "kind": "character"
+      },
+      {
+        "id": "gui",
+        "label": "Bernard Gui",
+        "color": "#b57d18",
+        "kind": "character"
+      },
+      {
+        "id": "remigio",
+        "label": "Remigio of Varagine",
+        "color": "#8c5428",
+        "kind": "character"
+      },
+      {
+        "id": "berengar",
+        "label": "Berengar of Arundel",
+        "color": "#6a4c7a",
+        "kind": "character"
+      },
+      {
+        "id": "venantius",
+        "label": "Venantius of Salvemec",
+        "color": "#944c3a",
+        "kind": "character"
+      },
+      {
+        "id": "adelmo",
+        "label": "Adelmo of Otranto",
+        "color": "#606c7a",
+        "kind": "character"
+      }
+    ],
+    "presets": [
+      {
+        "id": "nr-days-1-3",
+        "label": "Days I–III · Arrival, Vat & Balneary",
+        "note": "Zooms into Days I–III from Brunellus on the approach through Venantius’s blood vat, Alinardo’s trumpet warning, the 56-room survey, and Berengar’s discovery.",
+        "projection": "clock-strip",
+        "domain": [
+          0,
+          4320
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "nr-days-4-5",
+        "label": "Days IV–V · Cipher, Mirror & Inquisition",
+        "note": "Focuses on Days IV–V: Berengar’s blackened fingers, decoding Venantius’s zodiac cipher, the sealed Mirror Door, Severinus’s murder, and Bernard Gui’s coerced trial.",
+        "projection": "clock-strip",
+        "domain": [
+          4320,
+          7200
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "nr-climax-two-nights",
+        "label": "Days VI–VII · Doubtful Lauds & Two Nights",
+        "note": "Isolates the final forty-eight hours: Malachi’s collapse, Adso’s express doubt at Day VI Lauds, unlocking ‘quatuor’, both distinct Day VII Night sections, and the Last Page ruins.",
+        "projection": "clock-strip",
+        "domain": [
+          7200,
+          10080
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "nr-canonical-dial",
+        "label": "Seven-Day Canonical Hours Dial",
+        "note": "Wraps all seven liturgical days onto concentric polar rings around the November canonical-hours wheel.",
+        "projection": "clock-dial",
+        "fitAxes": false
+      },
+      {
+        "id": "nr-codex-vs-trumpets",
+        "label": "Poisoned Codex vs. Trumpet Illusion (Unrolled)",
+        "note": "Unrolls the full timeline isolating the Poisoned Codex and Seven Deaths tracks to compare the false Apocalypse pattern against mundane physical custody.",
+        "projection": "unrolled",
+        "trackIds": [
+          "nr-codex",
+          "nr-deaths"
+        ],
+        "fitAxes": false
+      },
+      {
+        "id": "nr-reading-order",
+        "label": "Reading Order · Frame to Last Page",
+        "note": "Projects the forty-seven sections in narrative reading order from Naturally, a Manuscript (1968) and Old Adso’s Prologue through the Last Page aftermath.",
+        "projection": "reading",
+        "fitAxes": false
+      }
+    ]
+  }
+}

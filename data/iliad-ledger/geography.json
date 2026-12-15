@@ -1,0 +1,289 @@
+{
+  "chart": "diagram",
+  "archetype": "ledger",
+  "preferDark": false,
+  "kicker": "MYTHOGRAPH · RANSOM, SPOILS & HONOUR LEDGER",
+  "subtitle": "Homer (The Iliad · Books I, IX, XVI–XVII, XIX, XXIV) — Observed Custody Transfers vs Unaccepted Offers",
+  "note": "Double-entry analytical ledger of ransom, honor-prizes (geras), divine armor, and reconciliation gifts across Homer's Iliad (Books I, IX, XVI–XVII, XIX, XXIV). Strictly segregates unaccepted offers (Chryses' refused Book I ransom and Agamemnon's rejected Book IX Embassy offer) from verified custody movements so promised goods never inflate observed totals. Opening household treasuries are unstated in the poem and remain unknown.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=1",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=9",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=16",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=17",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=19",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=24",
+    "https://dcc.dickinson.edu/homer-iliad/homer-iliad-xxiv-746-775"
+  ],
+  "spec": {
+    "title": "The Iliad — Ransom, Spoils & Honour Ledger",
+    "work": "The Iliad",
+    "opening": "unknown",
+    "colophon": "Only attested custody rows post double-entry transfers; Chryses' rejected Book I ransom and Agamemnon's unaccepted Book IX Embassy offer stay open brackets excluded from totals.",
+    "anchors": [
+      "Book I.12–348 (Chryseis & Briseis)",
+      "Book IX.120–387 (Embassy Offer)",
+      "Books XVI–XVII (Armor of Peleus)",
+      "Book XIX.243–281 (Reconciliation)",
+      "Book XXIV.228–670 (Priam's Ransom)"
+    ],
+    "notes": [
+      "Tracks how honor-prizes (geras), battlefield spoils, and paternal ransoms drive the Wrath of Achilles across Books I–XXIV.",
+      "Agamemnon's Book IX Embassy inventory (10 talents gold, 7 tripods, 7 cities, and Briseis) is encoded strictly as an unaccepted offer and never summed into observed transfers.",
+      "Verified gold transfers total 20 talents (10 from Agamemnon in Book XIX plus 10 from Priam in Book XXIV); captives, divine armor, and Hector's corpse remain qualitative."
+    ],
+    "accounts": [
+      {
+        "id": "chryses",
+        "name": "Chryses",
+        "role": "Priest of Apollo · Book I",
+        "color": "#7c4d1a",
+        "note": "First suppliant father: his ransom offer is refused on Day 1, yet Apollo's nine-day plague forces the unransomed return of Chryseis on Day 10."
+      },
+      {
+        "id": "agamemnon",
+        "name": "Agamemnon",
+        "role": "King of Mycenae · Camp",
+        "color": "#9c2f24",
+        "note": "Refuses Chryses, confiscates Briseis from Achilles, makes the rejected Book IX offer, and delivers the reconciliation settlement in Book XIX."
+      },
+      {
+        "id": "achilles",
+        "name": "Achilles",
+        "role": "Son of Peleus · Myrmidons",
+        "color": "#1f5a7a",
+        "note": "Loses Briseis by seizure, declines the Book IX Embassy, loses his loaned armor via Patroclus, receives Book XIX gifts, and accepts Priam's ransom."
+      },
+      {
+        "id": "hector",
+        "name": "Hector / Troy",
+        "role": "Trojan Defender · Spoils",
+        "color": "#2b6144",
+        "note": "Strips the immortal Armor of Peleus from slain Patroclus in Book XVII and wears it until Achilles kills him outside the Scaean Gate."
+      },
+      {
+        "id": "priam",
+        "name": "Priam",
+        "role": "King of Troy · Book XXIV",
+        "color": "#6a3a7a",
+        "note": "Second suppliant father: delivers 10 talents of gold, robes, tripods, and a Thracian cup to Achilles' tent to recover Hector's body."
+      }
+    ],
+    "entries": [
+      {
+        "id": "e1-chryses-offer",
+        "order": 1,
+        "kind": "offer",
+        "actor": "Chryses",
+        "object": "Agamemnon",
+        "asset": "Ransom for Chryseis",
+        "qualitative": "Boundless ransom",
+        "locator": "Book I.12–32",
+        "condition": "Bk I · Rejected by Agamemnon; triggers Apollo's nine-day plague",
+        "evidence": "primary",
+        "refs": [0, 1],
+        "note": "Chryses brings boundless ransom and Apollo's golden staff to the ships; Agamemnon dismisses him harshly, so no custody changes."
+      },
+      {
+        "id": "e2-chryseis-return",
+        "order": 2,
+        "kind": "transfer",
+        "actor": "Agamemnon",
+        "object": "Chryses",
+        "asset": "Chryseis & Hecatomb",
+        "qualitative": "Daughter + 100 oxen",
+        "predecessor": "e1-chryses-offer",
+        "locator": "Book I.430–446",
+        "condition": "Bk I · Restored unransomed via Odysseus to halt plague",
+        "evidence": "primary",
+        "refs": [0, 1],
+        "note": "Calchas announces Apollo requires unransomed restoration plus a hecatomb; Odysseus sails to Chryse and places Chryseis in her father's hands."
+      },
+      {
+        "id": "e3-briseis-seized",
+        "order": 3,
+        "kind": "seized",
+        "actor": "Achilles",
+        "object": "Agamemnon",
+        "asset": "Briseis (Geras)",
+        "qualitative": "1 captive honour-prize",
+        "predecessor": "e2-chryseis-return",
+        "disputed": true,
+        "locator": "Book I.320–348",
+        "condition": "Bk I · Confiscated by heralds; ignites Achilles' wrath",
+        "evidence": "primary",
+        "refs": [0, 1],
+        "note": "To replace Chryseis, Agamemnon dispatches heralds Talthybius and Eurybates to take Briseis from Achilles' tent."
+      },
+      {
+        "id": "e4-embassy-offer",
+        "order": 4,
+        "kind": "offer",
+        "actor": "Agamemnon",
+        "object": "Achilles",
+        "asset": "Embassy Gifts & Briseis",
+        "amount": 10,
+        "unit": "talent",
+        "predecessor": "e3-briseis-seized",
+        "locator": "Book IX.120–387",
+        "condition": "Bk IX · Unaccepted offer (10 talents, 7 tripods, 7 cities); no transfer",
+        "evidence": "primary",
+        "refs": [0, 2],
+        "note": "Odysseus recites Agamemnon's lavish promise of 10 talents gold, 7 tripods, 20 cauldrons, 12 horses, Briseis, and 7 cities; Achilles refuses, so zero custody transfers."
+      },
+      {
+        "id": "e5-armor-stripped",
+        "order": 5,
+        "kind": "seized",
+        "actor": "Achilles",
+        "object": "Hector / Troy",
+        "asset": "Armor of Peleus",
+        "qualitative": "Divine bronze panoply",
+        "predecessor": "e4-embassy-offer",
+        "disputed": true,
+        "locator": "Books XVI–XVII",
+        "condition": "Bks XVI–XVII · Loaned to Patroclus, stripped on field by Hector",
+        "evidence": "primary",
+        "refs": [0, 3, 4],
+        "note": "Achilles lends his divine panoply to Patroclus (Book XVI.130); after Apollo strikes Patroclus, Hector slays him and strips the armor (Book XVII.122–214)."
+      },
+      {
+        "id": "e6-reconcile-gifts",
+        "order": 6,
+        "kind": "transfer",
+        "actor": "Agamemnon",
+        "object": "Achilles",
+        "asset": "Gold Talents",
+        "amount": 10,
+        "unit": "talent",
+        "predecessor": "e5-armor-stripped",
+        "locator": "Book XIX.243–281",
+        "condition": "Bk XIX · 10 talents gold, 7 tripods, horses & Briseis delivered",
+        "evidence": "primary",
+        "refs": [0, 5],
+        "note": "After Patroclus's death and Achilles' renunciation of anger, Odysseus weighs out the 10 talents of gold and delivers Briseis and the gifts under oath."
+      },
+      {
+        "id": "e7-priam-ransom",
+        "order": 7,
+        "kind": "transfer",
+        "actor": "Priam",
+        "object": "Achilles",
+        "asset": "Gold Talents",
+        "amount": 10,
+        "unit": "talent",
+        "predecessor": "e6-reconcile-gifts",
+        "locator": "Book XXIV.228–237",
+        "condition": "Bk XXIV · 10 talents gold, 12 robes, tripods & Thracian cup",
+        "evidence": "primary",
+        "refs": [0, 6, 7],
+        "note": "Priam loads 10 weighed talents of gold, 12 robes, 12 cloaks, 2 tripods, 4 cauldrons, and a Thracian cup; Achilles accepts the ransom at his tent."
+      },
+      {
+        "id": "e8-hector-restored",
+        "order": 8,
+        "kind": "transfer",
+        "actor": "Achilles",
+        "object": "Priam",
+        "asset": "Body of Hector",
+        "qualitative": "Corpse + 11-day truce",
+        "predecessor": "e7-priam-ransom",
+        "locator": "Book XXIV.580–670",
+        "condition": "Bk XXIV · Washed, anointed, shrouded & returned for burial",
+        "evidence": "primary",
+        "refs": [0, 6, 7],
+        "note": "Achilles orders Hector's body washed, anointed, and wrapped in two robes, lifts him onto Priam's wagon, and swears an eleven-day burial truce."
+      }
+    ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "Full Ledger",
+        "note": "Displays all eight chronological postings across all five accounts alongside the segregated custody audit."
+      },
+      {
+        "id": "verified-transfers",
+        "label": "Observed Transfers",
+        "note": "Dims unaccepted offers in Books I and IX so only verified custody transfers and seizures remain bright."
+      },
+      {
+        "id": "claims-only",
+        "label": "Offers & Claims",
+        "note": "Highlights Chryses' rejected Book I ransom and Agamemnon's unaccepted Book IX Embassy offer."
+      },
+      {
+        "id": "disputed",
+        "label": "Disputed & Seized",
+        "note": "Isolates the two coercive seizures—Briseis (Book I) and the Armor of Peleus (Books XVI–XVII)—that trigger the epic's twin crises."
+      }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Ledger Step",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "nullable": true,
+      "stops": [
+        { "value": 0, "id": "e1-chryses-offer", "label": "#01 · Chryses' Offer (Rejected)", "detail": "Book I.12–32" },
+        { "value": 1, "id": "e2-chryseis-return", "label": "#02 · Chryseis Restored", "detail": "Book I.430–446" },
+        { "value": 2, "id": "e3-briseis-seized", "label": "#03 · Briseis Seized", "detail": "Book I.320–348" },
+        { "value": 3, "id": "e4-embassy-offer", "label": "#04 · Book IX Embassy Offer", "detail": "Book IX.120–387" },
+        { "value": 4, "id": "e5-armor-stripped", "label": "#05 · Armor Stripped by Hector", "detail": "Books XVI–XVII" },
+        { "value": 5, "id": "e6-reconcile-gifts", "label": "#06 · Book XIX Settlement", "detail": "Book XIX.243–281" },
+        { "value": 6, "id": "e7-priam-ransom", "label": "#07 · Priam's Ransom Hoard", "detail": "Book XXIV.228–237" },
+        { "value": 7, "id": "e8-hector-restored", "label": "#08 · Hector's Body Returned", "detail": "Book XXIV.580–670" }
+      ]
+    },
+    "lenses": [
+      { "id": "all", "label": "All Accounts", "group": "account" },
+      { "id": "chryses", "label": "Chryses", "group": "account" },
+      { "id": "agamemnon", "label": "Agamemnon", "group": "account" },
+      { "id": "achilles", "label": "Achilles", "group": "account" },
+      { "id": "hector", "label": "Hector / Troy", "group": "account" },
+      { "id": "priam", "label": "Priam", "group": "account" }
+    ],
+    "clickAction": "scrub",
+    "presets": [
+      {
+        "id": "verified-custody-only",
+        "label": "Observed Custody Transfers Only",
+        "note": "Dims Books I and IX unaccepted offers so observed gold totals stay strictly at 20 talents plus four qualitative custody movements.",
+        "mode": "verified-transfers"
+      },
+      {
+        "id": "unaccepted-offers-audit",
+        "label": "Rejected & Unaccepted Offers (Books I & IX)",
+        "note": "Isolates Chryses' refused ransom and Agamemnon's rejected Book IX Embassy offer—strictly excluded from transfer totals.",
+        "mode": "claims-only"
+      },
+      {
+        "id": "coercive-seizures",
+        "label": "Disputed Seizures (Briseis & Peleus's Armor)",
+        "note": "Spotlights the two coercive seizures that ignite Achilles' withdrawal in Book I and his return for vengeance in Books XVII–XVIII.",
+        "mode": "disputed"
+      },
+      {
+        "id": "achilles-swimlane",
+        "label": "Achilles' Account (Book I → Book XXIV)",
+        "note": "Filters to every seizure, refused offer, settlement, and accepted ransom crossing Achilles' swimlane.",
+        "lens": "achilles"
+      },
+      {
+        "id": "book-ix-embassy-step",
+        "label": "Scrub to Book IX · Unaccepted Embassy Offer",
+        "note": "Pauses at Step #04: Briseis remains confiscated and Agamemnon's 10-talent Embassy offer halts as an open bracket with zero gold transferred.",
+        "step": 3
+      },
+      {
+        "id": "book-xxiv-ransom-step",
+        "label": "Scrub to Book XXIV · Priam's Ransom & Return",
+        "note": "Advances to Step #08: Priam's 10 talents and robes are accepted and Hector's shrouded body returns to Troy under an eleven-day truce.",
+        "step": 7
+      }
+    ]
+  }
+}

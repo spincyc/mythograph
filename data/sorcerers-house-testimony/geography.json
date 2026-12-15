@@ -1,0 +1,350 @@
+{
+  "chart": "diagram",
+  "archetype": "testimony",
+  "preferDark": false,
+  "kicker": "MYTHOGRAPH · TESTIMONY & TRANSMISSION GRAPH · PLATE I",
+  "subtitle": "Gene Wolfe (2010) · Epistolary Channels, Deed Revisions, Prison Hearsay & Disputed Letter 44 Authorship",
+  "edition": "Tor Books (2010) · Letters 1–44",
+  "note": "Four-layer PROV-O testimony and correspondence graph tracing how claims circulate across the forty-four epistles of Gene Wolfe's The Sorcerer's House—from Bax's improvised notebook-paper Letter 1 to Shell, through Martha Murrey's revised deed disclosures and Shell's secondhand prison report on Alexander Skotos, to the closing Letter 44 ('Home'), printed under George's signature to Millie while leaving twin impersonation and Bax's passage into Faerie explicitly contested.",
+  "sources": [
+    "https://us.macmillan.com/books/9781429991773/thesorcerershouse/",
+    "https://en.wikipedia.org/wiki/The_Sorcerer%27s_House",
+    "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=Main.TheSorcerersHouse",
+    "https://sf-encyclopedia.com/entry/wolfe_gene",
+    "https://books.google.com/books?id=QXHEG4KIiyAC"
+  ],
+  "stops": [
+    { "name": "Letter 1 · Notebook Stationery", "at": [240, 270], "major": true, "note": "Bax constructs a reply channel to Shell from Medicine Man using bought envelopes and notebook paper." },
+    { "name": "Black House Deed & Will (L2 & L34)", "at": [460, 320], "major": true, "note": "Martha Murrey's Letter 34 confession reframes Bax's Letter 2 inheritance report to George." },
+    { "name": "Letter 24 · Shell's Prison Hearsay", "at": [620, 360], "note": "Shell forwards a fellow inmate's secondhand recollection of Alexander Skotos." },
+    { "name": "Letters 16–33 · Millie's Direct Channel", "at": [760, 390], "note": "Secret Bax–Millie correspondence warning of George and enclosing Millie's photograph." },
+    { "name": "Letter 44 · 'Home' (Signed George)", "at": [920, 420], "major": true, "note": "Closing epistle signed 'George' telling Millie that Bax has gone to Faerie; authorship disputed." },
+    { "name": "Witness Access Matrix", "at": [1226, 390], "note": "Separates directly attested letter writers/readers from unconfirmed addressees and disputed signatures." }
+  ],
+  "spec": {
+    "title": "The Sorcerer's House — 44 Letters, Copies & Letter 44 Authorship",
+    "work": "The Sorcerer's House",
+    "edition": "Tor Books (2010) · Letters 1–44",
+    "colophon": "PROV-O provenance graph separating printed epistolary carriers, secondhand prison hearsay, and competing attributions on Letter 44 ('Home').",
+    "anchors": [
+      "data/sorcerers-house-timeline/geography.json#sh-arrival",
+      "data/sorcerers-house-timeline/geography.json#sh-shell",
+      "data/sorcerers-house-timeline/geography.json#sh-martha",
+      "data/sorcerers-house-timeline/geography.json#sh-final-letter"
+    ],
+    "propositions": [
+      {
+        "id": "prop-deed",
+        "key": "house-deed",
+        "label": "Title & Grant of Black House",
+        "summary": "How Bax gained possession of Black House—first reported as routine title transfer (L2), then claimed by Martha Murrey (L34).",
+        "locator": "Letters 1, 2 & 34",
+        "evidence": "primary"
+      },
+      {
+        "id": "prop-skotos",
+        "key": "skotos-history",
+        "label": "Alexander Skotos & Old Nick",
+        "summary": "Background of the house's former owner and Nicholas the Butler across prison rumor and Zwart's final disclosure.",
+        "locator": "Letters 18, 24, 31 & 41",
+        "evidence": "secondary"
+      },
+      {
+        "id": "prop-letter44",
+        "key": "letter-44-author",
+        "label": "Letter 44 · 'Home' Authorship",
+        "summary": "Closing letter signed 'George' tells Millie that Bax departed for Faerie; readers contest whether George or Bax held the pen.",
+        "locator": "Letter 44 · Home",
+        "evidence": "disputed"
+      }
+    ],
+    "carriers": [
+      {
+        "id": "letter-1",
+        "label": "Letter 1 · Notebook Mail",
+        "medium": "improvised letter",
+        "contentKey": "house-deed",
+        "locator": "Letter 1 · Your Old Cellmate",
+        "evidence": "primary",
+        "note": "Bax substitutes notebook sheets and bought envelopes from Medicine Man to establish a reply address for Shell.",
+        "color": "#1f5a7a"
+      },
+      {
+        "id": "deed-record",
+        "label": "Deed Letters (L2, L22 & L34)",
+        "medium": "epistolary & deed report",
+        "contentKey": "house-deed",
+        "derivedFrom": "letter-1",
+        "locator": "Letters 2, 22 & 34",
+        "evidence": "primary",
+        "note": "Bax's account of Martha Murrey's deed, interrupted by George at the Skotos will reading and reframed in Letter 34.",
+        "color": "#2b6144"
+      },
+      {
+        "id": "shell-letter",
+        "label": "Letter 24 · Shell's Report",
+        "medium": "prison correspondence",
+        "contentKey": "skotos-history",
+        "locator": "Letter 24 · Shell's Report",
+        "evidence": "secondary",
+        "note": "Relays a fellow prisoner's memory of Alexander Skotos rather than firsthand observation.",
+        "color": "#7c4d1a"
+      },
+      {
+        "id": "millie-channel",
+        "label": "Letters 16–33 · Millie Packet",
+        "medium": "direct mail & photograph",
+        "contentKey": "letter-44-author",
+        "locator": "Letters 16, 18, 26 & 33",
+        "evidence": "primary",
+        "note": "Private correspondence bypassing George: Millie warns Bax, receives his road stories, and sends her photograph.",
+        "color": "#6a3a7a"
+      },
+      {
+        "id": "letter-44",
+        "label": "Letter 44 · 'Home' (Signed George)",
+        "medium": "signed closing epistle",
+        "contentKey": "letter-44-author",
+        "derivedFrom": "millie-channel",
+        "locator": "Letter 44 · Home · Signed George",
+        "evidence": "disputed",
+        "note": "Addressed to Millie under George's signature reporting Bax's exit to Faerie; authorship contested between twins.",
+        "color": "#9c2f24"
+      }
+    ],
+    "witnesses": [
+      { "id": "w:bax", "name": "Bax", "role": "Primary Epistoler", "color": "#1f5a7a", "note": "Recently paroled twin occupying Black House and authoring nearly the entire correspondence." },
+      { "id": "w:george", "name": "George", "role": "Twin & Signatory", "color": "#9c2f24", "note": "Estranged brother who disrupts the will reading, helps trap Nicholas, and signs Letter 44 on the page." },
+      { "id": "w:millie", "name": "Millie", "role": "George's Wife", "color": "#6a3a7a", "note": "Opens a secret letter channel to Bax in Letter 16 and stands as addressee of Letter 44." },
+      { "id": "w:shell", "name": "Shell", "role": "Former Cellmate", "color": "#7c4d1a", "note": "Recipient of Letter 1 and transmitter of prison hearsay about Skotos in Letter 24." },
+      { "id": "w:martha", "name": "Martha Murrey", "role": "Deed Custodian", "color": "#2b6144", "note": "Directs possession of Black House in Letter 2 and reveals her agency in Letter 34." },
+      { "id": "w:doris", "name": "Doris Griffin", "role": "Broker & Witness", "color": "#3a5f6b", "note": "Leads Bax to Martha, leaves in Letter 40, and reports confining Nicholas alongside George in Letter 42." }
+    ],
+    "actions": [
+      {
+        "id": "sh-a1",
+        "order": 1,
+        "actor": "Bax",
+        "kind": "compose",
+        "carrier": "letter-1",
+        "claim": "Bax composes Letter 1 on improvised notebook paper after release.",
+        "locator": "Letter 1 · Your Old Cellmate",
+        "evidence": "primary",
+        "refs": [0, 1]
+      },
+      {
+        "id": "sh-a2",
+        "order": 2,
+        "actor": "Bax",
+        "recipient": "Shell",
+        "kind": "dispatch",
+        "carrier": "letter-1",
+        "claim": "Bax mails return address to Shell; dispatch precedes confirmed receipt.",
+        "locator": "Letter 1 · return address",
+        "evidence": "primary",
+        "transmission": "dispatch",
+        "refs": [0]
+      },
+      {
+        "id": "sh-a3",
+        "order": 3,
+        "actor": "Bax",
+        "recipient": "George",
+        "kind": "transcribe",
+        "carrier": "letter-1",
+        "output": "deed-record",
+        "claim": "Bax copies Martha Murrey's deed statement into Letter 2 for George.",
+        "locator": "Letter 2 · The Deed to Black House",
+        "evidence": "primary",
+        "transmission": "copy",
+        "refs": [1, 2]
+      },
+      {
+        "id": "sh-a4",
+        "order": 4,
+        "actor": "Millie",
+        "recipient": "Bax",
+        "kind": "compose",
+        "carrier": "millie-channel",
+        "claim": "Millie warns Bax that George means to confront him and invites direct replies.",
+        "locator": "Letter 16 · Millie Writes to Bax",
+        "evidence": "primary",
+        "refs": [1, 2]
+      },
+      {
+        "id": "sh-a5",
+        "order": 5,
+        "actor": "Shell",
+        "recipient": "Bax",
+        "kind": "hearsay",
+        "carrier": "shell-letter",
+        "claim": "Shell relays an unnamed inmate's recollection of Alexander Skotos.",
+        "locator": "Letter 24 · Shell's Report",
+        "evidence": "inferred",
+        "transmission": "hearsay",
+        "refs": [1, 2]
+      },
+      {
+        "id": "sh-a6",
+        "order": 6,
+        "actor": "Bax",
+        "kind": "read",
+        "carrier": "millie-channel",
+        "claim": "Bax receives Millie's private letter and enclosed portrait outside George's view.",
+        "locator": "Letter 33 · Millie Sends a Photograph",
+        "evidence": "primary",
+        "refs": [1, 2]
+      },
+      {
+        "id": "sh-a7",
+        "order": 7,
+        "actor": "Martha Murrey",
+        "kind": "report",
+        "carrier": "deed-record",
+        "claim": "Martha claims responsibility for granting Black House, overturning Letter 2's framing.",
+        "locator": "Letter 34 · Martha Explains the Deed",
+        "evidence": "primary",
+        "refs": [1, 2]
+      },
+      {
+        "id": "sh-a8",
+        "order": 8,
+        "actor": "Doris Griffin",
+        "recipient": "Bax",
+        "kind": "report",
+        "carrier": "deed-record",
+        "claim": "Doris apologizes and reports confining Nicholas with George and Madame Orizia.",
+        "locator": "Letter 42 · Doris Explains Her Return",
+        "evidence": "primary",
+        "refs": [1, 2]
+      },
+      {
+        "id": "sh-a9",
+        "order": 9,
+        "actor": "George",
+        "recipient": "Millie",
+        "kind": "forged",
+        "carrier": "millie-channel",
+        "output": "letter-44",
+        "claim": "Letter 44 ('Home'), signed George, tells Millie Bax entered Faerie—twin authorship contested.",
+        "locator": "Letter 44 · Home · Signed George",
+        "evidence": "disputed",
+        "transmission": "forged",
+        "refs": [1, 2, 4]
+      }
+    ],
+    "attributions": [
+      {
+        "id": "attr-printed-sig",
+        "label": "Printed Tor 2010 signature reads 'George'",
+        "speaker": "Surface Epistle Text",
+        "carrier": "letter-44",
+        "status": "attested",
+        "locator": "Letter 44 · Home",
+        "note": "The printed closing heading and sign-off identify George writing to Millie."
+      },
+      {
+        "id": "attr-bax-imposture",
+        "label": "Disputed reading: Bax writing in George's place",
+        "speaker": "Epistemic Audit",
+        "carrier": "letter-44",
+        "status": "disputed",
+        "locator": "Letters 1–44 · twin voice continuity",
+        "note": "Critics debate whether Bax assumed George's identity after the strip battle; no explicit admission closes the gap."
+      },
+      {
+        "id": "attr-martha-reframe",
+        "label": "Letter 34 reframes Letter 2's deed transfer",
+        "speaker": "Martha Murrey",
+        "carrier": "deed-record",
+        "status": "attested",
+        "locator": "Letter 34 · Martha Explains the Deed",
+        "note": "Earlier correspondence reflected Bax's incomplete inference before Martha spoke."
+      },
+      {
+        "id": "attr-shell-hearsay",
+        "label": "Secondhand prison memory of Alexander Skotos",
+        "speaker": "Unnamed Inmate via Shell",
+        "carrier": "shell-letter",
+        "status": "inferred",
+        "locator": "Letter 24 · Shell's Report",
+        "note": "Transmitted without firsthand verification of Skotos's sorcery."
+      }
+    ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "All Letters" },
+      { "id": "firsthand-only", "label": "Attested Access" },
+      { "id": "disputed-highlight", "label": "Disputes & Hearsay" },
+      { "id": "channel-trace", "label": "Carrier Copies" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Epistolary Step",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 9 Steps",
+      "stops": [
+        { "value": 0, "id": "sh-a1", "label": "L1 · Bax Composes Notebook Mail", "detail": "Letter 1 · Primary" },
+        { "value": 1, "id": "sh-a2", "label": "L1 · Dispatched to Shell", "detail": "Letter 1 · Dispatch" },
+        { "value": 2, "id": "sh-a3", "label": "L2 · Deed Copied to George", "detail": "Letter 2 · Derivation" },
+        { "value": 3, "id": "sh-a4", "label": "L16 · Millie Opens Channel", "detail": "Letter 16 · Primary" },
+        { "value": 4, "id": "sh-a5", "label": "L24 · Shell Relays Prison Rumor", "detail": "Letter 24 · Hearsay" },
+        { "value": 5, "id": "sh-a6", "label": "L33 · Bax Reads Millie's Photo", "detail": "Letter 33 · Attested read" },
+        { "value": 6, "id": "sh-a7", "label": "L34 · Martha Reframes Deed", "detail": "Letter 34 · Revision" },
+        { "value": 7, "id": "sh-a8", "label": "L42 · Doris Reports Trapping Nick", "detail": "Letter 42 · Witness report" },
+        { "value": 8, "id": "sh-a9", "label": "L44 · 'Home' Signed George", "detail": "Letter 44 · Disputed author" }
+      ]
+    },
+    "lenses": [
+      { "id": "all", "label": "All Carriers & Witnesses", "group": "Scope" },
+      { "id": "letter-1", "label": "Letter 1 · Notebook Mail", "group": "Carriers" },
+      { "id": "deed-record", "label": "Deed Letters (L2–L34)", "group": "Carriers" },
+      { "id": "shell-letter", "label": "Letter 24 · Prison Report", "group": "Carriers" },
+      { "id": "millie-channel", "label": "Letters 16–33 · Millie", "group": "Carriers" },
+      { "id": "letter-44", "label": "Letter 44 · 'Home'", "group": "Carriers" },
+      { "id": "w:bax", "label": "Bax", "group": "Witnesses" },
+      { "id": "w:george", "label": "George", "group": "Witnesses" },
+      { "id": "w:millie", "label": "Millie", "group": "Witnesses" }
+    ],
+    "clickAction": "trace",
+    "presets": [
+      {
+        "id": "attested-firsthand",
+        "label": "Attested Direct Letters Only",
+        "note": "Filters out unconfirmed dispatch, Shell's prison hearsay, and the disputed Letter 44 authorship claim.",
+        "mode": "firsthand-only"
+      },
+      {
+        "id": "letter44-disputes",
+        "label": "Letter 44 Dispute & Hearsay Gaps",
+        "note": "Highlights the contested twin signature on Letter 44 alongside Shell's secondhand Skotos report and unverified dispatches.",
+        "mode": "disputed-highlight"
+      },
+      {
+        "id": "carrier-derivations",
+        "label": "Carrier & Derivation Forks",
+        "note": "Traces material derivation from Letter 1's improvised stationery to the deed reports and from Millie's packet to Letter 44.",
+        "mode": "channel-trace"
+      },
+      {
+        "id": "trace-letter-44",
+        "label": "Provenance Trace · Letter 44",
+        "note": "Runs directed PROV-O BFS across Letter 44 to expose Millie's upstream channel and the competing twin attributions.",
+        "focusId": "letter-44"
+      },
+      {
+        "id": "step-martha-deed",
+        "label": "Letter 34 · Martha's Deed Revision",
+        "note": "Scrubs disclosure to Letter 34 where Martha Murrey overturns Bax's opening account of Black House.",
+        "step": 6,
+        "focusId": "sh-a7"
+      }
+    ]
+  }
+}

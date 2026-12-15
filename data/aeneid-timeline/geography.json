@@ -1,0 +1,1696 @@
+{
+  "chart": "timeline",
+  "archetype": "warp",
+  "cartouche": [
+    290,
+    36
+  ],
+  "calendar": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y)",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0055",
+    "https://dcc.dickinson.edu/vergil-aeneid/vergil-aeneid-i-1-11",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0055:book=1",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0055:book=2",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0055:book=3",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0055:book=4",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0055:book=5",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0055:book=6",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0055:book=7",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0055:book=8",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0055:book=9",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0055:book=10",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0055:book=11",
+    "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0055:book=12"
+  ],
+  "note": "Books I–XII unfold left to right in Virgil's reading order; story chronology ascends bottom to top from Tyre and Troy's fall through seven years of wandering, Carthage, Sicily, Cumae, Latium, and the prospective Roman horizon of Jupiter's prophecy, Anchises's Parade of Heroes, and Vulcan's shield.",
+  "chronology": {
+    "basis": "Book divisions and episode sequence follow Virgil's Aeneid in John Dryden's translation (Project Gutenberg 228) cross-checked against J. B. Greenough's Perseus Latin text. The seventh summer opens Book I; Books II–III recount Years 0–7 retrospectively at Carthage before Books IV–XII advance through Year 8.",
+    "uncertainty": "Virgil gives explicit anchors for the seventh summer (Book I), the first anniversary of Anchises's death (Book V), and the nine-day Sicilian funeral festival, while spacing between intermediate Book III voyage stops is ordinal rather than measured in days. Dido's cave union in Book IV is contested between Dido and Aeneas, and the Ivory Gate exit in Book VI leaves the vision's epistemic status open.",
+    "travel": "Book I's African arrival and Book III's concluding lines join at a single Carthaginian landfall rather than two visits. Book V's return to Sicily stays separate from Book III's Drepanum stop, and Book VIII's shield vision of Actium stays distinct from the Book III Actian voyage stop.",
+    "refs": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      8,
+      10
+    ]
+  },
+  "warp": {
+    "mode": "narrative",
+    "readingScale": {
+      "unit": "book",
+      "xLeft": 164,
+      "xRight": 1368,
+      "breakGap": 12,
+      "segments": [
+        {
+          "id": "part-1",
+          "t0": 100,
+          "t1": 200,
+          "weight": 3.6,
+          "mode": "linear"
+        },
+        {
+          "id": "part-2",
+          "t0": 200,
+          "t1": 300,
+          "weight": 1.9,
+          "mode": "linear"
+        },
+        {
+          "id": "part-3",
+          "t0": 300,
+          "t1": 400,
+          "weight": 3.2,
+          "mode": "linear"
+        }
+      ]
+    },
+    "storyScale": {
+      "unit": "era",
+      "breakGap": 14,
+      "yTop": 118,
+      "yBottom": 862,
+      "segments": [
+        {
+          "id": "st-fall",
+          "t0": 0,
+          "t1": 100,
+          "weight": 1.4,
+          "mode": "linear",
+          "breakAfter": true
+        },
+        {
+          "id": "st-voyage",
+          "t0": 100,
+          "t1": 200,
+          "weight": 2,
+          "mode": "linear",
+          "breakAfter": true
+        },
+        {
+          "id": "st-carthage",
+          "t0": 200,
+          "t1": 300,
+          "weight": 1.7,
+          "mode": "linear"
+        },
+        {
+          "id": "st-italy",
+          "t0": 300,
+          "t1": 400,
+          "weight": 2.7,
+          "mode": "linear",
+          "breakAfter": true
+        },
+        {
+          "id": "st-rome",
+          "t0": 400,
+          "t1": 500,
+          "weight": 1.4,
+          "mode": "linear"
+        }
+      ]
+    },
+    "storyLabel": "In-World & Prophetic Chronology ↑",
+    "storyTicks": [
+      {
+        "t": 50,
+        "segment": "st-fall",
+        "label": "Tyre & Sack of Troy (Yr 0)",
+        "major": true
+      },
+      {
+        "t": 150,
+        "segment": "st-voyage",
+        "label": "Seven-Year Voyage (Yrs 1–7)",
+        "major": true
+      },
+      {
+        "t": 250,
+        "segment": "st-carthage",
+        "label": "Carthage Frame (Yr 7)",
+        "major": true
+      },
+      {
+        "t": 350,
+        "segment": "st-italy",
+        "label": "Sicily, Cumae & Latium (Yr 8)",
+        "major": true
+      },
+      {
+        "t": 450,
+        "segment": "st-rome",
+        "label": "Prospective Rome (+3 to 1,150 yrs)",
+        "major": true
+      }
+    ]
+  },
+  "axis": {
+    "label": "Order of narration (Books I–XII) →",
+    "ticks": [
+      {
+        "t": 150,
+        "segment": "part-1",
+        "label": "Books I–IV · Carthage & Troy",
+        "major": true
+      },
+      {
+        "t": 250,
+        "segment": "part-2",
+        "label": "Books V–VI · Sicily & Underworld",
+        "major": true
+      },
+      {
+        "t": 350,
+        "segment": "part-3",
+        "label": "Books VII–XII · War in Latium",
+        "major": true
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "part-1",
+      "label": "Books I–IV · Carthage & the Fall of Troy",
+      "dates": "Years 0–7 (In Medias Res)",
+      "t0": 100,
+      "t1": 200,
+      "xLeft": 164,
+      "xRight": 662,
+      "segment": "part-1",
+      "kind": "era"
+    },
+    {
+      "id": "part-2",
+      "label": "Books V–VI · Sicily, Cumae & the Underworld",
+      "dates": "Years 7–8",
+      "t0": 200,
+      "t1": 300,
+      "xLeft": 662,
+      "xRight": 925,
+      "segment": "part-2",
+      "kind": "era"
+    },
+    {
+      "id": "part-3",
+      "label": "Books VII–XII · War in Latium",
+      "dates": "Year 8 & Future Rome",
+      "t0": 300,
+      "t1": 400,
+      "xLeft": 925,
+      "xRight": 1368,
+      "segment": "part-3",
+      "kind": "era"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "aen-trojans",
+      "label": "Aeneas & the Trojans",
+      "sublabel": "Troy → Carthage → Latium",
+      "yTop": 120,
+      "yBottom": 294,
+      "kind": "personal",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "aen-carthage-latium",
+      "label": "Carthage & Latium",
+      "sublabel": "Dido, Latinus, Turnus, Camilla",
+      "yTop": 304,
+      "yBottom": 482,
+      "kind": "faction",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "aen-olympus",
+      "label": "Olympian Interventions",
+      "sublabel": "Jupiter, Juno, Venus, Mercury",
+      "yTop": 492,
+      "yBottom": 670,
+      "kind": "realm",
+      "tint": "#b57d18"
+    },
+    {
+      "id": "aen-visions",
+      "label": "Prospective Roman Horizon",
+      "sublabel": "Prophecy, Elysium, Shield",
+      "yTop": 680,
+      "yBottom": 860,
+      "kind": "world",
+      "tint": "#2b7a57"
+    }
+  ],
+  "events": [
+    {
+      "id": "aen-storm",
+      "name": "Juno’s Storm off Sicily",
+      "shortName": "Juno’s Storm",
+      "t": 214,
+      "segment": "st-carthage",
+      "order": 104,
+      "orderSegment": "part-1",
+      "readingOrder": 1,
+      "date": "Year 7 · Book I",
+      "axisLabel": "Bk I · Storm",
+      "era": "st-carthage",
+      "track": "aen-olympus",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "aeneas",
+        "olympians"
+      ],
+      "locator": "Book I",
+      "refs": [
+        0,
+        3
+      ],
+      "note": "The epic opens in medias res in the seventh summer after Troy as Juno bribes Aeolus to loose a tempest off western Sicily, scattering the Trojan fleet toward Africa."
+    },
+    {
+      "id": "aen-libyan-landing",
+      "name": "Single Arrival at Carthage",
+      "shortName": "Arrival at Carthage",
+      "t": 236,
+      "segment": "st-carthage",
+      "order": 110,
+      "orderSegment": "part-1",
+      "readingOrder": 2,
+      "date": "Year 7 · Book I",
+      "axisLabel": "Bk I · Carthage",
+      "era": "st-carthage",
+      "track": "aen-trojans",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "major": true,
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "aeneas",
+        "dido"
+      ],
+      "locator": "Book I",
+      "refs": [
+        0,
+        3,
+        2
+      ],
+      "note": "Seven surviving ships shelter in a Libyan harbor before Aeneas enters Carthage under Venus's mist. Book III's ending converges back onto this single African arrival."
+    },
+    {
+      "id": "aen-jupiter-prophecy",
+      "name": "Jupiter Foretells Rome",
+      "shortName": "Jupiter’s Prophecy",
+      "t": 416,
+      "segment": "st-rome",
+      "order": 115,
+      "orderSegment": "part-1",
+      "readingOrder": 3,
+      "date": "Future (+3 to +1,150 yrs)",
+      "axisLabel": "Bk I · Prophecy",
+      "era": "st-rome",
+      "track": "aen-visions",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "major": true,
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "vision",
+      "actors": [
+        "olympians",
+        "aeneas",
+        "ascanius"
+      ],
+      "locator": "Book I",
+      "refs": [
+        0,
+        3
+      ],
+      "note": "Answering Venus's grief, Jupiter unrolls fate: three years in Lavinium, thirty under Ascanius (Iulus) at Alba Longa, three hundred before Romulus, and empire without bound under Caesar."
+    },
+    {
+      "id": "aen-dido-tyre",
+      "name": "Dido’s Flight from Tyre",
+      "shortName": "Dido Flees Tyre",
+      "t": 18,
+      "segment": "st-fall",
+      "order": 120,
+      "orderSegment": "part-1",
+      "readingOrder": 4,
+      "date": "Before Year 7 · Tyre",
+      "axisLabel": "Bk I · Tyre",
+      "era": "st-fall",
+      "track": "aen-carthage-latium",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "flashback",
+      "actors": [
+        "dido",
+        "olympians"
+      ],
+      "locator": "Book I",
+      "refs": [
+        0,
+        3
+      ],
+      "note": "Disguised as a Tyrian huntress, Venus recounts Pygmalion's murder of Sychaeus at Tyre and Dido's sea flight with Tyrian treasure to found Byrsa and Carthage."
+    },
+    {
+      "id": "aen-cupid-banquet",
+      "name": "Cupid Replaces Ascanius",
+      "shortName": "Dido’s Banquet",
+      "t": 254,
+      "segment": "st-carthage",
+      "order": 125,
+      "orderSegment": "part-1",
+      "readingOrder": 5,
+      "date": "Year 7 · Book I",
+      "axisLabel": "Bk I · Banquet",
+      "era": "st-carthage",
+      "track": "aen-olympus",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "aeneas",
+        "dido",
+        "ascanius",
+        "olympians"
+      ],
+      "locator": "Book I",
+      "refs": [
+        0,
+        3
+      ],
+      "note": "Venus hides sleeping Ascanius on Cyprus and sends Cupid in his form to Dido's banquet, kindling passion as the queen asks Aeneas to recount the fall of Troy and his seven-year voyage."
+    },
+    {
+      "id": "aen-wooden-horse",
+      "name": "Wooden Horse & Sack of Troy",
+      "shortName": "Wooden Horse",
+      "t": 40,
+      "segment": "st-fall",
+      "order": 131,
+      "orderSegment": "part-1",
+      "readingOrder": 6,
+      "date": "Year 0 · Fall of Troy",
+      "axisLabel": "Yr 0 · Horse",
+      "era": "st-fall",
+      "track": "aen-trojans",
+      "kind": "apocalypse",
+      "certainty": "canonical",
+      "major": true,
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "flashback",
+      "actors": [
+        "aeneas"
+      ],
+      "locator": "Book II",
+      "refs": [
+        0,
+        4
+      ],
+      "note": "Opening his banquet narration, Aeneas recalls Sinon's deceit, Laocoon's death by twin serpents, the apparent Greek withdrawal to Tenedos, and the breaching of Troy's walls."
+    },
+    {
+      "id": "aen-hector-priam",
+      "name": "Hector’s Ghost & Priam’s Fall",
+      "shortName": "Priam Falls",
+      "t": 62,
+      "segment": "st-fall",
+      "order": 136,
+      "orderSegment": "part-1",
+      "readingOrder": 7,
+      "date": "Year 0 · Fall of Troy",
+      "axisLabel": "Yr 0 · Priam",
+      "era": "st-fall",
+      "track": "aen-trojans",
+      "kind": "death",
+      "certainty": "canonical",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "flashback",
+      "actors": [
+        "aeneas"
+      ],
+      "locator": "Book II",
+      "refs": [
+        0,
+        4
+      ],
+      "note": "Bloodied Hector warns Aeneas in sleep to save Troy's Penates; waking to flames, Aeneas witnesses Pyrrhus slaughter aged King Priam at the household altar."
+    },
+    {
+      "id": "aen-flight-creusa",
+      "name": "Flight with Anchises & Loss of Creusa",
+      "shortName": "Flight & Creusa",
+      "t": 85,
+      "segment": "st-fall",
+      "order": 141,
+      "orderSegment": "part-1",
+      "readingOrder": 8,
+      "date": "Year 0 · Fall of Troy",
+      "axisLabel": "Yr 0 · Escape",
+      "era": "st-fall",
+      "track": "aen-trojans",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "major": true,
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "flashback",
+      "actors": [
+        "aeneas",
+        "anchises",
+        "ascanius"
+      ],
+      "locator": "Book II",
+      "refs": [
+        0,
+        4
+      ],
+      "note": "After a harmless flame crowns Ascanius's brow, three generations flee burning Troy together; Creusa is lost in the dark streets, and her shade foretells Hesperia and the Tiber."
+    },
+    {
+      "id": "aen-antandros-thrace",
+      "name": "Antandros Fleet & Polydorus",
+      "shortName": "Thrace (Aenos)",
+      "t": 112,
+      "segment": "st-voyage",
+      "order": 146,
+      "orderSegment": "part-1",
+      "readingOrder": 9,
+      "date": "Year 1 · Thrace",
+      "axisLabel": "Yr 1 · Thrace",
+      "era": "st-voyage",
+      "track": "aen-trojans",
+      "kind": "discovery",
+      "certainty": "inferred",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "flashback",
+      "actors": [
+        "aeneas",
+        "anchises",
+        "ascanius"
+      ],
+      "locator": "Book III",
+      "refs": [
+        0,
+        5
+      ],
+      "note": "Building twenty ships beneath Mount Ida at Antandros, the exiles found Aenos in Thrace until bleeding myrtle stems reveal murdered Polydorus and force abandonment."
+    },
+    {
+      "id": "aen-delos-crete",
+      "name": "Delos Oracle & Crete Plague",
+      "shortName": "Delos & Crete",
+      "t": 128,
+      "segment": "st-voyage",
+      "order": 151,
+      "orderSegment": "part-1",
+      "readingOrder": 10,
+      "date": "Years 2–3 · Aegean",
+      "axisLabel": "Yrs 2–3 · Crete",
+      "era": "st-voyage",
+      "track": "aen-trojans",
+      "kind": "revelation",
+      "certainty": "inferred",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "flashback",
+      "actors": [
+        "aeneas",
+        "anchises"
+      ],
+      "locator": "Book III",
+      "refs": [
+        0,
+        5
+      ],
+      "note": "Apollo at Delos bids the Trojans seek their ancient mother; Anchises misreads this as Crete, where pestilence blights their new Pergamus until the Penates name Italy (Hesperia)."
+    },
+    {
+      "id": "aen-harpies-actium",
+      "name": "Harpies’ Threat & Actian Games",
+      "shortName": "Strophades & Actium",
+      "t": 146,
+      "segment": "st-voyage",
+      "order": 156,
+      "orderSegment": "part-1",
+      "readingOrder": 11,
+      "date": "Years 4–5 · Ionian Sea",
+      "axisLabel": "Yrs 4–5 · Actium",
+      "era": "st-voyage",
+      "track": "aen-trojans",
+      "kind": "revelation",
+      "certainty": "inferred",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "flashback",
+      "actors": [
+        "aeneas",
+        "anchises"
+      ],
+      "locator": "Book III",
+      "refs": [
+        0,
+        5
+      ],
+      "note": "Celaeno warns on the Strophades that hunger will drive the Trojans to eat their tables; sailing past Ithaca, the exiles winter and hold games on the Actian coast, distinct from Book VIII's shield battle."
+    },
+    {
+      "id": "aen-buthrotum",
+      "name": "Buthrotum’s Replica Troy",
+      "shortName": "Buthrotum",
+      "t": 164,
+      "segment": "st-voyage",
+      "order": 162,
+      "orderSegment": "part-1",
+      "readingOrder": 12,
+      "date": "Year 5 · Epirus",
+      "axisLabel": "Yr 5 · Buthrotum",
+      "era": "st-voyage",
+      "track": "aen-trojans",
+      "kind": "discovery",
+      "certainty": "inferred",
+      "major": true,
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "flashback",
+      "actors": [
+        "aeneas",
+        "anchises",
+        "ascanius"
+      ],
+      "locator": "Book III",
+      "refs": [
+        0,
+        5
+      ],
+      "note": "In Chaonian Epirus, Helenus and Andromache rule a miniature replica of Troy with a dry Simois; Helenus instructs Aeneas to round Sicily, consult the Cumaean Sibyl, and watch for the white sow."
+    },
+    {
+      "id": "aen-etna-achaemenides",
+      "name": "First Italian Port & Etna Coast",
+      "shortName": "Italy & Etna",
+      "t": 180,
+      "segment": "st-voyage",
+      "order": 168,
+      "orderSegment": "part-1",
+      "readingOrder": 13,
+      "date": "Year 6 · Sicily",
+      "axisLabel": "Yr 6 · Etna",
+      "era": "st-voyage",
+      "track": "aen-trojans",
+      "kind": "milestone",
+      "certainty": "inferred",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "flashback",
+      "actors": [
+        "aeneas",
+        "anchises"
+      ],
+      "locator": "Book III",
+      "refs": [
+        0,
+        5
+      ],
+      "note": "Crossing the Adriatic to Castrum Minervae's omen of four white horses, the fleet skirts Charybdis and rescues Odysseus's stranded Greek sailor Achaemenides below Mount Etna."
+    },
+    {
+      "id": "aen-anchises-dies",
+      "name": "Anchises Dies at Drepanum",
+      "shortName": "Anchises Dies",
+      "t": 194,
+      "segment": "st-voyage",
+      "order": 173,
+      "orderSegment": "part-1",
+      "readingOrder": 14,
+      "date": "Year 7 · Drepanum",
+      "axisLabel": "Yr 7 · Drepanum",
+      "era": "st-voyage",
+      "track": "aen-trojans",
+      "kind": "death",
+      "certainty": "canonical",
+      "major": true,
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "flashback",
+      "actors": [
+        "aeneas",
+        "anchises"
+      ],
+      "locator": "Book III",
+      "refs": [
+        0,
+        5
+      ],
+      "note": "Rounding Pachynus to western Sicily, Aeneas loses his father Anchises at Drepanum, the final sorrow before the gale that drives the ships to Libya."
+    },
+    {
+      "id": "aen-tale-joins",
+      "name": "Aeneas’s Tale Rejoins Book I",
+      "shortName": "Retrospective Join",
+      "t": 242,
+      "segment": "st-carthage",
+      "order": 178,
+      "orderSegment": "part-1",
+      "readingOrder": 15,
+      "date": "Year 7 · Carthage",
+      "axisLabel": "Bk III · Join",
+      "era": "st-carthage",
+      "track": "aen-trojans",
+      "kind": "convergence",
+      "certainty": "inferred",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "aeneas",
+        "dido"
+      ],
+      "locator": "Book III (closing lines)",
+      "refs": [
+        0,
+        5,
+        3
+      ],
+      "note": "At the close of Book III, Aeneas compresses the storm transit from Drepanum to Dido's shores, closing the retrospective loop at the single Carthaginian arrival."
+    },
+    {
+      "id": "aen-cave-union",
+      "name": "Contested Union in the Cave",
+      "shortName": "Hunting Cave",
+      "t": 268,
+      "segment": "st-carthage",
+      "order": 184,
+      "orderSegment": "part-1",
+      "readingOrder": 16,
+      "date": "Year 7 · Carthage Winter",
+      "axisLabel": "Bk IV · Cave",
+      "era": "st-carthage",
+      "track": "aen-carthage-latium",
+      "kind": "milestone",
+      "certainty": "disputed",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "aeneas",
+        "dido",
+        "olympians"
+      ],
+      "locator": "Book IV",
+      "refs": [
+        0,
+        6
+      ],
+      "note": "Juno and Venus engineer a storm during the royal hunt that drives Dido and Aeneas into one cave; Dido calls their union marriage, while Aeneas later denies any bridal pact."
+    },
+    {
+      "id": "aen-mercury-command",
+      "name": "Mercury Demands Departure",
+      "shortName": "Mercury’s Warning",
+      "t": 282,
+      "segment": "st-carthage",
+      "order": 189,
+      "orderSegment": "part-1",
+      "readingOrder": 17,
+      "date": "Year 7 · Book IV",
+      "axisLabel": "Bk IV · Command",
+      "era": "st-carthage",
+      "track": "aen-olympus",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "aeneas",
+        "dido",
+        "olympians"
+      ],
+      "locator": "Book IV",
+      "refs": [
+        0,
+        6
+      ],
+      "note": "Prompted by Iarbas's prayer, Jupiter dispatches Mercury to rebuke Aeneas for building Carthage's towers and neglecting Ascanius's Italian destiny."
+    },
+    {
+      "id": "aen-dido-pyre",
+      "name": "Dido Dies on Her Pyre",
+      "shortName": "Dido’s Pyre",
+      "t": 295,
+      "segment": "st-carthage",
+      "order": 195,
+      "orderSegment": "part-1",
+      "readingOrder": 18,
+      "date": "Year 7 · Book IV",
+      "axisLabel": "Bk IV · Pyre",
+      "era": "st-carthage",
+      "track": "aen-carthage-latium",
+      "kind": "death",
+      "certainty": "canonical",
+      "major": true,
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "dido",
+        "aeneas"
+      ],
+      "locator": "Book IV",
+      "refs": [
+        0,
+        6
+      ],
+      "note": "Refusing Anna's plea for delay, Aeneas cuts his cables before dawn; Dido curses his line with an unnamed avenger (Hannibal) and falls upon his Trojan sword atop her funeral pyre."
+    },
+    {
+      "id": "aen-sicily-games",
+      "name": "Return to Sicily & Funeral Games",
+      "shortName": "Sicily Games",
+      "t": 310,
+      "segment": "st-italy",
+      "order": 212,
+      "orderSegment": "part-2",
+      "readingOrder": 19,
+      "date": "Year 7 · Book V",
+      "axisLabel": "Bk V · Games",
+      "era": "st-italy",
+      "track": "aen-trojans",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "major": true,
+      "books": [
+        "Books V–VI · Sicily, Cumae & the Underworld"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "aeneas",
+        "ascanius",
+        "anchises"
+      ],
+      "locator": "Book V",
+      "refs": [
+        0,
+        7
+      ],
+      "note": "Stormy north winds bring the fleet back to Sicily on the first anniversary of Anchises's death—a distinct second Sicilian visit—where Aeneas holds nine days of athletic and equestrian games."
+    },
+    {
+      "id": "aen-ships-acesta",
+      "name": "Ships Burned & Acesta Founded",
+      "shortName": "Acesta Founded",
+      "t": 320,
+      "segment": "st-italy",
+      "order": 224,
+      "orderSegment": "part-2",
+      "readingOrder": 20,
+      "date": "Year 7 · Book V",
+      "axisLabel": "Bk V · Acesta",
+      "era": "st-italy",
+      "track": "aen-trojans",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "books": [
+        "Books V–VI · Sicily, Cumae & the Underworld"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "aeneas",
+        "ascanius",
+        "olympians"
+      ],
+      "locator": "Book V",
+      "refs": [
+        0,
+        7
+      ],
+      "note": "Goaded by Iris in disguise, weary Trojan women fire four ships until Jupiter sends rain; Anchises's shade bids Aeneas leave the elders in the new city of Acesta and seek him in Elysium."
+    },
+    {
+      "id": "aen-palinurus-lost",
+      "name": "Palinurus Lost Overboard",
+      "shortName": "Palinurus Lost",
+      "t": 329,
+      "segment": "st-italy",
+      "order": 236,
+      "orderSegment": "part-2",
+      "readingOrder": 21,
+      "date": "Year 7 · Book V",
+      "axisLabel": "Bk V · Palinurus",
+      "era": "st-italy",
+      "track": "aen-trojans",
+      "kind": "death",
+      "certainty": "canonical",
+      "books": [
+        "Books V–VI · Sicily, Cumae & the Underworld"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "aeneas",
+        "olympians"
+      ],
+      "locator": "Book V",
+      "refs": [
+        0,
+        7
+      ],
+      "note": "Neptune grants Venus safe Italian passage at the price of one life: Sleep shakes Lethe's dew over faithful helmsman Palinurus, casting him rudder-in-hand into the dark sea."
+    },
+    {
+      "id": "aen-cumae-sibyl",
+      "name": "Cumaean Sibyl & Golden Bough",
+      "shortName": "Cumaean Sibyl",
+      "t": 338,
+      "segment": "st-italy",
+      "order": 248,
+      "orderSegment": "part-2",
+      "readingOrder": 22,
+      "date": "Year 8 · Book VI",
+      "axisLabel": "Bk VI · Cumae",
+      "era": "st-italy",
+      "track": "aen-trojans",
+      "kind": "discovery",
+      "certainty": "canonical",
+      "major": true,
+      "books": [
+        "Books V–VI · Sicily, Cumae & the Underworld"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "aeneas",
+        "olympians"
+      ],
+      "locator": "Book VI",
+      "refs": [
+        0,
+        8
+      ],
+      "note": "Landing at Cumae, Aeneas consults Apollo's Sibyl, buries Misenus, follows Venus's doves to pluck the Golden Bough, and descends beside Lake Avernus."
+    },
+    {
+      "id": "aen-dido-shades",
+      "name": "Palinurus, Silent Dido & Tartarus",
+      "shortName": "Shades & Dido",
+      "t": 347,
+      "segment": "st-italy",
+      "order": 260,
+      "orderSegment": "part-2",
+      "readingOrder": 23,
+      "date": "Year 8 · Book VI",
+      "axisLabel": "Bk VI · Shades",
+      "era": "st-italy",
+      "track": "aen-carthage-latium",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "books": [
+        "Books V–VI · Sicily, Cumae & the Underworld"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "aeneas",
+        "dido"
+      ],
+      "locator": "Book VI",
+      "refs": [
+        0,
+        8
+      ],
+      "note": "At Charon's river Palinurus recounts his murder ashore; in the Mourning Fields Dido turns away in stony silence toward Sychaeus, and the Sibyl describes walled Tartarus from outside."
+    },
+    {
+      "id": "aen-parade-heroes",
+      "name": "Anchises’s Parade of Heroes",
+      "shortName": "Parade of Heroes",
+      "t": 454,
+      "segment": "st-rome",
+      "order": 274,
+      "orderSegment": "part-2",
+      "readingOrder": 24,
+      "date": "Future (+1 to +1,160 yrs)",
+      "axisLabel": "Bk VI · Elysium",
+      "era": "st-rome",
+      "track": "aen-visions",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "major": true,
+      "books": [
+        "Books V–VI · Sicily, Cumae & the Underworld"
+      ],
+      "narrativeRole": "vision",
+      "actors": [
+        "aeneas",
+        "anchises"
+      ],
+      "locator": "Book VI",
+      "refs": [
+        0,
+        8
+      ],
+      "note": "Beside Lethe in Elysium, Anchises reveals the unborn Roman lineage: Silvius, the Alban kings, Romulus, Caesar, Augustus, and lamented young Marcellus."
+    },
+    {
+      "id": "aen-ivory-gate",
+      "name": "Exit Through the Ivory Gate",
+      "shortName": "Ivory Gate",
+      "t": 356,
+      "segment": "st-italy",
+      "order": 288,
+      "orderSegment": "part-2",
+      "readingOrder": 25,
+      "date": "Year 8 · Book VI",
+      "axisLabel": "Bk VI · Ivory Gate",
+      "era": "st-italy",
+      "track": "aen-trojans",
+      "kind": "milestone",
+      "certainty": "disputed",
+      "books": [
+        "Books V–VI · Sicily, Cumae & the Underworld"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "aeneas",
+        "anchises"
+      ],
+      "locator": "Book VI",
+      "refs": [
+        0,
+        8
+      ],
+      "note": "Anchises escorts Aeneas and the Sibyl out through the Ivory Gate of false dreams—explicit in Virgil, while its bearing on the vision's truth remains open—before the fleet sails to Caieta."
+    },
+    {
+      "id": "aen-tiber-tables",
+      "name": "Caieta, Tiber & Eating the Tables",
+      "shortName": "Tiber & Tables",
+      "t": 362,
+      "segment": "st-italy",
+      "order": 308,
+      "orderSegment": "part-3",
+      "readingOrder": 26,
+      "date": "Year 8 · Book VII",
+      "axisLabel": "Bk VII · Tiber",
+      "era": "st-italy",
+      "track": "aen-trojans",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "major": true,
+      "books": [
+        "Books VII–XII · War in Latium"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "aeneas",
+        "ascanius"
+      ],
+      "locator": "Book VII",
+      "refs": [
+        0,
+        9
+      ],
+      "note": "After burying his nurse Caieta, Aeneas enters the Tiber mouth; when Ascanius jokes that they are eating their wheaten platters, Aeneas recognizes the fulfillment of the hunger prophecy."
+    },
+    {
+      "id": "aen-latinus-stag",
+      "name": "Latinus’s Offer & Silvia’s Stag",
+      "shortName": "Latinus & Stag",
+      "t": 368,
+      "segment": "st-italy",
+      "order": 317,
+      "orderSegment": "part-3",
+      "readingOrder": 27,
+      "date": "Year 8 · Book VII",
+      "axisLabel": "Bk VII · War Spark",
+      "era": "st-italy",
+      "track": "aen-carthage-latium",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "books": [
+        "Books VII–XII · War in Latium"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "ascanius",
+        "turnus",
+        "olympians"
+      ],
+      "locator": "Book VII",
+      "refs": [
+        0,
+        9
+      ],
+      "note": "King Latinus entertains a foreign marriage for Lavinia in accord with Faunus's oracle, but Juno unleashes Allecto to madden Queen Amata, rouse Turnus at Ardea, and guide Ascanius's arrow into Silvia's stag."
+    },
+    {
+      "id": "aen-pallanteum",
+      "name": "Evander Entrusts Pallas",
+      "shortName": "Pallanteum Alliance",
+      "t": 374,
+      "segment": "st-italy",
+      "order": 326,
+      "orderSegment": "part-3",
+      "readingOrder": 28,
+      "date": "Year 8 · Book VIII",
+      "axisLabel": "Bk VIII · Evander",
+      "era": "st-italy",
+      "track": "aen-trojans",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "major": true,
+      "books": [
+        "Books VII–XII · War in Latium"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "aeneas",
+        "pallas"
+      ],
+      "locator": "Book VIII",
+      "refs": [
+        0,
+        10
+      ],
+      "note": "Guided upstream by the river god Tiberinus, Aeneas walks the pastoral site of future Rome with Arcadian King Evander, who pledges Etruscan aid and entrusts his son Pallas to Aeneas."
+    },
+    {
+      "id": "aen-shield-actium",
+      "name": "Shield of Aeneas & Future Actium",
+      "shortName": "Shield of Aeneas",
+      "t": 476,
+      "segment": "st-rome",
+      "order": 336,
+      "orderSegment": "part-3",
+      "readingOrder": 29,
+      "date": "Future (753–31 BCE Vision)",
+      "axisLabel": "Bk VIII · Shield",
+      "era": "st-rome",
+      "track": "aen-visions",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "major": true,
+      "books": [
+        "Books VII–XII · War in Latium"
+      ],
+      "narrativeRole": "vision",
+      "actors": [
+        "aeneas",
+        "olympians"
+      ],
+      "locator": "Book VIII",
+      "refs": [
+        0,
+        10
+      ],
+      "note": "Near Caere's Grove of Silvanus, Venus delivers Vulcan's shield embossed with Roman history climaxing in Augustus's 31 BCE victory at Actium—a prophetic image distinct from Book III's voyage stop."
+    },
+    {
+      "id": "aen-nisus-euryalus",
+      "name": "Camp Siege, Ship-Nymphs & Nisus",
+      "shortName": "Nisus & Euryalus",
+      "t": 379,
+      "segment": "st-italy",
+      "order": 345,
+      "orderSegment": "part-3",
+      "readingOrder": 30,
+      "date": "Year 8 · Book IX",
+      "axisLabel": "Bk IX · Night Raid",
+      "era": "st-italy",
+      "track": "aen-trojans",
+      "kind": "battle",
+      "certainty": "canonical",
+      "books": [
+        "Books VII–XII · War in Latium"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "ascanius",
+        "turnus"
+      ],
+      "locator": "Book IX",
+      "refs": [
+        0,
+        11
+      ],
+      "note": "During Aeneas's absence, Turnus storms the Tiber camp; Cybele turns the threatened Trojan ships into sea-nymphs, and Nisus and Euryalus perish on their midnight errand to summon Aeneas."
+    },
+    {
+      "id": "aen-pallas-belt",
+      "name": "Turnus Slays Pallas & Takes Belt",
+      "shortName": "Pallas’s Belt",
+      "t": 384,
+      "segment": "st-italy",
+      "order": 355,
+      "orderSegment": "part-3",
+      "readingOrder": 31,
+      "date": "Year 8 · Book X",
+      "axisLabel": "Bk X · Pallas",
+      "era": "st-italy",
+      "track": "aen-carthage-latium",
+      "kind": "death",
+      "certainty": "canonical",
+      "major": true,
+      "books": [
+        "Books VII–XII · War in Latium"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "pallas",
+        "turnus",
+        "aeneas"
+      ],
+      "locator": "Book X",
+      "refs": [
+        0,
+        12
+      ],
+      "note": "Aeneas returns with Etruscan fleets to relieve the camp, but Turnus kills young Pallas in single combat and strips his engraved Danaid sword-belt as a fateful trophy."
+    },
+    {
+      "id": "aen-lausus-dies",
+      "name": "Deaths of Lausus & Mezentius",
+      "shortName": "Lausus & Mezentius",
+      "t": 388,
+      "segment": "st-italy",
+      "order": 363,
+      "orderSegment": "part-3",
+      "readingOrder": 32,
+      "date": "Year 8 · Book X",
+      "axisLabel": "Bk X · Lausus",
+      "era": "st-italy",
+      "track": "aen-trojans",
+      "kind": "battle",
+      "certainty": "canonical",
+      "books": [
+        "Books VII–XII · War in Latium"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "aeneas"
+      ],
+      "locator": "Book X",
+      "refs": [
+        0,
+        12
+      ],
+      "note": "Enraged by Pallas's loss, Aeneas cuts down devoted young Lausus defending wounded Mezentius—pausing in sudden grief at filial piety—before slaying Mezentius himself."
+    },
+    {
+      "id": "aen-camilla-falls",
+      "name": "Pallas’s Bier & Death of Camilla",
+      "shortName": "Camilla Falls",
+      "t": 391,
+      "segment": "st-italy",
+      "order": 372,
+      "orderSegment": "part-3",
+      "readingOrder": 33,
+      "date": "Year 8 · Book XI",
+      "axisLabel": "Bk XI · Camilla",
+      "era": "st-italy",
+      "track": "aen-carthage-latium",
+      "kind": "death",
+      "certainty": "canonical",
+      "books": [
+        "Books VII–XII · War in Latium"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "pallas",
+        "turnus",
+        "aeneas"
+      ],
+      "locator": "Book XI",
+      "refs": [
+        0,
+        13
+      ],
+      "note": "Pallas's body returns to grieving Evander at Pallanteum; after a brief truce, Volscian warrior-maiden Camilla dominates the cavalry battle before Laurentum until Arruns's javelin fells her."
+    },
+    {
+      "id": "aen-truce-broken",
+      "name": "Juturna Breaks the Latin Truce",
+      "shortName": "Truce Broken",
+      "t": 394,
+      "segment": "st-italy",
+      "order": 380,
+      "orderSegment": "part-3",
+      "readingOrder": 34,
+      "date": "Year 8 · Book XII",
+      "axisLabel": "Bk XII · Truce",
+      "era": "st-italy",
+      "track": "aen-carthage-latium",
+      "kind": "battle",
+      "certainty": "canonical",
+      "books": [
+        "Books VII–XII · War in Latium"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "turnus",
+        "aeneas",
+        "olympians"
+      ],
+      "locator": "Book XII",
+      "refs": [
+        0,
+        14
+      ],
+      "note": "Disguised as Camers, Turnus's divine sister Juturna shatters the single-combat oath sworn by Aeneas and Latinus; Aeneas is wounded by a stray arrow until Venus heals him with dittany."
+    },
+    {
+      "id": "aen-juno-compact",
+      "name": "Jupiter & Juno Fix the Roman Name",
+      "shortName": "Divine Compact",
+      "t": 492,
+      "segment": "st-rome",
+      "order": 388,
+      "orderSegment": "part-3",
+      "readingOrder": 35,
+      "date": "Future Settlement · Book XII",
+      "axisLabel": "Bk XII · Compact",
+      "era": "st-rome",
+      "track": "aen-visions",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "books": [
+        "Books VII–XII · War in Latium"
+      ],
+      "narrativeRole": "vision",
+      "actors": [
+        "olympians"
+      ],
+      "locator": "Book XII",
+      "refs": [
+        0,
+        14
+      ],
+      "note": "In Olympus's final negotiation, Juno yields her wrath on condition that the united people keep the Latin name, speech, and dress—letting Troy's name perish while Rome rises."
+    },
+    {
+      "id": "aen-turnus-belt",
+      "name": "Sight of Pallas’s Belt & Turnus’s Death",
+      "shortName": "Turnus Falls",
+      "t": 398,
+      "segment": "st-italy",
+      "order": 395,
+      "orderSegment": "part-3",
+      "readingOrder": 36,
+      "date": "Year 8 · Book XII",
+      "axisLabel": "Bk XII · Duel",
+      "era": "st-italy",
+      "track": "aen-trojans",
+      "kind": "death",
+      "certainty": "canonical",
+      "major": true,
+      "books": [
+        "Books VII–XII · War in Latium"
+      ],
+      "narrativeRole": "main",
+      "actors": [
+        "aeneas",
+        "turnus",
+        "pallas"
+      ],
+      "locator": "Book XII",
+      "refs": [
+        0,
+        14
+      ],
+      "note": "Struck down outside Laurentum, Turnus begs mercy in his father Daunus's name; Aeneas hesitates until his eyes catch Pallas's bright sword-belt on Turnus's shoulder and he strikes the final blow."
+    }
+  ],
+  "links": [
+    {
+      "from": "aen-cupid-banquet",
+      "to": "aen-wooden-horse",
+      "kind": "retrograde",
+      "certainty": "canonical",
+      "label": "Banquet flashback",
+      "shortLabel": "Flashback",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "locator": "Book I → Book II",
+      "refs": [
+        0,
+        3,
+        4
+      ],
+      "note": "Dido asks Aeneas to tell his wanderings from the beginning, plunging Books II–III back seven years to the sack of Troy."
+    },
+    {
+      "from": "aen-libyan-landing",
+      "to": "aen-jupiter-prophecy",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Empire without end",
+      "shortLabel": "Future Rome",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "locator": "Book I",
+      "refs": [
+        0,
+        3
+      ],
+      "note": "Immediately after the shipwreck in Libya, Jupiter projects Rome's entire millennial horizon from Lavinium and Alba Longa to Augustus."
+    },
+    {
+      "from": "aen-anchises-dies",
+      "to": "aen-tale-joins",
+      "kind": "convergence",
+      "certainty": "inferred",
+      "label": "Closes 7-yr loop",
+      "shortLabel": "Loop closes",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "locator": "Book III → Book I",
+      "refs": [
+        0,
+        5,
+        3
+      ],
+      "note": "Dryden's closing lines of Book III compress the storm crossing from Drepanum directly to Dido's shores, rejoining the Book I frame."
+    },
+    {
+      "from": "aen-libyan-landing",
+      "to": "aen-tale-joins",
+      "kind": "convergence",
+      "certainty": "inferred",
+      "label": "Shared arrival",
+      "shortLabel": "One landing",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy"
+      ],
+      "locator": "Book I + Book III",
+      "refs": [
+        0,
+        3,
+        5
+      ],
+      "note": "Book I's narrator landing and Book III's closing report depict one identical African arrival rather than two visits."
+    },
+    {
+      "from": "aen-harpies-actium",
+      "to": "aen-tiber-tables",
+      "kind": "foreshadow",
+      "certainty": "inferred",
+      "label": "Tables eaten",
+      "shortLabel": "Tables omen",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy",
+        "Books VII–XII · War in Latium"
+      ],
+      "locator": "Book III → Book VII",
+      "refs": [
+        0,
+        5,
+        9
+      ],
+      "note": "Celaeno's threat on the Strophades is playfully fulfilled on the Tiber shore when the Trojans bite into their wheaten bread platters."
+    },
+    {
+      "from": "aen-dido-pyre",
+      "to": "aen-dido-shades",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Silent shade",
+      "shortLabel": "Dido’s shade",
+      "books": [
+        "Books I–IV · Carthage & the Fall of Troy",
+        "Books V–VI · Sicily, Cumae & the Underworld"
+      ],
+      "locator": "Book IV → Book VI",
+      "refs": [
+        0,
+        6,
+        8
+      ],
+      "note": "Aeneas meets Dido's newly arrived shade in the Mourning Fields, where she answers his tears only with silence and returns to Sychaeus."
+    },
+    {
+      "from": "aen-palinurus-lost",
+      "to": "aen-dido-shades",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Unburied pilot",
+      "shortLabel": "Palinurus",
+      "books": [
+        "Books V–VI · Sicily, Cumae & the Underworld"
+      ],
+      "locator": "Book V → Book VI",
+      "refs": [
+        0,
+        7,
+        8
+      ],
+      "note": "Lost at sea at the end of Book V, Palinurus meets Aeneas at Charon's bank in Book VI and explains how Lucanian raiders killed him ashore."
+    },
+    {
+      "from": "aen-cumae-sibyl",
+      "to": "aen-parade-heroes",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Unborn lineage",
+      "shortLabel": "Julian line",
+      "books": [
+        "Books V–VI · Sicily, Cumae & the Underworld"
+      ],
+      "locator": "Book VI",
+      "refs": [
+        0,
+        8
+      ],
+      "note": "The Sibyl leads Aeneas through Avernus to Anchises in Elysium, opening a prospective vista across centuries of Alban and Roman heroes."
+    },
+    {
+      "from": "aen-pallanteum",
+      "to": "aen-shield-actium",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Shield of Actium",
+      "shortLabel": "Actium image",
+      "books": [
+        "Books VII–XII · War in Latium"
+      ],
+      "locator": "Book VIII",
+      "refs": [
+        0,
+        10
+      ],
+      "note": "Immediately after walking the pastoral future site of Rome with Evander, Aeneas receives Vulcan's shield culminating in the future Battle of Actium."
+    },
+    {
+      "from": "aen-pallanteum",
+      "to": "aen-pallas-belt",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Evander’s trust",
+      "shortLabel": "Trust broken",
+      "books": [
+        "Books VII–XII · War in Latium"
+      ],
+      "locator": "Book VIII → Book X",
+      "refs": [
+        0,
+        10,
+        12
+      ],
+      "note": "Evander entrusts Pallas to Aeneas at Pallanteum; Turnus's killing of Pallas and seizure of his belt shatter that paternal trust."
+    },
+    {
+      "from": "aen-pallas-belt",
+      "to": "aen-turnus-belt",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Belt recognized",
+      "shortLabel": "Belt seen",
+      "books": [
+        "Books VII–XII · War in Latium"
+      ],
+      "locator": "Book X → Book XII",
+      "refs": [
+        0,
+        12,
+        14
+      ],
+      "note": "The baldric Turnus strips from Pallas in Book X becomes the decisive visual trigger that overrides Turnus's plea for mercy at the poem's close."
+    },
+    {
+      "from": "aen-truce-broken",
+      "to": "aen-juno-compact",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Latin name kept",
+      "shortLabel": "Roman name",
+      "books": [
+        "Books VII–XII · War in Latium"
+      ],
+      "locator": "Book XII",
+      "refs": [
+        0,
+        14
+      ],
+      "note": "Before the final blow falls on earth, Jupiter and Juno settle Rome's cultural future in heaven, preserving the Latin name and tongue."
+    }
+  ],
+  "dynamic": {
+    "defaultProjection": "curve-2d",
+    "projections": [
+      "curve-2d",
+      "story",
+      "reading"
+    ],
+    "timeUnit": "Books I–XII (X) × Troy to Future Rome (Y)",
+    "playheadLabel": "Recitation",
+    "bookOrder": [
+      "Books I–IV · Carthage & the Fall of Troy",
+      "Books V–VI · Sicily, Cumae & the Underworld",
+      "Books VII–XII · War in Latium"
+    ],
+    "actors": [
+      {
+        "id": "aeneas",
+        "label": "Aeneas",
+        "color": "#286d8a",
+        "trackId": "aen-trojans",
+        "kind": "character"
+      },
+      {
+        "id": "dido",
+        "label": "Dido",
+        "color": "#9c3543",
+        "trackId": "aen-carthage-latium",
+        "kind": "character"
+      },
+      {
+        "id": "anchises",
+        "label": "Anchises",
+        "color": "#6b4f2a",
+        "trackId": "aen-trojans",
+        "kind": "character"
+      },
+      {
+        "id": "ascanius",
+        "label": "Ascanius (Iulus)",
+        "color": "#2b7a57",
+        "trackId": "aen-trojans",
+        "kind": "character"
+      },
+      {
+        "id": "turnus",
+        "label": "Turnus",
+        "color": "#a83344",
+        "trackId": "aen-carthage-latium",
+        "kind": "character"
+      },
+      {
+        "id": "pallas",
+        "label": "Pallas",
+        "color": "#4e6d8a",
+        "trackId": "aen-trojans",
+        "kind": "character"
+      },
+      {
+        "id": "olympians",
+        "label": "Olympian Gods",
+        "color": "#b57d18",
+        "trackId": "aen-olympus",
+        "kind": "faction"
+      }
+    ],
+    "presets": [
+      {
+        "id": "aen-carthage-flashback",
+        "label": "Books I–IV · In Medias Res & Troy Flashback",
+        "note": "Zooms into Book I's Carthaginian storm opening, Books II–III's seven-year retrospective from Troy to Drepanum, and their join at Dido's court.",
+        "projection": "curve-2d",
+        "books": [
+          "Books I–IV · Carthage & the Fall of Troy"
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "aen-sicily-katabasis",
+        "label": "Books V–VI · Sicily Games & Elysium Vision",
+        "note": "Focuses on the second Sicilian landing, Palinurus's loss, Cumaean descent, Anchises's Parade of Heroes, and the Ivory Gate.",
+        "projection": "curve-2d",
+        "books": [
+          "Books V–VI · Sicily, Cumae & the Underworld"
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "aen-war-in-latium",
+        "label": "Books VII–XII · War in Latium & Pallas’s Belt",
+        "note": "Follows the Tiber arrival, Evander's alliance, Vulcan's Shield of Actium, Turnus's seizure of Pallas's belt, and the final duel.",
+        "projection": "curve-2d",
+        "books": [
+          "Books VII–XII · War in Latium"
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "aen-story-chronology",
+        "label": "Full Story Order (Tyre & Troy → Future Rome)",
+        "note": "Unwinds Virgil's in medias res flashback into linear chronological tracks from Dido's flight and Troy's sack to Rome's prophetic horizon.",
+        "projection": "story",
+        "fitAxes": false
+      },
+      {
+        "id": "aen-prophetic-horizon",
+        "label": "Prospective Visions of Rome",
+        "note": "Isolates Jupiter's Book I prophecy, Anchises's Book VI Parade of Heroes, Vulcan's Book VIII Shield of Actium, and Book XII's divine compact.",
+        "projection": "story",
+        "trackIds": [
+          "aen-visions"
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "aen-reading-sequence",
+        "label": "Linear Reading Order (Books I–XII)",
+        "note": "Flattens the epic onto a monotonic Books I–XII reading axis so flashbacks and prospective visions stand out by story-era lane.",
+        "projection": "reading",
+        "fitAxes": true
+      }
+    ]
+  }
+}

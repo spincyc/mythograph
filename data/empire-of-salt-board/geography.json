@@ -1,0 +1,699 @@
+{
+  "chart": "diagram",
+  "archetype": "faction-board",
+  "kicker": "MYTHOGRAPH · CONSPIRACY & FACTION BOARD · EMPIRE OF SALT",
+  "subtitle": "Darien, Shiang & The Sword Saint — The Twelve Families, Reapers' Eve Regicide, Tavern Estimates & Féal Siege",
+  "edition": "C. F. IGGULDEN · EMPIRE OF SALT TRILOGY (2017–2019) · DARIEN I.1–I.2 & FULL ARC",
+  "preferDark": false,
+  "note": "Faction and conspiracy board tracing the balance of power in Darien across C. F. Iggulden's Empire of Salt trilogy (Darien, Shiang, The Sword Saint). Connects the Twelve Families' inherited relics, Elias and Deeds's Reapers' Eve palace assassination under Justan's hostage blackmail, Arthur's secret golem identity and coronation, the arrival of the four Shiang masters and Gabriel's Grey Land stone, and the Féal alliance vote and River Gate siege. Separates Deeds's tavern interval observation (Darien I.1) and the street boys' conditional rumor about Tellius's military exile (Darien I.2) from verified political acts.",
+  "sources": [
+    "https://catalogue.immateriel.fr/resources/ad/80/e807ba258f59d69f9dda532139ca.epub",
+    "https://www.penguin.co.uk/books/304197/darien-by-iggulden-cf/9781405931854",
+    "https://www.penguin.co.uk/books/304198/shiang-by-iggulden-cf/9781405935654",
+    "https://www.penguin.co.uk/books/304199/the-sword-saint-by-iggulden-cf/9780718186838",
+    "https://en.wikipedia.org/wiki/Conn_Iggulden"
+  ],
+  "stops": [
+    { "name": "Darien Throne & Twelve Families", "at": [700, 456], "major": true, "note": "Hilltop river-city ruled by twelve rival families guarding inherited artefacts of the fallen Empire of Salt." },
+    { "name": "Lady Sallet", "at": [145, 215], "major": true, "note": "Senior strategist among the Twelve who offers Arthur the crown after the Reapers' Eve palace attack." },
+    { "name": "Arthur (Golem King)", "at": [356, 215], "major": true, "note": "Foundling sheltered by Tellius who mimics Mazer sword steps, closes the Western Gate, and becomes Darien's young king." },
+    { "name": "Elias the Hunter", "at": [1045, 215], "major": true, "note": "Foresight-gifted hunter blackmailed through his captive daughters to guide Deeds into the palace on Reapers' Eve." },
+    { "name": "Deeds the Gambler", "at": [1255, 215], "major": true, "note": "Times Elias's movements in the tavern (Darien I.1), kills the old king on Reapers' Eve, and later joins the raid on Féal's king." },
+    { "name": "Justan & The Immortals", "at": [1045, 379], "major": true, "note": "Holds Elias's daughters hostage and marches his legion into Darien amid the Reapers' Eve coup." },
+    { "name": "Tellius the Sword Saint", "at": [145, 551], "major": true, "note": "Exiled Shiang master teaching Frith Street work rules (I.2), protecting Arthur, and opposing the Féal alliance." },
+    { "name": "Four Masters of Shiang", "at": [356, 551], "major": true, "note": "Hondo, Bosin, and twins Hi and Je sent west to fetch the king's uncle Tellius from Darien." },
+    { "name": "King & Envoy Prince of Féal", "at": [1045, 551], "major": true, "note": "Foreign power pressing an alliance vote after a vacant family seat, then assaulting Darien's River Gate." },
+    { "name": "Nancy & Daw", "at": [1255, 379], "note": "Magic-draining conspirator who avenges her ruined family on Reapers' Eve and breaks Féal's magical ward at the breach." }
+  ],
+  "spec": {
+    "meta": {
+      "eyebrow": "MYTHOGRAPH · CONSPIRACY & FACTION BOARD · DARIEN",
+      "title": "THE TWELVE FAMILIES & DARIEN CONSPIRACIES",
+      "subtitle": "Hostage Blackmail, Reapers' Eve Regicide, Tavern Rumors & Three-Book Siege",
+      "provenance": "C. F. IGGULDEN · DARIEN, SHIANG & THE SWORD SAINT"
+    },
+    "edgeTypes": [
+      {
+        "id": "alliance",
+        "label": "Family Pact / Throne",
+        "desc": "Twelve Families & defence",
+        "glyph": "coin",
+        "stroke": "#b87618",
+        "arrow": "chevron",
+        "sw": 2.2,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "conspiracy",
+        "label": "Assassination / Plot",
+        "desc": "Regicide & vacant seat",
+        "glyph": "dagger",
+        "stroke": "#9e2a2b",
+        "arrow": "barbed",
+        "sw": 2.1,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "leverage",
+        "label": "Hostage / Force",
+        "desc": "Blackmail & siege assault",
+        "glyph": "weave",
+        "stroke": "#1f6a4e",
+        "dash": [8, 3, 2, 3],
+        "arrow": "diamond",
+        "sw": 2.0,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "estimate",
+        "label": "Observed Estimate",
+        "desc": "Deeds tavern timing (I.1)",
+        "glyph": "eye",
+        "stroke": "#24527a",
+        "dash": [7, 3.5],
+        "arrow": "needle",
+        "sw": 1.85,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "hypothesis",
+        "label": "Conditional Rumor",
+        "desc": "Exile bound & prince doubt",
+        "glyph": "question",
+        "stroke": "#7c5c3e",
+        "dash": [2.4, 3.4],
+        "arrow": "open",
+        "sw": 1.9,
+        "epistemic": "hypothesis"
+      }
+    ],
+    "legend": {
+      "edgeKeyTitle": "DARIEN KEY · PACT, PLOT, HOSTAGE, OBSERVATION & CONDITIONAL RUMOR",
+      "grammar": {
+        "title": "POLITICAL & EPISTEMIC GRAMMAR",
+        "confirmedLabel": "ATTESTED",
+        "confirmedDesc": "Trilogy events & I.1",
+        "altLabel": "? CONDITIONAL",
+        "altDesc": "Unverified rumor (I.2)",
+        "altColor": "#7c5c3e",
+        "targetLabel": "LEVERAGE",
+        "targetDesc": "Hostages & throne",
+        "targetColor": "#9e2a2b",
+        "facetsText": "I-V Five crises of Darien",
+        "chainText": "1-5 Regicide-to-truce spine",
+        "chainColor": "#b87618"
+      }
+    },
+    "hub": {
+      "id": "darien-throne",
+      "emblem": "scales",
+      "banner": "DARIEN · BONFIRE ON THE HILL",
+      "titleLines": ["RULE OF", "THE TWELVE"],
+      "sublabel": "SALT ARTEFACTS & CROWN",
+      "kindLabel": "FIVE CRISES OF DARIEN",
+      "center": [700, 456],
+      "medallionRadius": 55,
+      "compassRadius": 172,
+      "cycleCaption": "From Reapers' Eve to River Gate Truce: I - II - III - IV - V",
+      "cycleCaptionAt": [706, 265],
+      "note": "The Twelve Families govern Darien behind concentric walls with private guards and inherited Empire of Salt artefacts. Three successive crises—Reapers' Eve regicide, the Shiang/Grey Land convergence, and Féal's siege—test whether the families fracture or unite.",
+      "internalEdge": {
+        "from": "facet_i",
+        "to": "facet_ii",
+        "kind": "conspiracy",
+        "step": "1",
+        "label": "Sunset to Dawn",
+        "startAt": [580, 534],
+        "ctrlAt": [554, 489],
+        "endAt": [548, 446],
+        "pillAt": [557, 489]
+      },
+      "facets": [
+        {
+          "id": "facet_i",
+          "numeral": "I",
+          "domain": "TAVERN & ESTIMATE",
+          "name": "Foresight & Rumors",
+          "line1": "Deeds times Elias (I.1)",
+          "line2": "Boys speculate on Tellius",
+          "accent": "#24527a",
+          "at": [608, 566],
+          "size": [138, 66],
+          "note": "Darien I.1–I.2: Deeds times Elias redirecting a moving tavern table (without fixing a maximum foresight limit), while street boys repeat a conditional rumor about Tellius's past."
+        },
+        {
+          "id": "facet_ii",
+          "numeral": "II",
+          "domain": "REAPERS' EVE",
+          "name": "Palace Regicide",
+          "line1": "Deeds slays the old king",
+          "line2": "Justan's legion advances",
+          "accent": "#9e2a2b",
+          "at": [562, 412],
+          "size": [146, 66],
+          "note": "Between sunset and dawn on Reapers' Eve, blackmailed Elias and Deeds breach the palace while Nancy takes her revenge and Justan's Immortals enter the city."
+        },
+        {
+          "id": "facet_iii",
+          "numeral": "III",
+          "domain": "GOLEM CROWN",
+          "name": "Western Gate & Throne",
+          "line1": "Arthur seals the gate",
+          "line2": "Sallet offers the crown",
+          "accent": "#b87618",
+          "at": [700, 314],
+          "size": [146, 66],
+          "note": "Tellius's sheltered foundling—secretly a golem who learns Mazer steps at sight—closes the Western Gate and accepts Lady Sallet's offer of the vacant crown."
+        },
+        {
+          "id": "facet_iv",
+          "numeral": "IV",
+          "domain": "SHIANG ARRIVAL",
+          "name": "Masters & Grey Land",
+          "line1": "Four masters seek Tellius",
+          "line2": "Families unite artefacts",
+          "accent": "#1f6a4e",
+          "at": [840, 412],
+          "size": [138, 66],
+          "note": "Shiang: Hondo, Bosin, Hi, and Je arrive on the king's commission just as Gabriel's returning dead threaten Darien, forcing the Twelve Families to combine their artefacts."
+        },
+        {
+          "id": "facet_v",
+          "numeral": "V",
+          "domain": "SWORD SAINT",
+          "name": "Vacant Seat & Siege",
+          "line1": "Murder tips Féal vote",
+          "line2": "River Gate & Louis truce",
+          "accent": "#7c5c3e",
+          "at": [792, 566],
+          "size": [138, 66],
+          "note": "The Sword Saint: murder of a family head swings the Féal alliance vote against Tellius's warning; Nancy and Deeds break the invading king's ward before truce talks with Louis."
+        }
+      ]
+    },
+    "zones": [
+      {
+        "id": "q1",
+        "numeral": "I",
+        "title": "TWELVE FAMILIES & CROWN",
+        "subtitle": "CITADEL · ARTEFACT COUNCIL",
+        "accent": "#b87618",
+        "tint": "#b87618",
+        "box": [28, 132, 438, 304],
+        "nodes": [
+          {
+            "id": "lady_sallet",
+            "name": "Lady Sallet",
+            "role": "Strategist of the Twelve",
+            "detail": "Offers Arthur the throne",
+            "badge": "FAMILY HEAD",
+            "badgeTone": "amber",
+            "status": "active",
+            "box": [48, 172, 194, 86],
+            "note": "Power broker among the Twelve Families who crowns Arthur after the Reapers' Eve fighting (es-crown)."
+          },
+          {
+            "id": "arthur",
+            "name": "Arthur (Golem King)",
+            "role": "Foundling -> Young King",
+            "detail": "Mimics Mazer; shuts gate",
+            "badge": "MONARCH",
+            "badgeTone": "emerald",
+            "status": "protagonist",
+            "box": [260, 172, 192, 86],
+            "note": "Secretly a golem sheltered by Tellius; risks himself to close the Western Gate against Justan's attackers and ascends Darien's throne (es-golem, es-gate, es-crown)."
+          },
+          {
+            "id": "old_king",
+            "name": "Old King of Darien",
+            "role": "Presided Over Fragile Peace",
+            "detail": "Slain on Reapers' Eve",
+            "badge": "DECEASED",
+            "badgeTone": "crimson",
+            "status": "deceased",
+            "box": [48, 336, 194, 86],
+            "note": "Killed inside the palace by Deeds amid the Reapers' Eve festivities, shattering the old order of the Twelve (es-palace)."
+          },
+          {
+            "id": "house_canis",
+            "name": "Murdered Family Head",
+            "role": "Vacant Seat Before Vote",
+            "detail": "Shifts council balance",
+            "badge": "VACANT SEAT",
+            "badgeTone": "crimson",
+            "status": "deceased",
+            "box": [260, 336, 192, 86],
+            "note": "Assassination of a family head in The Sword Saint empties a council seat and tips the Féal alliance vote despite Tellius's opposition (es-canis, es-pact)."
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "numeral": "II",
+        "title": "CONSPIRATORS & AGENTS",
+        "subtitle": "REAPERS' EVE · BLACKMAIL",
+        "accent": "#9e2a2b",
+        "tint": "#9e2a2b",
+        "box": [934, 132, 438, 304],
+        "nodes": [
+          {
+            "id": "elias",
+            "name": "Elias the Hunter",
+            "role": "Foresight · Blackmailed",
+            "detail": "Fights free for daughters",
+            "badge": "HUNTER",
+            "badgeTone": "emerald",
+            "status": "protagonist",
+            "box": [948, 172, 194, 86],
+            "note": "Sees possible futures moments ahead (timed by Deeds in Darien I.1); coerced via his captive daughters into the palace plot before rescuing them and later joining the camp raid (es-elias, es-daughters, es-raid)."
+          },
+          {
+            "id": "deeds",
+            "name": "Deeds the Gambler",
+            "role": "Tavern Observer · Killer",
+            "detail": "Slays old king & Féal king",
+            "badge": "REGICIDE",
+            "badgeTone": "crimson",
+            "status": "active",
+            "box": [1158, 172, 194, 86],
+            "note": "Isolates Elias's tavern timing (Darien I.1), executes the palace regicide on Reapers' Eve, and later pairs with Nancy to bring down the king of Féal (es-palace, es-king)."
+          },
+          {
+            "id": "justan",
+            "name": "Justan & Immortals",
+            "role": "Holds Elias's Daughters",
+            "detail": "Marches legion into city",
+            "badge": "HOSTAGE-TAKER",
+            "badgeTone": "target",
+            "status": "detainee",
+            "canonStamp": "LEVERAGE",
+            "box": [948, 336, 194, 86],
+            "note": "Commands the Immortals entering Darien during the Reapers' Eve assault while holding Elias's daughters as blackmail leverage (es-legion)."
+          },
+          {
+            "id": "nancy_daw",
+            "name": "Nancy & Daw",
+            "role": "Magic-Drain & Revenge",
+            "detail": "Breaks Féal king's ward",
+            "badge": "DRAIN KNACK",
+            "badgeTone": "plum",
+            "status": "active",
+            "box": [1158, 336, 194, 86],
+            "note": "Nancy's gift for draining magic alters Daw's tomb expedition, fuels her Reapers' Eve revenge (where Daw falls), and breaks the Féal king's magical defence at the breach (es-nancy, es-daw, es-king)."
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "numeral": "III",
+        "title": "EXILES & SHIANG MASTERS",
+        "subtitle": "FRITH STREET · EASTERN ROAD",
+        "accent": "#24527a",
+        "tint": "#24527a",
+        "box": [28, 470, 438, 304],
+        "nodes": [
+          {
+            "id": "tellius",
+            "name": "Tellius the Sword Saint",
+            "role": "Exiled Uncle & Mentor",
+            "detail": "Frith St. work rule (I.2)",
+            "badge": "SWORD SAINT",
+            "badgeTone": "cobalt",
+            "status": "active",
+            "box": [48, 508, 194, 86],
+            "note": "Exiled Shiang swordsman teaching Arthur, guarding Darien, doubting Féal's envoy prince, and rallying the defenders before the siege (es-tellius-exile, es-prince, es-rally)."
+          },
+          {
+            "id": "four_masters",
+            "name": "Four Masters of Shiang",
+            "role": "Hondo, Bosin, Hi & Je",
+            "detail": "Royal summons; Hondo's duel",
+            "badge": "COMMISSION",
+            "badgeTone": "cobalt",
+            "status": "active",
+            "box": [260, 508, 192, 86],
+            "note": "Sent west by Shiang's young king to retrieve Tellius; Hondo later fights Féal's champion and joins the night raid on the enemy camp (es-masters, es-duel, es-raid)."
+          },
+          {
+            "id": "boys_rumor",
+            "name": "Tavern Boys' Estimate",
+            "role": "Conditional Past Rumor (I.2)",
+            "detail": "Lower bound depends on claim",
+            "badge": "CONDITIONAL",
+            "badgeTone": "hypothesis",
+            "status": "hypothesis",
+            "box": [48, 662, 194, 86],
+            "note": "Darien I.2 (Le nouveau): boys repeat an unverified story of Tellius's military past out of earshot; any duration bound depends strictly on that unconfirmed premise."
+          },
+          {
+            "id": "gabriel",
+            "name": "Gabriel & Grey Land",
+            "role": "Returning Dead · Soldier-Mages",
+            "detail": "Separate origin from masters",
+            "badge": "THREAT",
+            "badgeTone": "crimson",
+            "status": "active",
+            "box": [260, 662, 192, 86],
+            "note": "A stone in the Grey Land allows the dead to occupy living bodies; Gabriel leads this rival force west to Darien independently of the four masters (es-stone, es-gabriel)."
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "numeral": "IV",
+        "title": "FOREIGN POWERS & SIEGE",
+        "subtitle": "FÉAL ALLIANCE · RIVER GATE",
+        "accent": "#1f6a4e",
+        "tint": "#1f6a4e",
+        "box": [934, 470, 438, 304],
+        "nodes": [
+          {
+            "id": "feal_prince",
+            "name": "Envoy Prince of Féal",
+            "role": "Negotiator · Doubted by Tellius",
+            "detail": "Attack on envoy sparks war",
+            "badge": "CONDITIONAL",
+            "badgeTone": "hypothesis",
+            "status": "hypothesis",
+            "box": [948, 508, 194, 86],
+            "note": "Tellius distrusts what the visiting prince claims about his father; an attack on the prince turns strained diplomacy into open siege (es-prince, es-war)."
+          },
+          {
+            "id": "feal_king",
+            "name": "King of Féal",
+            "role": "Leads River Gate Assault",
+            "detail": "Falls to Nancy & Deeds",
+            "badge": "INVADER",
+            "badgeTone": "crimson",
+            "status": "deceased",
+            "box": [1158, 508, 194, 86],
+            "note": "Presses the assault at Darien's River Gate while Elias, Deeds, and Hondo raid the camp; dies when Nancy and Deeds shatter his protection (es-river, es-king)."
+          },
+          {
+            "id": "salt_artefacts",
+            "name": "Empire of Salt Relics",
+            "role": "Twelve Families' Artefacts",
+            "detail": "United against soldier-mages",
+            "badge": "RELIC DEFENCE",
+            "badgeTone": "amber",
+            "status": "active",
+            "box": [948, 662, 194, 86],
+            "note": "Inherited magical relics of the fallen Empire of Salt, normally guarded by rival houses, combined in Shiang to repel Gabriel's soldier-mages (es-families, es-defence)."
+          },
+          {
+            "id": "prince_louis",
+            "name": "Louis of Féal",
+            "role": "Successor After Breach",
+            "detail": "Negotiates uneasy truce",
+            "badge": "TRUCE",
+            "badgeTone": "emerald",
+            "status": "active",
+            "box": [1158, 662, 194, 86],
+            "note": "Succeeds the fallen king of Féal after the River Gate breach and opens uneasy truce negotiations with Darien's surviving defenders (es-truce)."
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_deeds_elias_time",
+        "from": "deeds",
+        "to": "elias",
+        "kind": "estimate",
+        "step": "1",
+        "label": "Times table move (I.1)",
+        "points": [[1206, 258], [1206, 276], [1094, 276], [1094, 258]],
+        "labelAt": [1150, 276]
+      },
+      {
+        "id": "e_justan_elias",
+        "from": "justan",
+        "to": "elias",
+        "kind": "leverage",
+        "step": "2",
+        "label": "Holds daughters hostage",
+        "points": [[1045, 336], [1045, 258]],
+        "labelAt": [1045, 298],
+        "emphasis": true
+      },
+      {
+        "id": "e_deeds_oldking",
+        "from": "deeds",
+        "to": "old_king",
+        "kind": "conspiracy",
+        "step": "3",
+        "label": "Reapers' Eve regicide",
+        "points": [[1255, 172], [1255, 152], [145, 152], [145, 336]],
+        "labelAt": [700, 152]
+      },
+      {
+        "id": "e_sallet_arthur",
+        "from": "lady_sallet",
+        "to": "arthur",
+        "kind": "alliance",
+        "label": "Offers crown",
+        "points": [[242, 215], [260, 215]],
+        "labelAt": [251, 198]
+      },
+      {
+        "id": "e_tellius_arthur",
+        "from": "tellius",
+        "to": "arthur",
+        "kind": "alliance",
+        "label": "Shelters golem & teaches Mazer",
+        "points": [[145, 508], [145, 452], [356, 452], [356, 258]],
+        "labelAt": [252, 452]
+      },
+      {
+        "id": "e_boys_tellius",
+        "from": "boys_rumor",
+        "to": "tellius",
+        "kind": "hypothesis",
+        "label": "Conditional exile rumor (I.2)",
+        "points": [[145, 662], [145, 594]],
+        "labelAt": [145, 628]
+      },
+      {
+        "id": "e_masters_tellius",
+        "from": "four_masters",
+        "to": "tellius",
+        "kind": "leverage",
+        "step": "4",
+        "label": "Shiang summons",
+        "points": [[260, 551], [242, 551]],
+        "labelAt": [251, 535]
+      },
+      {
+        "id": "e_gabriel_artefacts",
+        "from": "gabriel",
+        "to": "salt_artefacts",
+        "kind": "conspiracy",
+        "label": "Forces united family artefacts",
+        "points": [[452, 704], [948, 704]],
+        "labelAt": [700, 704]
+      },
+      {
+        "id": "e_canis_prince",
+        "from": "house_canis",
+        "to": "feal_prince",
+        "kind": "conspiracy",
+        "label": "Vacant seat shifts vote",
+        "points": [[452, 379], [478, 379], [478, 454], [1045, 454], [1045, 508]],
+        "labelAt": [850, 454]
+      },
+      {
+        "id": "e_tellius_prince_doubt",
+        "from": "tellius",
+        "to": "feal_prince",
+        "kind": "hypothesis",
+        "label": "Doubts envoy's account of king",
+        "points": [[242, 580], [492, 580], [492, 628], [948, 628], [948, 551]],
+        "labelAt": [700, 628],
+        "suppressLabel": true,
+        "glyphPin": [620, 628]
+      },
+      {
+        "id": "e_nancy_fealking",
+        "from": "nancy_daw",
+        "to": "feal_king",
+        "kind": "conspiracy",
+        "step": "5",
+        "label": "Breaks ward & slays king",
+        "points": [[1255, 422], [1255, 508]],
+        "labelAt": [1255, 464]
+      },
+      {
+        "id": "e_fealking_louis",
+        "from": "feal_king",
+        "to": "prince_louis",
+        "kind": "alliance",
+        "label": "Succession -> truce",
+        "points": [[1255, 594], [1255, 662]],
+        "labelAt": [1255, 628]
+      },
+      {
+        "id": "e_elias_facet_i",
+        "from": "elias",
+        "to": "facet_i",
+        "kind": "estimate",
+        "label": "Observed foresight",
+        "points": [[948, 224], [528, 224], [528, 566], [539, 566]],
+        "labelAt": [700, 224]
+      },
+      {
+        "id": "e_artefacts_facet_iv",
+        "from": "salt_artefacts",
+        "to": "facet_iv",
+        "kind": "alliance",
+        "label": "City defence",
+        "points": [[948, 682], [912, 682], [912, 412], [909, 412]],
+        "labelAt": [896, 514]
+      }
+    ],
+    "ledgers": [
+      {
+        "id": "ledger_1",
+        "numeral": "LEDGER I",
+        "title": "FROM REAPERS' EVE TO RIVER GATE TRUCE",
+        "accent": "#b87618",
+        "glyph": "coin",
+        "flowKind": "chain",
+        "steps": [
+          { "tag": "1", "text": "Tavern" },
+          { "tag": "2", "text": "Hostages" },
+          { "tag": "3", "text": "Regicide" },
+          { "tag": "4", "text": "Shiang" },
+          { "tag": "5", "text": "Breach" }
+        ],
+        "lines": [
+          "Blackmailed through his daughters, Elias enters the palace with Deeds on Reapers'",
+          "Eve; Arthur seals the gate to take the throne, before Shiang's four masters and",
+          "Féal's siege compel rivals to defend Darien together."
+        ],
+        "footer": "PRIMARY ARC · DARIEN (2017), SHIANG (2018), THE SWORD SAINT (2019)",
+        "relatedIds": ["elias", "deeds", "justan", "arthur", "tellius", "nancy_daw"]
+      },
+      {
+        "id": "ledger_2",
+        "numeral": "LEDGER II",
+        "title": "TWO KINDS OF ESTIMATE IN DARIEN (I.1–I.2)",
+        "accent": "#24527a",
+        "glyph": "eye",
+        "flowKind": "compare",
+        "rumor": "BOYS (I.2): Conditional military-exile rumor; lower bound depends on claim",
+        "confirmed": "DEEDS (I.1): Direct tavern timing of Elias's table move; no max foresight proof",
+        "lines": [
+          "Separating Deeds's witnessed interval in Risque from the boys' whispered story",
+          "in Le nouveau preserves Tellius's Frith Street work rule independently while",
+          "blocking unlicensed inferences about exile year or foresight ceiling."
+        ],
+        "footer": "EVIDENTIARY LIMIT · DARIEN FRENCH EPUB SAMPLE I.1–I.2 (KUNTZER)",
+        "relatedIds": ["deeds", "elias", "tellius", "boys_rumor", "facet_i"]
+      },
+      {
+        "id": "ledger_3",
+        "numeral": "LEDGER III",
+        "title": "TWELVE FAMILIES BETWEEN CONSPIRACY & DEFENCE",
+        "accent": "#1f6a4e",
+        "glyph": "weave",
+        "flowKind": "triad",
+        "nodes": ["Sallet (Crown)", "Tellius (Sword)", "Nancy (Drain)"],
+        "lines": [
+          "The Twelve Families survive three waves of external assault only when house",
+          "relics, exile swordsmanship, and anti-magic knacks override internal murder—",
+          "leaving Darien standing under an uneasy truce with Prince Louis."
+        ],
+        "footer": "ANCHORS · es-families · es-palace · es-defence · es-king · es-truce",
+        "relatedIds": ["lady_sallet", "tellius", "nancy_daw", "salt_artefacts", "prince_louis"]
+      }
+    ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "Full Board" },
+      { "id": "reapers-eve", "label": "Reapers' Eve" },
+      { "id": "siege-of-darien", "label": "Shiang & Féal" },
+      { "id": "chain-only", "label": "Master Spine" },
+      { "id": "hypothesis", "label": "Rumors & Doubts" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Darien Crisis Sequence",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 5 Trilogy Crises",
+      "stops": [
+        { "value": 0, "id": "step-1", "label": "Step 1 · Tavern Timing (I.1)", "detail": "Deeds times Elias redirecting a tavern table amid crowded noise" },
+        { "value": 1, "id": "step-2", "label": "Step 2 · Hostage Blackmail", "detail": "Justan holds Elias's daughters to force entry into the palace" },
+        { "value": 2, "id": "step-3", "label": "Step 3 · Reapers' Eve Regicide", "detail": "Deeds slays the old king; Arthur closes the Western Gate" },
+        { "value": 3, "id": "step-4", "label": "Step 4 · Four Shiang Masters", "detail": "Hondo, Bosin, Hi, and Je arrive alongside Gabriel's Grey Land threat" },
+        { "value": 4, "id": "step-5", "label": "Step 5 · River Gate & Truce", "detail": "Nancy and Deeds fell Féal's king; uneasy truce negotiated with Louis" }
+      ]
+    },
+    "eras": [
+      {
+        "id": "reapers-eve",
+        "label": "Book I · Darien & Reapers' Eve Conspiracy",
+        "note": "Isolates the tavern estimates, Justan's hostage leverage, the palace assassination, Nancy's revenge, and Arthur's coronation.",
+        "nodeIds": ["lady_sallet", "arthur", "old_king", "elias", "deeds", "justan", "nancy_daw", "tellius", "boys_rumor"],
+        "order": 1
+      },
+      {
+        "id": "siege-of-darien",
+        "label": "Books II–III · Shiang Convergence & Féal Siege",
+        "note": "Focuses the four Shiang masters, Gabriel's returning dead, the vacant seat alliance vote, united salt relics, and the River Gate breach.",
+        "nodeIds": ["lady_sallet", "arthur", "house_canis", "elias", "deeds", "nancy_daw", "tellius", "four_masters", "gabriel", "feal_prince", "feal_king", "salt_artefacts", "prince_louis"],
+        "order": 2
+      }
+    ],
+    "lenses": [
+      { "id": "q1", "label": "Twelve Families & Crown", "group": "Four Quadrants" },
+      { "id": "q2", "label": "Conspirators & Agents", "group": "Four Quadrants" },
+      { "id": "q3", "label": "Exiles & Shiang Masters", "group": "Four Quadrants" },
+      { "id": "q4", "label": "Foreign Powers & Siege", "group": "Four Quadrants" },
+      { "id": "alliance", "label": "Family Pact / Throne", "group": "Leverage Vectors" },
+      { "id": "conspiracy", "label": "Assassination / Plot", "group": "Leverage Vectors" },
+      { "id": "leverage", "label": "Hostage / Force", "group": "Leverage Vectors" },
+      { "id": "estimate", "label": "Observed Estimate", "group": "Leverage Vectors" },
+      { "id": "hypothesis", "label": "Conditional Rumor", "group": "Leverage Vectors" }
+    ],
+    "clickAction": "ego",
+    "presets": [
+      {
+        "id": "reapers-eve-conspiracy",
+        "label": "Book I · Reapers' Eve Regicide",
+        "note": "Isolates the sunset-to-dawn conspiracy: Deeds's tavern observation, Justan's blackmail of Elias, palace murder, and Arthur's crown.",
+        "mode": "reapers-eve"
+      },
+      {
+        "id": "shiang-feal-siege",
+        "label": "Books II–III · Shiang & Féal Siege",
+        "note": "Switches to the continental convergence of the four Shiang masters, Gabriel's Grey Land stone, the vacant council seat, and Féal's assault.",
+        "mode": "siege-of-darien"
+      },
+      {
+        "id": "conspiracy-master-chain",
+        "label": "Master Spine (Steps 1–5)",
+        "note": "Traces the five-step causal spine from Deeds timing Elias in the tavern to Nancy and Deeds breaking Féal's king at the breach.",
+        "mode": "chain-only"
+      },
+      {
+        "id": "tellius-exile-rumors",
+        "label": "Conditional Rumors & Envoy Doubts",
+        "note": "Isolates the boys' conditional exile rumor (Darien I.2) and Tellius's scepticism of Féal's envoy prince, keeping speculation separate from fact.",
+        "mode": "hypothesis"
+      },
+      {
+        "id": "elias-deeds-network",
+        "label": "Elias the Hunter · 2-Hop Web",
+        "note": "Centers Elias's 2-hop network connecting Deeds's tavern observation, Justan's hostage leverage, and the palace regicide.",
+        "focusId": "elias",
+        "hops": 2
+      }
+    ]
+  }
+}

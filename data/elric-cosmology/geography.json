@@ -1,0 +1,490 @@
+{
+  "chart": "diagram",
+  "archetype": "cosmology",
+  "preferDark": true,
+  "kicker": "MYTHOGRAPH COSMOLOGICAL ATLAS · MULTIVERSE & ETERNAL CHAMPION",
+  "subtitle": "Law, Chaos & the Cosmic Balance — Melniboné's Pacts, the Runeblades, Tanelorn & Two Forest Calendars",
+  "edition": "MICHAEL MOORCOCK · SIX-VOLUME INTERNAL SEQUENCE & THE FOLK OF THE FOREST",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Elric_of_Melnibon%C3%A9",
+    "https://en.wikipedia.org/wiki/The_Sailor_on_the_Seas_of_Fate",
+    "https://en.wikipedia.org/wiki/The_Weird_of_the_White_Wolf",
+    "https://en.wikipedia.org/wiki/The_Vanishing_Tower",
+    "https://en.wikipedia.org/wiki/The_Bane_of_the_Black_Sword",
+    "https://en.wikipedia.org/wiki/Stormbringer_(novel)",
+    "https://en.wikipedia.org/wiki/Tanelorn",
+    "https://www.everand.com/book/555615071/Elric-of-Melnibone-The-Elric-Saga-Part-1"
+  ],
+  "note": "Cosmological alignment atlas for Michael Moorcock's Elric Saga across the six DAW/Gollancz internal-chronology volumes (Elric of Melniboné through Stormbringer) and The Folk of the Forest. Maps the Cosmic Balance at the center, ringed by the Eternal Champion convergence (Four Who Are One) and the four poles governing Elric's fate: Lords of Chaos (Arioch), Lords of Law (White Lords), Elemental Rulers (Straasha and Grome), and the mortal Young Kingdoms. Preserves Tanglebones's insight from The Folk of the Forest (§§3–4) that planes experience time and scale differently, preventing any forced clock conversion between Flavioran's stranded party and Malubarr's city archives.",
+  "stops": [
+    { "name": "Cosmic Balance & Tanelorn", "at": [324, 444], "major": true, "note": "Central equilibrium sought by mortals and defended by Rackhir and the Grey Lords against both Chaos and Law." },
+    { "name": "Eternal Champion · Four Who Are One", "at": [324, 344], "major": true, "note": "The Sailor on the Seas of Fate: Elric, Corum, Hawkmoon, and Erekosë merge aboard the blind captain's ship against Agak and Gagak." },
+    { "name": "Lords of Chaos · Arioch", "at": [430, 350], "major": true, "note": "Elric of Melniboné: Arioch, Duke of Hell, answers Melniboné's ancestral pact when Yyrkoon abducts Cymoril." },
+    { "name": "Lords of Law · White Lords", "at": [430, 534], "major": true, "note": "Stormbringer: summoned by the second blast of Roland's Horn (Olifant) after Dyvim Slorm falls in the final battle." },
+    { "name": "Elemental Rulers · Straasha & Grome", "at": [218, 534], "major": true, "note": "Straasha rescues Elric at sea, lends the ship sailing over land and water, and saves Elric and Moonglum during the Chaos Armada battle." },
+    { "name": "Stormbringer · Black Runeblade", "at": [472, 270], "major": true, "note": "Claimed in the Pulsing Cavern; devours Cymoril, Avan, Nikorn, Zarozinia, Moonglum, and finally Elric himself as the old world ends." },
+    { "name": "Roland's Horn (Olifant)", "at": [176, 560], "major": true, "note": "Retrieved across planes from Roland's grave; three blasts wake Melniboné's dragons, summon the White Lords, and remake the world." },
+    { "name": "Two Forest Calendars (Tanglebones)", "at": [176, 300], "major": true, "note": "The Folk of the Forest §§3–4: Flavioran and Malubarr agree Kranek hostility rose yet measure elapsed spans differently; Tanglebones explains planar time." },
+    { "name": "Multiverse Pact & Alignment Matrix", "at": [960, 420], "major": true, "note": "Structured audit comparing cosmic powers, treaties, primary locators, and terminal outcomes across the saga." }
+  ],
+  "spec": {
+    "split": 0.445,
+    "meta": {
+      "plateCode": "MYTHOGRAPH COSMOLOGICAL ATLAS · THE ELRIC SAGA",
+      "title": "ELRIC · LAW, CHAOS & THE COSMIC BALANCE",
+      "subtitle": "How Melniboné's Pacts, the Runeblades & the Eternal Champion Tip the Multiverse from Imrryr to the Third Blast",
+      "footerLeft": "Sources: Moorcock, Elric of Melniboné through Stormbringer (DAW internal sequence) & The Folk of the Forest §§3–4. Limit: planar calendars admit no uniform conversion."
+    },
+    "metaRows": [
+      { "label": "CANON", "value": "6-Vol. Internal Sequence + Folk of the Forest" },
+      { "label": "POLES", "value": "Balance Core · Champion Ring · 4 Cosmic Sectors" },
+      { "label": "LIMIT", "value": "Planar Time Varies · No Single Clock Ratio" }
+    ],
+    "astrolabe": {
+      "panelTitle": "I. MULTIVERSE ASTROLABE · BALANCE, POLES & PACT CONDUITS",
+      "panelSubtitle": "Cosmic Balance Core Enclosed by the Eternal Champion Ring & Four Power Domains",
+      "nodeRadiusFrac": 0.80,
+      "boundary": {
+        "rInFrac": 0.94,
+        "rOutFrac": 1.0,
+        "topLabel": "THE MULTIVERSE  ·  MILLION SPHERES OF CONJUNCTION",
+        "bottomLabel": "LAW AND CHAOS CONTEND AROUND THE ETERNAL EQUILIBRIUM OF TANELORN",
+        "color": "#c95b63",
+        "flecks": true,
+        "note": "Elric's world sits within Moorcock's Multiverse, where conjunctions open gates to the Ship in the Mist, Roland's tomb, and realms where local time diverges."
+      },
+      "core": {
+        "id": "cosmic-balance",
+        "title": ["COSMIC", "BALANCE"],
+        "subtitle": "Tanelorn Equilibrium",
+        "rFrac": 0.172,
+        "color": "#e4bf74",
+        "style": "heart",
+        "badges": ["Axis of Spheres", "Tanelorn"],
+        "note": "The Cosmic Balance holds neither Law nor Chaos supreme forever; Tanelorn manifests its earthly refuge, sought by Elric and defended by Rackhir and the Grey Lords.",
+        "relatedIds": ["row-balance", "tanelorn-city", "horn-of-fate"]
+      },
+      "cornerNotes": [
+        {
+          "corner": "tl",
+          "title": "CHAOS PATRON",
+          "color": "#e06370",
+          "lines": ["Arioch & Melniboné pact;", "blood & souls for empire"]
+        },
+        {
+          "corner": "tr",
+          "title": "SOUL-DRINKER",
+          "color": "#9b6bc9",
+          "icon": "diamond",
+          "lines": ["Stormbringer outlives", "Elric and the old world"]
+        },
+        {
+          "corner": "bl",
+          "title": "PLANAR TIME",
+          "color": "#52d4cc",
+          "icon": "star",
+          "lines": ["Folk of the Forest §§3–4:", "two calendars, one shift"]
+        },
+        {
+          "corner": "br",
+          "title": "THREE BLASTS",
+          "color": "#f2c45a",
+          "lines": ["Dragons, White Lords,", "and world's dissolution"]
+        }
+      ],
+      "rings": [
+        {
+          "id": "eternal-champions",
+          "rInFrac": 0.222,
+          "rOutFrac": 0.348,
+          "topLabel": "ETERNAL CHAMPION · FOUR WHO ARE ONE",
+          "bottomLabel": "ELRIC · CORUM · HAWKMOON · EREKOSË",
+          "color": "#52d4cc",
+          "badges": ["Ship in the Mist", "Vanishing Tower"],
+          "note": "Across Sailor on the Seas of Fate and The Vanishing Tower, Elric joins Corum, Hawkmoon, and Erekosë as facets of the Eternal Champion, though memory of the conjunction fades upon returning to shore.",
+          "relatedIds": ["row-champion", "tanelorn-city", "jade-man-city"]
+        },
+        {
+          "id": "poles-and-elements",
+          "label": "Four Cosmic & Elemental Domains",
+          "rInFrac": 0.398,
+          "rOutFrac": 0.602,
+          "sectors": [
+            {
+              "id": "lords-of-chaos",
+              "name": "LORDS OF CHAOS",
+              "nameLines": ["LORDS OF", "CHAOS"],
+              "aspect": "Arioch · Entropy · Imrryr",
+              "a0": -90,
+              "a1": -4,
+              "color": "#e06370",
+              "note": "Arioch, Mabelode, Xiombarg, and Chardros sustain Melniboné's ten-thousand-year hegemony and later back Jagreen Lern's Chaos Armada in Stormbringer.",
+              "relatedIds": ["row-chaos", "arioch-pact", "stormbringer"]
+            },
+            {
+              "id": "lords-of-law",
+              "name": "LORDS OF LAW",
+              "nameLines": ["LORDS OF", "LAW"],
+              "aspect": "White Lords · Olifant II",
+              "a0": 0,
+              "a1": 86,
+              "color": "#7fb8e6",
+              "note": "The White Lords of Law answer the second blast of Roland's Horn during the final battle, countering Chaos yet bringing a rigid order that ends the mythic age.",
+              "relatedIds": ["row-law", "horn-of-fate"]
+            },
+            {
+              "id": "elemental-rulers",
+              "name": "ELEMENTAL RULERS",
+              "nameLines": ["ELEMENTAL", "RULERS"],
+              "aspect": "Straasha · Grome · Beasts",
+              "a0": 90,
+              "a1": 176,
+              "color": "#5cc48c",
+              "note": "Ancient pacts bind Melniboné's emperors to Sea King Straasha, Earth Lord Grome, and the Beast Lords—older than human kingdoms and neutral toward Law and Chaos.",
+              "relatedIds": ["row-elementals", "jade-man-city"]
+            },
+            {
+              "id": "mortal-planes",
+              "name": "YOUNG KINGDOMS",
+              "nameLines": ["YOUNG", "KINGDOMS"],
+              "aspect": "Imrryr · Troos · Nadsokor",
+              "a0": 180,
+              "a1": 266,
+              "color": "#df8b5b",
+              "note": "The mortal realms—Imrryr, Jharkor, Lormyr, Karlaak, and the beggar city Nadsokor—where human ambition and sorcery collide with divine patrons.",
+              "relatedIds": ["row-mortal", "folk-forest-planes", "mournblade"]
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        { "id": "anc-pulsing", "name": "Pulsing Cavern", "subtitle": "el-pulsing-cavern", "angle": -45, "glyph": "spear", "color": "#c97be6", "note": "Elric of Melniboné: Elric claims Stormbringer and overcomes Yyrkoon, who takes up its twin Mournblade." },
+        { "id": "anc-olifant", "name": "Three Blasts of Olifant", "subtitle": "el-horn-of-fate", "angle": 45, "glyph": "diamond", "color": "#f2c45a", "note": "Stormbringer: Elric retrieves Roland's Horn from another plane and sounds three blasts to remake the world." },
+        { "id": "anc-straasha", "name": "Straasha's Pact", "subtitle": "el-yyrkoon-coup", "angle": 135, "glyph": "orb", "color": "#5cc48c", "note": "Straasha rescues Elric from drowning after Yyrkoon's betrayal and again in the sea war off the Isle of the Purple Towns." },
+        { "id": "anc-tanelorn", "name": "Refuge of Tanelorn", "subtitle": "el-tanelorn", "angle": 225, "glyph": "shard", "color": "#52d4cc", "note": "The Vanishing Tower & To Rescue Tanelorn: the eternal city defended by Rackhir and the Grey Lords." }
+      ],
+      "nodes": [
+        {
+          "id": "arioch-pact",
+          "name": "Arioch's Patronage",
+          "aspect": "el-arioch-pact · Blood Pact",
+          "angle": -74,
+          "kind": "human",
+          "color": "#e06370",
+          "note": "When Yyrkoon abducts Cymoril, Elric invokes his family's patron Arioch—binding himself to Chaos and later summoning Arioch again at R'lin K'ren A'a and Dhakos.",
+          "relatedIds": ["row-chaos", "stormbringer"],
+          "conduits": [
+            { "from": "lords-of-chaos", "fromAngle": -74, "type": "derived" },
+            { "from": "core", "viaAngle": -78, "type": "scar" }
+          ]
+        },
+        {
+          "id": "stormbringer",
+          "name": "Stormbringer",
+          "aspect": "Soul-Drinking Runeblade",
+          "angle": -22,
+          "kind": "human",
+          "color": "#c97be6",
+          "note": "Claimed in the Pulsing Cavern, the black runeblade sustains Elric's albino body with stolen vitality while slaying Cymoril, Avan, Nikorn, Zarozinia, Moonglum, and finally Elric himself.",
+          "relatedIds": ["row-blades", "mournblade", "horn-of-fate"],
+          "conduits": [
+            { "from": "lords-of-chaos", "fromAngle": -24, "type": "arterial" },
+            { "from": "core", "viaAngle": -18, "type": "scar" }
+          ]
+        },
+        {
+          "id": "horn-of-fate",
+          "name": "Roland's Horn",
+          "aspect": "Olifant · 3 Blasts",
+          "angle": 32,
+          "kind": "human",
+          "color": "#f2c45a",
+          "note": "Retrieved by Elric from Roland's grave on another plane: Blast I wakes Melniboné's dragons; Blast II summons the White Lords of Law; Blast III (paid with Moonglum's life) ends the old world.",
+          "relatedIds": ["row-law", "row-balance", "stormbringer"],
+          "conduits": [
+            { "from": "lords-of-law", "fromAngle": 34, "type": "arterial" },
+            { "from": "core", "viaAngle": 30, "type": "shattered" }
+          ]
+        },
+        {
+          "id": "mournblade",
+          "name": "Mournblade",
+          "aspect": "Yyrkoon -> Dyvim Slorm",
+          "angle": 82,
+          "kind": "human",
+          "color": "#9ec2dc",
+          "note": "Twin black sword taken by Yyrkoon in the Pulsing Cavern and later borne by Dyvim Slorm alongside Elric during the Dead God's Homecoming exchange and final war.",
+          "relatedIds": ["row-blades", "stormbringer"],
+          "conduits": [
+            { "from": "lords-of-law", "fromAngle": 78, "type": "kin" },
+            { "from": "elemental-rulers", "fromAngle": 96, "type": "derived" }
+          ]
+        },
+        {
+          "id": "jade-man-city",
+          "name": "R'lin K'ren A'a",
+          "aspect": "el-rlin-kren · Ancestral Isle",
+          "angle": 134,
+          "kind": "scar",
+          "color": "#5cc48c",
+          "note": "Sailing to the Past: ancestral Melnibonéan city whose cursed survivor J'osui C'reln Reyr waits beside the eyeless Jade Man until Arioch's ritual claims Duke Avan.",
+          "relatedIds": ["row-elementals", "row-champion"],
+          "conduits": [
+            { "from": "elemental-rulers", "fromAngle": 134, "type": "scar" }
+          ]
+        },
+        {
+          "id": "tanelorn-city",
+          "name": "Tanelorn & Grey Lords",
+          "aspect": "el-rescue-tanelorn · Refuge",
+          "angle": 188,
+          "kind": "human",
+          "color": "#52d4cc",
+          "note": "Eternal refuge outside the sway of Law and Chaos; defended against Theleb K'aarna and Narjhan's beggar army when Rackhir passes between planes to summon the Grey Lords.",
+          "relatedIds": ["row-balance", "row-champion"],
+          "conduits": [
+            { "from": "core", "viaAngle": 188, "type": "arterial" },
+            { "from": "mortal-planes", "fromAngle": 192, "type": "kin" }
+          ]
+        },
+        {
+          "id": "folk-forest-planes",
+          "name": "Two Forest Calendars",
+          "aspect": "Folk of the Forest §§3–4",
+          "angle": 236,
+          "kind": "anomaly",
+          "color": "#df8b5b",
+          "note": "Captain Flavioran and Prince Malubarr both observe rising Kranek hostility yet cite unaligned durations; tutor Tanglebones notes that local planar experience of time and scale varies without a fixed clock ratio.",
+          "relatedIds": ["row-planar", "card-forest"],
+          "conduits": [
+            { "from": "mortal-planes", "fromAngle": 236, "type": "blind" }
+          ]
+        }
+      ]
+    },
+    "spine": {
+      "title": "COSMIC ARC · FROM MELNIBONÉ'S PACT TO THE THIRD BLAST OF OLIFANT",
+      "steps": [
+        { "step": "I", "label": "Arioch Pact", "sub": "Yyrkoon's Coup", "color": "#e06370", "note": "Elric invokes Straasha and Arioch after Yyrkoon's betrayal and Cymoril's abduction." },
+        { "step": "II", "label": "Runeblades", "sub": "Pulsing Cavern", "color": "#c97be6", "note": "Elric claims Stormbringer; Yyrkoon takes Mournblade; Elric departs to see the Young Kingdoms." },
+        { "step": "III", "label": "Imrryr Falls", "sub": "Cymoril Slain", "color": "#df8b5b", "note": "The Dreaming City burns; Stormbringer kills Cymoril; Elric wanders with Moonglum." },
+        { "step": "IV", "label": "Multiverse", "sub": "Four & Tanelorn", "color": "#52d4cc", "note": "Ship in the Mist, Vanishing Tower, and Rackhir's appeal to the Grey Lords for Tanelorn." },
+        { "step": "V", "label": "Three Blasts", "sub": "World Remade", "color": "#f2c45a", "note": "Roland's Horn wakes dragons, calls Law, and ends the old world as Stormbringer takes Elric." }
+      ],
+      "footnote": "Limit: Internal chronology arranges stories written out of sequence (1961–1972); planar calendars admit no single conversion."
+    },
+    "matrix": {
+      "panelTitle": "II. MULTIVERSE POWERS, PACTS & EVIDENTIARY AUDIT",
+      "panelSubtitle": "Alignments, Treaty Vehicles, Saga Locators & Terminal Outcomes Across Six Volumes + Early Tale",
+      "rowHeaderTitle": "DOMAIN",
+      "rowHeaderSub": "Cosmic Pole",
+      "columns": [
+        { "id": "alignment", "title": "ALIGNMENT", "sub": "Cosmic Stance" },
+        { "id": "pact", "title": "INSTRUMENT", "sub": "Pact / Vessel" },
+        { "id": "locator", "title": "LOCATOR", "sub": "Primary Text" },
+        { "id": "outcome", "title": "TERMINAL", "sub": "Saga State" }
+      ],
+      "rows": [
+        {
+          "id": "row-balance",
+          "prefix": "Core",
+          "name": "COSMIC BALANCE",
+          "sub": "Tanelorn Axis",
+          "color": "#e4bf74",
+          "highlightTag": "CORE AXIS",
+          "relatedIds": ["cosmic-balance", "tanelorn-city", "horn-of-fate"],
+          "note": "Equilibrium above both Law and Chaos, anchored on the mortal plane by Tanelorn and enforced when the old world ends.",
+          "cells": {
+            "alignment": { "state": "occupied", "label": ["Equilibrium"], "sub": "Neither pole" },
+            "pact": { "state": "occupied", "label": ["Grey Lords &", "Olifant III"], "sub": "Reset lever" },
+            "locator": { "state": "occupied", "label": ["Bane · Storm."], "sub": "Tanelorn / End" },
+            "outcome": { "state": "occupied", "label": ["World Reborn"], "sub": "Balance holds" }
+          }
+        },
+        {
+          "id": "row-chaos",
+          "prefix": "Pole I",
+          "name": "LORDS OF CHAOS",
+          "sub": "Arioch · Lern",
+          "color": "#e06370",
+          "relatedIds": ["lords-of-chaos", "arioch-pact", "stormbringer"],
+          "note": "Melniboné's ancestral patrons; empower Elric against Yyrkoon yet wage total war through Jagreen Lern.",
+          "cells": {
+            "alignment": { "state": "occupied", "label": ["Chaos /", "Entropy"], "sub": "Duke Arioch" },
+            "pact": { "state": "occupied", "label": ["Blood & Soul", "Invocation"], "sub": "Ring of Kings" },
+            "locator": { "state": "occupied", "label": ["Elric · Storm."], "sub": "Pact & Armada" },
+            "outcome": { "state": "occupied", "label": ["Overreached"], "sub": "Countered" }
+          }
+        },
+        {
+          "id": "row-law",
+          "prefix": "Pole II",
+          "name": "LORDS OF LAW",
+          "sub": "White Lords",
+          "color": "#7fb8e6",
+          "relatedIds": ["lords-of-law", "horn-of-fate"],
+          "note": "Summoned by Elric's second blast of Roland's Horn to break Chaos's triumph at the cost of the old mythic age.",
+          "cells": {
+            "alignment": { "state": "occupied", "label": ["Law /", "Stasis"], "sub": "White Lords" },
+            "pact": { "state": "occupied", "label": ["Roland's Horn", "(2nd Blast)"], "sub": "Cross-planar" },
+            "locator": { "state": "occupied", "label": ["Stormbringer"], "sub": "Doomed Lord" },
+            "outcome": { "state": "occupied", "label": ["New Age"], "sub": "Magic fades" }
+          }
+        },
+        {
+          "id": "row-elementals",
+          "prefix": "Pole III",
+          "name": "ELEMENTALS",
+          "sub": "Straasha · Grome",
+          "color": "#5cc48c",
+          "relatedIds": ["elemental-rulers", "jade-man-city"],
+          "note": "Older pacts of sea, earth, and air honoring Melniboné's Ring of Kings regardless of Law-Chaos allegiance.",
+          "cells": {
+            "alignment": { "state": "occupied", "label": ["Neutral", "Ancient"], "sub": "Sea & Earth" },
+            "pact": { "state": "occupied", "label": ["Ring of Kings", "Treaties"], "sub": "Straasha ship" },
+            "locator": { "state": "occupied", "label": ["Elric · Storm."], "sub": "Sea rescues" },
+            "outcome": { "state": "occupied", "label": ["Honored"], "sub": "Aids Elric" }
+          }
+        },
+        {
+          "id": "row-blades",
+          "prefix": "Relics",
+          "name": "RUNEBLADES",
+          "sub": "Black Swords",
+          "color": "#c97be6",
+          "relatedIds": ["stormbringer", "mournblade"],
+          "note": "Stormbringer and Mournblade operate as demonic agents of the Balance disguised as Chaos weapons.",
+          "cells": {
+            "alignment": { "state": "occupied", "label": ["Demonic /", "Autonomous"], "sub": "Twin blades" },
+            "pact": { "state": "occupied", "label": ["Soul-Energy", "Symbiosis"], "sub": "Pulsing Cavern" },
+            "locator": { "state": "occupied", "label": ["Elric · Storm."], "sub": "All 6 volumes" },
+            "outcome": { "state": "occupied", "label": ["Survives World"], "sub": "Slays Elric" }
+          }
+        },
+        {
+          "id": "row-champion",
+          "prefix": "Ring",
+          "name": "FOUR AS ONE",
+          "sub": "Champion Ring",
+          "color": "#52d4cc",
+          "relatedIds": ["eternal-champions", "tanelorn-city"],
+          "note": "Elric, Corum, Hawkmoon, and Erekosë unite against Agak and Gagak, then part with obscured memory.",
+          "cells": {
+            "alignment": { "state": "occupied", "label": ["Eternal", "Champion"], "sub": "4 Incarnations" },
+            "pact": { "state": "occupied", "label": ["Ship in the", "Mist"], "sub": "Blind captain" },
+            "locator": { "state": "occupied", "label": ["Sailor · Tower"], "sub": "el-four-who" },
+            "outcome": { "state": "occupied", "label": ["Memory Veiled"], "sub": "Corum recalls" }
+          }
+        },
+        {
+          "id": "row-planar",
+          "prefix": "Anomaly",
+          "name": "PLANAR TIME",
+          "sub": "Two Calendars",
+          "color": "#df8b5b",
+          "highlightTag": "TWO CLOCKS",
+          "relatedIds": ["folk-forest-planes", "mortal-planes"],
+          "note": "The Folk of the Forest §§3–4: Flavioran and Malubarr witness rising hostility under incompatible durations; Tanglebones explains planar variance.",
+          "cells": {
+            "alignment": { "state": "contested", "label": ["Local Plane", "Variance"], "sub": "Tanglebones" },
+            "pact": { "state": "contested", "badge": "NO RATIO", "label": ["Flavioran vs.", "Malubarr"], "sub": "Kranek forest" },
+            "locator": { "state": "occupied", "label": ["Folk §§3–4"], "sub": "Saga Pt. 1" },
+            "outcome": { "state": "contested", "label": ["Unconverted"], "sub": "Both kept" }
+          }
+        }
+      ],
+      "footerStrip": {
+        "title": "ANCHORS, ARTIFACTS & EVIDENTIARY LIMITS · THE ELRIC SAGA",
+        "items": [
+          { "id": "card-cavern", "card": "CAVERN", "occupant": "Two Blades", "sub": "el-pulsing-cavern", "highlight": true, "glyph": "spear", "relatedIds": ["stormbringer", "mournblade"], "note": "Elric of Melniboné: Elric claims Stormbringer and Yyrkoon takes Mournblade in the Pulsing Cavern." },
+          { "id": "card-ship", "card": "CONJUNCTION", "occupant": "Four as One", "sub": "el-four-who-are-one", "glyph": "compass", "relatedIds": ["eternal-champions"], "note": "The Sailor on the Seas of Fate: four incarnations of the Eternal Champion unite against Agak and Gagak." },
+          { "id": "card-tanelorn", "card": "REFUGE", "occupant": "Tanelorn", "sub": "el-rescue-tanelorn", "glyph": "orb", "relatedIds": ["tanelorn-city", "cosmic-balance"], "note": "The Bane of the Black Sword: Rackhir passes between planes to summon the Grey Lords against Narjhan." },
+          { "id": "card-forest", "card": "TWO CLOCKS", "occupant": "Tanglebones", "sub": "Folk §§3–4", "glyph": "star", "relatedIds": ["folk-forest-planes", "row-planar"], "note": "The Folk of the Forest: Flavioran and Malubarr agree on rising anger without sharing a convertible calendar." },
+          { "id": "card-olifant", "card": "FINALE", "occupant": "Olifant III", "sub": "el-horn-of-fate", "glyph": "diamond", "relatedIds": ["horn-of-fate", "stormbringer"], "note": "Stormbringer: three blasts of Roland's Horn end the old world as Stormbringer turns on Elric." }
+        ]
+      }
+    },
+    "legend": [
+      {
+        "title": "MULTIVERSE CONDUIT KEY",
+        "weight": 1.12,
+        "items": [
+          { "swatch": "line", "color": "#c97be6", "label": "Arterial Pact / Runeblade" },
+          { "swatch": "line", "color": "#e06370", "label": "Derived Domain Patronage" },
+          { "swatch": "dotted", "color": "#9ec2dc", "label": "Twin / Kin Resonance" },
+          { "swatch": "dashed", "color": "#f2c45a", "label": "World-Shattering Reset" },
+          { "swatch": "diamond", "color": "#df8b5b", "label": "Planar Time Variance (No Ratio)" }
+        ]
+      },
+      {
+        "title": "ALIGNMENT MATRIX KEY",
+        "weight": 1.18,
+        "items": [
+          { "swatch": "card-occupied", "color": "#e4bf74", "label": "Verified Six-Volume Canon" },
+          { "swatch": "card-contested", "color": "#df8b5b", "label": "Unaligned Planar Clocks" },
+          { "swatch": "text", "label": "Core Balance -> Champion Ring -> 4 Poles" }
+        ]
+      },
+      {
+        "title": "SCHOLARLY GUARD",
+        "weight": 0.74,
+        "items": [
+          { "swatch": "text", "label": "1961–1972 stories ordered internally." },
+          { "swatch": "text", "label": "No clock conversion across planes." }
+        ]
+      }
+    ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "Full Multiverse" },
+      { "id": "upstream", "label": "Upstream Pacts" },
+      { "id": "downstream", "label": "Downstream Fate" }
+    ],
+    "lenses": [
+      { "id": "core", "label": "Cosmic Balance · Tanelorn", "group": "Multiverse Strata" },
+      { "id": "eternal-champions", "label": "Eternal Champion Ring", "group": "Multiverse Strata" },
+      { "id": "poles-and-elements", "label": "Four Cosmic Poles", "group": "Multiverse Strata" },
+      { "id": "orbitals", "label": "Relics & Pacts", "group": "Multiverse Strata" },
+      { "id": "anomalies", "label": "Planar Time & Scars", "group": "Multiverse Strata" }
+    ],
+    "clickAction": "trace",
+    "presets": [
+      {
+        "id": "chaos-pact-and-runeblades",
+        "label": "Stormbringer · Chaos Pact & Soul-Drain",
+        "note": "Traces Stormbringer upstream to the Lords of Chaos and Melniboné's blood pact, linking its twin Mournblade and final reckoning.",
+        "mode": "upstream",
+        "focusId": "stormbringer"
+      },
+      {
+        "id": "tanelorn-balance-core",
+        "label": "Cosmic Balance & Refuge of Tanelorn",
+        "note": "Focuses the central equilibrium shared by Tanelorn and the Grey Lords outside the dominion of either Law or Chaos.",
+        "lens": "core",
+        "focusId": "cosmic-balance"
+      },
+      {
+        "id": "four-who-are-one",
+        "label": "Eternal Champion · Four Who Are One",
+        "note": "Illuminates the conjunction ring uniting Elric, Corum, Hawkmoon, and Erekosë aboard the Ship in the Mist.",
+        "lens": "eternal-champions"
+      },
+      {
+        "id": "horn-of-fate-apocalypse",
+        "label": "Roland's Horn · Three Blasts & World End",
+        "note": "Traces Olifant downstream across the White Lords of Law and the Balance reset that concludes Stormbringer.",
+        "mode": "downstream",
+        "focusId": "horn-of-fate"
+      },
+      {
+        "id": "planar-time-anomalies",
+        "label": "Two Forest Calendars (Tanglebones)",
+        "note": "Isolates the Folk of the Forest §§3–4 anomaly where Flavioran and Malubarr agree on rising hostility without a single convertible clock.",
+        "lens": "anomalies",
+        "focusId": "folk-forest-planes"
+      }
+    ]
+  }
+}

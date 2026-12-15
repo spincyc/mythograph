@@ -1298,7 +1298,7 @@ test("Genealogy v2 and Timeline v2 production quality gates across all 18 geneal
 
   // 1. All 18 kept genealogies pass zero-overlap, zero-piercing, zero-ellipsis, zero-inversion gates
   const genDirs = fs.readdirSync(dataDir).filter((d) => d.endsWith("-genealogy")).sort();
-  assert.equal(genDirs.length, 23, "23 high-value genealogies shipped across collections");
+  assert.equal(genDirs.length, 26, "26 high-value genealogies shipped across collections");
   for (const d of genDirs) {
     const geo = JSON.parse(fs.readFileSync(path.join(dataDir, d, "geography.json"), "utf8"));
     const geom = AtlasGenealogy.prepare(geo);
@@ -1361,7 +1361,7 @@ test("Genealogy v2 and Timeline v2 production quality gates across all 18 geneal
 
   // 2. All 53 timelines span all 5 archetypes, per-volume books, and pass zero-overlap/zero-inversion gates
   const tlDirs = fs.readdirSync(dataDir).filter((d) => d.endsWith("-timeline")).sort();
-  assert.equal(tlDirs.length, 53, "all 53 collections ship Timeline v2 sheets");
+  assert.equal(tlDirs.length, 58, "all 58 collections ship dynamic timeline sheets");
   const archCounts = {};
   let totalTlBooks = 0;
   for (const d of tlDirs) {
@@ -1436,7 +1436,7 @@ test("Genealogy v2 and Timeline v2 production quality gates across all 18 geneal
 
 test("catalogue deduplicates multi-sheet volume stats and reader exposes chart-aware display, navigation & companion hooks", (t) => {
   const collection = JSON.parse(fs.readFileSync(path.join(root, "data/collection.json"), "utf8"));
-  assert.equal(collection.maps.length, 186, "collection.json ships all 186 sheets across 53 collections");
+  assert.equal(collection.maps.length, 228, "collection.json ships all 228 sheets across 58 collections");
 
   const { dir } = fixture(t);
   const model = library({

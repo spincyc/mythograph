@@ -34,6 +34,7 @@
           <p class="spoilers">Contains spoilers for entire works and series.</p>
         </div>
         <div class="companions">
+          <button id="openCompare" type="button" hidden><svg aria-hidden="true"><use href="#branch"/></svg>Compare <span>15 lenses →</span></button>
           <button id="openStudies" type="button" hidden>Visual studies <span>8 essays →</span></button>
           <button id="openBible" type="button" hidden><svg aria-hidden="true"><use href="#book"/></svg>Douay-Rheims Bible <span>73 books →</span></button>
         </div>
@@ -399,6 +400,16 @@
 </dialog>
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog id="compareDialog" aria-labelledby="compareTitle">
+  <button class="close" type="button" aria-label="Close comparative atlases"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+  <div class="cmp-head">
+    <h3 id="compareTitle">Comparative Atlases</h3>
+    <div id="compareDomains" class="cmp-domains" role="group" aria-label="Filter domain"></div>
+  </div>
+  <input id="compareQuery" type="search" autocomplete="off" aria-label="Search comparative lenses, works, and witnesses" placeholder="Search lenses, works, calendars, or passages…">
+  <div id="compareBody" class="cmp-body"></div>
+</dialog>
 
 <dialog id="bibleDialog" aria-label="Douay-Rheims Bible"></dialog>
 /* DATA_TAG */

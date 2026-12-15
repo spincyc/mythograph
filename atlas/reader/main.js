@@ -42,6 +42,10 @@
       $("openStudies").hidden = false;
       $("openStudies").onclick = () => MR.openStudies("");
     }
+    if ((MR.atlasData.comparisons || $("comparisons-data")) && $("openCompare")) {
+      $("openCompare").hidden = false;
+      $("openCompare").onclick = () => MR.openCompare?.("");
+    }
     dialog.onclose = () => dialog.replaceChildren();
     window.addEventListener("message", (e) => {
       if (e.source !== dialog.firstElementChild?.contentWindow) return;
@@ -285,6 +289,7 @@
       offlineBtn.onclick = () => {
         const urls = MR.worlds.flatMap((w) => [w._dataUrl || w._url, w._thumbUrl, w._reliefUrl].filter(Boolean));
         if (MR.atlasData._searchUrl) urls.push(MR.atlasData._searchUrl);
+        if (MR.atlasData.comparisons) urls.push(MR.atlasData._comparisonsUrl || "data/comparisons.json");
         if (MR.atlasData.bible) urls.push("bible.html");
         if (MR.atlasData.studies) urls.push("studies.html");
         sendSwMessage({ type: "CACHE_ALL", urls }, offlineBtn, "Saving…");
@@ -302,6 +307,12 @@
   async function syncFromHash() {
     const route = MR.parseHashRoute();
     const id = route.worldId;
+    if (id === "compare" || id.startsWith("compare/")) {
+      const atlasId = id.startsWith("compare/") ? id.slice(8) : route.params.lens || "";
+      await MR.openCompare?.(atlasId);
+      return;
+    }
+    if ($("compareDialog")?.open) $("compareDialog").close();
     if (!id) {
       if ($("library").hidden) {
         MR._syncingHash = true;
@@ -321,6 +332,9 @@
         try {
           if (route.hasParams) {
             MR.applyDynamicParams?.(route.params, { fromHash: true, refit: true });
+            if (route.params.event && MR.data.geography?.chart === "timeline") {
+              MR.focusDiagramEntry?.({ diagEvent: route.params.event });
+            }
           } else if (MR.dynamicViewKey?.()) {
             MR.resetDynamicView?.({ refit: true, fromHash: true });
           }
@@ -348,6 +362,13 @@
       }
       if (opened && MR.data?.id === target.id && route.hasParams && MR.isDynamicChart(MR.data)) {
         MR.applyDynamicParams?.(route.params, { fromHash: true, refit: true });
+        if (route.params.event && MR.data.geography?.chart === "timeline") {
+          MR.focusDiagramEntry?.({ diagEvent: route.params.event });
+        } else if (route.params.node && MR.data.geography?.chart === "genealogy") {
+          MR.focusDiagramEntry?.({ diagNode: route.params.node });
+        } else if (route.params.item && MR.data.geography?.chart === "diagram") {
+          MR.focusDiagramEntry?.({ diagItem: route.params.item });
+        }
       }
     } finally {
       MR._syncingHash = false;
@@ -392,6 +413,7 @@
     MR.bindExplorerEvents();
     MR.bindJourneyEvents();
     MR.bindDynamicEvents?.();
+    MR.bindCompareEvents?.();
     MR.bindSearchEvents();
     bindCompanions();
     MR.bindExportEvents();

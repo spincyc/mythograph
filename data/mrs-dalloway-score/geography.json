@@ -1,0 +1,339 @@
+{
+  "chart": "diagram",
+  "archetype": "score",
+  "preferDark": false,
+  "kicker": "MYTHOGRAPH · PERFORMANCE, CUE & ACOUSTIC SCORE · PLATE I",
+  "subtitle": "Virginia Woolf (1925) · Big Ben's Leaden Circles, St Margaret's After-Chime, Street Cues & Inner Echoes",
+  "edition": "Harcourt, Brace (1925) · pp. 4–296",
+  "note": "Four-stave acoustic and focalization score across Virginia Woolf's Mrs Dalloway aligned by Harcourt 1925 page position (never synthesizing uniform clock tempo). Separates external sound attacks (Big Ben, motor car backfire, skywriting plane, ambulance bell), secondary chimes (St Margaret's and Oxford Street shop clock), spoken/inner vocal phrases, and backward acoustic echoes tying Rezia's count of six and Clarissa's midnight quiet room back to Big Ben's morning strokes.",
+  "sources": [
+    "https://www.gutenberg.org/ebooks/71865",
+    "https://en.wikipedia.org/wiki/Mrs_Dalloway",
+    "https://www.bl.uk/works/mrs-dalloway",
+    "https://mappingmrsdalloway.com/",
+    "https://fadedpage.com/showbook.php?pid=20131222"
+  ],
+  "stops": [
+    { "name": "Big Ben (~10:00 · Victoria St)", "at": [248, 250], "major": true, "note": "Opening leaden circles on Victoria Street (Harcourt pp. 4–5)." },
+    { "name": "Bond Street Motor Car (~10:30)", "at": [306, 250], "note": "Pistol-shot backfire uniting Clarissa, Septimus, and Watkiss (p. 19)." },
+    { "name": "11:30 · Big Ben & St Margaret's", "at": [512, 375], "major": true, "note": "Big Ben interrupts Peter's visit (p. 71); St Margaret's glides in two minutes later like a hostess (p. 74)." },
+    { "name": "12:00 · Noon Across Two Households", "at": [784, 250], "major": true, "note": "Twelve strokes link Clarissa's green dress with Septimus's appointment on Harley Street (p. 142)." },
+    { "name": "Rezia Counts to Six (p. 227)", "at": [1110, 650], "major": true, "note": "After Septimus leaps before Holmes enters, drowsy Rezia counts six strokes (pp. 226–227)." },
+    { "name": "Clarissa's Quiet Room (p. 283)", "at": [1322, 650], "major": true, "note": "Midnight clock strikes in the little room, echoing the morning leaden circles after news of the young man's death." }
+  ],
+  "spec": {
+    "work": "Mrs Dalloway",
+    "edition": "Harcourt, Brace (1925) · pp. 4–296",
+    "axis": "Harcourt 1925 Page",
+    "summary": "Four staves separating Big Ben and street attacks, St Margaret's after-chimes, spoken vocal lines, and backward recollections",
+    "anchors": [
+      "data/mrs-dalloway-timeline/geography.json#mdal-1000-flowers",
+      "data/mrs-dalloway-timeline/geography.json#mdal-1130-chimes",
+      "data/mrs-dalloway-timeline/geography.json#mdal-six",
+      "data/mrs-dalloway-timeline/geography.json#mdal-0030-epiphany"
+    ],
+    "header": {
+      "title": "Mrs Dalloway — Big Ben, St Margaret's & Inner-Voice Acoustic Score",
+      "subtitle": "Harcourt 1925 pagination (pp. 4–296) · External Strikes, Secondary Bells, Spoken Voices & Backward Echo Ties",
+      "kicker": "MYTHOGRAPH · ACOUSTIC & CUE SCORE",
+      "footerLeft": "Solid Attack = Direct Bell / Street Cue · Diamond = Spoken Voice · Bracket+Fermata = Interruption · Backward Tie = Acoustic Echo",
+      "footerRight": "Mrs Dalloway · Harcourt 1925 Page"
+    },
+    "sections": [
+      { "label": "MORNING WALK (10–11:30)", "startLine": 4, "endLine": 76 },
+      { "label": "PARK & NOON (11:30–13:30)", "startLine": 77, "endLine": 158 },
+      { "label": "AFTERNOON & SIX (15–18:05)", "startLine": 159, "endLine": 236 },
+      { "label": "PARTY & NIGHT (21:30–03:00)", "startLine": 237, "endLine": 296 }
+    ],
+    "staves": [
+      {
+        "id": "bells",
+        "label": "Big Ben & Street Cues",
+        "subtitle": "Leaden circles, motor car, plane & ambulance",
+        "category": "external",
+        "staffLines": 5,
+        "color": "#9c2f24",
+        "order": 0
+      },
+      {
+        "id": "margaret",
+        "label": "St Margaret's & Clocks",
+        "subtitle": "Late hostess after-chime & commercial clocks",
+        "category": "external",
+        "staffLines": 3,
+        "color": "#b0761e",
+        "order": 1
+      },
+      {
+        "id": "voices",
+        "label": "Spoken & Inner Voices",
+        "subtitle": "Clarissa, Peter, Sally & crowd utterances",
+        "category": "voice",
+        "staffLines": 3,
+        "color": "#1f5a7a",
+        "order": 2
+      },
+      {
+        "id": "echoes",
+        "label": "Recollections & Echoes",
+        "subtitle": "Wartime phantoms, counts & backward ties",
+        "category": "recollection",
+        "staffLines": 2,
+        "color": "#6a3a7a",
+        "order": 3
+      }
+    ],
+    "cues": [
+      {
+        "id": "bb-1000",
+        "line": 4,
+        "lane": "bells",
+        "kind": "direction",
+        "agent": "Big Ben",
+        "sound": "Leaden circles (~10:00)",
+        "dynamic": "f",
+        "locator": "Harcourt · pp. 4–5",
+        "evidence": "primary",
+        "note": "First a warning, musical; then the hour, irrevocable—heard by Clarissa on Victoria Street."
+      },
+      {
+        "id": "car-backfire",
+        "line": 19,
+        "lane": "bells",
+        "kind": "direction",
+        "agent": "Motor Car",
+        "sound": "Pistol-shot backfire (~10:30)",
+        "dynamic": "ff",
+        "locator": "Harcourt · p. 19",
+        "evidence": "primary",
+        "note": "Startles Clarissa in Mulberry's and Septimus on Bond Street; Watkiss jokes of the Prime Minister."
+      },
+      {
+        "id": "bb-1100",
+        "line": 29,
+        "lane": "bells",
+        "kind": "direction",
+        "agent": "Big Ben & Plane",
+        "sound": "Eleven strikes · skywriting",
+        "dynamic": "mf",
+        "locator": "Harcourt · pp. 29–30",
+        "evidence": "primary",
+        "note": "Eleven strikes as Coates, Bletchley, and Bowley read dissolving smoke letters over the Mall."
+      },
+      {
+        "id": "septimus-evans",
+        "line": 35,
+        "lane": "echoes",
+        "kind": "reported",
+        "agent": "Septimus",
+        "sound": "Evans behind the railings",
+        "dynamic": "p",
+        "locator": "Harcourt · pp. 33–36",
+        "evidence": "primary",
+        "note": "Untied wartime recollection: Septimus hears dead comrade Evans behind Regent's Park railings."
+      },
+      {
+        "id": "bb-1130",
+        "line": 71,
+        "lane": "bells",
+        "kind": "direction",
+        "agent": "Big Ben",
+        "sound": "Half past eleven",
+        "dynamic": "f",
+        "locator": "Harcourt · pp. 71–73",
+        "evidence": "primary",
+        "note": "Sounds as Elizabeth enters and bridges the viewpoint shift from Clarissa to Peter."
+      },
+      {
+        "id": "st-margaret-1130",
+        "line": 74,
+        "lane": "margaret",
+        "kind": "direction",
+        "agent": "St Margaret's",
+        "sound": "Hostess after-chime (11:32)",
+        "dynamic": "mp",
+        "echoOf": "bb-1130",
+        "locator": "Harcourt · p. 74",
+        "evidence": "primary",
+        "note": "Glides in two minutes behind Big Ben like a hostess entering her drawing-room, evoking Clarissa for Peter."
+      },
+      {
+        "id": "peter-remember",
+        "line": 76,
+        "endLine": 88,
+        "lane": "voices",
+        "kind": "spoken",
+        "agent": "Clarissa / Peter",
+        "sound": "Remember my party!",
+        "dynamic": "mf",
+        "echoOf": "bb-1130",
+        "locator": "Harcourt · pp. 73–88",
+        "evidence": "primary",
+        "note": "Clarissa's call over the banister follows Peter across Trafalgar Square into his Regent's Park dream."
+      },
+      {
+        "id": "bb-1200",
+        "line": 142,
+        "lane": "bells",
+        "kind": "direction",
+        "agent": "Big Ben & Harley St",
+        "sound": "Noon — twelve strokes",
+        "dynamic": "f",
+        "locator": "Harcourt · p. 142",
+        "evidence": "primary",
+        "note": "Synchronizes Clarissa laying her green dress on the bed with Septimus and Rezia entering Harley Street."
+      },
+      {
+        "id": "shop-1330",
+        "line": 155,
+        "lane": "margaret",
+        "kind": "direction",
+        "agent": "Oxford St Clock",
+        "sound": "Half past one",
+        "dynamic": "p",
+        "locator": "Harcourt · p. 155",
+        "evidence": "primary",
+        "note": "Commercial shop clock announces 1:30 as Hugh Whitbread and Richard Dalloway walk to Lady Bruton's."
+      },
+      {
+        "id": "bb-1500",
+        "line": 178,
+        "lane": "bells",
+        "kind": "direction",
+        "agent": "Big Ben",
+        "sound": "Three o'clock · roses",
+        "dynamic": "mf",
+        "locator": "Harcourt · p. 178",
+        "evidence": "primary",
+        "note": "Strikes as Richard hands Clarissa red and white roses, quietly echoing Bourton's three-o'clock fountain hour."
+      },
+      {
+        "id": "rezia-six",
+        "line": 227,
+        "lane": "echoes",
+        "kind": "interruption",
+        "agent": "Rezia",
+        "sound": "Counts clock to six",
+        "dynamic": "pp",
+        "echoOf": "bb-1200",
+        "locator": "Harcourt · pp. 226–227",
+        "evidence": "primary",
+        "note": "Septimus leaps before Holmes enters; only afterward does drowsy Rezia count the six strokes."
+      },
+      {
+        "id": "ambulance-bell",
+        "line": 229,
+        "lane": "bells",
+        "kind": "direction",
+        "agent": "Ambulance",
+        "sound": "High bell in Bloomsbury",
+        "dynamic": "mf",
+        "locator": "Harcourt · p. 229",
+        "evidence": "primary",
+        "note": "Peter hears the ambulance bell and praises civilization without knowing Septimus lies inside."
+      },
+      {
+        "id": "sally-voice",
+        "line": 260,
+        "endLine": 274,
+        "lane": "voices",
+        "kind": "spoken",
+        "agent": "Lady Rosseter (Sally)",
+        "sound": "Recognized by voice",
+        "dynamic": "mf",
+        "locator": "Harcourt · pp. 260–274",
+        "evidence": "primary",
+        "note": "Clarissa puzzles over Lady Rosseter's name until the unmistakable voice reveals Sally Seton."
+      },
+      {
+        "id": "clarissa-midnight",
+        "line": 283,
+        "lane": "echoes",
+        "kind": "reported",
+        "agent": "Clarissa",
+        "sound": "Leaden circles at midnight",
+        "dynamic": "p",
+        "echoOf": "bb-1000",
+        "locator": "Harcourt · p. 283",
+        "evidence": "primary",
+        "note": "In the quiet room after news of the young man's death, Clarissa hears the clock strike as the old lady puts out her light."
+      }
+    ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "Full Score" },
+      { "id": "cues-only", "label": "Bells & Street Cues" },
+      { "id": "voices-only", "label": "Spoken Voices" },
+      { "id": "recollections", "label": "Echoes & Ties" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Score Measure",
+      "min": 0,
+      "max": 13,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 14 Cues",
+      "stops": [
+        { "value": 0, "id": "bb-1000", "label": "p. 4 · Big Ben (~10:00)", "detail": "Victoria St leaden circles" },
+        { "value": 1, "id": "car-backfire", "label": "p. 19 · Motor Car Backfire", "detail": "Bond St pistol shot" },
+        { "value": 2, "id": "bb-1100", "label": "p. 29 · Eleven & Plane", "detail": "Skywriting over the Mall" },
+        { "value": 3, "id": "septimus-evans", "label": "p. 35 · Evans Behind Railings", "detail": "Untied wartime echo" },
+        { "value": 4, "id": "bb-1130", "label": "p. 71 · Big Ben (11:30)", "detail": "Peter's visit interrupted" },
+        { "value": 5, "id": "st-margaret-1130", "label": "p. 74 · St Margaret's (11:32)", "detail": "Hostess after-chime" },
+        { "value": 6, "id": "peter-remember", "label": "pp. 73–88 · Remember My Party", "detail": "Echoes to Regent's Park" },
+        { "value": 7, "id": "bb-1200", "label": "p. 142 · Noon (12:00)", "detail": "Green dress & Harley St" },
+        { "value": 8, "id": "shop-1330", "label": "p. 155 · Shop Clock (13:30)", "detail": "Lady Bruton's lunch" },
+        { "value": 9, "id": "bb-1500", "label": "p. 178 · Three O'Clock", "detail": "Red & white roses" },
+        { "value": 10, "id": "rezia-six", "label": "p. 227 · Rezia Counts Six", "detail": "After Septimus's leap" },
+        { "value": 11, "id": "ambulance-bell", "label": "p. 229 · Ambulance Bell", "detail": "Peter in Bloomsbury" },
+        { "value": 12, "id": "sally-voice", "label": "p. 260 · Sally Seton's Voice", "detail": "Party recognition" },
+        { "value": 13, "id": "clarissa-midnight", "label": "p. 283 · Midnight Echo", "detail": "Quiet room epiphany" }
+      ]
+    },
+    "lenses": [
+      { "id": "all", "label": "All 4 Staves", "group": "Staves" },
+      { "id": "bells", "label": "Big Ben & Street Cues", "group": "Staves" },
+      { "id": "margaret", "label": "St Margaret's & Clocks", "group": "Staves" },
+      { "id": "voices", "label": "Spoken & Inner Voices", "group": "Staves" },
+      { "id": "echoes", "label": "Recollections & Echoes", "group": "Staves" }
+    ],
+    "clickAction": "scrub",
+    "presets": [
+      {
+        "id": "external-bells-only",
+        "label": "Big Ben, St Margaret's & Street Cues",
+        "note": "Isolates every direct acoustic strike—Big Ben, motor car backfire, skywriting, St Margaret's, shop clock, and ambulance.",
+        "mode": "cues-only"
+      },
+      {
+        "id": "recollections-and-ties",
+        "label": "Inner Echoes & Backward Ties",
+        "note": "Highlights Evans's phantom voice, Rezia's count of six, and Clarissa's midnight tie back to Victoria Street.",
+        "mode": "recollections"
+      },
+      {
+        "id": "eleven-thirty-double-chime",
+        "label": "11:30 · Big Ben & St Margaret's Pair",
+        "note": "Drops the conductor bar at p. 74 and illuminates the echo chain linking Big Ben, St Margaret's, and Clarissa's call.",
+        "step": 5,
+        "focusId": "st-margaret-1130"
+      },
+      {
+        "id": "clarissa-midnight-tie",
+        "label": "p. 283 · Midnight Echo to 10:00 AM",
+        "note": "Traces Clarissa's quiet-room clock strike all the way back to the novel's opening leaden circles on p. 4.",
+        "focusId": "clarissa-midnight"
+      },
+      {
+        "id": "spoken-voices-solo",
+        "label": "Spoken Voices & Vocal Recognition",
+        "note": "Solos spoken vocal phrases—Clarissa's 'Remember my party!' and the voice that reveals Sally Seton.",
+        "mode": "voices-only"
+      }
+    ]
+  }
+}
