@@ -1,6 +1,8 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 478 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 479 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+
+Open the [final scorecard](verification-v5/final-scorecard.md) for all 40 waves and the compiler replay for all ten blueprints.
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
@@ -151,6 +153,12 @@ All seven Chronicles have named textual witnesses and a reading-order concordanc
 The four Dandelion Dynasty novels and the guide compare cast lists, glossary terms and two orientations of Ken Liu’s world. The author’s maps put north at the top, while the Saga maps place it to the right. The guide keeps the two sides of the Wall on their own clocks.
 
 [grace-of-kings](dandelion-dynasty/grace-of-kings.md) · [wall-of-storms](dandelion-dynasty/wall-of-storms.md) · [veiled-throne](dandelion-dynasty/veiled-throne.md) · [speaking-bones](dandelion-dynasty/speaking-bones.md) · [series-guide](dandelion-dynasty/series-guide.md)
+
+### Wave 40 · Freeze the library and reconcile live and proposed coverage
+
+The freeze accounts for 479 pairs across 40 waves. All 114 programs from Waves 36–39 pass with 2735 rejected mutations, plus 28 scorecard mutations. The replay checks 40 additional sheets in memory and reports proposed and live counts separately.
+
+[final-scorecard](verification-v5/final-scorecard.md)
 
 ## Waves 29–35
 

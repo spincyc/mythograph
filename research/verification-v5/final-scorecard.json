@@ -1,0 +1,2059 @@
+{
+  "id": "verification-v5/final-scorecard",
+  "title": "Mythograph | Final research scorecard, Waves 1–40",
+  "targets": [
+    "research/INDEX.json",
+    "research/SUMMARY.md",
+    "engine/geography.js",
+    "data/comparisons.json",
+    "data/tours.json"
+  ],
+  "confidence": "Exact for inventory, offline mutation checks and compiler output at the recorded revisions. Proposed assets are listed separately. Source access, interpretation and historical uncertainty remain local to each dossier.",
+  "summary": "Reconcile 479 pairs and 106 batches across all 40 waves. Replay 114 child checks and 40 proposed sheets, and distinguish live work from the research register.",
+  "engineering": "ed492428a7c4a52be100d9e397063343caf0d34c",
+  "through39": "d8124efcf501f8d4de8a155b1f59b1ec615918e3",
+  "observed": {
+    "inventory": {
+      "dossiers": 479,
+      "batches": 106,
+      "json": 480,
+      "markdown": 480,
+      "explicitIds": 329,
+      "derivedIds": 150,
+      "pairsPerWave": [
+        31,
+        4,
+        4,
+        8,
+        13,
+        4,
+        5,
+        26,
+        3,
+        9,
+        11,
+        3,
+        4,
+        8,
+        6,
+        4,
+        6,
+        18,
+        25,
+        18,
+        6,
+        6,
+        12,
+        14,
+        25,
+        18,
+        4,
+        2,
+        10,
+        6,
+        16,
+        3,
+        10,
+        20,
+        2,
+        2,
+        4,
+        12,
+        96,
+        1
+      ],
+      "orphans": 0,
+      "duplicateIds": 0,
+      "invalidJSON": 0,
+      "localLinks": 3648
+    },
+    "runs": [
+      {
+        "path": "research/audit-v3/comparisons-25-audit.json",
+        "programSha256": "a3b4700c6d7a31b70419cb9f54134fddd5e4c7b64af0ef33866f69f7e1010bcc",
+        "rejections": 1221,
+        "handlers": {
+          "235": 607,
+          "243": 614
+        }
+      },
+      {
+        "path": "research/audit-v3/bible-travels-and-citations-audit.json",
+        "programSha256": "b9fc5f75e267d05f800a6bfe6bb0d9df7437b1d5c4a1b704c43eb6d06305145f",
+        "rejections": 34,
+        "handlers": {
+          "251": 34
+        }
+      },
+      {
+        "path": "research/cartography-v2/proj-europe-london-paris.json",
+        "programSha256": "4008389b20b60d36658de0c1615bf1d920867ac2336ebfba33082a184964eca3",
+        "rejections": 12,
+        "handlers": {
+          "153": 12
+        }
+      },
+      {
+        "path": "research/cartography-v2/proj-classical-aegean-near-east.json",
+        "programSha256": "62e8a66b42d1fe744de232d742459c71093130a8bf85c1ae42b430459821c234",
+        "rejections": 12,
+        "handlers": {
+          "153": 12
+        }
+      },
+      {
+        "path": "research/cartography-v2/proj-russia-nordic-central-europe.json",
+        "programSha256": "cb3cc644e20e3bc47274ab112df86d44a04a12418752bb156dc45da1bc886f80",
+        "rejections": 12,
+        "handlers": {
+          "153": 12
+        }
+      },
+      {
+        "path": "research/cartography-v2/proj-global-circumnavigation-silk-road.json",
+        "programSha256": "26bba9476c3293d52b18fbda12ac991bd61a1914516d27ad06f594214728e4c0",
+        "rejections": 12,
+        "handlers": {
+          "153": 12
+        }
+      },
+      {
+        "path": "research/expansion-v7/papyrus-of-ani.json",
+        "programSha256": "0c51ddac970df6a0ac7a994b0c1cbb0438d14fb9e3a6939dddb5884b2809c253",
+        "rejections": 14,
+        "handlers": {
+          "57": 14
+        }
+      },
+      {
+        "path": "research/expansion-v7/kalevala.json",
+        "programSha256": "04156066985975df0377adb1d5d1af75b1d8dda921a22cfb9587fe92eb4a398b",
+        "rejections": 14,
+        "handlers": {
+          "57": 14
+        }
+      },
+      {
+        "path": "research/expansion-v7/kojiki.json",
+        "programSha256": "839bbb97409b09f6da62de93c56bf5c1fa86cb9566748f780dccbfbb561a9c8c",
+        "rejections": 14,
+        "handlers": {
+          "58": 14
+        }
+      },
+      {
+        "path": "research/expansion-v7/kebra-nagast.json",
+        "programSha256": "6a50fc52dad589e16ccb1a5490d79e089ef814500dd272afed708fad49113303",
+        "rejections": 14,
+        "handlers": {
+          "59": 14
+        }
+      },
+      {
+        "path": "research/expansion-v7/panchatantra.json",
+        "programSha256": "ef213c2d0fcae8d38aaf1c8d57291ca50ad1b18be6bcbdcbe4870c9b98c841da",
+        "rejections": 14,
+        "handlers": {
+          "64": 14
+        }
+      },
+      {
+        "path": "research/expansion-v7/conference-of-the-birds.json",
+        "programSha256": "f69dfa5a4c8b192cd1c8add2db3f997dd9df520c4bb5669234765a75f94476f1",
+        "rejections": 14,
+        "handlers": {
+          "59": 14
+        }
+      },
+      {
+        "path": "research/expansion-v7/water-margin.json",
+        "programSha256": "18ed4eca4612ad3c23b7a49772bbd7ee47251ec912cfa5d786cd234c49f3cdc2",
+        "rejections": 13,
+        "handlers": {
+          "80": 13
+        }
+      },
+      {
+        "path": "research/expansion-v7/pillow-book.json",
+        "programSha256": "4c6c220cde2f237f26e5786b5f031ab3778104557e93f85807ed57bd5505360e",
+        "rejections": 12,
+        "handlers": {
+          "73": 12
+        }
+      },
+      {
+        "path": "research/expansion-v7/jataka-tales.json",
+        "programSha256": "248e0c40d506f99512a59f1f403c87caae7aba46f076edc9102d0dea1f146d7e",
+        "rejections": 12,
+        "handlers": {
+          "72": 12
+        }
+      },
+      {
+        "path": "research/expansion-v7/martin-fierro.json",
+        "programSha256": "b420952deccde9ad222e959b5362d6758ffa12189d1fd8a35cfe7767c11dddf7",
+        "rejections": 12,
+        "handlers": {
+          "70": 12
+        }
+      },
+      {
+        "path": "research/expansion-v7/os-sertoes.json",
+        "programSha256": "5d78b82dbe58ae064670418399050d7f9bf4db92b8cdccd5c70d8df55bc961bf",
+        "rejections": 12,
+        "handlers": {
+          "56": 12
+        }
+      },
+      {
+        "path": "research/expansion-v7/sundiata.json",
+        "programSha256": "6238ff82eaec0eb851061525ed81889f24493f521361596dda552c5f43f5663b",
+        "rejections": 13,
+        "handlers": {
+          "59": 13
+        }
+      },
+      {
+        "path": "research/blueprints/paradise-lost.json",
+        "programSha256": "737446631f4ee16f300c3719ca89d55dd0a373da931e5c3d4257051ab6ed54eb",
+        "rejections": 14,
+        "handlers": {
+          "141": 14
+        }
+      },
+      {
+        "path": "research/blueprints/frankenstein.json",
+        "programSha256": "1c7536f885815997e4319cf2bc2e122a919c25bb53313d11a9900482509a90e0",
+        "rejections": 14,
+        "handlers": {
+          "144": 14
+        }
+      },
+      {
+        "path": "research/blueprints/hamlet.json",
+        "programSha256": "74a6c0951ceecc0de7121fdc45a1aedfadc9f23b6119aec8d863e1f71f95110b",
+        "rejections": 14,
+        "handlers": {
+          "143": 14
+        }
+      },
+      {
+        "path": "research/blueprints/war-and-peace.json",
+        "programSha256": "13f26d0b6c0d7886e1b6cbcc5dda1a11c4dc9cc091f7eeab8065167e6d3d15f3",
+        "rejections": 14,
+        "handlers": {
+          "148": 14
+        }
+      },
+      {
+        "path": "research/blueprints/les-miserables.json",
+        "programSha256": "4555e3a4708c7329b193877b5609ee707a235e35b09b961c439a42ba604881cf",
+        "rejections": 14,
+        "handlers": {
+          "145": 14
+        }
+      },
+      {
+        "path": "research/blueprints/wuthering-heights.json",
+        "programSha256": "b8e15e2280edf87668fcd194ec26646ce0521cb6c82b24ea10779304796be8b3",
+        "rejections": 14,
+        "handlers": {
+          "139": 14
+        }
+      },
+      {
+        "path": "research/blueprints/eighty-days.json",
+        "programSha256": "2b9b8de6458d6b3f80313a69c6ff0b26339637e3379dc2108b50672a333a2421",
+        "rejections": 14,
+        "handlers": {
+          "142": 14
+        }
+      },
+      {
+        "path": "research/blueprints/sherlock-holmes.json",
+        "programSha256": "8754c8ca9e56bb5da26902dc2afbf4e988859045f083a58d564baba80b310460",
+        "rejections": 14,
+        "handlers": {
+          "139": 14
+        }
+      },
+      {
+        "path": "research/blueprints/anabasis.json",
+        "programSha256": "a388902d3ed6bc674a1277b431a815d17facc98da062583d10bf2bdc65dc156b",
+        "rejections": 14,
+        "handlers": {
+          "139": 14
+        }
+      },
+      {
+        "path": "research/blueprints/decameron.json",
+        "programSha256": "ca58c6f5c592159c12d091eb46a799e152eed200b7fe1407a7212c8535c032f9",
+        "rejections": 14,
+        "handlers": {
+          "142": 14
+        }
+      },
+      {
+        "path": "research/kay/the-summer-tree.json",
+        "programSha256": "88787c189b2e0b5320056bb2be937dcd28c37908528023e929684e55428c2c8d",
+        "rejections": 12,
+        "handlers": {
+          "52": 12
+        }
+      },
+      {
+        "path": "research/kay/the-wandering-fire.json",
+        "programSha256": "aeedf0a974d2315041bb94d6dbf4ace4ff164b06037c561525ad02a4076f8e47",
+        "rejections": 12,
+        "handlers": {
+          "54": 12
+        }
+      },
+      {
+        "path": "research/kay/the-darkest-road.json",
+        "programSha256": "1590b04826daffb40ce50e0547257180435bb0c20c47f538b3b481d43ebb2562",
+        "rejections": 12,
+        "handlers": {
+          "54": 12
+        }
+      },
+      {
+        "path": "research/kay/tigana.json",
+        "programSha256": "a33b9e52fa9a786b62f498d280a82886df270583c13346ccb53027770ff6b92a",
+        "rejections": 13,
+        "handlers": {
+          "61": 13
+        }
+      },
+      {
+        "path": "research/kay/a-song-for-arbonne.json",
+        "programSha256": "fd8199c58852e90f3f1cf4b8c16ac1febca11f2ad9c9d5461d8de807d759677b",
+        "rejections": 13,
+        "handlers": {
+          "61": 13
+        }
+      },
+      {
+        "path": "research/kay/the-lions-of-al-rassan.json",
+        "programSha256": "fd5ced0b621b9586c98b5e25354457c491bcad6736dc0242431c9cb02b687612",
+        "rejections": 13,
+        "handlers": {
+          "61": 13
+        }
+      },
+      {
+        "path": "research/kay/ysabel.json",
+        "programSha256": "b907f4398d1242c0f9e8c813c2863e835f495b62198904555b706644c462366c",
+        "rejections": 12,
+        "handlers": {
+          "54": 12
+        }
+      },
+      {
+        "path": "research/kay/sailing-to-sarantium.json",
+        "programSha256": "02bb281dcc5c4e386a3cd2c4e5612a7213f5597c91e37cfb40e84719dba83f1c",
+        "rejections": 10,
+        "handlers": {
+          "36": 10
+        }
+      },
+      {
+        "path": "research/kay/lord-of-emperors.json",
+        "programSha256": "96fa36b1dcfb22491814954fe86c48944b0ccb3879ba282d3eca44afbbc375cd",
+        "rejections": 10,
+        "handlers": {
+          "36": 10
+        }
+      },
+      {
+        "path": "research/kay/the-last-light-of-the-sun.json",
+        "programSha256": "e2574f2748e51f6423ef3d58b515aa93c47730db4d7972e400558b35cd76bfda",
+        "rejections": 10,
+        "handlers": {
+          "36": 10
+        }
+      },
+      {
+        "path": "research/kay/under-heaven.json",
+        "programSha256": "c0a53f05caa89536fad1582376db5cac0a24c98305147c8166c08c3d3a216cae",
+        "rejections": 17,
+        "handlers": {
+          "60": 17
+        }
+      },
+      {
+        "path": "research/kay/river-of-stars.json",
+        "programSha256": "389c8b96791941dfb8c7b27ab860499c52f8f5dc55ea376ccba06b467ecd4050",
+        "rejections": 18,
+        "handlers": {
+          "61": 18
+        }
+      },
+      {
+        "path": "research/kay/children-of-earth-and-sky.json",
+        "programSha256": "2f9293953f1ed70c943300a0d42a42175244557ace355b20ba6c38e15b487a5d",
+        "rejections": 10,
+        "handlers": {
+          "36": 10
+        }
+      },
+      {
+        "path": "research/kay/a-brightness-long-ago.json",
+        "programSha256": "367438547f3ec9f988cfb32a2dd409e1888d738571cfc65002f0ed4aaa2b8268",
+        "rejections": 13,
+        "handlers": {
+          "63": 13
+        }
+      },
+      {
+        "path": "research/kay/all-the-seas-of-the-world.json",
+        "programSha256": "961292003b9c528e7ad30da21b6984cff2b0ff79ef308013febcc2781266c38d",
+        "rejections": 13,
+        "handlers": {
+          "64": 13
+        }
+      },
+      {
+        "path": "research/kay/written-on-the-dark.json",
+        "programSha256": "8dfe40e3359d4f66a867814dd69fab78061989cc10f3505f27af14e6baf2d788",
+        "rejections": 13,
+        "handlers": {
+          "63": 13
+        }
+      },
+      {
+        "path": "research/kay/beyond-this-dark-house.json",
+        "programSha256": "b6464e0b16d4f1b299ab8a59c95f4df137b44171fea849eacc00409d401f2aff",
+        "rejections": 12,
+        "handlers": {
+          "55": 12
+        }
+      },
+      {
+        "path": "research/kay/short-fiction.json",
+        "programSha256": "b6d658e116bb4857e30946b8502124fdd8909ff868fdf507eaee03b919475ef2",
+        "rejections": 14,
+        "handlers": {
+          "59": 14
+        }
+      },
+      {
+        "path": "research/kay/editorial-and-screen.json",
+        "programSha256": "1c8902609419ee6c4192776ad2463233f839fa5987b4f28e08ce8c2705a78eec",
+        "rejections": 16,
+        "handlers": {
+          "69": 16
+        }
+      },
+      {
+        "path": "research/kay/essays.json",
+        "programSha256": "8950f5f487fa3e11999d74e30bcba5a14dca082526cf5abeff4e959f48c0b382",
+        "rejections": 15,
+        "handlers": {
+          "78": 15
+        }
+      },
+      {
+        "path": "research/kay/reading-paths.json",
+        "programSha256": "c4cf9a78a49ec7596e98725833714598d7635993cfd021a005663b51df86276f",
+        "rejections": 16,
+        "handlers": {
+          "83": 16
+        }
+      },
+      {
+        "path": "research/terra-ignota/too-like-the-lightning.json",
+        "programSha256": "e4f96b59e76f4a1bbae0f74c30c7482b012daa2e175b69f26e041f13e80f5d6f",
+        "rejections": 12,
+        "handlers": {
+          "41": 12
+        }
+      },
+      {
+        "path": "research/terra-ignota/seven-surrenders.json",
+        "programSha256": "a76a763863313c4af8a82f7057dc15fd29078139ba40a09ff0661da0c31bd50e",
+        "rejections": 14,
+        "handlers": {
+          "59": 14
+        }
+      },
+      {
+        "path": "research/terra-ignota/the-will-to-battle.json",
+        "programSha256": "62c87f067e8d10f7c8b1757ea27ea4afbbd7d9c14a69c99033b233f5a82c6d22",
+        "rejections": 12,
+        "handlers": {
+          "64": 12
+        }
+      },
+      {
+        "path": "research/terra-ignota/perhaps-the-stars.json",
+        "programSha256": "10b20fd129c1cbe01454d4c6fc9c303941741d28f34e036f33b4cca5f3766d33",
+        "rejections": 14,
+        "handlers": {
+          "61": 14
+        }
+      },
+      {
+        "path": "research/terra-ignota/series-guide.json",
+        "programSha256": "9da845089d350e08d18505ded305df8de64a3d5eae17b335ff2206475e4aeab0",
+        "rejections": 12,
+        "handlers": {
+          "25": 10,
+          "31": 2
+        }
+      },
+      {
+        "path": "research/hierarchy/the-will-of-the-many.json",
+        "programSha256": "28b5f9ba8ab9bc51d687211564164c00373166ae515f99e699715090c192a668",
+        "rejections": 12,
+        "handlers": {
+          "29": 12
+        }
+      },
+      {
+        "path": "research/hierarchy/the-strength-of-the-few.json",
+        "programSha256": "314624a9ecd933618a7fa86ebdb97d3a9807c3ae7072f3fb9127b5813aa68be5",
+        "rejections": 15,
+        "handlers": {
+          "29": 15
+        }
+      },
+      {
+        "path": "research/hierarchy/series-guide.json",
+        "programSha256": "fe14fdf94f3b14a4a4f98069e19ae90d32f066cfb02166303425e66e8453caaf",
+        "rejections": 16,
+        "handlers": {
+          "29": 16
+        }
+      },
+      {
+        "path": "research/library-trilogy/the-book-that-wouldnt-burn.json",
+        "programSha256": "9f69321a76a7762e5f1f61618d5eca78a8442e1fd64a2a84cb2cca9e2eeaf33e",
+        "rejections": 19,
+        "handlers": {
+          "36": 19
+        }
+      },
+      {
+        "path": "research/library-trilogy/the-book-that-broke-the-world.json",
+        "programSha256": "ad067927fa0632d7922afd9764ecbdecce5b84be4fe6f6afa5d8c6049909722b",
+        "rejections": 19,
+        "handlers": {
+          "36": 19
+        }
+      },
+      {
+        "path": "research/library-trilogy/the-book-that-held-her-heart.json",
+        "programSha256": "43b0c60d9a72a69dd71398a73e32741dfcf1350248e4ea9933365b4e57fa5884",
+        "rejections": 14,
+        "handlers": {
+          "36": 14
+        }
+      },
+      {
+        "path": "research/library-trilogy/series-guide.json",
+        "programSha256": "05fa017a4bca5f51fa7cf1aa5008e9b3565b8a1acdd45eb062e21ee49464d020",
+        "rejections": 18,
+        "handlers": {
+          "44": 18
+        }
+      },
+      {
+        "path": "research/broken-empire/prince-of-thorns.json",
+        "programSha256": "791fa0fe1f90c97cad2b30da901afafa713a42cafe32bf8bfc5fbbe788bbe104",
+        "rejections": 10,
+        "handlers": {
+          "33": 10
+        }
+      },
+      {
+        "path": "research/broken-empire/king-of-thorns.json",
+        "programSha256": "4cb058b8e9d9e48ce688431df36c25f17f4018de28656ff45e7e13b10b26e4a8",
+        "rejections": 12,
+        "handlers": {
+          "32": 12
+        }
+      },
+      {
+        "path": "research/broken-empire/emperor-of-thorns.json",
+        "programSha256": "52fc30f08ce3301cb8f20b891e986f4544fce4320dcc9c645389ac2afbaafb82",
+        "rejections": 12,
+        "handlers": {
+          "33": 12
+        }
+      },
+      {
+        "path": "research/broken-empire/series-guide.json",
+        "programSha256": "d31f94e727d22f24384cd4bc1d82f4437f8e369a3ff86cda20c468a8abbe9ed3",
+        "rejections": 13,
+        "handlers": {
+          "33": 13
+        }
+      },
+      {
+        "path": "research/tchaikovsky/shadows-of-the-apt.json",
+        "programSha256": "eff227bd7e97b405fa1b931c22f0c7f552173c0810d378adafe8a3ebfe94d6ae",
+        "rejections": 12,
+        "handlers": {
+          "51": 12
+        }
+      },
+      {
+        "path": "research/tchaikovsky/echoes-of-the-fall.json",
+        "programSha256": "a65ea70f1105e5b6d910ffb676f072c44fb9c178b6c68216d527d2af5b2a63d2",
+        "rejections": 13,
+        "handlers": {
+          "49": 13
+        }
+      },
+      {
+        "path": "research/tchaikovsky/children-of-time.json",
+        "programSha256": "14d21c0d3e2b537cc5867bc745fd969f346f1e8eaf014ebd0bb0cd8838e47b3d",
+        "rejections": 16,
+        "handlers": {
+          "39": 16
+        }
+      },
+      {
+        "path": "research/tchaikovsky/final-architecture.json",
+        "programSha256": "d17e22b9bbc4336dd072180de280a6d2f82fb3c897f044fbda48170e7610892a",
+        "rejections": 19,
+        "handlers": {
+          "42": 19
+        }
+      },
+      {
+        "path": "research/tchaikovsky/dogs-of-war.json",
+        "programSha256": "fa19c5af57fbd08064d381aa56629574fcdab615eadb669d97c0745d69f4e548",
+        "rejections": 17,
+        "handlers": {
+          "40": 17
+        }
+      },
+      {
+        "path": "research/stephenson/early-novels.json",
+        "programSha256": "2d6c034fdfc5fe05afbe709b0a428ea36ecdc7442652490033298fe92102333c",
+        "rejections": 13,
+        "handlers": {
+          "30": 13
+        }
+      },
+      {
+        "path": "research/stephenson/snow-crash.json",
+        "programSha256": "1d732efc381f533ebfea0d7c5f2f100987877b35ab833d18551fcb0f0729c9b1",
+        "rejections": 13,
+        "handlers": {
+          "29": 13
+        }
+      },
+      {
+        "path": "research/stephenson/diamond-age.json",
+        "programSha256": "a6aa6007096ecda63c97657bd2f583045e9b6dd71dbca70e4f1aabc66720ab04",
+        "rejections": 12,
+        "handlers": {
+          "30": 12
+        }
+      },
+      {
+        "path": "research/stephenson/baroque-cycle.json",
+        "programSha256": "470a8aab8b1fb20b6bceed5d0b6b766adcfac82b8c2185015354ef02e8e00df6",
+        "rejections": 9,
+        "handlers": {
+          "40": 9
+        }
+      },
+      {
+        "path": "research/stephenson/cryptonomicon.json",
+        "programSha256": "072a571f5c0349d3dcd3976fc33140715af8ebff23447311acc1e8bbb12ac725",
+        "rejections": 9,
+        "handlers": {
+          "39": 9
+        }
+      },
+      {
+        "path": "research/stephenson/reamde-and-fall.json",
+        "programSha256": "e59d24fc5e586887afac6b4db38c18ef41f3ad7ce20659c481be620db784ef9b",
+        "rejections": 10,
+        "handlers": {
+          "40": 10
+        }
+      },
+      {
+        "path": "research/tchaikovsky/tyrant-philosophers.json",
+        "programSha256": "e7ac5e6d65c7652b19caea112523445aadff6eebf159ed62311eb1f909b91fce",
+        "rejections": 12,
+        "handlers": {
+          "44": 12
+        }
+      },
+      {
+        "path": "research/tchaikovsky/expert-system.json",
+        "programSha256": "b31a6e1d71c85492e9a66567fc6ab9a932a881c69ac1038deac650899d6861ac",
+        "rejections": 12,
+        "handlers": {
+          "44": 12
+        }
+      },
+      {
+        "path": "research/tchaikovsky/elder-race.json",
+        "programSha256": "1256ff420136841e0c541a14327086f2f3f22859e5f17c02184f223293985735",
+        "rejections": 12,
+        "handlers": {
+          "44": 12
+        }
+      },
+      {
+        "path": "research/tchaikovsky/terrible-worlds.json",
+        "programSha256": "e193c819f7a22b1eeaf778d58e7b553087197097dd880fb0d18462d7c397196f",
+        "rejections": 12,
+        "handlers": {
+          "51": 12
+        }
+      },
+      {
+        "path": "research/tchaikovsky/made-things.json",
+        "programSha256": "f864cface4c3cb9a65f4f7a83609e1ccf4658965d24bb2322c016efd207477d5",
+        "rejections": 11,
+        "handlers": {
+          "48": 11
+        }
+      },
+      {
+        "path": "research/tchaikovsky/service-model.json",
+        "programSha256": "f4b780169b247186fa3ae6443edbbe56bf3cad18d10397c746d3a607e63bbd2b",
+        "rejections": 12,
+        "handlers": {
+          "28": 12
+        }
+      },
+      {
+        "path": "research/tchaikovsky/shared-worlds.json",
+        "programSha256": "03557a6b7f8e5d93dc6603b45ce7e2fd043750dab3cf116bd4c86a0f19ba22c6",
+        "rejections": 13,
+        "handlers": {
+          "54": 13
+        }
+      },
+      {
+        "path": "research/tchaikovsky/series-guide.json",
+        "programSha256": "0780a2a8487608a59d51e69e28346fbf40197c63ca98cb93561ce70cb67c65e4",
+        "rejections": 13,
+        "handlers": {
+          "38": 13
+        }
+      },
+      {
+        "path": "research/stephenson/seveneves.json",
+        "programSha256": "6c53fa42f7275ca3ea265ed1a150eea1621eb6370a8968053aa1767d2bba8432",
+        "rejections": 11,
+        "handlers": {
+          "50": 11
+        }
+      },
+      {
+        "path": "research/stephenson/termination-shock.json",
+        "programSha256": "3e65d6c25919d9105259bcdfa0b2bdab89ed5a0ec7a545c671efa657d6e5a36a",
+        "rejections": 10,
+        "handlers": {
+          "49": 10
+        }
+      },
+      {
+        "path": "research/stephenson/bomb-light.json",
+        "programSha256": "e577253f4372d52349399dc1774f72f571e17c19881290be34927d9f556eabbc",
+        "rejections": 13,
+        "handlers": {
+          "52": 13
+        }
+      },
+      {
+        "path": "research/stephenson/collaborations.json",
+        "programSha256": "b420755c8784226e9acd4af456829e53f52fc01338715fadd0f8352f0b1d3ee8",
+        "rejections": 16,
+        "handlers": {
+          "25": 16
+        }
+      },
+      {
+        "path": "research/stephenson/shorter-works.json",
+        "programSha256": "f9eeb1425aecdd7b0f644353433156665cf4a9bcfb49783bf9106e370d4c2463",
+        "rejections": 18,
+        "handlers": {
+          "25": 18
+        }
+      },
+      {
+        "path": "research/stephenson/reading-paths.json",
+        "programSha256": "6ca18c8e48ad58273e986b87c3cf63b0b5cb388af7d4b7081ed352b69bed3ed8",
+        "rejections": 13,
+        "handlers": {
+          "40": 13
+        }
+      },
+      {
+        "path": "research/sprawl/neuromancer.json",
+        "programSha256": "73768fbda38af8d3029911f922bf78b91b9ff3b07352fbcea6d54f6463b39034",
+        "rejections": 19,
+        "handlers": {
+          "39": 19
+        }
+      },
+      {
+        "path": "research/sprawl/count-zero.json",
+        "programSha256": "87b9970cf19f065d580c0d73279607e9781bcf792e2708922bad6d6d68412ec5",
+        "rejections": 21,
+        "handlers": {
+          "39": 21
+        }
+      },
+      {
+        "path": "research/sprawl/mona-lisa-overdrive.json",
+        "programSha256": "48051e96996928c5d9aee3877fae08431d7d385de874b7c7f04f93e226cbeef0",
+        "rejections": 24,
+        "handlers": {
+          "39": 24
+        }
+      },
+      {
+        "path": "research/sprawl/series-guide.json",
+        "programSha256": "1a715b6e2bc2fb4d47854b8c16b1ebb6366d96499491acb389784dd9dc09b298",
+        "rejections": 25,
+        "handlers": {
+          "47": 25
+        }
+      },
+      {
+        "path": "research/pilgrims-progress/christian.json",
+        "programSha256": "2f652b14dfa584462e259af2b10341e7994e4566fb0a91d622facf054ddce133",
+        "rejections": 7,
+        "handlers": {
+          "35": 7
+        }
+      },
+      {
+        "path": "research/pilgrims-progress/christiana.json",
+        "programSha256": "dc5aa744a6a4db444fa3baae551e76f70447c60958717c038f33d247b041cc3d",
+        "rejections": 7,
+        "handlers": {
+          "35": 7
+        }
+      },
+      {
+        "path": "research/pilgrims-progress/series-guide.json",
+        "programSha256": "ea803a5fb7a0044a7d14c0cd2d4bd230d26df05597905a10bc6c30ab775b0309",
+        "rejections": 8,
+        "handlers": {
+          "44": 8
+        }
+      },
+      {
+        "path": "research/space-trilogy/out-of-the-silent-planet.json",
+        "programSha256": "60a1e50451ef3148cd456af3ad018ebbf3d8e84cd83a7883ef1cbd3e1edf5212",
+        "rejections": 10,
+        "handlers": {
+          "43": 10
+        }
+      },
+      {
+        "path": "research/space-trilogy/perelandra.json",
+        "programSha256": "3a316427466a60987a1cd46fc29b037b4c8b249a5e82f67af5e342f9535ba2b5",
+        "rejections": 12,
+        "handlers": {
+          "44": 12
+        }
+      },
+      {
+        "path": "research/space-trilogy/that-hideous-strength.json",
+        "programSha256": "559fa8968d7e1fca8ea66dbb593e1328e4487173496ff0763ea390b1ef4de9c4",
+        "rejections": 11,
+        "handlers": {
+          "44": 11
+        }
+      },
+      {
+        "path": "research/space-trilogy/series-guide.json",
+        "programSha256": "f1d7d51f8116a7a7163dddd56e8d616fb5468b661582e3c33673dcfc2f177c73",
+        "rejections": 14,
+        "handlers": {
+          "52": 14
+        }
+      },
+      {
+        "path": "research/narnia/lion-witch-wardrobe.json",
+        "programSha256": "a423b83319f304da4c9ca293c2c31ba99c21ce10b0a18a7b09959cb63ea1294e",
+        "rejections": 11,
+        "handlers": {
+          "34": 11
+        }
+      },
+      {
+        "path": "research/narnia/prince-caspian.json",
+        "programSha256": "42a478a6421109ec55403135616e822636f73f3dec736aa6afd4c1577a84c77e",
+        "rejections": 11,
+        "handlers": {
+          "34": 11
+        }
+      },
+      {
+        "path": "research/narnia/voyage-of-the-dawn-treader.json",
+        "programSha256": "a3cbe97342aec47ac7ab78286b9c575898d17c91805a31d68901bc9193714b78",
+        "rejections": 12,
+        "handlers": {
+          "34": 12
+        }
+      },
+      {
+        "path": "research/narnia/silver-chair.json",
+        "programSha256": "d40a6fb82d6f4a1f8d009e21163a8d5624167ede1a72ec0aa53791387fc8608d",
+        "rejections": 12,
+        "handlers": {
+          "34": 12
+        }
+      },
+      {
+        "path": "research/narnia/horse-and-his-boy.json",
+        "programSha256": "c2f30adab0da2d423776dea5de8e7712859da0684ae6513850822d3edca2c3ed",
+        "rejections": 12,
+        "handlers": {
+          "34": 12
+        }
+      },
+      {
+        "path": "research/narnia/magicians-nephew.json",
+        "programSha256": "1ad070bf4bb9798aecb0341dc9e521ee0323a503a8408892b92a0c1c34f78b1f",
+        "rejections": 12,
+        "handlers": {
+          "34": 12
+        }
+      },
+      {
+        "path": "research/narnia/last-battle.json",
+        "programSha256": "a9a27a55a3ec230fd9f1b0344885a06452ec19496ac6e5045be34156a90f3d41",
+        "rejections": 12,
+        "handlers": {
+          "34": 12
+        }
+      },
+      {
+        "path": "research/narnia/series-guide.json",
+        "programSha256": "4094a38975ab586a3a18d4894cc4e75a150fe2ee5b8a971f1dd169463f6fc9da",
+        "rejections": 9,
+        "handlers": {
+          "34": 9
+        }
+      },
+      {
+        "path": "research/dandelion-dynasty/grace-of-kings.json",
+        "programSha256": "c8664c29d7acdf955ad1774224e04e79a7406b60379789988e76da7870773bb4",
+        "rejections": 13,
+        "handlers": {
+          "64": 13
+        }
+      },
+      {
+        "path": "research/dandelion-dynasty/wall-of-storms.json",
+        "programSha256": "126707aa3ac457c9ee1edc29c5b1d2331a6870f0d76323ced3f8d9dcd3148d2e",
+        "rejections": 13,
+        "handlers": {
+          "63": 13
+        }
+      },
+      {
+        "path": "research/dandelion-dynasty/veiled-throne.json",
+        "programSha256": "70dda9306b94456958a17e35c8ec72f1c8247c94926842a761e07b6cef62a371",
+        "rejections": 13,
+        "handlers": {
+          "64": 13
+        }
+      },
+      {
+        "path": "research/dandelion-dynasty/speaking-bones.json",
+        "programSha256": "85e791e239c8350940b1120005a3e19eefb7859e696ac59556b980e14cc5e643",
+        "rejections": 13,
+        "handlers": {
+          "64": 13
+        }
+      },
+      {
+        "path": "research/dandelion-dynasty/series-guide.json",
+        "programSha256": "7e635c93bb3bb8101137d5cb67d376f5ce655db9b4e8a70331bd4e1b1ed4e545",
+        "rejections": 14,
+        "handlers": {
+          "69": 14
+        }
+      }
+    ],
+    "coverage": {
+      "kay": {
+        "pairs": 21,
+        "works": 17,
+        "evidence": {
+          "secondary": 173,
+          "primary": 355,
+          "disputed": 11,
+          "inferred": 10
+        }
+      },
+      "traditions": {
+        "secondary": 36,
+        "primary": 222
+      },
+      "frames": {
+        "count": 25,
+        "placements": 247,
+        "records": 218,
+        "maxResidual": 0.00687326,
+        "largestThumbnail": 6003
+      },
+      "compiler": {
+        "liveSheets": 228,
+        "liveCollections": 58,
+        "grammars": [
+          {
+            "id": "cast-hierarchy",
+            "sheets": [
+              "banished-hierarchy",
+              "red-rising-hierarchy",
+              "journey-to-the-west-hierarchy",
+              "moby-dick-hierarchy"
+            ]
+          },
+          {
+            "id": "concordance",
+            "sheets": [
+              "piranesi-concordance",
+              "moby-dick-concordance",
+              "suttree-concordance"
+            ]
+          },
+          {
+            "id": "cosmology",
+            "sheets": [
+              "wheel-of-time-cosmology",
+              "malazan-cosmology",
+              "second-apocalypse-cosmology",
+              "elric-cosmology",
+              "wizard-knight-cosmology",
+              "divine-comedy-cosmology"
+            ]
+          },
+          {
+            "id": "epistemic",
+            "sheets": [
+              "earthsea-epistemic",
+              "piranesi-epistemic",
+              "solar-cycle-epistemic",
+              "hyperion-epistemic",
+              "zafon-epistemic"
+            ]
+          },
+          {
+            "id": "faction-board",
+            "sheets": [
+              "asoiaf-board",
+              "first-law-board",
+              "elderlings-board",
+              "empire-of-salt-board",
+              "sun-eater-board",
+              "dune-board",
+              "monte-cristo-board",
+              "inherent-vice-board"
+            ]
+          },
+          {
+            "id": "flow",
+            "sheets": [
+              "malazan-chain-flow",
+              "black-company-flow",
+              "babel-flow",
+              "expanse-flow",
+              "rifters-flow",
+              "blood-meridian-flow"
+            ]
+          },
+          {
+            "id": "forks",
+            "sheets": [
+              "bas-lag-forks",
+              "aegypt-forks",
+              "pirate-freedom-forks"
+            ]
+          },
+          {
+            "id": "itinerary",
+            "sheets": [
+              "between-two-fires-itinerary",
+              "odyssey-itinerary",
+              "aeneid-itinerary",
+              "border-trilogy-itinerary",
+              "mason-dixon-itinerary"
+            ]
+          },
+          {
+            "id": "ledger",
+            "sheets": [
+              "green-bone-ledger",
+              "dying-earth-ledger",
+              "iliad-ledger",
+              "moby-dick-ledger"
+            ]
+          },
+          {
+            "id": "mandala",
+            "sheets": [
+              "middle-earth-mandala",
+              "little-big-mandala",
+              "dark-mandala",
+              "mrs-dalloway-mandala"
+            ]
+          },
+          {
+            "id": "matrix",
+            "sheets": [
+              "gormenghast-matrix",
+              "odyssey-matrix",
+              "moby-dick-matrix",
+              "ulysses-matrix"
+            ]
+          },
+          {
+            "id": "phase-space",
+            "sheets": [
+              "covenant-phase",
+              "coldfire-phase",
+              "foundation-phase",
+              "three-body-phase",
+              "firefall-phase",
+              "gravitys-rainbow-phase"
+            ]
+          },
+          {
+            "id": "score",
+            "sheets": [
+              "ulysses-score",
+              "mrs-dalloway-score"
+            ]
+          },
+          {
+            "id": "testimony",
+            "sheets": [
+              "sorcerers-house-testimony",
+              "dracula-testimony",
+              "name-of-the-rose-testimony",
+              "outer-dark-testimony",
+              "vineland-testimony"
+            ]
+          }
+        ],
+        "previews": [
+          {
+            "id": "paradise-lost",
+            "chart": "elevation",
+            "thumbBytes": 1946,
+            "styles": 3
+          },
+          {
+            "id": "paradise-lost-genealogy",
+            "chart": "genealogy",
+            "thumbBytes": 2782,
+            "styles": 3,
+            "cards": 7,
+            "unions": 2,
+            "bands": 4
+          },
+          {
+            "id": "paradise-lost-timeline",
+            "chart": "timeline",
+            "thumbBytes": 1660,
+            "styles": 3,
+            "events": 15,
+            "tracks": 4,
+            "projections": 2,
+            "presets": 2
+          },
+          {
+            "id": "paradise-lost-cosmology",
+            "chart": "diagram",
+            "thumbBytes": 2278,
+            "styles": 3,
+            "grammar": "cosmology",
+            "hits": 33
+          },
+          {
+            "id": "frankenstein",
+            "chart": "land",
+            "thumbBytes": 4804,
+            "styles": 3
+          },
+          {
+            "id": "frankenstein-genealogy",
+            "chart": "genealogy",
+            "thumbBytes": 3788,
+            "styles": 3,
+            "cards": 12,
+            "unions": 2,
+            "bands": 4
+          },
+          {
+            "id": "frankenstein-timeline",
+            "chart": "timeline",
+            "thumbBytes": 1794,
+            "styles": 3,
+            "events": 18,
+            "tracks": 4,
+            "projections": 2,
+            "presets": 2
+          },
+          {
+            "id": "frankenstein-testimony",
+            "chart": "diagram",
+            "thumbBytes": 2402,
+            "styles": 3,
+            "grammar": "testimony",
+            "hits": 33
+          },
+          {
+            "id": "hamlet",
+            "chart": "elevation",
+            "thumbBytes": 1573,
+            "styles": 3
+          },
+          {
+            "id": "hamlet-genealogy",
+            "chart": "genealogy",
+            "thumbBytes": 3359,
+            "styles": 3,
+            "cards": 10,
+            "unions": 2,
+            "bands": 4
+          },
+          {
+            "id": "hamlet-timeline",
+            "chart": "timeline",
+            "thumbBytes": 1770,
+            "styles": 3,
+            "events": 18,
+            "tracks": 4,
+            "projections": 2,
+            "presets": 2
+          },
+          {
+            "id": "hamlet-matrix",
+            "chart": "diagram",
+            "thumbBytes": 9989,
+            "styles": 3,
+            "grammar": "matrix",
+            "hits": 36
+          },
+          {
+            "id": "war-and-peace",
+            "chart": "land",
+            "thumbBytes": 2469,
+            "styles": 3
+          },
+          {
+            "id": "war-and-peace-genealogy",
+            "chart": "genealogy",
+            "thumbBytes": 4007,
+            "styles": 3,
+            "cards": 13,
+            "unions": 5,
+            "bands": 4
+          },
+          {
+            "id": "war-and-peace-timeline",
+            "chart": "timeline",
+            "thumbBytes": 1834,
+            "styles": 3,
+            "events": 19,
+            "tracks": 4,
+            "projections": 2,
+            "presets": 2
+          },
+          {
+            "id": "war-and-peace-matrix",
+            "chart": "diagram",
+            "thumbBytes": 9989,
+            "styles": 3,
+            "grammar": "matrix",
+            "hits": 42
+          },
+          {
+            "id": "les-miserables",
+            "chart": "elevation",
+            "thumbBytes": 1436,
+            "styles": 3
+          },
+          {
+            "id": "les-miserables-genealogy",
+            "chart": "genealogy",
+            "thumbBytes": 3731,
+            "styles": 3,
+            "cards": 13,
+            "unions": 4,
+            "bands": 3
+          },
+          {
+            "id": "les-miserables-timeline",
+            "chart": "timeline",
+            "thumbBytes": 1908,
+            "styles": 3,
+            "events": 21,
+            "tracks": 4,
+            "projections": 2,
+            "presets": 2
+          },
+          {
+            "id": "les-miserables-testimony",
+            "chart": "diagram",
+            "thumbBytes": 2402,
+            "styles": 3,
+            "grammar": "testimony",
+            "hits": 29
+          },
+          {
+            "id": "wuthering-heights",
+            "chart": "land",
+            "thumbBytes": 2500,
+            "styles": 3
+          },
+          {
+            "id": "wuthering-heights-genealogy",
+            "chart": "genealogy",
+            "thumbBytes": 3223,
+            "styles": 3,
+            "cards": 10,
+            "unions": 4,
+            "bands": 3
+          },
+          {
+            "id": "wuthering-heights-timeline",
+            "chart": "timeline",
+            "thumbBytes": 1640,
+            "styles": 3,
+            "events": 22,
+            "tracks": 3,
+            "projections": 2,
+            "presets": 3
+          },
+          {
+            "id": "wuthering-heights-disclosure",
+            "chart": "diagram",
+            "thumbBytes": 2402,
+            "styles": 3,
+            "grammar": "testimony",
+            "hits": 36
+          },
+          {
+            "id": "eighty-days",
+            "chart": "land",
+            "thumbBytes": 4773,
+            "styles": 3
+          },
+          {
+            "id": "eighty-days-genealogy",
+            "chart": "genealogy",
+            "thumbBytes": 1985,
+            "styles": 3,
+            "cards": 5,
+            "unions": 2,
+            "bands": 2
+          },
+          {
+            "id": "eighty-days-timeline",
+            "chart": "timeline",
+            "thumbBytes": 1677,
+            "styles": 3,
+            "events": 23,
+            "tracks": 3,
+            "projections": 2,
+            "presets": 3
+          },
+          {
+            "id": "eighty-days-itinerary",
+            "chart": "diagram",
+            "thumbBytes": 1332,
+            "styles": 3,
+            "grammar": "itinerary",
+            "hits": 33
+          },
+          {
+            "id": "sherlock-holmes",
+            "chart": "land",
+            "thumbBytes": 1792,
+            "styles": 3
+          },
+          {
+            "id": "sherlock-holmes-genealogy",
+            "chart": "genealogy",
+            "thumbBytes": 2944,
+            "styles": 3,
+            "cards": 9,
+            "unions": 2,
+            "bands": 3
+          },
+          {
+            "id": "sherlock-holmes-timeline",
+            "chart": "timeline",
+            "thumbBytes": 1341,
+            "styles": 3,
+            "events": 14,
+            "tracks": 3,
+            "projections": 2,
+            "presets": 3
+          },
+          {
+            "id": "sherlock-holmes-testimony",
+            "chart": "diagram",
+            "thumbBytes": 2402,
+            "styles": 3,
+            "grammar": "testimony",
+            "hits": 29
+          },
+          {
+            "id": "anabasis",
+            "chart": "land",
+            "thumbBytes": 3406,
+            "styles": 3
+          },
+          {
+            "id": "anabasis-genealogy",
+            "chart": "genealogy",
+            "thumbBytes": 2767,
+            "styles": 3,
+            "cards": 8,
+            "unions": 2,
+            "bands": 3
+          },
+          {
+            "id": "anabasis-timeline",
+            "chart": "timeline",
+            "thumbBytes": 1640,
+            "styles": 3,
+            "events": 22,
+            "tracks": 3,
+            "projections": 2,
+            "presets": 3
+          },
+          {
+            "id": "anabasis-itinerary",
+            "chart": "diagram",
+            "thumbBytes": 1332,
+            "styles": 3,
+            "grammar": "itinerary",
+            "hits": 46
+          },
+          {
+            "id": "decameron",
+            "chart": "land",
+            "thumbBytes": 2809,
+            "styles": 3
+          },
+          {
+            "id": "decameron-genealogy",
+            "chart": "genealogy",
+            "thumbBytes": 2567,
+            "styles": 3,
+            "cards": 7,
+            "unions": 2,
+            "bands": 3
+          },
+          {
+            "id": "decameron-timeline",
+            "chart": "timeline",
+            "thumbBytes": 1453,
+            "styles": 3,
+            "events": 17,
+            "tracks": 3,
+            "projections": 2,
+            "presets": 3
+          },
+          {
+            "id": "decameron-voices",
+            "chart": "diagram",
+            "thumbBytes": 1704,
+            "styles": 3,
+            "grammar": "score",
+            "hits": 40
+          }
+        ]
+      },
+      "proposedGrammars": [
+        "plan-section",
+        "stemma",
+        "isochrone",
+        "minard",
+        "blocking",
+        "ephemeris",
+        "recursion",
+        "interlace",
+        "census",
+        "lexicon",
+        "topology",
+        "rhetoric"
+      ],
+      "comparisons": {
+        "live": {
+          "siege": 8,
+          "succession": 11,
+          "patronage": 10,
+          "pestilence": 6,
+          "oracles": 8,
+          "bootstrap": 9,
+          "deep": 8,
+          "flight": 12,
+          "voyages": 12,
+          "calendar": 12,
+          "archive": 11,
+          "houses": 9,
+          "selves": 12,
+          "maps": 8,
+          "frames": 8,
+          "shipwrecks": 9,
+          "underworlds": 8,
+          "late-letters": 8,
+          "homecomings": 9,
+          "trials": 7,
+          "objects": 8,
+          "feasts": 8,
+          "chroniclers": 9,
+          "law": 8,
+          "omens": 8
+        },
+        "proposed": {
+          "thresholds": 13,
+          "islands": 9,
+          "subterranean": 7,
+          "frontiers": 13,
+          "palaces": 11,
+          "oaths": 18,
+          "ciphers": 9,
+          "lost-books": 9,
+          "mirrors": 9,
+          "signals": 11,
+          "retreats": 22,
+          "inheritances": 10,
+          "migrations": 8,
+          "scarcity": 12,
+          "last-stands": 15
+        },
+        "customTimelineScopes": [
+          [
+            "subterranean",
+            "#dracula-timeline?event=dr-fifty-boxes",
+            "Jonathan Harker · 25 June morning. Year left open."
+          ],
+          [
+            "subterranean",
+            "#dracula-timeline?event=dr-carfax-count",
+            "Jonathan Harker · 1 October, 5 a.m. entry. The live mark also includes later inquiries."
+          ],
+          [
+            "subterranean",
+            "#monte-cristo-timeline?event=mc-treasure-cave",
+            "Spring 1829 on the timeline. The cave scene uses local narrative order."
+          ],
+          [
+            "subterranean",
+            "#monte-cristo-timeline?event=mc-rome-carnival",
+            "Roman carnival · chapter 37. The live mark’s 23 February 1838 label dates a notice. Do not assign it to the release."
+          ],
+          [
+            "lost-books",
+            "#monte-cristo-timeline?event=mc-betrothal-arrest",
+            "28 February 1815 on the live register · interrogation"
+          ],
+          [
+            "lost-books",
+            "#monte-cristo-timeline?event=mc-spada-will",
+            "25 April 1498 in the reconstructed document · Faria relates the episode much later"
+          ],
+          [
+            "lost-books",
+            "#name-of-the-rose-timeline?event=nr-d7-night2",
+            "Day VII · second Night rubric · Adso’s account"
+          ],
+          [
+            "lost-books",
+            "#name-of-the-rose-timeline?event=nr-manuscript",
+            "16 August 1968 receipt · later travel in the editorial frame"
+          ],
+          [
+            "migrations",
+            "#odyssey-timeline?event=od-day32-nausicaa",
+            "Book VI · the sheet places Nausicaa on reconstructed day 32. The settlement story concerns an earlier reign."
+          ],
+          [
+            "migrations",
+            "#aeneid-timeline?event=aen-dido-tyre",
+            "Tyrian flight recounted to Aeneas in I before he sees the work at Carthage."
+          ],
+          [
+            "migrations",
+            "#aeneid-timeline?event=aen-delos-crete",
+            "Book III recollection · years 2–3 on the sheet."
+          ],
+          [
+            "migrations",
+            "#aeneid-timeline?event=aen-buthrotum",
+            "Book III recollection · year 5 in Epirus on the sheet."
+          ]
+        ]
+      },
+      "studies": {
+        "live": [
+          "jade",
+          "letters",
+          "loops",
+          "names",
+          "psalms",
+          "voices",
+          "water",
+          "whale"
+        ],
+        "proposed": [
+          "catalogues",
+          "clocks",
+          "frames",
+          "doubles",
+          "impossible",
+          "scripture",
+          "deceptive-maps",
+          "winds",
+          "intercepted-mail",
+          "sieges",
+          "ghost-ships",
+          "ordeals",
+          "underground",
+          "translators",
+          "digression",
+          "pilgrimage",
+          "counting-the-dead",
+          "floorplan"
+        ]
+      },
+      "tourSteps": {
+        "t01": 8,
+        "t02": 6,
+        "enclosure": 10,
+        "days": 10,
+        "loops": 10,
+        "honour": 10,
+        "news": 10,
+        "archives": 9,
+        "futures": 10,
+        "vertical": 9,
+        "campaigns": 10,
+        "shadow": 10,
+        "deep-time": 10,
+        "sea": 10
+      },
+      "bibleSuites": [
+        "pentateuch-exodus",
+        "conquest-judges",
+        "exile-maccabees",
+        "bible-genealogies",
+        "psalms-apocalypse",
+        "bible-new-travels"
+      ],
+      "landedTravelRoutes": [
+        "philip-seven",
+        "peter-coast",
+        "david-pursuit",
+        "noemi-household",
+        "mantle-crossings",
+        "jonas-descent",
+        "nehemias-inspection",
+        "judas-galaad"
+      ],
+      "bible": {
+        "textLines": 35811,
+        "lists": {
+          "pentateuch-exodus": {
+            "stations": 42,
+            "stationDetails": 5,
+            "parallels": 4,
+            "comparisons": 6,
+            "timeAnchors": 8,
+            "familyJoins": 9
+          },
+          "conquest-judges": {
+            "shares": 13,
+            "boundaryTracks": 30,
+            "relations": 12,
+            "leviteLots": 4,
+            "refugeStages": 5,
+            "cycles": 19,
+            "synchronisms": 9
+          },
+          "exile-maccabees": {
+            "media": 13,
+            "judith": 19,
+            "campaigns": 43,
+            "comparisons": 7
+          },
+          "bible-genealogies": {
+            "nameForms": 5,
+            "bridges": 30,
+            "nodes": 399,
+            "edges": 418
+          },
+          "psalms-apocalypse": {
+            "openings": 150,
+            "instrumentMentions": 20,
+            "otherOpenings": 43,
+            "occasions": 22,
+            "rivalReadings": 3,
+            "acrostics": 8,
+            "stanzas": 22,
+            "gradualFocus": 15,
+            "cycles": 21,
+            "interruptions": 6
+          },
+          "bible-new-travels": {
+            "routes": 8,
+            "comparison": 8
+          }
+        },
+        "tracks": 173,
+        "stops": 1709,
+        "addedStops": 124
+      },
+      "supplements": {
+        "terra-ignota": {
+          "pairs": 5,
+          "guide": "research/terra-ignota/series-guide.json",
+          "evidenceExcludingGuide": {
+            "secondary": 51,
+            "primary": 92,
+            "disputed": 2,
+            "inferred": 3
+          }
+        },
+        "hierarchy": {
+          "pairs": 3,
+          "guide": "research/hierarchy/series-guide.json",
+          "evidenceExcludingGuide": {
+            "primary": 19,
+            "secondary": 43,
+            "inferred": 2,
+            "disputed": 2
+          }
+        },
+        "broken-empire": {
+          "pairs": 4,
+          "guide": "research/broken-empire/series-guide.json",
+          "evidenceExcludingGuide": {
+            "primary": 32,
+            "disputed": 3,
+            "secondary": 11,
+            "inferred": 3
+          }
+        },
+        "library-trilogy": {
+          "pairs": 4,
+          "guide": "research/library-trilogy/series-guide.json",
+          "evidenceExcludingGuide": {
+            "secondary": 19,
+            "primary": 20,
+            "inferred": 3,
+            "disputed": 3
+          }
+        },
+        "sprawl": {
+          "pairs": 4,
+          "guide": "research/sprawl/series-guide.json",
+          "evidenceExcludingGuide": {
+            "secondary": 25,
+            "primary": 25,
+            "disputed": 3,
+            "inferred": 3
+          }
+        },
+        "narnia": {
+          "pairs": 8,
+          "guide": "research/narnia/series-guide.json",
+          "evidenceExcludingGuide": {
+            "secondary": 15,
+            "primary": 72,
+            "inferred": 8,
+            "disputed": 4
+          }
+        },
+        "space-trilogy": {
+          "pairs": 4,
+          "guide": "research/space-trilogy/series-guide.json",
+          "evidenceExcludingGuide": {
+            "primary": 47,
+            "disputed": 3,
+            "secondary": 3,
+            "inferred": 3
+          }
+        },
+        "pilgrims-progress": {
+          "pairs": 3,
+          "guide": "research/pilgrims-progress/series-guide.json",
+          "evidenceExcludingGuide": {
+            "primary": 78
+          }
+        },
+        "dandelion-dynasty": {
+          "pairs": 5,
+          "guide": "research/dandelion-dynasty/series-guide.json",
+          "evidenceExcludingGuide": {
+            "primary": 51,
+            "secondary": 21,
+            "inferred": 1
+          }
+        },
+        "tchaikovsky": {
+          "pairs": 13,
+          "guide": "research/tchaikovsky/series-guide.json",
+          "evidenceExcludingGuide": {
+            "secondary": 80,
+            "primary": 113,
+            "disputed": 8,
+            "inferred": 1
+          },
+          "titleRecords": 69
+        },
+        "stephenson": {
+          "pairs": 12,
+          "guide": "research/stephenson/reading-paths.json",
+          "evidenceExcludingGuide": {
+            "secondary": 71,
+            "primary": 97,
+            "inferred": 11,
+            "disputed": 9
+          },
+          "titleRecords": 38
+        }
+      },
+      "collections": {
+        "series": [
+          "terra-ignota",
+          "hierarchy",
+          "broken-empire",
+          "library-trilogy",
+          "sprawl",
+          "narnia",
+          "space-trilogy",
+          "pilgrims-progress",
+          "dandelion-dynasty"
+        ],
+        "taxonomy": [
+          "aegypt",
+          "aeneid",
+          "anabasis",
+          "anathem",
+          "anna-karenina",
+          "argonautica",
+          "asoiaf",
+          "babel",
+          "banished",
+          "bas-lag",
+          "beowulf",
+          "betrothed",
+          "between-two-fires",
+          "bible",
+          "black-company",
+          "blood-meridian",
+          "border-trilogy",
+          "borges",
+          "broken-earth",
+          "brothers-karamazov",
+          "burnt-njal",
+          "canterbury-tales",
+          "coldfire",
+          "covenant",
+          "crime-and-punishment",
+          "culture",
+          "dark",
+          "dead-souls",
+          "decameron",
+          "divine-comedy",
+          "don-quixote",
+          "dracula",
+          "dune",
+          "dying-earth",
+          "earthsea",
+          "eddas",
+          "eighty-days",
+          "elderlings",
+          "elric",
+          "empire-of-salt",
+          "empty-throne",
+          "expanse",
+          "firefall",
+          "first-law",
+          "foundation",
+          "frankenstein",
+          "gatsby-shandy",
+          "genji",
+          "germinal",
+          "gilgamesh",
+          "golden-ass",
+          "gormenghast",
+          "gravitys-rainbow",
+          "great-expectations",
+          "green-bone",
+          "grettir",
+          "gulliver",
+          "hamlet",
+          "heart-of-darkness",
+          "heike",
+          "hindoo-tales",
+          "house-of-leaves",
+          "hundred-years",
+          "hyperion",
+          "iliad",
+          "inherent-vice",
+          "invisible-cities",
+          "jane-eyre",
+          "journey-to-the-west",
+          "kafka",
+          "king-lear",
+          "last-man",
+          "les-miserables",
+          "little-big",
+          "locked-tomb",
+          "lost",
+          "low-town",
+          "lusiads",
+          "macbeth",
+          "madame-bovary",
+          "mahabharata",
+          "malazan",
+          "mason-dixon",
+          "master-and-margarita",
+          "metamorphoses",
+          "middle-earth",
+          "middlemarch",
+          "moby-dick",
+          "moll-flanders",
+          "monte-cristo",
+          "moonstone",
+          "mrs-dalloway",
+          "name-of-the-rose",
+          "nibelungenlied",
+          "obra-dinn",
+          "odyssey",
+          "oresteia",
+          "orlando-furioso",
+          "outer-dark",
+          "outer-wilds",
+          "paradise-lost",
+          "pedro-paramo",
+          "piranesi",
+          "pirate-freedom",
+          "popol-vuh",
+          "pride-prejudice",
+          "ramayana",
+          "rashomon",
+          "red-and-black",
+          "red-chamber",
+          "red-rising",
+          "rifters",
+          "rizal",
+          "robinson-crusoe",
+          "second-apocalypse",
+          "shahnameh",
+          "sherlock-holmes",
+          "simplicissimus",
+          "solar-cycle",
+          "sorcerers-house",
+          "stormlight",
+          "sun-eater",
+          "suttree",
+          "tain",
+          "tale-two-cities",
+          "tempest",
+          "the-wire",
+          "theban-plays",
+          "things-fall-apart",
+          "thousand-nights",
+          "three-body",
+          "three-kingdoms",
+          "tom-jones",
+          "treasure-island",
+          "twin-peaks",
+          "ulysses",
+          "vineland",
+          "war-and-peace",
+          "war-worlds",
+          "wheel-of-time",
+          "wizard-knight",
+          "woman-in-white",
+          "wuthering-heights",
+          "zafon"
+        ],
+        "additional": [
+          "herodotus",
+          "thucydides",
+          "gallic-war",
+          "tacitus",
+          "parallel-lives",
+          "marco-polo",
+          "mandeville",
+          "ibn-battuta",
+          "malory",
+          "faerie-queene",
+          "othello",
+          "merchant-of-venice",
+          "dolls-house",
+          "euripides",
+          "liaisons",
+          "udolpho",
+          "carmilla-screw",
+          "poe",
+          "roland",
+          "mabinogion",
+          "laxdaela",
+          "pan-tadeusz",
+          "spoon-river",
+          "winesburg",
+          "home-world",
+          "owl-creek",
+          "chickamauga",
+          "signal-man",
+          "open-window",
+          "story-of-an-hour",
+          "papyrus-of-ani",
+          "kalevala",
+          "kojiki",
+          "kebra-nagast",
+          "panchatantra",
+          "conference-of-the-birds",
+          "water-margin",
+          "pillow-book",
+          "jataka-tales",
+          "martin-fierro",
+          "os-sertoes",
+          "sundiata"
+        ],
+        "kay": [
+          "a-brightness-long-ago",
+          "a-song-for-arbonne",
+          "all-the-seas-of-the-world",
+          "beyond-this-dark-house",
+          "children-of-earth-and-sky",
+          "fionavar",
+          "river-of-stars",
+          "sarantine-mosaic",
+          "the-last-light-of-the-sun",
+          "the-lions-of-al-rassan",
+          "tigana",
+          "under-heaven",
+          "written-on-the-dark",
+          "ysabel"
+        ],
+        "total": 209,
+        "liveCollections": 58
+      }
+    },
+    "rejections": 2735
+  },
+  "compilerReplay": "const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');\nconst { compile } = require('./engine/spec'), { sharedAssets } = require('./engine/assets');\nconst map = require('./atlas/cartography'), journeys = require('./atlas/journeys');\nconst pedigree = require('./atlas/render/genealogy'), clock = require('./atlas/render/timeline-layout');\nconst { registry } = require('./atlas/render/diagram'), { renderThumbSVG } = require('./tools/build');\nconst input = JSON.parse(fs.readFileSync(0, 'utf8'));\nconst catalog = path.resolve('data/collection.json');\nconst root = require(catalog);\nconst spec = JSON.stringify({...root, maps:root.maps.concat(input)});\nconst read = fs.readFileSync;\nlet worlds;\ntry {\n  fs.readFileSync = function(p,...args) {return p === catalog ? spec : read.call(fs,p,...args)};\n  worlds = compile().worlds;\n} finally {fs.readFileSync = read}\nconst all = new Set(worlds.map(w=>w.title));\nconst live = worlds.slice(0,root.maps.length);\nconst diagrams = live.filter(w=>w.geography.chart==='diagram');\nconst grammars = registry.list().map(id=>({id, sheets:diagrams.filter(w=>w.geography.archetype===id).map(w=>w.id)}));\nassert(grammars.every(x=>x.sheets.length));\nassert.equal(grammars.flatMap(x=>x.sheets).length,diagrams.length);\nassert.equal(all.size,new Set(live.map(w=>w.title)).size+input.length/4);\nconst assets = sharedAssets();\nfunction rects(boxes){\n  for (const [i,a] of boxes.entries()) {\n    assert(a.x>=0 && a.y>=0 && a.w>0 && a.h>0 && a.x+a.w<=1400 && a.y+a.h<=960,JSON.stringify(a));\n    for(const b of boxes.slice(i+1))\n      assert(a.x+a.w<=b.x || b.x+b.w<=a.x || a.y+a.h<=b.y || b.y+b.h<=a.y,JSON.stringify([a,b]));\n  }\n}\nconst previews = worlds.slice(live.length).map(w=>{\n  const data = {...w, assets, relief:null}, g = w.geography;\n  const thumb = renderThumbSVG(w);\n  const entry = {id:w.id, chart:g.chart, thumbBytes:Buffer.byteLength(thumb), styles:0};\n  assert(entry.thumbBytes<10000,w.id+' thumbnail '+entry.thumbBytes);\n  assert(thumb.includes('<svg') && !/NaN|undefined|Infinity/.test(thumb),w.id);\n  for (const style of Object.keys(w.styles)) {\n    const plate = map.plate(data,style);\n    const svg = journeys.sheet(data,plate,map.world,w.name,[],1400);\n    assert(svg.includes('<svg') && !/NaN|undefined|Infinity/.test(svg),w.id+' / '+style);\n    entry.styles++;\n    if(g.chart==='diagram'){\n      assert(registry.get(g.archetype) && plate.geom.hits.length,w.id);\n      entry.grammar=g.archetype;\n      entry.hits=plate.geom.hits.length;\n    }\n  }\n  if(g.chart==='genealogy'){\n    const nodes = pedigree.prepare(g).nodes.map(n=>n._rect);\n    const unions = g.unions.map(u=>({x:u.at[0]-12,y:u.at[1]-12,w:24,h:24}));\n    const bands = g.bands.map(b=>({x:b.left,y:b.top,w:b.right-b.left,h:b.bottom-b.top}));\n    rects(bands); rects(nodes.concat(unions));\n    for(const n of nodes) assert(bands.some(b=>n.x>=b.x && n.y>=b.y && n.x+n.w<=b.x+b.w && n.y+n.h<=b.y+b.h),w.id);\n    Object.assign(entry,{cards:nodes.length,unions:unions.length,bands:bands.length});\n  }\n  if(g.chart==='timeline'){\n    const {projections,presets} = g.dynamic;\n    assert(projections.length>1 && presets.length && g.tracks.length && g.events.length,w.id);\n    for(const view of [...projections.map(projection=>({projection})),...presets]){\n      const placed = clock.prepare(g,view).events;\n      assert(placed.length && placed.every(({at:[x,y]})=>x>=0 && x<=1400 && y>=0 && y<=960),w.id);\n    }\n    Object.assign(entry,{events:g.events.length,tracks:g.tracks.length,projections:projections.length,presets:presets.length});\n  }\n  return entry;\n});\nconsole.log(JSON.stringify({liveSheets:live.length,liveCollections:new Set(live.map(w=>w.title)).size,grammars,previews}));\n",
+  "selfCheck": "import ast, collections, copy, hashlib, json, re, subprocess, sys\nfrom concurrent.futures import ThreadPoolExecutor\nfrom pathlib import Path\nif not __debug__:\n    raise RuntimeError('Run Python with assertions enabled')\nbase = '44e8bd58c057771bb9ca1416b1f7bb99342aa932'\nroot = Path('research')\nindex = 'research/INDEX.json'\nsummary = 'research/SUMMARY.md'\nscore = 'research/verification-v5/final-scorecard.json'\ndef strict(raw):\n    def unique(pairs):\n        d = dict(pairs)\n        if len(d) != len(pairs): raise ValueError('repeated property')\n        return d\n    def bad(s): raise ValueError(s)\n    return json.loads(raw, object_pairs_hook=unique, parse_constant=bad)\ndef load(p): return strict(Path(p).read_text(encoding='utf-8'))\ndef git(*args): return subprocess.check_output(['git',*args], text=True)\ndef check(x, docs, disk):\n    rows = x['dossiers']\n    paths = [r['path'] for r in rows]\n    briefs = [r['brief'] for r in rows]\n    assert len(set(paths)) == len(set(briefs)) == len(rows)\n    assert set(paths) == set(docs)\n    assert set(paths+briefs+[index,summary]) == disk\n    pairs = [(p,b['wave']) for b in x['batches'] for p in b['paths']]\n    assert pairs == [(r['path'],r['wave']) for r in rows]\n    assert all(b['paths'] and b['title'] and b['findings'] for b in x['batches'])\n    waves = collections.Counter()\n    ids = set()\n    for r in rows:\n        p = r['path']\n        assert p.startswith('research/') and p.endswith('.json') and p[:-5]+'.md' == r['brief']\n        assert p[9:].rsplit('/',1)[0] == r['track']\n        d = docs[p]\n        k = d.get('id',p[9:-5])\n        assert isinstance(k,str) and k.strip() and k not in ids, (p,k)\n        ids.add(k)\n        assert all(d[f]==r[f] for f in ['title','summary','targets','confidence']),p\n        if r['wave'] >= 36:\n            assert r['baseline']==d['baseline']==base and d['selfCheck']\n        waves[r['wave']]+=1\n    assert sorted(waves)==list(range(1,41))\n    return dict(dossiers=len(rows),batches=len(x['batches']),json=len(paths)+1,markdown=len(briefs)+1,\n                explicitIds=sum('id' in d for d in docs.values()),derivedIds=sum('id' not in d for d in docs.values()),\n                pairsPerWave=[waves[i] for i in range(1,41)],orphans=0,duplicateIds=0,invalidJSON=0)\n\nfrom urllib.parse import unquote\ndef links(briefs):\n    count=0\n    for f in briefs:\n        path=Path(f)\n        for target in re.findall(r'\\]\\(([^)\\s]+)\\)',path.read_text(encoding='utf-8')):\n            relative=unquote(target.split('#')[0].split('?')[0])\n            if not relative or ':' in relative: continue\n            assert (path.parent/relative).exists(), (f,target)\n            count+=1\n    return count\ntracer = \"import ast, collections, hashlib, json, sys\\nassert __debug__\\ns = json.load(open(sys.argv[1]))['selfCheck']\\nname = sys.argv[1] + ':selfCheck'\\nhandlers = {n.body[0].lineno for n in ast.walk(ast.parse(s)) if isinstance(n, ast.ExceptHandler)}\\ncounts = collections.Counter()\\ndef trace(frame, event, arg):\\n    if frame.f_code.co_filename != name:\\n        return None\\n    if event == 'line' and frame.f_lineno in handlers:\\n        counts[frame.f_lineno] += 1\\n    return trace\\nsys.settrace(trace)\\nexec(compile(s, name, 'exec'), {'__name__':'__main__'})\\nsys.settrace(None)\\nprint(json.dumps(dict(sorted(counts.items()))))\\n\"\ndef run(p):\n    result = subprocess.run([sys.executable, '-B', '-c', tracer, p], text=True, stdout=subprocess.PIPE, check=True)\n    lines = result.stdout.splitlines()\n    hits = strict(lines[-1])\n    match = re.fullmatch(r'PASS (\\d+)', lines[-2])\n    assert match and int(match[1]) > 0, (p, lines[-2:])\n    return dict(path=p, programSha256=hashlib.sha256(load(p)['selfCheck'].encode()).hexdigest(),\n                rejections=int(match[1]), handlers=hits)\n\ndef coverage(rows, docs, renderer):\n    def group(*tracks):\n        return {r['path']:docs[r['path']] for r in rows if r['track'] in tracks}\n    def keys(items, expected):\n        ids = list(items)\n        assert len(ids)==len(set(ids))==expected, ids\n        return ids\n    packs = group('blueprints')\n    starters = keys([d['starter'] for d in packs.values()],10)\n    specs = []\n    taxonomy = docs['research/unification-v3/corpus-taxonomy.json']['collections']\n    old = keys([c['id'] for c in taxonomy],144)\n    for p,b in packs.items():\n        stem = Path(p).stem\n        assert stem in old and b['starter'] in docs and Path(b['starter']).stem==stem\n        assert len(b['sheets'])==4 and len({s['title'] for s in b['sheets']})==1\n        assert {s['geography'].get('chart','land') for s in b['sheets']} in (\n           {'land','timeline','genealogy','diagram'}, {'elevation','timeline','genealogy','diagram'})\n        specs.extend(b['sheets'])\n    replay = strict(subprocess.check_output(['node','-e',renderer],input=json.dumps(specs),text=True))\n    assert (replay['liveSheets'],replay['liveCollections'],len(replay['previews'])) == (228,58,40)\n    assert all(p['styles']>0 and 0<p['thumbBytes']<10000 for p in replay['previews'])\n    proposals = sorted(group('diagrams-v3','diagrams-v4').values(),key=lambda d:d['number'])\n    assert [p['number'] for p in proposals]==list(range(15,27))\n    grammarNames = [p['grammar'] if 'grammar' in p else p['schema']['properties']['grammar']['const'] for p in proposals]\n    keys([g['id'] for g in replay['grammars']]+grammarNames,26)\n    for p in proposals: keys((s['id'] for s in p['datasets']),3)\n    live = load('data/comparisons.json')['atlases']\n    more = list(group('unification-v4').values())\n    assert [d['number'] for d in more]==list(range(26,41))\n    additions = [d['atlas'] for d in more]\n    keys([a['id'] for a in live+additions],40)\n    def cards(atlases): return {a['id']:len(a['entries']) for a in atlases}\n    assert [sum(cards(v).values()) for v in [live,additions]] == [226,176]\n    dra = {tuple(line.split(' ',2)[:2]) for line in Path('data/bible/dra.txt').read_text().splitlines()}\n    assert len(dra)==35811\n    localScopes = []\n    for atlas in additions:\n        for card in atlas['entries']:\n            h = card['deepLinkHash']\n            assert card['evidence'] in ['primary','secondary','inferred','disputed']\n            if card['chart']=='bible':\n                code,cv = (card['bibleRef'][k] for k in ['code','cv'])\n                assert (code,cv) in dra and h==f'#bible/{code}/{cv}'\n            else:\n                w = card['worldId']\n                g = load(f'data/{w}/geography.json')\n                assert g['chart']==card['chart']=='timeline'\n                scope = card['localCalendarOrScope']\n                assert scope.strip()\n                if not scope.startswith(g['calendar']+' · '):\n                    localScopes.append([atlas['id'],h,scope])\n                assert sum(h=='#'+w+'?event='+e['id'] for e in g['events'])==1\n    pages = sorted(p.parent.name for p in Path('studies').glob('*/index.html') if p.stat().st_size)\n    studies = [d['id'] for d in group('studies-v2','studies-v3').values()]\n    keys(pages+studies,26)\n    packed = re.search(r'const ids = (\\[.*?\\]);',Path('tools/studies.js').read_text())\n    assert len(pages)==8 and pages==sorted(strict(packed[1]))\n    walks = docs['research/ux-v2/tours-and-bookmarks.json']['tours'] + list(group('tours-v2').values())\n    keys((t['id'] for t in walks),14)\n    stops = {t['id']:len(t['steps']) for t in walks}\n    assert sum(stops.values())==132\n    compiled = load('data/tours.json')['tours']\n    assert len(compiled)==14 and {t['id']:len(t['stops']) for t in compiled}==stops\n    assert all(t['stops'] and all(s['deepLinkHash'].startswith('#') for s in t['stops']) for t in compiled)\n    suites = keys((d['id'] for d in group('bible-v2').values()),6)\n    routes = keys((r['id'] for r in docs['research/audit-v3/bible-travels-and-citations-audit.json']['routes']),8)\n    tracks=[r for p in Path('data/bible/travels').glob('*.json') for r in load(p)]\n    travelIds=keys((t['id'] for t in tracks),173)\n    assert set(routes)<=set(travelIds)\n    liveStops=sum(len(t['stops']) for t in tracks)\n    newStops=sum(len(t['stops']) for t in tracks if t['id'] in routes)\n    assert (liveStops,newStops)==(1709,124)\n    bible={d['id']:{k:len(v) for k,v in d.items() if isinstance(v,list) and k!='targets'} for d in group('bible-v2').values()}\n    assert set(routes)=={r['id'] for r in docs['research/bible-v2/bible-new-travels.json']['routes']}\n    assert set(load('data/collection.json')['maps']) == {s['source'][5:] for c in taxonomy for s in c['sheets']}\n    extra = group('expansion-v5','expansion-v6','expansion-v7')\n    assert docs['research/expansion-v6/plague-census.json']['targets'][0]=='last-man' and 'last-man' in old\n    new = [Path(p).stem for p in extra if Path(p).stem!='plague-census']\n    keys(old+new,186)\n    kay = group('kay')\n    guide = kay['research/kay/reading-paths.json']\n    shelf = sorted({b['collection'] for b in guide['books']})\n    keys(old+new+shelf,200)\n    def observations(works):\n        return dict(collections.Counter(a['evidence'] for d in works for a in d['anchors']))\n    series=[\"terra-ignota\",\"hierarchy\",\"broken-empire\",\"library-trilogy\",\"sprawl\",\"narnia\",\"space-trilogy\",\"pilgrims-progress\",\"dandelion-dynasty\"]\n    keys(old+new+shelf+series,209)\n    extraGroups={}\n    for track in series+['tchaikovsky','stephenson']:\n        children=group(track)\n        guideFile='research/'+track+'/'+('reading-paths' if track=='stephenson' else 'series-guide')+'.json'\n        assert guideFile in children\n        evidence=observations(d for p,d in children.items() if p!=guideFile)\n        assert set(evidence)<={'primary','secondary','inferred','disputed'} and sum(evidence.values())\n        details=dict(pairs=len(children),guide=guideFile,evidenceExcludingGuide=evidence)\n        if track in ['tchaikovsky','stephenson']:\n            titles=sum(len(d['books']) for p,d in children.items() if p!=guideFile)\n            assert children[guideFile]['titles']==titles and children[guideFile]['observations']==sum(evidence.values())\n            details['titleRecords']=titles\n        extraGroups[track]=details\n    carto = group('cartography-v2')\n    frames = [f for d in carto.values() for f in d['frames']]\n    pins = [c for f in frames for c in f['controls']]\n    return dict(kay=dict(pairs=len(kay),works=len(guide['books']),evidence=observations(d for d in kay.values() if d!=guide)),\n                traditions=observations(group('expansion-v7').values()),\n                frames=dict(count=len(frames),placements=len(pins),records=len(set(c['id'] for c in pins)),\n                            maxResidual=max(f['maxResidual'] for f in frames),largestThumbnail=max(f['thumb']['bytes'] for f in frames)),\n                compiler=replay, proposedGrammars=grammarNames, comparisons=dict(live=cards(live),proposed=cards(additions),customTimelineScopes=localScopes),\n                studies=dict(live=pages,proposed=studies),tourSteps=stops,bibleSuites=suites,landedTravelRoutes=routes,bible=dict(textLines=len(dra),lists=bible,tracks=len(tracks),stops=liveStops,addedStops=newStops),\n                supplements=extraGroups, collections=dict(series=series,taxonomy=old,additional=new,kay=shelf,total=len(old+new+shelf+series),liveCollections=sum(bool(c['sheets']) for c in taxonomy)))\n\nidx = load(index)\ndocs = {r['path']:load(r['path']) for r in idx['dossiers']}\nfiles = {p.as_posix() for p in root.rglob('*') if p.is_file()}\nassert all(not Path(p).is_symlink() and Path(p).read_text(encoding='utf-8').strip() for p in files)\ncounts = check(idx, docs, files)\ncounts['localLinks']=links(f for f in files if f.endswith('.md'))\ndef prior(rev, n):\n    previous = strict(git('show',rev+':'+index))\n    assert previous['version']==idx['version'] and previous['baseline']==idx['baseline']\n    assert previous['dossiers']==idx['dossiers'][:n] and len(previous['dossiers'])==n\n    assert previous['batches']==idx['batches'][:len(previous['batches'])]\n    source = {}\n    for line in git('ls-tree','-r',rev,'--','research/').splitlines():\n        meta,p = line.split('\\t')\n        if p not in [index,summary]: source[p]=meta.split()[2]\n    assert len(source)==n*2\n    actual = subprocess.check_output(['git','hash-object','--no-filters','--stdin-paths'],\n                                     input='\\n'.join(source)+'\\n',text=True).splitlines()\n    assert list(source.values())==actual, 'changed dossier or brief'\ndef verifyRuns(records):\n    assert len(records)==114 and [r['path'] for r in records]==paths\n    for r in records:\n        assert r['programSha256']==hashlib.sha256(docs[r['path']]['selfCheck'].encode()).hexdigest()\n        assert sum(r['handlers'].values())==r['rejections']>0, r\npaths = [r['path'] for r in idx['dossiers'] if 36<=r['wave']<=39]\ndef observe(renderer):\n    with ThreadPoolExecutor(3) as pool:\n        runs = list(pool.map(run,paths))\n    verifyRuns(runs)\n    return dict(inventory=counts,coverage=coverage(idx['dossiers'],docs,renderer),runs=runs,\n                rejections=sum(r['rejections'] for r in runs))\n\ndoc = docs[score]\nprior(base,364)\nprior(doc['through39'],478)\nassert len(docs)==479 and list(docs)[-1]==score\neng = doc['engineering']\nassert eng=='ed492428a7c4a52be100d9e397063343caf0d34c'\nassert len(git('diff','--name-only','24e3dd9',eng,'--','.',':!research').splitlines())==167\nassert len(git('rev-list','24e3dd9..'+eng,'--','.',':!research').splitlines())==16\nassert all(docs[r['path']]['auditedThrough']==eng for r in idx['dossiers'] if r['wave']==36)\nassert not git('diff','--name-only',eng,doc['through39'],'--','.',':!research')\nassert not git('diff','--name-only',eng,'--','.',':!research')\nassert len(idx['batches'])==106 and counts['pairsPerWave'][-5:]==[2,4,12,96,1]\nassert all('('+r['brief'][9:]+')' in Path(summary).read_text() for r in idx['dossiers'][364:])\nverifyRuns(doc['observed']['runs'])\n# Verify program identities before running any child. Review these programs before trusting the checkout.\ndef verifyRenderer(script):\n    assert hashlib.sha256(script.encode()).hexdigest()=='f75b1345fea04265e3aca9c8253d31f7551804d4800409ec428046ad14ba0506'\nverifyRenderer(doc['compilerReplay'])\nactual = observe(doc['compilerReplay'])\ndef compare(observed):\n    assert actual==observed\ncompare(doc['observed'])\nrejected=0\ndef reject(fn,*args):\n    global rejected\n    try: fn(*args)\n    except (AssertionError,ValueError): rejected+=1\n    else: raise AssertionError('mutation escaped')\nfor bad in ['{', '{\"k\":1,\"k\":2}', '[NaN]', '[Infinity]']:\n    reject(strict,bad)\nfor wrong in [files-{'research/SUMMARY.md'},files-{score},files|{'research/orphan.md'},files|{'research/extra.json'}]:\n    reject(check,idx,docs,wrong)\nfor field,value in [('path',idx['dossiers'][0]['path']),('brief','research/wrong.md'),('wave',39),\n                    ('track','audit-v3'),('summary','stale')]:\n    bad=copy.deepcopy(idx)\n    bad['dossiers'][-1][field]=value\n    reject(check,bad,docs,files)\nfor badid in [docs[paths[0]]['id'],next(p[9:-5] for p,d in docs.items() if 'id' not in d)]:\n    reject(check,idx,{**docs,score:{**doc,'id':badid}},files)\nbad=copy.deepcopy(idx)\nbad['batches'][-2]['paths'].reverse()\nreject(check,bad,docs,files)\nfor field,value in [('programSha256','wrong'),('handlers',{}),('rejections',0)]:\n    bad=copy.deepcopy(actual['runs'])\n    bad[0][field]=value\n    reject(verifyRuns,bad)\nfor field in ['proposedGrammars','tourSteps','compiler','collections','bibleSuites','comparisons','studies']:\n    bad=copy.deepcopy(actual)\n    bad['coverage'].pop(field)\n    reject(compare,bad)\nreject(verifyRenderer,doc['compilerReplay']+' ')\nbad=copy.deepcopy(actual)\nbad['inventory']['localLinks']-=1\nreject(compare,bad)\nassert rejected==28\nprint('Validated',counts['dossiers'],'pairs and',len(paths),'child programs with',actual['rejections'],'rejections')\nprint('PASS',rejected)\n",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932"
+}

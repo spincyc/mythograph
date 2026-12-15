@@ -9538,6 +9538,24 @@
       ],
       "confidence": "High for cited publisher excerpts, author lists and edition records. Other scenes are secondary leads. All plates are interpretations pending collation against the complete books.",
       "summary": "Four novels redraw the relation between Dara and Ukyu-Gondé. The first crossing to watch is a movement of people. The second is a movement of names, claims and memories about those people."
+    },
+    {
+      "path": "research/verification-v5/final-scorecard.json",
+      "brief": "research/verification-v5/final-scorecard.md",
+      "track": "verification-v5",
+      "wave": 40,
+      "status": "review-ready",
+      "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+      "title": "Mythograph | Final research scorecard, Waves 1–40",
+      "targets": [
+        "research/INDEX.json",
+        "research/SUMMARY.md",
+        "engine/geography.js",
+        "data/comparisons.json",
+        "data/tours.json"
+      ],
+      "confidence": "Exact for inventory, offline mutation checks and compiler output at the recorded revisions. Proposed assets are listed separately. Source access, interpretation and historical uncertainty remain local to each dossier.",
+      "summary": "Reconcile 479 pairs and 106 batches across all 40 waves. Replay 114 child checks and 40 proposed sheets, and distinguish live work from the research register."
     }
   ],
   "batches": [
@@ -11106,6 +11124,15 @@
         "research/dandelion-dynasty/veiled-throne.json",
         "research/dandelion-dynasty/speaking-bones.json",
         "research/dandelion-dynasty/series-guide.json"
+      ]
+    },
+    {
+      "wave": 40,
+      "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+      "title": "Freeze the library and reconcile live and proposed coverage",
+      "findings": "The freeze accounts for 479 pairs across 40 waves. All 114 programs from Waves 36–39 pass with 2735 rejected mutations, plus 28 scorecard mutations. The replay checks 40 additional sheets in memory and reports proposed and live counts separately.",
+      "paths": [
+        "research/verification-v5/final-scorecard.json"
       ]
     }
   ]
