@@ -851,6 +851,93 @@
       ],
       "confidence": "high for the edition-specific cue positions and computed token offsets, interpretive for motifs",
       "summary": "A stage direction, a character’s recollection and a word repeated on the page are different observations. The score holds performance cues apart from reports. The concordance lets a reader test how a token rule changes a motif count."
+    },
+    {
+      "path": "research/expansion/ranking.json",
+      "brief": "research/expansion/ranking.md",
+      "track": "expansion",
+      "wave": 5,
+      "status": "review-ready",
+      "title": "What the next twelve works would let readers test",
+      "targets": [
+        "aeneid",
+        "monte-cristo",
+        "dracula",
+        "frankenstein",
+        "iliad",
+        "great-expectations",
+        "tale-two-cities",
+        "hamlet",
+        "treasure-island",
+        "war-worlds",
+        "pride-prejudice",
+        "tempest",
+        "paradise-lost",
+        "time-machine",
+        "jacobs-room",
+        "scarlet",
+        "beowulf",
+        "hound",
+        "mahabharata",
+        "christmas-carol",
+        "looking-glass",
+        "screw",
+        "douglass",
+        "dubliners",
+        "portrait",
+        "idylls",
+        "jekyll-hyde",
+        "dorian-gray",
+        "wonderland",
+        "oz",
+        "invisible-man",
+        "moreau",
+        "rashomon",
+        "outer-wilds",
+        "obra-dinn",
+        "eighty-days"
+      ],
+      "confidence": "Editorial scores. Sources locate scenes to test. Scores predict neither popularity nor production effort.",
+      "summary": "36 candidates ranked on five dimensions. The top twelve combine independently navigable primary texts with multiple ways to test place, narrative order, family and evidence."
+    },
+    {
+      "path": "research/expansion/aeneid.json",
+      "brief": "research/expansion/aeneid.md",
+      "track": "expansion",
+      "wave": 5,
+      "status": "review-ready",
+      "title": "The Aeneid · A voyage told from the middle",
+      "targets": [
+        "aeneid"
+      ],
+      "confidence": "high for cited scenes, interpretive for layout and synchronization",
+      "summary": "Route the voyage once despite two narrations of arrival. Keep Buthrotus’s replica Troy, Anchises’s prospective genealogy and the shield’s Roman history on separate layers."
+    },
+    {
+      "path": "research/expansion/iliad.json",
+      "brief": "research/expansion/iliad.md",
+      "track": "expansion",
+      "wave": 5,
+      "status": "review-ready",
+      "title": "The Iliad · Two ransom journeys and a wall out of time",
+      "targets": [
+        "iliad"
+      ],
+      "confidence": "high for cited scenes, interpretive for layout and synchronization",
+      "summary": "Pair the two fathers at the ships, isolate the future erasure of the Achaean wall, and let the speeches of Glaucus and Aeneas open two branching pedigrees."
+    },
+    {
+      "path": "research/expansion/hamlet.json",
+      "brief": "research/expansion/hamlet.md",
+      "track": "expansion",
+      "wave": 5,
+      "status": "review-ready",
+      "title": "Hamlet · Who can know what happened?",
+      "targets": [
+        "hamlet"
+      ],
+      "confidence": "high for cited scenes, interpretive for layout and synchronization",
+      "summary": "The Ghost, the players, the king and the audience supply four different kinds of evidence for a death in an orchard. The England voyage provides a second test of delayed testimony."
     }
   ],
   "batches": [
@@ -976,6 +1063,17 @@
         "research/diagrams/grammar-itinerary-ledger.json",
         "research/diagrams/grammar-testimony-forks.json",
         "research/diagrams/grammar-score-concordance.json"
+      ]
+    },
+    {
+      "wave": 5,
+      "title": "Rank 36 candidates and trace Troy from epic to performance",
+      "findings": "The scores weight primary access twice and expose the effect of that decision. Open Troy in three works. The two epic sieges, a remembered death and a speech delivered on request belong to different works and audiences.",
+      "paths": [
+        "research/expansion/ranking.json",
+        "research/expansion/aeneid.json",
+        "research/expansion/iliad.json",
+        "research/expansion/hamlet.json"
       ]
     }
   ]

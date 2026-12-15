@@ -1,0 +1,827 @@
+{
+  "title": "What the next twelve works would let readers test",
+  "targets": [
+    "aeneid",
+    "monte-cristo",
+    "dracula",
+    "frankenstein",
+    "iliad",
+    "great-expectations",
+    "tale-two-cities",
+    "hamlet",
+    "treasure-island",
+    "war-worlds",
+    "pride-prejudice",
+    "tempest",
+    "paradise-lost",
+    "time-machine",
+    "jacobs-room",
+    "scarlet",
+    "beowulf",
+    "hound",
+    "mahabharata",
+    "christmas-carol",
+    "looking-glass",
+    "screw",
+    "douglass",
+    "dubliners",
+    "portrait",
+    "idylls",
+    "jekyll-hyde",
+    "dorian-gray",
+    "wonderland",
+    "oz",
+    "invisible-man",
+    "moreau",
+    "rashomon",
+    "outer-wilds",
+    "obra-dinn",
+    "eighty-days"
+  ],
+  "confidence": "Editorial scores. Sources locate scenes to test. Scores predict neither popularity nor production effort.",
+  "summary": "36 candidates ranked on five dimensions. The top twelve combine independently navigable primary texts with multiple ways to test place, narrative order, family and evidence.",
+  "baseline": "data/collection.json at a27137e",
+  "weights": {
+    "space": 1,
+    "time": 1,
+    "kin": 1,
+    "diagrams": 1,
+    "availability": 2
+  },
+  "rubric": "1 incidental, 2 local, 3 repeated, 4 organizing, 5 indispensable. Availability 1 absent, 2 requires reconstruction, paid playback or collation across volumes, 3 synopsis and selected extracts, 4 accessible with sequence or edition caveats, 5 continuous public edition in discrete reading units. Rate the cited access path, not every available edition.",
+  "ties": [
+    "higher availability",
+    "higher time",
+    "id ascending"
+  ],
+  "candidates": [
+    {
+      "id": "aeneid",
+      "title": "Aeneid",
+      "category": "epic",
+      "score": 30,
+      "axes": {
+        "space": 5,
+        "time": 5,
+        "kin": 5,
+        "diagrams": 5,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Reorder the narrated flight and keep future Romans inside prophecy.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/228",
+        "locator": "Books II, III and VI",
+        "type": "primary"
+      },
+      "rank": 1,
+      "starter": "research/expansion/aeneid.json"
+    },
+    {
+      "id": "monte-cristo",
+      "title": "The Count of Monte Cristo",
+      "category": "historical",
+      "score": 30,
+      "axes": {
+        "space": 5,
+        "time": 5,
+        "kin": 5,
+        "diagrams": 5,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Map a prison interval against the later redistribution of family fortunes.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/1184",
+        "locator": "Chs. 1, 14 and 117",
+        "type": "primary"
+      },
+      "rank": 2,
+      "starter": "research/expansion/monte-cristo.json"
+    },
+    {
+      "id": "dracula",
+      "title": "Dracula",
+      "category": "speculative",
+      "score": 29,
+      "axes": {
+        "space": 5,
+        "time": 5,
+        "kin": 4,
+        "diagrams": 5,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Compare dated testimony, shipping records and pursuit.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/345",
+        "locator": "Chs. 1 and 27",
+        "type": "primary"
+      },
+      "rank": 3,
+      "starter": "research/expansion/dracula.json"
+    },
+    {
+      "id": "frankenstein",
+      "title": "Frankenstein",
+      "category": "speculative",
+      "score": 29,
+      "axes": {
+        "space": 5,
+        "time": 5,
+        "kin": 4,
+        "diagrams": 5,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Nest creator and creature testimonies within an Arctic route.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/84",
+        "locator": "Letters I–IV and return to Walton",
+        "type": "primary"
+      },
+      "rank": 4,
+      "starter": "research/expansion/frankenstein.json"
+    },
+    {
+      "id": "iliad",
+      "title": "Iliad",
+      "category": "epic",
+      "score": 29,
+      "axes": {
+        "space": 4,
+        "time": 5,
+        "kin": 5,
+        "diagrams": 5,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Reconcile the Catalogue, genealogical claims and the exchange at the ships.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/2199",
+        "locator": "Books II, VI and XXIV",
+        "type": "primary"
+      },
+      "rank": 5,
+      "starter": "research/expansion/iliad.json"
+    },
+    {
+      "id": "great-expectations",
+      "title": "Great Expectations",
+      "category": "classic",
+      "score": 28,
+      "axes": {
+        "space": 4,
+        "time": 4,
+        "kin": 5,
+        "diagrams": 5,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Reopen the marsh encounter when the source of the fortune changes.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/1400",
+        "locator": "Chs. 1 and 39",
+        "type": "primary"
+      },
+      "rank": 6,
+      "starter": "research/expansion/great-expectations.json"
+    },
+    {
+      "id": "tale-two-cities",
+      "title": "A Tale of Two Cities",
+      "category": "historical",
+      "score": 28,
+      "axes": {
+        "space": 4,
+        "time": 4,
+        "kin": 5,
+        "diagrams": 5,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Compare the Dover road to the prison manuscript’s delayed account.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/98",
+        "locator": "I.2 and III.10",
+        "type": "primary"
+      },
+      "rank": 7,
+      "starter": "research/expansion/tale-two-cities.json"
+    },
+    {
+      "id": "hamlet",
+      "title": "Hamlet",
+      "category": "drama",
+      "score": 27,
+      "axes": {
+        "space": 3,
+        "time": 5,
+        "kin": 4,
+        "diagrams": 5,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Keep reported death, performance and diplomatic return distinct.",
+      "source": {
+        "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/",
+        "locator": "I.5, III.2 and V.2",
+        "type": "primary"
+      },
+      "rank": 8,
+      "starter": "research/expansion/hamlet.json"
+    },
+    {
+      "id": "treasure-island",
+      "title": "Treasure Island",
+      "category": "classic",
+      "score": 27,
+      "axes": {
+        "space": 5,
+        "time": 5,
+        "kin": 2,
+        "diagrams": 5,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Switch from Jim to Livesey and back while keeping the stockade fixed.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/120",
+        "locator": "Chs. 13–19 and 32",
+        "type": "primary"
+      },
+      "rank": 9,
+      "starter": "research/expansion/treasure-island.json"
+    },
+    {
+      "id": "war-worlds",
+      "title": "The War of the Worlds",
+      "category": "speculative",
+      "score": 27,
+      "axes": {
+        "space": 5,
+        "time": 5,
+        "kin": 2,
+        "diagrams": 5,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Split the brothers’ accounts across the exodus and the Thames.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/36",
+        "locator": "I.14–17 and II.1",
+        "type": "primary"
+      },
+      "rank": 10,
+      "starter": "research/expansion/war-worlds.json"
+    },
+    {
+      "id": "pride-prejudice",
+      "title": "Pride and Prejudice",
+      "category": "classic",
+      "score": 27,
+      "axes": {
+        "space": 4,
+        "time": 3,
+        "kin": 5,
+        "diagrams": 5,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Track estate access, marriage constraints and revision by letter.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/1342",
+        "locator": "Chs. 1, 35 and 43",
+        "type": "primary"
+      },
+      "rank": 11,
+      "starter": "research/expansion/pride-prejudice.json"
+    },
+    {
+      "id": "tempest",
+      "title": "The Tempest",
+      "category": "drama",
+      "score": 26,
+      "axes": {
+        "space": 3,
+        "time": 4,
+        "kin": 4,
+        "diagrams": 5,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Show Prospero’s backstory against the short island action.",
+      "source": {
+        "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/",
+        "locator": "I.2 and V.1",
+        "type": "primary"
+      },
+      "rank": 12,
+      "starter": "research/expansion/tempest.json"
+    },
+    {
+      "id": "paradise-lost",
+      "title": "Paradise Lost",
+      "category": "sacred epic",
+      "score": 25,
+      "axes": {
+        "space": 4,
+        "time": 5,
+        "kin": 1,
+        "diagrams": 5,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Place Raphael’s war narrative and Michael’s forward view on separate axes.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/26",
+        "locator": "Books I, V–VI, XI–XII",
+        "type": "primary"
+      },
+      "rank": 13
+    },
+    {
+      "id": "time-machine",
+      "title": "The Time Machine",
+      "category": "speculative",
+      "score": 24,
+      "axes": {
+        "space": 3,
+        "time": 5,
+        "kin": 1,
+        "diagrams": 5,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Distinguish machine readings, witness time and the final disappearance.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/35",
+        "locator": "Dinner frame and return",
+        "type": "primary"
+      },
+      "rank": 14
+    },
+    {
+      "id": "jacobs-room",
+      "title": "Jacob’s Room",
+      "category": "modernism",
+      "score": 24,
+      "axes": {
+        "space": 4,
+        "time": 4,
+        "kin": 2,
+        "diagrams": 4,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Use absences and objects as evidence of a missing focal character.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/5670",
+        "locator": "Opening beach and final room",
+        "type": "primary"
+      },
+      "rank": 15
+    },
+    {
+      "id": "scarlet",
+      "title": "A Study in Scarlet",
+      "category": "classic",
+      "score": 24,
+      "axes": {
+        "space": 4,
+        "time": 4,
+        "kin": 2,
+        "diagrams": 4,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Turn from investigation to the Utah retrospective.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/244",
+        "locator": "I.7 and II.1",
+        "type": "primary"
+      },
+      "rank": 16
+    },
+    {
+      "id": "beowulf",
+      "title": "Beowulf",
+      "category": "epic",
+      "score": 24,
+      "axes": {
+        "space": 3,
+        "time": 3,
+        "kin": 4,
+        "diagrams": 4,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Distinguish ancestral burial, narrated feuds and the last funeral.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/16328",
+        "locator": "Proem, funeral and dragon sequence",
+        "type": "primary"
+      },
+      "rank": 17
+    },
+    {
+      "id": "hound",
+      "title": "The Hound of the Baskervilles",
+      "category": "classic",
+      "score": 24,
+      "axes": {
+        "space": 3,
+        "time": 3,
+        "kin": 4,
+        "diagrams": 4,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Join the family legend to reports and diary evidence.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/2852",
+        "locator": "Chs. II, VIII–X and XV",
+        "type": "primary"
+      },
+      "rank": 18
+    },
+    {
+      "id": "mahabharata",
+      "title": "Mahabharata",
+      "category": "sacred epic",
+      "score": 24,
+      "axes": {
+        "space": 5,
+        "time": 5,
+        "kin": 5,
+        "diagrams": 5,
+        "availability": 2
+      },
+      "evidence": "inferred",
+      "test": "A strong pedigree and frame candidate. Verify across volumes and recensions before equating names.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/15474",
+        "locator": "Ādi Parva, opening recitation and dynastic origins",
+        "type": "primary"
+      },
+      "rank": 19
+    },
+    {
+      "id": "christmas-carol",
+      "title": "A Christmas Carol",
+      "category": "classic",
+      "score": 23,
+      "axes": {
+        "space": 2,
+        "time": 4,
+        "kin": 3,
+        "diagrams": 4,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Stage alternative futures against the observer’s Christmas morning.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/46",
+        "locator": "Staves II–V",
+        "type": "primary"
+      },
+      "rank": 20
+    },
+    {
+      "id": "looking-glass",
+      "title": "Through the Looking-Glass",
+      "category": "classic",
+      "score": 23,
+      "axes": {
+        "space": 4,
+        "time": 4,
+        "kin": 1,
+        "diagrams": 4,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Distinguish a chess move from traversing a landscape.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/12",
+        "locator": "Looking-Glass House and Queen Alice",
+        "type": "primary"
+      },
+      "rank": 21
+    },
+    {
+      "id": "screw",
+      "title": "The Turn of the Screw",
+      "category": "classic",
+      "score": 23,
+      "axes": {
+        "space": 2,
+        "time": 4,
+        "kin": 2,
+        "diagrams": 5,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Preserve manuscript mediation and competing interpretations of sight.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/209",
+        "locator": "Prologue and XXIV",
+        "type": "primary"
+      },
+      "rank": 22
+    },
+    {
+      "id": "douglass",
+      "title": "Narrative of the Life of Frederick Douglass",
+      "category": "historical",
+      "score": 23,
+      "axes": {
+        "space": 4,
+        "time": 3,
+        "kin": 2,
+        "diagrams": 4,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Protect the deliberately undisclosed escape route from speculative interpolation.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/23",
+        "locator": "Chs. I and XI",
+        "type": "primary"
+      },
+      "rank": 23
+    },
+    {
+      "id": "dubliners",
+      "title": "Dubliners",
+      "category": "modernism",
+      "score": 23,
+      "axes": {
+        "space": 4,
+        "time": 3,
+        "kin": 2,
+        "diagrams": 4,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Chart recurring city corridors across separate protagonists.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/2814",
+        "locator": "Araby and The Dead",
+        "type": "primary"
+      },
+      "rank": 24
+    },
+    {
+      "id": "portrait",
+      "title": "A Portrait of the Artist as a Young Man",
+      "category": "modernism",
+      "score": 23,
+      "axes": {
+        "space": 3,
+        "time": 3,
+        "kin": 3,
+        "diagrams": 4,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Move from remembered childhood to diary entries without inventing uniform intervals.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/4217",
+        "locator": "I and V",
+        "type": "primary"
+      },
+      "rank": 25
+    },
+    {
+      "id": "idylls",
+      "title": "Idylls of the King",
+      "category": "epic",
+      "score": 23,
+      "axes": {
+        "space": 3,
+        "time": 4,
+        "kin": 4,
+        "diagrams": 4,
+        "availability": 4
+      },
+      "evidence": "inferred",
+      "test": "Scope origin testimony to speakers and compare ordering across editions.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/610",
+        "locator": "The Coming of Arthur and The Passing of Arthur",
+        "type": "primary"
+      },
+      "rank": 26
+    },
+    {
+      "id": "jekyll-hyde",
+      "title": "Strange Case of Dr Jekyll and Mr Hyde",
+      "category": "speculative",
+      "score": 22,
+      "axes": {
+        "space": 2,
+        "time": 4,
+        "kin": 1,
+        "diagrams": 5,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Retain two disclosures about one transformation.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/43",
+        "locator": "The Last Night and the two closing documents",
+        "type": "primary"
+      },
+      "rank": 27
+    },
+    {
+      "id": "dorian-gray",
+      "title": "The Picture of Dorian Gray",
+      "category": "classic",
+      "score": 22,
+      "axes": {
+        "space": 3,
+        "time": 3,
+        "kin": 2,
+        "diagrams": 4,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Compare the portrait’s changes to the sitter’s public appearance.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/174",
+        "locator": "Chs. 2, 11 and 20",
+        "type": "primary"
+      },
+      "rank": 28
+    },
+    {
+      "id": "wonderland",
+      "title": "Alice’s Adventures in Wonderland",
+      "category": "classic",
+      "score": 22,
+      "axes": {
+        "space": 4,
+        "time": 3,
+        "kin": 1,
+        "diagrams": 4,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Use a scale dial and index spatial transitions inside the dream.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/11",
+        "locator": "Chs. I, VII and XII",
+        "type": "primary"
+      },
+      "rank": 29
+    },
+    {
+      "id": "oz",
+      "title": "The Wonderful Wizard of Oz",
+      "category": "speculative",
+      "score": 22,
+      "axes": {
+        "space": 5,
+        "time": 2,
+        "kin": 1,
+        "diagrams": 4,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Explore directional regions with a return separate from the road journey.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/55",
+        "locator": "Chs. II, XI and XXIII",
+        "type": "primary"
+      },
+      "rank": 30
+    },
+    {
+      "id": "invisible-man",
+      "title": "The Invisible Man",
+      "category": "speculative",
+      "score": 21,
+      "axes": {
+        "space": 3,
+        "time": 3,
+        "kin": 1,
+        "diagrams": 4,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Project the early experiments inside a later confession.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/5230",
+        "locator": "I, XVII–XX",
+        "type": "primary"
+      },
+      "rank": 31
+    },
+    {
+      "id": "moreau",
+      "title": "The Island of Doctor Moreau",
+      "category": "speculative",
+      "score": 21,
+      "axes": {
+        "space": 3,
+        "time": 3,
+        "kin": 1,
+        "diagrams": 4,
+        "availability": 5
+      },
+      "evidence": "inferred",
+      "test": "Compare the editor’s recovered narrative to the castaway’s theory of the island.",
+      "source": {
+        "url": "https://www.gutenberg.org/ebooks/159",
+        "locator": "Introduction and chs. I, XIV",
+        "type": "primary"
+      },
+      "rank": 32
+    },
+    {
+      "id": "rashomon",
+      "title": "Rashomon",
+      "category": "screen",
+      "score": 20,
+      "axes": {
+        "space": 2,
+        "time": 5,
+        "kin": 2,
+        "diagrams": 5,
+        "availability": 3
+      },
+      "evidence": "inferred",
+      "test": "Hold the grove fixed while changing testimony. Do not treat consensus as an event clock.",
+      "source": {
+        "url": "https://www.criterion.com/films/307",
+        "locator": "Criterion synopsis, competing accounts",
+        "type": "secondary"
+      },
+      "rank": 33
+    },
+    {
+      "id": "outer-wilds",
+      "title": "Outer Wilds",
+      "category": "interactive",
+      "score": 20,
+      "axes": {
+        "space": 5,
+        "time": 5,
+        "kin": 1,
+        "diagrams": 5,
+        "availability": 2
+      },
+      "evidence": "inferred",
+      "test": "Compare a repeated orbital state with persistent player knowledge.",
+      "source": {
+        "url": "https://new.annapurnainteractive.com/en/games/outer-wilds",
+        "locator": "Publisher overview, solar system loop",
+        "type": "secondary"
+      },
+      "rank": 34
+    },
+    {
+      "id": "obra-dinn",
+      "title": "Return of the Obra Dinn",
+      "category": "interactive",
+      "score": 19,
+      "axes": {
+        "space": 3,
+        "time": 5,
+        "kin": 2,
+        "diagrams": 5,
+        "availability": 2
+      },
+      "evidence": "inferred",
+      "test": "Separate crew identification from the order of recovered scenes.",
+      "source": {
+        "url": "https://obradinn.com/media/prerelease.html",
+        "locator": "Creator’s overview, ship and crew",
+        "type": "secondary"
+      },
+      "rank": 35
+    },
+    {
+      "id": "eighty-days",
+      "title": "80 Days",
+      "category": "interactive",
+      "score": 19,
+      "axes": {
+        "space": 5,
+        "time": 4,
+        "kin": 1,
+        "diagrams": 5,
+        "availability": 2
+      },
+      "evidence": "inferred",
+      "test": "Compare attainable routes conditional on a playthrough.",
+      "source": {
+        "url": "https://www.inklestudios.com/80days/",
+        "locator": "Developer’s route and choice description",
+        "type": "secondary"
+      },
+      "rank": 36
+    }
+  ]
+}

@@ -1,0 +1,3272 @@
+{
+  "title": "The Aeneid · A voyage told from the middle",
+  "targets": [
+    "aeneid"
+  ],
+  "summary": "Route the voyage once despite two narrations of arrival. Keep Buthrotus’s replica Troy, Anchises’s prospective genealogy and the shield’s Roman history on separate layers.",
+  "confidence": "high for cited scenes, interpretive for layout and synchronization",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+    "https://dcc.dickinson.edu/vergil-aeneid/vergil-aeneid-i-1-11"
+  ],
+  "citations": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "type": "primary",
+      "label": "Virgil, Aeneid, translated by John Dryden, Project Gutenberg 228, books 1–12"
+    },
+    {
+      "url": "https://dcc.dickinson.edu/vergil-aeneid/vergil-aeneid-i-1-11",
+      "type": "secondary",
+      "label": "Dickinson College Commentaries, Vergil, Aeneid 1.1–11"
+    }
+  ],
+  "scope": "Aeneas’s projected descendants and Roman places are visible as anticipations. No wedding to Lavinia is enacted before the ending. Dido’s account of the cave is contested in 4. Tartarus is described by the Sibyl from outside in 6. The ivory exit is explicit there, while its implications for the truth of the vision remain open. Proper names follow Dryden.",
+  "editionNote": {
+    "evidence": "secondary",
+    "refs": [
+      1
+    ],
+    "note": "The note on 1.2 distinguishes arrival in Italy from the narrower Lavinian destination. Use different scales for the proem and the itinerary."
+  },
+  "conventions": {
+    "sourceIndices": "Zero-based into sources. Locator identifies the supporting scene. A narrower cue leads into the relevant passage and its context.",
+    "ordering": "The order field records reading sequence. The t field gives an inferred ordinal display band in story space. Equal values group interleaved or unsequenced scenes without asserting simultaneity. Spacing has no duration.",
+    "status": "primary records what the text stages or reports. Viewpoint is part of the claim. inferred combines passages. disputed preserves incompatible or inconclusive accounts. secondary is editorial context. Recommendations are proposed designs.",
+    "place": "Local id identifies a gazetteer entry. within encodes containment, not scale. Route stops use matching display names. Break between separate itineraries. Social relations stay outside the pedigree. For testimony about an unplaced past, the place can anchor the teller or the site being described.",
+    "blocks": "Optional block is a navigation aid, one-based within the indicated unit of the linked plain text after blank-line splitting. Exclude unit heading and its title, and for epic books omit the prefatory synopsis. Edition updates can shift blocks."
+  },
+  "gazetteer": [
+    {
+      "id": "tyre",
+      "name": "Tyre",
+      "locator": "Book 1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 20,
+      "note": "Dido’s point of departure"
+    },
+    {
+      "id": "storm",
+      "name": "Sea off Sicily",
+      "locator": "Book 1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 3,
+      "note": "Storm interrupts voyage"
+    },
+    {
+      "id": "africa",
+      "name": "Libyan harbor",
+      "locator": "Book 1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 10,
+      "note": "Shelter after storm"
+    },
+    {
+      "id": "city",
+      "name": "Carthage",
+      "locator": "Book 1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 2,
+      "note": "Dido’s city"
+    },
+    {
+      "id": "hall",
+      "name": "Dido’s court",
+      "locator": "Book 1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 33,
+      "note": "Setting for the retrospective",
+      "within": "city"
+    },
+    {
+      "id": "troy",
+      "name": "Troy",
+      "locator": "Book 2",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "City under siege"
+    },
+    {
+      "id": "ten",
+      "name": "Tenedos",
+      "locator": "Book 2",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 2,
+      "note": "Greek fleet’s refuge"
+    },
+    {
+      "id": "royal",
+      "name": "Priam’s palace",
+      "locator": "Book 2",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 18,
+      "note": "Fall of the royal house",
+      "within": "troy"
+    },
+    {
+      "id": "home",
+      "name": "Anchises’s household",
+      "locator": "Book 2",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 22,
+      "note": "Departure of the family",
+      "within": "troy"
+    },
+    {
+      "id": "ant",
+      "name": "Antandros",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Fleet construction coast"
+    },
+    {
+      "id": "thr",
+      "name": "Thrace",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 2,
+      "note": "First failed foundation"
+    },
+    {
+      "id": "aenos",
+      "name": "Aenos",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 2,
+      "note": "Settlement named by Aeneas",
+      "within": "thr"
+    },
+    {
+      "id": "delos",
+      "name": "Delos",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 6,
+      "note": "Consultation of Apollo"
+    },
+    {
+      "id": "cre",
+      "name": "Crete",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 7,
+      "note": "Ancestral identification proposed by Anchises"
+    },
+    {
+      "id": "per",
+      "name": "Pergamus in Crete",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 8,
+      "note": "Replica foundation",
+      "within": "cre"
+    },
+    {
+      "id": "str",
+      "name": "Strophades",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 11,
+      "note": "Encounter with Harpies"
+    },
+    {
+      "id": "act",
+      "name": "Actian coast",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 13,
+      "note": "Games during voyage"
+    },
+    {
+      "id": "epi",
+      "name": "Epirus",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 13,
+      "note": "Approach by sea"
+    },
+    {
+      "id": "but",
+      "name": "Buthrotus",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 14,
+      "note": "Helenus and Andromache",
+      "within": "epi"
+    },
+    {
+      "id": "new",
+      "name": "Rebuilt Troy",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 17,
+      "note": "Replica city",
+      "within": "but"
+    },
+    {
+      "id": "italy",
+      "name": "Italy",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 9,
+      "note": "Regional destination"
+    },
+    {
+      "id": "port",
+      "name": "First Italian port",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 27,
+      "note": "Temple and horses",
+      "within": "italy"
+    },
+    {
+      "id": "sic",
+      "name": "Sicily",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 19,
+      "note": "Wanderings and later return"
+    },
+    {
+      "id": "aet",
+      "name": "Aetna coast",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 28,
+      "note": "Rescue of the Greek survivor",
+      "within": "sic"
+    },
+    {
+      "id": "dre",
+      "name": "Drepanum",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 33,
+      "note": "Loss of Anchises",
+      "within": "sic"
+    },
+    {
+      "id": "cave",
+      "name": "Cavern during hunt",
+      "locator": "Book 4",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 12,
+      "note": "Status of union contested"
+    },
+    {
+      "id": "tomb",
+      "name": "Anchises’s tomb",
+      "locator": "Book 5",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 3,
+      "note": "Anniversary gathering",
+      "within": "sic"
+    },
+    {
+      "id": "acesta",
+      "name": "Acesta",
+      "locator": "Book 5",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 32,
+      "note": "Settlement for those remaining",
+      "within": "sic"
+    },
+    {
+      "id": "sea",
+      "name": "Sea toward Italy",
+      "locator": "Book 5",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 38,
+      "note": "Loss of helmsman"
+    },
+    {
+      "id": "cum",
+      "name": "Cumaean shore",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Arrival near the Sibyl",
+      "within": "italy"
+    },
+    {
+      "id": "aver",
+      "name": "Avernus",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 8,
+      "note": "Approach to the underworld",
+      "within": "italy"
+    },
+    {
+      "id": "under",
+      "name": "Realm of shades",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 6,
+      "note": "Access under guidance"
+    },
+    {
+      "id": "bank",
+      "name": "Charon’s crossing",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 11,
+      "note": "Waiting souls",
+      "within": "under"
+    },
+    {
+      "id": "dido",
+      "name": "Dido among the shades",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 16,
+      "note": "Silent encounter",
+      "within": "under"
+    },
+    {
+      "id": "tart",
+      "name": "Tartarus",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 20,
+      "note": "Sibyl’s description",
+      "within": "under"
+    },
+    {
+      "id": "ely",
+      "name": "Elysian fields",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 30,
+      "note": "Meeting with Anchises",
+      "within": "under"
+    },
+    {
+      "id": "lethe",
+      "name": "Lethe",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 26,
+      "note": "Souls and rebirth",
+      "within": "under"
+    },
+    {
+      "id": "ivory",
+      "name": "Ivory gate",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 31,
+      "note": "Exit through Sleep",
+      "within": "under"
+    },
+    {
+      "id": "caj",
+      "name": "Cajeta",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 31,
+      "note": "Named for the nurse in 7",
+      "within": "italy"
+    },
+    {
+      "id": "lat",
+      "name": "Latium",
+      "locator": "Book 7",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 3,
+      "note": "Latinus’s realm",
+      "within": "italy"
+    },
+    {
+      "id": "tib",
+      "name": "Tiber",
+      "locator": "Book 7",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 2,
+      "note": "Entry from the sea"
+    },
+    {
+      "id": "camp",
+      "name": "Trojan camp",
+      "locator": "Book 9",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Siege during absence",
+      "within": "lat"
+    },
+    {
+      "id": "laur",
+      "name": "Laurentum",
+      "locator": "Book 7",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 5,
+      "note": "Royal center",
+      "within": "lat"
+    },
+    {
+      "id": "pall",
+      "name": "Pallanteum",
+      "locator": "Book 8",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 3,
+      "note": "Evander’s settlement",
+      "within": "italy"
+    },
+    {
+      "id": "grove",
+      "name": "Grove of Silvanus",
+      "locator": "Book 8",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 22,
+      "note": "Meeting area near Tuscan forces",
+      "within": "italy"
+    },
+    {
+      "id": "field",
+      "name": "Field by the Latin city",
+      "locator": "Book 12",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 14,
+      "note": "Final encounter",
+      "within": "lat"
+    },
+    {
+      "id": "rome",
+      "name": "Rome",
+      "locator": "Book 1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Prospective horizon",
+      "within": "italy"
+    },
+    {
+      "id": "alba",
+      "name": "Alba",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 28,
+      "note": "Future dynasty",
+      "within": "italy"
+    }
+  ],
+  "topology": [
+    {
+      "from": "tyre",
+      "to": "city",
+      "kind": "Dido’s exile",
+      "locator": "Book 1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "storm",
+      "to": "africa",
+      "kind": "driven ashore",
+      "locator": "Book 1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "africa",
+      "to": "city",
+      "kind": "inland approach",
+      "locator": "Book 1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "ten",
+      "to": "troy",
+      "kind": "Greek return",
+      "locator": "Book 2",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "troy",
+      "to": "ant",
+      "kind": "refuge to embarkation",
+      "locator": "Book 2 + Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "aenos",
+      "to": "delos",
+      "kind": "abandonment and oracle",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "delos",
+      "to": "per",
+      "kind": "interpretation of oracle",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "per",
+      "to": "str",
+      "kind": "storm diversion",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "str",
+      "to": "act",
+      "kind": "coastal sailing",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "act",
+      "to": "but",
+      "kind": "sailing onward",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "but",
+      "to": "port",
+      "kind": "Adriatic crossing",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "port",
+      "to": "aet",
+      "kind": "coastal passage",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "aet",
+      "to": "dre",
+      "kind": "Sicilian circuit",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "dre",
+      "to": "storm",
+      "kind": "retrospective join",
+      "locator": "Book 1 + Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "city",
+      "to": "sic",
+      "kind": "return crossing",
+      "locator": "Book 4 + Book 5",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "cum",
+      "to": "aver",
+      "kind": "preparation for descent",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "bank",
+      "to": "dido",
+      "kind": "after crossing",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "dido",
+      "to": "ely",
+      "kind": "onward passage",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "ely",
+      "to": "ivory",
+      "kind": "guided departure",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "caj",
+      "to": "tib",
+      "kind": "northward voyage",
+      "locator": "Book 7",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "camp",
+      "to": "tib",
+      "kind": "escape into water",
+      "locator": "Book 9",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "tib",
+      "to": "pall",
+      "kind": "upstream voyage",
+      "locator": "Book 8",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "pall",
+      "to": "grove",
+      "kind": "alliance expedition",
+      "locator": "Book 8",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "timeline": {
+    "archetype": "warp",
+    "mode": "narrative",
+    "calendar": "Backstory, wanderings, interrupted Carthage frame, second Sicilian landfall and Latian action. Visions keyed to their presentation.",
+    "events": [
+      {
+        "id": "tempest",
+        "name": "Juno obtains a storm",
+        "order": 1,
+        "t": 14,
+        "place": "storm",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 5,
+        "unit": "1",
+        "certainty": "canonical"
+      },
+      {
+        "id": "arrival",
+        "name": "Surviving ships shelter on the coast",
+        "order": 2,
+        "t": 15,
+        "place": "africa",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 10,
+        "unit": "1",
+        "certainty": "canonical"
+      },
+      {
+        "id": "forecast",
+        "name": "Jupiter projects a Roman future",
+        "order": 3,
+        "t": 15,
+        "place": "rome",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 17,
+        "unit": "1",
+        "certainty": "canonical",
+        "viewpoint": "Prophecy"
+      },
+      {
+        "id": "flight",
+        "name": "Venus recounts Dido’s flight",
+        "order": 4,
+        "t": 1,
+        "place": "tyre",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 20,
+        "unit": "1",
+        "certainty": "canonical",
+        "viewpoint": "Venus"
+      },
+      {
+        "id": "guest",
+        "name": "Cupid takes the place of Ascanius",
+        "order": 5,
+        "t": 16,
+        "place": "hall",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 36,
+        "unit": "1",
+        "certainty": "canonical"
+      },
+      {
+        "id": "horse",
+        "name": "The horse and apparent withdrawal deceive the city",
+        "order": 6,
+        "t": 2,
+        "place": "troy",
+        "locator": "Book 2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 2,
+        "unit": "2",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "warning",
+        "name": "Hector’s apparition urges escape",
+        "order": 7,
+        "t": 2,
+        "place": "troy",
+        "locator": "Book 2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 9,
+        "unit": "2",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "fall",
+        "name": "Priam falls during the sack",
+        "order": 8,
+        "t": 2,
+        "place": "royal",
+        "locator": "Book 2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 18,
+        "unit": "2",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "depart",
+        "name": "Three generations leave together",
+        "order": 9,
+        "t": 3,
+        "place": "home",
+        "locator": "Book 2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 25,
+        "unit": "2",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "loss",
+        "name": "Creusa appears during the search",
+        "order": 10,
+        "t": 3,
+        "place": "troy",
+        "locator": "Book 2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 26,
+        "unit": "2",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "fleet",
+        "name": "The refugees build ships",
+        "order": 11,
+        "t": 4,
+        "place": "ant",
+        "locator": "Book 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "unit": "3",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "blood",
+        "name": "Polydore’s fate discredits the settlement",
+        "order": 12,
+        "t": 5,
+        "place": "aenos",
+        "locator": "Book 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 2,
+        "unit": "3",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "oracle",
+        "name": "Apollo’s answer calls for interpretation",
+        "order": 13,
+        "t": 6,
+        "place": "delos",
+        "locator": "Book 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 6,
+        "unit": "3",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "mistake",
+        "name": "A new Pergamus fails in Crete",
+        "order": 14,
+        "t": 7,
+        "place": "per",
+        "locator": "Book 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 8,
+        "unit": "3",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "harpies",
+        "name": "A prophecy of hunger interrupts a meal",
+        "order": 15,
+        "t": 8,
+        "place": "str",
+        "locator": "Book 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 12,
+        "unit": "3",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "games",
+        "name": "The refugees hold games",
+        "order": 16,
+        "t": 9,
+        "place": "act",
+        "locator": "Book 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 13,
+        "unit": "3",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "replica",
+        "name": "Helenus shows a second Troy",
+        "order": 17,
+        "t": 10,
+        "place": "new",
+        "locator": "Book 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 17,
+        "unit": "3",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "land",
+        "name": "Horses accompany the first Italian landfall",
+        "order": 18,
+        "t": 11,
+        "place": "port",
+        "locator": "Book 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 27,
+        "unit": "3",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "greek",
+        "name": "The stranded Greek tells his story",
+        "order": 19,
+        "t": 12,
+        "place": "aet",
+        "locator": "Book 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 29,
+        "unit": "3",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "father",
+        "name": "Anchises dies",
+        "order": 20,
+        "t": 13,
+        "place": "dre",
+        "locator": "Book 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 33,
+        "unit": "3",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "join",
+        "name": "The account catches up with the earlier arrival",
+        "order": 21,
+        "t": 15,
+        "place": "africa",
+        "locator": "Book 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 33,
+        "unit": "3",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "cave",
+        "name": "The significance of the pair’s sheltering together is contested",
+        "order": 22,
+        "t": 17,
+        "place": "cave",
+        "locator": "Book 4",
+        "refs": [
+          0
+        ],
+        "evidence": "disputed",
+        "block": 12,
+        "unit": "4",
+        "certainty": "disputed",
+        "viewpoint": "Dido and Aeneas"
+      },
+      {
+        "id": "command",
+        "name": "A divine message demands departure",
+        "order": 23,
+        "t": 18,
+        "place": "city",
+        "locator": "Book 4",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 20,
+        "unit": "4",
+        "certainty": "canonical"
+      },
+      {
+        "id": "deny",
+        "name": "Aeneas denies having claimed marriage",
+        "order": 24,
+        "t": 18,
+        "place": "city",
+        "locator": "Book 4",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 23,
+        "unit": "4",
+        "certainty": "canonical",
+        "viewpoint": "Aeneas"
+      },
+      {
+        "id": "death",
+        "name": "Dido dies after the ships leave",
+        "order": 25,
+        "t": 19,
+        "place": "city",
+        "locator": "Book 4",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 43,
+        "unit": "4",
+        "certainty": "canonical"
+      },
+      {
+        "id": "return",
+        "name": "The fleet returns to Sicily",
+        "order": 26,
+        "t": 20,
+        "place": "sic",
+        "locator": "Book 5",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "unit": "5",
+        "certainty": "canonical"
+      },
+      {
+        "id": "annual",
+        "name": "The anniversary prompts funeral honors",
+        "order": 27,
+        "t": 21,
+        "place": "tomb",
+        "locator": "Book 5",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 3,
+        "unit": "5",
+        "certainty": "canonical"
+      },
+      {
+        "id": "burn",
+        "name": "A fire reduces the fleet",
+        "order": 28,
+        "t": 22,
+        "place": "sic",
+        "locator": "Book 5",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 31,
+        "unit": "5",
+        "certainty": "canonical"
+      },
+      {
+        "id": "settle",
+        "name": "A settlement allows part of the company to remain",
+        "order": 29,
+        "t": 22,
+        "place": "acesta",
+        "locator": "Book 5",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 32,
+        "unit": "5",
+        "certainty": "canonical"
+      },
+      {
+        "id": "pilot",
+        "name": "Palinurus disappears",
+        "order": 30,
+        "t": 23,
+        "place": "sea",
+        "locator": "Book 5",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 38,
+        "unit": "5",
+        "certainty": "canonical"
+      },
+      {
+        "id": "cumae",
+        "name": "Aeneas consults the Sibyl",
+        "order": 31,
+        "t": 24,
+        "place": "cum",
+        "locator": "Book 6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "unit": "6",
+        "certainty": "canonical"
+      },
+      {
+        "id": "shade",
+        "name": "The missing pilot gives his account",
+        "order": 32,
+        "t": 25,
+        "place": "bank",
+        "locator": "Book 6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 13,
+        "unit": "6",
+        "certainty": "canonical"
+      },
+      {
+        "id": "queen",
+        "name": "Dido refuses conversation",
+        "order": 33,
+        "t": 25,
+        "place": "dido",
+        "locator": "Book 6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 16,
+        "unit": "6",
+        "certainty": "canonical"
+      },
+      {
+        "id": "exclude",
+        "name": "The Sibyl describes the excluded region",
+        "order": 34,
+        "t": 25,
+        "place": "tart",
+        "locator": "Book 6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 20,
+        "unit": "6",
+        "certainty": "canonical",
+        "viewpoint": "Sibyl’s report"
+      },
+      {
+        "id": "line",
+        "name": "Anchises presents unborn descendants",
+        "order": 35,
+        "t": 25,
+        "place": "ely",
+        "locator": "Book 6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 28,
+        "unit": "6",
+        "certainty": "canonical",
+        "viewpoint": "Vision"
+      },
+      {
+        "id": "exit",
+        "name": "The living visitors depart through ivory",
+        "order": 36,
+        "t": 25,
+        "place": "ivory",
+        "locator": "Book 6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 31,
+        "unit": "6",
+        "certainty": "canonical"
+      },
+      {
+        "id": "nurse",
+        "name": "The nurse gives her name to the coast",
+        "order": 37,
+        "t": 26,
+        "place": "caj",
+        "locator": "Book 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "unit": "7",
+        "certainty": "canonical"
+      },
+      {
+        "id": "table",
+        "name": "Eating the bread used as plates fulfills the sign",
+        "order": 38,
+        "t": 27,
+        "place": "tib",
+        "locator": "Book 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 8,
+        "unit": "7",
+        "certainty": "canonical"
+      },
+      {
+        "id": "promise",
+        "name": "A foreign marriage is entertained",
+        "order": 39,
+        "t": 28,
+        "place": "laur",
+        "locator": "Book 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 15,
+        "unit": "7",
+        "certainty": "canonical"
+      },
+      {
+        "id": "stag",
+        "name": "The wounding of a cherished animal ignites conflict",
+        "order": 40,
+        "t": 29,
+        "place": "lat",
+        "locator": "Book 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 26,
+        "unit": "7",
+        "certainty": "canonical"
+      },
+      {
+        "id": "river",
+        "name": "The river directs Aeneas toward Evander",
+        "order": 41,
+        "t": 30,
+        "place": "tib",
+        "locator": "Book 8",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 3,
+        "unit": "8",
+        "certainty": "canonical"
+      },
+      {
+        "id": "trust",
+        "name": "Pallas accompanies Aeneas",
+        "order": 42,
+        "t": 31,
+        "place": "pall",
+        "locator": "Book 8",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 21,
+        "unit": "8",
+        "certainty": "canonical"
+      },
+      {
+        "id": "image",
+        "name": "The shield presents Actium before its time",
+        "order": 43,
+        "t": 32,
+        "place": "grove",
+        "locator": "Book 8",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 24,
+        "unit": "8",
+        "certainty": "canonical",
+        "viewpoint": "Image on shield"
+      },
+      {
+        "id": "absence",
+        "name": "News of the absence exposes the Trojans to attack",
+        "order": 44,
+        "t": 31,
+        "place": "camp",
+        "locator": "Book 9",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "unit": "9",
+        "certainty": "canonical"
+      },
+      {
+        "id": "transform",
+        "name": "The threatened ships become nymphs",
+        "order": 45,
+        "t": 32,
+        "place": "camp",
+        "locator": "Book 9",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 7,
+        "unit": "9",
+        "certainty": "canonical"
+      },
+      {
+        "id": "pair",
+        "name": "Nisus and Euryalus fail to reach Aeneas",
+        "order": 46,
+        "t": 33,
+        "place": "lat",
+        "locator": "Book 9",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 25,
+        "unit": "9",
+        "certainty": "canonical"
+      },
+      {
+        "id": "supply",
+        "name": "Allies come to the camp’s aid",
+        "order": 47,
+        "t": 34,
+        "place": "tib",
+        "locator": "Book 10",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 25,
+        "unit": "10",
+        "certainty": "canonical"
+      },
+      {
+        "id": "belt",
+        "name": "Turnus takes the belt of Pallas",
+        "order": 48,
+        "t": 35,
+        "place": "lat",
+        "locator": "Book 10",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 37,
+        "unit": "10",
+        "certainty": "canonical"
+      },
+      {
+        "id": "lausus",
+        "name": "Aeneas grieves over Lausus",
+        "order": 49,
+        "t": 35,
+        "place": "lat",
+        "locator": "Book 10",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 62,
+        "unit": "10",
+        "certainty": "canonical"
+      },
+      {
+        "id": "grief",
+        "name": "Pallas is returned to his father",
+        "order": 50,
+        "t": 36,
+        "place": "pall",
+        "locator": "Book 11",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 10,
+        "unit": "11",
+        "certainty": "canonical"
+      },
+      {
+        "id": "camilla",
+        "name": "Camilla’s death is reported",
+        "order": 51,
+        "t": 37,
+        "place": "field",
+        "locator": "Book 11",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 50,
+        "unit": "11",
+        "certainty": "canonical"
+      },
+      {
+        "id": "break",
+        "name": "Juturna disrupts the agreement to settle the conflict",
+        "order": 52,
+        "t": 38,
+        "place": "field",
+        "locator": "Book 12",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 21,
+        "unit": "12",
+        "certainty": "canonical"
+      },
+      {
+        "id": "names",
+        "name": "Divine negotiation determines the future public name",
+        "order": 53,
+        "t": 39,
+        "place": "lat",
+        "locator": "Book 12",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 71,
+        "unit": "12",
+        "certainty": "canonical",
+        "viewpoint": "Gods"
+      },
+      {
+        "id": "appeal",
+        "name": "Turnus invokes his father when appealing for mercy",
+        "order": 54,
+        "t": 40,
+        "place": "field",
+        "locator": "Book 12",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 79,
+        "unit": "12",
+        "certainty": "canonical"
+      },
+      {
+        "id": "end",
+        "name": "The sight of the belt precedes the death of Turnus",
+        "order": 55,
+        "t": 40,
+        "place": "field",
+        "locator": "Book 12",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 80,
+        "unit": "12",
+        "certainty": "canonical"
+      }
+    ]
+  },
+  "genealogy": {
+    "nodes": [
+      {
+        "id": "a",
+        "name": "Aeneas",
+        "kind": "person",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 12,
+        "note": "Exile and narrator"
+      },
+      {
+        "id": "an",
+        "name": "Anchises",
+        "kind": "person",
+        "locator": "Book 2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 22,
+        "note": "Aeneas’s father"
+      },
+      {
+        "id": "v",
+        "name": "Venus",
+        "kind": "god",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 14,
+        "note": "Divine mother"
+      },
+      {
+        "id": "c",
+        "name": "Creusa",
+        "kind": "person",
+        "locator": "Book 2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 21,
+        "note": "Wife left behind"
+      },
+      {
+        "id": "i",
+        "name": "Ascanius",
+        "kind": "person",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 17,
+        "note": "Young son",
+        "forms": [
+          {
+            "name": "Iulus",
+            "kind": "name",
+            "context": "Alternative name also used in the substitution",
+            "locator": "Book 1",
+            "refs": [
+              0
+            ],
+            "evidence": "primary"
+          }
+        ]
+      },
+      {
+        "id": "cu",
+        "name": "Cupid",
+        "kind": "god",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 35,
+        "note": "Substitute at court"
+      },
+      {
+        "id": "d",
+        "name": "Dido",
+        "kind": "person",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 20,
+        "note": "Carthaginian ruler",
+        "forms": [
+          {
+            "name": "Eliza",
+            "kind": "name",
+            "context": "Queen addressed under this name",
+            "locator": "Book 4",
+            "refs": [
+              0
+            ],
+            "evidence": "primary"
+          }
+        ]
+      },
+      {
+        "id": "ann",
+        "name": "Anna",
+        "kind": "person",
+        "locator": "Book 4",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 2,
+        "note": "Sister and confidante"
+      },
+      {
+        "id": "s",
+        "name": "Sichaeus",
+        "kind": "person",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 20,
+        "note": "Dido’s late husband"
+      },
+      {
+        "id": "pyg",
+        "name": "Pygmalion",
+        "kind": "person",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 20,
+        "note": "Dido’s brother"
+      },
+      {
+        "id": "pr",
+        "name": "Priam",
+        "kind": "person",
+        "locator": "Book 2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 2,
+        "note": "Trojan king"
+      },
+      {
+        "id": "he",
+        "name": "Hector",
+        "kind": "person",
+        "locator": "Book 2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 9,
+        "note": "Appears in sleep"
+      },
+      {
+        "id": "and",
+        "name": "Andromache",
+        "kind": "person",
+        "locator": "Book 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 14,
+        "note": "Exile at Buthrotus"
+      },
+      {
+        "id": "hel",
+        "name": "Helenus",
+        "kind": "person",
+        "locator": "Book 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 14,
+        "note": "Prophetic guide"
+      },
+      {
+        "id": "ast",
+        "name": "Astyanax",
+        "kind": "person",
+        "locator": "Book 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 24,
+        "note": "Recalled by Andromache"
+      },
+      {
+        "id": "pal",
+        "name": "Palinurus",
+        "kind": "person",
+        "locator": "Book 5",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "note": "Helmsman"
+      },
+      {
+        "id": "sib",
+        "name": "Sibyl",
+        "kind": "person",
+        "locator": "Book 6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "note": "Guide"
+      },
+      {
+        "id": "fa",
+        "name": "Faunus",
+        "kind": "person",
+        "locator": "Book 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 4,
+        "note": "Latinus’s father"
+      },
+      {
+        "id": "ma",
+        "name": "Marica",
+        "kind": "person",
+        "locator": "Book 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 4,
+        "note": "Latinus’s mother"
+      },
+      {
+        "id": "l",
+        "name": "Latinus",
+        "kind": "person",
+        "locator": "Book 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 4,
+        "note": "King"
+      },
+      {
+        "id": "am",
+        "name": "Amata",
+        "kind": "person",
+        "locator": "Book 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 19,
+        "note": "Queen"
+      },
+      {
+        "id": "lav",
+        "name": "Lavinia",
+        "kind": "person",
+        "locator": "Book 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 4,
+        "note": "Heir"
+      },
+      {
+        "id": "sil",
+        "name": "Silvius",
+        "kind": "person",
+        "locator": "Book 6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 28,
+        "note": "Future child in vision"
+      },
+      {
+        "id": "t",
+        "name": "Turnus",
+        "kind": "person",
+        "locator": "Book 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 4,
+        "note": "Preferred by the queen"
+      },
+      {
+        "id": "ju",
+        "name": "Juturna",
+        "kind": "god",
+        "locator": "Book 12",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 21,
+        "note": "Turnus’s sister"
+      },
+      {
+        "id": "da",
+        "name": "Daunus",
+        "kind": "person",
+        "locator": "Book 12",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 79,
+        "note": "Father invoked in appeal"
+      },
+      {
+        "id": "ev",
+        "name": "Evander",
+        "kind": "person",
+        "locator": "Book 8",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 3,
+        "note": "Arcadian ally"
+      },
+      {
+        "id": "pa",
+        "name": "Pallas",
+        "kind": "person",
+        "locator": "Book 8",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 21,
+        "note": "Evander’s son"
+      },
+      {
+        "id": "ni",
+        "name": "Nisus",
+        "kind": "person",
+        "locator": "Book 9",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 11,
+        "note": "Volunteer"
+      },
+      {
+        "id": "eu",
+        "name": "Euryalus",
+        "kind": "person",
+        "locator": "Book 9",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 11,
+        "note": "Companion of Nisus"
+      },
+      {
+        "id": "mez",
+        "name": "Mezentius",
+        "kind": "person",
+        "locator": "Book 10",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 11,
+        "note": "Father of Lausus"
+      },
+      {
+        "id": "lau",
+        "name": "Lausus",
+        "kind": "person",
+        "locator": "Book 10",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 62,
+        "note": "Son of Mezentius"
+      },
+      {
+        "id": "cam",
+        "name": "Camilla",
+        "kind": "person",
+        "locator": "Book 11",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 29,
+        "note": "Volscian leader"
+      }
+    ],
+    "edges": [
+      {
+        "from": "an",
+        "to": "a",
+        "kind": "parent",
+        "locator": "Book 2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Father",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "v",
+        "to": "a",
+        "kind": "parent",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Mother",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "a",
+        "to": "c",
+        "kind": "marriage",
+        "locator": "Book 2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Spouses",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "a",
+        "to": "i",
+        "kind": "parent",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Father",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "v",
+        "to": "cu",
+        "kind": "parent",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Mother",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "cu",
+        "to": "i",
+        "kind": "substitution",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Impersonates the child at the banquet",
+        "layer": "overlay",
+        "certainty": "canonical"
+      },
+      {
+        "from": "d",
+        "to": "ann",
+        "kind": "kin",
+        "locator": "Book 4",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Sisters",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "d",
+        "to": "s",
+        "kind": "marriage",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Former spouses",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "d",
+        "to": "pyg",
+        "kind": "kin",
+        "locator": "Book 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Siblings",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "pr",
+        "to": "hel",
+        "kind": "parent",
+        "locator": "Book 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Father",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "and",
+        "to": "hel",
+        "kind": "marriage",
+        "locator": "Book 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Spouses in Epirus",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "fa",
+        "to": "l",
+        "kind": "parent",
+        "locator": "Book 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Father",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "ma",
+        "to": "l",
+        "kind": "parent",
+        "locator": "Book 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Mother",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "l",
+        "to": "am",
+        "kind": "marriage",
+        "locator": "Book 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Spouses",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "l",
+        "to": "lav",
+        "kind": "parent",
+        "locator": "Book 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Father",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "am",
+        "to": "lav",
+        "kind": "parent",
+        "locator": "Book 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Mother",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "a",
+        "to": "sil",
+        "kind": "parent",
+        "locator": "Book 6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Future father according to Anchises",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "lav",
+        "to": "sil",
+        "kind": "parent",
+        "locator": "Book 6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Future mother according to Anchises",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "t",
+        "to": "ju",
+        "kind": "kin",
+        "locator": "Book 12",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Siblings",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "da",
+        "to": "t",
+        "kind": "parent",
+        "locator": "Book 12",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Father",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "ev",
+        "to": "pa",
+        "kind": "parent",
+        "locator": "Book 8",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Father",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "mez",
+        "to": "lau",
+        "kind": "parent",
+        "locator": "Book 10",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Father",
+        "layer": "structural",
+        "certainty": "canonical"
+      }
+    ]
+  },
+  "associations": [
+    {
+      "from": "d",
+      "to": "a",
+      "relation": "Disagreement over the status of the union",
+      "locator": "Book 4",
+      "refs": [
+        0
+      ],
+      "evidence": "disputed"
+    },
+    {
+      "from": "he",
+      "to": "a",
+      "relation": "Apparition advises departure",
+      "locator": "Book 2",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "and",
+      "to": "ast",
+      "relation": "Recalls him when addressing Ascanius",
+      "locator": "Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "pal",
+      "to": "a",
+      "relation": "Tells him of the loss at sea",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "sib",
+      "to": "a",
+      "relation": "Guides descent",
+      "locator": "Book 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "t",
+      "to": "lav",
+      "relation": "Suitor",
+      "locator": "Book 7",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "ev",
+      "to": "a",
+      "relation": "Alliance",
+      "locator": "Book 8",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "ni",
+      "to": "eu",
+      "relation": "Joint errand",
+      "locator": "Book 9",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "t",
+      "to": "pa",
+      "relation": "Takes belt after killing him",
+      "locator": "Book 10",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "a",
+      "to": "t",
+      "relation": "Final confrontation",
+      "locator": "Book 12",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "cam",
+      "to": "t",
+      "relation": "Offers assistance",
+      "locator": "Book 11",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "routes": [
+    {
+      "name": "Aeneas before the feast",
+      "stops": [
+        "Troy",
+        "Antandros",
+        "Aenos",
+        "Delos",
+        "Pergamus in Crete",
+        "Strophades",
+        "Actian coast",
+        "Buthrotus",
+        "First Italian port",
+        "Aetna coast",
+        "Drepanum",
+        "Sea off Sicily",
+        "Libyan harbor",
+        "Carthage"
+      ],
+      "locator": "Book 1 + Book 2 + Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred",
+      "note": "Reconstructed story order. The frame and the report share the arrival."
+    },
+    {
+      "name": "Aeneas after Carthage",
+      "stops": [
+        "Carthage",
+        "Sicily",
+        "Anchises’s tomb",
+        "Sea toward Italy",
+        "Cumaean shore",
+        "Avernus",
+        "Charon’s crossing",
+        "Dido among the shades",
+        "Elysian fields",
+        "Ivory gate",
+        "Cajeta",
+        "Tiber",
+        "Pallanteum",
+        "Grove of Silvanus"
+      ],
+      "locator": "Book 4 + Book 5 + Book 6 + Book 7 + Book 8",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred",
+      "note": "Split the underworld into its own panel. Exclude the unvisited Tartarus."
+    },
+    {
+      "name": "Dido",
+      "stops": [
+        "Tyre",
+        "Carthage"
+      ],
+      "locator": "Book 1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "note": "Retrospective migration."
+    }
+  ],
+  "diagrams": [
+    {
+      "archetype": "flow",
+      "name": "The belt changes hands",
+      "events": [
+        "trust",
+        "belt",
+        "grief",
+        "appeal",
+        "end"
+      ],
+      "interaction": "Track custody, grief and recognition in separate rows."
+    },
+    {
+      "archetype": "epistemic",
+      "name": "Places seen in advance",
+      "events": [
+        "forecast",
+        "games",
+        "replica",
+        "line",
+        "image",
+        "names"
+      ],
+      "interaction": "Distinguish travel, imitation, prophecy, image and divine agreement."
+    }
+  ],
+  "comparisons": [
+    {
+      "from": "arrival",
+      "to": "join",
+      "relation": "shared arrival",
+      "locator": "Book 1 + Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred",
+      "note": "Compare the end of the voyage account with the landing after the storm. Avoid a second African landfall."
+    },
+    {
+      "from": "mistake",
+      "to": "replica",
+      "relation": "distinct foundations",
+      "locator": "Book 3 + Book 3",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred",
+      "note": "Two evocations of Troy occupy separate sites and have different founders."
+    },
+    {
+      "from": "games",
+      "to": "image",
+      "relation": "same region across layers",
+      "locator": "Book 3 + Book 8",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred",
+      "note": "Do not place the shield’s future battle on the travelers’ itinerary."
+    },
+    {
+      "from": "harpies",
+      "to": "table",
+      "relation": "prophecy and fulfillment",
+      "locator": "Book 3 + Book 7",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred",
+      "note": "Read the Strophades threat with the meal on the Tiber. The retrospective attribution to Anchises remains visible."
+    },
+    {
+      "from": "cave",
+      "to": "deny",
+      "relation": "contested union",
+      "locator": "Book 4 + Book 4",
+      "refs": [
+        0
+      ],
+      "evidence": "disputed",
+      "note": "Dido’s naming of the relationship and Aeneas’s position in the departure dispute differ. A divine command does not determine marital status."
+    },
+    {
+      "from": "belt",
+      "to": "end",
+      "relation": "object recognition",
+      "locator": "Book 10 + Book 12",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "note": "The belt taken from Pallas is recognized at the moment of deliberation."
+    }
+  ],
+  "recommendation": "Make the prophetic procession in 6 and the shield images in 8 accessible from their moments of viewing. Preserve the distinction between the Actian stop in the voyage (3) and the image of Actium (8). Trace Pallas’s belt from 10 to the final decision in 12. Let the reader move back from the ending to Evander’s act of trust in 8.",
+  "mentionIndex": {
+    "policy": "Literal occurrences in the cited edition. Keep these place labels available to search even where they occur only in a catalogue, comparison, embedded report or proposed journey. A word hit cannot establish a visit or disambiguate homonyms. Units follow the main chronology.",
+    "refs": [
+      0
+    ],
+    "evidence": "primary",
+    "entries": [
+      {
+        "name": "Troy",
+        "units": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ]
+      },
+      {
+        "name": "Ilium",
+        "units": [
+          "2",
+          "3",
+          "5",
+          "6",
+          "10"
+        ]
+      },
+      {
+        "name": "Antandros",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Tenedos",
+        "units": [
+          "2"
+        ]
+      },
+      {
+        "name": "Greece",
+        "units": [
+          "1",
+          "2",
+          "3",
+          "10"
+        ]
+      },
+      {
+        "name": "Mycenae",
+        "units": [
+          "2",
+          "7"
+        ]
+      },
+      {
+        "name": "Argos",
+        "units": [
+          "1",
+          "2",
+          "6",
+          "7",
+          "10",
+          "11"
+        ]
+      },
+      {
+        "name": "Tiber",
+        "units": [
+          "1",
+          "2",
+          "3",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+        ]
+      },
+      {
+        "name": "Rome",
+        "units": [
+          "1",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "12"
+        ]
+      },
+      {
+        "name": "Alba",
+        "units": [
+          "1",
+          "5",
+          "6",
+          "9",
+          "12"
+        ]
+      },
+      {
+        "name": "Carthage",
+        "units": [
+          "1",
+          "4",
+          "6",
+          "10"
+        ]
+      },
+      {
+        "name": "Italy",
+        "units": [
+          "1",
+          "3",
+          "5",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+        ]
+      },
+      {
+        "name": "Simois",
+        "units": [
+          "1",
+          "3",
+          "5",
+          "6",
+          "10",
+          "11"
+        ]
+      },
+      {
+        "name": "Latium",
+        "units": [
+          "1",
+          "2",
+          "3",
+          "7",
+          "8",
+          "11",
+          "12"
+        ]
+      },
+      {
+        "name": "Sicily",
+        "units": [
+          "3",
+          "5",
+          "9"
+        ]
+      },
+      {
+        "name": "Sicilia",
+        "units": [
+          "3",
+          "5",
+          "8"
+        ]
+      },
+      {
+        "name": "Thracia",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Aenos",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Crete",
+        "units": [
+          "3",
+          "6"
+        ]
+      },
+      {
+        "name": "Ida",
+        "units": [
+          "2",
+          "3",
+          "5",
+          "9",
+          "10"
+        ]
+      },
+      {
+        "name": "Pergamus",
+        "units": [
+          "3",
+          "10"
+        ]
+      },
+      {
+        "name": "Delos",
+        "units": [
+          "3",
+          "4"
+        ]
+      },
+      {
+        "name": "Naxos",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Donysa",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Paros",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Cyclades",
+        "units": [
+          "3",
+          "8"
+        ]
+      },
+      {
+        "name": "Hesperia",
+        "units": [
+          "1",
+          "3",
+          "7"
+        ]
+      },
+      {
+        "name": "Italia",
+        "units": [
+          "1",
+          "3"
+        ]
+      },
+      {
+        "name": "Strophades",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Neritos",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Ithaca",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Leucate",
+        "units": [
+          "3",
+          "8"
+        ]
+      },
+      {
+        "name": "Phaeacia",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Epirus",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Chaonia",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Buthrotus",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Xanthus",
+        "units": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      {
+        "name": "Cumae",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Avernus",
+        "units": [
+          "3",
+          "6"
+        ]
+      },
+      {
+        "name": "Tarentum",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Aetna",
+        "units": [
+          "3",
+          "8"
+        ]
+      },
+      {
+        "name": "Scylla",
+        "units": [
+          "1",
+          "3",
+          "5"
+        ]
+      },
+      {
+        "name": "Charybdis",
+        "units": [
+          "3",
+          "11"
+        ]
+      },
+      {
+        "name": "Pelorus",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Pantagias",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Thapsus",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Megara",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Plemmyrium",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Alpheus",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Arethusa",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Elorus",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Pachynus",
+        "units": [
+          "3",
+          "7"
+        ]
+      },
+      {
+        "name": "Camarine",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Gela",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Agragas",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Selinus",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Drepanum",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "name": "Tyre",
+        "units": [
+          "1",
+          "4"
+        ]
+      },
+      {
+        "name": "Acesta",
+        "units": [
+          "5"
+        ]
+      },
+      {
+        "name": "Athens",
+        "units": [
+          "6"
+        ]
+      },
+      {
+        "name": "Acheron",
+        "units": [
+          "6"
+        ]
+      },
+      {
+        "name": "Cocytus",
+        "units": [
+          "6"
+        ]
+      },
+      {
+        "name": "Lethe",
+        "units": [
+          "5",
+          "6"
+        ]
+      },
+      {
+        "name": "Tartarus",
+        "units": [
+          "6"
+        ]
+      },
+      {
+        "name": "Elis",
+        "units": [
+          "6"
+        ]
+      },
+      {
+        "name": "Fidena",
+        "units": [
+          "6"
+        ]
+      },
+      {
+        "name": "Nomentum",
+        "units": [
+          "6"
+        ]
+      },
+      {
+        "name": "Bola",
+        "units": [
+          "6"
+        ]
+      },
+      {
+        "name": "Pometia",
+        "units": [
+          "6"
+        ]
+      },
+      {
+        "name": "Cajeta",
+        "units": [
+          "6",
+          "7"
+        ]
+      },
+      {
+        "name": "Laurentum",
+        "units": [
+          "7",
+          "8",
+          "10",
+          "11",
+          "12"
+        ]
+      },
+      {
+        "name": "Albunea",
+        "units": [
+          "7"
+        ]
+      },
+      {
+        "name": "Numicus",
+        "units": [
+          "7"
+        ]
+      },
+      {
+        "name": "Coritum",
+        "units": [
+          "7"
+        ]
+      },
+      {
+        "name": "Ausonia",
+        "units": [
+          "7",
+          "8"
+        ]
+      },
+      {
+        "name": "Pallanteum",
+        "units": [
+          "8"
+        ]
+      },
+      {
+        "name": "Pheneus",
+        "units": [
+          "8"
+        ]
+      },
+      {
+        "name": "Cyllene",
+        "units": [
+          "8"
+        ]
+      },
+      {
+        "name": "Actium",
+        "units": [
+          "8"
+        ]
+      },
+      {
+        "name": "Nile",
+        "units": [
+          "6",
+          "9"
+        ]
+      },
+      {
+        "name": "Ganges",
+        "units": [
+          "9"
+        ]
+      },
+      {
+        "name": "Argyripa",
+        "units": [
+          "11"
+        ]
+      }
+    ]
+  }
+}

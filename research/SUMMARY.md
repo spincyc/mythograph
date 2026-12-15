@@ -119,3 +119,14 @@ Each proposed grammar separates its measurements from the marks. Use the schemas
 * [When did the traveller stop, and what actually changed hands?](diagrams/grammar-itinerary-ledger.md) · [data](diagrams/grammar-itinerary-ledger.json) — The itinerary uses two independently meaningful axes. The ledger distinguishes an offer, a measured transfer and a later claim. Neither should give a reader a spurious speed or balance.
 * [Who received the message, and which future followed?](diagrams/grammar-testimony-forks.md) · [data](diagrams/grammar-testimony-forks.json) — The transmission graph traces content, copies and access separately. The fork diagram tracks the conditions under which an outcome is asserted. Together they distinguish a recorded warning from its delivery and from its fulfilment.
 * [A score for cues and a concordance for recurrence](diagrams/grammar-score-concordance.md) · [data](diagrams/grammar-score-concordance.json) — A stage direction, a character’s recollection and a word repeated on the page are different observations. The score holds performance cues apart from reports. The concordance lets a reader test how a token rule changes a motif count.
+
+## Wave 5 · Corpus expansion
+
+### Rank 36 candidates and trace Troy from epic to performance
+
+The scores weight primary access twice and expose the effect of that decision. Open Troy in three works. The two epic sieges, a remembered death and a speech delivered on request belong to different works and audiences.
+
+* [What the next twelve works would let readers test](expansion/ranking.md) · [data](expansion/ranking.json) — 36 candidates ranked on five dimensions. The top twelve combine independently navigable primary texts with multiple ways to test place, narrative order, family and evidence.
+* [The Aeneid · A voyage told from the middle](expansion/aeneid.md) · [data](expansion/aeneid.json) — Route the voyage once despite two narrations of arrival. Keep Buthrotus’s replica Troy, Anchises’s prospective genealogy and the shield’s Roman history on separate layers.
+* [The Iliad · Two ransom journeys and a wall out of time](expansion/iliad.md) · [data](expansion/iliad.json) — Pair the two fathers at the ships, isolate the future erasure of the Achaean wall, and let the speeches of Glaucus and Aeneas open two branching pedigrees.
+* [Hamlet · Who can know what happened?](expansion/hamlet.md) · [data](expansion/hamlet.json) — The Ghost, the players, the king and the audience supply four different kinds of evidence for a death in an orchard. The England voyage provides a second test of delayed testimony.
