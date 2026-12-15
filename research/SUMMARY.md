@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 418 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 421 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
@@ -79,6 +79,12 @@ The Kay guide connects twenty files with 549 observations. Nine comparative read
 Ada Palmer’s four volumes distinguish household, membership and office from territorial geography. Twelve linked observations track how changes of witness and publication alter what the reader can locate.
 
 [too-like-the-lightning](terra-ignota/too-like-the-lightning.md) · [seven-surrenders](terra-ignota/seven-surrenders.md) · [the-will-to-battle](terra-ignota/the-will-to-battle.md) · [perhaps-the-stars](terra-ignota/perhaps-the-stars.md) · [series-guide](terra-ignota/series-guide.md)
+
+### Wave 39 · Trace the two published Hierarchy novels across worlds
+
+The two volume guides use Islington’s maps and distinguish a report from an event witnessed directly. The series ledger separates the published pair and advertised bridge story from two projected volumes.
+
+[the-will-of-the-many](hierarchy/the-will-of-the-many.md) · [the-strength-of-the-few](hierarchy/the-strength-of-the-few.md) · [series-guide](hierarchy/series-guide.md)
 
 ## Waves 29–35
 
