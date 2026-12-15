@@ -77,3 +77,14 @@ The additional extracts put local temporal constraints on the remaining collecti
 * [Six tests for dates, memory and office](chronology/order-other-fantasy.md) · [data](chronology/order-other-fantasy.json) — A local reading sequence can preserve things a continuous calendar loses, including conditional memories, repeated headings, differently dated reports and succession within a volume.
 * [Who belongs to the household and who keeps the record](genealogy/new-company.md) · [data](genealogy/new-company.json) — Model two group marriages, chosen surnames, ritual affiliation and a four-generation Nyueng Bao line. Flag five suspect route records across two collections.
 * [McCarthy’s households, contracts and embedded testimony](genealogy/new-borderlands.md) · [data](genealogy/new-borderlands.json) — Separate two government contracts and the ferry takeover from kinship. Preserve the missing generation in the Grady household and competing labels for Alfonsa.
+
+## Wave 2 · Projection methods
+
+### Specify reversible scales, cyclic descent and evidence controls
+
+Preserve the selected occurrence when reprojecting. A compressed gap has no inverse date. A rank inside a cycle cannot serve as a generation count. Disable numeric readings wherever the relevant constraint fails.
+
+* [Reading a broken axis without inventing elapsed time](methodology/scale-breaks.md) · [data](methodology/scale-breaks.json) — Keep a segment key with every cursor and show what each interval measures. An axis can change its allocation while the selected scene, evidence and date remain fixed. The most dangerous case is a blank gap that still returns a precise date.
+* [One occurrence, several tellings and two clocks](methodology/narrative-projections.md) · [data](methodology/narrative-projections.json) — Keep story events, passages that tell them, and clock observations in separate tables. In the Odyssey, five passages about a single murder make a particularly sharp test. Switching views should change the relevant count and label it explicitly.
+* [A movable pedigree with a ruler that can decline to count](methodology/cyclic-genealogies.md) · [data](methodology/cyclic-genealogies.json) — A direct-descent projection of all 18 charts yields 521 distinct ordered pairs across 708 cards. One nontrivial strongly connected component survives even with every bootstrap overlay turned off. Charlotte and Elisabeth are each reached through a union. Display this contradiction in rank explicitly and keep both people selectable.
+* [Showing what changes when a reading changes](methodology/interpretive-evidence.md) · [data](methodology/interpretive-evidence.json) — A date range, a disputed author and a person erased in one world need three different encodings. Split each claim into a witness, a proposition and a scope. Show the exact consequences of changing one supposition and keep a path back to the passage.

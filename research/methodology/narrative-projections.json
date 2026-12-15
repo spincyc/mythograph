@@ -1,0 +1,405 @@
+{
+  "title": "One occurrence, several tellings and two clocks",
+  "targets": [
+    "odyssey-timeline",
+    "broken-earth-timeline",
+    "covenant-timeline",
+    "middle-earth-timeline",
+    "atlas/reader/journeys-ui.js",
+    "atlas/render/timeline-layout.js"
+  ],
+  "confidence": "high for primary exemplars and repository readings, proposed for model extensions",
+  "summary": "Keep story events, passages that tell them, and clock observations in separate tables. In the Odyssey, five passages about a single murder make a particularly sharp test. Switching views should change the relevant count and label it explicitly.",
+  "wave": 2,
+  "status": "proposal",
+  "baselineRevision": "a27137ebc4820d3baa693905627d3e682ca89366",
+  "evidenceKey": {
+    "primary": "Direct inspection of an artifact, original paper or specification, scoped to that artifact.",
+    "secondary": "Scholarly or curatorial interpretation.",
+    "inferred": "Atlas design recommendation. Local refs index sources from zero.",
+    "disputed": "Alternative readings or incompatible assertions. Preserve each separately."
+  },
+  "sources": [
+    {
+      "type": "primary",
+      "label": "Kim et al. · Visualizing Nonlinear Narratives with Story Curves",
+      "url": "https://storycurve.namwkim.org/file/paper.pdf",
+      "locator": "tasks T1–T2 and fig. 3",
+      "finding": "Comparing narrative order with chronology makes returns to earlier scenes visible while keeping character appearances inspectable."
+    },
+    {
+      "type": "primary",
+      "label": "Munroe · Movie Narrative Charts",
+      "url": "https://xkcd.com/657/",
+      "locator": "xkcd 657, Lord of the Rings chart and alt text",
+      "finding": "The chart groups character lines by scene. Its vertical orientation carries loose geographic cues."
+    },
+    {
+      "type": "primary",
+      "label": "Liu et al. · StoryFlow",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/storyflow.pdf",
+      "locator": "optimization metrics and hierarchical relationships",
+      "finding": "Crossings, path wiggle and space usage compete when arranging lines."
+    },
+    {
+      "type": "primary",
+      "label": "TimeSets · Timeline visualization with set relations",
+      "url": "https://journals.sagepub.com/doi/10.1177/1473871615605347",
+      "locator": "abstract, event grouping and adaptive detail",
+      "finding": "An event can belong to multiple sets. The display varies the amount of event detail with space."
+    },
+    {
+      "type": "primary",
+      "label": "Homer · Odyssey I",
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap01",
+      "locator": "Samuel Butler translation, council of gods",
+      "finding": "Jove recalls Aegisthus killing Agamemnon and the ensuing vengeance."
+    },
+    {
+      "type": "primary",
+      "label": "Homer · Odyssey III",
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap03",
+      "locator": "Butler, Nestor speaking to Telemachus at Pylos",
+      "finding": "Nestor recounts the plot and Orestes’ return."
+    },
+    {
+      "type": "primary",
+      "label": "Homer · Odyssey IV",
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap04",
+      "locator": "Butler, Menelaus reports Proteus",
+      "finding": "Proteus’ report, nested in Menelaus’ recollection, gives the watchman and feast."
+    },
+    {
+      "type": "primary",
+      "label": "Homer · Odyssey XI",
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap11",
+      "locator": "Butler, Agamemnon’s shade in Ulysses’ account",
+      "finding": "The dead king answers Ulysses’ question about his death."
+    },
+    {
+      "type": "primary",
+      "label": "Homer · Odyssey XXIV",
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap24",
+      "locator": "Butler, exchange with Achilles before the suitors arrive",
+      "finding": "Agamemnon contrasts the death of Achilles with his own homecoming."
+    },
+    {
+      "type": "primary",
+      "label": "Marey · La méthode graphique",
+      "url": "https://fr.wikisource.org/wiki/La_m%C3%A9thode_graphique/II",
+      "locator": "ch. II, fig. 7",
+      "finding": "The train diagram holds a common time axis for all movements. A two-clock view needs an explicit basis for such alignment."
+    }
+  ],
+  "baseline": [
+    {
+      "path": "atlas/reader/journeys-ui.js",
+      "locator": "Event index, narrative views",
+      "finding": "The index sorts on projected y and x. It correctly avoids one total sort for a dilation sheet.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "atlas/render/timeline-layout.js",
+      "locator": "prepare, narrative warp",
+      "finding": "The curve joins consecutive reading positions. Its slope classes depend on a 22-unit y threshold. The threshold can guide styling, while an order claim should survive a change in scale.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/odyssey-timeline/geography.json",
+      "locator": "od-agamemnon-murder",
+      "finding": "One event at t 210 and order 116.7 has a locator spanning Books I, III, IV, XI and XXIV. Its existing refs address all five.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/broken-earth-timeline/geography.json",
+      "locator": "be-rifting-day, be-tirimo-tragedy and be-palela-taken",
+      "finding": "The first two indexed positions share t 314. Reading order then advances to 18.8 as the story coordinate returns to 116.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/covenant-timeline/geography.json",
+      "locator": "warp.correspondences, dil-3 and port-1",
+      "finding": "Identical layout bounds [304,396] carry the labelled disparity “10 yrs / over 3,500”. A separate portal attaches to two event IDs. Both axes have unit era.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/middle-earth-timeline/geography.json",
+      "locator": "sess-me-farewell-party",
+      "finding": "The session names rb-4 and rb-5 with one eventId. Membership is explicit.",
+      "evidence": "primary",
+      "scope": "repository"
+    }
+  ],
+  "rules": [
+    {
+      "id": "Factor the source",
+      "rule": "Project occurrence IDs, mention IDs and optional clock samples as separate keys. A mention stores one locator, quoted speaker or reporter chain, edition and local references. One passage may mention several events. Preserve the edition’s ordinal position separately from the time of the speech and of what it reports. Keep the current order as an anchor for the original event when extra mentions lack exact coordinates.",
+      "refs": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Build only justified comparisons",
+      "rule": "Construct a directed graph of strict precedence within one clock and hypothesis. Add A → B for an explicit relation or latest(A) < earliest(B) on a shared calibrated scale. An overlapping interval yields “undetermined” unless additional evidence resolves it. Detect contradictory cycles and return the implicated passages. Topological layers organize the rest. Break within-layer layout ties by source order and ID, with no implied precedence.",
+      "refs": [
+        0,
+        3
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Change the question and redraw",
+      "rule": "Reading plots use the edition order of mentions along x and story position along y. Story plots use the event coordinate along x with separate marks for each attestation above its occurrence. A dual-clock plot aligns only named correspondences and exposes each axis independently. Always retain the selected occurrence and any specific mention. Missing coordinates go to a labelled side list. A mention back-reference alone never creates a time-jump link.",
+      "refs": [
+        0,
+        4,
+        7
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Handle returns and ties",
+      "rule": "Classify direction by precedence or declared rank, independently of painted distance. Mark returns grounded only in an editorial axis “earlier on this reconstruction”. An equal slot is a tie at that resolution. Move labels and stack marks while keeping the source x. A crossing between trajectories never creates a meeting by itself.",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Limit interpolation",
+      "rule": "A portal is a pair of event keys. A band is two bounded intervals. Enable interpolation only when a cited model supplies a rate, origin, unit and validity interval and both samples use metric coordinates. Apply the transform within its domain before projecting either ruler. If a band has a lower bound alone, report the bound and withhold the interpolated clock. Keep timeless passages in a separate lane.",
+      "refs": [
+        9
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Recompute membership",
+      "rule": "Constrain session endpoints and explicit membership first. Within a free group order lanes by median neighbouring rank, evaluate swaps by crossings, then bends, then total displacement from prior positions. Allocate remaining label space to the selected event and its neighbours. A hidden selection retains a counted stub and a reveal action. Use the same event ID for any repeated marks across sets.",
+      "refs": [
+        1,
+        2,
+        3
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "model": {
+    "occurrenceKey": [
+      "sheet",
+      "eventId"
+    ],
+    "mentionKey": [
+      "sheet",
+      "edition",
+      "mentionId"
+    ],
+    "clockKey": [
+      "sheet",
+      "eventId",
+      "axisId",
+      "hypothesis"
+    ],
+    "projections": {
+      "reading": {
+        "grain": "mention",
+        "x": "editionSequence",
+        "y": "storyPlacement"
+      },
+      "story": {
+        "grain": "occurrence",
+        "x": "storyPlacement",
+        "y": "track",
+        "attachments": "mentions"
+      },
+      "dual": {
+        "grain": "sample",
+        "x": "axis-local time",
+        "y": "axisId",
+        "joins": [
+          "portal",
+          "dilation-band",
+          "cited-transform"
+        ]
+      }
+    },
+    "direction": {
+      "earlier": "B strictly precedes A",
+      "later": "A strictly precedes B",
+      "tie": "shared coarse rank with no internal order",
+      "unknown": "incomparable or overlapping",
+      "conflict": "cycle of strict constraints"
+    },
+    "affineRule": {
+      "formula": "b = b0 + (a - a0) × rate",
+      "requires": [
+        "clockA",
+        "clockB",
+        "unitA",
+        "unitB",
+        "a0",
+        "b0",
+        "rate",
+        "domain",
+        "locator",
+        "refs"
+      ],
+      "extrapolate": false
+    }
+  },
+  "mentionFixture": {
+    "sheet": "odyssey-timeline",
+    "eventId": "od-agamemnon-murder",
+    "edition": "Butler, Gutenberg 1727",
+    "orderScope": "ordinal within this five-passage sample",
+    "refsScope": "data/odyssey-timeline/geography.json#/sources",
+    "evidence": "primary",
+    "grouping": "inferred",
+    "mentions": [
+      {
+        "mentionId": "death-i",
+        "sequence": 1,
+        "locator": "I · council",
+        "reporters": [
+          "Jove"
+        ],
+        "refs": [
+          8
+        ]
+      },
+      {
+        "mentionId": "death-iii",
+        "sequence": 2,
+        "locator": "III · Pylos",
+        "reporters": [
+          "Nestor"
+        ],
+        "refs": [
+          13
+        ]
+      },
+      {
+        "mentionId": "death-iv",
+        "sequence": 3,
+        "locator": "IV · news from Egypt",
+        "reporters": [
+          "Menelaus",
+          "Proteus"
+        ],
+        "refs": [
+          7
+        ]
+      },
+      {
+        "mentionId": "death-xi",
+        "sequence": 4,
+        "locator": "XI · shade of Agamemnon",
+        "reporters": [
+          "Ulysses",
+          "Agamemnon"
+        ],
+        "refs": [
+          11
+        ]
+      },
+      {
+        "mentionId": "death-xxiv",
+        "sequence": 5,
+        "locator": "XXIV · shades of the kings",
+        "reporters": [
+          "Agamemnon"
+        ],
+        "refs": [
+          21
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "repetition",
+      "action": "Select death-iv, switch to story, then return to reading.",
+      "expected": "The event count for this sample is 1 and the mention count 5. Selection returns to Menelaus relaying Proteus. No extra death or time travel appears.",
+      "fixture": {
+        "eventId": "od-agamemnon-murder",
+        "mentionId": "death-iv",
+        "expectedCounts": {
+          "events": 1,
+          "mentions": 5
+        }
+      }
+    },
+    {
+      "id": "ties",
+      "action": "Reproject the opening three Broken Earth records at different plot heights.",
+      "expected": "The first pair retains its shared story slot. The move from Tirimo to Damaya remains a return on the reconstructed axis at either height.",
+      "fixture": {
+        "records": [
+          [
+            "be-rifting-day",
+            5,
+            314
+          ],
+          [
+            "be-tirimo-tragedy",
+            11.9,
+            314
+          ],
+          [
+            "be-palela-taken",
+            18.8,
+            116
+          ]
+        ],
+        "fields": [
+          "id",
+          "order",
+          "t"
+        ],
+        "directions": [
+          "tie",
+          "earlier"
+        ]
+      }
+    },
+    {
+      "id": "clocks",
+      "action": "Probe the centre of dil-3 and then select port-1.",
+      "expected": "The centre gives the band caption with its lower bound and no numerical rate. The portal connects tc-earth-crash with tc-foul-warning.",
+      "fixture": {
+        "correspondences": [
+          "dil-3",
+          "port-1"
+        ],
+        "canInterpolate": false
+      }
+    },
+    {
+      "id": "braid",
+      "action": "Hide rb-5, then restore it at Bilbo’s party.",
+      "expected": "One event remains. One hidden member is indicated and returns to the same session.",
+      "fixture": {
+        "session": "sess-me-farewell-party",
+        "eventId": "me-farewell-party",
+        "members": [
+          "rb-4",
+          "rb-5"
+        ]
+      }
+    }
+  ],
+  "limits": "The five Homeric mentions form a verified sample. Additional mentions elsewhere in the poem remain possible. Other fiction examples test the repository’s representation. The adapter and sorting rules await implementation."
+}

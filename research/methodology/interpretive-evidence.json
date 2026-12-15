@@ -1,0 +1,328 @@
+{
+  "title": "Showing what changes when a reading changes",
+  "targets": [
+    "sorcerers-house-timeline",
+    "dark-genealogy",
+    "first-law-timeline",
+    "foundation-timeline",
+    "studies/letters/index.html",
+    "studies/loops/index.html",
+    "data/citations.json"
+  ],
+  "confidence": "high for source-field census, proposed for mark grammar",
+  "summary": "A date range, a disputed author and a person erased in one world need three different encodings. Split each claim into a witness, a proposition and a scope. Show the exact consequences of changing one supposition and keep a path back to the passage.",
+  "wave": 2,
+  "status": "proposal",
+  "baselineRevision": "a27137ebc4820d3baa693905627d3e682ca89366",
+  "evidenceKey": {
+    "primary": "Direct inspection of an artifact, original paper or specification, scoped to that artifact.",
+    "secondary": "Scholarly or curatorial interpretation.",
+    "inferred": "Atlas design recommendation. Local refs index sources from zero.",
+    "disputed": "Alternative readings or incompatible assertions. Preserve each separately."
+  },
+  "sources": [
+    {
+      "type": "secondary",
+      "label": "Drucker · Graphesis",
+      "url": "https://metalab.harvard.edu/p/graphesis/",
+      "locator": "Harvard metaLAB, book overview",
+      "finding": "Display conventions help produce the knowledge the reader encounters. The arrangement itself warrants criticism."
+    },
+    {
+      "type": "primary",
+      "label": "Drucker · Humanities Approaches to Graphical Display",
+      "url": "https://dhq-static.digitalhumanities.org/pdf/000091.pdf",
+      "locator": "Digital Humanities Quarterly 5(1), abstract and discussion of capta",
+      "finding": "Interpretation enters at the moment an observation becomes a unit of information. Uncertainty belongs in that account."
+    },
+    {
+      "type": "primary",
+      "label": "Moretti · Graphs, Maps, Trees 2",
+      "url": "https://newleftreview.org/issues/ii26/articles/franco-moretti-graphs-maps-trees-2",
+      "locator": "New Left Review 26, literary maps",
+      "finding": "Reduction of detail in a literary map can disclose relationships. The diagrammatic object is itself constructed."
+    },
+    {
+      "type": "secondary",
+      "label": "Warburg Institute · Bilderatlas Mnemosyne",
+      "url": "https://warburg.sas.ac.uk/library-collections/warburg-institute-archive/bilderatlas-mnemosyne",
+      "locator": "archive description of photographed panel series",
+      "finding": "Successive arrangements of Warburg’s unfinished project survive in photographs. Comparing arrangements is a way to study editorial choices."
+    },
+    {
+      "type": "primary",
+      "label": "Bertin · Semiology of Graphics",
+      "url": "https://www.esri.com/en-us/esri-press/browse/semiology-of-graphics-diagrams-networks-maps",
+      "locator": "English edition, graphic system and visual variables",
+      "finding": "Different visual dimensions carry selection, ordering and quantity with different strengths."
+    },
+    {
+      "type": "primary",
+      "label": "TEI Consortium · Certainty, Precision, and Responsibility",
+      "url": "https://tei-c.org/Vault/P5/2.6.0/doc/tei-p5-doc/en/html/CE.html",
+      "locator": "P5 2.6.0, ch. 21, certainty and precision",
+      "finding": "The precision of a value and confidence in an interpretation are independently expressible. The examples include a bounded date."
+    },
+    {
+      "type": "secondary",
+      "label": "Library of Congress · Adding Color to the World",
+      "url": "https://blogs.loc.gov/maps/2025/01/adding-color-to-the-world-how-maps-got-toned/",
+      "locator": "historical account of printing from engraved copper and hand coloring",
+      "finding": "A monochrome impression could precede later coloring. Begin a proof by checking the information conveyed by engraved lines alone."
+    }
+  ],
+  "baseline": [
+    {
+      "path": "docs/maps.md",
+      "locator": "Evidence for people and events",
+      "finding": "Citation types are primary, secondary and research. An event’s refs index its geography sources. Book routes use their own list.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "docs/chronology.md",
+      "locator": "Chronology and evidence",
+      "finding": "A count of the 2,338 event records named by the guide finds 919 inferred, 39 disputed, 259 explicitly canonical and 1,121 with no certainty field. Thirty-five have tRange and five have tAlt. The sets of 35 and five do not intersect in this snapshot.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/foundation-timeline/geography.json",
+      "locator": "daneel-activated",
+      "finding": "The inferred record supplies a tRange of [5,23] on a reconstructed scale.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/first-law-timeline/geography.json",
+      "locator": "fl-made-monster",
+      "finding": "The disputed record supplies a printed alternative and a reconstructed placement.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "studies/letters/index.html",
+      "locator": "signed and hypothesis controls, letter 44",
+      "finding": "The study can vary the proposed writer without changing the signature.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "studies/loops/index.html",
+      "locator": "words and physical copy views",
+      "finding": "Two questions about Tannhaus’s book have different evidence. A closed account of the words leaves breaks in the physical chain.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/dark-genealogy/geography.json",
+      "locator": "charlotte and charlotte-o",
+      "finding": "The first card has erased status. The second is separately addressable.",
+      "evidence": "primary",
+      "scope": "repository"
+    }
+  ],
+  "rules": [
+    {
+      "id": "Attach evidence at field level",
+      "rule": "Keep the source record, edition and exact locator with each assertion. Distinguish “the narrator says X” from “X occurred”. A primary source may support the former while the latter remains disputed. Resolve each refs index against its owning document before grouping. Preserve the catalogue type research for scholarly URLs and add the analytical role separately. Leave absent certainty unspecified.",
+      "refs": [
+        0,
+        1,
+        5
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Assign one task per channel",
+      "rule": "Use position for order, brackets for bounded imprecision, repeated hollow marks keyed A and B for alternative placements, a small text badge for source role and an explicit world heading for scope. Use a crossed frame and the word “erased” for a superseded branch, keeping its text legible. Colour reinforces a named track. Reserve the existing dashed line for the local meaning indicated by its map key.",
+      "refs": [
+        4,
+        5,
+        6
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Change one assumption",
+      "rule": "Store accepted assertion IDs with the comparison and identify mutually exclusive groups. On a toggle, recompute dependent assertions, marks, counts and routes from the same source set. Distinguish changed, shared and unsupported consequences in a short list. Preserve selection and common positions where the comparison allows it. Give unavailable claims a stated reason. Restore the exact starting assumption set on reset.",
+      "refs": [
+        1,
+        3
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Make the panel reproducible",
+      "rule": "Save edition, corpus revision, omitted record counts, inclusion rules, panel order, layout key, active world and lens. The same reduced panel should open the same passages. Treat adjacency across works as a proposed comparison until a further source supports borrowing, influence or identity. Keep separate denominators for events, reports and speakers.",
+      "refs": [
+        0,
+        2,
+        3
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Preserve disagreement in export",
+      "rule": "Render each retained alternative with its own key and locator. When one reading is printed alone, state the assumption, identify the alternative and give its source in the margin. Repeat the key on every page with abbreviated labels. A reader should be able to reconstruct the disagreement from an uncoloured copy.",
+      "refs": [
+        3,
+        5,
+        6
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "census": {
+    "revision": "a27137e",
+    "selector": "data/collection.json → maps with geography.chart = timeline → events",
+    "scope": "primary repository evidence",
+    "sheets": 53,
+    "events": 2338,
+    "certainty": {
+      "canonical": 259,
+      "inferred": 919,
+      "disputed": 39,
+      "unspecified": 1121
+    },
+    "ranges": 35,
+    "alternatives": [
+      "fl-made-monster",
+      "final-pilgrimage-begins",
+      "fall-of-farcasters",
+      "mal-karsa-raid",
+      "mal-trull-shorn"
+    ],
+    "rangesWithAlternative": 0
+  },
+  "statementModel": {
+    "required": [
+      "claimId",
+      "subjectKey",
+      "field",
+      "value",
+      "evidence",
+      "witness",
+      "locator",
+      "sourceOwner",
+      "refs",
+      "scope"
+    ],
+    "allowedEvidence": [
+      "primary",
+      "secondary",
+      "inferred",
+      "disputed"
+    ],
+    "sourceCatalogTypes": [
+      "primary",
+      "secondary",
+      "research"
+    ],
+    "qualifiers": [
+      "certainty",
+      "precision",
+      "hypothesis",
+      "reportedBy",
+      "dependsOn",
+      "exclusiveGroup"
+    ],
+    "scopeFields": [
+      "edition",
+      "world",
+      "book",
+      "era"
+    ],
+    "constraints": [
+      "Field evidence cannot upgrade the whole event.",
+      "An absent certainty stays unspecified.",
+      "Do not manufacture a numeric probability from a category.",
+      "Every derived proposition records its premise IDs.",
+      "Detect circular justification before propagating changes."
+    ]
+  },
+  "scenario": {
+    "subjectKey": "sorcerers-house-timeline/sh-final-letter",
+    "sourceOwner": "data/sorcerers-house-timeline/geography.json",
+    "locator": "Letter 44 and following Compiler’s Note",
+    "refs": [
+      4,
+      15
+    ],
+    "evidence": "disputed",
+    "witness": "Atlas record and reading in studies/letters/index.html",
+    "immutable": {
+      "signature": "George",
+      "recipient": "Millie",
+      "letter": 44
+    },
+    "exclusiveGroup": "writer-44",
+    "choices": [
+      {
+        "id": "signed",
+        "writer": "George",
+        "lettersInvolvingBax": 43
+      },
+      {
+        "id": "hypothesis",
+        "writer": "Bax",
+        "lettersInvolvingBax": 44
+      }
+    ],
+    "conditionalCounts": "Study tally under each assumption",
+    "default": "signed"
+  },
+  "checks": [
+    {
+      "id": "interval",
+      "action": "Select daneel-activated.",
+      "expected": "Show the uncertain extent and inference separately. Never label the 18 layout units as 18 years.",
+      "fixture": {
+        "id": "daneel-activated",
+        "tRange": [
+          5,
+          23
+        ],
+        "certainty": "inferred"
+      }
+    },
+    {
+      "id": "alternative",
+      "action": "Toggle the printed placement of fl-made-monster.",
+      "expected": "One occurrence persists. The alternate mark moves to its own segment. The chosen value retains the citation context.",
+      "fixture": {
+        "id": "fl-made-monster",
+        "t": 88,
+        "tAlt": 150,
+        "certainty": "disputed"
+      }
+    },
+    {
+      "id": "letter",
+      "action": "Switch the proposed writer to Bax and back.",
+      "expected": "The study tally moves from 43 to 44 to 43. George stays in the signature field. The recipient and letter number stay fixed.",
+      "fixture": {
+        "options": [
+          "signed",
+          "hypothesis",
+          "signed"
+        ],
+        "counts": [
+          43,
+          44,
+          43
+        ]
+      }
+    },
+    {
+      "id": "world",
+      "action": "Hide the erased version of Charlotte.",
+      "expected": "The selector records what was suppressed. Selection never transfers silently to charlotte-o.",
+      "fixture": {
+        "omitted": "charlotte",
+        "unrelatedSelection": "charlotte-o"
+      }
+    }
+  ],
+  "limits": "The census counts fields. It supplies no calibration of a book or narrator’s reliability. Fiction cases describe the atlas and studies as evidence for design. Each claim about the underlying fiction still requires its own textual check."
+}

@@ -1,0 +1,420 @@
+{
+  "title": "A movable pedigree with a ruler that can decline to count",
+  "targets": [
+    "asoiaf-genealogy",
+    "broken-earth-genealogy",
+    "dark-genealogy",
+    "dune-genealogy",
+    "elderlings-genealogy",
+    "first-law-genealogy",
+    "green-bone-genealogy",
+    "hyperion-genealogy",
+    "little-big-genealogy",
+    "malazan-genealogy",
+    "middle-earth-genealogy",
+    "odyssey-genealogy",
+    "red-rising-genealogy",
+    "second-apocalypse-genealogy",
+    "solar-cycle-genealogy",
+    "vineland-genealogy",
+    "wheel-of-time-genealogy",
+    "zafon-genealogy",
+    "atlas/render/genealogy.js"
+  ],
+  "confidence": "high for the component census under the published filter, provisional for reflow",
+  "summary": "A direct-descent projection of all 18 charts yields 521 distinct ordered pairs across 708 cards. One nontrivial strongly connected component survives even with every bootstrap overlay turned off. Charlotte and Elisabeth are each reached through a union. Display this contradiction in rank explicitly and keep both people selectable.",
+  "wave": 2,
+  "status": "proposal",
+  "baselineRevision": "a27137ebc4820d3baa693905627d3e682ca89366",
+  "evidenceKey": {
+    "primary": "Direct inspection of an artifact, original paper or specification, scoped to that artifact.",
+    "secondary": "Scholarly or curatorial interpretation.",
+    "inferred": "Atlas design recommendation. Local refs index sources from zero.",
+    "disputed": "Alternative readings or incompatible assertions. Preserve each separately."
+  },
+  "sources": [
+    {
+      "type": "primary",
+      "label": "GeneaQuilts · A System for Exploring Large Genealogies",
+      "url": "https://aviz.fr/old/geneaquilts/geneaquilt.pdf",
+      "locator": "fig. 1, genealogy of Greek gods",
+      "finding": "Rows identify individuals. Family columns mark parents and children separately. This representation supports multiple family memberships without cloning a person."
+    },
+    {
+      "type": "primary",
+      "label": "Tarjan · Depth-First Search and Linear Graph Algorithms",
+      "url": "https://www.cs.cmu.edu/~cdm/resources/Tarjan1972-sccs.pdf",
+      "locator": "SIAM Journal on Computing 1(2), strong components algorithm",
+      "finding": "Mutual reachability partitions a directed graph into strongly connected components in linear time."
+    },
+    {
+      "type": "primary",
+      "label": "Gansner et al. · A Technique for Drawing Directed Graphs",
+      "url": "https://graphviz.org/documentation/TSE93.pdf",
+      "locator": "four-pass algorithm, rank assignment and vertex ordering",
+      "finding": "Separating rank, order, position and edge routing gives several points at which a drawing can be constrained."
+    },
+    {
+      "type": "primary",
+      "label": "Sugiyama, Tagawa and Toda · Methods for Visual Understanding of Hierarchical System Structures",
+      "url": "https://doi.org/10.1109/TSMC.1981.4308636",
+      "locator": "IEEE Transactions on Systems, Man, and Cybernetics, 1981, ordering stage",
+      "finding": "Ordering the vertices within each layer targets edge crossings."
+    }
+  ],
+  "baseline": [
+    {
+      "path": "atlas/render/genealogy.js",
+      "locator": "prepare, adjById and childDropD",
+      "finding": "Union-derived parent and child sets, partners, capsule peers and direct edges are distinct. Routing uses supplied positions, busY and card rectangles. Moving only node centres would leave stale paths.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/dark-genealogy/geography.json",
+      "locator": "charlotte, elisabeth and charlotte-o",
+      "finding": "Peter with Charlotte has Elisabeth and Franziska in the union record. Elisabeth with Noah has Charlotte. Both corresponding bootstrap arrows are separate. The Origin World record charlotte-o has its own parents. The loop records point to S2E8 and S3E7.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/little-big-genealogy/geography.json",
+      "locator": "lilac, changeling, smoky and george-mouse",
+      "finding": "The sheet distinguishes substitution, false belief and canonical secret parentage. A shared capsule alone cannot define a countable descent edge.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/malazan-genealogy/geography.json",
+      "locator": "phaed, dancer and apsalar",
+      "finding": "A disputed union with Phaed as child and a separate disputed father claim illustrate branch-sensitive descent. The possession edge points from Dancer to Apsalar.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/asoiaf-genealogy/geography.json",
+      "locator": "aegon-infant and young-griff",
+      "finding": "Their identity edge is disputed. A name search must preserve that distinction.",
+      "evidence": "primary",
+      "scope": "repository"
+    }
+  ],
+  "rules": [
+    {
+      "id": "Compile one explicit relation at a time",
+      "rule": "In the structural descent view, expand each accepted union to partner × child pairs, add accepted parent and secret-parent edges and deduplicate for traversal only. Retain each original claim, its certainty, evidence location and union key for inspection. Count an unspecified certainty as included only in the reproducible baseline filter. Review it before publication as a verified relationship. If independent sources conflict, fork the view.",
+      "refs": [
+        0,
+        1
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Collapse cycles for placement",
+      "rule": "Run strongly connected components on the full active descent graph, before visual clipping. Condense each component to one placement block. Mark non-singletons and self-loops “cyclic descent”. Route internal arcs with separate ports and list every internal relationship. Preserve node IDs, dates, distinct worlds and erased statuses. In an isolated focus view, report clipped fellow members by name. A cycle can be a data defect or a represented paradox and needs review.",
+      "refs": [
+        1,
+        2
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Separate levels from generations",
+      "rule": "Sort the condensation graph topologically. For each non-root use one plus the maximum predecessor level as a lower bound for visual placement. Numeric generation differences require a consistent solution to g(child) − g(parent) = 1 across all paths of the chosen descent component. Propagate signed offsets from the focus across direct edges in both directions. On any inconsistency display layout levels, name the conflicting paths and suppress the numeric generation ruler for that component. Disconnected components receive independent origins.",
+      "refs": [
+        1,
+        2
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Define the cone",
+      "rule": "Compute ancestor and descendant searches independently, each with its own visited set, depth and directed adjacency. This avoids silently including cousins through a parent’s other children. One explicit expansion can add partners as context, without further expansion from them. Show counted continuation stubs at the frontier. Overlay-only edges, substitute identities and ancestor links of unknown span remain inspectable outside direct-generation counts.",
+      "refs": [
+        0,
+        1
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Reflow rather than translate",
+      "rule": "Preserve relative row order from the full layout, then sweep forward and backward by median adjacent rank positions. Accept only swaps reducing the lexicographic cost of crossings, bends and displacement under hard separation of measured boxes. Rebuild union ports, busY, child drops, capsule extents, bands, labels and hit rectangles from the final coordinates. Reserve a gutter for returning links. Use a family incidence matrix with parent and child glyphs if a dense row cannot fit. Selecting a cell reveals its supporting union or edge.",
+      "refs": [
+        0,
+        2,
+        3
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Keep viewpoints reversible",
+      "rule": "Store the selected node, world, provenance lens, cone depths and origin of the ruler. Rebuild descent only when a hypothesis or world changes its included claims. Display competing or erased branches in named side views. A graphic toggle for overlays never changes the structural graph or the selected person.",
+      "refs": [
+        0,
+        1
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "audit": {
+    "evidence": "primary",
+    "scope": "repository",
+    "files": "data/{sheet}/geography.json",
+    "definition": "Each file independently. All nodes, no identity contraction or world filtering. For accepted unions use every ordered partner-child pair. Add accepted parent and secret-parent edges. Accept missing certainty or canonical. Deduplicate by endpoint pair. Compute each reflexive reachable set by graph traversal. Group nodes by mutual reachability and include singleton loops in cycles.",
+    "totals": {
+      "charts": 18,
+      "nodes": 708,
+      "directPairs": 521,
+      "components": 707
+    },
+    "bySheet": [
+      {
+        "sheet": "asoiaf-genealogy",
+        "nodes": 46,
+        "directPairs": 52,
+        "components": 46,
+        "cycles": []
+      },
+      {
+        "sheet": "broken-earth-genealogy",
+        "nodes": 21,
+        "directPairs": 6,
+        "components": 21,
+        "cycles": []
+      },
+      {
+        "sheet": "dark-genealogy",
+        "nodes": 55,
+        "directPairs": 50,
+        "components": 54,
+        "cycles": [
+          [
+            "charlotte",
+            "elisabeth"
+          ]
+        ]
+      },
+      {
+        "sheet": "dune-genealogy",
+        "nodes": 42,
+        "directPairs": 32,
+        "components": 42,
+        "cycles": []
+      },
+      {
+        "sheet": "elderlings-genealogy",
+        "nodes": 43,
+        "directPairs": 31,
+        "components": 43,
+        "cycles": []
+      },
+      {
+        "sheet": "first-law-genealogy",
+        "nodes": 36,
+        "directPairs": 18,
+        "components": 36,
+        "cycles": []
+      },
+      {
+        "sheet": "green-bone-genealogy",
+        "nodes": 24,
+        "directPairs": 18,
+        "components": 24,
+        "cycles": []
+      },
+      {
+        "sheet": "hyperion-genealogy",
+        "nodes": 24,
+        "directPairs": 13,
+        "components": 24,
+        "cycles": []
+      },
+      {
+        "sheet": "little-big-genealogy",
+        "nodes": 32,
+        "directPairs": 34,
+        "components": 32,
+        "cycles": []
+      },
+      {
+        "sheet": "malazan-genealogy",
+        "nodes": 60,
+        "directPairs": 37,
+        "components": 60,
+        "cycles": []
+      },
+      {
+        "sheet": "middle-earth-genealogy",
+        "nodes": 48,
+        "directPairs": 32,
+        "components": 48,
+        "cycles": []
+      },
+      {
+        "sheet": "odyssey-genealogy",
+        "nodes": 59,
+        "directPairs": 49,
+        "components": 59,
+        "cycles": []
+      },
+      {
+        "sheet": "red-rising-genealogy",
+        "nodes": 59,
+        "directPairs": 54,
+        "components": 59,
+        "cycles": []
+      },
+      {
+        "sheet": "second-apocalypse-genealogy",
+        "nodes": 35,
+        "directPairs": 25,
+        "components": 35,
+        "cycles": []
+      },
+      {
+        "sheet": "solar-cycle-genealogy",
+        "nodes": 41,
+        "directPairs": 16,
+        "components": 41,
+        "cycles": []
+      },
+      {
+        "sheet": "vineland-genealogy",
+        "nodes": 26,
+        "directPairs": 21,
+        "components": 26,
+        "cycles": []
+      },
+      {
+        "sheet": "wheel-of-time-genealogy",
+        "nodes": 34,
+        "directPairs": 15,
+        "components": 34,
+        "cycles": []
+      },
+      {
+        "sheet": "zafon-genealogy",
+        "nodes": 23,
+        "directPairs": 18,
+        "components": 23,
+        "cycles": []
+      }
+    ]
+  },
+  "layout": {
+    "rankInput": [
+      "union.children",
+      "parent",
+      "secret-parent"
+    ],
+    "excludedCertainties": [
+      "inferred",
+      "disputed",
+      "false-belief"
+    ],
+    "projectionKeys": [
+      "sheet",
+      "nodeId",
+      "world",
+      "hypothesis",
+      "relation",
+      "depthUp",
+      "depthDown"
+    ],
+    "cycleDisplay": "explicit-members",
+    "orderCost": [
+      "crossings",
+      "bends",
+      "displacement",
+      "stableId"
+    ],
+    "fallback": "individual-by-family matrix",
+    "depthUnit": "direct edge before condensation",
+    "distanceIfRepeated": "minimum directed hop count for navigation alone",
+    "contract": "A layout block is never an identity. Reuse persisted IDs for selections, recompute every position-dependent path."
+  },
+  "checks": [
+    {
+      "id": "descendant-loop",
+      "action": "Remove the bootstrap overlays in Dark and recompute direct descent.",
+      "expected": "Fifty-five nodes yield 54 components. Charlotte and Elisabeth retain both directed relations. No integer ruler can satisfy both +1 constraints.",
+      "fixture": {
+        "sheet": "dark-genealogy",
+        "expectedComponent": [
+          "charlotte",
+          "elisabeth"
+        ],
+        "expectedOutside": [
+          "charlotte-o"
+        ]
+      }
+    },
+    {
+      "id": "focus",
+      "action": "Open the ancestors of Charlotte with depth 1.",
+      "expected": "Show Elisabeth and Noah. Expanding the same direction terminates even when Charlotte is reached again. Franziska stays out of an ancestors-only query.",
+      "fixture": {
+        "focus": "charlotte",
+        "depthUp": 1,
+        "depthDown": 0,
+        "parents": [
+          "elisabeth",
+          "noah"
+        ]
+      }
+    },
+    {
+      "id": "substitution",
+      "action": "Inspect Lilac with descent enabled.",
+      "expected": "George Mouse and Sophie enter the direct parent set. Smoky’s belief and the changeling remain separately inspectable.",
+      "fixture": {
+        "focus": "lilac",
+        "parents": [
+          "george-mouse",
+          "sophie"
+        ],
+        "excluded": [
+          "smoky",
+          "changeling"
+        ]
+      }
+    },
+    {
+      "id": "overlay",
+      "action": "Turn on possession while Dancer is selected.",
+      "expected": "Apsalar becomes reachable by the possession relation without merging her card or adding a generation.",
+      "fixture": {
+        "from": "dancer",
+        "to": "apsalar",
+        "kind": "possession"
+      }
+    },
+    {
+      "id": "inconsistent-dag",
+      "action": "Try a synthetic graph in which A parents both B and C, and B also parents C.",
+      "expected": "All three components are singletons. The ruler still fails because the two paths from A to C demand different generation distances.",
+      "fixture": {
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ],
+        "expectedDistances": [
+          1,
+          2
+        ],
+        "numericRuler": false
+      }
+    }
+  ],
+  "limits": "The census measures the supplied charts under one stated filter. It cannot establish biological parentage, exclude other loops after identity reconciliation or verify a novel’s chronology. The component test and stricter rank-consistency test answer different questions."
+}

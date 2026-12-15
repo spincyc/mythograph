@@ -556,6 +556,90 @@
       ],
       "confidence": "High for novel passages. Later Border Trilogy episodes with only secondary checks are marked individually.",
       "summary": "Separate two government contracts and the ferry takeover from kinship. Preserve the missing generation in the Grady household and competing labels for Alfonsa."
+    },
+    {
+      "path": "research/methodology/scale-breaks.json",
+      "brief": "research/methodology/scale-breaks.md",
+      "track": "methodology",
+      "wave": 2,
+      "status": "review-ready",
+      "title": "Reading a broken axis without inventing elapsed time",
+      "targets": [
+        "middle-earth-timeline",
+        "first-law-timeline",
+        "ulysses-timeline",
+        "atlas/render/timeline-layout.js"
+      ],
+      "confidence": "high for the measured projection, proposed for interaction",
+      "summary": "Keep a segment key with every cursor and show what each interval measures. An axis can change its allocation while the selected scene, evidence and date remain fixed. The most dangerous case is a blank gap that still returns a precise date."
+    },
+    {
+      "path": "research/methodology/narrative-projections.json",
+      "brief": "research/methodology/narrative-projections.md",
+      "track": "methodology",
+      "wave": 2,
+      "status": "review-ready",
+      "title": "One occurrence, several tellings and two clocks",
+      "targets": [
+        "odyssey-timeline",
+        "broken-earth-timeline",
+        "covenant-timeline",
+        "middle-earth-timeline",
+        "atlas/reader/journeys-ui.js",
+        "atlas/render/timeline-layout.js"
+      ],
+      "confidence": "high for primary exemplars and repository readings, proposed for model extensions",
+      "summary": "Keep story events, passages that tell them, and clock observations in separate tables. In the Odyssey, five passages about a single murder make a particularly sharp test. Switching views should change the relevant count and label it explicitly."
+    },
+    {
+      "path": "research/methodology/cyclic-genealogies.json",
+      "brief": "research/methodology/cyclic-genealogies.md",
+      "track": "methodology",
+      "wave": 2,
+      "status": "review-ready",
+      "title": "A movable pedigree with a ruler that can decline to count",
+      "targets": [
+        "asoiaf-genealogy",
+        "broken-earth-genealogy",
+        "dark-genealogy",
+        "dune-genealogy",
+        "elderlings-genealogy",
+        "first-law-genealogy",
+        "green-bone-genealogy",
+        "hyperion-genealogy",
+        "little-big-genealogy",
+        "malazan-genealogy",
+        "middle-earth-genealogy",
+        "odyssey-genealogy",
+        "red-rising-genealogy",
+        "second-apocalypse-genealogy",
+        "solar-cycle-genealogy",
+        "vineland-genealogy",
+        "wheel-of-time-genealogy",
+        "zafon-genealogy",
+        "atlas/render/genealogy.js"
+      ],
+      "confidence": "high for the component census under the published filter, provisional for reflow",
+      "summary": "A direct-descent projection of all 18 charts yields 521 distinct ordered pairs across 708 cards. One nontrivial strongly connected component survives even with every bootstrap overlay turned off. Charlotte and Elisabeth are each reached through a union. Display this contradiction in rank explicitly and keep both people selectable."
+    },
+    {
+      "path": "research/methodology/interpretive-evidence.json",
+      "brief": "research/methodology/interpretive-evidence.md",
+      "track": "methodology",
+      "wave": 2,
+      "status": "review-ready",
+      "title": "Showing what changes when a reading changes",
+      "targets": [
+        "sorcerers-house-timeline",
+        "dark-genealogy",
+        "first-law-timeline",
+        "foundation-timeline",
+        "studies/letters/index.html",
+        "studies/loops/index.html",
+        "data/citations.json"
+      ],
+      "confidence": "high for source-field census, proposed for mark grammar",
+      "summary": "A date range, a disputed author and a person erased in one world need three different encodings. Split each claim into a witness, a proposition and a scope. Show the exact consequences of changing one supposition and keep a path back to the passage."
     }
   ],
   "batches": [
@@ -637,6 +721,17 @@
         "research/chronology/order-other-fantasy.json",
         "research/genealogy/new-company.json",
         "research/genealogy/new-borderlands.json"
+      ]
+    },
+    {
+      "wave": 2,
+      "title": "Specify reversible scales, cyclic descent and evidence controls",
+      "findings": "Preserve the selected occurrence when reprojecting. A compressed gap has no inverse date. A rank inside a cycle cannot serve as a generation count. Disable numeric readings wherever the relevant constraint fails.",
+      "paths": [
+        "research/methodology/scale-breaks.json",
+        "research/methodology/narrative-projections.json",
+        "research/methodology/cyclic-genealogies.json",
+        "research/methodology/interpretive-evidence.json"
       ]
     }
   ]

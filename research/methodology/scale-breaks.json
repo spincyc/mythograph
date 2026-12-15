@@ -1,0 +1,248 @@
+{
+  "title": "Reading a broken axis without inventing elapsed time",
+  "targets": [
+    "middle-earth-timeline",
+    "first-law-timeline",
+    "ulysses-timeline",
+    "atlas/render/timeline-layout.js"
+  ],
+  "confidence": "high for the measured projection, proposed for interaction",
+  "summary": "Keep a segment key with every cursor and show what each interval measures. An axis can change its allocation while the selected scene, evidence and date remain fixed. The most dangerous case is a blank gap that still returns a precise date.",
+  "wave": 2,
+  "status": "proposal",
+  "baselineRevision": "a27137ebc4820d3baa693905627d3e682ca89366",
+  "evidenceKey": {
+    "primary": "Direct inspection of an artifact, original paper or specification, scoped to that artifact.",
+    "secondary": "Scholarly or curatorial interpretation.",
+    "inferred": "Atlas design recommendation. Local refs index sources from zero.",
+    "disputed": "Alternative readings or incompatible assertions. Preserve each separately."
+  },
+  "sources": [
+    {
+      "type": "primary",
+      "label": "Priestley · A chart of biography",
+      "url": "https://wellcomecollection.org/works/vsfs2wzg",
+      "locator": "1765 chart, horizontal lives",
+      "finding": "Aligned lifespans let the eye compare coexistence across a common ruler."
+    },
+    {
+      "type": "primary",
+      "label": "Playfair · The Commercial and Political Atlas",
+      "url": "https://wellcomecollection.org/works/kau5c9ny",
+      "locator": "1786 edition, trade plates",
+      "finding": "The copperplate trade series provide a precedent for comparing related quantities against a shared abscissa."
+    },
+    {
+      "type": "secondary",
+      "label": "Tufte · The Visual Display of Quantitative Information",
+      "url": "https://www.edwardtufte.com/book/the-visual-display-of-quantitative-information/",
+      "locator": "2nd ed., ch. 2, Graphical Integrity",
+      "finding": "The relation between drawn magnitude and represented magnitude deserves a separate audit from the accuracy of labels."
+    },
+    {
+      "type": "primary",
+      "label": "Marey · La méthode graphique",
+      "url": "https://fr.wikisource.org/wiki/La_m%C3%A9thode_graphique/II",
+      "locator": "1885 ed., ch. II, fig. 7, Paris–Lyon",
+      "finding": "Marey credits Ibry for this railway method. With elapsed time and distance on calibrated axes, inclination carries information about velocity."
+    },
+    {
+      "type": "secondary",
+      "label": "Minard via Tufte · Carte figurative",
+      "url": "https://www.edwardtufte.com/product/napoleons-march-french-and-english-translation/",
+      "locator": "1869 Russian campaign graphic, band and temperature trace",
+      "finding": "Width encodes troop count at a position. The temperature series below is tied to the return path."
+    }
+  ],
+  "baseline": [
+    {
+      "path": "atlas/render/timeline-layout.js",
+      "locator": "createScale, mapInSeg and project",
+      "finding": "The supplied scale takes a positive weight per segment, applies a minimum before renormalization and rounds boundaries. A preferred segment resolves shared endpoints. Out-of-range values fall back to a nearest endpoint.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/middle-earth-timeline/geography.json",
+      "locator": "scale.segments, ta-long and ta-war",
+      "finding": "The two adjacent intervals use the same endpoint 400, unequal weights and an 18-unit gap. The declared unit is era.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/first-law-timeline/geography.json",
+      "locator": "fl-made-monster",
+      "finding": "The disputed event uses t 88 and tAlt 150 in different segments. Both labels are available.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/ulysses-timeline/geography.json",
+      "locator": "ul-ep18 and clock",
+      "finding": "The late event uses 1560 minutes, already on June 17. Its date gives only an approximate hour.",
+      "evidence": "primary",
+      "scope": "repository"
+    }
+  ],
+  "rules": [
+    {
+      "id": "Classify the ruler",
+      "rule": "Require a unit contract for every segment. Only a calibrated linear metric supports a constant duration per screen unit. Label equal-step ranks “sequence”, unequal editorial widths “expanded by scene” and a logarithmic scale “log, detail near start”. Preserve a one-line overview with the same cursor and a fixed scale. For a named era lacking dates, support rank differences alone.",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Allocate once per view",
+      "rule": "Starting with the current projector, preserve each supplied break and its paired endpoints. On a focus change assign explicit positive weights, recompute all p0 and p1 values and redraw both rulers, spans, routes, labels and hit regions in one transaction. Use the returned intervals as the source of actual widths. Keep a pinned event at its earlier screen coordinate by translation where bounds permit. Collapse to a scrollable axis when gaps and required labels cannot fit.",
+      "refs": [
+        0,
+        2
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Separate the gap from its explanation",
+      "rule": "Place // at the gap centre with two end ticks. Accessible text names both segments and says “scale changes”, “calendar changes” or “interval omitted” according to evidence. An omitted interval with comparable bounds may state its duration. A shared endpoint has no missing time. A change in scale without a blank still gets a scale label. A range crossing a break has clipped ends and a keyed continuation across it.",
+      "refs": [
+        1,
+        2
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Invert without snapping",
+      "rule": "Undo pan, zoom and axis reversal. Search sorted pixel intervals for the selected segment. Inside an open gap, return both nearby boundaries and suspend the cursor. At a touching boundary require a segment key or present both. Invert the local mapping with log1p and expm1 for stability. Never pass a gap to the current nearest-boundary fallback. Retain the underlying event ID through rounded ties. A zero-span segment offers an event picker.",
+      "refs": [
+        2,
+        3
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Police apparent speed and quantity",
+      "rule": "Permit slopes as speed only when both axes are linear, metric and continuous over the full leg and the source supports a path between observations. With an ordered sequence of ports, label the ordinate “stop index”. A dotted connector can join reported visits. Maintain constant width for a party of unknown size and identify any separately measured series with its own unit and key.",
+      "refs": [
+        3,
+        4
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Compare projections by replay",
+      "rule": "Pin the same source interval in full and focused views. For linear segments display the measured units per 100 drawing units. Mark changes at each boundary. In a log view show values at tick positions and use endpoints for differences. Exports include the scale legend, view limits, cut descriptions and weights.",
+      "refs": [
+        0,
+        2
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "projection": {
+    "key": [
+      "sheet",
+      "axis",
+      "segment",
+      "t"
+    ],
+    "unitKinds": [
+      "linear-metric",
+      "log-metric",
+      "ordinal",
+      "editorial-era"
+    ],
+    "gapKinds": [
+      "scale-change",
+      "calendar-change",
+      "omitted-interval",
+      "unclassified"
+    ],
+    "inverseResults": [
+      "point",
+      "ambiguous",
+      "gap",
+      "outside",
+      "collapsed"
+    ],
+    "equations": {
+      "budget": "A = right - left - breakGap × numberOfInteriorBreaks",
+      "layout": "q_i = max(min(64, A / n), A × w_i / sum(w)), width_i = A × q_i / sum(q)",
+      "condition": "A >= 80, n >= 1, w_i > 0, p1 > p0, t1 != t0, knee > 0. For narrower A the current engine floors A to 80. Reflow or scroll before inversion.",
+      "normalize": "s = t1 - t0, r = (t - t0) / s, 0 <= r <= 1",
+      "linear": "u = r",
+      "log": "u = log1p(abs(s) × r / knee) / log1p(abs(s) / knee)",
+      "screen": "p = p0 + u × (p1 - p0), replace p by left + right - p when inverted",
+      "decode": "u = (p - p0) / (p1 - p0) after undoing inversion",
+      "linearInverse": "t = t0 + u × s",
+      "logInverse": "t = t0 + sign(s) × knee × expm1(u × log1p(abs(s) / knee))",
+      "resolution": "If rendered to tenths, invert clipped p ± 0.05 as an interval, retaining all coincident IDs. Read original t from a selected event."
+    }
+  },
+  "checks": [
+    {
+      "id": "boundary",
+      "action": "Project 400 with ta-long and then ta-war on the unmodified Middle-earth axis.",
+      "expected": "The existing createScale yields 950.2 and 968.2. A pointer at 959.2 must report a scale break. The shared layout value alone gives no duration in years.",
+      "fixture": {
+        "sheet": "middle-earth-timeline",
+        "t": 400,
+        "segments": [
+          "ta-long",
+          "ta-war"
+        ],
+        "observed": [
+          950.2,
+          968.2
+        ],
+        "gapProbe": 959.2,
+        "expectedKind": "gap"
+      }
+    },
+    {
+      "id": "alternative",
+      "action": "Select both placements for fl-made-monster.",
+      "expected": "The observed default x values are 270.4 and 385. Render two labelled alternatives linked to one ID. Do not fill the intervening years.",
+      "fixture": {
+        "sheet": "first-law-timeline",
+        "id": "fl-made-monster",
+        "t": 88,
+        "tAlt": 150,
+        "observed": [
+          270.4,
+          385
+        ],
+        "mode": "alternatives"
+      }
+    },
+    {
+      "id": "log",
+      "action": "Exercise a synthetic descending log segment at its midpoint in pixels.",
+      "expected": "The unrounded inverse returns 90, halfway across the logarithmic display of a 99-unit interval. Endpoints round-trip.",
+      "fixture": {
+        "t0": 99,
+        "t1": 0,
+        "p0": 0,
+        "p1": 100,
+        "knee": 1,
+        "p": 50,
+        "expected": 90,
+        "tolerance": 1e-9
+      }
+    },
+    {
+      "id": "clock",
+      "action": "Move to ul-ep18.",
+      "expected": "Show the next day and around 02:00, preserving the qualifier. Stepping backward over midnight updates the day count.",
+      "fixture": {
+        "id": "ul-ep18",
+        "t": 1560,
+        "dayOffset": 1,
+        "minuteOfDay": 120
+      }
+    }
+  ],
+  "limits": "The two x-coordinate pairs were measured with the stock createScale at revision a27137e. The inverse, focal reallocation and gap response are proposals. Coordinates use drawing units."
+}
