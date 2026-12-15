@@ -1,0 +1,1727 @@
+{
+  "title": "Wolfe and Crowley · The shape of an address",
+  "summary": "A letter expects an absent reader, an autobiography anticipates disbelief, a visitor interrupts a reading and a gesture substitutes for a sentence. These five plates track what each mode can carry across a distance.",
+  "targets": [
+    "wizard-knight-timeline",
+    "sorcerers-house-timeline",
+    "pirate-freedom-timeline",
+    "little-big-timeline",
+    "aegypt-timeline"
+  ],
+  "confidence": "High for the specified observations within their cited witnesses. Reading bands, comparison edges and view filters are editorial. Check each limit before import.",
+  "version": 2,
+  "contract": {
+    "scope": "Analytical proposals in the Wave 4 node and edge format. Archetype names the applicable existing grammar. Related proposals are design crosswalks and require adaptation to their own schemas. Cited marks are independent of reader anchors. Timeline event labels are for navigation. Local evidence does not certify every part of a linked event.",
+    "identity": "Scope node and edge IDs by plate ID. Source references index both sources and citations, beginning at zero. Column and row indices begin at zero. Order in the node array is keyboard and reading order.",
+    "evidence": "Primary identifies direct textual or paratextual evidence, including statements that may be wrong. Secondary describes scholarship or guides. Inferred marks and paths encode an editorial relationship. Disputed preserves a rival claim as a separate mark.",
+    "geometry": "Categorical small multiples in SVG viewBox units or unscaled Canvas CSS pixels. Column centres x=132+224*c, row centres y=100+128*r. Each cell owns a 184 by 76 label box. A marker sits 8 units inside the top left. Use 14-unit type at 18 leading, wrap by word, expand the row pitch for all views before placing any edge if three lines fail. Full notes belong in the linked table.",
+    "routing": "Each connector leaves through a horizontal box side. Use the nearest free vertical gutter midway between columns, then the gutter 64 units above or below the row. Reserve distinct tracks 6 units apart. Widen a 40-unit horizontal gap or 52-unit vertical gap if demand reaches its width minus 12. Reroute all views together. Never enter another label rectangle. Keep edge text in a numbered key.",
+    "state": "Filter nodes by layer, then edges by their layer and both endpoints. The array order of each view is preserved in tests. Filtering retains coordinates. Keep a hidden selection in a breadcrumb and announce it as filtered. Restore focus on return. Keys Home, End, previous and next operate on the visible list. Export the selected lens and evidence key.",
+    "marks": "Label primary with a solid point, secondary with an open square, inferred with a dashed line and disputed with a question mark. Paths connect observations for the stated reason. Use arrows only for explicitly directional relationships. An empty slot has no evidentiary value."
+  },
+  "sources": [
+    "https://us.macmillan.com/books/9781250210401/theknight/",
+    "https://us.macmillan.com/books/9781429991773/thesorcerershouse/",
+    "https://us.macmillan.com/books/9780765318794/piratefreedom/",
+    "https://littlebig25.com/LB25bk1ch1.pdf",
+    "https://littlebig25.com/LB25-SampleChapter6.2--6Feb2013.pdf",
+    "https://www.everand.com/book/587272993/D%C3%A6monomania"
+  ],
+  "citations": [
+    {
+      "url": "https://us.macmillan.com/books/9781250210401/theknight/",
+      "type": "primary",
+      "label": "Gene Wolfe, The Knight 1, Macmillan excerpt"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781429991773/thesorcerershouse/",
+      "type": "primary",
+      "label": "Gene Wolfe, The Sorcerer’s House, Tor, 2010, letter 1"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9780765318794/piratefreedom/",
+      "type": "primary",
+      "label": "Gene Wolfe, Pirate Freedom, Tor Books, publisher’s excerpt, ch. 1"
+    },
+    {
+      "url": "https://littlebig25.com/LB25bk1ch1.pdf",
+      "type": "primary",
+      "label": "John Crowley, Little, Big, anniversary sample, I.1, walk and first meeting"
+    },
+    {
+      "url": "https://littlebig25.com/LB25-SampleChapter6.2--6Feb2013.pdf",
+      "type": "primary",
+      "label": "John Crowley, Little, Big, anniversary sample, VI.2, Sophie’s visitor and the meeting"
+    },
+    {
+      "url": "https://www.everand.com/book/587272993/D%C3%A6monomania",
+      "type": "primary",
+      "label": "John Crowley, Dæmonomania, ISBN 9781468303971, opening, Everand excerpt"
+    }
+  ],
+  "plates": [
+    {
+      "id": "wizard-knight-epistemic",
+      "title": "The Wizard Knight · The letter to Ben",
+      "archetype": "epistemic",
+      "target": "wizard-knight-timeline",
+      "question": "What is the difference between seeing Ben and reaching him?",
+      "anchors": [
+        {
+          "event": "wk-minnesota",
+          "name": "The Walk from the Cabin",
+          "relation": "cabin memory"
+        },
+        {
+          "event": "wk-disiri-gift",
+          "name": "Disiri’s Gift",
+          "relation": "subsequent context"
+        }
+      ],
+      "layout": {
+        "projection": "epistemic",
+        "columns": [
+          "Invitation",
+          "Past scene",
+          "Break",
+          "Afterward"
+        ],
+        "rows": [
+          "Writing",
+          "Sight",
+          "Touch",
+          "Inference"
+        ],
+        "rule": "Connect the writing row to the projected battlefield recollection with a backward hook. Lay out the cabin sequence underneath. A blank interval after the grabbing has no duration scale.",
+        "width": 936,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "letter",
+          "name": "Possible delivery",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "The writer now sees an opportunity to reach his brother.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "The Knight 1, Dear Ben · opening two paragraphs"
+        },
+        {
+          "id": "field",
+          "name": "Battlefield glimpse",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "context",
+          "note": "He interrupts his own account of seeing Ben by a fire.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "The Knight 1, Dear Ben · opening two paragraphs"
+        },
+        {
+          "id": "cabin",
+          "name": "Leaving the child",
+          "column": 0,
+          "row": 1,
+          "x": 132,
+          "y": 228,
+          "layer": "base",
+          "note": "Ben is expected back the next day.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · return to cabin day, changing clouds"
+        },
+        {
+          "id": "clouds",
+          "name": "Flying castle",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "The child pursues a form that keeps its shape.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · return to cabin day, changing clouds"
+        },
+        {
+          "id": "stone",
+          "name": "Cloud or stone?",
+          "column": 1,
+          "row": 3,
+          "x": 356,
+          "y": 484,
+          "layer": "context",
+          "note": "Appearance conflicts with his explanation.",
+          "evidence": "disputed",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · return to cabin day, changing clouds"
+        },
+        {
+          "id": "hands",
+          "name": "Hands in darkness",
+          "column": 2,
+          "row": 2,
+          "x": 580,
+          "y": 356,
+          "layer": "base",
+          "note": "Physical contact and the mention of Aelfrice remain in memory.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · chase at night and waking in cave"
+        },
+        {
+          "id": "cave",
+          "name": "Sea cave",
+          "column": 3,
+          "row": 1,
+          "x": 804,
+          "y": 228,
+          "layer": "base",
+          "note": "On waking, he has to ask where he is.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · chase at night and waking in cave"
+        },
+        {
+          "id": "received",
+          "name": "Delivery unconfirmed",
+          "column": 3,
+          "row": 0,
+          "x": 804,
+          "y": 100,
+          "layer": "context",
+          "note": "A possible channel leaves the reading of the letter open.",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "The Knight 1, Dear Ben · opening two paragraphs"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "letter",
+          "to": "field",
+          "kind": "motive",
+          "label": "Possible stimulus",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "The Knight 1, Dear Ben · opening two paragraphs"
+        },
+        {
+          "id": "e2",
+          "from": "letter",
+          "to": "cabin",
+          "kind": "recollection",
+          "label": "Appeal to shared knowledge",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "The Knight 1, Dear Ben · opening two paragraphs / Chapter 1 · return to cabin day, changing clouds"
+        },
+        {
+          "id": "e3",
+          "from": "cabin",
+          "to": "clouds",
+          "kind": "sequence",
+          "label": "After separation",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · return to cabin day, changing clouds"
+        },
+        {
+          "id": "e4",
+          "from": "clouds",
+          "to": "stone",
+          "kind": "doubt",
+          "label": "Changing interpretation",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · return to cabin day, changing clouds"
+        },
+        {
+          "id": "e5",
+          "from": "clouds",
+          "to": "hands",
+          "kind": "sequence",
+          "label": "After dark",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · return to cabin day, changing clouds / Chapter 1 · chase at night and waking in cave"
+        },
+        {
+          "id": "e6",
+          "from": "hands",
+          "to": "cave",
+          "kind": "ellipsis",
+          "label": "Gap before waking",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · chase at night and waking in cave"
+        },
+        {
+          "id": "e7",
+          "from": "letter",
+          "to": "received",
+          "kind": "limit",
+          "label": "No receipt shown",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "The Knight 1, Dear Ben · opening two paragraphs"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "The letter opens twice. First the writer imagines its future arrival, then he solicits recognition of an ordinary past. The interrupted battlefield recollection threatens to collapse that distance too early. Hide it to follow the child, then bring it back to see how the adult controls the order of explanation."
+      },
+      "limit": "The cave conversation reports perception. The shape of a cloud and the mention of Aelfrice do not fix an astronomical location or date for the transition.",
+      "interaction": {
+        "select": "letter",
+        "compare": "field",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Selecting the battlefield must return to the writing lane. It cannot place Ben at the cabin after his departure or mark the letter as delivered."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "letter",
+            "field",
+            "cabin",
+            "clouds",
+            "stone",
+            "hands",
+            "cave",
+            "received"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "letter",
+            "cabin",
+            "clouds",
+            "hands",
+            "cave"
+          ],
+          "visibleEdges": [
+            "e2",
+            "e3",
+            "e5",
+            "e6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sorcerers-house-flow",
+      "title": "The Sorcerer’s House · The means of reply",
+      "archetype": "flow",
+      "target": "sorcerers-house-timeline",
+      "question": "How does Bax construct a channel on which others can answer him?",
+      "anchors": [
+        {
+          "event": "sh-arrival",
+          "name": "Bax Writes to Shell",
+          "relation": "opening letter"
+        },
+        {
+          "event": "sh-retro-deed",
+          "name": "The Deed to Black House",
+          "relation": "next documentary context"
+        },
+        {
+          "event": "sh-shell",
+          "name": "Shell’s Report",
+          "relation": "later report by the recipient"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "consequence-ledger",
+        "blueprint": "research/diagrams-v2/consequence-ledger.json",
+        "discriminator": "resource-ledger",
+        "adaptation": "Keep amounts and units local. Treat reported valuations, offers and effects as separate entries."
+      },
+      "layout": {
+        "projection": "flow",
+        "columns": [
+          "Constraint",
+          "Present response",
+          "Prospect"
+        ],
+        "rows": [
+          "Mail",
+          "Travel",
+          "Family",
+          "Return address"
+        ],
+        "rule": "Put material substitutions and hypothetical transfers in separate columns. Fold the address into a return path from the last row to the first, ending before receipt.",
+        "width": 712,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "promise",
+          "name": "Promise to Shell",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "Bax claims an obligation to write after release.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "No. 1, Your Old Cellmate · salutation and first paragraph"
+        },
+        {
+          "id": "paper",
+          "name": "Improvised stationery",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "base",
+          "note": "He substitutes purchased envelopes and notebook paper for unavailable motel supplies.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "No. 1, Your Old Cellmate · salutation and first paragraph"
+        },
+        {
+          "id": "bus",
+          "name": "No fare",
+          "column": 0,
+          "row": 1,
+          "x": 132,
+          "y": 228,
+          "layer": "base",
+          "note": "He reports unemployment and insufficient cash for a ticket.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Letter 1 · second paragraph on employment and allowance"
+        },
+        {
+          "id": "allowance",
+          "name": "Allowance pending",
+          "column": 2,
+          "row": 1,
+          "x": 580,
+          "y": 228,
+          "layer": "context",
+          "note": "Movement elsewhere is deferred until money arrives.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Letter 1 · second paragraph on employment and allowance"
+        },
+        {
+          "id": "brother",
+          "name": "Possible advance",
+          "column": 2,
+          "row": 2,
+          "x": 580,
+          "y": 356,
+          "layer": "context",
+          "note": "Three or four hundred is the desired range, with no stated transfer.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Letter 1 · second paragraph on employment and allowance"
+        },
+        {
+          "id": "address",
+          "name": "Riverman Inn",
+          "column": 1,
+          "row": 3,
+          "x": 356,
+          "y": 484,
+          "layer": "base",
+          "note": "Bax supplies 15 Riverpath Road, room 12.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Letter 1 · final offer and address before signature"
+        },
+        {
+          "id": "zip",
+          "name": "Incomplete address",
+          "column": 2,
+          "row": 3,
+          "x": 580,
+          "y": 484,
+          "layer": "context",
+          "note": "The sender says he lacks the postal code.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Letter 1 · final offer and address before signature"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "promise",
+          "to": "paper",
+          "kind": "means",
+          "label": "Promise kept in writing",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "No. 1, Your Old Cellmate · salutation and first paragraph"
+        },
+        {
+          "id": "e2",
+          "from": "bus",
+          "to": "allowance",
+          "kind": "waiting",
+          "label": "Travel depends on funds",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "Letter 1 · second paragraph on employment and allowance"
+        },
+        {
+          "id": "e3",
+          "from": "bus",
+          "to": "brother",
+          "kind": "comparison",
+          "label": "Alternative prospect",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "Letter 1 · second paragraph on employment and allowance"
+        },
+        {
+          "id": "e4",
+          "from": "paper",
+          "to": "address",
+          "kind": "channel",
+          "label": "Address in outgoing letter",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "No. 1, Your Old Cellmate · salutation and first paragraph / Letter 1 · final offer and address before signature"
+        },
+        {
+          "id": "e5",
+          "from": "address",
+          "to": "zip",
+          "kind": "limit",
+          "label": "Missing field",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "Letter 1 · final offer and address before signature"
+        },
+        {
+          "id": "e6",
+          "from": "address",
+          "to": "promise",
+          "kind": "reply",
+          "label": "Proposed return channel",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "Letter 1 · final offer and address before signature / No. 1, Your Old Cellmate · salutation and first paragraph"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "The paper lets Bax move information while he says that he cannot move himself. A reply could find a precise room in a named building even though the postal address lacks one component. Read the final line backward through the expenses in the second paragraph and the economies of letter writing become visible."
+      },
+      "limit": "These are self-reports from one letter. An address in a signature is weak evidence for ownership. Keep the later deed and Shell’s report as separate witnesses.",
+      "interaction": {
+        "select": "promise",
+        "compare": "allowance",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Suppress prospects. The outgoing letter and room number remain connected. No funds, reply or property rights may be credited on that basis."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "promise",
+            "paper",
+            "bus",
+            "allowance",
+            "brother",
+            "address",
+            "zip"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "promise",
+            "paper",
+            "bus",
+            "address"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e4",
+            "e6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pirate-freedom-matrix",
+      "title": "Pirate Freedom · The interruption after the novitiate",
+      "archetype": "matrix",
+      "target": "pirate-freedom-timeline",
+      "question": "Where does the narrator repair his own chronology?",
+      "anchors": [
+        {
+          "event": "pf-nj-cuba",
+          "name": "A Casino in Havana",
+          "relation": "move to Cuba"
+        },
+        {
+          "event": "pf-monastery",
+          "name": "Working with Ignacio",
+          "relation": "school to order"
+        },
+        {
+          "event": "pf-gate-slip",
+          "name": "Chris Enters Colonial Havana",
+          "relation": "later temporal question"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "motif-concordance",
+        "blueprint": "research/diagrams-v2/motif-concordance.json",
+        "discriminator": "motif-concordance",
+        "adaptation": "This reading connects concepts. A lexical projection additionally needs edition text, hashes and token offsets."
+      },
+      "layout": {
+        "projection": "matrix",
+        "columns": [
+          "Introduction",
+          "Move",
+          "Decision",
+          "Correction",
+          "Afterward"
+        ],
+        "rows": [
+          "Narration",
+          "School",
+          "Father",
+          "Calendar"
+        ],
+        "rule": "Use discourse order across the columns. For story order, thread the corrected holidays back between arrival and decision. Keep the current writing occasion outside both school bands.",
+        "width": 1160,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "evening",
+          "name": "Evenings",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "Writing follows work at the Youth Center.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Pirate Freedom 1 · evenings and reason for writing"
+        },
+        {
+          "id": "ten",
+          "name": "Move to Cuba",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "Chris qualifies his age estimate of ten.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Chapter 1 · move to Havana, school closing and novice decision"
+        },
+        {
+          "id": "duration",
+          "name": "Three or four",
+          "column": 1,
+          "row": 3,
+          "x": 356,
+          "y": 484,
+          "layer": "context",
+          "note": "The years before the novitiate remain approximate.",
+          "evidence": "disputed",
+          "refs": [
+            2
+          ],
+          "locator": "Chapter 1 · move to Havana, school closing and novice decision"
+        },
+        {
+          "id": "decision",
+          "name": "School abandoned",
+          "column": 2,
+          "row": 1,
+          "x": 580,
+          "y": 228,
+          "layer": "base",
+          "note": "Families who object to entry into the order can collect their sons.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Chapter 1 · move to Havana, school closing and novice decision"
+        },
+        {
+          "id": "absence",
+          "name": "Father absent",
+          "column": 2,
+          "row": 2,
+          "x": 580,
+          "y": 356,
+          "layer": "base",
+          "note": "Chris remains and becomes a novice.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Chapter 1 · move to Havana, school closing and novice decision"
+        },
+        {
+          "id": "repair",
+          "name": "Backtrack",
+          "column": 3,
+          "row": 0,
+          "x": 804,
+          "y": 100,
+          "layer": "context",
+          "note": "He calls attention to having gone too far in the story.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Chapter 1 · explicit backtrack about holidays and later explanation"
+        },
+        {
+          "id": "holidays",
+          "name": "Earlier visits",
+          "column": 3,
+          "row": 3,
+          "x": 804,
+          "y": 484,
+          "layer": "context",
+          "note": "Some holidays and eight weeks each summer preceded that change.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Chapter 1 · explicit backtrack about holidays and later explanation"
+        },
+        {
+          "id": "letters",
+          "name": "Silence",
+          "column": 4,
+          "row": 2,
+          "x": 1028,
+          "y": 356,
+          "layer": "base",
+          "note": "Visits cease and no letters come from his father.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Chapter 1 · explicit backtrack about holidays and later explanation"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "evening",
+          "to": "ten",
+          "kind": "narration",
+          "label": "Written retrospect",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Pirate Freedom 1 · evenings and reason for writing / Chapter 1 · move to Havana, school closing and novice decision"
+        },
+        {
+          "id": "e2",
+          "from": "ten",
+          "to": "duration",
+          "kind": "uncertainty",
+          "label": "Estimate",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Chapter 1 · move to Havana, school closing and novice decision"
+        },
+        {
+          "id": "e3",
+          "from": "ten",
+          "to": "decision",
+          "kind": "sequence",
+          "label": "Institutional change",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Chapter 1 · move to Havana, school closing and novice decision"
+        },
+        {
+          "id": "e4",
+          "from": "decision",
+          "to": "absence",
+          "kind": "outcome",
+          "label": "Remaining behind",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Chapter 1 · move to Havana, school closing and novice decision"
+        },
+        {
+          "id": "e5",
+          "from": "absence",
+          "to": "repair",
+          "kind": "narration",
+          "label": "Narrator interrupts",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Chapter 1 · move to Havana, school closing and novice decision / Chapter 1 · explicit backtrack about holidays and later explanation"
+        },
+        {
+          "id": "e6",
+          "from": "repair",
+          "to": "holidays",
+          "kind": "recall",
+          "label": "Correction",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Chapter 1 · explicit backtrack about holidays and later explanation"
+        },
+        {
+          "id": "e7",
+          "from": "holidays",
+          "to": "decision",
+          "kind": "story",
+          "label": "Visits preceded choice",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Chapter 1 · explicit backtrack about holidays and later explanation / Chapter 1 · move to Havana, school closing and novice decision"
+        },
+        {
+          "id": "e8",
+          "from": "absence",
+          "to": "letters",
+          "kind": "sequence",
+          "label": "Later silence",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Chapter 1 · move to Havana, school closing and novice decision / Chapter 1 · explicit backtrack about holidays and later explanation"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "The narrator revises the sequence before casting doubt on anyone else. In the base view his father simply fails to appear. The recovered summers turn that failure into a break with a recurring practice. Toggle the repair and listen for the different weight carried by the same absence."
+      },
+      "limit": "The confessor’s later explanation of restrictions comes through Chris. The sample gives neither a verified birth year nor proof of the father’s motive.",
+      "interaction": {
+        "select": "evening",
+        "compare": "duration",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "The holidays must be encountered after the decision by the reading cursor and before it by the story path. Reject conversion of years into an exact age."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "evening",
+            "ten",
+            "duration",
+            "decision",
+            "absence",
+            "repair",
+            "holidays",
+            "letters"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "evening",
+            "ten",
+            "decision",
+            "absence",
+            "letters"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e3",
+            "e4",
+            "e8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "little-big-matrix",
+      "title": "Little, Big · Walking into view",
+      "archetype": "matrix",
+      "target": "little-big-timeline",
+      "question": "Who is able to see a new arrival?",
+      "anchors": [
+        {
+          "event": "lb-smoky-walk",
+          "name": "Smoky walks north",
+          "relation": "opening walk"
+        },
+        {
+          "event": "lb-first-sight",
+          "name": "Meeting Daily Alice",
+          "relation": "embedded meeting"
+        },
+        {
+          "event": "lb-lilac-returns",
+          "name": "Lilac crosses the snow",
+          "relation": "late visitor context"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "motif-concordance",
+        "blueprint": "research/diagrams-v2/motif-concordance.json",
+        "discriminator": "motif-concordance",
+        "adaptation": "This reading connects concepts. A lexical projection additionally needs edition text, hashes and token offsets."
+      },
+      "layout": {
+        "projection": "matrix",
+        "columns": [
+          "Threshold",
+          "Attention",
+          "Prospect"
+        ],
+        "rows": [
+          "City walk",
+          "Earlier gathering",
+          "Sophie’s room",
+          "Book within book"
+        ],
+        "rule": "Set the walk above the earlier gathering, preserving disclosure order. In the later scene put Sophie’s novel on an inset row with an independent end mark. Highlight corresponding columns on focus.",
+        "width": 712,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "bridge",
+          "name": "Crossing",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "By nearly noon Smoky has crossed the bridge heading north.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "I.1 · Smoky on foot and bridge crossing"
+        },
+        {
+          "id": "walk",
+          "name": "Approach to wedding",
+          "column": 2,
+          "row": 0,
+          "x": 580,
+          "y": 100,
+          "layer": "base",
+          "note": "The marriage journey requires going on foot.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "I.1 · Smoky on foot and bridge crossing"
+        },
+        {
+          "id": "rug",
+          "name": "Crossing the rug",
+          "column": 0,
+          "row": 1,
+          "x": 132,
+          "y": 228,
+          "layer": "base",
+          "note": "At the gathering he overcomes a pause before approaching.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "I.1 · approach to sisters and glass, printed p. 22"
+        },
+        {
+          "id": "seen",
+          "name": "Daily Alice looks",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "Visibility registers as a shock to Smoky.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "I.1 · approach to sisters and glass, printed p. 22"
+        },
+        {
+          "id": "sound",
+          "name": "Ice in glass",
+          "column": 2,
+          "row": 1,
+          "x": 580,
+          "y": 228,
+          "layer": "base",
+          "note": "A habitual movement is followed by quiet and conversation.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "I.1 · approach to sisters and glass, printed p. 22"
+        },
+        {
+          "id": "novel",
+          "name": "Another volume",
+          "column": 1,
+          "row": 3,
+          "x": 356,
+          "y": 484,
+          "layer": "context",
+          "note": "Sophie reads by candlelight in the middle volume of three.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "VI.2 · Sophie with the second volume, before the door opens"
+        },
+        {
+          "id": "weddings",
+          "name": "Weddings still distant",
+          "column": 2,
+          "row": 3,
+          "x": 580,
+          "y": 484,
+          "layer": "context",
+          "note": "Marriages remain far ahead inside that book.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "VI.2 · Sophie with the second volume, before the door opens"
+        },
+        {
+          "id": "child",
+          "name": "Doorway",
+          "column": 0,
+          "row": 2,
+          "x": 132,
+          "y": 356,
+          "layer": "context",
+          "note": "A smiling child pauses just inside the room.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "VI.2 · child in blue at the door"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "bridge",
+          "to": "walk",
+          "kind": "condition",
+          "label": "Required approach",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "I.1 · Smoky on foot and bridge crossing"
+        },
+        {
+          "id": "e2",
+          "from": "walk",
+          "to": "rug",
+          "kind": "comparison",
+          "label": "Two crossings on foot",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "I.1 · Smoky on foot and bridge crossing / I.1 · approach to sisters and glass, printed p. 22"
+        },
+        {
+          "id": "e3",
+          "from": "rug",
+          "to": "seen",
+          "kind": "recognition",
+          "label": "Attention returned",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "I.1 · approach to sisters and glass, printed p. 22"
+        },
+        {
+          "id": "e4",
+          "from": "seen",
+          "to": "sound",
+          "kind": "sequence",
+          "label": "Appearance to speech",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "I.1 · approach to sisters and glass, printed p. 22"
+        },
+        {
+          "id": "e5",
+          "from": "novel",
+          "to": "weddings",
+          "kind": "expectation",
+          "label": "Anticipated ending",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "VI.2 · Sophie with the second volume, before the door opens"
+        },
+        {
+          "id": "e6",
+          "from": "novel",
+          "to": "child",
+          "kind": "interruption",
+          "label": "Visitor arrives",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "VI.2 · Sophie with the second volume, before the door opens / VI.2 · child in blue at the door"
+        },
+        {
+          "id": "e7",
+          "from": "child",
+          "to": "rug",
+          "kind": "comparison",
+          "label": "Pauses at entry",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            4,
+            3
+          ],
+          "locator": "VI.2 · child in blue at the door / I.1 · approach to sisters and glass, printed p. 22"
+        },
+        {
+          "id": "e8",
+          "from": "weddings",
+          "to": "walk",
+          "kind": "motif",
+          "label": "Marriages in prospect",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            4,
+            3
+          ],
+          "locator": "VI.2 · Sophie with the second volume, before the door opens / I.1 · Smoky on foot and bridge crossing"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "The opening gives the marriage journey before showing the hesitation of meeting. Much later the expected marriages belong to a volume in Sophie’s hands. A pause at a doorway interrupts her reading. The comparison joins two small acts of coming into view while keeping their narrative levels separate."
+      },
+      "limit": "These are two samples from the anniversary edition. The visitor’s identity and any causal relation between Sophie’s reading and the arrival must be established elsewhere.",
+      "interaction": {
+        "select": "bridge",
+        "compare": "novel",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Move focus between anticipated weddings. The novel Sophie holds retains a separate scope from the marriage for which Smoky walks."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "bridge",
+            "walk",
+            "rug",
+            "seen",
+            "sound",
+            "novel",
+            "weddings",
+            "child"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "bridge",
+            "walk",
+            "rug",
+            "seen",
+            "sound"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aegypt-epistemic",
+      "title": "Ægypt · Rose retells the turn",
+      "archetype": "epistemic",
+      "target": "aegypt-timeline",
+      "question": "How much of an accident can an audience reconstruct from gestures?",
+      "anchors": [
+        {
+          "event": "ae-two-roses",
+          "name": "Spofford’s introductions",
+          "relation": "identity check"
+        },
+        {
+          "event": "ae-pierce-rose-ryder",
+          "name": "Pierce & Rose Ryder",
+          "relation": "relationship context"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "testimony-graph",
+        "blueprint": "research/diagrams-v2/testimony-graph.json",
+        "discriminator": "transmission",
+        "adaptation": "Create carriers for individual reports and actions for reception. Preserve silence as an open endpoint."
+      },
+      "layout": {
+        "projection": "epistemic",
+        "columns": [
+          "Sound",
+          "Statement",
+          "Gesture",
+          "Attribution"
+        ],
+        "rows": [
+          "Observers",
+          "Rose Ryder",
+          "Road",
+          "Possible animal"
+        ],
+        "rule": "Distinguish evidence heard downstairs from the reported event on the road. Split two suggested animals across adjacent cells with one common origin. Use an open bracket for alternative identifications.",
+        "width": 936,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "wind",
+          "name": "Wind?",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "The two listeners initially attribute a bang to the weather.",
+          "evidence": "disputed",
+          "refs": [
+            5
+          ],
+          "locator": "Dæmonomania · approach to Pierce’s apartment and Rose’s announcement"
+        },
+        {
+          "id": "rose",
+          "name": "Arrival",
+          "column": 0,
+          "row": 1,
+          "x": 132,
+          "y": 228,
+          "layer": "base",
+          "note": "Steps, a call and Rose Ryder at the door revise that first impression.",
+          "evidence": "primary",
+          "refs": [
+            5
+          ],
+          "locator": "Dæmonomania · approach to Pierce’s apartment and Rose’s announcement"
+        },
+        {
+          "id": "car",
+          "name": "Overturned car",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "Rose announces what happened before explaining it.",
+          "evidence": "primary",
+          "refs": [
+            5
+          ],
+          "locator": "Dæmonomania · approach to Pierce’s apartment and Rose’s announcement"
+        },
+        {
+          "id": "road",
+          "name": "Beyond the bridge",
+          "column": 1,
+          "row": 2,
+          "x": 356,
+          "y": 356,
+          "layer": "base",
+          "note": "Rose locates the car on a lawn off Shadow River road.",
+          "evidence": "primary",
+          "refs": [
+            5
+          ],
+          "locator": "Opening · Beau’s questions about the car and Shadow River road"
+        },
+        {
+          "id": "hand",
+          "name": "Turning hand",
+          "column": 2,
+          "row": 1,
+          "x": 580,
+          "y": 228,
+          "layer": "base",
+          "note": "An imaginary steering movement conveys what speech leaves unfinished.",
+          "evidence": "primary",
+          "refs": [
+            5
+          ],
+          "locator": "Opening · sharp turn and steering gesture"
+        },
+        {
+          "id": "creature",
+          "name": "Crossing her path",
+          "column": 2,
+          "row": 2,
+          "x": 580,
+          "y": 356,
+          "layer": "base",
+          "note": "She describes movement on the road and poor visibility.",
+          "evidence": "primary",
+          "refs": [
+            5
+          ],
+          "locator": "Opening · sharp turn and steering gesture"
+        },
+        {
+          "id": "chip",
+          "name": "Chipmunk?",
+          "column": 2,
+          "row": 3,
+          "x": 580,
+          "y": 484,
+          "layer": "context",
+          "note": "Her first suggestion is tentative.",
+          "evidence": "disputed",
+          "refs": [
+            5
+          ],
+          "locator": "Opening · sharp turn and steering gesture"
+        },
+        {
+          "id": "raccoon",
+          "name": "Raccoon?",
+          "column": 3,
+          "row": 3,
+          "x": 804,
+          "y": 484,
+          "layer": "context",
+          "note": "She offers a second possibility.",
+          "evidence": "disputed",
+          "refs": [
+            5
+          ],
+          "locator": "Opening · sharp turn and steering gesture"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "wind",
+          "to": "rose",
+          "kind": "revision",
+          "label": "Arrival clarifies the sound",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            5
+          ],
+          "locator": "Dæmonomania · approach to Pierce’s apartment and Rose’s announcement"
+        },
+        {
+          "id": "e2",
+          "from": "rose",
+          "to": "car",
+          "kind": "statement",
+          "label": "Announcement",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            5
+          ],
+          "locator": "Dæmonomania · approach to Pierce’s apartment and Rose’s announcement"
+        },
+        {
+          "id": "e3",
+          "from": "car",
+          "to": "road",
+          "kind": "question",
+          "label": "Beau asks where",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            5
+          ],
+          "locator": "Dæmonomania · approach to Pierce’s apartment and Rose’s announcement / Opening · Beau’s questions about the car and Shadow River road"
+        },
+        {
+          "id": "e4",
+          "from": "car",
+          "to": "hand",
+          "kind": "performance",
+          "label": "Demonstration",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            5
+          ],
+          "locator": "Dæmonomania · approach to Pierce’s apartment and Rose’s announcement / Opening · sharp turn and steering gesture"
+        },
+        {
+          "id": "e5",
+          "from": "hand",
+          "to": "creature",
+          "kind": "reconstruction",
+          "label": "Movement around obstacle",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            5
+          ],
+          "locator": "Opening · sharp turn and steering gesture"
+        },
+        {
+          "id": "e6",
+          "from": "creature",
+          "to": "chip",
+          "kind": "hypothesis",
+          "label": "First suggestion",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            5
+          ],
+          "locator": "Opening · sharp turn and steering gesture"
+        },
+        {
+          "id": "e7",
+          "from": "creature",
+          "to": "raccoon",
+          "kind": "hypothesis",
+          "label": "Second suggestion",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            5
+          ],
+          "locator": "Opening · sharp turn and steering gesture"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "The two men revise their reading of the noise as Rose comes in. Their access to the road incident is much weaker. Rose supplies a location in words, a trajectory with her hands and two tentative species. Replaying her gesture should clarify the order of her account without raising confidence in the identity of the animal."
+      },
+      "limit": "Use Rose Ryder, keeping Rosie distinct. Neither listener has inspected the road in this excerpt. The animal names are rival readings of one perception.",
+      "interaction": {
+        "select": "wind",
+        "compare": "chip",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Filter the alternatives. There is still one report of movement across the road and one narrator of the accident. No second car or second animal is generated."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "wind",
+            "rose",
+            "car",
+            "road",
+            "hand",
+            "creature",
+            "chip",
+            "raccoon"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "wind",
+            "rose",
+            "car",
+            "road",
+            "hand",
+            "creature"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        }
+      ]
+    }
+  ]
+}

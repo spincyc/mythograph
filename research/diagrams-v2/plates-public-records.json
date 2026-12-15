@@ -1,0 +1,2321 @@
+{
+  "title": "McCarthy and Pynchon · From a trace to a public account",
+  "summary": "A track in the snow, a family inquiry, a refusal at a doorway, an audience’s request and a camera crew each shape the route by which a private event becomes known. The final table checks analytical coverage against all 53 timelines.",
+  "targets": [
+    "border-trilogy-timeline",
+    "suttree-timeline",
+    "outer-dark-timeline",
+    "mason-dixon-timeline",
+    "vineland-timeline"
+  ],
+  "confidence": "High for the specified observations within their cited witnesses. Reading bands, comparison edges and view filters are editorial. Check each limit before import.",
+  "version": 2,
+  "contract": {
+    "scope": "Analytical proposals in the Wave 4 node and edge format. Archetype names the applicable existing grammar. Related proposals are design crosswalks and require adaptation to their own schemas. Cited marks are independent of reader anchors. Timeline event labels are for navigation. Local evidence does not certify every part of a linked event.",
+    "identity": "Scope node and edge IDs by plate ID. Source references index both sources and citations, beginning at zero. Column and row indices begin at zero. Order in the node array is keyboard and reading order.",
+    "evidence": "Primary identifies direct textual or paratextual evidence, including statements that may be wrong. Secondary describes scholarship or guides. Inferred marks and paths encode an editorial relationship. Disputed preserves a rival claim as a separate mark.",
+    "geometry": "Categorical small multiples in SVG viewBox units or unscaled Canvas CSS pixels. Column centres x=132+224*c, row centres y=100+128*r. Each cell owns a 184 by 76 label box. A marker sits 8 units inside the top left. Use 14-unit type at 18 leading, wrap by word, expand the row pitch for all views before placing any edge if three lines fail. Full notes belong in the linked table.",
+    "routing": "Each connector leaves through a horizontal box side. Use the nearest free vertical gutter midway between columns, then the gutter 64 units above or below the row. Reserve distinct tracks 6 units apart. Widen a 40-unit horizontal gap or 52-unit vertical gap if demand reaches its width minus 12. Reroute all views together. Never enter another label rectangle. Keep edge text in a numbered key.",
+    "state": "Filter nodes by layer, then edges by their layer and both endpoints. The array order of each view is preserved in tests. Filtering retains coordinates. Keep a hidden selection in a breadcrumb and announce it as filtered. Restore focus on return. Keys Home, End, previous and next operate on the visible list. Export the selected lens and evidence key.",
+    "marks": "Label primary with a solid point, secondary with an open square, inferred with a dashed line and disputed with a question mark. Paths connect observations for the stated reason. Use arrows only for explicitly directional relationships. An empty slot has no evidentiary value."
+  },
+  "sources": [
+    "https://prhcomics.com/book/?isbn=9780679760849",
+    "https://www.everand.com/book/769512366/Suttree",
+    "https://www.everand.com/book/769510658/Outer-Dark",
+    "https://www.everand.com/book/769153173/Mason-Dixon",
+    "https://www.everand.com/book/769196257/Vineland-The-inspiration-for-One-Battle-After-Another"
+  ],
+  "citations": [
+    {
+      "url": "https://prhcomics.com/book/?isbn=9780679760849",
+      "type": "primary",
+      "label": "Cormac McCarthy, The Crossing, Vintage, opening excerpt"
+    },
+    {
+      "url": "https://www.everand.com/book/769512366/Suttree",
+      "type": "primary",
+      "label": "Cormac McCarthy, Suttree, opening river sequence and visit from the uncle, licensed preview"
+    },
+    {
+      "url": "https://www.everand.com/book/769510658/Outer-Dark",
+      "type": "primary",
+      "label": "Cormac McCarthy, Outer Dark, opening cabin sequences, licensed preview"
+    },
+    {
+      "url": "https://www.everand.com/book/769153173/Mason-Dixon",
+      "type": "primary",
+      "label": "Thomas Pynchon, Mason & Dixon, Part I ch. 1, opening, licensed preview"
+    },
+    {
+      "url": "https://www.everand.com/book/769196257/Vineland-The-inspiration-for-One-Battle-After-Another",
+      "type": "primary",
+      "label": "Thomas Pynchon, Vineland, Penguin preview, ch. 1"
+    }
+  ],
+  "plates": [
+    {
+      "id": "border-trilogy-flow",
+      "title": "Border Trilogy · The first winter’s tracks",
+      "archetype": "flow",
+      "target": "border-trilogy-timeline",
+      "question": "When does an anticipated path become a witnessed crossing?",
+      "anchors": [
+        {
+          "event": "bt-wolf-trapped",
+          "name": "A Wolf in the Trap",
+          "relation": "later encounter with an individual"
+        },
+        {
+          "event": "bt-first",
+          "name": "South with the Wolf",
+          "relation": "later journey south"
+        },
+        {
+          "event": "bt-wolf-burial",
+          "name": "The Wolf’s Burial",
+          "relation": "later aftermath"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "itinerary-marey",
+        "blueprint": "research/diagrams-v2/itinerary-marey.json",
+        "discriminator": "marey-itinerary",
+        "adaptation": "Use stop sequence and separate sight marks from travelled samples."
+      },
+      "layout": {
+        "projection": "flow",
+        "columns": [
+          "Move",
+          "Night call",
+          "After one hour",
+          "Last cover",
+          "Sight"
+        ],
+        "rows": [
+          "Household",
+          "Sound",
+          "Trace",
+          "Sight",
+          "Expectation"
+        ],
+        "rule": "Read the columns as beats. Draw one hour as a labelled local gap. Use a hollow line for projected movement and hatch the two traces on the ground. Keep sound above the physical track.",
+        "width": 1160,
+        "height": 712,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "move",
+          "name": "Grant to Hidalgo",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "context",
+          "note": "The brothers move south and the older boy names features in two languages.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "The Crossing I · departure from Grant County, first bedroom"
+        },
+        {
+          "id": "bed",
+          "name": "Room off kitchen",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "base",
+          "note": "He listens to his sleeping brother.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "The Crossing I · departure from Grant County, first bedroom"
+        },
+        {
+          "id": "call",
+          "name": "Western hills",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "A winter call locates wolves west of the house.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "I · first winter, waking and passing barn"
+        },
+        {
+          "id": "expect",
+          "name": "Anticipated run",
+          "column": 1,
+          "row": 4,
+          "x": 356,
+          "y": 612,
+          "layer": "context",
+          "note": "He expects them to pursue antelope on the plain.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "I · first winter, waking and passing barn"
+        },
+        {
+          "id": "wash",
+          "name": "Dry creek",
+          "column": 2,
+          "row": 2,
+          "x": 580,
+          "y": 356,
+          "layer": "base",
+          "note": "After an hour he reads traces in sand and snow.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "I · creekbed, fan, junipers and plain"
+        },
+        {
+          "id": "fan",
+          "name": "Gravel fan",
+          "column": 3,
+          "row": 2,
+          "x": 804,
+          "y": 356,
+          "layer": "base",
+          "note": "Another crossing is visible where the creek runs south.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "I · creekbed, fan, junipers and plain"
+        },
+        {
+          "id": "trees",
+          "name": "Last junipers",
+          "column": 3,
+          "row": 3,
+          "x": 804,
+          "y": 484,
+          "layer": "base",
+          "note": "He pauses for a view below the Animas Peaks.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "I · creekbed, fan, junipers and plain"
+        },
+        {
+          "id": "run",
+          "name": "On the plain",
+          "column": 4,
+          "row": 3,
+          "x": 1028,
+          "y": 484,
+          "layer": "base",
+          "note": "He now sees wolves pursuing the antelope.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "I · creekbed, fan, junipers and plain"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "move",
+          "to": "bed",
+          "kind": "sequence",
+          "label": "New home",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "The Crossing I · departure from Grant County, first bedroom"
+        },
+        {
+          "id": "e2",
+          "from": "bed",
+          "to": "call",
+          "kind": "listening",
+          "label": "Listening after dark",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "The Crossing I · departure from Grant County, first bedroom / I · first winter, waking and passing barn"
+        },
+        {
+          "id": "e3",
+          "from": "call",
+          "to": "expect",
+          "kind": "inference",
+          "label": "Anticipation",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "I · first winter, waking and passing barn"
+        },
+        {
+          "id": "e4",
+          "from": "call",
+          "to": "wash",
+          "kind": "time",
+          "label": "One-hour scene transition",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "I · first winter, waking and passing barn / I · creekbed, fan, junipers and plain"
+        },
+        {
+          "id": "e5",
+          "from": "wash",
+          "to": "fan",
+          "kind": "trace",
+          "label": "Further crossing",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "I · creekbed, fan, junipers and plain"
+        },
+        {
+          "id": "e6",
+          "from": "fan",
+          "to": "trees",
+          "kind": "movement",
+          "label": "Approach under cover",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "I · creekbed, fan, junipers and plain"
+        },
+        {
+          "id": "e7",
+          "from": "trees",
+          "to": "run",
+          "kind": "sight",
+          "label": "Direct view",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "I · creekbed, fan, junipers and plain"
+        },
+        {
+          "id": "e8",
+          "from": "expect",
+          "to": "run",
+          "kind": "confirmation",
+          "label": "Expected activity seen",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "I · first winter, waking and passing barn / I · creekbed, fan, junipers and plain"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "The narrative moves from a shared vocabulary to signs that can be read alone. Use the prediction layer to show how much of the final view is already present in the first sound. The traces narrow the path before the boy has direct sight of its makers. Later timeline cards concern a different scale of encounter."
+      },
+      "limit": "The western bearing belongs to the sound and the southward direction to the creek. Neither determines a later route to Mexico. Individual wolves in this scene have no identifying tags.",
+      "interaction": {
+        "select": "move",
+        "compare": "move",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Hiding the expectation must leave the final sighting intact. Selecting a later wolf card must not highlight any one animal in the pack."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "move",
+            "bed",
+            "call",
+            "expect",
+            "wash",
+            "fan",
+            "trees",
+            "run"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "bed",
+            "call",
+            "wash",
+            "fan",
+            "trees",
+            "run"
+          ],
+          "visibleEdges": [
+            "e2",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suttree-epistemic",
+      "title": "Suttree · How John finds the houseboat",
+      "archetype": "epistemic",
+      "target": "suttree-timeline",
+      "question": "Who knows the address after the visit?",
+      "anchors": [
+        {
+          "event": "sut-renunciation",
+          "name": "Estrangement from Family",
+          "relation": "family context"
+        },
+        {
+          "event": "sut-workhouse",
+          "name": "Meeting in the Workhouse",
+          "relation": "earlier confinement"
+        },
+        {
+          "event": "sut-bridge-suicide",
+          "name": "The Drowned Man",
+          "relation": "opening river context"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "testimony-graph",
+        "blueprint": "research/diagrams-v2/testimony-graph.json",
+        "discriminator": "transmission",
+        "adaptation": "Create carriers for individual reports and actions for reception. Preserve silence as an open endpoint."
+      },
+      "layout": {
+        "projection": "epistemic",
+        "columns": [
+          "Earlier contact",
+          "Search",
+          "Encounter",
+          "Disclosure"
+        ],
+        "rows": [
+          "Clancy",
+          "Uncle John",
+          "Suttree",
+          "Unspecified others"
+        ],
+        "rule": "Give the two Johns distinct rows. Draw the path to the room in one direction and the potential report outward on a separate, incomplete line. Keep the month on the speaker’s row.",
+        "width": 936,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "tap",
+          "name": "Knock",
+          "column": 2,
+          "row": 1,
+          "x": 580,
+          "y": 228,
+          "layer": "base",
+          "note": "Suttree hears a tap and admits his uncle John.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Suttree · tapping on the catwalk and entry"
+        },
+        {
+          "id": "clancy",
+          "name": "John Clancy",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "His uncle attributes a houseboat lead to Clancy at the Eagles.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Visit · John Clancy at the Eagles and the river search"
+        },
+        {
+          "id": "search",
+          "name": "Along the river",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "The uncle says he searched until he found the dwelling.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Visit · John Clancy at the Eagles and the river search"
+        },
+        {
+          "id": "ask",
+          "name": "Who else knows?",
+          "column": 2,
+          "row": 2,
+          "x": 580,
+          "y": 356,
+          "layer": "base",
+          "note": "Suttree asks if his whereabouts have been passed on.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Visit · questions about disclosure, release and rent"
+        },
+        {
+          "id": "deny",
+          "name": "Denial",
+          "column": 3,
+          "row": 1,
+          "x": 804,
+          "y": 228,
+          "layer": "context",
+          "note": "His uncle denies telling others.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Visit · questions about disclosure, release and rent"
+        },
+        {
+          "id": "others",
+          "name": "Who are we?",
+          "column": 3,
+          "row": 3,
+          "x": 804,
+          "y": 484,
+          "layer": "context",
+          "note": "A plural claim about lack of news is revised into a singular one.",
+          "evidence": "disputed",
+          "refs": [
+            1
+          ],
+          "locator": "Visit · questions about disclosure, release and rent"
+        },
+        {
+          "id": "january",
+          "name": "January",
+          "column": 3,
+          "row": 2,
+          "x": 804,
+          "y": 356,
+          "layer": "base",
+          "note": "Suttree supplies the month he got out.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Visit · questions about disclosure, release and rent"
+        },
+        {
+          "id": "purchase",
+          "name": "Bought it",
+          "column": 1,
+          "row": 2,
+          "x": 356,
+          "y": 356,
+          "layer": "context",
+          "note": "He corrects a presumption of rent.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Visit · questions about disclosure, release and rent"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "clancy",
+          "to": "search",
+          "kind": "reported-lead",
+          "label": "Houseboat lead",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "Visit · John Clancy at the Eagles and the river search"
+        },
+        {
+          "id": "e2",
+          "from": "search",
+          "to": "tap",
+          "kind": "sequence",
+          "label": "Search succeeds",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "Visit · John Clancy at the Eagles and the river search / Suttree · tapping on the catwalk and entry"
+        },
+        {
+          "id": "e3",
+          "from": "tap",
+          "to": "ask",
+          "kind": "dialogue",
+          "label": "Question in the room",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "Suttree · tapping on the catwalk and entry / Visit · questions about disclosure, release and rent"
+        },
+        {
+          "id": "e4",
+          "from": "ask",
+          "to": "deny",
+          "kind": "answer",
+          "label": "Uncle’s denial",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "Visit · questions about disclosure, release and rent"
+        },
+        {
+          "id": "e5",
+          "from": "deny",
+          "to": "others",
+          "kind": "qualification",
+          "label": "Pronoun shifts",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "Visit · questions about disclosure, release and rent"
+        },
+        {
+          "id": "e6",
+          "from": "ask",
+          "to": "january",
+          "kind": "dialogue",
+          "label": "Timing elicited",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "Visit · questions about disclosure, release and rent"
+        },
+        {
+          "id": "e7",
+          "from": "january",
+          "to": "purchase",
+          "kind": "dialogue",
+          "label": "Tenure clarified",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "Visit · questions about disclosure, release and rent"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "Begin with the knock. Following the uncle’s account backward discloses a social route to an approximate address. The forward route is harder to recover. His denial sits beside a correction from plural to singular, and Suttree gives a month without supplying a full retrospective account."
+      },
+      "limit": "There is no direct deposition from Clancy. The unnamed others remain an unresolved referent. Treat the ownership claim and release month as Suttree’s own statements.",
+      "interaction": {
+        "select": "tap",
+        "compare": "deny",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "A search for John returns two separately scoped people. The unnamed group receives no confirmed message, even with the comparison visible."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "tap",
+            "clancy",
+            "search",
+            "ask",
+            "deny",
+            "others",
+            "january",
+            "purchase"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "tap",
+            "clancy",
+            "search",
+            "ask",
+            "january"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outer-dark-flow",
+      "title": "Outer Dark · A visitor within earshot",
+      "archetype": "flow",
+      "target": "outer-dark-timeline",
+      "question": "How narrow is the channel between the cabin and the road?",
+      "anchors": [
+        {
+          "event": "od-visitor",
+          "name": "The Tinker Calls",
+          "relation": "tinker at cabin"
+        },
+        {
+          "event": "od-birth",
+          "name": "Culla Delivers the Child",
+          "relation": "labour follows"
+        },
+        {
+          "event": "od-tinker-rescue",
+          "name": "The Tinker Finds the Boy",
+          "relation": "later encounter"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "consequence-ledger",
+        "blueprint": "research/diagrams-v2/consequence-ledger.json",
+        "discriminator": "resource-ledger",
+        "adaptation": "Keep amounts and units local. Treat reported valuations, offers and effects as separate entries."
+      },
+      "layout": {
+        "projection": "flow",
+        "columns": [
+          "Road",
+          "Doorway",
+          "Interior",
+          "Three days later"
+        ],
+        "rows": [
+          "Goods",
+          "Sound",
+          "Request",
+          "Help"
+        ],
+        "rule": "Separate the departing cart from speech heard in the room. Across the final column put a duration bracket from the visit to the spasm. Leave any offer of a further meeting unfilled.",
+        "width": 936,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "goods",
+          "name": "Offer",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "The tinker suggests a purchase for the sister.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Outer Dark · tinker’s offer of bonnets and departure"
+        },
+        {
+          "id": "decline",
+          "name": "Refusal",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "base",
+          "note": "The man declines and heads toward the cabin.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Outer Dark · tinker’s offer of bonnets and departure"
+        },
+        {
+          "id": "near",
+          "name": "Nearby for days",
+          "column": 0,
+          "row": 3,
+          "x": 132,
+          "y": 484,
+          "layer": "context",
+          "note": "The visitor calls after him about remaining in the vicinity.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Outer Dark · tinker’s offer of bonnets and departure"
+        },
+        {
+          "id": "rattle",
+          "name": "Cart recedes",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "Its sound fades into the surrounding landscape.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cabin · sound of cart, cocoa and fire"
+        },
+        {
+          "id": "cocoa",
+          "name": "Cocoa",
+          "column": 2,
+          "row": 2,
+          "x": 580,
+          "y": 356,
+          "layer": "base",
+          "note": "She asks what the visitor carried after he has left.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cabin · sound of cart, cocoa and fire"
+        },
+        {
+          "id": "answer",
+          "name": "Nothing?",
+          "column": 2,
+          "row": 0,
+          "x": 580,
+          "y": 100,
+          "layer": "context",
+          "note": "Culla’s blanket dismissal sits uneasily with the goods just offered.",
+          "evidence": "disputed",
+          "refs": [
+            2
+          ],
+          "locator": "Cabin · sound of cart, cocoa and fire"
+        },
+        {
+          "id": "fire",
+          "name": "Evening warmth",
+          "column": 2,
+          "row": 3,
+          "x": 580,
+          "y": 484,
+          "layer": "context",
+          "note": "She tries for a promise of a fire.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cabin · sound of cart, cocoa and fire"
+        },
+        {
+          "id": "pain",
+          "name": "Spasm",
+          "column": 3,
+          "row": 2,
+          "x": 804,
+          "y": 356,
+          "layer": "base",
+          "note": "The narration specifies three days after the visit.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Three days after the visit · first spasm and request for help"
+        },
+        {
+          "id": "fetch",
+          "name": "Refusal to fetch",
+          "column": 3,
+          "row": 3,
+          "x": 804,
+          "y": 484,
+          "layer": "base",
+          "note": "He refuses her request to send for help.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Three days after the visit · first spasm and request for help"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "goods",
+          "to": "decline",
+          "kind": "response",
+          "label": "Offer rejected",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Outer Dark · tinker’s offer of bonnets and departure"
+        },
+        {
+          "id": "e2",
+          "from": "decline",
+          "to": "rattle",
+          "kind": "sequence",
+          "label": "Cart departs",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Outer Dark · tinker’s offer of bonnets and departure / Cabin · sound of cart, cocoa and fire"
+        },
+        {
+          "id": "e3",
+          "from": "decline",
+          "to": "near",
+          "kind": "speech",
+          "label": "Offer to remain close",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Outer Dark · tinker’s offer of bonnets and departure"
+        },
+        {
+          "id": "e4",
+          "from": "rattle",
+          "to": "cocoa",
+          "kind": "sequence",
+          "label": "Question comes later",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Cabin · sound of cart, cocoa and fire"
+        },
+        {
+          "id": "e5",
+          "from": "cocoa",
+          "to": "answer",
+          "kind": "response",
+          "label": "Dismissal",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Cabin · sound of cart, cocoa and fire"
+        },
+        {
+          "id": "e6",
+          "from": "goods",
+          "to": "answer",
+          "kind": "tension",
+          "label": "Goods offered outside",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Outer Dark · tinker’s offer of bonnets and departure / Cabin · sound of cart, cocoa and fire"
+        },
+        {
+          "id": "e7",
+          "from": "cocoa",
+          "to": "fire",
+          "kind": "sequence",
+          "label": "Next request",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Cabin · sound of cart, cocoa and fire"
+        },
+        {
+          "id": "e8",
+          "from": "decline",
+          "to": "pain",
+          "kind": "interval",
+          "label": "Three days after visit",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Outer Dark · tinker’s offer of bonnets and departure / Three days after the visit · first spasm and request for help"
+        },
+        {
+          "id": "e9",
+          "from": "pain",
+          "to": "fetch",
+          "kind": "response",
+          "label": "Further refusal",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Three days after the visit · first spasm and request for help"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "The passage first restricts contact by distance, then through an intermediary. The sound of the cart reaches the cabin after the possibility of exchange has diminished. Reopen the visitor’s final remark about staying close and the later refusal to fetch help acquires a local context."
+      },
+      "limit": "An offer of bonnets proves nothing about cocoa. The person she asks him to fetch is not securely identified by this exchange. The visitor’s vague stay cannot certify his location three days later.",
+      "interaction": {
+        "select": "goods",
+        "compare": "near",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "The three-day bracket must originate at the visit. Opening the conflicting inventory creates neither a cocoa purchase nor an identification of the helper."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "goods",
+            "decline",
+            "near",
+            "rattle",
+            "cocoa",
+            "answer",
+            "fire",
+            "pain",
+            "fetch"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "goods",
+            "decline",
+            "rattle",
+            "cocoa",
+            "pain",
+            "fetch"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e4",
+            "e8",
+            "e9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mason-dixon-matrix",
+      "title": "Mason & Dixon · Who controls the guest’s history?",
+      "archetype": "matrix",
+      "target": "mason-dixon-timeline",
+      "question": "Which corrections occur before the survey story is under way?",
+      "anchors": [
+        {
+          "event": "md-mason-dies",
+          "name": "Mason Dies in Philadelphia",
+          "relation": "occasion of visit"
+        },
+        {
+          "event": "md-frame-opens",
+          "name": "Cherrycoke Begins",
+          "relation": "Philadelphia listeners"
+        },
+        {
+          "event": "md-frame-debates",
+          "name": "Tenebræ Reads the Fop",
+          "relation": "later changes of voice"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "performance-score",
+        "blueprint": "research/diagrams-v2/performance-score.json",
+        "discriminator": "acoustic-score",
+        "adaptation": "Order by chapter, speech turn or scene cue. The Folger line schema only applies to the theatrical examples."
+      },
+      "layout": {
+        "projection": "matrix",
+        "columns": [
+          "Occasion",
+          "Terms",
+          "Request",
+          "Recollection",
+          "Correction"
+        ],
+        "rows": [
+          "Household",
+          "Storyteller",
+          "Children",
+          "Survey party"
+        ],
+        "rule": "Advance by speech turns. Hold the listening room as a fixed backdrop. In the party row show the initial list beside its revision, preserving the struck name as searchable text.",
+        "width": 1160,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "room",
+          "name": "Advent 1786",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "The children gather in Philadelphia in the afternoon.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Latitudes and Departures 1 · snowy Philadelphia, Christmastide 1786"
+        },
+        {
+          "id": "visit",
+          "name": "October arrival",
+          "column": 0,
+          "row": 1,
+          "x": 132,
+          "y": 228,
+          "layer": "base",
+          "note": "Cherrycoke arrived too late for the burial and stayed.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Chapter 1 · October arrival, LeSpark household and suitability of tales"
+        },
+        {
+          "id": "terms",
+          "name": "Unspoken condition",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "context",
+          "note": "Continued hospitality appears tied to amusing the children.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Chapter 1 · October arrival, LeSpark household and suitability of tales"
+        },
+        {
+          "id": "filter",
+          "name": "Suitable adventures",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "context",
+          "note": "Cherrycoke suggests a moral basis for his selection.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Chapter 1 · October arrival, LeSpark household and suitability of tales"
+        },
+        {
+          "id": "ask",
+          "name": "America",
+          "column": 2,
+          "row": 2,
+          "x": 580,
+          "y": 356,
+          "layer": "base",
+          "note": "Pitt and Pliny press for the setting and cast of a tale.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Chapter 1 · twins request America, ridge recollection and Darby correction"
+        },
+        {
+          "id": "ridge",
+          "name": "Twenty years back",
+          "column": 3,
+          "row": 1,
+          "x": 804,
+          "y": 228,
+          "layer": "base",
+          "note": "The uncle recalls looking out toward Ohio country.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Chapter 1 · twins request America, ridge recollection and Darby correction"
+        },
+        {
+          "id": "darby",
+          "name": "Darby included",
+          "column": 3,
+          "row": 3,
+          "x": 804,
+          "y": 484,
+          "layer": "base",
+          "note": "His initial recollection names Darby in the party.",
+          "evidence": "disputed",
+          "refs": [
+            3
+          ],
+          "locator": "Chapter 1 · twins request America, ridge recollection and Darby correction"
+        },
+        {
+          "id": "revise",
+          "name": "Darby withdrawn",
+          "column": 4,
+          "row": 3,
+          "x": 1028,
+          "y": 484,
+          "layer": "base",
+          "note": "He immediately questions that presence in 1766.",
+          "evidence": "disputed",
+          "refs": [
+            3
+          ],
+          "locator": "Chapter 1 · twins request America, ridge recollection and Darby correction"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "visit",
+          "to": "room",
+          "kind": "sequence",
+          "label": "Continued visit",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "Chapter 1 · October arrival, LeSpark household and suitability of tales / Latitudes and Departures 1 · snowy Philadelphia, Christmastide 1786"
+        },
+        {
+          "id": "e2",
+          "from": "room",
+          "to": "terms",
+          "kind": "setting",
+          "label": "Conditional welcome",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "Latitudes and Departures 1 · snowy Philadelphia, Christmastide 1786 / Chapter 1 · October arrival, LeSpark household and suitability of tales"
+        },
+        {
+          "id": "e3",
+          "from": "terms",
+          "to": "filter",
+          "kind": "interpretation",
+          "label": "Incentive to entertain",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "Chapter 1 · October arrival, LeSpark household and suitability of tales"
+        },
+        {
+          "id": "e4",
+          "from": "filter",
+          "to": "ask",
+          "kind": "dialogue",
+          "label": "Audience intervenes",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "Chapter 1 · October arrival, LeSpark household and suitability of tales / Chapter 1 · twins request America, ridge recollection and Darby correction"
+        },
+        {
+          "id": "e5",
+          "from": "ask",
+          "to": "ridge",
+          "kind": "response",
+          "label": "Requested American setting",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "Chapter 1 · twins request America, ridge recollection and Darby correction"
+        },
+        {
+          "id": "e6",
+          "from": "ridge",
+          "to": "darby",
+          "kind": "enumeration",
+          "label": "First list",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "Chapter 1 · twins request America, ridge recollection and Darby correction"
+        },
+        {
+          "id": "e7",
+          "from": "darby",
+          "to": "revise",
+          "kind": "revision",
+          "label": "Correction within the turn",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "Chapter 1 · twins request America, ridge recollection and Darby correction"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "The host’s implied condition and the nephews’ explicit request give different kinds of direction to Cherrycoke. The first visible historical correction comes from the teller himself. If an implementation silently repairs the party list it loses a small, inspectable instance of memory at work."
+      },
+      "limit": "The ridge date and list are framed recollections. They do not certify the historical survey party. The conditions of lodging are inferred within the narration and never become a signed bargain.",
+      "interaction": {
+        "select": "room",
+        "compare": "terms",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Searching for Darby reaches the two incompatible membership marks in order. Suppressing the household conditions preserves that correction."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "room",
+            "visit",
+            "terms",
+            "filter",
+            "ask",
+            "ridge",
+            "darby",
+            "revise"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "room",
+            "visit",
+            "ask",
+            "ridge",
+            "darby",
+            "revise"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vineland-matrix",
+      "title": "Vineland · A public act finds its venue",
+      "archetype": "matrix",
+      "target": "vineland-timeline",
+      "question": "Who gets to decide where a private requirement will become public?",
+      "anchors": [
+        {
+          "event": "vl-trap",
+          "name": "Vond’s Terms for Zoyd",
+          "relation": "earlier terms"
+        },
+        {
+          "event": "vl-cucumber-jump",
+          "name": "Zoyd’s Televised Jump",
+          "relation": "televised act"
+        },
+        {
+          "event": "vl-hector-warning",
+          "name": "Hector’s Warning",
+          "relation": "following intervention"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "performance-score",
+        "blueprint": "research/diagrams-v2/performance-score.json",
+        "discriminator": "acoustic-score",
+        "adaptation": "Order by chapter, speech turn or scene cue. The Folger line schema only applies to the theatrical examples."
+      },
+      "layout": {
+        "projection": "matrix",
+        "columns": [
+          "Morning",
+          "Call",
+          "Venue",
+          "Production",
+          "Afterward"
+        ],
+        "rows": [
+          "Zoyd",
+          "Prairie",
+          "Television",
+          "Reassessment"
+        ],
+        "rule": "Score the communication chain above the production row. Place the two venue claims at one x position. A vertical cursor across that column must encounter both before advancing to the crew.",
+        "width": 1160,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "letter",
+          "name": "Under a week",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "A benefits letter leaves Zoyd a deadline for a public performance.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Vineland 1 · summer morning in 1984, letter and kitchen note"
+        },
+        {
+          "id": "note",
+          "name": "Prairie’s note",
+          "column": 0,
+          "row": 1,
+          "x": 132,
+          "y": 228,
+          "layer": "base",
+          "note": "She relays an urgent message from Channel 86.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Vineland 1 · summer morning in 1984, letter and kitchen note"
+        },
+        {
+          "id": "call",
+          "name": "Rescheduled",
+          "column": 1,
+          "row": 2,
+          "x": 356,
+          "y": 356,
+          "layer": "base",
+          "note": "The station tells him the arrangement has changed.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Chapter 1 · local station call and Log Jam visit"
+        },
+        {
+          "id": "log",
+          "name": "Log Jam",
+          "column": 2,
+          "row": 0,
+          "x": 580,
+          "y": 100,
+          "layer": "base",
+          "note": "Zoyd insists on his planned site and goes there.",
+          "evidence": "disputed",
+          "refs": [
+            4
+          ],
+          "locator": "Chapter 1 · local station call and Log Jam visit"
+        },
+        {
+          "id": "cuke",
+          "name": "Cucumber Lounge",
+          "column": 2,
+          "row": 2,
+          "x": 580,
+          "y": 356,
+          "layer": "base",
+          "note": "The station expects people at a different venue.",
+          "evidence": "disputed",
+          "refs": [
+            4
+          ],
+          "locator": "Chapter 1 · local station call and Log Jam visit"
+        },
+        {
+          "id": "crew",
+          "name": "Production",
+          "column": 3,
+          "row": 2,
+          "x": 804,
+          "y": 356,
+          "layer": "base",
+          "note": "Technicians check conditions outside and signal readiness.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Chapter 1 · production staff, window and departing news crew"
+        },
+        {
+          "id": "doubt",
+          "name": "Staged material?",
+          "column": 4,
+          "row": 3,
+          "x": 1028,
+          "y": 484,
+          "layer": "context",
+          "note": "Recalling an article, Zoyd supplies an explanation for the feel of the window.",
+          "evidence": "disputed",
+          "refs": [
+            4
+          ],
+          "locator": "Chapter 1 · production staff, window and departing news crew"
+        },
+        {
+          "id": "exit",
+          "name": "Location shots",
+          "column": 4,
+          "row": 2,
+          "x": 1028,
+          "y": 356,
+          "layer": "context",
+          "note": "Crews stay behind to record the Cucumber sign.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Chapter 1 · production staff, window and departing news crew"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "letter",
+          "to": "call",
+          "kind": "prompt",
+          "label": "Publicity necessary",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "Vineland 1 · summer morning in 1984, letter and kitchen note / Chapter 1 · local station call and Log Jam visit"
+        },
+        {
+          "id": "e2",
+          "from": "note",
+          "to": "call",
+          "kind": "prompt",
+          "label": "Return call",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "Vineland 1 · summer morning in 1984, letter and kitchen note / Chapter 1 · local station call and Log Jam visit"
+        },
+        {
+          "id": "e3",
+          "from": "call",
+          "to": "log",
+          "kind": "objection",
+          "label": "Performer insists",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "Chapter 1 · local station call and Log Jam visit"
+        },
+        {
+          "id": "e4",
+          "from": "call",
+          "to": "cuke",
+          "kind": "instruction",
+          "label": "Station expects",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "Chapter 1 · local station call and Log Jam visit"
+        },
+        {
+          "id": "e5",
+          "from": "cuke",
+          "to": "crew",
+          "kind": "setting",
+          "label": "Eventual production",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "Chapter 1 · local station call and Log Jam visit / Chapter 1 · production staff, window and departing news crew"
+        },
+        {
+          "id": "e6",
+          "from": "crew",
+          "to": "doubt",
+          "kind": "retrospect",
+          "label": "Explanation after event",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "Chapter 1 · production staff, window and departing news crew"
+        },
+        {
+          "id": "e7",
+          "from": "crew",
+          "to": "exit",
+          "kind": "sequence",
+          "label": "Recording continues",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "Chapter 1 · production staff, window and departing news crew"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "The reminder, the daughter’s note and the call make three different claims on the morning. Follow Zoyd’s venue and the anticipated audience is missing. Follow the station’s and the technicians are already shaping what will count as evidence. The trailing shot of the sign outlasts the performer’s contribution."
+      },
+      "limit": "Zoyd’s account of a substitution follows the event. Keep it separate from the visible preparations. The letter is a fictional device and provides no evidence of actual public policy.",
+      "interaction": {
+        "select": "letter",
+        "compare": "doubt",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Both venues must remain searchable. Closing the retrospective layer leaves one production lane and preserves the station’s redirection."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "letter",
+            "note",
+            "call",
+            "log",
+            "cuke",
+            "crew",
+            "doubt",
+            "exit"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "letter",
+            "note",
+            "call",
+            "log",
+            "cuke",
+            "crew"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "baseline": "2b37264714503e9594810ba2f6384fc356373f25",
+    "method": "Enumerate chart=timeline and chart=diagram in data/*/geography.json. Match each diagram’s leading collection slug at a hyphen boundary. Compare with targets in research/diagrams/plates-*.json and the five files named here. One row per timeline.",
+    "liveSheets": 16,
+    "uniqueLive": 15,
+    "wave4": 20,
+    "wave11": 23,
+    "collections": [
+      {
+        "id": "aegypt",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-correspondence.json",
+            "plate": "aegypt-epistemic"
+          }
+        ]
+      },
+      {
+        "id": "asoiaf",
+        "live": [],
+        "prior": [
+          "asoiaf-hand"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "babel",
+        "live": [],
+        "prior": [
+          "babel-market"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "banished",
+        "live": [],
+        "prior": [
+          "banished-offices"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "bas-lag",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-traces.json",
+            "plate": "bas-lag-flow"
+          }
+        ]
+      },
+      {
+        "id": "between-two-fires",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-traces.json",
+            "plate": "between-two-fires-flow"
+          }
+        ]
+      },
+      {
+        "id": "black-company",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-office.json",
+            "plate": "black-company-flow"
+          }
+        ]
+      },
+      {
+        "id": "blood-meridian",
+        "live": [
+          "blood-meridian-flow"
+        ],
+        "prior": [],
+        "proposal": []
+      },
+      {
+        "id": "border-trilogy",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-public-records.json",
+            "plate": "border-trilogy-flow"
+          }
+        ]
+      },
+      {
+        "id": "broken-earth",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-traces.json",
+            "plate": "broken-earth-matrix"
+          }
+        ]
+      },
+      {
+        "id": "coldfire",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-realms.json",
+            "plate": "coldfire-flow"
+          }
+        ]
+      },
+      {
+        "id": "covenant",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-realms.json",
+            "plate": "covenant-epistemic"
+          }
+        ]
+      },
+      {
+        "id": "dark",
+        "live": [
+          "dark-mandala"
+        ],
+        "prior": [],
+        "proposal": []
+      },
+      {
+        "id": "divine-comedy",
+        "live": [],
+        "prior": [
+          "inferno-lower-orders"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "dune",
+        "live": [],
+        "prior": [
+          "dune-transfer"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "dying-earth",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-realms.json",
+            "plate": "dying-earth-flow"
+          }
+        ]
+      },
+      {
+        "id": "earthsea",
+        "live": [],
+        "prior": [
+          "earthsea-passage"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "elderlings",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-office.json",
+            "plate": "elderlings-epistemic"
+          }
+        ]
+      },
+      {
+        "id": "elric",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-realms.json",
+            "plate": "elric-epistemic"
+          }
+        ]
+      },
+      {
+        "id": "empire-of-salt",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-office.json",
+            "plate": "empire-of-salt-epistemic"
+          }
+        ]
+      },
+      {
+        "id": "expanse",
+        "live": [],
+        "prior": [
+          "expanse-medina"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "firefall",
+        "live": [
+          "firefall-phase"
+        ],
+        "prior": [
+          "firefall-room"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "first-law",
+        "live": [
+          "first-law-board"
+        ],
+        "prior": [],
+        "proposal": []
+      },
+      {
+        "id": "foundation",
+        "live": [],
+        "prior": [
+          "foundation-crisis"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "gormenghast",
+        "live": [],
+        "prior": [
+          "gormenghast-ritual"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "gravitys-rainbow",
+        "live": [],
+        "prior": [
+          "gravity-models"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "green-bone",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-office.json",
+            "plate": "green-bone-matrix"
+          }
+        ]
+      },
+      {
+        "id": "hyperion",
+        "live": [],
+        "prior": [
+          "hyperion-briefing"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "inherent-vice",
+        "live": [
+          "inherent-vice-board"
+        ],
+        "prior": [],
+        "proposal": []
+      },
+      {
+        "id": "journey-to-the-west",
+        "live": [
+          "journey-to-the-west-hierarchy"
+        ],
+        "prior": [
+          "journey-investiture"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "little-big",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-correspondence.json",
+            "plate": "little-big-matrix"
+          }
+        ]
+      },
+      {
+        "id": "malazan",
+        "live": [
+          "malazan-chain-flow",
+          "malazan-cosmology"
+        ],
+        "prior": [],
+        "proposal": []
+      },
+      {
+        "id": "mason-dixon",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-public-records.json",
+            "plate": "mason-dixon-matrix"
+          }
+        ]
+      },
+      {
+        "id": "middle-earth",
+        "live": [],
+        "prior": [
+          "middle-earth-verse"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "moby-dick",
+        "live": [
+          "moby-dick-matrix"
+        ],
+        "prior": [
+          "pequod-headsmen"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "mrs-dalloway",
+        "live": [
+          "mrs-dalloway-mandala"
+        ],
+        "prior": [
+          "dalloway-crowd"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "odyssey",
+        "live": [],
+        "prior": [
+          "odyssey-tests"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "outer-dark",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-public-records.json",
+            "plate": "outer-dark-flow"
+          }
+        ]
+      },
+      {
+        "id": "piranesi",
+        "live": [
+          "piranesi-epistemic"
+        ],
+        "prior": [
+          "piranesi-vestibule"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "pirate-freedom",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-correspondence.json",
+            "plate": "pirate-freedom-matrix"
+          }
+        ]
+      },
+      {
+        "id": "red-rising",
+        "live": [
+          "red-rising-hierarchy"
+        ],
+        "prior": [],
+        "proposal": []
+      },
+      {
+        "id": "rifters",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-traces.json",
+            "plate": "rifters-matrix"
+          }
+        ]
+      },
+      {
+        "id": "second-apocalypse",
+        "live": [
+          "second-apocalypse-cosmology"
+        ],
+        "prior": [],
+        "proposal": []
+      },
+      {
+        "id": "solar-cycle",
+        "live": [
+          "solar-cycle-epistemic"
+        ],
+        "prior": [],
+        "proposal": []
+      },
+      {
+        "id": "sorcerers-house",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-correspondence.json",
+            "plate": "sorcerers-house-flow"
+          }
+        ]
+      },
+      {
+        "id": "sun-eater",
+        "live": [],
+        "prior": [
+          "sun-eater-oannos"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "suttree",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-public-records.json",
+            "plate": "suttree-epistemic"
+          }
+        ]
+      },
+      {
+        "id": "three-body",
+        "live": [
+          "three-body-phase"
+        ],
+        "prior": [],
+        "proposal": []
+      },
+      {
+        "id": "ulysses",
+        "live": [
+          "ulysses-matrix"
+        ],
+        "prior": [],
+        "proposal": []
+      },
+      {
+        "id": "vineland",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-public-records.json",
+            "plate": "vineland-matrix"
+          }
+        ]
+      },
+      {
+        "id": "wheel-of-time",
+        "live": [],
+        "prior": [
+          "wheel-age-return"
+        ],
+        "proposal": []
+      },
+      {
+        "id": "wizard-knight",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-correspondence.json",
+            "plate": "wizard-knight-epistemic"
+          }
+        ]
+      },
+      {
+        "id": "zafon",
+        "live": [],
+        "prior": [],
+        "proposal": [
+          {
+            "path": "research/diagrams-v2/plates-traces.json",
+            "plate": "zafon-matrix"
+          }
+        ]
+      }
+    ]
+  }
+}

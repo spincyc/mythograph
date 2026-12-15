@@ -1,0 +1,1364 @@
+{
+  "title": "Who keeps the record, and who inherits the office?",
+  "summary": "Four plates use disputed memories, damaged annals, clan lists and conditional reports to distinguish firsthand access from later authority. The Green Bone rosters show a change of Horn even when the Pillar stays the same.",
+  "targets": [
+    "elderlings-timeline",
+    "black-company-timeline",
+    "green-bone-timeline",
+    "empire-of-salt-timeline"
+  ],
+  "confidence": "High for the specified observations within their cited witnesses. Reading bands, comparison edges and view filters are editorial. Check each limit before import.",
+  "version": 2,
+  "contract": {
+    "scope": "Analytical proposals in the Wave 4 node and edge format. Archetype names the applicable existing grammar. Related proposals are design crosswalks and require adaptation to their own schemas. Cited marks are independent of reader anchors. Timeline event labels are for navigation. Local evidence does not certify every part of a linked event.",
+    "identity": "Scope node and edge IDs by plate ID. Source references index both sources and citations, beginning at zero. Column and row indices begin at zero. Order in the node array is keyboard and reading order.",
+    "evidence": "Primary identifies direct textual or paratextual evidence, including statements that may be wrong. Secondary describes scholarship or guides. Inferred marks and paths encode an editorial relationship. Disputed preserves a rival claim as a separate mark.",
+    "geometry": "Categorical small multiples in SVG viewBox units or unscaled Canvas CSS pixels. Column centres x=132+224*c, row centres y=100+128*r. Each cell owns a 184 by 76 label box. A marker sits 8 units inside the top left. Use 14-unit type at 18 leading, wrap by word, expand the row pitch for all views before placing any edge if three lines fail. Full notes belong in the linked table.",
+    "routing": "Each connector leaves through a horizontal box side. Use the nearest free vertical gutter midway between columns, then the gutter 64 units above or below the row. Reserve distinct tracks 6 units apart. Widen a 40-unit horizontal gap or 52-unit vertical gap if demand reaches its width minus 12. Reroute all views together. Never enter another label rectangle. Keep edge text in a numbered key.",
+    "state": "Filter nodes by layer, then edges by their layer and both endpoints. The array order of each view is preserved in tests. Filtering retains coordinates. Keep a hidden selection in a breadcrumb and announce it as filtered. Restore focus on return. Keys Home, End, previous and next operate on the visible list. Export the selected lens and evidence key.",
+    "marks": "Label primary with a solid point, secondary with an open square, inferred with a dashed line and disputed with a question mark. Paths connect observations for the stated reason. Use arrows only for explicitly directional relationships. An empty slot has no evidentiary value."
+  },
+  "sources": [
+    "https://prhcomics.com/book/?isbn=9780593722824",
+    "https://us.macmillan.com/books/9781466831124/dreamsofsteel/",
+    "https://us.macmillan.com/books/9781429985475/thereturnoftheblackcompany/",
+    "https://www.fondalee.com/wp-content/uploads/2019/07/List-of-Principal-Characters-in-Jade-City.pdf#page=1",
+    "https://www.fondalee.com/wp-content/uploads/2019/07/List-of-Principal-Characters-in-Jade-War.pdf#page=1",
+    "https://www.fondalee.com/wp-content/uploads/2022/05/List-of-Principal-Characters-in-Jade-Legacy.pdf#page=1",
+    "https://catalogue.immateriel.fr/resources/ad/80/e807ba258f59d69f9dda532139ca.epub"
+  ],
+  "citations": [
+    {
+      "url": "https://prhcomics.com/book/?isbn=9780593722824",
+      "type": "primary",
+      "label": "Robin Hobb, Assassin’s Apprentice, Del Rey sample, chapter 1, The Earliest History"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781466831124/dreamsofsteel/",
+      "type": "primary",
+      "label": "Glen Cook, Dreams of Steel, chapter 1, Lady’s preamble"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781429985475/thereturnoftheblackcompany/",
+      "type": "primary",
+      "label": "Glen Cook, Bleak Seasons in The Return of the Black Company, opening sections 1–4"
+    },
+    {
+      "url": "https://www.fondalee.com/wp-content/uploads/2019/07/List-of-Principal-Characters-in-Jade-City.pdf#page=1",
+      "type": "primary",
+      "label": "Fonda Lee, Jade City principal characters, No Peak, p. 1"
+    },
+    {
+      "url": "https://www.fondalee.com/wp-content/uploads/2019/07/List-of-Principal-Characters-in-Jade-War.pdf#page=1",
+      "type": "primary",
+      "label": "Fonda Lee, Jade War principal characters, No Peak, p. 1"
+    },
+    {
+      "url": "https://www.fondalee.com/wp-content/uploads/2022/05/List-of-Principal-Characters-in-Jade-Legacy.pdf#page=1",
+      "type": "primary",
+      "label": "Fonda Lee, Jade Legacy principal characters, No Peak, p. 1"
+    },
+    {
+      "url": "https://catalogue.immateriel.fr/resources/ad/80/e807ba258f59d69f9dda532139ca.epub",
+      "type": "primary",
+      "label": "C. F. Iggulden, Darien, tr. Benjamin Kuntzer, Bragelonne, ISBN 9791028111878, French EPUB sample, part 1, chapters 1 and 2"
+    }
+  ],
+  "plates": [
+    {
+      "id": "elderlings-epistemic",
+      "title": "Elderlings · A memory with several possible authors",
+      "archetype": "epistemic",
+      "target": "elderlings-timeline",
+      "question": "Does a vivid scene identify its source?",
+      "anchors": [
+        {
+          "event": "re-buckkeep-arrival",
+          "name": "Chivalry’s son arrives",
+          "relation": "later destination on the childhood card"
+        },
+        {
+          "event": "re-chade",
+          "name": "Chade’s lessons",
+          "relation": "subsequent training"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "testimony-graph",
+        "blueprint": "research/diagrams-v2/testimony-graph.json",
+        "discriminator": "transmission",
+        "adaptation": "Create carriers for individual reports and actions for reception. Preserve silence as an open endpoint."
+      },
+      "layout": {
+        "projection": "epistemic",
+        "columns": [
+          "Input",
+          "Recollection",
+          "Writing"
+        ],
+        "rows": [
+          "Historical project",
+          "Childhood",
+          "Household",
+          "Altered perception"
+        ],
+        "rule": "Keep the child and the historian at opposite ends of a single identity lane. Display three incoming explanations at equal width. A loop at the right margin returns from the historical project to personal writing.",
+        "width": 712,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "history",
+          "name": "Six Duchies",
+          "column": 2,
+          "row": 0,
+          "x": 580,
+          "y": 100,
+          "layer": "base",
+          "note": "The historian tries repeatedly to write a public history.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Assassin’s Apprentice 1 · historian’s interrupted project"
+        },
+        {
+          "id": "self",
+          "name": "Private beginnings",
+          "column": 2,
+          "row": 1,
+          "x": 580,
+          "y": 228,
+          "layer": "base",
+          "note": "Each restart turns back to his own origins.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Assassin’s Apprentice 1 · historian’s interrupted project"
+        },
+        {
+          "id": "recall",
+          "name": "Moonseye",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "Six is the remembered boundary.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · threshold at six, Moonseye and possible retellings"
+        },
+        {
+          "id": "hand",
+          "name": "The grip",
+          "column": 1,
+          "row": 2,
+          "x": 356,
+          "y": 356,
+          "layer": "base",
+          "note": "Hardness and warmth both survive in a single recollection.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · temperature of the hand outside the doors"
+        },
+        {
+          "id": "child",
+          "name": "Child’s perception",
+          "column": 0,
+          "row": 1,
+          "x": 132,
+          "y": 228,
+          "layer": "context",
+          "note": "The narrator considers the child's capacity for detail.",
+          "evidence": "disputed",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · threshold at six, Moonseye and possible retellings"
+        },
+        {
+          "id": "staff",
+          "name": "Repeated story",
+          "column": 0,
+          "row": 2,
+          "x": 132,
+          "y": 356,
+          "layer": "context",
+          "note": "Household retellings are another suggested source.",
+          "evidence": "disputed",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · threshold at six, Moonseye and possible retellings"
+        },
+        {
+          "id": "skill",
+          "name": "Later overlay",
+          "column": 0,
+          "row": 3,
+          "x": 132,
+          "y": 484,
+          "layer": "context",
+          "note": "The Skill and its treatment may affect what returns.",
+          "evidence": "disputed",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · threshold at six, Moonseye and possible retellings"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "history",
+          "to": "self",
+          "kind": "interruption",
+          "label": "Project interrupted",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Assassin’s Apprentice 1 · historian’s interrupted project"
+        },
+        {
+          "id": "e2",
+          "from": "self",
+          "to": "recall",
+          "kind": "retrospection",
+          "label": "Memory boundary",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Assassin’s Apprentice 1 · historian’s interrupted project / Chapter 1 · threshold at six, Moonseye and possible retellings"
+        },
+        {
+          "id": "e3",
+          "from": "recall",
+          "to": "hand",
+          "kind": "detail",
+          "label": "Touch",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · threshold at six, Moonseye and possible retellings / Chapter 1 · temperature of the hand outside the doors"
+        },
+        {
+          "id": "e4",
+          "from": "child",
+          "to": "recall",
+          "kind": "hypothesis",
+          "label": "Absorption",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · threshold at six, Moonseye and possible retellings"
+        },
+        {
+          "id": "e5",
+          "from": "staff",
+          "to": "recall",
+          "kind": "hypothesis",
+          "label": "Retelling",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · threshold at six, Moonseye and possible retellings"
+        },
+        {
+          "id": "e6",
+          "from": "skill",
+          "to": "recall",
+          "kind": "hypothesis",
+          "label": "Interference",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Chapter 1 · threshold at six, Moonseye and possible retellings"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "The narrator’s uncertainty concerns provenance. Close the hypothesis layer and the remembered pressure of the hand still survives. Reopen it and all three explanations can attach to that same sensation. Escape from the grasp and shelter from the ice belong to the same image."
+      },
+      "limit": "The alternatives are the narrator’s, with a preference but no independent verification. Keep those names out of a medical or probabilistic scale.",
+      "interaction": {
+        "select": "history",
+        "compare": "child",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Toggle the three explanations together. One childhood event and one narrator remain. Opening the timeline must preserve Moonseye as the remembered place."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "history",
+            "self",
+            "recall",
+            "hand",
+            "child",
+            "staff",
+            "skill"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "history",
+            "self",
+            "recall",
+            "hand"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "black-company-flow",
+      "title": "Black Company · A gap in the Annals",
+      "archetype": "flow",
+      "target": "black-company-timeline",
+      "question": "What survives when an archive loses pages?",
+      "anchors": [
+        {
+          "event": "bc-lady-taglios",
+          "name": "Lady assumes command",
+          "relation": "Lady’s new authority"
+        },
+        {
+          "event": "bc-siege",
+          "name": "Murgen behind the walls",
+          "relation": "siege testimony"
+        },
+        {
+          "event": "bc-murgen-slips",
+          "name": "Murgen relives Dejagore",
+          "relation": "retrieval context"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "consequence-ledger",
+        "blueprint": "research/diagrams-v2/consequence-ledger.json",
+        "discriminator": "resource-ledger",
+        "adaptation": "Keep amounts and units local. Treat reported valuations, offers and effects as separate entries."
+      },
+      "layout": {
+        "projection": "flow",
+        "columns": [
+          "Reporting",
+          "Material trace",
+          "Unrecoverable or uncertain"
+        ],
+        "rows": [
+          "Lady",
+          "Fragments",
+          "Effort",
+          "History"
+        ],
+        "rule": "Read by row. Use categorical boxes with unit labels on the fragments, effort and history rows. Break the recovery line at the right edge of the middle column. Show witness doubts above that break.",
+        "width": 712,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "gap",
+          "name": "Unwritten deeds",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "Lady discovers an interruption in the recording of Company actions.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Dreams of Steel 1 · preamble and signature"
+        },
+        {
+          "id": "write",
+          "name": "New annalist",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "base",
+          "note": "She signs in two capacities as annalist and captain.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Dreams of Steel 1 · preamble and signature"
+        },
+        {
+          "id": "witness",
+          "name": "Third parties",
+          "column": 2,
+          "row": 0,
+          "x": 580,
+          "y": 100,
+          "layer": "context",
+          "note": "She questions the truth of reports on which she depends.",
+          "evidence": "disputed",
+          "refs": [
+            1
+          ],
+          "locator": "Dreams of Steel 1 · preamble and signature"
+        },
+        {
+          "id": "volumes",
+          "name": "Two volumes",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "Charred remains are measured in books.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Bleak Seasons §1 · fragments before Uncle Doj’s interruption"
+        },
+        {
+          "id": "effort",
+          "name": "1,000 hours",
+          "column": 1,
+          "row": 2,
+          "x": 356,
+          "y": 356,
+          "layer": "base",
+          "note": "The labour is counted separately.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Bleak Seasons §1 · fragments before Uncle Doj’s interruption"
+        },
+        {
+          "id": "years",
+          "name": "Four years",
+          "column": 1,
+          "row": 3,
+          "x": 356,
+          "y": 484,
+          "layer": "base",
+          "note": "The history covered has a third unit.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Bleak Seasons §1 · fragments before Uncle Doj’s interruption"
+        },
+        {
+          "id": "recover",
+          "name": "Reconstruction",
+          "column": 2,
+          "row": 1,
+          "x": 580,
+          "y": 228,
+          "layer": "context",
+          "note": "The possibility of recovering the lost material is questioned.",
+          "evidence": "disputed",
+          "refs": [
+            2
+          ],
+          "locator": "Bleak Seasons §1 · fragments before Uncle Doj’s interruption"
+        },
+        {
+          "id": "city",
+          "name": "Siege address",
+          "column": 0,
+          "row": 3,
+          "x": 132,
+          "y": 484,
+          "layer": "context",
+          "note": "Dejagore, Stormgard and Jaicur depend on speech community.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Bleak Seasons §2 · the names of the city"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "gap",
+          "to": "write",
+          "kind": "response",
+          "label": "Assumption of duty",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "Dreams of Steel 1 · preamble and signature"
+        },
+        {
+          "id": "e2",
+          "from": "witness",
+          "to": "write",
+          "kind": "qualification",
+          "label": "Mediated material",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "Dreams of Steel 1 · preamble and signature"
+        },
+        {
+          "id": "e3",
+          "from": "volumes",
+          "to": "effort",
+          "kind": "co-reference",
+          "label": "Work invested",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Bleak Seasons §1 · fragments before Uncle Doj’s interruption"
+        },
+        {
+          "id": "e4",
+          "from": "volumes",
+          "to": "years",
+          "kind": "co-reference",
+          "label": "Period represented",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Bleak Seasons §1 · fragments before Uncle Doj’s interruption"
+        },
+        {
+          "id": "e5",
+          "from": "volumes",
+          "to": "recover",
+          "kind": "uncertainty",
+          "label": "Can the record be recovered?",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Bleak Seasons §1 · fragments before Uncle Doj’s interruption"
+        },
+        {
+          "id": "e6",
+          "from": "city",
+          "to": "years",
+          "kind": "comparison",
+          "label": "Subsequent address",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Bleak Seasons §2 · the names of the city / Bleak Seasons §1 · fragments before Uncle Doj’s interruption"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "Compare a delay in recording with a loss of completed work. Only the second has a physical residue. Remove the uncertainty layer and the numbers still belong to a single loss. The switch to a guide’s voice in the next section restores a place to the reader without restoring the books."
+      },
+      "limit": "An hour of work cannot be divided through a year of narrated history to infer an average recording rate. The prose does not identify the remains as Lady’s two volumes.",
+      "interaction": {
+        "select": "gap",
+        "compare": "witness",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Select the year quantity and inspect two linked units. No scale should aggregate them, and the three names of the besieged city must not create three destinations."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "gap",
+            "write",
+            "witness",
+            "volumes",
+            "effort",
+            "years",
+            "recover",
+            "city"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "gap",
+            "write",
+            "volumes",
+            "effort",
+            "years"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e3",
+            "e4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "green-bone-matrix",
+      "title": "Green Bone · The offices of No Peak",
+      "archetype": "matrix",
+      "target": "green-bone-timeline",
+      "question": "Does the same leadership team survive two book transitions?",
+      "anchors": [
+        {
+          "event": "gb-lan-ambushed",
+          "name": "Lan Drowns",
+          "relation": "change in family circumstances"
+        },
+        {
+          "event": "gb-hilo-pillar",
+          "name": "Hilo Takes the Pillarship",
+          "relation": "story anchor for the first transfer"
+        }
+      ],
+      "layout": {
+        "projection": "matrix",
+        "columns": [
+          "Jade City",
+          "Jade War",
+          "Jade Legacy"
+        ],
+        "rows": [
+          "Pillar",
+          "Horn",
+          "Weather Man",
+          "Niko’s family"
+        ],
+        "rule": "Treat columns as documentary snapshots and rows as offices. A repeated person gets an identity ribbon, distinct from a horizontal succession pointer. Give Niko a labelled split in the family row.",
+        "width": 712,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "lan",
+          "name": "Lan",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "Kaul Lan holds the Pillarship.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Jade City · No Peak roster p. 1"
+        },
+        {
+          "id": "hilo-a",
+          "name": "Hilo",
+          "column": 0,
+          "row": 1,
+          "x": 132,
+          "y": 228,
+          "layer": "base",
+          "note": "His younger brother is Horn.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Jade City · No Peak roster p. 1"
+        },
+        {
+          "id": "yun",
+          "name": "Yun",
+          "column": 0,
+          "row": 2,
+          "x": 132,
+          "y": 356,
+          "layer": "base",
+          "note": "Yun Dorupon fills the Weather Man office.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Jade City · No Peak roster p. 1"
+        },
+        {
+          "id": "hilo-b",
+          "name": "Hilo",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "base",
+          "note": "Hilo is now Pillar, with Lan listed among the dead.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Jade War · No Peak roster p. 1"
+        },
+        {
+          "id": "kehn",
+          "name": "Kehn",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "Maik Kehnugo is Horn.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Jade War · No Peak roster p. 1"
+        },
+        {
+          "id": "shae-b",
+          "name": "Shae",
+          "column": 1,
+          "row": 2,
+          "x": 356,
+          "y": 356,
+          "layer": "base",
+          "note": "Kaul Shae is Weather Man.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Jade War · No Peak roster p. 1"
+        },
+        {
+          "id": "hilo-c",
+          "name": "Hilo",
+          "column": 2,
+          "row": 0,
+          "x": 580,
+          "y": 100,
+          "layer": "base",
+          "note": "The Pillar remains Hilo.",
+          "evidence": "primary",
+          "refs": [
+            5
+          ],
+          "locator": "Jade Legacy · No Peak roster p. 1"
+        },
+        {
+          "id": "juen",
+          "name": "Juen",
+          "column": 2,
+          "row": 1,
+          "x": 580,
+          "y": 228,
+          "layer": "base",
+          "note": "Juen Nurendo is Horn, and Kehn a deceased predecessor.",
+          "evidence": "primary",
+          "refs": [
+            5
+          ],
+          "locator": "Jade Legacy · No Peak roster p. 1"
+        },
+        {
+          "id": "shae-c",
+          "name": "Shae",
+          "column": 2,
+          "row": 2,
+          "x": 580,
+          "y": 356,
+          "layer": "base",
+          "note": "Shae retains the third office.",
+          "evidence": "primary",
+          "refs": [
+            5
+          ],
+          "locator": "Jade Legacy · No Peak roster p. 1"
+        },
+        {
+          "id": "niko",
+          "name": "Niko",
+          "column": 2,
+          "row": 3,
+          "x": 580,
+          "y": 484,
+          "layer": "context",
+          "note": "Lan’s son is named as the adopted son of Hilo and Wen.",
+          "evidence": "primary",
+          "refs": [
+            5
+          ],
+          "locator": "Jade Legacy · No Peak roster p. 1"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "lan",
+          "to": "hilo-b",
+          "kind": "succession",
+          "label": "Change of Pillar",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3,
+            4
+          ],
+          "locator": "Jade City · No Peak roster p. 1 / Jade War · No Peak roster p. 1"
+        },
+        {
+          "id": "e2",
+          "from": "hilo-a",
+          "to": "hilo-b",
+          "kind": "person",
+          "label": "Same person",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3,
+            4
+          ],
+          "locator": "Jade City · No Peak roster p. 1 / Jade War · No Peak roster p. 1"
+        },
+        {
+          "id": "e3",
+          "from": "hilo-b",
+          "to": "hilo-c",
+          "kind": "person",
+          "label": "Same Pillar",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            4,
+            5
+          ],
+          "locator": "Jade War · No Peak roster p. 1 / Jade Legacy · No Peak roster p. 1"
+        },
+        {
+          "id": "e4",
+          "from": "hilo-a",
+          "to": "kehn",
+          "kind": "succession",
+          "label": "New Horn",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3,
+            4
+          ],
+          "locator": "Jade City · No Peak roster p. 1 / Jade War · No Peak roster p. 1"
+        },
+        {
+          "id": "e5",
+          "from": "kehn",
+          "to": "juen",
+          "kind": "succession",
+          "label": "New Horn again",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            4,
+            5
+          ],
+          "locator": "Jade War · No Peak roster p. 1 / Jade Legacy · No Peak roster p. 1"
+        },
+        {
+          "id": "e6",
+          "from": "yun",
+          "to": "shae-b",
+          "kind": "succession",
+          "label": "Different Weather Man",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3,
+            4
+          ],
+          "locator": "Jade City · No Peak roster p. 1 / Jade War · No Peak roster p. 1"
+        },
+        {
+          "id": "e7",
+          "from": "shae-b",
+          "to": "shae-c",
+          "kind": "person",
+          "label": "Same Weather Man",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            4,
+            5
+          ],
+          "locator": "Jade War · No Peak roster p. 1 / Jade Legacy · No Peak roster p. 1"
+        },
+        {
+          "id": "e8",
+          "from": "lan",
+          "to": "niko",
+          "kind": "descent",
+          "label": "Father",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            3,
+            5
+          ],
+          "locator": "Jade City · No Peak roster p. 1 / Jade Legacy · No Peak roster p. 1"
+        },
+        {
+          "id": "e9",
+          "from": "hilo-c",
+          "to": "niko",
+          "kind": "adoption",
+          "label": "Adoptive father",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            5
+          ],
+          "locator": "Jade Legacy · No Peak roster p. 1"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "Freeze the Pillar row at the second volume and compare the next column. The Horn changes even though the Pillar and Weather Man labels remain stable. Bring in Niko to test a tempting error. The two Pillars who can be connected to him do so through different kinds of parenthood."
+      },
+      "limit": "The three lists have no shared timestamp. An office mark describes the list, leaving the precise transition to the linked narrative.",
+      "interaction": {
+        "select": "lan",
+        "compare": "niko",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "The office projection has nine cells. Following Hilo crosses rows once. Hiding adoption and descent together preserves every office holder."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "lan",
+            "hilo-a",
+            "yun",
+            "hilo-b",
+            "kehn",
+            "shae-b",
+            "hilo-c",
+            "juen",
+            "shae-c",
+            "niko"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "lan",
+            "hilo-a",
+            "yun",
+            "hilo-b",
+            "kehn",
+            "shae-b",
+            "hilo-c",
+            "juen",
+            "shae-c"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empire-of-salt-epistemic",
+      "title": "Empire of Salt · Two kinds of estimate in Darien",
+      "archetype": "epistemic",
+      "target": "empire-of-salt-timeline",
+      "question": "What exactly has Deeds timed?",
+      "anchors": [
+        {
+          "event": "es-elias",
+          "name": "A Hunter Under Pressure",
+          "relation": "tavern focus"
+        },
+        {
+          "event": "es-tellius-exile",
+          "name": "Tellius in Exile",
+          "relation": "later biographical reference"
+        }
+      ],
+      "layout": {
+        "projection": "epistemic",
+        "columns": [
+          "Speaker",
+          "Evidence",
+          "Scope"
+        ],
+        "rows": [
+          "Tavern",
+          "Boys’ rumour",
+          "Limit"
+        ],
+        "rule": "Use distinct witness enclosures around Deeds and the boys. Anchor the duration inside the former and the conditional bound inside the latter. End both paths before the unlicensed conclusions.",
+        "width": 712,
+        "height": 456,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "deeds",
+          "name": "Deeds",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "He believes he alone noticed Elias’s unusual movements.",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "locator": "Darien, Kuntzer translation, I.1 Risque · table in the tavern"
+        },
+        {
+          "id": "table",
+          "name": "Table",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "base",
+          "note": "Elias redirects a moving table past a fallen man.",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "locator": "Darien, Kuntzer translation, I.1 Risque · table in the tavern"
+        },
+        {
+          "id": "seconds",
+          "name": "About ten seconds",
+          "column": 2,
+          "row": 0,
+          "x": 580,
+          "y": 100,
+          "layer": "base",
+          "note": "The estimate covers the interval of conspicuous movement.",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "locator": "Darien, Kuntzer translation, I.1 Risque · table in the tavern"
+        },
+        {
+          "id": "boys",
+          "name": "Boys",
+          "column": 0,
+          "row": 1,
+          "x": 132,
+          "y": 228,
+          "layer": "base",
+          "note": "A story circulates when the old man is out of earshot.",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "locator": "Darien I.2 Le nouveau · report about Tellius"
+        },
+        {
+          "id": "soldier",
+          "name": "Former soldier",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "context",
+          "note": "The military past is conditional.",
+          "evidence": "disputed",
+          "refs": [
+            6
+          ],
+          "locator": "Darien I.2 Le nouveau · report about Tellius"
+        },
+        {
+          "id": "years",
+          "name": "At least forty years",
+          "column": 2,
+          "row": 1,
+          "x": 580,
+          "y": 228,
+          "layer": "context",
+          "note": "The lower bound depends on the preceding claim.",
+          "evidence": "disputed",
+          "refs": [
+            6
+          ],
+          "locator": "Darien I.2 Le nouveau · report about Tellius"
+        },
+        {
+          "id": "rule",
+          "name": "Work and food",
+          "column": 1,
+          "row": 2,
+          "x": 356,
+          "y": 356,
+          "layer": "base",
+          "note": "A practical rule is reported independently of the service story.",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "locator": "Darien I.2 · work rule and Frith Street"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "deeds",
+          "to": "table",
+          "kind": "observes",
+          "label": "Reported observation",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            6
+          ],
+          "locator": "Darien, Kuntzer translation, I.1 Risque · table in the tavern"
+        },
+        {
+          "id": "e2",
+          "from": "table",
+          "to": "seconds",
+          "kind": "scope",
+          "label": "Within the interval",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            6
+          ],
+          "locator": "Darien, Kuntzer translation, I.1 Risque · table in the tavern"
+        },
+        {
+          "id": "e3",
+          "from": "boys",
+          "to": "soldier",
+          "kind": "hearsay",
+          "label": "Report",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            6
+          ],
+          "locator": "Darien I.2 Le nouveau · report about Tellius"
+        },
+        {
+          "id": "e4",
+          "from": "soldier",
+          "to": "years",
+          "kind": "condition",
+          "label": "If true",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            6
+          ],
+          "locator": "Darien I.2 Le nouveau · report about Tellius"
+        },
+        {
+          "id": "e5",
+          "from": "boys",
+          "to": "rule",
+          "kind": "contrast",
+          "label": "Rule survives doubt",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            6
+          ],
+          "locator": "Darien I.2 Le nouveau · report about Tellius / Darien I.2 · work rule and Frith Street"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "Deeds’s ability to isolate an episode in a crowded room is the evidence under examination. The next chapter makes a different conditional estimate about an earlier life. Put the two estimators side by side before comparing numbers."
+      },
+      "limit": "All observations follow Kuntzer’s French sample. No duration establishes a maximum foresight interval. The military report supplies no year of exile.",
+      "interaction": {
+        "select": "deeds",
+        "compare": "soldier",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Hide the service rumour. Both the lower bound and its dependency disappear. The tavern interval and the work rule stay visible."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "deeds",
+            "table",
+            "seconds",
+            "boys",
+            "soldier",
+            "years",
+            "rule"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "deeds",
+            "table",
+            "seconds",
+            "boys",
+            "rule"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e5"
+          ]
+        }
+      ]
+    }
+  ]
+}

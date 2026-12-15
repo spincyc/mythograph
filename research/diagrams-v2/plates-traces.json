@@ -1,0 +1,1943 @@
+{
+  "title": "Traces · What survives a broken sequence",
+  "summary": "A clock reading, a heading, a credential, an interrupted harvest and an inscription all survive in fragmentary form. Each plate asks which relations the surviving evidence can sustain.",
+  "targets": [
+    "rifters-timeline",
+    "broken-earth-timeline",
+    "bas-lag-timeline",
+    "between-two-fires-timeline",
+    "zafon-timeline"
+  ],
+  "confidence": "High for the specified observations within their cited witnesses. Reading bands, comparison edges and view filters are editorial. Check each limit before import.",
+  "version": 2,
+  "contract": {
+    "scope": "Analytical proposals in the Wave 4 node and edge format. Archetype names the applicable existing grammar. Related proposals are design crosswalks and require adaptation to their own schemas. Cited marks are independent of reader anchors. Timeline event labels are for navigation. Local evidence does not certify every part of a linked event.",
+    "identity": "Scope node and edge IDs by plate ID. Source references index both sources and citations, beginning at zero. Column and row indices begin at zero. Order in the node array is keyboard and reading order.",
+    "evidence": "Primary identifies direct textual or paratextual evidence, including statements that may be wrong. Secondary describes scholarship or guides. Inferred marks and paths encode an editorial relationship. Disputed preserves a rival claim as a separate mark.",
+    "geometry": "Categorical small multiples in SVG viewBox units or unscaled Canvas CSS pixels. Column centres x=132+224*c, row centres y=100+128*r. Each cell owns a 184 by 76 label box. A marker sits 8 units inside the top left. Use 14-unit type at 18 leading, wrap by word, expand the row pitch for all views before placing any edge if three lines fail. Full notes belong in the linked table.",
+    "routing": "Each connector leaves through a horizontal box side. Use the nearest free vertical gutter midway between columns, then the gutter 64 units above or below the row. Reserve distinct tracks 6 units apart. Widen a 40-unit horizontal gap or 52-unit vertical gap if demand reaches its width minus 12. Reroute all views together. Never enter another label rectangle. Keep edge text in a numbered key.",
+    "state": "Filter nodes by layer, then edges by their layer and both endpoints. The array order of each view is preserved in tests. Filtering retains coordinates. Keep a hidden selection in a breadcrumb and announce it as filtered. Restore focus on return. Keys Home, End, previous and next operate on the visible list. Export the selected lens and evidence key.",
+    "marks": "Label primary with a solid point, secondary with an open square, inferred with a dashed line and disputed with a question mark. Paths connect observations for the stated reason. Use arrows only for explicitly directional relationships. An empty slot has no evidentiary value."
+  },
+  "sources": [
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Maelstrom.pdf#page=10",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Maelstrom.pdf#page=117",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Behemoth.pdf#page=11",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Behemoth.pdf#page=14",
+    "https://books.google.com/books/about/The_Fifth_Season.html?id=J0tIAgAAQBAJ",
+    "https://openlibrary.org/books/OL25941433M/The_Fifth_Season",
+    "https://www.everand.com/book/769299797/The-Scar",
+    "https://us.macmillan.com/books/9781250439208/betweentwofires/",
+    "https://www.penguinrandomhouse.com/articles/the-shadow-of-the-wind-excerpt/",
+    "https://media.public.gr/Books-PDF/9781780222851-0944290.pdf"
+  ],
+  "citations": [
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Maelstrom.pdf#page=10",
+      "type": "primary",
+      "label": "Peter Watts, Maelstrom, Feedbooks PDF p. 10"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Maelstrom.pdf#page=117",
+      "type": "primary",
+      "label": "Peter Watts, Maelstrom, Feedbooks PDF p. 117"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Behemoth.pdf#page=11",
+      "type": "primary",
+      "label": "Peter Watts, βehemoth, Feedbooks PDF p. 11"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Behemoth.pdf#page=14",
+      "type": "primary",
+      "label": "Peter Watts, βehemoth, Feedbooks PDF p. 14"
+    },
+    {
+      "url": "https://books.google.com/books/about/The_Fifth_Season.html?id=J0tIAgAAQBAJ",
+      "type": "primary",
+      "label": "N. K. Jemisin, The Fifth Season, Orbit 2015, selected contents in Google Books"
+    },
+    {
+      "url": "https://openlibrary.org/books/OL25941433M/The_Fifth_Season",
+      "type": "secondary",
+      "label": "Orbit 2015 first edition, The Fifth Season, contents as transcribed by Open Library"
+    },
+    {
+      "url": "https://www.everand.com/book/769299797/The-Scar",
+      "type": "primary",
+      "label": "China Miéville, The Scar, opening letter aboard Terpsichoria, Tarmuth recollection"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781250439208/betweentwofires/",
+      "type": "primary",
+      "label": "Between Two Fires, opening Normandy scene, unburied dead"
+    },
+    {
+      "url": "https://www.penguinrandomhouse.com/articles/the-shadow-of-the-wind-excerpt/",
+      "type": "primary",
+      "label": "Carlos Ruiz Zafón, The Shadow of the Wind, publisher excerpt, Daniel examines his copy"
+    },
+    {
+      "url": "https://media.public.gr/Books-PDF/9781780222851-0944290.pdf",
+      "type": "primary",
+      "label": "Carlos Ruiz Zafón, The Prisoner of Heaven, English sample, epigraph and part 1"
+    }
+  ],
+  "plates": [
+    {
+      "id": "rifters-matrix",
+      "title": "Rifters · Two ways to count five years",
+      "archetype": "matrix",
+      "target": "rifters-timeline",
+      "question": "Are two equal spans dated by the same event?",
+      "anchors": [
+        {
+          "event": "rowan-next",
+          "name": "Murphy Visits Rowan",
+          "relation": "Murphy and Rowan"
+        },
+        {
+          "event": "lubin-surfaces-west-coast",
+          "name": "Lubin on the Island",
+          "relation": "Lubin on the island"
+        },
+        {
+          "event": "atlantis-truce",
+          "name": "The Truce at Atlantis",
+          "relation": "Atlantic setting"
+        },
+        {
+          "event": "desjardins-control",
+          "name": "Desjardins on Watch",
+          "relation": "continental comparison"
+        }
+      ],
+      "layout": {
+        "projection": "matrix",
+        "columns": [
+          "Morning or day",
+          "Short interval",
+          "Long interval",
+          "Reference point"
+        ],
+        "rows": [
+          "Rowan",
+          "Lubin",
+          "Desjardins",
+          "Clarke"
+        ],
+        "rule": "Keep each viewpoint on its own row and mark lower bounds with an open chevron. Pair the two five-year labels with a comparison bracket that stops at their cells.",
+        "width": 936,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "day",
+          "name": "Day after",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "Murphy visits Rowan on the following day.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Maelstrom, Prelude · Messiah, PDF p. 10"
+        },
+        {
+          "id": "hours",
+          "name": "Sixteen hours",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "base",
+          "note": "The narration also supplies a much shorter elapsed count.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Maelstrom, Prelude · Messiah, PDF p. 10"
+        },
+        {
+          "id": "month",
+          "name": "Over a month",
+          "column": 2,
+          "row": 1,
+          "x": 580,
+          "y": 228,
+          "layer": "context",
+          "note": "Lubin’s waiting on the island has only a lower bound.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Maelstrom XXXII, Warhorse, PDF p. 117"
+        },
+        {
+          "id": "sun",
+          "name": "Sunrise",
+          "column": 0,
+          "row": 2,
+          "x": 132,
+          "y": 356,
+          "layer": "base",
+          "note": "Desjardins observes the eastern horizon from the roof.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "βehemoth, waking and rooftop, PDF p. 11"
+        },
+        {
+          "id": "years",
+          "name": "Five years before",
+          "column": 2,
+          "row": 2,
+          "x": 580,
+          "y": 356,
+          "layer": "base",
+          "note": "His passage looks back to Clarke’s ascent.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "βehemoth, waking and rooftop, PDF p. 11"
+        },
+        {
+          "id": "ascent",
+          "name": "Emergence",
+          "column": 3,
+          "row": 2,
+          "x": 804,
+          "y": 356,
+          "layer": "base",
+          "note": "The reference is an ascent from the ocean floor.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "βehemoth, waking and rooftop, PDF p. 11"
+        },
+        {
+          "id": "ridge",
+          "name": "Five years here",
+          "column": 2,
+          "row": 3,
+          "x": 580,
+          "y": 484,
+          "layer": "base",
+          "note": "Clarke counts duration on the Mid Atlantic Ridge.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "βehemoth I, Counterstrike, PDF p. 14"
+        },
+        {
+          "id": "place",
+          "name": "Residence",
+          "column": 3,
+          "row": 3,
+          "x": 804,
+          "y": 484,
+          "layer": "base",
+          "note": "The reference is a place of residence.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "βehemoth I, Counterstrike, PDF p. 14"
+        },
+        {
+          "id": "extra",
+          "name": "Extra half hour",
+          "column": 1,
+          "row": 3,
+          "x": 356,
+          "y": 484,
+          "layer": "context",
+          "note": "Lubin describes a local extension.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "βehemoth I, Counterstrike, PDF p. 14"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "day",
+          "to": "hours",
+          "kind": "comparison",
+          "label": "Calendar and elapsed accounts",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Maelstrom, Prelude · Messiah, PDF p. 10"
+        },
+        {
+          "id": "e2",
+          "from": "hours",
+          "to": "month",
+          "kind": "comparison",
+          "label": "Precision and lower bound",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            0,
+            1
+          ],
+          "locator": "Maelstrom, Prelude · Messiah, PDF p. 10 / Maelstrom XXXII, Warhorse, PDF p. 117"
+        },
+        {
+          "id": "e3",
+          "from": "sun",
+          "to": "years",
+          "kind": "retrospect",
+          "label": "View from the roof",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "βehemoth, waking and rooftop, PDF p. 11"
+        },
+        {
+          "id": "e4",
+          "from": "years",
+          "to": "ascent",
+          "kind": "epoch",
+          "label": "Event reference",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "βehemoth, waking and rooftop, PDF p. 11"
+        },
+        {
+          "id": "e5",
+          "from": "ridge",
+          "to": "place",
+          "kind": "epoch",
+          "label": "Residence reference",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "βehemoth I, Counterstrike, PDF p. 14"
+        },
+        {
+          "id": "e6",
+          "from": "years",
+          "to": "ridge",
+          "kind": "comparison",
+          "label": "Nominal equality only",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            2,
+            3
+          ],
+          "locator": "βehemoth, waking and rooftop, PDF p. 11 / βehemoth I, Counterstrike, PDF p. 14"
+        },
+        {
+          "id": "e7",
+          "from": "ridge",
+          "to": "extra",
+          "kind": "comparison",
+          "label": "Long residence and local delay",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "βehemoth I, Counterstrike, PDF p. 14"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "A shift of calendar day can occur in sixteen hours. That distinction helps with the larger difficulty of the next novel. Desjardins looks back to an emergence while Clarke measures life on the ridge. Common wording makes the passages excellent cross references, yet the move between settings would itself require time."
+      },
+      "limit": "The passages establish no exact calendar year and give no common anniversary. Keep the additional half hour local to Lubin’s arrival.",
+      "interaction": {
+        "select": "day",
+        "compare": "month",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Sorting the long interval column places the two fives together. Their origin fields must remain distinct and the month must retain its lower bound."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "day",
+            "hours",
+            "month",
+            "sun",
+            "years",
+            "ascent",
+            "ridge",
+            "place",
+            "extra"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "day",
+            "hours",
+            "sun",
+            "years",
+            "ascent",
+            "ridge",
+            "place"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "broken-earth-matrix",
+      "title": "Broken Earth · Voices bracketing an interlude",
+      "archetype": "matrix",
+      "target": "broken-earth-timeline",
+      "question": "What changes in the chapter entrances at the first interlude?",
+      "anchors": [
+        {
+          "event": "be-tirimo-tragedy",
+          "name": "Essun finds Uche",
+          "relation": "opening second-person strand"
+        },
+        {
+          "event": "be-hand-broken",
+          "name": "Schaffa Breaks Damaya's Hand",
+          "relation": "Damaya strand"
+        },
+        {
+          "event": "be-allia-mission",
+          "name": "Syenite & Alabaster to Allia",
+          "relation": "Syenite strand"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "performance-score",
+        "blueprint": "research/diagrams-v2/performance-score.json",
+        "discriminator": "acoustic-score",
+        "adaptation": "Order by chapter, speech turn or scene cue. The Folger line schema only applies to the theatrical examples."
+      },
+      "layout": {
+        "projection": "matrix",
+        "columns": [
+          "1–4",
+          "5–8",
+          "Interlude",
+          "9–12"
+        ],
+        "rows": [
+          "Second person",
+          "Damaya",
+          "Syenite",
+          "Break",
+          "Index"
+        ],
+        "rule": "Show ordered chapter badges inside the cells. Play by ascending chapter number with one intervening pause. In the accessible table read the individual badge before its enclosing group.",
+        "width": 936,
+        "height": 712,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "you1",
+          "name": "1, 3 · you",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "Second-person openings alternate with two names.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "The Fifth Season, Orbit 2015 · contents after prologue, chapters 1–4"
+        },
+        {
+          "id": "d1",
+          "name": "2 · Damaya",
+          "column": 0,
+          "row": 1,
+          "x": 132,
+          "y": 228,
+          "layer": "base",
+          "note": "The first named return to winter occupies the second chapter.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "The Fifth Season, Orbit 2015 · contents after prologue, chapters 1–4"
+        },
+        {
+          "id": "s1",
+          "name": "4 · Syenite",
+          "column": 0,
+          "row": 2,
+          "x": 132,
+          "y": 356,
+          "layer": "base",
+          "note": "Syenite closes the first group.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "The Fifth Season, Orbit 2015 · contents after prologue, chapters 1–4"
+        },
+        {
+          "id": "you2",
+          "name": "5, 7 · you",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "base",
+          "note": "Odd-numbered returns continue.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Contents · chapters 5–8 and first interlude"
+        },
+        {
+          "id": "d2",
+          "name": "6 · Damaya",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "The name recurs in sixth position.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Contents · chapters 5–8 and first interlude"
+        },
+        {
+          "id": "s2",
+          "name": "8 · Syenite",
+          "column": 1,
+          "row": 2,
+          "x": 356,
+          "y": 356,
+          "layer": "base",
+          "note": "A road heading closes the group.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Contents · chapters 5–8 and first interlude"
+        },
+        {
+          "id": "pause",
+          "name": "Interlude",
+          "column": 2,
+          "row": 3,
+          "x": 580,
+          "y": 484,
+          "layer": "base",
+          "note": "An unnumbered heading interrupts.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Contents · chapters 5–8 and first interlude"
+        },
+        {
+          "id": "s3",
+          "name": "9, 12 · Syenite",
+          "column": 3,
+          "row": 2,
+          "x": 804,
+          "y": 356,
+          "layer": "base",
+          "note": "The name returns immediately and closes the third group.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Contents · chapters 9–12"
+        },
+        {
+          "id": "you3",
+          "name": "10 · you",
+          "column": 3,
+          "row": 0,
+          "x": 804,
+          "y": 100,
+          "layer": "base",
+          "note": "The second-person opening shifts to an even number.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Contents · chapters 9–12"
+        },
+        {
+          "id": "d3",
+          "name": "11 · Damaya",
+          "column": 3,
+          "row": 1,
+          "x": 804,
+          "y": 228,
+          "layer": "base",
+          "note": "The Fulcrum heading falls between chapters ten and twelve.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Contents · chapters 9–12"
+        },
+        {
+          "id": "pages",
+          "name": "116, 150, 152",
+          "column": 2,
+          "row": 4,
+          "x": 580,
+          "y": 612,
+          "layer": "context",
+          "note": "The catalogue supplies start pages for eight, the interlude and nine.",
+          "evidence": "secondary",
+          "refs": [
+            5
+          ],
+          "locator": "Open Library transcription · chapters 8 and 9 and intervening page"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "you1",
+          "to": "you2",
+          "kind": "pattern",
+          "label": "Odd returns",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "The Fifth Season, Orbit 2015 · contents after prologue, chapters 1–4 / Contents · chapters 5–8 and first interlude"
+        },
+        {
+          "id": "e2",
+          "from": "d1",
+          "to": "d2",
+          "kind": "pattern",
+          "label": "Four chapters apart",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "The Fifth Season, Orbit 2015 · contents after prologue, chapters 1–4 / Contents · chapters 5–8 and first interlude"
+        },
+        {
+          "id": "e3",
+          "from": "s1",
+          "to": "s2",
+          "kind": "pattern",
+          "label": "Four chapters apart",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "The Fifth Season, Orbit 2015 · contents after prologue, chapters 1–4 / Contents · chapters 5–8 and first interlude"
+        },
+        {
+          "id": "e4",
+          "from": "s2",
+          "to": "pause",
+          "kind": "sequence",
+          "label": "Last before pause",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "Contents · chapters 5–8 and first interlude"
+        },
+        {
+          "id": "e5",
+          "from": "pause",
+          "to": "s3",
+          "kind": "sequence",
+          "label": "First after pause",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "Contents · chapters 5–8 and first interlude / Contents · chapters 9–12"
+        },
+        {
+          "id": "e6",
+          "from": "you2",
+          "to": "you3",
+          "kind": "change",
+          "label": "Change of parity",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "Contents · chapters 5–8 and first interlude / Contents · chapters 9–12"
+        },
+        {
+          "id": "e7",
+          "from": "d2",
+          "to": "d3",
+          "kind": "change",
+          "label": "Gap grows to five",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "Contents · chapters 5–8 and first interlude / Contents · chapters 9–12"
+        },
+        {
+          "id": "e8",
+          "from": "pause",
+          "to": "pages",
+          "kind": "lookup",
+          "label": "Pagination witness",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            4,
+            5
+          ],
+          "locator": "Contents · chapters 5–8 and first interlude / Open Library transcription · chapters 8 and 9 and intervening page"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "The first eight headings train an expectation. The score interrupts it by placing Syenite on both sides of a break. Advance by individual numbered chapters to hear the change. Advance by a named row to see how the interval between Damaya headings lengthens. These are formal positions visible ahead of any plot inference."
+      },
+      "limit": "The badge names describe headings. They neither settle personal identity nor certify who is speaking. Page numbers are a separate catalogue witness, edition dependent.",
+      "interaction": {
+        "select": "you1",
+        "compare": "pages",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Expanding the badges must produce 12 different integers once each, with a pause between 8 and 9. Hiding pagination preserves the pause."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "you1",
+            "d1",
+            "s1",
+            "you2",
+            "d2",
+            "s2",
+            "pause",
+            "s3",
+            "you3",
+            "d3",
+            "pages"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "you1",
+            "d1",
+            "s1",
+            "you2",
+            "d2",
+            "s2",
+            "pause",
+            "s3",
+            "you3",
+            "d3"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bas-lag-flow",
+      "title": "Bas-Lag · A credential acquired in arrears",
+      "archetype": "flow",
+      "target": "bas-lag-timeline",
+      "question": "At which point can Bellis plausibly claim the language she needs?",
+      "anchors": [
+        {
+          "event": "bl-terpsichoria",
+          "name": "Bellis takes passage",
+          "relation": "departure"
+        },
+        {
+          "event": "bl-armada-capture",
+          "name": "Capture by Armada",
+          "relation": "later voyage"
+        },
+        {
+          "event": "bl-letter",
+          "name": "Bellis’s final letter",
+          "relation": "later writing context"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "consequence-ledger",
+        "blueprint": "research/diagrams-v2/consequence-ledger.json",
+        "discriminator": "resource-ledger",
+        "adaptation": "Keep amounts and units local. Treat reported valuations, offers and effects as separate entries."
+      },
+      "layout": {
+        "projection": "flow",
+        "columns": [
+          "Hiring",
+          "Tarmuth",
+          "Departure",
+          "Writing"
+        ],
+        "rows": [
+          "Claim",
+          "Practice",
+          "Itinerary",
+          "Audience"
+        ],
+        "rule": "Split a claimed qualification from the first report of competence. Place a hollow bracket between them. Insert a writing cursor above the right column so retrospective claims remain visible as such.",
+        "width": 936,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "claim",
+          "name": "Qualification claimed",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "Knowledge of Salkrikaltor Cray is a condition she admits misrepresenting.",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "locator": "The Scar · cabin letter, choice of port and condition of employment"
+        },
+        {
+          "id": "join",
+          "name": "Join at Tarmuth",
+          "column": 1,
+          "row": 2,
+          "x": 356,
+          "y": 356,
+          "layer": "base",
+          "note": "The captain is surprised by her insistence on joining there.",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "locator": "The Scar · cabin letter, choice of port and condition of employment"
+        },
+        {
+          "id": "window",
+          "name": "Under a month",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "context",
+          "note": "Time until sailing places an upper bound on preparation.",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "locator": "The Scar · cabin letter, choice of port and condition of employment"
+        },
+        {
+          "id": "lesson",
+          "name": "Canal lessons",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "Marikkatch teaches while she sits beside the water.",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "locator": "Letter · salt canals and Marikkatch"
+        },
+        {
+          "id": "working",
+          "name": "Working grasp",
+          "column": 2,
+          "row": 0,
+          "x": 580,
+          "y": 100,
+          "layer": "base",
+          "note": "Competence is the writer’s own assessment.",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "locator": "Letter · salt canals and Marikkatch"
+        },
+        {
+          "id": "depart",
+          "name": "Dustday",
+          "column": 2,
+          "row": 2,
+          "x": 580,
+          "y": 356,
+          "layer": "base",
+          "note": "The ship leaves Tarmuth for the southern shores of Iron Bay.",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "locator": "Letter · cabin, Dustday and Skullday"
+        },
+        {
+          "id": "today",
+          "name": "Skullday",
+          "column": 3,
+          "row": 3,
+          "x": 804,
+          "y": 484,
+          "layer": "base",
+          "note": "From her cabin she dates the present of the letter.",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "locator": "Letter · cabin, Dustday and Skullday"
+        },
+        {
+          "id": "ships",
+          "name": "Ownership inferred",
+          "column": 3,
+          "row": 2,
+          "x": 804,
+          "y": 356,
+          "layer": "context",
+          "note": "She attributes ships seen around the bay to the government despite others’ silence.",
+          "evidence": "disputed",
+          "refs": [
+            6
+          ],
+          "locator": "Letter · cabin, Dustday and Skullday"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "claim",
+          "to": "join",
+          "kind": "motivation",
+          "label": "Choice of port",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            6
+          ],
+          "locator": "The Scar · cabin letter, choice of port and condition of employment"
+        },
+        {
+          "id": "e2",
+          "from": "join",
+          "to": "lesson",
+          "kind": "opportunity",
+          "label": "Daily access to teacher",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            6
+          ],
+          "locator": "The Scar · cabin letter, choice of port and condition of employment / Letter · salt canals and Marikkatch"
+        },
+        {
+          "id": "e3",
+          "from": "window",
+          "to": "lesson",
+          "kind": "constraint",
+          "label": "Limited time",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            6
+          ],
+          "locator": "The Scar · cabin letter, choice of port and condition of employment / Letter · salt canals and Marikkatch"
+        },
+        {
+          "id": "e4",
+          "from": "lesson",
+          "to": "working",
+          "kind": "result",
+          "label": "Self-assessment",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            6
+          ],
+          "locator": "Letter · salt canals and Marikkatch"
+        },
+        {
+          "id": "e5",
+          "from": "claim",
+          "to": "working",
+          "kind": "correction",
+          "label": "Credential revisited",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            6
+          ],
+          "locator": "The Scar · cabin letter, choice of port and condition of employment / Letter · salt canals and Marikkatch"
+        },
+        {
+          "id": "e6",
+          "from": "working",
+          "to": "depart",
+          "kind": "sequence",
+          "label": "Lessons before sailing",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            6
+          ],
+          "locator": "Letter · salt canals and Marikkatch / Letter · cabin, Dustday and Skullday"
+        },
+        {
+          "id": "e7",
+          "from": "depart",
+          "to": "today",
+          "kind": "recollection",
+          "label": "Departure recalled",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            6
+          ],
+          "locator": "Letter · cabin, Dustday and Skullday"
+        },
+        {
+          "id": "e8",
+          "from": "depart",
+          "to": "ships",
+          "kind": "observation",
+          "label": "Unconfirmed attribution",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            6
+          ],
+          "locator": "Letter · cabin, Dustday and Skullday"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "Bellis supplies a rare test of her own authority as a correspondent. She admits the earlier false claim, describes the means of repair and judges the repair successful. Her certainty about the vessels offers a second occasion to ask what part of an observation someone else could corroborate."
+      },
+      "limit": "The qualification and attribution are both mediated by Bellis. The available span before sailing cannot serve as an exact count of lessons.",
+      "interaction": {
+        "select": "claim",
+        "compare": "window",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Removing the attribution must leave the route intact. The earlier claim must retain its status even after the later self-assessment is selected."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "claim",
+            "join",
+            "window",
+            "lesson",
+            "working",
+            "depart",
+            "today",
+            "ships"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "claim",
+            "join",
+            "lesson",
+            "working",
+            "depart",
+            "today"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "between-two-fires-flow",
+      "title": "Between Two Fires · Bread, burial and the barn",
+      "archetype": "flow",
+      "target": "between-two-fires-timeline",
+      "question": "Where does the opening locate a failure of collective work?",
+      "anchors": [
+        {
+          "event": "btf-black-death",
+          "name": "Plague reaches Marseille",
+          "relation": "earlier epidemic context"
+        },
+        {
+          "event": "btf-normandy-rescue",
+          "name": "A girl in the barn",
+          "relation": "arrival at barn"
+        },
+        {
+          "event": "btf-grave",
+          "name": "First burial",
+          "relation": "later burial"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "consequence-ledger",
+        "blueprint": "research/diagrams-v2/consequence-ledger.json",
+        "discriminator": "resource-ledger",
+        "adaptation": "Keep amounts and units local. Treat reported valuations, offers and effects as separate entries."
+      },
+      "layout": {
+        "projection": "flow",
+        "columns": [
+          "Field",
+          "Processing",
+          "Household",
+          "Gathering"
+        ],
+        "rows": [
+          "Bread",
+          "Burial",
+          "Soldiers",
+          "Visitor"
+        ],
+        "rule": "Draw the absent stages of production with open outlines and name each absent role. Give the barn a single shared column. Place the later visitor one row beneath the gathering.",
+        "width": 936,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "cut",
+          "name": "Harvest",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "There are too few workers to cut the grain.",
+          "evidence": "primary",
+          "refs": [
+            7
+          ],
+          "locator": "Opening Normandy scene · catalogue of missing harvest labour"
+        },
+        {
+          "id": "thresh",
+          "name": "Threshing",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "base",
+          "note": "Gathering for the next stage also fails.",
+          "evidence": "primary",
+          "refs": [
+            7
+          ],
+          "locator": "Opening Normandy scene · catalogue of missing harvest labour"
+        },
+        {
+          "id": "mill",
+          "name": "Miller absent",
+          "column": 2,
+          "row": 0,
+          "x": 580,
+          "y": 100,
+          "layer": "base",
+          "note": "Grain cannot proceed to grinding.",
+          "evidence": "primary",
+          "refs": [
+            7
+          ],
+          "locator": "Opening Normandy scene · catalogue of missing harvest labour"
+        },
+        {
+          "id": "bread",
+          "name": "Ovens",
+          "column": 3,
+          "row": 0,
+          "x": 804,
+          "y": 100,
+          "layer": "base",
+          "note": "Bakers are missing too.",
+          "evidence": "primary",
+          "refs": [
+            7
+          ],
+          "locator": "Opening Normandy scene · catalogue of missing harvest labour"
+        },
+        {
+          "id": "field",
+          "name": "Unburied",
+          "column": 0,
+          "row": 1,
+          "x": 132,
+          "y": 228,
+          "layer": "context",
+          "note": "The August landscape includes dead among the crops.",
+          "evidence": "primary",
+          "refs": [
+            7
+          ],
+          "locator": "Opening · August fields, church and homes"
+        },
+        {
+          "id": "church",
+          "name": "Church wall",
+          "column": 3,
+          "row": 1,
+          "x": 804,
+          "y": 228,
+          "layer": "context",
+          "note": "Bodies collect beside a place of hoped-for relief.",
+          "evidence": "primary",
+          "refs": [
+            7
+          ],
+          "locator": "Opening · August fields, church and homes"
+        },
+        {
+          "id": "houses",
+          "name": "Homes",
+          "column": 2,
+          "row": 1,
+          "x": 580,
+          "y": 228,
+          "layer": "context",
+          "note": "Some die last in their households.",
+          "evidence": "primary",
+          "refs": [
+            7
+          ],
+          "locator": "Opening · August fields, church and homes"
+        },
+        {
+          "id": "barn",
+          "name": "Barn at creek",
+          "column": 3,
+          "row": 2,
+          "x": 804,
+          "y": 356,
+          "layer": "base",
+          "note": "Soldiers cook a donkey over a smoky fire.",
+          "evidence": "primary",
+          "refs": [
+            7
+          ],
+          "locator": "Opening · soldiers in barn and arrival at sunset"
+        },
+        {
+          "id": "girl",
+          "name": "Sunset",
+          "column": 3,
+          "row": 3,
+          "x": 804,
+          "y": 484,
+          "layer": "base",
+          "note": "A girl appears in the doorway.",
+          "evidence": "primary",
+          "refs": [
+            7
+          ],
+          "locator": "Opening · soldiers in barn and arrival at sunset"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "cut",
+          "to": "thresh",
+          "kind": "dependency",
+          "label": "Crop to threshing",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            7
+          ],
+          "locator": "Opening Normandy scene · catalogue of missing harvest labour"
+        },
+        {
+          "id": "e2",
+          "from": "thresh",
+          "to": "mill",
+          "kind": "dependency",
+          "label": "Grain to grinding",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            7
+          ],
+          "locator": "Opening Normandy scene · catalogue of missing harvest labour"
+        },
+        {
+          "id": "e3",
+          "from": "mill",
+          "to": "bread",
+          "kind": "dependency",
+          "label": "Flour to oven",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            7
+          ],
+          "locator": "Opening Normandy scene · catalogue of missing harvest labour"
+        },
+        {
+          "id": "e4",
+          "from": "cut",
+          "to": "field",
+          "kind": "site",
+          "label": "Common landscape",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            7
+          ],
+          "locator": "Opening Normandy scene · catalogue of missing harvest labour / Opening · August fields, church and homes"
+        },
+        {
+          "id": "e5",
+          "from": "field",
+          "to": "church",
+          "kind": "comparison",
+          "label": "Sites of interrupted burial",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            7
+          ],
+          "locator": "Opening · August fields, church and homes"
+        },
+        {
+          "id": "e6",
+          "from": "houses",
+          "to": "church",
+          "kind": "comparison",
+          "label": "Private and public sites",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            7
+          ],
+          "locator": "Opening · August fields, church and homes"
+        },
+        {
+          "id": "e7",
+          "from": "bread",
+          "to": "barn",
+          "kind": "comparison",
+          "label": "Alternative meal",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            7
+          ],
+          "locator": "Opening Normandy scene · catalogue of missing harvest labour / Opening · soldiers in barn and arrival at sunset"
+        },
+        {
+          "id": "e8",
+          "from": "barn",
+          "to": "girl",
+          "kind": "sequence",
+          "label": "Arrival",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            7
+          ],
+          "locator": "Opening · soldiers in barn and arrival at sunset"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "The sequence from field to oven names labour at each step, then switches to a geography of the dead. The barn briefly brings people and food together again. With the burial row open, the girl’s arrival sits beside a second problem of collective obligation, which the next timeline card takes up."
+      },
+      "limit": "This is a narrative inventory of one region. The placement of work stages is schematic. Do not infer parish boundaries or population totals.",
+      "interaction": {
+        "select": "cut",
+        "compare": "field",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Filtering burial sites removes exactly three marks. Four production stages and the two beats in the barn remain."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "cut",
+            "thresh",
+            "mill",
+            "bread",
+            "field",
+            "church",
+            "houses",
+            "barn",
+            "girl"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "cut",
+            "thresh",
+            "mill",
+            "bread",
+            "barn",
+            "girl"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e7",
+            "e8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zafon-matrix",
+      "title": "Zafón · Copies that carry messages",
+      "archetype": "matrix",
+      "target": "zafon-timeline",
+      "question": "How does a particular volume identify a person?",
+      "anchors": [
+        {
+          "event": "zf-1945-dawn",
+          "name": "Daniel Chooses a Book",
+          "relation": "Daniel’s selected copy"
+        },
+        {
+          "event": "zf-1957-salgado",
+          "name": "The Inscribed Monte Cristo",
+          "relation": "bookshop visitor"
+        },
+        {
+          "event": "zf-1992-chronicle",
+          "name": "The Quartet Comes Full Circle",
+          "relation": "later writing context"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "motif-concordance",
+        "blueprint": "research/diagrams-v2/motif-concordance.json",
+        "discriminator": "motif-concordance",
+        "adaptation": "This reading connects concepts. A lexical projection additionally needs edition text, hashes and token offsets."
+      },
+      "layout": {
+        "projection": "matrix",
+        "columns": [
+          "Item",
+          "Imprint or description",
+          "Reader",
+          "Addressee"
+        ],
+        "rows": [
+          "Daniel’s copy",
+          "Earlier printing",
+          "Shop copy",
+          "Paratext"
+        ],
+        "rule": "Use a separate token for each described printing. Keep the quoted book within the novel in an inset row. Connect a dedication only to its physical carrier and its named recipient.",
+        "width": 936,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "copy",
+          "name": "Daniel’s copy",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "Father and son inspect the printing history.",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "The Shadow of the Wind · noon conversation, verso and printing history"
+        },
+        {
+          "id": "edition",
+          "name": "Barcelona, June 1936",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "base",
+          "note": "Cabestany’s printing is reported as 2,500 copies.",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "The Shadow of the Wind · noon conversation, verso and printing history"
+        },
+        {
+          "id": "first",
+          "name": "Paris, November 1935",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "His father identifies a prior edition in France.",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "The Shadow of the Wind · noon conversation, verso and printing history"
+        },
+        {
+          "id": "translate",
+          "name": "Translation?",
+          "column": 2,
+          "row": 1,
+          "x": 580,
+          "y": 228,
+          "layer": "context",
+          "note": "Daniel’s question elicits a tentative judgment from his father.",
+          "evidence": "disputed",
+          "refs": [
+            8
+          ],
+          "locator": "The Shadow of the Wind · noon conversation, verso and printing history"
+        },
+        {
+          "id": "carax",
+          "name": "Paris, 1992",
+          "column": 1,
+          "row": 3,
+          "x": 356,
+          "y": 484,
+          "layer": "context",
+          "note": "The epigraph supplies a Paris imprint and the name Julián Carax.",
+          "evidence": "primary",
+          "refs": [
+            9
+          ],
+          "locator": "The Prisoner of Heaven · epigraph attributed to Carax"
+        },
+        {
+          "id": "count",
+          "name": "Monte Cristo",
+          "column": 0,
+          "row": 2,
+          "x": 132,
+          "y": 356,
+          "layer": "base",
+          "note": "The visitor singles out the copy in the cabinet.",
+          "evidence": "primary",
+          "refs": [
+            9
+          ],
+          "locator": "Part 1 §3 · cabinet, description and purchase"
+        },
+        {
+          "id": "details",
+          "name": "Numbered edition",
+          "column": 1,
+          "row": 2,
+          "x": 356,
+          "y": 356,
+          "layer": "base",
+          "note": "Daniel advertises illustrations and a previous Madrid owner.",
+          "evidence": "primary",
+          "refs": [
+            9
+          ],
+          "locator": "Part 1 §3 · cabinet, description and purchase"
+        },
+        {
+          "id": "blue",
+          "name": "Blue cover",
+          "column": 2,
+          "row": 2,
+          "x": 580,
+          "y": 356,
+          "layer": "context",
+          "note": "The customer professes a preference for the binding colour.",
+          "evidence": "primary",
+          "refs": [
+            9
+          ],
+          "locator": "Part 1 §3 · cabinet, description and purchase"
+        },
+        {
+          "id": "fermin",
+          "name": "Fermín",
+          "column": 3,
+          "row": 2,
+          "x": 804,
+          "y": 356,
+          "layer": "base",
+          "note": "A written message identifies Fermín Romero de Torres.",
+          "evidence": "primary",
+          "refs": [
+            9
+          ],
+          "locator": "Part 1 · dedication before departure, printed pp. 12–13"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "copy",
+          "to": "edition",
+          "kind": "identification",
+          "label": "Reported printing",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            8
+          ],
+          "locator": "The Shadow of the Wind · noon conversation, verso and printing history"
+        },
+        {
+          "id": "e2",
+          "from": "edition",
+          "to": "first",
+          "kind": "bibliography",
+          "label": "Earlier printing",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            8
+          ],
+          "locator": "The Shadow of the Wind · noon conversation, verso and printing history"
+        },
+        {
+          "id": "e3",
+          "from": "first",
+          "to": "translate",
+          "kind": "question",
+          "label": "Place and language",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            8
+          ],
+          "locator": "The Shadow of the Wind · noon conversation, verso and printing history"
+        },
+        {
+          "id": "e4",
+          "from": "first",
+          "to": "carax",
+          "kind": "motif",
+          "label": "Paris imprints",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            8,
+            9
+          ],
+          "locator": "The Shadow of the Wind · noon conversation, verso and printing history / The Prisoner of Heaven · epigraph attributed to Carax"
+        },
+        {
+          "id": "e5",
+          "from": "count",
+          "to": "details",
+          "kind": "description",
+          "label": "Sales pitch",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            9
+          ],
+          "locator": "Part 1 §3 · cabinet, description and purchase"
+        },
+        {
+          "id": "e6",
+          "from": "details",
+          "to": "blue",
+          "kind": "contrast",
+          "label": "Different grounds for choosing",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            9
+          ],
+          "locator": "Part 1 §3 · cabinet, description and purchase"
+        },
+        {
+          "id": "e7",
+          "from": "count",
+          "to": "fermin",
+          "kind": "carrier",
+          "label": "Message in this copy",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            9
+          ],
+          "locator": "Part 1 §3 · cabinet, description and purchase / Part 1 · dedication before departure, printed pp. 12–13"
+        },
+        {
+          "id": "e8",
+          "from": "copy",
+          "to": "count",
+          "kind": "motif",
+          "label": "Reading a particular copy",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            8,
+            9
+          ],
+          "locator": "The Shadow of the Wind · noon conversation, verso and printing history / Part 1 §3 · cabinet, description and purchase"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "The first pair of readers reconstructs a publication history from a physical copy. The later visitor turns a different copy into a channel for an address. Compare the professed interest in the cover with the written destination. A second Paris imprint in the epigraph tests whether the catalogue can separate embedded books from their containers."
+      },
+      "limit": "All imprints on this plate are represented inside Zafón’s fiction. No row verifies an actual Carax publication. The buyer’s stated reason for selecting blue remains a claim.",
+      "interaction": {
+        "select": "copy",
+        "compare": "translate",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Searching for Paris returns two bibliographic marks. Their titles, years and narrative levels must remain separable, and Fermín’s message belongs only to the shop copy."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "copy",
+            "edition",
+            "first",
+            "translate",
+            "carax",
+            "count",
+            "details",
+            "blue",
+            "fermin"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "copy",
+            "edition",
+            "first",
+            "count",
+            "details",
+            "fermin"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e5",
+            "e7",
+            "e8"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1420 @@
+{
+  "title": "Four ways to reckon with another world",
+  "summary": "A decision about a world can precede knowledge of its rules. Read Covenant’s commitment, two forest calendars, a ship’s silence and a glint of reflected light at the moment each becomes actionable.",
+  "targets": [
+    "covenant-timeline",
+    "elric-timeline",
+    "coldfire-timeline",
+    "dying-earth-timeline"
+  ],
+  "confidence": "High for the specified observations within their cited witnesses. Reading bands, comparison edges and view filters are editorial. Check each limit before import.",
+  "version": 2,
+  "contract": {
+    "scope": "Analytical proposals in the Wave 4 node and edge format. Archetype names the applicable existing grammar. Related proposals are design crosswalks and require adaptation to their own schemas. Cited marks are independent of reader anchors. Timeline event labels are for navigation. Local evidence does not certify every part of a linked event.",
+    "identity": "Scope node and edge IDs by plate ID. Source references index both sources and citations, beginning at zero. Column and row indices begin at zero. Order in the node array is keyboard and reading order.",
+    "evidence": "Primary identifies direct textual or paratextual evidence, including statements that may be wrong. Secondary describes scholarship or guides. Inferred marks and paths encode an editorial relationship. Disputed preserves a rival claim as a separate mark.",
+    "geometry": "Categorical small multiples in SVG viewBox units or unscaled Canvas CSS pixels. Column centres x=132+224*c, row centres y=100+128*r. Each cell owns a 184 by 76 label box. A marker sits 8 units inside the top left. Use 14-unit type at 18 leading, wrap by word, expand the row pitch for all views before placing any edge if three lines fail. Full notes belong in the linked table.",
+    "routing": "Each connector leaves through a horizontal box side. Use the nearest free vertical gutter midway between columns, then the gutter 64 units above or below the row. Reserve distinct tracks 6 units apart. Widen a 40-unit horizontal gap or 52-unit vertical gap if demand reaches its width minus 12. Reroute all views together. Never enter another label rectangle. Keep edge text in a numbered key.",
+    "state": "Filter nodes by layer, then edges by their layer and both endpoints. The array order of each view is preserved in tests. Filtering retains coordinates. Keep a hidden selection in a breadcrumb and announce it as filtered. Restore focus on return. Keys Home, End, previous and next operate on the visible list. Export the selected lens and evidence key.",
+    "marks": "Label primary with a solid point, secondary with an open square, inferred with a dashed line and disputed with a question mark. Paths connect observations for the stated reason. Use arrows only for explicitly directional relationships. An empty slot has no evidentiary value."
+  },
+  "sources": [
+    "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=4",
+    "https://www.everand.com/book/555615071/Elric-of-Melnibone-The-Elric-Saga-Part-1",
+    "https://www.everand.com/book/770624513/Nightborn-Coldfire-Rising",
+    "https://us.macmillan.com/books/9781466821965/cugeltheskybreakspatterlight/"
+  ],
+  "citations": [
+    {
+      "url": "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=4",
+      "type": "primary",
+      "label": "Donaldson, Fatal Revenant, What Has Gone Before, manuscript PDF, printed pp. 2–3"
+    },
+    {
+      "url": "https://www.everand.com/book/555615071/Elric-of-Melnibone-The-Elric-Saga-Part-1",
+      "type": "primary",
+      "label": "Michael Moorcock, The Folk of the Forest §§1–5, in The Elric Saga, Part 1, Saga Press sample"
+    },
+    {
+      "url": "https://www.everand.com/book/770624513/Nightborn-Coldfire-Rising",
+      "type": "primary",
+      "label": "Nightborn, Year 1, awakening and observation chamber"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781466821965/cugeltheskybreakspatterlight/",
+      "type": "primary",
+      "label": "Jack Vance, Cugel, The Skybreak Spatterlight, ch. I §1, Flutic, Macmillan excerpt"
+    }
+  ],
+  "plates": [
+    {
+      "id": "covenant-epistemic",
+      "title": "Thomas Covenant · Acting under Unbelief",
+      "archetype": "epistemic",
+      "target": "covenant-timeline",
+      "question": "What changes if Covenant can act while suspending judgment?",
+      "anchors": [
+        {
+          "event": "tc-illearth-war",
+          "name": "Elena Calls Kevin",
+          "relation": "Elena’s decision"
+        },
+        {
+          "event": "tc-staff-broken",
+          "name": "The Staff Breaks",
+          "relation": "later destruction"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "fork-tree",
+        "blueprint": "research/diagrams-v2/fork-tree.json",
+        "discriminator": "guarded-fork",
+        "adaptation": "Branches are conditions to test. Retain the conjunction in the editorial join."
+      },
+      "layout": {
+        "projection": "epistemic",
+        "columns": [
+          "Dilemma",
+          "Responses",
+          "Consequences",
+          "Reassessment"
+        ],
+        "rows": [
+          "Obligation",
+          "Doubt",
+          "Power",
+          "Return"
+        ],
+        "rule": "Fork only the competing obligations. The branches meet at the bargain, then follow one attested course. Use a square join for the later reinterpretation.",
+        "width": 936,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "need",
+          "name": "Pressure to help",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "The Lords need power beyond the Staff.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "What Has Gone Before, printed p. 2 · second summons, Troy"
+        },
+        {
+          "id": "doubt",
+          "name": "Troy",
+          "column": 0,
+          "row": 1,
+          "x": 132,
+          "y": 228,
+          "layer": "context",
+          "note": "A second apparent arrival from Covenant’s world unsettles his resistance.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "What Has Gone Before, printed p. 2 · second summons, Troy"
+        },
+        {
+          "id": "help",
+          "name": "Join Elena",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "base",
+          "note": "The quest for EarthBlood has his active support.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Printed p. 3 · opening bargain and loss"
+        },
+        {
+          "id": "withhold",
+          "name": "Reserve judgment",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "He declines responsibility for the ultimate outcome and denies the ring’s power.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Printed p. 3 · opening bargain and loss"
+        },
+        {
+          "id": "loss",
+          "name": "First loss",
+          "column": 2,
+          "row": 0,
+          "x": 580,
+          "y": 100,
+          "layer": "base",
+          "note": "Elena and the Staff are both lost.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Printed p. 3 · opening bargain and loss"
+        },
+        {
+          "id": "return",
+          "name": "New encounter",
+          "column": 2,
+          "row": 2,
+          "x": 580,
+          "y": 356,
+          "layer": "base",
+          "note": "Dead Elena possesses the Staff before its destruction.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Printed p. 3 · confrontation with Elena and return home"
+        },
+        {
+          "id": "balance",
+          "name": "Balance",
+          "column": 3,
+          "row": 2,
+          "x": 804,
+          "y": 356,
+          "layer": "context",
+          "note": "Covenant finds a position between assent and denial.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Printed p. 3 · confrontation with Elena and return home"
+        },
+        {
+          "id": "home",
+          "name": "Life at home",
+          "column": 3,
+          "row": 3,
+          "x": 804,
+          "y": 484,
+          "layer": "context",
+          "note": "Love of the Land comes to matter more to him than its status.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Printed p. 3 · confrontation with Elena and return home"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "need",
+          "to": "help",
+          "kind": "motivation",
+          "label": "Pressure for help",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "What Has Gone Before, printed p. 2 · second summons, Troy / Printed p. 3 · opening bargain and loss"
+        },
+        {
+          "id": "e2",
+          "from": "doubt",
+          "to": "withhold",
+          "kind": "tension",
+          "label": "Reassess Unbelief",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "What Has Gone Before, printed p. 2 · second summons, Troy / Printed p. 3 · opening bargain and loss"
+        },
+        {
+          "id": "e3",
+          "from": "withhold",
+          "to": "help",
+          "kind": "conjunction",
+          "label": "Both terms of one bargain",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Printed p. 3 · opening bargain and loss"
+        },
+        {
+          "id": "e4",
+          "from": "help",
+          "to": "loss",
+          "kind": "consequence",
+          "label": "Elena reaches EarthBlood",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Printed p. 3 · opening bargain and loss"
+        },
+        {
+          "id": "e5",
+          "from": "loss",
+          "to": "return",
+          "kind": "later",
+          "label": "Loss precedes destruction",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Printed p. 3 · opening bargain and loss / Printed p. 3 · confrontation with Elena and return home"
+        },
+        {
+          "id": "e6",
+          "from": "return",
+          "to": "balance",
+          "kind": "later",
+          "label": "Confrontation before resolution",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Printed p. 3 · confrontation with Elena and return home"
+        },
+        {
+          "id": "e7",
+          "from": "balance",
+          "to": "home",
+          "kind": "continuity",
+          "label": "Changed attitude persists",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Printed p. 3 · confrontation with Elena and return home"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "Follow a conjunction through a grammar usually used for alternatives. During the second visit, support and denial coexist in the same bargain. The later return of Elena makes the first loss of the Staff a poor place to draw a terminal node. Turn on retrospective commentary to see what the new settlement carries into daily life."
+      },
+      "limit": "The evidence is Donaldson’s retrospective synopsis. Other possible choices are philosophical positions. The diagram licenses no parallel worlds and makes no diagnosis of Elena.",
+      "interaction": {
+        "select": "need",
+        "compare": "doubt",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Tracing either term of the bargain reaches a single quest. Keep loss and destruction at separate keyboard positions."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "need",
+            "doubt",
+            "help",
+            "withhold",
+            "loss",
+            "return",
+            "balance",
+            "home"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "need",
+            "help",
+            "withhold",
+            "loss",
+            "return"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elric-epistemic",
+      "title": "Elric · A forest with two calendars",
+      "archetype": "epistemic",
+      "target": "elric-timeline",
+      "question": "Can two witnesses agree on a change and disagree on its duration?",
+      "anchors": [
+        {
+          "event": "el-yyrkoon-coup",
+          "name": "Yyrkoon’s Betrayal",
+          "relation": "later imperial context"
+        },
+        {
+          "event": "el-regent",
+          "name": "Elric Leaves a Regent",
+          "relation": "later exit from government"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "testimony-graph",
+        "blueprint": "research/diagrams-v2/testimony-graph.json",
+        "discriminator": "transmission",
+        "adaptation": "Create carriers for individual reports and actions for reception. Preserve silence as an open endpoint."
+      },
+      "layout": {
+        "projection": "epistemic",
+        "columns": [
+          "Point of view",
+          "Elapsed span",
+          "Change",
+          "Reconciliation"
+        ],
+        "rows": [
+          "Captain",
+          "Prince",
+          "Tutor"
+        ],
+        "rule": "Draw parallel baselines for the captain and prince, with duration badges anchored at their left edges. Bring their readings of the Kranek to a bracket on the tutor’s row.",
+        "width": 936,
+        "height": 456,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "captain",
+          "name": "Flavioran",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "The captain speaks for the stranded party.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "The Folk of the Forest §3 · Flavioran and Malubarr"
+        },
+        {
+          "id": "prince",
+          "name": "Malubarr",
+          "column": 0,
+          "row": 1,
+          "x": 132,
+          "y": 228,
+          "layer": "base",
+          "note": "The prince speaks for the threatened city.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "The Folk of the Forest §3 · Flavioran and Malubarr"
+        },
+        {
+          "id": "short",
+          "name": "Less than a year",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "base",
+          "note": "The captain reports how long his party has been here.",
+          "evidence": "disputed",
+          "refs": [
+            1
+          ],
+          "locator": "§4 · Flavioran on failed agreement"
+        },
+        {
+          "id": "long",
+          "name": "Almost a millennium",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "The prince cites the span covered by records of attacks.",
+          "evidence": "disputed",
+          "refs": [
+            1
+          ],
+          "locator": "§4 · Malubarr invokes records"
+        },
+        {
+          "id": "anger",
+          "name": "Mounting hostility",
+          "column": 2,
+          "row": 0,
+          "x": 580,
+          "y": 100,
+          "layer": "base",
+          "note": "The captain attributes increasing anger to perceived dishonesty.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "§4 · Flavioran on failed agreement"
+        },
+        {
+          "id": "attacks",
+          "name": "Twenty in a century",
+          "column": 2,
+          "row": 1,
+          "x": 580,
+          "y": 228,
+          "layer": "base",
+          "note": "The prince puts a number on recent attacks and recalls earlier docility.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "§4 · Malubarr invokes records"
+        },
+        {
+          "id": "planes",
+          "name": "Different planes",
+          "column": 3,
+          "row": 2,
+          "x": 804,
+          "y": 356,
+          "layer": "context",
+          "note": "The tutor allows the local experience of time and scale to vary.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "§4 · Tanglebones on planes and perception"
+        },
+        {
+          "id": "trend",
+          "name": "Shared direction",
+          "column": 2,
+          "row": 2,
+          "x": 580,
+          "y": 356,
+          "layer": "context",
+          "note": "Both witnesses describe an increase in hostility.",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "§4 · Malubarr invokes records"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "captain",
+          "to": "short",
+          "kind": "attests",
+          "label": "Experienced duration",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "The Folk of the Forest §3 · Flavioran and Malubarr / §4 · Flavioran on failed agreement"
+        },
+        {
+          "id": "e2",
+          "from": "prince",
+          "to": "long",
+          "kind": "attests",
+          "label": "Reported archive",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "The Folk of the Forest §3 · Flavioran and Malubarr / §4 · Malubarr invokes records"
+        },
+        {
+          "id": "e3",
+          "from": "short",
+          "to": "anger",
+          "kind": "statement",
+          "label": "Captain’s account",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "§4 · Flavioran on failed agreement"
+        },
+        {
+          "id": "e4",
+          "from": "long",
+          "to": "attacks",
+          "kind": "subset",
+          "label": "Recent portion",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "§4 · Malubarr invokes records"
+        },
+        {
+          "id": "e5",
+          "from": "anger",
+          "to": "trend",
+          "kind": "comparison",
+          "label": "First trend",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "§4 · Flavioran on failed agreement / §4 · Malubarr invokes records"
+        },
+        {
+          "id": "e6",
+          "from": "attacks",
+          "to": "trend",
+          "kind": "comparison",
+          "label": "Second trend",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "§4 · Malubarr invokes records"
+        },
+        {
+          "id": "e7",
+          "from": "short",
+          "to": "planes",
+          "kind": "interpretation",
+          "label": "Short clock",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "§4 · Flavioran on failed agreement / §4 · Tanglebones on planes and perception"
+        },
+        {
+          "id": "e8",
+          "from": "long",
+          "to": "planes",
+          "kind": "interpretation",
+          "label": "Long clock",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "§4 · Malubarr invokes records / §4 · Tanglebones on planes and perception"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "The participants have different starting points for counting. They also use different criteria for blame. The tutor’s account suggests how the timescales could coexist. Hide it and the direction of change remains legible in both reports. Agreement on intensification need give neither party a monopoly on causation."
+      },
+      "limit": "This early tale has no exact event in the reader. Both anchors point forward. The prince’s archive is available through his speech. No clock conversion follows from an upper bound and an approximation.",
+      "interaction": {
+        "select": "captain",
+        "compare": "planes",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Opening the tutor lane adds a shared change marker. Neither original duration may be rewritten in the other party’s years."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "captain",
+            "prince",
+            "short",
+            "long",
+            "anger",
+            "attacks",
+            "planes",
+            "trend"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "captain",
+            "prince",
+            "short",
+            "long",
+            "anger",
+            "attacks"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coldfire-flow",
+      "title": "Coldfire · The assessment that overran",
+      "archetype": "flow",
+      "target": "coldfire-timeline",
+      "question": "What does a delayed awakening actually disclose?",
+      "anchors": [
+        {
+          "event": "cf-seedship-awake",
+          "name": "Aboard the seedship",
+          "relation": "assessment reported"
+        },
+        {
+          "event": "cf-landing",
+          "name": "The settlers land",
+          "relation": "later decision"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "consequence-ledger",
+        "blueprint": "research/diagrams-v2/consequence-ledger.json",
+        "discriminator": "resource-ledger",
+        "adaptation": "Keep amounts and units local. Treat reported valuations, offers and effects as separate entries."
+      },
+      "layout": {
+        "projection": "flow",
+        "columns": [
+          "Schedule",
+          "Report",
+          "Reading",
+          "Decision"
+        ],
+        "rows": [
+          "Interval",
+          "Volcanism",
+          "Moons",
+          "Awakening"
+        ],
+        "rule": "Use aligned tags for years and a separate arithmetic bracket for excess. Draw environmental factors as parallel entries below that bracket. Give the unresolved explanation an open end.",
+        "width": 936,
+        "height": 584,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "plan",
+          "name": "Five years",
+          "column": 0,
+          "row": 0,
+          "x": 132,
+          "y": 100,
+          "layer": "base",
+          "note": "Planned assessment includes orbital observation and sampling.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Nightborn, Year 1 · Lise and Leo, orbital observation plan"
+        },
+        {
+          "id": "report",
+          "name": "Ninety years",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "base",
+          "note": "Leo reports the actual interval to his group.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Year 1 · Leo’s delay announcement"
+        },
+        {
+          "id": "excess",
+          "name": "85 years over plan",
+          "column": 2,
+          "row": 0,
+          "x": 580,
+          "y": 100,
+          "layer": "context",
+          "note": "Subtract five from ninety, retaining the same unit.",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Year 1 · Leo’s delay announcement"
+        },
+        {
+          "id": "quakes",
+          "name": "Shore exposure",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "Leo connects frequent earthquakes to risks along the coast.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Year 1 · Leo on tectonics, tides and initial group"
+        },
+        {
+          "id": "moons",
+          "name": "Three moons",
+          "column": 1,
+          "row": 2,
+          "x": 356,
+          "y": 356,
+          "layer": "base",
+          "note": "Leo describes one moon orbiting against the others.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Year 1 · Leo on tectonics, tides and initial group"
+        },
+        {
+          "id": "reason",
+          "name": "Uninterpreted data?",
+          "column": 2,
+          "row": 1,
+          "x": 580,
+          "y": 228,
+          "layer": "context",
+          "note": "Leo speculates about a difficulty beyond the named factors.",
+          "evidence": "disputed",
+          "refs": [
+            2
+          ],
+          "locator": "Year 1 · Leo on tectonics, tides and initial group"
+        },
+        {
+          "id": "group",
+          "name": "First group",
+          "column": 3,
+          "row": 3,
+          "x": 804,
+          "y": 484,
+          "layer": "base",
+          "note": "Leo asks those awakened first to help decide what comes next.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Year 1 · Leo on tectonics, tides and initial group"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "plan",
+          "to": "report",
+          "kind": "comparison",
+          "label": "Schedule and experience",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Nightborn, Year 1 · Lise and Leo, orbital observation plan / Year 1 · Leo’s delay announcement"
+        },
+        {
+          "id": "e2",
+          "from": "report",
+          "to": "excess",
+          "kind": "arithmetic",
+          "label": "Minuend",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Year 1 · Leo’s delay announcement"
+        },
+        {
+          "id": "e3",
+          "from": "plan",
+          "to": "excess",
+          "kind": "arithmetic",
+          "label": "Subtrahend",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Nightborn, Year 1 · Lise and Leo, orbital observation plan / Year 1 · Leo’s delay announcement"
+        },
+        {
+          "id": "e4",
+          "from": "report",
+          "to": "group",
+          "kind": "prompt",
+          "label": "Decision pending",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Year 1 · Leo’s delay announcement / Year 1 · Leo on tectonics, tides and initial group"
+        },
+        {
+          "id": "e5",
+          "from": "quakes",
+          "to": "reason",
+          "kind": "qualification",
+          "label": "Usually assessable",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Year 1 · Leo on tectonics, tides and initial group"
+        },
+        {
+          "id": "e6",
+          "from": "moons",
+          "to": "reason",
+          "kind": "qualification",
+          "label": "Usually assessable",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Year 1 · Leo on tectonics, tides and initial group"
+        },
+        {
+          "id": "e7",
+          "from": "reason",
+          "to": "group",
+          "kind": "question",
+          "label": "Open investigation",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Year 1 · Leo on tectonics, tides and initial group"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "Read the delay as the unexplained observation. Leo supplies concrete environmental risks and promptly describes them as tractable within the scheduled window. A playhead that moves from observation to decision must keep that qualification attached to every proposed explanation."
+      },
+      "limit": "The interval concerns assessment. It does not establish the duration of the entire journey, a motive for the ship or the cause of the delay.",
+      "interaction": {
+        "select": "plan",
+        "compare": "excess",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Toggle comparison off and retain both durations. Restoring it adds a difference and a hypothesis, with separate symbols."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "plan",
+            "report",
+            "excess",
+            "quakes",
+            "moons",
+            "reason",
+            "group"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "plan",
+            "report",
+            "quakes",
+            "moons",
+            "group"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dying-earth-flow",
+      "title": "Dying Earth · Return to Shanglestone Strand",
+      "archetype": "flow",
+      "target": "dying-earth-timeline",
+      "question": "How does a bearing turn into a route?",
+      "anchors": [
+        {
+          "event": "de-botched-spell",
+          "name": "The spell rebounds",
+          "relation": "return to the strand"
+        },
+        {
+          "event": "de-flutic-scales",
+          "name": "The Skybreak Spatterlight",
+          "relation": "following Flutic episode"
+        }
+      ],
+      "relatedGrammar": {
+        "id": "itinerary-marey",
+        "blueprint": "research/diagrams-v2/itinerary-marey.json",
+        "discriminator": "marey-itinerary",
+        "adaptation": "Use stop sequence and separate sight marks from travelled samples."
+      },
+      "layout": {
+        "projection": "flow",
+        "columns": [
+          "Previous arrival",
+          "Second arrival",
+          "Survey",
+          "Departure"
+        ],
+        "rows": [
+          "Sea",
+          "Strand",
+          "Crest",
+          "East",
+          "West",
+          "North"
+        ],
+        "rule": "Use categorical beats along x and station bands along y. Join the present walk with a continuous path. Put a dotted distance bracket between the two strand marks. Draw sight lines in the survey column.",
+        "width": 936,
+        "height": 840,
+        "cellUnit": "categorical"
+      },
+      "nodes": [
+        {
+          "id": "prior",
+          "name": "Earlier drop",
+          "column": 0,
+          "row": 1,
+          "x": 132,
+          "y": 228,
+          "layer": "base",
+          "note": "Cugel remembers where he arrived the first time.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 Flutic · first two paragraphs"
+        },
+        {
+          "id": "sea",
+          "name": "Northward transit",
+          "column": 1,
+          "row": 0,
+          "x": 356,
+          "y": 100,
+          "layer": "base",
+          "note": "He has crossed the Ocean of Sighs again.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 Flutic · first two paragraphs"
+        },
+        {
+          "id": "strand",
+          "name": "Near repetition",
+          "column": 1,
+          "row": 1,
+          "x": 356,
+          "y": 228,
+          "layer": "base",
+          "note": "He stands less than twenty yards from the earlier spot.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 Flutic · first two paragraphs"
+        },
+        {
+          "id": "crest",
+          "name": "Dune crest",
+          "column": 2,
+          "row": 2,
+          "x": 580,
+          "y": 356,
+          "layer": "base",
+          "note": "Need for lodging leads to a survey before night.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 · afternoon, ascent and four bearings"
+        },
+        {
+          "id": "east",
+          "name": "Eastern villages",
+          "column": 2,
+          "row": 3,
+          "x": 580,
+          "y": 484,
+          "layer": "context",
+          "note": "Smolod and Grodz evoke long local memories.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 · afternoon, ascent and four bearings"
+        },
+        {
+          "id": "north",
+          "name": "Northern marsh",
+          "column": 2,
+          "row": 5,
+          "x": 580,
+          "y": 740,
+          "layer": "context",
+          "note": "Marsh and larch lie inland.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 · afternoon, ascent and four bearings"
+        },
+        {
+          "id": "west",
+          "name": "Western flash",
+          "column": 2,
+          "row": 4,
+          "x": 580,
+          "y": 612,
+          "layer": "base",
+          "note": "A red glint disappears as the light shifts.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 · moving glint and departure along beach"
+        },
+        {
+          "id": "glass",
+          "name": "Glass?",
+          "column": 3,
+          "row": 4,
+          "x": 804,
+          "y": 612,
+          "layer": "context",
+          "note": "Cugel trusts his interpretation of the flash.",
+          "evidence": "disputed",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 · moving glint and departure along beach"
+        },
+        {
+          "id": "go",
+          "name": "Along the beach",
+          "column": 3,
+          "row": 1,
+          "x": 804,
+          "y": 228,
+          "layer": "base",
+          "note": "He marks the bearing before descending and hurrying on.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 · moving glint and departure along beach"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "prior",
+          "to": "strand",
+          "kind": "bound",
+          "label": "Local displacement under twenty yards",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 Flutic · first two paragraphs"
+        },
+        {
+          "id": "e2",
+          "from": "sea",
+          "to": "strand",
+          "kind": "movement",
+          "label": "Arrival",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 Flutic · first two paragraphs"
+        },
+        {
+          "id": "e3",
+          "from": "strand",
+          "to": "crest",
+          "kind": "movement",
+          "label": "Ascent",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 Flutic · first two paragraphs / I §1 · afternoon, ascent and four bearings"
+        },
+        {
+          "id": "e4",
+          "from": "crest",
+          "to": "east",
+          "kind": "sight",
+          "label": "Remembered villages",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 · afternoon, ascent and four bearings"
+        },
+        {
+          "id": "e5",
+          "from": "crest",
+          "to": "north",
+          "kind": "sight",
+          "label": "Landscape",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 · afternoon, ascent and four bearings"
+        },
+        {
+          "id": "e6",
+          "from": "crest",
+          "to": "west",
+          "kind": "sight",
+          "label": "Signal",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 · afternoon, ascent and four bearings / I §1 · moving glint and departure along beach"
+        },
+        {
+          "id": "e7",
+          "from": "west",
+          "to": "glass",
+          "kind": "inference",
+          "label": "Cugel’s reading",
+          "layer": "context",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 · moving glint and departure along beach"
+        },
+        {
+          "id": "e8",
+          "from": "crest",
+          "to": "go",
+          "kind": "movement",
+          "label": "Descent",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 · afternoon, ascent and four bearings / I §1 · moving glint and departure along beach"
+        },
+        {
+          "id": "e9",
+          "from": "west",
+          "to": "go",
+          "kind": "motivation",
+          "label": "Marked position",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "I §1 · moving glint and departure along beach"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "context"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "evidence": "inferred",
+        "reading": "The first measured distance compares two arrivals. The next useful information is an orientation. Remove speculative interpretation and retain the flash, its direction and the choice of a path. The pause for visual inspection carries more information than a straight line between a beach and a lodging."
+      },
+      "limit": "The two arrivals are close in space. The text here supplies neither elapsed time between them nor the distance to the glint. Screen slope has no speed meaning.",
+      "interaction": {
+        "select": "prior",
+        "compare": "east",
+        "sequence": [
+          "all",
+          "base",
+          "all"
+        ],
+        "onReturn": "Restore comparison focus and scroll position.",
+        "accept": "Tracing actual movement must skip the village and marsh boxes. The flash may disappear while the recorded direction remains."
+      },
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "prior",
+            "sea",
+            "strand",
+            "crest",
+            "east",
+            "north",
+            "west",
+            "glass",
+            "go"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "prior",
+            "sea",
+            "strand",
+            "crest",
+            "west",
+            "go"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e6",
+            "e8",
+            "e9"
+          ]
+        }
+      ]
+    }
+  ]
+}
