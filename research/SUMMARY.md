@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 366 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 370 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
@@ -25,6 +25,12 @@ The [engineering baseline](https://github.com/spincyc/mythograph/tree/44e8bd58c0
 The audit covers 96 changed engineering paths, 226 comparison cards, 132 proposed tour stops and 124 new Bible stops. Seven historical offsets moved. The reader mislabels inferred evidence. Chapter 96 remains unavailable on the live concordance, and this revision has no canon linter under tools/.
 
 [comparisons-25-audit](audit-v3/comparisons-25-audit.md) · [bible-travels-and-citations-audit](audit-v3/bible-travels-and-citations-audit.md)
+
+### Wave 37 · Calibrate four projection packs on the 1400 × 960 grid
+
+Choose among 25 frames for 27 works. The 247 placements use 218 distinct GeoNames and Pleiades records. Maximum numerical transfer error stayed below 0.007 drawing units. The largest of 25 simplified thumbnail fixtures measured 6,003 bytes. Period street alignments and fictional premises need independent witnesses.
+
+[proj-europe-london-paris](cartography-v2/proj-europe-london-paris.md) · [proj-classical-aegean-near-east](cartography-v2/proj-classical-aegean-near-east.md) · [proj-russia-nordic-central-europe](cartography-v2/proj-russia-nordic-central-europe.md) · [proj-global-circumnavigation-silk-road](cartography-v2/proj-global-circumnavigation-silk-road.md)
 
 ## Waves 29–35
 

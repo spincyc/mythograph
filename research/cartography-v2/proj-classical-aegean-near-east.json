@@ -1,0 +1,1569 @@
+{
+  "id": "proj-classical-aegean-near-east",
+  "title": "From the Aegean to Persia and Gaul",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "summary": "Separate the two Kerasous candidates and the Sicilian theatre from the mainland. Pleiades supplies representative points. The evidence for a mythic journey remains independent.",
+  "targets": [
+    "herodotus",
+    "thucydides",
+    "oresteia",
+    "argonautica",
+    "anabasis",
+    "gilgamesh",
+    "gallic-war"
+  ],
+  "confidence": "Recomputed WGS84 parallel bars and projected control marks. Gazetteers support orientation. Period features and literary locations need separate evidence.",
+  "starters": {
+    "herodotus": "research/expansion-v5/herodotus.json",
+    "thucydides": "research/expansion-v5/thucydides.json",
+    "oresteia": "research/expansion-v3/oresteia.json",
+    "argonautica": "research/expansion-v3/argonautica.json",
+    "anabasis": "research/expansion-v4/anabasis.json",
+    "gilgamesh": "research/expansion-v3/gilgamesh.json",
+    "gallic-war": "research/expansion-v5/gallic-war.json"
+  },
+  "canvas": [
+    1400,
+    960
+  ],
+  "evidence": {
+    "primary": "Engine and renderer behavior at baseline. Follow starters for edition witnesses.",
+    "secondary": "Gazetteer entries and Natural Earth land polygons.",
+    "inferred": "Frame choices, scale calculations, control joins and thumbnail targets.",
+    "disputed": "Competing placements remain distinct. No coordinate resolves a text variant."
+  },
+  "sources": {
+    "pleiades-places-latest.csv": {
+      "evidence": "secondary",
+      "url": "https://atlantides.org/downloads/pleiades/dumps/pleiades-places-latest.csv.gz",
+      "sha256": "b533c66ac5f76ae700234cb80da983cdfb099ccf7a7cec292346d69724097fe3"
+    }
+  },
+  "coastSource": {
+    "evidence": "secondary",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_land.geojson",
+    "sha256": "e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b"
+  },
+  "variant": {
+    "frame": "anabasis",
+    "pair": [
+      "p857183",
+      "p857185"
+    ],
+    "note": "Both Pleiades candidates retain their own coordinates. A short residual cannot settle the identification.",
+    "evidence": "disputed"
+  },
+  "frames": [
+    {
+      "id": "aegean",
+      "kind": "mercator",
+      "lon0": 24.5,
+      "lat0": 38.4,
+      "k": 115,
+      "evidence": "inferred",
+      "works": [
+        "herodotus",
+        "thucydides",
+        "oresteia",
+        "argonautica"
+      ],
+      "note": "Use Argos, Delphi and Athens as stage regions. A beacon relay requires its own visibility model.",
+      "controls": [
+        {
+          "id": "p579885",
+          "name": "Athenae",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            23.7239547968,
+            37.9716474729
+          ],
+          "at": [
+            610.75,
+            542.67
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/579885",
+          "precision": "related",
+          "creators": "J.S. Traill"
+        },
+        {
+          "id": "p570106",
+          "name": "Argos",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            22.7204376195,
+            37.6308784517
+          ],
+          "at": [
+            495.35,
+            592.27
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/570106",
+          "precision": "precise",
+          "creators": "G. Reger, J. McK. Camp II"
+        },
+        {
+          "id": "p540726",
+          "name": "Delphi",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            22.501169,
+            38.482289
+          ],
+          "at": [
+            470.13,
+            467.92
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/540726",
+          "precision": "precise",
+          "creators": "J. Fossey, J. Morin"
+        },
+        {
+          "id": "p541140",
+          "name": "Thermopylae",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            22.543644,
+            38.796
+          ],
+          "at": [
+            475.02,
+            421.73
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/541140",
+          "precision": "precise",
+          "creators": "J. Fossey, J. Morin"
+        },
+        {
+          "id": "p570685",
+          "name": "Sparta",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            22.4246722824,
+            37.0817824552
+          ],
+          "at": [
+            461.34,
+            671.71
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/570685",
+          "precision": "precise",
+          "creators": "G. Reger, J. McK. Camp II"
+        },
+        {
+          "id": "p550595",
+          "name": "Ilium/Troia",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            26.2385156164,
+            39.9574380796
+          ],
+          "at": [
+            899.93,
+            248.93
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/550595",
+          "precision": "precise",
+          "creators": "C. Foss, G. Reger, S. Mitchell"
+        },
+        {
+          "id": "p599799",
+          "name": "Miletus",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            27.2788084839,
+            37.53046444
+          ],
+          "at": [
+            1019.56,
+            606.84
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/599799",
+          "precision": "precise",
+          "creators": "C. Foss, G. Reger"
+        },
+        {
+          "id": "p540837",
+          "name": "Iolkos",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            22.96886,
+            39.366305
+          ],
+          "at": [
+            523.92,
+            337.24
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/540837",
+          "precision": "precise",
+          "creators": "J. Fossey, J. Morin"
+        },
+        {
+          "id": "p599926",
+          "name": "Samos (island)",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            26.8391253467,
+            37.7324600706
+          ],
+          "at": [
+            969.0,
+            577.51
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/599926",
+          "precision": "precise",
+          "creators": "C. Foss, G. Reger"
+        },
+        {
+          "id": "p580101",
+          "name": "Salamis (island)",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            23.4843388039,
+            37.9426651222
+          ],
+          "at": [
+            583.2,
+            546.9
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/580101",
+          "precision": "precise",
+          "creators": "J.S. Traill"
+        }
+      ],
+      "boundsWSEN": [
+        18.413043478260867,
+        35.05567442665355,
+        30.586956521739133,
+        41.59648636304244
+      ],
+      "barAtLatitude": 38.4,
+      "scale": {
+        "label": "80 KM",
+        "units": "km",
+        "width": 105.319505064
+      },
+      "barLonLat": [
+        [
+          24.042089108416974,
+          38.4
+        ],
+        [
+          24.957910891583026,
+          38.4
+        ]
+      ],
+      "maxResidual": 0.00519481,
+      "thumb": {
+        "tolerance": 10,
+        "vertices": 225,
+        "rings": [
+          "1400,0 1400,960 1400,712 1384,788 1297,804 1243,780 1214,724 1137,711 1105,736 1112,719 1040,725 1103,708 1130,679 1018,687 1022,665 1049,660 995,588 1013,579 1014,542 906,498 923,445 950,489 1004,472 977,468 960,434 989,408 966,397 971,374 951,348 976,310 884,314 893,244 957,182 1020,174 1042,194 1071,193 1085,185 1072,170 1088,165 1101,169 1098,187 1218,184 1193,162 1213,147 1315,128 1231,101 1235,58 1400,70 1400,0 1121,0 1224,56 1212,90 1122,79 1045,95 1017,139 961,168 896,231 902,195 964,148 885,150 856,115 770,92 734,113 697,99 652,133 615,130 627,180 667,193 682,220 633,189 611,193 639,225 636,248 604,209 577,203 577,225 605,249 573,244 563,210 516,182 519,153 485,168 481,237 565,366 545,377 546,353 518,346 514,366 535,386 478,411 557,442 639,498 645,518 645,585 585,533 532,556 584,620 546,635 496,605 546,763 495,713 462,759 422,679 407,685 400,721 365,672 376,628 312,554 344,510 373,513 392,491 510,543 549,519 461,474 449,486 409,478 352,492 336,467 332,484 311,482 271,410 310,407 311,387 272,390 217,343 165,236 105,181 120,182 106,142 130,0 0,0 0,249 0,0",
+          "626,892 662,884 655,898 683,917 841,919 849,951 909,923 901,960 727,960 596,932 593,892 605,895 612,875",
+          "575,398 588,419 657,443 674,506 710,520 704,541 667,521 647,481 602,474 556,421 513,411 557,387",
+          "920,343 941,384 929,381 926,396 885,380 904,362 881,377 855,362 892,336",
+          "1084,837 1070,833 1070,802 1129,765 1113,817",
+          "883,507 860,503 872,487 855,454 891,459",
+          "253,482 270,528 243,523 234,504 223,512 247,469",
+          "191,327 169,323 142,277 174,276 165,292",
+          "808,245 799,271 786,258 765,265 764,243",
+          "967,566 994,581 970,590 939,579",
+          "732,150 702,145 714,123",
+          "285,567 297,581 277,587 254,560 262,549",
+          "820,688 810,694 799,673 818,655",
+          "757,574 753,583 723,544 752,552",
+          "261,449 246,453 262,415",
+          "1008,902 996,884 1013,852",
+          "869,222 834,222 863,207",
+          "534,800 517,795 522,772"
+        ],
+        "bytes": 6003
+      }
+    },
+    {
+      "id": "pontus",
+      "kind": "mercator",
+      "lon0": 32.5,
+      "lat0": 40.9,
+      "k": 47,
+      "evidence": "inferred",
+      "works": [
+        "argonautica"
+      ],
+      "note": "Phasis settlement and Colchis region anchor an extent. Do not force the return voyage onto a modern river system.",
+      "controls": [
+        {
+          "id": "p540837",
+          "name": "Iolkos",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            22.96886,
+            39.366305
+          ],
+          "at": [
+            252.04,
+            574.29
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/540837",
+          "precision": "precise",
+          "creators": "J. Fossey, J. Morin"
+        },
+        {
+          "id": "p501325",
+          "name": "Abydos",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            26.4113127626,
+            40.19421564
+          ],
+          "at": [
+            413.83,
+            523.66
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/501325",
+          "precision": "precise",
+          "creators": "E.N. Borza"
+        },
+        {
+          "id": "p520985",
+          "name": "Byzantium",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            28.9738815,
+            41.005902
+          ],
+          "at": [
+            534.27,
+            473.41
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/520985",
+          "precision": "precise",
+          "creators": "C. Foss"
+        },
+        {
+          "id": "p857321",
+          "name": "Sinope",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            35.143037,
+            42.025776
+          ],
+          "at": [
+            824.22,
+            409.39
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/857321",
+          "precision": "precise",
+          "creators": "T. Sinclair, David Braund"
+        },
+        {
+          "id": "p857359",
+          "name": "Trapezus",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            39.7233115,
+            41.0042695
+          ],
+          "at": [
+            1039.5,
+            473.51
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/857359",
+          "precision": "precise",
+          "creators": "T. Sinclair, David Braund"
+        },
+        {
+          "id": "p857275",
+          "name": "Phasis (settlement)",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            41.6923225,
+            42.135867
+          ],
+          "at": [
+            1132.04,
+            402.42
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/857275",
+          "precision": "precise",
+          "creators": "T. Sinclair, David Braund"
+        },
+        {
+          "id": "p863770",
+          "name": "Colchis/Lazike (region)",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            42.4540654257,
+            42.2017552029
+          ],
+          "at": [
+            1167.84,
+            398.24
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/863770",
+          "precision": "precise",
+          "creators": "David Braund"
+        }
+      ],
+      "boundsWSEN": [
+        17.606382978723403,
+        32.73908576743323,
+        47.3936170212766,
+        48.1658015462373
+      ],
+      "barAtLatitude": 40.9,
+      "scale": {
+        "label": "200 KM",
+        "units": "km",
+        "width": 111.556523149
+      },
+      "barLonLat": [
+        [
+          31.31322847713981,
+          40.9
+        ],
+        [
+          33.68677152286019,
+          40.9
+        ]
+      ],
+      "maxResidual": 0.00505636,
+      "thumb": {
+        "tolerance": 8,
+        "vertices": 191,
+        "rings": [
+          "1400,0 1400,960 159,960 193,949 242,960 816,960 863,858 856,756 871,725 836,741 804,727 756,764 714,772 641,726 613,724 603,759 568,765 546,755 534,733 467,734 500,714 454,717 467,706 445,677 452,658 408,640 415,618 426,636 448,630 430,614 442,603 427,579 437,563 400,568 403,536 429,511 536,512 526,503 534,497 575,489 541,478 542,460 641,467 691,428 741,410 818,407 831,428 867,431 884,457 901,451 976,478 1026,467 1065,476 1119,447 1135,413 1119,364 992,264 894,207 905,188 922,198 942,191 955,149 982,143 948,106 982,104 979,94 1018,78 1015,63 937,76 902,101 856,107 818,142 828,120 810,137 819,170 839,195 892,190 883,212 840,210 766,257 745,246 750,210 700,190 755,153 751,143 699,144 669,130 677,120 656,112 693,117 704,108 679,106 665,67 671,105 656,97 620,112 593,159 565,168 562,227 538,233 532,219 515,315 495,322 483,363 464,381 498,439 538,459 533,473 465,475 404,531 432,497 399,498 352,474 289,489 294,510 317,527 288,515 298,538 274,519 285,538 272,536 250,499 236,505 234,533 269,586 250,578 257,594 233,605 299,640 303,670 279,655 256,662 277,688 261,696 241,684 261,748 240,728 230,748 210,714 201,731 194,724 191,693 165,663 198,637 246,658 262,649 226,630 165,634 149,604 165,595 127,577 81,511 93,424 0,352 0,487 40,522 35,547 0,517 0,0",
+          "792,798 768,815 773,833 724,857 691,835 721,810",
+          "294,801 382,812 385,825 410,814 402,831 338,836 281,817 280,801",
+          "273,599 306,618 326,658 247,604",
+          "414,577 417,598 400,592 407,585 387,584",
+          "481,778 475,764 499,749",
+          "399,644 387,622 402,624",
+          "141,634 148,652 129,646"
+        ],
+        "bytes": 5124
+      }
+    },
+    {
+      "id": "sicily",
+      "kind": "mercator",
+      "lon0": 17.9,
+      "lat0": 38.5,
+      "k": 90,
+      "evidence": "inferred",
+      "works": [
+        "thucydides"
+      ],
+      "note": "Separate the expedition theatre and Syracuse harbour. A settlement centroid cannot locate a ship.",
+      "controls": [
+        {
+          "id": "p462503",
+          "name": "Syracusae/Syrakousai",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            15.2833356581,
+            37.070078971
+          ],
+          "at": [
+            464.5,
+            642.85
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/462503",
+          "precision": "related",
+          "creators": "R.J.A. Wilson"
+        },
+        {
+          "id": "p462086",
+          "name": "Akragas/Agrigentum",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            13.585475,
+            37.290594
+          ],
+          "at": [
+            311.69,
+            617.94
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/462086",
+          "precision": "precise",
+          "creators": "R.J.A. Wilson"
+        },
+        {
+          "id": "p530834",
+          "name": "Corcyra (settlement)",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            19.906703,
+            39.60813
+          ],
+          "at": [
+            880.6,
+            351.57
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/530834",
+          "precision": "precise",
+          "creators": "W.M. Murray"
+        },
+        {
+          "id": "p570685",
+          "name": "Sparta",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            22.4246722824,
+            37.0817824552
+          ],
+          "at": [
+            1107.22,
+            641.53
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/570685",
+          "precision": "precise",
+          "creators": "G. Reger, J. McK. Camp II"
+        },
+        {
+          "id": "p579885",
+          "name": "Athenae",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            23.7239547968,
+            37.9716474729
+          ],
+          "at": [
+            1224.16,
+            540.54
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/579885",
+          "precision": "related",
+          "creators": "J.S. Traill"
+        }
+      ],
+      "boundsWSEN": [
+        10.12222222222222,
+        34.20675360905783,
+        25.677777777777777,
+        42.55185043073153
+      ],
+      "barAtLatitude": 38.5,
+      "scale": {
+        "label": "100 KM",
+        "units": "km",
+        "width": 103.172241274
+      },
+      "barLonLat": [
+        [
+          17.32682088181123,
+          38.5
+        ],
+        [
+          18.473179118188767,
+          38.5
+        ]
+      ],
+      "maxResidual": 0.00482566,
+      "thumb": {
+        "tolerance": 8,
+        "vertices": 198,
+        "rings": [
+          "1400,0 1400,960 0,960 0,624 26,681 75,644 84,643 90,665 32,743 42,775 79,803 90,847 51,909 0,960 1400,960 1400,203 1348,188 1320,204 1292,194 1256,220 1228,217 1237,256 1268,267 1280,288 1241,263 1225,267 1246,292 1244,310 1219,279 1197,275 1215,315 1150,259 1152,236 1126,247 1122,301 1188,402 1173,411 1174,392 1152,387 1149,403 1165,418 1120,438 1182,461 1246,506 1255,563 1246,574 1207,534 1163,548 1177,581 1203,598 1174,613 1134,589 1173,713 1134,674 1113,713 1076,647 1059,680 1045,666 1031,642 1040,607 990,550 1015,515 1038,517 1053,500 1145,541 1176,522 1107,487 1022,501 1009,481 1006,494 989,493 958,437 989,434 990,419 959,421 916,384 876,301 828,258 840,258 829,227 851,93 816,73 767,13 735,0 362,0 454,75 544,80 520,126 705,228 750,280 740,327 716,313 697,273 655,266 635,246 613,252 576,335 629,378 635,423 585,445 578,490 534,544 504,544 497,517 513,503 522,460 547,450 548,429 501,307 435,278 434,250 418,227 380,235 390,220 353,210 325,159 267,158 226,131 136,32 88,17 92,0",
+          "491,512 448,599 466,645 449,686 394,673 372,646 227,584 208,558 235,516 250,533 285,515 330,539 484,504",
+          "1236,814 1264,808 1259,819 1277,833 1400,836 1400,872 1321,880 1291,856 1212,845 1210,814 1225,801",
+          "1196,427 1206,444 1260,463 1274,512 1302,523 1297,540 1268,524 1253,493 1218,487 1182,445 1147,437 1182,419",
+          "944,493 958,529 936,525 930,511 921,517 940,483",
+          "896,372 879,369 857,333 882,332 875,345",
+          "1378,308 1371,328 1361,318 1345,323 1344,306",
+          "1319,233 1295,229 1305,212",
+          "969,560 978,571 963,576 945,554 951,545",
+          "1388,654 1380,659 1372,643 1386,629",
+          "1338,565 1336,572 1312,542 1335,548",
+          "951,467 939,470 951,440",
+          "1164,742 1151,738 1155,720",
+          "400,779 388,783 381,765"
+        ],
+        "bytes": 5370
+      }
+    },
+    {
+      "id": "anabasis",
+      "kind": "mercator",
+      "lon0": 35,
+      "lat0": 37,
+      "k": 49,
+      "evidence": "inferred",
+      "works": [
+        "anabasis"
+      ],
+      "note": "Babylon and Nineveh constrain orientation. Leave Cunaxa, Thapsacus and Theches unresolved. Distinct Kerasous candidates must remain selectable.",
+      "controls": [
+        {
+          "id": "p550867",
+          "name": "Sardis/Hyde?",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            28.040286,
+            38.488314
+          ],
+          "at": [
+            358.97,
+            387.77
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/550867",
+          "precision": "precise",
+          "creators": "C. Foss, G. Reger, S. Mitchell"
+        },
+        {
+          "id": "p638811",
+          "name": "Colossae",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            29.2599208967,
+            37.7867946862
+          ],
+          "at": [
+            418.74,
+            431.47
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/638811",
+          "precision": "precise",
+          "creators": "C. Foss, S. Mitchell"
+        },
+        {
+          "id": "p638751",
+          "name": "Apamea/Kelainai/Kibotos",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            30.1716213761,
+            38.07007556
+          ],
+          "at": [
+            463.41,
+            413.88
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/638751",
+          "precision": "precise",
+          "creators": "C. Foss, S. Mitchell"
+        },
+        {
+          "id": "p648789",
+          "name": "Tarsus/Antiochia ad Cydnum",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            34.8964666591,
+            36.9140431335
+          ],
+          "at": [
+            694.93,
+            485.27
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/648789",
+          "precision": "precise",
+          "creators": "S. Mitchell"
+        },
+        {
+          "id": "p658490",
+          "name": "Issus/Nikopolis",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            36.1570387516,
+            36.8536681114
+          ],
+          "at": [
+            756.69,
+            488.97
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/658490",
+          "precision": "precise",
+          "creators": "T. Sinclair, P.-L. Gatier"
+        },
+        {
+          "id": "p857359",
+          "name": "Trapezus",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            39.7233115,
+            41.0042695
+          ],
+          "at": [
+            931.44,
+            227.4
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/857359",
+          "precision": "precise",
+          "creators": "T. Sinclair, David Braund"
+        },
+        {
+          "id": "p857183",
+          "name": "Kerasous",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            39.319029,
+            41.05814
+          ],
+          "at": [
+            911.63,
+            223.9
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/857183",
+          "precision": "precise",
+          "creators": "T. Sinclair, David Braund"
+        },
+        {
+          "id": "p857185",
+          "name": "Kerasous/Pharnakeia",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            38.397931,
+            40.919134
+          ],
+          "at": [
+            866.5,
+            232.92
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/857185",
+          "precision": "precise",
+          "creators": "T. Sinclair, David Braund"
+        },
+        {
+          "id": "p857200",
+          "name": "Kotyora",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            37.870358,
+            40.998428
+          ],
+          "at": [
+            840.65,
+            227.78
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/857200",
+          "precision": "precise",
+          "creators": "T. Sinclair, David Braund"
+        },
+        {
+          "id": "p857321",
+          "name": "Sinope",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            35.143037,
+            42.025776
+          ],
+          "at": [
+            707.01,
+            160.55
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/857321",
+          "precision": "precise",
+          "creators": "T. Sinclair, David Braund"
+        },
+        {
+          "id": "p844944",
+          "name": "Heraclea",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            31.4174136667,
+            41.2832553333
+          ],
+          "at": [
+            524.45,
+            209.25
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/844944",
+          "precision": "precise",
+          "creators": "C. Foss"
+        },
+        {
+          "id": "p520985",
+          "name": "Byzantium",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            28.9738815,
+            41.005902
+          ],
+          "at": [
+            404.72,
+            227.29
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/520985",
+          "precision": "precise",
+          "creators": "C. Foss"
+        },
+        {
+          "id": "p550812",
+          "name": "Pergamum",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            27.184167,
+            39.1325
+          ],
+          "at": [
+            317.02,
+            347.26
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/550812",
+          "precision": "precise",
+          "creators": "C. Foss, G. Reger, S. Mitchell"
+        },
+        {
+          "id": "p893951",
+          "name": "Babylon",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            44.42497815,
+            32.53729695
+          ],
+          "at": [
+            1161.82,
+            746.33
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/893951",
+          "precision": "precise",
+          "creators": "M. Roaf, St J. Simpson"
+        },
+        {
+          "id": "p874621",
+          "name": "Nineveh/Ninos",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            43.1599368897,
+            36.3607615238
+          ],
+          "at": [
+            1099.84,
+            519.06
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/874621",
+          "precision": "precise",
+          "creators": "M. Roaf, T. Sinclair, S.E. Kroll, St J. Simpson"
+        },
+        {
+          "id": "p540726",
+          "name": "Delphi",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            22.501169,
+            38.482289
+          ],
+          "at": [
+            87.56,
+            388.15
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/540726",
+          "precision": "precise",
+          "creators": "J. Fossey, J. Morin"
+        },
+        {
+          "id": "p599799",
+          "name": "Miletus",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            27.2788084839,
+            37.53046444
+          ],
+          "at": [
+            321.66,
+            447.34
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/599799",
+          "precision": "precise",
+          "creators": "C. Foss, G. Reger"
+        },
+        {
+          "id": "p599612",
+          "name": "Ephesus/Arsinoe(ia)",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            27.342402982,
+            37.940164272
+          ],
+          "at": [
+            324.78,
+            421.95
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/599612",
+          "precision": "precise",
+          "creators": "C. Foss, G. Reger"
+        },
+        {
+          "id": "p844865",
+          "name": "Armene",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            35.041878,
+            42.049231
+          ],
+          "at": [
+            702.05,
+            159.0
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/844865",
+          "precision": "precise",
+          "creators": "C. Foss"
+        },
+        {
+          "id": "p511285",
+          "name": "Kalpe",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            30.1965195,
+            41.1435155
+          ],
+          "at": [
+            464.63,
+            218.35
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/511285",
+          "precision": "precise",
+          "creators": "C. Foss"
+        },
+        {
+          "id": "p520995",
+          "name": "Chrysopolis",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            29.012856,
+            41.020639
+          ],
+          "at": [
+            406.63,
+            226.34
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/520995",
+          "precision": "precise",
+          "creators": "C. Foss"
+        },
+        {
+          "id": "p501570",
+          "name": "Pityoussa/Lampsacus",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            26.699162,
+            40.346685
+          ],
+          "at": [
+            293.26,
+            269.89
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/501570",
+          "precision": "precise",
+          "creators": "E.N. Borza"
+        }
+      ],
+      "boundsWSEN": [
+        20.714285714285715,
+        28.787522788950476,
+        49.285714285714285,
+        44.41302891847864
+      ],
+      "barAtLatitude": 37,
+      "scale": {
+        "label": "200 KM",
+        "units": "km",
+        "width": 110.097920978
+      },
+      "barLonLat": [
+        [
+          33.87655182675532,
+          37
+        ],
+        [
+          36.12344817324468,
+          37
+        ]
+      ],
+      "maxResidual": 0.0051895,
+      "thumb": {
+        "tolerance": 6,
+        "vertices": 218,
+        "rings": [
+          "1400,0 1400,881 1386,871 1397,865 1386,863 1378,890 1336,891 1344,916 1323,926 1340,928 1353,960 691,960 699,917 682,960 612,960 581,893 571,913 591,960 0,960 0,741 45,723 116,742 126,765 204,778 221,804 254,799 297,808 410,845 474,809 500,802 483,811 504,808 508,800 530,809 548,804 560,815 548,807 542,818 558,830 565,818 583,831 635,827 660,818 684,783 732,646 748,628 740,522 758,492 751,485 719,506 685,491 636,530 592,539 516,491 487,488 477,525 440,531 417,521 405,497 330,498 369,478 321,481 334,470 311,439 319,420 273,401 281,378 292,397 315,390 303,388 296,374 309,363 292,337 303,321 264,323 268,293 295,266 322,263 344,271 351,259 355,268 406,267 396,258 404,252 448,243 412,232 413,213 516,221 568,180 621,161 688,165 700,158 715,180 752,183 769,210 787,204 801,216 866,233 917,221 958,230 1014,200 1031,164 1015,113 939,64 882,9 857,0 393,0 385,62 364,69 352,113 332,131 356,159 367,192 409,213 404,227 332,229 269,287 271,272 298,252 264,253 252,238 215,228 149,244 154,265 178,283 148,271 158,294 133,275 145,295 131,293 127,278 107,266 108,254 94,260 92,290 128,345 120,349 120,339 108,336 115,353 91,364 159,401 164,432 160,438 138,416 114,424 136,451 120,459 99,447 120,514 98,493 87,514 67,478 58,496 50,488 43,475 47,456 20,425 34,406 54,398 104,420 121,410 84,391 37,398 30,388 23,397 3,364 19,362 20,354 0,353 0,0",
+          "674,566 648,584 653,602 636,603 602,627 575,617 569,604 568,596 596,590 599,578 632,580 678,561",
+          "154,569 169,565 178,580 246,580 249,594 275,582 267,600 200,605 184,592 141,586 140,569 148,562",
+          "132,358 167,378 175,405 190,411 187,419 163,394 106,364 125,354",
+          "279,335 288,353 282,357 264,351 272,343 263,350 251,343 267,332",
+          "349,545 343,531 368,515",
+          "264,405 254,403 251,382 267,384"
+        ],
+        "bytes": 5232
+      }
+    },
+    {
+      "id": "persia",
+      "kind": "mercator",
+      "lon0": 41,
+      "lat0": 35,
+      "k": 33,
+      "evidence": "inferred",
+      "works": [
+        "herodotus"
+      ],
+      "note": "Use Sardis and Susa for a road comparison. The bar cannot convert reported days or stages into reconstructed highway length.",
+      "controls": [
+        {
+          "id": "p550867",
+          "name": "Sardis/Hyde?",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            28.040286,
+            38.488314
+          ],
+          "at": [
+            272.33,
+            336.3
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/550867",
+          "precision": "precise",
+          "creators": "C. Foss, G. Reger, S. Mitchell"
+        },
+        {
+          "id": "p912936",
+          "name": "Susa/Seleucia ad Eulaeum",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            48.2535370543,
+            32.1899344716
+          ],
+          "at": [
+            939.37,
+            591.35
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/912936",
+          "precision": "precise",
+          "creators": "A. Hausleiter, M. Roaf, St J. Simpson, R. Wenke"
+        },
+        {
+          "id": "p893951",
+          "name": "Babylon",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            44.42497815,
+            32.53729695
+          ],
+          "at": [
+            813.02,
+            577.78
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/893951",
+          "precision": "precise",
+          "creators": "M. Roaf, St J. Simpson"
+        },
+        {
+          "id": "p922695",
+          "name": "Persepolis/Parsa/Persai/Sat Setun",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            52.8904279399,
+            29.9351972978
+          ],
+          "at": [
+            1092.38,
+            678.22
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/922695",
+          "precision": "precise",
+          "creators": "A. Hausleiter, M. Roaf, R. Wenke"
+        },
+        {
+          "id": "p922693",
+          "name": "Pasargadae/Batrakatash",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            53.1743200402,
+            30.1952191647
+          ],
+          "at": [
+            1101.75,
+            668.31
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/922693",
+          "precision": "precise",
+          "creators": "A. Hausleiter, M. Roaf, R. Wenke"
+        },
+        {
+          "id": "p903021",
+          "name": "Ecbatana/Hagmatana/Achmeta/Epiphaneia/Ahmadan",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            48.51640575,
+            34.80555515
+          ],
+          "at": [
+            948.04,
+            487.82
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/903021",
+          "precision": "precise",
+          "creators": "A. Hausleiter, M. Roaf, E.J. Keall"
+        },
+        {
+          "id": "p736963",
+          "name": "Memphis",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            31.255061,
+            29.849491
+          ],
+          "at": [
+            378.42,
+            681.48
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/736963",
+          "precision": "precise",
+          "creators": "R. Müller Wollermann"
+        },
+        {
+          "id": "p786021",
+          "name": "Elephantine",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            32.889,
+            24.09
+          ],
+          "at": [
+            432.34,
+            894.87
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/786021",
+          "precision": "precise",
+          "creators": "T. Wilfong, S.E. Sidebotham, J. Keenan"
+        }
+      ],
+      "boundsWSEN": [
+        19.78787878787879,
+        22.27594849570441,
+        62.21212121212121,
+        46.01699898072684
+      ],
+      "barAtLatitude": 35,
+      "scale": {
+        "label": "250 KM",
+        "units": "km",
+        "width": 90.37315604
+      },
+      "barLonLat": [
+        [
+          39.630709756976366,
+          35
+        ],
+        [
+          42.369290243023634,
+          35
+        ]
+      ],
+      "maxResidual": 0.00553706,
+      "thumb": {
+        "tolerance": 6,
+        "vertices": 227,
+        "rings": [
+          "1400,0 1400,854 1374,858 1344,846 1296,847 1239,833 1227,792 1207,781 1154,807 1119,799 1079,766 1047,755 999,668 982,675 965,663 968,656 958,674 930,675 936,692 922,699 933,700 957,762 1002,801 1000,827 1024,870 1030,826 1039,820 1048,829 1050,860 1040,886 1058,898 1142,888 1209,812 1207,861 1216,881 1235,901 1287,916 1321,960 636,960 616,909 586,888 573,851 516,761 505,748 490,749 501,693 476,760 444,730 422,677 415,690 425,716 454,755 508,881 528,900 519,906 525,936 554,960 0,960 0,654 12,634 6,599 19,582 61,562 79,563 109,575 115,590 170,601 179,617 230,619 306,644 373,614 399,617 407,624 399,619 395,626 406,634 411,626 423,635 458,632 485,615 534,498 527,457 529,427 541,412 537,402 515,416 492,406 459,432 429,438 378,406 358,404 352,428 327,433 303,410 253,410 279,397 247,399 256,392 240,371 246,358 215,345 220,330 227,343 243,338 230,327 238,319 228,302 235,291 209,295 211,272 229,255 304,255 297,249 303,245 332,239 308,231 309,219 378,224 413,196 449,184 502,182 512,196 537,198 548,216 561,213 614,232 648,224 676,230 714,210 725,186 714,151 625,81 556,41 564,28 575,35 589,30 606,0 497,0 517,33 554,29 548,45 518,43 466,76 451,69 454,43 420,29 457,0 350,0 325,14 322,55 306,59 302,49 290,117 275,122 267,151 254,164 278,204 306,218 303,228 254,230 212,269 231,245 208,245 175,229 131,239 150,266 130,258 137,273 120,260 128,274 119,272 103,246 94,250 93,270 117,307 103,302 108,313 92,320 138,345 141,366 124,355 108,361 122,379 111,385 97,376 111,421 97,407 89,421 76,397 69,409 64,404 62,382 44,361 67,343 101,358 112,351 87,338 44,341 32,320 44,313 17,301 0,269 0,0",
+          "484,456 467,468 471,480 436,497 413,482 434,464",
+          "134,458 196,466 198,475 216,467 210,479 165,483 126,470 125,458",
+          "120,316 143,330 157,358 102,320",
+          "219,301 220,316 200,306",
+          "266,442 262,432 279,422"
+        ],
+        "bytes": 5029
+      }
+    },
+    {
+      "id": "mesopotamia",
+      "kind": "mercator",
+      "lon0": 45.5,
+      "lat0": 33.5,
+      "k": 113,
+      "evidence": "inferred",
+      "works": [
+        "gilgamesh"
+      ],
+      "note": "Begin with Uruk. Keep the Cedar Forest, the Waters of Death and the flood recollection outside the geographic control set.",
+      "controls": [
+        {
+          "id": "p912986",
+          "name": "Uruk/Orchoe/Erech/Orikut",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            45.6390521574,
+            31.3233750109
+          ],
+          "at": [
+            715.71,
+            771.38
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/912986",
+          "precision": "precise",
+          "creators": "A. Hausleiter, M. Roaf, St J. Simpson, R. Wenke"
+        },
+        {
+          "id": "p912845",
+          "name": "Eridu",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            45.9956430119,
+            30.8199905513
+          ],
+          "at": [
+            756.01,
+            837.79
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/912845",
+          "precision": "precise",
+          "creators": "A. Hausleiter, M. Roaf, St J. Simpson, R. Wenke"
+        },
+        {
+          "id": "p893951",
+          "name": "Babylon",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            44.42497815,
+            32.53729695
+          ],
+          "at": [
+            578.52,
+            609.74
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/893951",
+          "precision": "precise",
+          "creators": "M. Roaf, St J. Simpson"
+        },
+        {
+          "id": "p874621",
+          "name": "Nineveh/Ninos",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            43.1599368897,
+            36.3607615238
+          ],
+          "at": [
+            435.57,
+            85.62
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/874621",
+          "precision": "precise",
+          "creators": "M. Roaf, T. Sinclair, S.E. Kroll, St J. Simpson"
+        },
+        {
+          "id": "p912936",
+          "name": "Susa/Seleucia ad Eulaeum",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            48.2535370543,
+            32.1899344716
+          ],
+          "at": [
+            1011.15,
+            656.21
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/912936",
+          "precision": "precise",
+          "creators": "A. Hausleiter, M. Roaf, St J. Simpson, R. Wenke"
+        }
+      ],
+      "boundsWSEN": [
+        39.30530973451327,
+        29.886732563366124,
+        51.69469026548673,
+        36.96853422640463
+      ],
+      "barAtLatitude": 33.5,
+      "scale": {
+        "label": "80 KM",
+        "units": "km",
+        "width": 97.285326449
+      },
+      "barLonLat": [
+        [
+          45.06953395376427,
+          33.5
+        ],
+        [
+          45.93046604623573,
+          33.5
+        ]
+      ],
+      "maxResidual": 0.0046515,
+      "thumb": {
+        "tolerance": 2,
+        "vertices": 31,
+        "rings": [
+          "1400,0 1400,960 1233,960 1228,956 1217,919 1207,918 1158,941 1144,928 1099,902 1096,896 1101,893 1106,892 1117,896 1123,891 1121,883 1110,879 1096,879 1100,886 1086,893 1083,902 1086,929 1077,941 1058,942 1050,948 1034,953 999,940 991,940 981,944 981,960 0,960 0,0"
+        ],
+        "bytes": 2266
+      }
+    },
+    {
+      "id": "gaul",
+      "kind": "mercator",
+      "lon0": 2.8,
+      "lat0": 47.2,
+      "k": 48,
+      "evidence": "inferred",
+      "works": [
+        "gallic-war"
+      ],
+      "note": "Use the port and settlement references as checks on orientation. Preserve campaign order independently of later Roman names and roads.",
+      "controls": [
+        {
+          "id": "p177528",
+          "name": "Genava",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            6.1437985,
+            46.2019615
+          ],
+          "at": [
+            860.5,
+            549.86
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/177528",
+          "precision": "precise",
+          "creators": "G.D. Woolf"
+        },
+        {
+          "id": "p177473",
+          "name": "Bibracte",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            4.03559232949,
+            46.925826089
+          ],
+          "at": [
+            759.31,
+            499.32
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/177473",
+          "precision": "precise",
+          "creators": "G.D. Woolf"
+        },
+        {
+          "id": "p177657",
+          "name": "Vesontio",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            6.027924,
+            47.2372405
+          ],
+          "at": [
+            854.94,
+            477.37
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/177657",
+          "precision": "precise",
+          "creators": "G.D. Woolf"
+        },
+        {
+          "id": "p138643",
+          "name": "Venetia",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            -2.78315302806,
+            47.769305806
+          ],
+          "at": [
+            432.01,
+            439.56
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/138643",
+          "precision": "precise",
+          "creators": "H.S. Sivan, R.W. Mathisen"
+        },
+        {
+          "id": "p109321",
+          "name": "Samarobriva Ambianorum",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            2.297948,
+            49.8936075
+          ],
+          "at": [
+            675.9,
+            284.63
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/109321",
+          "precision": "precise",
+          "creators": "C. Haselgrove, J. Kunow"
+        },
+        {
+          "id": "p109126",
+          "name": "Lutetia",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            2.346168,
+            48.8544055
+          ],
+          "at": [
+            678.22,
+            361.24
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/109126",
+          "precision": "precise",
+          "creators": "C. Haselgrove, J. Kunow"
+        },
+        {
+          "id": "p108945",
+          "name": "Durocortorum",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            4.0332025,
+            49.2539525
+          ],
+          "at": [
+            759.19,
+            331.98
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/108945",
+          "precision": "precise",
+          "creators": "C. Haselgrove, J. Kunow"
+        },
+        {
+          "id": "p138207",
+          "name": "Avaricum/Biturigae",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            2.3978655,
+            47.082535
+          ],
+          "at": [
+            680.7,
+            488.29
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/138207",
+          "precision": "precise",
+          "creators": "H.S. Sivan, R.W. Mathisen"
+        },
+        {
+          "id": "p177434",
+          "name": "Alesia",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            4.503884,
+            47.536622
+          ],
+          "at": [
+            781.79,
+            456.14
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/177434",
+          "precision": "precise",
+          "creators": "G.D. Woolf"
+        },
+        {
+          "id": "p246347",
+          "name": "Col. Narbo Martius",
+          "source": "pleiades-places-latest.csv",
+          "lonLat": [
+            3.004203,
+            43.1836165
+          ],
+          "at": [
+            709.8,
+            753.73
+          ],
+          "evidence": "secondary",
+          "url": "https://pleiades.stoa.org/places/246347",
+          "precision": "precise",
+          "creators": "H.S. Sivan, S.J. Keay, R.W. Mathisen"
+        }
+      ],
+      "boundsWSEN": [
+        -11.783333333333335,
+        39.9700127759466,
+        17.383333333333333,
+        53.56380597278601
+      ],
+      "barAtLatitude": 47.2,
+      "scale": {
+        "label": "200 KM",
+        "units": "km",
+        "width": 126.696339825
+      },
+      "barLonLat": [
+        [
+          1.480246460156439,
+          47.2
+        ],
+        [
+          4.119753539843561,
+          47.2
+        ]
+      ],
+      "maxResidual": 0.00596376,
+      "thumb": {
+        "tolerance": 8,
+        "vertices": 188,
+        "rings": [
+          "1400,0 1400,960 1400,771 1384,765 1400,761 1377,740 1333,732 1295,688 1308,681 1264,612 1253,609 1231,643 1214,599 1227,590 1200,580 1155,602 1167,634 1154,651 1161,685 1217,728 1238,786 1264,815 1294,835 1342,838 1329,862 1400,901 1400,936 1383,926 1362,960 1300,954 1282,942 1278,918 1254,920 1260,912 1240,907 1225,880 1172,865 1070,768 1055,703 986,671 950,708 859,761 808,737 753,729 712,771 722,835 666,877 615,891 566,960 137,960 150,893 139,824 148,813 125,754 196,715 227,729 285,723 348,738 393,732 470,743 494,729 514,653 506,655 514,596 539,632 508,584 511,542 480,528 465,504 462,478 482,479 445,472 449,461 432,450 359,436 341,420 358,411 346,402 362,401 339,397 339,384 410,362 436,384 500,376 476,300 505,300 511,322 558,329 586,318 572,313 575,299 633,270 650,206 730,171 768,172 731,160 771,165 755,139 794,50 848,15 893,10 911,23 907,0 957,0 959,11 970,0 973,14 975,0",
+          "563,0 583,32 568,53 579,60 616,49 648,71 640,117 602,145 608,157 586,166 634,173 631,189 575,219 498,209 468,231 422,223 402,229 389,259 364,247 320,274 296,273 365,187 415,186 449,144 408,171 362,158 369,151 355,144 320,147 317,128 363,102 375,82 369,52 341,61 361,34 385,21 417,24 418,11 434,20 419,0",
+          "271,0 276,51 255,97 262,105 231,105 179,138 162,133 162,146 119,163 94,164 106,148 80,155 105,134 69,140 90,115 68,108 97,105 90,93 103,81 144,71 90,79 137,29 94,20 80,1",
+          "1028,902 1031,960 969,960 960,901 977,905 1009,879",
+          "1021,779 1024,823 1007,870 988,857 977,808 1013,785 1015,765",
+          "364,20 356,35 346,14"
+        ],
+        "bytes": 5054
+      }
+    }
+  ],
+  "selfCheck": "import json,math,subprocess,hashlib\nfrom math import radians,degrees,sin,tan,cos,atan,sinh,asinh,pi,sqrt\nfrom pathlib import Path\ndef project(f,ll):\n    m=lambda p:degrees(asinh(tan(radians(p)))) if f['kind']=='mercator' else p/cos(radians(f['lat0']))\n    return [700+f['k']*(ll[0]-f['lon0']),480-f['k']*(m(ll[1])-m(f['lat0']))]\ndef fixture(f,raw):\n    # Clip exteriors to preview. This intentionally omits holes in the byte test.\n    def clip(ring,axis,boundary,sign):\n        out=[]\n        for a,b in zip(ring,ring[1:]+ring[:1]):\n            s=(a[axis]-boundary)*sign\n            t=(b[axis]-boundary)*sign\n            if s>=0:out.append(a)\n            if (s>=0)!=(t>=0):out.append([i+(j-i)*s/(s-t) for i,j in zip(a,b)])\n        return out\n    rings=[]\n    w,s,e,n=f['boundsWSEN']\n    for feature in json.loads(raw)['features']:\n        a,b,c,d=feature['bbox']\n        if a>e or b>n or c<w or d<s:continue\n        g=feature['geometry']\n        for poly in ([g['coordinates']] if g['type']=='Polygon' else g['coordinates']):\n            r=poly[0][:-1]\n            for axis,bound,sign in [(0,w,1),(0,e,-1),(1,s,1),(1,n,-1)]:\n                r=clip(r,axis,bound,sign)\n            if len(r)<3:continue\n            r=[project(f,p) for p in r]\n            area=abs(sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(r,r[1:]+r[:1])))/2\n            if 180<=area<1400*960-1:rings.append((area,r))\n    def simplify(r,tol):\n        ax,ay=r[0];bx,by=r[-1]\n        u,v=bx-ax,by-ay\n        def gap(p):\n            x,y=p[0]-ax,p[1]-ay\n            t=max(0,min(1,(x*u+y*v)/(u*u+v*v or 1)))\n            return math.hypot(x-u*t,y-v*t)\n        dist,i=max((gap(p),i) for i,p in enumerate(r))\n        if dist<=tol:return [r[0],r[-1]]\n        return simplify(r[:i+1],tol)[:-1]+simplify(r[i:],tol)\n    for tol in [2,3,4,6,8,10,12,15,18,24,32]:\n        paths=[]\n        for _,r in sorted(rings,reverse=True)[:18]:\n            pts=[(round(x),round(y)) for x,y in simplify(r+r[:1],tol)[:-1]]\n            if len(set(pts))>=3:paths.append(' '.join('%d,%d'%p for p in pts))\n        count=sum(len(p.split()) for p in paths)\n        if count<=228:return dict(tolerance=tol,vertices=count,rings=paths)\n    raise AssertionError('vertex budget')\ndef render(f):\n    coast=[[[int(v) for v in pt.split(',')] for pt in ring.split()] for ring in f['thumb']['rings']]\n    world={'id':f['id'],'geography':{'chart':'land','scale':f['scale']},'land':{'coast':coast},'places':{'settlements':{p['id']:p['at']+[0,0,1 if i<4 else 2] for i,p in enumerate(f['controls'])}}}\n    js=\"const s=require('./tools/build').renderThumbSVG(JSON.parse(require('fs').readFileSync(0,'utf8')));process.stdout.write(s)\"\n    return len(subprocess.check_output(['node','-e',js],input=json.dumps(world).encode()))\n\nfrom copy import deepcopy\nimport os,csv\nif not __debug__:raise RuntimeError('Use Python without -O')\nd=json.loads(Path('research/cartography-v2/proj-classical-aegean-near-east.json').read_text())\ndef digest(x):return hashlib.sha256(json.dumps(x,sort_keys=True).encode()).hexdigest()\ndef check(x):\n    assert x['canvas']==[1400,960]\n    frames={f['id']:f for f in x['frames']}\n    assert len(frames)==len(x['frames'])\n    assert set(x['targets'])==set(x['starters'])=={t for f in frames.values() for t in f['works']}\n    assert all(Path(p).is_file() for p in x['starters'].values())\n    for f in frames.values():\n        assert f['kind'] in ('mercator','equirectangular')\n        assert f['evidence']=='inferred'\n        assert f['k']>0 and f['barAtLatitude']==f['lat0']\n        west,south,east,north=f['boundsWSEN']\n        assert -180<=west<east<=180 and -90<=south<north<=90\n        if f['kind']=='mercator':\n            assert math.dist(project(f,[west,north]),[0,0])<1e-6\n            assert math.dist(project(f,[east,south]),[1400,960])<1e-6\n        else:\n            assert project(f,[west,north])==[70,165] and project(f,[east,south])==[1330,795]\n        b=f['scale']\n        assert b['units']=='km' and 10<=b['width']<=400\n        phi=radians(f['barAtLatitude'])\n        a=6378137\n        polar=a*(1-1/298.257223563)\n        radius=a*a*cos(phi)/math.hypot(a*cos(phi),polar*sin(phi))\n        (l,p),(r,q)=f['barLonLat']\n        assert l<r and p==q==f['lat0']\n        assert abs(radius*radians(r-l)/1000-int(b['label'].removesuffix(' KM')))<1e-8\n        assert abs((r-l)*f['k']-b['width'])<1e-8\n        pts=f['controls']\n        assert len(pts)==len({c['id'] for c in pts})>=4\n        err=[]\n        for c in pts:\n            assert c['source'] in x['sources'] and c['evidence']=='secondary'\n            assert c['url'].rstrip('/').split('/')[-1]==c['id'][1:]\n            lon,lat=c['lonLat']\n            u,v=c['at']\n            assert west<=lon<=east and south<=lat<=north and 0<=u<=1400 and 0<=v<=960\n            err.append(math.dist(project(f,c['lonLat']),[u,v]))\n            # Invert through exp instead of the forward expression.\n            base=math.log(tan(pi/4+radians(f['lat0'])/2))\n            lat2=degrees(2*atan(math.exp(base+radians((480-v)/f['k'])))-pi/2) if f['kind']=='mercator' else f['lat0']+(480-v)*cos(radians(f['lat0']))/f['k']\n            assert abs(lat-lat2)*f['k']<0.006 and abs(lon-(f['lon0']+(u-700)/f['k']))*f['k']<0.006\n        assert max(err)<4 and max(err)<0.00708 and abs(max(err)-f['maxResidual'])<1e-8\n        z=f['thumb']\n        assert z['vertices']==sum(len(ring.split()) for ring in z['rings'])<=228\n        assert len(z['rings'])<=18 and z['bytes']<10000\n    v=x['variant']\n    assert v['evidence']=='disputed' and len(set(v['pair']))==2\n    assert set(v['pair'])<={c['id'] for c in frames[v['frame']]['controls']}\n    assert digest({k:v for k,v in x.items() if k!='selfCheck'})=='716dfc5e8974fabc6a37a3697f25c2e35df703a2502e6ef0b3de5a6bfe97103c'\ncheck(d)\nfor f in d['frames']:\n    assert render(f)==f['thumb']['bytes']\nsource=os.getenv('MYTHOGRAPH_CARTO_DIR')\nif source:\n    folder=Path(source)\n    for filename,meta in d['sources'].items():\n        raw=(folder/filename).read_bytes()\n        assert hashlib.sha256(raw).hexdigest()==meta['sha256']\n        pts={p['id']:p for f in d['frames'] for p in f['controls'] if p['source']==filename}\n        if filename.endswith('.csv'):\n            for row in csv.DictReader(raw.decode().splitlines()):\n                p=pts.pop('p'+row['id'],None)\n                if p:assert [float(row['reprLong']),float(row['reprLat'])]==p['lonLat'] and row['title'].strip()==p['name'] and row['creators']==p['creators']\n        else:\n            for row in raw.decode().splitlines():\n                fields=row.split('\\t')\n                p=pts.pop('g'+fields[0],None)\n                if p:assert [float(fields[5]),float(fields[4])]==p['lonLat'] and fields[1].strip()==p['name'] and fields[7:9]==[p['feature'],p['country']]\n        assert not pts\n    raw=(folder/'ne_50m_land.geojson').read_bytes()\n    assert hashlib.sha256(raw).hexdigest()==d['coastSource']['sha256']\n    for f in d['frames']:\n        assert fixture(f,raw)=={k:v for k,v in f['thumb'].items() if k!='bytes'}\nbad=[\n    lambda x,f,c:x['canvas'].reverse(),\n    lambda x,f,c:f.update(k=f['k']*1.01),\n    lambda x,f,c:c['lonLat'].reverse(),\n    lambda x,f,c:c['at'].__setitem__(0,c['at'][0]+4.1),\n    lambda x,f,c:f['scale'].update(width=110),\n    lambda x,f,c:f.update(barAtLatitude=15),\n    lambda x,f,c:f['barLonLat'][1].__setitem__(0,f['lon0']),\n    lambda x,f,c:c.update(evidence='primary'),\n    lambda x,f,c:f['controls'].append(c),\n    lambda x,f,c:x['variant']['pair'].pop(),\n    lambda x,f,c:f['thumb'].update(bytes=10000),\n    lambda x,f,c:f['thumb'].update(vertices=229),\n]\nrejected=0\nfor mutate in bad:\n    x=deepcopy(d)\n    f=x['frames'][0]\n    mutate(x,f,f['controls'][0])\n    try:check(x)\n    except AssertionError:rejected+=1\n    else:raise AssertionError('Mutation survived')\nassert rejected==len(bad)\nprint('PASS',rejected)\n"
+}

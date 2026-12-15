@@ -7592,6 +7592,85 @@
       ],
       "confidence": "High for Git objects, local text, renderer probes and token positions. Three external secondary sources could not be read. No historical geolocation is certified.",
       "summary": "Check 124 stops against 104 Douay addresses, trace 2,270 source references and distinguish the four live Melville rows from a verified fifth. Four era cards expose future names or omit uncertainty."
+    },
+    {
+      "path": "research/cartography-v2/proj-europe-london-paris.json",
+      "brief": "research/cartography-v2/proj-europe-london-paris.md",
+      "track": "cartography-v2",
+      "wave": 37,
+      "status": "review-ready",
+      "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+      "title": "London, Paris and the road to the Alps",
+      "targets": [
+        "frankenstein",
+        "sherlock-holmes",
+        "les-miserables",
+        "middlemarch",
+        "jane-eyre",
+        "wuthering-heights",
+        "canterbury-tales"
+      ],
+      "confidence": "Recomputed WGS84 parallel bars and projected control marks. Gazetteers support orientation. Period features and literary locations need separate evidence.",
+      "summary": "Use separate city, county and continental frames. Paris keeps the two Luxembourg references apart. Haworth anchors the region without fixing a fictional house."
+    },
+    {
+      "path": "research/cartography-v2/proj-classical-aegean-near-east.json",
+      "brief": "research/cartography-v2/proj-classical-aegean-near-east.md",
+      "track": "cartography-v2",
+      "wave": 37,
+      "status": "review-ready",
+      "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+      "title": "From the Aegean to Persia and Gaul",
+      "targets": [
+        "herodotus",
+        "thucydides",
+        "oresteia",
+        "argonautica",
+        "anabasis",
+        "gilgamesh",
+        "gallic-war"
+      ],
+      "confidence": "Recomputed WGS84 parallel bars and projected control marks. Gazetteers support orientation. Period features and literary locations need separate evidence.",
+      "summary": "Separate the two Kerasous candidates and the Sicilian theatre from the mainland. Pleiades supplies representative points. The evidence for a mythic journey remains independent."
+    },
+    {
+      "path": "research/cartography-v2/proj-russia-nordic-central-europe.json",
+      "brief": "research/cartography-v2/proj-russia-nordic-central-europe.md",
+      "track": "cartography-v2",
+      "wave": 37,
+      "status": "review-ready",
+      "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+      "title": "Russia, Iceland, the Rhine and northern Italy",
+      "targets": [
+        "war-and-peace",
+        "anna-karenina",
+        "crime-and-punishment",
+        "burnt-njal",
+        "nibelungenlied",
+        "decameron",
+        "betrothed"
+      ],
+      "confidence": "Recomputed WGS84 parallel bars and projected control marks. Gazetteers support orientation. Period features and literary locations need separate evidence.",
+      "summary": "Distinguish the two Borodino settlements, keep Petersburg on a separate scale and move from Italy to a dedicated Lombardy frame for the Adda."
+    },
+    {
+      "path": "research/cartography-v2/proj-global-circumnavigation-silk-road.json",
+      "brief": "research/cartography-v2/proj-global-circumnavigation-silk-road.md",
+      "track": "cartography-v2",
+      "wave": 37,
+      "status": "review-ready",
+      "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+      "title": "Across the date line and the Silk Roads",
+      "targets": [
+        "eighty-days",
+        "gulliver",
+        "marco-polo",
+        "ibn-battuta",
+        "lusiads",
+        "robinson-crusoe"
+      ],
+      "confidence": "Recomputed WGS84 parallel bars and projected control marks. Gazetteers support orientation. Period features and literary locations need separate evidence.",
+      "summary": "Join projected ports across the date line without drawing a chord over Europe. Use separate scales for the Silk Roads, Indian Ocean and Atlantic."
     }
   ],
   "batches": [
@@ -8880,6 +8959,18 @@
       "paths": [
         "research/audit-v3/comparisons-25-audit.json",
         "research/audit-v3/bible-travels-and-citations-audit.json"
+      ]
+    },
+    {
+      "wave": 37,
+      "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+      "title": "Calibrate four projection packs on the 1400 × 960 grid",
+      "findings": "Choose among 25 frames for 27 works. The 247 placements use 218 distinct GeoNames and Pleiades records. Maximum numerical transfer error stayed below 0.007 drawing units. The largest of 25 simplified thumbnail fixtures measured 6,003 bytes. Period street alignments and fictional premises need independent witnesses.",
+      "paths": [
+        "research/cartography-v2/proj-europe-london-paris.json",
+        "research/cartography-v2/proj-classical-aegean-near-east.json",
+        "research/cartography-v2/proj-russia-nordic-central-europe.json",
+        "research/cartography-v2/proj-global-circumnavigation-silk-road.json"
       ]
     }
   ]

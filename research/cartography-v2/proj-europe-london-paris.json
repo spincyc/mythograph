@@ -1,0 +1,1651 @@
+{
+  "id": "proj-europe-london-paris",
+  "title": "London, Paris and the road to the Alps",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "summary": "Use separate city, county and continental frames. Paris keeps the two Luxembourg references apart. Haworth anchors the region without fixing a fictional house.",
+  "targets": [
+    "frankenstein",
+    "sherlock-holmes",
+    "les-miserables",
+    "middlemarch",
+    "jane-eyre",
+    "wuthering-heights",
+    "canterbury-tales"
+  ],
+  "confidence": "Recomputed WGS84 parallel bars and projected control marks. Gazetteers support orientation. Period features and literary locations need separate evidence.",
+  "starters": {
+    "frankenstein": "research/expansion/frankenstein.json",
+    "sherlock-holmes": "research/expansion-v3/sherlock-holmes.json",
+    "les-miserables": "research/expansion-v3/les-miserables.json",
+    "middlemarch": "research/expansion-v4/middlemarch.json",
+    "jane-eyre": "research/expansion-v4/jane-eyre.json",
+    "wuthering-heights": "research/expansion-v3/wuthering-heights.json",
+    "canterbury-tales": "research/expansion-v3/canterbury-tales.json"
+  },
+  "canvas": [
+    1400,
+    960
+  ],
+  "evidence": {
+    "primary": "Engine and renderer behavior at baseline. Follow starters for edition witnesses.",
+    "secondary": "Gazetteer entries and Natural Earth land polygons.",
+    "inferred": "Frame choices, scale calculations, control joins and thumbnail targets.",
+    "disputed": "Competing placements remain distinct. No coordinate resolves a text variant."
+  },
+  "sources": {
+    "FR.txt": {
+      "evidence": "secondary",
+      "url": "https://download.geonames.org/export/dump/FR.zip",
+      "sha256": "a0abc7e577d66cf4c0134d831f4cb24a9e13b57e9569d5adcedb3d8a39f08c82"
+    },
+    "GB.txt": {
+      "evidence": "secondary",
+      "url": "https://download.geonames.org/export/dump/GB.zip",
+      "sha256": "177ed0d6ec4b163226d8fd48a1f6027d62dd1fdc077a7206dd92fde07a6640b1"
+    },
+    "cities1000.txt": {
+      "evidence": "secondary",
+      "url": "https://download.geonames.org/export/dump/cities1000.zip",
+      "sha256": "e2c1c027a38a429251efe9a183345fe560856700daa72389071d9a95345987e8"
+    }
+  },
+  "coastSource": {
+    "evidence": "secondary",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_land.geojson",
+    "sha256": "e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b"
+  },
+  "variant": {
+    "frame": "paris",
+    "pair": [
+      "g6452692",
+      "g2996999"
+    ],
+    "note": "The park and garden records differ within the same landmark. Do not average them into a meeting point.",
+    "evidence": "disputed"
+  },
+  "frames": [
+    {
+      "id": "europe",
+      "kind": "mercator",
+      "lon0": 3,
+      "lat0": 52,
+      "k": 30,
+      "evidence": "inferred",
+      "works": [
+        "frankenstein"
+      ],
+      "note": "Leave Walton’s Arctic letters outside the fit. Kirkwall is an island reference only.",
+      "controls": [
+        {
+          "id": "g2660646",
+          "name": "Geneva",
+          "source": "cities1000.txt",
+          "lonLat": [
+            6.14569,
+            46.20222
+          ],
+          "at": [
+            794.37,
+            746.07
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2660646/",
+          "feature": "PPLA",
+          "country": "CH"
+        },
+        {
+          "id": "g2895992",
+          "name": "Ingolstadt",
+          "source": "cities1000.txt",
+          "lonLat": [
+            11.42372,
+            48.76508
+          ],
+          "at": [
+            952.71,
+            632.27
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2895992/",
+          "feature": "PPLA3",
+          "country": "DE"
+        },
+        {
+          "id": "g2643743",
+          "name": "London",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -0.12574,
+            51.50853
+          ],
+          "at": [
+            606.23,
+            503.82
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2643743/",
+          "feature": "PPLC",
+          "country": "GB"
+        },
+        {
+          "id": "g2650225",
+          "name": "Edinburgh",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -3.19648,
+            55.95206
+          ],
+          "at": [
+            514.11,
+            278.22
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2650225/",
+          "feature": "PPLA",
+          "country": "GB"
+        },
+        {
+          "id": "g2747891",
+          "name": "Rotterdam",
+          "source": "cities1000.txt",
+          "lonLat": [
+            4.47917,
+            51.9225
+          ],
+          "at": [
+            744.38,
+            483.77
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2747891/",
+          "feature": "PPL",
+          "country": "NL"
+        },
+        {
+          "id": "g2886242",
+          "name": "Köln",
+          "source": "cities1000.txt",
+          "lonLat": [
+            6.95,
+            50.93333
+          ],
+          "at": [
+            818.5,
+            531.37
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2886242/",
+          "feature": "PPLA2",
+          "country": "DE"
+        },
+        {
+          "id": "g2645198",
+          "name": "Kirkwall",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -2.95873,
+            58.98479
+          ],
+          "at": [
+            521.24,
+            108.91
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2645198/",
+          "feature": "PPLA2",
+          "country": "GB"
+        },
+        {
+          "id": "g2964574",
+          "name": "Dublin",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -6.24889,
+            53.33306
+          ],
+          "at": [
+            422.53,
+            414.05
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2964574/",
+          "feature": "PPLC",
+          "country": "IE"
+        }
+      ],
+      "boundsWSEN": [
+        -20.333333333333332,
+        41.04521802443332,
+        26.333333333333332,
+        60.805228701209735
+      ],
+      "barAtLatitude": 52,
+      "scale": {
+        "label": "250 KM",
+        "units": "km",
+        "width": 109.205251231
+      },
+      "barLonLat": [
+        [
+          1.1799124794800462,
+          52
+        ],
+        [
+          4.820087520519953,
+          52
+        ]
+      ],
+      "maxResidual": 0.0064938,
+      "thumb": {
+        "tolerance": 12,
+        "vertices": 210,
+        "rings": [
+          "1149,89 1169,89 1096,129 1118,137 1090,264 1053,267 1035,308 1010,310 928,63 915,107 897,101 855,157 812,162 776,124 778,107 801,108 787,102 802,75 764,95 820,18 764,70 779,7 761,0 1400,0 1400,960 1194,960 1197,930 1090,860 1047,785 1026,805 1023,771 1006,765 978,779 982,830 1046,912 1095,926 1087,941 1124,960 1003,952 943,905 916,842 873,822 793,878 727,858 702,885 707,924 640,960 350,960 344,867 379,849 550,867 578,775 594,798 576,741 547,717 558,702 481,675 468,642 569,637 554,590 623,601 663,531 737,510 713,502 738,506 731,484 776,417 826,417 839,396 865,411 869,387 904,403 869,365 868,307 854,297 855,243 886,238 883,219 858,235 869,215 928,180 918,242 937,256 894,327 906,356 940,361 936,380 987,356 1048,399 1025,374 1042,384 1153,337 1192,360 1243,296 1228,330 1246,332 1241,241 1262,190 1287,181 1319,223 1341,207 1346,145 1323,145 1315,97 1400,75 1400,24 1301,60 1297,36 1284,47 1288,26 1252,0 1128,0 1180,59",
+          "517,136 486,189 548,182 557,195 511,256 530,262 496,271 560,299 573,344 607,374 613,400 590,394 618,414 611,435 660,443 658,474 623,506 652,519 441,573 484,519 516,518 537,493 511,510 455,493 491,453 487,435 470,440 482,424 528,415 525,373 502,351 519,331 459,341 472,279 466,267 453,282 457,265 438,311 454,235 426,237 459,133",
+          "395,326 426,317 446,355 420,381 420,468 315,505 322,486 300,490 313,474 299,470 346,447 313,452 342,420 307,410 323,390 307,369 354,368 362,321 380,315 380,330 391,309",
+          "987,287 966,340 939,291 959,278 965,292 977,269",
+          "894,889 886,946 867,907",
+          "1289,130 1310,140 1270,169 1266,137",
+          "1182,175 1154,226 1154,190",
+          "929,296 934,322 910,320 906,301",
+          "424,145 401,180 397,155",
+          "426,193 432,219 407,197",
+          "1298,118 1272,111 1289,103",
+          "1021,361 1006,364 1010,344",
+          "437,257 421,260 421,243"
+        ],
+        "bytes": 5672
+      }
+    },
+    {
+      "id": "london",
+      "kind": "mercator",
+      "lon0": -0.126,
+      "lat0": 51.511,
+      "k": 5800,
+      "evidence": "inferred",
+      "works": [
+        "sherlock-holmes"
+      ],
+      "note": "Baker Street is a district anchor. Require a dated street plan for Victorian or Edwardian premises and station entrances.",
+      "controls": [
+        {
+          "id": "g6691486",
+          "name": "Baker Street",
+          "source": "GB.txt",
+          "lonLat": [
+            -0.15778,
+            51.52322
+          ],
+          "at": [
+            515.68,
+            366.1
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6691486/",
+          "feature": "PPLX",
+          "country": "GB"
+        },
+        {
+          "id": "g6618004",
+          "name": "St Paul’s Cathedral",
+          "source": "GB.txt",
+          "lonLat": [
+            -0.0983,
+            51.51386
+          ],
+          "at": [
+            860.66,
+            453.35
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6618004/",
+          "feature": "CH",
+          "country": "GB"
+        },
+        {
+          "id": "g6619897",
+          "name": "Covent Garden Market",
+          "source": "GB.txt",
+          "lonLat": [
+            -0.12281,
+            51.51199
+          ],
+          "at": [
+            718.5,
+            470.77
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6619897/",
+          "feature": "MKT",
+          "country": "GB"
+        },
+        {
+          "id": "g6619474",
+          "name": "Regent’s Park",
+          "source": "GB.txt",
+          "lonLat": [
+            -0.15415,
+            51.53075
+          ],
+          "at": [
+            536.73,
+            295.9
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6619474/",
+          "feature": "PRK",
+          "country": "GB"
+        },
+        {
+          "id": "g6618994",
+          "name": "Big Ben",
+          "source": "GB.txt",
+          "lonLat": [
+            -0.12465,
+            51.5006
+          ],
+          "at": [
+            707.83,
+            576.91
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6618994/",
+          "feature": "MNMT",
+          "country": "GB"
+        },
+        {
+          "id": "g6618996",
+          "name": "Westminster Abbey",
+          "source": "GB.txt",
+          "lonLat": [
+            -0.12846,
+            51.49937
+          ],
+          "at": [
+            685.73,
+            588.37
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6618996/",
+          "feature": "CH",
+          "country": "GB"
+        },
+        {
+          "id": "g6619832",
+          "name": "Trafalgar Square",
+          "source": "GB.txt",
+          "lonLat": [
+            -0.12816,
+            51.50805
+          ],
+          "at": [
+            687.47,
+            507.49
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6619832/",
+          "feature": "SQR",
+          "country": "GB"
+        },
+        {
+          "id": "g2634688",
+          "name": "Waterloo Railway Station",
+          "source": "GB.txt",
+          "lonLat": [
+            -0.11309,
+            51.50257
+          ],
+          "at": [
+            774.88,
+            558.55
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2634688/",
+          "feature": "RSTN",
+          "country": "GB"
+        },
+        {
+          "id": "g2645474",
+          "name": "London Kings Cross",
+          "source": "GB.txt",
+          "lonLat": [
+            -0.1233,
+            51.5321
+          ],
+          "at": [
+            715.66,
+            283.32
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2645474/",
+          "feature": "RSTN",
+          "country": "GB"
+        },
+        {
+          "id": "g2653340",
+          "name": "London Charing Cross",
+          "source": "GB.txt",
+          "lonLat": [
+            -0.1231,
+            51.5075
+          ],
+          "at": [
+            716.82,
+            512.62
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2653340/",
+          "feature": "RSTN",
+          "country": "GB"
+        },
+        {
+          "id": "g6619889",
+          "name": "London Bridge",
+          "source": "GB.txt",
+          "lonLat": [
+            -0.08763,
+            51.50821
+          ],
+          "at": [
+            922.55,
+            506.0
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6619889/",
+          "feature": "BDG",
+          "country": "GB"
+        },
+        {
+          "id": "g2646325",
+          "name": "Hyde Park",
+          "source": "GB.txt",
+          "lonLat": [
+            -0.16571,
+            51.50735
+          ],
+          "at": [
+            469.68,
+            514.01
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2646325/",
+          "feature": "PRK",
+          "country": "GB"
+        },
+        {
+          "id": "g6697862",
+          "name": "British Museum",
+          "source": "GB.txt",
+          "lonLat": [
+            -0.12708,
+            51.51945
+          ],
+          "at": [
+            693.74,
+            401.24
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6697862/",
+          "feature": "MUS",
+          "country": "GB"
+        },
+        {
+          "id": "g6640323",
+          "name": "Strand",
+          "source": "GB.txt",
+          "lonLat": [
+            -0.11924,
+            51.51126
+          ],
+          "at": [
+            739.21,
+            477.58
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6640323/",
+          "feature": "RD",
+          "country": "GB"
+        }
+      ],
+      "boundsWSEN": [
+        -0.2466896551724138,
+        51.459464862878455,
+        -0.0053103448275862025,
+        51.56247690546301
+      ],
+      "barAtLatitude": 51.511,
+      "scale": {
+        "label": "1 KM",
+        "units": "km",
+        "width": 83.54483758
+      },
+      "barLonLat": [
+        [
+          -0.13320214117071788,
+          51.511
+        ],
+        [
+          -0.11879785882928211,
+          51.511
+        ]
+      ],
+      "maxResidual": 0.00610725,
+      "thumb": {
+        "tolerance": 2,
+        "vertices": 0,
+        "rings": [],
+        "bytes": 1694
+      }
+    },
+    {
+      "id": "paris",
+      "kind": "mercator",
+      "lon0": 2.35,
+      "lat0": 48.86,
+      "k": 4300,
+      "evidence": "inferred",
+      "works": [
+        "les-miserables"
+      ],
+      "note": "Keep 1830s street geometry, sewer depth and later boulevards in separate layers. GeoNames gives two Jardin du Luxembourg references.",
+      "controls": [
+        {
+          "id": "g6452692",
+          "name": "Jardin du Luxembourg",
+          "source": "FR.txt",
+          "lonLat": [
+            2.33716,
+            48.84693
+          ],
+          "at": [
+            644.79,
+            565.41
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6452692/",
+          "feature": "PRK",
+          "country": "FR"
+        },
+        {
+          "id": "g2996999",
+          "name": "Jardin du Luxembourg",
+          "source": "FR.txt",
+          "lonLat": [
+            2.33333,
+            48.84693
+          ],
+          "at": [
+            628.32,
+            565.41
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2996999/",
+          "feature": "GDN",
+          "country": "FR"
+        },
+        {
+          "id": "g6452891",
+          "name": "Père Lachaise Cemetery",
+          "source": "FR.txt",
+          "lonLat": [
+            2.39485,
+            48.86065
+          ],
+          "at": [
+            892.85,
+            475.75
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6452891/",
+          "feature": "CMTY",
+          "country": "FR"
+        },
+        {
+          "id": "g6269274",
+          "name": "Notre Dame de Paris",
+          "source": "FR.txt",
+          "lonLat": [
+            2.35007,
+            48.85296
+          ],
+          "at": [
+            700.3,
+            526.01
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6269274/",
+          "feature": "CH",
+          "country": "FR"
+        },
+        {
+          "id": "g6452721",
+          "name": "Place de la Concorde",
+          "source": "FR.txt",
+          "lonLat": [
+            2.32114,
+            48.86543
+          ],
+          "at": [
+            575.9,
+            444.51
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6452721/",
+          "feature": "SQR",
+          "country": "FR"
+        },
+        {
+          "id": "g8030041",
+          "name": "Place de la Bastille",
+          "source": "FR.txt",
+          "lonLat": [
+            2.36916,
+            48.85311
+          ],
+          "at": [
+            782.39,
+            525.03
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/8030041/",
+          "feature": "SQR",
+          "country": "FR"
+        },
+        {
+          "id": "g12495547",
+          "name": "Palais du Louvre",
+          "source": "FR.txt",
+          "lonLat": [
+            2.33771,
+            48.86045
+          ],
+          "at": [
+            647.15,
+            477.06
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/12495547/",
+          "feature": "PAL",
+          "country": "FR"
+        },
+        {
+          "id": "g6269532",
+          "name": "Panthéon",
+          "source": "FR.txt",
+          "lonLat": [
+            2.34613,
+            48.84624
+          ],
+          "at": [
+            683.36,
+            569.92
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6269532/",
+          "feature": "MNMT",
+          "country": "FR"
+        },
+        {
+          "id": "g6947013",
+          "name": "Hôtel de Ville de Paris",
+          "source": "FR.txt",
+          "lonLat": [
+            2.35244,
+            48.85644
+          ],
+          "at": [
+            710.49,
+            503.27
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6947013/",
+          "feature": "ADMF",
+          "country": "FR"
+        }
+      ],
+      "boundsWSEN": [
+        2.1872093023255816,
+        48.78650598529526,
+        2.5127906976744185,
+        48.933386259443466
+      ],
+      "barAtLatitude": 48.86,
+      "scale": {
+        "label": "2 KM",
+        "units": "km",
+        "width": 117.203489151
+      },
+      "barLonLat": [
+        [
+          2.3363716873080276,
+          48.86
+        ],
+        [
+          2.3636283126919726,
+          48.86
+        ]
+      ],
+      "maxResidual": 0.00525404,
+      "thumb": {
+        "tolerance": 2,
+        "vertices": 0,
+        "rings": [],
+        "bytes": 1514
+      }
+    },
+    {
+      "id": "france",
+      "kind": "mercator",
+      "lon0": 2.5,
+      "lat0": 46.65,
+      "k": 53,
+      "evidence": "inferred",
+      "works": [
+        "les-miserables"
+      ],
+      "note": "Choose Montreuil in Pas-de-Calais by ID. The eastern Paris suburb is a deliberate homonym test. Waterloo is a town anchor.",
+      "controls": [
+        {
+          "id": "g2988507",
+          "name": "Paris",
+          "source": "cities1000.txt",
+          "lonLat": [
+            2.3488,
+            48.85341
+          ],
+          "at": [
+            691.99,
+            306.27
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2988507/",
+          "feature": "PPLC",
+          "country": "FR"
+        },
+        {
+          "id": "g2992061",
+          "name": "Montreuil",
+          "source": "cities1000.txt",
+          "lonLat": [
+            1.76348,
+            50.46374
+          ],
+          "at": [
+            660.96,
+            174.41
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2992061/",
+          "feature": "PPLA3",
+          "country": "FR"
+        },
+        {
+          "id": "g2992090",
+          "name": "Montreuil",
+          "source": "cities1000.txt",
+          "lonLat": [
+            2.44322,
+            48.86415
+          ],
+          "at": [
+            696.99,
+            305.41
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2992090/",
+          "feature": "PPL",
+          "country": "FR"
+        },
+        {
+          "id": "g2992616",
+          "name": "Montfermeil",
+          "source": "cities1000.txt",
+          "lonLat": [
+            2.57913,
+            48.8982
+          ],
+          "at": [
+            704.19,
+            302.66
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2992616/",
+          "feature": "PPL",
+          "country": "FR"
+        },
+        {
+          "id": "g3036784",
+          "name": "Arras",
+          "source": "cities1000.txt",
+          "lonLat": [
+            2.78186,
+            50.29301
+          ],
+          "at": [
+            714.94,
+            188.6
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3036784/",
+          "feature": "PPLA2",
+          "country": "FR"
+        },
+        {
+          "id": "g2972328",
+          "name": "Toulon",
+          "source": "cities1000.txt",
+          "lonLat": [
+            5.92836,
+            43.12442
+          ],
+          "at": [
+            881.7,
+            743.86
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2972328/",
+          "feature": "PPLA2",
+          "country": "FR"
+        },
+        {
+          "id": "g3021382",
+          "name": "Digne-les-Bains",
+          "source": "cities1000.txt",
+          "lonLat": [
+            6.23199,
+            44.09252
+          ],
+          "at": [
+            897.8,
+            672.99
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3021382/",
+          "feature": "PPLA2",
+          "country": "FR"
+        },
+        {
+          "id": "g2995469",
+          "name": "Marseille",
+          "source": "cities1000.txt",
+          "lonLat": [
+            5.38107,
+            43.29695
+          ],
+          "at": [
+            852.7,
+            731.31
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2995469/",
+          "feature": "PPLA",
+          "country": "FR"
+        },
+        {
+          "id": "g2783985",
+          "name": "Waterloo",
+          "source": "cities1000.txt",
+          "lonLat": [
+            4.3991,
+            50.71469
+          ],
+          "at": [
+            800.65,
+            153.46
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2783985/",
+          "feature": "PPL",
+          "country": "BE"
+        },
+        {
+          "id": "g2800866",
+          "name": "Brussels",
+          "source": "cities1000.txt",
+          "lonLat": [
+            4.34878,
+            50.85045
+          ],
+          "at": [
+            797.99,
+            142.08
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2800866/",
+          "feature": "PPLC",
+          "country": "BE"
+        },
+        {
+          "id": "g3031582",
+          "name": "Bordeaux",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -0.58046,
+            44.84124
+          ],
+          "at": [
+            536.74,
+            617.39
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3031582/",
+          "feature": "PPLA",
+          "country": "FR"
+        },
+        {
+          "id": "g2996944",
+          "name": "Lyon",
+          "source": "cities1000.txt",
+          "lonLat": [
+            4.84789,
+            45.74906
+          ],
+          "at": [
+            824.44,
+            548.99
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2996944/",
+          "feature": "PPLA",
+          "country": "FR"
+        },
+        {
+          "id": "g2978640",
+          "name": "Saint-Malo",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -2.00877,
+            48.64738
+          ],
+          "at": [
+            461.04,
+            322.83
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2978640/",
+          "feature": "PPLA3",
+          "country": "FR"
+        }
+      ],
+      "boundsWSEN": [
+        -10.70754716981132,
+        40.075739135818004,
+        15.70754716981132,
+        52.512389618715815
+      ],
+      "barAtLatitude": 46.65,
+      "scale": {
+        "label": "150 KM",
+        "units": "km",
+        "width": 103.852020818
+      },
+      "barLonLat": [
+        [
+          1.5202639545489784,
+          46.65
+        ],
+        [
+          3.4797360454510216,
+          46.65
+        ]
+      ],
+      "maxResidual": 0.00660524,
+      "thumb": {
+        "tolerance": 6,
+        "vertices": 205,
+        "rings": [
+          "1400,0 1400,960 1400,695 1369,661 1387,660 1357,627 1355,599 1326,580 1302,618 1284,569 1298,558 1290,547 1267,547 1218,572 1215,587 1231,608 1217,626 1225,663 1286,711 1310,775 1338,807 1371,829 1400,830 1400,960 1377,960 1360,949 1354,921 1328,924 1334,915 1312,909 1295,879 1261,878 1184,804 1158,797 1159,786 1125,755 1107,684 1032,649 992,689 952,702 916,738 892,748 854,736 836,721 817,726 775,712 740,739 729,759 743,804 735,806 740,829 678,875 622,891 605,908 613,918 599,923 574,960 98,960 109,893 96,817 107,805 100,804 100,779 89,782 94,767 78,755 81,740 125,724 130,711 159,697 193,713 258,706 328,723 376,715 406,726 415,720 462,728 489,712 501,638 510,629 506,623 502,630 510,565 538,605 526,570 504,552 513,550 507,506 473,490 457,463 454,435 475,436 435,429 439,416 421,413 420,404 339,388 320,371 338,361 325,351 343,350 317,346 317,331 396,307 425,332 438,323 461,328 466,319 495,322 485,310 469,239 501,239 507,263 559,270 590,258 574,253 577,237 642,206 661,135 749,96 791,97 750,84 766,79 794,90 780,79 789,78 777,61 810,0",
+          "660,0 652,34 633,47 635,58 607,68 615,81 590,90 642,99 642,114 618,136 578,149 526,149 492,138 497,145 487,151 460,153 460,163 409,153 387,160 372,193 345,180 317,189 296,210 268,206 308,169 346,114 401,112 439,67 393,96 361,79 343,81 351,74 335,67 308,76 296,70 293,49 335,27 355,0",
+          "237,0 226,27 202,31 198,23 140,59 122,54 122,69 75,87 46,89 60,71 31,79 59,55 33,64 17,56 42,34 17,33 19,27 50,23 42,9 54,0",
+          "1078,904 1087,931 1082,960 1016,960 1003,902 1022,906 1057,877",
+          "1070,767 1074,816 1054,868 1034,854 1021,799 1035,781 1061,774 1064,752",
+          "511,156 501,164 485,158 498,149"
+        ],
+        "bytes": 4799
+      }
+    },
+    {
+      "id": "england",
+      "kind": "mercator",
+      "lon0": -1.5,
+      "lat0": 52.7,
+      "k": 82,
+      "evidence": "inferred",
+      "works": [
+        "middlemarch",
+        "jane-eyre",
+        "wuthering-heights"
+      ],
+      "note": "Use Coventry as a regional reference. Keep Middlemarch, Thornfield and both moorland houses schematic.",
+      "controls": [
+        {
+          "id": "g2643743",
+          "name": "London",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -0.12574,
+            51.50853
+          ],
+          "at": [
+            812.69,
+            639.08
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2643743/",
+          "feature": "PPLC",
+          "country": "GB"
+        },
+        {
+          "id": "g2647278",
+          "name": "Haworth",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -1.94827,
+            53.82905
+          ],
+          "at": [
+            663.24,
+            325.2
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2647278/",
+          "feature": "PPL",
+          "country": "GB"
+        },
+        {
+          "id": "g2652221",
+          "name": "Coventry",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -1.51217,
+            52.40656
+          ],
+          "at": [
+            699.0,
+            519.57
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2652221/",
+          "feature": "PPLA2",
+          "country": "GB"
+        },
+        {
+          "id": "g2644210",
+          "name": "Liverpool",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -2.97794,
+            53.41058
+          ],
+          "at": [
+            578.81,
+            383.05
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2644210/",
+          "feature": "PPLA2",
+          "country": "GB"
+        },
+        {
+          "id": "g2644688",
+          "name": "Leeds",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -1.54785,
+            53.79648
+          ],
+          "at": [
+            696.08,
+            329.72
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2644688/",
+          "feature": "PPLA2",
+          "country": "GB"
+        },
+        {
+          "id": "g2633352",
+          "name": "York",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -1.08271,
+            53.95763
+          ],
+          "at": [
+            734.22,
+            307.31
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2633352/",
+          "feature": "PPLA2",
+          "country": "GB"
+        },
+        {
+          "id": "g2653877",
+          "name": "Canterbury",
+          "source": "cities1000.txt",
+          "lonLat": [
+            1.07992,
+            51.27904
+          ],
+          "at": [
+            911.55,
+            669.23
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2653877/",
+          "feature": "PPL",
+          "country": "GB"
+        },
+        {
+          "id": "g2634135",
+          "name": "Whitby",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -0.61498,
+            54.48774
+          ],
+          "at": [
+            772.57,
+            232.95
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2634135/",
+          "feature": "PPL",
+          "country": "GB"
+        },
+        {
+          "id": "g2655603",
+          "name": "Birmingham",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -1.89983,
+            52.48142
+          ],
+          "at": [
+            667.21,
+            509.5
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2655603/",
+          "feature": "PPLA2",
+          "country": "GB"
+        },
+        {
+          "id": "g2638077",
+          "name": "Sheffield",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -1.4659,
+            53.38297
+          ],
+          "at": [
+            702.8,
+            386.85
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2638077/",
+          "feature": "PPLA2",
+          "country": "GB"
+        }
+      ],
+      "boundsWSEN": [
+        -10.036585365853659,
+        49.00713064757368,
+        7.036585365853659,
+        56.104886443589926
+      ],
+      "barAtLatitude": 52.7,
+      "scale": {
+        "label": "100 KM",
+        "units": "km",
+        "width": 121.298806699
+      },
+      "barLonLat": [
+        [
+          -2.2396268701132245,
+          52.7
+        ],
+        [
+          -0.7603731298867757,
+          52.7
+        ]
+      ],
+      "maxResidual": 0.0054354,
+      "thumb": {
+        "tolerance": 8,
+        "vertices": 219,
+        "rings": [
+          "566,0 547,11 512,1 573,22 610,11 647,30 687,78 722,202 768,231 816,285 806,298 832,356 801,338 769,340 799,344 845,393 852,417 827,452 846,465 869,444 910,445 959,473 966,511 953,558 924,578 920,600 885,610 896,631 858,645 939,658 938,682 902,715 840,737 759,736 707,719 714,729 699,739 656,741 656,757 577,743 544,753 521,804 479,784 435,797 403,830 362,828 359,818 422,766 480,681 566,679 623,608 553,655 504,628 476,631 488,619 463,608 421,624 391,590 483,530 497,501 487,451 439,466 473,420 514,397 550,392 569,404 572,381 598,397 572,369 588,277 563,284 528,222 539,193 574,167 532,168 498,191 474,182 453,195 428,182 420,204 399,162 408,162 440,88 422,59 424,34 447,24 424,0 394,32 392,0 379,16 367,104 353,112 372,44 362,43 363,7",
+          "1400,0 1400,960 694,960 671,875 720,875 730,912 810,924 857,905 834,897 838,872 938,823 954,802 953,740 968,714 1104,654 1170,655 1106,635 1130,628 1173,644 1151,628 1166,626 1147,599 1191,533 1214,447 1238,445 1277,403 1320,384 1382,379 1400,397",
+          "234,152 253,134 320,129 354,186 341,211 365,208 374,231 373,239 358,224 363,263 303,303 329,449 293,528 304,541 258,553 252,541 162,597 133,589 138,609 100,629 17,642 42,616 0,626 36,591 0,603 10,558 0,556 0,538 22,541 11,520 33,501 103,483 86,472 71,489 10,498 47,463 60,426 91,411 43,407 13,392 20,385 0,384 0,362 26,356 11,339 38,328 38,318 10,320 15,288 0,264 122,268 116,253 156,211 104,206 136,176 144,139 194,123 203,143 195,164 210,153 207,125 224,108 252,126",
+          "479,395 491,397 464,421 448,386 469,382",
+          "320,26 326,60 306,73 308,49 291,60 293,43",
+          "461,275 445,293 431,291 460,244",
+          "404,96 386,91 387,58 400,64",
+          "736,746 720,759 695,749 715,735",
+          "333,43 325,31 353,0",
+          "1147,609 1157,621 1126,612",
+          "1224,430 1209,434 1224,414"
+        ],
+        "bytes": 5648
+      }
+    },
+    {
+      "id": "yorkshire",
+      "kind": "mercator",
+      "lon0": -1.8,
+      "lat0": 53.85,
+      "k": 400,
+      "evidence": "inferred",
+      "works": [
+        "wuthering-heights",
+        "jane-eyre"
+      ],
+      "note": "Switch to a separate ordinal track for the walk between the houses. Modern towns constrain the regional inset alone.",
+      "controls": [
+        {
+          "id": "g2647278",
+          "name": "Haworth",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -1.94827,
+            53.82905
+          ],
+          "at": [
+            640.69,
+            494.2
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2647278/",
+          "feature": "PPL",
+          "country": "GB"
+        },
+        {
+          "id": "g2644688",
+          "name": "Leeds",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -1.54785,
+            53.79648
+          ],
+          "at": [
+            800.86,
+            516.27
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2644688/",
+          "feature": "PPLA2",
+          "country": "GB"
+        },
+        {
+          "id": "g2633352",
+          "name": "York",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -1.08271,
+            53.95763
+          ],
+          "at": [
+            986.92,
+            406.92
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2633352/",
+          "feature": "PPLA2",
+          "country": "GB"
+        },
+        {
+          "id": "g2638077",
+          "name": "Sheffield",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -1.4659,
+            53.38297
+          ],
+          "at": [
+            833.64,
+            794.93
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2638077/",
+          "feature": "PPLA2",
+          "country": "GB"
+        },
+        {
+          "id": "g2645889",
+          "name": "Keighley",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -1.90664,
+            53.86791
+          ],
+          "at": [
+            657.34,
+            467.85
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2645889/",
+          "feature": "PPLA3",
+          "country": "GB"
+        },
+        {
+          "id": "g2654993",
+          "name": "Bradford",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -1.75206,
+            53.79391
+          ],
+          "at": [
+            719.18,
+            518.01
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2654993/",
+          "feature": "PPLA2",
+          "country": "GB"
+        },
+        {
+          "id": "g2646458",
+          "name": "Huddersfield",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -1.78416,
+            53.64904
+          ],
+          "at": [
+            706.34,
+            615.94
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2646458/",
+          "feature": "PPLA2",
+          "country": "GB"
+        },
+        {
+          "id": "g2647632",
+          "name": "Halifax",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -1.85,
+            53.71667
+          ],
+          "at": [
+            680.0,
+            570.26
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2647632/",
+          "feature": "PPLA2",
+          "country": "GB"
+        },
+        {
+          "id": "g2637702",
+          "name": "Skipton",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -2.01676,
+            53.96144
+          ],
+          "at": [
+            613.3,
+            404.33
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2637702/",
+          "feature": "PPL",
+          "country": "GB"
+        }
+      ],
+      "boundsWSEN": [
+        -3.55,
+        53.13611727407553,
+        -0.050000000000000044,
+        54.55191170478846
+      ],
+      "barAtLatitude": 53.85,
+      "scale": {
+        "label": "20 KM",
+        "units": "km",
+        "width": 121.559688925
+      },
+      "barLonLat": [
+        [
+          -1.9519496111568246,
+          53.85
+        ],
+        [
+          -1.6480503888431755,
+          53.85
+        ]
+      ],
+      "maxResidual": 0.0058413,
+      "thumb": {
+        "tolerance": 2,
+        "vertices": 57,
+        "rings": [
+          "1102,0 1116,7 1151,33 1213,108 1272,187 1327,248 1386,298 1357,323 1338,363 1352,418 1377,470 1400,510 1400,621 1391,620 1350,591 1312,557 1235,571 1193,564 1156,565 1226,585 1303,587 1400,674 1400,960 0,960 0,845 49,823 90,819 181,877 154,787 194,765 253,847 274,855 320,844 302,830 282,829 255,817 232,791 194,708 196,658 222,607 250,559 226,550 207,532 202,484 209,442 260,405 275,348 281,286 273,257 223,262 198,274 176,292 154,291 91,222 56,169 0,72 0,0"
+        ],
+        "bytes": 2806
+      }
+    },
+    {
+      "id": "kent",
+      "kind": "mercator",
+      "lon0": 0.55,
+      "lat0": 51.35,
+      "k": 780,
+      "evidence": "inferred",
+      "works": [
+        "canterbury-tales"
+      ],
+      "note": "Distinguish the prospective arrival at Sittingbourne from Rochester nearby. Dover gives coastal context beyond Canterbury.",
+      "controls": [
+        {
+          "id": "g2643743",
+          "name": "London",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -0.12574,
+            51.50853
+          ],
+          "at": [
+            172.92,
+            281.67
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2643743/",
+          "feature": "PPLC",
+          "country": "GB"
+        },
+        {
+          "id": "g2639268",
+          "name": "Rochester",
+          "source": "cities1000.txt",
+          "lonLat": [
+            0.50546,
+            51.38764
+          ],
+          "at": [
+            665.26,
+            432.97
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2639268/",
+          "feature": "PPLA2",
+          "country": "GB"
+        },
+        {
+          "id": "g2653877",
+          "name": "Canterbury",
+          "source": "cities1000.txt",
+          "lonLat": [
+            1.07992,
+            51.27904
+          ],
+          "at": [
+            1113.34,
+            568.55
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2653877/",
+          "feature": "PPL",
+          "country": "GB"
+        },
+        {
+          "id": "g2651048",
+          "name": "Dover",
+          "source": "cities1000.txt",
+          "lonLat": [
+            1.31257,
+            51.12598
+          ],
+          "at": [
+            1294.8,
+            759.09
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2651048/",
+          "feature": "PPL",
+          "country": "GB"
+        },
+        {
+          "id": "g2635836",
+          "name": "Tilbury",
+          "source": "cities1000.txt",
+          "lonLat": [
+            0.35856,
+            51.46248
+          ],
+          "at": [
+            550.68,
+            339.35
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2635836/",
+          "feature": "PPL",
+          "country": "GB"
+        },
+        {
+          "id": "g2637802",
+          "name": "Sittingbourne",
+          "source": "cities1000.txt",
+          "lonLat": [
+            0.73282,
+            51.34128
+          ],
+          "at": [
+            842.6,
+            490.89
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2637802/",
+          "feature": "PPL",
+          "country": "GB"
+        },
+        {
+          "id": "g2647937",
+          "name": "Greenwich",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -0.01176,
+            51.47785
+          ],
+          "at": [
+            261.83,
+            320.11
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2647937/",
+          "feature": "PPLX",
+          "country": "GB"
+        },
+        {
+          "id": "g2651500",
+          "name": "Dartford",
+          "source": "cities1000.txt",
+          "lonLat": [
+            0.21423,
+            51.44657
+          ],
+          "at": [
+            438.1,
+            359.27
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2651500/",
+          "feature": "PPL",
+          "country": "GB"
+        },
+        {
+          "id": "g2648187",
+          "name": "Gravesend",
+          "source": "cities1000.txt",
+          "lonLat": [
+            0.37106,
+            51.44206
+          ],
+          "at": [
+            560.43,
+            364.91
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2648187/",
+          "feature": "PPLA3",
+          "country": "GB"
+        },
+        {
+          "id": "g2649622",
+          "name": "Faversham",
+          "source": "cities1000.txt",
+          "lonLat": [
+            0.88856,
+            51.3148
+          ],
+          "at": [
+            964.08,
+            523.94
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2649622/",
+          "feature": "PPL",
+          "country": "GB"
+        }
+      ],
+      "boundsWSEN": [
+        -0.3474358974358974,
+        50.96404098493585,
+        1.4474358974358976,
+        51.732735143754525
+      ],
+      "barAtLatitude": 51.35,
+      "scale": {
+        "label": "10 KM",
+        "units": "km",
+        "width": 111.959212993
+      },
+      "barLonLat": [
+        [
+          0.4782312737226023,
+          51.35
+        ],
+        [
+          0.6217687262773978,
+          51.35
+        ]
+      ],
+      "maxResidual": 0.00515329,
+      "thumb": {
+        "tolerance": 2,
+        "vertices": 27,
+        "rings": [
+          "864,0 858,4 971,55 994,108 966,203 894,245 815,263 734,268 667,291 602,335 683,312 739,332 774,412 806,434 965,468 1063,468 1252,449 1342,449 1375,463 1375,529 1361,689 1336,722 1086,857 1034,951 1032,960 0,960 0,0"
+        ],
+        "bytes": 2552
+      }
+    }
+  ],
+  "selfCheck": "import json,math,subprocess,hashlib\nfrom math import radians,degrees,sin,tan,cos,atan,sinh,asinh,pi,sqrt\nfrom pathlib import Path\ndef project(f,ll):\n    m=lambda p:degrees(asinh(tan(radians(p)))) if f['kind']=='mercator' else p/cos(radians(f['lat0']))\n    return [700+f['k']*(ll[0]-f['lon0']),480-f['k']*(m(ll[1])-m(f['lat0']))]\ndef fixture(f,raw):\n    # Clip exteriors to preview. This intentionally omits holes in the byte test.\n    def clip(ring,axis,boundary,sign):\n        out=[]\n        for a,b in zip(ring,ring[1:]+ring[:1]):\n            s=(a[axis]-boundary)*sign\n            t=(b[axis]-boundary)*sign\n            if s>=0:out.append(a)\n            if (s>=0)!=(t>=0):out.append([i+(j-i)*s/(s-t) for i,j in zip(a,b)])\n        return out\n    rings=[]\n    w,s,e,n=f['boundsWSEN']\n    for feature in json.loads(raw)['features']:\n        a,b,c,d=feature['bbox']\n        if a>e or b>n or c<w or d<s:continue\n        g=feature['geometry']\n        for poly in ([g['coordinates']] if g['type']=='Polygon' else g['coordinates']):\n            r=poly[0][:-1]\n            for axis,bound,sign in [(0,w,1),(0,e,-1),(1,s,1),(1,n,-1)]:\n                r=clip(r,axis,bound,sign)\n            if len(r)<3:continue\n            r=[project(f,p) for p in r]\n            area=abs(sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(r,r[1:]+r[:1])))/2\n            if 180<=area<1400*960-1:rings.append((area,r))\n    def simplify(r,tol):\n        ax,ay=r[0];bx,by=r[-1]\n        u,v=bx-ax,by-ay\n        def gap(p):\n            x,y=p[0]-ax,p[1]-ay\n            t=max(0,min(1,(x*u+y*v)/(u*u+v*v or 1)))\n            return math.hypot(x-u*t,y-v*t)\n        dist,i=max((gap(p),i) for i,p in enumerate(r))\n        if dist<=tol:return [r[0],r[-1]]\n        return simplify(r[:i+1],tol)[:-1]+simplify(r[i:],tol)\n    for tol in [2,3,4,6,8,10,12,15,18,24,32]:\n        paths=[]\n        for _,r in sorted(rings,reverse=True)[:18]:\n            pts=[(round(x),round(y)) for x,y in simplify(r+r[:1],tol)[:-1]]\n            if len(set(pts))>=3:paths.append(' '.join('%d,%d'%p for p in pts))\n        count=sum(len(p.split()) for p in paths)\n        if count<=228:return dict(tolerance=tol,vertices=count,rings=paths)\n    raise AssertionError('vertex budget')\ndef render(f):\n    coast=[[[int(v) for v in pt.split(',')] for pt in ring.split()] for ring in f['thumb']['rings']]\n    world={'id':f['id'],'geography':{'chart':'land','scale':f['scale']},'land':{'coast':coast},'places':{'settlements':{p['id']:p['at']+[0,0,1 if i<4 else 2] for i,p in enumerate(f['controls'])}}}\n    js=\"const s=require('./tools/build').renderThumbSVG(JSON.parse(require('fs').readFileSync(0,'utf8')));process.stdout.write(s)\"\n    return len(subprocess.check_output(['node','-e',js],input=json.dumps(world).encode()))\n\nfrom copy import deepcopy\nimport os,csv\nif not __debug__:raise RuntimeError('Use Python without -O')\nd=json.loads(Path('research/cartography-v2/proj-europe-london-paris.json').read_text())\ndef digest(x):return hashlib.sha256(json.dumps(x,sort_keys=True).encode()).hexdigest()\ndef check(x):\n    assert x['canvas']==[1400,960]\n    frames={f['id']:f for f in x['frames']}\n    assert len(frames)==len(x['frames'])\n    assert set(x['targets'])==set(x['starters'])=={t for f in frames.values() for t in f['works']}\n    assert all(Path(p).is_file() for p in x['starters'].values())\n    for f in frames.values():\n        assert f['kind'] in ('mercator','equirectangular')\n        assert f['evidence']=='inferred'\n        assert f['k']>0 and f['barAtLatitude']==f['lat0']\n        west,south,east,north=f['boundsWSEN']\n        assert -180<=west<east<=180 and -90<=south<north<=90\n        if f['kind']=='mercator':\n            assert math.dist(project(f,[west,north]),[0,0])<1e-6\n            assert math.dist(project(f,[east,south]),[1400,960])<1e-6\n        else:\n            assert project(f,[west,north])==[70,165] and project(f,[east,south])==[1330,795]\n        b=f['scale']\n        assert b['units']=='km' and 10<=b['width']<=400\n        phi=radians(f['barAtLatitude'])\n        a=6378137\n        polar=a*(1-1/298.257223563)\n        radius=a*a*cos(phi)/math.hypot(a*cos(phi),polar*sin(phi))\n        (l,p),(r,q)=f['barLonLat']\n        assert l<r and p==q==f['lat0']\n        assert abs(radius*radians(r-l)/1000-int(b['label'].removesuffix(' KM')))<1e-8\n        assert abs((r-l)*f['k']-b['width'])<1e-8\n        pts=f['controls']\n        assert len(pts)==len({c['id'] for c in pts})>=4\n        err=[]\n        for c in pts:\n            assert c['source'] in x['sources'] and c['evidence']=='secondary'\n            assert c['url'].rstrip('/').split('/')[-1]==c['id'][1:]\n            lon,lat=c['lonLat']\n            u,v=c['at']\n            assert west<=lon<=east and south<=lat<=north and 0<=u<=1400 and 0<=v<=960\n            err.append(math.dist(project(f,c['lonLat']),[u,v]))\n            # Invert through exp instead of the forward expression.\n            base=math.log(tan(pi/4+radians(f['lat0'])/2))\n            lat2=degrees(2*atan(math.exp(base+radians((480-v)/f['k'])))-pi/2) if f['kind']=='mercator' else f['lat0']+(480-v)*cos(radians(f['lat0']))/f['k']\n            assert abs(lat-lat2)*f['k']<0.006 and abs(lon-(f['lon0']+(u-700)/f['k']))*f['k']<0.006\n        assert max(err)<4 and max(err)<0.00708 and abs(max(err)-f['maxResidual'])<1e-8\n        z=f['thumb']\n        assert z['vertices']==sum(len(ring.split()) for ring in z['rings'])<=228\n        assert len(z['rings'])<=18 and z['bytes']<10000\n    v=x['variant']\n    assert v['evidence']=='disputed' and len(set(v['pair']))==2\n    assert set(v['pair'])<={c['id'] for c in frames[v['frame']]['controls']}\n    assert digest({k:v for k,v in x.items() if k!='selfCheck'})=='ad15d9b414f8949ba013731335b89f3548ca46386585d9b67e79e27e7b0e05e4'\ncheck(d)\nfor f in d['frames']:\n    assert render(f)==f['thumb']['bytes']\nsource=os.getenv('MYTHOGRAPH_CARTO_DIR')\nif source:\n    folder=Path(source)\n    for filename,meta in d['sources'].items():\n        raw=(folder/filename).read_bytes()\n        assert hashlib.sha256(raw).hexdigest()==meta['sha256']\n        pts={p['id']:p for f in d['frames'] for p in f['controls'] if p['source']==filename}\n        if filename.endswith('.csv'):\n            for row in csv.DictReader(raw.decode().splitlines()):\n                p=pts.pop('p'+row['id'],None)\n                if p:assert [float(row['reprLong']),float(row['reprLat'])]==p['lonLat'] and row['title'].strip()==p['name'] and row['creators']==p['creators']\n        else:\n            for row in raw.decode().splitlines():\n                fields=row.split('\\t')\n                p=pts.pop('g'+fields[0],None)\n                if p:assert [float(fields[5]),float(fields[4])]==p['lonLat'] and fields[1].strip()==p['name'] and fields[7:9]==[p['feature'],p['country']]\n        assert not pts\n    raw=(folder/'ne_50m_land.geojson').read_bytes()\n    assert hashlib.sha256(raw).hexdigest()==d['coastSource']['sha256']\n    for f in d['frames']:\n        assert fixture(f,raw)=={k:v for k,v in f['thumb'].items() if k!='bytes'}\nbad=[\n    lambda x,f,c:x['canvas'].reverse(),\n    lambda x,f,c:f.update(k=f['k']*1.01),\n    lambda x,f,c:c['lonLat'].reverse(),\n    lambda x,f,c:c['at'].__setitem__(0,c['at'][0]+4.1),\n    lambda x,f,c:f['scale'].update(width=110),\n    lambda x,f,c:f.update(barAtLatitude=15),\n    lambda x,f,c:f['barLonLat'][1].__setitem__(0,f['lon0']),\n    lambda x,f,c:c.update(evidence='primary'),\n    lambda x,f,c:f['controls'].append(c),\n    lambda x,f,c:x['variant']['pair'].pop(),\n    lambda x,f,c:f['thumb'].update(bytes=10000),\n    lambda x,f,c:f['thumb'].update(vertices=229),\n]\nrejected=0\nfor mutate in bad:\n    x=deepcopy(d)\n    f=x['frames'][0]\n    mutate(x,f,f['controls'][0])\n    try:check(x)\n    except AssertionError:rejected+=1\n    else:raise AssertionError('Mutation survived')\nassert rejected==len(bad)\nprint('PASS',rejected)\n"
+}

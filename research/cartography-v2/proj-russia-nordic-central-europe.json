@@ -1,0 +1,1381 @@
+{
+  "id": "proj-russia-nordic-central-europe",
+  "title": "Russia, Iceland, the Rhine and northern Italy",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "summary": "Distinguish the two Borodino settlements, keep Petersburg on a separate scale and move from Italy to a dedicated Lombardy frame for the Adda.",
+  "targets": [
+    "war-and-peace",
+    "anna-karenina",
+    "crime-and-punishment",
+    "burnt-njal",
+    "nibelungenlied",
+    "decameron",
+    "betrothed"
+  ],
+  "confidence": "Recomputed WGS84 parallel bars and projected control marks. Gazetteers support orientation. Period features and literary locations need separate evidence.",
+  "starters": {
+    "war-and-peace": "research/expansion-v2/war-and-peace.json",
+    "anna-karenina": "research/expansion-v4/anna-karenina.json",
+    "crime-and-punishment": "research/expansion-v3/crime-and-punishment.json",
+    "burnt-njal": "research/expansion-v4/burnt-njal.json",
+    "nibelungenlied": "research/expansion-v4/nibelungenlied.json",
+    "decameron": "research/expansion-v3/decameron.json",
+    "betrothed": "research/expansion-v4/betrothed.json"
+  },
+  "canvas": [
+    1400,
+    960
+  ],
+  "evidence": {
+    "primary": "Engine and renderer behavior at baseline. Follow starters for edition witnesses.",
+    "secondary": "Gazetteer entries and Natural Earth land polygons.",
+    "inferred": "Frame choices, scale calculations, control joins and thumbnail targets.",
+    "disputed": "Competing placements remain distinct. No coordinate resolves a text variant."
+  },
+  "sources": {
+    "IS.txt": {
+      "evidence": "secondary",
+      "url": "https://download.geonames.org/export/dump/IS.zip",
+      "sha256": "44276cce6a1e9a1aa3dc692afcd957fa152de5dae83db3aa1c557131bd45e397"
+    },
+    "RU.txt": {
+      "evidence": "secondary",
+      "url": "https://download.geonames.org/export/dump/RU.zip",
+      "sha256": "29ec49ae06e05696bd81cb6b7d92f74765a055e116ce06b8bb122978bbc389aa"
+    },
+    "cities1000.txt": {
+      "evidence": "secondary",
+      "url": "https://download.geonames.org/export/dump/cities1000.zip",
+      "sha256": "e2c1c027a38a429251efe9a183345fe560856700daa72389071d9a95345987e8"
+    }
+  },
+  "coastSource": {
+    "evidence": "secondary",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_land.geojson",
+    "sha256": "e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b"
+  },
+  "variant": {
+    "frame": "russia",
+    "pair": [
+      "g572278",
+      "g572279"
+    ],
+    "note": "Two nearby Borodino records have different coordinates. Preserve both in search. Neither is a point witness to an engagement.",
+    "evidence": "disputed"
+  },
+  "frames": [
+    {
+      "id": "russia",
+      "kind": "mercator",
+      "lon0": 34,
+      "lat0": 57,
+      "k": 62,
+      "evidence": "inferred",
+      "works": [
+        "war-and-peace",
+        "anna-karenina"
+      ],
+      "note": "Use the northern Borodino village near Mozhaysk as a locator. A point cannot represent the battlefield. Keep the local calendar alongside each movement.",
+      "controls": [
+        {
+          "id": "g491687",
+          "name": "Smolensk",
+          "source": "cities1000.txt",
+          "lonLat": [
+            32.05088,
+            54.77826
+          ],
+          "at": [
+            579.15,
+            725.71
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/491687/",
+          "feature": "PPLA",
+          "country": "RU"
+        },
+        {
+          "id": "g498817",
+          "name": "Saint Petersburg",
+          "source": "cities1000.txt",
+          "lonLat": [
+            30.31413,
+            59.93863
+          ],
+          "at": [
+            471.48,
+            131.36
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/498817/",
+          "feature": "PPLA",
+          "country": "RU"
+        },
+        {
+          "id": "g524901",
+          "name": "Moscow",
+          "source": "cities1000.txt",
+          "lonLat": [
+            37.61781,
+            55.75204
+          ],
+          "at": [
+            924.3,
+            619.74
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/524901/",
+          "feature": "PPLC",
+          "country": "RU"
+        },
+        {
+          "id": "g572278",
+          "name": "Borodino",
+          "source": "RU.txt",
+          "lonLat": [
+            35.81965,
+            55.52626
+          ],
+          "at": [
+            812.82,
+            644.55
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/572278/",
+          "feature": "PPL",
+          "country": "RU"
+        },
+        {
+          "id": "g572279",
+          "name": "Borodino",
+          "source": "RU.txt",
+          "lonLat": [
+            35.86052,
+            55.4963
+          ],
+          "at": [
+            815.35,
+            647.83
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/572279/",
+          "feature": "PPL",
+          "country": "RU"
+        },
+        {
+          "id": "g524712",
+          "name": "Mozhaysk",
+          "source": "RU.txt",
+          "lonLat": [
+            36.02722,
+            55.50194
+          ],
+          "at": [
+            825.69,
+            647.21
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/524712/",
+          "feature": "PPLA2",
+          "country": "RU"
+        },
+        {
+          "id": "g562820",
+          "name": "Fili",
+          "source": "cities1000.txt",
+          "lonLat": [
+            37.48837,
+            55.74543
+          ],
+          "at": [
+            916.28,
+            620.47
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/562820/",
+          "feature": "PPLX",
+          "country": "RU"
+        },
+        {
+          "id": "g468902",
+          "name": "Yaroslavl",
+          "source": "cities1000.txt",
+          "lonLat": [
+            39.87368,
+            57.62987
+          ],
+          "at": [
+            1064.17,
+            407.68
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/468902/",
+          "feature": "PPLA",
+          "country": "RU"
+        },
+        {
+          "id": "g523812",
+          "name": "Mytishchi",
+          "source": "cities1000.txt",
+          "lonLat": [
+            37.72964,
+            55.91099
+          ],
+          "at": [
+            931.24,
+            602.2
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/523812/",
+          "feature": "PPLA2",
+          "country": "RU"
+        }
+      ],
+      "boundsWSEN": [
+        22.70967741935484,
+        52.539621985388656,
+        45.29032258064516,
+        60.98311415096678
+      ],
+      "barAtLatitude": 57,
+      "scale": {
+        "label": "100 KM",
+        "units": "km",
+        "width": 102.020356391
+      },
+      "barLonLat": [
+        [
+          33.17725519039139,
+          57
+        ],
+        [
+          34.82274480960861,
+          57
+        ]
+      ],
+      "maxResidual": 0.00595451,
+      "thumb": {
+        "tolerance": 2,
+        "vertices": 131,
+        "rings": [
+          "1400,0 1400,960 0,960 0,415 26,443 36,470 58,483 76,479 104,451 103,406 99,390 109,352 110,334 114,329 113,323 104,319 101,320 95,331 87,333 66,322 61,305 53,297 50,287 51,280 60,271 49,271 45,255 50,246 47,242 50,233 49,222 67,213 85,211 83,201 91,200 104,189 116,191 134,183 170,183 174,178 174,168 191,169 243,179 264,191 321,196 328,189 332,179 329,158 332,151 336,150 341,158 349,162 354,157 356,147 360,142 374,148 387,145 399,124 432,129 460,139 463,129 451,120 435,99 413,102 394,100 378,82 368,77 358,56 367,62 368,47 360,39 339,52 313,57 295,66 279,56 271,58 263,65 237,72 236,65 242,45 239,46 232,65 227,71 217,73 206,64 201,65 206,81 201,81 189,90 186,90 183,82 170,91 159,93 152,100 117,110 108,121 101,119 63,128 47,125 29,143 19,147 16,145 30,127 30,121 18,112 13,98 10,97 7,111 0,119 0,0",
+          "0,294 7,291 16,293 38,312 26,313 1,338",
+          "13,267 8,273 4,267 0,275 0,241 1,244 12,247 17,256 19,266",
+          "39,300 34,301 22,292 25,287 28,284 39,288"
+        ],
+        "bytes": 3014
+      }
+    },
+    {
+      "id": "petersburg",
+      "kind": "mercator",
+      "lon0": 30.311,
+      "lat0": 59.936,
+      "k": 6000,
+      "evidence": "inferred",
+      "works": [
+        "crime-and-punishment",
+        "anna-karenina"
+      ],
+      "note": "The canal point anchors a feature. Keep the abbreviated bridge and street names unresolved. Station controls carry modern names.",
+      "controls": [
+        {
+          "id": "g473330",
+          "name": "Vitebskiy Vokzal",
+          "source": "RU.txt",
+          "lonLat": [
+            30.32944,
+            59.91917
+          ],
+          "at": [
+            810.64,
+            681.52
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/473330/",
+          "feature": "RSTN",
+          "country": "RU"
+        },
+        {
+          "id": "g524908",
+          "name": "Moskovskiy Vokzal",
+          "source": "RU.txt",
+          "lonLat": [
+            30.36222,
+            59.92917
+          ],
+          "at": [
+            1007.32,
+            561.79
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/524908/",
+          "feature": "RSTN",
+          "country": "RU"
+        },
+        {
+          "id": "g558774",
+          "name": "Kanal Griboyedova",
+          "source": "RU.txt",
+          "lonLat": [
+            30.29917,
+            59.92111
+          ],
+          "at": [
+            629.02,
+            658.3
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/558774/",
+          "feature": "CNL",
+          "country": "RU"
+        },
+        {
+          "id": "g12047391",
+          "name": "Winter Palace",
+          "source": "RU.txt",
+          "lonLat": [
+            30.31377,
+            59.94048
+          ],
+          "at": [
+            716.62,
+            426.34
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/12047391/",
+          "feature": "HSTS",
+          "country": "RU"
+        },
+        {
+          "id": "g12199816",
+          "name": "Kazan Cathedral",
+          "source": "RU.txt",
+          "lonLat": [
+            30.32446,
+            59.9343
+          ],
+          "at": [
+            780.76,
+            500.36
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/12199816/",
+          "feature": "CH",
+          "country": "RU"
+        },
+        {
+          "id": "g7668989",
+          "name": "Palace Square",
+          "source": "RU.txt",
+          "lonLat": [
+            30.31538,
+            59.93928
+          ],
+          "at": [
+            726.28,
+            440.71
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/7668989/",
+          "feature": "SQR",
+          "country": "RU"
+        },
+        {
+          "id": "g476551",
+          "name": "Ostrov Vasil’yevskiy",
+          "source": "RU.txt",
+          "lonLat": [
+            30.25639,
+            59.93861
+          ],
+          "at": [
+            372.34,
+            448.74
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/476551/",
+          "feature": "ISL",
+          "country": "RU"
+        },
+        {
+          "id": "g522422",
+          "name": "Neva",
+          "source": "RU.txt",
+          "lonLat": [
+            30.31,
+            59.94444
+          ],
+          "at": [
+            694.0,
+            378.9
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/522422/",
+          "feature": "STM",
+          "country": "RU"
+        },
+        {
+          "id": "g510170",
+          "name": "Petropavlovskaya Krepost’",
+          "source": "RU.txt",
+          "lonLat": [
+            30.31667,
+            59.95
+          ],
+          "at": [
+            734.02,
+            312.29
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/510170/",
+          "feature": "ISL",
+          "country": "RU"
+        }
+      ],
+      "boundsWSEN": [
+        30.194333333333333,
+        59.89589841458963,
+        30.427666666666667,
+        59.976053155166404
+      ],
+      "barAtLatitude": 59.936,
+      "scale": {
+        "label": "1 KM",
+        "units": "km",
+        "width": 107.319662408
+      },
+      "barLonLat": [
+        [
+          30.302056694799333,
+          59.936
+        ],
+        [
+          30.319943305200667,
+          59.936
+        ]
+      ],
+      "maxResidual": 0.00493618,
+      "thumb": {
+        "tolerance": 2,
+        "vertices": 0,
+        "rings": [],
+        "bytes": 1516
+      }
+    },
+    {
+      "id": "iceland",
+      "kind": "mercator",
+      "lon0": -19,
+      "lat0": 64.9,
+      "k": 102,
+      "evidence": "inferred",
+      "works": [
+        "burnt-njal"
+      ],
+      "note": "Use Þingvellir for the assembly site. Preserve the two Hill of Laws alternatives in the starter. Farm footprints need independent archaeology.",
+      "controls": [
+        {
+          "id": "g3413829",
+          "name": "Reykjavík",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -21.89541,
+            64.13548
+          ],
+          "at": [
+            404.67,
+            661.27
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3413829/",
+          "feature": "PPLC",
+          "country": "IS"
+        },
+        {
+          "id": "g2633274",
+          "name": "Akureyri",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -18.0878,
+            65.68353
+          ],
+          "at": [
+            793.04,
+            288.79
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2633274/",
+          "feature": "PPLA",
+          "country": "IS"
+        },
+        {
+          "id": "g3413604",
+          "name": "Selfoss",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -20.99712,
+            63.93311
+          ],
+          "at": [
+            496.29,
+            708.41
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3413604/",
+          "feature": "PPLA",
+          "country": "IS"
+        },
+        {
+          "id": "g3418076",
+          "name": "Borgarnes",
+          "source": "cities1000.txt",
+          "lonLat": [
+            -21.92064,
+            64.53834
+          ],
+          "at": [
+            402.09,
+            566.38
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3418076/",
+          "feature": "PPLA",
+          "country": "IS"
+        },
+        {
+          "id": "g3418007",
+          "name": "Breiðafjörður",
+          "source": "IS.txt",
+          "lonLat": [
+            -23.21946,
+            65.25267
+          ],
+          "at": [
+            269.62,
+            394.64
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3418007/",
+          "feature": "BAY",
+          "country": "IS"
+        },
+        {
+          "id": "g3412645",
+          "name": "Þingvellir",
+          "source": "IS.txt",
+          "lonLat": [
+            -21.125,
+            64.25806
+          ],
+          "at": [
+            483.25,
+            632.54
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3412645/",
+          "feature": "HSTS",
+          "country": "IS"
+        },
+        {
+          "id": "g3418254",
+          "name": "Bergþórshvoll",
+          "source": "IS.txt",
+          "lonLat": [
+            -20.32598,
+            63.63811
+          ],
+          "at": [
+            564.75,
+            776.53
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3418254/",
+          "feature": "FRM",
+          "country": "IS"
+        },
+        {
+          "id": "g2630402",
+          "name": "Hlíðarendi",
+          "source": "IS.txt",
+          "lonLat": [
+            -19.95134,
+            63.73041
+          ],
+          "at": [
+            602.96,
+            755.29
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2630402/",
+          "feature": "HSTS",
+          "country": "IS"
+        },
+        {
+          "id": "g2629649",
+          "name": "Ingólfshöfði",
+          "source": "IS.txt",
+          "lonLat": [
+            -16.6405,
+            63.79955
+          ],
+          "at": [
+            940.67,
+            739.34
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2629649/",
+          "feature": "HDLD",
+          "country": "IS"
+        },
+        {
+          "id": "g2632009",
+          "name": "Eyjafjallajökull",
+          "source": "IS.txt",
+          "lonLat": [
+            -19.61895,
+            63.6298
+          ],
+          "at": [
+            636.87,
+            778.44
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2632009/",
+          "feature": "CAPG",
+          "country": "IS"
+        }
+      ],
+      "boundsWSEN": [
+        -25.862745098039216,
+        62.82809842735787,
+        -12.137254901960784,
+        66.82343412349432
+      ],
+      "barAtLatitude": 64.9,
+      "scale": {
+        "label": "50 KM",
+        "units": "km",
+        "width": 107.704418848
+      },
+      "barLonLat": [
+        [
+          -19.52796283748826,
+          64.9
+        ],
+        [
+          -18.47203716251174,
+          64.9
+        ]
+      ],
+      "maxResidual": 0.00584486,
+      "thumb": {
+        "tolerance": 4,
+        "vertices": 194,
+        "rings": [
+          "1053,152 1083,145 1123,114 1149,114 1117,138 1096,178 1107,195 1119,200 1130,195 1139,205 1140,236 1126,269 1170,263 1178,289 1162,316 1193,299 1217,305 1232,326 1244,322 1249,329 1244,359 1230,370 1247,389 1235,409 1253,421 1254,439 1246,452 1225,458 1225,489 1205,518 1196,524 1171,517 1172,533 1163,543 1166,566 1146,595 1106,624 1082,623 1023,652 941,724 821,759 811,777 814,788 807,800 794,809 776,801 779,814 735,829 674,821 621,800 578,795 548,765 550,751 561,747 556,738 532,754 524,741 508,738 482,719 485,707 471,708 450,726 327,733 318,688 322,673 342,695 375,684 388,676 408,651 428,611 449,604 430,600 399,619 389,619 404,601 394,596 399,572 436,545 427,540 383,568 361,546 369,521 346,505 257,498 208,519 197,509 187,489 198,476 221,477 256,467 272,455 281,464 314,445 333,450 405,444 414,430 416,410 390,426 353,417 342,408 362,385 403,359 410,347 393,336 362,339 354,325 328,317 311,322 302,314 200,357 167,337 144,334 141,328 155,309 165,306 205,325 189,305 181,266 199,268 229,290 263,272 220,265 207,248 216,239 238,240 213,206 217,192 248,204 231,183 246,164 261,168 286,188 290,214 311,214 320,200 327,203 331,243 338,234 349,233 349,192 312,172 297,156 306,147 345,143 328,134 324,125 280,124 298,101 351,101 432,187 454,203 443,218 465,236 458,274 449,285 429,279 448,301 450,313 459,315 452,340 473,354 483,391 502,318 516,300 529,294 542,315 552,317 562,280 562,202 577,185 595,198 634,260 650,268 656,256 653,214 661,191 716,164 774,239 788,276 792,252 770,187 772,170 811,174 848,219 888,159 921,178 957,161 962,140 951,97 956,88 981,77 1007,80 1035,119 1036,138"
+        ],
+        "bytes": 4250
+      }
+    },
+    {
+      "id": "rhine-danube",
+      "kind": "mercator",
+      "lon0": 12.85,
+      "lat0": 49.5,
+      "k": 83,
+      "evidence": "inferred",
+      "works": [
+        "nibelungenlied"
+      ],
+      "note": "Show eastward travel from Worms. Keep the legendary court separate from the two Hungarian orientation points.",
+      "controls": [
+        {
+          "id": "g2805385",
+          "name": "Xanten",
+          "source": "cities1000.txt",
+          "lonLat": [
+            6.45297,
+            51.65877
+          ],
+          "at": [
+            169.05,
+            197.77
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2805385/",
+          "feature": "PPL",
+          "country": "DE"
+        },
+        {
+          "id": "g2806142",
+          "name": "Worms",
+          "source": "cities1000.txt",
+          "lonLat": [
+            8.35916,
+            49.63278
+          ],
+          "at": [
+            327.26,
+            463.01
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2806142/",
+          "feature": "PPLA3",
+          "country": "DE"
+        },
+        {
+          "id": "g2874225",
+          "name": "Mainz",
+          "source": "cities1000.txt",
+          "lonLat": [
+            8.28008,
+            49.98185
+          ],
+          "at": [
+            320.7,
+            418.11
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2874225/",
+          "feature": "PPLA",
+          "country": "DE"
+        },
+        {
+          "id": "g2855328",
+          "name": "Passau",
+          "source": "cities1000.txt",
+          "lonLat": [
+            13.43122,
+            48.5665
+          ],
+          "at": [
+            748.24,
+            598.18
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2855328/",
+          "feature": "PPLA3",
+          "country": "DE"
+        },
+        {
+          "id": "g2772400",
+          "name": "Linz",
+          "source": "cities1000.txt",
+          "lonLat": [
+            14.28611,
+            48.30639
+          ],
+          "at": [
+            819.2,
+            630.72
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2772400/",
+          "feature": "PPLA",
+          "country": "AT"
+        },
+        {
+          "id": "g2761369",
+          "name": "Vienna",
+          "source": "cities1000.txt",
+          "lonLat": [
+            16.37208,
+            48.20849
+          ],
+          "at": [
+            992.33,
+            642.93
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2761369/",
+          "feature": "PPLC",
+          "country": "AT"
+        },
+        {
+          "id": "g3053163",
+          "name": "Esztergom",
+          "source": "cities1000.txt",
+          "lonLat": [
+            18.74148,
+            47.7928
+          ],
+          "at": [
+            1188.99,
+            694.49
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3053163/",
+          "feature": "PPLA2",
+          "country": "HU"
+        },
+        {
+          "id": "g3054643",
+          "name": "Budapest",
+          "source": "cities1000.txt",
+          "lonLat": [
+            19.04045,
+            47.49835
+          ],
+          "at": [
+            1213.81,
+            730.77
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3054643/",
+          "feature": "PPLC",
+          "country": "HU"
+        }
+      ],
+      "boundsWSEN": [
+        4.416265060240963,
+        45.59922287672323,
+        21.283734939759036,
+        53.11288586882611
+      ],
+      "barAtLatitude": 49.5,
+      "scale": {
+        "label": "100 KM",
+        "units": "km",
+        "width": 114.58302922
+      },
+      "barLonLat": [
+        [
+          12.159740787831424,
+          49.5
+        ],
+        [
+          13.540259212168575,
+          49.5
+        ]
+      ],
+      "maxResidual": 0.00522245,
+      "thumb": {
+        "tolerance": 2,
+        "vertices": 18,
+        "rings": [
+          "1400,0 1400,960 774,960 777,957 765,940 759,940 751,947 730,940 715,955 702,960 0,960 0,120 12,92 22,42 29,24 39,28 54,21 79,0"
+        ],
+        "bytes": 2272
+      }
+    },
+    {
+      "id": "italy",
+      "kind": "mercator",
+      "lon0": 12.5,
+      "lat0": 41.8,
+      "k": 54,
+      "evidence": "inferred",
+      "works": [
+        "decameron",
+        "betrothed"
+      ],
+      "note": "Return to Florence between narrated journeys. Story locations and the retreat of the company need separate keys.",
+      "controls": [
+        {
+          "id": "g3176959",
+          "name": "Florence",
+          "source": "cities1000.txt",
+          "lonLat": [
+            11.24626,
+            43.77925
+          ],
+          "at": [
+            632.3,
+            334.34
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3176959/",
+          "feature": "PPLA",
+          "country": "IT"
+        },
+        {
+          "id": "g3173435",
+          "name": "Milan",
+          "source": "cities1000.txt",
+          "lonLat": [
+            9.18951,
+            45.46427
+          ],
+          "at": [
+            521.23,
+            206.49
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3173435/",
+          "feature": "PPLA",
+          "country": "IT"
+        },
+        {
+          "id": "g3174945",
+          "name": "Lecco",
+          "source": "cities1000.txt",
+          "lonLat": [
+            9.39704,
+            45.85589
+          ],
+          "at": [
+            532.44,
+            176.23
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3174945/",
+          "feature": "PPLA2",
+          "country": "IT"
+        },
+        {
+          "id": "g3164603",
+          "name": "Venice",
+          "source": "cities1000.txt",
+          "lonLat": [
+            12.33265,
+            45.43713
+          ],
+          "at": [
+            690.96,
+            208.57
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3164603/",
+          "feature": "PPLA",
+          "country": "IT"
+        },
+        {
+          "id": "g3170647",
+          "name": "Pisa",
+          "source": "cities1000.txt",
+          "lonLat": [
+            10.4036,
+            43.70853
+          ],
+          "at": [
+            586.79,
+            339.62
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3170647/",
+          "feature": "PPLA2",
+          "country": "IT"
+        },
+        {
+          "id": "g3169070",
+          "name": "Rome",
+          "source": "cities1000.txt",
+          "lonLat": [
+            12.51133,
+            41.89193
+          ],
+          "at": [
+            700.61,
+            473.34
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3169070/",
+          "feature": "PPLC",
+          "country": "IT"
+        },
+        {
+          "id": "g3172394",
+          "name": "Naples",
+          "source": "cities1000.txt",
+          "lonLat": [
+            14.26811,
+            40.85216
+          ],
+          "at": [
+            795.48,
+            548.16
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3172394/",
+          "feature": "PPLA",
+          "country": "IT"
+        },
+        {
+          "id": "g2523920",
+          "name": "Palermo",
+          "source": "cities1000.txt",
+          "lonLat": [
+            13.3636,
+            38.1166
+          ],
+          "at": [
+            746.63,
+            739.6
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2523920/",
+          "feature": "PPLA",
+          "country": "IT"
+        },
+        {
+          "id": "g2524170",
+          "name": "Messina",
+          "source": "cities1000.txt",
+          "lonLat": [
+            15.55256,
+            38.19394
+          ],
+          "at": [
+            864.84,
+            734.29
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/2524170/",
+          "feature": "PPLA2",
+          "country": "IT"
+        },
+        {
+          "id": "g3168673",
+          "name": "Salerno",
+          "source": "cities1000.txt",
+          "lonLat": [
+            14.79328,
+            40.67545
+          ],
+          "at": [
+            823.84,
+            560.76
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3168673/",
+          "feature": "PPLA2",
+          "country": "IT"
+        }
+      ],
+      "boundsWSEN": [
+        -0.4629629629629637,
+        34.83558914261242,
+        25.462962962962962,
+        48.08239818440114
+      ],
+      "barAtLatitude": 41.8,
+      "scale": {
+        "label": "200 KM",
+        "units": "km",
+        "width": 129.948748806
+      },
+      "barLonLat": [
+        [
+          11.296770844387174,
+          41.8
+        ],
+        [
+          13.703229155612826,
+          41.8
+        ]
+      ],
+      "maxResidual": 0.00655465,
+      "thumb": {
+        "tolerance": 8,
+        "vertices": 197,
+        "rings": [
+          "1400,0 1400,960 0,960 0,893 22,894 93,848 229,823 282,823 311,839 375,810 399,821 426,812 452,825 548,793 556,807 576,802 587,834 622,811 626,824 591,871 625,933 610,960 1400,960 1400,545 1347,541 1308,556 1314,579 1340,598 1306,585 1318,611 1290,590 1303,612 1288,609 1261,580 1263,567 1247,574 1245,606 1285,666 1275,672 1263,657 1271,676 1244,688 1319,729 1324,763 1319,770 1296,745 1270,754 1293,784 1276,793 1252,779 1276,853 1252,830 1239,853 1217,814 1207,833 1199,825 1196,789 1166,755 1204,725 1263,750 1275,736 1236,717 1165,721 1147,687 1165,677 1147,678 1121,656 1097,606 1068,580 1082,481 1032,433 945,391 982,403 938,363 888,354 845,305 860,297 834,272 827,236 811,219 798,216 773,254 755,205 769,194 738,183 688,208 701,245 686,263 694,301 757,350 782,415 810,448 844,470 898,473 884,501 995,562 1022,593 1016,621 990,589 939,576 917,626 949,652 952,679 922,692 918,719 892,752 870,745 900,683 872,609 832,592 822,561 799,566 806,557 783,551 767,521 732,520 653,445 627,437 593,395 575,322 498,286 457,327 417,341 355,387 244,348 201,378 189,404 200,470 137,517 81,533 64,550 73,557 7,642 14,674 36,695 0,722 0,0",
+          "866,732 840,785 851,812 841,837 808,829 697,760 713,735 770,749",
+          "545,546 554,573 541,667 514,662 509,681 492,684 480,664 487,620 469,544 488,548 523,519",
+          "537,407 541,456 521,510 501,495 488,439 501,421 528,413 531,391",
+          "1313,914 1400,929 1400,950 1364,953 1346,939 1299,932 1298,914",
+          "195,623 212,630 191,658 153,639 196,611",
+          "1289,681 1328,703 1350,749 1323,721 1260,688",
+          "1138,721 1146,743 1124,735",
+          "257,620 233,604 253,606",
+          "1109,648 1086,625 1101,625",
+          "103,684 91,685 109,670",
+          "1399,610 1394,622 1378,619 1378,609"
+        ],
+        "bytes": 5450
+      }
+    },
+    {
+      "id": "lombardy",
+      "kind": "mercator",
+      "lon0": 9.45,
+      "lat0": 45.64,
+      "k": 1100,
+      "evidence": "inferred",
+      "works": [
+        "betrothed"
+      ],
+      "note": "Lecco locates the shore broadly. Cassano and Canonica are separate possibilities in the Adda sequence.",
+      "controls": [
+        {
+          "id": "g3174945",
+          "name": "Lecco",
+          "source": "cities1000.txt",
+          "lonLat": [
+            9.39704,
+            45.85589
+          ],
+          "at": [
+            641.74,
+            139.68
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3174945/",
+          "feature": "PPLA2",
+          "country": "IT"
+        },
+        {
+          "id": "g3173435",
+          "name": "Milan",
+          "source": "cities1000.txt",
+          "lonLat": [
+            9.18951,
+            45.46427
+          ],
+          "at": [
+            413.46,
+            756.04
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3173435/",
+          "feature": "PPLA",
+          "country": "IT"
+        },
+        {
+          "id": "g3182164",
+          "name": "Bergamo",
+          "source": "cities1000.txt",
+          "lonLat": [
+            9.66721,
+            45.69601
+          ],
+          "at": [
+            938.93,
+            391.84
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3182164/",
+          "feature": "PPLA2",
+          "country": "IT"
+        },
+        {
+          "id": "g3172629",
+          "name": "Monza",
+          "source": "cities1000.txt",
+          "lonLat": [
+            9.27246,
+            45.58005
+          ],
+          "at": [
+            504.71,
+            574.27
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3172629/",
+          "feature": "PPLA2",
+          "country": "IT"
+        },
+        {
+          "id": "g3175990",
+          "name": "Gorgonzola",
+          "source": "cities1000.txt",
+          "lonLat": [
+            9.40531,
+            45.53069
+          ],
+          "at": [
+            650.84,
+            651.81
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3175990/",
+          "feature": "PPLA3",
+          "country": "IT"
+        },
+        {
+          "id": "g3179795",
+          "name": "Cassano d'Adda",
+          "source": "cities1000.txt",
+          "lonLat": [
+            9.51528,
+            45.52637
+          ],
+          "at": [
+            771.81,
+            658.59
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3179795/",
+          "feature": "PPLA3",
+          "country": "IT"
+        },
+        {
+          "id": "g6534492",
+          "name": "Canonica d'Adda",
+          "source": "cities1000.txt",
+          "lonLat": [
+            9.54165,
+            45.57568
+          ],
+          "at": [
+            800.82,
+            581.14
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/6534492/",
+          "feature": "PPLA3",
+          "country": "IT"
+        }
+      ],
+      "boundsWSEN": [
+        8.813636363636363,
+        45.33407940613735,
+        10.086363636363636,
+        45.94425935518254
+      ],
+      "barAtLatitude": 45.64,
+      "scale": {
+        "label": "8 KM",
+        "units": "km",
+        "width": 112.872417479
+      },
+      "barLonLat": [
+        [
+          9.39869435569153,
+          45.64
+        ],
+        [
+          9.501305644308468,
+          45.64
+        ]
+      ],
+      "maxResidual": 0.00579565,
+      "thumb": {
+        "tolerance": 2,
+        "vertices": 0,
+        "rings": [],
+        "bytes": 1442
+      }
+    },
+    {
+      "id": "florence",
+      "kind": "mercator",
+      "lon0": 11.25,
+      "lat0": 43.78,
+      "k": 3500,
+      "evidence": "inferred",
+      "works": [
+        "decameron"
+      ],
+      "note": "Fiesole locates the nearby hills. Do not assign a particular villa or garden to the narrators.",
+      "controls": [
+        {
+          "id": "g3176959",
+          "name": "Florence",
+          "source": "cities1000.txt",
+          "lonLat": [
+            11.24626,
+            43.77925
+          ],
+          "at": [
+            686.91,
+            483.64
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3176959/",
+          "feature": "PPLA",
+          "country": "IT"
+        },
+        {
+          "id": "g3177019",
+          "name": "Fiesole",
+          "source": "cities1000.txt",
+          "lonLat": [
+            11.29487,
+            43.80455
+          ],
+          "at": [
+            857.04,
+            360.97
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3177019/",
+          "feature": "PPLA3",
+          "country": "IT"
+        },
+        {
+          "id": "g3182522",
+          "name": "Bagno a Ripoli",
+          "source": "cities1000.txt",
+          "lonLat": [
+            11.32252,
+            43.75115
+          ],
+          "at": [
+            953.82,
+            619.82
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3182522/",
+          "feature": "PPLA3",
+          "country": "IT"
+        },
+        {
+          "id": "g3166601",
+          "name": "Sesto Fiorentino",
+          "source": "cities1000.txt",
+          "lonLat": [
+            11.19924,
+            43.83193
+          ],
+          "at": [
+            522.34,
+            228.15
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3166601/",
+          "feature": "PPLA3",
+          "country": "IT"
+        },
+        {
+          "id": "g3175528",
+          "name": "Impruneta",
+          "source": "cities1000.txt",
+          "lonLat": [
+            11.25434,
+            43.68453
+          ],
+          "at": [
+            715.19,
+            942.43
+          ],
+          "evidence": "secondary",
+          "url": "https://www.geonames.org/3175528/",
+          "feature": "PPLA3",
+          "country": "IT"
+        }
+      ],
+      "boundsWSEN": [
+        11.05,
+        43.68090062439703,
+        11.45,
+        43.87893539239207
+      ],
+      "barAtLatitude": 43.78,
+      "scale": {
+        "label": "2 KM",
+        "units": "km",
+        "width": 86.954397275
+      },
+      "barLonLat": [
+        [
+          11.237577943246416,
+          43.78
+        ],
+        [
+          11.262422056753584,
+          43.78
+        ]
+      ],
+      "maxResidual": 0.00630692,
+      "thumb": {
+        "tolerance": 2,
+        "vertices": 0,
+        "rings": [],
+        "bytes": 1370
+      }
+    }
+  ],
+  "selfCheck": "import json,math,subprocess,hashlib\nfrom math import radians,degrees,sin,tan,cos,atan,sinh,asinh,pi,sqrt\nfrom pathlib import Path\ndef project(f,ll):\n    m=lambda p:degrees(asinh(tan(radians(p)))) if f['kind']=='mercator' else p/cos(radians(f['lat0']))\n    return [700+f['k']*(ll[0]-f['lon0']),480-f['k']*(m(ll[1])-m(f['lat0']))]\ndef fixture(f,raw):\n    # Clip exteriors to preview. This intentionally omits holes in the byte test.\n    def clip(ring,axis,boundary,sign):\n        out=[]\n        for a,b in zip(ring,ring[1:]+ring[:1]):\n            s=(a[axis]-boundary)*sign\n            t=(b[axis]-boundary)*sign\n            if s>=0:out.append(a)\n            if (s>=0)!=(t>=0):out.append([i+(j-i)*s/(s-t) for i,j in zip(a,b)])\n        return out\n    rings=[]\n    w,s,e,n=f['boundsWSEN']\n    for feature in json.loads(raw)['features']:\n        a,b,c,d=feature['bbox']\n        if a>e or b>n or c<w or d<s:continue\n        g=feature['geometry']\n        for poly in ([g['coordinates']] if g['type']=='Polygon' else g['coordinates']):\n            r=poly[0][:-1]\n            for axis,bound,sign in [(0,w,1),(0,e,-1),(1,s,1),(1,n,-1)]:\n                r=clip(r,axis,bound,sign)\n            if len(r)<3:continue\n            r=[project(f,p) for p in r]\n            area=abs(sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(r,r[1:]+r[:1])))/2\n            if 180<=area<1400*960-1:rings.append((area,r))\n    def simplify(r,tol):\n        ax,ay=r[0];bx,by=r[-1]\n        u,v=bx-ax,by-ay\n        def gap(p):\n            x,y=p[0]-ax,p[1]-ay\n            t=max(0,min(1,(x*u+y*v)/(u*u+v*v or 1)))\n            return math.hypot(x-u*t,y-v*t)\n        dist,i=max((gap(p),i) for i,p in enumerate(r))\n        if dist<=tol:return [r[0],r[-1]]\n        return simplify(r[:i+1],tol)[:-1]+simplify(r[i:],tol)\n    for tol in [2,3,4,6,8,10,12,15,18,24,32]:\n        paths=[]\n        for _,r in sorted(rings,reverse=True)[:18]:\n            pts=[(round(x),round(y)) for x,y in simplify(r+r[:1],tol)[:-1]]\n            if len(set(pts))>=3:paths.append(' '.join('%d,%d'%p for p in pts))\n        count=sum(len(p.split()) for p in paths)\n        if count<=228:return dict(tolerance=tol,vertices=count,rings=paths)\n    raise AssertionError('vertex budget')\ndef render(f):\n    coast=[[[int(v) for v in pt.split(',')] for pt in ring.split()] for ring in f['thumb']['rings']]\n    world={'id':f['id'],'geography':{'chart':'land','scale':f['scale']},'land':{'coast':coast},'places':{'settlements':{p['id']:p['at']+[0,0,1 if i<4 else 2] for i,p in enumerate(f['controls'])}}}\n    js=\"const s=require('./tools/build').renderThumbSVG(JSON.parse(require('fs').readFileSync(0,'utf8')));process.stdout.write(s)\"\n    return len(subprocess.check_output(['node','-e',js],input=json.dumps(world).encode()))\n\nfrom copy import deepcopy\nimport os,csv\nif not __debug__:raise RuntimeError('Use Python without -O')\nd=json.loads(Path('research/cartography-v2/proj-russia-nordic-central-europe.json').read_text())\ndef digest(x):return hashlib.sha256(json.dumps(x,sort_keys=True).encode()).hexdigest()\ndef check(x):\n    assert x['canvas']==[1400,960]\n    frames={f['id']:f for f in x['frames']}\n    assert len(frames)==len(x['frames'])\n    assert set(x['targets'])==set(x['starters'])=={t for f in frames.values() for t in f['works']}\n    assert all(Path(p).is_file() for p in x['starters'].values())\n    for f in frames.values():\n        assert f['kind'] in ('mercator','equirectangular')\n        assert f['evidence']=='inferred'\n        assert f['k']>0 and f['barAtLatitude']==f['lat0']\n        west,south,east,north=f['boundsWSEN']\n        assert -180<=west<east<=180 and -90<=south<north<=90\n        if f['kind']=='mercator':\n            assert math.dist(project(f,[west,north]),[0,0])<1e-6\n            assert math.dist(project(f,[east,south]),[1400,960])<1e-6\n        else:\n            assert project(f,[west,north])==[70,165] and project(f,[east,south])==[1330,795]\n        b=f['scale']\n        assert b['units']=='km' and 10<=b['width']<=400\n        phi=radians(f['barAtLatitude'])\n        a=6378137\n        polar=a*(1-1/298.257223563)\n        radius=a*a*cos(phi)/math.hypot(a*cos(phi),polar*sin(phi))\n        (l,p),(r,q)=f['barLonLat']\n        assert l<r and p==q==f['lat0']\n        assert abs(radius*radians(r-l)/1000-int(b['label'].removesuffix(' KM')))<1e-8\n        assert abs((r-l)*f['k']-b['width'])<1e-8\n        pts=f['controls']\n        assert len(pts)==len({c['id'] for c in pts})>=4\n        err=[]\n        for c in pts:\n            assert c['source'] in x['sources'] and c['evidence']=='secondary'\n            assert c['url'].rstrip('/').split('/')[-1]==c['id'][1:]\n            lon,lat=c['lonLat']\n            u,v=c['at']\n            assert west<=lon<=east and south<=lat<=north and 0<=u<=1400 and 0<=v<=960\n            err.append(math.dist(project(f,c['lonLat']),[u,v]))\n            # Invert through exp instead of the forward expression.\n            base=math.log(tan(pi/4+radians(f['lat0'])/2))\n            lat2=degrees(2*atan(math.exp(base+radians((480-v)/f['k'])))-pi/2) if f['kind']=='mercator' else f['lat0']+(480-v)*cos(radians(f['lat0']))/f['k']\n            assert abs(lat-lat2)*f['k']<0.006 and abs(lon-(f['lon0']+(u-700)/f['k']))*f['k']<0.006\n        assert max(err)<4 and max(err)<0.00708 and abs(max(err)-f['maxResidual'])<1e-8\n        z=f['thumb']\n        assert z['vertices']==sum(len(ring.split()) for ring in z['rings'])<=228\n        assert len(z['rings'])<=18 and z['bytes']<10000\n    v=x['variant']\n    assert v['evidence']=='disputed' and len(set(v['pair']))==2\n    assert set(v['pair'])<={c['id'] for c in frames[v['frame']]['controls']}\n    assert digest({k:v for k,v in x.items() if k!='selfCheck'})=='f525210768c5846d3ca76d708dd278c5dc85eca850ac41f75799b1021b3908e9'\ncheck(d)\nfor f in d['frames']:\n    assert render(f)==f['thumb']['bytes']\nsource=os.getenv('MYTHOGRAPH_CARTO_DIR')\nif source:\n    folder=Path(source)\n    for filename,meta in d['sources'].items():\n        raw=(folder/filename).read_bytes()\n        assert hashlib.sha256(raw).hexdigest()==meta['sha256']\n        pts={p['id']:p for f in d['frames'] for p in f['controls'] if p['source']==filename}\n        if filename.endswith('.csv'):\n            for row in csv.DictReader(raw.decode().splitlines()):\n                p=pts.pop('p'+row['id'],None)\n                if p:assert [float(row['reprLong']),float(row['reprLat'])]==p['lonLat'] and row['title'].strip()==p['name'] and row['creators']==p['creators']\n        else:\n            for row in raw.decode().splitlines():\n                fields=row.split('\\t')\n                p=pts.pop('g'+fields[0],None)\n                if p:assert [float(fields[5]),float(fields[4])]==p['lonLat'] and fields[1].strip()==p['name'] and fields[7:9]==[p['feature'],p['country']]\n        assert not pts\n    raw=(folder/'ne_50m_land.geojson').read_bytes()\n    assert hashlib.sha256(raw).hexdigest()==d['coastSource']['sha256']\n    for f in d['frames']:\n        assert fixture(f,raw)=={k:v for k,v in f['thumb'].items() if k!='bytes'}\nbad=[\n    lambda x,f,c:x['canvas'].reverse(),\n    lambda x,f,c:f.update(k=f['k']*1.01),\n    lambda x,f,c:c['lonLat'].reverse(),\n    lambda x,f,c:c['at'].__setitem__(0,c['at'][0]+4.1),\n    lambda x,f,c:f['scale'].update(width=110),\n    lambda x,f,c:f.update(barAtLatitude=15),\n    lambda x,f,c:f['barLonLat'][1].__setitem__(0,f['lon0']),\n    lambda x,f,c:c.update(evidence='primary'),\n    lambda x,f,c:f['controls'].append(c),\n    lambda x,f,c:x['variant']['pair'].pop(),\n    lambda x,f,c:f['thumb'].update(bytes=10000),\n    lambda x,f,c:f['thumb'].update(vertices=229),\n]\nrejected=0\nfor mutate in bad:\n    x=deepcopy(d)\n    f=x['frames'][0]\n    mutate(x,f,f['controls'][0])\n    try:check(x)\n    except AssertionError:rejected+=1\n    else:raise AssertionError('Mutation survived')\nassert rejected==len(bad)\nprint('PASS',rejected)\n"
+}
