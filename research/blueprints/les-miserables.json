@@ -1,0 +1,2579 @@
+{
+  "id": "blueprint-les-miserables",
+  "title": "Les Misérables · Reading the torn coat",
+  "summary": "Trace the barricade descent into the sewer, then read the two newspapers alongside the torn coat. The date on the later issue stays separate from the death it reports.",
+  "starter": "research/expansion-v3/les-miserables.json",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "confidence": "Primary locators follow the selected edition. Story ranks, spatial joins and analytical groupings are editorial. The v1 compiler and default renderer layouts are checked offline.",
+  "edition": "Hugo, Hapgood translation, Gutenberg 135",
+  "citations": [
+    {
+      "id": "g",
+      "type": "primary",
+      "label": "Victor Hugo, Les Misérables, tr. Isabel F. Hapgood, Crowell 1887, Project Gutenberg 135, updated 29 Oct 2024, US public domain",
+      "url": "https://www.gutenberg.org/cache/epub/135/pg135.txt"
+    },
+    {
+      "id": "inn",
+      "type": "primary",
+      "label": "Hugo, Testard 1890, II.3.1, pp. 139–144, inn scene",
+      "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/01"
+    },
+    {
+      "id": "road",
+      "type": "primary",
+      "label": "Hugo, Testard 1890, II.3.6, pp. 171–178, opening",
+      "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/06"
+    }
+  ],
+  "evidence": {
+    "primary": "Quoted scope is the narrative act or record identified in the starter, including a reported claim.",
+    "secondary": "Where used, external geographic controls give modern context.",
+    "inferred": "Coordinates, ranks, editorial route joins, bands and analytical selections.",
+    "disputed": "A contested attribution or reading stays local to its witness."
+  },
+  "sheets": [
+    {
+      "version": 1,
+      "title": "Les Misérables",
+      "author": "Victor Hugo",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "places": {
+        "settlements": {
+          "Toulon": {
+            "at": [
+              605,
+              794
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "D——": {
+            "at": [
+              575,
+              698
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "M. sur M.": {
+            "at": [
+              205,
+              282
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Arras": {
+            "at": [
+              385,
+              306
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Waterloo · Ohain road": {
+            "at": [
+              595,
+              186
+            ],
+            "offset": [
+              -142,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Road from Nivelles": {
+            "at": [
+              525,
+              234
+            ],
+            "offset": [
+              10,
+              7
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Montfermeil inn": {
+            "at": [
+              515,
+              458
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Vernon": {
+            "at": [
+              175,
+              426
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Paris": {
+            "at": [
+              365,
+              450
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Gorbeau house": {
+            "at": [
+              1075,
+              690
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Petit-Picpus": {
+            "at": [
+              1215,
+              642
+            ],
+            "offset": [
+              -110,
+              -4
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Luxembourg garden": {
+            "at": [
+              905,
+              594
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Rue Plumet": {
+            "at": [
+              765,
+              674
+            ],
+            "offset": [
+              -27,
+              21
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Corinthe · Rue de la Chanvrerie": {
+            "at": [
+              905,
+              314
+            ],
+            "offset": [
+              10,
+              -12
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Subterranean passage": {
+            "at": [
+              905,
+              402
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Sewer outlet": {
+            "at": [
+              735,
+              474
+            ],
+            "offset": [
+              10,
+              -2
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Seine": {
+            "at": [
+              845,
+              490
+            ],
+            "offset": [
+              12,
+              12
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "7 Rue de l’Homme Armé": {
+            "at": [
+              1035,
+              418
+            ],
+            "offset": [
+              13,
+              13
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Père-Lachaise": {
+            "at": [
+              1225,
+              362
+            ],
+            "offset": [
+              -100,
+              -16
+            ],
+            "major": true,
+            "kind": "landmark"
+          }
+        },
+        "regions": {
+          "Regional itinerary": [
+            26,
+            147,
+            644,
+            718
+          ],
+          "Paris cutaway": [
+            701,
+            155,
+            652,
+            707
+          ]
+        },
+        "titles": {}
+      },
+      "books": [
+        {
+          "title": "Surface and sewer",
+          "unit": "overview",
+          "limits": "Editorial selections. Open each route note for scope and omissions.",
+          "sources": [
+            "https://www.gutenberg.org/cache/epub/135/pg135.txt",
+            "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/01",
+            "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/06"
+          ],
+          "routes": [
+            {
+              "name": "Valjean and Cosette",
+              "stops": [
+                "Montfermeil inn",
+                "Gorbeau house",
+                "Petit-Picpus"
+              ],
+              "note": "II.3.10, II.4.2 and II.8.8. The first link changes detail scale.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Valjean carrying Marius",
+              "stops": [
+                "Corinthe · Rue de la Chanvrerie",
+                "Subterranean passage",
+                "Sewer outlet"
+              ],
+              "note": "V.1.24, V.3.1 and V.3.8. Preserve the break for the essay on Paris underground.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Trial journey",
+              "stops": [
+                "M. sur M.",
+                "Arras",
+                "M. sur M."
+              ],
+              "note": "I.7.11 and I.8.3–4. Keep the abbreviated town label.",
+              "refs": [
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "les-miserables",
+      "name": "Les Misérables · Surface and sewer",
+      "geography": {
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/135/pg135.txt",
+          "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/01",
+          "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/06"
+        ],
+        "chart": "elevation",
+        "allEstimated": true,
+        "note": "The two bays preserve the starter’s regional and Paris diagrams. Plot its ordinal pair as [85 + 10x, 138 + 8y]. The right bay is a cutaway. The barricade and the underground entry share an x coordinate. The issue date, masked town names and later battlefield walk supply no street coordinates.",
+        "horizon": 950,
+        "panels": {
+          "x": [
+            686
+          ]
+        },
+        "cartouche": [
+          1160,
+          85
+        ],
+        "scale": {
+          "label": "SCHEMATIC"
+        },
+        "strata": [
+          {
+            "label": "Regional itinerary and Paris inset",
+            "kind": "tier",
+            "top": 147,
+            "bottom": 870,
+            "left": 18,
+            "right": 1382
+          }
+        ],
+        "structures": [
+          {
+            "points": [
+              [
+                690,
+                333
+              ],
+              [
+                1038,
+                333
+              ],
+              [
+                1038,
+                353
+              ],
+              [
+                690,
+                353
+              ]
+            ],
+            "kind": "foundation",
+            "hatch": "horizontal"
+          },
+          {
+            "points": [
+              [
+                697,
+                457
+              ],
+              [
+                894,
+                386
+              ],
+              [
+                907,
+                395
+              ],
+              [
+                747,
+                485
+              ]
+            ],
+            "kind": "cutaway",
+            "hatch": "brick"
+          },
+          {
+            "points": [
+              [
+                697,
+                493
+              ],
+              [
+                1040,
+                493
+              ],
+              [
+                1040,
+                525
+              ],
+              [
+                697,
+                525
+              ]
+            ],
+            "kind": "water",
+            "hatch": "wave"
+          }
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                905,
+                315
+              ],
+              [
+                905,
+                402
+              ]
+            ],
+            "kind": "shaft",
+            "name": "Descent"
+          },
+          {
+            "points": [
+              [
+                905,
+                402
+              ],
+              [
+                735,
+                474
+              ]
+            ],
+            "kind": "canal",
+            "name": "Passage"
+          }
+        ]
+      },
+      "passages": []
+    },
+    {
+      "version": 1,
+      "title": "Les Misérables",
+      "author": "Victor Hugo",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "places": {},
+      "books": [
+        {
+          "title": "Three households",
+          "unit": "overview",
+          "limits": "Editorial selections. Open each route note for scope and omissions.",
+          "sources": [
+            "https://www.gutenberg.org/cache/epub/135/pg135.txt",
+            "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/01",
+            "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/06"
+          ],
+          "routes": [
+            {
+              "name": "Grandparent and guardian",
+              "stops": [
+                "Jean Valjean",
+                "M. Gillenormand"
+              ],
+              "note": "Card order within an editorial row.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Parents",
+              "stops": [
+                "Thénardier",
+                "Madame Thénardier",
+                "Fantine",
+                "Félix Tholomyès",
+                "Mme Pontmercy",
+                "Georges Pontmercy"
+              ],
+              "note": "Card order within an editorial row.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Children and spouses",
+              "stops": [
+                "Éponine",
+                "Azelma",
+                "Gavroche",
+                "Cosette",
+                "Marius Pontmercy"
+              ],
+              "note": "Card order within an editorial row.",
+              "refs": [
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "les-miserables-genealogy",
+      "name": "Les Misérables · Three households",
+      "geography": {
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/135/pg135.txt",
+          "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/01",
+          "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/06"
+        ],
+        "chart": "genealogy",
+        "note": "Read down from Gillenormand through his daughter to Marius. Cosette’s birth parents occupy a separate branch. The paid care arrangement and Valjean’s guardianship are distinct from descent. The fabricated parentage in the public papers is absent from the blood tree.",
+        "cartouche": [
+          249,
+          36
+        ],
+        "houses": [
+          {
+            "id": "row-1",
+            "name": "Grandparent and guardian",
+            "color": "#355d77",
+            "note": "Editorial grouping for the sheet."
+          },
+          {
+            "id": "row-2",
+            "name": "Parents",
+            "color": "#8e3d33",
+            "note": "Editorial grouping for the sheet."
+          },
+          {
+            "id": "row-3",
+            "name": "Children and spouses",
+            "color": "#506744",
+            "note": "Editorial grouping for the sheet."
+          }
+        ],
+        "nodes": [
+          {
+            "id": "jv",
+            "name": "Jean Valjean",
+            "kind": "person",
+            "house": "row-1",
+            "at": [
+              165,
+              224
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "I.7.11",
+            "refs": [
+              0
+            ],
+            "epithet": "I.7.11",
+            "forms": [
+              {
+                "name": "24,601",
+                "kind": "alias",
+                "context": "prison · I.2.6",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "name": "Madeleine",
+                "kind": "alias",
+                "context": "public · II.2.1",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "name": "9,430",
+                "kind": "alias",
+                "context": "prison · II.2.3",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "name": "Ultime Fauchelevent",
+                "kind": "alias",
+                "context": "cover · II.8.8",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "name": "Monsieur Leblanc",
+                "kind": "alias",
+                "context": "nickname · III.6.1, IV.3.7",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "name": "Urbain Fabre",
+                "kind": "alias",
+                "context": "claimed · III.8.20",
+                "refs": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "id": "grand",
+            "name": "M. Gillenormand",
+            "kind": "person",
+            "house": "row-1",
+            "at": [
+              1207,
+              224
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "III.3.2",
+            "refs": [
+              0
+            ],
+            "epithet": "III.3.2"
+          },
+          {
+            "id": "then",
+            "name": "Thénardier",
+            "kind": "person",
+            "house": "row-2",
+            "at": [
+              130,
+              504
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "II.1.19",
+            "refs": [
+              0
+            ],
+            "epithet": "II.1.19"
+          },
+          {
+            "id": "mme",
+            "name": "Madame Thénardier",
+            "kind": "person",
+            "house": "row-2",
+            "at": [
+              358,
+              504
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "I.4.1",
+            "refs": [
+              0
+            ],
+            "epithet": "I.4.1"
+          },
+          {
+            "id": "fantine",
+            "name": "Fantine",
+            "kind": "person",
+            "house": "row-2",
+            "at": [
+              562,
+              504
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "I.3.9, I.4.1",
+            "refs": [
+              0
+            ],
+            "epithet": "I.3.9, I.4.1"
+          },
+          {
+            "id": "felix",
+            "name": "Félix Tholomyès",
+            "kind": "person",
+            "house": "row-2",
+            "at": [
+              790,
+              504
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "I.3.2, I.4.1",
+            "refs": [
+              0
+            ],
+            "epithet": "I.3.2, I.4.1"
+          },
+          {
+            "id": "mother",
+            "name": "Mme Pontmercy",
+            "kind": "person",
+            "house": "row-2",
+            "at": [
+              1004,
+              504
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "III.3.2",
+            "refs": [
+              0
+            ],
+            "epithet": "III.3.2",
+            "note": "Madame Pontmercy née Gillenormand",
+            "aliases": [
+              "Madame Pontmercy née Gillenormand"
+            ]
+          },
+          {
+            "id": "georges",
+            "name": "Georges Pontmercy",
+            "kind": "person",
+            "house": "row-2",
+            "at": [
+              1266,
+              504
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "III.3.2",
+            "refs": [
+              0
+            ],
+            "epithet": "III.3.2"
+          },
+          {
+            "id": "eponine",
+            "name": "Éponine",
+            "kind": "person",
+            "house": "row-3",
+            "at": [
+              155,
+              784
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "I.4.2",
+            "refs": [
+              0
+            ],
+            "epithet": "I.4.2"
+          },
+          {
+            "id": "azelma",
+            "name": "Azelma",
+            "kind": "person",
+            "house": "row-3",
+            "at": [
+              391,
+              784
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "I.4.2",
+            "refs": [
+              0
+            ],
+            "epithet": "I.4.2"
+          },
+          {
+            "id": "gavroche",
+            "name": "Gavroche",
+            "kind": "person",
+            "house": "row-3",
+            "at": [
+              612,
+              784
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "III.1.13, IV.6.3",
+            "refs": [
+              0
+            ],
+            "epithet": "III.1.13, IV.6.3"
+          },
+          {
+            "id": "cosette",
+            "name": "Cosette",
+            "kind": "person",
+            "house": "row-3",
+            "at": [
+              899,
+              784
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "I.4.1",
+            "refs": [
+              0
+            ],
+            "epithet": "I.4.1"
+          },
+          {
+            "id": "marius",
+            "name": "Marius Pontmercy",
+            "kind": "person",
+            "house": "row-3",
+            "at": [
+              1194,
+              784
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "III.3.2, IV.14.7",
+            "refs": [
+              0
+            ],
+            "epithet": "III.3.2, IV.14.7"
+          }
+        ],
+        "bands": [
+          {
+            "id": "row-1",
+            "label": "Grandparent and guardian",
+            "left": 26,
+            "right": 1374,
+            "top": 78,
+            "bottom": 344,
+            "kind": "program",
+            "tint": "#355d77"
+          },
+          {
+            "id": "row-2",
+            "label": "Parents",
+            "left": 26,
+            "right": 1374,
+            "top": 358,
+            "bottom": 624,
+            "kind": "program",
+            "tint": "#8e3d33"
+          },
+          {
+            "id": "row-3",
+            "label": "Children and spouses",
+            "left": 26,
+            "right": 1374,
+            "top": 638,
+            "bottom": 904,
+            "kind": "program",
+            "tint": "#506744"
+          }
+        ],
+        "unions": [
+          {
+            "id": "bond-1",
+            "partners": [
+              "then",
+              "mme"
+            ],
+            "at": [
+              244.0,
+              504.0
+            ],
+            "kind": "marriage",
+            "children": [
+              "eponine",
+              "azelma",
+              "gavroche"
+            ],
+            "certainty": "canonical",
+            "note": "I.4.1–2 and III.8.20. Three of five children shown.",
+            "busY": 591.0
+          },
+          {
+            "id": "bond-2",
+            "partners": [
+              "fantine",
+              "felix"
+            ],
+            "at": [
+              676.0,
+              504.0
+            ],
+            "kind": "liaison",
+            "children": [
+              "cosette"
+            ],
+            "certainty": "canonical",
+            "note": "I.3.9 and I.4.1.",
+            "busY": 591.0
+          },
+          {
+            "id": "bond-3",
+            "partners": [
+              "mother",
+              "georges"
+            ],
+            "at": [
+              1135.0,
+              504.0
+            ],
+            "kind": "marriage",
+            "children": [
+              "marius"
+            ],
+            "certainty": "canonical",
+            "note": "III.3.2.",
+            "busY": 591.0
+          },
+          {
+            "id": "bond-4",
+            "partners": [
+              "cosette",
+              "marius"
+            ],
+            "at": [
+              1046.5,
+              784.0
+            ],
+            "kind": "marriage",
+            "children": [],
+            "certainty": "canonical",
+            "note": "V.6.1."
+          }
+        ],
+        "edges": [
+          {
+            "from": "grand",
+            "to": "mother",
+            "kind": "parent",
+            "label": "Father",
+            "certainty": "canonical",
+            "note": "III.3.2."
+          },
+          {
+            "from": "jv",
+            "to": "cosette",
+            "kind": "foster",
+            "label": "Guardian",
+            "certainty": "inferred",
+            "note": "V.5.6. Foster is a display category for care, without a descent claim.",
+            "via": [
+              [
+                50,
+                329
+              ],
+              [
+                50,
+                612
+              ],
+              [
+                900,
+                612
+              ]
+            ]
+          }
+        ],
+        "dynamic": {
+          "presets": [
+            {
+              "id": "atlas",
+              "label": "All relations",
+              "mode": "atlas",
+              "edgeLens": "all"
+            },
+            {
+              "id": "focus",
+              "label": "Focus on Cosette",
+              "mode": "cone",
+              "direction": "both",
+              "focusId": "cosette",
+              "depth": 3,
+              "edgeLens": "all"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": 1,
+      "title": "Les Misérables",
+      "author": "Victor Hugo",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "places": {},
+      "books": [
+        {
+          "title": "Selected scenes",
+          "unit": "overview",
+          "limits": "Editorial selections. Open each route note for scope and omissions.",
+          "sources": [
+            "https://www.gutenberg.org/cache/epub/135/pg135.txt",
+            "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/01",
+            "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/06"
+          ],
+          "routes": [
+            {
+              "name": "Disclosure order",
+              "stops": [
+                "Arrival",
+                "First number",
+                "Paid care",
+                "Identity declared",
+                "Battlefield debt",
+                "Drapeau Blanc",
+                "December at inn",
+                "Convent",
+                "Written request",
+                "Name revealed",
+                "June 6",
+                "Javert released",
+                "Descent",
+                "After the essay",
+                "Coat torn",
+                "Death of Javert",
+                "Marriage",
+                "Name disclosed",
+                "Moniteur issue",
+                "Coat matched",
+                "Final visit"
+              ],
+              "note": "Read by edition sequence.",
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "name": "Story bands",
+              "stops": [
+                "First number",
+                "Battlefield debt",
+                "Arrival",
+                "Paid care",
+                "Identity declared",
+                "Drapeau Blanc",
+                "December at inn",
+                "Convent",
+                "Written request",
+                "Name revealed",
+                "June 6",
+                "Javert released",
+                "Descent",
+                "After the essay",
+                "Coat torn",
+                "Death of Javert",
+                "Moniteur issue",
+                "Marriage",
+                "Name disclosed",
+                "Coat matched",
+                "Final visit"
+              ],
+              "note": "One traversal of inferred bands. A shared band has no internal clock.",
+              "refs": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "les-miserables-timeline",
+      "name": "Les Misérables · Story and disclosure",
+      "geography": {
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/135/pg135.txt",
+          "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/01",
+          "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/06"
+        ],
+        "chart": "timeline",
+        "archetype": "chronicle",
+        "cartouche": [
+          249,
+          36
+        ],
+        "scale": {
+          "unit": "rank",
+          "xLeft": 165,
+          "xRight": 1360,
+          "segments": [
+            {
+              "id": "rank",
+              "t0": 0,
+              "t1": 22,
+              "mode": "linear"
+            }
+          ]
+        },
+        "axis": {
+          "y": 124,
+          "xLeft": 165,
+          "xRight": 1360,
+          "label": "STORY RANK",
+          "ticks": [
+            {
+              "t": 1,
+              "label": "1",
+              "major": true
+            },
+            {
+              "t": 2,
+              "label": "2",
+              "major": true
+            },
+            {
+              "t": 3,
+              "label": "3",
+              "major": true
+            },
+            {
+              "t": 4,
+              "label": "4",
+              "major": true
+            },
+            {
+              "t": 5,
+              "label": "5",
+              "major": true
+            },
+            {
+              "t": 6,
+              "label": "6",
+              "major": true
+            },
+            {
+              "t": 7,
+              "label": "7",
+              "major": true
+            },
+            {
+              "t": 8,
+              "label": "8",
+              "major": true
+            },
+            {
+              "t": 9,
+              "label": "9",
+              "major": true
+            },
+            {
+              "t": 10,
+              "label": "10",
+              "major": true
+            },
+            {
+              "t": 11,
+              "label": "11",
+              "major": true
+            },
+            {
+              "t": 12,
+              "label": "12",
+              "major": true
+            },
+            {
+              "t": 13,
+              "label": "13",
+              "major": true
+            },
+            {
+              "t": 14,
+              "label": "14",
+              "major": true
+            },
+            {
+              "t": 15,
+              "label": "15",
+              "major": true
+            },
+            {
+              "t": 16,
+              "label": "16",
+              "major": true
+            },
+            {
+              "t": 17,
+              "label": "17",
+              "major": true
+            },
+            {
+              "t": 18,
+              "label": "18",
+              "major": true
+            },
+            {
+              "t": 19,
+              "label": "19",
+              "major": true
+            },
+            {
+              "t": 20,
+              "label": "20",
+              "major": true
+            },
+            {
+              "t": 21,
+              "label": "21",
+              "major": true
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "jv",
+            "label": "Valjean",
+            "yTop": 156,
+            "yBottom": 320,
+            "xLeft": 165,
+            "xRight": 1360,
+            "tint": "#355d77",
+            "kind": "thread"
+          },
+          {
+            "id": "family",
+            "label": "Family",
+            "yTop": 336,
+            "yBottom": 500,
+            "xLeft": 165,
+            "xRight": 1360,
+            "tint": "#8e3d33",
+            "kind": "thread"
+          },
+          {
+            "id": "record",
+            "label": "Records",
+            "yTop": 516,
+            "yBottom": 680,
+            "xLeft": 165,
+            "xRight": 1360,
+            "tint": "#506744",
+            "kind": "thread"
+          },
+          {
+            "id": "marius",
+            "label": "Pontmercys",
+            "yTop": 696,
+            "yBottom": 860,
+            "xLeft": 165,
+            "xRight": 1360,
+            "tint": "#824a66",
+            "kind": "thread"
+          }
+        ],
+        "events": [
+          {
+            "id": "arrival",
+            "name": "Arrival",
+            "t": 3,
+            "readingOrder": 1,
+            "date": "1815-10",
+            "track": "jv",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "I.2.1",
+            "note": "A traveller reaches D—— early in October.",
+            "major": true,
+            "at": [
+              328,
+              278.2
+            ]
+          },
+          {
+            "id": "admit",
+            "name": "First number",
+            "t": 1,
+            "readingOrder": 2,
+            "date": "1796",
+            "track": "record",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "I.2.6",
+            "note": "The retrospective identifies the first imprisonment and number 24,601.",
+            "major": true,
+            "at": [
+              219.3,
+              656.6
+            ]
+          },
+          {
+            "id": "board",
+            "name": "Paid care",
+            "t": 4,
+            "readingOrder": 3,
+            "date": "1818",
+            "track": "family",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "I.4.1",
+            "note": "Fantine makes a paid arrangement for Cosette.",
+            "major": true,
+            "at": [
+              382.3,
+              486.4
+            ]
+          },
+          {
+            "id": "trial",
+            "name": "Identity declared",
+            "t": 5,
+            "readingOrder": 4,
+            "date": "I.7.11",
+            "track": "jv",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "I.7.11",
+            "note": "Madeleine declares himself Jean Valjean. Champmathieu is cleared.",
+            "major": true,
+            "at": [
+              436.6,
+              278.2
+            ]
+          },
+          {
+            "id": "debt",
+            "name": "Battlefield debt",
+            "t": 2,
+            "readingOrder": 5,
+            "date": "1815-06-18",
+            "track": "marius",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "II.1.19",
+            "note": "Thénardier takes valuables. Pontmercy credits him with saving his life.",
+            "major": true,
+            "at": [
+              273.6,
+              834.2
+            ]
+          },
+          {
+            "id": "drapeau",
+            "name": "Drapeau Blanc",
+            "t": 6,
+            "readingOrder": 6,
+            "date": "1823-07-25",
+            "track": "record",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "II.2.1",
+            "note": "The Drapeau Blanc links Madeleine to Valjean.",
+            "major": true,
+            "at": [
+              490.9,
+              656.6
+            ]
+          },
+          {
+            "id": "holiday",
+            "name": "December at inn",
+            "t": 7,
+            "readingOrder": 7,
+            "date": "1823-12",
+            "track": "family",
+            "kind": "milestone",
+            "certainty": "disputed",
+            "refs": [
+              0,
+              1,
+              2
+            ],
+            "locator": "II.3.1",
+            "note": "Hapgood has Christmas Eve at the inn and Christmas Day in the Paris flashback. The French relates the evening and afternoon to Noël. Keep the day open.",
+            "major": true,
+            "at": [
+              545.2,
+              486.4
+            ]
+          },
+          {
+            "id": "install",
+            "name": "Convent",
+            "t": 8,
+            "readingOrder": 8,
+            "date": "II.8.8",
+            "track": "family",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "II.8.8",
+            "note": "The convent admits Ultime Fauchelevent and schools Cosette.",
+            "major": true,
+            "at": [
+              599.5,
+              486.4
+            ]
+          },
+          {
+            "id": "will",
+            "name": "Written request",
+            "t": 9,
+            "readingOrder": 9,
+            "date": "1827",
+            "track": "marius",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "III.3.4",
+            "note": "Marius arrives too late. The colonel’s written request transfers the debt.",
+            "major": true,
+            "at": [
+              653.9,
+              834.2
+            ]
+          },
+          {
+            "id": "unmask",
+            "name": "Name revealed",
+            "t": 10,
+            "readingOrder": 10,
+            "date": "III.8.20",
+            "track": "marius",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "III.8.20",
+            "note": "Jondrette names himself Thénardier. The visitor supplies Urbain Fabre. Marius recalls his father’s injunction.",
+            "major": true,
+            "at": [
+              708.2,
+              834.2
+            ]
+          },
+          {
+            "id": "dawn",
+            "name": "June 6",
+            "t": 11,
+            "readingOrder": 11,
+            "date": "1832-06-06",
+            "track": "jv",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "V.1.2",
+            "note": "The narrative returns to the early hours of June 6.",
+            "major": true,
+            "at": [
+              762.5,
+              278.2
+            ]
+          },
+          {
+            "id": "mercy",
+            "name": "Javert released",
+            "t": 12,
+            "readingOrder": 12,
+            "date": "V.1.19",
+            "track": "jv",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "V.1.19",
+            "note": "Valjean releases Javert.",
+            "major": true,
+            "at": [
+              816.8,
+              278.2
+            ]
+          },
+          {
+            "id": "carry",
+            "name": "Descent",
+            "t": 13,
+            "readingOrder": 13,
+            "date": "V.1.24",
+            "track": "jv",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "V.1.24",
+            "note": "Valjean carries the unconscious Marius underground.",
+            "major": true,
+            "at": [
+              871.1,
+              278.2
+            ]
+          },
+          {
+            "id": "resume",
+            "name": "After the essay",
+            "t": 14,
+            "readingOrder": 14,
+            "date": "V.3.1",
+            "track": "jv",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "V.3.1",
+            "note": "The scene continues below ground after the intervening essay.",
+            "major": true,
+            "at": [
+              925.5,
+              278.2
+            ]
+          },
+          {
+            "id": "strip",
+            "name": "Coat torn",
+            "t": 15,
+            "readingOrder": 15,
+            "date": "1832-06-06",
+            "track": "marius",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "V.3.8",
+            "note": "Thénardier takes part of Marius’s coat. He thinks the young man dead.",
+            "major": true,
+            "at": [
+              979.8,
+              834.2
+            ]
+          },
+          {
+            "id": "javert",
+            "name": "Death of Javert",
+            "t": 16,
+            "readingOrder": 16,
+            "date": "V.4.1",
+            "track": "jv",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "V.4.1",
+            "note": "Javert dies by suicide.",
+            "major": true,
+            "at": [
+              1034.1,
+              278.2
+            ]
+          },
+          {
+            "id": "marriage",
+            "name": "Marriage",
+            "t": 18,
+            "readingOrder": 17,
+            "date": "1833-02-16",
+            "track": "family",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "V.6.1",
+            "note": "Cosette and Marius marry. The opening spans the night of February 16–17.",
+            "major": true,
+            "at": [
+              1142.7,
+              486.4
+            ]
+          },
+          {
+            "id": "confess",
+            "name": "Name disclosed",
+            "t": 19,
+            "readingOrder": 18,
+            "date": "V.7.1",
+            "track": "jv",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "V.7.1",
+            "note": "Valjean gives his real name to Marius.",
+            "major": true,
+            "at": [
+              1197,
+              278.2
+            ]
+          },
+          {
+            "id": "moniteur",
+            "name": "Moniteur issue",
+            "t": 17,
+            "readingOrder": 19,
+            "date": "1832-06-15",
+            "track": "record",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "V.9.4",
+            "note": "A Moniteur issue cited later reports Javert’s death.",
+            "major": true,
+            "at": [
+              1088.4,
+              656.6
+            ]
+          },
+          {
+            "id": "proof",
+            "name": "Coat matched",
+            "t": 20,
+            "readingOrder": 20,
+            "date": "V.9.4",
+            "track": "marius",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "V.9.4",
+            "note": "Marius reads both papers and fits the torn strip to his own coat. The supposed victim is alive.",
+            "major": true,
+            "at": [
+              1251.4,
+              834.2
+            ]
+          },
+          {
+            "id": "death",
+            "name": "Final visit",
+            "t": 21,
+            "readingOrder": 21,
+            "date": "V.9.5",
+            "track": "jv",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "V.9.5",
+            "note": "Valjean dies with Cosette and Marius present.",
+            "major": true,
+            "at": [
+              1305.7,
+              278.2
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "arrival",
+            "to": "admit",
+            "kind": "retrograde",
+            "certainty": "inferred",
+            "label": "Earlier imprisonment",
+            "refs": [
+              0
+            ],
+            "locator": "I.2.1 / I.2.6"
+          },
+          {
+            "from": "trial",
+            "to": "debt",
+            "kind": "retrograde",
+            "certainty": "inferred",
+            "label": "Waterloo recalled",
+            "refs": [
+              0
+            ],
+            "locator": "I.7.11 / II.1.19"
+          },
+          {
+            "from": "confess",
+            "to": "moniteur",
+            "kind": "retrograde",
+            "certainty": "inferred",
+            "label": "Earlier issue",
+            "refs": [
+              0
+            ],
+            "locator": "V.7.1 / V.9.4"
+          }
+        ],
+        "dynamic": {
+          "defaultProjection": "story",
+          "projections": [
+            "story",
+            "reading"
+          ],
+          "timeUnit": "Editorial rank",
+          "playheadLabel": "Selected scene",
+          "presets": [
+            {
+              "id": "story",
+              "label": "Story bands",
+              "projection": "story",
+              "linkFilter": "all"
+            },
+            {
+              "id": "reading",
+              "label": "Disclosure order",
+              "projection": "reading",
+              "linkFilter": "none"
+            }
+          ]
+        },
+        "note": "Reading order follows the part, book and chapter. Story ranks distinguish the two printed notices from the events discussed. Keep the battlefield walk of 1861 and the later barricades outside the 1832 route. The disputed Christmas day label remains at month precision.",
+        "calendar": "1796–1833 with later narrative excursions excluded",
+        "chronology": {
+          "basis": "Rank the selected scenes only. Story bands are inferred. Reading order follows the cited passages.",
+          "uncertainty": "Reading order follows the part, book and chapter. Story ranks distinguish the two printed notices from the events discussed. Keep the battlefield walk of 1861 and the later barricades outside the 1832 route. The disputed Christmas day label remains at month precision.",
+          "refs": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "version": 1,
+      "title": "Les Misérables",
+      "author": "Victor Hugo",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "places": {},
+      "books": [],
+      "id": "les-miserables-testimony",
+      "name": "Les Misérables · Evidence at the final interview",
+      "geography": {
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/135/pg135.txt",
+          "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/01",
+          "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/06"
+        ],
+        "chart": "diagram",
+        "archetype": "testimony",
+        "kicker": "MYTHOGRAPH · TESTIMONY",
+        "subtitle": "Evidence at the final interview",
+        "edition": "Hugo, Hapgood translation, Gutenberg 135",
+        "note": "Follow the two issue dates and the coat fragment through V.9.4. The first paper connects names. The second concerns Javert. The cloth lets Marius identify the supposed victim.",
+        "spec": {
+          "title": "Evidence at the final interview",
+          "work": "Les Misérables",
+          "edition": "Hugo, Hapgood translation, Gutenberg 135",
+          "colophon": "Follow the two issue dates and the coat fragment through V.9.4. The first paper connects names. The second concerns Javert. The cloth lets Marius identify the supposed victim.",
+          "propositions": [
+            {
+              "id": "prop:debt",
+              "key": "debt",
+              "label": "A credited rescue",
+              "summary": "Thénardier takes valuables. Pontmercy credits him with saving his life.",
+              "evidence": "primary",
+              "locator": "II.1.19",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": "prop:drapeau",
+              "key": "drapeau",
+              "label": "Drapeau Blanc",
+              "summary": "The Drapeau Blanc links Madeleine to Valjean.",
+              "evidence": "primary",
+              "locator": "II.2.1",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": "prop:moniteur",
+              "key": "moniteur",
+              "label": "Moniteur",
+              "summary": "A Moniteur issue cited later reports Javert’s death.",
+              "evidence": "primary",
+              "locator": "V.9.4",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": "prop:strip",
+              "key": "strip",
+              "label": "Torn coat",
+              "summary": "Thénardier takes part of Marius’s coat. He thinks the young man dead.",
+              "evidence": "primary",
+              "locator": "V.3.8",
+              "refs": [
+                0
+              ]
+            }
+          ],
+          "carriers": [
+            {
+              "id": "via-debt",
+              "label": "A credited rescue",
+              "medium": "Battlefield memory",
+              "contentKey": "debt",
+              "note": "Thénardier takes valuables. Pontmercy credits him with saving his life.",
+              "evidence": "primary",
+              "locator": "II.1.19",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": "via-drapeau",
+              "label": "Drapeau Blanc",
+              "medium": "Printed issue",
+              "contentKey": "drapeau",
+              "note": "The Drapeau Blanc links Madeleine to Valjean.",
+              "evidence": "primary",
+              "locator": "II.2.1",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": "via-moniteur",
+              "label": "Moniteur",
+              "medium": "Printed issue",
+              "contentKey": "moniteur",
+              "note": "A Moniteur issue cited later reports Javert’s death.",
+              "evidence": "primary",
+              "locator": "V.9.4",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": "via-strip",
+              "label": "Torn coat",
+              "medium": "Textile fragment",
+              "contentKey": "strip",
+              "note": "Thénardier takes part of Marius’s coat. He thinks the young man dead.",
+              "evidence": "primary",
+              "locator": "V.3.8",
+              "refs": [
+                0
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "id": "read-1",
+              "order": 1,
+              "actor": "Pontmercy",
+              "kind": "act",
+              "carrier": "via-debt",
+              "claim": "Credits Thénardier with his rescue.",
+              "locator": "II.1.19",
+              "evidence": "primary",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": "read-2",
+              "order": 2,
+              "actor": "Marius",
+              "kind": "read",
+              "carrier": "via-debt",
+              "claim": "The request passes the debt to the son.",
+              "locator": "III.3.4",
+              "evidence": "primary",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": "read-3",
+              "order": 3,
+              "actor": "Thénardier",
+              "kind": "act",
+              "carrier": "via-strip",
+              "claim": "Takes cloth from the man he supposes dead.",
+              "locator": "V.3.8",
+              "evidence": "primary",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": "read-4",
+              "order": 4,
+              "actor": "Marius",
+              "kind": "read",
+              "carrier": "via-drapeau",
+              "claim": "Uses the account to connect the mayor and Valjean.",
+              "locator": "V.9.4",
+              "evidence": "primary",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": "read-5",
+              "order": 5,
+              "actor": "Marius",
+              "kind": "read",
+              "carrier": "via-moniteur",
+              "claim": "Reads the report of Javert’s death.",
+              "locator": "V.9.4",
+              "evidence": "primary",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "id": "read-6",
+              "order": 6,
+              "actor": "Marius",
+              "kind": "act",
+              "carrier": "via-strip",
+              "claim": "Fits the strip against his own coat.",
+              "locator": "V.9.4",
+              "evidence": "primary",
+              "refs": [
+                0
+              ]
+            }
+          ],
+          "attributions": [
+            {
+              "id": "limit-1",
+              "label": "Motive unproved",
+              "speaker": "Pontmercy",
+              "carrier": "via-debt",
+              "status": "excluded",
+              "locator": "II.1.19",
+              "note": "The attributed rescue leaves the search for valuables in view.",
+              "evidence": "inferred"
+            },
+            {
+              "id": "limit-2",
+              "label": "No murder established",
+              "speaker": "Thénardier",
+              "carrier": "via-strip",
+              "status": "excluded",
+              "locator": "V.3.8",
+              "note": "Marius is alive to recognize his coat.",
+              "evidence": "inferred"
+            }
+          ]
+        },
+        "stops": [
+          {
+            "name": "A credited rescue",
+            "at": [
+              239,
+              274
+            ],
+            "major": true
+          },
+          {
+            "name": "Drapeau Blanc",
+            "at": [
+              239,
+              319.33
+            ],
+            "major": true
+          },
+          {
+            "name": "Moniteur",
+            "at": [
+              239,
+              364.67
+            ],
+            "major": true
+          },
+          {
+            "name": "Torn coat",
+            "at": [
+              239,
+              410
+            ],
+            "major": true
+          }
+        ]
+      }
+    }
+  ],
+  "targets": [
+    "les-miserables",
+    "les-miserables-genealogy",
+    "les-miserables-timeline",
+    "les-miserables-testimony"
+  ],
+  "gazetteer": [
+    {
+      "id": "toulon",
+      "name": "Toulon",
+      "locator": "I.2.6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "d",
+      "name": "D——",
+      "locator": "I.2.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "m",
+      "name": "M. sur M.",
+      "locator": "I.5.2",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "arras",
+      "name": "Arras",
+      "locator": "I.7.11, I.8.3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "field",
+      "name": "Waterloo · Ohain road",
+      "locator": "II.1.19, III.3.2",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "walk",
+      "name": "Road from Nivelles",
+      "locator": "II.1.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "inn",
+      "name": "Montfermeil inn",
+      "locator": "I.4.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "vernon",
+      "name": "Vernon",
+      "locator": "III.3.4",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "locator": "IV.10.3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "gorbeau",
+      "name": "Gorbeau house",
+      "locator": "II.4.2, III.8.2",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "convent",
+      "name": "Petit-Picpus",
+      "locator": "II.6.2, II.8.8, V.5.6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "lux",
+      "name": "Luxembourg garden",
+      "locator": "III.6.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "plumet",
+      "name": "Rue Plumet",
+      "locator": "IV.3.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "corinthe",
+      "name": "Corinthe · Rue de la Chanvrerie",
+      "locator": "IV.12.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "sewer",
+      "name": "Subterranean passage",
+      "locator": "V.1.24, V.3.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "out",
+      "name": "Sewer outlet",
+      "locator": "V.3.8",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "river",
+      "name": "Seine",
+      "locator": "V.4.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "arme",
+      "name": "7 Rue de l’Homme Armé",
+      "locator": "IV.14.7, V.9.4",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "grave",
+      "name": "Père-Lachaise",
+      "locator": "V.9.6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "eventEvidence": {
+    "arrival": "primary",
+    "admit": "primary",
+    "board": "primary",
+    "trial": "primary",
+    "debt": "primary",
+    "drapeau": "primary",
+    "holiday": "disputed",
+    "install": "primary",
+    "will": "primary",
+    "unmask": "primary",
+    "dawn": "primary",
+    "mercy": "primary",
+    "carry": "primary",
+    "resume": "primary",
+    "strip": "primary",
+    "javert": "primary",
+    "marriage": "primary",
+    "confess": "primary",
+    "moniteur": "primary",
+    "proof": "primary",
+    "death": "primary"
+  },
+  "geometryProof": {
+    "cards": [
+      [
+        "jv",
+        73,
+        193,
+        184,
+        62
+      ],
+      [
+        "grand",
+        1115,
+        193,
+        184,
+        62
+      ],
+      [
+        "then",
+        38,
+        473,
+        184,
+        62
+      ],
+      [
+        "mme",
+        266,
+        473,
+        184,
+        62
+      ],
+      [
+        "fantine",
+        470,
+        473,
+        184,
+        62
+      ],
+      [
+        "felix",
+        698,
+        473,
+        184,
+        62
+      ],
+      [
+        "mother",
+        912,
+        473,
+        184,
+        62
+      ],
+      [
+        "georges",
+        1174,
+        473,
+        184,
+        62
+      ],
+      [
+        "eponine",
+        63,
+        753,
+        184,
+        62
+      ],
+      [
+        "azelma",
+        299,
+        753,
+        184,
+        62
+      ],
+      [
+        "gavroche",
+        520,
+        753,
+        184,
+        62
+      ],
+      [
+        "cosette",
+        807,
+        753,
+        184,
+        62
+      ],
+      [
+        "marius",
+        1102,
+        753,
+        184,
+        62
+      ]
+    ],
+    "projections": {
+      "story": {
+        "arrival": [
+          328,
+          278.2
+        ],
+        "admit": [
+          219.3,
+          656.6
+        ],
+        "board": [
+          382.3,
+          486.4
+        ],
+        "trial": [
+          436.6,
+          278.2
+        ],
+        "debt": [
+          273.6,
+          834.2
+        ],
+        "drapeau": [
+          490.9,
+          656.6
+        ],
+        "holiday": [
+          545.2,
+          486.4
+        ],
+        "install": [
+          599.5,
+          486.4
+        ],
+        "will": [
+          653.9,
+          834.2
+        ],
+        "unmask": [
+          708.2,
+          834.2
+        ],
+        "dawn": [
+          762.5,
+          278.2
+        ],
+        "mercy": [
+          816.8,
+          278.2
+        ],
+        "carry": [
+          871.1,
+          278.2
+        ],
+        "resume": [
+          925.5,
+          278.2
+        ],
+        "strip": [
+          979.8,
+          834.2
+        ],
+        "javert": [
+          1034.1,
+          278.2
+        ],
+        "marriage": [
+          1142.7,
+          486.4
+        ],
+        "confess": [
+          1197,
+          278.2
+        ],
+        "moniteur": [
+          1088.4,
+          656.6
+        ],
+        "proof": [
+          1251.4,
+          834.2
+        ],
+        "death": [
+          1305.7,
+          278.2
+        ]
+      },
+      "reading": {
+        "arrival": [
+          192.2,
+          278.2
+        ],
+        "admit": [
+          248.6,
+          656.6
+        ],
+        "board": [
+          305,
+          486.4
+        ],
+        "trial": [
+          361.4,
+          278.2
+        ],
+        "debt": [
+          417.7,
+          834.2
+        ],
+        "drapeau": [
+          474.1,
+          656.6
+        ],
+        "holiday": [
+          530.5,
+          486.4
+        ],
+        "install": [
+          594.9,
+          486.4
+        ],
+        "will": [
+          651.3,
+          834.2
+        ],
+        "unmask": [
+          707.6,
+          834.2
+        ],
+        "dawn": [
+          764,
+          278.2
+        ],
+        "mercy": [
+          820.4,
+          278.2
+        ],
+        "carry": [
+          876.7,
+          278.2
+        ],
+        "resume": [
+          933.1,
+          278.2
+        ],
+        "strip": [
+          997.5,
+          834.2
+        ],
+        "javert": [
+          1053.9,
+          278.2
+        ],
+        "marriage": [
+          1110.3,
+          486.4
+        ],
+        "confess": [
+          1166.7,
+          278.2
+        ],
+        "moniteur": [
+          1223,
+          656.6
+        ],
+        "proof": [
+          1279.4,
+          834.2
+        ],
+        "death": [
+          1335.8,
+          278.2
+        ]
+      }
+    },
+    "anchors": [
+      [
+        "via-debt",
+        [
+          239,
+          274
+        ]
+      ],
+      [
+        "via-drapeau",
+        [
+          239,
+          319.33
+        ]
+      ],
+      [
+        "via-moniteur",
+        [
+          239,
+          364.67
+        ]
+      ],
+      [
+        "via-strip",
+        [
+          239,
+          410
+        ]
+      ]
+    ],
+    "thumbnailBytes": [
+      1436,
+      3731,
+      1908,
+      2402
+    ]
+  },
+  "reviewGate": {
+    "evidence": "disputed",
+    "claim": "Did Thénardier witness a murder below the city?",
+    "decision": "In V.3.8 he interprets an unconscious body. In V.9.4 the supposed victim can test the fragment. For a second ambiguity, retain the December-only value at the inn. Compare Hapgood to [Testard II.3.1](https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/01) and [II.3.6](https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/06)."
+  },
+  "selfCheck": "import copy,json,subprocess,hashlib\nfrom pathlib import Path\nif not __debug__: raise RuntimeError(\"Enable Python assertions\")\ndef load(path):return json.loads(Path(path).read_text())\ndef index(rows):\n    by_id={x['id']:x for x in rows}\n    assert len(by_id)==len(rows)\n    return by_id\ndoc=load('research/blueprints/les-miserables.json')\nsrc=load(doc['starter'])\nevents=index(src.get('events',src.get('timeline',{}).get('events')))\ncast=index(src.get('genealogy',{}).get('nodes',src.get('cast')))\ngaz=index(src.get('gazetteer',src.get('places')))\ndef verify(x):\n    assert x['targets']==[s['id'] for s in x['sheets']]\n    a,b,c,p=x['sheets']\n    geo,kin,time,dia=[s['geography'] for s in x['sheets']]\n    assert [geo['chart'],kin['chart'],time['chart'],dia['chart']]==['elevation', 'genealogy', 'timeline', 'diagram']\n    urls=[z['url'] for z in src['citations'] if z['type']=='primary']\n    assert all(s['geography']['sources']==urls for s in x['sheets'])\n    assert geo['allEstimated'] and x['evidence']['inferred']\n    stops=a['places']['settlements']\n    pins=index(x['gazetteer'])\n    assert set(stops)=={z['name'] for z in pins.values()}\n    for i,z in pins.items():\n        v=gaz[i]\n        assert z['name']==v.get('name',v.get('label')) and z['locator']==v['locator']\n        assert z['evidence']==v['evidence'] and z['refs']==v.get('refs',[0])\n    if 'projection' in x:\n        pr=x['projection']\n        frame=index(load(pr['pack'])['frames'])[pr['frame']]\n        pts=index(frame['controls'])\n        assert all(frame['scale'][k]==v for k,v in geo['scale'].items())\n        assert set(pr['controls'])==set(pins)\n        for i,cid in pr['controls'].items():\n            assert stops[pins[i]['name']]['at']==pts[cid]['at']\n    for node in kin['nodes']:\n        v=cast[node['id']]\n        assert (node['name']==v['name'] or (node.get('note')==v['name'] and v['name'] in node['aliases'])) and node['locator']==v['locator'] and node['refs']==v.get('refs',[0])\n    events_here=index(time['events'])\n    for n,v in enumerate(events_here.values(),1):\n        i=v['id']\n        z=events[i]\n        assert v['readingOrder']==n and v['locator']==z['locator'] and v['note']==z.get('name',z.get('label'))\n        expected=[q['id'] for q in x['citations']] if 'sources' in z else []\n        rr=[expected.index(s) for s in z['sources']] if expected else z.get('refs',[0])\n        assert v['refs']==rr and x['eventEvidence'][i]==z['evidence']\n    assert time['dynamic']['defaultProjection']=='story'\n    assert [v['projection'] for v in time['dynamic']['presets']]==['story','reading']\n    spec=dia['spec']\n    assert spec, 'empty diagram spec'\n    if dia['archetype']=='testimony':\n        carriers=index(spec['carriers'])\n        for row in spec['actions']:\n            assert row['carrier'] in carriers and row['evidence']=='primary'\n            assert row['locator'] in {v['locator'] for v in events.values()}\n    if dia['archetype']=='matrix':\n        assert all(len(row)==len(spec['columns']) for row in spec['cells'].values())\n    command=r'''const fs=require(\"node:fs\"), path=require(\"node:path\"), assert=require(\"node:assert/strict\");\nconst raw=fs.readFileSync(0,\"utf8\"), file=path.resolve(\"inline.json\");\nconst read=fs.readFileSync;\nfs.readFileSync=function(p,...args){return p===file ? raw : read.call(this,p,...args)};\nconst {worlds}=require(\"./engine/spec\").compile({spec:file});\nfs.readFileSync=read;\nconst [map,kin,time,plate]=worlds, g=kin.geography, t=time.geography, a=plate.geography;\nconst family=require(\"./atlas/render/genealogy\").prepare(g);\nconst cards=family.nodes.map(n=>[n.id,n._rect.x,n._rect.y,n._rect.w,n._rect.h]);\nfunction separate(rows){\n for(const [i,[id,x,y,w,h]] of rows.entries()){\n  assert(x>=0&&y>=0&&x+w<=1400&&y+h<=960,\"overflow \"+id);\n  for(const [key,l,u,m,n] of rows.slice(0,i))\n   assert(l+m+8<=x||x+w+8<=l||u+n+8<=y||y+h+8<=u,\"overlap \"+key+\" \"+id);\n }\n}\nseparate(g.bands.map(b=>[b.id,b.left,b.top,b.right-b.left,b.bottom-b.top]));\nseparate([...cards,...family.unions.map(u=>[u.id,u.at[0]-14,u.at[1]-14,28,28])]);\nfor(const [id,x,y,w,h] of cards){\n const node=g.nodes.find(n=>n.id===id),b=g.bands.find(b=>b.id===node.house);\n assert(b&&x>=b.left+8&&x+w<=b.right-8&&y>=b.top+32&&y+h<=b.bottom-8,\"card outside band \"+id);\n}\nconst layout=require(\"./atlas/render/timeline-layout\"),projections={};\nassert.deepEqual(t.dynamic.projections,[\"story\",\"reading\"]);\nfor(const preset of t.dynamic.presets){\n const result=layout.prepare(t,{presetId:preset.id});\n assert.equal(result._dynamic?.projection||\"story\",preset.projection);\n assert.equal(result.events.length,t.events.length);\n for(const [i,ev] of result.events.entries()){\n  const [l,u,r,b]=ev._labelBox;\n  assert(l>=0&&r<=1400&&u>=0&&b<=960,\"label overflow\");\n  for(const other of result.events.slice(0,i)){\n   const [x,y,z,w]=other._labelBox;\n   assert(x>=r||z<=l||y>=b||w<=u,\"label overlap\");\n  }\n }\n const entries=result.events.map(v=>[v.id,v.at]);\n const points=Object.fromEntries(entries);\n assert.equal(new Set(entries.map(v=>v[1].join())).size,entries.length,\"coincident event\");\n for(const [id,[x,y]] of entries)assert(x>0&&x<1400&&y>0&&y<960,id);\n projections[preset.projection]=points;\n}\nconst rd=require(\"./atlas/render/diagram\"),s=rd.buildScene(plate.styles.parchment,a,rd.prepare(a),plate);\nconst kind={testimony:\"carrier\",matrix:\"column\",cosmology:\"node\"}[a.archetype];\nconst anchors=s.hits.filter(h=>h.meta?.kind===kind&&(kind!=='column'||h.id.startsWith('col_'))).map(h=>[h.meta.entityId,h.at]);\nassert(anchors.length>=3,\"missing diagram anchors\");\nconst {renderThumbSVG}=require(\"./tools/build\");\nconst thumbnailBytes=worlds.map(w=>Buffer.byteLength(renderThumbSVG(w)));\nassert(thumbnailBytes.every(v=>v>0&&v<10000),\"thumbnail budget\");\nconsole.log(JSON.stringify({cards,projections,anchors,thumbnailBytes}));'''\n    run=subprocess.run(['node','-e',command],input=json.dumps(dict(version=1,maps=x['sheets'])),capture_output=True,text=True)\n    assert run.returncode==0,run.stderr\n    calculated=json.loads(run.stdout)\n    assert x['geometryProof']==calculated\n    assert [v['at'] for v in time['events']]==[calculated['projections']['story'][i] for i in events_here]\n    assert [z['at'] for z in dia['stops']]==[xy for _,xy in calculated['anchors']]\n    assert all(z['at']==calculated['projections']['story'][z['id']] for z in time['events'])\n    assert events_here['holiday']['certainty']=='disputed' and events_here['holiday']['date']=='1823-12'\n    assert events_here['moniteur']['t'] > events_here['javert']['t'] and events_here['moniteur']['t'] < events_here['marriage']['t']\n    assert stops[gaz['sewer']['label']]['at'][0]==stops[gaz['corinthe']['label']]['at'][0]\n    # Editorial choices that survive schema validation still require an explicit check.\n    assert [u['partners'] for u in kin['unions']]==[['then', 'mme'], ['fantine', 'felix'], ['mother', 'georges'], ['cosette', 'marius']]\n    assert [v['t'] for v in time['events']]==[3, 1, 4, 5, 2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 17, 20, 21]\n    assert [v['id'] for v in time['events']]==['arrival', 'admit', 'board', 'trial', 'debt', 'drapeau', 'holiday', 'install', 'will', 'unmask', 'dawn', 'mercy', 'carry', 'resume', 'strip', 'javert', 'marriage', 'confess', 'moniteur', 'proof', 'death']\n    assert hashlib.sha256(json.dumps(x['sheets'],sort_keys=True).encode()).hexdigest()=='cdb633e40ac565ec03b1d3a90f6fd5b4f2249a41d61a62c2509b8da4e7fe7f8d'\nverify(doc)\ndef reject(n):\n    bad=copy.deepcopy(doc)\n    a,g,t,p=bad['sheets']\n    gg,tt,dd=g['geography'],t['geography'],p['geography']\n    if n==0: a['books'][0]['routes'][0]['stops'][0]='unknown'\n    if n==1: next(iter(a['places']['settlements'].values()))['at'][0]=1401\n    if n==2: gg['nodes'][1]['at']=gg['nodes'][0]['at'][:]\n    if n==3: gg['bands'][1]['top']=gg['bands'][0]['bottom']-5\n    if n==4: gg['unions'][0]['at']=gg['nodes'][0]['at'][:]\n    if n==5: gg['unions'][0]['partners'][0]='missing'\n    if n==6: tt['events'][0]['track']='missing'\n    if n==7: tt['events'][1]['readingOrder']=1\n    if n==8: tt['events'][0]['refs']=[10000]\n    if n==9: tt['dynamic']['presets'][1]['projection']='dual'\n    if n==10: dd['stops'][0]['at'][0]+=12\n    if n==11: dd['spec']={}\n    if n==12: x=tt['events'][0];x['t']+=1\n    if n==13: bad['eventEvidence'][tt['events'][0]['id']]='secondary'\n    try: verify(bad)\n    except AssertionError:\n        return\n    raise AssertionError('mutation survived '+str(n))\nfor j in range(14):reject(j)\nprint('PASS 14')\n"
+}

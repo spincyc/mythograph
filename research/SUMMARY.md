@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 382 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 387 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
@@ -43,6 +43,12 @@ Six editions supply 145 observations and 18 proposed plates. Keep Ani’s seven 
 These six dossiers add 113 observations and 18 plate proposals. Water Margin records all 108 names in the selected recension. Use Gutenberg 51880 for the Jātaka sample. Sundiata keeps two secondary accounts separate. The Kebra Nagast replay now verifies chapter text independently of changing page scripts.
 
 [water-margin](expansion-v7/water-margin.md) · [pillow-book](expansion-v7/pillow-book.md) · [jataka-tales](expansion-v7/jataka-tales.md) · [martin-fierro](expansion-v7/martin-fierro.md) · [os-sertoes](expansion-v7/os-sertoes.md) · [sundiata](expansion-v7/sundiata.md)
+
+### Wave 39 · Compile twenty sheets from Paradise Lost to Les Misérables
+
+Five four-sheet collections compile with the live engine. Place 55 cards and replay 91 events in story and reading order. Keep Paradise Lost, Hamlet and the Paris sewer schematic. Use the calibrated reference parallels for Frankenstein and War and Peace.
+
+[paradise-lost](blueprints/paradise-lost.md) · [frankenstein](blueprints/frankenstein.md) · [hamlet](blueprints/hamlet.md) · [war-and-peace](blueprints/war-and-peace.md) · [les-miserables](blueprints/les-miserables.md)
 
 ## Waves 29–35
 

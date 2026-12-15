@@ -1,0 +1,2344 @@
+{
+  "id": "blueprint-paradise-lost",
+  "title": "Paradise Lost · Two ways across Chaos",
+  "summary": "Travel from the lake to the garden before opening the causeway in Book X. Switch the timeline to reading order to separate the nine-day descent from the measured pause that opens the poem.",
+  "starter": "research/expansion-v2/paradise-lost.json",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "confidence": "Primary locators follow the selected edition. Story ranks, spatial joins and analytical groupings are editorial. The v1 compiler and default renderer layouts are checked offline.",
+  "edition": "Milton, twelve-book text, Gutenberg 26",
+  "citations": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/26/pg26.txt",
+      "label": "Milton, Paradise Lost, twelve-book text, Gutenberg 26",
+      "type": "primary"
+    }
+  ],
+  "evidence": {
+    "primary": "Quoted scope is the narrative act or record identified in the starter, including a reported claim.",
+    "secondary": "Where used, external geographic controls give modern context.",
+    "inferred": "Coordinates, ranks, editorial route joins, bands and analytical selections.",
+    "disputed": "A contested attribution or reading stays local to its witness."
+  },
+  "sheets": [
+    {
+      "version": 1,
+      "title": "Paradise Lost",
+      "author": "John Milton",
+      "category": "Classical & mythic",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "places": {
+        "settlements": {
+          "Heaven": {
+            "at": [
+              458,
+              141
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Burning lake": {
+            "at": [
+              204,
+              846
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Pandemonium": {
+            "at": [
+              487,
+              810
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Gates of Hell": {
+            "at": [
+              660,
+              686
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Chaos": {
+            "at": [
+              270,
+              490
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Created world": {
+            "at": [
+              484,
+              286
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Sun": {
+            "at": [
+              391,
+              353
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Earth": {
+            "at": [
+              573,
+              423
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Garden in Eden": {
+            "at": [
+              1074,
+              375
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Bower": {
+            "at": [
+              1200,
+              504
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Forbidden tree": {
+            "at": [
+              953,
+              532
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Mountain of vision": {
+            "at": [
+              1110,
+              292
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Eastern exit": {
+            "at": [
+              1258,
+              649
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          }
+        },
+        "regions": {
+          "Eden inset": [
+            824,
+            190,
+            540,
+            558
+          ],
+          "Three realms": [
+            38,
+            64,
+            764,
+            838
+          ]
+        },
+        "titles": {}
+      },
+      "books": [
+        {
+          "title": "The pendant world",
+          "unit": "overview",
+          "limits": "Editorial selections. Open each route note for scope and omissions.",
+          "sources": [
+            "https://www.gutenberg.org/cache/epub/26/pg26.txt"
+          ],
+          "routes": [
+            {
+              "name": "Satan",
+              "stops": [
+                "Burning lake",
+                "Pandemonium",
+                "Gates of Hell",
+                "Chaos",
+                "Created world",
+                "Sun",
+                "Earth",
+                "Garden in Eden",
+                "Bower"
+              ],
+              "note": "Books I–IV. The line into Eden crosses an inset boundary.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Sin and Death",
+              "stops": [
+                "Gates of Hell",
+                "Created world"
+              ],
+              "note": "Book X, 301–350. A lasting passage across the abyss.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Adam",
+              "stops": [
+                "Garden in Eden",
+                "Mountain of vision",
+                "Garden in Eden",
+                "Eastern exit"
+              ],
+              "note": "Books XI–XII. Adam sees future places from the mountain before leaving Eden.",
+              "refs": [
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "paradise-lost",
+      "name": "Paradise Lost · The pendant world",
+      "geography": {
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/26/pg26.txt"
+        ],
+        "chart": "elevation",
+        "allEstimated": true,
+        "note": "Satan crosses Chaos in Book II. The second route begins at the gates and represents the later construction in X. Keep the bridge off the fixed background so the earlier traveller has to cross without it. Eden occupies a magnified inset at right. No angle or length on this section establishes an orbit.",
+        "horizon": 950,
+        "panels": {
+          "x": [
+            816
+          ]
+        },
+        "cartouche": [
+          1160,
+          85
+        ],
+        "scale": {
+          "label": "SCHEMATIC"
+        },
+        "strata": [
+          {
+            "label": "Heaven",
+            "kind": "sky",
+            "top": 45,
+            "bottom": 184,
+            "left": 18,
+            "right": 1382
+          },
+          {
+            "label": "Chaos and the created world",
+            "kind": "cloud",
+            "top": 184,
+            "bottom": 675,
+            "left": 18,
+            "right": 1382
+          },
+          {
+            "label": "Hell",
+            "kind": "subterranean",
+            "top": 675,
+            "bottom": 915,
+            "left": 18,
+            "right": 1382
+          }
+        ],
+        "structures": [
+          {
+            "points": [
+              [
+                347,
+                265
+              ],
+              [
+                500,
+                219
+              ],
+              [
+                628,
+                260
+              ],
+              [
+                703,
+                378
+              ],
+              [
+                611,
+                491
+              ],
+              [
+                449,
+                525
+              ],
+              [
+                311,
+                400
+              ]
+            ],
+            "kind": "glass",
+            "hatch": "horizontal"
+          },
+          {
+            "points": [
+              [
+                100,
+                886
+              ],
+              [
+                178,
+                788
+              ],
+              [
+                379,
+                749
+              ],
+              [
+                608,
+                741
+              ],
+              [
+                659,
+                676
+              ],
+              [
+                717,
+                680
+              ],
+              [
+                782,
+                898
+              ]
+            ],
+            "kind": "foundation",
+            "hatch": "diagonal"
+          },
+          {
+            "points": [
+              [
+                866,
+                365
+              ],
+              [
+                1112,
+                213
+              ],
+              [
+                1314,
+                405
+              ],
+              [
+                1300,
+                674
+              ],
+              [
+                980,
+                677
+              ],
+              [
+                866,
+                575
+              ]
+            ],
+            "kind": "interior",
+            "hatch": "none"
+          }
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                500,
+                184
+              ],
+              [
+                500,
+                219
+              ]
+            ],
+            "kind": "cable",
+            "name": "Suspension"
+          },
+          {
+            "points": [
+              [
+                1260,
+                670
+              ],
+              [
+                981,
+                670
+              ],
+              [
+                865,
+                575
+              ],
+              [
+                866,
+                365
+              ],
+              [
+                1112,
+                213
+              ],
+              [
+                1314,
+                405
+              ],
+              [
+                1302,
+                611
+              ]
+            ],
+            "kind": "wall",
+            "name": "Enclosure"
+          }
+        ]
+      },
+      "passages": [
+        {
+          "from": "Gates of Hell",
+          "to": "Chaos",
+          "via": [
+            [
+              465,
+              613
+            ]
+          ],
+          "mode": "air",
+          "directed": true
+        },
+        {
+          "from": "Gates of Hell",
+          "to": "Created world",
+          "via": [
+            [
+              720,
+              558
+            ],
+            [
+              740,
+              376
+            ]
+          ],
+          "mode": "portal",
+          "directed": true
+        },
+        {
+          "from": "Earth",
+          "to": "Garden in Eden",
+          "via": [
+            [
+              818,
+              413
+            ]
+          ],
+          "mode": "portal",
+          "directed": true
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "title": "Paradise Lost",
+      "author": "John Milton",
+      "category": "Classical & mythic",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "places": {},
+      "books": [
+        {
+          "title": "Origin and kinship",
+          "unit": "overview",
+          "limits": "Editorial selections. Open each route note for scope and omissions.",
+          "sources": [
+            "https://www.gutenberg.org/cache/epub/26/pg26.txt"
+          ],
+          "routes": [
+            {
+              "name": "Heaven · divine address",
+              "stops": [
+                "Father",
+                "Son"
+              ],
+              "note": "Card order within an editorial row.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Sin’s account · speakers",
+              "stops": [
+                "Satan",
+                "Sin"
+              ],
+              "note": "Card order within an editorial row.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Sin’s account · child",
+              "stops": [
+                "Death"
+              ],
+              "note": "Card order within an editorial row.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Garden · spouses",
+              "stops": [
+                "Adam",
+                "Eve"
+              ],
+              "note": "Card order within an editorial row.",
+              "refs": [
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "paradise-lost-genealogy",
+      "name": "Paradise Lost · Origin and kinship",
+      "geography": {
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/26/pg26.txt"
+        ],
+        "chart": "genealogy",
+        "note": "Read the infernal family as Sin’s retrospective speech at the gate. The incest marker identifies the relationship in that account. The divine connection uses its own edge type. The lower band gives Adam and Eve as a separate couple.",
+        "cartouche": [
+          249,
+          36
+        ],
+        "houses": [
+          {
+            "id": "row-1",
+            "name": "Heaven · divine address",
+            "color": "#355d77",
+            "note": "Editorial grouping for the sheet."
+          },
+          {
+            "id": "row-2",
+            "name": "Sin’s account · speakers",
+            "color": "#8e3d33",
+            "note": "Editorial grouping for the sheet."
+          },
+          {
+            "id": "row-3",
+            "name": "Sin’s account · child",
+            "color": "#506744",
+            "note": "Editorial grouping for the sheet."
+          },
+          {
+            "id": "row-4",
+            "name": "Garden · spouses",
+            "color": "#824a66",
+            "note": "Editorial grouping for the sheet."
+          }
+        ],
+        "nodes": [
+          {
+            "id": "father",
+            "name": "Father",
+            "kind": "god",
+            "house": "row-1",
+            "at": [
+              492,
+              189
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 3 · offer",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 3"
+          },
+          {
+            "id": "son",
+            "name": "Son",
+            "kind": "god",
+            "house": "row-1",
+            "at": [
+              918,
+              189
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 10 · judgment",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 10"
+          },
+          {
+            "id": "satan",
+            "name": "Satan",
+            "kind": "person",
+            "house": "row-2",
+            "at": [
+              462,
+              399
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 9 · temptation",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 9"
+          },
+          {
+            "id": "sin",
+            "name": "Sin",
+            "kind": "person",
+            "house": "row-2",
+            "at": [
+              942,
+              399
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 2 · autobiography",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 2"
+          },
+          {
+            "id": "death",
+            "name": "Death",
+            "kind": "person",
+            "house": "row-3",
+            "at": [
+              702,
+              609
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 2 · autobiography",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 2"
+          },
+          {
+            "id": "adam",
+            "name": "Adam",
+            "kind": "person",
+            "house": "row-4",
+            "at": [
+              426,
+              819
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 11 · vision",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 11"
+          },
+          {
+            "id": "eve",
+            "name": "Eve",
+            "kind": "person",
+            "house": "row-4",
+            "at": [
+              976,
+              819
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 10 · judgment",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 10"
+          }
+        ],
+        "bands": [
+          {
+            "id": "row-1",
+            "label": "Heaven · divine address",
+            "left": 26,
+            "right": 1374,
+            "top": 78,
+            "bottom": 274,
+            "kind": "program",
+            "tint": "#355d77"
+          },
+          {
+            "id": "row-2",
+            "label": "Sin’s account · speakers",
+            "left": 26,
+            "right": 1374,
+            "top": 288,
+            "bottom": 484,
+            "kind": "program",
+            "tint": "#8e3d33"
+          },
+          {
+            "id": "row-3",
+            "label": "Sin’s account · child",
+            "left": 26,
+            "right": 1374,
+            "top": 498,
+            "bottom": 694,
+            "kind": "program",
+            "tint": "#506744"
+          },
+          {
+            "id": "row-4",
+            "label": "Garden · spouses",
+            "left": 26,
+            "right": 1374,
+            "top": 708,
+            "bottom": 904,
+            "kind": "program",
+            "tint": "#824a66"
+          }
+        ],
+        "unions": [
+          {
+            "id": "bond-1",
+            "partners": [
+              "satan",
+              "sin"
+            ],
+            "at": [
+              702.0,
+              399.0
+            ],
+            "kind": "incest",
+            "children": [
+              "death"
+            ],
+            "certainty": "canonical",
+            "note": "Book II, Sin’s account of Death.",
+            "busY": 464.0
+          },
+          {
+            "id": "bond-2",
+            "partners": [
+              "adam",
+              "eve"
+            ],
+            "at": [
+              701.0,
+              819.0
+            ],
+            "kind": "marriage",
+            "children": [],
+            "certainty": "canonical",
+            "note": "Book VIII, Adam’s memory."
+          }
+        ],
+        "edges": [
+          {
+            "from": "satan",
+            "to": "sin",
+            "kind": "parent",
+            "label": "Sin’s account",
+            "certainty": "canonical",
+            "note": "Book II, 727–814, before the birth of Death.",
+            "via": [
+              [
+                462,
+                343
+              ],
+              [
+                942,
+                343
+              ]
+            ]
+          },
+          {
+            "from": "father",
+            "to": "son",
+            "kind": "divine",
+            "label": "Father and Son",
+            "certainty": "canonical",
+            "note": "Book III, the offer."
+          }
+        ],
+        "dynamic": {
+          "presets": [
+            {
+              "id": "atlas",
+              "label": "All relations",
+              "mode": "atlas",
+              "edgeLens": "all"
+            },
+            {
+              "id": "focus",
+              "label": "Focus on Sin",
+              "mode": "cone",
+              "direction": "both",
+              "focusId": "sin",
+              "depth": 3,
+              "edgeLens": "all"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": 1,
+      "title": "Paradise Lost",
+      "author": "John Milton",
+      "category": "Classical & mythic",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "places": {},
+      "books": [
+        {
+          "title": "Selected scenes",
+          "unit": "overview",
+          "limits": "Editorial selections. Open each route note for scope and omissions.",
+          "sources": [
+            "https://www.gutenberg.org/cache/epub/26/pg26.txt"
+          ],
+          "routes": [
+            {
+              "name": "Disclosure order",
+              "stops": [
+                "Stunned on the lake",
+                "Assembly",
+                "Gates open",
+                "Entry into Eden",
+                "Raphael’s visit",
+                "Abdiel refuses",
+                "Intervention",
+                "Nine days falling",
+                "Seventh day",
+                "Eve takes fruit",
+                "Adam joins her",
+                "Causeway",
+                "Ascent",
+                "Deluge in vision",
+                "Departure"
+              ],
+              "note": "Read by edition sequence.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Story bands",
+              "stops": [
+                "Abdiel refuses",
+                "Intervention",
+                "Nine days falling",
+                "Stunned on the lake",
+                "Seventh day",
+                "Assembly",
+                "Gates open",
+                "Entry into Eden",
+                "Raphael’s visit",
+                "Eve takes fruit",
+                "Adam joins her",
+                "Causeway",
+                "Ascent",
+                "Departure",
+                "Deluge in vision"
+              ],
+              "note": "One traversal of inferred bands. A shared band has no internal clock.",
+              "refs": [
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "paradise-lost-timeline",
+      "name": "Paradise Lost · Story and disclosure",
+      "geography": {
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/26/pg26.txt"
+        ],
+        "chart": "timeline",
+        "archetype": "chronicle",
+        "cartouche": [
+          249,
+          36
+        ],
+        "scale": {
+          "unit": "rank",
+          "xLeft": 165,
+          "xRight": 1360,
+          "segments": [
+            {
+              "id": "rank",
+              "t0": 0,
+              "t1": 15,
+              "mode": "linear"
+            }
+          ]
+        },
+        "axis": {
+          "y": 124,
+          "xLeft": 165,
+          "xRight": 1360,
+          "label": "STORY RANK",
+          "ticks": [
+            {
+              "t": 1,
+              "label": "1",
+              "major": true
+            },
+            {
+              "t": 2,
+              "label": "2",
+              "major": true
+            },
+            {
+              "t": 3,
+              "label": "3",
+              "major": true
+            },
+            {
+              "t": 4,
+              "label": "4",
+              "major": true
+            },
+            {
+              "t": 5,
+              "label": "5",
+              "major": true
+            },
+            {
+              "t": 6,
+              "label": "6",
+              "major": true
+            },
+            {
+              "t": 7,
+              "label": "7",
+              "major": true
+            },
+            {
+              "t": 8,
+              "label": "8",
+              "major": true
+            },
+            {
+              "t": 9,
+              "label": "9",
+              "major": true
+            },
+            {
+              "t": 10,
+              "label": "10",
+              "major": true
+            },
+            {
+              "t": 11,
+              "label": "11",
+              "major": true
+            },
+            {
+              "t": 12,
+              "label": "12",
+              "major": true
+            },
+            {
+              "t": 13,
+              "label": "13",
+              "major": true
+            },
+            {
+              "t": 14,
+              "label": "14",
+              "major": true
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "hell",
+            "label": "Infernal route",
+            "yTop": 156,
+            "yBottom": 320,
+            "xLeft": 165,
+            "xRight": 1360,
+            "tint": "#355d77",
+            "kind": "thread"
+          },
+          {
+            "id": "memory",
+            "label": "Angelic history",
+            "yTop": 336,
+            "yBottom": 500,
+            "xLeft": 165,
+            "xRight": 1360,
+            "tint": "#8e3d33",
+            "kind": "thread"
+          },
+          {
+            "id": "garden",
+            "label": "Garden",
+            "yTop": 516,
+            "yBottom": 680,
+            "xLeft": 165,
+            "xRight": 1360,
+            "tint": "#506744",
+            "kind": "thread"
+          },
+          {
+            "id": "vision",
+            "label": "Future vision",
+            "yTop": 696,
+            "yBottom": 860,
+            "xLeft": 165,
+            "xRight": 1360,
+            "tint": "#824a66",
+            "kind": "thread"
+          }
+        ],
+        "events": [
+          {
+            "id": "wait",
+            "name": "Stunned on the lake",
+            "t": 4,
+            "readingOrder": 1,
+            "date": "Book 1",
+            "track": "hell",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 1 · 44–58",
+            "note": "The fallen lie stunned for nine equivalents of human day and night.",
+            "major": true,
+            "at": [
+              483.7,
+              254.7
+            ]
+          },
+          {
+            "id": "council",
+            "name": "Assembly",
+            "t": 5,
+            "readingOrder": 2,
+            "date": "Book 1",
+            "track": "hell",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 1 · 752–798",
+            "note": "The fallen assemble.",
+            "major": true,
+            "at": [
+              563.3,
+              254.7
+            ]
+          },
+          {
+            "id": "open",
+            "name": "Gates open",
+            "t": 6,
+            "readingOrder": 3,
+            "date": "Book 2",
+            "track": "hell",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 2 · Sin opens the gates",
+            "note": "Departure becomes possible.",
+            "major": true,
+            "at": [
+              643,
+              254.7
+            ]
+          },
+          {
+            "id": "trespass",
+            "name": "Entry into Eden",
+            "t": 7,
+            "readingOrder": 4,
+            "date": "Book 4",
+            "track": "garden",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 4 · entry over the enclosure",
+            "note": "Satan enters outside the authorized gate.",
+            "major": true,
+            "at": [
+              722.7,
+              663.6
+            ]
+          },
+          {
+            "id": "meal",
+            "name": "Raphael’s visit",
+            "t": 8,
+            "readingOrder": 5,
+            "date": "Book 5",
+            "track": "garden",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 5 · Raphael’s visit",
+            "note": "A warning becomes a conversation.",
+            "major": true,
+            "at": [
+              802.3,
+              663.6
+            ]
+          },
+          {
+            "id": "refusal",
+            "name": "Abdiel refuses",
+            "t": 1,
+            "readingOrder": 6,
+            "date": "Book 5",
+            "track": "memory",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 5 · 805 to close",
+            "note": "Raphael describes Abdiel’s refusal to follow the rebels.",
+            "major": true,
+            "at": [
+              244.7,
+              451.6
+            ]
+          },
+          {
+            "id": "rout",
+            "name": "Intervention",
+            "t": 2,
+            "readingOrder": 7,
+            "date": "Book 6",
+            "track": "memory",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 6 · 699 onward",
+            "note": "The Son intervenes after two days of conflict.",
+            "major": true,
+            "at": [
+              324.3,
+              451.6
+            ]
+          },
+          {
+            "id": "fall",
+            "name": "Nine days falling",
+            "t": 3,
+            "readingOrder": 8,
+            "date": "Book 6",
+            "track": "memory",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 6 · 871–879",
+            "note": "Raphael counts nine days of falling.",
+            "major": true,
+            "at": [
+              404,
+              451.6
+            ]
+          },
+          {
+            "id": "creation",
+            "name": "Seventh day",
+            "t": 4,
+            "readingOrder": 9,
+            "date": "Book 7",
+            "track": "memory",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 7 · days of creation, ending 581–592",
+            "note": "Raphael’s account reaches the rest of the seventh day.",
+            "major": true,
+            "at": [
+              483.7,
+              451.6
+            ]
+          },
+          {
+            "id": "eat",
+            "name": "Eve takes fruit",
+            "t": 9,
+            "readingOrder": 10,
+            "date": "Book 9",
+            "track": "garden",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 9 · 780–794",
+            "note": "Eve takes the fruit.",
+            "major": true,
+            "at": [
+              882,
+              663.6
+            ]
+          },
+          {
+            "id": "join",
+            "name": "Adam joins her",
+            "t": 10,
+            "readingOrder": 11,
+            "date": "Book 9",
+            "track": "garden",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 9 · 996–1004",
+            "note": "Adam chooses to share her condition.",
+            "major": true,
+            "at": [
+              961.7,
+              663.6
+            ]
+          },
+          {
+            "id": "bridge",
+            "name": "Causeway",
+            "t": 11,
+            "readingOrder": 12,
+            "date": "Book 10",
+            "track": "hell",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 10 · bridge completed, 301–350",
+            "note": "Sin and Death make the crossing repeatable.",
+            "major": true,
+            "at": [
+              1041.3,
+              254.7
+            ]
+          },
+          {
+            "id": "height",
+            "name": "Ascent",
+            "t": 12,
+            "readingOrder": 13,
+            "date": "Book 11",
+            "track": "garden",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 11 · Michael leads Adam upward",
+            "note": "A vantage point opens onto descendants.",
+            "major": true,
+            "at": [
+              1121,
+              663.6
+            ]
+          },
+          {
+            "id": "flood",
+            "name": "Deluge in vision",
+            "t": 14,
+            "readingOrder": 14,
+            "date": "Book 11",
+            "track": "vision",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 11 · 748–850",
+            "note": "Michael shows the deluge in prospect.",
+            "major": true,
+            "at": [
+              1280.3,
+              851.7
+            ]
+          },
+          {
+            "id": "exit",
+            "name": "Departure",
+            "t": 13,
+            "readingOrder": 15,
+            "date": "Book 12",
+            "track": "garden",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 12 · 625–649",
+            "note": "The pair leave together.",
+            "major": true,
+            "at": [
+              1200.7,
+              663.6
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "meal",
+            "to": "refusal",
+            "kind": "retrograde",
+            "certainty": "inferred",
+            "label": "Earlier war",
+            "refs": [
+              0
+            ],
+            "locator": "Book 5 · Raphael’s visit / Book 5 · 805 to close"
+          },
+          {
+            "from": "flood",
+            "to": "exit",
+            "kind": "retrograde",
+            "certainty": "inferred",
+            "label": "Return from vision",
+            "refs": [
+              0
+            ],
+            "locator": "Book 11 · 748–850 / Book 12 · 625–649"
+          }
+        ],
+        "dynamic": {
+          "defaultProjection": "story",
+          "projections": [
+            "story",
+            "reading"
+          ],
+          "timeUnit": "Editorial rank",
+          "playheadLabel": "Selected scene",
+          "presets": [
+            {
+              "id": "story",
+              "label": "Story bands",
+              "projection": "story",
+              "linkFilter": "all"
+            },
+            {
+              "id": "reading",
+              "label": "Disclosure order",
+              "projection": "reading",
+              "linkFilter": "none"
+            }
+          ]
+        },
+        "note": "The first nine belongs to a pause at the lake. Raphael later counts the fall itself. Story ranks are local to this selection. A tie allows several unresolved intervals. The flood lies beyond the exit on the projected axis, even though Adam sees it before leaving.",
+        "calendar": "Human day equivalents and reported intervals",
+        "chronology": {
+          "basis": "Rank the selected scenes only. Story bands are inferred. Reading order follows the cited passages.",
+          "uncertainty": "The first nine belongs to a pause at the lake. Raphael later counts the fall itself. Story ranks are local to this selection. A tie allows several unresolved intervals. The flood lies beyond the exit on the projected axis, even though Adam sees it before leaving.",
+          "refs": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "version": 1,
+      "title": "Paradise Lost",
+      "author": "John Milton",
+      "category": "Classical & mythic",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "places": {},
+      "books": [],
+      "id": "paradise-lost-cosmology",
+      "name": "Paradise Lost · Access to the created world",
+      "geography": {
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/26/pg26.txt"
+        ],
+        "chart": "diagram",
+        "archetype": "cosmology",
+        "kicker": "MYTHOGRAPH · COSMOLOGY",
+        "subtitle": "Access to the created world",
+        "edition": "Milton, twelve-book text, Gutenberg 26",
+        "note": "The wheel indexes stages of access clockwise. Its angle is an editorial ordering. Follow the radial labels to the matrix and compare the temporary passage in II with the later bridge in X.",
+        "spec": {
+          "meta": {
+            "title": "Paradise Lost · Passage and permission",
+            "subtitle": "From the gates of Hell to the eastern exit",
+            "footerLeft": "Milton · Gutenberg 26 · Books II–XII"
+          },
+          "astrolabe": {
+            "panelTitle": "Access index",
+            "panelSubtitle": "Sites and thresholds in reading order",
+            "core": {
+              "id": "eden",
+              "title": [
+                "EDEN"
+              ],
+              "subtitle": "Book IV",
+              "rFrac": 0.17,
+              "color": "#325a44",
+              "note": "Garden in Eden."
+            },
+            "boundary": {
+              "rInFrac": 0.94,
+              "rOutFrac": 1,
+              "topLabel": "CHAOS",
+              "bottomLabel": "OUTER ABYSS",
+              "color": "#744235"
+            },
+            "rings": [
+              {
+                "id": "garden",
+                "rInFrac": 0.24,
+                "rOutFrac": 0.33,
+                "topLabel": "EARTH",
+                "bottomLabel": "WORLD WITHIN",
+                "color": "#476449",
+                "note": "Garden within Earth, Book IV."
+              },
+              {
+                "id": "world",
+                "rInFrac": 0.4,
+                "rOutFrac": 0.49,
+                "topLabel": "CREATED WORLD",
+                "bottomLabel": "PENDANT",
+                "color": "#885738",
+                "note": "Book II, final view."
+              }
+            ],
+            "nodes": [
+              {
+                "id": "open",
+                "name": "Gates",
+                "aspect": "Book 2",
+                "angle": 30,
+                "kind": "human",
+                "color": "#824a66",
+                "note": "Departure becomes possible.",
+                "badges": [
+                  "Book 2 · Sin opens the gates"
+                ],
+                "refs": [
+                  0
+                ],
+                "evidence": "primary"
+              },
+              {
+                "id": "pendant",
+                "name": "World",
+                "aspect": "Book 2",
+                "angle": 90,
+                "kind": "human",
+                "color": "#885738",
+                "note": "The world appears suspended from the Empyreal region.",
+                "badges": [
+                  "Book 2 · 1047–1055"
+                ],
+                "refs": [
+                  0
+                ],
+                "evidence": "primary"
+              },
+              {
+                "id": "sun",
+                "name": "Sun",
+                "aspect": "Book 3",
+                "angle": 150,
+                "kind": "human",
+                "color": "#476449",
+                "note": "A disguised visitor elicits directions from Uriel.",
+                "badges": [
+                  "Book 3 · 637–742"
+                ],
+                "refs": [
+                  0
+                ],
+                "evidence": "primary"
+              },
+              {
+                "id": "trespass",
+                "name": "Eden",
+                "aspect": "Book 4",
+                "angle": 210,
+                "kind": "human",
+                "color": "#824a66",
+                "note": "Satan enters outside the authorized gate.",
+                "badges": [
+                  "Book 4 · entry over the enclosure"
+                ],
+                "refs": [
+                  0
+                ],
+                "evidence": "primary"
+              },
+              {
+                "id": "bridge",
+                "name": "Bridge",
+                "aspect": "Book 10",
+                "angle": 270,
+                "kind": "human",
+                "color": "#885738",
+                "note": "Sin and Death make the crossing repeatable.",
+                "badges": [
+                  "Book 10 · bridge completed, 301–350"
+                ],
+                "refs": [
+                  0
+                ],
+                "evidence": "primary"
+              },
+              {
+                "id": "exit",
+                "name": "East",
+                "aspect": "Book 12",
+                "angle": 330,
+                "kind": "human",
+                "color": "#476449",
+                "note": "The pair leave together.",
+                "badges": [
+                  "Book 12 · 625–649"
+                ],
+                "refs": [
+                  0
+                ],
+                "evidence": "primary"
+              }
+            ]
+          },
+          "matrix": {
+            "panelTitle": "Crossings",
+            "panelSubtitle": "Compare acts with their conditions",
+            "rowHeaderTitle": "SITE",
+            "rowHeaderSub": "Book",
+            "columns": [
+              {
+                "id": "who",
+                "title": "ACTOR"
+              },
+              {
+                "id": "act",
+                "title": "ACTION"
+              },
+              {
+                "id": "condition",
+                "title": "CONDITION"
+              }
+            ],
+            "rows": [
+              {
+                "id": "access-open",
+                "prefix": "Book 2",
+                "name": "Gates",
+                "sub": "Passage 1",
+                "color": "#824a66",
+                "relatedIds": [
+                  "open"
+                ],
+                "note": "Book 2 · Sin opens the gates",
+                "cells": {
+                  "who": {
+                    "state": "occupied",
+                    "label": [
+                      "Sin"
+                    ],
+                    "note": "Departure becomes possible.",
+                    "relatedIds": [
+                      "open"
+                    ],
+                    "evidence": "inferred"
+                  },
+                  "act": {
+                    "state": "occupied",
+                    "label": [
+                      "Unlocks"
+                    ],
+                    "note": "Departure becomes possible.",
+                    "relatedIds": [
+                      "open"
+                    ],
+                    "evidence": "inferred"
+                  },
+                  "condition": {
+                    "state": "occupied",
+                    "label": [
+                      "Keys"
+                    ],
+                    "note": "Departure becomes possible.",
+                    "relatedIds": [
+                      "open"
+                    ],
+                    "evidence": "inferred"
+                  }
+                }
+              },
+              {
+                "id": "access-pendant",
+                "prefix": "Book 2",
+                "name": "World",
+                "sub": "Passage 2",
+                "color": "#885738",
+                "relatedIds": [
+                  "pendant"
+                ],
+                "note": "Book 2 · 1047–1055",
+                "cells": {
+                  "who": {
+                    "state": "occupied",
+                    "label": [
+                      "Satan"
+                    ],
+                    "note": "The world appears suspended from the Empyreal region.",
+                    "relatedIds": [
+                      "pendant"
+                    ],
+                    "evidence": "inferred"
+                  },
+                  "act": {
+                    "state": "occupied",
+                    "label": [
+                      "Approaches"
+                    ],
+                    "note": "The world appears suspended from the Empyreal region.",
+                    "relatedIds": [
+                      "pendant"
+                    ],
+                    "evidence": "inferred"
+                  },
+                  "condition": {
+                    "state": "occupied",
+                    "label": [
+                      "First flight"
+                    ],
+                    "note": "The world appears suspended from the Empyreal region.",
+                    "relatedIds": [
+                      "pendant"
+                    ],
+                    "evidence": "inferred"
+                  }
+                }
+              },
+              {
+                "id": "access-sun",
+                "prefix": "Book 3",
+                "name": "Sun",
+                "sub": "Passage 3",
+                "color": "#476449",
+                "relatedIds": [
+                  "sun"
+                ],
+                "note": "Book 3 · 637–742",
+                "cells": {
+                  "who": {
+                    "state": "occupied",
+                    "label": [
+                      "Uriel"
+                    ],
+                    "note": "A disguised visitor elicits directions from Uriel.",
+                    "relatedIds": [
+                      "sun"
+                    ],
+                    "evidence": "inferred"
+                  },
+                  "act": {
+                    "state": "occupied",
+                    "label": [
+                      "Directs"
+                    ],
+                    "note": "A disguised visitor elicits directions from Uriel.",
+                    "relatedIds": [
+                      "sun"
+                    ],
+                    "evidence": "inferred"
+                  },
+                  "condition": {
+                    "state": "occupied",
+                    "label": [
+                      "Disguise"
+                    ],
+                    "note": "A disguised visitor elicits directions from Uriel.",
+                    "relatedIds": [
+                      "sun"
+                    ],
+                    "evidence": "inferred"
+                  }
+                }
+              },
+              {
+                "id": "access-trespass",
+                "prefix": "Book 4",
+                "name": "Eden",
+                "sub": "Passage 4",
+                "color": "#824a66",
+                "relatedIds": [
+                  "trespass"
+                ],
+                "note": "Book 4 · entry over the enclosure",
+                "cells": {
+                  "who": {
+                    "state": "occupied",
+                    "label": [
+                      "Satan"
+                    ],
+                    "note": "Satan enters outside the authorized gate.",
+                    "relatedIds": [
+                      "trespass"
+                    ],
+                    "evidence": "inferred"
+                  },
+                  "act": {
+                    "state": "occupied",
+                    "label": [
+                      "Leaps in"
+                    ],
+                    "note": "Satan enters outside the authorized gate.",
+                    "relatedIds": [
+                      "trespass"
+                    ],
+                    "evidence": "inferred"
+                  },
+                  "condition": {
+                    "state": "occupied",
+                    "label": [
+                      "No leave"
+                    ],
+                    "note": "Satan enters outside the authorized gate.",
+                    "relatedIds": [
+                      "trespass"
+                    ],
+                    "evidence": "inferred"
+                  }
+                }
+              },
+              {
+                "id": "access-bridge",
+                "prefix": "Book 10",
+                "name": "Bridge",
+                "sub": "Passage 5",
+                "color": "#885738",
+                "relatedIds": [
+                  "bridge"
+                ],
+                "note": "Book 10 · bridge completed, 301–350",
+                "cells": {
+                  "who": {
+                    "state": "occupied",
+                    "label": [
+                      "Sin and Death"
+                    ],
+                    "note": "Sin and Death make the crossing repeatable.",
+                    "relatedIds": [
+                      "bridge"
+                    ],
+                    "evidence": "inferred"
+                  },
+                  "act": {
+                    "state": "occupied",
+                    "label": [
+                      "Build"
+                    ],
+                    "note": "Sin and Death make the crossing repeatable.",
+                    "relatedIds": [
+                      "bridge"
+                    ],
+                    "evidence": "inferred"
+                  },
+                  "condition": {
+                    "state": "occupied",
+                    "label": [
+                      "After the fall"
+                    ],
+                    "note": "Sin and Death make the crossing repeatable.",
+                    "relatedIds": [
+                      "bridge"
+                    ],
+                    "evidence": "inferred"
+                  }
+                }
+              },
+              {
+                "id": "access-exit",
+                "prefix": "Book 12",
+                "name": "East",
+                "sub": "Passage 6",
+                "color": "#476449",
+                "relatedIds": [
+                  "exit"
+                ],
+                "note": "Book 12 · 625–649",
+                "cells": {
+                  "who": {
+                    "state": "occupied",
+                    "label": [
+                      "Adam and Eve"
+                    ],
+                    "note": "The pair leave together.",
+                    "relatedIds": [
+                      "exit"
+                    ],
+                    "evidence": "inferred"
+                  },
+                  "act": {
+                    "state": "occupied",
+                    "label": [
+                      "Depart"
+                    ],
+                    "note": "The pair leave together.",
+                    "relatedIds": [
+                      "exit"
+                    ],
+                    "evidence": "inferred"
+                  },
+                  "condition": {
+                    "state": "occupied",
+                    "label": [
+                      "Expulsion"
+                    ],
+                    "note": "The pair leave together.",
+                    "relatedIds": [
+                      "exit"
+                    ],
+                    "evidence": "inferred"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "stops": [
+          {
+            "name": "Gates",
+            "at": [
+              612.22,
+              655.82
+            ],
+            "major": true
+          },
+          {
+            "name": "World",
+            "at": [
+              386.5,
+              786.14
+            ],
+            "major": true
+          },
+          {
+            "name": "Sun",
+            "at": [
+              160.78,
+              655.82
+            ],
+            "major": true
+          },
+          {
+            "name": "Eden",
+            "at": [
+              160.78,
+              395.18
+            ],
+            "major": true
+          },
+          {
+            "name": "Bridge",
+            "at": [
+              386.5,
+              264.86
+            ],
+            "major": true
+          },
+          {
+            "name": "East",
+            "at": [
+              612.22,
+              395.18
+            ],
+            "major": true
+          }
+        ]
+      }
+    }
+  ],
+  "targets": [
+    "paradise-lost",
+    "paradise-lost-genealogy",
+    "paradise-lost-timeline",
+    "paradise-lost-cosmology"
+  ],
+  "gazetteer": [
+    {
+      "id": "heaven",
+      "name": "Heaven",
+      "locator": "Book 3 · opening",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "lake",
+      "name": "Burning lake",
+      "locator": "Book 1 · opening",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "hall",
+      "name": "Pandemonium",
+      "locator": "Book 1 · 756",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "gate",
+      "name": "Gates of Hell",
+      "locator": "Book 2 · Sin",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "abyss",
+      "name": "Chaos",
+      "locator": "Book 2 · crossing",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "world",
+      "name": "Created world",
+      "locator": "Book 2 · 1052",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "sun",
+      "name": "Sun",
+      "locator": "Book 3 · Uriel",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "earth",
+      "name": "Earth",
+      "locator": "Book 4 · descent",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "garden",
+      "name": "Garden in Eden",
+      "locator": "Book 4 · enclosure",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "bower",
+      "name": "Bower",
+      "locator": "Book 4 · night",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "tree",
+      "name": "Forbidden tree",
+      "locator": "Book 9 · temptation",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "mount",
+      "name": "Mountain of vision",
+      "locator": "Book 11 · Michael",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "east",
+      "name": "Eastern exit",
+      "locator": "Book 12 · close",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "eventEvidence": {
+    "wait": "primary",
+    "council": "primary",
+    "open": "primary",
+    "trespass": "primary",
+    "meal": "primary",
+    "refusal": "primary",
+    "rout": "primary",
+    "fall": "primary",
+    "creation": "primary",
+    "eat": "primary",
+    "join": "primary",
+    "bridge": "primary",
+    "height": "primary",
+    "flood": "primary",
+    "exit": "primary"
+  },
+  "geometryProof": {
+    "cards": [
+      [
+        "father",
+        400,
+        158,
+        184,
+        62
+      ],
+      [
+        "son",
+        826,
+        158,
+        184,
+        62
+      ],
+      [
+        "satan",
+        370,
+        368,
+        184,
+        62
+      ],
+      [
+        "sin",
+        850,
+        368,
+        184,
+        62
+      ],
+      [
+        "death",
+        610,
+        578,
+        184,
+        62
+      ],
+      [
+        "adam",
+        334,
+        788,
+        184,
+        62
+      ],
+      [
+        "eve",
+        884,
+        788,
+        184,
+        62
+      ]
+    ],
+    "projections": {
+      "story": {
+        "wait": [
+          483.7,
+          254.7
+        ],
+        "council": [
+          563.3,
+          254.7
+        ],
+        "open": [
+          643,
+          254.7
+        ],
+        "trespass": [
+          722.7,
+          663.6
+        ],
+        "meal": [
+          802.3,
+          663.6
+        ],
+        "refusal": [
+          244.7,
+          451.6
+        ],
+        "rout": [
+          324.3,
+          451.6
+        ],
+        "fall": [
+          404,
+          451.6
+        ],
+        "creation": [
+          483.7,
+          451.6
+        ],
+        "eat": [
+          882,
+          663.6
+        ],
+        "join": [
+          961.7,
+          663.6
+        ],
+        "bridge": [
+          1041.3,
+          254.7
+        ],
+        "height": [
+          1121,
+          663.6
+        ],
+        "flood": [
+          1280.3,
+          851.7
+        ],
+        "exit": [
+          1200.7,
+          663.6
+        ]
+      },
+      "reading": {
+        "wait": [
+          209.3,
+          254.7
+        ],
+        "council": [
+          283.3,
+          254.7
+        ],
+        "open": [
+          357.3,
+          254.7
+        ],
+        "trespass": [
+          431.3,
+          663.6
+        ],
+        "meal": [
+          505.4,
+          663.6
+        ],
+        "refusal": [
+          579.4,
+          451.6
+        ],
+        "rout": [
+          653.4,
+          451.6
+        ],
+        "fall": [
+          727.4,
+          451.6
+        ],
+        "creation": [
+          824,
+          451.6
+        ],
+        "eat": [
+          906.8,
+          663.6
+        ],
+        "join": [
+          989.6,
+          663.6
+        ],
+        "bridge": [
+          1072.4,
+          254.7
+        ],
+        "height": [
+          1155.1,
+          663.6
+        ],
+        "flood": [
+          1237.9,
+          851.7
+        ],
+        "exit": [
+          1320.7,
+          663.6
+        ]
+      }
+    },
+    "anchors": [
+      [
+        "open",
+        [
+          612.22,
+          655.82
+        ]
+      ],
+      [
+        "pendant",
+        [
+          386.5,
+          786.14
+        ]
+      ],
+      [
+        "sun",
+        [
+          160.78,
+          655.82
+        ]
+      ],
+      [
+        "trespass",
+        [
+          160.78,
+          395.18
+        ]
+      ],
+      [
+        "bridge",
+        [
+          386.5,
+          264.86
+        ]
+      ],
+      [
+        "exit",
+        [
+          612.22,
+          395.18
+        ]
+      ]
+    ],
+    "thumbnailBytes": [
+      1946,
+      2782,
+      1660,
+      2278
+    ]
+  },
+  "reviewGate": {
+    "evidence": "disputed",
+    "claim": "Does an astronomical argument in Book VIII settle which body moves?",
+    "decision": "Keep the radial index separate from the vertical section. Neither supplies a physical model. Reverse the two nine-day episodes and the reading order survives but the story axis breaks."
+  },
+  "selfCheck": "import copy,json,subprocess,hashlib\nfrom pathlib import Path\nif not __debug__: raise RuntimeError(\"Enable Python assertions\")\ndef load(path):return json.loads(Path(path).read_text())\ndef index(rows):\n    by_id={x['id']:x for x in rows}\n    assert len(by_id)==len(rows)\n    return by_id\ndoc=load('research/blueprints/paradise-lost.json')\nsrc=load(doc['starter'])\nevents=index(src.get('events',src.get('timeline',{}).get('events')))\ncast=index(src.get('genealogy',{}).get('nodes',src.get('cast')))\ngaz=index(src.get('gazetteer',src.get('places')))\ndef verify(x):\n    assert x['targets']==[s['id'] for s in x['sheets']]\n    a,b,c,p=x['sheets']\n    geo,kin,time,dia=[s['geography'] for s in x['sheets']]\n    assert [geo['chart'],kin['chart'],time['chart'],dia['chart']]==['elevation', 'genealogy', 'timeline', 'diagram']\n    urls=[z['url'] for z in src['citations'] if z['type']=='primary']\n    assert all(s['geography']['sources']==urls for s in x['sheets'])\n    assert geo['allEstimated'] and x['evidence']['inferred']\n    stops=a['places']['settlements']\n    pins=index(x['gazetteer'])\n    assert set(stops)=={z['name'] for z in pins.values()}\n    for i,z in pins.items():\n        v=gaz[i]\n        assert z['name']==v.get('name',v.get('label')) and z['locator']==v['locator']\n        assert z['evidence']==v['evidence'] and z['refs']==v.get('refs',[0])\n    if 'projection' in x:\n        pr=x['projection']\n        frame=index(load(pr['pack'])['frames'])[pr['frame']]\n        pts=index(frame['controls'])\n        assert all(frame['scale'][k]==v for k,v in geo['scale'].items())\n        assert set(pr['controls'])==set(pins)\n        for i,cid in pr['controls'].items():\n            assert stops[pins[i]['name']]['at']==pts[cid]['at']\n    for node in kin['nodes']:\n        v=cast[node['id']]\n        assert node['name']==v['name'] and node['locator']==v['locator'] and node['refs']==v.get('refs',[0])\n    events_here=index(time['events'])\n    for n,v in enumerate(events_here.values(),1):\n        i=v['id']\n        z=events[i]\n        assert v['readingOrder']==n and v['locator']==z['locator'] and v['note']==z.get('name',z.get('label'))\n        assert v['refs']==z.get('refs',[0]) and x['eventEvidence'][i]==z['evidence']\n    assert time['dynamic']['defaultProjection']=='story'\n    assert [v['projection'] for v in time['dynamic']['presets']]==['story','reading']\n    spec=dia['spec']\n    assert spec, 'empty diagram spec'\n    if dia['archetype']=='testimony':\n        carriers=index(spec['carriers'])\n        for row in spec['actions']:\n            assert row['carrier'] in carriers and row['evidence']=='primary'\n            assert row['locator'] in {v['locator'] for v in events.values()}\n    if dia['archetype']=='matrix':\n        assert all(len(row)==len(spec['columns']) for row in spec['cells'].values())\n    command=r'''const fs=require(\"node:fs\"), path=require(\"node:path\"), assert=require(\"node:assert/strict\");\nconst raw=fs.readFileSync(0,\"utf8\"), file=path.resolve(\"inline.json\");\nconst read=fs.readFileSync;\nfs.readFileSync=function(p,...args){return p===file ? raw : read.call(this,p,...args)};\nconst {worlds}=require(\"./engine/spec\").compile({spec:file});\nfs.readFileSync=read;\nconst [map,kin,time,plate]=worlds, g=kin.geography, t=time.geography, a=plate.geography;\nconst family=require(\"./atlas/render/genealogy\").prepare(g);\nconst cards=family.nodes.map(n=>[n.id,n._rect.x,n._rect.y,n._rect.w,n._rect.h]);\nfunction separate(rows){\n for(const [i,[id,x,y,w,h]] of rows.entries()){\n  assert(x>=0&&y>=0&&x+w<=1400&&y+h<=960,\"overflow \"+id);\n  for(const [key,l,u,m,n] of rows.slice(0,i))\n   assert(l+m+8<=x||x+w+8<=l||u+n+8<=y||y+h+8<=u,\"overlap \"+key+\" \"+id);\n }\n}\nseparate(g.bands.map(b=>[b.id,b.left,b.top,b.right-b.left,b.bottom-b.top]));\nseparate([...cards,...family.unions.map(u=>[u.id,u.at[0]-14,u.at[1]-14,28,28])]);\nfor(const [id,x,y,w,h] of cards){\n const node=g.nodes.find(n=>n.id===id),b=g.bands.find(b=>b.id===node.house);\n assert(b&&x>=b.left+8&&x+w<=b.right-8&&y>=b.top+32&&y+h<=b.bottom-8,\"card outside band \"+id);\n}\nconst layout=require(\"./atlas/render/timeline-layout\"),projections={};\nassert.deepEqual(t.dynamic.projections,[\"story\",\"reading\"]);\nfor(const preset of t.dynamic.presets){\n const result=layout.prepare(t,{presetId:preset.id});\n assert.equal(result._dynamic?.projection||\"story\",preset.projection);\n assert.equal(result.events.length,t.events.length);\n for(const [i,ev] of result.events.entries()){\n  const [l,u,r,b]=ev._labelBox;\n  assert(l>=0&&r<=1400&&u>=0&&b<=960,\"label overflow\");\n  for(const other of result.events.slice(0,i)){\n   const [x,y,z,w]=other._labelBox;\n   assert(x>=r||z<=l||y>=b||w<=u,\"label overlap\");\n  }\n }\n const entries=result.events.map(v=>[v.id,v.at]);\n const points=Object.fromEntries(entries);\n assert.equal(new Set(entries.map(v=>v[1].join())).size,entries.length,\"coincident event\");\n for(const [id,[x,y]] of entries)assert(x>0&&x<1400&&y>0&&y<960,id);\n projections[preset.projection]=points;\n}\nconst rd=require(\"./atlas/render/diagram\"),s=rd.buildScene(plate.styles.parchment,a,rd.prepare(a),plate);\nconst kind={testimony:\"carrier\",matrix:\"column\",cosmology:\"node\"}[a.archetype];\nconst anchors=s.hits.filter(h=>h.meta?.kind===kind&&(kind!=='column'||h.id.startsWith('col_'))).map(h=>[h.meta.entityId,h.at]);\nassert(anchors.length>=3,\"missing diagram anchors\");\nconst {renderThumbSVG}=require(\"./tools/build\");\nconst thumbnailBytes=worlds.map(w=>Buffer.byteLength(renderThumbSVG(w)));\nassert(thumbnailBytes.every(v=>v>0&&v<10000),\"thumbnail budget\");\nconsole.log(JSON.stringify({cards,projections,anchors,thumbnailBytes}));'''\n    run=subprocess.run(['node','-e',command],input=json.dumps(dict(version=1,maps=x['sheets'])),capture_output=True,text=True)\n    assert run.returncode==0,run.stderr\n    calculated=json.loads(run.stdout)\n    assert x['geometryProof']==calculated\n    assert [v['at'] for v in time['events']]==[calculated['projections']['story'][i] for i in events_here]\n    assert [z['at'] for z in dia['stops']]==[xy for _,xy in calculated['anchors']]\n    assert all(z['at']==calculated['projections']['story'][z['id']] for z in time['events'])\n    assert events_here['fall']['t'] < events_here['wait']['t'] and events_here['bridge']['t'] > events_here['eat']['t'] and spec['matrix']['rows'][4]['id']=='access-bridge'\n    # Editorial choices that survive schema validation still require an explicit check.\n    assert [u['partners'] for u in kin['unions']]==[['satan', 'sin'], ['adam', 'eve']]\n    assert [v['t'] for v in time['events']]==[4, 5, 6, 7, 8, 1, 2, 3, 4, 9, 10, 11, 12, 14, 13]\n    assert [v['id'] for v in time['events']]==['wait', 'council', 'open', 'trespass', 'meal', 'refusal', 'rout', 'fall', 'creation', 'eat', 'join', 'bridge', 'height', 'flood', 'exit']\n    assert hashlib.sha256(json.dumps(x['sheets'],sort_keys=True).encode()).hexdigest()=='fc6a601d73ba82da5f8a16311dbe6aff28106ada2d05226ebd7c4396a87143bf'\nverify(doc)\ndef reject(n):\n    bad=copy.deepcopy(doc)\n    a,g,t,p=bad['sheets']\n    gg,tt,dd=g['geography'],t['geography'],p['geography']\n    if n==0: a['books'][0]['routes'][0]['stops'][0]='unknown'\n    if n==1: next(iter(a['places']['settlements'].values()))['at'][0]=1401\n    if n==2: gg['nodes'][1]['at']=gg['nodes'][0]['at'][:]\n    if n==3: gg['bands'][1]['top']=gg['bands'][0]['bottom']-5\n    if n==4: gg['unions'][0]['at']=gg['nodes'][0]['at'][:]\n    if n==5: gg['unions'][0]['partners'][0]='missing'\n    if n==6: tt['events'][0]['track']='missing'\n    if n==7: tt['events'][1]['readingOrder']=1\n    if n==8: tt['events'][0]['refs']=[10000]\n    if n==9: tt['dynamic']['presets'][1]['projection']='dual'\n    if n==10: dd['stops'][0]['at'][0]+=12\n    if n==11: dd['spec']={}\n    if n==12: x=tt['events'][0];x['t']+=1\n    if n==13: bad['eventEvidence'][tt['events'][0]['id']]='secondary'\n    try: verify(bad)\n    except AssertionError:\n        return\n    raise AssertionError('mutation survived '+str(n))\nfor j in range(14):reject(j)\nprint('PASS 14')\n"
+}

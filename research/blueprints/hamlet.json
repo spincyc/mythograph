@@ -1,0 +1,2463 @@
+{
+  "id": "blueprint-hamlet",
+  "title": "Hamlet · A murder in three accounts",
+  "summary": "Place the stage, reported actions and inset drama in separate bays. A six-cue witness matrix tests how much of the orchard story the audience can corroborate.",
+  "starter": "research/expansion/hamlet.json",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "confidence": "Primary locators follow the selected edition. Story ranks, spatial joins and analytical groupings are editorial. The v1 compiler and default renderer layouts are checked offline.",
+  "edition": "Shakespeare, Folger online edition",
+  "citations": [
+    {
+      "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/",
+      "type": "primary",
+      "label": "William Shakespeare, Hamlet, Folger Shakespeare Library online edition, acts 1–5"
+    }
+  ],
+  "evidence": {
+    "primary": "Quoted scope is the narrative act or record identified in the starter, including a reported claim.",
+    "secondary": "Where used, external geographic controls give modern context.",
+    "inferred": "Coordinates, ranks, editorial route joins, bands and analytical selections.",
+    "disputed": "A contested attribution or reading stays local to its witness."
+  },
+  "sheets": [
+    {
+      "version": 1,
+      "title": "Hamlet",
+      "author": "William Shakespeare",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "places": {
+        "settlements": {
+          "Platform": {
+            "at": [
+              186,
+              247
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Elsinore court": {
+            "at": [
+              431,
+              434
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Queen’s closet": {
+            "at": [
+              185,
+              529
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "March through Denmark": {
+            "at": [
+              497,
+              654
+            ],
+            "offset": [
+              0,
+              25
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Burial ground": {
+            "at": [
+              186,
+              801
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "King’s orchard": {
+            "at": [
+              864,
+              237
+            ],
+            "offset": [
+              0,
+              28
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Brook and willow": {
+            "at": [
+              846,
+              447
+            ],
+            "offset": [
+              0,
+              26
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Ship at sea": {
+            "at": [
+              777,
+              670
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Shipboard cabin": {
+            "at": [
+              904,
+              801
+            ],
+            "offset": [
+              0,
+              26
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Gonzago’s garden": {
+            "at": [
+              1195,
+              489
+            ],
+            "offset": [
+              0,
+              -17
+            ],
+            "major": true,
+            "kind": "landmark"
+          }
+        },
+        "regions": {
+          "Stage": [
+            32,
+            125,
+            624,
+            766
+          ],
+          "Offstage reports": [
+            686,
+            128,
+            360,
+            760
+          ],
+          "Players": [
+            1070,
+            250,
+            290,
+            490
+          ]
+        },
+        "titles": {
+          "Staged places": [
+            313,
+            170,
+            0,
+            17,
+            "region"
+          ],
+          "Reported places": [
+            854,
+            170,
+            0,
+            17,
+            "region"
+          ],
+          "Inset play": [
+            1213,
+            267,
+            0,
+            16,
+            "region"
+          ]
+        }
+      },
+      "books": [
+        {
+          "title": "Elsinore and its reports",
+          "unit": "overview",
+          "limits": "Editorial selections. Open each route note for scope and omissions.",
+          "sources": [
+            "https://www.folger.edu/explore/shakespeares-works/hamlet/read/"
+          ],
+          "routes": [
+            {
+              "name": "Hamlet",
+              "stops": [
+                "Elsinore court",
+                "Platform",
+                "Queen’s closet",
+                "Elsinore court",
+                "March through Denmark",
+                "Ship at sea",
+                "Burial ground",
+                "Elsinore court"
+              ],
+              "note": "Scene 1.2 + Scene 1.4 + Scene 3.4 + Scene 4.3 + Scene 4.4 + Scene 4.6 + Scene 5.1 + Scene 5.2. Scene sequence with a reported sea leg. The landing point is unknown.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Fortinbras",
+              "stops": [
+                "March through Denmark",
+                "Elsinore court"
+              ],
+              "note": "Scenes 4.4 and 5.2. Intervening campaign omitted.",
+              "refs": [
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "hamlet",
+      "name": "Hamlet · Elsinore and its reports",
+      "geography": {
+        "sources": [
+          "https://www.folger.edu/explore/shakespeares-works/hamlet/read/"
+        ],
+        "chart": "elevation",
+        "allEstimated": true,
+        "note": "The left bay joins staged locations in scene order. The ship and orchard belong to reports. The rightmost bay isolates the players’ garden. A transit into the sea bay marks an omitted voyage and the return attaches to no known landing. England remains a destination in the commission.",
+        "horizon": 950,
+        "panels": {
+          "x": [
+            669,
+            1057
+          ]
+        },
+        "cartouche": [
+          1160,
+          85
+        ],
+        "scale": {
+          "label": "SCHEMATIC"
+        },
+        "strata": [
+          {
+            "label": "Stage, report and inset",
+            "kind": "tier",
+            "top": 156,
+            "bottom": 898,
+            "left": 18,
+            "right": 1382
+          }
+        ],
+        "structures": [
+          {
+            "points": [
+              [
+                100,
+                294
+              ],
+              [
+                189,
+                196
+              ],
+              [
+                285,
+                294
+              ]
+            ],
+            "kind": "roof",
+            "hatch": "diagonal"
+          },
+          {
+            "points": [
+              [
+                85,
+                309
+              ],
+              [
+                609,
+                309
+              ],
+              [
+                609,
+                572
+              ],
+              [
+                85,
+                572
+              ]
+            ],
+            "kind": "interior",
+            "hatch": "horizontal"
+          },
+          {
+            "points": [
+              [
+                69,
+                579
+              ],
+              [
+                626,
+                579
+              ],
+              [
+                626,
+                614
+              ],
+              [
+                69,
+                614
+              ]
+            ],
+            "kind": "foundation",
+            "hatch": "cross"
+          },
+          {
+            "points": [
+              [
+                711,
+                594
+              ],
+              [
+                1009,
+                594
+              ],
+              [
+                1009,
+                862
+              ],
+              [
+                711,
+                862
+              ]
+            ],
+            "kind": "water",
+            "hatch": "wave"
+          },
+          {
+            "points": [
+              [
+                1102,
+                315
+              ],
+              [
+                1316,
+                315
+              ],
+              [
+                1316,
+                620
+              ],
+              [
+                1102,
+                620
+              ]
+            ],
+            "kind": "glass",
+            "hatch": "none"
+          }
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                266,
+                398
+              ],
+              [
+                266,
+                557
+              ]
+            ],
+            "kind": "wall",
+            "name": "Arras"
+          },
+          {
+            "points": [
+              [
+                1086,
+                626
+              ],
+              [
+                1331,
+                626
+              ]
+            ],
+            "kind": "deck",
+            "name": "Inset stage"
+          }
+        ]
+      },
+      "passages": [
+        {
+          "from": "March through Denmark",
+          "to": "Ship at sea",
+          "via": [
+            [
+              688,
+              625
+            ]
+          ],
+          "mode": "sea",
+          "directed": true
+        },
+        {
+          "from": "Ship at sea",
+          "to": "Burial ground",
+          "via": [
+            [
+              694,
+              804
+            ]
+          ],
+          "mode": "sea",
+          "directed": true
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "title": "Hamlet",
+      "author": "William Shakespeare",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "places": {},
+      "books": [
+        {
+          "title": "Royal households",
+          "unit": "overview",
+          "limits": "Editorial selections. Open each route note for scope and omissions.",
+          "sources": [
+            "https://www.folger.edu/explore/shakespeares-works/hamlet/read/"
+          ],
+          "routes": [
+            {
+              "name": "Danish and Norwegian courts",
+              "stops": [
+                "King Hamlet",
+                "Gertrude",
+                "Claudius",
+                "Elder Fortinbras",
+                "King of Norway"
+              ],
+              "note": "Card order within an editorial row.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Sons who lay claim",
+              "stops": [
+                "Hamlet",
+                "Fortinbras"
+              ],
+              "note": "Card order within an editorial row.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Counsellor",
+              "stops": [
+                "Polonius"
+              ],
+              "note": "Card order within an editorial row.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Children of Polonius",
+              "stops": [
+                "Ophelia",
+                "Laertes"
+              ],
+              "note": "Card order within an editorial row.",
+              "refs": [
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "hamlet-genealogy",
+      "name": "Hamlet · Royal households",
+      "geography": {
+        "sources": [
+          "https://www.folger.edu/explore/shakespeares-works/hamlet/read/"
+        ],
+        "chart": "genealogy",
+        "note": "The two earlier rivals, Fortinbras and Hamlet, have sons bearing their names. Keep Gertrude’s marriages distinct. The Ghost’s asserted identity stays outside the descent graph.",
+        "cartouche": [
+          249,
+          36
+        ],
+        "houses": [
+          {
+            "id": "row-1",
+            "name": "Danish and Norwegian courts",
+            "color": "#355d77",
+            "note": "Editorial grouping for the sheet."
+          },
+          {
+            "id": "row-2",
+            "name": "Sons who lay claim",
+            "color": "#8e3d33",
+            "note": "Editorial grouping for the sheet."
+          },
+          {
+            "id": "row-3",
+            "name": "Counsellor",
+            "color": "#506744",
+            "note": "Editorial grouping for the sheet."
+          },
+          {
+            "id": "row-4",
+            "name": "Children of Polonius",
+            "color": "#824a66",
+            "note": "Editorial grouping for the sheet."
+          }
+        ],
+        "nodes": [
+          {
+            "id": "old",
+            "name": "King Hamlet",
+            "kind": "person",
+            "house": "row-1",
+            "at": [
+              163,
+              189
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Scene 1.1 · line 56",
+            "refs": [
+              0
+            ],
+            "epithet": "Scene 1.1"
+          },
+          {
+            "id": "gert",
+            "name": "Gertrude",
+            "kind": "person",
+            "house": "row-1",
+            "at": [
+              435,
+              189
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Scene 1.2",
+            "refs": [
+              0
+            ],
+            "epithet": "Scene 1.2"
+          },
+          {
+            "id": "claud",
+            "name": "Claudius",
+            "kind": "person",
+            "house": "row-1",
+            "at": [
+              699,
+              189
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Scene 1.2",
+            "refs": [
+              0
+            ],
+            "epithet": "Scene 1.2"
+          },
+          {
+            "id": "fort-old",
+            "name": "Elder Fortinbras",
+            "kind": "person",
+            "house": "row-1",
+            "at": [
+              970,
+              189
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Scene 1.1 · line 98",
+            "refs": [
+              0
+            ],
+            "epithet": "Scene 1.1"
+          },
+          {
+            "id": "nor",
+            "name": "King of Norway",
+            "kind": "person",
+            "house": "row-1",
+            "at": [
+              1233,
+              189
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Scene 1.2 · line 28",
+            "refs": [
+              0
+            ],
+            "epithet": "Scene 1.2"
+          },
+          {
+            "id": "ham",
+            "name": "Hamlet",
+            "kind": "person",
+            "house": "row-2",
+            "at": [
+              299,
+              399
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Scene 1.2",
+            "refs": [
+              0
+            ],
+            "epithet": "Scene 1.2"
+          },
+          {
+            "id": "fort",
+            "name": "Fortinbras",
+            "kind": "person",
+            "house": "row-2",
+            "at": [
+              1055,
+              399
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Scene 1.1 · line 107",
+            "refs": [
+              0
+            ],
+            "epithet": "Scene 1.1"
+          },
+          {
+            "id": "pol",
+            "name": "Polonius",
+            "kind": "person",
+            "house": "row-3",
+            "at": [
+              702,
+              609
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Scene 1.2",
+            "refs": [
+              0
+            ],
+            "epithet": "Scene 1.2"
+          },
+          {
+            "id": "oph",
+            "name": "Ophelia",
+            "kind": "person",
+            "house": "row-4",
+            "at": [
+              496,
+              819
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Scene 1.3",
+            "refs": [
+              0
+            ],
+            "epithet": "Scene 1.3"
+          },
+          {
+            "id": "lae",
+            "name": "Laertes",
+            "kind": "person",
+            "house": "row-4",
+            "at": [
+              903,
+              819
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Scene 1.2",
+            "refs": [
+              0
+            ],
+            "epithet": "Scene 1.2"
+          }
+        ],
+        "bands": [
+          {
+            "id": "row-1",
+            "label": "Danish and Norwegian courts",
+            "left": 26,
+            "right": 1374,
+            "top": 78,
+            "bottom": 274,
+            "kind": "program",
+            "tint": "#355d77"
+          },
+          {
+            "id": "row-2",
+            "label": "Sons who lay claim",
+            "left": 26,
+            "right": 1374,
+            "top": 288,
+            "bottom": 484,
+            "kind": "program",
+            "tint": "#8e3d33"
+          },
+          {
+            "id": "row-3",
+            "label": "Counsellor",
+            "left": 26,
+            "right": 1374,
+            "top": 498,
+            "bottom": 694,
+            "kind": "program",
+            "tint": "#506744"
+          },
+          {
+            "id": "row-4",
+            "label": "Children of Polonius",
+            "left": 26,
+            "right": 1374,
+            "top": 708,
+            "bottom": 904,
+            "kind": "program",
+            "tint": "#824a66"
+          }
+        ],
+        "unions": [
+          {
+            "id": "bond-1",
+            "partners": [
+              "old",
+              "gert"
+            ],
+            "at": [
+              299.0,
+              189.0
+            ],
+            "kind": "marriage",
+            "children": [
+              "ham"
+            ],
+            "certainty": "canonical",
+            "note": "Scene 1.2, first marriage.",
+            "busY": 254.0
+          },
+          {
+            "id": "bond-2",
+            "partners": [
+              "gert",
+              "claud"
+            ],
+            "at": [
+              567.0,
+              189.0
+            ],
+            "kind": "marriage",
+            "children": [],
+            "certainty": "canonical",
+            "note": "Scene 1.2, present marriage."
+          }
+        ],
+        "edges": [
+          {
+            "from": "old",
+            "to": "claud",
+            "kind": "kin",
+            "label": "Brothers",
+            "certainty": "canonical",
+            "note": "Scene 1.2.",
+            "via": [
+              [
+                163,
+                115
+              ],
+              [
+                699,
+                115
+              ]
+            ]
+          },
+          {
+            "from": "fort-old",
+            "to": "fort",
+            "kind": "parent",
+            "label": "Father",
+            "certainty": "canonical",
+            "note": "Scene 1.2."
+          },
+          {
+            "from": "nor",
+            "to": "fort",
+            "kind": "kin",
+            "label": "Uncle",
+            "certainty": "canonical",
+            "note": "Scene 1.2."
+          },
+          {
+            "from": "pol",
+            "to": "oph",
+            "kind": "parent",
+            "label": "Father",
+            "certainty": "canonical",
+            "note": "Scene 1.3."
+          },
+          {
+            "from": "pol",
+            "to": "lae",
+            "kind": "parent",
+            "label": "Father",
+            "certainty": "canonical",
+            "note": "Scene 1.3."
+          }
+        ],
+        "dynamic": {
+          "presets": [
+            {
+              "id": "atlas",
+              "label": "All relations",
+              "mode": "atlas",
+              "edgeLens": "all"
+            },
+            {
+              "id": "focus",
+              "label": "Focus on Hamlet",
+              "mode": "cone",
+              "direction": "both",
+              "focusId": "ham",
+              "depth": 3,
+              "edgeLens": "all"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": 1,
+      "title": "Hamlet",
+      "author": "William Shakespeare",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "places": {},
+      "books": [
+        {
+          "title": "Selected scenes",
+          "unit": "overview",
+          "limits": "Editorial selections. Open each route note for scope and omissions.",
+          "sources": [
+            "https://www.folger.edu/explore/shakespeares-works/hamlet/read/"
+          ],
+          "routes": [
+            {
+              "name": "Disclosure order",
+              "stops": [
+                "On the platform",
+                "Earlier compact",
+                "Remarriage",
+                "Summons",
+                "Orchard murder",
+                "Proposed test",
+                "Staged poison",
+                "Interruption",
+                "Fratricide admitted",
+                "Behind the arras",
+                "Commission",
+                "March",
+                "Sea encounter",
+                "Drowning reported",
+                "Burial debate",
+                "Orders replaced",
+                "Queen’s warning",
+                "Fortinbras claims"
+              ],
+              "note": "Read by edition sequence.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Story bands",
+              "stops": [
+                "Earlier compact",
+                "Orchard murder",
+                "Remarriage",
+                "On the platform",
+                "Summons",
+                "Proposed test",
+                "Staged poison",
+                "Interruption",
+                "Fratricide admitted",
+                "Behind the arras",
+                "Commission",
+                "March",
+                "Orders replaced",
+                "Sea encounter",
+                "Drowning reported",
+                "Burial debate",
+                "Queen’s warning",
+                "Fortinbras claims"
+              ],
+              "note": "One traversal of inferred bands. A shared band has no internal clock.",
+              "refs": [
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "hamlet-timeline",
+      "name": "Hamlet · Story and disclosure",
+      "geography": {
+        "sources": [
+          "https://www.folger.edu/explore/shakespeares-works/hamlet/read/"
+        ],
+        "chart": "timeline",
+        "archetype": "chronicle",
+        "cartouche": [
+          249,
+          36
+        ],
+        "scale": {
+          "unit": "rank",
+          "xLeft": 165,
+          "xRight": 1360,
+          "segments": [
+            {
+              "id": "rank",
+              "t0": 0,
+              "t1": 18,
+              "mode": "linear"
+            }
+          ]
+        },
+        "axis": {
+          "y": 124,
+          "xLeft": 165,
+          "xRight": 1360,
+          "label": "STORY RANK",
+          "ticks": [
+            {
+              "t": 1,
+              "label": "1",
+              "major": true
+            },
+            {
+              "t": 2,
+              "label": "2",
+              "major": true
+            },
+            {
+              "t": 3,
+              "label": "3",
+              "major": true
+            },
+            {
+              "t": 4,
+              "label": "4",
+              "major": true
+            },
+            {
+              "t": 5,
+              "label": "5",
+              "major": true
+            },
+            {
+              "t": 6,
+              "label": "6",
+              "major": true
+            },
+            {
+              "t": 7,
+              "label": "7",
+              "major": true
+            },
+            {
+              "t": 8,
+              "label": "8",
+              "major": true
+            },
+            {
+              "t": 9,
+              "label": "9",
+              "major": true
+            },
+            {
+              "t": 10,
+              "label": "10",
+              "major": true
+            },
+            {
+              "t": 11,
+              "label": "11",
+              "major": true
+            },
+            {
+              "t": 12,
+              "label": "12",
+              "major": true
+            },
+            {
+              "t": 13,
+              "label": "13",
+              "major": true
+            },
+            {
+              "t": 14,
+              "label": "14",
+              "major": true
+            },
+            {
+              "t": 15,
+              "label": "15",
+              "major": true
+            },
+            {
+              "t": 16,
+              "label": "16",
+              "major": true
+            },
+            {
+              "t": 17,
+              "label": "17",
+              "major": true
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "court",
+            "label": "Court",
+            "yTop": 156,
+            "yBottom": 320,
+            "xLeft": 165,
+            "xRight": 1360,
+            "tint": "#355d77",
+            "kind": "thread"
+          },
+          {
+            "id": "prince",
+            "label": "Hamlet",
+            "yTop": 336,
+            "yBottom": 500,
+            "xLeft": 165,
+            "xRight": 1360,
+            "tint": "#8e3d33",
+            "kind": "thread"
+          },
+          {
+            "id": "witness",
+            "label": "Reports",
+            "yTop": 516,
+            "yBottom": 680,
+            "xLeft": 165,
+            "xRight": 1360,
+            "tint": "#506744",
+            "kind": "thread"
+          },
+          {
+            "id": "view",
+            "label": "Audience",
+            "yTop": 696,
+            "yBottom": 860,
+            "xLeft": 165,
+            "xRight": 1360,
+            "tint": "#824a66",
+            "kind": "thread"
+          }
+        ],
+        "events": [
+          {
+            "id": "apparition",
+            "name": "On the platform",
+            "t": 4,
+            "readingOrder": 1,
+            "date": "Scene 1.1",
+            "track": "witness",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 1.1 · line 56",
+            "note": "The watch sees a figure resembling the dead king",
+            "major": true,
+            "at": [
+              430.6,
+              663.2
+            ]
+          },
+          {
+            "id": "compact",
+            "name": "Earlier compact",
+            "t": 1,
+            "readingOrder": 2,
+            "date": "Scene 1.1",
+            "track": "court",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 1.1 · line 98",
+            "note": "The older kings’ compact and combat set up the land claim",
+            "major": true,
+            "at": [
+              231.4,
+              263.5
+            ]
+          },
+          {
+            "id": "wedding",
+            "name": "Remarriage",
+            "t": 3,
+            "readingOrder": 3,
+            "date": "Scene 1.2",
+            "track": "court",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 1.2 · line 12",
+            "note": "Claudius justifies the recent marriage",
+            "major": true,
+            "at": [
+              364.2,
+              263.5
+            ]
+          },
+          {
+            "id": "beckon",
+            "name": "Summons",
+            "t": 5,
+            "readingOrder": 4,
+            "date": "Scene 1.4",
+            "track": "prince",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 1.4 · line 62",
+            "note": "The apparition draws Hamlet aside",
+            "major": true,
+            "at": [
+              496.9,
+              470.2
+            ]
+          },
+          {
+            "id": "account",
+            "name": "Orchard murder",
+            "t": 2,
+            "readingOrder": 5,
+            "date": "Scene 1.5",
+            "track": "witness",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 1.5 · line 42",
+            "note": "A murder replaces the public account of a serpent bite",
+            "major": true,
+            "at": [
+              297.8,
+              663.2
+            ]
+          },
+          {
+            "id": "test",
+            "name": "Proposed test",
+            "t": 6,
+            "readingOrder": 6,
+            "date": "Scene 2.2",
+            "track": "prince",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 2.2 · line 634",
+            "note": "Hamlet devises a test using the players",
+            "major": true,
+            "at": [
+              563.3,
+              470.2
+            ]
+          },
+          {
+            "id": "garden-play",
+            "name": "Staged poison",
+            "t": 7,
+            "readingOrder": 7,
+            "date": "Scene 3.2",
+            "track": "view",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 3.2 · line 287",
+            "note": "Lucianus enacts the poisoning",
+            "major": true,
+            "at": [
+              629.7,
+              842.5
+            ]
+          },
+          {
+            "id": "lights",
+            "name": "Interruption",
+            "t": 7,
+            "readingOrder": 8,
+            "date": "Scene 3.2",
+            "track": "court",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 3.2 · line 296",
+            "note": "The king interrupts the performance",
+            "major": true,
+            "at": [
+              629.7,
+              263.5
+            ]
+          },
+          {
+            "id": "admit",
+            "name": "Fratricide admitted",
+            "t": 8,
+            "readingOrder": 9,
+            "date": "Scene 3.3",
+            "track": "view",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 3.3 · line 42",
+            "note": "Claudius acknowledges fratricide",
+            "major": true,
+            "at": [
+              696.1,
+              842.5
+            ]
+          },
+          {
+            "id": "arras",
+            "name": "Behind the arras",
+            "t": 9,
+            "readingOrder": 10,
+            "date": "Scene 3.4",
+            "track": "prince",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 3.4 · line 30",
+            "note": "Hamlet kills the concealed Polonius",
+            "major": true,
+            "at": [
+              762.5,
+              470.2
+            ]
+          },
+          {
+            "id": "dispatch",
+            "name": "Commission",
+            "t": 10,
+            "readingOrder": 11,
+            "date": "Scene 4.3",
+            "track": "court",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 4.3 · line 74",
+            "note": "Claudius reveals the intended result of the commission",
+            "major": true,
+            "at": [
+              828.9,
+              263.5
+            ]
+          },
+          {
+            "id": "march",
+            "name": "March",
+            "t": 11,
+            "readingOrder": 12,
+            "date": "Scene 4.4",
+            "track": "prince",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 4.4 · line 13",
+            "note": "Hamlet hears the captain’s account of the campaign",
+            "major": true,
+            "at": [
+              895.3,
+              470.2
+            ]
+          },
+          {
+            "id": "pirates",
+            "name": "Sea encounter",
+            "t": 13,
+            "readingOrder": 13,
+            "date": "Scene 4.6",
+            "track": "witness",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 4.6 · line 16",
+            "note": "Hamlet reports separation from the commission’s bearers",
+            "major": true,
+            "at": [
+              1028.1,
+              663.2
+            ]
+          },
+          {
+            "id": "drowning",
+            "name": "Drowning reported",
+            "t": 14,
+            "readingOrder": 14,
+            "date": "Scene 4.7",
+            "track": "witness",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 4.7 · line 190",
+            "note": "Gertrude describes Ophelia’s drowning",
+            "major": true,
+            "at": [
+              1094.4,
+              663.2
+            ]
+          },
+          {
+            "id": "doubt",
+            "name": "Burial debate",
+            "t": 15,
+            "readingOrder": 15,
+            "date": "Scene 5.1",
+            "track": "view",
+            "kind": "milestone",
+            "certainty": "disputed",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 5.1 · line 1",
+            "note": "The gravediggers dispute whether the burial is proper",
+            "major": true,
+            "at": [
+              1160.8,
+              842.5
+            ]
+          },
+          {
+            "id": "swap",
+            "name": "Orders replaced",
+            "t": 12,
+            "readingOrder": 16,
+            "date": "Scene 5.2",
+            "track": "prince",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 5.2 · line 53",
+            "note": "Hamlet explains how he replaced the instructions before the encounter",
+            "major": true,
+            "at": [
+              961.7,
+              470.2
+            ]
+          },
+          {
+            "id": "cup",
+            "name": "Queen’s warning",
+            "t": 16,
+            "readingOrder": 17,
+            "date": "Scene 5.2",
+            "track": "court",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 5.2 · line 341",
+            "note": "The queen warns Hamlet about the drink",
+            "major": true,
+            "at": [
+              1227.2,
+              263.5
+            ]
+          },
+          {
+            "id": "ending",
+            "name": "Fortinbras claims",
+            "t": 17,
+            "readingOrder": 18,
+            "date": "Scene 5.2",
+            "track": "court",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 5.2 · line 432",
+            "note": "Fortinbras advances his own claim",
+            "major": true,
+            "at": [
+              1293.6,
+              263.5
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "beckon",
+            "to": "account",
+            "kind": "retrograde",
+            "certainty": "inferred",
+            "label": "Earlier murder",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 1.4 · line 62 / Scene 1.5 · line 42"
+          },
+          {
+            "from": "pirates",
+            "to": "swap",
+            "kind": "retrograde",
+            "certainty": "inferred",
+            "label": "Earlier substitution",
+            "refs": [
+              0
+            ],
+            "locator": "Scene 4.6 · line 16 / Scene 5.2 · line 53"
+          }
+        ],
+        "dynamic": {
+          "defaultProjection": "story",
+          "projections": [
+            "story",
+            "reading"
+          ],
+          "timeUnit": "Editorial rank",
+          "playheadLabel": "Selected scene",
+          "presets": [
+            {
+              "id": "story",
+              "label": "Story bands",
+              "projection": "story",
+              "linkFilter": "all"
+            },
+            {
+              "id": "reading",
+              "label": "Disclosure order",
+              "projection": "reading",
+              "linkFilter": "none"
+            }
+          ]
+        },
+        "note": "The murder and commission substitution are plotted as reported past actions. The king’s fratricide admission in 3.3 belongs to the audience lane. Gertrude’s report and the gravediggers’ debate leave the circumstances of drowning open.",
+        "calendar": "Five acts without a civil year",
+        "chronology": {
+          "basis": "Rank the selected scenes only. Story bands are inferred. Reading order follows the cited passages.",
+          "uncertainty": "The murder and commission substitution are plotted as reported past actions. The king’s fratricide admission in 3.3 belongs to the audience lane. Gertrude’s report and the gravediggers’ debate leave the circumstances of drowning open.",
+          "refs": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "version": 1,
+      "title": "Hamlet",
+      "author": "William Shakespeare",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        720,
+        490
+      ],
+      "layout": "dense",
+      "places": {},
+      "books": [],
+      "id": "hamlet-matrix",
+      "name": "Hamlet · Who knows what?",
+      "geography": {
+        "sources": [
+          "https://www.folger.edu/explore/shakespeares-works/hamlet/read/"
+        ],
+        "chart": "diagram",
+        "archetype": "matrix",
+        "kicker": "MYTHOGRAPH · MATRIX",
+        "subtitle": "Who knows what?",
+        "edition": "Shakespeare, Folger online edition",
+        "note": "Cells model access at each cue. A blank in the record cannot establish ignorance. The staged incident reproduces a device. The admission supports fratricide alone.",
+        "spec": {
+          "title": "Who knows what?",
+          "railTitle": "READ ACROSS",
+          "railWidth": 152,
+          "columns": [
+            {
+              "id": "account",
+              "index": 1,
+              "numeral": "1.5",
+              "title": [
+                "Orchard"
+              ],
+              "sublabel": "Line 42",
+              "note": "Scene 1.5 · line 42 · A murder replaces the public account of a serpent bite",
+              "refs": [
+                0
+              ],
+              "evidence": "primary"
+            },
+            {
+              "id": "test",
+              "index": 2,
+              "numeral": "2.2",
+              "title": [
+                "Design"
+              ],
+              "sublabel": "Line 634",
+              "note": "Scene 2.2 · line 634 · Hamlet devises a test using the players",
+              "refs": [
+                0
+              ],
+              "evidence": "primary"
+            },
+            {
+              "id": "garden-play",
+              "index": 3,
+              "numeral": "3.2",
+              "title": [
+                "Performance"
+              ],
+              "sublabel": "Line 287",
+              "note": "Scene 3.2 · line 287 · Lucianus enacts the poisoning",
+              "refs": [
+                0
+              ],
+              "evidence": "primary"
+            },
+            {
+              "id": "lights",
+              "index": 4,
+              "numeral": "3.2",
+              "title": [
+                "Reaction"
+              ],
+              "sublabel": "Line 296",
+              "note": "Scene 3.2 · line 296 · The king interrupts the performance",
+              "refs": [
+                0
+              ],
+              "evidence": "primary"
+            },
+            {
+              "id": "admit",
+              "index": 5,
+              "numeral": "3.3",
+              "title": [
+                "Admission"
+              ],
+              "sublabel": "Line 42",
+              "note": "Scene 3.3 · line 42 · Claudius acknowledges fratricide",
+              "refs": [
+                0
+              ],
+              "evidence": "primary"
+            },
+            {
+              "id": "second",
+              "index": 6,
+              "numeral": "3.4",
+              "title": [
+                "Second visit"
+              ],
+              "sublabel": "Line 150",
+              "note": "Scene 3.4 · line 150 · Gertrude cannot see what Hamlet addresses",
+              "refs": [
+                0
+              ],
+              "evidence": "primary"
+            }
+          ],
+          "rows": [
+            {
+              "id": "header",
+              "label": "WITNESS",
+              "type": "header",
+              "height": 90
+            },
+            {
+              "id": "line-0",
+              "label": "Medium",
+              "type": "text",
+              "height": 90
+            },
+            {
+              "id": "line-1",
+              "label": "Hamlet",
+              "type": "text",
+              "height": 90
+            },
+            {
+              "id": "line-2",
+              "label": "King",
+              "type": "text",
+              "height": 90
+            },
+            {
+              "id": "line-3",
+              "label": "Audience",
+              "type": "text",
+              "height": 90
+            },
+            {
+              "id": "line-4",
+              "label": "Limit",
+              "type": "text",
+              "height": 90
+            }
+          ],
+          "cells": {
+            "line-0": [
+              {
+                "text": [
+                  "Ghost’s story"
+                ],
+                "note": "Scene 1.5 · line 42 · A murder replaces the public account of a serpent bite",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Soliloquy"
+                ],
+                "note": "Scene 2.2 · line 634 · Hamlet devises a test using the players",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Embedded play"
+                ],
+                "note": "Scene 3.2 · line 287 · Lucianus enacts the poisoning",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Interruption"
+                ],
+                "note": "Scene 3.2 · line 296 · The king interrupts the performance",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Soliloquy"
+                ],
+                "note": "Scene 3.3 · line 42 · Claudius acknowledges fratricide",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Encounter"
+                ],
+                "note": "Scene 3.4 · line 150 · Gertrude cannot see what Hamlet addresses",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              }
+            ],
+            "line-1": [
+              {
+                "text": [
+                  "Hears claim"
+                ],
+                "note": "Scene 1.5 · line 42 · A murder replaces the public account of a serpent bite",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Designs test"
+                ],
+                "note": "Scene 2.2 · line 634 · Hamlet devises a test using the players",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Presents trap"
+                ],
+                "note": "Scene 3.2 · line 287 · Lucianus enacts the poisoning",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Sees response"
+                ],
+                "note": "Scene 3.2 · line 296 · The king interrupts the performance",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "No access shown"
+                ],
+                "note": "Scene 3.3 · line 42 · Claudius acknowledges fratricide",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Sees figure"
+                ],
+                "note": "Scene 3.4 · line 150 · Gertrude cannot see what Hamlet addresses",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              }
+            ],
+            "line-2": [
+              {
+                "text": [
+                  "No access shown"
+                ],
+                "note": "Scene 1.5 · line 42 · A murder replaces the public account of a serpent bite",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "No access shown"
+                ],
+                "note": "Scene 2.2 · line 634 · Hamlet devises a test using the players",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Spectator"
+                ],
+                "note": "Scene 3.2 · line 287 · Lucianus enacts the poisoning",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Leaves"
+                ],
+                "note": "Scene 3.2 · line 296 · The king interrupts the performance",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Speaker"
+                ],
+                "note": "Scene 3.3 · line 42 · Claudius acknowledges fratricide",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "No access shown"
+                ],
+                "note": "Scene 3.4 · line 150 · Gertrude cannot see what Hamlet addresses",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              }
+            ],
+            "line-3": [
+              {
+                "text": [
+                  "Hears claim"
+                ],
+                "note": "Scene 1.5 · line 42 · A murder replaces the public account of a serpent bite",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Hears plan"
+                ],
+                "note": "Scene 2.2 · line 634 · Hamlet devises a test using the players",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Sees reenactment"
+                ],
+                "note": "Scene 3.2 · line 287 · Lucianus enacts the poisoning",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Sees response"
+                ],
+                "note": "Scene 3.2 · line 296 · The king interrupts the performance",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Hears guilt"
+                ],
+                "note": "Scene 3.3 · line 42 · Claudius acknowledges fratricide",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Hears both"
+                ],
+                "note": "Scene 3.4 · line 150 · Gertrude cannot see what Hamlet addresses",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              }
+            ],
+            "line-4": [
+              {
+                "text": [
+                  "One accuser"
+                ],
+                "note": "Scene 1.5 · line 42 · A murder replaces the public account of a serpent bite",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Plan only"
+                ],
+                "note": "Scene 2.2 · line 634 · Hamlet devises a test using the players",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Fiction"
+                ],
+                "note": "Scene 3.2 · line 287 · Lucianus enacts the poisoning",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Cause unclear"
+                ],
+                "note": "Scene 3.2 · line 296 · The king interrupts the performance",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Method open"
+                ],
+                "note": "Scene 3.3 · line 42 · Claudius acknowledges fratricide",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "Gertrude differs"
+                ],
+                "note": "Scene 3.4 · line 150 · Gertrude cannot see what Hamlet addresses",
+                "evidence": "inferred",
+                "refs": [
+                  0
+                ]
+              }
+            ]
+          },
+          "colophon": {
+            "left": "Cells model access at each cue. A blank in the record cannot establish ignorance. The staged incident reproduces a device. The admission supports fratricide alone.",
+            "right": "Shakespeare, Folger online edition"
+          }
+        },
+        "stops": [
+          {
+            "name": "Orchard",
+            "at": [
+              284.83,
+              167.1
+            ],
+            "major": true
+          },
+          {
+            "name": "Design",
+            "at": [
+              482.51,
+              167.1
+            ],
+            "major": true
+          },
+          {
+            "name": "Performance",
+            "at": [
+              680.17,
+              167.1
+            ],
+            "major": true
+          },
+          {
+            "name": "Reaction",
+            "at": [
+              877.84,
+              167.1
+            ],
+            "major": true
+          },
+          {
+            "name": "Admission",
+            "at": [
+              1075.5,
+              167.1
+            ],
+            "major": true
+          },
+          {
+            "name": "Second visit",
+            "at": [
+              1273.17,
+              167.1
+            ],
+            "major": true
+          }
+        ]
+      }
+    }
+  ],
+  "targets": [
+    "hamlet",
+    "hamlet-genealogy",
+    "hamlet-timeline",
+    "hamlet-matrix"
+  ],
+  "gazetteer": [
+    {
+      "id": "watch",
+      "name": "Platform",
+      "locator": "Scene 1.2 · line 224",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "court",
+      "name": "Elsinore court",
+      "locator": "Scene 1.2 · line 181",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "chamber",
+      "name": "Queen’s closet",
+      "locator": "Scene 3.3 · line 29",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "road",
+      "name": "March through Denmark",
+      "locator": "Scene 4.4 · line 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "grave",
+      "name": "Burial ground",
+      "locator": "Scene 5.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "orchard",
+      "name": "King’s orchard",
+      "locator": "Scene 1.5 · line 42",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "brook",
+      "name": "Brook and willow",
+      "locator": "Scene 4.7 · line 190",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "sea",
+      "name": "Ship at sea",
+      "locator": "Scene 4.6 · line 16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "cabin",
+      "name": "Shipboard cabin",
+      "locator": "Scene 5.2 · line 15",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "garden",
+      "name": "Gonzago’s garden",
+      "locator": "Scene 3.2 · line 287",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "eventEvidence": {
+    "apparition": "primary",
+    "compact": "primary",
+    "wedding": "primary",
+    "beckon": "primary",
+    "account": "primary",
+    "test": "primary",
+    "garden-play": "primary",
+    "lights": "primary",
+    "admit": "primary",
+    "arras": "primary",
+    "dispatch": "primary",
+    "march": "primary",
+    "pirates": "primary",
+    "drowning": "primary",
+    "doubt": "disputed",
+    "swap": "primary",
+    "cup": "primary",
+    "ending": "primary"
+  },
+  "geometryProof": {
+    "cards": [
+      [
+        "old",
+        71,
+        158,
+        184,
+        62
+      ],
+      [
+        "gert",
+        343,
+        158,
+        184,
+        62
+      ],
+      [
+        "claud",
+        607,
+        158,
+        184,
+        62
+      ],
+      [
+        "fort-old",
+        878,
+        158,
+        184,
+        62
+      ],
+      [
+        "nor",
+        1141,
+        158,
+        184,
+        62
+      ],
+      [
+        "ham",
+        207,
+        368,
+        184,
+        62
+      ],
+      [
+        "fort",
+        963,
+        368,
+        184,
+        62
+      ],
+      [
+        "pol",
+        610,
+        578,
+        184,
+        62
+      ],
+      [
+        "oph",
+        404,
+        788,
+        184,
+        62
+      ],
+      [
+        "lae",
+        811,
+        788,
+        184,
+        62
+      ]
+    ],
+    "projections": {
+      "story": {
+        "apparition": [
+          430.6,
+          663.2
+        ],
+        "compact": [
+          231.4,
+          263.5
+        ],
+        "wedding": [
+          364.2,
+          263.5
+        ],
+        "beckon": [
+          496.9,
+          470.2
+        ],
+        "account": [
+          297.8,
+          663.2
+        ],
+        "test": [
+          563.3,
+          470.2
+        ],
+        "garden-play": [
+          629.7,
+          842.5
+        ],
+        "lights": [
+          629.7,
+          263.5
+        ],
+        "admit": [
+          696.1,
+          842.5
+        ],
+        "arras": [
+          762.5,
+          470.2
+        ],
+        "dispatch": [
+          828.9,
+          263.5
+        ],
+        "march": [
+          895.3,
+          470.2
+        ],
+        "pirates": [
+          1028.1,
+          663.2
+        ],
+        "drowning": [
+          1094.4,
+          663.2
+        ],
+        "doubt": [
+          1160.8,
+          842.5
+        ],
+        "swap": [
+          961.7,
+          470.2
+        ],
+        "cup": [
+          1227.2,
+          263.5
+        ],
+        "ending": [
+          1293.6,
+          263.5
+        ]
+      },
+      "reading": {
+        "apparition": [
+          192.2,
+          663.2
+        ],
+        "compact": [
+          259.9,
+          263.5
+        ],
+        "wedding": [
+          327.5,
+          263.5
+        ],
+        "beckon": [
+          395.2,
+          470.2
+        ],
+        "account": [
+          462.8,
+          663.2
+        ],
+        "test": [
+          530.5,
+          470.2
+        ],
+        "garden-play": [
+          594.9,
+          842.5
+        ],
+        "lights": [
+          662.5,
+          263.5
+        ],
+        "admit": [
+          730.2,
+          842.5
+        ],
+        "arras": [
+          797.8,
+          470.2
+        ],
+        "dispatch": [
+          865.5,
+          263.5
+        ],
+        "march": [
+          933.1,
+          470.2
+        ],
+        "pirates": [
+          997.5,
+          663.2
+        ],
+        "drowning": [
+          1065.2,
+          663.2
+        ],
+        "doubt": [
+          1132.8,
+          842.5
+        ],
+        "swap": [
+          1200.5,
+          470.2
+        ],
+        "cup": [
+          1268.1,
+          263.5
+        ],
+        "ending": [
+          1335.8,
+          263.5
+        ]
+      }
+    },
+    "anchors": [
+      [
+        "account",
+        [
+          284.83,
+          167.1
+        ]
+      ],
+      [
+        "test",
+        [
+          482.51,
+          167.1
+        ]
+      ],
+      [
+        "garden-play",
+        [
+          680.17,
+          167.1
+        ]
+      ],
+      [
+        "lights",
+        [
+          877.84,
+          167.1
+        ]
+      ],
+      [
+        "admit",
+        [
+          1075.5,
+          167.1
+        ]
+      ],
+      [
+        "second",
+        [
+          1273.17,
+          167.1
+        ]
+      ]
+    ],
+    "thumbnailBytes": [
+      1573,
+      3359,
+      1770,
+      9989
+    ]
+  },
+  "reviewGate": {
+    "evidence": "disputed",
+    "claim": "Does the confession verify the Ghost’s identity and every detail of the death?",
+    "decision": "Compare Folger 1.5.42, 3.2.287–296 and 3.3.42. The report, performance, reaction and speech have distinct witnesses. The Ghost’s identification remains disputed. The [editorial introduction](https://www.folger.edu/explore/shakespeares-works/hamlet/an-introduction-to-this-text/) describes how this edition combines textual witnesses."
+  },
+  "selfCheck": "import copy,json,subprocess,hashlib\nfrom pathlib import Path\nif not __debug__: raise RuntimeError(\"Enable Python assertions\")\ndef load(path):return json.loads(Path(path).read_text())\ndef index(rows):\n    by_id={x['id']:x for x in rows}\n    assert len(by_id)==len(rows)\n    return by_id\ndoc=load('research/blueprints/hamlet.json')\nsrc=load(doc['starter'])\nevents=index(src.get('events',src.get('timeline',{}).get('events')))\ncast=index(src.get('genealogy',{}).get('nodes',src.get('cast')))\ngaz=index(src.get('gazetteer',src.get('places')))\ndef verify(x):\n    assert x['targets']==[s['id'] for s in x['sheets']]\n    a,b,c,p=x['sheets']\n    geo,kin,time,dia=[s['geography'] for s in x['sheets']]\n    assert [geo['chart'],kin['chart'],time['chart'],dia['chart']]==['elevation', 'genealogy', 'timeline', 'diagram']\n    urls=[z['url'] for z in src['citations'] if z['type']=='primary']\n    assert all(s['geography']['sources']==urls for s in x['sheets'])\n    assert geo['allEstimated'] and x['evidence']['inferred']\n    stops=a['places']['settlements']\n    pins=index(x['gazetteer'])\n    assert set(stops)=={z['name'] for z in pins.values()}\n    for i,z in pins.items():\n        v=gaz[i]\n        assert z['name']==v.get('name',v.get('label')) and z['locator']==v['locator']\n        assert z['evidence']==v['evidence'] and z['refs']==v.get('refs',[0])\n    if 'projection' in x:\n        pr=x['projection']\n        frame=index(load(pr['pack'])['frames'])[pr['frame']]\n        pts=index(frame['controls'])\n        assert all(frame['scale'][k]==v for k,v in geo['scale'].items())\n        assert set(pr['controls'])==set(pins)\n        for i,cid in pr['controls'].items():\n            assert stops[pins[i]['name']]['at']==pts[cid]['at']\n    for node in kin['nodes']:\n        v=cast[node['id']]\n        assert (node['name']==v['name'] or (node.get('note')==v['name'] and v['name'] in node['aliases'])) and node['locator']==v['locator'] and node['refs']==v.get('refs',[0])\n    events_here=index(time['events'])\n    for n,v in enumerate(events_here.values(),1):\n        i=v['id']\n        z=events[i]\n        assert v['readingOrder']==n and v['locator']==z['locator'] and v['note']==z.get('name',z.get('label'))\n        expected=[q['id'] for q in x['citations']] if 'sources' in z else []\n        rr=[expected.index(s) for s in z['sources']] if expected else z.get('refs',[0])\n        assert v['refs']==rr and x['eventEvidence'][i]==z['evidence']\n    assert time['dynamic']['defaultProjection']=='story'\n    assert [v['projection'] for v in time['dynamic']['presets']]==['story','reading']\n    spec=dia['spec']\n    assert spec, 'empty diagram spec'\n    if dia['archetype']=='testimony':\n        carriers=index(spec['carriers'])\n        for row in spec['actions']:\n            assert row['carrier'] in carriers and row['evidence']=='primary'\n            assert row['locator'] in {v['locator'] for v in events.values()}\n    if dia['archetype']=='matrix':\n        assert all(len(row)==len(spec['columns']) for row in spec['cells'].values())\n    command=r'''const fs=require(\"node:fs\"), path=require(\"node:path\"), assert=require(\"node:assert/strict\");\nconst raw=fs.readFileSync(0,\"utf8\"), file=path.resolve(\"inline.json\");\nconst read=fs.readFileSync;\nfs.readFileSync=function(p,...args){return p===file ? raw : read.call(this,p,...args)};\nconst {worlds}=require(\"./engine/spec\").compile({spec:file});\nfs.readFileSync=read;\nconst [map,kin,time,plate]=worlds, g=kin.geography, t=time.geography, a=plate.geography;\nconst family=require(\"./atlas/render/genealogy\").prepare(g);\nconst cards=family.nodes.map(n=>[n.id,n._rect.x,n._rect.y,n._rect.w,n._rect.h]);\nfunction separate(rows){\n for(const [i,[id,x,y,w,h]] of rows.entries()){\n  assert(x>=0&&y>=0&&x+w<=1400&&y+h<=960,\"overflow \"+id);\n  for(const [key,l,u,m,n] of rows.slice(0,i))\n   assert(l+m+8<=x||x+w+8<=l||u+n+8<=y||y+h+8<=u,\"overlap \"+key+\" \"+id);\n }\n}\nseparate(g.bands.map(b=>[b.id,b.left,b.top,b.right-b.left,b.bottom-b.top]));\nseparate([...cards,...family.unions.map(u=>[u.id,u.at[0]-14,u.at[1]-14,28,28])]);\nfor(const [id,x,y,w,h] of cards){\n const node=g.nodes.find(n=>n.id===id),b=g.bands.find(b=>b.id===node.house);\n assert(b&&x>=b.left+8&&x+w<=b.right-8&&y>=b.top+32&&y+h<=b.bottom-8,\"card outside band \"+id);\n}\nconst layout=require(\"./atlas/render/timeline-layout\"),projections={};\nassert.deepEqual(t.dynamic.projections,[\"story\",\"reading\"]);\nfor(const preset of t.dynamic.presets){\n const result=layout.prepare(t,{presetId:preset.id});\n assert.equal(result._dynamic?.projection||\"story\",preset.projection);\n assert.equal(result.events.length,t.events.length);\n for(const [i,ev] of result.events.entries()){\n  const [l,u,r,b]=ev._labelBox;\n  assert(l>=0&&r<=1400&&u>=0&&b<=960,\"label overflow\");\n  for(const other of result.events.slice(0,i)){\n   const [x,y,z,w]=other._labelBox;\n   assert(x>=r||z<=l||y>=b||w<=u,\"label overlap\");\n  }\n }\n const entries=result.events.map(v=>[v.id,v.at]);\n const points=Object.fromEntries(entries);\n assert.equal(new Set(entries.map(v=>v[1].join())).size,entries.length,\"coincident event\");\n for(const [id,[x,y]] of entries)assert(x>0&&x<1400&&y>0&&y<960,id);\n projections[preset.projection]=points;\n}\nconst rd=require(\"./atlas/render/diagram\"),s=rd.buildScene(plate.styles.parchment,a,rd.prepare(a),plate);\nconst kind={testimony:\"carrier\",matrix:\"column\",cosmology:\"node\"}[a.archetype];\nconst anchors=s.hits.filter(h=>h.meta?.kind===kind&&(kind!=='column'||h.id.startsWith('col_'))).map(h=>[h.meta.entityId,h.at]);\nassert(anchors.length>=3,\"missing diagram anchors\");\nconst {renderThumbSVG}=require(\"./tools/build\");\nconst thumbnailBytes=worlds.map(w=>Buffer.byteLength(renderThumbSVG(w)));\nassert(thumbnailBytes.every(v=>v>0&&v<10000),\"thumbnail budget\");\nconsole.log(JSON.stringify({cards,projections,anchors,thumbnailBytes}));'''\n    run=subprocess.run(['node','-e',command],input=json.dumps(dict(version=1,maps=x['sheets'])),capture_output=True,text=True)\n    assert run.returncode==0,run.stderr\n    calculated=json.loads(run.stdout)\n    assert x['geometryProof']==calculated\n    assert [v['at'] for v in time['events']]==[calculated['projections']['story'][i] for i in events_here]\n    assert [z['at'] for z in dia['stops']]==[xy for _,xy in calculated['anchors']]\n    assert all(z['at']==calculated['projections']['story'][z['id']] for z in time['events'])\n    assert events_here['swap']['t']<events_here['pirates']['t'] and spec['cells']['line-1'][4]['text']==['No access shown'] and 'ghost' not in index(kin['nodes'])\n    # Editorial choices that survive schema validation still require an explicit check.\n    assert [u['partners'] for u in kin['unions']]==[['old', 'gert'], ['gert', 'claud']]\n    assert [v['t'] for v in time['events']]==[4, 1, 3, 5, 2, 6, 7, 7, 8, 9, 10, 11, 13, 14, 15, 12, 16, 17]\n    assert [v['id'] for v in time['events']]==['apparition', 'compact', 'wedding', 'beckon', 'account', 'test', 'garden-play', 'lights', 'admit', 'arras', 'dispatch', 'march', 'pirates', 'drowning', 'doubt', 'swap', 'cup', 'ending']\n    assert hashlib.sha256(json.dumps(x['sheets'],sort_keys=True).encode()).hexdigest()=='5883cf8e064909951dc4b7ab1339324af7022fd904bbedd60ed2f5a1a422f911'\nverify(doc)\ndef reject(n):\n    bad=copy.deepcopy(doc)\n    a,g,t,p=bad['sheets']\n    gg,tt,dd=g['geography'],t['geography'],p['geography']\n    if n==0: a['books'][0]['routes'][0]['stops'][0]='unknown'\n    if n==1: next(iter(a['places']['settlements'].values()))['at'][0]=1401\n    if n==2: gg['nodes'][1]['at']=gg['nodes'][0]['at'][:]\n    if n==3: gg['bands'][1]['top']=gg['bands'][0]['bottom']-5\n    if n==4: gg['unions'][0]['at']=gg['nodes'][0]['at'][:]\n    if n==5: gg['unions'][0]['partners'][0]='missing'\n    if n==6: tt['events'][0]['track']='missing'\n    if n==7: tt['events'][1]['readingOrder']=1\n    if n==8: tt['events'][0]['refs']=[10000]\n    if n==9: tt['dynamic']['presets'][1]['projection']='dual'\n    if n==10: dd['stops'][0]['at'][0]+=12\n    if n==11: dd['spec']={}\n    if n==12: x=tt['events'][0];x['t']+=1\n    if n==13: bad['eventEvidence'][tt['events'][0]['id']]='secondary'\n    try: verify(bad)\n    except AssertionError:\n        return\n    raise AssertionError('mutation survived '+str(n))\nfor j in range(14):reject(j)\nprint('PASS 14')\n"
+}

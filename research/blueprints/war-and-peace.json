@@ -1,0 +1,2645 @@
+{
+  "id": "blueprint-war-and-peace",
+  "title": "War and Peace · Carts, captives and names",
+  "summary": "Compare the Rostov carts with Pierre’s separate journey, then replay two accounts of his liberation. The matrix totals five surname roots across all 365 chapters, including both epilogues.",
+  "starter": "research/expansion-v2/war-and-peace.json",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "confidence": "Primary locators follow the selected edition. Story ranks, spatial joins and analytical groupings are editorial. The v1 compiler and default renderer layouts are checked offline.",
+  "edition": "Tolstoy, Maude translation, Gutenberg 2600",
+  "citations": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/2600/pg2600.txt",
+      "type": "primary",
+      "label": "Leo Tolstoy, War and Peace, Louise and Aylmer Maude, Gutenberg 2600, June 2022 text"
+    }
+  ],
+  "evidence": {
+    "primary": "Quoted scope is the narrative act or record identified in the starter, including a reported claim.",
+    "secondary": "Where used, external geographic controls give modern context.",
+    "inferred": "Coordinates, ranks, editorial route joins, bands and analytical selections.",
+    "disputed": "A contested attribution or reading stays local to its witness."
+  },
+  "sheets": [
+    {
+      "version": 1,
+      "title": "War and Peace",
+      "author": "Leo Tolstoy",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "places": {
+        "settlements": {
+          "Petersburg": {
+            "at": [
+              471.48,
+              131.36
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Smolénsk": {
+            "at": [
+              579.15,
+              725.71
+            ],
+            "offset": [
+              -12,
+              15
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Borodinó": {
+            "at": [
+              812.82,
+              644.55
+            ],
+            "offset": [
+              -12,
+              -10
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Mozháysk": {
+            "at": [
+              825.69,
+              647.21
+            ],
+            "offset": [
+              4,
+              29
+            ],
+            "major": false,
+            "kind": "landmark"
+          },
+          "Filí": {
+            "at": [
+              916.28,
+              620.47
+            ],
+            "offset": [
+              -12,
+              12
+            ],
+            "major": false,
+            "kind": "landmark"
+          },
+          "Moscow": {
+            "at": [
+              924.3,
+              619.74
+            ],
+            "offset": [
+              22,
+              10
+            ],
+            "major": true,
+            "kind": "landmark"
+          },
+          "Mytíshchi": {
+            "at": [
+              931.24,
+              602.2
+            ],
+            "offset": [
+              25,
+              -12
+            ],
+            "major": false,
+            "kind": "landmark"
+          },
+          "Yaroslávl": {
+            "at": [
+              1064.17,
+              407.68
+            ],
+            "offset": [
+              10,
+              -8
+            ],
+            "major": true,
+            "kind": "landmark"
+          }
+        },
+        "regions": {
+          "Moscow and Filí": [
+            875,
+            580,
+            117,
+            96
+          ],
+          "Battle approach": [
+            762,
+            602,
+            132,
+            96
+          ]
+        },
+        "titles": {}
+      },
+      "books": [
+        {
+          "title": "The approach to Moscow",
+          "unit": "overview",
+          "limits": "Editorial selections. Open each route note for scope and omissions.",
+          "sources": [
+            "https://www.gutenberg.org/cache/epub/2600/pg2600.txt"
+          ],
+          "routes": [
+            {
+              "name": "Pierre",
+              "stops": [
+                "Mozháysk",
+                "Borodinó",
+                "Moscow"
+              ],
+              "note": "Books 10.20, 10.30–32 and 11.8–10. The retrospective returns to the battlefield before the Moscow arrival.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Rostov convoy",
+              "stops": [
+                "Moscow",
+                "Mytíshchi",
+                "Yaroslávl"
+              ],
+              "note": "Books 11.16–17, 11.30–32 and 12.14–16. The carts pass the halt where Natasha finds Andrew.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Scene sequence",
+              "stops": [
+                "Petersburg",
+                "Smolénsk",
+                "Borodinó",
+                "Filí"
+              ],
+              "note": "Editorial comparison. Books 1.1, 10.4, 10.19 and 11.4. The survey spans 1805–1812.",
+              "refs": [
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "war-and-peace",
+      "name": "War and Peace · The approach to Moscow",
+      "geography": {
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/2600/pg2600.txt"
+        ],
+        "chart": "land",
+        "allEstimated": false,
+        "note": "The bar applies at 57° N. Select Pierre or the convoy to follow distinct travellers. The third itinerary connects scenes of decision and warning in reading order. No traveller covers that entire line. Petersburg gives the opening reference point. Borodinó uses the village control g572278. This marker cannot resolve a specific combat site.",
+        "scale": {
+          "label": "100 KM",
+          "units": "km",
+          "width": 102.020356391
+        },
+        "climate": "none",
+        "symbolScale": 0.88,
+        "cartouche": [
+          1190,
+          806
+        ],
+        "compass": [
+          146,
+          738
+        ]
+      },
+      "land": {
+        "coast": [
+          [
+            [
+              1422,
+              -22
+            ],
+            [
+              1422,
+              982
+            ],
+            [
+              -22,
+              982
+            ],
+            [
+              -22,
+              400.5
+            ],
+            [
+              -11.5,
+              393.3
+            ],
+            [
+              37.7,
+              479.3
+            ],
+            [
+              87.5,
+              477.1
+            ],
+            [
+              99.4,
+              388.7
+            ],
+            [
+              106.6,
+              319.5
+            ],
+            [
+              83.8,
+              334.4
+            ],
+            [
+              44.5,
+              292.3
+            ],
+            [
+              39.1,
+              223.3
+            ],
+            [
+              117.5,
+              189.5
+            ],
+            [
+              195.6,
+              171.7
+            ],
+            [
+              262.9,
+              191.9
+            ],
+            [
+              326.8,
+              188.3
+            ],
+            [
+              397.3,
+              120.3
+            ],
+            [
+              332.3,
+              60.8
+            ],
+            [
+              219.8,
+              70.9
+            ],
+            [
+              110.8,
+              116.6
+            ],
+            [
+              9.9,
+              142.8
+            ],
+            [
+              -22,
+              82.4
+            ],
+            [
+              -22,
+              -22
+            ]
+          ]
+        ]
+      },
+      "passages": []
+    },
+    {
+      "version": 1,
+      "title": "War and Peace",
+      "author": "Leo Tolstoy",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "places": {},
+      "books": [
+        {
+          "title": "Two generations and a child",
+          "unit": "overview",
+          "limits": "Editorial selections. Open each route note for scope and omissions.",
+          "sources": [
+            "https://www.gutenberg.org/cache/epub/2600/pg2600.txt"
+          ],
+          "routes": [
+            {
+              "name": "Parents · four households",
+              "stops": [
+                "Prince Vasili Kuragin",
+                "Count Cyril Bezukhov",
+                "Count Ilya Rostov",
+                "Countess Rostova",
+                "Prince Nicholas Bolkonski"
+              ],
+              "note": "Card order within an editorial row.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Marriages · novel and epilogue",
+              "stops": [
+                "Hélène Kuragina",
+                "Pierre Bezukhov",
+                "Natasha Rostova",
+                "Nicholas Rostov",
+                "Princess Mary Bolkonskaya"
+              ],
+              "note": "Card order within an editorial row.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Andrew’s household",
+              "stops": [
+                "Prince Andrew Bolkonski",
+                "Lise"
+              ],
+              "note": "Card order within an editorial row.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Son",
+              "stops": [
+                "Little Nicholas Bolkonski"
+              ],
+              "note": "Card order within an editorial row.",
+              "refs": [
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "war-and-peace-genealogy",
+      "name": "War and Peace · Two generations and a child",
+      "geography": {
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/2600/pg2600.txt"
+        ],
+        "chart": "genealogy",
+        "note": "The middle row runs from Hélène through Pierre, Natasha, Nicholas and Mary. Read Pierre’s two marriages separately. Andrew and Natasha’s engagement and the approach that Mary declines are absent from the marriage marks. Little Nicholas is the child of Andrew and Lise.",
+        "cartouche": [
+          249,
+          36
+        ],
+        "houses": [
+          {
+            "id": "row-1",
+            "name": "Parents · four households",
+            "color": "#355d77",
+            "note": "Editorial grouping for the sheet."
+          },
+          {
+            "id": "row-2",
+            "name": "Marriages · novel and epilogue",
+            "color": "#8e3d33",
+            "note": "Editorial grouping for the sheet."
+          },
+          {
+            "id": "row-3",
+            "name": "Andrew’s household",
+            "color": "#506744",
+            "note": "Editorial grouping for the sheet."
+          },
+          {
+            "id": "row-4",
+            "name": "Son",
+            "color": "#824a66",
+            "note": "Editorial grouping for the sheet."
+          }
+        ],
+        "nodes": [
+          {
+            "id": "vasili",
+            "name": "Prince Vasili Kuragin",
+            "kind": "person",
+            "house": "row-1",
+            "at": [
+              153,
+              189
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 1, ch. 1",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 1, ch. 1"
+          },
+          {
+            "id": "cyril",
+            "name": "Count Cyril Bezukhov",
+            "kind": "person",
+            "house": "row-1",
+            "at": [
+              425,
+              189
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 1, ch. 21",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 1, ch. 21"
+          },
+          {
+            "id": "ilya",
+            "name": "Count Ilya Rostov",
+            "kind": "person",
+            "house": "row-1",
+            "at": [
+              704,
+              189
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 1, ch. 10–13",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 1, ch. 10–13"
+          },
+          {
+            "id": "natalya",
+            "name": "Countess Rostova",
+            "kind": "person",
+            "house": "row-1",
+            "at": [
+              980,
+              189
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 1, ch. 10–13",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 1, ch. 10–13"
+          },
+          {
+            "id": "old",
+            "name": "Prince Nicholas Bolkonski",
+            "kind": "person",
+            "house": "row-1",
+            "at": [
+              1244,
+              189
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 1, ch. 25–28",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 1, ch. 25–28"
+          },
+          {
+            "id": "helene",
+            "name": "Hélène Kuragina",
+            "kind": "person",
+            "house": "row-2",
+            "at": [
+              146,
+              399
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 3, ch. 1–2",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 3, ch. 1–2"
+          },
+          {
+            "id": "pierre",
+            "name": "Pierre Bezukhov",
+            "kind": "person",
+            "house": "row-2",
+            "at": [
+              424,
+              399
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 1, ch. 15–16",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 1, ch. 15–16"
+          },
+          {
+            "id": "natasha",
+            "name": "Natasha Rostova",
+            "kind": "person",
+            "house": "row-2",
+            "at": [
+              700,
+              399
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 1, ch. 10–13",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 1, ch. 10–13"
+          },
+          {
+            "id": "nicholas",
+            "name": "Nicholas Rostov",
+            "kind": "person",
+            "house": "row-2",
+            "at": [
+              975,
+              399
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 1, ch. 10–13",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 1, ch. 10–13"
+          },
+          {
+            "id": "mary",
+            "name": "Princess Mary Bolkonskaya",
+            "kind": "person",
+            "house": "row-2",
+            "at": [
+              1250,
+              399
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 1, ch. 25–28",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 1, ch. 25–28"
+          },
+          {
+            "id": "andrew",
+            "name": "Prince Andrew Bolkonski",
+            "kind": "person",
+            "house": "row-3",
+            "at": [
+              981,
+              609
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 1, ch. 25–28",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 1, ch. 25–28"
+          },
+          {
+            "id": "lise",
+            "name": "Lise",
+            "kind": "person",
+            "house": "row-3",
+            "at": [
+              1254,
+              609
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 1, ch. 25–28",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 1, ch. 25–28"
+          },
+          {
+            "id": "nik",
+            "name": "Little Nicholas Bolkonski",
+            "kind": "person",
+            "house": "row-4",
+            "at": [
+              1118,
+              819
+            ],
+            "w": 184,
+            "h": 62,
+            "major": true,
+            "locator": "Book 4, ch. 8–9",
+            "refs": [
+              0
+            ],
+            "epithet": "Book 4, ch. 8–9"
+          }
+        ],
+        "bands": [
+          {
+            "id": "row-1",
+            "label": "Parents · four households",
+            "left": 26,
+            "right": 1374,
+            "top": 78,
+            "bottom": 274,
+            "kind": "program",
+            "tint": "#355d77"
+          },
+          {
+            "id": "row-2",
+            "label": "Marriages · novel and epilogue",
+            "left": 26,
+            "right": 1374,
+            "top": 288,
+            "bottom": 484,
+            "kind": "program",
+            "tint": "#8e3d33"
+          },
+          {
+            "id": "row-3",
+            "label": "Andrew’s household",
+            "left": 26,
+            "right": 1374,
+            "top": 498,
+            "bottom": 694,
+            "kind": "program",
+            "tint": "#506744"
+          },
+          {
+            "id": "row-4",
+            "label": "Son",
+            "left": 26,
+            "right": 1374,
+            "top": 708,
+            "bottom": 904,
+            "kind": "program",
+            "tint": "#824a66"
+          }
+        ],
+        "unions": [
+          {
+            "id": "bond-1",
+            "partners": [
+              "ilya",
+              "natalya"
+            ],
+            "at": [
+              842.0,
+              189.0
+            ],
+            "kind": "marriage",
+            "children": [
+              "natasha",
+              "nicholas"
+            ],
+            "certainty": "canonical",
+            "note": "Book 1, chapters 10–13.",
+            "busY": 254.0
+          },
+          {
+            "id": "bond-2",
+            "partners": [
+              "helene",
+              "pierre"
+            ],
+            "at": [
+              285.0,
+              399.0
+            ],
+            "kind": "marriage",
+            "children": [],
+            "certainty": "canonical",
+            "note": "Book 3, chapters 1–2."
+          },
+          {
+            "id": "bond-3",
+            "partners": [
+              "pierre",
+              "natasha"
+            ],
+            "at": [
+              562.0,
+              399.0
+            ],
+            "kind": "marriage",
+            "children": [],
+            "certainty": "canonical",
+            "note": "First Epilogue, chapters 5 and 10."
+          },
+          {
+            "id": "bond-4",
+            "partners": [
+              "nicholas",
+              "mary"
+            ],
+            "at": [
+              1112.5,
+              399.0
+            ],
+            "kind": "marriage",
+            "children": [],
+            "certainty": "canonical",
+            "note": "First Epilogue, chapter 7."
+          },
+          {
+            "id": "bond-5",
+            "partners": [
+              "andrew",
+              "lise"
+            ],
+            "at": [
+              1117.5,
+              609.0
+            ],
+            "kind": "marriage",
+            "children": [
+              "nik"
+            ],
+            "certainty": "canonical",
+            "note": "Book 1, chapters 25–28, and Book 4, chapters 8–9.",
+            "busY": 674.0
+          }
+        ],
+        "edges": [
+          {
+            "from": "vasili",
+            "to": "helene",
+            "kind": "parent",
+            "label": "Father",
+            "certainty": "canonical",
+            "note": "Book 3, chapters 1–2."
+          },
+          {
+            "from": "cyril",
+            "to": "pierre",
+            "kind": "parent",
+            "label": "Father",
+            "certainty": "canonical",
+            "note": "Book 1, chapters 21–24."
+          },
+          {
+            "from": "old",
+            "to": "mary",
+            "kind": "parent",
+            "label": "Father",
+            "certainty": "canonical",
+            "note": "Book 1, chapters 25–28."
+          },
+          {
+            "from": "old",
+            "to": "andrew",
+            "kind": "parent",
+            "label": "Father",
+            "certainty": "canonical",
+            "note": "Book 1, chapters 25–28.",
+            "via": [
+              [
+                1354,
+                264
+              ],
+              [
+                1354,
+                470
+              ],
+              [
+                981,
+                470
+              ]
+            ]
+          }
+        ],
+        "dynamic": {
+          "presets": [
+            {
+              "id": "atlas",
+              "label": "All relations",
+              "mode": "atlas",
+              "edgeLens": "all"
+            },
+            {
+              "id": "focus",
+              "label": "Focus on Pierre Bezukhov",
+              "mode": "cone",
+              "direction": "both",
+              "focusId": "pierre",
+              "depth": 3,
+              "edgeLens": "all"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": 1,
+      "title": "War and Peace",
+      "author": "Leo Tolstoy",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "places": {},
+      "books": [
+        {
+          "title": "Selected scenes",
+          "unit": "overview",
+          "limits": "Editorial selections. Open each route note for scope and omissions.",
+          "sources": [
+            "https://www.gutenberg.org/cache/epub/2600/pg2600.txt"
+          ],
+          "routes": [
+            {
+              "name": "Disclosure order",
+              "stops": [
+                "Petersburg salon",
+                "Dance",
+                "Sixth stroke",
+                "1809 transition",
+                "1808 retrospect",
+                "Smolensk errand",
+                "Mozhaysk",
+                "Borodino",
+                "Filí council",
+                "Battle revisited",
+                "Moscow",
+                "Carts yielded",
+                "At the halt",
+                "Captive departure",
+                "Release announced",
+                "March revisited",
+                "Release experienced",
+                "Marriage",
+                "Waiting for Pierre"
+              ],
+              "note": "Read by edition sequence.",
+              "refs": [
+                0
+              ]
+            },
+            {
+              "name": "Story bands",
+              "stops": [
+                "Petersburg salon",
+                "Dance",
+                "Sixth stroke",
+                "1808 retrospect",
+                "1809 transition",
+                "Smolensk errand",
+                "Mozhaysk",
+                "Borodino",
+                "Battle revisited",
+                "Filí council",
+                "Moscow",
+                "Carts yielded",
+                "At the halt",
+                "Captive departure",
+                "March revisited",
+                "Release announced",
+                "Release experienced",
+                "Marriage",
+                "Waiting for Pierre"
+              ],
+              "note": "One traversal of inferred bands. A shared band has no internal clock.",
+              "refs": [
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "war-and-peace-timeline",
+      "name": "War and Peace · Story and disclosure",
+      "geography": {
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/2600/pg2600.txt"
+        ],
+        "chart": "timeline",
+        "archetype": "chronicle",
+        "cartouche": [
+          249,
+          36
+        ],
+        "scale": {
+          "unit": "rank",
+          "xLeft": 165,
+          "xRight": 1360,
+          "segments": [
+            {
+              "id": "rank",
+              "t0": 0,
+              "t1": 18,
+              "mode": "linear"
+            }
+          ]
+        },
+        "axis": {
+          "y": 124,
+          "xLeft": 165,
+          "xRight": 1360,
+          "label": "STORY RANK",
+          "ticks": [
+            {
+              "t": 1,
+              "label": "1",
+              "major": true
+            },
+            {
+              "t": 2,
+              "label": "2",
+              "major": true
+            },
+            {
+              "t": 3,
+              "label": "3",
+              "major": true
+            },
+            {
+              "t": 4,
+              "label": "4",
+              "major": true
+            },
+            {
+              "t": 5,
+              "label": "5",
+              "major": true
+            },
+            {
+              "t": 6,
+              "label": "6",
+              "major": true
+            },
+            {
+              "t": 7,
+              "label": "7",
+              "major": true
+            },
+            {
+              "t": 8,
+              "label": "8",
+              "major": true
+            },
+            {
+              "t": 9,
+              "label": "9",
+              "major": true
+            },
+            {
+              "t": 10,
+              "label": "10",
+              "major": true
+            },
+            {
+              "t": 11,
+              "label": "11",
+              "major": true
+            },
+            {
+              "t": 12,
+              "label": "12",
+              "major": true
+            },
+            {
+              "t": 13,
+              "label": "13",
+              "major": true
+            },
+            {
+              "t": 14,
+              "label": "14",
+              "major": true
+            },
+            {
+              "t": 15,
+              "label": "15",
+              "major": true
+            },
+            {
+              "t": 16,
+              "label": "16",
+              "major": true
+            },
+            {
+              "t": 17,
+              "label": "17",
+              "major": true
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "family",
+            "label": "Households",
+            "yTop": 156,
+            "yBottom": 320,
+            "xLeft": 165,
+            "xRight": 1360,
+            "tint": "#355d77",
+            "kind": "thread"
+          },
+          {
+            "id": "pierre",
+            "label": "Pierre",
+            "yTop": 336,
+            "yBottom": 500,
+            "xLeft": 165,
+            "xRight": 1360,
+            "tint": "#8e3d33",
+            "kind": "thread"
+          },
+          {
+            "id": "army",
+            "label": "Campaign",
+            "yTop": 516,
+            "yBottom": 680,
+            "xLeft": 165,
+            "xRight": 1360,
+            "tint": "#506744",
+            "kind": "thread"
+          },
+          {
+            "id": "retell",
+            "label": "Retrospect",
+            "yTop": 696,
+            "yBottom": 860,
+            "xLeft": 165,
+            "xRight": 1360,
+            "tint": "#824a66",
+            "kind": "thread"
+          }
+        ],
+        "events": [
+          {
+            "id": "salon",
+            "name": "Petersburg salon",
+            "t": 1,
+            "readingOrder": 1,
+            "date": "1805 Jul",
+            "track": "family",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 1, ch. 1",
+            "note": "The evening opens with diplomatic conversation",
+            "major": true,
+            "at": [
+              231.4,
+              261.6
+            ]
+          },
+          {
+            "id": "dance",
+            "name": "Dance",
+            "t": 2,
+            "readingOrder": 2,
+            "date": "1805",
+            "track": "family",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 1, ch. 21",
+            "note": "The sixth anglaise is underway",
+            "major": true,
+            "at": [
+              297.8,
+              261.6
+            ]
+          },
+          {
+            "id": "stroke",
+            "name": "Sixth stroke",
+            "t": 2,
+            "readingOrder": 3,
+            "date": "1805",
+            "track": "pierre",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 1, ch. 21",
+            "note": "The count suffers a sixth stroke during the dance",
+            "major": true,
+            "at": [
+              297.8,
+              478.7
+            ]
+          },
+          {
+            "id": "jump",
+            "name": "1809 transition",
+            "t": 4,
+            "readingOrder": 4,
+            "date": "1809",
+            "track": "army",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 5, ch. 22",
+            "note": "Political friendship is contrasted with continuing daily rhythms",
+            "major": true,
+            "at": [
+              430.6,
+              681.2
+            ]
+          },
+          {
+            "id": "diary",
+            "name": "1808 retrospect",
+            "t": 3,
+            "readingOrder": 5,
+            "date": "1808 onward",
+            "track": "pierre",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 6, ch. 7–10",
+            "note": "Narration returns to Pierre’s Masonic concerns",
+            "major": true,
+            "at": [
+              364.2,
+              478.7
+            ]
+          },
+          {
+            "id": "warning",
+            "name": "Smolensk errand",
+            "t": 5,
+            "readingOrder": 6,
+            "date": "1812",
+            "track": "army",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 10, ch. 4",
+            "note": "An errand from Bald Hills brings Alpatych to Smolensk",
+            "major": true,
+            "at": [
+              496.9,
+              681.2
+            ]
+          },
+          {
+            "id": "approach",
+            "name": "Mozhaysk",
+            "t": 6,
+            "readingOrder": 7,
+            "date": "1812 Aug 25",
+            "track": "pierre",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 10, ch. 20",
+            "note": "Pierre leaves Mozhaysk",
+            "major": true,
+            "at": [
+              563.3,
+              478.7
+            ]
+          },
+          {
+            "id": "observe",
+            "name": "Borodino",
+            "t": 7,
+            "readingOrder": 8,
+            "date": "1812 Aug 26",
+            "track": "pierre",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 10, ch. 30–32",
+            "note": "Pierre wanders among the combatants",
+            "major": true,
+            "at": [
+              629.7,
+              478.7
+            ]
+          },
+          {
+            "id": "council",
+            "name": "Filí council",
+            "t": 9,
+            "readingOrder": 9,
+            "date": "1812",
+            "track": "army",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 11, ch. 4",
+            "note": "Malasha observes the deliberations over Moscow",
+            "major": true,
+            "at": [
+              762.5,
+              681.2
+            ]
+          },
+          {
+            "id": "rewind",
+            "name": "Battle revisited",
+            "t": 8,
+            "readingOrder": 10,
+            "date": "1812 Aug 26",
+            "track": "retell",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 11, ch. 8",
+            "note": "The story returns to Pierre near the battle’s end",
+            "major": true,
+            "at": [
+              696.1,
+              850.4
+            ]
+          },
+          {
+            "id": "home",
+            "name": "Moscow",
+            "t": 10,
+            "readingOrder": 11,
+            "date": "1812 Aug 30",
+            "track": "pierre",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 11, ch. 10",
+            "note": "Pierre reaches Moscow",
+            "major": true,
+            "at": [
+              828.9,
+              478.7
+            ]
+          },
+          {
+            "id": "convoy",
+            "name": "Carts yielded",
+            "t": 11,
+            "readingOrder": 12,
+            "date": "1812 Sep 1",
+            "track": "family",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 11, ch. 16–17",
+            "note": "The family yields carts to the wounded",
+            "major": true,
+            "at": [
+              895.3,
+              261.6
+            ]
+          },
+          {
+            "id": "fire",
+            "name": "At the halt",
+            "t": 12,
+            "readingOrder": 13,
+            "date": "1812 Sep 2",
+            "track": "family",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 11, ch. 30–32",
+            "note": "The glow is visible at the halt and Natasha finds Andrew",
+            "major": true,
+            "at": [
+              961.7,
+              261.6
+            ]
+          },
+          {
+            "id": "evac",
+            "name": "Captive departure",
+            "t": 13,
+            "readingOrder": 14,
+            "date": "1812 Oct 6–7",
+            "track": "pierre",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 13, ch. 13–14",
+            "note": "The French evacuation draws the prisoners along",
+            "major": true,
+            "at": [
+              1028.1,
+              478.7
+            ]
+          },
+          {
+            "id": "petya",
+            "name": "Release announced",
+            "t": 15,
+            "readingOrder": 15,
+            "date": "1812",
+            "track": "army",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 14, ch. 11",
+            "note": "Petya dies and Pierre is named among the rescued",
+            "major": true,
+            "at": [
+              1160.8,
+              681.2
+            ]
+          },
+          {
+            "id": "march",
+            "name": "March revisited",
+            "t": 14,
+            "readingOrder": 16,
+            "date": "1812 Oct",
+            "track": "retell",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 14, ch. 12–14",
+            "note": "The account returns to the march and Pierre hears a shot",
+            "major": true,
+            "at": [
+              1094.4,
+              850.4
+            ]
+          },
+          {
+            "id": "rescue",
+            "name": "Release experienced",
+            "t": 15,
+            "readingOrder": 17,
+            "date": "1812",
+            "track": "pierre",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "Book 14, ch. 15",
+            "note": "Pierre experiences the halt and liberation",
+            "major": true,
+            "at": [
+              1160.8,
+              478.7
+            ]
+          },
+          {
+            "id": "wedding",
+            "name": "Marriage",
+            "t": 16,
+            "readingOrder": 18,
+            "date": "1813",
+            "track": "family",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "First Epilogue, ch. 5",
+            "note": "A marriage and the old count’s death share a year",
+            "major": true,
+            "at": [
+              1227.2,
+              261.6
+            ]
+          },
+          {
+            "id": "eve1820",
+            "name": "Waiting for Pierre",
+            "t": 17,
+            "readingOrder": 19,
+            "date": "1820 Dec 5",
+            "track": "family",
+            "kind": "milestone",
+            "certainty": "inferred",
+            "refs": [
+              0
+            ],
+            "locator": "First Epilogue, ch. 9",
+            "note": "The family waits for Pierre",
+            "major": true,
+            "at": [
+              1293.6,
+              261.6
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "jump",
+            "to": "diary",
+            "kind": "retrograde",
+            "certainty": "inferred",
+            "label": "Earlier entry",
+            "refs": [
+              0
+            ],
+            "locator": "Book 5, ch. 22 / Book 6, ch. 7–10"
+          },
+          {
+            "from": "council",
+            "to": "rewind",
+            "kind": "retrograde",
+            "certainty": "inferred",
+            "label": "Battle reprise",
+            "refs": [
+              0
+            ],
+            "locator": "Book 11, ch. 4 / Book 11, ch. 8"
+          },
+          {
+            "from": "petya",
+            "to": "march",
+            "kind": "retrograde",
+            "certainty": "inferred",
+            "label": "Before release",
+            "refs": [
+              0
+            ],
+            "locator": "Book 14, ch. 11 / Book 14, ch. 12–14"
+          }
+        ],
+        "dynamic": {
+          "defaultProjection": "story",
+          "projections": [
+            "story",
+            "reading"
+          ],
+          "timeUnit": "Editorial rank",
+          "playheadLabel": "Selected scene",
+          "presets": [
+            {
+              "id": "story",
+              "label": "Story bands",
+              "projection": "story",
+              "linkFilter": "all"
+            },
+            {
+              "id": "reading",
+              "label": "Disclosure order",
+              "projection": "reading",
+              "linkFilter": "none"
+            }
+          ]
+        },
+        "note": "The dance and the stroke overlap explicitly. The two accounts in Book 14 share a rank only for Pierre’s release. The march precedes that release even though the text names him among the rescued before returning to his march. Preserve dates as printed.",
+        "calendar": "1805–1820 in the Maudes’ text",
+        "chronology": {
+          "basis": "Rank the selected scenes only. Story bands are inferred. Reading order follows the cited passages.",
+          "uncertainty": "The dance and the stroke overlap explicitly. The two accounts in Book 14 share a rank only for Pierre’s release. The march precedes that release even though the text names him among the rescued before returning to his march. Preserve dates as printed.",
+          "refs": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "version": 1,
+      "title": "War and Peace",
+      "author": "Leo Tolstoy",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        720,
+        490
+      ],
+      "layout": "dense",
+      "places": {},
+      "books": [],
+      "id": "war-and-peace-matrix",
+      "name": "War and Peace · Five surname roots",
+      "geography": {
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/2600/pg2600.txt"
+        ],
+        "chart": "diagram",
+        "archetype": "matrix",
+        "kicker": "MYTHOGRAPH · MATRIX",
+        "subtitle": "Five surname roots",
+        "edition": "Tolstoy, Maude translation, Gutenberg 2600",
+        "note": "Read each row as root matches. An adjective can count. A given name alone contributes nothing. A zero never establishes absence.",
+        "spec": {
+          "title": "Five surname roots",
+          "railTitle": "READ ACROSS",
+          "railWidth": 152,
+          "columns": [
+            {
+              "id": "books-1",
+              "index": 1,
+              "numeral": "1",
+              "title": [
+                "Books 1–3"
+              ],
+              "sublabel": "68 chapters",
+              "note": "b1c1 to b3c19. Root hits include adjectives and family plurals.",
+              "refs": [
+                0
+              ],
+              "evidence": "inferred"
+            },
+            {
+              "id": "books-4",
+              "index": 2,
+              "numeral": "2",
+              "title": [
+                "Books 4–5"
+              ],
+              "sublabel": "38 chapters",
+              "note": "b4c1 to b5c22. Root hits include adjectives and family plurals.",
+              "refs": [
+                0
+              ],
+              "evidence": "inferred"
+            },
+            {
+              "id": "books-6",
+              "index": 3,
+              "numeral": "3",
+              "title": [
+                "Books 6–8"
+              ],
+              "sublabel": "61 chapters",
+              "note": "b6c1 to b8c22. Root hits include adjectives and family plurals.",
+              "refs": [
+                0
+              ],
+              "evidence": "inferred"
+            },
+            {
+              "id": "books-9",
+              "index": 4,
+              "numeral": "4",
+              "title": [
+                "Books 9–10"
+              ],
+              "sublabel": "62 chapters",
+              "note": "b9c1 to b10c39. Root hits include adjectives and family plurals.",
+              "refs": [
+                0
+              ],
+              "evidence": "inferred"
+            },
+            {
+              "id": "books-11",
+              "index": 5,
+              "numeral": "5",
+              "title": [
+                "Books 11–12"
+              ],
+              "sublabel": "50 chapters",
+              "note": "b11c1 to b12c16. Root hits include adjectives and family plurals.",
+              "refs": [
+                0
+              ],
+              "evidence": "inferred"
+            },
+            {
+              "id": "books-13",
+              "index": 6,
+              "numeral": "6",
+              "title": [
+                "Books 13–15"
+              ],
+              "sublabel": "58 chapters",
+              "note": "b13c1 to b15c20. Root hits include adjectives and family plurals.",
+              "refs": [
+                0
+              ],
+              "evidence": "inferred"
+            },
+            {
+              "id": "books-16",
+              "index": 7,
+              "numeral": "7",
+              "title": [
+                "Epilogues"
+              ],
+              "sublabel": "28 chapters",
+              "note": "b16c1 to b17c12. Root hits include adjectives and family plurals.",
+              "refs": [
+                0
+              ],
+              "evidence": "inferred"
+            }
+          ],
+          "rows": [
+            {
+              "id": "header",
+              "label": "WITNESS",
+              "type": "header",
+              "height": 90
+            },
+            {
+              "id": "line-0",
+              "label": "Rostov",
+              "type": "text",
+              "height": 90
+            },
+            {
+              "id": "line-1",
+              "label": "Bolkonski",
+              "type": "text",
+              "height": 90
+            },
+            {
+              "id": "line-2",
+              "label": "Bezukhov",
+              "type": "text",
+              "height": 90
+            },
+            {
+              "id": "line-3",
+              "label": "Kuragin",
+              "type": "text",
+              "height": 90
+            },
+            {
+              "id": "line-4",
+              "label": "Drubetskoy",
+              "type": "text",
+              "height": 90
+            }
+          ],
+          "cells": {
+            "line-0": [
+              {
+                "text": [
+                  "310"
+                ],
+                "note": "b1c1 to b3c19. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "282"
+                ],
+                "note": "b4c1 to b5c22. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "144"
+                ],
+                "note": "b6c1 to b8c22. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "144"
+                ],
+                "note": "b9c1 to b10c39. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "62"
+                ],
+                "note": "b11c1 to b12c16. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "11"
+                ],
+                "note": "b13c1 to b15c20. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "12"
+                ],
+                "note": "b16c1 to b17c12. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              }
+            ],
+            "line-1": [
+              {
+                "text": [
+                  "97"
+                ],
+                "note": "b1c1 to b3c19. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "3"
+                ],
+                "note": "b4c1 to b5c22. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "49"
+                ],
+                "note": "b6c1 to b8c22. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "27"
+                ],
+                "note": "b9c1 to b10c39. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "8"
+                ],
+                "note": "b11c1 to b12c16. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "0"
+                ],
+                "note": "b13c1 to b15c20. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "6"
+                ],
+                "note": "b16c1 to b17c12. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              }
+            ],
+            "line-2": [
+              {
+                "text": [
+                  "30"
+                ],
+                "note": "b1c1 to b3c19. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "16"
+                ],
+                "note": "b4c1 to b5c22. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "27"
+                ],
+                "note": "b6c1 to b8c22. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "6"
+                ],
+                "note": "b9c1 to b10c39. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "11"
+                ],
+                "note": "b11c1 to b12c16. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "3"
+                ],
+                "note": "b13c1 to b15c20. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "4"
+                ],
+                "note": "b16c1 to b17c12. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              }
+            ],
+            "line-3": [
+              {
+                "text": [
+                  "18"
+                ],
+                "note": "b1c1 to b3c19. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "2"
+                ],
+                "note": "b4c1 to b5c22. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "33"
+                ],
+                "note": "b6c1 to b8c22. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "15"
+                ],
+                "note": "b9c1 to b10c39. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "3"
+                ],
+                "note": "b11c1 to b12c16. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "0"
+                ],
+                "note": "b13c1 to b15c20. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "0"
+                ],
+                "note": "b16c1 to b17c12. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              }
+            ],
+            "line-4": [
+              {
+                "text": [
+                  "10"
+                ],
+                "note": "b1c1 to b3c19. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "4"
+                ],
+                "note": "b4c1 to b5c22. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "9"
+                ],
+                "note": "b6c1 to b8c22. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "6"
+                ],
+                "note": "b9c1 to b10c39. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "0"
+                ],
+                "note": "b11c1 to b12c16. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "1"
+                ],
+                "note": "b13c1 to b15c20. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              },
+              {
+                "text": [
+                  "0"
+                ],
+                "note": "b16c1 to b17c12. Root hits include adjectives and family plurals.",
+                "evidence": "primary",
+                "refs": [
+                  0
+                ]
+              }
+            ]
+          },
+          "colophon": {
+            "left": "Read each row as root matches. An adjective can count. A given name alone contributes nothing. A zero never establishes absence.",
+            "right": "Tolstoy, Maude translation, Gutenberg 2600"
+          }
+        },
+        "stops": [
+          {
+            "name": "Books 1–3",
+            "at": [
+              270.72,
+              167.1
+            ],
+            "major": true
+          },
+          {
+            "name": "Books 4–5",
+            "at": [
+              440.15,
+              167.1
+            ],
+            "major": true
+          },
+          {
+            "name": "Books 6–8",
+            "at": [
+              609.58,
+              167.1
+            ],
+            "major": true
+          },
+          {
+            "name": "Books 9–10",
+            "at": [
+              779.01,
+              167.1
+            ],
+            "major": true
+          },
+          {
+            "name": "Books 11–12",
+            "at": [
+              948.43,
+              167.1
+            ],
+            "major": true
+          },
+          {
+            "name": "Books 13–15",
+            "at": [
+              1117.86,
+              167.1
+            ],
+            "major": true
+          },
+          {
+            "name": "Epilogues",
+            "at": [
+              1287.28,
+              167.1
+            ],
+            "major": true
+          }
+        ]
+      }
+    }
+  ],
+  "targets": [
+    "war-and-peace",
+    "war-and-peace-genealogy",
+    "war-and-peace-timeline",
+    "war-and-peace-matrix"
+  ],
+  "projection": {
+    "pack": "research/cartography-v2/proj-russia-nordic-central-europe.json",
+    "frame": "russia",
+    "controls": {
+      "petersburg": "g498817",
+      "smolensk": "g491687",
+      "boro": "g572278",
+      "moz": "g524712",
+      "fili": "g562820",
+      "moscow": "g524901",
+      "myt": "g523812",
+      "yar": "g468902"
+    },
+    "coast": {
+      "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson",
+      "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+      "evidence": "secondary",
+      "method": "Natural Earth 1:110m land polygon exteriors. Spherical Mercator using pack coefficients. Clip at 22 units outside the viewport and round to 0.1. Modern contextual outline, no surveyed route or historic shoreline."
+    },
+    "evidence": "secondary"
+  },
+  "gazetteer": [
+    {
+      "id": "petersburg",
+      "name": "Petersburg",
+      "locator": "Book 1, ch. 1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "smolensk",
+      "name": "Smolénsk",
+      "locator": "Book 10, ch. 4",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "boro",
+      "name": "Borodinó",
+      "locator": "Book 10, ch. 19",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "moz",
+      "name": "Mozháysk",
+      "locator": "Book 10, ch. 20",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "fili",
+      "name": "Filí",
+      "locator": "Book 11, ch. 4",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "moscow",
+      "name": "Moscow",
+      "locator": "Book 1, ch. 10",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "myt",
+      "name": "Mytíshchi",
+      "locator": "Book 11, ch. 30–32",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "yar",
+      "name": "Yaroslávl",
+      "locator": "Book 12, ch. 14–16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "eventEvidence": {
+    "salon": "primary",
+    "dance": "primary",
+    "stroke": "primary",
+    "jump": "primary",
+    "diary": "primary",
+    "warning": "primary",
+    "approach": "primary",
+    "observe": "primary",
+    "council": "primary",
+    "rewind": "primary",
+    "home": "primary",
+    "convoy": "primary",
+    "fire": "primary",
+    "evac": "primary",
+    "petya": "primary",
+    "march": "primary",
+    "rescue": "primary",
+    "wedding": "primary",
+    "eve1820": "primary"
+  },
+  "bookRanges": [
+    [
+      1,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      16,
+      17
+    ]
+  ],
+  "lexicalIndex": {
+    "evidence": "inferred",
+    "refs": [
+      0
+    ],
+    "locator": "All 365 chapters",
+    "houseOrder": [
+      "Rostov",
+      "Bolkonski",
+      "Bezukhov",
+      "Kuragin",
+      "Drubetskoy"
+    ],
+    "roots": [
+      "rostov",
+      "bolkonsk",
+      "bezukhov",
+      "kuragin",
+      "drubetsk"
+    ],
+    "method": "Take bodies following flush-left CHAPTER [IVXL]+, up to the next such heading, book, epilogue or *** END. Remove CR and strip boundary whitespace. sha256Prefix16 uses the first 16 hexadecimal digits of SHA-256 over UTF-8. For surnameHits casefold, normalize NFD, remove combining marks, count word-bounded root plus zero or more ASCII letters. A place adjective or family plural can match. Given names alone do not. Counts measure typography, never personal presence."
+  },
+  "geometryProof": {
+    "cards": [
+      [
+        "vasili",
+        61,
+        158,
+        184,
+        62
+      ],
+      [
+        "cyril",
+        333,
+        158,
+        184,
+        62
+      ],
+      [
+        "ilya",
+        612,
+        158,
+        184,
+        62
+      ],
+      [
+        "natalya",
+        888,
+        158,
+        184,
+        62
+      ],
+      [
+        "old",
+        1152,
+        158,
+        184,
+        62
+      ],
+      [
+        "helene",
+        54,
+        368,
+        184,
+        62
+      ],
+      [
+        "pierre",
+        332,
+        368,
+        184,
+        62
+      ],
+      [
+        "natasha",
+        608,
+        368,
+        184,
+        62
+      ],
+      [
+        "nicholas",
+        883,
+        368,
+        184,
+        62
+      ],
+      [
+        "mary",
+        1158,
+        368,
+        184,
+        62
+      ],
+      [
+        "andrew",
+        889,
+        578,
+        184,
+        62
+      ],
+      [
+        "lise",
+        1162,
+        578,
+        184,
+        62
+      ],
+      [
+        "nik",
+        1026,
+        788,
+        184,
+        62
+      ]
+    ],
+    "projections": {
+      "story": {
+        "salon": [
+          231.4,
+          261.6
+        ],
+        "dance": [
+          297.8,
+          261.6
+        ],
+        "stroke": [
+          297.8,
+          478.7
+        ],
+        "jump": [
+          430.6,
+          681.2
+        ],
+        "diary": [
+          364.2,
+          478.7
+        ],
+        "warning": [
+          496.9,
+          681.2
+        ],
+        "approach": [
+          563.3,
+          478.7
+        ],
+        "observe": [
+          629.7,
+          478.7
+        ],
+        "council": [
+          762.5,
+          681.2
+        ],
+        "rewind": [
+          696.1,
+          850.4
+        ],
+        "home": [
+          828.9,
+          478.7
+        ],
+        "convoy": [
+          895.3,
+          261.6
+        ],
+        "fire": [
+          961.7,
+          261.6
+        ],
+        "evac": [
+          1028.1,
+          478.7
+        ],
+        "petya": [
+          1160.8,
+          681.2
+        ],
+        "march": [
+          1094.4,
+          850.4
+        ],
+        "rescue": [
+          1160.8,
+          478.7
+        ],
+        "wedding": [
+          1227.2,
+          261.6
+        ],
+        "eve1820": [
+          1293.6,
+          261.6
+        ]
+      },
+      "reading": {
+        "salon": [
+          193.3,
+          261.6
+        ],
+        "dance": [
+          251.5,
+          261.6
+        ],
+        "stroke": [
+          309.8,
+          478.7
+        ],
+        "jump": [
+          368,
+          681.2
+        ],
+        "diary": [
+          426.2,
+          478.7
+        ],
+        "warning": [
+          484.5,
+          681.2
+        ],
+        "approach": [
+          542.7,
+          478.7
+        ],
+        "observe": [
+          609.3,
+          478.7
+        ],
+        "council": [
+          667.5,
+          681.2
+        ],
+        "rewind": [
+          725.8,
+          850.4
+        ],
+        "home": [
+          784.1,
+          478.7
+        ],
+        "convoy": [
+          842.3,
+          261.6
+        ],
+        "fire": [
+          900.6,
+          261.6
+        ],
+        "evac": [
+          958.8,
+          478.7
+        ],
+        "petya": [
+          1022.2,
+          681.2
+        ],
+        "march": [
+          1101.1,
+          850.4
+        ],
+        "rescue": [
+          1180.1,
+          478.7
+        ],
+        "wedding": [
+          1259,
+          261.6
+        ],
+        "eve1820": [
+          1337.9,
+          261.6
+        ]
+      }
+    },
+    "anchors": [
+      [
+        "books-1",
+        [
+          270.72,
+          167.1
+        ]
+      ],
+      [
+        "books-4",
+        [
+          440.15,
+          167.1
+        ]
+      ],
+      [
+        "books-6",
+        [
+          609.58,
+          167.1
+        ]
+      ],
+      [
+        "books-9",
+        [
+          779.01,
+          167.1
+        ]
+      ],
+      [
+        "books-11",
+        [
+          948.43,
+          167.1
+        ]
+      ],
+      [
+        "books-13",
+        [
+          1117.86,
+          167.1
+        ]
+      ],
+      [
+        "books-16",
+        [
+          1287.28,
+          167.1
+        ]
+      ]
+    ],
+    "thumbnailBytes": [
+      2469,
+      4007,
+      1834,
+      9989
+    ]
+  },
+  "reviewGate": {
+    "evidence": "disputed",
+    "claim": "Can a name count establish who stood beside Pierre?",
+    "decision": "The plate counts letter sequences. Check the account in Book 14, chapters 11–15, before assigning anyone to the liberation scene. One release generates two separate disclosures."
+  },
+  "selfCheck": "import copy,json,subprocess,hashlib\nfrom pathlib import Path\nif not __debug__: raise RuntimeError(\"Enable Python assertions\")\ndef load(path):return json.loads(Path(path).read_text())\ndef index(rows):\n    by_id={x['id']:x for x in rows}\n    assert len(by_id)==len(rows)\n    return by_id\ndoc=load('research/blueprints/war-and-peace.json')\nsrc=load(doc['starter'])\nevents=index(src.get('events',src.get('timeline',{}).get('events')))\ncast=index(src.get('genealogy',{}).get('nodes',src.get('cast')))\ngaz=index(src.get('gazetteer',src.get('places')))\ndef verify(x):\n    assert x['targets']==[s['id'] for s in x['sheets']]\n    a,b,c,p=x['sheets']\n    geo,kin,time,dia=[s['geography'] for s in x['sheets']]\n    assert [geo['chart'],kin['chart'],time['chart'],dia['chart']]==['land', 'genealogy', 'timeline', 'diagram']\n    urls=[z['url'] for z in src['citations'] if z['type']=='primary']\n    assert all(s['geography']['sources']==urls for s in x['sheets'])\n    assert geo['allEstimated']==('projection' not in x) and x['evidence']['inferred']\n    stops=a['places']['settlements']\n    pins=index(x['gazetteer'])\n    assert set(stops)=={z['name'] for z in pins.values()}\n    for i,z in pins.items():\n        v=gaz[i]\n        assert z['name']==v.get('name',v.get('label')) and z['locator']==v['locator']\n        assert z['evidence']==v['evidence'] and z['refs']==v.get('refs',[0])\n    if 'projection' in x:\n        pr=x['projection']\n        frame=index(load(pr['pack'])['frames'])[pr['frame']]\n        pts=index(frame['controls'])\n        assert all(frame['scale'][k]==v for k,v in geo['scale'].items())\n        assert set(pr['controls'])==set(pins)\n        for i,cid in pr['controls'].items():\n            assert stops[pins[i]['name']]['at']==pts[cid]['at']\n    for node in kin['nodes']:\n        v=cast[node['id']]\n        assert (node['name']==v['name'] or (node.get('note')==v['name'] and v['name'] in node['aliases'])) and node['locator']==v['locator'] and node['refs']==v.get('refs',[0])\n    events_here=index(time['events'])\n    for n,v in enumerate(events_here.values(),1):\n        i=v['id']\n        z=events[i]\n        assert v['readingOrder']==n and v['locator']==z['locator'] and v['note']==z.get('name',z.get('label'))\n        expected=[q['id'] for q in x['citations']] if 'sources' in z else []\n        rr=[expected.index(s) for s in z['sources']] if expected else z.get('refs',[0])\n        assert v['refs']==rr and x['eventEvidence'][i]==z['evidence']\n    assert time['dynamic']['defaultProjection']=='story'\n    assert [v['projection'] for v in time['dynamic']['presets']]==['story','reading']\n    spec=dia['spec']\n    assert spec, 'empty diagram spec'\n    if dia['archetype']=='testimony':\n        carriers=index(spec['carriers'])\n        for row in spec['actions']:\n            assert row['carrier'] in carriers and row['evidence']=='primary'\n            assert row['locator'] in {v['locator'] for v in events.values()}\n    if dia['archetype']=='matrix':\n        assert all(len(row)==len(spec['columns']) for row in spec['cells'].values())\n    command=r'''const fs=require(\"node:fs\"), path=require(\"node:path\"), assert=require(\"node:assert/strict\");\nconst raw=fs.readFileSync(0,\"utf8\"), file=path.resolve(\"inline.json\");\nconst read=fs.readFileSync;\nfs.readFileSync=function(p,...args){return p===file ? raw : read.call(this,p,...args)};\nconst {worlds}=require(\"./engine/spec\").compile({spec:file});\nfs.readFileSync=read;\nconst [map,kin,time,plate]=worlds, g=kin.geography, t=time.geography, a=plate.geography;\nif(map.geography.chart==='land')assert.equal(require('./atlas/render/ornament').scaleNote(map.geography),'');\nconst family=require(\"./atlas/render/genealogy\").prepare(g);\nconst cards=family.nodes.map(n=>[n.id,n._rect.x,n._rect.y,n._rect.w,n._rect.h]);\nfunction separate(rows){\n for(const [i,[id,x,y,w,h]] of rows.entries()){\n  assert(x>=0&&y>=0&&x+w<=1400&&y+h<=960,\"overflow \"+id);\n  for(const [key,l,u,m,n] of rows.slice(0,i))\n   assert(l+m+8<=x||x+w+8<=l||u+n+8<=y||y+h+8<=u,\"overlap \"+key+\" \"+id);\n }\n}\nseparate(g.bands.map(b=>[b.id,b.left,b.top,b.right-b.left,b.bottom-b.top]));\nseparate([...cards,...family.unions.map(u=>[u.id,u.at[0]-14,u.at[1]-14,28,28])]);\nfor(const [id,x,y,w,h] of cards){\n const node=g.nodes.find(n=>n.id===id),b=g.bands.find(b=>b.id===node.house);\n assert(b&&x>=b.left+8&&x+w<=b.right-8&&y>=b.top+32&&y+h<=b.bottom-8,\"card outside band \"+id);\n}\nconst layout=require(\"./atlas/render/timeline-layout\"),projections={};\nassert.deepEqual(t.dynamic.projections,[\"story\",\"reading\"]);\nfor(const preset of t.dynamic.presets){\n const result=layout.prepare(t,{presetId:preset.id});\n assert.equal(result._dynamic?.projection||\"story\",preset.projection);\n assert.equal(result.events.length,t.events.length);\n for(const [i,ev] of result.events.entries()){\n  const [l,u,r,b]=ev._labelBox;\n  assert(l>=0&&r<=1400&&u>=0&&b<=960,\"label overflow\");\n  for(const other of result.events.slice(0,i)){\n   const [x,y,z,w]=other._labelBox;\n   assert(x>=r||z<=l||y>=b||w<=u,\"label overlap\");\n  }\n }\n const entries=result.events.map(v=>[v.id,v.at]);\n const points=Object.fromEntries(entries);\n assert.equal(new Set(entries.map(v=>v[1].join())).size,entries.length,\"coincident event\");\n for(const [id,[x,y]] of entries)assert(x>0&&x<1400&&y>0&&y<960,id);\n projections[preset.projection]=points;\n}\nconst rd=require(\"./atlas/render/diagram\"),s=rd.buildScene(plate.styles.parchment,a,rd.prepare(a),plate);\nconst kind={testimony:\"carrier\",matrix:\"column\",cosmology:\"node\"}[a.archetype];\nconst anchors=s.hits.filter(h=>h.meta?.kind===kind&&(kind!=='column'||h.id.startsWith('col_'))).map(h=>[h.meta.entityId,h.at]);\nassert(anchors.length>=3,\"missing diagram anchors\");\nconst {renderThumbSVG}=require(\"./tools/build\");\nconst thumbnailBytes=worlds.map(w=>Buffer.byteLength(renderThumbSVG(w)));\nassert(thumbnailBytes.every(v=>v>0&&v<10000),\"thumbnail budget\");\nconsole.log(JSON.stringify({cards,projections,anchors,thumbnailBytes}));'''\n    run=subprocess.run(['node','-e',command],input=json.dumps(dict(version=1,maps=x['sheets'])),capture_output=True,text=True)\n    assert run.returncode==0,run.stderr\n    calculated=json.loads(run.stdout)\n    assert x['geometryProof']==calculated\n    assert [v['at'] for v in time['events']]==[calculated['projections']['story'][i] for i in events_here]\n    assert [z['at'] for z in dia['stops']]==[xy for _,xy in calculated['anchors']]\n    assert all(z['at']==calculated['projections']['story'][z['id']] for z in time['events'])\n    assert events_here['petya']['t']==events_here['rescue']['t']>events_here['march']['t']\n    for i in range(5):\n        for j,(lo,hi) in enumerate(x['bookRanges']):\n            total=sum(v['surnameHits'][i] for v in src['readingIndex'] if lo<=v['book']<=hi)\n            assert spec['cells']['line-'+str(i)][j]['text']==[str(total)]\n    # Editorial choices that survive schema validation still require an explicit check.\n    assert [u['partners'] for u in kin['unions']]==[['ilya', 'natalya'], ['helene', 'pierre'], ['pierre', 'natasha'], ['nicholas', 'mary'], ['andrew', 'lise']]\n    assert [v['t'] for v in time['events']]==[1, 2, 2, 4, 3, 5, 6, 7, 9, 8, 10, 11, 12, 13, 15, 14, 15, 16, 17]\n    assert [v['id'] for v in time['events']]==['salon', 'dance', 'stroke', 'jump', 'diary', 'warning', 'approach', 'observe', 'council', 'rewind', 'home', 'convoy', 'fire', 'evac', 'petya', 'march', 'rescue', 'wedding', 'eve1820']\n    assert hashlib.sha256(json.dumps(x['sheets'],sort_keys=True).encode()).hexdigest()=='73fb259789c92c5426b5b014307b2d259826095d03ebe24a6a569812c0a8f57d'\nverify(doc)\ndef reject(n):\n    bad=copy.deepcopy(doc)\n    a,g,t,p=bad['sheets']\n    gg,tt,dd=g['geography'],t['geography'],p['geography']\n    if n==0: a['books'][0]['routes'][0]['stops'][0]='unknown'\n    if n==1: next(iter(a['places']['settlements'].values()))['at'][0]=1401\n    if n==2: gg['nodes'][1]['at']=gg['nodes'][0]['at'][:]\n    if n==3: gg['bands'][1]['top']=gg['bands'][0]['bottom']-5\n    if n==4: gg['unions'][0]['at']=gg['nodes'][0]['at'][:]\n    if n==5: gg['unions'][0]['partners'][0]='missing'\n    if n==6: tt['events'][0]['track']='missing'\n    if n==7: tt['events'][1]['readingOrder']=1\n    if n==8: tt['events'][0]['refs']=[10000]\n    if n==9: tt['dynamic']['presets'][1]['projection']='dual'\n    if n==10: dd['stops'][0]['at'][0]+=12\n    if n==11: dd['spec']={}\n    if n==12: x=tt['events'][0];x['t']+=1\n    if n==13: bad['eventEvidence'][tt['events'][0]['id']]='secondary'\n    try: verify(bad)\n    except AssertionError:\n        return\n    raise AssertionError('mutation survived '+str(n))\nfor j in range(14):reject(j)\nprint('PASS 14')\n"
+}
