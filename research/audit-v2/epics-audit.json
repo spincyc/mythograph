@@ -1,0 +1,1331 @@
+{
+  "title": "Two futures in the Iliad and Aeneid",
+  "targets": [
+    "iliad",
+    "iliad-timeline",
+    "iliad-genealogy",
+    "iliad-ledger",
+    "aeneid",
+    "aeneid-timeline",
+    "aeneid-genealogy",
+    "aeneid-itinerary"
+  ],
+  "baseline": "24e3dd9c56429f42f675ae4d0523153d3b307c4e",
+  "summary": "Keep the wall’s future erasure and the Roman vision on distinct story and reading axes. Repair misassigned visits, the dated custody chain, the dry river and the false duration of the Sicilian games.",
+  "confidence": "Direct Greek, Latin and translation checks at the listed passages. The layouts, stop identifications and calendar reconstructions remain editorial.",
+  "citations": [
+    {
+      "id": "H",
+      "type": "primary",
+      "label": "Homer, Iliad, Monro and Allen, Perseus Greek TEI. Book div and l@n.",
+      "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml"
+    },
+    {
+      "id": "B",
+      "type": "primary",
+      "label": "Homer, Iliad, Samuel Butler, PG 2199, 2022-08-16. Book and plaintext line (one-based).",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt"
+    },
+    {
+      "id": "D",
+      "type": "primary",
+      "label": "Virgil, Aeneid, John Dryden, PG 228, 2024-12-05. Book and plaintext line (one-based).",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt"
+    },
+    {
+      "id": "V1",
+      "type": "primary",
+      "label": "Vergil, Aeneid, The Latin Library, book 1 (Latin verse numbers).",
+      "url": "https://www.thelatinlibrary.com/vergil/aen1.shtml"
+    },
+    {
+      "id": "V2",
+      "type": "primary",
+      "label": "Vergil, Aeneid, The Latin Library, book 2 (Latin verse numbers).",
+      "url": "https://www.thelatinlibrary.com/vergil/aen2.shtml"
+    },
+    {
+      "id": "V3",
+      "type": "primary",
+      "label": "Vergil, Aeneid, The Latin Library, book 3 (Latin verse numbers).",
+      "url": "https://www.thelatinlibrary.com/vergil/aen3.shtml"
+    },
+    {
+      "id": "V4",
+      "type": "primary",
+      "label": "Vergil, Aeneid, The Latin Library, book 4 (Latin verse numbers).",
+      "url": "https://www.thelatinlibrary.com/vergil/aen4.shtml"
+    },
+    {
+      "id": "V5",
+      "type": "primary",
+      "label": "Vergil, Aeneid, The Latin Library, book 5 (Latin verse numbers).",
+      "url": "https://www.thelatinlibrary.com/vergil/aen5.shtml"
+    },
+    {
+      "id": "V6",
+      "type": "primary",
+      "label": "Vergil, Aeneid, The Latin Library, book 6 (Latin verse numbers).",
+      "url": "https://www.thelatinlibrary.com/vergil/aen6.shtml"
+    },
+    {
+      "id": "V7",
+      "type": "primary",
+      "label": "Vergil, Aeneid, The Latin Library, book 7 (Latin verse numbers).",
+      "url": "https://www.thelatinlibrary.com/vergil/aen7.shtml"
+    },
+    {
+      "id": "V8",
+      "type": "primary",
+      "label": "Vergil, Aeneid, The Latin Library, book 8 (Latin verse numbers).",
+      "url": "https://www.thelatinlibrary.com/vergil/aen8.shtml"
+    },
+    {
+      "id": "V9",
+      "type": "primary",
+      "label": "Vergil, Aeneid, The Latin Library, book 9 (Latin verse numbers).",
+      "url": "https://www.thelatinlibrary.com/vergil/aen9.shtml"
+    },
+    {
+      "id": "V10",
+      "type": "primary",
+      "label": "Vergil, Aeneid, The Latin Library, book 10 (Latin verse numbers).",
+      "url": "https://www.thelatinlibrary.com/vergil/aen10.shtml"
+    },
+    {
+      "id": "V11",
+      "type": "primary",
+      "label": "Vergil, Aeneid, The Latin Library, book 11 (Latin verse numbers).",
+      "url": "https://www.thelatinlibrary.com/vergil/aen11.shtml"
+    },
+    {
+      "id": "V12",
+      "type": "primary",
+      "label": "Vergil, Aeneid, The Latin Library, book 12 (Latin verse numbers).",
+      "url": "https://www.thelatinlibrary.com/vergil/aen12.shtml"
+    },
+    {
+      "id": "P",
+      "type": "secondary",
+      "label": "Pleiades, GIS representative point methodology. Geographic correspondences are approximate.",
+      "url": "https://pleiades.stoa.org/help/representative-points"
+    },
+    {
+      "id": "P314921",
+      "type": "secondary",
+      "label": "R.B. Hitchner, Carthago. Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/314921"
+    },
+    {
+      "id": "P422843",
+      "type": "secondary",
+      "label": "L. Quilici, S. Quilici Gigli, Ardea. Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/422843"
+    },
+    {
+      "id": "P422960",
+      "type": "secondary",
+      "label": "L. Quilici, S. Quilici Gigli, Lavinium. Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/422960"
+    },
+    {
+      "id": "P432712",
+      "type": "secondary",
+      "label": "N. Purcell, Avernus (lake). Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/432712"
+    },
+    {
+      "id": "P432734",
+      "type": "secondary",
+      "label": "N. Purcell, Caieta. Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/432734"
+    },
+    {
+      "id": "P432808",
+      "type": "secondary",
+      "label": "N. Purcell, Cumae/Kyme (Campanian). Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/432808"
+    },
+    {
+      "id": "P433052",
+      "type": "secondary",
+      "label": "N. Purcell, Privernum. Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/433052"
+    },
+    {
+      "id": "P462187",
+      "type": "secondary",
+      "label": "R.J.A. Wilson, Drepanum. Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/462187"
+    },
+    {
+      "id": "P462202",
+      "type": "secondary",
+      "label": "R.J.A. Wilson, Eryx (mountain). Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/462202"
+    },
+    {
+      "id": "P462487",
+      "type": "secondary",
+      "label": "R.J.A. Wilson, Segesta/Egesta. Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/462487"
+    },
+    {
+      "id": "P501337",
+      "type": "secondary",
+      "label": "E.N. Borza, Ainos. Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/501337"
+    },
+    {
+      "id": "P501439",
+      "type": "secondary",
+      "label": "E.N. Borza, Imbros (island). Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/501439"
+    },
+    {
+      "id": "P501597",
+      "type": "secondary",
+      "label": "E.N. Borza, Samothrace (island). Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/501597"
+    },
+    {
+      "id": "P530771",
+      "type": "secondary",
+      "label": "W.M. Murray, Actium. Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/530771"
+    },
+    {
+      "id": "P550433",
+      "type": "secondary",
+      "label": "C. Foss, G. Reger, S. Mitchell, Antandros. Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/550433"
+    },
+    {
+      "id": "P550595",
+      "type": "secondary",
+      "label": "C. Foss, G. Reger, S. Mitchell, Ilium/Troia. Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/550595"
+    },
+    {
+      "id": "P550691",
+      "type": "secondary",
+      "label": "C. Foss, G. Reger, S. Mitchell, Lekton/Lectum. Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/550691"
+    },
+    {
+      "id": "P550693",
+      "type": "secondary",
+      "label": "C. Foss, G. Reger, S. Mitchell, Lemnos (island). Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/550693"
+    },
+    {
+      "id": "P550878",
+      "type": "secondary",
+      "label": "C. Foss, G. Reger, S. Mitchell, Sigeion (promontory). Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/550878"
+    },
+    {
+      "id": "P550912",
+      "type": "secondary",
+      "label": "C. Foss, G. Reger, S. Mitchell, Tenedos (island). Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/550912"
+    },
+    {
+      "id": "P599588",
+      "type": "secondary",
+      "label": "C. Foss, G. Reger, Delos (island). Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/599588"
+    },
+    {
+      "id": "P678437",
+      "type": "secondary",
+      "label": "E.M. Meyers, J.P. Brown, Tyrus/Col. Septimia Severa. Pleiades contributors, CC BY 3.0. Representative point, legacy CSV snapshot.",
+      "url": "https://pleiades.stoa.org/places/678437"
+    }
+  ],
+  "scope": "Findings are selective. Each evidence class applies to the observation. All patches and geometric fits are inferred. The snapshot check is intentionally revision-specific.",
+  "findings": [
+    {
+      "id": "ep-01",
+      "sources": [
+        "P",
+        "P550595",
+        "P550912",
+        "P550878"
+      ],
+      "locator": "Troy → Tenedos and Sigeum",
+      "evidence": "secondary",
+      "observation": "The expanded Troad moves Tenedos north of Troy and exaggerates both lengths. The 124-unit bar yields 40.04 mi to Tenedos versus 14.33 between gazetteer points.",
+      "addresses": [
+        {
+          "path": "data/iliad/geography.json",
+          "pointer": "/scale"
+        },
+        {
+          "path": "data/iliad/places.json",
+          "pointer": "/settlements/Tenedos/at"
+        }
+      ],
+      "patch": "Suppress the numeric scale for this schematic sheet and identify the expanded plain and island offsets explicitly in note. If redrawing north-up, put Tenedos south of Troy. Reproject the whole coast together.",
+      "counterexample": "Never read a sailing distance or duration from the bar."
+    },
+    {
+      "id": "ep-02",
+      "sources": [
+        "H"
+      ],
+      "locator": "I.306–312, 430–487, especially 452",
+      "evidence": "primary",
+      "observation": "Chryses invokes Tenedos in prayer. Odysseus sails to Chryse, with no Tenedian call stated.",
+      "addresses": [
+        {
+          "path": "data/iliad/iliad-00.json",
+          "pointer": "/routes/5/stops"
+        },
+        {
+          "path": "data/iliad/iliad-01.json",
+          "pointer": "/routes/1/stops"
+        },
+        {
+          "path": "data/iliad/passages.json",
+          "pointer": "/0"
+        }
+      ],
+      "patch": "Remove both Tenedos stops from each Odysseus route. Reuse the existing Chryse ↔ Achaean Assembly passage. Qualify any offshore approximation as inferred.",
+      "counterexample": "Counting two island visits."
+    },
+    {
+      "id": "ep-03",
+      "sources": [
+        "H",
+        "B"
+      ],
+      "locator": "VI.286–317, 369–395 · Butler VI, 3439–3457",
+      "evidence": "primary",
+      "observation": "The women visit Athena while Hector goes to Paris.",
+      "addresses": [
+        {
+          "path": "data/iliad/iliad-01.json",
+          "pointer": "/routes/4/stops"
+        }
+      ],
+      "patch": "Remove Temple of Athena from Hector’s stops and explain the parallel paths in his note. The overview already omits the temple.",
+      "counterexample": "Assigning Hecuba’s errand to her son."
+    },
+    {
+      "id": "ep-04",
+      "sources": [
+        "H",
+        "B"
+      ],
+      "locator": "XIII.32–38 · Butler XIII, 7006–7008",
+      "evidence": "primary",
+      "observation": "The horses stop between Tenedos and Imbros in a submarine cave.",
+      "addresses": [
+        {
+          "path": "data/iliad/iliad-00.json",
+          "pointer": "/routes/9/stops"
+        },
+        {
+          "path": "data/iliad/iliad-02.json",
+          "pointer": "/routes/0/stops"
+        },
+        {
+          "path": "data/iliad/places.json",
+          "pointer": "/details/Caverns of Poseidon"
+        },
+        {
+          "path": "data/iliad/passages.json",
+          "pointer": "/10/to"
+        },
+        {
+          "path": "data/iliad/passages.json",
+          "pointer": "/11/from"
+        }
+      ],
+      "patch": "Promote Caverns of Poseidon from details to estimates at its current [332,382]. Substitute it for Imbros on both Poseidon routes and their two passage endpoints. Widen the overview time to Days 26–27 to include Book XX.",
+      "counterexample": "An island landing or a measured seabed position."
+    },
+    {
+      "id": "ep-05",
+      "sources": [
+        "H",
+        "B"
+      ],
+      "locator": "XX.318–339 · Butler XX, 11730–11735",
+      "evidence": "primary",
+      "observation": "Poseidon puts Aeneas at the fringe of battle among the Cauconians.",
+      "addresses": [
+        {
+          "path": "data/iliad/iliad-03.json",
+          "pointer": "/routes/5/stops"
+        }
+      ],
+      "patch": "End the land route at Trojan Plain and retain the rescue as a note. Keep it separate from Achilles at the river in XXI.",
+      "counterexample": "Using Ford of Scamander as an attested rescue destination."
+    },
+    {
+      "id": "ep-06",
+      "sources": [
+        "H"
+      ],
+      "locator": "I.345–348, II.688–694, XVIII.165–242, XXIII.109–257",
+      "evidence": "primary",
+      "observation": "The Lyrnessus raid predates the quarrel, and Patroclus’s remains reach the barrow after his death.",
+      "addresses": [
+        {
+          "path": "data/iliad/iliad-00.json",
+          "pointer": "/routes/0/stops"
+        },
+        {
+          "path": "data/iliad/iliad-00.json",
+          "pointer": "/routes/7/time"
+        },
+        {
+          "path": "data/iliad/iliad-01.json",
+          "pointer": "/routes/5/time"
+        },
+        {
+          "path": "data/iliad/iliad-00.json",
+          "pointer": "/routes/2/time"
+        }
+      ],
+      "patch": "Begin Achilles’s day-ten line at the assembly. Keep Lyrnessus as prior context, label Briseis’s capture pre-poem during the war, and extend Patroclus’s heading through the funeral (XXIII, Days 28–29 in this reconstruction). Mark the final leg as transport of remains.",
+      "counterexample": "Reading every point as a living person’s march during the heading interval."
+    },
+    {
+      "id": "ep-07",
+      "sources": [
+        "H"
+      ],
+      "locator": "I.423–427, 430–487, 493",
+      "evidence": "primary",
+      "observation": "Thetis says Zeus left yesterday. The return voyage from Chryse follows the next dawn. The event at 12.6 falls outside its Days 10–11 label.",
+      "addresses": [
+        {
+          "path": "data/iliad-timeline/geography.json",
+          "pointer": "/events/7/t"
+        },
+        {
+          "path": "data/iliad-timeline/geography.json",
+          "pointer": "/spans/1"
+        }
+      ],
+      "patch": "Set il-chryseis-restored.t to 10.5 as an editorial midpoint. Start sp-ethiopia on model day 9 and mark the endpoints as reconstructions.",
+      "counterexample": "Treating layout decimals as direct clock readings."
+    },
+    {
+      "id": "ep-08",
+      "sources": [
+        "H"
+      ],
+      "locator": "VI.152–211 → 215–236 · XX.213–241 → 290–340 · XXIII.82–90 → 109–257",
+      "evidence": "primary",
+      "observation": "Three recollections follow the outcomes they precede in the verse.",
+      "addresses": [
+        {
+          "path": "data/iliad-timeline/geography.json",
+          "pointer": "/events/0/readingOrder"
+        },
+        {
+          "path": "data/iliad-timeline/geography.json",
+          "pointer": "/events/1/readingOrder"
+        },
+        {
+          "path": "data/iliad-timeline/geography.json",
+          "pointer": "/events/2/readingOrder"
+        },
+        {
+          "path": "data/iliad-timeline/geography.json",
+          "pointer": "/events/12/readingOrder"
+        },
+        {
+          "path": "data/iliad-timeline/geography.json",
+          "pointer": "/events/24/readingOrder"
+        },
+        {
+          "path": "data/iliad-timeline/geography.json",
+          "pointer": "/events/27/readingOrder"
+        },
+        {
+          "path": "data/iliad-timeline/vol-01-the-iliad-full-poem-books-i-xxiv.json",
+          "pointer": "/routes"
+        },
+        {
+          "path": "data/iliad-timeline/vol-02-quarrel-and-wall-books-i-xii.json",
+          "pointer": "/routes"
+        },
+        {
+          "path": "data/iliad-timeline/vol-04-hector-and-ransom-books-xix-xxiv.json",
+          "pointer": "/routes"
+        }
+      ],
+      "patch": "Swap readingOrder pairs (10,11), (24,25), (28,29). Use the exchange, rescue and games as the endpoints of composite events. Mirror swaps in matching Arc routes only. Keep story t untouched.",
+      "counterexample": "Moving the flood behind the gate breach in reading order."
+    },
+    {
+      "id": "ep-09",
+      "sources": [
+        "H",
+        "B"
+      ],
+      "locator": "XXIV.14–31, 412–415, 664–670 · Butler XXIV, 13866, 14227–14229",
+      "evidence": "inferred",
+      "observation": "The two twelfth-day references do not specify twelve dawns of dragging around the completed barrow. Days 30–39 include ten day labels.",
+      "addresses": [
+        {
+          "path": "data/iliad-timeline/geography.json",
+          "pointer": "/events/28/name"
+        },
+        {
+          "path": "data/iliad-timeline/geography.json",
+          "pointer": "/spans/3"
+        },
+        {
+          "path": "data/iliad-timeline/vol-01-the-iliad-full-poem-books-i-xxiv.json",
+          "pointer": "/routes"
+        },
+        {
+          "path": "data/iliad-timeline/vol-04-hector-and-ransom-books-xix-xxiv.json",
+          "pointer": "/routes"
+        }
+      ],
+      "patch": "Name il-hector-dragged “Days 30–39 · Circuits of the Barrow” and replace matching route keys. Name sp-twelve-days-hector “Repeated circuits · reconstructed interval”. Retain both witnesses and the calendar uncertainty note.",
+      "counterexample": "Deriving an independent twelve-day duration from 29.8–40.2."
+    },
+    {
+      "id": "ep-10",
+      "sources": [
+        "H",
+        "B"
+      ],
+      "locator": "VII.451–453 vs XXI.441–457 · Butler VII, 4033–4037 and XXI, 12323–12329",
+      "evidence": "disputed",
+      "observation": "Poseidon first credits the wall to himself and Apollo. Later he assigns the wall to himself and the cattle to Apollo.",
+      "addresses": [
+        {
+          "path": "data/iliad-genealogy/geography.json",
+          "pointer": "/nodes/32/note"
+        }
+      ],
+      "patch": "Replace laomedon.note with the two attributed recollections and add both Book VII and XXI to the locator and refs. Keep this Trojan wall distinct from the Achaean defenses.",
+      "counterexample": "Harmonizing the two accounts as a single undisputed labor assignment."
+    },
+    {
+      "id": "ep-11",
+      "sources": [
+        "H"
+      ],
+      "locator": "XX.215–241, VI.399–403, XXIII.82–90",
+      "evidence": "inferred",
+      "observation": "Astyanax is five downward hops from Tros. The Achilles cone follows ancestors and descendants separately and misses Peleus’s foster child.",
+      "addresses": [
+        {
+          "path": "data/iliad-genealogy/geography.json",
+          "pointer": "/dynamic/presets/2"
+        },
+        {
+          "path": "data/iliad-genealogy/geography.json",
+          "pointer": "/dynamic/presets/3"
+        }
+      ],
+      "patch": "In tros-branching-cone omit Astyanax from the promise and link house-of-troy-panel for him. Center achilles-aeacid-cone on peleus with direction both and depth 2. Adjust label and omit Thetis from that promise.",
+      "counterexample": "Increasing depth to five exceeds the clamp in atlas/render/genealogy.js. Adding a blood edge for Patroclus would corrupt the genealogy."
+    },
+    {
+      "id": "ep-12",
+      "sources": [
+        "H",
+        "B"
+      ],
+      "locator": "I.306–312, 320–348, 389–392, 430–461 · Butler I, 432–435, 473–484",
+      "evidence": "primary",
+      "observation": "The ship departs before Briseis is taken, but Chryseis reaches her father later. The hecatomb is offered to Apollo.",
+      "addresses": [
+        {
+          "path": "data/iliad-ledger/geography.json",
+          "pointer": "/spec/entries/1"
+        },
+        {
+          "path": "data/iliad-ledger/geography.json",
+          "pointer": "/spec/entries/2"
+        },
+        {
+          "path": "data/iliad-ledger/geography.json",
+          "pointer": "/spec/entries/3/predecessor"
+        },
+        {
+          "path": "data/iliad-ledger/geography.json",
+          "pointer": "/dynamic/scrubber/stops"
+        }
+      ],
+      "patch": "Order e1, e3, e2, e4–e8 by depicted handover. Keep full IDs stable. Resequence predecessor, order, array and scrubber indices 1 and 2 with labels. Set e2 asset to Chryseis and qualitative to Daughter returned unransomed. Mention the sacrifice only in the note.",
+      "counterexample": "Posting 100 oxen to Chryses or treating embarkation as delivery."
+    },
+    {
+      "id": "ep-13",
+      "sources": [
+        "H"
+      ],
+      "locator": "XVI.130–144, XVII.122–131, 183–214",
+      "evidence": "primary",
+      "observation": "Patroclus carries the borrowed equipment before Hector takes it.",
+      "addresses": [
+        {
+          "path": "data/iliad-ledger/geography.json",
+          "pointer": "/spec/entries/4"
+        }
+      ],
+      "patch": "Treat e5 as an owner-level summary. For actual custody add Patroclus as account and e5-loan before e5-armor-stripped. Debit the latter to Patroclus. Update account lenses, scrub stops and preset indices.",
+      "counterexample": "Showing a direct handoff by Achilles."
+    },
+    {
+      "id": "ep-14",
+      "sources": [
+        "H",
+        "B"
+      ],
+      "locator": "XXIV.228–237, 576–590, 664–670 · Butler XXIV, 14379–14392",
+      "evidence": "primary",
+      "observation": "The inventory is selected first, unloaded later. Two mantles and a shirt are reserved. The attendants dress Hector in a mantle and shirt.",
+      "addresses": [
+        {
+          "path": "data/iliad-ledger/geography.json",
+          "pointer": "/spec/entries/6"
+        },
+        {
+          "path": "data/iliad-ledger/geography.json",
+          "pointer": "/spec/entries/7"
+        },
+        {
+          "path": "data/iliad-ledger/geography.json",
+          "pointer": "/dynamic/scrubber/stops/6"
+        }
+      ],
+      "patch": "Append XXIV.576–581 to e7 locator and scrubber detail. Replace “two robes” in e8 with “a mantle and a shirt”. Keep e7 at ten talents.",
+      "counterexample": "Equating reserved and used garments."
+    },
+    {
+      "id": "ep-15",
+      "sources": [
+        "P",
+        "P432712",
+        "P432808",
+        "P462202",
+        "P422843"
+      ],
+      "locator": "Fitted spherical Mercator · 17 markers",
+      "evidence": "inferred",
+      "observation": "The fitted scale at the stated 38.2° N gives 154.42 units per 150 nmi. Lake Avernus plots north of Cumae although its representative point lies south.",
+      "addresses": [
+        {
+          "path": "data/aeneid/geography.json",
+          "pointer": "/scale"
+        },
+        {
+          "path": "data/aeneid/places.json",
+          "pointer": "/settlements/Lake Avernus/at"
+        }
+      ],
+      "patch": "If calibrating at 38.2° set width to 154.4 and state the reference parallel. Label locally offset markers, especially Lake Avernus, Eryx and Ardea, as displaced for legibility.",
+      "counterexample": "Treating any offset as proof of a different ancient site."
+    },
+    {
+      "id": "ep-16",
+      "sources": [
+        "V3",
+        "D"
+      ],
+      "locator": "III.301–305 and 349–351 · Dryden III, 2762–2765, 2821–2824",
+      "evidence": "disputed",
+      "observation": "The Latin calls the Xanthus channel dry. The Simois is beside Andromache’s rites. Dryden makes Xanthus run.",
+      "addresses": [
+        {
+          "path": "data/aeneid/aeneid-01.json",
+          "pointer": "/routes/4/note"
+        },
+        {
+          "path": "data/aeneid-timeline/geography.json",
+          "pointer": "/events/11/note"
+        }
+      ],
+      "patch": "Replace dry Simois in both notes with replica Simois and Xanthus. Explain the disagreement about Xanthus separately. Keep the existing replica Simois marker.",
+      "counterexample": "Moving dryness to the Simois or attributing it to Dryden."
+    },
+    {
+      "id": "ep-17",
+      "sources": [
+        "V5",
+        "V6"
+      ],
+      "locator": "V.835–871 vs VI.337–383",
+      "evidence": "disputed",
+      "observation": "The narrator depicts Sleep. Palinurus denies divine drowning and describes a broken helm, three nights afloat and a fourth-day approach. The Sibyl predicts the place name.",
+      "addresses": [
+        {
+          "path": "data/aeneid/aeneid-02.json",
+          "pointer": "/routes/0/stops"
+        },
+        {
+          "path": "data/aeneid/aeneid-02.json",
+          "pointer": "/routes/2/note"
+        }
+      ],
+      "patch": "Remove Cape Palinurus as Aeneas’s stop. Use Acesta → Cumae as for Ascanius. Keep the cape on the pilot’s line only as an inferred later memorial and distinguish the two accounts in his note. Remove the claim that he fell off that cape.",
+      "counterexample": "Using the future memorial as a recorded fall coordinate."
+    },
+    {
+      "id": "ep-18",
+      "sources": [
+        "V1",
+        "V7",
+        "V9",
+        "P422960"
+      ],
+      "locator": "I.257–272 · VII.29–36, 107–147 · IX.590–671",
+      "evidence": "primary",
+      "observation": "The Tiber entry and camp are enacted. Lavinium belongs to the forecast.",
+      "addresses": [
+        {
+          "path": "data/aeneid/aeneid-03.json",
+          "pointer": "/routes/8/stops"
+        },
+        {
+          "path": "data/aeneid/places.json",
+          "pointer": "/within/Lavinium"
+        },
+        {
+          "path": "data/aeneid/places.json",
+          "pointer": "/settlements/Tiber Mouth (Lavinium)"
+        },
+        {
+          "path": "data/aeneid/passages.json",
+          "pointer": "/32"
+        },
+        {
+          "path": "data/aeneid/aeneid-03.json",
+          "pointer": "/routes"
+        }
+      ],
+      "patch": "Remove Ascanius’s final Lavinium and its within entry. Rename Tiber Mouth (Lavinium) to Tiber Mouth throughout places, passages and all routes in aeneid-03. Label the separate Lavinium marker prospective.",
+      "counterexample": "Plotting an enacted visit to the future city."
+    },
+    {
+      "id": "ep-19",
+      "sources": [
+        "V8",
+        "V9",
+        "V10"
+      ],
+      "locator": "VIII.478–501, 597–607 · IX.367–449 · X.689–908",
+      "evidence": "primary",
+      "observation": "The grove is the rallying ground for the tyrant’s enemies. The raiders perish in the woods before reaching the intended destination.",
+      "addresses": [
+        {
+          "path": "data/aeneid/aeneid-03.json",
+          "pointer": "/routes/7/stops"
+        },
+        {
+          "path": "data/aeneid/aeneid-03.json",
+          "pointer": "/routes/4/stops"
+        }
+      ],
+      "patch": "Replace the Mezentius and Lausus grove-to-city route with a single Tiber battle theater anchor explicitly inferred. For Nisus and Euryalus stop at the camp until an uncertain woodland sector is available. Keep their note and the attempted journey.",
+      "counterexample": "Placing Mezentius in his opponents’ camp or the raiders inside Laurentum."
+    },
+    {
+      "id": "ep-20",
+      "sources": [
+        "V1",
+        "V8"
+      ],
+      "locator": "I.265–274 · VIII.42–48",
+      "evidence": "primary",
+      "observation": "The thirty-year reign leads to transfer from Lavinium to Alba. The next three hundred belong there.",
+      "addresses": [
+        {
+          "path": "data/aeneid-timeline/geography.json",
+          "pointer": "/events/2/note"
+        }
+      ],
+      "patch": "In aen-jupiter-prophecy distinguish the third summer and winters, thirty years ending in the transfer, and the subsequent Alban interval.",
+      "counterexample": "Locating all thirty years at Alba."
+    },
+    {
+      "id": "ep-21",
+      "sources": [
+        "V5",
+        "D"
+      ],
+      "locator": "V.42–50, 64–71, 104–114, 659–699, 755–766 · Dryden V, 4517 and 5462",
+      "evidence": "primary",
+      "observation": "The anniversary speech follows landing. Contests open at the ninth dawn. The later nine days concern feasting. Four ships are lost.",
+      "addresses": [
+        {
+          "path": "data/aeneid-itinerary/geography.json",
+          "pointer": "/note"
+        },
+        {
+          "path": "data/aeneid-itinerary/geography.json",
+          "pointer": "/spec/stations/6/note"
+        },
+        {
+          "path": "data/aeneid-itinerary/geography.json",
+          "pointer": "/spec/samples/11"
+        },
+        {
+          "path": "data/aeneid-timeline/geography.json",
+          "pointer": "/chronology/uncertainty"
+        },
+        {
+          "path": "data/aeneid-timeline/geography.json",
+          "pointer": "/events/18/note"
+        },
+        {
+          "path": "data/aeneid-timeline/geography.json",
+          "pointer": "/events/19/note"
+        }
+      ],
+      "patch": "Set s12 label to “Games on the ninth dawn”. Rewrite itinerary notes, station, chronology and aen-sicily-games accordingly. In aen-ships-acesta distinguish spreading fire from the count lost.",
+      "counterexample": "Inferring nine days of races or exactly four hulls touched by fire."
+    },
+    {
+      "id": "ep-22",
+      "sources": [
+        "V6",
+        "V12"
+      ],
+      "locator": "VI.185–236 · XII.222–282",
+      "evidence": "primary",
+      "observation": "Aeneas plucks the bough before completion of the funeral. Juturna stirs the crowd and supplies a sign, Tolumnius throws the spear.",
+      "addresses": [
+        {
+          "path": "data/aeneid-timeline/geography.json",
+          "pointer": "/events/21/note"
+        },
+        {
+          "path": "data/aeneid-timeline/geography.json",
+          "pointer": "/events/33/note"
+        }
+      ],
+      "patch": "In aen-cumae-sibyl distinguish gathering the bough during preparations, completing rites and then entering. In aen-truce-broken name both agents.",
+      "counterexample": "Attributing the first throw to Juturna."
+    },
+    {
+      "id": "ep-23",
+      "sources": [
+        "V1",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V11"
+      ],
+      "locator": "I.755–756 · III.130–191, 352–357, 707–718 · IV.416–449 · V.626 · VI.355–361 · XI.133–138",
+      "evidence": "inferred",
+      "observation": "The five-day Latium campaign at positions 19–24 cannot include even the twelve-day truce. The sixth-book report alone includes three nights between loss and shore. Fixed fractional stays are editorial.",
+      "addresses": [
+        {
+          "path": "data/aeneid-itinerary/geography.json",
+          "pointer": "/spec/panels"
+        },
+        {
+          "path": "data/aeneid-itinerary/geography.json",
+          "pointer": "/spec/samples"
+        },
+        {
+          "path": "data/aeneid-timeline/geography.json",
+          "pointer": "/chronology/basis"
+        }
+      ],
+      "patch": "Change all three panel units and their matching samples to ordinal steps. Keep positions and kinds for layout only. Put relative spans and their speakers in notes. Mark the numeric placement inferred, preserving primary evidence for each stay. Remove absolute Year 8 labels or qualify as a reconstruction.",
+      "counterexample": "Reporting 1.2 years at Crete, a 1.1-month granted extension or five measured days in Latium."
+    },
+    {
+      "id": "ep-24",
+      "sources": [
+        "V7",
+        "V6"
+      ],
+      "locator": "VII.45–55 · VI.756–770, 788–795",
+      "evidence": "primary",
+      "observation": "The pedigree states parentage for Latinus without a wedding. Divine descent language for Augustus does not itself document legal adoption.",
+      "addresses": [
+        {
+          "path": "data/aeneid-genealogy/geography.json",
+          "pointer": "/unions/5"
+        },
+        {
+          "path": "data/aeneid-genealogy/geography.json",
+          "pointer": "/nodes/21/note"
+        },
+        {
+          "path": "data/aeneid-genealogy/geography.json",
+          "pointer": "/edges/20"
+        }
+      ],
+      "patch": "Replace u-faunus-marica with two canonical parent edges or mark the union inferred. Make marica.note use Laurentian nymph. Keep the adoptive tie inferred, relabel as historical context requiring separate documentation.",
+      "counterexample": "Claiming a marriage ceremony or legal act is witnessed here."
+    },
+    {
+      "id": "ep-25",
+      "sources": [
+        "V1",
+        "V4",
+        "V6",
+        "V12"
+      ],
+      "locator": "I.683–694 · IV.165–172 vs 331–339 · VI.760–766 · XII.930–952",
+      "evidence": "disputed",
+      "observation": "Cupid’s substitution is temporary. Dido calls the cave encounter a marriage, Aeneas denies undertaking it. Silvius belongs to Anchises’s forecast.",
+      "addresses": [
+        {
+          "path": "data/aeneid-genealogy/geography.json",
+          "pointer": "/edges/6"
+        },
+        {
+          "path": "data/aeneid-genealogy/geography.json",
+          "pointer": "/edges/7"
+        },
+        {
+          "path": "data/aeneid-genealogy/geography.json",
+          "pointer": "/edges/16"
+        },
+        {
+          "path": "data/aeneid-genealogy/geography.json",
+          "pointer": "/edges/17"
+        },
+        {
+          "path": "data/aeneid-genealogy/lineages.json",
+          "pointer": "/routes/0/time"
+        }
+      ],
+      "patch": "Retain substitution, disputed liaison and prospective parent edges. Add explicit speaker locators to their labels. In lineages route 0 change time to Jupiter to prospective Augustus because the starting stop is Jupiter.",
+      "counterexample": "Adding an enacted Lavinia wedding or equating Cupid and Ascanius."
+    }
+  ],
+  "coordinates": [
+    {
+      "sheet": "iliad",
+      "marker": "Troy (Ilium)",
+      "table": "settlements",
+      "at": [
+        856,
+        538
+      ],
+      "latLon": [
+        39.9574380796,
+        26.2385156164
+      ],
+      "reference": "P550595",
+      "greatCircleMilesFromTroy": 0.0,
+      "barMilesFromTroy": 0.0
+    },
+    {
+      "sheet": "iliad",
+      "marker": "Tenedos",
+      "table": "settlements",
+      "at": [
+        362,
+        488
+      ],
+      "latLon": [
+        39.8205852159,
+        26.0353213538
+      ],
+      "reference": "P550912",
+      "greatCircleMilesFromTroy": 14.33,
+      "barMilesFromTroy": 40.04
+    },
+    {
+      "sheet": "iliad",
+      "marker": "Lemnos",
+      "table": "settlements",
+      "at": [
+        132,
+        464
+      ],
+      "latLon": [
+        39.9050198225,
+        25.229093534
+      ],
+      "reference": "P550693",
+      "greatCircleMilesFromTroy": 53.6,
+      "barMilesFromTroy": 58.69
+    },
+    {
+      "sheet": "iliad",
+      "marker": "Cape Lectum",
+      "table": "settlements",
+      "at": [
+        468,
+        654
+      ],
+      "latLon": [
+        39.47832135,
+        26.06330945
+      ],
+      "reference": "P550691",
+      "greatCircleMilesFromTroy": 34.39,
+      "barMilesFromTroy": 32.66
+    },
+    {
+      "sheet": "iliad",
+      "marker": "Samothrace",
+      "table": "settlements",
+      "at": [
+        194,
+        128
+      ],
+      "latLon": [
+        40.4523142332,
+        25.576238186
+      ],
+      "reference": "P501597",
+      "greatCircleMilesFromTroy": 48.89,
+      "barMilesFromTroy": 62.8
+    },
+    {
+      "sheet": "iliad",
+      "marker": "Imbros",
+      "table": "settlements",
+      "at": [
+        312,
+        280
+      ],
+      "latLon": [
+        40.1633120125,
+        25.8567128937
+      ],
+      "reference": "P501439",
+      "greatCircleMilesFromTroy": 24.7,
+      "barMilesFromTroy": 48.55
+    },
+    {
+      "sheet": "iliad",
+      "marker": "Cape Sigeum",
+      "table": "details",
+      "at": [
+        518,
+        294
+      ],
+      "latLon": [
+        40.0078372,
+        26.1989554
+      ],
+      "reference": "P550878",
+      "greatCircleMilesFromTroy": 4.06,
+      "barMilesFromTroy": 33.62
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Troy (Ilium)",
+      "table": "settlements",
+      "at": [
+        915.8,
+        369.9
+      ],
+      "latLon": [
+        39.9574380796,
+        26.2385156164
+      ],
+      "reference": "P550595",
+      "residual": 0.32
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Tenedos",
+      "table": "settlements",
+      "at": [
+        905.8,
+        378.4
+      ],
+      "latLon": [
+        39.8205852159,
+        26.0353213538
+      ],
+      "reference": "P550912",
+      "residual": 0.41
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Antandros",
+      "table": "settlements",
+      "at": [
+        942.2,
+        394.6
+      ],
+      "latLon": [
+        39.5716134199,
+        26.7863011369
+      ],
+      "reference": "P550433",
+      "residual": 0.1
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Aenos (Thrace)",
+      "table": "settlements",
+      "at": [
+        908.3,
+        321
+      ],
+      "latLon": [
+        40.7248985,
+        26.085729
+      ],
+      "reference": "P501337",
+      "residual": 0.3
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Delos",
+      "table": "settlements",
+      "at": [
+        868.5,
+        529.6
+      ],
+      "latLon": [
+        37.392022211,
+        25.2702389005
+      ],
+      "reference": "P599588",
+      "residual": 0.11
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Actium",
+      "table": "settlements",
+      "at": [
+        649.8,
+        433.2
+      ],
+      "latLon": [
+        38.953891,
+        20.765852
+      ],
+      "reference": "P530771",
+      "residual": 0.15
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Drepanum",
+      "table": "settlements",
+      "at": [
+        248.6,
+        491.3
+      ],
+      "latLon": [
+        38.017128,
+        12.51782
+      ],
+      "reference": "P462187",
+      "residual": 0.99
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Mount Eryx",
+      "table": "settlements",
+      "at": [
+        253.8,
+        486.8
+      ],
+      "latLon": [
+        38.0352882,
+        12.5921448
+      ],
+      "reference": "P462202",
+      "residual": 3.45
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Acesta",
+      "table": "settlements",
+      "at": [
+        265.2,
+        496.2
+      ],
+      "latLon": [
+        37.940316,
+        12.8361805
+      ],
+      "reference": "P462487",
+      "residual": 0.22
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Tyre",
+      "table": "settlements",
+      "at": [
+        1351.1,
+        775.4
+      ],
+      "latLon": [
+        33.2693355,
+        35.201829
+      ],
+      "reference": "P678437",
+      "residual": 0.56
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Carthage",
+      "table": "settlements",
+      "at": [
+        142.1,
+        562.6
+      ],
+      "latLon": [
+        36.853056,
+        10.323056
+      ],
+      "reference": "P314921",
+      "residual": 0.96
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Cumae",
+      "table": "settlements",
+      "at": [
+        323.5,
+        313.1
+      ],
+      "latLon": [
+        40.84794965,
+        14.0563813
+      ],
+      "reference": "P432808",
+      "residual": 0.82
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Lake Avernus",
+      "table": "settlements",
+      "at": [
+        327,
+        311
+      ],
+      "latLon": [
+        40.8387368301,
+        14.076166848
+      ],
+      "reference": "P432712",
+      "residual": 3.45
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Caieta",
+      "table": "settlements",
+      "at": [
+        300,
+        289.6
+      ],
+      "latLon": [
+        41.214072,
+        13.570989
+      ],
+      "reference": "P432734",
+      "residual": 0.74
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Lavinium",
+      "table": "settlements",
+      "at": [
+        247.8,
+        263.4
+      ],
+      "latLon": [
+        41.664474,
+        12.4807205
+      ],
+      "reference": "P422960",
+      "residual": 2.75
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Ardea",
+      "table": "settlements",
+      "at": [
+        252.2,
+        267.8
+      ],
+      "latLon": [
+        41.609389,
+        12.547028
+      ],
+      "reference": "P422843",
+      "residual": 3.76
+    },
+    {
+      "sheet": "aeneid",
+      "marker": "Privernum",
+      "table": "settlements",
+      "at": [
+        281,
+        272.8
+      ],
+      "latLon": [
+        41.4907686,
+        13.1851343
+      ],
+      "reference": "P433052",
+      "residual": 1.31
+    }
+  ],
+  "mercator": {
+    "unitsPerDegree": 48.53933814941376,
+    "offset": [
+      -358.0171105164445,
+      2489.1712336774663
+    ],
+    "barWidthAt38_2N": 154.4153222136968
+  },
+  "snapshots": {
+    "iliad": {
+      "data/iliad/geography.json": "a08cddb91029b9f7f499917cc3f940246a2f2bfb3d5367da3eb2854961e665d8",
+      "data/iliad/iliad-00.json": "188518c332fcc4282fc6bad5dbf1aff104ac4cadf54b95774df5ed047d84b524",
+      "data/iliad/iliad-01.json": "b77226a0e23bc9b24a6a96b6afc89c3625662adfda0b4861e886aefaefad32c4",
+      "data/iliad/iliad-02.json": "111c7699c99fa026bece82ce3a6e0417bc9bf5ccb325cab40fbf20ac9db5dc0f",
+      "data/iliad/iliad-03.json": "b5633b45ae7458790ded3595e28c02f41c7ff31499d50600b8f846f5792d00ca",
+      "data/iliad/places.json": "33b49c21cf783b26c7e8cd0460648a622d329f4c3cf08cf12b9e7d9ce466f25d",
+      "data/iliad/passages.json": "d6b9567fd22e899ad54a98d81956e1d7b071c8902e9be9c766bd8507a3585e94"
+    },
+    "iliad-timeline": {
+      "data/iliad-timeline/geography.json": "13ed70c95cc76f7fe188109f6c8fc754e90af198bcaf779414d97e07b7c05703",
+      "data/iliad-timeline/vol-01-the-iliad-full-poem-books-i-xxiv.json": "2a20a71d5684ed32503c21aa9cf5a71a0609cba71fca3d3371f8a895d2f53a70",
+      "data/iliad-timeline/vol-02-quarrel-and-wall-books-i-xii.json": "e39b2db867d1051f0df0d554b18d464d200ddebc5fc9f55cf5cbc336aef6c15e",
+      "data/iliad-timeline/vol-03-patroclus-and-return-books-xiii-xviii.json": "dcdd8d805b6fc24e03a9a5109ce1c6fe4a17b9ae971d2939ac2d6f0a862d9b9d",
+      "data/iliad-timeline/vol-04-hector-and-ransom-books-xix-xxiv.json": "447cace617c8e3868c69d727bcf3c8465817e45c68c6b9979e49bd8e583e3019"
+    },
+    "iliad-genealogy": {
+      "data/iliad-genealogy/geography.json": "e08b477c4e2f6c5c7bb54bf5ace59a9b8abfc720ee34c873d6fdfd406d484860",
+      "data/iliad-genealogy/lineages.json": "1f1a6134b488ccf7cfb4ba19a5c17828551185f8bfad15a881e16a9a38981d53"
+    },
+    "iliad-ledger": {
+      "data/iliad-ledger/geography.json": "16f211356787792e4febc1e0bfa65948a5e1cd95e238d13994d022cdef230d4b"
+    },
+    "aeneid": {
+      "data/aeneid/geography.json": "c9d5a9df58c2fabbd5dc6ef763830d6d9ca7806a39ecc2a3adb89b537f1b4233",
+      "data/aeneid/aeneid-01.json": "799398a60954f9d0b53fc6576558ea009cc6ad430683610571f205f7511070c9",
+      "data/aeneid/aeneid-02.json": "d76730db04c329edc8e0b351702d5d5f508f04fc16bb8af515bccfb5c276e056",
+      "data/aeneid/aeneid-03.json": "4af8af116eed2566c8c0cfc9e19005441299097657215411cbd4ea8941a0f698",
+      "data/aeneid/places.json": "fe132c8419ccb4a7c86effdf7842092a1476e78890fafeb49deb3a102c9c2a66",
+      "data/aeneid/passages.json": "9934cde8fce9f7f31b76e3d83ac3d65d2e8d8998b3962ba65c1a63c12c539b43"
+    },
+    "aeneid-timeline": {
+      "data/aeneid-timeline/geography.json": "2335b8cbc95ff935697fed36e9737a90bca19774ef4fafdae58e94ee56565203",
+      "data/aeneid-timeline/aeneid-01.json": "44220ec478ffc8ae48a1d6709d0ba59e46dd6341b18e13a0a18eaf04000d3267",
+      "data/aeneid-timeline/aeneid-02.json": "a701f19602b64baa1a936a6f770e9b13eec54b97f4c6d4ca86908207bf3a4547",
+      "data/aeneid-timeline/aeneid-03.json": "5aeedb3ad9c70720e30825044799a69090be32d2055fe4014874370eb138aadf"
+    },
+    "aeneid-genealogy": {
+      "data/aeneid-genealogy/geography.json": "05494ffa534b5a1d52be87766233d92e6f33976bbbc29f075b494a40e399de1c",
+      "data/aeneid-genealogy/lineages.json": "9b718d380e1034bd005bacf85acacd8d9401e7b84ed3d601eb919b45f2abd1ba"
+    },
+    "aeneid-itinerary": {
+      "data/aeneid-itinerary/geography.json": "c96fb77e1df70505b012a37f29f74715f96cc48228934d86474155054b9a4c6f"
+    }
+  },
+  "selfCheck": "import json, math, hashlib\nfrom pathlib import Path\ndef read(f):\n    return json.loads(Path(f).read_text())\nd=read('research/audit-v2/epics-audit.json')\ng={w:read(f'data/{w}/geography.json') for w in d['targets']}\nassert len(g)==8 and set(g)==set(d['snapshots'])\nfor w,files in d['snapshots'].items():\n    for f,h in files.items():\n        assert hashlib.sha256(Path(f).read_bytes()).hexdigest()==h, f\n        data=read(f)\n        if isinstance(data,dict):\n            for k in ['routes','nodes','events','links','entries','samples']:\n                for row in data.get('spec',data).get(k,[]):\n                    assert all(0<=r<len(data['sources']) for r in row.get('refs',[])),(w,k,row)\n                    if k=='routes' and w in ['iliad','aeneid']:\n                        p=read(f'data/{w}/places.json')\n                        assert set(row['stops'])<=p['settlements'].keys()|p['estimates'].keys()\nassert len(set(x['id'] for x in d['findings']))==len(d['findings'])\nrefs={r['id'] for r in d['citations']}\nfor x in d['findings']:\n    assert set(x['sources'])<=refs and x['patch'] and x['counterexample']\n    for a in x['addresses']:\n        p=read(a['path'])\n        for key in a['pointer'][1:].split('/'):\n            p=p[int(key)] if isinstance(p,list) else p[key]\nfor w,count in [('iliad',33),('aeneid',36)]:\n    rows=g[w+'-timeline']['events']\n    assert len({r['id'] for r in rows})==count\n    assert sorted(r['readingOrder'] for r in rows)==list(range(1,count+1))\n    family=g[w+'-genealogy']\n    ids={n['id'] for n in family['nodes']}\n    assert len(ids)==len(family['nodes'])\n    for u in family['unions']:\n        assert set(u['partners']+u.get('children',[]))<=ids\n    for e in family['edges']:\n        assert {e['from'],e['to']}<=ids\nit={r['id']:r for r in g['iliad-timeline']['events']}\ndef wall(f):\n    return f['readingOrder']+1==it['il-wall-breached']['readingOrder'] and f['t']>it['il-hector-mound']['t'] and f['segment']=='postwar-forecast'\nf=it['il-wall-erasure']\nassert wall(f) and not wall(dict(f,t=26)) and not wall(dict(f,readingOrder=19))\nat={r['id']:r for r in g['aeneid-timeline']['events']}\nvisions={k for k,r in at.items() if r['track']=='aen-visions'}\nassert visions=={'aen-jupiter-prophecy','aen-parade-heroes','aen-shield-actium','aen-juno-compact'}\ndef parade(r):\n    return at['aen-dido-shades']['order']<r['order']<at['aen-ivory-gate']['order'] and r['t']>at['aen-turnus-belt']['t'] and r['segment']=='st-rome'\nv=at['aen-parade-heroes']\nassert parade(v) and not parade(dict(v,t=347))\nag=g['aeneid-genealogy']\nassert not any(set(u['partners'])=={'aeneas','lavinia'} for u in ag['unions'])\nassert {e['from'] for e in ag['edges'] if e['to']=='silvius' and e['certainty']=='inferred'}=={'aeneas','lavinia'}\nassert any(e['from']=='cupid' and e['to']=='ascanius' and e['kind']=='substitution' for e in ag['edges'])\nentries=g['iliad-ledger']['spec']['entries']\ndef gold(rows):\n    return sum(e['amount'] for e in rows if e['kind']=='transfer' and e.get('unit')=='talent')\nassert gold(entries)==20 and gold([dict(e,kind='transfer') if e['id']=='e4-embassy-offer' else e for e in entries])==30\nsamples=g['aeneid-itinerary']['spec']['samples']\nassert [e['order'] for e in samples if e['kind']=='dwell']==[3,5,10,12,14,16]\nassert samples[5]['kind']=='sighting' and samples[10]['kind']=='requested-dwell'\nassert samples[7]['kind']=='report' and samples[8]['kind']=='arrival'\nassert samples[15]['end']-samples[15]['position']<12\nfit=d['mercator']\nfor p in d['coordinates']:\n    assert p['reference'] in refs\n    assert read('data/'+p['sheet']+'/places.json')[p['table']][p['marker']]['at']==p['at']\n    lat,lon=p['latLon']\n    if p['sheet']=='aeneid':\n        z=[lon,-math.degrees(math.asinh(math.tan(math.radians(lat))))]\n        assert round(math.dist(p['at'],[fit['unitsPerDegree']*a+b for a,b in zip(z,fit['offset'])]),2)==p['residual']\n    else:\n        q=d['coordinates'][0]\n        assert round(math.dist(p['at'],q['at'])/12.4,2)==p['barMilesFromTroy']\n        x,y,u,v=map(math.radians,[lat,lon,*q['latLon']])\n        assert round(3958.7613*math.acos(min(1,math.sin(x)*math.sin(u)+math.cos(x)*math.cos(u)*math.cos(y-v))),2)==p['greatCircleMilesFromTroy']\nprint('Eight epic sheets, 69 events, 24 geographic controls, forecast and transfer mutations checked.')\n"
+}

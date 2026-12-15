@@ -2,9 +2,19 @@
 
 Spoilers throughout. The [index](INDEX.json) pairs each analytical brief with structured evidence. The audit baseline is [a27137e](https://github.com/spincyc/mythograph/tree/a27137ebc4820d3baa693905627d3e682ca89366). This edition contains 53 timelines, 18 genealogies and 74 geographic sheets. The eight studies and the Douay-Rheims reader have separate entry points.
 
+## Waves 15–21
+
+Each batch records its starting commit. The first live audit uses [24e3dd9](https://github.com/spincyc/mythograph/tree/24e3dd9c56429f42f675ae4d0523153d3b307c4e). Run the Python selfCheck in each new JSON from the repository root with assertions enabled. Checks that read live records describe the pinned edition.
+
+### Wave 15 · Audit 67 new sheets and 144 comparative witnesses
+
+All 144 targets resolve in the full reader. The 29 Bible aliases need separate routing for direct links. Review the Galatz telegram date, disputed Dumas dates, the abbey access graph and the 16 false paradox indicators. The sheet total counts the five new-collection diagrams only once.
+
+[new-collections-audit](audit-v2/new-collections-audit.md) · [epics-audit](audit-v2/epics-audit.md) · [novels-audit](audit-v2/novels-audit.md) · [abbey-audit](audit-v2/abbey-audit.md) · [diagrams-65-audit](audit-v2/diagrams-65-audit.md) · [comparisons-audit](audit-v2/comparisons-audit.md) · [Baseline 24e3dd9](https://github.com/spincyc/mythograph/tree/24e3dd9c56429f42f675ae4d0523153d3b307c4e)
+
 ## Using Waves 8–14 with the dynamic engine
 
-The index now holds **133 dossier pairs**. The 64 new pairs use the [dynamic atlas](https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25) as the live-data baseline. The earlier audit findings below describe their original snapshot. Confirm a finding still reproduces before changing an engine or atlas record.
+Waves 1–14 contributed **133 dossier pairs**. The 64 new pairs use the [dynamic atlas](https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25) as the live-data baseline. The earlier audit findings below describe their original snapshot. Confirm a finding still reproduces before changing an engine or atlas record.
 
 |Start here|What can be tested|What still needs evidence|
 |---|---|---|

@@ -1,0 +1,3813 @@
+{
+  "title": "Five collections at map scale",
+  "targets": [
+    "iliad",
+    "iliad-genealogy",
+    "iliad-timeline",
+    "iliad-ledger",
+    "aeneid",
+    "aeneid-genealogy",
+    "aeneid-timeline",
+    "aeneid-itinerary",
+    "monte-cristo",
+    "monte-cristo-genealogy",
+    "monte-cristo-timeline",
+    "monte-cristo-board",
+    "dracula",
+    "dracula-timeline",
+    "dracula-testimony",
+    "name-of-the-rose",
+    "name-of-the-rose-timeline",
+    "name-of-the-rose-testimony"
+  ],
+  "summary": "The 18 sheets resolve their stop names. City pairs expose material scale errors in both continental novels. The Iliad needs a schematic warning.",
+  "confidence": "Direct file and numeric checks. Modern city centres, island centroids and ancient site representatives are secondary controls. Widths are inferred and exclude route length, coastlines and fictional interiors.",
+  "citations": [
+    {
+      "id": "ne",
+      "type": "secondary",
+      "label": "Natural Earth Populated Places Simple 5.1.2 · geometry.coordinates by ne_id",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_populated_places_simple.geojson"
+    },
+    {
+      "id": "p550595",
+      "type": "secondary",
+      "label": "Pleiades · Ilium/Troia · reprPoint",
+      "url": "https://pleiades.stoa.org/places/550595/json"
+    },
+    {
+      "id": "p550912",
+      "type": "secondary",
+      "label": "Pleiades · Tenedos (island) · reprPoint",
+      "url": "https://pleiades.stoa.org/places/550912/json"
+    },
+    {
+      "id": "p314921",
+      "type": "secondary",
+      "label": "Pleiades · Carthago · reprPoint",
+      "url": "https://pleiades.stoa.org/places/314921/json"
+    },
+    {
+      "id": "p423025",
+      "type": "secondary",
+      "label": "Pleiades · Roma · reprPoint",
+      "url": "https://pleiades.stoa.org/places/423025/json"
+    },
+    {
+      "type": "primary",
+      "label": "Scale bar renderer, lines 150–170. Primary for implementation only.",
+      "url": "https://github.com/spincyc/mythograph/blob/24e3dd9c56429f42f675ae4d0523153d3b307c4e/atlas/render/ornament.js#L150-L170"
+    }
+  ],
+  "anchors": {
+    "Bistritz": {
+      "lonLat": [
+        24.513004,
+        47.138004
+      ],
+      "source": "ne",
+      "key": 1159114783,
+      "name": "Bistrița"
+    },
+    "Galatz": {
+      "lonLat": [
+        28.045874,
+        45.455893
+      ],
+      "source": "ne",
+      "key": 1159127855,
+      "name": "Galați"
+    },
+    "Exeter": {
+      "lonLat": [
+        -3.52995,
+        50.700405
+      ],
+      "source": "ne",
+      "key": 1159135075,
+      "name": "Exeter"
+    },
+    "Livorno": {
+      "lonLat": [
+        10.302275,
+        43.551134
+      ],
+      "source": "ne",
+      "key": 1159139479,
+      "name": "Livorno"
+    },
+    "Trieste": {
+      "lonLat": [
+        13.800026,
+        45.650378
+      ],
+      "source": "ne",
+      "key": 1159139587,
+      "name": "Trieste"
+    },
+    "Calais": {
+      "lonLat": [
+        1.833314,
+        50.950416
+      ],
+      "source": "ne",
+      "key": 1159142047,
+      "name": "Calais"
+    },
+    "Varna": {
+      "lonLat": [
+        27.895289,
+        43.215643
+      ],
+      "source": "ne",
+      "key": 1159145075,
+      "name": "Varna"
+    },
+    "Klausenburgh": {
+      "lonLat": [
+        23.598446,
+        46.788422
+      ],
+      "source": "ne",
+      "key": 1159147889,
+      "name": "Cluj-Napoca"
+    },
+    "Genoa": {
+      "lonLat": [
+        8.930039,
+        44.409988
+      ],
+      "source": "ne",
+      "key": 1159148297,
+      "name": "Genoa"
+    },
+    "Smyrna": {
+      "lonLat": [
+        27.149848,
+        38.438096
+      ],
+      "source": "ne",
+      "key": 1159149371,
+      "name": "İzmir"
+    },
+    "Florence": {
+      "lonLat": [
+        11.25,
+        43.780001
+      ],
+      "source": "ne",
+      "key": 1159149751,
+      "name": "Florence"
+    },
+    "Marseille": {
+      "lonLat": [
+        5.373064,
+        43.291925
+      ],
+      "source": "ne",
+      "key": 1159150037,
+      "name": "Marseille"
+    },
+    "Lyon": {
+      "lonLat": [
+        4.828085,
+        45.771954
+      ],
+      "source": "ne",
+      "key": 1159150845,
+      "name": "Lyon"
+    },
+    "Buda-Pesth": {
+      "lonLat": [
+        19.081375,
+        47.501952
+      ],
+      "source": "ne",
+      "key": 1159151257,
+      "name": "Budapest"
+    },
+    "Naples": {
+      "lonLat": [
+        14.243066,
+        40.841971
+      ],
+      "source": "ne",
+      "key": 1159151313,
+      "name": "Naples"
+    },
+    "Hamburg": {
+      "lonLat": [
+        9.998053,
+        53.551971
+      ],
+      "source": "ne",
+      "key": 1159151353,
+      "name": "Hamburg"
+    },
+    "Munich": {
+      "lonLat": [
+        11.573048,
+        48.131888
+      ],
+      "source": "ne",
+      "key": 1159151357,
+      "name": "Munich"
+    },
+    "Brussels": {
+      "lonLat": [
+        4.331371,
+        50.835263
+      ],
+      "source": "ne",
+      "key": 1159151465,
+      "name": "Brussels"
+    },
+    "Amsterdam": {
+      "lonLat": [
+        4.914694,
+        52.351914
+      ],
+      "source": "ne",
+      "key": 1159151519,
+      "name": "Amsterdam"
+    },
+    "Vienna": {
+      "lonLat": [
+        16.364693,
+        48.201961
+      ],
+      "source": "ne",
+      "key": 1159151563,
+      "name": "Vienna"
+    },
+    "London": {
+      "lonLat": [
+        -0.118668,
+        51.501941
+      ],
+      "source": "ne",
+      "key": 1159151577,
+      "name": "London"
+    },
+    "Constantinople": {
+      "lonLat": [
+        28.974277,
+        41.017602
+      ],
+      "source": "ne",
+      "key": 1159151579,
+      "name": "Istanbul"
+    },
+    "Rome": {
+      "lonLat": [
+        12.481313,
+        41.897902
+      ],
+      "source": "ne",
+      "key": 1159151593,
+      "name": "Rome"
+    },
+    "Paris": {
+      "lonLat": [
+        2.352992,
+        48.858092
+      ],
+      "source": "ne",
+      "key": 1159151613,
+      "name": "Paris"
+    },
+    "Troy (Ilium)": {
+      "lonLat": [
+        26.238515616396768,
+        39.957438079553725
+      ],
+      "source": "p550595",
+      "name": "Ilium/Troia"
+    },
+    "Tenedos": {
+      "lonLat": [
+        26.035321353833904,
+        39.82058521592817
+      ],
+      "source": "p550912",
+      "name": "Tenedos (island)"
+    },
+    "Carthage": {
+      "lonLat": [
+        10.323056,
+        36.853056
+      ],
+      "source": "p314921",
+      "name": "Carthago"
+    },
+    "Pallanteum (Future Rome)": {
+      "lonLat": [
+        12.491689660141725,
+        41.889869746514464
+      ],
+      "source": "p423025",
+      "name": "Roma"
+    }
+  },
+  "controls": {
+    "iliad": {
+      "bar": {
+        "label": "10 MILES · TROAD THEATER",
+        "units": "mi",
+        "width": 124
+      },
+      "medianPercent": 179.36,
+      "reviewWidth": 346,
+      "pairs": [
+        [
+          "Tenedos",
+          "Troy (Ilium)",
+          23.07,
+          64.44,
+          179.36
+        ]
+      ]
+    },
+    "aeneid": {
+      "bar": {
+        "label": "150 NAUTICAL MILES",
+        "units": "nmi",
+        "width": 152
+      },
+      "medianPercent": 3.93,
+      "reviewWidth": 158,
+      "pairs": [
+        [
+          "Carthage",
+          "Pallanteum (Future Rome)",
+          590.22,
+          613.15,
+          3.88
+        ],
+        [
+          "Carthage",
+          "Tenedos",
+          1407.53,
+          1435.79,
+          2.01
+        ],
+        [
+          "Carthage",
+          "Troy (Ilium)",
+          1426.98,
+          1457.24,
+          2.12
+        ],
+        [
+          "Pallanteum (Future Rome)",
+          "Tenedos",
+          1160.77,
+          1228.49,
+          5.83
+        ],
+        [
+          "Pallanteum (Future Rome)",
+          "Troy (Ilium)",
+          1173.44,
+          1243.43,
+          5.96
+        ],
+        [
+          "Tenedos",
+          "Troy (Ilium)",
+          23.07,
+          23.99,
+          3.98
+        ]
+      ]
+    },
+    "monte-cristo": {
+      "bar": {
+        "label": "200 KM",
+        "units": "km",
+        "width": 120
+      },
+      "medianPercent": -19.21,
+      "reviewWidth": 97,
+      "pairs": [
+        [
+          "Brussels",
+          "Calais",
+          175.67,
+          160.09,
+          -8.87
+        ],
+        [
+          "Brussels",
+          "Constantinople",
+          2181.34,
+          1811.59,
+          -16.95
+        ],
+        [
+          "Brussels",
+          "Florence",
+          941.19,
+          775.84,
+          -17.57
+        ],
+        [
+          "Brussels",
+          "Genoa",
+          792.86,
+          650.19,
+          -17.99
+        ],
+        [
+          "Brussels",
+          "Livorno",
+          926.42,
+          760.15,
+          -17.95
+        ],
+        [
+          "Brussels",
+          "Lyon",
+          564.21,
+          459.2,
+          -18.61
+        ],
+        [
+          "Brussels",
+          "Marseille",
+          842.46,
+          682.63,
+          -18.97
+        ],
+        [
+          "Brussels",
+          "Naples",
+          1348.08,
+          1102.33,
+          -18.23
+        ],
+        [
+          "Brussels",
+          "Paris",
+          261.62,
+          220.39,
+          -15.76
+        ],
+        [
+          "Brussels",
+          "Rome",
+          1172.56,
+          960.03,
+          -18.13
+        ],
+        [
+          "Brussels",
+          "Smyrna",
+          2255.81,
+          1841.15,
+          -18.38
+        ],
+        [
+          "Brussels",
+          "Trieste",
+          906.55,
+          764.88,
+          -15.63
+        ],
+        [
+          "Calais",
+          "Constantinople",
+          2351.23,
+          1956.68,
+          -16.78
+        ],
+        [
+          "Calais",
+          "Florence",
+          1065.41,
+          883.48,
+          -17.08
+        ],
+        [
+          "Calais",
+          "Genoa",
+          899.76,
+          743.6,
+          -17.36
+        ],
+        [
+          "Calais",
+          "Livorno",
+          1040.47,
+          858.78,
+          -17.46
+        ],
+        [
+          "Calais",
+          "Lyon",
+          616.73,
+          504.58,
+          -18.19
+        ],
+        [
+          "Calais",
+          "Marseille",
+          892.43,
+          724.38,
+          -18.83
+        ],
+        [
+          "Calais",
+          "Naples",
+          1474.37,
+          1208.48,
+          -18.03
+        ],
+        [
+          "Calais",
+          "Paris",
+          235.61,
+          190.79,
+          -19.03
+        ],
+        [
+          "Calais",
+          "Rome",
+          1293.19,
+          1062.43,
+          -17.84
+        ],
+        [
+          "Calais",
+          "Smyrna",
+          2417.68,
+          1975.62,
+          -18.28
+        ],
+        [
+          "Calais",
+          "Trieste",
+          1061.41,
+          901.39,
+          -15.08
+        ],
+        [
+          "Constantinople",
+          "Florence",
+          1484.4,
+          1164.49,
+          -21.55
+        ],
+        [
+          "Constantinople",
+          "Genoa",
+          1675.91,
+          1321.74,
+          -21.13
+        ],
+        [
+          "Constantinople",
+          "Livorno",
+          1558.18,
+          1219.63,
+          -21.73
+        ],
+        [
+          "Constantinople",
+          "Lyon",
+          2012.71,
+          1607.39,
+          -20.14
+        ],
+        [
+          "Constantinople",
+          "Marseille",
+          1955.25,
+          1528.96,
+          -21.8
+        ],
+        [
+          "Constantinople",
+          "Naples",
+          1236.24,
+          943.94,
+          -23.64
+        ],
+        [
+          "Constantinople",
+          "Paris",
+          2254.74,
+          1848.97,
+          -18.0
+        ],
+        [
+          "Constantinople",
+          "Rome",
+          1375.79,
+          1061.03,
+          -22.88
+        ],
+        [
+          "Constantinople",
+          "Smyrna",
+          326.5,
+          261.18,
+          -20.01
+        ],
+        [
+          "Constantinople",
+          "Trieste",
+          1328.32,
+          1061.0,
+          -20.12
+        ],
+        [
+          "Florence",
+          "Genoa",
+          198.06,
+          158.93,
+          -19.76
+        ],
+        [
+          "Florence",
+          "Livorno",
+          80.37,
+          63.51,
+          -20.98
+        ],
+        [
+          "Florence",
+          "Lyon",
+          552.97,
+          449.05,
+          -18.79
+        ],
+        [
+          "Florence",
+          "Marseille",
+          476.74,
+          379.7,
+          -20.35
+        ],
+        [
+          "Florence",
+          "Naples",
+          408.96,
+          326.58,
+          -20.14
+        ],
+        [
+          "Florence",
+          "Paris",
+          885.37,
+          731.99,
+          -17.32
+        ],
+        [
+          "Florence",
+          "Rome",
+          232.11,
+          186.23,
+          -19.76
+        ],
+        [
+          "Florence",
+          "Smyrna",
+          1455.39,
+          1127.64,
+          -22.52
+        ],
+        [
+          "Florence",
+          "Trieste",
+          289.55,
+          234.46,
+          -19.03
+        ],
+        [
+          "Genoa",
+          "Livorno",
+          145.51,
+          117.03,
+          -19.58
+        ],
+        [
+          "Genoa",
+          "Lyon",
+          355.79,
+          290.31,
+          -18.4
+        ],
+        [
+          "Genoa",
+          "Marseille",
+          311.11,
+          249.97,
+          -19.65
+        ],
+        [
+          "Genoa",
+          "Naples",
+          588.29,
+          468.59,
+          -20.35
+        ],
+        [
+          "Genoa",
+          "Paris",
+          704.36,
+          582.4,
+          -17.31
+        ],
+        [
+          "Genoa",
+          "Rome",
+          401.19,
+          320.79,
+          -20.04
+        ],
+        [
+          "Genoa",
+          "Smyrna",
+          1653.23,
+          1286.22,
+          -22.2
+        ],
+        [
+          "Genoa",
+          "Trieste",
+          406.72,
+          329.97,
+          -18.87
+        ],
+        [
+          "Livorno",
+          "Lyon",
+          498.26,
+          403.84,
+          -18.95
+        ],
+        [
+          "Livorno",
+          "Marseille",
+          399.08,
+          317.8,
+          -20.37
+        ],
+        [
+          "Livorno",
+          "Naples",
+          442.78,
+          351.64,
+          -20.58
+        ],
+        [
+          "Livorno",
+          "Paris",
+          849.12,
+          699.36,
+          -17.64
+        ],
+        [
+          "Livorno",
+          "Rome",
+          255.87,
+          204.09,
+          -20.24
+        ],
+        [
+          "Livorno",
+          "Smyrna",
+          1520.52,
+          1174.54,
+          -22.75
+        ],
+        [
+          "Livorno",
+          "Trieste",
+          362.12,
+          292.06,
+          -19.35
+        ],
+        [
+          "Lyon",
+          "Marseille",
+          279.13,
+          224.01,
+          -19.75
+        ],
+        [
+          "Lyon",
+          "Naples",
+          937.52,
+          749.7,
+          -20.03
+        ],
+        [
+          "Lyon",
+          "Paris",
+          390.56,
+          321.21,
+          -17.76
+        ],
+        [
+          "Lyon",
+          "Rome",
+          749.39,
+          601.84,
+          -19.69
+        ],
+        [
+          "Lyon",
+          "Smyrna",
+          2005.17,
+          1576.53,
+          -21.38
+        ],
+        [
+          "Lyon",
+          "Trieste",
+          696.39,
+          574.25,
+          -17.54
+        ],
+        [
+          "Marseille",
+          "Naples",
+          780.74,
+          612.25,
+          -21.58
+        ],
+        [
+          "Marseille",
+          "Paris",
+          661.18,
+          536.51,
+          -18.86
+        ],
+        [
+          "Marseille",
+          "Rome",
+          601.94,
+          474.05,
+          -21.25
+        ],
+        [
+          "Marseille",
+          "Smyrna",
+          1902.86,
+          1464.4,
+          -23.04
+        ],
+        [
+          "Marseille",
+          "Trieste",
+          717.81,
+          579.63,
+          -19.25
+        ],
+        [
+          "Naples",
+          "Paris",
+          1290.67,
+          1050.99,
+          -18.57
+        ],
+        [
+          "Naples",
+          "Rome",
+          188.14,
+          148.2,
+          -21.23
+        ],
+        [
+          "Naples",
+          "Smyrna",
+          1135.88,
+          854.29,
+          -24.79
+        ],
+        [
+          "Naples",
+          "Trieste",
+          535.87,
+          433.15,
+          -19.17
+        ],
+        [
+          "Paris",
+          "Rome",
+          1104.91,
+          903.14,
+          -18.26
+        ],
+        [
+          "Paris",
+          "Smyrna",
+          2291.8,
+          1847.4,
+          -19.39
+        ],
+        [
+          "Paris",
+          "Trieste",
+          933.49,
+          788.16,
+          -15.57
+        ],
+        [
+          "Rome",
+          "Smyrna",
+          1302.49,
+          990.79,
+          -23.93
+        ],
+        [
+          "Rome",
+          "Trieste",
+          430.46,
+          347.48,
+          -19.28
+        ],
+        [
+          "Smyrna",
+          "Trieste",
+          1360.3,
+          1076.28,
+          -20.88
+        ]
+      ]
+    },
+    "dracula": {
+      "bar": {
+        "label": "250 MILES",
+        "units": "mi",
+        "width": 121
+      },
+      "medianPercent": 35.42,
+      "reviewWidth": 164,
+      "pairs": [
+        [
+          "Amsterdam",
+          "Bistritz",
+          1516.83,
+          2108.07,
+          38.98
+        ],
+        [
+          "Amsterdam",
+          "Buda-Pesth",
+          1145.84,
+          1576.55,
+          37.59
+        ],
+        [
+          "Amsterdam",
+          "Exeter",
+          611.97,
+          875.07,
+          42.99
+        ],
+        [
+          "Amsterdam",
+          "Galatz",
+          1845.87,
+          2528.57,
+          36.98
+        ],
+        [
+          "Amsterdam",
+          "Hamburg",
+          365.66,
+          535.94,
+          46.57
+        ],
+        [
+          "Amsterdam",
+          "Klausenburgh",
+          1476.93,
+          2030.46,
+          37.48
+        ],
+        [
+          "Amsterdam",
+          "London",
+          357.76,
+          516.05,
+          44.24
+        ],
+        [
+          "Amsterdam",
+          "Munich",
+          666.12,
+          902.89,
+          35.55
+        ],
+        [
+          "Amsterdam",
+          "Paris",
+          428.43,
+          565.37,
+          31.96
+        ],
+        [
+          "Amsterdam",
+          "Varna",
+          1982.27,
+          2652.11,
+          33.79
+        ],
+        [
+          "Amsterdam",
+          "Vienna",
+          933.88,
+          1292.57,
+          38.41
+        ],
+        [
+          "Bistritz",
+          "Buda-Pesth",
+          411.34,
+          559.33,
+          35.98
+        ],
+        [
+          "Bistritz",
+          "Exeter",
+          2073.89,
+          2858.36,
+          37.83
+        ],
+        [
+          "Bistritz",
+          "Galatz",
+          329.57,
+          431.76,
+          31.01
+        ],
+        [
+          "Bistritz",
+          "Hamburg",
+          1249.09,
+          1727.31,
+          38.29
+        ],
+        [
+          "Bistritz",
+          "Klausenburgh",
+          79.55,
+          126.62,
+          59.17
+        ],
+        [
+          "Bistritz",
+          "London",
+          1840.3,
+          2549.22,
+          38.52
+        ],
+        [
+          "Bistritz",
+          "Munich",
+          974.68,
+          1310.0,
+          34.4
+        ],
+        [
+          "Bistritz",
+          "Paris",
+          1653.95,
+          2237.83,
+          35.3
+        ],
+        [
+          "Bistritz",
+          "Varna",
+          510.28,
+          655.81,
+          28.52
+        ],
+        [
+          "Bistritz",
+          "Vienna",
+          621.18,
+          837.83,
+          34.88
+        ],
+        [
+          "Buda-Pesth",
+          "Exeter",
+          1677.09,
+          2301.76,
+          37.25
+        ],
+        [
+          "Buda-Pesth",
+          "Galatz",
+          722.65,
+          957.91,
+          32.56
+        ],
+        [
+          "Buda-Pesth",
+          "Hamburg",
+          928.57,
+          1254.6,
+          35.11
+        ],
+        [
+          "Buda-Pesth",
+          "Klausenburgh",
+          350.66,
+          461.7,
+          31.67
+        ],
+        [
+          "Buda-Pesth",
+          "London",
+          1451.12,
+          1998.66,
+          37.73
+        ],
+        [
+          "Buda-Pesth",
+          "Munich",
+          564.76,
+          750.82,
+          32.95
+        ],
+        [
+          "Buda-Pesth",
+          "Paris",
+          1246.87,
+          1678.63,
+          34.63
+        ],
+        [
+          "Buda-Pesth",
+          "Varna",
+          836.68,
+          1082.4,
+          29.37
+        ],
+        [
+          "Buda-Pesth",
+          "Vienna",
+          217.13,
+          285.54,
+          31.51
+        ],
+        [
+          "Exeter",
+          "Galatz",
+          2397.32,
+          3255.03,
+          35.78
+        ],
+        [
+          "Exeter",
+          "Hamburg",
+          974.61,
+          1410.64,
+          44.74
+        ],
+        [
+          "Exeter",
+          "Klausenburgh",
+          2023.98,
+          2763.01,
+          36.51
+        ],
+        [
+          "Exeter",
+          "London",
+          254.29,
+          359.71,
+          41.46
+        ],
+        [
+          "Exeter",
+          "Munich",
+          1127.03,
+          1554.45,
+          37.92
+        ],
+        [
+          "Exeter",
+          "Paris",
+          469.28,
+          645.5,
+          37.55
+        ],
+        [
+          "Exeter",
+          "Varna",
+          2503.65,
+          3324.41,
+          32.78
+        ],
+        [
+          "Exeter",
+          "Vienna",
+          1460.04,
+          2020.54,
+          38.39
+        ],
+        [
+          "Galatz",
+          "Hamburg",
+          1576.79,
+          2158.58,
+          36.9
+        ],
+        [
+          "Galatz",
+          "Klausenburgh",
+          373.35,
+          498.29,
+          33.46
+        ],
+        [
+          "Galatz",
+          "London",
+          2166.49,
+          2956.33,
+          36.46
+        ],
+        [
+          "Galatz",
+          "Munich",
+          1286.12,
+          1700.6,
+          32.23
+        ],
+        [
+          "Galatz",
+          "Paris",
+          1969.26,
+          2624.0,
+          33.25
+        ],
+        [
+          "Galatz",
+          "Varna",
+          249.39,
+          316.51,
+          26.91
+        ],
+        [
+          "Galatz",
+          "Vienna",
+          938.54,
+          1243.22,
+          32.46
+        ],
+        [
+          "Hamburg",
+          "Klausenburgh",
+          1222.9,
+          1671.95,
+          36.72
+        ],
+        [
+          "Hamburg",
+          "London",
+          720.61,
+          1051.14,
+          45.87
+        ],
+        [
+          "Hamburg",
+          "Munich",
+          612.71,
+          793.81,
+          29.56
+        ],
+        [
+          "Hamburg",
+          "Paris",
+          744.95,
+          1018.36,
+          36.7
+        ],
+        [
+          "Hamburg",
+          "Varna",
+          1742.74,
+          2329.58,
+          33.67
+        ],
+        [
+          "Hamburg",
+          "Vienna",
+          743.31,
+          997.88,
+          34.25
+        ],
+        [
+          "Klausenburgh",
+          "London",
+          1793.87,
+          2460.04,
+          37.14
+        ],
+        [
+          "Klausenburgh",
+          "Munich",
+          915.34,
+          1210.18,
+          32.21
+        ],
+        [
+          "Klausenburgh",
+          "Paris",
+          1597.4,
+          2137.06,
+          33.78
+        ],
+        [
+          "Klausenburgh",
+          "Varna",
+          521.33,
+          669.08,
+          28.34
+        ],
+        [
+          "Klausenburgh",
+          "Vienna",
+          565.49,
+          746.09,
+          31.94
+        ],
+        [
+          "London",
+          "Munich",
+          917.39,
+          1265.02,
+          37.89
+        ],
+        [
+          "London",
+          "Paris",
+          342.59,
+          454.05,
+          32.53
+        ],
+        [
+          "London",
+          "Varna",
+          2284.33,
+          3046.64,
+          33.37
+        ],
+        [
+          "London",
+          "Vienna",
+          1234.33,
+          1714.0,
+          38.86
+        ],
+        [
+          "Munich",
+          "Paris",
+          683.75,
+          927.83,
+          35.7
+        ],
+        [
+          "Munich",
+          "Varna",
+          1377.49,
+          1781.72,
+          29.35
+        ],
+        [
+          "Munich",
+          "Vienna",
+          355.39,
+          478.58,
+          34.66
+        ],
+        [
+          "Paris",
+          "Varna",
+          2057.72,
+          2682.61,
+          30.37
+        ],
+        [
+          "Paris",
+          "Vienna",
+          1032.88,
+          1403.64,
+          35.9
+        ],
+        [
+          "Varna",
+          "Vienna",
+          1051.45,
+          1361.41,
+          29.48
+        ]
+      ]
+    }
+  },
+  "sheets": [
+    {
+      "id": "iliad",
+      "path": "data/iliad/geography.json",
+      "chart": "land",
+      "form": null,
+      "points": {
+        "Achaean Assembly": [
+          650,
+          274
+        ],
+        "Achilles' Tent": [
+          566,
+          298
+        ],
+        "Ship of Protesilaus": [
+          742,
+          252
+        ],
+        "Tomb of Patroclus": [
+          592,
+          282
+        ],
+        "Seashore of Achilles": [
+          506,
+          338
+        ],
+        "Achaean Wall & Trench": [
+          654,
+          344
+        ],
+        "Thracian Camp (Rhesus)": [
+          792,
+          384
+        ],
+        "Ford of Scamander": [
+          626,
+          434
+        ],
+        "Great Tomb of Ilus": [
+          698,
+          432
+        ],
+        "Trojan Plain": [
+          682,
+          492
+        ],
+        "Batieia": [
+          764,
+          476
+        ],
+        "Scaean Gate": [
+          794,
+          536
+        ],
+        "Twin Springs": [
+          742,
+          574
+        ],
+        "Troy (Ilium)": [
+          856,
+          538
+        ],
+        "Priam's Palace": [
+          880,
+          514
+        ],
+        "Temple of Athena": [
+          890,
+          566
+        ],
+        "Hector's Mound": [
+          814,
+          616
+        ],
+        "Mount Ida": [
+          1092,
+          742
+        ],
+        "Gargarus Peak": [
+          1164,
+          782
+        ],
+        "Samothrace": [
+          194,
+          128
+        ],
+        "Imbros": [
+          312,
+          280
+        ],
+        "Lemnos": [
+          132,
+          464
+        ],
+        "Tenedos": [
+          362,
+          488
+        ],
+        "Cape Lectum": [
+          468,
+          654
+        ],
+        "Chryse": [
+          500,
+          700
+        ],
+        "Lyrnessus": [
+          598,
+          738
+        ],
+        "Thebe": [
+          708,
+          796
+        ],
+        "Lesbos": [
+          418,
+          862
+        ],
+        "Abydos": [
+          968,
+          122
+        ],
+        "Sestos": [
+          920,
+          74
+        ],
+        "Percote": [
+          1064,
+          78
+        ],
+        "Arisbe": [
+          1040,
+          168
+        ],
+        "Mount Olympus": [
+          86,
+          206
+        ],
+        "Aegae (Poseidon's Palace)": [
+          154,
+          672
+        ],
+        "Lycia": [
+          1246,
+          896
+        ]
+      },
+      "estimates": [
+        "Mount Olympus",
+        "Aegae (Poseidon's Palace)",
+        "Lycia"
+      ],
+      "routes": 33,
+      "adjacencies": 150,
+      "withoutExplicitPassage": [
+        [
+          "iliad-00.json",
+          0,
+          0,
+          "Lyrnessus",
+          "Achaean Assembly"
+        ],
+        [
+          "iliad-00.json",
+          0,
+          2,
+          "Achilles' Tent",
+          "Seashore of Achilles"
+        ],
+        [
+          "iliad-00.json",
+          0,
+          3,
+          "Seashore of Achilles",
+          "Achilles' Tent"
+        ],
+        [
+          "iliad-00.json",
+          0,
+          5,
+          "Achaean Wall & Trench",
+          "Achaean Assembly"
+        ],
+        [
+          "iliad-00.json",
+          1,
+          1,
+          "Batieia",
+          "Trojan Plain"
+        ],
+        [
+          "iliad-00.json",
+          1,
+          2,
+          "Trojan Plain",
+          "Priam's Palace"
+        ],
+        [
+          "iliad-00.json",
+          1,
+          3,
+          "Priam's Palace",
+          "Scaean Gate"
+        ],
+        [
+          "iliad-00.json",
+          1,
+          13,
+          "Achilles' Tent",
+          "Priam's Palace"
+        ],
+        [
+          "iliad-00.json",
+          1,
+          14,
+          "Priam's Palace",
+          "Hector's Mound"
+        ],
+        [
+          "iliad-00.json",
+          2,
+          7,
+          "Trojan Plain",
+          "Tomb of Patroclus"
+        ],
+        [
+          "iliad-00.json",
+          3,
+          0,
+          "Priam's Palace",
+          "Scaean Gate"
+        ],
+        [
+          "iliad-00.json",
+          3,
+          5,
+          "Achilles' Tent",
+          "Priam's Palace"
+        ],
+        [
+          "iliad-00.json",
+          3,
+          6,
+          "Priam's Palace",
+          "Hector's Mound"
+        ],
+        [
+          "iliad-01.json",
+          4,
+          1,
+          "Batieia",
+          "Trojan Plain"
+        ],
+        [
+          "iliad-01.json",
+          4,
+          2,
+          "Trojan Plain",
+          "Priam's Palace"
+        ],
+        [
+          "iliad-01.json",
+          4,
+          3,
+          "Priam's Palace",
+          "Temple of Athena"
+        ],
+        [
+          "iliad-01.json",
+          4,
+          4,
+          "Temple of Athena",
+          "Scaean Gate"
+        ],
+        [
+          "iliad-01.json",
+          7,
+          1,
+          "Mount Ida",
+          "Gargarus Peak"
+        ],
+        [
+          "iliad-02.json",
+          6,
+          0,
+          "Seashore of Achilles",
+          "Achilles' Tent"
+        ],
+        [
+          "iliad-03.json",
+          1,
+          4,
+          "Achilles' Tent",
+          "Priam's Palace"
+        ],
+        [
+          "iliad-03.json",
+          1,
+          5,
+          "Priam's Palace",
+          "Hector's Mound"
+        ],
+        [
+          "iliad-03.json",
+          2,
+          0,
+          "Priam's Palace",
+          "Scaean Gate"
+        ],
+        [
+          "iliad-03.json",
+          2,
+          5,
+          "Achilles' Tent",
+          "Priam's Palace"
+        ],
+        [
+          "iliad-03.json",
+          2,
+          6,
+          "Priam's Palace",
+          "Hector's Mound"
+        ]
+      ],
+      "refIndexes": 82,
+      "events": 0,
+      "nodes": 0,
+      "unions": 0,
+      "edges": 0,
+      "presets": []
+    },
+    {
+      "id": "iliad-genealogy",
+      "path": "data/iliad-genealogy/geography.json",
+      "chart": "genealogy",
+      "form": null,
+      "points": {},
+      "estimates": [],
+      "routes": 7,
+      "adjacencies": 32,
+      "withoutExplicitPassage": [],
+      "refIndexes": 157,
+      "events": 0,
+      "nodes": 52,
+      "unions": 3,
+      "edges": 40,
+      "presets": [
+        "house-of-troy-panel",
+        "lycian-pedigree-panel",
+        "tros-branching-cone",
+        "achilles-aeacid-cone",
+        "divine-parentage-web",
+        "trojan-war-cohort-era"
+      ]
+    },
+    {
+      "id": "iliad-timeline",
+      "path": "data/iliad-timeline/geography.json",
+      "chart": "timeline",
+      "form": "chronicle",
+      "points": {},
+      "estimates": [],
+      "routes": 19,
+      "adjacencies": 118,
+      "withoutExplicitPassage": [],
+      "refIndexes": 129,
+      "events": 33,
+      "nodes": 0,
+      "unions": 0,
+      "edges": 0,
+      "presets": [
+        "wall-two-endings-reading",
+        "four-days-battle-zoom",
+        "two-fathers-petitions",
+        "patroclus-crisis-books-13-18",
+        "achilles-wrath-arc"
+      ]
+    },
+    {
+      "id": "iliad-ledger",
+      "path": "data/iliad-ledger/geography.json",
+      "chart": "diagram",
+      "form": "ledger",
+      "points": {},
+      "estimates": [],
+      "routes": 0,
+      "adjacencies": 0,
+      "withoutExplicitPassage": [],
+      "refIndexes": 0,
+      "events": 0,
+      "nodes": 0,
+      "unions": 0,
+      "edges": 0,
+      "presets": [
+        "verified-custody-only",
+        "unaccepted-offers-audit",
+        "coercive-seizures",
+        "achilles-swimlane",
+        "book-ix-embassy-step",
+        "book-xxiv-ransom-step"
+      ]
+    },
+    {
+      "id": "aeneid",
+      "path": "data/aeneid/geography.json",
+      "chart": "land",
+      "form": null,
+      "points": {
+        "Troy (Ilium)": [
+          915.8,
+          369.9
+        ],
+        "Mount Ida": [
+          944.9,
+          385.7
+        ],
+        "Antandros": [
+          942.2,
+          394.6
+        ],
+        "Tenedos": [
+          905.8,
+          378.4
+        ],
+        "Aenos (Thrace)": [
+          908.3,
+          321
+        ],
+        "Delos": [
+          868.5,
+          529.6
+        ],
+        "Pergamus in Crete": [
+          829.8,
+          652.4
+        ],
+        "Strophades": [
+          661.6,
+          538.7
+        ],
+        "Actium": [
+          649.8,
+          433.2
+        ],
+        "Buthrotum (Replica Troy)": [
+          613.5,
+          383.3
+        ],
+        "Castrum Minervae": [
+          536,
+          367
+        ],
+        "Mount Etna": [
+          377.5,
+          519.4
+        ],
+        "Drepanum": [
+          248.6,
+          491.3
+        ],
+        "Mount Eryx": [
+          253.8,
+          486.8
+        ],
+        "Acesta": [
+          265.2,
+          496.2
+        ],
+        "Carthage": [
+          142.1,
+          562.6
+        ],
+        "Tyre": [
+          1351.1,
+          775.4
+        ],
+        "Cape Palinurus": [
+          382.8,
+          365.5
+        ],
+        "Cumae": [
+          323.5,
+          313.1
+        ],
+        "Lake Avernus": [
+          327,
+          311
+        ],
+        "Cape Misenum": [
+          325.4,
+          317.8
+        ],
+        "Caieta": [
+          300,
+          289.6
+        ],
+        "Tiber Mouth (Lavinium)": [
+          235.3,
+          255.7
+        ],
+        "Pallanteum (Future Rome)": [
+          247.2,
+          244
+        ],
+        "Laurentum": [
+          243.4,
+          259.6
+        ],
+        "Lavinium": [
+          247.8,
+          263.4
+        ],
+        "Ardea": [
+          252.2,
+          267.8
+        ],
+        "Grove of Silvanus": [
+          226.4,
+          237.4
+        ],
+        "Privernum": [
+          281,
+          272.8
+        ],
+        "Sea off Sicily": [
+          206,
+          524
+        ],
+        "Libyan Harbor": [
+          163.5,
+          549.5
+        ]
+      },
+      "estimates": [
+        "Sea off Sicily",
+        "Libyan Harbor"
+      ],
+      "routes": 22,
+      "adjacencies": 89,
+      "withoutExplicitPassage": [],
+      "refIndexes": 76,
+      "events": 0,
+      "nodes": 0,
+      "unions": 0,
+      "edges": 0,
+      "presets": []
+    },
+    {
+      "id": "aeneid-genealogy",
+      "path": "data/aeneid-genealogy/geography.json",
+      "chart": "genealogy",
+      "form": null,
+      "points": {},
+      "estimates": [],
+      "routes": 5,
+      "adjacencies": 27,
+      "withoutExplicitPassage": [],
+      "refIndexes": 140,
+      "events": 0,
+      "nodes": 38,
+      "unions": 7,
+      "edges": 26,
+      "presets": [
+        "aeneas-julian-cone",
+        "house-troy-panel",
+        "latium-roman-panel",
+        "divine-substitutions-web",
+        "prophetic-horizon-era"
+      ]
+    },
+    {
+      "id": "aeneid-timeline",
+      "path": "data/aeneid-timeline/geography.json",
+      "chart": "timeline",
+      "form": "warp",
+      "points": {},
+      "estimates": [],
+      "routes": 11,
+      "adjacencies": 83,
+      "withoutExplicitPassage": [],
+      "refIndexes": 125,
+      "events": 36,
+      "nodes": 0,
+      "unions": 0,
+      "edges": 0,
+      "presets": [
+        "aen-carthage-flashback",
+        "aen-sicily-katabasis",
+        "aen-war-in-latium",
+        "aen-story-chronology",
+        "aen-prophetic-horizon",
+        "aen-reading-sequence"
+      ]
+    },
+    {
+      "id": "aeneid-itinerary",
+      "path": "data/aeneid-itinerary/geography.json",
+      "chart": "diagram",
+      "form": "itinerary",
+      "points": {},
+      "estimates": [],
+      "routes": 0,
+      "adjacencies": 0,
+      "withoutExplicitPassage": [],
+      "refIndexes": 0,
+      "events": 0,
+      "nodes": 0,
+      "unions": 0,
+      "edges": 0,
+      "presets": [
+        "aeneas-banquet-tale",
+        "narrator-frame-italy",
+        "confirmed-dwells-audit",
+        "verified-primary-stops",
+        "carthage-twin-join"
+      ]
+    },
+    {
+      "id": "monte-cristo",
+      "path": "data/monte-cristo/geography.json",
+      "chart": "land",
+      "form": null,
+      "points": {
+        "Calais": [
+          298.4,
+          113.9
+        ],
+        "Le Tréport (Normandy)": [
+          279.5,
+          162
+        ],
+        "Brussels": [
+          394.3,
+          119.3
+        ],
+        "Compiègne": [
+          335.8,
+          196.5
+        ],
+        "Paris": [
+          317.3,
+          226.8
+        ],
+        "Champs-Élysées (Count's House)": [
+          309.3,
+          223.8
+        ],
+        "Rue du Helder (Morcerf House)": [
+          321.3,
+          219.8
+        ],
+        "Faubourg Saint-Honoré (Villefort House)": [
+          312.3,
+          231.8
+        ],
+        "Chaussée d'Antin (Danglars House)": [
+          326.3,
+          224.8
+        ],
+        "Auteuil (28 Rue de la Fontaine)": [
+          302.3,
+          230.8
+        ],
+        "Tuileries": [
+          318.3,
+          227.8
+        ],
+        "Palais de Justice, Paris": [
+          322.3,
+          233.8
+        ],
+        "House of Peers": [
+          318.3,
+          236.8
+        ],
+        "7 Rue Meslay (Morrel House)": [
+          329.3,
+          230.8
+        ],
+        "Père-Lachaise": [
+          333.3,
+          227.8
+        ],
+        "Bois de Vincennes": [
+          334.3,
+          234.8
+        ],
+        "Conciergerie": [
+          321.3,
+          238.8
+        ],
+        "La Force": [
+          328.3,
+          237.8
+        ],
+        "Montlhéry Telegraph Tower": [
+          314.2,
+          248.4
+        ],
+        "Lyon": [
+          412.8,
+          394.2
+        ],
+        "Beaucaire (Pont du Gard Inn)": [
+          402.4,
+          495.7
+        ],
+        "Nîmes": [
+          393.1,
+          497.8
+        ],
+        "Marseille": [
+          433.5,
+          527
+        ],
+        "Port of Marseille (Pharo)": [
+          429.5,
+          530
+        ],
+        "Les Catalans": [
+          427.5,
+          534
+        ],
+        "La Canebière & Allées de Meilhan": [
+          437.5,
+          523
+        ],
+        "La Réserve": [
+          432.5,
+          536
+        ],
+        "Palais de Justice, Marseille": [
+          438.5,
+          531
+        ],
+        "Morrel & Son": [
+          441.5,
+          526
+        ],
+        "Château d'If": [
+          418,
+          542
+        ],
+        "Isle of Tiboulen": [
+          410,
+          551
+        ],
+        "Rogliano (Corsica)": [
+          589.5,
+          545.4
+        ],
+        "Island of Elba": [
+          624.5,
+          553.5
+        ],
+        "Island of Monte Cristo": [
+          623.7,
+          579.4
+        ],
+        "Genoa": [
+          571,
+          467.1
+        ],
+        "Livorno": [
+          623.7,
+          513.5
+        ],
+        "Florence": [
+          659.9,
+          501.6
+        ],
+        "Rome": [
+          707.7,
+          602.6
+        ],
+        "Piazza del Popolo": [
+          702.7,
+          596.6
+        ],
+        "Hôtel de Londres (Piazza di Spagna)": [
+          710.7,
+          598.6
+        ],
+        "Colosseum": [
+          713.7,
+          606.6
+        ],
+        "Catacombs of San Sebastiano": [
+          711.7,
+          613.6
+        ],
+        "Naples": [
+          776.2,
+          659.3
+        ],
+        "Trieste": [
+          757.3,
+          400.1
+        ],
+        "Janina (Epirus)": [
+          1029.5,
+          723
+        ],
+        "Smyrna": [
+          1271.7,
+          790.5
+        ],
+        "Constantinople": [
+          1342.5,
+          650.7
+        ]
+      },
+      "estimates": [],
+      "routes": 23,
+      "adjacencies": 102,
+      "withoutExplicitPassage": [
+        [
+          "mc-01.json",
+          0,
+          4,
+          "Port of Marseille (Pharo)",
+          "La Canebière & Allées de Meilhan"
+        ],
+        [
+          "mc-01.json",
+          0,
+          5,
+          "La Canebière & Allées de Meilhan",
+          "Les Catalans"
+        ],
+        [
+          "mc-01.json",
+          0,
+          6,
+          "Les Catalans",
+          "La Réserve"
+        ],
+        [
+          "mc-01.json",
+          0,
+          7,
+          "La Réserve",
+          "Palais de Justice, Marseille"
+        ],
+        [
+          "mc-01.json",
+          0,
+          8,
+          "Palais de Justice, Marseille",
+          "Château d'If"
+        ],
+        [
+          "mc-01.json",
+          0,
+          9,
+          "Château d'If",
+          "Isle of Tiboulen"
+        ],
+        [
+          "mc-01.json",
+          2,
+          0,
+          "Les Catalans",
+          "La Réserve"
+        ],
+        [
+          "mc-01.json",
+          2,
+          1,
+          "La Réserve",
+          "Palais de Justice, Marseille"
+        ],
+        [
+          "mc-01.json",
+          2,
+          2,
+          "Palais de Justice, Marseille",
+          "Les Catalans"
+        ],
+        [
+          "mc-01.json",
+          3,
+          0,
+          "Les Catalans",
+          "La Réserve"
+        ],
+        [
+          "mc-01.json",
+          3,
+          1,
+          "La Réserve",
+          "Marseille"
+        ],
+        [
+          "mc-01.json",
+          4,
+          2,
+          "Port of Marseille (Pharo)",
+          "La Réserve"
+        ],
+        [
+          "mc-01.json",
+          4,
+          3,
+          "La Réserve",
+          "Paris"
+        ],
+        [
+          "mc-01.json",
+          5,
+          0,
+          "Palais de Justice, Marseille",
+          "Tuileries"
+        ],
+        [
+          "mc-01.json",
+          5,
+          1,
+          "Tuileries",
+          "Paris"
+        ],
+        [
+          "mc-01.json",
+          5,
+          3,
+          "Marseille",
+          "Auteuil (28 Rue de la Fontaine)"
+        ],
+        [
+          "mc-01.json",
+          6,
+          0,
+          "Auteuil (28 Rue de la Fontaine)",
+          "Paris"
+        ],
+        [
+          "mc-01.json",
+          6,
+          1,
+          "Paris",
+          "Rogliano (Corsica)"
+        ],
+        [
+          "mc-02.json",
+          0,
+          3,
+          "Marseille",
+          "Beaucaire (Pont du Gard Inn)"
+        ],
+        [
+          "mc-02.json",
+          0,
+          4,
+          "Beaucaire (Pont du Gard Inn)",
+          "Morrel & Son"
+        ],
+        [
+          "mc-02.json",
+          0,
+          5,
+          "Morrel & Son",
+          "Port of Marseille (Pharo)"
+        ],
+        [
+          "mc-02.json",
+          0,
+          6,
+          "Port of Marseille (Pharo)",
+          "Island of Monte Cristo"
+        ],
+        [
+          "mc-02.json",
+          0,
+          8,
+          "Rome",
+          "Colosseum"
+        ],
+        [
+          "mc-02.json",
+          0,
+          9,
+          "Colosseum",
+          "Piazza del Popolo"
+        ],
+        [
+          "mc-02.json",
+          0,
+          10,
+          "Piazza del Popolo",
+          "Catacombs of San Sebastiano"
+        ],
+        [
+          "mc-02.json",
+          1,
+          0,
+          "Morrel & Son",
+          "Port of Marseille (Pharo)"
+        ],
+        [
+          "mc-02.json",
+          3,
+          0,
+          "Rome",
+          "Hôtel de Londres (Piazza di Spagna)"
+        ],
+        [
+          "mc-02.json",
+          3,
+          1,
+          "Hôtel de Londres (Piazza di Spagna)",
+          "Piazza del Popolo"
+        ],
+        [
+          "mc-02.json",
+          3,
+          2,
+          "Piazza del Popolo",
+          "Catacombs of San Sebastiano"
+        ],
+        [
+          "mc-02.json",
+          3,
+          3,
+          "Catacombs of San Sebastiano",
+          "Hôtel de Londres (Piazza di Spagna)"
+        ],
+        [
+          "mc-02.json",
+          4,
+          1,
+          "Beaucaire (Pont du Gard Inn)",
+          "Nîmes"
+        ],
+        [
+          "mc-02.json",
+          4,
+          2,
+          "Nîmes",
+          "Rogliano (Corsica)"
+        ],
+        [
+          "mc-03.json",
+          0,
+          0,
+          "Rome",
+          "Rue du Helder (Morcerf House)"
+        ],
+        [
+          "mc-03.json",
+          0,
+          1,
+          "Rue du Helder (Morcerf House)",
+          "Champs-Élysées (Count's House)"
+        ],
+        [
+          "mc-03.json",
+          0,
+          2,
+          "Champs-Élysées (Count's House)",
+          "Auteuil (28 Rue de la Fontaine)"
+        ],
+        [
+          "mc-03.json",
+          0,
+          3,
+          "Auteuil (28 Rue de la Fontaine)",
+          "Chaussée d'Antin (Danglars House)"
+        ],
+        [
+          "mc-03.json",
+          0,
+          4,
+          "Chaussée d'Antin (Danglars House)",
+          "Faubourg Saint-Honoré (Villefort House)"
+        ],
+        [
+          "mc-03.json",
+          0,
+          5,
+          "Faubourg Saint-Honoré (Villefort House)",
+          "Montlhéry Telegraph Tower"
+        ],
+        [
+          "mc-03.json",
+          0,
+          6,
+          "Montlhéry Telegraph Tower",
+          "Bois de Vincennes"
+        ],
+        [
+          "mc-03.json",
+          0,
+          7,
+          "Bois de Vincennes",
+          "Père-Lachaise"
+        ],
+        [
+          "mc-03.json",
+          0,
+          8,
+          "Père-Lachaise",
+          "Marseille"
+        ],
+        [
+          "mc-03.json",
+          0,
+          9,
+          "Marseille",
+          "Château d'If"
+        ],
+        [
+          "mc-03.json",
+          0,
+          11,
+          "Rome",
+          "Catacombs of San Sebastiano"
+        ],
+        [
+          "mc-03.json",
+          1,
+          0,
+          "Rue du Helder (Morcerf House)",
+          "Champs-Élysées (Count's House)"
+        ],
+        [
+          "mc-03.json",
+          1,
+          1,
+          "Champs-Élysées (Count's House)",
+          "Rue du Helder (Morcerf House)"
+        ],
+        [
+          "mc-03.json",
+          1,
+          2,
+          "Rue du Helder (Morcerf House)",
+          "La Canebière & Allées de Meilhan"
+        ],
+        [
+          "mc-03.json",
+          2,
+          0,
+          "Rue du Helder (Morcerf House)",
+          "House of Peers"
+        ],
+        [
+          "mc-03.json",
+          2,
+          1,
+          "House of Peers",
+          "Champs-Élysées (Count's House)"
+        ],
+        [
+          "mc-03.json",
+          2,
+          2,
+          "Champs-Élysées (Count's House)",
+          "Rue du Helder (Morcerf House)"
+        ],
+        [
+          "mc-03.json",
+          3,
+          0,
+          "Chaussée d'Antin (Danglars House)",
+          "Auteuil (28 Rue de la Fontaine)"
+        ],
+        [
+          "mc-03.json",
+          3,
+          1,
+          "Auteuil (28 Rue de la Fontaine)",
+          "Chaussée d'Antin (Danglars House)"
+        ],
+        [
+          "mc-03.json",
+          3,
+          2,
+          "Chaussée d'Antin (Danglars House)",
+          "Rome"
+        ],
+        [
+          "mc-03.json",
+          3,
+          3,
+          "Rome",
+          "Catacombs of San Sebastiano"
+        ],
+        [
+          "mc-03.json",
+          4,
+          0,
+          "Faubourg Saint-Honoré (Villefort House)",
+          "Champs-Élysées (Count's House)"
+        ],
+        [
+          "mc-03.json",
+          4,
+          1,
+          "Champs-Élysées (Count's House)",
+          "Auteuil (28 Rue de la Fontaine)"
+        ],
+        [
+          "mc-03.json",
+          4,
+          2,
+          "Auteuil (28 Rue de la Fontaine)",
+          "Palais de Justice, Paris"
+        ],
+        [
+          "mc-03.json",
+          4,
+          3,
+          "Palais de Justice, Paris",
+          "Père-Lachaise"
+        ],
+        [
+          "mc-03.json",
+          4,
+          4,
+          "Père-Lachaise",
+          "Palais de Justice, Paris"
+        ],
+        [
+          "mc-03.json",
+          4,
+          5,
+          "Palais de Justice, Paris",
+          "Faubourg Saint-Honoré (Villefort House)"
+        ],
+        [
+          "mc-03.json",
+          5,
+          0,
+          "Rue du Helder (Morcerf House)",
+          "7 Rue Meslay (Morrel House)"
+        ],
+        [
+          "mc-03.json",
+          5,
+          1,
+          "7 Rue Meslay (Morrel House)",
+          "Faubourg Saint-Honoré (Villefort House)"
+        ],
+        [
+          "mc-03.json",
+          5,
+          2,
+          "Faubourg Saint-Honoré (Villefort House)",
+          "Champs-Élysées (Count's House)"
+        ],
+        [
+          "mc-03.json",
+          5,
+          3,
+          "Champs-Élysées (Count's House)",
+          "Père-Lachaise"
+        ],
+        [
+          "mc-03.json",
+          5,
+          4,
+          "Père-Lachaise",
+          "Marseille"
+        ],
+        [
+          "mc-03.json",
+          6,
+          0,
+          "Champs-Élysées (Count's House)",
+          "House of Peers"
+        ],
+        [
+          "mc-03.json",
+          6,
+          1,
+          "House of Peers",
+          "Island of Monte Cristo"
+        ],
+        [
+          "mc-03.json",
+          7,
+          0,
+          "Champs-Élysées (Count's House)",
+          "Auteuil (28 Rue de la Fontaine)"
+        ],
+        [
+          "mc-03.json",
+          7,
+          1,
+          "Auteuil (28 Rue de la Fontaine)",
+          "Chaussée d'Antin (Danglars House)"
+        ],
+        [
+          "mc-03.json",
+          7,
+          2,
+          "Chaussée d'Antin (Danglars House)",
+          "Compiègne"
+        ],
+        [
+          "mc-03.json",
+          7,
+          3,
+          "Compiègne",
+          "Conciergerie"
+        ],
+        [
+          "mc-03.json",
+          7,
+          4,
+          "Conciergerie",
+          "La Force"
+        ],
+        [
+          "mc-03.json",
+          7,
+          5,
+          "La Force",
+          "Palais de Justice, Paris"
+        ],
+        [
+          "mc-03.json",
+          8,
+          0,
+          "Rue du Helder (Morcerf House)",
+          "Le Tréport (Normandy)"
+        ],
+        [
+          "mc-03.json",
+          8,
+          1,
+          "Le Tréport (Normandy)",
+          "Rue du Helder (Morcerf House)"
+        ],
+        [
+          "mc-03.json",
+          8,
+          2,
+          "Rue du Helder (Morcerf House)",
+          "Bois de Vincennes"
+        ],
+        [
+          "mc-03.json",
+          9,
+          0,
+          "Chaussée d'Antin (Danglars House)",
+          "Compiègne"
+        ],
+        [
+          "mc-03.json",
+          9,
+          1,
+          "Compiègne",
+          "Brussels"
+        ]
+      ],
+      "refIndexes": 148,
+      "events": 0,
+      "nodes": 0,
+      "unions": 0,
+      "edges": 0,
+      "presets": []
+    },
+    {
+      "id": "monte-cristo-genealogy",
+      "path": "data/monte-cristo-genealogy/geography.json",
+      "chart": "genealogy",
+      "form": null,
+      "points": {},
+      "estimates": [],
+      "routes": 5,
+      "adjacencies": 27,
+      "withoutExplicitPassage": [],
+      "refIndexes": 205,
+      "events": 0,
+      "nodes": 29,
+      "unions": 8,
+      "edges": 11,
+      "presets": [
+        "dantes-six-identities",
+        "benedetto-secret-paternity",
+        "true-bloodlines",
+        "noirtier-villefort-panel",
+        "paris-1838-masks"
+      ]
+    },
+    {
+      "id": "monte-cristo-timeline",
+      "path": "data/monte-cristo-timeline/geography.json",
+      "chart": "timeline",
+      "form": "chronicle",
+      "points": {},
+      "estimates": [],
+      "routes": 11,
+      "adjacencies": 84,
+      "withoutExplicitPassage": [],
+      "refIndexes": 260,
+      "events": 39,
+      "nodes": 0,
+      "unions": 0,
+      "edges": 0,
+      "presets": [
+        "imprisonment-and-escape",
+        "reading-order-disclosures",
+        "paris-reckoning-1838",
+        "disputed-dumas-dates",
+        "part-iii-reckoning"
+      ]
+    },
+    {
+      "id": "monte-cristo-board",
+      "path": "data/monte-cristo-board/geography.json",
+      "chart": "diagram",
+      "form": "faction-board",
+      "points": {},
+      "estimates": [],
+      "routes": 0,
+      "adjacencies": 0,
+      "withoutExplicitPassage": [],
+      "refIndexes": 0,
+      "events": 0,
+      "nodes": 0,
+      "unions": 0,
+      "edges": 0,
+      "presets": [
+        "reckoning-spine-chain",
+        "conspiracy-1815-era",
+        "janina-morcerf-fall",
+        "auteuil-cavalcanti-trap",
+        "danglars-financial-ruin"
+      ]
+    },
+    {
+      "id": "dracula",
+      "path": "data/dracula/geography.json",
+      "chart": "land",
+      "form": null,
+      "points": {
+        "Whitby": [
+          330.2,
+          91.2
+        ],
+        "East Cliff Churchyard": [
+          336,
+          87
+        ],
+        "Hull": [
+          338.3,
+          123.7
+        ],
+        "Exeter": [
+          242.4,
+          254.3
+        ],
+        "London": [
+          345,
+          220
+        ],
+        "Hillingham": [
+          329,
+          217
+        ],
+        "Hampstead": [
+          341,
+          210
+        ],
+        "Westenra Tomb": [
+          347,
+          204
+        ],
+        "Piccadilly (347 Piccadilly)": [
+          340,
+          226
+        ],
+        "Charing Cross": [
+          348,
+          229
+        ],
+        "Mile End & Bermondsey": [
+          355,
+          215
+        ],
+        "Doolittle's Wharf": [
+          358,
+          224
+        ],
+        "Carfax (Purfleet)": [
+          370,
+          220
+        ],
+        "Amsterdam": [
+          495.7,
+          182.9
+        ],
+        "Hamburg": [
+          648.6,
+          131.9
+        ],
+        "Paris": [
+          419.1,
+          334.7
+        ],
+        "Munich": [
+          696.4,
+          365.8
+        ],
+        "Vienna": [
+          840.3,
+          362.8
+        ],
+        "Buda-Pesth": [
+          920.5,
+          393.5
+        ],
+        "Hospital of St. Joseph & Ste. Mary": [
+          927,
+          400
+        ],
+        "Klausenburgh": [
+          1055,
+          428
+        ],
+        "Bistritz": [
+          1088,
+          409
+        ],
+        "Borgo Pass": [
+          1114,
+          396
+        ],
+        "Veresti": [
+          1174,
+          386
+        ],
+        "Bistritza River": [
+          1149,
+          434
+        ],
+        "Fundu": [
+          1177,
+          474
+        ],
+        "Galatz": [
+          1194,
+          484
+        ],
+        "Varna": [
+          1188,
+          579
+        ],
+        "Bosphorus": [
+          1221.8,
+          668.1
+        ],
+        "Dardanelles": [
+          1140.1,
+          711.4
+        ],
+        "Cape Matapan": [
+          1023.9,
+          874.4
+        ],
+        "Gibraltar": [
+          187.8,
+          884.8
+        ],
+        "Bay of Biscay": [
+          183.3,
+          480
+        ],
+        "Straits of Dover": [
+          393.6,
+          242.2
+        ],
+        "Castle Dracula": [
+          1135,
+          378
+        ],
+        "Wagon Approach below Castle Dracula": [
+          1127,
+          389
+        ],
+        "Seward's Asylum": [
+          368,
+          211
+        ]
+      },
+      "estimates": [
+        "Castle Dracula",
+        "Wagon Approach below Castle Dracula",
+        "Seward's Asylum"
+      ],
+      "routes": 22,
+      "adjacencies": 132,
+      "withoutExplicitPassage": [
+        [
+          "dracula-01.json",
+          0,
+          0,
+          "Munich",
+          "Vienna"
+        ],
+        [
+          "dracula-01.json",
+          0,
+          1,
+          "Vienna",
+          "Buda-Pesth"
+        ],
+        [
+          "dracula-01.json",
+          0,
+          2,
+          "Buda-Pesth",
+          "Klausenburgh"
+        ],
+        [
+          "dracula-01.json",
+          0,
+          3,
+          "Klausenburgh",
+          "Bistritz"
+        ],
+        [
+          "dracula-01.json",
+          0,
+          4,
+          "Bistritz",
+          "Borgo Pass"
+        ],
+        [
+          "dracula-01.json",
+          0,
+          5,
+          "Borgo Pass",
+          "Castle Dracula"
+        ],
+        [
+          "dracula-01.json",
+          0,
+          6,
+          "Castle Dracula",
+          "Buda-Pesth"
+        ],
+        [
+          "dracula-01.json",
+          0,
+          7,
+          "Buda-Pesth",
+          "Hospital of St. Joseph & Ste. Mary"
+        ],
+        [
+          "dracula-01.json",
+          1,
+          8,
+          "Whitby",
+          "East Cliff Churchyard"
+        ],
+        [
+          "dracula-01.json",
+          1,
+          9,
+          "East Cliff Churchyard",
+          "Carfax (Purfleet)"
+        ],
+        [
+          "dracula-01.json",
+          2,
+          8,
+          "Whitby",
+          "Carfax (Purfleet)"
+        ],
+        [
+          "dracula-01.json",
+          3,
+          0,
+          "Exeter",
+          "Whitby"
+        ],
+        [
+          "dracula-01.json",
+          3,
+          1,
+          "Whitby",
+          "East Cliff Churchyard"
+        ],
+        [
+          "dracula-01.json",
+          3,
+          2,
+          "East Cliff Churchyard",
+          "Hull"
+        ],
+        [
+          "dracula-01.json",
+          3,
+          5,
+          "Buda-Pesth",
+          "Hospital of St. Joseph & Ste. Mary"
+        ],
+        [
+          "dracula-01.json",
+          4,
+          0,
+          "London",
+          "Whitby"
+        ],
+        [
+          "dracula-01.json",
+          4,
+          1,
+          "Whitby",
+          "East Cliff Churchyard"
+        ],
+        [
+          "dracula-01.json",
+          4,
+          2,
+          "East Cliff Churchyard",
+          "Hillingham"
+        ],
+        [
+          "dracula-01.json",
+          5,
+          0,
+          "Seward's Asylum",
+          "Carfax (Purfleet)"
+        ],
+        [
+          "dracula-01.json",
+          6,
+          0,
+          "London",
+          "Hillingham"
+        ],
+        [
+          "dracula-02.json",
+          0,
+          1,
+          "Exeter",
+          "London"
+        ],
+        [
+          "dracula-02.json",
+          0,
+          2,
+          "London",
+          "Piccadilly (347 Piccadilly)"
+        ],
+        [
+          "dracula-02.json",
+          0,
+          3,
+          "Piccadilly (347 Piccadilly)",
+          "Exeter"
+        ],
+        [
+          "dracula-02.json",
+          0,
+          4,
+          "Exeter",
+          "Seward's Asylum"
+        ],
+        [
+          "dracula-02.json",
+          0,
+          5,
+          "Seward's Asylum",
+          "Carfax (Purfleet)"
+        ],
+        [
+          "dracula-02.json",
+          0,
+          6,
+          "Carfax (Purfleet)",
+          "Mile End & Bermondsey"
+        ],
+        [
+          "dracula-02.json",
+          0,
+          7,
+          "Mile End & Bermondsey",
+          "Piccadilly (347 Piccadilly)"
+        ],
+        [
+          "dracula-02.json",
+          1,
+          1,
+          "Exeter",
+          "London"
+        ],
+        [
+          "dracula-02.json",
+          1,
+          2,
+          "London",
+          "Piccadilly (347 Piccadilly)"
+        ],
+        [
+          "dracula-02.json",
+          1,
+          3,
+          "Piccadilly (347 Piccadilly)",
+          "Exeter"
+        ],
+        [
+          "dracula-02.json",
+          1,
+          4,
+          "Exeter",
+          "Seward's Asylum"
+        ],
+        [
+          "dracula-02.json",
+          2,
+          3,
+          "Hillingham",
+          "Exeter"
+        ],
+        [
+          "dracula-02.json",
+          2,
+          4,
+          "Exeter",
+          "Hampstead"
+        ],
+        [
+          "dracula-02.json",
+          2,
+          5,
+          "Hampstead",
+          "Westenra Tomb"
+        ],
+        [
+          "dracula-02.json",
+          2,
+          6,
+          "Westenra Tomb",
+          "Seward's Asylum"
+        ],
+        [
+          "dracula-02.json",
+          2,
+          7,
+          "Seward's Asylum",
+          "Carfax (Purfleet)"
+        ],
+        [
+          "dracula-02.json",
+          2,
+          8,
+          "Carfax (Purfleet)",
+          "Piccadilly (347 Piccadilly)"
+        ],
+        [
+          "dracula-02.json",
+          3,
+          0,
+          "Seward's Asylum",
+          "Hillingham"
+        ],
+        [
+          "dracula-02.json",
+          3,
+          1,
+          "Hillingham",
+          "Hampstead"
+        ],
+        [
+          "dracula-02.json",
+          3,
+          2,
+          "Hampstead",
+          "Westenra Tomb"
+        ],
+        [
+          "dracula-02.json",
+          3,
+          3,
+          "Westenra Tomb",
+          "Seward's Asylum"
+        ],
+        [
+          "dracula-02.json",
+          3,
+          4,
+          "Seward's Asylum",
+          "Carfax (Purfleet)"
+        ],
+        [
+          "dracula-02.json",
+          3,
+          5,
+          "Carfax (Purfleet)",
+          "Piccadilly (347 Piccadilly)"
+        ],
+        [
+          "dracula-02.json",
+          4,
+          0,
+          "Hillingham",
+          "Westenra Tomb"
+        ],
+        [
+          "dracula-02.json",
+          4,
+          1,
+          "Westenra Tomb",
+          "Hampstead"
+        ],
+        [
+          "dracula-02.json",
+          4,
+          2,
+          "Hampstead",
+          "Westenra Tomb"
+        ],
+        [
+          "dracula-02.json",
+          5,
+          0,
+          "Hillingham",
+          "Westenra Tomb"
+        ],
+        [
+          "dracula-02.json",
+          5,
+          1,
+          "Westenra Tomb",
+          "Seward's Asylum"
+        ],
+        [
+          "dracula-02.json",
+          5,
+          2,
+          "Seward's Asylum",
+          "Carfax (Purfleet)"
+        ],
+        [
+          "dracula-02.json",
+          5,
+          3,
+          "Carfax (Purfleet)",
+          "Mile End & Bermondsey"
+        ],
+        [
+          "dracula-02.json",
+          5,
+          4,
+          "Mile End & Bermondsey",
+          "Piccadilly (347 Piccadilly)"
+        ],
+        [
+          "dracula-02.json",
+          6,
+          0,
+          "Carfax (Purfleet)",
+          "Hillingham"
+        ],
+        [
+          "dracula-02.json",
+          6,
+          1,
+          "Hillingham",
+          "Piccadilly (347 Piccadilly)"
+        ],
+        [
+          "dracula-02.json",
+          6,
+          2,
+          "Piccadilly (347 Piccadilly)",
+          "Mile End & Bermondsey"
+        ],
+        [
+          "dracula-02.json",
+          6,
+          3,
+          "Mile End & Bermondsey",
+          "Seward's Asylum"
+        ],
+        [
+          "dracula-02.json",
+          6,
+          4,
+          "Seward's Asylum",
+          "Piccadilly (347 Piccadilly)"
+        ],
+        [
+          "dracula-02.json",
+          7,
+          0,
+          "Carfax (Purfleet)",
+          "Mile End & Bermondsey"
+        ],
+        [
+          "dracula-02.json",
+          7,
+          1,
+          "Mile End & Bermondsey",
+          "Piccadilly (347 Piccadilly)"
+        ],
+        [
+          "dracula-03.json",
+          0,
+          0,
+          "Piccadilly (347 Piccadilly)",
+          "Doolittle's Wharf"
+        ],
+        [
+          "dracula-03.json",
+          1,
+          0,
+          "Piccadilly (347 Piccadilly)",
+          "Doolittle's Wharf"
+        ],
+        [
+          "dracula-03.json",
+          2,
+          2,
+          "Varna",
+          "Galatz"
+        ],
+        [
+          "dracula-03.json",
+          2,
+          5,
+          "Bistritza River",
+          "Wagon Approach below Castle Dracula"
+        ],
+        [
+          "dracula-03.json",
+          2,
+          6,
+          "Wagon Approach below Castle Dracula",
+          "Castle Dracula"
+        ],
+        [
+          "dracula-03.json",
+          3,
+          2,
+          "Varna",
+          "Galatz"
+        ],
+        [
+          "dracula-03.json",
+          3,
+          4,
+          "Veresti",
+          "Borgo Pass"
+        ],
+        [
+          "dracula-03.json",
+          3,
+          5,
+          "Borgo Pass",
+          "Wagon Approach below Castle Dracula"
+        ],
+        [
+          "dracula-03.json",
+          3,
+          6,
+          "Wagon Approach below Castle Dracula",
+          "Castle Dracula"
+        ],
+        [
+          "dracula-03.json",
+          4,
+          2,
+          "Varna",
+          "Galatz"
+        ],
+        [
+          "dracula-03.json",
+          4,
+          4,
+          "Veresti",
+          "Borgo Pass"
+        ],
+        [
+          "dracula-03.json",
+          4,
+          5,
+          "Borgo Pass",
+          "Castle Dracula"
+        ],
+        [
+          "dracula-03.json",
+          4,
+          6,
+          "Castle Dracula",
+          "Wagon Approach below Castle Dracula"
+        ],
+        [
+          "dracula-03.json",
+          5,
+          2,
+          "Varna",
+          "Galatz"
+        ],
+        [
+          "dracula-03.json",
+          5,
+          5,
+          "Bistritza River",
+          "Wagon Approach below Castle Dracula"
+        ],
+        [
+          "dracula-03.json",
+          6,
+          2,
+          "Varna",
+          "Galatz"
+        ],
+        [
+          "dracula-03.json",
+          6,
+          5,
+          "Bistritza River",
+          "Wagon Approach below Castle Dracula"
+        ]
+      ],
+      "refIndexes": 115,
+      "events": 0,
+      "nodes": 0,
+      "unions": 0,
+      "edges": 0,
+      "presets": []
+    },
+    {
+      "id": "dracula-timeline",
+      "path": "data/dracula-timeline/geography.json",
+      "chart": "timeline",
+      "form": "chronicle",
+      "points": {},
+      "estimates": [],
+      "routes": 8,
+      "adjacencies": 50,
+      "withoutExplicitPassage": [],
+      "refIndexes": 98,
+      "events": 33,
+      "nodes": 0,
+      "unions": 0,
+      "edges": 0,
+      "presets": [
+        "dr-epistolary-print-order",
+        "dr-receipt-dates",
+        "dr-london-collation",
+        "dr-cargo-shipping",
+        "dr-black-sea-pursuit"
+      ]
+    },
+    {
+      "id": "dracula-testimony",
+      "path": "data/dracula-testimony/geography.json",
+      "chart": "diagram",
+      "form": "testimony",
+      "points": {},
+      "estimates": [],
+      "routes": 0,
+      "adjacencies": 0,
+      "withoutExplicitPassage": [],
+      "refIndexes": 0,
+      "events": 0,
+      "nodes": 0,
+      "unions": 0,
+      "edges": 0,
+      "presets": [
+        "dr-attested-access",
+        "dr-gaps-and-coercion",
+        "dr-wax-to-typescript",
+        "dr-shorthand-provenance",
+        "dr-late-galatz-wire"
+      ]
+    },
+    {
+      "id": "name-of-the-rose",
+      "path": "data/name-of-the-rose/geography.json",
+      "chart": "elevation",
+      "form": null,
+      "points": {
+        "Lower Cliff & Valley Slope": [
+          164,
+          902
+        ],
+        "Main Gatehouse": [
+          227,
+          722
+        ],
+        "Pigsty & Slaughterhouse": [
+          304,
+          728
+        ],
+        "Balneary": [
+          389,
+          686
+        ],
+        "Severinus’s Infirmary": [
+          389,
+          574
+        ],
+        "Abbey Church & Portal": [
+          518,
+          646
+        ],
+        "Cloister & Chapter House": [
+          643,
+          694
+        ],
+        "Monks’ Dormitory": [
+          643,
+          584
+        ],
+        "Treasure Crypt": [
+          496,
+          808
+        ],
+        "Subterranean Ossuary": [
+          630,
+          808
+        ],
+        "Secret Ossuary Passage": [
+          748,
+          810
+        ],
+        "Aedificium Undercroft": [
+          824,
+          688
+        ],
+        "Great Kitchen": [
+          816,
+          536
+        ],
+        "Abbey Refectory": [
+          1064,
+          536
+        ],
+        "Octagonal Well": [
+          940,
+          466
+        ],
+        "The Scriptorium": [
+          816,
+          404
+        ],
+        "Venantius’s Desk": [
+          1064,
+          404
+        ],
+        "West Tower (HIBERNIA · ROMA)": [
+          766,
+          256
+        ],
+        "North Tower (ANGLIA · GERMANIA)": [
+          860,
+          198
+        ],
+        "East Tower (FONS ADAE · Entry)": [
+          1018,
+          286
+        ],
+        "South Tower (LEONES)": [
+          1114,
+          286
+        ],
+        "The Mirror Threshold": [
+          1106,
+          210
+        ],
+        "Finis Africae": [
+          1114,
+          168
+        ],
+        "Eastern Precipice": [
+          1254,
+          822
+        ],
+        "Berengar’s Cell": [
+          666,
+          594
+        ],
+        "Adelmo’s Fall Site": [
+          1232,
+          782
+        ]
+      },
+      "estimates": [
+        "Berengar’s Cell",
+        "Adelmo’s Fall Site"
+      ],
+      "routes": 16,
+      "adjacencies": 96,
+      "withoutExplicitPassage": [],
+      "refIndexes": 32,
+      "events": 0,
+      "nodes": 0,
+      "unions": 0,
+      "edges": 0,
+      "presets": []
+    },
+    {
+      "id": "name-of-the-rose-timeline",
+      "path": "data/name-of-the-rose-timeline/geography.json",
+      "chart": "timeline",
+      "form": "clock",
+      "points": {},
+      "estimates": [],
+      "routes": 9,
+      "adjacencies": 89,
+      "withoutExplicitPassage": [],
+      "refIndexes": 97,
+      "events": 40,
+      "nodes": 0,
+      "unions": 0,
+      "edges": 0,
+      "presets": [
+        "nr-days-1-3",
+        "nr-days-4-5",
+        "nr-climax-two-nights",
+        "nr-canonical-dial",
+        "nr-codex-vs-trumpets",
+        "nr-reading-order"
+      ]
+    },
+    {
+      "id": "name-of-the-rose-testimony",
+      "path": "data/name-of-the-rose-testimony/geography.json",
+      "chart": "diagram",
+      "form": "testimony",
+      "points": {},
+      "estimates": [],
+      "routes": 0,
+      "adjacencies": 0,
+      "withoutExplicitPassage": [],
+      "refIndexes": 0,
+      "events": 0,
+      "nodes": 0,
+      "unions": 0,
+      "edges": 0,
+      "presets": [
+        "suppress-coerced-testimony",
+        "false-patterns-and-coercion",
+        "trace-poisoned-codex",
+        "trace-cipher-and-manuscript",
+        "confrontation-finis-africae"
+      ]
+    }
+  ],
+  "patches": [
+    {
+      "path": "data/iliad/geography.json",
+      "pointer": "/scale",
+      "replace": {
+        "label": "EXPANDED TROAD · SCHEMATIC"
+      },
+      "notePatch": "Treat the Troad and offshore islands as a schematic. Tenedos is raised north of its relative geographic position for layout.",
+      "evidence": "inferred",
+      "basis": "One short pair with an island centroid cannot calibrate a locally expanded plain."
+    },
+    {
+      "path": "data/aeneid/geography.json",
+      "pointer": "/scale",
+      "replace": {
+        "label": "≈150 NMI · REGIONAL",
+        "width": 154.4,
+        "units": "nmi"
+      },
+      "notePatch": "Calibrate at 38.2° N (ep-15). Restrict comparison to long chords.",
+      "evidence": "inferred",
+      "basis": "Rome is a proxy for Pallanteum. Check projection metadata before recalibrating."
+    },
+    {
+      "path": "data/monte-cristo/geography.json",
+      "pointer": "/scale",
+      "replace": {
+        "label": "≈200 KM · 44.5° N",
+        "width": 97.1,
+        "units": "km"
+      },
+      "notePatch": "Replace Conformal Mediterranean and French survey with Equirectangular approximation, locally scaled at 44.5° N.",
+      "evidence": "inferred",
+      "basis": "54 units per degree of latitude gives about 97 units for 200 km. Longitude and latitude have fixed unequal coefficients."
+    },
+    {
+      "path": "data/dracula/geography.json",
+      "pointer": "/scale",
+      "replace": {
+        "label": "≈250 MI · REGIONAL",
+        "width": 156.5,
+        "units": "mi"
+      },
+      "notePatch": "Calibrate at 46° N (NV-34). Replace true coordinates claim with approximate regional positions and displaced urban clusters.",
+      "evidence": "inferred",
+      "basis": "Remove measurement inside the expanded London cluster. Retain all three explicit estimates."
+    }
+  ],
+  "selfCheck": "import json,itertools,math,statistics\nfrom pathlib import Path\ndef read(p):\n    return json.loads(Path(p).read_text())\ndef inventory():\n    rows=[]\n    for p in read('data/collection.json')['maps']:\n        if not p.startswith(('aeneid','iliad','dracula','monte-cristo','name-of-the-rose')):continue\n        n='data/'+p[:-8]\n        m=read(n+'map.json')\n        g=read(n+'geography.json')\n        places=read(n+'places.json') if isinstance(m.get('places'),str) else {}\n        coords={k:v['at'] for k,v in places.get('settlements',{}).items()}|places.get('estimates',{})\n        assert all(0<=x<=1400 and 0<=y<=960 for x,y in coords.values())\n        assert all(k in coords and v in coords and k!=v for k,v in places.get('within',{}).items())\n        seen=set(coords)|{e['name'] for k in ('events','nodes') for e in g.get(k,[])}\n        signs=read(n+'passages.json') if 'passages' in m else []\n        pairs={(r['from'],r['to']) for r in signs}\n        assert all(a in coords and b in coords for a,b in pairs)\n        books={b:read(n+b) for b in m.get('books',[])}\n        missing,legs,routes,refs=[],0,0,0\n        for b,book in books.items():\n            for i,r in enumerate(book['routes']):\n                routes+=1\n                assert all(s in seen for s in r['stops']), (p,i,set(r['stops'])-seen)\n                for j,(s,t) in enumerate(itertools.pairwise(r['stops'])):\n                    legs+=1\n                    if coords and (s,t) not in pairs and (t,s) not in pairs:\n                        missing.append([b,i,j,s,t])\n                for k in r.get('refs',[]):\n                    assert 0<=k<len(book['sources'])\n                    refs+=1\n        titles={b['title'] for b in books.values()}\n        for e in g.get('events',[])+g.get('nodes',[]):\n            assert set(e.get('books',[]))<=titles\n            for k in e.get('refs',[]):\n                assert 0<=k<len(g['sources'])\n                refs+=1\n        ids={v['id'] for v in g.get('nodes',[])}\n        assert all(e['from'] in ids and e['to'] in ids for e in g.get('edges',[]))\n        assert all(set(u['partners']+u.get('children',[]))<=ids for u in g.get('unions',[]))\n        rows.append(dict(id=m['id'],path=n+'geography.json',chart=g['chart'],form=g.get('archetype'),points=coords,estimates=list(places.get('estimates',{})),routes=routes,adjacencies=legs,withoutExplicitPassage=missing,refIndexes=refs,events=len(g.get('events',[])),nodes=len(ids),unions=len(g.get('unions',[])),edges=len(g.get('edges',[])),presets=[r['id'] for r in g.get('dynamic',{}).get('presets',[])]))\n    return rows\ndef chord(a,b):\n    x,y=map(math.radians,a)\n    u,v=map(math.radians,b)\n    return 12742.0176*math.asin(math.sqrt(math.sin((y-v)/2)**2+math.cos(y)*math.cos(v)*math.sin((x-u)/2)**2))\ndef distances(rows,anchors):\n    results={}\n    for row in rows:\n        if row['chart']!='land': continue\n        scale=read(row['path'])['scale']\n        km=int(scale['label'].split()[0])*{'mi':1.609344,'km':1,'nmi':1.852}[scale['units']]\n        measures=[]\n        for a,b in itertools.combinations(sorted(row['points'].keys()&anchors.keys()),2):\n            real=chord(anchors[a]['lonLat'],anchors[b]['lonLat'])\n            drawn=math.dist(row['points'][a],row['points'][b])*km/scale['width']\n            measures.append([a,b,round(real,2),round(drawn,2),round(100*(drawn/real-1),2)])\n        median=statistics.median(m[-1] for m in measures)\n        results[row['id']]=dict(bar=scale,medianPercent=round(median,2),reviewWidth=round(scale['width']*(1+median/100)),pairs=measures)\n    return results\n\naudit=read('research/audit-v2/new-collections-audit.json')\nrows=inventory()\nassert rows==audit['sheets'] and len(rows)==18\nassert distances(rows,audit['anchors'])==audit['controls']\nassert sum(len(r['pairs']) for r in audit['controls'].values())==151\nbad=dict(audit['anchors'])\nbad['Paris']=bad['Galatz'] | {'lonLat':[0.0,50.0]}\nassert distances(rows,bad)!=audit['controls']\nassert 'width' not in audit['patches'][0]['replace']\nprint('18 inventories and 151 distance controls replayed')\n",
+  "baseline": "24e3dd9c56429f42f675ae4d0523153d3b307c4e"
+}

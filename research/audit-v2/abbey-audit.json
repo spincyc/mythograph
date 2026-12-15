@@ -1,0 +1,615 @@
+{
+  "title": "The abbey | Doors, disclosures and the wrong hour for the vat",
+  "summary": "The inset has the expected polygon counts. A blocked north approach, a missing custodian and the gap between a rubric and a discovery change all three live sheets.",
+  "confidence": "High for rubric order, room arithmetic, dialogue attribution and file observations. Causes, time estimates, passage routing and the manuscript frame require attribution.",
+  "targets": [
+    "name-of-the-rose",
+    "name-of-the-rose-timeline",
+    "name-of-the-rose-testimony"
+  ],
+  "baseline": "24e3dd9c56429f42f675ae4d0523153d3b307c4e",
+  "citations": [
+    {
+      "type": "primary",
+      "label": "Umberto Eco, The Name of the Rose, English transcription in the Weaver tradition. PDF pages counted from Contents = 1. Page numbers below refer only to this file.",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf"
+    },
+    {
+      "type": "primary",
+      "label": "Perlego English edition listing, ISBN 9780547575148. Contents and credits only.",
+      "url": "https://www.perlego.com/book/3185823/the-name-of-the-rose-pdf"
+    }
+  ],
+  "access": "Consulted the searchable English PDF throughout the selected scenes. No Italian or critical collation, publisher page equivalence, verification of diagrams in print or authenticated manuscript. The Perlego listing does not independently verify the passages. No secondary reconstruction supplies primary evidence.",
+  "policy": "Observation locators refer to citation 0. The primary class attests narration, including reports as reports. Inferred marks proposed reconstructions. Disputed preserves incompatible claims. All patches are inferred editorial instructions against the baseline, with zero-based JSON pointers. Name changes require exact stop and endpoint propagation as below.",
+  "geometry": {
+    "type": "primary",
+    "locator": "I Prime p9, I Toward Nones pp36–37, I After Nones p37, II Terce p66, III Nones pp111–113, IV After Compline pp163–168, VI After Compline pp238–240",
+    "towers": 4,
+    "outerFacesEach": 5,
+    "straightSides": 4,
+    "outerWindowsEachStraight": 2,
+    "innerSides": 8,
+    "innerWindowsEach": 2,
+    "blindSquares": 8,
+    "heptagonalCenters": 4,
+    "rooms": 56,
+    "scriptoriumWindows": 40,
+    "meaning": "Three stories enclose a well. Four corner towers have seven sides and present five each. The library count is a deduction. The south center counts once. Its adjoining mirror room is blind and non-heptagonal. The forty windows belong to another floor.",
+    "observedInset": {
+      "73": 8,
+      "74": 7,
+      "75": 7,
+      "76": 7,
+      "77": 7,
+      "78": 8
+    },
+    "coordinateSystem": "Existing [x,y] drawing units, y down. No authentic latitude, longitude, height, scale or deduced room centroids.",
+    "anchors": {
+      "Lower Cliff & Valley Slope": [
+        164,
+        902
+      ],
+      "Main Gatehouse": [
+        227,
+        722
+      ],
+      "Pigsty & Slaughterhouse": [
+        304,
+        728
+      ],
+      "Balneary": [
+        389,
+        686
+      ],
+      "Severinus’s Infirmary": [
+        389,
+        574
+      ],
+      "Abbey Church & Portal": [
+        518,
+        646
+      ],
+      "Cloister & Chapter House": [
+        643,
+        694
+      ],
+      "Monks’ Dormitory": [
+        643,
+        584
+      ],
+      "Treasure Crypt": [
+        496,
+        808
+      ],
+      "Subterranean Ossuary": [
+        630,
+        808
+      ],
+      "Secret Ossuary Passage": [
+        748,
+        810
+      ],
+      "Aedificium Undercroft": [
+        824,
+        688
+      ],
+      "Great Kitchen": [
+        816,
+        536
+      ],
+      "Abbey Refectory": [
+        1064,
+        536
+      ],
+      "Octagonal Well": [
+        940,
+        466
+      ],
+      "The Scriptorium": [
+        816,
+        404
+      ],
+      "Venantius’s Desk": [
+        1064,
+        404
+      ],
+      "West Tower (HIBERNIA · ROMA)": [
+        766,
+        256
+      ],
+      "North Tower (ANGLIA · GERMANIA)": [
+        860,
+        198
+      ],
+      "East Tower (FONS ADAE · Entry)": [
+        1018,
+        286
+      ],
+      "South Tower (LEONES)": [
+        1114,
+        286
+      ],
+      "The Mirror Threshold": [
+        1106,
+        210
+      ],
+      "Finis Africae": [
+        1114,
+        168
+      ],
+      "Eastern Precipice": [
+        1254,
+        822
+      ]
+    }
+  },
+  "clock": {
+    "type": "primary",
+    "locator": "Note pp4–5 and contents p1",
+    "officeMinutes": {
+      "Matins": [
+        150,
+        180
+      ],
+      "Lauds": [
+        300,
+        360
+      ],
+      "Prime": 450,
+      "Terce": 540,
+      "Sext": 720,
+      "Nones": [
+        840,
+        900
+      ],
+      "Vespers": 990,
+      "Compline": 1080
+    },
+    "scope": "Editorial estimates, singletons approximate. Inter-office sections and Night have no dedicated Note value.",
+    "sectionsPerDay": [
+      7,
+      8,
+      6,
+      9,
+      6,
+      9,
+      2
+    ],
+    "readingOrder": "Use the original event ID for links. For section navigation key by day and one-based ordinal within day. Put the frame, Prologue and Last Page outside this sum. Keep combined III Lauds–Prime, doubtful VI Lauds, and VII.1 before VII.2."
+  },
+  "findings": [
+    {
+      "id": "abbey-levels",
+      "type": "inferred",
+      "locator": "I Prime and III Nones pp9,112",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=9",
+      "observation": "The eight selectable bands are drawing windows. The north anchor [860,198] misses the library vertically and the Finis crop horizontally. The precipice [1254,822] misses both lower crops.",
+      "patch": "Name bands as schematic views. Extend level 6 yTop to 138, make 7 an overlapping detail of 6 and level 1 yTop 750. Explicitly include Adelmo’s fall site [1232,782]. Scope the inset as tower outlines, without room boundaries. Keep the 40-window caption despite only eight representative apertures.",
+      "reject": "Eight physical floors, 57 rooms, or counting glass icons as windows.",
+      "targets": {
+        "data/name-of-the-rose/levels.json": [
+          "/description",
+          "/levels/0",
+          "/levels/5",
+          "/levels/6"
+        ],
+        "data/name-of-the-rose/places.json": [
+          "/settlements",
+          "/estimates",
+          "/regions"
+        ],
+        "data/name-of-the-rose/geography.json": [
+          "/structures/73",
+          "/structures/78"
+        ]
+      }
+    },
+    {
+      "id": "abbey-route",
+      "type": "primary",
+      "locator": "IV After Compline pp163–168",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=163",
+      "observation": "GERMANI concludes the route to ANGLIA. HIBERNIA identifies the west tower. ROMA lies toward the south wall. ACAIA is blocked from the east approach.",
+      "patch": "Rename North Tower (ANGLIA · GERMANI) and West Tower (HIBERNIA). Mark /31 and /53 as compressed travel only, never direct doors. Expand FONS → AEGYPTUS → YSPANIA → GALLIA → GERMANI → ANGLIA for route validation. Day II explorers lose their location. Remove precise north and west assignments there or mark conjectural.",
+      "reject": "An east-to-north shortcut or one room per unique letter.",
+      "targets": {
+        "data/name-of-the-rose/places.json": [
+          "/settlements"
+        ],
+        "data/name-of-the-rose/passages.json": [
+          "/31",
+          "/32",
+          "/34",
+          "/49",
+          "/51",
+          "/53"
+        ],
+        "data/name-of-the-rose/rose-01.json": [
+          "/routes/0",
+          "/routes/1"
+        ],
+        "data/name-of-the-rose/rose-02.json": [
+          "/routes/0"
+        ]
+      }
+    },
+    {
+      "id": "abbey-entry",
+      "type": "primary",
+      "locator": "II After Vespers through Night, VI After Compline and VII Night 1 pp82–88,238–240",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=82",
+      "observation": "The skull control belongs at the chapel altar. The ossuary route surfaces behind the kitchen fireplace. The east stair reaches the library. Jorge describes a separate concealed ascent from the end of the ossuary passage.",
+      "patch": "Relabel Skull-Eye Lever as a chapel detail and re-anchor within the church on review. Rename East Altar Stair to East Library Stair. Treat /52 and /70 as composites via kitchen and scriptorium. Split out a reported stair from Secret Ossuary Passage to Finis Africae, blocked at both ends for the abbot. Remove unsupported exclusive access claims and label Malachi and Jorge routes as reconstructed.",
+      "reject": "A working bypass through /45 or /61, treating the routes as a complete navigable graph, or placing the skull trigger inside the ossuary.",
+      "targets": {
+        "data/name-of-the-rose/places.json": [
+          "/details/Skull-Eye Lever",
+          "/details/East Altar Stair"
+        ],
+        "data/name-of-the-rose/levels.json": [
+          "/levels/1",
+          "/levels/4"
+        ],
+        "data/name-of-the-rose/passages.json": [
+          "/13",
+          "/21",
+          "/22",
+          "/36",
+          "/45",
+          "/52",
+          "/61",
+          "/70"
+        ],
+        "data/name-of-the-rose/rose-01.json": [
+          "/routes/2",
+          "/routes/4"
+        ],
+        "data/name-of-the-rose/rose-03.json": [
+          "/routes/2"
+        ]
+      }
+    },
+    {
+      "id": "abbey-survey",
+      "type": "primary",
+      "locator": "III Nones, IV After Compline and VI After Compline pp111–113,162–168,238–240",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=111",
+      "observation": "A floating needle is considered and set aside. The survey records walls, openings and initials. The earlier mirror sighting is distinct from identifying its role and working the mechanism.",
+      "patch": "Remove compass-and-string from survey text. Keep the threshold closed for the investigators through IV. Correct primus to primum in William’s route. Use the first and seventh letters q and r at the end of VI to enable passage /36 for them.",
+      "reject": "Inferring open edges from the room count, or locking out Jorge until the investigators arrive.",
+      "targets": {
+        "data/name-of-the-rose/rose-02.json": [
+          "/routes/0/note"
+        ],
+        "data/name-of-the-rose/rose-03.json": [
+          "/routes/0/note"
+        ],
+        "data/name-of-the-rose-timeline/geography.json": [
+          "/events/23",
+          "/events/36"
+        ],
+        "data/name-of-the-rose/levels.json": [
+          "/levels/6/summary"
+        ]
+      }
+    },
+    {
+      "id": "abbey-fall",
+      "type": "primary",
+      "locator": "I Terce and Vespers pp15,48",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=15",
+      "observation": "The abbot describes an event several days earlier. William proposes a parapet, rocks, straw and subsequent slide to the east tower.",
+      "patch": "Replace Eve of Day I with Before Day I, several days earlier. Keep Eastern Precipice as discovery vicinity. Label the exact fall point and transport by slide as William’s reconstruction. Limit the abbot’s prohibition to visitors and unauthorized readers.",
+      "reject": "Equating the body location with a jump from the library or dating the fall one night before arrival.",
+      "targets": {
+        "data/name-of-the-rose-timeline/geography.json": [
+          "/events/3",
+          "/events/5",
+          "/events/9",
+          "/links/0"
+        ],
+        "data/name-of-the-rose/places.json": [
+          "/estimates/Adelmo’s Fall Site"
+        ],
+        "data/name-of-the-rose/levels.json": [
+          "/levels/0"
+        ]
+      }
+    },
+    {
+      "id": "abbey-vat",
+      "type": "primary",
+      "locator": "II Matins and Compline, IV Lauds and VII Night 1 pp52–54,83,135–137,243",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=52",
+      "observation": "The Matins chapter continues into Lauds before the alarm. Severinus recalls dark fingertips on Venantius. The tongue observation is made on Berengar. William places Venantius’s death in the kitchen and attributes removal to Berengar.",
+      "patch": "Retain II Matins as rubric. Set the discovery display to Lauds, approximate band 300–360 local minutes. For a required drawing key use 1770 and clockValue 330 as an inferred midpoint. Update sp-2 if keyed to discovery. Change level 3 and witness captions to discoveries. Record kitchen death only as reconstructed. Change III Night 22:00 to before Matins as the bath search follows a one-hour-to-Matins cue on p133.",
+      "reject": "Death in the vat, a directly observed black tongue for Venantius, or an exact moment from an office heading.",
+      "targets": {
+        "data/name-of-the-rose-timeline/geography.json": [
+          "/events/11",
+          "/events/19",
+          "/events/20",
+          "/spans/1",
+          "/links/4"
+        ],
+        "data/name-of-the-rose/levels.json": [
+          "/levels/2/summary"
+        ],
+        "data/name-of-the-rose-testimony/geography.json": [
+          "/spec/witnesses/5",
+          "/spec/witnesses/6"
+        ]
+      }
+    },
+    {
+      "id": "abbey-cipher",
+      "type": "primary",
+      "locator": "II Compline, III Nones, IV Prime and Terce pp84–86,108,143,148",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=84",
+      "observation": "The book is missing before the intruder takes the lenses. William keeps the sheet. Adso copies heated signs. Lemon is one of two ink hypotheses. The Latin result appears in III Nones. IV Terce supplies the separate Greek translation.",
+      "patch": "Keep nr-d2-compline but label it Sheet saved, lenses lost. Add nr-d3-cipher before nr-d3-nones in III Nones for the Latin solution. Retain nr-d4-terce as Greek notes translated. Split links/2 at the new event and source links/5 from it. Preserve the presence of age on p108 and its omission in the p148 reprise. Replace act-6 by the III solution and a separate IV translation. Give cipher its own proposition and remove derivedFrom codex and act-3.output. Model Adso’s tablet as a copy of the signs only.",
+      "reject": "Deriving the access code from the volume, presenting lemon as certain or dating the Latin solution by the new lenses.",
+      "targets": {
+        "data/name-of-the-rose-timeline/geography.json": [
+          "/events/14",
+          "/events/17",
+          "/events/21",
+          "/links/2",
+          "/links/5"
+        ],
+        "data/name-of-the-rose/rose-02.json": [
+          "/routes/0/note"
+        ],
+        "data/name-of-the-rose-testimony/geography.json": [
+          "/stops/1",
+          "/spec/carriers/1",
+          "/spec/actions/2",
+          "/spec/actions/5",
+          "/spec/witnesses/5",
+          "/dynamic/presets/3"
+        ],
+        "data/name-of-the-rose-timeline/vol-02-days-4-5-cipher-disputation-and-inquisition.json": [
+          "/routes/1/note"
+        ]
+      }
+    },
+    {
+      "id": "abbey-capture",
+      "type": "disputed",
+      "locator": "IV Night, V Compline and VI After Terce pp171,212–213,227",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=171",
+      "observation": "A cock appears black in darkness. The inquiry turns an appearance into an accusation. Adso misses the prisoners’ departure. William forecasts different outcomes.",
+      "patch": "Distinguish Gui’s color claim from the narrator’s lighting caveat. Index Salvatore and the unnamed woman separately in nr-d4-night. Present the departure route as reported and the respective destinations as predictions. Correct Bertrand du Poggetto to Bertrand del Poggetto per IV Nones p157.",
+      "reject": "One witnessed escort of all three to an identical trial in Avignon.",
+      "targets": {
+        "data/name-of-the-rose-timeline/geography.json": [
+          "/events/22",
+          "/events/24",
+          "/dynamic/actors"
+        ],
+        "data/name-of-the-rose/rose-03.json": [
+          "/routes/4"
+        ]
+      }
+    },
+    {
+      "id": "abbey-benno",
+      "type": "primary",
+      "locator": "V Terce, Sext, Vespers, VI Sext and VII Night 1 pp181–182,188–190,206,230,241–243",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=181",
+      "observation": "Severinus reports only “a strange book”. The investigators dismiss the Arabic opening. Benno reports hiding the book and handing it to Malachi after being made assistant. The single binding contains Arabic, Syriac, Latin and Greek texts.",
+      "patch": "Remove the language identification and noon deadline at V Terce. Introduce benno, w-benno and nr-d5-vespers. Add act-benno-carry and act-benno-handoff with Benno as reporting witness. Split act-8 into inferred strike and later reported receipt via Benno. Retain act-7 as custody with reading unknown. Add William’s gloved read and Adso’s hearing in VII.1. Set act-1 to act, not compose. Attribute acts 3,5,10 as reconstructed readings with VII.1 locators.",
+      "reject": "Malachi carrying the book straight from the crime scene, Jorge as author, equating contact with reading, or denying an unobserved reading.",
+      "targets": {
+        "data/name-of-the-rose/rose-02.json": [
+          "/routes/2",
+          "/routes/5"
+        ],
+        "data/name-of-the-rose-timeline/geography.json": [
+          "/events/26",
+          "/events/27",
+          "/spans/1",
+          "/links/6"
+        ],
+        "data/name-of-the-rose-testimony/geography.json": [
+          "/stops/6",
+          "/spec/carriers/0",
+          "/spec/actions",
+          "/spec/attributions/2",
+          "/spec/witnesses/1",
+          "/dynamic/presets/2"
+        ]
+      }
+    },
+    {
+      "id": "abbey-trial",
+      "type": "disputed",
+      "locator": "IV Prime and V Nones pp143,195–196,199–204",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=143",
+      "observation": "IV Prime hints at a debt. The explicit deposit is reported at trial. Alleged murders and former allegiance are distinct matters.",
+      "patch": "Locate act-2 at V Nones as a report of earlier entrustment. Preserve letters as evidence of affiliation. Split off a trial-record carrier and give act-9 kind report, disputed evidence, explicit transmission direct and an attributed oral admission under threat. Keep attr-coerced on that record. Do not assert a signature or forged letters.",
+      "reject": "Allowing a spoken admission under pressure to authenticate a murder, or converting all disputed testimony to forgery.",
+      "targets": {
+        "data/name-of-the-rose-testimony/geography.json": [
+          "/spec/actions/1",
+          "/spec/actions/8",
+          "/spec/attributions/1",
+          "/spec/carriers/3",
+          "/spec/propositions/2"
+        ],
+        "data/name-of-the-rose-timeline/geography.json": [
+          "/events/28"
+        ]
+      }
+    },
+    {
+      "id": "abbey-trumpets",
+      "type": "disputed",
+      "locator": "I Compline p49, II After Vespers, VI Matins and VII Night 1 pp83,215,243–244",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=83",
+      "observation": "William retracts his pattern. Jorge says its circulation prompted his warning to Malachi. The pattern can affect conduct while failing to explain the deaths.",
+      "patch": "Change Centenarian to Nearly a century old on nr-d2-vespers. Create oral carrier alinardo-warning for seven-trumpets. Move act-4 and attr-trumpets there, mark as a reported hypothesis. Separate catalogue from room inscriptions and the spoken report. Give act-11 to William for the retraction and add Jorge’s reply as act-jorge-warning. Replace Jorge-as-refuter throughout.",
+      "reject": "Attributing the hypothesis to the catalogue, or inferring that rejection erases its consequences.",
+      "targets": {
+        "data/name-of-the-rose-timeline/geography.json": [
+          "/events/37",
+          "/spans/2",
+          "/links/1",
+          "/events/13"
+        ],
+        "data/name-of-the-rose-testimony/geography.json": [
+          "/spec/propositions/1",
+          "/spec/carriers/2",
+          "/spec/actions/3",
+          "/spec/actions/10",
+          "/spec/attributions/0",
+          "/spec/witnesses/0",
+          "/stops/5",
+          "/dynamic/presets/4"
+        ]
+      }
+    },
+    {
+      "id": "abbey-fire",
+      "type": "disputed",
+      "locator": "VII Night 1 and Night 2 pp240,249–253",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=240",
+      "observation": "Jorge pronounces the abbot dead. Adso later allows that he may still be dying. Jorge eats leaves, escapes the chamber, then throws the lamp in Y of YSPANIA.",
+      "patch": "Keep the trapped abbot’s exact endpoint unresolved. Add Y of YSPANIA as ignition site between mirror and eastward escape, without assigning an unsupported coordinate. Stop Jorge’s reconstructed route at Y. Retain the escaping pair’s separate route. Replace shattering and intentional arson claims with lamp displacement, spilled oil and fire. Keep consumption under Night 2. Distinguish the lamp spill from Jorge deliberately throwing the volume into the fire, followed by William pushing him (p252).",
+      "reject": "A precisely timed sixth death, ignition inside Finis or Jorge escaping to the east stair.",
+      "targets": {
+        "data/name-of-the-rose-timeline/geography.json": [
+          "/events/37",
+          "/events/38",
+          "/links/9"
+        ],
+        "data/name-of-the-rose/rose-03.json": [
+          "/routes/0",
+          "/routes/1",
+          "/routes/2"
+        ],
+        "data/name-of-the-rose-testimony/geography.json": [
+          "/dynamic/presets/4",
+          "/spec/actions/10"
+        ],
+        "data/name-of-the-rose-timeline/vol-03-days-6-7-malachi-finis-africae-and-fire.json": [
+          "/routes/2/note"
+        ]
+      }
+    },
+    {
+      "id": "abbey-frame",
+      "type": "primary",
+      "locator": "Naturally, a Manuscript, Prologue and Last Page pp2–5,257–259",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=2",
+      "observation": "Vallet is part of an explicitly unstable transmission history. Adso gathers fragments decades later (p259). A catalogue transcription is never established.",
+      "patch": "Keep the frame’s doubts. Remove memoir.derivedFrom and act-12.output. Recast act-12 as Adso alone composing memoir, separate from the VI solution. Drop the invented joint authorship. Keep the broad decades interval without a calendar year. Give memoir, catalogue and cipher independent content keys, propositions and labels.",
+      "reject": "A physical copy path from catalogue to memoir or William sharing authorship.",
+      "targets": {
+        "data/name-of-the-rose-testimony/geography.json": [
+          "/spec/actions/11",
+          "/spec/carriers/4",
+          "/spec/witnesses/4",
+          "/stops/4",
+          "/stops/7",
+          "/dynamic/presets/3"
+        ],
+        "data/name-of-the-rose-timeline/geography.json": [
+          "/events/0",
+          "/events/39",
+          "/spans/4"
+        ]
+      }
+    },
+    {
+      "id": "abbey-time",
+      "type": "inferred",
+      "locator": "Contents, Note, VI Lauds, VI After Compline and Last Page pp1–5,216,240,257–259",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=1",
+      "observation": "Forty selected events include four prefatory or recalled events and one epilogue. The last two Nights have local drawing values 160 and 520. Entry occurs about two hours after VI Compline. The Last Page value 9820 lies inside Day VII. The aftermath span occupies only 680 minutes.",
+      "patch": "Give the Nights ordinal labels only. Project epilogue and sp-5 into a detached afterword with an explicit break. Suppress metric distances and dial positions for the three, preserving reading mode. Label the presets as selections. Align t and clockValue for I Terce, Vespers and Compline at 540, 990 and 1080 or isolate collision offsets in layout. Keep doubt on VI Lauds. Label all supplied intermediate times as layout estimates, including V Terce and VI Prime, Terce and Sext.",
+      "reject": "Calling 08:40 a witnessed night reading, three days a 680-minute duration or forty events forty-seven headings.",
+      "targets": {
+        "data/name-of-the-rose-timeline/geography.json": [
+          "/events/5",
+          "/events/9",
+          "/events/10",
+          "/events/31",
+          "/events/37",
+          "/events/38",
+          "/events/39",
+          "/spans/4",
+          "/dynamic/presets/2",
+          "/dynamic/presets/5"
+        ]
+      }
+    },
+    {
+      "id": "abbey-steps",
+      "type": "inferred",
+      "locator": "II After Vespers to VII Night 2 pp83–251",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=83",
+      "observation": "Disclosure starts with a VII.1 admission. A carrier focus cannot recover Benno. The suppression preset dims non-firsthand edges and leaves the stored graph intact. The carry action fails the firsthand predicate.",
+      "patch": "Order by when evidence becomes available, with VII reconstructions held until the confrontation. Give each action its own scrubber stop, rebuild zero-based values and max, rebind the confrontation step by stable ID and scope it to VII.1. Replace claims of removal with emphasis. Keep a separate victim register for comparisons. Add witness lenses for Benno, Venantius, Berengar and Malachi. Retarget trace-cipher-and-manuscript to the attested tablet copy.",
+      "reject": "Assuming a fade deletes a node, or treating an origin, inference and discovery as simultaneous.",
+      "targets": {
+        "data/name-of-the-rose-testimony/geography.json": [
+          "/note",
+          "/dynamic/scrubber",
+          "/dynamic/lenses",
+          "/dynamic/presets"
+        ]
+      }
+    }
+  ],
+  "implementation": {
+    "type": "inferred",
+    "reader": "atlas/render/diagram-11-testimony.js, classifyTransmission, isFirsthandAttested, build graph around lines 646–668, opacity lines 784–786",
+    "renames": "For any changed event name, replace exact matching route stops in timeline files. For a changed settlement key, cascade to passages.from, passages.to, places.within and all three rose route stop lists. Preserve stored event IDs and rebuild search and thumbnails.",
+    "bookFiles": [
+      "data/name-of-the-rose/rose-01.json",
+      "data/name-of-the-rose/rose-02.json",
+      "data/name-of-the-rose/rose-03.json",
+      "data/name-of-the-rose-timeline/vol-01-days-1-3-arrival-and-first-deaths.json",
+      "data/name-of-the-rose-timeline/vol-02-days-4-5-cipher-disputation-and-inquisition.json",
+      "data/name-of-the-rose-timeline/vol-03-days-6-7-malachi-finis-africae-and-fire.json"
+    ],
+    "bounds": "The proposed afterword projection, gated reachability and independent victim register are engineering requirements. Do not inject unknown keys into live files."
+  },
+  "checksExpected": {
+    "type": "inferred",
+    "reportedCustody": [
+      "venantius",
+      "berengar",
+      "severinus",
+      "benno",
+      "malachi"
+    ],
+    "witnessedGreekRead": "william",
+    "sectionOrder": [
+      "nr-d2-compline",
+      "nr-d3-cipher",
+      "nr-d3-nones",
+      "nr-d4-terce",
+      "nr-d4-compline",
+      "nr-d5-terce",
+      "nr-d5-sext",
+      "nr-d5-vespers",
+      "nr-d6-compline",
+      "nr-d7-night1",
+      "nr-d7-night2",
+      "nr-last-page"
+    ],
+    "discoveryLocalBand": [
+      300,
+      360
+    ],
+    "fireRoom": "Y of YSPANIA",
+    "mirrorLetters": [
+      "q",
+      "r"
+    ]
+  },
+  "selfCheck": "from pathlib import Path\nimport json\ndef load(path):\n    return json.loads(Path(path).read_text())\nd=load(\"research/audit-v2/abbey-audit.json\")\nfor item in d[\"findings\"]:\n    assert item[\"type\"] in (\"primary\",\"secondary\",\"inferred\",\"disputed\")\n    for path,refs in item[\"targets\"].items():\n        for ptr in refs:\n            v=load(path)\n            for token in ptr[1:].split(\"/\"):\n                v=v[int(token)] if isinstance(v,list) else v[token]\n            assert v is not None,ptr\nbase=\"data/name-of-the-rose\"\nsec,clock,graph=[load(\"data/\"+k+\"/geography.json\") for k in d[\"targets\"]]\ng=d[\"geometry\"]\nassert {k:v[\"at\"] for k,v in load(base+\"/places.json\")[\"settlements\"].items()}==g[\"anchors\"]\nassert [len(x[\"points\"]) for x in sec[\"structures\"][73:79]]==[8,7,7,7,7,8]\nassert g[\"towers\"]*g[\"outerFacesEach\"]+g[\"straightSides\"]*g[\"outerWindowsEachStraight\"]==28\nassert 28+g[\"innerSides\"]*g[\"innerWindowsEach\"]+g[\"blindSquares\"]+g[\"heptagonalCenters\"]==g[\"rooms\"]==56\nassert sum(d[\"clock\"][\"sectionsPerDay\"])==47\ne=clock[\"events\"]\nassert len(e)==40 and [r[\"id\"] for r in e[37:]]==[\"nr-d7-night1\",\"nr-d7-night2\",\"nr-last-page\"]\nassert [i for i,v in enumerate(e) if v[\"t\"]>0 and v[\"t\"]%1440!=v[\"clockValue\"]]==[5,9,10]\nassert e[39][\"t\"]<clock[\"clock\"][\"t1\"] and e[31][\"certainty\"]==\"disputed\"\nassert [s[\"id\"] for s in graph[\"dynamic\"][\"scrubber\"][\"stops\"]]==[a[\"id\"] for a in graph[\"spec\"][\"actions\"]]\nassert graph[\"spec\"][\"actions\"][6][\"kind\"]==\"carry\"\nassert not any(x[\"id\"]==\"w-benno\" for x in graph[\"spec\"][\"witnesses\"])\nfor path in d[\"implementation\"][\"bookFiles\"]:\n    names={x[\"name\"] for x in e} if \"-timeline/\" in path else set(g[\"anchors\"])|set(load(base+\"/places.json\")[\"estimates\"])\n    assert all(y in names for r in load(path)[\"routes\"] for y in r[\"stops\"])\ndef accepts(x):\n    o=x[\"sectionOrder\"]\n    return (x[\"reportedCustody\"][2:5]==[\"severinus\",\"benno\",\"malachi\"]\n        and x[\"mirrorLetters\"]==[\"quatuor\"[i] for i in (0,6)]\n        and x[\"fireRoom\"]==\"Y of YSPANIA\" and x[\"discoveryLocalBand\"]==d[\"clock\"][\"officeMinutes\"][\"Lauds\"]\n        and x[\"witnessedGreekRead\"]==\"william\" and o.index(\"nr-d3-cipher\")<o.index(\"nr-d4-terce\")\n        and o[-3:]==[\"nr-d7-night1\",\"nr-d7-night2\",\"nr-last-page\"])\nx=d[\"checksExpected\"]\nassert accepts(x)\nfor k,v in dict(reportedCustody=[a for a in x[\"reportedCustody\"] if a!=\"benno\"],mirrorLetters=[\"q\",\"u\"],fireRoom=\"Finis Africae\",discoveryLocalBand=[150,180],witnessedGreekRead=\"severinus\",sectionOrder=x[\"sectionOrder\"][:-2]+[\"nr-last-page\"]).items():\n    assert not accepts({**x,k:v}),k\nprint(\"Abbey findings resolved, baseline observations reproduced, six mutations rejected\")\n"
+}
