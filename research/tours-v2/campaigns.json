@@ -1,0 +1,215 @@
+{
+  "id": "campaigns",
+  "title": "Campaigns, Sieges & Attrition",
+  "summary": "Count those who leave camp, those mourned at Troy and those who sail away. Switch from people to ships and then to time as the survivors reach Circe’s island. End inside Jerusalem, where the narrator counts days and bread runs out.",
+  "confidence": "Checked the bundled Douay-Rheims and Samuel Butler’s complete Gutenberg plain texts, Iliad 2199 (16 August 2022) and Odyssey 1727 (2 November 2026). Lines count from the file header. The selected passages give no common denominator for a casualty rate. The day positions on the Homeric timelines are editorial.",
+  "conclusion": "Draw separate columns for withdrawals, deaths, hulls, elapsed time and provisions. Place the child in Andromache’s lament beside them. His future matters to the city even though no numerical register can yet record its outcome.",
+  "steps": [
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "1MA 9:5",
+      "prompt": "Before anything changes at Laisa, give the three thousand men a column heading. Whose camp does the narrator count?",
+      "camera": "Begin at the tents of Judas in 1 Machabees. Hold the initial count.",
+      "locator": "Douay-Rheims 1899, 1MA 9:5",
+      "url": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L26849",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.1MA": 9
+      },
+      "id": "campaigns-01",
+      "route": "bible.html#1MA/9:5",
+      "display": "1 Machabees 9:5",
+      "line": 26849,
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L26849"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "1MA 9:6",
+      "prompt": "No more than eight hundred remain. Which verb explains the change, and why would a death toll of 2,200 misrepresent it?",
+      "camera": "Keep the upper bound visible alongside the description of withdrawal.",
+      "locator": "Douay-Rheims 1899, 1MA 9:6",
+      "url": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L26850",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.1MA": 9
+      },
+      "id": "campaigns-02",
+      "route": "bible.html#1MA/9:6",
+      "display": "1 Machabees 9:6",
+      "line": 26850,
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L26850"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "iliad-timeline",
+      "target": "il-wall-built",
+      "prompt": "Step into the burial pause outside Troy. Both sides recover their dead. How many people can you responsibly assign to the common Achaean mound?",
+      "camera": "Center the Book VII truce and pause at the passage from funeral pyre to wall.",
+      "locator": "Butler, Iliad VII, PG 2199 L4009–4024",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "evidence": "primary",
+      "requires": {
+        "iliad": 7
+      },
+      "id": "campaigns-03",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/iliad-timeline/geography.json",
+      "pointer": "/events/14",
+      "route": "#iliad-timeline?event=il-wall-built"
+    },
+    {
+      "chart": "genealogy",
+      "sheet": "iliad-genealogy",
+      "target": "house-of-troy-panel",
+      "prompt": "Trace Priam through Hector to Astyanax. Andromache imagines a child turned away from the table. Why does the name his city gave him make the loss of a father a public loss?",
+      "camera": "Keep three generations together. Read the hardship as Andromache’s expectation.",
+      "locator": "Butler, Iliad XXII, PG 2199 L12960–12971",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "evidence": "primary",
+      "requires": {
+        "iliad": 22
+      },
+      "id": "campaigns-04",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/iliad-genealogy/geography.json",
+      "pointer": "/dynamic/presets/0",
+      "route": "#iliad-genealogy?preset=house-of-troy-panel"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "iliad-ledger",
+      "target": "book-xxiv-ransom-step",
+      "prompt": "After the body changes hands, count what Priam asks for in days. Which tasks take the tenth and eleventh days, and what remains conditional on the twelfth?",
+      "camera": "Select the final transfer. Move from the ransom to the agreed pause for burial.",
+      "locator": "Butler, Iliad XXIV, PG 2199 L14450–14464",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "evidence": "primary",
+      "requires": {
+        "iliad": 24
+      },
+      "id": "campaigns-05",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/iliad-ledger/geography.json",
+      "pointer": "/dynamic/presets/5",
+      "route": "#iliad-ledger?preset=book-xxiv-ransom-step"
+    },
+    {
+      "chart": "map",
+      "sheet": "odyssey",
+      "target": "",
+      "prompt": "Leave Troy for Ismarus. Odysseus reports six lost from each ship. Where does he next give a ship count, and what assumption would let you multiply the two figures?",
+      "camera": "Trace Ismarus toward the island near the Cyclopes. Keep the later goat distribution separate from the earlier losses.",
+      "locator": "Butler, Odyssey IX, PG 1727 L3831–3854, 3927–3931",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "evidence": "primary",
+      "requires": {
+        "odyssey": 9
+      },
+      "id": "campaigns-06",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/odyssey/geography.json",
+      "pointer": "",
+      "route": "#odyssey"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "odyssey-timeline",
+      "target": "od-fleet",
+      "prompt": "At the Laestrygonian harbour switch the counting unit to ships. Only one gets away. Which number would you still need to calculate the surviving share of the crews?",
+      "camera": "Select One Ship Escapes in the narrated wanderings and keep the Aeaea arrival in sight.",
+      "locator": "Butler, Odyssey X, PG 1727 L4373–4379, 4402–4416",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "evidence": "primary",
+      "requires": {
+        "odyssey": 10
+      },
+      "id": "campaigns-07",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/odyssey-timeline/geography.json",
+      "pointer": "/events/8",
+      "route": "#odyssey-timeline?event=od-fleet"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "odyssey-itinerary",
+      "target": "confirmed-dwells-only",
+      "prompt": "Follow the survivors to Circe. Compare their first two nights ashore with the year they later recall. Does the long stay tell you how many people recovered?",
+      "camera": "Focus the confirmed Aeaea stay and its twelve-month scale. Read the initial rest separately.",
+      "locator": "Butler, Odyssey X, PG 1727 L4410–4416, 4684–4695",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "evidence": "primary",
+      "requires": {
+        "odyssey": 10
+      },
+      "id": "campaigns-08",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/odyssey-itinerary/geography.json",
+      "pointer": "/dynamic/presets/0",
+      "route": "#odyssey-itinerary?preset=confirmed-dwells-only"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "2KI 25:2",
+      "prompt": "Change clocks at Jerusalem. What does the eleventh year of Sedecias date, and would that make this an eleven-year siege?",
+      "camera": "Read the endpoint in 4 Kings against the preceding ninth-year opening.",
+      "locator": "Douay-Rheims 1899, 2KI 25:1–2",
+      "url": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L10222",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.2KI": 25
+      },
+      "id": "campaigns-09",
+      "route": "bible.html#2KI/25:2",
+      "display": "4 Kings 25:2",
+      "line": 10222,
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L10222"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "2KI 25:3",
+      "prompt": "Finish inside the city on the ninth day. Which essential supply has vanished? What can you say about the people without assigning a count to those who died?",
+      "camera": "Finish on the clause about bread for the people of the land.",
+      "locator": "Douay-Rheims 1899, 2KI 25:3",
+      "url": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L10223",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.2KI": 25
+      },
+      "id": "campaigns-10",
+      "route": "bible.html#2KI/25:3",
+      "display": "4 Kings 25:3",
+      "line": 10223,
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L10223"
+    }
+  ],
+  "plainTextEditions": {
+    "2199": {
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "sha256": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077",
+      "lines": 14948
+    }
+  },
+  "baseline": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+  "spoilersHidden": false,
+  "targets": [
+    "bible",
+    "iliad-timeline",
+    "iliad-genealogy",
+    "iliad-ledger",
+    "odyssey",
+    "odyssey-timeline",
+    "odyssey-itinerary"
+  ],
+  "order": [
+    "campaigns-01",
+    "campaigns-02",
+    "campaigns-03",
+    "campaigns-04",
+    "campaigns-05",
+    "campaigns-06",
+    "campaigns-07",
+    "campaigns-08",
+    "campaigns-09",
+    "campaigns-10"
+  ],
+  "navigation": "Use a fresh load for each stop. Save a return token before crossing to bible.html. Map camera instructions are reader prompts. Restore focus to the stop on return. Progress is optional and inclusive. Require every listed threshold when enabled and hide unreviewed steps with no threshold.",
+  "selfCheck": "import json, copy, hashlib\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\ndef read(p):return json.loads(Path(p).read_text())\ntour=read('research/tours-v2/campaigns.json')\npages={p.parent.name:p for p in Path('data').glob('*/geography.json')}\nbooks={b['code']:b['name'] for b in read('data/bible/canon.json')}\nlines=Path('data/bible/dra.txt').read_text().splitlines()\nassert len(pages)>=228 and len(books)==73 and len(lines)==35811\nassert hashlib.sha256(Path('data/bible/dra.txt').read_bytes()).hexdigest()=='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0'\ndef eligible(needs,progress,on):\n    return not on or bool(needs) and all(progress.get(k,0)>=v for k,v in needs.items())\ndef check(d):\n    ids=[s['id'] for s in d['steps']]\n    assert 8<=len(ids)<=14 and ids==d['order'] and len(set(ids))==len(ids),'sequence'\n    assert d['spoilersHidden'] is False,'default'\n    assert {s['chart'] for s in d['steps']}==set(['bible', 'diagram', 'genealogy', 'map', 'timeline']),'forms'\n    for s in d['steps']:\n        sheet,target,chart=s['sheet'],s['target'],s['chart']\n        assert s['prompt'].strip() and s['camera'].strip() and s['locator'].strip() and s['url'].startswith('https://'),'context'\n        assert s['evidence'] in ('primary','secondary','inferred','disputed'),'classification'\n        req=s['requires']\n        assert all(type(n)==int and n>0 for n in req.values()) and eligible(req,{},False) and not eligible(req,{},True),'gate'\n        if req:\n            assert eligible(req,req,True) and all(not eligible(req,{**req,k:n-1},True) for k,n in req.items()),'boundary'\n        if chart=='bible':\n            assert sheet=='bible' and 1<=s['line']<=len(lines) and lines[s['line']-1].startswith(target+' '),'verse'\n            code,cv=target.split()\n            assert books[code]+' '+cv==s['display'],'verse'\n            route='bible.html#'+code+'/'+cv\n            path='data/bible/dra.txt#L'+str(s['line'])\n        else:\n            assert sheet in pages,'sheet'\n            p=pages[sheet]\n            g=read(p)\n            assert g.get('chart','land') in (('land','stars','elevation') if chart=='map' else (chart,)),'chart'\n            route='#'+sheet\n            path=str(p)\n            if chart=='map':\n                assert not target and s['pointer']=='','map'\n            else:\n                t=chart=='timeline'\n                arr=g['events'] if t else g['dynamic']['presets']\n                match=[i for i,r in enumerate(arr) if r['id']==target]\n                assert len(match)==1 and s['pointer']==('/events/' if t else '/dynamic/presets/')+str(match[0]),'focus'\n                route+=('?event=' if t else '?preset=')+target\n        assert s['route']==route,'route'\n        assert s['source']=='https://github.com/spincyc/mythograph/blob/'+d['baseline']+'/'+path,'source'\ncheck(tour)\nb=next(i for i,s in enumerate(tour['steps']) if s['chart']=='bible')\nj=next(i for i,s in enumerate(tour['steps']) if s['chart'] in ('timeline','diagram','genealogy'))\ntests=[(b,'target','ACT 99:999','verse'),(j,'target','no-such-id','focus'),(j,'sheet','void','sheet'),(0,'route','#missing','route'),(1,'requires',{'book':0},'gate'),(1,'id',tour['steps'][0]['id'],'sequence'),(2,'camera','','context')]\nfor i,key,value,reason in tests:\n    x=copy.deepcopy(tour)\n    x['steps'][i][key]=value\n    try: check(x)\n    except AssertionError as e: assert str(e)==reason,(e,reason)\n    else: raise AssertionError('accepted '+reason)\nprint(tour['id'],len(tour['steps']),'destinations, 7 mutations rejected')\n"
+}

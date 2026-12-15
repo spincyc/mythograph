@@ -1,0 +1,215 @@
+{
+  "id": "shadow",
+  "title": "The American Shadow-Atlas",
+  "summary": "A chapel wall in New Bedford opens a search for missing kin across a southern grave, the Mexican border, Edgewood and a California film archive.",
+  "confidence": "Read Melville in the linked Gutenberg text and Jeremias in the bundled edition. The Melville comparison implies no particular source translation. McCarthy, Crowley and Pynchon are bounded to local sheet summaries and their scene references. No copyrighted novel text, exact dates or independent pagination verified. Progress counts chapters with the Epilogue as Melville unit 136, whole novels for Outer Dark and the Border Trilogy, and books for Little, Big.",
+  "conclusion": "Ishmael can tell us who pulled him from the water because the Rachel kept looking for somebody else. Return to the three tablets. Which name would a map of the survivor’s voyage alone have missed?",
+  "steps": [
+    {
+      "chart": "map",
+      "sheet": "moby-dick",
+      "target": "",
+      "prompt": "Stand with the mourners in New Bedford. Read the three tablets from the bottom up. Who paid tribute in each case, and how far from this room did the losses occur?",
+      "camera": "Center New Bedford, then pull back toward the oceans. Leave the memorial locations separate from the Pequod’s route.",
+      "locator": "Melville, Moby-Dick 7, The Chapel, PG 2701 lines 2075–2105. Ishmael qualifies his recollection of the inscriptions.",
+      "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+      "evidence": "primary",
+      "requires": {
+        "moby-dick": 7
+      },
+      "id": "shadow-01",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/moby-dick/geography.json",
+      "pointer": "",
+      "route": "#moby-dick"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "moby-dick-timeline",
+      "target": "md-gam8-rachel",
+      "prompt": "Gardiner had a son in each of two separated groups of boats. Whom did the mate collect first? Why does Ahab bring the ship’s watch into his answer?",
+      "camera": "Select the eighth meeting and linger on the pause before the wakes diverge.",
+      "locator": "Moby-Dick 128, PG 2701 lines 20288–20301 and 20312–20346",
+      "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+      "evidence": "primary",
+      "requires": {
+        "moby-dick": 128
+      },
+      "id": "shadow-02",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/moby-dick-timeline/geography.json",
+      "pointer": "/events/37",
+      "route": "#moby-dick-timeline?event=md-gam8-rachel"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "JER 31:15",
+      "prompt": "Read Rachel’s lament and then the next two verses. What promise enters when you read beyond the words echoed at the end of Melville’s chapter?",
+      "camera": "Center the lament, with the return to the children’s own borders visible below.",
+      "locator": "Douay-Rheims 1899, JER 31:15–17. Compare Moby-Dick 128, PG 2701 lines 20343–20346.",
+      "url": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L19876",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.JER": 31
+      },
+      "id": "shadow-03",
+      "route": "bible.html#JER/31:15",
+      "display": "Jeremias 31:15",
+      "line": 19876,
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L19876"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "outer-dark-testimony",
+      "target": "rinthy-search-provenance",
+      "prompt": "Rinthy opens a grave. What can empty ground prove about Culla’s story? Point to the first place where she must rely on someone else to keep looking.",
+      "camera": "Follow Rinthy from the cabin to the doctor and the tinker. Keep the reports she cannot verify visible at the margins.",
+      "locator": "McCarthy, Outer Dark, digging scene, Sepich index pp. 29–33, local od-empty-grave and testimony witness w-rinthy",
+      "url": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/outer-dark-timeline/geography.json",
+      "evidence": "secondary",
+      "requires": {
+        "outer-dark": 1
+      },
+      "id": "shadow-04",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/outer-dark-testimony/geography.json",
+      "pointer": "/dynamic/presets/2",
+      "route": "#outer-dark-testimony?preset=rinthy-search-provenance"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "border-trilogy-timeline",
+      "target": "bt-boyd-corrido",
+      "prompt": "Billy crosses into Mexico to find his brother and hears a song. Whose movements can you date from that hearing? Where should Boyd’s own line remain open?",
+      "camera": "Compare Billy’s third crossing with the corridos on Boyd’s track. Hold the date at the hearing.",
+      "locator": "McCarthy, The Crossing IV, third journey and corridos, local bt-search and bt-boyd-corrido",
+      "url": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/border-trilogy-timeline/geography.json",
+      "evidence": "secondary",
+      "requires": {
+        "border-trilogy": 2
+      },
+      "id": "shadow-05",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/border-trilogy-timeline/geography.json",
+      "pointer": "/events/28",
+      "route": "#border-trilogy-timeline?event=bt-boyd-corrido"
+    },
+    {
+      "chart": "genealogy",
+      "sheet": "little-big-genealogy",
+      "target": "trout-faerie-ontological",
+      "prompt": "At Edgewood another child takes Lilac’s place. Which tie follows the child who left and which belongs to the household that wakes up?",
+      "camera": "Center the exchange between Lilac and the changeling with Sophie in view. Keep both child nodes.",
+      "locator": "Crowley, Little, Big, Book Two, Sophie’s sleeping household, local lb-lilac-stolen",
+      "url": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/little-big-timeline/geography.json",
+      "evidence": "secondary",
+      "requires": {
+        "little-big": 2
+      },
+      "id": "shadow-06",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/little-big-genealogy/geography.json",
+      "pointer": "/dynamic/presets/3",
+      "route": "#little-big-genealogy?preset=trout-faerie-ontological"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "little-big-timeline",
+      "target": "lb-lilac-returns",
+      "prompt": "Now follow Lilac back across the snow. What has changed for Sophie while her daughter still appears as a child?",
+      "camera": "Place the return beside the solstice exchange. Read the age label separately from the time between books.",
+      "locator": "Little, Big, Book Six, chapter 2, A Parliament, local lb-lilac-returns",
+      "url": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/little-big-timeline/geography.json",
+      "evidence": "secondary",
+      "requires": {
+        "little-big": 6
+      },
+      "id": "shadow-07",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/little-big-timeline/geography.json",
+      "pointer": "/events/33",
+      "route": "#little-big-timeline?event=lb-lilac-returns"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "vineland-testimony",
+      "target": "film-reel-derivation",
+      "prompt": "Prairie looks for her mother in a past assembled on film. Put a finger where the camera gives way to the editor. How many people shape what reaches the screen?",
+      "camera": "Follow Frenesi’s footage to Ditzah’s cut and the Los Angeles screening.",
+      "locator": "Pynchon, Vineland 10, Ditzah’s films, local vl-screening and film-reel-derivation",
+      "url": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/vineland-timeline/geography.json",
+      "evidence": "secondary",
+      "requires": {
+        "vineland": 10
+      },
+      "id": "shadow-08",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/vineland-testimony/geography.json",
+      "pointer": "/dynamic/presets/2",
+      "route": "#vineland-testimony?preset=film-reel-derivation"
+    },
+    {
+      "chart": "genealogy",
+      "sheet": "vineland-genealogy",
+      "target": "prairie-frenesi-cone",
+      "prompt": "At the reunion Prairie meets Frenesi and Justin. Which connections were already there when Prairie sat down to watch the films? What does the family tree leave out about that delay?",
+      "camera": "Hold Frenesi between Prairie and Justin. Compare the two households below her parents.",
+      "locator": "Vineland 15, Traverse–Becker reunion, local vl-anderson-reunion",
+      "url": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/vineland-timeline/geography.json",
+      "evidence": "secondary",
+      "requires": {
+        "vineland": 15
+      },
+      "id": "shadow-09",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/vineland-genealogy/geography.json",
+      "pointer": "/dynamic/presets/0",
+      "route": "#vineland-genealogy?preset=prairie-frenesi-cone"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "moby-dick-matrix",
+      "target": "rachel-coffin-mercy",
+      "prompt": "Return to the searching ship. Trace the coffin until it floats beside Ishmael. Who comes aboard, and whose place in the story is still empty?",
+      "camera": "Move from the eighth meeting to the epilogue along the coffin thread. Keep Gardiner’s boy and the rescued narrator distinct.",
+      "locator": "Moby-Dick 128 and Epilogue, PG 2701 lines 20335–20346 and 21962–21976",
+      "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+      "evidence": "primary",
+      "requires": {
+        "moby-dick": 136
+      },
+      "id": "shadow-10",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/moby-dick-matrix/geography.json",
+      "pointer": "/dynamic/presets/3",
+      "route": "#moby-dick-matrix?preset=rachel-coffin-mercy"
+    }
+  ],
+  "plainTextEditions": {
+    "2701": {
+      "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+      "sha256": "b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d",
+      "lines": 22331
+    }
+  },
+  "baseline": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+  "spoilersHidden": false,
+  "targets": [
+    "moby-dick",
+    "moby-dick-timeline",
+    "bible",
+    "outer-dark-testimony",
+    "border-trilogy-timeline",
+    "little-big-genealogy",
+    "little-big-timeline",
+    "vineland-testimony",
+    "vineland-genealogy",
+    "moby-dick-matrix"
+  ],
+  "order": [
+    "shadow-01",
+    "shadow-02",
+    "shadow-03",
+    "shadow-04",
+    "shadow-05",
+    "shadow-06",
+    "shadow-07",
+    "shadow-08",
+    "shadow-09",
+    "shadow-10"
+  ],
+  "navigation": "Use a fresh load for each stop. Save a return token before crossing to bible.html. Map camera instructions are reader prompts. Restore focus to the stop on return. Progress is optional and inclusive. Require every listed threshold when enabled and hide unreviewed steps with no threshold.",
+  "selfCheck": "import json, copy, hashlib\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\ndef read(p):return json.loads(Path(p).read_text())\ntour=read('research/tours-v2/shadow.json')\npages={p.parent.name:p for p in Path('data').glob('*/geography.json')}\nbooks={b['code']:b['name'] for b in read('data/bible/canon.json')}\nlines=Path('data/bible/dra.txt').read_text().splitlines()\nassert len(pages)>=228 and len(books)==73 and len(lines)==35811\nassert hashlib.sha256(Path('data/bible/dra.txt').read_bytes()).hexdigest()=='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0'\ndef eligible(needs,progress,on):\n    return not on or bool(needs) and all(progress.get(k,0)>=v for k,v in needs.items())\ndef check(d):\n    ids=[s['id'] for s in d['steps']]\n    assert 8<=len(ids)<=14 and ids==d['order'] and len(set(ids))==len(ids),'sequence'\n    assert d['spoilersHidden'] is False,'default'\n    assert {s['chart'] for s in d['steps']}==set(['bible', 'diagram', 'genealogy', 'map', 'timeline']),'forms'\n    for s in d['steps']:\n        sheet,target,chart=s['sheet'],s['target'],s['chart']\n        assert s['prompt'].strip() and s['camera'].strip() and s['locator'].strip() and s['url'].startswith('https://'),'context'\n        assert s['evidence'] in ('primary','secondary','inferred','disputed'),'classification'\n        req=s['requires']\n        assert all(type(n)==int and n>0 for n in req.values()) and eligible(req,{},False) and not eligible(req,{},True),'gate'\n        if req:\n            assert eligible(req,req,True) and all(not eligible(req,{**req,k:n-1},True) for k,n in req.items()),'boundary'\n        if chart=='bible':\n            assert sheet=='bible' and 1<=s['line']<=len(lines) and lines[s['line']-1].startswith(target+' '),'verse'\n            code,cv=target.split()\n            assert books[code]+' '+cv==s['display'],'verse'\n            route='bible.html#'+code+'/'+cv\n            path='data/bible/dra.txt#L'+str(s['line'])\n        else:\n            assert sheet in pages,'sheet'\n            p=pages[sheet]\n            g=read(p)\n            assert g.get('chart','land') in (('land','stars','elevation') if chart=='map' else (chart,)),'chart'\n            route='#'+sheet\n            path=str(p)\n            if chart=='map':\n                assert not target and s['pointer']=='','map'\n            else:\n                t=chart=='timeline'\n                arr=g['events'] if t else g['dynamic']['presets']\n                match=[i for i,r in enumerate(arr) if r['id']==target]\n                assert len(match)==1 and s['pointer']==('/events/' if t else '/dynamic/presets/')+str(match[0]),'focus'\n                route+=('?event=' if t else '?preset=')+target\n        assert s['route']==route,'route'\n        assert s['source']=='https://github.com/spincyc/mythograph/blob/'+d['baseline']+'/'+path,'source'\ncheck(tour)\nb=next(i for i,s in enumerate(tour['steps']) if s['chart']=='bible')\nj=next(i for i,s in enumerate(tour['steps']) if s['chart'] in ('timeline','diagram','genealogy'))\ntests=[(b,'target','ACT 99:999','verse'),(j,'target','no-such-id','focus'),(j,'sheet','void','sheet'),(0,'route','#missing','route'),(1,'requires',{'book':0},'gate'),(1,'id',tour['steps'][0]['id'],'sequence'),(2,'camera','','context')]\nfor i,key,value,reason in tests:\n    x=copy.deepcopy(tour)\n    x['steps'][i][key]=value\n    try: check(x)\n    except AssertionError as e: assert str(e)==reason,(e,reason)\n    else: raise AssertionError('accepted '+reason)\nprint(tour['id'],len(tour['steps']),'destinations, 7 mutations rejected')\n"
+}

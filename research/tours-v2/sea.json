@@ -1,0 +1,209 @@
+{
+  "id": "sea",
+  "title": "The Classical Mediterranean & Biblical Sea",
+  "summary": "Who keeps a ship afloat? Begin with a city imagined as a vessel. Follow a fleet out of Tyre, a solitary raft out of Ogygia and three sleepers aboard ships in trouble. Return to the waterfront to hear what the pilots have lost.",
+  "confidence": "The Gutenberg files of Dryden and Butler and the bundled Douay-Rheims were read directly. File lines count from the header. The comparison is editorial. The Gospel crossing is a separate episode, and no modern coordinates are assumed for Homeric islands.",
+  "conclusion": "Give each ship a crew list. Mark who sleeps, who watches, who tries to leave and whose account survives. Now read the lament for Tyre again. How many people would disappear from the story if the map named only the captains?",
+  "steps": [
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "EZE 27:8",
+      "prompt": "Build Tyre in your mind as a ship. Where do the mast and sail come from? Now separate the people at the oars from those trusted to steer.",
+      "camera": "Start on the rowers and pilots in verse 8, then scan back through the materials in verses 5–7.",
+      "locator": "Douay-Rheims 1899, EZE 27:2–9",
+      "url": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L21297",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.EZE": 27
+      },
+      "id": "sea-01",
+      "route": "bible.html#EZE/27:8",
+      "display": "Ezechiel 27:8",
+      "line": 21297,
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L21297"
+    },
+    {
+      "chart": "map",
+      "sheet": "aeneid",
+      "target": "",
+      "prompt": "Trace Dido’s escape from Tyre to Carthage. The vessels leave with favourable winds. What does the storyteller admit she cannot explain about their course?",
+      "camera": "Fit Tyre and Carthage in one frame. Leave the intervening sea open where no intermediate port is specified.",
+      "locator": "Dryden, The Aeneid, PG 228, Book I, L576–619",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "evidence": "primary",
+      "requires": {
+        "aeneid": 1
+      },
+      "id": "sea-02",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/aeneid/geography.json",
+      "pointer": "",
+      "route": "#aeneid"
+    },
+    {
+      "chart": "genealogy",
+      "sheet": "aeneid-genealogy",
+      "target": "divine-substitutions-web",
+      "prompt": "Aeneas sends to the ships for his son and gifts. Which child does Dido think she embraces, and who has come to the feast in his place?",
+      "camera": "Trace Venus to Cupid and follow his assumed identity to Ascanius. Keep both names visible.",
+      "locator": "Dryden, The Aeneid, PG 228, Book I, L1035–1060, 1115–1135",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "evidence": "primary",
+      "requires": {
+        "aeneid": 1
+      },
+      "id": "sea-03",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/aeneid-genealogy/geography.json",
+      "pointer": "/dynamic/presets/3",
+      "route": "#aeneid-genealogy?preset=divine-substitutions-web"
+    },
+    {
+      "chart": "diagram",
+      "sheet": "odyssey-itinerary",
+      "target": "ogygia-raft-clock",
+      "prompt": "Count the twenty trees, then the days of work. At what point does the builder become a helmsman, and who supplies the wind?",
+      "camera": "Read the four-day construction bar and fifth-day departure together on the local Ogygia scale.",
+      "locator": "Butler, The Odyssey, PG 1727, Book V, L2467–2493",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "evidence": "primary",
+      "requires": {
+        "odyssey": 5
+      },
+      "id": "sea-04",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/odyssey-itinerary/geography.json",
+      "pointer": "/dynamic/presets/4",
+      "route": "#odyssey-itinerary?preset=ogygia-raft-clock"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "odyssey-timeline",
+      "target": "od-aeolus-laestryg",
+      "prompt": "Turn back in the voyage to the nine nights Ulysses spent at the helm. When he finally sleeps within sight of home, what do his companions imagine the sack holds?",
+      "camera": "Select the bag of winds in the earlier wanderings and compare the crew’s expectation with the return to Aeolus.",
+      "locator": "Butler, The Odyssey, PG 1727, Book X, L4308–4342",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "evidence": "primary",
+      "requires": {
+        "odyssey": 10
+      },
+      "id": "sea-05",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/odyssey-timeline/geography.json",
+      "pointer": "/events/7",
+      "route": "#odyssey-timeline?event=od-aeolus-laestryg"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "JON 1:5",
+      "prompt": "On the ship from Joppe the sailors throw cargo away while a passenger sleeps. Before accepting Jonas’s proposal, what do they try to do for him?",
+      "camera": "Pause in the hold at verse 5, then follow the rowers through verses 12–15.",
+      "locator": "Douay-Rheims 1899, JON 1:3–7, 12–15",
+      "url": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L22880",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.JON": 1
+      },
+      "id": "sea-06",
+      "route": "bible.html#JON/1:5",
+      "display": "Jonas 1:5",
+      "line": 22880,
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L22880"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "MAR 4:38",
+      "prompt": "Move to a different crossing. What do the frightened companions ask the sleeper this time? Listen for the second question they ask after the wind drops.",
+      "camera": "Hold the stern scene between the rising water in verse 37 and the calm in verse 39. Continue to verse 40.",
+      "locator": "Douay-Rheims 1899, MAR 4:36–40",
+      "url": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L29076",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.MAR": 4
+      },
+      "id": "sea-07",
+      "route": "bible.html#MAR/4:38",
+      "display": "Mark 4:38",
+      "line": 29076,
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L29076"
+    },
+    {
+      "chart": "timeline",
+      "sheet": "aeneid-timeline",
+      "target": "aen-palinurus-lost",
+      "prompt": "The narrator shows Sleep forcing Palinurus overboard. His shade later denies that hostile gods sent him down. Where does the pilot say he actually died?",
+      "camera": "Hold the fall on the Trojan track and read forward to the underworld encounter. Keep the loss of the pilot separate from his death.",
+      "locator": "Dryden, The Aeneid, PG 228, Books V and VI, L5558–5607, 6096–6128",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "evidence": "disputed",
+      "requires": {
+        "aeneid": 6
+      },
+      "id": "sea-08",
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/aeneid-timeline/geography.json",
+      "pointer": "/events/20",
+      "route": "#aeneid-timeline?event=aen-palinurus-lost"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "ACT 27:31",
+      "prompt": "Paul insists that the sailors stay aboard. What do the soldiers let go, and what can the company still throw overboard after eating?",
+      "camera": "Show the attempted departure and cut ropes together, then move from the count of people to the wheat.",
+      "locator": "Douay-Rheims 1899, ACT 27:30–32, 37–38",
+      "url": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L32598",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.ACT": 27
+      },
+      "id": "sea-09",
+      "route": "bible.html#ACT/27:31",
+      "display": "Acts 27:31",
+      "line": 32598,
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L32598"
+    },
+    {
+      "chart": "bible",
+      "sheet": "bible",
+      "target": "EZE 27:29",
+      "prompt": "Return to Tyre as the south wind breaks the ship. Who can still hear the pilots, and where are the people who once worked the oars standing now?",
+      "camera": "Read down from the wind in verse 26 to the pilots’ cry and the gathering on land.",
+      "locator": "Douay-Rheims 1899, EZE 27:25–29",
+      "url": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L21318",
+      "evidence": "primary",
+      "requires": {
+        "engDRA.EZE": 27
+      },
+      "id": "sea-10",
+      "route": "bible.html#EZE/27:29",
+      "display": "Ezechiel 27:29",
+      "line": 21318,
+      "source": "https://github.com/spincyc/mythograph/blob/7edf9e27f456c055e5f14b13d79aec6768dbd323/data/bible/dra.txt#L21318"
+    }
+  ],
+  "baseline": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+  "spoilersHidden": false,
+  "targets": [
+    "bible",
+    "aeneid",
+    "aeneid-genealogy",
+    "odyssey-itinerary",
+    "odyssey-timeline",
+    "aeneid-timeline"
+  ],
+  "order": [
+    "sea-01",
+    "sea-02",
+    "sea-03",
+    "sea-04",
+    "sea-05",
+    "sea-06",
+    "sea-07",
+    "sea-08",
+    "sea-09",
+    "sea-10"
+  ],
+  "navigation": "Use a fresh load for each stop. Save a return token before crossing to bible.html. Map camera instructions are reader prompts. Restore focus to the stop on return. Progress is optional and inclusive. Require every listed threshold when enabled and hide unreviewed steps with no threshold.",
+  "selfCheck": "import json, copy, hashlib\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\ndef read(p):return json.loads(Path(p).read_text())\ntour=read('research/tours-v2/sea.json')\npages={p.parent.name:p for p in Path('data').glob('*/geography.json')}\nbooks={b['code']:b['name'] for b in read('data/bible/canon.json')}\nlines=Path('data/bible/dra.txt').read_text().splitlines()\nassert len(pages)>=228 and len(books)==73 and len(lines)==35811\nassert hashlib.sha256(Path('data/bible/dra.txt').read_bytes()).hexdigest()=='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0'\ndef eligible(needs,progress,on):\n    return not on or bool(needs) and all(progress.get(k,0)>=v for k,v in needs.items())\ndef check(d):\n    ids=[s['id'] for s in d['steps']]\n    assert 8<=len(ids)<=14 and ids==d['order'] and len(set(ids))==len(ids),'sequence'\n    assert d['spoilersHidden'] is False,'default'\n    assert {s['chart'] for s in d['steps']}==set(['bible', 'diagram', 'genealogy', 'map', 'timeline']),'forms'\n    for s in d['steps']:\n        sheet,target,chart=s['sheet'],s['target'],s['chart']\n        assert s['prompt'].strip() and s['camera'].strip() and s['locator'].strip() and s['url'].startswith('https://'),'context'\n        assert s['evidence'] in ('primary','secondary','inferred','disputed'),'classification'\n        req=s['requires']\n        assert all(type(n)==int and n>0 for n in req.values()) and eligible(req,{},False) and not eligible(req,{},True),'gate'\n        if req:\n            assert eligible(req,req,True) and all(not eligible(req,{**req,k:n-1},True) for k,n in req.items()),'boundary'\n        if chart=='bible':\n            assert sheet=='bible' and 1<=s['line']<=len(lines) and lines[s['line']-1].startswith(target+' '),'verse'\n            code,cv=target.split()\n            assert books[code]+' '+cv==s['display'],'verse'\n            route='bible.html#'+code+'/'+cv\n            path='data/bible/dra.txt#L'+str(s['line'])\n        else:\n            assert sheet in pages,'sheet'\n            p=pages[sheet]\n            g=read(p)\n            assert g.get('chart','land') in (('land','stars','elevation') if chart=='map' else (chart,)),'chart'\n            route='#'+sheet\n            path=str(p)\n            if chart=='map':\n                assert not target and s['pointer']=='','map'\n            else:\n                t=chart=='timeline'\n                arr=g['events'] if t else g['dynamic']['presets']\n                match=[i for i,r in enumerate(arr) if r['id']==target]\n                assert len(match)==1 and s['pointer']==('/events/' if t else '/dynamic/presets/')+str(match[0]),'focus'\n                route+=('?event=' if t else '?preset=')+target\n        assert s['route']==route,'route'\n        assert s['source']=='https://github.com/spincyc/mythograph/blob/'+d['baseline']+'/'+path,'source'\ncheck(tour)\nb=next(i for i,s in enumerate(tour['steps']) if s['chart']=='bible')\nj=next(i for i,s in enumerate(tour['steps']) if s['chart'] in ('timeline','diagram','genealogy'))\ntests=[(b,'target','ACT 99:999','verse'),(j,'target','no-such-id','focus'),(j,'sheet','void','sheet'),(0,'route','#missing','route'),(1,'requires',{'book':0},'gate'),(1,'id',tour['steps'][0]['id'],'sequence'),(2,'camera','','context')]\nfor i,key,value,reason in tests:\n    x=copy.deepcopy(tour)\n    x['steps'][i][key]=value\n    try: check(x)\n    except AssertionError as e: assert str(e)==reason,(e,reason)\n    else: raise AssertionError('accepted '+reason)\nprint(tour['id'],len(tour['steps']),'destinations, 7 mutations rejected')\n",
+  "browserReplay": "import json,sys,shutil,os\nfrom pathlib import Path\nfrom http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer\nfrom threading import Thread\nfrom functools import partial\nfrom playwright.sync_api import sync_playwright\nif not __debug__:raise RuntimeError('Enable Python assertions')\nroot=Path(sys.argv[1]).resolve()\nclass Quiet(SimpleHTTPRequestHandler):\n    def log_message(self,*args):pass\ndef read(p):return json.loads(Path(p).read_text())\ndef check(page,origin,row):\n    page.goto(origin+row['route'],wait_until='domcontentloaded')\n    if row['chart']=='bible':\n        page.wait_for_selector('#passage .verse.sel',state='attached')\n        page.wait_for_function('s=>document.querySelector(\"#reference\").textContent.trim()===s',arg=row['display'])\n        return\n    page.wait_for_function('id=>window._MR?.data?.id===id',arg=row['sheet'])\n    if row['chart']=='timeline':\n        page.wait_for_function('id=>_MR.selectedDiagHit?.event?.id===id && _MR.parseHashRoute().params.event===id',arg=row['target'])\n    elif row['chart'] in ('diagram','genealogy'):\n        page.wait_for_function('id=>_MR.parseHashRoute().params.preset===id && _MR.data.geography.dynamic.presets.some(t=>t.id===id && Object.keys(t).every(k=>[\"id\",\"note\",\"label\"].includes(k)||JSON.stringify(_MR.dynamicView[k])===JSON.stringify(t[k])))',arg=row['target'])\ndef replay(origin):\n    bad=[]\n    paths=sys.argv[2:] or sorted(Path('research/tours-v2').glob('*.json'))\n    rows=[s for f in paths for s in read(f)['steps']]\n    assert len(read(root/'data/manifest.json')['worlds'])>=228\n    with sync_playwright() as p:\n        b=p.chromium.launch(executable_path=shutil.which('chromium'))\n        try:\n            mobile=os.getenv('TOUR_MOBILE')=='1'\n            c=b.new_context(service_workers='block',viewport=({'width':390,'height':844} if mobile else {'width':1280,'height':720}),has_touch=mobile,is_mobile=mobile)\n            c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) else r.abort())\n            pages={k:c.new_page() for k in (True,False)}\n            for page in pages.values():page.set_default_timeout(5000)\n            for r in rows:\n                try:check(pages[r['chart']=='bible'],origin,r)\n                except Exception as err:bad.append([r['id'],r['route'],str(err)[:230]])\n        finally:b.close()\n    print(json.dumps({'destinations':len(rows),'bible':sum(r['chart']=='bible' for r in rows),'failed':bad}))\n    assert not bad\nwith ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root))) as server:\n    worker=Thread(target=server.serve_forever,daemon=True)\n    worker.start()\n    try:replay('http://127.0.0.1:%d/'%server.server_port)\n    finally:server.shutdown()\n"
+}

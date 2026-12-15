@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 230 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 234 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -35,6 +35,12 @@ Four guided readings connect 30 atlas stops with ten Douay-Rheims verses. All 40
 Race messengers against their reports and test a pedigree against written testimony. Follow Ninive beyond a threatened deadline and compare Dante’s reversal of direction with other ways of describing the heavens. Chromium opened all 38 destinations in this batch, including 11 Douay-Rheims verses.
 
 [news](tours-v2/news.md) · [archives](tours-v2/archives.md) · [futures](tours-v2/futures.md) · [vertical](tours-v2/vertical.md) · [Baseline 80eadf8](https://github.com/spincyc/mythograph/tree/80eadf80f4adced698f8548948072c047146b58e)
+
+### Wave 23 · Cross siege lines, American landscapes, deep time and the Mediterranean
+
+Compare what survives a siege or a wreck, who can read a landscape and how witnesses date the ends of worlds. Desktop and touch replays check destinations separately from the proposed camera movements. Chromium opened all 40 destinations in this batch, including 14 Douay-Rheims verses. The complete twelve-tour replay covers 118 stops. Find the browser command in the final brief.
+
+[campaigns](tours-v2/campaigns.md) · [shadow](tours-v2/shadow.md) · [deep-time](tours-v2/deep-time.md) · [sea](tours-v2/sea.md) · [Baseline 7edf9e2](https://github.com/spincyc/mythograph/tree/7edf9e27f456c055e5f14b13d79aec6768dbd323)
 
 ## Waves 15–21
 
