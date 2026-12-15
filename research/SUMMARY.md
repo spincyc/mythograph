@@ -289,3 +289,11 @@ Nine new inputs preserve the Wave 4 discriminators. Compare each reference compi
 * [Marey · Comparing stops without inventing speeds](diagrams-v2/itinerary-marey.md) · [data](diagrams-v2/itinerary-marey.json) — A ship passes opposite Chios but reaches Samos. A seven-day stay in Tyre and a single day in Ptolemais have separate origins. Draw each claim on its own terms.
 * [Ledger · What can be posted?](diagrams-v2/consequence-ledger.md) · [data](diagrams-v2/consequence-ledger.json) — A promise, a sighting and a command have different consequences from a completed transfer. Keep verbal claims beside their own witness even when no opening balance survives.
 * [Testimony · An encounter is not assent](diagrams-v2/testimony-graph.md) · [data](diagrams-v2/testimony-graph.json) — Trace what crosses a boundary, who receives it and what the next witness does. An answer, a repetition and a refusal each require their own observation.
+
+### Compile conditional outcomes, printed cues and lexical recurrence
+
+Nine additional scene fixtures test branch guards, cue echoes and token offsets. The sidecars contain geometry and expected outputs for the six proposed grammars. The reference functions run independently of the live renderer.
+
+* [Forks · Prediction, request and diverted plan](diagrams-v2/fork-tree.md) · [data](diagrams-v2/fork-tree.json) — A city is warned, a family asks for time and a traveller changes course. Only one outcome in each example has an enacted edge.
+* [Score · How many knocks, songs and shouts?](diagrams-v2/performance-score.md) · [data](diagrams-v2/performance-score.json) — The printed direction and the reply can occur one line apart. A count made by a character may exceed the number of printed cues.
+* [Concordance · What survives a change of denominator?](diagrams-v2/motif-concordance.md) · [data](diagrams-v2/motif-concordance.json) — Three small chapter corpora preserve the exact tokens behind the count. Inspect every hit and separate a measured zero from a missing row.

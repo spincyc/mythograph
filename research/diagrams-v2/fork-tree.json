@@ -1,0 +1,860 @@
+{
+  "title": "Forks · Prediction, request and diverted plan",
+  "targets": [
+    "fork-tree"
+  ],
+  "summary": "A city is warned, a family asks for time and a traveller changes course. Only one outcome in each example has an enacted edge.",
+  "confidence": "Proposed geometry with deterministic Node-tested scene fixtures. Browser typography and interaction need integration tests.",
+  "citations": [
+    {
+      "url": "https://ebible.org/engDRA/JON03.htm",
+      "type": "primary",
+      "label": "Douay-Rheims, JON03"
+    },
+    {
+      "url": "https://ebible.org/engDRA/GEN24.htm",
+      "type": "primary",
+      "label": "Douay-Rheims, GEN24"
+    },
+    {
+      "url": "https://ebible.org/engDRA/ACT20.htm",
+      "type": "primary",
+      "label": "Douay-Rheims, ACT20"
+    }
+  ],
+  "sources": [
+    "https://ebible.org/engDRA/JON03.htm",
+    "https://ebible.org/engDRA/GEN24.htm",
+    "https://ebible.org/engDRA/ACT20.htm"
+  ],
+  "grammar": "fork-tree",
+  "evidence": "inferred",
+  "schemaSource": "research/diagrams/grammar-testimony-forks.json#/archetypes/1/schema",
+  "inputDiscriminator": "guarded-fork",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "archetype": {
+        "const": "guarded-fork"
+      },
+      "work": {
+        "type": "string",
+        "minLength": 1
+      },
+      "edition": {
+        "type": "string",
+        "minLength": 1
+      },
+      "anchors": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1
+      },
+      "start": {
+        "type": "string",
+        "minLength": 1
+      },
+      "states": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "evidence": {
+              "type": "string",
+              "enum": [
+                "primary",
+                "secondary",
+                "inferred",
+                "disputed"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "scope",
+            "locator",
+            "refs",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "transitions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "from": {
+              "type": "string",
+              "minLength": 1
+            },
+            "to": {
+              "type": "string",
+              "minLength": 1
+            },
+            "event": {
+              "type": "string",
+              "minLength": 1
+            },
+            "guard": {
+              "type": "string",
+              "minLength": 1
+            },
+            "witness": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "reported",
+                "predicted",
+                "enacted",
+                "averted",
+                "open"
+              ]
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "evidence": {
+              "type": "string",
+              "enum": [
+                "primary",
+                "secondary",
+                "inferred",
+                "disputed"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "from",
+            "to",
+            "event",
+            "guard",
+            "witness",
+            "mode",
+            "locator",
+            "refs",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "archetype",
+      "work",
+      "edition",
+      "anchors",
+      "start",
+      "states",
+      "transitions"
+    ],
+    "additionalProperties": false
+  },
+  "layout": "All coordinates are CSS pixels from the upper left. Scroll below the scene size. Keep the key in a separate pane with 32 px rows and width equal to maximum text advance plus 48 px. Draw only markers on the plot. The focused row owns the full label and locator. Each hit target is a 24 px square centred on its mark. Group intersecting squares into connected components. A hit on a member opens a chooser for that group in original key order. Tab follows key order. Keep x and y fixed during focus or filtering.",
+  "formulae": "Breadth-first search assigns minimum edge distance j. Set x = 96 + 230j and y = 80 + 128k for within-column discovery rank k. Number transitions by source order. Route through a distinct gutter for each edge, with returns below the entire tree.",
+  "primitives": {
+    "point": "SVG circle or Canvas arc of radius 5. Fill with paper for report, sighting, predicted, open, requested-dwell, offer and claim. Otherwise use current ink. Always print the semantic shape token in the key.",
+    "segment": "Polyline or moveTo and lineTo for each vertex. Stroke 1.5 px. Dash [5,3] on broken, predicted, open, reported and averted paths. Add an open chevron at directed endpoints. Draw paths first.",
+    "focus": "Use rect or strokeRect of size 18 centred on the anchor with a 2 px stroke and 2 px paper halo.",
+    "key": "SVG text or Canvas fillText at 14 px. Output the same ordered labels and locators as HTML buttons. Scale the backing store by devicePixelRatio and invert the viewport transform before hit testing."
+  },
+  "interaction": {
+    "initial": {
+      "selected": "first mark",
+      "lens": "all",
+      "assumptions": [],
+      "playing": false
+    },
+    "playhead": "Step one key row with no wrap. Stop on manual focus, at end or on reduced motion. A nominal 750 ms per step is interface pacing only.",
+    "lens": "Choose enacted only to mute predictions. Preserve the source utterance in the key.",
+    "assumptionFlip": "Toggle the named guard to highlight the projected endpoint. Its original mode remains visible and no forecast joins the enacted path.",
+    "persistence": "Recompute derived styles from immutable rows. Keep a hidden selection as a labelled outline. Reset clears lens and assumptions and restores focus by ID. Export the settled scene with key and active assumptions."
+  },
+  "invariants": [
+    "The start and both endpoints of every transition must exist. Keep guard, witness and outcome status independent.",
+    "Only enacted edges advance a default historical cursor. A vision can be witnessed as a vision without making its contents a fact of that world.",
+    "Keep a visited set keyed by state and active account. Show cycles without infinite expansion. Contradictory terminal states cannot silently coalesce."
+  ],
+  "examples": [
+    {
+      "work": "Jonas",
+      "anchors": [
+        "data/bible/dra.txt#JON 3:3"
+      ],
+      "edition": "Douay-Rheims, American edition, 1899",
+      "start": "s",
+      "states": [
+        {
+          "id": "s",
+          "locator": "JON 3:3",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "label": "Entry",
+          "scope": "narrative"
+        },
+        {
+          "id": "p",
+          "locator": "JON 3:4",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "label": "Destruction in forty days",
+          "scope": "possibility"
+        },
+        {
+          "id": "a",
+          "locator": "JON 3:10",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "label": "Destruction withheld",
+          "scope": "narrative"
+        }
+      ],
+      "transitions": [
+        {
+          "id": "prospect",
+          "locator": "JON 3:4",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "from": "s",
+          "to": "p",
+          "event": "Destruction in forty days",
+          "guard": "warning announced",
+          "witness": "Jonas",
+          "mode": "predicted"
+        },
+        {
+          "id": "resolution",
+          "locator": "JON 3:10",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "from": "s",
+          "to": "a",
+          "event": "Destruction withheld",
+          "guard": "outcome narrated",
+          "witness": "Jonas",
+          "mode": "enacted"
+        }
+      ],
+      "archetype": "guarded-fork"
+    },
+    {
+      "work": "Rebecca",
+      "anchors": [
+        "data/bible/dra.txt#GEN 24:54"
+      ],
+      "edition": "Douay-Rheims, American edition, 1899",
+      "start": "s",
+      "states": [
+        {
+          "id": "s",
+          "locator": "GEN 24:54",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "label": "Request to go",
+          "scope": "narrative"
+        },
+        {
+          "id": "p",
+          "locator": "GEN 24:55",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "label": "Stay at least ten days",
+          "scope": "possibility"
+        },
+        {
+          "id": "a",
+          "locator": "GEN 24:58–61",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "label": "Consents and departs",
+          "scope": "narrative"
+        }
+      ],
+      "transitions": [
+        {
+          "id": "prospect",
+          "locator": "GEN 24:55",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "from": "s",
+          "to": "p",
+          "event": "Stay at least ten days",
+          "guard": "family request granted",
+          "witness": "Rebecca",
+          "mode": "open"
+        },
+        {
+          "id": "resolution",
+          "locator": "GEN 24:58–61",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "from": "s",
+          "to": "a",
+          "event": "Consents and departs",
+          "guard": "outcome narrated",
+          "witness": "Rebecca",
+          "mode": "enacted"
+        }
+      ],
+      "archetype": "guarded-fork"
+    },
+    {
+      "work": "Paul in Greece",
+      "anchors": [
+        "data/bible/dra.txt#ACT 20:2"
+      ],
+      "edition": "Douay-Rheims, American edition, 1899",
+      "start": "s",
+      "states": [
+        {
+          "id": "s",
+          "locator": "ACT 20:2",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "label": "Greece",
+          "scope": "narrative"
+        },
+        {
+          "id": "p",
+          "locator": "ACT 20:3",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "label": "Sail for Syria",
+          "scope": "possibility"
+        },
+        {
+          "id": "a",
+          "locator": "ACT 20:3",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "label": "Decision to return via Macedonia",
+          "scope": "narrative"
+        }
+      ],
+      "transitions": [
+        {
+          "id": "prospect",
+          "locator": "ACT 20:3",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "from": "s",
+          "to": "p",
+          "event": "Sail for Syria",
+          "guard": "original sailing intention",
+          "witness": "Paul in Greece",
+          "mode": "averted"
+        },
+        {
+          "id": "resolution",
+          "locator": "ACT 20:3",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "from": "s",
+          "to": "a",
+          "event": "Decision to return via Macedonia",
+          "guard": "outcome narrated",
+          "witness": "Paul in Greece",
+          "mode": "enacted"
+        }
+      ],
+      "archetype": "guarded-fork"
+    }
+  ],
+  "expectedScenes": [
+    {
+      "width": 960,
+      "height": 272,
+      "marks": [
+        {
+          "id": "s",
+          "x": 96,
+          "y": 80,
+          "shape": "state",
+          "key": 1
+        },
+        {
+          "id": "p",
+          "x": 326,
+          "y": 80,
+          "shape": "state",
+          "key": 2
+        },
+        {
+          "id": "a",
+          "x": 326,
+          "y": 208,
+          "shape": "state",
+          "key": 3
+        },
+        {
+          "id": "prospect",
+          "x": 189.33333333333334,
+          "y": 80,
+          "shape": "predicted",
+          "key": 4
+        },
+        {
+          "id": "resolution",
+          "x": 232.66666666666669,
+          "y": 144,
+          "shape": "enacted",
+          "key": 5
+        }
+      ],
+      "paths": [
+        {
+          "id": "prospect",
+          "points": [
+            [
+              96,
+              80
+            ],
+            [
+              189.33333333333334,
+              80
+            ],
+            [
+              189.33333333333334,
+              80
+            ],
+            [
+              326,
+              80
+            ]
+          ],
+          "style": "predicted"
+        },
+        {
+          "id": "resolution",
+          "points": [
+            [
+              96,
+              80
+            ],
+            [
+              232.66666666666669,
+              80
+            ],
+            [
+              232.66666666666669,
+              208
+            ],
+            [
+              326,
+              208
+            ]
+          ],
+          "style": "enacted"
+        }
+      ],
+      "hits": [
+        [
+          "s"
+        ],
+        [
+          "p"
+        ],
+        [
+          "a"
+        ],
+        [
+          "prospect"
+        ],
+        [
+          "resolution"
+        ]
+      ],
+      "labels": [
+        {
+          "id": "s",
+          "x": 20,
+          "y": 36,
+          "text": "Entry"
+        },
+        {
+          "id": "p",
+          "x": 20,
+          "y": 68,
+          "text": "Destruction in forty days"
+        },
+        {
+          "id": "a",
+          "x": 20,
+          "y": 100,
+          "text": "Destruction withheld"
+        },
+        {
+          "id": "prospect",
+          "x": 20,
+          "y": 132,
+          "text": "warning announced"
+        },
+        {
+          "id": "resolution",
+          "x": 20,
+          "y": 164,
+          "text": "outcome narrated"
+        }
+      ]
+    },
+    {
+      "width": 960,
+      "height": 272,
+      "marks": [
+        {
+          "id": "s",
+          "x": 96,
+          "y": 80,
+          "shape": "state",
+          "key": 1
+        },
+        {
+          "id": "p",
+          "x": 326,
+          "y": 80,
+          "shape": "state",
+          "key": 2
+        },
+        {
+          "id": "a",
+          "x": 326,
+          "y": 208,
+          "shape": "state",
+          "key": 3
+        },
+        {
+          "id": "prospect",
+          "x": 189.33333333333334,
+          "y": 80,
+          "shape": "open",
+          "key": 4
+        },
+        {
+          "id": "resolution",
+          "x": 232.66666666666669,
+          "y": 144,
+          "shape": "enacted",
+          "key": 5
+        }
+      ],
+      "paths": [
+        {
+          "id": "prospect",
+          "points": [
+            [
+              96,
+              80
+            ],
+            [
+              189.33333333333334,
+              80
+            ],
+            [
+              189.33333333333334,
+              80
+            ],
+            [
+              326,
+              80
+            ]
+          ],
+          "style": "open"
+        },
+        {
+          "id": "resolution",
+          "points": [
+            [
+              96,
+              80
+            ],
+            [
+              232.66666666666669,
+              80
+            ],
+            [
+              232.66666666666669,
+              208
+            ],
+            [
+              326,
+              208
+            ]
+          ],
+          "style": "enacted"
+        }
+      ],
+      "hits": [
+        [
+          "s"
+        ],
+        [
+          "p"
+        ],
+        [
+          "a"
+        ],
+        [
+          "prospect"
+        ],
+        [
+          "resolution"
+        ]
+      ],
+      "labels": [
+        {
+          "id": "s",
+          "x": 20,
+          "y": 36,
+          "text": "Request to go"
+        },
+        {
+          "id": "p",
+          "x": 20,
+          "y": 68,
+          "text": "Stay at least ten days"
+        },
+        {
+          "id": "a",
+          "x": 20,
+          "y": 100,
+          "text": "Consents and departs"
+        },
+        {
+          "id": "prospect",
+          "x": 20,
+          "y": 132,
+          "text": "family request granted"
+        },
+        {
+          "id": "resolution",
+          "x": 20,
+          "y": 164,
+          "text": "outcome narrated"
+        }
+      ]
+    },
+    {
+      "width": 960,
+      "height": 272,
+      "marks": [
+        {
+          "id": "s",
+          "x": 96,
+          "y": 80,
+          "shape": "state",
+          "key": 1
+        },
+        {
+          "id": "p",
+          "x": 326,
+          "y": 80,
+          "shape": "state",
+          "key": 2
+        },
+        {
+          "id": "a",
+          "x": 326,
+          "y": 208,
+          "shape": "state",
+          "key": 3
+        },
+        {
+          "id": "prospect",
+          "x": 189.33333333333334,
+          "y": 80,
+          "shape": "averted",
+          "key": 4
+        },
+        {
+          "id": "resolution",
+          "x": 232.66666666666669,
+          "y": 144,
+          "shape": "enacted",
+          "key": 5
+        }
+      ],
+      "paths": [
+        {
+          "id": "prospect",
+          "points": [
+            [
+              96,
+              80
+            ],
+            [
+              189.33333333333334,
+              80
+            ],
+            [
+              189.33333333333334,
+              80
+            ],
+            [
+              326,
+              80
+            ]
+          ],
+          "style": "averted"
+        },
+        {
+          "id": "resolution",
+          "points": [
+            [
+              96,
+              80
+            ],
+            [
+              232.66666666666669,
+              80
+            ],
+            [
+              232.66666666666669,
+              208
+            ],
+            [
+              326,
+              208
+            ]
+          ],
+          "style": "enacted"
+        }
+      ],
+      "hits": [
+        [
+          "s"
+        ],
+        [
+          "p"
+        ],
+        [
+          "a"
+        ],
+        [
+          "prospect"
+        ],
+        [
+          "resolution"
+        ]
+      ],
+      "labels": [
+        {
+          "id": "s",
+          "x": 20,
+          "y": 36,
+          "text": "Greece"
+        },
+        {
+          "id": "p",
+          "x": 20,
+          "y": 68,
+          "text": "Sail for Syria"
+        },
+        {
+          "id": "a",
+          "x": 20,
+          "y": 100,
+          "text": "Decision to return via Macedonia"
+        },
+        {
+          "id": "prospect",
+          "x": 20,
+          "y": 132,
+          "text": "original sailing intention"
+        },
+        {
+          "id": "resolution",
+          "x": 20,
+          "y": 164,
+          "text": "outcome narrated"
+        }
+      ]
+    }
+  ],
+  "tests": [
+    "The warning survives the reprieve.",
+    "No ten-day elapsed duration is generated.",
+    "The proposed sea departure cannot appear as a completed voyage."
+  ]
+}

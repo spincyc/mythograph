@@ -1,0 +1,972 @@
+{
+  "title": "Score · How many knocks, songs and shouts?",
+  "targets": [
+    "performance-score"
+  ],
+  "summary": "The printed direction and the reply can occur one line apart. A count made by a character may exceed the number of printed cues.",
+  "confidence": "Proposed geometry with deterministic Node-tested scene fixtures. Browser typography and interaction need integration tests.",
+  "citations": [
+    {
+      "url": "https://www.folger.edu/explore/shakespeares-works/macbeth/read/2/2/",
+      "type": "primary",
+      "label": "Macbeth · Folger"
+    },
+    {
+      "url": "https://www.folger.edu/explore/shakespeares-works/twelfth-night/read/2/3/",
+      "type": "primary",
+      "label": "Twelfth Night · Folger"
+    },
+    {
+      "url": "https://www.folger.edu/explore/shakespeares-works/julius-caesar/read/1/2/",
+      "type": "primary",
+      "label": "Julius Caesar · Folger"
+    }
+  ],
+  "sources": [
+    "https://www.folger.edu/explore/shakespeares-works/macbeth/read/2/2/",
+    "https://www.folger.edu/explore/shakespeares-works/twelfth-night/read/2/3/",
+    "https://www.folger.edu/explore/shakespeares-works/julius-caesar/read/1/2/"
+  ],
+  "grammar": "performance-score",
+  "evidence": "inferred",
+  "schemaSource": "research/diagrams/grammar-score-concordance.json#/archetypes/0/schema",
+  "inputDiscriminator": "acoustic-score",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "archetype": {
+        "const": "acoustic-score"
+      },
+      "work": {
+        "type": "string",
+        "minLength": 1
+      },
+      "edition": {
+        "type": "string",
+        "minLength": 1
+      },
+      "anchors": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1
+      },
+      "axis": {
+        "type": "string",
+        "enum": [
+          "Folger through-line"
+        ]
+      },
+      "cues": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "lane": {
+              "type": "string",
+              "enum": [
+                "music",
+                "ambient",
+                "imitation",
+                "report"
+              ]
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "direction",
+                "sung",
+                "reported",
+                "interruption",
+                "resumption"
+              ]
+            },
+            "agent": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sound": {
+              "type": "string",
+              "minLength": 1
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "evidence": {
+              "type": "string",
+              "enum": [
+                "primary",
+                "secondary",
+                "inferred",
+                "disputed"
+              ]
+            },
+            "echoOf": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "line",
+            "lane",
+            "kind",
+            "agent",
+            "sound",
+            "locator",
+            "refs",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "archetype",
+      "work",
+      "edition",
+      "anchors",
+      "axis",
+      "cues"
+    ],
+    "additionalProperties": false
+  },
+  "layout": "All coordinates are CSS pixels from the upper left. Scroll below the scene size. Keep the key in a separate pane with 32 px rows and width equal to maximum text advance plus 48 px. Draw only markers on the plot. The focused row owns the full label and locator. Each hit target is a 24 px square centred on its mark. Group intersecting squares into connected components. A hit on a member opens a chooser for that group in original key order. Tab follows key order. Keep x and y fixed during focus or filtering.",
+  "formulae": "Normalize line numbers to x = 80 through 880. The four staves have y = 76, 148, 220 and 292. A tie goes from the reporting cue to the source via a gutter at 340 + 16i. Preserve equal x for coincident cues.",
+  "primitives": {
+    "point": "SVG circle or Canvas arc of radius 5. Fill with paper for report, sighting, predicted, open, requested-dwell, offer and claim. Otherwise use current ink. Always print the semantic shape token in the key.",
+    "segment": "Polyline or moveTo and lineTo for each vertex. Stroke 1.5 px. Dash [5,3] on broken, predicted, open, reported and averted paths. Add an open chevron at directed endpoints. Draw paths first.",
+    "focus": "Use rect or strokeRect of size 18 centred on the anchor with a 2 px stroke and 2 px paper halo.",
+    "key": "SVG text or Canvas fillText at 14 px. Output the same ordered labels and locators as HTML buttons. Scale the backing store by devicePixelRatio and invert the viewport transform before hit testing."
+  },
+  "interaction": {
+    "initial": {
+      "selected": "first mark",
+      "lens": "all",
+      "assumptions": [],
+      "playing": false
+    },
+    "playhead": "Step one key row with no wrap. Stop on manual focus, at end or on reduced motion. A nominal 750 ms per step is interface pacing only.",
+    "lens": "Solo directions, sung lines or reports. Across staves advancing a line must expose all ties.",
+    "assumptionFlip": "Show unassigned reports as hypothetical sounds using hollow marks at their own line. Never synthesize tempo from line numbers.",
+    "persistence": "Recompute derived styles from immutable rows. Keep a hidden selection as a labelled outline. Reset clears lens and assumptions and restores focus by ID. Export the settled scene with key and active assumptions."
+  },
+  "invariants": [
+    "Store order within coincident source positions separately from time in seconds. A source position cannot establish tempo.",
+    "Each echo points to an earlier or same-position source cue in this edition. A report may remain untied if the sound lies outside the excerpt.",
+    "An imitated or reported sound does not require an offstage physical source."
+  ],
+  "examples": [
+    {
+      "work": "Macbeth",
+      "edition": "Folger 2.2",
+      "anchors": [
+        "https://www.folger.edu/explore/shakespeares-works/macbeth/read/2/2/"
+      ],
+      "axis": "Folger through-line",
+      "cues": [
+        {
+          "id": "c1",
+          "locator": "2.2 · 0634",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "line": 634,
+          "lane": "report",
+          "kind": "reported",
+          "agent": "Lady Macbeth",
+          "sound": "owl"
+        },
+        {
+          "id": "c2",
+          "locator": "2.2 · 0649",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "line": 649,
+          "lane": "report",
+          "kind": "reported",
+          "agent": "Lady Macbeth",
+          "sound": "owl and crickets"
+        },
+        {
+          "id": "c3",
+          "locator": "2.2 · after 0702",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "line": 702,
+          "lane": "ambient",
+          "kind": "direction",
+          "agent": "direction",
+          "sound": "knock within"
+        },
+        {
+          "id": "c4",
+          "locator": "2.2 · 0704",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "line": 704,
+          "lane": "report",
+          "kind": "reported",
+          "agent": "Macbeth",
+          "sound": "knocking",
+          "echoOf": "c3"
+        },
+        {
+          "id": "c5",
+          "locator": "2.2 · after 0712",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "line": 712,
+          "lane": "ambient",
+          "kind": "direction",
+          "agent": "direction",
+          "sound": "knock"
+        },
+        {
+          "id": "c6",
+          "locator": "2.2 · 0713",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "line": 713,
+          "lane": "report",
+          "kind": "reported",
+          "agent": "Lady Macbeth",
+          "sound": "knocking",
+          "echoOf": "c5"
+        },
+        {
+          "id": "c7",
+          "locator": "2.2 · after 0717",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "line": 717,
+          "lane": "ambient",
+          "kind": "direction",
+          "agent": "direction",
+          "sound": "knock"
+        },
+        {
+          "id": "c8",
+          "locator": "2.2 · 0718",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "line": 718,
+          "lane": "report",
+          "kind": "reported",
+          "agent": "Lady Macbeth",
+          "sound": "renewal",
+          "echoOf": "c7"
+        },
+        {
+          "id": "c9",
+          "locator": "2.2 · after 0722",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "line": 722,
+          "lane": "ambient",
+          "kind": "direction",
+          "agent": "direction",
+          "sound": "knock"
+        },
+        {
+          "id": "c10",
+          "locator": "2.2 · 0723",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "line": 723,
+          "lane": "report",
+          "kind": "reported",
+          "agent": "Macbeth",
+          "sound": "knocking",
+          "echoOf": "c9"
+        }
+      ],
+      "archetype": "acoustic-score"
+    },
+    {
+      "work": "Twelfth Night",
+      "edition": "Folger 2.3",
+      "anchors": [
+        "https://www.folger.edu/explore/shakespeares-works/twelfth-night/read/2/3/"
+      ],
+      "axis": "Folger through-line",
+      "cues": [
+        {
+          "id": "c1",
+          "locator": "2.3 · 0741",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "line": 741,
+          "lane": "music",
+          "kind": "sung",
+          "agent": "Fool",
+          "sound": "first stanza"
+        },
+        {
+          "id": "c2",
+          "locator": "2.3 · 0749",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "line": 749,
+          "lane": "music",
+          "kind": "sung",
+          "agent": "Fool",
+          "sound": "second stanza"
+        },
+        {
+          "id": "c3",
+          "locator": "2.3 · after 0773",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "line": 773,
+          "lane": "ambient",
+          "kind": "direction",
+          "agent": "direction",
+          "sound": "catch sung"
+        },
+        {
+          "id": "c4",
+          "locator": "2.3 · 0774",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "line": 774,
+          "lane": "report",
+          "kind": "reported",
+          "agent": "Maria",
+          "sound": "commotion",
+          "echoOf": "c3"
+        }
+      ],
+      "archetype": "acoustic-score"
+    },
+    {
+      "work": "Julius Caesar",
+      "edition": "Folger 1.2",
+      "anchors": [
+        "https://www.folger.edu/explore/shakespeares-works/julius-caesar/read/1/2/"
+      ],
+      "axis": "Folger through-line",
+      "cues": [
+        {
+          "id": "c1",
+          "locator": "1.2 · after 0164",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "line": 164,
+          "lane": "ambient",
+          "kind": "direction",
+          "agent": "direction",
+          "sound": "flourish and shout"
+        },
+        {
+          "id": "c2",
+          "locator": "1.2 · 0165",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "line": 165,
+          "lane": "report",
+          "kind": "reported",
+          "agent": "Brutus",
+          "sound": "shouting",
+          "echoOf": "c1"
+        },
+        {
+          "id": "c3",
+          "locator": "1.2 · after 0218",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "line": 218,
+          "lane": "ambient",
+          "kind": "direction",
+          "agent": "direction",
+          "sound": "shout and flourish"
+        },
+        {
+          "id": "c4",
+          "locator": "1.2 · 0219",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "line": 219,
+          "lane": "report",
+          "kind": "reported",
+          "agent": "Brutus",
+          "sound": "general shout",
+          "echoOf": "c3"
+        },
+        {
+          "id": "c5",
+          "locator": "1.2 · 0316",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "line": 316,
+          "lane": "report",
+          "kind": "reported",
+          "agent": "Cassius",
+          "sound": "three shouts"
+        }
+      ],
+      "archetype": "acoustic-score"
+    }
+  ],
+  "expectedScenes": [
+    {
+      "width": 960,
+      "height": 548,
+      "marks": [
+        {
+          "id": "c1",
+          "x": 80,
+          "y": 292,
+          "shape": "reported",
+          "key": 1
+        },
+        {
+          "id": "c2",
+          "x": 214.8314606741573,
+          "y": 292,
+          "shape": "reported",
+          "key": 2
+        },
+        {
+          "id": "c3",
+          "x": 691.2359550561798,
+          "y": 148,
+          "shape": "direction",
+          "key": 3
+        },
+        {
+          "id": "c4",
+          "x": 709.2134831460675,
+          "y": 292,
+          "shape": "reported",
+          "key": 4
+        },
+        {
+          "id": "c5",
+          "x": 781.123595505618,
+          "y": 148,
+          "shape": "direction",
+          "key": 5
+        },
+        {
+          "id": "c6",
+          "x": 790.1123595505619,
+          "y": 292,
+          "shape": "reported",
+          "key": 6
+        },
+        {
+          "id": "c7",
+          "x": 826.0674157303372,
+          "y": 148,
+          "shape": "direction",
+          "key": 7
+        },
+        {
+          "id": "c8",
+          "x": 835.056179775281,
+          "y": 292,
+          "shape": "reported",
+          "key": 8
+        },
+        {
+          "id": "c9",
+          "x": 871.0112359550562,
+          "y": 148,
+          "shape": "direction",
+          "key": 9
+        },
+        {
+          "id": "c10",
+          "x": 880,
+          "y": 292,
+          "shape": "reported",
+          "key": 10
+        }
+      ],
+      "paths": [
+        {
+          "id": "c4",
+          "points": [
+            [
+              709.2134831460675,
+              292
+            ],
+            [
+              709.2134831460675,
+              388
+            ],
+            [
+              691.2359550561798,
+              388
+            ],
+            [
+              691.2359550561798,
+              148
+            ]
+          ],
+          "style": "echo"
+        },
+        {
+          "id": "c6",
+          "points": [
+            [
+              790.1123595505619,
+              292
+            ],
+            [
+              790.1123595505619,
+              420
+            ],
+            [
+              781.123595505618,
+              420
+            ],
+            [
+              781.123595505618,
+              148
+            ]
+          ],
+          "style": "echo"
+        },
+        {
+          "id": "c8",
+          "points": [
+            [
+              835.056179775281,
+              292
+            ],
+            [
+              835.056179775281,
+              452
+            ],
+            [
+              826.0674157303372,
+              452
+            ],
+            [
+              826.0674157303372,
+              148
+            ]
+          ],
+          "style": "echo"
+        },
+        {
+          "id": "c10",
+          "points": [
+            [
+              880,
+              292
+            ],
+            [
+              880,
+              484
+            ],
+            [
+              871.0112359550562,
+              484
+            ],
+            [
+              871.0112359550562,
+              148
+            ]
+          ],
+          "style": "echo"
+        }
+      ],
+      "hits": [
+        [
+          "c1"
+        ],
+        [
+          "c2"
+        ],
+        [
+          "c3"
+        ],
+        [
+          "c4"
+        ],
+        [
+          "c5"
+        ],
+        [
+          "c6"
+        ],
+        [
+          "c7"
+        ],
+        [
+          "c8"
+        ],
+        [
+          "c9"
+        ],
+        [
+          "c10"
+        ]
+      ],
+      "labels": [
+        {
+          "id": "c1",
+          "x": 20,
+          "y": 36,
+          "text": "Lady Macbeth / owl"
+        },
+        {
+          "id": "c2",
+          "x": 20,
+          "y": 68,
+          "text": "Lady Macbeth / owl and crickets"
+        },
+        {
+          "id": "c3",
+          "x": 20,
+          "y": 100,
+          "text": "direction / knock within"
+        },
+        {
+          "id": "c4",
+          "x": 20,
+          "y": 132,
+          "text": "Macbeth / knocking"
+        },
+        {
+          "id": "c5",
+          "x": 20,
+          "y": 164,
+          "text": "direction / knock"
+        },
+        {
+          "id": "c6",
+          "x": 20,
+          "y": 196,
+          "text": "Lady Macbeth / knocking"
+        },
+        {
+          "id": "c7",
+          "x": 20,
+          "y": 228,
+          "text": "direction / knock"
+        },
+        {
+          "id": "c8",
+          "x": 20,
+          "y": 260,
+          "text": "Lady Macbeth / renewal"
+        },
+        {
+          "id": "c9",
+          "x": 20,
+          "y": 292,
+          "text": "direction / knock"
+        },
+        {
+          "id": "c10",
+          "x": 20,
+          "y": 324,
+          "text": "Macbeth / knocking"
+        }
+      ]
+    },
+    {
+      "width": 960,
+      "height": 452,
+      "marks": [
+        {
+          "id": "c1",
+          "x": 80,
+          "y": 76,
+          "shape": "sung",
+          "key": 1
+        },
+        {
+          "id": "c2",
+          "x": 273.93939393939394,
+          "y": 76,
+          "shape": "sung",
+          "key": 2
+        },
+        {
+          "id": "c3",
+          "x": 855.7575757575758,
+          "y": 148,
+          "shape": "direction",
+          "key": 3
+        },
+        {
+          "id": "c4",
+          "x": 880,
+          "y": 292,
+          "shape": "reported",
+          "key": 4
+        }
+      ],
+      "paths": [
+        {
+          "id": "c4",
+          "points": [
+            [
+              880,
+              292
+            ],
+            [
+              880,
+              388
+            ],
+            [
+              855.7575757575758,
+              388
+            ],
+            [
+              855.7575757575758,
+              148
+            ]
+          ],
+          "style": "echo"
+        }
+      ],
+      "hits": [
+        [
+          "c1"
+        ],
+        [
+          "c2"
+        ],
+        [
+          "c3"
+        ],
+        [
+          "c4"
+        ]
+      ],
+      "labels": [
+        {
+          "id": "c1",
+          "x": 20,
+          "y": 36,
+          "text": "Fool / first stanza"
+        },
+        {
+          "id": "c2",
+          "x": 20,
+          "y": 68,
+          "text": "Fool / second stanza"
+        },
+        {
+          "id": "c3",
+          "x": 20,
+          "y": 100,
+          "text": "direction / catch sung"
+        },
+        {
+          "id": "c4",
+          "x": 20,
+          "y": 132,
+          "text": "Maria / commotion"
+        }
+      ]
+    },
+    {
+      "width": 960,
+      "height": 452,
+      "marks": [
+        {
+          "id": "c1",
+          "x": 80,
+          "y": 148,
+          "shape": "direction",
+          "key": 1
+        },
+        {
+          "id": "c2",
+          "x": 85.26315789473685,
+          "y": 292,
+          "shape": "reported",
+          "key": 2
+        },
+        {
+          "id": "c3",
+          "x": 364.2105263157895,
+          "y": 148,
+          "shape": "direction",
+          "key": 3
+        },
+        {
+          "id": "c4",
+          "x": 369.47368421052636,
+          "y": 292,
+          "shape": "reported",
+          "key": 4
+        },
+        {
+          "id": "c5",
+          "x": 880,
+          "y": 292,
+          "shape": "reported",
+          "key": 5
+        }
+      ],
+      "paths": [
+        {
+          "id": "c2",
+          "points": [
+            [
+              85.26315789473685,
+              292
+            ],
+            [
+              85.26315789473685,
+              356
+            ],
+            [
+              80,
+              356
+            ],
+            [
+              80,
+              148
+            ]
+          ],
+          "style": "echo"
+        },
+        {
+          "id": "c4",
+          "points": [
+            [
+              369.47368421052636,
+              292
+            ],
+            [
+              369.47368421052636,
+              388
+            ],
+            [
+              364.2105263157895,
+              388
+            ],
+            [
+              364.2105263157895,
+              148
+            ]
+          ],
+          "style": "echo"
+        }
+      ],
+      "hits": [
+        [
+          "c1"
+        ],
+        [
+          "c2"
+        ],
+        [
+          "c3"
+        ],
+        [
+          "c4"
+        ],
+        [
+          "c5"
+        ]
+      ],
+      "labels": [
+        {
+          "id": "c1",
+          "x": 20,
+          "y": 36,
+          "text": "direction / flourish and shout"
+        },
+        {
+          "id": "c2",
+          "x": 20,
+          "y": 68,
+          "text": "Brutus / shouting"
+        },
+        {
+          "id": "c3",
+          "x": 20,
+          "y": 100,
+          "text": "direction / shout and flourish"
+        },
+        {
+          "id": "c4",
+          "x": 20,
+          "y": 132,
+          "text": "Brutus / general shout"
+        },
+        {
+          "id": "c5",
+          "x": 20,
+          "y": 164,
+          "text": "Cassius / three shouts"
+        }
+      ]
+    }
+  ],
+  "tests": [
+    "There are four knock directions despite verbal echoes.",
+    "Two stanzas precede a catch. Maria’s response does not trigger another catch.",
+    "Two cued clusters coexist with a report of three shouts."
+  ]
+}
