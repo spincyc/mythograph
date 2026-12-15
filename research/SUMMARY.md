@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 461 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 465 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
@@ -133,6 +133,12 @@ Gibson’s trilogy and three related stories separate physical arrivals from bor
 Two route ledgers compare Christian and Christiana at sixteen shared sites. Nine scripture comparisons preserve a disputed Mark citation and offsets in the Douay-Rheims text. This is a sample collation of three witnesses, including an adaptation.
 
 [christian](pilgrims-progress/christian.md) · [christiana](pilgrims-progress/christiana.md) · [series-guide](pilgrims-progress/series-guide.md)
+
+### Wave 39 · Compare the journeys, clocks and voices of Lewis’s Space Trilogy
+
+The Space Trilogy pairs three Canadian digital witnesses with the corresponding British editions. Lewis’s local clocks, the abridgment of That Hideous Strength and the unfinished Dark Tower manuscript each receive separate treatment.
+
+[out-of-the-silent-planet](space-trilogy/out-of-the-silent-planet.md) · [perelandra](space-trilogy/perelandra.md) · [that-hideous-strength](space-trilogy/that-hideous-strength.md) · [series-guide](space-trilogy/series-guide.md)
 
 ## Waves 29–35
 
