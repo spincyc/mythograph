@@ -1,7 +1,8 @@
 {
-  "title": "Afternoon, Bloomsbury & Clarissa's Party (15:30–03:00)",
+  "title": "Afternoon, Bloomsbury & Clarissa's Party",
+  "unit": "part",
   "series": "Mrs Dalloway",
-  "limits": "Closing arc from Big Ben’s 15:30 strike through Elizabeth’s Fleet Street omnibus excursion, Septimus’s 18:00 death in Bloomsbury, and Clarissa’s evening party in Westminster lasting until 03:00.",
+  "limits": "From Elizabeth’s afternoon bus ride to the party and Clarissa’s return to her guests. Clock ranges are approximate. The last chimes in the little room do not establish when the party ends.",
   "sources": [
     "https://en.wikipedia.org/wiki/Mrs_Dalloway",
     "https://www.gutenberg.org/ebooks/71865",
@@ -12,12 +13,15 @@
     "https://en.wikipedia.org/wiki/Regent%27s_Park",
     "https://en.wikipedia.org/wiki/Harley_Street",
     "https://en.wikipedia.org/wiki/Army_%26_Navy_Stores_(United_Kingdom)",
-    "https://en.wikipedia.org/wiki/The_Cenotaph,_Whitehall"
+    "https://en.wikipedia.org/wiki/The_Cenotaph,_Whitehall",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_142",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_73",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_229"
   ],
   "routes": [
     {
       "name": "Elizabeth Dalloway",
-      "time": "15:30–02:30 · Army & Navy, Strand & Fleet St",
+      "time": "~15:30–02:30 · Army & Navy, Strand & Fleet St",
       "stops": [
         "Clarissa’s House (Dean’s Yard)",
         "Victoria Street",
@@ -43,7 +47,7 @@
     },
     {
       "name": "Doris Kilman",
-      "time": "15:30–17:00 · Victoria St & Westminster Abbey",
+      "time": "~15:30–17:00 · Victoria St & Westminster Abbey",
       "stops": [
         "Clarissa’s House (Dean’s Yard)",
         "Victoria Street",
@@ -61,7 +65,7 @@
     },
     {
       "name": "Elizabeth & Miss Kilman",
-      "time": "15:30–16:15 · Dean’s Yard to Army & Navy Stores",
+      "time": "~15:30–16:15 · Dean’s Yard to Army & Navy Stores",
       "members": [
         "Elizabeth Dalloway",
         "Doris Kilman"
@@ -82,40 +86,42 @@
     },
     {
       "name": "Septimus Warren Smith",
-      "time": "15:30–18:00 · Bloomsbury Sitting Room",
+      "time": "~15:30–18:00 · Bloomsbury Sitting Room",
       "stops": [
         "Bloomsbury Lodgings"
       ],
-      "note": "Shares a luminous, lucid hour designing Mrs. Peters’s hat with Rezia in their Bloomsbury room; when Dr. Holmes forces his way up the stairs at 6:00 p.m., Septimus refuses to surrender his soul (‘I’ll give it you!’) and flings himself from the window onto Mrs. Filmer’s area railings.",
+      "note": "Shares a luminous, lucid hour designing Mrs. Peters’s hat with Rezia in their Bloomsbury room; when Dr. Holmes forces his way up the stairs toward six, Septimus refuses to surrender his soul (‘I’ll give it you!’) and flings himself from the window onto Mrs. Filmer’s area railings.",
       "refs": [
         0,
         1,
         2,
         3,
-        4
+        4,
+        10
       ]
     },
     {
       "name": "Lucrezia Warren Smith",
-      "time": "15:30–19:00 · Bloomsbury Sitting Room",
+      "time": "~15:30–19:00 · Bloomsbury Sitting Room",
       "stops": [
         "Bloomsbury Lodgings"
       ],
-      "note": "Laughs beside Septimus over the hat-box—feeling him wholly himself again for the last time—tries to block Dr. Holmes on the stairs, and is given a sweet sleeping draught after Septimus’s fatal fall as the ambulance bell rings outside.",
+      "note": "Laughs beside Septimus over the hat-box—feeling him wholly himself again for the last time—tries to block Dr. Holmes on the stairs, and is given a sweet sleeping draught after Septimus’s fatal fall as the clock strikes six.",
       "refs": [
         0,
         1,
         2,
-        4
+        4,
+        10
       ]
     },
     {
       "name": "Dr. Holmes",
-      "time": "18:00–18:45 · Bloomsbury Lodgings",
+      "time": "~18:00–18:45 · Bloomsbury Lodgings",
       "stops": [
         "Bloomsbury Lodgings"
       ],
-      "note": "Septimus’s bluff, uncomprehending general practitioner who brushes past Rezia up the Bloomsbury stairs at 6:00 p.m., shouts ‘The coward!’ as Septimus leaps, and administers a sedative to Rezia.",
+      "note": "Septimus’s bluff, uncomprehending general practitioner who brushes past Rezia up the Bloomsbury stairs toward six, shouts ‘The coward!’ as Septimus leaps, and administers a sedative to Rezia.",
       "refs": [
         0,
         1,
@@ -125,7 +131,7 @@
     },
     {
       "name": "Peter Walsh",
-      "time": "17:30–03:00 · Bloomsbury Hotel to Westminster Party",
+      "time": "~17:30 to the end of the party · Bloomsbury Hotel to Westminster Party",
       "stops": [
         "Bloomsbury Hotel",
         "Tottenham Court Road",
@@ -133,18 +139,20 @@
         "Whitehall (The Cenotaph)",
         "Clarissa’s House (Dean’s Yard)"
       ],
-      "note": "Reads Clarissa’s note at his Bloomsbury hotel, hears the ambulance bell carrying Septimus race down Tottenham Court Road (‘one of the triumphs of civilisation’), dines with the Morris family, and walks south through the golden June dusk to Clarissa’s party—waiting at the end in terror and ecstasy as Clarissa reappears.",
+      "note": "Reads Clarissa’s note at his Bloomsbury hotel, hears an ambulance on Tottenham Court Road (‘one of the triumphs of civilisation’), dines with the Morris family, and walks south through the golden June dusk to Clarissa’s party—waiting at the end in terror and ecstasy as Clarissa reappears.",
       "refs": [
         0,
         1,
         2,
         3,
-        4
+        4,
+        11,
+        12
       ]
     },
     {
       "name": "Sir William Bradshaw",
-      "time": "21:45–01:30 · Harley St to Clarissa’s Party",
+      "time": "~21:45–01:30 · Harley St to Clarissa’s Party",
       "stops": [
         "Harley Street (Bradshaw’s Clinic)",
         "Regent Street",
@@ -162,7 +170,7 @@
     },
     {
       "name": "Miss Helena Parry",
-      "time": "21:00–23:30 · Kensington to Clarissa’s Party",
+      "time": "~21:00–23:30 · Kensington to Clarissa’s Party",
       "stops": [
         "Kensington",
         "Clarissa’s House (Dean’s Yard)"
@@ -177,7 +185,7 @@
     },
     {
       "name": "Sally Seton (Lady Rosseter)",
-      "time": "21:30–03:00 · Clarissa’s Party",
+      "time": "~21:30 to the end of the party · Clarissa’s Party",
       "stops": [
         "Clarissa’s House (Dean’s Yard)"
       ],
@@ -191,7 +199,7 @@
     },
     {
       "name": "Clarissa Dalloway",
-      "time": "15:30–03:00 · Hosting the Westminster Party",
+      "time": "~15:30 to the end of the party · Hosting the Westminster Party",
       "stops": [
         "Clarissa’s House (Dean’s Yard)"
       ],
@@ -201,12 +209,13 @@
         1,
         2,
         3,
-        4
+        4,
+        10
       ]
     },
     {
       "name": "Richard Dalloway",
-      "time": "15:30–03:00 · Parliamentary Committee & Party",
+      "time": "~15:30 to the end of the party · Parliamentary Committee & Party",
       "stops": [
         "Clarissa’s House (Dean’s Yard)",
         "Big Ben & Parliament",
@@ -222,7 +231,7 @@
     },
     {
       "name": "Hugh Whitbread",
-      "time": "21:30–02:00 · Clarissa’s Party",
+      "time": "~21:30–02:00 · Clarissa’s Party",
       "stops": [
         "Clarissa’s House (Dean’s Yard)"
       ],
@@ -236,7 +245,7 @@
     },
     {
       "name": "Clarissa’s Evening Party",
-      "time": "21:00–03:00 · Westminster Drawing Room",
+      "time": "~21:00 to the end of the party · Westminster Drawing Room",
       "members": [
         "Clarissa Dalloway",
         "Richard Dalloway",

@@ -1,7 +1,8 @@
 {
-  "title": "Morning Walks & The Motor Car (10:00–11:30)",
+  "title": "Morning Walks & The Motor Car",
+  "unit": "part",
   "series": "Mrs Dalloway",
-  "limits": "Opening morning sequence from Big Ben’s 10:00 chime through Peter Walsh’s 11:30 departure from Westminster, synchronized across Bond Street, Buckingham Palace, and Regent’s Park.",
+  "limits": "From Clarissa’s flower errand through Peter’s departure at half past eleven. Eleven strikes during the skywriting. Clock ranges are approximate. The last chimes in the little room do not establish when the party ends.",
   "sources": [
     "https://en.wikipedia.org/wiki/Mrs_Dalloway",
     "https://www.gutenberg.org/ebooks/71865",
@@ -12,12 +13,17 @@
     "https://en.wikipedia.org/wiki/Regent%27s_Park",
     "https://en.wikipedia.org/wiki/Harley_Street",
     "https://en.wikipedia.org/wiki/Army_%26_Navy_Stores_(United_Kingdom)",
-    "https://en.wikipedia.org/wiki/The_Cenotaph,_Whitehall"
+    "https://en.wikipedia.org/wiki/The_Cenotaph,_Whitehall",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_142",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_19",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_29",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_30",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_73"
   ],
   "routes": [
     {
       "name": "Clarissa Dalloway",
-      "time": "10:00–11:30 · Westminster to Bond St & Home",
+      "time": "~10:00–11:30 · Westminster to Bond St & Home",
       "stops": [
         "Clarissa’s House (Dean’s Yard)",
         "Victoria Street",
@@ -34,19 +40,20 @@
         "Victoria Street",
         "Clarissa’s House (Dean’s Yard)"
       ],
-      "note": "Walks out on a fresh June morning remembering Bourton, crosses Victoria Street as Big Ben strikes ten, meets Hugh Whitbread in St. James’s Park, pauses outside Hatchards on Piccadilly, buys sweet peas and delphiniums at Mulberry’s when the motor car backfires, returns home to learn Richard is lunching alone with Lady Bruton, and is surprised by Peter Walsh while mending her green silk dress.",
+      "note": "Walks out on a fresh June morning remembering Bourton, crosses Victoria Street as Big Ben sounds, meets Hugh Whitbread in St. James’s Park, pauses outside Hatchards on Piccadilly, buys sweet peas and delphiniums at Mulberry’s when the motor car backfires, returns home to learn Richard is lunching alone with Lady Bruton, and is surprised by Peter Walsh while mending her green silk dress.",
       "refs": [
         0,
         1,
         2,
         3,
         4,
-        5
+        5,
+        10
       ]
     },
     {
-      "name": "The Prime Minister’s Motor Car",
-      "time": "10:30–10:55 · Bond St to Buckingham Palace",
+      "name": "The Motor Car",
+      "time": "~10:30–11:00 · Bond St to Buckingham Palace",
       "members": [],
       "stops": [
         "Mulberry’s Florist (Bond St)",
@@ -61,12 +68,13 @@
         2,
         3,
         4,
-        5
+        5,
+        11
       ]
     },
     {
       "name": "The Skywriting Aeroplane",
-      "time": "10:45–11:15 · Buckingham Palace to Greenwich",
+      "time": "Around 11:00 · London",
       "members": [],
       "stops": [
         "Mulberry’s Florist (Bond St)",
@@ -76,19 +84,21 @@
         "St. Paul’s Cathedral",
         "Greenwich Approach (Skywriting Exit)"
       ],
-      "note": "Cuts loops of white advertising smoke over the Mall, Trafalgar Square, Regent’s Park, and St. Paul’s, drawing every walker’s gaze upward in an aerial transition from Clarissa’s consciousness to Septimus’s.",
+      "note": "The bells strike eleven while smoke dissolves over the Mall. Mrs Coates guesses Glaxo, Mrs Bletchley suggests Kreemo, and Mr Bowley says toffee. The stops mark observers’ viewpoints.",
       "refs": [
         0,
         1,
         2,
         3,
         4,
-        6
+        6,
+        12,
+        13
       ]
     },
     {
       "name": "Septimus Warren Smith",
-      "time": "10:30–11:30 · Bond St to Regent’s Park",
+      "time": "~10:30–11:30 · Bond St to Regent’s Park",
       "stops": [
         "Mulberry’s Florist (Bond St)",
         "Oxford Circus",
@@ -104,12 +114,13 @@
         2,
         4,
         5,
-        6
+        6,
+        10
       ]
     },
     {
       "name": "Lucrezia Warren Smith",
-      "time": "10:30–11:30 · Bond St to Regent’s Park",
+      "time": "~10:30–11:30 · Bond St to Regent’s Park",
       "stops": [
         "Mulberry’s Florist (Bond St)",
         "Oxford Circus",
@@ -124,12 +135,13 @@
         1,
         2,
         4,
-        6
+        6,
+        10
       ]
     },
     {
       "name": "The Warren Smiths",
-      "time": "10:30–11:30 · Bond St to Regent’s Park",
+      "time": "~10:30–11:30 · Bond St to Regent’s Park",
       "members": [
         "Septimus Warren Smith",
         "Lucrezia Warren Smith"
@@ -153,7 +165,7 @@
     },
     {
       "name": "Hugh Whitbread",
-      "time": "10:15–11:15 · St. James’s Park to Marylebone",
+      "time": "~10:15–11:15 · St. James’s Park to Marylebone",
       "stops": [
         "St. James’s Park",
         "Harley Street (Bradshaw’s Clinic)"
@@ -168,22 +180,23 @@
     },
     {
       "name": "Peter Walsh",
-      "time": "11:00–11:30 · Unexpected Visit at Dean’s Yard",
+      "time": "~11:00–11:30 · Unexpected Visit at Dean’s Yard",
       "stops": [
         "Clarissa’s House (Dean’s Yard)"
       ],
-      "note": "Calls unannounced on Clarissa at 11:00 just off the boat from India, clicking his horn-handled pocket-knife, confessing his love for Daisy, breaking down in tears on Clarissa’s sofa, and leaving abruptly when Elizabeth enters and Big Ben strikes 11:30.",
+      "note": "Calls unannounced on Clarissa before 11:30 just off the boat from India, clicking his horn-handled pocket-knife, confessing his love for Daisy, breaking down in tears on Clarissa’s sofa, and leaving abruptly when Elizabeth enters and Big Ben strikes 11:30.",
       "refs": [
         0,
         1,
         2,
         3,
-        4
+        4,
+        14
       ]
     },
     {
       "name": "Richard Dalloway",
-      "time": "10:30–11:30 · Westminster Morning Committee",
+      "time": "~10:30–11:30 · Westminster Morning Committee",
       "stops": [
         "Clarissa’s House (Dean’s Yard)",
         "Big Ben & Parliament"
@@ -198,7 +211,7 @@
     },
     {
       "name": "Maisie Johnson",
-      "time": "11:05–11:30 · Regent’s Park",
+      "time": "~11:05–11:30 · Regent’s Park",
       "stops": [
         "Regent’s Park",
         "Broad Walk",

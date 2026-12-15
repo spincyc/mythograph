@@ -12,9 +12,10 @@
     "https://en.wikipedia.org/wiki/The_Fall_of_Hyperion_(novel)",
     "https://en.wikipedia.org/wiki/Endymion_(Simmons_novel)",
     "https://en.wikipedia.org/wiki/The_Rise_of_Endymion",
-    "https://hyperioncantos.fandom.com/wiki/Timeline"
+    "https://hyperioncantos.fandom.com/wiki/Timeline",
+    "https://www.penguinrandomhouse.com/books/167466/endymion-by-dan-simmons/ebook/"
   ],
-  "note": "Simmons's quartet explicitly fractures linear time via retrograde Time Tombs, Rachel Weintraub's 26-year backward Merlin Sickness, relativistic Time-Debt romances, Martin Silenus's cryo-leaps, Aenea's 274-year Sphinx jump, and a far-future Shrike sent backward.",
+  "note": "AF counts years since the Fall of the WorldWeb. The 274 years before Raul’s quest include Aenea’s childhood. Her passage through the Sphinx spans about 262 years on this calendar.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -549,7 +550,7 @@
     },
     {
       "id": "aenea-enters-sphinx",
-      "name": "Aenea Jumps 274 Years Ahead",
+      "name": "Aenea Enters the Sphinx",
       "t": 312,
       "segment": "pax-era",
       "date": "c. 2744 AD (12 AF)",
@@ -560,7 +561,12 @@
       "books": [
         "Endymion"
       ],
-      "note": "Brawne Lamia's daughter steps into the Sphinx's time tide, leaping straight across the Pax era to 3006 AD."
+      "note": "At about twelve, Aenea enters the Sphinx. Her departure around 12 AF is an estimate from her age and the Fall.",
+      "certainty": "inferred",
+      "refs": [
+        3,
+        6
+      ]
     },
     {
       "id": "hoyt-pope-julius",
@@ -589,7 +595,11 @@
       "books": [
         "Endymion"
       ],
-      "note": "Sent by ancient Martin Silenus, Raul Endymion and android A. Bettik spirit Aenea away from Pax occupation troops."
+      "note": "Raul and A. Bettik meet Aenea 274 years after the Fall, about 262 calendar years after her departure.",
+      "refs": [
+        3,
+        6
+      ]
     },
     {
       "id": "river-tethys-flight",
@@ -865,13 +875,13 @@
       "from": "aenea-enters-sphinx",
       "to": "aenea-emerges-sphinx",
       "kind": "time-jump",
-      "certainty": "canonical",
-      "label": "+274 yr jump",
-      "shortLabel": "+274 yr jump",
+      "certainty": "inferred",
+      "label": "About 262 years",
+      "shortLabel": "≈262 years",
       "books": [
         "Endymion"
       ],
-      "note": "Aenea leaps instantaneously from post-Fall Hyperion to 3006 AD."
+      "note": "From about 12 AF to 274 AF, approximately 262 years pass outside the Sphinx."
     },
     {
       "from": "aenea-emerges-sphinx",

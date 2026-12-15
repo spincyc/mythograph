@@ -13,7 +13,9 @@
     "https://en.wikipedia.org/wiki/The_Power_That_Preserves",
     "https://en.wikipedia.org/wiki/The_Wounded_Land",
     "https://en.wikipedia.org/wiki/Fatal_Revenant",
-    "https://en.wikipedia.org/wiki/The_Last_Dark"
+    "https://en.wikipedia.org/wiki/The_Last_Dark",
+    "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=9",
+    "https://www.stephenrdonaldson.com/281776FatalRevenantChapter1a.pdf#page=3"
   ],
   "note": "The paradigmatic dual-axis time-dilation warp",
   "warp": {
@@ -439,10 +441,15 @@
       "books": [
         "Fatal Revenant"
       ],
-      "note": "Berek Heartthew learns the Seven Words of Power and founds the Old Lords; Linden later arrives here via a 10,000-year Caesure.",
+      "note": "During the visit to Berek, the Theomach teaches him the Seven Words of Power. Berek will make the first Staff of Law.",
       "tRange": [
         16,
         34
+      ],
+      "refs": [
+        5,
+        7,
+        8
       ]
     },
     {
@@ -716,8 +723,27 @@
       "note": "Linden meets Anele, Stave, and Liand beneath Kevin's Dirt as Joan's tortured ring rips destructive Caesures across the Land."
     },
     {
+      "id": "tc-staff-recovered",
+      "name": "Linden Recovers Her Staff",
+      "t": 629,
+      "segment": "last-chronicles",
+      "date": "Over 3,000 Land years back",
+      "era": "last-chronicles",
+      "track": "arch-timewarden",
+      "kind": "jump",
+      "major": true,
+      "books": [
+        "The Runes of the Earth"
+      ],
+      "note": "In The Runes of the Earth, a caesure takes Linden and her companions back more than 3,000 years. She recovers the Staff of Law from its Waynhim guardians.",
+      "refs": [
+        7,
+        8
+      ]
+    },
+    {
       "id": "tc-caesure-jump",
-      "name": "Linden's 10,000-Yr Caesure",
+      "name": "Linden Visits Berek",
       "t": 636,
       "segment": "last-chronicles",
       "date": "Final Age → −10k Yrs",
@@ -728,7 +754,12 @@
       "books": [
         "Fatal Revenant"
       ],
-      "note": "Defying the Law of Time, Linden plunges into a Caesure to retrieve the Staff of Law from Berek Halfhand's ancient era."
+      "note": "Linden already has the Staff when Fatal Revenant opens. The apparent Covenant and Jeremiah take her to Berek’s era, around 10,000 years in the past.",
+      "refs": [
+        5,
+        7,
+        8
+      ]
     },
     {
       "id": "tc-covenant-reborn",
@@ -743,7 +774,12 @@
       "books": [
         "Fatal Revenant"
       ],
-      "note": "Returning from the 10,000-year past with the Staff, Linden shatters the Law of Time to restore Covenant to mortal life—waking the Worm."
+      "note": "After returning to her own age, Linden uses her Staff, white gold and the krill to restore Covenant to life in Andelain.",
+      "refs": [
+        5,
+        7,
+        8
+      ]
     },
     {
       "id": "tc-lost-deep",
@@ -869,7 +905,7 @@
       "books": [
         "Fatal Revenant"
       ],
-      "note": "Linden rides a Caesure backward 10,000 years to Berek Halfhand's era in Fatal Revenant."
+      "note": "The visit to Berek in Fatal Revenant follows the recovery of the Staff in The Runes of the Earth."
     },
     {
       "from": "tc-berek-staff",
@@ -881,7 +917,7 @@
       "books": [
         "Fatal Revenant"
       ],
-      "note": "Linden returns to the Final Age bearing the ancient Staff of Law."
+      "note": "Linden returns from Berek’s era and sets out to find the krill in Andelain."
     },
     {
       "from": "tc-covenant-reborn",
@@ -908,6 +944,17 @@
         "The Last Dark"
       ],
       "note": "Jeremiah's construct mends the Arch of Time."
+    },
+    {
+      "to": "tc-staff-recovered",
+      "kind": "causal",
+      "label": "Over 3,000 years back",
+      "shortLabel": "Staff recovered",
+      "books": [
+        "The Runes of the Earth"
+      ],
+      "note": "Linden uses a caesure to reach the time when the Staff was lost.",
+      "from": "tc-runes-caesures"
     }
   ]
 }

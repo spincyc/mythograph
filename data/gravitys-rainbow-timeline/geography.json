@@ -13,9 +13,11 @@
     "https://en.wikipedia.org/wiki/Mittelwerk",
     "https://en.wikipedia.org/wiki/Potsdam_Conference",
     "https://en.wikipedia.org/wiki/Herero_and_Nama_genocide",
-    "https://en.wikipedia.org/wiki/L%C3%BCneburg_Heath"
+    "https://en.wikipedia.org/wiki/L%C3%BCneburg_Heath",
+    "https://muse.jhu.edu/pub/1/article/971370/pdf#page=10",
+    "https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/1942-1945/liberation-of-dora-mittelbau"
   ],
-  "note": "Its nine-month wartime spine",
+  "note": "The central action spans nine months. Earlier events surface in recollections across several parts. The historical date for the liberation of Dora is separate from Pökler’s fictional visit.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -193,7 +195,7 @@
     },
     {
       "id": "part2-casino",
-      "label": "Part II · Riviera & 00000",
+      "label": "Riviera, Dora & V-E Day",
       "dates": "Jan – May 8, 1945",
       "t0": 300,
       "t1": 400,
@@ -263,6 +265,13 @@
       "sublabel": "Statistics & resistance",
       "kind": "faction",
       "tint": "#6a3c85"
+    },
+    {
+      "id": "history",
+      "label": "Historical context",
+      "sublabel": "Mittelbau-Dora",
+      "kind": "world",
+      "tint": "#565652"
     }
   ],
   "spans": [
@@ -284,12 +293,13 @@
       "label": "Pökler's Yearly Ilse Visits",
       "track": "pokler-cinema",
       "t0": 156,
-      "t1": 430,
+      "t1": 182,
       "kind": "cycle",
       "books": [
         "Part III: In the Zone"
       ],
-      "note": "1937–May 1945 — Weissmann doles out yearly summer visits with a girl who may or may not be Ilse at Zwölfkinder."
+      "note": "Weissmann arranges summer visits at Zwölfkinder. Pökler doubts whether he sees the same girl each year. The end of the visits is approximate.",
+      "certainty": "inferred"
     },
     {
       "id": "sp-3",
@@ -521,6 +531,44 @@
       "note": "Narrated out of chronological order at the climax of Part IV: on Easter Sunday 1945, Captain Blicero seals young Gottfried inside an Imipolex G shroud and launches Rocket 00000 skyward."
     },
     {
+      "id": "gr-dora-visit",
+      "name": "Pökler Visits Dora",
+      "t": 368,
+      "segment": "part2-casino",
+      "date": "Early April 1945 (est.)",
+      "era": "part2-casino",
+      "track": "pokler-cinema",
+      "kind": "revelation",
+      "major": true,
+      "books": [
+        "Part III: In the Zone"
+      ],
+      "note": "In a Part III flashback, Pökler enters Dora as US troops approach. He sees the suffering of the prisoners whose labor sustained his work and leaves his wedding ring with a dying woman.",
+      "certainty": "inferred",
+      "refs": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "gr-dora-liberation",
+      "name": "US Forces Liberate Dora",
+      "t": 376,
+      "segment": "part2-casino",
+      "date": "Apr 11, 1945",
+      "era": "part2-casino",
+      "track": "history",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Part III: In the Zone"
+      ],
+      "note": "Historical context. The US 3rd Armored Division reaches Mittelbau-Dora. The SS has already evacuated most of the prisoners.",
+      "refs": [
+        8
+      ]
+    },
+    {
       "id": "gr-zurich-veday",
       "name": "Zurich Jamf Dossier & V-E Day",
       "t": 388,
@@ -549,21 +597,6 @@
         "Part III: In the Zone"
       ],
       "note": "Inside the subterranean Mittelwerk V-2 factory beneath the Harz Mountains, Slothrop dodges Major Duane Marvy's Mothers while hunting clues to the 00000 Schwarzgerät."
-    },
-    {
-      "id": "gr-dora-liberation",
-      "name": "Pökler Liberates Camp Dora",
-      "t": 428,
-      "segment": "part3-zone",
-      "date": "May 1945",
-      "era": "part3-zone",
-      "track": "pokler-cinema",
-      "kind": "revelation",
-      "major": true,
-      "books": [
-        "Part III: In the Zone"
-      ],
-      "note": "Confronting the slave-labor horror next to his Mittelwerk desk, Franz Pökler slips his wedding ring onto the finger of a dying woman in Camp Dora before wandering to Zwölfkinder."
     },
     {
       "id": "gr-brocken-balloon",

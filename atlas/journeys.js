@@ -227,20 +227,52 @@ const Journeys = ((map, labelsMod) => {
   }
 
   function legs(data, route) {
+    if (data.geography.chart === "genealogy" || data.geography.chart === "timeline") return [];
     const entry = getSegCacheEntry(data);
     return route.stops.slice(1).map((end, i) => segment(data, route.stops[i], end, route.name, entry));
   }
 
+  // Follow only recorded branches whose endpoints belong to this tour,
+  // including nonconsecutive stops.
+  function pedigreeBranches(geom, names) {
+    const selected = (seg) => names.has(seg.node.name);
+    const branches = geom.edges.filter((e) =>
+      e.certainty !== "false-belief" && names.has(e.fromNode.name) && names.has(e.toNode.name)
+    );
+    for (const union of geom.unions) {
+      if (union.certainty === "false-belief") continue;
+      const partners = union.partnerSegs.filter(selected);
+      const children = union.childSegs.filter(selected);
+      if (!partners.length || partners.length + children.length < 2) continue;
+      for (const seg of [...partners, ...children]) branches.push({ d: seg.d, pts: seg.pts, union: true });
+    }
+    return branches;
+  }
+
   function bounds(data, routes) {
     if (!routes.length) return world;
-    const points = routes.flatMap((r) => [position(data, r.stops[0]), ...legs(data, r).flat()]);
+    // Timeline coordinates only have meaning with their scales, track labels
+    // and (for cycles) the channels above and below the events.
+    if (data.geography.chart === "timeline") return world;
+    const pedigree = data.geography.chart === "genealogy" ? map.prepareWorld(data) : null;
+    const points = pedigree
+      ? routes.flatMap((route) => {
+          const names = new Set(route.stops);
+          const selected = pedigree.nodes.filter((n) => names.has(n.name));
+          return [
+            ...selected.flatMap(({ _rect: r }) => [[r.x, r.y], [r.x + r.w, r.y + r.h]]),
+            ...pedigreeBranches(pedigree, names).flatMap((branch) => branch.pts),
+          ];
+        })
+      : routes.flatMap((r) => [position(data, r.stops[0]), ...legs(data, r).flat()]);
+    if (!points.length) return world;
     const xs = points.map((p) => p[0]),
       ys = points.map((p) => p[1]);
     const left = Math.min(...xs),
       top = Math.min(...ys),
       w = Math.max(...xs) - left,
       h = Math.max(...ys) - top;
-    if (data.geography.panels) {
+    if (pedigree || data.geography.panels) {
       const panel = Object.values(data.places.regions).find(([a, b, pw, ph]) =>
         points.every(([x, y]) => x >= a && y >= b && x <= a + pw && y <= b + ph),
       );
@@ -496,6 +528,51 @@ const Journeys = ((map, labelsMod) => {
     return { addBox, addList, score };
   }
 
+  // The ordinary label pass skips diagram stops because their type is rendered
+  // by the chart itself. Feed the same geometry into both badge renderers.
+  function diagramLayout(data, routes, c) {
+    const geom = map.prepareWorld(data);
+    const cards = new Map();
+    const boxes = [];
+    const highlights = [];
+    if (c.genealogy) {
+      for (const { name, _rect: r } of geom.nodes) {
+        cards.set(name, r);
+        boxes.push([r.x, r.y, r.x + r.w, r.y + r.h]);
+      }
+      for (const band of geom.bands) boxes.push([band.left, band.top, band.right, band.top + 19]);
+      for (const a of geom.annotations) {
+        const [x, y] = a.at;
+        boxes.push([x, y, x + a.width, y + a.h]);
+      }
+      for (const [x, y] of [...geom.edges.map((e) => e.mid), ...geom.unions.map((u) => u.at)]) {
+        boxes.push([x - 6, y - 6, x + 6, y + 6]);
+      }
+      routes.forEach((route, index) => {
+        const stroke = route.color || color(index, c);
+        for (const branch of pedigreeBranches(geom, new Set(route.stops))) {
+          if (branch.union ? !c.layers.unions : !c.layers.edges) continue;
+          highlights.push({
+            d: branch.d || pointsToPath(branch.pts, false),
+            stroke,
+            overlay: !!branch._overlay,
+            minZoom: branch.minZoom ?? 1,
+            routeIdx: route._origIdx ?? index,
+          });
+        }
+      });
+    } else {
+      for (const event of geom.events) {
+        if (event._labelBox) boxes.push(event._labelBox);
+        const [x, y] = event.at;
+        boxes.push([x - 7, y - 7, x + 7, y + 7]);
+      }
+      for (const span of geom.spans) if (span._box) boxes.push(span._box);
+      if (geom.isV2) boxes.push([0, 0, geom.plotLeft, world[3]]);
+    }
+    return { cards, boxes, highlights };
+  }
+
   // Compute full geometric layout for legs, chevrons, presence rings, pins, and conflict-free badges.
   // Shared identically by SVG overlay/sheet export AND live 60fps Canvas2D renderer!
   function compute(data, routes, c, unit, options = {}) {
@@ -506,6 +583,8 @@ const Journeys = ((map, labelsMod) => {
     const labelScale = options.labelScale ?? Math.min(1, (data.layout?.printLabelBase ?? 0.25) + box[2] / 1250);
     const badgeMode = options.badgeMode || (routes.length === 1 && !options.forceLetters ? "numbers" : "letters");
     const buildSvgPaths = options.buildSvgPaths !== false;
+    const diagram = c.genealogy || c.timeline ? diagramLayout(data, routes, c) : null;
+    if (diagram) unit = Math.min(1, Math.max(0.64, unit));
     const cacheEntry = getSegCacheEntry(data);
 
     // 1. Resolve area-within-area containment & gather effective legs without artificial back/forth shuttles.
@@ -518,6 +597,10 @@ const Journeys = ((map, labelsMod) => {
 
     routes.forEach((route, ri) => {
       const stops = route.stops;
+      if (diagram) {
+        for (const name of stops) standaloneStops.add(name);
+        return;
+      }
       const fullStops = route.fullStops || stops;
       const L = stops.length;
       const absorbedInto = absorbedByRoute[ri];
@@ -790,11 +873,12 @@ const Journeys = ((map, labelsMod) => {
     const nameIndex = new Map();
     for (let i = 0; i < allNames.length; i++) nameIndex.set(allNames[i], i);
 
-    const totalStatic = blockedLabels.length + blockedMarkers.length + stopList.length + blockedTitles.length;
+    const totalStatic = blockedLabels.length + blockedMarkers.length + stopList.length + blockedTitles.length + (diagram?.boxes.length || 0);
     const staticGrid = createTaggedBoxGrid(totalStatic);
     staticGrid.addList(blockedLabels, 260, 4);
     staticGrid.addList(blockedMarkers, 180, 3);
     staticGrid.addList(blockedTitles, 120, 1.8);
+    if (diagram) staticGrid.addList(diagram.boxes, 1600, 20);
     const pinPad = 3 * unit;
     for (let i = 0; i < stopList.length; i++) {
       const p = stopList[i].pos;
@@ -816,7 +900,8 @@ const Journeys = ((map, labelsMod) => {
       }
     }
 
-    const radiiBuf = new Float64Array(5);
+    // Dense event labels occasionally occupy the entire first five rings.
+    const radiiBuf = new Float64Array(c.timeline ? 8 : 5);
 
     for (let si = 0; si < stopList.length; si++) {
       const s = stopList[si];
@@ -837,7 +922,8 @@ const Journeys = ((map, labelsMod) => {
       const halfW = pillWidth * 0.5;
       const halfH = r;
 
-      let clampBox = box;
+      const offscreen = x < box[0] || x > box[0] + box[2] || y < box[1] || y > box[1] + box[3];
+      let clampBox = diagram && offscreen ? world : box;
       if (cells) {
         for (let ci = 0; ci < cells.length; ci++) {
           const cell = cells[ci];
@@ -851,7 +937,8 @@ const Journeys = ((map, labelsMod) => {
       const minX = clampBox[0] + pad, maxX = clampBox[0] + clampBox[2] - pad;
       const minY = clampBox[1] + halfH + 3 * unit, maxY = clampBox[1] + clampBox[3] - halfH - 3 * unit;
 
-      const extraR = s.isRingAnchored ? s.ringRadius * 0.72 : 0;
+      const card = diagram?.cards.get(s.name);
+      const extraR = c.timeline ? 8 : s.isRingAnchored ? s.ringRadius * 0.72 : 0;
       let bestU = Math.min(maxX, Math.max(minX, x + 1.9 * r + extraR));
       let bestV = Math.min(maxY, Math.max(minY, y - 1.5 * r));
       let bestScore = Infinity;
@@ -861,13 +948,40 @@ const Journeys = ((map, labelsMod) => {
       radiiBuf[2] = 3.35 * r + extraR;
       radiiBuf[3] = 4.25 * r + extraR;
       radiiBuf[4] = 5.2 * r + extraR;
+      if (c.timeline) {
+        radiiBuf[5] = 6.2 * r + extraR;
+        radiiBuf[6] = 7.2 * r + extraR;
+        radiiBuf[7] = 8.2 * r + extraR;
+      }
 
       const padR = Math.max(halfW, halfH) + 2.5 * unit;
       const padR2 = padR * padR;
       const candHalfW = halfW + unit;
       const candHalfH = halfH + unit;
 
-      outer: for (let ri = 0; ri < 5; ri++) {
+      // Put a pedigree tab against an outside edge. Never send its leader
+      // through the card or clamp an offscreen figure into a cropped view.
+      if (card) {
+        const gap = unit * 1.5;
+        const left = card.x + halfW, right = card.x + card.w - halfW;
+        const top = card.y - halfH - gap, bottom = card.y + card.h + halfH + gap;
+        const slots = [
+          [left, top], [right, top], [left, bottom], [right, bottom],
+          [card.x - halfW - gap, card.cy], [card.x + card.w + halfW + gap, card.cy],
+        ];
+        for (const [u, v] of slots) {
+          const area = [u - candHalfW, v - candHalfH, u + candHalfW, v + candHalfH];
+          const clipped = u < minX || v < minY || u > maxX || v > maxY;
+          const score = placedGrid.score(...area) + staticGrid.score(...area) + (clipped ? 1000 : 0);
+          if (score < bestScore) {
+            bestScore = score;
+            bestU = round(u);
+            bestV = round(v);
+          }
+          if (!score) break;
+        }
+      }
+      outer: for (let ri = 0; !card && ri < radiiBuf.length; ri++) {
         const dist = radiiBuf[ri];
         const ringBase = ri * 14;
         for (let ai = 0; ai < 16; ai++) {
@@ -926,15 +1040,17 @@ const Journeys = ((map, labelsMod) => {
             : "#1c2422";
 
       let anchorX = x, anchorY = y;
-      if (s.isRingAnchored) {
+      if (s.isRingAnchored || c.timeline) {
         const dx = bestU - x, dy = bestV - y;
         const d = Math.hypot(dx, dy) || 1;
-        anchorX = round(x + (dx / d) * s.ringRadius);
-        anchorY = round(y + (dy / d) * s.ringRadius);
+        const radius = c.timeline ? 9 : s.ringRadius;
+        anchorX = round(x + (dx / d) * radius);
+        anchorY = round(y + (dy / d) * radius);
       }
 
       placedBadges[si] = {
         name: s.name,
+        ...(card ? { card } : {}),
         x,
         y,
         anchorX,
@@ -959,17 +1075,28 @@ const Journeys = ((map, labelsMod) => {
       };
     }
 
-    return { legs: renderedLegs, presenceRings, badges: placedBadges, activeColor };
+    return {
+      legs: renderedLegs, presenceRings, badges: placedBadges, activeColor,
+      ...(diagram ? { badgeUnit: unit, highlights: diagram.highlights } : {}),
+    };
   }
 
-  function renderSVG(layout, c, unit, displayOpts = null) {
+  function renderSVG(layout, c, unit, displayOpts = null, zoomRatio = 1) {
     if (displayOpts && displayOpts.routes === false) return { linework: "", badges: "" };
+    unit = layout.badgeUnit ?? unit;
     const showPresenceRings = displayOpts ? displayOpts.presenceRings !== false : true;
     const showChevrons = displayOpts ? displayOpts.chevrons !== false : true;
     const showBadges = displayOpts ? displayOpts.badges !== false : true;
 
     const haloColor = c.dark ? c.paper : "#ffffff";
     let linework = "";
+
+    if (displayOpts?.networks !== false) {
+      for (const h of layout.highlights || []) {
+        if (h.minZoom > zoomRatio || (h.overlay && displayOpts?.genealogyOverlays === false)) continue;
+        linework += path(h.d, `fill="none" stroke="${h.stroke}" stroke-width="6" stroke-linejoin="round" opacity=".28"`);
+      }
+    }
 
     if (showPresenceRings) {
       for (const pr of layout.presenceRings || []) {
@@ -1009,7 +1136,7 @@ const Journeys = ((map, labelsMod) => {
 
     for (const b of layout.badges) {
       const lx = b.anchorX ?? b.x, ly = b.anchorY ?? b.y;
-      if (showBadges) {
+      if (showBadges && !b.card) {
         const lead = `M${round(lx)},${round(ly)}L${round(b.u)},${round(b.v)}`;
         const strokeEdge = c.dark ? "#eef4fa" : "#18201e";
         leaders +=
@@ -1017,7 +1144,15 @@ const Journeys = ((map, labelsMod) => {
           path(lead, `stroke="${strokeEdge}" stroke-width="${round(unit * 1.15)}" opacity=".85"`);
       }
 
-      if (!b.isRingAnchored) {
+      if (b.card || c.timeline) {
+        const ring = `fill="none" stroke="${b.chosen ? b.activeColor : b.fill}" stroke-width="${b.chosen ? 3.2 : 1.9}"`;
+        if (b.card) {
+          const { x, y, w, h } = b.card;
+          pins += rect(x - 2, y - 2, w + 4, h + 4, `rx="6" ${ring}`);
+        } else {
+          pins += circle(b.x, b.y, 9, ring);
+        }
+      } else if (!b.isRingAnchored) {
         if (b.isOrigin && !b.isDest) {
           pins +=
             circle(b.x, b.y, unit * 4.5, `fill="${haloColor}" stroke="${b.routeColors[0]}" stroke-width="${round(1.6 * unit)}"`) +
@@ -1036,7 +1171,7 @@ const Journeys = ((map, labelsMod) => {
         }
       }
 
-      if (b.chosen && !b.isRingAnchored) {
+      if (b.chosen && !b.isRingAnchored && !b.card && !c.timeline) {
         const ringColor = c.dark ? "#ffffff" : b.activeColor;
         pins +=
           circle(b.x, b.y, unit * 10.5, `fill="none" stroke="${haloColor}" stroke-width="${round(unit * 3.6)}" opacity=".85"`) +
@@ -1067,7 +1202,7 @@ const Journeys = ((map, labelsMod) => {
         const pipR = 2.1 * unit;
         const pipStep = 5.2 * unit;
         const startX = b.u - ((b.routeColors.length - 1) * pipStep) / 2;
-        const pipY = b.v + b.halfH + 2.5 * unit;
+        const pipY = b.v + (b.card && b.v < b.card.y ? -1 : 1) * (b.halfH + 2.5 * unit);
         for (let k = 0; k < b.routeColors.length; k++) {
           badges += circle(startX + k * pipStep, pipY, pipR, `fill="${b.routeColors[k]}" stroke="${haloColor}" stroke-width="${round(0.8 * unit)}"`);
         }
@@ -1094,7 +1229,7 @@ const Journeys = ((map, labelsMod) => {
       forceLetters: options.forceLetters ?? true,
       buildSvgPaths: true,
     });
-    return renderSVG(layout, c, unit, displayOpts);
+    return renderSVG(layout, c, unit, displayOpts, options.zoomRatio);
   }
 
   function wrap(labels, max) {
@@ -1127,18 +1262,19 @@ const Journeys = ((map, labelsMod) => {
 
     routes.forEach((route, i) => {
       if (route.stops.length > 1) hasMultiStop = true;
-      const record = route.stops.map((name) => {
+      const record = route.stops.map((name, step) => {
         const est = estimated(data, name);
         if (est) hasApprox = true;
         const idx = nameIndex.has(name) ? nameIndex.get(name) : -1;
-        return letter(idx >= 0 ? idx : 0) + "  " + name + (est ? " *" : "");
+        const label = (c.genealogy || c.timeline) && routes.length === 1 ? step + 1 : letter(idx >= 0 ? idx : 0);
+        return label + "  " + name + (est ? " *" : "");
       });
       const rColor = route.color || color(i, c);
-      const dash = dashFor(data, i, data.geography?.chart === "stars" ? "starship" : "land", 1);
+      const dash = c.genealogy || c.timeline ? [] : dashFor(data, i, data.geography?.chart === "stars" ? "starship" : "land", 1);
       body +=
         path(
           `M25,${height + 9}h26`,
-          `stroke="${rColor}" stroke-width="3.2" stroke-dasharray="${dash.map(round).join(" ")}" stroke-linecap="round" fill="none"`,
+          `stroke="${rColor}" stroke-width="3.2"${dash.length ? ` stroke-dasharray="${dash.map(round).join(" ")}"` : ""} stroke-linecap="round" fill="none"`,
         ) + text(route.name, 60, height + 14, 17, `font-weight="bold" fill="${rColor}" text-anchor="start"`);
       height += 34;
 
@@ -1162,7 +1298,11 @@ const Journeys = ((map, labelsMod) => {
     if (routes.length && (hasApprox || hasMultiStop)) {
       const notes = [];
       if (hasApprox) notes.push("* Approximate location.");
-      if (hasMultiStop) notes.push("Lines link reported stops in reading order with arrows showing direction.");
+      if (hasMultiStop) {
+        if (c.genealogy) notes.push("The list gives tour order. Lines show the relationships recorded in the family tree.");
+        else if (c.timeline) notes.push("The list gives tour order. The axes show how the events fit the timeline.");
+        else notes.push("Arrows follow the sequence of stops in each route.");
+      }
       body += text(notes.join(" "), 25, height + 3, 13, 'text-anchor="start" opacity=".82"');
       height += 22;
     }
@@ -1176,13 +1316,59 @@ const Journeys = ((map, labelsMod) => {
     };
   }
 
+  // The editor supplies tight slices of the plot for each era or track.
+  // Reuse the original rail or ruler at the crop edge so its type, ticks and
+  // breaks are identical to the full chart. Preserve explicit viewport crops.
+  function timelineSlice(geom, region) {
+    const [x, y, w, h] = region;
+    if (geom.warpMeta?.mode === "dilation") {
+      const axis = geom.secondaryAxes.find((a) => a.y <= y) || geom.axis;
+      const sourceY = axis.y - 32;
+      const headerH = Math.min(y - sourceY, 44);
+      if (headerH <= 0) return null;
+      const top = y - headerH;
+      return {
+        region,
+        plot: region,
+        page: [x, top, w, h + headerH],
+        inset: [x, top, w, headerH],
+        shift: [0, top - sourceY],
+      };
+    }
+    // Keep the labels of milestones in this era intact, even when the
+    // collision solver placed them a little outside the column.
+    let left = x, right = x + w;
+    for (const ev of geom.events) {
+      if (ev.at[0] < x || ev.at[0] > x + w || !ev._labelBox) continue;
+      left = Math.min(left, ev._labelBox[0] - 4);
+      right = Math.max(right, ev._labelBox[2] + 4);
+    }
+    left = Math.max(left, geom.plotLeft);
+    const width = Math.min(right, world[2]) - left;
+    if (width <= 0) return null;
+    const origin = left - geom.plotLeft;
+    const top = 60, height = world[3] - top - 24;
+    return {
+      region,
+      plot: [left, top, width, height],
+      page: [origin, top, width + geom.plotLeft, height],
+      inset: [origin, top, geom.plotLeft, height],
+      shift: [origin, 0],
+    };
+  }
+
   function sheet(data, p, box, title, routes = [], size = 8400, names = keys(routes), opts = {}) {
     const displayOpts = opts.displayOpts || opts.display || p.displayOpts || null;
     const showRoutes = displayOpts ? displayOpts.routes !== false : true;
     const activeRoutes = showRoutes ? routes : [];
+    const whole = box.every((n, i) => world[i] === n);
+    const slice = !whole && !opts.preserveCrop && p.c.timeline && p.geom.isV2 &&
+      Object.values(data.places.regions).some((r) => r.every((n, i) => n === box[i]))
+      ? timelineSlice(p.geom, box) : null;
+    if (slice) box = slice.plot;
     const unit = Math.min(1.12, Math.max(0.078, Math.max(box[2], box[3]) / 1100));
     const scale = Math.min(1, data.layout.printLabelBase + Math.max(box[2], box[3] * 1.45) / 1250);
-    const full = box.every((n, i) => world[i] === n) && !activeRoutes.length;
+    const full = whole && !activeRoutes.length;
     const zoomRatio = full ? 1 : Math.max(1, world[2] / Math.max(1, box[2]));
     const survey = !!data.geography?.survey;
     const showDetails =
@@ -1214,26 +1400,31 @@ const Journeys = ((map, labelsMod) => {
           box,
           labelScale: scale,
           labelLayout,
+          zoomRatio,
+          badgeMode: (p.c.genealogy || p.c.timeline) && activeRoutes.length === 1 ? "numbers" : "letters",
           forceLetters: true,
           displayOpts,
         })
       : { linework: "", badges: "" };
 
-    const footer = full ? { height: 0, body: "" } : caption(data, box, p.c, title, activeRoutes, names);
-    const print = [...box];
+    const page = slice?.page || box;
+    const footer = full ? { height: 0, body: "" } : caption(data, page, p.c, title, activeRoutes, names);
+    const print = [...page];
     print[3] += footer.height;
-    const terrainMarkup = full
+    const terrainMarkup = full || (whole && (p.c.timeline || p.c.genealogy))
       ? p.ground
       : p.terrainAt
-        ? p.terrainAt(box, zoomRatio)
+        ? p.terrainAt(box, zoomRatio, slice)
         : p.terrainLayer;
     const labelMarkup = full
       ? p.labels
       : p.labelsAt(box, scale, { ...layoutOpts, labelLayout });
-    const art = full ? terrainMarkup + labelMarkup : terrainMarkup + linework + labelMarkup + badges;
+    const art = terrainMarkup + linework + labelMarkup + badges;
     const body =
       `<defs><clipPath id="frame">${rect(...box)}</clipPath></defs>` +
-      group('clip-path="url(#frame)"', art) +
+      group('clip-path="url(#frame)"', slice ? group('id="timelineSlice"', art) : art) +
+      (slice ? `<defs><clipPath id="axisInset">${rect(...slice.inset)}</clipPath></defs>` +
+        group('clip-path="url(#axisInset)"', map.use("timelineSlice", ...slice.shift)) : "") +
       footer.body;
     return map.svg(body, print, p.font, size, title + (activeRoutes.length ? " · " + activeRoutes.map((r) => r.name).join(", ") : ""));
   }

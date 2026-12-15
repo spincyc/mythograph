@@ -10,9 +10,11 @@
     "https://en.wikipedia.org/wiki/The_Fall_of_Hyperion_(novel)",
     "https://en.wikipedia.org/wiki/Endymion_(Simmons_novel)",
     "https://en.wikipedia.org/wiki/The_Rise_of_Endymion",
-    "https://hyperioncantos.fandom.com/wiki/Rachel_Weintraub"
+    "https://hyperioncantos.fandom.com/wiki/Rachel_Weintraub",
+    "https://hyperioncantos.fandom.com/wiki/Paul_Dur%C3%A9",
+    "https://hyperioncantos.fandom.com/wiki/Lenar_Hoyt"
   ],
-  "note": "The Hyperion Cantos does not revolve around sprawling feudal houses, yet its four core relational clusters are among the most structurally demanding genealogies in science fiction: Rachel Weintraub's retrograde Merlin Sickness time-loop into Moneta (and her temporal-inversion romance with Fedmahn Kassad), Brawne Lamia's human–AI cybrid union with John Keats producing messianic Aenea and her child with Raul…",
+  "note": "The diagram follows Rachel Weintraub’s transformation into Moneta, the family of Brawne Lamia and Johnny, and the Consul’s descent from Siri and Merin. Two cruciforms tie the fates of priests Paul Duré and Lenar Hoyt together.",
   "houses": [
     {
       "id": "weintraub-moneta",
@@ -420,10 +422,15 @@
       "era": "hegemony-era",
       "status": "canonical",
       "major": true,
-      "note": "Jesuit scholar infected with a Bikura cruciform on Hyperion who crucified himself on a Tesla tree; later resurrected out of Lenar Hoyt's body, elected Pope Teilhard I, and repeatedly murdered by the Core whenever Hoyt…",
+      "note": "Duré receives a cruciform among the Bikura on Hyperion. After Hoyt dies at the Time Tombs, Duré returns in his body and later becomes Pope Teilhard I.",
       "at": [
         1278,
         120
+      ],
+      "refs": [
+        1,
+        2,
+        6
       ]
     },
     {
@@ -452,18 +459,22 @@
       "house": "church-pax",
       "epithet": "Resurrected Pontiff of the Pax",
       "aliases": [
-        "Lenar Hoyt (Papal…",
-        "Pope Urban XIV"
+        "Lenar Hoyt",
+        "Pope Urban XVI"
       ],
       "era": "pax-era",
       "status": "canonical",
       "major": true,
-      "note": "The ninth papal resurrection of Father Lenar Hoyt ruling the Pax from Pacem through Core-managed cruciform rebirth while suppressing Paul Duré's alternating resurrection.",
+      "note": "Lenar Hoyt rules the Pax through successive resurrections as Pope Julius VI through Julius XIV. In The Rise of Endymion he takes the name Urban XVI.",
       "at": [
         1252.5,
         501
       ],
-      "capsule": "consul-cruciform-cap-1"
+      "capsule": "consul-cruciform-cap-1",
+      "refs": [
+        4,
+        7
+      ]
     },
     {
       "id": "the_shrike",
@@ -528,7 +539,7 @@
       ],
       "kind": "crossworld",
       "certainty": "canonical",
-      "dates": "Hegemony Pilgrimage…",
+      "dates": "Before the pilgrimage",
       "label": "Human–AI Cybrid Union",
       "children": [
         "aenea"
@@ -546,7 +557,7 @@
       ],
       "kind": "marriage",
       "certainty": "canonical",
-      "dates": "Hidden 2-Year Old…",
+      "dates": "Two years on Old Earth",
       "label": "Endymion–Aenea Union",
       "children": [
         "aenea_raul_child"
@@ -578,7 +589,7 @@
       "to": "rachel_weintraub",
       "kind": "identity",
       "certainty": "canonical",
-      "label": "Merlin Sickness Infant →",
+      "label": "Rachel becomes Moneta",
       "note": "Surrendered as a newborn at the Time Tombs, Rachel grows up in the far future into Moneta.",
       "curve": 0
     },
@@ -587,7 +598,7 @@
       "to": "rachel_merlin",
       "kind": "time-loop",
       "certainty": "canonical",
-      "label": "Retrograde Return via",
+      "label": "Return through time",
       "note": "Moneta travels backward in time to the Pilgrimage era where her younger self is aging backward.",
       "curve": 0
     },
@@ -752,8 +763,8 @@
       "to": "pope_julius_xiv",
       "kind": "composite",
       "certainty": "canonical",
-      "label": "Alternating Single-Body",
-      "note": "Every time Hoyt died, Duré briefly regenerated only to be immediately assassinated by Core/Pax conspirators so Hoyt would return.",
+      "label": "Alternating rebirths",
+      "note": "The two cruciforms cause Duré and Hoyt to return in turn. The conspirators repeatedly kill Duré to restore Hoyt to the papacy.",
       "curve": 0
     }
   ]

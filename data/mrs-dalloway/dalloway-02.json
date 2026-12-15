@@ -1,7 +1,8 @@
 {
   "title": "Regent's Park, Whitehall & Harley Street (11:30–15:30)",
+  "unit": "part",
   "series": "Mrs Dalloway",
-  "limits": "Midday sequence framed by Big Ben’s 11:30, 12:00 (Harley Street clocks), 13:30 (Bruton Street), and 15:00 chimes, following Peter Walsh, the Warren Smiths, Sir William Bradshaw, and Richard Dalloway.",
+  "limits": "Big Ben sounds at noon and three. A shop clock on Oxford Street marks half past one. Clock ranges are approximate. The last chimes in the little room do not establish when the party ends.",
   "sources": [
     "https://en.wikipedia.org/wiki/Mrs_Dalloway",
     "https://www.gutenberg.org/ebooks/71865",
@@ -12,12 +13,14 @@
     "https://en.wikipedia.org/wiki/Regent%27s_Park",
     "https://en.wikipedia.org/wiki/Harley_Street",
     "https://en.wikipedia.org/wiki/Army_%26_Navy_Stores_(United_Kingdom)",
-    "https://en.wikipedia.org/wiki/The_Cenotaph,_Whitehall"
+    "https://en.wikipedia.org/wiki/The_Cenotaph,_Whitehall",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_73",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_142"
   ],
   "routes": [
     {
       "name": "Peter Walsh",
-      "time": "11:30–15:30 · Whitehall, Regent’s Park & Lincoln’s Inn",
+      "time": "~11:30–15:30 · Whitehall, Regent’s Park & Lincoln’s Inn",
       "stops": [
         "Clarissa’s House (Dean’s Yard)",
         "Whitehall (The Cenotaph)",
@@ -37,12 +40,13 @@
         2,
         4,
         6,
-        9
+        9,
+        10
       ]
     },
     {
       "name": "Septimus Warren Smith",
-      "time": "11:30–13:30 · Regent’s Park, Harley St & Bloomsbury",
+      "time": "~11:30–13:30 · Regent’s Park, Harley St & Bloomsbury",
       "stops": [
         "Regent’s Park",
         "Broad Walk",
@@ -59,12 +63,13 @@
         3,
         4,
         6,
-        7
+        7,
+        11
       ]
     },
     {
       "name": "Lucrezia Warren Smith",
-      "time": "11:30–13:30 · Regent’s Park, Harley St & Bloomsbury",
+      "time": "~11:30–13:30 · Regent’s Park, Harley St & Bloomsbury",
       "stops": [
         "Regent’s Park",
         "Broad Walk",
@@ -80,12 +85,13 @@
         2,
         4,
         6,
-        7
+        7,
+        11
       ]
     },
     {
       "name": "The Warren Smiths",
-      "time": "11:30–13:30 · Regent’s Park to Harley St & Bloomsbury",
+      "time": "~11:30–13:30 · Regent’s Park to Harley St & Bloomsbury",
       "members": [
         "Septimus Warren Smith",
         "Lucrezia Warren Smith"
@@ -109,7 +115,7 @@
     },
     {
       "name": "Sir William Bradshaw",
-      "time": "12:00–15:30 · Harley Street Consulting Room",
+      "time": "~12:00–15:30 · Harley Street Consulting Room",
       "stops": [
         "Harley Street (Bradshaw’s Clinic)"
       ],
@@ -124,7 +130,7 @@
     },
     {
       "name": "The Singing Beggar Woman",
-      "time": "11:45–12:15 · Opposite Regent’s Park Tube",
+      "time": "~11:45–12:15 · Opposite Regent’s Park Tube",
       "stops": [
         "Regent’s Park Tube Station"
       ],
@@ -139,7 +145,7 @@
     },
     {
       "name": "Carrie Dempster",
-      "time": "11:30–12:15 · Regent’s Park Bench",
+      "time": "~11:30–12:15 · Regent’s Park Bench",
       "stops": [
         "Regent’s Park"
       ],
@@ -153,7 +159,7 @@
     },
     {
       "name": "Richard Dalloway",
-      "time": "12:45–15:30 · Bruton St Lunch & Walk with Roses",
+      "time": "~12:45–15:30 · Bruton St Lunch & Walk with Roses",
       "stops": [
         "Big Ben & Parliament",
         "St. James’s Park",
@@ -179,7 +185,7 @@
     },
     {
       "name": "Hugh Whitbread",
-      "time": "13:15–15:15 · Bruton St & Brook St Jeweller",
+      "time": "~13:15–15:15 · Bruton St & Brook St Jeweller",
       "stops": [
         "Bruton Street (Lady Bruton’s)",
         "Brook Street"
@@ -195,7 +201,7 @@
     },
     {
       "name": "Lady Millicent Bruton",
-      "time": "13:30–15:30 · Luncheon at Bruton Street",
+      "time": "~13:30–15:30 · Luncheon at Bruton Street",
       "stops": [
         "Bruton Street (Lady Bruton’s)"
       ],
@@ -209,7 +215,7 @@
     },
     {
       "name": "Lady Bruton’s Luncheon Party",
-      "time": "13:30–14:45 · Bruton Street, Mayfair",
+      "time": "~13:30–14:45 · Bruton Street, Mayfair",
       "members": [
         "Richard Dalloway",
         "Hugh Whitbread",
@@ -228,7 +234,7 @@
     },
     {
       "name": "Clarissa Dalloway",
-      "time": "11:30–15:30 · Resting & Receiving Roses at Dean’s Yard",
+      "time": "~11:30–15:30 · Resting & Receiving Roses at Dean’s Yard",
       "stops": [
         "Clarissa’s House (Dean’s Yard)"
       ],
@@ -238,7 +244,8 @@
         1,
         2,
         3,
-        4
+        4,
+        11
       ]
     }
   ]

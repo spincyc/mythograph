@@ -1,6 +1,6 @@
 // Module 8/9: Journey routes, directional chevrons, presence rings, pins & badges Canvas2D renderer.
 ((AC) => {
-  const { tracePoly } = AC;
+  const { tracePoly, getPath2D } = AC;
 
   // Canonical signature: drawJourneysLayer(ctx, c, journeyLayout, unit, opts = {})
   // Also tolerates (ctx, journeyLayout, c, opts) cleanly if invoked with swapped args.
@@ -23,6 +23,7 @@
       opts = arg5 || {};
     }
     if (!journeyLayout || !c) return;
+    unit = journeyLayout.badgeUnit ?? unit;
     const disp = opts.displayOpts || opts.display || null;
     if (disp && disp.routes === false) return;
 
@@ -40,6 +41,20 @@
     ctx.save();
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
+
+    if (disp?.networks !== false && journeyLayout.highlights?.length) {
+      ctx.save();
+      ctx.lineWidth = 6;
+      for (const h of journeyLayout.highlights) {
+        if (h.minZoom > (opts.zoomRatio ?? 1) || (h.overlay && disp?.genealogyOverlays === false)) continue;
+        const p = getPath2D(h.d);
+        if (!p) continue;
+        ctx.strokeStyle = h.stroke;
+        ctx.globalAlpha = hoveredRoute >= 0 && hoveredRoute !== h.routeIdx ? 0.08 : 0.28;
+        ctx.stroke(p);
+      }
+      ctx.restore();
+    }
 
     // 0. Soft dashed area-presence rings for landmarks contained inside enclosing regions/forests
     if (showPresenceRings) {
@@ -117,7 +132,7 @@
     for (const b of journeyLayout.badges) {
       const isHover = hoveredStop === b.name;
       const lx = b.anchorX ?? b.x, ly = b.anchorY ?? b.y;
-      if (showBadges) {
+      if (showBadges && !b.card) {
         ctx.beginPath();
         ctx.moveTo(lx, ly);
         ctx.lineTo(b.u, b.v);
@@ -133,7 +148,19 @@
       }
 
       // Pin at exact stop coordinate (skip duplicate solid pin for ring-anchored area badges)
-      if (!b.isRingAnchored) {
+      if (b.card || c.timeline) {
+        ctx.beginPath();
+        if (b.card) {
+          const { x, y, w, h } = b.card;
+          if (hasRoundRect) ctx.roundRect(x - 2, y - 2, w + 4, h + 4, 6);
+          else ctx.rect(x - 2, y - 2, w + 4, h + 4);
+        } else {
+          ctx.arc(b.x, b.y, 9, 0, Math.PI * 2);
+        }
+        ctx.strokeStyle = isHover ? "#d49022" : b.chosen ? b.activeColor : b.fill;
+        ctx.lineWidth = isHover || b.chosen ? 3.2 : 1.9;
+        ctx.stroke();
+      } else if (!b.isRingAnchored) {
         if (b.isOrigin && !b.isDest) {
           ctx.beginPath();
           ctx.arc(b.x, b.y, unit * 4.5, 0, Math.PI * 2);
@@ -169,7 +196,7 @@
         }
       }
 
-      if ((b.chosen || isHover) && !b.isRingAnchored) {
+      if ((b.chosen || isHover) && !b.isRingAnchored && !b.card && !c.timeline) {
         const ringColor = isHover ? "#e09c2b" : c.dark ? "#ffffff" : b.activeColor;
         ctx.beginPath();
         ctx.arc(b.x, b.y, unit * 10.5, 0, Math.PI * 2);
@@ -239,7 +266,7 @@
         const pipR = 2.1 * unit;
         const pipStep = 5.2 * unit;
         const startX = b.u - ((b.routeColors.length - 1) * pipStep) / 2;
-        const pipY = b.v + b.halfH + 2.5 * unit;
+        const pipY = b.v + (b.card && b.v < b.card.y ? -1 : 1) * (b.halfH + 2.5 * unit);
         for (let k = 0; k < b.routeColors.length; k++) {
           ctx.beginPath();
           ctx.arc(startX + k * pipStep, pipY, pipR, 0, Math.PI * 2);

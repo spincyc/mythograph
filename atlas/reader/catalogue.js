@@ -1,6 +1,6 @@
 // Scalable cartographic catalogue, lazy thumbnail / <img> loader, and sticky live spotlight showcase.
 ((MR) => {
-  const { map, renderer, esc, $, clamp, number, count, fold } = MR;
+  const { map, renderer, esc, $, clamp, count, fold } = MR;
 
   function chartKeyFor(item) {
     const ch = item.geography?.chart || item.chart || "land";
@@ -195,10 +195,9 @@
     }
 
     const stats = [];
-    if (rec.volumes) stats.push(count(rec.volumes, "volume"));
+    stats.push(...rec.units, count(rec.items.length, "sheet"));
     if (rec.regions) stats.push(count(rec.regions, "region"));
-    if (rec.entries) stats.push(count(rec.entries, "journey", "journeys"));
-    if (!stats.length) stats.push(count(rec.items.length, "map"));
+    if (rec.entries) stats.push(count(rec.entries, "entry", "entries"));
     $("spotStats").innerHTML = stats.map((s) => `<span>${esc(s)}</span>`).join("");
 
     const cv = $("spotCanvas");
@@ -240,6 +239,18 @@
       return true;
     });
 
+    for (const rec of matching) {
+      const item = activeItemFor(rec);
+      if (item === rec.coverItem) continue;
+      rec.coverItem = item;
+      const chart = chartKeyFor(item);
+      const pill = rec.el.querySelector(".folio-chart-pill");
+      pill.textContent = chartLabelFor(item);
+      pill.className = "folio-chart-pill " + chart;
+      rec.el.dataset.chart = chart;
+      if (rec.thumbCanvas) rec.thumbDone = false;
+      else rec.el.querySelector(".cover-img").src = item._thumbUrl;
+    }
     const sorted = [...matching];
     if (MR.catalogSort === "title") sorted.sort((a, b) => a.title.localeCompare(b.title));
     else if (MR.catalogSort === "author") sorted.sort((a, b) => (a.author || a.title).localeCompare(b.author || b.title));
@@ -361,12 +372,9 @@
     kicker.textContent = atlasData.subtitle;
     kicker.hidden = !atlasData.subtitle;
     const totalBooks = atlasData.stats?.books ?? worlds.reduce((n, w) => n + (w.books?.length || 0), 0);
-    const totalEntries =
-      atlasData.stats?.entries ??
-      worlds.reduce((n, w) => n + (w.books || []).reduce((m, b) => m + b.routes.length, 0), 0);
     const worldCount = shelves.size;
     $("total").textContent = totalBooks
-      ? count(worldCount, "world") + " · " + count(totalBooks, "volume") + " · " + count(totalEntries, "journey", "journeys")
+      ? count(worldCount, "world") + " · " + count(worlds.length, "sheet") + " · " + count(totalBooks, "record")
       : count(worlds.length, "map");
 
     for (const category of new Set(worlds.map((item) => item.category))) {
@@ -409,7 +417,9 @@
     let order = 0;
     for (const [title, items] of shelves) {
       const item = items[0];
-      const volumes = items.reduce((n, w) => n + (w._bookCount ?? w.books?.length ?? 0), 0);
+      const counts = atlasData.shelfCounts?.[title] || {};
+      const volumes = (counts.book || 0) + (counts.part || 0) + (counts.season || 0);
+      const units = ["book", "season", "part", "overview"].filter((k) => counts[k]).map((k) => count(counts[k], k));
       const entries = items.reduce(
         (n, w) => n + (w._entryCount ?? (w.books || []).reduce((m, b) => m + b.routes.length, 0)),
         0,
@@ -425,13 +435,13 @@
         const names = w._series ?? (w.books?.length ? [...new Set(w.books.map((b) => b.series))] : []);
         return names.map((series) => ({ item: w, series }));
       });
-      const badge = volumes ? count(volumes, "volume") : count(items.length, "map");
+      const badge = [...units, count(items.length, "sheet")].join(" · ");
       const meta = [regions ? count(regions, "region") : "", entries ? count(entries, "entry", "entries") : ""]
         .filter(Boolean)
         .join(" · ");
       const chart = chartKeyFor(item);
       const cLabel = chartLabelFor(item);
-      const compactStat = volumes ? `${volumes} vol` + (entries ? ` · ${number(entries)}` : "") : count(items.length, "map");
+      const compactStat = badge;
 
       const coverVisual = item._thumbUrl
         ? `<img class="cover-img" loading="lazy" decoding="async" alt="" src="${esc(item._thumbUrl)}">`
@@ -468,6 +478,7 @@
         chartLabel: cLabel,
         item,
         items,
+        units,
         volumes,
         entries,
         regions,
@@ -484,6 +495,7 @@
           ].join(" "),
         ),
         el: card,
+        coverItem: item,
         thumbCanvas: item._thumbUrl ? null : card.querySelector("canvas"),
         thumbDone: Boolean(item._thumbUrl),
         thumbW: 0,
@@ -512,7 +524,8 @@
       let thumbScheduled = false;
       const renderOneThumb = (rec) => {
         const cv = rec.thumbCanvas;
-        if (!cv || !rec.item.places || !rec.item.geography) return;
+        const item = rec.coverItem;
+        if (!cv || !item.places || !item.geography) return;
         const [tw, th] = thumbPixelSize();
         if (rec.thumbDone && rec.thumbW === tw) return;
         rec.thumbDone = true;
@@ -521,8 +534,8 @@
           cv.width = tw;
           cv.height = th;
         }
-        const firstStyle = Object.keys(map.stylesFor(rec.item))[0];
-        renderer.renderThumbnail(cv, { ...rec.item, assets: MR.shared }, firstStyle, null, tw, th, rec.item.preview);
+        const firstStyle = Object.keys(map.stylesFor(item))[0];
+        renderer.renderThumbnail(cv, { ...item, assets: MR.shared }, firstStyle, null, tw, th, item.preview);
       };
       const pumpThumbs = (deadline) => {
         thumbScheduled = false;

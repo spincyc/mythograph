@@ -127,15 +127,22 @@ const AtlasTimeline = ((base, layout) => {
     return out + circle(x, y, r, `fill="${col}" stroke="${c.paper}" stroke-width="1.5"`) + (ev.major ? circle(x, y, 2.1, `fill="${c.paper}"`) : "");
   }
 
-  function renderAxisSVG(c, ax, breaks) {
+  function renderAxisSVG(c, ax, breaks, crop) {
     if (!ax) return "";
     let axSvg =
       path(`M${ax.xLeft} ${ax.y}H${ax.xRight}`, `stroke="${c.axis}" stroke-width="2"`) +
       path(`M${ax.xLeft} ${ax.y + 3.2}H${ax.xRight}`, `stroke="${c.axis}" stroke-width=".55" opacity=".55"`);
     if (ax.label) {
       const ly = ax.isBottom ? ax.y + 24 : ax.y - 20;
-      axSvg += text(ax.label.toUpperCase(), ax.xLeft, ly, 7.8, `text-anchor="start" fill="${c.trim}" letter-spacing="1.1"`);
+      const lx = crop ? Math.max(ax.xLeft, crop[0] + 4) : ax.xLeft;
+      const size = crop ? Math.min(7.8, (crop[2] - 8) / (ax.label.length * 0.8)) : 7.8;
+      axSvg += text(ax.label.toUpperCase(), lx, ly, size, `text-anchor="start" fill="${c.trim}" letter-spacing="${crop ? 0.5 : 1.1}"`);
     }
+    const fits = (t) => {
+      if (!crop) return true;
+      const half = layout.measureText(t.label || "", t.major ? 9.6 : 8.2, { bold: true }) / 2 + 2;
+      return t.x - half >= crop[0] && t.x + half <= crop[0] + crop[2];
+    };
     for (const t of ax.ticks || []) {
       const th = t.major ? 8 : 4.5;
       axSvg += path(`M${t.x} ${ax.y - th}V${ax.y + th}`, `stroke="${c.axis}" stroke-width="${t.major ? "1.45" : ".9"}"`);
@@ -144,7 +151,7 @@ const AtlasTimeline = ((base, layout) => {
           rect(t.x - 7, ax.y - 7, 14, 14, `fill="${c.paper}" stroke="none"`) +
           path(`M${t.x - 5} ${ax.y + 6}L${t.x - 1} ${ax.y - 6}M${t.x + 1} ${ax.y + 6}L${t.x + 5} ${ax.y - 6}`, `stroke="${c.accent}" stroke-width="1.6"`);
       }
-      if (t._showLabel !== false) {
+      if (t._showLabel !== false && fits(t)) {
         const lblY = ax.isBottom ? ax.y + (t.major ? 16 : 14) : ax.y - (t.major ? 11 : 9);
         axSvg += text(
           t.label,
@@ -154,12 +161,12 @@ const AtlasTimeline = ((base, layout) => {
           `fill="${c.pen}" font-weight="${t.major ? 700 : 600}" paint-order="stroke" stroke="${c.paper}" stroke-width="2.6" stroke-opacity=".92"`,
         );
       }
-      if (t.sublabel) {
+      if (t.sublabel && fits(t)) {
         axSvg += text(t.sublabel, t.x, ax.y + 15, 7.2, `fill="${c.trim}" font-style="italic"`);
       }
     }
     for (const st of ax.secondaryTicks || []) {
-      if (st._showLabel === false) continue;
+      if (st._showLabel === false || !fits(st)) continue;
       axSvg += text(st.label, st.x, ax.y + 14.5, 7.2, `fill="${c.trim}" font-style="italic" opacity=".92"`);
     }
     for (const br of breaks || []) {
@@ -173,6 +180,9 @@ const AtlasTimeline = ((base, layout) => {
 
   function render(c, geo, geom, data, opts = {}) {
     const disp = opts.displayOpts || null;
+    const crop = opts.timelineSlice?.plot;
+    const region = opts.timelineSlice?.region;
+    const inColumn = (x) => !region || (x >= region[0] && x <= region[0] + region[2]);
     const zoomRatio = opts.zoomRatio ?? 1;
     const activeBooks = opts.activeBooks || null;
     const showEras = c.layers.eras && (!disp || disp.boundaries !== false);
@@ -251,7 +261,9 @@ const AtlasTimeline = ((base, layout) => {
       for (const ph of cm.phases || []) {
         const w = Math.max(4, ph.x1 - ph.x0);
         ckSvg += rect(ph.x0, cm.phaseTop, w, cm.phaseBot - cm.phaseTop, `fill="${phaseColor(c, ph.tone)}" stroke="${c.grid}" stroke-width=".5" opacity="${c.dark ? ".88" : ".82"}"`);
-        ckSvg += text(ph.label.toUpperCase(), round((ph.x0 + ph.x1) / 2), round(cm.phaseTop + 15.5), 7.8, `fill="${c.pen}" letter-spacing=".9"`);
+        if (inColumn((ph.x0 + ph.x1) / 2)) {
+          ckSvg += text(ph.label.toUpperCase(), round((ph.x0 + ph.x1) / 2), round(cm.phaseTop + 15.5), 7.8, `fill="${c.pen}" letter-spacing=".9"`);
+        }
       }
       out += group("", ckSvg);
     } else if (showEras && geom.eras.length) {
@@ -418,6 +430,7 @@ const AtlasTimeline = ((base, layout) => {
         const top = era.yTop ?? 72;
         const w = Math.max(4, era.xRight - era.xLeft);
         const cx = round((era.xLeft + era.xRight) / 2);
+        if (!inColumn(cx)) continue;
         const hdr = era._hdr || layout.fitColumnHeader(era.label, w);
         const baseY = hdr.lines.length > 1 ? top + 13 : top + 16;
         hdr.lines.forEach((ln, li) => {
@@ -438,9 +451,9 @@ const AtlasTimeline = ((base, layout) => {
       if (eraTxt) out += group("", eraTxt);
     }
     if (showAxis && geom.axis) {
-      let axAll = renderAxisSVG(c, geom.axis, geom.scaleBreaks);
+      let axAll = renderAxisSVG(c, geom.axis, geom.scaleBreaks, crop);
       for (const sax of geom.secondaryAxes || []) {
-        axAll += renderAxisSVG(c, sax, sax.breaks);
+        axAll += renderAxisSVG(c, sax, sax.breaks, crop);
       }
       out += group("", axAll);
     }
@@ -507,7 +520,12 @@ const AtlasTimeline = ((base, layout) => {
           item += rect(s.x1, y0, fw, s.h, `rx="3" fill="${col}" fill-opacity="${c.ink ? ".06" : ".10"}" stroke="${col}" stroke-width=".75" stroke-dasharray="2 2.5"`);
         }
         item += rect(s.x0, y0, w, s.h, `rx="${Math.min(4.5, s.h / 2)}" fill="${col}" fill-opacity="${c.ink ? ".14" : c.dark ? ".28" : ".20"}" stroke="${col}" stroke-width="1.0"${dash}`);
-        if (s._labelMode === "outside-right") {
+        if (crop && s._box && (s._box[0] < crop[0] || s._box[2] > crop[0] + crop[2])) {
+          const left = Math.max(crop[0], s.x0), right = Math.min(crop[0] + crop[2], s.x1);
+          if (right - left >= layout.measureText(s.label, 7.5, { bold: true }) + 8) {
+            item += text(s.label, (left + right) / 2, s.y + 2.8, 7.5, `fill="${c.pen}" font-weight="600" paint-order="stroke" stroke="${c.paper}" stroke-width="2.2"`);
+          }
+        } else if (s._labelMode === "outside-right") {
           item += text(s.label, round(s.x1 + 5), round(s.y + 2.8), 7.5, `text-anchor="start" fill="${c.pen}" font-weight="600" paint-order="stroke" stroke="${c.paper}" stroke-width="2.4"`);
         } else if (s._labelMode === "outside-left") {
           item += text(s.label, round(s.x0 - 5), round(s.y + 2.8), 7.5, `text-anchor="end" fill="${c.pen}" font-weight="600" paint-order="stroke" stroke="${c.paper}" stroke-width="2.4"`);
@@ -555,9 +573,11 @@ const AtlasTimeline = ((base, layout) => {
           const tag = l.shortLabel || l.label;
           const tw = round(layout.measureText(tag, 7.0, { bold: true }) + 10);
           const tx = round(l.mid[0] + (meta.glyph ? 8 + tw / 2 : 0));
-          item +=
-            rect(round(tx - tw / 2), round(l.mid[1] - 6.5), tw, 13, `rx="3" fill="${c.paper}" fill-opacity=".94" stroke="${col}" stroke-width=".75"`) +
-            text(tag, tx, round(l.mid[1] + 2.4), 7.0, `fill="${col}" font-weight="600"`);
+          if (!crop || (tx - tw / 2 >= crop[0] && tx + tw / 2 <= crop[0] + crop[2])) {
+            item +=
+              rect(round(tx - tw / 2), round(l.mid[1] - 6.5), tw, 13, `rx="3" fill="${c.paper}" fill-opacity=".94" stroke="${col}" stroke-width=".75"`) +
+              text(tag, tx, round(l.mid[1] + 2.4), 7.0, `fill="${col}" font-weight="600"`);
+          }
         }
         lkSvg += item;
       }
@@ -570,6 +590,12 @@ const AtlasTimeline = ((base, layout) => {
       for (const ev of geom.events) {
         if ((ev.minZoom ?? 1) > zoomRatio) continue;
         const dim = bookDimmed(ev, activeBooks);
+        if (!inColumn(ev.at[0])) {
+          // A link can continue through the margin of an adjacent column.
+          // Retain its anchor without a clipped or displaced neighbouring label.
+          evSvg += group('opacity=".35"', eventMarkerSVG(c, ev));
+          continue;
+        }
         let item = "";
         if (ev._stem && ev._stem.length >= 2) {
           let sd = `M${ev._stem[0][0]} ${ev._stem[0][1]}`;

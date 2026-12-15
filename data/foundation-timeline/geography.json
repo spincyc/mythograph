@@ -15,7 +15,8 @@
     "https://en.wikipedia.org/wiki/Second_Foundation",
     "https://en.wikipedia.org/wiki/Foundation%27s_Edge",
     "https://en.wikipedia.org/wiki/Foundation_and_Earth",
-    "https://asimov.fandom.com/wiki/Timeline"
+    "https://asimov.fandom.com/wiki/Timeline",
+    "https://www.abebooks.com/9780553803716/Foundation-Asimov-Isaac-0553803719/plp"
   ],
   "note": "Asimov's seven Foundation novels span 20,000 years from R. Daneel Olivaw's Robot-era Zeroth Law through twelve millennia of Galactic Empire and five centuries of Seldon Crises 1–8, making a deep-time multi-track chronicle with scale breaks essential.",
   "scale": {
@@ -105,9 +106,9 @@
         "major": true
       },
       {
-        "t": 288,
+        "t": 294,
         "segment": "seldon-twilight",
-        "label": "12,069 G.E.",
+        "label": "12,067 G.E.",
         "major": false
       },
       {
@@ -514,19 +515,42 @@
       "note": "Hari Seldon secretly tasks Wanda and Stettin Palver with establishing the hidden Second Foundation on Trantor."
     },
     {
-      "id": "seldon-trial-death",
-      "name": "Seldon Trial & Death",
-      "t": 306,
-      "segment": "early-crises",
-      "date": "12,069 G.E. / 1 F.E.",
-      "era": "early-crises",
+      "id": "seldon-trial",
+      "name": "Gaal Arrives & Seldon Stands Trial",
+      "t": 294,
+      "segment": "seldon-twilight",
+      "date": "12,067 G.E.",
+      "era": "seldon-twilight",
       "track": "first-foundation",
       "kind": "convergence",
       "major": true,
       "books": [
         "Foundation"
       ],
-      "note": "Seldon maneuvers Commissioner Linge Chen into exiling 100,000 Encyclopedists to Terminus and dies launching 1 F.E."
+      "note": "Gaal Dornick meets Seldon on Trantor. At the trial, the Commission agrees to send the Encyclopedia project to Terminus.",
+      "refs": [
+        9,
+        3
+      ]
+    },
+    {
+      "id": "seldon-death",
+      "name": "Hari Seldon Dies",
+      "t": 308,
+      "segment": "early-crises",
+      "date": "12,069 G.E. / 1 F.E.",
+      "era": "early-crises",
+      "track": "first-foundation",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Forward the Foundation",
+        "Foundation"
+      ],
+      "note": "The opening Encyclopedia Galactica entry places Seldon’s death two years after he met Gaal.",
+      "refs": [
+        9
+      ]
     },
     {
       "id": "first-seldon-crisis",
@@ -841,12 +865,12 @@
       "note": "Wanda Seldon's return from Santanni reveals the mentalic talent needed for Star's End."
     },
     {
-      "from": "seldon-trial-death",
+      "from": "seldon-trial",
       "to": "first-seldon-crisis",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "50-yr Vault",
-      "shortLabel": "50-yr Vault",
+      "label": "Exile to Terminus",
+      "shortLabel": "Exile",
       "books": [
         "Foundation"
       ],

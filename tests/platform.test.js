@@ -935,7 +935,7 @@ test("unified reader chrome eliminates raw select dropdowns and enables multi-bo
   assert.match(headerBlock, /id="key"/, "Map key popover lives in unified top toolbar");
   assert.doesNotMatch(controlsBrBlock, /id="keyToggle"/, "bottom-right controls hold pure camera navigation only");
 
-  // Unified multi-book Volume Selector markup & chronological merger logic in reader.
+  // Unified multi-book Volume Selector markup & merge order in reader.
   assert.match(mainBlock, /id="books"[^>]*aria-multiselectable="true"/, "Volume list declares multi-book selection");
   assert.match(mainBlock, /id="booksAll"/, "Volume header exposes select-all series control");
   assert.match(mainBlock, /id="booksCollapse"/, "Volume header exposes collapse/edit control for long series");
@@ -948,7 +948,7 @@ test("unified reader chrome eliminates raw select dropdowns and enables multi-bo
     .map((f) => fs.readFileSync(path.join(root, "atlas/reader", f), "utf8"))
     .join("\n");
   assert.doesNotMatch(readerSrc, /<select id="volume"/, "legacy native #volume select must be removed");
-  assert.match(readerSrc, /function buildMergedCatalog\(/, "reader merges multi-book journeys chronologically");
+  assert.match(readerSrc, /function buildMergedCatalog\(/, "reader merges multi-book journeys in catalogue order");
   assert.match(readerSrc, /function setBooks\(/, "reader supports multi-book selection state");
   assert.match(readerSrc, /function setRegion\(/, "reader drives custom searchable Regions popover");
   assert.match(readerSrc, /data-book-toggle/, "each volume row exposes direct multi-book checkbox toggle");
@@ -1427,9 +1427,9 @@ test("Genealogy v2 and Timeline v2 production quality gates across all 18 geneal
     assert.ok((archCounts[key] || 0) >= 5, `expected >= 5 timelines using archetype ${key}, got ${archCounts[key] || 0}`);
   }
 
-  // Verify spoiler-safe book dimming (`activeBooks`) dims off-book events to 0.20 opacity in SVG
+  // Verify selected-book focus (`activeBooks`) dims off-book events to 0.20 opacity in SVG
   const darkTl = library({ ids: ["dark-timeline"], reliefTier: "none" });
   const darkData = { ...darkTl.worlds[0], assets: darkTl.shared };
   const pBook1 = map.plate(darkData, "relief", { activeBooks: new Set([darkTl.worlds[0].books[0].title]) });
-  assert.match(pBook1.ground, /opacity="\.20"/, "activeBooks must spoiler-dim off-volume timeline events");
+  assert.match(pBook1.ground, /opacity="\.20"/, "activeBooks must dim off-volume timeline events");
 });

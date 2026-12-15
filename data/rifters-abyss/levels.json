@@ -1,17 +1,17 @@
 {
-  "label": "All 10 Abyssal & Station Tiers",
-  "description": "All 10 canonical oceanographic depth strata and pressurized engineering tiers of Beebe Station and the Juan de Fuca Ridge from the North Pacific Surface Support Platform (0 m) down to the Sub-Seafloor Magma Conduit (3,200 m).",
+  "label": "Pacific depth bands & Beebe decks",
+  "description": "Ten diagrammatic bands from the surface to the rock below the Juan de Fuca Ridge. The station and generator field are enlarged. The inset uses a separate depth scale.",
   "levels": [
     {
       "level": 1,
       "code": "T1",
-      "name": "Surface Support",
-      "canonical": true,
+      "name": "Surface support",
+      "canonical": false,
       "yTop": 100,
       "yBottom": 155,
       "xLeft": 465,
       "xRight": 925,
-      "summary": "North Pacific sea surface (0 m): Grid Authority umbilical rig, bathysphere winches, supply tenders, and containment cutters.",
+      "summary": "Illustrative surface facilities above Beebe.",
       "objects": [
         {
           "kind": "crane",
@@ -33,7 +33,7 @@
       "yBottom": 255,
       "xLeft": 440,
       "xRight": 950,
-      "summary": "Sunlight zone (0–200 m): sunlit thermocline crossed by descending bathyspheres, ballast pontoons, and upward tsunami surges.",
+      "summary": "The upper 200 metres of the Pacific.",
       "objects": [
         {
           "kind": "dock",
@@ -54,7 +54,7 @@
       "yBottom": 400,
       "xLeft": 440,
       "xRight": 950,
-      "summary": "Twilight zone (200–1,000 m): deep scattering layer of bioluminescent fauna and pressurized transit corridor along the main umbilical.",
+      "summary": "Twilight waters at depths of about 200 to 1,000 metres.",
       "objects": [
         {
           "kind": "observatory",
@@ -75,7 +75,7 @@
       "yBottom": 575,
       "xLeft": 440,
       "xRight": 950,
-      "summary": "Midnight zone (1,000–2,200 m): absolute darkness, crushing hydrostatic load, and mid-column acoustic relay stations.",
+      "summary": "Upper part of the dark water column, here shown down to 2,200 metres.",
       "objects": [
         {
           "kind": "watchtower",
@@ -90,19 +90,19 @@
     {
       "level": 5,
       "code": "T5",
-      "name": "Abyssal Rift Floor",
-      "canonical": true,
+      "name": "Rift approach",
+      "canonical": false,
       "yTop": 575,
-      "yBottom": 672,
+      "yBottom": 630,
       "xLeft": 445,
       "xRight": 960,
-      "summary": "Abyssopelagic approach (2,200–2,850 m): 300-atmosphere pressure ceiling, rising black-smoker plumes, and sterilization strike altitude.",
+      "summary": "The diagram changes scale as the station comes into view.",
       "objects": [
         {
           "kind": "watchtower",
           "at": [
             520,
-            648
+            620
           ],
           "scale": 0.24
         }
@@ -111,19 +111,19 @@
     {
       "level": 6,
       "code": "T6",
-      "name": "Beebe Living Modules",
-      "canonical": true,
-      "yTop": 672,
-      "yBottom": 730,
+      "name": "Docking hatch",
+      "canonical": false,
+      "yTop": 630,
+      "yBottom": 678,
       "xLeft": 458,
-      "xRight": 940,
-      "summary": "Upper pressure dome and hab ring: Command Bridge, rifter bunks, mess hall, and Scanlon/Rowan psych evaluation deck.",
+      "xRight": 792,
+      "summary": "The scaphe connects to the hatch above the lounge.",
       "objects": [
         {
           "kind": "house",
           "at": [
             544,
-            728
+            690
           ],
           "scale": 0.24
         }
@@ -132,19 +132,19 @@
     {
       "level": 7,
       "code": "T7",
-      "name": "Geothermal Power Core",
-      "canonical": true,
-      "yTop": 730,
-      "yBottom": 774,
+      "name": "Beebe lounge",
+      "canonical": false,
+      "yTop": 678,
+      "yBottom": 730,
       "xLeft": 458,
-      "xRight": 940,
-      "summary": "Central pressurized turbine deck and heat-exchanger manifold tapping Juan de Fuca geothermal steam for the North American Grid.",
+      "xRight": 792,
+      "summary": "An imagined arrangement of the lounge and Communications.",
       "objects": [
         {
           "kind": "clockwork",
           "at": [
             642,
-            768
+            730
           ],
           "scale": 0.24
         }
@@ -153,19 +153,19 @@
     {
       "level": 8,
       "code": "T8",
-      "name": "Dive Lock & Submersible Bay",
-      "canonical": true,
-      "yTop": 774,
-      "yBottom": 820,
+      "name": "Airlock",
+      "canonical": false,
+      "yTop": 730,
+      "yBottom": 782,
       "xLeft": 454,
-      "xRight": 945,
-      "summary": "Liquid-breathing equalization lock, moonpool wet-bay, and diveskin staging hangar opening directly onto the 3,000 m seafloor.",
+      "xRight": 792,
+      "summary": "Rifters leave through the flooded lock beneath the lounge.",
       "objects": [
         {
           "kind": "dock",
           "at": [
             512,
-            816
+            778
           ],
           "scale": 0.26
         }
@@ -174,13 +174,13 @@
     {
       "level": 9,
       "code": "T9",
-      "name": "Channer Vent Field",
+      "name": "The Throat",
       "canonical": true,
-      "yTop": 820,
+      "yTop": 782,
       "yBottom": 878,
       "xLeft": 470,
       "xRight": 1012,
-      "summary": "Superheated black-smoker sulfide chimneys and primordial chemoautotrophic habitat where the βehemoth extremophile is discovered.",
+      "summary": "Beebe floats on cables above the seafloor. The generators stand along Main Street.",
       "objects": [
         {
           "kind": "ruin",
@@ -196,13 +196,13 @@
     {
       "level": 10,
       "code": "T10",
-      "name": "Sub-Seafloor Conduit",
-      "canonical": true,
+      "name": "Basalt crust",
+      "canonical": false,
       "yTop": 878,
       "yBottom": 938,
       "xLeft": 480,
       "xRight": 960,
-      "summary": "Fractured basalt crust and sub-seafloor magma chamber (3,100–3,200 m) driving the Juan de Fuca spreading center and geothermal bores.",
+      "summary": "An illustrative section through the rock below the vent field.",
       "objects": [
         {
           "kind": "foundry",

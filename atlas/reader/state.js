@@ -393,6 +393,10 @@ var _MR = (() => {
       return "";
     }
     if (url.protocol !== "https:" && url.protocol !== "http:") return "";
+    const citation = MR.atlasData.citations?.[source];
+    if (citation) {
+      return `<a target="_blank" rel="noopener" href="${esc(url.href)}">${index + 1}. ${esc(citation.type)} · ${esc(url.hostname.replace("www.", ""))}<span>${esc(citation.label)}</span></a>`;
+    }
     let title = url.pathname.split("/").filter(Boolean).pop() || "";
     try {
       title = decodeURIComponent(title);

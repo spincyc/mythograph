@@ -183,27 +183,29 @@
         const canTiled = typeof renderer.exportTiledPNG === "function";
         const preferTiled = format !== "svg" && canTiled && isSafariOrIOS() && targetSize > 4096;
 
+        const tiledOptions = {
+          box: styleObj.timeline && mode === "region" ? world : box,
+          size: targetSize,
+          longEdge: targetSize,
+          title,
+          routes: selected,
+          allNames: selectedKeys,
+          badgeMode: (styleObj.genealogy || styleObj.timeline) && selected.length === 1 ? "numbers" : "letters",
+          displayOpts: MR.displayOpts,
+        };
         if (preferTiled) {
           let reliefImg = MR.activeRelief.worldId === MR.data.id ? MR.activeRelief.bitmap : null;
           if (styleObj.usesRelief && MR.displayOpts.terrain && wantsHd && MR.data._reliefHdUrl && !MR.activeRelief.isHd) {
             reliefImg = (await MR.ensureReliefBitmap(MR.data, { hd: true })) || reliefImg;
           }
           try {
-            tiledMeta = await runTiledPng(exportData, MR.style, {
-              box,
-              size: targetSize,
-              longEdge: targetSize,
-              title,
-              routes: selected,
-              allNames: selectedKeys,
-              displayOpts: MR.displayOpts,
-              reliefImg,
-            });
+            tiledMeta = await runTiledPng(exportData, MR.style, { ...tiledOptions, reliefImg });
             href = tiledMeta.href;
           } catch {
             const p = map.plate(exportData, MR.style, { displayOpts: MR.displayOpts });
             const svg = trips.sheet(exportData, p, box, title, selected, targetSize, selectedKeys, {
               displayOpts: MR.displayOpts,
+              preserveCrop: mode === "view",
             });
             href = await pngFromSVG(svg);
           }
@@ -211,6 +213,7 @@
           const p = map.plate(exportData, MR.style, { displayOpts: MR.displayOpts });
           const svg = trips.sheet(exportData, p, box, title, selected, targetSize, selectedKeys, {
             displayOpts: MR.displayOpts,
+            preserveCrop: mode === "view",
           });
           if (format === "svg") {
             href = urlFor(svg);
@@ -220,16 +223,7 @@
             } catch (pngErr) {
               if (!canTiled) throw pngErr;
               const reliefImg = MR.activeRelief.worldId === MR.data.id ? MR.activeRelief.bitmap : null;
-              tiledMeta = await runTiledPng(exportData, MR.style, {
-                box,
-                size: targetSize,
-                longEdge: targetSize,
-                title,
-                routes: selected,
-                allNames: selectedKeys,
-                displayOpts: MR.displayOpts,
-                reliefImg,
-              });
+              tiledMeta = await runTiledPng(exportData, MR.style, { ...tiledOptions, reliefImg });
               href = tiledMeta.href;
             }
           }

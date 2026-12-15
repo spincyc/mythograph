@@ -5,16 +5,21 @@
     290,
     36
   ],
-  "calendar": "Near-Future Gregorian CE (c. 2065–2070 CE ecological cascade)",
+  "calendar": "Book sequence · five years between Maelstrom and β-Max",
   "sources": [
     "https://en.wikipedia.org/wiki/Starfish_(novel)",
     "https://en.wikipedia.org/wiki/Maelstrom_(Watts_novel)",
     "https://en.wikipedia.org/wiki/Behemoth_(Watts_novel)",
     "https://en.wikipedia.org/wiki/Peter_Watts_(author)",
     "https://www.rifters.com/real/STARFISH.htm",
-    "https://www.rifters.com/"
+    "https://www.rifters.com/",
+    "https://www.rifters.com/starfish/s_main.htm",
+    "https://books.google.com/books?id=LTNBzQEACAAJ",
+    "https://us.macmillan.com/books/9781466881136/behemothbmax/",
+    "https://books.google.com/books/about/Behemoth_Seppuku.html?id=jwAZBAAAQBAJ",
+    "https://www.encyclopedia.com/arts/educational-magazines/watts-peter-1958"
   ],
-  "note": "Starfish, Maelstrom, and βehemoth unfold as an accelerating five-year doomsday countdown (c. 2065–2070 CE) where abyssal microbiology, digital smart-gel evolution, corporate triage, and Lenie Clarke's vengeance lock into an irreversible biosphere-extinction clock.",
+  "note": "After Maelstrom, five years pass before β-Max opens at Atlantis on the Mid-Atlantic Ridge. Seppuku continues the story on land. The break marks that gap. Within each volume the chart shows sequence rather than calendar years.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -33,7 +38,8 @@
         "t0": 100,
         "t1": 200,
         "weight": 1.7,
-        "mode": "linear"
+        "mode": "linear",
+        "breakAfter": true
       },
       {
         "id": "rif-bmax",
@@ -56,44 +62,26 @@
       {
         "t": 8,
         "segment": "rif-starfish",
-        "label": "c. 2065 CE",
+        "label": "Starfish",
         "major": true
       },
       {
         "t": 108,
         "segment": "rif-maelstrom",
-        "label": "c. 2066",
+        "label": "Maelstrom",
         "major": true
-      },
-      {
-        "t": 188,
-        "segment": "rif-maelstrom",
-        "label": "2067 CE",
-        "major": false
       },
       {
         "t": 208,
         "segment": "rif-bmax",
-        "label": "c. 2067",
+        "label": "Five years later",
         "major": true
-      },
-      {
-        "t": 288,
-        "segment": "rif-bmax",
-        "label": "2069 CE",
-        "major": false
       },
       {
         "t": 308,
         "segment": "rif-seppuku",
-        "label": "c. 2069",
+        "label": "Seppuku",
         "major": true
-      },
-      {
-        "t": 388,
-        "segment": "rif-seppuku",
-        "label": "2070 CE",
-        "major": false
       }
     ]
   },
@@ -101,7 +89,7 @@
     {
       "id": "rif-starfish",
       "label": "Starfish: Abyssal Rift",
-      "dates": "c. 2065 CE",
+      "dates": "Beebe Station",
       "t0": 0,
       "t1": 100,
       "segment": "rif-starfish",
@@ -110,7 +98,7 @@
     {
       "id": "rif-maelstrom",
       "label": "Maelstrom: Breakout",
-      "dates": "c. 2066 – 2067 CE",
+      "dates": "After Beebe",
       "t0": 100,
       "t1": 200,
       "segment": "rif-maelstrom",
@@ -118,8 +106,8 @@
     },
     {
       "id": "rif-bmax",
-      "label": "β-Max: Quarantine Fail",
-      "dates": "c. 2067 – 2069 CE",
+      "label": "β-Max · Atlantis",
+      "dates": "Five years after Maelstrom",
       "t0": 200,
       "t1": 300,
       "segment": "rif-bmax",
@@ -127,8 +115,8 @@
     },
     {
       "id": "rif-seppuku",
-      "label": "Seppuku: Atlantis End",
-      "dates": "c. 2069 – 2070 CE",
+      "label": "Seppuku · Return to Land",
+      "dates": "After β-Max",
       "t0": 300,
       "t1": 400,
       "segment": "rif-seppuku",
@@ -176,7 +164,7 @@
       "books": [
         "Starfish"
       ],
-      "note": "c. 2065 CE — Cybernetically altered rifters tend geothermal turbines three kilometers beneath the Pacific Ocean.",
+      "note": "Cybernetically altered rifters tend geothermal turbines three kilometers beneath the Pacific Ocean.",
       "t0Range": [
         0,
         8
@@ -196,14 +184,14 @@
       "books": [
         "Maelstrom"
       ],
-      "note": "c. 2066 – 2067 CE — Walking ashore from the abyss, Lenie seeds βehemoth across Oregon, California, and the Pacific Rim.",
+      "note": "Walking ashore from the abyss, Lenie seeds βehemoth across Oregon, California, and the Pacific Rim.",
       "t0Range": [
         104,
         114
       ],
       "t1Range": [
         192,
-        202
+        200
       ]
     },
     {
@@ -217,7 +205,7 @@
         "Maelstrom",
         "βehemoth"
       ],
-      "note": "c. 2066 – 2070 CE — Self-evolving smart-gel wildlife and viral software overwhelm human firewalls into an autonomous digital ecosystem.",
+      "note": "Self-evolving smart-gel wildlife and viral software overwhelm human firewalls into an autonomous digital ecosystem.",
       "t0Range": [
         114,
         124
@@ -232,45 +220,44 @@
       "label": "CSIRA Entropy Patrol Hunt",
       "track": "rif-csira-corps",
       "t0": 122,
-      "t1": 278,
+      "t1": 192,
       "kind": "war",
       "books": [
-        "Maelstrom",
-        "βehemoth"
+        "Maelstrom"
       ],
-      "note": "c. 2066 – 2068 CE — Achilles Desjardins and Alice Jovellanos fight simultaneous bio-containment and network cascades until CSIRA breaks.",
+      "note": "Desjardins and Jovellanos trace the consequences of Lenie’s passage through the Pacific Northwest.",
       "t0Range": [
         112,
         122
       ],
       "t1Range": [
-        278,
-        288
+        192,
+        200
       ]
     },
     {
       "id": "sp-5",
-      "label": "Continental Quarantine Failure",
-      "track": "rif-csira-corps",
+      "label": "Atlantis Truce Breaks",
+      "track": "rif-abyss-beebe",
       "t0": 208,
       "t1": 294,
       "kind": "war",
       "books": [
         "βehemoth"
       ],
-      "note": "c. 2067 – 2069 CE — Pacific Rim cordons and California camps buckle under βehemoth outbreaks and empathy-stripped insurgents.",
+      "note": "The uneasy peace between the rifters and the corporate survivors collapses.",
       "t0Range": [
-        198,
+        200,
         208
       ],
       "t1Range": [
         294,
-        304
+        300
       ]
     },
     {
       "id": "sp-6",
-      "label": "βehemoth Global Extinction Wave",
+      "label": "North America in Quarantine",
       "track": "rif-lenie-pathogen",
       "t0": 225,
       "t1": 394,
@@ -278,7 +265,7 @@
       "books": [
         "βehemoth"
       ],
-      "note": "c. 2068 – 2070+ CE — Primordial anaerobic pathogen outcompetes oxygen-based surface life across oceans and continents.",
+      "note": "The North American quarantine persists while the rifters shelter on the Mid-Atlantic Ridge.",
       "t0Range": [
         215,
         225
@@ -295,7 +282,7 @@
       "name": "Rifters Deployed to Beebe",
       "t": 10,
       "segment": "rif-starfish",
-      "date": "Early 2065 CE",
+      "date": "Starfish",
       "era": "rif-starfish",
       "track": "rif-abyss-beebe",
       "kind": "milestone",
@@ -303,14 +290,17 @@
       "books": [
         "Starfish"
       ],
-      "note": "Grid Authority recruits abuse survivors and sociopaths, refitting their lungs for liquid oxygen three kilometers down."
+      "note": "Grid Authority recruits abuse survivors and sociopaths, refitting their lungs for liquid oxygen three kilometers down.",
+      "refs": [
+        6
+      ]
     },
     {
       "id": "rift-adaptation-fischer",
       "name": "Lenie Adapts; Fischer Slain",
       "t": 34,
       "segment": "rif-starfish",
-      "date": "Mid 2065 CE",
+      "date": "Starfish",
       "era": "rif-starfish",
       "track": "rif-lenie-pathogen",
       "kind": "divergence",
@@ -324,7 +314,7 @@
       "name": "βehemoth Found at Channer Vent",
       "t": 58,
       "segment": "rif-starfish",
-      "date": "Late 2065 CE",
+      "date": "Starfish",
       "era": "rif-starfish",
       "track": "rif-abyss-beebe",
       "kind": "discovery",
@@ -339,7 +329,7 @@
       "name": "CSIRA Models Extinction",
       "t": 74,
       "segment": "rif-starfish",
-      "date": "Late 2065 CE",
+      "date": "Starfish",
       "era": "rif-starfish",
       "track": "rif-csira-corps",
       "kind": "revelation",
@@ -353,7 +343,7 @@
       "name": "Nuclear Strike on Beebe",
       "t": 92,
       "segment": "rif-starfish",
-      "date": "End 2065 CE",
+      "date": "Starfish",
       "era": "rif-starfish",
       "track": "rif-csira-corps",
       "kind": "apocalypse",
@@ -368,7 +358,7 @@
       "name": "Tsunami & Lenie's 3km Ascent",
       "t": 114,
       "segment": "rif-maelstrom",
-      "date": "Early 2066 CE",
+      "date": "Maelstrom",
       "era": "rif-maelstrom",
       "track": "rif-lenie-pathogen",
       "kind": "jump",
@@ -383,7 +373,7 @@
       "name": "Ken Lubin Surfaces for Revenge",
       "t": 128,
       "segment": "rif-maelstrom",
-      "date": "2066 CE",
+      "date": "Maelstrom",
       "era": "rif-maelstrom",
       "track": "rif-abyss-beebe",
       "kind": "milestone",
@@ -397,7 +387,7 @@
       "name": "Meltdown Madonna Spreads",
       "t": 148,
       "segment": "rif-maelstrom",
-      "date": "2066 – 2067 CE",
+      "date": "Maelstrom",
       "era": "rif-maelstrom",
       "track": "rif-lenie-pathogen",
       "kind": "apocalypse",
@@ -412,7 +402,7 @@
       "name": "Maelstrom Net Turns Wild",
       "t": 164,
       "segment": "rif-maelstrom",
-      "date": "2066 – 2067 CE",
+      "date": "Maelstrom",
       "era": "rif-maelstrom",
       "track": "rif-maelstrom-net",
       "kind": "divergence",
@@ -427,7 +417,7 @@
       "name": "Desjardins & Alice Hunt Lenie",
       "t": 184,
       "segment": "rif-maelstrom",
-      "date": "2067 CE",
+      "date": "Maelstrom",
       "era": "rif-maelstrom",
       "track": "rif-csira-corps",
       "kind": "battle",
@@ -437,121 +427,146 @@
       "note": "Achilles Desjardins and Alice Jovellanos trace Lenie's vector only to realize terrestrial containment has already failed."
     },
     {
-      "id": "pacific-quarantine-cordons",
-      "name": "Pacific Quarantine Cordons",
-      "t": 214,
+      "id": "atlantis-truce",
+      "name": "Five Years at Atlantis",
+      "t": 210,
       "segment": "rif-bmax",
-      "date": "Late 2067 CE",
+      "date": "Five years after Maelstrom",
+      "era": "rif-bmax",
+      "track": "rif-abyss-beebe",
+      "kind": "milestone",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "The opening finds Lenie Clarke and Ken Lubin on the Mid-Atlantic Ridge, five years after Maelstrom. Rifters and corporate survivors share the sanctuary.",
+      "refs": [
+        7,
+        8,
+        9
+      ],
+      "major": true
+    },
+    {
+      "id": "quarantined-continent",
+      "name": "North America in Quarantine",
+      "t": 226,
+      "segment": "rif-bmax",
+      "date": "β-Max",
       "era": "rif-bmax",
       "track": "rif-csira-corps",
       "kind": "milestone",
       "books": [
         "βehemoth"
       ],
-      "note": "N'AmPac and Patricia Rowan retreat inland behind ruthless naval blockades and continental sterilization lines."
+      "note": "The quarantine isolates North America as Desjardins accumulates power on land.",
+      "refs": [
+        7,
+        10
+      ]
     },
     {
-      "id": "soulless-guilt-virus",
-      "name": "Guilt-Stripping Retrovirus",
-      "t": 242,
+      "id": "lenie-net",
+      "name": "Lenie’s Name Spreads Online",
+      "t": 246,
       "segment": "rif-bmax",
-      "date": "2068 CE",
+      "date": "β-Max",
       "era": "rif-bmax",
-      "track": "rif-csira-corps",
+      "track": "rif-maelstrom-net",
       "kind": "revelation",
-      "major": true,
       "books": [
         "βehemoth"
       ],
-      "note": "Infected with a neural retrovirus erasing conscience, Achilles Desjardins becomes an unrestrained sociopath as camps revolt."
+      "note": "Digital creatures use Lenie’s name while she remains underwater.",
+      "refs": [
+        7
+      ]
     },
     {
-      "id": "fall-of-csira-alice",
-      "name": "Fall of CSIRA & Alice's End",
-      "t": 276,
+      "id": "atlantis-rifter-standoff",
+      "name": "Truce Breaks at Atlantis",
+      "t": 268,
       "segment": "rif-bmax",
-      "date": "2068 – 2069 CE",
+      "date": "β-Max",
       "era": "rif-bmax",
-      "track": "rif-csira-corps",
-      "kind": "death",
-      "books": [
-        "βehemoth"
-      ],
-      "note": "Alice Jovellanos witnesses Achilles's transformation as California quarantine zones collapse into open war."
-    },
-    {
-      "id": "behemoth-oceanic-bloom",
-      "name": "βehemoth Breaches Oceans",
-      "t": 290,
-      "segment": "rif-bmax",
-      "date": "2069 CE",
-      "era": "rif-bmax",
-      "track": "rif-lenie-pathogen",
-      "kind": "apocalypse",
-      "major": true,
-      "books": [
-        "βehemoth"
-      ],
-      "note": "Crossing every bio-firebreak, βehemoth enters global marine food webs, sealing the aerobic biosphere's fate."
-    },
-    {
-      "id": "seppuku-countermeasure",
-      "name": "Seppuku Retrovirus Released",
-      "t": 322,
-      "segment": "rif-seppuku",
-      "date": "Late 2069 CE",
-      "era": "rif-seppuku",
-      "track": "rif-csira-corps",
-      "kind": "apocalypse",
-      "major": true,
-      "books": [
-        "βehemoth"
-      ],
-      "note": "Desperate bio-defense labs unleash a scorched-earth counter-pathogen that only accelerates civilization's collapse."
-    },
-    {
-      "id": "corpses-flee-atlantis",
-      "name": "Elites Retreat to Atlantis",
-      "t": 348,
-      "segment": "rif-seppuku",
-      "date": "2069 – 2070 CE",
-      "era": "rif-seppuku",
       "track": "rif-abyss-beebe",
       "kind": "divergence",
       "books": [
         "βehemoth"
       ],
-      "note": "Abandoning the dying surface, surviving Grid Authority executives seal themselves in deep-sea sanctuary Atlantis."
+      "note": "Fighting erupts between the rifters and their former employers.",
+      "refs": [
+        9
+      ]
     },
     {
-      "id": "atlantis-rifter-standoff",
-      "name": "Final Reckoning at Atlantis",
-      "t": 374,
+      "id": "atlantis-threat",
+      "name": "βehemoth Reaches Atlantis",
+      "t": 290,
+      "segment": "rif-bmax",
+      "date": "β-Max",
+      "era": "rif-bmax",
+      "track": "rif-lenie-pathogen",
+      "kind": "discovery",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "Even their refuge on the Mid-Atlantic Ridge cannot keep the threat outside.",
+      "refs": [
+        9
+      ]
+    },
+    {
+      "id": "return-ashore",
+      "name": "Lenie and Ken Return to Land",
+      "t": 318,
       "segment": "rif-seppuku",
-      "date": "2070 CE",
+      "date": "Seppuku",
       "era": "rif-seppuku",
       "track": "rif-abyss-beebe",
       "kind": "convergence",
-      "major": true,
       "books": [
         "βehemoth"
       ],
-      "note": "Returning to the deep ocean that remade them, Lenie and Lubin shatter the elites' refuge as Desjardins meets his end."
+      "note": "Clarke and Lubin leave the Atlantic for the quarantined continent.",
+      "refs": [
+        10,
+        9
+      ],
+      "major": true
     },
     {
-      "id": "primordial-biosphere-shift",
-      "name": "Biosphere & Net Inherit Earth",
-      "t": 394,
+      "id": "desjardins-control",
+      "name": "Desjardins Seeks Control",
+      "t": 348,
       "segment": "rif-seppuku",
-      "date": "2070+ CE",
+      "date": "Seppuku",
       "era": "rif-seppuku",
-      "track": "rif-maelstrom-net",
-      "kind": "apocalypse",
-      "major": true,
+      "track": "rif-csira-corps",
+      "kind": "milestone",
       "books": [
         "βehemoth"
       ],
-      "note": "With aerobic ecosystems collapsing, only primordial deep-crust life, amphibious rifters, and Maelstrom smart-gels endure."
+      "note": "Desjardins seeks to preserve his power as the crisis spreads.",
+      "refs": [
+        10
+      ]
+    },
+    {
+      "id": "seppuku-countermeasure",
+      "name": "The Seppuku Question",
+      "t": 380,
+      "segment": "rif-seppuku",
+      "date": "Seppuku",
+      "era": "rif-seppuku",
+      "track": "rif-lenie-pathogen",
+      "kind": "discovery",
+      "books": [
+        "βehemoth"
+      ],
+      "note": "Lenie, Ken and Taka investigate whether Seppuku offers a way out.",
+      "refs": [
+        10
+      ]
     }
   ],
   "links": [
@@ -654,101 +669,15 @@
       "note": "Desjardins and Alice race down the coast to trace Lenie's infection path."
     },
     {
-      "from": "entropy-patrol-pursuit",
-      "to": "pacific-quarantine-cordons",
+      "from": "atlantis-threat",
+      "to": "return-ashore",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Martial cordons",
-      "shortLabel": "Martial cordons",
-      "books": [
-        "Maelstrom",
-        "βehemoth"
-      ],
-      "note": "Failing to catch Lenie forces continental authorities into draconian quarantine lines."
-    },
-    {
-      "from": "pacific-quarantine-cordons",
-      "to": "soulless-guilt-virus",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Conscience lost",
-      "shortLabel": "Conscience lost",
+      "label": "Return to land",
       "books": [
         "βehemoth"
       ],
-      "note": "Bioweapon experiments strip empathy from Desjardins and quarantine detainees."
-    },
-    {
-      "from": "soulless-guilt-virus",
-      "to": "fall-of-csira-alice",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Agency implodes",
-      "shortLabel": "Agency implodes",
-      "books": [
-        "βehemoth"
-      ],
-      "note": "An uninhibited Desjardins and rioting camps destroy CSIRA from within."
-    },
-    {
-      "from": "fall-of-csira-alice",
-      "to": "behemoth-oceanic-bloom",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Firebreaks fail",
-      "shortLabel": "Firebreaks fail",
-      "books": [
-        "βehemoth"
-      ],
-      "note": "Without coordinated containment, βehemoth sweeps into open ocean currents."
-    },
-    {
-      "from": "behemoth-oceanic-bloom",
-      "to": "seppuku-countermeasure",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Scorched earth",
-      "shortLabel": "Scorched earth",
-      "books": [
-        "βehemoth"
-      ],
-      "note": "In final desperation, authorities deploy the self-destructive Seppuku counter-vector."
-    },
-    {
-      "from": "seppuku-countermeasure",
-      "to": "corpses-flee-atlantis",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Surface lost",
-      "shortLabel": "Surface lost",
-      "books": [
-        "βehemoth"
-      ],
-      "note": "When Seppuku fails, corporate elites abandon the land for deep-ocean Atlantis."
-    },
-    {
-      "from": "corpses-flee-atlantis",
-      "to": "atlantis-rifter-standoff",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Abyssal return",
-      "shortLabel": "Abyssal return",
-      "books": [
-        "βehemoth"
-      ],
-      "note": "Lenie and Lubin follow their creators back to the ocean floor for a final reckoning."
-    },
-    {
-      "from": "atlantis-rifter-standoff",
-      "to": "primordial-biosphere-shift",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "New Earth",
-      "shortLabel": "New Earth",
-      "books": [
-        "βehemoth"
-      ],
-      "note": "Human elites perish as βehemoth and the wild Maelstrom inherit the planet."
+      "note": "The crisis at Atlantis drives Lenie and Ken back to North America."
     }
   ]
 }

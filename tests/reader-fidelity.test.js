@@ -1,0 +1,70 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { library } = require("../tools/data");
+const { renderHTML } = require("../tools/build");
+const layout = require("../atlas/render/timeline-layout");
+
+test("catalogue counts titles once, distinguishes seasons and keeps overviews apart", () => {
+  const data = library({
+    vectorOnly: true,
+    ids: ["earthsea", "earthsea-timeline", "dark-winden", "dark-timeline", "ulysses", "ulysses-timeline"],
+  });
+  const model = JSON.parse(renderHTML(data).match(/id="atlas-data">([^<]+)<\/script>/)[1]);
+  assert.deepEqual(model.shelfCounts.Earthsea, { book: 6 });
+  assert.deepEqual(model.shelfCounts.Dark, { season: 3 });
+  assert.deepEqual(model.shelfCounts.Ulysses, { overview: 1, part: 5 });
+  const sources = model.worlds.flatMap((w) => [w.geography.sources, ...w.books.map((b) => b.sources)]).flat();
+  assert.ok(Object.keys(model.citations).length > 0);
+  assert.ok(Object.keys(model.citations).every((url) => sources.includes(url)));
+  assert.ok(Object.values(model.citations).some((c) => c.type === "primary" && /Ulysses, episode 18/.test(c.label)));
+});
+
+test("every timeline stop resolves to a scene with an indexable volume, part or season", () => {
+  const data = path.join(__dirname, "../data");
+  for (const id of fs.readdirSync(data).filter((s) => s.endsWith("-timeline"))) {
+    const read = (file) => JSON.parse(fs.readFileSync(path.join(data, id, file), "utf8"));
+    const books = read("map.json").books.map(read);
+    const titles = new Set(books.map((b) => b.title));
+    const geo = read("geography.json");
+    const events = new Map(geo.events.map((e) => [e.name, e]));
+    for (const book of books) {
+      if (book.unit === "overview") {
+        assert.ok(geo.events.every((e) => e.books.includes(book.title)), id);
+        assert.deepEqual(new Set(book.routes[0].stops), new Set(events.keys()), id);
+      }
+      for (const route of book.routes) {
+        for (const stop of route.stops) {
+          assert.ok(events.get(stop)?.books?.some((title) => titles.has(title)), id + " / " + stop);
+        }
+      }
+    }
+    if (geo.archetype !== "braid") continue;
+    for (const thread of layout.prepare(geo).ribbons) {
+      for (let i = 1; i < thread.pts.length; i++) {
+        assert.ok(thread.pts[i][0] >= thread.pts[i - 1][0], id + " / " + thread.id + " goes backwards");
+      }
+    }
+  }
+});
+
+test("diagram notes have no clipped text or unresolvable bibliography links", () => {
+  const data = path.join(__dirname, "../data");
+  const used = new Set();
+  for (const file of require("../data/collection.json").maps) {
+    const dir = path.dirname(path.join(data, file));
+    const read = (name) => JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
+    const spec = read("map.json");
+    for (const part of [spec.geography, ...spec.books]) {
+      const page = read(part);
+      for (const url of page.sources || []) used.add(url);
+      if (!/-(genealogy|timeline)\//.test(file)) continue;
+      assert.doesNotMatch(JSON.stringify(page), /(?:…|\.\.\.)"/, file + " / " + part);
+      for (const entry of page.events || page.nodes || page.routes || []) {
+        for (const i of entry.refs || []) assert.ok(page.sources[i], file + " / " + entry.name);
+      }
+    }
+  }
+  for (const citation of require("../data/citations.json")) assert.ok(used.has(citation.url), citation.label);
+});

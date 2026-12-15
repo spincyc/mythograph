@@ -10,9 +10,13 @@
     "https://data.nesfa.org/press/Books/Wolfe.htm",
     "https://www.reddit.com/r/genewolfe/comments/idcvtt/map_of_the_commonwealth/",
     "https://en.wikipedia.org/wiki/File:Commonwealth_map_from_Book_of_the_New_Sun.jpg",
-    "https://www.reddit.com/r/genewolfe/comments/fe967k/nessus_map_in_progress/"
+    "https://www.reddit.com/r/genewolfe/comments/fe967k/nessus_map_in_progress/",
+    "https://www.propagule.co/musings-motes/babbies-horn-s",
+    "https://fakegeekboy.wordpress.com/2024/03/18/gene-wolfes-solar-cycle-part-3-a-short-sun-coming-full-circle/",
+    "https://en.wikipedia.org/wiki/The_Book_of_the_Short_Sun",
+    "https://en.wikipedia.org/wiki/Severian_%28character%29"
   ],
-  "note": "Three-panel ontological genealogy spanning Urth (Severian's hidden family & alzabo gestalt), The Whorl (Typhon/Pas Mainframe pantheon & Viron eugenics), and Blue/Green (Horn's family, Neighbor soul-fusion Silkhorn, and inhumi blood-imprinting). Non-genealogical companions and mirrors are excluded; toggle Ontological & temporal overlays in Display to inspect pure bloodlines.",
+  "note": "Three family histories span Urth, the Whorl, Blue and Green. The overlays trace the sharing of bodies, memories and identities. The name Silkhorn refers to the Short Sun narrator, whose identity remains disputed.",
   "houses": [
     {
       "id": "severian-bloodline",
@@ -91,12 +95,15 @@
       "era": "commonwealth-late",
       "status": "canonical",
       "major": true,
-      "note": "Severian's paternal grandmother, unwittingly resurrected from the Lake of Birds by Severian and traveling as his amnesiac lover before returning to Old Nessus.",
+      "note": "Severian unknowingly restores Dorcas to life at the Lake of Birds. She becomes his lover before he discovers evidence that she is his paternal grandmother.",
       "at": [
         256.2,
         120
       ],
-      "epithet": "Resurrected grandmother"
+      "epithet": "Resurrected grandmother",
+      "refs": [
+        9
+      ]
     },
     {
       "id": "ymar",
@@ -121,12 +128,15 @@
       "era": "commonwealth-late",
       "status": "canonical",
       "major": true,
-      "note": "Waiter at the Inn of Lost Loves; son of Dorcas and the old boatman, and biological father of Severian.",
+      "note": "Dorcas’s son waits tables at the Inn of Lost Loves. His resemblance to Severian and his account of Catherine suggest that he is Severian’s father.",
       "at": [
         83.6,
         374
       ],
-      "epithet": "Waiter · hidden father"
+      "epithet": "Waiter · hidden father",
+      "refs": [
+        9
+      ]
     },
     {
       "id": "catherine",
@@ -247,7 +257,10 @@
         422.4,
         882
       ],
-      "epithet": "Empress consort"
+      "epithet": "Empress consort",
+      "refs": [
+        9
+      ]
     },
     {
       "id": "typhon",
@@ -480,12 +493,17 @@
       "era": "blue-colonization",
       "status": "canonical",
       "major": true,
-      "note": "Silk's former student, Long Sun chronicler, husband of Nettle, and father of Sinew, Hide, and Hoof; dies in The Pit on Green before merging with Silk.",
+      "note": "Nettle’s husband and father of Sinew, Hide and Hoof. Krait rescues him from a pit on Blue. His later death on Green is a separate episode.",
       "at": [
         1065.9,
         120
       ],
-      "epithet": "Chronicler of Blue"
+      "epithet": "Chronicler of Blue",
+      "refs": [
+        6,
+        7,
+        8
+      ]
     },
     {
       "id": "nettle",
@@ -583,13 +601,18 @@
       "kind": "composite",
       "house": "short-sun-mixtures-inhumi",
       "era": "short-sun-present",
-      "epithet": "Silk + Horn + Neighbor",
-      "status": "canonical",
+      "epithet": "Silk and Horn",
+      "status": "disputed",
       "major": true,
-      "note": "The ultimate Wolfean composite: Horn's memories/soul fused into Patera Silk's body via the Neighbors (or traumatized Silk absorbing Horn's persona), bridging Blue, Green, the Whorl, and Urth.",
+      "note": "The narrator has Silk’s body and remembers Horn’s life. The degree to which their identities merge is disputed.",
       "at": [
         1118.7,
         628
+      ],
+      "refs": [
+        6,
+        7,
+        8
       ]
     },
     {
@@ -601,10 +624,15 @@
       "epithet": "Inhuma · Horn-blood",
       "status": "canonical",
       "major": true,
-      "note": "Inhuma mother of Krait who fed on boyhood Sinew and later Silkhorn, accompanying Silkhorn off Green disguised as his 'daughter'.",
+      "note": "An inhuma who travels with the narrator on Blue as his daughter. Her relationship to Krait is inferred.",
       "at": [
         1245.4,
         628
+      ],
+      "refs": [
+        6,
+        7,
+        8
       ]
     },
     {
@@ -616,10 +644,15 @@
       "epithet": "Inhumu · adopted son",
       "status": "canonical",
       "major": true,
-      "note": "Male inhumu son of Jahlee imprinted by Sinew/Horn's blood; rescues Silkhorn from The Pit, binds himself as his fierce surrogate 'son', and dies defending him on Green.",
+      "note": "Krait helps Horn out of the pit on Blue, accompanies him to Pajarocu and later dies on Green. Horn regards Krait as a son.",
       "at": [
         1180.1,
         882
+      ],
+      "refs": [
+        6,
+        7,
+        8
       ]
     }
   ],
@@ -798,12 +831,24 @@
       "label": "Unknowing lover of grandmother",
       "via": [
         [
-          310.6,
-          399
+          344,
+          812
+        ],
+        [
+          344,
+          418
+        ],
+        [
+          265,
+          418
+        ],
+        [
+          265,
+          194
         ],
         [
           256.2,
-          399
+          194
         ]
       ]
     },
@@ -895,16 +940,30 @@
       "label": "Inhumi kin"
     },
     {
-      "from": "silkhorn",
+      "from": "horn",
       "to": "krait",
       "kind": "adoptive",
-      "label": "Inhumu surrogate son"
+      "label": "Horn regards Krait as a son",
+      "via": [
+        [
+          1065.9,
+          203
+        ],
+        [
+          986,
+          203
+        ],
+        [
+          986,
+          882
+        ]
+      ]
     },
     {
       "from": "horn",
       "to": "silkhorn",
       "kind": "composite",
-      "label": "Dead Horn soul-fused",
+      "label": "Horn’s memories",
       "via": [
         [
           992,
@@ -914,7 +973,8 @@
           992,
           628
         ]
-      ]
+      ],
+      "certainty": "inferred"
     },
     {
       "from": "sinew",
@@ -957,8 +1017,9 @@
       "from": "patera_silk",
       "to": "silkhorn",
       "kind": "composite",
-      "label": "Neighbor fusion of Silk & Horn",
-      "curve": 0
+      "label": "Horn’s memories",
+      "curve": 0,
+      "certainty": "inferred"
     },
     {
       "from": "scylla",

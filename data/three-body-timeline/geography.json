@@ -12,9 +12,11 @@
     "https://en.wikipedia.org/wiki/The_Dark_Forest",
     "https://en.wikipedia.org/wiki/Death%27s_End",
     "https://en.wikipedia.org/wiki/Dark_forest_hypothesis",
-    "https://three-body-problem.fandom.com/wiki/Timeline"
+    "https://three-body-problem.fandom.com/wiki/Timeline",
+    "https://scifi.stackexchange.com/questions/204256/what-was-the-chronology-dates-of-the-various-eras-of-human-history",
+    "https://www.supersummary.com/deaths-end/parts-4-6-summary/"
   ],
-  "note": "Cixin Liu's trilogy stretches across nine official Eras from 1967 CE through cryogenic hibernation leaps, lightspeed curvature dilation, an 18.9-million-year Black Domain trap, and Pocket Universe 647 outside cosmic time—demanding a logarithmic warp chronology.",
+  "note": "The Table of Eras in Death’s End starts the Galaxy Era in 2273, during Earth’s Broadcast Era. The two histories run concurrently until Earth’s Bunker Era ends in 2400. Chapter dates distinguish the detection outside the Solar System from Singer’s later scene. The scales expand short eras and compress long intervals.",
   "warp": {
     "mode": "dilation",
     "axisA": {
@@ -25,7 +27,7 @@
       "scale": {
         "unit": "era",
         "xLeft": 160,
-        "xRight": 1368,
+        "xRight": 1004,
         "breakGap": 18,
         "segments": [
           {
@@ -68,30 +70,6 @@
             "t0": 500,
             "t1": 600,
             "weight": 0.8,
-            "mode": "linear",
-            "breakAfter": true
-          },
-          {
-            "id": "galaxy-era",
-            "t0": 600,
-            "t1": 700,
-            "weight": 0.6,
-            "mode": "linear",
-            "breakAfter": true
-          },
-          {
-            "id": "black-domain-era",
-            "t0": 700,
-            "t1": 800,
-            "weight": 0.6,
-            "mode": "linear",
-            "breakAfter": true
-          },
-          {
-            "id": "universe-647",
-            "t0": 800,
-            "t1": 900,
-            "weight": 0.6,
             "mode": "linear"
           }
         ]
@@ -146,64 +124,28 @@
           "major": false
         },
         {
-          "t": 408,
+          "t": 400,
           "segment": "broadcast-era",
           "label": "2272",
           "major": true
         },
         {
-          "t": 488,
+          "t": 498,
           "segment": "broadcast-era",
           "label": "2332 CE",
           "major": false
         },
         {
-          "t": 508,
+          "t": 500,
           "segment": "bunker-era",
           "label": "2333",
           "major": true
         },
         {
-          "t": 588,
+          "t": 600,
           "segment": "bunker-era",
           "label": "2400 CE",
-          "major": false
-        },
-        {
-          "t": 608,
-          "segment": "galaxy-era",
-          "label": "2273",
           "major": true
-        },
-        {
-          "t": 688,
-          "segment": "galaxy-era",
-          "label": "2687 CE",
-          "major": false
-        },
-        {
-          "t": 708,
-          "segment": "black-domain-era",
-          "label": "2687",
-          "major": true
-        },
-        {
-          "t": 788,
-          "segment": "black-domain-era",
-          "label": "18,906,416 CE",
-          "major": false
-        },
-        {
-          "t": 808,
-          "segment": "universe-647",
-          "label": "18,906,416+ CE",
-          "major": true
-        },
-        {
-          "t": 888,
-          "segment": "universe-647",
-          "label": "End",
-          "major": false
         }
       ]
     },
@@ -222,21 +164,21 @@
             "id": "common-era",
             "t0": 0,
             "t1": 100,
-            "weight": 0.6,
+            "weight": 1.7,
             "mode": "linear"
           },
           {
             "id": "crisis-era",
             "t0": 100,
             "t1": 200,
-            "weight": 1,
+            "weight": 1.9,
             "mode": "linear"
           },
           {
             "id": "deterrence-era",
             "t0": 200,
             "t1": 300,
-            "weight": 0.8,
+            "weight": 1,
             "mode": "linear"
           },
           {
@@ -247,25 +189,24 @@
             "mode": "linear"
           },
           {
-            "id": "broadcast-era",
+            "id": "galaxy-era",
             "t0": 400,
             "t1": 500,
+            "weight": 1,
+            "mode": "linear"
+          },
+          {
+            "id": "galaxy-overlap",
+            "t0": 500,
+            "t1": 600,
             "weight": 0.8,
             "mode": "linear"
           },
           {
-            "id": "bunker-era",
-            "t0": 500,
-            "t1": 600,
-            "weight": 1,
-            "mode": "linear",
-            "breakAfter": true
-          },
-          {
-            "id": "galaxy-era",
+            "id": "galaxy-voyage",
             "t0": 600,
             "t1": 700,
-            "weight": 1,
+            "weight": 0.9,
             "mode": "linear",
             "breakAfter": true
           },
@@ -273,7 +214,7 @@
             "id": "black-domain-era",
             "t0": 700,
             "t1": 800,
-            "weight": 0.8,
+            "weight": 0.9,
             "mode": "linear",
             "breakAfter": true
           },
@@ -336,44 +277,26 @@
           "major": false
         },
         {
-          "t": 408,
-          "segment": "broadcast-era",
-          "label": "2272",
+          "t": 402,
+          "segment": "galaxy-era",
+          "label": "2273 · Galaxy Era",
           "major": true
         },
         {
-          "t": 488,
-          "segment": "broadcast-era",
-          "label": "2332 CE",
-          "major": false
-        },
-        {
-          "t": 508,
-          "segment": "bunker-era",
+          "t": 500,
+          "segment": "galaxy-overlap",
           "label": "2333",
-          "major": true
-        },
-        {
-          "t": 588,
-          "segment": "bunker-era",
-          "label": "2400 CE",
           "major": false
         },
         {
-          "t": 608,
-          "segment": "galaxy-era",
-          "label": "2273",
+          "t": 600,
+          "segment": "galaxy-overlap",
+          "label": "2400",
           "major": true
         },
         {
-          "t": 688,
-          "segment": "galaxy-era",
-          "label": "2687 CE",
-          "major": false
-        },
-        {
-          "t": 708,
-          "segment": "black-domain-era",
+          "t": 686,
+          "segment": "galaxy-voyage",
           "label": "2687",
           "major": true
         },
@@ -412,6 +335,19 @@
         "ratioLabel": "201X – 2208 CE"
       },
       {
+        "id": "dil-broadcast",
+        "spanA": [
+          402,
+          498
+        ],
+        "spanB": [
+          402,
+          498
+        ],
+        "kind": "dilation-band",
+        "ratioLabel": "2273 – 2332 CE"
+      },
+      {
         "id": "dil-5",
         "spanA": [
           504,
@@ -423,32 +359,6 @@
         ],
         "kind": "dilation-band",
         "ratioLabel": "2333 – 2400 CE"
-      },
-      {
-        "id": "dil-6",
-        "spanA": [
-          604,
-          696
-        ],
-        "spanB": [
-          604,
-          696
-        ],
-        "kind": "dilation-band",
-        "ratioLabel": "2273 – 2687 CE"
-      },
-      {
-        "id": "dil-7",
-        "spanA": [
-          704,
-          796
-        ],
-        "spanB": [
-          704,
-          796
-        ],
-        "kind": "dilation-band",
-        "ratioLabel": "2687 – 18,906,416 CE"
       },
       {
         "id": "port-1",
@@ -607,7 +517,7 @@
       "id": "sp-7",
       "label": "Halo Voyage to DX3906",
       "track": "galactic-humans",
-      "t0": 590,
+      "t0": 600,
       "t1": 686,
       "kind": "voyage",
       "books": [
@@ -886,10 +796,27 @@
       "note": "Stepping through a dying 4D pocket to dismantle the Droplets, the allied crews expose Trisolaris—and Sol—to the Dark Forest."
     },
     {
+      "id": "galactic-humans-founded",
+      "name": "Galaxy Era Begins",
+      "t": 402,
+      "segment": "galaxy-era",
+      "date": "2273 CE",
+      "era": "galaxy-era",
+      "track": "galactic-humans",
+      "kind": "milestone",
+      "books": [
+        "Death's End"
+      ],
+      "note": "The crews of Gravity and Blue Space follow their own path. The Galaxy Era begins while Earth is in the Broadcast Era.",
+      "refs": [
+        6
+      ]
+    },
+    {
       "id": "trisolaris-photoid-strike",
       "name": "Photoid Destroys Trisolaris",
       "t": 422,
-      "segment": "broadcast-era",
+      "segment": "galaxy-era",
       "date": "Bcast Yr 7 (2279)",
       "era": "broadcast-era",
       "track": "dark-forest-cosmos",
@@ -945,11 +872,30 @@
       "note": "Honoring his promise to wake Cheng Xin, Wade lays down antimatter arms and is vaporized—delaying lightspeed until too late."
     },
     {
+      "id": "foil-detected",
+      "name": "Foil Detected Beyond Sol",
+      "t": 594,
+      "segment": "bunker-era",
+      "date": "Bunker Yr 66 (2398)",
+      "era": "bunker-era",
+      "track": "sol-politics",
+      "kind": "discovery",
+      "major": true,
+      "books": [
+        "Death's End"
+      ],
+      "note": "In part 5, the chapter set outside the Solar System dates the detection to year 66. No sender is identified.",
+      "refs": [
+        7,
+        6
+      ]
+    },
+    {
       "id": "singer-dual-vector-foil",
       "name": "Singer Fires Dual-Vector Foil",
-      "t": 572,
-      "segment": "bunker-era",
-      "date": "Bunker Yr 66 (2399)",
+      "t": 597,
+      "segment": "galaxy-overlap",
+      "date": "Bunker Yr 67 (2399)",
       "era": "bunker-era",
       "track": "dark-forest-cosmos",
       "kind": "apocalypse",
@@ -957,14 +903,18 @@
       "books": [
         "Death's End"
       ],
-      "note": "Recognizing Sol's bunkers would survive a photoid, cleaner Singer casually tosses a dimensional-collapse foil into Sol."
+      "note": "Part 5 places Singer’s scene in year 67. The detection outside the Solar System is dated a year earlier, so the sender of the object detected there remains uncertain.",
+      "refs": [
+        7,
+        6
+      ]
     },
     {
       "id": "halo-lightspeed-escape",
       "name": "Halo Escapes 2D Collapse",
-      "t": 592,
-      "segment": "bunker-era",
-      "date": "Bunker Yr 67 (2400)",
+      "t": 600,
+      "segment": "galaxy-overlap",
+      "date": "Bunker Yr 68 (2400)",
       "era": "bunker-era",
       "track": "galactic-humans",
       "kind": "jump",
@@ -972,28 +922,18 @@
       "books": [
         "Death's End"
       ],
-      "note": "Bidding farewell to two-century-old custodian Luo Ji on Pluto, Cheng Xin and AA accelerate Halo to lightspeed as Sol flattens."
-    },
-    {
-      "id": "galactic-humans-founded",
-      "name": "Galactic Humanity Founded",
-      "t": 616,
-      "segment": "galaxy-era",
-      "date": "Galaxy Yr 1 (2273)",
-      "era": "galaxy-era",
-      "track": "galactic-humans",
-      "kind": "milestone",
-      "books": [
-        "Death's End"
-      ],
-      "note": "Parallel to Earth's Broadcast and Bunker Eras, deep-space survivors master curvature propulsion and seed new worlds."
+      "note": "Bidding farewell to two-century-old custodian Luo Ji on Pluto, Cheng Xin and AA accelerate Halo to lightspeed as Sol flattens.",
+      "refs": [
+        7,
+        6
+      ]
     },
     {
       "id": "dx3906-planet-blue",
       "name": "Halo Reaches Planet Blue",
       "t": 686,
-      "segment": "galaxy-era",
-      "date": "Galaxy Yr 409 (2687)",
+      "segment": "galaxy-voyage",
+      "date": "Galaxy Yr 409",
       "era": "galaxy-era",
       "track": "galactic-humans",
       "kind": "convergence",
@@ -1001,7 +941,10 @@
       "books": [
         "Death's End"
       ],
-      "note": "Two days of subjective lightspeed flight land Cheng Xin in Galaxy Year 409—just before Yun Tianming arrives at DX3906."
+      "note": "Two days of subjective lightspeed flight land Cheng Xin in Galaxy Year 409—just before Yun Tianming arrives at DX3906.",
+      "refs": [
+        7
+      ]
     },
     {
       "id": "death-line-rupture",
@@ -1210,7 +1153,7 @@
       "note": "Human analysts extract Bunker, Black Domain, and lightspeed clues from Tianming's tales."
     },
     {
-      "from": "singer-dual-vector-foil",
+      "from": "foil-detected",
       "to": "halo-lightspeed-escape",
       "kind": "causal",
       "certainty": "canonical",
@@ -1219,7 +1162,7 @@
       "books": [
         "Death's End"
       ],
-      "note": "As the Solar System flattens into a painting, Cheng Xin and AA escape at lightspeed."
+      "note": "The collapse that follows the detection forces Cheng Xin and AA to flee aboard Halo. The chapter dates leave the identity of the sender open."
     },
     {
       "from": "halo-lightspeed-escape",

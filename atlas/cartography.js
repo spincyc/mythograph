@@ -170,11 +170,11 @@ const Cartography = ((base, elevation, genealogy, labels, ornament, sky, symbols
     const sepMarkup = separators(c, data.geography.panels);
     const terrainLayer = group(attrs, background + sepMarkup);
 
-    const terrainAt = (box, zoomRatio) => {
+    const terrainAt = (box, zoomRatio, timelineSlice) => {
       const inferredZoom =
         zoomRatio ?? (box && box !== world ? Math.max(1, world[2] / Math.max(1, box[2])) : 1);
-      if (!box || inferredZoom <= 1.02) return terrainLayer;
-      if (inferredZoom <= 1.45 && chart !== "stars") return terrainLayer;
+      if (!box || (!timelineSlice && inferredZoom <= 1.02)) return terrainLayer;
+      if (!timelineSlice && inferredZoom <= 1.45 && chart !== "stars") return terrainLayer;
       if (chart === "land" && terrain.ensureLod) {
         const neededLod = inferredZoom >= 3.0 ? 2 : 1;
         terrain.ensureLod(geom, neededLod);
@@ -185,6 +185,7 @@ const Cartography = ((base, elevation, genealogy, labels, ornament, sky, symbols
           displayOpts,
           activeBooks,
           box,
+          timelineSlice,
           zoomRatio: inferredZoom,
           skipOrnaments: true,
         }) + sepMarkup,

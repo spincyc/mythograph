@@ -51,6 +51,7 @@
       <div class="hero-copy">
         <div class="kicker"></div>
         <h1>Atlas catalogue</h1>
+        <p class="spoilers">Contains spoilers for entire works and series.</p>
       </div>
       <div class="hero-tools">
         <div class="hero-search-row">
@@ -73,8 +74,8 @@
               <option value="curated">Curated</option>
               <option value="title">Title A–Z</option>
               <option value="author">Author</option>
-              <option value="volumes">Most volumes</option>
-              <option value="entries">Most journeys</option>
+              <option value="volumes">Most titles or parts</option>
+              <option value="entries">Most entries</option>
             </select>
             <div id="viewMode" class="view-toggle" role="group" aria-label="Catalogue layout">
               <button data-mode="index" aria-pressed="true" title="Scalable index with live plate preview">Index</button>
@@ -228,13 +229,21 @@
             <small>All levels</small>
           </button>
         </section>
+        <details id="diagramIndex" hidden>
+          <summary id="indexTitle"></summary>
+          <div class="filter-wrap">
+            <svg aria-hidden="true"><use href="#search"/></svg>
+            <input id="indexFilter" type="search" autocomplete="off" aria-label="Filter diagram index" placeholder="Filter by name or date…">
+          </div>
+          <div id="indexItems"></div>
+        </details>
         <section id="travel" class="drawer-sec">
           <div class="vol-sec">
             <div class="sec-head">
-              <h2>Volumes <span id="bookCount" class="sec-count"></span></h2>
+              <h2><span id="unitLabel">Volumes</span> <span id="bookCount" class="sec-count"></span></h2>
               <div class="sec-actions">
-                <button id="booksAll" class="quiet" type="button" hidden title="Select every volume in this series">All</button>
-                <button id="clear" class="quiet" type="button" hidden title="Clear selected volumes">Clear</button>
+                <button id="booksAll" class="quiet" type="button" hidden title="Select all parts or volumes">All</button>
+                <button id="clear" class="quiet" type="button" hidden title="Clear selection">Clear</button>
                 <button id="booksCollapse" class="quiet" type="button" hidden aria-expanded="true">Hide</button>
               </div>
             </div>
@@ -242,13 +251,13 @@
             <div id="booksPanel" class="vol-panel">
               <div id="bookFilterWrap" class="filter-wrap vol-filter" hidden>
                 <svg aria-hidden="true"><use href="#search"/></svg>
-                <input id="bookFilter" type="search" autocomplete="off" placeholder="Filter volumes…" aria-label="Filter volumes">
+                <input id="bookFilter" type="search" autocomplete="off" placeholder="Filter titles…" aria-label="Filter titles">
               </div>
               <div id="books" class="vol-list" role="list" aria-multiselectable="true" aria-label="Volumes"></div>
               <div id="volHint" class="vol-hint" hidden></div>
             </div>
           </div>
-          <p id="warning">Choose one or more volumes to trace travelers, merge multi-book journeys, compare up to 8 routes, or expand group splits. Routes contain spoilers through the selected volumes.</p>
+          <p id="warning">Select a title to follow a route or compare up to eight at once. This atlas contains spoilers for the entire series.</p>
 
           <div id="picker" hidden>
             <div id="activeTray" hidden>
@@ -351,11 +360,11 @@
   <p>Drag to pan and scroll or pinch to zoom. Keyboard: arrows pan, <kbd>+</kbd>/<kbd>−</kbd> zoom, <kbd>Home</kbd> fits, <kbd>B</kbd> toggles explorer, <kbd>/</kbd> searches, <kbd>Space</kbd> plays/pauses, <kbd>[</kbd>/<kbd>]</kbd> steps stops.</p>
   <div id="journeyNotes">
     <h4>Reading &amp; comparing journeys</h4>
-    <p>Choose one volume to browse solo, or check multiple volumes to merge characters' routes chronologically across a series. Overlay up to 8 journeys simultaneously; parallel lanes separate along shared roads and return trips without hiding round-trips. Arrows show direction, hollow rings mark origins, and ringed dots mark destinations.</p>
+    <p>Choose one title or combine routes in the order listed. Compare up to eight at once. Parallel lanes separate shared roads and return trips. Arrows show direction, hollow rings mark origins, and ringed dots mark destinations.</p>
     <p>Click <strong>Expand</strong> on a group to view its shared trunk alongside converging and diverging member branches. Solid badges mark mapped landmarks; dashed badges mark estimated locations.</p>
   </div>
   <div id="geographyNotes">
-    <h4>Geography and sources</h4>
+    <h4>Sheet notes and background sources</h4>
     <p id="geoNote"></p>
     <div id="geoLinks"></div>
   </div>

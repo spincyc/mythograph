@@ -12,7 +12,9 @@
     "https://en.wikipedia.org/wiki/Titus_Alone",
     "https://en.wikipedia.org/wiki/Gormenghast_(series)",
     "https://en.wikipedia.org/wiki/Steerpike",
-    "https://en.wikipedia.org/wiki/Mervyn_Peake"
+    "https://en.wikipedia.org/wiki/Mervyn_Peake",
+    "https://en.wikipedia.org/wiki/Titus_Groan#Flay_versus_Swelter",
+    "https://scifiwright.com/2023/07/review-titus-groan/"
   ],
   "note": "Peake anchors his gothic trilogy to Titus Groan's biological coming-of-age",
   "scale": {
@@ -214,13 +216,14 @@
       "id": "sp-3",
       "label": "Mr. Flay's Moorland Exile",
       "track": "castle-folk",
-      "t0": 184,
+      "t0": 160,
       "t1": 362,
       "kind": "hibernation",
       "books": [
+        "Titus Groan",
         "Gormenghast"
       ],
-      "note": "Titus Ages 2 – 16 — Banished by Countess Gertrude for hurling a cat at Steerpike, loyal Flay survives fourteen winters in the forest caves before returning to expose Steerpike."
+      "note": "Flay lives beyond the castle after his banishment. He returns secretly, first encountering Swelter and years later helping Titus investigate Steerpike."
     },
     {
       "id": "sp-4",
@@ -317,11 +320,30 @@
       "note": "Manipulating the twin aunts, Steerpike burns Sourdust alive, stages a heroic rescue of the Groan family, and drives melancholic Earl Sepulchrave mad."
     },
     {
+      "id": "gh-flay-exiled",
+      "name": "Flay Banished",
+      "t": 160,
+      "segment": "titus-groan",
+      "date": "Near Titus’s first birthday",
+      "era": "titus-groan",
+      "track": "castle-folk",
+      "kind": "milestone",
+      "major": true,
+      "books": [
+        "Titus Groan"
+      ],
+      "note": "Flay throws a cat at Steerpike. Countess Gertrude banishes him, and he takes shelter outside the walls.",
+      "refs": [
+        6,
+        7
+      ]
+    },
+    {
       "id": "gh-flay-swelter",
-      "name": "Tower of Flints & Flay's Duel",
+      "name": "Flay’s Return & Duel",
       "t": 172,
       "segment": "titus-groan",
-      "date": "Titus Ages 1 – 2",
+      "date": "After Titus’s first birthday",
       "era": "titus-groan",
       "track": "castle-folk",
       "kind": "battle",
@@ -329,7 +351,11 @@
       "books": [
         "Titus Groan"
       ],
-      "note": "Before his banishment by Countess Gertrude, Mr. Flay kills murderous chef Swelter in a nocturnal duel while Sepulchrave feeds himself to the owls of the Tower of Flints."
+      "note": "During a secret return to Gormenghast, Flay finds Swelter searching for him. Flay kills him in the Hall of Spiders. Sepulchrave later goes to the Tower of Flints.",
+      "refs": [
+        6,
+        7
+      ]
     },
     {
       "id": "gh-earling",
@@ -623,6 +649,17 @@
         "Titus Alone"
       ],
       "note": "Surviving Cheeta's parody proves to Titus that Gormenghast is real, liberating him to leave it behind on his own terms."
+    },
+    {
+      "from": "gh-flay-exiled",
+      "to": "gh-flay-swelter",
+      "kind": "causal",
+      "label": "Secret return",
+      "shortLabel": "Return",
+      "books": [
+        "Titus Groan"
+      ],
+      "note": "Swelter expects to find Flay at his usual post, unaware that the Countess has banished him."
     }
   ]
 }

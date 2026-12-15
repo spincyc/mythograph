@@ -341,6 +341,8 @@ const AtlasLabels = ((base) => {
     // Progressive zoom-revealed local towns, villages, forts, ruins, ports, bridges, passes & deep-zoom estimates!
     const placedDetails = [];
     const placedRoads = [];
+    // Route badges need the same exclusion boxes as the label solver.
+    const detailGrid = showDetails ? createBoxGrid() : null;
     if (showDetails) {
       const detailCandidates = [];
       const seenDetail = new Set(Object.keys(places.settlements || {}));
@@ -348,7 +350,7 @@ const AtlasLabels = ((base) => {
 
       for (const [name, raw] of Object.entries(places.details || {})) {
         const entry = Array.isArray(raw)
-          ? { at: [raw[0], raw[1]], minZoom: raw[2] ?? 1.8, kind: raw[3] || "town", offset: [7, 3] }
+          ? { at: [raw[0], raw[1]], minZoom: raw[2] ?? 1.8, kind: raw[3] || "town", offset: [raw[4] ?? 7, raw[5] ?? 3] }
           : raw;
         if (!entry?.at || zoomRatio < (entry.minZoom ?? 1.8)) continue;
         const [dx, dy] = entry.at;
@@ -387,7 +389,6 @@ const AtlasLabels = ((base) => {
       }
 
       detailCandidates.sort((a, b) => a.minZoom - b.minZoom || a.rank - b.rank || (a.name < b.name ? -1 : 1));
-      const detailGrid = createBoxGrid();
 
       for (const d of detailCandidates) {
         // Avoid dropping a detail dot directly on top of an existing primary settlement marker
@@ -427,13 +428,13 @@ const AtlasLabels = ((base) => {
           // Only stamp detail label if it avoids colliding with primary settlements and fellow detail labels!
           if (chosen && chosen.score < 110) {
             detailGrid.add(chosen.lb);
-            markerGrid.add(dmBox);
           } else {
             chosen = null;
           }
         }
         // Only surface an estimate when its label has room; always show explicit authored details (dot + label if clean)
         if (d.kind === "estimate" && !chosen) continue;
+        if (c.layers.markers) markerGrid.add(dmBox);
         placedDetails.push({
           name: d.name,
           x: d.x,
@@ -463,7 +464,10 @@ const AtlasLabels = ((base) => {
           const halfH = fontSize * 0.55 * scale;
           const bx = Math.abs(Math.cos(rad)) * halfW + Math.abs(Math.sin(rad)) * halfH;
           const by = Math.abs(Math.sin(rad)) * halfW + Math.abs(Math.cos(rad)) * halfH;
-          const lb = [rx - bx, ry - by, rx + bx, ry + by];
+          // The road name sits above the path, including when rotated.
+          const rise = (2.6 + fontSize * 0.3) * scale;
+          const cx = rx + Math.sin(rad) * rise, cy = ry - Math.cos(rad) * rise;
+          const lb = [cx - bx, cy - by, cx + bx, cy + by];
           if (!fitsBox(lb)) continue;
           if (labelGrid.hasOverlap(lb) || detailGrid.hasOverlap(lb)) continue;
           detailGrid.add(lb);
@@ -486,7 +490,11 @@ const AtlasLabels = ((base) => {
       settlements: placedSettlements,
       details: placedDetails,
       roads: placedRoads,
-      boxes: { titles: titleGrid.boxes, labels: labelGrid.boxes, markers: markerGrid.boxes },
+      boxes: {
+        titles: titleGrid.boxes,
+        labels: detailGrid?.boxes.length ? labelGrid.boxes.concat(detailGrid.boxes) : labelGrid.boxes,
+        markers: markerGrid.boxes,
+      },
     };
   }
 

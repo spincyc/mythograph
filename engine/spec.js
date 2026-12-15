@@ -8,10 +8,13 @@ const { loadEngine, WORLD_W, WORLD_H } = require("./config");
 const defaultSpec = path.join(__dirname, "..", "data", "collection.json");
 const idPattern = /^[a-z][a-z0-9-]*$/;
 const version = (obj, at) => expect(obj?.version === 1, at + ".version", "expected map spec version 1");
-function book(source, at, title, places) {
-  record(source, at, ["title", "series", "limits", "sources", "routes"]);
+function book(source, at, title, places, chart) {
+  record(source, at, ["title", "series", "unit", "limits", "sources", "routes"]);
+  if (source.unit !== undefined)
+    expect(["book", "part", "season", "overview"].includes(source.unit), at + ".unit", "unknown catalogue unit");
   const b = {
     title: string(source.title, at + ".title"),
+    ...(source.unit ? { unit: source.unit } : {}),
     series: string(source.series ?? title, at + ".series"),
     sources: sources(source.sources ?? [], at + ".sources"),
     limits: source.limits === undefined ? "" : string(source.limits, at + ".limits"),
@@ -29,7 +32,10 @@ function book(source, at, title, places) {
         name + " visits unknown stop " + k,
       );
     }
-    const refs = unique(list(route.refs ?? [], loc + ".refs", b.sources.length ? 1 : 0), loc + ".refs");
+    // A timeline may cite particular events without a source for the
+    // editorial sequence. An explicit [] distinguishes that from omission.
+    const uncitedTour = chart === "timeline" && Array.isArray(route.refs);
+    const refs = unique(list(route.refs ?? [], loc + ".refs", b.sources.length && !uncitedTour ? 1 : 0), loc + ".refs");
     for (const index of refs)
       expect(
         Number.isInteger(index) && index >= 0 && index < b.sources.length,
@@ -109,7 +115,7 @@ function compileMap(input, at, owner, engine, options = {}) {
   });
   const books = list(input.books ?? [], at + ".books").map((value, i) => {
     const [b, loc] = document(owner, value, at + ".books[" + i + "]");
-    return book(b, loc, title, shape.places);
+    return book(b, loc, title, shape.places, shape.geography.chart);
   });
   unique(
     books.map((b) => JSON.stringify([b.series, b.title])),
@@ -137,6 +143,21 @@ function compileMap(input, at, owner, engine, options = {}) {
   };
 }
 
+// An optional collection bibliography describes links shared across maps,
+// routes and diagrams. A single map always retains its own usable URLs.
+function bibliography(file, value) {
+  const [items, at] = document(file, value, file + ".citations");
+  const pairs = list(items, at).map((item, i) => {
+    const loc = at + "[" + i + "]";
+    record(item, loc, ["url", "type", "label"]);
+    const [url] = sources([item.url], loc + ".url");
+    expect(["primary", "research", "secondary"].includes(item.type), loc + ".type", "unknown source type");
+    return [url, { type: item.type, label: string(item.label, loc + ".label") }];
+  });
+  unique(pairs.map(([url]) => url), at);
+  return Object.fromEntries(pairs);
+}
+
 function compile({ spec = defaultSpec, engine: directory, ids = [], allLevels } = {}) {
   if (allLevels !== undefined) boolean(allLevels, "allLevels");
   const engine = loadEngine(directory);
@@ -144,7 +165,7 @@ function compile({ spec = defaultSpec, engine: directory, ids = [], allLevels } 
   const root = readJSON(file);
   version(root, file);
   const collection = Object.hasOwn(root, "maps");
-  if (collection) record(root, file, ["version", "maps"]);
+  if (collection) record(root, file, ["version", "maps", "citations"]);
   const items = collection ? list(root.maps, file + ".maps", 1) : [root];
   const maps = items.map((v, i) => {
     const [source, at] = document(file, v, collection ? file + ".maps[" + i + "]" : file);
@@ -170,6 +191,7 @@ function compile({ spec = defaultSpec, engine: directory, ids = [], allLevels } 
     categories.set(w.title, w.category);
   }
   const { title, subtitle, sizes } = engine;
-  return { title, subtitle, sizes, worlds };
+  const citations = root.citations === undefined ? undefined : bibliography(file, root.citations);
+  return { title, subtitle, sizes, worlds, ...(citations ? { citations } : {}) };
 }
 module.exports = { compile, defaultSpec };

@@ -488,6 +488,12 @@
         ctx.font = `700 ${m.subSize}px ${c.font.face}`;
         if (hasLS) ctx.letterSpacing = m.subTrack + "px";
         ctx.fillText(m.subText, plaqueCx, 49);
+        if (m.note) {
+          ctx.fillStyle = c.pen;
+          ctx.font = `700 9px ${c.font.face}`;
+          if (hasLS) ctx.letterSpacing = "1px";
+          ctx.fillText(m.note, plaqueCx, 67);
+        }
         if (hasLS) ctx.letterSpacing = "0px";
         ctx.restore();
       }

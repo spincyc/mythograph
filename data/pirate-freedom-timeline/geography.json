@@ -5,15 +5,17 @@
     290,
     36
   ],
-  "calendar": "Closed Möbius Loop: Near-Future Cuba ↔ 1670s Caribbean",
+  "calendar": "Near-future Cuba and the late 17th century",
   "sources": [
     "https://en.wikipedia.org/wiki/Pirate_Freedom",
     "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=PirateFreedom.PirateFreedom",
     "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=PirateFreedom.GoodbyeOldBuddy",
     "https://www.sf-encyclopedia.com/entry/wolfe_gene",
-    "https://fantasyliterature.com/reviews/pirate-freedom-unique-thought-provoking-elegant/"
+    "https://fantasyliterature.com/reviews/pirate-freedom-unique-thought-provoking-elegant/",
+    "https://ilcontastorie.net/2021/02/10/pirate-freedom-un-mix-di-salgari-e-joyce/",
+    "https://us.macmillan.com/books/9781429925228/piratefreedom/"
   ],
-  "note": "Wolfe constructs a tight Möbius time-loop",
+  "note": "Morgan’s sack of Panama in 1671 and the Port Royal earthquake in 1692 bracket most of the Caribbean story. The sequence follows Chris’s account. The precise years of arrival and departure remain uncertain.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -75,43 +77,25 @@
       {
         "t": 108,
         "segment": "havana-1670s",
-        "label": "c. 1671",
+        "label": "Arrival",
         "major": true
-      },
-      {
-        "t": 188,
-        "segment": "havana-1670s",
-        "label": "1673",
-        "major": false
       },
       {
         "t": 208,
         "segment": "buccaneer-rise",
-        "label": "c. 1673",
+        "label": "Marooned",
         "major": true
-      },
-      {
-        "t": 288,
-        "segment": "buccaneer-rise",
-        "label": "1676",
-        "major": false
       },
       {
         "t": 308,
         "segment": "captain-chris",
-        "label": "c. 1676",
+        "label": "Captain",
         "major": true
-      },
-      {
-        "t": 388,
-        "segment": "captain-chris",
-        "label": "1679",
-        "major": false
       },
       {
         "t": 408,
         "segment": "confession-loop",
-        "label": "21st c. → 1670s",
+        "label": "Return to Cuba",
         "major": true
       }
     ]
@@ -128,8 +112,8 @@
     },
     {
       "id": "havana-1670s",
-      "label": "1670s Slip & Brig",
-      "dates": "c. 1671–1673",
+      "label": "Arrival in Havana",
+      "dates": "Late 17th century",
       "t0": 100,
       "t1": 200,
       "segment": "havana-1670s",
@@ -138,7 +122,7 @@
     {
       "id": "buccaneer-rise",
       "label": "Hispaniola & Tortuga",
-      "dates": "c. 1673–1676",
+      "dates": "Late 17th century",
       "t0": 200,
       "t1": 300,
       "segment": "buccaneer-rise",
@@ -147,7 +131,7 @@
     {
       "id": "captain-chris",
       "label": "Captain of Magdalena",
-      "dates": "c. 1676–1679",
+      "dates": "Late 17th century",
       "t0": 300,
       "t1": 400,
       "segment": "captain-chris",
@@ -156,7 +140,7 @@
     {
       "id": "confession-loop",
       "label": "Return & Möbius Loop",
-      "dates": "21st c. → 1670s",
+      "dates": "Near future",
       "t0": 400,
       "t1": 500,
       "segment": "confession-loop",
@@ -173,7 +157,7 @@
     },
     {
       "id": "spanish-main",
-      "label": "1670s Caribbean",
+      "label": "Caribbean voyages",
       "sublabel": "Havana · Hispaniola · Tortuga",
       "kind": "realm",
       "tint": "#286d8a"
@@ -224,7 +208,7 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "c. 1671–1679 — Between Henry Morgan's 1671 sack of Panama and the 1692 Port Royal quake, Chris rises from green cabin hand to dreaded Captain Chris of the Magdalena.",
+      "note": "Morgan’s sack of Panama in 1671 and the Port Royal earthquake in 1692 bracket most of the Caribbean story. The sequence follows Chris’s account. The precise years of arrival and departure remain uncertain.",
       "t0Range": [
         100,
         110
@@ -244,7 +228,7 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "c. 1678–1679 — Allied pirate fleet rounds South America to raid Río Hato, bury Captain Burt's Pearl Islands hoard, and suffer Lesage's night massacre.",
+      "note": "The allied fleet rounds South America to raid Río Hato. Lesage turns against Burt and Chris.",
       "t0Range": [
         332,
         342
@@ -264,7 +248,7 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "21st c. ↔ 1670s Loop — Older time-looped Chris closes the Möbius strip—appearing in the Cuban monastery, firing the unseen rifle shot on Hispaniola, and shielding Novia in Veracruz.",
+      "note": "Chris identifies himself with Brother Ignacio. His possible intervention on Hispaniola is an inference.",
       "t0Range": [
         226,
         236
@@ -315,10 +299,10 @@
     },
     {
       "id": "pf-gate-slip",
-      "name": "Chris Walks into 1670s Havana",
+      "name": "Chris Enters Colonial Havana",
       "t": 114,
       "segment": "havana-1670s",
-      "date": "c. 1671",
+      "date": "Late 17th century",
       "era": "havana-1670s",
       "track": "spanish-main",
       "kind": "jump",
@@ -326,56 +310,77 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Without flash or explanation, modern monorails vanish into Spanish colonial Havana; hungry and stranded, Chris steals bread and signs aboard a merchant brig."
+      "note": "Chris leaves the monastery. The road is dirt, wagons have replaced cars and Havana is a small town. He steals bread and later joins a merchant brig.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        5,
+        6
+      ]
     },
     {
       "id": "pf-santa-charita",
       "name": "Sailing Aboard Santa Charita",
       "t": 138,
       "segment": "havana-1670s",
-      "date": "c. 1672",
+      "date": "Late 17th century",
       "era": "havana-1670s",
       "track": "spanish-main",
       "kind": "milestone",
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Under honest navigator Signor, young Chris masters rigging, celestial navigation, and Caribbean winds along the Spanish Main."
+      "note": "Under honest navigator Signor, young Chris masters rigging, celestial navigation, and Caribbean winds along the Spanish Main.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        5
+      ]
     },
     {
       "id": "pf-veracruz-burt",
       "name": "First Meeting with Capt. Burt",
       "t": 160,
       "segment": "havana-1670s",
-      "date": "c. 1672",
+      "date": "Late 17th century",
       "era": "havana-1670s",
       "track": "panama-veracruz",
       "kind": "milestone",
       "books": [
         "Pirate Freedom"
       ],
-      "note": "In the Mexican port of Veracruz, Chris first crosses paths with ambitious English pirate Abraham Burt, forging a lifelong rivalry and partnership."
+      "note": "In the Mexican port of Veracruz, Chris first crosses paths with ambitious English pirate Abraham Burt, forging a lifelong rivalry and partnership.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        5
+      ]
     },
     {
       "id": "pf-spain-estrellita",
       "name": "Serenading Estrellita in Spain",
       "t": 184,
       "segment": "havana-1670s",
-      "date": "c. 1673",
+      "date": "Late 17th century",
       "era": "havana-1670s",
       "track": "spanish-main",
       "kind": "divergence",
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Serenading maid Estrellita below a balcony in a Spanish port, Chris is driven off by wealthy abuser Jaime Guzmán—setting up a fateful mistaken-identity reunion at sea."
+      "note": "Serenading maid Estrellita below a balcony in a Spanish port, Chris is driven off by wealthy abuser Jaime Guzmán—setting up a fateful mistaken-identity reunion at sea.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        5
+      ]
     },
     {
       "id": "pf-burt-captures",
       "name": "Burt Seizes Brig & Maroons",
       "t": 214,
       "segment": "buccaneer-rise",
-      "date": "c. 1673",
+      "date": "Late 17th century",
       "era": "buccaneer-rise",
       "track": "spanish-main",
       "kind": "milestone",
@@ -383,28 +388,38 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Seizing the Spanish brig at sea, Burt leaves young Chris marooned on the rugged, wild-boar-haunted coast of Hispaniola."
+      "note": "Seizing the Spanish brig at sea, Burt leaves young Chris marooned on the rugged, wild-boar-haunted coast of Hispaniola.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        5
+      ]
     },
     {
       "id": "pf-valentin-bush",
       "name": "Valentin Teaches Boar Hunting",
       "t": 234,
       "segment": "buccaneer-rise",
-      "date": "c. 1674",
+      "date": "Late 17th century",
       "era": "buccaneer-rise",
       "track": "spanish-main",
       "kind": "milestone",
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Cast-off French engagé Valentin and faithful dog Francine shelter Chris in a woodland cave, hardening him into a lethal boucanier hunter."
+      "note": "Cast-off French engagé Valentin and faithful dog Francine shelter Chris in a woodland cave, hardening him into a lethal boucanier hunter.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        5
+      ]
     },
     {
       "id": "pf-unseen-shot",
       "name": "Unseen Shot Saves Chris",
       "t": 254,
       "segment": "buccaneer-rise",
-      "date": "c. 1674",
+      "date": "Late 17th century",
       "era": "buccaneer-rise",
       "track": "ignacio-loop",
       "kind": "paradox",
@@ -412,28 +427,38 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "When lethal ambush closes in on Hispaniola, an unseen marksman fells Chris's attacker—textual clues implicate his own older, time-looped self acting from cover."
+      "note": "When lethal ambush closes in on Hispaniola, an unseen marksman fells Chris's attacker—textual clues implicate his own older, time-looped self acting from cover.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        5
+      ]
     },
     {
       "id": "pf-valentin-dead",
       "name": "Valentin & Francine Shot",
       "t": 272,
       "segment": "buccaneer-rise",
-      "date": "c. 1675",
+      "date": "Late 17th century",
       "era": "buccaneer-rise",
       "track": "spanish-main",
       "kind": "death",
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Returning to find Valentin and Francine mysteriously shot dead in their secluded cave, Chris heads toward Tortuga's Brethren of the Coast."
+      "note": "Returning to find Valentin and Francine mysteriously shot dead in their secluded cave, Chris heads toward Tortuga's Brethren of the Coast.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        5
+      ]
     },
     {
       "id": "pf-tortuga-magdalena",
       "name": "Chris Wins the Magdalena",
       "t": 290,
       "segment": "buccaneer-rise",
-      "date": "c. 1676",
+      "date": "Late 17th century",
       "era": "buccaneer-rise",
       "track": "spanish-main",
       "kind": "milestone",
@@ -441,14 +466,19 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Operating from Bertrand d'Ogeron's Tortuga alongside shadowy buccaneer Lesage, Chris takes command of the frigate Magdalena as feared Captain Chris."
+      "note": "Operating from Bertrand d'Ogeron's Tortuga alongside shadowy buccaneer Lesage, Chris takes command of the frigate Magdalena as feared Captain Chris.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        5
+      ]
     },
     {
       "id": "pf-novia-azuka",
       "name": "Freeing Azuka & Meeting Novia",
       "t": 314,
       "segment": "captain-chris",
-      "date": "c. 1677",
+      "date": "Late 17th century",
       "era": "captain-chris",
       "track": "spanish-main",
       "kind": "milestone",
@@ -456,42 +486,57 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Freeing captive Azuka, Chris captures Jaime Guzmán's abused wife Sabina—fleeing Spain disguised as a cabin boy—whom he first mistakes for her maid Estrellita."
+      "note": "Freeing captive Azuka, Chris captures Jaime Guzmán's abused wife Sabina—fleeing Spain disguised as a cabin boy—whom he first mistakes for her maid Estrellita.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        5
+      ]
     },
     {
       "id": "pf-guzman-galley",
       "name": "Capture of Guzmán's Galley",
       "t": 330,
       "segment": "captain-chris",
-      "date": "c. 1677",
+      "date": "Late 17th century",
       "era": "captain-chris",
       "track": "spanish-main",
       "kind": "battle",
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Taking Guzmán's galley in the Caribbean reveals Estrellita posing in Sabina's place, reconciling Chris with his true love Novia."
+      "note": "Taking Guzmán's galley in the Caribbean reveals Estrellita posing in Sabina's place, reconciling Chris with his true love Novia.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        5
+      ]
     },
     {
       "id": "pf-cape-horn",
       "name": "Allied Fleet Rounds South Sea",
       "t": 346,
       "segment": "captain-chris",
-      "date": "c. 1678",
+      "date": "Late 17th century",
       "era": "captain-chris",
       "track": "panama-veracruz",
       "kind": "milestone",
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Reunited with Captain Burt and suspiciously prescient French captain Lesage, the pirate fleet rounds the southern cape into the Pacific to strike Spanish gold."
+      "note": "Reunited with Captain Burt and suspiciously prescient French captain Lesage, the pirate fleet rounds the southern cape into the Pacific to strike Spanish gold.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        5
+      ]
     },
     {
       "id": "pf-rio-hato",
       "name": "Río Hato Raid & Betrayal",
       "t": 362,
       "segment": "captain-chris",
-      "date": "c. 1678",
+      "date": "Late 17th century",
       "era": "captain-chris",
       "track": "panama-veracruz",
       "kind": "divergence",
@@ -499,28 +544,38 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "After seizing the Peruvian gold mule train at Río Hato, Lesage's treacherous faction slaughters Burt and Chris's camp under cover of darkness."
+      "note": "After seizing the Peruvian gold mule train at Río Hato, Lesage's treacherous faction slaughters Burt and Chris's camp under cover of darkness.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        5
+      ]
     },
     {
       "id": "pf-burt-hoard",
       "name": "Burt Dies & Leaves Pearl Map",
       "t": 374,
       "segment": "captain-chris",
-      "date": "c. 1678",
+      "date": "Late 17th century",
       "era": "captain-chris",
       "track": "panama-veracruz",
       "kind": "death",
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Dying from wounds after the Río Hato treachery, Burt hands Chris the secret coordinates to the treasure buried on the Pearl Islands."
+      "note": "Dying from wounds after the Río Hato treachery, Burt hands Chris the secret coordinates to the treasure buried on the Pearl Islands.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        5
+      ]
     },
     {
       "id": "pf-veracruz-wedding",
       "name": "Chris Weds Novia in Veracruz",
       "t": 386,
       "segment": "captain-chris",
-      "date": "c. 1679",
+      "date": "Late 17th century",
       "era": "captain-chris",
       "track": "panama-veracruz",
       "kind": "convergence",
@@ -528,14 +583,19 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Returning to Veracruz to wed Novia, Chris leaves her safe in port while sailing out once more across the Gulf toward Burt's treasure."
+      "note": "Returning to Veracruz to wed Novia, Chris leaves her safe in port while sailing out once more across the Gulf toward Burt's treasure.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        5
+      ]
     },
     {
       "id": "pf-ignacio-guards",
       "name": "Ignacio Guards Novia in Port",
       "t": 394,
       "segment": "captain-chris",
-      "date": "c. 1679",
+      "date": "Late 17th century",
       "era": "captain-chris",
       "track": "ignacio-loop",
       "kind": "paradox",
@@ -543,7 +603,12 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Astonishingly, the same older Brother Ignacio from Chris's future Cuban monastery stands guard over Novia in 1670s Veracruz—confirming the closed temporal loop."
+      "note": "Astonishingly, the same older Brother Ignacio from Chris's future Cuban monastery stands guard over Novia in colonial Veracruz—confirming the closed temporal loop.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        5
+      ]
     },
     {
       "id": "pf-gulf-return",
@@ -587,7 +652,7 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Walking out of the post-communist Cuban monastery drops novice Chris silently into 1670s Havana."
+      "note": "Walking out of the post-communist Cuban monastery drops novice Chris silently into colonial Havana."
     },
     {
       "from": "pf-spain-estrellita",
@@ -635,7 +700,7 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Time-looped older Chris intervenes unseen on Hispaniola to preserve his younger self's life."
+      "note": "The older Chris may have intervened unseen on Hispaniola to preserve his younger self's life."
     },
     {
       "from": "pf-priest-miami",
@@ -647,7 +712,7 @@
       "books": [
         "Pirate Freedom"
       ],
-      "note": "Brother Ignacio waits in 1670s Veracruz to protect Novia while younger Captain Chris sails to his shipwreck."
+      "note": "Brother Ignacio waits in colonial Veracruz to protect Novia while younger Captain Chris sails to his shipwreck."
     }
   ]
 }

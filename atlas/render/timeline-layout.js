@@ -780,7 +780,16 @@ const AtlasTimelineLayout = ((base) => {
         const y = round(topM + idx * PITCH);
         const wp = waypointsByRibbon.get(rid);
         if (wp) {
-          wp.push({ x: s.x0, y, session: s });
+          // Padded session pills may overlap. Trim just this thread to the
+          // inner thirds between centres so it never runs backwards in time.
+          const previous = wp[wp.length - 1];
+          let enter = s.x0;
+          if (previous && previous.x > enter) {
+            const gap = (s.cx - previous.session.cx) / 3;
+            previous.x = Math.min(previous.x, round(previous.session.cx + gap));
+            enter = Math.max(enter, round(s.cx - gap));
+          }
+          wp.push({ x: enter, y, session: s });
           wp.push({ x: s.x1, y, session: s });
         }
       });

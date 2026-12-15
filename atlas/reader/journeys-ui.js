@@ -1,6 +1,6 @@
 // Multi-book volume merging, roster, active routes tray, follow panel, timeline, callout, and playback dock.
 ((MR) => {
-  const { trips, esc, world, $, clamp, count, fold, link } = MR;
+  const { trips, esc, world, $, clamp, fold, link } = MR;
 
   function formatIndexRanges(indices) {
     if (!indices.length) return "";
@@ -26,17 +26,18 @@
         ib = MR.cycles.indexOf(b);
       return (ia >= 0 ? ia : 999) - (ib >= 0 ? ib : 999);
     });
+    const parts = MR.cycles.filter((b) => b.unit !== "overview");
     const isMulti = ordered.length > 1;
     const title = !isMulti
       ? ordered[0].title
-      : ordered.length === MR.cycles.length && MR.activeSeries
-        ? `${MR.activeSeries} (${ordered.length} vols)`
+      : ordered.length === parts.length && MR.activeSeries
+        ? `${MR.activeSeries} (${ordered.length} ${selectionLabel().toLowerCase()})`
         : `${ordered[0].title} + ${ordered.length - 1} more`;
 
     const byName = new Map();
     for (const b of ordered) {
       const bookIdx = MR.cycles.indexOf(b);
-      const bookNum = bookIdx >= 0 ? bookIdx + 1 : 1;
+      const bookNum = b.unit === "overview" ? "All" : parts.indexOf(b) + 1;
       for (const r of b.routes) {
         if (!byName.has(r.name)) byName.set(r.name, []);
         byName.get(r.name).push({ book: b, bookIdx, bookNum, route: r });
@@ -106,21 +107,33 @@
     };
   }
 
+  function selectionLabel() {
+    if (MR.data?.geography?.chart === "genealogy") return "Tours";
+    if (MR.cycles.some((b) => b.unit === "part")) return "Parts";
+    if (MR.cycles.some((b) => b.unit === "season")) return "Seasons";
+    return "Volumes";
+  }
+
   function renderBooks() {
+    const label = selectionLabel();
+    $("unitLabel").textContent = label;
+    $("books").setAttribute("aria-label", label);
     const booksEl = $("books");
     const prevScroll = booksEl.scrollTop;
     const selSet = new Set(MR.selectedBooks);
     const total = MR.cycles.length;
     const selCount = MR.selectedBooks.length;
+    const parts = MR.cycles.filter((b) => b.unit !== "overview");
 
     const countEl = $("bookCount");
     countEl.classList.toggle("active", selCount > 0);
     if (!total) countEl.textContent = "";
-    else if (!selCount) countEl.textContent = count(total, "vol", "vols");
+    else if (MR.selectedBooks[0]?.unit === "overview") countEl.textContent = "Overview";
+    else if (!selCount) countEl.textContent = String(parts.length);
     else if (total === 1) countEl.textContent = "Active";
-    else countEl.textContent = `${selCount} of ${total}`;
+    else countEl.textContent = `${selCount} of ${parts.length}`;
 
-    $("booksAll").hidden = total < 2 || selCount === total;
+    $("booksAll").hidden = parts.length < 2 || parts.every((b) => selSet.has(b));
     $("clear").hidden = selCount === 0;
     const canCollapse = total > 4 && selCount > 0;
     if (!canCollapse) MR.booksCollapsed = false;
@@ -138,7 +151,7 @@
         shown
           .map((b) => {
             const bi = MR.cycles.indexOf(b);
-            return `<span class="vol-chip"><b>${bi + 1}</b><span>${esc(b.title)}</span><button type="button" data-vol-remove="${bi}" aria-label="Remove ${esc(b.title)}" title="Remove ${esc(b.title)}"><svg><use href="#cross"/></svg></button></span>`;
+            return `<span class="vol-chip"><b>${b.unit === "overview" ? "All" : parts.indexOf(b) + 1}</b><span>${esc(b.title)}</span><button type="button" data-vol-remove="${bi}" aria-label="Remove ${esc(b.title)}" title="Remove ${esc(b.title)}"><svg><use href="#cross"/></svg></button></span>`;
           })
           .join("") + (extra > 0 ? `<span class="vol-chip"><span>+${extra} more</span></span>` : "");
     } else {
@@ -147,18 +160,18 @@
 
     $("bookFilterWrap").hidden = total <= 8;
     const q = fold(MR.bookQuery);
-    const padNum = total >= 10;
+    const padNum = parts.length >= 10;
     const rows = [];
     for (let i = 0; i < total; i++) {
       const b = MR.cycles[i];
-      if (q && !fold(b.title).includes(q) && !String(i + 1).includes(q)) continue;
+      const numStr = b.unit === "overview" ? "All" : String(parts.indexOf(b) + 1).padStart(padNum ? 2 : 1, "0");
+      if (q && !fold(b.title).includes(q) && !fold(numStr).includes(q)) continue;
       const isSel = selSet.has(b);
-      const numStr = padNum ? String(i + 1).padStart(2, "0") : String(i + 1);
       const checkBtn =
-        total > 1
-          ? `<button type="button" class="vol-check" role="checkbox" aria-checked="${isSel}" data-book-toggle="${i}" aria-label="${isSel ? "Remove" : "Combine"} ${esc(b.title)}" title="${isSel ? "Uncheck volume" : "Add volume to multi-book selection"}"><span class="vol-box" aria-hidden="true"><svg><use href="#check"/></svg></span></button>`
+        total > 1 && b.unit !== "overview"
+          ? `<button type="button" class="vol-check" role="checkbox" aria-checked="${isSel}" data-book-toggle="${i}" aria-label="${isSel ? "Remove" : "Combine"} ${esc(b.title)}" title="${isSel ? "Remove selection" : "Add to selection"}"><span class="vol-box" aria-hidden="true"><svg><use href="#check"/></svg></span></button>`
           : "";
-      rows.push(`<div class="vol-row${isSel ? " selected" : ""}${total === 1 ? " solo" : ""}" role="listitem" data-book-idx="${i}">
+      rows.push(`<div class="vol-row${isSel ? " selected" : ""}${total === 1 || b.unit === "overview" ? " solo" : ""}" role="listitem" data-book-idx="${i}">
         ${checkBtn}
         <button type="button" class="vol-pick" data-book-pick="${i}" aria-pressed="${isSel}" title="${esc(b.title)}">
           <span class="vol-num">${numStr}</span>
@@ -167,17 +180,17 @@
         </button>
       </div>`);
     }
-    booksEl.innerHTML = rows.join("") || '<div class="roster-empty">No matching volumes.</div>';
+    booksEl.innerHTML = rows.join("") || '<div class="roster-empty">No matching titles.</div>';
     booksEl.scrollTop = prevScroll;
 
     const hint = $("volHint");
     if (total <= 1) {
       hint.hidden = true;
     } else if (selCount >= 2) {
-      const ranges = formatIndexRanges(MR.selectedBooks.map((b) => MR.cycles.indexOf(b)));
+      const ranges = formatIndexRanges(MR.selectedBooks.map((b) => parts.indexOf(b)));
       hint.hidden = false;
       hint.className = "vol-hint multi";
-      hint.textContent = `Combining ${selCount} volumes (${ranges}) chronologically`;
+      hint.textContent = `Combining ${selCount} ${label.toLowerCase()} (${ranges}) in listed order`;
     } else {
       hint.hidden = false;
       hint.className = "vol-hint";
@@ -217,8 +230,8 @@
           const meta = r.stops.length === 1 ? "1 pin" : r.stops.length + " stops";
           const volBadge = MR.mergedCatalog.isMulti
             ? r._books.length > 1
-              ? `<span class="roster-vols">${r._books.length} vols</span>`
-              : `<span class="roster-bk">Bk ${r._bookNums[0]}</span>`
+              ? `<span class="roster-vols">${r._books.length} ${selectionLabel().toLowerCase()}</span>`
+              : `<span class="roster-bk">#${r._bookNums[0]}</span>`
             : "";
           return `<div class="roster-item${isAdded ? " selected" : ""}" role="listitem">
             <button type="button" class="roster-pick" data-pick="${esc(r.name)}" title="Show ${esc(r.name)}">
@@ -289,7 +302,10 @@
     const keepNames = MR.routes.length ? MR.routes.map((r) => r.name) : MR.previousName ? [MR.previousName] : [];
     const prevActiveName = MR.routes[MR.activeRoute]?.name || "";
     MR.expandedGroup = null;
-    MR.selectedBooks = [...new Set((nextList || []).filter(Boolean))].sort(
+    // Whole-work overviews already traverse the parts. Never concatenate both.
+    const selected = [...new Set((nextList || []).filter(Boolean))];
+    const parts = selected.filter((b) => b.unit !== "overview");
+    MR.selectedBooks = (parts.length ? parts : selected).sort(
       (a, b) => MR.cycles.indexOf(a) - MR.cycles.indexOf(b),
     );
     MR.mergedCatalog = buildMergedCatalog(MR.selectedBooks);
@@ -411,6 +427,38 @@
     const names = trips.keys(MR.routes);
     const multi = MR.routes.length > 1;
     const catalogRoutes = MR.mergedCatalog?.routes || [];
+    const g = MR.data.geography;
+    const marks = new Map((g.events || g.nodes || []).map((entry) => [entry.name, entry]));
+    const tour = g.chart === "timeline" || g.chart === "genealogy";
+    function coverage(seg) {
+      if (!seg) return "";
+      const body = [];
+      if (seg.limits) body.push(`<p>${esc(seg.limits)}</p>`);
+      if (tour) {
+        const stops = [...new Set(seg.stopEntries.map((s) => s.name))].map((s) => marks.get(s)).filter(Boolean);
+        const other = stops.filter((e) => e.books?.length && !e.books.includes(seg.book.title));
+        if (other.length) {
+          body.push(`<p>Also visits events indexed elsewhere on this sheet · ${esc(other.map((e) => e.name).join(" · "))}</p>`);
+        }
+        for (const stop of stops) {
+          if (stop.refs?.length) {
+            const urls = stop.refs.map((idx) => link(g.sources[idx], idx)).join("");
+            body.push(`<h4>${esc(stop.name)}</h4>${urls}`);
+          }
+        }
+      }
+      if (seg.refs.length) {
+        if (tour) body.push("<h4>Tour references</h4>");
+        body.push(seg.refs.map((idx) => link(seg.sources[idx], idx)).join(""));
+      } else if (tour) {
+        body.push("<p>No separate citation for this sequence. See Atlas notes for the sheet bibliography.</p>");
+      }
+      return body.length ? `<details><summary>Sources &amp; coverage</summary>${body.join("")}</details>` : "";
+    }
+    function description(length) {
+      if (tour) return length === 1 ? "One selection" : length + " stops in tour order";
+      return length === 1 ? "One documented location" : length + " stops · " + (length - 1) + " legs";
+    }
 
     $("legend").innerHTML = MR.routes
       .map((r, i) => {
@@ -442,8 +490,6 @@
               const segStops = seg.stopEntries
                 .map((st) => renderStopBtn(i, st.name, st.globalIdx, st.continued))
                 .join("");
-              const refs = (seg.refs || []).map((idx) => (seg.sources[idx] ? link(seg.sources[idx], idx) : "")).join("");
-              const limits = seg.limits ? `<p>${esc(seg.limits)}</p>` : "";
               return `<div class="book-seg">
                 <div class="book-seg-head">
                   <span class="book-seg-num">${seg.bookNum}</span>
@@ -452,7 +498,7 @@
                 </div>
                 ${seg.note ? `<p>${esc(seg.note)}</p>` : ""}
                 <div class="stops">${segStops}</div>
-                ${limits || refs ? `<details><summary>Sources &amp; coverage</summary>${limits}${refs}</details>` : ""}
+                ${coverage(seg)}
               </div>`;
             })
             .join("");
@@ -462,22 +508,19 @@
               <span class="line"></span>
               <h3>${esc(r.name)}</h3>
               ${isGroup && !r.members.length ? '<span class="roster-badge">group</span>' : ""}
-              <span class="entry-vols">${segs.length} vols</span>
+              <span class="entry-vols">${segs.length} ${selectionLabel().toLowerCase()}</span>
             </div>
             ${membersHtml}
-            <p class="muted-meta">${r.stops.length > 1 ? r.stops.length + " stops · " + (r.stops.length - 1) + " legs" : "One documented location"} across ${segs.length} volumes</p>
+            <p class="muted-meta">${description(r.stops.length)} across ${segs.length} ${selectionLabel().toLowerCase()}</p>
             ${segHtml}
           </article>`;
         }
 
         const seg = segs[0];
         const stops = r.stops.map((s, j) => renderStopBtn(i, s, j, false)).join("");
-        const sources = seg?.sources || [];
-        const refs = (seg?.refs || r.refs || []).map((idx) => (sources[idx] ? link(sources[idx], idx) : "")).join("");
-        const limits = seg?.limits ? `<p>${esc(seg.limits)}</p>` : "";
         const singleBookTag =
           MR.mergedCatalog?.isMulti && seg
-            ? `<div class="entry-book-tag"><span>Bk ${seg.bookNum} · ${esc(seg.book.title)}</span></div>`
+            ? `<div class="entry-book-tag"><span>#${seg.bookNum} · ${esc(seg.book.title)}</span></div>`
             : "";
 
         return `<article class="entry" style="--route:${esc(col)}">
@@ -486,9 +529,9 @@
           ${membersHtml}
           ${r.time ? `<p class="time-note">${esc(r.time)}</p>` : ""}
           ${r.note ? `<p>${esc(r.note)}</p>` : ""}
-          <p class="muted-meta">${r.stops.length > 1 ? r.stops.length + " stops · " + (r.stops.length - 1) + " legs" : "One documented location"}</p>
+          <p class="muted-meta">${description(r.stops.length)}</p>
           <div class="stops">${stops}</div>
-          ${limits || refs ? `<details><summary>Sources &amp; coverage</summary>${limits}${refs}</details>` : ""}
+          ${coverage(seg)}
         </article>`;
       })
       .join("");
@@ -512,7 +555,7 @@
         ? (MR.routes.length > 1 ? route.name + " · " : "") + "All " + route.stops.length + " stops"
         : (MR.routes.length > 1 ? route.name + " · " : "") + "Stop " + (MR.current + 1) + " of " + route.stops.length;
     if (MR.current < 0) {
-      $("place").textContent = route._isMultiBook ? `${route._books.length} volumes · Full route` : "Full route";
+      $("place").textContent = route._isMultiBook ? `${route._books.length} ${selectionLabel().toLowerCase()} · Full route` : "Full route";
     } else {
       const stopBook = MR.mergedCatalog?.isMulti ? route._stopBooks?.[MR.current] : null;
       if (stopBook) {
@@ -539,7 +582,7 @@
       MR.current = index;
       if (panCamera) {
         const pt = trips.position(MR.data, route.stops[index]);
-        if (index === 0) {
+        if (index === 0 || ["timeline", "genealogy"].includes(MR.data.geography.chart)) {
           MR.fit(MR.clampBoxToWorldAndPanel([pt[0] - 95, pt[1] - 64, 190, 128], pt), true);
         } else {
           const seg = { ...route, stops: route.stops.slice(index - 1, index + 1) };
@@ -604,6 +647,82 @@
     el.style.top = clamp(sy - 24, 12, maxTop) + "px";
   }
 
+  let indexTrigger = null;
+
+  function setDrawerCollapsed(collapsed) {
+    MR.dom.drawer.classList.toggle("collapsed", collapsed);
+    MR.dom.drawer.inert = collapsed;
+    $("drawerToggle").hidden = !collapsed;
+  }
+
+  function renderDiagramIndex() {
+    indexTrigger = null;
+    const g = MR.data.geography;
+    const timeline = g.chart === "timeline";
+    const entries = timeline ? g.events : g.chart === "genealogy" ? g.nodes : null;
+    const index = $("diagramIndex");
+    index.hidden = !entries?.length;
+    index.open = !index.hidden && window.innerWidth <= 720;
+    if (index.open) {
+      setDrawerCollapsed(false);
+      MR.dom.drawer.querySelector(".drawer-scroll").scrollTop = 0;
+    }
+    $("indexItems").replaceChildren();
+    const input = $("indexFilter");
+    input.oninput = null;
+    input.value = "";
+    if (index.hidden) return;
+
+    $("indexTitle").textContent = (timeline ? "Event index" : "People & entities") + " · " + entries.length;
+    const rows = entries.map((entry) => {
+      const meta = [entry.date || entry.dates, entry.era, entry.epithet].filter(Boolean).join(" · ");
+      const text = fold([entry.name, meta, ...(entry.aliases || [])].join(" "));
+      const attr = timeline ? "data-diag-event" : "data-diag-node";
+      const html = `<button type="button" ${attr}="${esc(entry.id)}">${esc(entry.name)}${meta ? "<small>" + esc(meta) + "</small>" : ""}</button>`;
+      return { text, html };
+    });
+    function filterIndex() {
+      const q = fold(input.value);
+      const list = $("indexItems");
+      list.innerHTML = rows.filter((r) => r.text.includes(q)).map((r) => r.html).join("") ||
+        '<div class="roster-empty">No matches on this sheet.</div>';
+      list.scrollTop = 0;
+    }
+    input.oninput = filterIndex;
+    filterIndex();
+  }
+
+  function focusIndexItem(e) {
+    const btn = e.target.closest("[data-diag-node], [data-diag-event]");
+    if (!btn) return false;
+    if ($("indexItems").contains(btn)) indexTrigger = btn;
+    const chart = MR.data.geography.chart;
+    const geom = MR.map.prepareWorld(MR.data, chart, { maxLod: 0 });
+    const node = geom.nodeById?.get(btn.dataset.diagNode);
+    const event = geom.eventById?.get(btn.dataset.diagEvent);
+    if (!node && !event) return false;
+    const hit = node ? { kind: "gnode", node, geom } : { kind: "tevent", event, geom };
+    const [a, b] = (node || event).at;
+    const mobile = window.innerWidth <= 720;
+    if (mobile) {
+      setDrawerCollapsed(true);
+    }
+    MR.selectedDiagHit = hit;
+    const width = Math.min(420, Math.max(185, (MR.viewW - MR.drawerInsetLeft()) / 1.85));
+    const height = width * 2 / 3;
+    MR.fit(MR.clampBoxToWorldAndPanel([a - width / 2, b - height / 2, width, height], [a, b]), false);
+    MR.drawHover?.();
+    openDiagramCallout(hit);
+    $("hideVisit").focus({ preventScroll: true });
+    return true;
+  }
+
+  function claimLinks(entry) {
+    const sources = MR.data.geography.sources || [];
+    const links = (entry.refs || []).map((i) => link(sources[i], i)).join("");
+    return links ? '<div class="claim-links"><strong>Sources for this entry</strong>' + links + "</div>" : "";
+  }
+
   function openDiagramCallout(hit) {
     if (!hit) return;
     const el = $("callout");
@@ -628,6 +747,7 @@
       if (n.aliases?.length) items.push(`<div class="diag-meta">Also known as: ${esc(n.aliases.join(", "))}</div>`);
       if (n.note) items.push(`<p class="diag-note">${esc(n.note)}</p>`);
 
+      items.push(claimLinks(n));
       const adj = geom?.adjById?.get(n.id);
       if (adj) {
         const relBtns = [];
@@ -716,6 +836,7 @@
       if (dtMeta) items.push(`<div class="diag-meta">${esc(dtMeta)}</div>`);
       if (ev.note) items.push(`<p class="diag-note">${esc(ev.note)}</p>`);
 
+      items.push(claimLinks(ev));
       const adj = geom?.adjById?.get(ev.id);
       if (adj?.links?.length) {
         const relBtns = adj.links.map((l) => {
@@ -771,19 +892,26 @@
     const minLeft = MR.drawerInsetLeft() + 12;
     const maxLeft = Math.max(minLeft, MR.viewW - cw - 12);
     const maxTop = Math.max(12, MR.viewH - ch - 12);
-    el.style.left = clamp(sx + 16, minLeft, maxLeft) + "px";
-    el.style.top = clamp(sy - 24, 12, maxTop) + "px";
+    const margin = hit.node?._rect ? hit.node._rect.h * MR.scale / 2 + 12 : 28;
+    const offset = hit.node?._rect ? hit.node._rect.w * MR.scale / 2 + 12 : 20;
+    const right = sx + offset;
+    const left = sx - offset - cw;
+    const beside = right <= maxLeft || left >= minLeft;
+    el.style.left = (right <= maxLeft ? right : left >= minLeft ? left : clamp(sx - cw / 2, minLeft, maxLeft)) + "px";
+    const top = beside ? sy - 24 : sy >= ch + margin + 12 ? sy - ch - margin : sy + margin;
+    el.style.top = clamp(top, 12, maxTop) + "px";
   }
 
   function bindJourneyEvents() {
+    $("indexItems").onclick = focusIndexItem;
     $("drawerClose").onclick = () => {
-      MR.dom.drawer.classList.add("collapsed");
-      $("drawerToggle").hidden = false;
+      setDrawerCollapsed(true);
+      $("drawerToggle").focus({ preventScroll: true });
       MR.fit(MR.focused, true);
     };
     $("drawerToggle").onclick = () => {
-      MR.dom.drawer.classList.remove("collapsed");
-      $("drawerToggle").hidden = true;
+      setDrawerCollapsed(false);
+      (indexTrigger?.isConnected && $("diagramIndex").open ? indexTrigger : $("drawerClose")).focus({ preventScroll: true });
       MR.fit(MR.focused, true);
     };
 
@@ -805,7 +933,9 @@
         const idx = +pick.dataset.bookPick;
         const target = MR.cycles[idx];
         if (!target) return;
-        if (e.shiftKey && MR.lastPickedBookIdx >= 0 && MR.cycles.length > 1) {
+        if (target.unit === "overview") {
+          setBooks(MR.selectedBooks.includes(target) ? [] : [target]);
+        } else if (e.shiftKey && MR.lastPickedBookIdx >= 0 && MR.cycles.length > 1) {
           const lo = Math.min(MR.lastPickedBookIdx, idx),
             hi = Math.max(MR.lastPickedBookIdx, idx);
           const range = MR.cycles.slice(lo, hi + 1);
@@ -1020,41 +1150,20 @@
     };
 
     $("hideVisit").onclick = () => {
+      const restoreFocus = $("callout").contains(document.activeElement);
       $("callout").hidden = true;
+      if (restoreFocus) {
+        const target = MR.dom.drawer.inert ? $("drawerToggle")
+          : indexTrigger?.isConnected && $("diagramIndex").open ? indexTrigger : $("drawerClose");
+        target.focus({ preventScroll: true });
+      }
       if (MR.selectedDiagHit) {
         MR.selectedDiagHit = null;
         MR.drawHover?.();
       }
     };
     $("visits").onclick = (e) => {
-      const diagNode = e.target.closest("[data-diag-node]")?.dataset.diagNode;
-      if (diagNode && MR.data?.geography?.chart === "genealogy") {
-        const geom = MR.map.prepareWorld(MR.data, "genealogy", { maxLod: 0 });
-        const target = geom.nodeById?.get(diagNode);
-        if (target) {
-          const [a, b] = target.at;
-          const hit = { kind: "gnode", node: target, geom };
-          MR.selectedDiagHit = hit;
-          MR.fit(MR.clampBoxToWorldAndPanel([a - 210, b - 140, 420, 280], [a, b]), false);
-          MR.drawHover?.();
-          openDiagramCallout(hit);
-        }
-        return;
-      }
-      const diagEv = e.target.closest("[data-diag-event]")?.dataset.diagEvent;
-      if (diagEv && MR.data?.geography?.chart === "timeline") {
-        const geom = MR.map.prepareWorld(MR.data, "timeline", { maxLod: 0 });
-        const target = geom.eventById?.get(diagEv);
-        if (target) {
-          const [a, b] = target.at;
-          const hit = { kind: "tevent", event: target, geom };
-          MR.selectedDiagHit = hit;
-          MR.fit(MR.clampBoxToWorldAndPanel([a - 210, b - 140, 420, 280], [a, b]), false);
-          MR.drawHover?.();
-          openDiagramCallout(hit);
-        }
-        return;
-      }
+      if (focusIndexItem(e)) return;
       const btn = e.target.closest("[data-route]");
       if (!btn) return;
       MR.activeRoute = +btn.dataset.route;
@@ -1130,6 +1239,7 @@
   MR.showStop = showStop;
   MR.stopPlayback = stopPlayback;
   MR.openCallout = openCallout;
+  MR.renderDiagramIndex = renderDiagramIndex;
   MR.openDiagramCallout = openDiagramCallout;
   MR.bindJourneyEvents = bindJourneyEvents;
 })(_MR);

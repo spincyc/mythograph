@@ -1,13 +1,11 @@
 {
   "title": "Inferno",
+  "unit": "part",
   "series": "The Divine Comedy",
   "sources": [
     "https://digitaldante.columbia.edu/dante/divine-comedy/inferno/",
-    "https://digitaldante.columbia.edu/dante/divine-comedy/purgatorio/",
-    "https://digitaldante.columbia.edu/dante/divine-comedy/paradiso/",
-    "https://dante.princeton.edu/",
-    "https://en.wikipedia.org/wiki/Divine_Comedy",
-    "https://en.wikipedia.org/wiki/Inferno_(Dante)"
+    "https://www.gutenberg.org/files/1001/1001-h/1001-h.htm#CantoI.XXI",
+    "https://www.gutenberg.org/files/1001/1001-h/1001-h.htm#CantoI.II"
   ],
   "routes": [
     {
@@ -17,37 +15,40 @@
         "Crucifixion & Harrowing",
         "Montaperti to Beatrice's Death",
         "Dark Wood & Three Beasts",
-        "08:00 · Chain of Grace",
-        "18:00 · Gate of Hell & Limbo",
-        "00:00–04:00 · Styx & Dis",
-        "07:00 · Malebolge (1,266 Yrs)",
-        "13:00 · Lower Malebolge",
-        "18:00 · Cocytus & Lucifer",
-        "19:30→07:30 · Hemisphere Flip",
-        "21-Hour Ascent of Burella"
+        "Beatrice Calls on Virgil",
+        "~18:00 · Gate of Hell & Limbo",
+        "~00:00–04:00 · Styx & Dis",
+        "~07:00 · Malebolge (1,266 Yrs)",
+        "~13:00 · Lower Malebolge",
+        "~18:00 · Cocytus & Lucifer",
+        "~19:30→07:30 · Hemisphere Flip",
+        "~21-Hour Ascent of Burella"
       ],
-      "note": "Tracks ~24 hours of descent on Jerusalem time from Good Friday dusk",
+      "note": "From the dark wood to the shores of Purgatory, the chart uses Malacoda’s anniversary clue to estimate the time of the meeting on Saturday morning.",
       "refs": [
-        0
+        0,
+        1,
+        2
       ],
-      "time": "Apr 7, 1300"
+      "time": "Apr 7–10, 1300 · reconstructed"
     },
     {
       "name": "Dante Alighieri",
       "stops": [
         "Montaperti to Beatrice's Death",
         "Dark Wood & Three Beasts",
-        "18:00 · Gate of Hell & Limbo",
-        "00:00–04:00 · Styx & Dis",
-        "07:00 · Malebolge (1,266 Yrs)",
-        "13:00 · Lower Malebolge",
-        "18:00 · Cocytus & Lucifer",
-        "19:30→07:30 · Hemisphere Flip",
-        "21-Hour Ascent of Burella"
+        "~18:00 · Gate of Hell & Limbo",
+        "~00:00–04:00 · Styx & Dis",
+        "~07:00 · Malebolge (1,266 Yrs)",
+        "~13:00 · Lower Malebolge",
+        "~18:00 · Cocytus & Lucifer",
+        "~19:30→07:30 · Hemisphere Flip",
+        "~21-Hour Ascent of Burella"
       ],
       "note": "Unbroken pilgrim timeline from Florence through all three canticles and historical exile.",
       "refs": [
-        0
+        0,
+        1
       ],
       "time": "Holy Week 1300"
     },
@@ -55,19 +56,21 @@
       "name": "Virgil",
       "stops": [
         "Crucifixion & Harrowing",
-        "08:00 · Chain of Grace",
+        "Beatrice Calls on Virgil",
         "Dark Wood & Three Beasts",
-        "18:00 · Gate of Hell & Limbo",
-        "00:00–04:00 · Styx & Dis",
-        "07:00 · Malebolge (1,266 Yrs)",
-        "13:00 · Lower Malebolge",
-        "18:00 · Cocytus & Lucifer",
-        "19:30→07:30 · Hemisphere Flip",
-        "21-Hour Ascent of Burella"
+        "~18:00 · Gate of Hell & Limbo",
+        "~00:00–04:00 · Styx & Dis",
+        "~07:00 · Malebolge (1,266 Yrs)",
+        "~13:00 · Lower Malebolge",
+        "~18:00 · Cocytus & Lucifer",
+        "~19:30→07:30 · Hemisphere Flip",
+        "~21-Hour Ascent of Burella"
       ],
       "note": "Witnessed the 34 CE Harrowing in Limbo, guides Dante across Hell and Purgatory, and silently returns to Limbo upon Beatrice's arrival in Eden.",
       "refs": [
-        0
+        0,
+        1,
+        2
       ],
       "time": "Holy Week 1300"
     },
@@ -75,25 +78,28 @@
       "name": "Beatrice",
       "stops": [
         "Montaperti to Beatrice's Death",
-        "08:00 · Chain of Grace"
+        "Beatrice Calls on Virgil"
       ],
       "note": "Dies in 1290, descends to Limbo to dispatch Virgil, takes command in Eden, and guides Dante to the Empyrean.",
       "refs": [
-        0
+        0,
+        2
       ],
       "time": "Holy Week 1300"
     },
     {
       "name": "St. Lucia",
       "stops": [
-        "08:00 · Chain of Grace",
-        "08:00 · Lucia & Peter's Gate"
+        "Beatrice Calls on Virgil",
+        "~08:00 · Lucia & Peter's Gate"
       ],
       "note": "Summons Beatrice in Heaven (Inf. II) and physically carries sleeping Dante to Purgatory's Gate (Purg. IX).",
       "refs": [
-        0
+        0,
+        2
       ],
       "time": "Holy Week 1300"
     }
-  ]
+  ],
+  "limits": "The chart uses an April 1300 reconstruction. Hours are estimates from astronomical and liturgical cues. The widths of the phases do not measure elapsed time."
 }

@@ -263,10 +263,11 @@ const AtlasSky = ((base) => {
       titleW = estimatePlaqueTextWidth(titleText, titleSize, titleTrack);
     }
     const w = Math.min(maxW, Math.max(238, Math.ceil((Math.max(titleW, subW) + padX) / 2) * 2));
-    const h = 62;
+    const note = data?.geography?.allEstimated ? "SCHEMATIC · POSITIONS ESTIMATED" : "";
+    const h = note ? 80 : 62;
     const cx = round(w / 2);
     const ruleInset = 24;
-    return { w, h, cx, ruleInset, titleText, subText, titleSize, titleTrack, subSize, subTrack };
+    return { w, h, cx, ruleInset, titleText, subText, titleSize, titleTrack, subSize, subTrack, note };
   }
 
   function galaxy(c, geo, precomputed, data, opts = {}) {
@@ -463,7 +464,8 @@ const AtlasSky = ((base) => {
           rect(0, 0, m.w, m.h, `rx="4" fill="${c.paper}" fill-opacity="${dark ? 0.84 : 0.9}" stroke="${c.trim}" stroke-width=".85"`) +
             text(m.titleText, m.cx, 25, m.titleSize, `fill="${c.pen}" letter-spacing="${m.titleTrack}"`) +
             path(`M${m.ruleInset} 34H${m.w - m.ruleInset}`, `stroke="${c.trim}" stroke-width=".65" opacity=".7"`) +
-            text(m.subText, m.cx, 49, m.subSize, `fill="${c.trim}" letter-spacing="${m.subTrack}"`),
+            text(m.subText, m.cx, 49, m.subSize, `fill="${c.trim}" letter-spacing="${m.subTrack}"`) +
+            (m.note ? text(m.note, m.cx, 67, 9, `fill="${c.pen}" letter-spacing="1"`) : ""),
         )
       : "";
 

@@ -3,11 +3,11 @@
 
 Exercises:
 1. Lazy-loaded --site build via CDP Fetch interception (zero port binding required):
-   - Lean manifest, pure-SVG <img class="cover-img"> thumbnails, external fonts, v2 search.json
+   - Lean manifest, pure-SVG <img class="cover-img"> thumbnails, external fonts, v3 search.json
    - Region filtering in #catalogFilter, debounced global search, lazy world hydration
    - Muted-route state fixes, Space button guard, Books of Babel live "All 64 Ringdoms" toggle
    - Memory reclamation (library <-> reader canvas zeroing) and per-process RSS profiling
-2. Standalone --vector-only offline HTML build (37 worlds, zero network requests)
+2. Standalone --vector-only offline HTML build (zero network requests)
 3. Canvas2D vs SVG visual parity comparison across Land, Star, Urban, and Elevation charts
 """
 import argparse
@@ -266,8 +266,11 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
             const survey = clickChart('survey');
             const gen = clickChart('genealogy');
             const tl = clickChart('timeline');
+            const earthsea = [...document.querySelectorAll('.folio')].find(f => f.querySelector('strong').textContent === 'Earthsea');
+            const selected = [earthsea.dataset.chart, earthsea.querySelector('img').getAttribute('src'),
+                earthsea.querySelector('.folio-stat-pill').textContent];
             clickChart('');
-            return { elev, survey, gen, tl };
+            return { elev, survey, gen, tl, selected };
         })()""")
         print("Multi-sheet chart filter check:", {"elevCount": len(chart_filter["elev"]), "surveyCount": len(chart_filter["survey"]), "genCount": len(chart_filter["gen"]), "tlCount": len(chart_filter["tl"])})
         assert "The Solar Cycle" in chart_filter["elev"] and "The Rifters Trilogy" in chart_filter["elev"], chart_filter["elev"]
@@ -276,6 +279,9 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         assert len(chart_filter["gen"]) == 18, f"Expected 18 curated v2 genealogies, got {len(chart_filter['gen'])}"
         assert "Earthsea" not in chart_filter["gen"] and "Ulysses" not in chart_filter["gen"], chart_filter["gen"]
         assert "Dark" in chart_filter["tl"] and "Piranesi" in chart_filter["tl"] and len(chart_filter["tl"]) == 53, len(chart_filter["tl"])
+
+        assert chart_filter["selected"][0] == "timeline" and "earthsea-timeline" in chart_filter["selected"][1], chart_filter["selected"]
+        assert chart_filter["selected"][2] == "6 books · 2 sheets", chart_filter["selected"]
 
         # Test global search (v3 compact search.json, async hydration + O(N) bucketing)
         eval_js(cdp, sid, "document.getElementById('searchAll').click()")
@@ -427,6 +433,38 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         assert gen_tl_check["openedGen"] and gen_tl_check["hasOvToggle"] and gen_tl_check["afterUncheck"] is False, gen_tl_check
         assert gen_tl_check["openedTl"] and gen_tl_check["totalBooks"] == 12 and gen_tl_check["visibleBooks"] >= 4 and gen_tl_check["seriesTabs"] >= 3 and gen_tl_check["hasFocusToggle"], gen_tl_check
 
+        # The event index offers a keyboard-accessible first zoom on phones.
+        cdp.call("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True}, session_id=sid)
+        eval_js(cdp, sid, """(async () => {
+            await _MR.openShelf(atlasData.worlds.find(w => w.id === 'odyssey-timeline'));
+        })()""")
+        cdp.pump(0.6)
+        mobile = eval_js(cdp, sid, """(() => {
+            const $ = id => document.getElementById(id);
+            const overview = _MR.data.books.find(b => b.unit === "overview");
+            _MR.setBooks([overview]);
+            const count = _MR.routes[0].stops.length;
+            $('booksAll').click();
+            const parts = _MR.selectedBooks.map(b => b.unit);
+            const ordinals = [...document.querySelectorAll('.vol-num')].map(el => el.textContent);
+            const picked = $('bookCount').textContent;
+            const first = document.querySelector('#indexItems button');
+            first.click();
+            const answer = { count, parts, ordinals, picked, index: $('diagramIndex').open, label: $('visitName').textContent,
+                cited: !!document.querySelector('.claim-links a'), shown: !$('callout').hidden,
+                inert: $('drawer').inert, zoom: _MR.scale / _MR.fitted };
+            $('hideVisit').click();
+            answer.focus = document.activeElement.id;
+            $('drawerToggle').click();
+            answer.restored = !document.getElementById('drawer').inert && document.activeElement === first;
+            return answer;
+        })()""")
+        print("Mobile event index and whole poem:", mobile)
+        assert mobile["index"] and mobile["label"] and mobile["inert"] and mobile["shown"] and mobile["zoom"] > 4, mobile
+        assert mobile["focus"] == "drawerToggle" and mobile["restored"] and mobile["cited"], mobile
+        assert mobile["ordinals"] == ["All", "1", "2", "3"] and mobile["picked"] == "3 of 3", mobile
+        assert mobile["count"] >= 26 and mobile["parts"] == ["part"] * 3, mobile
+
         # Verify 0 console/page errors and 0 404s
         errs = eval_js(cdp, sid, "window.__errs")
         print("Page errors:", errs, "404s:", cdp.missing_paths)
@@ -540,7 +578,7 @@ def main():
     (REPO / ".scratch").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=REPO / ".scratch", prefix="cdp-site-") as td:
         site_dir = Path(td) / "site"
-        # Build vector-only full 37-world site for fast zero-Python verification
+        # Build vector-only full site for fast zero-Python verification
         subprocess.run(["node", "tools/build.js", "--vector-only", "--site", str(site_dir)], cwd=REPO, check=True)
         run_site_checks(site_dir, args.shots)
     run_canvas_svg_parity(args.shots)

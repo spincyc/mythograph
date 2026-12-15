@@ -26,9 +26,7 @@
       if (e.key === "Escape" && !MR.dom.main.hidden && !inTextInput) {
         if (!$("callout").hidden || MR.selectedDiagHit) {
           e.preventDefault();
-          $("callout").hidden = true;
-          MR.selectedDiagHit = null;
-          MR.drawHover?.();
+          $("hideVisit").click();
         }
         return;
       }

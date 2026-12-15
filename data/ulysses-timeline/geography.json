@@ -5,16 +5,34 @@
     290,
     36
   ],
-  "calendar": "Synchronized Single-Day Dublin Clock",
+  "calendar": "Bloomsday · approximate hours",
   "sources": [
     "https://www.gutenberg.org/ebooks/4300",
     "https://en.wikipedia.org/wiki/Ulysses_(novel)",
     "https://en.wikipedia.org/wiki/Bloomsday",
     "https://en.wikipedia.org/wiki/Gilbert_schema_for_Ulysses",
     "https://en.wikipedia.org/wiki/Linati_schema_for_Ulysses",
-    "https://joyceproject.com/"
+    "https://joyceproject.com/",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap06",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap18",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap17",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap01",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap04",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap02",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap05",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap03",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap07",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap08",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap09",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap10",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap11",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap12",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap13",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap14",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap15",
+    "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap16"
   ],
-  "note": "The quintessential synchronized single-day literary clock",
+  "note": "Times are estimates based on the episode sequence and clock references. The last scene takes place before dawn, with no fixed ending time.",
   "clock": {
     "t0": 480,
     "t1": 1650,
@@ -96,7 +114,7 @@
     {
       "id": "sync-rocks",
       "t": 900,
-      "label": "Wandering Rocks 19-Cut Sync",
+      "label": "Wandering Rocks · 19 scenes",
       "tracks": [
         "ul-stephen",
         "ul-dublin"
@@ -106,7 +124,7 @@
     {
       "id": "sync-sirens",
       "t": 990,
-      "label": "16:30 Ormond / Eccles Split",
+      "label": "~16:30 Ormond / Eccles",
       "tracks": [
         "ul-bloom",
         "ul-molly"
@@ -163,6 +181,7 @@
       "t1": 1590,
       "kind": "location",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part I · Telemachia (08:00–12:00)",
         "Part II · Morning & Midday (08:00–15:00)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
@@ -171,12 +190,13 @@
     },
     {
       "id": "sp-2",
-      "label": "Bloom's 18-Hour Dublin Odyssey",
+      "label": "Bloom’s Dublin Odyssey",
       "track": "ul-bloom",
       "t0": 480,
       "t1": 1605,
       "kind": "location",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Morning & Midday (08:00–15:00)",
         "Part II · Afternoon & Nighttown (16:00–00:00)",
         "Part III · Nostos (00:00–03:00)"
@@ -191,6 +211,7 @@
       "t1": 960,
       "kind": "location",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Wandering Rocks (15:00–16:00)"
       ],
       "note": "14:55 – 16:00 (Ep. 10) — Nineteen interlocking street-level vignettes synchronized by the Elijah throwaway floating down the Liffey."
@@ -203,10 +224,11 @@
       "t1": 1260,
       "kind": "location",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Wandering Rocks (15:00–16:00)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
-      "note": "08:30 – 21:00 (Ep. 4–13) — From Boylan's morning letter through the 16:00–16:30 tryst (when Bloom's pocket watch stops at 16:30) until Nausicaa's cuckoo clock chimes."
+      "note": "Boylan’s letter anticipates his visit to Molly. On Sandymount Strand, Bloom notices that his watch has stopped."
     }
   ],
   "events": [
@@ -219,10 +241,14 @@
       "track": "ul-bloom",
       "kind": "death",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Morning & Midday (08:00–15:00)"
       ],
       "note": "Haunts Bloom during Paddy Dignam's funeral in Hades (Ep. 6) and resurfaces in Ithaca (Ep. 17) as the anniversary approaches.",
-      "prologue": true
+      "prologue": true,
+      "refs": [
+        6
+      ]
     },
     {
       "id": "ul-howth",
@@ -234,10 +260,14 @@
       "kind": "convergence",
       "major": true,
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part III · Nostos (00:00–03:00)"
       ],
       "note": "Leopold proposes to Marion Tweedy on Howth Head (Sept 10, 1888) and weds her Oct 8, 1888—the luminous memory closing both Lestrygonians and Penelope.",
-      "prologue": true
+      "prologue": true,
+      "refs": [
+        7
+      ]
     },
     {
       "id": "ul-rudy",
@@ -249,10 +279,14 @@
       "kind": "death",
       "major": true,
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
       "note": "Rudy lives Dec 29, 1893 – Jan 9, 1894; since his death Bloom and Molly have had no complete intercourse, priming Bloom's paternal care for Stephen and his Circe vision of Rudy.",
-      "prologue": true
+      "prologue": true,
+      "refs": [
+        8
+      ]
     },
     {
       "id": "ul-may",
@@ -264,294 +298,401 @@
       "kind": "death",
       "major": true,
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part I · Telemachia (08:00–12:00)"
       ],
       "note": "Stephen's refusal to kneel and pray at his dying mother's bedside generates the guilt ('agenbite of inwit') tormenting him from Telemachus to Circe.",
-      "prologue": true
+      "prologue": true,
+      "refs": [
+        9
+      ]
     },
     {
       "id": "ul-ep1",
-      "name": "08:00 · Ep. 1 Telemachus",
+      "name": "~08:00 · Ep. 1 Telemachus",
       "t": 480,
-      "date": "Jun 16 · 08:00",
+      "date": "Jun 16 · ~08:00",
       "era": "ul-morning",
       "track": "ul-stephen",
       "kind": "milestone",
       "major": true,
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part I · Telemachia (08:00–12:00)"
       ],
-      "note": "08:00, Sandycove Martello Tower (Theology / Heir): Buck Mulligan mocks the Mass, English guest Haines broods, Stephen hands over the tower key, and vows not to sleep there tonight."
+      "note": "Sandycove Martello Tower (Theology / Heir): Buck Mulligan mocks the Mass, English guest Haines broods, Stephen hands over the tower key, and vows not to sleep there tonight.",
+      "certainty": "inferred",
+      "refs": [
+        9
+      ]
     },
     {
       "id": "ul-ep4",
-      "name": "08:00 · Ep. 4 Calypso",
+      "name": "~08:00 · Ep. 4 Calypso",
       "t": 480,
-      "date": "Jun 16 · 08:00",
+      "date": "Jun 16 · ~08:00",
       "era": "ul-morning",
       "track": "ul-bloom",
       "kind": "milestone",
       "major": true,
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Morning & Midday (08:00–15:00)"
       ],
-      "note": "08:00 clock reset, 7 Eccles Street (Kidney / Economics): Bloom feeds the cat, buys a kidney at Dlugacz's, delivers Blazes Boylan's envelope to Molly in bed, and reads Titbits in the outhouse."
+      "note": "08:00 clock reset, 7 Eccles Street (Kidney / Economics): Bloom feeds the cat, buys a kidney at Dlugacz's, delivers Blazes Boylan's envelope to Molly in bed, and reads Titbits in the outhouse.",
+      "certainty": "inferred",
+      "refs": [
+        10
+      ]
     },
     {
       "id": "ul-ep2",
-      "name": "10:00 · Ep. 2 Nestor",
+      "name": "~10:00 · Ep. 2 Nestor",
       "t": 600,
-      "date": "Jun 16 · 10:00",
+      "date": "Jun 16 · ~10:00",
       "era": "ul-morning",
       "track": "ul-stephen",
       "kind": "milestone",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part I · Telemachia (08:00–12:00)"
       ],
-      "note": "10:00, Clifton School, Dalkey (History / Horse): Stephen teaches Pyrrhus, collects wages from headmaster Deasy ('History is a nightmare from which I am trying to awake'), and takes Deasy's foot-and-mouth letter to the press."
+      "note": "Clifton School, Dalkey (History / Horse): Stephen teaches Pyrrhus, collects wages from headmaster Deasy ('History is a nightmare from which I am trying to awake'), and takes Deasy's foot-and-mouth letter to the press.",
+      "certainty": "inferred",
+      "refs": [
+        11
+      ]
     },
     {
       "id": "ul-ep5",
-      "name": "10:00 · Ep. 5 Lotus-Eaters",
+      "name": "~10:00 · Ep. 5 Lotus-Eaters",
       "t": 600,
-      "date": "Jun 16 · 10:00",
+      "date": "Jun 16 · ~10:00",
       "era": "ul-morning",
       "track": "ul-bloom",
       "kind": "milestone",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Morning & Midday (08:00–15:00)"
       ],
-      "note": "10:00, Westland Row & Sweny's Chemist (Botany / Eucharist): Bloom collects a love letter as 'Henry Flower', accidentally tips Bantam Lyons on Ascot outsider Throwaway, buys lemon soap, and visits the baths."
+      "note": "Westland Row & Sweny's Chemist (Botany / Eucharist): Bloom collects a love letter as 'Henry Flower', accidentally tips Bantam Lyons on Ascot outsider Throwaway, buys lemon soap, and visits the baths.",
+      "certainty": "inferred",
+      "refs": [
+        12
+      ]
     },
     {
       "id": "ul-ep3",
-      "name": "11:00 · Ep. 3 Proteus",
+      "name": "~11:00 · Ep. 3 Proteus",
       "t": 660,
-      "date": "Jun 16 · 11:00",
+      "date": "Jun 16 · ~11:00",
       "era": "ul-morning",
       "track": "ul-stephen",
       "kind": "milestone",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part I · Telemachia (08:00–12:00)"
       ],
-      "note": "11:00, Sandymount Strand (Philology / Tide): Walking south along the tide line, Stephen meditates on Aristotle, Paris memories, and writes a poem fragment on a torn strip of Deasy's letter."
+      "note": "Sandymount Strand (Philology / Tide): Walking south along the tide line, Stephen meditates on Aristotle, Paris memories, and writes a poem fragment on a torn strip of Deasy's letter.",
+      "certainty": "inferred",
+      "refs": [
+        13
+      ]
     },
     {
       "id": "ul-ep6",
-      "name": "11:00 · Ep. 6 Hades",
+      "name": "~11:00 · Ep. 6 Hades",
       "t": 660,
-      "date": "Jun 16 · 11:00",
+      "date": "Jun 16 · ~11:00",
       "era": "ul-morning",
       "track": "ul-bloom",
       "kind": "death",
       "major": true,
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Morning & Midday (08:00–15:00)"
       ],
-      "note": "11:00, Sandymount to Glasnevin (Heart / Religion): Riding with Simon Dedalus, Martin Cunningham, and Jack Power, Bloom glimpses Stephen from the carriage, spots Boylan, and ponders mortality beside Dignam's grave."
+      "note": "Sandymount to Glasnevin (Heart / Religion): Riding with Simon Dedalus, Martin Cunningham, and Jack Power, Bloom glimpses Stephen from the carriage, spots Boylan, and ponders mortality beside Dignam's grave.",
+      "certainty": "inferred",
+      "refs": [
+        6
+      ]
     },
     {
       "id": "ul-ep7",
-      "name": "12:00 · Ep. 7 Aeolus",
+      "name": "~12:00 · Ep. 7 Aeolus",
       "t": 720,
-      "date": "Jun 16 · 12:00",
+      "date": "Jun 16 · ~12:00",
       "era": "ul-midday",
       "track": "ul-dublin",
       "kind": "divergence",
       "major": true,
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Morning & Midday (08:00–15:00)"
       ],
-      "note": "12:00 Noon, Freeman's Journal offices (Lungs / Rhetoric): Bloom negotiates Alexander Keyes's crossed-keys ad under editor Myles Crawford as Stephen delivers Deasy's letter—missing each other by moments."
+      "note": "Freeman's Journal offices (Lungs / Rhetoric): Bloom negotiates Alexander Keyes's crossed-keys ad under editor Myles Crawford as Stephen delivers Deasy's letter—missing each other by moments.",
+      "certainty": "inferred",
+      "refs": [
+        14
+      ]
     },
     {
       "id": "ul-ep8",
-      "name": "13:00 · Ep. 8 Lestrygonians",
+      "name": "~13:00 · Ep. 8 Lestrygonians",
       "t": 780,
-      "date": "Jun 16 · 13:00",
+      "date": "Jun 16 · ~13:00",
       "era": "ul-midday",
       "track": "ul-bloom",
       "kind": "milestone",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Morning & Midday (08:00–15:00)"
       ],
-      "note": "13:00, O'Connell Bridge to National Museum (Oesophagus / Architecture): Bloom tosses the 'Elijah is coming' flyer into the Liffey, eats gorgonzola and burgundy at Davy Byrne's, and ducks into the Museum upon spotting Boylan's straw hat."
+      "note": "O'Connell Bridge to National Museum (Oesophagus / Architecture): Bloom tosses the 'Elijah is coming' flyer into the Liffey, eats gorgonzola and burgundy at Davy Byrne's, and ducks into the Museum upon spotting Boylan's straw hat.",
+      "certainty": "inferred",
+      "refs": [
+        15
+      ]
     },
     {
       "id": "ul-ep9",
-      "name": "14:00 · Ep. 9 Scylla",
+      "name": "~14:00 · Ep. 9 Scylla",
       "t": 840,
-      "date": "Jun 16 · 14:00",
+      "date": "Jun 16 · ~14:00",
       "era": "ul-midday",
       "track": "ul-stephen",
       "kind": "divergence",
       "major": true,
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Morning & Midday (08:00–15:00)"
       ],
-      "note": "14:00, National Library (Brain / Literature): Stephen expounds his biographical Hamlet thesis before AE, Eglinton, and Mulligan; checking the Kilkenny People, Bloom walks right between Stephen and Mulligan at the exit."
+      "note": "National Library (Brain / Literature): Stephen expounds his biographical Hamlet thesis before AE, Eglinton, and Mulligan; checking the Kilkenny People, Bloom walks right between Stephen and Mulligan at the exit.",
+      "certainty": "inferred",
+      "refs": [
+        16
+      ]
     },
     {
       "id": "ul-ep10-sync",
-      "name": "15:00 · Ep. 10 Wandering Rocks",
-      "t": 895,
-      "date": "Jun 16 · 14:55–16:00",
+      "name": "~15:00 · Ep. 10 Wandering Rocks",
+      "t": 900,
+      "date": "Jun 16 · ~14:55–16:00",
       "era": "ul-afternoon",
       "track": "ul-dublin",
       "kind": "convergence",
       "major": true,
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Wandering Rocks (15:00–16:00)"
       ],
-      "note": "14:55–16:00, Streets of Dublin (Blood / Mechanics): Nineteen cross-cut sections framed by Father John Conmee's walk (Sec. 1) and the Viceregal Cavalcade (Sec. 19) as Bloom's crumpled Elijah flyer sails past the Customs House."
+      "note": "Streets of Dublin (Blood / Mechanics): Nineteen cross-cut sections framed by Father John Conmee's walk (Sec. 1) and the Viceregal Cavalcade (Sec. 19) as Bloom's crumpled Elijah flyer sails past the Customs House.",
+      "certainty": "inferred",
+      "refs": [
+        17
+      ]
     },
     {
       "id": "ul-ep10-mid",
-      "name": "15:25 · Sweets of Sin & Fruit",
-      "t": 910,
-      "date": "Jun 16 · 15:10–15:45",
+      "name": "~15:25 · Sweets of Sin & Fruit",
+      "t": 925,
+      "date": "Jun 16 · ~15:10–15:45",
       "era": "ul-afternoon",
       "track": "ul-molly",
       "kind": "milestone",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Wandering Rocks (15:00–16:00)"
       ],
-      "note": "Simultaneous mid-hour cuts: Molly tosses a coin to the One-Legged Sailor (Sec. 3), Boylan buys pears and port for Molly (Sec. 5), Bloom selects 'Sweets of Sin' (Sec. 10), and Stephen pities sister Dilly at the bookcart (Sec. 13)."
+      "note": "In separate scenes, Molly tosses a coin to the One-Legged Sailor (Sec. 3), Boylan buys pears and port for Molly (Sec. 5), Bloom selects 'Sweets of Sin' (Sec. 10), and Stephen pities sister Dilly at the bookcart (Sec. 13).",
+      "certainty": "inferred",
+      "refs": [
+        17
+      ]
     },
     {
       "id": "ul-ep11-sirens",
-      "name": "16:00 · Ep. 11 Sirens",
+      "name": "~16:00 · Ep. 11 Sirens",
       "t": 960,
-      "date": "Jun 16 · 16:00–16:45",
+      "date": "Jun 16 · ~16:00–16:45",
       "era": "ul-afternoon",
       "track": "ul-bloom",
       "kind": "milestone",
       "major": true,
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
-      "note": "16:00, Ormond Hotel (Ear / Music): Dining with Richie Goulding while Simon Dedalus sings 'M'appari', Bloom answers Martha Clifford as Boylan's jaunting car jingles toward Eccles St."
+      "note": "Ormond Hotel (Ear / Music): Dining with Richie Goulding while Simon Dedalus sings 'M'appari', Bloom answers Martha Clifford as Boylan's jaunting car jingles toward Eccles St.",
+      "certainty": "inferred",
+      "refs": [
+        18
+      ]
     },
     {
       "id": "ul-boylan-tryst",
-      "name": "16:30 · Boylan at 7 Eccles St",
-      "t": 960,
-      "date": "Jun 16 · 16:00–16:30",
+      "name": "~16:30 · Boylan at 7 Eccles St",
+      "t": 990,
+      "date": "Jun 16 · ~16:30",
       "era": "ul-afternoon",
       "track": "ul-molly",
       "kind": "divergence",
       "major": true,
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
-      "note": "Synchronized directly against Sirens: Boylan arrives at 7 Eccles Street with fruit and concert sheet music; Bloom later notices his watch stopped at precisely 4:30 PM."
+      "note": "Boylan visits Molly on Eccles Street. Bloom later sees that his watch has stopped at half past four. The chart uses that time as an estimate for the visit.",
+      "certainty": "inferred",
+      "refs": [
+        18,
+        20,
+        7
+      ]
     },
     {
       "id": "ul-ep12",
-      "name": "17:00 · Ep. 12 Cyclops",
+      "name": "~17:00 · Ep. 12 Cyclops",
       "t": 1020,
-      "date": "Jun 16 · 17:00–18:30",
+      "date": "Jun 16 · ~17:00–18:30",
       "era": "ul-afternoon",
       "track": "ul-bloom",
       "kind": "battle",
       "major": true,
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
-      "note": "17:00, Barney Kiernan's (Muscle / Politics): Rumored to have won big on 20-to-1 Ascot winner Throwaway, Bloom confronts the antisemitic Citizen with a defense of love and escapes a hurled biscuit tin via Martin Cunningham's jaunting car."
+      "note": "Barney Kiernan's (Muscle / Politics): Rumored to have won big on 20-to-1 Ascot winner Throwaway, Bloom confronts the antisemitic Citizen with a defense of love and escapes a hurled biscuit tin via Martin Cunningham's jaunting car.",
+      "certainty": "inferred",
+      "refs": [
+        19
+      ]
     },
     {
       "id": "ul-ep13",
-      "name": "20:00 · Ep. 13 Nausicaa",
+      "name": "~20:00 · Ep. 13 Nausicaa",
       "t": 1200,
-      "date": "Jun 16 · 20:00–21:00",
+      "date": "Jun 16 · ~20:00–21:00",
       "era": "ul-nighttown",
       "track": "ul-bloom",
       "kind": "milestone",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
-      "note": "20:00, Sandymount Rocks (Eye / Painting): As Mirus Bazaar fireworks burst and Star of the Sea vespers sound, Bloom watches Gerty MacDowell, discovers his watch stopped at 16:30, and hears the cuckoo clock strike 21:00."
+      "note": "Sandymount Rocks (Eye / Painting): As Mirus Bazaar fireworks burst and Star of the Sea vespers sound, Bloom watches Gerty MacDowell, discovers his watch stopped at 16:30, and hears the cuckoo clock strike 21:00.",
+      "certainty": "inferred",
+      "refs": [
+        20
+      ]
     },
     {
       "id": "ul-ep14",
-      "name": "22:00 · Ep. 14 Oxen of Sun",
+      "name": "~22:00 · Ep. 14 Oxen of Sun",
       "t": 1320,
-      "date": "Jun 16 · 22:00–23:30",
+      "date": "Jun 16 · ~22:00–23:30",
       "era": "ul-nighttown",
       "track": "ul-stephen",
       "kind": "convergence",
       "major": true,
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
-      "note": "22:00, National Maternity Hospital (Womb / Medicine): Written across nine centuries of English prose while Mina Purefoy delivers her son; Bloom joins Stephen's drunken medical students, and when Mulligan & Haines slip away at Burke's pub, Bloom trails Stephen to Nighttown."
+      "note": "National Maternity Hospital (Womb / Medicine): Written across nine centuries of English prose while Mina Purefoy delivers her son; Bloom joins Stephen's drunken medical students, and when Mulligan & Haines slip away at Burke's pub, Bloom trails Stephen to Nighttown.",
+      "certainty": "inferred",
+      "refs": [
+        21
+      ]
     },
     {
       "id": "ul-ep15",
-      "name": "00:00 · Ep. 15 Circe",
+      "name": "~00:00 · Ep. 15 Circe",
       "t": 1440,
-      "date": "Jun 17 · 00:00–00:45",
+      "date": "Jun 17 · ~00:00–00:45",
       "era": "ul-nighttown",
       "track": "ul-stephen",
       "kind": "battle",
       "major": true,
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
-      "note": "00:00 Midnight, Bella Cohen's brothel in Mabbot St (Locomotor / Magic): Hallucinatory expressionist drama peaks when Stephen smashes the chandelier at his mother's ghost, is knocked down by Private Carr, and rescued by Bloom—who sees a vision of eleven-year-old Rudy."
+      "note": "Bella Cohen's brothel in Mabbot St (Locomotor / Magic): Hallucinatory expressionist drama peaks when Stephen smashes the chandelier at his mother's ghost, is knocked down by Private Carr, and rescued by Bloom—who sees a vision of eleven-year-old Rudy.",
+      "certainty": "inferred",
+      "refs": [
+        22
+      ]
     },
     {
       "id": "ul-ep16",
-      "name": "01:00 · Ep. 16 Eumaeus",
+      "name": "~01:00 · Ep. 16 Eumaeus",
       "t": 1500,
-      "date": "Jun 17 · 01:00–01:45",
+      "date": "Jun 17 · ~01:00–01:45",
       "era": "ul-nostos",
       "track": "ul-bloom",
       "kind": "milestone",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part III · Nostos (00:00–03:00)"
       ],
-      "note": "01:00, Skin-the-Goat's Cabman's Shelter (Nerves / Navigation): Exhausted Bloom revives Stephen with coffee and bun, listens to sailor W.B. Murphy's tall yarns, and walks Stephen arm-in-arm north to Eccles Street."
+      "note": "Skin-the-Goat's Cabman's Shelter (Nerves / Navigation): Exhausted Bloom revives Stephen with coffee and bun, listens to sailor D. B. Murphy's tall yarns, and walks Stephen arm-in-arm north to Eccles Street.",
+      "certainty": "inferred",
+      "refs": [
+        23
+      ]
     },
     {
       "id": "ul-ep17",
-      "name": "02:00 · Ep. 17 Ithaca",
+      "name": "~02:00 · Ep. 17 Ithaca",
       "t": 1560,
-      "date": "Jun 17 · 02:00–02:45",
+      "date": "Jun 17 · ~02:00–02:45",
       "era": "ul-nostos",
       "track": "ul-bloom",
       "kind": "convergence",
       "major": true,
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part III · Nostos (00:00–03:00)"
       ],
-      "note": "02:00, 7 Eccles Street (Skeleton / Science): Keyless Bloom climbs the area railings, brews Epps's cocoa, gazes with Stephen at the heaventree of stars as St. George's tolls, bids Stephen farewell, and settles head-to-foot beside Molly."
+      "note": "7 Eccles Street (Skeleton / Science): Keyless Bloom climbs the area railings, brews Epps's cocoa, gazes with Stephen at the heaventree of stars as St. George's tolls, bids Stephen farewell, and settles head-to-foot beside Molly.",
+      "certainty": "inferred",
+      "refs": [
+        8
+      ]
     },
     {
       "id": "ul-ep18",
-      "name": "02:45 · Ep. 18 Penelope",
+      "name": "Before dawn · Ep. 18 Penelope",
       "t": 1605,
-      "date": "Jun 17 · 02:45–03:30",
+      "date": "Jun 17 · Before dawn",
       "era": "ul-nostos",
       "track": "ul-molly",
       "kind": "revelation",
       "major": true,
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part III · Nostos (00:00–03:00)"
       ],
-      "note": "Beyond clock time (~02:45–03:30), 7 Eccles St bed (Flesh / Earth): Eight unpunctuated sentences sweep from Boylan, Gibraltar youth, and Stephen back to Howth Head's proposal: 'yes I said yes I will Yes.'"
+      "note": "Molly lies awake at 7 Eccles Street. Her thoughts turn from Boylan, Gibraltar and Stephen to Bloom’s proposal on Howth Head. The chart places her monologue after Ithaca.",
+      "certainty": "inferred",
+      "refs": [
+        7
+      ]
     }
   ],
   "links": [
     {
-      "from": "ul-ep1",
+      "from": "ul-ep3",
       "to": "ul-ep4",
       "kind": "time-loop",
       "certainty": "canonical",
       "label": "08:00 clock reset",
       "shortLabel": "08:00 clock reset",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part I · Telemachia (08:00–12:00)",
         "Part II · Morning & Midday (08:00–15:00)"
       ],
@@ -565,6 +706,7 @@
       "label": "Throwaway tip",
       "shortLabel": "Throwaway tip",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Morning & Midday (08:00–15:00)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
@@ -578,6 +720,7 @@
       "label": "Deasy's letter",
       "shortLabel": "Deasy's letter",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part I · Telemachia (08:00–12:00)",
         "Part II · Morning & Midday (08:00–15:00)"
       ],
@@ -591,6 +734,7 @@
       "label": "Near-miss #2",
       "shortLabel": "Near-miss #2",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Morning & Midday (08:00–15:00)"
       ],
       "note": "After missing at noon in Aeolus, Bloom and Stephen again graze paths at 14:00 in the Library."
@@ -599,13 +743,14 @@
       "from": "ul-ep11-sirens",
       "to": "ul-boylan-tryst",
       "kind": "convergence",
-      "certainty": "canonical",
-      "label": "16:30 sync",
-      "shortLabel": "16:30 sync",
+      "certainty": "inferred",
+      "label": "Approximate overlap",
+      "shortLabel": "Overlap",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
-      "note": "Boylan's Eccles St tryst occurs concurrently with Bloom's Ormond Hotel dinner."
+      "note": "Boylan leaves the Ormond while Bloom dines. The timing of the visit to Molly is inferred."
     },
     {
       "from": "ul-boylan-tryst",
@@ -615,6 +760,7 @@
       "label": "Watch at 16:30",
       "shortLabel": "Watch at 16:30",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
       "note": "At 20:00 on Sandymount Strand, Bloom finds his watch stopped at 4:30 PM."
@@ -627,6 +773,7 @@
       "label": "Phantom Rudy",
       "shortLabel": "Phantom Rudy",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
       "note": "Guarding knocked-out Stephen in Circe conjures Bloom's vision of eleven-year-old Rudy."
@@ -639,6 +786,7 @@
       "label": "Mother's ghost",
       "shortLabel": "Mother's ghost",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part I · Telemachia (08:00–12:00)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
@@ -652,6 +800,7 @@
       "label": "Father & son",
       "shortLabel": "Father & son",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part II · Afternoon & Nighttown (16:00–00:00)",
         "Part III · Nostos (00:00–03:00)"
       ],
@@ -665,6 +814,7 @@
       "label": "Yes on Howth",
       "shortLabel": "Yes on Howth",
       "books": [
+        "Bloomsday — 16 June 1904 (Full Day)",
         "Part III · Nostos (00:00–03:00)"
       ],
       "note": "Molly's pre-dawn soliloquy loops back to September 1888 on Howth Head."

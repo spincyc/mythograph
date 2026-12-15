@@ -12,9 +12,11 @@
     "https://en.wikipedia.org/wiki/The_Angel%27s_Game",
     "https://en.wikipedia.org/wiki/The_Prisoner_of_Heaven",
     "https://en.wikipedia.org/wiki/The_Labyrinth_of_the_Spirits",
-    "https://en.wikipedia.org/wiki/Montju%C3%AFc_Castle"
+    "https://en.wikipedia.org/wiki/Montju%C3%AFc_Castle",
+    "https://www.publishersweekly.com/978-0-06-266869-1",
+    "https://mnlab.uv.es/busquedanovelas/novela_pdf.php?id=303#page=1"
   ],
-  "note": "Four non-linearly published Gothic-historical mysteries set across 1898–1970s Barcelona that braid three generations—Diego Marlasca & David Martín",
+  "note": "Four novels follow the Sempere family and their circle in Barcelona. The chart ranges from Marlasca’s story to the 1992 epilogue.",
   "warp": {
     "mode": "narrative",
     "readingScale": {
@@ -139,13 +141,13 @@
       {
         "t": 550,
         "segment": "zf-circle",
-        "label": "1966–1970s",
+        "label": "1966–1992",
         "major": true
       }
     ]
   },
   "axis": {
-    "label": "Publication / Reading Order →",
+    "label": "Publication order · events grouped by novel →",
     "ticks": [
       {
         "t": 50,
@@ -177,7 +179,7 @@
     {
       "id": "bk-0",
       "label": "The Shadow of the Wind",
-      "dates": "1900–1936",
+      "dates": "1900–1966",
       "t0": 0,
       "t1": 100,
       "segment": "bk-0",
@@ -186,7 +188,7 @@
     {
       "id": "bk-1",
       "label": "The Angel's Game",
-      "dates": "1898–1908",
+      "dates": "1898–1930",
       "t0": 100,
       "t1": 200,
       "segment": "bk-1",
@@ -195,7 +197,7 @@
     {
       "id": "bk-2",
       "label": "The Prisoner of Heaven",
-      "dates": "1939–1941",
+      "dates": "1935–1958",
       "t0": 200,
       "t1": 300,
       "segment": "bk-2",
@@ -204,7 +206,7 @@
     {
       "id": "bk-3",
       "label": "The Labyrinth of the Spirits",
-      "dates": "1938–1944",
+      "dates": "1938–1992",
       "t0": 300,
       "t1": 400,
       "segment": "bk-3",
@@ -607,7 +609,10 @@
       ],
       "note": "Opening of Book 4: Haunted by threatening notes, Franco's Culture Minister Valls disappears from his Madrid estate; Montalvo assigns Alicia Gris and police captain Juan Manuel Vargas to trace him.",
       "order": 342.5,
-      "orderSegment": "bk-3"
+      "orderSegment": "bk-3",
+      "refs": [
+        6
+      ]
     },
     {
       "id": "zf-1960-trail",
@@ -624,7 +629,10 @@
       ],
       "note": "Following Víctor Mataix's Labyrinth of the Spirits book to Barcelona, Alicia and Vargas expose the Francoist baby-trafficking ring before regime enforcers assassinate Vargas.",
       "order": 357.5,
-      "orderSegment": "bk-3"
+      "orderSegment": "bk-3",
+      "refs": [
+        6
+      ]
     },
     {
       "id": "zf-1960-elpinar",
@@ -641,7 +649,10 @@
       ],
       "note": "Climax of Book 4: Alicia defeats assassin Hendaya and topples spymaster Montalvo; Ariadna/Mercedes locks Valls in a secret cell mirroring Montjuïc; Daniel spares Mercedes and chooses grace over revenge.",
       "order": 372.5,
-      "orderSegment": "bk-3"
+      "orderSegment": "bk-3",
+      "refs": [
+        6
+      ]
     },
     {
       "id": "zf-1966-dawn",
@@ -661,11 +672,11 @@
       "orderSegment": "bk-0"
     },
     {
-      "id": "zf-1970s-chronicle",
+      "id": "zf-1992-chronicle",
       "name": "Julián Writes the Quartet",
       "t": 578,
       "segment": "zf-circle",
-      "date": "1970s",
+      "date": "Epilogue · 1992",
       "era": "zf-circle",
       "track": "zf-sempere",
       "kind": "revelation",
@@ -673,9 +684,12 @@
       "books": [
         "The Labyrinth of the Spirits"
       ],
-      "note": "Final coda of Book 4: Having received Alicia's final package and spoken with elder Julián Carax, adult Julián Sempere writes the complete Cemetery of Forgotten Books quartet itself.",
+      "note": "The closing frame reaches 1992. Daniel’s son Julián becomes the chronicler of the family’s stories.",
       "order": 387.5,
-      "orderSegment": "bk-3"
+      "orderSegment": "bk-3",
+      "refs": [
+        7
+      ]
     }
   ],
   "links": [
@@ -778,7 +792,7 @@
     },
     {
       "from": "zf-1960-elpinar",
-      "to": "zf-1970s-chronicle",
+      "to": "zf-1992-chronicle",
       "kind": "convergence",
       "certainty": "canonical",
       "label": "Quartet written",

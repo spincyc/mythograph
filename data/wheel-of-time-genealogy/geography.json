@@ -10,9 +10,13 @@
     "https://wot.fandom.com/wiki/House_Damodred",
     "https://wot.fandom.com/wiki/House_Mantear",
     "https://wot.fandom.com/wiki/House_Trakand",
-    "https://wot.fandom.com/wiki/Slayer"
+    "https://wot.fandom.com/wiki/Slayer",
+    "https://reactormag.com/the-wheel-of-time-re-read-towers-of-midnight-part-25/",
+    "https://reactormag.com/the-wheel-of-time-re-read-towers-of-midnight-part-26/",
+    "https://encyclopaedia-wot.org/Wiki.jsp?page=Tuon+Athaem+Kore+Paendrag",
+    "https://hammondkd.github.io/WoT-compendium/book14/chron.html"
   ],
-  "note": "Although the Emond's Fielders begin as village commoners, the political and prophetic engine of The Wheel of Time hinges on a remarkably tight, multi-kingdom genealogical knot: Rand al'Thor is simultaneously the reincarnation of Lews Therin Telamon, the biological son of Andor's vanished Daughter-Heir (Tigraine Mantear) and an Aiel Clan Chief (Janduin), the half-brother of Galad Damodred (who is in turn…",
+  "note": "Rand’s family connects Andor, Cairhien, the Aiel and the Two Rivers. Elayne is carrying twins. A separate branch shows a possible future that Aviendha sees at Rhuidean.",
   "houses": [
     {
       "id": "dragon-soul",
@@ -449,6 +453,9 @@
       "at": [
         91.8,
         729.6
+      ],
+      "refs": [
+        6
       ]
     },
     {
@@ -599,7 +606,8 @@
       "house": "seanchan-shadow",
       "epithet": "Empress Fortuona of Seanchan",
       "aliases": [
-        "Fortuona Athaem Devi…"
+        "Tuon Athaem Kore Paendrag",
+        "Fortuona Athaem Devi Paendrag"
       ],
       "era": "band-protags",
       "status": "canonical",
@@ -608,6 +616,10 @@
       "at": [
         1268.4,
         691.5
+      ],
+      "refs": [
+        8,
+        9
       ]
     },
     {
@@ -615,21 +627,41 @@
       "name": "Elayne's Twins",
       "kind": "lineage",
       "house": "andor-mantear",
-      "dates": "1001 NE",
-      "epithet": "Children of the Dragon",
+      "epithet": "Rand and Elayne",
+      "era": "band-fourth",
+      "status": "canonical",
+      "major": false,
+      "note": "Elayne is expecting twins by Rand. Their names are unknown in the novels.",
+      "at": [
+        150,
+        882
+      ],
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "aviendha-children",
+      "name": "Aviendha’s Children",
+      "kind": "lineage",
+      "house": "aiel-two-rivers",
+      "epithet": "Rhuidean vision",
       "aliases": [
         "Padra",
+        "Alarch",
         "Janduin",
-        "Chiad",
-        "Talana (Rhuidean vision)"
+        "Marinna"
       ],
       "era": "band-fourth",
       "status": "inferred",
       "major": false,
-      "note": "Foreseen by Min and Aviendha's Rhuidean glass-column visions (whose tragic timeline Aviendha alters via the Dragon's Peace).",
       "at": [
         351,
         882
+      ],
+      "note": "Aviendha sees one possible future in the glass columns at Rhuidean. In that vision, she and Rand have four children named Padra, Alarch, Janduin and Marinna.",
+      "refs": [
+        7
       ]
     }
   ],
@@ -710,7 +742,7 @@
       "kind": "marriage",
       "certainty": "canonical",
       "dates": "c. 965–983 NE",
-      "label": "Two Rivers adoptive"
+      "label": "Rand’s adoptive parents"
     },
     {
       "partners": [
@@ -738,7 +770,7 @@
       "kind": "liaison",
       "certainty": "canonical",
       "dates": "1000 NE–",
-      "label": "Warder-bonded triad",
+      "label": "Elayne’s pregnancy",
       "children": [
         "rand-heirs"
       ],
@@ -754,11 +786,11 @@
         729.6
       ],
       "kind": "liaison",
-      "certainty": "canonical",
+      "certainty": "inferred",
       "dates": "999 NE–",
-      "label": "Warder-bonded triad",
+      "label": "Children in a possible future",
       "children": [
-        "rand-heirs"
+        "aviendha-children"
       ],
       "busY": 790.3
     },

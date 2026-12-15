@@ -704,6 +704,8 @@
       renderer.drawJourneysLayer(octx, c, MR.lastJourneyLayout, factor, {
         showChevrons: MR.displayOpts.chevrons,
         showBadges: MR.displayOpts.badges,
+        displayOpts: MR.displayOpts,
+        zoomRatio,
         showPresenceRings: MR.displayOpts.presenceRings,
         hoveredRoute: -1,
         hoveredStop: null,

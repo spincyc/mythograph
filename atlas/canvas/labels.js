@@ -66,14 +66,7 @@
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
     const hasLetterSpacing = "letterSpacing" in ctx;
-    let lastFont = "";
-    const setFont = (f) => {
-      if (f !== lastFont) {
-        ctx.font = f;
-        lastFont = f;
-      }
-    };
-
+    // Each glyph group restores its own canvas state, including the font.
     // Road, hyperlane & architectural-line inline italic labels (revealed progressively on zoom)
     if (labelLayout.roads?.length) {
       ctx.textAlign = "center";
@@ -87,7 +80,7 @@
         ctx.translate(r.x, r.y);
         if (r.angle) ctx.rotate((r.angle * Math.PI) / 180);
         ctx.scale(scale, scale);
-        setFont(`italic ${c.font.weight} ${r.fontSize}px ${c.font.face}`);
+        ctx.font = `italic ${c.font.weight} ${r.fontSize}px ${c.font.face}`;
         ctx.lineJoin = "round";
         ctx.globalAlpha = r.alpha * (c.ink ? 0.96 : 0.82);
         ctx.strokeText(r.name, 0, -2.6);
@@ -105,7 +98,7 @@
       ctx.save();
       ctx.translate(t.x, t.y);
       if (t.angle) ctx.rotate((t.angle * Math.PI) / 180);
-      setFont(`${st.isItalic ? "italic " : ""}${c.font.weight} ${st.fontSize}px ${c.font.face}`);
+      ctx.font = `${st.isItalic ? "italic " : ""}${c.font.weight} ${st.fontSize}px ${c.font.face}`;
       ctx.textAlign = "center";
       ctx.lineJoin = "round";
       if (hasLetterSpacing) ctx.letterSpacing = st.tracking + "px";
@@ -133,7 +126,7 @@
       if (c.layers.markers) drawDetailIcon(ctx, c, d.kind, isHover);
 
       if (d.label) {
-        setFont(`${d.label.italic ? "italic " : ""}${c.font.weight} ${d.label.fontSize}px ${c.font.face}`);
+        ctx.font = `${d.label.italic ? "italic " : ""}${c.font.weight} ${d.label.fontSize}px ${c.font.face}`;
         ctx.textAlign = d.label.anchor === "end" ? "right" : d.label.anchor === "start" ? "left" : "center";
         ctx.lineJoin = "round";
         ctx.strokeStyle = c.paper;
@@ -159,7 +152,7 @@
       if (c.layers.markers) drawSettlementMarker(ctx, c, s.fort, isHover, isSurvey, s.kind);
 
       if (s.label) {
-        setFont(`${c.font.weight} ${s.label.fontSize}px ${c.font.face}`);
+        ctx.font = `${c.font.weight} ${s.label.fontSize}px ${c.font.face}`;
         ctx.textAlign = s.label.anchor === "end" ? "right" : s.label.anchor === "start" ? "left" : "center";
         ctx.lineJoin = "round";
         ctx.strokeStyle = c.paper;

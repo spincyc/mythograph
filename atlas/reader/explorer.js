@@ -104,11 +104,14 @@
     const keyLand = $("keyLandPath");
     const keyArc = $("keyArcPath");
     if (keyLand && keyArc) {
+      for (const row of $("journeyKey").children) {
+        row.hidden = !!(c.timeline || c.genealogy) && !row.contains(keyLand);
+      }
       if (c.genealogy) {
-        keyLand.textContent = "Lineage / paradox trace (arrows show sequence)";
+        keyLand.textContent = "Highlighted relationships · badges give tour order";
         keyArc.textContent = "Curved bloodline, fusion or temporal loop";
       } else if (c.timeline) {
-        keyLand.textContent = "Character proper-time lifeline";
+        keyLand.textContent = "Selected events · badges give tour order";
         keyArc.textContent = "Time jump, world hop or retrograde leap";
       } else if (c.elevation) {
         keyLand.textContent = "Vertical / tier route";
@@ -237,6 +240,7 @@
     document.querySelector(".series").textContent = MR.data.title;
     $("geoNote").textContent = MR.data.geography.note || "";
     $("geoNote").hidden = !MR.data.geography.note;
+    MR.renderDiagramIndex();
     $("geoLinks").innerHTML = (MR.data.geography.sources || []).map(link).join("");
     $("geographyNotes").hidden = !MR.data.geography.note && !(MR.data.geography.sources || []).length;
 
@@ -336,7 +340,8 @@
       btn.tabIndex = sel ? 0 : -1;
     }
     MR.cycles = MR.activeSeries ? MR.data.books.filter((b) => b.series === MR.activeSeries) : [];
-    $("travel").hidden = $("journeyNotes").hidden = $("journeyKey").hidden = !MR.cycles.length;
+    $("travel").hidden = $("journeyKey").hidden = !MR.cycles.length;
+    $("journeyNotes").hidden = !MR.cycles.length || ["timeline", "genealogy"].includes(MR.data.geography.chart);
     MR.bookQuery = "";
     if ($("bookFilter")) $("bookFilter").value = "";
     MR.booksCollapsed = false;
@@ -669,9 +674,9 @@
           key: "routes",
           label:
             chart === "genealogy"
-              ? "Lineage & paradox traces"
+              ? "Highlighted relationships"
               : chart === "timeline"
-                ? "Character lifelines"
+                ? "Selected events"
                 : chart === "elevation"
                   ? "Vertical paths"
                   : orbital
@@ -684,11 +689,14 @@
         { key: "badges", label: "Stop badges & leaders", subOf: "routes" },
         { key: "presenceRings", label: "Area & estimate rings", subOf: "routes" },
       ];
+      if (chart === "timeline" || chart === "genealogy") {
+        journeyItems.splice(1, 3, { key: "badges", label: "Tour badges", subOf: "routes" });
+      }
       if (chart === "timeline" && (worldObj.books || []).length > 1) {
         journeyItems.push({
           key: "focusActiveBooks",
-          label: "Spoiler-safe volume focus",
-          subtitle: "Dim events from unselected volumes",
+          label: "Dim unselected events",
+          subtitle: "Highlight the selection. All events stay visible.",
         });
       }
       sections.push({

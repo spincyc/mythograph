@@ -273,9 +273,9 @@ const AtlasElevation = ((base, elevObjs) => {
     if (hasInterpretive) {
       const noteX = geom.cartouche ? geom.cartouche[0] : 1215;
       const noteY = geom.cartouche ? geom.cartouche[1] + 109 : 227;
-      const noun = /ringdom/i.test(geom.levels?.label || "") ? "Ringdoms" : "levels";
+      const noun = /ringdom/i.test(geom.levels?.label || "") ? "Ringdom" : "level";
       labels += text(
-        `* Interpretive reconstruction of unrecorded ${noun}`,
+        `* Interpretive reconstruction of ${noun} architecture`,
         noteX,
         noteY,
         7.2,
@@ -592,6 +592,12 @@ const AtlasElevation = ((base, elevObjs) => {
     return defs + backdrop + gridLayer + strataLayer + cloudLayer + structLayer + fgCloudLayer + lineLayer + objectLayer + levelsLayer + vesselLayer + axisLayer + texLayer;
   }
 
+  function scaleNotes(geo) {
+    const label = geo.scale?.label;
+    if (!geo.allEstimated) return [label || "ARCHITECTURAL CROSS-SECTION"];
+    return [label || "ARCHITECTURAL SCHEMATIC", "POSITIONS ESTIMATED"];
+  }
+
   function ornament(c, data, opts = {}) {
     const disp = opts.displayOpts || opts.display || null;
     const showOrnaments = (disp ? disp.ornaments !== false && disp.ornament !== false : true) && !opts.skipOrnaments;
@@ -607,11 +613,7 @@ const AtlasElevation = ((base, elevObjs) => {
       const titleSize = Math.min(28, Math.round(288 / Math.max(8, name.length)));
       const boxW = Math.min(316, Math.max(244, Math.ceil(name.length * (titleSize * 0.72 + 1.8) + 40)));
       const halfW = round(boxW / 2);
-      const scaleNote = geo.scale
-        ? geo.scale.label
-        : geo.allEstimated
-          ? "ARCHITECTURAL SCHEMATIC · APPROXIMATE ELEVATION"
-          : "ARCHITECTURAL CROSS-SECTION";
+      const notes = scaleNotes(geo);
       out += group(
         move(cx, cy),
         rect(-halfW, -38, boxW, 132, `rx="2" fill="${c.paper}" fill-opacity="${c.dark ? 0.88 : 0.92}" stroke="${c.pen}" stroke-width="1.35"`) +
@@ -622,7 +624,9 @@ const AtlasElevation = ((base, elevObjs) => {
           circle(0, 24, 2.4, `fill="${c.trim}"`) +
           text((data.title || "").toUpperCase(), 0, 44, 10.2, `fill="${c.pen}" letter-spacing="1.8"`) +
           (data.author ? text(data.author, 0, 62, 13.5, `font-style="italic" fill="${c.pen}"`) : "") +
-          text(scaleNote, 0, 81, 7.9, `fill="${c.trim}" letter-spacing="1.2" opacity=".86"`),
+          notes.map((note, i) =>
+            text(note, 0, notes.length === 1 ? 81 : 74 + i * 11, 7.9, `fill="${c.trim}" letter-spacing="1.2" opacity=".86"`),
+          ).join(""),
       );
     }
 
@@ -659,6 +663,7 @@ const AtlasElevation = ((base, elevObjs) => {
   }
 
   elevation.prepare = prepare;
+  elevation.scaleNotes = scaleNotes;
   elevation.ornament = ornament;
   elevation.structureStyle = structureStyle;
   elevation.cloudCommands = cloudCommands;

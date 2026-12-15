@@ -592,7 +592,7 @@
             forceLetters: opts.forceLetters ?? true,
             buildSvgPaths: false,
           });
-        drawJourneysLayer(ctx, c, jLayout, unit, { displayOpts: disp });
+        drawJourneysLayer(ctx, c, jLayout, unit, { displayOpts: disp, zoomRatio });
       }
       ctx.restore();
 

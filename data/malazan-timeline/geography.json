@@ -13,9 +13,15 @@
     "https://en.wikipedia.org/wiki/Novels_of_the_Malazan_Empire",
     "https://en.wikipedia.org/wiki/The_Kharkanas_Trilogy",
     "https://en.wikipedia.org/wiki/Path_to_Ascendancy",
-    "https://en.wikipedia.org/wiki/The_God_Is_Not_Willing"
+    "https://en.wikipedia.org/wiki/The_God_Is_Not_Willing",
+    "https://malazan.fandom.com/wiki/Path_to_Ascendancy",
+    "https://malazan.fandom.com/wiki/Inconsistencies",
+    "https://us.macmillan.com/books/9780765348814/houseofchains/",
+    "https://malazan.fandom.com/wiki/House_of_Chains/Prologue",
+    "https://reactormag.com/malazan-reread-of-the-fallen-toll-the-hounds-chapter-twenty-three/",
+    "https://us.macmillan.com/books/9780765399960/legaciesofbetrayal/"
   ],
-  "note": "Thirty-two volumes across six subseries interleave simultaneously across five continents and mythic pre-history, featuring major flashback novels",
+  "note": "The order of scenes sometimes conflicts with printed dates. The chart puts Trull’s exile after the Edur conquest and marks the earlier date printed in the Tor prologue separately. Distances between events vary by era.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -85,19 +91,19 @@
         "major": true
       },
       {
-        "t": 108,
+        "t": 118,
         "segment": "elder-cataclysms",
         "label": "~298k",
         "major": true
       },
       {
-        "t": 188,
+        "t": 185,
         "segment": "elder-cataclysms",
         "label": "0 BS",
         "major": false
       },
       {
-        "t": 208,
+        "t": 215,
         "segment": "path-ascendancy",
         "label": "~1050s",
         "major": true
@@ -105,17 +111,17 @@
       {
         "t": 288,
         "segment": "path-ascendancy",
-        "label": "1154 BS",
+        "label": "~1070s BS",
         "major": false
       },
       {
-        "t": 308,
+        "t": 310,
         "segment": "pale-whirlwind",
-        "label": "1154",
+        "label": "1154 BS",
         "major": true
       },
       {
-        "t": 388,
+        "t": 384,
         "segment": "pale-whirlwind",
         "label": "1164 BS",
         "major": false
@@ -133,27 +139,27 @@
         "major": false
       },
       {
-        "t": 508,
+        "t": 518,
         "segment": "kolanse-endgame",
         "label": "1167",
         "major": true
       },
       {
-        "t": 588,
+        "t": 590,
         "segment": "kolanse-endgame",
         "label": "1169 BS",
         "major": false
       },
       {
-        "t": 608,
+        "t": 625,
         "segment": "witness-decade",
         "label": "~1178",
         "major": true
       },
       {
-        "t": 688,
+        "t": 684,
         "segment": "witness-decade",
-        "label": "1180 BS",
+        "label": "Y’Ghatan +17",
         "major": false
       }
     ]
@@ -180,7 +186,7 @@
     {
       "id": "path-ascendancy",
       "label": "Path to Ascendancy",
-      "dates": "~1050s–1154 BS",
+      "dates": "~1050s–1070s BS",
       "t0": 200,
       "t1": 300,
       "segment": "path-ascendancy",
@@ -216,7 +222,7 @@
     {
       "id": "witness-decade",
       "label": "The Tales of Witness",
-      "dates": "~1178–1180 BS",
+      "dates": "After the battle at the Spire",
       "t0": 600,
       "t1": 700,
       "segment": "witness-decade",
@@ -293,8 +299,8 @@
       "id": "sp-2",
       "label": "Kellanved's Imperial Reign",
       "track": "quon-tali",
-      "t0": 230,
-      "t1": 314,
+      "t0": 265,
+      "t1": 310,
       "kind": "reign",
       "books": [
         "Deadhouse Landing",
@@ -304,20 +310,20 @@
       ],
       "note": "~1058–1154 BS — From Malaz Island founding to Shadowmoon ascension; century-long span sits uneasily with Old Guard mortal ages.",
       "t0Range": [
-        220,
-        230
+        255,
+        265
       ],
       "t1Range": [
-        314,
-        324
+        310,
+        320
       ]
     },
     {
       "id": "sp-3",
       "label": "Empress Laseen's Reign",
       "track": "quon-tali",
-      "t0": 314,
-      "t1": 452,
+      "t0": 310,
+      "t1": 450,
       "kind": "reign",
       "books": [
         "Night of Knives",
@@ -329,8 +335,8 @@
       "id": "sp-4",
       "label": "Genabackis & Pannion Campaigns",
       "track": "genabackis",
-      "t0": 355,
-      "t1": 555,
+      "t0": 368,
+      "t1": 548,
       "kind": "war",
       "books": [
         "House of Chains",
@@ -345,8 +351,8 @@
       "id": "sp-5",
       "label": "Whirlwind & Bonehunters Exodus",
       "track": "seven-cities",
-      "t0": 372,
-      "t1": 435,
+      "t0": 384,
+      "t1": 422,
       "kind": "war",
       "books": [
         "Deadhouse Gates",
@@ -359,8 +365,8 @@
       "id": "sp-6",
       "label": "Edur Conquest & March to Spire",
       "track": "lether-kolanse",
-      "t0": 342,
-      "t1": 585,
+      "t0": 350,
+      "t1": 590,
       "kind": "war",
       "books": [
         "Midnight Tides",
@@ -371,22 +377,22 @@
         "The Crippled God",
         "Assail"
       ],
-      "note": "~1159–1169 BS — Midnight Tides conquest, Bonehunters liberation of Lether, Wastelands march, Battle of the Spire, and Assail.",
+      "note": "From the Edur conquest of Letheras through the battle at the Spire and the expedition to Assail. Early dates conflict with the chronology of Trull’s exile.",
       "t0Range": [
-        332,
-        342
+        340,
+        350
       ],
       "t1Range": [
-        585,
-        595
+        590,
+        600
       ]
     },
     {
       "id": "sp-7",
       "label": "Necromancers' Misadventures",
       "track": "necromancers",
-      "t0": 320,
-      "t1": 472,
+      "t0": 318,
+      "t1": 468,
       "kind": "voyage",
       "books": [
         "Blood Follows",
@@ -399,12 +405,12 @@
       ],
       "note": "~1155–1165+ BS — Seven darkly comic novellas spanning Moll, the Suncurl, Blearmouth, Quaint, and Farrog.",
       "t0Range": [
-        310,
-        320
+        308,
+        318
       ],
       "t1Range": [
-        472,
-        482
+        468,
+        478
       ]
     }
   ],
@@ -548,7 +554,12 @@
       "books": [
         "Forge of the High Mage"
       ],
-      "note": "Malazan fleets smash Falar while Tayschrenn, Dassem Ultor, and Nightchill confront the Protectorate of Li Heng."
+      "note": "Malazan fleets smash Falar while Tayschrenn, Dassem Ultor, and Nightchill confront the Protectorate of Li Heng.",
+      "certainty": "inferred",
+      "refs": [
+        0,
+        7
+      ]
     },
     {
       "id": "mal-night-of-knives",
@@ -634,17 +645,20 @@
       "books": [
         "House of Chains"
       ],
-      "note": "Dated 1159 BS in text, yet Karsa witnesses Moon's Spawn fleeing Pale (1163 BS)—a famous four-year Burn's Sleep continuity slip.",
+      "note": "House of Chains dates the raid to 1159 BS. Shortly afterwards Karsa’s captors mention the fall of Pale, dated 1163 BS in Gardens of the Moon. The later mark shows that alternative.",
       "certainty": "disputed",
-      "tAlt": 362,
-      "altDate": "Burn's Sleep slip"
+      "tAlt": 368,
+      "altDate": "1163 BS from Pale",
+      "refs": [
+        8
+      ]
     },
     {
       "id": "mal-midnight-tides",
       "name": "Edur Conquest of Letheras",
       "t": 350,
       "segment": "pale-whirlwind",
-      "date": "~1159–1161 BS",
+      "date": "c. 1161 BS",
       "era": "pale-whirlwind",
       "track": "lether-kolanse",
       "kind": "battle",
@@ -652,24 +666,33 @@
       "books": [
         "Midnight Tides"
       ],
-      "note": "Flashback set 3 years before Lether's Seventh Closure; Crippled God's sword resurrects Rhulad Sengar as Edur Emperor while Trull is shorn."
+      "note": "The Edur conquest and Rhulad’s rise precede Trull’s exile. The chronology in Midnight Tides places these events later than the printed date of that exile in House of Chains.",
+      "certainty": "disputed",
+      "refs": [
+        8
+      ]
     },
     {
       "id": "mal-trull-shorn",
       "name": "Trull Shorn in the Nascent",
       "t": 358,
       "segment": "pale-whirlwind",
-      "date": "1159 BS (1139 typo)",
+      "date": "After Letheras · disputed",
       "era": "pale-whirlwind",
       "track": "lether-kolanse",
       "kind": "paradox",
       "books": [
         "House of Chains"
       ],
-      "note": "Infamously misprinted as 1139 BS in House of Chains's prologue; Steven Erikson confirmed the intended date is 1159 BS.",
+      "note": "The Tor prologue of House of Chains dates Trull’s exile to 1159 BS. The events leading to it in Midnight Tides fall around 1161 BS. The main position follows story order. The earlier mark shows the printed date.",
       "certainty": "disputed",
-      "tAlt": 374,
-      "altDate": "Burn's Sleep slip"
+      "tAlt": 346,
+      "altDate": "1159 BS in Tor prologue",
+      "refs": [
+        9,
+        8,
+        10
+      ]
     },
     {
       "id": "mal-siege-pale",
@@ -685,9 +708,9 @@
         "Gardens of the Moon"
       ],
       "note": "Moon's Spawn duels Tayschrenn at Pale; Bridgeburners, Anomander Rake, and Kruppe foil Jaghut Tyrant Raest in Darujhistan.",
-      "certainty": "disputed",
-      "tAlt": 384,
-      "altDate": "Burn's Sleep slip"
+      "refs": [
+        8
+      ]
     },
     {
       "id": "mal-chain-of-dogs",
@@ -849,7 +872,11 @@
       "books": [
         "Toll the Hounds"
       ],
-      "note": "Anomander Rake dies on Vengeance to enter Dragnipur and restore Mother Dark to Kharkanas; Harllo's age (~5–6) clashes with 1164 BS birth."
+      "note": "In his duel with Traveller, Rake dies by his own Dragnipur. Inside it he makes his final sacrifice. Harllo’s apparent age complicates the date.",
+      "certainty": "disputed",
+      "refs": [
+        11
+      ]
     },
     {
       "id": "mal-orb-sceptre",
@@ -960,7 +987,7 @@
       "name": "Frontier March of Dunsparrow",
       "t": 684,
       "segment": "witness-decade",
-      "date": "~1179–1180 BS",
+      "date": "17 years after Y’Ghatan",
       "era": "witness-decade",
       "track": "seven-cities",
       "kind": "milestone",
@@ -968,7 +995,10 @@
       "books": [
         "Legacies of Betrayal"
       ],
-      "note": "Captain Dunsparrow, Sergeant Brage, and Hasten Thenu march from Gila outpost with three enigmatic Jaghut toward a burning city."
+      "note": "The opening of Legacies of Betrayal counts seventeen years from the burning of Y’Ghatan. The Gila outpost anchors Dunsparrow’s frontier story. The exact year in Burn’s Sleep remains uncertain.",
+      "refs": [
+        12
+      ]
     }
   ],
   "links": [
@@ -1015,26 +1045,26 @@
       "to": "mal-trull-shorn",
       "kind": "causal",
       "certainty": "disputed",
-      "label": "1139 vs 1159 typo",
-      "shortLabel": "1139 vs 1159 typo",
+      "label": "Exile follows conquest",
+      "shortLabel": "Disputed date",
       "books": [
         "Midnight Tides",
         "House of Chains"
       ],
-      "note": "House of Chains misprints Trull's shorning as 1139 BS; Erikson confirmed 1159 BS to match Midnight Tides."
+      "note": "The conquest precedes the exile in Trull’s story, despite the conflicting dates in the two books."
     },
     {
       "from": "mal-karsa-raid",
       "to": "mal-siege-pale",
       "kind": "causal",
       "certainty": "disputed",
-      "label": "1159 vs 1163 slip",
-      "shortLabel": "1159 vs 1163 slip",
+      "label": "Conflicting dates",
+      "shortLabel": "Date conflict",
       "books": [
         "House of Chains",
         "Gardens of the Moon"
       ],
-      "note": "Karsa departs Silver Lake in 1159 BS yet sees Moon's Spawn retreating from Pale in 1163 BS."
+      "note": "Karsa’s captors mention the end of the siege soon after his raid. The books give the events dates four years apart."
     },
     {
       "from": "mal-chain-of-dogs",

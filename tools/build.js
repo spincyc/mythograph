@@ -952,6 +952,34 @@ function pickMostCommon(items) {
   return { obj: bestObj, json: bestJson };
 }
 
+// Include only references present in the requested subset of the atlas.
+function readerCitations(data) {
+  if (!data.citations) return {};
+  const urls = new Set();
+  for (const w of data.worlds) {
+    for (const src of w.geography.sources || []) urls.add(src);
+    for (const b of w.books) for (const src of b.sources) urls.add(src);
+  }
+  return { citations: Object.fromEntries(Object.entries(data.citations).filter(([url]) => urls.has(url))) };
+}
+
+// A work can have routes on several sheets. Count its title once on the
+// collection shelf, keeping whole-work overviews separate from their parts.
+function shelfCounts(worlds) {
+  const shelves = new Map();
+  for (const w of worlds) {
+    if (w.geography?.chart === "genealogy") continue;
+    if (!shelves.has(w.title)) shelves.set(w.title, new Map());
+    const titles = shelves.get(w.title);
+    for (const b of w.books) titles.set(b.title, b.unit || "book");
+  }
+  return Object.fromEntries([...shelves].map(([title, titles]) => {
+    const counts = {};
+    for (const unit of titles.values()) counts[unit] = (counts[unit] || 0) + 1;
+    return [title, counts];
+  }));
+}
+
 function deduplicateModel(data) {
   const styles = {};
   const defLayout = pickMostCommon(data.worlds.map((w) => w.layout));
@@ -973,6 +1001,8 @@ function deduplicateModel(data) {
     styles,
     ...(defLayout.obj ? { layout: defLayout.obj } : {}),
     ...(defJourneys.obj ? { journeys: defJourneys.obj } : {}),
+    ...readerCitations(data),
+    shelfCounts: shelfCounts(data.worlds),
     shared: { grain: data.shared.grain },
     worlds,
   };
@@ -1348,6 +1378,8 @@ function buildSite(data, dir, options = {}) {
       styles,
       ...(defLayout.obj ? { layout: defLayout.obj } : {}),
       ...(defJourneys.obj ? { journeys: defJourneys.obj } : {}),
+      ...readerCitations(data),
+      shelfCounts: shelfCounts(data.worlds),
       stats: { books: totalBooks, entries: totalEntries },
       _searchUrl: "data/search.json",
       _pwa: true,

@@ -172,8 +172,8 @@
     const noteX = geom.cartouche ? geom.cartouche[0] : 1215;
     const noteY = geom.cartouche ? geom.cartouche[1] + 109 : 227;
     if (hasInterpretive && noteY >= activeView[1] - 20 && noteY <= activeView[3] + 20) {
-      const noun = /ringdom/i.test(geom.levels?.label || "") ? "Ringdoms" : "levels";
-      const note = `* Interpretive reconstruction of unrecorded ${noun}`;
+      const noun = /ringdom/i.test(geom.levels?.label || "") ? "Ringdom" : "level";
+      const note = `* Interpretive reconstruction of ${noun} architecture`;
       ctx.textAlign = "center";
       ctx.font = `italic ${c.font.weight || 400} 7.2px ${c.font.face}`;
       ctx.strokeStyle = c.paper;
@@ -637,11 +637,7 @@
         const titleSize = Math.min(28, Math.round(288 / Math.max(8, name.length)));
         const boxW = Math.min(316, Math.max(244, Math.ceil(name.length * (titleSize * 0.72 + 1.8) + 40)));
         const halfW = boxW / 2;
-        const scaleNote = geo.scale
-          ? geo.scale.label
-          : geo.allEstimated
-            ? "ARCHITECTURAL SCHEMATIC · APPROXIMATE ELEVATION"
-            : "ARCHITECTURAL CROSS-SECTION";
+        const notes = elevationMod.scaleNotes(geo);
         ctx.save();
         ctx.translate(cx, cy);
         ctx.textAlign = "center";
@@ -697,7 +693,7 @@
         ctx.globalAlpha = 0.86;
         ctx.font = `700 7.9px ${c.font.face}`;
         if (hasLS) ctx.letterSpacing = "1.2px";
-        ctx.fillText(scaleNote, 0, 81);
+        notes.forEach((note, i) => ctx.fillText(note, 0, notes.length === 1 ? 81 : 74 + i * 11));
         if (hasLS) ctx.letterSpacing = "0px";
         ctx.restore();
       }

@@ -1,64 +1,55 @@
 {
   "chart": "elevation",
-  "allEstimated": false,
+  "allEstimated": true,
   "horizon": 155,
   "cartouche": [
     1215,
     62
   ],
   "scale": {
-    "label": "BATHYMETRIC SECTION · 0 TO 3,200 M DEPTH"
+    "label": "PACIFIC SECTION · ENLARGED HABITAT"
   },
-  "note": "Vertical oceanographic and engineering cutaway of the Juan de Fuca Ridge and Beebe Station in Peter Watts's The Rifters Trilogy (Starfish, Maelstrom, and βehemoth). Follows the real bathymetric profile of the Northeast Pacific from the storm-swept sea surface (0 m) down through the epipelagic, mesopelagic, bathypelagic, and abyssopelagic zones to the 3,000-meter hydrothermal spreading center and Cascadia continental slope; fictional placements of Beebe Station's pressurized living modules, Geothermal Turbine Array, Channer Vent bio-sample zone, and covert sterilization epicenter are marked as estimates.",
+  "note": "Clarke lives three kilometres down at Beebe on the Juan de Fuca Ridge. Her station floats above the seabed on tethers. The ocean bands are compressed and the habitat is enlarged. The arrangement of the rooms, generators, shore cable and rock layers is illustrative. The separate Atlantic inset follows the opening of β-Max and has its own scale.",
   "sources": [
-    "https://en.wikipedia.org/wiki/Starfish_(novel)",
-    "https://en.wikipedia.org/wiki/Juan_de_Fuca_Ridge",
-    "https://en.wikipedia.org/wiki/Axial_Seamount",
-    "https://en.wikipedia.org/wiki/Hydrothermal_vent",
-    "https://en.wikipedia.org/wiki/Peter_Watts_(author)",
-    "https://www.rifters.com/"
+    "https://www.rifters.com/real/shorts/PeterWatts_Starfish.pdf#page=14",
+    "https://www.rifters.com/real/shorts/PeterWatts_Starfish.pdf#page=68",
+    "https://www.rifters.com/real/shorts/PeterWatts_Starfish.pdf#page=106",
+    "https://us.macmillan.com/books/9781466881136/behemothbmax/",
+    "https://books.google.com/books?id=LTNBzQEACAAJ"
   ],
   "axis": {
     "x": 48,
     "top": 44,
     "bottom": 932,
-    "label": "DEPTH (M)",
+    "label": "PACIFIC",
     "ticks": [
       {
         "y": 155,
         "label": "0 M · SEA SURFACE"
       },
       {
-        "y": 245,
-        "label": "200 M · EPIPELAGIC"
+        "y": 255,
+        "label": "200 M"
       },
       {
-        "y": 355,
-        "label": "1,000 M · MESOPELAGIC"
+        "y": 400,
+        "label": "1,000 M"
       },
       {
-        "y": 490,
-        "label": "2,000 M · BATHYPELAGIC"
+        "y": 575,
+        "label": "2,200 M"
       },
       {
-        "y": 625,
-        "label": "2,600 M · LOWER ABYSS"
+        "y": 630,
+        "label": "ENLARGED STATION"
       },
       {
-        "y": 706,
-        "label": "2,850 M · BEEBE STATION"
-      },
-      {
-        "y": 792,
-        "label": "3,000 M · RIFT FLOOR"
-      },
-      {
-        "y": 850,
-        "label": "3,100 M · CHANNER VENT"
+        "y": 822,
+        "label": "≈3,000 M · RIFT FLOOR"
       },
       {
         "y": 916,
-        "label": "3,200 M · BASALT CRUST"
+        "label": "BASALT CRUST"
       }
     ]
   },
@@ -96,20 +87,20 @@
       "left": 14,
       "right": 1386,
       "kind": "tier",
-      "label": "Bathypelagic Zone · Midnight (1,000–2,200 m)",
+      "label": "Bathypelagic · upper section (1,000–2,200 m)",
       "tint": "#2a5578"
     },
     {
       "top": 575,
-      "bottom": 760,
+      "bottom": 822,
       "left": 14,
       "right": 1386,
       "kind": "subterranean",
-      "label": "Abyssopelagic Zone · 300 Atmospheres (2,200–3,000 m)",
+      "label": "Rift approach · enlarged station",
       "tint": "#1c3852"
     },
     {
-      "top": 760,
+      "top": 822,
       "bottom": 878,
       "left": 14,
       "right": 1386,
@@ -178,8 +169,8 @@
     {
       "kind": "skiff",
       "at": [
-        535,
-        668
+        536,
+        639
       ],
       "scale": 0.36,
       "flip": true
@@ -594,11 +585,11 @@
         ],
         [
           698,
-          668
+          630
         ],
         [
           682,
-          668
+          630
         ]
       ],
       "kind": "scaffold",
@@ -697,120 +688,28 @@
     {
       "points": [
         [
-          476,
-          820
-        ],
-        [
-          496,
-          820
-        ],
-        [
-          496,
-          854
-        ],
-        [
-          476,
-          854
-        ]
-      ],
-      "kind": "metal",
-      "hatch": "none",
-      "tint": "#7c8890"
-    },
-    {
-      "points": [
-        [
-          614,
-          820
-        ],
-        [
-          636,
-          820
-        ],
-        [
-          636,
-          856
-        ],
-        [
-          614,
-          856
-        ]
-      ],
-      "kind": "metal",
-      "hatch": "none",
-      "tint": "#7c8890"
-    },
-    {
-      "points": [
-        [
-          758,
-          820
-        ],
-        [
-          780,
-          820
-        ],
-        [
-          780,
-          856
-        ],
-        [
-          758,
-          856
-        ]
-      ],
-      "kind": "metal",
-      "hatch": "none",
-      "tint": "#7c8890"
-    },
-    {
-      "points": [
-        [
-          868,
-          820
-        ],
-        [
-          890,
-          820
-        ],
-        [
-          890,
-          852
-        ],
-        [
-          868,
-          852
-        ]
-      ],
-      "kind": "metal",
-      "hatch": "none",
-      "tint": "#7c8890"
-    },
-    {
-      "points": [
-        [
           584,
-          716
+          678
         ],
         [
           594,
-          684
+          646
         ],
         [
           622,
-          668
+          630
         ],
         [
           702,
-          668
+          630
         ],
         [
           730,
-          684
+          646
         ],
         [
           740,
-          716
+          678
         ]
       ],
       "kind": "metal",
@@ -821,27 +720,27 @@
       "points": [
         [
           604,
-          712
+          674
         ],
         [
           612,
-          686
+          648
         ],
         [
           632,
-          676
+          638
         ],
         [
           692,
-          676
+          638
         ],
         [
           712,
-          686
+          648
         ],
         [
           720,
-          712
+          674
         ]
       ],
       "kind": "cutaway",
@@ -852,19 +751,19 @@
       "points": [
         [
           468,
-          716
+          678
         ],
         [
           792,
-          716
+          678
         ],
         [
           792,
-          768
+          730
         ],
         [
           468,
-          768
+          730
         ]
       ],
       "kind": "cutaway",
@@ -875,19 +774,19 @@
       "points": [
         [
           478,
-          722
+          684
         ],
         [
           608,
-          722
+          684
         ],
         [
           608,
-          762
+          724
         ],
         [
           478,
-          762
+          724
         ]
       ],
       "kind": "interior",
@@ -898,19 +797,19 @@
       "points": [
         [
           618,
-          722
+          684
         ],
         [
           686,
-          722
+          684
         ],
         [
           686,
-          762
+          724
         ],
         [
           618,
-          762
+          724
         ]
       ],
       "kind": "interior",
@@ -921,19 +820,19 @@
       "points": [
         [
           694,
-          722
+          684
         ],
         [
           782,
-          722
+          684
         ],
         [
           782,
-          762
+          724
         ],
         [
           694,
-          762
+          724
         ]
       ],
       "kind": "interior",
@@ -944,19 +843,19 @@
       "points": [
         [
           456,
-          768
+          730
         ],
         [
           582,
-          768
+          730
         ],
         [
           582,
-          820
+          782
         ],
         [
           456,
-          820
+          782
         ]
       ],
       "kind": "metal",
@@ -967,19 +866,19 @@
       "points": [
         [
           468,
-          786
+          748
         ],
         [
           554,
-          786
+          748
         ],
         [
           554,
-          818
+          780
         ],
         [
           468,
-          818
+          780
         ]
       ],
       "kind": "water",
@@ -990,19 +889,19 @@
       "points": [
         [
           584,
-          768
+          730
         ],
         [
           792,
-          768
+          730
         ],
         [
           792,
-          820
+          782
         ],
         [
           584,
-          820
+          782
         ]
       ],
       "kind": "metal",
@@ -1013,19 +912,19 @@
       "points": [
         [
           610,
-          776
+          738
+        ],
+        [
+          766,
+          738
         ],
         [
           766,
           776
-        ],
-        [
-          766,
-          814
         ],
         [
           610,
-          814
+          776
         ]
       ],
       "kind": "interior",
@@ -1035,20 +934,20 @@
     {
       "points": [
         [
-          794,
-          742
+          830,
+          744
         ],
         [
           904,
-          742
+          744
         ],
         [
           904,
-          820
+          822
         ],
         [
-          794,
-          820
+          830,
+          822
         ]
       ],
       "kind": "masonry",
@@ -1077,6 +976,121 @@
       "kind": "metal",
       "hatch": "horizontal",
       "tint": "#90999f"
+    },
+    {
+      "kind": "cutaway",
+      "points": [
+        [
+          210,
+          265
+        ],
+        [
+          538,
+          265
+        ],
+        [
+          538,
+          538
+        ],
+        [
+          210,
+          538
+        ]
+      ],
+      "hatch": "none",
+      "tint": "#e2eced"
+    },
+    {
+      "kind": "water",
+      "points": [
+        [
+          218,
+          326
+        ],
+        [
+          530,
+          326
+        ],
+        [
+          530,
+          520
+        ],
+        [
+          218,
+          520
+        ]
+      ],
+      "hatch": "none",
+      "tint": "#7ebcd0"
+    },
+    {
+      "kind": "foundation",
+      "points": [
+        [
+          218,
+          511
+        ],
+        [
+          530,
+          511
+        ],
+        [
+          530,
+          530
+        ],
+        [
+          218,
+          530
+        ]
+      ],
+      "hatch": "diagonal",
+      "tint": "#696055"
+    },
+    {
+      "kind": "metal",
+      "points": [
+        [
+          310,
+          481
+        ],
+        [
+          412,
+          481
+        ],
+        [
+          412,
+          511
+        ],
+        [
+          310,
+          511
+        ]
+      ],
+      "hatch": "horizontal",
+      "tint": "#90999f"
+    },
+    {
+      "kind": "cutaway",
+      "points": [
+        [
+          331,
+          470
+        ],
+        [
+          390,
+          470
+        ],
+        [
+          390,
+          488
+        ],
+        [
+          331,
+          488
+        ]
+      ],
+      "hatch": "none",
+      "tint": "#efe5cd"
     }
   ],
   "lines": [
@@ -1091,7 +1105,7 @@
         ],
         [
           690,
-          668
+          630
         ]
       ]
     },
@@ -1106,7 +1120,7 @@
         ],
         [
           702,
-          668
+          630
         ]
       ]
     },
@@ -1117,11 +1131,11 @@
       "points": [
         [
           652,
-          676
+          638
         ],
         [
           652,
-          818
+          780
         ]
       ]
     },
@@ -1131,8 +1145,8 @@
       "weight": 1.6,
       "points": [
         [
-          705,
-          818
+          860,
+          820
         ],
         [
           705,
@@ -1147,11 +1161,11 @@
       "points": [
         [
           468,
-          716
+          678
         ],
         [
           792,
-          716
+          678
         ]
       ]
     },
@@ -1162,26 +1176,26 @@
       "points": [
         [
           456,
-          768
+          730
         ],
         [
-          904,
-          768
+          792,
+          730
         ]
       ]
     },
     {
-      "name": "Rift Floor Anchor Deck",
+      "name": "Lower hull",
       "kind": "deck",
       "weight": 2.6,
       "points": [
         [
           456,
-          820
+          782
         ],
         [
-          904,
-          820
+          792,
+          782
         ]
       ]
     },
@@ -1257,6 +1271,48 @@
           942
         ]
       ]
+    },
+    {
+      "kind": "cable",
+      "weight": 1.4,
+      "points": [
+        [
+          486,
+          782
+        ],
+        [
+          460,
+          822
+        ]
+      ]
+    },
+    {
+      "kind": "cable",
+      "weight": 1.4,
+      "points": [
+        [
+          615,
+          782
+        ],
+        [
+          615,
+          822
+        ]
+      ]
+    },
+    {
+      "kind": "cable",
+      "weight": 1.4,
+      "points": [
+        [
+          764,
+          782
+        ],
+        [
+          793,
+          822
+        ]
+      ]
     }
   ],
   "objects": [
@@ -1288,7 +1344,7 @@
       "kind": "observatory",
       "at": [
         662,
-        674
+        636
       ],
       "scale": 0.34
     },
@@ -1296,7 +1352,7 @@
       "kind": "watchtower",
       "at": [
         486,
-        716
+        678
       ],
       "scale": 0.3
     },
@@ -1304,7 +1360,7 @@
       "kind": "bridge",
       "at": [
         794,
-        764
+        726
       ],
       "scale": 0.32
     },
@@ -1312,7 +1368,7 @@
       "kind": "foundry",
       "at": [
         686,
-        812
+        774
       ],
       "scale": 0.36
     },
@@ -1320,15 +1376,15 @@
       "kind": "clockwork",
       "at": [
         742,
-        812
+        774
       ],
       "scale": 0.32
     },
     {
       "kind": "factory",
       "at": [
-        850,
-        816
+        866,
+        742
       ],
       "scale": 0.42
     },

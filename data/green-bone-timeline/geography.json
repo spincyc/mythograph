@@ -12,7 +12,10 @@
     "https://en.wikipedia.org/wiki/Jade_Legacy",
     "https://greenbonesaga.fandom.com/wiki/Many_Nations_War",
     "https://www.fondalee.com/books/jade-city/",
-    "https://en.wikipedia.org/wiki/Fonda_Lee"
+    "https://en.wikipedia.org/wiki/Fonda_Lee",
+    "https://bingebooks.com/book/jade-war",
+    "https://www.fondalee.com/wp-content/uploads/2019/07/List-of-Principal-Characters-in-Jade-War.pdf#page=1",
+    "https://recaptains.co.uk/2019/06/jade-city-by-fonda-lee/"
   ],
   "note": "Fonda Lee crafts a sweeping generational crime-and-geopolitics chronicle modeled on twentieth-century Asian modernity",
   "scale": {
@@ -279,7 +282,7 @@
     },
     {
       "id": "sess-gb-lan-ambushed",
-      "name": "Kaul Lan Ambushed & Killed",
+      "name": "Kaul Lan Dies",
       "t0": 253,
       "t1": 263,
       "segment": "jade-city",
@@ -313,6 +316,22 @@
       ]
     },
     {
+      "id": "sess-gb-kaul-sen-dies",
+      "name": "Kaul Sen’s Funeral",
+      "t0": 301,
+      "t1": 311,
+      "segment": "jade-war",
+      "region": "no-peak",
+      "members": [
+        "rb-1",
+        "rb-6"
+      ],
+      "eventId": "gb-kaul-sen-dies",
+      "books": [
+        "Jade War"
+      ]
+    },
+    {
       "id": "sess-gb-anden-massy",
       "name": "Anden Sent to Port Massy",
       "t0": 311,
@@ -341,22 +360,6 @@
         "rb-4"
       ],
       "eventId": "gb-espenia-treaty",
-      "books": [
-        "Jade War"
-      ]
-    },
-    {
-      "id": "sess-gb-kaul-sen-dies",
-      "name": "Death of Kaul Sen & Reprisal",
-      "t0": 385,
-      "t1": 395,
-      "segment": "jade-war",
-      "region": "no-peak",
-      "members": [
-        "rb-1",
-        "rb-6"
-      ],
-      "eventId": "gb-kaul-sen-dies",
       "books": [
         "Jade War"
       ]
@@ -606,7 +609,7 @@
     },
     {
       "id": "gb-lan-ambushed",
-      "name": "Kaul Lan Ambushed & Killed",
+      "name": "Kaul Lan Dies",
       "t": 258,
       "segment": "jade-city",
       "date": "Year 1",
@@ -617,7 +620,10 @@
       "books": [
         "Jade City"
       ],
-      "note": "Weakened by jade-poisoning stress and Mountain treachery, Pillar Lan falls in combat against Horn Gont Asch, driving No Peak underground."
+      "note": "Bero attacks Lan, who has taken too much shine. Lan drowns. His death leaves No Peak without its Pillar.",
+      "refs": [
+        8
+      ]
     },
     {
       "id": "gb-kaul-estate-seized",
@@ -646,7 +652,29 @@
       "books": [
         "Jade City"
       ],
-      "note": "With Wen's Stone-Eye intelligence, Hilo slays Gont Asch in a brutal raid and assumes the Pillar's seat while cousin Anden chooses a life without clan jade."
+      "note": "Hilo succeeds Lan as Pillar. Anden intervenes when Gont Asch nearly kills Hilo. After Gont dies, Anden refuses to wear jade.",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "gb-kaul-sen-dies",
+      "name": "Kaul Sen’s Funeral",
+      "t": 306,
+      "segment": "jade-war",
+      "date": "Jade War opens · 16 months after Lan’s burial",
+      "era": "jade-war",
+      "track": "no-peak",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Jade War"
+      ],
+      "note": "Jade War opens on the eve of Kaul Sen’s burial in Heaven Awaiting Cemetery, sixteen months after his grandson Lan’s burial.",
+      "refs": [
+        6,
+        7
+      ]
     },
     {
       "id": "gb-anden-massy",
@@ -674,7 +702,11 @@
       "books": [
         "Jade War"
       ],
-      "note": "Bloody betrayal inside Port Massy's Kekonese enclave forces Anden to confront what loyalty means abroad while grave-robber Bero escapes with illicit jade."
+      "note": "Anden navigates divided loyalties among the Kekonese families of Port Massy.",
+      "refs": [
+        6,
+        7
+      ]
     },
     {
       "id": "gb-espenia-treaty",
@@ -704,21 +736,6 @@
         "Jade War"
       ],
       "note": "Both clans bleed men and treasure across Janloon's streets and foreign embassies while Shae and Wen push Hilo toward institutional survival."
-    },
-    {
-      "id": "gb-kaul-sen-dies",
-      "name": "Death of Kaul Sen & Reprisal",
-      "t": 390,
-      "segment": "jade-war",
-      "date": "Year 6",
-      "era": "jade-war",
-      "track": "no-peak",
-      "kind": "death",
-      "major": true,
-      "books": [
-        "Jade War"
-      ],
-      "note": "After Mountain-backed hits threaten Janloon and Kaul Sen dies, Hilo's savage execution of Eyni shocks Wen and Shae, cementing his terrifying reputation."
     },
     {
       "id": "gb-global-no-peak",
@@ -827,12 +844,12 @@
       "to": "gb-lan-ambushed",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Shine Escalation",
-      "shortLabel": "Shine Escalation",
+      "label": "Lan and shine",
+      "shortLabel": "Lan and shine",
       "books": [
         "Jade City"
       ],
-      "note": "The shine smuggling exposed at the Twice Lucky triggers Mountain's preemptive ambush against Kaul Lan."
+      "note": "Lan’s use of shine leaves him vulnerable when Bero attacks."
     },
     {
       "from": "gb-lan-ambushed",

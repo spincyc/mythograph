@@ -130,7 +130,8 @@
     ctx.save();
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
-    if (geo.scale) {
+    const note = ornamentMod.scaleNote(geo);
+    if (!note) {
       const w = geo.scale.width || 110;
       const half = w / 2, q = w / 4;
       ctx.fillStyle = c.paper;
@@ -146,7 +147,6 @@
       ctx.fillStyle = c.trim;
       ctx.fillText(geo.scale.label, 0, 15);
     } else {
-      const note = geo.allEstimated ? "SCHEMATIC · APPROXIMATE POSITIONS" : "ILLUSTRATIVE CARTOGRAPHY";
       ctx.font = `700 8.8px ${c.font.face}`;
       if (hasLS) ctx.letterSpacing = "1.6px";
       ctx.fillStyle = c.trim;

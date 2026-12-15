@@ -1,35 +1,42 @@
 {
   "title": "The Telemachy (Books I–IV)",
+  "unit": "part",
   "series": "The Odyssey",
   "sources": [
     "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0136",
-    "https://www.gutenberg.org/ebooks/1727",
-    "https://en.wikipedia.org/wiki/Odyssey",
-    "https://www.britannica.com/topic/Odyssey-epic-by-Homer",
-    "https://en.wikipedia.org/wiki/Telemachy",
-    "https://en.wikipedia.org/wiki/Nostoi"
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap01",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap02",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap03",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap04"
   ],
   "routes": [
     {
       "name": "The Telemachy (Books I–IV) · Arc",
       "stops": [
-        "Murder of Agamemnon",
-        "Orestes & Menelaus Return",
-        "Penelope's Shroud Exposed",
         "Day 1: Council & Mentes",
+        "Murder of Agamemnon",
         "Day 2: Assembly & Night Sail",
+        "Penelope's Shroud Exposed",
         "Day 3: Nestor at Pylos",
-        "Days 5–6: Sparta & Ambush"
+        "Orestes & Menelaus Return",
+        "Days 5–6: Sparta & Ambush",
+        "Infant Telemachus Left Behind",
+        "Wooden Horse & Sack of Troy"
       ],
-      "note": "Tracks Telemachus's 6-day embassy from Ithaca to Pylos and Sparta while Nestor and Menelaus narrate Years 1–8 of the Achaean returns.",
+      "note": "The council and Telemachus’s journey to Pylos and Sparta frame tales of the war and the Greek homecomings.",
       "refs": [
-        0
+        0,
+        1,
+        2,
+        3,
+        4
       ],
       "time": "Year 10, Days 1–6"
     },
     {
       "name": "Telemachus",
       "stops": [
+        "Infant Telemachus Left Behind",
         "Penelope's Shroud Exposed",
         "Day 1: Council & Mentes",
         "Day 2: Assembly & Night Sail",
@@ -38,9 +45,13 @@
       ],
       "note": "From infant at Troy's outbreak to Peloponnesian envoy and warrior beside his father in the great hall.",
       "refs": [
-        0
+        0,
+        4,
+        2,
+        1,
+        3
       ],
-      "time": "Year 10"
+      "time": "Infancy and the journey to Sparta"
     },
     {
       "name": "Athena",
@@ -51,33 +62,43 @@
       ],
       "note": "Orchestrates both Olympian councils, Telemachus's journey, Scheria's welcome, the beggar disguise, and Ithaca's peace.",
       "refs": [
-        0
+        0,
+        1,
+        2,
+        3
       ],
       "time": "Year 10 · Days 1–41 (Books I–XXIV)"
     },
     {
       "name": "Menelaus",
       "stops": [
+        "Wooden Horse & Sack of Troy",
         "Orestes & Menelaus Return",
         "Days 5–6: Sparta & Ambush"
       ],
       "note": "Eight-year Egyptian exile resolved via Proteus before hosting Telemachus in Sparta.",
       "refs": [
-        0
+        0,
+        4,
+        3
       ],
-      "time": "Years 1–8 after Troy"
+      "time": "Troy and the Greek homecomings"
     },
     {
       "name": "Penelope",
       "stops": [
+        "Infant Telemachus Left Behind",
         "Penelope's Shroud Exposed",
         "Days 5–6: Sparta & Ambush"
       ],
       "note": "Holds Ithaca through the shroud ruse, tests the disguised stranger, initiates the Bow Contest, and verifies Odysseus with the rooted olive-tree bed.",
       "refs": [
-        0
+        0,
+        4,
+        2
       ],
-      "time": "Year 10 · Days 1–41 (Books I–XXIV)"
+      "time": "Departure for Troy and the Telemachy"
     }
-  ]
+  ],
+  "limits": "The arc follows the order of narration, including flashbacks. Individual routes follow each character’s chronology. Day numbers are approximate."
 }

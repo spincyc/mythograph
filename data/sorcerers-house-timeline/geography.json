@@ -5,72 +5,77 @@
     290,
     36
   ],
-  "calendar": "Epistolary Sequence: Letters I–LXV (Spring–Autumn)",
+  "calendar": "Letters 1–44 · Tor, 2010",
   "sources": [
     "https://en.wikipedia.org/wiki/The_Sorcerer%27s_House",
     "https://en.wikipedia.org/wiki/Gene_Wolfe",
     "https://sf-encyclopedia.com/entry/wolfe_gene",
-    "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=Main.TheSorcerersHouse"
+    "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=Main.TheSorcerersHouse",
+    "https://books.google.com/books?id=QXHEG4KIiyAC",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/19/the-sorcerers-house-letters-1-3/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/20/the-sorcerers-house-letters-4-6/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/20/the-sorcerers-house-letters-7-9/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/20/the-sorcerers-house-letters-10-13/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/20/the-sorcerers-house-letters-14-17/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-18-21/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-22-25/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-31-33/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-34-37/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-38-40/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-41-44/"
   ],
-  "note": "Told strictly through sixty-five numbered letters",
+  "note": "The 44 letters appear in the order printed by Tor in 2010. The Compiler’s Note follows letter 44. Letter numbers identify accounts, and the events described may have happened earlier.",
   "clock": {
-    "t0": 0,
-    "t1": 400,
-    "stepMajor": 100,
-    "stepMinor": 50,
-    "format": "day",
-    "prologue": {
-      "label": "Zwart Black's Design",
-      "dates": "Pre-Letter I",
-      "width": 118,
-      "t0": -105,
-      "t1": -5
-    },
+    "t0": 0.5,
+    "t1": 44.5,
+    "stepMajor": 11,
+    "stepMinor": 1,
+    "format": "letter",
     "phases": [
       {
         "label": "Arrival & Deed",
-        "t0": 0,
-        "t1": 100,
+        "t0": 0.5,
+        "t1": 11.5,
         "tone": "dawn"
       },
       {
-        "label": "Foxes & Upper Rooms",
-        "t0": 100,
-        "t1": 200,
+        "label": "House & Correspondence",
+        "t0": 11.5,
+        "t1": 22.5,
         "tone": "morning"
       },
       {
-        "label": "Werewolves & Doubts",
-        "t0": 200,
-        "t1": 300,
+        "label": "George & Nicholas",
+        "t0": 22.5,
+        "t1": 33.5,
         "tone": "afternoon"
       },
       {
-        "label": "Midnight Siege & End",
-        "t0": 300,
-        "t1": 400,
+        "label": "Family & Farewells",
+        "t0": 33.5,
+        "t1": 44.5,
         "tone": "dusk"
       }
     ],
     "chimes": [
       {
-        "t": 0,
-        "label": "Letters I–XVII",
+        "t": 1,
+        "label": "Letters 1–11",
         "major": true
       },
       {
-        "t": 100,
-        "label": "Letters XVIII–XXXIV",
+        "t": 12,
+        "label": "Letters 12–22",
         "major": true
       },
       {
-        "t": 200,
-        "label": "Letters XXXV–LV",
+        "t": 23,
+        "label": "Letters 23–33",
         "major": true
       },
       {
-        "t": 300,
-        "label": "Letters LVI–LXV",
+        "t": 34,
+        "label": "Letters 34–44",
         "major": true
       }
     ]
@@ -78,23 +83,23 @@
   "axis": {
     "ticks": [
       {
-        "t": 8,
-        "label": "Letters I–XVII",
+        "t": 1,
+        "label": "Letters 1–11",
         "major": true
       },
       {
-        "t": 108,
-        "label": "Letters XVIII–XXXIV",
+        "t": 12,
+        "label": "Letters 12–22",
         "major": true
       },
       {
-        "t": 208,
-        "label": "Letters XXXV–LV",
+        "t": 23,
+        "label": "Letters 23–33",
         "major": true
       },
       {
-        "t": 308,
-        "label": "Letters LVI–LXV",
+        "t": 34,
+        "label": "Letters 34–44",
         "major": true
       }
     ]
@@ -110,7 +115,7 @@
     {
       "id": "black-house",
       "label": "Black House",
-      "sublabel": "Bax · Nicholas · Toby · Rooms",
+      "sublabel": "Bax · Toby · Rooms",
       "kind": "realm",
       "tint": "#286d8a"
     },
@@ -123,8 +128,8 @@
     },
     {
       "id": "skotos-marsh",
-      "label": "Skotos & Marsh",
-      "sublabel": "Winker",
+      "label": "Faerie & Skotos",
+      "sublabel": "Winker · Lupine · Zwart",
       "kind": "world",
       "tint": "#b57d18"
     }
@@ -132,401 +137,478 @@
   "spans": [
     {
       "id": "sp-1",
-      "label": "Bax's 65-Letter Postal Circuit",
+      "label": "The 44 Letters",
       "track": "postal-trail",
-      "t0": 10,
-      "t1": 394,
+      "t0": 1,
+      "t1": 44,
       "kind": "era",
       "books": [
         "The Sorcerer's House"
       ],
-      "note": "Letters I–LXV — Every event is filtered through 65 letters posted between Black House, Medicine Man Post Office, George, and Millie."
+      "note": "The collection opens with Bax writing to his former cellmate. It ends with a letter signed George and a separate Compiler’s Note."
     },
     {
       "id": "sp-2",
-      "label": "Millie's Secret Correspondence",
+      "label": "Millie’s Correspondence",
       "track": "postal-trail",
-      "t0": 50,
-      "t1": 362,
-      "kind": "lifespan",
+      "t0": 16,
+      "t1": 44,
+      "kind": "era",
       "books": [
         "The Sorcerer's House"
       ],
-      "note": "Letters VIII–LXII — Growing increasingly intimate behind George's back, Millie confides she fears she married the wrong identical twin."
+      "note": "Millie invites Bax to write privately. The last letter is addressed to her."
     },
     {
       "id": "sp-3",
-      "label": "Nicholas & Toby Stewardship",
+      "label": "Old Nick & Toby",
       "track": "black-house",
-      "t0": 84,
-      "t1": 356,
-      "kind": "reign",
+      "t0": 18,
+      "t1": 41,
+      "kind": "era",
       "books": [
         "The Sorcerer's House"
       ],
-      "note": "Letters XIV–LXII — Cold-handed butler Nicholas ('Old Nick') and watchdog Toby manage Black House until George and Doris seal Nicholas in the cellar."
+      "note": "Bax describes his household arrangements. The identity of Old Nick comes into question in the account of the confrontation."
     },
     {
       "id": "sp-4",
-      "label": "Werewolf Marsh Siege",
+      "label": "Lupine & the Skotos Strip",
       "track": "skotos-marsh",
-      "t0": 182,
-      "t1": 336,
-      "kind": "war",
+      "t0": 22,
+      "t1": 41,
+      "kind": "era",
       "books": [
         "The Sorcerer's House"
       ],
-      "note": "Letters XXX–LX — Lupine and her shapeshifting pack close in from the marsh until the midnight showdown destroys her wolf-skin."
+      "note": "Bax identifies Lupine to Emlyn and later describes confronting her on the Skotos Strip."
     }
   ],
   "events": [
     {
-      "id": "sh-zwart-design",
-      "name": "Zwart Black Enchants House",
-      "t": -58,
-      "date": "Pre-Letter I",
-      "era": "pre-letters",
-      "track": "skotos-marsh",
-      "kind": "birth",
-      "major": true,
-      "books": [
-        "The Sorcerer's House"
-      ],
-      "note": "Before departing Medicine Man, Dutch-named sorcerer Zwart Black laces Black House with non-Euclidean upper rooms, Faerie windows, the triannulus, and a retroactive will for Baxter Dunn.",
-      "prologue": true
-    },
-    {
-      "id": "sh-bax-parole",
-      "name": "Bax Paroled & Enters House",
-      "t": 10,
-      "date": "Letter I · Spring",
-      "era": "letters-1-17",
-      "track": "black-house",
+      "id": "sh-arrival",
+      "name": "Bax Writes to Shell",
+      "t": 1,
+      "date": "Letter 1",
+      "era": "letters-1-11",
+      "track": "postal-trail",
       "kind": "milestone",
-      "major": true,
       "books": [
         "The Sorcerer's House"
       ],
-      "note": "Fresh out of prison for real-estate fraud involving his twin George, broke Bax slips into vacant Black House and opens his witty, disarming sequence of letters."
+      "note": "Bax writes to his old cellmate from Medicine Man. He has little money and hopes his twin George can help.",
+      "major": true,
+      "refs": [
+        4,
+        5
+      ]
     },
     {
       "id": "sh-retro-deed",
-      "name": "Doris & Martha Deliver Deed",
-      "t": 24,
-      "date": "Letters III–V",
-      "era": "letters-1-17",
+      "name": "The Deed to Black House",
+      "t": 2,
+      "date": "Letter 2",
+      "era": "letters-1-11",
       "track": "medicine-man",
       "kind": "revelation",
+      "books": [
+        "The Sorcerer's House"
+      ],
+      "note": "Bax tells George about the house. Doris Griffin directs him to Martha Murrey, who says the house belongs to him.",
       "major": true,
-      "books": [
-        "The Sorcerer's House"
-      ],
-      "note": "Impossibly, town realtors reveal that Zwart Black deeded the grand, eerie mansion to Bax—sparking Bax's brief romance with widow Doris Griffin."
-    },
-    {
-      "id": "sh-mattress-cash",
-      "name": "Cash Appears in Mattress",
-      "t": 38,
-      "date": "Letters VI–VII",
-      "era": "letters-1-17",
-      "track": "black-house",
-      "kind": "discovery",
-      "books": [
-        "The Sorcerer's House"
-      ],
-      "note": "Finding banknotes accumulating inside his mattress and rooms multiplying beyond exterior dimensions, Bax tests the house's uncanny rules."
-    },
-    {
-      "id": "sh-millie-letters",
-      "name": "Millie Begins Secret Letters",
-      "t": 50,
-      "date": "Letter VIII",
-      "era": "letters-1-17",
-      "track": "postal-trail",
-      "kind": "divergence",
-      "major": true,
-      "books": [
-        "The Sorcerer's House"
-      ],
-      "note": "Parallel to George's wary replies, warm-hearted Millie opens an increasingly tender back-channel correspondence with Bax."
-    },
-    {
-      "id": "sh-finn-inquiry",
-      "name": "Officer Finn Probes Bax",
-      "t": 62,
-      "date": "Letters X–XII",
-      "era": "letters-1-17",
-      "track": "medicine-man",
-      "kind": "milestone",
-      "books": [
-        "The Sorcerer's House"
-      ],
-      "note": "Sharp-eyed Officer Kate Finn questions Bax's dubious inheritance as uncanny disappearances and riverbank maulings unsettle Medicine Man."
-    },
-    {
-      "id": "sh-ted-ghost",
-      "name": "Ted Griffin's Ghost Appears",
-      "t": 74,
-      "date": "Letters XII–XIV",
-      "era": "letters-1-17",
-      "track": "black-house",
-      "kind": "revelation",
-      "books": [
-        "The Sorcerer's House"
-      ],
-      "note": "The ghost of Ted Griffin links Medicine Man's burial ground to Black House's haunted upper hallways, chilling Doris's attachment to Bax."
-    },
-    {
-      "id": "sh-nicholas-toby",
-      "name": "Nicholas & Toby Take Service",
-      "t": 88,
-      "date": "Letters XIV–XV",
-      "era": "letters-1-17",
-      "track": "black-house",
-      "kind": "milestone",
-      "major": true,
-      "books": [
-        "The Sorcerer's House"
-      ],
-      "note": "Cold-handed, vampiric butler Nicholas ('Old Nick') materializes alongside sharp-sensed hound Toby to guard the porch and stone wall against nocturnal prowlers."
-    },
-    {
-      "id": "sh-emlyn-rooms",
-      "name": "Emlyn & Shifting Upper Rooms",
-      "t": 116,
-      "date": "Letters XVIII–XXI",
-      "era": "letters-18-34",
-      "track": "skotos-marsh",
-      "kind": "discovery",
-      "major": true,
-      "books": [
-        "The Sorcerer's House"
-      ],
-      "note": "Exploring impossible upper tiers and the Mirror Window, Bax meets fairy apprentice Emlyn, who explains the cosmic rivalry of Ambrosius and Goldwurm over the wish-granting triannulus."
+      "refs": [
+        4,
+        5
+      ]
     },
     {
       "id": "sh-winker-arrives",
-      "name": "Winker Inari Crosses Wall",
-      "t": 140,
-      "date": "Letters XXII–XXV",
-      "era": "letters-18-34",
-      "track": "skotos-marsh",
-      "kind": "jump",
+      "name": "Bax Frees a Fox",
+      "t": 5,
+      "date": "Letter 5",
+      "era": "letters-1-11",
+      "track": "black-house",
+      "kind": "discovery",
+      "books": [
+        "The Sorcerer's House"
+      ],
+      "note": "Bax finds a caged fox in the attic and releases her.",
+      "refs": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": "sh-ieuan",
+      "name": "Ieuan Attacks Bax",
+      "t": 7,
+      "date": "Letter 7",
+      "era": "letters-1-11",
+      "track": "black-house",
+      "kind": "battle",
+      "books": [
+        "The Sorcerer's House"
+      ],
+      "note": "Bax describes a beating by Ieuan and a ghostly intervention.",
+      "refs": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": "sh-emlyn-rooms",
+      "name": "Bax Meets Emlyn Again",
+      "t": 8,
+      "date": "Letter 8",
+      "era": "letters-1-11",
+      "track": "black-house",
+      "kind": "milestone",
+      "books": [
+        "The Sorcerer's House"
+      ],
+      "note": "Bax mistakes Emlyn for Ieuan. After a fight, the two talk.",
+      "refs": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": "sh-triannulus",
+      "name": "Emlyn Explains the Rings",
+      "t": 9,
+      "date": "Letter 9",
+      "era": "letters-1-11",
+      "track": "black-house",
+      "kind": "discovery",
+      "books": [
+        "The Sorcerer's House"
+      ],
+      "note": "Emlyn explains the triannulus to Bax. Ieuan joins them as they explore the house.",
       "major": true,
-      "books": [
-        "The Sorcerer's House"
-      ],
-      "note": "Enchanting kitsune-like 'facefox' Winker Inari slips across the garden wall in human guise, becoming Bax's devoted lover and magical ally."
+      "refs": [
+        4,
+        7
+      ]
     },
     {
-      "id": "sh-ieuan-ambrosius",
-      "name": "Twin Ieuan & Ambrosius Lore",
-      "t": 164,
-      "date": "Letters XXVI–XXIX",
-      "era": "letters-18-34",
-      "track": "skotos-marsh",
-      "kind": "revelation",
-      "books": [
-        "The Sorcerer's House"
-      ],
-      "note": "Emlyn's identical twin Ieuan navigates the turret stair while dragon-adversary Goldwurm probes beneath the cellar, mirroring Bax and George's own twinship."
-    },
-    {
-      "id": "sh-lupine-prowls",
-      "name": "Lupine Stalks Blackwood Marsh",
-      "t": 186,
-      "date": "Letters XXX–XXXIV",
-      "era": "letters-18-34",
-      "track": "skotos-marsh",
-      "kind": "apocalypse",
-      "major": true,
-      "books": [
-        "The Sorcerer's House"
-      ],
-      "note": "Shape-shifting huntress Lupine prowls Werewolf Marsh and the riverbank, drawing Toby, Winker, and Bax toward lethal nocturnal confrontation."
-    },
-    {
-      "id": "sh-doris-break",
-      "name": "Doris Breaks with Bax",
-      "t": 220,
-      "date": "Letters XXXV–XL",
-      "era": "letters-35-55",
+      "id": "sh-finn-inquiry",
+      "name": "Bax Meets Officer Finn",
+      "t": 11,
+      "date": "Letter 11",
+      "era": "letters-1-11",
       "track": "medicine-man",
+      "kind": "milestone",
+      "books": [
+        "The Sorcerer's House"
+      ],
+      "note": "Bax recounts meeting Officer Kate Finn after a death. She drives him home.",
+      "refs": [
+        4,
+        8
+      ]
+    },
+    {
+      "id": "sh-mattress-cash",
+      "name": "More Cash in the Mattress",
+      "t": 11,
+      "date": "Letter 11",
+      "era": "letters-1-11",
+      "track": "black-house",
+      "kind": "discovery",
+      "books": [
+        "The Sorcerer's House"
+      ],
+      "note": "Bax reports finding more money in his mattress.",
+      "refs": [
+        4,
+        8
+      ]
+    },
+    {
+      "id": "sh-millie-letters",
+      "name": "Millie Writes to Bax",
+      "t": 16,
+      "date": "Letter 16",
+      "era": "letters-12-22",
+      "track": "postal-trail",
       "kind": "divergence",
       "books": [
         "The Sorcerer's House"
       ],
-      "note": "Alarmed by Bax's evasions, Winker's presence, and Officer Finn's investigation, Doris breaks off her romance and aligns cautiously with visiting George."
+      "note": "Millie warns Bax that George intends to confront him. She invites Bax to write directly to her.",
+      "major": true,
+      "refs": [
+        4,
+        9
+      ]
     },
     {
-      "id": "sh-werewolf-raids",
-      "name": "Werewolf Pack Assaults Wall",
-      "t": 252,
-      "date": "Letters XL–XLVIII",
-      "era": "letters-35-55",
-      "track": "skotos-marsh",
-      "kind": "battle",
+      "id": "sh-old-nick",
+      "name": "Bax Takes On a Butler",
+      "t": 18,
+      "date": "Letter 18",
+      "era": "letters-12-22",
+      "track": "black-house",
+      "kind": "milestone",
       "books": [
         "The Sorcerer's House"
       ],
-      "note": "Lupine's nocturnal pack assaults the backyard and subterranean tunnel as autumnal shadows close in around Bax's increasingly feverish letters."
+      "note": "In a letter to Millie, Bax describes hiring the returning tramp as his butler.",
+      "refs": [
+        4,
+        10
+      ]
+    },
+    {
+      "id": "sh-faerie",
+      "name": "Winker Leads Bax Outside",
+      "t": 20,
+      "date": "Letter 20",
+      "era": "letters-12-22",
+      "track": "skotos-marsh",
+      "kind": "jump",
+      "books": [
+        "The Sorcerer's House"
+      ],
+      "note": "Bax follows Winker through a window into Faerie. Madame Orizia suggests that they are dreaming.",
+      "major": true,
+      "refs": [
+        4,
+        10
+      ]
     },
     {
       "id": "sh-george-suspects",
-      "name": "George Confronts Bax's Tales",
-      "t": 284,
-      "date": "Letters XLIX–LV",
-      "era": "letters-35-55",
-      "track": "postal-trail",
+      "name": "Lupine & George’s Arrival",
+      "t": 22,
+      "date": "Letter 22",
+      "era": "letters-12-22",
+      "track": "medicine-man",
       "kind": "convergence",
-      "major": true,
       "books": [
         "The Sorcerer's House"
       ],
-      "note": "Convinced Bax is running an elaborate con—or losing his mind—George drives to Medicine Man, pulling the twin rivalry onto the same physical threshold."
-    },
-    {
-      "id": "sh-midnight-siege",
-      "name": "Midnight Siege & Lupine Pelt",
-      "t": 322,
-      "date": "Letters LVI–LX",
-      "era": "letters-56-65",
-      "track": "skotos-marsh",
-      "kind": "battle",
+      "note": "Bax tells Emlyn that Lupine is a werewolf. Later George interrupts the reading of the Skotos will and strikes Bax and Officer Finn.",
       "major": true,
-      "books": [
-        "The Sorcerer's House"
-      ],
-      "note": "Amid a howling werewolf ambush on the Skotos Strip, Bax, Winker, and Martha Murrey summon the Riverman and burn Lupine's magic wolf-pelt."
+      "refs": [
+        4,
+        11
+      ]
     },
     {
-      "id": "sh-cellar-trap",
-      "name": "George & Doris Trap Nicholas",
-      "t": 344,
-      "date": "Letters LX–LXII",
-      "era": "letters-56-65",
+      "id": "sh-nicholas",
+      "name": "George Pursues Nicholas",
+      "t": 31,
+      "date": "Letter 31",
+      "era": "letters-23-33",
       "track": "black-house",
-      "kind": "battle",
-      "major": true,
+      "kind": "milestone",
       "books": [
         "The Sorcerer's House"
       ],
-      "note": "Simultaneously back at Black House, George and Doris corner undead butler Nicholas and seal him into the cellar vaults while phoning Bax mid-crisis."
+      "note": "When Nicholas the Butler emerges from a trunk, George chases him into the house.",
+      "major": true,
+      "refs": [
+        4,
+        12
+      ]
     },
     {
-      "id": "sh-millie-confession",
-      "name": "Millie's Final Confession",
-      "t": 362,
-      "date": "Letter LXII",
-      "era": "letters-56-65",
+      "id": "sh-millie-photo",
+      "name": "Millie Sends a Photograph",
+      "t": 33,
+      "date": "Letter 33",
+      "era": "letters-23-33",
       "track": "postal-trail",
+      "kind": "milestone",
+      "books": [
+        "The Sorcerer's House"
+      ],
+      "note": "Millie writes about the women in Bax’s life and encloses a photograph of herself.",
+      "refs": [
+        4,
+        12
+      ]
+    },
+    {
+      "id": "sh-martha",
+      "name": "Martha Explains the Deed",
+      "t": 34,
+      "date": "Letter 34",
+      "era": "letters-34-44",
+      "track": "medicine-man",
       "kind": "revelation",
       "books": [
         "The Sorcerer's House"
       ],
-      "note": "As George's fate in Medicine Man grows ominously murky, Millie's correspondence makes clear her heart has shifted irrevocably toward the gentler twin."
+      "note": "Bax reports that Martha claims responsibility for giving him Black House. Her account changes the meaning of the earlier deed.",
+      "major": true,
+      "refs": [
+        4,
+        13
+      ]
+    },
+    {
+      "id": "sh-doris-break",
+      "name": "Doris Writes a Farewell",
+      "t": 40,
+      "date": "Letter 40",
+      "era": "letters-34-44",
+      "track": "postal-trail",
+      "kind": "divergence",
+      "books": [
+        "The Sorcerer's House"
+      ],
+      "note": "Doris writes to Bax that she is leaving and breaks off their relationship.",
+      "major": true,
+      "refs": [
+        4,
+        14
+      ]
+    },
+    {
+      "id": "sh-midnight-siege",
+      "name": "Lupine & the Riverman",
+      "t": 41,
+      "date": "Letter 41",
+      "era": "letters-34-44",
+      "track": "skotos-marsh",
+      "kind": "battle",
+      "books": [
+        "The Sorcerer's House"
+      ],
+      "note": "Bax describes confronting Lupine on the Skotos Strip with Martha, Winker and Toby. Martha helps him call the Riverman.",
+      "major": true,
+      "refs": [
+        4,
+        15
+      ]
+    },
+    {
+      "id": "sh-cellar-trap",
+      "name": "Nicholas Calls Bax",
+      "t": 41,
+      "date": "Letter 41",
+      "era": "letters-34-44",
+      "track": "black-house",
+      "kind": "convergence",
+      "books": [
+        "The Sorcerer's House"
+      ],
+      "note": "A call interrupts the confrontation. George, Doris and Madame Orizia have forced Nicholas back into his trunk.",
+      "refs": [
+        4,
+        15
+      ]
     },
     {
       "id": "sh-black-returns",
-      "name": "Zwart Black Greets Brother",
-      "t": 378,
-      "date": "Letters LXIII–LXIV",
-      "era": "letters-56-65",
-      "track": "skotos-marsh",
-      "kind": "convergence",
-      "major": true,
+      "name": "Zwart Reveals Himself",
+      "t": 41,
+      "date": "Letter 41",
+      "era": "letters-34-44",
+      "track": "medicine-man",
+      "kind": "revelation",
       "books": [
         "The Sorcerer's House"
       ],
-      "note": "After Goldwurm's threat recedes, Zwart Black arrives in person, hails Bax as a brother sorcerer, and opens the Faerie Threshold Arch for his otherworldly guests."
+      "note": "Bax reports that Zwart identifies himself as Old Nick and greets him as a fellow sorcerer.",
+      "refs": [
+        4,
+        15
+      ]
     },
     {
       "id": "sh-final-letter",
-      "name": "Letter LXV & Identity Enigma",
-      "t": 394,
-      "date": "Letter LXV · Autumn",
-      "era": "letters-56-65",
+      "name": "Home · Signed George",
+      "t": 44,
+      "date": "Letter 44",
+      "era": "letters-34-44",
       "track": "postal-trail",
       "kind": "paradox",
-      "major": true,
       "books": [
         "The Sorcerer's House"
       ],
-      "note": "Closing check-ins and subtle handwriting/signature clues leave readers debating whether Bax truly mastered Faerie—or murdered George, assumed his twin's identity, and won Millie."
+      "note": "A letter signed George tells Millie that Bax has gone to Faerie. The writer’s identity remains open to interpretation. The Compiler’s Note follows.",
+      "major": true,
+      "refs": [
+        4,
+        15
+      ]
     }
   ],
   "links": [
     {
-      "from": "sh-zwart-design",
-      "to": "sh-retro-deed",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Retroactive will",
-      "shortLabel": "Retroactive will",
-      "books": [
-        "The Sorcerer's House"
-      ],
-      "note": "Zwart Black engineered Medicine Man's property records from afar so Baxter Dunn would inherit Black House."
-    },
-    {
-      "from": "sh-bax-parole",
-      "to": "sh-millie-letters",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Postal lure",
-      "shortLabel": "Postal lure",
-      "books": [
-        "The Sorcerer's House"
-      ],
-      "note": "Bax's disarming early letters to George draw Millie into private correspondence."
-    },
-    {
-      "from": "sh-emlyn-rooms",
-      "to": "sh-ieuan-ambrosius",
+      "from": "sh-retro-deed",
+      "to": "sh-martha",
       "kind": "foreshadow",
       "certainty": "canonical",
-      "label": "Mirror twins",
-      "shortLabel": "Mirror twins",
+      "label": "Martha’s account",
+      "shortLabel": "Martha’s account",
       "books": [
         "The Sorcerer's House"
       ],
-      "note": "Twin apprentices Emlyn and Ieuan mirror the uncanny doubling of Baxter and George Dunn."
+      "note": "Martha revisits the question of who chose Bax as the owner."
     },
     {
-      "from": "sh-george-suspects",
-      "to": "sh-cellar-trap",
+      "from": "sh-ieuan",
+      "to": "sh-emlyn-rooms",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "George arrives",
-      "shortLabel": "George arrives",
+      "label": "Mistaken identity",
+      "shortLabel": "Mistaken identity",
       "books": [
         "The Sorcerer's House"
       ],
-      "note": "George's trip to Medicine Man lands him directly in the final battle with Nicholas the Butler."
+      "note": "Bax mistakes one twin for the other."
+    },
+    {
+      "from": "sh-millie-letters",
+      "to": "sh-millie-photo",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Private letters",
+      "shortLabel": "Private letters",
+      "books": [
+        "The Sorcerer's House"
+      ],
+      "note": "Millie and Bax continue to write privately."
+    },
+    {
+      "from": "sh-old-nick",
+      "to": "sh-black-returns",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Old Nick",
+      "shortLabel": "Old Nick",
+      "books": [
+        "The Sorcerer's House"
+      ],
+      "note": "Bax later describes Zwart’s disclosure."
     },
     {
       "from": "sh-midnight-siege",
       "to": "sh-cellar-trap",
       "kind": "convergence",
       "certainty": "canonical",
-      "label": "Same night LVI–LX",
-      "shortLabel": "Same night LVI–LX",
+      "label": "One letter",
+      "shortLabel": "One letter",
       "books": [
         "The Sorcerer's House"
       ],
-      "note": "Bax battles Lupine on the Skotos Strip at the exact hour George and Doris trap Nicholas in the cellar."
+      "note": "Bax places both accounts in letter 41. A telephone call connects them."
     },
     {
       "from": "sh-cellar-trap",
       "to": "sh-final-letter",
       "kind": "bootstrap",
       "certainty": "disputed",
-      "label": "Twin swap clues?",
-      "shortLabel": "Twin swap clues?",
+      "label": "Who signs?",
+      "shortLabel": "Who signs?",
       "books": [
         "The Sorcerer's House"
       ],
-      "note": "Subtle epistolary discrepancies after George's arrival suggest Bax may have replaced George beside Millie."
+      "note": "The final letter invites readers to question who has written to Millie."
     }
   ]
 }

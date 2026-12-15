@@ -12,7 +12,9 @@
     "https://en.wikipedia.org/wiki/Prince_of_Nothing",
     "https://en.wikipedia.org/wiki/The_Aspect-Emperor",
     "https://secondapocalypse.fandom.com/wiki/Golgotterath",
-    "https://secondapocalypse.fandom.com/wiki/The_Judging_Eye"
+    "https://secondapocalypse.fandom.com/wiki/The_Judging_Eye",
+    "https://www.second-apocalypse.com/index.php?topic=9.0",
+    "https://secondapocalypse.fandom.com/wiki/Second_Battle_of_Mengedda"
   ],
   "note": "A monumental 4,133-year Year-of-the-Tusk historical chronicle stretching from pre-Tusk Arkfall and the First Apocalypse",
   "scale": {
@@ -272,17 +274,17 @@
       "id": "sp-2",
       "label": "Dûnyain Isolation in Ishuäl",
       "track": "ishual-dunyain",
-      "t0": 308,
+      "t0": 266,
       "t1": 572,
       "kind": "era",
       "books": [
         "The Darkness That Comes Before",
         "The Great Ordeal"
       ],
-      "note": "2155–c. 4125 YotT — Two millennia of hidden selective breeding in the fortress of Ishuäl until the Consult discovers and sacks it.",
+      "note": "From the First Apocalypse until the Consult finds Ishuäl, the Dûnyain live in seclusion for nearly two millennia.",
       "t0Range": [
-        298,
-        308
+        260,
+        266
       ],
       "t1Range": [
         572,
@@ -420,8 +422,26 @@
       "note": "Sranc and Consult sorcerers obliterate Sauglish; Seswatha escapes bearing the trauma later encoded into Mandate Dreams."
     },
     {
-      "id": "sa-mengedda-first",
-      "name": "Battle of Mengedda (First)",
+      "id": "sa-ishual-sealed",
+      "name": "Founding of Dûnyain Ishuäl",
+      "t": 266,
+      "segment": "first-apocalypse",
+      "date": "2147 YotT · Prologue",
+      "era": "first-apocalypse",
+      "track": "ishual-dunyain",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "The Darkness That Comes Before"
+      ],
+      "note": "The prologue opens in 2147 at Ishuäl. The Dûnyain reach the fortress after the winter snows and find a boy who survived the plague.",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "sa-mengedda-2155",
+      "name": "Second Battle of Mengedda",
       "t": 286,
       "segment": "first-apocalypse",
       "date": "2155 YotT",
@@ -432,22 +452,10 @@
       "books": [
         "The Warrior-Prophet"
       ],
-      "note": "Anaxophus V pierces the First No-God at Mengedda; Seswatha founds the Mandate while Kûniüric exiles seal Ishuäl."
-    },
-    {
-      "id": "sa-ishual-sealed",
-      "name": "Founding of Dûnyain Ishuäl",
-      "t": 316,
-      "segment": "long-interregnum",
-      "date": "2155 YotT",
-      "era": "long-interregnum",
-      "track": "ishual-dunyain",
-      "kind": "divergence",
-      "major": true,
-      "books": [
-        "The Darkness That Comes Before"
-      ],
-      "note": "Refugees of Kûniüri vanish behind the mountains to pursue the Logos and breed minds freed from darkness."
+      "note": "At Seswatha’s urging, Anaxophus V defeats the No-God at Mengedda. The battle ends the First Apocalypse.",
+      "refs": [
+        7
+      ]
     },
     {
       "id": "sa-moenghus-exile",
@@ -465,6 +473,24 @@
       "note": "Exiled Dûnyain Anasûrimbor Moënghus breaks Scylvendi chieftain Cnaiür, blinds himself, and subverts Shimeh's Cishaurim."
     },
     {
+      "id": "sa-kellhus-leaves",
+      "name": "Kellhus Leaves Ishuäl",
+      "t": 394,
+      "segment": "long-interregnum",
+      "date": "Late autumn 4109 YotT",
+      "era": "long-interregnum",
+      "track": "ishual-dunyain",
+      "kind": "divergence",
+      "major": true,
+      "books": [
+        "The Darkness That Comes Before"
+      ],
+      "note": "The second part of the prologue follows Kellhus out of Ishuäl in response to his father’s summons.",
+      "refs": [
+        6
+      ]
+    },
+    {
       "id": "sa-holy-war-called",
       "name": "First Holy War Proclaimed",
       "t": 414,
@@ -477,7 +503,10 @@
       "books": [
         "The Darkness That Comes Before"
       ],
-      "note": "Shriah Maithanet declares the First Holy War; summoned in dreams by Moënghus, Kellhus crosses the Steppe with Cnaiür and Serwë."
+      "note": "Shriah Maithanet declares the First Holy War. Kellhus has already left Ishuäl and later crosses the Steppe with Cnaiür and Serwë.",
+      "refs": [
+        6
+      ]
     },
     {
       "id": "sa-momemn-gathering",
@@ -731,7 +760,7 @@
     },
     {
       "from": "sa-first-no-god",
-      "to": "sa-mengedda-first",
+      "to": "sa-mengedda-2155",
       "kind": "causal",
       "certainty": "canonical",
       "label": "12 yrs Apocalypse",
@@ -741,19 +770,6 @@
         "The Warrior-Prophet"
       ],
       "note": "Twelve years of global stillbirths end at Mengedda."
-    },
-    {
-      "from": "sa-mengedda-first",
-      "to": "sa-ishual-sealed",
-      "kind": "divergence",
-      "certainty": "canonical",
-      "label": "Dûnyain founded",
-      "shortLabel": "Dûnyain founded",
-      "books": [
-        "The Warrior-Prophet",
-        "The Darkness That Comes Before"
-      ],
-      "note": "Kûniüric survivors retreat to Ishuäl in 2155 YotT."
     },
     {
       "from": "sa-sauglish-fall",
@@ -770,7 +786,7 @@
     },
     {
       "from": "sa-moenghus-exile",
-      "to": "sa-holy-war-called",
+      "to": "sa-kellhus-leaves",
       "kind": "causal",
       "certainty": "canonical",
       "label": "Summons Kellhus",

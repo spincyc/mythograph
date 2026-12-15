@@ -116,8 +116,17 @@ const AtlasOrnament = ((base) => {
     return frame + corners;
   }
 
+  // A ruler implies measurable distances. A schematic can still carry
+  // orientation or other short, non-metric guidance in its place.
+  function scaleNote(geo) {
+    if (geo.allEstimated) return "SCHEMATIC · POSITIONS ESTIMATED";
+    if (!geo.scale) return "ILLUSTRATIVE CARTOGRAPHY";
+    return geo.scale.width || geo.scale.units ? "" : geo.scale.label;
+  }
+
   function scaleBar(c, geo) {
-    if (geo.scale) {
+    const note = scaleNote(geo);
+    if (!note) {
       const w = geo.scale.width || 110;
       const half = round(w / 2);
       const q = round(w / 4);
@@ -128,7 +137,6 @@ const AtlasOrnament = ((base) => {
         text(geo.scale.label, 0, 15, 9.5, `fill="${c.trim}" letter-spacing="1.4"`)
       );
     }
-    const note = geo.allEstimated ? "SCHEMATIC · APPROXIMATE POSITIONS" : "ILLUSTRATIVE CARTOGRAPHY";
     return text(note, 0, 11, 8.8, `fill="${c.trim}" letter-spacing="1.6" opacity=".82"`);
   }
 
@@ -170,6 +178,7 @@ const AtlasOrnament = ((base) => {
   cartouche.compass = compass;
   cartouche.neatline = neatline;
   cartouche.scaleBar = scaleBar;
+  cartouche.scaleNote = scaleNote;
   cartouche.cartoucheMetrics = cartoucheMetrics;
   cartouche.scrollworkCommands = scrollworkCommands;
   cartouche.cornerFiligreeCommands = cornerFiligreeCommands;

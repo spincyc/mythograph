@@ -10,9 +10,12 @@
     "https://awoiaf.westeros.org/index.php/House_Stark",
     "https://awoiaf.westeros.org/index.php/House_Lannister",
     "https://awoiaf.westeros.org/index.php/House_Baratheon",
-    "https://awoiaf.westeros.org/index.php/Jon_Snow/Theories"
+    "https://awoiaf.westeros.org/index.php/Jon_Snow/Theories",
+    "https://awoiaf.westeros.org/index.php/Cersei_Lannister",
+    "https://awoiaf.westeros.org/index.php/Lord_Commander_of_the_Kingsguard",
+    "https://awoiaf.westeros.org/index.php/Great_Bastards"
   ],
-  "note": "Dynastic genealogy IS the primary plot engine of A Song of Ice and Fire and Tales of Dunk and Egg. Wars erupt over illegitimacy, sibling incest, legitimized royal bastards (the Blackfyre schism), and contested succession claims. Critically, a faithful book-canon graph must distinguish established canon from false official paternity (Joffrey/Myrcella/Tommen attributed to Robert Baratheon), strongly inferred but…",
+  "note": "This genealogy follows the published novels through A Dance with Dragons. It distinguishes public claims of parentage from relationships revealed in the books and theories still open to readers.",
   "houses": [
     {
       "id": "targaryen",
@@ -133,6 +136,9 @@
       "at": [
         248.5,
         228.9
+      ],
+      "refs": [
+        8
       ]
     },
     {
@@ -168,6 +174,9 @@
       "at": [
         386,
         228.9
+      ],
+      "refs": [
+        8
       ]
     },
     {
@@ -187,6 +196,9 @@
       "at": [
         522.9,
         228.9
+      ],
+      "refs": [
+        8
       ]
     },
     {
@@ -621,10 +633,13 @@
       "era": "band-heirs",
       "status": "inferred",
       "major": true,
-      "note": "Officially Eddard's bastard; overwhelmingly inferred in book canon to be the son of Rhaegar Targaryen and Lyanna Stark (unconfirmed on page through ADWD).",
+      "note": "Eddard acknowledges Jon as his son. The theory that Rhaegar and Lyanna are his parents remains unconfirmed in the novels through A Dance with Dragons.",
       "at": [
         749,
         628
+      ],
+      "refs": [
+        5
       ]
     },
     {
@@ -650,7 +665,7 @@
       "house": "lannister",
       "epithet": "The Kingslayer",
       "aliases": [
-        "Lord Commander of the…"
+        "Lord Commander of the Kingsguard"
       ],
       "era": "band-five-kings",
       "status": "canonical",
@@ -659,6 +674,10 @@
       "at": [
         1131.7,
         446.6
+      ],
+      "refs": [
+        6,
+        7
       ]
     },
     {
@@ -674,6 +693,9 @@
       "at": [
         1253.8,
         446.6
+      ],
+      "refs": [
+        6
       ]
     },
     {
@@ -930,7 +952,7 @@
       "to": "daemon-i",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "legitimized Great",
+      "label": "Legitimized son",
       "note": "Born of two Targaryens; founded House Blackfyre."
     },
     {
@@ -938,7 +960,7 @@
       "to": "bittersteel",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "legitimized Great",
+      "label": "Legitimized son",
       "note": "Arch-rival of Bloodraven."
     },
     {
@@ -946,7 +968,7 @@
       "to": "bloodraven",
       "kind": "parent",
       "certainty": "canonical",
-      "label": "legitimized Great",
+      "label": "Legitimized son",
       "note": "Loyalist sorcerous Hand who crushed Blackfyre risings.",
       "curve": 0
     },
@@ -964,7 +986,7 @@
       "to": "young-griff",
       "kind": "secret-parent",
       "certainty": "disputed",
-      "label": "suspected female-line",
+      "label": "Possible descendant",
       "note": "Leading reader theory ('fAegon'): Golden Company support & Illyrio's motives hint at Blackfyre descent.",
       "via": [
         [
@@ -1083,8 +1105,8 @@
       "to": "jon-snow",
       "kind": "foster",
       "certainty": "canonical",
-      "label": "raised as his bastard",
-      "note": "Publicly claimed as Eddard's bastard to shield Jon from Robert Baratheon's wrath.",
+      "label": "Raised as his son",
+      "note": "Eddard acknowledges Jon as his own. The novels leave Jon’s biological parentage open.",
       "curve": 22
     },
     {
@@ -1163,7 +1185,7 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Firstborn twin.",
+      "note": "Cersei was born shortly before her twin Jaime.",
       "via": [
         [
           1280.5,
@@ -1189,7 +1211,7 @@
       "kind": "parent",
       "certainty": "canonical",
       "label": "father",
-      "note": "Twin sister.",
+      "note": "Cersei was born shortly before her twin Jaime.",
       "via": [
         [
           1368,
@@ -1240,8 +1262,8 @@
       "from": "rhaegar",
       "to": "jon-snow",
       "kind": "secret-parent",
-      "certainty": "canonical",
-      "label": "Tower of Joy secret",
+      "certainty": "inferred",
+      "label": "Inferred parent",
       "via": [
         [
           97.2,
@@ -1251,14 +1273,15 @@
           749,
           815
         ]
-      ]
+      ],
+      "note": "This reading of the Tower of Joy remains a theory through A Dance with Dragons."
     },
     {
       "from": "lyanna",
       "to": "jon-snow",
       "kind": "secret-parent",
-      "certainty": "canonical",
-      "label": "Tower of Joy secret",
+      "certainty": "inferred",
+      "label": "Inferred parent",
       "via": [
         [
           805.1,
@@ -1276,7 +1299,8 @@
           749,
           657
         ]
-      ]
+      ],
+      "note": "This reading of the Tower of Joy remains a theory through A Dance with Dragons."
     },
     {
       "from": "catelyn",

@@ -5,16 +5,21 @@
     290,
     36
   ],
-  "calendar": "Gregorian Double History: 1548–1612 ↔ 1950s–1986",
+  "calendar": "Renaissance dates and the Faraway Hills in the 1970s",
   "sources": [
     "https://en.wikipedia.org/wiki/%C3%86gypt",
     "https://en.wikipedia.org/wiki/John_Crowley",
     "https://sf-encyclopedia.com/entry/crowley_john",
     "https://en.wikipedia.org/wiki/John_Dee",
     "https://en.wikipedia.org/wiki/Giordano_Bruno",
-    "https://en.wikipedia.org/wiki/Edward_Kelley"
+    "https://en.wikipedia.org/wiki/Edward_Kelley",
+    "https://www.thefuturebookshelf.co.uk/titles/john-crowley/love-and-sleep/9780575129757/",
+    "https://strangehorizons.com/wordpress/non-fiction/reviews/the-second-book-of-aegypt-love-sleep-by-john-crowley/",
+    "https://www.everand.com/book/587272993/D%C3%A6monomania",
+    "https://www.villagevoice.com/occult-classic/",
+    "https://www.latimes.com/style/la-bkw-park4nov04-story.html"
   ],
-  "note": "The Ægypt tetralogy embodies 'Double History': across all four volumes, a 1548–1612 Hermetic Renaissance braid (Bruno, Dee, Kelley, Rudolf II, Shakespeare) runs in counterpoint to Pierce Moffett and Rosie Rasmussen's 1950s–1986 Faraway Hills braid through Fellowes Kraft's novels.",
+  "note": "Pierce works on Fellowes Kraft’s manuscript with Rosie Rasmussen and begins an affair with Rose Ryder. The Faraway Hills story unfolds over about a year from Pierce’s arrival to Rosie’s wedding. The modern sections follow the order of the novels.",
   "warp": {
     "mode": "dilation",
     "axisA": {
@@ -119,31 +124,31 @@
         {
           "t": 388,
           "segment": "solitudes-era",
-          "label": "1975",
+          "label": "Arrival",
           "major": false
         },
         {
           "t": 408,
           "segment": "love-daemon",
-          "label": "1976",
+          "label": "Love & Sleep",
           "major": true
         },
         {
           "t": 488,
           "segment": "love-daemon",
-          "label": "1982",
+          "label": "Powerhouse",
           "major": false
         },
         {
           "t": 508,
           "segment": "endless-pilgrimage",
-          "label": "1983",
+          "label": "Travels",
           "major": true
         },
         {
           "t": 588,
           "segment": "endless-pilgrimage",
-          "label": "1986",
+          "label": "Wedding",
           "major": false
         }
       ]
@@ -250,31 +255,31 @@
         {
           "t": 388,
           "segment": "solitudes-era",
-          "label": "1975",
+          "label": "Arrival",
           "major": false
         },
         {
           "t": 408,
           "segment": "love-daemon",
-          "label": "1976",
+          "label": "Love & Sleep",
           "major": true
         },
         {
           "t": 488,
           "segment": "love-daemon",
-          "label": "1982",
+          "label": "Powerhouse",
           "major": false
         },
         {
           "t": 508,
           "segment": "endless-pilgrimage",
-          "label": "1983",
+          "label": "Travels",
           "major": true
         },
         {
           "t": 588,
           "segment": "endless-pilgrimage",
-          "label": "1986",
+          "label": "Wedding",
           "major": false
         }
       ]
@@ -290,7 +295,7 @@
       {
         "id": "port-2",
         "from": "ae-trebon-pact",
-        "to": "ae-pierce-rosie",
+        "to": "ae-pierce-rose-ryder",
         "kind": "portal",
         "ratioLabel": "Love & Sleep"
       },
@@ -331,7 +336,7 @@
     {
       "id": "faraway-hills",
       "label": "Faraway Hills",
-      "sublabel": "Pierce · Rosie · Mike · Sam",
+      "sublabel": "Pierce · Rose · Rosie · Sam",
       "kind": "realm",
       "tint": "#b57d18",
       "axisId": "B"
@@ -378,7 +383,7 @@
     },
     {
       "id": "sp-4",
-      "label": "Pierce's Faraway Hills Decade",
+      "label": "Pierce in the Faraway Hills",
       "track": "faraway-hills",
       "t0": 366,
       "t1": 592,
@@ -389,7 +394,7 @@
         "Dæmonomania",
         "Endless Things"
       ],
-      "note": "1975–1986 — Eleven transformative years during which Pierce Moffett loves Rosie, survives the Powerhouse darkening, and proves the world holds more than one history."
+      "note": "Pierce’s work on Kraft’s papers brings him into Rosie Rasmussen’s circle. His affair with Rose Ryder falters as the Powerhouse gains influence."
     }
   ],
   "events": [
@@ -602,7 +607,7 @@
       "name": "Death of Fellowes Kraft",
       "t": 356,
       "segment": "solitudes-era",
-      "date": "1974",
+      "date": "Before Pierce’s arrival",
       "era": "solitudes-era",
       "track": "kraft-archive",
       "kind": "death",
@@ -610,14 +615,17 @@
       "books": [
         "The Solitudes (Ægypt)"
       ],
-      "note": "Kraft's death in the Faraway Hills sets up the literary estate at Arcady that draws unemployed historian Pierce Moffett into his unfinished work."
+      "note": "Kraft's death in the Faraway Hills sets up the literary estate at Arcady that draws unemployed historian Pierce Moffett into his unfinished work.",
+      "refs": [
+        10
+      ]
     },
     {
       "id": "ae-pierce-bus",
       "name": "Pierce Stranded at Blackbury",
       "t": 372,
       "segment": "solitudes-era",
-      "date": "Spring 1975",
+      "date": "The Solitudes (Ægypt)",
       "era": "solitudes-era",
       "track": "faraway-hills",
       "kind": "milestone",
@@ -625,28 +633,36 @@
       "books": [
         "The Solitudes (Ægypt)"
       ],
-      "note": "After losing his Barnabas College lectureship in New York, Pierce steps off a broken bus in Blackbury Jamboree, meets shepherd Spofford, and decides to stay."
+      "note": "A bus breakdown brings Pierce to Blackbury Jambs. During his stay he meets Rose Ryder by the river.",
+      "refs": [
+        8,
+        7,
+        10
+      ]
     },
     {
       "id": "ae-rosie-divorce",
       "name": "Rosie Leaves Mike Mucho",
       "t": 382,
       "segment": "solitudes-era",
-      "date": "1975",
+      "date": "The Solitudes (Ægypt)",
       "era": "solitudes-era",
       "track": "faraway-hills",
       "kind": "divergence",
       "books": [
         "The Solitudes (Ægypt)"
       ],
-      "note": "Moving with young daughter Sam to a quiet cottage near uncle Boney's Arcady estate, Rosie immerses herself in Fellowes Kraft's historical romances."
+      "note": "Moving with young daughter Sam to a quiet cottage near uncle Boney's Arcady estate, Rosie immerses herself in Fellowes Kraft's historical romances.",
+      "refs": [
+        10
+      ]
     },
     {
       "id": "ae-arcady-archive",
       "name": "Pierce Enters Kraft's Archive",
       "t": 392,
       "segment": "solitudes-era",
-      "date": "Autumn 1975",
+      "date": "The Solitudes (Ægypt)",
       "era": "solitudes-era",
       "track": "kraft-archive",
       "kind": "revelation",
@@ -654,14 +670,17 @@
       "books": [
         "The Solitudes (Ægypt)"
       ],
-      "note": "Commissioned to edit Fellowes Kraft's unpublished manuscript, Pierce discovers that Kraft's Renaissance obsession mirrors his own hunch about a second history."
+      "note": "Commissioned to edit Fellowes Kraft's unpublished manuscript, Pierce discovers that Kraft's Renaissance obsession mirrors his own hunch about a second history.",
+      "refs": [
+        10
+      ]
     },
     {
-      "id": "ae-pierce-rosie",
-      "name": "Pierce & Rosie Fall in Love",
+      "id": "ae-pierce-rose-ryder",
+      "name": "Pierce & Rose Ryder",
       "t": 416,
       "segment": "love-daemon",
-      "date": "1976–1977",
+      "date": "Love & Sleep",
       "era": "love-daemon",
       "track": "faraway-hills",
       "kind": "convergence",
@@ -669,28 +688,36 @@
       "books": [
         "Love & Sleep"
       ],
-      "note": "Amid the lush summers of 1976–1977, Pierce and Rosie share a tender awakening while Pierce deciphers Kraft's Bohemian chapters on Dee, Kelley, and Rudolf II."
+      "note": "Pierce first confuses Rose Ryder with Rosie Rasmussen. Rose becomes his lover. Rosie looks after Fellowes Kraft’s papers.",
+      "refs": [
+        6,
+        7,
+        10
+      ]
     },
     {
       "id": "ae-mike-brachman",
       "name": "Mike Seeks Spiritual Cure",
       "t": 434,
       "segment": "love-daemon",
-      "date": "1977–1978",
+      "date": "Love & Sleep",
       "era": "love-daemon",
       "track": "faraway-hills",
       "kind": "divergence",
       "books": [
         "Love & Sleep"
       ],
-      "note": "Restless after his divorce, country physician Mike experiments with Beau Brachman's esoteric therapy before turning toward harsher charismatic certainties."
+      "note": "Restless after his divorce, country physician Mike experiments with Beau Brachman's esoteric therapy before turning toward harsher charismatic certainties.",
+      "refs": [
+        10
+      ]
     },
     {
       "id": "ae-powerhouse-rise",
       "name": "Powerhouse Church Rises",
       "t": 456,
       "segment": "love-daemon",
-      "date": "1979–1980",
+      "date": "Dæmonomania",
       "era": "love-daemon",
       "track": "faraway-hills",
       "kind": "apocalypse",
@@ -698,14 +725,18 @@
       "books": [
         "Dæmonomania"
       ],
-      "note": "Echoing 16th-century witch-panics, the charismatic Powerhouse Church expands across the valley, convincing Mike Mucho that demonic forces afflict his family."
+      "note": "Rose Ryder leaves Pierce to live with members of the Powerhouse. Mike Mucho wants custody of Sam so the group can treat her.",
+      "refs": [
+        9,
+        10
+      ]
     },
     {
       "id": "ae-sam-deliverance",
       "name": "Sam's Deliverance Crisis",
       "t": 474,
       "segment": "love-daemon",
-      "date": "1980–1981",
+      "date": "Dæmonomania",
       "era": "love-daemon",
       "track": "faraway-hills",
       "kind": "apocalypse",
@@ -713,14 +744,17 @@
       "books": [
         "Dæmonomania"
       ],
-      "note": "Caught in a bitter custody fight between Rosie and Mike, dream-sensitive child Sam endures frightening deliverance rituals at the Powerhouse compound."
+      "note": "Caught in a bitter custody fight between Rosie and Mike, dream-sensitive child Sam endures frightening deliverance rituals at the Powerhouse compound.",
+      "refs": [
+        10
+      ]
     },
     {
       "id": "ae-faraway-rescue",
       "name": "Rosie & Pierce Rescue Sam",
       "t": 490,
       "segment": "love-daemon",
-      "date": "1982",
+      "date": "Dæmonomania",
       "era": "love-daemon",
       "track": "faraway-hills",
       "kind": "convergence",
@@ -728,28 +762,34 @@
       "books": [
         "Dæmonomania"
       ],
-      "note": "Backed by Spofford and neighbors, Rosie and Pierce retrieve Sam from the Powerhouse crisis as Mike's militant zeal collapses into chastened remorse."
+      "note": "Backed by Spofford and neighbors, Rosie and Pierce retrieve Sam from the Powerhouse crisis as Mike's militant zeal collapses into chastened remorse.",
+      "refs": [
+        10
+      ]
     },
     {
       "id": "ae-book-completed",
       "name": "Pierce Finishes Kraft's Legacy",
       "t": 522,
       "segment": "endless-pilgrimage",
-      "date": "1983–1984",
+      "date": "Endless Things",
       "era": "endless-pilgrimage",
       "track": "kraft-archive",
       "kind": "revelation",
       "books": [
         "Endless Things"
       ],
-      "note": "With Kraft's papers assembled and Rosie rebuilding life in the valley, Pierce prepares to walk in person through the European landmarks of the secret history."
+      "note": "With Kraft's papers assembled and Rosie rebuilding life in the valley, Pierce prepares to walk in person through the European landmarks of the secret history.",
+      "refs": [
+        10
+      ]
     },
     {
       "id": "ae-europe-pilgrimage",
       "name": "Pierce's European Pilgrimage",
       "t": 556,
       "segment": "endless-pilgrimage",
-      "date": "1984–1985",
+      "date": "Endless Things",
       "era": "endless-pilgrimage",
       "track": "bruno-rudolf",
       "kind": "milestone",
@@ -757,14 +797,17 @@
       "books": [
         "Endless Things"
       ],
-      "note": "Crossing the Atlantic, Pierce traces Bruno's and Dee's actual footsteps across Cold War Prague, Třeboň, Venice, and Rome, uniting scholarship with lived pilgrimage."
+      "note": "Crossing the Atlantic, Pierce traces Bruno's and Dee's actual footsteps across Cold War Prague, Třeboň, Venice, and Rome, uniting scholarship with lived pilgrimage.",
+      "refs": [
+        10
+      ]
     },
     {
       "id": "ae-double-history",
       "name": "Return to Living Ægypt",
       "t": 588,
       "segment": "endless-pilgrimage",
-      "date": "1986",
+      "date": "Endless Things",
       "era": "endless-pilgrimage",
       "track": "faraway-hills",
       "kind": "convergence",
@@ -772,7 +815,10 @@
       "books": [
         "Endless Things"
       ],
-      "note": "Returning home as Sam heads toward college, Pierce accepts that the magical world of Ægypt never wholly vanished—it persists quietly inside ordinary time."
+      "note": "Rosie marries Brent Spofford. Pierce continues to see the traces of a second history in ordinary life.",
+      "refs": [
+        10
+      ]
     }
   ],
   "links": [
@@ -786,7 +832,7 @@
       "books": [
         "Dæmonomania"
       ],
-      "note": "Book Three braids 1590s Inquisitorial witch-panics with the 1980s Powerhouse deliverance fervor."
+      "note": "The story pairs Bruno’s arrest with the Powerhouse crisis in the Faraway Hills."
     },
     {
       "from": "ae-bruno-burned",
@@ -810,7 +856,7 @@
       "books": [
         "The Solitudes (Ægypt)"
       ],
-      "note": "Fellowes Kraft's 1974 death opens the Arcady archive that anchors Pierce's entire decade in the hills."
+      "note": "Kraft’s death leaves an unfinished manuscript for Pierce to study at Arcady."
     },
     {
       "from": "ae-europe-pilgrimage",

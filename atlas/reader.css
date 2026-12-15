@@ -135,6 +135,7 @@ dialog kbd {
   padding-bottom: 18px;
   border-bottom: 1px solid rgba(228, 191, 116, 0.18);
 }
+.spoilers { font-size: 12px; color: #c6d1c9; margin: 4px 0 0; }
 .hero-copy {
   display: flex;
   flex-direction: column;
@@ -1055,11 +1056,24 @@ h2, #drawer label {
 .seg-tabs .chart-dot.elevation { background: #46637f; }
 .seg-tabs .chart-dot.genealogy { background: #8e4870; }
 .seg-tabs .chart-dot.timeline { background: #2a7994; }
+#diagramIndex { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+#diagramIndex summary { cursor: pointer; color: var(--pine); font-size: 14px; font-weight: 700; }
+#diagramIndex[open] summary { margin-bottom: 10px; }
+#indexItems { max-height: 28dvh; overflow-y: auto; scrollbar-width: thin; margin-top: 6px; }
+#indexItems button {
+  display: block; width: 100%; min-height: 44px; padding: 8px;
+  text-align: left; font-size: 15px; border-bottom: 1px solid var(--line);
+}
+#indexItems small { display: block; margin-top: 3px; color: var(--muted); }
+#indexItems button:hover, #indexItems button:focus-visible { background: var(--paper); color: var(--pine); }
+.claim-links { display: grid; gap: 4px; margin: 4px 0; font-size: 12px; overflow-wrap: anywhere; }
+.claim-links a { color: var(--pine); }
+.claim-links span { display: block; color: var(--muted); }
 .diag-meta { font-size: 11.5px; color: #5b5346; margin: 2px 0 6px; line-height: 1.4; }
 .diag-badge { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; padding: 1px 6px; border-radius: 4px; background: #ede4cf; color: #5b4322; margin-right: 4px; }
 .diag-badge.paradox, .diag-badge.erased { background: #f5d8dc; color: #8c1f2f; }
 .diag-badge.inferred, .diag-badge.disputed { background: #f3e4c3; color: #7a4e0c; }
-.diag-note { font-size: 12px; color: #362e23; margin: 4px 0 8px; line-height: 1.45; }
+.diag-note { font-size: 14px; color: #362e23; margin: 4px 0 8px; line-height: 1.45; }
 .diag-rel-head { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; color: #6b6152; margin: 8px 0 4px; }
 
 #seriesSwitch {
@@ -1432,7 +1446,7 @@ h2, #drawer label {
   color: var(--muted);
   pointer-events: none;
 }
-#rosterFilter {
+#indexFilter, #rosterFilter {
   width: 100%;
   height: 32px;
   padding: 0 10px 0 29px;
@@ -1441,7 +1455,8 @@ h2, #drawer label {
   background: #fffdf7;
   font-size: 12.5px;
 }
-#rosterFilter:focus { border-color: var(--green); }
+#indexFilter { height: 36px; font-size: 16px; }
+#indexFilter:focus, #rosterFilter:focus { border-color: var(--green); }
 #roster {
   max-height: 210px;
   overflow-y: auto;
@@ -2198,7 +2213,7 @@ details a span, #geoLinks span { display: block; font-size: 11px; color: var(--m
 #hideVisit { position: absolute; top: 7px; right: 7px; width: 26px; height: 26px; border-radius: 5px; color: var(--muted); }
 #hideVisit:hover { background: rgba(0, 0, 0, 0.06); }
 #visitName { font: 700 20px/1.15 var(--display); padding-right: 24px; margin-bottom: 6px; }
-#visits { max-height: 26dvh; overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; gap: 3px; }
+#visits { max-height: 30dvh; overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; gap: 3px; }
 #visits button {
   justify-content: flex-start;
   text-align: left;
@@ -2333,6 +2348,8 @@ a { color: var(--green); }
   #keyToggle, #searchWorld, #guide { padding: 0 8px; }
 }
 @media (max-width: 960px) {
+  #back span, #export .btn-label { display: none; }
+  #realm { font-size: 16px; }
   .catalog-shell { grid-template-columns: minmax(0, 1fr); }
   #spotlight { display: none; }
   .shelves-plates .shelf-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2357,10 +2374,17 @@ a { color: var(--green); }
 @media (max-width: 720px) {
   .shelves-plates .shelf-list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .shelves-index .folio { gap: 10px; padding: 7px 10px 7px 8px; }
-  .shelves-index .cover { width: 58px; height: 40px; }
-  .shelves-index .folio-stat-pill,
+  .shelves-index .cover { width: 50px; height: 40px; }
+  .shelves-index .folio-details strong { white-space: normal; overflow-wrap: anywhere; }
+  .shelves-index .folio-details { gap: 6px; }
+  .shelves-index .folio-meta-pills { flex-direction: column; align-items: flex-end; max-width: 44%; }
+  .shelves-index .folio-stat-pill { white-space: normal; text-align: right; line-height: 1.25; }
   .shelves-index .go { display: none; }
-  #total { display: none; }
+  #total, #searchAll kbd { display: none; }
+  .library-top { gap: 8px; padding: 10px 12px; white-space: nowrap; }
+  .library-brand { margin-right: auto; gap: 6px; font-size: 21px; }
+  .library-brand svg { width: 28px; height: 28px; }
+  .library-top .pill-btn { padding-inline: 9px; }
   .offline-btn span { display: none; }
   .hero-tools { align-items: stretch; }
   .hero-search { width: auto; }
@@ -2374,7 +2398,6 @@ a { color: var(--green); }
   .hdr-left { order: 1; flex: 1 1 0; min-width: 0; gap: 5px; }
   .hdr-right { order: 2; flex: 0 0 auto; gap: 3px; }
   .hdr-center { order: 3; flex: 1 0 100%; }
-  #back span, #export .btn-label { display: none; }
   #back { height: 28px; padding: 0 6px 0 2px; margin-right: 0; }
   #back .brand { width: 23px; height: 23px; }
   #realm { font-size: 15.5px; }

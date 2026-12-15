@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "Valian Years of the Trees",
+  "calendar": "Years of the Trees and Ages of Middle-earth",
   "sources": [
     "https://tolkiengateway.net/wiki/Timeline",
     "https://tolkiengateway.net/wiki/First_Age",
@@ -13,9 +13,14 @@
     "https://tolkiengateway.net/wiki/Third_Age",
     "https://tolkiengateway.net/wiki/Fourth_Age",
     "https://tolkiengateway.net/wiki/Appendix_B",
-    "https://thainsbook.minastirith.cz/chronology.html"
+    "https://thainsbook.minastirith.cz/chronology.html",
+    "https://tolkiengateway.net/wiki/Third_Age_2463",
+    "https://tolkiengateway.net/wiki/Timeline/Third_Age",
+    "https://tolkiengateway.net/wiki/Attack_on_Dol_Guldur",
+    "https://tolkiengateway.net/wiki/Slag-hills",
+    "https://tolkiengateway.net/wiki/One_Ring"
   ],
-  "note": "Tolkien's legendarium spans over seven millennia across mythic Ages before zooming into a day-by-day War of the Ring chronicle",
+  "note": "Dates follow the calendars of each Age. The spacing emphasizes successive scenes, especially in the last years of the Third Age. Use the dates to compare elapsed time.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -74,49 +79,49 @@
   "axis": {
     "ticks": [
       {
-        "t": 8,
+        "t": 12,
         "segment": "yt",
         "label": "YT 1050",
         "major": true
       },
       {
-        "t": 88,
+        "t": 98,
         "segment": "yt",
         "label": "YT 1500",
         "major": false
       },
       {
-        "t": 108,
+        "t": 106,
         "segment": "fa",
         "label": "FA 1",
         "major": true
       },
       {
-        "t": 188,
+        "t": 199,
         "segment": "fa",
         "label": "FA 590",
         "major": false
       },
       {
-        "t": 208,
+        "t": 201,
         "segment": "sa",
         "label": "SA 1",
         "major": true
       },
       {
-        "t": 288,
+        "t": 294,
         "segment": "sa",
         "label": "SA 3441",
         "major": false
       },
       {
-        "t": 308,
+        "t": 303,
         "segment": "ta-long",
         "label": "TA 1",
         "major": true
       },
       {
-        "t": 388,
+        "t": 395,
         "segment": "ta-long",
         "label": "TA 3001",
         "major": false
@@ -128,7 +133,7 @@
         "major": true
       },
       {
-        "t": 488,
+        "t": 493,
         "segment": "ta-war",
         "label": "TA 3021",
         "major": false
@@ -140,7 +145,7 @@
         "major": true
       },
       {
-        "t": 588,
+        "t": 590,
         "segment": "foa",
         "label": "FoA 120",
         "major": false
@@ -286,7 +291,7 @@
       "region": "ring",
       "tStart": 408,
       "tEnd": 596,
-      "note": "Ranger of the North crowned King Elessar of the Reunited Kingdom, reigning 122 years into the Fourth Age."
+      "note": "Aragorn leads the Host of the West at the Black Gate and reigns as King Elessar from TA 3019 to FoA 120."
     },
     {
       "id": "rb-7",
@@ -459,7 +464,6 @@
       "segment": "ta-long",
       "region": "mortals",
       "members": [
-        "rb-1",
         "rb-4"
       ],
       "eventId": "me-five-armies",
@@ -621,9 +625,7 @@
       "segment": "ta-war",
       "region": "shadow",
       "members": [
-        "rb-1",
         "rb-5",
-        "rb-6",
         "rb-7"
       ],
       "eventId": "me-mount-doom",
@@ -719,7 +721,7 @@
       "label": "Siege of Angband",
       "track": "shadow",
       "t0": 110,
-      "t1": 177,
+      "t1": 144,
       "kind": "war",
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
@@ -731,7 +733,7 @@
       "label": "Hidden Kingdom of Gondolin",
       "track": "elves",
       "t0": 120,
-      "t1": 186,
+      "t1": 187,
       "kind": "reign",
       "books": [
         "Beren and Lúthien",
@@ -744,8 +746,8 @@
       "id": "sp-3",
       "label": "Realm of Númenor",
       "track": "mortals",
-      "t0": 205,
-      "t1": 291,
+      "t0": 208,
+      "t1": 284,
       "kind": "reign",
       "books": [
         "The Silmarillion (Quenta Silmarillion)"
@@ -756,7 +758,7 @@
       "id": "sp-4",
       "label": "War of the Elves and Sauron",
       "track": "shadow",
-      "t0": 249,
+      "t0": 253,
       "t1": 256,
       "kind": "war",
       "books": [
@@ -768,8 +770,8 @@
       "id": "sp-5",
       "label": "Watchful Peace",
       "track": "mortals",
-      "t0": 368,
-      "t1": 381,
+      "t0": 351,
+      "t1": 367,
       "kind": "era",
       "books": [
         "The Hobbit"
@@ -780,25 +782,25 @@
       "id": "sp-6",
       "label": "Quest of Erebor",
       "track": "ring",
-      "t0": 393,
-      "t1": 405,
+      "t0": 386,
+      "t1": 393,
       "kind": "voyage",
       "books": [
-        "The Hobbit",
-        "The Fellowship of the Ring"
+        "The Hobbit"
       ],
-      "note": "Apr TA 2941 – Jun TA 2942 — Thorin Oakenshield, Gandalf, and Bilbo Baggins reclaim the Lonely Mountain from Smaug while Bilbo unwittingly retrieves the One Ring."
+      "note": "Apr TA 2941 – Jun TA 2942. Bilbo joins Thorin’s company, finds the One Ring and witnesses the Battle of Five Armies before returning to the Shire."
     },
     {
       "id": "sp-7",
       "label": "Quest of Mount Doom",
       "track": "ring",
-      "t0": 416,
-      "t1": 462,
+      "t0": 408,
+      "t1": 463,
       "kind": "voyage",
       "books": [
         "The Fellowship of the Ring",
-        "The Two Towers"
+        "The Two Towers",
+        "The Return of the King"
       ],
       "note": "Sep 23, 3018 – Mar 25, 3019 — Six-month journey of Frodo Baggins and Samwise Gamgee from Bag End through Rivendell, Moria, Ithilien, and Mordor to the Cracks of Doom."
     },
@@ -806,8 +808,8 @@
       "id": "sp-8",
       "label": "Reign of King Elessar",
       "track": "mortals",
-      "t0": 505,
-      "t1": 592,
+      "t0": 472,
+      "t1": 590,
       "kind": "reign",
       "books": [
         "The Return of the King"
@@ -1127,10 +1129,10 @@
     },
     {
       "id": "me-deagol-smeagol",
-      "name": "Sméagol Finds the Ring",
+      "name": "Déagol Finds the Ring",
       "t": 368,
       "segment": "ta-long",
-      "date": "TA 2463",
+      "date": "c. TA 2463",
       "era": "ta-long",
       "track": "ring",
       "kind": "discovery",
@@ -1138,7 +1140,11 @@
       "books": [
         "The Fellowship of the Ring"
       ],
-      "note": "Stoor-hobbit Déagol pulls the One Ring from the Gladden river-bed; Sméagol strangles him for his 'birthday present' and retreats beneath the Misty Mountains as Gollum."
+      "note": "Déagol finds the One Ring in the river near the Gladden Fields. Sméagol kills him and takes it. Appendix B gives an approximate year.",
+      "certainty": "inferred",
+      "refs": [
+        7
+      ]
     },
     {
       "id": "me-smaug",
@@ -1167,7 +1173,10 @@
       "books": [
         "The Hobbit"
       ],
-      "note": "Separated from Thorin's company in Goblin-town, Bilbo pockets Gollum's lost Ring and wins his escape by a riddle game—an act of pity that shapes the world's fate."
+      "note": "Separated from Thorin's company in Goblin-town, Bilbo pockets Gollum's lost Ring and wins his escape by a riddle game—an act of pity that shapes the world's fate.",
+      "refs": [
+        8
+      ]
     },
     {
       "id": "me-five-armies",
@@ -1182,7 +1191,11 @@
       "books": [
         "The Hobbit"
       ],
-      "note": "After Bard slays Smaug over Lake-town, Dwarves, Men, Elves, and Eagles defeat Bolg's goblin host; Thorin falls while the White Council expels Sauron from Dol Guldur."
+      "note": "After Bard kills Smaug, Dwarves, Men and Elves face the goblin host at Erebor. Thorin dies of his wounds. The White Council had already driven Sauron from Dol Guldur.",
+      "refs": [
+        8,
+        9
+      ]
     },
     {
       "id": "me-farewell-party",
@@ -1197,7 +1210,10 @@
       "books": [
         "The Fellowship of the Ring"
       ],
-      "note": "Bilbo vanishes before Shire-folk using his magic ring and departs for Rivendell, leaving the Ring to Frodo while Gandalf begins seventeen years of urgent investigation."
+      "note": "Bilbo vanishes before Shire-folk using his magic ring and departs for Rivendell, leaving the Ring to Frodo while Gandalf begins seventeen years of urgent investigation.",
+      "refs": [
+        8
+      ]
     },
     {
       "id": "me-flight-shire",
@@ -1211,7 +1227,10 @@
       "books": [
         "The Fellowship of the Ring"
       ],
-      "note": "Confirmed as Sauron's One Ring, the heirloom leaves Bag End with Frodo, Sam, and Pippin on the very morning Black Riders cross Sarn Ford into the Shire."
+      "note": "Confirmed as Sauron's One Ring, the heirloom leaves Bag End with Frodo, Sam, and Pippin on the very morning Black Riders cross Sarn Ford into the Shire.",
+      "refs": [
+        8
+      ]
     },
     {
       "id": "me-weathertop",
@@ -1329,7 +1348,11 @@
       "books": [
         "The Return of the King"
       ],
-      "note": "As the Host of the West distracts Sauron before the Black Gate, Gollum bites the Ring from Frodo's hand and plunges into Sammath Naur, collapsing Barad-dûr forever."
+      "note": "While Aragorn leads the Host of the West at the Black Gate, Frodo and Sam reach the Cracks of Doom. Gollum falls into the fire with the Ring and Sauron loses his power.",
+      "refs": [
+        10,
+        11
+      ]
     },
     {
       "id": "me-coronation",
@@ -1344,7 +1367,10 @@
       "books": [
         "The Return of the King"
       ],
-      "note": "Gandalf crowns Aragorn before Minas Tirith's gates, ushering in the Reunited Kingdom; Elrond brings Arwen south from Rivendell for their Midsummer wedding."
+      "note": "Gandalf crowns Aragorn before Minas Tirith's gates, ushering in the Reunited Kingdom; Elrond brings Arwen south from Rivendell for their Midsummer wedding.",
+      "refs": [
+        8
+      ]
     },
     {
       "id": "me-scouring",
@@ -1373,7 +1399,10 @@
       "books": [
         "The Return of the King"
       ],
-      "note": "The Keepers of the Three Rings board Círdan's white ship with Bilbo and Frodo for Tol Eressëa, closing the Third Age as Samwise returns to Bag End."
+      "note": "The Keepers of the Three Rings board Círdan's white ship with Bilbo and Frodo for Tol Eressëa, closing the Third Age as Samwise returns to Bag End.",
+      "refs": [
+        8
+      ]
     },
     {
       "id": "me-sam-sails",
@@ -1472,9 +1501,9 @@
       "from": "me-gladden",
       "to": "me-deagol-smeagol",
       "kind": "hibernation",
-      "certainty": "canonical",
-      "label": "2,461 Yrs Lost",
-      "shortLabel": "2,461 Yrs Lost",
+      "certainty": "inferred",
+      "label": "About 2,460 years",
+      "shortLabel": "~2,460 years",
       "books": [
         "The Fellowship of the Ring"
       ],
@@ -1485,13 +1514,13 @@
       "to": "me-riddles",
       "kind": "causal",
       "certainty": "canonical",
-      "label": "Ring Abandons",
-      "shortLabel": "Ring Abandons",
+      "label": "From Gollum to Bilbo",
+      "shortLabel": "To Bilbo",
       "books": [
         "The Fellowship of the Ring",
         "The Hobbit"
       ],
-      "note": "Sensing Sauron stirring in Dol Guldur, the Ring slips from Gollum only to be found in the dark by Bilbo Baggins."
+      "note": "Sméagol takes the Ring from Déagol. Centuries later he loses it under the Misty Mountains, where Bilbo finds it."
     },
     {
       "from": "me-riddles",

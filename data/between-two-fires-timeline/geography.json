@@ -12,9 +12,11 @@
     "https://en.wikipedia.org/wiki/Black_Death",
     "https://en.wikipedia.org/wiki/Pope_Clement_VI",
     "https://en.wikipedia.org/wiki/Guy_de_Chauliac",
-    "https://www.supersummary.com/between-two-fires/summary/"
+    "https://www.supersummary.com/between-two-fires/summary/",
+    "https://www.cambridge.org/core/journals/church-history/article/abs/changes-in-testamentary-practice-at-montpellier-on-the-eve-of-the-black-death/EA511CD1A9F34B6E4308C0F194F51224",
+    "https://www.larousse.fr/archives/histoire_de_france/page/946"
   ],
-  "note": "A tight linear historical pilgrimage across plague-stricken 1348 France anchored by the 1346 Battle of Crécy flashback, braided across three parallel tiers",
+  "note": "Thomas and Delphine travel south through France in 1348. Separate tracks show Thomas’s earlier life, the historical plague and the novel’s supernatural conflict.",
   "scale": {
     "unit": "era",
     "xLeft": 160,
@@ -30,7 +32,7 @@
         "breakAfter": true
       },
       {
-        "id": "btf-spring",
+        "id": "btf-early",
         "t0": 100,
         "t1": 200,
         "weight": 1.3,
@@ -75,8 +77,8 @@
       },
       {
         "t": 108,
-        "segment": "btf-spring",
-        "label": "Spring 1348",
+        "segment": "btf-early",
+        "label": "Winter 1347–48",
         "major": true
       },
       {
@@ -122,12 +124,12 @@
       "kind": "epoch"
     },
     {
-      "id": "btf-spring",
+      "id": "btf-early",
       "label": "Hell's War Unleashed",
-      "dates": "Spring 1348",
+      "dates": "Winter 1347–48 to spring 1348",
       "t0": 100,
       "t1": 200,
-      "segment": "btf-spring",
+      "segment": "btf-early",
       "kind": "apocalypse"
     },
     {
@@ -204,7 +206,7 @@
       "books": [
         "Between Two Fires"
       ],
-      "note": "Spring–Late 1348 — The historical Black Death enters Provence and sweeps northward through Avignon, Lyon, Paris, and Normandy."
+      "note": "Winter 1347–48 to late 1348 · From Marseille the plague spreads inland through Provence and northwards into France."
     },
     {
       "id": "sp-3",
@@ -278,26 +280,30 @@
     },
     {
       "id": "btf-black-death",
-      "name": "Black Death Hits France",
+      "name": "Plague Reaches Marseille",
       "t": 118,
-      "segment": "btf-spring",
-      "date": "Spring 1348",
-      "era": "btf-spring",
+      "segment": "btf-early",
+      "date": "By January 1348",
+      "era": "btf-early",
       "track": "btf-history",
       "kind": "apocalypse",
       "major": true,
       "books": [
         "Between Two Fires"
       ],
-      "note": "The historical bubonic plague sweeps up the Rhône corridor into Avignon, Burgundy, Paris, and Normandy, depopulating parishes across the realm."
+      "note": "Accounts differ on the first cases in Marseille. Larousse gives November 1347 and Kathryn Reyerson gives January 1348. The spring brings further spread inland.",
+      "refs": [
+        6,
+        7
+      ]
     },
     {
       "id": "btf-council-hell",
       "name": "Council in Hell",
       "t": 150,
-      "segment": "btf-spring",
+      "segment": "btf-early",
       "date": "Spring 1348",
-      "era": "btf-spring",
+      "era": "btf-early",
       "track": "btf-cosmos",
       "kind": "revelation",
       "major": true,
@@ -310,9 +316,9 @@
       "id": "btf-pope-usurped",
       "name": "Baal-Zebuth Usurps Pope",
       "t": 184,
-      "segment": "btf-spring",
+      "segment": "btf-early",
       "date": "Spring 1348",
-      "era": "btf-spring",
+      "era": "btf-early",
       "track": "btf-cosmos",
       "kind": "apocalypse",
       "major": true,
@@ -567,18 +573,6 @@
         "Between Two Fires"
       ],
       "note": "Defeat and disgrace at Crécy strip Thomas of Arpentel and Marguerite."
-    },
-    {
-      "from": "btf-council-hell",
-      "to": "btf-black-death",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Plague unleashed",
-      "shortLabel": "Plague unleashed",
-      "books": [
-        "Between Two Fires"
-      ],
-      "note": "Lucifer's council weaponizes the 1348 Black Death across Europe."
     },
     {
       "from": "btf-council-hell",

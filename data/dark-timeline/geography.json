@@ -11,7 +11,9 @@
     "https://en.wikipedia.org/wiki/Dark_(TV_series)",
     "https://dark-netflix.fandom.com/wiki/Timeline",
     "https://dark-netflix.fandom.com/wiki/Time_travel",
-    "https://en.wikipedia.org/wiki/List_of_Dark_episodes"
+    "https://en.wikipedia.org/wiki/List_of_Dark_episodes",
+    "https://www.fernsehserien.de/dark/folgen/2x07-der-weisse-teufel-1302855",
+    "https://www.fernsehserien.de/dark/folgen/3x05-leben-und-tod-1306774"
   ],
   "note": "Architected around the exact 33-year Sic Mundus luni-solar cycle",
   "scale": {
@@ -131,7 +133,7 @@
       {
         "t": 488,
         "segment": "dk-1986",
-        "label": "Jun 1987",
+        "label": "Sep 1987",
         "major": false
       },
       {
@@ -212,7 +214,7 @@
     {
       "id": "dk-1986",
       "label": "1986–1987 · Cycle −1",
-      "dates": "Jun 1986–Jun 1987",
+      "dates": "Jun 1986–Sep 1987",
       "t0": 400,
       "t1": 500,
       "segment": "dk-1986",
@@ -288,14 +290,14 @@
       "label": "Ulrich Imprisoned in Asylum",
       "track": "dk-worldA",
       "t0": 234,
-      "t1": 478,
+      "t1": 493,
       "kind": "lifespan",
       "books": [
         "Season 1 (Nov 2019 · 1986 · 1953)",
         "Season 2 (June 2020 · 1921 · 1954 · 1987 · 2053)",
         "Season 3 (1888 · Eva's World · Origin World)"
       ],
-      "note": "Nov 1953–Jun 1987 (34 yrs) — Arrested by Egon in 1953 for attacking young Helge, Ulrich ages 34 years in Winden's psychiatric ward, nearly escaping with Mikkel in 1987."
+      "note": "Ulrich is arrested in November 1953. His attempt to escape with Mikkel fails in June 1987. In September Katharina tries to free him."
     },
     {
       "id": "sp-3",
@@ -602,9 +604,27 @@
       "note": "S1E3–E10: Eleven-year-old Mikkel exits the cave passage into 1986 and is adopted by Ines as Michael; Noah & Helge run fatal Bunker Chair experiments on Mads, Erik, and Yasin; Claudia becomes AKW director."
     },
     {
+      "id": "dk-a1987-escape",
+      "name": "Ulrich Tries to Free Mikkel",
+      "t": 461,
+      "segment": "dk-1986",
+      "date": "Jun 25, 1987",
+      "era": "dk-1986",
+      "track": "dk-worldA",
+      "kind": "milestone",
+      "major": false,
+      "books": [
+        "Season 2 (June 2020 · 1921 · 1954 · 1987 · 2053)"
+      ],
+      "note": "Ulrich escapes from the hospital and finds Mikkel, but they are caught near the caves before they can return to 2019 (S2E5).",
+      "refs": [
+        1
+      ]
+    },
+    {
       "id": "dk-a1987-egon",
-      "name": "Egon & Katharina Die (1987)",
-      "t": 478,
+      "name": "Egon Dies (1987)",
+      "t": 471,
       "segment": "dk-1986",
       "date": "Jun 26, 1987",
       "era": "dk-1986",
@@ -614,12 +634,16 @@
       "books": [
         "Season 2 (June 2020 · 1921 · 1954 · 1987 · 2053)"
       ],
-      "note": "S2E7 / S3E5: Realizing Claudia is the 'White Devil', retired Egon fatally hits his head during a scuffle with Claudia; nearby, time-traveling Katharina is drowned by her own mother Helene Albers while trying to free Ulrich."
+      "note": "In The White Devil (S2E7), Egon falls and strikes his head during a struggle with Claudia. She leaves him to die.",
+      "refs": [
+        1,
+        5
+      ]
     },
     {
       "id": "dk-a1987-reopen",
       "name": "Jonas & Claudia Reopen Caves",
-      "t": 492,
+      "t": 482,
       "segment": "dk-1986",
       "date": "Jun 27, 1987",
       "era": "dk-1986",
@@ -630,6 +654,25 @@
         "Season 2 (June 2020 · 1921 · 1954 · 1987 · 2053)"
       ],
       "note": "S2E8: Having guided 1987 Claudia to dig up her buried Tannhaus Apparatus, teen Jonas activates it inside the caves on June 27, 1987 to reopen the passage and leap forward to June 27, 2020."
+    },
+    {
+      "id": "dk-a1987-katharina",
+      "name": "Katharina Dies at the Lake",
+      "t": 493,
+      "segment": "dk-1986",
+      "date": "Sep 1987",
+      "era": "dk-1986",
+      "track": "dk-worldA",
+      "kind": "death",
+      "major": true,
+      "books": [
+        "Season 3 (1888 · Eva's World · Origin World)"
+      ],
+      "note": "In Life and Death (S3E5), Katharina follows her mother to gain access to Ulrich’s ward. Helene kills her daughter and drags her into the lake.",
+      "refs": [
+        1,
+        6
+      ]
     },
     {
       "id": "dk-a2019-michael",
