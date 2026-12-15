@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 245 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 248 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -59,6 +59,12 @@ Lost maps 121 episode slots onto two distinct 120-entry orders. Twin Peaks links
 Compare 570 days on two Middle-earth calendars. The Wheel of Time register connects 15 volumes and 181 chapter units in Books 7–11. The six Dune novels supply distinct tests for travel, agency and memory. Reorder the 23 numbered chapters of The Fifth Season and compare twelve historical Seasons. Each study identifies which readings rely on guides or excerpts.
 
 [middle-earth](scenes-v2/middle-earth.md) · [wheel-of-time](scenes-v2/wheel-of-time.md) · [dune](scenes-v2/dune.md) · [broken-earth](scenes-v2/broken-earth.md) · [Baseline 8dbec58](https://github.com/spincyc/mythograph/tree/8dbec5821960d37c76f04686fd4a39712bbb1f45)
+
+### Wave 24 · Follow letters, bank credit and Ring transits across series
+
+Synchronize sixteen Elderlings novels by location, news and age. The First Law connects five theaters to a 25-entry financial ledger. The Expanse separates 41 transit groups from 36 modelled flight cases, including an explicit break at the gates. Only inspected excerpts support primary novel claims.
+
+[elderlings](scenes-v2/elderlings.md) · [first-law](scenes-v2/first-law.md) · [expanse](scenes-v2/expanse.md) · [Baseline 71bf23b](https://github.com/spincyc/mythograph/tree/71bf23bf4354b778b6116a1f42ab0ef4beb41989)
 
 ## Waves 15–21
 

@@ -5525,6 +5525,56 @@
       ],
       "confidence": "Secondary chapter alignment. No complete copyrighted text or primary novel passages inspected. Author synopsis directly checked only as paratext. No pagination, quotes or offsets asserted. Atlas geometry, chapter joins and visibility rules are editorial.",
       "summary": "Reorder every chapter of The Fifth Season along one life. Trace two paths to Corepoint and compare twelve recorded Seasons with the current Rift."
+    },
+    {
+      "path": "research/scenes-v2/elderlings.json",
+      "brief": "research/scenes-v2/elderlings.md",
+      "track": "scenes-v2",
+      "wave": 24,
+      "status": "review-ready",
+      "baseline": "71bf23bf4354b778b6116a1f42ab0ef4beb41989",
+      "title": "Realm of the Elderlings · Four shores, sixteen novels",
+      "targets": [
+        "elderlings",
+        "elderlings-timeline",
+        "elderlings-genealogy",
+        "elderlings-board"
+      ],
+      "confidence": "Selective primary age and calendar checks. Story order is a partial reconstruction with secondary references and versioned live joins. One disputed return leg.",
+      "summary": "Synchronize Fitz’s absences, the Vestrit fleet, the serpent migration and the keepers’ return to Kelsingra. Distinguish an event, its retelling and the moment its news arrives."
+    },
+    {
+      "path": "research/scenes-v2/first-law.json",
+      "brief": "research/scenes-v2/first-law.md",
+      "track": "scenes-v2",
+      "wave": 24,
+      "status": "review-ready",
+      "baseline": "71bf23bf4354b778b6116a1f42ab0ef4beb41989",
+      "title": "The First Law · Who pays for the war?",
+      "targets": [
+        "first-law",
+        "first-law-theaters",
+        "first-law-timeline",
+        "first-law-genealogy"
+      ],
+      "confidence": "Direct for named passages in all ten author samples. Secondary for off-sample plot, year reconstruction and paperback contents. Final two novels align by events.",
+      "summary": "Synchronize nine novels and thirteen stories across five theaters, then track the favor bought at Dagoska, a circulating note and the attack on Bayaz’s bank."
+    },
+    {
+      "path": "research/scenes-v2/expanse.json",
+      "brief": "research/scenes-v2/expanse.md",
+      "track": "scenes-v2",
+      "wave": 24,
+      "status": "review-ready",
+      "baseline": "71bf23bf4354b778b6116a1f42ab0ef4beb41989",
+      "title": "The Expanse across nine novels, from Sol to the last gate",
+      "targets": [
+        "expanse",
+        "expanse-rings",
+        "expanse-timeline"
+      ],
+      "confidence": "Primary atlas joins and numerical sources. Secondary plot chronology. Inferred routing where only endpoints are reported. No edition-level timing.",
+      "summary": "A two-track Laconian chronology, route ledger through the hub and physically bounded examples of local flight."
     }
   ],
   "batches": [
@@ -6185,6 +6235,17 @@
         "research/scenes-v2/wheel-of-time.json",
         "research/scenes-v2/dune.json",
         "research/scenes-v2/broken-earth.json"
+      ]
+    },
+    {
+      "wave": 24,
+      "baseline": "71bf23bf4354b778b6116a1f42ab0ef4beb41989",
+      "title": "Follow letters, bank credit and Ring transits across series",
+      "findings": "Synchronize sixteen Elderlings novels by location, news and age. The First Law connects five theaters to a 25-entry financial ledger. The Expanse separates 41 transit groups from 36 modelled flight cases, including an explicit break at the gates. Only inspected excerpts support primary novel claims.",
+      "paths": [
+        "research/scenes-v2/elderlings.json",
+        "research/scenes-v2/first-law.json",
+        "research/scenes-v2/expanse.json"
       ]
     }
   ]
